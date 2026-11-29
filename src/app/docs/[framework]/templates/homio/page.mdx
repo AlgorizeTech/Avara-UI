@@ -1,0 +1,32 @@
+import { docsPageMetadata } from "@/lib/docs-metadata";
+import { SITE_NAME } from "@/config/site";
+import { HomioTemplateView } from "@/components/site/HomioTemplateView";
+import { AnimatedSectionTitle } from "@/components/site/AnimatedSectionTitle";
+import { DocsJsonLd } from "@/components/seo/DocsJsonLd";
+
+export const metadata = docsPageMetadata("templates/homio", {
+  title: `Homio Home Service Template - ${SITE_NAME}`,
+  description:
+    "A single-page marketing template for an on-demand home service mobile app, featuring a clean text-only logo, pill navbar, and hero phone showcase with floating specialist cards in light and dark themes.",
+});
+
+<HomioTemplateView />
+
+<AnimatedSectionTitle icon="zap" id="built-for-production">Built For Production</AnimatedSectionTitle>
+
+<div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6 not-prose">
+  <InfoCard title="Theme-first architecture">
+    <p>Ships with light and dark modes wired to CSS custom properties and a built-in theme switcher, matching the rest of the library.</p>
+  </InfoCard>
+  <InfoCard title="Interactive hero showcase">
+    <p>Includes a mobile app mockup, selectable specialist avatars, and an interactive service category switcher.</p>
+  </InfoCard>
+  <InfoCard title="Static export ready">
+    <p>Configured for static HTML export with generated sitemap, robots.txt, and per-page Open Graph metadata.</p>
+  </InfoCard>
+  <InfoCard title="Accessible & motion-safe">
+    <p>Keyboard navigation, semantic landmarks, and reduced-motion fallbacks are baked into every interactive block.</p>
+  </InfoCard>
+</div>
+
+<DocsJsonLd slug="templates/homio" />

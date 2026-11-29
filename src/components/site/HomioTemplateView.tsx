@@ -1,0 +1,995 @@
+﻿"use client";
+
+import React, { useEffect, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import {
+  LayoutGrid,
+  Menu,
+  Mic,
+  Moon,
+  Search,
+  SlidersHorizontal,
+  Sparkles,
+  Star,
+  Sun,
+  ThermometerSnowflake,
+  Wrench,
+  X,
+} from "lucide-react";
+import { TemplatePage, type TemplatePreviewTab } from "@/components/site/TemplatePage";
+import { cn } from "@/lib/utils";
+
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+ * Inline SVG Store Icons & Technician Avatars (zero external dependencies)
+ * â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+
+function AppleIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden>
+      <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z" />
+    </svg>
+  );
+}
+
+function GooglePlayIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden>
+      <path d="M3.609 1.814L13.792 12 3.61 22.186a1.77 1.77 0 01-.41-1.14V2.954c0-.43.153-.826.409-1.14z" fill="#32BBFF" />
+      <path d="M17.203 8.589L13.792 12l3.411 3.411 3.854-2.18c.697-.395.697-1.067 0-1.462l-3.854-2.18z" fill="#FFCE00" />
+      <path d="M3.61 22.186L13.792 12l3.411 3.411-11.98 6.774c-.587.332-1.246.277-1.613 0z" fill="#F04A44" />
+      <path d="M3.609 1.814c.367-.277 1.026-.332 1.614 0l11.98 6.775L13.792 12 3.609 1.814z" fill="#00F076" />
+    </svg>
+  );
+}
+
+const PARTNER_LOGOS = [
+  {
+    name: "Dropbox",
+    render: () => (
+      <span className="inline-flex items-center gap-2">
+        <svg viewBox="0 0 24 22" fill="currentColor" className="size-5 shrink-0" aria-hidden>
+          <path d="M6.02 0L0 3.84l6.02 3.84L12 3.84 6.02 0zm11.96 0L12 3.84l5.98 3.84L24 3.84 17.98 0zM0 11.52l6.02 3.84L12 11.52 6.02 7.68 0 11.52zm17.98-3.84L12 11.52l5.98 3.84L24 11.52l-6.02-3.84zM6.02 16.64L12 20.48l5.98-3.84L12 12.8l-5.98 3.84z" />
+        </svg>
+        <span className="text-[16px] font-bold tracking-tight">Dropbox</span>
+      </span>
+    ),
+  },
+  {
+    name: "Leadpages",
+    render: () => (
+      <span className="inline-flex items-center gap-2">
+        <svg viewBox="0 0 24 22" fill="currentColor" className="size-5 shrink-0" aria-hidden>
+          <path d="M12 1L2 6.5 12 12l10-5.5L12 1zm0 8.8L4.2 5.5 2 6.7 12 12.2l10-5.5-2.2-1.2L12 9.8zm0 4.4L4.2 9.9 2 11.1 12 16.6l10-5.5-2.2-1.2-7.8 4.3zm0 4.4L4.2 14.3 2 15.5 12 21l10-5.5-2.2-1.2-7.8 4.3z" />
+        </svg>
+        <span className="text-[16px] font-semibold tracking-tight">
+          Leadpages<sup className="text-[8px] ml-0.5">®</sup>
+        </span>
+      </span>
+    ),
+  },
+  {
+    name: "Framer",
+    render: () => (
+      <span className="inline-flex items-center gap-2">
+        <svg viewBox="0 0 16 24" fill="currentColor" className="h-5 w-3.5 shrink-0" aria-hidden>
+          <path d="M0 0h16v8H8L0 0zm0 8h8l8 8H0V8zm0 8h8v8l-8-8z" />
+        </svg>
+        <span className="text-[16px] font-semibold tracking-tight">Framer</span>
+      </span>
+    ),
+  },
+  {
+    name: "Stacker",
+    render: () => (
+      <span className="inline-flex items-center gap-2">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="size-5 shrink-0" aria-hidden>
+          <polygon points="12,2 21,7 21,17 12,22 3,17 3,7" />
+          <polyline points="3,7 12,12 21,7" />
+          <polyline points="3,17 12,12 21,17" />
+          <line x1="12" y1="2" x2="12" y2="12" />
+        </svg>
+        <span className="text-[16px] font-semibold tracking-tight">Stacker</span>
+      </span>
+    ),
+  },
+  {
+    name: "unbounce",
+    render: () => (
+      <span className="inline-flex items-center gap-2">
+        <svg viewBox="0 0 24 24" fill="currentColor" className="size-5 shrink-0" aria-hidden>
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2.4 14.2c-1.8 0-3.1-1.3-3.1-3.4V8.5h2.2v4.1c0 1 .5 1.6 1.3 1.6.9 0 1.4-.6 1.4-1.6V8.5h2.2v4.3c0 2.1-1.3 3.4-4 3.4zm6.3-1.1l-1.9 1.9v-8.5l1.9-1.9v8.5z" />
+        </svg>
+        <span className="text-[16px] font-bold tracking-tight">unbounce</span>
+      </span>
+    ),
+  },
+];
+
+function TechnicianAvatar({
+  variant = "orange-helmet",
+  className,
+}: {
+  variant?: "orange-helmet" | "yellow-helmet" | "white-helmet" | "blue-vest" | "john";
+  className?: string;
+}) {
+  const palette = {
+    "orange-helmet": {
+      bg: "#FDE8D7",
+      shirt: "#EC6C1C",
+      helmet: "#F59E0B",
+      skin: "#F3C6A5",
+      hair: "#4A2E1B",
+    },
+    "yellow-helmet": {
+      bg: "#FEF3C7",
+      shirt: "#EA580C",
+      helmet: "#FACC15",
+      skin: "#F5CFAF",
+      hair: "#3B2416",
+    },
+    "white-helmet": {
+      bg: "#FFEAD5",
+      shirt: "#F97316",
+      helmet: "#FFFFFF",
+      skin: "#E8B796",
+      hair: "#291A10",
+    },
+    "blue-vest": {
+      bg: "#E0F2FE",
+      shirt: "#2563EB",
+      helmet: "#F59E0B",
+      skin: "#F2C4A0",
+      hair: "#3E2723",
+    },
+    john: {
+      bg: "#FED7AA",
+      shirt: "#EA580C",
+      helmet: "none",
+      skin: "#F3C6A5",
+      hair: "#271811",
+    },
+  }[variant];
+
+  return (
+    <svg viewBox="0 0 64 64" fill="none" className={className} aria-hidden>
+      <rect width="64" height="64" rx="14" fill={palette.bg} />
+      {/* Shoulders / Shirt */}
+      <path
+        d="M12 64c0-11.046 8.954-18 20-18s20 6.954 20 18H12z"
+        fill={palette.shirt}
+      />
+      {/* Neck */}
+      <rect x="27" y="38" width="10" height="10" rx="4" fill={palette.skin} />
+      {/* Head */}
+      <circle cx="32" cy="30" r="12" fill={palette.skin} />
+      {/* Hair */}
+      <path
+        d="M20 28c0-7.18 5.373-13 12-13s12 5.82 12 13c0-3.5-3.5-5.5-12-5.5S20 24.5 20 28z"
+        fill={palette.hair}
+      />
+      {/* Helmet */}
+      {palette.helmet !== "none" && (
+        <>
+          <path
+            d="M19 25c0-7.5 5.82-13 13-13s13 5.5 13 13H19z"
+            fill={palette.helmet}
+          />
+          <rect x="17" y="23" width="30" height="3.5" rx="1.75" fill={palette.helmet} />
+        </>
+      )}
+      {/* Eyes & Smile */}
+      <circle cx="28" cy="30.5" r="1.4" fill="#27272A" />
+      <circle cx="36" cy="30.5" r="1.4" fill="#27272A" />
+      <path
+        d="M28.5 34.5c1.8 1.6 5.2 1.6 7 0"
+        stroke="#7C2D12"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+ * Data
+ * â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+
+const SPECIALISTS = [
+  {
+    name: "Mila Olivia",
+    role: "AC Technician",
+    rating: "5.0",
+    variant: "yellow-helmet" as const,
+  },
+  {
+    name: "Ava Luna",
+    role: "AC Specialist",
+    rating: "5.0",
+    variant: "orange-helmet" as const,
+  },
+  {
+    name: "Liam Asher",
+    role: "HVAC Engineer",
+    rating: "5.0",
+    variant: "blue-vest" as const,
+  },
+  {
+    name: "Lucas Ezra",
+    role: "AC Specialist",
+    rating: "5.0",
+    variant: "white-helmet" as const,
+  },
+];
+
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+ * Main Preview Component
+ * â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+
+function HomioHeroPreview({
+  theme,
+  onToggleTheme,
+}: {
+  theme: "light" | "dark";
+  onToggleTheme?: (e: React.MouseEvent<HTMLElement>) => void;
+}) {
+  const isDark = theme === "dark";
+  const prefersReducedMotion = useReducedMotion();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeNav, setActiveNav] = useState("Home");
+  const [selectedSpecialist, setSelectedSpecialist] = useState("Ava Luna");
+  const [bookedService, setBookedService] = useState<string | null>(null);
+
+  const navItems = ["Home", "About Us", "Service", "Contact"];
+
+  useEffect(() => {
+    if (!bookedService) return;
+    const t = setTimeout(() => setBookedService(null), 2400);
+    return () => clearTimeout(t);
+  }, [bookedService]);
+
+  useEffect(() => {
+    if (prefersReducedMotion) return;
+    const id = setInterval(() => {
+      setSelectedSpecialist((prev) => {
+        const idx = SPECIALISTS.findIndex((s) => s.name === prev);
+        return SPECIALISTS[(idx + 1) % SPECIALISTS.length].name;
+      });
+    }, 2600);
+    return () => clearInterval(id);
+  }, [prefersReducedMotion]);
+
+  return (
+    <div
+      className={cn(
+        "@container relative w-full overflow-x-clip transition-colors duration-300",
+        isDark ? "bg-[#0E0B09] text-zinc-100" : "bg-[#FFF8F2] text-zinc-900",
+      )}
+    >
+      {/* Mobile / Tablet Navigation Drawer */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: prefersReducedMotion ? 0 : 0.2 }}
+              onClick={() => setMobileMenuOpen(false)}
+              className="@4xl:hidden absolute inset-0 z-40 bg-black/45 backdrop-blur-[2px]"
+            />
+            <motion.aside
+              aria-label="Mobile navigation"
+              initial={prefersReducedMotion ? false : { x: "-100%" }}
+              animate={{ x: 0 }}
+              exit={prefersReducedMotion ? undefined : { x: "-100%" }}
+              transition={
+                prefersReducedMotion
+                  ? { duration: 0 }
+                  : { duration: 0.32, ease: [0.16, 1, 0.3, 1] }
+              }
+              className={cn(
+                "@4xl:hidden absolute inset-y-0 left-0 z-50 w-64 border-r",
+                isDark
+                  ? "bg-[#16110E] border-white/10 text-zinc-100"
+                  : "bg-[#FFFBF7] border-orange-200/60 text-zinc-900",
+              )}
+            >
+              <div className="sticky top-0 flex h-[500px] max-h-screen flex-col justify-between p-5">
+                <div>
+                  <div className="flex items-center justify-between pb-4 border-b border-current/10">
+                    {/* Text-only Homio logo (no icon) */}
+                    <span className="text-[20px] font-extrabold tracking-tight text-[#EC6C1C]">
+                      Homio
+                    </span>
+                    <button
+                      type="button"
+                      aria-label="Close navigation menu"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="p-1 rounded-md opacity-70 hover:opacity-100 cursor-pointer"
+                    >
+                      <X className="size-4" />
+                    </button>
+                  </div>
+
+                  <nav className="mt-4 flex flex-col gap-1.5">
+                    {navItems.map((label) => (
+                      <button
+                        key={label}
+                        type="button"
+                        onClick={() => {
+                          setActiveNav(label);
+                          setMobileMenuOpen(false);
+                        }}
+                        className={cn(
+                          "flex items-center justify-between rounded-full px-3.5 py-2 text-left text-[13px] transition-colors cursor-pointer",
+                          activeNav === label
+                            ? "bg-[#EC6C1C] font-semibold text-white"
+                            : isDark
+                              ? "text-zinc-300 hover:bg-white/5"
+                              : "text-zinc-700 hover:bg-orange-100/60",
+                        )}
+                      >
+                        <span>{label}</span>
+                      </button>
+                    ))}
+                  </nav>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="inline-flex h-10 w-full items-center justify-center rounded-full bg-[#EC6C1C] hover:bg-[#d85f15] text-white text-[13px] font-semibold transition-colors cursor-pointer"
+                >
+                  Download App
+                </button>
+              </div>
+            </motion.aside>
+          </>
+        )}
+      </AnimatePresence>
+
+      {/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+       * 1. Header & Hero Section (matches reference layout)
+       * â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+      <div
+        className={cn(
+          "relative px-4 @sm:px-6 @lg:px-10 pt-5 @lg:pt-7 pb-0 overflow-hidden",
+          isDark
+            ? "bg-[radial-gradient(ellipse_80%_60%_at_50%_20%,rgba(236,108,28,0.14),transparent_70%)]"
+            : "bg-[radial-gradient(ellipse_90%_70%_at_50%_15%,#FFFDFB_0%,#FFF4EA_55%,#FFEFE1_100%)]",
+        )}
+      >
+        {/* Header Bar */}
+        <motion.header
+          initial={prefersReducedMotion ? false : { opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={
+            prefersReducedMotion
+              ? { duration: 0 }
+              : { duration: 0.45, ease: [0.16, 1, 0.3, 1] }
+          }
+          className="relative z-20 mx-auto max-w-5xl flex items-center justify-between gap-3"
+        >
+          {/* Left: Mobile Menu Trigger + Text-Only Logo ("Homio", no icon) */}
+          <div className="flex items-center gap-2.5 shrink-0">
+            <button
+              type="button"
+              aria-label="Open navigation menu"
+              onClick={() => setMobileMenuOpen(true)}
+              className={cn(
+                "@4xl:hidden flex size-8 items-center justify-center rounded-full transition-colors cursor-pointer",
+                isDark
+                  ? "bg-white/10 text-white hover:bg-white/15"
+                  : "bg-white text-zinc-800 hover:bg-orange-50",
+              )}
+            >
+              <Menu className="size-4" />
+            </button>
+
+            <span className="shrink-0 text-[22px] @sm:text-[24px] font-extrabold tracking-tight text-[#EC6C1C] select-none">
+              Homio
+            </span>
+          </div>
+
+          {/* Center: Floating Pill Nav with sliding active background */}
+          <nav
+            aria-label="Homio navigation"
+            className={cn(
+              "hidden @4xl:flex items-center gap-1 rounded-full p-1 transition-colors",
+              isDark ? "bg-[#1A1410]" : "bg-white/95",
+            )}
+          >
+            {navItems.map((label) => {
+              const active = activeNav === label;
+              return (
+                <button
+                  key={label}
+                  type="button"
+                  onClick={() => setActiveNav(label)}
+                  className={cn(
+                    "relative rounded-full px-4 py-1.5 text-[12px] font-medium transition-colors cursor-pointer",
+                    active
+                      ? "text-white"
+                      : isDark
+                        ? "text-zinc-300 hover:text-white"
+                        : "text-zinc-700 hover:text-zinc-950",
+                  )}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="homio-nav-active-pill"
+                      transition={
+                        prefersReducedMotion
+                          ? { duration: 0 }
+                          : { type: "spring", stiffness: 380, damping: 32 }
+                      }
+                      className="absolute inset-0 rounded-full bg-[#EC6C1C]"
+                    />
+                  )}
+                  <span className="relative z-10">{label}</span>
+                </button>
+              );
+            })}
+          </nav>
+
+          {/* Right: Theme Switcher + Download App CTA */}
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              aria-label={`Switch to ${isDark ? "light" : "dark"} theme`}
+              className={cn(
+                "flex size-8 items-center justify-center rounded-full transition-colors cursor-pointer",
+                isDark
+                  ? "bg-white/10 text-zinc-200 hover:bg-white/20"
+                  : "bg-white text-zinc-700 hover:bg-orange-50",
+              )}
+            >
+              {isDark ? <Moon className="size-3.5" /> : <Sun className="size-3.5" />}
+            </button>
+
+            <a
+              href="#download"
+              className="inline-flex h-9 items-center justify-center rounded-full bg-[#EC6C1C] hover:bg-[#d85f15] px-4 @sm:px-5 text-[12px] font-semibold text-white transition-colors"
+            >
+              Download App
+            </a>
+          </div>
+        </motion.header>
+
+        {/* Hero Copy + Store Badges */}
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={
+            prefersReducedMotion
+              ? { duration: 0 }
+              : { duration: 0.55, delay: 0.08, ease: [0.16, 1, 0.3, 1] }
+          }
+          className="relative z-10 mx-auto max-w-2xl pt-8 @lg:pt-11 text-center"
+        >
+          <h1
+            className={cn(
+              "text-[28px] @sm:text-[36px] @lg:text-[44px] font-semibold tracking-tight leading-[1.18]",
+              isDark ? "text-white" : "text-[#141414]",
+            )}
+          >
+            Your Trusted Partner for
+            <span className="mt-1.5 block">
+              <span className="relative inline-block pl-0.5 pr-6 py-0.5">
+                {/* Signature flaring orange-to-transparent highlight beam */}
+                <span
+                  aria-hidden
+                  className={cn(
+                    "pointer-events-none absolute inset-0 z-0",
+                    isDark
+                      ? "bg-[linear-gradient(90deg,rgba(236,108,28,0.88)_0%,rgba(236,108,28,0.42)_52%,rgba(236,108,28,0)_96%)]"
+                      : "bg-[linear-gradient(90deg,#F5934D_0%,rgba(247,170,115,0.58)_48%,rgba(253,229,208,0)_96%)]",
+                  )}
+                  style={{
+                    clipPath: "polygon(0 20%, 100% 2%, 100% 98%, 0 82%)",
+                  }}
+                />
+                <span className="relative z-10">Home Service</span>
+              </span>
+            </span>
+          </h1>
+
+          {/* App Store & Google Play Pills */}
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <button
+              type="button"
+              className={cn(
+                "inline-flex items-center gap-2.5 rounded-full px-5 py-2.5 text-left transition-transform hover:-translate-y-0.5 cursor-pointer",
+                isDark
+                  ? "bg-[#1C1815] text-white border border-white/15 hover:bg-[#241E1B]"
+                  : "bg-[#111111] text-white hover:bg-zinc-800",
+              )}
+            >
+              <AppleIcon className="size-5 shrink-0" />
+              <span className="leading-tight">
+                <span className="block text-[9px] text-zinc-300">Download on the</span>
+                <span className="block text-[12.5px] font-semibold tracking-tight">
+                  App store
+                </span>
+              </span>
+            </button>
+
+            <button
+              type="button"
+              className={cn(
+                "inline-flex items-center gap-2.5 rounded-full px-5 py-2.5 text-left transition-transform hover:-translate-y-0.5 cursor-pointer",
+                isDark
+                  ? "bg-[#1C1815] text-white border border-white/15 hover:bg-[#241E1B]"
+                  : "bg-[#111111] text-white hover:bg-zinc-800",
+              )}
+            >
+              <GooglePlayIcon className="size-5 shrink-0" />
+              <span className="leading-tight">
+                <span className="block text-[9px] text-zinc-300">Get it on</span>
+                <span className="block text-[12.5px] font-semibold tracking-tight">
+                  Google play
+                </span>
+              </span>
+            </button>
+          </div>
+        </motion.div>
+
+        {/* Hero Visual Stage: Center Phone + Floating UI Cards */}
+        <div className="relative mx-auto mt-8 @lg:mt-10 max-w-5xl h-[330px] @sm:h-[360px] @4xl:h-[390px]">
+          {/* Center iPhone Mockup */}
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={
+              prefersReducedMotion
+                ? { duration: 0 }
+                : { duration: 0.65, delay: 0.14, ease: [0.16, 1, 0.3, 1] }
+            }
+            className={cn(
+              "relative mx-auto w-[275px] @sm:w-[300px] h-full rounded-t-[42px] border-t-[8px] border-x-[8px] p-3.5 overflow-hidden",
+              isDark
+                ? "border-[#2D2622] bg-[#161210]"
+                : "border-[#18181B] bg-[#FAF8F6]",
+            )}
+          >
+            {/* Status Bar + Dynamic Island */}
+            <div className="flex items-center justify-between px-2 pt-0.5 text-[10px] font-semibold">
+              <span>9:41</span>
+              <div className="h-4 w-20 rounded-full bg-[#111111]" />
+              <div className="flex items-center gap-1 opacity-80">
+                <span className="inline-block h-2 w-3 rounded-[2px] border border-current" />
+              </div>
+            </div>
+
+            {/* App Top Welcome Row */}
+            <div className="mt-4 flex items-center justify-end gap-2">
+              <div
+                className={cn(
+                  "flex items-center gap-2 rounded-full pl-2 pr-1.5 py-1",
+                  isDark ? "bg-white/5" : "bg-[#FFF1E6]",
+                )}
+              >
+                <span className="flex size-5 items-center justify-center rounded-full bg-[#EC6C1C]/15 text-[#EC6C1C]">
+                  <LayoutGrid className="size-3" />
+                </span>
+                <span className="text-[9px] leading-tight">
+                  <span className="block opacity-60">Welcome</span>
+                  <span className="font-semibold">John</span>
+                </span>
+                <TechnicianAvatar variant="john" className="size-6 rounded-full" />
+              </div>
+            </div>
+
+            {/* App Heading */}
+            <div className="mt-3 px-1">
+              <p className="text-[16px] font-semibold leading-snug tracking-tight">
+                All your services
+                <br />
+                in one place
+              </p>
+            </div>
+
+            {/* Search Input */}
+            <div className="mt-3 flex items-center gap-1.5">
+              <div
+                className={cn(
+                  "flex flex-1 items-center gap-2 rounded-full px-3 py-2 text-[10px]",
+                  isDark
+                    ? "bg-white/8 text-zinc-400"
+                    : "bg-white text-zinc-500",
+                )}
+              >
+                <Search className="size-3.5 shrink-0 opacity-60" />
+                <span className="flex-1 truncate">Your search</span>
+                <Mic className="size-3.5 shrink-0 opacity-60" />
+              </div>
+              <span
+                className={cn(
+                  "flex size-8 items-center justify-center rounded-full",
+                  isDark
+                    ? "bg-white/8 text-zinc-300"
+                    : "bg-white text-zinc-700",
+                )}
+              >
+                <SlidersHorizontal className="size-3.5" />
+              </span>
+            </div>
+
+            {/* Category Row */}
+            <div className="mt-4 flex items-center justify-between px-1 text-[11px]">
+              <span className="font-semibold">Category</span>
+              <span className="text-[10px] opacity-60">See all</span>
+            </div>
+
+            <div className="mt-2.5 grid grid-cols-3 gap-2">
+              {[
+                { label: "Cleaning", bg: "from-amber-100 to-orange-50", darkBg: "from-amber-950/60 to-orange-950/40", icon: Sparkles },
+                { label: "AC Repair", bg: "from-orange-100 to-amber-50", darkBg: "from-orange-950/60 to-amber-950/40", icon: ThermometerSnowflake },
+                { label: "Appliance", bg: "from-sky-100 to-blue-50", darkBg: "from-sky-950/60 to-blue-950/40", icon: Wrench },
+              ].map((cat) => {
+                const Icon = cat.icon;
+                return (
+                  <div
+                    key={cat.label}
+                    className={cn(
+                      "rounded-xl p-2.5 bg-gradient-to-b flex flex-col items-center justify-center gap-1.5 h-20",
+                      isDark ? cat.darkBg : cat.bg,
+                    )}
+                  >
+                    <Icon className="size-5 text-[#EC6C1C]" />
+                    <span className="text-[9.5px] font-medium">{cat.label}</span>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Bottom Phone Fade */}
+            <div
+              aria-hidden
+              className={cn(
+                "pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t",
+                isDark
+                  ? "from-[#0E0B09] via-[#0E0B09]/70 to-transparent"
+                  : "from-[#FFEFE1] via-[#FFEFE1]/70 to-transparent",
+              )}
+            />
+          </motion.div>
+
+          {/* Floating Card 1 (Top-Left): Leslie Alexander AC Installation expert */}
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, x: -16 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={
+              prefersReducedMotion
+                ? { duration: 0 }
+                : { duration: 0.6, delay: 0.25, ease: [0.16, 1, 0.3, 1] }
+            }
+            className={cn(
+              "hidden @lg:flex items-center gap-3 absolute left-2 @4xl:left-[8%] top-8 @4xl:top-10 z-20 w-[265px] rounded-2xl p-2.5",
+              isDark ? "bg-[#1D1714]/95" : "bg-white/95",
+            )}
+          >
+            <TechnicianAvatar
+              variant="orange-helmet"
+              className="size-14 shrink-0 rounded-xl"
+            />
+            <div className="min-w-0 flex-1">
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <p className="truncate text-[12px] font-semibold">
+                    Leslie Alexander
+                  </p>
+                  <p className="truncate text-[9.5px] opacity-65">
+                    AC Installation expert
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setBookedService("Leslie Alexander")}
+                  className="shrink-0 rounded-full bg-[#EC6C1C] hover:bg-[#d85f15] px-2.5 py-0.5 text-[10px] font-semibold text-white transition-colors cursor-pointer"
+                >
+                  {bookedService === "Leslie Alexander" ? "Added" : "Add"}
+                </button>
+              </div>
+              <div className="mt-2 flex items-center justify-between text-[10px]">
+                <span className="font-semibold">
+                  $90.00{" "}
+                  <span className="font-normal opacity-60">(Total)</span>
+                </span>
+                <span className="inline-flex items-center gap-1 font-semibold">
+                  <Star className="size-3 fill-amber-400 text-amber-400" />
+                  5.0{" "}
+                  <span className="font-normal opacity-60">(2k Reviews)</span>
+                </span>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Floating Card 2 (Bottom-Left): 4.9 Rating Pill */}
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={
+              prefersReducedMotion
+                ? { duration: 0 }
+                : { duration: 0.55, delay: 0.35, ease: [0.16, 1, 0.3, 1] }
+            }
+            className={cn(
+              "hidden @lg:flex items-center gap-2.5 absolute left-8 @4xl:left-[12%] bottom-10 z-20 rounded-full px-4 py-2",
+              isDark ? "bg-[#1D1714]/95" : "bg-white/95",
+            )}
+          >
+            <span className="flex size-7 items-center justify-center rounded-full bg-[#FFF2E6] text-[#EC6C1C]">
+              <Star className="size-3.5" />
+            </span>
+            <span className="leading-tight">
+              <span className="block text-[11px] font-bold">4.9</span>
+              <span className="block text-[9.5px] opacity-65">Rating</span>
+            </span>
+          </motion.div>
+
+          {/* Floating Card 3 (Top-Right): 4 Specialist Avatars Row with sliding active background */}
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, x: 16 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={
+              prefersReducedMotion
+                ? { duration: 0 }
+                : { duration: 0.6, delay: 0.28, ease: [0.16, 1, 0.3, 1] }
+            }
+            className="hidden @lg:flex items-center gap-2.5 absolute right-2 @4xl:right-[5%] top-6 @4xl:top-8 z-20"
+          >
+            {SPECIALISTS.map((sp) => {
+              const isSelected = selectedSpecialist === sp.name;
+              return (
+                <button
+                  key={sp.name}
+                  type="button"
+                  onClick={() => setSelectedSpecialist(sp.name)}
+                  className={cn(
+                    "relative flex flex-col items-center rounded-full px-2 py-2.5 w-[64px] text-center transition-transform cursor-pointer",
+                    isSelected
+                      ? "scale-105"
+                      : isDark
+                        ? "bg-[#1A1512]/90 hover:bg-[#221B17]"
+                        : "bg-white/95 hover:bg-white",
+                  )}
+                >
+                  {isSelected && (
+                    <motion.span
+                      layoutId="homio-specialist-active-bg"
+                      transition={
+                        prefersReducedMotion
+                          ? { duration: 0 }
+                          : { type: "spring", stiffness: 320, damping: 28 }
+                      }
+                      className={cn(
+                        "absolute inset-0 rounded-full ring-2 ring-[#EC6C1C]",
+                        isDark
+                          ? "bg-[#2A1A10]"
+                          : "bg-gradient-to-b from-[#FFE6D1] to-white",
+                      )}
+                    />
+                  )}
+                  <TechnicianAvatar
+                    variant={sp.variant}
+                    className="relative z-10 size-10 rounded-full"
+                  />
+                  <span className="relative z-10 mt-1.5 text-[8.5px] font-semibold leading-tight truncate w-full">
+                    {sp.name}
+                  </span>
+                  <span className="relative z-10 text-[7px] opacity-60 truncate w-full">
+                    {sp.role}
+                  </span>
+                  <span className="relative z-10 mt-1 inline-flex items-center gap-0.5 text-[7.5px] font-semibold">
+                    <Star className="size-2.5 fill-amber-400 text-amber-400" />
+                    {sp.rating}
+                  </span>
+                </button>
+              );
+            })}
+          </motion.div>
+
+          {/* Floating Card 4 (Bottom-Right): Welcome John Pill */}
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={
+              prefersReducedMotion
+                ? { duration: 0 }
+                : { duration: 0.55, delay: 0.38, ease: [0.16, 1, 0.3, 1] }
+            }
+            className={cn(
+              "hidden @lg:flex items-center gap-3 absolute right-6 @4xl:right-[10%] bottom-12 z-20 rounded-full pl-2.5 pr-2 py-1.5",
+              isDark ? "bg-[#1D1714]/95" : "bg-white/95",
+            )}
+          >
+            <span className="flex size-8 items-center justify-center rounded-full bg-[#FFF2E6] text-[#EC6C1C]">
+              <LayoutGrid className="size-4" />
+            </span>
+            <span className="leading-tight pr-1">
+              <span className="block text-[9.5px] opacity-65">Welcome</span>
+              <span className="block text-[11px] font-semibold">John</span>
+            </span>
+            <TechnicianAvatar variant="john" className="size-8 rounded-full" />
+          </motion.div>
+        </div>
+
+        {/* Full-width bottom gradient blending hero & phone into logo marquee */}
+        <div
+          aria-hidden
+          className={cn(
+            "pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t z-10",
+            isDark ? "from-[#0E0B09] to-transparent" : "from-white to-transparent",
+          )}
+        />
+      </div>
+
+      {/* ─────────────────────────────────────────────────────────────────────
+       * 2. Infinite Slow Right-to-Left Partner Logo Marquee
+       * ───────────────────────────────────────────────────────────────────── */}
+      <section
+        aria-label="Trusted partners"
+        className={cn(
+          "py-9 @lg:py-11 overflow-hidden transition-colors",
+          isDark ? "bg-[#0E0B09]" : "bg-white",
+        )}
+      >
+        <div className="relative mx-auto max-w-5xl overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+          <motion.div
+            animate={prefersReducedMotion ? undefined : { x: ["0%", "-50%"] }}
+            transition={
+              prefersReducedMotion
+                ? undefined
+                : { duration: 42, ease: "linear", repeat: Infinity }
+            }
+            className={cn(
+              "flex w-max items-center",
+              isDark ? "text-zinc-400" : "text-[#737373]",
+            )}
+          >
+            {[0, 1].map((dup) => (
+              <div
+                key={dup}
+                aria-hidden={dup === 1 || undefined}
+                className="flex shrink-0 items-center gap-12 @lg:gap-16 pr-12 @lg:pr-16"
+              >
+                {PARTNER_LOGOS.map((logo) => (
+                  <div
+                    key={`${dup}-${logo.name}`}
+                    className="shrink-0 opacity-85 hover:opacity-100 transition-opacity select-none"
+                  >
+                    {logo.render()}
+                  </div>
+                ))}
+              </div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+const HOMIO_PAGES: TemplatePreviewTab[] = [
+  {
+    id: "home",
+    label: "Home",
+    path: "/",
+    render: (theme, onToggleTheme) => (
+      <HomioHeroPreview theme={theme} onToggleTheme={onToggleTheme} />
+    ),
+  },
+];
+
+export function HomioTemplateView() {
+  return (
+    <TemplatePage
+      category="Home Services & App"
+      tier="Free"
+      isNew
+      title="Homio"
+      description="A warm, conversion-focused landing page template for an on-demand home service mobile app, featuring a clean text-only logo, pill navbar, highlighted hero headline, and phone mockup with floating specialist cards."
+      demoDomain="https://homio.vercel.app"
+      pages={HOMIO_PAGES}
+      whatYouGet={{
+        description:
+          "The full source code of the Homio landing page in the preview, built as a clean Next.js project you can customize and deploy.",
+        techStack: [
+          { name: "Next.js", version: "16", iconKey: "nextjs" },
+          { name: "React", version: "19", iconKey: "react" },
+          { name: "Tailwind CSS", version: "v4", iconKey: "tailwind" },
+          { name: "TypeScript", iconKey: "typescript" },
+          { name: "Motion", iconKey: "motion" },
+          { name: "MDX", iconKey: "mdx" },
+        ],
+        features: [
+          "Warm cream & orange aesthetic with text-only Homio brand header and pill navbar",
+          "Hero section with tapered highlight bar, App Store / Google Play badges, and phone mockup",
+          "4 floating interactive specialist, booking, rating, and welcome cards",
+          "Light and dark theme support with built-in switcher",
+          "Motion-safe animations respecting reduced-motion settings",
+        ],
+      }}
+      pagesOverview={{
+        subtitle:
+          "A focused hero-first layout designed for both light and dark themes.",
+        items: [
+          {
+            id: "home",
+            number: "01",
+            path: "/#navbar",
+            title: "Header & Pill Navbar",
+            description:
+              "Text-only Homio logo, floating pill navigation with active orange indicator, theme toggle, and Download App CTA.",
+          },
+          {
+            id: "home",
+            number: "02",
+            path: "/#hero",
+            title: "Hero & Phone Showcase",
+            description:
+              "Highlighted headline, App Store & Google Play buttons, central mobile app preview, and floating pro cards.",
+          },
+        ],
+      }}
+      pricingSection={{
+        subtitle:
+          "Both are one payment, with every update to this template included.",
+        options: [
+          {
+            label: "This template",
+            badge: "Single license",
+            price: "$40",
+            description:
+              "The Homio hero template on its own, ready to customize and deploy.",
+            features: [
+              "Full Next.js 16 & React 19 source code",
+              "Pill Navbar & Hero with floating pro cards in light & dark",
+              "Commercial license for unlimited projects",
+              "Lifetime updates for this template",
+            ],
+            ctaLabel: "Buy for $40",
+          },
+          {
+            label: "All Access",
+            badge: "Best value",
+            price: "$80",
+            description:
+              "This template, every template to come, and every Pro block and component.",
+            features: [
+              "Everything in This template",
+              "Every future website template included",
+              "All Pro UI components & marketing blocks",
+              "Priority support & early-access drops",
+              "Unlimited commercial & client projects",
+            ],
+            ctaLabel: "Get All Access",
+            featured: true,
+          },
+        ],
+      }}
+      afterYouBuy={{
+        subtitle:
+          "You're taken to your downloads right after checkout. Come back any time with the email you bought with.",
+        steps: [
+          "Download the zip and unpack it.",
+          "Install and start it (Node.js 20.9 or newer).",
+          <span key="step-3">
+            Customize your brand in{" "}
+            <code className="rounded bg-foreground/[0.06] px-1.5 py-0.5 font-mono text-[12px] text-foreground">
+              lib/site.ts
+            </code>{" "}
+            and copy in{" "}
+            <code className="rounded bg-foreground/[0.06] px-1.5 py-0.5 font-mono text-[12px] text-foreground">
+              content/
+            </code>
+            .
+          </span>,
+        ],
+        terminalCommand: "npm install\nnpm run dev",
+      }}
+    />
+  );
+}
