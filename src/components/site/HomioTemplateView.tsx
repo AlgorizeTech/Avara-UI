@@ -3,8 +3,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
-  ArrowLeft,
-  ArrowRight,
   Bell,
   Check,
   CheckCircle2,
@@ -181,7 +179,7 @@ function TechnicianAvatar({
   const palette = {
     "orange-helmet": {
       bg: "#FDE8D7",
-      shirt: "#EC6C1C",
+      shirt: "var(--primary)",
       helmet: "#F59E0B",
       skin: "#F3C6A5",
       hair: "#4A2E1B",
@@ -266,7 +264,7 @@ function TestimonialQuoteIcon({
   prefersReducedMotion: boolean | null;
 }) {
   const strokeColor = active
-    ? "#EC6C1C"
+    ? "var(--primary)"
     : isDark
       ? "rgba(255,255,255,0.16)"
       : "#D4D4D8";
@@ -343,8 +341,8 @@ function HomioAnimatedLogo({
 
   const shimmerStyle = {
     backgroundImage: isDark
-      ? "linear-gradient(110deg, #EC6C1C 0%, #EC6C1C 38%, #FDE68A 50%, #EC6C1C 62%, #EC6C1C 100%)"
-      : "linear-gradient(110deg, #EC6C1C 0%, #EC6C1C 38%, #FDBA74 50%, #EC6C1C 62%, #EC6C1C 100%)",
+      ? "linear-gradient(110deg, var(--primary) 0%, var(--primary) 38%, color-mix(in oklab, var(--primary) 42%, white) 50%, var(--primary) 62%, var(--primary) 100%)"
+      : "linear-gradient(110deg, var(--primary) 0%, var(--primary) 38%, color-mix(in oklab, var(--primary) 45%, white) 50%, var(--primary) 62%, var(--primary) 100%)",
     backgroundSize: "220% 100%",
   };
 
@@ -387,7 +385,7 @@ function HomioAnimatedLogo({
         />
         <motion.path
           d={circlePath}
-          stroke="#EC6C1C"
+          stroke="var(--primary)"
           strokeWidth={3.8}
           strokeLinecap="round"
           initial={false}
@@ -424,7 +422,7 @@ function AnimatedGridIcon({
   prefersReducedMotion: boolean | null;
   className?: string;
 }) {
-  const baseGray = isDark ? "rgba(255,255,255,0.22)" : "#FDBA74";
+  const baseGray = isDark ? "rgba(255,255,255,0.22)" : "color-mix(in oklab, var(--primary) 45%, white)";
   const cells = [
     "M4 3 H9 A1 1 0 0 1 10 4 V9 A1 1 0 0 1 9 10 H4 A1 1 0 0 1 3 9 V4 A1 1 0 0 1 4 3 Z",
     "M15 3 H20 A1 1 0 0 1 21 4 V9 A1 1 0 0 1 20 10 H15 A1 1 0 0 1 14 9 V4 A1 1 0 0 1 15 3 Z",
@@ -449,7 +447,7 @@ function AnimatedGridIcon({
         <motion.path
           key={`draw-${idx}`}
           d={d}
-          stroke="#EC6C1C"
+          stroke="var(--primary)"
           initial={false}
           animate={
             prefersReducedMotion
@@ -520,32 +518,164 @@ function FooterSocialButton({
   );
 }
 
+/** Staggered word-by-word bounce wave entrance for CTA copy. */
+function BounceWaveText({
+  text,
+  prefersReducedMotion,
+  baseDelay = 0,
+  stepDelay = 0.055,
+}: {
+  text: string;
+  prefersReducedMotion: boolean | null;
+  baseDelay?: number;
+  stepDelay?: number;
+}) {
+  const words = text.split(" ");
+  return (
+    <>
+      {words.map((word, idx) => (
+        <span key={`${word}-${idx}`}>
+          <motion.span
+            initial={
+              prefersReducedMotion
+                ? false
+                : { opacity: 0, y: 18, scale: 0.9 }
+            }
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={
+              prefersReducedMotion
+                ? { duration: 0 }
+                : {
+                    type: "spring",
+                    stiffness: 420,
+                    damping: 13,
+                    mass: 0.75,
+                    delay: baseDelay + idx * stepDelay,
+                  }
+            }
+            className="inline-block"
+          >
+            {word}
+          </motion.span>
+          {idx < words.length - 1 ? " " : ""}
+        </span>
+      ))}
+    </>
+  );
+}
+
+/** Drawing + directional-glide animated arrow icon for slider navigation. */
+function AnimatedArrowIcon({
+  direction,
+  prefersReducedMotion,
+  className = "size-4",
+}: {
+  direction: "left" | "right";
+  prefersReducedMotion: boolean | null;
+  className?: string;
+}) {
+  const isLeft = direction === "left";
+  const nudge = isLeft ? -2.5 : 2.5;
+  const stemD = isLeft ? "M19 12H5" : "M5 12H19";
+  const headD = isLeft ? "M12 19l-7-7 7-7" : "M12 5l7 7-7 7";
+
+  return (
+    <motion.svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2.1}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden
+      animate={
+        prefersReducedMotion
+          ? undefined
+          : { x: [0, nudge, 0] }
+      }
+      transition={
+        prefersReducedMotion
+          ? { duration: 0 }
+          : {
+              duration: 2,
+              delay: isLeft ? 0 : 0.4,
+              ease: "easeInOut",
+              repeat: Infinity,
+            }
+      }
+    >
+      <path d={stemD} opacity={0.28} />
+      <path d={headD} opacity={0.28} />
+      <motion.path
+        d={stemD}
+        initial={false}
+        animate={
+          prefersReducedMotion
+            ? { pathLength: 1, opacity: 1 }
+            : { pathLength: [0.35, 1, 0.35], opacity: [0.7, 1, 0.7] }
+        }
+        transition={
+          prefersReducedMotion
+            ? { duration: 0 }
+            : {
+                duration: 2,
+                delay: isLeft ? 0 : 0.4,
+                ease: "easeInOut",
+                repeat: Infinity,
+              }
+        }
+      />
+      <motion.path
+        d={headD}
+        initial={false}
+        animate={
+          prefersReducedMotion
+            ? { pathLength: 1, opacity: 1 }
+            : { pathLength: [0.5, 1, 0.5], opacity: [0.75, 1, 0.75] }
+        }
+        transition={
+          prefersReducedMotion
+            ? { duration: 0 }
+            : {
+                duration: 2,
+                delay: isLeft ? 0.1 : 0.5,
+                ease: "easeInOut",
+                repeat: Infinity,
+              }
+        }
+      />
+    </motion.svg>
+  );
+}
+
 /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
  * Data
  * â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
 const SPECIALISTS = [
   {
-    name: "Mila Olivia",
-    role: "AC Technician",
+    name: "Nora Halden",
+    role: "HVAC Mechanic",
     rating: "5.0",
     variant: "yellow-helmet" as const,
   },
   {
-    name: "Ava Luna",
-    role: "AC Specialist",
+    name: "Maya Lin",
+    role: "Repair Expert",
     rating: "5.0",
     variant: "orange-helmet" as const,
   },
   {
-    name: "Liam Asher",
-    role: "HVAC Engineer",
+    name: "Owen Vance",
+    role: "System Expert",
     rating: "5.0",
     variant: "blue-vest" as const,
   },
   {
-    name: "Lucas Ezra",
-    role: "AC Specialist",
+    name: "Caleb Reid",
+    role: "Repair Expert",
     rating: "5.0",
     variant: "white-helmet" as const,
   },
@@ -553,39 +683,39 @@ const SPECIALISTS = [
 
 const TESTIMONIAL_ITEMS = [
   {
-    name: "Jane Cooper",
-    country: "Mongolia",
+    name: "Elena Vance",
+    country: "Portugal",
     variant: "blue-vest" as const,
     quote:
-      "Homio makes booking home services effortless. From plumbing and cleaning to appliance repair, reliable professionals arrive at my doorstep within minutes. It's fast, convenient, and gives me total peace of mind every time.",
+      "Homio keeps ordering home upkeep effortless. From drainage and sweeping to appliance fixing, verified technicians arrive at my threshold within minutes. It's brisk, practical, and gives me assured peace of mind every time.",
   },
   {
-    name: "Kathryn Murphy",
-    country: "Myanmar",
+    name: "Hannah Morales",
+    country: "Ireland",
     variant: "john" as const,
     quote:
-      "As a busy parent, saving time is essential. Homio makes it simple to schedule services like pest control and deep cleaning in just a few taps. With helpful reminders and easy service tracking, it's never been easier to manage home tasks without stress. It truly simplifies my routine.",
+      "As a working parent, saving time is critical. Homio makes it simple to arrange services like pest removal and full cleaning in just a few taps. With timely alerts and clear arrival tracking, it's never been simpler to handle home chores without worry. It truly streamlines my routine.",
   },
   {
-    name: "Ronald Richards",
-    country: "Netherlands",
+    name: "Marcus Sterling",
+    country: "Switzerland",
     variant: "yellow-helmet" as const,
     quote:
-      "I love the transparency with Homio — from reviews and real-time tracking to verified professionals. I know exactly what to expect, making it my go-to app for all home needs. Reliable every single time.",
+      "I value the clarity inside Homio — from ratings and live-map tracking to certified technicians. I know precisely what is coming, making it my main pick for all home tasks. Dependable every single time.",
   },
   {
-    name: "Courtney Henry",
-    country: "Canada",
+    name: "Natalie Brooks",
+    country: "Sweden",
     variant: "orange-helmet" as const,
     quote:
-      "Upfront flat pricing and live arrival updates took all the guesswork out of our seasonal HVAC tune-up. Everything was spotless when the pro finished.",
+      "Clear fixed quotes and live arrival tracking took all the uncertainty out of our annual HVAC visit. Everything looked spotless when our tech wrapped.",
   },
   {
-    name: "Devon Lane",
-    country: "United Kingdom",
+    name: "Julian Fox",
+    country: "Czech Republic",
     variant: "white-helmet" as const,
     quote:
-      "Booking an emergency plumber on a Sunday morning took less than two minutes. The live ETA map and instant digital receipt made the whole experience effortless.",
+      "Calling an urgent plumber on a Sunday morning took within three minutes. The live GPS tracker and instant digital invoice made the whole visit feel effortless.",
   },
 ];
 
@@ -606,7 +736,7 @@ function HomioHeroPreview({
   const [visibleSpecialistsCount, setVisibleSpecialistsCount] = useState(4);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeNav, setActiveNav] = useState("Home");
-  const [selectedSpecialist, setSelectedSpecialist] = useState("Ava Luna");
+  const [selectedSpecialist, setSelectedSpecialist] = useState("Maya Lin");
   const [bookedService, setBookedService] = useState<string | null>(null);
   const [activeProcessStep, setActiveProcessStep] = useState<1 | 2 | 3 | 4>(1);
   const [testimonialIndex, setTestimonialIndex] = useState(1);
@@ -649,15 +779,17 @@ function HomioHeroPreview({
 
   useEffect(() => {
     if (prefersReducedMotion || visibleSpecialistsCount <= 1) return;
+    const count = Math.max(1, visibleSpecialistsCount);
+    const activeList = SPECIALISTS.slice(0, count);
     const id = setInterval(() => {
       setSelectedSpecialist((prev) => {
-        const idx = visibleSpecialists.findIndex((s) => s.name === prev);
-        const nextIdx = idx === -1 ? 0 : (idx + 1) % visibleSpecialists.length;
-        return visibleSpecialists[nextIdx].name;
+        const idx = activeList.findIndex((s) => s.name === prev);
+        const nextIdx = idx === -1 ? 0 : (idx + 1) % activeList.length;
+        return activeList[nextIdx].name;
       });
     }, 5200);
     return () => clearInterval(id);
-  }, [prefersReducedMotion, visibleSpecialists, visibleSpecialistsCount]);
+  }, [prefersReducedMotion, visibleSpecialistsCount]);
 
   useEffect(() => {
     if (prefersReducedMotion) return;
@@ -671,7 +803,7 @@ function HomioHeroPreview({
     <div
       className={cn(
         "@container relative w-full overflow-x-clip transition-colors duration-300",
-        isDark ? "bg-[#0E0B09] text-zinc-100" : "bg-[#FFF8F2] text-zinc-900",
+        isDark ? "bg-[#0E0B09] text-zinc-100" : "bg-[color-mix(in_oklab,var(--primary)_4%,white)] text-zinc-900",
       )}
     >
       {/* Mobile / Tablet Navigation Drawer */}
@@ -700,7 +832,7 @@ function HomioHeroPreview({
                 "@4xl:hidden absolute inset-y-0 left-0 z-50 w-64 border-r",
                 isDark
                   ? "bg-[#16110E] border-white/10 text-zinc-100"
-                  : "bg-[#FFFBF7] border-orange-200/60 text-zinc-900",
+                  : "bg-[color-mix(in_oklab,var(--primary)_3%,white)] border-orange-200/60 text-zinc-900",
               )}
             >
               <div className="sticky top-0 flex h-[500px] max-h-screen flex-col justify-between p-5">
@@ -734,7 +866,7 @@ function HomioHeroPreview({
                         className={cn(
                           "flex items-center justify-between rounded-full px-3.5 py-2 text-left text-[13px] transition-colors cursor-pointer",
                           activeNav === label
-                            ? "bg-[#EC6C1C] font-semibold text-white"
+                            ? "bg-primary font-semibold text-white"
                             : isDark
                               ? "text-zinc-300 hover:bg-white/5"
                               : "text-zinc-700 hover:bg-orange-100/60",
@@ -749,7 +881,7 @@ function HomioHeroPreview({
                 <button
                   type="button"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="inline-flex h-10 w-full items-center justify-center rounded-full bg-[#EC6C1C] hover:bg-[#d85f15] text-white text-[13px] font-semibold transition-colors cursor-pointer"
+                  className="inline-flex h-10 w-full items-center justify-center rounded-full bg-primary hover:bg-primary/90 text-white text-[13px] font-semibold transition-colors cursor-pointer"
                 >
                   Download App
                 </button>
@@ -766,8 +898,8 @@ function HomioHeroPreview({
         className={cn(
           "relative px-4 @sm:px-6 @lg:px-10 pt-5 @lg:pt-7 pb-0 overflow-hidden",
           isDark
-            ? "bg-[radial-gradient(ellipse_80%_60%_at_50%_20%,rgba(236,108,28,0.14),transparent_70%)]"
-            : "bg-[radial-gradient(ellipse_90%_70%_at_50%_15%,#FFFDFB_0%,#FFF4EA_55%,#FFEFE1_100%)]",
+            ? "bg-[radial-gradient(ellipse_80%_60%_at_50%_20%,color-mix(in_oklab,var(--primary)_14%,transparent),transparent_70%)]"
+            : "bg-[radial-gradient(ellipse_90%_70%_at_50%_15%,#FFFFFF_0%,color-mix(in_oklab,var(--primary)_8%,white)_55%,color-mix(in_oklab,var(--primary)_10%,white)_100%)]",
         )}
       >
         {/* Header Bar */}
@@ -836,7 +968,7 @@ function HomioHeroPreview({
                           ? { duration: 0 }
                           : { type: "spring", stiffness: 380, damping: 32 }
                       }
-                      className="absolute inset-0 rounded-full bg-[#EC6C1C]"
+                      className="absolute inset-0 rounded-full bg-primary"
                     />
                   )}
                   <span className="relative z-10">{label}</span>
@@ -863,7 +995,7 @@ function HomioHeroPreview({
 
             <a
               href="#download"
-              className="inline-flex h-9 items-center justify-center rounded-full bg-[#EC6C1C] hover:bg-[#d85f15] px-4 @sm:px-5 text-[12px] font-semibold text-white transition-colors"
+              className="inline-flex h-9 items-center justify-center rounded-full bg-primary hover:bg-primary/90 px-4 @sm:px-5 text-[12px] font-semibold text-white transition-colors"
             >
               Download App
             </a>
@@ -879,7 +1011,7 @@ function HomioHeroPreview({
               ? { duration: 0 }
               : { duration: 0.55, delay: 0.08, ease: [0.16, 1, 0.3, 1] }
           }
-          className="relative z-10 mx-auto max-w-2xl pt-8 @lg:pt-11 text-center"
+          className="relative z-10 mx-auto max-w-2xl pt-14 @sm:pt-16 @lg:pt-20 text-center"
         >
           <h1
             className={cn(
@@ -887,7 +1019,7 @@ function HomioHeroPreview({
               isDark ? "text-white" : "text-[#141414]",
             )}
           >
-            Your Trusted Partner for
+            Modern Reliable Care for
             <span className="mt-2 block">
               <span className="relative inline-block pr-7 leading-[0.92]">
                 {/* Signature flaring orange-to-transparent highlight beam: flush with H on left, flaring out on right */}
@@ -896,14 +1028,14 @@ function HomioHeroPreview({
                   className={cn(
                     "pointer-events-none absolute -top-1 -bottom-3.5 left-0 right-0 z-0",
                     isDark
-                      ? "bg-[linear-gradient(90deg,rgba(236,108,28,0.88)_0%,rgba(236,108,28,0.42)_52%,rgba(236,108,28,0)_96%)]"
-                      : "bg-[linear-gradient(90deg,#F5934D_0%,rgba(247,170,115,0.58)_48%,rgba(253,229,208,0)_96%)]",
+                      ? "bg-[linear-gradient(90deg,color-mix(in_oklab,var(--primary)_88%,transparent)_0%,color-mix(in_oklab,var(--primary)_42%,transparent)_52%,transparent_96%)]"
+                      : "bg-[linear-gradient(90deg,color-mix(in_oklab,var(--primary)_86%,white)_0%,color-mix(in_oklab,var(--primary)_45%,transparent)_48%,transparent_96%)]",
                   )}
                   style={{
                     clipPath: "polygon(0 21%, 100% 0%, 100% 100%, 0 74%)",
                   }}
                 />
-                <span className="relative z-10">Home Service</span>
+                <span className="relative z-10">Home Comfort</span>
               </span>
             </span>
           </h1>
@@ -984,7 +1116,7 @@ function HomioHeroPreview({
                   isDark ? "bg-white/5" : "bg-[#FFF1E6]",
                 )}
               >
-                <span className="flex size-5 items-center justify-center rounded-full bg-[#EC6C1C]/15 text-[#EC6C1C]">
+                <span className="flex size-5 items-center justify-center rounded-full bg-primary/15 text-primary">
                   <AnimatedGridIcon
                     isDark={isDark}
                     prefersReducedMotion={prefersReducedMotion}
@@ -992,8 +1124,8 @@ function HomioHeroPreview({
                   />
                 </span>
                 <span className="text-[9px] leading-tight">
-                  <span className="block opacity-60">Welcome</span>
-                  <span className="font-semibold">John</span>
+                  <span className="block opacity-60">Morning</span>
+                  <span className="font-semibold">Ryan</span>
                 </span>
                 <TechnicianAvatar variant="john" className="size-6 rounded-full" />
               </div>
@@ -1002,9 +1134,9 @@ function HomioHeroPreview({
             {/* App Heading */}
             <div className="mt-6 px-1">
               <p className="text-[16px] font-semibold leading-snug tracking-tight">
-                All your services
+                Every home repair
                 <br />
-                in one place
+                at your door
               </p>
             </div>
 
@@ -1019,7 +1151,7 @@ function HomioHeroPreview({
                 )}
               >
                 <Search className="size-3.5 shrink-0 opacity-60" />
-                <span className="flex-1 truncate">Your search</span>
+                <span className="flex-1 truncate">Search pros</span>
                 <Mic className="size-3.5 shrink-0 opacity-60" />
               </div>
               <span
@@ -1055,7 +1187,7 @@ function HomioHeroPreview({
                       isDark ? cat.darkBg : cat.bg,
                     )}
                   >
-                    <Icon className="size-5 text-[#EC6C1C]" />
+                    <Icon className="size-5 text-primary" />
                     <span className="text-[9.5px] font-medium">{cat.label}</span>
                   </div>
                 );
@@ -1069,12 +1201,12 @@ function HomioHeroPreview({
                 "pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t",
                 isDark
                   ? "from-[#0E0B09] via-[#0E0B09]/70 to-transparent"
-                  : "from-[#FFEFE1] via-[#FFEFE1]/70 to-transparent",
+                  : "from-[color-mix(in_oklab,var(--primary)_10%,white)] via-[color-mix(in_oklab,var(--primary)_7%,transparent)] to-transparent",
               )}
             />
           </motion.div>
 
-          {/* Floating Card 1 (Top-Left): Leslie Alexander AC Installation expert */}
+          {/* Floating Card 1 (Top-Left): Camille Anderson Air Cooling specialist */}
           <motion.div
             initial={prefersReducedMotion ? false : { opacity: 0, x: -16 }}
             animate={{ opacity: 1, x: 0 }}
@@ -1086,8 +1218,8 @@ function HomioHeroPreview({
             className={cn(
               "hidden @lg:flex items-center gap-3 absolute left-1/2 -translate-x-[275px] @4xl:-translate-x-[325px] top-11 @4xl:top-13 z-20 w-[265px] rounded-2xl p-2.5",
               isDark
-                ? "bg-[#1D1714] shadow-[0_0_12px_rgba(236,108,28,0.03)]"
-                : "bg-white shadow-[0_0_12px_rgba(236,108,28,0.015)]",
+                ? "bg-[#1D1714] shadow-[0_0_12px_color-mix(in_oklab,var(--primary)_4%,transparent)]"
+                : "bg-white shadow-[0_0_12px_color-mix(in_oklab,var(--primary)_2%,transparent)]",
             )}
           >
             <TechnicianAvatar
@@ -1098,18 +1230,18 @@ function HomioHeroPreview({
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
                   <p className="truncate text-[12px] font-semibold">
-                    Leslie Alexander
+                    Camille Anderson
                   </p>
                   <p className="truncate text-[9.5px] opacity-65">
-                    AC Installation expert
+                    AC Retrofitting expert
                   </p>
                 </div>
                 <button
                   type="button"
-                  onClick={() => setBookedService("Leslie Alexander")}
-                  className="shrink-0 rounded-full bg-[#EC6C1C] hover:bg-[#d85f15] px-2.5 py-0.5 text-[10px] font-semibold text-white transition-colors cursor-pointer"
+                  onClick={() => setBookedService("Camille Anderson")}
+                  className="shrink-0 rounded-full bg-primary hover:bg-primary/90 px-2.5 py-0.5 text-[10px] font-semibold text-white transition-colors cursor-pointer"
                 >
-                  {bookedService === "Leslie Alexander" ? "Added" : "Add"}
+                  {bookedService === "Camille Anderson" ? "Added" : "Add"}
                 </button>
               </div>
               <div className="mt-2 flex items-center justify-between text-[10px]">
@@ -1140,7 +1272,7 @@ function HomioHeroPreview({
               isDark ? "bg-[#1D1714]" : "bg-white",
             )}
           >
-            <span className="flex size-7 items-center justify-center rounded-full bg-[#FFF2E6] text-[#EC6C1C]">
+            <span className="flex size-7 items-center justify-center rounded-full bg-[color-mix(in_oklab,var(--primary)_11%,white)] text-primary">
               <Star className="size-3.5" />
             </span>
             <span className="leading-tight">
@@ -1175,29 +1307,28 @@ function HomioHeroPreview({
                         : { duration: 1.15, ease: [0.22, 1, 0.36, 1] }
                     }
                     className={cn(
-                      "relative flex flex-col items-center rounded-full px-2 py-2.5 w-[64px] text-center cursor-pointer",
-                      !isSelected &&
-                        (isDark
-                          ? "bg-[#1A1512] hover:bg-[#221B17]"
-                          : "bg-white hover:bg-[#FFFBF7]"),
+                      "relative flex flex-col items-center rounded-full px-2 py-2.5 w-[64px] text-center cursor-pointer transition-colors",
+                      isDark
+                        ? "bg-[#1A1512] hover:bg-[#221B17]"
+                        : "bg-white hover:bg-[color-mix(in_oklab,var(--primary)_3%,white)]",
                     )}
                   >
-                    {isSelected && (
-                      <motion.span
-                        layoutId="homio-specialist-active-bg"
-                        transition={
-                          prefersReducedMotion
-                            ? { duration: 0 }
-                            : { duration: 1.15, ease: [0.22, 1, 0.36, 1] }
-                        }
-                        className={cn(
-                          "absolute inset-0 rounded-full ring-2 ring-[#EC6C1C]",
-                          isDark
-                            ? "bg-[#2A1A10]"
-                            : "bg-gradient-to-b from-[#FFE6D1] to-white",
-                        )}
-                      />
-                    )}
+                    <motion.span
+                      aria-hidden
+                      initial={false}
+                      animate={{ opacity: isSelected ? 1 : 0 }}
+                      transition={
+                        prefersReducedMotion
+                          ? { duration: 0 }
+                          : { duration: 0.7, ease: [0.22, 1, 0.36, 1] }
+                      }
+                      className={cn(
+                        "pointer-events-none absolute inset-0 rounded-full ring-2 ring-primary",
+                        isDark
+                          ? "bg-[#2A1A10]"
+                          : "bg-gradient-to-b from-[color-mix(in_oklab,var(--primary)_16%,white)] to-white",
+                      )}
+                    />
                     <TechnicianAvatar
                       variant={sp.variant}
                       className="relative z-10 size-10 rounded-full"
@@ -1232,7 +1363,7 @@ function HomioHeroPreview({
               isDark ? "bg-[#1D1714]" : "bg-white",
             )}
           >
-            <span className="flex size-8 items-center justify-center rounded-full bg-[#FFF2E6] text-[#EC6C1C]">
+            <span className="flex size-8 items-center justify-center rounded-full bg-[color-mix(in_oklab,var(--primary)_11%,white)] text-primary">
               <AnimatedGridIcon
                 isDark={isDark}
                 prefersReducedMotion={prefersReducedMotion}
@@ -1323,7 +1454,7 @@ function HomioHeroPreview({
             }
             className="@4xl:col-span-6"
           >
-            <div className="rounded-3xl bg-[#EC6C1C] pt-8 @lg:pt-10 px-5 @sm:px-8 pb-0 overflow-hidden flex justify-center">
+            <div className="rounded-3xl bg-primary pt-8 @lg:pt-10 px-5 @sm:px-8 pb-0 overflow-hidden flex justify-center">
               <motion.div
                 initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -1347,7 +1478,7 @@ function HomioHeroPreview({
                   <PhoneStatusIcons />
                 </div>
 
-                {/* App Header: < | My cart | Share */}
+                {/* App Header: < | My list | Share */}
                 <div className="mt-3 flex items-center justify-between px-1">
                   <span
                     className={cn(
@@ -1370,7 +1501,7 @@ function HomioHeroPreview({
 
                 {/* Cart Items List */}
                 <div className="mt-4 space-y-2.5">
-                  {/* Item 1: AC Check up (Checked) */}
+                  {/* Item 1: AC Unit fix (Checked) */}
                   <div
                     className={cn(
                       "rounded-2xl p-2 flex items-center gap-2.5",
@@ -1389,7 +1520,7 @@ function HomioHeroPreview({
                           </p>
                           <p className="text-[8.5px] opacity-60">Service</p>
                         </div>
-                        <span className="flex size-4 items-center justify-center rounded-full bg-[#EC6C1C] text-white shrink-0">
+                        <span className="flex size-4 items-center justify-center rounded-full bg-primary text-white shrink-0">
                           <Check className="size-2.5" strokeWidth={3} />
                         </span>
                       </div>
@@ -1400,7 +1531,7 @@ function HomioHeroPreview({
                             (Per hour)
                           </span>
                         </span>
-                        <span className="inline-flex items-center gap-0.5 rounded-full bg-[#FFF5EB] px-1.5 py-0.5 text-[8.5px] font-semibold text-zinc-900">
+                        <span className="inline-flex items-center gap-0.5 rounded-full bg-[color-mix(in_oklab,var(--primary)_8%,white)] px-1.5 py-0.5 text-[8.5px] font-semibold text-zinc-900">
                           <Star className="size-2.5 fill-amber-400 text-amber-400" />
                           5.0
                         </span>
@@ -1408,7 +1539,7 @@ function HomioHeroPreview({
                     </div>
                   </div>
 
-                  {/* Item 2: AC Regular service */}
+                  {/* Item 2: AC Routine checkup */}
                   <div
                     className={cn(
                       "rounded-2xl p-2 flex items-center gap-2.5",
@@ -1436,7 +1567,7 @@ function HomioHeroPreview({
                             (Per hour)
                           </span>
                         </span>
-                        <span className="inline-flex items-center gap-0.5 rounded-full bg-[#FFF5EB] px-1.5 py-0.5 text-[8.5px] font-semibold text-zinc-900">
+                        <span className="inline-flex items-center gap-0.5 rounded-full bg-[color-mix(in_oklab,var(--primary)_8%,white)] px-1.5 py-0.5 text-[8.5px] font-semibold text-zinc-900">
                           <Star className="size-2.5 fill-amber-400 text-amber-400" />
                           4.7
                         </span>
@@ -1510,8 +1641,8 @@ function HomioHeroPreview({
               className={cn(
                 "inline-flex items-center rounded-full px-4 py-1 text-[11px] font-semibold",
                 isDark
-                  ? "bg-[#EC6C1C]/15 text-[#EC6C1C]"
-                  : "bg-[#FFEAD8] text-[#EC6C1C]",
+                  ? "bg-primary/15 text-primary"
+                  : "bg-[color-mix(in_oklab,var(--primary)_14%,white)] text-primary",
               )}
             >
               About App
@@ -1523,13 +1654,13 @@ function HomioHeroPreview({
                 isDark ? "text-white" : "text-[#141414]",
               )}
             >
-              Smart and secure
-              <span className="block">home services</span>
+              Quick and simple
+              <span className="block">home upgrades</span>
             </h2>
 
             <p className="mt-3.5 text-[13px] leading-relaxed opacity-70 max-w-md">
-              Book verified home service experts for cleaning, repairs, beauty,
-              AC servicing, and more — all from your phone.
+              Hire certified local repair specialists for upkeep, fixing, lawns,
+              AC tune-ups, and more — all from your phone.
             </p>
 
             {/* 2 Numbered Feature Blocks */}
@@ -1537,13 +1668,13 @@ function HomioHeroPreview({
               {[
                 {
                   num: "1",
-                  title: "Fast & Easy Booking",
-                  desc: "Enjoy smooth, mobile-first booking with secure payments using Visa, Apple Pay, Google Pay.",
+                  title: "Easy & Quick Access",
+                  desc: "Enjoy smooth, mobile-ready scheduling with safe checkouts via Visa, Apple Pay, Google Pay.",
                 },
                 {
                   num: "2",
-                  title: "Available 24/7",
-                  desc: "Whether it's early morning or late evening, schedule services when it suits you best.",
+                  title: "Always On-Call",
+                  desc: "Whether it's early sunrise or late midnight, order technicians when it fits your day.",
                 },
               ].map((item, idx) => (
                 <motion.div
@@ -1562,7 +1693,7 @@ function HomioHeroPreview({
                   }
                 >
                   <div className="flex items-center gap-2.5">
-                    <span className="inline-flex size-6 items-center justify-center rounded-full bg-[#EC6C1C] text-[11px] font-bold text-white shrink-0">
+                    <span className="inline-flex size-6 items-center justify-center rounded-full bg-primary text-[11px] font-bold text-white shrink-0">
                       {item.num}
                     </span>
                     <h3 className="text-[15px] font-semibold tracking-tight">
@@ -1585,8 +1716,8 @@ function HomioHeroPreview({
       <div
         style={{
           background: isDark
-            ? "radial-gradient(ellipse 75% 50% at 50% 46%, rgba(236, 108, 28, 0.12), transparent 72%), #0E0B09"
-            : "radial-gradient(ellipse 80% 55% at 50% 46%, #FFF2E6 0%, #FFF8F2 48%, #FFFFFF 85%)",
+            ? "radial-gradient(ellipse 75% 50% at 50% 46%, color-mix(in oklab, var(--primary) 12%, transparent), transparent 72%), #0E0B09"
+            : "radial-gradient(ellipse 80% 55% at 50% 46%, color-mix(in oklab, var(--primary) 11%, white) 0%, color-mix(in oklab, var(--primary) 4%, white) 48%, #FFFFFF 85%)",
         }}
         className="transition-colors"
       >
@@ -1611,8 +1742,8 @@ function HomioHeroPreview({
               className={cn(
                 "inline-flex items-center rounded-full px-4 py-1 text-[11px] font-semibold",
                 isDark
-                  ? "bg-[#EC6C1C]/15 text-[#EC6C1C]"
-                  : "bg-[#FFEAD8] text-[#EC6C1C]",
+                  ? "bg-primary/15 text-primary"
+                  : "bg-[color-mix(in_oklab,var(--primary)_14%,white)] text-primary",
               )}
             >
               App Review
@@ -1624,20 +1755,20 @@ function HomioHeroPreview({
                 isDark ? "text-white" : "text-[#141414]",
               )}
             >
-              Effortless living with
-              <span className="block">trusted services</span>
+              Smarter living through
+              <span className="block">reliable experts</span>
             </h2>
 
             <p className="mt-4 text-[12.5px] @sm:text-[13px] leading-relaxed opacity-70 max-w-[340px]">
-              Our app connects you with skilled professionals for cleaning,
-              repairs, beauty, appliance servicing, and more. Whether it&apos;s
-              a last-minute fix or a scheduled task, get services delivered to
-              your doorstep with just a few.
+              Our service connects you with trained experts for sweeping,
+              upkeep, yards, appliance repairs, and more. Whether it&apos;s
+              an instant repair or a planned visit, get expert support delivered to
+              your front doorstep in minutes.
             </p>
 
             <a
               href="#download"
-              className="mt-6 inline-flex h-10 items-center justify-center rounded-full bg-[#EC6C1C] hover:bg-[#d85f15] px-6 text-[12px] font-semibold text-white transition-colors"
+              className="mt-6 inline-flex h-10 items-center justify-center rounded-full bg-primary hover:bg-primary/90 px-6 text-[12px] font-semibold text-white transition-colors"
             >
               Download App
             </a>
@@ -1675,17 +1806,17 @@ function HomioHeroPreview({
                     : { duration: 0.6, delay: 0.16, ease: [0.16, 1, 0.3, 1] }
                 }
                 className={cn(
-                  "mt-4 @sm:mt-0 @sm:absolute @sm:-left-[145px] @sm:-bottom-6 z-10 w-full @sm:w-[195px] rounded-2xl p-5 space-y-4",
+                  "mt-4 @sm:mt-0 @sm:absolute @sm:left-4 @4xl:-left-[145px] @sm:-bottom-6 z-10 w-full @sm:w-[195px] rounded-2xl p-4 @sm:p-5 grid grid-cols-3 gap-3 @sm:grid-cols-1 @sm:gap-4",
                   isDark
-                    ? "bg-[#1D1714] shadow-[0_12px_34px_rgba(236,108,28,0.18)]"
-                    : "bg-white shadow-[0_12px_34px_rgba(236,108,28,0.12)]",
+                    ? "bg-[#1D1714] shadow-[0_12px_34px_color-mix(in_oklab,var(--primary)_18%,transparent)]"
+                    : "bg-white shadow-[0_12px_34px_color-mix(in_oklab,var(--primary)_12%,transparent)]",
                 )}
               >
                 <div>
                   <p className="text-[20px] font-bold tracking-tight leading-none">
                     50,000+
                   </p>
-                  <p className="mt-1 text-[10.5px] opacity-65">Happy Users</p>
+                  <p className="mt-1 text-[10.5px] opacity-65">Loyal Users</p>
                 </div>
 
                 <div>
@@ -1693,7 +1824,7 @@ function HomioHeroPreview({
                     1200+
                   </p>
                   <p className="mt-1 text-[10.5px] opacity-65">
-                    Verified Service Providers
+                    Certified Home Technicians
                   </p>
                 </div>
 
@@ -1702,7 +1833,7 @@ function HomioHeroPreview({
                     4.9
                     <Star className="size-4 fill-amber-400 text-amber-400" />
                   </p>
-                  <p className="mt-1 text-[10.5px] opacity-65">Average Rating</p>
+                  <p className="mt-1 text-[10.5px] opacity-65">Overall Rating</p>
                 </div>
               </motion.div>
             </div>
@@ -1734,8 +1865,8 @@ function HomioHeroPreview({
               className={cn(
                 "inline-flex items-center rounded-full px-4 py-1 text-[11px] font-semibold",
                 isDark
-                  ? "bg-[#EC6C1C]/15 text-[#EC6C1C]"
-                  : "bg-[#FFEAD8] text-[#EC6C1C]",
+                  ? "bg-primary/15 text-primary"
+                  : "bg-[color-mix(in_oklab,var(--primary)_14%,white)] text-primary",
               )}
             >
               Service App
@@ -1747,13 +1878,13 @@ function HomioHeroPreview({
                 isDark ? "text-white" : "text-[#141414]",
               )}
             >
-              How Homio works from booking to payment
+              How Homio runs from request to checkout
             </h2>
 
             <p className="mx-auto mt-3 max-w-2xl text-[13px] @sm:text-[13.5px] opacity-65 leading-relaxed">
-              Choose a verified specialist, pick a time that fits your schedule,
-              and follow live arrival updates in one place—with upfront flat
-              pricing and effortless cashless checkout.
+              Select a certified technician, choose a slot that fits your routine,
+              and track live arrival updates in one screen—with clear fixed
+              pricing and effortless digital checkout.
             </p>
           </motion.div>
 
@@ -1764,13 +1895,13 @@ function HomioHeroPreview({
               {[
                 {
                   step: 1 as const,
-                  title: "Select a Service",
-                  desc: "Choose from cleaning, repairs, beauty, AC, and more personalized services designed to fit your daily home needs perfectly.",
+                  title: "Pick One Service",
+                  desc: "Pick from cleaning, plumbing, repairs, AC, and other tailored solutions crafted to suit your weekly living tasks smoothly.",
                 },
                 {
                   step: 2 as const,
-                  title: "Set Your Schedule",
-                  desc: "Select the date and time that suits you best. Enjoy flexible scheduling with daily availability to match your busy lifestyle.",
+                  title: "Pick Your Timings",
+                  desc: "Choose the date and hour that works for you. Enjoy seamless scheduling with open availability to match your current schedule.",
                 },
               ].map((item, idx) => {
                 const isActive = activeProcessStep === item.step;
@@ -1796,8 +1927,8 @@ function HomioHeroPreview({
                       "relative text-left rounded-2xl p-5 border transition-colors cursor-pointer",
                       isActive
                         ? isDark
-                          ? "bg-[#1D1612] border-[#EC6C1C]/70"
-                          : "bg-[#FFFBF7] border-[#EC6C1C]/70"
+                          ? "bg-[#1D1612] border-primary/70"
+                          : "bg-[color-mix(in_oklab,var(--primary)_3%,white)] border-primary/70"
                         : isDark
                           ? "bg-[#171310] border-white/10 hover:border-white/20"
                           : "bg-white border-zinc-200/80 hover:border-zinc-300",
@@ -1807,10 +1938,10 @@ function HomioHeroPreview({
                       className={cn(
                         "inline-flex size-7 items-center justify-center rounded-full text-[12px] font-bold transition-colors",
                         isActive
-                          ? "bg-[#EC6C1C] text-white"
+                          ? "bg-primary text-white"
                           : isDark
-                            ? "bg-[#EC6C1C]/20 text-[#EC6C1C]"
-                            : "bg-[#EC6C1C] text-white",
+                            ? "bg-primary/20 text-primary"
+                            : "bg-primary text-white",
                       )}
                     >
                       {item.step}
@@ -1838,25 +1969,25 @@ function HomioHeroPreview({
                   <span
                     className={cn(
                       "absolute top-0 left-0 right-1/2 h-[1.5px] transition-colors",
-                      activeProcessStep === 1 ? "bg-[#EC6C1C]" : "bg-[#EC6C1C]/45",
+                      activeProcessStep === 1 ? "bg-primary" : "bg-primary/45",
                     )}
                   />
                   {/* Bottom horizontal arm (from card 2 edge to vertical spine) */}
                   <span
                     className={cn(
                       "absolute bottom-0 left-0 right-1/2 h-[1.5px] transition-colors",
-                      activeProcessStep === 2 ? "bg-[#EC6C1C]" : "bg-[#EC6C1C]/45",
+                      activeProcessStep === 2 ? "bg-primary" : "bg-primary/45",
                     )}
                   />
                   {/* Vertical spine */}
-                  <span className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-[1.5px] bg-[#EC6C1C]/45" />
+                  <span className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-[1.5px] bg-primary/45" />
                   {/* Top corner dot ON vertical spine */}
                   <span
                     className={cn(
                       "absolute top-0 -translate-y-1/2 left-1/2 -translate-x-1/2 size-2.5 rounded-full transition-transform",
                       activeProcessStep === 1
-                        ? "bg-[#EC6C1C] scale-115"
-                        : "bg-[#EC6C1C]",
+                        ? "bg-primary scale-115"
+                        : "bg-primary",
                     )}
                   />
                   {/* Bottom corner dot ON vertical spine */}
@@ -1864,19 +1995,19 @@ function HomioHeroPreview({
                     className={cn(
                       "absolute bottom-0 translate-y-1/2 left-1/2 -translate-x-1/2 size-2.5 rounded-full transition-transform",
                       activeProcessStep === 2
-                        ? "bg-[#EC6C1C] scale-115"
-                        : "bg-[#EC6C1C]",
+                        ? "bg-primary scale-115"
+                        : "bg-primary",
                     )}
                   />
                   {/* Center stem (from vertical spine to phone left edge) */}
-                  <span className="absolute top-1/2 -translate-y-1/2 left-1/2 right-0 h-[1.5px] bg-[#EC6C1C]/55" />
+                  <span className="absolute top-1/2 -translate-y-1/2 left-1/2 right-0 h-[1.5px] bg-primary/55" />
                   {/* Center dot ON vertical spine */}
                   <span
                     className={cn(
                       "absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 size-2.5 rounded-full transition-transform",
                       activeProcessStep === 1 || activeProcessStep === 2
-                        ? "bg-[#EC6C1C] scale-115"
-                        : "bg-[#EC6C1C]",
+                        ? "bg-primary scale-115"
+                        : "bg-primary",
                     )}
                   />
                 </div>
@@ -1947,9 +2078,9 @@ function HomioHeroPreview({
                         )}
                       >
                         {activeProcessStep === 1 && <Share className="size-3" />}
-                        {activeProcessStep === 2 && <Clock className="size-3 text-[#EC6C1C]" />}
-                        {activeProcessStep === 3 && <Bell className="size-3 text-[#EC6C1C]" />}
-                        {activeProcessStep === 4 && <CreditCard className="size-3 text-[#EC6C1C]" />}
+                        {activeProcessStep === 2 && <Clock className="size-3 text-primary" />}
+                        {activeProcessStep === 3 && <Bell className="size-3 text-primary" />}
+                        {activeProcessStep === 4 && <CreditCard className="size-3 text-primary" />}
                       </motion.span>
                     </AnimatePresence>
                   </div>
@@ -2004,7 +2135,7 @@ function HomioHeroPreview({
                           )}
                         >
                           <div>
-                            <span className="block text-[7.5px] font-semibold text-[#EC6C1C] uppercase">
+                            <span className="block text-[7.5px] font-semibold text-primary uppercase">
                               AC Cover
                             </span>
                             <span className="text-[10px] font-medium">
@@ -2037,10 +2168,10 @@ function HomioHeroPreview({
                                 <div
                                   className={cn(
                                     "h-10 rounded-lg flex items-center justify-center",
-                                    isDark ? "bg-[#231B16]" : "bg-[#FFF3E8]",
+                                    isDark ? "bg-[#231B16]" : "bg-[color-mix(in_oklab,var(--primary)_10%,white)]",
                                   )}
                                 >
-                                  <Icon className="size-4 text-[#EC6C1C]" />
+                                  <Icon className="size-4 text-primary" />
                                 </div>
                                 <span className="mt-1 block text-[7.5px] opacity-75 truncate">
                                   {c.label}
@@ -2063,7 +2194,7 @@ function HomioHeroPreview({
                               delay: prefersReducedMotion ? 0 : 0.32,
                               ease: [0.16, 1, 0.3, 1],
                             }}
-                            className="mt-1.5 rounded-xl p-2.5 bg-gradient-to-r from-[#EC6C1C] to-[#F59E56] text-white"
+                            className="mt-1.5 rounded-xl p-2.5 bg-gradient-to-r from-primary to-[color-mix(in_oklab,var(--primary)_72%,white)] text-white"
                           >
                             <span className="inline-block rounded bg-white/20 px-1.5 py-0.5 text-[7px] font-medium">
                               Just for today
@@ -2110,7 +2241,7 @@ function HomioHeroPreview({
                               className={cn(
                                 "rounded-xl py-2.5 text-[10px]",
                                 d.active
-                                  ? "bg-[#EC6C1C] text-white font-semibold"
+                                  ? "bg-primary text-white font-semibold"
                                   : isDark
                                     ? "bg-white/6"
                                     : "bg-[#FAF8F6]",
@@ -2141,7 +2272,7 @@ function HomioHeroPreview({
                                 className={cn(
                                   "rounded-xl py-2.5 text-center text-[10px] font-medium",
                                   idx === 1
-                                    ? "bg-[#EC6C1C]/15 text-[#EC6C1C] font-semibold"
+                                    ? "bg-primary/15 text-primary font-semibold"
                                     : isDark
                                       ? "bg-white/6"
                                       : "bg-[#FAF8F6]",
@@ -2153,7 +2284,7 @@ function HomioHeroPreview({
                           )}
                         </div>
 
-                        <div className="mt-6 rounded-full bg-[#EC6C1C] py-2.5 text-center text-[11px] font-semibold text-white">
+                        <div className="mt-6 rounded-full bg-primary py-2.5 text-center text-[11px] font-semibold text-white">
                           Confirm Slot
                         </div>
                       </motion.div>
@@ -2172,7 +2303,7 @@ function HomioHeroPreview({
                           {[
                             {
                               title: "Pro Assigned",
-                              desc: "Leslie Alexander accepted your booking.",
+                              desc: "Camille Anderson accepted your booking.",
                               time: "Just now",
                               active: true,
                             },
@@ -2203,7 +2334,7 @@ function HomioHeroPreview({
                                 n.active
                                   ? isDark
                                     ? "bg-[#241811]"
-                                    : "bg-[#FFF3E8]"
+                                    : "bg-[color-mix(in_oklab,var(--primary)_10%,white)]"
                                   : isDark
                                     ? "bg-white/6"
                                     : "bg-[#FAF8F6]",
@@ -2211,7 +2342,7 @@ function HomioHeroPreview({
                             >
                               <div className="flex items-center justify-between text-[10px]">
                                 <span className="font-semibold">{n.title}</span>
-                                <span className="text-[#EC6C1C] font-medium">{n.time}</span>
+                                <span className="text-primary font-medium">{n.time}</span>
                               </div>
                               <p className="mt-1 text-[9px] opacity-70">{n.desc}</p>
                             </motion.div>
@@ -2243,7 +2374,7 @@ function HomioHeroPreview({
                           )}
                         >
                           <p className="text-[10px] opacity-65">Total Amount</p>
-                          <p className="mt-0.5 text-[20px] font-bold text-[#EC6C1C]">
+                          <p className="mt-0.5 text-[20px] font-bold text-primary">
                             $99.00
                           </p>
                           <p className="mt-1 text-[9px] opacity-65">
@@ -2267,7 +2398,7 @@ function HomioHeroPreview({
                                 className={cn(
                                   "flex items-center justify-between rounded-xl px-3 py-2.5 text-[10.5px] font-medium",
                                   idx === 0
-                                    ? "bg-[#EC6C1C]/15 text-[#EC6C1C] font-semibold"
+                                    ? "bg-primary/15 text-primary font-semibold"
                                     : isDark
                                       ? "bg-white/6"
                                       : "bg-[#FAF8F6]",
@@ -2280,7 +2411,7 @@ function HomioHeroPreview({
                           )}
                         </div>
 
-                        <div className="mt-4 rounded-full bg-[#EC6C1C] py-2.5 text-center text-[11px] font-semibold text-white">
+                        <div className="mt-4 rounded-full bg-primary py-2.5 text-center text-[11px] font-semibold text-white">
                           Pay Securely
                         </div>
                       </motion.div>
@@ -2303,25 +2434,25 @@ function HomioHeroPreview({
                   <span
                     className={cn(
                       "absolute top-0 left-1/2 right-0 h-[1.5px] transition-colors",
-                      activeProcessStep === 3 ? "bg-[#EC6C1C]" : "bg-[#EC6C1C]/45",
+                      activeProcessStep === 3 ? "bg-primary" : "bg-primary/45",
                     )}
                   />
                   {/* Bottom horizontal arm (from vertical spine to card 4 edge) */}
                   <span
                     className={cn(
                       "absolute bottom-0 left-1/2 right-0 h-[1.5px] transition-colors",
-                      activeProcessStep === 4 ? "bg-[#EC6C1C]" : "bg-[#EC6C1C]/45",
+                      activeProcessStep === 4 ? "bg-primary" : "bg-primary/45",
                     )}
                   />
                   {/* Vertical spine */}
-                  <span className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-[1.5px] bg-[#EC6C1C]/45" />
+                  <span className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-[1.5px] bg-primary/45" />
                   {/* Top corner dot ON vertical spine */}
                   <span
                     className={cn(
                       "absolute top-0 -translate-y-1/2 left-1/2 -translate-x-1/2 size-2.5 rounded-full transition-transform",
                       activeProcessStep === 3
-                        ? "bg-[#EC6C1C] scale-115"
-                        : "bg-[#EC6C1C]",
+                        ? "bg-primary scale-115"
+                        : "bg-primary",
                     )}
                   />
                   {/* Bottom corner dot ON vertical spine */}
@@ -2329,19 +2460,19 @@ function HomioHeroPreview({
                     className={cn(
                       "absolute bottom-0 translate-y-1/2 left-1/2 -translate-x-1/2 size-2.5 rounded-full transition-transform",
                       activeProcessStep === 4
-                        ? "bg-[#EC6C1C] scale-115"
-                        : "bg-[#EC6C1C]",
+                        ? "bg-primary scale-115"
+                        : "bg-primary",
                     )}
                   />
                   {/* Center stem (from phone right edge to vertical spine) */}
-                  <span className="absolute top-1/2 -translate-y-1/2 left-0 right-1/2 h-[1.5px] bg-[#EC6C1C]/55" />
+                  <span className="absolute top-1/2 -translate-y-1/2 left-0 right-1/2 h-[1.5px] bg-primary/55" />
                   {/* Center dot ON vertical spine */}
                   <span
                     className={cn(
                       "absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 size-2.5 rounded-full transition-transform",
                       activeProcessStep === 3 || activeProcessStep === 4
-                        ? "bg-[#EC6C1C] scale-115"
-                        : "bg-[#EC6C1C]",
+                        ? "bg-primary scale-115"
+                        : "bg-primary",
                     )}
                   />
                 </div>
@@ -2353,13 +2484,13 @@ function HomioHeroPreview({
               {[
                 {
                   step: 3 as const,
-                  title: "Get Notified",
-                  desc: "Get instant updates, live notifications, and helpful reminders — all before your trusted service professional arrives at your doorstep.",
+                  title: "Stay Updated",
+                  desc: "Track instant updates, live notices, and timely reminders — right before your verified repair technician approaches your home doorstep.",
                 },
                 {
                   step: 4 as const,
-                  title: "Pay Securely & Relax",
-                  desc: "Pay quickly and securely using Visa, Apple Pay, or Google Pay — ensuring a smooth, cashless experience every time you book.",
+                  title: "Settle Safely & Rest",
+                  desc: "Pay swiftly and securely with Visa, Apple Pay, or Google Pay — providing a clean, card-first checkout every time you order.",
                 },
               ].map((item, idx) => {
                 const isActive = activeProcessStep === item.step;
@@ -2385,14 +2516,14 @@ function HomioHeroPreview({
                       "relative text-left rounded-2xl p-5 border transition-colors cursor-pointer",
                       isActive
                         ? isDark
-                          ? "bg-[#1D1612] border-[#EC6C1C]/70"
-                          : "bg-[#FFFBF7] border-[#EC6C1C]/70"
+                          ? "bg-[#1D1612] border-primary/70"
+                          : "bg-[color-mix(in_oklab,var(--primary)_3%,white)] border-primary/70"
                         : isDark
                           ? "bg-[#171310] border-white/10 hover:border-white/20"
                           : "bg-white border-zinc-200/80 hover:border-zinc-300",
                     )}
                   >
-                    <span className="inline-flex size-7 items-center justify-center rounded-full bg-[#EC6C1C] text-[12px] font-bold text-white">
+                    <span className="inline-flex size-7 items-center justify-center rounded-full bg-primary text-[12px] font-bold text-white">
                       {item.step}
                     </span>
                     <h3 className="mt-3 text-[15px] font-semibold tracking-tight">
@@ -2418,8 +2549,8 @@ function HomioHeroPreview({
         className={cn(
           "px-4 @sm:px-6 @lg:px-10 py-16 @lg:py-22 overflow-hidden transition-colors",
           isDark
-            ? "bg-[radial-gradient(ellipse_75%_55%_at_50%_75%,rgba(236,108,28,0.12),transparent_70%)] bg-[#0E0B09]"
-            : "bg-[radial-gradient(ellipse_85%_60%_at_50%_75%,#FFF3E7_0%,#FFF9F4_50%,#FFFFFF_100%)]",
+            ? "bg-[radial-gradient(ellipse_75%_55%_at_50%_75%,color-mix(in_oklab,var(--primary)_12%,transparent),transparent_70%)] bg-[#0E0B09]"
+            : "bg-[radial-gradient(ellipse_85%_60%_at_50%_75%,color-mix(in_oklab,var(--primary)_9%,white)_0%,color-mix(in_oklab,var(--primary)_3%,white)_50%,#FFFFFF_100%)]",
         )}
       >
         <div className="mx-auto max-w-5xl">
@@ -2440,8 +2571,8 @@ function HomioHeroPreview({
                 className={cn(
                   "inline-flex items-center rounded-full px-4 py-1 text-[11px] font-semibold",
                   isDark
-                    ? "bg-[#EC6C1C]/15 text-[#EC6C1C]"
-                    : "bg-[#FFEAD8] text-[#EC6C1C]",
+                    ? "bg-primary/15 text-primary"
+                    : "bg-[color-mix(in_oklab,var(--primary)_14%,white)] text-primary",
                 )}
               >
                 Testimonial
@@ -2453,21 +2584,23 @@ function HomioHeroPreview({
                   isDark ? "text-white" : "text-[#141414]",
                 )}
               >
-                Loved by homeowners everywhere
+                Trusted by households globally
               </h2>
 
               <p className="mt-3 max-w-2xl text-[12.5px] @sm:text-[13px] opacity-65 leading-relaxed">
-                Real stories from households who rely on Homio every week for
-                vetted specialists, upfront flat pricing, live arrival tracking,
-                and effortless on-time care across every room.
+                Honest reviews from families who rely upon Homio every week for
+                skilled technicians, clear fixed pricing, live arrival updates,
+                and dependable prompt service in every house.
               </p>
             </motion.div>
 
             {/* Arrow Navigation Pills */}
             <div className="flex items-center gap-2.5 shrink-0">
-              <button
+              <motion.button
                 type="button"
                 aria-label="Previous testimonial"
+                whileHover={prefersReducedMotion ? undefined : { scale: 1.05 }}
+                whileTap={prefersReducedMotion ? undefined : { scale: 0.94 }}
                 onClick={() =>
                   setTestimonialIndex(
                     (prev) =>
@@ -2478,25 +2611,35 @@ function HomioHeroPreview({
                 className={cn(
                   "inline-flex h-9 w-14 items-center justify-center rounded-full transition-colors cursor-pointer",
                   isDark
-                    ? "bg-[#231B16] text-[#EC6C1C] hover:bg-[#2C221C]"
-                    : "bg-[#F4EBE3] text-[#EC6C1C] hover:bg-[#EADCD0]",
+                    ? "bg-[#231B16] text-primary hover:bg-[#2C221C]"
+                    : "bg-[color-mix(in_oklab,var(--primary)_12%,white)] text-primary hover:bg-[color-mix(in_oklab,var(--primary)_18%,white)]",
                 )}
               >
-                <ArrowLeft className="size-4" />
-              </button>
+                <AnimatedArrowIcon
+                  direction="left"
+                  prefersReducedMotion={prefersReducedMotion}
+                  className="size-4"
+                />
+              </motion.button>
 
-              <button
+              <motion.button
                 type="button"
                 aria-label="Next testimonial"
+                whileHover={prefersReducedMotion ? undefined : { scale: 1.05 }}
+                whileTap={prefersReducedMotion ? undefined : { scale: 0.94 }}
                 onClick={() =>
                   setTestimonialIndex(
                     (prev) => (prev + 1) % TESTIMONIAL_ITEMS.length,
                   )
                 }
-                className="inline-flex h-9 w-14 items-center justify-center rounded-full bg-[#EC6C1C] hover:bg-[#d85f15] text-white transition-colors cursor-pointer"
+                className="inline-flex h-9 w-14 items-center justify-center rounded-full bg-primary hover:bg-primary/90 text-white transition-colors cursor-pointer"
               >
-                <ArrowRight className="size-4" />
-              </button>
+                <AnimatedArrowIcon
+                  direction="right"
+                  prefersReducedMotion={prefersReducedMotion}
+                  className="size-4"
+                />
+              </motion.button>
             </div>
           </div>
 
@@ -2549,11 +2692,11 @@ function HomioHeroPreview({
                     isVisible ? "cursor-pointer" : "pointer-events-none",
                     isCenter
                       ? isDark
-                        ? "bg-[#1F1814] shadow-[0_0_12px_rgba(236,108,28,0.03)]"
-                        : "bg-white shadow-[0_0_12px_rgba(236,108,28,0.015)]"
+                        ? "bg-[#1F1814] shadow-[0_0_12px_color-mix(in_oklab,var(--primary)_4%,transparent)]"
+                        : "bg-white shadow-[0_0_12px_color-mix(in_oklab,var(--primary)_2%,transparent)]"
                       : isDark
                         ? "bg-[#171310]"
-                        : "bg-[#FCFAF8]",
+                        : "bg-[color-mix(in_oklab,var(--primary)_2%,#FAFAFA)]",
                   )}
                 >
                   <div>
@@ -2576,7 +2719,7 @@ function HomioHeroPreview({
                                 isExpanded ? null : item.name,
                               );
                             }}
-                            className="inline font-normal text-[12px] text-[#EC6C1C] cursor-pointer"
+                            className="inline font-normal text-[12px] text-primary cursor-pointer"
                           >
                             {isExpanded ? " See less" : "See more"}
                           </button>
@@ -2614,7 +2757,7 @@ function HomioHeroPreview({
           "px-4 @sm:px-6 @lg:px-10 py-20 @sm:py-24 @lg:py-30 transition-colors",
           isDark
             ? "bg-[#0E0B09]"
-            : "bg-[linear-gradient(to_bottom,#FFF9F4_0%,#FFFFFF_48%,#FFFFFF_100%)]",
+            : "bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--primary)_3%,white)_0%,#FFFFFF_48%,#FFFFFF_100%)]",
         )}
       >
         <motion.div
@@ -2626,20 +2769,35 @@ function HomioHeroPreview({
               ? { duration: 0 }
               : { duration: 0.6, ease: [0.16, 1, 0.3, 1] }
           }
-          className="relative mx-auto max-w-5xl rounded-3xl bg-[#EC6C1C] px-6 py-10 @sm:px-10 @lg:px-12 @lg:py-12 overflow-hidden"
+          className="relative mx-auto max-w-5xl rounded-3xl bg-primary px-6 py-10 @sm:px-10 @lg:px-12 @lg:py-12 overflow-hidden"
         >
           <div className="grid grid-cols-1 @4xl:grid-cols-12 items-center gap-8">
             {/* Left Copy & Store Badges */}
             <div className="@4xl:col-span-7 relative z-10 text-white">
               <h2 className="text-[24px] @sm:text-[30px] @lg:text-[34px] font-semibold tracking-tight leading-[1.18]">
-                One tap for fast, trusted
-                <span className="block">home repairs anytime</span>
+                <BounceWaveText
+                  text="One click for quick, safe"
+                  prefersReducedMotion={prefersReducedMotion}
+                  baseDelay={0.05}
+                  stepDelay={0.06}
+                />
+                <span className="block">
+                  <BounceWaveText
+                    text="house upkeep anytime"
+                    prefersReducedMotion={prefersReducedMotion}
+                    baseDelay={0.35}
+                    stepDelay={0.06}
+                  />
+                </span>
               </h2>
 
               <p className="mt-3.5 max-w-md text-[12.5px] @sm:text-[13px] leading-relaxed text-white/90">
-                Book vetted local experts for AC repair, deep cleaning,
-                plumbing, and electrical work. Compare upfront flat rates, track
-                live arrivals, and pay securely right from the Homio app.
+                <BounceWaveText
+                  text="Hire skilled nearby experts for AC service, full cleaning, plumbing, and fixture repairs. Review clear flat rates, watch live arrivals, and pay safely right within the Homio app."
+                  prefersReducedMotion={prefersReducedMotion}
+                  baseDelay={0.45}
+                  stepDelay={0.028}
+                />
               </p>
 
               <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -2676,7 +2834,7 @@ function HomioHeroPreview({
             </div>
 
             {/* Right: Two Opposite-Anchored Phones */}
-            <div className="@4xl:col-span-5 relative hidden @lg:block h-[240px]">
+            <div className="@4xl:col-span-5 relative hidden @4xl:block h-[240px]">
               {/* Left Phone (Bottom-anchored upright dark screen) */}
               <motion.div
                 initial={prefersReducedMotion ? false : { opacity: 0, y: 26 }}
@@ -2756,7 +2914,7 @@ function HomioHeroPreview({
 
                     {/* AC Cover */}
                     <div className="mt-2 rounded-lg bg-[#FAF8F6] p-1.5">
-                      <span className="block text-[6px] font-semibold text-[#EC6C1C]">
+                      <span className="block text-[6px] font-semibold text-primary">
                         AC COVER
                       </span>
                       <span className="text-[7.5px] font-medium">
@@ -2770,16 +2928,16 @@ function HomioHeroPreview({
                         (Icon, idx) => (
                           <div
                             key={idx}
-                            className="h-6 rounded bg-[#FFF3E8] flex items-center justify-center"
+                            className="h-6 rounded bg-[color-mix(in_oklab,var(--primary)_10%,white)] flex items-center justify-center"
                           >
-                            <Icon className="size-3 text-[#EC6C1C]" />
+                            <Icon className="size-3 text-primary" />
                           </div>
                         ),
                       )}
                     </div>
 
                     {/* Super Saver Banner */}
-                    <div className="mt-2 rounded-lg bg-gradient-to-r from-[#EC6C1C] to-[#F59E56] p-2 text-white">
+                    <div className="mt-2 rounded-lg bg-gradient-to-r from-primary to-[color-mix(in_oklab,var(--primary)_72%,white)] p-2 text-white">
                       <span className="block text-[6px] opacity-85">
                         Just for today
                       </span>
@@ -2803,7 +2961,7 @@ function HomioHeroPreview({
           "px-4 @sm:px-6 @lg:px-10 pt-10 @lg:pt-14 pb-8 transition-colors",
           isDark
             ? "bg-[#0E0B09]"
-            : "bg-[radial-gradient(ellipse_90%_80%_at_50%_100%,#FFF3E7_0%,#FFF9F4_45%,#FFFFFF_100%)]",
+            : "bg-[radial-gradient(ellipse_90%_80%_at_50%_100%,color-mix(in_oklab,var(--primary)_9%,white)_0%,color-mix(in_oklab,var(--primary)_3%,white)_45%,#FFFFFF_100%)]",
         )}
       >
         <div className="mx-auto max-w-5xl">
@@ -2817,9 +2975,9 @@ function HomioHeroPreview({
               />
 
               <p className="mt-3 text-[12px] leading-relaxed opacity-70">
-                Connect instantly with trusted professionals for cleaning,
-                repairs, and more. Transparent pricing, real-time tracking, and
-                24/7 support—download now for seamless home care.
+                Connect trusted certified technicians for sweeping,
+                repairs, and more. Clear transparent pricing, real-time updates, and
+                24/7 support—download now for seamless home upkeep.
               </p>
 
               {/* 4 Modern Drawing-Animated Social Icon Pills (gray base + orange drawing overlay) */}
@@ -2838,7 +2996,7 @@ function HomioHeroPreview({
                       />
                       <motion.path
                         d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"
-                        stroke="#EC6C1C"
+                        stroke="var(--primary)"
                         initial={false}
                         {...draw}
                       />
@@ -2859,13 +3017,13 @@ function HomioHeroPreview({
                       <circle cx="17.5" cy="6.5" r="0.8" fill={baseGray} stroke="none" />
                       <motion.path
                         d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5z"
-                        stroke="#EC6C1C"
+                        stroke="var(--primary)"
                         initial={false}
                         {...draw}
                       />
                       <motion.path
                         d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"
-                        stroke="#EC6C1C"
+                        stroke="var(--primary)"
                         initial={false}
                         {...draw}
                       />
@@ -2883,8 +3041,8 @@ function HomioHeroPreview({
                     <svg viewBox="0 0 24 24" fill="none" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" className="size-4" aria-hidden>
                       <path d="M4 4l16 16" stroke={baseGray} />
                       <path d="M20 4L4 20" stroke={baseGray} />
-                      <motion.path d="M4 4l16 16" stroke="#EC6C1C" initial={false} {...draw} />
-                      <motion.path d="M20 4L4 20" stroke="#EC6C1C" initial={false} {...draw} />
+                      <motion.path d="M4 4l16 16" stroke="var(--primary)" initial={false} {...draw} />
+                      <motion.path d="M20 4L4 20" stroke="var(--primary)" initial={false} {...draw} />
                     </svg>
                   )}
                 </FooterSocialButton>
@@ -2902,19 +3060,19 @@ function HomioHeroPreview({
                       <path d="M4 2a2 2 0 1 0 0 4 2 2 0 1 0 0-4z" stroke={baseGray} />
                       <motion.path
                         d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
-                        stroke="#EC6C1C"
+                        stroke="var(--primary)"
                         initial={false}
                         {...draw}
                       />
                       <motion.path
                         d="M2 9h4v12H2z"
-                        stroke="#EC6C1C"
+                        stroke="var(--primary)"
                         initial={false}
                         {...draw}
                       />
                       <motion.path
                         d="M4 2a2 2 0 1 0 0 4 2 2 0 1 0 0-4z"
-                        stroke="#EC6C1C"
+                        stroke="var(--primary)"
                         initial={false}
                         {...draw}
                       />
@@ -2929,22 +3087,22 @@ function HomioHeroPreview({
               <h3 className="text-[13.5px] font-semibold">Menu</h3>
               <ul className="mt-3.5 space-y-2.5 text-[12px] opacity-70">
                 <li>
-                  <a href="#about" className="hover:text-[#EC6C1C] transition-colors">
+                  <a href="#about" className="hover:text-primary transition-colors">
                     About
                   </a>
                 </li>
                 <li>
-                  <a href="#service" className="hover:text-[#EC6C1C] transition-colors">
+                  <a href="#service" className="hover:text-primary transition-colors">
                     Service
                   </a>
                 </li>
                 <li>
-                  <a href="#testimonial" className="hover:text-[#EC6C1C] transition-colors">
+                  <a href="#testimonial" className="hover:text-primary transition-colors">
                     Blog
                   </a>
                 </li>
                 <li>
-                  <a href="#download" className="hover:text-[#EC6C1C] transition-colors">
+                  <a href="#download" className="hover:text-primary transition-colors">
                     Contact
                   </a>
                 </li>
@@ -2964,7 +3122,7 @@ function HomioHeroPreview({
                   <li key={label}>
                     <button
                       type="button"
-                      className="text-left hover:text-[#EC6C1C] transition-colors cursor-pointer"
+                      className="text-left hover:text-primary transition-colors cursor-pointer"
                     >
                       {label}
                     </button>
@@ -2982,7 +3140,7 @@ function HomioHeroPreview({
                     <li key={label}>
                       <button
                         type="button"
-                        className="text-left hover:text-[#EC6C1C] transition-colors cursor-pointer"
+                        className="text-left hover:text-primary transition-colors cursor-pointer"
                       >
                         {label}
                       </button>
@@ -3004,13 +3162,13 @@ function HomioHeroPreview({
             <div className="flex items-center gap-6">
               <button
                 type="button"
-                className="hover:text-[#EC6C1C] transition-colors cursor-pointer"
+                className="hover:text-primary transition-colors cursor-pointer"
               >
                 Terms of Service
               </button>
               <button
                 type="button"
-                className="hover:text-[#EC6C1C] transition-colors cursor-pointer"
+                className="hover:text-primary transition-colors cursor-pointer"
               >
                 Privacy Policy
               </button>
