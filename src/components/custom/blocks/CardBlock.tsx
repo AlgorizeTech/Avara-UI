@@ -1,40 +1,77 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import React, { useState } from "react";
-import { ArrowUpRight, Mail, Copy, Check } from "lucide-react";
-import Button from "./Button";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import { useBlurReveal } from "@/lib/animate";
+import {
+  ArrowUpRightIcon,
+  CheckIcon,
+  CopyIcon,
+  MailIcon,
+} from "@/components/custom/ui/animated-icons";
 
+// Surfaces are lit by shadow and tone, never outlined (see DESIGN.md).
+const SURFACE_SHADOW =
+  "shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]";
+const TRAY_SHADOW =
+  "shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]";
+const HOVER_RAISED_SHADOW = "hover:shadow-[0_24px_48px_-24px_rgb(0_0_0/0.28)]";
+const WELL = "bg-[#F7F7F6] dark:bg-background/50";
+const WELL_HOVER = "hover:bg-[#EFEFED] dark:hover:bg-background/70";
+const SOFT = "ease-[cubic-bezier(0.22,1,0.36,1)]";
+const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
 // ==========================================
 // 1. ROOT CARD WRAPPER
 // ==========================================
-export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface CardProps extends React.ComponentProps<"div"> {
+  /**
+   * `default` is a lit surface, `bordered` the larger tray (a surface with a
+   * near-invisible ring), `flat` a soft gray well with no shadow.
+   */
   variant?: "default" | "bordered" | "flat";
+  /** Lifts on hover and presses on click. Does not make the card a link. */
   interactive?: boolean;
+  /** Blur the card and its parts in once, as it scrolls into view. Default true. */
+  reveal?: boolean;
 }
 
 export function Card({
   className,
   variant = "bordered",
   interactive = false,
+  reveal = true,
   children,
+  ref,
   ...props
 }: CardProps) {
+  const innerRef = useRef<HTMLDivElement | null>(null);
+  const setRef = useCallback(
+    (node: HTMLDivElement | null) => {
+      innerRef.current = node;
+      if (typeof ref === "function") ref(node);
+      else if (ref) ref.current = node;
+    },
+    [ref],
+  );
+  useBlurReveal(innerRef, reveal);
+
   const variants = {
-    default: "bg-card shadow-sm border border-primary/10",
-    bordered:
-      "bg-card border border-primary/25 shadow-sm",
-    flat: "bg-muted border border-primary/20",
+    default: `bg-card ${SURFACE_SHADOW}`,
+    bordered: `bg-card ring-1 ring-[#F7F7F6] dark:ring-border/60 ${TRAY_SHADOW}`,
+    flat: WELL,
   };
 
   return (
     <div
+      ref={setRef}
+      data-reveal-root=""
       className={cn(
-        "rounded-xl text-card-foreground flex flex-col transition-all duration-200",
+        "rounded-[1.75rem] text-card-foreground flex flex-col transition-[transform,box-shadow,background-color] duration-[600ms] motion-reduce:transition-none",
+        SOFT,
         variants[variant],
         interactive &&
-          "hover:shadow-md hover:-translate-y-0.5 cursor-pointer hover:border-primary/50 active:scale-[0.98]",
+          `cursor-pointer hover:-translate-y-0.5 ${HOVER_RAISED_SHADOW} active:scale-[0.98] active:duration-200 ${FOCUS}`,
         className,
       )}
       {...props}
@@ -53,7 +90,7 @@ export function CardHeader({
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) {
   return (
-    <div className={cn("flex flex-col space-y-1.5 p-6", className)} {...props}>
+    <div data-reveal="" className={cn("flex flex-col gap-1.5 p-6", className)} {...props}>
       {children}
     </div>
   );
@@ -67,7 +104,7 @@ export function CardTitle({
   return (
     <h3
       className={cn(
-        "font-semibold leading-none tracking-tight text-lg",
+        "font-semibold leading-none tracking-tight text-lg text-foreground",
         className,
       )}
       {...props}
@@ -83,10 +120,7 @@ export function CardDescription({
   ...props
 }: React.HTMLAttributes<HTMLParagraphElement>) {
   return (
-    <p
-      className={cn("text-sm text-muted-foreground", className)}
-      {...props}
-    >
+    <p className={cn("text-sm text-muted-foreground", className)} {...props}>
       {children}
     </p>
   );
@@ -101,7 +135,7 @@ export function CardContent({
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) {
   return (
-    <div className={cn("p-6 pt-0 flex-1", className)} {...props}>
+    <div data-reveal="" className={cn("p-6 pt-0 flex-1", className)} {...props}>
       {children}
     </div>
   );
@@ -117,6 +151,7 @@ export function CardFooter({
 }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
+      data-reveal=""
       className={cn("flex items-center p-6 pt-0 mt-auto", className)}
       {...props}
     >
@@ -127,10 +162,9 @@ export function CardFooter({
 
 // ==========================================
 // 5. PROJECT SHOWCASE CARD
-// A responsive, full-width two-column showcase card matching the interactive block design:
-// visual preview frame with package slug on the left, pairing with pill tags,
-// headline, description, 2x2 specification grid, branded action buttons, and
-// copyable install CLI command bar on the right.
+// A responsive, full-width two-column showcase card: a preview panel with the
+// package slug on the left, and on the right tags, headline, description, a
+// 2x2 specification grid, action buttons and a copyable install command.
 // ==========================================
 export interface ProjectCardSpec {
   label: string;
@@ -173,6 +207,9 @@ export function ProjectCard({
   ...props
 }: ProjectCardProps) {
   const [copied, setCopied] = useState(false);
+  const resetTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(resetTimer.current), []);
+
   const resolvedSlug =
     slug ??
     title
@@ -195,78 +232,109 @@ export function ProjectCard({
     if (typeof window !== "undefined" && navigator.clipboard) {
       navigator.clipboard.writeText(resolvedCommand);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      clearTimeout(resetTimer.current);
+      resetTimer.current = setTimeout(() => setCopied(false), 2000);
     }
   };
 
+  const buttonBase = cn(
+    "inline-flex h-11 w-full items-center justify-center gap-2 rounded-full px-5 text-sm font-medium cursor-pointer",
+    "transition-[background-color,opacity,transform] duration-[600ms] motion-reduce:transition-none active:scale-[0.98] active:duration-200",
+    SOFT,
+    FOCUS,
+  );
+
   return (
-    <div
-      className={cn(
-        "w-full overflow-hidden bg-card border border-foreground/15 dark:border-foreground/20 rounded-2xl sm:rounded-3xl shadow-none ring-1 ring-foreground/10 dark:ring-foreground/15",
-        className,
-      )}
+    <Card
+      variant="bordered"
+      className={cn("group/project w-full overflow-hidden", className)}
       {...props}
     >
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-0 w-full">
-        {/* Left Column: Visual Card Preview Frame */}
-        <div className="relative flex flex-col justify-center p-5 sm:p-7 md:p-8 lg:p-10 bg-muted/35 dark:bg-muted/20 border-b lg:border-b-0 lg:border-r border-border/80 dark:border-border/60 w-full">
-          <div className="relative z-10 w-full flex flex-col justify-between p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-border/80 dark:border-border/60 bg-card shadow-none">
-            <div className="font-mono text-base sm:text-lg font-bold text-foreground tracking-tight mb-3">
+      <div className="grid w-full grid-cols-1 gap-0 lg:grid-cols-2">
+        {/* Left column: the preview, on a well */}
+        <div data-reveal="" className={cn("flex w-full flex-col justify-center p-3 sm:p-4 lg:p-5", WELL)}>
+          <div
+            className={cn(
+              "flex w-full flex-col justify-between rounded-[1.25rem] bg-card p-4 sm:p-6",
+              SURFACE_SHADOW,
+            )}
+          >
+            <div className="mb-3 font-mono text-base font-semibold tracking-tight text-foreground sm:text-lg">
               {title}
             </div>
 
-            <div className="relative w-full aspect-[4/3] sm:aspect-[16/11] rounded-xl sm:rounded-2xl border border-border/60 bg-muted/20 overflow-hidden p-2 sm:p-3 flex items-center justify-center my-auto">
+            <div
+              className={cn(
+                "relative my-auto flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-[1.25rem] p-2 sm:aspect-[16/11] sm:p-3",
+                WELL,
+              )}
+            >
               <img
                 src={image}
                 alt={title}
-                className="w-full h-full object-contain rounded-lg select-none pointer-events-none"
+                className={cn(
+                  "h-full w-full select-none rounded-xl object-contain pointer-events-none transition-transform duration-700 motion-reduce:transition-none group-hover/project:scale-[1.03]",
+                  SOFT,
+                )}
               />
             </div>
 
-            <div className="font-mono text-xs sm:text-sm text-muted-foreground mt-3">
+            <div className="mt-3 font-mono text-xs text-muted-foreground sm:text-sm">
               @{scope}/{resolvedSlug}
             </div>
           </div>
         </div>
 
-        {/* Right Column: Full Details & Project Metadata */}
-        <div className="flex flex-col justify-between p-5 sm:p-7 md:p-8 lg:p-10 space-y-6 w-full">
+        {/* Right column: details */}
+        <div className="flex w-full flex-col justify-between gap-6 p-5 sm:p-7 lg:p-9">
           <div className="space-y-4">
-            {/* Badges */}
-            <div className="flex flex-wrap items-center gap-2">
+            <div data-reveal="" className="flex flex-wrap items-center gap-2">
               {badge1 && (
-                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-rose-500/10 text-rose-500 border border-rose-500/20">
+                <span
+                  className={cn(
+                    "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium text-foreground",
+                    WELL,
+                  )}
+                >
+                  <span aria-hidden className="size-1.5 rounded-full bg-primary" />
                   {badge1}
                 </span>
               )}
               {badge2 && (
-                <span className="px-3 py-1 rounded-full text-xs font-medium bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-500/20">
+                <span
+                  className={cn(
+                    "rounded-full px-3 py-1 text-xs font-medium text-muted-foreground",
+                    WELL,
+                  )}
+                >
                   {badge2}
                 </span>
               )}
             </div>
 
-            {/* Title & Description */}
-            <div>
-              <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-extrabold tracking-tight text-foreground leading-[1.15]">
+            <div data-reveal="">
+              <h2 className="text-3xl font-semibold leading-[1.15] tracking-tight text-foreground sm:text-4xl lg:text-[40px]">
                 {title}
               </h2>
-              <p className="mt-2.5 sm:mt-3 text-sm sm:text-base text-muted-foreground leading-relaxed">
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
                 {description}
               </p>
             </div>
 
-            {/* Project Specifications 2x2 Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <div className="grid grid-cols-1 gap-3 pt-1 sm:grid-cols-2">
               {specsList.map((spec, i) => (
                 <div
                   key={i}
-                  className="p-3.5 sm:p-4 rounded-2xl bg-muted/40 dark:bg-muted/20 border border-border/70"
+                  data-reveal=""
+                  className={cn(
+                    "rounded-[1.25rem] p-4 transition-colors duration-[600ms] motion-reduce:transition-none",
+                    SOFT,
+                    WELL,
+                    WELL_HOVER,
+                  )}
                 >
-                  <div className="text-xs text-muted-foreground font-normal">
-                    {spec.label}
-                  </div>
-                  <div className="text-sm sm:text-base font-bold text-foreground mt-0.5 sm:mt-1 truncate">
+                  <div className="text-xs text-muted-foreground">{spec.label}</div>
+                  <div className="mt-1 truncate text-sm font-semibold text-foreground sm:text-base">
                     {spec.value}
                   </div>
                 </div>
@@ -274,63 +342,67 @@ export function ProjectCard({
             </div>
           </div>
 
-          {/* Actions & Install Bar */}
-          <div className="space-y-3 pt-1">
-            <div className="flex flex-col sm:flex-row items-center gap-3 w-full">
-              <div className="w-full sm:flex-1 flex [&>div]:w-full [&>div>button]:w-full [&>button]:w-full">
-                <Button
-                  variant="default"
-                  size="default"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    if (ctaHref && ctaHref !== "#") {
-                      window.open(ctaHref, "_blank", "noopener,noreferrer");
-                    }
-                    onCtaClick?.(e);
-                  }}
-                  iconRight={<ArrowUpRight size={15} />}
-                  className="w-full font-medium"
-                >
-                  {ctaLabel}
-                </Button>
-              </div>
+          <div className="space-y-3">
+            <div data-reveal="" className="flex w-full flex-col items-center gap-3 sm:flex-row">
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.preventDefault();
+                  if (ctaHref && ctaHref !== "#") {
+                    window.open(ctaHref, "_blank", "noopener,noreferrer");
+                  }
+                  onCtaClick?.(e);
+                }}
+                className={cn(buttonBase, "bg-primary text-primary-foreground hover:opacity-90")}
+              >
+                {ctaLabel}
+                <ArrowUpRightIcon className="size-4" />
+              </button>
 
-              <div className="w-full sm:flex-1 flex [&>div]:w-full [&>div>button]:w-full [&>button]:w-full">
-                <Button
-                  variant="outline"
-                  size="default"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onContactClick?.(e);
-                  }}
-                  iconLeft={<Mail size={15} />}
-                  className="w-full font-medium"
-                >
-                  {contactLabel}
-                </Button>
-              </div>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onContactClick?.(e);
+                }}
+                className={cn(buttonBase, "text-foreground", WELL, WELL_HOVER)}
+              >
+                <MailIcon className="size-4" />
+                {contactLabel}
+              </button>
             </div>
 
-            {/* Install Command Bar */}
-            <div className="flex items-center justify-between px-4 py-3 rounded-xl bg-muted/40 border border-border/60 text-xs sm:text-sm font-mono text-muted-foreground w-full">
+            {/* Install command */}
+            <div
+              data-reveal=""
+              className={cn(
+                "flex h-12 w-full items-center justify-between rounded-full pl-5 pr-2 font-mono text-xs text-muted-foreground sm:text-sm",
+                WELL,
+              )}
+            >
               <span className="truncate">{resolvedCommand}</span>
               <button
                 type="button"
                 onClick={handleCopy}
-                className="shrink-0 ml-2 hover:text-foreground cursor-pointer flex items-center gap-1.5 transition-colors"
+                aria-label={copied ? "Copied" : "Copy install command"}
                 title="Copy install command"
+                className={cn(
+                  "ml-2 grid size-8 shrink-0 cursor-pointer place-items-center rounded-full transition-colors duration-[600ms] hover:bg-card hover:text-foreground motion-reduce:transition-none",
+                  SOFT,
+                  FOCUS,
+                )}
               >
                 {copied ? (
-                  <Check size={15} className="text-emerald-500" />
+                  <CheckIcon className="size-4 text-emerald-500" animateOnMount />
                 ) : (
-                  <Copy size={15} />
+                  <CopyIcon className="size-4" />
                 )}
               </button>
             </div>
           </div>
         </div>
       </div>
-    </div>
+    </Card>
   );
 }
 
@@ -339,4 +411,3 @@ export { ProjectCard as ShowcaseCard };
 // Re-export ProductCard for convenient unified importing from CardBlock
 export { ProductCard } from "@/components/custom/blocks/ProductCardBlock";
 export type { ProductCardProps, ProductColorOption } from "@/components/custom/blocks/ProductCardBlock";
-

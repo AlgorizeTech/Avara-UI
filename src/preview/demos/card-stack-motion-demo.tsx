@@ -2,14 +2,14 @@
 
 import React from "react";
 import {
-  Palette,
-  Terminal,
-  FileText,
-  Radio,
-  CheckSquare,
-  Headphones,
-  ShieldCheck,
-} from "lucide-react";
+  CheckSquareIcon,
+  FileTextIcon,
+  HeadphonesIcon,
+  PaletteIcon,
+  RadioIcon,
+  ShieldCheckIcon,
+  TerminalIcon,
+} from "@/components/custom/ui/animated-icons";
 import {
   CardStack,
   type CardStackItem,
@@ -47,7 +47,7 @@ const ARRIVALS: CardStackItem[] = [
     href: "https://designforge.example.com",
     icon: (
       <div className="size-12 rounded-2xl bg-purple-600 text-white flex items-center justify-center shadow-xs">
-        <Palette className="size-6" />
+        <PaletteIcon className="size-6" />
       </div>
     ),
   },
@@ -60,7 +60,7 @@ const ARRIVALS: CardStackItem[] = [
     href: "https://devpulse.example.com",
     icon: (
       <div className="size-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow-xs">
-        <Terminal className="size-6" />
+        <TerminalIcon className="size-6" />
       </div>
     ),
   },
@@ -73,7 +73,7 @@ const ARRIVALS: CardStackItem[] = [
     href: "https://draftcraft.example.com",
     icon: (
       <div className="size-12 rounded-2xl bg-amber-600 text-white flex items-center justify-center shadow-xs">
-        <FileText className="size-6" />
+        <FileTextIcon className="size-6" />
       </div>
     ),
   },
@@ -86,7 +86,7 @@ const ARRIVALS: CardStackItem[] = [
     href: "https://echofeed.example.com",
     icon: (
       <div className="size-12 rounded-2xl bg-blue-600 text-white flex items-center justify-center shadow-xs">
-        <Radio className="size-6" />
+        <RadioIcon className="size-6" />
       </div>
     ),
   },
@@ -99,7 +99,7 @@ const ARRIVALS: CardStackItem[] = [
     href: "https://taskzen.example.com",
     icon: (
       <div className="size-12 rounded-2xl bg-violet-600 text-white flex items-center justify-center shadow-xs">
-        <CheckSquare className="size-6" />
+        <CheckSquareIcon className="size-6" />
       </div>
     ),
   },
@@ -112,7 +112,7 @@ const ARRIVALS: CardStackItem[] = [
     href: "https://hyperaudio.example.com",
     icon: (
       <div className="size-12 rounded-2xl bg-rose-600 text-white flex items-center justify-center shadow-xs">
-        <Headphones className="size-6" />
+        <HeadphonesIcon className="size-6" />
       </div>
     ),
   },
@@ -125,13 +125,27 @@ const ARRIVALS: CardStackItem[] = [
     href: "https://novavault.example.com",
     icon: (
       <div className="size-12 rounded-2xl bg-zinc-800 text-white flex items-center justify-center shadow-xs">
-        <ShieldCheck className="size-6" />
+        <ShieldCheckIcon className="size-6" />
       </div>
     ),
   },
 ];
 
-export default function CardStackMotionDemo({
+/**
+ * The deck is white and lit by a shadow, so it sits on the soft stone stage
+ * (transparent in dark mode, where the card rests on the page ground).
+ */
+function Stage({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="w-full p-4 md:p-8">
+      <div className="mx-auto flex w-full max-w-xl justify-center rounded-3xl bg-[#F5F5F4] p-4 sm:p-6 md:p-8 dark:bg-transparent">
+        {children}
+      </div>
+    </div>
+  );
+}
+
+export default function CardStackDemo({
   example = "swipe",
   slideDirection = "right",
   loop = false,
@@ -148,7 +162,7 @@ export default function CardStackMotionDemo({
 }) {
   if (example === "buttons") {
     return (
-      <div className="flex min-h-[360px] w-full items-center justify-center p-4 sm:p-8 overflow-hidden">
+      <Stage>
         <CardStack
           items={ARRIVALS}
           swipeToDismiss={swipeToDismiss ?? false}
@@ -158,13 +172,13 @@ export default function CardStackMotionDemo({
           slideDirection={slideDirection}
           loop={loop}
         />
-      </div>
+      </Stage>
     );
   }
 
   if (example === "left") {
     return (
-      <div className="flex min-h-[360px] w-full items-center justify-center p-4 sm:p-8 overflow-hidden">
+      <Stage>
         <CardStack
           items={ARRIVALS}
           slideDirection="left"
@@ -173,13 +187,13 @@ export default function CardStackMotionDemo({
           showHeader={showHeader ?? true}
           loop={loop}
         />
-      </div>
+      </Stage>
     );
   }
 
   if (example === "loop") {
     return (
-      <div className="flex min-h-[320px] w-full items-center justify-center p-4 sm:p-8 overflow-hidden">
+      <Stage>
         <CardStack
           items={ARRIVALS.slice(0, 5)}
           slideDirection={slideDirection}
@@ -188,13 +202,13 @@ export default function CardStackMotionDemo({
           showNavigation={showNavigation ?? false}
           showHeader={showHeader ?? false}
         />
-      </div>
+      </Stage>
     );
   }
 
-  // Default: Swipe/Drag to discard (no header, no back buttons, swipe left or right)
+  // Default: swipe or drag to discard (no header, no back buttons, swipe left or right)
   return (
-    <div className="flex min-h-[320px] w-full items-center justify-center p-4 sm:p-8 overflow-hidden">
+    <Stage>
       <CardStack
         items={ARRIVALS}
         defaultIndex={0}
@@ -202,6 +216,6 @@ export default function CardStackMotionDemo({
         showHeader={showHeader ?? false}
         loop={loop}
       />
-    </div>
+    </Stage>
   );
 }

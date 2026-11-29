@@ -50,6 +50,10 @@ export function SandboxClient({ name }: { name: string }) {
   // the like follow the picker even in demos that never read a `color` prop.
   const [accent, setAccent] = useState<string | null>(null);
 
+  // Bumped by the docs page's reload: remounts the demo in place, so its
+  // entrance plays again without loading this document a second time.
+  const [replay, setReplay] = useState(0);
+
   useEffect(() => {
     try {
       const raw = new URLSearchParams(window.location.search).get("accent");
@@ -130,6 +134,9 @@ export function SandboxClient({ name }: { name: string }) {
       const data = event.data;
       if (data && data.type === "sandbox:props" && typeof data.props === "object") {
         setDemoProps(data.props ?? {});
+      }
+      if (data && data.type === "sandbox:reset") {
+        setReplay((count) => count + 1);
       }
       if (data && data.type === "sandbox:accent") {
         setAccent(typeof data.accent === "string" ? data.accent : null);
@@ -304,7 +311,7 @@ export function SandboxClient({ name }: { name: string }) {
           isZeroPadded ? "p-0 items-start m-0" : "py-6 px-4 items-center",
         )}
       >
-        <SandboxErrorBoundary name={name}>
+        <SandboxErrorBoundary key={replay} name={name}>
           <Suspense fallback={null}>
             {demoProps !== null && (
               <>

@@ -154,7 +154,7 @@ function ToolBadge({ tool }: { tool: AgentToolKey }) {
   return (
     <span
       title={tool}
-      className="w-[21px] h-[21px] rounded-[6px] bg-white dark:bg-zinc-900 border border-black/[0.08] dark:border-white/[0.1] ring-1 ring-[#f3f4f6] dark:ring-zinc-900 shadow-[0_1px_1px_rgba(0,0,0,0.03)] flex items-center justify-center shrink-0"
+      className="w-[21px] h-[21px] rounded-[6px] bg-card ring-1 ring-[#F7F7F6] dark:ring-border/60 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] flex items-center justify-center shrink-0"
     >
       {tool === "linear" && (
         <svg viewBox="0 0 16 16" className="w-3 h-3" aria-hidden="true">
@@ -266,7 +266,7 @@ function StatusBadge({
     return (
       <span
         className={cn(
-          "w-[22px] h-[22px] rounded-full border flex items-center justify-center shrink-0 transition-colors duration-300",
+          "w-[22px] h-[22px] rounded-full flex items-center justify-center shrink-0 transition-colors duration-300",
           styles[status],
         )}
         title={label ?? defaultLabels[status]}
@@ -279,7 +279,7 @@ function StatusBadge({
   return (
     <span
       className={cn(
-        "px-2 py-0.5 rounded-full border text-[11px] font-medium inline-flex items-center gap-1.5 shrink-0 leading-none h-[22px] transition-colors duration-300",
+        "px-2 py-0.5 rounded-full text-[11px] font-medium inline-flex items-center gap-1.5 shrink-0 leading-none h-[22px] transition-colors duration-300",
         styles[status],
       )}
     >
@@ -430,7 +430,7 @@ function AgentDetailPopover({
       ref={popoverRef}
       onClick={(e) => e.stopPropagation()}
       className={cn(
-        "absolute left-0 z-50 w-[260px] sm:w-[280px] rounded-2xl bg-white dark:bg-zinc-950 border border-black/[0.08] dark:border-white/[0.1] shadow-[0_0_24px_rgba(0,0,0,0.08)] dark:shadow-[0_0_28px_rgba(0,0,0,0.5)] p-4 text-left animate-in fade-in zoom-in-95 duration-150",
+        "absolute left-0 z-50 w-[260px] sm:w-[280px] rounded-[1.25rem] bg-card ring-1 ring-[#F7F7F6] dark:ring-border/60 shadow-[0_24px_48px_-24px_rgb(0_0_0/0.28)] p-4 text-left animate-in fade-in zoom-in-95 duration-150",
         placement === "bottom" ? "top-full mt-2" : "bottom-full mb-2",
       )}
     >
@@ -455,14 +455,14 @@ function AgentDetailPopover({
 
       {/* Model Badge */}
       {node.model && (
-        <div className="mt-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-neutral-100 dark:bg-zinc-900 border border-neutral-200/60 dark:border-zinc-800 text-[11px] text-neutral-700 dark:text-neutral-300 font-medium">
+        <div className="mt-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#F7F7F6] dark:bg-background/50 text-[11px] text-neutral-700 dark:text-neutral-300 font-medium">
           <span className="text-[#e25530]">✹</span>
           <span>{node.model}</span>
         </div>
       )}
 
       {/* Metrics Row (Running/Time, Cost, Tokens) */}
-      <div className="mt-3.5 pt-3 border-t border-neutral-100 dark:border-zinc-900 grid grid-cols-3 gap-2">
+      <div className="mt-3.5 pt-3 grid grid-cols-3 gap-2">
         {(node.time || status === "working" || status === "paused") && (
           <div>
             <span className="text-[11px] text-neutral-400 block">
@@ -491,11 +491,11 @@ function AgentDetailPopover({
 
       {/* Tools Section */}
       {node.tools && node.tools.length > 0 && (
-        <div className="mt-3 pt-3 border-t border-neutral-100 dark:border-zinc-900 flex flex-wrap gap-1.5">
+        <div className="mt-3 pt-3 flex flex-wrap gap-1.5">
           {node.tools.map((t) => (
             <div
               key={t}
-              className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-neutral-100 dark:bg-zinc-900 border border-neutral-200/50 dark:border-zinc-800 text-[11px] text-neutral-700 dark:text-neutral-300 capitalize"
+              className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#F7F7F6] dark:bg-background/50 text-[11px] text-neutral-700 dark:text-neutral-300 capitalize"
             >
               <ToolBadge tool={t} />
               <span>{t}</span>
@@ -544,12 +544,12 @@ function AgentDetailPopover({
             value={inputText}
             onChange={(e) => setInputText(e.target.value)}
             placeholder={`Tell ${node.name}...`}
-            className="flex-1 h-8 px-2.5 rounded-lg border border-neutral-200 dark:border-zinc-800 bg-[#f9fafb] dark:bg-zinc-900 text-[12px] text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 focus:outline-hidden focus:border-neutral-400 dark:focus:border-zinc-600 transition-colors"
+            className="flex-1 h-8 px-2.5 rounded-full bg-[#F7F7F6] dark:bg-background/50 text-[12px] text-foreground placeholder:text-muted-foreground focus:outline-hidden focus-visible:ring-2 focus-visible:ring-ring transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
           />
           <button
             type="submit"
             disabled={!inputText.trim()}
-            className="w-8 h-8 rounded-lg bg-neutral-900 hover:bg-neutral-800 dark:bg-neutral-100 dark:hover:bg-neutral-200 text-white dark:text-neutral-900 flex items-center justify-center transition-colors disabled:opacity-40 disabled:cursor-not-allowed shrink-0"
+            className="w-8 h-8 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground flex items-center justify-center transition-colors disabled:opacity-40 disabled:cursor-not-allowed shrink-0"
           >
             <svg
               viewBox="0 0 24 24"
@@ -569,7 +569,7 @@ function AgentDetailPopover({
           <button
             type="button"
             onClick={() => setIsMessaging(true)}
-            className="flex-1 h-8 px-2.5 rounded-lg border border-neutral-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-neutral-50 dark:hover:bg-zinc-800/80 text-[12px] font-medium text-neutral-800 dark:text-neutral-100 shadow-2xs transition-colors flex items-center justify-center"
+            className="flex-1 h-8 px-2.5 rounded-full bg-[#F7F7F6] dark:bg-background/50 hover:bg-[#EFEFED] dark:hover:bg-background/70 text-[12px] font-medium text-foreground transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring flex items-center justify-center"
           >
             Message
           </button>
@@ -579,14 +579,14 @@ function AgentDetailPopover({
               <button
                 type="button"
                 onClick={onPause}
-                className="flex-1 h-8 px-2.5 rounded-lg border border-neutral-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-neutral-50 dark:hover:bg-zinc-800/80 text-[12px] font-medium text-neutral-800 dark:text-neutral-100 shadow-2xs transition-colors flex items-center justify-center"
+                className="flex-1 h-8 px-2.5 rounded-full bg-[#F7F7F6] dark:bg-background/50 hover:bg-[#EFEFED] dark:hover:bg-background/70 text-[12px] font-medium text-foreground transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring flex items-center justify-center"
               >
                 Pause
               </button>
               <button
                 type="button"
                 onClick={onStop}
-                className="flex-1 h-8 px-2.5 rounded-lg border border-neutral-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-neutral-50 dark:hover:bg-zinc-800/80 text-[12px] font-medium text-neutral-800 dark:text-neutral-100 shadow-2xs transition-colors flex items-center justify-center"
+                className="flex-1 h-8 px-2.5 rounded-full bg-[#F7F7F6] dark:bg-background/50 hover:bg-[#EFEFED] dark:hover:bg-background/70 text-[12px] font-medium text-foreground transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring flex items-center justify-center"
               >
                 Stop
               </button>
@@ -598,14 +598,14 @@ function AgentDetailPopover({
               <button
                 type="button"
                 onClick={onStop}
-                className="flex-1 h-8 px-2.5 rounded-lg border border-neutral-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-neutral-50 dark:hover:bg-zinc-800/80 text-[12px] font-medium text-neutral-800 dark:text-neutral-100 shadow-2xs transition-colors flex items-center justify-center"
+                className="flex-1 h-8 px-2.5 rounded-full bg-[#F7F7F6] dark:bg-background/50 hover:bg-[#EFEFED] dark:hover:bg-background/70 text-[12px] font-medium text-foreground transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring flex items-center justify-center"
               >
                 Stop
               </button>
               <button
                 type="button"
                 onClick={onResume}
-                className="flex-1 h-8 px-2.5 rounded-lg bg-neutral-900 hover:bg-neutral-800 dark:bg-neutral-100 dark:hover:bg-neutral-200 text-white dark:text-neutral-900 text-[12px] font-medium transition-colors flex items-center justify-center"
+                className="flex-1 h-8 px-2.5 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground text-[12px] font-medium transition-colors flex items-center justify-center"
               >
                 Resume
               </button>
@@ -617,14 +617,14 @@ function AgentDetailPopover({
               <button
                 type="button"
                 onClick={onDecline}
-                className="flex-1 h-8 px-2.5 rounded-lg border border-neutral-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-neutral-50 dark:hover:bg-zinc-800/80 text-[12px] font-medium text-neutral-800 dark:text-neutral-100 shadow-2xs transition-colors flex items-center justify-center"
+                className="flex-1 h-8 px-2.5 rounded-full bg-[#F7F7F6] dark:bg-background/50 hover:bg-[#EFEFED] dark:hover:bg-background/70 text-[12px] font-medium text-foreground transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring flex items-center justify-center"
               >
                 Decline
               </button>
               <button
                 type="button"
                 onClick={onApprove}
-                className="flex-1 h-8 px-2.5 rounded-lg bg-neutral-900 hover:bg-neutral-800 dark:bg-neutral-100 dark:hover:bg-neutral-200 text-white dark:text-neutral-900 text-[12px] font-medium transition-colors flex items-center justify-center"
+                className="flex-1 h-8 px-2.5 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground text-[12px] font-medium transition-colors flex items-center justify-center"
               >
                 Approve
               </button>
@@ -715,10 +715,10 @@ function AgentCard({
         }
       }}
       className={cn(
-        "relative w-full cursor-pointer text-left select-none transition-all duration-300",
+        "relative w-full cursor-pointer text-left select-none transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
         shade
-          ? "rounded-2xl bg-[#f3f4f6] dark:bg-zinc-900/80 border border-black/[0.06] dark:border-white/[0.08] shadow-[0_1px_2px_rgba(0,0,0,0.03)] p-[3px]"
-          : "rounded-xl bg-white dark:bg-zinc-950 border border-black/[0.08] dark:border-white/[0.08] shadow-[0_1px_2px_rgba(0,0,0,0.03)]",
+          ? "rounded-[1.75rem] bg-[#F7F7F6] dark:bg-background/50 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] p-[3px]"
+          : "rounded-[1.25rem] bg-card ring-1 ring-[#F7F7F6] dark:ring-border/60 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]",
         isOpen && "ring-2 ring-primary/60",
       )}
     >
@@ -726,7 +726,7 @@ function AgentCard({
         className={cn(
           "px-3.5 py-3 relative overflow-hidden",
           shade &&
-            "rounded-[13px] bg-white dark:bg-zinc-950 border border-black/[0.05] dark:border-white/[0.06] shadow-[0_1px_2px_rgba(0,0,0,0.04)]",
+            "rounded-[1.5rem] bg-card shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]",
         )}
       >
         {/* Arrival glow when receiving handoff */}
@@ -737,7 +737,7 @@ function AgentCard({
         {/* Header */}
         <div className="relative z-10 flex items-start justify-between gap-2.5">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-8 h-8 rounded-[9px] bg-white dark:bg-zinc-900 border border-black/[0.07] dark:border-white/[0.1] shadow-[0_1px_2px_rgba(0,0,0,0.04)] flex items-center justify-center shrink-0">
+            <div className="w-8 h-8 rounded-full bg-card shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] flex items-center justify-center shrink-0">
               {node.icon ?? (
                 <PixelMatrixIcon
                   colorHex={palette.hex}
@@ -783,7 +783,7 @@ function AgentCard({
 
         {/* Progress Bar + Tokens */}
         <div className="relative z-10 mt-2 flex items-center gap-2.5">
-          <div className="flex-1 h-[4px] rounded-full bg-neutral-200/80 dark:bg-zinc-800 overflow-hidden">
+          <div className="flex-1 h-[4px] rounded-full bg-[#F7F7F6] dark:bg-background/50 overflow-hidden">
             <div
               className={cn(
                 "h-full rounded-full transition-all duration-700 ease-[cubic-bezier(0.32,0.72,0.24,1)]",
@@ -845,7 +845,7 @@ function AgentCard({
         <span
           aria-hidden="true"
           className={cn(
-            "absolute -bottom-[5px] w-[9px] h-[9px] rounded-full border-[1.5px] bg-white dark:bg-zinc-950 z-10 transition-colors duration-300",
+            "absolute -bottom-[5px] w-[9px] h-[9px] rounded-full border-[1.5px] bg-card z-10 transition-colors duration-300",
             anchorPosition === "center-desktop-left-mobile"
               ? "left-[18px] md:left-1/2 md:-translate-x-1/2"
               : "left-[18px]",
@@ -1570,6 +1570,12 @@ export const AgentGraph = React.forwardRef<HTMLDivElement, AgentGraphProps>(
             }
             .agent-graph-mark-busy i {
               animation: agentGraphPixel 1.2s ease-in-out infinite both;
+            }
+            @media (prefers-reduced-motion: reduce) {
+              .agent-graph-activity-live,
+              .dark .agent-graph-activity-live,
+              .agent-graph-mark-busy i { animation: none; }
+              [class*="agentGraph"] { animation: none !important; }
             }
           `
         }} />

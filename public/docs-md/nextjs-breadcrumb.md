@@ -25,28 +25,9 @@ npx shadcn@latest add @avara-ui/breadcrumb
 
 ## Breadcrumb
 
-- Pass `items` as an array of `{ label, href }` — the last entry is treated as the current page and is not linked.
+- Pass `items` as an array of `{ label, href, icon }` — the last entry is the current page and is not linked, and `icon` takes the icon component itself, not its name.
 - `color` themes the active text and hover states — a named key or a hex string such as `#00FF00`.
 - `linkComponent` swaps the plain `a` each item renders for your router's link — pass `Link` from `next/link` to keep client-side navigation and prefetching.
-
-```tsx
-import { BreadcrumbBlock, type BreadcrumbItem } from "@/components/custom/blocks/BreadcrumbBlock";
-
-const items: BreadcrumbItem[] = [
-  { label: "Docs", href: "/docs" },
-  { label: "Components", href: "/docs/components" },
-  { label: "Breadcrumb", href: "/docs/components/breadcrumb" },
-];
-
-export default function BreadcrumbDemo() {
-  // The last item is rendered as the current page, not a link.
-  return <BreadcrumbBlock items={items} />;
-}
-```
-
-## With icons
-
-- Give an item an `icon` — the icon component itself, not its name — to label it visually beside the text.
 
 ```tsx
 import { BreadcrumbBlock, type BreadcrumbItem } from "@/components/custom/blocks/BreadcrumbBlock";
@@ -175,7 +156,7 @@ On `BreadcrumbBlock`, pass `linkComponent={Link}` with `Link` from `next/link`; 
 
 ## How does maxItems collapse a long BreadcrumbBlock path?
 
-When `items` is longer than `maxItems` (default 4), `BreadcrumbBlock` shows the first item, a `...` button, then the last `maxItems - 2` items. Clicking the button expands the full trail, and it stays expanded afterwards. The button carries the label "Show hidden breadcrumbs".
+When `items` is longer than `maxItems` (default 4), `BreadcrumbBlock` shows the first item, a `...` button, then the last `maxItems - 2` items. Clicking the button expands the full trail: the revealed crumbs blur in, the rest slide aside, focus moves to the first new link, and it stays expanded afterwards. The button carries the label "Show hidden breadcrumbs".
 
 ## How do I change the BreadcrumbBlock color to match my brand?
 

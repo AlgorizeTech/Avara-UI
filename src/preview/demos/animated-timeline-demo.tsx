@@ -83,7 +83,7 @@ export default function AnimatedTimelineDemo({
   resetKey?: number;
 }) {
   return (
-    <div className="w-full flex items-center justify-center transition-colors duration-300 rounded-2xl border border-border bg-muted/40 overflow-hidden">
+    <div className="w-full flex items-center justify-center rounded-3xl bg-[#F5F5F4] overflow-hidden dark:bg-transparent">
       {/* Scrollable container to demonstrate the intersection observer */}
       <div className="w-full h-[600px] overflow-y-auto overflow-x-hidden p-6 sm:p-12 relative [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <div className="w-full max-w-3xl mx-auto pt-32 pb-48">
@@ -91,7 +91,7 @@ export default function AnimatedTimelineDemo({
             <p className="text-sm font-medium uppercase tracking-widest text-muted-foreground">
               Scroll Down
             </p>
-            <div className="w-px h-12 bg-border mx-auto mt-4 animate-bounce" />
+            <div className="w-px h-12 bg-border mx-auto mt-4 animate-bounce motion-reduce:animate-none" />
           </div>
 
           {/* The key prop forces React to remount, resetting the observers if you change layout */}

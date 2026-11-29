@@ -23,13 +23,15 @@ export default function BrandBridgeDemo({
       : "Link your daily stack into a single live pipeline. Click any app to wire it in, or click again to disconnect.");
 
   return (
-    <div className="w-full min-h-[460px] p-4 sm:p-8 flex items-center justify-center">
-      <BrandBridge
-        brands={brands}
-        title={resolvedTitle}
-        description={resolvedDescription}
-        {...props}
-      />
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-xl rounded-3xl bg-[#F5F5F4] p-4 sm:p-6 md:p-8 dark:bg-transparent">
+        <BrandBridge
+          brands={brands}
+          title={resolvedTitle}
+          description={resolvedDescription}
+          {...props}
+        />
+      </div>
     </div>
   );
 }

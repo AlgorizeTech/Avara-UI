@@ -2,8 +2,9 @@
 
 import { cn } from "@/lib/utils";
 import React, { useEffect, useState } from "react";
-import { ArrowRightIcon, LoaderCircleIcon, type IconProps } from "@/components/custom/ui/animated-icons";
-import { getButtonThemeStyle } from "./button-theme";
+import { ArrowRightIcon, CheckIcon, ChevronDownIcon, LoaderCircleIcon, type IconProps } from "@/components/custom/ui/animated-icons";
+import { getButtonAccentStyle } from "./button-theme";
+import { useHoverPill } from "@/lib/animate";
 
 /** The loading spinner: always turning, so it takes no hover motion of its own. */
 const Loader2 = ({ className, ...props }: IconProps) => (
@@ -131,46 +132,46 @@ const PLAIN_VARIANTS: Record<string, string> = {
   default:
     "bg-primary text-primary-foreground border-transparent shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] hover:bg-primary/90",
   destructive:
-    "bg-destructive text-white border-transparent hover:bg-destructive/90",
+    "bg-destructive text-white border-transparent shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] hover:bg-destructive/90",
   secondary:
     "bg-[#F7F7F6] dark:bg-background/50 hover:bg-[#EFEFED] dark:hover:bg-background/70 text-foreground border-transparent",
   ghost:
     "bg-transparent text-foreground border-transparent shadow-none hover:bg-accent hover:text-accent-foreground",
   link: "bg-transparent text-primary border-transparent shadow-none underline-offset-4 hover:underline",
   "pricing-primary":
-    "rounded-lg font-sans text-[13.5px] font-semibold px-7 py-3.5 bg-primary text-primary-foreground border-transparent shadow-xs hover:bg-primary/90 hover:shadow-md hover:shadow-primary/20 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-200",
+    "rounded-full keep-rounded font-sans text-[13.5px] font-semibold px-7 py-3.5 bg-primary text-primary-foreground border-transparent shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] hover:bg-primary/90 hover:shadow-[0_1px_2px_rgba(0,0,0,0.04),0_18px_36px_-16px_color-mix(in_oklab,var(--primary)_55%,transparent)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]",
   "pricing-outline":
-    "rounded-lg font-sans text-[13.5px] font-semibold px-6 py-3 bg-card text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] hover:bg-muted/50 active:scale-[0.98] transition-[background-color,color,box-shadow,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+    "rounded-full keep-rounded font-sans text-[13.5px] font-semibold px-6 py-3 bg-card text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] hover:bg-muted/50 active:scale-[0.98] transition-[background-color,color,box-shadow,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
   "pricing-glow":
-    "rounded-lg font-sans text-sm font-semibold px-7 py-3.5 bg-primary text-primary-foreground border border-primary/30 shadow-[0_0_20px_-3px_color-mix(in_oklab,var(--primary)_45%,transparent)] hover:shadow-[0_0_32px_-1px_color-mix(in_oklab,var(--primary)_70%,transparent)] hover:brightness-105 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-200",
+    "rounded-full keep-rounded font-sans text-sm font-semibold px-7 py-3.5 bg-primary text-primary-foreground border-transparent shadow-[0_0_20px_-3px_color-mix(in_oklab,var(--primary)_45%,transparent)] hover:shadow-[0_0_32px_-1px_color-mix(in_oklab,var(--primary)_70%,transparent)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]",
   "pricing-muted":
-    "rounded-lg font-sans text-[13.5px] font-semibold px-7 py-3.5 bg-[#F7F7F6] dark:bg-background/50 hover:bg-[#EFEFED] dark:hover:bg-background/70 text-foreground border-transparent active:scale-[0.98] transition-[background-color,color,box-shadow,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+    "rounded-full keep-rounded font-sans text-[13.5px] font-semibold px-7 py-3.5 bg-[#F7F7F6] dark:bg-background/50 hover:bg-[#EFEFED] dark:hover:bg-background/70 text-foreground border-transparent active:scale-[0.98] transition-[background-color,color,box-shadow,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
   "pricing-pill":
-    "rounded-lg font-sans text-xs sm:text-[13px] font-bold uppercase tracking-wider px-8 py-3.5 bg-primary text-primary-foreground border-transparent shadow-md hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/25 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-200",
+    "rounded-full keep-rounded font-sans text-xs sm:text-[13px] font-bold uppercase tracking-wider px-8 py-3.5 bg-primary text-primary-foreground border-transparent shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] hover:bg-primary/90 hover:shadow-[0_1px_2px_rgba(0,0,0,0.04),0_18px_36px_-16px_color-mix(in_oklab,var(--primary)_55%,transparent)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]",
   "pricing-dark":
-    "rounded-lg font-sans text-xs sm:text-[13.5px] font-semibold px-7 py-3.5 bg-gradient-to-b from-foreground/85 to-foreground text-background border-transparent shadow-md hover:from-foreground/95 hover:to-foreground hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-200",
+    "rounded-full keep-rounded font-sans text-xs sm:text-[13.5px] font-semibold px-7 py-3.5 bg-gradient-to-b from-foreground/85 to-foreground text-background border-transparent shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] hover:shadow-[0_24px_48px_-24px_rgb(0_0_0/0.28)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]",
   "pricing-typographic":
-    "rounded-lg font-sans text-xs sm:text-sm font-semibold uppercase tracking-widest px-8 py-4 bg-primary text-primary-foreground border-transparent shadow-md active:scale-[0.99] transition-all duration-300",
+    "rounded-full keep-rounded font-sans text-xs sm:text-sm font-semibold uppercase tracking-widest px-8 py-4 bg-primary text-primary-foreground border-transparent shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] active:scale-[0.98]",
   "pricing-typographic-muted":
-    "rounded-lg font-sans text-xs sm:text-sm font-semibold uppercase tracking-widest px-8 py-4 bg-muted text-foreground border-transparent shadow-none active:scale-[0.99] transition-all duration-300",
+    "rounded-full keep-rounded font-sans text-xs sm:text-sm font-semibold uppercase tracking-widest px-8 py-4 bg-[#F7F7F6] dark:bg-background/50 text-foreground border-transparent shadow-none active:scale-[0.98]",
   "auth-social":
-    "h-11 px-5 rounded-full bg-card text-foreground hover:bg-muted/50 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] active:scale-[0.98] transition-[background-color,color,box-shadow,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+    "h-11 px-5 rounded-full keep-rounded bg-card text-foreground hover:bg-muted/50 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] active:scale-[0.98] transition-[background-color,color,box-shadow,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
   "glass-social":
-    "h-11 px-5 rounded-full bg-[#F7F7F6] dark:bg-background/50 hover:bg-[#EFEFED] dark:hover:bg-background/70 text-foreground active:scale-[0.98] transition-[background-color,color,box-shadow,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+    "h-11 px-5 rounded-full keep-rounded bg-[#F7F7F6] dark:bg-background/50 hover:bg-[#EFEFED] dark:hover:bg-background/70 text-foreground active:scale-[0.98] transition-[background-color,color,box-shadow,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
   "liquid-glass-social":
-    "h-11 px-5 rounded-xl border border-white/20 bg-zinc-900/75 dark:bg-white/15 backdrop-blur-md text-white hover:bg-zinc-900/90 dark:hover:bg-white/25 hover:text-white shadow-sm transition-all duration-200",
+    "h-11 px-5 rounded-full keep-rounded bg-zinc-900/75 dark:bg-white/15 backdrop-blur-md text-white hover:bg-zinc-900/90 dark:hover:bg-white/25 hover:text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.22),0_12px_32px_-16px_rgba(0,0,0,0.4)] active:scale-[0.98]",
   "liquid-glass-primary":
-    "h-11 px-6 rounded-full font-semibold bg-card text-foreground hover:bg-muted/50 shadow-[0_24px_48px_-24px_rgb(0_0_0/0.28)] active:scale-[0.98] transition-[background-color,color,box-shadow,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+    "h-11 px-6 rounded-full keep-rounded font-semibold bg-card text-foreground hover:bg-muted/50 shadow-[0_24px_48px_-24px_rgb(0_0_0/0.28)] active:scale-[0.98] transition-[background-color,color,box-shadow,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
   "ribbon-primary":
-    "relative isolate h-11 sm:h-12 overflow-hidden rounded-full px-6 text-[14px] sm:text-[15px] font-medium bg-foreground text-background border-transparent shadow-lg hover:bg-foreground hover:text-white before:absolute before:inset-0 before:-z-10 before:bg-gradient-to-br before:from-primary before:to-[var(--brand-secondary,var(--brand,#9B8AFB))] before:opacity-0 before:transition-opacity before:duration-300 hover:before:opacity-100 transition-all duration-200",
+    "relative isolate h-11 sm:h-12 overflow-hidden rounded-full keep-rounded px-6 text-[14px] sm:text-[15px] font-medium bg-foreground text-background border-transparent shadow-lg hover:bg-foreground hover:text-white before:absolute before:inset-0 before:-z-10 before:bg-gradient-to-br before:from-primary before:to-[var(--brand-secondary,var(--brand,#9B8AFB))] before:opacity-0 before:transition-opacity before:duration-500 before:ease-[cubic-bezier(0.22,1,0.36,1)] hover:before:opacity-100 active:scale-[0.98]",
   "ribbon-social":
-    "relative isolate h-11 sm:h-12 overflow-hidden rounded-full px-6 text-[14px] sm:text-[15px] font-medium border-0 bg-card hover:bg-muted/50 text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] transition-[background-color,color,box-shadow,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+    "relative isolate h-11 sm:h-12 overflow-hidden rounded-full keep-rounded px-6 text-[14px] sm:text-[15px] font-medium border-0 bg-card hover:bg-muted/50 text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] transition-[background-color,color,box-shadow,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
   "scenic-primary":
-    "h-11 sm:h-12 px-6 rounded-2xl font-semibold text-sm sm:text-base bg-primary text-primary-foreground border-transparent hover:bg-primary/90 shadow-sm transition-all duration-200",
+    "h-11 sm:h-12 px-6 rounded-full keep-rounded font-semibold text-sm sm:text-base bg-primary text-primary-foreground border-transparent hover:bg-primary/90 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] active:scale-[0.98]",
   "scenic-secondary":
-    "h-11 px-6 rounded-full text-xs sm:text-sm font-medium bg-[#F7F7F6] dark:bg-background/50 hover:bg-[#EFEFED] dark:hover:bg-background/70 text-foreground transition-[background-color,color,box-shadow,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+    "h-11 px-6 rounded-full keep-rounded text-xs sm:text-sm font-medium bg-[#F7F7F6] dark:bg-background/50 hover:bg-[#EFEFED] dark:hover:bg-background/70 text-foreground transition-[background-color,color,box-shadow,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
   "scenic-option":
-    "h-12 px-5 rounded-full font-medium text-[15px] bg-[#F7F7F6] dark:bg-background/50 hover:bg-[#EFEFED] dark:hover:bg-background/70 text-foreground transition-[background-color,color,box-shadow,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+    "h-12 px-5 rounded-full keep-rounded font-medium text-[15px] bg-[#F7F7F6] dark:bg-background/50 hover:bg-[#EFEFED] dark:hover:bg-background/70 text-foreground transition-[background-color,color,box-shadow,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
 };
 
 export interface ButtonProps
@@ -278,11 +279,36 @@ function colorWithAlpha(color: string, alpha: number): string {
   return color;
 }
 
+const SWATCHES = [
+  "#a855f7",
+  "#6366f1",
+  "#3b82f6",
+  "#06b6d4",
+  "#10b981",
+  "#84cc16",
+  "#eab308",
+  "#f97316",
+  "#ef4444",
+  "#ec4899",
+  "#f43f5e",
+  "#8b5cf6",
+  "#ffffff",
+  "#94a3b8",
+  "#000000",
+];
+
 const ColorPickerPopover: React.FC<{
   color: string;
   onChange: (hex: string) => void;
   onClose: () => void;
-}> = ({ color, onChange, onClose }) => {
+  leaving?: boolean;
+  onDone?: () => void;
+}> = ({ color, onChange, onClose, leaving = false, onDone }) => {
+  const reduce = usePrefersReducedMotion();
+  useEffect(() => {
+    // Nothing plays under reduced motion, so nothing will report the exit.
+    if (leaving && reduce) onDone?.();
+  }, [leaving, reduce, onDone]);
   const initialHsv = React.useMemo(() => hexToHsv(color), [color]);
   const [hue, setHue] = useState(initialHsv.h);
   const [sat, setSat] = useState(initialHsv.s);
@@ -371,15 +397,28 @@ const ColorPickerPopover: React.FC<{
 
   return (
     <>
+      {!leaving && (
+        <div
+          className="fixed inset-0 z-40"
+          onClick={(e) => {
+            e.stopPropagation();
+            onClose();
+          }}
+        />
+      )}
       <div
-        className="fixed inset-0 z-40"
-        onClick={(e) => {
-          e.stopPropagation();
-          onClose();
+        onAnimationEnd={(e) => {
+          if (leaving && e.target === e.currentTarget) onDone?.();
         }}
-      />
-      <div className="absolute left-0 right-0 top-full mt-1.5 z-50 p-3 rounded-2xl border border-border/80 bg-popover text-popover-foreground shadow-lg flex flex-col gap-3 animate-in fade-in-0 zoom-in-95 duration-150 custom-control-interactive">
-        {/* 1. Interactive 2D Color Spectrum Field Box */}
+        style={menuSurfaceMotion(leaving, reduce)}
+        className={cn(
+          "absolute left-0 right-0 top-full z-50 mt-2 flex min-w-56 origin-top flex-col gap-3 rounded-[1.25rem] keep-rounded bg-card p-3 text-card-foreground ring-1 ring-[#F7F7F6] dark:ring-border/60 shadow-[0_24px_48px_-24px_rgb(0_0_0/0.28)] custom-control-interactive",
+          leaving && "pointer-events-none",
+        )}
+      >
+        <style dangerouslySetInnerHTML={{ __html: SHARDS_MENU_CSS }} />
+
+        {/* 1. 2D colour field */}
         <div
           ref={canvasRef}
           onMouseDown={(e) => {
@@ -387,16 +426,16 @@ const ColorPickerPopover: React.FC<{
             setIsDraggingCanvas(true);
             handleCanvasMove(e.clientX, e.clientY);
           }}
-          className="relative w-full h-32 rounded-xl overflow-hidden cursor-crosshair select-none"
           style={{
+            ...menuItemMotion(60, reduce),
             backgroundColor: hueColor,
             backgroundImage:
               "linear-gradient(to top, #000 0%, transparent 80%), linear-gradient(to right, #fff 0%, transparent 65%)",
           }}
+          className="relative h-24 w-full cursor-crosshair select-none overflow-hidden rounded-2xl keep-rounded"
         >
-          {/* Selector Pointer Circle */}
           <div
-            className="absolute w-4 h-4 -ml-2 -mt-2 rounded-full border-2 border-white shadow-md pointer-events-none transition-transform active:scale-125"
+            className="pointer-events-none absolute -ml-2 -mt-2 size-4 rounded-full keep-rounded ring-2 ring-white shadow-[0_1px_4px_rgba(0,0,0,0.35)]"
             style={{
               left: `${sat * 100}%`,
               top: `${(1 - val) * 100}%`,
@@ -405,7 +444,7 @@ const ColorPickerPopover: React.FC<{
           />
         </div>
 
-        {/* 2. Rainbow Hue Spectrum Drag Bar */}
+        {/* 2. Hue bar */}
         <div
           ref={hueRef}
           onMouseDown={(e) => {
@@ -413,18 +452,18 @@ const ColorPickerPopover: React.FC<{
             setIsDraggingHue(true);
             handleHueMove(e.clientX);
           }}
-          className="relative w-full h-3.5 rounded-full cursor-pointer select-none"
+          style={menuItemMotion(95, reduce)}
+          className="relative h-3 w-full cursor-pointer select-none rounded-full keep-rounded"
         >
           <div
-            className="w-full h-full rounded-full"
+            className="h-full w-full rounded-full keep-rounded"
             style={{
               background:
                 "linear-gradient(to right, #ff0000, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff, #ff0000)",
             }}
           />
-          {/* Slider Ring Handle */}
           <div
-            className="absolute top-1/2 -translate-y-1/2 w-4 h-4 -ml-2 rounded-full border-2 border-white shadow-md pointer-events-none"
+            className="pointer-events-none absolute top-1/2 -ml-2 size-4 -translate-y-1/2 rounded-full keep-rounded ring-2 ring-white shadow-[0_1px_4px_rgba(0,0,0,0.35)]"
             style={{
               left: `${(hue / 360) * 100}%`,
               backgroundColor: hueColor,
@@ -432,36 +471,42 @@ const ColorPickerPopover: React.FC<{
           />
         </div>
 
-        {/* 3. Palette Color Swatches Grid */}
-        <div className="flex flex-wrap gap-2.5 pt-1">
-          {[
-            "#a855f7",
-            "#8b5cf6",
-            "#6366f1",
-            "#3b82f6",
-            "#06b6d4",
-            "#10b981",
-            "#84cc16",
-            "#eab308",
-            "#f97316",
-            "#ef4444",
-            "#ec4899",
-            "#f43f5e",
-            "#ffffff",
-            "#94a3b8",
-            "#000000",
-          ].map((hex) => (
-            <button
-              key={hex}
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                onChange(hex);
-              }}
-              className="w-5 h-5 rounded-md transition-transform hover:scale-110 active:scale-95 border border-foreground/15 shadow-xs cursor-pointer"
-              style={{ backgroundColor: hex }}
-            />
-          ))}
+        {/* 3. Current value */}
+        <div
+          style={menuItemMotion(130, reduce)}
+          className="flex h-8 items-center gap-2 rounded-full keep-rounded bg-[#F7F7F6] px-3 dark:bg-background/50"
+        >
+          <span
+            className="size-3.5 rounded-full keep-rounded shadow-[0_0_0_1px_rgba(0,0,0,0.1)]"
+            style={{ backgroundColor: color }}
+          />
+          <span className="font-mono text-xs font-medium text-foreground">{color}</span>
+        </div>
+
+        {/* 4. Swatches */}
+        <div className="grid grid-cols-5 place-items-center gap-y-2.5">
+          {SWATCHES.map((hex, i) => {
+            const selected = color.toLowerCase() === hex;
+            return (
+              <button
+                key={hex}
+                type="button"
+                aria-label={hex}
+                aria-pressed={selected}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onChange(hex);
+                }}
+                style={{ ...menuItemMotion(165 + i * 20, reduce), backgroundColor: hex }}
+                className={cn(
+                  "size-6 cursor-pointer rounded-full keep-rounded transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none hover:scale-110 active:scale-95 active:duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+                  selected
+                    ? "ring-2 ring-foreground ring-offset-2 ring-offset-card"
+                    : "ring-1 ring-black/10",
+                )}
+              />
+            );
+          })}
         </div>
       </div>
     </>
@@ -562,14 +607,14 @@ function ShardsEffectLayer({
       onAnimationEnd={(e) => {
         if (e.target === e.currentTarget && (!loop || leaving)) onDone();
       }}
-      className="pointer-events-none absolute inset-0 z-0 rounded-xl text-primary"
+      className="pointer-events-none absolute inset-0 z-0 rounded-full keep-rounded text-primary"
       style={{ animation: life, color }}
     >
       <style dangerouslySetInnerHTML={{ __html: SHARDS_FX_CSS }} />
 
       {/* Max-effort sky: a glow rising from the floor and twinkling specks. */}
       {effect === "sparkle" && (
-        <span className="absolute inset-0 overflow-hidden rounded-xl">
+        <span className="absolute inset-0 overflow-hidden rounded-full keep-rounded">
           <span className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,currentColor,transparent_70%)] opacity-20" />
           <span className="absolute inset-0 opacity-40">
             <span
@@ -582,7 +627,7 @@ function ShardsEffectLayer({
             return (
               <span
                 key={i}
-                className="absolute rounded-full bg-current"
+                className="absolute rounded-full keep-rounded bg-current"
                 style={{
                   left: `${fxNoise(i, 1) * 100}%`,
                   top: `${100 - Math.pow(fxNoise(i, 2), 2) * 85}%`,
@@ -608,7 +653,7 @@ function ShardsEffectLayer({
         <>
           <span className="absolute inset-0 opacity-70">
             <span
-              className="absolute inset-0 rounded-xl"
+              className="absolute inset-0 rounded-full keep-rounded"
               style={{
                 boxShadow: "0 0 18px 4px currentColor",
                 ...(loop
@@ -617,7 +662,7 @@ function ShardsEffectLayer({
               }}
             />
           </span>
-          <span className="absolute inset-0 overflow-hidden rounded-xl">
+          <span className="absolute inset-0 overflow-hidden rounded-full keep-rounded">
             <span
               className="absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-transparent via-current to-transparent opacity-25"
               style={
@@ -627,7 +672,7 @@ function ShardsEffectLayer({
               }
             />
           </span>
-          <span className="absolute inset-0 overflow-hidden rounded-xl p-[2px]" style={FX_RING_MASK}>
+          <span className="absolute inset-0 overflow-hidden rounded-full keep-rounded p-[2px]" style={FX_RING_MASK}>
             <span
               className="absolute left-1/2 top-1/2 aspect-square w-[150%]"
               style={{
@@ -646,15 +691,15 @@ function ShardsEffectLayer({
       {effect === "beacon" && (
         <>
           <span
-            className="absolute inset-0 rounded-xl bg-current/25"
+            className="absolute inset-0 rounded-full keep-rounded bg-current/25"
             style={run("shards-fx-ping", loop ? 2.2 : 1.8, "cubic-bezier(0, 0, 0.2, 1)")}
           />
           <span
-            className="absolute inset-0 rounded-xl border-2 border-current/50"
+            className="absolute inset-0 rounded-full keep-rounded border-2 border-current/50"
             style={run("shards-fx-ping", loop ? 2.2 : 1.8, "cubic-bezier(0, 0, 0.2, 1)", 0.15)}
           />
           <span
-            className="absolute -inset-1.5 rounded-xl bg-current/25 blur-md"
+            className="absolute -inset-1.5 rounded-full keep-rounded bg-current/25 blur-md"
             style={run("shards-fx-aura", loop ? 2.2 : 1.8, "ease-out")}
           />
         </>
@@ -664,10 +709,10 @@ function ShardsEffectLayer({
       {effect === "shimmer" && (
         <>
           <span
-            className="absolute inset-0 rounded-xl bg-current/15"
+            className="absolute inset-0 rounded-full keep-rounded bg-current/15"
             style={loop ? run("shards-fx-breathe", 2.4, "ease-in-out") : run("shards-fx-flash", 1.1, "ease-out")}
           />
-          <span className="absolute inset-0 overflow-hidden rounded-xl">
+          <span className="absolute inset-0 overflow-hidden rounded-full keep-rounded">
             <span
               className="absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-current to-transparent opacity-40"
               style={
@@ -679,7 +724,7 @@ function ShardsEffectLayer({
           </span>
           <span className="absolute inset-0 opacity-70">
             <span
-              className="absolute inset-0 rounded-xl"
+              className="absolute inset-0 rounded-full keep-rounded"
               style={{
                 boxShadow: "0 0 0 1.5px currentColor, 0 0 16px 2px currentColor",
                 ...(loop ? run("shards-fx-breathe", 2.4, "ease-in-out") : run("shards-fx-flash", 1.1, "ease-out")),
@@ -716,6 +761,147 @@ function useLinger(active: boolean) {
     leaving: mounted && !active,
     done: React.useCallback(() => setMounted(false), []),
   };
+}
+
+/**
+ * Dropdown motion for the control tiles: the surface blurs in from just above,
+ * its rows follow one after another, and it blurs out a little faster. Under
+ * reduced motion nothing animates and the exit is reported straight away.
+ */
+const SHARDS_MENU_CSS = `
+@keyframes shards-menu-in {
+  from { opacity: 0; transform: translateY(-8px) scale(0.97); filter: blur(8px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes shards-menu-out {
+  from { opacity: 1; }
+  to { opacity: 0; transform: translateY(-4px); filter: blur(6px); }
+}
+@keyframes shards-item-in {
+  from { opacity: 0; transform: translateY(8px); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+`;
+const MENU_EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
+const menuSurfaceMotion = (leaving: boolean, reduce: boolean): React.CSSProperties =>
+  reduce
+    ? {}
+    : {
+        animation: leaving
+          ? `shards-menu-out 0.22s ${MENU_EASE} forwards`
+          : `shards-menu-in 0.5s ${MENU_EASE} backwards`,
+      };
+const menuItemMotion = (delayMs: number, reduce: boolean): React.CSSProperties =>
+  reduce ? {} : { animation: `shards-item-in 0.55s ${MENU_EASE} ${delayMs}ms backwards` };
+
+/** The select tile's dropdown: one row per option, the current one marked. */
+function ShardsSelectMenu({
+  options,
+  value,
+  leaving,
+  onSelect,
+  onClose,
+  onDone,
+}: {
+  options: string[];
+  value: string;
+  leaving: boolean;
+  onSelect: (option: string) => void;
+  onClose: () => void;
+  onDone: () => void;
+}) {
+  const reduce = usePrefersReducedMotion();
+  const listRef = React.useRef<HTMLDivElement>(null);
+  const { containerProps, pillRef, hide } = useHoverPill<HTMLDivElement>();
+
+  useEffect(() => {
+    if (leaving) hide();
+  }, [leaving, hide]);
+
+  useEffect(() => {
+    if (leaving && reduce) onDone();
+  }, [leaving, reduce, onDone]);
+
+  // Focus lands on the current option, so the arrow keys start from it.
+  useEffect(() => {
+    listRef.current
+      ?.querySelector<HTMLElement>('[aria-selected="true"]')
+      ?.focus({ preventScroll: true });
+  }, []);
+
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    const items = Array.from(listRef.current?.querySelectorAll<HTMLElement>('[role="option"]') ?? []);
+    const at = items.indexOf(document.activeElement as HTMLElement);
+    const go = (n: number) => {
+      e.preventDefault();
+      items[(n + items.length) % items.length]?.focus();
+    };
+    if (e.key === "ArrowDown") go(at + 1);
+    else if (e.key === "ArrowUp") go(at - 1);
+    else if (e.key === "Home") go(0);
+    else if (e.key === "End") go(items.length - 1);
+  };
+
+  return (
+    <>
+      {!leaving && (
+        <div
+          className="fixed inset-0 z-40"
+          onClick={(e) => {
+            e.stopPropagation();
+            onClose();
+          }}
+        />
+      )}
+      <div
+        {...containerProps}
+        ref={listRef}
+        role="listbox"
+        onKeyDown={onKeyDown}
+        onAnimationEnd={(e) => {
+          if (leaving && e.target === e.currentTarget) onDone();
+        }}
+        style={menuSurfaceMotion(leaving, reduce)}
+        className={cn(
+          "absolute left-0 right-0 top-full z-50 mt-2 flex min-w-44 origin-top flex-col gap-0.5 rounded-[1.25rem] keep-rounded bg-card p-1.5 text-card-foreground ring-1 ring-[#F7F7F6] dark:ring-border/60 shadow-[0_24px_48px_-24px_rgb(0_0_0/0.28)] custom-control-interactive",
+          leaving && "pointer-events-none",
+        )}
+      >
+        <style dangerouslySetInnerHTML={{ __html: SHARDS_MENU_CSS }} />
+        <span
+          ref={pillRef}
+          aria-hidden
+          className="pointer-events-none absolute left-0 top-0 rounded-full bg-foreground/[0.06] opacity-0"
+        />
+        {options.map((opt, i) => {
+          const selected = opt === value;
+          return (
+            <button
+              key={opt}
+              type="button"
+              role="option"
+              data-pill=""
+              aria-selected={selected}
+              onClick={(e) => {
+                e.stopPropagation();
+                onSelect(opt);
+              }}
+              style={menuItemMotion(70 + i * 35, reduce)}
+              className={cn(
+                "relative z-10 flex h-9 w-full cursor-pointer items-center justify-between gap-3 rounded-full keep-rounded px-4 text-left text-xs font-medium transition-[background-color,color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none focus-visible:bg-[#F7F7F6] focus-visible:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring/50 dark:focus-visible:bg-background/50",
+                selected
+                  ? "bg-[#F7F7F6] text-foreground dark:bg-background/50"
+                  : "text-muted-foreground hover:text-foreground",
+              )}
+            >
+              <span className="truncate">{opt}</span>
+              {selected && <CheckIcon animateOnMount className="size-3.5 shrink-0" />}
+            </button>
+          );
+        })}
+      </div>
+    </>
+  );
 }
 
 /**
@@ -797,8 +983,19 @@ const ShardsControlTile = ({
           setIsColorOpen(false);
         }
       };
+      const handleKey = (e: KeyboardEvent) => {
+        if (e.key !== "Escape") return;
+        setIsSelectOpen(false);
+        setIsColorOpen(false);
+        // Focus goes back to the control that opened the menu.
+        containerRef.current?.querySelector<HTMLElement>("[aria-haspopup]")?.focus();
+      };
       document.addEventListener("mousedown", handleOutsideClick);
-      return () => document.removeEventListener("mousedown", handleOutsideClick);
+      document.addEventListener("keydown", handleKey);
+      return () => {
+        document.removeEventListener("mousedown", handleOutsideClick);
+        document.removeEventListener("keydown", handleKey);
+      };
     }, [isSelectOpen, isColorOpen]);
 
     // Keep internal state updated if props change dynamically: compared with
@@ -884,6 +1081,9 @@ const ShardsControlTile = ({
       !reduceMotion &&
       (effectActive ?? (typeof fxSignal === "boolean" ? fxSignal : hasPicked));
     const loopLayer = useLinger(loopOn);
+    // Both dropdowns stay mounted through their exit animation.
+    const selectMenu = useLinger(isSelectOpen);
+    const colorMenu = useLinger(isColorOpen);
     const fxTint = controlType === "color" ? displayColor : undefined;
     const effectLayers = playable && (
       <>
@@ -988,7 +1188,7 @@ const ShardsControlTile = ({
     /* SPECIAL RENDER FOR FULL TILE RANGE SLIDER BUTTON */
     if (controlType === "slider") {
       return (
-        <div className="relative w-full rounded-xl isolation-auto" style={style}>
+        <div className="relative w-full rounded-full keep-rounded isolation-auto" style={style}>
           {/* Keyframes for Beacon Radar Pulse when reaching 100% */}
           <style
             dangerouslySetInnerHTML={{
@@ -1023,21 +1223,21 @@ const ShardsControlTile = ({
             <div key={`beacon-pulse-${sliderPulseKey}`} className="absolute inset-0 z-0 pointer-events-none">
               {/* Primary Ping Expanding Radar Ring */}
               <span
-                className="absolute inset-0 rounded-xl bg-primary/40 pointer-events-none"
+                className="absolute inset-0 rounded-full keep-rounded bg-primary/40 pointer-events-none"
                 style={{
                   animation: "beacon-ping-once 1.8s cubic-bezier(0, 0, 0.2, 1) forwards",
                 }}
               />
               {/* Secondary Offset Border Ping Ring */}
               <span
-                className="absolute inset-0 rounded-xl border-2 border-primary/50 pointer-events-none"
+                className="absolute inset-0 rounded-full keep-rounded border-2 border-primary/50 pointer-events-none"
                 style={{
                   animation: "beacon-ping-once 1.8s cubic-bezier(0, 0, 0.2, 1) 0.15s forwards",
                 }}
               />
               {/* Soft Aura Glow */}
               <span
-                className="absolute -inset-1.5 rounded-xl bg-primary/25 blur-md pointer-events-none"
+                className="absolute -inset-1.5 rounded-full keep-rounded bg-primary/25 blur-md pointer-events-none"
                 style={{
                   animation: "beacon-aura-once 1.8s ease-out forwards",
                 }}
@@ -1050,21 +1250,19 @@ const ShardsControlTile = ({
             onMouseDown={handleMouseDown}
             onTouchStart={handleTouchStart}
             className={cn(
-              "relative z-10 flex items-center justify-between w-full h-12 px-4 rounded-xl border select-none group cursor-pointer transition-all duration-200",
-              "bg-background/90 dark:bg-card/90",
+              "relative z-10 flex items-center justify-between w-full h-12 px-5 rounded-full keep-rounded select-none group cursor-pointer bg-card text-foreground transition-[box-shadow,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none active:scale-[0.99] active:duration-200",
               isAtMax
-                ? "border-primary/50 shadow-[0_0_12px_color-mix(in_oklab,var(--primary)_20%,transparent)]"
-                : "border-border/80",
+                ? "shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-12px_color-mix(in_oklab,var(--primary)_40%,transparent)]"
+                : "shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]",
               className
             )}
           >
             {/* Filled Active Drag Pill Surface with vertical border line & handle cursor */}
-            <div
-              className="absolute left-0 top-0 bottom-0 bg-primary/15 rounded-xl transition-all duration-75 pointer-events-none border-r-2 border-primary/30"
-              style={{ width: `${percentage}%` }}
-            >
-              {/* Invisible Edge Drag Indicator with cursor-ew-resize */}
-              <span className="absolute right-0 top-0 bottom-0 w-3 -mr-1.5 cursor-ew-resize pointer-events-auto" />
+            <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-full keep-rounded">
+              <div
+                className="absolute bottom-0 left-0 top-0 bg-primary/10 shadow-[inset_-2px_0_0_color-mix(in_oklab,var(--primary)_28%,transparent)] transition-[width] duration-75 motion-reduce:transition-none"
+                style={{ width: `${percentage}%` }}
+              />
             </div>
 
             {effectLayers}
@@ -1088,9 +1286,8 @@ const ShardsControlTile = ({
         ref={containerRef}
         onClick={handleTileClick}
         className={cn(
-          "relative flex items-center justify-between w-full h-12 px-4 py-2.5 rounded-xl border backdrop-blur-md text-xs font-semibold select-none group cursor-pointer transition-colors duration-200",
-          (isSelectOpen || isColorOpen) ? "z-30" : "z-10",
-          "bg-background/90 text-foreground border-border/80 dark:bg-card/90",
+          "relative flex items-center justify-between w-full h-12 pl-5 pr-3 py-2.5 rounded-full keep-rounded text-xs font-semibold select-none group cursor-pointer bg-card text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] transition-[box-shadow,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none hover:shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] active:scale-[0.99] active:duration-200",
+          (selectMenu.mounted || colorMenu.mounted) ? "z-30" : "z-10",
           className
         )}
         style={style}
@@ -1161,12 +1358,12 @@ const ShardsControlTile = ({
         {effect === undefined && controlType === "color" && colorKey > 0 && (
           <div
             key={`shards-color-anim-${colorKey}`}
-            className="absolute inset-0 rounded-xl overflow-hidden pointer-events-none z-0"
+            className="absolute inset-0 rounded-full keep-rounded overflow-hidden pointer-events-none z-0"
             style={{ borderRadius: "inherit" }}
           >
             {/* Ambient Background Glow Flash */}
             <div
-              className="absolute inset-0 rounded-xl pointer-events-none"
+              className="absolute inset-0 rounded-full keep-rounded pointer-events-none"
               style={{
                 borderRadius: "inherit",
                 backgroundColor: displayColor,
@@ -1176,7 +1373,7 @@ const ShardsControlTile = ({
 
             {/* Radial Color Shockwave Burst from the right (color indicator) */}
             <div
-              className="absolute right-6 top-1/2 -translate-y-1/2 w-28 h-28 -mr-14 -mt-14 rounded-full pointer-events-none"
+              className="absolute right-6 top-1/2 -translate-y-1/2 w-28 h-28 -mr-14 -mt-14 rounded-full keep-rounded pointer-events-none"
               style={{
                 background: `radial-gradient(circle, ${colorWithAlpha(displayColor, 0.85)} 0%, ${colorWithAlpha(displayColor, 0.4)} 45%, transparent 70%)`,
                 animation: "shards-radial-burst 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards",
@@ -1195,7 +1392,7 @@ const ShardsControlTile = ({
 
             {/* Glowing Border Pulse Ring */}
             <div
-              className="absolute inset-0 rounded-xl pointer-events-none"
+              className="absolute inset-0 rounded-full keep-rounded pointer-events-none"
               style={{
                 borderRadius: "inherit",
                 boxShadow: `0 0 0 2px ${displayColor}, 0 0 20px 4px ${colorWithAlpha(displayColor, 0.6)}`,
@@ -1208,28 +1405,30 @@ const ShardsControlTile = ({
         {effectLayers}
 
         {/* Label on Left */}
-        <span className="relative z-10 text-foreground/90 font-semibold tracking-wide truncate max-w-[60%] transition-colors duration-200 pointer-events-none">
+        <span className="relative z-10 text-foreground/90 font-semibold tracking-wide shrink-0 transition-colors duration-200 pointer-events-none">
           {displayLabel}
         </span>
 
         {/* Right Control UI depending on controlType */}
-        <div className="flex items-center gap-2.5 shrink-0 relative z-20">
+        <div className="relative z-20 flex min-w-0 items-center gap-2.5">
           {/* 1. Custom Color Picker Trigger */}
           {controlType === "color" && (
-            <div className="custom-control-interactive">
+            <div className="custom-control-interactive min-w-0">
               <button
                 type="button"
                 onClick={(e) => {
                   e.stopPropagation();
                   setIsColorOpen(!isColorOpen);
                 }}
-                className="flex items-center gap-2 transition-transform active:scale-95 cursor-pointer"
+                aria-haspopup="dialog"
+                aria-expanded={isColorOpen}
+                className="flex cursor-pointer items-center gap-2 rounded-full keep-rounded transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none active:scale-95 active:duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
                 <span
-                  className="w-5 h-5 rounded-md shadow-xs border-0 transition-transform duration-200 hover:scale-105"
+                  className="size-5 rounded-full keep-rounded shadow-[0_0_0_2px_var(--card),0_1px_3px_rgba(0,0,0,0.2)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none hover:scale-110"
                   style={{ backgroundColor: displayColor }}
                 />
-                <span className="font-mono text-xs text-foreground font-medium px-2.5 py-1.5 rounded-lg bg-muted border-0">
+                <span className="font-mono text-xs text-foreground font-medium px-3 py-1.5 rounded-full keep-rounded bg-[#F7F7F6] dark:bg-background/50">
                   {displayColor}
                 </span>
               </button>
@@ -1238,19 +1437,17 @@ const ShardsControlTile = ({
 
           {/* 2. Custom Animated Dropdown Select Trigger */}
           {controlType === "select" && (
-            <div className="custom-control-interactive">
+            <div className="custom-control-interactive min-w-0">
               <button
                 type="button"
                 onClick={(e) => {
                   e.stopPropagation();
                   setIsSelectOpen(!isSelectOpen);
                 }}
-                className="flex items-center gap-1.5 text-foreground/90 text-xs font-semibold px-2 py-1 rounded-md transition-all duration-200 hover:text-primary active:scale-95 cursor-pointer"
+                aria-haspopup="listbox" aria-expanded={isSelectOpen} className="flex min-w-0 max-w-full cursor-pointer items-center gap-1.5 rounded-full keep-rounded bg-[#F7F7F6] py-1.5 pl-2.5 pr-2 text-xs font-semibold text-foreground transition-[background-color,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none hover:bg-[#EFEFED] dark:bg-background/50 dark:hover:bg-background/70 active:scale-95 active:duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
                 <span className="truncate">{displayValue || "Select"}</span>
-                <span className={cn("text-foreground/70 text-[10px] transition-transform duration-200", isSelectOpen && "rotate-180")}>
-                  ▲
-                </span>
+                <ChevronDownIcon animated={false} className={cn("size-3.5 text-muted-foreground transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none", isSelectOpen && "rotate-180")} />
               </button>
             </div>
           )}
@@ -1268,13 +1465,13 @@ const ShardsControlTile = ({
                 onCheckedChange?.(next);
               }}
               className={cn(
-                "relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-primary/40 custom-control-interactive",
-                displayChecked ? "bg-primary" : "bg-muted"
+                "relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full keep-rounded border-2 border-transparent transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card custom-control-interactive",
+                displayChecked ? "bg-primary" : "bg-[#EFEFED] dark:bg-background/70"
               )}
             >
               <span
                 className={cn(
-                  "pointer-events-none inline-block h-4 w-4 transform rounded-full shadow-md ring-0 transition duration-300 ease-in-out",
+                  "pointer-events-none inline-block h-4 w-4 transform rounded-full keep-rounded shadow-md ring-0 transition duration-300 ease-in-out",
                   displayChecked
                     ? "translate-x-4 bg-primary-foreground"
                     : "translate-x-0 bg-background dark:bg-foreground"
@@ -1284,56 +1481,35 @@ const ShardsControlTile = ({
           )}
         </div>
 
-        {/* Full-Width Floating Color Picker Modal (Matching user uploaded design) */}
-        {controlType === "color" && isColorOpen && (
+        {controlType === "color" && colorMenu.mounted && (
           <ColorPickerPopover
             color={displayColor}
-            onChange={(newHex) => {
-              handleColorChange(newHex);
-            }}
+            onChange={handleColorChange}
             onClose={() => setIsColorOpen(false)}
+            leaving={colorMenu.leaving}
+            onDone={colorMenu.done}
           />
         )}
 
-        {/* Full-Width Floating Dropdown Menu (Exact parent tile button width with tight mt-1 gap) */}
-        {controlType === "select" && isSelectOpen && (
-          <>
-            <div
-              className="fixed inset-0 z-40"
-              onClick={(e) => {
-                e.stopPropagation();
-                setIsSelectOpen(false);
-              }}
-            />
-            <div className="absolute left-0 right-0 top-full mt-1 z-50 py-2 px-1 rounded-2xl border border-border/80 bg-popover text-popover-foreground shadow-lg flex flex-col gap-1 overflow-hidden animate-in fade-in-0 zoom-in-95 duration-150 custom-control-interactive">
-              {(options.length > 0 ? options : ["Right", "Left", "Center", "Full"]).map((opt) => (
-                <button
-                  key={opt}
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setInternalVal(opt);
-                    onValueChange?.(opt);
-                    setIsSelectOpen(false);
-                  }}
-                  className={cn(
-                    "w-full text-left px-4 py-2 text-xs font-medium transition-colors duration-150 rounded-xl hover:bg-muted/80 cursor-pointer",
-                    displayValue === opt
-                      ? "text-foreground font-semibold"
-                      : "text-muted-foreground"
-                  )}
-                >
-                  {opt}
-                </button>
-              ))}
-            </div>
-          </>
+        {controlType === "select" && selectMenu.mounted && (
+          <ShardsSelectMenu
+            options={options.length > 0 ? options : ["Right", "Left", "Center", "Full"]}
+            value={displayValue}
+            leaving={selectMenu.leaving}
+            onSelect={(opt) => {
+              setInternalVal(opt);
+              onValueChange?.(opt);
+              setIsSelectOpen(false);
+            }}
+            onClose={() => setIsSelectOpen(false)}
+            onDone={selectMenu.done}
+          />
         )}
       </div>
     );
 };
 
-const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
+const ButtonBase = React.forwardRef<HTMLButtonElement, ButtonProps>(
   (
     {
       className,
@@ -1369,7 +1545,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     const [ripples, setRipples] = useState<Ripple[]>([]);
 
     const iconOnly = !children && Boolean(iconLeft || iconRight);
-    const combinedStyle = { ...getButtonThemeStyle(color), ...style };
+    const combinedStyle = style;
 
     useEffect(() => {
       const styleId = "ripple-animation-style";
@@ -1421,15 +1597,15 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       variant === "slide-text" ||
       variant === "slide-text-down" ||
       variant === "slide-text-bounce"
-        ? "relative inline-flex items-center justify-center rounded-xl text-sm font-semibold transition-[background-color,color,box-shadow,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus:outline-none disabled:opacity-50 disabled:pointer-events-none active:scale-[0.98] cursor-pointer group bg-card text-foreground hover:bg-primary hover:text-primary-foreground shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] overflow-hidden"
+        ? "relative inline-flex items-center justify-center rounded-full keep-rounded text-sm font-semibold transition-[background-color,color,box-shadow,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus:outline-none disabled:opacity-50 disabled:pointer-events-none active:scale-[0.98] cursor-pointer group bg-card text-foreground hover:bg-primary hover:text-primary-foreground shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] active:duration-200 overflow-hidden"
         : variant === "expand-icon" || variant === "slide-bg"
-        ? "relative inline-flex items-center justify-center rounded-xl text-sm font-semibold transition-[background-color,color,box-shadow,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus:outline-none disabled:opacity-50 disabled:pointer-events-none active:scale-[0.98] cursor-pointer group bg-card text-foreground shadow-xs overflow-hidden"
-        : "relative inline-flex items-center justify-center rounded-xl text-sm font-semibold transition-[background-color,color,box-shadow,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus:outline-none disabled:opacity-50 disabled:pointer-events-none active:scale-[0.98] cursor-pointer group bg-card text-foreground hover:bg-primary hover:text-primary-foreground shadow-xs";
+        ? "relative inline-flex items-center justify-center rounded-full keep-rounded text-sm font-semibold transition-[background-color,color,box-shadow,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus:outline-none disabled:opacity-50 disabled:pointer-events-none active:scale-[0.98] cursor-pointer group bg-card text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] active:duration-200 overflow-hidden"
+        : "relative inline-flex items-center justify-center rounded-full keep-rounded text-sm font-semibold transition-[background-color,color,box-shadow,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus:outline-none disabled:opacity-50 disabled:pointer-events-none active:scale-[0.98] cursor-pointer group bg-card text-foreground hover:bg-primary hover:text-primary-foreground shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] active:duration-200";
 
     const sizeClasses = {
       default: iconOnly ? "h-12 w-12 p-0" : "h-12 py-2.5 px-6",
-      sm: iconOnly ? "h-10 w-10 p-0" : "h-10 px-4 rounded-lg text-xs",
-      lg: iconOnly ? "h-14 w-14 p-0" : "h-14 px-8 rounded-xl text-base",
+      sm: iconOnly ? "h-10 w-10 p-0" : "h-10 px-4 rounded-full keep-rounded text-xs",
+      lg: iconOnly ? "h-14 w-14 p-0" : "h-14 px-8 rounded-full keep-rounded text-base",
     };
 
     const rippleColor = "bg-primary/10 dark:bg-white/10";
@@ -1449,12 +1625,14 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           className={cn(
             "group relative inline-flex items-center justify-center text-sm font-semibold transition-[background-color,color,box-shadow,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none overflow-hidden cursor-pointer",
             "focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-            "disabled:opacity-50 disabled:pointer-events-none",
+            "disabled:opacity-50 disabled:pointer-events-none active:duration-200",
             isPricingVariant
-              ? "gap-2.5 font-sans rounded-lg"
-              : "rounded-full active:scale-[0.98]",
+              ? "gap-2.5 font-sans rounded-full keep-rounded"
+              : "rounded-full keep-rounded active:scale-[0.98]",
             !isPricingVariant && sizeClasses[size],
             PLAIN_VARIANTS[variant],
+            // Icon-only: a square on the variant's own height, whatever it sets.
+            iconOnly && !isPricingVariant && "w-auto aspect-square px-0",
             className,
           )}
           onClick={createRipple}
@@ -1467,7 +1645,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           {isTypographic && (
             <div
               className={cn(
-                "absolute inset-0 translate-y-[100%] rounded-[inherit] group-hover:translate-y-0 transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] pointer-events-none",
+                "absolute inset-0 translate-y-[100%] rounded-[inherit] keep-rounded group-hover:translate-y-0 transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] pointer-events-none",
                 isTypographicMuted ? "bg-primary" : "bg-black/20",
               )}
             />
@@ -1501,12 +1679,12 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           </span>
 
           {!loading && (
-            <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden rounded-xl">
+            <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden rounded-[inherit] keep-rounded">
               {ripples.map((ripple) => (
                 <span
                   key={ripple.id}
                   className={cn(
-                    "absolute rounded-full animate-ripple",
+                    "absolute rounded-full keep-rounded animate-ripple",
                     rippleColor,
                   )}
                   style={{
@@ -1575,13 +1753,13 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
             {children}
             {!loading && iconRight && <span>{iconRight}</span>}
           </span>
-          <span className="absolute inset-0 inline-flex items-center justify-center gap-2 transition-transform duration-300 ease-out group-hover:-translate-y-full">
+          <span className="absolute inset-0 inline-flex items-center justify-center gap-2 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-hover:-translate-y-full">
             {loading && <Loader2 className="h-4 w-4" />}
             {!loading && iconLeft && <span>{iconLeft}</span>}
             {children}
             {!loading && iconRight && <span>{iconRight}</span>}
           </span>
-          <span aria-hidden className="absolute inset-0 inline-flex items-center justify-center gap-2 translate-y-full transition-transform duration-300 ease-out group-hover:translate-y-0">
+          <span aria-hidden className="absolute inset-0 inline-flex items-center justify-center gap-2 translate-y-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-hover:translate-y-0">
             {loading && <Loader2 className="h-4 w-4" />}
             {!loading && iconLeft && <span>{iconLeft}</span>}
             {children}
@@ -1589,12 +1767,12 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           </span>
 
           {!loading && (
-            <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden rounded-xl">
+            <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden rounded-[inherit] keep-rounded">
               {ripples.map((ripple) => (
                 <span
                   key={ripple.id}
                   className={cn(
-                    "absolute rounded-full animate-ripple",
+                    "absolute rounded-full keep-rounded animate-ripple",
                     rippleColor,
                   )}
                   style={{
@@ -1633,13 +1811,13 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
             {children}
             {!loading && iconRight && <span>{iconRight}</span>}
           </span>
-          <span className="absolute inset-0 inline-flex items-center justify-center gap-2 transition-transform duration-300 ease-out group-hover:translate-y-full">
+          <span className="absolute inset-0 inline-flex items-center justify-center gap-2 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-hover:translate-y-full">
             {loading && <Loader2 className="h-4 w-4" />}
             {!loading && iconLeft && <span>{iconLeft}</span>}
             {children}
             {!loading && iconRight && <span>{iconRight}</span>}
           </span>
-          <span aria-hidden className="absolute inset-0 inline-flex items-center justify-center gap-2 -translate-y-full transition-transform duration-300 ease-out group-hover:translate-y-0">
+          <span aria-hidden className="absolute inset-0 inline-flex items-center justify-center gap-2 -translate-y-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-hover:translate-y-0">
             {loading && <Loader2 className="h-4 w-4" />}
             {!loading && iconLeft && <span>{iconLeft}</span>}
             {children}
@@ -1647,12 +1825,12 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           </span>
 
           {!loading && (
-            <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden rounded-xl">
+            <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden rounded-[inherit] keep-rounded">
               {ripples.map((ripple) => (
                 <span
                   key={ripple.id}
                   className={cn(
-                    "absolute rounded-full animate-ripple",
+                    "absolute rounded-full keep-rounded animate-ripple",
                     rippleColor,
                   )}
                   style={{
@@ -1722,12 +1900,12 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           </span>
 
           {!loading && (
-            <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden rounded-xl">
+            <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden rounded-[inherit] keep-rounded">
               {ripples.map((ripple) => (
                 <span
                   key={ripple.id}
                   className={cn(
-                    "absolute rounded-full animate-ripple",
+                    "absolute rounded-full keep-rounded animate-ripple",
                     rippleColor,
                   )}
                   style={{
@@ -1762,15 +1940,15 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           {/* Content Wrapper (Highest Z-index z-50 to guarantee text stays strictly on top of all bg layers) */}
           <span className="relative z-50 flex items-center justify-center gap-3">
             {iconLeft && (
-              <span className="relative flex items-center justify-center h-7 w-7 rounded-full text-primary-foreground z-30 shrink-0 shadow-sm">
+              <span className="relative flex items-center justify-center h-7 w-7 rounded-full keep-rounded text-primary-foreground z-30 shrink-0 shadow-sm">
                 {/* Layer 1: Initial Icon BG (Fades out on hover) */}
-                <span className="absolute inset-0 rounded-full bg-primary/20 transition-opacity duration-700 ease-in-out group-hover:opacity-0 pointer-events-none z-0" />
+                <span className="absolute inset-0 rounded-full keep-rounded bg-primary/20 transition-opacity duration-700 ease-in-out group-hover:opacity-0 pointer-events-none z-0" />
 
                 {/* Layer 2: Hover Icon Circle BG (Fades in to theme primary-foreground on hover) */}
-                <span className="absolute inset-0 rounded-full bg-primary-foreground opacity-0 transition-opacity duration-700 ease-in-out group-hover:opacity-100 pointer-events-none z-10" />
+                <span className="absolute inset-0 rounded-full keep-rounded bg-primary-foreground opacity-0 transition-opacity duration-700 ease-in-out group-hover:opacity-100 pointer-events-none z-10" />
 
                 {/* Layer 3: Ultra-Slow 1.6s Radial Primary Layer (Scales out slowly from icon center to fill entire button) */}
-                <span className="absolute inset-0 rounded-full bg-primary transition-transform duration-[1600ms] [transition-timing-function:cubic-bezier(0.25,1,0.5,1)] group-hover:scale-[30] pointer-events-none -z-10" />
+                <span className="absolute inset-0 rounded-full keep-rounded bg-primary transition-transform duration-[1600ms] [transition-timing-function:cubic-bezier(0.25,1,0.5,1)] group-hover:scale-[30] pointer-events-none -z-10" />
 
                 {/* Icon Symbol: text-primary-foreground initially, text-primary on hover */}
                 <span className="relative z-20 flex items-center justify-center text-primary-foreground group-hover:text-primary transition-colors duration-700">
@@ -1785,15 +1963,15 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
             </span>
 
             {iconRight && !iconLeft && (
-              <span className="relative flex items-center justify-center h-7 w-7 rounded-full text-primary-foreground z-30 shrink-0 shadow-sm">
+              <span className="relative flex items-center justify-center h-7 w-7 rounded-full keep-rounded text-primary-foreground z-30 shrink-0 shadow-sm">
                 {/* Layer 1: Initial Icon BG (Fades out on hover) */}
-                <span className="absolute inset-0 rounded-full bg-primary/20 transition-opacity duration-700 ease-in-out group-hover:opacity-0 pointer-events-none z-0" />
+                <span className="absolute inset-0 rounded-full keep-rounded bg-primary/20 transition-opacity duration-700 ease-in-out group-hover:opacity-0 pointer-events-none z-0" />
 
                 {/* Layer 2: Hover Icon Circle BG (Fades in to theme primary-foreground on hover) */}
-                <span className="absolute inset-0 rounded-full bg-primary-foreground opacity-0 transition-opacity duration-700 ease-in-out group-hover:opacity-100 pointer-events-none z-10" />
+                <span className="absolute inset-0 rounded-full keep-rounded bg-primary-foreground opacity-0 transition-opacity duration-700 ease-in-out group-hover:opacity-100 pointer-events-none z-10" />
 
                 {/* Layer 3: Ultra-Slow 1.6s Radial Primary Layer (Scales out slowly from icon center to fill entire button) */}
-                <span className="absolute inset-0 rounded-full bg-primary transition-transform duration-[1600ms] [transition-timing-function:cubic-bezier(0.25,1,0.5,1)] group-hover:scale-[30] pointer-events-none -z-10" />
+                <span className="absolute inset-0 rounded-full keep-rounded bg-primary transition-transform duration-[1600ms] [transition-timing-function:cubic-bezier(0.25,1,0.5,1)] group-hover:scale-[30] pointer-events-none -z-10" />
 
                 {/* Icon Symbol: text-primary-foreground initially, text-primary on hover */}
                 <span className="relative z-20 flex items-center justify-center text-primary-foreground group-hover:text-primary transition-colors duration-700">
@@ -1804,12 +1982,12 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           </span>
 
           {!loading && (
-            <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden rounded-xl">
+            <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden rounded-[inherit] keep-rounded">
               {ripples.map((ripple) => (
                 <span
                   key={ripple.id}
                   className={cn(
-                    "absolute rounded-full animate-ripple",
+                    "absolute rounded-full keep-rounded animate-ripple",
                     rippleColor,
                   )}
                   style={{
@@ -1841,20 +2019,20 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           ref={ref}
           {...props}
         >
-          <span className="absolute inset-0 bg-primary -translate-x-full transition-transform duration-500 ease-out group-hover:translate-x-0 pointer-events-none z-0" />
-          <span className="relative z-10 flex items-center justify-center gap-2 transition-colors duration-300 group-hover:text-primary-foreground font-semibold">
+          <span className="absolute inset-0 bg-primary -translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-hover:translate-x-0 pointer-events-none z-0" />
+          <span className="relative z-10 flex items-center justify-center gap-2 transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-hover:text-primary-foreground font-semibold">
             {loading && <Loader2 className="h-4 w-4" />}
             {!loading && iconLeft && <span>{iconLeft}</span>}
             {children}
             {!loading && iconRight && <span>{iconRight}</span>}
           </span>
           {!loading && (
-            <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden rounded-xl">
+            <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden rounded-[inherit] keep-rounded">
               {ripples.map((ripple) => (
                 <span
                   key={ripple.id}
                   className={cn(
-                    "absolute rounded-full animate-ripple",
+                    "absolute rounded-full keep-rounded animate-ripple",
                     rippleColor,
                   )}
                   style={{
@@ -1886,8 +2064,8 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           ref={ref}
           {...props}
         >
-          <span className="absolute inset-0 bg-primary -translate-y-full transition-transform duration-500 ease-out group-hover:translate-y-0 pointer-events-none z-0" />
-          <span className="relative z-10 flex items-center justify-center gap-2 transition-colors duration-300 group-hover:text-primary-foreground font-semibold">
+          <span className="absolute inset-0 bg-primary -translate-y-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-hover:translate-y-0 pointer-events-none z-0" />
+          <span className="relative z-10 flex items-center justify-center gap-2 transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-hover:text-primary-foreground font-semibold">
             {loading && <Loader2 className="h-4 w-4" />}
             {!loading && iconLeft && <span>{iconLeft}</span>}
             {children}
@@ -1912,8 +2090,8 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           ref={ref}
           {...props}
         >
-          <span className="absolute inset-0 bg-primary translate-y-full transition-transform duration-500 ease-out group-hover:translate-y-0 pointer-events-none z-0" />
-          <span className="relative z-10 flex items-center justify-center gap-2 transition-colors duration-300 group-hover:text-primary-foreground font-semibold">
+          <span className="absolute inset-0 bg-primary translate-y-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-hover:translate-y-0 pointer-events-none z-0" />
+          <span className="relative z-10 flex items-center justify-center gap-2 transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-hover:text-primary-foreground font-semibold">
             {loading && <Loader2 className="h-4 w-4" />}
             {!loading && iconLeft && <span>{iconLeft}</span>}
             {children}
@@ -1938,8 +2116,8 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           ref={ref}
           {...props}
         >
-          <span className="absolute inset-0 bg-primary translate-x-full transition-transform duration-500 ease-out group-hover:translate-x-0 pointer-events-none z-0" />
-          <span className="relative z-10 flex items-center justify-center gap-2 transition-colors duration-300 group-hover:text-primary-foreground font-semibold">
+          <span className="absolute inset-0 bg-primary translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-hover:translate-x-0 pointer-events-none z-0" />
+          <span className="relative z-10 flex items-center justify-center gap-2 transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-hover:text-primary-foreground font-semibold">
             {loading && <Loader2 className="h-4 w-4" />}
             {!loading && iconLeft && <span>{iconLeft}</span>}
             {children}
@@ -1964,8 +2142,8 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           ref={ref}
           {...props}
         >
-          <span className="absolute inset-0 bg-primary scale-0 transition-transform duration-500 ease-out group-hover:scale-100 rounded-xl pointer-events-none z-0" />
-          <span className="relative z-10 flex items-center justify-center gap-2 transition-colors duration-300 group-hover:text-primary-foreground font-semibold">
+          <span className="absolute inset-0 bg-primary scale-0 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-hover:scale-100 rounded-full keep-rounded pointer-events-none z-0" />
+          <span className="relative z-10 flex items-center justify-center gap-2 transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-hover:text-primary-foreground font-semibold">
             {loading && <Loader2 className="h-4 w-4" />}
             {!loading && iconLeft && <span>{iconLeft}</span>}
             {children}
@@ -1982,7 +2160,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           className={cn(
             baseClasses,
             sizeClasses[size],
-            "relative z-10 w-max overflow-hidden px-6 py-2.5 bg-primary text-primary-foreground border-2 border-primary/30 shadow-md",
+            "relative z-10 w-max overflow-hidden px-6 py-2.5 bg-primary text-primary-foreground shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_color-mix(in_oklab,var(--primary)_60%,transparent)]",
             className,
           )}
           onClick={createRipple}
@@ -2028,7 +2206,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           className={cn(
             baseClasses,
             sizeClasses[size],
-            "relative z-10 w-max px-5 py-2.5 bg-primary text-primary-foreground transition-all duration-300 hover:shadow-[0_0_25px_rgba(59,130,246,0.6)] hover:scale-[1.03]",
+            "relative z-10 w-max px-5 py-2.5 bg-primary text-primary-foreground hover:shadow-[0_0_28px_-2px_color-mix(in_oklab,var(--primary)_60%,transparent)] hover:scale-[1.03]",
             className,
           )}
           onClick={createRipple}
@@ -2061,8 +2239,8 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           ref={ref}
           {...props}
         >
-          <span className="absolute inset-0 bg-primary -skew-x-12 -translate-x-full transition-transform duration-500 ease-out group-hover:translate-x-0 group-hover:scale-125 pointer-events-none z-0" />
-          <span className="relative z-10 flex items-center justify-center gap-2 transition-colors duration-300 group-hover:text-primary-foreground font-semibold">
+          <span className="absolute inset-0 bg-primary -skew-x-12 -translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-hover:translate-x-0 group-hover:scale-125 pointer-events-none z-0" />
+          <span className="relative z-10 flex items-center justify-center gap-2 transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-hover:text-primary-foreground font-semibold">
             {loading && <Loader2 className="h-4 w-4" />}
             {!loading && iconLeft && <span>{iconLeft}</span>}
             {children}
@@ -2211,9 +2389,9 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           ref={ref}
           {...props}
         >
-          <span className="absolute inset-x-0 top-0 h-1/2 bg-primary -translate-y-full transition-transform duration-500 ease-out group-hover:translate-y-0 pointer-events-none z-0" />
-          <span className="absolute inset-x-0 bottom-0 h-1/2 bg-primary translate-y-full transition-transform duration-500 ease-out group-hover:translate-y-0 pointer-events-none z-0" />
-          <span className="relative z-10 flex items-center justify-center gap-2 transition-colors duration-300 group-hover:text-primary-foreground font-semibold">
+          <span className="absolute inset-x-0 top-0 h-1/2 bg-primary -translate-y-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-hover:translate-y-0 pointer-events-none z-0" />
+          <span className="absolute inset-x-0 bottom-0 h-1/2 bg-primary translate-y-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-hover:translate-y-0 pointer-events-none z-0" />
+          <span className="relative z-10 flex items-center justify-center gap-2 transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-hover:text-primary-foreground font-semibold">
             {loading && <Loader2 className="h-4 w-4" />}
             {!loading && iconLeft && <span>{iconLeft}</span>}
             {children}
@@ -2302,7 +2480,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     // Variant: Border Beam (Continuous traveling border light beam)
     if (variant === "border-beam") {
       return (
-        <div className="relative inline-flex items-center justify-center group p-[2px] rounded-xl overflow-hidden isolation-auto">
+        <div className="relative inline-flex items-center justify-center group p-[2px] rounded-full keep-rounded overflow-hidden isolation-auto">
           <div className="absolute inset-0 bg-[conic-gradient(from_0deg,transparent_70%,var(--primary,#3b82f6)_100%)] animate-[spin_3s_linear_infinite]" />
           <button
             className={cn(
@@ -2342,7 +2520,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           ref={ref}
           {...props}
         >
-          <span className="absolute inset-0 rounded-xl bg-primary animate-ping opacity-30 pointer-events-none" />
+          <span className="absolute inset-0 rounded-full keep-rounded bg-primary animate-ping opacity-30 pointer-events-none" />
           <span className="relative z-10 flex items-center justify-center gap-2 font-semibold">
             {loading && <Loader2 className="h-4 w-4" />}
             {!loading && iconLeft && <span>{iconLeft}</span>}
@@ -2443,7 +2621,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     // Variant: Cosmic Orbit (Spinning outer ring dot)
     if (variant === "cosmic-orbit") {
       return (
-        <div className="relative inline-flex items-center justify-center group p-[2px] rounded-xl overflow-hidden isolation-auto">
+        <div className="relative inline-flex items-center justify-center group p-[2px] rounded-full keep-rounded overflow-hidden isolation-auto">
           <div className="absolute inset-0 bg-[conic-gradient(from_0deg,transparent_75%,var(--primary,#3b82f6)_100%)] animate-[spin_2.5s_linear_infinite]" />
           <button
             className={cn(
@@ -2601,8 +2779,8 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       return (
         <button
           className={cn(
-            "relative inline-flex w-max cursor-pointer rounded-xl border-0 bg-transparent p-0 text-sm font-semibold text-primary-foreground group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-50 disabled:pointer-events-none",
-            size === "sm" ? "h-10 rounded-lg text-xs" : size === "lg" ? "h-14 text-base" : "h-12",
+            "relative inline-flex w-max cursor-pointer rounded-full keep-rounded border-0 bg-transparent p-0 text-sm font-semibold text-primary-foreground group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-50 disabled:pointer-events-none",
+            size === "sm" ? "h-10 rounded-full keep-rounded text-xs" : size === "lg" ? "h-14 text-base" : "h-12",
             className,
           )}
           disabled={loading}
@@ -2612,17 +2790,17 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           {/* Ground shadow - spreads as the face lifts, tightens as it presses */}
           <span
             aria-hidden
-            className="absolute inset-0 translate-y-1.5 rounded-[inherit] bg-black/30 blur-[2px] transition-transform duration-200 ease-out group-hover:translate-y-1 group-active:translate-y-0.5"
+            className="absolute inset-0 translate-y-1.5 rounded-[inherit] keep-rounded bg-black/30 blur-[2px] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-hover:translate-y-1 group-active:translate-y-0.5 group-active:duration-200"
           />
           {/* Edge - the same primary, darkened, sitting where the face rests */}
           <span
             aria-hidden
-            className="absolute inset-0 rounded-[inherit] bg-primary brightness-[.55]"
+            className="absolute inset-0 rounded-[inherit] keep-rounded bg-primary brightness-[.55]"
           />
           {/* Face */}
           <span
             className={cn(
-              "relative flex h-full items-center justify-center gap-2 rounded-[inherit] bg-primary shadow-[inset_0_1px_0_rgba(255,255,255,0.25)] transition-transform duration-200 ease-out -translate-y-1.5 group-hover:-translate-y-1 group-active:-translate-y-px",
+              "relative flex h-full items-center justify-center gap-2 rounded-[inherit] keep-rounded bg-primary shadow-[inset_0_1px_0_rgba(255,255,255,0.25)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none -translate-y-1.5 group-hover:-translate-y-1 group-active:-translate-y-px group-active:duration-200",
               size === "sm" ? "px-4" : size === "lg" ? "px-8" : "px-6",
             )}
           >
@@ -2675,7 +2853,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           {...props}
         >
           <span className="absolute inset-0 bg-primary rounded-t-full translate-y-full transition-transform duration-700 ease-out group-hover:translate-y-0 pointer-events-none z-0" />
-          <span className="relative z-10 flex items-center justify-center gap-2 transition-colors duration-300 group-hover:text-primary-foreground font-semibold">
+          <span className="relative z-10 flex items-center justify-center gap-2 transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-hover:text-primary-foreground font-semibold">
             {loading && <Loader2 className="h-4 w-4" />}
             {!loading && iconLeft && <span>{iconLeft}</span>}
             {children}
@@ -2741,7 +2919,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     // Variant: Laser Border (Continuous high-voltage glowing laser outline)
     if (variant === "laser-border") {
       return (
-        <div className="relative inline-flex items-center justify-center group p-[2px] rounded-xl overflow-hidden isolation-auto">
+        <div className="relative inline-flex items-center justify-center group p-[2px] rounded-full keep-rounded overflow-hidden isolation-auto">
           <div className="absolute inset-0 bg-[conic-gradient(from_0deg,#ef4444,#f59e0b,#10b981,#3b82f6,#ef4444)] animate-[spin_1.5s_linear_infinite]" />
           <button
             className={cn(
@@ -2832,27 +3010,27 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           {...props}
         >
           {/* Sliding Left Icon on Hover */}
-          <span className="absolute left-3.5 top-1/2 -translate-y-1/2 flex items-center justify-center h-7 w-7 rounded-full bg-primary-foreground text-primary shadow-xs -translate-x-10 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-300 ease-out z-20">
+          <span className="absolute left-3.5 top-1/2 -translate-y-1/2 flex items-center justify-center h-7 w-7 rounded-full keep-rounded bg-primary-foreground text-primary shadow-xs -translate-x-10 opacity-0 blur-[3px] group-hover:translate-x-0 group-hover:opacity-100 group-hover:blur-0 transition-[transform,opacity,filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none z-20">
             {activeIcon}
           </span>
 
           {/* Main Button Label Text */}
-          <span className="relative z-10 font-semibold transition-transform duration-300 ease-out group-hover:translate-x-[36px]">
+          <span className="relative z-10 font-semibold transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-hover:translate-x-[36px]">
             {children}
           </span>
 
           {/* Initial Right Icon (slides out to right on hover) */}
-          <span className="relative z-10 flex items-center justify-center h-7 w-7 rounded-full bg-muted text-foreground group-hover:translate-x-10 group-hover:opacity-0 transition-all duration-300 ease-out">
+          <span className="relative z-10 flex items-center justify-center h-7 w-7 rounded-full keep-rounded bg-[#F7F7F6] dark:bg-background/50 text-foreground group-hover:translate-x-10 group-hover:opacity-0 group-hover:blur-[3px] transition-[transform,opacity,filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none">
             {loading ? <Loader2 className="h-4 w-4" /> : activeIcon}
           </span>
 
           {!loading && (
-            <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden rounded-xl">
+            <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden rounded-[inherit] keep-rounded">
               {ripples.map((ripple) => (
                 <span
                   key={ripple.id}
                   className={cn(
-                    "absolute rounded-full animate-ripple",
+                    "absolute rounded-full keep-rounded animate-ripple",
                     rippleColor,
                   )}
                   style={{
@@ -2900,7 +3078,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           <span className="relative z-10 font-semibold">{children}</span>
 
           {/* Looping Right Icon (circle clips the arrow as it wraps around) */}
-          <span className="relative z-10 flex items-center justify-center h-7 w-7 rounded-full bg-muted text-foreground overflow-hidden transition-colors duration-300 group-hover:bg-primary-foreground group-hover:text-primary">
+          <span className="relative z-10 flex items-center justify-center h-7 w-7 rounded-full keep-rounded bg-[#F7F7F6] dark:bg-background/50 text-foreground overflow-hidden transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-hover:bg-primary-foreground group-hover:text-primary">
             {loading ? (
               <Loader2 className="h-4 w-4" />
             ) : (
@@ -2911,12 +3089,12 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           </span>
 
           {!loading && (
-            <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden rounded-xl">
+            <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden rounded-[inherit] keep-rounded">
               {ripples.map((ripple) => (
                 <span
                   key={ripple.id}
                   className={cn(
-                    "absolute rounded-full animate-ripple",
+                    "absolute rounded-full keep-rounded animate-ripple",
                     rippleColor,
                   )}
                   style={{
@@ -2965,7 +3143,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           className={cn(
             baseClasses,
             sizeClasses[size],
-            "relative z-10 w-max overflow-hidden px-6 py-2.5 before:absolute before:top-1/2 before:left-1/2 before:-translate-x-1/2 before:-translate-y-1/2 before:w-8 before:h-8 before:rounded-full before:bg-primary/50 before:animate-ping",
+            "relative z-10 w-max overflow-hidden px-6 py-2.5 before:absolute before:top-1/2 before:left-1/2 before:-translate-x-1/2 before:-translate-y-1/2 before:w-8 before:h-8 before:rounded-full keep-rounded before:bg-primary/50 before:animate-ping",
             className,
           )}
           onClick={createRipple}
@@ -3190,7 +3368,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           className={cn(
             baseClasses,
             sizeClasses[size],
-            "relative z-10 w-max px-6 py-2.5 bg-primary text-primary-foreground shadow-[0_0_25px_var(--primary,#3b82f6)] animate-[pulse_2s_infinite] before:absolute before:-inset-1 before:rounded-xl before:bg-primary/40 before:blur-md before:animate-pulse before:-z-10",
+            "relative z-10 w-max px-6 py-2.5 bg-primary text-primary-foreground shadow-[0_0_25px_var(--primary,#3b82f6)] animate-[pulse_2s_infinite] before:absolute before:-inset-1 before:rounded-full keep-rounded before:bg-primary/40 before:blur-md before:animate-pulse before:-z-10",
             className,
           )}
           onClick={createRipple}
@@ -3211,7 +3389,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     // Variant: Neon Portal Ring (Continuous traveling 360 neon portal gradient ring)
     if (variant === "neon-portal-ring") {
       return (
-        <div className="relative inline-flex items-center justify-center group p-[2px] rounded-xl overflow-hidden isolation-auto">
+        <div className="relative inline-flex items-center justify-center group p-[2px] rounded-full keep-rounded overflow-hidden isolation-auto">
           <div className="absolute inset-0 bg-[conic-gradient(from_0deg,transparent_50%,var(--primary,#3b82f6)_100%)] animate-[spin_2.5s_linear_infinite]" />
           <button
             className={cn(
@@ -3300,7 +3478,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     // Variant: Magnetic Laser Ring (Continuous laser border with soft outer glow ring)
     if (variant === "magnetic-laser-ring") {
       return (
-        <div className="relative inline-flex items-center justify-center group p-[2px] rounded-xl overflow-hidden isolation-auto shadow-[0_0_20px_var(--primary,#3b82f6)]">
+        <div className="relative inline-flex items-center justify-center group p-[2px] rounded-full keep-rounded overflow-hidden isolation-auto shadow-[0_0_20px_var(--primary,#3b82f6)]">
           <div className="absolute inset-0 bg-[conic-gradient(from_0deg,transparent_75%,var(--primary,#3b82f6)_100%)] animate-[spin_2s_linear_infinite]" />
           <button
             className={cn(
@@ -3378,7 +3556,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     // Variant: Dual Spin Border (Two perfectly synchronized counter-rotating conic border beams)
     if (variant === "dual-spin-border") {
       return (
-        <div className="relative inline-flex items-center justify-center group p-[2px] rounded-xl overflow-hidden isolation-auto">
+        <div className="relative inline-flex items-center justify-center group p-[2px] rounded-full keep-rounded overflow-hidden isolation-auto">
           {/* Beam 1: Clockwise spinning thin 15% conic beam */}
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350%] aspect-square bg-[conic-gradient(from_0deg,transparent_85%,var(--primary,#3b82f6)_100%)] animate-[spin_3s_linear_infinite] pointer-events-none" />
           {/* Beam 2: Counter-clockwise spinning opposite 180-deg offset thin 15% conic beam */}
@@ -3397,9 +3575,9 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
             {...props}
           >
             {/* Liquid Fill Wave Layer on Hover */}
-            <span className="absolute inset-0 bg-primary rounded-t-full translate-y-full transition-transform duration-500 ease-out group-hover:translate-y-0 pointer-events-none z-0" />
+            <span className="absolute inset-0 bg-primary rounded-t-full translate-y-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-hover:translate-y-0 pointer-events-none z-0" />
 
-            <span className="relative z-10 flex items-center justify-center gap-2 transition-colors duration-300 group-hover:text-primary-foreground font-semibold">
+            <span className="relative z-10 flex items-center justify-center gap-2 transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-hover:text-primary-foreground font-semibold">
               {loading && <Loader2 className="h-4 w-4" />}
               {!loading && iconLeft && (
                 <span className="flex items-center justify-center">{iconLeft}</span>
@@ -3419,13 +3597,13 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     // Variant: Border Corner Pulse (Sequential sharp border line waves expanding outward and fading away)
     if (variant === "border-corner-pulse") {
       return (
-        <div className="relative inline-flex items-center justify-center group rounded-xl isolation-auto">
+        <div className="relative inline-flex items-center justify-center group rounded-full keep-rounded isolation-auto">
           {/* Wave Line 1: Expands outwards and fades away */}
-          <span className="absolute inset-0 rounded-xl border border-primary/80 animate-[ping_2.5s_cubic-bezier(0,0,0.2,1)_infinite] pointer-events-none -z-10" />
+          <span className="absolute inset-0 rounded-full keep-rounded border border-primary/80 animate-[ping_2.5s_cubic-bezier(0,0,0.2,1)_infinite] pointer-events-none -z-10" />
           {/* Wave Line 2: Follows 0.8s later, expands outward and fades away */}
-          <span className="absolute inset-0 rounded-xl border border-primary/80 animate-[ping_2.5s_cubic-bezier(0,0,0.2,1)_infinite] [animation-delay:0.8s] pointer-events-none -z-10" />
+          <span className="absolute inset-0 rounded-full keep-rounded border border-primary/80 animate-[ping_2.5s_cubic-bezier(0,0,0.2,1)_infinite] [animation-delay:0.8s] pointer-events-none -z-10" />
           {/* Wave Line 3: Follows 1.6s later, expands outward and fades away */}
-          <span className="absolute inset-0 rounded-xl border border-primary/80 animate-[ping_2.5s_cubic-bezier(0,0,0.2,1)_infinite] [animation-delay:1.6s] pointer-events-none -z-10" />
+          <span className="absolute inset-0 rounded-full keep-rounded border border-primary/80 animate-[ping_2.5s_cubic-bezier(0,0,0.2,1)_infinite] [animation-delay:1.6s] pointer-events-none -z-10" />
 
           <button
             className={cn(
@@ -3440,9 +3618,9 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
             {...props}
           >
             {/* Liquid Fill Wave Layer on Hover */}
-            <span className="absolute inset-0 bg-primary rounded-t-full translate-y-full transition-transform duration-500 ease-out group-hover:translate-y-0 pointer-events-none z-0" />
+            <span className="absolute inset-0 bg-primary rounded-t-full translate-y-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-hover:translate-y-0 pointer-events-none z-0" />
 
-            <span className="relative z-10 flex items-center justify-center gap-2 transition-colors duration-300 group-hover:text-primary-foreground font-semibold">
+            <span className="relative z-10 flex items-center justify-center gap-2 transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-hover:text-primary-foreground font-semibold">
               {loading && <Loader2 className="h-4 w-4" />}
               {!loading && iconLeft && (
                 <span className="flex items-center justify-center">{iconLeft}</span>
@@ -3462,16 +3640,16 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     // Variant: Beacon Radar Pulse (Circular beacon ping wave expanding from icon/center)
     if (variant === "beacon-radar-pulse") {
       return (
-        <div className="relative inline-flex items-center justify-center group rounded-xl isolation-auto">
+        <div className="relative inline-flex items-center justify-center group rounded-full keep-rounded isolation-auto">
           {/* Smooth Soft Aura Beacon Ring */}
-          <span className="absolute inset-0 rounded-xl bg-primary/40 animate-[ping_2.2s_cubic-bezier(0,0,0.2,1)_infinite] pointer-events-none -z-10" />
-          <span className="absolute -inset-1 rounded-xl bg-primary/20 blur-md animate-pulse pointer-events-none -z-20" />
+          <span className="absolute inset-0 rounded-full keep-rounded bg-primary/40 animate-[ping_2.2s_cubic-bezier(0,0,0.2,1)_infinite] pointer-events-none -z-10" />
+          <span className="absolute -inset-1 rounded-full keep-rounded bg-primary/20 blur-md animate-pulse pointer-events-none -z-20" />
 
           <button
             className={cn(
               baseClasses,
               sizeClasses[size],
-              "relative z-10 w-max h-auto overflow-hidden bg-background text-foreground border border-primary/50",
+              "relative z-10 w-max h-auto overflow-hidden",
               className,
             )}
             onClick={createRipple}
@@ -3480,9 +3658,9 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
             {...props}
           >
             {/* Liquid Fill Wave Layer on Hover */}
-            <span className="absolute inset-0 bg-primary rounded-t-full translate-y-full transition-transform duration-500 ease-out group-hover:translate-y-0 pointer-events-none z-0" />
+            <span className="absolute inset-0 bg-primary rounded-t-full translate-y-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-hover:translate-y-0 pointer-events-none z-0" />
 
-            <span className="relative z-10 flex items-center justify-center gap-2 transition-colors duration-300 group-hover:text-primary-foreground font-semibold">
+            <span className="relative z-10 flex items-center justify-center gap-2 transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-hover:text-primary-foreground font-semibold">
               {loading && <Loader2 className="h-4 w-4" />}
               {!loading && iconLeft && (
                 <span className="flex items-center justify-center">{iconLeft}</span>
@@ -3502,11 +3680,11 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     // Variant: Dual Ring Pulse (2 layered offset border line rings pulsing outward)
     if (variant === "dual-ring-pulse") {
       return (
-        <div className="relative inline-flex items-center justify-center group rounded-xl isolation-auto">
+        <div className="relative inline-flex items-center justify-center group rounded-full keep-rounded isolation-auto">
           {/* Ring 1: Fast Sharp Border Line */}
-          <span className="absolute inset-0 rounded-xl border border-primary/30 animate-[ping_1.8s_cubic-bezier(0,0,0.2,1)_infinite] pointer-events-none -z-10" />
+          <span className="absolute inset-0 rounded-full keep-rounded border border-primary/30 animate-[ping_1.8s_cubic-bezier(0,0,0.2,1)_infinite] pointer-events-none -z-10" />
           {/* Ring 2: Slow Offset Outer Border Line */}
-          <span className="absolute inset-0 rounded-xl border border-primary/60 animate-[ping_1.8s_cubic-bezier(0,0,0.2,1)_infinite] [animation-delay:0.9s] pointer-events-none -z-10" />
+          <span className="absolute inset-0 rounded-full keep-rounded border border-primary/60 animate-[ping_1.8s_cubic-bezier(0,0,0.2,1)_infinite] [animation-delay:0.9s] pointer-events-none -z-10" />
 
           <button
             className={cn(
@@ -3521,9 +3699,9 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
             {...props}
           >
             {/* Liquid Fill Wave Layer on Hover */}
-            <span className="absolute inset-0 bg-primary rounded-t-full translate-y-full transition-transform duration-500 ease-out group-hover:translate-y-0 pointer-events-none z-0" />
+            <span className="absolute inset-0 bg-primary rounded-t-full translate-y-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-hover:translate-y-0 pointer-events-none z-0" />
 
-            <span className="relative z-10 flex items-center justify-center gap-2 transition-colors duration-300 group-hover:text-primary-foreground font-semibold">
+            <span className="relative z-10 flex items-center justify-center gap-2 transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-hover:text-primary-foreground font-semibold">
               {loading && <Loader2 className="h-4 w-4" />}
               {!loading && iconLeft && (
                 <span className="flex items-center justify-center">{iconLeft}</span>
@@ -3543,7 +3721,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     // Variant: Corner Dash Pulse (4 corner L-bracket lines pulsing outward)
     if (variant === "corner-dash-pulse") {
       return (
-        <div className="relative inline-flex items-center justify-center group p-1 rounded-xl isolation-auto">
+        <div className="relative inline-flex items-center justify-center group p-1 rounded-full keep-rounded isolation-auto">
           <span className="absolute -top-1.5 -left-1.5 w-3.5 h-3.5 border-t-2 border-l-2 border-primary/30 rounded-tl-md animate-[ping_2s_infinite] pointer-events-none" />
           <span className="absolute -top-1.5 -right-1.5 w-3.5 h-3.5 border-t-2 border-r-2 border-primary/30 rounded-tr-md animate-[ping_2s_infinite] pointer-events-none" />
           <span className="absolute -bottom-1.5 -left-1.5 w-3.5 h-3.5 border-b-2 border-l-2 border-primary/30 rounded-bl-md animate-[ping_2s_infinite] pointer-events-none" />
@@ -3553,7 +3731,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
             className={cn(
               baseClasses,
               sizeClasses[size],
-              "relative z-10 w-max h-auto overflow-hidden bg-background text-foreground border border-primary/50",
+              "relative z-10 w-max h-auto overflow-hidden",
               className,
             )}
             onClick={createRipple}
@@ -3562,9 +3740,9 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
             {...props}
           >
             {/* Liquid Fill Wave Layer on Hover */}
-            <span className="absolute inset-0 bg-primary rounded-t-full translate-y-full transition-transform duration-500 ease-out group-hover:translate-y-0 pointer-events-none z-0" />
+            <span className="absolute inset-0 bg-primary rounded-t-full translate-y-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-hover:translate-y-0 pointer-events-none z-0" />
 
-            <span className="relative z-10 flex items-center justify-center gap-2 transition-colors duration-300 group-hover:text-primary-foreground font-semibold">
+            <span className="relative z-10 flex items-center justify-center gap-2 transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-hover:text-primary-foreground font-semibold">
               {loading && <Loader2 className="h-4 w-4" />}
               {!loading && iconLeft && (
                 <span className="flex items-center justify-center">{iconLeft}</span>
@@ -3582,7 +3760,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     }
 
     return (
-      <div className="relative isolate inline-flex items-center justify-center group p-[2px] rounded-lg overflow-hidden bg-muted transition-colors duration-300 hover:bg-primary shadow-xs">
+      <div className="relative isolate inline-flex items-center justify-center group p-[2px] rounded-full keep-rounded overflow-hidden bg-muted transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none hover:bg-primary shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]">
         {/* Conic Spinning Beam layer that spins evenly over the 2px border frame */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350%] aspect-square bg-[conic-gradient(from_0deg,transparent_65%,var(--primary,#3b82f6)_88%,var(--primary,#3b82f6)_100%)] group-hover:opacity-0 animate-[spin_3s_linear_infinite] opacity-100 transition-opacity duration-300 pointer-events-none" />
 
@@ -3593,7 +3771,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           className={cn(
             baseClasses,
             sizeClasses[size],
-            "relative w-full h-full overflow-hidden rounded-[max(0px,calc(var(--radius)-2px))] bg-background text-foreground border-0 shadow-none",
+            "relative w-full h-full overflow-hidden rounded-full keep-rounded bg-card text-foreground border-0 shadow-none",
             className,
           )}
           onClick={createRipple}
@@ -3601,7 +3779,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           ref={ref}
           {...props}
         >
-          <span className="relative z-20 flex items-center justify-center gap-2 transition-colors duration-300 group-hover:text-primary-foreground font-semibold">
+          <span className="relative z-20 flex items-center justify-center gap-2 transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-hover:text-primary-foreground font-semibold">
             {loading && <Loader2 className="h-4 w-4" />}
             {!loading && iconLeft && (
               <span className="flex items-center justify-center">{iconLeft}</span>
@@ -3615,12 +3793,12 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           </span>
 
           {!loading && (
-            <div className="absolute inset-0 z-20 pointer-events-none overflow-hidden rounded-xl">
+            <div className="absolute inset-0 z-20 pointer-events-none overflow-hidden rounded-[inherit] keep-rounded">
               {ripples.map((ripple) => (
                 <span
                   key={ripple.id}
                   className={cn(
-                    "absolute rounded-full animate-ripple",
+                    "absolute rounded-full keep-rounded animate-ripple",
                     rippleColor,
                   )}
                   style={{
@@ -3638,6 +3816,22 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     );
   },
 );
+
+ButtonBase.displayName = "ButtonBase";
+
+/**
+ * Black and white by default: every `primary` token inside the button is
+ * rebound to the foreground / background pair (flipped in dark mode), so the
+ * theme's primary colour never reaches it. A `color` prop, or a parent that
+ * sets `--btn-primary` (the docs colour picker), swaps the accent. The span is
+ * `display: contents`, so it adds no box and custom properties still reach
+ * variants that render a wrapper around the button.
+ */
+const Button = React.forwardRef<HTMLButtonElement, ButtonProps>((props, ref) => (
+  <span className="contents" style={getButtonAccentStyle(props.color)}>
+    <ButtonBase ref={ref} {...props} />
+  </span>
+));
 
 Button.displayName = "Button";
 

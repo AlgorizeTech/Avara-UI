@@ -30,6 +30,7 @@ export default function AIChatWorkspaceDemo({
 }) {
   return (
     <div className="w-full">
+      <div className="mx-auto w-full rounded-3xl bg-[#F5F5F4] p-4 sm:p-6 md:p-8 dark:bg-transparent">
       <AIChatWorkspace
         key={`${color}-${defaultEffort}-${defaultPlan}`}
         color={color}
@@ -45,6 +46,7 @@ export default function AIChatWorkspaceDemo({
             "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=96&h=96&fit=crop&crop=faces",
         }}
       />
+      </div>
     </div>
   );
 }

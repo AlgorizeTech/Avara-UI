@@ -25,7 +25,7 @@ npx shadcn@latest add @avara-ui/copy-button
 
 ## Copy Button
 
-Click it — the icon pops to a check and the label swaps to `Copied!` for two seconds.
+Click it — the icon animates to a check and the label blurs in to `Copied!` for two seconds.
 
 - `value` is the text written to the clipboard.
 - `label` is the resting text and `copiedLabel` the confirmation — `Copy` and `Copied!` by default.
@@ -124,7 +124,7 @@ export default function ProfileLink() {
 
 ```tsx
 import { CopyField } from "@/components/custom/blocks/CopyButtonBlock";
-import { Link2 } from "lucide-react";
+import { Link2Icon as Link2 } from "@/components/custom/ui/animated-icons";
 
 // inset tucks an icon-only ghost button inside the field's right edge.
 export default function InviteLink() {
@@ -145,14 +145,14 @@ export default function InviteLink() {
 
 ```tsx
 import { CopyButton } from "@/components/custom/blocks/CopyButtonBlock";
-import { Terminal } from "lucide-react";
+import { TerminalIcon as Terminal } from "@/components/custom/ui/animated-icons";
 
 const SNIPPET = "npx shadcn@latest add @avara-ui/copy-button";
 
 export default function CommandBlock() {
   return (
-    <div className="w-full max-w-lg overflow-hidden rounded-xl border border-border bg-muted">
-      <div className="flex items-center justify-between border-b border-border px-4 py-2">
+    <div className="w-full max-w-lg overflow-hidden rounded-[1.25rem] bg-[#F7F7F6] dark:bg-background/50">
+      <div className="flex items-center justify-between px-4 py-2">
         <span className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
           <Terminal className="h-3.5 w-3.5" /> Terminal
         </span>
@@ -161,7 +161,7 @@ export default function CommandBlock() {
           value={SNIPPET}
           size="sm"
           variant="ghost"
-          className="text-muted-foreground hover:bg-foreground/10 hover:text-foreground"
+          className="text-muted-foreground hover:bg-foreground/[0.06] hover:text-foreground"
         />
       </div>
       <pre className="overflow-auto px-4 py-4 text-[13px] leading-relaxed text-foreground">
@@ -206,7 +206,7 @@ export default function CustomLabels() {
 
 **What it is.** A clipboard suite shipping `CopyButton` (`solid`, `soft`, `outline`, and `ghost` variants), `CopyField` (read-only input with beside or `inset` copy trigger), and the `useCopyToClipboard(timeout?)` hook (`{ copy, status, copied }`).
 
-**How it is built.** Uses the async Clipboard API with a hidden-textarea fallback where it is unavailable (older browsers, non-secure origins), an `aria-live="polite"` button for screen readers, and an honest `"error"` (`Failed`) state if a write is blocked. The only npm dependency is `lucide-react`.
+**How it is built.** Uses the async Clipboard API with a hidden-textarea fallback where it is unavailable (older browsers, non-secure origins), an `aria-live="polite"` button for screen readers, and an honest `"error"` (`Failed`) state if a write is blocked. Icons come from the bundled `ui-animated-icons` component, so there is no extra npm dependency.
 
 **When to use it.** Use `CopyButton` or `CopyField` for share links, API keys, CLI commands, and code block toolbars. For generic action triggers without clipboard feedback, use [Button](https://avaraui.com/docs/reactjs/button).
 
@@ -228,7 +228,7 @@ export default function CustomLabels() {
 - Named exports: `CopyButton`, `CopyField` from `@/components/custom/blocks/CopyButtonBlock`; `useCopyToClipboard` from `@/components/custom/blocks/copy-button-hooks`
 - Pass `iconOnly` on `CopyButton` for toolbar/table cells; use `buttonProps` on `CopyField` to forward `label`, `variant`, or `timeout`
 - `useCopyToClipboard` lives in a separate file that is installed with the component, so import it from `copy-button-hooks`, not `CopyButtonBlock`
-- `color` takes `"primary"`, `"indigo"`, `"rose"`, `"emerald"`, `"zinc"` or a `#` hex code
+- `color` defaults to `"mono"` (black in light mode, white in dark). It also takes `"primary"`, `"indigo"`, `"rose"`, `"emerald"` or a `#` hex code
 
 ## Props Reference
 
@@ -244,7 +244,7 @@ export default function CustomLabels() {
 | `timeout` | `number` | `2000` | How long the copied / failed state lingers, in ms. |
 | `variant` | `"solid" \| "soft" \| "outline" \| "ghost"` | `"solid"` | Visual style. |
 | `size` | `"sm" \| "md" \| "lg"` | `"md"` | Height, padding and icon size. |
-| `color` | `"primary" \| "indigo" \| "rose" \| "emerald" \| "zinc" \| string` | `"primary"` | Theme colour for the solid / soft fills, the success flash and the focus ring. Accepts a preset name or a hex code starting with `#`; any other string falls back to `"primary"`. |
+| `color` | `"mono" \| "primary" \| "indigo" \| "rose" \| "emerald" \| string` | `"mono"` | Theme colour for the solid / soft fills, the success flash and the focus ring. Accepts a preset name or a hex code starting with `#`; any other string falls back to `"mono"`. |
 | `onCopy` | `(value: string, ok: boolean) => void` | — | Fires after the write with the value and whether it succeeded. |
 
 Every other `<button>` attribute (`className`, `disabled`, `onClick`…) is forwarded. Calling `preventDefault()` in your own `onClick` cancels the copy.
@@ -260,7 +260,7 @@ Every other `<button>` attribute (`className`, `disabled`, `onClick`…) is forw
 | `prefix` | `ReactNode` | — | Icon or adornment on the field's left side. |
 | `selectOnClick` | `boolean` | `true` | Select the whole value when the input is clicked. |
 | `size` | `"sm" \| "md" \| "lg"` | `"md"` | Field and button height. |
-| `color` | `string` | `"primary"` | Theme colour shared by the button and the field's focus ring. |
+| `color` | `string` | `"mono"` | Theme colour shared by the button and the field's focus ring. |
 
 ## Works with other components
 
@@ -286,7 +286,7 @@ With `iconOnly`, the button drops its text and sets `aria-label` to `"Copy to cl
 
 ## How do I change the CopyButton color?
 
-Set `color` to `"primary"`, `"indigo"`, `"rose"`, `"emerald"`, `"zinc"` or a hex code starting with `#`. It tints the `solid` and `soft` fills, the focus ring, and the text flash on success. `outline` and `ghost` stay neutral at rest. An unrecognised name falls back to `"primary"`.
+The default `"mono"` is black in light mode and white in dark. Set `color` to `"primary"` (the theme accent), `"indigo"`, `"rose"`, `"emerald"` or a hex code starting with `#`. It tints the `solid` and `soft` fills, the focus ring, and the text flash on success. `outline` and `ghost` stay neutral at rest. An unrecognised name falls back to `"mono"`.
 
 ## How do I put the copy button inside a CopyField input?
 

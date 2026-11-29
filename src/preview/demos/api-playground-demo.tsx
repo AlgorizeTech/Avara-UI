@@ -66,7 +66,8 @@ export default function ApiPlaygroundDemo({
   };
 
   return (
-    <div className="w-full flex items-center justify-center transition-colors duration-300 rounded-2xl bg-background min-w-0 p-4 sm:p-8">
+    <div className="w-full min-w-0 p-4 md:p-8">
+      <div className="mx-auto w-full rounded-3xl bg-[#F5F5F4] p-4 sm:p-6 md:p-8 dark:bg-transparent">
       <ApiPlaygroundBlock
         key={`${defaultMethod}-${color}-${simulateError}-${useMockHandler}`} // Force remount on config changes
         defaultUrl={defaultUrl}
@@ -74,6 +75,7 @@ export default function ApiPlaygroundDemo({
         color={color}
         mockHandler={useMockHandler ? handleCustomMock : undefined}
       />
+      </div>
     </div>
   );
 }

@@ -163,7 +163,7 @@ export default function LiquidGlassCalendar() {
 - Seeded events get fixed titles, times (09:00, 11:00, 14:00, 16:00, 18:00 by array position) and platforms; edit them in the UI, not through props
 - There is no `onChange` or save callback: added, edited and deleted events exist only in component state
 - Keep `mockEvents` outside the component or memoised. A new object on every render re-seeds the events and discards what the user added
-- `CalendarDashboardProps` declares `className`, but the component does not apply it
+- `className` is applied to the outer element, so you can cap its width there. Its default look is a white card on a soft shadow, so give it a stone ground such as `bg-[#F5F5F4]` to make the shadow read
 
 **Ask before you pick.** This page has 4 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
 
@@ -222,6 +222,7 @@ All 4 options as live previews: https://avaraui.com/view/calendar
 | --- | --- | --- | --- |
 | `mockEvents` | `Record<string, string[]>` | `{}` | A dictionary mapping string dates (`"YYYY-M-D"`) to an array of event types (`"pentest"` or `"kickoff"` ). |
 | `variant` | `"default" \| "minimal" \| "glass" \| "liquid-glass"` | `"default"` | Applies overarching structural layouts, including borders, padding, and grid-gaps. |
+| `className` | `string` | `undefined` | Extra classes for the outer element. |
 | `color` | `"primary" \| "indigo" \| "rose" \| "emerald" \| "blue" \| "zinc" \| string` | `"primary"` | Applies a color theme to active states, primary buttons, and focus rings. Accepts hex codes and `rgb` or `hsl` strings. An unknown name falls back to `"primary"`. |
 
 ## Works with other components
@@ -240,7 +241,7 @@ Nowhere. Events live in React state, seeded from `mockEvents`, and the component
 
 ## How do I switch between month, week and day views in the calendar?
 
-The header has Day, Week and Month buttons, and the calendar opens on Month. The view is internal state with no prop, so you cannot start on Week or Day without editing the file. The previous and next buttons move by one month, week or day to match the current view.
+The header has Day, Week and Month buttons, and the calendar opens on Month. The view is internal state with no prop, so you cannot start on Week or Day without editing the file. The previous and next buttons move by one month, week or day to match the current view, and Today jumps back to the current date. Week and Day open scrolled to 8 AM. A day or hour with more than two events shows two and folds the rest into a View +N more button that lists them all.
 
 ## Can I export events from CalendarDashboard?
 

@@ -1,8 +1,20 @@
 "use client";
 
 import React, { useState } from "react";
-import { AnimatePresence, motion, useMotionValue, useTransform } from "motion/react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, RotateCcw } from "lucide-react";
+import {
+  AnimatePresence,
+  MotionConfig,
+  motion,
+  useMotionValue,
+  useTransform,
+  type Transition,
+} from "motion/react";
+import {
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  ArrowUpRightIcon,
+  RotateCcwIcon,
+} from "@/components/custom/ui/animated-icons";
 import { cn } from "@/lib/utils";
 
 export interface CardStackItem {
@@ -46,6 +58,92 @@ export interface CardStackProps extends React.HTMLAttributes<HTMLDivElement> {
   canDismissLastCard?: boolean;
 }
 
+// ============================================================================
+// SURFACES
+// ============================================================================
+
+/** A round well-coloured button: no border, a tonal hover step, a quick press. */
+const ROUND_BUTTON =
+  "inline-flex shrink-0 items-center justify-center rounded-full bg-[#F7F7F6] text-foreground hover:bg-[#EFEFED] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-[0.98] disabled:pointer-events-none disabled:opacity-55 dark:bg-background/50 dark:hover:bg-background/70 [transition:background-color_500ms_cubic-bezier(0.22,1,0.36,1),transform_200ms_cubic-bezier(0.22,1,0.36,1),opacity_500ms_cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none";
+
+/** A card is lit by the Tray shadow and lifts to the Raised shadow while dragged. */
+const CARD_SURFACE =
+  "rounded-[1.75rem] bg-card ring-1 ring-[#F7F7F6] shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] transition-shadow duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] data-[dragging=true]:shadow-[0_24px_48px_-24px_rgb(0_0_0/0.28)] dark:ring-border/60 motion-reduce:transition-none";
+
+/**
+ * The stack clips cards at its edges. A soft mask fades them out there instead
+ * of cutting them off, so a card that leaves the deck dissolves as it reaches
+ * the edge (the exit also blurs it). The fade zone is the stack's own padding,
+ * so a card at rest is never dimmed.
+ */
+const EDGE_MASK: React.CSSProperties = {
+  maskImage:
+    "linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent), linear-gradient(to bottom, transparent, #000 1.75rem)",
+  WebkitMaskImage:
+    "linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent), linear-gradient(to bottom, transparent, #000 1.75rem)",
+  maskComposite: "intersect",
+  WebkitMaskComposite: "source-in",
+};
+
+// ============================================================================
+// MOTION
+// ============================================================================
+
+/** Content arriving: GSAP's power3.out. */
+const REVEAL_EASE = [0.215, 0.61, 0.355, 1] as const;
+/** Cards settle into their slot through this spring (position, tilt, scale). */
+const SETTLE = { type: "spring", stiffness: 280, damping: 26, mass: 0.8 } as const;
+
+/** On first load each card behind the front one fans out this much later. */
+const INTRO_STAGGER = 0.09;
+/** On first load the copy blurs in once the cards have started to deal. */
+const INTRO_COPY_DELAY = 0.35;
+
+/** The blur recipe: parts rise from `blur + 14px down`, top to bottom, left to right. */
+const BLUR_FROM = { opacity: 0, y: 14, filter: "blur(10px)" };
+const BLUR_TO = { opacity: 1, y: 0, filter: "blur(0px)" };
+const revealTransition = (delay: number): Transition => ({
+  duration: 0.6,
+  delay,
+  ease: REVEAL_EASE,
+});
+
+/** Where a card rests at depth `offset` (0 is the front card). */
+const restPose = (offset: number, count: number) => ({
+  x: offset * 8,
+  y: -offset * 4,
+  rotate: offset * 1.6,
+  scale: 1 - offset * 0.025,
+  zIndex: count - offset,
+});
+
+// ============================================================================
+// COUNTER
+// ============================================================================
+
+/** The "1 of 8" counter: the old text drops out, then the new text rises in. */
+function Counter({ text }: { text: string }) {
+  return (
+    <span aria-live="polite" className="relative inline-block text-sm tabular-nums text-muted-foreground">
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.span
+          key={text}
+          className="inline-block"
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0, transition: { duration: 0.5, ease: REVEAL_EASE } }}
+          exit={{ opacity: 0, y: -4, transition: { duration: 0.12 } }}
+        >
+          {text}
+        </motion.span>
+      </AnimatePresence>
+    </span>
+  );
+}
+
+// ============================================================================
+// CARD
+// ============================================================================
+
 interface StackCardItemProps {
   item: CardStackItem;
   offset: number;
@@ -55,9 +153,100 @@ interface StackCardItemProps {
   slideMultiplier: number;
   swipeToDismiss: boolean;
   canDismiss: boolean;
+  /** True for the cards on screen when the stack first mounts; read once. */
+  intro: boolean;
   onDismiss: (dir: "left" | "right") => void;
   renderCard?: (item: CardStackItem, index: number, isTop: boolean) => React.ReactNode;
   cardClassName?: string;
+}
+
+/** The default card body. On first load the front card's parts blur in; a card that later reaches the front already has its copy. */
+function CardBody({
+  item,
+  animateIn,
+  delay,
+  dragX,
+}: {
+  item: CardStackItem;
+  animateIn: boolean;
+  delay: number;
+  dragX: { get: () => number };
+}) {
+  const part = (i: number) => ({
+    initial: animateIn ? BLUR_FROM : (false as const),
+    animate: BLUR_TO,
+    transition: revealTransition(delay + i * 0.07),
+  });
+
+  return (
+    <>
+      {/* Card header: icon, title and the link out */}
+      <div className="flex items-start justify-between gap-3">
+        <div className="flex min-w-0 items-center gap-3.5">
+          {item.icon && (
+            <motion.div
+              {...part(0)}
+              className="pointer-events-none flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-2xl"
+            >
+              {typeof item.icon === "string" ? (
+                <img src={item.icon} alt={item.title} className="size-full object-cover" />
+              ) : (
+                item.icon
+              )}
+            </motion.div>
+          )}
+          <motion.h3
+            {...part(1)}
+            className="pointer-events-none truncate text-lg font-semibold tracking-tight text-foreground"
+          >
+            {item.title}
+          </motion.h3>
+        </div>
+        {item.href && (
+          <motion.a
+            {...part(2)}
+            href={item.href}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`Open ${item.title}`}
+            onClick={(e) => {
+              // Prevent navigation if user was dragging
+              if (Math.abs(dragX.get()) > 5) {
+                e.preventDefault();
+              }
+            }}
+            className={cn(ROUND_BUTTON, "relative z-20 size-9")}
+          >
+            <ArrowUpRightIcon className="size-4" />
+          </motion.a>
+        )}
+      </div>
+
+      {/* Description */}
+      {item.description && (
+        <motion.p
+          {...part(3)}
+          className="pointer-events-none mt-3 line-clamp-2 text-sm leading-relaxed text-muted-foreground"
+        >
+          {item.description}
+        </motion.p>
+      )}
+
+      {/* Footer meta: category chip, then the date */}
+      {(item.category || item.date || item.meta) && (
+        <motion.div {...part(4)} className="pointer-events-none mt-4 flex items-center gap-2.5">
+          {item.category && (
+            <span className="rounded-full bg-[#F7F7F6] px-2.5 py-1 text-xs font-medium text-foreground/80 dark:bg-background/50">
+              {item.category}
+            </span>
+          )}
+          {(item.date || item.meta) && (
+            <span className="text-xs text-muted-foreground">{item.date ?? item.meta}</span>
+          )}
+        </motion.div>
+      )}
+    </>
+  );
 }
 
 function StackCardItem({
@@ -69,29 +258,51 @@ function StackCardItem({
   slideMultiplier,
   swipeToDismiss,
   canDismiss,
+  intro: introProp,
   onDismiss,
   renderCard,
   cardClassName,
 }: StackCardItemProps) {
   const x = useMotionValue(0);
   const dragRotate = useTransform(x, [-260, 260], [-18, 18]);
+  const [intro] = useState(introProp);
+  /** The first-load stagger applies until the card has first settled. */
+  const [settled, setSettled] = useState(false);
+  const [dragging, setDragging] = useState(false);
 
-  const rotate = offset * 1.6;
-  const offsetX = offset * 8;
-  const offsetY = -offset * 4;
-  const zIndex = count - offset;
-
+  const rest = restPose(offset, count);
   const isDraggable = isTop && swipeToDismiss && canDismiss;
+  const delay = intro && !settled ? offset * INTRO_STAGGER : 0;
+
+  // Where the card mounts: the first-load fan (blurred), a card swinging back in,
+  // or a newcomer behind. Changing cards never blurs.
+  const mountPose = intro
+    ? offset === 0
+      ? { ...restPose(0, count), y: 16, scale: 0.95, opacity: 0, filter: "blur(6px)" }
+      : { ...restPose(0, count), zIndex: rest.zIndex, opacity: 0, filter: "blur(4px)" }
+    : isTop && direction < 0
+    ? {
+        x: 220 * slideMultiplier,
+        y: -10,
+        rotate: 8 * slideMultiplier,
+        scale: 0.98,
+        opacity: 0,
+        zIndex: count + 2,
+      }
+    : { ...rest, opacity: 0 };
 
   return (
     <motion.div
       key={item.id}
-      layout
+      data-icon-host
+      data-dragging={dragging}
       custom={direction}
       drag={isDraggable ? "x" : false}
       dragConstraints={{ left: 0, right: 0 }}
       dragElastic={0.8}
+      onDragStart={() => setDragging(true)}
       onDragEnd={(_, info) => {
+        setDragging(false);
         if (!isDraggable) return;
         const threshold = 80;
         const velocityThreshold = 280;
@@ -102,59 +313,38 @@ function StackCardItem({
         }
       }}
       variants={{
-        initial: (dir: number) =>
-          isTop && dir < 0
-            ? {
-                x: 220 * slideMultiplier,
-                y: -10,
-                rotate: 8 * slideMultiplier,
-                opacity: 0,
-                scale: 0.98,
-                zIndex: count + 2,
-              }
-            : {
-                x: offsetX,
-                y: offsetY,
-                rotate,
-                opacity: 0,
-                zIndex,
-              },
-        animate: {
-          x: offsetX,
-          y: offsetY,
-          rotate,
-          opacity: 1,
-          scale: 1,
-          zIndex,
-        },
         exit: (dir: number) => ({
           x: (dir > 0 ? 320 : -320) * (swipeToDismiss ? 1 : slideMultiplier),
           y: -10,
           rotate: (dir > 0 ? 14 : -14) * (swipeToDismiss ? 1 : slideMultiplier),
           opacity: 0,
           scale: 0.96,
+          filter: "blur(10px)",
           zIndex: count + 2,
           transition: {
-            duration: 0.26,
+            duration: 0.32,
             ease: [0.25, 1, 0.5, 1],
           },
         }),
       }}
-      initial="initial"
-      animate="animate"
+      initial={mountPose}
+      animate={{ ...rest, opacity: 1, filter: "blur(0px)" }}
       exit="exit"
+      onAnimationComplete={() => setSettled(true)}
       transition={{
-        type: "spring",
-        stiffness: 280,
-        damping: 26,
-        mass: 0.8,
+        ...SETTLE,
+        delay,
+        // The blur clears on its own curve: a spring would overshoot below 0px.
+        opacity: { duration: 0.35, delay },
+        filter: { duration: 0.5, delay, ease: REVEAL_EASE },
       }}
       style={{
         transformOrigin: "bottom center",
         ...(isDraggable ? { x, rotate: dragRotate } : {}),
       }}
       className={cn(
-        "absolute inset-x-0 bottom-0 top-0 rounded-[26px] border border-foreground/10 dark:border-foreground/15 bg-card p-6 shadow-[0_10px_25px_-5px_rgba(0,0,0,0.06),0_2px_6px_-2px_rgba(0,0,0,0.04)] dark:shadow-[0_12px_28px_-6px_rgba(0,0,0,0.6),0_2px_6px_-2px_rgba(0,0,0,0.4)] flex flex-col justify-between overflow-hidden",
+        "absolute inset-x-0 bottom-0 top-0 flex flex-col justify-between overflow-hidden p-6",
+        CARD_SURFACE,
         isDraggable
           ? "cursor-grab active:cursor-grabbing touch-none select-none"
           : isTop
@@ -166,69 +356,49 @@ function StackCardItem({
       {renderCard ? (
         renderCard(item, offset, isTop)
       ) : (
-        <>
-          {/* Card Header: Icon, Title, and Action Link */}
-          <div className="flex items-start justify-between gap-3">
-            <div className="flex items-center gap-3.5 min-w-0">
-              {item.icon && (
-                <div className="size-12 shrink-0 rounded-2xl overflow-hidden flex items-center justify-center pointer-events-none">
-                  {typeof item.icon === "string" ? (
-                    <img
-                      src={item.icon}
-                      alt={item.title}
-                      className="size-full object-cover"
-                    />
-                  ) : (
-                    item.icon
-                  )}
-                </div>
-              )}
-              <h3 className="font-bold text-xl text-foreground tracking-tight truncate pointer-events-none">
-                {item.title}
-              </h3>
-            </div>
-            {item.href && (
-              <a
-                href={item.href}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`Open ${item.title}`}
-                onClick={(e) => {
-                  // Prevent navigation if user was dragging
-                  if (Math.abs(x.get()) > 5) {
-                    e.preventDefault();
-                  }
-                }}
-                className="text-foreground hover:text-primary transition-colors p-0.5 shrink-0 z-20"
-              >
-                <ArrowUpRight className="size-6 stroke-[2.2]" />
-              </a>
-            )}
-          </div>
-
-          {/* Description */}
-          {item.description && (
-            <p className="mt-3 text-[15px] text-muted-foreground line-clamp-2 leading-relaxed font-normal pointer-events-none">
-              {item.description}
-            </p>
-          )}
-
-          {/* Footer Meta */}
-          {(item.category || item.date || item.meta) && (
-            <div className="mt-4 flex items-center gap-2 text-xs font-medium text-muted-foreground/80 pointer-events-none">
-              {item.category && <span>{item.category}</span>}
-              {item.category && (item.date || item.meta) && (
-                <span>·</span>
-              )}
-              {item.date && <span>{item.date}</span>}
-              {!item.date && item.meta && <span>{item.meta}</span>}
-            </div>
-          )}
-        </>
+        <CardBody item={item} animateIn={intro && isTop} delay={INTRO_COPY_DELAY} dragX={x} />
       )}
     </motion.div>
   );
 }
+
+// ============================================================================
+// FINISHED PANEL
+// ============================================================================
+
+/** Shown once the last card has been discarded. */
+function DonePanel({ onReplay }: { onReplay: () => void }) {
+  return (
+    <motion.div
+      initial={BLUR_FROM}
+      animate={{ ...BLUR_TO, transition: revealTransition(0.18) }}
+      exit={{ opacity: 0, y: -4, transition: { duration: 0.18 } }}
+      className="absolute inset-0 flex flex-col items-center justify-center gap-4 rounded-[1.75rem] bg-[#F7F7F6] p-6 text-center dark:bg-background/50"
+    >
+      <motion.p
+        initial={BLUR_FROM}
+        animate={{ ...BLUR_TO, transition: revealTransition(0.3) }}
+        className="text-sm text-muted-foreground"
+      >
+        All cards have been reviewed.
+      </motion.p>
+      <motion.button
+        initial={BLUR_FROM}
+        animate={{ ...BLUR_TO, transition: revealTransition(0.37) }}
+        type="button"
+        onClick={onReplay}
+        className="inline-flex h-10 items-center gap-2 rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-[0.98] [transition:background-color_500ms_cubic-bezier(0.22,1,0.36,1),transform_200ms_cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+      >
+        <RotateCcwIcon className="size-4" />
+        Replay deck
+      </motion.button>
+    </motion.div>
+  );
+}
+
+// ============================================================================
+// MAIN COMPONENT
+// ============================================================================
 
 export const CardStack = React.forwardRef<HTMLDivElement, CardStackProps>(
   (
@@ -248,6 +418,7 @@ export const CardStack = React.forwardRef<HTMLDivElement, CardStackProps>(
       showNavigation = true,
       showHeader = true,
       canDismissLastCard = false,
+      onKeyDown,
       ...props
     },
     ref,
@@ -256,6 +427,8 @@ export const CardStack = React.forwardRef<HTMLDivElement, CardStackProps>(
       Math.min(Math.max(0, defaultIndex), Math.max(0, items.length - 1)),
     );
     const [direction, setDirection] = useState<1 | -1>(1);
+    /** Cards mounted before the first interaction play the first-load intro. */
+    const [interacted, setInteracted] = useState(false);
 
     if (!items || items.length === 0) {
       return null;
@@ -269,6 +442,7 @@ export const CardStack = React.forwardRef<HTMLDivElement, CardStackProps>(
 
     const handlePrev = () => {
       if (!canPrev) return;
+      setInteracted(true);
       setDirection(-1);
       const nextIdx = currentIndex > 0 ? currentIndex - 1 : total - 1;
       setCurrentIndex(nextIdx);
@@ -277,6 +451,7 @@ export const CardStack = React.forwardRef<HTMLDivElement, CardStackProps>(
 
     const handleNext = () => {
       if (!canNext) return;
+      setInteracted(true);
       setDirection(1);
       const nextIdx = currentIndex < total - 1 ? currentIndex + 1 : 0;
       setCurrentIndex(nextIdx);
@@ -286,11 +461,32 @@ export const CardStack = React.forwardRef<HTMLDivElement, CardStackProps>(
     const handleDismissCard = (dismissDir: "left" | "right") => {
       if (!canDismiss) return;
       const currentItem = items[currentIndex % total];
+      setInteracted(true);
       setDirection(dismissDir === "right" ? 1 : -1);
       const nextIdx = loop ? (currentIndex + 1) % total : currentIndex + 1;
       setCurrentIndex(nextIdx);
       onDismiss?.(currentItem, dismissDir);
       onCardChange?.(nextIdx % total);
+    };
+
+    const handleReplay = () => {
+      setInteracted(true);
+      setDirection(-1);
+      setCurrentIndex(0);
+      onCardChange?.(0);
+    };
+
+    // Arrow keys step the deck while the stack itself has focus: a swipe deck
+    // discards, a button deck moves back and forth.
+    const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+      onKeyDown?.(e);
+      if (e.defaultPrevented || e.target !== e.currentTarget || isCompleted) return;
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault();
+      const key = e.key === "ArrowRight" ? "right" : "left";
+      if (swipeToDismiss) handleDismissCard(key);
+      else if (key === "right") handleNext();
+      else handlePrev();
     };
 
     // Calculate visible cards from current index
@@ -311,76 +507,83 @@ export const CardStack = React.forwardRef<HTMLDivElement, CardStackProps>(
     }
 
     const slideMultiplier = slideDirection === "left" ? -1 : 1;
+    const counterText = isCompleted ? "0 left" : `${Math.min(currentIndex + 1, total)} of ${total}`;
+
+    // Header parts blur in once on first load, after the cards have started to deal.
+    const headerPart = (i: number) => ({
+      initial: BLUR_FROM,
+      animate: BLUR_TO,
+      transition: revealTransition(0.1 + i * 0.07),
+    });
 
     return (
-      <div
-        ref={ref}
-        className={cn("w-full max-w-[500px] select-none", className)}
-        {...props}
-      >
-        {/* Header: Title/Counter on left, Navigation Arrows on right */}
-        {showHeader && (
-          <div className="flex items-center justify-between mb-4 px-1">
-            {title ? (
-              <h2 className="text-xl font-bold tracking-tight text-foreground">
-                {title}
-              </h2>
-            ) : (
-              <span className="text-sm font-medium text-muted-foreground/80 tabular-nums">
-                {isCompleted ? "0 left" : `${Math.min(currentIndex + 1, total)} of ${total}`}
-              </span>
-            )}
-            <div className="flex items-center gap-3">
-              {title && (
-                <span className="text-sm font-medium text-muted-foreground/80 tabular-nums">
-                  {isCompleted ? "0 left" : `${Math.min(currentIndex + 1, total)} of ${total}`}
-                </span>
+      <MotionConfig reducedMotion="user">
+        <div
+          ref={ref}
+          role="group"
+          aria-roledescription="card stack"
+          aria-label={title ?? "Card stack"}
+          tabIndex={0}
+          onKeyDown={handleKeyDown}
+          className={cn(
+            "w-full max-w-[500px] select-none rounded-[1.75rem] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+            className,
+          )}
+          {...props}
+        >
+          {/* Header: title or counter on the left, navigation on the right */}
+          {showHeader && (
+            <div className="mb-4 flex items-center justify-between px-1">
+              {title ? (
+                <motion.h2 {...headerPart(0)} className="text-xl font-semibold tracking-tight text-foreground">
+                  {title}
+                </motion.h2>
+              ) : (
+                <motion.div {...headerPart(0)}>
+                  <Counter text={counterText} />
+                </motion.div>
               )}
-              {showNavigation && (
-                <div className="flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={handlePrev}
-                    disabled={!canPrev}
-                    aria-label="Previous card"
-                    className="size-9 rounded-xl border border-foreground/10 dark:border-foreground/15 bg-card hover:bg-muted active:scale-95 transition-all flex items-center justify-center text-foreground disabled:opacity-30 disabled:pointer-events-none shadow-xs"
-                  >
-                    <ArrowLeft className="size-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleNext}
-                    disabled={!canNext}
-                    aria-label="Next card"
-                    className="size-9 rounded-xl border border-foreground/10 dark:border-foreground/15 bg-card hover:bg-muted active:scale-95 transition-all flex items-center justify-center text-foreground disabled:opacity-30 disabled:pointer-events-none shadow-xs"
-                  >
-                    <ArrowRight className="size-4" />
-                  </button>
-                </div>
-              )}
-            </div>
-          </div>
-        )}
-
-        {/* Stack Container with generous padding so stacked cards and shadows never clip */}
-        <div className="relative w-full overflow-hidden pt-7 pr-12 pb-8 pl-2">
-          <div className="relative h-[195px] sm:h-[200px] w-full">
-            {isCompleted ? (
-              <div className="size-full rounded-[26px] border border-dashed border-foreground/15 dark:border-foreground/20 flex flex-col items-center justify-center gap-3 p-6 text-center bg-muted/20">
-                <p className="text-sm font-medium text-muted-foreground">
-                  All cards have been reviewed!
-                </p>
-                <button
-                  type="button"
-                  onClick={() => setCurrentIndex(0)}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-primary text-primary-foreground hover:opacity-90 active:scale-95 transition-all shadow-xs"
-                >
-                  <RotateCcw className="size-3.5" />
-                  Replay deck
-                </button>
+              <div className="flex items-center gap-3">
+                {title && (
+                  <motion.div {...headerPart(1)}>
+                    <Counter text={counterText} />
+                  </motion.div>
+                )}
+                {showNavigation && (
+                  <div className="flex items-center gap-1.5">
+                    <motion.button
+                      {...headerPart(2)}
+                      type="button"
+                      onClick={handlePrev}
+                      disabled={!canPrev}
+                      aria-label="Previous card"
+                      className={cn(ROUND_BUTTON, "size-9")}
+                    >
+                      <ArrowLeftIcon className="size-4" />
+                    </motion.button>
+                    <motion.button
+                      {...headerPart(3)}
+                      type="button"
+                      onClick={handleNext}
+                      disabled={!canNext}
+                      aria-label="Next card"
+                      className={cn(ROUND_BUTTON, "size-9")}
+                    >
+                      <ArrowRightIcon className="size-4" />
+                    </motion.button>
+                  </div>
+                )}
               </div>
-            ) : (
-              <AnimatePresence custom={direction} initial={false}>
+            </div>
+          )}
+
+          {/* Stack container with generous padding so stacked cards and shadows never clip */}
+          <div style={EDGE_MASK} className="relative w-full overflow-hidden px-10 pb-10 pt-7">
+            <div className="relative h-[210px] w-full">
+              <AnimatePresence>
+                {isCompleted && <DonePanel key="done" onReplay={handleReplay} />}
+              </AnimatePresence>
+              <AnimatePresence custom={direction}>
                 {visibleItems
                   .slice()
                   .reverse()
@@ -395,16 +598,17 @@ export const CardStack = React.forwardRef<HTMLDivElement, CardStackProps>(
                       slideMultiplier={slideMultiplier}
                       swipeToDismiss={swipeToDismiss}
                       canDismiss={canDismiss}
+                      intro={!interacted}
                       onDismiss={handleDismissCard}
                       renderCard={renderCard}
                       cardClassName={cardClassName}
                     />
                   ))}
               </AnimatePresence>
-            )}
+            </div>
           </div>
         </div>
-      </div>
+      </MotionConfig>
     );
   },
 );
