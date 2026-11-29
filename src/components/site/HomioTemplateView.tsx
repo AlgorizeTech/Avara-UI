@@ -4,14 +4,19 @@ import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   BadgeCheck,
+  Bell,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Clock,
+  CreditCard,
   LayoutGrid,
   MapPin,
   Menu,
   Mic,
   Moon,
   Search,
+  Share,
   ShieldCheck,
   SlidersHorizontal,
   Sparkles,
@@ -243,6 +248,7 @@ function HomioHeroPreview({
   const [activeNav, setActiveNav] = useState("Home");
   const [selectedSpecialist, setSelectedSpecialist] = useState("Ava Luna");
   const [bookedService, setBookedService] = useState<string | null>(null);
+  const [activeProcessStep, setActiveProcessStep] = useState<1 | 2 | 3 | 4>(1);
 
   const navItems = ["Home", "About Us", "Service", "Contact"];
 
@@ -259,7 +265,15 @@ function HomioHeroPreview({
         const idx = SPECIALISTS.findIndex((s) => s.name === prev);
         return SPECIALISTS[(idx + 1) % SPECIALISTS.length].name;
       });
-    }, 2600);
+    }, 4800);
+    return () => clearInterval(id);
+  }, [prefersReducedMotion]);
+
+  useEffect(() => {
+    if (prefersReducedMotion) return;
+    const id = setInterval(() => {
+      setActiveProcessStep((prev) => ((prev % 4) + 1) as 1 | 2 | 3 | 4);
+    }, 7000);
     return () => clearInterval(id);
   }, [prefersReducedMotion]);
 
@@ -945,8 +959,10 @@ function HomioHeroPreview({
                         }
                   }
                   className={cn(
-                    "rounded-2xl p-3.5",
-                    isDark ? "bg-[#171310]" : "bg-[#FFF8F2]",
+                    "rounded-2xl p-3.5 border",
+                    isDark
+                      ? "bg-[#171310] border-white/10"
+                      : "bg-[#FFF8F2] border-zinc-200/70",
                   )}
                 >
                   <p className="text-[22px] @sm:text-[26px] font-extrabold tracking-tight text-[#EC6C1C]">
@@ -972,8 +988,10 @@ function HomioHeroPreview({
               }
               whileHover={prefersReducedMotion ? undefined : { y: -3 }}
               className={cn(
-                "rounded-3xl p-5 transition-colors",
-                isDark ? "bg-[#171310]" : "bg-[#FFF8F2]",
+                "rounded-3xl p-5 border transition-colors",
+                isDark
+                  ? "bg-[#171310] border-white/10"
+                  : "bg-[#FFF8F2] border-zinc-200/70",
               )}
             >
               <div className="flex items-center justify-between gap-3">
@@ -1081,8 +1099,10 @@ function HomioHeroPreview({
                     }
                     whileHover={prefersReducedMotion ? undefined : { y: -3 }}
                     className={cn(
-                      "rounded-2xl p-4 transition-colors",
-                      isDark ? "bg-[#171310]" : "bg-[#FFF8F2]",
+                      "rounded-2xl p-4 border transition-colors",
+                      isDark
+                        ? "bg-[#171310] border-white/10"
+                        : "bg-[#FFF8F2] border-zinc-200/70",
                     )}
                   >
                     <span
@@ -1113,8 +1133,10 @@ function HomioHeroPreview({
                   : { duration: 0.5, delay: 0.28, ease: [0.16, 1, 0.3, 1] }
               }
               className={cn(
-                "rounded-2xl p-4 flex items-center justify-between gap-4",
-                isDark ? "bg-[#171310]" : "bg-[#FFF8F2]",
+                "rounded-2xl p-4 border flex items-center justify-between gap-4",
+                isDark
+                  ? "bg-[#171310] border-white/10"
+                  : "bg-[#FFF8F2] border-zinc-200/70",
               )}
             >
               <div className="min-w-0 flex-1">
@@ -1142,6 +1164,728 @@ function HomioHeroPreview({
                 </div>
               </div>
             </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* ─────────────────────────────────────────────────────────────────────
+       * 4. Service App 4-Step Showcase ("From booking to payment here's how")
+       * ───────────────────────────────────────────────────────────────────── */}
+      <section
+        id="service"
+        className={cn(
+          "px-4 @sm:px-6 @lg:px-10 py-16 @lg:py-22 transition-colors",
+          isDark
+            ? "bg-[radial-gradient(ellipse_75%_55%_at_50%_15%,rgba(236,108,28,0.12),transparent_70%)] bg-[#0E0B09]"
+            : "bg-[radial-gradient(ellipse_85%_60%_at_50%_10%,#FFF4EA_0%,#FFF9F4_45%,#FFFFFF_100%)]",
+        )}
+      >
+        <div className="mx-auto max-w-5xl">
+          {/* Header */}
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={
+              prefersReducedMotion
+                ? { duration: 0 }
+                : { duration: 0.5, ease: [0.16, 1, 0.3, 1] }
+            }
+            className="mx-auto max-w-4xl text-center"
+          >
+            <span
+              className={cn(
+                "inline-flex items-center rounded-full px-4 py-1 text-[11px] font-semibold",
+                isDark
+                  ? "bg-[#EC6C1C]/15 text-[#EC6C1C]"
+                  : "bg-[#FFEAD8] text-[#EC6C1C]",
+              )}
+            >
+              Service App
+            </span>
+
+            <h2
+              className={cn(
+                "mt-4 text-[26px] @sm:text-[32px] @lg:text-[38px] font-semibold tracking-tight leading-[1.18]",
+                isDark ? "text-white" : "text-[#141414]",
+              )}
+            >
+              How Homio works from booking to payment
+            </h2>
+
+            <p className="mx-auto mt-3 max-w-2xl text-[13px] @sm:text-[13.5px] opacity-65 leading-relaxed">
+              Choose a verified specialist, pick a time that fits your schedule,
+              and follow live arrival updates in one place—with upfront flat
+              pricing and effortless cashless checkout.
+            </p>
+          </motion.div>
+
+          {/* 3-Column Interactive Diagram */}
+          <div className="mt-10 @lg:mt-12 grid grid-cols-1 @4xl:grid-cols-[1fr_auto_1fr] items-center gap-6 @4xl:gap-0">
+            {/* Left Column: Steps 1 & 2 */}
+            <div className="flex flex-col gap-5">
+              {[
+                {
+                  step: 1 as const,
+                  title: "Select a Service",
+                  desc: "Choose from cleaning, repairs, beauty, AC, and more personalized services designed to fit your daily home needs perfectly.",
+                },
+                {
+                  step: 2 as const,
+                  title: "Set Your Schedule",
+                  desc: "Select the date and time that suits you best. Enjoy flexible scheduling with daily availability to match your busy lifestyle.",
+                },
+              ].map((item, idx) => {
+                const isActive = activeProcessStep === item.step;
+                return (
+                  <motion.button
+                    key={item.step}
+                    type="button"
+                    onClick={() => setActiveProcessStep(item.step)}
+                    initial={prefersReducedMotion ? false : { opacity: 0, x: -16 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true, amount: 0.25 }}
+                    transition={
+                      prefersReducedMotion
+                        ? { duration: 0 }
+                        : {
+                            duration: 0.45,
+                            delay: 0.08 * idx,
+                            ease: [0.16, 1, 0.3, 1],
+                          }
+                    }
+                    whileHover={prefersReducedMotion ? undefined : { y: -2 }}
+                    className={cn(
+                      "relative text-left rounded-2xl p-5 border transition-colors cursor-pointer",
+                      isActive
+                        ? isDark
+                          ? "bg-[#1D1612] border-[#EC6C1C]/70"
+                          : "bg-[#FFFBF7] border-[#EC6C1C]/70"
+                        : isDark
+                          ? "bg-[#171310] border-white/10 hover:border-white/20"
+                          : "bg-white border-zinc-200/80 hover:border-zinc-300",
+                    )}
+                  >
+                    <span
+                      className={cn(
+                        "inline-flex size-7 items-center justify-center rounded-full text-[12px] font-bold transition-colors",
+                        isActive
+                          ? "bg-[#EC6C1C] text-white"
+                          : isDark
+                            ? "bg-[#EC6C1C]/20 text-[#EC6C1C]"
+                            : "bg-[#EC6C1C] text-white",
+                      )}
+                    >
+                      {item.step}
+                    </span>
+                    <h3 className="mt-3 text-[15px] font-semibold tracking-tight">
+                      {item.title}
+                    </h3>
+                    <p className="mt-1.5 text-[12px] leading-relaxed opacity-65">
+                      {item.desc}
+                    </p>
+                  </motion.button>
+                );
+              })}
+            </div>
+
+            {/* Center Column: Connector Brackets + Full Phone Mockup */}
+            <div className="relative flex items-center justify-center">
+              {/* Left Bracket Connector (@4xl+) */}
+              <div
+                aria-hidden
+                className="hidden @4xl:flex items-center w-11 shrink-0"
+              >
+                <div className="relative h-[240px] w-full">
+                  {/* Top horizontal arm (from card 1 edge to vertical spine) */}
+                  <span
+                    className={cn(
+                      "absolute top-0 left-0 right-1/2 h-[1.5px] transition-colors",
+                      activeProcessStep === 1 ? "bg-[#EC6C1C]" : "bg-[#EC6C1C]/45",
+                    )}
+                  />
+                  {/* Bottom horizontal arm (from card 2 edge to vertical spine) */}
+                  <span
+                    className={cn(
+                      "absolute bottom-0 left-0 right-1/2 h-[1.5px] transition-colors",
+                      activeProcessStep === 2 ? "bg-[#EC6C1C]" : "bg-[#EC6C1C]/45",
+                    )}
+                  />
+                  {/* Vertical spine */}
+                  <span className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-[1.5px] bg-[#EC6C1C]/45" />
+                  {/* Top corner dot ON vertical spine */}
+                  <span
+                    className={cn(
+                      "absolute top-0 -translate-y-1/2 left-1/2 -translate-x-1/2 size-2.5 rounded-full transition-transform",
+                      activeProcessStep === 1
+                        ? "bg-[#EC6C1C] scale-115"
+                        : "bg-[#EC6C1C]",
+                    )}
+                  />
+                  {/* Bottom corner dot ON vertical spine */}
+                  <span
+                    className={cn(
+                      "absolute bottom-0 translate-y-1/2 left-1/2 -translate-x-1/2 size-2.5 rounded-full transition-transform",
+                      activeProcessStep === 2
+                        ? "bg-[#EC6C1C] scale-115"
+                        : "bg-[#EC6C1C]",
+                    )}
+                  />
+                  {/* Center stem (from vertical spine to phone left edge) */}
+                  <span className="absolute top-1/2 -translate-y-1/2 left-1/2 right-0 h-[1.5px] bg-[#EC6C1C]/55" />
+                  {/* Center dot ON vertical spine */}
+                  <span
+                    className={cn(
+                      "absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 size-2.5 rounded-full transition-transform",
+                      activeProcessStep === 1 || activeProcessStep === 2
+                        ? "bg-[#EC6C1C] scale-115"
+                        : "bg-[#EC6C1C]",
+                    )}
+                  />
+                </div>
+              </div>
+
+              {/* Center iPhone Frame */}
+              <motion.div
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={
+                  prefersReducedMotion
+                    ? { duration: 0 }
+                    : { duration: 0.6, ease: [0.16, 1, 0.3, 1] }
+                }
+                className={cn(
+                  "relative w-[250px] @sm:w-[265px] h-[495px] rounded-[40px] border-[7px] p-3 flex flex-col justify-between overflow-hidden",
+                  isDark
+                    ? "border-[#2D2622] bg-[#161210]"
+                    : "border-[#18181B] bg-white",
+                )}
+              >
+                <div>
+                  {/* Status Bar & Dynamic Island */}
+                  <div className="flex items-center justify-between px-2 pt-0.5 text-[9.5px] font-semibold">
+                    <span>9:41</span>
+                    <div className="h-3.5 w-16 rounded-full bg-[#111111]" />
+                    <span className="inline-block h-2 w-3 rounded-[2px] border border-current opacity-80" />
+                  </div>
+
+                  {/* Persistent Native App Header (stays fixed, title & right icon cross-fade) */}
+                  <div className="mt-3 flex items-center justify-between px-1">
+                    <span
+                      className={cn(
+                        "flex size-6 items-center justify-center rounded-full",
+                        isDark ? "bg-white/10" : "bg-zinc-100",
+                      )}
+                    >
+                      <ChevronLeft className="size-3.5" />
+                    </span>
+
+                    <AnimatePresence mode="wait">
+                      <motion.span
+                        key={`title-${activeProcessStep}`}
+                        initial={prefersReducedMotion ? false : { opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={prefersReducedMotion ? undefined : { opacity: 0 }}
+                        transition={{ duration: prefersReducedMotion ? 0 : 0.16 }}
+                        className="text-[12px] font-semibold"
+                      >
+                        {activeProcessStep === 1 && "AC"}
+                        {activeProcessStep === 2 && "Schedule"}
+                        {activeProcessStep === 3 && "Live Updates"}
+                        {activeProcessStep === 4 && "Checkout"}
+                      </motion.span>
+                    </AnimatePresence>
+
+                    <AnimatePresence mode="wait">
+                      <motion.span
+                        key={`icon-${activeProcessStep}`}
+                        initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.85 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.85 }}
+                        transition={{ duration: prefersReducedMotion ? 0 : 0.16 }}
+                        className={cn(
+                          "flex size-6 items-center justify-center rounded-full",
+                          isDark ? "bg-white/10" : "bg-zinc-100",
+                        )}
+                      >
+                        {activeProcessStep === 1 && <Share className="size-3" />}
+                        {activeProcessStep === 2 && <Clock className="size-3 text-[#EC6C1C]" />}
+                        {activeProcessStep === 3 && <Bell className="size-3 text-[#EC6C1C]" />}
+                        {activeProcessStep === 4 && <CreditCard className="size-3 text-[#EC6C1C]" />}
+                      </motion.span>
+                    </AnimatePresence>
+                  </div>
+
+                  {/* Animated Step Screen Body (instant cross-fade with zero blank gap, slow content motion) */}
+                  <div className="relative">
+                  <AnimatePresence initial={false} mode="popLayout">
+                    {activeProcessStep === 1 && (
+                      <motion.div
+                        key="step-1"
+                        initial={prefersReducedMotion ? false : { opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={prefersReducedMotion ? undefined : { opacity: 0 }}
+                        transition={{ duration: prefersReducedMotion ? 0 : 0.15 }}
+                      >
+                        {/* Search Bar */}
+                        <div className="mt-2.5 flex items-center gap-1.5">
+                          <div
+                            className={cn(
+                              "flex flex-1 items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[9px]",
+                              isDark ? "bg-white/8 text-zinc-400" : "bg-zinc-100 text-zinc-500",
+                            )}
+                          >
+                            <Search className="size-3 opacity-60" />
+                            <span className="flex-1">Your search</span>
+                            <Mic className="size-3 opacity-60" />
+                          </div>
+                          <span
+                            className={cn(
+                              "flex size-6 items-center justify-center rounded-full",
+                              isDark ? "bg-white/8" : "bg-zinc-100",
+                            )}
+                          >
+                            <SlidersHorizontal className="size-3" />
+                          </span>
+                        </div>
+
+                        {/* Title & Rating */}
+                        <div className="mt-3 px-1">
+                          <p className="text-[13px] font-bold">AC</p>
+                          <p className="mt-0.5 inline-flex items-center gap-1 text-[9px] opacity-70">
+                            <Star className="size-2.5 fill-amber-400 text-amber-400" />
+                            4.86 (64k bookings)
+                          </p>
+                        </div>
+
+                        {/* AC Cover Card */}
+                        <div
+                          className={cn(
+                            "mt-2 rounded-xl p-2 flex items-center justify-between",
+                            isDark ? "bg-white/6" : "bg-[#FAF8F6]",
+                          )}
+                        >
+                          <div>
+                            <span className="block text-[7.5px] font-semibold text-[#EC6C1C] uppercase">
+                              AC Cover
+                            </span>
+                            <span className="text-[10px] font-medium">
+                              Upto 30 days warranty
+                            </span>
+                          </div>
+                          <ChevronRight className="size-3.5 opacity-60" />
+                        </div>
+
+                        {/* 4 Mini Categories (scale-pop stagger) */}
+                        <div className="mt-2.5 grid grid-cols-4 gap-1.5 text-center">
+                          {[
+                            { label: "Super Saver", icon: Sparkles },
+                            { label: "Repair & gas", icon: Wrench },
+                            { label: "Service", icon: ThermometerSnowflake },
+                            { label: "Install", icon: LayoutGrid },
+                          ].map((c, idx) => {
+                            const Icon = c.icon;
+                            return (
+                              <motion.div
+                                key={c.label}
+                                initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.85 }}
+                                animate={{ opacity: 1, scale: 1 }}
+                                transition={{
+                                  duration: prefersReducedMotion ? 0 : 0.9,
+                                  delay: prefersReducedMotion ? 0 : 0.14 + idx * 0.15,
+                                  ease: [0.16, 1, 0.3, 1],
+                                }}
+                              >
+                                <div
+                                  className={cn(
+                                    "h-10 rounded-lg flex items-center justify-center",
+                                    isDark ? "bg-[#231B16]" : "bg-[#FFF3E8]",
+                                  )}
+                                >
+                                  <Icon className="size-4 text-[#EC6C1C]" />
+                                </div>
+                                <span className="mt-1 block text-[7.5px] opacity-75 truncate">
+                                  {c.label}
+                                </span>
+                              </motion.div>
+                            );
+                          })}
+                        </div>
+
+                        {/* Super Saver Packages (slides in from right like a card banner) */}
+                        <div className="mt-3">
+                          <p className="text-[10.5px] font-semibold px-0.5">
+                            Super saver packages
+                          </p>
+                          <motion.div
+                            initial={prefersReducedMotion ? false : { opacity: 0, x: 22 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{
+                              duration: prefersReducedMotion ? 0 : 1.05,
+                              delay: prefersReducedMotion ? 0 : 0.32,
+                              ease: [0.16, 1, 0.3, 1],
+                            }}
+                            className="mt-1.5 rounded-xl p-2.5 bg-gradient-to-r from-[#EC6C1C] to-[#F59E56] text-white"
+                          >
+                            <span className="inline-block rounded bg-white/20 px-1.5 py-0.5 text-[7px] font-medium">
+                              Just for today
+                            </span>
+                            <p className="mt-1.5 text-[11px] font-bold">
+                              Foam-jet AC service
+                            </p>
+                            <p className="text-[8px] opacity-90">
+                              Dust-free foam & jet spray
+                            </p>
+                          </motion.div>
+
+                          {/* Bottom Product Row */}
+                          <div className="mt-2.5 flex items-center justify-between px-0.5">
+                            <div>
+                              <p className="text-[10.5px] font-semibold">
+                                Foam-jet AC service
+                              </p>
+                              <p className="text-[8px] opacity-65">
+                                ★ 4.79 (18K reviews)
+                              </p>
+                              <p className="mt-0.5 text-[9px] font-bold">
+                                Starts at $99
+                              </p>
+                            </div>
+                            <span className="rounded-full bg-[#EC6C1C] px-3 py-1 text-[9px] font-semibold text-white">
+                              Add
+                            </span>
+                          </div>
+                        </div>
+                      </motion.div>
+                    )}
+
+                    {activeProcessStep === 2 && (
+                      <motion.div
+                        key="step-2"
+                        initial={prefersReducedMotion ? false : { opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={prefersReducedMotion ? undefined : { opacity: 0 }}
+                        transition={{ duration: prefersReducedMotion ? 0 : 0.18 }}
+                      >
+                        <p className="mt-4 text-[12px] font-semibold px-1">
+                          Select Date
+                        </p>
+                        {/* Date pills slide in horizontally from right */}
+                        <div className="mt-2 grid grid-cols-4 gap-1.5 text-center">
+                          {[
+                            { day: "Mon", date: "14", active: false },
+                            { day: "Tue", date: "15", active: true },
+                            { day: "Wed", date: "16", active: false },
+                            { day: "Thu", date: "17", active: false },
+                          ].map((d, idx) => (
+                              <motion.div
+                                key={d.date}
+                                initial={prefersReducedMotion ? false : { opacity: 0.2, x: 18 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                transition={{
+                                  duration: prefersReducedMotion ? 0 : 0.9,
+                                  delay: prefersReducedMotion ? 0 : idx * 0.12,
+                                  ease: [0.16, 1, 0.3, 1],
+                                }}
+                              className={cn(
+                                "rounded-xl py-2.5 text-[10px]",
+                                d.active
+                                  ? "bg-[#EC6C1C] text-white font-semibold"
+                                  : isDark
+                                    ? "bg-white/6"
+                                    : "bg-[#FAF8F6]",
+                              )}
+                            >
+                              <span className="block text-[8px] opacity-75">{d.day}</span>
+                              <span className="text-[12px] font-bold">{d.date}</span>
+                            </motion.div>
+                          ))}
+                        </div>
+
+                        <p className="mt-4 text-[12px] font-semibold px-1">
+                          Available Slots
+                        </p>
+                        {/* Time slots pop in with scale */}
+                        <div className="mt-2 grid grid-cols-2 gap-2">
+                          {["09:00 AM", "10:30 AM", "01:00 PM", "04:30 PM"].map(
+                            (slot, idx) => (
+                              <motion.div
+                                key={slot}
+                                initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.9 }}
+                                animate={{ opacity: 1, scale: 1 }}
+                                transition={{
+                                  duration: prefersReducedMotion ? 0 : 0.85,
+                                  delay: prefersReducedMotion ? 0 : 0.32 + idx * 0.14,
+                                  ease: [0.16, 1, 0.3, 1],
+                                }}
+                                className={cn(
+                                  "rounded-xl py-2.5 text-center text-[10px] font-medium",
+                                  idx === 1
+                                    ? "bg-[#EC6C1C]/15 text-[#EC6C1C] font-semibold"
+                                    : isDark
+                                      ? "bg-white/6"
+                                      : "bg-[#FAF8F6]",
+                                )}
+                              >
+                                {slot}
+                              </motion.div>
+                            ),
+                          )}
+                        </div>
+
+                        <div className="mt-6 rounded-full bg-[#EC6C1C] py-2.5 text-center text-[11px] font-semibold text-white">
+                          Confirm Slot
+                        </div>
+                      </motion.div>
+                    )}
+
+                    {activeProcessStep === 3 && (
+                      <motion.div
+                        key="step-3"
+                        initial={prefersReducedMotion ? false : { opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={prefersReducedMotion ? undefined : { opacity: 0 }}
+                        transition={{ duration: prefersReducedMotion ? 0 : 0.18 }}
+                      >
+                        {/* Push notifications drop down from the top */}
+                        <div className="mt-4 space-y-2.5">
+                          {[
+                            {
+                              title: "Pro Assigned",
+                              desc: "Leslie Alexander accepted your booking.",
+                              time: "Just now",
+                              active: true,
+                            },
+                            {
+                              title: "On the Way",
+                              desc: "Arriving at your doorstep in 8 mins.",
+                              time: "Live",
+                              active: false,
+                            },
+                            {
+                              title: "Reminder Set",
+                              desc: "Service checklist ready for 10:30 AM.",
+                              time: "10m ago",
+                              active: false,
+                            },
+                          ].map((n, idx) => (
+                            <motion.div
+                              key={n.title}
+                              initial={prefersReducedMotion ? false : { opacity: 0.2, y: -16 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              transition={{
+                                duration: prefersReducedMotion ? 0 : 0.95,
+                                delay: prefersReducedMotion ? 0 : idx * 0.18,
+                                ease: [0.16, 1, 0.3, 1],
+                              }}
+                              className={cn(
+                                "rounded-2xl p-3",
+                                n.active
+                                  ? isDark
+                                    ? "bg-[#241811]"
+                                    : "bg-[#FFF3E8]"
+                                  : isDark
+                                    ? "bg-white/6"
+                                    : "bg-[#FAF8F6]",
+                              )}
+                            >
+                              <div className="flex items-center justify-between text-[10px]">
+                                <span className="font-semibold">{n.title}</span>
+                                <span className="text-[#EC6C1C] font-medium">{n.time}</span>
+                              </div>
+                              <p className="mt-1 text-[9px] opacity-70">{n.desc}</p>
+                            </motion.div>
+                          ))}
+                        </div>
+                      </motion.div>
+                    )}
+
+                    {activeProcessStep === 4 && (
+                      <motion.div
+                        key="step-4"
+                        initial={prefersReducedMotion ? false : { opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={prefersReducedMotion ? undefined : { opacity: 0 }}
+                        transition={{ duration: prefersReducedMotion ? 0 : 0.18 }}
+                      >
+                        {/* Amount card scales in smoothly */}
+                        <motion.div
+                          initial={prefersReducedMotion ? false : { opacity: 0.25, scale: 0.94 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          transition={{
+                            duration: prefersReducedMotion ? 0 : 0.9,
+                            delay: 0,
+                            ease: [0.16, 1, 0.3, 1],
+                          }}
+                          className={cn(
+                            "mt-4 rounded-2xl p-3.5",
+                            isDark ? "bg-white/6" : "bg-[#FAF8F6]",
+                          )}
+                        >
+                          <p className="text-[10px] opacity-65">Total Amount</p>
+                          <p className="mt-0.5 text-[20px] font-bold text-[#EC6C1C]">
+                            $99.00
+                          </p>
+                          <p className="mt-1 text-[9px] opacity-65">
+                            Foam-jet AC service · Flat rate
+                          </p>
+                        </motion.div>
+
+                        {/* Payment methods slide in from left */}
+                        <div className="mt-3 space-y-2">
+                          {["Apple Pay", "Google Pay", "Visa •••• 4242"].map(
+                            (method, idx) => (
+                              <motion.div
+                                key={method}
+                                initial={prefersReducedMotion ? false : { opacity: 0, x: -18 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                transition={{
+                                  duration: prefersReducedMotion ? 0 : 0.9,
+                                  delay: prefersReducedMotion ? 0 : 0.22 + idx * 0.18,
+                                  ease: [0.16, 1, 0.3, 1],
+                                }}
+                                className={cn(
+                                  "flex items-center justify-between rounded-xl px-3 py-2.5 text-[10.5px] font-medium",
+                                  idx === 0
+                                    ? "bg-[#EC6C1C]/15 text-[#EC6C1C] font-semibold"
+                                    : isDark
+                                      ? "bg-white/6"
+                                      : "bg-[#FAF8F6]",
+                                )}
+                              >
+                                <span>{method}</span>
+                                <CheckCircle2 className="size-3.5" />
+                              </motion.div>
+                            ),
+                          )}
+                        </div>
+
+                        <div className="mt-4 rounded-full bg-[#EC6C1C] py-2.5 text-center text-[11px] font-semibold text-white">
+                          Pay Securely
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                  </div>
+                </div>
+
+                {/* Home Indicator */}
+                <div className="mx-auto h-1 w-20 rounded-full bg-current opacity-20" />
+              </motion.div>
+
+              {/* Right Bracket Connector (@4xl+) */}
+              <div
+                aria-hidden
+                className="hidden @4xl:flex items-center w-11 shrink-0"
+              >
+                <div className="relative h-[240px] w-full">
+                  {/* Top horizontal arm (from vertical spine to card 3 edge) */}
+                  <span
+                    className={cn(
+                      "absolute top-0 left-1/2 right-0 h-[1.5px] transition-colors",
+                      activeProcessStep === 3 ? "bg-[#EC6C1C]" : "bg-[#EC6C1C]/45",
+                    )}
+                  />
+                  {/* Bottom horizontal arm (from vertical spine to card 4 edge) */}
+                  <span
+                    className={cn(
+                      "absolute bottom-0 left-1/2 right-0 h-[1.5px] transition-colors",
+                      activeProcessStep === 4 ? "bg-[#EC6C1C]" : "bg-[#EC6C1C]/45",
+                    )}
+                  />
+                  {/* Vertical spine */}
+                  <span className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-[1.5px] bg-[#EC6C1C]/45" />
+                  {/* Top corner dot ON vertical spine */}
+                  <span
+                    className={cn(
+                      "absolute top-0 -translate-y-1/2 left-1/2 -translate-x-1/2 size-2.5 rounded-full transition-transform",
+                      activeProcessStep === 3
+                        ? "bg-[#EC6C1C] scale-115"
+                        : "bg-[#EC6C1C]",
+                    )}
+                  />
+                  {/* Bottom corner dot ON vertical spine */}
+                  <span
+                    className={cn(
+                      "absolute bottom-0 translate-y-1/2 left-1/2 -translate-x-1/2 size-2.5 rounded-full transition-transform",
+                      activeProcessStep === 4
+                        ? "bg-[#EC6C1C] scale-115"
+                        : "bg-[#EC6C1C]",
+                    )}
+                  />
+                  {/* Center stem (from phone right edge to vertical spine) */}
+                  <span className="absolute top-1/2 -translate-y-1/2 left-0 right-1/2 h-[1.5px] bg-[#EC6C1C]/55" />
+                  {/* Center dot ON vertical spine */}
+                  <span
+                    className={cn(
+                      "absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 size-2.5 rounded-full transition-transform",
+                      activeProcessStep === 3 || activeProcessStep === 4
+                        ? "bg-[#EC6C1C] scale-115"
+                        : "bg-[#EC6C1C]",
+                    )}
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Right Column: Steps 3 & 4 */}
+            <div className="flex flex-col gap-5">
+              {[
+                {
+                  step: 3 as const,
+                  title: "Get Notified",
+                  desc: "Get instant updates, live notifications, and helpful reminders — all before your trusted service professional arrives at your doorstep.",
+                },
+                {
+                  step: 4 as const,
+                  title: "Pay Securely & Relax",
+                  desc: "Pay quickly and securely using Visa, Apple Pay, or Google Pay — ensuring a smooth, cashless experience every time you book.",
+                },
+              ].map((item, idx) => {
+                const isActive = activeProcessStep === item.step;
+                return (
+                  <motion.button
+                    key={item.step}
+                    type="button"
+                    onClick={() => setActiveProcessStep(item.step)}
+                    initial={prefersReducedMotion ? false : { opacity: 0, x: 16 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true, amount: 0.25 }}
+                    transition={
+                      prefersReducedMotion
+                        ? { duration: 0 }
+                        : {
+                            duration: 0.45,
+                            delay: 0.08 * idx,
+                            ease: [0.16, 1, 0.3, 1],
+                          }
+                    }
+                    whileHover={prefersReducedMotion ? undefined : { y: -2 }}
+                    className={cn(
+                      "relative text-left rounded-2xl p-5 border transition-colors cursor-pointer",
+                      isActive
+                        ? isDark
+                          ? "bg-[#1D1612] border-[#EC6C1C]/70"
+                          : "bg-[#FFFBF7] border-[#EC6C1C]/70"
+                        : isDark
+                          ? "bg-[#171310] border-white/10 hover:border-white/20"
+                          : "bg-white border-zinc-200/80 hover:border-zinc-300",
+                    )}
+                  >
+                    <span className="inline-flex size-7 items-center justify-center rounded-full bg-[#EC6C1C] text-[12px] font-bold text-white">
+                      {item.step}
+                    </span>
+                    <h3 className="mt-3 text-[15px] font-semibold tracking-tight">
+                      {item.title}
+                    </h3>
+                    <p className="mt-1.5 text-[12px] leading-relaxed opacity-65">
+                      {item.desc}
+                    </p>
+                  </motion.button>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>
@@ -1216,6 +1960,14 @@ export function HomioTemplateView() {
             title: "Partner Marquee & About",
             description:
               "Slow infinite partner logo marquee followed by an animated About bento with live dispatch preview and trust pillars.",
+          },
+          {
+            id: "home",
+            number: "04",
+            path: "/#service",
+            title: "Service App Workflow",
+            description:
+              "Interactive 4-step booking-to-payment showcase with animated connector lines and a live transitioning mobile app preview.",
           },
         ],
       }}
