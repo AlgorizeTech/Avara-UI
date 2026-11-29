@@ -2204,6 +2204,196 @@ function HomioHeroPreview({
           </div>
         </div>
       </section>
+
+      {/* ─────────────────────────────────────────────────────────────────────
+       * 6. Download App CTA Banner Section
+       * ───────────────────────────────────────────────────────────────────── */}
+      <section
+        id="download"
+        className={cn(
+          "px-4 @sm:px-6 @lg:px-10 pt-6 pb-16 @lg:pb-20 transition-colors",
+          isDark
+            ? "bg-[#0E0B09]"
+            : "bg-[linear-gradient(to_bottom,#FFF9F4_0%,#FFFFFF_48%,#FFFFFF_100%)]",
+        )}
+      >
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={
+            prefersReducedMotion
+              ? { duration: 0 }
+              : { duration: 0.6, ease: [0.16, 1, 0.3, 1] }
+          }
+          className="relative mx-auto max-w-5xl rounded-3xl bg-[#EC6C1C] px-6 py-10 @sm:px-10 @lg:px-12 @lg:py-12 overflow-hidden"
+        >
+          <div className="grid grid-cols-1 @4xl:grid-cols-12 items-center gap-8">
+            {/* Left Copy & Store Badges */}
+            <div className="@4xl:col-span-7 relative z-10 text-white">
+              <h2 className="text-[24px] @sm:text-[30px] @lg:text-[34px] font-semibold tracking-tight leading-[1.18]">
+                One tap for fast, trusted
+                <span className="block">home repairs anytime</span>
+              </h2>
+
+              <p className="mt-3.5 max-w-md text-[12.5px] @sm:text-[13px] leading-relaxed text-white/90">
+                Book vetted local experts for AC repair, deep cleaning,
+                plumbing, and electrical work. Compare upfront flat rates, track
+                live arrivals, and pay securely right from the Homio app.
+              </p>
+
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  className="inline-flex items-center gap-2.5 rounded-full bg-[#111111] hover:bg-zinc-900 px-5 py-2.5 text-left text-white transition-transform hover:-translate-y-0.5 cursor-pointer"
+                >
+                  <AppleIcon className="size-5 shrink-0" />
+                  <span className="leading-tight">
+                    <span className="block text-[9px] text-zinc-300">
+                      Download on the
+                    </span>
+                    <span className="block text-[12.5px] font-semibold tracking-tight">
+                      App store
+                    </span>
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  className="inline-flex items-center gap-2.5 rounded-full bg-[#111111] hover:bg-zinc-900 px-5 py-2.5 text-left text-white transition-transform hover:-translate-y-0.5 cursor-pointer"
+                >
+                  <GooglePlayIcon className="size-5 shrink-0" />
+                  <span className="leading-tight">
+                    <span className="block text-[9px] text-zinc-300">
+                      Get it on
+                    </span>
+                    <span className="block text-[12.5px] font-semibold tracking-tight">
+                      Google play
+                    </span>
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            {/* Right: Two Opposite-Anchored Phones */}
+            <div className="@4xl:col-span-5 relative hidden @lg:block h-[240px]">
+              {/* Left Phone (Bottom-anchored upright dark screen) */}
+              <motion.div
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 26 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={
+                  prefersReducedMotion
+                    ? { duration: 0 }
+                    : { duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }
+                }
+                className="absolute left-0 @4xl:left-2 -bottom-12 w-[165px] h-[250px] rounded-t-[28px] border-t-[6px] border-x-[6px] border-[#18181B] bg-[radial-gradient(ellipse_90%_45%_at_50%_22%,#D9A574_0%,#2E241C_52%,#14110F_100%)] p-2.5 text-white overflow-hidden"
+              >
+                {/* Dynamic Island */}
+                <div className="mx-auto h-3 w-12 rounded-full bg-[#111111]" />
+
+                {/* Carousel Dots */}
+                <div className="mt-2 inline-flex items-center gap-1 rounded-full bg-black/30 px-2 py-1">
+                  <span className="size-1 rounded-full bg-white" />
+                  <span className="size-1 rounded-full bg-white/45" />
+                  <span className="size-1 rounded-full bg-white/45" />
+                  <span className="size-1 rounded-full bg-white/45" />
+                </div>
+
+                {/* Glowing AC / Home Light Bar */}
+                <div className="mt-5 mx-auto h-5 w-28 rounded-md bg-gradient-to-b from-white via-[#FDE6D0] to-[#B68456] opacity-90" />
+
+                <div className="mt-8 px-1">
+                  <p className="text-[14px] font-semibold leading-tight tracking-tight">
+                    Home Care,
+                    <span className="block">Always Ready</span>
+                  </p>
+                  <div className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-white/15 backdrop-blur-xs px-2 py-1">
+                    <TechnicianAvatar
+                      variant="orange-helmet"
+                      className="size-4 rounded-full shrink-0"
+                    />
+                    <span className="text-[7px] text-white/90 truncate">
+                      Trusted pros at doorstep
+                    </span>
+                  </div>
+                </div>
+              </motion.div>
+
+              {/* Right Phone (Top-anchored inverted AC service screen) */}
+              <motion.div
+                initial={prefersReducedMotion ? false : { opacity: 0, y: -26 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={
+                  prefersReducedMotion
+                    ? { duration: 0 }
+                    : { duration: 0.7, delay: 0.16, ease: [0.16, 1, 0.3, 1] }
+                }
+                className="absolute right-0 -top-12 w-[170px] h-[275px] rounded-b-[28px] border-b-[6px] border-x-[6px] border-[#18181B] bg-white p-2.5 text-zinc-900 overflow-hidden"
+              >
+                <div className="h-full w-full rotate-180 flex flex-col justify-between">
+                  <div>
+                    {/* Status & Dynamic Island */}
+                    <div className="flex items-center justify-between px-1 text-[7px] font-semibold">
+                      <span>9:41</span>
+                      <div className="h-2.5 w-11 rounded-full bg-[#111111]" />
+                      <span className="inline-block h-1.5 w-2 rounded-[1px] border border-current" />
+                    </div>
+
+                    {/* App Header */}
+                    <div className="mt-2 flex items-center justify-between px-0.5 text-[8.5px] font-semibold">
+                      <ChevronLeft className="size-3" />
+                      <span>AC</span>
+                      <Share className="size-2.5 opacity-70" />
+                    </div>
+
+                    {/* Search */}
+                    <div className="mt-1.5 flex items-center gap-1 rounded-full bg-zinc-100 px-2 py-1 text-[7px] text-zinc-500">
+                      <Search className="size-2.5" />
+                      <span>Your search</span>
+                    </div>
+
+                    {/* AC Cover */}
+                    <div className="mt-2 rounded-lg bg-[#FAF8F6] p-1.5">
+                      <span className="block text-[6px] font-semibold text-[#EC6C1C]">
+                        AC COVER
+                      </span>
+                      <span className="text-[7.5px] font-medium">
+                        Upto 30 days warranty
+                      </span>
+                    </div>
+
+                    {/* 4 Mini Tiles */}
+                    <div className="mt-2 grid grid-cols-4 gap-1">
+                      {[Sparkles, Wrench, ThermometerSnowflake, LayoutGrid].map(
+                        (Icon, idx) => (
+                          <div
+                            key={idx}
+                            className="h-6 rounded bg-[#FFF3E8] flex items-center justify-center"
+                          >
+                            <Icon className="size-3 text-[#EC6C1C]" />
+                          </div>
+                        ),
+                      )}
+                    </div>
+
+                    {/* Super Saver Banner */}
+                    <div className="mt-2 rounded-lg bg-gradient-to-r from-[#EC6C1C] to-[#F59E56] p-2 text-white">
+                      <span className="block text-[6px] opacity-85">
+                        Just for today
+                      </span>
+                      <span className="text-[8px] font-bold">
+                        Foam-jet AC service
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            </div>
+          </div>
+        </motion.div>
+      </section>
     </div>
   );
 }
@@ -2291,6 +2481,14 @@ export function HomioTemplateView() {
             title: "User Testimonials",
             description:
               "Three-card tilted arc testimonial carousel with arrow controls and smooth spring transitions.",
+          },
+          {
+            id: "home",
+            number: "06",
+            path: "/#download",
+            title: "Download App CTA",
+            description:
+              "Vibrant orange CTA banner with App Store & Google Play badges and dual opposite-anchored mobile previews.",
           },
         ],
       }}
