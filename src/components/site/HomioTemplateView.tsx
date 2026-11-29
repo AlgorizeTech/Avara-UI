@@ -3,11 +3,16 @@
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
+  BadgeCheck,
+  CheckCircle2,
+  Clock,
   LayoutGrid,
+  MapPin,
   Menu,
   Mic,
   Moon,
   Search,
+  ShieldCheck,
   SlidersHorizontal,
   Sparkles,
   Star,
@@ -868,6 +873,278 @@ function HomioHeroPreview({
           </motion.div>
         </div>
       </section>
+
+      {/* ─────────────────────────────────────────────────────────────────────
+       * 3. Modern Animated About Section
+       * ───────────────────────────────────────────────────────────────────── */}
+      <section
+        id="about"
+        className={cn(
+          "px-4 @sm:px-6 @lg:px-10 py-14 @lg:py-20 transition-colors",
+          isDark ? "bg-[#0E0B09]" : "bg-white",
+        )}
+      >
+        <div className="mx-auto max-w-5xl grid grid-cols-1 @4xl:grid-cols-12 gap-10 @4xl:gap-12 items-center">
+          {/* Left: Story & Animated Metrics */}
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={
+              prefersReducedMotion
+                ? { duration: 0 }
+                : { duration: 0.55, ease: [0.16, 1, 0.3, 1] }
+            }
+            className="@4xl:col-span-6"
+          >
+            <span
+              className={cn(
+                "inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[11px] font-semibold",
+                isDark
+                  ? "bg-[#EC6C1C]/15 text-[#EC6C1C]"
+                  : "bg-[#FFF2E6] text-[#EC6C1C]",
+              )}
+            >
+              About Homio
+            </span>
+
+            <h2
+              className={cn(
+                "mt-4 text-[26px] @sm:text-[32px] @lg:text-[36px] font-semibold tracking-tight leading-[1.18]",
+                isDark ? "text-white" : "text-[#141414]",
+              )}
+            >
+              Making home care effortless, reliable, and transparent
+            </h2>
+
+            <p className="mt-4 text-[13.5px] leading-relaxed opacity-70 max-w-lg">
+              We started Homio to replace endless phone calls and surprise bills
+              with one calm experience. Every technician is background-checked,
+              upfront-priced, and tracked live to your doorstep.
+            </p>
+
+            {/* Animated Stats Row */}
+            <div className="mt-8 grid grid-cols-3 gap-4">
+              {[
+                { value: "50K+", label: "Homes Served" },
+                { value: "1,200+", label: "Verified Pros" },
+                { value: "4.9★", label: "Avg. Rating" },
+              ].map((stat, idx) => (
+                <motion.div
+                  key={stat.label}
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={
+                    prefersReducedMotion
+                      ? { duration: 0 }
+                      : {
+                          duration: 0.45,
+                          delay: 0.1 + idx * 0.08,
+                          ease: [0.16, 1, 0.3, 1],
+                        }
+                  }
+                  className={cn(
+                    "rounded-2xl p-3.5",
+                    isDark ? "bg-[#171310]" : "bg-[#FFF8F2]",
+                  )}
+                >
+                  <p className="text-[22px] @sm:text-[26px] font-extrabold tracking-tight text-[#EC6C1C]">
+                    {stat.value}
+                  </p>
+                  <p className="mt-0.5 text-[11px] opacity-65">{stat.label}</p>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+
+          {/* Right: Animated Bento Showcase */}
+          <div className="@4xl:col-span-6 space-y-3.5">
+            {/* Top Bento Card: Live Pro Dispatch */}
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={
+                prefersReducedMotion
+                  ? { duration: 0 }
+                  : { duration: 0.55, delay: 0.1, ease: [0.16, 1, 0.3, 1] }
+              }
+              whileHover={prefersReducedMotion ? undefined : { y: -3 }}
+              className={cn(
+                "rounded-3xl p-5 transition-colors",
+                isDark ? "bg-[#171310]" : "bg-[#FFF8F2]",
+              )}
+            >
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <TechnicianAvatar
+                    variant="orange-helmet"
+                    className="size-12 rounded-2xl shrink-0"
+                  />
+                  <div>
+                    <div className="flex items-center gap-1.5">
+                      <p className="text-[13.5px] font-semibold">
+                        Leslie Alexander
+                      </p>
+                      <BadgeCheck className="size-4 text-[#EC6C1C]" />
+                    </div>
+                    <p className="text-[11.5px] opacity-65">
+                      Master HVAC & AC Specialist
+                    </p>
+                  </div>
+                </div>
+
+                <span
+                  className={cn(
+                    "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10.5px] font-semibold",
+                    isDark
+                      ? "bg-emerald-500/15 text-emerald-400"
+                      : "bg-emerald-500/12 text-emerald-700",
+                  )}
+                >
+                  <span className="relative flex size-2">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75" />
+                    <span className="relative inline-flex rounded-full size-2 bg-emerald-500" />
+                  </span>
+                  En route · 8m
+                </span>
+              </div>
+
+              {/* Animated ETA Progress Track */}
+              <div className="mt-4">
+                <div className="flex items-center justify-between text-[11px] opacity-65 mb-1.5">
+                  <span className="inline-flex items-center gap-1">
+                    <MapPin className="size-3 text-[#EC6C1C]" />
+                    2.1 km away
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <Clock className="size-3 text-[#EC6C1C]" />
+                    Arriving 10:15 AM
+                  </span>
+                </div>
+                <div
+                  className={cn(
+                    "h-2 w-full rounded-full overflow-hidden",
+                    isDark ? "bg-white/10" : "bg-[#FFEAD8]",
+                  )}
+                >
+                  <motion.div
+                    initial={prefersReducedMotion ? { width: "76%" } : { width: "12%" }}
+                    whileInView={{ width: "76%" }}
+                    viewport={{ once: true, amount: 0.4 }}
+                    transition={
+                      prefersReducedMotion
+                        ? { duration: 0 }
+                        : { duration: 1.2, delay: 0.2, ease: [0.16, 1, 0.3, 1] }
+                    }
+                    className="h-full rounded-full bg-[#EC6C1C]"
+                  />
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Middle Bento Row: 3 Value Pillars */}
+            <div className="grid grid-cols-1 @sm:grid-cols-3 gap-3.5">
+              {[
+                {
+                  icon: ShieldCheck,
+                  title: "Vetted Pros",
+                  desc: "ID & license checked",
+                },
+                {
+                  icon: CheckCircle2,
+                  title: "Flat Pricing",
+                  desc: "Zero hidden fees",
+                },
+                {
+                  icon: Sparkles,
+                  title: "30-Day Care",
+                  desc: "Workmanship promise",
+                },
+              ].map((pillar, idx) => {
+                const Icon = pillar.icon;
+                return (
+                  <motion.div
+                    key={pillar.title}
+                    initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.25 }}
+                    transition={
+                      prefersReducedMotion
+                        ? { duration: 0 }
+                        : {
+                            duration: 0.45,
+                            delay: 0.16 + idx * 0.08,
+                            ease: [0.16, 1, 0.3, 1],
+                          }
+                    }
+                    whileHover={prefersReducedMotion ? undefined : { y: -3 }}
+                    className={cn(
+                      "rounded-2xl p-4 transition-colors",
+                      isDark ? "bg-[#171310]" : "bg-[#FFF8F2]",
+                    )}
+                  >
+                    <span
+                      className={cn(
+                        "flex size-8 items-center justify-center rounded-xl text-[#EC6C1C]",
+                        isDark ? "bg-[#EC6C1C]/15" : "bg-[#FFEAD8]",
+                      )}
+                    >
+                      <Icon className="size-4" />
+                    </span>
+                    <p className="mt-3 text-[13px] font-semibold">
+                      {pillar.title}
+                    </p>
+                    <p className="mt-0.5 text-[11px] opacity-65">{pillar.desc}</p>
+                  </motion.div>
+                );
+              })}
+            </div>
+
+            {/* Bottom Bento Card: On-Time Reliability */}
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={
+                prefersReducedMotion
+                  ? { duration: 0 }
+                  : { duration: 0.5, delay: 0.28, ease: [0.16, 1, 0.3, 1] }
+              }
+              className={cn(
+                "rounded-2xl p-4 flex items-center justify-between gap-4",
+                isDark ? "bg-[#171310]" : "bg-[#FFF8F2]",
+              )}
+            >
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center justify-between text-[12px] mb-2">
+                  <span className="font-semibold">On-Time Arrival Rate</span>
+                  <span className="font-bold text-[#EC6C1C]">99.2%</span>
+                </div>
+                <div
+                  className={cn(
+                    "h-2 w-full rounded-full overflow-hidden",
+                    isDark ? "bg-white/10" : "bg-[#FFEAD8]",
+                  )}
+                >
+                  <motion.div
+                    initial={prefersReducedMotion ? { width: "99.2%" } : { width: "0%" }}
+                    whileInView={{ width: "99.2%" }}
+                    viewport={{ once: true, amount: 0.4 }}
+                    transition={
+                      prefersReducedMotion
+                        ? { duration: 0 }
+                        : { duration: 1.3, delay: 0.25, ease: [0.16, 1, 0.3, 1] }
+                    }
+                    className="h-full rounded-full bg-gradient-to-r from-[#EC6C1C] to-[#F5934D]"
+                  />
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
@@ -931,6 +1208,14 @@ export function HomioTemplateView() {
             title: "Hero & Phone Showcase",
             description:
               "Highlighted headline, App Store & Google Play buttons, central mobile app preview, and floating pro cards.",
+          },
+          {
+            id: "home",
+            number: "03",
+            path: "/#about",
+            title: "Partner Marquee & About",
+            description:
+              "Slow infinite partner logo marquee followed by an animated About bento with live dispatch preview and trust pillars.",
           },
         ],
       }}
