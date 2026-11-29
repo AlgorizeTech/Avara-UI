@@ -360,6 +360,11 @@
           "path": "src/components/custom/blocks/motion-curves.ts",
           "type": "registry:component",
           "target": "components/custom/blocks/motion-curves.ts"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
       "docs": "Named export: AIChatWorkspace, plus WorkspaceThread, WorkspaceMessage, WorkspaceModel, WorkspaceEffort, WorkspaceModes, WorkspaceConnector, WorkspaceCard, WorkspaceKnowledgeItem, WorkspaceSendPayload and WorkspaceUploadHandler types. A separate install from `ai-chat`, not a `variant` of it. It starts on the empty screen (title and prompt bar); the first message creates a thread and streams a reply. Wire `onSend` ({ content, attachments, model, effort, modes, connectors, knowledge, language }) to your endpoint and `generateReply` (payload) => string to your model; `uploadFile` (file, onProgress, signal) takes real uploads. Replies are simulated until you pass `generateReply`. The pill in the prompt bar is the model picker (`models`: pro and premium tiers play a flourish); the chip button is the effort slider; research, image and bulb are `modes` (`defaultModes`). `connectors` ({ id, label, logo }) fill the apps strip under the prompt bar and unlock on Pro (`defaultPlan`, `onUpgrade`). `user` ({ name, email, avatarUrl }) fills the account menu (View profile calls `onProfile`, Settings opens the built-in toggles, Sign out calls `onSignOut`). Discover, Library and Templates are real screens fed by `exploreCards`, `knowledgeBase` and `templates`. Colour: `color` is primary (theme tokens, the default) | indigo | rose | emerald | zinc | any hex."
@@ -1053,12 +1058,10 @@
       "categories": [
         "layout"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
-        "https://avaraui.com/r/button.json",
         "https://avaraui.com/r/product-card.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
@@ -1066,6 +1069,11 @@
           "path": "src/components/custom/blocks/CardBlock.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/CardBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
       "docs": "Named exports: Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter, ProjectCard (also ShowcaseCard). Compose primitives or use ProjectCard for rich two-column showcases."
@@ -1082,10 +1090,10 @@
         "actions"
       ],
       "dependencies": [
-        "gsap",
-        "lucide-react"
+        "gsap"
       ],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
@@ -1119,10 +1127,10 @@
         "actions"
       ],
       "dependencies": [
-        "lucide-react",
         "motion"
       ],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
@@ -1612,10 +1620,9 @@
         "actions",
         "forms"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
@@ -4076,10 +4083,9 @@
         "data-display",
         "commerce"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
@@ -4087,6 +4093,11 @@
           "path": "src/components/custom/blocks/ProductCardBlock.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/ProductCardBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
       "docs": "Supports variant=('standard' | 'compact' | 'horizontal'), title, price, colors, badge, rating, onAddToCart, onBuyNow, and onQuickView."

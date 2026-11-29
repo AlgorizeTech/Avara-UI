@@ -40,7 +40,7 @@ Swipe or drag cards left or right to discard them. Cards behind smoothly step fo
 ```tsx
 "use client";
 
-import { Compass, Palette, Terminal, FileText } from "lucide-react";
+import { CompassIcon, FileTextIcon, PaletteIcon, TerminalIcon } from "@/components/custom/ui/animated-icons";
 import { CardStack, type CardStackItem } from "@/components/custom/blocks/CardStackBlock";
 
 const ARRIVALS: CardStackItem[] = [
@@ -53,7 +53,7 @@ const ARRIVALS: CardStackItem[] = [
     href: "https://makerhunt.example.com",
     icon: (
       <div className="size-full flex items-center justify-center bg-[#091642] text-white rounded-2xl">
-        <Compass className="size-6" />
+        <CompassIcon className="size-6" />
       </div>
     ),
   },
@@ -66,7 +66,7 @@ const ARRIVALS: CardStackItem[] = [
     href: "https://designforge.example.com",
     icon: (
       <div className="size-full flex items-center justify-center bg-purple-600 text-white rounded-2xl">
-        <Palette className="size-6" />
+        <PaletteIcon className="size-6" />
       </div>
     ),
   },
@@ -79,7 +79,7 @@ const ARRIVALS: CardStackItem[] = [
     href: "https://devpulse.example.com",
     icon: (
       <div className="size-full flex items-center justify-center bg-emerald-600 text-white rounded-2xl">
-        <Terminal className="size-6" />
+        <TerminalIcon className="size-6" />
       </div>
     ),
   },
@@ -92,7 +92,7 @@ const ARRIVALS: CardStackItem[] = [
     href: "https://draftcraft.example.com",
     icon: (
       <div className="size-full flex items-center justify-center bg-amber-600 text-white rounded-2xl">
-        <FileText className="size-6" />
+        <FileTextIcon className="size-6" />
       </div>
     ),
   },
@@ -122,7 +122,7 @@ Continuous cyclical navigation where swiping cards seamlessly wraps around to th
 ```tsx
 "use client";
 
-import { Compass, Palette, Terminal, FileText } from "lucide-react";
+import { CompassIcon, FileTextIcon, PaletteIcon, TerminalIcon } from "@/components/custom/ui/animated-icons";
 import { CardStack, type CardStackItem } from "@/components/custom/blocks/CardStackBlock";
 
 const ARRIVALS: CardStackItem[] = [
@@ -135,7 +135,7 @@ const ARRIVALS: CardStackItem[] = [
     href: "https://makerhunt.example.com",
     icon: (
       <div className="size-full flex items-center justify-center bg-[#091642] text-white rounded-2xl">
-        <Compass className="size-6" />
+        <CompassIcon className="size-6" />
       </div>
     ),
   },
@@ -148,7 +148,7 @@ const ARRIVALS: CardStackItem[] = [
     href: "https://designforge.example.com",
     icon: (
       <div className="size-full flex items-center justify-center bg-purple-600 text-white rounded-2xl">
-        <Palette className="size-6" />
+        <PaletteIcon className="size-6" />
       </div>
     ),
   },
@@ -161,7 +161,7 @@ const ARRIVALS: CardStackItem[] = [
     href: "https://devpulse.example.com",
     icon: (
       <div className="size-full flex items-center justify-center bg-emerald-600 text-white rounded-2xl">
-        <Terminal className="size-6" />
+        <TerminalIcon className="size-6" />
       </div>
     ),
   },
@@ -174,7 +174,7 @@ const ARRIVALS: CardStackItem[] = [
     href: "https://draftcraft.example.com",
     icon: (
       <div className="size-full flex items-center justify-center bg-amber-600 text-white rounded-2xl">
-        <FileText className="size-6" />
+        <FileTextIcon className="size-6" />
       </div>
     ),
   },
@@ -202,7 +202,7 @@ Arrow button controls to slide cards forwards and backwards with disabled bounds
 ```tsx
 "use client";
 
-import { Compass, Palette, Terminal } from "lucide-react";
+import { CompassIcon, PaletteIcon, TerminalIcon } from "@/components/custom/ui/animated-icons";
 import { CardStack, type CardStackItem } from "@/components/custom/blocks/CardStackBlock";
 
 const ARRIVALS: CardStackItem[] = [
@@ -212,7 +212,7 @@ const ARRIVALS: CardStackItem[] = [
     description: "Daily product launches for indie makers.",
     category: "Productivity",
     date: "1d ago",
-    icon: <Compass className="size-6" />,
+    icon: <CompassIcon className="size-6" />,
   },
   {
     id: "design-forge",
@@ -220,7 +220,7 @@ const ARRIVALS: CardStackItem[] = [
     description: "AI-powered vector generation and canvas tools.",
     category: "Design",
     date: "2d ago",
-    icon: <Palette className="size-6" />,
+    icon: <PaletteIcon className="size-6" />,
   },
   {
     id: "dev-pulse",
@@ -228,7 +228,7 @@ const ARRIVALS: CardStackItem[] = [
     description: "Real-time deployment monitors and error alerts.",
     category: "Developer Tools",
     date: "3d ago",
-    icon: <Terminal className="size-6" />,
+    icon: <TerminalIcon className="size-6" />,
   },
 ];
 
@@ -253,7 +253,7 @@ Slide the top card out toward the left when progressing forward with button cont
 ```tsx
 "use client";
 
-import { Compass, Palette, Terminal, FileText } from "lucide-react";
+import { CompassIcon, FileTextIcon, PaletteIcon, TerminalIcon } from "@/components/custom/ui/animated-icons";
 import { CardStack, type CardStackItem } from "@/components/custom/blocks/CardStackBlock";
 
 const ARRIVALS: CardStackItem[] = [
@@ -266,7 +266,7 @@ const ARRIVALS: CardStackItem[] = [
     href: "https://makerhunt.example.com",
     icon: (
       <div className="size-full flex items-center justify-center bg-[#091642] text-white rounded-2xl">
-        <Compass className="size-6" />
+        <CompassIcon className="size-6" />
       </div>
     ),
   },
@@ -279,7 +279,7 @@ const ARRIVALS: CardStackItem[] = [
     href: "https://designforge.example.com",
     icon: (
       <div className="size-full flex items-center justify-center bg-purple-600 text-white rounded-2xl">
-        <Palette className="size-6" />
+        <PaletteIcon className="size-6" />
       </div>
     ),
   },
@@ -292,7 +292,7 @@ const ARRIVALS: CardStackItem[] = [
     href: "https://devpulse.example.com",
     icon: (
       <div className="size-full flex items-center justify-center bg-emerald-600 text-white rounded-2xl">
-        <Terminal className="size-6" />
+        <TerminalIcon className="size-6" />
       </div>
     ),
   },
@@ -305,7 +305,7 @@ const ARRIVALS: CardStackItem[] = [
     href: "https://draftcraft.example.com",
     icon: (
       <div className="size-full flex items-center justify-center bg-amber-600 text-white rounded-2xl">
-        <FileText className="size-6" />
+        <FileTextIcon className="size-6" />
       </div>
     ),
   },
@@ -328,7 +328,7 @@ export default function LeftSlideDemo() {
 
 **What it is.** `CardStack` shows a deck of `CardStackItem` cards, each offset and tilted slightly behind the one in front. Drag the top card away with `swipeToDismiss`, step with the header arrows (`showNavigation`), wrap around with `loop`, and set the depth with `visibleCards`.
 
-**How it is built.** Cards settle into place with a spring and the top card tilts as you drag it. The GSAP build (`card-stack`) installs `gsap` and skips the motion under `prefers-reduced-motion`; the Motion build (`card-stack-motion`) installs `motion`. Neither imports `next/*`.
+**How it is built.** The deck deals in on load, cards settle into place with a spring, the top card tilts as you drag it, and its copy blurs in each time a card reaches the front. Arrow keys step the deck while the stack has focus. The GSAP build (`card-stack`) installs `gsap` and skips the motion under `prefers-reduced-motion`; the Motion build (`card-stack-motion`) installs `motion`. Neither imports `next/*`.
 
 **When to use it.** Use `CardStack` for swipeable onboarding decks, notification stacks, and card reviews. For a photo deck with 3D pointer tilt, use [Memories Card](https://avaraui.com/docs/nextjs/memories-card); for scroll-driven card stacks, use [Scroll Stack](https://avaraui.com/docs/nextjs/scroll-stack).
 
@@ -349,7 +349,7 @@ export default function LeftSlideDemo() {
 - Every `CardStackItem` needs a unique `id` and a `title`; `description`, `category`, `date`, `meta`, `icon` (a node or an image URL string) and `href` are optional
 - Set `loop={true}` for infinite cycling; without `loop`, the final card stays pinned unless `canDismissLastCard` is true
 - `renderCard` receives `(item, offset, isTop)`, where `offset` is 0 for the front card and grows toward the back
-- Cards have a fixed height (about 200px) and clip overflow, so keep custom content short
+- Cards have a fixed height (about 210px) and clip overflow, so keep custom content short
 - `swipeToDismiss` is off by default, so the deck only moves from the header buttons until you enable it
 
 ## Props Reference
@@ -390,11 +390,11 @@ Pass `onCardChange`, which receives the new active index each time the front car
 
 ## How do I render my own card content in CardStack?
 
-Pass `renderCard`, called as `renderCard(item, offset, isTop)`, to replace the default body. The wrapper still supplies the rounded, bordered surface and the drag behaviour, and `cardClassName` adds classes to it. `item` keeps any extra fields you add, since `CardStackItem` accepts arbitrary keys. Cards are about 200px tall and clip overflow.
+Pass `renderCard`, called as `renderCard(item, offset, isTop)`, to replace the default body. The wrapper still supplies the rounded, raised surface and the drag behaviour, and `cardClassName` adds classes to it. `item` keeps any extra fields you add, since `CardStackItem` accepts arbitrary keys. Cards are about 210px tall and clip overflow.
 
 ## Should I use the GSAP or the Motion build of CardStack?
 
-Pick the library your project already ships. `card-stack` uses `gsap` and checks `prefers-reduced-motion`, placing cards without animation when it is set. `card-stack-motion` uses `motion` and has no reduced-motion check of its own. Both take the same props and install to the same path, so add only one.
+Pick the library your project already ships. `card-stack` uses `gsap` and `card-stack-motion` uses `motion`; both place cards without animating when `prefers-reduced-motion` is set. Both take the same props and install to the same path, so add only one.
 
 ---
 

@@ -111,6 +111,68 @@ export function useInView(
   return inView;
 }
 
+const REVEAL_EASE = "cubic-bezier(0.215, 0.61, 0.355, 1)"; // power3.out
+
+/**
+ * The blur entrance from DESIGN.md: the element, then each `[data-reveal]`
+ * inside it, rise from 14px down and out of a 10px blur, one after another.
+ * It waits until the element is on screen and plays once. Parts that belong to
+ * a nested `[data-reveal-root]` are left to that root, and an element that is
+ * one of several siblings (a grid of cards) starts a little after the one
+ * before it. Under reduced motion nothing animates and the end state shows.
+ *
+ * Mark the element `data-reveal-root`. Nothing is left on the element
+ * afterwards, so no resting `filter` or `transform` remains.
+ */
+export function useBlurReveal(ref: RefObject<HTMLElement | null>, enabled = true) {
+  useEffect(() => {
+    const root = ref.current;
+    if (!root || !enabled || prefersReducedMotion() || typeof root.animate !== "function") return;
+
+    const parts = [
+      root,
+      ...Array.from(root.querySelectorAll<HTMLElement>("[data-reveal]")).filter(
+        (node) => node.closest("[data-reveal-root]") === root,
+      ),
+    ];
+    const lead = root.parentElement
+      ? Math.min(Array.prototype.indexOf.call(root.parentElement.children, root), 5) * 60
+      : 0;
+
+    const animations = parts.map((node, i) => {
+      const animation = node.animate(
+        [
+          { opacity: 0, transform: "translateY(14px)", filter: "blur(10px)" },
+          { opacity: 1, transform: "translateY(0)", filter: "blur(0px)" },
+        ],
+        {
+          duration: 450,
+          delay: lead + (i === 0 ? 0 : 120 + Math.min(i, 10) * 55),
+          easing: REVEAL_EASE,
+          fill: "backwards",
+        },
+      );
+      animation.pause();
+      return animation;
+    });
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        animations.forEach((animation) => animation.play());
+        observer.disconnect();
+      },
+      { threshold: 0.1 },
+    );
+    observer.observe(root);
+
+    return () => {
+      observer.disconnect();
+      animations.forEach((animation) => animation.cancel());
+    };
+  }, [ref, enabled]);
+}
+
 const PILL_EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
 const PILL_SLIDE = `transform 280ms ${PILL_EASE}, width 280ms ${PILL_EASE}, height 280ms ${PILL_EASE}, opacity 150ms ease`;
 const PILL_FADE = "opacity 150ms ease";
@@ -151,18 +213,25 @@ export function useHoverPill<C extends HTMLElement = HTMLElement>() {
     shown.current = false;
   }, []);
 
-  const itemAt = (target: EventTarget) => (target as Element).closest<HTMLElement>("[data-pill]");
+  // Only this group's own items count. A popover inside an item can hold a group
+  // of its own, and React bubbles its pointer events up to this one; without the
+  // group check the pill would take the popover row's offsets and jump.
+  const itemAt = (target: EventTarget, group: HTMLElement) => {
+    const item = (target as Element).closest<HTMLElement>("[data-pill]");
+    return item && item.parentElement?.closest("[data-pill-group]") === group ? item : null;
+  };
 
   const containerProps = {
+    "data-pill-group": "",
     // Gaps between items match no item, so the pill stays on the last one.
     onPointerOver: (e: PointerEvent<C>) => {
       if (e.pointerType === "touch") return;
-      const item = itemAt(e.target);
-      if (item && e.currentTarget.contains(item)) show(item);
+      const item = itemAt(e.target, e.currentTarget);
+      if (item) show(item);
     },
     onPointerLeave: hide,
     onFocus: (e: FocusEvent<C>) => {
-      const item = itemAt(e.target);
+      const item = itemAt(e.target, e.currentTarget);
       if (item && e.target.matches(":focus-visible")) show(item);
     },
     onBlur: (e: FocusEvent<C>) => {

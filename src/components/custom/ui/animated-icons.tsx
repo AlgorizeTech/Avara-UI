@@ -230,6 +230,11 @@ export const ArrowDownIcon = defineIcon("ArrowDown", "nudgeDown", [
   ["path", {"d":"m19 12-7 7-7-7"}],
 ]);
 
+export const ArrowLeftIcon = defineIcon("ArrowLeft", "nudgeLeft", [
+  ["path", {"d":"m12 19-7-7 7-7"}],
+  ["path", {"d":"M19 12H5"}],
+]);
+
 export const ArrowRightIcon = defineIcon("ArrowRight", "nudgeRight", [
   ["path", {"d":"M5 12h14"}],
   ["path", {"d":"m12 5 7 7-7 7"}],
@@ -448,6 +453,10 @@ export const HashIcon = defineIcon("Hash", "pop", [
   ["line", {"x1":"16","x2":"14","y1":"3","y2":"21"}],
 ]);
 
+export const HeadphonesIcon = defineIcon("Headphones", "pulse", [
+  ["path", {"d":"M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"}],
+]);
+
 export const HelpCircleIcon = defineIcon("HelpCircle", "shake", [
   ["circle", {"cx":"12","cy":"12","r":"10"}],
   ["path", {"d":"M9 9.5a3 2.5 0 016 0c0 2-2 2-3 3.5"}],
@@ -624,6 +633,14 @@ export const PlusIcon = defineIcon("Plus", "pop", [
   ["path", {"d":"M12 5v14"}],
 ]);
 
+export const RadioIcon = defineIcon("Radio", "pulse", [
+  ["path", {"d":"M16.247 7.761a6 6 0 0 1 0 8.478"}],
+  ["path", {"d":"M19.075 4.933a10 10 0 0 1 0 14.134"}],
+  ["path", {"d":"M4.925 19.067a10 10 0 0 1 0-14.134"}],
+  ["path", {"d":"M7.753 16.239a6 6 0 0 1 0-8.478"}],
+  ["circle", {"cx":"12","cy":"12","r":"2"}],
+]);
+
 export const RefreshCwIcon = defineIcon("RefreshCw", "spin", [
   ["path", {"d":"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"}],
   ["path", {"d":"M21 3v5h-5"}],
@@ -679,6 +696,11 @@ export const Share2Icon = defineIcon("Share2", "float", [
   ["line", {"x1":"15.41","x2":"8.59","y1":"6.51","y2":"10.49"}],
 ]);
 
+export const ShieldCheckIcon = defineIcon("ShieldCheck", "pop", [
+  ["path", {"d":"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"}],
+  ["path", {"d":"m9 12 2 2 4-4"}],
+]);
+
 export const ShieldIcon = defineIcon("Shield", "pulse", [
   ["path", {"d":"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"}],
 ]);
@@ -711,6 +733,11 @@ export const SquareIcon = defineIcon("Square", "pulse", [
 
 export const StarIcon = defineIcon("Star", "pop", [
   ["path", {"d":"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"}],
+]);
+
+export const TerminalIcon = defineIcon("Terminal", "nudgeRight", [
+  ["path", {"d":"M12 19h8"}],
+  ["path", {"d":"m4 17 6-6-6-6"}],
 ]);
 
 export const TerminalSquareIcon = defineIcon("TerminalSquare", "pulse", [
@@ -806,4 +833,57 @@ export const XCircleIcon = defineIcon("XCircle", "shake", [
 
 export const ZapIcon = defineIcon("Zap", "flash", [
   ["path", {"d":"M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z"}],
+]);
+
+export const HeartIcon = defineIcon("Heart", "pulseBeat", [
+  ["path", {"d":"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"}],
+]);
+
+export const ShoppingCartIcon = defineIcon("ShoppingCart", "nudgeRight", [
+  ["path", {"d":"m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18"}],
+  ["path", {"d":"M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25"}],
+  ["circle", {"cx":"18","cy":"20","r":"2"}],
+  ["circle", {"cx":"8","cy":"20","r":"2"}],
+]);
+
+export const EyeIcon = defineIcon("Eye", "pulse", [
+  ["path", {"d":"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"}],
+  ["circle", {"cx":"12","cy":"12","r":"3"}],
+]);
+
+export const UploadIcon = defineIcon("Upload", "nudgeUp", [
+  ["path", {"d":"M12 3v12"}],
+  ["path", {"d":"m17 8-5-5-5 5"}],
+  ["path", {"d":"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"}],
+]);
+
+export const MapPinIcon = defineIcon("MapPin", "bounce", [
+  ["path", {"d":"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"}],
+  ["circle", {"cx":"12","cy":"10","r":"3"}],
+]);
+
+export const PlaneIcon = defineIcon("Plane", "float", [
+  ["path", {"d":"M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"}],
+]);
+
+export const UserPlusIcon = defineIcon("UserPlus", "pop", [
+  ["path", {"d":"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"}],
+  ["circle", {"cx":"9","cy":"7","r":"4"}],
+  ["line", {"x1":"19","x2":"19","y1":"8","y2":"14"}],
+  ["line", {"x1":"22","x2":"16","y1":"11","y2":"11"}],
+]);
+
+export const ShoppingBasketIcon = defineIcon("ShoppingBasket", "wiggle", [
+  ["path", {"d":"m15 11-1 9"}],
+  ["path", {"d":"m19 11-4-7"}],
+  ["path", {"d":"M2 11h20"}],
+  ["path", {"d":"m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4"}],
+  ["path", {"d":"M4.5 15.5h15"}],
+  ["path", {"d":"m5 11 4-7"}],
+  ["path", {"d":"m9 11 1 9"}],
+]);
+
+export const ForwardIcon = defineIcon("Forward", "nudgeRight", [
+  ["path", {"d":"m15 17 5-5-5-5"}],
+  ["path", {"d":"M4 18v-2a4 4 0 0 1 4-4h12"}],
 ]);

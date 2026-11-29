@@ -444,10 +444,11 @@ const simulateUpload: UploadHandler = (file, onProgress, signal) =>
   });
 
 /** A stable hue per name, so a face keeps the same colour everywhere. */
-const faceBackground = (name: string) => {
+const faceStyle = (name: string): React.CSSProperties => {
   let hue = 0;
   for (let i = 0; i < name.length; i++) hue = (hue * 31 + name.charCodeAt(i)) % 360;
-  return `oklch(0.62 0.15 ${hue})`;
+  // A pale tint with a deep ink of the same hue, so a face sits quietly beside the accent.
+  return { background: `oklch(0.9 0.055 ${hue})`, color: `oklch(0.4 0.1 ${hue})` };
 };
 
 const USER = { name: "Joel M.", initials: "JM" };
@@ -465,6 +466,8 @@ type SidebarTone = {
   iconActive?: string;
   hoverPill: string;
   activePill: string;
+  /** The stripe on the open row; the accent colour when omitted. */
+  bar?: string;
   footerHover: string;
   edit: string;
   del: string;
@@ -507,6 +510,7 @@ const SIDEBAR_TONES: Record<"solid" | "minimal" | "glass" | "liquid", SidebarTon
       "text-zinc-700 dark:text-zinc-300 group-hover:text-zinc-950 dark:group-hover:text-white",
     hoverPill: "bg-white/20 dark:bg-white/10",
     activePill: "bg-white/30 dark:bg-white/15 backdrop-blur-md",
+    bar: "bg-white/70",
     footerHover: "hover:bg-white/15 dark:hover:bg-white/10",
     edit: "text-zinc-700 hover:text-zinc-950 hover:bg-white/20 dark:text-zinc-300 dark:hover:text-white dark:hover:bg-white/10",
     del: "text-zinc-700 hover:text-rose-600 hover:bg-rose-500/10 dark:text-zinc-300 dark:hover:text-rose-400",
@@ -524,6 +528,7 @@ const SIDEBAR_TONES: Record<"solid" | "minimal" | "glass" | "liquid", SidebarTon
     iconActive: "text-white",
     hoverPill: "bg-white/10",
     activePill: "bg-white/20 backdrop-blur-md",
+    bar: "bg-white/80",
     footerHover: "hover:bg-white/10",
     edit: "text-white/70 hover:text-white hover:bg-white/20",
     del: "text-white/70 hover:text-rose-400 hover:bg-rose-500/20",
@@ -614,7 +619,7 @@ function ChatMessage({
         {isUser ? (
           <div
             className="size-8 rounded-full flex items-center justify-center font-semibold text-xs text-white"
-            style={{ background: faceBackground(USER.name) }}
+            style={faceStyle(USER.name)}
           >
             {USER.initials}
           </div>
@@ -642,7 +647,9 @@ function ChatMessage({
             delay + 0.06,
             cn(
               "px-5 py-3.5 text-[15px] whitespace-pre-wrap leading-relaxed",
-              isUser ? cn(styles.msgUser, theme.primaryBg) : styles.msgAi,
+              isUser
+                ? cn(styles.msgUser, "shadow-[0_10px_24px_-14px]", theme.shadow, theme.primaryBg)
+                : styles.msgAi,
             ),
           )}
         >
@@ -1344,6 +1351,10 @@ export default function AIChat({
     ),
   );
   const listRef = useRef<HTMLDivElement>(null);
+  const accentBar = theme.primaryBg
+    .split(" ")
+    .filter((c) => /^(dark:)?bg-/.test(c))
+    .join(" ");
   const listPill = useHoverPill<HTMLDivElement>();
   const hideListPill = listPill.hide;
   const [activePill, setActivePill] = useState<{
@@ -1893,9 +1904,16 @@ export default function AIChat({
                 <Rise
                   {...enter(
                     0.12 + (rowOrder.get(activeChatId ?? "") ?? 0) * 0.04,
-                    cn("size-full rounded-2xl", tone.activePill),
+                    cn("relative size-full rounded-2xl", tone.activePill),
                   )}
-                />
+                >
+                  <span
+                    className={cn(
+                      "absolute left-1.5 top-1/2 h-4 w-[3px] -translate-y-1/2 rounded-full",
+                      tone.bar ?? accentBar,
+                    )}
+                  />
+                </Rise>
               </div>
             )}
 
@@ -2046,7 +2064,7 @@ export default function AIChat({
               <span className="flex items-center gap-3">
                 <span
                   className="size-8 rounded-full flex items-center justify-center font-semibold text-xs text-white"
-                  style={{ background: faceBackground(USER.name) }}
+                  style={faceStyle(USER.name)}
                 >
                   {USER.initials}
                 </span>
@@ -2311,9 +2329,7 @@ const CHECK_SPRING = springLinear({ stiffness: 380, damping: 14 });
 const FAIL_SPRING = springLinear({ stiffness: 550, damping: 30 });
 const EASE_IN_OUT_CSS = "cubic-bezier(0.42, 0, 0.58, 1)";
 const EASE_OUT_CSS = "cubic-bezier(0, 0, 0.58, 1)";
-/** Power3.out: where every arrival settles. */
-const EASE_REVEAL_CSS = "cubic-bezier(0.215, 0.61, 0.355, 1)";
-/** Soft settle, for loops and transitions. */
+/** Soft settle: arrivals, loops and transitions all land on this curve. */
 const EASE_SOFT_CSS = "cubic-bezier(0.22, 1, 0.36, 1)";
 /** The premium flourish on the prompt bar: one lap of the edge beam. */
 const PREMIUM_SWEEP_S = 1.6;
@@ -2328,10 +2344,10 @@ const PRO_SURGE_S = 1.3;
 const MOTION_CSS = `
 /* Arrival: blur in from 14px down (or 14px left, for a cell in a row). Fill is
    "backwards" so no filter is left on the element once it has landed. */
-@keyframes aichat-in { from { opacity: 0; transform: translateY(14px); filter: blur(10px); } to { opacity: 1; transform: none; filter: blur(0px); } }
+@keyframes aichat-in { from { opacity: 0; transform: translateY(14px) scale(0.985); filter: blur(12px); } to { opacity: 1; transform: none; filter: blur(0px); } }
 @keyframes aichat-in-x { from { opacity: 0; transform: translateX(-14px); filter: blur(10px); } to { opacity: 1; transform: none; filter: blur(0px); } }
-.aichat-in { animation: aichat-in 0.5s ${EASE_REVEAL_CSS} backwards; }
-.aichat-in-x { animation: aichat-in-x 0.5s ${EASE_REVEAL_CSS} backwards; }
+.aichat-in { animation: aichat-in 0.75s ${EASE_SOFT_CSS} backwards; }
+.aichat-in-x { animation: aichat-in-x 0.65s ${EASE_SOFT_CSS} backwards; }
 
 @keyframes aichat-dot { 0%, 100% { transform: translateY(0); opacity: 0.45; } 40% { transform: translateY(-3px); opacity: 1; } }
 .aichat-dot { animation: aichat-dot 1.1s ${EASE_SOFT_CSS} infinite backwards; }
