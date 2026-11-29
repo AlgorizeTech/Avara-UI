@@ -4,361 +4,360 @@ import Button, { type ShardsEffectMode } from "@/components/custom/blocks/Button
 import { getButtonThemeStyle } from "@/components/custom/blocks/button-theme";
 import {
   AppleIcon,
-  ArrowRightIcon,
-  BellIcon,
-  CheckIcon,
-  DownloadIcon,
-  EmailIcon,
   FacebookIcon,
   GitHubIcon,
   GoogleIcon,
   LinkedInIcon,
-  MailIcon,
   MicrosoftIcon,
+  SlackIcon,
+  XIcon2,
+} from "@/components/custom/blocks/Icons";
+import {
+  ArrowRightIcon,
+  BellIcon,
+  CheckIcon,
+  DownloadIcon,
+  MailIcon,
   MinusIcon,
   PhoneIcon,
   PlusIcon,
   SearchIcon,
   SettingsIcon,
-  ShareIcon,
-  SlackIcon,
+  Share2Icon,
   StarIcon,
   XIcon,
-  XIcon2,
-} from "@/components/custom/blocks/Icons";
-import { useState } from "react";
+} from "@/components/custom/ui/animated-icons";
+import { cn } from "@/lib/utils";
+import { Children, useState, type ReactNode } from "react";
 
 const EFFECT_MODES: Record<string, ShardsEffectMode> = {
   "One time": "once",
   Continuous: "continuous",
 };
 
+/**
+ * Arrival: each button blurs in from 14px below, 35 ms after the one before it.
+ * `backwards` fill, so nothing is left on the element once it has landed (no
+ * resting `filter`). Skipped under `prefers-reduced-motion`.
+ */
+const REVEAL_CSS = `
+@keyframes btn-demo-in {
+  from { opacity: 0; transform: translateY(14px); filter: blur(10px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+.btn-demo-in { animation: btn-demo-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+@media (prefers-reduced-motion: reduce) { .btn-demo-in { animation: none; } }
+`;
+
+/** The stone stage that lets white, shadowed buttons read in the preview. */
+function Stage({ className, children }: { className?: string; children: ReactNode }) {
+  return (
+    <div className="w-full p-4 md:p-8">
+      <div
+        className={cn(
+          "mx-auto w-full rounded-3xl bg-[#F5F5F4] p-4 sm:p-6 md:p-8 dark:bg-transparent",
+          className,
+        )}
+      >
+        {children}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * A row of buttons that arrive one after another. `order` offsets the delay so
+ * several rows read as one top-to-bottom sequence.
+ */
+function Group({
+  label,
+  order = 0,
+  className,
+  itemClassName,
+  children,
+}: {
+  label?: string;
+  order?: number;
+  className?: string;
+  itemClassName?: string;
+  children: ReactNode;
+}) {
+  const items = Children.toArray(children);
+  const delay = (i: number) => `${(order + i) * 35}ms`;
+  return (
+    <section className="w-full">
+      {label && (
+        <p
+          className="btn-demo-in mb-3 text-xs text-muted-foreground"
+          style={{ animationDelay: delay(0) }}
+        >
+          {label}
+        </p>
+      )}
+      <div className={cn("flex flex-wrap items-center justify-center gap-3", className)}>
+        {items.map((child, i) => (
+          <div
+            key={i}
+            className={cn("btn-demo-in inline-flex", itemClassName)}
+            style={{ animationDelay: delay(i + (label ? 1 : 0)) }}
+          >
+            {child}
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export default function ButtonDemo({
   layout = "basic",
   color = "primary",
 }: {
-  layout?: "basic" | "slide-icon" | "slide-text" | "icon-only" | "social" | "shards-panel" | "pricing" | "auth-glass";
+  layout?: "basic" | "slide-icon" | "slide-text" | "icon-only" | "social" | "shards-panel" | "auth-glass";
   color?: string;
 }) {
   const themeStyle = getButtonThemeStyle(color);
   const [effectMode, setEffectMode] = useState<ShardsEffectMode>("once");
 
   return (
-    <div
-      className="w-full h-full flex flex-col items-center justify-center p-4 sm:p-8 m-0"
-      style={themeStyle}
-    >
+    <div className="w-full" style={themeStyle}>
+      <style dangerouslySetInnerHTML={{ __html: REVEAL_CSS }} />
+
       {layout === "shards-panel" && (
-        <div className="w-full max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 xl:gap-4 font-sans py-4 pb-48">
-          {/* 0. Effect mode picker */}
-          <Button
-            variant="shards-control"
-            controlType="select"
-            label="Animation"
-            value="One time"
-            options={Object.keys(EFFECT_MODES)}
-            onValueChange={(label) => setEffectMode(EFFECT_MODES[label])}
-            className="sm:col-span-2 lg:col-span-1"
-          />
+        <Stage className="max-w-6xl">
+          <div className="grid grid-cols-1 gap-3.5 pb-80 font-sans sm:grid-cols-2 lg:grid-cols-5 xl:gap-4">
+            {/* 0. Effect mode picker */}
+            <Button
+              variant="shards-control"
+              controlType="select"
+              label="Animation"
+              value="One time"
+              options={Object.keys(EFFECT_MODES)}
+              onValueChange={(label) => setEffectMode(EFFECT_MODES[label])}
+              className="sm:col-span-2 lg:col-span-1"
+            />
 
-          {/* 1. Color Picker Button */}
-          <Button
-            variant="shards-control"
-            controlType="color"
-            label="Shards"
-            colorHex="#a855f7"
-            effect="shimmer"
-            effectMode={effectMode}
-          />
+            {/* 1. Color Picker Button */}
+            <Button
+              variant="shards-control"
+              controlType="color"
+              label="Shards"
+              colorHex="#a855f7"
+              effect="shimmer"
+              effectMode={effectMode}
+            />
 
-          {/* 2. Dropdown Select Button */}
-          <Button
-            variant="shards-control"
-            controlType="select"
-            label="Placement"
-            value="Full"
-            options={["Full", "Center", "Top", "Bottom"]}
-            effect="orbit"
-            effectMode={effectMode}
-          />
+            {/* 2. Dropdown Select Button */}
+            <Button
+              variant="shards-control"
+              controlType="select"
+              label="Placement"
+              value="Full"
+              options={["Full", "Center", "Top", "Bottom"]}
+              effect="orbit"
+              effectMode={effectMode}
+            />
 
-          {/* 3. Range Slider Button */}
-          <Button
-            variant="shards-control"
-            controlType="slider"
-            label="Scale"
-            value={1}
-            min={0}
-            max={3}
-            step={0.1}
-            effect="sparkle"
-            effectMode={effectMode}
-          />
+            {/* 3. Range Slider Button */}
+            <Button
+              variant="shards-control"
+              controlType="slider"
+              label="Scale"
+              value={1}
+              min={0}
+              max={3}
+              step={0.1}
+              effect="sparkle"
+              effectMode={effectMode}
+            />
 
-          {/* 4. Toggle Switch Button */}
-          <Button
-            variant="shards-control"
-            controlType="toggle"
-            label="Hold to Gather"
-            checked={true}
-            effect="beacon"
-            effectMode={effectMode}
-          />
-        </div>
+            {/* 4. Toggle Switch Button */}
+            <Button
+              variant="shards-control"
+              controlType="toggle"
+              label="Hold to Gather"
+              checked={true}
+              effect="beacon"
+              effectMode={effectMode}
+            />
+          </div>
+        </Stage>
       )}
+
       {layout === "basic" && (
-        <div className="w-full h-full flex flex-wrap items-center justify-center gap-8 m-0 py-12">
-          {/* 1. Single Conic Spinning Border */}
-          <Button variant="outline" iconRight={<ArrowRightIcon />}>
-            Spinning Border
-          </Button>
+        <Stage className="max-w-3xl">
+          <Group className="gap-8 py-4">
+            {/* 1. Single Conic Spinning Border */}
+            <Button variant="outline" iconRight={<ArrowRightIcon />}>
+              Spinning Border
+            </Button>
 
-          {/* 2. Smooth Aura Beacon Pulse */}
-          <Button variant="beacon-radar-pulse" iconRight={<DownloadIcon />}>
-            Beacon Pulse
-          </Button>
+            {/* 2. Smooth Aura Beacon Pulse */}
+            <Button variant="beacon-radar-pulse" iconRight={<DownloadIcon />}>
+              Beacon Pulse
+            </Button>
 
-          {/* 3. Glossy Shine Sweep */}
-          <Button variant="shine-sweep" iconLeft={<BellIcon />}>
-            Shine Sweep
-          </Button>
-        </div>
+            {/* 3. Glossy Shine Sweep */}
+            <Button variant="shine-sweep" iconLeft={<BellIcon />}>
+              Shine Sweep
+            </Button>
+          </Group>
+        </Stage>
       )}
 
       {layout === "slide-icon" && (
-        <div className="flex flex-wrap items-center justify-center gap-4 max-w-4xl mx-auto py-2">
-          {/* 1. Icon Radial Expand */}
-          <Button variant="expand-icon" iconLeft={<ArrowRightIcon />}>
-            Radial Expand
-          </Button>
+        <Stage className="max-w-4xl">
+          <div className="flex flex-col gap-8">
+            {/* Icons that already move with CSS take animated={false}, so the two never stack. */}
+            <Group label="Icon motion" order={0}>
+              <Button variant="expand-icon" iconLeft={<ArrowRightIcon animated={false} />}>
+                Radial Expand
+              </Button>
+              <Button variant="slide-icon" iconRight={<ArrowRightIcon animated={false} />}>
+                Sliding Icon
+              </Button>
+              <Button variant="slide-icon-loop" iconRight={<ArrowRightIcon animated={false} />}>
+                Looping Icon
+              </Button>
+              <Button variant="icon-rotate" iconLeft={<SettingsIcon animated={false} />}>
+                Icon Rotate
+              </Button>
+              <Button variant="icon-bounce" iconRight={<ArrowRightIcon animated={false} />}>
+                Icon Bounce
+              </Button>
+              <Button variant="icon-spin" iconLeft={<SettingsIcon animated={false} />}>
+                Icon Spin
+              </Button>
+            </Group>
 
-          {/* 2. Sliding Rounded Icon */}
-          <Button variant="slide-icon" iconRight={<ArrowRightIcon />}>
-            Sliding Icon
-          </Button>
+            <Group label="Press and depth" order={7}>
+              <Button variant="3d" iconRight={<ArrowRightIcon />}>
+                3D Press
+              </Button>
+              <Button variant="scale-up" iconRight={<StarIcon />}>
+                Scale Pop
+              </Button>
+              <Button variant="border-expand" iconRight={<CheckIcon />}>
+                Border Expand
+              </Button>
+            </Group>
 
-          {/* 2b. Looping Rounded Icon */}
-          <Button variant="slide-icon-loop" iconRight={<ArrowRightIcon />}>
-            Looping Icon
-          </Button>
+            <Group label="Background fills" order={12}>
+              <Button variant="slide-bg" iconRight={<DownloadIcon />}>
+                Background Wipe
+              </Button>
+              <Button variant="slide-bg-top" iconLeft={<MailIcon />}>
+                Slide Top
+              </Button>
+              <Button variant="slide-bg-bottom" iconRight={<ArrowRightIcon />}>
+                Slide Bottom
+              </Button>
+              <Button variant="slide-bg-right" iconLeft={<SettingsIcon />}>
+                Slide Right
+              </Button>
+              <Button variant="skew-slide" iconLeft={<PlusIcon />}>
+                Skew Slide
+              </Button>
+              <Button variant="curtain-reveal" iconRight={<Share2Icon />}>
+                Curtain Reveal
+              </Button>
+              <Button variant="liquid-fill" iconLeft={<MailIcon />}>
+                Liquid Fill
+              </Button>
+            </Group>
 
-          {/* 2c. Raised 3D face that presses down */}
-          <Button variant="3d" iconRight={<ArrowRightIcon />}>
-            3D Press
-          </Button>
-
-          {/* 3. Horizontal Background Slide */}
-          <Button variant="slide-bg" iconRight={<DownloadIcon />}>
-            Background Wipe
-          </Button>
-
-          {/* 4. Top to Bottom Slide */}
-          <Button variant="slide-bg-top" iconLeft={<MailIcon />}>
-            Slide Top
-          </Button>
-
-          {/* 5. Bottom to Top Slide */}
-          <Button variant="slide-bg-bottom" iconRight={<ArrowRightIcon />}>
-            Slide Bottom
-          </Button>
-
-          {/* 6. Right to Left Slide */}
-          <Button variant="slide-bg-right" iconLeft={<SettingsIcon />}>
-            Slide Right
-          </Button>
-
-          {/* 7. Center Scale Pop */}
-          <Button variant="scale-up" iconRight={<StarIcon />}>
-            Scale Pop
-          </Button>
-
-          {/* 9. Skewed Diagonal Slide */}
-          <Button variant="skew-slide" iconLeft={<PlusIcon />}>
-            Skew Slide
-          </Button>
-
-          {/* 11. Border Ring Expansion */}
-          <Button variant="border-expand" iconRight={<CheckIcon />}>
-            Border Expand
-          </Button>
-
-          {/* 12. Icon Rotate Spin */}
-          <Button variant="icon-rotate" iconLeft={<SettingsIcon />}>
-            Icon Rotate
-          </Button>
-
-          {/* 13. Icon Spring Bounce */}
-          <Button variant="icon-bounce" iconRight={<ArrowRightIcon />}>
-            Icon Bounce
-          </Button>
-
-          {/* 14. Icon Continuous Spin */}
-          <Button variant="icon-spin" iconLeft={<SettingsIcon />}>
-            Icon Spin
-          </Button>
-
-          {/* 15. Vertical Curtain Reveal */}
-          <Button variant="curtain-reveal" iconRight={<ShareIcon />}>
-            Curtain Reveal
-          </Button>
-
-          {/* 17. Spring Bounce Roll */}
-          <Button variant="slide-text-bounce">
-            Spring Bounce
-          </Button>
-
-          {/* 18. Upward Text Roll */}
-          <Button variant="slide-text" iconRight={<ArrowRightIcon />}>
-            Upward Roll
-          </Button>
-
-          {/* 19. Downward Text Roll */}
-          <Button variant="slide-text-down" iconLeft={<MailIcon />}>
-            Downward Roll
-          </Button>
-
-          {/* 20. Liquid Wave Fill */}
-          <Button variant="liquid-fill" iconLeft={<MailIcon />}>
-            Liquid Fill
-          </Button>
-        </div>
+            <Group label="Text roll" order={21}>
+              <Button variant="slide-text-bounce">Spring Bounce</Button>
+              <Button variant="slide-text" iconRight={<ArrowRightIcon animated={false} />}>
+                Upward Roll
+              </Button>
+              <Button variant="slide-text-down" iconLeft={<MailIcon animated={false} />}>
+                Downward Roll
+              </Button>
+            </Group>
+          </div>
+        </Stage>
       )}
 
       {layout === "icon-only" && (
-        <div className="flex flex-wrap items-center justify-center gap-3 max-w-4xl mx-auto py-2">
-          <Button variant="default" size="sm" className="bg-background text-foreground border border-border hover:bg-primary/10 hover:border-primary/30 hover:text-primary transition-colors duration-200" iconLeft={<SearchIcon />} />
-          <Button variant="default" size="sm" className="bg-background text-foreground border border-border hover:bg-primary/10 hover:border-primary/30 hover:text-primary transition-colors duration-200" iconLeft={<BellIcon />} />
-          <Button variant="default" size="sm" className="bg-background text-foreground border border-border hover:bg-primary/10 hover:border-primary/30 hover:text-primary transition-colors duration-200" iconLeft={<MailIcon />} />
-          <Button variant="default" size="sm" className="bg-background text-foreground border border-border hover:bg-primary/10 hover:border-primary/30 hover:text-primary transition-colors duration-200" iconLeft={<PhoneIcon />} />
-          <Button variant="default" size="sm" className="bg-background text-foreground border border-border hover:bg-primary/10 hover:border-primary/30 hover:text-primary transition-colors duration-200" iconLeft={<SettingsIcon />} />
-          <Button variant="default" size="sm" className="bg-background text-foreground border border-border hover:bg-primary/10 hover:border-primary/30 hover:text-primary transition-colors duration-200" iconLeft={<PlusIcon />} />
-          <Button variant="default" size="sm" className="bg-background text-foreground border border-border hover:bg-primary/10 hover:border-primary/30 hover:text-primary transition-colors duration-200" iconLeft={<MinusIcon />} />
-          <Button variant="default" size="sm" className="bg-background text-foreground border border-border hover:bg-primary/10 hover:border-primary/30 hover:text-primary transition-colors duration-200" iconLeft={<XIcon />} />
-        </div>
+        <Stage className="max-w-xl">
+          <Group className="gap-4">
+            <Button variant="auth-social" aria-label="Search" iconLeft={<SearchIcon />} />
+            <Button variant="auth-social" aria-label="Notifications" iconLeft={<BellIcon />} />
+            <Button variant="auth-social" aria-label="Mail" iconLeft={<MailIcon />} />
+            <Button variant="auth-social" aria-label="Call" iconLeft={<PhoneIcon />} />
+            <Button variant="auth-social" aria-label="Settings" iconLeft={<SettingsIcon />} />
+            <Button variant="auth-social" aria-label="Add" iconLeft={<PlusIcon />} />
+            <Button variant="auth-social" aria-label="Remove" iconLeft={<MinusIcon />} />
+            <Button variant="auth-social" aria-label="Close" iconLeft={<XIcon />} />
+          </Group>
+        </Stage>
       )}
 
       {layout === "social" && (
-        <div className="flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-3 w-full max-w-4xl mx-auto py-2">
-          <Button variant="default" className="w-full sm:w-auto justify-center bg-background text-foreground border border-border hover:bg-primary/10 hover:border-primary/30 hover:text-primary transition-colors duration-200" iconLeft={<EmailIcon />}>
-            Login with Email
-          </Button>
-          <Button variant="default" className="w-full sm:w-auto justify-center bg-background text-foreground border border-border hover:bg-primary/10 hover:border-primary/30 hover:text-primary transition-colors duration-200" iconLeft={<GoogleIcon />}>
-            Continue with Google
-          </Button>
-          <Button variant="default" className="w-full sm:w-auto justify-center bg-background text-foreground border border-border hover:bg-primary/10 hover:border-primary/30 hover:text-primary transition-colors duration-200" iconLeft={<GitHubIcon />}>
-            Continue with GitHub
-          </Button>
-          <Button variant="default" className="w-full sm:w-auto justify-center bg-background text-foreground border border-border hover:bg-primary/10 hover:border-primary/30 hover:text-primary transition-colors duration-200" iconLeft={<FacebookIcon />}>
-            Login with Facebook
-          </Button>
-          <Button variant="default" className="w-full sm:w-auto justify-center bg-background text-foreground border border-border hover:bg-primary/10 hover:border-primary/30 hover:text-primary transition-colors duration-200" iconLeft={<XIcon2 />}>
-            Login with X
-          </Button>
-          <Button variant="default" className="w-full sm:w-auto justify-center bg-background text-foreground border border-border hover:bg-primary/10 hover:border-primary/30 hover:text-primary transition-colors duration-200" iconLeft={<AppleIcon />}>
-            Login with Apple
-          </Button>
-          <Button variant="default" className="w-full sm:w-auto justify-center bg-background text-foreground border border-border hover:bg-primary/10 hover:border-primary/30 hover:text-primary transition-colors duration-200" iconLeft={<MicrosoftIcon />}>
-            Login with Microsoft
-          </Button>
-          <Button variant="default" className="w-full sm:w-auto justify-center bg-background text-foreground border border-border hover:bg-primary/10 hover:border-primary/30 hover:text-primary transition-colors duration-200" iconLeft={<SlackIcon />}>
-            Login with Slack
-          </Button>
-          <Button variant="default" className="w-full sm:w-auto justify-center bg-background text-foreground border border-border hover:bg-primary/10 hover:border-primary/30 hover:text-primary transition-colors duration-200" iconLeft={<LinkedInIcon />}>
-            Login with LinkedIn
-          </Button>
-        </div>
-      )}
-
-      {layout === "pricing" && (
-        <div className="flex flex-wrap items-center justify-center gap-4 max-w-4xl mx-auto py-6">
-          {/* Primary CTA */}
-          <Button variant="pricing-primary" showArrow>
-            Primary with Icon
-          </Button>
-          <Button variant="pricing-primary">
-            Primary
-          </Button>
-
-          {/* Dark Gradient CTA (Dot Pattern & Scale) */}
-          <Button variant="pricing-dark" showArrow>
-            Dark with Icon
-          </Button>
-          <Button variant="pricing-dark">
-            Dark
-          </Button>
-
-          {/* Outline CTA */}
-          <Button variant="pricing-outline" showArrow>
-            Outline with Icon
-          </Button>
-          <Button variant="pricing-outline">
-            Outline
-          </Button>
-
-          {/* Glowing Pro CTA */}
-          <Button variant="pricing-glow" showArrow>
-            Glow Pro with Icon
-          </Button>
-          <Button variant="pricing-glow">
-            Glow Pro
-          </Button>
-
-          {/* Muted Flat CTA (Contact Sales) */}
-          <Button variant="pricing-muted" showArrow>
-            Contact Sales with Icon
-          </Button>
-          <Button variant="pricing-muted">
-            Contact Sales
-          </Button>
-
-          {/* Typographic Featured CTA (Initiate Project - Featured) */}
-          <Button variant="pricing-typographic" showArrow>
-            Initiate Project with Icon
-          </Button>
-          <Button variant="pricing-typographic">
-            Initiate Project
-          </Button>
-
-          {/* Typographic Muted CTA (Initiate Project - Non-Featured) */}
-          <Button variant="pricing-typographic-muted" showArrow>
-            Muted Typographic with Icon
-          </Button>
-          <Button variant="pricing-typographic-muted">
-            Muted Typographic
-          </Button>
-        </div>
+        <Stage className="max-w-3xl">
+          <Group itemClassName="w-full sm:w-auto">
+            <Button variant="auth-social" className="w-full justify-center sm:w-auto" iconLeft={<MailIcon />}>
+              Login with Email
+            </Button>
+            <Button variant="auth-social" className="w-full justify-center sm:w-auto" iconLeft={<GoogleIcon />}>
+              Continue with Google
+            </Button>
+            <Button variant="auth-social" className="w-full justify-center sm:w-auto" iconLeft={<GitHubIcon />}>
+              Continue with GitHub
+            </Button>
+            <Button variant="auth-social" className="w-full justify-center sm:w-auto" iconLeft={<FacebookIcon />}>
+              Login with Facebook
+            </Button>
+            <Button variant="auth-social" className="w-full justify-center sm:w-auto" iconLeft={<XIcon2 />}>
+              Login with X
+            </Button>
+            <Button variant="auth-social" className="w-full justify-center sm:w-auto" iconLeft={<AppleIcon />}>
+              Login with Apple
+            </Button>
+            <Button variant="auth-social" className="w-full justify-center sm:w-auto" iconLeft={<MicrosoftIcon />}>
+              Login with Microsoft
+            </Button>
+            <Button variant="auth-social" className="w-full justify-center sm:w-auto" iconLeft={<SlackIcon />}>
+              Login with Slack
+            </Button>
+            <Button variant="auth-social" className="w-full justify-center sm:w-auto" iconLeft={<LinkedInIcon />}>
+              Login with LinkedIn
+            </Button>
+          </Group>
+        </Stage>
       )}
 
       {layout === "auth-glass" && (
-        <div className="flex flex-wrap items-center justify-center gap-4 max-w-4xl mx-auto py-6">
-          <Button variant="auth-social" iconLeft={<GitHubIcon />}>
-            Auth Social
-          </Button>
-          <Button variant="glass-social" iconLeft={<GoogleIcon />}>
-            Glass Social
-          </Button>
-          <Button variant="liquid-glass-primary" showArrow>
-            Liquid Glass Primary
-          </Button>
-          <Button variant="liquid-glass-social" iconLeft={<GoogleIcon />}>
-            Liquid Glass Social
-          </Button>
-          <Button variant="scenic-primary" showArrow>
-            Scenic Primary
-          </Button>
-          <Button variant="scenic-secondary">
-            Scenic Secondary
-          </Button>
-          <Button variant="scenic-option" iconLeft={<AppleIcon />}>
-            Scenic Option
-          </Button>
-          <Button variant="ribbon-primary" showArrow>
-            Ribbon Primary
-          </Button>
-          <Button variant="ribbon-social" iconLeft={<GoogleIcon />}>
-            Ribbon Social
-          </Button>
-        </div>
+        <Stage className="max-w-4xl">
+          <Group className="gap-4">
+            <Button variant="auth-social" iconLeft={<GitHubIcon />}>
+              Auth Social
+            </Button>
+            <Button variant="glass-social" iconLeft={<GoogleIcon />}>
+              Glass Social
+            </Button>
+            <Button variant="liquid-glass-primary" showArrow>
+              Liquid Glass Primary
+            </Button>
+            <Button variant="liquid-glass-social" iconLeft={<GoogleIcon />}>
+              Liquid Glass Social
+            </Button>
+            <Button variant="scenic-primary" showArrow>
+              Scenic Primary
+            </Button>
+            <Button variant="scenic-secondary">Scenic Secondary</Button>
+            <Button variant="scenic-option" iconLeft={<AppleIcon />}>
+              Scenic Option
+            </Button>
+            <Button variant="ribbon-primary" showArrow>
+              Ribbon Primary
+            </Button>
+            <Button variant="ribbon-social" iconLeft={<GoogleIcon />}>
+              Ribbon Social
+            </Button>
+          </Group>
+        </Stage>
       )}
     </div>
   );

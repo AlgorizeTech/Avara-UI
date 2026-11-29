@@ -1,4 +1,13 @@
-import { useEffect, useState, useSyncExternalStore, type RefObject } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type FocusEvent,
+  type PointerEvent,
+  type RefObject,
+} from "react";
 
 /**
  * Animation helpers for components that need no animation library: spring
@@ -100,4 +109,66 @@ export function useInView(
   }, [ref, amount, once]);
 
   return inView;
+}
+
+const PILL_EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
+const PILL_SLIDE = `transform 280ms ${PILL_EASE}, width 280ms ${PILL_EASE}, height 280ms ${PILL_EASE}, opacity 150ms ease`;
+const PILL_FADE = "opacity 150ms ease";
+
+/**
+ * A highlight that slides between a row of items as the pointer (or keyboard
+ * focus) moves over them. It fades in at the first item reached rather than
+ * flying in from wherever it last was, and fades out when the pointer leaves.
+ *
+ * Spread `containerProps` on a `position: relative` parent, mark each direct
+ * child to track with `data-pill`, and render one
+ * `<span ref={pillRef} aria-hidden className="pointer-events-none absolute left-0 top-0 opacity-0 …" />`
+ * inside the parent, styled however the highlight should look. It moves with
+ * direct style writes, so hovering never re-renders the component. Call `hide`
+ * when the items change under the pointer, such as when a menu closes.
+ */
+export function useHoverPill<C extends HTMLElement = HTMLElement>() {
+  const pillRef = useRef<HTMLSpanElement>(null);
+  const shown = useRef(false);
+
+  const show = (item: HTMLElement) => {
+    const pill = pillRef.current;
+    if (!pill) return;
+    // A hidden pill snaps to its item and fades in; a visible one slides.
+    pill.style.transition = shown.current && !prefersReducedMotion() ? PILL_SLIDE : PILL_FADE;
+    pill.style.transform = `translate(${item.offsetLeft}px, ${item.offsetTop}px)`;
+    pill.style.width = `${item.offsetWidth}px`;
+    pill.style.height = `${item.offsetHeight}px`;
+    pill.style.opacity = "1";
+    shown.current = true;
+  };
+
+  const hide = useCallback(() => {
+    const pill = pillRef.current;
+    if (!pill) return;
+    pill.style.transition = PILL_FADE;
+    pill.style.opacity = "0";
+    shown.current = false;
+  }, []);
+
+  const itemAt = (target: EventTarget) => (target as Element).closest<HTMLElement>("[data-pill]");
+
+  const containerProps = {
+    // Gaps between items match no item, so the pill stays on the last one.
+    onPointerOver: (e: PointerEvent<C>) => {
+      if (e.pointerType === "touch") return;
+      const item = itemAt(e.target);
+      if (item && e.currentTarget.contains(item)) show(item);
+    },
+    onPointerLeave: hide,
+    onFocus: (e: FocusEvent<C>) => {
+      const item = itemAt(e.target);
+      if (item && e.target.matches(":focus-visible")) show(item);
+    },
+    onBlur: (e: FocusEvent<C>) => {
+      if (!e.currentTarget.contains(e.relatedTarget)) hide();
+    },
+  };
+
+  return { containerProps, pillRef, hide };
 }

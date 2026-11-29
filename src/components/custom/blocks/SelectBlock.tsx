@@ -1,5 +1,6 @@
 "use client";
 
+import { useHoverPill } from "@/lib/animate";
 import { cn } from "@/lib/utils";
 import { AlertCircle, Check, ChevronDown, Search, X } from "lucide-react";
 import React, { forwardRef, useEffect, useMemo, useRef, useState } from "react";
@@ -114,6 +115,8 @@ const SelectBlockImpl = forwardRef<HTMLDivElement, SelectBlockImplProps>(
     const dropdownRef = useRef<HTMLDivElement>(null);
     const searchInputRef = useRef<HTMLInputElement>(null);
     const { theme, style } = getThemeStyles(color);
+    const { containerProps: optionHover, pillRef: optionPill, hide: hideOptionPill } =
+      useHoverPill<HTMLDivElement>();
 
     // selectRef drives the click-outside and drop-direction logic, so the
     // forwarded ref is mirrored onto it rather than replacing it.
@@ -149,6 +152,12 @@ const SelectBlockImpl = forwardRef<HTMLDivElement, SelectBlockImplProps>(
       }
       if (!isOpen) setSearchQuery("");
     }, [isOpen, searchable]);
+
+    // The pill must not outlive the options it was on: a closed menu, or a
+    // filter that reshuffles them.
+    useEffect(() => {
+      hideOptionPill();
+    }, [isOpen, searchQuery, hideOptionPill]);
 
     // Close dropdown on click outside
     useEffect(() => {
@@ -486,7 +495,18 @@ const SelectBlockImpl = forwardRef<HTMLDivElement, SelectBlockImplProps>(
             </div>
           )}
 
-          <div className="max-h-60 overflow-y-auto p-1 flex flex-col gap-0.5 scrollbar-thin scrollbar-thumb-border">
+          <div
+            {...optionHover}
+            className="relative max-h-60 overflow-y-auto p-1 flex flex-col gap-0.5 scrollbar-thin scrollbar-thumb-border"
+          >
+            <span
+              ref={optionPill}
+              aria-hidden
+              className={cn(
+                "pointer-events-none absolute left-0 top-0 rounded-lg opacity-0",
+                variant === "liquid-glass" ? "bg-white/20" : theme.pill,
+              )}
+            />
             {Object.keys(groupedOptions).length === 0 ? (
               <div className="px-4 py-3 text-sm text-muted-foreground text-center">
                 No results found
@@ -511,9 +531,10 @@ const SelectBlockImpl = forwardRef<HTMLDivElement, SelectBlockImplProps>(
                       <button
                         key={opt.value}
                         type="button"
+                        data-pill
                         onClick={(e) => handleSelect(opt.value, e)}
                         className={cn(
-                          "w-full flex items-center justify-between rounded-lg transition-colors font-medium text-left cursor-pointer active:scale-[0.98]",
+                          "relative z-10 w-full flex items-center justify-between rounded-lg transition-colors font-medium text-left cursor-pointer active:scale-[0.98]",
                           s.option,
                           isSelected
                             ? variant === "liquid-glass"
@@ -521,11 +542,11 @@ const SelectBlockImpl = forwardRef<HTMLDivElement, SelectBlockImplProps>(
                               : cn(theme.bgSoft, theme.text, "font-semibold shadow-xs")
                             : cn(
                                 variant === "liquid-glass"
-                                  ? "text-white hover:bg-white/20"
+                                  ? "text-white"
                                   : variant === "glass"
                                     ? "text-neutral-900 dark:text-white/90"
                                     : "text-foreground",
-                                theme.hoverBg,
+                                theme.hoverText,
                               ),
                         )}
                       >

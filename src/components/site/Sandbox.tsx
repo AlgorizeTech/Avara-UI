@@ -537,7 +537,7 @@ export function Sandbox({
   const resetButton = reset && (
     <button
       onClick={() => setResetKey((k) => k + 1)}
-      className="h-8 w-8 flex items-center justify-center rounded-lg transition-colors active:scale-95 cursor-pointer text-foreground/45 hover:text-foreground hover:bg-foreground/[0.06] [&_svg]:size-3.5"
+      className="h-8 w-8 flex items-center justify-center rounded-lg transition-colors active:scale-95 cursor-pointer text-foreground/45 hover:text-foreground [&_svg]:size-3.5"
       title="Reload preview"
       aria-label="Reload preview"
     >
@@ -813,6 +813,27 @@ export function Sandbox({
                   aria-label="Close fullscreen preview"
                 >
                   <X className="w-5 h-5" />
+                </button>
+              )}
+
+              {/* Replay: remounts the preview so its entrance animation plays
+                  again from the start. Same layer trick as the close button. */}
+              {isFullscreen && (
+                <button
+                  type="button"
+                  onClick={() => setResetKey((k) => k + 1)}
+                  // Ghost button: no fill, border or shadow at rest; a soft tint
+                  // appears on hover. The stage behind is the demo's own surface,
+                  // so colours come from the theme's foreground at low opacity.
+                  className={cn(
+                    "fixed bottom-6 left-1/2 z-10 -translate-x-1/2 transform-gpu inline-flex h-9 items-center gap-2 rounded-full px-4 text-sm font-medium whitespace-nowrap text-foreground/55 transition-[color,background-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-foreground/[0.06] hover:text-foreground active:scale-[0.98] cursor-pointer",
+                    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+                  )}
+                  title="Reload the preview to play its animation again"
+                  aria-label="Replay animation: reload the preview to play it again from the start"
+                >
+                  <RotateCcw className="size-4" aria-hidden />
+                  Replay animation
                 </button>
               )}
 

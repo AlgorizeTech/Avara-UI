@@ -10,19 +10,6 @@ import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 
 A hierarchical breadcrumb trail (`BreadcrumbBlock`) and a composable animated version (`BreadcrumbFlowBlock`), both with middle-path truncation and router link support.
 
-export const usageDefault = `import { BreadcrumbBlock, type BreadcrumbItem } from "@/components/custom/blocks/BreadcrumbBlock";
-
-const items: BreadcrumbItem[] = [
-  { label: "Docs", href: "/docs" },
-  { label: "Components", href: "/docs/components" },
-  { label: "Breadcrumb", href: "/docs/components/breadcrumb" },
-];
-
-export default function BreadcrumbDemo() {
-  // The last item is rendered as the current page, not a link.
-  return <BreadcrumbBlock items={items} />;
-}`;
-
 export const usageIcons = `import { BreadcrumbBlock, type BreadcrumbItem } from "@/components/custom/blocks/BreadcrumbBlock";
 import { HomeIcon as Home, SettingsIcon as Settings } from "@/components/custom/ui/animated-icons";
 
@@ -93,7 +80,7 @@ export default function DeepBreadcrumb() {
           lead: "Pass",
           prop: "items",
           effect:
-            "as an array of `{ label, href }` — the last entry is treated as the current page and is not linked.",
+            "as an array of `{ label, href, icon }` — the last entry is the current page and is not linked, and `icon` takes the icon component itself, not its name.",
         },
         {
           prop: "color",
@@ -106,22 +93,9 @@ export default function DeepBreadcrumb() {
             "swaps the plain `a` each item renders for your router's link — pass `Link` from `next/link` to keep client-side navigation and prefetching.",
         },
       ],
-      props: { variant: "classic", showIcons: false },
-      usage: usageDefault,
-      code: extractCode("src/components/custom/blocks/BreadcrumbBlock.tsx"),
-    },
-    {
-      title: "With icons",
-      propNotes: [
-        {
-          lead: "Give an item an",
-          prop: "icon",
-          effect:
-            "— the icon component itself, not its name — to label it visually beside the text.",
-        },
-      ],
-      props: { variant: "classic", showIcons: true },
+      props: { variant: "classic" },
       usage: usageIcons,
+      code: extractCode("src/components/custom/blocks/BreadcrumbBlock.tsx"),
     },
     {
       title: "Truncated path",
@@ -319,7 +293,7 @@ On `BreadcrumbBlock`, pass `linkComponent={Link}` with `Link` from `next/link`; 
 
 ## How does maxItems collapse a long BreadcrumbBlock path?
 
-When `items` is longer than `maxItems` (default 4), `BreadcrumbBlock` shows the first item, a `...` button, then the last `maxItems - 2` items. Clicking the button expands the full trail, and it stays expanded afterwards. The button carries the label "Show hidden breadcrumbs".
+When `items` is longer than `maxItems` (default 4), `BreadcrumbBlock` shows the first item, a `...` button, then the last `maxItems - 2` items. Clicking the button expands the full trail: the revealed crumbs blur in, the rest slide aside, focus moves to the first new link, and it stays expanded afterwards. The button carries the label "Show hidden breadcrumbs".
 
 ## How do I change the BreadcrumbBlock color to match my brand?
 

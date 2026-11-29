@@ -3,8 +3,7 @@
 import {
   CalendarIcon,
   Calendar1Icon as Calendar1,
-  CheckSquareIcon as CheckSquare,
-  ChevronDownIcon as ChevronDown,
+  CheckIcon,
   ChevronDownIcon,
   ChevronLeftIcon as ChevronLeft,
   ChevronLeftIcon,
@@ -14,18 +13,19 @@ import {
   DownloadIcon as Download,
   Edit2Icon as Edit2,
   HashIcon as Hash,
+  type IconComponent,
   MenuIcon as Menu,
   MessageSquareIcon as MessageSquare,
   PlusIcon as Plus,
-  SquareIcon as Square,
   Trash2Icon as Trash2,
   VideoIcon as Video,
   XIcon as X,
 } from "@/components/custom/ui/animated-icons";
 import * as React from "react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { DayButton, DayPicker, getDefaultClassNames } from "react-day-picker";
 
+import { useHoverPill } from "@/lib/animate";
 import { cn } from "@/lib/utils";
 import { Button } from "../ui/button";
 import { buttonVariants } from "../ui/button-variants";
@@ -162,12 +162,10 @@ const dashboardVariants: Record<CalendarVariant, Record<string, string>> = {
       "bg-card text-card-foreground",
     header:
       "bg-card text-card-foreground",
-    gridOuter: "bg-border/40 p-px",
-    gridGap: "gap-px",
-    gridHeader:
-      "bg-card/95",
-    cellBg:
-      "bg-card hover:bg-muted/50 text-card-foreground",
+    gridOuter: "p-2 pt-0 sm:p-3 sm:pt-0",
+    gridGap: "gap-1.5 sm:gap-2",
+    gridHeader: "bg-card/95 backdrop-blur-sm",
+    cellBg: "rounded-xl md:rounded-[1.25rem] bg-[#F7F7F6] dark:bg-background/50",
   },
   minimal: {
     wrapper: "bg-transparent border-none",
@@ -176,9 +174,8 @@ const dashboardVariants: Record<CalendarVariant, Record<string, string>> = {
     header: "bg-transparent border-none mb-4 rounded-xl",
     gridOuter: "bg-transparent p-0",
     gridGap: "gap-2 sm:gap-3",
-    gridHeader: "bg-transparent border-none pb-2",
-    cellBg:
-      "bg-[#F7F7F6] dark:bg-background/50 rounded-[1.25rem] hover:bg-[#EFEFED] dark:hover:bg-background/70 transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+    gridHeader: "bg-background/90 backdrop-blur-sm",
+    cellBg: "rounded-xl md:rounded-[1.25rem] bg-[#F7F7F6] dark:bg-background/50",
   },
   glass: {
     wrapper:
@@ -191,7 +188,7 @@ const dashboardVariants: Record<CalendarVariant, Record<string, string>> = {
     gridHeader:
       "bg-white/30 dark:bg-black/30 backdrop-blur-md border-b border-white/30 dark:border-white/10",
     cellBg:
-      "bg-white/25 dark:bg-black/30 hover:bg-white/40 dark:hover:bg-black/50 backdrop-blur-sm",
+      "bg-white/25 dark:bg-black/30 backdrop-blur-sm",
   },
   "liquid-glass": {
     wrapper:
@@ -204,7 +201,7 @@ const dashboardVariants: Record<CalendarVariant, Record<string, string>> = {
     gridHeader:
       "bg-white/[0.08] dark:bg-white/[0.05] backdrop-blur-xs border-b border-white/20 text-white",
     cellBg:
-      "bg-white/[0.03] hover:bg-white/[0.10] transition-colors text-white",
+      "bg-white/[0.03] text-white",
   },
 };
 
@@ -358,7 +355,7 @@ function Calendar({
         range_middle: cn("rounded-none", defaultClassNames.range_middle),
         range_end: cn("rounded-r-md bg-muted", defaultClassNames.range_end),
         today: cn(
-          "bg-muted text-foreground rounded-md data-[selected=true]:rounded-none",
+          "bg-[#F7F7F6] dark:bg-background/50 text-foreground rounded-full data-[selected=true]:rounded-full",
           defaultClassNames.today,
         ),
         outside: cn(
@@ -445,7 +442,7 @@ function CalendarDayButton({
       data-range-end={modifiers.range_end}
       data-range-middle={modifiers.range_middle}
       className={cn(
-        "data-[selected-single=true]:bg-primary data-[selected-single=true]:text-primary-foreground data-[range-middle=true]:bg-muted data-[range-middle=true]:text-foreground data-[range-start=true]:bg-primary data-[range-start=true]:text-primary-foreground data-[range-end=true]:bg-primary data-[range-end=true]:text-primary-foreground group-data-[focused=true]/day:border-ring group-data-[focused=true]/day:ring-ring/50 flex aspect-square size-auto w-full min-w-(--cell-size) flex-col gap-1 leading-none font-normal cursor-pointer group-data-[focused=true]/day:relative group-data-[focused=true]/day:z-10 group-data-[focused=true]/day:ring-[3px] data-[range-end=true]:rounded-md data-[range-end=true]:rounded-r-md data-[range-middle=true]:rounded-none data-[range-start=true]:rounded-md data-[range-start=true]:rounded-l-md [&>span]:text-xs [&>span]:opacity-70",
+        "data-[selected-single=true]:rounded-full data-[selected-single=true]:bg-primary data-[selected-single=true]:text-primary-foreground data-[range-middle=true]:bg-muted data-[range-middle=true]:text-foreground data-[range-start=true]:bg-primary data-[range-start=true]:text-primary-foreground data-[range-end=true]:bg-primary data-[range-end=true]:text-primary-foreground group-data-[focused=true]/day:border-ring group-data-[focused=true]/day:ring-ring/50 flex aspect-square size-auto w-full min-w-(--cell-size) flex-col gap-1 leading-none font-normal cursor-pointer group-data-[focused=true]/day:relative group-data-[focused=true]/day:z-10 group-data-[focused=true]/day:ring-[3px] data-[range-end=true]:rounded-md data-[range-end=true]:rounded-r-md data-[range-middle=true]:rounded-none data-[range-start=true]:rounded-md data-[range-start=true]:rounded-l-md [&>span]:text-xs [&>span]:opacity-70",
         defaultClassNames.day,
         className,
       )}
@@ -601,7 +598,7 @@ function CustomDatePicker({
         type="button"
         onClick={() => setIsOpen(!isOpen)}
         className={cn(
-          "w-full cursor-pointer flex items-center justify-between border rounded-xl px-3 py-2 text-sm bg-transparent transition-all outline-none",
+          "w-full cursor-pointer flex items-center justify-between border rounded-full px-4 py-2.5 text-sm bg-transparent transition-[background-color,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none focus-visible:ring-2 focus-visible:ring-ring",
           variant === "liquid-glass"
             ? "border-white/25 text-white bg-white/10 hover:bg-white/15 focus:bg-white/20 focus:border-white/50 shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)]"
             : variant === "glass"
@@ -626,7 +623,7 @@ function CustomDatePicker({
       {isOpen && (
         <div
           className={cn(
-            "absolute top-full left-0 mt-2 z-50 w-72 rounded-[1.25rem] border p-3.5 shadow-2xl animate-in fade-in zoom-in-95 duration-150 cursor-default",
+            "absolute top-full left-0 mt-2 z-50 w-72 rounded-[1.25rem] border p-3.5 shadow-2xl avara-cal-pop cursor-default",
             variant === "liquid-glass"
               ? "bg-black/50 backdrop-blur-3xl border border-white/30 text-white shadow-[0_25px_60px_rgba(0,0,0,0.6),inset_0_1px_1px_rgba(255,255,255,0.4),inset_-1px_-1px_1px_rgba(255,255,255,0.15)]"
               : variant === "glass"
@@ -647,12 +644,12 @@ function CustomDatePicker({
                   setViewDate(new Date(currentYear, currentMonth - 1, 1));
                 }}
                 className={cn(
-                  "p-1 rounded-md transition-colors cursor-pointer",
+                  "p-1.5 rounded-full transition-colors duration-500 cursor-pointer",
                   variant === "liquid-glass"
                     ? "hover:bg-white/20 text-white border border-white/20"
                     : variant === "glass"
                       ? "hover:bg-black/10 dark:hover:bg-white/15"
-                      : "hover:bg-muted",
+                      : "hover:bg-[#F7F7F6] dark:hover:bg-background/50",
                 )}
               >
                 <ChevronLeft className="w-4 h-4 cursor-pointer" />
@@ -664,12 +661,12 @@ function CustomDatePicker({
                   setViewDate(new Date(currentYear, currentMonth + 1, 1));
                 }}
                 className={cn(
-                  "p-1 rounded-md transition-colors cursor-pointer",
+                  "p-1.5 rounded-full transition-colors duration-500 cursor-pointer",
                   variant === "liquid-glass"
                     ? "hover:bg-white/20 text-white border border-white/20"
                     : variant === "glass"
                       ? "hover:bg-black/10 dark:hover:bg-white/15"
-                      : "hover:bg-muted",
+                      : "hover:bg-[#F7F7F6] dark:hover:bg-background/50",
                 )}
               >
                 <ChevronRight className="w-4 h-4 cursor-pointer" />
@@ -698,7 +695,7 @@ function CustomDatePicker({
                     setIsOpen(false);
                   }}
                   className={cn(
-                    "h-8 w-8 mx-auto flex items-center justify-center rounded-lg text-xs transition-colors cursor-pointer",
+                    "h-8 w-8 mx-auto flex items-center justify-center rounded-full text-xs transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-95 cursor-pointer",
                     !cell.isCurrentMonth && (variant === "liquid-glass" ? "opacity-35 text-white/50" : "opacity-35"),
                     isSelected
                       ? variant === "liquid-glass"
@@ -708,7 +705,7 @@ function CustomDatePicker({
                         ? "hover:bg-white/20 text-white"
                         : variant === "glass"
                           ? "hover:bg-black/10 dark:hover:bg-white/15 text-neutral-900 dark:text-white"
-                          : "hover:bg-muted text-foreground",
+                          : "hover:bg-[#F7F7F6] dark:hover:bg-background/50 text-foreground",
                   )}
                 >
                   {cell.day}
@@ -721,7 +718,7 @@ function CustomDatePicker({
             "mt-2 pt-2 border-t flex justify-between items-center text-xs",
             variant === "liquid-glass"
               ? "border-white/15 text-white"
-              : "border-black/10 dark:border-white/10",
+              : "border-transparent",
           )}>
             <button
               type="button"
@@ -827,7 +824,7 @@ function CustomTimePicker({
         type="button"
         onClick={() => setIsOpen(!isOpen)}
         className={cn(
-          "w-full cursor-pointer flex items-center justify-between border rounded-xl px-3 py-2 text-sm bg-transparent transition-all outline-none",
+          "w-full cursor-pointer flex items-center justify-between border rounded-full px-4 py-2.5 text-sm bg-transparent transition-[background-color,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none focus-visible:ring-2 focus-visible:ring-ring",
           variant === "liquid-glass"
             ? "border-white/25 text-white bg-white/10 hover:bg-white/15 focus:bg-white/20 focus:border-white/50 shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)]"
             : variant === "glass"
@@ -852,7 +849,7 @@ function CustomTimePicker({
       {isOpen && (
         <div
           className={cn(
-            "absolute top-full right-0 mt-2 z-50 w-64 rounded-[1.25rem] border p-3.5 shadow-2xl animate-in fade-in zoom-in-95 duration-150 cursor-default",
+            "absolute top-full right-0 mt-2 z-50 w-64 rounded-[1.25rem] border p-3.5 shadow-2xl avara-cal-pop cursor-default",
             variant === "liquid-glass"
               ? "bg-black/50 backdrop-blur-3xl border border-white/30 text-white shadow-[0_25px_60px_rgba(0,0,0,0.6),inset_0_1px_1px_rgba(255,255,255,0.4),inset_-1px_-1px_1px_rgba(255,255,255,0.15)]"
               : variant === "glass"
@@ -864,7 +861,7 @@ function CustomTimePicker({
           <div
             className={cn(
               "flex items-center justify-between mb-2 pb-1.5 border-b",
-              variant === "liquid-glass" ? "border-white/20 text-white" : "border-black/10 dark:border-white/10",
+              variant === "liquid-glass" ? "border-white/20 text-white" : "border-transparent",
             )}
           >
             <span className={cn(
@@ -883,106 +880,109 @@ function CustomTimePicker({
 
           <div className="grid grid-cols-3 gap-1 h-44 py-1">
             {/* Hour Column */}
-            <div className="flex flex-col overflow-y-auto pr-0.5 space-y-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <HoverPillGroup variant={variant ?? "default"} className="flex flex-col overflow-y-auto pr-0.5 space-y-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               <span className="text-[10px] uppercase font-semibold text-center opacity-60 mb-0.5">Hr</span>
               {hoursList.map((h) => {
                 const isActive = h === hour12;
                 return (
                   <button
                     key={h}
+                    data-pill
                     type="button"
                     onClick={(e) => {
                       e.stopPropagation();
                       updateTime(h, minute, ampm);
                     }}
                     className={cn(
-                      "py-1 text-xs rounded-md transition-colors cursor-pointer font-medium",
+                      "relative z-10 py-1 text-xs rounded-full transition-colors duration-500 cursor-pointer font-medium",
                       isActive
                         ? variant === "liquid-glass"
                           ? "bg-white/30 text-white font-bold border border-white/40 shadow-[0_0_10px_rgba(255,255,255,0.25),inset_0_1px_1px_rgba(255,255,255,0.4)]"
                           : cn(theme.primaryBg, "text-white font-bold shadow-xs")
                         : variant === "liquid-glass"
-                          ? "hover:bg-white/20 text-white/90"
+                          ? "text-white/90"
                           : variant === "glass"
-                            ? "hover:bg-black/10 dark:hover:bg-white/15 text-neutral-800 dark:text-neutral-200"
-                            : "hover:bg-muted text-foreground",
+                            ? "text-neutral-800 dark:text-neutral-200"
+                            : "text-foreground",
                     )}
                   >
                     {String(h).padStart(2, "0")}
                   </button>
                 );
               })}
-            </div>
+            </HoverPillGroup>
 
             {/* Minute Column */}
-            <div className="flex flex-col overflow-y-auto pr-0.5 space-y-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <HoverPillGroup variant={variant ?? "default"} className="flex flex-col overflow-y-auto pr-0.5 space-y-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               <span className="text-[10px] uppercase font-semibold text-center opacity-60 mb-0.5">Min</span>
               {minutesList.map((m) => {
                 const isActive = m === minute;
                 return (
                   <button
                     key={m}
+                    data-pill
                     type="button"
                     onClick={(e) => {
                       e.stopPropagation();
                       updateTime(hour12, m, ampm);
                     }}
                     className={cn(
-                      "py-1 text-xs rounded-md transition-colors cursor-pointer font-medium",
+                      "relative z-10 py-1 text-xs rounded-full transition-colors duration-500 cursor-pointer font-medium",
                       isActive
                         ? variant === "liquid-glass"
                           ? "bg-white/30 text-white font-bold border border-white/40 shadow-[0_0_10px_rgba(255,255,255,0.25),inset_0_1px_1px_rgba(255,255,255,0.4)]"
                           : cn(theme.primaryBg, "text-white font-bold shadow-xs")
                         : variant === "liquid-glass"
-                          ? "hover:bg-white/20 text-white/90"
+                          ? "text-white/90"
                           : variant === "glass"
-                            ? "hover:bg-black/10 dark:hover:bg-white/15 text-neutral-800 dark:text-neutral-200"
-                            : "hover:bg-muted text-foreground",
+                            ? "text-neutral-800 dark:text-neutral-200"
+                            : "text-foreground",
                     )}
                   >
                     {String(m).padStart(2, "0")}
                   </button>
                 );
               })}
-            </div>
+            </HoverPillGroup>
 
             {/* AM / PM Column */}
-            <div className="flex flex-col gap-1">
+            <HoverPillGroup variant={variant ?? "default"} className="flex flex-col gap-1">
               <span className="text-[10px] uppercase font-semibold text-center opacity-60 mb-0.5">Period</span>
               {(["AM", "PM"] as const).map((p) => {
                 const isActive = p === ampm;
                 return (
                   <button
                     key={p}
+                    data-pill
                     type="button"
                     onClick={(e) => {
                       e.stopPropagation();
                       updateTime(hour12, minute, p);
                     }}
                     className={cn(
-                      "py-2 text-xs rounded-md font-semibold transition-colors cursor-pointer",
+                      "relative z-10 py-2 text-xs rounded-full font-semibold transition-colors duration-500 cursor-pointer",
                       isActive
                         ? variant === "liquid-glass"
                           ? "bg-white/30 text-white font-bold border border-white/40 shadow-[0_0_10px_rgba(255,255,255,0.25),inset_0_1px_1px_rgba(255,255,255,0.4)]"
                           : cn(theme.primaryBg, "text-white font-bold shadow-xs")
                         : variant === "liquid-glass"
-                          ? "hover:bg-white/20 text-white/90"
+                          ? "text-white/90"
                           : variant === "glass"
-                            ? "hover:bg-black/10 dark:hover:bg-white/15 text-neutral-800 dark:text-neutral-200"
-                            : "hover:bg-muted text-foreground",
+                            ? "text-neutral-800 dark:text-neutral-200"
+                            : "text-foreground",
                     )}
                   >
                     {p}
                   </button>
                 );
               })}
-            </div>
+            </HoverPillGroup>
           </div>
 
           <div
             className={cn(
               "mt-2 pt-2 border-t flex justify-end text-xs",
-              variant === "liquid-glass" ? "border-white/15 text-white" : "border-black/10 dark:border-white/10",
+              variant === "liquid-glass" ? "border-white/15 text-white" : "border-transparent",
             )}
           >
             <button
@@ -1007,7 +1007,845 @@ function CustomTimePicker({
   );
 }
 
-// === MAIN CALENDAR DASHBOARD ===
+// ==========================================
+// MOTION + SHARED STYLE TOKENS
+// Calm, soft, premium (see DESIGN.md): content enters from blur + 8-14px down
+// on the Soft settle curve, staggered. Pure CSS keyframes with `backwards`
+// fill, so nothing (filter, transform) is left on an element once it rests.
+// Only a `from` frame is given, so a faded cell keeps its own resting opacity.
+// ==========================================
+const CALENDAR_MOTION_CSS = `
+@keyframes avara-cal-rise{from{opacity:0;transform:translateY(14px);filter:blur(10px)}}
+@keyframes avara-cal-slide{from{opacity:0;transform:translateX(-14px);filter:blur(10px)}}
+@keyframes avara-cal-pop{from{opacity:0;transform:translateY(8px) scale(.96);filter:blur(8px)}}
+@keyframes avara-cal-fade{from{opacity:0}}
+.avara-cal-rise{animation:avara-cal-rise .4s cubic-bezier(.22,1,.36,1) backwards}
+.avara-cal-slide{animation:avara-cal-slide .35s cubic-bezier(.22,1,.36,1) backwards}
+.avara-cal-pop{animation:avara-cal-pop .25s cubic-bezier(.22,1,.36,1) backwards}
+.avara-cal-fade{animation:avara-cal-fade .2s cubic-bezier(.22,1,.36,1) backwards}
+@media (prefers-reduced-motion:reduce){.avara-cal-rise,.avara-cal-slide,.avara-cal-pop,.avara-cal-fade{animation:none}}
+`;
+
+function CalendarMotionStyles() {
+  return <style>{CALENDAR_MOTION_CSS}</style>;
+}
+
+/** Start delay for one of the `avara-cal-*` entrances. Authored in the base stagger, played at 2x. */
+const at = (ms: number): React.CSSProperties => ({ animationDelay: `${ms / 2}ms` });
+
+const SOFT = "ease-[cubic-bezier(0.22,1,0.36,1)]";
+const FOCUS =
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+const WELL_PLAIN =
+  "bg-[#F7F7F6] hover:bg-[#EFEFED] dark:bg-background/50 dark:hover:bg-background/70";
+
+/** The pill that follows the pointer over a group of adjacent options. */
+const HOVER_PILL: Record<Tone, string> = {
+  plain: "bg-foreground/[0.06]",
+  glass: "bg-black/10 dark:bg-white/15",
+  liquid: "bg-white/15",
+};
+
+/**
+ * A group of adjacent hoverable items (`data-pill`) with one highlight that
+ * slides to the item under the pointer (DESIGN.md, Sliding hover pill). Items sit
+ * above it (`relative z-10`) and keep only their text colour change.
+ */
+function HoverPillGroup({
+  variant,
+  className,
+  rounded = "rounded-full",
+  pillClass,
+  children,
+}: {
+  variant: CalendarVariant;
+  className?: string;
+  rounded?: string;
+  /** Extra classes for the pill, e.g. a z-index when the items have their own backgrounds. */
+  pillClass?: string;
+  children: React.ReactNode;
+}) {
+  const { containerProps, pillRef } = useHoverPill<HTMLDivElement>();
+  return (
+    <div {...containerProps} className={cn("relative", className)}>
+      <span
+        ref={pillRef}
+        aria-hidden
+        className={cn(
+          "pointer-events-none absolute top-0 left-0 opacity-0",
+          rounded,
+          HOVER_PILL[toneOf(variant)],
+          pillClass,
+        )}
+      />
+      {children}
+    </div>
+  );
+}
+
+/** Default and minimal share one look (`plain`); the two glass variants keep their own. */
+type Tone = "plain" | "glass" | "liquid";
+const toneOf = (variant: CalendarVariant): Tone =>
+  variant === "liquid-glass" ? "liquid" : variant === "glass" ? "glass" : "plain";
+
+const TEXT: Record<Tone, string> = {
+  plain: "text-foreground",
+  glass: "text-neutral-900 dark:text-white",
+  liquid: "text-white",
+};
+const MUTED: Record<Tone, string> = {
+  plain: "text-muted-foreground",
+  glass: "text-neutral-600 dark:text-white/70",
+  liquid: "text-white/70",
+};
+/** A button that sits in a surface: a soft gray well with a hover step. */
+const WELL_BUTTON: Record<Tone, string> = {
+  plain: `${WELL_PLAIN} text-foreground`,
+  glass:
+    "bg-white/40 hover:bg-white/60 text-neutral-900 backdrop-blur-md dark:bg-white/15 dark:hover:bg-white/25 dark:text-white",
+  liquid:
+    "bg-white/15 hover:bg-white/25 text-white backdrop-blur-md shadow-[inset_0_1px_1px_rgba(255,255,255,0.25)]",
+};
+const FIELD: Record<Tone, string> = {
+  plain: `border-transparent text-foreground placeholder:text-muted-foreground ${WELL_PLAIN}`,
+  glass:
+    "border-black/15 text-neutral-900 placeholder:text-neutral-400 bg-black/5 hover:bg-black/10 focus:bg-white/40 focus:border-black/30 dark:border-white/25 dark:text-white dark:placeholder:text-white/50 dark:bg-white/10 dark:hover:bg-white/15 dark:focus:bg-white/20 dark:focus:border-white/50",
+  liquid:
+    "border-white/25 text-white placeholder:text-white/50 bg-white/10 hover:bg-white/15 focus:bg-white/20 focus:border-white/50 shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)]",
+};
+
+const toKey = (d: Date) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+
+const parseKey = (key: string) => {
+  const [y, m, d] = key.split("-").map(Number);
+  return new Date(y, m - 1, d);
+};
+
+const LIQUID_IMAGE =
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg";
+
+/** The refracted photo layers behind a liquid-glass surface. */
+function LiquidBackdrop({
+  rounded,
+  position = "center",
+  dim,
+  glow = false,
+}: {
+  rounded: string;
+  position?: string;
+  dim: string;
+  glow?: boolean;
+}) {
+  return (
+    <div
+      aria-hidden
+      className={cn("pointer-events-none absolute inset-0 z-0 overflow-hidden", rounded)}
+    >
+      <div
+        className="absolute -inset-10"
+        style={{
+          backgroundImage: `url("${LIQUID_IMAGE}")`,
+          backgroundSize: "cover",
+          backgroundPosition: position,
+          filter: "url(#glass-blur)",
+          transform: "scale(1.1)",
+        }}
+      />
+      <div className={cn("absolute inset-0 backdrop-blur-[2px]", dim)} />
+      {glow && (
+        <div
+          className={cn("absolute inset-0", rounded)}
+          style={{
+            boxShadow:
+              "0 20px 50px rgba(0, 0, 0, 0.4), 0 0 20px rgba(255, 255, 255, 0.08)",
+          }}
+        />
+      )}
+    </div>
+  );
+}
+
+/** Above the cell backgrounds (z-10), below an open popover (z-30). */
+const CELL_PILL_Z = "z-[15]";
+
+const LIQUID_ROUND = "rounded-[22px] sm:rounded-[28px]";
+
+// ==========================================
+// FILTERS
+// ==========================================
+type FilterItem = {
+  value: string;
+  label: string;
+  /** Colour bar for an event type. */
+  swatch?: string;
+  /** Logo for a platform. */
+  Icon?: IconComponent;
+  iconClass?: string;
+};
+
+const FILTER_GROUPS: {
+  key: "types" | "platforms";
+  label: string;
+  items: FilterItem[];
+}[] = [
+  {
+    key: "types",
+    label: "Events",
+    items: [
+      { value: "pentest", label: "Pentest", swatch: "bg-yellow-400" },
+      { value: "kickoff", label: "Kick-Off", swatch: "bg-emerald-500" },
+    ],
+  },
+  {
+    key: "platforms",
+    label: "Platforms",
+    items: [
+      { value: "meet", label: "Google Meet", Icon: Video, iconClass: "text-emerald-600 dark:text-emerald-400" },
+      { value: "slack", label: "Slack", Icon: Hash, iconClass: "text-sky-500" },
+      { value: "discord", label: "Discord", Icon: MessageSquare, iconClass: "text-indigo-500" },
+    ],
+  },
+];
+
+const PLATFORM_ICON: Record<string, IconComponent> = {
+  meet: Video,
+  slack: Hash,
+  discord: MessageSquare,
+};
+const PLATFORM_LABEL: Record<string, string> = {
+  meet: "Google Meet",
+  slack: "Slack",
+  discord: "Discord",
+};
+
+type FilterState = {
+  types: Record<string, boolean>;
+  platforms: Record<string, boolean>;
+};
+
+function FilterPanel({
+  filters,
+  onToggle,
+  variant,
+  theme,
+  onWell = false,
+}: {
+  filters: FilterState;
+  onToggle: (category: "types" | "platforms", key: string) => void;
+  variant: CalendarVariant;
+  theme: Record<string, string>;
+  /** The panel itself is a gray well (minimal), so rows step up to the card tone. */
+  onWell?: boolean;
+}) {
+  const tone = toneOf(variant);
+  // Rows are transparent: the group is the well, and one hover pill slides between rows.
+  const groupTone: Record<Tone, string> = {
+    plain: onWell ? "bg-card dark:bg-background/40" : "bg-[#F7F7F6] dark:bg-background/50",
+    glass: "bg-white/30 dark:bg-white/10",
+    liquid: "bg-white/10",
+  };
+  const boxOn: Record<Tone, string> = {
+    plain: theme.primaryBg,
+    glass: "bg-neutral-900 text-white dark:bg-white dark:text-neutral-900",
+    liquid: "bg-white/35 text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.4)]",
+  };
+  const boxOff: Record<Tone, string> = {
+    plain: "bg-card dark:bg-background/40",
+    glass: "bg-white/50 dark:bg-white/10",
+    liquid: "bg-white/10",
+  };
+
+  let order = 0;
+  return (
+    <div className="space-y-6">
+      {FILTER_GROUPS.map((group) => {
+        const active = group.items.filter((i) => filters[group.key][i.value]).length;
+        return (
+          <section key={group.key} aria-label={group.label}>
+            <h3
+              className={cn("avara-cal-rise mb-2 px-1 text-xs", MUTED[tone])}
+              style={at(180 + order * 70)}
+            >
+              {group.label} · {active}
+            </h3>
+            <HoverPillGroup
+              variant={variant}
+              rounded="rounded-2xl"
+              className={cn("space-y-1 rounded-[1.25rem] p-1", groupTone[tone])}
+            >
+              {group.items.map((item) => {
+                const on = filters[group.key][item.value] ?? true;
+                const delay = 240 + order++ * 70;
+                return (
+                  <button
+                    key={item.value}
+                    type="button"
+                    role="checkbox"
+                    data-pill
+                    aria-checked={on}
+                    onClick={() => onToggle(group.key, item.value)}
+                    style={at(delay)}
+                    className={cn(
+                      `avara-cal-slide relative z-10 flex w-full cursor-pointer items-center justify-between gap-3 rounded-2xl px-3 py-2 text-left text-sm font-medium transition-[opacity,transform] duration-500 ${SOFT} active:scale-[0.98]`,
+                      FOCUS,
+                      TEXT[tone],
+                      !on && "opacity-60",
+                    )}
+                  >
+                    <span className="flex min-w-0 items-center gap-3">
+                      {item.swatch && (
+                        <span aria-hidden className={cn("h-4 w-1 shrink-0 rounded-full", item.swatch)} />
+                      )}
+                      {item.Icon && (
+                        <item.Icon
+                          className={cn(
+                            "size-4 shrink-0",
+                            tone === "plain" ? item.iconClass : "text-current opacity-80",
+                          )}
+                        />
+                      )}
+                      <span className="truncate">{item.label}</span>
+                    </span>
+                    <span
+                      aria-hidden
+                      className={cn(
+                        `flex size-5 shrink-0 items-center justify-center rounded-full transition-colors duration-500 ${SOFT}`,
+                        on ? boxOn[tone] : boxOff[tone],
+                      )}
+                    >
+                      {on && <CheckIcon className="size-3" animateOnMount />}
+                    </span>
+                  </button>
+                );
+              })}
+            </HoverPillGroup>
+          </section>
+        );
+      })}
+    </div>
+  );
+}
+
+// ==========================================
+// HEADER CONTROLS
+// ==========================================
+type CalendarView = "month" | "week" | "day";
+
+const VIEW_OPTIONS: { value: CalendarView; label: string }[] = [
+  { value: "day", label: "Day" },
+  { value: "week", label: "Week" },
+  { value: "month", label: "Month" },
+];
+
+const SWITCH_TRACK: Record<Tone, string> = {
+  plain: "bg-[#F7F7F6] dark:bg-background/50",
+  glass: "bg-white/30 backdrop-blur-md dark:bg-white/10",
+  liquid: "bg-black/30 backdrop-blur-md dark:bg-black/40",
+};
+const SWITCH_PILL: Record<Tone, string> = {
+  plain:
+    "bg-card shadow-[0_1px_2px_rgba(0,0,0,0.06),0_6px_14px_-6px_rgba(0,0,0,0.16)] dark:bg-card",
+  glass: "bg-white/80 shadow-sm dark:bg-white/20",
+  liquid:
+    "bg-white/25 shadow-[0_2px_8px_rgba(0,0,0,0.3),inset_0_1px_1px_rgba(255,255,255,0.4)]",
+};
+const SWITCH_ACTIVE: Record<Tone, string> = TEXT;
+const SWITCH_IDLE: Record<Tone, string> = {
+  plain: "text-muted-foreground hover:text-foreground",
+  glass: "text-neutral-600 hover:text-neutral-900 dark:text-white/70 dark:hover:text-white",
+  liquid: "text-white/70 hover:text-white",
+};
+
+/** One pill that slides to the active view (DESIGN.md, Sliding pill indicator). */
+function ViewSwitch({
+  view,
+  onChange,
+  variant,
+}: {
+  view: CalendarView;
+  onChange: (view: CalendarView) => void;
+  variant: CalendarVariant;
+}) {
+  const tone = toneOf(variant);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const { containerProps, pillRef: hoverPillRef } = useHoverPill<HTMLDivElement>();
+  const optionRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const [pill, setPill] = useState<{ left: number; width: number } | null>(null);
+
+  useLayoutEffect(() => {
+    const measure = () => {
+      const el = optionRefs.current[view];
+      if (!el) return;
+      const next = { left: el.offsetLeft, width: el.offsetWidth };
+      setPill((prev) =>
+        prev && prev.left === next.left && prev.width === next.width ? prev : next,
+      );
+    };
+    measure();
+    const track = trackRef.current;
+    if (!track || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(track);
+    return () => observer.disconnect();
+  }, [view]);
+
+  const onKeyDown = (e: React.KeyboardEvent, index: number) => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    e.preventDefault();
+    const step = e.key === "ArrowRight" ? 1 : VIEW_OPTIONS.length - 1;
+    const next = VIEW_OPTIONS[(index + step) % VIEW_OPTIONS.length];
+    onChange(next.value);
+    optionRefs.current[next.value]?.focus();
+  };
+
+  return (
+    <div
+      {...containerProps}
+      ref={trackRef}
+      role="tablist"
+      aria-label="Calendar view"
+      className={cn(
+        "relative flex shrink-0 rounded-full p-1 text-xs font-medium sm:text-sm",
+        SWITCH_TRACK[tone],
+      )}
+    >
+      <span
+        ref={hoverPillRef}
+        aria-hidden
+        className={cn(
+          "pointer-events-none absolute top-0 left-0 rounded-full opacity-0",
+          HOVER_PILL[tone],
+        )}
+      />
+      {pill && (
+        <span
+          aria-hidden
+          className={cn(
+            `pointer-events-none absolute inset-y-1 rounded-full transition-[left,width] duration-700 ${SOFT} motion-reduce:transition-none`,
+            SWITCH_PILL[tone],
+          )}
+          style={{ left: pill.left, width: pill.width }}
+        />
+      )}
+      {VIEW_OPTIONS.map((option, index) => {
+        const active = option.value === view;
+        return (
+          <button
+            key={option.value}
+            ref={(el) => {
+              optionRefs.current[option.value] = el;
+            }}
+            type="button"
+            role="tab"
+            data-pill
+            aria-selected={active}
+            tabIndex={active ? 0 : -1}
+            onClick={() => onChange(option.value)}
+            onKeyDown={(e) => onKeyDown(e, index)}
+            className={cn(
+              `relative z-10 cursor-pointer rounded-full px-3 py-1.5 transition-colors duration-500 ${SOFT} sm:px-4`,
+              FOCUS,
+              active ? SWITCH_ACTIVE[tone] : SWITCH_IDLE[tone],
+            )}
+          >
+            {option.label}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+function NavCluster({
+  onPrev,
+  onNext,
+  onToday,
+  variant,
+}: {
+  onPrev: () => void;
+  onNext: () => void;
+  onToday: () => void;
+  variant: CalendarVariant;
+}) {
+  const tone = toneOf(variant);
+  const base = cn(
+    `relative z-10 inline-flex h-8 cursor-pointer items-center justify-center rounded-full transition-[color,transform] duration-500 ${SOFT} active:scale-95`,
+    FOCUS,
+    TEXT[tone],
+  );
+  return (
+    <HoverPillGroup
+      variant={variant}
+      className={cn("inline-flex items-center gap-0.5 rounded-full p-1", SWITCH_TRACK[tone])}
+    >
+      <button type="button" data-pill aria-label="Previous period" onClick={onPrev} className={cn(base, "w-8")}>
+        <ChevronLeft className="size-4" />
+      </button>
+      <button type="button" data-pill onClick={onToday} className={cn(base, "px-3 text-xs font-medium")}>
+        Today
+      </button>
+      <button type="button" data-pill aria-label="Next period" onClick={onNext} className={cn(base, "w-8")}>
+        <ChevronRight className="size-4" />
+      </button>
+    </HoverPillGroup>
+  );
+}
+
+// ==========================================
+// EVENTS: chip in a cell + detail popover
+// ==========================================
+const chipTone = (tone: Tone, type: string, gray: boolean) => {
+  const pentest = type === "pentest";
+  if (tone === "liquid")
+    return gray
+      ? "bg-white/10 text-white/50"
+      : pentest
+        ? "bg-amber-500/25 text-amber-100 hover:bg-amber-500/35 backdrop-blur-sm"
+        : "bg-emerald-500/25 text-emerald-100 hover:bg-emerald-500/35 backdrop-blur-sm";
+  if (tone === "glass")
+    return gray
+      ? "bg-black/5 text-neutral-500 dark:bg-white/10 dark:text-white/50"
+      : pentest
+        ? "bg-amber-400/30 text-amber-950 hover:bg-amber-400/45 dark:bg-amber-500/25 dark:text-amber-100 backdrop-blur-sm"
+        : "bg-emerald-400/30 text-emerald-950 hover:bg-emerald-400/45 dark:bg-emerald-500/25 dark:text-emerald-100 backdrop-blur-sm";
+  return gray
+    ? "bg-muted text-muted-foreground"
+    : pentest
+      ? "bg-amber-500/15 text-amber-800 hover:bg-amber-500/25 dark:bg-amber-400/15 dark:text-amber-300 dark:hover:bg-amber-400/25"
+      : "bg-emerald-500/15 text-emerald-800 hover:bg-emerald-500/25 dark:bg-emerald-400/15 dark:text-emerald-300 dark:hover:bg-emerald-400/25";
+};
+
+const POPUP_BACKDROP: Record<Tone, string> = {
+  plain: "bg-black/20 dark:bg-black/60",
+  glass: "bg-black/30 backdrop-blur-xs dark:bg-black/60",
+  liquid: "bg-black/50 backdrop-blur-xs",
+};
+const POPUP_SURFACE: Record<Tone, string> = {
+  plain:
+    "rounded-[1.25rem] bg-card text-card-foreground shadow-[0_24px_48px_-24px_rgb(0_0_0/0.28)] ring-1 ring-[#F7F7F6] dark:ring-border/60",
+  glass:
+    "rounded-2xl border border-white/50 bg-white/50 text-neutral-900 shadow-2xl backdrop-blur-3xl dark:border-white/20 dark:bg-black/60 dark:text-white",
+  liquid:
+    "rounded-2xl border border-white/30 bg-black/40 text-white shadow-[0_25px_60px_rgba(0,0,0,0.5),inset_0_1px_1px_rgba(255,255,255,0.4),inset_-1px_-1px_1px_rgba(255,255,255,0.15)] backdrop-blur-3xl dark:bg-black/50",
+};
+
+function PopupBackdrop({ tone, onClose }: { tone: Tone; onClose: () => void }) {
+  return (
+    <div
+      aria-hidden
+      className={cn(
+        "avara-cal-fade fixed inset-0 z-40 cursor-default sm:bg-transparent sm:backdrop-blur-none",
+        POPUP_BACKDROP[tone],
+      )}
+      onClick={(e) => {
+        e.stopPropagation();
+        onClose();
+      }}
+    />
+  );
+}
+
+function EventPopup({
+  event,
+  dateStr,
+  placement,
+  variant,
+  theme,
+  onEdit,
+  onDelete,
+  onClose,
+}: {
+  event: CalendarEvent;
+  dateStr: string;
+  placement: string;
+  variant: CalendarVariant;
+  theme: Record<string, string>;
+  onEdit: (event: CalendarEvent) => void;
+  onDelete: (id: string) => void;
+  onClose: () => void;
+}) {
+  const tone = toneOf(variant);
+  const PlatformIcon = PLATFORM_ICON[event.platform] ?? MessageSquare;
+  const dot = tone === "plain" ? theme.pulse : "bg-emerald-400";
+  const roundButton = cn(
+    `inline-flex size-8 cursor-pointer items-center justify-center rounded-full transition-[background-color,color,transform] duration-500 ${SOFT} active:scale-95`,
+    FOCUS,
+    WELL_BUTTON[tone],
+  );
+
+  return (
+    <>
+      <PopupBackdrop tone={tone} onClose={onClose} />
+      <div
+        role="dialog"
+        aria-label={event.title}
+        className={cn(
+          "avara-cal-pop fixed top-1/2 left-1/2 z-50 w-[90vw] max-w-[320px] -translate-x-1/2 -translate-y-1/2 cursor-default p-4 sm:absolute sm:top-auto sm:left-auto sm:w-72 sm:translate-x-0 sm:translate-y-0",
+          placement,
+          POPUP_SURFACE[tone],
+        )}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="mb-4 flex items-start justify-between gap-3">
+          <h4
+            className={cn("avara-cal-rise truncate pr-2 text-base font-semibold", TEXT[tone])}
+            style={at(60)}
+          >
+            {event.title}
+          </h4>
+          <div className="avara-cal-rise flex shrink-0 items-center gap-1.5" style={at(100)}>
+            <button
+              type="button"
+              aria-label="Edit event"
+              onClick={() => onEdit(event)}
+              className={roundButton}
+            >
+              <Edit2 className="size-4" />
+            </button>
+            <button
+              type="button"
+              aria-label="Delete event"
+              onClick={() => onDelete(event.id)}
+              className={cn(roundButton, "hover:text-destructive")}
+            >
+              <Trash2 className="size-4" />
+            </button>
+          </div>
+        </div>
+        <div className="avara-cal-rise mb-3" style={at(140)}>
+          <span
+            className={cn(
+              "inline-flex items-center gap-2 rounded-full px-2.5 py-1 text-xs font-semibold",
+              tone === "plain"
+                ? theme.lightBg
+                : tone === "glass"
+                  ? "bg-emerald-500/20 text-emerald-800 dark:text-emerald-300"
+                  : "bg-emerald-500/25 text-emerald-200",
+            )}
+          >
+            <span className="relative flex size-1.5">
+              <span
+                className={cn(
+                  "absolute inline-flex size-full animate-ping rounded-full opacity-60 motion-reduce:animate-none",
+                  dot,
+                )}
+              />
+              <span className={cn("relative inline-flex size-1.5 rounded-full", dot)} />
+            </span>
+            Pending
+          </span>
+        </div>
+        <div
+          className={cn("avara-cal-rise mb-4 flex items-center gap-2 text-sm font-medium", MUTED[tone])}
+          style={at(180)}
+        >
+          <Calendar1 className="size-4 shrink-0" animated={false} />
+          {dateStr} at {event.time}
+        </div>
+        <button
+          type="button"
+          className={cn(
+            `avara-cal-rise flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full text-sm font-semibold transition-[background-color,transform] duration-500 ${SOFT} active:scale-[0.98]`,
+            FOCUS,
+            WELL_BUTTON[tone],
+          )}
+          style={at(220)}
+        >
+          Join with {PLATFORM_LABEL[event.platform] ?? "Discord"}
+          <PlatformIcon className="size-4" />
+        </button>
+      </div>
+    </>
+  );
+}
+
+/** Every event of a day in one list; picking a row opens that meeting's details. */
+function MorePopup({
+  events,
+  dateStr,
+  placement,
+  variant,
+  onPick,
+  onClose,
+}: {
+  events: CalendarEvent[];
+  dateStr: string;
+  placement: string;
+  variant: CalendarVariant;
+  onPick: (id: string) => void;
+  onClose: () => void;
+}) {
+  const tone = toneOf(variant);
+  return (
+    <>
+      <PopupBackdrop tone={tone} onClose={onClose} />
+      <div
+        role="dialog"
+        aria-label={`Events on ${dateStr}`}
+        className={cn(
+          "avara-cal-pop fixed top-1/2 left-1/2 z-50 w-[90vw] max-w-[320px] -translate-x-1/2 -translate-y-1/2 cursor-default p-2 sm:absolute sm:top-auto sm:left-auto sm:w-64 sm:translate-x-0 sm:translate-y-0",
+          placement,
+          POPUP_SURFACE[tone],
+        )}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <h4
+          className={cn("avara-cal-rise mb-1 px-2.5 pt-1.5 text-xs", MUTED[tone])}
+          style={at(40)}
+        >
+          {dateStr} · {events.length} events
+        </h4>
+        <HoverPillGroup variant={variant} rounded="rounded-2xl" className="space-y-0.5">
+          {events.map((event, i) => (
+            <button
+              key={event.id}
+              type="button"
+              data-pill
+              onClick={() => onPick(event.id)}
+              style={at(80 + i * 60)}
+              className={cn(
+                `avara-cal-slide relative z-10 flex w-full cursor-pointer items-center gap-2.5 rounded-2xl px-2.5 py-2 text-left text-sm font-medium transition-transform duration-500 ${SOFT} active:scale-[0.98]`,
+                FOCUS,
+                TEXT[tone],
+              )}
+            >
+              <span
+                aria-hidden
+                className={cn(
+                  "h-4 w-1 shrink-0 rounded-full",
+                  event.type === "pentest" ? "bg-amber-500" : "bg-emerald-500",
+                )}
+              />
+              <span className="min-w-0 flex-1 truncate">{event.title}</span>
+              <span className={cn("shrink-0 text-xs font-normal", MUTED[tone])}>{event.time}</span>
+            </button>
+          ))}
+        </HoverPillGroup>
+      </div>
+    </>
+  );
+}
+
+/** Chips shown in a cell before the rest fold into "+N more". */
+const MAX_CHIPS = 2;
+
+/** The event chips of one cell, and the popover of whichever is open. Shared by the month and time grids. */
+function CellEvents({
+  events,
+  isGray = false,
+  baseDelay,
+  dateStr,
+  moreId,
+  popupPlacement,
+  activePopupEventId,
+  setActivePopupEventId,
+  onEditEvent,
+  onDeleteEvent,
+  variant,
+  theme,
+}: {
+  events: CalendarEvent[];
+  isGray?: boolean;
+  baseDelay: number;
+  dateStr: string;
+  /** Popover id for this cell's full list; shares the one-popover-at-a-time state. */
+  moreId: string;
+  popupPlacement: string;
+  activePopupEventId: string | null;
+  setActivePopupEventId: (id: string | null) => void;
+  onEditEvent: (event: CalendarEvent) => void;
+  onDeleteEvent: (id: string) => void;
+  variant: CalendarVariant;
+  theme: Record<string, string>;
+}) {
+  const tone = toneOf(variant);
+  const overflow = events.length - MAX_CHIPS;
+  const moreOpen = activePopupEventId === moreId;
+  return (
+    <>
+      <div className="flex-1 space-y-1 overflow-y-auto pr-0.5 [-ms-overflow-style:none] [scrollbar-width:none] sm:space-y-1.5 [&::-webkit-scrollbar]:hidden">
+        {events.slice(0, MAX_CHIPS).map((event, i) => {
+          const isOpen = activePopupEventId === event.id;
+          const PlatformIcon = PLATFORM_ICON[event.platform] ?? MessageSquare;
+          return (
+            <button
+              key={event.id}
+              type="button"
+              aria-haspopup="dialog"
+              aria-expanded={isOpen}
+              onClick={(e) => {
+                e.stopPropagation();
+                setActivePopupEventId(isOpen ? null : event.id);
+              }}
+              style={at(baseDelay + i * 70)}
+              className={cn(
+                `avara-cal-slide flex w-full cursor-pointer items-center justify-between gap-1 rounded-lg px-1.5 py-0.5 text-left text-[10px] font-medium transition-colors duration-500 ${SOFT} sm:px-2 sm:text-xs`,
+                FOCUS,
+                chipTone(tone, event.type, isGray),
+              )}
+            >
+              <span className="flex min-w-0 items-center gap-1 sm:gap-1.5">
+                <PlatformIcon className="size-2.5 shrink-0 opacity-80 sm:size-3" />
+                <span className="truncate">{event.title}</span>
+              </span>
+              <span className="ml-1 hidden shrink-0 opacity-75 @[8rem]:inline">{event.time}</span>
+            </button>
+          );
+        })}
+        {overflow > 0 && (
+          <button
+            type="button"
+            aria-haspopup="dialog"
+            aria-expanded={moreOpen}
+            onClick={(e) => {
+              e.stopPropagation();
+              setActivePopupEventId(moreOpen ? null : moreId);
+            }}
+            style={at(baseDelay + MAX_CHIPS * 70)}
+            className={cn(
+              `avara-cal-slide w-full cursor-pointer rounded-lg px-1.5 py-0.5 text-left text-[10px] font-semibold transition-colors duration-500 ${SOFT} sm:px-2 sm:text-xs`,
+              FOCUS,
+              MUTED[tone],
+              tone === "plain" ? "hover:text-foreground" : "hover:text-current",
+            )}
+          >
+            <span className="hidden @[8rem]:inline">View </span>+{overflow} more
+          </button>
+        )}
+      </div>
+      {moreOpen && (
+        <MorePopup
+          events={events}
+          dateStr={dateStr}
+          placement={popupPlacement}
+          variant={variant}
+          onPick={setActivePopupEventId}
+          onClose={() => setActivePopupEventId(null)}
+        />
+      )}
+      {events.map((event) =>
+        activePopupEventId === event.id ? (
+          <EventPopup
+            key={`popup-${event.id}`}
+            event={event}
+            dateStr={dateStr}
+            placement={popupPlacement}
+            variant={variant}
+            theme={theme}
+            onEdit={onEditEvent}
+            onDelete={onDeleteEvent}
+            onClose={() => setActivePopupEventId(null)}
+          />
+        ) : null,
+      )}
+    </>
+  );
+}
+
+// ==========================================
+// MAIN CALENDAR DASHBOARD
+// ==========================================
 export interface CalendarEvent {
   id: string;
   title: string;
@@ -1020,6 +1858,7 @@ export interface CalendarEvent {
 export interface CalendarDashboardProps {
   variant?: CalendarVariant;
   color?: CalendarColor;
+  /** Extra classes for the outer element, e.g. to cap its width. */
   className?: string;
   /**
    * Initial events mapped by date key, e.g. `{"2026-10-2": ["pentest", "kickoff"]}`.
@@ -1030,23 +1869,32 @@ export interface CalendarDashboardProps {
 
 const DEFAULT_CALENDAR_MOCK_EVENTS: Record<string, string[]> = {};
 
+const MODAL_SURFACE: Record<Tone, string> = {
+  plain:
+    "rounded-[1.75rem] bg-card text-card-foreground shadow-[0_24px_48px_-24px_rgb(0_0_0/0.28)] ring-1 ring-[#F7F7F6] dark:ring-border/60",
+  glass:
+    "rounded-[1.75rem] border border-white/50 bg-white/50 text-neutral-900 shadow-2xl backdrop-blur-3xl dark:border-white/20 dark:bg-black/60 dark:text-white",
+  liquid: `${LIQUID_ROUND} text-white shadow-[0_25px_60px_rgba(0,0,0,0.5)]`,
+};
+
 export default function CalendarDashboard({
   variant = "default",
   color = "primary",
+  className,
   mockEvents = DEFAULT_CALENDAR_MOCK_EVENTS,
 }: CalendarDashboardProps) {
   const isDark = useThemeDetector();
   const styles = dashboardVariants[variant] || dashboardVariants.default;
   const theme = colorThemes[color] || colorThemes.primary;
+  const tone = toneOf(variant);
   const isLiquidGlass = variant === "liquid-glass";
-  const isGlass = variant === "glass" || variant === "liquid-glass";
+  const isGlass = tone !== "plain";
+  const titleId = React.useId();
 
   // Check if color is a custom hex (starts with #) or arbitrary CSS color
   const isCustomColor =
     typeof color === "string" &&
-    (color.startsWith("#") ||
-      color.startsWith("rgb") ||
-      color.startsWith("hsl"));
+    (color.startsWith("#") || color.startsWith("rgb") || color.startsWith("hsl"));
 
   const customVars = isCustomColor
     ? ({
@@ -1057,14 +1905,14 @@ export default function CalendarDashboard({
     : undefined;
 
   const [currentDate, setCurrentDate] = useState(new Date());
-  const [view, setView] = useState<"month" | "week" | "day">("month");
+  const [view, setView] = useState<CalendarView>("month");
   const [activePopupEventId, setActivePopupEventId] = useState<string | null>(null);
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
 
   // Filters State
-  const [filters, setFilters] = useState({
-    types: { pentest: true, kickoff: true } as Record<string, boolean>,
-    platforms: { meet: true, slack: true, discord: true } as Record<string, boolean>,
+  const [filters, setFilters] = useState<FilterState>({
+    types: { pentest: true, kickoff: true },
+    platforms: { meet: true, slack: true, discord: true },
   });
 
   const toggleFilter = (category: "types" | "platforms", key: string) => {
@@ -1102,9 +1950,7 @@ export default function CalendarDashboard({
         const time = defaultTimeSlots[idx % defaultTimeSlots.length];
         const platform = platforms[idx % platforms.length];
         const title =
-          type === "pentest"
-            ? `Security Audit & Pentest`
-            : `Client Kick-Off Meeting`;
+          type === "pentest" ? `Security Audit & Pentest` : `Client Kick-Off Meeting`;
 
         list.push({
           id: `evt-${idCounter++}`,
@@ -1144,11 +1990,6 @@ export default function CalendarDashboard({
   const month = currentDate.getMonth();
   const date = currentDate.getDate();
 
-  const monthName = currentDate.toLocaleString("en-US", { month: "long" });
-  const monthShortName = currentDate.toLocaleString("en-US", {
-    month: "short",
-  });
-
   const prevPeriod = () => {
     if (view === "month") {
       setCurrentDate(new Date(year, month - 1, 1));
@@ -1169,6 +2010,8 @@ export default function CalendarDashboard({
     }
   };
 
+  const goToToday = () => setCurrentDate(new Date());
+
   // Calendar Grid Calculation
   const calendarDays = useMemo(() => {
     if (view === "day") {
@@ -1184,15 +2027,11 @@ export default function CalendarDashboard({
 
       const weekDays = [];
       for (let i = 0; i < 7; i++) {
-        const d = new Date(
-          monday.getFullYear(),
-          monday.getMonth(),
-          monday.getDate() + i,
-        );
+        const d = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i);
         weekDays.push({
           day: d.getDate(),
           isCurrentMonth: d.getMonth() === month,
-          dateKey: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`,
+          dateKey: toKey(d),
         });
       }
       return weekDays;
@@ -1206,43 +2045,62 @@ export default function CalendarDashboard({
 
     const days: { day: number; isCurrentMonth: boolean; dateKey: string }[] = [];
 
-    // Previous month padding
     for (let i = startOffset - 1; i >= 0; i--) {
       const d = daysInPrevMonth - i;
-      const prevDate = new Date(year, month - 1, d);
-      days.push({
-        day: d,
-        isCurrentMonth: false,
-        dateKey: `${prevDate.getFullYear()}-${String(prevDate.getMonth() + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`,
-      });
+      days.push({ day: d, isCurrentMonth: false, dateKey: toKey(new Date(year, month - 1, d)) });
     }
 
-    // Current month days
     for (let i = 1; i <= daysInCurrentMonth; i++) {
-      days.push({
-        day: i,
-        isCurrentMonth: true,
-        dateKey: `${year}-${String(month + 1).padStart(2, "0")}-${String(i).padStart(2, "0")}`,
-      });
+      days.push({ day: i, isCurrentMonth: true, dateKey: toKey(new Date(year, month, i)) });
     }
 
     // Next month padding (up to 35 or 42 cells total)
     const totalCells = days.length > 35 ? 42 : 35;
     const remaining = totalCells - days.length;
     for (let i = 1; i <= remaining; i++) {
-      const nextDate = new Date(year, month + 1, i);
-      days.push({
-        day: i,
-        isCurrentMonth: false,
-        dateKey: `${nextDate.getFullYear()}-${String(nextDate.getMonth() + 1).padStart(2, "0")}-${String(i).padStart(2, "0")}`,
-      });
+      days.push({ day: i, isCurrentMonth: false, dateKey: toKey(new Date(year, month + 1, i)) });
     }
 
     return days;
   }, [year, month, date, view]);
 
+  /** What the heading says: the month, the week's span, or the day. */
+  const periodLabel = useMemo(() => {
+    if (view === "day") {
+      return currentDate.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+    }
+    if (view === "week") {
+      const first = parseKey(calendarDays[0].dateKey);
+      const last = parseKey(calendarDays[calendarDays.length - 1].dateKey);
+      const sameMonth = first.getMonth() === last.getMonth();
+      const start = first.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+      const end = sameMonth
+        ? String(last.getDate())
+        : last.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+      return `${start} – ${end}, ${last.getFullYear()}`;
+    }
+    return currentDate.toLocaleDateString("en-US", { month: "long", year: "numeric" });
+  }, [view, currentDate, calendarDays]);
+
+  const todayKey = toKey(new Date());
+
+  // The week and day views open at the working day instead of midnight.
+  const timeScrollRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (view === "month") return;
+    const scroller = timeScrollRef.current;
+    const row = scroller?.querySelector<HTMLElement>('[data-hour="8"]');
+    if (scroller && row) scroller.scrollTop = Math.max(0, row.offsetTop - 60);
+  }, [view]);
+
   // Modal Handlers
+  const returnFocusRef = useRef<HTMLElement | null>(null);
+  const rememberFocus = () => {
+    returnFocusRef.current = document.activeElement as HTMLElement | null;
+  };
+
   const openAddModalForDate = (dateKey: string, timeStr?: string) => {
+    rememberFocus();
     setEditingEvent(null);
     setModalDate(dateKey);
     setModalTime(timeStr || "12:00");
@@ -1252,6 +2110,7 @@ export default function CalendarDashboard({
   };
 
   const openEditModal = (event: CalendarEvent) => {
+    rememberFocus();
     setEditingEvent(event);
     setModalDate(event.date);
     setModalTime(event.time);
@@ -1264,7 +2123,22 @@ export default function CalendarDashboard({
   const closeModal = () => {
     setIsAddModalOpen(false);
     setEditingEvent(null);
+    returnFocusRef.current?.focus?.();
+    returnFocusRef.current = null;
   };
+
+  // Escape closes whatever is on top: the form, then a popover, then the drawer.
+  useEffect(() => {
+    if (!isAddModalOpen && !activePopupEventId && !isMobileSidebarOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      if (isAddModalOpen) closeModal();
+      else if (activePopupEventId) setActivePopupEventId(null);
+      else setIsMobileSidebarOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [isAddModalOpen, activePopupEventId, isMobileSidebarOpen]);
 
   const handleSaveEvent = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -1281,14 +2155,7 @@ export default function CalendarDashboard({
       setEvents((prev) =>
         prev.map((item) =>
           item.id === editingEvent.id
-            ? {
-                ...item,
-                title,
-                date: dateVal,
-                time: timeVal,
-                type,
-                platform,
-              }
+            ? { ...item, title, date: dateVal, time: timeVal, type, platform }
             : item,
         ),
       );
@@ -1316,9 +2183,7 @@ export default function CalendarDashboard({
     const headers = ["ID", "Title", "Date", "Time", "Type", "Platform"];
     const csvRows = [headers.join(",")];
     events.forEach((e) => {
-      csvRows.push(
-        `${e.id},"${e.title}",${e.date},${e.time},${e.type},${e.platform}`,
-      );
+      csvRows.push(`${e.id},"${e.title}",${e.date},${e.time},${e.type},${e.platform}`);
     });
     const blob = new Blob([csvRows.join("\n")], {
       type: "text/csv;charset=utf-8;",
@@ -1332,50 +2197,46 @@ export default function CalendarDashboard({
     document.body.removeChild(link);
   };
 
+  const WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+  const gridKey = `${view}-${calendarDays[0]?.dateKey}`;
+  const isPlainGrid = !isGlass;
+  /** The hover pill takes the shape of the date cells it slides over. */
+  const cellRound = isGlass ? "rounded-none" : "rounded-xl md:rounded-[1.25rem]";
+  const labelClass = cn("mb-1.5 ml-1 block text-sm font-medium", isGlass ? "text-current opacity-90" : "text-foreground");
+
+  const filterPanel = (onWell: boolean) => (
+    <FilterPanel
+      filters={filters}
+      onToggle={toggleFilter}
+      variant={variant}
+      theme={theme}
+      onWell={onWell}
+    />
+  );
+
   return (
     <div
       className={cn(
         isDark ? "dark" : "",
-        "w-full h-full max-w-full overflow-hidden relative",
-        isLiquidGlass && "isolate [contain:paint] [transform:translateZ(0)]",
+        "relative h-full w-full max-w-full",
+        isLiquidGlass && "isolate overflow-hidden [contain:paint] [transform:translateZ(0)]",
+        className,
       )}
       style={customVars}
     >
+      <CalendarMotionStyles />
       <LiquidGlassSvgFilter />
 
       {isLiquidGlass && (
         <>
-          {/* Inner Clipping Container for Liquid Background Stack */}
-          <div className="absolute inset-0 overflow-hidden rounded-[22px] sm:rounded-[28px] pointer-events-none z-0">
-            {/* Layer 0: Liquid SVG Displaced Wave Background */}
-            <div
-              className="absolute -inset-10"
-              style={{
-                backgroundImage:
-                  'url("https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg")',
-                backgroundSize: "cover",
-                backgroundPosition: "center",
-                filter: "url(#glass-blur)",
-                transform: "scale(1.1)",
-              }}
-            />
-
-            {/* Layer 1: Contrast overlay & soft backdrop blur */}
-            <div className="absolute inset-0 bg-black/30 dark:bg-black/45 backdrop-blur-[2px]" />
-
-            {/* Layer 2: Ambient Drop Shadow & Subtle Glow */}
-            <div
-              className="absolute inset-0 rounded-[22px] sm:rounded-[28px]"
-              style={{
-                boxShadow:
-                  "0 20px 50px rgba(0, 0, 0, 0.4), 0 0 20px rgba(255, 255, 255, 0.08)",
-              }}
-            />
-          </div>
-
-          {/* Layer 3: Specular Inner Border Highlight */}
+          <LiquidBackdrop rounded={LIQUID_ROUND} dim="bg-black/30 dark:bg-black/45" glow />
+          {/* Specular inner highlight */}
           <div
-            className="absolute inset-0 z-40 pointer-events-none rounded-[22px] sm:rounded-[28px] border border-white/40 dark:border-white/15"
+            aria-hidden
+            className={cn(
+              "pointer-events-none absolute inset-0 z-40 border border-white/40 dark:border-white/15",
+              LIQUID_ROUND,
+            )}
             style={{
               boxShadow:
                 "inset 2px 2px 2px 0 rgba(255, 255, 255, 0.45), inset -2px -2px 2px 0 rgba(255, 255, 255, 0.3)",
@@ -1386,743 +2247,314 @@ export default function CalendarDashboard({
 
       <div
         className={cn(
-          "w-full max-w-full h-auto flex flex-col lg:flex-row text-foreground font-sans transition-colors duration-300 relative z-10",
+          "relative z-10 flex h-auto w-full max-w-full flex-col overflow-hidden font-sans text-foreground transition-colors duration-300 lg:flex-row",
           styles.wrapper,
-          variant !== "minimal" && !isLiquidGlass ? "rounded-xl" : "",
+          variant !== "minimal" && !isLiquidGlass ? "rounded-[1.75rem]" : "",
         )}
       >
-        {/* MOBILE SIDEBAR DRAWER OVERLAY */}
+        {/* MOBILE SIDEBAR DRAWER */}
         <div
           className={cn(
-            "fixed inset-0 z-50 lg:hidden transition-all duration-300 ease-in-out",
-            isMobileSidebarOpen
-              ? "opacity-100 pointer-events-auto"
-              : "opacity-0 pointer-events-none",
+            "fixed inset-0 z-50 transition-[opacity,visibility] duration-300 lg:hidden",
+            isMobileSidebarOpen ? "visible opacity-100" : "pointer-events-none invisible opacity-0",
           )}
         >
-          {/* Backdrop */}
           <div
+            aria-hidden
             className={cn(
-              "fixed inset-0 bg-black/50 backdrop-blur-xs transition-opacity duration-300 cursor-pointer",
+              "fixed inset-0 cursor-pointer bg-black/40 backdrop-blur-sm transition-opacity duration-300",
               isMobileSidebarOpen ? "opacity-100" : "opacity-0",
             )}
             onClick={() => setIsMobileSidebarOpen(false)}
           />
-          {/* Drawer Container */}
           <div
             className={cn(
-              "relative w-72 max-w-[80vw] h-full p-5 overflow-y-auto z-10 shadow-2xl flex flex-col justify-between transition-transform duration-300 ease-in-out transform",
+              `relative z-10 flex h-full w-72 max-w-[80vw] flex-col overflow-y-auto p-5 transition-transform duration-500 ${SOFT}`,
               isMobileSidebarOpen ? "translate-x-0" : "-translate-x-full",
-              variant === "liquid-glass"
-                ? "bg-black/40 backdrop-blur-2xl border-r border-white/25 text-white shadow-2xl overflow-hidden rounded-r-2xl"
-                : variant === "glass"
-                  ? "bg-white/25 dark:bg-black/50 backdrop-blur-2xl border-r border-white/25 text-white shadow-2xl"
-                  : cn(styles.sidebar, "bg-card text-card-foreground"),
+              tone === "liquid"
+                ? "overflow-hidden rounded-r-2xl border-r border-white/25 bg-black/40 text-white shadow-2xl backdrop-blur-2xl"
+                : tone === "glass"
+                  ? "border-r border-white/25 bg-white/40 text-neutral-900 shadow-2xl backdrop-blur-2xl dark:bg-black/50 dark:text-white"
+                  : "rounded-r-[1.75rem] bg-card text-card-foreground shadow-[0_24px_48px_-12px_rgb(0_0_0/0.28)]",
             )}
           >
-            {variant === "liquid-glass" && (
-              <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
-                <div
-                  className="absolute -inset-10"
-                  style={{
-                    backgroundImage:
-                      'url("https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg")',
-                    backgroundSize: "cover",
-                    backgroundPosition: "left center",
-                    filter: "url(#glass-blur)",
-                    transform: "scale(1.1)",
-                  }}
-                />
-                <div className="absolute inset-0 bg-black/40 dark:bg-black/60 backdrop-blur-[2px]" />
-              </div>
+            {isLiquidGlass && (
+              <LiquidBackdrop rounded="" position="left center" dim="bg-black/40 dark:bg-black/60" />
             )}
-
-            <div className="relative z-10 flex flex-col justify-between h-full">
-              <div>
-                <div className="flex items-center justify-between mb-4">
-                  <h2 className={cn("font-semibold text-lg", isGlass ? "text-white" : "text-foreground")}>
-                    {monthName} {year}
-                  </h2>
-                  <button
-                    onClick={() => setIsMobileSidebarOpen(false)}
-                    className={cn(
-                      "p-1.5 rounded-lg transition-colors cursor-pointer",
-                      isGlass
-                        ? "hover:bg-white/15 text-white/80 hover:text-white"
-                        : "hover:bg-muted text-muted-foreground",
-                    )}
-                    aria-label="Close Sidebar"
-                  >
-                    <X className="w-5 h-5 cursor-pointer" />
-                  </button>
-                </div>
-
-                <hr className={cn("my-4", isGlass ? "border-white/20" : "border-border")} />
-
-                <div className="mb-6">
-                  <div className={cn("flex items-center justify-between mb-3 cursor-pointer", isGlass ? "text-white/80" : "text-muted-foreground")}>
-                    <h3 className="text-sm font-medium">Events</h3>
-                    <ChevronDown className="w-4 h-4 cursor-pointer" />
-                  </div>
-                  <div className="space-y-2">
-                    <div
-                      onClick={() => toggleFilter("types", "pentest")}
-                      className={cn(
-                        "flex items-center justify-between p-2.5 rounded-md cursor-pointer transition-colors",
-                        isGlass
-                          ? "bg-white/10 hover:bg-white/20 border border-white/15 text-white"
-                          : "bg-muted/50 hover:bg-muted text-foreground",
-                      )}
-                    >
-                      <div className="flex items-center gap-3">
-                        <div className="w-1.5 h-4 bg-yellow-400 rounded-full"></div>
-                        <span className={cn("text-sm font-medium", isGlass ? "text-white" : "text-foreground")}>Pentest</span>
-                      </div>
-                      {filters.types.pentest ? (
-                        <CheckSquare
-                          className={cn("w-4 h-4 cursor-pointer", theme.primaryText)}
-                        />
-                      ) : (
-                        <Square className={cn("w-4 h-4 cursor-pointer", isGlass ? "text-white/50" : "text-muted-foreground")} />
-                      )}
-                    </div>
-                    <div
-                      onClick={() => toggleFilter("types", "kickoff")}
-                      className={cn(
-                        "flex items-center justify-between p-2.5 rounded-md cursor-pointer transition-colors",
-                        isGlass
-                          ? "bg-white/10 hover:bg-white/20 border border-white/15 text-white"
-                          : "bg-muted/50 hover:bg-muted text-foreground",
-                      )}
-                    >
-                      <div className="flex items-center gap-3">
-                        <div className="w-1.5 h-4 bg-emerald-500 rounded-full"></div>
-                        <span className={cn("text-sm font-medium", isGlass ? "text-white" : "text-foreground")}>Kick-Off</span>
-                      </div>
-                      {filters.types.kickoff ? (
-                        <CheckSquare
-                          className={cn("w-4 h-4 cursor-pointer", theme.primaryText)}
-                        />
-                      ) : (
-                        <Square className={cn("w-4 h-4 cursor-pointer", isGlass ? "text-white/50" : "text-muted-foreground")} />
-                      )}
-                    </div>
-                  </div>
-                </div>
-
-                <div>
-                  <div className={cn("flex items-center justify-between mb-3 cursor-pointer", isGlass ? "text-white/80" : "text-muted-foreground")}>
-                    <h3 className="text-sm font-medium">Platforms</h3>
-                    <ChevronDown className="w-4 h-4 cursor-pointer" />
-                  </div>
-                  <div className="space-y-2">
-                    <div
-                      onClick={() => toggleFilter("platforms", "meet")}
-                      className={cn(
-                        "flex items-center justify-between p-2.5 rounded-md cursor-pointer transition-colors",
-                        isGlass
-                          ? "bg-white/10 hover:bg-white/20 border border-white/15 text-white"
-                          : "bg-muted/50 hover:bg-muted text-foreground",
-                      )}
-                    >
-                      <div className="flex items-center gap-2">
-                        <Video className={cn("w-4 h-4", isGlass ? "text-emerald-400" : "text-emerald-600 dark:text-emerald-400")} />
-                        <span className={cn("text-sm font-medium", isGlass ? "text-white" : "text-foreground")}>Google Meet</span>
-                      </div>
-                      {filters.platforms.meet ? (
-                        <CheckSquare
-                          className={cn("w-4 h-4 cursor-pointer", theme.primaryText)}
-                        />
-                      ) : (
-                        <Square className={cn("w-4 h-4 cursor-pointer", isGlass ? "text-white/50" : "text-muted-foreground")} />
-                      )}
-                    </div>
-                    <div
-                      onClick={() => toggleFilter("platforms", "slack")}
-                      className={cn(
-                        "flex items-center justify-between p-2.5 rounded-md cursor-pointer transition-colors",
-                        isGlass
-                          ? "bg-white/10 hover:bg-white/20 border border-white/15 text-white"
-                          : "bg-muted/50 hover:bg-muted text-foreground",
-                      )}
-                    >
-                      <div className="flex items-center gap-2">
-                        <Hash className={cn("w-4 h-4", isGlass ? "text-sky-400" : "text-sky-500")} />
-                        <span className={cn("text-sm font-medium", variant === "glass" ? "text-neutral-900 dark:text-white" : isGlass ? "text-white" : "text-foreground")}>Slack</span>
-                      </div>
-                      {filters.platforms.slack ? (
-                        <CheckSquare
-                          className={cn("w-4 h-4 cursor-pointer", theme.primaryText)}
-                        />
-                      ) : (
-                        <Square className={cn("w-4 h-4 cursor-pointer", isGlass ? "text-white/50" : "text-muted-foreground")} />
-                      )}
-                    </div>
-                    <div
-                      onClick={() => toggleFilter("platforms", "discord")}
-                      className={cn(
-                        "flex items-center justify-between p-2.5 rounded-md cursor-pointer transition-colors",
-                        isGlass
-                          ? "bg-white/10 hover:bg-white/20 border border-white/15 text-white"
-                          : "bg-muted/50 hover:bg-muted text-foreground",
-                      )}
-                    >
-                      <div className="flex items-center gap-2">
-                        <MessageSquare className={cn("w-4 h-4", isGlass ? "text-indigo-400" : "text-indigo-500")} />
-                        <span className={cn("text-sm font-medium", isGlass ? "text-white" : "text-foreground")}>Discord</span>
-                      </div>
-                      {filters.platforms.discord ? (
-                        <CheckSquare
-                          className={cn("w-4 h-4 cursor-pointer", theme.primaryText)}
-                        />
-                      ) : (
-                        <Square className={cn("w-4 h-4 cursor-pointer", isGlass ? "text-white/50" : "text-muted-foreground")} />
-                      )}
-                    </div>
-                  </div>
-                </div>
-
-                <hr className={cn("my-5", isGlass ? "border-white/20" : "border-border")} />
-
+            <div className="relative z-10 flex flex-col gap-6">
+              <div className="flex items-center justify-between gap-3">
+                <h2 className={cn("avara-cal-rise truncate text-lg font-semibold", TEXT[tone])}>
+                  {periodLabel}
+                </h2>
                 <button
-                  onClick={() => {
-                    handleExportCSV();
-                    setIsMobileSidebarOpen(false);
-                  }}
+                  type="button"
+                  onClick={() => setIsMobileSidebarOpen(false)}
+                  aria-label="Close filters"
                   className={cn(
-                    "w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-md text-sm font-medium transition-colors cursor-pointer",
-                    isGlass
-                      ? "border border-white/25 bg-white/15 hover:bg-white/25 text-white backdrop-blur-md shadow-sm"
-                      : "bg-[#F7F7F6] dark:bg-background/50 hover:bg-[#EFEFED] dark:hover:bg-background/70 text-foreground",
+                    `inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full transition-[background-color,transform] duration-500 ${SOFT} active:scale-95`,
+                    FOCUS,
+                    WELL_BUTTON[tone],
                   )}
                 >
-                  Export CSV <Download className="w-4 h-4" />
+                  <X className="size-4" />
                 </button>
               </div>
+
+              {filterPanel(false)}
+
+              <button
+                type="button"
+                onClick={() => {
+                  handleExportCSV();
+                  setIsMobileSidebarOpen(false);
+                }}
+                className={cn(
+                  `flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full text-sm font-medium transition-[background-color,transform] duration-500 ${SOFT} active:scale-[0.98]`,
+                  FOCUS,
+                  WELL_BUTTON[tone],
+                )}
+              >
+                Export CSV <Download className="size-4" />
+              </button>
             </div>
           </div>
         </div>
 
-        {/* SIDEBAR FILTERS */}
+        {/* SIDEBAR */}
         <aside
           className={cn(
-            "w-64 flex-shrink-0 p-5 overflow-y-auto hidden lg:block z-10 transition-colors duration-300 relative",
+            "relative z-10 hidden w-64 flex-shrink-0 overflow-y-auto p-5 transition-colors duration-300 lg:block",
             styles.sidebar,
-            variant === "liquid-glass" && "rounded-l-[22px] sm:rounded-l-[28px]",
+            isLiquidGlass && "rounded-l-[22px] sm:rounded-l-[28px]",
           )}
         >
-          {variant === "liquid-glass" && (
-            <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden rounded-l-[22px] sm:rounded-l-[28px]">
-              <div
-                className="absolute -inset-10"
-                style={{
-                  backgroundImage:
-                    'url("https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg")',
-                  backgroundSize: "cover",
-                  backgroundPosition: "left center",
-                  filter: "url(#glass-blur)",
-                  transform: "scale(1.1)",
-                }}
-              />
-              <div className="absolute inset-0 bg-black/35 dark:bg-black/50 backdrop-blur-[2px]" />
-            </div>
+          {isLiquidGlass && (
+            <LiquidBackdrop
+              rounded="rounded-l-[22px] sm:rounded-l-[28px]"
+              position="left center"
+              dim="bg-black/35 dark:bg-black/50"
+            />
           )}
-
-          <div className="relative z-10 flex flex-col h-full">
-            <div className="flex items-center justify-between mb-4">
-              <h2 className={cn("font-semibold text-lg", variant === "liquid-glass" ? "text-white" : variant === "glass" ? "text-neutral-900 dark:text-white" : "text-foreground")}>
-                {monthName} {year}
+          <div className="relative z-10 flex h-full flex-col gap-6">
+            <div className="space-y-3">
+              <h2
+                key={periodLabel}
+                className={cn("avara-cal-rise text-lg font-semibold", TEXT[tone])}
+              >
+                {periodLabel}
               </h2>
-              <div className={cn("flex gap-1", variant === "liquid-glass" ? "text-white/80" : variant === "glass" ? "text-neutral-700 dark:text-white/80" : "text-muted-foreground")}>
-                <button
-                  type="button"
-                  aria-label="Previous period"
-                  onClick={prevPeriod}
-                  className={cn(
-                    "p-1 rounded transition-colors cursor-pointer",
-                    variant === "liquid-glass"
-                      ? "hover:bg-white/15 hover:text-white"
-                      : variant === "glass"
-                        ? "hover:bg-white/40 hover:text-neutral-900 dark:hover:bg-white/15 dark:hover:text-white"
-                        : "hover:bg-muted/50",
-                  )}
-                >
-                  <ChevronLeft className="w-4 h-4 cursor-pointer" />
-                </button>
-                <button
-                  type="button"
-                  aria-label="Next period"
-                  onClick={nextPeriod}
-                  className={cn(
-                    "p-1 rounded transition-colors cursor-pointer",
-                    variant === "liquid-glass"
-                      ? "hover:bg-white/15 hover:text-white"
-                      : variant === "glass"
-                        ? "hover:bg-white/40 hover:text-neutral-900 dark:hover:bg-white/15 dark:hover:text-white"
-                        : "hover:bg-muted/50",
-                  )}
-                >
-                  <ChevronRight className="w-4 h-4 cursor-pointer" />
-                </button>
+              <div className="avara-cal-rise" style={at(60)}>
+                <NavCluster
+                  onPrev={prevPeriod}
+                  onNext={nextPeriod}
+                  onToday={goToToday}
+                  variant={variant}
+                />
               </div>
             </div>
-
-            <hr className={cn("my-6", isGlass ? "border-white/20" : "border-border")} />
-
-            <div className="mb-6">
-              <div className={cn("flex items-center justify-between mb-3 cursor-pointer", isGlass ? "text-white/80" : "text-muted-foreground")}>
-                <h3 className="text-sm font-medium">Events</h3>
-                <ChevronDown className="w-4 h-4 cursor-pointer" />
-              </div>
-              <div className="space-y-2">
-                <div
-                  onClick={() => toggleFilter("types", "pentest")}
-                  className={cn(
-                    "flex items-center justify-between p-2 rounded-md cursor-pointer transition-colors",
-                    variant === "liquid-glass"
-                      ? "bg-white/10 hover:bg-white/20 border border-white/15 text-white"
-                      : variant === "glass"
-                        ? "bg-white/40 hover:bg-white/60 border border-white/50 text-neutral-900 dark:bg-white/10 dark:hover:bg-white/20 dark:border-white/15 dark:text-white"
-                        : "bg-muted/50 hover:bg-muted text-foreground",
-                  )}
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="w-1 h-4 bg-yellow-400 rounded-full"></div>
-                    <span className={cn("text-sm font-medium", variant === "liquid-glass" ? "text-white" : variant === "glass" ? "text-neutral-900 dark:text-white" : "text-foreground")}>Pentest</span>
-                  </div>
-                  {filters.types.pentest ? (
-                    <CheckSquare
-                      className={cn("w-4 h-4 cursor-pointer", theme.primaryText)}
-                    />
-                  ) : (
-                    <Square className={cn("w-4 h-4 cursor-pointer", isGlass ? "text-white/50" : "text-muted-foreground")} />
-                  )}
-                </div>
-                <div
-                  onClick={() => toggleFilter("types", "kickoff")}
-                  className={cn(
-                    "flex items-center justify-between p-2 rounded-md cursor-pointer transition-colors",
-                    variant === "liquid-glass"
-                      ? "bg-white/10 hover:bg-white/20 border border-white/15 text-white"
-                      : variant === "glass"
-                        ? "bg-white/40 hover:bg-white/60 border border-white/50 text-neutral-900 dark:bg-white/10 dark:hover:bg-white/20 dark:border-white/15 dark:text-white"
-                        : "bg-muted/50 hover:bg-muted text-foreground",
-                  )}
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="w-1 h-4 bg-emerald-500 rounded-full"></div>
-                    <span className={cn("text-sm font-medium", variant === "liquid-glass" ? "text-white" : variant === "glass" ? "text-neutral-900 dark:text-white" : "text-foreground")}>Kick-Off</span>
-                  </div>
-                  {filters.types.kickoff ? (
-                    <CheckSquare
-                      className={cn("w-4 h-4 cursor-pointer", theme.primaryText)}
-                    />
-                  ) : (
-                    <Square className={cn("w-4 h-4 cursor-pointer", isGlass ? "text-white/50" : "text-muted-foreground")} />
-                  )}
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <div className={cn("flex items-center justify-between mb-3 cursor-pointer", isGlass ? "text-white/80" : "text-muted-foreground")}>
-                <h3 className="text-sm font-medium">Platforms</h3>
-                <ChevronDown className="w-4 h-4 cursor-pointer" />
-              </div>
-              <div className="space-y-2">
-                <div
-                  onClick={() => toggleFilter("platforms", "meet")}
-                  className={cn(
-                    "flex items-center justify-between p-2 rounded-md cursor-pointer transition-colors",
-                    variant === "liquid-glass"
-                      ? "bg-white/10 hover:bg-white/20 border border-white/15 text-white"
-                      : variant === "glass"
-                        ? "bg-white/40 hover:bg-white/60 border border-white/50 text-neutral-900 dark:bg-white/10 dark:hover:bg-white/20 dark:border-white/15 dark:text-white"
-                        : "bg-muted/50 hover:bg-muted text-foreground",
-                  )}
-                >
-                  <div className="flex items-center gap-2">
-                    <Video className={cn("w-4 h-4", isGlass ? "text-emerald-400" : "text-emerald-600 dark:text-emerald-400")} />
-                    <span className={cn("text-sm font-medium", variant === "liquid-glass" ? "text-white" : variant === "glass" ? "text-neutral-900 dark:text-white" : "text-foreground")}>Google Meet</span>
-                  </div>
-                  {filters.platforms.meet ? (
-                    <CheckSquare
-                      className={cn("w-4 h-4 cursor-pointer", theme.primaryText)}
-                    />
-                  ) : (
-                    <Square className={cn("w-4 h-4 cursor-pointer", isGlass ? "text-white/50" : "text-muted-foreground")} />
-                  )}
-                </div>
-                <div
-                  onClick={() => toggleFilter("platforms", "slack")}
-                  className={cn(
-                    "flex items-center justify-between p-2 rounded-md cursor-pointer transition-colors",
-                    variant === "liquid-glass"
-                      ? "bg-white/10 hover:bg-white/20 border border-white/15 text-white"
-                      : variant === "glass"
-                        ? "bg-white/40 hover:bg-white/60 border border-white/50 text-neutral-900 dark:bg-white/10 dark:hover:bg-white/20 dark:border-white/15 dark:text-white"
-                        : "bg-muted/50 hover:bg-muted text-foreground",
-                  )}
-                >
-                  <div className="flex items-center gap-2">
-                    <Hash className={cn("w-4 h-4", isGlass ? "text-sky-400" : "text-sky-500")} />
-                    <span className={cn("text-sm font-medium", variant === "liquid-glass" ? "text-white" : variant === "glass" ? "text-neutral-900 dark:text-white" : "text-foreground")}>Slack</span>
-                  </div>
-                  {filters.platforms.slack ? (
-                    <CheckSquare
-                      className={cn("w-4 h-4 cursor-pointer", theme.primaryText)}
-                    />
-                  ) : (
-                    <Square className={cn("w-4 h-4 cursor-pointer", isGlass ? "text-white/50" : "text-muted-foreground")} />
-                  )}
-                </div>
-                <div
-                  onClick={() => toggleFilter("platforms", "discord")}
-                  className={cn(
-                    "flex items-center justify-between p-2 rounded-md cursor-pointer transition-colors",
-                    variant === "liquid-glass"
-                      ? "bg-white/10 hover:bg-white/20 border border-white/15 text-white"
-                      : variant === "glass"
-                        ? "bg-white/40 hover:bg-white/60 border border-white/50 text-neutral-900 dark:bg-white/10 dark:hover:bg-white/20 dark:border-white/15 dark:text-white"
-                        : "bg-muted/50 hover:bg-muted text-foreground",
-                  )}
-                >
-                  <div className="flex items-center gap-2">
-                    <MessageSquare className={cn("w-4 h-4", isGlass ? "text-indigo-400" : "text-indigo-500")} />
-                    <span className={cn("text-sm font-medium", variant === "liquid-glass" ? "text-white" : variant === "glass" ? "text-neutral-900 dark:text-white" : "text-foreground")}>Discord</span>
-                  </div>
-                  {filters.platforms.discord ? (
-                    <CheckSquare
-                      className={cn("w-4 h-4 cursor-pointer", theme.primaryText)}
-                    />
-                  ) : (
-                    <Square className={cn("w-4 h-4 cursor-pointer", isGlass ? "text-white/50" : "text-muted-foreground")} />
-                  )}
-                </div>
-              </div>
-            </div>
+            {filterPanel(variant === "minimal")}
           </div>
         </aside>
 
         {/* MAIN CALENDAR AREA */}
-        <main className="flex-1 flex flex-col min-w-0 h-full">
+        <main className="flex h-full min-w-0 flex-1 flex-col">
           <header
             className={cn(
-              "flex flex-col lg:flex-row items-start lg:items-center justify-between p-4 sm:p-5 gap-4 flex-shrink-0 z-10 transition-colors duration-300",
+              "z-10 flex flex-shrink-0 flex-col items-start justify-between gap-4 p-4 transition-colors duration-300 sm:p-5 lg:flex-row lg:items-center",
               styles.header,
             )}
           >
-            {/* Top Row: Title, Nav & Add Button */}
-            <div className="flex items-center justify-between w-full lg:w-auto gap-4">
-              <div className="flex items-center gap-2 sm:gap-4 lg:hidden">
+            <div className="flex w-full items-center justify-between gap-3 lg:w-auto">
+              <div className="flex min-w-0 items-center gap-2 sm:gap-3 lg:hidden">
                 <button
+                  type="button"
                   onClick={() => setIsMobileSidebarOpen(true)}
+                  aria-label="Open calendar filters"
                   className={cn(
-                    "p-2 rounded-lg transition-colors cursor-pointer",
-                    variant === "liquid-glass"
-                      ? "bg-white/15 hover:bg-white/25 border border-white/20 text-white backdrop-blur-md"
-                      : variant === "glass"
-                        ? "bg-white/40 hover:bg-white/60 border border-white/40 text-neutral-900 dark:bg-white/15 dark:hover:bg-white/25 dark:border-white/20 dark:text-white backdrop-blur-md"
-                        : "bg-[#F7F7F6] dark:bg-background/50 hover:bg-[#EFEFED] dark:hover:bg-background/70 text-foreground",
+                    `avara-cal-rise inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full transition-[background-color,transform] duration-500 ${SOFT} active:scale-95`,
+                    FOCUS,
+                    WELL_BUTTON[tone],
                   )}
-                  aria-label="Open Calendar Filters"
                 >
-                  <Menu className="w-5 h-5 cursor-pointer" />
+                  <Menu className="size-4" />
                 </button>
-                <div className={cn("flex gap-1", variant === "liquid-glass" ? "text-white/80" : variant === "glass" ? "text-neutral-700 dark:text-white/80" : "text-muted-foreground")}>
-                  <button
-                    type="button"
-                    aria-label="Previous period"
-                    onClick={prevPeriod}
-                    className={cn(
-                      "p-1 rounded transition-colors cursor-pointer",
-                      variant === "liquid-glass"
-                        ? "hover:bg-white/15 hover:text-white"
-                        : variant === "glass"
-                          ? "hover:bg-white/40 hover:text-neutral-900 dark:hover:bg-white/15 dark:hover:text-white"
-                          : "hover:bg-muted/50",
-                    )}
-                  >
-                    <ChevronLeft className="w-4 h-4 cursor-pointer" />
-                  </button>
-                  <button
-                    type="button"
-                    aria-label="Next period"
-                    onClick={nextPeriod}
-                    className={cn(
-                      "p-1 rounded transition-colors cursor-pointer",
-                      variant === "liquid-glass"
-                        ? "hover:bg-white/15 hover:text-white"
-                        : variant === "glass"
-                          ? "hover:bg-white/40 hover:text-neutral-900 dark:hover:bg-white/15 dark:hover:text-white"
-                          : "hover:bg-muted/50",
-                    )}
-                  >
-                    <ChevronRight className="w-4 h-4 cursor-pointer" />
-                  </button>
-                </div>
+                <h2
+                  key={periodLabel}
+                  className={cn("avara-cal-rise truncate text-base font-semibold sm:text-2xl", TEXT[tone])}
+                  style={at(40)}
+                >
+                  {periodLabel}
+                </h2>
               </div>
 
-              <h1 className={cn("text-base sm:text-2xl font-semibold whitespace-nowrap lg:hidden", variant === "liquid-glass" ? "text-white" : variant === "glass" ? "text-neutral-900 dark:text-white" : "text-foreground")}>
-                <span className="sm:hidden">
-                  {view === "day"
-                    ? `${monthShortName} ${date}, ${year}`
-                    : `${monthShortName} ${year}`}
-                </span>
-                <span className="hidden sm:inline">
-                  {view === "day"
-                    ? `${monthName} ${date}, ${year}`
-                    : `${monthName} ${year}`}
-                </span>
-              </h1>
-
-              {/* Add Button Always at Top Row */}
               <button
-                onClick={() => {
-                  setEditingEvent(null);
-                  setModalDate(`${year}-${String(month + 1).padStart(2, "0")}-${String(date).padStart(2, "0")}`);
-                  setModalTime("12:00");
-                  setEventType("pentest");
-                  setEventPlatform("meet");
-                  setIsAddModalOpen(true);
-                }}
+                type="button"
+                aria-label="Add event"
+                onClick={() => openAddModalForDate(toKey(currentDate))}
+                style={at(80)}
                 className={cn(
-                  "flex items-center gap-2 cursor-pointer px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all shadow-md ml-auto sm:ml-0",
+                  `avara-cal-rise ml-auto inline-flex h-9 cursor-pointer items-center gap-2 rounded-full px-3.5 text-sm font-semibold transition-[background-color,opacity,transform] duration-500 ${SOFT} active:scale-[0.98] sm:px-4 lg:ml-0`,
+                  FOCUS,
                   theme.primaryBg,
                 )}
               >
-                <Plus className="w-4 h-4 cursor-pointer" /> <span className="hidden sm:inline">Add</span>
+                <Plus className="size-4" /> <span className="hidden sm:inline">Add</span>
               </button>
             </div>
 
-            {/* Bottom Row: View Selectors + Export Button */}
-            <div className="flex items-center w-full lg:w-auto gap-2 sm:gap-4 justify-between lg:justify-end">
-              <div className={cn(
-                "flex p-1 rounded-xl text-xs sm:text-sm font-medium shrink-0 justify-start",
-                variant === "liquid-glass"
-                  ? "bg-black/30 dark:bg-black/40 border border-white/20 backdrop-blur-md"
-                  : variant === "glass"
-                    ? "bg-white/30 dark:bg-white/10 border border-white/40 dark:border-white/15 backdrop-blur-md"
-                    : "bg-muted/60",
-              )}>
-                <button
-                  onClick={() => setView("day")}
-                  className={cn(
-                    "px-3 sm:px-4 py-1.5 cursor-pointer rounded-lg shadow-sm transition-all",
-                    view === "day"
-                      ? variant === "liquid-glass"
-                        ? "bg-white/25 text-white font-semibold shadow-[0_2px_8px_rgba(0,0,0,0.3),inset_0_1px_1px_rgba(255,255,255,0.4)] border border-white/30 backdrop-blur-md"
-                        : theme.lightBg
-                      : variant === "liquid-glass"
-                        ? "text-white/70 hover:text-white hover:bg-white/10"
-                        : variant === "glass"
-                          ? "text-neutral-700 hover:text-neutral-900 dark:text-white/70 dark:hover:text-white"
-                          : "hover:text-foreground text-muted-foreground",
-                  )}
-                >
-                  Day
-                </button>
-                <button
-                  onClick={() => setView("week")}
-                  className={cn(
-                    "px-3 sm:px-4 py-1.5 cursor-pointer rounded-lg shadow-sm transition-all",
-                    view === "week"
-                      ? variant === "liquid-glass"
-                        ? "bg-white/25 text-white font-semibold shadow-[0_2px_8px_rgba(0,0,0,0.3),inset_0_1px_1px_rgba(255,255,255,0.4)] border border-white/30 backdrop-blur-md"
-                        : theme.lightBg
-                      : variant === "liquid-glass"
-                        ? "text-white/70 hover:text-white hover:bg-white/10"
-                        : variant === "glass"
-                          ? "text-neutral-700 hover:text-neutral-900 dark:text-white/70 dark:hover:text-white"
-                          : "hover:text-foreground text-muted-foreground",
-                  )}
-                >
-                  Week
-                </button>
-                <button
-                  onClick={() => setView("month")}
-                  className={cn(
-                    "px-3 sm:px-4 py-1.5 cursor-pointer rounded-lg shadow-sm transition-all",
-                    view === "month"
-                      ? variant === "liquid-glass"
-                        ? "bg-white/25 text-white font-semibold shadow-[0_2px_8px_rgba(0,0,0,0.3),inset_0_1px_1px_rgba(255,255,255,0.4)] border border-white/30 backdrop-blur-md"
-                        : theme.lightBg
-                      : variant === "liquid-glass"
-                        ? "text-white/70 hover:text-white hover:bg-white/10"
-                        : variant === "glass"
-                          ? "text-neutral-700 hover:text-neutral-900 dark:text-white/70 dark:hover:text-white"
-                          : "hover:text-foreground text-muted-foreground",
-                  )}
-                >
-                  Month
-                </button>
+            <div className="flex w-full items-center justify-between gap-2 sm:gap-3 lg:w-auto lg:justify-end">
+              <div className="avara-cal-rise lg:hidden" style={at(110)}>
+                <NavCluster
+                  onPrev={prevPeriod}
+                  onNext={nextPeriod}
+                  onToday={goToToday}
+                  variant={variant}
+                />
               </div>
-
+              <div className="avara-cal-rise" style={at(140)}>
+                <ViewSwitch view={view} onChange={setView} variant={variant} />
+              </div>
               <button
+                type="button"
                 onClick={handleExportCSV}
+                style={at(170)}
                 className={cn(
-                  "hidden sm:flex items-center cursor-pointer gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-medium transition-colors",
-                  variant === "liquid-glass"
-                    ? "border border-white/25 bg-white/15 hover:bg-white/25 text-white backdrop-blur-md shadow-xs"
-                    : variant === "glass"
-                      ? "border border-white/40 dark:border-white/20 bg-white/30 hover:bg-white/50 text-neutral-900 dark:bg-white/10 dark:hover:bg-white/20 dark:text-white backdrop-blur-md shadow-xs"
-                      : "hover:bg-muted/50",
+                  `avara-cal-rise hidden h-9 cursor-pointer items-center gap-2 rounded-full px-4 text-sm font-medium transition-[background-color,transform] duration-500 ${SOFT} active:scale-[0.98] sm:inline-flex`,
+                  FOCUS,
+                  WELL_BUTTON[tone],
                 )}
               >
-                Export <Download className="w-3.5 h-3.5 sm:w-4 sm:h-4 cursor-pointer" />
+                Export <Download className="size-4" />
               </button>
             </div>
           </header>
 
-          {/* Grid Container */}
+          {/* Grid */}
           <div
             className={cn(
-              "flex-1 overflow-hidden relative transition-colors duration-300 flex flex-col",
+              "relative flex flex-1 flex-col overflow-hidden transition-colors duration-300",
               styles.gridOuter,
             )}
           >
             {view === "month" ? (
-              <div className="w-full min-w-0 flex flex-col h-full">
+              <div key={gridKey} role="tabpanel" aria-label="Month" className="flex h-full w-full min-w-0 flex-col">
                 <div
                   className={cn(
                     "sticky top-0 z-20 grid grid-cols-7 transition-colors duration-300",
                     styles.gridHeader,
                   )}
                 >
-                  {[
-                    "Monday",
-                    "Tuesday",
-                    "Wednesday",
-                    "Thursday",
-                    "Friday",
-                    "Saturday",
-                    "Sunday",
-                  ].map((dayName, idx) => (
+                  {WEEKDAYS.map((dayName, idx) => (
                     <div
                       key={dayName}
+                      style={at(idx * 30)}
                       className={cn(
-                        "py-1.5 sm:py-3 px-1 sm:px-4 text-[11px] sm:text-sm font-semibold text-center truncate",
-                        variant === "liquid-glass"
-                          ? "text-white/90"
-                          : variant === "glass"
-                            ? "text-neutral-900 dark:text-white/90"
-                            : "text-muted-foreground",
-                        variant !== "minimal" && idx !== 6
-                          ? isGlass ? "border-r border-white/15" : "border-r border-transparent"
-                          : "",
+                        "avara-cal-rise @container truncate px-1 py-1.5 text-center text-[11px] font-medium sm:px-4 sm:py-3 sm:text-xs",
+                        isGlass ? cn("font-semibold", MUTED[tone]) : "text-muted-foreground",
+                        isGlass && idx !== 6 && "border-r border-white/15",
                       )}
                     >
-                      <span className="hidden sm:inline">{dayName}</span>
-                      <span className="sm:hidden">{dayName.slice(0, 3)}</span>
+                      <span className="hidden @[7.5rem]:inline">{dayName}</span>
+                      <span className="@[7.5rem]:hidden">{dayName.slice(0, 3)}</span>
                     </div>
                   ))}
                 </div>
 
-                <div
+                <HoverPillGroup
+                  variant={variant}
+                  rounded={cellRound}
+                  pillClass={CELL_PILL_Z}
                   className={cn(
-                    "grid flex-1 grid-cols-7 auto-rows-[minmax(65px,1fr)] md:auto-rows-[minmax(95px,1fr)] lg:auto-rows-[minmax(120px,1fr)]",
+                    "grid flex-1 auto-rows-[minmax(65px,1fr)] grid-cols-7 md:auto-rows-[minmax(95px,1fr)] lg:auto-rows-[minmax(120px,1fr)]",
                     styles.gridGap,
                   )}
                 >
-                  {calendarDays.map((dayObj, index) => {
-                    const dayEvents = filteredEvents.filter(
-                      (e) => e.date === dayObj.dateKey,
-                    );
-                    return (
-                      <CalendarCell
-                        key={index}
-                        day={dayObj.day}
-                        events={dayEvents}
-                        isGray={!dayObj.isCurrentMonth}
-                        activePopupEventId={activePopupEventId}
-                        setActivePopupEventId={setActivePopupEventId}
-                        colIndex={index % 7}
-                        rowIndex={Math.floor(index / 7)}
-                        dateStr={dayObj.dateKey.split("-").reverse().join(".")}
-                        onDeleteEvent={deleteEvent}
-                        onEditEvent={openEditModal}
-                        onClickCell={() => openAddModalForDate(dayObj.dateKey)}
-                        cellClass={styles.cellBg}
-                        theme={theme}
-                        variant={variant}
-                      />
-                    );
-                  })}
-                </div>
+                  {calendarDays.map((dayObj, index) => (
+                    <CalendarCell
+                      key={dayObj.dateKey}
+                      day={dayObj.day}
+                      events={filteredEvents.filter((e) => e.date === dayObj.dateKey)}
+                      isGray={!dayObj.isCurrentMonth}
+                      isToday={dayObj.dateKey === todayKey}
+                      animDelay={120 + index * 14}
+                      activePopupEventId={activePopupEventId}
+                      setActivePopupEventId={setActivePopupEventId}
+                      colIndex={index % 7}
+                      rowIndex={Math.floor(index / 7)}
+                      dateStr={dayObj.dateKey.split("-").reverse().join(".")}
+                      onDeleteEvent={deleteEvent}
+                      onEditEvent={openEditModal}
+                      onClickCell={() => openAddModalForDate(dayObj.dateKey)}
+                      cellClass={styles.cellBg}
+                      theme={theme}
+                      variant={variant}
+                    />
+                  ))}
+                </HoverPillGroup>
               </div>
             ) : (
-              <div className={cn("w-full min-w-0 flex flex-col flex-1 overflow-y-auto max-h-[580px] sm:max-h-[660px] [scrollbar-width:thin] [scrollbar-color:rgba(255,255,255,0.2)_transparent]", isGlass ? "bg-transparent" : "bg-card/60")}>
-                {/* Time Grid Sticky Header Bar */}
+              <div
+                key={gridKey}
+                ref={timeScrollRef}
+                role="tabpanel"
+                aria-label={view === "week" ? "Week" : "Day"}
+                className={cn(
+                  "relative flex max-h-[580px] min-w-0 flex-1 flex-col overflow-y-auto [scrollbar-width:none] sm:max-h-[660px] [&::-webkit-scrollbar]:hidden",
+                  "bg-transparent",
+                )}
+              >
+                {/* Sticky day header */}
                 <div
                   className={cn(
-                    "sticky top-0 z-20 flex border-b transition-colors duration-300 shrink-0",
-                    isGlass ? "border-white/15" : "border-border",
+                    "sticky top-0 z-20 flex shrink-0 transition-colors duration-300",
+                    isPlainGrid ? "gap-1.5" : "border-b border-white/15",
                     styles.gridHeader,
                   )}
                 >
-                  <div className={cn(
-                    "w-16 sm:w-20 shrink-0 py-2 px-1 text-center text-xs font-semibold border-r flex items-center justify-center",
-                    variant === "liquid-glass"
-                      ? "text-white/80 border-white/15 bg-white/5"
-                      : variant === "glass"
-                        ? "text-neutral-900 font-semibold dark:text-white/80 border-white/15 bg-white/20 dark:bg-white/5"
-                        : "text-muted-foreground border-border/70 bg-muted/20",
-                  )}>
+                  <div
+                    className={cn(
+                      "flex w-16 shrink-0 items-center justify-center px-1 py-2 text-center text-xs font-medium sm:w-20",
+                      MUTED[tone],
+                      isGlass && "border-r border-white/15",
+                    )}
+                  >
                     Time
                   </div>
                   <div
                     className={cn(
-                      "flex-1 grid",
+                      "grid flex-1",
                       view === "week" ? "grid-cols-7" : "grid-cols-1",
+                      isPlainGrid && "gap-1.5",
                     )}
                   >
                     {calendarDays.map((dayObj, idx) => {
-                      const [y, m, d] = dayObj.dateKey.split("-").map(Number);
-                      const dateObj = new Date(y, m - 1, d);
+                      const dateObj = parseKey(dayObj.dateKey);
                       const dayName = dateObj.toLocaleDateString("en-US", {
-                        weekday: "short",
+                        weekday: view === "day" ? "long" : "short",
                       });
-                      const fullDayName = dateObj.toLocaleDateString("en-US", {
-                        weekday: "long",
-                      });
-                      const isToday =
-                        new Date().toDateString() === dateObj.toDateString();
-
+                      const isToday = dayObj.dateKey === todayKey;
                       return (
                         <div
                           key={dayObj.dateKey}
+                          style={at(idx * 30)}
                           className={cn(
-                            "py-2 px-1 text-center font-medium text-xs sm:text-sm truncate flex flex-col items-center justify-center gap-0.5",
-                            variant === "liquid-glass"
-                              ? "text-white"
-                              : variant === "glass"
-                                ? "text-neutral-900 dark:text-white"
-                                : "text-foreground",
-                            idx < calendarDays.length - 1
-                              ? isGlass ? "border-r border-white/15" : "border-r border-transparent"
-                              : "",
+                            "avara-cal-rise flex flex-col items-center justify-center gap-0.5 truncate px-1 py-2 text-center text-xs font-medium sm:text-sm",
+                            TEXT[tone],
+                            isGlass && idx < calendarDays.length - 1 && "border-r border-white/15",
                           )}
                         >
-                          <span className={cn(
-                            "text-[10px] sm:text-xs uppercase tracking-wider font-semibold",
-                            variant === "liquid-glass"
-                              ? "text-white/70"
-                              : variant === "glass"
-                                ? "text-neutral-700 dark:text-white/70"
-                                : "text-muted-foreground",
-                          )}>
-                            {view === "day" ? fullDayName : dayName}
+                          <span
+                            className={cn(
+                              "text-[10px] font-medium tracking-wider uppercase sm:text-xs",
+                              MUTED[tone],
+                            )}
+                          >
+                            {dayName}
                           </span>
                           <span
                             className={cn(
-                              "text-xs sm:text-sm font-semibold w-6 h-6 sm:w-7 sm:h-7 flex items-center justify-center rounded-full transition-colors",
-                              isToday
-                                ? theme.primaryBg
-                                : variant === "liquid-glass"
-                                  ? "text-white hover:bg-white/20"
-                                  : variant === "glass"
-                                    ? "text-neutral-900 hover:bg-white/30 dark:text-white dark:hover:bg-white/15"
-                                    : "text-foreground hover:bg-muted",
+                              "flex size-6 items-center justify-center rounded-full text-xs font-semibold sm:size-7 sm:text-sm",
+                              isToday && theme.primaryBg,
                             )}
                           >
                             {dayObj.day}
@@ -2133,73 +2565,68 @@ export default function CalendarDashboard({
                   </div>
                 </div>
 
-                {/* Time Grid Body */}
-                <div className="flex-1 flex flex-col">
+                {/* Time rows */}
+                <HoverPillGroup
+                  variant={variant}
+                  rounded={cellRound}
+                  pillClass={CELL_PILL_Z}
+                  className={cn("flex flex-1 flex-col", isPlainGrid && "gap-1.5")}
+                >
                   {TIME_SLOTS.map((slot, slotIdx) => (
                     <div
                       key={slot.label}
-                      className={cn("flex min-h-[38px] sm:min-h-[44px] border-b", isGlass ? "border-white/15" : "border-border/70")}
+                      data-hour={slot.startHour}
+                      style={at(80 + Math.min(slotIdx, 12) * 30)}
+                      className={cn(
+                        "avara-cal-rise flex min-h-[38px] sm:min-h-[44px]",
+                        isPlainGrid ? "gap-1.5" : "border-b border-white/15",
+                      )}
                     >
-                      {/* Time Label Column */}
-                      <div className={cn(
-                        "w-16 sm:w-20 shrink-0 px-1 py-1 flex items-center justify-center text-[10px] sm:text-xs font-semibold border-r select-none",
-                        variant === "liquid-glass"
-                          ? "text-white/80 border-white/15 bg-white/5"
-                          : variant === "glass"
-                            ? "text-neutral-900 font-semibold dark:text-white/80 border-white/15 bg-white/20 dark:bg-white/5"
-                            : "text-muted-foreground border-border/70 bg-muted/20",
-                      )}>
+                      <div
+                        className={cn(
+                          "flex w-16 shrink-0 items-center justify-center px-1 py-1 text-[10px] font-medium select-none sm:w-20 sm:text-xs",
+                          MUTED[tone],
+                          isGlass && "border-r border-white/15 bg-white/5",
+                        )}
+                      >
                         {slot.label}
                       </div>
 
-                      {/* Days Grid Columns */}
                       <div
                         className={cn(
-                          "flex-1 grid",
+                          "grid flex-1",
                           view === "week" ? "grid-cols-7" : "grid-cols-1",
+                          isPlainGrid && "gap-1.5",
                         )}
                       >
-                        {calendarDays.map((dayObj, dayIdx) => {
-                          const slotEvents = filteredEvents.filter((e) => {
-                            if (e.date !== dayObj.dateKey) return false;
-                            return getSlotIndexForTime(e.time) === slotIdx;
-                          });
-
-                          return (
-                            <TimeGridCell
-                              key={`${dayObj.dateKey}-${slot.label}`}
-                              events={slotEvents}
-                              activePopupEventId={activePopupEventId}
-                              setActivePopupEventId={setActivePopupEventId}
-                              colIndex={view === "day" ? 0 : dayIdx}
-                              rowIndex={slotIdx}
-                              dateStr={dayObj.dateKey
-                                .split("-")
-                                .reverse()
-                                .join(".")}
-                              onDeleteEvent={deleteEvent}
-                              onEditEvent={openEditModal}
-                              onClickCell={() =>
-                                openAddModalForDate(
-                                  dayObj.dateKey,
-                                  slot.timeStr,
-                                )
-                              }
-                              cellClass={cn(
-                                styles.cellBg,
-                                dayIdx < calendarDays.length - 1
-                                  ? isGlass ? "border-r border-white/15" : "border-r border-border/70"
-                                  : "",
-                              )}
-                              theme={theme}
-                              variant={variant}
-                            />
-                          );
-                        })}
+                        {calendarDays.map((dayObj, dayIdx) => (
+                          <TimeGridCell
+                            key={`${dayObj.dateKey}-${slot.label}`}
+                            events={filteredEvents.filter(
+                              (e) =>
+                                e.date === dayObj.dateKey &&
+                                getSlotIndexForTime(e.time) === slotIdx,
+                            )}
+                            activePopupEventId={activePopupEventId}
+                            setActivePopupEventId={setActivePopupEventId}
+                            colIndex={view === "day" ? 0 : dayIdx}
+                            rowIndex={slotIdx}
+                            dateStr={dayObj.dateKey.split("-").reverse().join(".")}
+                            onDeleteEvent={deleteEvent}
+                            onEditEvent={openEditModal}
+                            onClickCell={() => openAddModalForDate(dayObj.dateKey, slot.timeStr)}
+                            cellClass={cn(
+                              styles.cellBg,
+                              isGlass && dayIdx < calendarDays.length - 1 && "border-r border-white/15",
+                            )}
+                            theme={theme}
+                            variant={variant}
+                          />
+                        ))}
                       </div>
                     </div>
                   ))}
-                </div>
+                </HoverPillGroup>
               </div>
             )}
           </div>
@@ -2209,47 +2636,25 @@ export default function CalendarDashboard({
       {/* --- ADD / EDIT EVENT MODAL --- */}
       {isAddModalOpen && (
         <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-md p-4 cursor-pointer"
+          className="avara-cal-fade fixed inset-0 z-[100] flex cursor-pointer items-center justify-center bg-black/40 p-4 backdrop-blur-sm"
           onClick={closeModal}
         >
           <div
-            className={cn(
-              "w-full max-w-md shadow-2xl animate-in fade-in zoom-in duration-200 cursor-default relative",
-              variant === "liquid-glass"
-                ? "rounded-[22px] sm:rounded-[28px] text-white shadow-[0_25px_60px_rgba(0,0,0,0.5)] border-0"
-                : variant === "glass"
-                  ? "rounded-xl bg-white/50 dark:bg-black/60 backdrop-blur-3xl border border-white/50 dark:border-white/20 text-neutral-900 dark:text-white shadow-2xl"
-                  : "rounded-[1.25rem] bg-card shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]",
-            )}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby={`${titleId}-heading`}
+            className={cn("avara-cal-pop relative w-full max-w-md cursor-default", MODAL_SURFACE[tone])}
             onClick={(e) => e.stopPropagation()}
           >
-            {variant === "liquid-glass" && (
+            {isLiquidGlass && (
               <>
-                {/* Modal Layer 0: Liquid SVG Displaced Wave Background */}
-                <div className="absolute inset-0 overflow-hidden rounded-[22px] sm:rounded-[28px] pointer-events-none z-0">
-                  <div
-                    className="absolute -inset-10"
-                    style={{
-                      backgroundImage:
-                        'url("https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg")',
-                      backgroundSize: "cover",
-                      backgroundPosition: "center",
-                      filter: "url(#glass-blur)",
-                      transform: "scale(1.1)",
-                    }}
-                  />
-                  <div className="absolute inset-0 bg-black/40 dark:bg-black/60 backdrop-blur-[2px]" />
-                  <div
-                    className="absolute inset-0 rounded-[22px] sm:rounded-[28px]"
-                    style={{
-                      boxShadow:
-                        "0 20px 50px rgba(0, 0, 0, 0.4), 0 0 20px rgba(255, 255, 255, 0.08)",
-                    }}
-                  />
-                </div>
-                {/* Modal Layer 3: Specular Inner Border Highlight */}
+                <LiquidBackdrop rounded={LIQUID_ROUND} dim="bg-black/40 dark:bg-black/60" glow />
                 <div
-                  className="absolute inset-0 z-30 pointer-events-none rounded-[22px] sm:rounded-[28px] border border-white/40 dark:border-white/15"
+                  aria-hidden
+                  className={cn(
+                    "pointer-events-none absolute inset-0 z-30 border border-white/40 dark:border-white/15",
+                    LIQUID_ROUND,
+                  )}
                   style={{
                     boxShadow:
                       "inset 2px 2px 2px 0 rgba(255, 255, 255, 0.45), inset -2px -2px 2px 0 rgba(255, 255, 255, 0.3)",
@@ -2258,147 +2663,87 @@ export default function CalendarDashboard({
               </>
             )}
 
-            <div className="relative z-40 flex flex-col flex-1">
-              <div
-                className={cn(
-                  "flex items-center justify-between px-6 py-4 border-b",
-                  variant === "liquid-glass"
-                    ? "border-white/20 dark:border-white/15 bg-white/10 dark:bg-white/5 text-white"
-                    : variant === "glass"
-                      ? "border-black/10 dark:border-white/20"
-                      : "border-border",
-                )}
-              >
+            <div className="relative z-40 flex flex-1 flex-col">
+              <div className="flex items-center justify-between gap-3 px-6 pt-6">
                 <h3
-                  className={cn(
-                    "font-semibold text-lg",
-                    variant === "liquid-glass"
-                      ? "text-white"
-                      : variant === "glass"
-                        ? "text-neutral-900 dark:text-white"
-                        : "text-foreground",
-                  )}
+                  id={`${titleId}-heading`}
+                  className="avara-cal-rise text-lg font-semibold"
+                  style={at(60)}
                 >
                   {editingEvent ? "Update Event" : "Add New Event"}
                 </h3>
                 <button
+                  type="button"
                   onClick={closeModal}
+                  aria-label="Close"
                   className={cn(
-                    "cursor-pointer p-1 rounded-md transition-colors",
-                    variant === "liquid-glass"
-                      ? "text-white/80 hover:text-white hover:bg-white/15"
-                      : variant === "glass"
-                        ? "text-neutral-600 hover:text-neutral-900 hover:bg-black/5 dark:text-white/70 dark:hover:text-white dark:hover:bg-white/10"
-                        : "text-muted-foreground hover:text-foreground",
+                    `avara-cal-rise inline-flex size-9 cursor-pointer items-center justify-center rounded-full transition-[background-color,transform] duration-500 ${SOFT} active:scale-95`,
+                    FOCUS,
+                    WELL_BUTTON[tone],
                   )}
+                  style={at(80)}
                 >
-                  <X className="w-5 h-5 cursor-pointer" />
+                  <X className="size-4" />
                 </button>
               </div>
-              <form onSubmit={handleSaveEvent} className="p-6 space-y-4">
-                <div>
-                  <label
-                    className={cn(
-                      "block text-sm font-medium mb-1",
-                      variant === "liquid-glass"
-                        ? "text-white/90"
-                        : variant === "glass"
-                          ? "text-neutral-800 dark:text-white/90"
-                          : "text-foreground",
-                    )}
-                  >
+              <form onSubmit={handleSaveEvent} className="space-y-4 p-6">
+                <div className="avara-cal-rise" style={at(120)}>
+                  <label htmlFor={`${titleId}-title`} className={labelClass}>
                     Event Title
                   </label>
                   <input
+                    id={`${titleId}-title`}
                     required
+                    autoFocus
                     name="title"
                     type="text"
                     defaultValue={editingEvent ? editingEvent.title : ""}
                     placeholder="e.g. Q3 Roadmap Review"
                     className={cn(
-                      "w-full cursor-text border rounded-xl px-3 py-2 text-sm bg-transparent focus:ring-2 focus:outline-none transition-all",
-                      variant === "liquid-glass"
-                        ? "border-white/25 text-white placeholder:text-white/50 bg-white/10 hover:bg-white/15 focus:bg-white/20 focus:border-white/50 shadow-[inset_0_1px_1px_rgba(255,255,255,0.15)]"
-                        : variant === "glass"
-                          ? "border-black/15 text-neutral-900 placeholder:text-neutral-400 bg-black/5 hover:bg-black/10 focus:bg-white/40 focus:border-black/30 dark:border-white/25 dark:text-white dark:placeholder:text-white/50 dark:bg-white/10 dark:hover:bg-white/15 dark:focus:bg-white/20 dark:focus:border-white/50"
-                          : "border-input text-foreground",
+                      `w-full cursor-text rounded-full border px-4 py-2.5 text-sm outline-none transition-[background-color,border-color,box-shadow] duration-500 ${SOFT} focus-visible:ring-2 focus-visible:ring-ring`,
+                      FIELD[tone],
                       theme.focusRing,
                     )}
                   />
                 </div>
-                <div className="grid grid-cols-2 gap-4">
-                  <CustomDatePicker
-                    value={modalDate}
-                    onChange={setModalDate}
-                    variant={variant}
-                    theme={theme}
-                  />
-                  <CustomTimePicker
-                    value={modalTime}
-                    onChange={setModalTime}
-                    variant={variant}
-                    theme={theme}
-                  />
+                <div className="avara-cal-rise grid grid-cols-2 gap-4" style={at(170)}>
+                  <CustomDatePicker value={modalDate} onChange={setModalDate} variant={variant} theme={theme} />
+                  <CustomTimePicker value={modalTime} onChange={setModalTime} variant={variant} theme={theme} />
                 </div>
-                <div className="grid grid-cols-2 gap-4">
+                <div className="avara-cal-rise grid grid-cols-2 gap-4" style={at(220)}>
                   <div>
-                    <label
-                      className={cn(
-                        "block text-sm font-medium mb-1",
-                        variant === "liquid-glass"
-                          ? "text-white/90"
-                          : variant === "glass"
-                            ? "text-neutral-800 dark:text-white/90"
-                            : "text-foreground",
-                      )}
-                    >
-                      Event Type
-                    </label>
+                    <span className={labelClass}>Event Type</span>
                     <input type="hidden" name="type" value={eventType} />
                     <SelectBlock
                       options={EVENT_TYPE_OPTIONS}
                       value={eventType}
                       onChange={setEventType}
                       color={color}
-                      variant={variant === "liquid-glass" ? "liquid-glass" : isGlass ? "glass" : "default"}
+                      variant={isLiquidGlass ? "liquid-glass" : isGlass ? "glass" : "filled"}
                       inputSize="sm"
                     />
                   </div>
                   <div>
-                    <label
-                      className={cn(
-                        "block text-sm font-medium mb-1",
-                        variant === "liquid-glass"
-                          ? "text-white/90"
-                          : variant === "glass"
-                            ? "text-neutral-800 dark:text-white/90"
-                            : "text-foreground",
-                      )}
-                    >
-                      Platform
-                    </label>
+                    <span className={labelClass}>Platform</span>
                     <input type="hidden" name="platform" value={eventPlatform} />
                     <SelectBlock
                       options={EVENT_PLATFORM_OPTIONS}
                       value={eventPlatform}
                       onChange={setEventPlatform}
                       color={color}
-                      variant={variant === "liquid-glass" ? "liquid-glass" : isGlass ? "glass" : "default"}
+                      variant={isLiquidGlass ? "liquid-glass" : isGlass ? "glass" : "filled"}
                       inputSize="sm"
                     />
                   </div>
                 </div>
-                <div className="pt-4 flex items-center justify-end gap-3">
+                <div className="avara-cal-rise flex items-center justify-end gap-3 pt-2" style={at(270)}>
                   <button
                     type="button"
                     onClick={closeModal}
                     className={cn(
-                      "px-4 py-2 text-sm font-medium rounded-xl transition-colors cursor-pointer",
-                      variant === "liquid-glass"
-                        ? "text-white/80 hover:bg-white/15 hover:text-white"
-                        : variant === "glass"
-                          ? "text-neutral-700 hover:bg-black/5 hover:text-neutral-900 dark:text-white/80 dark:hover:bg-white/10 dark:hover:text-white"
-                          : "text-foreground hover:bg-muted",
+                      `h-11 cursor-pointer rounded-full px-5 text-sm font-medium transition-[background-color,transform] duration-500 ${SOFT} active:scale-[0.98]`,
+                      FOCUS,
+                      WELL_BUTTON[tone],
                     )}
                   >
                     Cancel
@@ -2406,7 +2751,8 @@ export default function CalendarDashboard({
                   <button
                     type="submit"
                     className={cn(
-                      "px-4 py-2 text-sm font-semibold rounded-xl transition-colors shadow-sm cursor-pointer",
+                      `h-11 cursor-pointer rounded-full px-6 text-sm font-semibold transition-[background-color,opacity,transform] duration-500 ${SOFT} active:scale-[0.98]`,
+                      FOCUS,
                       theme.primaryBg,
                     )}
                   >
@@ -2441,6 +2787,9 @@ interface CalendarCellBaseProps {
 interface CalendarCellProps extends CalendarCellBaseProps {
   day: number | string;
   isGray?: boolean;
+  isToday?: boolean;
+  /** Start of the cell's entrance, in ms, so the grid fills in top to bottom, left to right. */
+  animDelay?: number;
 }
 
 type TimeGridCellProps = CalendarCellBaseProps;
@@ -2450,6 +2799,8 @@ function CalendarCell({
   day,
   events = [],
   isGray,
+  isToday,
+  animDelay = 0,
   activePopupEventId,
   setActivePopupEventId,
   colIndex,
@@ -2460,268 +2811,52 @@ function CalendarCell({
   onClickCell,
   cellClass,
   theme,
-  variant,
+  variant = "default",
 }: CalendarCellProps) {
-  const popupXClass = colIndex >= 4 ? "sm:right-0" : "sm:left-0";
-  const popupYClass = rowIndex >= 4 ? "sm:bottom-full sm:mb-2" : "sm:top-12";
-  const isAnyPopupOpen = events.some((e: CalendarEvent) => e.id === activePopupEventId);
+  const tone = toneOf(variant);
+  const popupPlacement = cn(
+    colIndex >= 4 ? "sm:right-0" : "sm:left-0",
+    rowIndex >= 4 ? "sm:bottom-full sm:mb-2" : "sm:top-12",
+  );
+  const moreId = `more:${dateStr}`;
+  const isAnyPopupOpen =
+    activePopupEventId === moreId || events.some((e) => e.id === activePopupEventId);
 
   return (
     <div
+      data-pill
       onClick={onClickCell}
+      style={at(animDelay)}
       className={cn(
-        `relative flex flex-col p-1.5 sm:p-2 h-full transition-colors cursor-pointer ${isAnyPopupOpen ? "z-30" : "z-10 hover:z-20"} ${
-          isGray
-            ? variant === "liquid-glass"
-              ? "text-white/40 opacity-50"
-              : variant === "glass"
-                ? "text-neutral-400 dark:text-white/40 opacity-50"
-                : "text-muted-foreground opacity-60"
-            : variant === "liquid-glass"
-              ? "text-white font-semibold"
-              : variant === "glass"
-                ? "text-neutral-900 font-semibold dark:text-white"
-                : "text-foreground"
-        }`,
+        "avara-cal-rise @container relative flex h-full cursor-pointer flex-col p-1.5 sm:p-2",
+        isAnyPopupOpen ? "z-30" : "z-10",
+        TEXT[tone],
+        tone !== "plain" && "font-semibold",
         cellClass,
       )}
     >
       <div
-        className={`text-xs sm:text-sm font-medium mb-1 sm:mb-2 w-5 h-5 sm:w-6 sm:h-6 flex items-center justify-center rounded shrink-0`}
+        className={cn(
+          "mb-1 flex size-5 shrink-0 items-center justify-center rounded-full text-xs font-medium sm:mb-2 sm:size-7 sm:text-sm",
+          isToday ? theme.primaryBg : isGray && cn("opacity-50", tone === "plain" && "text-muted-foreground"),
+        )}
       >
         {day}
       </div>
-
-      <div className="flex-1 overflow-y-auto space-y-1 sm:space-y-1.5 pr-1 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
-        {events.map((event: CalendarEvent) => {
-          const isPopupOpen = activePopupEventId === event.id;
-          const isPentest = event.type === "pentest";
-          const borderClass = isGray
-            ? variant === "liquid-glass"
-              ? "border-white/10 bg-white/10 text-white/50"
-              : variant === "glass"
-                ? "border-black/10 bg-black/5 text-neutral-500 dark:border-white/10 dark:bg-white/10 dark:text-white/50"
-                : "border-border bg-muted text-muted-foreground"
-            : isPentest
-              ? variant === "liquid-glass"
-                ? "border-amber-400/40 bg-amber-500/25 text-amber-100 backdrop-blur-sm shadow-xs font-medium"
-                : variant === "glass"
-                  ? "border-amber-500/50 bg-amber-400/30 text-amber-950 font-medium dark:border-amber-400/40 dark:bg-amber-500/25 dark:text-amber-100 backdrop-blur-sm shadow-xs"
-                  : "border-yellow-200 bg-yellow-50 text-yellow-800 dark:border-yellow-800/50 dark:bg-yellow-900/30 dark:text-yellow-400"
-              : variant === "liquid-glass"
-                ? "border-emerald-400/40 bg-emerald-500/25 text-emerald-100 backdrop-blur-sm shadow-xs font-medium"
-                : variant === "glass"
-                  ? "border-emerald-500/50 bg-emerald-400/30 text-emerald-950 font-medium dark:border-emerald-400/40 dark:bg-emerald-500/25 dark:text-emerald-100 backdrop-blur-sm shadow-xs"
-                  : "border-green-200 bg-green-50 text-green-800 dark:border-green-800/50 dark:bg-green-900/30 dark:text-green-400";
-          const PlatformIcon =
-            event.platform === "meet"
-              ? Video
-              : event.platform === "slack"
-                ? Hash
-                : MessageSquare;
-          const iconColor =
-            event.platform === "meet"
-              ? "text-green-600"
-              : event.platform === "slack"
-                ? "text-blue-500"
-                : "text-indigo-500";
-
-          return (
-            <div
-              key={event.id}
-              onClick={(e) => {
-                e.stopPropagation();
-                setActivePopupEventId(isPopupOpen ? null : event.id);
-              }}
-              className={`flex items-center justify-between px-1 sm:px-2 py-0.5 text-[10px] sm:text-xs font-medium rounded border cursor-pointer hover:brightness-95 transition-all ${borderClass}`}
-            >
-              <div className="flex items-center gap-1 sm:gap-1.5 min-w-0">
-                <PlatformIcon
-                  className={cn(
-                    "w-2.5 h-2.5 sm:w-3 sm:h-3 shrink-0 cursor-pointer",
-                    variant === "liquid-glass" || variant === "glass" ? "text-current" : iconColor,
-                  )}
-                />
-                <span className="truncate max-w-[35px] min-[400px]:max-w-[60px] sm:max-w-none cursor-pointer">{event.title}</span>
-              </div>
-              <span
-                className={cn(
-                  "opacity-75 shrink-0 ml-1 hidden sm:inline cursor-pointer",
-                  variant === "liquid-glass"
-                    ? "text-white/80 font-medium"
-                    : variant === "glass"
-                      ? "text-neutral-800 font-medium dark:text-white/80"
-                      : "",
-                )}
-              >
-                {event.time}
-              </span>
-            </div>
-          );
-        })}
-      </div>
-
-      {events.map((event: CalendarEvent) => {
-        const isPopupOpen = activePopupEventId === event.id;
-        if (!isPopupOpen) return null;
-
-        const PlatformIcon =
-          event.platform === "meet"
-            ? Video
-            : event.platform === "slack"
-              ? Hash
-              : MessageSquare;
-        const iconColor =
-          event.platform === "meet"
-            ? "text-green-600"
-            : event.platform === "slack"
-              ? "text-blue-500"
-              : "text-indigo-500";
-
-        return (
-          <div key={`popup-${event.id}`}>
-            <div
-              className={cn(
-                "fixed inset-0 z-40 sm:bg-transparent cursor-pointer",
-                variant === "liquid-glass"
-                  ? "bg-black/50 backdrop-blur-xs"
-                  : variant === "glass"
-                    ? "bg-black/30 dark:bg-black/60 backdrop-blur-xs"
-                    : "bg-black/20 dark:bg-black/60",
-              )}
-              onClick={(e) => {
-                e.stopPropagation();
-                setActivePopupEventId(null);
-              }}
-            />
-            <div
-              className={cn(
-                "fixed sm:absolute z-50 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90vw] max-w-[320px] sm:top-auto sm:left-auto sm:translate-x-0 sm:translate-y-0 sm:w-72",
-                popupXClass,
-                popupYClass,
-                variant === "liquid-glass"
-                  ? "bg-black/40 dark:bg-black/50 backdrop-blur-3xl border border-white/30 text-white shadow-[0_25px_60px_rgba(0,0,0,0.5),inset_0_1px_1px_rgba(255,255,255,0.4),inset_-1px_-1px_1px_rgba(255,255,255,0.15)] rounded-2xl"
-                  : variant === "glass"
-                    ? "bg-white/50 dark:bg-black/60 backdrop-blur-3xl border-white/50 dark:border-white/20 text-neutral-900 dark:text-white shadow-2xl rounded-xl"
-                    : "bg-popover text-popover-foreground border-border rounded-xl",
-                "shadow-2xl border p-4 cursor-default animate-in fade-in zoom-in-95 duration-150",
-              )}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="flex items-start justify-between mb-4">
-                <h4
-                  className={cn(
-                    "font-bold text-base truncate pr-4",
-                    variant === "liquid-glass"
-                      ? "text-white drop-shadow-xs"
-                      : variant === "glass"
-                        ? "text-neutral-900 dark:text-white"
-                        : "text-foreground",
-                  )}
-                >
-                  {event.title}
-                </h4>
-                <div
-                  className={cn(
-                    "flex items-center gap-2 shrink-0",
-                    variant === "liquid-glass"
-                      ? "text-white/80"
-                      : variant === "glass"
-                        ? "text-neutral-600 dark:text-white/70"
-                        : "text-muted-foreground",
-                  )}
-                >
-                  <Edit2
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      onEditEvent(event);
-                    }}
-                    className={cn(
-                      "w-4 h-4 cursor-pointer transition-colors",
-                      variant === "liquid-glass"
-                        ? "hover:text-white"
-                        : variant === "glass"
-                          ? "hover:text-neutral-900 dark:hover:text-white"
-                          : "hover:text-foreground",
-                    )}
-                  />
-                  <Trash2
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      onDeleteEvent(event.id);
-                    }}
-                    className="w-4 h-4 cursor-pointer hover:text-red-400 transition-colors"
-                  />
-                </div>
-              </div>
-              <div className="flex items-center gap-2 mb-3">
-                <span
-                  className={cn(
-                    "flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold rounded-full",
-                    variant === "liquid-glass"
-                      ? "bg-emerald-500/25 text-emerald-200 border border-emerald-400/40 backdrop-blur-md shadow-[inset_0_1px_1px_rgba(255,255,255,0.25)]"
-                      : variant === "glass"
-                        ? "bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 border border-emerald-500/30 backdrop-blur-sm"
-                        : theme.lightBg,
-                  )}
-                >
-                  <div
-                    className={cn(
-                      "w-1.5 h-1.5 rounded-full animate-pulse",
-                      variant === "liquid-glass" || variant === "glass"
-                        ? "bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]"
-                        : theme.pulse,
-                    )}
-                  ></div>{" "}
-                  Pending
-                </span>
-              </div>
-              <div
-                className={cn(
-                  "flex items-center gap-2 text-sm mb-4 font-medium",
-                  variant === "liquid-glass"
-                    ? "text-white/90"
-                    : variant === "glass"
-                      ? "text-neutral-700 dark:text-white/85"
-                      : "text-muted-foreground",
-                )}
-              >
-                <Calendar1
-                  className={cn(
-                    "w-4 h-4 shrink-0",
-                    variant === "liquid-glass"
-                      ? "text-white/85"
-                      : variant === "glass"
-                        ? "text-neutral-600 dark:text-white/70"
-                        : "",
-                  )}
-                />{" "}
-                {dateStr} at {event.time}
-              </div>
-              <button
-                className={cn(
-                  "w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer",
-                  variant === "liquid-glass"
-                    ? "bg-white/20 hover:bg-white/30 border border-white/35 text-white backdrop-blur-md shadow-[0_4px_16px_rgba(0,0,0,0.2),inset_0_1px_1px_rgba(255,255,255,0.4)] active:scale-[0.98]"
-                    : variant === "glass"
-                      ? "bg-white/40 hover:bg-white/60 border border-white/50 text-neutral-900 dark:bg-white/15 dark:hover:bg-white/25 dark:border-white/25 dark:text-white backdrop-blur-md shadow-xs"
-                      : "bg-muted hover:bg-muted/80 text-foreground",
-                )}
-              >
-                Join with{" "}
-                {event.platform === "meet"
-                  ? "Google Meet"
-                  : event.platform === "slack"
-                    ? "Slack"
-                    : "Discord"}{" "}
-                <PlatformIcon
-                  className={`w-4 h-4 cursor-pointer ${variant === "liquid-glass" ? "text-white" : variant === "glass" ? "text-neutral-800 dark:text-white" : iconColor}`}
-                />
-              </button>
-            </div>
-          </div>
-        );
-      })}
+      <CellEvents
+        events={events}
+        isGray={isGray}
+        baseDelay={animDelay + 180}
+        dateStr={dateStr}
+        moreId={moreId}
+        popupPlacement={popupPlacement}
+        activePopupEventId={activePopupEventId}
+        setActivePopupEventId={setActivePopupEventId}
+        onEditEvent={onEditEvent}
+        onDeleteEvent={onDeleteEvent}
+        variant={variant}
+        theme={theme}
+      />
     </div>
   );
 }
@@ -2739,252 +2874,41 @@ function TimeGridCell({
   onClickCell,
   cellClass,
   theme,
-  variant,
+  variant = "default",
 }: TimeGridCellProps) {
-  const popupXClass = colIndex >= 4 ? "sm:right-0" : "sm:left-0";
-  const popupYClass = rowIndex >= 6 ? "sm:bottom-full sm:mb-2" : "sm:top-10";
-  const isAnyPopupOpen = events.some((e: CalendarEvent) => e.id === activePopupEventId);
+  const tone = toneOf(variant);
+  const popupPlacement = cn(
+    colIndex >= 4 ? "sm:right-0" : "sm:left-0",
+    rowIndex >= 6 ? "sm:bottom-full sm:mb-2" : "sm:top-10",
+  );
+  const moreId = `more:${dateStr}:${rowIndex}`;
+  const isAnyPopupOpen =
+    activePopupEventId === moreId || events.some((e) => e.id === activePopupEventId);
 
   return (
     <div
+      data-pill
       onClick={onClickCell}
       className={cn(
-        `relative flex flex-col p-1 sm:p-1.5 h-full transition-colors cursor-pointer ${isAnyPopupOpen ? "z-30" : "z-10 hover:z-20"} ${
-          variant === "liquid-glass"
-            ? "text-white"
-            : variant === "glass"
-              ? "text-neutral-900 dark:text-white"
-              : "text-foreground"
-        } min-h-[52px]`,
+        "@container relative flex h-full min-h-[52px] cursor-pointer flex-col p-1 sm:p-1.5",
+        isAnyPopupOpen ? "z-30" : "z-10",
+        TEXT[tone],
         cellClass,
       )}
     >
-      <div className="flex-1 overflow-y-auto space-y-1 pr-0.5 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
-        {events.map((event: CalendarEvent) => {
-          const isPopupOpen = activePopupEventId === event.id;
-          const isPentest = event.type === "pentest";
-          const borderClass = isPentest
-            ? variant === "liquid-glass"
-              ? "border-amber-400/40 bg-amber-500/25 text-amber-100 backdrop-blur-sm shadow-xs font-medium"
-              : variant === "glass"
-                ? "border-amber-500/50 bg-amber-400/30 text-amber-950 font-medium dark:border-amber-400/40 dark:bg-amber-500/25 dark:text-amber-100 backdrop-blur-sm shadow-xs"
-                : "border-yellow-200 bg-yellow-50 text-yellow-800 dark:border-yellow-800/50 dark:bg-yellow-900/30 dark:text-yellow-400"
-            : variant === "liquid-glass"
-              ? "border-emerald-400/40 bg-emerald-500/25 text-emerald-100 backdrop-blur-sm shadow-xs font-medium"
-              : variant === "glass"
-                ? "border-emerald-500/50 bg-emerald-400/30 text-emerald-950 font-medium dark:border-emerald-400/40 dark:bg-emerald-500/25 dark:text-emerald-100 backdrop-blur-sm shadow-xs"
-                : "border-green-200 bg-green-50 text-green-800 dark:border-green-800/50 dark:bg-green-900/30 dark:text-green-400";
-          const PlatformIcon =
-            event.platform === "meet"
-              ? Video
-              : event.platform === "slack"
-                ? Hash
-                : MessageSquare;
-          const iconColor =
-            event.platform === "meet"
-              ? "text-green-600"
-              : event.platform === "slack"
-                ? "text-blue-500"
-                : "text-indigo-500";
-
-          return (
-            <div
-              key={event.id}
-              onClick={(e) => {
-                e.stopPropagation();
-                setActivePopupEventId(isPopupOpen ? null : event.id);
-              }}
-              className={`flex items-center justify-between px-1 sm:px-2 py-0.5 text-[10px] sm:text-xs font-medium rounded border cursor-pointer hover:brightness-95 transition-all ${borderClass}`}
-            >
-              <div className="flex items-center gap-1 sm:gap-1.5 min-w-0">
-                <PlatformIcon
-                  className={cn(
-                    "w-2.5 h-2.5 sm:w-3 sm:h-3 shrink-0 cursor-pointer",
-                    variant === "liquid-glass" || variant === "glass" ? "text-current" : iconColor,
-                  )}
-                />
-                <span className="truncate max-w-[35px] min-[400px]:max-w-[60px] sm:max-w-none cursor-pointer">
-                  {event.title}
-                </span>
-              </div>
-              <span
-                className={cn(
-                  "opacity-75 shrink-0 ml-1 hidden sm:inline cursor-pointer",
-                  variant === "liquid-glass"
-                    ? "text-white/80 font-medium"
-                    : variant === "glass"
-                      ? "text-neutral-800 font-medium dark:text-white/80"
-                      : "",
-                )}
-              >
-                {event.time}
-              </span>
-            </div>
-          );
-        })}
-      </div>
-
-      {events.map((event: CalendarEvent) => {
-        const isPopupOpen = activePopupEventId === event.id;
-        if (!isPopupOpen) return null;
-
-        const PlatformIcon =
-          event.platform === "meet"
-            ? Video
-            : event.platform === "slack"
-              ? Hash
-              : MessageSquare;
-        const iconColor =
-          event.platform === "meet"
-            ? "text-green-600"
-            : event.platform === "slack"
-              ? "text-blue-500"
-              : "text-indigo-500";
-
-        return (
-          <div key={`popup-${event.id}`}>
-            <div
-              className={cn(
-                "fixed inset-0 z-40 sm:bg-transparent cursor-pointer",
-                variant === "liquid-glass"
-                  ? "bg-black/50 backdrop-blur-xs"
-                  : variant === "glass"
-                    ? "bg-black/30 dark:bg-black/60 backdrop-blur-xs"
-                    : "bg-black/20 dark:bg-black/60",
-              )}
-              onClick={(e) => {
-                e.stopPropagation();
-                setActivePopupEventId(null);
-              }}
-            />
-            <div
-              className={cn(
-                "fixed sm:absolute z-50 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90vw] max-w-[320px] sm:top-auto sm:left-auto sm:translate-x-0 sm:translate-y-0 sm:w-72",
-                popupXClass,
-                popupYClass,
-                variant === "liquid-glass"
-                  ? "bg-black/40 dark:bg-black/50 backdrop-blur-3xl border border-white/30 text-white shadow-[0_25px_60px_rgba(0,0,0,0.5),inset_0_1px_1px_rgba(255,255,255,0.4),inset_-1px_-1px_1px_rgba(255,255,255,0.15)] rounded-2xl"
-                  : variant === "glass"
-                    ? "bg-white/50 dark:bg-black/60 backdrop-blur-3xl border-white/50 dark:border-white/20 text-neutral-900 dark:text-white shadow-2xl rounded-xl"
-                    : "bg-popover text-popover-foreground border-border rounded-xl",
-                "shadow-2xl border p-4 cursor-default animate-in fade-in zoom-in-95 duration-150",
-              )}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="flex items-start justify-between mb-4">
-                <h4
-                  className={cn(
-                    "font-bold text-base truncate pr-4",
-                    variant === "liquid-glass"
-                      ? "text-white drop-shadow-xs"
-                      : variant === "glass"
-                        ? "text-neutral-900 dark:text-white"
-                        : "text-foreground",
-                  )}
-                >
-                  {event.title}
-                </h4>
-                <div
-                  className={cn(
-                    "flex items-center gap-2 shrink-0",
-                    variant === "liquid-glass"
-                      ? "text-white/80"
-                      : variant === "glass"
-                        ? "text-neutral-600 dark:text-white/70"
-                        : "text-muted-foreground",
-                  )}
-                >
-                  <Edit2
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      onEditEvent(event);
-                    }}
-                    className={cn(
-                      "w-4 h-4 cursor-pointer transition-colors",
-                      variant === "liquid-glass"
-                        ? "hover:text-white"
-                        : variant === "glass"
-                          ? "hover:text-neutral-900 dark:hover:text-white"
-                          : "hover:text-foreground",
-                    )}
-                  />
-                  <Trash2
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      onDeleteEvent(event.id);
-                    }}
-                    className="w-4 h-4 cursor-pointer hover:text-red-400 transition-colors"
-                  />
-                </div>
-              </div>
-              <div className="flex items-center gap-2 mb-3">
-                <span
-                  className={cn(
-                    "flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold rounded-full",
-                    variant === "liquid-glass"
-                      ? "bg-emerald-500/25 text-emerald-200 border border-emerald-400/40 backdrop-blur-md shadow-[inset_0_1px_1px_rgba(255,255,255,0.25)]"
-                      : variant === "glass"
-                        ? "bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 border border-emerald-500/30 backdrop-blur-sm"
-                        : theme.lightBg,
-                  )}
-                >
-                  <div
-                    className={cn(
-                      "w-1.5 h-1.5 rounded-full animate-pulse",
-                      variant === "liquid-glass" || variant === "glass"
-                        ? "bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]"
-                        : theme.pulse,
-                    )}
-                  ></div>{" "}
-                  Pending
-                </span>
-              </div>
-              <div
-                className={cn(
-                  "flex items-center gap-2 text-sm mb-4 font-medium",
-                  variant === "liquid-glass"
-                    ? "text-white/90"
-                    : variant === "glass"
-                      ? "text-neutral-700 dark:text-white/85"
-                      : "text-muted-foreground",
-                )}
-              >
-                <Calendar1
-                  className={cn(
-                    "w-4 h-4 shrink-0",
-                    variant === "liquid-glass"
-                      ? "text-white/85"
-                      : variant === "glass"
-                        ? "text-neutral-600 dark:text-white/70"
-                        : "",
-                  )}
-                />{" "}
-                {dateStr} at {event.time}
-              </div>
-              <button
-                className={cn(
-                  "w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer",
-                  variant === "liquid-glass"
-                    ? "bg-white/20 hover:bg-white/30 border border-white/35 text-white backdrop-blur-md shadow-[0_4px_16px_rgba(0,0,0,0.2),inset_0_1px_1px_rgba(255,255,255,0.4)] active:scale-[0.98]"
-                    : variant === "glass"
-                      ? "bg-white/40 hover:bg-white/60 border border-white/50 text-neutral-900 dark:bg-white/15 dark:hover:bg-white/25 dark:border-white/25 dark:text-white backdrop-blur-md shadow-xs"
-                      : "bg-muted hover:bg-muted/80 text-foreground",
-                )}
-              >
-                Join with{" "}
-                {event.platform === "meet"
-                  ? "Google Meet"
-                  : event.platform === "slack"
-                    ? "Slack"
-                    : "Discord"}{" "}
-                <PlatformIcon
-                  className={`w-4 h-4 cursor-pointer ${variant === "liquid-glass" ? "text-white" : variant === "glass" ? "text-neutral-800 dark:text-white" : iconColor}`}
-                />
-              </button>
-            </div>
-          </div>
-        );
-      })}
+      <CellEvents
+        events={events}
+        baseDelay={120}
+        dateStr={dateStr}
+        moreId={moreId}
+        popupPlacement={popupPlacement}
+        activePopupEventId={activePopupEventId}
+        setActivePopupEventId={setActivePopupEventId}
+        onEditEvent={onEditEvent}
+        onDeleteEvent={onDeleteEvent}
+        variant={variant}
+        theme={theme}
+      />
     </div>
   );
 }

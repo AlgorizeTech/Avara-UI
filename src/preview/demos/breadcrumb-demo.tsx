@@ -11,6 +11,7 @@ import {
   HomeIcon as Home,
   SettingsIcon as Settings,
 } from "@/components/custom/ui/animated-icons";
+import type React from "react";
 
 // Mock Paths
 const shortPath = [
@@ -28,30 +29,40 @@ const longPath = [
   { label: "Breadcrumb.tsx", href: "#", icon: FileText },
 ];
 
-const plainPath = [
-  { label: "Docs", href: "#" },
-  { label: "Components", href: "#" },
-  { label: "Breadcrumb", href: "#" },
-];
+/** Soft stone stage, so the white pill and its shadow read in the preview. */
+function Stage({
+  wide,
+  children,
+}: {
+  wide?: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="w-full p-4 md:p-8">
+      <div
+        className={`mx-auto w-full ${wide ? "max-w-2xl" : "max-w-md"} rounded-3xl bg-[#F5F5F4] p-4 sm:p-6 md:p-8 dark:bg-transparent`}
+      >
+        {children}
+      </div>
+    </div>
+  );
+}
 
 export default function BreadcrumbDemo({
   variant = "classic",
   color = "primary",
   isLongPath = false,
   maxItems = 4,
-  showIcons = true,
   showAll,
 }: {
   variant?: BreadcrumbVariant;
   color?: BreadcrumbColor | string;
   isLongPath?: boolean;
   maxItems?: number;
-  /** false swaps in a path whose items carry no `icon`. */
-  showIcons?: boolean;
   /** Render-all mode: every visual variant stacked in one frame. */
   showAll?: "variants";
 }) {
-  const items = isLongPath ? longPath : showIcons ? shortPath : plainPath;
+  const items = isLongPath ? longPath : shortPath;
 
   if (showAll === "variants") {
     const variants: BreadcrumbVariant[] = [
@@ -62,30 +73,34 @@ export default function BreadcrumbDemo({
     ];
 
     return (
-      <div className="w-full flex flex-col items-center justify-center gap-10 py-16 text-center">
-        {variants.map((v) => (
-          <BreadcrumbBlock
-            key={v}
-            variant={v}
-            color={color}
-            items={items}
-            maxItems={maxItems}
-          />
-        ))}
-      </div>
+      <Stage>
+        <div className="flex flex-col items-center justify-center gap-8 py-8 text-center">
+          {variants.map((v) => (
+            <BreadcrumbBlock
+              key={v}
+              variant={v}
+              color={color}
+              items={items}
+              maxItems={maxItems}
+            />
+          ))}
+        </div>
+      </Stage>
     );
   }
 
   return (
-    <div className="w-full flex items-center justify-center py-16 text-center">
-      {/* Key forces re-render so the "expansion" state resets when user changes length */}
-      <BreadcrumbBlock
-        key={`${variant}-${color}-${isLongPath}-${maxItems}-${showIcons}`}
-        variant={variant}
-        color={color}
-        items={items}
-        maxItems={maxItems}
-      />
-    </div>
+    <Stage wide={isLongPath}>
+      <div className="flex items-center justify-center py-8 text-center">
+        {/* Key forces re-render so the "expansion" state resets when user changes length */}
+        <BreadcrumbBlock
+          key={`${variant}-${color}-${isLongPath}-${maxItems}`}
+          variant={variant}
+          color={color}
+          items={items}
+          maxItems={maxItems}
+        />
+      </div>
+    </Stage>
   );
 }

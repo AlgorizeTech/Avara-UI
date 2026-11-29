@@ -29,7 +29,23 @@ export type BreadcrumbLabels = typeof breadcrumbLabels;
 
 const LabelsContext = createContext<BreadcrumbLabels>(breadcrumbLabels);
 
+/** Soft settle: hover, slides and the panel all use this curve. */
 const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
+/** Gap between items as they arrive, left to right. */
+const STEP_MS = 70;
+
+const SURFACE_SHADOW = "shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]";
+
+/** Blur in from the left; the shared enter recipe for a cell in a row. */
+const enterFrames: Keyframe[] = [
+  { opacity: 0, transform: "translateX(-14px)", filter: "blur(10px)" },
+  { opacity: 1, transform: "none", filter: "blur(0px)" },
+];
+/** Leave to a short blur, quicker than the enter. */
+const leaveFrames: Keyframe[] = [
+  { opacity: 1, transform: "none", filter: "blur(0px)" },
+  { opacity: 0, transform: "translateY(-4px)", filter: "blur(6px)" },
+];
 
 /** True while the user asks the OS for less motion. */
 function useReducedMotion(): boolean {
@@ -66,7 +82,9 @@ type Box = { left: number; top: number; width: number; height: number };
 /** What `BreadcrumbList` tells each of its items about their place in the list. */
 type Slot = {
   id: string;
-  /** True for the items already there on the first render, which do not animate in. */
+  /** Position in the list, so the first load can cascade left to right. */
+  index: number;
+  /** True for the items already there on the first render, which cascade in once. */
   initial: boolean;
   /** True once the item has been removed and is fading out. */
   exiting: boolean;
@@ -199,7 +217,7 @@ export const BreadcrumbList = forwardRef<HTMLOListElement, BreadcrumbListProps>(
               { transform: `translate(${before.left - box.left}px, ${before.top - box.top}px)` },
               { transform: "none" },
             ],
-            { duration: 380, easing: EASE },
+            { duration: 700, easing: EASE },
           );
         }
       });
@@ -228,11 +246,12 @@ export const BreadcrumbList = forwardRef<HTMLOListElement, BreadcrumbListProps>(
         ref={setRefs}
         className={cn("relative flex flex-wrap items-center gap-x-1 gap-y-1 text-sm", className)}
       >
-        {rows.map(({ node, key, exit }) => (
+        {rows.map(({ node, key, exit }, index) => (
           <SlotContext.Provider
             key={key}
             value={{
               id: key,
+              index,
               initial: !mounted.current,
               exiting: Boolean(exit),
               style: exit
@@ -264,7 +283,9 @@ export const BreadcrumbItem = forwardRef<HTMLLIElement, BreadcrumbItemProps>(
     const slot = useContext(SlotContext);
     const reduced = useReducedMotion();
     const exiting = slot?.exiting ?? false;
-    const arrivedWithList = useRef(slot?.initial ?? true);
+    // Items present on the first render cascade in; later arrivals wait a beat
+    // for the others to make room.
+    const delay = useRef(slot?.initial ? (slot.index ?? 0) * STEP_MS : 120);
     const itemRef = useRef<HTMLLIElement | null>(null);
     const setRefs = useCallback(
       (node: HTMLLIElement | null) => {
@@ -275,17 +296,16 @@ export const BreadcrumbItem = forwardRef<HTMLLIElement, BreadcrumbItemProps>(
       [ref],
     );
 
-    // Fade in, unless it was part of the list from the start.
+    // Blur in on arrival.
     useLayoutEffect(() => {
       const el = itemRef.current;
-      if (!el || arrivedWithList.current || exiting || reduced) return;
-      const animation = el.animate(
-        [
-          { opacity: 0, transform: "translateY(6px)" },
-          { opacity: 1, transform: "none" },
-        ],
-        { duration: 200, easing: EASE },
-      );
+      if (!el || !slot || exiting || reduced) return;
+      const animation = el.animate(enterFrames, {
+        duration: 700,
+        delay: delay.current,
+        easing: EASE,
+        fill: "backwards",
+      });
       return () => animation.cancel();
       // Once, on arrival.
       // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -299,13 +319,7 @@ export const BreadcrumbItem = forwardRef<HTMLLIElement, BreadcrumbItemProps>(
         slot?.onExited();
         return;
       }
-      const animation = el.animate(
-        [
-          { opacity: 1, transform: "none" },
-          { opacity: 0, transform: "translateY(6px)" },
-        ],
-        { duration: 200, easing: EASE, fill: "forwards" },
-      );
+      const animation = el.animate(leaveFrames, { duration: 250, easing: EASE, fill: "forwards" });
       animation.onfinish = () => slot?.onExited();
       return () => animation.cancel();
       // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -337,7 +351,7 @@ export function BreadcrumbLink({ className, render, ...props }: BreadcrumbLinkPr
   const linkProps = {
     ...props,
     className: cn(
-      "inline-flex min-h-8 min-w-0 items-center gap-1.5 rounded-full px-3 font-medium text-muted-foreground transition-colors duration-150 hover:bg-muted/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 [&>svg]:size-3.5 [&>svg]:shrink-0",
+      "inline-flex min-h-8 min-w-0 items-center gap-1.5 rounded-full px-3 font-medium text-muted-foreground outline-none transition-[color,background-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-foreground/[0.06] hover:text-foreground motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [&>svg]:size-3.5 [&>svg]:shrink-0",
       className,
     ),
   };
@@ -352,7 +366,8 @@ export function BreadcrumbPage({ className, children, ...props }: BreadcrumbPage
       {...props}
       aria-current="page"
       className={cn(
-        "relative isolate inline-flex min-h-8 min-w-0 items-center gap-1.5 rounded-full px-3 font-medium text-foreground [overflow-wrap:anywhere] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&>svg]:size-3.5 [&>svg]:shrink-0",
+        "relative isolate inline-flex min-h-8 min-w-0 items-center gap-1.5 rounded-full bg-card px-3 font-medium text-foreground [overflow-wrap:anywhere] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [&>svg]:size-3.5 [&>svg]:shrink-0",
+        SURFACE_SHADOW,
         className,
       )}
     >
@@ -421,9 +436,23 @@ export function BreadcrumbEllipsis({ children, className, label }: BreadcrumbEll
       return () => cancelAnimationFrame(frame);
     }
     setShown(false);
-    const timer = setTimeout(() => setMounted(false), reduced ? 0 : 170);
+    const timer = setTimeout(() => setMounted(false), reduced ? 0 : 250);
     return () => clearTimeout(timer);
   }, [open, reduced]);
+
+  // The hidden paths blur in one after another, top to bottom.
+  useEffect(() => {
+    if (!mounted || reduced) return;
+    Array.from(panel.current?.children ?? []).forEach((row, index) => {
+      row.animate(
+        [
+          { opacity: 0, transform: "translateY(8px)", filter: "blur(6px)" },
+          { opacity: 1, transform: "none", filter: "blur(0px)" },
+        ],
+        { duration: 500, delay: 80 + index * 35, easing: EASE, fill: "backwards" },
+      );
+    });
+  }, [mounted, reduced]);
 
   // Open to the side with the room, and above when there is none below.
   useLayoutEffect(() => {
@@ -512,7 +541,7 @@ export function BreadcrumbEllipsis({ children, className, label }: BreadcrumbEll
         aria-label={label ?? labels.showHidden}
         aria-expanded={open}
         aria-controls={mounted ? panelId : undefined}
-        className="inline-flex size-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="inline-flex size-8 items-center justify-center rounded-full text-muted-foreground outline-none transition-[color,background-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-foreground/[0.06] hover:text-foreground aria-expanded:bg-foreground/[0.06] aria-expanded:text-foreground motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         onClick={(event) => {
           // A mouse click on a hover-opened list keeps it open; touch and the
           // keyboard toggle it.
@@ -542,22 +571,28 @@ export function BreadcrumbEllipsis({ children, className, label }: BreadcrumbEll
           onClick={(event) => {
             if ((event.target as Element).closest("a[href]")) setOpen(false);
           }}
-          className="absolute z-50 rounded-[1.25rem] bg-card p-1.5 text-popover-foreground shadow-[0_24px_48px_-24px_rgb(0_0_0/0.28)]"
+          className="absolute z-50 rounded-[1.25rem] bg-card p-1.5 text-popover-foreground shadow-[0_24px_48px_-24px_rgb(0_0_0/0.28)] ring-1 ring-[#F7F7F6] dark:ring-border/60"
           style={{
             [side === "bottom" ? "top" : "bottom"]: "calc(100% + 6px)",
             [align === "start" ? "left" : "right"]: 0,
             width,
             opacity: shown ? 1 : 0,
-            transform: shown ? "none" : `translateY(${side === "bottom" ? -4 : 4}px) scale(0.96)`,
+            // `none` at rest: a resting blur(0px) would keep a compositing layer alive.
+            filter: shown ? "none" : "blur(8px)",
+            transform: shown ? "none" : `translateY(${side === "bottom" ? -8 : 8}px)`,
             transformOrigin: `${side === "bottom" ? "top" : "bottom"} ${align === "start" ? "left" : "right"}`,
-            transition: reduced ? "none" : `opacity 160ms ${EASE}, transform 160ms ${EASE}`,
+            transition: reduced
+              ? "none"
+              : shown
+                ? `opacity 450ms ${EASE}, transform 450ms ${EASE}, filter 450ms ${EASE}`
+                : `opacity 250ms ${EASE}, transform 250ms ${EASE}, filter 250ms ${EASE}`,
           }}
         >
           {/* The hidden paths are plain items here: no entrance, no exit. */}
           <SlotContext.Provider value={null}>
             <ol
               ref={panel}
-              className="flex max-h-64 flex-col gap-0.5 overflow-y-auto [&>li]:w-full [&_[data-breadcrumb-separator]]:hidden [&_a]:w-full [&_a]:py-1 [&_a]:[overflow-wrap:anywhere]"
+              className="flex max-h-64 flex-col gap-0.5 overflow-y-auto [&>li]:w-full [&_[data-breadcrumb-separator]]:hidden [&_a]:w-full [&_a]:rounded-2xl [&_a]:py-1 [&_a]:[overflow-wrap:anywhere]"
             >
               {children}
             </ol>
