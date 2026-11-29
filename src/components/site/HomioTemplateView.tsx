@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   ArrowLeft,
@@ -34,6 +34,61 @@ import { cn } from "@/lib/utils";
 /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
  * Inline SVG Store Icons & Technician Avatars (zero external dependencies)
  * â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+
+function PhoneStatusIcons({ compact = false }: { compact?: boolean }) {
+  return (
+    <span
+      className={cn(
+        "inline-flex items-center",
+        compact ? "gap-0.5" : "gap-1",
+      )}
+      aria-hidden
+    >
+      {/* 4-bar cellular signal */}
+      <svg
+        viewBox="0 0 16 12"
+        fill="currentColor"
+        className={compact ? "h-2 w-2.5" : "h-2.5 w-3"}
+      >
+        <rect x="1" y="8" width="2.2" height="3" rx="0.6" />
+        <rect x="4.8" y="6" width="2.2" height="5" rx="0.6" />
+        <rect x="8.6" y="3.5" width="2.2" height="7.5" rx="0.6" />
+        <rect x="12.4" y="1" width="2.2" height="10" rx="0.6" />
+      </svg>
+      {/* Wi-Fi */}
+      <svg
+        viewBox="0 0 16 12"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        className={compact ? "h-2 w-2.5" : "h-2.5 w-3"}
+      >
+        <path d="M2 4.5a8.5 8.5 0 0 1 12 0" />
+        <path d="M4.6 7.2a4.8 4.8 0 0 1 6.8 0" />
+        <circle cx="8" cy="10" r="1" fill="currentColor" stroke="none" />
+      </svg>
+      {/* Battery */}
+      <svg
+        viewBox="0 0 22 12"
+        fill="none"
+        className={compact ? "h-2 w-3.5" : "h-2.5 w-4.5"}
+      >
+        <rect
+          x="1"
+          y="1.5"
+          width="17"
+          height="9"
+          rx="2.4"
+          stroke="currentColor"
+          strokeWidth="1.4"
+        />
+        <rect x="2.8" y="3.3" width="13.4" height="5.4" rx="1.2" fill="currentColor" />
+        <path d="M19.5 4.2v3.6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      </svg>
+    </span>
+  );
+}
 
 function AppleIcon({ className }: { className?: string }) {
   return (
@@ -275,6 +330,149 @@ function TestimonialQuoteIcon({
   );
 }
 
+function HomioAnimatedLogo({
+  isDark,
+  prefersReducedMotion,
+  className = "text-[24px] @sm:text-[26px]",
+}: {
+  isDark: boolean;
+  prefersReducedMotion: boolean | null;
+  className?: string;
+}) {
+  const baseGray = isDark ? "#52525B" : "#D4D4D8";
+  const circlePath = "M12 3.5 A8.5 8.5 0 1 1 11.99 3.5 Z";
+
+  const shimmerStyle = {
+    backgroundImage: isDark
+      ? "linear-gradient(110deg, #EC6C1C 0%, #EC6C1C 38%, #FDE68A 50%, #EC6C1C 62%, #EC6C1C 100%)"
+      : "linear-gradient(110deg, #EC6C1C 0%, #EC6C1C 38%, #FDBA74 50%, #EC6C1C 62%, #EC6C1C 100%)",
+    backgroundSize: "220% 100%",
+  };
+
+  const shimmerAnimate = prefersReducedMotion
+    ? undefined
+    : { backgroundPosition: ["120% 0%", "-120% 0%"] };
+
+  const shimmerTransition = prefersReducedMotion
+    ? undefined
+    : { duration: 4.5, ease: "easeInOut" as const, repeat: Infinity };
+
+  return (
+    <span
+      aria-label="HOMIO"
+      className={cn(
+        "inline-flex items-center shrink-0 font-extrabold tracking-tight select-none leading-none",
+        className,
+      )}
+    >
+      <motion.span
+        animate={shimmerAnimate}
+        transition={shimmerTransition}
+        style={shimmerStyle}
+        className="bg-clip-text text-transparent"
+      >
+        H
+      </motion.span>
+      {/* Middle "O" with gray base + orange stroke drawing animation */}
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        className="mx-[0.02em] h-[0.76em] w-[0.76em] shrink-0"
+        aria-hidden
+      >
+        <path
+          d={circlePath}
+          stroke={baseGray}
+          strokeWidth={3.8}
+          strokeLinecap="round"
+        />
+        <motion.path
+          d={circlePath}
+          stroke="#EC6C1C"
+          strokeWidth={3.8}
+          strokeLinecap="round"
+          initial={false}
+          animate={
+            prefersReducedMotion
+              ? { pathLength: 1, opacity: 1 }
+              : { pathLength: [0, 1, 0], opacity: [0, 1, 0] }
+          }
+          transition={
+            prefersReducedMotion
+              ? { duration: 0 }
+              : { duration: 3.6, ease: "easeInOut", repeat: Infinity }
+          }
+        />
+      </svg>
+      <motion.span
+        animate={shimmerAnimate}
+        transition={shimmerTransition}
+        style={shimmerStyle}
+        className="bg-clip-text text-transparent"
+      >
+        MIO
+      </motion.span>
+    </span>
+  );
+}
+
+function AnimatedGridIcon({
+  isDark,
+  prefersReducedMotion,
+  className = "size-4",
+}: {
+  isDark: boolean;
+  prefersReducedMotion: boolean | null;
+  className?: string;
+}) {
+  const baseGray = isDark ? "rgba(255,255,255,0.22)" : "#FDBA74";
+  const cells = [
+    "M4 3 H9 A1 1 0 0 1 10 4 V9 A1 1 0 0 1 9 10 H4 A1 1 0 0 1 3 9 V4 A1 1 0 0 1 4 3 Z",
+    "M15 3 H20 A1 1 0 0 1 21 4 V9 A1 1 0 0 1 20 10 H15 A1 1 0 0 1 14 9 V4 A1 1 0 0 1 15 3 Z",
+    "M15 14 H20 A1 1 0 0 1 21 15 V20 A1 1 0 0 1 20 21 H15 A1 1 0 0 1 14 20 V15 A1 1 0 0 1 15 14 Z",
+    "M4 14 H9 A1 1 0 0 1 10 15 V20 A1 1 0 0 1 9 21 H4 A1 1 0 0 1 3 20 V15 A1 1 0 0 1 4 14 Z",
+  ];
+
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden
+    >
+      {cells.map((d, idx) => (
+        <path key={`base-${idx}`} d={d} stroke={baseGray} />
+      ))}
+      {cells.map((d, idx) => (
+        <motion.path
+          key={`draw-${idx}`}
+          d={d}
+          stroke="#EC6C1C"
+          initial={false}
+          animate={
+            prefersReducedMotion
+              ? { pathLength: 1, opacity: 1 }
+              : { pathLength: [0, 1, 0], opacity: [0, 1, 0] }
+          }
+          transition={
+            prefersReducedMotion
+              ? { duration: 0 }
+              : {
+                  duration: 3.4,
+                  delay: idx * 0.22,
+                  ease: "easeInOut",
+                  repeat: Infinity,
+                }
+          }
+        />
+      ))}
+    </svg>
+  );
+}
+
 function FooterSocialButton({
   label,
   delaySec,
@@ -405,6 +603,8 @@ function HomioHeroPreview({
 }) {
   const isDark = theme === "dark";
   const prefersReducedMotion = useReducedMotion();
+  const heroStageRef = useRef<HTMLDivElement>(null);
+  const [visibleSpecialistsCount, setVisibleSpecialistsCount] = useState(4);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeNav, setActiveNav] = useState("Home");
   const [selectedSpecialist, setSelectedSpecialist] = useState("Ava Luna");
@@ -416,21 +616,49 @@ function HomioHeroPreview({
   const navItems = ["Home", "About Us", "Service", "Contact"];
 
   useEffect(() => {
+    const el = heroStageRef.current;
+    if (!el) return;
+
+    const updateCount = (width: number) => {
+      if (width >= 896) setVisibleSpecialistsCount(4);
+      else if (width >= 768) setVisibleSpecialistsCount(3);
+      else if (width >= 672) setVisibleSpecialistsCount(2);
+      else if (width >= 512) setVisibleSpecialistsCount(1);
+      else setVisibleSpecialistsCount(0);
+    };
+
+    updateCount(el.clientWidth);
+    const observer = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        updateCount(entry.contentRect.width);
+      }
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
     if (!bookedService) return;
     const t = setTimeout(() => setBookedService(null), 2400);
     return () => clearTimeout(t);
   }, [bookedService]);
 
+  const visibleSpecialists = SPECIALISTS.slice(
+    0,
+    Math.max(1, visibleSpecialistsCount),
+  );
+
   useEffect(() => {
-    if (prefersReducedMotion) return;
+    if (prefersReducedMotion || visibleSpecialistsCount <= 1) return;
     const id = setInterval(() => {
       setSelectedSpecialist((prev) => {
-        const idx = SPECIALISTS.findIndex((s) => s.name === prev);
-        return SPECIALISTS[(idx + 1) % SPECIALISTS.length].name;
+        const idx = visibleSpecialists.findIndex((s) => s.name === prev);
+        const nextIdx = idx === -1 ? 0 : (idx + 1) % visibleSpecialists.length;
+        return visibleSpecialists[nextIdx].name;
       });
-    }, 4800);
+    }, 5200);
     return () => clearInterval(id);
-  }, [prefersReducedMotion]);
+  }, [prefersReducedMotion, visibleSpecialists, visibleSpecialistsCount]);
 
   useEffect(() => {
     if (prefersReducedMotion) return;
@@ -480,9 +708,11 @@ function HomioHeroPreview({
                 <div>
                   <div className="flex items-center justify-between pb-4 border-b border-current/10">
                     {/* Text-only Homio logo (no icon) */}
-                    <span className="text-[20px] font-extrabold tracking-tight text-[#EC6C1C]">
-                      Homio
-                    </span>
+                    <HomioAnimatedLogo
+                      isDark={isDark}
+                      prefersReducedMotion={prefersReducedMotion}
+                      className="text-[21px]"
+                    />
                     <button
                       type="button"
                       aria-label="Close navigation menu"
@@ -568,9 +798,11 @@ function HomioHeroPreview({
               <Menu className="size-4" />
             </button>
 
-            <span className="shrink-0 text-[22px] @sm:text-[24px] font-extrabold tracking-tight text-[#EC6C1C] select-none">
-              Homio
-            </span>
+            <HomioAnimatedLogo
+              isDark={isDark}
+              prefersReducedMotion={prefersReducedMotion}
+              className="text-[24px] @sm:text-[26px]"
+            />
           </div>
 
           {/* Center: Floating Pill Nav with sliding active background */}
@@ -578,7 +810,7 @@ function HomioHeroPreview({
             aria-label="Homio navigation"
             className={cn(
               "hidden @4xl:flex items-center gap-1 rounded-full p-1 transition-colors",
-              isDark ? "bg-[#1A1410]" : "bg-white/95",
+              isDark ? "bg-[#1A1410]" : "bg-white",
             )}
           >
             {navItems.map((label) => {
@@ -657,19 +889,19 @@ function HomioHeroPreview({
             )}
           >
             Your Trusted Partner for
-            <span className="mt-1.5 block">
-              <span className="relative inline-block pl-0.5 pr-6 py-0.5">
-                {/* Signature flaring orange-to-transparent highlight beam */}
+            <span className="mt-2 block">
+              <span className="relative inline-block pr-7 leading-[0.92]">
+                {/* Signature flaring orange-to-transparent highlight beam: flush with H on left, flaring out on right */}
                 <span
                   aria-hidden
                   className={cn(
-                    "pointer-events-none absolute inset-0 z-0",
+                    "pointer-events-none absolute -top-1 -bottom-3.5 left-0 right-0 z-0",
                     isDark
                       ? "bg-[linear-gradient(90deg,rgba(236,108,28,0.88)_0%,rgba(236,108,28,0.42)_52%,rgba(236,108,28,0)_96%)]"
                       : "bg-[linear-gradient(90deg,#F5934D_0%,rgba(247,170,115,0.58)_48%,rgba(253,229,208,0)_96%)]",
                   )}
                   style={{
-                    clipPath: "polygon(0 20%, 100% 2%, 100% 98%, 0 82%)",
+                    clipPath: "polygon(0 21%, 100% 0%, 100% 100%, 0 74%)",
                   }}
                 />
                 <span className="relative z-10">Home Service</span>
@@ -678,7 +910,7 @@ function HomioHeroPreview({
           </h1>
 
           {/* App Store & Google Play Pills */}
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <div className="my-10 @lg:my-12 flex flex-wrap items-center justify-center gap-3">
             <button
               type="button"
               className={cn(
@@ -718,7 +950,10 @@ function HomioHeroPreview({
         </motion.div>
 
         {/* Hero Visual Stage: Center Phone + Floating UI Cards */}
-        <div className="relative mx-auto mt-8 @lg:mt-10 max-w-5xl h-[330px] @sm:h-[360px] @4xl:h-[390px]">
+        <div
+          ref={heroStageRef}
+          className="relative mx-auto mt-0 max-w-5xl h-[330px] @sm:h-[360px] @4xl:h-[390px]"
+        >
           {/* Center iPhone Mockup */}
           <motion.div
             initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
@@ -739,9 +974,7 @@ function HomioHeroPreview({
             <div className="flex items-center justify-between px-2 pt-0.5 text-[10px] font-semibold">
               <span>9:41</span>
               <div className="h-4 w-20 rounded-full bg-[#111111]" />
-              <div className="flex items-center gap-1 opacity-80">
-                <span className="inline-block h-2 w-3 rounded-[2px] border border-current" />
-              </div>
+              <PhoneStatusIcons />
             </div>
 
             {/* App Top Welcome Row */}
@@ -753,7 +986,11 @@ function HomioHeroPreview({
                 )}
               >
                 <span className="flex size-5 items-center justify-center rounded-full bg-[#EC6C1C]/15 text-[#EC6C1C]">
-                  <LayoutGrid className="size-3" />
+                  <AnimatedGridIcon
+                    isDark={isDark}
+                    prefersReducedMotion={prefersReducedMotion}
+                    className="size-3"
+                  />
                 </span>
                 <span className="text-[9px] leading-tight">
                   <span className="block opacity-60">Welcome</span>
@@ -764,7 +1001,7 @@ function HomioHeroPreview({
             </div>
 
             {/* App Heading */}
-            <div className="mt-3 px-1">
+            <div className="mt-6 px-1">
               <p className="text-[16px] font-semibold leading-snug tracking-tight">
                 All your services
                 <br />
@@ -848,8 +1085,10 @@ function HomioHeroPreview({
                 : { duration: 0.6, delay: 0.25, ease: [0.16, 1, 0.3, 1] }
             }
             className={cn(
-              "hidden @lg:flex items-center gap-3 absolute left-2 @4xl:left-[8%] top-8 @4xl:top-10 z-20 w-[265px] rounded-2xl p-2.5",
-              isDark ? "bg-[#1D1714]/95" : "bg-white/95",
+              "hidden @lg:flex items-center gap-3 absolute left-1/2 -translate-x-[275px] @4xl:-translate-x-[325px] top-11 @4xl:top-13 z-20 w-[265px] rounded-2xl p-2.5",
+              isDark
+                ? "bg-[#1D1714] shadow-[0_0_12px_rgba(236,108,28,0.03)]"
+                : "bg-white shadow-[0_0_12px_rgba(236,108,28,0.015)]",
             )}
           >
             <TechnicianAvatar
@@ -899,7 +1138,7 @@ function HomioHeroPreview({
             }
             className={cn(
               "hidden @lg:flex items-center gap-2.5 absolute left-8 @4xl:left-[12%] bottom-10 z-20 rounded-full px-4 py-2",
-              isDark ? "bg-[#1D1714]/95" : "bg-white/95",
+              isDark ? "bg-[#1D1714]" : "bg-white",
             )}
           >
             <span className="flex size-7 items-center justify-center rounded-full bg-[#FFF2E6] text-[#EC6C1C]">
@@ -911,67 +1150,74 @@ function HomioHeroPreview({
             </span>
           </motion.div>
 
-          {/* Floating Card 3 (Top-Right): 4 Specialist Avatars Row with sliding active background */}
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, x: 16 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={
-              prefersReducedMotion
-                ? { duration: 0 }
-                : { duration: 0.6, delay: 0.28, ease: [0.16, 1, 0.3, 1] }
-            }
-            className="hidden @lg:flex items-center gap-2.5 absolute right-2 @4xl:right-[5%] top-6 @4xl:top-8 z-20"
-          >
-            {SPECIALISTS.map((sp) => {
-              const isSelected = selectedSpecialist === sp.name;
-              return (
-                <button
-                  key={sp.name}
-                  type="button"
-                  onClick={() => setSelectedSpecialist(sp.name)}
-                  className={cn(
-                    "relative flex flex-col items-center rounded-full px-2 py-2.5 w-[64px] text-center transition-transform cursor-pointer",
-                    isSelected
-                      ? "scale-105"
-                      : isDark
-                        ? "bg-[#1A1512]/90 hover:bg-[#221B17]"
-                        : "bg-white/95 hover:bg-white",
-                  )}
-                >
-                  {isSelected && (
-                    <motion.span
-                      layoutId="homio-specialist-active-bg"
-                      transition={
-                        prefersReducedMotion
-                          ? { duration: 0 }
-                          : { type: "spring", stiffness: 320, damping: 28 }
-                      }
-                      className={cn(
-                        "absolute inset-0 rounded-full ring-2 ring-[#EC6C1C]",
-                        isDark
-                          ? "bg-[#2A1A10]"
-                          : "bg-gradient-to-b from-[#FFE6D1] to-white",
-                      )}
+          {/* Floating Card 3 (Top-Right): Responsive Specialist Avatars Row with slow smooth active background */}
+          {visibleSpecialistsCount > 0 && (
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, x: 16 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={
+                prefersReducedMotion
+                  ? { duration: 0 }
+                  : { duration: 0.6, delay: 0.28, ease: [0.16, 1, 0.3, 1] }
+              }
+              className="hidden @lg:flex items-center gap-2.5 absolute left-1/2 translate-x-[156px] @sm:translate-x-[168px] @4xl:translate-x-[180px] top-11 @4xl:top-13 z-20"
+            >
+              {visibleSpecialists.map((sp) => {
+                const isSelected = selectedSpecialist === sp.name;
+                return (
+                  <motion.button
+                    key={sp.name}
+                    type="button"
+                    onClick={() => setSelectedSpecialist(sp.name)}
+                    animate={{ scale: isSelected ? 1.05 : 1 }}
+                    transition={
+                      prefersReducedMotion
+                        ? { duration: 0 }
+                        : { duration: 1.15, ease: [0.22, 1, 0.36, 1] }
+                    }
+                    className={cn(
+                      "relative flex flex-col items-center rounded-full px-2 py-2.5 w-[64px] text-center cursor-pointer",
+                      !isSelected &&
+                        (isDark
+                          ? "bg-[#1A1512] hover:bg-[#221B17]"
+                          : "bg-white hover:bg-[#FFFBF7]"),
+                    )}
+                  >
+                    {isSelected && (
+                      <motion.span
+                        layoutId="homio-specialist-active-bg"
+                        transition={
+                          prefersReducedMotion
+                            ? { duration: 0 }
+                            : { duration: 1.15, ease: [0.22, 1, 0.36, 1] }
+                        }
+                        className={cn(
+                          "absolute inset-0 rounded-full ring-2 ring-[#EC6C1C]",
+                          isDark
+                            ? "bg-[#2A1A10]"
+                            : "bg-gradient-to-b from-[#FFE6D1] to-white",
+                        )}
+                      />
+                    )}
+                    <TechnicianAvatar
+                      variant={sp.variant}
+                      className="relative z-10 size-10 rounded-full"
                     />
-                  )}
-                  <TechnicianAvatar
-                    variant={sp.variant}
-                    className="relative z-10 size-10 rounded-full"
-                  />
-                  <span className="relative z-10 mt-1.5 text-[8.5px] font-semibold leading-tight truncate w-full">
-                    {sp.name}
-                  </span>
-                  <span className="relative z-10 text-[7px] opacity-60 truncate w-full">
-                    {sp.role}
-                  </span>
-                  <span className="relative z-10 mt-1 inline-flex items-center gap-0.5 text-[7.5px] font-semibold">
-                    <Star className="size-2.5 fill-amber-400 text-amber-400" />
-                    {sp.rating}
-                  </span>
-                </button>
-              );
-            })}
-          </motion.div>
+                    <span className="relative z-10 mt-1.5 text-[8.5px] font-semibold leading-tight truncate w-full">
+                      {sp.name}
+                    </span>
+                    <span className="relative z-10 text-[7px] opacity-60 truncate w-full">
+                      {sp.role}
+                    </span>
+                    <span className="relative z-10 mt-1 inline-flex items-center gap-0.5 text-[7.5px] font-semibold">
+                      <Star className="size-2.5 fill-amber-400 text-amber-400" />
+                      {sp.rating}
+                    </span>
+                  </motion.button>
+                );
+              })}
+            </motion.div>
+          )}
 
           {/* Floating Card 4 (Bottom-Right): Welcome John Pill */}
           <motion.div
@@ -984,11 +1230,15 @@ function HomioHeroPreview({
             }
             className={cn(
               "hidden @lg:flex items-center gap-3 absolute right-6 @4xl:right-[10%] bottom-12 z-20 rounded-full pl-2.5 pr-2 py-1.5",
-              isDark ? "bg-[#1D1714]/95" : "bg-white/95",
+              isDark ? "bg-[#1D1714]" : "bg-white",
             )}
           >
             <span className="flex size-8 items-center justify-center rounded-full bg-[#FFF2E6] text-[#EC6C1C]">
-              <LayoutGrid className="size-4" />
+              <AnimatedGridIcon
+                isDark={isDark}
+                prefersReducedMotion={prefersReducedMotion}
+                className="size-4"
+              />
             </span>
             <span className="leading-tight pr-1">
               <span className="block text-[9.5px] opacity-65">Welcome</span>
@@ -1024,7 +1274,7 @@ function HomioHeroPreview({
             transition={
               prefersReducedMotion
                 ? undefined
-                : { duration: 42, ease: "linear", repeat: Infinity }
+                : { duration: 56, ease: "linear", repeat: Infinity }
             }
             className={cn(
               "flex w-max items-center",
@@ -1037,9 +1287,9 @@ function HomioHeroPreview({
                 aria-hidden={dup === 1 || undefined}
                 className="flex shrink-0 items-center gap-12 @lg:gap-16 pr-12 @lg:pr-16"
               >
-                {PARTNER_LOGOS.map((logo) => (
+                {[...PARTNER_LOGOS, ...PARTNER_LOGOS].map((logo, idx) => (
                   <div
-                    key={`${dup}-${logo.name}`}
+                    key={`${dup}-${idx}-${logo.name}`}
                     className="shrink-0 opacity-85 hover:opacity-100 transition-opacity select-none"
                   >
                     {logo.render()}
@@ -1530,7 +1780,7 @@ function HomioHeroPreview({
                   <div className="flex items-center justify-between px-2 pt-0.5 text-[9.5px] font-semibold">
                     <span>9:41</span>
                     <div className="h-3.5 w-16 rounded-full bg-[#111111]" />
-                    <span className="inline-block h-2 w-3 rounded-[2px] border border-current opacity-80" />
+                    <PhoneStatusIcons />
                   </div>
 
                   {/* Persistent Native App Header (stays fixed, title & right icon cross-fade) */}
@@ -1701,24 +1951,6 @@ function HomioHeroPreview({
                               Dust-free foam & jet spray
                             </p>
                           </motion.div>
-
-                          {/* Bottom Product Row */}
-                          <div className="mt-2.5 flex items-center justify-between px-0.5">
-                            <div>
-                              <p className="text-[10.5px] font-semibold">
-                                Foam-jet AC service
-                              </p>
-                              <p className="text-[8px] opacity-65">
-                                ★ 4.79 (18K reviews)
-                              </p>
-                              <p className="mt-0.5 text-[9px] font-bold">
-                                Starts at $99
-                              </p>
-                            </div>
-                            <span className="rounded-full bg-[#EC6C1C] px-3 py-1 text-[9px] font-semibold text-white">
-                              Add
-                            </span>
-                          </div>
                         </div>
                       </motion.div>
                     )}
@@ -2157,7 +2389,6 @@ function HomioHeroPreview({
               return (
                 <motion.div
                   key={item.name}
-                  layout="size"
                   role="button"
                   aria-hidden={!isVisible}
                   tabIndex={isVisible ? 0 : -1}
@@ -2185,11 +2416,7 @@ function HomioHeroPreview({
                   transition={
                     prefersReducedMotion
                       ? { duration: 0 }
-                      : {
-                          duration: 0.85,
-                          ease: [0.22, 1, 0.36, 1],
-                          layout: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
-                        }
+                      : { duration: 0.85, ease: [0.22, 1, 0.36, 1] }
                   }
                   style={{ zIndex: isCenter ? 10 : isVisible ? 5 : 0 }}
                   className={cn(
@@ -2386,7 +2613,7 @@ function HomioHeroPreview({
                     <div className="flex items-center justify-between px-1 text-[7px] font-semibold">
                       <span>9:41</span>
                       <div className="h-2.5 w-11 rounded-full bg-[#111111]" />
-                      <span className="inline-block h-1.5 w-2 rounded-[1px] border border-current" />
+                      <PhoneStatusIcons compact />
                     </div>
 
                     {/* App Header */}
@@ -2458,9 +2685,11 @@ function HomioHeroPreview({
           <div className="grid grid-cols-1 @sm:grid-cols-2 @4xl:grid-cols-12 gap-8 @lg:gap-10 pb-10">
             {/* Left: Brand Name (no icon) + Description + Socials */}
             <div className="@4xl:col-span-5 max-w-xs">
-              <span className="text-[24px] font-extrabold tracking-tight text-[#EC6C1C] select-none">
-                Homio
-              </span>
+              <HomioAnimatedLogo
+                isDark={isDark}
+                prefersReducedMotion={prefersReducedMotion}
+                className="text-[26px]"
+              />
 
               <p className="mt-3 text-[12px] leading-relaxed opacity-70">
                 Connect instantly with trusted professionals for cleaning,
