@@ -5,26 +5,25 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   ArrowLeft,
   ArrowRight,
-  BadgeCheck,
   Bell,
+  Check,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
   Clock,
   CreditCard,
   LayoutGrid,
-  MapPin,
   Menu,
   Mic,
   Moon,
   Search,
   Share,
-  ShieldCheck,
   SlidersHorizontal,
   Sparkles,
   Star,
   Sun,
   ThermometerSnowflake,
+  Trash2,
   Wrench,
   X,
 } from "lucide-react";
@@ -1302,7 +1301,7 @@ function HomioHeroPreview({
       </section>
 
       {/* ─────────────────────────────────────────────────────────────────────
-       * 3. Modern Animated About Section
+       * 3. About App Section (Orange Frame + My Cart Phone | Right Copy & Steps)
        * ───────────────────────────────────────────────────────────────────── */}
       <section
         id="about"
@@ -1312,7 +1311,7 @@ function HomioHeroPreview({
         )}
       >
         <div className="mx-auto max-w-5xl grid grid-cols-1 @4xl:grid-cols-12 gap-10 @4xl:gap-12 items-center">
-          {/* Left: Story & Animated Metrics */}
+          {/* Left: Orange Container + Bottom-Anchored My Cart Phone */}
           <motion.div
             initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -1324,15 +1323,198 @@ function HomioHeroPreview({
             }
             className="@4xl:col-span-6"
           >
+            <div className="rounded-3xl bg-[#EC6C1C] pt-8 @lg:pt-10 px-5 @sm:px-8 pb-0 overflow-hidden flex justify-center">
+              <motion.div
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={
+                  prefersReducedMotion
+                    ? { duration: 0 }
+                    : { duration: 0.65, delay: 0.1, ease: [0.16, 1, 0.3, 1] }
+                }
+                className={cn(
+                  "w-[270px] @sm:w-[300px] rounded-t-[40px] border-t-[7px] border-x-[7px] p-3.5 pb-4 overflow-hidden",
+                  isDark
+                    ? "border-[#2D2622] bg-[#161210] text-zinc-100"
+                    : "border-[#18181B] bg-[#FAF8F6] text-zinc-900",
+                )}
+              >
+                {/* Status Bar & Dynamic Island */}
+                <div className="flex items-center justify-between px-2 pt-0.5 text-[9.5px] font-semibold">
+                  <span>9:41</span>
+                  <div className="h-3.5 w-16 rounded-full bg-[#111111]" />
+                  <PhoneStatusIcons />
+                </div>
+
+                {/* App Header: < | My cart | Share */}
+                <div className="mt-3 flex items-center justify-between px-1">
+                  <span
+                    className={cn(
+                      "flex size-7 items-center justify-center rounded-full",
+                      isDark ? "bg-white/10" : "bg-white",
+                    )}
+                  >
+                    <ChevronLeft className="size-3.5" />
+                  </span>
+                  <span className="text-[13px] font-semibold">My cart</span>
+                  <span
+                    className={cn(
+                      "flex size-7 items-center justify-center rounded-full",
+                      isDark ? "bg-white/10" : "bg-white",
+                    )}
+                  >
+                    <Share className="size-3" />
+                  </span>
+                </div>
+
+                {/* Cart Items List */}
+                <div className="mt-4 space-y-2.5">
+                  {/* Item 1: AC Check up (Checked) */}
+                  <div
+                    className={cn(
+                      "rounded-2xl p-2 flex items-center gap-2.5",
+                      isDark ? "bg-[#1F1916]" : "bg-white",
+                    )}
+                  >
+                    <TechnicianAvatar
+                      variant="orange-helmet"
+                      className="size-13 rounded-xl shrink-0"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-start justify-between gap-1">
+                        <div>
+                          <p className="text-[11px] font-semibold leading-tight">
+                            AC Check up
+                          </p>
+                          <p className="text-[8.5px] opacity-60">Service</p>
+                        </div>
+                        <span className="flex size-4 items-center justify-center rounded-full bg-[#EC6C1C] text-white shrink-0">
+                          <Check className="size-2.5" strokeWidth={3} />
+                        </span>
+                      </div>
+                      <div className="mt-2 flex items-center justify-between text-[9.5px]">
+                        <span className="font-semibold">
+                          $50.00{" "}
+                          <span className="text-[8px] font-normal opacity-55">
+                            (Per hour)
+                          </span>
+                        </span>
+                        <span className="inline-flex items-center gap-0.5 rounded-full bg-[#FFF5EB] px-1.5 py-0.5 text-[8.5px] font-semibold text-zinc-900">
+                          <Star className="size-2.5 fill-amber-400 text-amber-400" />
+                          5.0
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Item 2: AC Regular service */}
+                  <div
+                    className={cn(
+                      "rounded-2xl p-2 flex items-center gap-2.5",
+                      isDark ? "bg-[#1F1916]" : "bg-white",
+                    )}
+                  >
+                    <TechnicianAvatar
+                      variant="blue-vest"
+                      className="size-13 rounded-xl shrink-0"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-start justify-between gap-1">
+                        <div>
+                          <p className="text-[11px] font-semibold leading-tight">
+                            AC Regular service
+                          </p>
+                          <p className="text-[8.5px] opacity-60">Repair</p>
+                        </div>
+                        <Check className="size-3.5 opacity-45 shrink-0" />
+                      </div>
+                      <div className="mt-2 flex items-center justify-between text-[9.5px]">
+                        <span className="font-semibold">
+                          $30.00{" "}
+                          <span className="text-[8px] font-normal opacity-55">
+                            (Per hour)
+                          </span>
+                        </span>
+                        <span className="inline-flex items-center gap-0.5 rounded-full bg-[#FFF5EB] px-1.5 py-0.5 text-[8.5px] font-semibold text-zinc-900">
+                          <Star className="size-2.5 fill-amber-400 text-amber-400" />
+                          4.7
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Item 3: AC Installation (Swiped right revealing soft delete action) */}
+                  <div className="relative rounded-2xl overflow-hidden">
+                    {/* Underlying Soft Red Delete Action */}
+                    <div
+                      className={cn(
+                        "absolute inset-0 flex items-center pl-4",
+                        isDark ? "bg-red-950/50" : "bg-[#FDECEC]",
+                      )}
+                    >
+                      <Trash2 className="size-4 text-red-500" />
+                    </div>
+
+                    {/* Foreground Swiped Card */}
+                    <motion.div
+                      initial={prefersReducedMotion ? { x: 44 } : { x: 0 }}
+                      whileInView={{ x: 44 }}
+                      viewport={{ once: true, amount: 0.4 }}
+                      transition={
+                        prefersReducedMotion
+                          ? { duration: 0 }
+                          : { duration: 0.85, delay: 0.35, ease: [0.22, 1, 0.36, 1] }
+                      }
+                      className={cn(
+                        "relative z-10 rounded-2xl p-2 flex items-center gap-2.5",
+                        isDark ? "bg-[#1F1916]" : "bg-white",
+                      )}
+                    >
+                      <TechnicianAvatar
+                        variant="yellow-helmet"
+                        className="size-13 rounded-xl shrink-0"
+                      />
+                      <div className="min-w-0 flex-1">
+                        <p className="text-[11px] font-semibold leading-tight">
+                          AC Installation
+                        </p>
+                        <p className="text-[8.5px] opacity-60">Installation</p>
+                        <p className="mt-2 text-[9.5px] font-semibold">
+                          $45.00{" "}
+                          <span className="text-[8px] font-normal opacity-55">
+                            (Per hour)
+                          </span>
+                        </p>
+                      </div>
+                    </motion.div>
+                  </div>
+                </div>
+              </motion.div>
+            </div>
+          </motion.div>
+
+          {/* Right: About App Copy & 2 Numbered Features */}
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={
+              prefersReducedMotion
+                ? { duration: 0 }
+                : { duration: 0.55, delay: 0.1, ease: [0.16, 1, 0.3, 1] }
+            }
+            className="@4xl:col-span-6"
+          >
             <span
               className={cn(
-                "inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[11px] font-semibold",
+                "inline-flex items-center rounded-full px-4 py-1 text-[11px] font-semibold",
                 isDark
                   ? "bg-[#EC6C1C]/15 text-[#EC6C1C]"
-                  : "bg-[#FFF2E6] text-[#EC6C1C]",
+                  : "bg-[#FFEAD8] text-[#EC6C1C]",
               )}
             >
-              About Homio
+              About App
             </span>
 
             <h2
@@ -1341,24 +1523,31 @@ function HomioHeroPreview({
                 isDark ? "text-white" : "text-[#141414]",
               )}
             >
-              Making home care effortless, reliable, and transparent
+              Smart and secure
+              <span className="block">home services</span>
             </h2>
 
-            <p className="mt-4 text-[13.5px] leading-relaxed opacity-70 max-w-lg">
-              We started Homio to replace endless phone calls and surprise bills
-              with one calm experience. Every technician is background-checked,
-              upfront-priced, and tracked live to your doorstep.
+            <p className="mt-3.5 text-[13px] leading-relaxed opacity-70 max-w-md">
+              Book verified home service experts for cleaning, repairs, beauty,
+              AC servicing, and more — all from your phone.
             </p>
 
-            {/* Animated Stats Row */}
-            <div className="mt-8 grid grid-cols-3 gap-4">
+            {/* 2 Numbered Feature Blocks */}
+            <div className="mt-7 space-y-5 max-w-md">
               {[
-                { value: "50K+", label: "Homes Served" },
-                { value: "1,200+", label: "Verified Pros" },
-                { value: "4.9★", label: "Avg. Rating" },
-              ].map((stat, idx) => (
+                {
+                  num: "1",
+                  title: "Fast & Easy Booking",
+                  desc: "Enjoy smooth, mobile-first booking with secure payments using Visa, Apple Pay, Google Pay.",
+                },
+                {
+                  num: "2",
+                  title: "Available 24/7",
+                  desc: "Whether it's early morning or late evening, schedule services when it suits you best.",
+                },
+              ].map((item, idx) => (
                 <motion.div
-                  key={stat.label}
+                  key={item.num}
                   initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.3 }}
@@ -1367,217 +1556,26 @@ function HomioHeroPreview({
                       ? { duration: 0 }
                       : {
                           duration: 0.45,
-                          delay: 0.1 + idx * 0.08,
+                          delay: 0.15 + idx * 0.1,
                           ease: [0.16, 1, 0.3, 1],
                         }
                   }
-                  className={cn(
-                    "rounded-2xl p-3.5 border",
-                    isDark
-                      ? "bg-[#171310] border-white/10"
-                      : "bg-[#FFF8F2] border-zinc-200/70",
-                  )}
                 >
-                  <p className="text-[22px] @sm:text-[26px] font-extrabold tracking-tight text-[#EC6C1C]">
-                    {stat.value}
+                  <div className="flex items-center gap-2.5">
+                    <span className="inline-flex size-6 items-center justify-center rounded-full bg-[#EC6C1C] text-[11px] font-bold text-white shrink-0">
+                      {item.num}
+                    </span>
+                    <h3 className="text-[15px] font-semibold tracking-tight">
+                      {item.title}
+                    </h3>
+                  </div>
+                  <p className="mt-1.5 text-[12px] leading-relaxed opacity-65">
+                    {item.desc}
                   </p>
-                  <p className="mt-0.5 text-[11px] opacity-65">{stat.label}</p>
                 </motion.div>
               ))}
             </div>
           </motion.div>
-
-          {/* Right: Animated Bento Showcase */}
-          <div className="@4xl:col-span-6 space-y-3.5">
-            {/* Top Bento Card: Live Pro Dispatch */}
-            <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={
-                prefersReducedMotion
-                  ? { duration: 0 }
-                  : { duration: 0.55, delay: 0.1, ease: [0.16, 1, 0.3, 1] }
-              }
-              whileHover={prefersReducedMotion ? undefined : { y: -3 }}
-              className={cn(
-                "rounded-3xl p-5 border transition-colors",
-                isDark
-                  ? "bg-[#171310] border-white/10"
-                  : "bg-[#FFF8F2] border-zinc-200/70",
-              )}
-            >
-              <div className="flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3">
-                  <TechnicianAvatar
-                    variant="orange-helmet"
-                    className="size-12 rounded-2xl shrink-0"
-                  />
-                  <div>
-                    <div className="flex items-center gap-1.5">
-                      <p className="text-[13.5px] font-semibold">
-                        Leslie Alexander
-                      </p>
-                      <BadgeCheck className="size-4 text-[#EC6C1C]" />
-                    </div>
-                    <p className="text-[11.5px] opacity-65">
-                      Master HVAC & AC Specialist
-                    </p>
-                  </div>
-                </div>
-
-                <span
-                  className={cn(
-                    "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10.5px] font-semibold",
-                    isDark
-                      ? "bg-emerald-500/15 text-emerald-400"
-                      : "bg-emerald-500/12 text-emerald-700",
-                  )}
-                >
-                  <span className="relative flex size-2">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75" />
-                    <span className="relative inline-flex rounded-full size-2 bg-emerald-500" />
-                  </span>
-                  En route · 8m
-                </span>
-              </div>
-
-              {/* Animated ETA Progress Track */}
-              <div className="mt-4">
-                <div className="flex items-center justify-between text-[11px] opacity-65 mb-1.5">
-                  <span className="inline-flex items-center gap-1">
-                    <MapPin className="size-3 text-[#EC6C1C]" />
-                    2.1 km away
-                  </span>
-                  <span className="inline-flex items-center gap-1">
-                    <Clock className="size-3 text-[#EC6C1C]" />
-                    Arriving 10:15 AM
-                  </span>
-                </div>
-                <div
-                  className={cn(
-                    "h-2 w-full rounded-full overflow-hidden",
-                    isDark ? "bg-white/10" : "bg-[#FFEAD8]",
-                  )}
-                >
-                  <motion.div
-                    initial={prefersReducedMotion ? { width: "76%" } : { width: "12%" }}
-                    whileInView={{ width: "76%" }}
-                    viewport={{ once: true, amount: 0.4 }}
-                    transition={
-                      prefersReducedMotion
-                        ? { duration: 0 }
-                        : { duration: 1.2, delay: 0.2, ease: [0.16, 1, 0.3, 1] }
-                    }
-                    className="h-full rounded-full bg-[#EC6C1C]"
-                  />
-                </div>
-              </div>
-            </motion.div>
-
-            {/* Middle Bento Row: 3 Value Pillars */}
-            <div className="grid grid-cols-1 @sm:grid-cols-3 gap-3.5">
-              {[
-                {
-                  icon: ShieldCheck,
-                  title: "Vetted Pros",
-                  desc: "ID & license checked",
-                },
-                {
-                  icon: CheckCircle2,
-                  title: "Flat Pricing",
-                  desc: "Zero hidden fees",
-                },
-                {
-                  icon: Sparkles,
-                  title: "30-Day Care",
-                  desc: "Workmanship promise",
-                },
-              ].map((pillar, idx) => {
-                const Icon = pillar.icon;
-                return (
-                  <motion.div
-                    key={pillar.title}
-                    initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.25 }}
-                    transition={
-                      prefersReducedMotion
-                        ? { duration: 0 }
-                        : {
-                            duration: 0.45,
-                            delay: 0.16 + idx * 0.08,
-                            ease: [0.16, 1, 0.3, 1],
-                          }
-                    }
-                    whileHover={prefersReducedMotion ? undefined : { y: -3 }}
-                    className={cn(
-                      "rounded-2xl p-4 border transition-colors",
-                      isDark
-                        ? "bg-[#171310] border-white/10"
-                        : "bg-[#FFF8F2] border-zinc-200/70",
-                    )}
-                  >
-                    <span
-                      className={cn(
-                        "flex size-8 items-center justify-center rounded-xl text-[#EC6C1C]",
-                        isDark ? "bg-[#EC6C1C]/15" : "bg-[#FFEAD8]",
-                      )}
-                    >
-                      <Icon className="size-4" />
-                    </span>
-                    <p className="mt-3 text-[13px] font-semibold">
-                      {pillar.title}
-                    </p>
-                    <p className="mt-0.5 text-[11px] opacity-65">{pillar.desc}</p>
-                  </motion.div>
-                );
-              })}
-            </div>
-
-            {/* Bottom Bento Card: On-Time Reliability */}
-            <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={
-                prefersReducedMotion
-                  ? { duration: 0 }
-                  : { duration: 0.5, delay: 0.28, ease: [0.16, 1, 0.3, 1] }
-              }
-              className={cn(
-                "rounded-2xl p-4 border flex items-center justify-between gap-4",
-                isDark
-                  ? "bg-[#171310] border-white/10"
-                  : "bg-[#FFF8F2] border-zinc-200/70",
-              )}
-            >
-              <div className="min-w-0 flex-1">
-                <div className="flex items-center justify-between text-[12px] mb-2">
-                  <span className="font-semibold">On-Time Arrival Rate</span>
-                  <span className="font-bold text-[#EC6C1C]">99.2%</span>
-                </div>
-                <div
-                  className={cn(
-                    "h-2 w-full rounded-full overflow-hidden",
-                    isDark ? "bg-white/10" : "bg-[#FFEAD8]",
-                  )}
-                >
-                  <motion.div
-                    initial={prefersReducedMotion ? { width: "99.2%" } : { width: "0%" }}
-                    whileInView={{ width: "99.2%" }}
-                    viewport={{ once: true, amount: 0.4 }}
-                    transition={
-                      prefersReducedMotion
-                        ? { duration: 0 }
-                        : { duration: 1.3, delay: 0.25, ease: [0.16, 1, 0.3, 1] }
-                    }
-                    className="h-full rounded-full bg-gradient-to-r from-[#EC6C1C] to-[#F5934D]"
-                  />
-                </div>
-              </div>
-            </motion.div>
-          </div>
         </div>
       </section>
 
