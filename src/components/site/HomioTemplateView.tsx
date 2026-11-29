@@ -1580,16 +1580,142 @@ function HomioHeroPreview({
       </section>
 
       {/* ─────────────────────────────────────────────────────────────────────
+       * 3B & 4. Shared Seamless Glow Wrapper for App Review + Service App
+       * ───────────────────────────────────────────────────────────────────── */}
+      <div
+        style={{
+          background: isDark
+            ? "radial-gradient(ellipse 75% 50% at 50% 46%, rgba(236, 108, 28, 0.12), transparent 72%), #0E0B09"
+            : "radial-gradient(ellipse 80% 55% at 50% 46%, #FFF2E6 0%, #FFF8F2 48%, #FFFFFF 85%)",
+        }}
+        className="transition-colors"
+      >
+      <section
+        id="app-review"
+        className="px-4 @sm:px-6 @lg:px-10 py-14 @lg:py-20"
+      >
+        <div className="mx-auto max-w-5xl grid grid-cols-1 @4xl:grid-cols-12 gap-10 @4xl:gap-10 items-center">
+          {/* Left: App Review Copy + Download App CTA */}
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={
+              prefersReducedMotion
+                ? { duration: 0 }
+                : { duration: 0.55, ease: [0.16, 1, 0.3, 1] }
+            }
+            className="@4xl:col-span-5"
+          >
+            <span
+              className={cn(
+                "inline-flex items-center rounded-full px-4 py-1 text-[11px] font-semibold",
+                isDark
+                  ? "bg-[#EC6C1C]/15 text-[#EC6C1C]"
+                  : "bg-[#FFEAD8] text-[#EC6C1C]",
+              )}
+            >
+              App Review
+            </span>
+
+            <h2
+              className={cn(
+                "mt-4 text-[26px] @sm:text-[32px] @lg:text-[36px] font-semibold tracking-tight leading-[1.18]",
+                isDark ? "text-white" : "text-[#141414]",
+              )}
+            >
+              Effortless living with
+              <span className="block">trusted services</span>
+            </h2>
+
+            <p className="mt-4 text-[12.5px] @sm:text-[13px] leading-relaxed opacity-70 max-w-[340px]">
+              Our app connects you with skilled professionals for cleaning,
+              repairs, beauty, appliance servicing, and more. Whether it&apos;s
+              a last-minute fix or a scheduled task, get services delivered to
+              your doorstep with just a few.
+            </p>
+
+            <a
+              href="#download"
+              className="mt-6 inline-flex h-10 items-center justify-center rounded-full bg-[#EC6C1C] hover:bg-[#d85f15] px-6 text-[12px] font-semibold text-white transition-colors"
+            >
+              Download App
+            </a>
+          </motion.div>
+
+          {/* Right: Photo + Overlapping Floating Stats Card */}
+          <div className="@4xl:col-span-7 relative flex justify-end">
+            <div className="relative w-full @4xl:w-[88%]">
+              <motion.div
+                initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.97 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={
+                  prefersReducedMotion
+                    ? { duration: 0 }
+                    : { duration: 0.6, ease: [0.16, 1, 0.3, 1] }
+                }
+                className="rounded-3xl overflow-hidden h-[340px] @sm:h-[400px] @lg:h-[430px] bg-[#F5ECE4]"
+              >
+                <img
+                  src="https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1795952583/gemini_generated_image_oy5qwroy5qwroy5q-1795952578933.jpg"
+                  alt="Homio technician repairing kitchen plumbing for a homeowner"
+                  className="h-full w-full object-cover"
+                />
+              </motion.div>
+
+              {/* Overlapping Floating Stats Card (Bottom-Left) */}
+              <motion.div
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={
+                  prefersReducedMotion
+                    ? { duration: 0 }
+                    : { duration: 0.6, delay: 0.16, ease: [0.16, 1, 0.3, 1] }
+                }
+                className={cn(
+                  "mt-4 @sm:mt-0 @sm:absolute @sm:-left-[145px] @sm:-bottom-6 z-10 w-full @sm:w-[195px] rounded-2xl p-5 space-y-4",
+                  isDark
+                    ? "bg-[#1D1714] shadow-[0_12px_34px_rgba(236,108,28,0.18)]"
+                    : "bg-white shadow-[0_12px_34px_rgba(236,108,28,0.12)]",
+                )}
+              >
+                <div>
+                  <p className="text-[20px] font-bold tracking-tight leading-none">
+                    50,000+
+                  </p>
+                  <p className="mt-1 text-[10.5px] opacity-65">Happy Users</p>
+                </div>
+
+                <div>
+                  <p className="text-[20px] font-bold tracking-tight leading-none">
+                    1200+
+                  </p>
+                  <p className="mt-1 text-[10.5px] opacity-65">
+                    Verified Service Providers
+                  </p>
+                </div>
+
+                <div>
+                  <p className="inline-flex items-center gap-1.5 text-[20px] font-bold tracking-tight leading-none">
+                    4.9
+                    <Star className="size-4 fill-amber-400 text-amber-400" />
+                  </p>
+                  <p className="mt-1 text-[10.5px] opacity-65">Average Rating</p>
+                </div>
+              </motion.div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ─────────────────────────────────────────────────────────────────────
        * 4. Service App 4-Step Showcase ("From booking to payment here's how")
        * ───────────────────────────────────────────────────────────────────── */}
       <section
         id="service"
-        className={cn(
-          "px-4 @sm:px-6 @lg:px-10 py-16 @lg:py-22 transition-colors",
-          isDark
-            ? "bg-[radial-gradient(ellipse_75%_55%_at_50%_15%,rgba(236,108,28,0.12),transparent_70%)] bg-[#0E0B09]"
-            : "bg-[radial-gradient(ellipse_85%_60%_at_50%_10%,#FFF4EA_0%,#FFF9F4_45%,#FFFFFF_100%)]",
-        )}
+        className="px-4 @sm:px-6 @lg:px-10 py-16 @lg:py-22"
       >
         <div className="mx-auto max-w-5xl">
           {/* Header */}
@@ -2282,6 +2408,7 @@ function HomioHeroPreview({
           </div>
         </div>
       </section>
+      </div>
 
       {/* ─────────────────────────────────────────────────────────────────────
        * 5. Testimonial Arc Carousel Section
@@ -2961,7 +3088,7 @@ export function HomioTemplateView() {
             path: "/#about",
             title: "Partner Marquee & About",
             description:
-              "Slow infinite partner logo marquee followed by an animated About bento with live dispatch preview and trust pillars.",
+              "Slow infinite partner logo marquee followed by the About App My Cart phone showcase and App Review stats section.",
           },
           {
             id: "home",
