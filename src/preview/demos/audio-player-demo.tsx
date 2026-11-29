@@ -18,11 +18,9 @@ export default function AudioPlayerDemo({
   return (
     <div
       style={{ "--theme-color": color.startsWith("#") ? color : `var(--${color},var(--primary))` } as React.CSSProperties}
-      className="w-full relative flex items-center justify-center p-6 sm:p-10"
+      className="w-full p-4 md:p-8"
     >
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,0,0,0.05)_1px,transparent_1px)] dark:bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none" />
-
-      <div className="relative z-10 w-full max-w-4xl">
+      <div className="mx-auto w-full max-w-4xl rounded-3xl bg-[#F5F5F4] p-4 sm:p-6 md:p-8 dark:bg-transparent">
         <AudioPlayer
           variant={variant}
           enableGlow={enableGlow}

@@ -140,7 +140,8 @@ const parseParamsFromUrl = (fullUrl: string): KeyValuePair[] => {
 type TabKey = "params" | "headers" | "body";
 const TABS: TabKey[] = ["params", "headers", "body"];
 
-const SURFACE = "shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]";
+const SURFACE =
+  "ring-1 ring-[#F7F7F6] dark:ring-border/60 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]";
 const WELL = "bg-[#F7F7F6] dark:bg-background/50";
 const WELL_HOVER = "hover:bg-[#F7F7F6] dark:hover:bg-background/50";
 const FIELD = cn(

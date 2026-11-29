@@ -1,6 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
+import { useHoverPill } from "@/lib/animate";
 import {
   ChevronRightIcon as ChevronRight,
   EllipsisIcon as Ellipsis,
@@ -132,6 +133,7 @@ type Exiting = { key: string; element: React.ReactNode; box: Box; index: number 
  */
 export const BreadcrumbList = forwardRef<HTMLOListElement, BreadcrumbListProps>(
   function BreadcrumbList({ className, children, maxItems = 4, overflowLabel, ...props }, ref) {
+    const hover = useHoverPill<HTMLOListElement>();
     const reduced = useReducedMotion();
     const items = Children.toArray(children).filter(isValidElement);
     const limit = Number.isFinite(maxItems) ? Math.max(3, Math.floor(maxItems)) : 4;
@@ -242,10 +244,12 @@ export const BreadcrumbList = forwardRef<HTMLOListElement, BreadcrumbListProps>(
 
     return (
       <ol
+        {...hover.containerProps}
         {...props}
         ref={setRefs}
         className={cn("relative flex flex-wrap items-center gap-x-1 gap-y-1 text-sm", className)}
       >
+        <span ref={hover.pillRef} aria-hidden className="pointer-events-none absolute left-0 top-0 rounded-full bg-foreground/[0.06] opacity-0" />
         {rows.map(({ node, key, exit }, index) => (
           <SlotContext.Provider
             key={key}
@@ -349,9 +353,10 @@ export type BreadcrumbLinkProps = React.ComponentPropsWithoutRef<"a"> & {
 
 export function BreadcrumbLink({ className, render, ...props }: BreadcrumbLinkProps) {
   const linkProps = {
+    "data-pill": "",
     ...props,
     className: cn(
-      "inline-flex min-h-8 min-w-0 items-center gap-1.5 rounded-full px-3 font-medium text-muted-foreground outline-none transition-[color,background-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-foreground/[0.06] hover:text-foreground motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [&>svg]:size-3.5 [&>svg]:shrink-0",
+      "relative z-10 inline-flex min-h-8 min-w-0 items-center gap-1.5 rounded-full px-3 font-medium text-muted-foreground outline-none transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-foreground motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [&>svg]:size-3.5 [&>svg]:shrink-0",
       className,
     ),
   };
@@ -427,6 +432,11 @@ export function BreadcrumbEllipsis({ children, className, label }: BreadcrumbEll
   const panel = useRef<HTMLOListElement>(null);
   const focusOnOpen = useRef(false);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const hover = useHoverPill<HTMLOListElement>();
+  const hidePill = hover.hide;
+  useEffect(() => {
+    if (!open) hidePill();
+  }, [open, hidePill]);
 
   // Mount the panel on open, play it in, and unmount it after it plays out.
   useEffect(() => {
@@ -591,9 +601,11 @@ export function BreadcrumbEllipsis({ children, className, label }: BreadcrumbEll
           {/* The hidden paths are plain items here: no entrance, no exit. */}
           <SlotContext.Provider value={null}>
             <ol
+              {...hover.containerProps}
               ref={panel}
-              className="flex max-h-64 flex-col gap-0.5 overflow-y-auto [&>li]:w-full [&_[data-breadcrumb-separator]]:hidden [&_a]:w-full [&_a]:rounded-2xl [&_a]:py-1 [&_a]:[overflow-wrap:anywhere]"
+              className="relative flex max-h-64 flex-col gap-0.5 overflow-y-auto [&>li]:w-full [&_[data-breadcrumb-separator]]:hidden [&_a]:w-full [&_a]:rounded-2xl [&_a]:py-1 [&_a]:[overflow-wrap:anywhere]"
             >
+              <span ref={hover.pillRef} aria-hidden className="pointer-events-none absolute left-0 top-0 rounded-full bg-foreground/[0.06] opacity-0" />
               {children}
             </ol>
           </SlotContext.Provider>

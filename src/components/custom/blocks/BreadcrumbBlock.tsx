@@ -7,6 +7,7 @@ import {
   SlashIcon as Slash,
 } from "@/components/custom/ui/animated-icons";
 import React, { useLayoutEffect, useRef, useState } from "react";
+import { useHoverPill } from "@/lib/animate";
 import { getThemeStyles } from "./breadcrumb-theme";
 
 // ==========================================
@@ -78,6 +79,7 @@ export function BreadcrumbBlock({
   // Crumbs that arrive blur in one after another; crumbs that were already there
   // slide to their new place when the middle opens.
   const listRef = useRef<HTMLOListElement>(null);
+  const { containerProps, pillRef, hide } = useHoverPill<HTMLOListElement>();
   const seen = useRef(new Set<string>());
   const lefts = useRef(new Map<string, number>());
   const focusRevealed = useRef(false);
@@ -143,7 +145,7 @@ export function BreadcrumbBlock({
   };
 
   const chip =
-    "flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium outline-none transition-[color,background-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+    "relative z-10 flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium outline-none transition-[color,background-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
   const well = "bg-[#F7F7F6] dark:bg-background/50";
   const wellHover = "hover:bg-[#EFEFED] dark:hover:bg-background/70";
 
@@ -164,7 +166,7 @@ export function BreadcrumbBlock({
           chip,
           isActive
             ? theme.bgSoft
-            : cn("text-muted-foreground hover:bg-muted/50", !isEllipsis && theme.hoverText),
+            : cn("text-muted-foreground", !isEllipsis && theme.hoverText),
         );
       case "slash":
       case "classic":
@@ -175,7 +177,7 @@ export function BreadcrumbBlock({
             ? cn(well, theme.text)
             : isEllipsis
               ? cn(well, "text-muted-foreground", wellHover)
-              : cn("text-muted-foreground hover:bg-muted/50", theme.hoverText),
+              : cn("text-muted-foreground", theme.hoverText),
         );
     }
   };
@@ -196,7 +198,14 @@ export function BreadcrumbBlock({
           shell,
         )}
       >
-        <ol ref={listRef} className="flex min-w-max items-center whitespace-nowrap">
+        <ol {...containerProps} ref={listRef} className="relative flex min-w-max items-center whitespace-nowrap">
+          {variant !== "solid" && (
+            <span
+              ref={pillRef}
+              aria-hidden
+              className="pointer-events-none absolute left-0 top-0 rounded-full bg-foreground/[0.06] opacity-0"
+            />
+          )}
           {visibleItems.map((crumb, index) => {
             const isLast = index === visibleItems.length - 1;
             const isEllipsis = "ellipsis" in crumb;
@@ -209,6 +218,7 @@ export function BreadcrumbBlock({
                   <button
                     type="button"
                     onClick={() => {
+                      hide();
                       focusRevealed.current = true;
                       setIsExpanded(true);
                     }}
@@ -218,7 +228,7 @@ export function BreadcrumbBlock({
                     <MoreHorizontal className="w-4 h-4" />
                   </button>
                 ) : entry && entry.href && !isLast ? (
-                  <Link href={entry.href} className={getVariantClasses(false, false)}>
+                  <Link href={entry.href} data-pill={variant === "solid" ? undefined : ""} className={getVariantClasses(false, false)}>
                     {Icon && <Icon className="w-4 h-4 shrink-0" />}
                     {entry.label}
                   </Link>

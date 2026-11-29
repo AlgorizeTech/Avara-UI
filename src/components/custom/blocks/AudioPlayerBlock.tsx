@@ -332,7 +332,7 @@ export const AudioPlayer = React.forwardRef<
     ) : null;
 
     const SURFACE =
-      "relative z-10 bg-card text-card-foreground shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]";
+      "relative z-10 bg-card text-card-foreground ring-1 ring-[#F7F7F6] dark:ring-border/60 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]";
 
     /* ── bar: one compact row ─────────────────────────────────────────────── */
     if (variant === "bar") {

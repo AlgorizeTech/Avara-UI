@@ -198,7 +198,18 @@ export function useHoverPill<C extends HTMLElement = HTMLElement>() {
     if (!pill) return;
     // A hidden pill snaps to its item and fades in; a visible one slides.
     pill.style.transition = shown.current && !prefersReducedMotion() ? PILL_SLIDE : PILL_FADE;
-    pill.style.transform = `translate(${item.offsetLeft}px, ${item.offsetTop}px)`;
+    // offsetLeft/Top count from the item's own offset parent. When an item sits in
+    // a positioned wrapper (a relative <li>, say), measure from the pill's parent.
+    const host = pill.offsetParent as HTMLElement | null;
+    let x = item.offsetLeft;
+    let y = item.offsetTop;
+    if (host && item.offsetParent !== host) {
+      const a = item.getBoundingClientRect();
+      const b = host.getBoundingClientRect();
+      x = a.left - b.left - host.clientLeft + host.scrollLeft;
+      y = a.top - b.top - host.clientTop + host.scrollTop;
+    }
+    pill.style.transform = `translate(${x}px, ${y}px)`;
     pill.style.width = `${item.offsetWidth}px`;
     pill.style.height = `${item.offsetHeight}px`;
     pill.style.opacity = "1";

@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 import React, { useEffect, useState } from "react";
 import { ArrowRightIcon, CheckIcon, ChevronDownIcon, LoaderCircleIcon, type IconProps } from "@/components/custom/ui/animated-icons";
 import { getButtonAccentStyle } from "./button-theme";
+import { useHoverPill } from "@/lib/animate";
 
 /** The loading spinner: always turning, so it takes no hover motion of its own. */
 const Loader2 = ({ className, ...props }: IconProps) => (
@@ -811,6 +812,11 @@ function ShardsSelectMenu({
 }) {
   const reduce = usePrefersReducedMotion();
   const listRef = React.useRef<HTMLDivElement>(null);
+  const { containerProps, pillRef, hide } = useHoverPill<HTMLDivElement>();
+
+  useEffect(() => {
+    if (leaving) hide();
+  }, [leaving, hide]);
 
   useEffect(() => {
     if (leaving && reduce) onDone();
@@ -848,6 +854,7 @@ function ShardsSelectMenu({
         />
       )}
       <div
+        {...containerProps}
         ref={listRef}
         role="listbox"
         onKeyDown={onKeyDown}
@@ -861,6 +868,11 @@ function ShardsSelectMenu({
         )}
       >
         <style dangerouslySetInnerHTML={{ __html: SHARDS_MENU_CSS }} />
+        <span
+          ref={pillRef}
+          aria-hidden
+          className="pointer-events-none absolute left-0 top-0 rounded-full bg-foreground/[0.06] opacity-0"
+        />
         {options.map((opt, i) => {
           const selected = opt === value;
           return (
@@ -868,6 +880,7 @@ function ShardsSelectMenu({
               key={opt}
               type="button"
               role="option"
+              data-pill=""
               aria-selected={selected}
               onClick={(e) => {
                 e.stopPropagation();
@@ -875,10 +888,10 @@ function ShardsSelectMenu({
               }}
               style={menuItemMotion(70 + i * 35, reduce)}
               className={cn(
-                "flex h-9 w-full cursor-pointer items-center justify-between gap-3 rounded-full keep-rounded px-4 text-left text-xs font-medium transition-[background-color,color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none focus-visible:bg-[#F7F7F6] focus-visible:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring/50 dark:focus-visible:bg-background/50",
+                "relative z-10 flex h-9 w-full cursor-pointer items-center justify-between gap-3 rounded-full keep-rounded px-4 text-left text-xs font-medium transition-[background-color,color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none focus-visible:bg-[#F7F7F6] focus-visible:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring/50 dark:focus-visible:bg-background/50",
                 selected
                   ? "bg-[#F7F7F6] text-foreground dark:bg-background/50"
-                  : "text-muted-foreground hover:bg-[#F7F7F6]/70 hover:text-foreground dark:hover:bg-background/30",
+                  : "text-muted-foreground hover:text-foreground",
               )}
             >
               <span className="truncate">{opt}</span>

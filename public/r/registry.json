@@ -824,10 +824,9 @@
         "data-display",
         "utilities"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
@@ -849,11 +848,10 @@
         "forms",
         "dates"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
         "https://avaraui.com/r/glass-panel.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
@@ -866,6 +864,11 @@
           "path": "src/components/custom/blocks/glass-panel-context.ts",
           "type": "registry:component",
           "target": "components/custom/blocks/glass-panel-context.ts"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
       "docs": "Named export: BookingCard (plus the BookingSlot and Booking types). `BookingCard` is a compound component — put `BookingCard.Days`, `BookingCard.Times` (pass `slots`), `BookingCard.Submit` and `BookingCard.Confirmation` inside it in any layout; it holds the chosen day and slot and calls `onBook`. It draws no surface of its own: make it the padded inside of whatever panel it sits in so the confirmation reaches the edges. The selected day and slot, the submit and 'Add to calendar' buttons, the check mark and the focus rings use the `--primary` token."
@@ -917,6 +920,11 @@
           "path": "src/components/custom/blocks/breadcrumb-theme.ts",
           "type": "registry:component",
           "target": "components/custom/blocks/breadcrumb-theme.ts"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
       "docs": "Named exports: BreadcrumbBlock, getThemeStyles (from breadcrumb-theme.ts, which installs alongside). `items` take { label, href?, icon? }; `maxItems` collapses the middle into an ellipsis past that count. Separator styles: classic | slash | solid | ghost. Renders next/link, so it needs edits outside Next.js."
@@ -940,6 +948,11 @@
           "path": "src/components/custom/blocks/BreadcrumbFlowBlock.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/BreadcrumbFlowBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
       "docs": "Named exports: Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis. Give each BreadcrumbItem a stable key (its route) and put its BreadcrumbSeparator inside it; items entering or leaving animate and the rest slide. `maxItems` on BreadcrumbList (min 3, Infinity disables) collapses the middle into BreadcrumbEllipsis, opened by hover, click, tap, Enter, Space or ArrowDown; Escape closes it. BreadcrumbLink takes a `render` prop for your router's Link. `labels` on Breadcrumb overrides the built-in strings. Honours prefers-reduced-motion. Zero runtime dependencies."
@@ -1007,6 +1020,11 @@
           "path": "src/components/custom/blocks/button-theme.ts",
           "type": "registry:component",
           "target": "components/custom/blocks/button-theme.ts"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
       "docs": "Default export. Supports variant (default | destructive | outline | secondary | ghost | link), size (sm | lg), and a `loading` prop. Ripple keyframes are injected into document.head on mount, so no Tailwind config or global CSS changes are needed."

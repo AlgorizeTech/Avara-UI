@@ -149,14 +149,14 @@ const DISMISS: Record<AlertVariant, string> = {
 
 /** The accordion's card: a card fill on a faint ring, lifted by a soft shadow instead of a border. */
 const CARD_SURFACE =
-  "bg-card text-card-foreground ring-1 ring-[#F7F7F6] dark:ring-border/60 shadow-[0_1px_2px_rgba(0,0,0,0.06),0_12px_24px_-18px_rgba(0,0,0,0.42)]";
+  "bg-card text-card-foreground ring-1 ring-[#F7F7F6] dark:ring-border/60 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]";
 
 const SURFACE: Record<AlertVariant, string> = {
   inset: CARD_SURFACE,
   default: CARD_SURFACE,
   // The type colour bleeds in from the left corners over a pale card, the way
   // a tinted window lets light in from one side.
-  soft: "bg-card text-card-foreground ring-1 ring-[#F7F7F6] dark:ring-border/60 bg-[radial-gradient(75%_130%_at_0%_100%,color-mix(in_oklab,var(--alert-tone)_26%,transparent),transparent_70%),radial-gradient(45%_100%_at_0%_0%,color-mix(in_oklab,var(--alert-tone)_16%,transparent),transparent_70%)] shadow-[0_1px_2px_rgba(0,0,0,0.06),0_12px_24px_-18px_rgba(0,0,0,0.42)]",
+  soft: "bg-card text-card-foreground ring-1 ring-[#F7F7F6] dark:ring-border/60 bg-[radial-gradient(75%_130%_at_0%_100%,color-mix(in_oklab,var(--alert-tone)_26%,transparent),transparent_70%),radial-gradient(45%_100%_at_0%_0%,color-mix(in_oklab,var(--alert-tone)_16%,transparent),transparent_70%)] shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]",
   glass:
     "border text-white backdrop-blur-xl shadow-[inset_0_1px_0_0_rgb(255_255_255/0.28),0_1px_2px_0_rgb(0_0_0/0.12),0_14px_32px_-12px_rgb(0_0_0/0.45)]",
   solid:
@@ -206,7 +206,7 @@ export const AlertAction = React.forwardRef<
       ref={ref}
       type={type}
       className={cn(
-        "inline-flex shrink-0 cursor-pointer items-center justify-center px-4 py-1.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current",
+        "inline-flex shrink-0 cursor-pointer items-center justify-center px-4 py-1.5 text-sm font-semibold transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current",
         soft ? "rounded-lg" : "rounded-full",
         soft
           ? appearance === "outline"
@@ -295,7 +295,7 @@ export const Alert: React.FC<AlertProps> = ({
       onClick={handleDismiss}
       aria-label="Dismiss alert"
       className={cn(
-        "flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current",
+        "flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current",
         DISMISS[variant],
       )}
     >
