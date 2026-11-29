@@ -3,6 +3,8 @@
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
+  ArrowLeft,
+  ArrowRight,
   BadgeCheck,
   Bell,
   CheckCircle2,
@@ -200,6 +202,79 @@ function TechnicianAvatar({
   );
 }
 
+function TestimonialQuoteIcon({
+  active,
+  isDark,
+  prefersReducedMotion,
+}: {
+  active: boolean;
+  isDark: boolean;
+  prefersReducedMotion: boolean | null;
+}) {
+  const strokeColor = active
+    ? "#EC6C1C"
+    : isDark
+      ? "rgba(255,255,255,0.16)"
+      : "#D4D4D8";
+
+  return (
+    <svg
+      viewBox="0 0 36 28"
+      fill="none"
+      className="h-7 w-9 shrink-0 select-none"
+      aria-hidden
+    >
+      {/* Left quote mark (0% -> 100% -> 0% smooth drawing loop) */}
+      <motion.path
+        d="M14 5C9.5 5 6 8.5 6 13.5V22H14V14H9.5C9.5 11.2 11.4 9.2 14 9V5Z"
+        stroke={strokeColor}
+        strokeWidth={1.8}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        initial={false}
+        animate={
+          active && !prefersReducedMotion
+            ? { pathLength: [0, 1, 0], opacity: [0.3, 1, 0.3] }
+            : { pathLength: 1, opacity: 1 }
+        }
+        transition={
+          active && !prefersReducedMotion
+            ? {
+                duration: 3.8,
+                ease: "easeInOut",
+                repeat: Infinity,
+              }
+            : { duration: 0.3 }
+        }
+      />
+      {/* Right quote mark (staggered 0% -> 100% -> 0% loop) */}
+      <motion.path
+        d="M30 5C25.5 5 22 8.5 22 13.5V22H30V14H25.5C25.5 11.2 27.4 9.2 30 9V5Z"
+        stroke={strokeColor}
+        strokeWidth={1.8}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        initial={false}
+        animate={
+          active && !prefersReducedMotion
+            ? { pathLength: [0, 1, 0], opacity: [0.3, 1, 0.3] }
+            : { pathLength: 1, opacity: 1 }
+        }
+        transition={
+          active && !prefersReducedMotion
+            ? {
+                duration: 3.8,
+                delay: 0.25,
+                ease: "easeInOut",
+                repeat: Infinity,
+              }
+            : { duration: 0.3 }
+        }
+      />
+    </svg>
+  );
+}
+
 /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
  * Data
  * â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
@@ -231,6 +306,44 @@ const SPECIALISTS = [
   },
 ];
 
+const TESTIMONIAL_ITEMS = [
+  {
+    name: "Jane Cooper",
+    country: "Mongolia",
+    variant: "blue-vest" as const,
+    quote:
+      "Homio makes booking home services effortless. From plumbing and cleaning to appliance repair, reliable professionals arrive at my doorstep within minutes. It's fast, convenient, and gives me total peace of mind every time.",
+  },
+  {
+    name: "Kathryn Murphy",
+    country: "Myanmar",
+    variant: "john" as const,
+    quote:
+      "As a busy parent, saving time is essential. Homio makes it simple to schedule services like pest control and deep cleaning in just a few taps. With helpful reminders and easy service tracking, it's never been easier to manage home tasks without stress. It truly simplifies my routine.",
+  },
+  {
+    name: "Ronald Richards",
+    country: "Netherlands",
+    variant: "yellow-helmet" as const,
+    quote:
+      "I love the transparency with Homio — from reviews and real-time tracking to verified professionals. I know exactly what to expect, making it my go-to app for all home needs. Reliable every single time.",
+  },
+  {
+    name: "Courtney Henry",
+    country: "Canada",
+    variant: "orange-helmet" as const,
+    quote:
+      "Upfront flat pricing and live arrival updates took all the guesswork out of our seasonal HVAC tune-up. Everything was spotless when the pro finished.",
+  },
+  {
+    name: "Devon Lane",
+    country: "United Kingdom",
+    variant: "white-helmet" as const,
+    quote:
+      "Booking an emergency plumber on a Sunday morning took less than two minutes. The live ETA map and instant digital receipt made the whole experience effortless.",
+  },
+];
+
 /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
  * Main Preview Component
  * â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
@@ -249,6 +362,8 @@ function HomioHeroPreview({
   const [selectedSpecialist, setSelectedSpecialist] = useState("Ava Luna");
   const [bookedService, setBookedService] = useState<string | null>(null);
   const [activeProcessStep, setActiveProcessStep] = useState<1 | 2 | 3 | 4>(1);
+  const [testimonialIndex, setTestimonialIndex] = useState(1);
+  const [expandedTestimonial, setExpandedTestimonial] = useState<string | null>(null);
 
   const navItems = ["Home", "About Us", "Service", "Contact"];
 
@@ -1889,6 +2004,206 @@ function HomioHeroPreview({
           </div>
         </div>
       </section>
+
+      {/* ─────────────────────────────────────────────────────────────────────
+       * 5. Testimonial Arc Carousel Section
+       * ───────────────────────────────────────────────────────────────────── */}
+      <section
+        id="testimonial"
+        className={cn(
+          "px-4 @sm:px-6 @lg:px-10 py-16 @lg:py-22 overflow-hidden transition-colors",
+          isDark
+            ? "bg-[radial-gradient(ellipse_75%_55%_at_50%_75%,rgba(236,108,28,0.12),transparent_70%)] bg-[#0E0B09]"
+            : "bg-[radial-gradient(ellipse_85%_60%_at_50%_75%,#FFF3E7_0%,#FFF9F4_50%,#FFFFFF_100%)]",
+        )}
+      >
+        <div className="mx-auto max-w-5xl">
+          {/* Header Row */}
+          <div className="flex flex-col @lg:flex-row @lg:items-end justify-between gap-6">
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={
+                prefersReducedMotion
+                  ? { duration: 0 }
+                  : { duration: 0.5, ease: [0.16, 1, 0.3, 1] }
+              }
+              className="max-w-2xl"
+            >
+              <span
+                className={cn(
+                  "inline-flex items-center rounded-full px-4 py-1 text-[11px] font-semibold",
+                  isDark
+                    ? "bg-[#EC6C1C]/15 text-[#EC6C1C]"
+                    : "bg-[#FFEAD8] text-[#EC6C1C]",
+                )}
+              >
+                Testimonial
+              </span>
+
+              <h2
+                className={cn(
+                  "mt-4 text-[26px] @sm:text-[32px] @lg:text-[36px] font-semibold tracking-tight leading-[1.18]",
+                  isDark ? "text-white" : "text-[#141414]",
+                )}
+              >
+                Loved by homeowners everywhere
+              </h2>
+
+              <p className="mt-3 max-w-2xl text-[12.5px] @sm:text-[13px] opacity-65 leading-relaxed">
+                Real stories from households who rely on Homio every week for
+                vetted specialists, upfront flat pricing, live arrival tracking,
+                and effortless on-time care across every room.
+              </p>
+            </motion.div>
+
+            {/* Arrow Navigation Pills */}
+            <div className="flex items-center gap-2.5 shrink-0">
+              <button
+                type="button"
+                aria-label="Previous testimonial"
+                onClick={() =>
+                  setTestimonialIndex(
+                    (prev) =>
+                      (prev - 1 + TESTIMONIAL_ITEMS.length) %
+                      TESTIMONIAL_ITEMS.length,
+                  )
+                }
+                className={cn(
+                  "inline-flex h-9 w-14 items-center justify-center rounded-full transition-colors cursor-pointer",
+                  isDark
+                    ? "bg-[#231B16] text-[#EC6C1C] hover:bg-[#2C221C]"
+                    : "bg-[#F4EBE3] text-[#EC6C1C] hover:bg-[#EADCD0]",
+                )}
+              >
+                <ArrowLeft className="size-4" />
+              </button>
+
+              <button
+                type="button"
+                aria-label="Next testimonial"
+                onClick={() =>
+                  setTestimonialIndex(
+                    (prev) => (prev + 1) % TESTIMONIAL_ITEMS.length,
+                  )
+                }
+                className="inline-flex h-9 w-14 items-center justify-center rounded-full bg-[#EC6C1C] hover:bg-[#d85f15] text-white transition-colors cursor-pointer"
+              >
+                <ArrowRight className="size-4" />
+              </button>
+            </div>
+          </div>
+
+          {/* 3-Card Tilted Arc Slider (one-by-one smooth directional slide) */}
+          <div className="relative mt-10 @lg:mt-14 min-h-[230px] @lg:h-[285px] flex items-center justify-center transition-all duration-500">
+            {TESTIMONIAL_ITEMS.map((item, idx) => {
+              const total = TESTIMONIAL_ITEMS.length;
+              let diff = (idx - testimonialIndex + total) % total;
+              if (diff > total / 2) diff -= total;
+
+              const isCenter = diff === 0;
+              const isVisible = Math.abs(diff) <= 1;
+              const isExpanded = expandedTestimonial === item.name;
+
+              return (
+                <motion.div
+                  key={item.name}
+                  layout="size"
+                  role="button"
+                  aria-hidden={!isVisible}
+                  tabIndex={isVisible ? 0 : -1}
+                  onClick={() => {
+                    if (idx !== testimonialIndex) {
+                      setExpandedTestimonial(null);
+                      setTestimonialIndex(idx);
+                    }
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setExpandedTestimonial(null);
+                      setTestimonialIndex(idx);
+                    }
+                  }}
+                  initial={false}
+                  animate={{
+                    x: `calc(${diff * 100}% + ${diff * 20}px)`,
+                    y: isCenter ? -8 : isVisible ? 16 : 34,
+                    rotate: diff === -1 ? -3.5 : diff === 1 ? 3.5 : diff * 6,
+                    scale: isCenter ? 1.02 : isVisible ? 0.96 : 0.9,
+                    opacity: isCenter ? 1 : isVisible ? 0.92 : 0,
+                  }}
+                  transition={
+                    prefersReducedMotion
+                      ? { duration: 0 }
+                      : {
+                          duration: 0.85,
+                          ease: [0.22, 1, 0.36, 1],
+                          layout: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
+                        }
+                  }
+                  style={{ zIndex: isCenter ? 10 : isVisible ? 5 : 0 }}
+                  className={cn(
+                    "absolute w-[225px] @sm:w-[270px] @lg:w-[310px] text-left rounded-2xl p-4 @sm:p-5 @lg:p-6 transition-colors flex flex-col @lg:justify-between @lg:min-h-[250px]",
+                    isVisible ? "cursor-pointer" : "pointer-events-none",
+                    isCenter
+                      ? isDark
+                        ? "bg-[#1F1814] shadow-[0_0_12px_rgba(236,108,28,0.03)]"
+                        : "bg-white shadow-[0_0_12px_rgba(236,108,28,0.015)]"
+                      : isDark
+                        ? "bg-[#171310]"
+                        : "bg-[#FCFAF8]",
+                  )}
+                >
+                  <div>
+                    <TestimonialQuoteIcon
+                      active={isCenter}
+                      isDark={isDark}
+                      prefersReducedMotion={prefersReducedMotion}
+                    />
+                    <p className="mt-2 text-[12px] leading-relaxed opacity-80">
+                      <span className="@lg:hidden">
+                        {isExpanded || item.quote.length <= 92
+                          ? item.quote
+                          : `${item.quote.slice(0, 92).replace(/\s+\S*$/, "")}... `}
+                        {item.quote.length > 92 && (
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setExpandedTestimonial(
+                                isExpanded ? null : item.name,
+                              );
+                            }}
+                            className="inline font-normal text-[12px] text-[#EC6C1C] cursor-pointer"
+                          >
+                            {isExpanded ? " See less" : "See more"}
+                          </button>
+                        )}
+                      </span>
+                      <span className="hidden @lg:inline">{item.quote}</span>
+                    </p>
+                  </div>
+
+                  <div className="mt-4 @lg:mt-5 flex items-center gap-3">
+                    <TechnicianAvatar
+                      variant={item.variant}
+                      className="size-9 rounded-full shrink-0"
+                    />
+                    <div>
+                      <p className="text-[12.5px] font-semibold leading-tight">
+                        {item.name}
+                      </p>
+                      <p className="text-[10.5px] opacity-60">{item.country}</p>
+                    </div>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
@@ -1969,6 +2284,14 @@ export function HomioTemplateView() {
             description:
               "Interactive 4-step booking-to-payment showcase with animated connector lines and a live transitioning mobile app preview.",
           },
+          {
+            id: "home",
+            number: "05",
+            path: "/#testimonial",
+            title: "User Testimonials",
+            description:
+              "Three-card tilted arc testimonial carousel with arrow controls and smooth spring transitions.",
+          },
         ],
       }}
       pricingSection={{
@@ -1978,21 +2301,21 @@ export function HomioTemplateView() {
           {
             label: "This template",
             badge: "Single license",
-            price: "$40",
+            price: "$80",
             description:
-              "The Homio hero template on its own, ready to customize and deploy.",
+              "The Homio template on its own, ready to customize and deploy.",
             features: [
               "Full Next.js 16 & React 19 source code",
               "Pill Navbar & Hero with floating pro cards in light & dark",
               "Commercial license for unlimited projects",
               "Lifetime updates for this template",
             ],
-            ctaLabel: "Buy for $40",
+            ctaLabel: "Buy for $80",
           },
           {
             label: "All Access",
             badge: "Best value",
-            price: "$80",
+            price: "$120",
             description:
               "This template, every template to come, and every Pro block and component.",
             features: [
