@@ -1,5 +1,6 @@
 "use client";
 
+import { isDefaultAccent, toBlockColor } from "@/lib/accent";
 import { REGISTRY_NAMESPACE } from "@/lib/registry";
 import {
   CopyButton,
@@ -15,7 +16,7 @@ const SIZES: CopyButtonSize[] = ["sm", "md", "lg"];
 const SNIPPET = `npx shadcn@latest add ${REGISTRY_NAMESPACE}/copy-button`;
 
 export default function CopyButtonDemo({
-  color = "mono",
+  color: pickerColor = "mono",
   variant = "solid",
   size = "md",
   example = "basic",
@@ -26,6 +27,8 @@ export default function CopyButtonDemo({
   /** Which preview to render. */
   example?: "basic" | "variants" | "sizes" | "icon" | "field" | "inset" | "code" | "labels";
 }) {
+  // The picker's "Default" chip means the component's own black and white.
+  const color = isDefaultAccent(pickerColor) ? "mono" : toBlockColor(pickerColor);
   const frame = "w-full flex items-center justify-center min-h-[300px] px-6 relative z-10";
 
   if (example === "variants") {

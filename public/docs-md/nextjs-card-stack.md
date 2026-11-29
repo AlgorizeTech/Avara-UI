@@ -328,7 +328,7 @@ export default function LeftSlideDemo() {
 
 **What it is.** `CardStack` shows a deck of `CardStackItem` cards, each offset and tilted slightly behind the one in front. Drag the top card away with `swipeToDismiss`, step with the header arrows (`showNavigation`), wrap around with `loop`, and set the depth with `visibleCards`.
 
-**How it is built.** The deck deals in on load, cards settle into place with a spring, the top card tilts as you drag it, and its copy blurs in each time a card reaches the front. Arrow keys step the deck while the stack has focus. The GSAP build (`card-stack`) installs `gsap` and skips the motion under `prefers-reduced-motion`; the Motion build (`card-stack-motion`) installs `motion`. Neither imports `next/*`.
+**How it is built.** The deck blurs in and deals out on load, cards settle into place with a spring, the top card tilts as you drag it, and a card leaving the deck blurs away into the stack's soft edge instead of being cut off. Arrow keys step the deck while the stack has focus. The GSAP build (`card-stack`) installs `gsap` and skips the motion under `prefers-reduced-motion`; the Motion build (`card-stack-motion`) installs `motion`. Neither imports `next/*`.
 
 **When to use it.** Use `CardStack` for swipeable onboarding decks, notification stacks, and card reviews. For a photo deck with 3D pointer tilt, use [Memories Card](https://avaraui.com/docs/nextjs/memories-card); for scroll-driven card stacks, use [Scroll Stack](https://avaraui.com/docs/nextjs/scroll-stack).
 
