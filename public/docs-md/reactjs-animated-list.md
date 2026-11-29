@@ -29,7 +29,16 @@ npx shadcn@latest add @avara-ui/animated-list
 import { AnimatedList, AnimatedListItem } from "@/components/custom/blocks/AnimatedListBlock";
 import { AnimatedNumber } from "@/components/custom/blocks/AnimatedNumberBlock";
 import { cn } from "@/lib/utils";
-import { Check, ChevronDown, Cloud, Globe, Loader2, Mail, Server, Zap } from "lucide-react";
+import {
+  CheckIcon as Check,
+  ChevronDownIcon as ChevronDown,
+  CloudIcon as Cloud,
+  GlobeIcon as Globe,
+  Loader2Icon as Loader2,
+  MailIcon as Mail,
+  ServerIcon as Server,
+  ZapIcon as Zap,
+} from "@/components/custom/ui/animated-icons";
 import { useEffect, useRef, useState } from "react";
 
 type Status = "idle" | "paying" | "paid" | "failed";
@@ -175,7 +184,7 @@ function PaymentRow({
                   : "opacity-0 blur-[3px] group-hover/row:opacity-100 group-hover/row:blur-none group-focus-within/row:opacity-100 group-focus-within/row:blur-none",
               )}
             >
-              {paying ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : "Pay"}
+              {paying ? <Loader2 animated={false} className="size-4 animate-spin motion-reduce:animate-none" aria-hidden="true" /> : "Pay"}
             </button>
           </>
         )}

@@ -1,45 +1,47 @@
 "use client";
 
 import { cn } from "@/lib/utils";
+import { useHoverPill } from "@/lib/animate";
 import {
   AnimatePresence,
   motion,
   useReducedMotion,
+  type HTMLMotionProps,
   type TargetAndTransition,
   type Transition,
 } from "motion/react";
 import {
-  Bot,
-  Calendar,
-  ChartLine,
-  Check,
-  ChevronDown,
-  CircleHelp,
-  Copy,
-  Cpu,
-  Crown,
-  Edit2,
-  FileText,
-  Gauge,
-  Globe,
+  BotIcon as Bot,
+  CalendarIcon as Calendar,
+  ChartLineIcon as ChartLine,
+  CheckIcon as Check,
+  ChevronDownIcon as ChevronDown,
+  CircleHelpIcon as CircleHelp,
+  CopyIcon as Copy,
+  CpuIcon as Cpu,
+  CrownIcon as Crown,
+  Edit2Icon as Edit2,
+  FileTextIcon as FileText,
+  GaugeIcon as Gauge,
+  GlobeIcon as Globe,
   ImageIcon,
-  Mail,
-  Menu,
-  MessageSquare,
-  Mic,
-  MoreVertical,
-  Paperclip,
-  Plus,
-  Rocket,
-  Send,
-  Settings,
-  Sparkles,
-  ThumbsDown,
-  ThumbsUp,
-  Trash2,
-  X,
-  Zap,
-} from "lucide-react";
+  MailIcon as Mail,
+  MenuIcon as Menu,
+  MessageSquareIcon as MessageSquare,
+  MicIcon as Mic,
+  MoreVerticalIcon as MoreVertical,
+  PaperclipIcon as Paperclip,
+  PlusIcon as Plus,
+  RocketIcon as Rocket,
+  SendIcon as Send,
+  SettingsIcon as Settings,
+  SparklesIcon as Sparkles,
+  ThumbsDownIcon as ThumbsDown,
+  ThumbsUpIcon as ThumbsUp,
+  Trash2Icon as Trash2,
+  XIcon as X,
+  ZapIcon as Zap,
+} from "@/components/custom/ui/animated-icons";
 import {
   useCallback,
   useEffect,
@@ -70,69 +72,81 @@ export type AIChatColor =
   | "zinc"
   | (string & {});
 
+// ==========================================
+// DESIGN TOKENS (see DESIGN.md)
+// Calm, soft, premium: surfaces are lit by shadow and tone, never outlined.
+// ==========================================
+/** The one fixed gray: whatever sits inside a card (inputs, replies, chips, the sidebar). */
+const WELL = "bg-[#F7F7F6] dark:bg-background/50";
+const WELL_HOVER = "hover:bg-[#EFEFED] dark:hover:bg-background/70";
+const SURFACE_SHADOW =
+  "shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]";
+const TRAY_SHADOW =
+  "shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]";
+const RAISED_SHADOW = "shadow-[0_24px_48px_-24px_rgb(0_0_0/0.28)]";
+/** The only outline allowed: a near-invisible ring that keeps the tray edge crisp. */
+const TRAY_RING = "ring-1 ring-[#F7F7F6] dark:ring-border/60";
+/** Hover colour changes: 500 ms on the Soft settle curve. */
+const HOVER_T =
+  "transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]";
+/** Hover (500 ms) plus a 200 ms press. */
+const PRESS =
+  "transition-[background-color,color,box-shadow,opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] active:duration-200";
+/** One corner radius for the whole shell (28 px), so nothing has to animate it. */
+const DEFAULT_RADIUS = "1.75rem";
+
 const chatVariants: Record<AIChatVariant, Record<string, string>> = {
   default: {
-    wrapper:
-      "bg-background border border-border shadow-none",
-    sidebar:
-      "bg-card/95 backdrop-blur-xl border-r border-border shadow-2xl lg:shadow-none rounded-r-2xl rounded-l-none lg:rounded-none",
-    main: "bg-background",
-    header:
-      "bg-background/80 border-b border-border backdrop-blur-xl",
-    input: "bg-muted border border-border",
-    msgUser: "text-white rounded-2xl rounded-tr-sm shadow-sm",
-    msgAi:
-      "bg-card text-foreground border border-border rounded-2xl rounded-tl-sm shadow-sm",
+    wrapper: `bg-card ${TRAY_RING} ${TRAY_SHADOW}`,
+    sidebar: `${WELL} shadow-2xl lg:shadow-none rounded-r-[1.25rem] rounded-l-none lg:rounded-none`,
+    main: "bg-card",
+    header: "bg-card/80 backdrop-blur-xl",
+    input: WELL,
+    msgUser: `rounded-[1.25rem] rounded-tr-md ${SURFACE_SHADOW}`,
+    msgAi: `${WELL} text-foreground rounded-[1.25rem] rounded-tl-md`,
   },
   minimal: {
-    wrapper: "bg-transparent border-none shadow-none rounded-none",
+    wrapper: "bg-transparent shadow-none rounded-none",
     sidebar:
-      "bg-background/95 dark:bg-zinc-900/95 lg:bg-muted/50 backdrop-blur-2xl rounded-r-2xl rounded-l-none lg:rounded-2xl border border-border lg:mr-4 shadow-2xl lg:shadow-none",
+      "bg-card shadow-2xl lg:shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] lg:ring-1 lg:ring-[#F7F7F6] lg:dark:ring-border/60 rounded-r-[1.25rem] rounded-l-none lg:rounded-[1.75rem] lg:mr-4",
     main: "bg-transparent",
-    header: "bg-transparent border-b border-border mb-2",
-    input: "bg-muted border border-border",
-    msgUser: "text-white rounded-2xl rounded-br-sm shadow-sm",
-    msgAi: "bg-muted text-foreground rounded-2xl rounded-bl-sm",
+    header: "bg-transparent mb-2",
+    input: `bg-card ${SURFACE_SHADOW}`,
+    msgUser: `rounded-[1.25rem] rounded-br-md ${SURFACE_SHADOW}`,
+    msgAi: `bg-card text-foreground rounded-[1.25rem] rounded-bl-md ${SURFACE_SHADOW}`,
   },
   compact: {
-    wrapper:
-      "bg-background border border-border shadow-none",
+    wrapper: `bg-card ${TRAY_RING} ${TRAY_SHADOW}`,
     sidebar: "",
-    main: "bg-background",
-    header:
-      "bg-background/80 border-b border-border backdrop-blur-xl",
-    input: "bg-muted border border-border",
-    msgUser: "text-white rounded-2xl rounded-tr-sm shadow-sm",
-    msgAi:
-      "bg-card text-foreground border border-border rounded-2xl rounded-tl-sm shadow-sm",
+    main: "bg-card",
+    header: "bg-card/80 backdrop-blur-xl",
+    input: WELL,
+    msgUser: `rounded-[1.25rem] rounded-tr-md ${SURFACE_SHADOW}`,
+    msgAi: `${WELL} text-foreground rounded-[1.25rem] rounded-tl-md`,
   },
   glass: {
     wrapper:
-      "bg-white/40 dark:bg-black/40 backdrop-blur-2xl border border-white/20 dark:border-white/10 shadow-2xl",
+      "bg-white/40 dark:bg-black/40 backdrop-blur-2xl ring-1 ring-white/20 dark:ring-white/10 shadow-2xl",
     sidebar:
-      "bg-white/40 dark:bg-zinc-950/60 lg:bg-white/[0.08] lg:dark:bg-white/[0.03] backdrop-blur-3xl backdrop-saturate-150 border-r border-white/25 dark:border-white/10 shadow-2xl lg:shadow-none rounded-r-2xl rounded-l-none lg:rounded-none",
+      "bg-white/40 dark:bg-zinc-950/60 lg:bg-white/[0.08] lg:dark:bg-white/[0.03] backdrop-blur-3xl backdrop-saturate-150 shadow-2xl lg:shadow-none rounded-r-[1.25rem] rounded-l-none lg:rounded-none",
     main: "bg-transparent",
-    header:
-      "bg-white/10 dark:bg-black/10 border-b border-white/20 dark:border-white/10 backdrop-blur-md",
-    input:
-      "bg-white/30 dark:bg-black/30 border border-white/30 dark:border-white/10 backdrop-blur-md",
-    msgUser: "text-white rounded-2xl rounded-tr-sm shadow-lg",
+    header: "bg-white/10 dark:bg-black/10 backdrop-blur-md",
+    input: "bg-white/30 dark:bg-black/30 backdrop-blur-md",
+    msgUser: "text-white rounded-[1.25rem] rounded-tr-md shadow-lg",
     msgAi:
-      "bg-white/50 dark:bg-black/50 backdrop-blur-md text-foreground border border-white/30 dark:border-white/10 rounded-2xl rounded-tl-sm",
+      "bg-white/50 dark:bg-black/50 backdrop-blur-md text-foreground rounded-[1.25rem] rounded-tl-md",
   },
   "liquid-glass": {
     wrapper:
-      "bg-transparent border-0 shadow-[0_25px_60px_rgba(0,0,0,0.45)] text-white [--foreground:#ffffff] [--muted-foreground:rgba(255,255,255,0.75)] [--color-foreground:#ffffff] [--color-muted-foreground:rgba(255,255,255,0.75)]",
-    sidebar:
-      "bg-white/[0.07] dark:bg-black/25 border-r border-white/20 dark:border-white/10",
+      "bg-transparent shadow-[0_25px_60px_rgba(0,0,0,0.45)] text-white [--foreground:#ffffff] [--muted-foreground:rgba(255,255,255,0.75)] [--color-foreground:#ffffff] [--color-muted-foreground:rgba(255,255,255,0.75)]",
+    sidebar: "bg-white/[0.07] dark:bg-black/25",
     main: "bg-transparent",
-    header:
-      "bg-white/[0.07] dark:bg-black/25 border-b border-white/20 dark:border-white/10",
+    header: "bg-white/[0.07] dark:bg-black/25",
     input:
-      "bg-white/15 dark:bg-black/30 border border-white/20 dark:border-white/10 backdrop-blur-md text-white placeholder:text-white/60",
-    msgUser: "text-white rounded-2xl rounded-tr-sm shadow-md border border-white/20",
+      "bg-white/15 dark:bg-black/30 backdrop-blur-md text-white placeholder:text-white/60",
+    msgUser: "text-white rounded-[1.25rem] rounded-tr-md shadow-md",
     msgAi:
-      "bg-white/15 dark:bg-white/10 backdrop-blur-md text-white border border-white/20 dark:border-white/15 rounded-2xl rounded-tl-sm shadow-sm",
+      "bg-white/15 dark:bg-white/10 backdrop-blur-md text-white rounded-[1.25rem] rounded-tl-md shadow-sm",
   },
 };
 
@@ -144,7 +158,7 @@ const colorThemes: Record<string, Record<string, string>> = {
     lightBg: "bg-primary/10 text-foreground",
     gradient: "from-primary to-primary/80",
     shadow: "shadow-primary/20",
-    ring: "focus-within:border-primary/50 focus-within:ring-primary/10",
+    ring: "focus-within:ring-2 focus-within:ring-primary/30",
     focusRing: "focus:ring-primary/20",
     inputBorder: "border-primary/30",
   },
@@ -157,7 +171,7 @@ const colorThemes: Record<string, Record<string, string>> = {
       "bg-indigo-50 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-300",
     gradient: "from-indigo-500 to-purple-600",
     shadow: "shadow-indigo-500/20",
-    ring: "focus-within:border-indigo-500/50 focus-within:ring-indigo-500/10",
+    ring: "focus-within:ring-2 focus-within:ring-indigo-500/30",
     focusRing: "focus:ring-indigo-500/20",
     inputBorder: "border-indigo-300 dark:border-indigo-500/50",
   },
@@ -169,7 +183,7 @@ const colorThemes: Record<string, Record<string, string>> = {
     lightBg: "bg-rose-50 dark:bg-rose-500/10 text-rose-700 dark:text-rose-300",
     gradient: "from-rose-500 to-orange-500",
     shadow: "shadow-rose-500/20",
-    ring: "focus-within:border-rose-500/50 focus-within:ring-rose-500/10",
+    ring: "focus-within:ring-2 focus-within:ring-rose-500/30",
     focusRing: "focus:ring-rose-500/20",
     inputBorder: "border-rose-300 dark:border-rose-500/50",
   },
@@ -182,7 +196,7 @@ const colorThemes: Record<string, Record<string, string>> = {
       "bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
     gradient: "from-emerald-500 to-teal-500",
     shadow: "shadow-emerald-500/20",
-    ring: "focus-within:border-emerald-500/50 focus-within:ring-emerald-500/10",
+    ring: "focus-within:ring-2 focus-within:ring-emerald-500/30",
     focusRing: "focus:ring-emerald-500/20",
     inputBorder: "border-emerald-300 dark:border-emerald-500/50",
   },
@@ -195,7 +209,7 @@ const colorThemes: Record<string, Record<string, string>> = {
     lightBg: "bg-zinc-100 dark:bg-zinc-800/50 text-zinc-900 dark:text-zinc-100",
     gradient: "from-zinc-700 to-zinc-900 dark:from-zinc-300 dark:to-zinc-500",
     shadow: "shadow-zinc-900/10 dark:shadow-white/10",
-    ring: "focus-within:border-zinc-500/50 focus-within:ring-zinc-500/10",
+    ring: "focus-within:ring-2 focus-within:ring-zinc-500/30",
     focusRing: "focus:ring-zinc-500/20",
     inputBorder: "border-zinc-300 dark:border-zinc-500/50",
   },
@@ -432,6 +446,429 @@ const simulateUpload: UploadHandler = (file, onProgress, signal) =>
     requestAnimationFrame(tick);
   });
 
+/** A stable hue per name, so a face keeps the same colour everywhere. */
+const faceStyle = (name: string): React.CSSProperties => {
+  let hue = 0;
+  for (let i = 0; i < name.length; i++) hue = (hue * 31 + name.charCodeAt(i)) % 360;
+  // A pale tint with a deep ink of the same hue, so a face sits quietly beside the accent.
+  return { background: `oklch(0.9 0.055 ${hue})`, color: `oklch(0.4 0.1 ${hue})` };
+};
+
+const USER = { name: "Joel M.", initials: "JM" };
+
+const SIDEBAR_GROUPS = ["Today", "Yesterday", "Previous 7 Days"];
+
+/** Colours of the sidebar's parts, per shell. */
+type SidebarTone = {
+  title: string;
+  label: string;
+  idle: string;
+  active: string;
+  iconIdle: string;
+  /** Falls back to the accent colour. */
+  iconActive?: string;
+  hoverPill: string;
+  activePill: string;
+  /** The stripe on the open row; the accent colour when omitted. */
+  bar?: string;
+  footerHover: string;
+  edit: string;
+  del: string;
+  close: string;
+  gear: string;
+  input: string;
+};
+
+const SOLID_TONE: SidebarTone = {
+  title: "text-foreground",
+  label: "text-muted-foreground",
+  idle: "text-muted-foreground hover:text-foreground",
+  active: "text-foreground",
+  iconIdle: "text-muted-foreground group-hover:text-foreground",
+  hoverPill: "bg-foreground/[0.06]",
+  activePill: `bg-card ${SURFACE_SHADOW}`,
+  footerHover: WELL_HOVER,
+  edit: "text-muted-foreground hover:text-foreground hover:bg-foreground/[0.06]",
+  del: "text-muted-foreground hover:text-rose-500 hover:bg-rose-500/10",
+  close: "text-muted-foreground hover:text-foreground hover:bg-foreground/[0.06]",
+  gear: "text-muted-foreground group-hover:text-foreground",
+  input: "bg-card text-foreground",
+};
+
+const SIDEBAR_TONES: Record<"solid" | "minimal" | "glass" | "liquid", SidebarTone> = {
+  solid: SOLID_TONE,
+  // The minimal sidebar is a white card, so its pill and inputs are the well.
+  minimal: {
+    ...SOLID_TONE,
+    activePill: WELL,
+    footerHover: "hover:bg-[#F7F7F6] dark:hover:bg-background/50",
+    input: `${WELL} text-foreground`,
+  },
+  glass: {
+    title: "text-zinc-900 dark:text-white",
+    label: "text-zinc-800 dark:text-zinc-200",
+    idle: "text-zinc-800 dark:text-zinc-200 hover:text-zinc-950 dark:hover:text-white",
+    active: "text-zinc-900 dark:text-white",
+    iconIdle:
+      "text-zinc-700 dark:text-zinc-300 group-hover:text-zinc-950 dark:group-hover:text-white",
+    hoverPill: "bg-white/20 dark:bg-white/10",
+    activePill: "bg-white/30 dark:bg-white/15 backdrop-blur-md",
+    bar: "bg-white/70",
+    footerHover: "hover:bg-white/15 dark:hover:bg-white/10",
+    edit: "text-zinc-700 hover:text-zinc-950 hover:bg-white/20 dark:text-zinc-300 dark:hover:text-white dark:hover:bg-white/10",
+    del: "text-zinc-700 hover:text-rose-600 hover:bg-rose-500/10 dark:text-zinc-300 dark:hover:text-rose-400",
+    close:
+      "text-zinc-700 hover:text-zinc-900 hover:bg-white/30 dark:text-zinc-300 dark:hover:text-white dark:hover:bg-white/10",
+    gear: "text-zinc-700 group-hover:text-zinc-950 dark:text-zinc-300 dark:group-hover:text-white",
+    input: "bg-white/40 dark:bg-black/30 text-foreground",
+  },
+  liquid: {
+    title: "text-white",
+    label: "text-white/70",
+    idle: "text-white/80 hover:text-white",
+    active: "text-white",
+    iconIdle: "text-white/70 group-hover:text-white",
+    iconActive: "text-white",
+    hoverPill: "bg-white/10",
+    activePill: "bg-white/20 backdrop-blur-md",
+    bar: "bg-white/80",
+    footerHover: "hover:bg-white/10",
+    edit: "text-white/70 hover:text-white hover:bg-white/20",
+    del: "text-white/70 hover:text-rose-400 hover:bg-rose-500/20",
+    close: "text-white/70 hover:text-white hover:bg-white/15",
+    gear: "text-white/70 group-hover:text-white",
+    input: "bg-black/40 text-white",
+  },
+};
+
+/** One of the small round buttons under a reply (copy, like, dislike). */
+function MessageAction({
+  label,
+  onClick,
+  pressed,
+  liquid,
+  activeInk,
+  children,
+}: {
+  label: string;
+  onClick: () => void;
+  pressed?: boolean;
+  liquid: boolean;
+  activeInk?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={label}
+      aria-pressed={pressed}
+      title={label}
+      className={cn(
+        "size-7 rounded-full flex items-center justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+        PRESS,
+        liquid
+          ? "hover:text-white hover:bg-white/10"
+          : cn("hover:text-foreground", WELL_HOVER),
+        pressed && activeInk,
+      )}
+    >
+      {children}
+    </button>
+  );
+}
+
+/**
+ * One message: face, then bubble, then its meta row, blurring in one after
+ * another. `delay` is the row's place in the order of arrival.
+ */
+function ChatMessage({
+  msg,
+  variant,
+  theme,
+  styles,
+  onAccentText,
+  delay,
+}: {
+  msg: Message;
+  variant: AIChatVariant;
+  theme: Theme;
+  styles: Record<string, string>;
+  onAccentText: string;
+  delay: number;
+}) {
+  const enter = useEnter();
+  const isUser = msg.role === "user";
+  const liquid = variant === "liquid-glass";
+  const [copied, setCopied] = useState(false);
+  const [vote, setVote] = useState<"up" | "down" | null>(null);
+
+  useEffect(() => {
+    if (!copied) return;
+    const id = window.setTimeout(() => setCopied(false), 1600);
+    return () => window.clearTimeout(id);
+  }, [copied]);
+
+  const copy = () => {
+    navigator.clipboard
+      ?.writeText(msg.content)
+      .then(() => setCopied(true))
+      .catch(() => {});
+  };
+
+  return (
+    <div className={cn("flex gap-3 sm:gap-4", isUser ? "flex-row-reverse" : "flex-row")}>
+      <Rise {...enter(delay, "shrink-0")}>
+        {isUser ? (
+          <div
+            className="size-8 rounded-full flex items-center justify-center font-semibold text-xs text-white"
+            style={faceStyle(USER.name)}
+          >
+            {USER.initials}
+          </div>
+        ) : (
+          <div
+            className={cn(
+              "size-8 bg-gradient-to-br rounded-full flex items-center justify-center",
+              theme.gradient,
+              onAccentText,
+            )}
+          >
+            <Bot className="w-4 h-4" />
+          </div>
+        )}
+      </Rise>
+
+      <div
+        className={cn(
+          "flex flex-col gap-1 max-w-[85%] sm:max-w-[80%]",
+          isUser ? "items-end" : "items-start",
+        )}
+      >
+        <Rise
+          {...enter(
+            delay + 0.06,
+            cn(
+              "px-5 py-3.5 text-[15px] whitespace-pre-wrap leading-relaxed",
+              isUser
+                ? cn(styles.msgUser, "shadow-[0_10px_24px_-14px]", theme.shadow, theme.primaryBg)
+                : styles.msgAi,
+            ),
+          )}
+        >
+          {msg.attachments && msg.attachments.length > 0 && (
+            <div className={cn("flex flex-wrap gap-2", msg.content && "mb-3")}>
+              {msg.attachments.map((file) =>
+                file.previewUrl && file.type.startsWith("image/") ? (
+                  <img
+                    key={file.id}
+                    src={file.previewUrl}
+                    alt={file.name}
+                    className="h-24 max-w-[180px] rounded-xl object-cover"
+                  />
+                ) : (
+                  <div
+                    key={file.id}
+                    className="flex items-center gap-2 rounded-xl bg-current/10 px-3 py-2 text-xs max-w-[220px]"
+                  >
+                    <FileText className="w-4 h-4 shrink-0 opacity-80" />
+                    <span className="truncate font-semibold">{file.name}</span>
+                    <span className="shrink-0 opacity-70">{formatBytes(file.size)}</span>
+                  </div>
+                ),
+              )}
+            </div>
+          )}
+          {msg.content}
+        </Rise>
+
+        <Rise
+          {...enter(
+            delay + 0.12,
+            cn("flex items-center gap-2 px-1", isUser ? "justify-end" : "justify-start"),
+          )}
+        >
+          <span
+            className={cn("text-xs", liquid ? "text-white/60" : "text-muted-foreground")}
+          >
+            {msg.time}
+            {msg.model && (
+              <span className="opacity-80">
+                {" "}
+                · {msg.model}
+                {msg.effort && ` · ${msg.effort} effort`}
+              </span>
+            )}
+          </span>
+          {!isUser && (
+            <div
+              className={cn(
+                "flex items-center gap-0.5",
+                liquid ? "text-white/70" : "text-muted-foreground",
+              )}
+            >
+              <MessageAction
+                label={copied ? "Copied" : "Copy message"}
+                onClick={copy}
+                liquid={liquid}
+              >
+                {copied ? (
+                  <Check key="copied" animateOnMount className="w-3.5 h-3.5 text-emerald-500" />
+                ) : (
+                  <Copy key="copy" className="w-3.5 h-3.5" />
+                )}
+              </MessageAction>
+              <MessageAction
+                label="Good response"
+                pressed={vote === "up"}
+                onClick={() => setVote((v) => (v === "up" ? null : "up"))}
+                liquid={liquid}
+                activeInk="text-emerald-500 hover:text-emerald-500"
+              >
+                <ThumbsUp className="w-3.5 h-3.5" />
+              </MessageAction>
+              <MessageAction
+                label="Bad response"
+                pressed={vote === "down"}
+                onClick={() => setVote((v) => (v === "down" ? null : "down"))}
+                liquid={liquid}
+                activeInk="text-rose-500 hover:text-rose-500"
+              >
+                <ThumbsDown className="w-3.5 h-3.5" />
+              </MessageAction>
+            </div>
+          )}
+        </Rise>
+      </div>
+    </div>
+  );
+}
+
+/** Power3.out, the curve every arrival settles on. */
+const REVEAL_EASE = [0.215, 0.61, 0.355, 1] as const;
+/** Soft settle: a long, gentle landing for arrivals. */
+const SOFT_EASE = [0.22, 1, 0.36, 1] as const;
+
+/**
+ * Arrival: content blurs in from 14px below (or 14px left, for a cell in a
+ * row) and settles on power3.out, then drops its `filter`. `Rise` is the
+ * element it goes on; `enter(delay, className)` gives it its props.
+ */
+const Rise = motion.div;
+
+type EnterProps = Pick<
+  HTMLMotionProps<"div">,
+  "className" | "initial" | "animate" | "transition"
+>;
+
+function useEnter() {
+  const reduce = useReducedMotion();
+  return useCallback(
+    (delay = 0, className = "", fromLeft = false): EnterProps => ({
+      className,
+      initial: reduce
+        ? false
+        : {
+            opacity: 0,
+            y: fromLeft ? 0 : 14,
+            x: fromLeft ? -14 : 0,
+            scale: fromLeft ? 1 : 0.985,
+            filter: `blur(${fromLeft ? 10 : 12}px)`,
+          },
+      animate: {
+        opacity: 1,
+        y: 0,
+        x: 0,
+        scale: 1,
+        filter: "blur(0px)",
+        transitionEnd: { filter: "none" },
+      },
+      transition: { duration: fromLeft ? 0.65 : 0.75, delay, ease: SOFT_EASE },
+    }),
+    [reduce],
+  );
+}
+
+/** The dots under "the assistant is typing", pulsing in turn. */
+function TypingBubble({
+  theme,
+  styles,
+  onAccentText,
+  liquid,
+}: {
+  theme: Theme;
+  styles: Record<string, string>;
+  onAccentText: string;
+  liquid: boolean;
+}) {
+  const reduce = useReducedMotion();
+  return (
+    <div className="flex gap-3 sm:gap-4 flex-row items-end">
+      <div
+        className={cn(
+          "shrink-0 size-8 bg-gradient-to-br rounded-full flex items-center justify-center",
+          theme.gradient,
+          onAccentText,
+        )}
+      >
+        <Bot className="w-4 h-4" />
+      </div>
+      <div className={cn("px-4 py-4 flex items-center gap-1.5", styles.msgAi)}>
+        {[0, 1, 2].map((i) => (
+          <motion.span
+            key={i}
+            className={cn(
+              "size-1.5 rounded-full",
+              liquid ? "bg-white/70" : "bg-muted-foreground",
+            )}
+            animate={reduce ? undefined : { y: [0, -3, 0], opacity: [0.45, 1, 0.45] }}
+            transition={{
+              duration: 1.1,
+              repeat: Infinity,
+              delay: i * 0.14,
+              ease: "easeInOut",
+            }}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** Blurs in when a reply is on its way and out when it lands. */
+function TypingIndicator({
+  show,
+  ...props
+}: {
+  show: boolean;
+  theme: Theme;
+  styles: Record<string, string>;
+  onAccentText: string;
+  liquid: boolean;
+}) {
+  const reduce = useReducedMotion();
+  return (
+    <AnimatePresence>
+      {show && (
+        <motion.div
+          key="typing"
+          initial={reduce ? false : { opacity: 0, y: 8, filter: "blur(8px)" }}
+          animate={{
+            opacity: 1,
+            y: 0,
+            filter: "blur(0px)",
+            transitionEnd: { filter: "none" },
+          }}
+          exit={{ opacity: 0, y: -4, filter: "blur(6px)" }}
+          transition={{ duration: reduce ? 0 : 0.3, ease: REVEAL_EASE }}
+        >
+          <TypingBubble {...props} />
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
+
 export default function AIChat({
   chatHistory = [],
   initialMessages = [],
@@ -515,7 +952,7 @@ export default function AIChat({
         lightBg: "bg-[var(--chat-custom-10)] text-[var(--chat-custom)]",
         gradient: "from-[var(--chat-custom)] to-[var(--chat-custom-50)]",
         shadow: "shadow-[0_4px_14px_0_var(--chat-custom-20)]",
-        ring: "focus-within:border-[var(--chat-custom-50)] focus-within:ring-2 focus-within:ring-[var(--chat-custom-10)]",
+        ring: "focus-within:ring-2 focus-within:ring-[var(--chat-custom-20)]",
         focusRing: "focus:ring-2 focus:ring-[var(--chat-custom-20)]",
         inputBorder: "border-[var(--chat-custom-50)]",
       }
@@ -611,6 +1048,16 @@ export default function AIChat({
 
   const chatScrollRef = useRef<HTMLDivElement>(null);
   const activeMessages = activeChatId ? messagesMap[activeChatId] || [] : [];
+  // Messages already in a thread when it opens arrive in order; later ones at once.
+  const [cohort, setCohort] = useState(() => ({
+    chatId: activeChatId,
+    ids: new Set(activeMessages.map((m) => m.id)),
+  }));
+  if (cohort.chatId !== activeChatId)
+    setCohort({
+      chatId: activeChatId,
+      ids: new Set(activeMessages.map((m) => m.id)),
+    });
 
   const voice = useVoiceInput(
     useCallback((transcript: string) => setInputValue(transcript), []),
@@ -914,6 +1361,68 @@ export default function AIChat({
     }
   };
 
+  const enter = useEnter();
+  const tone =
+    variant === "liquid-glass"
+      ? SIDEBAR_TONES.liquid
+      : variant === "glass"
+        ? SIDEBAR_TONES.glass
+        : variant === "minimal"
+          ? SIDEBAR_TONES.minimal
+          : SIDEBAR_TONES.solid;
+  const ink = variant === "liquid-glass" ? "text-white" : "text-foreground";
+  const inkMuted =
+    variant === "liquid-glass" ? "text-white/70" : "text-muted-foreground";
+  const iconBtn = cn(
+    "rounded-full flex items-center justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+    PRESS,
+    variant === "liquid-glass"
+      ? "text-white/70 hover:text-white hover:bg-white/10"
+      : cn(
+          "text-muted-foreground hover:text-foreground",
+          variant === "glass" ? "hover:bg-white/20" : WELL_HOVER,
+        ),
+  );
+
+  // Sidebar: the order its rows arrive in, and the pill that marks the open
+  // thread, which slides to whichever row is open instead of jumping.
+  const rowOrder = new Map(
+    SIDEBAR_GROUPS.flatMap((group) => chats.filter((c) => c.date === group)).map(
+      (c, i) => [c.id, i] as const,
+    ),
+  );
+  const listRef = useRef<HTMLDivElement>(null);
+  const accentBar = theme.primaryBg
+    .split(" ")
+    .filter((c) => /^(dark:)?bg-/.test(c))
+    .join(" ");
+  const listPill = useHoverPill<HTMLDivElement>();
+  const hideListPill = listPill.hide;
+  const [activePill, setActivePill] = useState<{
+    top: number;
+    height: number;
+  } | null>(null);
+  useLayoutEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+    const measure = () => {
+      const row = list.querySelector<HTMLElement>("[data-active-row]");
+      const next = row ? { top: row.offsetTop, height: row.offsetHeight } : null;
+      setActivePill((prev) =>
+        prev && next && prev.top === next.top && prev.height === next.height
+          ? prev
+          : next,
+      );
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [activeChatId, chats, editingChatId, showSidebar]);
+  // The hover pill must not stay on a row that has been removed or reordered.
+  useEffect(() => {
+    hideListPill();
+  }, [chats, hideListPill]);
+
   const isHero = !showSidebar && activeMessages.length === 0 && !isTyping;
 
   /** The prompt bar — rendered under the thread, or alone in the hero state. */
@@ -937,10 +1446,10 @@ export default function AIChat({
             if (e.dataTransfer.files.length) addFiles(e.dataTransfer.files);
           }}
           className={cn(
-            "relative flex flex-col gap-1 rounded-2xl p-2 transition-all shadow-sm",
+            "relative flex flex-col gap-1 rounded-[1.5rem] p-2 transition-[box-shadow,background-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
             styles.input,
             theme.ring,
-            isDragging && cn("ring-2", theme.inputBorder),
+            isDragging && "ring-2 ring-ring/50",
             isMaxEffort && cn("shadow-lg", theme.shadow),
           )}
         >
@@ -969,7 +1478,7 @@ export default function AIChat({
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 className={cn(
-                  "absolute inset-0 z-20 rounded-2xl border-2 border-dashed flex items-center justify-center gap-2 text-sm font-semibold bg-background/80 backdrop-blur-sm pointer-events-none",
+                  "absolute inset-0 z-20 rounded-[1.5rem] border-2 border-dashed flex items-center justify-center gap-2 text-sm font-semibold bg-background/80 backdrop-blur-sm pointer-events-none",
                   theme.inputBorder,
                   theme.primaryText,
                 )}
@@ -1068,8 +1577,9 @@ export default function AIChat({
                 theme={theme}
                 icon={
                   <Plus
+                    animated={false}
                     className={cn(
-                      "w-[18px] h-[18px] transition-transform duration-200",
+                      "w-[18px] h-[18px] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
                       openMenu === "tools" && "rotate-45",
                     )}
                   />
@@ -1088,13 +1598,13 @@ export default function AIChat({
                         key={tool.id}
                         type="button"
                         role="menuitem"
+                        data-pill
                         disabled={full}
                         onClick={() => runTool(tool)}
                         className={cn(
-                          "w-full flex items-center gap-3 px-2.5 sm:px-3 py-2 sm:py-2.5 rounded-lg text-left transition-colors disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed",
-                          isLiquid
-                            ? "hover:bg-white/15 text-white"
-                            : "hover:bg-muted",
+                          "relative z-10 w-full flex items-center gap-3 px-2.5 sm:px-3 py-2 sm:py-2.5 rounded-xl text-left disabled:opacity-55 cursor-pointer disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+                          HOVER_T,
+                          isLiquid ? "text-white" : "text-foreground",
                         )}
                       >
                         <span
@@ -1280,23 +1790,26 @@ export default function AIChat({
                 title={voice.isListening ? "Stop listening" : "Dictate"}
                 aria-pressed={voice.isListening}
                 className={cn(
-                  "relative p-1.5 sm:p-2 rounded-xl transition-colors cursor-pointer",
+                  "relative p-1.5 sm:p-2 rounded-full cursor-pointer",
+                  PRESS,
                   voice.isListening
                     ? cn("text-white shadow-md", theme.primaryBg)
-                    : cn("text-muted-foreground", theme.primaryHover),
+                    : isLiquid
+                      ? "text-white/80 hover:text-white hover:bg-white/15"
+                      : cn("text-muted-foreground hover:text-foreground", WELL_HOVER),
                 )}
               >
                 {voice.isListening && (
                   <>
                     <span
                       className={cn(
-                        "absolute inset-0 rounded-xl animate-ping opacity-40",
+                        "absolute inset-0 rounded-full animate-ping motion-reduce:animate-none opacity-40",
                         theme.primaryBg,
                       )}
                     />
                     <span
                       className={cn(
-                        "absolute -inset-1 rounded-2xl opacity-30 blur-sm",
+                        "absolute -inset-1 rounded-full opacity-30 blur-sm",
                         theme.primaryBg,
                       )}
                     />
@@ -1312,7 +1825,8 @@ export default function AIChat({
                   voice.isListening
                 }
                 className={cn(
-                  "p-2 sm:p-2.5 rounded-xl hover:scale-105 active:scale-95 disabled:opacity-50 disabled:hover:scale-100 transition-all shadow-sm cursor-pointer disabled:cursor-not-allowed",
+                  "p-2 sm:p-2.5 rounded-full disabled:opacity-55 shadow-sm cursor-pointer disabled:cursor-not-allowed",
+                  PRESS,
                   theme.primaryBg,
                 )}
                 title={
@@ -1337,7 +1851,7 @@ export default function AIChat({
       ? { borderRadius: formattedRadius }
       : typeof rounded === "string"
         ? {}
-        : { borderRadius: "var(--radius-3xl, 1.5rem)" };
+        : { borderRadius: DEFAULT_RADIUS };
 
   return (
     <SurfaceContext.Provider value={surfaceValue}>
@@ -1355,58 +1869,38 @@ export default function AIChat({
     >
       <LiquidGlassSvgFilter />
       {variant === "liquid-glass" && (
-        <LiquidGlassBackground radius={formattedRadius ?? "var(--radius-3xl, 1.5rem)"} />
+        <LiquidGlassBackground radius={formattedRadius ?? DEFAULT_RADIUS} />
       )}
 
       {/* === LEFT SIDEBAR === */}
       {showSidebar && (
         <aside
           className={cn(
-            `absolute lg:relative z-30 w-[280px] max-w-[85vw] shrink-0 h-full flex flex-col transition-transform duration-300 ease-in-out ${isSidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}`,
-            "rounded-l-[inherit] max-lg:rounded-r-2xl lg:rounded-r-none overflow-hidden",
+            `absolute lg:relative z-30 w-[280px] max-w-[85vw] shrink-0 h-full flex flex-col transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${isSidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}`,
+            "rounded-l-[inherit] max-lg:rounded-r-[1.25rem] lg:rounded-r-none overflow-hidden",
             styles.sidebar,
-            variant === "liquid-glass" && "rounded-l-[inherit] max-lg:rounded-r-2xl max-lg:border-r max-lg:border-white/20",
+            variant === "liquid-glass" && "rounded-l-[inherit] max-lg:rounded-r-[1.25rem]",
           )}
         >
           {variant === "liquid-glass" && (
             <LiquidGlassBackground
-              radius={formattedRadius ?? "var(--radius-3xl, 1.5rem)"}
+              radius={formattedRadius ?? DEFAULT_RADIUS}
               bgPosition="left center"
               showOuterShadow={false}
               contrastOverlayClassName="bg-black/35 dark:bg-black/50 backdrop-blur-[2px]"
             />
           )}
 
-          <div
-            className={cn(
-              "p-5 border-b shrink-0 relative z-10",
-              variant === "liquid-glass" || variant === "glass"
-                ? "border-white/20 dark:border-white/10"
-                : "border-border",
-            )}
-          >
+          <Rise {...enter(0, "p-5 pb-3 shrink-0 relative z-10")}>
             <div className="flex items-center justify-between mb-4 lg:hidden">
-              <h2
-                className={cn(
-                  "font-semibold",
-                  variant === "liquid-glass"
-                    ? "text-white"
-                    : variant === "glass"
-                      ? "text-zinc-900 dark:text-white"
-                      : "text-foreground",
-                )}
-              >
-                History
-              </h2>
+              <h2 className={cn("font-semibold", tone.title)}>History</h2>
               <button
+                type="button"
                 onClick={() => setIsSidebarOpen(false)}
                 className={cn(
-                  "p-1 rounded-lg transition-colors cursor-pointer",
-                  variant === "liquid-glass"
-                    ? "text-white/70 hover:text-white hover:bg-white/15"
-                    : variant === "glass"
-                      ? "text-zinc-700 hover:text-zinc-900 hover:bg-white/30 dark:text-zinc-300 dark:hover:text-white dark:hover:bg-white/10"
-                      : "text-muted-foreground hover:text-foreground hover:bg-muted/60",
+                  "size-8 rounded-full flex items-center justify-center cursor-pointer",
+                  HOVER_T,
+                  tone.close,
                 )}
                 aria-label="Close sidebar"
               >
@@ -1414,60 +1908,97 @@ export default function AIChat({
               </button>
             </div>
             <button
+              type="button"
               onClick={handleNewChat}
               className={cn(
-                "w-full flex items-center justify-center gap-2 py-3 rounded-xl font-semibold transition-all shadow-md active:scale-95 cursor-pointer",
+                "w-full flex items-center justify-center gap-2 h-11 rounded-full font-semibold cursor-pointer",
+                PRESS,
                 variant === "liquid-glass"
-                  ? "bg-white/20 hover:bg-white/30 text-white border border-white/25 shadow-lg backdrop-blur-md"
-                  : cn(theme.primaryBg, theme.shadow),
+                  ? "bg-white/20 hover:bg-white/30 text-white backdrop-blur-md"
+                  : cn(theme.primaryBg, "shadow-sm", theme.shadow),
               )}
             >
               <Plus className="w-4 h-4" /> New Chat
             </button>
-          </div>
+          </Rise>
 
-          <div className="flex-1 overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] p-3 relative z-10">
-            {["Today", "Yesterday", "Previous 7 Days"].map((dateGroup) => {
+          <div
+            ref={listRef}
+            {...listPill.containerProps}
+            className="flex-1 overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] p-3 pt-1 relative z-10"
+          >
+            {/* One highlight follows the pointer; one marks the open thread. */}
+            <span
+              ref={listPill.pillRef}
+              aria-hidden
+              className={cn(
+                "pointer-events-none absolute left-0 top-0 rounded-2xl opacity-0",
+                tone.hoverPill,
+              )}
+            />
+            {activePill && (
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-x-3 transition-[top,height] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+                style={{ top: activePill.top, height: activePill.height }}
+              >
+                <Rise
+                  {...enter(
+                    0.12 + (rowOrder.get(activeChatId ?? "") ?? 0) * 0.04,
+                    cn("relative size-full rounded-2xl", tone.activePill),
+                  )}
+                >
+                  <span
+                    className={cn(
+                      "absolute left-1.5 top-1/2 h-4 w-[3px] -translate-y-1/2 rounded-full",
+                      tone.bar ?? accentBar,
+                    )}
+                  />
+                </Rise>
+              </div>
+            )}
+
+            {SIDEBAR_GROUPS.map((dateGroup) => {
               const groupChats = chats.filter((c) => c.date === dateGroup);
               if (groupChats.length === 0) return null;
 
               return (
-                <div key={dateGroup} className="mb-6">
-                  <p
-                    className={cn(
-                      "text-[11px] font-semibold uppercase tracking-wider mb-2 px-3",
-                      variant === "liquid-glass"
-                        ? "text-white/70"
-                        : variant === "glass"
-                          ? "text-zinc-800 dark:text-zinc-200"
-                          : "text-muted-foreground",
-                    )}
+                <div key={dateGroup} className="mb-5">
+                  <Rise
+                    {...enter(0.08, cn("text-xs font-medium mb-2 px-3", tone.label))}
                   >
-                    {dateGroup}
-                  </p>
+                    {dateGroup} · {groupChats.length}
+                  </Rise>
                   <div className="space-y-0.5">
                     {groupChats.map((chat) => {
                       const isActive = activeChatId === chat.id;
                       const isEditing = editingChatId === chat.id;
 
                       return (
-                        <div
+                        <Rise
                           key={chat.id}
-                          onClick={() => handleSelectChat(chat.id)}
-                          className={cn(
-                            "flex items-center justify-between px-3 py-2.5 rounded-lg cursor-pointer transition-all text-sm group",
-                            isActive
-                              ? variant === "liquid-glass"
-                                ? "bg-white/20 text-white font-semibold shadow-sm border border-white/20 backdrop-blur-md"
-                                : variant === "glass"
-                                  ? "bg-white/30 dark:bg-white/15 text-zinc-900 dark:text-white font-semibold shadow-sm border border-white/30 dark:border-white/15 backdrop-blur-md"
-                                  : cn("font-semibold", theme.lightBg)
-                              : variant === "liquid-glass"
-                                ? "text-white/80 hover:text-white hover:bg-white/10 font-medium"
-                                : variant === "glass"
-                                  ? "text-zinc-800 dark:text-zinc-200 hover:text-zinc-950 dark:hover:text-white hover:bg-white/15 dark:hover:bg-white/10 font-medium"
-                                  : "text-muted-foreground hover:bg-muted font-medium hover:text-foreground",
+                          {...enter(
+                            0.12 + (rowOrder.get(chat.id) ?? 0) * 0.04,
+                            cn(
+                              "relative z-10 flex items-center justify-between px-3 py-2.5 rounded-2xl cursor-pointer text-sm group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+                              HOVER_T,
+                              isActive
+                                ? cn("font-semibold", tone.active)
+                                : cn("font-medium", tone.idle),
+                            ),
                           )}
+                          data-pill
+                          data-active-row={isActive ? "" : undefined}
+                          role={isEditing ? undefined : "button"}
+                          tabIndex={isEditing ? undefined : 0}
+                          onClick={() => handleSelectChat(chat.id)}
+                          onKeyDown={(e: React.KeyboardEvent<HTMLDivElement>) => {
+                            if (isEditing || e.target !== e.currentTarget) return;
+                            if (e.key === "Enter" || e.key === " ") {
+                              e.preventDefault();
+                              handleSelectChat(chat.id);
+                            }
+                          }}
                         >
                           {isEditing ? (
                             <div
@@ -1477,35 +2008,35 @@ export default function AIChat({
                               <MessageSquare
                                 className={cn(
                                   "w-4 h-4 shrink-0",
-                                  variant === "liquid-glass" ? "text-white" : theme.primaryText,
+                                  tone.iconActive ?? theme.primaryText,
                                 )}
                               />
                               <input
                                 autoFocus
                                 value={editTitleValue}
-                                onChange={(e) =>
-                                  setEditTitleValue(e.target.value)
-                                }
+                                onChange={(e) => setEditTitleValue(e.target.value)}
                                 onKeyDown={(e) => {
-                                  if (e.key === "Enter")
-                                    saveEditChat(chat.id, e);
+                                  if (e.key === "Enter") saveEditChat(chat.id, e);
                                   if (e.key === "Escape") cancelEditChat(e);
                                 }}
                                 className={cn(
-                                  "flex-1 bg-background border rounded px-2 py-0.5 text-xs outline-none text-foreground cursor-text",
-                                  variant === "liquid-glass" && "bg-black/40 border-white/30 text-white",
-                                  theme.inputBorder,
+                                  "flex-1 min-w-0 rounded-full px-3 py-1 text-xs outline-none cursor-text focus:ring-2",
+                                  tone.input,
                                   theme.focusRing,
                                 )}
                               />
                               <button
+                                type="button"
                                 onClick={(e) => saveEditChat(chat.id, e)}
+                                aria-label="Save title"
                                 className="text-emerald-500 hover:text-emerald-400 cursor-pointer shrink-0"
                               >
                                 <Check className="w-4 h-4" />
                               </button>
                               <button
+                                type="button"
                                 onClick={cancelEditChat}
+                                aria-label="Cancel rename"
                                 className="text-rose-500 hover:text-rose-400 cursor-pointer shrink-0"
                               >
                                 <X className="w-4 h-4" />
@@ -1517,45 +2048,35 @@ export default function AIChat({
                                 <MessageSquare
                                   className={cn(
                                     "w-4 h-4 shrink-0",
+                                    HOVER_T,
                                     isActive
-                                      ? variant === "liquid-glass"
-                                        ? "text-white"
-                                        : theme.primaryText
-                                      : variant === "liquid-glass"
-                                        ? "text-white/70 group-hover:text-white"
-                                        : variant === "glass"
-                                          ? "text-zinc-700 dark:text-zinc-300 group-hover:text-zinc-950 dark:group-hover:text-white"
-                                          : "text-muted-foreground group-hover:text-foreground",
+                                      ? (tone.iconActive ?? theme.primaryText)
+                                      : tone.iconIdle,
                                   )}
                                 />
                                 <span className="truncate">{chat.title}</span>
                               </div>
-                              <div className="flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
+                              <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] shrink-0">
                                 <button
+                                  type="button"
                                   onClick={(e) => startEditingChat(chat, e)}
+                                  aria-label={`Rename ${chat.title}`}
                                   className={cn(
-                                    "p-1.5 rounded-md transition-colors cursor-pointer",
-                                    variant === "liquid-glass"
-                                      ? "text-white/70 hover:text-white hover:bg-white/20"
-                                      : variant === "glass"
-                                        ? "text-zinc-700 hover:text-zinc-950 hover:bg-white/20 dark:text-zinc-300 dark:hover:text-white dark:hover:bg-white/10"
-                                        : cn(
-                                            "text-muted-foreground",
-                                            theme.primaryHover,
-                                          ),
+                                    "size-7 rounded-full flex items-center justify-center cursor-pointer",
+                                    HOVER_T,
+                                    tone.edit,
                                   )}
                                 >
                                   <Edit2 className="w-3.5 h-3.5" />
                                 </button>
                                 <button
+                                  type="button"
                                   onClick={(e) => handleDeleteChat(chat.id, e)}
+                                  aria-label={`Delete ${chat.title}`}
                                   className={cn(
-                                    "p-1.5 rounded-md transition-colors cursor-pointer",
-                                    variant === "liquid-glass"
-                                      ? "text-white/70 hover:text-rose-400 hover:bg-rose-500/20"
-                                      : variant === "glass"
-                                        ? "text-zinc-700 hover:text-rose-600 hover:bg-rose-500/10 dark:text-zinc-300 dark:hover:text-rose-400"
-                                        : "text-muted-foreground hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-500/20",
+                                    "size-7 rounded-full flex items-center justify-center cursor-pointer",
+                                    HOVER_T,
+                                    tone.del,
                                   )}
                                 >
                                   <Trash2 className="w-3.5 h-3.5" />
@@ -1563,7 +2084,7 @@ export default function AIChat({
                               </div>
                             </>
                           )}
-                        </div>
+                        </Rise>
                       );
                     })}
                   </div>
@@ -1572,58 +2093,29 @@ export default function AIChat({
             })}
           </div>
 
-          <div
-            className={cn(
-              "p-4 border-t shrink-0 flex items-center justify-between cursor-pointer transition-colors relative z-10",
-              variant === "liquid-glass"
-                ? "border-white/20 dark:border-white/10 hover:bg-white/10 text-white"
-                : variant === "glass"
-                  ? "border-white/20 dark:border-white/10 hover:bg-white/15 dark:hover:bg-white/10"
-                  : "border-border hover:bg-muted",
-            )}
-          >
-            <div className="flex items-center gap-3">
-              <div
-                className={cn(
-                  "w-8 h-8 rounded-full bg-gradient-to-tr flex items-center justify-center font-semibold text-xs shadow-sm",
-                  theme.gradient,
-                  theme.primaryBg.includes("text-")
-                    ? theme.primaryBg
-                        .split(" ")
-                        .filter(
-                          (c) =>
-                            c.startsWith("text-") || c.startsWith("dark:text-"),
-                        )
-                        .join(" ")
-                    : "text-primary-foreground",
-                )}
-              >
-                JM
-              </div>
-              <span
-                className={cn(
-                  "text-sm font-semibold",
-                  variant === "liquid-glass"
-                    ? "text-white"
-                    : variant === "glass"
-                      ? "text-zinc-900 dark:text-white"
-                      : "text-foreground",
-                )}
-              >
-                Joel M.
-              </span>
-            </div>
-            <Settings
+          <Rise {...enter(0.3, "p-3 pt-0 shrink-0 relative z-10")}>
+            <button
+              type="button"
               className={cn(
-                "w-4 h-4 transition-colors",
-                variant === "liquid-glass"
-                  ? "text-white/70 hover:text-white"
-                  : variant === "glass"
-                    ? "text-zinc-700 hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-white"
-                    : "text-muted-foreground hover:text-foreground",
+                "group w-full flex items-center justify-between rounded-2xl p-2.5 text-left cursor-pointer",
+                HOVER_T,
+                tone.footerHover,
               )}
-            />
-          </div>
+            >
+              <span className="flex items-center gap-3">
+                <span
+                  className="size-8 rounded-full flex items-center justify-center font-semibold text-xs text-white"
+                  style={faceStyle(USER.name)}
+                >
+                  {USER.initials}
+                </span>
+                <span className={cn("text-sm font-semibold", tone.title)}>
+                  {USER.name}
+                </span>
+              </span>
+              <Settings className={cn("w-4 h-4", HOVER_T, tone.gear)} />
+            </button>
+          </Rise>
         </aside>
       )}
 
@@ -1634,7 +2126,7 @@ export default function AIChat({
         >
           {variant === "liquid-glass" ? (
             <LiquidGlassBackground
-              radius={formattedRadius ?? "var(--radius-3xl, 1.5rem)"}
+              radius={formattedRadius ?? DEFAULT_RADIUS}
               showOuterShadow={false}
               contrastOverlayClassName="bg-black/50 dark:bg-black/70 backdrop-blur-md"
             />
@@ -1660,43 +2152,41 @@ export default function AIChat({
       >
         {!activeChatId ? (
           <div className="flex-1 flex flex-col items-center justify-center p-6 text-center">
-            <div
-              className={cn(
-                "w-24 h-24 bg-gradient-to-tr rounded-3xl flex items-center justify-center mb-6 border border-border rotate-3 shrink-0 shadow-xl",
-                variant === "liquid-glass" && "border-white/20 shadow-2xl",
-                theme.gradient,
-                theme.shadow,
-                onAccentText,
+            <Rise
+              {...enter(
+                0,
+                cn(
+                  "size-24 bg-gradient-to-tr rounded-[1.75rem] flex items-center justify-center mb-6 shrink-0",
+                  RAISED_SHADOW,
+                  theme.gradient,
+                  onAccentText,
+                ),
               )}
             >
-              <Bot className="w-10 h-10 -rotate-3" />
-            </div>
-            <h2
-              className={cn(
-                "text-2xl font-semibold mb-2",
-                variant === "liquid-glass" ? "text-white" : "text-foreground",
-              )}
-            >
-              How can I help you today?
-            </h2>
-            <p
-              className={cn(
-                "text-sm max-w-md mb-8",
-                variant === "liquid-glass" ? "text-white/70" : "text-muted-foreground",
-              )}
-            >
-              {showSidebar
-                ? "Select a conversation from the sidebar or start a new one to begin chatting."
-                : "Start a new conversation to begin chatting."}
-            </p>
-            <div className="flex items-center gap-4">
+              <Bot className="w-10 h-10" />
+            </Rise>
+            <Rise {...enter(0.06)}>
+              <h2 className={cn("text-2xl font-semibold mb-2", ink)}>
+                How can I help you today?
+              </h2>
+            </Rise>
+            <Rise {...enter(0.12)}>
+              <p className={cn("text-sm max-w-md mb-8", inkMuted)}>
+                {showSidebar
+                  ? "Select a conversation from the sidebar or start a new one to begin chatting."
+                  : "Start a new conversation to begin chatting."}
+              </p>
+            </Rise>
+            <Rise {...enter(0.18, "flex items-center gap-3")}>
               {showSidebar && (
                 <button
+                  type="button"
                   className={cn(
-                    "lg:hidden px-6 py-2.5 rounded-xl text-sm font-semibold shadow-sm transition-all active:scale-95",
+                    "lg:hidden h-11 px-6 rounded-full text-sm font-semibold cursor-pointer",
+                    PRESS,
                     variant === "liquid-glass"
-                      ? "bg-white/20 hover:bg-white/30 text-white border border-white/25 backdrop-blur-md"
-                      : "bg-card border border-border text-foreground",
+                      ? "bg-white/20 hover:bg-white/30 text-white backdrop-blur-md"
+                      : cn(WELL, WELL_HOVER, "text-foreground"),
                   )}
                   onClick={() => setIsSidebarOpen(true)}
                 >
@@ -1704,53 +2194,38 @@ export default function AIChat({
                 </button>
               )}
               <button
+                type="button"
                 onClick={handleNewChat}
                 className={cn(
-                  "px-6 py-2.5 rounded-xl text-sm font-semibold transition-all active:scale-95 flex items-center gap-2 shadow-md",
+                  "h-11 px-6 rounded-full text-sm font-semibold flex items-center gap-2 cursor-pointer",
+                  PRESS,
                   variant === "liquid-glass"
-                    ? "bg-white/20 hover:bg-white/30 text-white border border-white/25 shadow-lg backdrop-blur-md"
-                    : cn(theme.primaryBg, theme.shadow),
+                    ? "bg-white/20 hover:bg-white/30 text-white backdrop-blur-md"
+                    : cn(theme.primaryBg, "shadow-sm", theme.shadow),
                 )}
               >
                 <Plus className="w-4 h-4" /> New Chat
               </button>
-            </div>
+            </Rise>
           </div>
         ) : isHero ? (
           <div className="flex-1 flex flex-col items-center justify-center min-h-0">
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, ease: "easeOut" }}
-              className="w-full max-w-3xl px-4 sm:px-6 text-center"
-            >
+            <Rise {...enter(0, "w-full max-w-3xl px-4 sm:px-6 text-center")}>
               <h2
                 className={cn(
                   "text-2xl sm:text-4xl font-semibold tracking-tight",
-                  variant === "liquid-glass" ? "text-white" : "text-foreground",
+                  ink,
                 )}
               >
                 {heroTitle}
               </h2>
               {heroSubtitle && (
-                <p
-                  className={cn(
-                    "mt-2 text-sm sm:text-base",
-                    variant === "liquid-glass" ? "text-white/70" : "text-muted-foreground",
-                  )}
-                >
+                <p className={cn("mt-2 text-sm sm:text-base", inkMuted)}>
                   {heroSubtitle}
                 </p>
               )}
-            </motion.div>
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, ease: "easeOut", delay: 0.08 }}
-              className="w-full"
-            >
-              {composer}
-            </motion.div>
+            </Rise>
+            <Rise {...enter(0.1, "w-full")}>{composer}</Rise>
           </div>
         ) : (
           <>
@@ -1763,67 +2238,54 @@ export default function AIChat({
               <div className="flex items-center gap-3">
                 {showSidebar && (
                   <button
-                    className={cn(
-                      "lg:hidden transition-colors shrink-0",
-                      variant === "liquid-glass"
-                        ? "text-white/70 hover:text-white"
-                        : "text-muted-foreground hover:text-foreground",
-                    )}
+                    type="button"
+                    aria-label="Open history"
+                    className={cn("lg:hidden shrink-0 size-9", iconBtn)}
                     onClick={() => setIsSidebarOpen(true)}
                   >
                     <Menu className="w-5 h-5" />
                   </button>
                 )}
-                <div className="flex items-center gap-3">
+                <Rise {...enter(0, "flex items-center gap-3")}>
                   <div
                     className={cn(
-                      "w-9 h-9 bg-gradient-to-br rounded-xl flex items-center justify-center shadow-sm",
+                      "size-9 bg-gradient-to-br rounded-full flex items-center justify-center",
                       theme.gradient,
-                      theme.shadow,
-                      theme.primaryBg.includes("text-")
-                        ? theme.primaryBg
-                            .split(" ")
-                            .filter(
-                              (c) =>
-                                c.startsWith("text-") ||
-                                c.startsWith("dark:text-"),
-                            )
-                            .join(" ")
-                        : "text-primary-foreground",
+                      onAccentText,
                     )}
                   >
                     <Sparkles className="w-4 h-4" />
                   </div>
                   <div>
-                    <h2
-                      className={cn(
-                        "text-sm font-semibold leading-tight",
-                        variant === "liquid-glass" ? "text-white" : "text-foreground",
-                      )}
-                    >
+                    <h2 className={cn("text-sm font-semibold leading-tight", ink)}>
                       AI Assistant
                     </h2>
                     <p
                       className={cn(
-                        "text-xs font-medium mt-0.5",
-                        variant === "liquid-glass" ? "text-emerald-400" : "text-emerald-600 dark:text-emerald-400",
+                        "flex items-center gap-1.5 text-xs mt-0.5",
+                        inkMuted,
                       )}
                     >
+                      <span className="relative flex size-1.5">
+                        <span className="absolute inline-flex size-full rounded-full bg-emerald-500 opacity-60 animate-ping motion-reduce:animate-none" />
+                        <span className="relative inline-flex size-1.5 rounded-full bg-emerald-500" />
+                      </span>
                       Online & Ready
                     </p>
                   </div>
-                </div>
+                </Rise>
               </div>
-              <div className="flex items-center gap-1">
+              <Rise {...enter(0.1, "flex items-center gap-1")}>
                 {!showSidebar && (
                   <button
                     type="button"
                     onClick={handleNewChat}
                     title="New chat"
                     className={cn(
-                      "flex items-center gap-1.5 h-9 px-3 rounded-lg text-xs font-semibold transition-colors cursor-pointer",
+                      "flex items-center gap-1.5 h-9 px-3.5 rounded-full text-xs font-semibold cursor-pointer",
+                      PRESS,
                       variant === "liquid-glass"
-                        ? "bg-white/20 hover:bg-white/30 text-white border border-white/25 shadow-sm"
+                        ? "bg-white/20 hover:bg-white/30 text-white backdrop-blur-md"
                         : cn(theme.lightBg, theme.primaryText),
                     )}
                   >
@@ -1832,16 +2294,13 @@ export default function AIChat({
                   </button>
                 )}
                 <button
-                  className={cn(
-                    "p-2 rounded-lg transition-colors",
-                    variant === "liquid-glass"
-                      ? "text-white/70 hover:text-white hover:bg-white/10"
-                      : "text-muted-foreground hover:text-foreground hover:bg-muted",
-                  )}
+                  type="button"
+                  aria-label="More options"
+                  className={cn("size-9", iconBtn)}
                 >
                   <MoreVertical className="w-5 h-5" />
                 </button>
-              </div>
+              </Rise>
             </header>
 
             <div
@@ -1849,190 +2308,30 @@ export default function AIChat({
               className="flex-1 overflow-y-auto p-4 sm:p-6 scroll-smooth"
             >
               <div className="flex flex-col gap-6 max-w-3xl mx-auto pb-4">
-                {activeMessages.map((msg) => (
-                  <div
+                {activeMessages.map((msg, i) => (
+                  <ChatMessage
                     key={msg.id}
-                    className={`flex gap-4 ${msg.role === "user" ? "flex-row-reverse" : "flex-row"}`}
-                  >
-                    <div className="shrink-0">
-                      {msg.role !== "user" ? (
-                        <div
-                          className={cn(
-                            "w-8 h-8 bg-gradient-to-br rounded-lg flex items-center justify-center shadow-sm",
-                            theme.gradient,
-                            theme.primaryBg.includes("text-")
-                              ? theme.primaryBg
-                                  .split(" ")
-                                  .filter(
-                                    (c) =>
-                                      c.startsWith("text-") ||
-                                      c.startsWith("dark:text-"),
-                                  )
-                                  .join(" ")
-                              : "text-primary-foreground",
-                          )}
-                        >
-                          <Bot className="w-5 h-5" />
-                        </div>
-                      ) : (
-                        <div
-                          className={cn(
-                            "w-8 h-8 rounded-lg bg-gradient-to-tr flex items-center justify-center font-semibold text-xs shadow-sm",
-                            theme.gradient,
-                            theme.primaryBg.includes("text-")
-                              ? theme.primaryBg
-                                  .split(" ")
-                                  .filter(
-                                    (c) =>
-                                      c.startsWith("text-") ||
-                                      c.startsWith("dark:text-"),
-                                  )
-                                  .join(" ")
-                              : "text-primary-foreground",
-                          )}
-                        >
-                          JM
-                        </div>
-                      )}
-                    </div>
-
-                    <div
-                      className={`flex flex-col gap-1 max-w-[85%] sm:max-w-[80%] ${msg.role === "user" ? "items-end" : "items-start"}`}
-                    >
-                      <div
-                        className={cn(
-                          `px-5 py-3.5 text-[15px] whitespace-pre-wrap leading-relaxed`,
-                          msg.role === "user"
-                            ? cn(styles.msgUser, theme.primaryBg)
-                            : styles.msgAi,
-                        )}
-                      >
-                        {msg.attachments && msg.attachments.length > 0 && (
-                          <div
-                            className={cn(
-                              "flex flex-wrap gap-2",
-                              msg.content && "mb-3",
-                            )}
-                          >
-                            {msg.attachments.map((file) =>
-                              file.previewUrl &&
-                              file.type.startsWith("image/") ? (
-                                <img
-                                  key={file.id}
-                                  src={file.previewUrl}
-                                  alt={file.name}
-                                  className="h-24 max-w-[180px] rounded-xl object-cover border border-white/20"
-                                />
-                              ) : (
-                                <div
-                                  key={file.id}
-                                  className="flex items-center gap-2 rounded-xl bg-current/10 px-3 py-2 text-xs max-w-[220px]"
-                                >
-                                  <FileText className="w-4 h-4 shrink-0 opacity-80" />
-                                  <span className="truncate font-semibold">
-                                    {file.name}
-                                  </span>
-                                  <span className="shrink-0 opacity-70">
-                                    {formatBytes(file.size)}
-                                  </span>
-                                </div>
-                              ),
-                            )}
-                          </div>
-                        )}
-                        {msg.content}
-                      </div>
-
-                      <div
-                        className={`flex items-center gap-3 mt-1 px-1 ${msg.role === "user" ? "justify-end" : "justify-start"}`}
-                      >
-                        <span
-                          className={cn(
-                            "text-[10px] font-medium",
-                            variant === "liquid-glass" ? "text-white/60" : "text-muted-foreground",
-                          )}
-                        >
-                          {msg.time}
-                          {msg.model && (
-                            <span className="opacity-80">
-                              {" "}
-                              · {msg.model}
-                              {msg.effort && ` · ${msg.effort} effort`}
-                            </span>
-                          )}
-                        </span>
-                        {msg.role !== "user" && (
-                          <div
-                            className={cn(
-                              "flex items-center gap-1.5",
-                              variant === "liquid-glass" ? "text-white/70" : "text-muted-foreground",
-                            )}
-                          >
-                            <button
-                              className={cn(
-                                "p-1 rounded transition-colors",
-                                variant === "liquid-glass"
-                                  ? "hover:text-white hover:bg-white/10"
-                                  : "hover:text-foreground hover:bg-muted",
-                              )}
-                            >
-                              <Copy className="w-3.5 h-3.5" />
-                            </button>
-                            <button className="p-1 hover:text-emerald-500 hover:bg-emerald-50 dark:hover:bg-emerald-500/10 rounded transition-colors">
-                              <ThumbsUp className="w-3.5 h-3.5" />
-                            </button>
-                            <button className="p-1 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-500/10 rounded transition-colors">
-                              <ThumbsDown className="w-3.5 h-3.5" />
-                            </button>
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  </div>
+                    msg={msg}
+                    variant={variant}
+                    theme={theme}
+                    styles={styles}
+                    onAccentText={onAccentText}
+                    // Messages already in the thread play top to bottom;
+                    // one sent now arrives at once.
+                    delay={cohort.ids.has(msg.id) ? Math.min(i, 6) * 0.07 : 0}
+                  />
                 ))}
-
-                {isTyping && (
-                  <div className="flex gap-4 flex-row items-end animate-in fade-in slide-in-from-bottom-2 duration-300">
-                    <div
-                      className={cn(
-                        "shrink-0 w-8 h-8 bg-gradient-to-br rounded-lg flex items-center justify-center shadow-sm mb-5",
-                        theme.gradient,
-                        onAccentText,
-                      )}
-                    >
-                      <Bot className="w-5 h-5" />
-                    </div>
-                    <div
-                      className={cn(
-                        "px-4 py-3.5 flex items-center gap-1.5 mb-5",
-                        styles.msgAi,
-                      )}
-                    >
-                      <span
-                        className={cn(
-                          "w-1.5 h-1.5 rounded-full animate-bounce [animation-delay:-0.3s]",
-                          variant === "liquid-glass" ? "bg-white/70" : "bg-muted-foreground",
-                        )}
-                      />
-                      <span
-                        className={cn(
-                          "w-1.5 h-1.5 rounded-full animate-bounce [animation-delay:-0.15s]",
-                          variant === "liquid-glass" ? "bg-white/70" : "bg-muted-foreground",
-                        )}
-                      />
-                      <span
-                        className={cn(
-                          "w-1.5 h-1.5 rounded-full animate-bounce",
-                          variant === "liquid-glass" ? "bg-white/70" : "bg-muted-foreground",
-                        )}
-                      />
-                    </div>
-                  </div>
-                )}
+                <TypingIndicator
+                  show={isTyping}
+                  theme={theme}
+                  styles={styles}
+                  onAccentText={onAccentText}
+                  liquid={variant === "liquid-glass"}
+                />
               </div>
             </div>
 
-            {composer}
+            <Rise {...enter(0.3, "shrink-0")}>{composer}</Rise>
           </>
         )}
       </main>
@@ -2207,11 +2506,14 @@ function AttachmentChip({
       animate={{ opacity: 1, scale: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.85, y: 6 }}
       transition={{ type: "spring", stiffness: 320, damping: 24 }}
-      className="group relative flex items-center gap-2.5 rounded-xl border border-border bg-card/90 pl-2 pr-3 py-2 w-[232px] max-w-full shadow-sm"
+      className={cn(
+        "group relative flex items-center gap-2.5 rounded-[1.25rem] bg-card pl-2 pr-3 py-2 w-[232px] max-w-full",
+        SURFACE_SHADOW,
+      )}
     >
       <div
         className={cn(
-          "size-9 shrink-0 rounded-lg overflow-hidden flex items-center justify-center",
+          "size-9 shrink-0 rounded-xl overflow-hidden flex items-center justify-center",
           theme.lightBg,
         )}
       >
@@ -2311,7 +2613,7 @@ function EffortSlider({
       <div
         className={cn(
           "absolute inset-0 rounded-full",
-          isLiquid ? "bg-white/15" : "bg-muted",
+          isLiquid ? "bg-white/15" : WELL,
         )}
       />
       {/* Fill runs from the track's start to the thumb's trailing edge */}
@@ -2848,6 +3150,11 @@ function ComposerMenu({
   const surface = useSurface();
   const isLiquid = surface === "liquid-glass";
   const ref = useRef<HTMLDivElement>(null);
+  const { containerProps, pillRef, hide } = useHoverPill<HTMLDivElement>();
+  // Close the menu and the highlight goes with it.
+  useEffect(() => {
+    if (!open) hide();
+  }, [open, hide]);
 
   // A trigger near the right of a narrow composer would push its panel past
   // the edge, so the panel is slid back (and capped) to fit the boundary.
@@ -2896,15 +3203,16 @@ function ComposerMenu({
         title={iconOnly && typeof label === "string" ? label : undefined}
         aria-label={iconOnly && typeof label === "string" ? label : undefined}
         className={cn(
-          "relative flex items-center rounded-lg text-xs font-semibold transition-colors cursor-pointer",
+          "relative flex items-center rounded-full text-xs font-semibold cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+          PRESS,
           iconOnly
             ? "size-7 sm:size-8 justify-center"
             : "gap-1 sm:gap-1.5 h-7 sm:h-8 px-1.5 sm:pl-2 max-w-full sm:max-w-[160px] text-[11px] sm:text-xs",
           highlighted
             ? (highlightClassName ?? (isLiquid ? "bg-white/20 text-white" : cn(theme.lightBg, theme.primaryText)))
             : open
-              ? (isLiquid ? "bg-white/20 text-white" : theme.lightBg)
-              : (isLiquid ? "text-white/80 hover:bg-white/15 hover:text-white" : cn("text-muted-foreground", theme.primaryHover)),
+              ? (isLiquid ? "bg-white/20 text-white" : "bg-[#EFEFED] dark:bg-background/70 text-foreground")
+              : (isLiquid ? "text-white/80 hover:bg-white/15 hover:text-white" : cn("text-muted-foreground hover:text-foreground", WELL_HOVER)),
         )}
       >
         {flourish}
@@ -2913,8 +3221,9 @@ function ComposerMenu({
           <>
             <span className="truncate">{label}</span>
             <ChevronDown
+              animated={false}
               className={cn(
-                "hidden sm:block w-3.5 h-3.5 shrink-0 transition-transform duration-200",
+                "hidden sm:block w-3.5 h-3.5 shrink-0 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
                 open && "rotate-180",
               )}
             />
@@ -2926,23 +3235,38 @@ function ComposerMenu({
         {open && (
           <motion.div
             role="menu"
-            initial={{ opacity: 0, y: 6, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 6, scale: 0.96 }}
-            transition={{ duration: 0.16, ease: "easeOut" }}
+            {...containerProps}
+            initial={{ opacity: 0, y: 8, scale: 0.96, filter: "blur(8px)" }}
+            animate={{
+              opacity: 1,
+              y: 0,
+              scale: 1,
+              filter: "blur(0px)",
+              transitionEnd: { filter: "none" },
+            }}
+            exit={{ opacity: 0, y: 6, scale: 0.96, filter: "blur(6px)" }}
+            transition={{ duration: 0.3, ease: REVEAL_EASE }}
             style={{ transformOrigin: "bottom left" }}
             className={cn(
-              "absolute bottom-full left-0 mb-2 rounded-xl p-1 z-50 transition-all",
+              "absolute bottom-full left-0 mb-2 rounded-[1.25rem] p-1.5 z-50",
               isLiquid
-                ? "bg-black/75 backdrop-blur-2xl border border-white/30 text-white shadow-[0_20px_50px_rgba(0,0,0,0.5),inset_0_1px_1px_rgba(255,255,255,0.3)]"
-                : "border border-border bg-popover text-popover-foreground shadow-xl",
+                ? "bg-black/75 backdrop-blur-2xl text-white shadow-[0_20px_50px_rgba(0,0,0,0.5),inset_0_1px_1px_rgba(255,255,255,0.3)]"
+                : `bg-card text-card-foreground ${TRAY_RING} ${RAISED_SHADOW}`,
               width,
             )}
           >
+            <span
+              ref={pillRef}
+              aria-hidden
+              className={cn(
+                "pointer-events-none absolute left-0 top-0 rounded-xl opacity-0",
+                isLiquid ? "bg-white/15" : "bg-foreground/[0.06]",
+              )}
+            />
             {heading && (
               <p
                 className={cn(
-                  "px-2.5 pt-1.5 pb-1 text-[10px] font-semibold uppercase tracking-wider",
+                  "px-2.5 pt-1.5 pb-1 text-xs font-medium",
                   isLiquid ? "text-white/60" : "text-muted-foreground",
                 )}
               >
@@ -2977,15 +3301,17 @@ function MenuItem({
       role="menuitemradio"
       aria-checked={active}
       onClick={onClick}
+      data-pill
       className={cn(
-        "w-full flex items-center gap-2.5 px-2.5 py-1.5 sm:py-2 rounded-lg text-left transition-colors cursor-pointer",
+        "relative z-10 w-full flex items-center gap-2.5 px-2.5 py-1.5 sm:py-2 rounded-xl text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+        HOVER_T,
         isLiquid
           ? active
-            ? "bg-white/20 text-white font-medium"
-            : "text-white/80 hover:bg-white/10 hover:text-white"
+            ? "text-white font-medium"
+            : "text-white/80 hover:text-white"
           : active
-            ? theme.lightBg
-            : "hover:bg-muted",
+            ? "text-foreground"
+            : "text-foreground/80 hover:text-foreground",
       )}
     >
       {children}

@@ -11,7 +11,14 @@ import {
 } from "react";
 import type { CSSProperties } from "react";
 import { cn } from "@/lib/utils";
-import { ChevronLeft, ChevronRight, RotateCcw, Globe, QrCode, Sparkles } from "lucide-react";
+import {
+    ChevronLeftIcon as ChevronLeft,
+    ChevronRightIcon as ChevronRight,
+    RotateCcwIcon as RotateCcw,
+    GlobeIcon as Globe,
+    QrCodeIcon as QrCode,
+    SparklesIcon as Sparkles,
+} from "@/components/custom/ui/animated-icons";
 
 export interface PageFlipLeaf {
     id?: string | number;
@@ -751,7 +758,7 @@ export const BookFlip = forwardRef<BookFlipHandle, BookFlipProps>(({
                         aria-label="Reset Book"
                         className="p-2.5 rounded-full flex items-center justify-center bg-[#F7F7F6] dark:bg-background/50 hover:bg-[#EFEFED] dark:hover:bg-background/70 text-muted-foreground hover:text-foreground active:scale-[0.98] disabled:opacity-30 disabled:pointer-events-none transition-[background-color,transform,color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                     >
-                        <RotateCcw className="w-4 h-4 group-hover:-rotate-90 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none" />
+                        <RotateCcw animated={false} className="w-4 h-4 group-hover:-rotate-90 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none" />
                     </button>
 
                     {/* Page Leaves Counter Badge */}

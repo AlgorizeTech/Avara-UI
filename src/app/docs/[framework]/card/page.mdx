@@ -121,35 +121,42 @@ export const usageDefault = `import {
   CardHeader,
   CardTitle,
 } from "@/components/custom/blocks/CardBlock";
-import { Bell, Settings } from "lucide-react";
+import { BellIcon, CheckIcon, SettingsIcon } from "@/components/custom/ui/animated-icons";
+
+// A row inside a card is a soft gray well with a round icon chip: no border.
+function Row({ icon: Icon, title, note }) {
+  return (
+    <div
+      data-icon-host
+      className="flex items-center gap-4 rounded-[1.25rem] bg-[#F7F7F6] p-3 transition-colors duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#EFEFED] dark:bg-background/50 dark:hover:bg-background/70"
+    >
+      <span className="grid size-10 shrink-0 place-items-center rounded-full bg-card shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]">
+        <Icon className="size-5" />
+      </span>
+      <div className="flex-1 space-y-1">
+        <p className="text-sm font-medium leading-none">{title}</p>
+        <p className="text-xs text-muted-foreground">{note}</p>
+      </div>
+    </div>
+  );
+}
 
 export default function NotificationCard() {
   return (
-    <Card variant="bordered" className="w-full max-w-sm">
+    <Card className="w-full max-w-sm">
       <CardHeader>
         <CardTitle>Notifications</CardTitle>
         <CardDescription>You have 3 unread messages.</CardDescription>
       </CardHeader>
 
-      <CardContent className="grid gap-4">
-        <div className="flex items-center gap-4 p-3 rounded-lg border border-primary/20 bg-primary/5">
-          <Bell className="w-5 h-5 text-primary" />
-          <div className="flex-1 space-y-1">
-            <p className="text-sm font-medium leading-none">System Update</p>
-            <p className="text-xs text-muted-foreground">A new version is available.</p>
-          </div>
-        </div>
-        <div className="flex items-center gap-4 p-3 rounded-lg border border-primary/20 bg-primary/5">
-          <Settings className="w-5 h-5 text-primary" />
-          <div className="flex-1 space-y-1">
-            <p className="text-sm font-medium leading-none">Account Notice</p>
-            <p className="text-xs text-muted-foreground">Please verify your email address.</p>
-          </div>
-        </div>
+      <CardContent className="grid gap-3">
+        <Row icon={BellIcon} title="System Update" note="A new version is available." />
+        <Row icon={SettingsIcon} title="Account Notice" note="Please verify your email address." />
       </CardContent>
 
-      <CardFooter className="border-t border-primary/20 pt-6">
-        <button className="w-full py-2 bg-primary text-primary-foreground rounded-md text-sm font-medium">
+      <CardFooter>
+        <button className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-primary text-sm font-medium text-primary-foreground">
+          <CheckIcon className="size-4" />
           Mark all as read
         </button>
       </CardFooter>
@@ -158,43 +165,31 @@ export default function NotificationCard() {
 }`;
 
 export const usageStats = `import { Card, CardContent, CardHeader, CardTitle } from "@/components/custom/blocks/CardBlock";
-import { Bell, CreditCard, Settings } from "lucide-react";
+import { BellIcon, CreditCardIcon, SettingsIcon } from "@/components/custom/ui/animated-icons";
+
+function Stat({ label, value, note, icon: Icon }) {
+  return (
+    <Card data-icon-host>
+      <CardHeader className="flex flex-row items-center justify-between pb-2">
+        <CardTitle className="text-sm font-medium text-muted-foreground">{label}</CardTitle>
+        <span className="grid size-9 place-items-center rounded-full bg-[#F7F7F6] text-muted-foreground dark:bg-background/50">
+          <Icon className="size-4" />
+        </span>
+      </CardHeader>
+      <CardContent>
+        <div className="text-2xl font-semibold tabular-nums">{value}</div>
+        <p className="mt-1 text-xs font-medium text-emerald-600 dark:text-emerald-400">{note}</p>
+      </CardContent>
+    </Card>
+  );
+}
 
 export default function StatGrid() {
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-      <Card variant="bordered">
-        <CardHeader className="flex flex-row items-center justify-between pb-2">
-          <CardTitle className="text-sm font-medium text-muted-foreground">Total Revenue</CardTitle>
-          <CreditCard className="h-4 w-4 text-muted-foreground" />
-        </CardHeader>
-        <CardContent>
-          <div className="text-2xl font-semibold">$45,231.89</div>
-          <p className="text-xs text-emerald-500 font-medium mt-1">+20.1% from last month</p>
-        </CardContent>
-      </Card>
-
-      <Card variant="bordered">
-        <CardHeader className="flex flex-row items-center justify-between pb-2">
-          <CardTitle className="text-sm font-medium text-muted-foreground">Subscriptions</CardTitle>
-          <Bell className="h-4 w-4 text-muted-foreground" />
-        </CardHeader>
-        <CardContent>
-          <div className="text-2xl font-semibold">+2350</div>
-          <p className="text-xs text-emerald-500 font-medium mt-1">+180.1% from last month</p>
-        </CardContent>
-      </Card>
-
-      <Card variant="bordered">
-        <CardHeader className="flex flex-row items-center justify-between pb-2">
-          <CardTitle className="text-sm font-medium text-muted-foreground">Active Now</CardTitle>
-          <Settings className="h-4 w-4 text-muted-foreground" />
-        </CardHeader>
-        <CardContent>
-          <div className="text-2xl font-semibold">+573</div>
-          <p className="text-xs text-emerald-500 font-medium mt-1">+201 since last hour</p>
-        </CardContent>
-      </Card>
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <Stat label="Total Revenue" value="$45,231.89" note="+20.1% from last month" icon={CreditCardIcon} />
+      <Stat label="Subscriptions" value="+2350" note="+180.1% from last month" icon={BellIcon} />
+      <Stat label="Active Now" value="+573" note="+201 since last hour" icon={SettingsIcon} />
     </div>
   );
 }`;
@@ -567,8 +562,8 @@ export default function ArticleCards() {
         // @container lets each card pick its own layout from its width, not the page's
         <div key={article.title} className="@container min-w-0">
           {/* Colours come from the theme tokens, so the card follows light and dark */}
-          <Card variant="default" className="h-full gap-5 rounded-[28px] p-3 shadow-lg @sm:flex-row">
-            <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden rounded-[22px] bg-muted @sm:aspect-auto @sm:w-[38%]">
+          <Card variant="bordered" className="h-full gap-5 p-3 @sm:flex-row">
+            <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden rounded-[1.25rem] bg-muted @sm:aspect-auto @sm:w-[38%]">
               <img
                 src={article.cover}
                 alt={article.coverAlt}
@@ -609,7 +604,7 @@ export default function ArticleCards() {
                 <button
                   type="button"
                   aria-label="More options"
-                  className="hidden size-9 shrink-0 place-items-center rounded-full border border-foreground/60 text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card @lg:grid"
+                  className="hidden size-9 shrink-0 cursor-pointer place-items-center rounded-full bg-[#F7F7F6] text-foreground transition-colors duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#EFEFED] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring dark:bg-background/50 dark:hover:bg-background/70 @lg:grid"
                 >
                   <MoreHorizontal className="size-4" />
                 </button>
@@ -667,12 +662,12 @@ export default function ArticleTeaserCards() {
   return (
     <div className="grid w-full max-w-5xl gap-5 sm:grid-cols-3">
       {TEASERS.map((post) => (
-        <Card key={post.title} variant="default" className="gap-0 rounded-[26px] p-3.5 shadow-lg">
+        <Card key={post.title} variant="bordered" className="gap-0 p-3.5">
           <img
             src={post.cover}
             alt={post.coverAlt}
             loading="lazy"
-            className="h-44 w-full rounded-2xl object-cover"
+            className="h-44 w-full rounded-[1.25rem] object-cover"
           />
 
           <p className="mt-3.5 flex items-center gap-2 text-xs text-muted-foreground">
@@ -691,7 +686,7 @@ export default function ArticleTeaserCards() {
           <CardDescription className="mt-2 text-[13px] leading-relaxed">{post.dek}</CardDescription>
 
           <CardFooter className="mt-auto items-center gap-3 p-0 pt-4">
-            <span className="rounded-md bg-muted px-2.5 py-1 text-xs text-foreground">
+            <span className="rounded-full bg-[#F7F7F6] px-3 py-1 text-xs text-foreground dark:bg-background/50">
               {post.tag}
             </span>
             <span className="text-xs text-muted-foreground">{post.date}</span>
@@ -1141,7 +1136,7 @@ export default function ProjectShowcaseCardDemo() {
         {
           prop: "variant",
           value: '"bordered"',
-          effect: "keeps each tile separated in a dense grid.",
+          effect: "lifts each tile off the page with a shadow, so a dense grid needs no dividers.",
         },
       ],
       props: { variant: "bordered", layout: "stats" },
@@ -1154,7 +1149,7 @@ export default function ProjectShowcaseCardDemo() {
         {
           prop: "variant",
           value: '"bordered"',
-          effect: "is the default — a subtle stroke around the surface.",
+          effect: "is the default: a soft tray shadow with a near-invisible ring, no stroke.",
         },
       ],
       props: { variant: "bordered", layout: "standard" },
@@ -1184,7 +1179,7 @@ export default function ProjectShowcaseCardDemo() {
 
 **What it is.** A composable suite of card primitives (`Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter`) alongside specialized `ProductCard` and `ProjectCard` layouts for editorial, ecommerce, profile, and dashboard tiles.
 
-**How it is built.** `Card` is a plain `div` styled with theme tokens (`bg-card`, `text-card-foreground`, `border-primary`), with three `variant` surfaces and an optional `interactive` hover state. `ProductCard` lives in `ProductCardBlock`, and `ProjectCard` is exported from `CardBlock`. They use CSS transitions only, import nothing from `next/*`, and install `lucide-react`, the `button` item and `utils`.
+**How it is built.** `Card` is a plain `div` styled with theme tokens (`bg-card`, `text-card-foreground`). It is lit by a soft shadow and a tonal step rather than a border, in three `variant` surfaces, with an optional `interactive` hover lift. Each card and its `CardHeader`, `CardContent` and `CardFooter` blur in once as the card scrolls into view, and stand still under `prefers-reduced-motion`. `ProductCard` lives in `ProductCardBlock`, and `ProjectCard` is exported from `CardBlock`. Motion uses CSS transitions and the Web Animations API, nothing imports `next/*`, and the icons come from `ui-animated-icons`.
 
 **When to use it.** Use `Card` whenever related metadata, media, and actions belong in a distinct surface. For stacked/draggable decks or 3D tilt cards, see <DocLink to="card-stack">Card Stack</DocLink> or <DocLink to="tilted-card">Tilted Card</DocLink>.
 
@@ -1237,7 +1232,7 @@ export default function ProjectShowcaseCardDemo() {
         <td>
           <code>"bordered"</code>
         </td>
-        <td>Visual styling variant of the card container.</td>
+        <td><code>"bordered"</code> is the tray (soft shadow and a faint ring), <code>"default"</code> a lighter lit surface, and <code>"flat"</code> a soft gray well with no shadow. None draws a border.</td>
       </tr>
       <tr>
         <td>
@@ -1249,7 +1244,19 @@ export default function ProjectShowcaseCardDemo() {
         <td>
           <code>false</code>
         </td>
-        <td>Adds a hover lift, shadow and stronger border, a pointer cursor, and a slight press scale. It does not make the card focusable or a link.</td>
+        <td>Adds a hover lift with a deeper shadow, a pointer cursor, and a slight press scale. It does not make the card focusable or a link.</td>
+      </tr>
+      <tr>
+        <td>
+          <code>reveal</code>
+        </td>
+        <td>
+          <code>boolean</code>
+        </td>
+        <td>
+          <code>true</code>
+        </td>
+        <td>Blurs the card and its parts in once, the first time it scrolls into view. Set <code>false</code> to render it at rest.</td>
       </tr>
       <tr>
         <td>

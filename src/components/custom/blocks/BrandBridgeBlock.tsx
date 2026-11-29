@@ -161,7 +161,6 @@ const HUB = 88;
 const TILE = 52;
 const INK = "#242423";
 const GLIDE = "cubic-bezier(0.22, 1, 0.36, 1)";
-const POP = "cubic-bezier(0.34, 1.56, 0.64, 1)";
 
 /** True while the visitor asks the OS for reduced motion. */
 function useStill() {
@@ -691,6 +690,25 @@ export const BrandBridge = React.forwardRef<HTMLDivElement, BrandBridgeProps>(
         ? "conic-gradient(from 0deg, #27272a, #3f3f46, #27272a)"
         : "conic-gradient(from 0deg, #e4e4e0, #c8c8c3, #e4e4e0)";
 
+    // First load: the hub, then the tiles one by one, then the copy. Once it
+    // has played the stagger is dropped so hover never waits.
+    const [settled, setSettled] = React.useState(false);
+    React.useEffect(() => {
+      if (!shown) return;
+      const t = window.setTimeout(() => setSettled(true), 2200);
+      return () => window.clearTimeout(t);
+    }, [shown]);
+    const wait = (i: number) => (settled ? "0s" : `${0.2 + i * 0.09}s`);
+    const copyAt = 0.35 + list.length * 0.09;
+    const reveal = (delay: number): React.CSSProperties => ({
+      opacity: shown ? 1 : 0,
+      transform: shown ? "translateY(0)" : "translateY(14px)",
+      filter: shown ? "none" : "blur(10px)",
+      transition: still
+        ? "none"
+        : `opacity 0.7s ${GLIDE} ${delay}s, transform 0.7s ${GLIDE} ${delay}s, filter 0.7s ${GLIDE} ${delay}s`,
+    });
+
     return (
       <div
         ref={root}
@@ -702,7 +720,7 @@ export const BrandBridge = React.forwardRef<HTMLDivElement, BrandBridgeProps>(
         <style>{`
           @keyframes avara-bridge-spin { to { transform: rotate(360deg); } }
           .avara-bridge-tile { --bridge-tap: 1; transform: translate(var(--bridge-x), var(--bridge-y)) scale(calc(var(--bridge-lit) * var(--bridge-tap))); }
-          .avara-bridge-tile:active { --bridge-tap: 0.92; }
+          .avara-bridge-tile:active { --bridge-tap: 0.96; }
           @media (prefers-reduced-motion: reduce) { .avara-bridge-tile:active { --bridge-tap: 1; } }
         `}</style>
         {/* The graphic */}
@@ -850,24 +868,45 @@ export const BrandBridge = React.forwardRef<HTMLDivElement, BrandBridgeProps>(
                 height: HUB,
                 opacity: shown ? 1 : 0,
                 transform: shown ? "scale(1)" : "scale(0.6)",
-                filter: shown ? "blur(0px)" : "blur(6px)",
+                filter: shown ? "none" : "blur(6px)",
                 transition: still
                   ? "none"
-                  : `opacity 0.4s ease 0.15s, transform 0.6s ${POP} 0.15s, filter 0.5s ease 0.15s`,
+                  : `opacity 0.6s ${GLIDE} 0.1s, transform 0.8s ${GLIDE} 0.1s, filter 0.7s ${GLIDE} 0.1s`,
               }}
             >
+              {/* A soft glow in the connected brands' colours; no outline until something is linked. */}
+              <span
+                aria-hidden
+                className="absolute -inset-3 overflow-hidden rounded-[2rem] blur-2xl"
+                style={{
+                  opacity: connected.length ? 0.3 : 0,
+                  transition: still ? "none" : `opacity 0.7s ${GLIDE}`,
+                }}
+              >
+                <span
+                  className="absolute -inset-1/2"
+                  style={{
+                    background: conic,
+                    animation: still
+                      ? "none"
+                      : "avara-bridge-spin 8s linear infinite",
+                  }}
+                />
+              </span>
               <span
                 ref={ring}
                 aria-hidden
                 className="absolute inset-0 rounded-2xl opacity-0"
                 style={{ background: conic }}
               />
-              <div className="relative size-full overflow-hidden rounded-[1.25rem] p-[1.5px] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]">
+              <div className="relative size-full overflow-hidden rounded-[1.25rem] bg-card p-[1.5px] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]">
                 <span
                   aria-hidden
                   className="absolute -inset-1/2"
                   style={{
                     background: conic,
+                    opacity: connected.length ? 1 : 0,
+                    transition: still ? "none" : `opacity 0.7s ${GLIDE}`,
                     animation: still
                       ? "none"
                       : "avara-bridge-spin 8s linear infinite",
@@ -918,10 +957,10 @@ export const BrandBridge = React.forwardRef<HTMLDivElement, BrandBridgeProps>(
                             ? 1
                             : 0.92
                         : 0,
-                      filter: shown ? "blur(0px)" : "blur(6px)",
+                      filter: shown ? "none" : "blur(6px)",
                       transition: still
                         ? "none"
-                        : `transform 0.5s ${POP}, opacity 0.25s, filter 0.4s ease`,
+                        : `transform 0.6s ${GLIDE} ${wait(i)}, opacity 0.5s ${GLIDE} ${wait(i)}, filter 0.6s ${GLIDE} ${wait(i)}`,
                     } as React.CSSProperties
                   }
                 >
@@ -930,11 +969,30 @@ export const BrandBridge = React.forwardRef<HTMLDivElement, BrandBridgeProps>(
                     style={{
                       filter: conn ? "grayscale(0)" : "grayscale(1)",
                       opacity: conn ? 1 : 0.55,
-                      transition: "filter 0.35s, opacity 0.35s",
+                      transition: still
+                        ? "none"
+                        : `filter 0.6s ${GLIDE}, opacity 0.6s ${GLIDE}`,
                     }}
                   >
-                    <span className="grid transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-110 group-hover:-rotate-6">
+                    <span className="grid transition-transform duration-500 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-110 group-hover:-rotate-6 motion-reduce:transition-none">
                       {b.logo}
+                    </span>
+                  </span>
+                  {/* Live dot while linked. */}
+                  <span
+                    aria-hidden
+                    className="pointer-events-none absolute -right-1 -top-1 grid size-3.5 place-items-center rounded-full bg-card"
+                    style={{
+                      opacity: conn ? 1 : 0,
+                      transform: conn ? "scale(1)" : "scale(0.4)",
+                      transition: still
+                        ? "none"
+                        : `opacity 0.5s ${GLIDE}, transform 0.6s ${GLIDE}`,
+                    }}
+                  >
+                    <span className="relative flex size-2">
+                      <span className="absolute inset-0 animate-ping rounded-full bg-emerald-500/60 motion-reduce:animate-none" />
+                      <span className="relative size-2 rounded-full bg-emerald-500" />
                     </span>
                   </span>
                 </button>
@@ -944,30 +1002,28 @@ export const BrandBridge = React.forwardRef<HTMLDivElement, BrandBridgeProps>(
         </div>
 
         {/* Heading and line, centred under the graphic. */}
-        <div className="px-8 pb-8 pt-2 text-center">
+        <div className="px-8 pb-8 pt-1 text-center">
+          <div className="mb-3 flex justify-center" style={reveal(copyAt - 0.1)}>
+            <span className="inline-flex items-center gap-2 rounded-full bg-[#F7F7F6] px-3 py-1 text-xs tabular-nums text-muted-foreground dark:bg-background/50">
+              <span
+                aria-hidden
+                className={cn(
+                  "size-1.5 rounded-full transition-colors duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)]",
+                  connected.length ? "bg-emerald-500" : "bg-muted-foreground/40",
+                )}
+              />
+              {connected.length} of {list.length} connected
+            </span>
+          </div>
           <h3
-            style={{
-              opacity: shown ? 1 : 0,
-              transform: shown ? "translateY(0)" : "translateY(8px)",
-              filter: shown ? "blur(0px)" : "blur(4px)",
-              transition: still
-                ? "none"
-                : `opacity 0.5s ${GLIDE} 0.35s, transform 0.5s ${GLIDE} 0.35s, filter 0.5s ${GLIDE} 0.35s`,
-            }}
+            style={reveal(copyAt)}
             className="text-[20px] font-semibold tracking-tight"
           >
             {title}
           </h3>
           <p
-            style={{
-              opacity: shown ? 1 : 0,
-              transform: shown ? "translateY(0)" : "translateY(8px)",
-              filter: shown ? "blur(0px)" : "blur(4px)",
-              transition: still
-                ? "none"
-                : `opacity 0.5s ${GLIDE} 0.43s, transform 0.5s ${GLIDE} 0.43s, filter 0.5s ${GLIDE} 0.43s`,
-            }}
-            className="mx-auto mt-2 max-w-[340px] text-pretty text-[14px] leading-relaxed text-zinc-600 dark:text-zinc-400"
+            style={reveal(copyAt + 0.08)}
+            className="mx-auto mt-2 max-w-[340px] text-pretty text-[14px] leading-relaxed text-muted-foreground"
           >
             {description}
           </p>

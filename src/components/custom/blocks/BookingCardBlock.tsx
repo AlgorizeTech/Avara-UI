@@ -1,7 +1,17 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { ArrowRight, CalendarDays, CalendarPlus, ChevronDown, ChevronLeft, ChevronRight, Clock, RotateCcw } from "lucide-react";
+import { useHoverPill } from "@/lib/animate";
+import {
+  ArrowRightIcon as ArrowRight,
+  CalendarDaysIcon as CalendarDays,
+  CalendarPlusIcon as CalendarPlus,
+  ChevronDownIcon as ChevronDown,
+  ChevronLeftIcon as ChevronLeft,
+  ChevronRightIcon as ChevronRight,
+  ClockIcon as Clock,
+  RotateCcwIcon as RotateCcw,
+} from "@/components/custom/ui/animated-icons";
 import React, {
   createContext,
   useContext,
@@ -311,6 +321,7 @@ function BookingCardMonth({ count = 24, className }: BookingCardMonthProps) {
   const isLiquid = useSurface() === "liquid-glass";
   const mounted = useIsMounted();
   const id = useId();
+  const monthHover = useHoverPill<HTMLDivElement>();
 
   // What is on offer: this month through `count` months on. It only exists on
   // the client, which is the only place that knows what "now" is.
@@ -335,6 +346,12 @@ function BookingCardMonth({ count = 24, className }: BookingCardMonthProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  const hideMonthHover = monthHover.hide;
+
+  // The grid changes under the pointer when the menu opens, closes or pages a year.
+  useEffect(() => {
+    hideMonthHover();
+  }, [open, year, hideMonthHover]);
 
   useEffect(() => {
     if (!open) return;
@@ -404,11 +421,11 @@ function BookingCardMonth({ count = 24, className }: BookingCardMonthProps) {
           if (e.key === "Escape") close();
         }}
         className={cn(
-          "absolute right-0 top-[calc(100%+0.5rem)] z-20 w-[17rem] max-w-[calc(100vw-3rem)] origin-top-right rounded-2xl border p-3 shadow-xl outline-none",
-          "transition-[opacity,scale,translate,visibility] duration-200 ease-out",
+          "absolute right-0 top-[calc(100%+0.5rem)] z-20 w-[17rem] max-w-[calc(100vw-3rem)] origin-top-right rounded-[1.25rem] p-3 outline-none",
+          "transition-[opacity,scale,translate,visibility] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
           isLiquid
-            ? "border-white/20 bg-black/80 text-white backdrop-blur-xl"
-            : "border-border bg-popover text-popover-foreground",
+            ? "bg-black/80 text-white ring-1 ring-white/15 backdrop-blur-xl shadow-[0_24px_48px_-24px_rgb(0_0_0/0.28)]"
+            : "bg-card text-popover-foreground ring-1 ring-[#F7F7F6] dark:ring-border/60 shadow-[0_24px_48px_-24px_rgb(0_0_0/0.28)]",
           open ? "visible scale-100 opacity-100" : "invisible -translate-y-1 scale-95 opacity-0",
         )}
       >
@@ -435,7 +452,15 @@ function BookingCardMonth({ count = 24, className }: BookingCardMonthProps) {
             <ChevronRight aria-hidden className="size-4" />
           </button>
         </div>
-        <div className="mt-3 grid grid-cols-3 gap-1.5">
+        <div {...monthHover.containerProps} className="relative mt-3 grid grid-cols-3 gap-1.5">
+          <span
+            ref={monthHover.pillRef}
+            aria-hidden
+            className={cn(
+              "pointer-events-none absolute left-0 top-0 rounded-xl opacity-0",
+              isLiquid ? "bg-white/15" : "bg-foreground/[0.06]",
+            )}
+          />
           {months.map((m) => {
             const selected = current !== null && sameMonth(m, current);
             const off = !range || m < range.first || m > range.last;
@@ -443,12 +468,13 @@ function BookingCardMonth({ count = 24, className }: BookingCardMonthProps) {
               <button
                 key={m.getMonth()}
                 type="button"
+                data-pill={off || selected ? undefined : ""}
                 aria-pressed={selected}
                 aria-label={MONTH_YEAR.format(m)}
                 disabled={off}
                 onClick={() => choose(m)}
                 className={cn(
-                  "h-10 rounded-xl text-sm font-medium transition-colors disabled:cursor-not-allowed",
+                  "relative z-10 h-10 rounded-xl text-sm font-medium transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] disabled:cursor-not-allowed",
                   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
                   selected
                     ? isLiquid
@@ -458,9 +484,7 @@ function BookingCardMonth({ count = 24, className }: BookingCardMonthProps) {
                       ? isLiquid
                         ? "text-white/30"
                         : "text-foreground/30"
-                      : isLiquid
-                        ? "hover:bg-white/15"
-                        : "hover:bg-foreground/[0.06]",
+                      : "",
                 )}
               >
                 {MONTH_SHORT.format(m)}
@@ -503,6 +527,12 @@ function ScrollRow({ label, title, selectedKey, resetKey, pillClassName, classNa
   const trackRef = useRef<HTMLDivElement>(null);
   const [more, setMore] = useState({ prev: false, next: false });
   const pill = useSelectedPill(trackRef, selectedKey);
+  const hover = useHoverPill<HTMLDivElement>();
+  const hideHover = hover.hide;
+  // The items under the pointer change when the choice or the list does.
+  useEffect(() => {
+    hideHover();
+  }, [selectedKey, resetKey, hideHover]);
 
   const measure = () => {
     const el = stripRef.current;
@@ -607,7 +637,16 @@ function ScrollRow({ label, title, selectedKey, resetKey, pillClassName, classNa
           className="flex h-full snap-x snap-mandatory scroll-px-1 overflow-x-scroll overflow-y-hidden p-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {/* mx-auto centres a short line and falls back to the start once it overflows. */}
-          <div ref={trackRef} className="relative mx-auto flex gap-2">
+          <div {...hover.containerProps} ref={trackRef} className="relative mx-auto flex gap-2">
+            <span
+              ref={hover.pillRef}
+              aria-hidden
+              className={cn(
+                "pointer-events-none absolute left-0 top-0 opacity-0",
+                isLiquid ? "bg-white/20" : "bg-foreground/[0.08]",
+                pillClassName,
+              )}
+            />
             <SelectedPill pill={pill} isLiquid={isLiquid} className={pillClassName} />
             {children}
           </div>
@@ -719,6 +758,7 @@ function BookingCardDays({ days: daysProp, horizon = 60, unavailable, className 
               key={d.toISOString()}
               type="button"
               role="radio"
+              data-pill={off ? undefined : ""}
               aria-checked={selected}
               aria-label={LONG_DATE.format(d)}
               disabled={off}
@@ -737,8 +777,8 @@ function BookingCardDays({ days: daysProp, horizon = 60, unavailable, className 
                       ? "bg-white/5 text-white/30"
                       : "bg-foreground/[0.03] text-foreground/25"
                     : isLiquid
-                      ? "bg-white/10 text-white hover:bg-white/20"
-                      : "bg-foreground/[0.05] hover:bg-foreground/[0.09]",
+                      ? "bg-white/10 text-white"
+                      : "bg-foreground/[0.05]",
               )}
             >
               <span
@@ -794,6 +834,7 @@ function BookingCardTimes({ slots, label = "Select a time", className }: Booking
                   key={s.label}
                   type="button"
                   role="radio"
+                  data-pill={s.taken || !open ? undefined : ""}
                   aria-checked={selected}
                   disabled={s.taken || !open}
                   onClick={() => setSlot(s.label)}
@@ -809,8 +850,8 @@ function BookingCardTimes({ slots, label = "Select a time", className }: Booking
                           ? "bg-white/5 text-white/30 line-through"
                           : "bg-foreground/[0.03] text-foreground/30 line-through"
                         : isLiquid
-                          ? "bg-white/10 text-white hover:bg-white/20"
-                          : "bg-foreground/[0.05] hover:bg-foreground/[0.09]",
+                          ? "bg-white/10 text-white"
+                          : "bg-foreground/[0.05]",
                   )}
                 >
                   {s.label}

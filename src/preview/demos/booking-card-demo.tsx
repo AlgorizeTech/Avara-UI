@@ -55,9 +55,11 @@ export default function BookingCardDemo({
   }
 
   return (
-    <div className="w-full max-w-lg rounded-[2rem] bg-[#F7F7F6] p-4 lg:p-6 dark:bg-background/50">
-      <div className="rounded-[1.75rem] bg-card text-card-foreground shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]">
+    <div className="w-full p-4 md:p-8">
+      <div className="mx-auto w-full max-w-xl rounded-3xl bg-[#F5F5F4] p-4 sm:p-6 md:p-8 dark:bg-transparent">
+      <div className="rounded-[1.75rem] bg-card text-card-foreground ring-1 ring-[#F7F7F6] dark:ring-border/60 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]">
         <Card />
+      </div>
       </div>
     </div>
   );

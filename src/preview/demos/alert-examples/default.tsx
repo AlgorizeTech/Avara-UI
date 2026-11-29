@@ -2,8 +2,8 @@ import { Alert, AlertAction } from "@/components/custom/blocks/Alerts";
 
 export default function DefaultAlerts() {
   return (
-    <div className="mx-auto w-full max-w-3xl p-4 md:p-8">
-      <div className="flex flex-col gap-3">
+    <div className="w-full p-4 md:p-8">
+      <div className="mx-auto flex w-full max-w-3xl flex-col gap-3 rounded-3xl bg-[#F5F5F4] p-4 sm:p-6 md:p-8 dark:bg-transparent">
         <Alert
           type="neutral"
           title="New features available"

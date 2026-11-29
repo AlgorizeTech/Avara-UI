@@ -13,7 +13,7 @@ import {
   Trash2Icon as Trash2,
   XCircleIcon as XCircle,
 } from "@/components/custom/ui/animated-icons";
-import { prefersReducedMotion } from "@/lib/animate";
+import { prefersReducedMotion, useHoverPill } from "@/lib/animate";
 import React, { forwardRef, useLayoutEffect, useRef, useState } from "react";
 import { getThemeStyles } from "./api-playground-theme";
 
@@ -140,7 +140,8 @@ const parseParamsFromUrl = (fullUrl: string): KeyValuePair[] => {
 type TabKey = "params" | "headers" | "body";
 const TABS: TabKey[] = ["params", "headers", "body"];
 
-const SURFACE = "shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]";
+const SURFACE =
+  "ring-1 ring-[#F7F7F6] dark:ring-border/60 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]";
 const WELL = "bg-[#F7F7F6] dark:bg-background/50";
 const WELL_HOVER = "hover:bg-[#F7F7F6] dark:hover:bg-background/50";
 const FIELD = cn(
@@ -388,6 +389,7 @@ export const ApiPlaygroundBlock = forwardRef<
     // ── Motion (see DESIGN.md): a sliding tab indicator, and content that blurs in ──
     const tabRefs = useRef<Partial<Record<TabKey, HTMLButtonElement | null>>>({});
     const [indicator, setIndicator] = useState<{ left: number; width: number } | null>(null);
+    const { containerProps: tabHover, pillRef: tabHoverPill } = useHoverPill<HTMLDivElement>();
     const panelRef = useRef<HTMLDivElement>(null);
     const responseRef = useRef<HTMLDivElement>(null);
     const seenRows = useRef(new Set<string>());
@@ -575,11 +577,17 @@ export const ApiPlaygroundBlock = forwardRef<
           >
             <div
               role="tablist"
+              {...tabHover}
               className={cn(
                 "relative flex w-full items-center [overflow-x:auto] rounded-full p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
                 WELL,
               )}
             >
+              <span
+                ref={tabHoverPill}
+                aria-hidden
+                className="pointer-events-none absolute left-0 top-0 rounded-full bg-foreground/[0.06] opacity-0"
+              />
               {indicator && (
                 <span
                   aria-hidden
@@ -596,10 +604,11 @@ export const ApiPlaygroundBlock = forwardRef<
                       tabRefs.current[tab] = el;
                     }}
                     role="tab"
+                    data-pill
                     aria-selected={activeTab === tab}
                     onClick={() => setActiveTab(tab)}
                     className={cn(
-                      "relative z-10 flex shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-4 py-1.5 text-xs font-semibold capitalize transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-ring sm:flex-1",
+                      "relative z-10 flex shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-4 py-1.5 text-xs font-semibold capitalize transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-ring sm:flex-1",
                       activeTab === tab
                         ? "text-foreground"
                         : "text-muted-foreground hover:text-foreground",

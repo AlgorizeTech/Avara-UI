@@ -1,5 +1,6 @@
 "use client";
 
+import { useHoverPill } from "@/lib/animate";
 import { cn } from "@/lib/utils";
 import gsap from "gsap";
 import {
@@ -267,7 +268,7 @@ const colorThemes: Record<string, Record<string, string>> = {
     lightBg: "bg-primary/10 text-foreground",
     gradient: "from-primary to-primary/80",
     shadow: "shadow-primary/20",
-    ring: "focus-within:border-primary/50 focus-within:ring-primary/10",
+    ring: "focus-within:ring-2 focus-within:ring-primary/30",
     focusRing: "focus:ring-primary/20",
     inputBorder: "border-primary/30",
   },
@@ -280,7 +281,7 @@ const colorThemes: Record<string, Record<string, string>> = {
       "bg-indigo-50 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-300",
     gradient: "from-indigo-500 to-purple-600",
     shadow: "shadow-indigo-500/20",
-    ring: "focus-within:border-indigo-500/50 focus-within:ring-indigo-500/10",
+    ring: "focus-within:ring-2 focus-within:ring-indigo-500/30",
     focusRing: "focus:ring-indigo-500/20",
     inputBorder: "border-indigo-300 dark:border-indigo-500/50",
   },
@@ -292,7 +293,7 @@ const colorThemes: Record<string, Record<string, string>> = {
     lightBg: "bg-rose-50 dark:bg-rose-500/10 text-rose-700 dark:text-rose-300",
     gradient: "from-rose-500 to-orange-500",
     shadow: "shadow-rose-500/20",
-    ring: "focus-within:border-rose-500/50 focus-within:ring-rose-500/10",
+    ring: "focus-within:ring-2 focus-within:ring-rose-500/30",
     focusRing: "focus:ring-rose-500/20",
     inputBorder: "border-rose-300 dark:border-rose-500/50",
   },
@@ -305,7 +306,7 @@ const colorThemes: Record<string, Record<string, string>> = {
       "bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
     gradient: "from-emerald-500 to-teal-500",
     shadow: "shadow-emerald-500/20",
-    ring: "focus-within:border-emerald-500/50 focus-within:ring-emerald-500/10",
+    ring: "focus-within:ring-2 focus-within:ring-emerald-500/30",
     focusRing: "focus:ring-emerald-500/20",
     inputBorder: "border-emerald-300 dark:border-emerald-500/50",
   },
@@ -318,7 +319,7 @@ const colorThemes: Record<string, Record<string, string>> = {
     lightBg: "bg-zinc-100 dark:bg-zinc-800/50 text-zinc-900 dark:text-zinc-100",
     gradient: "from-zinc-700 to-zinc-900 dark:from-zinc-300 dark:to-zinc-500",
     shadow: "shadow-zinc-900/10 dark:shadow-white/10",
-    ring: "focus-within:border-zinc-500/50 focus-within:ring-zinc-500/10",
+    ring: "focus-within:ring-2 focus-within:ring-zinc-500/30",
     focusRing: "focus:ring-zinc-500/20",
     inputBorder: "border-zinc-300 dark:border-zinc-500/50",
   },
@@ -326,6 +327,105 @@ const colorThemes: Record<string, Record<string, string>> = {
 
 const FOCUS =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/25";
+
+// Surfaces and shadows: borderless, separated by tone and a soft shadow.
+/** A recessed well, for the prompt bar, bubbles and controls on a white card. */
+const WELL = "bg-[#F7F7F6] dark:bg-background/50";
+const WELL_HOVER = "hover:bg-[#EFEFED] dark:hover:bg-background/70";
+/** A white card lifted off a well. */
+const SURFACE_SHADOW =
+  "shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]";
+const TRAY_SHADOW =
+  "shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]";
+/** Menus and dialogs, which float above everything. */
+const RAISED_SHADOW = "shadow-[0_24px_48px_-24px_rgb(0_0_0/0.28)]";
+/** The only outline allowed: a near-invisible ring that keeps an edge crisp. */
+const TRAY_RING = "ring-1 ring-[#F7F7F6] dark:ring-border/60";
+/** Hover colour changes: 500 ms on the Soft settle curve. */
+const HOVER_T =
+  "transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none";
+/** Hover (500 ms) plus a 200 ms press. */
+const PRESS =
+  "transition-[background-color,color,box-shadow,opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] active:duration-200 motion-reduce:transition-none";
+/** The highlight that follows the pointer over a list of rows. */
+const HOVER_PILL =
+  "pointer-events-none absolute left-0 top-0 rounded-xl bg-foreground/[0.05] opacity-0";
+
+/**
+ * Arrival: content blurs in from 14px below (or 14px left, for a cell in a
+ * row) and settles. It is a CSS animation that plays once when the element
+ * mounts and leaves no `filter` behind. Spread the result onto the element.
+ */
+function arrive(delay = 0, className = "", fromLeft = false) {
+  return {
+    className: cn(fromLeft ? "aichat-in-x" : "aichat-in", className),
+    style: delay ? { animationDelay: `${delay}s` } : undefined,
+  };
+}
+
+type ActiveRect = { top: number; left: number; width: number; height: number };
+
+/**
+ * Measures the row marked `data-active-row` inside `ref`, so a pill can slide
+ * to it instead of jumping. `null` while no row is marked.
+ */
+function useActiveRow<T extends HTMLElement>(
+  ref: React.RefObject<T | null>,
+  deps: readonly unknown[],
+) {
+  const [rect, setRect] = useState<ActiveRect | null>(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const measure = () => {
+      const row = el.querySelector<HTMLElement>("[data-active-row]");
+      const next = row
+        ? { top: row.offsetTop, left: row.offsetLeft, width: row.offsetWidth, height: row.offsetHeight }
+        : null;
+      setRect((prev) =>
+        prev && next && prev.top === next.top && prev.left === next.left && prev.width === next.width && prev.height === next.height
+          ? prev
+          : next,
+      );
+    };
+    measure();
+    // The sidebar animates its width, so rows move without a re-render.
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    return () => observer.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, deps);
+  return rect;
+}
+
+/**
+ * The card that marks the open row. It slides to wherever `rect` points, and
+ * `bar` is an accent stripe that rides along with it.
+ */
+function ActivePill({
+  rect,
+  delay = 0,
+  bar,
+  className,
+}: {
+  rect: ActiveRect | null;
+  delay?: number;
+  bar?: string;
+  className?: string;
+}) {
+  if (!rect) return null;
+  return (
+    <div
+      aria-hidden
+      className="pointer-events-none absolute transition-[top,left,width,height] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+      style={rect}
+    >
+      <div {...arrive(delay, cn("relative size-full rounded-xl bg-card", SURFACE_SHADOW, className))}>
+        {bar && <span className={cn("absolute left-1.5 top-1/2 h-4 w-[3px] -translate-y-1/2 rounded-full", bar)} />}
+      </div>
+    </div>
+  );
+}
 
 /** Resolves `color` into the class map every piece below reads. */
 function useAccent(color: WorkspaceColor): { theme: Theme; vars: React.CSSProperties } {
@@ -335,6 +435,7 @@ function useAccent(color: WorkspaceColor): { theme: Theme; vars: React.CSSProper
         "--ws-custom": color,
         "--ws-custom-10": `${color}1a`,
         "--ws-custom-20": `${color}33`,
+        "--ws-custom-30": `${color}4d`,
         "--ws-custom-50": `${color}80`,
       } as React.CSSProperties,
       theme: {
@@ -344,7 +445,7 @@ function useAccent(color: WorkspaceColor): { theme: Theme; vars: React.CSSProper
         lightBg: "bg-[var(--ws-custom-10)] text-[var(--ws-custom)]",
         gradient: "from-[var(--ws-custom)] to-[var(--ws-custom-50)]",
         shadow: "shadow-[0_4px_14px_0_var(--ws-custom-20)]",
-        ring: "focus-within:border-[var(--ws-custom-50)] focus-within:ring-2 focus-within:ring-[var(--ws-custom-10)]",
+        ring: "focus-within:ring-2 focus-within:ring-[var(--ws-custom-30)]",
         focusRing: "focus:ring-2 focus:ring-[var(--ws-custom-20)]",
         inputBorder: "border-[var(--ws-custom-50)]",
         outline: "border-[var(--ws-custom-50)] bg-[var(--ws-custom-10)] text-[var(--ws-custom)]",
@@ -685,14 +786,15 @@ function Switch({
       aria-label={label}
       onClick={() => onChange(!checked)}
       className={cn(
-        "relative h-5 w-9 shrink-0 rounded-full transition-colors cursor-pointer",
+        "relative h-5 w-9 shrink-0 rounded-full cursor-pointer",
+        HOVER_T,
         FOCUS,
         checked ? theme.primaryBg.split(" ").filter((c) => c.startsWith("bg-")).join(" ") : "bg-foreground/15",
       )}
     >
       <span
         className={cn(
-          "absolute left-0.5 top-0.5 size-4 rounded-full bg-white shadow transition-transform duration-200",
+          "absolute left-0.5 top-0.5 size-4 rounded-full bg-white shadow-[0_1px_3px_rgb(0_0_0/0.25)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
           checked && "translate-x-4",
         )}
       />
@@ -743,32 +845,42 @@ function Popover({
     };
   }, [open, onOpenChange]);
 
+  // One highlight follows the pointer over the rows; closing the menu drops it.
+  const { containerProps, pillRef, hide } = useHoverPill<HTMLDivElement>();
+  useEffect(() => {
+    if (!open) hide();
+  }, [open, hide]);
+
   const below = side === "bottom";
   return (
     <div ref={ref} className={cn("relative", className)}>
       {trigger({ open, toggle: () => onOpenChange(!open) })}
       <Presence
         show={open}
-        hidden={{ opacity: 0, y: below ? -6 : 6, scale: 0.97 }}
-        shown={{ opacity: 1, y: 0, scale: 1 }}
-        duration={0.16}
+        hidden={{ opacity: 0, y: below ? -8 : 8, scale: 0.96, blur: 8 }}
+        shown={{ opacity: 1, y: 0, scale: 1, blur: 0 }}
+        duration={0.3}
         ease={EASE_OUT}
       >
         {(boxRef, style) => (
           <div
             ref={boxRef}
             role="menu"
+            {...containerProps}
             style={{
               transformOrigin: `${below ? "top" : "bottom"} ${align === "start" ? "left" : "right"}`,
               ...style,
             }}
             className={cn(
-              "absolute z-50 max-w-[calc(100vw-2rem)] rounded-xl border border-border bg-popover p-1 text-popover-foreground shadow-[0_12px_32px_-12px_rgb(0_0_0/0.22)]",
+              "absolute z-50 max-w-[calc(100vw-2rem)] rounded-[1.25rem] bg-popover p-1.5 text-popover-foreground",
+              TRAY_RING,
+              RAISED_SHADOW,
               below ? "top-full mt-2" : "bottom-full mb-2",
               align === "start" ? "left-0" : "right-0",
               width,
             )}
           >
+            <span aria-hidden ref={pillRef} className={HOVER_PILL} />
             {children}
           </div>
         )}
@@ -805,14 +917,12 @@ function MenuRow({
       aria-checked={role === "menuitemradio" ? !!active : undefined}
       disabled={disabled}
       onClick={onClick}
+      data-pill
       className={cn(
-        "flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[13px] font-medium transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-40",
+        "relative z-10 flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-[13px] font-medium cursor-pointer disabled:cursor-not-allowed disabled:opacity-40",
+        HOVER_T,
         FOCUS,
-        danger
-          ? "text-rose-600 hover:bg-rose-500/10 dark:text-rose-400"
-          : active
-            ? theme.lightBg
-            : "text-foreground hover:bg-muted",
+        danger ? "text-rose-600 dark:text-rose-400" : active ? theme.lightBg : "text-foreground",
       )}
     >
       {icon && <span className="shrink-0 opacity-70">{icon}</span>}
@@ -855,7 +965,7 @@ function Markdown({ text }: { text: string }) {
       while (i < lines.length && !lines[i].startsWith("```")) code.push(lines[i++]);
       i++;
       out.push(
-        <pre key={n++} className="my-3 overflow-x-auto rounded-xl border border-border bg-muted/60 p-3.5 font-mono text-[12.5px] leading-relaxed text-foreground">
+        <pre key={n++} className={cn("my-3 overflow-x-auto rounded-2xl p-3.5 font-mono text-[12.5px] leading-relaxed text-foreground", WELL)}>
           {code.join("\n")}
         </pre>,
       );
@@ -926,7 +1036,7 @@ function GeneratedImage({ seed }: { seed: string }) {
     <div
       role="img"
       aria-label="Generated image preview"
-      className="relative mt-3 aspect-[4/3] w-full max-w-sm overflow-hidden rounded-2xl border border-border shadow-[0_1px_2px_rgb(0_0_0/0.04)]"
+      className={cn("relative mt-3 aspect-[4/3] w-full max-w-sm overflow-hidden rounded-[1.25rem]", SURFACE_SHADOW)}
       style={{
         backgroundImage: `radial-gradient(120% 90% at 20% 15%, hsl(${a} 85% 72%), transparent 60%), radial-gradient(90% 80% at 85% 30%, hsl(${b} 80% 62%), transparent 62%), radial-gradient(110% 90% at 55% 105%, hsl(${c} 70% 40%), transparent 65%), linear-gradient(160deg, hsl(${a} 40% 18%), hsl(${c} 45% 12%))`,
       }}
@@ -1044,6 +1154,9 @@ export default function AIChatWorkspace({
   className?: string;
 }) {
   const { theme, vars } = useAccent(color);
+  // The accent as a solid fill (with its text colour), and as a bare bar.
+  const accentSolid = theme.primaryBg.split(" ").filter((c) => !c.includes("hover:")).join(" ");
+  const accentBar = theme.primaryBg.split(" ").filter((c) => /^(dark:)?bg-/.test(c)).join(" ");
 
   // ---- threads and messages ----
   const [chats, setChats] = useState<WorkspaceThread[]>(() => [...chatHistory]);
@@ -1152,6 +1265,15 @@ export default function AIChatWorkspace({
     [activeChatId, messagesMap, activeThread],
   );
   const isEmptyScreen = view === "chat" && activeChatId === null;
+
+  // Messages already in a thread when it opens arrive staggered; ones that
+  // come after arrive at once.
+  const [cohort, setCohort] = useState(() => ({
+    chatId: activeChatId,
+    ids: new Set(activeMessages.map((m) => m.id)),
+  }));
+  if (cohort.chatId !== activeChatId)
+    setCohort({ chatId: activeChatId, ids: new Set(activeMessages.map((m) => m.id)) });
 
   const voice = useVoiceInput(
     useCallback((transcript: string) => setInputValue(transcript), []),
@@ -1664,8 +1786,25 @@ export default function AIChatWorkspace({
     return acc;
   }, []);
 
+  // Sidebar rows arrive in order; a hover pill follows the pointer and an
+  // active pill marks the open row, each sliding instead of jumping.
+  const rowOrder = new Map(groups.flatMap((g) => g.items).map((c, i) => [c.id, i] as const));
+  const navRef = useRef<HTMLElement>(null);
+  const tabsRef = useRef<HTMLDivElement>(null);
+  const navRect = useActiveRow(navRef, [view, collapsed]);
+  const listRect = useActiveRow(historyRef, [chats, view, activeChatId, editingChatId, collapsed]);
+  const navHover = useHoverPill<HTMLElement>();
+  const listHover = useHoverPill<HTMLDivElement>();
+  const tabsHover = useHoverPill<HTMLDivElement>();
+  const hideListHover = listHover.hide;
+  // The hover pill must not stay on a row that has been removed or reordered.
+  useEffect(() => {
+    hideListHover();
+  }, [chats, hideListHover]);
+
   const categories = ["All", ...Array.from(new Set(templates.map((t) => t.category).filter(Boolean) as string[]))];
   const visibleTemplates = templates.filter((t) => templateFilter === "All" || t.category === templateFilter);
+  const tabsRect = useActiveRow(tabsRef, [view, templateFilter]);
 
   const connectedCount = connectors.filter((c) => connectorState[c.id] === "connected").length;
   const stripText = !isPro
@@ -1714,7 +1853,8 @@ export default function AIChatWorkspace({
 
   const iconBtn = (extra?: string) =>
     cn(
-      "inline-flex shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors cursor-pointer",
+      "inline-flex shrink-0 items-center justify-center rounded-full text-muted-foreground cursor-pointer",
+      HOVER_T,
       FOCUS,
       extra,
     );
@@ -1745,7 +1885,8 @@ export default function AIChatWorkspace({
           if (e.dataTransfer.files.length) addFiles(e.dataTransfer.files);
         }}
         className={cn(
-          "relative rounded-2xl border border-border/60 bg-card dark:bg-black shadow-[0_1px_2px_rgb(0_0_0/0.03),0_10px_28px_-14px_rgb(0_0_0/0.14)] transition-shadow",
+          "relative rounded-[1.5rem] transition-shadow duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+          WELL,
           theme.ring,
           isDragging && cn("ring-2", theme.inputBorder),
         )}
@@ -1771,7 +1912,7 @@ export default function AIChatWorkspace({
               ref={ref}
               style={style}
               className={cn(
-                "pointer-events-none absolute inset-0 z-20 flex items-center justify-center gap-2 rounded-2xl border-2 border-dashed bg-card/85 text-sm font-semibold backdrop-blur-sm",
+                "pointer-events-none absolute inset-0 z-20 flex items-center justify-center gap-2 rounded-[1.5rem] border-2 border-dashed bg-card/85 text-sm font-semibold backdrop-blur-sm",
                 theme.inputBorder,
                 theme.primaryText,
               )}
@@ -1802,7 +1943,9 @@ export default function AIChatWorkspace({
               type="button"
               onClick={() => openView("knowledge")}
               className={cn(
-                "mb-1 inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/50 px-2.5 py-1 text-[11px] font-medium text-muted-foreground transition-colors hover:text-foreground cursor-pointer",
+                "mb-1 inline-flex items-center gap-1.5 rounded-full bg-card px-2.5 py-1 text-[11px] font-medium text-muted-foreground hover:text-foreground cursor-pointer",
+                SURFACE_SHADOW,
+                PRESS,
                 FOCUS,
               )}
             >
@@ -1852,7 +1995,7 @@ export default function AIChatWorkspace({
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-2 px-3 pb-3 pt-1">
-          <div className="flex min-w-0 items-center gap-0.5 rounded-xl bg-muted/70 p-1">
+          <div className={cn("flex min-w-0 items-center gap-0.5 rounded-full bg-card p-1", SURFACE_SHADOW)}>
             <Popover
               open={openMenu === "model"}
               onOpenChange={(o) => setOpenMenu(o ? "model" : null)}
@@ -1868,15 +2011,19 @@ export default function AIChatWorkspace({
                   aria-label={`Model: ${selectedModel.name}`}
                   title="Choose a model"
                   className={cn(
-                    "relative flex h-8 min-w-0 max-w-[132px] items-center gap-1.5 rounded-lg px-2 text-xs font-semibold transition-colors cursor-pointer sm:max-w-[176px]",
+                    "relative flex h-8 min-w-0 max-w-[132px] items-center gap-1.5 rounded-full px-2.5 text-xs font-semibold cursor-pointer sm:max-w-[176px]",
+                    PRESS,
                     FOCUS,
-                    tierLook ? tierLook.pill : open ? "bg-card dark:bg-black text-foreground" : "text-foreground hover:bg-card",
+                    tierLook ? tierLook.pill : open ? cn(WELL, "text-foreground") : "text-foreground hover:bg-[#F7F7F6] dark:hover:bg-background/50",
                   )}
                 >
                   {tierFx > 0 && tierLook && <tierLook.PillFlash key={tierFx} />}
                   {tierLook && <tierLook.Icon key={tierFx} className={cn("size-3.5 shrink-0", tierFx > 0 && tierLook.iconPop)} />}
                   <span className="truncate">{selectedModel.name}</span>
-                  <ChevronDown className={cn("size-3.5 shrink-0 text-muted-foreground transition-transform duration-200", open && "rotate-180")} />
+                  <ChevronDown
+                    animated={false}
+                    className={cn("size-3.5 shrink-0 text-muted-foreground transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none", open && "rotate-180")}
+                  />
                 </button>
               )}
             >
@@ -1897,7 +2044,7 @@ export default function AIChatWorkspace({
                 );
               })}
             </Popover>
-            <span aria-hidden className="mx-0.5 h-4 w-px shrink-0 bg-border" />
+            <span aria-hidden className="mx-0.5 h-4 w-px shrink-0 bg-foreground/10" />
             <button
               type="button"
               aria-pressed={modes.research}
@@ -1905,7 +2052,7 @@ export default function AIChatWorkspace({
               title="Research: plan, read across sources and write a cited report"
               onClick={() => toggleMode("research")}
               className={iconBtn(
-                cn("size-8", modes.research ? theme.lightBg : "hover:bg-card hover:text-foreground"),
+                cn("size-8", modes.research ? theme.lightBg : "hover:bg-[#F7F7F6] hover:text-foreground dark:hover:bg-background/50"),
               )}
             >
               <Atom className="size-4" />
@@ -1917,7 +2064,7 @@ export default function AIChatWorkspace({
               title="Create an image"
               onClick={() => toggleMode("image")}
               className={iconBtn(
-                cn("size-8", modes.image ? theme.lightBg : "hover:bg-card hover:text-foreground"),
+                cn("size-8", modes.image ? theme.lightBg : "hover:bg-[#F7F7F6] hover:text-foreground dark:hover:bg-background/50"),
               )}
             >
               <ImageIcon className="size-4" />
@@ -1929,7 +2076,7 @@ export default function AIChatWorkspace({
               title="Show the reasoning behind the answer"
               onClick={() => toggleMode("reasoning")}
               className={iconBtn(
-                cn("size-8", modes.reasoning ? theme.lightBg : "hover:bg-card hover:text-foreground"),
+                cn("size-8", modes.reasoning ? theme.lightBg : "hover:bg-[#F7F7F6] hover:text-foreground dark:hover:bg-background/50"),
               )}
             >
               <Lightbulb className="size-4" />
@@ -2017,12 +2164,12 @@ export default function AIChatWorkspace({
               className={iconBtn(
                 cn(
                   "relative size-8",
-                  voice.isListening ? cn("shadow-[0_1px_2px_rgb(0_0_0/0.04)]", theme.primaryBg) : theme.primaryHover,
+                  voice.isListening ? cn("shadow-[0_8px_18px_-10px]", theme.shadow, theme.primaryBg) : theme.primaryHover,
                 ),
               )}
             >
               {voice.isListening && (
-                <span className={cn("absolute inset-0 animate-ping rounded-lg opacity-40", theme.primaryBg)} />
+                <span className={cn("absolute inset-0 animate-ping rounded-full opacity-40 motion-reduce:animate-none", theme.primaryBg)} />
               )}
               <AudioLines className="relative size-4" />
             </button>
@@ -2034,8 +2181,10 @@ export default function AIChatWorkspace({
                 aria-label="Stop generating"
                 title="Stop generating"
                 className={cn(
-                  "ml-1 inline-flex size-9 items-center justify-center rounded-full shadow-[0_1px_2px_rgb(0_0_0/0.04)] transition-transform active:scale-95 cursor-pointer",
+                  "ml-1 inline-flex size-9 items-center justify-center rounded-full shadow-[0_10px_22px_-12px] cursor-pointer",
+                  PRESS,
                   FOCUS,
+                  theme.shadow,
                   theme.primaryBg,
                 )}
               >
@@ -2048,8 +2197,10 @@ export default function AIChatWorkspace({
                 aria-label="Send message"
                 title={isUploading ? "Waiting for uploads to finish" : "Send message"}
                 className={cn(
-                  "ml-1 inline-flex size-9 items-center justify-center rounded-full shadow-[0_1px_2px_rgb(0_0_0/0.04)] transition-all hover:scale-105 active:scale-95 disabled:opacity-70 disabled:saturate-50 disabled:hover:scale-100 cursor-pointer disabled:cursor-not-allowed",
+                  "ml-1 inline-flex size-9 items-center justify-center rounded-full shadow-[0_10px_22px_-12px] hover:scale-105 disabled:opacity-70 disabled:saturate-50 disabled:shadow-none disabled:hover:scale-100 cursor-pointer disabled:cursor-not-allowed",
+                  PRESS,
                   FOCUS,
+                  theme.shadow,
                   theme.primaryBg,
                 )}
               >
@@ -2059,13 +2210,14 @@ export default function AIChatWorkspace({
           </div>
         </div>
 
-        <div className="rounded-b-2xl border-t border-border bg-muted/40">
+        <div className="rounded-b-[1.5rem] bg-[#F1F1EF] dark:bg-background/70">
           <button
             type="button"
             onClick={() => setStripOpen((o) => !o)}
             aria-expanded={stripOpen}
             className={cn(
-              "flex h-10 w-full items-center gap-3 rounded-b-2xl px-4 text-[12.5px] text-muted-foreground transition-colors hover:text-foreground cursor-pointer",
+              "flex h-10 w-full items-center gap-3 rounded-b-[1.5rem] px-4 text-[12.5px] text-muted-foreground hover:text-foreground cursor-pointer",
+              HOVER_T,
               FOCUS,
             )}
           >
@@ -2075,7 +2227,10 @@ export default function AIChatWorkspace({
                 <ConnectorBadge key={c.id} connector={c} size="size-[22px]" className="opacity-95" />
               ))}
             </span>
-            <ChevronRight className={cn("size-4 shrink-0 transition-transform duration-200", stripOpen && "rotate-90")} />
+            <ChevronRight
+              animated={false}
+              className={cn("size-4 shrink-0 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none", stripOpen && "rotate-90")}
+            />
           </button>
           <Presence
             show={stripOpen}
@@ -2089,7 +2244,7 @@ export default function AIChatWorkspace({
               <div ref={ref} style={style} className="overflow-hidden">
                 <div className="max-h-[216px] space-y-0.5 overflow-y-auto px-2 pb-2">
                   {!isPro && (
-                    <div className="mb-1 flex items-center justify-between gap-3 rounded-lg bg-card dark:bg-black px-3 py-2.5">
+                    <div className={cn("mb-1 flex items-center justify-between gap-3 rounded-2xl bg-card px-3 py-2.5", SURFACE_SHADOW)}>
                       <p className="text-xs text-muted-foreground">Linking apps is part of Pro.</p>
                       <button
                         type="button"
@@ -2103,7 +2258,7 @@ export default function AIChatWorkspace({
                   {connectors.map((c) => {
                     const state = connectorState[c.id];
                     return (
-                      <div key={c.id} className="flex items-center gap-3 rounded-lg px-2.5 py-2 hover:bg-card/70">
+                      <div key={c.id} className={cn("flex items-center gap-3 rounded-2xl px-2.5 py-2 hover:bg-card/70", HOVER_T)}>
                         <ConnectorBadge connector={c} size="size-7" />
                         <div className="min-w-0 flex-1 leading-tight">
                           <p className="truncate text-[13px] font-medium text-foreground">{c.label}</p>
@@ -2135,7 +2290,9 @@ export default function AIChatWorkspace({
                             disabled={state === "connecting"}
                             onClick={() => connect(c)}
                             className={cn(
-                              "inline-flex min-w-[72px] items-center justify-center gap-1.5 rounded-md border border-border bg-card dark:bg-black px-2.5 py-1 text-[11.5px] font-semibold text-foreground transition-colors hover:bg-muted disabled:opacity-70 cursor-pointer",
+                              "inline-flex min-w-[72px] items-center justify-center gap-1.5 rounded-full bg-card px-3 py-1 text-[11.5px] font-semibold text-foreground hover:bg-[#F7F7F6] disabled:opacity-70 cursor-pointer",
+                              SURFACE_SHADOW,
+                              PRESS,
                               FOCUS,
                             )}
                           >
@@ -2178,7 +2335,7 @@ export default function AIChatWorkspace({
               <span
                 className={cn(
                   "flex size-4 shrink-0 items-center justify-center rounded-full",
-                  done ? theme.lightBg : "border border-border",
+                  done ? theme.lightBg : "bg-foreground/10",
                 )}
               >
                 {done ? (
@@ -2197,17 +2354,18 @@ export default function AIChatWorkspace({
   const messageView = (msg: Msg, index: number) => {
     const isUser = msg.role === "user";
     const isLast = index === activeMessages.length - 1;
+    const delay = cohort.ids.has(msg.id) ? Math.min(index, 6) * 0.07 : 0;
     if (isUser) {
       return (
-        <div key={msg.id} className="flex justify-end">
+        <div key={msg.id} {...arrive(delay, "flex justify-end")}>
           <div className="flex max-w-[88%] flex-col items-end gap-1.5 sm:max-w-[75%]">
             {msg.attachments && msg.attachments.length > 0 && (
               <div className="flex flex-wrap justify-end gap-2">
                 {msg.attachments.map((file) =>
                   file.previewUrl && file.type.startsWith("image/") ? (
-                    <img key={file.id} src={file.previewUrl} alt={file.name} className="h-24 max-w-[180px] rounded-xl border border-border object-cover" />
+                    <img key={file.id} src={file.previewUrl} alt={file.name} className={cn("h-24 max-w-[180px] rounded-2xl object-cover", SURFACE_SHADOW)} />
                   ) : (
-                    <div key={file.id} className="flex max-w-[220px] items-center gap-2 rounded-xl border border-border bg-card dark:bg-black px-3 py-2 text-xs">
+                    <div key={file.id} className={cn("flex max-w-[220px] items-center gap-2 rounded-2xl px-3 py-2 text-xs", WELL)}>
                       <FileText className="size-4 shrink-0 text-muted-foreground" />
                       <span className="truncate font-semibold">{file.name}</span>
                       <span className="shrink-0 text-muted-foreground">{formatBytes(file.size)}</span>
@@ -2217,7 +2375,7 @@ export default function AIChatWorkspace({
               </div>
             )}
             {msg.content && (
-              <div className="whitespace-pre-wrap rounded-2xl rounded-br-md bg-muted px-4 py-2.5 text-[14.5px] leading-relaxed text-foreground">
+              <div className={cn("whitespace-pre-wrap rounded-[1.25rem] rounded-br-md px-4 py-2.5 text-[14.5px] leading-relaxed shadow-[0_10px_24px_-14px]", theme.shadow, accentSolid)}>
                 {msg.content}
               </div>
             )}
@@ -2229,10 +2387,11 @@ export default function AIChatWorkspace({
 
     const working = msg.phase === "thinking" || msg.phase === "streaming";
     return (
-      <div key={msg.id} className="group/msg flex gap-3">
+      <div key={msg.id} {...arrive(delay, "group/msg flex gap-3")}>
         <span
           className={cn(
-            "mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br shadow-[0_1px_2px_rgb(0_0_0/0.04)]",
+            "mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br shadow-[0_8px_16px_-8px]",
+            theme.shadow,
             theme.gradient,
             theme.primaryBg.split(" ").filter((c) => c.startsWith("text-") || c.startsWith("dark:text-")).join(" ") || "text-primary-foreground",
           )}
@@ -2256,7 +2415,7 @@ export default function AIChatWorkspace({
             </div>
           )}
           {msg.thought && (
-            <details className="mb-3 rounded-xl border border-border bg-muted/40 px-3.5 py-2.5 text-[13px] text-muted-foreground">
+            <details className={cn("mb-3 rounded-2xl px-3.5 py-2.5 text-[13px] text-muted-foreground", WELL)}>
               <summary className="cursor-pointer select-none font-medium text-foreground/80">Reasoning</summary>
               <p className="mt-2 whitespace-pre-line leading-relaxed">{msg.thought}</p>
             </details>
@@ -2279,7 +2438,7 @@ export default function AIChatWorkspace({
                 <span
                   key={s.id}
                   title={s.title}
-                  className="inline-flex max-w-[200px] items-center gap-1.5 rounded-full border border-border bg-card dark:bg-black px-2.5 py-1 text-[11.5px] text-muted-foreground"
+                  className={cn("inline-flex max-w-[200px] items-center gap-1.5 rounded-full px-2.5 py-1 text-[11.5px] text-muted-foreground", WELL)}
                 >
                   <span className={cn("flex size-4 items-center justify-center rounded-full text-[9px] font-semibold", theme.lightBg)}>{i + 1}</span>
                   <span className="truncate">{s.host}</span>
@@ -2296,7 +2455,7 @@ export default function AIChatWorkspace({
                 </span>
               )}
               {msg.content && (
-                <button type="button" aria-label="Copy reply" title="Copy" onClick={() => copyText(msg.content, "Reply copied")} className={iconBtn("size-7 hover:bg-muted hover:text-foreground")}>
+                <button type="button" aria-label="Copy reply" title="Copy" onClick={() => copyText(msg.content, "Reply copied")} className={iconBtn("size-7 hover:bg-foreground/[0.06] hover:text-foreground")}>
                   <Copy className="size-3.5" />
                 </button>
               )}
@@ -2308,7 +2467,7 @@ export default function AIChatWorkspace({
                     aria-pressed={msg.feedback === "up"}
                     title="Good reply"
                     onClick={() => activeChatId !== null && patchMessage(activeChatId, msg.id, { feedback: msg.feedback === "up" ? null : "up" })}
-                    className={iconBtn(cn("size-7 hover:bg-muted", msg.feedback === "up" ? "text-emerald-600 dark:text-emerald-400" : "hover:text-foreground"))}
+                    className={iconBtn(cn("size-7 hover:bg-foreground/[0.06]", msg.feedback === "up" ? "text-emerald-600 dark:text-emerald-400" : "hover:text-foreground"))}
                   >
                     <ThumbsUp className="size-3.5" />
                   </button>
@@ -2318,12 +2477,12 @@ export default function AIChatWorkspace({
                     aria-pressed={msg.feedback === "down"}
                     title="Bad reply"
                     onClick={() => activeChatId !== null && patchMessage(activeChatId, msg.id, { feedback: msg.feedback === "down" ? null : "down" })}
-                    className={iconBtn(cn("size-7 hover:bg-muted", msg.feedback === "down" ? "text-rose-600 dark:text-rose-400" : "hover:text-foreground"))}
+                    className={iconBtn(cn("size-7 hover:bg-foreground/[0.06]", msg.feedback === "down" ? "text-rose-600 dark:text-rose-400" : "hover:text-foreground"))}
                   >
                     <ThumbsDown className="size-3.5" />
                   </button>
                   {isLast && (
-                    <button type="button" aria-label="Regenerate" title="Regenerate" disabled={isReplying} onClick={() => regenerate(index)} className={iconBtn("size-7 hover:bg-muted hover:text-foreground disabled:opacity-40")}>
+                    <button type="button" aria-label="Regenerate" title="Regenerate" disabled={isReplying} onClick={() => regenerate(index)} className={iconBtn("size-7 hover:bg-foreground/[0.06] hover:text-foreground disabled:opacity-40")}>
                       <RefreshCw className="size-3.5" />
                     </button>
                   )}
@@ -2338,22 +2497,30 @@ export default function AIChatWorkspace({
 
   const cardGrid = (cards: readonly WorkspaceCard[], large = false) => (
     <div className={cn("grid gap-3", large ? "sm:grid-cols-2 xl:grid-cols-3" : "sm:grid-cols-3")}>
-      {cards.map((card) => (
+      {cards.map((card, i) => (
         <button
           key={card.id}
           type="button"
           onClick={() => pickCard(card)}
-          className={cn(
-            "group flex flex-col items-start gap-2 rounded-xl border border-border bg-muted/30 text-left transition-colors hover:border-foreground/20 hover:bg-muted/60 cursor-pointer",
-            FOCUS,
-            large ? "p-4" : "p-3.5",
+          {...arrive(
+            0.14 + Math.min(i, 8) * 0.05,
+            cn(
+              "group flex flex-col items-start gap-2 rounded-[1.25rem] text-left cursor-pointer",
+              WELL,
+              WELL_HOVER,
+              PRESS,
+              FOCUS,
+              large ? "p-4" : "p-3.5",
+            ),
           )}
         >
           {large && card.icon && (
-            <span className={cn("mb-1 flex size-9 items-center justify-center rounded-lg", theme.lightBg)}>{card.icon}</span>
+            <span className={cn("mb-1 flex size-9 items-center justify-center rounded-full bg-card", SURFACE_SHADOW, theme.primaryText)}>
+              {card.icon}
+            </span>
           )}
           <span className="flex items-center gap-2 text-[13px] font-semibold text-foreground">
-            {!large && card.icon && <span className="text-muted-foreground transition-colors group-hover:text-foreground">{card.icon}</span>}
+            {!large && card.icon && <span className={cn("text-muted-foreground group-hover:text-foreground", HOVER_T)}>{card.icon}</span>}
             {card.title}
           </span>
           <span className="text-[12px] leading-snug text-muted-foreground">{card.description}</span>
@@ -2366,19 +2533,19 @@ export default function AIChatWorkspace({
     <div className="flex-1 overflow-y-auto px-5 py-8 sm:px-10">
       <div className="mx-auto max-w-4xl">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-          <div>
+          <div {...arrive(0.04)}>
             <h2 className="text-2xl font-medium tracking-tight text-foreground">{title}</h2>
             <p className="mt-1 max-w-xl text-sm text-muted-foreground">{subtitle}</p>
           </div>
           {action}
         </div>
-        {body}
+        <div {...arrive(0.1)}>{body}</div>
       </div>
     </div>
   );
 
   const footer = (
-    <div className="relative flex shrink-0 flex-col items-center gap-2 px-4 pb-3 pt-2 sm:flex-row sm:justify-center sm:px-16">
+    <div {...arrive(0.4, "relative flex shrink-0 flex-col items-center gap-2 px-4 pb-3 pt-2 sm:flex-row sm:justify-center sm:px-16")}>
       <p className="text-center text-[11px] leading-snug text-muted-foreground">
         {brandName} can be wrong, so check anything important. Read the{" "}
         {footerLinkHref ? (
@@ -2406,7 +2573,9 @@ export default function AIChatWorkspace({
               aria-label={`Reply language: ${language.label}`}
               title={`Reply language: ${language.label}`}
               className={cn(
-                "inline-flex size-9 items-center justify-center rounded-full border border-border bg-card dark:bg-black text-foreground/80 shadow-[0_1px_2px_rgb(0_0_0/0.04)] transition-colors hover:bg-muted cursor-pointer",
+                "inline-flex size-9 items-center justify-center rounded-full bg-card text-foreground/80 hover:bg-[#F7F7F6] cursor-pointer dark:hover:bg-background/50",
+                PRESS,
+                SURFACE_SHADOW,
                 FOCUS,
                 open && "bg-muted",
               )}
@@ -2437,7 +2606,9 @@ export default function AIChatWorkspace({
               aria-label="Help and shortcuts"
               title="Help and shortcuts"
               className={cn(
-                "inline-flex size-9 items-center justify-center rounded-full border border-border bg-card dark:bg-black text-foreground/80 shadow-[0_1px_2px_rgb(0_0_0/0.04)] transition-colors hover:bg-muted cursor-pointer",
+                "inline-flex size-9 items-center justify-center rounded-full bg-card text-foreground/80 hover:bg-[#F7F7F6] cursor-pointer dark:hover:bg-background/50",
+                PRESS,
+                SURFACE_SHADOW,
                 FOCUS,
                 open && "bg-muted",
               )}
@@ -2459,7 +2630,7 @@ export default function AIChatWorkspace({
           ).map(([keys, what]) => (
             <div key={what} className="flex items-center justify-between gap-3 rounded-lg px-2.5 py-1.5 text-[12.5px]">
               <span className="text-muted-foreground">{what}</span>
-              <kbd className="shrink-0 rounded-md border border-border bg-muted px-1.5 py-0.5 font-sans text-[11px] font-medium text-foreground">{keys}</kbd>
+              <kbd className={cn("shrink-0 rounded-md bg-card px-1.5 py-0.5 font-sans text-[11px] font-medium text-foreground", SURFACE_SHADOW)}>{keys}</kbd>
             </div>
           ))}
         </Popover>
@@ -2476,7 +2647,8 @@ export default function AIChatWorkspace({
       onKeyDown={onRootKeyDown}
       style={{ ...vars, ...(radius ? ({ "--ws-r": radius } as React.CSSProperties) : null) }}
       className={cn(
-        "relative isolate flex h-[680px] w-full max-w-full overflow-hidden rounded-[var(--ws-r,12px)] bg-muted/70 p-2 font-sans text-foreground [contain:paint] sm:h-[760px]",
+        "relative isolate flex h-[680px] w-full max-w-full overflow-hidden rounded-[var(--ws-r,12px)] p-2 font-sans text-foreground [contain:paint] sm:h-[760px]",
+        WELL,
         className,
       )}
     >
@@ -2498,15 +2670,15 @@ export default function AIChatWorkspace({
         aria-label="Sidebar"
         className={cn(
           "shrink-0 transition-[width,opacity,translate,visibility] duration-300 ease-out motion-reduce:transition-none",
-          "max-lg:absolute max-lg:inset-y-2 max-lg:left-2 max-lg:z-30 max-lg:w-[272px] max-lg:rounded-2xl max-lg:border max-lg:border-border max-lg:bg-background max-lg:shadow-[0_12px_32px_-12px_rgb(0_0_0/0.22)]",
+          "max-lg:absolute max-lg:inset-y-2 max-lg:left-2 max-lg:z-30 max-lg:w-[272px] max-lg:rounded-[1.25rem] max-lg:bg-[#F7F7F6] max-lg:ring-1 max-lg:ring-foreground/[0.05] max-lg:shadow-[0_24px_48px_-24px_rgb(0_0_0/0.28)] dark:max-lg:bg-background",
           mobileOpen
-            ? "max-lg:translate-x-0 max-lg:duration-500 max-lg:ease-[cubic-bezier(0.32,0.72,0,1)]"
+            ? "max-lg:translate-x-0 max-lg:duration-700 max-lg:ease-[cubic-bezier(0.22,1,0.36,1)]"
             : "max-lg:invisible max-lg:-translate-x-[115%] max-lg:duration-300",
           collapsed ? "lg:invisible lg:w-0 lg:overflow-hidden lg:opacity-0" : "lg:w-[248px]",
         )}
       >
         <div className="flex h-full w-full flex-col lg:w-[248px]">
-          <div className="flex items-center justify-between px-3 pb-3 pt-2">
+          <div {...arrive(0, "flex items-center justify-between px-3 pb-3 pt-2")}>
             <div className="flex min-w-0 items-center gap-2">
               {mark(cn("size-7 shrink-0", theme.primaryText))}
               <span className="truncate text-[19px] font-semibold tracking-tight text-foreground">{brandName}</span>
@@ -2516,27 +2688,27 @@ export default function AIChatWorkspace({
               onClick={() => (window.matchMedia("(min-width: 1024px)").matches ? setCollapsed(true) : setMobileOpen(false))}
               aria-label="Collapse sidebar"
               title="Collapse sidebar"
-              className={iconBtn("size-8 border border-border bg-background hover:text-foreground")}
+              className={iconBtn(cn("size-8 bg-card hover:text-foreground dark:bg-background", SURFACE_SHADOW, "active:scale-[0.96]"))}
             >
               <PanelLeftClose className="size-4" />
             </button>
           </div>
-          <div className="mx-3 h-px bg-border" />
 
-          <div className="px-3 pt-3.5">
+          <div {...arrive(0.06, "px-3 pt-2")}>
             <button
               type="button"
               onClick={newChat}
               className={cn(
-                "flex h-10 w-full items-center gap-2 rounded-xl px-3 text-[13px] font-semibold shadow-[0_1px_2px_rgb(0_0_0/0.04)] transition-transform active:scale-[0.98] cursor-pointer",
+                "flex h-10 w-full items-center gap-2 rounded-full px-4 text-[13px] font-semibold shadow-[0_10px_22px_-12px] cursor-pointer",
+                PRESS,
                 FOCUS,
-                theme.primaryBg,
                 theme.shadow,
+                theme.primaryBg,
               )}
             >
               <Plus className="size-4" />
               New chat
-              <span className="ml-auto flex items-center gap-0.5 rounded-md bg-white/20 px-1.5 py-0.5 text-[10.5px] font-medium">
+              <span className="ml-auto flex items-center gap-0.5 rounded-full bg-white/20 px-2 py-0.5 text-[10.5px] font-medium">
                 <span aria-hidden>{isMac ? "⌘" : "Ctrl"}</span>
                 <span aria-hidden>N</span>
                 <span className="sr-only">{isMac ? "Command" : "Control"} N</span>
@@ -2544,28 +2716,34 @@ export default function AIChatWorkspace({
             </button>
           </div>
 
-          <nav className="space-y-0.5 px-3 pt-3.5" aria-label="Workspace">
+          <nav ref={navRef} {...navHover.containerProps} className="relative px-3 pt-3.5" aria-label="Workspace">
+            <ActivePill rect={navRect} delay={0.16} bar={accentBar} />
+            <span aria-hidden ref={navHover.pillRef} className={HOVER_PILL} />
             {(
               [
                 ["explore", "Discover", <Compass key="i" className="size-4" />],
                 ["knowledge", "Library", <Waypoints key="i" className="size-4" />],
                 ["templates", "Templates", <Box key="i" className="size-4" />],
               ] as const
-            ).map(([id, label, icon]) => (
+            ).map(([id, label, icon], i) => (
               <button
                 key={id}
                 type="button"
+                data-pill
+                data-active-row={view === id ? "" : undefined}
                 onClick={() => openView(id)}
                 aria-current={view === id ? "page" : undefined}
-                className={cn(
-                  "flex h-9 w-full items-center gap-2.5 rounded-lg px-2.5 text-[13px] font-medium transition-colors cursor-pointer",
-                  FOCUS,
-                  view === id
-                    ? "bg-card font-medium text-foreground ring-1 ring-border/60 shadow-[0_1px_2px_rgb(0_0_0/0.03)]"
-                    : "text-foreground/75 hover:bg-background/60 hover:text-foreground",
+                {...arrive(
+                  0.1 + i * 0.05,
+                  cn(
+                    "relative z-10 flex h-9 w-full items-center gap-2.5 rounded-xl px-3 text-[13px] font-medium cursor-pointer",
+                    HOVER_T,
+                    FOCUS,
+                    view === id ? "text-foreground" : "text-foreground/70 hover:text-foreground",
+                  ),
                 )}
               >
-                <span className="text-muted-foreground">{icon}</span>
+                <span className={cn(HOVER_T, view === id ? theme.primaryText : "text-muted-foreground")}>{icon}</span>
                 <span className="truncate">{label}</span>
               </button>
             ))}
@@ -2573,22 +2751,25 @@ export default function AIChatWorkspace({
 
           <div
             ref={historyRef}
+            {...listHover.containerProps}
             onScroll={measureEdges}
             style={(() => {
               const mask = `linear-gradient(to bottom, ${edge.top ? "transparent 0, black 28px" : "black 0"}, ${edge.bottom ? "black calc(100% - 28px), transparent 100%" : "black 100%"})`;
               return { maskImage: mask, WebkitMaskImage: mask };
             })()}
-            className="mt-1 min-h-0 flex-1 overflow-y-auto px-3 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+            className="relative mt-1 min-h-0 flex-1 overflow-y-auto px-3 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
           >
+            <ActivePill rect={listRect} delay={0.2} bar={accentBar} />
+            <span aria-hidden ref={listHover.pillRef} className={HOVER_PILL} />
             <div>
             {groups.length === 0 && (
-              <p className="px-2.5 pt-5 text-xs leading-relaxed text-muted-foreground">
+              <p {...arrive(0.15, "px-3 pt-5 text-xs leading-relaxed text-muted-foreground")}>
                 Chats show up here after your first message.
               </p>
             )}
             {groups.map((group) => (
               <div key={group.label}>
-                <p className="px-2.5 pb-1.5 pt-4 text-[10.5px] font-medium uppercase tracking-wide text-muted-foreground/80">
+                <p {...arrive(0.14, "px-3 pb-1.5 pt-4 text-[10.5px] font-medium uppercase tracking-wide text-muted-foreground/80")}>
                   {group.label}
                 </p>
                 <div className="space-y-px">
@@ -2596,7 +2777,7 @@ export default function AIChatWorkspace({
                     const isActive = view === "chat" && activeChatId === chat.id;
                     const isEditing = editingChatId === chat.id;
                     return isEditing ? (
-                      <div key={chat.id} className="flex items-center gap-1.5 rounded-lg bg-background px-2 py-1.5 ring-1 ring-border">
+                      <div key={chat.id} className={cn("relative z-10 flex items-center gap-1.5 rounded-xl bg-card px-2 py-1.5", SURFACE_SHADOW)}>
                         <input
                           autoFocus
                           value={editTitle}
@@ -2606,7 +2787,7 @@ export default function AIChatWorkspace({
                             if (e.key === "Enter") saveEdit(chat.id);
                             if (e.key === "Escape") setEditingChatId(null);
                           }}
-                          className={cn("min-w-0 flex-1 rounded border bg-background px-1.5 py-0.5 text-xs text-foreground outline-none", theme.inputBorder, theme.focusRing)}
+                          className={cn("min-w-0 flex-1 rounded-lg px-2 py-0.5 text-xs text-foreground outline-none focus:ring-2", WELL, theme.focusRing)}
                         />
                         <button type="button" aria-label="Save title" onClick={() => saveEdit(chat.id)} className="cursor-pointer text-emerald-600 dark:text-emerald-400"><Check className="size-4" /></button>
                         <button type="button" aria-label="Cancel rename" onClick={() => setEditingChatId(null)} className="cursor-pointer text-muted-foreground"><X className="size-4" /></button>
@@ -2614,20 +2795,26 @@ export default function AIChatWorkspace({
                     ) : (
                       <div
                         key={chat.id}
-                        className={cn(
-                          "group/chat relative flex h-8 items-center rounded-lg text-[12.5px] transition-colors",
-                          isActive ? "bg-card font-medium text-foreground ring-1 ring-border/60 shadow-[0_1px_2px_rgb(0_0_0/0.03)]" : "text-foreground/75 hover:bg-background/60 hover:text-foreground",
+                        data-pill
+                        data-active-row={isActive ? "" : undefined}
+                        {...arrive(
+                          0.18 + Math.min(rowOrder.get(chat.id) ?? 0, 12) * 0.04,
+                          cn(
+                            "group/chat relative z-10 flex h-8 items-center rounded-xl text-[12.5px]",
+                            HOVER_T,
+                            isActive ? "font-medium text-foreground" : "text-foreground/70 hover:text-foreground",
+                          ),
                         )}
                       >
                         <button
                           type="button"
                           onClick={() => openThread(chat.id)}
                           aria-current={isActive ? "page" : undefined}
-                          className={cn("h-full min-w-0 flex-1 truncate rounded-lg px-2.5 text-left cursor-pointer", FOCUS)}
+                          className={cn("h-full min-w-0 flex-1 truncate rounded-xl px-3 text-left cursor-pointer", FOCUS)}
                         >
                           {chat.title}
                         </button>
-                        <span className="absolute right-1 hidden items-center gap-0.5 rounded-md bg-card pl-1 group-focus-within/chat:flex group-hover/chat:flex">
+                        <span className={cn("absolute right-1 hidden items-center gap-0.5 rounded-full bg-card pl-1 group-focus-within/chat:flex group-hover/chat:flex", SURFACE_SHADOW)}>
                           <button type="button" aria-label={`Rename ${chat.title}`} onClick={() => startEdit(chat)} className={iconBtn("size-6 hover:text-foreground")}><Pencil className="size-3" /></button>
                           <button type="button" aria-label={`Delete ${chat.title}`} onClick={() => deleteThread(chat.id)} className={iconBtn("size-6 hover:text-rose-500")}><Trash2 className="size-3" /></button>
                         </span>
@@ -2640,7 +2827,7 @@ export default function AIChatWorkspace({
             </div>
           </div>
 
-          <div className="space-y-2 px-3 pb-1 pt-2">
+          <div {...arrive(0.34, "space-y-2 px-3 pb-1 pt-2")}>
             <Popover
               open={openMenu === "settings"}
               onOpenChange={(o) => setOpenMenu(o ? "settings" : null)}
@@ -2653,9 +2840,10 @@ export default function AIChatWorkspace({
                   aria-haspopup="menu"
                   aria-expanded={open}
                   className={cn(
-                    "flex h-9 w-full items-center gap-2.5 rounded-lg px-2.5 text-[13px] font-medium text-foreground/75 transition-colors hover:bg-background/60 hover:text-foreground cursor-pointer",
+                    "flex h-9 w-full items-center gap-2.5 rounded-xl px-3 text-[13px] font-medium text-foreground/70 hover:bg-foreground/[0.05] hover:text-foreground cursor-pointer",
+                    HOVER_T,
                     FOCUS,
-                    open && "bg-background/60 text-foreground",
+                    open && "bg-foreground/[0.05] text-foreground",
                   )}
                 >
                   <Settings className="size-4 text-muted-foreground" />
@@ -2685,7 +2873,6 @@ export default function AIChatWorkspace({
               onOpenChange={(o) => setOpenMenu(o ? "user" : null)}
               side="top"
               width="w-[240px]"
-              className="[&>[role=menu]]:rounded-2xl [&>[role=menu]]:p-1.5 [&>[role=menu]]:shadow-[0_12px_32px_-12px_rgb(0_0_0/0.22)]"
               trigger={({ toggle, open }) => (
                 <button
                   type="button"
@@ -2693,9 +2880,10 @@ export default function AIChatWorkspace({
                   aria-haspopup="menu"
                   aria-expanded={open}
                   className={cn(
-                    "flex w-full items-center gap-2.5 rounded-xl border border-border/60 bg-card p-2 text-left shadow-[0_1px_2px_rgb(0_0_0/0.03)] transition-colors hover:bg-card/80 cursor-pointer",
+                    "flex w-full items-center gap-2.5 rounded-2xl bg-card p-2 text-left cursor-pointer",
+                    SURFACE_SHADOW,
+                    PRESS,
                     FOCUS,
-                    open && "bg-card/80",
                   )}
                 >
                   {userAvatar("size-9")}
@@ -2721,7 +2909,7 @@ export default function AIChatWorkspace({
                   {user.email && <p className="mt-0.5 truncate text-xs text-muted-foreground">{user.email}</p>}
                 </div>
               </div>
-              <div className="mx-1 h-px bg-border" />
+              <div className="mx-1 h-px bg-foreground/[0.06]" />
               <div className="py-1">
                 {(
                   [
@@ -2737,10 +2925,11 @@ export default function AIChatWorkspace({
                       setOpenMenu(null);
                       run();
                     }}
+                    data-pill
                     className={cn(
-                      "flex h-9 w-full items-center gap-3 rounded-lg px-2.5 text-left text-[13px] font-medium text-foreground transition-colors cursor-pointer",
+                      "relative z-10 flex h-9 w-full items-center gap-3 rounded-xl px-2.5 text-left text-[13px] font-medium text-foreground cursor-pointer",
+                      HOVER_T,
                       FOCUS,
-                      theme.primaryHover,
                     )}
                   >
                     <span className="shrink-0 opacity-70">{icon}</span>
@@ -2748,7 +2937,7 @@ export default function AIChatWorkspace({
                   </button>
                 ))}
               </div>
-              <div className="mx-1 h-px bg-border" />
+              <div className="mx-1 h-px bg-foreground/[0.06]" />
               <div className="pt-1">
                 <button
                   type="button"
@@ -2758,8 +2947,10 @@ export default function AIChatWorkspace({
                     onSignOut?.();
                     showNotice("Signed out");
                   }}
+                  data-pill
                   className={cn(
-                    "flex h-9 w-full items-center gap-3 rounded-lg px-2.5 text-left text-[13px] font-medium text-foreground transition-colors hover:bg-muted cursor-pointer",
+                    "relative z-10 flex h-9 w-full items-center gap-3 rounded-xl px-2.5 text-left text-[13px] font-medium text-foreground cursor-pointer",
+                    HOVER_T,
                     FOCUS,
                   )}
                 >
@@ -2773,14 +2964,14 @@ export default function AIChatWorkspace({
       </aside>
 
       {/* === MAIN === */}
-      <main className="relative flex min-w-0 flex-1 flex-col overflow-hidden rounded-[calc(var(--ws-r,28px)-8px)] bg-card dark:bg-black ring-1 ring-foreground/[0.05] shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_44px_-22px_rgb(0_0_0/0.2)] max-lg:rounded-[calc(var(--ws-r,28px)-8px)]">
-        <header className="relative z-20 flex h-14 shrink-0 items-center justify-between gap-2 border-b border-border/40 px-3 sm:px-5">
+      <main className={cn("relative flex min-w-0 flex-1 flex-col overflow-hidden rounded-[calc(var(--ws-r,28px)-8px)] bg-card dark:bg-black ring-1 ring-foreground/[0.05]", TRAY_SHADOW)}>
+        <header {...arrive(0.05, "relative z-20 flex h-14 shrink-0 items-center justify-between gap-2 px-3 sm:px-5")}>
           <div className="flex min-w-0 items-center gap-1">
-            <button type="button" onClick={() => setMobileOpen(true)} aria-label="Open sidebar" className={iconBtn("size-9 hover:bg-muted hover:text-foreground lg:hidden")}>
+            <button type="button" onClick={() => setMobileOpen(true)} aria-label="Open sidebar" className={iconBtn("size-9 hover:bg-foreground/[0.06] hover:text-foreground lg:hidden")}>
               <Menu className="size-5" />
             </button>
             {collapsed && (
-              <button type="button" onClick={() => setCollapsed(false)} aria-label="Open sidebar" title="Open sidebar" className={iconBtn("hidden size-9 hover:bg-muted hover:text-foreground lg:inline-flex")}>
+              <button type="button" onClick={() => setCollapsed(false)} aria-label="Open sidebar" title="Open sidebar" className={iconBtn("hidden size-9 hover:bg-foreground/[0.06] hover:text-foreground lg:inline-flex")}>
                 <PanelLeftOpen className="size-[18px]" />
               </button>
             )}
@@ -2795,7 +2986,7 @@ export default function AIChatWorkspace({
               align="end"
               width="w-56"
               trigger={({ toggle, open }) => (
-                <button type="button" onClick={toggle} aria-haspopup="menu" aria-expanded={open} aria-label="More" title="More" className={iconBtn(cn("size-9 hover:bg-muted hover:text-foreground", open && "bg-muted text-foreground"))}>
+                <button type="button" onClick={toggle} aria-haspopup="menu" aria-expanded={open} aria-label="More" title="More" className={iconBtn(cn("size-9 hover:bg-foreground/[0.06] hover:text-foreground", open && "bg-muted text-foreground"))}>
                   <Ellipsis className="size-[18px]" />
                 </button>
               )}
@@ -2812,7 +3003,7 @@ export default function AIChatWorkspace({
               onClick={copyLink}
               aria-label="Copy link"
               title="Copy link"
-              className={iconBtn("size-9 border border-border bg-card dark:bg-black shadow-[0_1px_2px_rgb(0_0_0/0.04)] hover:bg-muted hover:text-foreground")}
+              className={iconBtn(cn("size-9 text-foreground/80 hover:text-foreground", WELL, WELL_HOVER, "active:scale-[0.96]"))}
             >
               {linkState === "copied" ? <Check className="size-4 text-emerald-600 dark:text-emerald-400" /> : <Link2 className="size-4" />}
             </button>
@@ -2829,9 +3020,12 @@ export default function AIChatWorkspace({
                   aria-haspopup="menu"
                   aria-expanded={open}
                   className={cn(
-                    "inline-flex h-9 items-center gap-2 rounded-lg border border-border bg-card dark:bg-black px-3 text-[13px] font-medium text-foreground shadow-[0_1px_2px_rgb(0_0_0/0.04)] transition-colors hover:bg-muted cursor-pointer",
+                    "inline-flex h-9 items-center gap-2 rounded-full px-4 text-[13px] font-medium text-foreground cursor-pointer",
+                    WELL,
+                    WELL_HOVER,
+                    PRESS,
                     FOCUS,
-                    open && "bg-muted",
+                    open && "bg-[#EFEFED] dark:bg-background/70",
                   )}
                 >
                   <Share2 className="size-4" />
@@ -2857,13 +3051,13 @@ export default function AIChatWorkspace({
                     value={activeThread ? shareUrl(activeThread) : ""}
                     placeholder="No link yet"
                     disabled={!shareOn || !activeThread}
-                    className="min-w-0 flex-1 truncate rounded-lg border border-border bg-muted/50 px-2.5 py-2 text-xs text-muted-foreground outline-none disabled:opacity-50"
+                    className={cn("min-w-0 flex-1 truncate rounded-xl px-3 py-2 text-xs text-muted-foreground outline-none disabled:opacity-50", WELL)}
                   />
                   <button
                     type="button"
                     disabled={!shareOn || !activeThread}
                     onClick={copyLink}
-                    className={cn("shrink-0 rounded-lg px-3 py-2 text-xs font-semibold disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed", FOCUS, theme.primaryBg)}
+                    className={cn("shrink-0 rounded-full px-4 py-2 text-xs font-semibold disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed", PRESS, FOCUS, theme.primaryBg)}
                   >
                     {linkState === "copied" ? "Copied" : "Copy"}
                   </button>
@@ -2877,28 +3071,32 @@ export default function AIChatWorkspace({
         {view === "chat" && isEmptyScreen && (
           <div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-4 sm:px-6">
             <div className="m-auto flex w-full max-w-[580px] flex-col items-center py-6">
-              <div className="aichat-rise-10 flex flex-col items-center">
-                {!isPro && (
-                  <button
-                    type="button"
-                    onClick={() => setUpgradeOpen(true)}
-                    className={cn(
-                      "inline-flex items-center gap-2 rounded-full border border-border bg-muted/50 px-3.5 py-1.5 text-[12.5px] text-foreground/80 transition-colors hover:bg-muted cursor-pointer",
+              {!isPro && (
+                <button
+                  type="button"
+                  onClick={() => setUpgradeOpen(true)}
+                  {...arrive(
+                    0.1,
+                    cn(
+                      "inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[12.5px] text-foreground/80 cursor-pointer",
+                      WELL,
+                      WELL_HOVER,
+                      PRESS,
                       FOCUS,
-                    )}
-                  >
-                    <WandSparkles className={cn("size-3.5", theme.primaryText)} />
-                    <span>
-                      <span className={cn("font-semibold", theme.primaryText)}>Go Pro</span> to unlock every tool
-                    </span>
-                  </button>
-                )}
-                {mark(cn("mt-7 size-[52px]", theme.primaryText))}
-                <h1 className="mt-5 text-balance text-center text-[26px] font-medium leading-tight tracking-[-0.02em] text-foreground sm:text-[32px]">
-                  {heroTitle}
-                </h1>
-              </div>
-              <div className="aichat-rise-14 mt-7 w-full">
+                    ),
+                  )}
+                >
+                  <WandSparkles className={cn("size-3.5", theme.primaryText)} />
+                  <span>
+                    <span className={cn("font-semibold", theme.primaryText)}>Go Pro</span> to unlock every tool
+                  </span>
+                </button>
+              )}
+              {mark(cn("mt-7 size-[52px]", theme.primaryText))}
+              <h1 {...arrive(0.26, "mt-5 text-balance text-center text-[26px] font-medium leading-tight tracking-[-0.02em] text-foreground sm:text-[32px]")}>
+                {heroTitle}
+              </h1>
+              <div {...arrive(0.38, "mt-7 w-full")}>
                 {composer}
               </div>
             </div>
@@ -2928,13 +3126,13 @@ export default function AIChatWorkspace({
                     stick.current = true;
                     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
                   }}
-                  className={cn("absolute bottom-3 left-1/2 inline-flex size-9 -translate-x-1/2 items-center justify-center rounded-full border border-border bg-card dark:bg-black shadow-[0_1px_2px_rgb(0_0_0/0.04)] cursor-pointer", FOCUS)}
+                  className={cn("absolute bottom-3 left-1/2 inline-flex size-9 -translate-x-1/2 items-center justify-center rounded-full bg-card cursor-pointer aichat-in", SURFACE_SHADOW, FOCUS)}
                 >
                   <ChevronDown className="size-4" />
                 </button>
               )}
             </div>
-            <div className="shrink-0 px-4 pb-1 sm:px-6">
+            <div {...arrive(0.12, "shrink-0 px-4 pb-1 sm:px-6")}>
               <div className="mx-auto max-w-3xl">{composer}</div>
             </div>
           </>
@@ -2948,18 +3146,23 @@ export default function AIChatWorkspace({
             "Templates",
             "Prompts that already say what good looks like. Pick one and fill in the blanks.",
             <>
-              <div className="mb-4 flex flex-wrap gap-2" role="tablist" aria-label="Template categories">
+              <div ref={tabsRef} {...tabsHover.containerProps} className="relative mb-4 flex flex-wrap gap-1" role="tablist" aria-label="Template categories">
+                <ActivePill rect={tabsRect} className="rounded-full bg-[#EFEFED] shadow-none dark:bg-background/70" />
+                <span aria-hidden ref={tabsHover.pillRef} className={cn(HOVER_PILL, "rounded-full")} />
                 {categories.map((c) => (
                   <button
                     key={c}
                     type="button"
                     role="tab"
+                    data-pill
+                    data-active-row={templateFilter === c ? "" : undefined}
                     aria-selected={templateFilter === c}
                     onClick={() => setTemplateFilter(c)}
                     className={cn(
-                      "rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer",
+                      "relative z-10 rounded-full px-4 py-1.5 text-xs font-medium cursor-pointer",
+                      HOVER_T,
                       FOCUS,
-                      templateFilter === c ? theme.outline : "border-border text-muted-foreground hover:bg-muted hover:text-foreground",
+                      templateFilter === c ? "text-foreground" : "text-muted-foreground hover:text-foreground",
                     )}
                   >
                     {c}
@@ -2993,10 +3196,10 @@ export default function AIChatWorkspace({
                   <p className="mt-1 text-sm text-muted-foreground">Add a PDF, notes or a spreadsheet and ask questions about it.</p>
                 </div>
               ) : (
-                <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border">
-                  {knowledge.map((item) => (
-                    <li key={item.id} className="flex items-center gap-3 bg-card dark:bg-black px-4 py-3">
-                      <span className={cn("flex size-9 shrink-0 items-center justify-center rounded-lg", theme.lightBg)}>
+                <ul className="space-y-2">
+                  {knowledge.map((item, i) => (
+                    <li key={item.id} {...arrive(0.04 + Math.min(i, 8) * 0.05, cn("flex items-center gap-3 rounded-[1.25rem] px-4 py-3", WELL))}>
+                      <span className={cn("flex size-9 shrink-0 items-center justify-center rounded-full bg-card", SURFACE_SHADOW, theme.primaryText)}>
                         <FileText className="size-4" />
                       </span>
                       <div className="min-w-0 flex-1 leading-tight">
@@ -3005,7 +3208,7 @@ export default function AIChatWorkspace({
                       </div>
                       <span className="hidden text-xs text-muted-foreground sm:block">{item.active ? "In use" : "Off"}</span>
                       <Switch label={`Use ${item.name}`} theme={theme} checked={item.active} onChange={(v) => updateKnowledge(knowledge.map((k) => (k.id === item.id ? { ...k, active: v } : k)))} />
-                      <button type="button" aria-label={`Remove ${item.name}`} onClick={() => updateKnowledge(knowledge.filter((k) => k.id !== item.id))} className={iconBtn("size-8 hover:bg-muted hover:text-rose-500")}>
+                      <button type="button" aria-label={`Remove ${item.name}`} onClick={() => updateKnowledge(knowledge.filter((k) => k.id !== item.id))} className={iconBtn("size-8 hover:bg-rose-500/10 hover:text-rose-500")}>
                         <Trash2 className="size-4" />
                       </button>
                     </li>
@@ -3016,7 +3219,7 @@ export default function AIChatWorkspace({
             <button
               type="button"
               onClick={() => knowledgeInputRef.current?.click()}
-              className={cn("inline-flex h-9 items-center gap-2 rounded-lg px-3.5 text-[13px] font-semibold shadow-[0_1px_2px_rgb(0_0_0/0.04)] cursor-pointer", FOCUS, theme.primaryBg)}
+              className={cn("inline-flex h-9 items-center gap-2 rounded-full px-4 text-[13px] font-semibold shadow-[0_10px_22px_-12px] cursor-pointer", PRESS, FOCUS, theme.shadow, theme.primaryBg)}
             >
               <Plus className="size-4" /> Add files
             </button>,
@@ -3029,7 +3232,7 @@ export default function AIChatWorkspace({
           <div
             role="status"
             aria-live="polite"
-            className="pointer-events-none absolute bottom-16 left-1/2 z-40 -translate-x-1/2 rounded-full bg-foreground px-4 py-2 text-xs font-medium text-background shadow-[0_12px_32px_-12px_rgb(0_0_0/0.22)] aichat-rise-10"
+            className={cn("pointer-events-none absolute bottom-16 left-1/2 z-40 -translate-x-1/2 rounded-full bg-foreground px-4 py-2 text-xs font-medium text-background aichat-in", RAISED_SHADOW)}
           >
             {notice}
           </div>
@@ -3037,16 +3240,16 @@ export default function AIChatWorkspace({
 
         {upgradeOpen && (
           <div
-            className="absolute inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-[2px]"
+            className="aichat-fade absolute inset-0 z-50 flex items-center justify-center bg-black/30 p-4 backdrop-blur-[3px]"
             onMouseDown={(e) => e.target === e.currentTarget && setUpgradeOpen(false)}
           >
-            <div role="dialog" aria-modal="true" aria-labelledby="ws-upgrade-title" className="aichat-rise-10 w-full max-w-sm rounded-2xl border border-border bg-card dark:bg-black p-5 shadow-[0_12px_32px_-12px_rgb(0_0_0/0.22)]">
+            <div role="dialog" aria-modal="true" aria-labelledby="ws-upgrade-title" className={cn("aichat-in w-full max-w-sm rounded-[1.5rem] bg-card p-5", TRAY_RING, RAISED_SHADOW)}>
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <h2 id="ws-upgrade-title" className="text-lg font-semibold tracking-tight text-foreground">Upgrade to Pro</h2>
                   <p className="mt-1 text-sm text-muted-foreground">Everything on the free plan, plus the tools that need more room.</p>
                 </div>
-                <button type="button" aria-label="Close" onClick={() => setUpgradeOpen(false)} className={iconBtn("size-8 hover:bg-muted hover:text-foreground")}>
+                <button type="button" aria-label="Close" onClick={() => setUpgradeOpen(false)} className={iconBtn("size-8 hover:bg-foreground/[0.06] hover:text-foreground")}>
                   <X className="size-4" />
                 </button>
               </div>
@@ -3061,10 +3264,10 @@ export default function AIChatWorkspace({
                 ))}
               </ul>
               <div className="mt-5 flex gap-2">
-                <button type="button" onClick={() => setUpgradeOpen(false)} className={cn("h-10 flex-1 rounded-xl border border-border text-sm font-medium text-foreground transition-colors hover:bg-muted cursor-pointer", FOCUS)}>
+                <button type="button" onClick={() => setUpgradeOpen(false)} className={cn("h-10 flex-1 rounded-full text-sm font-medium text-foreground cursor-pointer", WELL, WELL_HOVER, PRESS, FOCUS)}>
                   Not now
                 </button>
-                <button ref={upgradeBtnRef} type="button" onClick={confirmUpgrade} className={cn("h-10 flex-1 rounded-xl text-sm font-semibold shadow-[0_1px_2px_rgb(0_0_0/0.04)] cursor-pointer", FOCUS, theme.primaryBg)}>
+                <button ref={upgradeBtnRef} type="button" onClick={confirmUpgrade} className={cn("h-10 flex-1 rounded-full text-sm font-semibold shadow-[0_10px_22px_-12px] cursor-pointer", PRESS, FOCUS, theme.shadow, theme.primaryBg)}>
                   Upgrade to Pro
                 </button>
               </div>
@@ -3106,6 +3309,8 @@ const CHECK_SPRING = springLinear({ stiffness: 380, damping: 14 });
 const FAIL_SPRING = springLinear({ stiffness: 550, damping: 30 });
 const EASE_IN_OUT_CSS = "cubic-bezier(0.42, 0, 0.58, 1)";
 const EASE_OUT_CSS = "cubic-bezier(0, 0, 0.58, 1)";
+/** Where every arrival settles: a long, soft landing. */
+const EASE_SOFT_CSS = "cubic-bezier(0.22, 1, 0.36, 1)";
 /** The premium flourish on the prompt bar: one lap of the edge beam. */
 const PREMIUM_SWEEP_S = 1.6;
 const PREMIUM_ORBIT_CSS = "cubic-bezier(0.45, 0, 0.2, 1)";
@@ -3117,10 +3322,14 @@ const PRO_SURGE_S = 1.3;
  * the loops — as plain CSS. Rendered once by AIChat.
  */
 const MOTION_CSS = `
-@keyframes aichat-rise-10 { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-@keyframes aichat-rise-14 { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-.aichat-rise-10 { animation: aichat-rise-10 0.4s ${EASE_OUT_CSS} backwards; }
-.aichat-rise-14 { animation: aichat-rise-14 0.4s ${EASE_OUT_CSS} 0.08s backwards; }
+/* Arrival: blur in from 14px down (or 14px left, for a cell in a row). Fill is
+   "backwards" so no filter is left on the element once it has landed. */
+@keyframes aichat-in { from { opacity: 0; transform: translateY(14px) scale(0.985); filter: blur(12px); } to { opacity: 1; transform: none; filter: blur(0px); } }
+@keyframes aichat-in-x { from { opacity: 0; transform: translateX(-14px); filter: blur(10px); } to { opacity: 1; transform: none; filter: blur(0px); } }
+@keyframes aichat-fade { from { opacity: 0; } to { opacity: 1; } }
+.aichat-in { animation: aichat-in 0.75s ${EASE_SOFT_CSS} backwards; }
+.aichat-in-x { animation: aichat-in-x 0.65s ${EASE_SOFT_CSS} backwards; }
+.aichat-fade { animation: aichat-fade 0.4s ${EASE_SOFT_CSS} backwards; }
 
 @keyframes aichat-rocket-bob {
   0%, 50%, 100% { transform: translateY(0); }
@@ -3221,16 +3430,33 @@ const MOTION_CSS = `
   75% { transform: scaleY(var(--aichat-wave-echo)); }
 }
 .aichat-wave { animation: aichat-wave 1s ${EASE_IN_OUT_CSS} infinite backwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  .aichat-in, .aichat-in-x, .aichat-fade, .aichat-rocket-bob, .aichat-exhaust,
+  .aichat-glow-pulse, .aichat-speck, .aichat-wave { animation: none; }
+}
 `;
 
-type PresencePose = { opacity?: number; y?: number; scale?: number; height?: number | "auto" };
+type PresencePose = {
+  opacity?: number;
+  y?: number;
+  scale?: number;
+  height?: number | "auto";
+  /** Blur radius in px; the filter is dropped once the pose is reached. */
+  blur?: number;
+};
 
 /** A pose as inline style, for the first frame before any tween runs. */
-const poseStyle = ({ opacity, y, scale, height }: PresencePose): React.CSSProperties => ({
+const poseStyle = ({ opacity, y, scale, height, blur }: PresencePose): React.CSSProperties => ({
   opacity,
   height,
   transform: y !== undefined || scale !== undefined ? `translateY(${y ?? 0}px) scale(${scale ?? 1})` : undefined,
+  filter: blur !== undefined ? `blur(${blur}px)` : undefined,
 });
+
+/** A pose as tween values: `blur` becomes a `filter`. */
+const poseVars = ({ blur, ...rest }: PresencePose) =>
+  blur === undefined ? rest : { ...rest, filter: `blur(${blur}px)` };
 
 /**
  * Mounts its child while `show` is on, and keeps it mounted — frozen as it
@@ -3277,11 +3503,12 @@ function Presence({
     seen.current = el;
     gsap.killTweensOf(el);
     if (show) {
-      if (!fresh) gsap.to(el, { ...shown, duration, ease });
-      else if (!first || appear) gsap.fromTo(el, { ...hidden }, { ...shown, duration, ease });
+      const settle = shown.blur !== undefined ? { clearProps: "filter" } : {};
+      if (!fresh) gsap.to(el, { ...poseVars(shown), duration, ease, ...settle });
+      else if (!first || appear) gsap.fromTo(el, poseVars(hidden), { ...poseVars(shown), duration, ease, ...settle });
       return;
     }
-    gsap.to(el, { ...hidden, duration, ease, onComplete: () => setMounted(false) });
+    gsap.to(el, { ...poseVars(hidden), duration, ease, onComplete: () => setMounted(false) });
     // The poses are fixed per call site.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [show, mounted]);

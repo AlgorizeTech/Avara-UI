@@ -66,6 +66,11 @@ function AnimatedTimelineNode({
   const isCenter = layout === "center";
 
   useEffect(() => {
+    // Reduced motion shows the end state at once.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setIsVisible(true);
+      return;
+    }
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) setIsVisible(true);
@@ -87,17 +92,17 @@ function AnimatedTimelineNode({
   const getAnimationClasses = () => {
     if (!isVisible) {
       return cn(
-        "opacity-0 transition-all duration-700 ease-out",
-        animation === "fade-up" && "translate-y-8",
-        animation === "slide-in" && slideDir,
-        animation === "zoom-in" && "scale-90",
+        "opacity-0 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+        animation === "fade-up" && "translate-y-8 blur-md",
+        animation === "slide-in" && cn(slideDir, "blur-md"),
+        animation === "zoom-in" && "scale-90 blur-md",
         animation === "flip-up" && "[transform:rotateX(90deg)]",
         animation === "blur-in" && "blur-md scale-95",
       );
     }
     return cn(
       "opacity-100 translate-y-0 translate-x-0 scale-100 [transform:rotateX(0deg)] blur-0",
-      "transition-all duration-700 ease-out",
+      "transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
     );
   };
 
@@ -110,7 +115,7 @@ function AnimatedTimelineNode({
       {!isLast && (
         <div
           className={cn(
-            "absolute w-[2px] bg-muted transition-all duration-1000 origin-top",
+            "absolute w-[2px] bg-muted transition-all duration-1000 origin-top motion-reduce:transition-none",
             "left-[19px] sm:left-auto top-10 bottom-[-32px] sm:bottom-[-48px]",
             layout === "left" && "sm:left-[19px]",
             layout === "right" && "sm:right-[19px]",
@@ -123,7 +128,7 @@ function AnimatedTimelineNode({
       {/* Node Dot / Icon Container */}
       <div
         className={cn(
-          "absolute z-10 flex items-center justify-center rounded-full border-2 bg-background transition-all duration-500 delay-200",
+          "absolute z-10 flex items-center justify-center rounded-full border-2 bg-background transition-all duration-500 delay-200 motion-reduce:transition-none",
           "w-10 h-10 left-0 sm:left-auto",
           layout === "left" && "sm:left-0",
           layout === "right" && "sm:right-0",
@@ -165,7 +170,7 @@ function AnimatedTimelineNode({
       >
         <div
           className={cn(
-            "flex flex-col gap-2 p-5 rounded-[1.75rem] bg-card text-card-foreground shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]",
+            "flex flex-col gap-2 p-5 rounded-[1.75rem] bg-card text-card-foreground ring-1 ring-[#F7F7F6] dark:ring-border/60 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]",
             getAnimationClasses(),
           )}
           style={{ transitionDelay: "100ms" }}
@@ -179,7 +184,7 @@ function AnimatedTimelineNode({
           >
             <h3
               className={cn(
-                "text-base font-semibold text-foreground transition-colors",
+                "text-base font-semibold text-foreground transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
                 "group-hover:text-[var(--atl-color)]",
               )}
             >

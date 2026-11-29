@@ -2,7 +2,12 @@
 
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import { ArrowLeft, ArrowRight, ArrowUpRight, RotateCcw } from "lucide-react";
+import {
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  ArrowUpRightIcon,
+  RotateCcwIcon,
+} from "@/components/custom/ui/animated-icons";
 import { cn } from "@/lib/utils";
 import { bezierEase, prefersReducedMotion } from "./gsap-motion";
 import { springEase } from "./motion-curves";
@@ -49,13 +54,41 @@ export interface CardStackProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 // ============================================================================
+// SURFACES
+// ============================================================================
+
+/** A round well-coloured button: no border, a tonal hover step, a quick press. */
+const ROUND_BUTTON =
+  "inline-flex shrink-0 items-center justify-center rounded-full bg-[#F7F7F6] text-foreground hover:bg-[#EFEFED] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-[0.98] disabled:pointer-events-none disabled:opacity-55 dark:bg-background/50 dark:hover:bg-background/70 [transition:background-color_500ms_cubic-bezier(0.22,1,0.36,1),transform_200ms_cubic-bezier(0.22,1,0.36,1),opacity_500ms_cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none";
+
+/** A card is lit by the Tray shadow and lifts to the Raised shadow while dragged. */
+const CARD_SURFACE =
+  "rounded-[1.75rem] bg-card ring-1 ring-[#F7F7F6] shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] transition-shadow duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] data-[dragging=true]:shadow-[0_24px_48px_-24px_rgb(0_0_0/0.28)] dark:ring-border/60 motion-reduce:transition-none";
+
+/**
+ * The stack clips cards at its edges. A soft mask fades them out there instead
+ * of cutting them off, so a card that leaves the deck dissolves as it reaches
+ * the edge (the exit also blurs it). The fade zone is the stack's own padding,
+ * so a card at rest is never dimmed.
+ */
+const EDGE_MASK: React.CSSProperties = {
+  maskImage:
+    "linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent), linear-gradient(to bottom, transparent, #000 1.75rem)",
+  WebkitMaskImage:
+    "linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent), linear-gradient(to bottom, transparent, #000 1.75rem)",
+  maskComposite: "intersect",
+  WebkitMaskComposite: "source-in",
+};
+
+// ============================================================================
 // MOTION
 // ============================================================================
 
 /** Cards settle into their slot through this spring (position, tilt, fade). */
 const SETTLE = springEase({ stiffness: 280, damping: 26, mass: 0.8 });
-/** A card leaving the deck flies out over a fixed, fast-out curve. */
-const EXIT = { duration: 0.26, ease: bezierEase([0.25, 1, 0.5, 1]) };
+/** A card leaving the deck flies out over a fixed, fast-out curve, blurring as it dissolves into the edge. */
+const EXIT = { duration: 0.32, ease: bezierEase([0.25, 1, 0.5, 1]) };
+const EXIT_BLUR = "blur(10px)";
 
 /** The card follows the pointer at 80% (an elastic pull against its slot). */
 const DRAG_ELASTIC = 0.8;
@@ -67,6 +100,37 @@ const SWIPE_VELOCITY = 280;
 /** A drag released short of discarding springs back to the slot. */
 const RETURN_SPRING = { stiffness: 200, damping: 40 };
 
+/** On first load each card behind the front one fans out this much later. */
+const INTRO_STAGGER = 0.09;
+/** On first load the copy blurs in once the cards have started to deal. */
+const INTRO_COPY_DELAY = 0.35;
+
+const CLEAR_REVEAL = "opacity,transform,filter";
+
+/** The blur recipe: parts rise from `blur + 14px down`, top to bottom, left to right. */
+function reveal(parts: ArrayLike<Element>, delay: number) {
+  return gsap.fromTo(
+    Array.from(parts),
+    { opacity: 0, y: 14, filter: "blur(10px)" },
+    {
+      opacity: 1,
+      y: 0,
+      filter: "blur(0px)",
+      duration: 0.6,
+      stagger: 0.07,
+      delay,
+      ease: "power3.out",
+      clearProps: CLEAR_REVEAL,
+    },
+  );
+}
+
+/** Stops a reveal and puts its parts back at rest, so nothing is left half-blurred. */
+function stopReveal(tween: gsap.core.Tween, parts: ArrayLike<Element>) {
+  tween.kill();
+  gsap.set(Array.from(parts), { clearProps: CLEAR_REVEAL });
+}
+
 /** Drag tilt: ±18° across ±260px of travel, clamped beyond. */
 const dragTilt = (x: number) => Math.min(Math.max((x / 260) * 18, -18), 18);
 
@@ -77,6 +141,8 @@ interface CardPose {
   opacity: number;
   scale: number;
   zIndex: number;
+  /** Starting blur in px, for the first-load intro only; it clears as the card settles. */
+  blur?: number;
 }
 
 /** Where a card rests at depth `offset` (0 is the front card). */
@@ -85,13 +151,14 @@ const restPose = (offset: number, count: number): CardPose => ({
   y: -offset * 4,
   rotation: offset * 1.6,
   opacity: 1,
-  scale: 1,
+  scale: 1 - offset * 0.025,
   zIndex: count - offset,
 });
 
 /**
  * Where a card joining the deck starts: going back, the new front card swings
- * in from the slide side; any other newcomer fades in at its slot.
+ * in from the slide side; any other newcomer fades in at its slot. Changing
+ * cards never blurs: that is kept for when the deck first appears.
  */
 const enterPose = (
   offset: number,
@@ -110,12 +177,31 @@ const enterPose = (
       }
     : { ...restPose(offset, count), opacity: 0 };
 
-/** The first-paint style for a pose, so server HTML already shows the fan. */
+/**
+ * First load: the front card rises in from below, and the cards behind it fan
+ * out from underneath it into their slots.
+ */
+const introPose = (offset: number, count: number): CardPose => {
+  const front = restPose(0, count);
+  return offset === 0
+    ? { ...front, y: front.y + 16, scale: 0.95, opacity: 0, blur: 6 }
+    : { ...front, zIndex: count - offset, opacity: 0, blur: 4 };
+};
+
+/**
+ * The first-paint style for a pose, so server HTML already shows the fan. It has
+ * no blur: GSAP owns `filter` from the mount effect on, and a `filter` in React's
+ * style prop would be written back over GSAP's `clearProps`.
+ */
 const poseStyle = (pose: CardPose): React.CSSProperties => ({
   transform: `translate(${pose.x}px, ${pose.y}px) rotate(${pose.rotation}deg) scale(${pose.scale})`,
   opacity: pose.opacity,
   zIndex: pose.zIndex,
 });
+
+/** A pose as GSAP properties. */
+const gsapPose = ({ blur, ...pose }: CardPose) =>
+  blur ? { ...pose, filter: `blur(${blur}px)` } : pose;
 
 /** Pointer speed (px/s) over the last 100ms of samples. */
 function releaseVelocity(history: { x: number; t: number }[]) {
@@ -131,6 +217,38 @@ function releaseVelocity(history: { x: number; t: number }[]) {
 }
 
 // ============================================================================
+// COUNTER
+// ============================================================================
+
+/** The "1 of 8" counter: when the text changes, the new text rises in. */
+function Counter({ text }: { text: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const shown = useRef(text);
+
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el || shown.current === text) return;
+    shown.current = text;
+    if (prefersReducedMotion()) return;
+    const tween = gsap.fromTo(
+      el,
+      { opacity: 0, y: 8 },
+      { opacity: 1, y: 0, duration: 0.5, ease: "power3.out", clearProps: "opacity,transform" },
+    );
+    return () => {
+      tween.kill();
+      gsap.set(el, { clearProps: "opacity,transform" });
+    };
+  }, [text]);
+
+  return (
+    <span ref={ref} aria-live="polite" className="inline-block text-sm tabular-nums text-muted-foreground">
+      {text}
+    </span>
+  );
+}
+
+// ============================================================================
 // CARD
 // ============================================================================
 
@@ -141,6 +259,8 @@ interface StackCardItemProps {
   count: number;
   /** The pose this card mounts in; read once, on mount. */
   start: CardPose;
+  /** True for the cards on screen when the deck first mounts; read once. */
+  intro: boolean;
   /** Set once the card has left the deck: it flies out, then unmounts. */
   exit: { x: number; rotation: number } | null;
   isDraggable: boolean;
@@ -156,6 +276,7 @@ function StackCardItem({
   isTop,
   count,
   start,
+  intro,
   exit,
   isDraggable,
   onSwipe,
@@ -170,21 +291,32 @@ function StackCardItem({
   const dragX = useRef(0);
   const endDrag = useRef<(() => void) | null>(null);
   const latestSwipe = useRef(onSwipe);
+  /** The first-load stagger applies until the intro has played once. */
+  const introPending = useRef(intro);
+  /** The first-load blur is still to clear. */
+  const blurred = useRef((start.blur ?? 0) > 0);
+  /** The starting pose has been applied. */
+  const placed = useRef(false);
 
   useLayoutEffect(() => {
     latestSwipe.current = onSwipe;
   });
 
   const rest = restPose(offset, count);
-  const { x, y, rotation, zIndex } = rest;
+  const { x, y, rotation, scale, zIndex } = rest;
   const exiting = exit !== null;
   const exitX = exit?.x ?? 0;
   const exitRotation = exit?.rotation ?? 0;
   const id = item.id;
+  const hasBody = !renderCard;
 
-  // Mount: place the card in its starting pose before the first paint.
+  // Mount: place the card in its starting pose before the first paint. It runs
+  // once: dev re-runs effects on cards that are already settled, and replaying
+  // the starting pose over a card at rest would snap it back to blurred.
   useLayoutEffect(() => {
-    if (ref.current) gsap.set(ref.current, startPose);
+    if (placed.current || !ref.current) return;
+    placed.current = true;
+    gsap.set(ref.current, gsapPose(startPose));
   }, [startPose]);
 
   // Settle into the slot, or fly out once the card has left the deck.
@@ -201,8 +333,11 @@ function StackCardItem({
         onExited(id);
         return;
       }
+      // A card that rejoins the deck mid-flight clears this blur as it settles.
+      blurred.current = true;
       const tween = gsap.to(el, {
         ...target,
+        filter: EXIT_BLUR,
         duration: EXIT.duration,
         ease: EXIT.ease,
         overwrite: "auto",
@@ -213,21 +348,51 @@ function StackCardItem({
       };
     }
 
-    const target = { x, y, rotation, opacity: 1, scale: 1, zIndex };
+    const target = { x, y, rotation, scale, opacity: 1, zIndex };
     if (reduce) {
-      gsap.set(el, target);
+      gsap.set(el, { ...target, clearProps: "filter" });
+      blurred.current = false;
+      introPending.current = false;
       return;
     }
-    const tween = gsap.to(el, {
+    const delay = introPending.current ? offset * INTRO_STAGGER : 0;
+    const settle = gsap.to(el, {
       ...target,
       duration: SETTLE.duration,
       ease: SETTLE.ease,
+      delay,
       overwrite: "auto",
     });
+    // The blur clears on its own curve: a spring would overshoot below 0px.
+    const unblur = blurred.current
+      ? gsap.to(el, {
+          filter: "blur(0px)",
+          duration: 0.5,
+          delay,
+          ease: "power3.out",
+          clearProps: "filter",
+          onComplete: () => {
+            blurred.current = false;
+            introPending.current = false;
+          },
+        })
+      : null;
     return () => {
-      tween.kill();
+      settle.kill();
+      unblur?.kill();
     };
-  }, [x, y, rotation, zIndex, exiting, exitX, exitRotation, count, id, onExited]);
+  }, [x, y, rotation, scale, zIndex, exiting, exitX, exitRotation, count, id, offset, onExited]);
+
+  // First load only: the front card's parts blur in, top to bottom. A card that
+  // later moves to the front already has its copy.
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el || !introPending.current || !isTop || exiting || !hasBody || prefersReducedMotion()) return;
+    const parts = el.querySelectorAll("[data-reveal]");
+    if (!parts.length) return;
+    const tween = reveal(parts, INTRO_COPY_DELAY);
+    return () => stopReveal(tween, parts);
+  }, [isTop, exiting, hasBody]);
 
   // Unmount: drop any drag in progress and the drag's return spring.
   useEffect(() => {
@@ -265,6 +430,7 @@ function StackCardItem({
       if (!dragging) {
         if (Math.hypot(dx, ev.pageY - startY) < DRAG_START_PX) return;
         dragging = true;
+        el.dataset.dragging = "true";
         gsap.killTweensOf(el, "x,rotation");
       }
       paintDrag(el, (origin + dx) * DRAG_ELASTIC);
@@ -274,6 +440,7 @@ function StackCardItem({
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerup", end);
       window.removeEventListener("pointercancel", end);
+      el.dataset.dragging = "false";
       endDrag.current = null;
     };
 
@@ -317,10 +484,12 @@ function StackCardItem({
   return (
     <div
       ref={ref}
+      data-icon-host
       onPointerDown={handlePointerDown}
       style={{ transformOrigin: "bottom center", ...startStyle }}
       className={cn(
-        "absolute inset-x-0 bottom-0 top-0 rounded-[26px] border border-foreground/10 dark:border-foreground/15 bg-card p-6 shadow-[0_10px_25px_-5px_rgba(0,0,0,0.06),0_2px_6px_-2px_rgba(0,0,0,0.04)] dark:shadow-[0_12px_28px_-6px_rgba(0,0,0,0.6),0_2px_6px_-2px_rgba(0,0,0,0.4)] flex flex-col justify-between overflow-hidden",
+        "absolute inset-x-0 bottom-0 top-0 flex flex-col justify-between overflow-hidden p-6",
+        CARD_SURFACE,
         isDraggable
           ? "cursor-grab active:cursor-grabbing touch-none select-none"
           : isTop
@@ -333,28 +502,31 @@ function StackCardItem({
         renderCard(item, offset, isTop)
       ) : (
         <>
-          {/* Card Header: Icon, Title, and Action Link */}
+          {/* Card header: icon, title and the link out */}
           <div className="flex items-start justify-between gap-3">
-            <div className="flex items-center gap-3.5 min-w-0">
+            <div className="flex min-w-0 items-center gap-3.5">
               {item.icon && (
-                <div className="size-12 shrink-0 rounded-2xl overflow-hidden flex items-center justify-center pointer-events-none">
+                <div
+                  data-reveal
+                  className="pointer-events-none flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-2xl"
+                >
                   {typeof item.icon === "string" ? (
-                    <img
-                      src={item.icon}
-                      alt={item.title}
-                      className="size-full object-cover"
-                    />
+                    <img src={item.icon} alt={item.title} className="size-full object-cover" />
                   ) : (
                     item.icon
                   )}
                 </div>
               )}
-              <h3 className="font-bold text-xl text-foreground tracking-tight truncate pointer-events-none">
+              <h3
+                data-reveal
+                className="pointer-events-none truncate text-lg font-semibold tracking-tight text-foreground"
+              >
                 {item.title}
               </h3>
             </div>
             {item.href && (
               <a
+                data-reveal
                 href={item.href}
                 target="_blank"
                 rel="noreferrer"
@@ -365,29 +537,34 @@ function StackCardItem({
                     e.preventDefault();
                   }
                 }}
-                className="text-foreground hover:text-primary transition-colors p-0.5 shrink-0 z-20"
+                className={cn(ROUND_BUTTON, "relative z-20 size-9")}
               >
-                <ArrowUpRight className="size-6 stroke-[2.2]" />
+                <ArrowUpRightIcon className="size-4" />
               </a>
             )}
           </div>
 
           {/* Description */}
           {item.description && (
-            <p className="mt-3 text-[15px] text-muted-foreground line-clamp-2 leading-relaxed font-normal pointer-events-none">
+            <p
+              data-reveal
+              className="pointer-events-none mt-3 line-clamp-2 text-sm leading-relaxed text-muted-foreground"
+            >
               {item.description}
             </p>
           )}
 
-          {/* Footer Meta */}
+          {/* Footer meta: category chip, then the date */}
           {(item.category || item.date || item.meta) && (
-            <div className="mt-4 flex items-center gap-2 text-xs font-medium text-muted-foreground/80 pointer-events-none">
-              {item.category && <span>{item.category}</span>}
-              {item.category && (item.date || item.meta) && (
-                <span>·</span>
+            <div data-reveal className="pointer-events-none mt-4 flex items-center gap-2.5">
+              {item.category && (
+                <span className="rounded-full bg-[#F7F7F6] px-2.5 py-1 text-xs font-medium text-foreground/80 dark:bg-background/50">
+                  {item.category}
+                </span>
               )}
-              {item.date && <span>{item.date}</span>}
-              {!item.date && item.meta && <span>{item.meta}</span>}
+              {(item.date || item.meta) && (
+                <span className="text-xs text-muted-foreground">{item.date ?? item.meta}</span>
+              )}
             </div>
           )}
         </>
@@ -438,8 +615,8 @@ function CardDeck({
 }: CardDeckProps) {
   const [shown, setShown] = useState(visible);
   const [exiting, setExiting] = useState<ExitingCard[]>([]);
-  // The cards on screen when the deck mounts appear in place; any card that
-  // joins later animates in.
+  // The cards on screen when the deck mounts play the first-load intro; any card
+  // that joins later animates in from its own pose.
   const [animateEntries, setAnimateEntries] = useState(false);
 
   if (!sameDeck(shown, visible)) {
@@ -488,8 +665,9 @@ function CardDeck({
             start={
               animateEntries
                 ? enterPose(offset, count, direction, slideMultiplier)
-                : restPose(offset, count)
+                : introPose(offset, count)
             }
+            intro={!animateEntries}
             exit={exit}
             isDraggable={isTop && swipeToDismiss && canDismiss}
             onSwipe={onSwipe}
@@ -500,6 +678,69 @@ function CardDeck({
         );
       })}
     </>
+  );
+}
+
+// ============================================================================
+// FINISHED PANEL
+// ============================================================================
+
+/** Shown once the last card has been discarded. */
+function DonePanel({ onReplay }: { onReplay: () => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  // The panel blurs in once the last card is on its way out, then its parts follow.
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el || prefersReducedMotion()) return;
+    const parts = el.querySelectorAll("[data-reveal]");
+    const panel = gsap.fromTo(
+      el,
+      { opacity: 0, y: 14, filter: "blur(10px)" },
+      { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, delay: 0.18, ease: "power3.out", clearProps: CLEAR_REVEAL },
+    );
+    const copy = reveal(parts, 0.3);
+    return () => {
+      stopReveal(copy, parts);
+      panel.kill();
+      gsap.set(el, { clearProps: CLEAR_REVEAL });
+    };
+  }, []);
+
+  const replay = () => {
+    const el = ref.current;
+    if (!el || prefersReducedMotion()) {
+      onReplay();
+      return;
+    }
+    gsap.to(el, {
+      opacity: 0,
+      y: -4,
+      duration: 0.18,
+      ease: "power2.out",
+      overwrite: "auto",
+      onComplete: onReplay,
+    });
+  };
+
+  return (
+    <div
+      ref={ref}
+      className="absolute inset-0 flex flex-col items-center justify-center gap-4 rounded-[1.75rem] bg-[#F7F7F6] p-6 text-center dark:bg-background/50"
+    >
+      <p data-reveal className="text-sm text-muted-foreground">
+        All cards have been reviewed.
+      </p>
+      <button
+        data-reveal
+        type="button"
+        onClick={replay}
+        className="inline-flex h-10 items-center gap-2 rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-[0.98] [transition:background-color_500ms_cubic-bezier(0.22,1,0.36,1),transform_200ms_cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+      >
+        <RotateCcwIcon className="size-4" />
+        Replay deck
+      </button>
+    </div>
   );
 }
 
@@ -525,6 +766,7 @@ export const CardStack = React.forwardRef<HTMLDivElement, CardStackProps>(
       showNavigation = true,
       showHeader = true,
       canDismissLastCard = false,
+      onKeyDown,
       ...props
     },
     ref,
@@ -533,6 +775,15 @@ export const CardStack = React.forwardRef<HTMLDivElement, CardStackProps>(
       Math.min(Math.max(0, defaultIndex), Math.max(0, items.length - 1)),
     );
     const [direction, setDirection] = useState<1 | -1>(1);
+    const headerRef = useRef<HTMLDivElement>(null);
+
+    // First load: the header's parts blur in once, just after the cards start to deal.
+    useLayoutEffect(() => {
+      const parts = headerRef.current?.querySelectorAll("[data-reveal]");
+      if (!parts?.length || prefersReducedMotion()) return;
+      const tween = reveal(parts, 0.1);
+      return () => stopReveal(tween, parts);
+    }, []);
 
     if (!items || items.length === 0) {
       return null;
@@ -570,6 +821,25 @@ export const CardStack = React.forwardRef<HTMLDivElement, CardStackProps>(
       onCardChange?.(nextIdx % total);
     };
 
+    const handleReplay = () => {
+      setDirection(-1);
+      setCurrentIndex(0);
+      onCardChange?.(0);
+    };
+
+    // Arrow keys step the deck while the stack itself has focus: a swipe deck
+    // discards, a button deck moves back and forth.
+    const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+      onKeyDown?.(e);
+      if (e.defaultPrevented || e.target !== e.currentTarget || isCompleted) return;
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault();
+      const key = e.key === "ArrowRight" ? "right" : "left";
+      if (swipeToDismiss) handleDismissCard(key);
+      else if (key === "right") handleNext();
+      else handlePrev();
+    };
+
     // Calculate visible cards from current index
     const visibleItems: DeckEntry[] = [];
     const count = Math.min(visibleCards, total);
@@ -588,50 +858,61 @@ export const CardStack = React.forwardRef<HTMLDivElement, CardStackProps>(
     }
 
     const slideMultiplier = slideDirection === "left" ? -1 : 1;
+    const counterText = isCompleted ? "0 left" : `${Math.min(currentIndex + 1, total)} of ${total}`;
 
     return (
       <div
         ref={ref}
-        className={cn("w-full max-w-[500px] select-none", className)}
+        role="group"
+        aria-roledescription="card stack"
+        aria-label={title ?? "Card stack"}
+        tabIndex={0}
+        onKeyDown={handleKeyDown}
+        className={cn(
+          "w-full max-w-[500px] select-none rounded-[1.75rem] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+          className,
+        )}
         {...props}
       >
-        {/* Header: Title/Counter on left, Navigation Arrows on right */}
+        {/* Header: title or counter on the left, navigation on the right */}
         {showHeader && (
-          <div className="flex items-center justify-between mb-4 px-1">
+          <div ref={headerRef} className="mb-4 flex items-center justify-between px-1">
             {title ? (
-              <h2 className="text-xl font-bold tracking-tight text-foreground">
+              <h2 data-reveal className="text-xl font-semibold tracking-tight text-foreground">
                 {title}
               </h2>
             ) : (
-              <span className="text-sm font-medium text-muted-foreground/80 tabular-nums">
-                {isCompleted ? "0 left" : `${Math.min(currentIndex + 1, total)} of ${total}`}
-              </span>
+              <div data-reveal>
+                <Counter text={counterText} />
+              </div>
             )}
             <div className="flex items-center gap-3">
               {title && (
-                <span className="text-sm font-medium text-muted-foreground/80 tabular-nums">
-                  {isCompleted ? "0 left" : `${Math.min(currentIndex + 1, total)} of ${total}`}
-                </span>
+                <div data-reveal>
+                  <Counter text={counterText} />
+                </div>
               )}
               {showNavigation && (
                 <div className="flex items-center gap-1.5">
                   <button
+                    data-reveal
                     type="button"
                     onClick={handlePrev}
                     disabled={!canPrev}
                     aria-label="Previous card"
-                    className="size-9 rounded-xl border border-foreground/10 dark:border-foreground/15 bg-card hover:bg-muted active:scale-95 transition-all flex items-center justify-center text-foreground disabled:opacity-30 disabled:pointer-events-none shadow-xs"
+                    className={cn(ROUND_BUTTON, "size-9")}
                   >
-                    <ArrowLeft className="size-4" />
+                    <ArrowLeftIcon className="size-4" />
                   </button>
                   <button
+                    data-reveal
                     type="button"
                     onClick={handleNext}
                     disabled={!canNext}
                     aria-label="Next card"
-                    className="size-9 rounded-xl border border-foreground/10 dark:border-foreground/15 bg-card hover:bg-muted active:scale-95 transition-all flex items-center justify-center text-foreground disabled:opacity-30 disabled:pointer-events-none shadow-xs"
+                    className={cn(ROUND_BUTTON, "size-9")}
                   >
-                    <ArrowRight className="size-4" />
+                    <ArrowRightIcon className="size-4" />
                   </button>
                 </div>
               )}
@@ -639,36 +920,21 @@ export const CardStack = React.forwardRef<HTMLDivElement, CardStackProps>(
           </div>
         )}
 
-        {/* Stack Container with generous padding so stacked cards and shadows never clip */}
-        <div className="relative w-full overflow-hidden pt-7 pr-12 pb-8 pl-2">
-          <div className="relative h-[195px] sm:h-[200px] w-full">
-            {isCompleted ? (
-              <div className="size-full rounded-[26px] border border-dashed border-foreground/15 dark:border-foreground/20 flex flex-col items-center justify-center gap-3 p-6 text-center bg-muted/20">
-                <p className="text-sm font-medium text-muted-foreground">
-                  All cards have been reviewed!
-                </p>
-                <button
-                  type="button"
-                  onClick={() => setCurrentIndex(0)}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-primary text-primary-foreground hover:opacity-90 active:scale-95 transition-all shadow-xs"
-                >
-                  <RotateCcw className="size-3.5" />
-                  Replay deck
-                </button>
-              </div>
-            ) : (
-              <CardDeck
-                visible={visibleItems}
-                count={count}
-                direction={direction}
-                slideMultiplier={slideMultiplier}
-                swipeToDismiss={swipeToDismiss}
-                canDismiss={canDismiss}
-                onSwipe={handleDismissCard}
-                renderCard={renderCard}
-                cardClassName={cardClassName}
-              />
-            )}
+        {/* Stack container with generous padding so stacked cards and shadows never clip */}
+        <div style={EDGE_MASK} className="relative w-full overflow-hidden px-10 pb-10 pt-7">
+          <div className="relative h-[210px] w-full">
+            {isCompleted && <DonePanel onReplay={handleReplay} />}
+            <CardDeck
+              visible={visibleItems}
+              count={count}
+              direction={direction}
+              slideMultiplier={slideMultiplier}
+              swipeToDismiss={swipeToDismiss}
+              canDismiss={canDismiss}
+              onSwipe={handleDismissCard}
+              renderCard={renderCard}
+              cardClassName={cardClassName}
+            />
           </div>
         </div>
       </div>

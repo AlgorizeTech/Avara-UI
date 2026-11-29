@@ -39,7 +39,11 @@ export function SandboxFrame({
   viewportWidth?: number | null;
   /** Visually shrinks the frame (real viewport stays viewportWidth). */
   scale?: number;
-  /** Bump to fully reload the sandbox document. */
+  /**
+   * Bump to replay the demo from the start. The document stays loaded and only
+   * the demo remounts inside it (the same thing the inline preview does), so
+   * there is no fetch, no boot and no loading state.
+   */
   resetKey?: number;
   minHeight?: number;
   maxHeight?: number;
@@ -67,24 +71,24 @@ export function SandboxFrame({
   const fillRef = useRef(fill);
   fillRef.current = fill;
 
-  // New document (mount or reset) → back to the loading state until the demo
-  // signals it has actually mounted. A safety timeout reveals the frame even
-  // if the signal never arrives (e.g. a demo that crashed).
+  // New document → back to the loading state until the demo signals it has
+  // actually mounted. A safety timeout reveals the frame even if the signal
+  // never arrives (e.g. a demo that crashed).
   useEffect(() => {
     setReady(false);
     const timeout = window.setTimeout(() => setReady(true), 8000);
     return () => window.clearTimeout(timeout);
-  }, [name, resetKey]);
+  }, [name]);
 
-  // The iframe reloads ONLY on reset — live prop changes go over postMessage.
+  // The document loads once per demo — live prop changes and replays go over
+  // postMessage, so nothing after the first load waits on the network.
   const src = useMemo(() => {
     const query = new URLSearchParams();
     if (propsRef.current) query.set("props", JSON.stringify(propsRef.current));
     if (!isDefaultAccent(accentRef.current)) query.set("accent", accentRef.current!);
     const search = query.toString();
     return `/preview/${name}${search ? `?${search}` : ""}`;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [name, resetKey]);
+  }, [name]);
 
   const post = (message: Record<string, unknown>) => {
     iframeRef.current?.contentWindow?.postMessage(
@@ -112,6 +116,15 @@ export function SandboxFrame({
   useEffect(() => {
     post({ type: "sandbox:fill", fill });
   }, [fill]);
+
+  // A reset replays the demo inside the loaded document. The previous value is
+  // compared, not a "mounted" flag, so a StrictMode double run does not replay.
+  const lastResetKey = useRef(resetKey);
+  useEffect(() => {
+    if (lastResetKey.current === resetKey) return;
+    lastResetKey.current = resetKey;
+    post({ type: "sandbox:reset" });
+  }, [resetKey]);
 
   // A demo can hand a theme switch to the page (`sandbox:theme`): a View
   // Transition can't leave the iframe's document, so the theme-switcher demo
@@ -221,7 +234,6 @@ export function SandboxFrame({
       style={fill ? undefined : { height: Math.round(frameHeight * safeScale) }}
     >
       <iframe
-        key={resetKey}
         ref={iframeRef}
         src={src}
         title={`${name} sandbox preview`}

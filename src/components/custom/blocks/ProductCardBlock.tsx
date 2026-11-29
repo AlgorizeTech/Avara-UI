@@ -1,22 +1,27 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { cn } from "@/lib/utils";
+import { useBlurReveal } from "@/lib/animate";
 import {
-  Heart,
-  ShoppingCart,
-  Star,
-  Zap,
-  CheckCircle2,
-  Plus,
-  Eye,
-} from "lucide-react";
+  EyeIcon,
+  HeartIcon,
+  PlusIcon,
+  ShoppingCartIcon,
+  StarIcon,
+  ZapIcon,
+} from "@/components/custom/ui/animated-icons";
 
 export type ProductCardVariant = "standard" | "compact" | "horizontal";
 
 export interface ProductColorOption {
   name: string;
-  value: string; // Tailwind color class or hex string (e.g. 'bg-indigo-600')
+  /**
+   * Tailwind classes for the swatch (e.g. 'bg-indigo-600'). Anything after a
+   * `|` is ignored by the swatch, so the same string can carry the tint the
+   * image area switches to.
+   */
+  value: string;
 }
 
 export interface ProductCardProps {
@@ -44,12 +49,27 @@ export interface ProductCardProps {
 }
 
 const badgeColorStyles: Record<string, string> = {
-  emerald: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/20",
-  rose: "bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/20",
-  indigo: "bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border-indigo-500/20",
-  amber: "bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/20",
-  zinc: "bg-zinc-500/15 text-zinc-700 dark:text-zinc-300 border-zinc-500/20",
+  emerald: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400",
+  rose: "bg-rose-500/15 text-rose-700 dark:text-rose-400",
+  indigo: "bg-indigo-500/15 text-indigo-700 dark:text-indigo-400",
+  amber: "bg-amber-500/15 text-amber-700 dark:text-amber-400",
+  zinc: "bg-zinc-500/15 text-zinc-700 dark:text-zinc-300",
 };
+
+// Surfaces are lit by shadow and tone, never outlined (see DESIGN.md).
+const SURFACE =
+  "bg-card shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]";
+const LIFT =
+  "hover:-translate-y-0.5 hover:shadow-[0_24px_48px_-24px_rgb(0_0_0/0.28)] cursor-pointer";
+const WELL = "bg-[#F7F7F6] dark:bg-background/50";
+const WELL_HOVER = "hover:bg-[#EFEFED] dark:hover:bg-background/70";
+const SOFT = "ease-[cubic-bezier(0.22,1,0.36,1)]";
+const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+
+const BUTTON =
+  "inline-flex items-center justify-center gap-1.5 rounded-full text-xs font-medium cursor-pointer transition-[background-color,opacity,transform] duration-[600ms] motion-reduce:transition-none active:scale-[0.98] active:duration-200";
+const PRIMARY = "bg-primary text-primary-foreground hover:opacity-90";
+const SECONDARY = `text-foreground ${WELL} ${WELL_HOVER}`;
 
 export function ProductCard({
   className,
@@ -76,6 +96,8 @@ export function ProductCard({
 }: ProductCardProps) {
   const [liked, setLiked] = useState(false);
   const [selectedColorIdx, setSelectedColorIdx] = useState(defaultColorIndex);
+  const rootRef = useRef<HTMLElement | null>(null);
+  useBlurReveal(rootRef);
 
   const handleFavoriteClick = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -90,49 +112,64 @@ export function ProductCard({
     onColorChange?.(color, idx);
   };
 
+  const badgeChip = badge && (
+    <span
+      className={cn(
+        "rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider",
+        badgeColorStyles[badgeVariant] || badgeColorStyles.emerald,
+      )}
+    >
+      {badge}
+    </span>
+  );
+
   if (variant === "horizontal") {
     return (
       <article
+        ref={rootRef}
+        data-reveal-root=""
         className={cn(
-          "w-full rounded-2xl bg-primary/[0.008] border border-primary/20 p-4 flex flex-col sm:flex-row items-center gap-4 text-foreground transition-all duration-200",
-          interactive && "hover:shadow-md hover:border-primary/50 hover:-translate-y-0.5",
-          className
+          "flex w-full flex-col items-center gap-4 rounded-[1.75rem] p-3 text-foreground transition-[transform,box-shadow] duration-[600ms] motion-reduce:transition-none sm:flex-row",
+          SOFT,
+          SURFACE,
+          interactive && LIFT,
+          className,
         )}
       >
-        {/* Thumbnail Image */}
-        <div className="size-24 rounded-2xl bg-primary/10 border border-primary/20 shrink-0 flex items-center justify-center overflow-hidden">
+        {/* Thumbnail */}
+        <div
+          data-reveal=""
+          className={cn(
+            "flex size-24 shrink-0 items-center justify-center overflow-hidden rounded-[1.25rem]",
+            WELL,
+          )}
+        >
           {image || <span className="text-3xl font-bold">🛍️</span>}
         </div>
 
         {/* Content */}
-        <div className="flex-1 space-y-1 text-center sm:text-left min-w-0">
-          <div className="flex items-center justify-center sm:justify-start gap-2 flex-wrap">
-            {badge && (
-              <span
-                className={cn(
-                  "px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase border",
-                  badgeColorStyles[badgeVariant] || badgeColorStyles.emerald
-                )}
-              >
-                {badge}
-              </span>
-            )}
+        <div data-reveal="" className="min-w-0 flex-1 space-y-1.5 text-center sm:text-left">
+          <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
+            {badgeChip}
             {rating !== undefined && (
-              <span className="text-xs font-semibold text-amber-500 flex items-center gap-1">
-                <Star className="size-3 fill-amber-500" /> {rating}
+              <span className="flex items-center gap-1 text-xs font-semibold text-amber-500">
+                <StarIcon className="size-3 fill-amber-500" /> {rating}
               </span>
             )}
           </div>
-          <h4 className="text-base font-extrabold text-foreground line-clamp-1">{title}</h4>
+          <h4 className="line-clamp-1 text-base font-semibold text-foreground">{title}</h4>
           {description && (
-            <p className="text-xs text-muted-foreground line-clamp-1">{description}</p>
+            <p className="line-clamp-1 text-xs text-muted-foreground">{description}</p>
           )}
         </div>
 
-        {/* Price & Action */}
-        <div className="flex items-center gap-4 shrink-0 border-t sm:border-t-0 sm:border-l border-border/60 pt-3 sm:pt-0 sm:pl-4 w-full sm:w-auto justify-between sm:justify-end">
+        {/* Price & action */}
+        <div
+          data-reveal=""
+          className="flex w-full shrink-0 items-center justify-between gap-4 pr-1 sm:w-auto sm:justify-end"
+        >
           <div className="text-left sm:text-right">
-            <span className="text-lg font-bold text-foreground">{price}</span>
+            <span className="text-lg font-semibold text-foreground">{price}</span>
             {originalPrice && (
               <p className="text-xs text-muted-foreground line-through">{originalPrice}</p>
             )}
@@ -141,9 +178,10 @@ export function ProductCard({
             <button
               type="button"
               onClick={onAddToCart}
-              className="size-10 rounded-xl bg-primary text-primary-foreground flex items-center justify-center hover:opacity-90 transition-opacity active:scale-95 shadow-xs"
+              aria-label={`Add ${title} to cart`}
+              className={cn(BUTTON, PRIMARY, SOFT, FOCUS, "size-11 shrink-0")}
             >
-              <Plus className="size-5" />
+              <PlusIcon className="size-5" />
             </button>
           )}
         </div>
@@ -153,28 +191,37 @@ export function ProductCard({
 
   return (
     <article
+      ref={rootRef}
+      data-reveal-root=""
       className={cn(
-        "w-full rounded-2xl bg-primary/[0.008] border border-primary/20 overflow-hidden flex flex-col justify-between text-foreground transition-all duration-200 group",
-        interactive && "hover:shadow-lg hover:border-primary/50 hover:-translate-y-1",
-        className
+        "group flex w-full flex-col justify-between overflow-hidden rounded-[1.75rem] p-2 text-foreground transition-[transform,box-shadow] duration-[600ms] motion-reduce:transition-none",
+        SOFT,
+        SURFACE,
+        interactive && LIFT,
+        className,
       )}
     >
-      {/* Image Preview Area */}
-      <div className="relative aspect-4/3 w-full bg-gradient-to-br from-primary/10 via-primary/5 to-transparent flex items-center justify-center p-0 overflow-hidden">
-        {badge && (
-          <span
-            className={cn(
-              "absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider border z-20",
-              badgeColorStyles[badgeVariant] || badgeColorStyles.emerald
-            )}
-          >
-            {badge}
-          </span>
+      {/* Image area */}
+      <div
+        data-reveal=""
+        className={cn(
+          "relative flex aspect-4/3 w-full items-center justify-center overflow-hidden rounded-[1.25rem]",
+          WELL,
         )}
+      >
+        {badgeChip && <div className="absolute left-3 top-3 z-20">{badgeChip}</div>}
 
         {inStock !== undefined && (
-          <div className="absolute top-3 right-3 flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-[10px] font-extrabold z-20">
-            <CheckCircle2 className="size-3" /> {inStock ? "In Stock" : "Out of Stock"}
+          <div className="absolute right-3 top-3 z-20 flex items-center gap-1.5 rounded-full bg-card/90 px-2.5 py-1 text-[10px] font-semibold text-foreground backdrop-blur-sm">
+            {inStock ? (
+              <span className="relative flex size-1.5" aria-hidden>
+                <span className="absolute inset-0 rounded-full bg-emerald-500 opacity-60 animate-ping motion-reduce:animate-none" />
+                <span className="relative size-1.5 rounded-full bg-emerald-500" />
+              </span>
+            ) : (
+              <span aria-hidden className="size-1.5 rounded-full bg-muted-foreground/60" />
+            )}
+            {inStock ? "In Stock" : "Out of Stock"}
           </div>
         )}
 
@@ -182,59 +229,75 @@ export function ProductCard({
           <button
             type="button"
             onClick={handleFavoriteClick}
+            aria-label={liked ? "Remove from favourites" : "Add to favourites"}
+            aria-pressed={liked}
             className={cn(
-              "absolute right-3 p-2 rounded-full bg-background/80 backdrop-blur-xs border border-border text-muted-foreground hover:text-rose-500 transition-colors shadow-2xs z-20",
-              inStock !== undefined ? "top-10" : "top-3"
+              "absolute right-3 z-20 grid size-9 place-items-center rounded-full bg-card/90 text-muted-foreground backdrop-blur-sm transition-[color,transform] duration-[600ms] hover:text-rose-500 motion-reduce:transition-none cursor-pointer active:scale-[0.96] active:duration-200",
+              SOFT,
+              FOCUS,
+              inStock !== undefined ? "top-12" : "top-3",
             )}
           >
-            <Heart className={cn("size-4", liked && "fill-rose-500 text-rose-500")} />
+            <HeartIcon
+              className={cn("size-4", liked && "fill-rose-500 text-rose-500")}
+              animateOnMount={liked}
+            />
           </button>
         )}
 
-        {/* Product Visual */}
-        <div className="w-full h-full flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
+        {/* Product visual */}
+        <div
+          className={cn(
+            "flex h-full w-full items-center justify-center transition-transform duration-700 motion-reduce:transition-none group-hover:scale-105",
+            SOFT,
+          )}
+        >
           {image || <span className="text-4xl font-bold">📦</span>}
         </div>
       </div>
 
-      {/* Body Content */}
-      <div className="p-4 pb-2 flex-1 flex flex-col justify-between">
+      {/* Body */}
+      <div data-reveal="" className="flex flex-1 flex-col justify-between px-3 pb-1 pt-4">
         <div className="space-y-1">
-          <div className="flex items-center justify-between text-xs text-muted-foreground mb-1">
-            {subtitle && <span className="font-semibold text-primary">{subtitle}</span>}
+          <div className="mb-1 flex items-center justify-between text-xs text-muted-foreground">
+            {subtitle && <span className="font-medium">{subtitle}</span>}
             {rating !== undefined && (
-              <span className="flex items-center gap-1 font-semibold text-amber-500 ml-auto">
-                <Star className="size-3.5 fill-amber-500" /> {rating}
+              <span className="ml-auto flex items-center gap-1 font-semibold text-amber-500">
+                <StarIcon className="size-3.5 fill-amber-500" /> {rating}
                 {reviewsCount !== undefined && (
-                  <span className="text-muted-foreground font-normal">({reviewsCount})</span>
+                  <span className="font-normal text-muted-foreground">({reviewsCount})</span>
                 )}
               </span>
             )}
           </div>
 
-          <h3 className="text-base font-extrabold text-foreground line-clamp-1">{title}</h3>
+          <h3 className="line-clamp-1 text-base font-semibold text-foreground">{title}</h3>
           {description && (
-            <p className="text-xs text-muted-foreground line-clamp-2">{description}</p>
+            <p className="line-clamp-2 text-xs text-muted-foreground">{description}</p>
           )}
         </div>
 
-        {/* Color Options Swatches */}
+        {/* Colour swatches */}
         {colors && colors.length > 0 && (
-          <div className="flex items-center justify-between pt-3 mt-2 border-t border-border/40">
-            <span className="text-[11px] font-semibold text-muted-foreground">Color</span>
-            <div className="flex items-center gap-1.5">
+          <div className="mt-3 flex items-center justify-between">
+            <span className="text-[11px] font-medium text-muted-foreground">Color</span>
+            <div className="flex items-center gap-2">
               {colors.map((col, idx) => (
                 <button
                   key={col.name || idx}
                   type="button"
                   title={col.name}
+                  aria-label={col.name}
+                  aria-pressed={selectedColorIdx === idx}
                   onClick={(e) => handleColorSelect(col, idx, e)}
                   className={cn(
-                    "size-3.5 rounded-full border transition-all",
-                    col.value,
+                    "size-4 cursor-pointer rounded-full transition-[transform,box-shadow,opacity] duration-[600ms] motion-reduce:transition-none",
+                    SOFT,
+                    FOCUS,
+                    col.value.split("|")[0],
                     selectedColorIdx === idx
-                      ? "ring-2 ring-primary/30 ring-offset-1 scale-110"
-                      : "opacity-75 hover:opacity-100"
+                      ? "scale-110 ring-2 ring-foreground/25 ring-offset-2 ring-offset-card"
+                      : "opacity-70 hover:opacity-100",
                   )}
                 />
               ))}
@@ -243,14 +306,12 @@ export function ProductCard({
         )}
       </div>
 
-      {/* Footer / Actions */}
-      <div className="p-4 pt-2 flex items-center justify-between border-t border-border/40 mt-1">
+      {/* Footer / actions */}
+      <div data-reveal="" className="flex items-center justify-between gap-2 px-3 pb-2 pt-4">
         <div>
-          <span className="text-lg font-bold text-foreground">{price}</span>
+          <span className="text-lg font-semibold text-foreground">{price}</span>
           {originalPrice && (
-            <span className="text-xs text-muted-foreground line-through ml-2">
-              {originalPrice}
-            </span>
+            <span className="ml-2 text-xs text-muted-foreground line-through">{originalPrice}</span>
           )}
         </div>
 
@@ -259,9 +320,9 @@ export function ProductCard({
             <button
               type="button"
               onClick={onQuickView}
-              className="px-3 py-2 rounded-xl border border-primary/30 bg-background hover:bg-primary/10 hover:text-primary hover:border-primary/50 text-foreground text-xs font-semibold flex items-center gap-1.5 transition-colors active:scale-95 cursor-pointer"
+              className={cn(BUTTON, SECONDARY, SOFT, FOCUS, "h-10 px-3.5")}
             >
-              <Eye className="size-3.5" /> Quick View
+              <EyeIcon className="size-3.5" /> Quick View
             </button>
           )}
 
@@ -269,9 +330,9 @@ export function ProductCard({
             <button
               type="button"
               onClick={onAddToCart}
-              className="px-3.5 py-2 rounded-xl bg-primary text-primary-foreground text-xs font-semibold flex items-center gap-1.5 hover:opacity-90 transition-opacity active:scale-95 shadow-xs"
+              className={cn(BUTTON, PRIMARY, SOFT, FOCUS, "h-10 px-4")}
             >
-              <ShoppingCart className="size-3.5" /> Add
+              <ShoppingCartIcon className="size-3.5" /> Add
             </button>
           )}
 
@@ -279,9 +340,9 @@ export function ProductCard({
             <button
               type="button"
               onClick={onBuyNow}
-              className="px-3.5 py-2 rounded-xl bg-primary text-primary-foreground text-xs font-semibold flex items-center gap-1.5 hover:opacity-90 transition-opacity active:scale-95 shadow-xs"
+              className={cn(BUTTON, PRIMARY, SOFT, FOCUS, "h-10 px-4")}
             >
-              <Zap className="size-3.5" /> Buy Now
+              <ZapIcon className="size-3.5" /> Buy Now
             </button>
           )}
         </div>

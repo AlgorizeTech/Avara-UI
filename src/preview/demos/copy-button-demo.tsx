@@ -1,5 +1,6 @@
 "use client";
 
+import { isDefaultAccent, toBlockColor } from "@/lib/accent";
 import { REGISTRY_NAMESPACE } from "@/lib/registry";
 import {
   CopyButton,
@@ -7,7 +8,7 @@ import {
   type CopyButtonVariant,
   CopyField,
 } from "@/components/custom/blocks/CopyButtonBlock";
-import { Link2, Terminal } from "lucide-react";
+import { Link2Icon as Link2, TerminalIcon as Terminal } from "@/components/custom/ui/animated-icons";
 
 const VARIANTS: CopyButtonVariant[] = ["solid", "soft", "outline", "ghost"];
 const SIZES: CopyButtonSize[] = ["sm", "md", "lg"];
@@ -15,7 +16,7 @@ const SIZES: CopyButtonSize[] = ["sm", "md", "lg"];
 const SNIPPET = `npx shadcn@latest add ${REGISTRY_NAMESPACE}/copy-button`;
 
 export default function CopyButtonDemo({
-  color = "primary",
+  color: pickerColor = "mono",
   variant = "solid",
   size = "md",
   example = "basic",
@@ -26,6 +27,8 @@ export default function CopyButtonDemo({
   /** Which preview to render. */
   example?: "basic" | "variants" | "sizes" | "icon" | "field" | "inset" | "code" | "labels";
 }) {
+  // The picker's "Default" chip means the component's own black and white.
+  const color = isDefaultAccent(pickerColor) ? "mono" : toBlockColor(pickerColor);
   const frame = "w-full flex items-center justify-center min-h-[300px] px-6 relative z-10";
 
   if (example === "variants") {
@@ -103,8 +106,8 @@ export default function CopyButtonDemo({
   if (example === "code") {
     return (
       <div className={frame}>
-        <div className="w-full max-w-lg overflow-hidden rounded-xl border border-border bg-muted">
-          <div className="flex items-center justify-between border-b border-border px-4 py-2">
+        <div className="w-full max-w-lg overflow-hidden rounded-[1.25rem] bg-[#F7F7F6] dark:bg-background/50">
+          <div className="flex items-center justify-between px-4 py-2">
             <span className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
               <Terminal className="h-3.5 w-3.5" /> Terminal
             </span>
@@ -113,7 +116,7 @@ export default function CopyButtonDemo({
               size="sm"
               variant="ghost"
               color={color}
-              className="text-muted-foreground hover:bg-foreground/10 hover:text-foreground"
+              className="text-muted-foreground hover:bg-foreground/[0.06] hover:text-foreground"
             />
           </div>
           {/* `overflow-auto`, not `overflow-x-auto`: globals.css zeroes the

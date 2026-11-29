@@ -279,6 +279,11 @@
           "path": "src/components/custom/blocks/motion-curves.ts",
           "type": "registry:component",
           "target": "components/custom/blocks/motion-curves.ts"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
       "docs": "Named exports: AIChat, plus ChatThread, Message, ChatModel, EffortOption, ComposerTool, SendPayload and UploadHandler types. Responses are mocked — wire `onSend` ({ content, attachments, model, effort, tools }) to your endpoint and `uploadFile` (file, onProgress, signal) to your storage. The composer ships with a + menu (`tools`: one upload row opens the picker, the rest insert @Label mentions), drag-and-drop attachments (rocket progress indicator), a `models` picker, a Faster↔Smarter `efforts` slider that lights the prompt bar at the top level, and mic dictation via getUserMedia + the Web Speech API with graceful fallbacks. Variants: default | minimal | glass | compact (no history sidebar — opens as a hero with `heroTitle` over the prompt bar until the first message; `showSidebar={false}` does the same for any variant)."
@@ -293,10 +298,10 @@
         "communication"
       ],
       "dependencies": [
-        "lucide-react",
         "motion"
       ],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
         "https://avaraui.com/r/ui-liquid-glass.json",
         "utils"
       ],
@@ -310,6 +315,11 @@
           "path": "src/components/custom/blocks/glass-panel-context.ts",
           "type": "registry:component",
           "target": "components/custom/blocks/glass-panel-context.ts"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
       "docs": "Motion build of `ai-chat` — same props, markup and install path; install one or the other. Named exports: AIChat, plus ChatThread, Message, ChatModel, EffortOption, ComposerTool, SendPayload and UploadHandler types. Responses are mocked — wire `onSend` ({ content, attachments, model, effort, tools }) to your endpoint and `uploadFile` (file, onProgress, signal) to your storage. The composer ships with a + menu (`tools`: one upload row opens the picker, the rest insert @Label mentions), drag-and-drop attachments (rocket progress indicator), a `models` picker, a Faster↔Smarter `efforts` slider that lights the prompt bar at the top level, and mic dictation via getUserMedia + the Web Speech API with graceful fallbacks. Variants: default | minimal | glass | compact (no history sidebar — opens as a hero with `heroTitle` over the prompt bar until the first message; `showSidebar={false}` does the same for any variant)."
@@ -350,6 +360,11 @@
           "path": "src/components/custom/blocks/motion-curves.ts",
           "type": "registry:component",
           "target": "components/custom/blocks/motion-curves.ts"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
       "docs": "Named export: AIChatWorkspace, plus WorkspaceThread, WorkspaceMessage, WorkspaceModel, WorkspaceEffort, WorkspaceModes, WorkspaceConnector, WorkspaceCard, WorkspaceKnowledgeItem, WorkspaceSendPayload and WorkspaceUploadHandler types. A separate install from `ai-chat`, not a `variant` of it. It starts on the empty screen (title and prompt bar); the first message creates a thread and streams a reply. Wire `onSend` ({ content, attachments, model, effort, modes, connectors, knowledge, language }) to your endpoint and `generateReply` (payload) => string to your model; `uploadFile` (file, onProgress, signal) takes real uploads. Replies are simulated until you pass `generateReply`. The pill in the prompt bar is the model picker (`models`: pro and premium tiers play a flourish); the chip button is the effort slider; research, image and bulb are `modes` (`defaultModes`). `connectors` ({ id, label, logo }) fill the apps strip under the prompt bar and unlock on Pro (`defaultPlan`, `onUpgrade`). `user` ({ name, email, avatarUrl }) fills the account menu (View profile calls `onProfile`, Settings opens the built-in toggles, Sign out calls `onSignOut`). Discover, Library and Templates are real screens fed by `exploreCards`, `knowledgeBase` and `templates`. Colour: `color` is primary (theme tokens, the default) | indigo | rose | emerald | zinc | any hex."
@@ -809,10 +824,9 @@
         "data-display",
         "utilities"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
@@ -834,11 +848,10 @@
         "forms",
         "dates"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
         "https://avaraui.com/r/glass-panel.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
@@ -851,6 +864,11 @@
           "path": "src/components/custom/blocks/glass-panel-context.ts",
           "type": "registry:component",
           "target": "components/custom/blocks/glass-panel-context.ts"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
       "docs": "Named export: BookingCard (plus the BookingSlot and Booking types). `BookingCard` is a compound component — put `BookingCard.Days`, `BookingCard.Times` (pass `slots`), `BookingCard.Submit` and `BookingCard.Confirmation` inside it in any layout; it holds the chosen day and slot and calls `onBook`. It draws no surface of its own: make it the padded inside of whatever panel it sits in so the confirmation reaches the edges. The selected day and slot, the submit and 'Add to calendar' buttons, the check mark and the focus rings use the `--primary` token."
@@ -902,6 +920,11 @@
           "path": "src/components/custom/blocks/breadcrumb-theme.ts",
           "type": "registry:component",
           "target": "components/custom/blocks/breadcrumb-theme.ts"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
       "docs": "Named exports: BreadcrumbBlock, getThemeStyles (from breadcrumb-theme.ts, which installs alongside). `items` take { label, href?, icon? }; `maxItems` collapses the middle into an ellipsis past that count. Separator styles: classic | slash | solid | ghost. Renders next/link, so it needs edits outside Next.js."
@@ -925,6 +948,11 @@
           "path": "src/components/custom/blocks/BreadcrumbFlowBlock.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/BreadcrumbFlowBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
       "docs": "Named exports: Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis. Give each BreadcrumbItem a stable key (its route) and put its BreadcrumbSeparator inside it; items entering or leaving animate and the rest slide. `maxItems` on BreadcrumbList (min 3, Infinity disables) collapses the middle into BreadcrumbEllipsis, opened by hover, click, tap, Enter, Space or ArrowDown; Escape closes it. BreadcrumbLink takes a `render` prop for your router's Link. `labels` on Breadcrumb overrides the built-in strings. Honours prefers-reduced-motion. Zero runtime dependencies."
@@ -992,6 +1020,11 @@
           "path": "src/components/custom/blocks/button-theme.ts",
           "type": "registry:component",
           "target": "components/custom/blocks/button-theme.ts"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
       "docs": "Default export. Supports variant (default | destructive | outline | secondary | ghost | link), size (sm | lg), and a `loading` prop. Ripple keyframes are injected into document.head on mount, so no Tailwind config or global CSS changes are needed."
@@ -1025,6 +1058,11 @@
           "path": "src/components/custom/ui/button-variants.ts",
           "type": "registry:component",
           "target": "components/custom/ui/button-variants.ts"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
       "docs": "Named exports: Calendar, CalendarDashboard, CalendarDayButton. Built on react-day-picker; variants are default | minimal | glass. `mockEvents` is a Record<string, string[]> keyed by date for the event dots. Pulls in `select` and `ui-button` as registry dependencies. For a plain date field, use `date-picker`."
@@ -1038,12 +1076,10 @@
       "categories": [
         "layout"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
-        "https://avaraui.com/r/button.json",
         "https://avaraui.com/r/product-card.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
@@ -1051,6 +1087,11 @@
           "path": "src/components/custom/blocks/CardBlock.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/CardBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
       "docs": "Named exports: Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter, ProjectCard (also ShowcaseCard). Compose primitives or use ProjectCard for rich two-column showcases."
@@ -1067,10 +1108,10 @@
         "actions"
       ],
       "dependencies": [
-        "gsap",
-        "lucide-react"
+        "gsap"
       ],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
@@ -1104,10 +1145,10 @@
         "actions"
       ],
       "dependencies": [
-        "lucide-react",
         "motion"
       ],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
@@ -1597,10 +1638,9 @@
         "actions",
         "forms"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
@@ -4061,10 +4101,9 @@
         "data-display",
         "commerce"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
@@ -4072,6 +4111,11 @@
           "path": "src/components/custom/blocks/ProductCardBlock.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/ProductCardBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
       "docs": "Supports variant=('standard' | 'compact' | 'horizontal'), title, price, colors, badge, rating, onAddToCart, onBuyNow, and onQuickView."
@@ -4611,6 +4655,11 @@
           "path": "src/components/custom/blocks/select-theme.ts",
           "type": "registry:component",
           "target": "components/custom/blocks/select-theme.ts"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
       "docs": "Named exports: SelectBlock, getThemeStyles (from select-theme.ts, which installs alongside). `options` take { label, value, icon?, group? } — supplying `group` renders grouped headings. `value` accepts a string, or an array when multiple selection is enabled. Several other blocks depend on this one."

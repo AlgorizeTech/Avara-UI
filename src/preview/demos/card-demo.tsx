@@ -13,22 +13,110 @@ import {
 import { ProductCard, ProductColorOption } from "@/components/custom/blocks/ProductCardBlock";
 import { cn } from "@/lib/utils";
 import {
-  ArrowRight,
-  ArrowUpRight,
-  Bell,
-  Check,
-  CreditCard,
-  Download,
-  Forward,
-  MapPin,
-  MessageCircle,
-  MoreHorizontal,
-  Plane,
-  Settings,
-  ShoppingBasket,
-  Upload,
-  UserPlus,
-} from "lucide-react";
+  ArrowRightIcon as ArrowRight,
+  ArrowUpRightIcon as ArrowUpRight,
+  BellIcon as Bell,
+  CheckIcon as Check,
+  CreditCardIcon as CreditCard,
+  DownloadIcon as Download,
+  ForwardIcon as Forward,
+  MapPinIcon as MapPin,
+  MessageCircleIcon as MessageCircle,
+  MoreHorizontalIcon as MoreHorizontal,
+  PlaneIcon as Plane,
+  SettingsIcon as Settings,
+  ShoppingBasketIcon as ShoppingBasket,
+  UploadIcon as Upload,
+  UserPlusIcon as UserPlus,
+} from "@/components/custom/ui/animated-icons";
+
+/** Layouts whose outer surface is white and shadowed sit on the stone stage (DESIGN.md). */
+const STAGE_MAX_WIDTH: Partial<Record<string, string>> = {
+  standard: "max-w-md",
+  grid: "max-w-3xl",
+  stats: "max-w-5xl",
+  ecommerce: "max-w-6xl",
+  "blog-grid": "",
+  "article-cards": "max-w-6xl",
+  "article-teaser": "max-w-6xl",
+  profile: "",
+  ticket: "",
+  "project-showcase": "",
+};
+
+const WELL = "bg-[#F7F7F6] dark:bg-background/50";
+const WELL_HOVER = "hover:bg-[#EFEFED] dark:hover:bg-background/70";
+const CHIP_SHADOW =
+  "shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]";
+const SOFT = "ease-[cubic-bezier(0.22,1,0.36,1)]";
+
+/** A row inside a card: a well with a round icon chip, a title and a note. */
+function NoticeRow({
+  icon: Icon,
+  title,
+  note,
+}: {
+  icon: typeof Bell;
+  title: string;
+  note: string;
+}) {
+  return (
+    <div
+      data-icon-host
+      className={cn(
+        "flex items-center gap-4 rounded-[1.25rem] p-3 transition-colors duration-[600ms] motion-reduce:transition-none",
+        SOFT,
+        WELL,
+        WELL_HOVER,
+      )}
+    >
+      <span
+        className={cn(
+          "grid size-10 shrink-0 place-items-center rounded-full bg-card text-foreground",
+          CHIP_SHADOW,
+        )}
+      >
+        <Icon className="size-5" />
+      </span>
+      <div className="flex-1 space-y-1">
+        <p className="text-sm font-medium leading-none">{title}</p>
+        <p className="text-xs text-muted-foreground">{note}</p>
+      </div>
+    </div>
+  );
+}
+
+/** One figure in the stat grid. */
+function StatCard({
+  label,
+  value,
+  note,
+  icon: Icon,
+  variant,
+  interactive,
+}: {
+  label: string;
+  value: string;
+  note: string;
+  icon: typeof Bell;
+  variant: "bordered" | "default" | "flat";
+  interactive: boolean;
+}) {
+  return (
+    <Card variant={variant} interactive={interactive} data-icon-host>
+      <CardHeader className="flex flex-row items-center justify-between pb-2">
+        <CardTitle className="text-sm font-medium text-muted-foreground">{label}</CardTitle>
+        <span className={cn("grid size-9 place-items-center rounded-full text-muted-foreground", WELL)}>
+          <Icon className="size-4" />
+        </span>
+      </CardHeader>
+      <CardContent>
+        <div className="text-2xl font-semibold tabular-nums">{value}</div>
+        <p className="mt-1 text-xs font-medium text-emerald-600 dark:text-emerald-400">{note}</p>
+      </CardContent>
+    </Card>
+  );
+}
 
 export default function CardDemo({
   variant = "bordered",
@@ -61,53 +149,31 @@ export default function CardDemo({
     "bg-gradient-to-br from-indigo-500/15 via-purple-500/10 to-indigo-500/5 dark:from-indigo-500/20 dark:to-card border-indigo-500/30"
   );
 
-  return (
-    <div
-      style={
-        layout === "project-showcase"
-          ? {
-              paddingTop: "12px",
-              paddingBottom: "12px",
-              paddingLeft: "12px",
-              paddingRight: "0px",
-            }
-          : undefined
-      }
-      className={cn(
-        "w-full flex items-center justify-center relative z-10",
-        layout === "project-showcase"
-          ? "pt-[12px] pb-[12px] pl-[12px] pr-0 overflow-visible"
-          : "p-4 overflow-hidden",
-      )}
-    >
+  const staged = layout in STAGE_MAX_WIDTH;
+
+  const content = (
+    <>
       {layout === "standard" && (
         <Card variant={variant} interactive={interactive} className="w-full max-w-sm">
           <CardHeader>
             <CardTitle>Notifications</CardTitle>
             <CardDescription>You have 3 unread messages.</CardDescription>
           </CardHeader>
-          <CardContent className="grid gap-4">
-            <div className="flex items-center gap-4 p-3 rounded-lg border border-primary/20 bg-primary/5">
-              <Bell className="w-5 h-5 text-primary" />
-              <div className="flex-1 space-y-1">
-                <p className="text-sm font-medium leading-none">System Update</p>
-                <p className="text-xs text-muted-foreground">
-                  A new version is available.
-                </p>
-              </div>
-            </div>
-            <div className="flex items-center gap-4 p-3 rounded-lg border border-primary/20 bg-primary/5">
-              <Settings className="w-5 h-5 text-primary" />
-              <div className="flex-1 space-y-1">
-                <p className="text-sm font-medium leading-none">Account Notice</p>
-                <p className="text-xs text-muted-foreground">
-                  Please verify your email address.
-                </p>
-              </div>
-            </div>
+          <CardContent className="grid gap-3">
+            <NoticeRow icon={Bell} title="System Update" note="A new version is available." />
+            <NoticeRow icon={Settings} title="Account Notice" note="Please verify your email address." />
           </CardContent>
-          <CardFooter className="border-t border-primary/20 pt-6">
-            <button className="w-full py-2 bg-primary text-primary-foreground rounded-md text-sm font-medium hover:opacity-90 transition-opacity">
+          <CardFooter>
+            <button
+              type="button"
+              className={cn(
+                "inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-primary text-sm font-medium text-primary-foreground cursor-pointer",
+                "transition-[opacity,transform] duration-[600ms] hover:opacity-90 active:scale-[0.98] active:duration-200 motion-reduce:transition-none",
+                "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+                SOFT,
+              )}
+            >
+              <Check className="size-4" />
               Mark all as read
             </button>
           </CardFooter>
@@ -115,23 +181,29 @@ export default function CardDemo({
       )}
 
       {layout === "grid" && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full max-w-2xl">
-          <Card variant={variant} interactive={interactive}>
+        <div className="grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2">
+          <Card variant={variant} interactive={interactive} data-icon-host>
             <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Download className="w-5 h-5 text-emerald-500" /> Download Report
+              <CardTitle className="flex items-center gap-2.5">
+                <span className={cn("grid size-9 place-items-center rounded-full", WELL)}>
+                  <Download className="size-4" />
+                </span>
+                Download Report
               </CardTitle>
-              <CardDescription>
+              <CardDescription className="pt-1">
                 Export your analytics data as a CSV file for external processing.
               </CardDescription>
             </CardHeader>
           </Card>
-          <Card variant={variant} interactive={interactive}>
+          <Card variant={variant} interactive={interactive} data-icon-host>
             <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Upload className="w-5 h-5 text-indigo-500" /> Import Data
+              <CardTitle className="flex items-center gap-2.5">
+                <span className={cn("grid size-9 place-items-center rounded-full", WELL)}>
+                  <Upload className="size-4" />
+                </span>
+                Import Data
               </CardTitle>
-              <CardDescription>
+              <CardDescription className="pt-1">
                 Upload legacy customer profiles to merge into your active CRM.
               </CardDescription>
             </CardHeader>
@@ -140,49 +212,31 @@ export default function CardDemo({
       )}
 
       {layout === "stats" && (
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full max-w-4xl">
-          <Card variant={variant} interactive={interactive}>
-            <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium text-muted-foreground">
-                Total Revenue
-              </CardTitle>
-              <CreditCard className="h-4 w-4 text-muted-foreground" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-semibold">$45,231.89</div>
-              <p className="text-xs text-emerald-500 font-medium mt-1">
-                +20.1% from last month
-              </p>
-            </CardContent>
-          </Card>
-          <Card variant={variant} interactive={interactive}>
-            <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium text-muted-foreground">
-                Subscriptions
-              </CardTitle>
-              <Bell className="h-4 w-4 text-muted-foreground" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-semibold">+2350</div>
-              <p className="text-xs text-emerald-500 font-medium mt-1">
-                +180.1% from last month
-              </p>
-            </CardContent>
-          </Card>
-          <Card variant={variant} interactive={interactive}>
-            <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium text-muted-foreground">
-                Active Now
-              </CardTitle>
-              <Settings className="h-4 w-4 text-muted-foreground" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-semibold">+573</div>
-              <p className="text-xs text-emerald-500 font-medium mt-1">
-                +201 since last hour
-              </p>
-            </CardContent>
-          </Card>
+        <div className="grid w-full max-w-4xl grid-cols-1 gap-4 sm:grid-cols-3">
+          <StatCard
+            label="Total Revenue"
+            value="$45,231.89"
+            note="+20.1% from last month"
+            icon={CreditCard}
+            variant={variant}
+            interactive={interactive}
+          />
+          <StatCard
+            label="Subscriptions"
+            value="+2350"
+            note="+180.1% from last month"
+            icon={Bell}
+            variant={variant}
+            interactive={interactive}
+          />
+          <StatCard
+            label="Active Now"
+            value="+573"
+            note="+201 since last hour"
+            icon={Settings}
+            variant={variant}
+            interactive={interactive}
+          />
         </div>
       )}
 
@@ -343,6 +397,28 @@ export default function CardDemo({
           contactLabel="Contact"
         />
       )}
+    </>
+  );
+
+  // White, shadowed layouts are shown on the stone stage so their shadow reads.
+  if (staged) {
+    return (
+      <div className="relative z-10 w-full p-4 md:p-8">
+        <div
+          className={cn(
+            "mx-auto flex w-full items-center justify-center rounded-3xl bg-[#F5F5F4] p-4 sm:p-6 md:p-8 dark:bg-transparent",
+            STAGE_MAX_WIDTH[layout],
+          )}
+        >
+          {content}
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="relative z-10 flex w-full items-center justify-center overflow-hidden p-4">
+      {content}
     </div>
   );
 }
@@ -760,8 +836,8 @@ function ArticleCards() {
         // @container lets each card pick its own layout from its width, not the page's
         <div key={article.title} className="@container min-w-0">
           {/* Colours come from the theme tokens, so the card follows light and dark */}
-          <Card variant="default" className="h-full gap-5 rounded-[28px] p-3 shadow-lg @sm:flex-row">
-            <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden rounded-[22px] bg-muted @sm:aspect-auto @sm:w-[38%]">
+          <Card variant="bordered" className="h-full gap-5 p-3 @sm:flex-row">
+            <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden rounded-[1.25rem] bg-muted @sm:aspect-auto @sm:w-[38%]">
               <img
                 src={article.cover}
                 alt={article.coverAlt}
@@ -795,14 +871,26 @@ function ArticleCards() {
                 <button
                   type="button"
                   aria-label="Share"
-                  className="grid size-9 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card @lg:size-10"
+                  className={cn(
+                    "grid size-9 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground cursor-pointer @lg:size-10",
+                    "transition-[opacity,transform] duration-[600ms] hover:opacity-90 active:scale-[0.98] active:duration-200 motion-reduce:transition-none",
+                    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+                    SOFT,
+                  )}
                 >
                   <Forward className="size-[17px]" />
                 </button>
                 <button
                   type="button"
                   aria-label="More options"
-                  className="hidden size-9 shrink-0 place-items-center rounded-full border border-foreground/60 text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-card @lg:grid"
+                  className={cn(
+                    "hidden size-9 shrink-0 place-items-center rounded-full text-foreground cursor-pointer @lg:grid",
+                    "transition-colors duration-[600ms] motion-reduce:transition-none",
+                    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+                    SOFT,
+                    WELL,
+                    WELL_HOVER,
+                  )}
                 >
                   <MoreHorizontal className="size-4" />
                 </button>
@@ -856,12 +944,12 @@ function ArticleTeaserCards() {
   return (
     <div className="grid w-full max-w-5xl gap-5 sm:grid-cols-3">
       {TEASERS.map((post) => (
-        <Card key={post.title} variant="default" className="gap-0 rounded-[26px] p-3.5 shadow-lg">
+        <Card key={post.title} variant="bordered" className="gap-0 p-3.5">
           <img
             src={post.cover}
             alt={post.coverAlt}
             loading="lazy"
-            className="h-44 w-full rounded-2xl object-cover"
+            className="h-44 w-full rounded-[1.25rem] object-cover"
           />
 
           <p className="mt-3.5 flex items-center gap-2 text-xs text-muted-foreground">
@@ -880,7 +968,7 @@ function ArticleTeaserCards() {
           <CardDescription className="mt-2 text-[13px] leading-relaxed">{post.dek}</CardDescription>
 
           <CardFooter className="mt-auto items-center gap-3 p-0 pt-4">
-            <span className="rounded-md bg-muted px-2.5 py-1 text-xs text-foreground">
+            <span className={cn("rounded-full px-3 py-1 text-xs text-foreground", WELL)}>
               {post.tag}
             </span>
             <span className="text-xs text-muted-foreground">{post.date}</span>

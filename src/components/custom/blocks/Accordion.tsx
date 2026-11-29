@@ -124,7 +124,7 @@ const BRACKET_CORNERS = [
 ] as const;
 
 /** Hairline-lit card shadow shared by the card-style variants. */
-const CARD_SHADOW = "shadow-[0_1px_2px_rgba(0,0,0,0.06),0_12px_24px_-18px_rgba(0,0,0,0.42)]";
+const CARD_SHADOW = "shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]";
 
 /** Round gray chip behind the animated plus/minus; each variant adds its own open tint. */
 const EXPAND_CHIP = cn(
@@ -145,12 +145,12 @@ const VARIANTS: Record<Exclude<AccordionVariant, "card-filled" | "brand-reveal">
       "transition-[background-color,box-shadow,border-color,--tw-ring-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
       "data-[state=open]:border-b-transparent data-[state=open]:bg-card data-[state=open]:-translate-y-px",
       "data-[state=open]:ring-[#F7F7F6] dark:data-[state=open]:ring-border",
-      "data-[state=open]:shadow-[0_1px_2px_rgba(0,0,0,0.06),0_12px_24px_-18px_rgba(0,0,0,0.42)]",
+      "data-[state=open]:shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]",
       "has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring/60",
     ),
     trigger: "items-center gap-4 px-4 py-4",
     iconWrap: cn(
-      "flex size-10 shrink-0 items-center justify-center rounded-xl bg-muted text-muted-foreground transition-all duration-300",
+      "flex size-10 shrink-0 items-center justify-center rounded-xl bg-muted text-muted-foreground transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
       "group-hover:bg-primary/10 group-hover:text-primary",
       "group-data-[state=open]:bg-primary group-data-[state=open]:text-primary-foreground group-data-[state=open]:shadow-lg group-data-[state=open]:shadow-primary/30",
     ),
@@ -167,17 +167,17 @@ const VARIANTS: Record<Exclude<AccordionVariant, "card-filled" | "brand-reveal">
   bordered: {
     list: "divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card",
     item: cn(
-      "relative transition-colors duration-300",
+      "relative transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
       "before:absolute before:inset-y-0 before:left-0 before:w-[3px] before:origin-top before:scale-y-0 before:bg-primary before:transition-transform before:duration-300 before:ease-out",
       "data-[state=open]:bg-primary/[0.04] data-[state=open]:before:scale-y-100 dark:data-[state=open]:bg-primary/[0.08]",
       "has-[:focus-visible]:bg-muted/60",
     ),
     trigger: "items-center gap-3.5 px-5 py-4",
     iconWrap:
-      "flex shrink-0 items-center justify-center text-muted-foreground transition-colors duration-300 group-hover:text-primary group-data-[state=open]:text-primary",
+      "flex shrink-0 items-center justify-center text-muted-foreground transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-hover:text-primary group-data-[state=open]:text-primary",
     title: "text-[15px] font-medium text-foreground",
     expand:
-      "flex shrink-0 items-center justify-center text-muted-foreground transition-transform duration-300 group-data-[state=open]:rotate-180 group-data-[state=open]:text-primary",
+      "flex shrink-0 items-center justify-center text-muted-foreground transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-data-[state=open]:rotate-180 group-data-[state=open]:text-primary",
     expandIcon: "chevron",
     content: "px-5 pb-5 pr-12 text-muted-foreground",
     contentWithIcon: "sm:pl-[3.25rem]",
@@ -187,19 +187,19 @@ const VARIANTS: Record<Exclude<AccordionVariant, "card-filled" | "brand-reveal">
   filled: {
     list: "flex flex-col gap-2",
     item: cn(
-      "rounded-2xl bg-muted/70 transition-colors duration-300",
+      "rounded-2xl bg-muted/70 transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
       "data-[state=open]:bg-primary data-[state=open]:text-primary-foreground",
       "has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring/60 has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-background",
     ),
     trigger: "items-center gap-4 px-5 py-4",
     iconWrap: cn(
-      "flex size-8 shrink-0 items-center justify-center rounded-lg bg-background text-foreground transition-colors duration-300",
+      "flex size-8 shrink-0 items-center justify-center rounded-lg bg-background text-foreground transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
       "group-data-[state=open]:bg-primary-foreground/15 group-data-[state=open]:text-primary-foreground",
     ),
     title:
-      "text-[15px] font-medium text-foreground transition-colors duration-300 group-data-[state=open]:text-primary-foreground",
+      "text-[15px] font-medium text-foreground transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-data-[state=open]:text-primary-foreground",
     expand: cn(
-      "flex shrink-0 items-center justify-center text-muted-foreground transition-all duration-300",
+      "flex shrink-0 items-center justify-center text-muted-foreground transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
       "group-data-[state=open]:rotate-180 group-data-[state=open]:text-primary-foreground",
     ),
     expandIcon: "chevron",
@@ -218,12 +218,12 @@ const VARIANTS: Record<Exclude<AccordionVariant, "card-filled" | "brand-reveal">
     ),
     trigger: "items-center gap-4 px-5 py-4",
     iconWrap: cn(
-      "flex size-9 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground transition-colors duration-300",
+      "flex size-9 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
       "group-hover:text-foreground group-data-[state=open]:bg-primary/12 group-data-[state=open]:text-primary",
     ),
     title: "text-[15px] font-medium text-foreground",
     expand:
-      "flex shrink-0 items-center justify-center text-muted-foreground transition-transform duration-300 group-data-[state=open]:rotate-180",
+      "flex shrink-0 items-center justify-center text-muted-foreground transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-data-[state=open]:rotate-180",
     expandIcon: "chevron",
     content: "px-5 pb-5 pr-12 text-muted-foreground",
     contentWithIcon: "sm:pl-[4.25rem]",
@@ -248,7 +248,7 @@ const VARIANTS: Record<Exclude<AccordionVariant, "card-filled" | "brand-reveal">
       "group-hover:-rotate-6 group-hover:scale-110 group-hover:text-foreground group-data-[state=open]:text-foreground",
     ),
     title: cn(
-      "text-[15px] font-medium tracking-[-0.01em] text-foreground/80 transition-colors duration-300",
+      "text-[15px] font-medium tracking-[-0.01em] text-foreground/80 transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
       "group-hover:text-foreground group-data-[state=open]:text-foreground",
     ),
     expand: cn(EXPAND_CHIP, "group-data-[state=open]:bg-foreground/15"),
@@ -270,7 +270,7 @@ const VARIANTS: Record<Exclude<AccordionVariant, "card-filled" | "brand-reveal">
     ),
     trigger: "items-center gap-4 px-3 py-3 sm:px-4",
     iconWrap: cn(
-      "flex size-9 shrink-0 items-center justify-center rounded-full bg-background text-muted-foreground transition-colors duration-300",
+      "flex size-9 shrink-0 items-center justify-center rounded-full bg-background text-muted-foreground transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
       "group-data-[state=open]:bg-muted group-data-[state=open]:text-foreground",
     ),
     title: cn(
@@ -295,7 +295,7 @@ const VARIANTS: Record<Exclude<AccordionVariant, "card-filled" | "brand-reveal">
     ),
     trigger: "items-center gap-4 px-5 py-4",
     iconWrap:
-      "flex shrink-0 items-center justify-center text-muted-foreground transition-colors duration-300 group-data-[state=open]:text-primary",
+      "flex shrink-0 items-center justify-center text-muted-foreground transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-data-[state=open]:text-primary",
     title: "text-[15px] font-semibold tracking-[-0.005em] text-foreground",
     expand: cn(
       "flex shrink-0 items-center justify-center text-muted-foreground",
@@ -319,9 +319,9 @@ const VARIANTS: Record<Exclude<AccordionVariant, "card-filled" | "brand-reveal">
     ),
     trigger: "items-center gap-4 px-5 py-4",
     iconWrap:
-      "flex shrink-0 items-center justify-center text-muted-foreground transition-colors duration-300 group-data-[state=open]:text-foreground",
+      "flex shrink-0 items-center justify-center text-muted-foreground transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-data-[state=open]:text-foreground",
     title:
-      "text-lg font-medium tracking-tight text-foreground transition-[transform,color] duration-300 group-hover:translate-x-1",
+      "text-lg font-medium tracking-tight text-foreground transition-[transform,color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-hover:translate-x-1",
     expand: cn(EXPAND_CHIP, "group-data-[state=open]:bg-foreground/15"),
     expandIcon: "morph",
     content: "max-w-prose px-5 pb-5 pr-14 text-[15px] leading-relaxed text-muted-foreground",
@@ -346,7 +346,7 @@ function MorphIcon() {
       strokeLinecap="round"
       aria-hidden="true"
       className={cn(
-        "size-4 overflow-visible transition-transform duration-300 group-hover:scale-110",
+        "size-4 overflow-visible transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-hover:scale-110",
         easing,
       )}
     >

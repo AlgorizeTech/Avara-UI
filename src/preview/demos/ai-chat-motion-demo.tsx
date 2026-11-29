@@ -46,6 +46,30 @@ export default function AIChatMotionDemo({
   defaultEffort?: EffortLevel;
 }) {
   const isGlassLike = variant === "glass" || variant === "liquid-glass";
+  // A white, shadowed shell sits on the soft stone stage so its shadow and tone read.
+  const staged = variant === "default" || variant === "compact";
+  const chat = (
+    <AIChat
+      key={`${variant}-${color}-${defaultEffort}`}
+      variant={variant}
+      color={color}
+      defaultEffort={defaultEffort}
+      // Start below the paid tiers so picking Lumen Plus or Lumen Ultra shows its flourish.
+      defaultModelId="lumen-flash"
+      // Compact opens on its hero — a title and the prompt bar — so it gets no seed data.
+      chatHistory={variant === "compact" ? [] : sampleChatHistory}
+      initialMessages={variant === "compact" ? [] : sampleInitialMessages}
+    />
+  );
+  if (staged) {
+    return (
+      <div className="w-full">
+        <div className="mx-auto w-full rounded-3xl bg-[#F5F5F4] p-4 sm:p-6 md:p-8 dark:bg-transparent">
+          {chat}
+        </div>
+      </div>
+    );
+  }
   return (
     <div
       className={`w-full transition-all duration-500 ${
@@ -65,17 +89,7 @@ export default function AIChatMotionDemo({
       {variant === "liquid-glass" && (
         <div className="absolute inset-0 bg-black/25 rounded-[inherit] pointer-events-none" />
       )}
-      <AIChat
-        key={`${variant}-${color}-${defaultEffort}`}
-        variant={variant}
-        color={color}
-        defaultEffort={defaultEffort}
-        // Start below the paid tiers so picking Lumen Plus or Lumen Ultra shows its flourish.
-        defaultModelId="lumen-flash"
-        // Compact opens on its hero — a title and the prompt bar — so it gets no seed data.
-        chatHistory={variant === "compact" ? [] : sampleChatHistory}
-        initialMessages={variant === "compact" ? [] : sampleInitialMessages}
-      />
+      {chat}
     </div>
   );
 }
