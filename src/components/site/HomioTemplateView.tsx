@@ -275,6 +275,54 @@ function TestimonialQuoteIcon({
   );
 }
 
+function FooterSocialButton({
+  label,
+  delaySec,
+  prefersReducedMotion,
+  isDark,
+  children,
+}: {
+  label: string;
+  delaySec: number;
+  prefersReducedMotion: boolean | null;
+  isDark: boolean;
+  children: (drawProps: {
+    animate: { pathLength: number | number[]; opacity: number | number[] };
+    transition: Record<string, unknown>;
+    baseGray: string;
+  }) => React.ReactNode;
+}) {
+  const drawProps = prefersReducedMotion
+    ? {
+        animate: { pathLength: 1, opacity: 1 },
+        transition: { duration: 0 },
+      }
+    : {
+        animate: { pathLength: [0, 1, 0], opacity: [0, 1, 0] },
+        transition: {
+          duration: 3.6,
+          delay: delaySec,
+          ease: "easeInOut",
+          repeat: Infinity,
+        },
+      };
+
+  const baseGray = isDark ? "#52525B" : "#D4D4D8";
+
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      className={cn(
+        "flex size-8 items-center justify-center rounded-full transition-colors cursor-pointer",
+        isDark ? "bg-white/10" : "bg-white",
+      )}
+    >
+      {children({ ...drawProps, baseGray })}
+    </button>
+  );
+}
+
 /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
  * Data
  * â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
@@ -2211,7 +2259,7 @@ function HomioHeroPreview({
       <section
         id="download"
         className={cn(
-          "px-4 @sm:px-6 @lg:px-10 pt-6 pb-16 @lg:pb-20 transition-colors",
+          "px-4 @sm:px-6 @lg:px-10 py-20 @sm:py-24 @lg:py-30 transition-colors",
           isDark
             ? "bg-[#0E0B09]"
             : "bg-[linear-gradient(to_bottom,#FFF9F4_0%,#FFFFFF_48%,#FFFFFF_100%)]",
@@ -2394,6 +2442,228 @@ function HomioHeroPreview({
           </div>
         </motion.div>
       </section>
+
+      {/* ─────────────────────────────────────────────────────────────────────
+       * 7. Footer Section (Text-only Homio logo, 4 columns + bottom bar)
+       * ───────────────────────────────────────────────────────────────────── */}
+      <footer
+        className={cn(
+          "px-4 @sm:px-6 @lg:px-10 pt-10 @lg:pt-14 pb-8 transition-colors",
+          isDark
+            ? "bg-[#0E0B09]"
+            : "bg-[radial-gradient(ellipse_90%_80%_at_50%_100%,#FFF3E7_0%,#FFF9F4_45%,#FFFFFF_100%)]",
+        )}
+      >
+        <div className="mx-auto max-w-5xl">
+          <div className="grid grid-cols-1 @sm:grid-cols-2 @4xl:grid-cols-12 gap-8 @lg:gap-10 pb-10">
+            {/* Left: Brand Name (no icon) + Description + Socials */}
+            <div className="@4xl:col-span-5 max-w-xs">
+              <span className="text-[24px] font-extrabold tracking-tight text-[#EC6C1C] select-none">
+                Homio
+              </span>
+
+              <p className="mt-3 text-[12px] leading-relaxed opacity-70">
+                Connect instantly with trusted professionals for cleaning,
+                repairs, and more. Transparent pricing, real-time tracking, and
+                24/7 support—download now for seamless home care.
+              </p>
+
+              {/* 4 Modern Drawing-Animated Social Icon Pills (gray base + orange drawing overlay) */}
+              <div className="mt-5 flex items-center gap-2.5">
+                <FooterSocialButton
+                  label="Facebook"
+                  delaySec={0}
+                  prefersReducedMotion={prefersReducedMotion}
+                  isDark={isDark}
+                >
+                  {({ baseGray, ...draw }) => (
+                    <svg viewBox="0 0 24 24" fill="none" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" className="size-4" aria-hidden>
+                      <path
+                        d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"
+                        stroke={baseGray}
+                      />
+                      <motion.path
+                        d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"
+                        stroke="#EC6C1C"
+                        initial={false}
+                        {...draw}
+                      />
+                    </svg>
+                  )}
+                </FooterSocialButton>
+
+                <FooterSocialButton
+                  label="Instagram"
+                  delaySec={0.35}
+                  prefersReducedMotion={prefersReducedMotion}
+                  isDark={isDark}
+                >
+                  {({ baseGray, ...draw }) => (
+                    <svg viewBox="0 0 24 24" fill="none" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" className="size-4" aria-hidden>
+                      <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5z" stroke={baseGray} />
+                      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" stroke={baseGray} />
+                      <circle cx="17.5" cy="6.5" r="0.8" fill={baseGray} stroke="none" />
+                      <motion.path
+                        d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5z"
+                        stroke="#EC6C1C"
+                        initial={false}
+                        {...draw}
+                      />
+                      <motion.path
+                        d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"
+                        stroke="#EC6C1C"
+                        initial={false}
+                        {...draw}
+                      />
+                    </svg>
+                  )}
+                </FooterSocialButton>
+
+                <FooterSocialButton
+                  label="X"
+                  delaySec={0.7}
+                  prefersReducedMotion={prefersReducedMotion}
+                  isDark={isDark}
+                >
+                  {({ baseGray, ...draw }) => (
+                    <svg viewBox="0 0 24 24" fill="none" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" className="size-4" aria-hidden>
+                      <path d="M4 4l16 16" stroke={baseGray} />
+                      <path d="M20 4L4 20" stroke={baseGray} />
+                      <motion.path d="M4 4l16 16" stroke="#EC6C1C" initial={false} {...draw} />
+                      <motion.path d="M20 4L4 20" stroke="#EC6C1C" initial={false} {...draw} />
+                    </svg>
+                  )}
+                </FooterSocialButton>
+
+                <FooterSocialButton
+                  label="LinkedIn"
+                  delaySec={1.05}
+                  prefersReducedMotion={prefersReducedMotion}
+                  isDark={isDark}
+                >
+                  {({ baseGray, ...draw }) => (
+                    <svg viewBox="0 0 24 24" fill="none" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" className="size-4" aria-hidden>
+                      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" stroke={baseGray} />
+                      <path d="M2 9h4v12H2z" stroke={baseGray} />
+                      <path d="M4 2a2 2 0 1 0 0 4 2 2 0 1 0 0-4z" stroke={baseGray} />
+                      <motion.path
+                        d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
+                        stroke="#EC6C1C"
+                        initial={false}
+                        {...draw}
+                      />
+                      <motion.path
+                        d="M2 9h4v12H2z"
+                        stroke="#EC6C1C"
+                        initial={false}
+                        {...draw}
+                      />
+                      <motion.path
+                        d="M4 2a2 2 0 1 0 0 4 2 2 0 1 0 0-4z"
+                        stroke="#EC6C1C"
+                        initial={false}
+                        {...draw}
+                      />
+                    </svg>
+                  )}
+                </FooterSocialButton>
+              </div>
+            </div>
+
+            {/* Menu Column */}
+            <div className="@4xl:col-span-2">
+              <h3 className="text-[13.5px] font-semibold">Menu</h3>
+              <ul className="mt-3.5 space-y-2.5 text-[12px] opacity-70">
+                <li>
+                  <a href="#about" className="hover:text-[#EC6C1C] transition-colors">
+                    About
+                  </a>
+                </li>
+                <li>
+                  <a href="#service" className="hover:text-[#EC6C1C] transition-colors">
+                    Service
+                  </a>
+                </li>
+                <li>
+                  <a href="#testimonial" className="hover:text-[#EC6C1C] transition-colors">
+                    Blog
+                  </a>
+                </li>
+                <li>
+                  <a href="#download" className="hover:text-[#EC6C1C] transition-colors">
+                    Contact
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            {/* Services Column */}
+            <div className="@4xl:col-span-3">
+              <h3 className="text-[13.5px] font-semibold">Services</h3>
+              <ul className="mt-3.5 space-y-2.5 text-[12px] opacity-70">
+                {[
+                  "Cleaning & Maintenance",
+                  "AC Repair & Electrical",
+                  "Plumbing & Installations",
+                  "See all",
+                ].map((label) => (
+                  <li key={label}>
+                    <button
+                      type="button"
+                      className="text-left hover:text-[#EC6C1C] transition-colors cursor-pointer"
+                    >
+                      {label}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Help Column */}
+            <div className="@4xl:col-span-2">
+              <h3 className="text-[13.5px] font-semibold">Help</h3>
+              <ul className="mt-3.5 space-y-2.5 text-[12px] opacity-70">
+                {["Privacy Policy", "Contact Us", "FAQ", "Location"].map(
+                  (label) => (
+                    <li key={label}>
+                      <button
+                        type="button"
+                        className="text-left hover:text-[#EC6C1C] transition-colors cursor-pointer"
+                      >
+                        {label}
+                      </button>
+                    </li>
+                  ),
+                )}
+              </ul>
+            </div>
+          </div>
+
+          {/* Bottom Legal Row */}
+          <div
+            className={cn(
+              "pt-6 border-t flex flex-col @sm:flex-row items-center justify-between gap-3 text-[11px] opacity-65",
+              isDark ? "border-white/10" : "border-zinc-200/70",
+            )}
+          >
+            <p>&copy; {new Date().getFullYear()} Homio . All rights reserved</p>
+            <div className="flex items-center gap-6">
+              <button
+                type="button"
+                className="hover:text-[#EC6C1C] transition-colors cursor-pointer"
+              >
+                Terms of Service
+              </button>
+              <button
+                type="button"
+                className="hover:text-[#EC6C1C] transition-colors cursor-pointer"
+              >
+                Privacy Policy
+              </button>
+            </div>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }
@@ -2489,6 +2759,14 @@ export function HomioTemplateView() {
             title: "Download App CTA",
             description:
               "Vibrant orange CTA banner with App Store & Google Play badges and dual opposite-anchored mobile previews.",
+          },
+          {
+            id: "home",
+            number: "07",
+            path: "/#footer",
+            title: "Footer",
+            description:
+              "Four-column footer with text-only Homio branding, social badges, Menu, Services, Help, and legal links.",
           },
         ],
       }}
