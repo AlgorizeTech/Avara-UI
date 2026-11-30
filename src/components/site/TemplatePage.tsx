@@ -22,6 +22,7 @@ import {
 import { Cli } from "@/components/site/cli";
 import { AnimatedSectionTitle } from "@/components/site/AnimatedSectionTitle";
 import { revealThemeAt } from "@/components/site/theme";
+import { poppins } from "@/assets/fonts";
 import { cn } from "@/lib/utils";
 
 export type TechIconKey =
@@ -75,6 +76,7 @@ export interface TemplatePageProps {
   title: string;
   description: string;
   demoDomain: string;
+  defaultPrimaryColor?: string;
   pages: TemplatePreviewTab[];
   whatYouGet: {
     description: string;
@@ -269,6 +271,7 @@ export function TemplatePage({
   title,
   description,
   demoDomain,
+  defaultPrimaryColor = "#FA641E",
   pages,
   whatYouGet,
   pagesOverview,
@@ -277,7 +280,20 @@ export function TemplatePage({
 }: TemplatePageProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [previewTheme, setPreviewTheme] = useState<"light" | "dark">("light");
+  const [colorMode, setColorMode] = useState<"default" | "custom">("default");
+  const [fontMode, setFontMode] = useState<"default" | "custom">("default");
   const [device, setDevice] = useState<"desktop" | "tablet" | "mobile">("desktop");
+
+  const previewCustomStyle = {
+    ...(colorMode === "default" ? { "--primary": defaultPrimaryColor } : {}),
+    ...(fontMode === "default"
+      ? {
+          "--font-sans": poppins.style.fontFamily,
+          "--font-serif": poppins.style.fontFamily,
+          fontFamily: poppins.style.fontFamily,
+        }
+      : {}),
+  } as React.CSSProperties;
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
   const previewRef = useRef<HTMLDivElement>(null);
@@ -352,6 +368,79 @@ export function TemplatePage({
             <span>Live Preview</span>
             <ArrowUpRight className="size-3.5" aria-hidden="true" />
           </button>
+        </div>
+      </div>
+
+      {/* Theme Color & Font Style Control Card (50% / 50%) */}
+      <div className="not-prose mb-4 rounded-2xl border border-foreground/[0.06] bg-foreground/[0.02] p-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="flex flex-col gap-2">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-foreground/35">
+              Theme Color
+            </span>
+            <div
+              role="tablist"
+              aria-label="Theme Color"
+              className="w-fit max-w-full flex flex-wrap items-center gap-1 p-1 bg-foreground/[0.04] rounded-xl border border-foreground/[0.06]"
+            >
+              {(
+                [
+                  { id: "default", label: "Default" },
+                  { id: "custom", label: "Custom" },
+                ] as const
+              ).map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={colorMode === tab.id}
+                  onClick={() => setColorMode(tab.id)}
+                  className={cn(
+                    "px-3 sm:px-4 py-1.5 text-xs sm:text-sm font-medium rounded-lg transition-all cursor-pointer",
+                    colorMode === tab.id
+                      ? "bg-background text-foreground shadow-sm"
+                      : "text-foreground/50 hover:text-foreground/80",
+                  )}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-2">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-foreground/35">
+              Font Style
+            </span>
+            <div
+              role="tablist"
+              aria-label="Font Style"
+              className="w-fit max-w-full flex flex-wrap items-center gap-1 p-1 bg-foreground/[0.04] rounded-xl border border-foreground/[0.06]"
+            >
+              {(
+                [
+                  { id: "default", label: "Default" },
+                  { id: "custom", label: "Custom" },
+                ] as const
+              ).map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={fontMode === tab.id}
+                  onClick={() => setFontMode(tab.id)}
+                  className={cn(
+                    "px-3 sm:px-4 py-1.5 text-xs sm:text-sm font-medium rounded-lg transition-all cursor-pointer",
+                    fontMode === tab.id
+                      ? "bg-background text-foreground shadow-sm"
+                      : "text-foreground/50 hover:text-foreground/80",
+                  )}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
 
@@ -474,8 +563,10 @@ export function TemplatePage({
                 ? { duration: 0 }
                 : { duration: 0.72, ease: [0.16, 1, 0.3, 1] }
             }
+            style={previewCustomStyle}
             className={cn(
               "w-full",
+              fontMode === "default" && poppins.className,
               device !== "desktop" && "border-x border-foreground/[0.06]",
             )}
           >
@@ -833,7 +924,11 @@ export function TemplatePage({
 
             <div
               key={reloadKey}
-              className="flex-1 w-full min-w-0"
+              style={previewCustomStyle}
+              className={cn(
+                "flex-1 w-full min-w-0",
+                fontMode === "default" && poppins.className,
+              )}
             >
               {activePage.render(previewTheme, handleTogglePreviewTheme)}
             </div>

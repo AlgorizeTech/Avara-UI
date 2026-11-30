@@ -812,7 +812,9 @@ function HomioHeroPreview({
     <div
       className={cn(
         "@container relative w-full overflow-x-clip transition-colors duration-300",
-        isDark ? "bg-[#0E0B09] text-zinc-100" : "bg-[color-mix(in_oklab,var(--primary)_4%,white)] text-zinc-900",
+        isDark
+          ? "bg-[radial-gradient(ellipse_85%_70%_at_50%_75%,color-mix(in_oklab,var(--primary)_10%,#0E0B09)_0%,#0E0B09_100%)] text-zinc-100"
+          : "bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--primary)_3%,white)_0%,color-mix(in_oklab,var(--primary)_6%,white)_100%)] text-zinc-900",
       )}
     >
       {/* Mobile / Tablet Navigation Drawer */}
@@ -908,7 +910,7 @@ function HomioHeroPreview({
           "relative px-4 @sm:px-6 @lg:px-10 pt-5 @lg:pt-7 pb-0 overflow-hidden",
           isDark
             ? "bg-[radial-gradient(ellipse_80%_60%_at_50%_20%,color-mix(in_oklab,var(--primary)_14%,transparent),transparent_70%)]"
-            : "bg-[radial-gradient(ellipse_90%_70%_at_50%_15%,#FFFFFF_0%,color-mix(in_oklab,var(--primary)_8%,white)_55%,color-mix(in_oklab,var(--primary)_10%,white)_100%)]",
+            : "bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--primary)_3%,white)_0%,color-mix(in_oklab,var(--primary)_6%,white)_100%)]",
         )}
       >
         {/* Header Bar */}
@@ -1024,7 +1026,7 @@ function HomioHeroPreview({
         >
           <h1
             className={cn(
-              "text-[28px] @sm:text-[36px] @lg:text-[44px] font-semibold tracking-tight leading-[1.18]",
+              "text-[28px] @sm:text-[36px] @lg:text-[44px] font-medium tracking-tight leading-[1.18]",
               isDark ? "text-white" : "text-[#141414]",
             )}
           >
@@ -1035,7 +1037,7 @@ function HomioHeroPreview({
                 <span
                   aria-hidden
                   className={cn(
-                    "pointer-events-none absolute -top-1 -bottom-3.5 left-0 right-0 z-0",
+                    "pointer-events-none absolute -top-1 -bottom-3.5 left-0 right-0 z-0 -translate-y-[4px]",
                     isDark
                       ? "bg-[linear-gradient(90deg,color-mix(in_oklab,var(--primary)_88%,transparent)_0%,color-mix(in_oklab,var(--primary)_42%,transparent)_52%,transparent_96%)]"
                       : "bg-[linear-gradient(90deg,color-mix(in_oklab,var(--primary)_86%,white)_0%,color-mix(in_oklab,var(--primary)_45%,transparent)_48%,transparent_96%)]",
@@ -1130,7 +1132,7 @@ function HomioHeroPreview({
             <div className="mt-2.5 flex items-center justify-end gap-2">
               <div
                 className={cn(
-                  "flex items-center gap-2 rounded-full pl-2 pr-1.5 py-1",
+                  "translate-y-[2px] flex items-center gap-2 rounded-full pl-2 pr-1.5 py-1",
                   isDark ? "bg-white/5" : "bg-white",
                 )}
               >
@@ -1251,7 +1253,7 @@ function HomioHeroPreview({
             className={cn(
               "hidden @lg:flex items-center gap-3 absolute left-1/2 -translate-x-[295px] @4xl:-translate-x-[355px] top-[49px] @4xl:top-[57px] z-20 w-[265px] rounded-2xl p-2.5",
               isDark
-                ? "bg-[#1D1714] shadow-[0_0_12px_color-mix(in_oklab,var(--primary)_4%,transparent)]"
+                ? "bg-[#241E1A] shadow-[0_12px_32px_rgba(0,0,0,0.45)]"
                 : "bg-white shadow-[0_0_12px_color-mix(in_oklab,var(--primary)_2%,transparent)]",
             )}
           >
@@ -1302,10 +1304,19 @@ function HomioHeroPreview({
             }
             className={cn(
               "hidden @lg:flex items-center gap-2.5 absolute left-8 @4xl:left-[12%] bottom-10 z-20 rounded-full px-4 py-2",
-              isDark ? "bg-[#1D1714]" : "bg-white",
+              isDark
+                ? "bg-[#241E1A] shadow-[0_12px_32px_rgba(0,0,0,0.45)]"
+                : "bg-white",
             )}
           >
-            <span className="flex size-7 items-center justify-center rounded-full bg-[color-mix(in_oklab,var(--primary)_11%,white)] text-primary">
+            <span
+              className={cn(
+                "flex size-7 items-center justify-center rounded-full text-primary",
+                isDark
+                  ? "bg-primary/20"
+                  : "bg-[color-mix(in_oklab,var(--primary)_11%,white)]",
+              )}
+            >
               <Star className="size-3.5" />
             </span>
             <span className="leading-tight">
@@ -1342,7 +1353,7 @@ function HomioHeroPreview({
                     className={cn(
                       "relative flex flex-col items-center rounded-full px-2 py-2.5 w-[64px] text-center cursor-pointer transition-colors",
                       isDark
-                        ? "bg-[#1A1512] hover:bg-[#221B17]"
+                        ? "bg-[#241E1A] shadow-[0_8px_24px_rgba(0,0,0,0.4)] hover:bg-[#2C2520]"
                         : "bg-white hover:bg-[color-mix(in_oklab,var(--primary)_3%,white)]",
                     )}
                   >
@@ -1393,10 +1404,19 @@ function HomioHeroPreview({
             }
             className={cn(
               "hidden @lg:flex items-center gap-3 absolute right-6 @4xl:right-[10%] bottom-12 z-20 rounded-full pl-2.5 pr-2 py-1.5",
-              isDark ? "bg-[#1D1714]" : "bg-white",
+              isDark
+                ? "bg-[#241E1A] shadow-[0_12px_32px_rgba(0,0,0,0.45)]"
+                : "bg-white",
             )}
           >
-            <span className="flex size-8 items-center justify-center rounded-full bg-[color-mix(in_oklab,var(--primary)_11%,white)] text-primary">
+            <span
+              className={cn(
+                "flex size-8 items-center justify-center rounded-full text-primary",
+                isDark
+                  ? "bg-primary/20"
+                  : "bg-[color-mix(in_oklab,var(--primary)_11%,white)]",
+              )}
+            >
               <AnimatedGridIcon
                 isDark={isDark}
                 prefersReducedMotion={prefersReducedMotion}
@@ -1696,7 +1716,7 @@ function HomioHeroPreview({
 
             <h2
               className={cn(
-                "mt-4 text-[26px] @sm:text-[32px] @lg:text-[36px] font-semibold tracking-tight leading-[1.18]",
+                "mt-4 text-[26px] @sm:text-[32px] @lg:text-[36px] font-medium tracking-tight leading-[1.18]",
                 isDark ? "text-white" : "text-[#141414]",
               )}
             >
@@ -1797,7 +1817,7 @@ function HomioHeroPreview({
 
             <h2
               className={cn(
-                "mt-4 text-[26px] @sm:text-[32px] @lg:text-[36px] font-semibold tracking-tight leading-[1.18]",
+                "mt-4 text-[26px] @sm:text-[32px] @lg:text-[36px] font-medium tracking-tight leading-[1.18]",
                 isDark ? "text-white" : "text-[#141414]",
               )}
             >
@@ -1854,8 +1874,8 @@ function HomioHeroPreview({
                 className={cn(
                   "mt-4 @sm:mt-0 @sm:absolute @sm:left-4 @4xl:-left-[145px] @sm:-bottom-10 z-10 w-full @sm:w-[195px] rounded-2xl p-4 @sm:p-5 grid grid-cols-3 gap-3 @sm:grid-cols-1 @sm:gap-4",
                   isDark
-                    ? "bg-[#1D1714] shadow-[0_12px_34px_color-mix(in_oklab,var(--primary)_18%,transparent)]"
-                    : "bg-white shadow-[0_12px_34px_color-mix(in_oklab,var(--primary)_12%,transparent)]",
+                    ? "bg-[#1D1714] shadow-[0_12px_32px_rgba(0,0,0,0.4)]"
+                    : "bg-white shadow-[0_8px_30px_rgba(15,23,42,0.06)]",
                 )}
               >
                 <div>
@@ -1933,7 +1953,7 @@ function HomioHeroPreview({
 
             <h2
               className={cn(
-                "mt-4 text-[26px] @sm:text-[32px] @lg:text-[38px] font-semibold tracking-tight leading-[1.18]",
+                "mt-4 text-[26px] @sm:text-[32px] @lg:text-[38px] font-medium tracking-tight leading-[1.18]",
                 isDark ? "text-white" : "text-[#141414]",
               )}
             >
@@ -2673,7 +2693,7 @@ function HomioHeroPreview({
 
               <h2
                 className={cn(
-                  "mt-4 text-[26px] @sm:text-[32px] @lg:text-[36px] font-semibold tracking-tight leading-[1.18]",
+                  "mt-4 text-[26px] @sm:text-[32px] @lg:text-[36px] font-medium tracking-tight leading-[1.18]",
                   isDark ? "text-white" : "text-[#141414]",
                 )}
               >
@@ -2876,7 +2896,7 @@ function HomioHeroPreview({
                     ? { duration: 0 }
                     : { duration: 0.6, delay: 0.08, ease: [0.16, 1, 0.3, 1] }
                 }
-                className="text-[24px] @sm:text-[30px] @lg:text-[34px] font-semibold tracking-tight leading-[1.18]"
+                className="text-[24px] @sm:text-[30px] @lg:text-[34px] font-medium tracking-tight leading-[1.18]"
               >
                 One click for quick, safe
                 <span className="block">house upkeep anytime</span>
