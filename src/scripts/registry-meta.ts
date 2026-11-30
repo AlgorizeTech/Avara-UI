@@ -707,7 +707,7 @@ export const META: Record<string, ItemMeta> = {
     description:
       "Words set on a circle, turning slowly, on a soft disc, gray well, solid or frosted glass, with room in the middle for a mark, a play button or a link. Use it for video badges, stamps and 'see the work' links.",
     categories: ["typography"],
-    docs: "Named export: CircularText. `variant` plain | disc | soft | solid | glass sets what the ring sits on; `innerText` adds a second ring turning the other way. `text` repeats to fill the ring (or `repeat` times), `size` in px, `speed` seconds per turn (0 holds still), `direction`, `fontSize`/`tracking` in units of a 100-wide circle, `color` (follows the variant; currentColor follows the parent), `innerRing`, `reveal`/`delay` for the blur-in entrance. Children sit in the middle. Holds still under prefers-reduced-motion.",
+    docs: "Named export: CircularText. `variant` plain | disc | soft | solid | aura sets what the ring sits on; `innerText` adds a second ring turning the other way. `text` repeats to fill the ring (or `repeat` times), `size` in px, `speed` seconds per turn (0 holds still), `direction`, `fontSize`/`tracking` in units of a 100-wide circle, `color` (follows the variant; currentColor follows the parent), `innerRing`, `hover=\"fill\"` floods the badge from the centre on hover/focus (ring text blur-crossfades to the contrasting ink; give the centre its own bg-primary chip and use `group-hover/ct:` classes), `reveal`/`delay` for the blur-in entrance. Children sit in the middle. Holds still under prefers-reduced-motion.",
   },
   "avatar-stack": {
     description:

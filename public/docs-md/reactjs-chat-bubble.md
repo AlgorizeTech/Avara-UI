@@ -31,9 +31,10 @@ npx shadcn@latest add @avara-ui/chat-bubble
 
 ## Conversation
 
-The pieces assembled into a messenger thread. Set the side once on the `ChatBubble` root and the children read it from context.
+The pieces assembled into a live messenger thread: type a message, watch the typing indicator, then the reply blurs in. Set the side once on the `ChatBubble` root and the children read it from context.
 
 - Use `variant="sent"` on the root aligns the row right and unlocks `color` on `ChatMessage` and the ticks on `ChatTimestamp`. `"received"` is the default.
+- `layout="group-top"` on the first bubble of a run tightens its bottom inner corner and hides the avatar. `"group-middle"` tightens both, and `"group-bottom"` closes the run and brings the avatar back.
 - `fallback="SJ"` on `ChatAvatar` is required: the initials show until `src` loads, and stay if it fails.
 
 ```tsx
@@ -51,7 +52,7 @@ import {
 
 export default function ChatInterface() {
   return (
-    <div className="flex h-auto min-h-[500px] w-full max-w-[400px] flex-col overflow-hidden rounded-[1.75rem] bg-card ring-1 ring-[#F7F7F6] shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] sm:h-[640px] dark:ring-border/60">
+    <div className="flex h-auto min-h-[500px] w-full max-w-[460px] flex-col overflow-hidden rounded-[1.75rem] bg-card ring-1 ring-[#F7F7F6] shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] sm:h-[640px] dark:ring-border/60">
       {/* Header — plain markup, not part of the block. No divider: tone and space do the work. */}
       <div className="flex items-center gap-3 px-5 pb-3 pt-5">
         <ChatAvatar src="/avatars/sarah.jpg" fallback="SJ" className="size-10" />
@@ -66,7 +67,7 @@ export default function ChatInterface() {
       </div>
 
       {/* Messages — `layout` is what rounds the stacked corners for you */}
-      <div className="flex flex-1 flex-col justify-start space-y-1 overflow-y-auto px-5 py-4 sm:justify-end">
+      <div className="flex flex-1 flex-col gap-0.5 overflow-y-auto px-5 py-4">
         <ChatBubble variant="received" layout="group-top">
           <ChatAvatar fallback="SJ" />
           <ChatMessage>Hey! Did you check out the new Docs UI kit?</ChatMessage>
@@ -81,9 +82,8 @@ export default function ChatInterface() {
           </ChatMessage>
         </ChatBubble>
 
-        <div className="h-4" />
-
-        <ChatBubble variant="sent" layout="group-top">
+        {/* A margin, not a spacer div, marks the change of sender. */}
+        <ChatBubble variant="sent" layout="group-top" className="mt-2">
           <ChatAvatar fallback="ME" />
           <ChatMessage>Yeah, I'm playing with it right now.</ChatMessage>
         </ChatBubble>
@@ -113,142 +113,6 @@ export default function ChatInterface() {
           </button>
         </div>
       </div>
-    </div>
-  );
-}
-```
-
-## Message grouping
-
-- Use `layout="group-top"` on the first bubble of a run tightens its bottom inner corner and hides the avatar. `"group-middle"` tightens both, and `"group-bottom"` closes the run and brings the avatar back.
-
-```tsx
-import {
-  ChatAvatar,
-  ChatBubble,
-  ChatMessage,
-} from "@/components/custom/blocks/ChatBubbleBlock";
-
-export default function GroupedMessages() {
-  return (
-    <div className="mx-auto flex w-full max-w-md flex-col space-y-1 p-4">
-      {/* `layout` is the only thing that connects stacked messages — set it
-          per bubble and the radii and avatar visibility follow. */}
-      <ChatBubble variant="received" layout="group-top">
-        <ChatAvatar fallback="SJ" />
-        <ChatMessage>Three messages, one sender.</ChatMessage>
-      </ChatBubble>
-
-      <ChatBubble variant="received" layout="group-middle">
-        <ChatAvatar fallback="SJ" />
-        <ChatMessage>The inner corners tighten to 4px…</ChatMessage>
-      </ChatBubble>
-
-      <ChatBubble variant="received" layout="group-bottom">
-        <ChatAvatar fallback="SJ" />
-        <ChatMessage>…and only the last one keeps the avatar.</ChatMessage>
-      </ChatBubble>
-
-      <div className="h-5" />
-
-      {/* The same three values mirror for outgoing messages. */}
-      <ChatBubble variant="sent" layout="group-top">
-        <ChatAvatar fallback="ME" />
-        <ChatMessage>
-          The same logic mirrors for sent messages.
-        </ChatMessage>
-      </ChatBubble>
-
-      <ChatBubble variant="sent" layout="group-bottom">
-        <ChatAvatar fallback="ME" />
-        <ChatMessage>
-          No manual border-radius maths required.
-        </ChatMessage>
-      </ChatBubble>
-    </div>
-  );
-}
-```
-
-## Timestamps & read receipts
-
-- Pass `time="10:25 AM"` is a plain string you format yourself, so `Just now` works in the same slot.
-- `status="read"` adds ticks after the time that draw in as they appear: `"sent"` one grey, `"delivered"` two grey, `"read"` two blue. Leave it off for the time alone.
-
-```tsx
-import {
-  ChatAvatar,
-  ChatBubble,
-  ChatMessage,
-  ChatTimestamp,
-} from "@/components/custom/blocks/ChatBubbleBlock";
-
-export default function ReadReceipts() {
-  return (
-    <div className="mx-auto flex w-full max-w-md flex-col space-y-1 p-4">
-      {/* `status` is read from the bubble's `variant` — ticks render on sent
-          messages only, so a received bubble shows the time alone. */}
-      <ChatBubble variant="received">
-        <ChatAvatar fallback="SJ" />
-        <ChatMessage>
-          Received bubbles show the time only.
-          <ChatTimestamp time="10:24 AM" />
-        </ChatMessage>
-      </ChatBubble>
-
-      <div className="h-4" />
-
-      <ChatBubble variant="sent">
-        <ChatAvatar fallback="ME" />
-        <ChatMessage>
-          Sent — a single tick.
-          <ChatTimestamp time="10:25 AM" status="sent" />
-        </ChatMessage>
-      </ChatBubble>
-
-      <ChatBubble variant="sent">
-        <ChatAvatar fallback="ME" />
-        <ChatMessage>
-          Delivered — double tick.
-          <ChatTimestamp time="10:25 AM" status="delivered" />
-        </ChatMessage>
-      </ChatBubble>
-
-      <ChatBubble variant="sent">
-        <ChatAvatar fallback="ME" />
-        <ChatMessage>
-          Read — double tick, accented.
-          <ChatTimestamp time="10:26 AM" status="read" />
-        </ChatMessage>
-      </ChatBubble>
-    </div>
-  );
-}
-```
-
-## Typing indicator
-
-`ChatTypingIndicator` takes no props of its own. It draws its own pill and loops until you unmount it.
-
-- `variant` on the root sets the pill: `"received"` is a soft gray well cornered left, `"sent"` is the primary colour cornered right.
-
-```tsx
-import {
-  ChatAvatar,
-  ChatBubble,
-  ChatMessage,
-  ChatTypingIndicator,
-} from "@/components/custom/blocks/ChatBubbleBlock";
-
-export default function TypingIndicator() {
-  return (
-    <div className="mx-auto flex w-full max-w-md flex-col p-4">
-      {/* The indicator draws its own pill, so it sits straight in the
-          ChatBubble beside the avatar, no ChatMessage around it. */}
-      <ChatBubble variant="received">
-        <ChatAvatar fallback="SJ" />
-        <ChatTypingIndicator />
-      </ChatBubble>
     </div>
   );
 }

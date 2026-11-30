@@ -49,10 +49,10 @@ function Roll({ dir, icon }: { dir: keyof typeof ROLLS; icon: ReactNode }) {
 const FOCUS = "outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 const PRESS = "transition-transform duration-200 active:scale-[0.98]";
 
-function Cell({ label, children, ground }: { label: string; children: ReactNode; ground?: string }) {
+function Cell({ label, children }: { label: string; children: ReactNode }) {
   return (
     <figure className="flex flex-col items-center gap-3">
-      <div className={`grid size-40 place-items-center rounded-[1.75rem] ${ground ?? ""}`}>{children}</div>
+      <div className="grid size-40 place-items-center">{children}</div>
       <figcaption className="text-xs text-muted-foreground">{label}</figcaption>
     </figure>
   );
@@ -112,9 +112,9 @@ export default function CircularTextDemo({
             </CircularText>
           </Cell>
 
-          <Cell label="Glass" ground="bg-gradient-to-br from-primary via-primary/50 to-primary/10">
+          <Cell label="Aura">
             <a href="#more" aria-label="Scroll to explore" className={`rounded-full ${FOCUS}`}>
-              <CircularText {...base(4)} variant="glass" text="Scroll to explore" fontSize={9.5}>
+              <CircularText {...base(4)} variant="aura" text="Scroll to explore" fontSize={9.5}>
                 <span className="grid size-12 place-items-center rounded-full bg-primary text-primary-foreground">
                   <Roll dir="down" icon={<ArrowDownIcon animated={false} className="size-5" />} />
                 </span>

@@ -1,12 +1,12 @@
 ---
 title: "Shadcn Circular Text"
-description: "Rotating text on a circle, in six clean styles, with room in the middle for a mark, a play button or a link. Free shadcn/ui Circular Text component."
+description: "Rotating text on a circle, in six clean styles, with a hover that floods the badge from its centre button. Free shadcn/ui component for React and Tailwind CSS."
 url: https://avaraui.com/docs/nextjs/circular-text
 ---
 
 # Shadcn Circular Text
 
-Rotating text on a circle, in six clean styles, with room in the middle for a mark, a play button or a link.
+Rotating text on a circle, in six clean styles, with a hover that floods the badge from its centre button.
 
 ## Installation
 
@@ -25,7 +25,7 @@ npx shadcn@latest add @avara-ui/circular-text
 
 ## Circular Text
 
-Plain, disc, soft, solid and glass surfaces, and a two-ring badge. The ring turns once every 20 seconds and holds still under prefers-reduced-motion.
+Plain, disc, soft, solid and aura surfaces, and a two-ring badge. Hover one: the centre button grows to fill the circle and the ring text blurs over to the contrasting ink.
 
 ```tsx
 import { PlayIcon, ArrowUpRightIcon } from "@/components/custom/ui/animated-icons";
@@ -52,6 +52,13 @@ export default function Badges() {
 
       {/* A second ring turning the other way. */}
       <CircularText variant="soft" text="Avara UI studio" innerText="Design · Build · Ship" size={144} />
+
+      {/* Hover floods the badge from the centre. The centre chip is bg-primary, so it merges with the flood. */}
+      <CircularText hover="fill" text="Book a call" size={144}>
+        <span className="grid size-12 place-items-center rounded-full bg-primary text-primary-foreground">
+          <ArrowUpRightIcon className="size-5" />
+        </span>
+      </CircularText>
     </>
   );
 }
@@ -59,9 +66,9 @@ export default function Badges() {
 
 ## About Shadcn Circular Text
 
-**What it is.** **Shadcn Circular Text** (`CircularText`) sets text along a rotating SVG `textPath` circle around any centered `children` mark, play button, or icon link. `variant` picks what the ring sits on: `plain`, `disc`, `soft`, `solid` or `glass`.
+**What it is.** **Shadcn Circular Text** (`CircularText`) sets text along a rotating SVG `textPath` circle around any centered `children` mark, play button, or icon link. `variant` picks what the ring sits on: `plain`, `disc`, `soft`, `solid` or `aura`. `hover="fill"` grows a disc out of the centre until it fills the ring.
 
-**How it is built.** The ring is an SVG `textPath` that spins with a Tailwind `animate-[spin_...]` class, so the project needs Tailwind and nothing else: the item has no npm dependencies. Surfaces are lit by shadow and tone, never outlined, and the badge blurs in on mount. Short phrases repeat automatically around the ring with `separator`, screen readers read a single `sr-only` copy rather than individual characters, and rotation stops under `prefers-reduced-motion` (or when `speed={0}`).
+**How it is built.** The ring is an SVG `textPath` that spins with a Tailwind `animate-[spin_...]` class, so the project needs Tailwind and nothing else: the item has no npm dependencies. Surfaces are lit by shadow and tone, never outlined, and the badge blurs in on mount. The hover fill swaps the ring ink with a blur crossfade of two rings, never a colour transition. Short phrases repeat automatically around the ring with `separator`, screen readers read a single `sr-only` copy rather than individual characters, and rotation stops under `prefers-reduced-motion` (or when `speed={0}`).
 
 **When to use it.** Use it for hero video badges, studio stamps, rotating CTA buttons, and editorial decorative seals.
 
@@ -71,7 +78,7 @@ export default function Badges() {
 
 - Hero video badges, studio stamps
 - Rotating CTA buttons, editorial decorative seals
-- Frosted scroll cues over photos (`variant="glass"`)
+- Glowing scroll cues and highlight badges (`variant="aura"`)
 
 **When not to use**
 
@@ -80,10 +87,11 @@ export default function Badges() {
 
 **Agent notes**
 
-- `CircularText` is a named export (also the default) of `@/components/custom/blocks/CircularTextBlock`. It accepts `text`, `separator`, `repeat`, `variant` (`"plain" | "disc" | "soft" | "solid" | "glass"`), `innerText`, `size`, `fontSize`, `tracking`, `speed`, `direction` (`"clockwise" | "counterclockwise"`), `radius`, `innerRing`, `reveal`, `delay`, and `color` (follows the variant), plus standard `div` props such as `className`.
+- `CircularText` is a named export (also the default) of `@/components/custom/blocks/CircularTextBlock`. It accepts `text`, `separator`, `repeat`, `variant` (`"plain" | "disc" | "soft" | "solid" | "aura"`), `innerText`, `hover` (`"none" | "fill"`), `size`, `fontSize`, `tracking`, `speed`, `direction` (`"clockwise" | "counterclockwise"`), `radius`, `innerRing`, `reveal`, `delay`, and `color` (follows the variant), plus standard `div` props such as `className`.
 - `fontSize` and `tracking` are relative to the ring, not pixels, so the same values look the same at any `size`.
 - Keep `text` short. About 30 characters, separator included, fit one turn at the defaults, and anything past the end of the path is not drawn.
-- `glass` blurs what is behind it, so place it over a photo or gradient. `solid` puts the ring text in `--primary-foreground`, so give its centre `bg-primary-foreground text-primary`.
+- With `hover="fill"`, give the centre its own `bg-primary` chip (`bg-primary-foreground text-primary` on `solid`) so it merges with the flood, and style it with `group-hover/ct:` classes. Keep colours still and move things instead (roll an icon out and in).
+- `aura` lets a soft glow spill about 8px past `size`, so leave a little room around it. `solid` puts the ring text in `--primary-foreground`, so give its centre `bg-primary-foreground text-primary`.
 - Pass `color="currentColor"` inside an anchor or `group` link so the ring inherits hover and focus ink colors.
 - Accessible by default via an `sr-only` text copy and `prefers-reduced-motion` pause.
 
@@ -94,15 +102,16 @@ export default function Badges() {
 | `text` | `string` | Required | The words on the ring. |
 | `separator` | `string` | `" · "` | Placed between repeats of `text`. |
 | `repeat` | `number` | fill | How many times the text goes round. Unset, enough repeats to fill the circumference. |
-| `variant` | `"plain" \| "disc" \| "soft" \| "solid" \| "glass"` | `"plain"` | What the ring sits on: nothing, a white disc, a gray well, a theme-colour disc or frosted glass. |
+| `variant` | `"plain" \| "disc" \| "soft" \| "solid" \| "aura"` | `"plain"` | What the ring sits on: nothing, a white disc, a gray well, a theme-colour disc or a white disc with a slow primary glow. |
 | `innerText` | `string` | — | Words for a smaller second ring that turns the other way. |
 | `size` | `number` | `128` | Outer size in pixels. |
 | `speed` | `number` | `22` | Seconds per full turn; `0` holds still. |
 | `direction` | `"clockwise" \| "counterclockwise"` | `"clockwise"` | Which way it turns. |
 | `fontSize`, `tracking` | `number` | `9.5`, `0.18` | Ring text size (units of a 100-wide circle) and letter spacing (em). |
-| `color` | `string` | by variant | Ring text colour: `var(--primary)` on `plain`, foreground on discs and glass, `--primary-foreground` on `solid`. `"currentColor"` follows the parent's text. |
+| `color` | `string` | by variant | Ring text colour: `var(--primary)` on `plain`, foreground on discs and aura, `--primary-foreground` on `solid`. `"currentColor"` follows the parent's text. |
 | `radius` | `number` | `38` | Radius of the text path, out of 50. |
 | `innerRing` | `boolean` | `false` | A hairline circle just inside the text. |
+| `hover` | `"none" \| "fill"` | `"none"` | `"fill"` floods the badge from the centre on hover or focus; the ring text blurs over to the contrasting ink. |
 | `reveal`, `delay` | `boolean`, `number` | `true`, `0` | Blur in on mount (ring first, centre just after), and milliseconds to wait first so several can stagger. |
 | `children` | `ReactNode` | — | What sits in the middle. |
 
@@ -121,7 +130,7 @@ Pass it as `children`. It is centred in the ring, and the SVG is `aria-hidden`, 
 
 ## How do I control how often the text repeats around the ring?
 
-Leave `repeat` unset and `CircularText` fits as many copies of `text` plus `separator` as the circumference allows, estimated from `fontSize` and `tracking`. Pass `repeat` to force an exact count. `separator` defaults to ` · `, and `radius` (out of 50) moves the text path inward or outward.
+Leave `repeat` unset and `CircularText` picks the whole number of copies of `text` plus `separator` closest to the circumference, estimated from `fontSize` and `tracking`, then adjusts the spacing so the line closes the circle. Pass `repeat` to force an exact count. `separator` defaults to ` · `, and `radius` (out of 50) moves the text path inward or outward.
 
 ## How do I resize CircularText and its lettering?
 

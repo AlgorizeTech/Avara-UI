@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 // the text is real text — screen readers get it once, from the sr-only copy.
 //
 // `variant` sets what the ring sits on: nothing (`plain`), a soft white disc,
-// a gray well, a solid theme-colour disc, or frosted glass. Surfaces are lit
+// a gray well, a solid theme-colour disc, or a disc with a slow primary glow. Surfaces are lit
 // by shadow and tone, never outlined. An optional `innerText` adds a second,
 // smaller ring that turns the other way.
 //
@@ -21,7 +21,7 @@ import { cn } from "@/lib/utils";
 // group); give a centre its own `bg-primary` so it merges with the flood.
 // ==========================================
 
-export type CircularTextVariant = "plain" | "disc" | "soft" | "solid" | "glass";
+export type CircularTextVariant = "plain" | "disc" | "soft" | "solid" | "aura";
 
 export interface CircularTextProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "children"> {
   /** The words on the ring. */
@@ -65,28 +65,38 @@ const SOFT_SETTLE = "ease-[cubic-bezier(0.22,1,0.36,1)]";
 // and grows over 0.7s, coming into focus as it goes. Ring text crossfades by
 // blur: the resting ring leaves at once, the contrasting one arrives 0.12s
 // later. Every `filter` is cleared when the state is at rest or fully shown.
-const ON = "group-hover/ct:{c} group-focus-within/ct:{c}";
-const on = (c: string) => ON.replaceAll("{c}", c);
 const FILL = cn(
   "absolute inset-0 rounded-full bg-[var(--ct-fill)] opacity-0 scale-[0.34] blur-[8px]",
   "[transition-property:transform,opacity,filter] [transition-duration:700ms,300ms,600ms] motion-reduce:transition-none",
-  on("scale-100 opacity-100 [filter:none]"),
+  "group-hover/ct:scale-100 group-hover/ct:opacity-100 group-hover/ct:[filter:none]",
+  "group-focus-within/ct:scale-100 group-focus-within/ct:opacity-100 group-focus-within/ct:[filter:none]",
 );
 const LEAVE = cn(
   "transition-[opacity,filter] duration-500 motion-reduce:transition-none",
-  on("opacity-0 blur-[6px]"),
+  "group-hover/ct:opacity-0 group-hover/ct:blur-[6px] group-focus-within/ct:opacity-0 group-focus-within/ct:blur-[6px]",
 );
 const ARRIVE = cn(
   "opacity-0 blur-[6px] transition-[opacity,filter] duration-500 delay-100 motion-reduce:transition-none",
-  on("opacity-100 [filter:none]"),
+  "group-hover/ct:opacity-100 group-hover/ct:[filter:none] group-focus-within/ct:opacity-100 group-focus-within/ct:[filter:none]",
 );
+
+// Surface (card), Tray, and Raised shadows from the design guide, plus the well.
+const SURFACES: Record<CircularTextVariant, string> = {
+  plain: "",
+  disc:
+    "bg-card ring-1 ring-[#F7F7F6] dark:ring-border/60 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] group-hover/ct:shadow-[0_24px_48px_-24px_rgb(0_0_0/0.28)]",
+  soft: "bg-[#F7F7F6] dark:bg-background/50 group-hover/ct:bg-[#EFEFED] dark:group-hover/ct:bg-background/70",
+  solid:
+    "bg-primary shadow-[0_1px_2px_rgb(0_0_0/0.06),0_18px_40px_-20px_color-mix(in_oklab,var(--primary)_70%,transparent)] group-hover/ct:shadow-[0_24px_48px_-20px_color-mix(in_oklab,var(--primary)_80%,transparent)]",
+  aura: "bg-card shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]",
+};
 
 const INK: Record<CircularTextVariant, string> = {
   plain: "var(--primary)",
   disc: "var(--foreground)",
   soft: "var(--foreground)",
   solid: "var(--primary-foreground)",
-  glass: "var(--foreground)",
+  aura: "var(--foreground)",
 };
 
 // Blur recipe: enter from blur + 14px down; the centre scales in from 0.5.
@@ -234,6 +244,12 @@ export const CircularText = React.forwardRef<HTMLDivElement, CircularTextProps>(
         }
         {...props}
       >
+        {variant === "aura" && (
+          <span
+            aria-hidden
+            className="absolute -inset-2 rounded-full bg-[conic-gradient(from_0deg,var(--primary),transparent_35%,color-mix(in_oklab,var(--primary)_45%,white)_65%,var(--primary))] opacity-45 blur-xl transition-opacity duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] animate-[spin_9s_linear_infinite] group-hover/ct:opacity-80 motion-reduce:animate-none motion-reduce:transition-none"
+          />
+        )}
         {variant !== "plain" && (
           <span
             aria-hidden
