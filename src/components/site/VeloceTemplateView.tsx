@@ -42,6 +42,7 @@ import {
 } from "lucide-react";
 import { TemplatePage, type TemplatePreviewTab } from "@/components/site/TemplatePage";
 import { AvatarStack } from "@/components/custom/blocks/AvatarStackBlock";
+import { inter, plusJakartaSans } from "@/assets/fonts";
 import { cn } from "@/lib/utils";
 
 const LIKE_BURST_PARTICLES = [
@@ -4271,7 +4272,12 @@ export function VeloceTemplateView() {
       isNew
       title="Veloce"
       description="A complete marketing site for an AI or SaaS product, featuring a clean navbar and high-converting bento hero section in light and dark themes."
-      demoDomain="https://veloce.vercel.app"
+      demoDomain="https://veloce.avaraui.com"
+      defaultFont={{
+        className: cn(inter.className, plusJakartaSans.className),
+        fontFamily: plusJakartaSans.style.fontFamily,
+        headingFontFamily: inter.style.fontFamily,
+      }}
       pages={VELOCE_PAGES}
       whatYouGet={{
         description:
