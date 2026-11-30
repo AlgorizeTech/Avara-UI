@@ -63,12 +63,32 @@ import {
 import { TemplatePage, type TemplatePreviewTab } from "@/components/site/TemplatePage";
 import { cn } from "@/lib/utils";
 
+const MAILORA_MAP_CENTER: [number, number] = [12, 5];
+
+const MailoraDotMap = React.memo(function MailoraDotMap() {
+  return (
+    <MailoraDataMaps
+      variant="dots"
+      dataPoints={MAILORA_MAP_DATA}
+      zoom={1}
+      minZoom={0}
+      center={MAILORA_MAP_CENTER}
+      zoomable={false}
+      scrollWheelZoom={false}
+      highlightColor="var(--primary)"
+      className="h-full w-full min-h-0 sm:min-h-0"
+    />
+  );
+});
+
 function AnimatedTransactionalIcon({
   size = 15,
   prefersReducedMotion,
+  className = "text-emerald-500",
 }: {
   size?: number;
   prefersReducedMotion: boolean | null;
+  className?: string;
 }) {
   const drawTransition = {
     duration: 1.8,
@@ -78,7 +98,7 @@ function AnimatedTransactionalIcon({
   };
 
   return (
-    <span className="inline-flex items-center justify-center text-emerald-500">
+    <span className={cn("inline-flex items-center justify-center", className)}>
       <svg
         xmlns="http://www.w3.org/2000/svg"
         width={size}
@@ -254,6 +274,350 @@ const MAILORA_MAP_DATA: DataPoint[] = [
     color: "var(--primary)",
   },
 ];
+
+function AnimatedEyeIcon({
+  size = 14,
+  prefersReducedMotion,
+  className,
+}: {
+  size?: number;
+  prefersReducedMotion: boolean | null;
+  className?: string;
+}) {
+  const drawTransition = {
+    duration: 1.8,
+    repeat: Infinity,
+    repeatDelay: 0.35,
+    ease: "easeInOut" as const,
+  };
+
+  return (
+    <span className={cn("inline-flex items-center justify-center", className)}>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width={size}
+        height={size}
+        viewBox="0 0 24 24"
+        fill="none"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <g stroke="currentColor" opacity={0.4}>
+          <path
+            d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"
+            fill="currentColor"
+            fillOpacity={0.14}
+          />
+          <circle cx="12" cy="12" r="3" />
+        </g>
+        {!prefersReducedMotion && (
+          <g stroke="currentColor">
+            <motion.path
+              d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"
+              initial={{ pathLength: 0, opacity: 0.4 }}
+              animate={{ pathLength: [0, 1, 0], opacity: [0.4, 1, 0.25] }}
+              transition={drawTransition}
+            />
+            <motion.circle
+              cx="12"
+              cy="12"
+              r="3"
+              initial={{ pathLength: 0, opacity: 0.4 }}
+              animate={{ pathLength: [0, 1, 0], opacity: [0.4, 1, 0.25] }}
+              transition={{ ...drawTransition, delay: 0.2 }}
+            />
+          </g>
+        )}
+      </svg>
+    </span>
+  );
+}
+
+function RollingOpensCounter({
+  start = 2450,
+  prefersReducedMotion,
+}: {
+  start?: number;
+  prefersReducedMotion: boolean | null;
+}) {
+  const [count, setCount] = useState(start);
+
+  useEffect(() => {
+    if (prefersReducedMotion) return;
+    const id = setInterval(() => {
+      setCount((prev) => prev + 1);
+    }, 3500);
+    return () => clearInterval(id);
+  }, [prefersReducedMotion]);
+
+  const formatted = count.toLocaleString("en-US");
+
+  return (
+    <span className="inline-flex items-center tabular-nums">
+      {formatted.split("").map((char, idx) => {
+        if (!/\d/.test(char)) {
+          return (
+            <span key={`sep-${idx}`} className="inline-block">
+              {char}
+            </span>
+          );
+        }
+        return (
+          <span
+            key={`slot-${idx}`}
+            className="relative inline-flex h-[1.25em] w-[0.62em] items-center justify-center overflow-hidden"
+          >
+            <AnimatePresence mode="popLayout" initial={false}>
+              <motion.span
+                key={`${idx}-${char}`}
+                initial={prefersReducedMotion ? false : { y: "100%", opacity: 0 }}
+                animate={{ y: "0%", opacity: 1 }}
+                exit={prefersReducedMotion ? undefined : { y: "-100%", opacity: 0 }}
+                transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                className="inline-block leading-none"
+              >
+                {char}
+              </motion.span>
+            </AnimatePresence>
+          </span>
+        );
+      })}
+    </span>
+  );
+}
+
+function HeroPieChartIcon({
+  size = 20,
+  prefersReducedMotion,
+  className,
+}: {
+  size?: number;
+  prefersReducedMotion: boolean | null;
+  className?: string;
+}) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      className={className}
+      aria-hidden="true"
+    >
+      {/* Solid 3/4 pie */}
+      <path
+        d="M11 3.055A9.001 9.001 0 1 0 20.945 13H11V3.055Z"
+        fill="currentColor"
+      />
+      {/* Solid detached slice with smooth pop animation */}
+      <motion.path
+        d="M13.5 2.5A8.5 8.5 0 0 1 21.5 10.5H13.5V2.5Z"
+        fill="currentColor"
+        animate={
+          prefersReducedMotion
+            ? undefined
+            : { x: [0, 1.6, 0], y: [0, -1.6, 0] }
+        }
+        transition={
+          prefersReducedMotion
+            ? undefined
+            : {
+                duration: 2.2,
+                repeat: Infinity,
+                repeatDelay: 0.4,
+                ease: "easeInOut",
+              }
+        }
+      />
+    </svg>
+  );
+}
+
+function HeroGrowthBarIcon({
+  size = 20,
+  prefersReducedMotion,
+  className,
+}: {
+  size?: number;
+  prefersReducedMotion: boolean | null;
+  className?: string;
+}) {
+  const animTransition = {
+    duration: 1.8,
+    repeat: Infinity,
+    repeatDelay: 0.35,
+    ease: "easeInOut" as const,
+  };
+
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      className={className}
+      aria-hidden="true"
+    >
+      {/* 3 solid rounded bars with sequential height pulse */}
+      {[
+        { x: 4, y: 15, h: 5.5, delay: 0 },
+        { x: 10.25, y: 12, h: 8.5, delay: 0.15 },
+        { x: 16.5, y: 9, h: 11.5, delay: 0.3 },
+      ].map((bar) => (
+        <motion.rect
+          key={bar.x}
+          x={bar.x}
+          y={bar.y}
+          width="3.5"
+          height={bar.h}
+          rx="1.75"
+          fill="currentColor"
+          style={{ transformOrigin: `${bar.x + 1.75}px 20.5px` }}
+          animate={
+            prefersReducedMotion
+              ? undefined
+              : { scaleY: [0.6, 1, 0.6], opacity: [0.75, 1, 0.75] }
+          }
+          transition={{ ...animTransition, delay: bar.delay }}
+        />
+      ))}
+      {/* Upward trend line */}
+      <path
+        d="M4.5 11.5L9.5 7.5L13 9.5L19.5 4.5"
+        stroke="currentColor"
+        strokeOpacity={0.35}
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      {!prefersReducedMotion && (
+        <motion.path
+          d="M4.5 11.5L9.5 7.5L13 9.5L19.5 4.5"
+          stroke="currentColor"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          initial={{ pathLength: 0, opacity: 0.5 }}
+          animate={{ pathLength: [0, 1, 0], opacity: [0.5, 1, 0.3] }}
+          transition={animTransition}
+        />
+      )}
+    </svg>
+  );
+}
+
+function HeroCloudSignalIcon({
+  size = 20,
+  prefersReducedMotion,
+  className,
+}: {
+  size?: number;
+  prefersReducedMotion: boolean | null;
+  className?: string;
+}) {
+  const signalTransition = {
+    duration: 1.8,
+    repeat: Infinity,
+    repeatDelay: 0.35,
+    ease: "easeInOut" as const,
+  };
+
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      className={className}
+      aria-hidden="true"
+    >
+      {/* Symmetric solid cloud with concave arch underneath */}
+      <path
+        d="M12 4.5a4.6 4.6 0 0 1 4.4 3.25A3.6 3.6 0 0 1 20.5 11.3c0 1.45-.85 2.75-2.1 3.35-.45.2-.95-.05-1.15-.45-.9-1.65-2.9-2.75-5.25-2.75s-4.35 1.1-5.25 2.75c-.2.4-.7.65-1.15.45A3.65 3.65 0 0 1 3.5 11.3a3.6 3.6 0 0 1 4.1-3.55A4.6 4.6 0 0 1 12 4.5Z"
+        fill="currentColor"
+      />
+      {/* 2 Wi-Fi arcs + dot tucked inside the arch */}
+      <motion.path
+        d="M8.2 15a5.8 5.8 0 0 1 7.6 0"
+        stroke="currentColor"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+        animate={prefersReducedMotion ? undefined : { opacity: [0.3, 1, 0.3] }}
+        transition={{ ...signalTransition, delay: 0.3 }}
+      />
+      <motion.path
+        d="M9.9 17.3a3.2 3.2 0 0 1 4.2 0"
+        stroke="currentColor"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+        animate={prefersReducedMotion ? undefined : { opacity: [0.3, 1, 0.3] }}
+        transition={{ ...signalTransition, delay: 0.15 }}
+      />
+      <motion.circle
+        cx="12"
+        cy="19.6"
+        r="1.05"
+        fill="currentColor"
+        animate={prefersReducedMotion ? undefined : { opacity: [0.4, 1, 0.4] }}
+        transition={{ ...signalTransition, delay: 0 }}
+      />
+    </svg>
+  );
+}
+
+function HeroPlayTriangleIcon({
+  size = 9,
+  prefersReducedMotion,
+  className,
+}: {
+  size?: number;
+  prefersReducedMotion: boolean | null;
+  className?: string;
+}) {
+  const drawTransition = {
+    duration: 1.8,
+    repeat: Infinity,
+    repeatDelay: 0.35,
+    ease: "easeInOut" as const,
+  };
+
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      className={className}
+      aria-hidden="true"
+    >
+      <path
+        d="M6.5 4.8a1.5 1.5 0 0 1 2.25-1.3l11.2 6.7a1.5 1.5 0 0 1 0 2.6l-11.2 6.7A1.5 1.5 0 0 1 6.5 18.2V4.8Z"
+        stroke="currentColor"
+        strokeOpacity={0.35}
+        strokeWidth="3.2"
+        strokeLinejoin="round"
+      />
+      {!prefersReducedMotion && (
+        <motion.path
+          d="M6.5 4.8a1.5 1.5 0 0 1 2.25-1.3l11.2 6.7a1.5 1.5 0 0 1 0 2.6l-11.2 6.7A1.5 1.5 0 0 1 6.5 18.2V4.8Z"
+          stroke="currentColor"
+          strokeWidth="3.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          initial={{ pathLength: 0, opacity: 0.4 }}
+          animate={{ pathLength: [0, 1, 0], opacity: [0.4, 1, 0.3] }}
+          transition={drawTransition}
+        />
+      )}
+    </svg>
+  );
+}
 
 function AnimatedMailLogo({
   prefersReducedMotion,
@@ -536,7 +900,7 @@ function MetricBadgeWithAnimatedIcon({
         if (!prefersReducedMotion) iconRef.current?.startAnimation();
       }}
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-[10.5px] font-medium",
+        "inline-flex items-center gap-1.5 rounded-md px-3 py-1 text-[12px] font-medium",
         isDark ? "bg-primary/15 text-primary" : "bg-primary/12 text-primary",
       )}
     >
@@ -832,7 +1196,7 @@ function MailoraHeroPreview({
             "flex w-full items-center justify-between rounded-full px-2.5 py-1.5 @sm:px-3 @sm:py-2 transition-colors",
             isDark
               ? "bg-[#151822] border border-white/10 shadow-lg"
-              : "bg-[#0A0A0A] text-white shadow-[0_10px_30px_rgba(0,0,0,0.12)]",
+              : "bg-white/95 border border-zinc-200/80 text-zinc-900 shadow-[0_8px_28px_rgba(15,23,42,0.06)] backdrop-blur-md",
           )}
         >
           {/* Left: Mobile Menu + Brand Mark */}
@@ -841,14 +1205,23 @@ function MailoraHeroPreview({
               type="button"
               aria-label="Open navigation menu"
               onClick={() => setMobileMenuOpen(true)}
-              className="@4xl:hidden flex size-7 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20 cursor-pointer"
+              className={cn(
+                "@4xl:hidden flex size-7 items-center justify-center rounded-full cursor-pointer transition-colors",
+                isDark
+                  ? "bg-white/10 text-white hover:bg-white/20"
+                  : "bg-zinc-100 text-zinc-800 hover:bg-zinc-200",
+              )}
             >
               <Menu className="size-3.5" />
             </button>
 
             {/* Animated Mailora Logo Icon */}
             <div className="flex items-center gap-2">
-              <AnimatedMailLogo prefersReducedMotion={prefersReducedMotion} />
+              <AnimatedMailLogo
+                prefersReducedMotion={prefersReducedMotion}
+                color={isDark ? "#ffffff" : "#18181b"}
+                className={isDark ? "pl-1 text-white" : "pl-1 text-zinc-900"}
+              />
             </div>
           </div>
 
@@ -865,7 +1238,9 @@ function MailoraHeroPreview({
                   "inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 transition-colors cursor-pointer",
                   item.active
                     ? "bg-primary text-white font-medium"
-                    : "text-zinc-300 hover:text-white",
+                    : isDark
+                      ? "text-zinc-300 hover:text-white"
+                      : "text-zinc-600 hover:text-zinc-950",
                 )}
               >
                 <span>{item.label}</span>
@@ -882,21 +1257,36 @@ function MailoraHeroPreview({
               type="button"
               onClick={onToggleTheme}
               aria-label={`Switch to ${isDark ? "light" : "dark"} theme`}
-              className="flex size-7 items-center justify-center rounded-full bg-white/10 text-zinc-200 hover:bg-white/20 transition-colors cursor-pointer"
+              className={cn(
+                "flex size-7 items-center justify-center rounded-full transition-colors cursor-pointer",
+                isDark
+                  ? "bg-white/10 text-zinc-200 hover:bg-white/20"
+                  : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200",
+              )}
             >
               {isDark ? <Moon className="size-3.5" /> : <Sun className="size-3.5" />}
             </button>
 
             <button
               type="button"
-              className="hidden @sm:inline-flex px-2.5 py-1.5 text-[11.5px] font-medium text-zinc-200 hover:text-white transition-colors cursor-pointer"
+              className={cn(
+                "hidden @sm:inline-flex px-2.5 py-1.5 text-[11.5px] font-medium transition-colors cursor-pointer",
+                isDark
+                  ? "text-zinc-200 hover:text-white"
+                  : "text-zinc-700 hover:text-zinc-950",
+              )}
             >
               Sign in
             </button>
 
             <button
               type="button"
-              className="inline-flex h-8 items-center justify-center rounded-full bg-white px-4 text-[11.5px] font-semibold text-zinc-950 transition-colors hover:bg-zinc-100 cursor-pointer"
+              className={cn(
+                "inline-flex h-8 items-center justify-center rounded-full px-4 text-[11.5px] font-semibold transition-colors cursor-pointer",
+                isDark
+                  ? "bg-white text-zinc-950 hover:bg-zinc-100"
+                  : "bg-zinc-950 text-white hover:bg-zinc-800",
+              )}
             >
               Get Started
             </button>
@@ -1226,9 +1616,9 @@ function MailoraHeroPreview({
                     isDark ? "ring-[#0B0D12]" : "ring-[#F9F9F9]",
                   )}
                 >
-                  <PieChartIcon
-                    size={18}
-                    isAnimated={!prefersReducedMotion}
+                  <HeroPieChartIcon
+                    size={20}
+                    prefersReducedMotion={prefersReducedMotion}
                     className="scale-90 @4xl:scale-105"
                   />
                 </span>
@@ -1238,9 +1628,9 @@ function MailoraHeroPreview({
                     isDark ? "ring-[#0B0D12]" : "ring-[#F9F9F9]",
                   )}
                 >
-                  <BarChartIcon
-                    size={18}
-                    isAnimated={!prefersReducedMotion}
+                  <HeroGrowthBarIcon
+                    size={20}
+                    prefersReducedMotion={prefersReducedMotion}
                     className="scale-90 @4xl:scale-105"
                   />
                 </span>
@@ -1255,9 +1645,9 @@ function MailoraHeroPreview({
                   isDark ? "ring-[#0B0D12]" : "ring-[#F9F9F9]",
                 )}
               >
-                <CloudCogIcon
-                  size={18}
-                  isAnimated={!prefersReducedMotion}
+                <HeroCloudSignalIcon
+                  size={20}
+                  prefersReducedMotion={prefersReducedMotion}
                   className="scale-90 @4xl:scale-105"
                 />
               </span>
@@ -1311,13 +1701,13 @@ function MailoraHeroPreview({
             >
               <span
                 className={cn(
-                  "flex size-4 items-center justify-center rounded-full",
+                  "flex size-[18px] items-center justify-center rounded-full",
                   isDark ? "bg-white text-zinc-950" : "bg-zinc-950 text-white",
                 )}
               >
-                <PlayIcon
-                  size={8}
-                  isAnimated={!prefersReducedMotion}
+                <HeroPlayTriangleIcon
+                  size={10}
+                  prefersReducedMotion={prefersReducedMotion}
                   className="ml-0.5"
                 />
               </span>
@@ -1330,7 +1720,7 @@ function MailoraHeroPreview({
       </div>
 
       {/* 3. Key Features Section */}
-      <section className="relative z-10 mx-auto max-w-md @lg:max-w-xl @4xl:max-w-5xl pt-12 @sm:pt-16 pb-6">
+      <section className="relative z-10 mx-auto max-w-md @lg:max-w-xl @4xl:max-w-5xl pt-8 @4xl:pt-16 pb-4 @4xl:pb-6">
         {/* Top Tag Pill */}
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
@@ -1592,18 +1982,7 @@ function MailoraHeroPreview({
                     }
                   }
                 `}</style>
-                <MailoraDataMaps
-                  variant="dots"
-                  dataPoints={MAILORA_MAP_DATA}
-                  zoom={1}
-                  minZoom={0}
-                  center={[12, 5]}
-                  zoomable={false}
-                  scrollWheelZoom={false}
-                  highlightColor="var(--primary)"
-                  mapId="mailora-dots-map"
-                  className="h-full w-full min-h-0 sm:min-h-0"
-                />
+                <MailoraDotMap />
               </div>
             </motion.div>
 
@@ -1877,7 +2256,7 @@ function MailoraHeroPreview({
       {/* 4. Our Service Section */}
       <section
         className={cn(
-          "relative z-10 -mx-4 @sm:-mx-6 @lg:-mx-8 mt-10 px-4 @sm:px-6 @lg:px-8 py-14 @sm:py-20 transition-colors",
+          "relative z-10 -mx-4 @sm:-mx-6 @lg:-mx-8 mt-6 @4xl:mt-10 px-4 @sm:px-6 @lg:px-8 py-10 @4xl:py-20 transition-colors",
           isDark ? "bg-white/[0.03]" : "bg-[#F9F9F9]",
         )}
       >
@@ -1922,43 +2301,27 @@ function MailoraHeroPreview({
             </span>
           </motion.h3>
 
-          <div className="hidden @4xl:flex items-center -space-x-3 self-start @md:self-auto">
-            <motion.span
-              animate={prefersReducedMotion ? undefined : { y: [0, -2.5, 0] }}
-              transition={
-                prefersReducedMotion
-                  ? undefined
-                  : { duration: 2.6, repeat: Infinity, ease: "easeInOut" }
-              }
+          <div className="hidden @4xl:flex items-center -space-x-3.5 self-start @md:self-auto">
+            <span
               className={cn(
-                "flex size-12 items-center justify-center rounded-full border",
+                "flex size-16 items-center justify-center rounded-full border",
                 isDark
                   ? "border-white/10 bg-[#141720] text-primary"
                   : "border-zinc-200/70 bg-white text-primary",
               )}
             >
-              <TrendingUp className="size-4" aria-hidden />
-            </motion.span>
-            <motion.span
-              animate={
-                prefersReducedMotion
-                  ? undefined
-                  : { y: [0, 2.5, 0], scale: [1, 1.04, 1] }
-              }
-              transition={
-                prefersReducedMotion
-                  ? undefined
-                  : {
-                      duration: 2.6,
-                      delay: 0.35,
-                      repeat: Infinity,
-                      ease: "easeInOut",
-                    }
-              }
-              className="relative z-10 flex size-12 items-center justify-center rounded-full bg-gradient-to-b from-primary to-[color-mix(in_oklab,var(--primary)_86%,black)] text-white"
-            >
-              <Zap className="size-4 fill-current" aria-hidden />
-            </motion.span>
+              <TrendingUpIcon
+                size={24}
+                isAnimated={!prefersReducedMotion}
+              />
+            </span>
+            <span className="relative z-10 flex size-16 items-center justify-center rounded-full bg-gradient-to-b from-primary to-[color-mix(in_oklab,var(--primary)_86%,black)] text-white">
+              <AnimatedTransactionalIcon
+                size={24}
+                prefersReducedMotion={prefersReducedMotion}
+                className="text-white"
+              />
+            </span>
           </div>
         </div>
 
@@ -1975,19 +2338,19 @@ function MailoraHeroPreview({
                 : { duration: 0.65, ease: [0.16, 1, 0.3, 1] }
             }
             className={cn(
-              "rounded-3xl p-6 @sm:p-8 flex flex-col",
+              "rounded-3xl p-4 @sm:p-5 flex flex-col",
               isDark ? "bg-[#141720]" : "bg-white",
             )}
           >
-            <h4 className="text-center text-[15px] @sm:text-[17px] font-semibold tracking-tight">
+            <h4 className="text-center text-[25px] @sm:text-[30px] font-semibold tracking-tight">
               Write subject lines that get opened
             </h4>
 
-            <div className="mt-6 flex-1 flex flex-col justify-center">
+            <div className="mt-4 flex-1 flex flex-col justify-center">
               {/* Inner AI Generator Card */}
               <div
                 className={cn(
-                  "mx-1 @sm:mx-3 rounded-2xl p-4",
+                  "rounded-2xl p-4",
                   isDark ? "bg-white/[0.03]" : "bg-[#F9F9F9]",
                 )}
               >
@@ -2129,15 +2492,15 @@ function MailoraHeroPreview({
                 : { duration: 0.65, delay: 0.1, ease: [0.16, 1, 0.3, 1] }
             }
             className={cn(
-              "relative rounded-3xl p-6 @sm:p-8 overflow-hidden flex flex-col",
+              "relative rounded-3xl p-4 @sm:p-5 overflow-hidden flex flex-col",
               isDark ? "bg-[#141720]" : "bg-white",
             )}
           >
-            <h4 className="text-center text-[15px] @sm:text-[17px] font-semibold tracking-tight">
+            <h4 className="text-center text-[25px] @sm:text-[30px] font-semibold tracking-tight">
               Collaborate before you hit send
             </h4>
 
-            <div className="relative mt-6 flex-1 min-h-[295px]">
+            <div className="relative mt-4 flex-1 min-h-[295px]">
               {/* Top-Right Floating Pills: 2,450 Opens & 1.4m+ Subscribers */}
               <div className="flex flex-col items-end gap-2.5 @sm:absolute @sm:right-0 @sm:top-2 @sm:z-10 mb-4 @sm:mb-0">
                 <div
@@ -2148,8 +2511,18 @@ function MailoraHeroPreview({
                       : "bg-white text-zinc-800 shadow-[0_4px_16px_rgba(15,23,42,0.04)]",
                   )}
                 >
-                  <Eye className="size-3.5 text-zinc-500" aria-hidden />
-                  <span>2,450 Opens</span>
+                  <AnimatedEyeIcon
+                    size={14}
+                    prefersReducedMotion={prefersReducedMotion}
+                    className="text-primary"
+                  />
+                  <span className="inline-flex items-center gap-1">
+                    <RollingOpensCounter
+                      start={2450}
+                      prefersReducedMotion={prefersReducedMotion}
+                    />
+                    <span>Opens</span>
+                  </span>
                 </div>
 
                 <div
@@ -2330,7 +2703,7 @@ function MailoraHeroPreview({
       </section>
 
       {/* 5. Metrics Strip Section */}
-      <section className="relative z-10 mx-auto max-w-md @lg:max-w-xl @4xl:max-w-5xl py-14 @sm:py-20">
+      <section className="relative z-10 mx-auto max-w-md @lg:max-w-xl @4xl:max-w-5xl py-10 @4xl:py-20">
         <div className="flex flex-col @4xl:flex-row @4xl:items-stretch @4xl:justify-between gap-7 @4xl:gap-6">
           {[
             {
@@ -2426,21 +2799,21 @@ function MailoraHeroPreview({
                 />
 
                 <div className="mt-4 flex items-start font-medium tracking-tight leading-none">
-                  <span className="text-[42px] @sm:text-[48px]">
+                  <span className="text-[52px] @sm:text-[62px]">
                     <AnimatedCounter
                       target={stat.value}
                       suffix={stat.suffix}
                       prefersReducedMotion={prefersReducedMotion}
                     />
                   </span>
-                  <span className="ml-1 mt-0.5 text-[22px] @sm:text-[26px] font-medium leading-none">
+                  <span className="ml-1 mt-0.5 text-[28px] @sm:text-[34px] font-medium leading-none">
                     {stat.sup}
                   </span>
                 </div>
 
                 <p
                   className={cn(
-                    "mt-3.5 max-w-[235px] text-[12px] leading-relaxed",
+                    "mt-3.5 max-w-[260px] text-[13.5px] @sm:text-[14px] leading-relaxed",
                     isDark ? "text-zinc-400" : "text-zinc-500",
                   )}
                 >
@@ -2465,7 +2838,7 @@ function MailoraHeroPreview({
       {/* 6. Email Analytics Section */}
       <section
         className={cn(
-          "relative z-10 -mx-4 @sm:-mx-6 @lg:-mx-8 px-4 @sm:px-6 @lg:px-8 py-14 @sm:py-20 transition-colors",
+          "relative z-10 -mx-4 @sm:-mx-6 @lg:-mx-8 px-4 @sm:px-6 @lg:px-8 py-10 @4xl:py-20 transition-colors",
           isDark ? "bg-white/[0.03]" : "bg-[#F9F9F9]",
         )}
       >
@@ -2858,7 +3231,7 @@ function MailoraHeroPreview({
       {/* 7. Testimonials Section */}
       <section
         id="testimonials"
-        className="relative z-10 -mx-4 @sm:-mx-6 @lg:-mx-8 overflow-hidden px-4 @sm:px-6 @lg:px-8 pt-16 @sm:pt-20 pb-14 @sm:pb-16"
+        className="relative z-10 -mx-4 @sm:-mx-6 @lg:-mx-8 overflow-hidden px-4 @sm:px-6 @lg:px-8 pt-10 @4xl:pt-20 pb-8 @4xl:pb-16"
       >
         <div className="mx-auto max-w-md @lg:max-w-xl @4xl:max-w-6xl">
           {/* Centered Heading */}
@@ -3075,7 +3448,7 @@ function MailoraHeroPreview({
       {/* 8. CTA Section */}
       <section
         id="cta"
-        className="relative z-10 py-10 @4xl:py-14"
+        className="relative z-10 pt-4 pb-8 @4xl:py-14"
       >
         <div className="mx-auto max-w-md @lg:max-w-xl @4xl:max-w-5xl">
           <motion.div
@@ -3114,7 +3487,7 @@ function MailoraHeroPreview({
                     ? { duration: 0 }
                     : { duration: 0.6, delay: 0.06, ease: [0.16, 1, 0.3, 1] }
                 }
-                className="@4xl:col-span-6 relative z-10 pt-12 pb-4 @4xl:py-22"
+                className="@4xl:col-span-6 relative z-10 pt-7 pb-3 @4xl:py-22"
               >
                 <h3 className="text-[32px] @sm:text-[38px] @4xl:text-[48px] font-medium tracking-tight leading-[1.12]">
                   Ship better email flows
@@ -3152,14 +3525,14 @@ function MailoraHeroPreview({
                   >
                     <span
                       className={cn(
-                        "flex size-4 items-center justify-center rounded-full",
-                        isDark ? "bg-white text-zinc-900" : "bg-zinc-900 text-white",
+                        "flex size-[18px] items-center justify-center rounded-full",
+                        isDark ? "bg-white text-zinc-950" : "bg-zinc-950 text-white",
                       )}
                     >
-                      <PlayIcon
-                        size={8}
-                        isAnimated={!prefersReducedMotion}
-                        className="translate-x-[0.5px]"
+                      <HeroPlayTriangleIcon
+                        size={10}
+                        prefersReducedMotion={prefersReducedMotion}
+                        className="ml-0.5"
                       />
                     </span>
                     <span>Tour the Product</span>
@@ -3510,7 +3883,7 @@ function MailoraHeroPreview({
               ? { duration: 0 }
               : { duration: 0.65, ease: [0.16, 1, 0.3, 1] }
           }
-          className="mx-auto max-w-md @lg:max-w-xl @4xl:max-w-5xl pt-10 pb-6 @4xl:py-16"
+          className="mx-auto max-w-md @lg:max-w-xl @4xl:max-w-5xl pt-6 pb-6 @4xl:py-16"
         >
           <div className="grid grid-cols-1 @4xl:grid-cols-[1.2fr_0.15fr_1fr_1fr_1fr_1fr] gap-8 @4xl:gap-6">
             {/* Column 1: Mailora Logo + Quick Links + Social Icons */}
