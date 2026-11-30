@@ -2,10 +2,23 @@
 
 import { cn } from "@/lib/utils";
 import gsap from "gsap";
-import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
+import {
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  PauseIcon,
+  PlayIcon,
+} from "@/components/custom/ui/animated-icons";
+import { useBlurReveal } from "@/lib/animate";
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { bezierEase, gsapTicker } from "./gsap-motion";
 import { createSpringFollower, MOTION_EASE, springEase } from "./motion-curves";
+
+
+// Surfaces are lit by shadow and tone, never outlined.
+const SURFACE_SHADOW = "shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]";
+const RAISED_SHADOW = "shadow-[0_24px_48px_-24px_rgb(0_0_0/0.28)]";
+/** A round control: a soft surface that steps to the well colour on hover. */
+const ROUND_BUTTON = `grid size-11 cursor-pointer place-items-center rounded-full bg-card text-foreground ${SURFACE_SHADOW} transition-[background-color,scale] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#F7F7F6] dark:hover:bg-background/70 active:scale-[0.98] active:duration-200 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring`;
 
 export interface CarouselItem {
   id: string;
@@ -385,11 +398,8 @@ function CarouselCard({
         onPointerEnter={handlePointerEnter}
         onPointerLeave={handlePointerLeave}
         className={cn(
-          "w-full h-full rounded-3xl overflow-hidden shadow-2xl transition-shadow duration-300",
-          "bg-card border border-border",
-          isCenter
-            ? "shadow-primary/20 dark:shadow-primary/20 ring-2 ring-primary/30"
-            : "hover:border-primary/50 shadow-md",
+          "w-full h-full rounded-3xl overflow-hidden bg-card transition-shadow duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+          isCenter ? RAISED_SHADOW : `${SURFACE_SHADOW} hover:shadow-[0_24px_48px_-24px_rgb(0_0_0/0.28)]`,
         )}
       >
         {/* Image Background */}
@@ -399,7 +409,7 @@ function CarouselCard({
             alt={item.title}
             loading="lazy"
             decoding="async"
-            className="w-full h-full object-cover pointer-events-none transition-transform duration-700 hover:scale-105"
+            className="w-full h-full object-cover pointer-events-none transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-105 motion-reduce:transition-none"
           />
 
           {/* Theme Adaptive Overlay */}
@@ -442,6 +452,8 @@ export const ThreeDCarousel = React.forwardRef<
     ref,
   ) => {
     const [activeIndex, setActiveIndex] = useState(0);
+    const rootRef = useRef<HTMLDivElement | null>(null);
+    useBlurReveal(rootRef);
     const [isPlaying, setIsPlaying] = useState(autoPlay);
     const [isHovered, setIsHovered] = useState(false);
     const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -490,7 +502,12 @@ export const ThreeDCarousel = React.forwardRef<
 
     return (
       <div
-        ref={ref}
+        ref={(node) => {
+          rootRef.current = node;
+          if (typeof ref === "function") ref(node);
+          else if (ref) ref.current = node;
+        }}
+        data-reveal-root=""
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
         className={cn(
@@ -516,52 +533,57 @@ export const ThreeDCarousel = React.forwardRef<
 
         {/* Navigation Controls Bar */}
         {showArrows && (
-          <div className="flex items-center gap-4 mt-6 z-10">
+          <div data-reveal="" className="flex items-center gap-4 mt-6 z-10">
             <button
               onClick={handlePrev}
               aria-label="Previous Slide"
-              className="p-3 rounded-full bg-background border border-border text-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary/30 hover:scale-105 active:scale-95 transition-all shadow-md"
+              className={ROUND_BUTTON}
             >
-              <ChevronLeft className="w-5 h-5" />
+              <ChevronLeftIcon className="size-5" />
             </button>
 
             {/* Auto-play Toggle Button */}
             <button
               onClick={() => setIsPlaying(!isPlaying)}
               aria-label={isPlaying ? "Pause Auto-play" : "Start Auto-play"}
-              className="p-3 rounded-full bg-background border border-border text-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary/30 hover:scale-105 active:scale-95 transition-all shadow-md"
+              className={ROUND_BUTTON}
             >
               {isPlaying ? (
-                <Pause className="w-5 h-5" />
+                <PauseIcon className="size-5" />
               ) : (
-                <Play className="w-5 h-5" />
+                <PlayIcon className="size-5" />
               )}
             </button>
 
             <button
               onClick={handleNext}
               aria-label="Next Slide"
-              className="p-3 rounded-full bg-background border border-border text-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary/30 hover:scale-105 active:scale-95 transition-all shadow-md"
+              className={ROUND_BUTTON}
             >
-              <ChevronRight className="w-5 h-5" />
+              <ChevronRightIcon className="size-5" />
             </button>
           </div>
         )}
 
-        {/* Pagination Dots */}
+        {/* Pagination Dots: one dot slides to the active slide */}
         {showDots && (
-          <div className="flex items-center gap-2 mt-4 z-10">
+          <div
+            data-reveal=""
+            className={`relative mt-4 z-10 flex items-center gap-2 rounded-full bg-card p-2 ${SURFACE_SHADOW}`}
+          >
+            <span
+              aria-hidden
+              className="pointer-events-none absolute left-2 top-2 size-1.5 rounded-full bg-primary transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+              style={{ transform: `translateX(calc(${activeIndex} * 0.875rem))` }}
+            />
             {items.map((_, idx) => (
               <button
                 key={idx}
+                type="button"
                 onClick={() => setActiveIndex(idx)}
                 aria-label={`Go to slide ${idx + 1}`}
-                className={cn(
-                  "h-1.5 rounded-full transition-all duration-300",
-                  idx === activeIndex
-                    ? "w-8 bg-primary"
-                    : "w-1.5 bg-muted hover:bg-primary/50",
-                )}
+                aria-current={idx === activeIndex}
+                className="relative z-10 size-1.5 cursor-pointer rounded-full bg-foreground/20 transition-colors duration-500 hover:bg-foreground/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               />
             ))}
           </div>

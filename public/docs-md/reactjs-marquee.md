@@ -290,7 +290,7 @@ export default function BareLogoWall() {
 **When not to use**
 
 - A grouped "built with" strip that cycles through tool groups: use [Tech Stack](https://avaraui.com/docs/reactjs/tech-stack)
-- A 3D arc of cards instead of a flat ticker: use [Curved Carousel](https://avaraui.com/docs/reactjs/curved-carousel)
+- A 3D arc of cards instead of a flat ticker: use [Curved Carousel](https://avaraui.com/docs/reactjs/carousel)
 
 **Agent notes**
 
@@ -314,7 +314,7 @@ export default function BareLogoWall() {
 ## Works with other components
 
 - [Tech Stack](https://avaraui.com/docs/reactjs/tech-stack) pairs with `MarqueeBlock` for alternating tool strips.
-- [Curved Carousel](https://avaraui.com/docs/reactjs/curved-carousel) is the option for a 3D concave arc of cards.
+- [Curved Carousel](https://avaraui.com/docs/reactjs/carousel) is the option for a 3D concave arc of cards.
 - [Flow Gallery](https://avaraui.com/docs/reactjs/flow-gallery) suits diagonal image streams.
 
 ## Why isn't my vertical marquee scrolling?

@@ -1,12 +1,12 @@
 ---
 title: "Shadcn Card Stack"
-description: "Shadcn Card Stack. A layered card deck (`CardStack`) with drag-to-discard swipes, previous and next buttons, optional looping."
+description: "Shadcn Card Stack. A layered card deck (`CardStack`) with drag-to-discard swipes, previous and next buttons, optional looping, a three-card looping fan."
 url: https://avaraui.com/docs/nextjs/card-stack
 ---
 
 # Shadcn Card Stack
 
-A layered card deck (`CardStack`) with drag-to-discard swipes, previous and next buttons, optional looping, and a choice of GSAP or Motion builds.
+A layered card deck (`CardStack`) with drag-to-discard swipes, previous and next buttons, optional looping, a three-card looping fan, and a choice of GSAP or Motion builds.
 
 ## Installation
 
@@ -324,6 +324,30 @@ export default function LeftSlideDemo() {
 }
 ```
 
+## Fan Loop
+
+Three cards at once, the front one large between two tilted ones. It loops forever and moves on by itself.
+
+- `layout="fan"` shows the front card between two smaller tilted cards and loops without end.
+- `autoPlay=true` advances every 3.2 s, and pauses on hover and focus.
+
+```tsx
+"use client";
+
+import { CardStack, type CardStackItem } from "@/components/custom/blocks/CardStackBlock";
+
+const APPS: CardStackItem[] = [
+  { id: "design-forge", title: "DesignForge", description: "AI-powered vector tools for UI designers.", category: "Design", date: "2d ago" },
+  { id: "dev-pulse", title: "DevPulse", description: "Real-time deployment monitors and alerts.", category: "Developer Tools", date: "3d ago" },
+  { id: "draft-craft", title: "DraftCraft", description: "Collaborative markdown workspace.", category: "Writing", date: "4d ago" },
+  { id: "echo-feed", title: "EchoFeed", description: "Minimalist reader with smart RSS filters.", category: "News", date: "5d ago" },
+];
+
+export default function FanDemo() {
+  return <CardStack items={APPS} layout="fan" />;
+}
+```
+
 ## About Shadcn Card Stack
 
 **What it is.** `CardStack` shows a deck of `CardStackItem` cards, each offset and tilted slightly behind the one in front. Drag the top card away with `swipeToDismiss`, step with the header arrows (`showNavigation`), wrap around with `loop`, and set the depth with `visibleCards`.
@@ -348,6 +372,7 @@ export default function LeftSlideDemo() {
 - Named exports: `CardStack`, `type CardStackItem` from `@/components/custom/blocks/CardStackBlock`; there is also a default export. The GSAP build (`card-stack`) and the Motion twin (`card-stack-motion`) install to the same path, so add only one
 - Every `CardStackItem` needs a unique `id` and a `title`; `description`, `category`, `date`, `meta`, `icon` (a node or an image URL string) and `href` are optional
 - Set `loop={true}` for infinite cycling; without `loop`, the final card stays pinned unless `canDismissLastCard` is true
+- `layout="fan"` is a looping three-card variant with `autoPlay`; its cards are the same size and carry the same content as stack cards
 - `renderCard` receives `(item, offset, isTop)`, where `offset` is 0 for the front card and grows toward the back
 - Cards have a fixed height (about 210px) and clip overflow, so keep custom content short
 - `swipeToDismiss` is off by default, so the deck only moves from the header buttons until you enable it
@@ -365,6 +390,9 @@ export default function LeftSlideDemo() {
 | `visibleCards` | `number` | `3` | Maximum number of cards visually stacked (front card + cards behind). |
 | `slideDirection` | `"right" \| "left"` | `"right"` | Direction the front card slides out when advancing forward via buttons. |
 | `loop` | `boolean` | `false` | Whether buttons and swipes wrap around continuously or stop at the ends. |
+| `layout` | `"stack" \| "fan"` | `"stack"` | `"fan"` shows three cards at once, the front one large between two tilted ones, and always loops. `swipeToDismiss` is ignored. Cards are the same size as in the stack; clicking a side card brings it forward. |
+| `autoPlay` | `boolean` | `true` | Fan layout only. Advances to the next card on a timer. It pauses while the pointer or focus is on the stack, while it is off screen, and under `prefers-reduced-motion`. |
+| `autoPlayInterval` | `number` | `3200` | Fan layout only. Milliseconds between automatic advances. |
 | `defaultIndex` | `number` | `0` | Initial active index of the stack on mount. |
 | `onCardChange` | `(index: number) => void` | — | Callback fired whenever the active card changes. |
 | `onDismiss` | `(item, direction) => void` | — | Callback fired when a card is swiped/dismissed with the item and direction (`"left" \| "right"`). |

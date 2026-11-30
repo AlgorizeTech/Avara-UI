@@ -18,7 +18,7 @@ export const chat: PageVariants = {
   gotchas: [
     "All four are looks of the one `chat` item: install it once and set `variant` from the index.",
     "`variant` changes only the shell; the conversation behaviour is the same in each.",
-    "`glass` and `liquid-glass` need a colourful or photographic backdrop behind them to read.",
+    "`glass` and `liquid-glass` are made to sit over a photo or colourful backdrop; both keep their text readable on it.",
   ],
   variants: [
     {
@@ -34,20 +34,6 @@ export const chat: PageVariants = {
       example: "Chat application",
       props: { variant: "default" },
       setProps: { variant: "default" },
-    },
-    {
-      id: "minimal",
-      label: "Minimal",
-      group: "Solid",
-      summary: "Two bordered cards with a gap between them: the contact list on the left and the thread on the right.",
-      bestFor: ["a dashboard where the chat sits among other cards"],
-      avoidIf: ["you want a single unified shell"],
-      traits: ["two separate cards", "gap between the panes"],
-      item: "chat",
-      demo: "chat",
-      example: "Minimal",
-      props: { variant: "minimal" },
-      setProps: { variant: "minimal" },
     },
     {
       id: "glass",

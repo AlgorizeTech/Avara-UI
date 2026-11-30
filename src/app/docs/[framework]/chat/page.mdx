@@ -67,29 +67,13 @@ export default function Messages() {
   return <ChatApp currentUser={currentUser} contactsData={contactsData} />;
 }`;
 
-export const usageMinimal = `import ChatApp, { type Contact, type CurrentUser } from "@/components/custom/blocks/Chat";
-
-${chatData}
-
-export default function MinimalChat() {
-  // Two cards instead of one: the contact list and the thread are separate
-  // bordered cards with a gap between them, sitting directly on the page.
-  return (
-    <ChatApp
-      variant="minimal"
-      currentUser={currentUser}
-      contactsData={contactsData}
-    />
-  );
-}`;
-
 export const usageGlass = `import ChatApp, { type Contact, type CurrentUser } from "@/components/custom/blocks/Chat";
 
 ${chatData}
 
 export default function GlassChat() {
   return (
-    // \`glass\` is translucent by design — give it a background image or rich pattern to sit on.
+    // \`glass\` is a frosted panel — give it a background image or rich pattern to sit on.
     <div
       className="p-8 rounded-2xl bg-cover bg-center"
       style={{
@@ -158,20 +142,6 @@ export default function LiquidGlassChat() {
       code: extractCode("src/components/custom/blocks/Chat.tsx"),
     },
     {
-      title: "Minimal",
-      propNotes: [
-        {
-          lead: "Set",
-          prop: "variant",
-          value: '"minimal"',
-          effect:
-            "and the chat becomes two cards instead of one: the contact list on the left and the thread on the right, each a bordered card with a gap between them and nothing drawn around them — so it sits on a page as two panels rather than one big box.",
-        },
-      ],
-      props: { variant: "minimal" },
-      usage: usageMinimal,
-    },
-    {
       title: "Glass",
       propNotes: [
         {
@@ -179,7 +149,7 @@ export default function LiquidGlassChat() {
           prop: "variant",
           value: '"glass"',
           effect:
-            "for translucent panels with backdrop blur — it needs a colourful backdrop behind it to read.",
+            "for a frosted panel with backdrop blur. The tint is dense enough that text stays readable over any backdrop, light or dark.",
         },
         { prop: "color", value: '"rose"', effect: "tints the accents against that backdrop." },
       ],
@@ -208,7 +178,7 @@ export default function LiquidGlassChat() {
 
 **What it is.** **Shadcn Chat Application** is a self-contained two-pane messenger UI, exported as `ChatApp` from `Chat.tsx`, with contact search, an All and Online filter, unread badges, a simulated typing reply, auto-scrolling, and mobile drawer navigation.
 
-**How it is built.** Pass `contactsData` and `currentUser` to `ChatApp`. Conversation switching, search filtering, and message state live in the component, with no backend, across the `"default"`, `"minimal"`, `"glass"` and `"liquid-glass"` shells. It installs only `lucide-react`, has no `next/*` imports, and is a fixed 750px tall.
+**How it is built.** Pass `contactsData` and `currentUser` to `ChatApp`. Conversation switching, search filtering, and message state live in the component, with no backend, across the `"default"`, `"minimal"`, `"glass"` and `"liquid-glass"` shells. It uses the library's animated icons, has no `next/*` imports, and is a fixed 750px tall.
 
 **When to use it.** Use it for team messaging apps, customer support inboxes, creator DMs, and collaborative SaaS workspaces.
 
@@ -298,7 +268,7 @@ export default function LiquidGlassChat() {
           The shell. <code>default</code> is one card with the list and the
           thread side by side; <code>minimal</code> is two separate cards —
           the list and the thread — with a gap between them and no outer box;
-          <code>glass</code> is one translucent card over a photo; <code>liquid-glass</code> provides true SVG displacement liquid refraction.
+          <code>glass</code> is one frosted card with readable text over a photo; <code>liquid-glass</code> provides true SVG displacement liquid refraction.
         </td>
       </tr>
       <tr>
@@ -331,7 +301,7 @@ Below 640px the contact list becomes a 300px panel that slides over the thread. 
 
 ## Do the `minimal`, `glass` and `liquid-glass` variants change ChatApp props?
 
-No. `variant` only changes the shell styling, so `contactsData`, `currentUser`, search and messaging behave the same. `glass` is translucent and wants a colourful backdrop. `liquid-glass` draws its own refracted background inside the component, so you do not need to render `LiquidGlassSvgFilter` yourself.
+No. `variant` only changes the shell styling, so `contactsData`, `currentUser`, search and messaging behave the same. `glass` is a frosted panel that sets its own text colours, so it stays readable over any backdrop. `liquid-glass` draws its own refracted background inside the component, so you do not need to render `LiquidGlassSvgFilter` yourself.
 
 ## How do I connect ChatApp to a real backend?
 

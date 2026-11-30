@@ -32,7 +32,7 @@ import { Alert, AlertAction } from "@/components/custom/blocks/Alerts";
 
 export default function InsetAlerts() {
   return (
-    <div className="w-full p-4 md:p-8">
+    <div className="w-full">
       <div className="mx-auto flex w-full max-w-3xl flex-col gap-3 rounded-3xl bg-[#F5F5F4] p-4 sm:p-6 md:p-8 dark:bg-transparent">
         <Alert
           variant="inset"
@@ -110,7 +110,7 @@ import { Alert, AlertAction } from "@/components/custom/blocks/Alerts";
 
 export default function DefaultAlerts() {
   return (
-    <div className="w-full p-4 md:p-8">
+    <div className="w-full">
       <div className="mx-auto flex w-full max-w-3xl flex-col gap-3 rounded-3xl bg-[#F5F5F4] p-4 sm:p-6 md:p-8 dark:bg-transparent">
         <Alert
           type="neutral"
@@ -167,7 +167,7 @@ import { Alert, AlertAction } from "@/components/custom/blocks/Alerts";
 
 export default function SoftAlerts() {
   return (
-    <div className="w-full p-4 md:p-8">
+    <div className="w-full">
       <div className="mx-auto flex w-full max-w-3xl flex-col gap-3 rounded-3xl bg-[#F5F5F4] p-4 sm:p-6 md:p-8 dark:bg-transparent">
         <Alert
           variant="soft"

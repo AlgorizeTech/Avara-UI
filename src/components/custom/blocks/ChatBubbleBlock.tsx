@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { Check, CheckCheck } from "lucide-react";
+import { CheckCheckIcon, CheckIcon } from "@/components/custom/ui/animated-icons";
 import React, {
   createContext,
   forwardRef,
@@ -35,25 +35,50 @@ function useChat() {
 }
 
 // ==========================================
+// SURFACES
+// ==========================================
+// Nothing here is outlined. A received bubble is a soft gray well; a sent
+// bubble is lit by the Surface shadow instead of a stroke.
+const WELL = "bg-[#F7F7F6] dark:bg-background/50";
+const SURFACE_SHADOW =
+  "shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]";
+
+/** A stable hue per name, so a face keeps its colour everywhere it appears. */
+function hueFor(name: string) {
+  let hash = 0;
+  for (let i = 0; i < name.length; i += 1) {
+    hash = (hash * 31 + name.charCodeAt(i)) % 360;
+  }
+  return hash;
+}
+
+/** Which slot of a row a part arrives in, left to right. */
+const col = (n: number) => ({ "--chat-col": n }) as React.CSSProperties;
+
+// ==========================================
 // MOTION
 // ==========================================
 // Plain CSS, shipped inline by every ChatBubble row so the block stays
-// self-contained. The pop-ins are GSAP's back.out(1.7) / back.out(1.5) — cubics,
-// so the cubic-beziers are exact. The typing dots are one 0.7s staggered
-// rise (0.4s each, 0.15s apart) played forward then back, forever, every move
-// on sine.inOut. All of it is skipped under prefers-reduced-motion; the
-// resting state is fully visible, so a skipped animation leaves nothing hidden.
+// self-contained. Everything arrives with the blur recipe: from 14px down and
+// out of a 10px blur, easing out. Rows cascade top to bottom (60ms apart, the
+// first ten) and each row's parts left to right (55ms apart: face, message,
+// then the time). `fill: backwards` means nothing is left on the element at
+// rest, so no resting `filter` or `transform` remains. The typing dots are one
+// 0.7s staggered rise (0.4s each, 0.15s apart) played forward then back, forever,
+// every move on sine.inOut. All of it is skipped under prefers-reduced-motion;
+// the resting state is fully visible, so a skipped animation leaves nothing hidden.
 const SINE_IN_OUT =
   "linear(0, 0.0024, 0.0096, 0.0215, 0.0381, 0.059, 0.0843, 0.1135, 0.1464, 0.1828, 0.2222, 0.2643, 0.3087, 0.3549, 0.4025, 0.451, 0.5, 0.549, 0.5975, 0.6451, 0.6913, 0.7357, 0.7778, 0.8172, 0.8536, 0.8865, 0.9157, 0.941, 0.9619, 0.9785, 0.9904, 0.9976, 1)";
 
+const ROW_STAGGER = Array.from(
+  { length: 9 },
+  (_, i) => `.chat-bubble-row:nth-child(${i + 2}) { --chat-row: ${i + 1}; }`,
+).join("\n");
+
 const KEYFRAMES = `
-@keyframes chat-bubble-message-in {
-  from { opacity: 0; transform: translateY(10px) scale(0.95); }
-  to { opacity: 1; transform: translateY(0px) scale(1); }
-}
-@keyframes chat-bubble-typing-in {
-  from { opacity: 0; transform: scale(0.9); }
-  to { opacity: 1; transform: scale(1); }
+@keyframes chat-bubble-in {
+  from { opacity: 0; transform: translateY(14px); filter: blur(10px); }
+  to { opacity: 1; transform: translateY(0px); filter: blur(0px); }
 }
 @keyframes chat-bubble-dot-0 {
   0% { transform: translateY(0px); }
@@ -72,9 +97,12 @@ const KEYFRAMES = `
   50% { transform: translateY(-4px); }
   78.5714%, 100% { transform: translateY(0px); }
 }
+${ROW_STAGGER}
 @media (prefers-reduced-motion: no-preference) {
-  .chat-bubble-message { animation: chat-bubble-message-in 0.4s cubic-bezier(0.3333, 1.5667, 0.6667, 1) backwards; }
-  .chat-bubble-typing { animation: chat-bubble-typing-in 0.3s cubic-bezier(0.3333, 1.5, 0.6667, 1) backwards; }
+  .chat-bubble-part {
+    animation: chat-bubble-in 0.45s cubic-bezier(0.215, 0.61, 0.355, 1) backwards;
+    animation-delay: calc(var(--chat-row, 0) * 60ms + var(--chat-col, 0) * 55ms);
+  }
   .chat-bubble-dot { animation: 1.4s ${SINE_IN_OUT} infinite; }
   .chat-bubble-dot:nth-child(1) { animation-name: chat-bubble-dot-0; }
   .chat-bubble-dot:nth-child(2) { animation-name: chat-bubble-dot-1; }
@@ -100,7 +128,7 @@ export const ChatBubble = forwardRef<HTMLDivElement, ChatBubbleProps>(
         <div
           ref={ref}
           className={cn(
-            "flex w-full gap-3 py-0.5",
+            "chat-bubble-row flex w-full gap-2.5 py-0.5",
             variant === "sent" ? "justify-end" : "justify-start",
             className,
           )}
@@ -121,7 +149,7 @@ export interface ChatAvatarProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 export const ChatAvatar = forwardRef<HTMLDivElement, ChatAvatarProps>(
-  ({ src, fallback, className, ...props }, ref) => {
+  ({ src, fallback, className, style, ...props }, ref) => {
     const { variant, layout } = useChat();
     const [imgFailed, setImgFailed] = React.useState(false);
     // A new `src` gets a fresh attempt. Reset while rendering, when `src`
@@ -136,9 +164,8 @@ export const ChatAvatar = forwardRef<HTMLDivElement, ChatAvatarProps>(
     // `onError` alone is not enough under SSR: the browser starts loading the
     // server-rendered <img> before React hydrates, so a 404 fires its error event
     // with no handler attached and the initials never appear. Re-check the element
-    // on mount — a finished load with zero intrinsic width is a failed load.
+    // on mount: a finished load with zero intrinsic width is a failed load.
     React.useEffect(() => {
-      // A broken <img> that finished loading before hydration fires no error event, so the element has to be inspected on mount.
       const node = imgRef.current;
       if (node?.complete && node.naturalWidth === 0) setImgFailed(true);
     }, [src]);
@@ -150,12 +177,20 @@ export const ChatAvatar = forwardRef<HTMLDivElement, ChatAvatarProps>(
       <div
         ref={ref}
         className={cn(
-          "flex-shrink-0 w-8 h-8 rounded-full overflow-hidden flex items-center justify-center text-xs font-semibold select-none mt-auto",
+          "chat-bubble-part mt-auto flex size-9 flex-shrink-0 select-none items-center justify-center overflow-hidden rounded-full text-xs font-semibold",
           variant === "sent" ? "order-2" : "order-1",
           isHidden ? "invisible" : "visible",
-          "bg-muted text-muted-foreground",
+          // Initials sit on a stable hue per name; a real photo covers it.
+          "bg-[oklch(0.62_0.15_var(--chat-hue))] text-white",
           className,
         )}
+        style={
+          {
+            "--chat-hue": hueFor(fallback),
+            ...col(variant === "sent" ? 1 : 0),
+            ...style,
+          } as React.CSSProperties
+        }
         {...props}
       >
         {src && !imgFailed ? (
@@ -163,7 +198,7 @@ export const ChatAvatar = forwardRef<HTMLDivElement, ChatAvatarProps>(
             ref={imgRef}
             src={src}
             alt="Avatar"
-            className="w-full h-full object-cover"
+            className="h-full w-full object-cover"
             // Without this the initials never appear: a 404 or offline image leaves a
             // broken <img> in place, and `fallback` only rendered when `src` was absent.
             onError={() => setImgFailed(true)}
@@ -190,14 +225,14 @@ export interface ChatMessageProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 export const ChatMessage = forwardRef<HTMLDivElement, ChatMessageProps>(
-  ({ children, color = "primary", className, ...props }, ref) => {
+  ({ children, color = "primary", className, style, ...props }, ref) => {
     const { variant, layout } = useChat();
     const nodeRef = useRef<HTMLDivElement>(null);
 
     // Forward ref manually while keeping a local ref
     React.useImperativeHandle(ref, () => nodeRef.current as HTMLDivElement);
 
-    // The pop-in (`chat-bubble-message`) is an enhancement, never a prerequisite
+    // The entrance (`chat-bubble-part`) is an enhancement, never a prerequisite
     // for being visible. The bubble renders opaque by default and the keyframes
     // animate *from* transparent, so a blocked or skipped animation leaves a
     // readable message rather than a blank row.
@@ -218,45 +253,48 @@ export const ChatMessage = forwardRef<HTMLDivElement, ChatMessageProps>(
 
     // Dynamic border-radius logic based on message grouping
     const getBorderRadius = () => {
-      if (layout === "default") return "rounded-2xl";
+      if (layout === "default") return "rounded-[1.25rem]";
 
       if (isSent) {
-        if (layout === "group-top") return "rounded-2xl rounded-br-sm";
+        if (layout === "group-top") return "rounded-[1.25rem] rounded-br-sm";
         if (layout === "group-middle")
-          return "rounded-2xl rounded-tr-sm rounded-br-sm";
-        if (layout === "group-bottom") return "rounded-2xl rounded-tr-sm";
+          return "rounded-[1.25rem] rounded-tr-sm rounded-br-sm";
+        if (layout === "group-bottom") return "rounded-[1.25rem] rounded-tr-sm";
       } else {
-        if (layout === "group-top") return "rounded-2xl rounded-bl-sm";
+        if (layout === "group-top") return "rounded-[1.25rem] rounded-bl-sm";
         if (layout === "group-middle")
-          return "rounded-2xl rounded-tl-sm rounded-bl-sm";
-        if (layout === "group-bottom") return "rounded-2xl rounded-tl-sm";
+          return "rounded-[1.25rem] rounded-tl-sm rounded-bl-sm";
+        if (layout === "group-bottom") return "rounded-[1.25rem] rounded-tl-sm";
       }
-      return "rounded-2xl";
+      return "rounded-[1.25rem]";
     };
 
     return (
       <div
         className={cn(
-          "flex flex-col max-w-[75%]",
+          "flex max-w-[75%] flex-col",
           isSent ? "order-1 items-end" : "order-2 items-start",
         )}
       >
         <div
           ref={nodeRef}
           className={cn(
-            "chat-bubble-message px-4 py-2.5 text-[15px] leading-relaxed shadow-sm",
+            "chat-bubble-part px-4 py-2.5 text-[15px] leading-relaxed",
             getBorderRadius(),
             isSent
-              ? isHex
-                ? "text-white"
-                : sentColors[color] || sentColors["default"]
-              : "bg-muted text-foreground border border-border/50",
+              ? cn(
+                  SURFACE_SHADOW,
+                  isHex ? "text-white" : sentColors[color] || sentColors["default"],
+                )
+              : cn(WELL, "text-foreground"),
             className,
           )}
           style={
-            isHex
-              ? { backgroundColor: color, color: "#ffffff", ...props.style }
-              : props.style
+            {
+              ...col(isSent ? 0 : 1),
+              ...(isHex ? { backgroundColor: color, color: "#ffffff" } : null),
+              ...style,
+            } as React.CSSProperties
           }
           {...props}
         >
@@ -275,7 +313,7 @@ export interface ChatTimestampProps
 }
 
 export const ChatTimestamp = forwardRef<HTMLDivElement, ChatTimestampProps>(
-  ({ time, status, className, ...props }, ref) => {
+  ({ time, status, className, style, ...props }, ref) => {
     const { variant } = useChat();
     const isSent = variant === "sent";
 
@@ -283,23 +321,35 @@ export const ChatTimestamp = forwardRef<HTMLDivElement, ChatTimestampProps>(
       <div
         ref={ref}
         className={cn(
-          "flex items-center gap-1.5 mt-1 mx-1 text-[11px] font-medium select-none",
+          "chat-bubble-part mx-1 mt-1 flex select-none items-center gap-1.5 text-[11px] font-medium",
           isSent
             ? "justify-end text-current/75"
             : "justify-start text-muted-foreground",
           className,
         )}
+        style={{ ...col(2), ...style }}
         {...props}
       >
         <span>{time}</span>
         {isSent && status && (
           <span className="flex items-center">
-            {status === "sent" && <Check className="w-3.5 h-3.5 opacity-80" />}
+            {status === "sent" && (
+              <CheckIcon
+                animateOnMount
+                className="size-3.5 opacity-80"
+              />
+            )}
             {status === "delivered" && (
-              <CheckCheck className="w-3.5 h-3.5 opacity-80" />
+              <CheckCheckIcon
+                animateOnMount
+                className="size-3.5 opacity-80"
+              />
             )}
             {status === "read" && (
-              <CheckCheck className="w-3.5 h-3.5 text-sky-300 dark:text-sky-300 [div:not(.text-white)_&]:text-sky-500 dark:[div:not(.text-white)_&]:text-sky-400" />
+              <CheckCheckIcon
+                animateOnMount
+                className="size-3.5 text-sky-300 dark:text-sky-300 [div:not(.text-white)_&]:text-sky-500 dark:[div:not(.text-white)_&]:text-sky-400"
+              />
             )}
           </span>
         )}
@@ -312,35 +362,36 @@ ChatTimestamp.displayName = "ChatTimestamp";
 export const ChatTypingIndicator = forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement>
->(({ className, ...props }, ref) => {
+>(({ className, style, ...props }, ref) => {
   const { variant } = useChat();
 
-  // Pop-in (`chat-bubble-typing`) and the staggered dot bounce
-  // (`chat-bubble-dot`) are CSS. The bubble animates *from* transparent; the
+  // The entrance (`chat-bubble-part`) and the staggered dot bounce
+  // (`chat-bubble-dot`) are CSS. The pill animates *from* transparent; the
   // resting state is opaque, so a skipped animation still leaves the dots visible.
   return (
     <div
       ref={ref}
       className={cn(
-        "chat-bubble-typing flex items-center gap-1 px-4 py-3.5 rounded-2xl w-max shadow-sm",
+        "chat-bubble-part flex w-max items-center gap-1 rounded-[1.25rem] px-4 py-3.5",
         // Matches ChatMessage. Without an explicit order the indicator defaults to
         // order-0 and sorts *before* the avatar's order-1, flipping a received row.
         variant === "sent" ? "order-1" : "order-2",
         variant === "sent"
-          ? "bg-primary rounded-br-sm"
-          : "bg-muted rounded-bl-sm border border-border/50",
+          ? cn("rounded-br-sm bg-primary", SURFACE_SHADOW)
+          : cn("rounded-bl-sm", WELL),
         className,
       )}
+      style={{ ...col(variant === "sent" ? 0 : 1), ...style }}
       {...props}
     >
       {[0, 1, 2].map((i) => (
         <div
           key={i}
           className={cn(
-            "chat-bubble-dot w-1.5 h-1.5 rounded-full",
+            "chat-bubble-dot size-1.5 rounded-full",
             variant === "sent"
               ? "bg-primary-foreground/70"
-              : "bg-muted-foreground",
+              : "bg-muted-foreground/70",
           )}
         />
       ))}

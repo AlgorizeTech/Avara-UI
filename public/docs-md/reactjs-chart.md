@@ -6,9 +6,9 @@ url: https://avaraui.com/docs/nextjs/chart
 
 # Shadcn Chart
 
-A chart component with no charting library: bar, line, pie and donut charts, plus legend and dashboard charts, with no recharts or chart.js.
+Animated bar, line, area, pie, donut and radar charts with hover tooltips, built without a charting library.
 
-One `data` array of `{ label, value }` drives the chart types, and hovering a bar, point or slice shows its tooltip. A line chart with `showArea` on is the area chart. Two further types, `donut-legend` and `stacked-bar`, show shares of a whole with a legend — the charts on the [Book Appointment](https://avaraui.com/docs/reactjs/book-appointment) page.
+One `data` array of `{ label, value }` drives the bar, line, pie and donut charts. Series charts (`multi-area`, `radar`) take `labels` and `series` instead, and two share charts, `donut-legend` and `stacked-bar`, are the ones on the [Book Appointment](https://avaraui.com/docs/reactjs/book-appointment) page.
 
 ## Installation
 
@@ -27,12 +27,10 @@ npx shadcn@latest add @avara-ui/chart
 
 ## Bar chart
 
-Bars are pure HTML/CSS flexbox, so they always sit flat on the axis regardless of container size.
+Rounded columns that grow in one after another. Hover a column for its value.
 
 - Pass `data` as `{ label, value }[]`.
-- `type="bar"` is the default.
-- `valuePrefix="$"` is prepended to every rendered number, axis labels and tooltip alike.
-- `height={300}` fixes the pixel height to stop layout shift — width is always 100% responsive.
+- `height` is the chart's pixel height; width is always 100%.
 
 ```tsx
 import { ChartBlock, type ChartDataPoint } from "@/components/custom/blocks/ChartBlock";
@@ -54,21 +52,12 @@ const revenue: ChartDataPoint[] = [
 
 export default function RevenueChart() {
   return (
-    <div className="w-full max-w-4xl mx-auto rounded-3xl border border-border bg-card p-6 text-card-foreground">
+    <div className="rounded-[1.75rem] bg-card p-6 text-card-foreground ring-1 ring-[#F7F7F6] dark:ring-border/60 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] w-full max-w-4xl mx-auto">
       <div className="mb-6">
-        <h3 className="text-lg font-semibold text-foreground">
-          Annual Revenue Overview
-        </h3>
-        <p className="text-xs font-medium text-muted-foreground mt-0.5">
-          Fiscal year 2023 performance metrics.
-        </p>
+        <h3 className="text-base font-semibold tracking-tight">Annual revenue overview</h3>
+        <p className="mt-0.5 text-sm text-muted-foreground">Fiscal year 2023 performance metrics.</p>
       </div>
-      <ChartBlock
-        data={revenue}
-        type="bar"
-        valuePrefix="$"
-        height={300}
-      />
+      <ChartBlock data={revenue} type="bar" valuePrefix="$" height={300} />
     </div>
   );
 }
@@ -76,8 +65,9 @@ export default function RevenueChart() {
 
 ## Line chart
 
-- Set `type="line"` to draw a custom spline — smooth bezier curves instead of hard angles.
-- `showArea={false}` leaves the stroke bare, with nothing under it.
+A smooth curve that draws itself, with a crosshair that follows the pointer.
+
+- `showArea` toggles the gradient fill under the line.
 
 ```tsx
 import { ChartBlock, type ChartDataPoint } from "@/components/custom/blocks/ChartBlock";
@@ -98,24 +88,14 @@ const revenue: ChartDataPoint[] = [
 ];
 
 export default function RevenueLine() {
-  // Bezier-smoothed stroke, no fill.
+  // A smooth curve that never overshoots its data. showArea={false} drops the fill.
   return (
-    <div className="w-full max-w-4xl mx-auto rounded-3xl border border-border bg-card p-6 text-card-foreground">
+    <div className="rounded-[1.75rem] bg-card p-6 text-card-foreground ring-1 ring-[#F7F7F6] dark:ring-border/60 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] w-full max-w-4xl mx-auto">
       <div className="mb-6">
-        <h3 className="text-lg font-semibold text-foreground">
-          Annual Revenue Overview
-        </h3>
-        <p className="text-xs font-medium text-muted-foreground mt-0.5">
-          Fiscal year 2023 performance metrics.
-        </p>
+        <h3 className="text-base font-semibold tracking-tight">Annual revenue overview</h3>
+        <p className="mt-0.5 text-sm text-muted-foreground">Fiscal year 2023 performance metrics.</p>
       </div>
-      <ChartBlock
-        data={revenue}
-        type="line"
-        showArea={false}
-        valuePrefix="$"
-        height={300}
-      />
+      <ChartBlock data={revenue} type="line" valuePrefix="$" height={300} />
     </div>
   );
 }
@@ -123,7 +103,7 @@ export default function RevenueLine() {
 
 ## Pie chart
 
-- Set `type="pie"` to render in a 1:1 container — so it never stretches into an oval — with each slice shaded from your `color`.
+Rounded slices that sweep in clockwise. Hover one to lift it.
 
 ```tsx
 import { ChartBlock, type ChartDataPoint } from "@/components/custom/blocks/ChartBlock";
@@ -144,17 +124,13 @@ const revenue: ChartDataPoint[] = [
 ];
 
 export default function RevenuePie() {
-  // Pie and donut render in a 1:1 container, so they never stretch into
-  // ovals, and shade each slice from a single theme color.
+  // Pie and donut are drawn square, so they never stretch into ovals, and
+  // shade each slice from one theme colour.
   return (
-    <div className="w-full max-w-4xl mx-auto rounded-3xl border border-border bg-card p-6 text-card-foreground">
+    <div className="rounded-[1.75rem] bg-card p-6 text-card-foreground ring-1 ring-[#F7F7F6] dark:ring-border/60 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] w-full max-w-xl mx-auto">
       <div className="mb-6">
-        <h3 className="text-lg font-semibold text-foreground">
-          Annual Revenue Overview
-        </h3>
-        <p className="text-xs font-medium text-muted-foreground mt-0.5">
-          Fiscal year 2023 performance metrics.
-        </p>
+        <h3 className="text-base font-semibold tracking-tight">Annual revenue overview</h3>
+        <p className="mt-0.5 text-sm text-muted-foreground">Fiscal year 2023 performance metrics.</p>
       </div>
       <ChartBlock data={revenue.slice(0, 5)} type="pie" valuePrefix="$" height={300} />
     </div>
@@ -164,7 +140,7 @@ export default function RevenuePie() {
 
 ## Donut chart
 
-- Set `type="donut"` for the same geometry with the centre cut out.
+The same slices with the centre cut out and the total inside.
 
 ```tsx
 import { ChartBlock, type ChartDataPoint } from "@/components/custom/blocks/ChartBlock";
@@ -186,14 +162,10 @@ const revenue: ChartDataPoint[] = [
 
 export default function RevenueDonut() {
   return (
-    <div className="w-full max-w-4xl mx-auto rounded-3xl border border-border bg-card p-6 text-card-foreground">
+    <div className="rounded-[1.75rem] bg-card p-6 text-card-foreground ring-1 ring-[#F7F7F6] dark:ring-border/60 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] w-full max-w-xl mx-auto">
       <div className="mb-6">
-        <h3 className="text-lg font-semibold text-foreground">
-          Annual Revenue Overview
-        </h3>
-        <p className="text-xs font-medium text-muted-foreground mt-0.5">
-          Fiscal year 2023 performance metrics.
-        </p>
+        <h3 className="text-base font-semibold tracking-tight">Annual revenue overview</h3>
+        <p className="mt-0.5 text-sm text-muted-foreground">Fiscal year 2023 performance metrics.</p>
       </div>
       <ChartBlock data={revenue.slice(0, 5)} type="donut" valuePrefix="$" height={300} />
     </div>
@@ -203,30 +175,32 @@ export default function RevenueDonut() {
 
 ## Donut with legend
 
-- Set `type="donut-legend"` for categorical shares: every segment gets its own colour from `colors` (the theme accent first), with a legend beside it. Hover a segment or its row and the other shares fade.
-- `centerLabel` captions the centre at rest, where the largest share reads; `hoverLabel` replaces it while a share is hovered.
+A wide card: the donut on the left, the legend on the right. They stack when the card is narrow.
+
+- `showTotal` puts the total in the centre instead of the largest share.
 
 ```tsx
 import { ChartBlock } from "@/components/custom/blocks/ChartBlock";
 
-const visitReasons = [
-  { label: "Hypertension management", value: 35 },
-  { label: "Preventive cardiology", value: 25 },
-  { label: "Heart failure monitoring", value: 22 },
-  { label: "Chest pain evaluation", value: 18 },
+const spending = [
+  { label: "Rent", value: 980 },
+  { label: "Food", value: 620 },
+  { label: "Travel", value: 410 },
+  { label: "Bills", value: 300 },
+  { label: "Fun", value: 170 },
 ];
 
-export default function VisitReasons() {
+export default function Spending() {
   return (
-    <div className="w-full max-w-lg md:max-w-xl mx-auto rounded-3xl border border-border bg-card p-6 text-card-foreground">
-      <h3 className="text-sm font-semibold">Top visit reasons</h3>
+    <div className="rounded-[1.75rem] bg-card p-6 text-card-foreground ring-1 ring-[#F7F7F6] dark:ring-border/60 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] w-full max-w-2xl mx-auto">
       <ChartBlock
         type="donut-legend"
-        data={visitReasons}
-        valueSuffix="%"
-        centerLabel="top reason"
-        hoverLabel="of visits"
-        className="mt-4"
+        data={spending}
+        title="Spending"
+        caption="October"
+        valuePrefix="£"
+        centerLabel="spent"
+        showTotal
       />
     </div>
   );
@@ -235,8 +209,9 @@ export default function VisitReasons() {
 
 ## Stacked bar
 
-- Set `type="stacked-bar"` for one horizontal bar split by share, legend below. Both legend types size to their content, so `height` is only needed if you want a fixed box.
-- Give a point its own `color` to pin one share — an "Other" bucket to grey, say — while the rest follow the palette.
+One bar split by share, with the legend below.
+
+- Give a point its own `color` to pin one share, such as grey for "Other".
 
 ```tsx
 import { ChartBlock } from "@/components/custom/blocks/ChartBlock";
@@ -251,9 +226,80 @@ const week = [
 
 export default function WeekSplit() {
   return (
-    <div className="w-full max-w-lg md:max-w-xl mx-auto rounded-3xl border border-border bg-card p-6 text-card-foreground">
-      <h3 className="text-sm font-semibold">Where the week goes</h3>
-      <ChartBlock type="stacked-bar" data={week} valueSuffix="%" className="mt-4" />
+    <div className="rounded-[1.75rem] bg-card p-6 text-card-foreground ring-1 ring-[#F7F7F6] dark:ring-border/60 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] w-full max-w-lg mx-auto">
+      <h3 className="text-base font-semibold tracking-tight">Where the week goes</h3>
+      <ChartBlock type="stacked-bar" data={week} valueSuffix="%" className="mt-5" />
+    </div>
+  );
+}
+```
+
+## Multi-area chart
+
+Series stacked as areas. Hover for every series and the total, and click a legend item to hide it.
+
+- `labels` and `series` replace `data`; each series has one value per label.
+
+```tsx
+import { ChartBlock, type ChartSeries } from "@/components/custom/blocks/ChartBlock";
+
+const weeks = ["Aug 11", "Aug 25", "Sep 8", "Sep 22", "Oct 6", "Oct 20", "Nov 3"];
+
+// One array of values per channel, one value per label. The first series sits on top.
+const channels: ChartSeries[] = [
+  { label: "Online store", values: [640, 700, 760, 790, 830, 880, 930] },
+  { label: "Instacart", values: [260, 280, 300, 310, 330, 340, 360] },
+  { label: "Uber Eats", values: [120, 130, 140, 150, 150, 160, 170] },
+  { label: "In store", values: [310, 340, 330, 380, 400, 410, 430] },
+];
+
+export default function OrdersByChannel() {
+  return (
+    <div className="w-full max-w-2xl mx-auto">
+      <ChartBlock
+        type="multi-area"
+        labels={weeks}
+        series={channels}
+        title="Orders by channel"
+        caption="Last 90 days"
+        height={250}
+      />
+    </div>
+  );
+}
+```
+
+## Radar chart
+
+One tab per version, morphing between them, with a dashed baseline to compare against.
+
+- `baseline` is drawn dashed. Axes where a version falls behind it are flagged in red.
+
+```tsx
+import { ChartBlock, type ChartSeries } from "@/components/custom/blocks/ChartBlock";
+
+const axes = ["Accuracy", "Tone", "Brevity", "Tool use", "Speed", "Safety"];
+
+// One series per tab, oldest to newest. The last one is open first.
+const versions: ChartSeries[] = [
+  { id: "v3", label: "Prompt v3", values: [78, 70, 76, 80, 82, 79] },
+  { id: "v4", label: "Prompt v4", values: [81, 72, 79, 85, 84, 80] },
+  { id: "v5", label: "Prompt v5", values: [83, 74, 81, 88, 87, 82] },
+];
+
+const live: ChartSeries = { label: "v2 · live", values: [86, 84, 83, 86, 82, 83] };
+
+export default function PromptEvals() {
+  return (
+    <div className="w-full max-w-md mx-auto">
+      <ChartBlock
+        type="radar"
+        labels={axes}
+        series={versions}
+        baseline={live}
+        title="Stacks Assist evals"
+        caption="Sample run · each prompt against the live one"
+      />
     </div>
   );
 }
@@ -261,8 +307,9 @@ export default function WeekSplit() {
 
 ## Traffic sources gauge
 
-- Set `type="traffic-sources"` for a semicircular tick-gauge breakdown of visitor channels with total counts and share percentages.
-- `signUps={412}` calculates and renders the visit-to-sign-up conversion rate meter.
+A tick gauge of visitor channels with shares and a sign-up conversion rate.
+
+- `signUps` sets the numerator of the conversion rate.
 
 ```tsx
 import { ChartBlock } from "@/components/custom/blocks/ChartBlock";
@@ -277,7 +324,7 @@ const sources = [
 
 export default function TrafficSourcesDemo() {
   return (
-    <div className="w-full max-w-lg md:max-w-xl lg:max-w-2xl mx-auto">
+    <div className="w-full max-w-lg mx-auto">
       <ChartBlock
         type="traffic-sources"
         data={sources}
@@ -292,8 +339,7 @@ export default function TrafficSourcesDemo() {
 
 ## Visitors by country
 
-- Set `type="visitors-by-country"` for an interactive barcode breakdown with ISO country code badges and ranked shares.
-- `showCodes={true}` renders the 2-letter ISO country badges in the breakdown list.
+A barcode of visitor share with ISO country badges and a ranked list.
 
 ```tsx
 import { ChartBlock } from "@/components/custom/blocks/ChartBlock";
@@ -309,7 +355,7 @@ const countryVisits = [
 
 export default function CountryVisitorsDemo() {
   return (
-    <div className="w-full max-w-lg md:max-w-xl lg:max-w-2xl mx-auto">
+    <div className="w-full max-w-lg mx-auto">
       <ChartBlock
         type="visitors-by-country"
         data={countryVisits}
@@ -323,81 +369,46 @@ export default function CountryVisitorsDemo() {
 
 ## Metrics overview tabs
 
-- Set `type="metrics-overview"` for an interactive multi-tab dashboard chart featuring pill track columns, animated active tab spring, total & average statistics, and a toggle between columns and smooth trend spline.
+Tabs for several metrics, each as columns or a trend, with total and average.
+
+- `metrics` takes one tab per metric, with its own points, icon and optional `currency`.
 
 ```tsx
 import { ChartBlock, type MetricTabItem } from "@/components/custom/blocks/ChartBlock";
-import { Mail, PenLine, UserPlus, Wallet } from "lucide-react";
+import { MailIcon, PenLineIcon, UserPlusIcon, WalletIcon } from "@/components/custom/ui/animated-icons";
+
+const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep"];
+const series = (values: number[]) => values.map((value, i) => ({ label: months[i], value }));
 
 const overviewMetrics: MetricTabItem[] = [
   {
     id: "users",
     label: "New users",
-    icon: <UserPlus className="size-4" />,
+    icon: <UserPlusIcon className="size-4" />,
     change: 9.1,
-    points: [
-      { label: "Jan", value: 850 },
-      { label: "Feb", value: 940 },
-      { label: "Mar", value: 1050 },
-      { label: "Apr", value: 1000 },
-      { label: "May", value: 1120 },
-      { label: "Jun", value: 1200 },
-      { label: "Jul", value: 1180 },
-      { label: "Aug", value: 1280 },
-      { label: "Sep", value: 1094 },
-    ],
+    points: series([850, 940, 1050, 1000, 1120, 1200, 1180, 1280, 1094]),
   },
   {
     id: "posts",
     label: "Posts",
-    icon: <PenLine className="size-4" />,
+    icon: <PenLineIcon className="size-4" />,
     change: 5.6,
-    points: [
-      { label: "Jan", value: 110 },
-      { label: "Feb", value: 125 },
-      { label: "Mar", value: 130 },
-      { label: "Apr", value: 120 },
-      { label: "May", value: 140 },
-      { label: "Jun", value: 150 },
-      { label: "Jul", value: 145 },
-      { label: "Aug", value: 160 },
-      { label: "Sep", value: 149 },
-    ],
+    points: series([110, 125, 130, 120, 140, 150, 145, 160, 149]),
   },
   {
     id: "messages",
     label: "Messages",
-    icon: <Mail className="size-4" />,
+    icon: <MailIcon className="size-4" />,
     change: 4.4,
-    points: [
-      { label: "Jan", value: 420 },
-      { label: "Feb", value: 460 },
-      { label: "Mar", value: 490 },
-      { label: "Apr", value: 470 },
-      { label: "May", value: 520 },
-      { label: "Jun", value: 580 },
-      { label: "Jul", value: 550 },
-      { label: "Aug", value: 610 },
-      { label: "Sep", value: 571 },
-    ],
+    points: series([420, 460, 490, 470, 520, 580, 550, 610, 571]),
   },
   {
     id: "revenue",
     label: "Revenue",
-    icon: <Wallet className="size-4" />,
+    icon: <WalletIcon className="size-4" />,
     currency: "USD",
     change: 7.7,
-    points: [
-      { label: "Jan", value: 52000 },
-      { label: "Feb", value: 58000 },
-      { label: "Mar", value: 64000 },
-      { label: "Apr", value: 61000 },
-      { label: "May", value: 69000 },
-      { label: "Jun", value: 74000 },
-      { label: "Jul", value: 71000 },
-      { label: "Aug", value: 82000 },
-      { label: "Sep", value: 77400 },
-    ],
+    points: series([52000, 58000, 64000, 61000, 69000, 74000, 71000, 82000, 77400]),
   },
 ];
 
@@ -417,18 +428,18 @@ export default function MetricsOverviewDemo() {
 
 ## About Shadcn Chart
 
-**What it is.** **Shadcn Chart** (`ChartBlock`) draws nine chart types from a `type` prop: `bar`, `line`, `pie`, `donut`, `donut-legend`, `stacked-bar`, `traffic-sources`, `visitors-by-country` and `metrics-overview`. Most read a single `data` array of `{ label, value }`; `metrics-overview` reads `metrics` tabs instead.
+**What it is.** **Shadcn Chart** (`ChartBlock`) draws eleven chart types from a `type` prop: `bar`, `line`, `pie`, `donut`, `donut-legend`, `stacked-bar`, `traffic-sources`, `visitors-by-country`, `metrics-overview`, `multi-area` and `radar`. Most read a `data` array of `{ label, value }`. `multi-area` and `radar` read `labels` and `series`, and `metrics-overview` reads `metrics`.
 
-**How it is built.** Built without `recharts`, `chart.js`, or `gsap`. Bars use responsive CSS flexbox, lines render smooth bezier SVG paths with an optional area fill, and pie and donut rings use SVG so they never stretch into ovals. The entrance animations are CSS keyframes. Installing it also adds `lucide-react` and the `popover` and `toggle-group` items, which the `metrics-overview` tabs use.
+**How it is built.** Plain SVG and HTML with no `recharts`, `chart.js` or `gsap`. Marks animate in once the chart scrolls into view, every chart opens a tooltip on hover or keyboard focus, and the colours are shades of the theme accent, so every preset on the Themes page restyles it. Installing it also adds the animated icon set.
 
-**When to use it.** Use it for analytics cards, revenue trends, category breakdowns, and appointment or SaaS reporting dashboards.
+**When to use it.** Analytics cards, revenue trends, category breakdowns and reporting dashboards.
 
 ## For AI agents
 
 **When to use**
 
 - Analytics cards, revenue trends
-- Category breakdowns, appointment or SaaS reporting dashboards
+- Category breakdowns, version or score comparisons, reporting dashboards
 
 **When not to use**
 
@@ -437,33 +448,35 @@ export default function MetricsOverviewDemo() {
 
 **Agent notes**
 
-- `ChartBlock` takes `data` (`{ label, value }[]`), `type` (`"bar" | "line" | "pie" | "donut" | "donut-legend" | "stacked-bar" | "traffic-sources" | "visitors-by-country" | "metrics-overview"`), `valuePrefix`, `valueSuffix`, `height`, and `color`.
-- There is no `"area"` type. Use `type="line"`; `showArea` is on by default, and `showArea={false}` gives a bare line.
-- Width is 100% responsive. `height` defaults to 300 for `bar`, `line`, `pie` and `donut`; set it in pixels to prevent layout shift. The `traffic-sources`, `visitors-by-country` and `metrics-overview` cards ignore `height`.
-- Bar and line charts scale from 0 to the largest value, so there is no negative axis, and the axis shows rounded whole numbers with no formatter prop.
-- Zero external charting libraries (`recharts` / `chart.js` not required).
+- `ChartBlock` takes `type` (`"bar" | "line" | "pie" | "donut" | "donut-legend" | "stacked-bar" | "traffic-sources" | "visitors-by-country" | "metrics-overview" | "multi-area" | "radar"`).
+- `data` is `{ label, value }[]`. `multi-area` and `radar` take `labels: string[]` plus `series: { label, values: number[] }[]`; `radar` also takes `baseline`.
+- There is no `"area"` type. Use `type="line"` for one series, or `multi-area` for several. `showArea={false}` gives a bare line.
+- Width is 100% responsive. `height` defaults to 300 for `bar`, `line`, `pie` and `donut`, and 240 for `multi-area`. The card charts size to their content.
+- Bar and line charts scale from 0 to a rounded maximum, so there is no negative axis.
+- The card charts (`traffic-sources`, `visitors-by-country`, `metrics-overview`, `multi-area`, `radar`) bring their own surface. Wrap the others in a card.
 
 ## Props Reference
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `data` | `{ label: string, value: number, color?: string, code?: string }[]` | Required | An array of objects mapping string labels to numerical values. `color` pins one share's colour; `code` provides 2-letter ISO country codes. |
-| `type` | `"bar" \| "line" \| "pie" \| "donut" \| "donut-legend" \| "stacked-bar" \| "traffic-sources" \| "visitors-by-country" \| "metrics-overview"` | `"bar"` | Determines the core visualization architecture to render. |
-| `color` | `"indigo" \| "rose" \| "emerald" \| "amber" \| "blue" \| "zinc" \| string` | `"var(--primary)"` | Applies the active color theme to the bars, strokes, gradients, pie slices, and tooltips. Accepts hex codes or a CSS `var(...)`; an unknown name falls back to `var(--primary)`. |
-| `height` | `number` | `300` | Forces a fixed pixel height for the chart container to prevent layout shifting. Width is always 100% responsive. `donut-legend` and `stacked-bar` size to their content unless it is set; the three card charts ignore it. |
-| `colors` | `string[]` | accent, teal, amber, rose, grey | Legend and breakdown charts: one colour per share, in order, wrapping if there are more shares than colours. A point's own `color` wins. The first entry is `var(--primary)`, so the lead share follows your theme. |
-| `centerLabel` | `string` | `"largest"` | Donut with legend only: caption under the centre value at rest, where the largest share is shown. |
-| `hoverLabel` | `string` | `"share"` | Donut with legend only: caption while a share is hovered. |
-| `showGrid` | `boolean` | `true` | If true, renders dotted horizontal gridlines mapping 0% to 100% of the Y-Axis maximum. (Ignored on Pie/Donut). |
-| `showArea` | `boolean` | `true` | Line Chart Only: Toggles the gradient fill rendered beneath the bezier curve. |
-| `valuePrefix` | `string` | `""` | Prepends a string (like `"$"`) to the tooltip and Y-Axis values. |
-| `valueSuffix` | `string` | `""` | Appends a string (like `"%"`) to the tooltip and Y-Axis values. |
+| `data` | `{ label: string, value: number, color?: string, code?: string }[]` | `[]` | The points for every type except `multi-area`, `radar` and `metrics-overview`. `color` pins one share's colour; `code` is a 2-letter ISO country code. |
+| `type` | `"bar" \| "line" \| "pie" \| "donut" \| "donut-legend" \| "stacked-bar" \| "traffic-sources" \| "visitors-by-country" \| "metrics-overview" \| "multi-area" \| "radar"` | `"bar"` | Which chart to draw. |
+| `color` | `"indigo" \| "rose" \| "emerald" \| "amber" \| "blue" \| "zinc" \| string` | `"var(--primary)"` | The base colour. Bars, lines and strokes use it directly; share charts shade it from full to light. Accepts hex codes or a CSS `var(...)`. |
+| `height` | `number` | `300` | Pixel height of the chart area. `multi-area` defaults to `240`. The legend, breakdown and card charts size to their content. |
+| `colors` | `string[]` | shades of `color` | One colour per share in the share charts, wrapping if there are more shares than colours. A point's own `color` wins. |
+| `title`, `caption` | `string` | `undefined` | Heading and subheading for the card charts, and the header of `donut-legend`. |
+| `showGrid` | `boolean` | `true` | Horizontal gridlines on the bar, line and multi-area charts. |
+| `showArea` | `boolean` | `true` | Line only: the gradient fill under the curve. |
+| `valuePrefix`, `valueSuffix` | `string` | `""` | Added to tooltip, axis and legend values, such as `"$"` or `"%"`. |
+| `labels` | `string[]` | `[]` | Multi-area and radar: the x labels, or the radar axes (three or more). |
+| `series` | `{ id?: string, label: string, color?: string, values: number[] }[]` | `[]` | Multi-area and radar: one entry per layer or tab, with one value per label. The first layer sits on top and takes the accent; later ones are greys. Radar opens on the last series. |
+| `baseline` | `{ label: string, values: number[] }` | `undefined` | Radar only: a dashed outline to compare each version against. |
+| `centerLabel`, `hoverLabel` | `string` | `"largest"`, the share's name | Donut with legend: the caption under the centre value at rest, and while a share is hovered. |
+| `showTotal` | `boolean` | `false` | Donut with legend: show the total in the centre at rest instead of the largest share. |
+| `signUps` | `number` | `412` | Traffic sources only: sign-ups in the period, for the conversion rate. |
+| `showCodes` | `boolean` | `true` | Visitors by country only: the 2-letter ISO badges. |
+| `metrics` | `MetricTabItem[]` | 4 sample tabs | Metrics overview only: tabs with `points`, `icon`, `currency` and a `change` percentage. |
 | `className` | `string` | `undefined` | Classes for the outer wrapper. |
-| `signUps` | `number` | `412` | Traffic sources only: total sign-ups in the period, used to calculate and render the visit-to-sign-up conversion rate bar. Omitting it uses the built-in sample value. |
-| `showCodes` | `boolean` | `true` | Visitors by country only: whether to render the 2-letter ISO country code badges in the breakdown list. |
-| `title` | `string` | `undefined` | Header title for card-based breakdown charts (e.g. "Traffic sources", "Visitors by country"). |
-| `caption` | `string` | `undefined` | Subheading or period caption under the title (e.g. "Today", "This week"). |
-| `metrics` | `MetricTabItem[]` | Default 4 tabs (New users, Posts, Messages, Revenue) | Metrics overview only: custom array of metric tabs with data series, labels, icons, currency codes, and delta change percentages. |
 
 ## Works with other components
 
@@ -472,27 +485,27 @@ export default function MetricsOverviewDemo() {
 
 ## Does ChartBlock depend on Recharts or Chart.js?
 
-No. `ChartBlock` draws bars with HTML and CSS flexbox and lines, pies and donuts with SVG, so no charting library is needed. The registry item does add `lucide-react` and the `popover` and `toggle-group` items, which `metrics-overview` uses, and the file imports nothing from `next/*`.
+No. `ChartBlock` draws everything with SVG and HTML. The registry item adds only the animated icon set, and the file imports nothing from `next/*`.
 
 ## How do I prevent vertical layout shift when charts load?
 
-Pass a fixed pixel `height`, for example `height={300}`, which is already the default for `bar`, `line`, `pie` and `donut`. Width stays 100% responsive. `donut-legend` and `stacked-bar` size to their content unless you set `height`, and the three card charts ignore it.
+Pass a fixed pixel `height`, for example `height={300}`, which is already the default for `bar`, `line`, `pie` and `donut`. Width stays 100% responsive. The legend and card charts size to their content, so give their wrapper a `min-height` if you need to reserve space.
 
 ## How do I make an area chart with ChartBlock?
 
-There is no `"area"` type. Use `type="line"`: `showArea` defaults to `true`, which fills a gradient under the smooth curve, and `showArea={false}` leaves a bare line. `showGrid` toggles the dashed gridlines. The curve is a bezier path, so there is no option for straight segments.
+There is no `"area"` type. Use `type="line"` for one series, where `showArea` fills a gradient under the curve, or `type="multi-area"` with `labels` and `series` to stack several. The curve is smooth and never overshoots your data, so there is no option for straight segments.
 
 ## How do I show currency or units on ChartBlock values?
 
-Set `valuePrefix="$"` or `valueSuffix="%"`; both apply to the tooltip and the Y-axis. The axis shows rounded whole numbers with no thousands separators, and there is no formatter prop. In `metrics-overview`, give a tab `currency: "USD"` and its values are formatted with `Intl.NumberFormat`.
+Set `valuePrefix="$"` or `valueSuffix="%"`; both apply to the tooltip, the axis and the legend. Axis labels are abbreviated (`1.2K`), tooltips show the full number. In `metrics-overview`, give a tab `currency: "USD"` and its values are formatted with `Intl.NumberFormat`.
 
-## How do I set the colour of each share in a donut-legend or stacked-bar?
+## How do I set the colour of each share?
 
-Give a data point its own `color` to pin it, such as grey for an "Other" bucket. Other shares take `colors` in order, wrapping when there are more shares than colours. The default palette starts with `var(--primary)`, so the first share follows your theme. `color` sets the accent for the other chart types.
+Give a data point its own `color` to pin it, such as grey for an "Other" bucket. Other shares take `colors` in order, wrapping when there are more shares than colours. With no `colors`, shares are shades of `color` (the theme accent by default), so presets restyle them.
 
 ## Is ChartBlock keyboard and screen-reader accessible?
 
-Partly. The `metrics-overview` columns are a focusable group: ArrowLeft, ArrowRight, Home and End read each value, and Escape clears it. `donut-legend` and `stacked-bar` are `role="img"` with a label. Bar and line tooltips appear on hover only, and the CSS entrance animations do not check `prefers-reduced-motion`.
+Mostly. Bar, line, area and metrics charts take focus: ArrowLeft, ArrowRight, Home and End step through the points and Escape clears the tooltip. Pie and donut slices and legend rows are focusable and show the same tooltip, and the tabs and toggles are real tablists and radio groups. Radar axes show their tooltip on hover only. Under `prefers-reduced-motion` charts render in their final state with no entrance or morph.
 
 ---
 

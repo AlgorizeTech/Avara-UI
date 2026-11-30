@@ -31,13 +31,15 @@ const NATURE_ITEMS = [
 
 export default function SquircleCarouselDemo() {
     return (
-        <div className="w-full flex items-center justify-center p-0">
-            <SquircleCarousel
-                items={NATURE_ITEMS}
-                rows={4}
-                gridGap={8}
-                fadeWidthPercent={36}
-            />
+        <div className="w-full">
+            <div className="mx-auto w-full rounded-3xl bg-[#F5F5F4] p-4 sm:p-6 md:p-8 dark:bg-transparent">
+                <SquircleCarousel
+                    items={NATURE_ITEMS}
+                    rows={4}
+                    gridGap={8}
+                    fadeWidthPercent={36}
+                />
+            </div>
         </div>
     );
 }

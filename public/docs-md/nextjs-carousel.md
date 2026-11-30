@@ -1,14 +1,10 @@
 ---
 title: "Shadcn Carousel"
-description: "Carousel components for image galleries, hero sections, product wheels and fluid presentations. Free shadcn/ui Carousel component with GSAP and Motion builds."
+description: "Shadcn Carousel. Carousel components for React and Tailwind: image slider, hero, 3D deck, radial wheel, curved arc, squircle, photo ring."
 url: https://avaraui.com/docs/nextjs/carousel
 ---
 
 # Shadcn Carousel
-
-Carousel components for image galleries, hero sections, product wheels and fluid presentations.
-
-Six carousels live on this page: five in `carousel.tsx` (`ImageCarousel`, `HeroCarousel`, `CustomCarousel`, `RadialCarousel` and `FluidGlassSlider`) and the `ThreeDCarousel` fan, which installs on its own as `carousel-3d`.
 
 ## Carousels
 
@@ -17,414 +13,45 @@ Six carousels live on this page: five in `carousel.tsx` (`ImageCarousel`, `HeroC
 Add the component by URL — no setup needed:
 
 ```bash
-npx shadcn@latest add https://avaraui.com/r/carousel.json
+npx shadcn@latest add https://avaraui.com/r/cascade-carousel.json
 ```
 
 Or register the @avara-ui registry once per project and add it by name:
 
 ```bash
 npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
-npx shadcn@latest add @avara-ui/carousel
+npx shadcn@latest add @avara-ui/cascade-carousel
 ```
 
-### Fluid glass slider
+### Infinite photograph wall
 
-`FluidGlassSlider` is a liquid glass distortion slider featuring dynamic cursor tracking, glassmorphism overlays, and smooth progress tracking.
-
-- Pass `className` to customize container dimensions, borders, and shadows.
+- `columns` is 2, 3 or 4 on a wide screen; a narrow one shows two.
+- `speed` is the seconds one column takes to scroll once. The wall stops on hover, off screen and under reduced motion.
 
 ```tsx
-import { FluidGlassSlider, type FluidGlassSlide } from "@/components/custom/carousel";
+import { CascadeCarousel } from "@/components/custom/blocks/CascadeCarouselBlock";
 
-const customSlides: FluidGlassSlide[] = [
-  {
-    id: 1,
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_2574,c_limit/v1790146210/photo-1506905925346-21bda4d32df4-1790146212208.jpg",
-    title: "Discover pristine tropical beaches and crystal-clear waters",
-    subtitle: "TROPICAL PARADISE",
-  },
-  {
-    id: 2,
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_2574,c_limit/v1790146211/photo-1441974231531-c6227db76b6e-1790146212212.jpg",
-    title: "Escape to the serene mountain heights and wilderness trails",
-    subtitle: "MOUNTAIN ADVENTURES",
-  },
-  {
-    id: 3,
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_2574,c_limit/v1790145141/photo-1464822759023-fed622ff2c3b-1790145143491.jpg",
-    title: "Surround yourself with majestic peaks and alpine lakes",
-    subtitle: "ALPINE RETREAT",
-  },
+const items = [
+  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146210/photo-1506905925346-21bda4d32df4-1790146212208.jpg", title: "Dawn on the crater's edge" },
+  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg" },
+  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790145142/photo-1500530855697-b586d89ba3ee-1790145143493.jpg", title: "Canyon off-road run" },
+  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146210/photo-1506905925346-21bda4d32df4-1790146212208.jpg" },
+  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg", title: "A misty hike" },
+  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790145142/photo-1500530855697-b586d89ba3ee-1790145143493.jpg" },
 ];
 
-export default function FluidGlassSliderDemo() {
-  return (
-    <FluidGlassSlider
-      slides={customSlides}
-      className="w-full rounded-xl border border-border shadow-sm"
-    />
-  );
-}
-```
-
-### Image carousel
-
-`ImageCarousel` handles arrows, dots, swipe and autoplay for you.
-
-- Pass `images` as a flat array of URL strings or Next.js `StaticImageData` objects.
-- `autoPlay` is off by default; on, it advances every `autoPlayInterval` ms (3000).
-- `showArrows` and `showDots` are both on by default — set either to `false` to hide it.
-
-```tsx
-import { ImageCarousel } from "@/components/custom/carousel";
-
-const sampleImages = [
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1920,c_limit/v1790146210/photo-1506905925346-21bda4d32df4-1790146212208.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1920,c_limit/v1790146211/photo-1441974231531-c6227db76b6e-1790146212212.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1920,c_limit/v1790145141/photo-1464822759023-fed622ff2c3b-1790145143491.jpg",
-];
-
-export default function ImageCarouselDemo() {
-  return (
-    <div className="w-full rounded-xl overflow-hidden border border-border shadow-sm">
-      <ImageCarousel
-        images={sampleImages}
-        autoPlay={true}
-        autoPlayInterval={3000}
-        showArrows={true}
-        showDots={true}
-      />
-    </div>
-  );
-}
-```
-
-### Hero carousel
-
-`HeroCarousel` overlays copy on a full-bleed image — click any image card to set it as the background.
-
-- Pass `slides` as `{ img, title, des }[]` — `des` is the supporting line under the title.
-
-```tsx
-import { HeroCarousel, type HeroSlide } from "@/components/custom/carousel";
-
-const sampleSlides: HeroSlide[] = [
-  {
-    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1920,c_limit/v1790146210/photo-1506905925346-21bda4d32df4-1790146212208.jpg",
-    title: "Tropical Paradise",
-    des: "Discover pristine beaches and crystal-clear waters.",
-  },
-  {
-    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1920,c_limit/v1790146211/photo-1441974231531-c6227db76b6e-1790146212212.jpg",
-    title: "Peak Adventures",
-    des: "Challenge yourself with epic mountain trails.",
-  },
-  {
-    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1920,c_limit/v1790145141/photo-1464822759023-fed622ff2c3b-1790145143491.jpg",
-    title: "Mountain Retreat",
-    des: "Escape to the serene heights and breathe fresh air.",
-  },
-];
-
-export default function HeroCarouselDemo() {
-  return (
-    <div className="w-full rounded-xl overflow-hidden border border-border shadow-sm">
-      <HeroCarousel slides={sampleSlides} autoPlay={true} autoPlayInterval={3000} />
-    </div>
-  );
-}
-```
-
-### Thumbnail rail
-
-`CustomCarousel` adds a clickable thumbnail strip.
-
-- `imageButtonPosition="bottom"` is the default — the rail sits under the main image.
-- `items` is the slide array this variant reads, rather than `images`.
-
-```tsx
-import { CustomCarousel, type CustomItem } from "@/components/custom/carousel";
-
-const sampleSlides: CustomItem[] = [
-  {
-    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1920,c_limit/v1790146210/photo-1506905925346-21bda4d32df4-1790146212208.jpg",
-    title: "Tropical Paradise",
-    des: "Discover pristine beaches and crystal-clear waters.",
-  },
-  {
-    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1920,c_limit/v1790146211/photo-1441974231531-c6227db76b6e-1790146212212.jpg",
-    title: "Peak Adventures",
-    des: "Challenge yourself with epic mountain trails.",
-  },
-  {
-    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1920,c_limit/v1790145141/photo-1464822759023-fed622ff2c3b-1790145143491.jpg",
-    title: "Mountain Retreat",
-    des: "Escape to the serene heights and breathe fresh air.",
-  },
-];
-
-export default function CustomCarouselDemo() {
-  return (
-    <div className="w-full rounded-xl overflow-hidden border border-border shadow-sm">
-      <CustomCarousel items={sampleSlides} imageButtonPosition="bottom" autoPlay={true} />
-    </div>
-  );
-}
-```
-
-### Side thumbnails
-
-- Move the rail with `imageButtonPosition="left"` — or `"right"` — for a gallery-style layout.
-
-```tsx
-import { CustomCarousel, type CustomItem } from "@/components/custom/carousel";
-
-const sampleSlides: CustomItem[] = [
-  {
-    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1920,c_limit/v1790146210/photo-1506905925346-21bda4d32df4-1790146212208.jpg",
-    title: "Tropical Paradise",
-    des: "Discover pristine beaches and crystal-clear waters.",
-  },
-  {
-    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1920,c_limit/v1790146211/photo-1441974231531-c6227db76b6e-1790146212212.jpg",
-    title: "Peak Adventures",
-    des: "Challenge yourself with epic mountain trails.",
-  },
-  {
-    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1920,c_limit/v1790145141/photo-1464822759023-fed622ff2c3b-1790145143491.jpg",
-    title: "Mountain Retreat",
-    des: "Escape to the serene heights and breathe fresh air.",
-  },
-];
-
-export default function SideThumbnailsCarouselDemo() {
-  return (
-    <div className="w-full rounded-xl overflow-hidden border border-border shadow-sm">
-      <CustomCarousel items={sampleSlides} imageButtonPosition="left" autoPlay={true} />
-    </div>
-  );
-}
-```
-
-## 3D Fanned Deck
-
-A fanned 3D deck with drag gestures, keyboard arrows, circular endless fanning and an autoplay timer that pauses on hover.
-
-Drag the center card left or right, use the arrow keys, or click a fanned neighbour to bring it forward.
-
-## Installation
-
-Add the component by URL — no setup needed:
-
-```bash
-npx shadcn@latest add https://avaraui.com/r/carousel-3d.json
-```
-
-Or register the @avara-ui registry once per project and add it by name:
-
-```bash
-npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
-npx shadcn@latest add @avara-ui/carousel-3d
-```
-
-Or the Motion build (same props, same file — install one):
-
-```bash
-npx shadcn@latest add https://avaraui.com/r/carousel-3d-motion.json
-```
-
-### 3D carousel
-
-- Pass `items` as an array of `{ id, category, title, image }` — `description` is optional and clamps to two lines.
-- `autoPlay` is on by default and pauses on its own while the pointer is over the deck.
-
-```tsx
-import { ThreeDCarousel, type CarouselItem } from "@/components/custom/blocks/ThreeDCarouselBlock";
-
-const items: CarouselItem[] = [
-  {
-    id: "c1",
-    category: "Nature",
-    title: "Misty Pine Forest",
-    description:
-      "Early morning fog weaving through dense evergreen woodland trees.",
-    image:
-      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg",
-  },
-  {
-    id: "c2",
-    category: "Wilderness",
-    title: "Lush River Valley",
-    description:
-      "Sunbeams streaming through valley clouds onto pristine forest waters.",
-    image:
-      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790145140/photo-1426604966848-d7adac402bff-1790145143490.jpg",
-  },
-  {
-    id: "c3",
-    category: "Landscape",
-    title: "Autumn Woodland Path",
-    description:
-      "Vibrant golden foliage covering quiet forest trails in peak autumn.",
-    image:
-      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146211/photo-1441974231531-c6227db76b6e-1790146212212.jpg",
-  },
-  {
-    id: "c4",
-    category: "Sanctuary",
-    title: "Cascading Mountain Falls",
-    description:
-      "Fresh mountain spring water cascading through untouched wilderness slopes.",
-    image:
-      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146209/photo-1469474968028-56623f02e42e-1790146212205.jpg",
-  },
-  {
-    id: "c5",
-    category: "Expedition",
-    title: "Emerald Mountain Peak",
-    description:
-      "Panoramic views of majestic mountain ridges rising into crisp morning skies.",
-    image:
-      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146210/photo-1506744038136-46273834b3fb-1790146212208.jpg",
-  },
-];
-
-export default function ThreeDCarouselDemo() {
-  return <ThreeDCarousel items={items} autoPlay autoPlayInterval={4000} />;
-}
-```
-
-### Shorter deck
-
-- `items` also drives the fan — the circular offsets are derived from `items.length`, so a shorter array tightens the spread with no other change.
-
-```tsx
-import { ThreeDCarousel, type CarouselItem } from "@/components/custom/blocks/ThreeDCarouselBlock";
-
-const items: CarouselItem[] = [
-  {
-    id: "c1",
-    category: "Nature",
-    title: "Misty Pine Forest",
-    description:
-      "Early morning fog weaving through dense evergreen woodland trees.",
-    image:
-      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg",
-  },
-  {
-    id: "c2",
-    category: "Wilderness",
-    title: "Lush River Valley",
-    description:
-      "Sunbeams streaming through valley clouds onto pristine forest waters.",
-    image:
-      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790145140/photo-1426604966848-d7adac402bff-1790145143490.jpg",
-  },
-  {
-    id: "c3",
-    category: "Landscape",
-    title: "Autumn Woodland Path",
-    description:
-      "Vibrant golden foliage covering quiet forest trails in peak autumn.",
-    image:
-      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146211/photo-1441974231531-c6227db76b6e-1790146212212.jpg",
-  },
-  {
-    id: "c4",
-    category: "Sanctuary",
-    title: "Cascading Mountain Falls",
-    description:
-      "Fresh mountain spring water cascading through untouched wilderness slopes.",
-    image:
-      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146209/photo-1469474968028-56623f02e42e-1790146212205.jpg",
-  },
-  {
-    id: "c5",
-    category: "Expedition",
-    title: "Emerald Mountain Peak",
-    description:
-      "Panoramic views of majestic mountain ridges rising into crisp morning skies.",
-    image:
-      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146210/photo-1506744038136-46273834b3fb-1790146212208.jpg",
-  },
-];
-
-export default function ShortDeckCarousel() {
-  // The fan tightens automatically as the deck shrinks — the circular
-  // offset is computed from `items.length`.
-  return <ThreeDCarousel items={items.slice(0, 3)} autoPlay />;
-}
-```
-
-### Without arrows or dots
-
-- `showArrows={false}` drops the whole control bar: the previous / next buttons and the autoplay pause toggle.
-- `showDots={false}` drops the pagination dots. Each flag works on its own, so you can keep either one.
-
-```tsx
-import { ThreeDCarousel, type CarouselItem } from "@/components/custom/blocks/ThreeDCarouselBlock";
-
-const items: CarouselItem[] = [
-  {
-    id: "c1",
-    category: "Nature",
-    title: "Misty Pine Forest",
-    description:
-      "Early morning fog weaving through dense evergreen woodland trees.",
-    image:
-      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg",
-  },
-  {
-    id: "c2",
-    category: "Wilderness",
-    title: "Lush River Valley",
-    description:
-      "Sunbeams streaming through valley clouds onto pristine forest waters.",
-    image:
-      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790145140/photo-1426604966848-d7adac402bff-1790145143490.jpg",
-  },
-  {
-    id: "c3",
-    category: "Landscape",
-    title: "Autumn Woodland Path",
-    description:
-      "Vibrant golden foliage covering quiet forest trails in peak autumn.",
-    image:
-      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146211/photo-1441974231531-c6227db76b6e-1790146212212.jpg",
-  },
-  {
-    id: "c4",
-    category: "Sanctuary",
-    title: "Cascading Mountain Falls",
-    description:
-      "Fresh mountain spring water cascading through untouched wilderness slopes.",
-    image:
-      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146209/photo-1469474968028-56623f02e42e-1790146212205.jpg",
-  },
-  {
-    id: "c5",
-    category: "Expedition",
-    title: "Emerald Mountain Peak",
-    description:
-      "Panoramic views of majestic mountain ridges rising into crisp morning skies.",
-    image:
-      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146210/photo-1506744038136-46273834b3fb-1790146212208.jpg",
-  },
-];
-
-export default function MinimalControlsCarousel() {
-  // Drag, the keyboard arrow keys and clicking a side card still navigate.
-  return <ThreeDCarousel items={items} showArrows={false} showDots={false} />;
+export default function CascadeCarouselDemo() {
+  return <CascadeCarousel items={items} columns={3} speed={40} />;
 }
 ```
 
 ## About Shadcn Carousel
 
-**What it is.** **Shadcn Carousel** bundles five interactive slider modes in `carousel.tsx` (`RadialCarousel`, `FluidGlassSlider`, `ImageCarousel`, `HeroCarousel`, and `CustomCarousel`) alongside the standalone `ThreeDCarousel` (`carousel-3d`) fanned deck.
+**What it is.** **Shadcn Carousel** bundles five interactive slider modes in `carousel.tsx` (`RadialCarousel`, `FluidGlassSlider`, `ImageCarousel`, `HeroCarousel`, and `CustomCarousel`) alongside six standalone carousels: the fanned `ThreeDCarousel` (`carousel-3d`), the `CurvedCarousel` arc (`curved-carousel`), the `SquircleCarousel` (`squircle-carousel`), and three lifted from the hero sections with their copy trimmed to a caption: the `OrbitCarousel` (`orbit-carousel`), `HoneycombCarousel` (`honeycomb-carousel`) and `CascadeCarousel` (`cascade-carousel`).
 
-**How it is built.** Use the default `Carousel` with a `variant` prop (`"image"` by default, then `"hero"`, `"thumbnails"`, `"radial"` or `"glass"`), or import a carousel by name. `carousel.tsx` is CSS and React state only and installs just `lucide-react`. `ThreeDCarousel` ships a GSAP build (`carousel-3d`, `gsap`) and a Motion build (`carousel-3d-motion`, `motion`). Nothing imports `next/*`; images render through a plain `img` unless you pass `imageComponent`.
+**How it is built.** Use the default `Carousel` with a `variant` prop (`"image"` by default, then `"hero"`, `"thumbnails"`, `"radial"` or `"glass"`), or import a carousel by name. Surfaces are lit by a soft shadow rather than a border, controls use animated icons, and content blurs in as slides change. `carousel.tsx` is CSS and React state only and installs `ui-animated-icons`. `ThreeDCarousel` ships a GSAP build (`carousel-3d`, `gsap`) and a Motion build (`carousel-3d-motion`, `motion`). `CurvedCarousel` updates CSS transforms from a timer and `SquircleCarousel` draws on a canvas. The orbit, honeycomb and cascade carousels use CSS transitions and the Web Animations API. None of those five needs an animation library. Nothing imports `next/*`; images render through a plain `img` unless you pass `imageComponent`.
 
-**When to use it.** Use it for hero sliders, product image galleries with thumbnails, 360-degree radial wheels, and fanned 3D card decks. Reach for `ImageCarousel` when you only need images with arrows and dots.
+**When to use it.** Use it for hero sliders, product image galleries with thumbnails, 360-degree radial wheels, fanned 3D card decks, curved arc strips and tactile photography showcases. Reach for `ImageCarousel` when you only need images with arrows and dots.
 
 ## For AI agents
 
@@ -435,36 +62,42 @@ export default function MinimalControlsCarousel() {
 
 **When not to use**
 
-- A full-width curved 3D arc deck: use [Curved Carousel](https://avaraui.com/docs/nextjs/curved-carousel)
+- A continuous logo or testimonial ticker: use [Marquee](https://avaraui.com/docs/nextjs/marquee)
 - A mixed media wall rather than a slider: use [Gallery](https://avaraui.com/docs/nextjs/gallery)
 
 **Agent notes**
 
-- Install `carousel` for `RadialCarousel`, `FluidGlassSlider`, `ImageCarousel`, `HeroCarousel`, and `CustomCarousel`, or `carousel-3d` for `ThreeDCarousel`.
+- Install `carousel` for `RadialCarousel`, `FluidGlassSlider`, `ImageCarousel`, `HeroCarousel`, and `CustomCarousel`, `carousel-3d` for `ThreeDCarousel`, `curved-carousel` for `CurvedCarousel`, or `squircle-carousel` for `SquircleCarousel`, `orbit-carousel`, `honeycomb-carousel` or `cascade-carousel` for the matching component.
 - On `CustomCarousel`, set `imageButtonPosition` to `"bottom"`, `"left"`, or `"right"` and pass `items` (not `images`). Its autoplay is on by default, and the interval prop is `interval`, not `autoPlayInterval`.
 - `ImageCarousel`, `HeroCarousel`, `CustomCarousel` and `RadialCarousel` take `imageComponent`; pass `next/image` there in Next.js. `StaticImageData` objects only work with it, and `HeroCarousel` and `CustomCarousel` paint the main image as a CSS background, so give them URL strings.
 - `ImageCarousel` and `ThreeDCarousel` wrap around at the ends; `FluidGlassSlider` disables its buttons at the first and last slide.
 - `FluidGlassSlider` autoplays every 5 seconds with no prop to change that, and always shows a "Fluid Glass" heading.
 - `ThreeDCarousel` listens for the left and right arrow keys on the whole window, so avoid mounting two on one page.
 - `ImageCarousel` and `HeroCarousel` size from their own default classes; override them with `rootClassName`, not `className`.
+- `CurvedCarousel` takes `items` as `{ id, title, code, image }` and `variant` as `"arc-sweep"` (sway, the default) or `"infinite-marquee"`. `color` tints the card shadow, not a border. It is display-only: no drag, click or hover, and it holds still under reduced motion.
+- `OrbitCarousel` and `HoneycombCarousel` take `items` as `{ image, title, subtitle?, alt? }`, `interval` in ms (`0` turns autoplay off) and `onChange`. `CascadeCarousel` takes `items` as `{ image, title? }`, `columns` (2, 3 or 4) and `speed`. All three pause on hover and stay still under reduced motion.
+- `SquircleCarousel` takes `items` as `{ id, title, imageUrl }` plus `rows`, `gridGap` and `fadeWidthPercent`. Prefer landscape images (`1200x800` or larger) so tiles stay crisp.
 
-**Ask before you pick.** This page has 6 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+**Ask before you pick.** This page has 11 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
 
-All 6 options as live previews: https://avaraui.com/view/carousel
+All 11 options as live previews: https://avaraui.com/view/carousel
 
-**When to use it.** Image and content carousels. Five looks (radial wheel, fluid glass, image, hero, thumbnails) ship in one `carousel` item; a 3D coverflow deck is its own item.
+**When to use it.** Image and content carousels. Five looks (radial wheel, fluid glass, image, hero, thumbnails) ship in one `carousel` item; the 3D coverflow deck, the curved arc, the squircle tiles and the orbit, honeycomb and cascade photo carousels are their own items.
 
 **When to use something else:**
 
-- [Curved carousel](https://avaraui.com/docs/nextjs/curved-carousel): for a full-width curved-arc deck with a sway or marquee motion.
+- [Marquee](https://avaraui.com/docs/nextjs/marquee): for a flat, continuously scrolling logo or card ticker.
 
 **Gotchas:**
 
 - The five looks share one `carousel` item: install it once and set `variant` (`radial`, `glass`, `image`, `hero` or `thumbnails`) from the index.
 - The slide data differs by look: `items` for radial and thumbnails, `slides` for glass and hero, `images` for image.
 - The 3D deck is a separate `carousel-3d` item with its own `ThreeDCarousel` API.
+- The curved arc is a separate `curved-carousel` item: install it once and set `variant` to `arc-sweep` or `infinite-marquee`. It is display-only.
+- The orbit, honeycomb and cascade carousels are separate items (`orbit-carousel`, `honeycomb-carousel`, `cascade-carousel`) that take photographs with a short caption; they pause on hover and stay still under reduced motion.
+- The squircle tiles are a separate `squircle-carousel` item with its own `SquircleCarousel` API.
 
-### The 6 variants
+### The 11 variants
 
 1. **Radial carousel** (`radial`): Cards on a 360-degree 3D wheel around a central hub, with drag momentum and an autoplay toggle.
    - Live: https://avaraui.com/view/carousel/radial
@@ -481,7 +114,51 @@ All 6 options as live previews: https://avaraui.com/view/carousel
    - Traits: coverflow depth, arrows and dots, drag and keyboard
    - Install: `npx shadcn@latest add @avara-ui/carousel-3d`
    - Docs: https://avaraui.com/docs/nextjs/carousel#3d-carousel
-3. **Fluid glass slider** (`glass`): A liquid-glass distortion slider with cursor tracking, glass overlays and progress tracking.
+3. **Arc sway deck** (`arc-sweep`): Cards lie along a full-width 3D curved arc with a continuous left-to-right sway. The default curved look.
+   - Live: https://avaraui.com/view/carousel/arc-sweep
+   - Best for: a calm, immersive image deck that drifts back and forth
+   - Avoid if: you need visitors to drag or click through slides
+   - Traits: curved arc, left-to-right oscillating sway, display-only
+   - Install: `npx shadcn@latest add @avara-ui/curved-carousel`
+   - Set these props: `{"variant":"arc-sweep"}`
+   - Docs: https://avaraui.com/docs/nextjs/carousel#arc-sway-deck
+4. **Concave arc marquee** (`infinite-marquee`): A continuous right-to-left marquee arranged on a 3D concave curved arc.
+   - Live: https://avaraui.com/view/carousel/infinite-marquee
+   - Best for: a logo, product or photo strip that should keep moving
+   - Avoid if: you want the motion to turn back on itself
+   - Traits: continuous right-to-left movement, concave arc, infinite loop
+   - Install: `npx shadcn@latest add @avara-ui/curved-carousel`
+   - Set these props: `{"variant":"infinite-marquee"}`
+   - Docs: https://avaraui.com/docs/nextjs/carousel#concave-arc-marquee
+5. **Squircle grid carousel** (`squircle`): Images drawn on a canvas behind a grid of rounded squircle tiles, with drag inertia and snapping.
+   - Live: https://avaraui.com/view/carousel/squircle
+   - Best for: a tactile photography strip or studio hero banner
+   - Avoid if: you need arrows, dots or captions per slide
+   - Traits: squircle tile mask, drag inertia, edge fade
+   - Install: `npx shadcn@latest add @avara-ui/squircle-carousel`
+   - Docs: https://avaraui.com/docs/nextjs/carousel#squircle-grid-carousel
+6. **Orbit photo ring** (`orbit`): A ring of photographs standing in a circle in 3D that turns one card per step.
+   - Live: https://avaraui.com/view/carousel/orbit
+   - Best for: a gallery that should feel dimensional
+   - Avoid if: you need a flat strip or many photographs at once
+   - Traits: 3D ring, arrows and autoplay, click to bring forward
+   - Install: `npx shadcn@latest add @avara-ui/orbit-carousel`
+   - Docs: https://avaraui.com/docs/nextjs/carousel#3d-photograph-ring
+7. **Honeycomb mosaic** (`honeycomb`): Photographs in hexagons: a feature cell with six around it, moving one place along the ring each step.
+   - Live: https://avaraui.com/view/carousel/honeycomb
+   - Best for: a distinctive photo showcase
+   - Avoid if: you want a conventional slider
+   - Traits: hexagonal lattice, feature cell, autoplay
+   - Install: `npx shadcn@latest add @avara-ui/honeycomb-carousel`
+   - Docs: https://avaraui.com/docs/nextjs/carousel#hexagon-photograph-mosaic
+8. **Infinite photo wall** (`cascade`): Columns of bento-height photograph cards that scroll forever, each against its neighbour.
+   - Live: https://avaraui.com/view/carousel/cascade
+   - Best for: an ambient photo wall behind or beside copy
+   - Avoid if: visitors must pick a specific slide
+   - Traits: infinite scroll, opposing columns, pause button
+   - Install: `npx shadcn@latest add @avara-ui/cascade-carousel`
+   - Docs: https://avaraui.com/docs/nextjs/carousel#infinite-photograph-wall
+9. **Fluid glass slider** (`glass`): A liquid-glass distortion slider with cursor tracking, glass overlays and progress tracking.
    - Live: https://avaraui.com/view/carousel/glass
    - Best for: a premium landing-page banner with big imagery
    - Avoid if: you want a plain, low-effect image rotator
@@ -489,7 +166,7 @@ All 6 options as live previews: https://avaraui.com/view/carousel
    - Install: `npx shadcn@latest add @avara-ui/carousel`
    - Set these props: `{"variant":"glass"}`
    - Docs: https://avaraui.com/docs/nextjs/carousel#fluid-glass-slider
-4. **Image carousel** (`image`): A straightforward image carousel with arrows, dots, swipe and autoplay built in.
+10. **Image carousel** (`image`): A straightforward image carousel with arrows, dots, swipe and autoplay built in.
    - Live: https://avaraui.com/view/carousel/image
    - Best for: a product or photo gallery that should just work
    - Avoid if: you want copy over the image or a thumbnail rail
@@ -497,7 +174,7 @@ All 6 options as live previews: https://avaraui.com/view/carousel
    - Install: `npx shadcn@latest add @avara-ui/carousel`
    - Set these props: `{"variant":"image"}`
    - Docs: https://avaraui.com/docs/nextjs/carousel#image-carousel
-5. **Hero carousel** (`hero`): Copy overlaid on a full-bleed image; click an image card to make it the background.
+11. **Hero carousel** (`hero`): Copy overlaid on a full-bleed image; click an image card to make it the background.
    - Live: https://avaraui.com/view/carousel/hero
    - Best for: a landing-page hero with headline copy per slide
    - Avoid if: you only have images with no text
@@ -505,14 +182,6 @@ All 6 options as live previews: https://avaraui.com/view/carousel
    - Install: `npx shadcn@latest add @avara-ui/carousel`
    - Set these props: `{"variant":"hero"}`
    - Docs: https://avaraui.com/docs/nextjs/carousel#hero-carousel
-6. **Thumbnail rail** (`thumbnails`): A main slide with a clickable thumbnail strip, at the bottom or on the left.
-   - Live: https://avaraui.com/view/carousel/thumbnails
-   - Best for: a gallery where the visitor jumps to a specific slide
-   - Avoid if: you want a minimal strip with no extra chrome
-   - Traits: thumbnail strip, bottom or left placement
-   - Install: `npx shadcn@latest add @avara-ui/carousel`
-   - Set these props: `{"variant":"thumbnails"}`
-   - Docs: https://avaraui.com/docs/nextjs/carousel#thumbnail-rail
 
 ## Props Reference
 
@@ -598,13 +267,63 @@ All 6 options as live previews: https://avaraui.com/view/carousel
 | `image` | `string` | Required | The URL to the high-resolution background image for the card. |
 | `description` | `string` | `undefined` | Optional supporting paragraph text displayed below the headline. Automatically clamped to 2 lines. |
 
+### CurvedCarousel
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"arc-sweep" \| "infinite-marquee"` | `"arc-sweep"` | Selects the 3D layout and motion: a left-to-right sway, or a continuous right-to-left marquee on a concave arc. |
+| `items` | `CurvedCarouselCard[]` | Preset array | Cards with `id`, `title` (used as the image `alt`), `code` (typed as required, not rendered) and `image` (URL). Short lists repeat to fill the arc. |
+| `autoPlay` | `boolean` | `true` | Turns the motion on or off for both variants. When `false`, and under reduced motion, the cards stay still. |
+| `speed` | `number` | `1` | Speed multiplier for the sway and the marquee. |
+| `color` | `"primary" \| "indigo" \| "rose" \| "emerald" \| "zinc" \| string` | `"primary"` | Accent that tints the shadow under each card: a preset name (`"primary"` uses `var(--primary)`) or any CSS colour string. |
+| `className` | `string` | `""` | Classes applied to the root container. |
+
+### SquircleCarousel
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `SquircleCarouselItem[]` | Built-in nature images | Images as `{ id, title, imageUrl }`. |
+| `rows` | `number` | `4` | Number of horizontal rows in the tile matrix. |
+| `gridGap` | `number` | `8` | Gap in pixels between tiles. |
+| `fadeWidthPercent` | `number` | `36` | Width of the edge fade into the card, as a percentage of the stage (0 to 50). |
+| `showHeaderShell` | `boolean` | `false` | Shows the title, tags, buttons and footer caption around the stage. |
+| `className` | `string` | - | Classes for the stage container. |
+
+### OrbitCarousel
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `OrbitCarouselItem[]` | Built-in photographs | Photographs as `{ image, title, subtitle?, alt? }`. Fewer than eight are repeated so the ring closes. |
+| `interval` | `number` | `4000` | Milliseconds between steps. `0` turns autoplay off. It also pauses while the pointer is over the carousel and stays still under reduced motion. |
+| `onChange` | `(index: number) => void` | - | Called with the index of the front item. |
+| `className` | `string` | - | Classes for the root surface. |
+
+### HoneycombCarousel
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `HoneycombCarouselItem[]` | Built-in photographs | Photographs as `{ image, title, subtitle?, alt? }`. Fewer than seven are repeated so every cell is filled. |
+| `interval` | `number` | `4000` | Milliseconds between steps. `0` turns autoplay off. It also pauses while the pointer is over the carousel and stays still under reduced motion. |
+| `onChange` | `(index: number) => void` | - | Called with the index of the front item. |
+| `className` | `string` | - | Classes for the root surface. |
+
+### CascadeCarousel
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `CascadeCarouselItem[]` | Built-in photographs | Cards as `{ image, title? }`. Cards without a title show the photograph alone. |
+| `columns` | `2 \| 3 \| 4` | `3` | Columns on a wide screen; a narrow one shows two. |
+| `speed` | `number` | `40` | Seconds one column takes to scroll through its cards once. Each column is a little slower than the one before. |
+| `pauseOnHover` | `boolean` | `true` | Stops the wall while the pointer is over it. It also stops off screen and under reduced motion. |
+| `className` | `string` | - | Classes for the root surface. |
+
 ## Works with other components
 
-- Combine `Carousel` with [Curved Carousel](https://avaraui.com/docs/nextjs/curved-carousel) for oscillating 3D arcs, [Squircle Carousel](https://avaraui.com/docs/nextjs/squircle-carousel) for masked tile grids, and [Gallery](https://avaraui.com/docs/nextjs/gallery) for multi-mode 3D media showcases.
+- Combine `Carousel` with [Gallery](https://avaraui.com/docs/nextjs/gallery) for multi-mode 3D media showcases, [Flow Gallery](https://avaraui.com/docs/nextjs/flow-gallery) for diagonal photo streams, and [Marquee](https://avaraui.com/docs/nextjs/marquee) for flat infinite strips.
 
-## Should I install `carousel` or `carousel-3d`?
+## Which carousel do I install?
 
-Install `carousel` for `RadialCarousel`, `FluidGlassSlider`, `ImageCarousel`, `HeroCarousel`, and `CustomCarousel`; it needs only `lucide-react`. Install `carousel-3d` for the fanned `ThreeDCarousel` deck, which adds `gsap`. `carousel-3d-motion` is the same deck on `motion`; add one build, not both.
+Install `carousel` for `RadialCarousel`, `FluidGlassSlider`, `ImageCarousel`, `HeroCarousel`, and `CustomCarousel`; it adds `ui-animated-icons`. Install `carousel-3d` for the fanned `ThreeDCarousel` deck, which adds `gsap` (`carousel-3d-motion` is the same deck on `motion`; add one build, not both). Install `curved-carousel` for the curved arc and `squircle-carousel` for the masked tile carousel; neither needs an animation library.
 
 ## How do I position the thumbnail strip on `CustomCarousel`?
 
@@ -622,9 +341,45 @@ Pass `imageComponent={Image}` with `Image` from `next/image`. Without it, `Image
 
 Drag the centre card more than 50px to move one slide, click a side card to bring it forward, or press the left and right arrow keys. The keys are caught on the whole window, not only when the deck is focused. Arrows, pause button and dots are labelled; `showArrows` and `showDots` hide them.
 
+## What is the difference between arc-sweep and infinite-marquee?
+
+`arc-sweep` lays the cards around a giant wheel (padded to 24 when you pass fewer) and rocks it between -10 and +10 degrees, so the arc sways left and right. `infinite-marquee` scrolls a row of cards continuously right to left, bending them into a concave 3D curve.
+
+## Can users drag or swipe CurvedCarousel?
+
+No. `CurvedCarousel` has no pointer, touch or click handlers, and in the marquee variant the cards carry `pointer-events-none`. It is an auto-playing display that holds still under `prefers-reduced-motion`; use `ImageCarousel` when visitors must navigate between slides.
+
+## How do I stop or slow down the CurvedCarousel motion?
+
+Set `autoPlay={false}` to freeze both variants, or lower `speed` below its default of `1`; values above `1` speed them up. There is no pause on hover, so wire `autoPlay` to your own state if you want one.
+
+## Does CurvedCarousel adapt to my site's theme color?
+
+Yes. The surface and edge fades follow the light or dark theme, and `color="primary"` tints the card shadow with `var(--primary)`. `"indigo"`, `"rose"`, `"emerald"` and `"zinc"` pick fixed colors, and any other string is used as is.
+
+## How do I build an image carousel with rounded squircle tiles?
+
+Pass an `items` array of `{ id, title, imageUrl }` objects to `SquircleCarousel`. The images are drawn on a canvas behind a grid of rounded tiles and the visitor drags the stage left or right. Use `rows` (4) and `gridGap` (8) for the tile matrix and `fadeWidthPercent` (36) for the edge fade. Without `items`, built-in nature images are used.
+
+## Does SquircleCarousel need any extra packages?
+
+No. The component has no `next/*` imports and draws on a canvas, so no carousel or animation library is added. The edge fade is a CSS gradient in your card colour, so it follows the theme without `next-themes`.
+
+## Why are the orbit, honeycomb and cascade carousels separate installs?
+
+They started as the image stage inside three hero sections. Here they are lifted out as carousels in their own right, with the headline, buttons and badges cut down to a caption, so you can drop one into any layout. The full hero sections stay on the [Hero](https://avaraui.com/docs/nextjs/hero) page.
+
+## Do the new carousels need a motion library?
+
+No. They move with CSS transitions and the Web Animations API, render a plain `img`, and import nothing from `next/*`. Each installs `ui-animated-icons` for its arrows.
+
+## Can I stop the carousels from moving on their own?
+
+Yes. `interval={0}` turns autoplay off for the orbit and honeycomb carousels, and the cascade wall has a pause button and `speed`. All of them stop while the pointer is over them and stay still under `prefers-reduced-motion`.
+
 ## Are the carousels accessible?
 
-`RadialCarousel` is a `region` with `aria-roledescription="carousel"`, a screen-reader-only title announced while autoplay is paused, and a labelled Play and Pause hub button. Its card transitions switch off under `motion-reduce`. `ImageCarousel` dots are labelled "Go to slide N", but its arrows have no text unless you pass `prevIcon` and `nextIcon` that carry it.
+`RadialCarousel` is a `region` with `aria-roledescription="carousel"`, a screen-reader-only title announced while autoplay is paused, and a labelled Play and Pause hub button. `ImageCarousel` arrows are labelled "Previous slide" and "Next slide" and its dots "Go to slide N"; pass `prevIcon` and `nextIcon` to swap the icons. Every control keeps a visible focus ring, hover and slide transitions switch off under `motion-reduce`, and entrance blurs are skipped under `prefers-reduced-motion`.
 
 ---
 

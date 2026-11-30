@@ -18,7 +18,7 @@ export default function AudioPlayerDemo({
   return (
     <div
       style={{ "--theme-color": color.startsWith("#") ? color : `var(--${color},var(--primary))` } as React.CSSProperties}
-      className="w-full p-4 md:p-8"
+      className="w-full"
     >
       <div className="mx-auto w-full max-w-4xl rounded-3xl bg-[#F5F5F4] p-4 sm:p-6 md:p-8 dark:bg-transparent">
         <AudioPlayer

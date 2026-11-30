@@ -588,9 +588,9 @@ export const META: Record<string, ItemMeta> = {
   },
   chart: {
     description:
-      "A dependency-free chart rendering bar, line, pie and donut from a single data array. Use it for simple dashboard visuals without pulling in a charting library.",
+      "A dependency-free set of animated charts: bar, line, area, pie, donut, radar and more, each with hover tooltips. Use it for dashboard visuals without pulling in a charting library.",
     categories: ["data-display"],
-    docs: "Named exports: ChartBlock. `data` takes { label, value, color? }; switch presentation with `type` (bar | line | pie | donut | donut-legend | stacked-bar) and set `height` in pixels for the axis charts. The two legend types colour each share from `colors` (theme accent first) and take `centerLabel` / `hoverLabel`. Hand-drawn SVG with no chart library, so bundle cost is nil — but there are no axes or scales beyond what is drawn. Use a real charting library for analytical work.",
+    docs: "Named exports: ChartBlock, TrafficSourcesChart, VisitorsByCountryChart, MetricsOverviewChart. `data` takes { label, value, color? }; switch presentation with `type` (bar | line | pie | donut | donut-legend | stacked-bar | traffic-sources | visitors-by-country | metrics-overview | multi-area | radar). `multi-area` and `radar` take `labels` plus `series` ({ label, values[] }) instead, and radar an optional dashed `baseline`. Set `height` in pixels for the axis charts. Share charts shade `color` (theme accent) unless `colors` is given. Hand-drawn SVG with no chart library, so bundle cost is nil, but axes are simple (0 to a rounded maximum, no negatives). Use a real charting library for analytical work.",
   },
   timeline: {
     description:
@@ -705,9 +705,9 @@ export const META: Record<string, ItemMeta> = {
   },
   "circular-text": {
     description:
-      "Words set on a circle, turning slowly, with room in the middle for a mark, a play button or a link. Use it for video badges, stamps and 'see the work' links.",
+      "Words set on a circle, turning slowly, on a soft disc, gray well, solid or frosted glass, with room in the middle for a mark, a play button or a link. Use it for video badges, stamps and 'see the work' links.",
     categories: ["typography"],
-    docs: "Named export: CircularText. `text` repeats to fill the ring (or `repeat` times), `size` in px, `speed` seconds per turn (0 holds still), `direction`, `fontSize`/`tracking` in units of a 100-wide circle, `color` (currentColor follows the parent), `innerRing`. Children sit in the middle. Holds still under prefers-reduced-motion.",
+    docs: "Named export: CircularText. `variant` plain | disc | soft | solid | glass sets what the ring sits on; `innerText` adds a second ring turning the other way. `text` repeats to fill the ring (or `repeat` times), `size` in px, `speed` seconds per turn (0 holds still), `direction`, `fontSize`/`tracking` in units of a 100-wide circle, `color` (follows the variant; currentColor follows the parent), `innerRing`, `reveal`/`delay` for the blur-in entrance. Children sit in the middle. Holds still under prefers-reduced-motion.",
   },
   "avatar-stack": {
     description:
@@ -1128,15 +1128,33 @@ export const META: Record<string, ItemMeta> = {
   },
   carousel: {
     description:
-      "Three image carousels in one file — a plain slider, a full-bleed hero with autoplay, and a thumbnail-navigated gallery. Reach for it for product shots, galleries and landing-page heroes.",
+      "Five carousels in one file: a plain image slider, a hero with a thumbnail queue, a thumbnail-rail gallery, a 3D radial wheel and a fluid glass slider, chosen with the `variant` prop. Reach for it for product shots, galleries and landing-page heroes.",
     categories: ["media", "navigation"],
-    docs: "Named exports: ImageCarousel, HeroCarousel, CustomCarousel. All three take an images array; HeroCarousel adds autoplay and CustomCarousel adds thumbnail navigation. Built on next/image, so remote hosts must be allowed in next.config.",
+    docs: "Named exports: ImageCarousel, HeroCarousel, CustomCarousel, RadialCarousel, FanCarousel, FluidGlassSlider, plus a default Carousel that takes `variant` (image | hero | thumbnails | radial | glass). Slide data differs by look: `images` for image, `slides` for hero and glass, `items` for thumbnails and radial. Images render through a plain <img>; pass `imageComponent` (for example next/image) to swap it. Surfaces use a soft shadow, controls are animated icons and content blurs in as slides change.",
   },
   "carousel-3d": {
     description:
       "A perspective carousel where cards rotate through depth, with drag and autoplay. Use it for portfolio and gallery sections that need presence.",
     categories: ["media", "marketing"],
     docs: "Named exports: ThreeDCarousel, CarouselItem. `items` take { id, title, category, image, description? }. `autoPlay` with `autoPlayInterval` advances it; dragging pauses. Renders a plain <img>, so it works outside Next.js.",
+  },
+  "orbit-carousel": {
+    description:
+      "A ring of photographs standing in a circle in 3D that turns one card per step, with arrows, autoplay and click-to-bring-forward. Use it for galleries and showcases that should feel dimensional.",
+    categories: ["media", "marketing"],
+    docs: "Named export: OrbitCarousel. `items` take { image, title, subtitle?, alt? }; fewer than eight are repeated so the ring closes. `interval` is the autoplay gap in ms (0 turns it off); it pauses on hover and stays still under reduced motion. `onChange` reports the front item. Renders a plain <img>.",
+  },
+  "cascade-carousel": {
+    description:
+      "Columns of photograph cards in bento heights that scroll forever, each against its neighbour, with soft edges and a pause button. Use it as an ambient photo wall.",
+    categories: ["media", "marketing"],
+    docs: "Named export: CascadeCarousel. `items` take { image, title? }; `columns` is 2, 3 or 4 (a narrow screen shows two) and `speed` is the seconds one column takes to scroll once. It stops on hover (`pauseOnHover`), while off screen and under reduced motion. Renders a plain <img>.",
+  },
+  "honeycomb-carousel": {
+    description:
+      "Photographs in hexagons: a large feature cell with six around it on a real hexagonal lattice, moving one place along the ring each step. Use it for a distinctive photo showcase.",
+    categories: ["media", "marketing"],
+    docs: "Named export: HoneycombCarousel. `items` take { image, title, subtitle?, alt? }; fewer than seven are repeated so every cell is filled. `interval` is the autoplay gap in ms (0 turns it off); it pauses on hover and stays still under reduced motion. `onChange` reports the featured item. Renders a plain <img>.",
   },
   "curved-carousel": {
     description:

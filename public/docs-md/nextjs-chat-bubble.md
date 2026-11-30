@@ -1,12 +1,12 @@
 ---
 title: "Shadcn Chat Bubble"
-description: "A complete, CSS-animated compound component system for building highly customized chat interfaces, messengers, and support widgets. Free shadcn/ui component."
+description: "Shadcn Chat Bubble. A complete, CSS-animated compound component system for building highly customized chat interfaces, messengers, and support widgets."
 url: https://avaraui.com/docs/nextjs/chat-bubble
 ---
 
 # Shadcn Chat Bubble
 
-A complete, CSS-animated compound component system for building highly customized chat interfaces, messengers, and support widgets.
+A complete, CSS-animated compound component system for building highly customized chat interfaces, messengers, and support widgets, with soft borderless bubbles that blur in one after another.
 
 Building a polished chat interface requires handling complex edge cases: **message grouping** (dynamically adjusting border radiuses so stacked messages look connected), **typing indicators**, **read receipts**, and smooth entrance animations. This component abstracts all of that logic using React Context and lightweight CSS animations — no animation library.
 
@@ -43,26 +43,30 @@ import {
   ChatMessage,
   ChatTimestamp,
 } from "@/components/custom/blocks/ChatBubbleBlock";
-import { ImageIcon, Send, SmilePlus } from "lucide-react";
+import {
+  ImageIcon,
+  SendIcon,
+  SmilePlusIcon,
+} from "@/components/custom/ui/animated-icons";
 
 export default function ChatInterface() {
   return (
-    <div className="w-full max-w-[400px] h-auto min-h-[500px] sm:h-[640px] bg-card border-x border-border shadow-2xl flex flex-col">
-      {/* Header — plain markup, not part of the block */}
-      <div className="px-4 py-3 border-b border-border flex items-center gap-3 bg-card/80 backdrop-blur-md sticky top-0 z-10">
-        <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-rose-400 to-orange-300 shadow-inner" />
+    <div className="flex h-auto min-h-[500px] w-full max-w-[400px] flex-col overflow-hidden rounded-[1.75rem] bg-card ring-1 ring-[#F7F7F6] shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] sm:h-[640px] dark:ring-border/60">
+      {/* Header — plain markup, not part of the block. No divider: tone and space do the work. */}
+      <div className="flex items-center gap-3 px-5 pb-3 pt-5">
+        <ChatAvatar src="/avatars/sarah.jpg" fallback="SJ" className="size-10" />
         <div>
-          <h3 className="text-sm font-semibold text-foreground leading-none">
+          <h3 className="text-sm font-medium leading-none text-foreground">
             Sarah Jenkins
           </h3>
-          <span className="text-[11px] text-muted-foreground">
+          <span className="mt-1 block text-xs text-muted-foreground">
             Online
           </span>
         </div>
       </div>
 
       {/* Messages — `layout` is what rounds the stacked corners for you */}
-      <div className="flex-1 overflow-y-auto p-4 flex flex-col justify-start sm:justify-end space-y-1">
+      <div className="flex flex-1 flex-col justify-start space-y-1 overflow-y-auto px-5 py-4 sm:justify-end">
         <ChatBubble variant="received" layout="group-top">
           <ChatAvatar fallback="SJ" />
           <ChatMessage>Hey! Did you check out the new Docs UI kit?</ChatMessage>
@@ -95,14 +99,18 @@ export default function ChatInterface() {
       </div>
 
       {/* Composer — also plain markup */}
-      <div className="p-4 bg-muted/40 border-t border-border">
-        <div className="flex items-center gap-3 px-3 py-2 bg-background border border-input rounded-full shadow-sm">
-          <ImageIcon className="w-5 h-5 text-muted-foreground" />
-          <span className="flex-1 text-sm text-muted-foreground">Type a message...</span>
-          <SmilePlus className="w-5 h-5 text-muted-foreground" />
-          <div className="w-7 h-7 rounded-full bg-primary flex items-center justify-center ml-1">
-            <Send className="w-3.5 h-3.5 text-primary-foreground -ml-0.5" />
-          </div>
+      <div className="p-4 pt-2">
+        <div className="flex items-center gap-1 rounded-full bg-[#F7F7F6] p-1.5 dark:bg-background/50">
+          <button type="button" aria-label="Add image" className="grid size-9 place-items-center rounded-full text-muted-foreground">
+            <ImageIcon className="size-4" />
+          </button>
+          <span className="flex-1 px-1 text-sm text-muted-foreground">Type a message...</span>
+          <button type="button" aria-label="Add emoji" className="grid size-9 place-items-center rounded-full text-muted-foreground">
+            <SmilePlusIcon className="size-4" />
+          </button>
+          <button type="button" aria-label="Send" className="grid size-9 place-items-center rounded-full bg-primary text-primary-foreground">
+            <SendIcon className="size-4" />
+          </button>
         </div>
       </div>
     </div>
@@ -165,7 +173,7 @@ export default function GroupedMessages() {
 ## Timestamps & read receipts
 
 - Pass `time="10:25 AM"` is a plain string you format yourself, so `Just now` works in the same slot.
-- `status="read"` adds ticks after the time: `"sent"` one grey, `"delivered"` two grey, `"read"` two blue. Leave it off for the time alone.
+- `status="read"` adds ticks after the time that draw in as they appear: `"sent"` one grey, `"delivered"` two grey, `"read"` two blue. Leave it off for the time alone.
 
 ```tsx
 import {
@@ -222,7 +230,7 @@ export default function ReadReceipts() {
 
 `ChatTypingIndicator` takes no props of its own. It draws its own pill and loops until you unmount it.
 
-- `variant` on the root sets the pill: `"received"` is zinc and cornered left, `"sent"` is dark and cornered right.
+- `variant` on the root sets the pill: `"received"` is a soft gray well cornered left, `"sent"` is the primary colour cornered right.
 
 ```tsx
 import {
@@ -235,13 +243,11 @@ import {
 export default function TypingIndicator() {
   return (
     <div className="mx-auto flex w-full max-w-md flex-col p-4">
-      {/* Drop the message padding and background so the three dots float on
-          their own while you wait for the reply. */}
+      {/* The indicator draws its own pill, so it sits straight in the
+          ChatBubble beside the avatar, no ChatMessage around it. */}
       <ChatBubble variant="received">
         <ChatAvatar fallback="SJ" />
-        <ChatMessage className="px-0 py-0 bg-transparent border-0 shadow-none dark:bg-transparent">
-          <ChatTypingIndicator />
-        </ChatMessage>
+        <ChatTypingIndicator />
       </ChatBubble>
     </div>
   );
@@ -252,7 +258,7 @@ export default function TypingIndicator() {
 
 **What it is.** **Shadcn Chat Bubble** is a compound messaging primitive set (`ChatBubble`, `ChatAvatar`, `ChatMessage`, `ChatTimestamp`, and `ChatTypingIndicator`) with context-driven alignment, message grouping, and read receipts.
 
-**How it is built.** `ChatBubble` publishes `variant` (`"sent" | "received"`) and `layout` (`"default" | "group-top" | "group-middle" | "group-bottom"`) via React Context, and the parts read them. The pop-in and typing-dot animations are CSS keyframes that play only when `prefers-reduced-motion: no-preference`. It installs only `lucide-react`, with no animation library and no `next/*` imports.
+**How it is built.** `ChatBubble` publishes `variant` (`"sent" | "received"`) and `layout` (`"default" | "group-top" | "group-middle" | "group-bottom"`) via React Context, and the parts read them. The blur-in entrance and typing-dot animations are CSS keyframes that play only when `prefers-reduced-motion: no-preference`. Received bubbles are borderless gray wells, sent bubbles are lit by a soft shadow, and each row blurs in top to bottom with the face, message and time following one another. It installs only the shared animated icons, with no animation library and no `next/*` imports.
 
 **When to use it.** Use it to assemble custom chat threads, live support widgets, comment feeds, and AI assistant message lists.
 
@@ -273,7 +279,7 @@ export default function TypingIndicator() {
 - Render one `ChatBubble` per message. Set `variant="sent" | "received"` and optional `layout` (`"group-top" | "group-middle" | "group-bottom"`) on it; the child primitives read them from Context and throw if used outside a `ChatBubble`.
 - Put `ChatAvatar` and `ChatMessage` as siblings inside the `ChatBubble`, and put `ChatTimestamp` inside the `ChatMessage`, as the example does.
 - Always pass `fallback` initials on `ChatAvatar` for loading and error fallback states. In `group-top` and `group-middle` the avatar is hidden but still takes up space, so the rows stay aligned.
-- `ChatMessage` `color` only applies to sent messages. Received messages always use the muted surface.
+- `ChatMessage` `color` only applies to sent messages. Received messages always use the soft gray well.
 - Use `ChatTimestamp` with `status="sent" | "delivered" | "read"` on sent messages, and mount `ChatTypingIndicator` inside its own `ChatBubble` while awaiting replies.
 
 ## Props Reference
@@ -286,7 +292,7 @@ export default function TypingIndicator() {
 | `ChatAvatar` | `fallback` | `string` | Required | The text initials to display if the image is missing or fails to load. |
 | `ChatMessage` | `color` | `"primary" \| "default" \| "blue" \| "indigo" \| "rose" \| "emerald" \| "lavender" \| string` | `"primary"` | Sets the background color of the bubble. Only applies when the parent `variant` is set to `"sent"`. `"primary"` and `"default"` both follow your theme tokens. A string starting with `#` is used as the background with white text; any other unlisted name falls back to the theme. |
 | `ChatTimestamp` | `time` | `string` | Required | The timestamp string rendered below the text (e.g., "10:24 AM"). |
-| `ChatTimestamp` | `status` | `"sent" \| "delivered" \| "read"` | `undefined` | Renders Lucide checkmarks to indicate read receipts. Only visible if the parent `variant` is `"sent"`. |
+| `ChatTimestamp` | `status` | `"sent" \| "delivered" \| "read"` | `undefined` | Renders animated checkmarks to indicate read receipts. Only visible if the parent `variant` is `"sent"`. |
 | `All Components` | `className` | `string` | `undefined` | Accepts custom Tailwind CSS classes to override default styling. All components also accept standard HTML `<div>` attributes. |
 
 ## Works with other components
@@ -300,11 +306,11 @@ Give each message its own `ChatBubble` and set `layout="group-top"` on the first
 
 ## How do I show a typing indicator with ChatTypingIndicator?
 
-Render `<ChatTypingIndicator />` inside its own `ChatBubble` while you wait for a reply, and unmount it when the message arrives. It takes no props beyond standard `div` attributes. It reads `variant` from the parent, so `"received"` gives a muted pill on the left and `"sent"` a primary one on the right.
+Render `<ChatTypingIndicator />` inside its own `ChatBubble` while you wait for a reply, and unmount it when the message arrives. It takes no props beyond standard `div` attributes. It reads `variant` from the parent, so `"received"` gives a gray pill on the left and `"sent"` a primary one on the right.
 
 ## How do I change the colour of sent messages in ChatMessage?
 
-Set `color` on `ChatMessage` inside a `ChatBubble variant="sent"`. Choose `"primary"` (the default, which follows your theme), `"blue"`, `"indigo"`, `"rose"`, `"emerald"` or `"lavender"`, or pass a hex string such as `"#7c3aed"`. Received messages ignore `color` and always use the muted surface.
+Set `color` on `ChatMessage` inside a `ChatBubble variant="sent"`. Choose `"primary"` (the default, which follows your theme), `"blue"`, `"indigo"`, `"rose"`, `"emerald"` or `"lavender"`, or pass a hex string such as `"#7c3aed"`. Received messages ignore `color` and always use the soft gray well.
 
 ## Why does ChatMessage throw "must be used within a ChatBubble root"?
 
@@ -312,7 +318,7 @@ Set `color` on `ChatMessage` inside a `ChatBubble variant="sent"`. Choose `"prim
 
 ## What happens when a ChatAvatar image fails to load?
 
-`ChatAvatar` shows the required `fallback` text, such as initials, in a round muted tile whenever `src` is missing or the image errors. It also checks on mount for an image that failed before hydration, so server-rendered pages still fall back. Changing `src` gives the new image a fresh attempt.
+`ChatAvatar` shows the required `fallback` text, such as initials, on a round tile in a stable colour per name whenever `src` is missing or the image errors. It also checks on mount for an image that failed before hydration, so server-rendered pages still fall back. Changing `src` gives the new image a fresh attempt.
 
 ---
 

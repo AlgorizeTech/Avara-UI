@@ -2,8 +2,8 @@
 
 This directory contains auto-generated Markdown versions of all MDX documentation pages.
 
-**Generated at:** 2026-11-29T14:40:21.549Z
-**Total files:** 357
+**Generated at:** 2026-11-30T14:20:06.693Z
+**Total files:** 355
 
 ## Available Files
 
@@ -53,7 +53,6 @@ This directory contains auto-generated Markdown versions of all MDX documentatio
 - [nextjs/counter-section](/docs-md/nextjs-counter-section.md) - Source: `[framework]\counter-section\page.mdx`
 - [nextjs/cta-section](/docs-md/nextjs-cta-section.md) - Source: `[framework]\cta-section\page.mdx`
 - [nextjs/cursor-animation](/docs-md/nextjs-cursor-animation.md) - Source: `[framework]\cursor-animation\page.mdx`
-- [nextjs/curved-carousel](/docs-md/nextjs-curved-carousel.md) - Source: `[framework]\curved-carousel\page.mdx`
 - [nextjs/custom-code-block](/docs-md/nextjs-custom-code-block.md) - Source: `[framework]\custom-code-block\page.mdx`
 - [nextjs/dashboard](/docs-md/nextjs-dashboard.md) - Source: `[framework]\dashboard\page.mdx`
 - [nextjs/data-flow](/docs-md/nextjs-data-flow.md) - Source: `[framework]\data-flow\page.mdx`
@@ -153,12 +152,12 @@ This directory contains auto-generated Markdown versions of all MDX documentatio
 - [nextjs/split-flap](/docs-md/nextjs-split-flap.md) - Source: `[framework]\split-flap\page.mdx`
 - [nextjs/split-scroll-stepper](/docs-md/nextjs-split-scroll-stepper.md) - Source: `[framework]\split-scroll-stepper\page.mdx`
 - [nextjs/split-stepper](/docs-md/nextjs-split-stepper.md) - Source: `[framework]\split-stepper\page.mdx`
-- [nextjs/squircle-carousel](/docs-md/nextjs-squircle-carousel.md) - Source: `[framework]\squircle-carousel\page.mdx`
 - [nextjs/stepper](/docs-md/nextjs-stepper.md) - Source: `[framework]\stepper\page.mdx`
 - [nextjs/support-dashboard](/docs-md/nextjs-support-dashboard.md) - Source: `[framework]\support-dashboard\page.mdx`
 - [nextjs/table](/docs-md/nextjs-table.md) - Source: `[framework]\table\page.mdx`
 - [nextjs/table-of-contents](/docs-md/nextjs-table-of-contents.md) - Source: `[framework]\table-of-contents\page.mdx`
 - [nextjs/tech-stack](/docs-md/nextjs-tech-stack.md) - Source: `[framework]\tech-stack\page.mdx`
+- [nextjs/templates/homio](/docs-md/nextjs-templates-homio.md) - Source: `[framework]\templates\homio\page.mdx`
 - [nextjs/templates/mailora](/docs-md/nextjs-templates-mailora.md) - Source: `[framework]\templates\mailora\page.mdx`
 - [nextjs/templates/veloce](/docs-md/nextjs-templates-veloce.md) - Source: `[framework]\templates\veloce\page.mdx`
 - [nextjs/terminal](/docs-md/nextjs-terminal.md) - Source: `[framework]\terminal\page.mdx`
@@ -231,7 +230,6 @@ This directory contains auto-generated Markdown versions of all MDX documentatio
 - [reactjs/counter-section](/docs-md/reactjs-counter-section.md) - Source: `[framework]\counter-section\page.mdx`
 - [reactjs/cta-section](/docs-md/reactjs-cta-section.md) - Source: `[framework]\cta-section\page.mdx`
 - [reactjs/cursor-animation](/docs-md/reactjs-cursor-animation.md) - Source: `[framework]\cursor-animation\page.mdx`
-- [reactjs/curved-carousel](/docs-md/reactjs-curved-carousel.md) - Source: `[framework]\curved-carousel\page.mdx`
 - [reactjs/custom-code-block](/docs-md/reactjs-custom-code-block.md) - Source: `[framework]\custom-code-block\page.mdx`
 - [reactjs/dashboard](/docs-md/reactjs-dashboard.md) - Source: `[framework]\dashboard\page.mdx`
 - [reactjs/data-flow](/docs-md/reactjs-data-flow.md) - Source: `[framework]\data-flow\page.mdx`
@@ -331,12 +329,12 @@ This directory contains auto-generated Markdown versions of all MDX documentatio
 - [reactjs/split-flap](/docs-md/reactjs-split-flap.md) - Source: `[framework]\split-flap\page.mdx`
 - [reactjs/split-scroll-stepper](/docs-md/reactjs-split-scroll-stepper.md) - Source: `[framework]\split-scroll-stepper\page.mdx`
 - [reactjs/split-stepper](/docs-md/reactjs-split-stepper.md) - Source: `[framework]\split-stepper\page.mdx`
-- [reactjs/squircle-carousel](/docs-md/reactjs-squircle-carousel.md) - Source: `[framework]\squircle-carousel\page.mdx`
 - [reactjs/stepper](/docs-md/reactjs-stepper.md) - Source: `[framework]\stepper\page.mdx`
 - [reactjs/support-dashboard](/docs-md/reactjs-support-dashboard.md) - Source: `[framework]\support-dashboard\page.mdx`
 - [reactjs/table](/docs-md/reactjs-table.md) - Source: `[framework]\table\page.mdx`
 - [reactjs/table-of-contents](/docs-md/reactjs-table-of-contents.md) - Source: `[framework]\table-of-contents\page.mdx`
 - [reactjs/tech-stack](/docs-md/reactjs-tech-stack.md) - Source: `[framework]\tech-stack\page.mdx`
+- [reactjs/templates/homio](/docs-md/reactjs-templates-homio.md) - Source: `[framework]\templates\homio\page.mdx`
 - [reactjs/templates/mailora](/docs-md/reactjs-templates-mailora.md) - Source: `[framework]\templates\mailora\page.mdx`
 - [reactjs/templates/veloce](/docs-md/reactjs-templates-veloce.md) - Source: `[framework]\templates\veloce\page.mdx`
 - [reactjs/terminal](/docs-md/reactjs-terminal.md) - Source: `[framework]\terminal\page.mdx`

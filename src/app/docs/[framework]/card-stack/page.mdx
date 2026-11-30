@@ -8,7 +8,7 @@ import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 
 # Shadcn Card Stack
 
-A layered card deck (`CardStack`) with drag-to-discard swipes, previous and next buttons, optional looping, and a choice of GSAP or Motion builds.
+A layered card deck (`CardStack`) with drag-to-discard swipes, previous and next buttons, optional looping, a three-card looping fan, and a choice of GSAP or Motion builds.
 
 export const usageSwipe = `"use client";
 
@@ -273,6 +273,22 @@ export default function InfiniteLoopDemo() {
 }
 `;
 
+export const usageFan = `"use client";
+
+import { CardStack, type CardStackItem } from "@/components/custom/blocks/CardStackBlock";
+
+const APPS: CardStackItem[] = [
+  { id: "design-forge", title: "DesignForge", description: "AI-powered vector tools for UI designers.", category: "Design", date: "2d ago" },
+  { id: "dev-pulse", title: "DevPulse", description: "Real-time deployment monitors and alerts.", category: "Developer Tools", date: "3d ago" },
+  { id: "draft-craft", title: "DraftCraft", description: "Collaborative markdown workspace.", category: "Writing", date: "4d ago" },
+  { id: "echo-feed", title: "EchoFeed", description: "Minimalist reader with smart RSS filters.", category: "News", date: "5d ago" },
+];
+
+export default function FanDemo() {
+  return <CardStack items={APPS} layout="fan" />;
+}
+`;
+
 <ExampleShowcase headingLevel={2}
   name="card-stack"
   colorControl={false}
@@ -302,7 +318,7 @@ export default function InfiniteLoopDemo() {
       props: { example: "swipe", swipeToDismiss: true, showHeader: false },
       usage: usageSwipe,
       code: extractMotionCode("src/components/custom/blocks/CardStackBlock.tsx"),
-      minHeight: 400,
+      minHeight: 420,
     },
     {
       title: "Infinite Loop",
@@ -321,7 +337,7 @@ export default function InfiniteLoopDemo() {
       ],
       props: { example: "loop", loop: true, showHeader: false },
       usage: usageLoop,
-      minHeight: 400,
+      minHeight: 420,
     },
     {
       title: "With navigation buttons",
@@ -356,6 +372,25 @@ export default function InfiniteLoopDemo() {
       usage: usageLeft,
       minHeight: 460,
     },
+    {
+      title: "Fan Loop",
+      description: "Three cards at once, the front one large between two tilted ones. It loops forever and moves on by itself.",
+      propNotes: [
+        {
+          prop: "layout",
+          value: "\"fan\"",
+          effect: "shows the front card between two smaller tilted cards and loops without end.",
+        },
+        {
+          prop: "autoPlay",
+          value: "true",
+          effect: "advances every 3.2 s, and pauses on hover and focus.",
+        },
+      ],
+      props: { example: "fan" },
+      usage: usageFan,
+      minHeight: 420,
+    },
   ]}
 />
 
@@ -385,6 +420,7 @@ export default function InfiniteLoopDemo() {
 - Named exports: `CardStack`, `type CardStackItem` from `@/components/custom/blocks/CardStackBlock`; there is also a default export. The GSAP build (`card-stack`) and the Motion twin (`card-stack-motion`) install to the same path, so add only one
 - Every `CardStackItem` needs a unique `id` and a `title`; `description`, `category`, `date`, `meta`, `icon` (a node or an image URL string) and `href` are optional
 - Set `loop={true}` for infinite cycling; without `loop`, the final card stays pinned unless `canDismissLastCard` is true
+- `layout="fan"` is a looping three-card variant with `autoPlay`; its cards are the same size and carry the same content as stack cards
 - `renderCard` receives `(item, offset, isTop)`, where `offset` is 0 for the front card and grows toward the back
 - Cards have a fixed height (about 210px) and clip overflow, so keep custom content short
 - `swipeToDismiss` is off by default, so the deck only moves from the header buttons until you enable it
@@ -457,6 +493,24 @@ export default function InfiniteLoopDemo() {
         <td><code>boolean</code></td>
         <td><code>false</code></td>
         <td>Whether buttons and swipes wrap around continuously or stop at the ends.</td>
+      </tr>
+      <tr>
+        <td><code>layout</code></td>
+        <td><code>"stack" | "fan"</code></td>
+        <td><code>"stack"</code></td>
+        <td><code>"fan"</code> shows three cards at once, the front one large between two tilted ones, and always loops. <code>swipeToDismiss</code> is ignored. Cards are the same size as in the stack; clicking a side card brings it forward.</td>
+      </tr>
+      <tr>
+        <td><code>autoPlay</code></td>
+        <td><code>boolean</code></td>
+        <td><code>true</code></td>
+        <td>Fan layout only. Advances to the next card on a timer. It pauses while the pointer or focus is on the stack, while it is off screen, and under <code>prefers-reduced-motion</code>.</td>
+      </tr>
+      <tr>
+        <td><code>autoPlayInterval</code></td>
+        <td><code>number</code></td>
+        <td><code>3200</code></td>
+        <td>Fan layout only. Milliseconds between automatic advances.</td>
       </tr>
       <tr>
         <td><code>defaultIndex</code></td>

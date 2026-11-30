@@ -3,7 +3,7 @@
   "name": "brand-bridge-core-stack-hub",
   "type": "registry:block",
   "title": "Brand Bridge — Core Stack Hub",
-  "description": "Six-integration workspace card with autoplay wiring, magnetic gradient curves, glowing comets, and a reactive particle field.",
+  "description": "Six integrations that wire themselves in one by one, then respond to the pointer.",
   "dependencies": [
     "tw-animate-css"
   ],
