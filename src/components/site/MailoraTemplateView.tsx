@@ -1,7 +1,9 @@
 "use client";
 
 import React, { useEffect, useId, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
+import type { DataPoint } from "@/components/custom/blocks/DataMapsBlock";
 import { RadioIcon } from "@/components/ui/radio-icon";
 import type { RadarIconHandle } from "@/components/ui/radar-icon";
 import { MailIcon, type MailIconHandle } from "@/components/ui/mail-icon";
@@ -27,6 +29,8 @@ import { PieChartIcon } from "@/components/ui/pie-chart-icon";
 import { BarChartIcon } from "@/components/ui/bar-chart-icon";
 import { CloudCogIcon } from "@/components/ui/cloud-cog-icon";
 import { PlayIcon } from "@/components/ui/play-icon";
+import { MonitorIcon } from "@/components/ui/monitor-icon";
+import { SmartphoneIcon } from "@/components/ui/smartphone-icon";
 import {
   ArrowRight,
   ArrowUp,
@@ -58,6 +62,198 @@ import {
 } from "lucide-react";
 import { TemplatePage, type TemplatePreviewTab } from "@/components/site/TemplatePage";
 import { cn } from "@/lib/utils";
+
+function AnimatedTransactionalIcon({
+  size = 15,
+  prefersReducedMotion,
+}: {
+  size?: number;
+  prefersReducedMotion: boolean | null;
+}) {
+  const drawTransition = {
+    duration: 1.8,
+    repeat: Infinity,
+    repeatDelay: 0.35,
+    ease: "easeInOut" as const,
+  };
+
+  return (
+    <span className="inline-flex items-center justify-center text-emerald-500">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width={size}
+        height={size}
+        viewBox="0 0 24 24"
+        fill="none"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <g stroke="currentColor" opacity={0.4}>
+          <path
+            d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"
+            fill="currentColor"
+            fillOpacity={0.18}
+          />
+        </g>
+        {!prefersReducedMotion && (
+          <motion.path
+            d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"
+            stroke="currentColor"
+            initial={{ pathLength: 0, opacity: 0.4 }}
+            animate={{ pathLength: [0, 1, 0], opacity: [0.4, 1, 0.25] }}
+            transition={drawTransition}
+          />
+        )}
+      </svg>
+    </span>
+  );
+}
+
+function AnimatedNewsletterIcon({
+  size = 15,
+  prefersReducedMotion,
+}: {
+  size?: number;
+  prefersReducedMotion: boolean | null;
+}) {
+  const drawTransition = {
+    duration: 1.8,
+    repeat: Infinity,
+    repeatDelay: 0.35,
+    ease: "easeInOut" as const,
+  };
+
+  return (
+    <span className="inline-flex items-center justify-center text-primary">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width={size}
+        height={size}
+        viewBox="0 0 24 24"
+        fill="none"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <g stroke="currentColor" opacity={0.4}>
+          <path
+            d="M15 18h-5"
+          />
+          <path d="M18 14h-8" />
+          <path
+            d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2"
+            fill="currentColor"
+            fillOpacity={0.14}
+          />
+          <rect width="8" height="4" x="10" y="6" rx="1" />
+        </g>
+        {!prefersReducedMotion && (
+          <g stroke="currentColor">
+            <motion.path
+              d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2"
+              initial={{ pathLength: 0, opacity: 0.4 }}
+              animate={{ pathLength: [0, 1, 0], opacity: [0.4, 1, 0.25] }}
+              transition={drawTransition}
+            />
+            <motion.rect
+              width="8"
+              height="4"
+              x="10"
+              y="6"
+              rx="1"
+              initial={{ pathLength: 0, opacity: 0.4 }}
+              animate={{ pathLength: [0, 1, 0], opacity: [0.4, 1, 0.25] }}
+              transition={{ ...drawTransition, delay: 0.15 }}
+            />
+            <motion.path
+              d="M18 14h-8"
+              initial={{ pathLength: 0, opacity: 0.4 }}
+              animate={{ pathLength: [0, 1, 0], opacity: [0.4, 1, 0.25] }}
+              transition={{ ...drawTransition, delay: 0.25 }}
+            />
+            <motion.path
+              d="M15 18h-5"
+              initial={{ pathLength: 0, opacity: 0.4 }}
+              animate={{ pathLength: [0, 1, 0], opacity: [0.4, 1, 0.25] }}
+              transition={{ ...drawTransition, delay: 0.35 }}
+            />
+          </g>
+        )}
+      </svg>
+    </span>
+  );
+}
+
+const MailoraDataMaps = dynamic(
+  () => import("@/components/custom/blocks/DataMapsBlock").then((m) => m.DataMaps),
+  { ssr: false },
+);
+
+const MAILORA_MAP_DATA: DataPoint[] = [
+  {
+    id: "USA",
+    name: "United States",
+    flag: "🇺🇸",
+    active: 11.2,
+    activeTrend: "up",
+    new: 0.5,
+    newTrend: "up",
+    color: "var(--primary)",
+  },
+  {
+    id: "BRA",
+    name: "Brazil",
+    flag: "🇧🇷",
+    active: 5.1,
+    activeTrend: "up",
+    new: 0.2,
+    newTrend: "down",
+    color: "var(--primary)",
+  },
+  {
+    id: "GBR",
+    name: "United Kingdom",
+    flag: "🇬🇧",
+    active: 2.8,
+    activeTrend: "up",
+    new: 0.05,
+    newTrend: "up",
+    color: "var(--primary)",
+  },
+  {
+    id: "DEU",
+    name: "Germany",
+    flag: "🇩🇪",
+    active: 3.4,
+    activeTrend: "up",
+    new: 0.1,
+    newTrend: "up",
+    color: "var(--primary)",
+  },
+  {
+    id: "IND",
+    name: "India",
+    flag: "🇮🇳",
+    active: 8.4,
+    activeTrend: "up",
+    new: 0.3,
+    newTrend: "up",
+    color: "var(--primary)",
+  },
+  {
+    id: "CHN",
+    name: "China",
+    flag: "🇨🇳",
+    active: 13.7,
+    activeTrend: "up",
+    new: 0.1,
+    newTrend: "down",
+    color: "var(--primary)",
+  },
+];
 
 function AnimatedMailLogo({
   prefersReducedMotion,
@@ -1275,7 +1471,13 @@ function MailoraHeroPreview({
                 >
                   {[
                     {
-                      symbol: "⌘",
+                      icon: (
+                        <MonitorIcon
+                          size={15}
+                          isAnimated={!prefersReducedMotion}
+                        />
+                      ),
+                      iconClassName: "text-emerald-500",
                       label: "Desktop",
                       amount: 18920,
                       deltaPrefix: "+",
@@ -1283,7 +1485,13 @@ function MailoraHeroPreview({
                       positive: true,
                     },
                     {
-                      symbol: "◎",
+                      icon: (
+                        <SmartphoneIcon
+                          size={15}
+                          isAnimated={!prefersReducedMotion}
+                        />
+                      ),
+                      iconClassName: "text-primary",
                       label: "Mobile",
                       amount: 9530,
                       deltaPrefix: "-",
@@ -1298,11 +1506,11 @@ function MailoraHeroPreview({
                       <div className="flex items-center gap-2">
                         <span
                           className={cn(
-                            "text-[13px] font-medium",
-                            isDark ? "text-zinc-400" : "text-zinc-500",
+                            "flex items-center justify-center",
+                            row.iconClassName,
                           )}
                         >
-                          {row.symbol}
+                          {row.icon}
                         </span>
                         <span
                           className={cn(
@@ -1342,104 +1550,60 @@ function MailoraHeroPreview({
                 </div>
               </div>
 
-              {/* World Map Preview */}
+              {/* World Map Preview (DataMaps Dots Variant) */}
               <div
+                onMouseDownCapture={(e) => e.stopPropagation()}
+                onPointerDownCapture={(e) => e.stopPropagation()}
+                onTouchStartCapture={(e) => e.stopPropagation()}
                 className={cn(
-                  "relative mt-4 h-36 @sm:h-40 w-full overflow-hidden rounded-xl",
+                  "mailora-dot-map relative mt-4 h-44 @sm:h-48 w-full overflow-hidden rounded-xl",
                   isDark ? "bg-white/[0.03]" : "bg-[#F8F8F8]",
                 )}
               >
-                <svg
-                  viewBox="0 0 360 170"
-                  className="h-full w-full"
-                  aria-hidden
-                >
-                  {/* Base continents */}
-                  <g
-                    className={
-                      isDark ? "fill-white/[0.12]" : "fill-zinc-200/90"
+                <style>{`
+                  .mailora-dot-map .leaflet-grab,
+                  .mailora-dot-map .leaflet-dragging .leaflet-grab {
+                    cursor: default !important;
+                  }
+                  .mailora-dot-map .map-pulse-dot::after {
+                    box-shadow: none !important;
+                    background-color: var(--pulse-color, var(--primary));
+                    will-change: transform, opacity;
+                    animation: mailora-map-pulse 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite !important;
+                  }
+                  @keyframes mailora-map-pulse {
+                    0% {
+                      transform: translate(-50%, -50%) scale(1);
+                      opacity: 0.7;
                     }
-                  >
-                    {/* North America */}
-                    <path d="M25 28 L64 20 L102 26 L112 42 L95 54 L86 72 L70 84 L58 76 L48 56 L30 46 Z" />
-                    {/* Greenland */}
-                    <path d="M114 14 L142 12 L138 30 L118 32 Z" />
-                    {/* South America */}
-                    <path d="M84 94 L106 98 L118 118 L108 148 L92 158 L84 134 L78 112 Z" />
-                    {/* Europe */}
-                    <path d="M162 28 L198 22 L212 38 L196 52 L170 50 L158 40 Z" />
-                    {/* Africa */}
-                    <path d="M160 62 L198 60 L218 82 L208 118 L188 138 L174 118 L162 88 Z" />
-                    {/* Asia */}
-                    <path d="M210 24 L276 20 L318 36 L328 58 L302 74 L276 88 L244 82 L222 66 L208 46 Z" />
-                    {/* Australia */}
-                    <path d="M286 114 L322 112 L330 134 L310 146 L288 136 Z" />
-                  </g>
-
-                  {/* Highlighted Regions: Alaska/US + Turkey + Japan */}
-                  <path
-                    d="M28 32 L46 28 L42 42 L26 42 Z"
-                    className="fill-primary"
-                  />
-                  <path
-                    d="M46 50 L86 52 L82 68 L58 70 L46 60 Z"
-                    className="fill-primary"
-                  />
-                  <path
-                    d="M198 52 L214 52 L212 60 L196 58 Z"
-                    className="fill-primary"
-                  />
-                  <path
-                    d="M312 52 L322 48 L320 62 L310 62 Z"
-                    className="fill-primary"
-                  />
-                </svg>
-
-                {/* Floating Country Pins */}
-                <motion.div
-                  animate={prefersReducedMotion ? undefined : { y: [0, -2.5, 0] }}
-                  transition={
-                    prefersReducedMotion
-                      ? undefined
-                      : { duration: 3.2, repeat: Infinity, ease: "easeInOut" }
+                    75% {
+                      transform: translate(-50%, -50%) scale(3.6);
+                      opacity: 0;
+                    }
+                    100% {
+                      transform: translate(-50%, -50%) scale(3.6);
+                      opacity: 0;
+                    }
                   }
-                  className={cn(
-                    "absolute left-[50%] top-[44%] -translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[9px] font-medium shadow-sm",
-                    isDark
-                      ? "bg-[#1B1F2C] text-zinc-100 border border-white/10"
-                      : "bg-white text-zinc-800 border border-zinc-100",
-                  )}
-                >
-                  <span className="flex size-3 items-center justify-center rounded-full bg-[#E11D48] text-[6px] text-white">
-                    ☾
-                  </span>
-                  <span>Germany</span>
-                </motion.div>
-
-                <motion.div
-                  animate={prefersReducedMotion ? undefined : { y: [0, -2.5, 0] }}
-                  transition={
-                    prefersReducedMotion
-                      ? undefined
-                      : {
-                          duration: 3.2,
-                          delay: 0.7,
-                          repeat: Infinity,
-                          ease: "easeInOut",
-                        }
+                  @media (prefers-reduced-motion: reduce) {
+                    .mailora-dot-map .map-pulse-dot::after {
+                      animation: none !important;
+                      opacity: 0;
+                    }
                   }
-                  className={cn(
-                    "absolute right-3 top-[54%] inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[9px] font-medium shadow-sm",
-                    isDark
-                      ? "bg-[#1B1F2C] text-zinc-100 border border-white/10"
-                      : "bg-white text-zinc-800 border border-zinc-100",
-                  )}
-                >
-                  <span className="flex size-3 items-center justify-center rounded-full bg-zinc-100">
-                    <span className="size-1.5 rounded-full bg-[#E11D48]" />
-                  </span>
-                  <span>Singapore</span>
-                </motion.div>
+                `}</style>
+                <MailoraDataMaps
+                  variant="dots"
+                  dataPoints={MAILORA_MAP_DATA}
+                  zoom={1}
+                  minZoom={0}
+                  center={[12, 5]}
+                  zoomable={false}
+                  scrollWheelZoom={false}
+                  highlightColor="var(--primary)"
+                  mapId="mailora-dots-map"
+                  className="h-full w-full min-h-0 sm:min-h-0"
+                />
               </div>
             </motion.div>
 
@@ -2584,14 +2748,24 @@ function MailoraHeroPreview({
                 >
                   {[
                     {
-                      icon: Globe,
+                      icon: (
+                        <AnimatedTransactionalIcon
+                          size={15}
+                          prefersReducedMotion={prefersReducedMotion}
+                        />
+                      ),
                       label: "Transactional",
                       amount: 78240,
                       delta: 9.1,
                       positive: true,
                     },
                     {
-                      icon: Home,
+                      icon: (
+                        <AnimatedNewsletterIcon
+                          size={15}
+                          prefersReducedMotion={prefersReducedMotion}
+                        />
+                      ),
                       label: "Newsletter",
                       amount: 48240,
                       delta: 3.4,
@@ -2603,13 +2777,7 @@ function MailoraHeroPreview({
                       className="flex items-center justify-between py-2.5 text-[11.5px]"
                     >
                       <div className="flex items-center gap-2">
-                        <row.icon
-                          className={cn(
-                            "size-3.5",
-                            isDark ? "text-zinc-400" : "text-zinc-500",
-                          )}
-                          aria-hidden
-                        />
+                        {row.icon}
                         <span
                           className={cn(
                             "font-medium",
