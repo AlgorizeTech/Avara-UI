@@ -327,7 +327,7 @@ export default function FlowGalleryVerticalDownDemo() {
 **When not to use**
 
 - A fixed grid of screenshots: use [Image Wall](https://avaraui.com/docs/reactjs/image-wall)
-- A single-row horizontal slider: use [Squircle Carousel](https://avaraui.com/docs/reactjs/squircle-carousel)
+- A single-row horizontal slider: use [Squircle Carousel](https://avaraui.com/docs/reactjs/carousel)
 
 **Agent notes**
 
@@ -351,7 +351,7 @@ export default function FlowGalleryVerticalDownDemo() {
 
 ## Works with other components
 
-Combine `FlowGallery` with [Image Wall](https://avaraui.com/docs/reactjs/image-wall) for 3D camera-panning photo walls, [Squircle Carousel](https://avaraui.com/docs/reactjs/squircle-carousel) for masked tile carousels, and [Marquee](https://avaraui.com/docs/reactjs/marquee) for linear infinite strips.
+Combine `FlowGallery` with [Image Wall](https://avaraui.com/docs/reactjs/image-wall) for 3D camera-panning photo walls, [Squircle Carousel](https://avaraui.com/docs/reactjs/carousel) for masked tile carousels, and [Marquee](https://avaraui.com/docs/reactjs/marquee) for linear infinite strips.
 
 ## What image size should I use for FlowGallery?
 

@@ -85,76 +85,9 @@ export default function Messages() {
 }
 ```
 
-## Minimal
-
-- Set `variant="minimal"` and the chat becomes two cards instead of one: the contact list on the left and the thread on the right, each a bordered card with a gap between them and nothing drawn around them — so it sits on a page as two panels rather than one big box.
-
-```tsx
-import ChatApp, { type Contact, type CurrentUser } from "@/components/custom/blocks/Chat";
-
-const currentUser: CurrentUser = {
-  avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790148864/80-1-1790148865111.jpg",
-  status: "online",
-};
-
-const contactsData: Contact[] = [
-  {
-    id: 1,
-    name: "Felecia Rower",
-    message: "I will purchase it for sure. 👍",
-    date: "Mar 13",
-    unread: 1,
-    status: "offline",
-    avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790148865/80-1790148865113.jpg",
-  },
-  {
-    // No `avatar`? `initials` + `color` render the fallback tile instead.
-    id: 2,
-    name: "Adalberto Granzin",
-    message: "If it takes long you can mail me a...",
-    date: "Mar 12",
-    unread: 0,
-    status: "offline",
-    initials: "AG",
-    color: "bg-blue-100 text-blue-600 dark:bg-blue-900/40 dark:text-blue-400",
-  },
-  {
-    id: 3,
-    name: "Zenia Jacobs",
-    message: "Thank you, looking forward to it.",
-    date: "Dec 13",
-    unread: 0,
-    status: "online",
-    initials: "ZJ",
-    color: "bg-red-100 text-red-600 dark:bg-red-900/40 dark:text-red-400",
-  },
-  {
-    id: 4,
-    name: "Miguel Guelff",
-    message: "Can we schedule a meeting for tomorrow?",
-    date: "Dec 11",
-    unread: 0,
-    status: "online",
-    avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790148865/80-3-1790148865112.jpg",
-  },
-];
-
-export default function MinimalChat() {
-  // Two cards instead of one: the contact list and the thread are separate
-  // bordered cards with a gap between them, sitting directly on the page.
-  return (
-    <ChatApp
-      variant="minimal"
-      currentUser={currentUser}
-      contactsData={contactsData}
-    />
-  );
-}
-```
-
 ## Glass
 
-- Set `variant="glass"` for translucent panels with backdrop blur — it needs a colourful backdrop behind it to read.
+- Set `variant="glass"` for a frosted panel with backdrop blur. The tint is dense enough that text stays readable over any backdrop, light or dark.
 - `color="rose"` tints the accents against that backdrop.
 
 ```tsx
@@ -209,7 +142,7 @@ const contactsData: Contact[] = [
 
 export default function GlassChat() {
   return (
-    // `glass` is translucent by design — give it a background image or rich pattern to sit on.
+    // `glass` is a frosted panel — give it a background image or rich pattern to sit on.
     <div
       className="p-8 rounded-2xl bg-cover bg-center"
       style={{
@@ -309,7 +242,7 @@ export default function LiquidGlassChat() {
 
 **What it is.** **Shadcn Chat Application** is a self-contained two-pane messenger UI, exported as `ChatApp` from `Chat.tsx`, with contact search, an All and Online filter, unread badges, a simulated typing reply, auto-scrolling, and mobile drawer navigation.
 
-**How it is built.** Pass `contactsData` and `currentUser` to `ChatApp`. Conversation switching, search filtering, and message state live in the component, with no backend, across the `"default"`, `"minimal"`, `"glass"` and `"liquid-glass"` shells. It installs only `lucide-react`, has no `next/*` imports, and is a fixed 750px tall.
+**How it is built.** Pass `contactsData` and `currentUser` to `ChatApp`. Conversation switching, search filtering, and message state live in the component, with no backend, across the `"default"`, `"minimal"`, `"glass"` and `"liquid-glass"` shells. It uses the library's animated icons, has no `next/*` imports, and is a fixed 750px tall.
 
 **When to use it.** Use it for team messaging apps, customer support inboxes, creator DMs, and collaborative SaaS workspaces.
 
@@ -334,9 +267,9 @@ export default function LiquidGlassChat() {
 - Includes contact search filtering, unread count badges, simulated typing indicators, and responsive mobile drawer collapse.
 - Changing `variant` updates only the visual shell while keeping conversation state identical.
 
-**Ask before you pick.** This page has 4 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+**Ask before you pick.** This page has 3 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
 
-All 4 options as live previews: https://avaraui.com/view/chat
+All 3 options as live previews: https://avaraui.com/view/chat
 
 **When to use it.** A self-contained chat interface with a contact list, search, simulated replies, unread badges and a mobile drawer, in four shells: the default two-pane layout, a two-card minimal one, frosted glass and liquid glass.
 
@@ -348,9 +281,9 @@ All 4 options as live previews: https://avaraui.com/view/chat
 
 - All four are looks of the one `chat` item: install it once and set `variant` from the index.
 - `variant` changes only the shell; the conversation behaviour is the same in each.
-- `glass` and `liquid-glass` need a colourful or photographic backdrop behind them to read.
+- `glass` and `liquid-glass` are made to sit over a photo or colourful backdrop; both keep their text readable on it.
 
-### The 4 variants
+### The 3 variants
 
 1. **Default** (`default`): The two-pane layout: the contact list beside the thread, collapsing to a drawer on narrow screens.
    - Live: https://avaraui.com/view/chat/default
@@ -360,15 +293,7 @@ All 4 options as live previews: https://avaraui.com/view/chat
    - Install: `npx shadcn@latest add @avara-ui/chat`
    - Set these props: `{"variant":"default"}`
    - Docs: https://avaraui.com/docs/nextjs/chat#chat-application
-2. **Minimal** (`minimal`): Two bordered cards with a gap between them: the contact list on the left and the thread on the right.
-   - Live: https://avaraui.com/view/chat/minimal
-   - Best for: a dashboard where the chat sits among other cards
-   - Avoid if: you want a single unified shell
-   - Traits: two separate cards, gap between the panes
-   - Install: `npx shadcn@latest add @avara-ui/chat`
-   - Set these props: `{"variant":"minimal"}`
-   - Docs: https://avaraui.com/docs/nextjs/chat#minimal
-3. **Glass** (`glass`): Translucent panels with backdrop blur.
+2. **Glass** (`glass`): Translucent panels with backdrop blur.
    - Live: https://avaraui.com/view/chat/glass
    - Best for: a chat over a colourful or photographic background
    - Avoid if: the backdrop is plain, since there is nothing to blur
@@ -376,7 +301,7 @@ All 4 options as live previews: https://avaraui.com/view/chat
    - Install: `npx shadcn@latest add @avara-ui/chat`
    - Set these props: `{"variant":"glass"}`
    - Docs: https://avaraui.com/docs/nextjs/chat#glass
-4. **Liquid glass** (`liquid-glass`): Liquid-glass refraction using SVG displacement mapping, layered specular highlights and fluid reflections.
+3. **Liquid glass** (`liquid-glass`): Liquid-glass refraction using SVG displacement mapping, layered specular highlights and fluid reflections.
    - Live: https://avaraui.com/view/chat/liquid-glass
    - Best for: a showpiece interface over rich imagery
    - Avoid if: the backdrop is plain or you want a restrained look
@@ -391,7 +316,7 @@ All 4 options as live previews: https://avaraui.com/view/chat
 | --- | --- | --- | --- |
 | `currentUser` | `CurrentUser` | Required | Object containing `avatar` (URL), `status` ("online" \| "offline"), and optional `name` for the logged-in user. |
 | `contactsData` | `Contact[]` | Required | Array of objects containing contact info (`id`, `name`, `message`, `date`, `unread`, `status`). Can accept `avatar` URL or fallback `initials` and `color`. |
-| `variant` | `"default" \| "minimal" \| "glass" \| "liquid-glass"` | `"default"` | The shell. `default` is one card with the list and the thread side by side; `minimal` is two separate cards — the list and the thread — with a gap between them and no outer box; `glass` is one translucent card over a photo; `liquid-glass` provides true SVG displacement liquid refraction. |
+| `variant` | `"default" \| "minimal" \| "glass" \| "liquid-glass"` | `"default"` | The shell. `default` is one card with the list and the thread side by side; `minimal` is two separate cards — the list and the thread — with a gap between them and no outer box; `glass` is one frosted card with readable text over a photo; `liquid-glass` provides true SVG displacement liquid refraction. |
 | `color` | `"indigo" \| "rose" \| "emerald" \| "zinc" \| string` | `"primary"` | Applies global color themes to the send button, typing indicators, active contacts, and focus rings. Accepts preset theme names or valid custom hex codes (e.g. `"#00FF00"`). |
 
 ## Works with other components
@@ -404,7 +329,7 @@ Below 640px the contact list becomes a 300px panel that slides over the thread. 
 
 ## Do the `minimal`, `glass` and `liquid-glass` variants change ChatApp props?
 
-No. `variant` only changes the shell styling, so `contactsData`, `currentUser`, search and messaging behave the same. `glass` is translucent and wants a colourful backdrop. `liquid-glass` draws its own refracted background inside the component, so you do not need to render `LiquidGlassSvgFilter` yourself.
+No. `variant` only changes the shell styling, so `contactsData`, `currentUser`, search and messaging behave the same. `glass` is a frosted panel that sets its own text colours, so it stays readable over any backdrop. `liquid-glass` draws its own refracted background inside the component, so you do not need to render `LiquidGlassSvgFilter` yourself.
 
 ## How do I connect ChatApp to a real backend?
 

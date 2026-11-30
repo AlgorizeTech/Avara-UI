@@ -27,7 +27,7 @@ runs on GSAP. Prefer Motion? Many of these also have a
 
 **Cards & Stacks**
 
-- [Card Stack](https://avaraui.com/docs-md/nextjs-card-stack.md): A layered card deck (`CardStack`) with drag-to-discard swipes, previous and next buttons, optional looping, and a choice of GSAP or Motion builds. (Motion build available)
+- [Card Stack](https://avaraui.com/docs-md/nextjs-card-stack.md): A layered card deck (`CardStack`) with drag-to-discard swipes, previous and next buttons, optional looping, a three-card looping fan, and a choice of… (Motion build available)
 - [Draggable Card List](https://avaraui.com/docs-md/nextjs-draggable-card-list.md): A reorderable card list with spring-driven dragging, grip handles and status badges, in GSAP and Motion builds. (Motion build available)
 - [Folder](https://avaraui.com/docs-md/nextjs-folder.md): A tactile folder (`Folder`, `SkeletonCard`) with a 3D frosted-glass pocket, OKLCH color-derived shades, and fanned card previews on hover, tap, or… (Motion build available)
 - [Memories Card](https://avaraui.com/docs-md/nextjs-memories-card.md): An interactive 3D-tilting photo card stack (`MemoriesCard`) with a fanned background deck, drag-to-cycle gestures, and `onCardChange` index tracking. (Motion build available)
@@ -39,7 +39,7 @@ runs on GSAP. Prefer Motion? Many of these also have a
 
 **Media & Carousels**
 
-- [Carousel](https://avaraui.com/docs-md/nextjs-carousel.md): Carousel components for image galleries, hero sections, product wheels and fluid presentations. (Motion build available)
+- [Carousel](https://avaraui.com/docs-md/nextjs-carousel.md): Ask the user to pick one of 11 carousel variants: https://avaraui.com/view/carousel. (Motion build available)
 - [Gallery](https://avaraui.com/docs-md/nextjs-gallery.md): A media gallery with six interactive layouts, from 3D orbit rings and video spheres to a moving bento grid. (Motion build available)
 
 **Apps & Messaging**

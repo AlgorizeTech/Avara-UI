@@ -77,6 +77,7 @@ export const SEARCH_NAMES: Record<string, string> = {
  */
 const DESCRIPTIONS: Record<string, string> = {
   // Leads too vague to say what is on the page; these list its examples.
+  carousel: "Carousel components for React and Tailwind: image slider, hero, 3D deck, radial wheel, curved arc, squircle, photo ring, honeycomb and cascade wall.",
   calendar: "A calendar dashboard with event management, filtering and month, week and day views, in default, minimal, glass and liquid-glass styles.",
   cart: "A shopping cart for online stores in three layouts: a slide-out drawer, a modal and a full cart page.",
   chart: "A custom charting component with bar, line, pie, donut and stacked bar charts, a traffic gauge, visitors by country and metric overview tabs.",
@@ -103,7 +104,6 @@ const DESCRIPTIONS: Record<string, string> = {
   // Leads that run past the snippet length, restated shorter.
   "data-maps": "A React-Leaflet choropleth map for geographic data and user distributions, with no external map tiles. Leaflet loads after mount, so it is SSR safe.",
   "ribbon-drift": "A hero showcase card with two floating marquee ribbons, an animated gradient backdrop, a 3D illustration and a frosted glass promo card.",
-  "brand-bridge": "An interactive integration hub card with two columns of brand tiles, a rotating multi-colour hub ring, magnetic gradient wires, glowing comets and a reactive 2D particle field.",
   "ai-chat": "An AI chat interface with conversation history, typing indicators, editable titles, a model picker, file and @mention tools and voice dictation.",
   "animated-list": "An animated list: items rise and blur in, then fade, glide and reflow as they are added, removed or filtered.",
   "animated-number": "A number that counts up when it scrolls into view, then counts to each new value, with your own formatting.",
@@ -115,7 +115,6 @@ const DESCRIPTIONS: Record<string, string> = {
   "color-picker": "A 360° colour wheel and gradient generator with lightness and opacity sliders, shades and tints, colour harmonies, an angle dial and one-click CSS copy.",
   "component-wall": "A landing hero for a component library: a headline that keeps one word changing, an install command and two actions between two walls of screenshots.",
   "cursor-animation": "A custom cursor component with 10 animation variants, including fluid physics, particle trails, magnetic targeting, spotlight masking and crosshairs.",
-  "curved-carousel": "A full-width 3D curved arc carousel with an auto-sway motion, Motion spring physics, perspective-depth cards and colours from your site theme.",
   dashboard: "An admin dashboard page: totals, a period switch, an overview chart per metric, an activity feed, traffic sources, visitors by country and top authors.",
   "data-flow": "A section showing data sources feeding one central node that fans out to results, with measured connector curves that draw themselves in on scroll.",
   "design-components-folder": "A multi-tab folder showing live AI Chat, Analytics, Auth Form and Terminal components in a desktop window, animated with CSS transitions only.",

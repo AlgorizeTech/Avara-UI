@@ -3,7 +3,7 @@
   "name": "brand-bridge-full-ecosystem-bridge",
   "type": "registry:block",
   "title": "Brand Bridge — Full Ecosystem Bridge",
-  "description": "Eight-integration layout with four brand tiles per column, simultaneous comet pulses, and interactive toggle state.",
+  "description": "Eight integrations, four tiles on each side of the hub.",
   "dependencies": [
     "tw-animate-css"
   ],

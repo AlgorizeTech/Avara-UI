@@ -173,6 +173,37 @@ export function useBlurReveal(ref: RefObject<HTMLElement | null>, enabled = true
   }, [ref, enabled]);
 }
 
+/**
+ * The blur recipe for content that swaps in place: each part rises from 14px
+ * down and out of a 10px blur, `stagger` ms apart after `delay` ms. Nothing is
+ * left on the element afterwards, so no resting `filter` remains. Skipped under
+ * reduced motion. `speed` divides every time (1.5 plays 50% faster).
+ */
+export function blurIn(parts: HTMLElement[], stagger = 55, delay = 0, speed = 1) {
+  if (prefersReducedMotion()) return;
+  parts.forEach((part, i) => {
+    if (typeof part.animate !== "function") return;
+    part.animate(
+      [
+        { opacity: 0, transform: "translateY(14px)", filter: "blur(10px)" },
+        { opacity: 1, transform: "translateY(0)", filter: "blur(0px)" },
+      ],
+      { duration: 450 / speed, delay: (delay + i * stagger) / speed, easing: REVEAL_EASE, fill: "backwards" },
+    );
+  });
+}
+
+/** Blurs the `[data-swap]` parts of `ref` in whenever `key` changes, but not on mount. */
+export function useSwapBlur(ref: RefObject<HTMLElement | null>, key: unknown, delay = 0, speed = 1) {
+  const last = useRef(key);
+  useEffect(() => {
+    if (last.current === key) return;
+    last.current = key;
+    const root = ref.current;
+    if (root) blurIn(Array.from(root.querySelectorAll<HTMLElement>("[data-swap]")), 55, delay, speed);
+  }, [ref, key, delay, speed]);
+}
+
 const PILL_EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
 const PILL_SLIDE = `transform 280ms ${PILL_EASE}, width 280ms ${PILL_EASE}, height 280ms ${PILL_EASE}, opacity 150ms ease`;
 const PILL_FADE = "opacity 150ms ease";

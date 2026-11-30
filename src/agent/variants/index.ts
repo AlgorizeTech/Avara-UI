@@ -33,7 +33,6 @@ import { chat } from "./chat";
 import { calendar } from "./calendar";
 import { email } from "./email";
 import { aiChat } from "./ai-chat";
-import { curvedCarousel } from "./curved-carousel";
 import { dataMaps } from "./data-maps";
 import { draggableCardList } from "./draggable-card-list";
 import { heartSignal } from "./heart-signal";
@@ -114,7 +113,6 @@ export const pageVariants: PageVariants[] = [
   calendar,
   email,
   aiChat,
-  curvedCarousel,
   dataMaps,
   draggableCardList,
   heartSignal,

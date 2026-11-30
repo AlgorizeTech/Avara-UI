@@ -98,11 +98,10 @@ Install the chosen variant's own `install` command from the index. Several looks
 - `cursor-animation`: 11 variants. All live: https://avaraui.com/view/cursor-animation
 - `toast`: 4 variants. All live: https://avaraui.com/view/toast
 - `theme-switcher`: 3 variants. All live: https://avaraui.com/view/theme-switcher
-- `chat`: 4 variants. All live: https://avaraui.com/view/chat
+- `chat`: 3 variants. All live: https://avaraui.com/view/chat
 - `calendar`: 4 variants. All live: https://avaraui.com/view/calendar
 - `email`: 4 variants. All live: https://avaraui.com/view/email
 - `ai-chat`: 5 variants. All live: https://avaraui.com/view/ai-chat
-- `curved-carousel`: 2 variants. All live: https://avaraui.com/view/curved-carousel
 - `data-maps`: 2 variants. All live: https://avaraui.com/view/data-maps
 - `draggable-card-list`: 2 variants. All live: https://avaraui.com/view/draggable-card-list
 - `heart-signal`: 3 variants. All live: https://avaraui.com/view/heart-signal
@@ -131,7 +130,7 @@ Install the chosen variant's own `install` command from the index. Several looks
 - `toggle-group`: 4 variants. All live: https://avaraui.com/view/toggle-group
 - `ribbon-drift`: 2 variants. All live: https://avaraui.com/view/ribbon-drift
 - `alert`: 4 variants. All live: https://avaraui.com/view/alert
-- `carousel`: 6 variants. All live: https://avaraui.com/view/carousel
+- `carousel`: 11 variants. All live: https://avaraui.com/view/carousel
 - `infrastructure-topology`: 2 variants. All live: https://avaraui.com/view/infrastructure-topology
 - `brand-bridge`: 2 variants. All live: https://avaraui.com/view/brand-bridge
 - `profile-card`: 2 variants. All live: https://avaraui.com/view/profile-card

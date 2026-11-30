@@ -6,7 +6,9 @@ url: https://avaraui.com/docs/nextjs/cart
 
 # Shadcn Shopping Cart
 
-A shopping cart with quantity controls, live subtotals, and drawer, modal and page layouts.
+A shopping cart with soft item cards, quantity steppers, checkbox selection and drawer, modal and page layouts.
+
+The preview below is a small shop: press **Add to cart** on a product and it lands in the cart as a new row, or bumps the quantity if it is already there. The buttons are black with white text by default, and the colour picker recolours them the same way it does on Action Buttons.
 
 One `type` prop switches the whole presentation — the cart state, quantity steppers and subtotal math are identical in all three. Leave the first two previews alone for a moment and the bag trigger tilts and rings to invite the click; press it and it squashes, springs back and pushes a ripple out as the panel arrives. Every one of those tweens is skipped under `prefers-reduced-motion: reduce`.
 
@@ -30,8 +32,9 @@ npx shadcn@latest add @avara-ui/cart
 Wait a beat and the bag nudges itself; click it to play the press and the slide-in.
 
 - `type="drawer"` is the default — the panel slides in from the right edge over a blurred overlay.
-- `initialItems` seeds the cart from the parent. The component ships no sample data — without it you get the empty state. Each item is `{ id, name, price, quantity, size?, color?, gradient }`.
-- `color` themes the primary buttons, focus rings, badges and icons. Takes `primary`, `indigo`, `rose`, `emerald`, `zinc` or a hex.
+- `initialItems` seeds the cart from the parent. The component ships no sample data — without it you get the empty state. Each item is `{ id, name, price, quantity, size?, color?, swatch?, image?, gradient? }`.
+- `items` hands the cart to the parent, with `onItemsChange`. An "Add to cart" button anywhere on the page feeds the cart by updating that list.
+- `color` themes the primary buttons, focus rings, badges and icons. The default is black with white text, flipped in dark mode. Takes `primary` (your theme colour), `indigo`, `rose`, `emerald`, `zinc` or a hex.
 
 ```tsx
 import {
@@ -41,36 +44,29 @@ import {
 
 const items: CartItem[] = [
   {
-    id: "1",
-    name: "Signature Heavyweight Tee",
-    price: 45.0,
+    id: "crimson-runner",
+    name: "Crimson Runner",
+    price: 129,
     quantity: 1,
-    size: "L",
-    color: "Onyx Black",
-    gradient: "from-zinc-700 to-black",
+    size: "42",
+    color: "Crimson Red",
+    swatch: "#BC2433",
+    image: "https://example.com/crimson-runner.jpg",
   },
   {
-    id: "2",
-    name: "Everyday Denim Jacket",
-    price: 120.0,
-    quantity: 1,
-    size: "M",
-    color: "Washed Blue",
-    gradient: "from-blue-600 to-indigo-900",
-  },
-  {
-    id: "3",
-    name: "Minimalist Beanie",
-    price: 28.0,
+    id: "violet-court",
+    name: "Violet Court",
+    price: 119,
     quantity: 2,
-    size: "OS",
-    color: "Forest Green",
-    gradient: "from-emerald-500 to-teal-800",
+    size: "41",
+    color: "Vibrant Purple",
+    swatch: "#4A2C81",
+    image: "https://example.com/violet-court.jpg",
   },
 ];
 
 export default function DrawerCart() {
-  return <CartBlock type="drawer" color="primary" initialItems={items} />;
+  return <CartBlock type="drawer" initialItems={items} />;
 }
 ```
 
@@ -86,36 +82,29 @@ import {
 
 const items: CartItem[] = [
   {
-    id: "1",
-    name: "Signature Heavyweight Tee",
-    price: 45.0,
+    id: "crimson-runner",
+    name: "Crimson Runner",
+    price: 129,
     quantity: 1,
-    size: "L",
-    color: "Onyx Black",
-    gradient: "from-zinc-700 to-black",
+    size: "42",
+    color: "Crimson Red",
+    swatch: "#BC2433",
+    image: "https://example.com/crimson-runner.jpg",
   },
   {
-    id: "2",
-    name: "Everyday Denim Jacket",
-    price: 120.0,
-    quantity: 1,
-    size: "M",
-    color: "Washed Blue",
-    gradient: "from-blue-600 to-indigo-900",
-  },
-  {
-    id: "3",
-    name: "Minimalist Beanie",
-    price: 28.0,
+    id: "violet-court",
+    name: "Violet Court",
+    price: 119,
     quantity: 2,
-    size: "OS",
-    color: "Forest Green",
-    gradient: "from-emerald-500 to-teal-800",
+    size: "41",
+    color: "Vibrant Purple",
+    swatch: "#4A2C81",
+    image: "https://example.com/violet-court.jpg",
   },
 ];
 
 export default function ModalCart() {
-  return <CartBlock type="modal" color="primary" initialItems={items} />;
+  return <CartBlock type="modal" initialItems={items} />;
 }
 ```
 
@@ -131,36 +120,29 @@ import {
 
 const items: CartItem[] = [
   {
-    id: "1",
-    name: "Signature Heavyweight Tee",
-    price: 45.0,
+    id: "crimson-runner",
+    name: "Crimson Runner",
+    price: 129,
     quantity: 1,
-    size: "L",
-    color: "Onyx Black",
-    gradient: "from-zinc-700 to-black",
+    size: "42",
+    color: "Crimson Red",
+    swatch: "#BC2433",
+    image: "https://example.com/crimson-runner.jpg",
   },
   {
-    id: "2",
-    name: "Everyday Denim Jacket",
-    price: 120.0,
-    quantity: 1,
-    size: "M",
-    color: "Washed Blue",
-    gradient: "from-blue-600 to-indigo-900",
-  },
-  {
-    id: "3",
-    name: "Minimalist Beanie",
-    price: 28.0,
+    id: "violet-court",
+    name: "Violet Court",
+    price: 119,
     quantity: 2,
-    size: "OS",
-    color: "Forest Green",
-    gradient: "from-emerald-500 to-teal-800",
+    size: "41",
+    color: "Vibrant Purple",
+    swatch: "#4A2C81",
+    image: "https://example.com/violet-court.jpg",
   },
 ];
 
 export default function CartPage() {
-  return <CartBlock type="page" color="primary" initialItems={items} />;
+  return <CartBlock type="page" initialItems={items} />;
 }
 ```
 
@@ -168,7 +150,7 @@ export default function CartPage() {
 
 **What it is.** **Shadcn Shopping Cart** (`CartBlock`) is an e-commerce cart component with built-in quantity controls, item removal, live subtotal math, and three layouts: `"drawer"`, `"modal"`, and `"page"`.
 
-**How it is built.** Switching `type` changes only the presentation (right-edge slide-in drawer, centered modal, or full `/cart` page with an order summary column) while preserving identical item state and subtotal calculations. The motion uses the Web Animations API, so there is no animation library, and only `lucide-react` is installed. The trigger's nudge, press and ripple tweens are skipped under `prefers-reduced-motion: reduce`.
+**How it is built.** Switching `type` changes only the presentation (right-edge slide-in drawer, centered modal, or full `/cart` page with an order summary column) while preserving identical item state, selection and subtotal calculations. The motion uses the Web Animations API, so there is no animation library, and the icons come from the bundled animated icon set. Item cards are lit by shadow and tone rather than borders, and content blurs in top to bottom when a cart opens. The trigger's nudge, press and ripple tweens are skipped under `prefers-reduced-motion: reduce`.
 
 **When to use it.** Use it for online storefronts, SaaS checkout drawers, digital marketplace carts, and dedicated `/cart` routes.
 
@@ -186,21 +168,26 @@ export default function CartPage() {
 
 **Agent notes**
 
-- `CartBlock` accepts only `type` (`"drawer" | "modal" | "page"`), `initialItems` (`CartItem[]`), and `color`. It has no `onChange`, `onCheckout` or `className` prop.
+- `CartBlock` accepts `type` (`"drawer" | "modal" | "page"`), `initialItems` (`CartItem[]`), `items` and `onItemsChange` (for a parent-owned cart), and `color`. It has no `onCheckout` or `className` prop.
+- To add a product from another component, keep the list in your own state, pass it as `items`, and update it from your Add to cart button and from `onItemsChange`.
 - Ships no hardcoded sample data; omitting `initialItems` renders the empty cart state.
-- `initialItems` is read once on mount. Later changes to it do not update the cart, because the cart owns its items in state.
-- Each `CartItem` needs `id`, `name`, `price` (a number), `quantity` and `gradient`, a Tailwind gradient class string such as `"from-zinc-700 to-black"`. There is no image field.
+- `initialItems` is read once on mount. Later changes to it do not update the cart. Use `items` when the parent needs to change the cart after mount.
+- The default `color` is black buttons with white text (flipped in dark mode); `"primary"` uses the theme colour.
+- Each `CartItem` needs `id`, `name`, `price` (a number) and `quantity`. `image` is a product photo URL; without it the tile shows `gradient`, a Tailwind gradient class string such as `"from-zinc-700 to-black"`. `swatch` is the CSS colour of the dot beside `color`.
+- Every row starts checked. The summary adds up only the checked rows, and the checkout button disables when none are checked.
 - `type="page"` drops the floating bag trigger and renders items beside an order summary.
-- The minus button stops at quantity 1; the trash button removes the item.
+- The minus button stops at quantity 1; the trash button removes the item and "Delete all" empties the cart.
 - The "Proceed to Checkout" button has no handler, and the `$` currency symbol is fixed in the file.
 
 ## Props Reference
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `initialItems` | `CartItem[]` | `[]` | The items the cart starts with, supplied by the parent and read once on mount. The installed component contains no sample data, so a `CartBlock` without this prop renders its empty state. Each item is `id`, `name`, `price`, `quantity`, `gradient`, and optional `size` / `color`. Quantity and removal are then handled internally. |
+| `initialItems` | `CartItem[]` | `[]` | The items the cart starts with, supplied by the parent and read once on mount. The installed component contains no sample data, so a `CartBlock` without this prop renders its empty state. Each item is `id`, `name`, `price`, `quantity`, and optional `size`, `color`, `swatch` (the colour dot), `image` (a product photo) and `gradient` (the tile when there is no photo). Quantity, selection and removal are then handled internally. |
+| `items` | `CartItem[]` | `undefined` | Puts the parent in charge of the list. Pass it with `onItemsChange` and add rows by updating it. Without it the cart owns its items, seeded once from `initialItems`. |
+| `onItemsChange` | `(items: CartItem[]) => void` | `undefined` | Called with the new list after a quantity change, a removal or Delete all. |
 | `type` | `"drawer" \| "modal" \| "page"` | `"drawer"` | Determines the structural layout and animation style of the cart. |
-| `color` | `"indigo" \| "rose" \| "emerald" \| "zinc" \| string` | `"primary"` | Applies global color themes to the primary buttons, focus rings, badges, and icons. Accepts preset theme names or valid custom hex codes (e.g. `"#00FF00"`). |
+| `color` | `"primary" \| "indigo" \| "rose" \| "emerald" \| "zinc" \| string` | `"default"` | Applies global color themes to the primary buttons, focus rings, badges, and icons. The default is black with white text, flipped in dark mode; `"primary"` uses your theme colour. Accepts preset theme names or valid custom hex codes (e.g. `"#00FF00"`). |
 
 ## Works with other components
 
@@ -214,19 +201,19 @@ export default function CartPage() {
 
 ## How do I render a dedicated `/cart` page instead of a drawer?
 
-Pass `type="page"`. It drops the bag trigger and the overlay and renders a "Your Cart" heading, the item list and an order summary column directly in the page flow, inside a container no wider than `max-w-5xl`. The item state and quantity controls behave the same as in the drawer.
+Pass `type="page"`. It drops the bag trigger and the overlay and renders a "Cart" heading, the item list and a sticky order summary column directly in the page flow, inside a container no wider than `max-w-5xl`. The item state and quantity controls behave the same as in the drawer.
 
-## How do I read the cart contents or handle checkout in CartBlock?
+## How do I read the cart contents or add a product from outside?
 
-`CartBlock` has no callbacks. Items live in its own state, and the "Proceed to Checkout" button has no handler, so nothing is reported to your app. To wire up a backend, edit the installed file: lift `items` into your own state, or add `onChange` and `onCheckout` props that call your code.
+Pass `items` and `onItemsChange`. The cart then renders the list you give it and reports every quantity change, removal and Delete all, so an Add to cart button elsewhere on the page can add a row by updating the same list. The "Proceed to Checkout" button has no handler, so edit the installed file to call your own checkout.
 
 ## Can CartBlock show a currency other than dollars or add tax?
 
-Not through props. The `$` sign and `toFixed(2)` formatting are written into `ItemRow` and `Summary`, shipping reads "Calculated at checkout", and the total equals the subtotal. For another currency, replace those two spots with your own formatter, such as `Intl.NumberFormat`, and add a tax row to `Summary`.
+Not through props. The `$` sign and `toFixed(2)` formatting live in one `money` helper, shipping reads "Calculated at checkout", and the total equals the subtotal of the checked rows. For another currency, swap that helper for your own formatter, such as `Intl.NumberFormat`, and add a tax row to `Summary`.
 
 ## How do I close the CartBlock drawer, and is it accessible?
 
-Press Escape, click the dimmed overlay, use the close button in the header, or click the bag again. The bag has `aria-expanded` and a label such as "Open cart, 3 items". The panel is not marked as a dialog and does not trap focus, so add `role="dialog"` and focus handling if your audit needs them.
+Press Escape, click the dimmed overlay, use the close button in the header, or click the bag again. The bag has `aria-expanded` and a label such as "Open cart, 3 items". Focus moves to the close button when the panel opens and back to the bag when it closes. The panel is not marked as a dialog and does not trap focus, so add `role="dialog"` and a focus trap if your audit needs them.
 
 ---
 

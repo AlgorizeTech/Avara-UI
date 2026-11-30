@@ -8,10 +8,6 @@ import { extractCode, extractMotionCode } from "@/lib/code";
 
 # Shadcn Carousel
 
-Carousel components for image galleries, hero sections, product wheels and fluid presentations.
-
-Six carousels live on this page: five in `carousel.tsx` (`ImageCarousel`, `HeroCarousel`, `CustomCarousel`, `RadialCarousel` and `FluidGlassSlider`) and the `ThreeDCarousel` fan, which installs on its own as `carousel-3d`.
-
 ## Carousels
 
 export const usageFluid = `import { FluidGlassSlider, type FluidGlassSlide } from "@/components/custom/carousel";
@@ -41,7 +37,7 @@ export default function FluidGlassSliderDemo() {
   return (
     <FluidGlassSlider
       slides={customSlides}
-      className="w-full rounded-xl border border-border shadow-sm"
+      className="w-full"
     />
   );
 }`;
@@ -56,15 +52,13 @@ const sampleImages = [
 
 export default function ImageCarouselDemo() {
   return (
-    <div className="w-full rounded-xl overflow-hidden border border-border shadow-sm">
-      <ImageCarousel
-        images={sampleImages}
-        autoPlay={true}
-        autoPlayInterval={3000}
-        showArrows={true}
-        showDots={true}
-      />
-    </div>
+        <ImageCarousel
+      images={sampleImages}
+      autoPlay={true}
+      autoPlayInterval={3000}
+      showArrows={true}
+      showDots={true}
+    />
   );
 }`;
 
@@ -96,13 +90,11 @@ const customItems: RadialCarouselItem[] = [
 
 export default function RadialCarouselDemo() {
   return (
-    <div className="w-full rounded-xl overflow-hidden border border-border shadow-sm bg-foreground/5">
-      <RadialCarousel
-        items={customItems}
-        autoPlay={true}
-        autoPlayInterval={3500}
-      />
-    </div>
+        <RadialCarousel
+      items={customItems}
+      autoPlay={true}
+      autoPlayInterval={3500}
+    />
   );
 }`;
 
@@ -128,65 +120,7 @@ const sampleSlides: HeroSlide[] = [
 
 export default function HeroCarouselDemo() {
   return (
-    <div className="w-full rounded-xl overflow-hidden border border-border shadow-sm">
-      <HeroCarousel slides={sampleSlides} autoPlay={true} autoPlayInterval={3000} />
-    </div>
-  );
-}`;
-
-export const usageThumbnails = `import { CustomCarousel, type CustomItem } from "@/components/custom/carousel";
-
-const sampleSlides: CustomItem[] = [
-  {
-    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1920,c_limit/v1790146210/photo-1506905925346-21bda4d32df4-1790146212208.jpg",
-    title: "Tropical Paradise",
-    des: "Discover pristine beaches and crystal-clear waters.",
-  },
-  {
-    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1920,c_limit/v1790146211/photo-1441974231531-c6227db76b6e-1790146212212.jpg",
-    title: "Peak Adventures",
-    des: "Challenge yourself with epic mountain trails.",
-  },
-  {
-    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1920,c_limit/v1790145141/photo-1464822759023-fed622ff2c3b-1790145143491.jpg",
-    title: "Mountain Retreat",
-    des: "Escape to the serene heights and breathe fresh air.",
-  },
-];
-
-export default function CustomCarouselDemo() {
-  return (
-    <div className="w-full rounded-xl overflow-hidden border border-border shadow-sm">
-      <CustomCarousel items={sampleSlides} imageButtonPosition="bottom" autoPlay={true} />
-    </div>
-  );
-}`;
-
-export const usageThumbnailsSide = `import { CustomCarousel, type CustomItem } from "@/components/custom/carousel";
-
-const sampleSlides: CustomItem[] = [
-  {
-    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1920,c_limit/v1790146210/photo-1506905925346-21bda4d32df4-1790146212208.jpg",
-    title: "Tropical Paradise",
-    des: "Discover pristine beaches and crystal-clear waters.",
-  },
-  {
-    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1920,c_limit/v1790146211/photo-1441974231531-c6227db76b6e-1790146212212.jpg",
-    title: "Peak Adventures",
-    des: "Challenge yourself with epic mountain trails.",
-  },
-  {
-    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1920,c_limit/v1790145141/photo-1464822759023-fed622ff2c3b-1790145143491.jpg",
-    title: "Mountain Retreat",
-    des: "Escape to the serene heights and breathe fresh air.",
-  },
-];
-
-export default function SideThumbnailsCarouselDemo() {
-  return (
-    <div className="w-full rounded-xl overflow-hidden border border-border shadow-sm">
-      <CustomCarousel items={sampleSlides} imageButtonPosition="left" autoPlay={true} />
-    </div>
+        <HeroCarousel slides={sampleSlides} autoPlay={true} autoPlayInterval={3000} />
   );
 }`;
 
@@ -246,23 +180,134 @@ export default function ThreeDCarouselDemo() {
   return <ThreeDCarousel items={items} autoPlay autoPlayInterval={4000} />;
 }`;
 
-export const usage3dShortDeck = `import { ThreeDCarousel, type CarouselItem } from "@/components/custom/blocks/ThreeDCarouselBlock";
+export const usageArcSweep = `import { CurvedCarousel, type CurvedCarouselCard } from "@/components/custom/blocks/CurvedCarouselBlock";
 
-${carousel3dItems}
+const items: CurvedCarouselCard[] = [
+  { id: "card-1", title: "Misty Pine Forest", code: "001", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790145141/photo-1448375240586-882707db888b-1790145143491.jpg" },
+  { id: "card-2", title: "Alpine Mountain Reflection", code: "002", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790145141/photo-1464822759023-fed622ff2c3b-1790145143491.jpg" },
+  { id: "card-3", title: "Glacier Lake Wilderness", code: "003", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146210/photo-1506744038136-46273834b3fb-1790146212208.jpg" },
+  { id: "card-4", title: "Autumn Woodland River", code: "004", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg" },
+  { id: "card-5", title: "Golden Hour Valley", code: "005", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790150481/photo-1507272931001-fc06c17e4f43-1790150482276.jpg" },
+  { id: "card-6", title: "Mountain Ridge Sunset", code: "006", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146210/photo-1472214103451-9374bd1c798e-1790146212205.jpg" },
+  { id: "card-7", title: "Cascading Forest Waterfall", code: "007", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790145140/photo-1426604966848-d7adac402bff-1790145143490.jpg" },
+  { id: "card-8", title: "Deep Wilderness Forest", code: "008", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146211/photo-1441974231531-c6227db76b6e-1790146212212.jpg" },
+  { id: "card-9", title: "Emerald Mountain Meadow", code: "009", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146209/photo-1469474968028-56623f02e42e-1790146212205.jpg" },
+  { id: "card-10", title: "Serene Desert Canyon", code: "010", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146210/photo-1509316975850-ff9c5deb0cd9-1790146212209.jpg" },
+  { id: "card-11", title: "Sunlit Pine Woods", code: "011", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790148863/photo-1473448912268-2022ce9509d8-1790148865110.jpg" },
+  { id: "card-12", title: "Mystic Fog Peak", code: "012", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146211/photo-1519681393784-d120267933ba-1790146212210.jpg" },
+];
 
-export default function ShortDeckCarousel() {
-  // The fan tightens automatically as the deck shrinks — the circular
-  // offset is computed from \`items.length\`.
-  return <ThreeDCarousel items={items.slice(0, 3)} autoPlay />;
+export default function CurvedCarouselDemo() {
+  return (
+    <CurvedCarousel
+      variant="arc-sweep"
+      autoPlay={true}
+      speed={1}
+      color="primary"
+      items={items}
+      className="w-full"
+    />
+  );
 }`;
 
-export const usage3dMinimalControls = `import { ThreeDCarousel, type CarouselItem } from "@/components/custom/blocks/ThreeDCarouselBlock";
+export const usageInfiniteMarquee = `import { CurvedCarousel, type CurvedCarouselCard } from "@/components/custom/blocks/CurvedCarouselBlock";
 
-${carousel3dItems}
+const items: CurvedCarouselCard[] = [
+  { id: "card-1", title: "Misty Pine Forest", code: "001", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790145141/photo-1448375240586-882707db888b-1790145143491.jpg" },
+  { id: "card-2", title: "Alpine Mountain Reflection", code: "002", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790145141/photo-1464822759023-fed622ff2c3b-1790145143491.jpg" },
+  { id: "card-3", title: "Glacier Lake Wilderness", code: "003", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146210/photo-1506744038136-46273834b3fb-1790146212208.jpg" },
+  { id: "card-4", title: "Autumn Woodland River", code: "004", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg" },
+  { id: "card-5", title: "Golden Hour Valley", code: "005", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790150481/photo-1507272931001-fc06c17e4f43-1790150482276.jpg" },
+  { id: "card-6", title: "Mountain Ridge Sunset", code: "006", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146210/photo-1472214103451-9374bd1c798e-1790146212205.jpg" },
+  { id: "card-7", title: "Cascading Forest Waterfall", code: "007", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790145140/photo-1426604966848-d7adac402bff-1790145143490.jpg" },
+  { id: "card-8", title: "Deep Wilderness Forest", code: "008", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146211/photo-1441974231531-c6227db76b6e-1790146212212.jpg" },
+  { id: "card-9", title: "Emerald Mountain Meadow", code: "009", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146209/photo-1469474968028-56623f02e42e-1790146212205.jpg" },
+  { id: "card-10", title: "Serene Desert Canyon", code: "010", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146210/photo-1509316975850-ff9c5deb0cd9-1790146212209.jpg" },
+  { id: "card-11", title: "Sunlit Pine Woods", code: "011", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790148863/photo-1473448912268-2022ce9509d8-1790148865110.jpg" },
+  { id: "card-12", title: "Mystic Fog Peak", code: "012", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146211/photo-1519681393784-d120267933ba-1790146212210.jpg" },
+];
 
-export default function MinimalControlsCarousel() {
-  // Drag, the keyboard arrow keys and clicking a side card still navigate.
-  return <ThreeDCarousel items={items} showArrows={false} showDots={false} />;
+export default function InfiniteMarqueeDemo() {
+  return (
+    <CurvedCarousel
+      variant="infinite-marquee"
+      autoPlay={true}
+      speed={1}
+      color="primary"
+      items={items}
+      className="w-full"
+    />
+  );
+}`;
+
+export const usageSquircle = `import { SquircleCarousel, type SquircleCarouselItem } from "@/components/custom/squircle-carousel";
+
+const items: SquircleCarouselItem[] = [
+  {
+    id: "1",
+    title: "Misty Pine Forest",
+    imageUrl: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg",
+  },
+  {
+    id: "2",
+    title: "Alpine Glacier Lake",
+    imageUrl: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790145141/photo-1464822759023-fed622ff2c3b-1790145143491.jpg",
+  },
+  {
+    id: "3",
+    title: "Sunset Mountain Range",
+    imageUrl: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146210/photo-1506744038136-46273834b3fb-1790146212208.jpg",
+  },
+];
+
+export default function SquircleCarouselDemo() {
+  return (
+    <SquircleCarousel
+      items={items}
+      rows={4}
+      gridGap={8}
+      fadeWidthPercent={36}
+    />
+  );
+}`;
+
+export const usageOrbit = `import { OrbitCarousel } from "@/components/custom/blocks/OrbitCarouselBlock";
+
+const items = [
+  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146210/photo-1506905925346-21bda4d32df4-1790146212208.jpg", title: "Dawn on the crater's edge", subtitle: "Colour floods the valley." },
+  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg", title: "A misty hike along the crest", subtitle: "Firm footing, no climbing." },
+  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790145142/photo-1500530855697-b586d89ba3ee-1790145143493.jpg", title: "Canyon off-road run", subtitle: "Until the pavement gives way." },
+];
+
+export default function OrbitCarouselDemo() {
+  return <OrbitCarousel items={items} interval={4000} />;
+}`;
+
+export const usageHoneycomb = `import { HoneycombCarousel } from "@/components/custom/blocks/HoneycombCarouselBlock";
+
+const items = [
+  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146210/photo-1506905925346-21bda4d32df4-1790146212208.jpg", title: "Dawn on the crater's edge", subtitle: "Colour floods the valley." },
+  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg", title: "A misty hike along the crest", subtitle: "Firm footing, no climbing." },
+  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790145142/photo-1500530855697-b586d89ba3ee-1790145143493.jpg", title: "Canyon off-road run", subtitle: "Until the pavement gives way." },
+];
+
+export default function HoneycombCarouselDemo() {
+  return <HoneycombCarousel items={items} interval={4000} />;
+}`;
+
+export const usageCascade = `import { CascadeCarousel } from "@/components/custom/blocks/CascadeCarouselBlock";
+
+const items = [
+  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146210/photo-1506905925346-21bda4d32df4-1790146212208.jpg", title: "Dawn on the crater's edge" },
+  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg" },
+  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790145142/photo-1500530855697-b586d89ba3ee-1790145143493.jpg", title: "Canyon off-road run" },
+  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146210/photo-1506905925346-21bda4d32df4-1790146212208.jpg" },
+  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg", title: "A misty hike" },
+  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790145142/photo-1500530855697-b586d89ba3ee-1790145143493.jpg" },
+];
+
+export default function CascadeCarouselDemo() {
+  return <CascadeCarousel items={items} columns={3} speed={40} />;
 }`;
 
 <ExampleShowcase minHeight={460}
@@ -292,7 +337,6 @@ export default function MinimalControlsCarousel() {
   ]}
 />
 
-
 <ExampleShowcase minHeight={360}
   name="carousel"
   colorControl={false}
@@ -313,80 +357,8 @@ export default function MinimalControlsCarousel() {
       usage: usageFluid,
       code: extractCode("src/components/custom/carousel.tsx"),
     },
-    {
-      title: "Image carousel",
-      description: "`ImageCarousel` handles arrows, dots, swipe and autoplay for you.",
-      propNotes: [
-        {
-          lead: "Pass",
-          prop: "images",
-          effect:
-            "as a flat array of URL strings or Next.js `StaticImageData` objects.",
-        },
-        {
-          prop: "autoPlay",
-          effect: "is off by default; on, it advances every `autoPlayInterval` ms (3000).",
-        },
-        {
-          prop: "showArrows",
-          effect: "and `showDots` are both on by default — set either to `false` to hide it.",
-        },
-      ],
-      props: { carouselType: "image" },
-      usage: usageImage,
-      code: extractCode("src/components/custom/carousel.tsx"),
-    },
-    {
-      title: "Hero carousel",
-      description: "`HeroCarousel` overlays copy on a full-bleed image — click any image card to set it as the background.",
-      propNotes: [
-        {
-          lead: "Pass",
-          prop: "slides",
-          effect: "as `{ img, title, des }[]` — `des` is the supporting line under the title.",
-        },
-      ],
-      props: { carouselType: "hero" },
-      usage: usageHero,
-    },
-    {
-      title: "Thumbnail rail",
-      description: "`CustomCarousel` adds a clickable thumbnail strip.",
-      propNotes: [
-        {
-          prop: "imageButtonPosition",
-          value: '"bottom"',
-          effect: "is the default — the rail sits under the main image.",
-        },
-        {
-          prop: "items",
-          effect: "is the slide array this variant reads, rather than `images`.",
-        },
-      ],
-      props: { carouselType: "thumbnails", thumbPosition: "bottom" },
-      usage: usageThumbnails,
-    },
-    {
-      title: "Side thumbnails",
-      propNotes: [
-        {
-          lead: "Move the rail with",
-          prop: "imageButtonPosition",
-          value: '"left"',
-          effect: "— or `\"right\"` — for a gallery-style layout.",
-        },
-      ],
-      props: { carouselType: "thumbnails", thumbPosition: "left" },
-      usage: usageThumbnailsSide,
-    },
   ]}
 />
-
-## 3D Fanned Deck
-
-A fanned 3D deck with drag gestures, keyboard arrows, circular endless fanning and an autoplay timer that pauses on hover.
-
-Drag the center card left or right, use the arrow keys, or click a fanned neighbour to bring it forward.
 
 <ExampleShowcase minHeight={450}
   name="carousel-3d"
@@ -412,47 +384,210 @@ Drag the center card left or right, use the arrow keys, or click a fanned neighb
       usage: usage3dDefault,
       code: extractMotionCode("src/components/custom/blocks/ThreeDCarouselBlock.tsx"),
     },
+  ]}
+/>
+
+<ExampleShowcase minHeight={540}
+  name="orbit-carousel"
+  colorControl={false}
+  columns={1}
+  installation={<Installation name="orbit-carousel" usage="below" />}
+  examples={[
     {
-      title: "Shorter deck",
+      title: "3D photograph ring",
       propNotes: [
         {
+          lead: "Pass",
           prop: "items",
-          effect:
-            "also drives the fan — the circular offsets are derived from `items.length`, so a shorter array tightens the spread with no other change.",
+          effect: "as `{ image, title, subtitle? }[]`. Fewer than eight are repeated so the ring always closes.",
         },
       ],
-      props: { itemCount: 3 },
-      usage: usage3dShortDeck,
+      usage: usageOrbit,
+      code: extractCode("src/components/custom/blocks/OrbitCarouselBlock.tsx"),
     },
+  ]}
+/>
+
+<ExampleShowcase minHeight={420}
+  name="curved-carousel"
+  colorControl
+  columns={1}
+  installation={<Installation name="curved-carousel" usage="below" />}
+  examples={[
     {
-      title: "Without arrows or dots",
+      title: "Concave arc marquee",
       propNotes: [
+        {
+          lead: "Use",
+          prop: "variant",
+          value: '"infinite-marquee"',
+          effect:
+            "for a continuous right-to-left marquee arranged on a 3D concave arc.",
+        },
+      ],
+      props: { variant: "infinite-marquee" },
+      usage: usageInfiniteMarquee,
+      code: extractCode("src/components/custom/blocks/CurvedCarouselBlock.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase minHeight={600}
+  name="honeycomb-carousel"
+  colorControl={false}
+  columns={1}
+  installation={<Installation name="honeycomb-carousel" usage="below" />}
+  examples={[
+    {
+      title: "Hexagon photograph mosaic",
+      propNotes: [
+        {
+          lead: "Pass",
+          prop: "items",
+          effect: "as `{ image, title, subtitle? }[]`. Fewer than seven are repeated so every cell is filled.",
+        },
+      ],
+      usage: usageHoneycomb,
+      code: extractCode("src/components/custom/blocks/HoneycombCarouselBlock.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase minHeight={360}
+  name="carousel"
+  colorControl={false}
+  columns={1}
+  installation={<Installation name="carousel" usage="below" />}
+  examples={[
+    {
+      title: "Image carousel",
+      description: "`ImageCarousel` handles arrows, dots, swipe and autoplay for you.",
+      propNotes: [
+        {
+          lead: "Pass",
+          prop: "images",
+          effect:
+            "as a flat array of URL strings or Next.js `StaticImageData` objects.",
+        },
+        {
+          prop: "autoPlay",
+          effect: "is off by default; on, it advances every `autoPlayInterval` ms (3000).",
+        },
         {
           prop: "showArrows",
-          value: "{false}",
-          effect:
-            "drops the whole control bar: the previous / next buttons and the autoplay pause toggle.",
-        },
-        {
-          prop: "showDots",
-          value: "{false}",
-          effect:
-            "drops the pagination dots. Each flag works on its own, so you can keep either one.",
+          effect: "and `showDots` are both on by default — set either to `false` to hide it.",
         },
       ],
-      props: { showArrows: false, showDots: false },
-      usage: usage3dMinimalControls,
+      props: { carouselType: "image" },
+      usage: usageImage,
+      code: extractCode("src/components/custom/carousel.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase minHeight={360}
+  name="carousel"
+  colorControl={false}
+  columns={1}
+  installation={<Installation name="carousel" usage="below" />}
+  examples={[
+    {
+      title: "Hero carousel",
+      description: "`HeroCarousel` overlays copy on a full-bleed image — click any image card to set it as the background.",
+      propNotes: [
+        {
+          lead: "Pass",
+          prop: "slides",
+          effect: "as `{ img, title, des }[]` — `des` is the supporting line under the title.",
+        },
+      ],
+      props: { carouselType: "hero" },
+      usage: usageHero,
+      code: extractCode("src/components/custom/carousel.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase minHeight={420}
+  name="curved-carousel"
+  colorControl
+  columns={1}
+  installation={<Installation name="curved-carousel" usage="below" />}
+  examples={[
+    {
+      title: "Arc sway deck",
+      propNotes: [
+        {
+          lead: "Use",
+          prop: "variant",
+          value: '"arc-sweep"',
+          effect:
+            "to lay the cards along a 3D curved arc with a continuous left-to-right sway. It is the default.",
+        },
+        {
+          prop: "color",
+          effect: "tints the soft shadow under each card. `\"primary\"` follows your theme.",
+        },
+      ],
+      props: { variant: "arc-sweep" },
+      usage: usageArcSweep,
+      code: extractCode("src/components/custom/blocks/CurvedCarouselBlock.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase minHeight={400}
+  name="squircle-carousel"
+  colorControl={false}
+  columns={1}
+  installation={<Installation name="squircle-carousel" usage="below" />}
+  examples={[
+    {
+      title: "Squircle grid carousel",
+      propNotes: [
+        {
+          lead: "Set",
+          prop: "rows",
+          effect: "and `gridGap` for the tile matrix; `fadeWidthPercent` softens the edges into the card.",
+        },
+      ],
+      usage: usageSquircle,
+      code: extractCode("src/components/custom/squircle-carousel.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase minHeight={560}
+  name="cascade-carousel"
+  colorControl={false}
+  columns={1}
+  installation={<Installation name="cascade-carousel" usage="below" />}
+  examples={[
+    {
+      title: "Infinite photograph wall",
+      propNotes: [
+        {
+          prop: "columns",
+          effect: "is 2, 3 or 4 on a wide screen; a narrow one shows two.",
+        },
+        {
+          prop: "speed",
+          effect: "is the seconds one column takes to scroll once. The wall stops on hover, off screen and under reduced motion.",
+        },
+      ],
+      usage: usageCascade,
+      code: extractCode("src/components/custom/blocks/CascadeCarouselBlock.tsx"),
     },
   ]}
 />
 
 ## About Shadcn Carousel
 
-**What it is.** **Shadcn Carousel** bundles five interactive slider modes in `carousel.tsx` (`RadialCarousel`, `FluidGlassSlider`, `ImageCarousel`, `HeroCarousel`, and `CustomCarousel`) alongside the standalone `ThreeDCarousel` (`carousel-3d`) fanned deck.
+**What it is.** **Shadcn Carousel** bundles five interactive slider modes in `carousel.tsx` (`RadialCarousel`, `FluidGlassSlider`, `ImageCarousel`, `HeroCarousel`, and `CustomCarousel`) alongside six standalone carousels: the fanned `ThreeDCarousel` (`carousel-3d`), the `CurvedCarousel` arc (`curved-carousel`), the `SquircleCarousel` (`squircle-carousel`), and three lifted from the hero sections with their copy trimmed to a caption: the `OrbitCarousel` (`orbit-carousel`), `HoneycombCarousel` (`honeycomb-carousel`) and `CascadeCarousel` (`cascade-carousel`).
 
-**How it is built.** Use the default `Carousel` with a `variant` prop (`"image"` by default, then `"hero"`, `"thumbnails"`, `"radial"` or `"glass"`), or import a carousel by name. `carousel.tsx` is CSS and React state only and installs just `lucide-react`. `ThreeDCarousel` ships a GSAP build (`carousel-3d`, `gsap`) and a Motion build (`carousel-3d-motion`, `motion`). Nothing imports `next/*`; images render through a plain `img` unless you pass `imageComponent`.
+**How it is built.** Use the default `Carousel` with a `variant` prop (`"image"` by default, then `"hero"`, `"thumbnails"`, `"radial"` or `"glass"`), or import a carousel by name. Surfaces are lit by a soft shadow rather than a border, controls use animated icons, and content blurs in as slides change. `carousel.tsx` is CSS and React state only and installs `ui-animated-icons`. `ThreeDCarousel` ships a GSAP build (`carousel-3d`, `gsap`) and a Motion build (`carousel-3d-motion`, `motion`). `CurvedCarousel` updates CSS transforms from a timer and `SquircleCarousel` draws on a canvas. The orbit, honeycomb and cascade carousels use CSS transitions and the Web Animations API. None of those five needs an animation library. Nothing imports `next/*`; images render through a plain `img` unless you pass `imageComponent`.
 
-**When to use it.** Use it for hero sliders, product image galleries with thumbnails, 360-degree radial wheels, and fanned 3D card decks. Reach for `ImageCarousel` when you only need images with arrows and dots.
+**When to use it.** Use it for hero sliders, product image galleries with thumbnails, 360-degree radial wheels, fanned 3D card decks, curved arc strips and tactile photography showcases. Reach for `ImageCarousel` when you only need images with arrows and dots.
 
 ## For AI agents
 
@@ -465,18 +600,21 @@ Drag the center card left or right, use the arrow keys, or click a fanned neighb
 
 **When not to use**
 
-- A full-width curved 3D arc deck: use <DocLink to="curved-carousel">Curved Carousel</DocLink>
+- A continuous logo or testimonial ticker: use <DocLink to="marquee">Marquee</DocLink>
 - A mixed media wall rather than a slider: use <DocLink to="gallery">Gallery</DocLink>
 
 **Agent notes**
 
-- Install `carousel` for `RadialCarousel`, `FluidGlassSlider`, `ImageCarousel`, `HeroCarousel`, and `CustomCarousel`, or `carousel-3d` for `ThreeDCarousel`.
+- Install `carousel` for `RadialCarousel`, `FluidGlassSlider`, `ImageCarousel`, `HeroCarousel`, and `CustomCarousel`, `carousel-3d` for `ThreeDCarousel`, `curved-carousel` for `CurvedCarousel`, or `squircle-carousel` for `SquircleCarousel`, `orbit-carousel`, `honeycomb-carousel` or `cascade-carousel` for the matching component.
 - On `CustomCarousel`, set `imageButtonPosition` to `"bottom"`, `"left"`, or `"right"` and pass `items` (not `images`). Its autoplay is on by default, and the interval prop is `interval`, not `autoPlayInterval`.
 - `ImageCarousel`, `HeroCarousel`, `CustomCarousel` and `RadialCarousel` take `imageComponent`; pass `next/image` there in Next.js. `StaticImageData` objects only work with it, and `HeroCarousel` and `CustomCarousel` paint the main image as a CSS background, so give them URL strings.
 - `ImageCarousel` and `ThreeDCarousel` wrap around at the ends; `FluidGlassSlider` disables its buttons at the first and last slide.
 - `FluidGlassSlider` autoplays every 5 seconds with no prop to change that, and always shows a "Fluid Glass" heading.
 - `ThreeDCarousel` listens for the left and right arrow keys on the whole window, so avoid mounting two on one page.
 - `ImageCarousel` and `HeroCarousel` size from their own default classes; override them with `rootClassName`, not `className`.
+- `CurvedCarousel` takes `items` as `{ id, title, code, image }` and `variant` as `"arc-sweep"` (sway, the default) or `"infinite-marquee"`. `color` tints the card shadow, not a border. It is display-only: no drag, click or hover, and it holds still under reduced motion.
+- `OrbitCarousel` and `HoneycombCarousel` take `items` as `{ image, title, subtitle?, alt? }`, `interval` in ms (`0` turns autoplay off) and `onChange`. `CascadeCarousel` takes `items` as `{ image, title? }`, `columns` (2, 3 or 4) and `speed`. All three pause on hover and stay still under reduced motion.
+- `SquircleCarousel` takes `items` as `{ id, title, imageUrl }` plus `rows`, `gridGap` and `fadeWidthPercent`. Prefer landscape images (`1200x800` or larger) so tiles stay crisp.
 
 </AgentBrief>
 
@@ -883,13 +1021,248 @@ Drag the center card left or right, use the arrow keys, or click a fanned neighb
   </table>
 </div>
 
+### CurvedCarousel
+
+<div className="overflow-x-auto">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>variant</code></td>
+        <td><code>"arc-sweep" | "infinite-marquee"</code></td>
+        <td><code>"arc-sweep"</code></td>
+        <td>Selects the 3D layout and motion: a left-to-right sway, or a continuous right-to-left marquee on a concave arc.</td>
+      </tr>
+      <tr>
+        <td><code>items</code></td>
+        <td><code>CurvedCarouselCard[]</code></td>
+        <td>Preset array</td>
+        <td>Cards with <code>id</code>, <code>title</code> (used as the image <code>alt</code>), <code>code</code> (typed as required, not rendered) and <code>image</code> (URL). Short lists repeat to fill the arc.</td>
+      </tr>
+      <tr>
+        <td><code>autoPlay</code></td>
+        <td><code>boolean</code></td>
+        <td><code>true</code></td>
+        <td>Turns the motion on or off for both variants. When <code>false</code>, and under reduced motion, the cards stay still.</td>
+      </tr>
+      <tr>
+        <td><code>speed</code></td>
+        <td><code>number</code></td>
+        <td><code>1</code></td>
+        <td>Speed multiplier for the sway and the marquee.</td>
+      </tr>
+      <tr>
+        <td><code>color</code></td>
+        <td><code>"primary" | "indigo" | "rose" | "emerald" | "zinc" | string</code></td>
+        <td><code>"primary"</code></td>
+        <td>Accent that tints the shadow under each card: a preset name (<code>"primary"</code> uses <code>var(--primary)</code>) or any CSS colour string.</td>
+      </tr>
+      <tr>
+        <td><code>className</code></td>
+        <td><code>string</code></td>
+        <td><code>""</code></td>
+        <td>Classes applied to the root container.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+### SquircleCarousel
+
+<div className="overflow-x-auto">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>items</code></td>
+        <td><code>SquircleCarouselItem[]</code></td>
+        <td>Built-in nature images</td>
+        <td>Images as <code>{`{ id, title, imageUrl }`}</code>.</td>
+      </tr>
+      <tr>
+        <td><code>rows</code></td>
+        <td><code>number</code></td>
+        <td><code>4</code></td>
+        <td>Number of horizontal rows in the tile matrix.</td>
+      </tr>
+      <tr>
+        <td><code>gridGap</code></td>
+        <td><code>number</code></td>
+        <td><code>8</code></td>
+        <td>Gap in pixels between tiles.</td>
+      </tr>
+      <tr>
+        <td><code>fadeWidthPercent</code></td>
+        <td><code>number</code></td>
+        <td><code>36</code></td>
+        <td>Width of the edge fade into the card, as a percentage of the stage (0 to 50).</td>
+      </tr>
+      <tr>
+        <td><code>showHeaderShell</code></td>
+        <td><code>boolean</code></td>
+        <td><code>false</code></td>
+        <td>Shows the title, tags, buttons and footer caption around the stage.</td>
+      </tr>
+      <tr>
+        <td><code>className</code></td>
+        <td><code>string</code></td>
+        <td>-</td>
+        <td>Classes for the stage container.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+### OrbitCarousel
+
+<div className="overflow-x-auto">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>items</code></td>
+        <td><code>OrbitCarouselItem[]</code></td>
+        <td>Built-in photographs</td>
+        <td>Photographs as <code>{`{ image, title, subtitle?, alt? }`}</code>. Fewer than eight are repeated so the ring closes.</td>
+      </tr>
+      <tr>
+        <td><code>interval</code></td>
+        <td><code>number</code></td>
+        <td><code>4000</code></td>
+        <td>Milliseconds between steps. <code>0</code> turns autoplay off. It also pauses while the pointer is over the carousel and stays still under reduced motion.</td>
+      </tr>
+      <tr>
+        <td><code>onChange</code></td>
+        <td><code>(index: number) => void</code></td>
+        <td>-</td>
+        <td>Called with the index of the front item.</td>
+      </tr>
+      <tr>
+        <td><code>className</code></td>
+        <td><code>string</code></td>
+        <td>-</td>
+        <td>Classes for the root surface.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+### HoneycombCarousel
+
+<div className="overflow-x-auto">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>items</code></td>
+        <td><code>HoneycombCarouselItem[]</code></td>
+        <td>Built-in photographs</td>
+        <td>Photographs as <code>{`{ image, title, subtitle?, alt? }`}</code>. Fewer than seven are repeated so every cell is filled.</td>
+      </tr>
+      <tr>
+        <td><code>interval</code></td>
+        <td><code>number</code></td>
+        <td><code>4000</code></td>
+        <td>Milliseconds between steps. <code>0</code> turns autoplay off. It also pauses while the pointer is over the carousel and stays still under reduced motion.</td>
+      </tr>
+      <tr>
+        <td><code>onChange</code></td>
+        <td><code>(index: number) => void</code></td>
+        <td>-</td>
+        <td>Called with the index of the front item.</td>
+      </tr>
+      <tr>
+        <td><code>className</code></td>
+        <td><code>string</code></td>
+        <td>-</td>
+        <td>Classes for the root surface.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+### CascadeCarousel
+
+<div className="overflow-x-auto">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>items</code></td>
+        <td><code>CascadeCarouselItem[]</code></td>
+        <td>Built-in photographs</td>
+        <td>Cards as <code>{`{ image, title? }`}</code>. Cards without a title show the photograph alone.</td>
+      </tr>
+      <tr>
+        <td><code>columns</code></td>
+        <td><code>2 | 3 | 4</code></td>
+        <td><code>3</code></td>
+        <td>Columns on a wide screen; a narrow one shows two.</td>
+      </tr>
+      <tr>
+        <td><code>speed</code></td>
+        <td><code>number</code></td>
+        <td><code>40</code></td>
+        <td>Seconds one column takes to scroll through its cards once. Each column is a little slower than the one before.</td>
+      </tr>
+      <tr>
+        <td><code>pauseOnHover</code></td>
+        <td><code>boolean</code></td>
+        <td><code>true</code></td>
+        <td>Stops the wall while the pointer is over it. It also stops off screen and under reduced motion.</td>
+      </tr>
+      <tr>
+        <td><code>className</code></td>
+        <td><code>string</code></td>
+        <td>-</td>
+        <td>Classes for the root surface.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
 ## Works with other components
 
-- Combine `Carousel` with <DocLink to="curved-carousel">Curved Carousel</DocLink> for oscillating 3D arcs, <DocLink to="squircle-carousel">Squircle Carousel</DocLink> for masked tile grids, and <DocLink to="gallery">Gallery</DocLink> for multi-mode 3D media showcases.
+- Combine `Carousel` with <DocLink to="gallery">Gallery</DocLink> for multi-mode 3D media showcases, <DocLink to="flow-gallery">Flow Gallery</DocLink> for diagonal photo streams, and <DocLink to="marquee">Marquee</DocLink> for flat infinite strips.
 
-## Should I install `carousel` or `carousel-3d`?
+## Which carousel do I install?
 
-Install `carousel` for `RadialCarousel`, `FluidGlassSlider`, `ImageCarousel`, `HeroCarousel`, and `CustomCarousel`; it needs only `lucide-react`. Install `carousel-3d` for the fanned `ThreeDCarousel` deck, which adds `gsap`. `carousel-3d-motion` is the same deck on `motion`; add one build, not both.
+Install `carousel` for `RadialCarousel`, `FluidGlassSlider`, `ImageCarousel`, `HeroCarousel`, and `CustomCarousel`; it adds `ui-animated-icons`. Install `carousel-3d` for the fanned `ThreeDCarousel` deck, which adds `gsap` (`carousel-3d-motion` is the same deck on `motion`; add one build, not both). Install `curved-carousel` for the curved arc and `squircle-carousel` for the masked tile carousel; neither needs an animation library.
 
 ## How do I position the thumbnail strip on `CustomCarousel`?
 
@@ -907,9 +1280,45 @@ Pass `imageComponent={Image}` with `Image` from `next/image`. Without it, `Image
 
 Drag the centre card more than 50px to move one slide, click a side card to bring it forward, or press the left and right arrow keys. The keys are caught on the whole window, not only when the deck is focused. Arrows, pause button and dots are labelled; `showArrows` and `showDots` hide them.
 
+## What is the difference between arc-sweep and infinite-marquee?
+
+`arc-sweep` lays the cards around a giant wheel (padded to 24 when you pass fewer) and rocks it between -10 and +10 degrees, so the arc sways left and right. `infinite-marquee` scrolls a row of cards continuously right to left, bending them into a concave 3D curve.
+
+## Can users drag or swipe CurvedCarousel?
+
+No. `CurvedCarousel` has no pointer, touch or click handlers, and in the marquee variant the cards carry `pointer-events-none`. It is an auto-playing display that holds still under `prefers-reduced-motion`; use `ImageCarousel` when visitors must navigate between slides.
+
+## How do I stop or slow down the CurvedCarousel motion?
+
+Set `autoPlay={false}` to freeze both variants, or lower `speed` below its default of `1`; values above `1` speed them up. There is no pause on hover, so wire `autoPlay` to your own state if you want one.
+
+## Does CurvedCarousel adapt to my site's theme color?
+
+Yes. The surface and edge fades follow the light or dark theme, and `color="primary"` tints the card shadow with `var(--primary)`. `"indigo"`, `"rose"`, `"emerald"` and `"zinc"` pick fixed colors, and any other string is used as is.
+
+## How do I build an image carousel with rounded squircle tiles?
+
+Pass an `items` array of `{ id, title, imageUrl }` objects to `SquircleCarousel`. The images are drawn on a canvas behind a grid of rounded tiles and the visitor drags the stage left or right. Use `rows` (4) and `gridGap` (8) for the tile matrix and `fadeWidthPercent` (36) for the edge fade. Without `items`, built-in nature images are used.
+
+## Does SquircleCarousel need any extra packages?
+
+No. The component has no `next/*` imports and draws on a canvas, so no carousel or animation library is added. The edge fade is a CSS gradient in your card colour, so it follows the theme without `next-themes`.
+
+## Why are the orbit, honeycomb and cascade carousels separate installs?
+
+They started as the image stage inside three hero sections. Here they are lifted out as carousels in their own right, with the headline, buttons and badges cut down to a caption, so you can drop one into any layout. The full hero sections stay on the <DocLink to="hero">Hero</DocLink> page.
+
+## Do the new carousels need a motion library?
+
+No. They move with CSS transitions and the Web Animations API, render a plain `img`, and import nothing from `next/*`. Each installs `ui-animated-icons` for its arrows.
+
+## Can I stop the carousels from moving on their own?
+
+Yes. `interval={0}` turns autoplay off for the orbit and honeycomb carousels, and the cascade wall has a pause button and `speed`. All of them stop while the pointer is over them and stay still under `prefers-reduced-motion`.
+
 ## Are the carousels accessible?
 
-`RadialCarousel` is a `region` with `aria-roledescription="carousel"`, a screen-reader-only title announced while autoplay is paused, and a labelled Play and Pause hub button. Its card transitions switch off under `motion-reduce`. `ImageCarousel` dots are labelled "Go to slide N", but its arrows have no text unless you pass `prevIcon` and `nextIcon` that carry it.
+`RadialCarousel` is a `region` with `aria-roledescription="carousel"`, a screen-reader-only title announced while autoplay is paused, and a labelled Play and Pause hub button. `ImageCarousel` arrows are labelled "Previous slide" and "Next slide" and its dots "Go to slide N"; pass `prevIcon` and `nextIcon` to swap the icons. Every control keeps a visible focus ring, hover and slide transitions switch off under `motion-reduce`, and entrance blurs are skipped under `prefers-reduced-motion`.
 
 <DocsJsonLd slug="carousel" />
 <FaqJsonLd slug="carousel" />

@@ -60,33 +60,28 @@ export default function Carousel3DDemo({
   autoPlayInterval = 4000,
   showArrows = true,
   showDots = true,
-  itemCount,
   color = "primary",
 }: Pick<
   ThreeDCarouselProps,
   "autoPlay" | "autoPlayInterval" | "showArrows" | "showDots"
 > & {
-  /** Trims the deck so you can see how the fan tightens with fewer cards. */
-  itemCount?: number;
   /** Accent from the gallery's colour picker. */
   color?: string;
 }) {
-  const items = itemCount ? sampleItems.slice(0, itemCount) : sampleItems;
-
   return (
     // ThreeDCarousel is already written against --primary (active ring, tag
     // pill, arrows, dots), so repointing the token here recolours all of it.
     <div
       style={accentStyle(color)}
-      className="w-full flex items-center justify-center bg-muted/40 py-8 sm:py-12 px-4 md:px-8 relative overflow-hidden min-h-[600px] rounded-3xl border border-border transition-colors duration-300"
+      className="mx-auto relative flex min-h-[600px] w-full items-center justify-center overflow-hidden rounded-3xl bg-[#F5F5F4] px-4 py-8 sm:py-12 md:px-8 dark:bg-transparent"
     >
       {/* Subtle Ambient Backglow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3/4 h-3/4 bg-primary/5 dark:bg-primary/10 blur-[140px] rounded-full pointer-events-none" />
 
       <div className="w-full max-w-6xl mx-auto relative z-10">
         <ThreeDCarousel
-          key={`${autoPlay}-${autoPlayInterval}-${items.length}`}
-          items={items}
+          key={`${autoPlay}-${autoPlayInterval}-${sampleItems.length}`}
+          items={sampleItems}
           autoPlay={autoPlay}
           autoPlayInterval={autoPlayInterval}
           showArrows={showArrows}

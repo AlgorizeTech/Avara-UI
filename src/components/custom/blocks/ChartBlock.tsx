@@ -1,24 +1,38 @@
 "use client";
 
+import {
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type CSSProperties,
+  type KeyboardEvent,
+  type PointerEvent,
+  type ReactNode,
+  type RefObject,
+} from "react";
 import { cn } from "@/lib/utils";
 import {
-  ArrowDownRight,
-  ArrowUpRight,
-  ChartColumnBig,
-  ChartSpline,
-  Info,
-  Mail,
-  Minus,
-  PenLine,
-  UserPlus,
-  Wallet,
-} from "lucide-react";
-import { useId, useMemo, useState } from "react";
-import { Popover, PopoverContent, PopoverTrigger } from "./PopoverBlock";
-import { ToggleGroup, ToggleGroupItem } from "./ToggleGroupBlock";
+  useBlurReveal,
+  useHoverPill,
+  useInView,
+  usePrefersReducedMotion,
+  useSwapBlur,
+} from "@/lib/animate";
+import {
+  ArrowDownRightIcon,
+  ArrowUpRightIcon,
+  ChartColumnBigIcon,
+  ChartSplineIcon,
+  MailIcon,
+  MinusIcon,
+  PenLineIcon,
+  UserPlusIcon,
+  WalletIcon,
+} from "@/components/custom/ui/animated-icons";
 
 // ==========================================
-// DYNAMIC THEME ENGINE
+// TYPES & PROPS
 // ==========================================
 export type ChartColor =
   | "indigo"
@@ -28,12 +42,13 @@ export type ChartColor =
   | "amber"
   | "blue"
   | string;
+
 export type ChartType =
   | "bar"
   | "line"
   | "pie"
   | "donut"
-  /** A categorical donut with a legend beside it; hover either to read a share. */
+  /** A wide card with the donut on the left and its legend on the right (stacked when narrow). Hover a slice or its row to read a share. */
   | "donut-legend"
   /** One horizontal bar split into shares, legend below. */
   | "stacked-bar"
@@ -42,57 +57,29 @@ export type ChartType =
   /** Proportional barcode visualization with country ISO badges and share breakdown. */
   | "visitors-by-country"
   /** Multi-metric tabs overview with pill columns, dashed average line, and trend spline toggle. */
-  | "metrics-overview";
+  | "metrics-overview"
+  /** Several series stacked as areas over shared labels, with a crosshair tooltip and a legend that toggles series. */
+  | "multi-area"
+  /** A radar over shared axes. One tab per series, with an optional dashed baseline to compare against. */
+  | "radar";
 
-const colorMap: Record<string, string> = {
-  indigo: "#4f46e5",
-  rose: "#e11d48",
-  emerald: "#10b981",
-  zinc: "#3f3f46",
-  amber: "#f59e0b",
-  blue: "#3b82f6",
-};
-
-const getThemeColor = (color: string) => {
-  if (color.startsWith("#") || color.startsWith("var(")) return color;
-  return colorMap[color] || "var(--primary)";
-};
-
-const inkOn = (color: string) =>
-  color === "var(--primary)" ? "text-primary-foreground" : "text-white";
-
-/**
- * Categorical palette for the legend charts, where every share needs its own
- * hue rather than a shade of one. The theme accent leads; the grey at the end
- * is what an "Other" bucket lands on when there are five shares.
- */
-const CATEGORICAL = [
-  "var(--primary)",
-  "#0d9488",
-  "#d97706",
-  "#e11d48",
-  "#a1a1aa",
-];
-
-const DASH_COLORS = [
-  "#6356d1",
-  "#e87ba4",
-  "#eda100",
-  "#1baf7a",
-  "#94a3b8",
-];
-
-// ==========================================
-// TYPES & PROPS
-// ==========================================
 export interface ChartDataPoint {
   id?: string;
   label: string;
   value: number;
-  /** Own colour for this share in `donut-legend`, `stacked-bar`, `traffic-sources`. */
+  /** Own colour for this share in the share charts. */
   color?: string;
   /** 2-letter ISO code for country breakdown charts, e.g. "US", "DE". */
   code?: string;
+}
+
+/** One line of values over shared `labels`: a `multi-area` layer, or a `radar` version. */
+export interface ChartSeries {
+  id?: string;
+  label: string;
+  /** Own colour. Defaults to the accent for the first series and greys after it. */
+  color?: string;
+  values: number[];
 }
 
 export interface MetricTabPoint {
@@ -105,7 +92,7 @@ export interface MetricTabPoint {
 export interface MetricTabItem {
   id: string;
   label: string;
-  icon?: React.ReactNode;
+  icon?: ReactNode;
   currency?: string;
   change?: number | null;
   points: MetricTabPoint[];
@@ -126,994 +113,1600 @@ export interface ChartBlockProps {
   showGrid?: boolean;
   showArea?: boolean;
   /**
-   * Palette for the legend charts, one colour per share in order. A point's
-   * own `color` wins over it. Defaults to the theme accent and four hues.
+   * Palette for the share charts, one colour per share in order. A point's own
+   * `color` wins over it. Defaults to shades of `color`, so the theme restyles it.
    */
   colors?: string[];
-  /** `donut-legend`: caption under the centre value at rest, e.g. "top reason". */
+  /** `donut-legend`: caption under the centre value at rest, e.g. "spent". */
   centerLabel?: string;
-  /** `donut-legend`: caption under the centre value while a share is hovered. */
+  /** `donut-legend`: caption under the centre value while a share is hovered. Defaults to the share's name. */
   hoverLabel?: string;
+  /** `donut-legend`: show the total in the centre at rest instead of the largest share. */
+  showTotal?: boolean;
   /** `traffic-sources`: number of sign-ups to calculate visit-to-sign-up rate. */
   signUps?: number;
   /** `visitors-by-country`: whether to display 2-letter ISO country badge. */
   showCodes?: boolean;
-  /** Optional title for card-based breakdown charts. */
+  /** Title for the card charts, and the header of `donut-legend`. */
   title?: string;
-  /** Optional subtitle/caption for card-based breakdown charts. */
+  /** Subtitle or period caption under the title. */
   caption?: string;
   /** `metrics-overview`: array of metric tabs with series data. */
   metrics?: MetricTabItem[];
+  /** `multi-area` and `radar`: the x labels, or the radar axes. */
+  labels?: string[];
+  /** `multi-area` and `radar`: the series to draw. */
+  series?: ChartSeries[];
+  /** `radar`: a series drawn dashed behind the selected one, to compare against. */
+  baseline?: ChartSeries;
 }
 
 // ==========================================
-// MAIN COMPONENT EXPORT
+// DESIGN TOKENS
 // ==========================================
-export function ChartBlock({
-  data = [],
-  type = "bar",
-  color = "var(--primary)",
-  height,
-  className,
-  valuePrefix = "",
-  valueSuffix = "",
-  showGrid = true,
-  showArea = true,
-  colors = CATEGORICAL,
-  centerLabel = "largest",
-  hoverLabel = "share",
-  signUps,
-  showCodes = true,
+const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
+
+/** The Tray surface from DESIGN.md: white card, near-invisible ring, soft two-layer shadow. */
+const SURFACE =
+  "rounded-[1.75rem] bg-card ring-1 ring-[#F7F7F6] dark:ring-border/60 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]";
+const WELL = "bg-[#F7F7F6] dark:bg-background/50";
+const RAISED = "shadow-[0_1px_2px_rgb(0_0_0/0.04),0_24px_48px_-24px_rgb(0_0_0/0.28)]";
+const FOCUS =
+  "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+
+const colorMap: Record<string, string> = {
+  indigo: "#4f46e5",
+  rose: "#e11d48",
+  emerald: "#10b981",
+  zinc: "#3f3f46",
+  amber: "#f59e0b",
+  blue: "#3b82f6",
+};
+
+const getThemeColor = (color: string) => {
+  if (color.startsWith("#") || color.startsWith("var(") || color.startsWith("color-mix(")) return color;
+  if (/^(rgb|hsl|oklch|oklab)/.test(color)) return color;
+  return colorMap[color] ?? "var(--primary)";
+};
+
+const mix = (color: string, percent: number, into = "var(--card)") =>
+  `color-mix(in oklab, ${color} ${percent}%, ${into})`;
+
+/** `count` shades of one colour, the first being the colour itself and the last about 40% of it. */
+const ramp = (base: string, count: number): string[] =>
+  Array.from({ length: count }, (_, i) =>
+    i === 0 ? base : mix(base, Math.round(100 - (i / Math.max(count - 1, 1)) * 60)),
+  );
+
+/** Grey for the series after the first, getting darker the further down the stack. */
+const seriesColor = (series: ChartSeries, index: number, base: string) =>
+  series.color
+    ? getThemeColor(series.color)
+    : index === 0
+      ? base
+      : mix("var(--foreground)", 12 + (index - 1) * 9);
+
+// ==========================================
+// FORMATTING & MATH
+// ==========================================
+const numberFormat = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
+const wholeFormat = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
+const compactFormat = new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 });
+
+const formatShare = (share: number) =>
+  share <= 0 ? "0%" : share < 0.01 ? "<1%" : `${Math.round(share * 100)}%`;
+const sum = (values: number[]) => values.reduce((total, value) => total + value, 0);
+const clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), max);
+
+const formatMoney = (value: number, currency: string, compact = false) =>
+  new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency,
+    notation: compact && Math.abs(value) >= 10000 ? "compact" : "standard",
+    maximumFractionDigits: compact || Math.abs(value) >= 1000 ? 0 : 2,
+  }).format(value);
+
+const formatChange = (change: number) => {
+  const rounded = Math.abs(change) < 0.05 ? 0 : change;
+  return `${rounded > 0 ? "+" : rounded < 0 ? "−" : ""}${Math.abs(rounded).toFixed(1)}%`;
+};
+
+/** Round the top of an axis up to a step that divides evenly into `count` gridlines. */
+function niceScale(max: number, count = 4) {
+  const rough = Math.max(max, 1e-9) / count;
+  const power = 10 ** Math.floor(Math.log10(rough));
+  const fraction = rough / power;
+  const step = (fraction <= 1 ? 1 : fraction <= 2 ? 2 : fraction <= 2.5 ? 2.5 : fraction <= 5 ? 5 : 10) * power;
+  return { ceiling: step * count, ticks: Array.from({ length: count + 1 }, (_, i) => i * step) };
+}
+
+type Point = [number, number];
+
+/** Tangents for a monotone cubic through `points`, so a curve never overshoots its data. */
+function monotoneTangents(points: Point[]): number[] {
+  const n = points.length;
+  const slope = (i: number) => {
+    const [x0, y0] = points[i - 1]!;
+    const [x1, y1] = points[i]!;
+    return x1 === x0 ? 0 : (y1 - y0) / (x1 - x0);
+  };
+  const tangents = new Array<number>(n).fill(0);
+  for (let i = 1; i < n - 1; i++) {
+    const s0 = slope(i);
+    const s1 = slope(i + 1);
+    const h0 = points[i]![0] - points[i - 1]![0];
+    const h1 = points[i + 1]![0] - points[i]![0];
+    const p = (s0 * h1 + s1 * h0) / (h0 + h1 || 1);
+    tangents[i] = (Math.sign(s0) + Math.sign(s1)) * Math.min(Math.abs(s0), Math.abs(s1), 0.5 * Math.abs(p)) || 0;
+  }
+  const end = (i: number, from: number, other: number) => {
+    const h = points[i]![0] - points[from]![0];
+    return h ? (3 * (points[i]![1] - points[from]![1]) / h - tangents[other]!) / 2 : tangents[other]!;
+  };
+  tangents[0] = end(1, 0, 1);
+  tangents[n - 1] = end(n - 1, n - 2, n - 2);
+  return tangents;
+}
+
+/** The `C` segments of a smooth curve through `points`, without a leading move. */
+function curveSegments(points: Point[]): string {
+  if (points.length < 2) return "";
+  if (points.length === 2) return `L ${points[1]![0]} ${points[1]![1]}`;
+  const tangents = monotoneTangents(points);
+  let path = "";
+  for (let i = 0; i < points.length - 1; i++) {
+    const [x0, y0] = points[i]!;
+    const [x1, y1] = points[i + 1]!;
+    const dx = (x1 - x0) / 3;
+    path += `C ${x0 + dx} ${y0 + dx * tangents[i]!} ${x1 - dx} ${y1 - dx * tangents[i + 1]!} ${x1} ${y1} `;
+  }
+  return path;
+}
+
+const curvePath = (points: Point[]) =>
+  points.length ? `M ${points[0]![0]} ${points[0]![1]} ${curveSegments(points)}` : "";
+
+/** A vertical bar with its own top and bottom corner radii. */
+function barPath(x: number, y: number, w: number, h: number, top: number, bottom: number) {
+  const rt = Math.min(top, w / 2, h / 2);
+  const rb = Math.min(bottom, w / 2, h / 2);
+  return [
+    `M ${x + rt} ${y}`,
+    `h ${w - 2 * rt}`,
+    `a ${rt} ${rt} 0 0 1 ${rt} ${rt}`,
+    `v ${h - rt - rb}`,
+    `a ${rb} ${rb} 0 0 1 ${-rb} ${rb}`,
+    `h ${-(w - 2 * rb)}`,
+    `a ${rb} ${rb} 0 0 1 ${-rb} ${-rb}`,
+    `v ${-(h - rt - rb)}`,
+    `a ${rt} ${rt} 0 0 1 ${rt} ${-rt}`,
+    "Z",
+  ].join(" ");
+}
+
+// ==========================================
+// SHARED HOOKS
+// ==========================================
+function useWidth(ref: RefObject<HTMLElement | null>) {
+  const [width, setWidth] = useState(0);
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+    setWidth(Math.round(node.getBoundingClientRect().width));
+    const observer = new ResizeObserver(([entry]) => {
+      if (entry) setWidth(Math.round(entry.contentRect.width));
+    });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [ref]);
+  return width;
+}
+
+/**
+ * `ready` flips once the chart is on screen, so marks can start collapsed and
+ * grow in. `t` builds a transition string, or `none` under reduced motion.
+ */
+function useReveal(ref: RefObject<HTMLElement | null>) {
+  const reduced = usePrefersReducedMotion();
+  const inView = useInView(ref, { amount: 0.1, once: true });
+  const t = (property: string, ms: number, delay = 0) =>
+    reduced ? "none" : `${property} ${ms}ms ${EASE} ${delay}ms`;
+  return { ready: inView || reduced, t };
+}
+
+/** Keeps the last non-null value, so a tooltip can fade out still showing what it showed. */
+function useHold<T>(value: T | null) {
+  const [held, setHeld] = useState<T | null>(value);
+  useEffect(() => {
+    if (value !== null) setHeld(value);
+  }, [value]);
+  return value ?? held;
+}
+
+/** Eases a list of numbers toward `target`, so a polygon morphs instead of jumping. */
+function useTween(target: number[], ms = 800) {
+  const reduced = usePrefersReducedMotion();
+  const [values, setValues] = useState(target);
+  const current = useRef(values);
+  const key = target.join(",");
+
+  useEffect(() => {
+    if (reduced) {
+      current.current = target;
+      setValues(target);
+      return;
+    }
+    const from = current.current;
+    const start = performance.now();
+    let frame = 0;
+    const tick = (now: number) => {
+      const progress = clamp((now - start) / ms, 0, 1);
+      const eased = 1 - (1 - progress) ** 3;
+      const next = target.map((value, i) => (from[i] ?? 0) + (value - (from[i] ?? 0)) * eased);
+      current.current = next;
+      setValues(next);
+      if (progress < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+    // `target` is a fresh array each render; its contents are what matter.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key, ms, reduced]);
+
+  return values;
+}
+
+// ==========================================
+// SHARED PARTS
+// ==========================================
+interface TipRow {
+  color?: string;
+  label: string;
+  value: string;
+}
+
+interface TipFooter {
+  label: string;
+  value: string;
+  tone?: "up" | "down" | "flat";
+}
+
+const toneText = {
+  up: "text-emerald-600 dark:text-emerald-400",
+  down: "text-rose-600 dark:text-rose-400",
+  flat: "text-muted-foreground",
+};
+
+/**
+ * The hover card for every chart. It sits at (x, y) inside the nearest positioned
+ * ancestor, glides between points while open, and blurs in and out.
+ */
+function Tooltip({
+  open,
+  x,
+  y,
+  place = "right",
   title,
-  caption,
-  metrics,
-}: ChartBlockProps) {
-  const themeColor = getThemeColor(color);
-  const isSelfSizing =
-    type === "donut-legend" ||
-    type === "stacked-bar" ||
-    type === "traffic-sources" ||
-    type === "visitors-by-country" ||
-    type === "metrics-overview";
-
-  // Every share gets a colour: its own, else the palette in order, wrapping.
-  const shareColor = (d: ChartDataPoint, i: number) =>
-    getThemeColor(d.color ?? colors[i % colors.length] ?? "primary");
-
-  if (type === "metrics-overview") {
-    const activeMetrics =
-      metrics ||
-      (data && data.length > 0
-        ? [
-            {
-              id: "metric-1",
-              label: title || "Overview",
-              points: data.map((d) => ({
-                label: d.label,
-                value: d.value,
-              })),
-            },
-          ]
-        : undefined);
-
-    return (
-      <MetricsOverviewChart
-        metrics={activeMetrics}
-        title={title}
-        compareCaption={caption}
-        className={className}
-      />
-    );
-  }
-
-  if (type === "traffic-sources") {
-    return (
-      <TrafficSourcesChart
-        data={data}
-        colors={colors}
-        signUps={signUps}
-        title={title}
-        caption={caption}
-        className={className}
-      />
-    );
-  }
-
-  if (type === "visitors-by-country") {
-    return (
-      <VisitorsByCountryChart
-        data={data}
-        colors={colors}
-        showCodes={showCodes}
-        title={title}
-        caption={caption}
-        className={className}
-      />
-    );
-  }
+  rows,
+  footer,
+}: {
+  open: boolean;
+  x: number | string;
+  y: number | string;
+  place?: "right" | "left" | "top";
+  title?: string;
+  rows: TipRow[];
+  footer?: TipFooter | null;
+}) {
+  const [warm, setWarm] = useState(false);
+  useEffect(() => setWarm(open), [open]);
+  const reduced = usePrefersReducedMotion();
+  const length = (value: number | string) => (typeof value === "number" ? `${value}px` : value);
+  const fade = "opacity 180ms ease, filter 180ms ease";
 
   return (
     <div
-      className={cn("relative w-full", className)}
-      style={{ height: height ?? (isSelfSizing ? undefined : 300) }}
+      aria-hidden
+      className="pointer-events-none absolute z-30"
+      style={{
+        left: length(x),
+        top: length(y),
+        opacity: open ? 1 : 0,
+        filter: open ? "none" : "blur(6px)",
+        transition: reduced ? "none" : warm ? `left 240ms ${EASE}, top 240ms ${EASE}, ${fade}` : fade,
+      }}
     >
-      {/* NATIVE CSS ANIMATIONS */}
-      <style>{`
-        @keyframes drawLine { from { clip-path: inset(-8px 100% -8px -8px); } to { clip-path: inset(-8px -8px -8px -8px); } }
-        @keyframes growUp { from { transform: scaleY(0); opacity: 0; } to { transform: scaleY(1); opacity: 1; } }
-        @keyframes fadeUp { from { transform: translateY(10px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-        .animate-draw { animation: drawLine 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-        .animate-grow { animation: growUp 1s cubic-bezier(0.22, 1, 0.36, 1) forwards; transform-origin: bottom; }
-        .animate-fade { animation: fadeUp 1s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-      `}</style>
-
-      {type === "bar" && (
-        <BarChart
-          data={data}
-          color={themeColor}
-          prefix={valuePrefix}
-          suffix={valueSuffix}
-          showGrid={showGrid}
-        />
-      )}
-
-      {type === "line" && (
-        <SmoothLineChart
-          data={data}
-          color={themeColor}
-          prefix={valuePrefix}
-          suffix={valueSuffix}
-          showGrid={showGrid}
-          showArea={showArea}
-        />
-      )}
-
-      {(type === "pie" || type === "donut") && (
-        <CircularChart
-          data={data}
-          type={type}
-          color={themeColor}
-          prefix={valuePrefix}
-          suffix={valueSuffix}
-        />
-      )}
-
-      {type === "donut-legend" && (
-        <DonutLegendChart
-          data={data}
-          shareColor={shareColor}
-          prefix={valuePrefix}
-          suffix={valueSuffix}
-          centerLabel={centerLabel}
-          hoverLabel={hoverLabel}
-        />
-      )}
-
-      {type === "stacked-bar" && (
-        <StackedBarChart
-          data={data}
-          shareColor={shareColor}
-          prefix={valuePrefix}
-          suffix={valueSuffix}
-        />
-      )}
-    </div>
-  );
-}
-
-// ==========================================
-// 1. HTML FLEXBOX BAR CHART (Flawless Scaling)
-// ==========================================
-function BarChart({
-  data,
-  color,
-  prefix,
-  suffix,
-  showGrid,
-}: {
-  data: ChartDataPoint[];
-  color: string;
-  prefix: string;
-  suffix: string;
-  showGrid: boolean;
-}) {
-  const maxVal = Math.max(...data.map((d) => d.value), 1);
-  const gridLines = [1, 0.75, 0.5, 0.25, 0];
-
-  return (
-    <div className="relative w-full h-full flex flex-col pt-6 pl-12 pr-4 animate-fade">
-      {/* Background Grid & Y-Axis */}
-      <div className="absolute inset-0 top-6 bottom-8 left-12 right-4 flex flex-col justify-between pointer-events-none z-0">
-        {gridLines.map((ratio, i) => (
-          <div key={i} className="flex items-center w-full relative">
-            <span className="absolute -left-3 -translate-x-full text-[10px] font-medium text-muted-foreground">
-              {prefix}
-              {Math.round(maxVal * ratio)}
-              {suffix}
-            </span>
-            {showGrid && (
-              <div className="w-full border-t border-dashed border-border" />
-            )}
-          </div>
-        ))}
-      </div>
-
-      {/* Bars Container */}
-      <div className="relative z-10 flex-1 flex items-end justify-between gap-1 sm:gap-2 px-2 pb-8">
-        {data.map((d, i) => (
-          <div
-            key={i}
-            className="group relative flex flex-col items-center justify-end w-full h-full"
-          >
-            {/* Tooltip */}
-            <div className="absolute -top-12 opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100 transition-all duration-200 pointer-events-none z-50 flex flex-col items-center">
-              <div
-                className={cn(inkOn(color), "px-3 py-1.5 rounded-lg border border-border/20 text-xs font-semibold whitespace-nowrap text-center")}
-                style={{ backgroundColor: color }}
+      <div
+        className={cn(
+          "w-max min-w-36 max-w-60 rounded-2xl bg-card p-3 text-xs text-card-foreground ring-1 ring-[#F7F7F6] dark:ring-border/60",
+          RAISED,
+          place === "right" && "ml-4 -translate-y-1/2",
+          place === "left" && "-ml-4 -translate-x-full -translate-y-1/2",
+          place === "top" && "-mt-3 -translate-x-1/2 -translate-y-full",
+        )}
+      >
+        {title ? <div className="text-[11px] font-medium text-muted-foreground">{title}</div> : null}
+        <div className={cn("flex flex-col gap-1.5", title && "mt-2")}>
+          {rows.map((row, i) => (
+            <div key={`${row.label}-${i}`} className="flex items-center gap-2">
+              {row.color ? (
+                <span className="size-2 shrink-0 rounded-full" style={{ background: row.color }} />
+              ) : null}
+              {row.label ? <span className="flex-1 text-foreground">{row.label}</span> : null}
+              <span
+                className={cn(
+                  "font-semibold tabular-nums text-foreground",
+                  row.label ? "ml-auto" : "text-sm",
+                )}
               >
-                <div className="text-[10px] opacity-80 uppercase tracking-wider font-semibold">
-                  {d.label}
-                </div>
-                <div>
-                  {prefix}
-                  {d.value}
-                  {suffix}
-                </div>
-              </div>
-              <div className="w-2 h-2 rotate-45 -mt-1" style={{ backgroundColor: color }} />
+                {row.value}
+              </span>
             </div>
-
-            {/* Flat-Bottom Bar */}
-            <div
-              className="w-full max-w-[48px] rounded-t-md opacity-90 group-hover:opacity-100 transition-opacity animate-grow cursor-pointer"
-              style={{
-                height: `${(d.value / maxVal) * 100}%`,
-                backgroundColor: color,
-                animationDelay: `${i * 0.04}s`,
-              }}
-            >
-              <div className="w-full h-1.5 bg-white/30 rounded-t-md" />
-            </div>
-
-            {/* X-Axis Label */}
-            <span className="absolute -bottom-6 text-[10px] font-medium text-muted-foreground group-hover:text-foreground transition-colors whitespace-nowrap overflow-hidden text-ellipsis max-w-full">
-              {d.label}
+          ))}
+        </div>
+        {footer ? (
+          <div className={cn("-mx-1.5 -mb-1.5 mt-2.5 flex items-center gap-4 rounded-xl px-2 py-1.5", WELL)}>
+            <span className="text-muted-foreground">{footer.label}</span>
+            <span className={cn("ml-auto font-semibold tabular-nums", footer.tone ? toneText[footer.tone] : "text-foreground")}>
+              {footer.value}
             </span>
           </div>
-        ))}
+        ) : null}
       </div>
     </div>
   );
 }
 
-// ==========================================
-// 2. SVG SMOOTH CURVE CHART (Line + Area Merge)
-// ==========================================
-function SmoothLineChart({
-  data,
-  color,
-  prefix,
-  suffix,
-  showGrid,
-  showArea,
+interface TabOption {
+  id: string;
+  label: string;
+  icon?: ReactNode;
+}
+
+/**
+ * One pill that slides to the active option, with a second, fainter pill that
+ * follows the pointer. Tabs by default; `kind="switch"` makes it a radio group.
+ */
+function SegmentedTabs({
+  options,
+  value,
+  onChange,
+  label,
+  kind = "tabs",
+  className,
 }: {
-  data: ChartDataPoint[];
-  color: string;
-  prefix: string;
-  suffix: string;
-  showGrid: boolean;
-  showArea: boolean;
+  options: TabOption[];
+  value: string;
+  onChange: (id: string) => void;
+  label: string;
+  kind?: "tabs" | "switch";
+  className?: string;
 }) {
-  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
-  const maxVal = Math.max(...data.map((d) => d.value), 1);
-  // An id that is valid whatever the colour is: `var(--primary)` (the
-  // default) is not a legal fragment for `url(#…)`, which left the area black.
-  const cleanColorId = useId().replace(/[^a-zA-Z0-9_-]/g, "");
+  const { containerProps, pillRef } = useHoverPill<HTMLDivElement>();
+  const trackRef = useRef<HTMLDivElement>(null);
+  const items = useRef<Record<string, HTMLButtonElement | null>>({});
+  const [box, setBox] = useState<{ left: number; width: number } | null>(null);
+  const [armed, setArmed] = useState(false);
+  const ids = options.map((option) => option.id).join("|");
 
-  // Calculate X/Y percentages for the data
-  const points = data.map((d, i) => ({
-    x: (i / Math.max(data.length - 1, 1)) * 100,
-    y: 100 - (d.value / maxVal) * 100,
-    label: d.label,
-    value: d.value,
-  }));
+  useEffect(() => {
+    const measure = () => {
+      const node = items.current[value];
+      if (!node) return;
+      const left = node.offsetLeft;
+      const width = node.offsetWidth;
+      setBox((prev) => (prev && prev.left === left && prev.width === width ? prev : { left, width }));
+    };
+    measure();
+    const frame = requestAnimationFrame(() => setArmed(true));
+    const observer = new ResizeObserver(measure);
+    if (trackRef.current) observer.observe(trackRef.current);
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+    };
+  }, [value, ids]);
 
-  // Mathematical cubic bezier curve generator for a premium SaaS look
-  const createSmoothPath = (pts: { x: number; y: number }[]) => {
-    const first = pts[0];
-    if (!first) return "";
-    let d = `M ${first.x} ${first.y}`;
-    for (let i = 1; i < pts.length; i++) {
-      const prev = pts[i - 1];
-      const curr = pts[i];
-      if (!prev || !curr) continue;
-      const cpX = (prev.x + curr.x) / 2; // Midpoint easing
-      d += ` C ${cpX} ${prev.y}, ${cpX} ${curr.y}, ${curr.x} ${curr.y}`;
-    }
-    return d;
+  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    const index = options.findIndex((option) => option.id === value);
+    let next = index;
+    if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (index + 1) % options.length;
+    else if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = (index - 1 + options.length) % options.length;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = options.length - 1;
+    else return;
+    event.preventDefault();
+    const id = options[next]?.id;
+    if (!id) return;
+    onChange(id);
+    items.current[id]?.focus();
   };
 
-  const smoothPath = createSmoothPath(points);
-  const areaPath = `${smoothPath} L 100 100 L 0 100 Z`;
+  const tabs = kind === "tabs";
 
   return (
-    <div className="relative w-full h-full pt-6 pb-8 pl-12 pr-4 animate-fade">
-      {/* Background Grid */}
-      <div className="absolute inset-0 top-6 bottom-8 left-12 right-4 flex flex-col justify-between pointer-events-none z-0">
-        {[1, 0.5, 0].map((ratio, i) => (
-          <div key={i} className="flex items-center w-full relative h-0">
-            <span className="absolute -left-3 -translate-x-full text-[10px] font-medium text-muted-foreground">
-              {prefix}
-              {Math.round(maxVal * ratio)}
-              {suffix}
-            </span>
-            {showGrid && (
-              <div className="w-full border-t border-dashed border-border" />
-            )}
-          </div>
-        ))}
-      </div>
-
-      {/* Vector Graphics. The draw-in is a left-to-right clip reveal rather
-          than a stroke-dasharray sweep: with a non-scaling stroke the dash
-          pattern is measured in screen pixels, not pathLength units, so a
-          dashed draw cut the line into pieces whose count changed with width. */}
-      <svg
-        viewBox="0 0 100 100"
-        preserveAspectRatio="none"
-        className="absolute inset-0 top-6 bottom-8 left-12 right-4 w-[calc(100%-64px)] h-[calc(100%-56px)] overflow-visible z-10 animate-draw"
-      >
-        <defs>
-          <linearGradient
-            id={`area-grad-${cleanColorId}`}
-            x1="0"
-            y1="0"
-            x2="0"
-            y2="1"
-          >
-            <stop offset="0%" stopColor={color} stopOpacity="0.35" />
-            <stop offset="100%" stopColor={color} stopOpacity="0.0" />
-          </linearGradient>
-        </defs>
-
-        {/* Optional Area Fill */}
-        {showArea && (
-          <path
-            d={areaPath}
-            fill={`url(#area-grad-${cleanColorId})`}
-            className="animate-fade"
-          />
+    <div
+      {...containerProps}
+      ref={trackRef}
+      role={tabs ? "tablist" : "radiogroup"}
+      aria-label={label}
+      onKeyDown={onKeyDown}
+      className={cn(
+        "relative inline-flex max-w-full items-center rounded-full p-1",
+        WELL,
+        "[overflow-x:auto] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+        className,
+      )}
+    >
+      <span
+        ref={pillRef}
+        aria-hidden
+        className="pointer-events-none absolute left-0 top-0 rounded-full bg-foreground/[0.06] opacity-0"
+      />
+      <span
+        aria-hidden
+        className={cn(
+          "pointer-events-none absolute bottom-1 top-1 rounded-full bg-card shadow-[0_1px_2px_rgba(0,0,0,0.06),0_6px_14px_-6px_rgba(0,0,0,0.16)]",
+          armed && "transition-[left,width] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
         )}
-
-        {/* Animated Line Stroke */}
-        <path
-          d={smoothPath}
-          fill="none"
-          stroke={color}
-          strokeWidth="2.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          style={{ vectorEffect: "non-scaling-stroke" }}
-        />
-      </svg>
-
-      {/* HTML Interaction Overlay (Perfectly round dots that never squash) */}
-      <div className="absolute inset-0 top-6 bottom-8 left-12 right-4 z-20">
-        {points.map((p, i) => (
-          <div
-            key={i}
-            className="absolute top-0 bottom-0 cursor-crosshair group"
-            style={{
-              left: `${p.x}%`,
-              width: `${100 / Math.max(points.length - 1, 1)}%`,
-              transform: "translateX(-50%)",
+        style={{ left: box?.left ?? 0, width: box?.width ?? 0, opacity: box ? 1 : 0 }}
+      />
+      {options.map((option) => {
+        const active = option.id === value;
+        return (
+          <button
+            key={option.id}
+            ref={(node) => {
+              items.current[option.id] = node;
             }}
-            onMouseEnter={() => setHoveredIndex(i)}
-            onMouseLeave={() => setHoveredIndex(null)}
-          >
-            {/* HTML Dot positioned accurately over the SVG path */}
-            <div
-              className={cn(
-                "absolute w-3 h-3 rounded-full bg-background border-2 transition-all duration-200 pointer-events-none",
-                hoveredIndex === i
-                  ? "scale-100 opacity-100"
-                  : "scale-50 opacity-0",
-              )}
-              style={{
-                top: `${p.y}%`,
-                left: "50%",
-                transform: "translate(-50%, -50%)",
-                borderColor: color,
-              }}
-            >
-              {/* Tooltip */}
-              <div
-                className={cn(
-                  "absolute -top-10 left-1/2 -translate-x-1/2 flex flex-col items-center transition-all duration-200",
-                  hoveredIndex === i
-                    ? "opacity-100 scale-100"
-                    : "opacity-0 scale-95",
-                )}
-              >
-                <div
-                  className={cn(inkOn(color), "px-3 py-1.5 rounded-lg border border-border/20 text-xs font-semibold whitespace-nowrap text-center")}
-                  style={{ backgroundColor: color }}
-                >
-                  <div className="text-[10px] opacity-80 uppercase tracking-wider font-semibold">
-                    {p.label}
-                  </div>
-                  <div>
-                    {prefix}
-                    {p.value}
-                    {suffix}
-                  </div>
-                </div>
-                <div className="w-2 h-2 rotate-45 -mt-1" style={{ backgroundColor: color }} />
-              </div>
-            </div>
-
-            {/* X-Axis Label */}
-            <span
-              className={cn(
-                "absolute -bottom-6 left-1/2 -translate-x-1/2 text-[10px] font-medium whitespace-nowrap transition-colors",
-                hoveredIndex === i
-                  ? "text-foreground font-semibold"
-                  : "text-muted-foreground",
-              )}
-            >
-              {p.label}
-            </span>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-// ==========================================
-// 3. SVG STROKE-DASHARRAY CHART (Pie/Donut)
-// ==========================================
-function CircularChart({
-  data,
-  type,
-  color,
-  prefix,
-  suffix,
-}: {
-  data: ChartDataPoint[];
-  type: "pie" | "donut";
-  color: string;
-  prefix: string;
-  suffix: string;
-}) {
-  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
-
-  const total = data.reduce((sum, d) => sum + d.value, 0);
-  const radius = type === "pie" ? 25 : 40;
-  const strokeWidth = type === "pie" ? 50 : 20;
-  const circumference = 2 * Math.PI * radius;
-
-  // Each slice starts where the previous one ended. Precomputed rather than
-  // accumulated in a mutable variable inside map(), so the mapper stays pure.
-  const sliceRatios = data.map((d) => d.value / (total || 1));
-  const startRatios: number[] = [];
-  sliceRatios.reduce((acc, ratio) => {
-    startRatios.push(acc);
-    return acc + ratio;
-  }, 0);
-
-  // Map data to stroke dashes
-  const slices = data.map((d, i) => {
-    const sliceRatio = sliceRatios[i] ?? 0;
-    const startRatio = startRatios[i] ?? 0;
-    const strokeDasharray = `${sliceRatio * circumference} ${circumference}`;
-    const strokeDashoffset = -(startRatio * circumference);
-    const endOffset = (startRatio + sliceRatio) * circumference;
-
-    const midAngle =
-      ((endOffset - (sliceRatio * circumference) / 2) / circumference) *
-        Math.PI *
-        2 -
-      Math.PI / 2;
-    const tooltipRadius = type === "pie" ? 30 : 40;
-
-    // Convert polar to cartesian for the tooltip
-    const tx = 50 + tooltipRadius * Math.cos(midAngle);
-    const ty = 50 + tooltipRadius * Math.sin(midAngle);
-
-    return {
-      ...d,
-      strokeDasharray,
-      strokeDashoffset,
-      opacity: 1 - i * 0.15,
-      tx,
-      ty,
-    };
-  });
-  const hovered = hoveredIndex === null ? undefined : slices[hoveredIndex];
-
-  return (
-    <div className="relative w-full h-full flex items-center justify-center animate-fade">
-      {/* 1:1 Aspect Ratio Container forces perfect circles */}
-      <div className="relative aspect-square h-full max-h-[300px]">
-        <svg
-          viewBox="0 0 100 100"
-          className="w-full h-full overflow-visible -rotate-90"
-        >
-          {slices.map((slice, i) => (
-            <circle
-              key={i}
-              cx="50"
-              cy="50"
-              r={radius}
-              fill="none"
-              stroke={color}
-              strokeWidth={strokeWidth}
-              strokeDasharray={slice.strokeDasharray}
-              strokeDashoffset={slice.strokeDashoffset}
-              className={cn(
-                "transition-all duration-300 cursor-crosshair",
-                hoveredIndex !== null && hoveredIndex !== i
-                  ? "opacity-30"
-                  : "opacity-100",
-              )}
-              style={{ opacity: slice.opacity }}
-              onMouseEnter={() => setHoveredIndex(i)}
-              onMouseLeave={() => setHoveredIndex(null)}
-            />
-          ))}
-
-          {/* Inner ring to give Donut a sharp edge */}
-          {type === "donut" && (
-            <circle
-              cx="50"
-              cy="50"
-              r={radius - strokeWidth / 2}
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="0.5"
-              className="text-border pointer-events-none"
-            />
-          )}
-        </svg>
-
-        {/* Tooltip Overlay */}
-        {hovered && (
-          <div
-            className="absolute z-50 pointer-events-none animate-in fade-in zoom-in-95 duration-200 flex flex-col items-center"
-            style={{
-              left: `${hovered.tx}%`,
-              top: `${hovered.ty}%`,
-              transform: "translate(-50%, -50%)",
-            }}
-          >
-            <div
-              className={cn(inkOn(color), "px-3 py-1.5 rounded-lg border border-border/20 text-xs font-semibold whitespace-nowrap text-center")}
-              style={{ backgroundColor: color }}
-            >
-              <div className="text-[10px] opacity-80 uppercase tracking-wider font-semibold">
-                {hovered.label}
-              </div>
-              <div>
-                {prefix}
-                {hovered.value}
-                {suffix}
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Donut Center Total Label */}
-        {type === "donut" && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-            <span className="text-xs font-medium text-muted-foreground">Total</span>
-            <span className="text-xl font-semibold text-foreground">
-              {prefix}
-              {total}
-              {suffix}
-            </span>
-          </div>
-        )}
-      </div>
-    </div>
-  );
-}
-
-// ==========================================
-// 4. DONUT + LEGEND (categorical shares, hover either side)
-// ==========================================
-function DonutLegendChart({
-  data,
-  shareColor,
-  prefix,
-  suffix,
-  centerLabel,
-  hoverLabel,
-}: {
-  data: ChartDataPoint[];
-  shareColor: (d: ChartDataPoint, i: number) => string;
-  prefix: string;
-  suffix: string;
-  centerLabel: string;
-  hoverLabel: string;
-}) {
-  const [active, setActive] = useState<number | null>(null);
-  const total = data.reduce((sum, d) => sum + d.value, 0) || 1;
-  const R = 38;
-  const C = 2 * Math.PI * R;
-  const GAP = 2; // surface gap between segments, in viewBox units
-
-  // Where each segment starts, precomputed so the mapper stays pure.
-  const starts: number[] = [];
-  data.reduce((acc, d) => {
-    starts.push(acc);
-    return acc + (C * d.value) / total;
-  }, 0);
-
-  // The centre reads the hovered share; at rest, the largest one.
-  const largest = data.reduce((best, d, i) => (d.value > (data[best]?.value ?? -Infinity) ? i : best), 0);
-  const shown = data[active ?? largest];
-
-  return (
-    <div className="flex flex-col items-center gap-5 animate-fade sm:flex-row">
-      <div className="relative size-36 shrink-0">
-        <svg viewBox="0 0 100 100" className="size-full -rotate-90" role="img" aria-label="Share of the whole by category">
-          {data.map((d, i) => {
-            const length = (C * d.value) / total;
-            return (
-              <circle
-                key={d.label}
-                cx="50"
-                cy="50"
-                r={R}
-                fill="none"
-                stroke={shareColor(d, i)}
-                strokeWidth={active === i ? 16 : 14}
-                strokeDasharray={`${Math.max(0, length - GAP)} ${C}`}
-                strokeDashoffset={-(starts[i] ?? 0)}
-                onMouseEnter={() => setActive(i)}
-                onMouseLeave={() => setActive(null)}
-                className={cn(
-                  "cursor-pointer transition-[stroke-width,opacity] duration-200",
-                  active !== null && active !== i && "opacity-40",
-                )}
-              />
-            );
-          })}
-        </svg>
-        {shown && (
-          <div className="absolute inset-0 grid place-items-center text-center">
-            <div>
-              <p className="text-xl font-semibold tabular-nums text-foreground">
-                {prefix}
-                {shown.value}
-                {suffix}
-              </p>
-              <p className="text-[10px] text-muted-foreground">{active === null ? centerLabel : hoverLabel}</p>
-            </div>
-          </div>
-        )}
-      </div>
-      <ul className="min-w-0 flex-1 space-y-2 text-sm">
-        {data.map((d, i) => (
-          <li
-            key={d.label}
-            onMouseEnter={() => setActive(i)}
-            onMouseLeave={() => setActive(null)}
+            type="button"
+            role={tabs ? "tab" : "radio"}
+            {...(tabs ? { "aria-selected": active } : { "aria-checked": active })}
+            tabIndex={active ? 0 : -1}
+            data-pill
+            onClick={() => onChange(option.id)}
             className={cn(
-              "flex items-start gap-2.5 transition-opacity",
-              active !== null && active !== i && "opacity-50",
+              "relative z-10 inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-sm font-medium transition-colors duration-500",
+              FOCUS,
+              active ? "text-foreground" : "text-muted-foreground hover:text-foreground",
             )}
           >
-            <span
-              className="mt-1.5 size-2.5 shrink-0 rounded-full"
-              style={{ backgroundColor: shareColor(d, i) }}
-            />
-            <span className="min-w-0 flex-1 leading-snug">{d.label}</span>
-            <span className="font-medium tabular-nums">
-              {prefix}
-              {d.value}
-              {suffix}
-            </span>
-          </li>
-        ))}
-      </ul>
+            {option.icon}
+            {option.label}
+          </button>
+        );
+      })}
     </div>
   );
 }
 
-// ==========================================
-// 5. STACKED BAR (one bar split into shares, legend below)
-// ==========================================
-function StackedBarChart({
-  data,
-  shareColor,
-  prefix,
-  suffix,
+/** The card the self-contained charts sit in: Tray surface, an optional header, a blur entrance. */
+function ChartCard({
+  title,
+  caption,
+  href,
+  action,
+  swapKey,
+  className,
+  children,
 }: {
-  data: ChartDataPoint[];
-  shareColor: (d: ChartDataPoint, i: number) => string;
-  prefix: string;
-  suffix: string;
+  title?: string;
+  caption?: string;
+  href?: string;
+  action?: ReactNode;
+  swapKey?: unknown;
+  className?: string;
+  children: ReactNode;
 }) {
-  const total = data.reduce((sum, d) => sum + d.value, 0) || 1;
+  const ref = useRef<HTMLElement>(null);
+  useBlurReveal(ref);
+  useSwapBlur(ref, swapKey, 0, 1.5);
+
   return (
-    <div className="animate-fade">
-      <div className="flex h-8 gap-0.5 overflow-hidden rounded-lg" role="img" aria-label="Share of the whole by category">
-        {data.map((d, i) => (
-          <div
-            key={d.label}
-            style={{ width: `${(d.value / total) * 100}%`, backgroundColor: shareColor(d, i) }}
-            title={`${d.label} ${prefix}${d.value}${suffix}`}
-            className="h-full first:rounded-l-lg last:rounded-r-lg"
-          />
-        ))}
-      </div>
-      <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-xs">
-        {data.map((d, i) => (
-          <li key={d.label} className="flex items-center gap-1.5">
-            <span className="size-2 rounded-full" style={{ backgroundColor: shareColor(d, i) }} />
-            <span className="text-muted-foreground">{d.label}</span>
-            <span className="font-medium tabular-nums">
-              {prefix}
-              {d.value}
-              {suffix}
-            </span>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <section ref={ref} data-reveal-root className={cn(SURFACE, "w-full p-6 text-card-foreground", className)}>
+      {title || caption || action ? (
+        <header data-reveal className="mb-5 flex items-start justify-between gap-4">
+          <div className="min-w-0">
+            {title ? (
+              <h3 className="text-base font-semibold tracking-tight">
+                {href ? (
+                  <a
+                    href={href}
+                    className={cn("group inline-flex items-center gap-1 rounded-md", FOCUS)}
+                  >
+                    {title}
+                    <ArrowUpRightIcon className="size-4 text-muted-foreground" />
+                  </a>
+                ) : (
+                  title
+                )}
+              </h3>
+            ) : null}
+            {caption ? <p className="mt-0.5 text-sm text-muted-foreground">{caption}</p> : null}
+          </div>
+          {action}
+        </header>
+      ) : null}
+      {children}
+    </section>
+  );
+}
+
+function DeltaBadge({ change, className }: { change: number; className?: string }) {
+  const rounded = Math.abs(change) < 0.05 ? 0 : change;
+  const tone = rounded > 0 ? "up" : rounded < 0 ? "down" : "flat";
+  const Icon = tone === "up" ? ArrowUpRightIcon : tone === "down" ? ArrowDownRightIcon : MinusIcon;
+  return (
+    <span
+      className={cn(
+        "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium tabular-nums",
+        tone === "up" && "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
+        tone === "down" && "bg-rose-500/10 text-rose-600 dark:text-rose-400",
+        tone === "flat" && cn(WELL, "text-muted-foreground"),
+        className,
+      )}
+    >
+      <Icon className="size-3" animated={false} />
+      {formatChange(change)}
+    </span>
   );
 }
 
 // ==========================================
-// 6. TRAFFIC SOURCES & VISITORS BY COUNTRY (Dashboard Breakdown Visualizations)
+// SHARES: ITEMS, LEGEND, RING
 // ==========================================
-const integerFormat = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
-const compactFormat = new Intl.NumberFormat("en-US", {
-  notation: "compact",
-  maximumFractionDigits: 1,
-});
-
-const formatNumber = (value: number) => integerFormat.format(value);
-const formatCompact = (value: number) =>
-  Math.abs(value) < 10000 ? formatNumber(value) : compactFormat.format(value);
-const formatShare = (share: number) =>
-  share <= 0 ? "0%" : share < 0.01 ? "<1%" : `${Math.round(share * 100)}%`;
-const formatRate = (rate: number) =>
-  rate === 0 ? "0%" : `${(rate * 100).toFixed(rate < 0.1 ? 1 : 0)}%`;
-const plural = (count: number, [one, many]: [string, string]) =>
-  count === 1 ? one : many;
-const sumValues = (values: number[]) => values.reduce((total, value) => total + value, 0);
-
-interface BreakdownSlice {
+interface ShareItem {
   key: string;
-  name: string;
+  label: string;
   value: number;
   share: number;
   color: string;
   code?: string;
 }
 
-function composeBreakdownShares(
-  shares: ChartDataPoint[],
-  palette: string[] = DASH_COLORS
-): { slices: BreakdownSlice[]; total: number } {
-  const rows = [...shares].filter((s) => s.value > 0).sort((a, b) => b.value - a.value);
-  const total = sumValues(rows.map((r) => r.value));
-  if (!total) return { slices: [], total: 0 };
-  const top = rows.slice(0, rows.length > 4 ? 3 : 4);
-  const rest = rows.slice(top.length);
-  const slices: BreakdownSlice[] = top.map((row, index) => ({
-    key: row.id || row.label,
-    name: row.label,
+function makeShares(
+  data: ChartDataPoint[],
+  base: string,
+  colors?: string[],
+  sorted = false,
+): ShareItem[] {
+  const rows = sorted ? [...data].sort((a, b) => b.value - a.value) : data;
+  const total = sum(rows.map((row) => row.value)) || 1;
+  const shades = ramp(base, rows.length);
+  return rows.map((row, i) => ({
+    key: row.id ?? `${row.label}-${i}`,
+    label: row.label,
     value: row.value,
     share: row.value / total,
-    color: row.color || palette[index % palette.length] || "#94a3b8",
     code: row.code,
+    color: row.color
+      ? getThemeColor(row.color)
+      : colors?.length
+        ? getThemeColor(colors[i % colors.length]!)
+        : shades[i]!,
   }));
-  if (rest.length) {
-    const value = sumValues(rest.map((r) => r.value));
-    slices.push({
-      key: "__other",
-      name: `Other (${rest.length})`,
-      value,
-      share: value / total,
-      color: "#94a3b8",
-    });
+}
+
+/** Spread `units` slots across the shares by size, every share with a value getting at least one. */
+function allocateUnits(items: ShareItem[], units: number): string[] {
+  const live = items.filter((item) => item.value > 0);
+  const total = sum(live.map((item) => item.value));
+  if (!live.length || !total) return [];
+  const counts = live.map((item) => Math.floor((item.value / total) * units));
+  const order = live
+    .map((item, i) => ({ i, rest: (item.value / total) * units - counts[i]! }))
+    .sort((a, b) => b.rest - a.rest);
+  let spare = units - sum(counts);
+  for (let k = 0; spare > 0; k = (k + 1) % order.length, spare--) counts[order[k]!.i]! += 1;
+  counts.forEach((count, i) => {
+    if (count > 0) return;
+    const donor = counts.indexOf(Math.max(...counts));
+    if (counts[donor]! > 1) {
+      counts[donor]! -= 1;
+      counts[i] = 1;
+    }
+  });
+  return live.flatMap((item, i) => Array.from({ length: counts[i]! }, () => item.key));
+}
+
+/** A list of shares. Hover or focus a row to light its slice; one pill slides between rows. */
+function LegendList({
+  items,
+  active,
+  onActive,
+  format,
+  showShare = false,
+  className,
+}: {
+  items: ShareItem[];
+  active: string | null;
+  onActive: (key: string | null) => void;
+  format: (value: number) => string;
+  showShare?: boolean;
+  className?: string;
+}) {
+  const { containerProps, pillRef } = useHoverPill<HTMLDivElement>();
+  return (
+    <div {...containerProps} role="list" className={cn("relative flex flex-col", className)}>
+      <span
+        ref={pillRef}
+        aria-hidden
+        className="pointer-events-none absolute left-0 top-0 rounded-2xl bg-foreground/[0.04] opacity-0"
+      />
+      {items.map((item) => (
+        <div
+          key={item.key}
+          role="listitem"
+          tabIndex={0}
+          data-pill
+          data-reveal
+          onPointerEnter={() => onActive(item.key)}
+          onPointerLeave={() => onActive(null)}
+          onFocus={() => onActive(item.key)}
+          onBlur={() => onActive(null)}
+          className={cn(
+            "relative z-10 flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm transition-opacity duration-500",
+            FOCUS,
+            active !== null && active !== item.key && "opacity-55",
+          )}
+        >
+          <span className="size-2.5 shrink-0 rounded-full" style={{ background: item.color }} />
+          {item.code ? (
+            <span
+              className={cn(
+                "w-7 rounded-md py-0.5 text-center text-[10px] font-semibold tracking-wide text-muted-foreground",
+                WELL,
+              )}
+            >
+              {item.code}
+            </span>
+          ) : null}
+          <span className="min-w-0 flex-1 truncate font-medium">{item.label}</span>
+          <span className="tabular-nums text-muted-foreground">{format(item.value)}</span>
+          {showShare ? (
+            <span className="w-10 text-right tabular-nums text-muted-foreground/80">
+              {formatShare(item.share)}
+            </span>
+          ) : null}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+const RING = 220;
+
+function RingCenter({ value, caption, swapKey }: { value: string; caption?: string; swapKey: unknown }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useSwapBlur(ref, swapKey, 0, 2);
+  return (
+    <div
+      ref={ref}
+      className="pointer-events-none absolute inset-0 grid place-content-center px-[22%] text-center"
+    >
+      <span data-swap className="block text-2xl font-semibold tracking-tight tabular-nums">
+        {value}
+      </span>
+      {caption ? (
+        <span data-swap className="mt-0.5 block truncate text-xs text-muted-foreground">
+          {caption}
+        </span>
+      ) : null}
+    </div>
+  );
+}
+
+/**
+ * A ring of rounded, gapped slices (a pie when `thickness` fills the radius).
+ * Slices sweep in clockwise, pop out on hover and open a tooltip at their edge.
+ */
+function Ring({
+  items,
+  thickness = 36,
+  active,
+  onActive,
+  format,
+  children,
+  className,
+  style,
+}: {
+  items: ShareItem[];
+  thickness?: number;
+  active: string | null;
+  onActive: (key: string | null) => void;
+  format: (value: number) => string;
+  children?: ReactNode;
+  className?: string;
+  style?: CSSProperties;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { ready, t } = useReveal(ref);
+  const uid = useId().replace(/:/g, "");
+  const shown = useHold(active);
+
+  const c = RING / 2;
+  const ro = c - 8;
+  const ri = Math.max(ro - thickness, 0);
+  const gap = 5;
+  const corner = Math.max(Math.min(9, (ro - ri) / 2 - 1), 1);
+  const outer = ro - corner;
+  const inner = ri + corner + (ri <= 0 ? 5 : 0);
+  const point = (r: number, a: number) => `${(c + r * Math.cos(a)).toFixed(2)} ${(c + r * Math.sin(a)).toFixed(2)}`;
+
+  const live = items.filter((item) => item.value > 0);
+  const total = sum(live.map((item) => item.value)) || 1;
+  let angle = -Math.PI / 2;
+  const sectors = live.map((item) => {
+    const from = angle;
+    angle += (item.value / total) * Math.PI * 2;
+    return { item, from, to: angle, mid: (from + angle) / 2 };
+  });
+
+  const sectorPath = (from: number, to: number) => {
+    const offsetOuter = (gap / 2 + corner) / outer;
+    const offsetInner = (gap / 2 + corner) / inner;
+    let os = from + offsetOuter;
+    let oe = to - offsetOuter;
+    let is = from + offsetInner;
+    let ie = to - offsetInner;
+    if (oe < os) os = oe = (from + to) / 2;
+    if (ie < is) is = ie = (from + to) / 2;
+    return [
+      `M ${point(outer, os)}`,
+      `A ${outer} ${outer} 0 ${oe - os > Math.PI ? 1 : 0} 1 ${point(outer, oe)}`,
+      `L ${point(inner, ie)}`,
+      `A ${inner} ${inner} 0 ${ie - is > Math.PI ? 1 : 0} 0 ${point(inner, is)}`,
+      "Z",
+    ].join(" ");
+  };
+
+  const focus = sectors.find((sector) => sector.item.key === shown);
+  const maskRadius = (ro + 14) / 2;
+
+  return (
+    <div ref={ref} className={cn("relative mx-auto aspect-square w-full", className)} style={style}>
+      <svg viewBox={`0 0 ${RING} ${RING}`} className="size-full overflow-visible">
+        <defs>
+          <mask id={`${uid}m`} maskUnits="userSpaceOnUse" x={0} y={0} width={RING} height={RING}>
+            <circle
+              cx={c}
+              cy={c}
+              r={maskRadius}
+              fill="none"
+              stroke="white"
+              strokeWidth={ro + 14}
+              pathLength={1}
+              transform={`rotate(-90 ${c} ${c})`}
+              style={{
+                strokeDasharray: 1,
+                strokeDashoffset: ready ? 0 : 1,
+                transition: t("stroke-dashoffset", 1100),
+              }}
+            />
+          </mask>
+        </defs>
+        <g mask={`url(#${uid}m)`}>
+          {sectors.map(({ item, from, to, mid }) => {
+            const isActive = active === item.key;
+            const dim = active !== null && !isActive;
+            return (
+              <g
+                key={item.key}
+                style={{
+                  transform: isActive
+                    ? `translate(${(Math.cos(mid) * 5).toFixed(2)}px, ${(Math.sin(mid) * 5).toFixed(2)}px)`
+                    : "translate(0px, 0px)",
+                  opacity: dim ? 0.35 : 1,
+                  transition: reducedSafe(t("transform", 500), t("opacity", 500)),
+                }}
+              >
+                <path
+                  d={sectorPath(from, to)}
+                  tabIndex={0}
+                  role="img"
+                  aria-label={`${item.label}: ${format(item.value)}, ${formatShare(item.share)}`}
+                  onPointerEnter={() => onActive(item.key)}
+                  onPointerLeave={() => onActive(null)}
+                  onFocus={() => onActive(item.key)}
+                  onBlur={() => onActive(null)}
+                  strokeWidth={corner * 2}
+                  strokeLinejoin="round"
+                  style={{ fill: item.color, stroke: item.color }}
+                  className="cursor-pointer outline-none"
+                />
+              </g>
+            );
+          })}
+        </g>
+      </svg>
+      {children}
+      <Tooltip
+        open={active !== null}
+        x={focus ? `${((c + ro * Math.cos(focus.mid)) / RING) * 100}%` : "50%"}
+        y={focus ? `${((c + ro * Math.sin(focus.mid)) / RING) * 100}%` : "50%"}
+        place={focus && Math.cos(focus.mid) < 0 ? "left" : "right"}
+        title={focus?.item.label}
+        rows={focus ? [{ color: focus.item.color, label: "", value: format(focus.item.value) }] : []}
+        footer={focus ? { label: "Share", value: formatShare(focus.item.share) } : null}
+      />
+    </div>
+  );
+}
+
+/** Joins two transition strings, keeping `none` when motion is reduced. */
+function reducedSafe(a: string, b: string) {
+  return a === "none" ? "none" : `${a}, ${b}`;
+}
+
+// ==========================================
+// 1. CARTESIAN CORE (bars + areas: bar, line, multi-area, metrics)
+// ==========================================
+interface CartesianSeries {
+  id: string;
+  label: string;
+  color: string;
+  values: number[];
+}
+
+function Cartesian({
+  labels,
+  fullLabels,
+  series,
+  mode,
+  stacked = false,
+  showGrid = true,
+  showArea = true,
+  height,
+  formatAxis,
+  formatValue,
+  average,
+  averageLabel = "Avg",
+  tracks = false,
+  totalLabel = "Total",
+  tipFooter,
+  ariaLabel,
+  onActiveChange,
+  className,
+}: {
+  labels: string[];
+  fullLabels?: string[];
+  series: CartesianSeries[];
+  mode: "bars" | "area";
+  stacked?: boolean;
+  showGrid?: boolean;
+  showArea?: boolean;
+  height: number;
+  formatAxis: (value: number) => string;
+  formatValue: (value: number) => string;
+  average?: number | null;
+  averageLabel?: string;
+  tracks?: boolean;
+  totalLabel?: string;
+  tipFooter?: (index: number) => TipFooter | null;
+  ariaLabel: string;
+  onActiveChange?: (index: number | null) => void;
+  className?: string;
+}) {
+  const rootRef = useRef<HTMLDivElement>(null);
+  const width = useWidth(rootRef);
+  const { ready, t } = useReveal(rootRef);
+  useBlurReveal(rootRef);
+  const uid = useId().replace(/:/g, "");
+  const [active, setActive] = useState<number | null>(null);
+  const shown = useHold(active);
+
+  useEffect(() => {
+    onActiveChange?.(active);
+  }, [active, onActiveChange]);
+
+  const n = labels.length;
+  const totals = labels.map((_, i) =>
+    stacked
+      ? sum(series.map((s) => s.values[i] ?? 0))
+      : Math.max(0, ...series.map((s) => s.values[i] ?? 0)),
+  );
+  const { ceiling, ticks } = niceScale(Math.max(...totals, average ?? 0, 1));
+
+  const axisWidth = Math.max(...ticks.map((tick) => formatAxis(tick).length)) * 6.4 + 14;
+  const M = { t: 16, r: 10, b: 30, l: Math.max(30, axisWidth) };
+  const pw = Math.max(width - M.l - M.r, 0);
+  const ph = Math.max(height - M.t - M.b, 0);
+  const y = (value: number) => M.t + ph - (value / ceiling) * ph;
+  const band = n ? pw / n : 0;
+  const xAt = (i: number) =>
+    mode === "bars" ? M.l + band * (i + 0.5) : M.l + (n < 2 ? pw / 2 : (pw * i) / (n - 1));
+
+  // Top edge of every layer. Stacked, the first series sits on top.
+  const edges = series.map((s, k) =>
+    labels.map((_, i) =>
+      stacked ? sum(series.slice(k).map((x) => x.values[i] ?? 0)) : (s.values[i] ?? 0),
+    ),
+  );
+  const floors = (k: number) =>
+    stacked && k < series.length - 1 ? edges[k + 1]! : labels.map(() => 0);
+
+  const step = Math.max(1, Math.ceil(36 / (mode === "bars" ? band : pw / Math.max(n - 1, 1) || 1)));
+  const barWidth = clamp(band * 0.56, 6, 34);
+
+  const onMove = (event: PointerEvent<SVGRectElement>) => {
+    const rect = rootRef.current?.getBoundingClientRect();
+    if (!rect || !n) return;
+    const px = event.clientX - rect.left - M.l;
+    const index = mode === "bars" ? Math.floor(px / band) : Math.round(px / (pw / Math.max(n - 1, 1)));
+    setActive(clamp(index, 0, n - 1));
+  };
+
+  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (!n) return;
+    if (event.key === "ArrowRight") setActive((a) => (a === null ? 0 : Math.min(a + 1, n - 1)));
+    else if (event.key === "ArrowLeft") setActive((a) => (a === null ? n - 1 : Math.max(a - 1, 0)));
+    else if (event.key === "Home") setActive(0);
+    else if (event.key === "End") setActive(n - 1);
+    else if (event.key === "Escape") setActive(null);
+    else return;
+    event.preventDefault();
+  };
+
+  const index = shown ?? 0;
+  const cx = xAt(index);
+  const place = cx > width * 0.55 ? "left" : "right";
+  const tipY =
+    mode === "bars"
+      ? clamp(y(totals[index] ?? 0) + 26, M.t + 40, Math.max(M.t + ph - 24, M.t + 40))
+      : M.t + ph * 0.3;
+  const rows: TipRow[] = series.map((s) => ({
+    color: s.label ? s.color : undefined,
+    label: s.label,
+    value: formatValue(s.values[index] ?? 0),
+  }));
+  const footer =
+    tipFooter?.(index) ??
+    (stacked && series.length > 1 ? { label: totalLabel, value: formatValue(totals[index] ?? 0) } : null);
+
+  const lead = series[0];
+  const gridColor = "text-foreground/[0.07]";
+
+  if (!n || !lead) {
+    return <div className={cn("grid place-items-center text-sm text-muted-foreground", className)} style={{ height }}>No data yet</div>;
   }
-  return { slices, total };
+
+  return (
+    <div
+      ref={rootRef}
+      data-reveal-root
+      role="group"
+      aria-label={ariaLabel}
+      tabIndex={0}
+      onKeyDown={onKeyDown}
+      onBlur={() => setActive(null)}
+      className={cn("relative w-full rounded-2xl", FOCUS, className)}
+      style={{ height }}
+    >
+      {width > 0 ? (
+        <svg width={width} height={height} className="absolute inset-0 overflow-visible" aria-hidden>
+          <defs>
+            {series.map((s, k) => (
+              <linearGradient key={s.id} id={`${uid}g${k}`} x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" style={{ stopColor: s.color, stopOpacity: mode === "bars" ? 1 : 0.3 }} />
+                <stop offset="100%" style={{ stopColor: s.color, stopOpacity: mode === "bars" ? 0.62 : 0.03 }} />
+              </linearGradient>
+            ))}
+          </defs>
+
+          {/* grid + y axis */}
+          {ticks.map((tick, i) => (
+            <g key={tick}>
+              {showGrid || i === 0 ? (
+                <line
+                  x1={M.l}
+                  x2={M.l + pw}
+                  y1={y(tick)}
+                  y2={y(tick)}
+                  stroke="currentColor"
+                  strokeWidth={1}
+                  className={i === 0 ? "text-foreground/[0.12]" : gridColor}
+                />
+              ) : null}
+              <text
+                x={M.l - 10}
+                y={y(tick) + 3.5}
+                textAnchor="end"
+                className="fill-muted-foreground text-[10px] font-medium tabular-nums"
+              >
+                {formatAxis(tick)}
+              </text>
+            </g>
+          ))}
+
+          {mode === "bars" ? (
+            <g>
+              {labels.map((_, i) => {
+                const value = totals[i] ?? 0;
+                const h = Math.max((value / ceiling) * ph, value > 0 ? 3 : 0);
+                const x = xAt(i) - barWidth / 2;
+                const isActive = active === i;
+                return (
+                  <g key={i}>
+                    {tracks ? (
+                      <rect
+                        x={x}
+                        y={M.t}
+                        width={barWidth}
+                        height={ph}
+                        rx={barWidth / 2}
+                        className="fill-[#F7F7F6] dark:fill-background/50"
+                      />
+                    ) : (
+                      <rect
+                        x={M.l + band * i + 2}
+                        y={M.t - 6}
+                        width={Math.max(band - 4, 0)}
+                        height={ph + 6}
+                        rx={Math.min(14, band / 2)}
+                        className="fill-foreground"
+                        style={{ opacity: isActive ? 0.045 : 0, transition: t("opacity", 500) }}
+                      />
+                    )}
+                    <path
+                      d={barPath(x, y(value), barWidth, h, Math.min(barWidth / 2, 10), Math.min(barWidth / 2, 5))}
+                      fill={`url(#${uid}g0)`}
+                      style={{
+                        transformBox: "fill-box",
+                        transformOrigin: "50% 100%",
+                        transform: ready ? "scaleY(1)" : "scaleY(0)",
+                        opacity: active !== null && !isActive ? 0.42 : 1,
+                        transition: reducedSafe(t("transform", 800, i * 28), t("opacity", 500)),
+                      }}
+                    />
+                  </g>
+                );
+              })}
+            </g>
+          ) : n > 1 ? (
+            <g>
+              {series.map((s, k) => {
+                const top: Point[] = edges[k]!.map((value, i) => [xAt(i), y(value)]);
+                const floor: Point[] = floors(k).map((value, i) => [xAt(i), y(value)]);
+                const area = `${curvePath(top)} L ${floor[n - 1]![0]} ${floor[n - 1]![1]} ${curveSegments([...floor].reverse())} Z`;
+                const first = k === 0;
+                const draw = 1200;
+                return (
+                  <g key={s.id}>
+                    {showArea || stacked ? (
+                      <path
+                        d={area}
+                        fill={first || !stacked ? `url(#${uid}g${k})` : s.color}
+                        style={{
+                          opacity: ready ? (first || !stacked ? 1 : 0.9) : 0,
+                          transition: t("opacity", 900, 250 + (series.length - k) * 90),
+                        }}
+                      />
+                    ) : null}
+                    <path
+                      d={curvePath(top)}
+                      fill="none"
+                      pathLength={1}
+                      strokeWidth={first ? 2.25 : 1.25}
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      style={{
+                        stroke: s.color,
+                        strokeDasharray: 1,
+                        strokeDashoffset: ready ? 0 : 1,
+                        opacity: ready ? (first ? 1 : 0.7) : 0,
+                        transition: reducedSafe(t("stroke-dashoffset", draw, k * 90), t("opacity", 200, k * 90)),
+                      }}
+                    />
+                  </g>
+                );
+              })}
+            </g>
+          ) : null}
+
+          {average != null ? (
+            <g style={{ opacity: ready ? 1 : 0, transition: t("opacity", 600, 700) }}>
+              <line
+                x1={M.l}
+                x2={M.l + pw}
+                y1={y(average)}
+                y2={y(average)}
+                stroke="currentColor"
+                strokeDasharray="4 5"
+                className="text-foreground/30"
+              />
+              <text
+                x={M.l + pw}
+                y={y(average) - 6}
+                textAnchor="end"
+                className="fill-muted-foreground text-[10px] font-medium"
+              >
+                {averageLabel} {formatAxis(average)}
+              </text>
+            </g>
+          ) : null}
+
+          {/* x axis */}
+          {labels.map((label, i) =>
+            i % step === 0 ? (
+              <text
+                key={i}
+                x={xAt(i)}
+                y={height - 8}
+                textAnchor="middle"
+                className={cn(
+                  "text-[10px] font-medium transition-[fill] duration-500",
+                  active === i ? "fill-foreground" : "fill-muted-foreground",
+                )}
+              >
+                {label}
+              </text>
+            ) : null,
+          )}
+
+          {/* crosshair + dots (areas) */}
+          {mode === "area" && n > 1 ? (
+            <g
+              style={{
+                transform: `translate(${cx}px, 0px)`,
+                opacity: active !== null ? 1 : 0,
+                transition: reducedSafe(t("transform", 220), "opacity 180ms ease"),
+              }}
+            >
+              <line
+                x1={0}
+                x2={0}
+                y1={M.t}
+                y2={M.t + ph}
+                stroke="currentColor"
+                strokeDasharray="3 4"
+                className="text-foreground/25"
+              />
+              {series.map((s, k) => (
+                <circle
+                  key={s.id}
+                  cx={0}
+                  cy={0}
+                  r={4.5}
+                  strokeWidth={2}
+                  className="fill-card"
+                  style={{
+                    stroke: s.color,
+                    transform: `translateY(${y(edges[k]![index] ?? 0)}px)`,
+                    transition: t("transform", 220),
+                  }}
+                />
+              ))}
+            </g>
+          ) : null}
+
+          <rect
+            x={M.l}
+            y={0}
+            width={pw}
+            height={height}
+            fill="transparent"
+            className="touch-pan-y"
+            onPointerMove={onMove}
+            onPointerDown={onMove}
+            onPointerLeave={() => setActive(null)}
+          />
+        </svg>
+      ) : null}
+
+      {width > 0 ? (
+        <Tooltip
+          open={active !== null}
+          x={cx}
+          y={tipY}
+          place={place}
+          title={fullLabels?.[index] ?? labels[index]}
+          rows={rows}
+          footer={footer}
+        />
+      ) : null}
+      <span className="sr-only" aria-live="polite">
+        {active !== null
+          ? `${fullLabels?.[active] ?? labels[active]}: ${rows.map((row) => `${row.label} ${row.value}`.trim()).join(", ")}`
+          : ""}
+      </span>
+    </div>
+  );
 }
 
-function allocateGaugeUnits(slices: BreakdownSlice[], units: number): (BreakdownSlice | null)[] {
-  const total = sumValues(slices.map((slice) => slice.value));
-  if (!total) return Array.from({ length: units }, () => null);
-  const exact = slices.map((slice) => (slice.value / total) * units);
-  const counts = exact.map(Math.floor);
-  let left = units - sumValues(counts);
-  exact
-    .map((value, index) => ({ index, rest: value - Math.floor(value) }))
-    .sort((a, b) => b.rest - a.rest)
-    .forEach(({ index }) => {
-      if (left > 0) {
-        counts[index] = (counts[index] ?? 0) + 1;
-        left -= 1;
-      }
+// ==========================================
+// 2. BAR + LINE (single series)
+// ==========================================
+function singleSeries(data: ChartDataPoint[], color: string): CartesianSeries[] {
+  return [{ id: "value", label: "", color, values: data.map((d) => d.value) }];
+}
+
+// ==========================================
+// 3. PIE / DONUT (+ chip legend)
+// ==========================================
+function CircularChart({
+  items,
+  kind,
+  prefix,
+  suffix,
+  height,
+  className,
+}: {
+  items: ShareItem[];
+  kind: "pie" | "donut";
+  prefix: string;
+  suffix: string;
+  height: number;
+  className?: string;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  useBlurReveal(ref);
+  const [active, setActive] = useState<string | null>(null);
+  const format = (value: number) => `${prefix}${numberFormat.format(value)}${suffix}`;
+  const focus = items.find((item) => item.key === active);
+
+  return (
+    <div
+      ref={ref}
+      data-reveal-root
+      className={cn("flex w-full flex-col items-center justify-center gap-5", className)}
+      style={{ minHeight: height }}
+    >
+      <Ring
+        items={items}
+        thickness={kind === "pie" ? RING : 40}
+        active={active}
+        onActive={setActive}
+        format={format}
+        className="w-full"
+        style={{ maxWidth: Math.max(height - 56, 120) }}
+      >
+        {kind === "donut" ? (
+          <RingCenter
+            value={format(focus ? focus.value : sum(items.map((item) => item.value)))}
+            caption={focus ? focus.label : "total"}
+            swapKey={active}
+          />
+        ) : null}
+      </Ring>
+      <div data-reveal className="flex flex-wrap justify-center gap-x-4 gap-y-1.5 text-xs">
+        {items.map((item) => (
+          <span
+            key={item.key}
+            tabIndex={0}
+            onPointerEnter={() => setActive(item.key)}
+            onPointerLeave={() => setActive(null)}
+            onFocus={() => setActive(item.key)}
+            onBlur={() => setActive(null)}
+            className={cn(
+              "inline-flex items-center gap-1.5 rounded-full px-1.5 py-0.5 text-muted-foreground transition-[opacity,color] duration-500",
+              FOCUS,
+              active === item.key && "text-foreground",
+              active !== null && active !== item.key && "opacity-55",
+            )}
+          >
+            <span className="size-2 rounded-full" style={{ background: item.color }} />
+            {item.label}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// ==========================================
+// 4. DONUT + LEGEND (wide card: donut left, legend right)
+// ==========================================
+function DonutLegendChart({
+  items,
+  prefix,
+  suffix,
+  centerLabel,
+  hoverLabel,
+  showTotal,
+  title,
+  caption,
+  className,
+}: {
+  items: ShareItem[];
+  prefix: string;
+  suffix: string;
+  centerLabel: string;
+  hoverLabel?: string;
+  showTotal: boolean;
+  title?: string;
+  caption?: string;
+  className?: string;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  useBlurReveal(ref);
+  const [active, setActive] = useState<string | null>(null);
+
+  const format = (value: number) => `${prefix}${numberFormat.format(value)}${suffix}`;
+  const focus = items.find((item) => item.key === active);
+  const largest = items.reduce<ShareItem | undefined>((a, b) => (!a || b.value > a.value ? b : a), undefined);
+
+  const centerValue = focus
+    ? format(focus.value)
+    : showTotal
+      ? format(sum(items.map((item) => item.value)))
+      : largest
+        ? format(largest.value)
+        : "";
+  const centerCaption = focus ? (hoverLabel ?? focus.label) : centerLabel;
+
+  return (
+    <div ref={ref} data-reveal-root className={cn("@container w-full", className)}>
+      {title || caption ? (
+        <div data-reveal className="mb-5">
+          {title ? <h3 className="text-base font-semibold tracking-tight">{title}</h3> : null}
+          {caption ? <p className="mt-0.5 text-sm text-muted-foreground">{caption}</p> : null}
+        </div>
+      ) : null}
+
+      <div className="flex flex-col items-stretch gap-6 @md:flex-row @md:items-center @md:gap-10">
+        <Ring
+          items={items}
+          active={active}
+          onActive={setActive}
+          format={format}
+          className="max-w-[15rem] shrink-0 @md:mx-0 @md:w-60"
+        >
+          <RingCenter value={centerValue} caption={centerCaption} swapKey={active} />
+        </Ring>
+        <LegendList items={items} active={active} onActive={setActive} format={format} className="min-w-0 flex-1" />
+      </div>
+    </div>
+  );
+}
+
+// ==========================================
+// 5. STACKED BAR
+// ==========================================
+function StackedBarChart({
+  items,
+  prefix,
+  suffix,
+  className,
+}: {
+  items: ShareItem[];
+  prefix: string;
+  suffix: string;
+  className?: string;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { ready, t } = useReveal(ref);
+  useBlurReveal(ref);
+  const [active, setActive] = useState<string | null>(null);
+  const shown = useHold(active);
+  const format = (value: number) => `${prefix}${numberFormat.format(value)}${suffix}`;
+
+  let start = 0;
+  const segments = items
+    .filter((item) => item.value > 0)
+    .map((item) => {
+      const from = start;
+      start += item.share;
+      return { item, mid: from + item.share / 2 };
     });
-  return slices.flatMap((slice, index) => Array.from({ length: counts[index] ?? 0 }, () => slice));
+  const focus = segments.find((segment) => segment.item.key === shown);
+
+  return (
+    <div ref={ref} data-reveal-root className={cn("w-full", className)}>
+      <div className="relative">
+        <div
+          role="img"
+          aria-label={items.map((item) => `${item.label} ${format(item.value)}`).join(", ")}
+          className="flex h-10 gap-1"
+        >
+          {segments.map(({ item }, i) => (
+            <div
+              key={item.key}
+              tabIndex={0}
+              onPointerEnter={() => setActive(item.key)}
+              onPointerLeave={() => setActive(null)}
+              onFocus={() => setActive(item.key)}
+              onBlur={() => setActive(null)}
+              className={cn("min-w-1.5 origin-left cursor-pointer rounded-full", FOCUS)}
+              style={{
+                flex: `${item.value} 1 0%`,
+                background: item.color,
+                transform: ready ? "scaleX(1)" : "scaleX(0)",
+                opacity: active !== null && active !== item.key ? 0.4 : 1,
+                transition: reducedSafe(t("transform", 900, i * 80), t("opacity", 500)),
+              }}
+            />
+          ))}
+        </div>
+        <Tooltip
+          open={active !== null}
+          x={focus ? `clamp(4.5rem, ${focus.mid * 100}%, calc(100% - 4.5rem))` : "50%"}
+          y={0}
+          place="top"
+          title={focus?.item.label}
+          rows={focus ? [{ color: focus.item.color, label: "", value: format(focus.item.value) }] : []}
+          footer={focus ? { label: "Share", value: formatShare(focus.item.share) } : null}
+        />
+      </div>
+      <LegendList items={items} active={active} onActive={setActive} format={format} showShare={suffix !== "%"} className="mt-5" />
+    </div>
+  );
 }
 
+// ==========================================
+// 6. TRAFFIC SOURCES & VISITORS BY COUNTRY
+// ==========================================
 const GAUGE_TICKS = 44;
+const BARCODE_BARS = 60;
+
+function unitRange(keys: string[], key: string) {
+  const first = keys.indexOf(key);
+  const last = keys.lastIndexOf(key);
+  return first < 0 ? null : { first, last, mid: (first + last + 1) / 2 };
+}
 
 function TickGauge({
-  slices,
-  focus,
-  onFocus,
-  label,
-  children,
+  items,
+  active,
+  onActive,
+  format,
+  total,
+  caption,
 }: {
-  slices: BreakdownSlice[];
-  focus: string | null;
-  onFocus: (key: string | null) => void;
-  label: string;
-  children: React.ReactNode;
+  items: ShareItem[];
+  active: string | null;
+  onActive: (key: string | null) => void;
+  format: (value: number) => string;
+  total: string;
+  caption: string;
 }) {
-  const units = allocateGaugeUnits(slices, GAUGE_TICKS);
+  const ref = useRef<HTMLDivElement>(null);
+  const { ready, t } = useReveal(ref);
+  const shown = useHold(active);
+  const keys = allocateUnits(items, GAUGE_TICKS);
+  const colors = new Map(items.map((item) => [item.key, item.color]));
+  const W = 320;
+  const H = 176;
+  const cx = W / 2;
+  const cy = 160;
+  const r0 = 110;
+  const r1 = 146;
+  const angleOf = (unit: number) => Math.PI - (unit / GAUGE_TICKS) * Math.PI;
+  const focus = items.find((item) => item.key === shown);
+  const range = focus ? unitRange(keys, focus.key) : null;
+  const tipAngle = range ? angleOf(range.mid) : Math.PI / 2;
+
   return (
-    <div className="relative mx-auto w-full max-w-[20rem] sm:max-w-[24rem] md:max-w-[26rem]">
-      <svg viewBox="0 0 300 156" className="block w-full" role="img" aria-label={label}>
-        {units.map((unit, index) => {
-          const angle = Math.PI - (index / (GAUGE_TICKS - 1)) * Math.PI;
-          const cos = Math.cos(angle);
-          const sin = Math.sin(angle);
+    <div ref={ref} className="relative mx-auto w-full max-w-sm">
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full overflow-visible" role="img" aria-label={`${total} ${caption}`}>
+        {keys.map((key, i) => {
+          const a = angleOf(i + 0.5);
+          const lit = active === key;
+          const inner = lit ? r0 - 4 : r0;
+          const line = (radius: number) => [cx + radius * Math.cos(a), cy - radius * Math.sin(a)] as const;
+          const [x0, y0] = line(inner);
+          const [x1, y1] = line(r1);
           return (
-            <line
-              key={index}
-              x1={150 + 104 * cos}
-              y1={150 - 104 * sin}
-              x2={150 + 136 * cos}
-              y2={150 - 136 * sin}
-              stroke={unit ? unit.color : "currentColor"}
-              className={cn(
-                unit ? "cursor-pointer" : "text-muted-foreground/20",
-                "transition-all duration-150"
-              )}
-              strokeWidth={focus && unit && unit.key === focus ? 6 : 5}
-              strokeLinecap="round"
-              opacity={focus && unit && unit.key !== focus ? 0.22 : 1}
-              style={{ transition: "opacity 150ms ease-out, stroke-width 150ms ease-out" }}
-              onPointerEnter={unit ? () => onFocus(unit.key) : undefined}
-              onPointerLeave={unit ? () => onFocus(null) : undefined}
-            />
+            <g key={i}>
+              <line
+                x1={x0}
+                y1={y0}
+                x2={x1}
+                y2={y1}
+                strokeWidth={4}
+                strokeLinecap="round"
+                style={{
+                  stroke: colors.get(key),
+                  opacity: ready ? (active !== null && !lit ? 0.22 : 1) : 0,
+                  transition: reducedSafe(t("opacity", 500, i * 14), "stroke-width 300ms ease"),
+                }}
+              />
+              <line
+                x1={x0}
+                y1={y0}
+                x2={x1}
+                y2={y1}
+                strokeWidth={12}
+                stroke="transparent"
+                className="cursor-pointer"
+                onPointerEnter={() => onActive(key)}
+                onPointerLeave={() => onActive(null)}
+              />
+            </g>
           );
         })}
       </svg>
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center">
-        {children}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 text-center">
+        <div className="text-3xl font-semibold tracking-tight tabular-nums">{total}</div>
+        <div className="text-xs text-muted-foreground">{caption}</div>
       </div>
+      <Tooltip
+        open={active !== null}
+        x={`${((cx + (r1 + 4) * Math.cos(tipAngle)) / W) * 100}%`}
+        y={`${((cy - (r1 + 4) * Math.sin(tipAngle)) / H) * 100}%`}
+        place="top"
+        title={focus?.label}
+        rows={focus ? [{ color: focus.color, label: "", value: format(focus.value) }] : []}
+        footer={focus ? { label: "Share", value: formatShare(focus.share) } : null}
+      />
     </div>
   );
 }
 
 function Barcode({
-  slices,
-  focus,
-  onFocus,
+  items,
+  active,
+  onActive,
+  format,
 }: {
-  slices: BreakdownSlice[];
-  focus: string | null;
-  onFocus: (key: string | null) => void;
+  items: ShareItem[];
+  active: string | null;
+  onActive: (key: string | null) => void;
+  format: (value: number) => string;
 }) {
-  const units = allocateGaugeUnits(slices, 48);
+  const ref = useRef<HTMLDivElement>(null);
+  const { ready, t } = useReveal(ref);
+  const shown = useHold(active);
+  const keys = allocateUnits(items, BARCODE_BARS);
+  const colors = new Map(items.map((item) => [item.key, item.color]));
+  const focus = items.find((item) => item.key === shown);
+  const range = focus ? unitRange(keys, focus.key) : null;
+
   return (
-    <div
-      aria-hidden="true"
-      className="mt-5 flex h-12 items-stretch gap-[3px]"
-      onPointerLeave={() => onFocus(null)}
-    >
-      {units.map((unit, index) => (
-        <span
-          key={index}
-          className={cn(
-            "min-w-0 flex-1 rounded-full transition-opacity duration-150 cursor-pointer",
-            index > 0 && units[index - 1]?.key !== unit?.key && "ml-1.5",
-            focus && focus !== unit?.key && "opacity-25",
-            !unit && "bg-muted"
-          )}
-          style={{ backgroundColor: unit?.color }}
-          onPointerEnter={() => onFocus(unit?.key ?? null)}
-        />
-      ))}
+    <div ref={ref} className="relative">
+      <div className="flex h-16 items-stretch gap-[3px]" role="img" aria-label="Share of visitors by country">
+        {keys.map((key, i) => (
+          <div
+            key={i}
+            onPointerEnter={() => onActive(key)}
+            onPointerLeave={() => onActive(null)}
+            className="flex-1 origin-bottom cursor-pointer rounded-full"
+            style={{
+              background: colors.get(key),
+              transform: ready ? "scaleY(1)" : "scaleY(0.15)",
+              opacity: ready ? (active !== null && active !== key ? 0.25 : 1) : 0,
+              transition: reducedSafe(t("transform", 800, i * 12), t("opacity", 500, active === null ? i * 12 : 0)),
+            }}
+          />
+        ))}
+      </div>
+      <Tooltip
+        open={active !== null}
+        x={range ? `clamp(4.5rem, ${(range.mid / BARCODE_BARS) * 100}%, calc(100% - 4.5rem))` : "50%"}
+        y={0}
+        place="top"
+        title={focus?.label}
+        rows={focus ? [{ color: focus.color, label: "", value: format(focus.value) }] : []}
+        footer={focus ? { label: "Share", value: formatShare(focus.share) } : null}
+      />
     </div>
   );
 }
 
-function BreakdownList({
-  slices,
-  focus,
-  onFocus,
-  showCodes = false,
-  className,
-}: {
-  slices: BreakdownSlice[];
-  focus: string | null;
-  onFocus: (key: string | null) => void;
-  showCodes?: boolean;
-  className?: string;
-}) {
+function ConversionRate({ signUps, visits, noun }: { signUps: number; visits: number; noun: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { ready, t } = useReveal(ref);
+  const rate = visits > 0 ? signUps / visits : 0;
   return (
-    <ul className={cn("space-y-1", className)} onPointerLeave={() => onFocus(null)}>
-      {slices.map((slice) => (
-        <li
-          key={slice.key}
-          onPointerEnter={() => onFocus(slice.key)}
-          onClick={() => onFocus(focus === slice.key ? null : slice.key)}
-          className={cn(
-            "flex items-center gap-3 rounded-xl px-3 py-2.5 transition-all duration-150 cursor-pointer select-none",
-            focus === slice.key
-              ? "bg-muted/80 translate-x-1"
-              : "hover:bg-muted/50 hover:translate-x-0.5"
-          )}
-        >
-          <span
-            aria-hidden="true"
-            className="h-4 w-1.5 shrink-0 rounded-full transition-transform duration-150"
-            style={{ backgroundColor: slice.color }}
-          />
-          {showCodes && (
-            <span
-              aria-hidden="true"
-              className="grid h-4 w-6 shrink-0 place-items-center rounded-[4px] bg-muted text-[9px] font-semibold tracking-wide text-muted-foreground"
-            >
-              {slice.code ?? "··"}
-            </span>
-          )}
-          <span className="min-w-0 flex-1 truncate text-sm font-medium text-foreground">{slice.name}</span>
-          <span className="text-sm font-medium tabular-nums text-foreground">{formatNumber(slice.value)}</span>
-          <span className="w-14 shrink-0 rounded-full bg-muted/80 py-0.5 text-center text-xs tabular-nums text-muted-foreground font-semibold">
-            {formatShare(slice.share)}
-          </span>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-function ConversionRate({ signUps, visits }: { signUps: number; visits: number }) {
-  const rate = signUps / (visits || 1);
-  const valid = rate <= 1;
-  return (
-    <div className="mt-auto pt-5">
-      <div className="border-t border-border pt-4">
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-1 text-[13px] text-muted-foreground">
-            Visit to sign-up rate
-            <Popover>
-              <PopoverTrigger
-                aria-label="How this rate is calculated"
-                className="grid size-6 cursor-pointer place-items-center rounded-full text-muted-foreground transition-colors hover:text-foreground outline-none focus-visible:ring-2 focus-visible:ring-primary"
-              >
-                <Info className="size-3.5" aria-hidden="true" />
-              </PopoverTrigger>
-              <PopoverContent
-                side="top"
-                className="w-64 rounded-lg border-0 bg-foreground p-3 text-xs leading-5 text-background lg:p-3 lg:text-xs"
-              >
-                New sign-ups divided by the visits in the same period.
-              </PopoverContent>
-            </Popover>
-          </div>
-          <p className="text-sm font-medium tabular-nums text-foreground">{valid ? formatRate(rate) : "—"}</p>
-        </div>
-        <div aria-hidden="true" className="mt-2 h-1.5 overflow-hidden rounded-full bg-muted">
-          <div className="h-full rounded-full bg-primary" style={{ width: `${valid ? rate * 100 : 0}%` }} />
-        </div>
-        <p className="mt-2 text-xs text-muted-foreground">
-          {valid
-            ? `${formatNumber(signUps)} ${plural(signUps, ["sign-up", "sign-ups"])} from ${formatNumber(visits)} ${plural(visits, ["visit", "visits"])}`
-            : `${formatNumber(signUps)} sign-ups outnumber the ${formatNumber(visits)} tracked visits.`}
-        </p>
+    <div ref={ref} data-reveal className={cn("mt-5 rounded-[1.25rem] p-4", WELL)}>
+      <div className="flex items-baseline justify-between gap-3">
+        <span className="text-sm font-medium">{noun} to sign-up</span>
+        <span className="text-lg font-semibold tabular-nums">
+          {rate === 0 ? "0%" : `${(rate * 100).toFixed(rate < 0.1 ? 1 : 0)}%`}
+        </span>
       </div>
+      <div className="mt-3 h-2 overflow-hidden rounded-full bg-foreground/[0.07]">
+        <div
+          className="h-full origin-left rounded-full bg-primary"
+          style={{
+            width: `${clamp(rate, 0, 1) * 100}%`,
+            transform: ready ? "scaleX(1)" : "scaleX(0)",
+            transition: t("transform", 1000, 300),
+          }}
+        />
+      </div>
+      <p className="mt-2 text-xs text-muted-foreground">
+        {numberFormat.format(signUps)} sign-ups from {numberFormat.format(visits)} visits
+      </p>
     </div>
   );
 }
@@ -1126,6 +1719,7 @@ export interface TrafficSourcesChartProps {
   showConversionRate?: boolean;
   className?: string;
   colors?: string[];
+  color?: string;
   unitLabel?: string;
   pluralUnitLabel?: string;
   href?: string;
@@ -1144,66 +1738,39 @@ export function TrafficSourcesChart({
   signUps = 412,
   showConversionRate = true,
   className,
-  colors = DASH_COLORS,
+  colors,
+  color = "var(--primary)",
   unitLabel = "visit",
   pluralUnitLabel = "visits",
   href,
 }: TrafficSourcesChartProps) {
-  const id = useId();
-  const [focus, setFocus] = useState<string | null>(null);
-  const { slices, total } = useMemo(() => composeBreakdownShares(data, colors), [data, colors]);
-  const gaugeLabel = total
-    ? `Visits by source: ${slices.map((slice) => `${slice.name} ${formatShare(slice.share)}`).join(", ")}`
-    : `No visits yet`;
+  const [active, setActive] = useState<string | null>(null);
+  const items = makeShares(data, getThemeColor(color), colors, true);
+  const total = sum(items.map((item) => item.value));
+  const format = (value: number) => `${numberFormat.format(value)} ${value === 1 ? unitLabel : pluralUnitLabel}`;
 
   return (
-    <div
-      aria-labelledby={`${id}-title`}
-      className={cn(
-        "flex flex-col rounded-3xl border border-border/70 bg-card p-5 sm:p-6 text-card-foreground",
-        className
-      )}
-    >
-      <div className="flex items-start justify-between gap-4">
-        <div className="min-w-0">
-          <h3 id={`${id}-title`} className="text-base font-semibold text-foreground">
-            {title}
-          </h3>
-          {caption && <p className="text-[13px] text-muted-foreground">{caption}</p>}
-        </div>
-        {href && (
-          <a
-            href={href}
-            aria-label="Open visitor analytics"
-            className="grid size-8 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground border border-border/70"
-          >
-            <ArrowUpRight className="size-4" aria-hidden="true" />
-          </a>
-        )}
-      </div>
-
-      <div className="mt-5 flex flex-1 flex-col">
-        <TickGauge slices={slices} focus={focus} onFocus={setFocus} label={gaugeLabel}>
-          <span className="text-[2rem] font-light leading-none tracking-[-0.02em] text-foreground">
-            {formatCompact(total)}
-          </span>
-          <span className="mt-1.5 text-xs text-muted-foreground">{plural(total, [unitLabel, pluralUnitLabel])}</span>
-        </TickGauge>
-
-        {total ? (
-          <>
-            <BreakdownList slices={slices} focus={focus} onFocus={setFocus} className="mt-5" />
-            {showConversionRate && signUps !== undefined && (
-              <ConversionRate signUps={signUps} visits={total} />
-            )}
-          </>
-        ) : (
-          <p className="mt-5 text-center text-[13px] text-muted-foreground">
-            No visits recorded yet.
-          </p>
-        )}
-      </div>
-    </div>
+    <ChartCard title={title} caption={caption} href={href} className={className}>
+      <TickGauge
+        items={items}
+        active={active}
+        onActive={setActive}
+        format={format}
+        total={numberFormat.format(total)}
+        caption={total === 1 ? unitLabel : pluralUnitLabel}
+      />
+      <LegendList
+        items={items}
+        active={active}
+        onActive={setActive}
+        format={(value) => numberFormat.format(value)}
+        showShare
+        className="mt-6"
+      />
+      {showConversionRate ? (
+        <ConversionRate signUps={signUps} visits={total} noun={unitLabel.charAt(0).toUpperCase() + unitLabel.slice(1)} />
+      ) : null}
+    </ChartCard>
   );
 }
 
@@ -1213,6 +1780,7 @@ export interface VisitorsByCountryChartProps {
   caption?: string;
   className?: string;
   colors?: string[];
+  color?: string;
   showCodes?: boolean;
   href?: string;
 }
@@ -1229,276 +1797,40 @@ export function VisitorsByCountryChart({
   title = "Visitors by country",
   caption = "Today",
   className,
-  colors = DASH_COLORS,
+  colors,
+  color = "var(--primary)",
   showCodes = true,
   href,
 }: VisitorsByCountryChartProps) {
-  const id = useId();
-  const [focus, setFocus] = useState<string | null>(null);
-  const { slices, total } = useMemo(() => composeBreakdownShares(data, colors), [data, colors]);
-  const countryCount = data.filter((item) => item.value > 0).length;
-  const leader = slices[0];
+  const [active, setActive] = useState<string | null>(null);
+  const items = makeShares(data, getThemeColor(color), colors, true).map((item) =>
+    showCodes ? item : { ...item, code: undefined },
+  );
+  const format = (value: number) => `${numberFormat.format(value)} ${value === 1 ? "visit" : "visits"}`;
 
   return (
-    <div
-      aria-labelledby={`${id}-title`}
-      className={cn(
-        "flex flex-col rounded-3xl border border-border/70 bg-card p-5 sm:p-6 text-card-foreground",
-        className
-      )}
-    >
-      <div className="flex items-start justify-between gap-4">
-        <div className="min-w-0">
-          <h3 id={`${id}-title`} className="text-base font-semibold text-foreground">
-            {title}
-          </h3>
-          {caption && <p className="text-[13px] text-muted-foreground">{caption}</p>}
-        </div>
-        {href && (
-          <a
-            href={href}
-            aria-label="Open country analytics"
-            className="grid size-8 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground border border-border"
-          >
-            <ArrowUpRight className="size-4" aria-hidden="true" />
-          </a>
-        )}
-      </div>
-
-      {!total || !leader ? (
-        <p className="mt-5 text-center text-[13px] text-muted-foreground py-8">
-          Countries appear here once visitors arrive.
-        </p>
-      ) : (
-        <>
-          <div className="mt-5">
-            <p className="flex items-baseline gap-2">
-              <span className="text-[2rem] font-light leading-none tracking-[-0.02em] text-foreground">
-                {formatNumber(countryCount)}
-              </span>
-              <span className="text-sm text-muted-foreground">{plural(countryCount, ["country", "countries"])}</span>
-            </p>
-            <p className="mt-2 text-[13px] leading-5 text-muted-foreground">
-              {leader.name} accounts for {formatShare(leader.share)} of visits.
-            </p>
-          </div>
-          <Barcode slices={slices} focus={focus} onFocus={setFocus} />
-          <BreakdownList slices={slices} focus={focus} onFocus={setFocus} showCodes={showCodes} className="mt-4" />
-        </>
-      )}
-    </div>
+    <ChartCard title={title} caption={caption} href={href} className={className}>
+      <Barcode items={items} active={active} onActive={setActive} format={format} />
+      <LegendList
+        items={items}
+        active={active}
+        onActive={setActive}
+        format={(value) => numberFormat.format(value)}
+        showShare
+        className="mt-6"
+      />
+    </ChartCard>
   );
 }
 
 // ==========================================
-// 7. METRICS OVERVIEW CHART (Multi-Tab Columns & Trend Spline)
+// 7. METRICS OVERVIEW (tabs, columns / spline, total + average)
 // ==========================================
-function DeltaBadge({ change, className }: { change: number; className?: string }) {
-  const rounded = Math.abs(change) < 0.05 ? 0 : change;
-  const direction = rounded > 0 ? "up" : rounded < 0 ? "down" : "flat";
-  const Icon = direction === "up" ? ArrowUpRight : direction === "down" ? ArrowDownRight : Minus;
-  return (
-    <span
-      className={cn(
-        "inline-flex items-center gap-0.5 rounded-full py-0.5 pl-1 pr-2 text-xs font-medium tabular-nums",
-        direction === "up" && "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
-        direction === "down" && "bg-rose-500/10 text-rose-600 dark:text-rose-400",
-        direction === "flat" && "bg-muted text-muted-foreground",
-        className,
-      )}
-    >
-      <Icon className="size-3.5" aria-hidden="true" />
-      <span className="sr-only">
-        {direction === "up" ? "Up " : direction === "down" ? "Down " : "No change, "}
-      </span>
-      {formatChange(rounded)}
-    </span>
-  );
-}
-
-const formatMoney = (value: number, currency: string, compact = false) =>
-  new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency,
-    notation: compact && Math.abs(value) >= 10000 ? "compact" : "standard",
-    maximumFractionDigits: compact || Math.abs(value) >= 1000 ? 0 : 2,
-  }).format(value);
-
-const formatChange = (change: number) => {
-  const size = Math.abs(change);
-  const digits = size < 10 ? size.toFixed(1) : String(Math.round(size));
-  return `${change > 0 ? "+" : change < 0 ? "−" : ""}${digits}%`;
-};
-
-const currencySymbol = (currency: string) =>
-  new Intl.NumberFormat("en-US", { style: "currency", currency })
-    .formatToParts(0)
-    .find((part) => part.type === "currency")?.value ?? "";
-
-function niceCeiling(value: number) {
-  if (value <= 0) return 1;
-  const power = 10 ** Math.floor(Math.log10(value));
-  const fraction = value / power;
-  const nice = fraction <= 1 ? 1 : fraction <= 2 ? 2 : fraction <= 2.5 ? 2.5 : fraction <= 5 ? 5 : 10;
-  return nice * power;
-}
-
-function axisTicks(ceiling: number, money: boolean, empty: boolean) {
-  if (empty) return [0];
-  const half = ceiling / 2;
-  return !money && !Number.isInteger(half) ? [0, ceiling] : [0, half, ceiling];
-}
-
-interface ResolvedOverviewMetric {
-  metric: MetricTabItem;
-  points: MetricTabPoint[];
-  current: number;
-  change: number | null;
-  total: number;
-  average: number;
-  format: (value: number) => string;
-  formatShort: (value: number) => string;
-}
-
-function ColumnsChart({ entry }: { entry: ResolvedOverviewMetric }) {
-  const { points } = entry;
-  const [inspected, setInspected] = useState<number | null>(null);
-  const lastIndex = points.length - 1;
-  const ceiling = niceCeiling(Math.max(0, ...points.map((point) => point.value)));
-  const empty = entry.total === 0;
-  const ticks = axisTicks(ceiling, Boolean(entry.metric.currency), empty);
-  const shown = empty ? inspected : (inspected ?? lastIndex);
-
-  const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
-    const from = inspected ?? lastIndex;
-    const moves: Record<string, number> = {
-      ArrowLeft: Math.max(0, from - 1),
-      ArrowRight: Math.min(lastIndex, from + 1),
-      Home: 0,
-      End: lastIndex,
-    };
-    const move = moves[event.key];
-    if (move !== undefined) {
-      event.preventDefault();
-      setInspected(move);
-    } else if (event.key === "Escape") {
-      setInspected(null);
-    }
-  };
-
-  return (
-    <div>
-      <div
-        role="group"
-        aria-roledescription="chart"
-        aria-label={`${entry.metric.label}. Use the arrow keys to read each value.`}
-        tabIndex={0}
-        onKeyDown={onKeyDown}
-        onBlur={() => setInspected(null)}
-        onPointerLeave={(event) => {
-          if (event.pointerType !== "touch") setInspected(null);
-        }}
-        className="relative rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
-      >
-        <div className="h-[16.5rem] pt-10">
-          <div className="relative h-full">
-            <div aria-hidden="true" className="absolute inset-y-0 left-0 w-9">
-              {ticks.map((tick) => (
-                <span
-                  key={tick}
-                  className="absolute right-0 translate-y-1/2 text-[11px] leading-none tabular-nums text-muted-foreground font-mono"
-                  style={{ bottom: `${(tick / ceiling) * 100}%` }}
-                >
-                  {entry.formatShort(tick)}
-                </span>
-              ))}
-            </div>
-            <div className="absolute inset-y-0 left-12 right-0">
-              {entry.average > 0 && !empty && (
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-x-0 border-t border-dashed border-muted-foreground/40 pointer-events-none"
-                  style={{ bottom: `${(entry.average / ceiling) * 100}%` }}
-                />
-              )}
-              <div className="absolute inset-0 flex items-end gap-1 sm:gap-2 md:gap-3">
-                {points.map((point, index) => {
-                  const percent = (point.value / ceiling) * 100;
-                  const isCurrent = index === lastIndex;
-                  const isInspected = index === inspected;
-                  return (
-                    <div
-                      key={`${point.label}-${index}`}
-                      className="relative flex h-full min-w-0 flex-1 justify-center cursor-pointer"
-                      onPointerEnter={() => setInspected(index)}
-                      onPointerDown={() => setInspected(index)}
-                    >
-                      <div className="relative h-full w-full max-w-7 rounded-full bg-muted/60 transition-colors">
-                        {point.value > 0 && (
-                          <div
-                            className={cn(
-                              "absolute inset-x-0 bottom-0 rounded-full transition-all duration-200",
-                              isCurrent
-                                ? "bg-primary"
-                                : isInspected
-                                  ? "bg-primary/70"
-                                  : "bg-primary/25 hover:bg-primary/40",
-                            )}
-                            style={{ height: `max(${percent}%, 0.625rem)` }}
-                          />
-                        )}
-                        {index === shown && (
-                          <div
-                            className={cn(
-                              "pointer-events-none absolute z-20 whitespace-nowrap",
-                              index === 0 ? "left-0" : index === lastIndex ? "right-0" : "left-1/2 -translate-x-1/2",
-                            )}
-                            style={{ bottom: `calc(max(${percent}%, 0.625rem) + 0.5rem)` }}
-                          >
-                            {isInspected ? (
-                              <div className="rounded-xl bg-card border border-border px-3 py-1.5 text-card-foreground">
-                                <p className="text-sm font-semibold leading-5 text-foreground">{entry.format(point.value)}</p>
-                                <p className="text-[11px] leading-4 text-muted-foreground">{point.fullLabel ?? point.label}</p>
-                              </div>
-                            ) : (
-                              <span className="block rounded-full bg-primary px-2.5 py-1 text-xs font-semibold leading-none text-primary-foreground">
-                                {entry.formatShort(point.value)}
-                              </span>
-                            )}
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-        </div>
-        <div aria-hidden="true" className="ml-12 mt-3 flex gap-1 sm:gap-2 md:gap-3">
-          {points.map((point, index) => (
-            <span
-              key={`${point.label}-${index}`}
-              className={cn(
-                "min-w-0 flex-1 truncate text-center text-xs",
-                index === lastIndex ? "font-semibold text-foreground" : "text-muted-foreground",
-              )}
-            >
-              <span className="sm:hidden">{point.shortLabel ?? point.label}</span>
-              <span className="hidden sm:inline">{point.label}</span>
-            </span>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export const defaultOverviewMetrics: MetricTabItem[] = [
   {
     id: "users",
     label: "New users",
-    icon: <UserPlus className="size-4" />,
+    icon: <UserPlusIcon className="size-4" />,
     change: 9.1,
     points: [
       { label: "Jan", shortLabel: "J", fullLabel: "January", value: 850 },
@@ -1515,7 +1847,7 @@ export const defaultOverviewMetrics: MetricTabItem[] = [
   {
     id: "posts",
     label: "Posts",
-    icon: <PenLine className="size-4" />,
+    icon: <PenLineIcon className="size-4" />,
     change: 5.6,
     points: [
       { label: "Jan", shortLabel: "J", fullLabel: "January", value: 110 },
@@ -1532,7 +1864,7 @@ export const defaultOverviewMetrics: MetricTabItem[] = [
   {
     id: "messages",
     label: "Messages",
-    icon: <Mail className="size-4" />,
+    icon: <MailIcon className="size-4" />,
     change: 4.4,
     points: [
       { label: "Jan", shortLabel: "J", fullLabel: "January", value: 420 },
@@ -1549,7 +1881,7 @@ export const defaultOverviewMetrics: MetricTabItem[] = [
   {
     id: "revenue",
     label: "Revenue",
-    icon: <Wallet className="size-4" />,
+    icon: <WalletIcon className="size-4" />,
     currency: "USD",
     change: 7.7,
     points: [
@@ -1573,6 +1905,7 @@ export interface MetricsOverviewChartProps {
   periodLabel?: string;
   className?: string;
   defaultMetricId?: string;
+  color?: string;
 }
 
 export function MetricsOverviewChart({
@@ -1582,164 +1915,667 @@ export function MetricsOverviewChart({
   periodLabel = "a month",
   className,
   defaultMetricId,
+  color = "var(--primary)",
 }: MetricsOverviewChartProps) {
-  const [activeId, setActiveId] = useState(defaultMetricId || metrics[0]?.id || "");
-  const [form, setForm] = useState<"columns" | "line">("columns");
+  const base = getThemeColor(color);
+  const [metricId, setMetricId] = useState(defaultMetricId ?? metrics[0]?.id ?? "");
+  const [view, setView] = useState<"columns" | "spline">("columns");
+  const metric = metrics.find((m) => m.id === metricId) ?? metrics[0];
+  if (!metric) return null;
 
-  const resolved: ResolvedOverviewMetric[] = useMemo(
-    () =>
-      metrics.map((metric) => {
-        const points = metric.points;
-        const total = sumValues(points.map((p) => p.value));
-        const currency = metric.currency;
-        return {
-          metric,
-          points,
-          current: points[points.length - 1]?.value ?? 0,
-          change: metric.change ?? null,
-          total,
-          average: points.length ? total / points.length : 0,
-          format: currency ? (value: number) => formatMoney(value, currency) : formatNumber,
-          formatShort: currency ? (value: number) => formatMoney(value, currency, true) : formatNumber,
-        };
-      }),
-    [metrics],
-  );
+  const points = metric.points;
+  const values = points.map((p) => p.value);
+  const current = values[values.length - 1] ?? 0;
+  const previous = values[values.length - 2];
+  const change =
+    metric.change !== undefined
+      ? metric.change
+      : previous
+        ? ((current - previous) / previous) * 100
+        : null;
+  const average = values.length ? sum(values) / values.length : 0;
+  const money = metric.currency;
+  const format = (value: number) => (money ? formatMoney(value, money) : numberFormat.format(Math.round(value)));
+  const formatAxis = (value: number) =>
+    money ? formatMoney(value, money, true) : value >= 10000 ? compactFormat.format(value) : wholeFormat.format(value);
 
-  const active = resolved.find((entry) => entry.metric.id === activeId) ?? resolved[0];
+  const series: CartesianSeries[] = [{ id: metric.id, label: metric.label, color: base, values }];
+  const labels = points.map((p) => p.shortLabel ?? p.label);
+  const fullLabels = points.map((p) => p.fullLabel ?? p.label);
+  const tipFooter = (i: number): TipFooter | null => {
+    const before = values[i - 1];
+    if (i === 0 || !before) return null;
+    const delta = ((values[i]! - before) / before) * 100;
+    return { label: "vs previous", value: formatChange(delta), tone: delta > 0 ? "up" : delta < 0 ? "down" : "flat" };
+  };
 
   return (
-    <div
-      className={cn(
-        "flex flex-col rounded-3xl border border-border/70 bg-card text-card-foreground overflow-hidden",
-        className
-      )}
+    <ChartCard
+      title={title}
+      swapKey={`${metricId}-${view}`}
+      className={className}
+      action={
+        <SegmentedTabs
+          kind="switch"
+          label="Chart style"
+          value={view}
+          onChange={(id) => setView(id === "spline" ? "spline" : "columns")}
+          options={[
+            { id: "columns", label: "Columns", icon: <ChartColumnBigIcon className="size-4" /> },
+            { id: "spline", label: "Trend", icon: <ChartSplineIcon className="size-4" /> },
+          ]}
+        />
+      }
     >
-      {/* Metric Tabs */}
-      <div
-        role="tablist"
-        aria-label="Metrics"
-        className="flex gap-px border-b border-border bg-border/40"
-      >
-        {resolved.map((entry) => {
-          const selected = entry.metric.id === active?.metric.id;
-          return (
-            <button
-              key={entry.metric.id}
-              type="button"
-              role="tab"
-              aria-selected={selected}
-              tabIndex={selected ? 0 : -1}
-              onClick={() => setActiveId(entry.metric.id)}
-              className={cn(
-                "group relative flex min-w-0 flex-1 basis-0 flex-col items-start gap-1 bg-card px-2.5 py-3 text-left transition-all duration-200 hover:bg-muted/40 cursor-pointer sm:flex-auto sm:gap-1.5 sm:px-4 sm:py-3.5 select-none",
-                "outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/60",
-              )}
-            >
-              <span
-                aria-hidden="true"
-                className={cn(
-                  "absolute inset-x-0 bottom-0 h-[3px] origin-center bg-primary transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
-                  selected ? "scale-x-100" : "scale-x-0",
-                )}
-              />
-              <span
-                className={cn(
-                  "flex max-w-full items-center gap-2 text-xs leading-4 transition-colors sm:text-[13px] sm:leading-5",
-                  selected ? "text-foreground font-medium" : "text-muted-foreground",
-                )}
-              >
-                {entry.metric.icon && (
-                  <span aria-hidden="true" className="hidden shrink-0 sm:block [&_svg]:size-4">
-                    {entry.metric.icon}
-                  </span>
-                )}
-                <span className="truncate">{entry.metric.label}</span>
-              </span>
-              <span className="flex max-w-full flex-col items-start gap-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-1.5">
-                <span className="text-[1.0625rem] font-normal leading-6 tracking-[-0.02em] tabular-nums text-foreground sm:text-[1.3125rem] sm:leading-7">
-                  {entry.formatShort(entry.current)}
-                </span>
-                {entry.change !== null && (
-                  <DeltaBadge change={entry.change} className="text-[11px] sm:text-xs" />
-                )}
-              </span>
-            </button>
-          );
-        })}
+      <div data-reveal className="-mt-1 mb-5">
+        <SegmentedTabs
+          label="Metric"
+          value={metric.id}
+          onChange={setMetricId}
+          options={metrics.map((m) => ({ id: m.id, label: m.label, icon: m.icon }))}
+        />
       </div>
 
-      {active && (
-        <div className="px-5 pb-5 pt-4 sm:px-6 sm:pb-6">
-          <figure className="m-0">
-            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
-              <figcaption className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 text-[13px] leading-5">
-                <span className="font-semibold text-foreground">{title}</span>
-                {active.change !== null && compareCaption && (
-                  <>
-                    <span aria-hidden="true" className="h-3.5 w-px bg-muted-foreground/30" />
-                    <span className="text-muted-foreground">{compareCaption}</span>
-                  </>
-                )}
-              </figcaption>
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                {active.points.length > 0 && (
-                  <dl className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] leading-5">
-                    <div className="flex items-baseline gap-1.5">
-                      <dt className="text-muted-foreground">Total</dt>
-                      <dd className="font-semibold tabular-nums text-foreground">{active.formatShort(active.total)}</dd>
-                    </div>
-                    <div className="flex items-baseline gap-1.5">
-                      <dt className="flex items-center gap-1.5 self-center text-muted-foreground">
-                        <span aria-hidden="true" className="w-3 border-t border-dashed border-current" />
-                        <span aria-hidden="true">Avg</span>
-                        <span className="sr-only">Average</span>
-                      </dt>
-                      <dd className="font-semibold tabular-nums text-foreground">
-                        {active.formatShort(active.average)}{" "}
-                        <span className="font-normal text-muted-foreground">{periodLabel}</span>
-                      </dd>
-                    </div>
-                  </dl>
-                )}
-                <ToggleGroup
-                  type="single"
-                  variant="segmented"
-                  size="sm"
-                  value={form}
-                  onValueChange={(next) => {
-                    if (next === "columns" || next === "line") setForm(next);
-                  }}
-                  aria-label="Chart style"
-                >
-                  <ToggleGroupItem value="columns" aria-label="Columns" title="Columns" className="w-8 px-0">
-                    <ChartColumnBig className="size-4" aria-hidden="true" />
-                  </ToggleGroupItem>
-                  <ToggleGroupItem value="line" aria-label="Trend line" title="Trend line" className="w-8 px-0">
-                    <ChartSpline className="size-4" aria-hidden="true" />
-                  </ToggleGroupItem>
-                </ToggleGroup>
-              </div>
-            </div>
+      <div data-swap className="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <span className="text-4xl font-semibold tracking-tight tabular-nums">{format(current)}</span>
+        {change !== null ? <DeltaBadge change={change} /> : null}
+        <span className="text-sm text-muted-foreground">{compareCaption}</span>
+      </div>
 
-            <div className="mt-2">
-              {form === "line" ? (
-                <div className="h-[18rem] pt-4">
-                  <ChartBlock
-                    type="line"
-                    data={active.points.map((point) => ({ label: point.label, value: point.value }))}
-                    color="var(--primary)"
-                    height={270}
-                    valuePrefix={active.metric.currency ? currencySymbol(active.metric.currency) : ""}
-                  />
-                </div>
-              ) : (
-                <ColumnsChart entry={active} />
-              )}
-            </div>
-          </figure>
+      <div data-swap className="mt-6">
+        <Cartesian
+          key={`${metric.id}-${view}`}
+          labels={labels}
+          fullLabels={fullLabels}
+          series={series}
+          mode={view === "columns" ? "bars" : "area"}
+          tracks={view === "columns"}
+          height={260}
+          average={average}
+          averageLabel="Avg"
+          formatAxis={formatAxis}
+          formatValue={format}
+          tipFooter={tipFooter}
+          ariaLabel={`${metric.label} by period`}
+        />
+      </div>
+
+      <div data-swap className="mt-6 grid grid-cols-2 gap-3">
+        <div className={cn("rounded-[1.25rem] p-4", WELL)}>
+          <div className="text-xs text-muted-foreground">Total</div>
+          <div className="mt-1 text-lg font-semibold tabular-nums">{format(sum(values))}</div>
         </div>
-      )}
+        <div className={cn("rounded-[1.25rem] p-4", WELL)}>
+          <div className="text-xs text-muted-foreground">Average</div>
+          <div className="mt-1 text-lg font-semibold tabular-nums">
+            {format(average)} <span className="text-xs font-normal text-muted-foreground">{periodLabel}</span>
+          </div>
+        </div>
+      </div>
+    </ChartCard>
+  );
+}
+
+// ==========================================
+// 8. MULTI AREA (stacked series, toggleable legend)
+// ==========================================
+function SeriesToggle({
+  series,
+  hidden,
+  onToggle,
+}: {
+  series: CartesianSeries[];
+  hidden: string[];
+  onToggle: (id: string) => void;
+}) {
+  const { containerProps, pillRef } = useHoverPill<HTMLDivElement>();
+  return (
+    <div {...containerProps} className="relative -mx-2 mt-5 flex flex-wrap gap-1">
+      <span
+        ref={pillRef}
+        aria-hidden
+        className="pointer-events-none absolute left-0 top-0 rounded-full bg-foreground/[0.05] opacity-0"
+      />
+      {series.map((s) => {
+        const off = hidden.includes(s.id);
+        return (
+          <button
+            key={s.id}
+            type="button"
+            data-pill
+            aria-pressed={!off}
+            onClick={() => onToggle(s.id)}
+            className={cn(
+              "relative z-10 inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium transition-[opacity,color] duration-500",
+              FOCUS,
+              off ? "text-muted-foreground opacity-50" : "text-foreground",
+            )}
+          >
+            <span className="size-2.5 rounded-full" style={{ background: s.color }} />
+            {s.label}
+          </button>
+        );
+      })}
     </div>
   );
+}
+
+function MultiAreaChart({
+  labels,
+  series,
+  base,
+  prefix,
+  suffix,
+  height,
+  showGrid,
+  title,
+  caption,
+  className,
+}: {
+  labels: string[];
+  series: ChartSeries[];
+  base: string;
+  prefix: string;
+  suffix: string;
+  height: number;
+  showGrid: boolean;
+  title?: string;
+  caption?: string;
+  className?: string;
+}) {
+  const [hidden, setHidden] = useState<string[]>([]);
+  const [hover, setHover] = useState<number | null>(null);
+  const all: CartesianSeries[] = series.map((s, i) => ({
+    id: s.id ?? `${s.label}-${i}`,
+    label: s.label,
+    color: seriesColor(s, i, base),
+    values: s.values,
+  }));
+  const visible = all.filter((s) => !hidden.includes(s.id));
+  const format = (value: number) => `${prefix}${numberFormat.format(value)}${suffix}`;
+  const formatAxis = (value: number) => `${prefix}${compactFormat.format(value)}${suffix}`;
+
+  const index = hover ?? labels.length - 1;
+  const total = sum(visible.map((s) => s.values[index] ?? 0));
+
+  const toggle = (id: string) =>
+    setHidden((prev) =>
+      prev.includes(id) ? prev.filter((x) => x !== id) : visible.length > 1 ? [...prev, id] : prev,
+    );
+
+  return (
+    <ChartCard className={className}>
+      <div data-reveal className="flex flex-wrap items-baseline gap-x-2">
+        {title ? <h3 className="text-base font-semibold tracking-tight">{title}</h3> : null}
+        {caption ? <span className="text-sm text-muted-foreground">· {caption}</span> : null}
+      </div>
+      <Readout value={format(total)} caption={labels[index] ?? ""} />
+      <Cartesian
+        labels={labels}
+        series={visible}
+        mode="area"
+        stacked
+        showGrid={showGrid}
+        height={height}
+        formatAxis={formatAxis}
+        formatValue={format}
+        ariaLabel={title ?? "Stacked area chart"}
+        onActiveChange={setHover}
+        className="mt-4"
+      />
+      <SeriesToggle series={all} hidden={hidden} onToggle={toggle} />
+    </ChartCard>
+  );
+}
+
+/** The big figure above an area chart: it reads out the hovered point, or the latest one. */
+function Readout({ value, caption }: { value: string; caption: string }) {
+  return (
+    <div data-reveal className="mt-2">
+      <div className="text-4xl font-semibold tracking-tight tabular-nums">{value}</div>
+      <div className="mt-0.5 text-sm text-muted-foreground">{caption}</div>
+    </div>
+  );
+}
+
+// ==========================================
+// 9. RADAR (tabbed versions, dashed baseline, summary)
+// ==========================================
+const RADAR_W = 380;
+const RADAR_H = 300;
+
+function RadarChart({
+  labels,
+  series,
+  baseline,
+  base,
+  title,
+  caption,
+  className,
+}: {
+  labels: string[];
+  series: ChartSeries[];
+  baseline?: ChartSeries;
+  base: string;
+  title?: string;
+  caption?: string;
+  className?: string;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { ready, t } = useReveal(ref);
+  const uid = useId().replace(/:/g, "");
+  const entries = series.map((s, i) => ({ ...s, id: s.id ?? `${s.label}-${i}` }));
+  // Opens on the last series: versions run oldest to newest, and the newest is the one under review.
+  const [selected, setSelected] = useState(entries[entries.length - 1]?.id ?? "");
+  const [axis, setAxis] = useState<number | null>(null);
+  const shownAxis = useHold(axis);
+  const current = entries.find((s) => s.id === selected) ?? entries[0];
+  const n = labels.length;
+
+  const target = ready && current ? labels.map((_, i) => current.values[i] ?? 0) : labels.map(() => 0);
+  const values = useTween(target, 900);
+
+  if (!current || n < 3) return null;
+
+  const cx = RADAR_W / 2;
+  const cy = 152;
+  const R = 100;
+  const allValues = [...entries.flatMap((s) => s.values), ...(baseline?.values ?? [])];
+  const top = Math.max(...allValues, 1) <= 100 ? 100 : niceScale(Math.max(...allValues)).ceiling;
+  const angle = (i: number) => -Math.PI / 2 + (2 * Math.PI * i) / n;
+  const at = (i: number, radius: number): Point => [cx + radius * Math.cos(angle(i)), cy + radius * Math.sin(angle(i))];
+  const polygon = (radii: number[]) => radii.map((r, i) => at(i, r).join(",")).join(" ");
+  const levels = [0.25, 0.5, 0.75, 1];
+
+  const scale = (value: number) => (value / top) * R;
+  const baseValues = baseline ? labels.map((_, i) => baseline.values[i] ?? 0) : null;
+  const currentValues = labels.map((_, i) => current.values[i] ?? 0);
+  const avg = sum(currentValues) / n;
+  const baseAvg = baseValues ? sum(baseValues) / n : null;
+  const deltas = baseValues ? currentValues.map((v, i) => v - baseValues[i]!) : null;
+  const below = deltas
+    ? deltas.map((d, i) => ({ d, label: labels[i]! })).filter((x) => x.d < 0).sort((a, b) => a.d - b.d)
+    : [];
+  const baseLabel = baseline?.label ?? "baseline";
+  const signed = (n2: number) => `${n2 > 0 ? "+" : n2 < 0 ? "−" : ""}${numberFormat.format(Math.abs(Math.round(n2 * 10) / 10))}`;
+  const mainColor = current.color ? getThemeColor(current.color) : base;
+
+  const onMove = (event: PointerEvent<SVGSVGElement>) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    const k = RADAR_W / rect.width;
+    const px = (event.clientX - rect.left) * k - cx;
+    const py = (event.clientY - rect.top) * k - cy;
+    if (Math.hypot(px, py) > R * 1.4) return setAxis(null);
+    const turn = (Math.atan2(py, px) + Math.PI / 2 + 2 * Math.PI) % (2 * Math.PI);
+    setAxis(Math.round(turn / ((2 * Math.PI) / n)) % n);
+  };
+
+  const hoverIndex = shownAxis ?? 0;
+  const [vx, vy] = at(hoverIndex, scale(currentValues[hoverIndex] ?? 0));
+  const hoverDelta = deltas?.[hoverIndex];
+
+  return (
+    <ChartCard title={title} caption={caption} swapKey={selected} className={className}>
+      <div data-reveal className="-mt-1 mb-4">
+        <SegmentedTabs
+          label="Version"
+          value={current.id}
+          onChange={setSelected}
+          options={entries.map((s) => ({ id: s.id, label: s.label }))}
+        />
+      </div>
+
+      <div ref={ref} className="relative mx-auto w-full max-w-md">
+        <svg
+          viewBox={`0 0 ${RADAR_W} ${RADAR_H}`}
+          className="w-full overflow-visible"
+          role="img"
+          aria-label={`${title ?? "Radar"}: ${labels.map((l, i) => `${l} ${currentValues[i]}`).join(", ")}`}
+          onPointerMove={onMove}
+          onPointerLeave={() => setAxis(null)}
+        >
+          <defs>
+            <radialGradient id={`${uid}f`} cx="50%" cy="50%" r="50%">
+              <stop offset="0%" style={{ stopColor: mainColor, stopOpacity: 0.05 }} />
+              <stop offset="100%" style={{ stopColor: mainColor, stopOpacity: 0.26 }} />
+            </radialGradient>
+          </defs>
+
+          {levels.map((level) => (
+            <polygon
+              key={level}
+              points={polygon(labels.map(() => R * level))}
+              fill="none"
+              stroke="currentColor"
+              strokeLinejoin="round"
+              className="text-foreground/[0.09]"
+            />
+          ))}
+          {labels.map((_, i) => {
+            const [x, y] = at(i, R);
+            return (
+              <line
+                key={i}
+                x1={cx}
+                y1={cy}
+                x2={x}
+                y2={y}
+                stroke="currentColor"
+                className={axis === i ? "text-foreground/25" : "text-foreground/[0.09]"}
+                style={{ transition: "color 300ms ease" }}
+              />
+            );
+          })}
+
+          {baseValues ? (
+            <polygon
+              points={polygon(baseValues.map(scale))}
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={1.5}
+              strokeDasharray="4 4"
+              strokeLinejoin="round"
+              className="text-muted-foreground"
+              style={{ opacity: ready ? 0.8 : 0, transition: t("opacity", 800, 300) }}
+            />
+          ) : null}
+
+          <polygon
+            points={polygon(values.map(scale))}
+            fill={`url(#${uid}f)`}
+            strokeWidth={2.25}
+            strokeLinejoin="round"
+            style={{ stroke: mainColor }}
+          />
+
+          {labels.map((_, i) => {
+            const [x, y] = at(i, scale(values[i] ?? 0));
+            const behind = deltas ? deltas[i]! < 0 : false;
+            return (
+              <circle
+                key={i}
+                cx={x}
+                cy={y}
+                r={axis === i ? 6 : 4}
+                strokeWidth={2}
+                className={cn("stroke-card", behind ? "fill-rose-500" : undefined)}
+                style={{
+                  fill: behind ? undefined : mainColor,
+                  opacity: ready ? 1 : 0,
+                  transition: reducedSafe(t("r", 250), t("opacity", 600, 500)),
+                }}
+              />
+            );
+          })}
+
+          {labels.map((label, i) => {
+            const [x, y] = at(i, R + 16);
+            const cos = Math.cos(angle(i));
+            const sin = Math.sin(angle(i));
+            return (
+              <text
+                key={label}
+                x={x}
+                y={y + (sin < -0.5 ? -2 : sin > 0.5 ? 12 : 4)}
+                textAnchor={cos > 0.3 ? "start" : cos < -0.3 ? "end" : "middle"}
+                className="text-[12px]"
+                style={{ opacity: ready ? 1 : 0, transition: t("opacity", 600, 200 + i * 60) }}
+              >
+                <tspan className={cn("transition-[fill] duration-500", axis === i ? "fill-foreground" : "fill-muted-foreground")}>
+                  {label}
+                </tspan>
+                <tspan dx={5} className="fill-foreground font-semibold tabular-nums">
+                  {currentValues[i]}
+                </tspan>
+              </text>
+            );
+          })}
+        </svg>
+        <Tooltip
+          open={axis !== null}
+          x={`${(vx / RADAR_W) * 100}%`}
+          y={`${(vy / RADAR_H) * 100}%`}
+          place={vx < cx ? "left" : "right"}
+          title={labels[hoverIndex]}
+          rows={[
+            { color: mainColor, label: current.label, value: String(currentValues[hoverIndex] ?? 0) },
+            ...(baseValues
+              ? [{ color: "var(--muted-foreground)", label: baseLabel, value: String(baseValues[hoverIndex] ?? 0) }]
+              : []),
+          ]}
+          footer={
+            hoverDelta === undefined
+              ? null
+              : {
+                  label: "Difference",
+                  value: signed(hoverDelta),
+                  tone: hoverDelta > 0 ? "up" : hoverDelta < 0 ? "down" : "flat",
+                }
+          }
+        />
+      </div>
+
+      <div data-swap className="mt-6">
+        <p className="text-xs text-muted-foreground">Average across all axes</p>
+        <div className="mt-3 grid grid-cols-2 gap-4">
+          <div>
+            <div className="flex items-center gap-2 text-sm text-muted-foreground">
+              <span
+                className="h-3 w-4 rounded-[5px]"
+                style={{ background: mix(mainColor, 18), boxShadow: `inset 0 0 0 2px ${mainColor}` }}
+              />
+              {current.label}
+            </div>
+            <div className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-1">
+              <span className="text-3xl font-semibold tracking-tight tabular-nums">{avg.toFixed(1)}</span>
+              {baseAvg !== null ? (
+                <span
+                  className={cn(
+                    "rounded-full px-2 py-0.5 text-xs font-medium tabular-nums",
+                    avg - baseAvg < 0
+                      ? "bg-rose-500/10 text-rose-600 dark:text-rose-400"
+                      : "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
+                  )}
+                >
+                  {signed(avg - baseAvg)}
+                </span>
+              ) : null}
+            </div>
+          </div>
+          {baseAvg !== null ? (
+            <div>
+              <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                <svg width="16" height="12" viewBox="0 0 16 12" aria-hidden className="text-muted-foreground">
+                  <rect x="1" y="1" width="14" height="10" rx="3" fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray="3 2.5" />
+                </svg>
+                {baseLabel}
+              </div>
+              <div className="mt-1 text-3xl font-semibold tracking-tight tabular-nums">
+                {baseAvg.toFixed(1)}
+              </div>
+            </div>
+          ) : null}
+        </div>
+
+        {baseValues ? (
+          <div className="mt-5 flex flex-wrap items-center gap-2 text-xs">
+            {below.length ? (
+              <>
+                <span className="text-muted-foreground">Below {baseLabel}</span>
+                {below.slice(0, 2).map((x) => (
+                  <span
+                    key={x.label}
+                    className="rounded-full bg-rose-500/10 px-2.5 py-1 font-medium tabular-nums text-rose-600 dark:text-rose-400"
+                  >
+                    {x.label} {signed(x.d)}
+                  </span>
+                ))}
+                {below.length > 2 ? (
+                  <span className={cn("rounded-full px-2.5 py-1 font-medium tabular-nums text-muted-foreground", WELL)}>
+                    +{below.length - 2}
+                  </span>
+                ) : null}
+              </>
+            ) : (
+              <span className="rounded-full bg-emerald-500/10 px-2.5 py-1 font-medium text-emerald-600 dark:text-emerald-400">
+                At or above {baseLabel} on every axis
+              </span>
+            )}
+          </div>
+        ) : null}
+      </div>
+    </ChartCard>
+  );
+}
+
+// ==========================================
+// MAIN COMPONENT EXPORT
+// ==========================================
+export function ChartBlock({
+  data = [],
+  type = "bar",
+  color = "var(--primary)",
+  height,
+  className,
+  valuePrefix = "",
+  valueSuffix = "",
+  showGrid = true,
+  showArea = true,
+  colors,
+  centerLabel = "largest",
+  hoverLabel,
+  showTotal = false,
+  signUps,
+  showCodes = true,
+  title,
+  caption,
+  metrics,
+  labels = [],
+  series = [],
+  baseline,
+}: ChartBlockProps) {
+  const base = getThemeColor(color);
+
+  switch (type) {
+    case "metrics-overview": {
+      const fallback =
+        data.length > 0
+          ? [{ id: "metric-1", label: title || "Overview", points: data.map((d) => ({ label: d.label, value: d.value })) }]
+          : undefined;
+      return (
+        <MetricsOverviewChart
+          metrics={metrics ?? fallback}
+          title={title}
+          compareCaption={caption}
+          color={color}
+          className={className}
+        />
+      );
+    }
+    case "traffic-sources":
+      return (
+        <TrafficSourcesChart
+          data={data.length ? data : undefined}
+          colors={colors}
+          color={color}
+          signUps={signUps}
+          title={title}
+          caption={caption}
+          className={className}
+        />
+      );
+    case "visitors-by-country":
+      return (
+        <VisitorsByCountryChart
+          data={data.length ? data : undefined}
+          colors={colors}
+          color={color}
+          showCodes={showCodes}
+          title={title}
+          caption={caption}
+          className={className}
+        />
+      );
+    case "multi-area":
+      return (
+        <MultiAreaChart
+          labels={labels}
+          series={series}
+          base={base}
+          prefix={valuePrefix}
+          suffix={valueSuffix}
+          height={height ?? 240}
+          showGrid={showGrid}
+          title={title}
+          caption={caption}
+          className={className}
+        />
+      );
+    case "radar":
+      return (
+        <RadarChart
+          labels={labels}
+          series={series}
+          baseline={baseline}
+          base={base}
+          title={title}
+          caption={caption}
+          className={className}
+        />
+      );
+    case "donut-legend":
+      return (
+        <DonutLegendChart
+          items={makeShares(data, base, colors)}
+          prefix={valuePrefix}
+          suffix={valueSuffix}
+          centerLabel={centerLabel}
+          hoverLabel={hoverLabel}
+          showTotal={showTotal}
+          title={title}
+          caption={caption}
+          className={className}
+        />
+      );
+    case "stacked-bar":
+      return (
+        <StackedBarChart
+          items={makeShares(data, base, colors)}
+          prefix={valuePrefix}
+          suffix={valueSuffix}
+          className={className}
+        />
+      );
+    case "pie":
+    case "donut":
+      return (
+        <CircularChart
+          items={makeShares(data, base, colors)}
+          kind={type}
+          prefix={valuePrefix}
+          suffix={valueSuffix}
+          height={height ?? 300}
+          className={className}
+        />
+      );
+    case "line":
+    case "bar": {
+      const h = height ?? 300;
+      const fmt = (value: number) => `${valuePrefix}${numberFormat.format(value)}${valueSuffix}`;
+      return (
+        <Cartesian
+          labels={data.map((d) => d.label)}
+          series={singleSeries(data, base)}
+          mode={type === "bar" ? "bars" : "area"}
+          showGrid={showGrid}
+          showArea={showArea}
+          height={h}
+          formatAxis={(value) => `${valuePrefix}${compactFormat.format(value)}${valueSuffix}`}
+          formatValue={fmt}
+          ariaLabel={type === "bar" ? "Bar chart" : "Line chart"}
+          className={className}
+        />
+      );
+    }
+  }
 }
