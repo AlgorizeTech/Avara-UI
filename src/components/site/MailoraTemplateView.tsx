@@ -61,6 +61,7 @@ import {
   Zap,
 } from "lucide-react";
 import { TemplatePage, type TemplatePreviewTab } from "@/components/site/TemplatePage";
+import { plusJakartaSans } from "@/assets/fonts";
 import { cn } from "@/lib/utils";
 
 const MAILORA_MAP_CENTER: [number, number] = [12, 5];
@@ -4248,6 +4249,11 @@ export function MailoraTemplateView() {
       title="Mailora"
       description="A single-page marketing template for an email signature & campaign automation platform, featuring a floating pill navbar and hero with live metric cards in light and dark themes."
       demoDomain="https://mailora.vercel.app"
+      defaultPrimaryColor="#F7601F"
+      defaultFont={{
+        className: plusJakartaSans.className,
+        fontFamily: `'Haffer', ${plusJakartaSans.style.fontFamily}`,
+      }}
       pages={MAILORA_PAGES}
       whatYouGet={{
         description:

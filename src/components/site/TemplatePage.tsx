@@ -77,6 +77,10 @@ export interface TemplatePageProps {
   description: string;
   demoDomain: string;
   defaultPrimaryColor?: string;
+  defaultFont?: {
+    className?: string;
+    fontFamily: string;
+  };
   pages: TemplatePreviewTab[];
   whatYouGet: {
     description: string;
@@ -272,6 +276,7 @@ export function TemplatePage({
   description,
   demoDomain,
   defaultPrimaryColor = "#FA641E",
+  defaultFont,
   pages,
   whatYouGet,
   pagesOverview,
@@ -284,13 +289,16 @@ export function TemplatePage({
   const [fontMode, setFontMode] = useState<"default" | "custom">("default");
   const [device, setDevice] = useState<"desktop" | "tablet" | "mobile">("desktop");
 
+  const resolvedDefaultFontFamily = defaultFont?.fontFamily ?? poppins.style.fontFamily;
+  const resolvedDefaultFontClassName = defaultFont?.className ?? poppins.className;
+
   const previewCustomStyle = {
     ...(colorMode === "default" ? { "--primary": defaultPrimaryColor } : {}),
     ...(fontMode === "default"
       ? {
-          "--font-sans": poppins.style.fontFamily,
-          "--font-serif": poppins.style.fontFamily,
-          fontFamily: poppins.style.fontFamily,
+          "--font-sans": resolvedDefaultFontFamily,
+          "--font-serif": resolvedDefaultFontFamily,
+          fontFamily: resolvedDefaultFontFamily,
         }
       : {}),
   } as React.CSSProperties;
@@ -566,7 +574,7 @@ export function TemplatePage({
             style={previewCustomStyle}
             className={cn(
               "w-full",
-              fontMode === "default" && poppins.className,
+              fontMode === "default" && resolvedDefaultFontClassName,
               device !== "desktop" && "border-x border-foreground/[0.06]",
             )}
           >
@@ -927,7 +935,7 @@ export function TemplatePage({
               style={previewCustomStyle}
               className={cn(
                 "flex-1 w-full min-w-0",
-                fontMode === "default" && poppins.className,
+                fontMode === "default" && resolvedDefaultFontClassName,
               )}
             >
               {activePage.render(previewTheme, handleTogglePreviewTheme)}
