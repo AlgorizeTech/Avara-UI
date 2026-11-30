@@ -27,6 +27,7 @@ import {
 } from "lucide-react";
 import { TemplatePage, type TemplatePreviewTab } from "@/components/site/TemplatePage";
 import { Iphone16ProMockup } from "@/components/custom/blocks/MobileMockupBlock";
+import { plusJakartaSans, poppins } from "@/assets/fonts";
 import { cn } from "@/lib/utils";
 
 function HomioAnimatedCounter({
@@ -739,6 +740,8 @@ function HomioHeroPreview({
   const isDark = theme === "dark";
   const prefersReducedMotion = useReducedMotion();
   const heroStageRef = useRef<HTMLDivElement>(null);
+  const ctaCopyRef = useRef<HTMLDivElement>(null);
+  const ctaInView = useInView(ctaCopyRef, { once: true, amount: 0.1 });
   const [visibleSpecialistsCount, setVisibleSpecialistsCount] = useState(4);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeNav, setActiveNav] = useState("Home");
@@ -2886,15 +2889,22 @@ function HomioHeroPreview({
         >
           <div className="grid grid-cols-1 @4xl:grid-cols-12 items-center gap-8">
             {/* Left Copy & Store Badges */}
-            <div className="@4xl:col-span-7 relative z-10 text-white">
+            <div ref={ctaCopyRef} className="@4xl:col-span-7 relative z-10 text-white">
               <motion.h2
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
+                initial={
+                  prefersReducedMotion
+                    ? false
+                    : { opacity: 0, x: -16, clipPath: "inset(0 100% 0 0)" }
+                }
+                animate={
+                  prefersReducedMotion || ctaInView
+                    ? { opacity: 1, x: 0, clipPath: "inset(0 0% 0 0)" }
+                    : { opacity: 0, x: -16, clipPath: "inset(0 100% 0 0)" }
+                }
                 transition={
                   prefersReducedMotion
                     ? { duration: 0 }
-                    : { duration: 0.6, delay: 0.08, ease: [0.16, 1, 0.3, 1] }
+                    : { duration: 0.85, delay: 0.08, ease: [0.16, 1, 0.3, 1] }
                 }
                 className="text-[24px] @sm:text-[30px] @lg:text-[34px] font-medium tracking-tight leading-[1.18]"
               >
@@ -2903,13 +2913,20 @@ function HomioHeroPreview({
               </motion.h2>
 
               <motion.p
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
+                initial={
+                  prefersReducedMotion
+                    ? false
+                    : { opacity: 0, x: -14, clipPath: "inset(0 100% 0 0)" }
+                }
+                animate={
+                  prefersReducedMotion || ctaInView
+                    ? { opacity: 1, x: 0, clipPath: "inset(0 0% 0 0)" }
+                    : { opacity: 0, x: -14, clipPath: "inset(0 100% 0 0)" }
+                }
                 transition={
                   prefersReducedMotion
                     ? { duration: 0 }
-                    : { duration: 0.6, delay: 0.18, ease: [0.16, 1, 0.3, 1] }
+                    : { duration: 0.9, delay: 0.2, ease: [0.16, 1, 0.3, 1] }
                 }
                 className="mt-3.5 max-w-md text-[12.5px] @sm:text-[13px] leading-relaxed text-white/90"
               >
@@ -3395,7 +3412,12 @@ export function HomioTemplateView() {
       isNew
       title="Homio"
       description="A warm, conversion-focused landing page template for an on-demand home service mobile app, featuring a clean text-only logo, pill navbar, highlighted hero headline, and phone mockup with floating specialist cards."
-      demoDomain="https://homio.vercel.app"
+      demoDomain="https://homio.avaraui.com"
+      defaultFont={{
+        className: cn(poppins.className, plusJakartaSans.className),
+        fontFamily: plusJakartaSans.style.fontFamily,
+        headingFontFamily: poppins.style.fontFamily,
+      }}
       pages={HOMIO_PAGES}
       whatYouGet={{
         description:

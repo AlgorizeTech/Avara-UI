@@ -67,8 +67,22 @@ import { cn } from "@/lib/utils";
 const MAILORA_MAP_CENTER: [number, number] = [12, 5];
 
 const MailoraDotMap = React.memo(function MailoraDotMap() {
+  const [readyId, setReadyId] = useState<string | null>(null);
+
+  useEffect(() => {
+    const id = `mailora-map-${Math.random().toString(36).slice(2, 9)}`;
+    setReadyId(id);
+    return () => setReadyId(null);
+  }, []);
+
+  if (!readyId) {
+    return <div className="h-full w-full" />;
+  }
+
   return (
     <MailoraDataMaps
+      key={readyId}
+      mapId={readyId}
       variant="dots"
       dataPoints={MAILORA_MAP_DATA}
       zoom={1}
@@ -1072,7 +1086,7 @@ function MailoraHeroPreview({
 
                 <button
                   type="button"
-                  className="inline-flex h-9 w-full items-center justify-center rounded-full bg-gradient-to-b from-primary to-[color-mix(in_oklab,var(--primary)_86%,black)] text-white text-[12px] font-medium cursor-pointer"
+                  className="inline-flex h-9 w-full items-center justify-center rounded-full bg-gradient-to-b from-primary to-[color-mix(in_oklab,var(--primary)_94%,black)] text-white text-[12px] font-medium cursor-pointer"
                 >
                   Book a Demo
                 </button>
@@ -1197,7 +1211,7 @@ function MailoraHeroPreview({
             "flex w-full items-center justify-between rounded-full px-2.5 py-1.5 @sm:px-3 @sm:py-2 transition-colors",
             isDark
               ? "bg-[#151822] border border-white/10 shadow-lg"
-              : "bg-white/95 border border-zinc-200/80 text-zinc-900 shadow-[0_8px_28px_rgba(15,23,42,0.06)] backdrop-blur-md",
+              : "bg-white/95 border border-zinc-200/80 text-zinc-900 shadow-[0_8px_28px_rgba(15,23,42,0.06)] backdrop-blur-md [[data-color-mode='default']_&]:bg-[#0A0A0A] [[data-color-mode='default']_&]:border-transparent [[data-color-mode='default']_&]:text-white [[data-color-mode='default']_&]:shadow-[0_10px_30px_rgba(0,0,0,0.12)]",
           )}
         >
           {/* Left: Mobile Menu + Brand Mark */}
@@ -1210,7 +1224,7 @@ function MailoraHeroPreview({
                 "@4xl:hidden flex size-7 items-center justify-center rounded-full cursor-pointer transition-colors",
                 isDark
                   ? "bg-white/10 text-white hover:bg-white/20"
-                  : "bg-zinc-100 text-zinc-800 hover:bg-zinc-200",
+                  : "bg-zinc-100 text-zinc-800 hover:bg-zinc-200 [[data-color-mode='default']_&]:bg-white/10 [[data-color-mode='default']_&]:text-white [[data-color-mode='default']_&]:hover:bg-white/20",
               )}
             >
               <Menu className="size-3.5" />
@@ -1220,8 +1234,12 @@ function MailoraHeroPreview({
             <div className="flex items-center gap-2">
               <AnimatedMailLogo
                 prefersReducedMotion={prefersReducedMotion}
-                color={isDark ? "#ffffff" : "#18181b"}
-                className={isDark ? "pl-1 text-white" : "pl-1 text-zinc-900"}
+                color="currentColor"
+                className={
+                  isDark
+                    ? "pl-1 text-white"
+                    : "pl-1 text-zinc-900 [[data-color-mode='default']_&]:text-white"
+                }
               />
             </div>
           </div>
@@ -1241,7 +1259,7 @@ function MailoraHeroPreview({
                     ? "bg-primary text-white font-medium"
                     : isDark
                       ? "text-zinc-300 hover:text-white"
-                      : "text-zinc-600 hover:text-zinc-950",
+                      : "text-zinc-600 hover:text-zinc-950 [[data-color-mode='default']_&]:text-zinc-300 [[data-color-mode='default']_&]:hover:text-white",
                 )}
               >
                 <span>{item.label}</span>
@@ -1262,7 +1280,7 @@ function MailoraHeroPreview({
                 "flex size-7 items-center justify-center rounded-full transition-colors cursor-pointer",
                 isDark
                   ? "bg-white/10 text-zinc-200 hover:bg-white/20"
-                  : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200",
+                  : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 [[data-color-mode='default']_&]:bg-white/10 [[data-color-mode='default']_&]:text-zinc-200 [[data-color-mode='default']_&]:hover:bg-white/20",
               )}
             >
               {isDark ? <Moon className="size-3.5" /> : <Sun className="size-3.5" />}
@@ -1274,7 +1292,7 @@ function MailoraHeroPreview({
                 "hidden @sm:inline-flex px-2.5 py-1.5 text-[11.5px] font-medium transition-colors cursor-pointer",
                 isDark
                   ? "text-zinc-200 hover:text-white"
-                  : "text-zinc-700 hover:text-zinc-950",
+                  : "text-zinc-700 hover:text-zinc-950 [[data-color-mode='default']_&]:text-zinc-200 [[data-color-mode='default']_&]:hover:text-white",
               )}
             >
               Sign in
@@ -1286,7 +1304,7 @@ function MailoraHeroPreview({
                 "inline-flex h-8 items-center justify-center rounded-full px-4 text-[11.5px] font-semibold transition-colors cursor-pointer",
                 isDark
                   ? "bg-white text-zinc-950 hover:bg-zinc-100"
-                  : "bg-zinc-950 text-white hover:bg-zinc-800",
+                  : "bg-zinc-950 text-white hover:bg-zinc-800 [[data-color-mode='default']_&]:bg-white [[data-color-mode='default']_&]:text-zinc-950 [[data-color-mode='default']_&]:hover:bg-zinc-100",
               )}
             >
               Get Started
@@ -1525,7 +1543,7 @@ function MailoraHeroPreview({
           floatingCardClass,
         )}
       >
-        <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-b from-primary to-[color-mix(in_oklab,var(--primary)_86%,black)] text-white">
+        <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-b from-primary to-[color-mix(in_oklab,var(--primary)_94%,black)] text-white">
           <TrendingUpIcon size={14} isAnimated={!prefersReducedMotion} />
         </span>
         <div className="flex-1 space-y-2">
@@ -1625,7 +1643,7 @@ function MailoraHeroPreview({
                 </span>
                 <span
                   className={cn(
-                    "flex size-9 @sm:size-10 @4xl:size-12 items-center justify-center rounded-full bg-gradient-to-b from-primary to-[color-mix(in_oklab,var(--primary)_86%,black)] text-white ring-2",
+                    "flex size-9 @sm:size-10 @4xl:size-12 items-center justify-center rounded-full bg-gradient-to-b from-primary to-[color-mix(in_oklab,var(--primary)_94%,black)] text-white ring-2",
                     isDark ? "ring-[#0B0D12]" : "ring-[#F9F9F9]",
                   )}
                 >
@@ -1686,7 +1704,7 @@ function MailoraHeroPreview({
           >
             <button
               type="button"
-              className="inline-flex h-11 items-center justify-center rounded-full bg-gradient-to-b from-primary to-[color-mix(in_oklab,var(--primary)_86%,black)] px-7 text-[12.5px] font-medium text-white transition-all hover:to-[color-mix(in_oklab,var(--primary)_78%,black)] active:scale-95 cursor-pointer"
+              className="inline-flex h-11 items-center justify-center rounded-full bg-gradient-to-b from-primary to-[color-mix(in_oklab,var(--primary)_94%,black)] px-7 text-[12.5px] font-medium text-white transition-all hover:to-[color-mix(in_oklab,var(--primary)_88%,black)] active:scale-95 cursor-pointer"
             >
               Start Free Trial
             </button>
@@ -1821,7 +1839,7 @@ function MailoraHeroPreview({
 
                   <button
                     type="button"
-                    className="inline-flex h-8 items-center justify-center rounded-full bg-gradient-to-b from-primary to-[color-mix(in_oklab,var(--primary)_86%,black)] px-4 text-[11px] font-medium text-white transition-colors hover:to-[color-mix(in_oklab,var(--primary)_78%,black)] cursor-pointer"
+                    className="inline-flex h-8 items-center justify-center rounded-full bg-gradient-to-b from-primary to-[color-mix(in_oklab,var(--primary)_94%,black)] px-4 text-[11px] font-medium text-white transition-colors hover:to-[color-mix(in_oklab,var(--primary)_88%,black)] cursor-pointer"
                   >
                     View Report
                   </button>
@@ -2316,7 +2334,7 @@ function MailoraHeroPreview({
                 isAnimated={!prefersReducedMotion}
               />
             </span>
-            <span className="relative z-10 flex size-16 items-center justify-center rounded-full bg-gradient-to-b from-primary to-[color-mix(in_oklab,var(--primary)_86%,black)] text-white">
+            <span className="relative z-10 flex size-16 items-center justify-center rounded-full bg-gradient-to-b from-primary to-[color-mix(in_oklab,var(--primary)_94%,black)] text-white">
               <AnimatedTransactionalIcon
                 size={24}
                 prefersReducedMotion={prefersReducedMotion}
@@ -3510,7 +3528,7 @@ function MailoraHeroPreview({
                 <div className="mt-5 flex flex-wrap items-center gap-3">
                   <button
                     type="button"
-                    className="inline-flex items-center justify-center rounded-full bg-gradient-to-b from-primary to-[color-mix(in_oklab,var(--primary)_86%,black)] px-7 py-3.5 text-[12.5px] font-medium text-white cursor-pointer"
+                    className="inline-flex items-center justify-center rounded-full bg-gradient-to-b from-primary to-[color-mix(in_oklab,var(--primary)_94%,black)] px-7 py-3.5 text-[12.5px] font-medium text-white cursor-pointer"
                   >
                     Get Started Free
                   </button>
@@ -4242,17 +4260,22 @@ const MAILORA_PAGES: TemplatePreviewTab[] = [
 
 export function MailoraTemplateView() {
   return (
-    <TemplatePage
+    <>
+      <style>{`
+        @import url("https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap");
+      `}</style>
+      <TemplatePage
       category="Email & SaaS"
       tier="Free"
       isNew
       title="Mailora"
       description="A single-page marketing template for an email signature & campaign automation platform, featuring a floating pill navbar and hero with live metric cards in light and dark themes."
-      demoDomain="https://mailora.vercel.app"
+      demoDomain="https://mailora.avaraui.com"
       defaultPrimaryColor="#F7601F"
       defaultFont={{
         className: plusJakartaSans.className,
-        fontFamily: `'Haffer', ${plusJakartaSans.style.fontFamily}`,
+        fontFamily: `'Satoshi', ${plusJakartaSans.style.fontFamily}`,
+        headingFontFamily: `'Haffer', ${plusJakartaSans.style.fontFamily}`,
       }}
       pages={MAILORA_PAGES}
       whatYouGet={{
@@ -4411,5 +4434,6 @@ export function MailoraTemplateView() {
         terminalCommand: "npm install\nnpm run dev",
       }}
     />
+    </>
   );
 }

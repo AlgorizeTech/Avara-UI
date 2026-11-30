@@ -1,4 +1,4 @@
-import { DM_Sans, Geist, Geist_Mono, Plus_Jakarta_Sans, Poppins } from "next/font/google";
+import { DM_Sans, Geist, Geist_Mono, Inter, Plus_Jakarta_Sans, Poppins } from "next/font/google";
 import localFont from "next/font/local";
 
 /**
@@ -53,5 +53,12 @@ export const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-jakarta",
+  display: "swap",
+});
+
+export const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-inter",
   display: "swap",
 });

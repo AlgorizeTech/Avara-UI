@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { Cli } from "@/components/site/cli";
 import { AnimatedSectionTitle } from "@/components/site/AnimatedSectionTitle";
+import { ThemeColorPicker } from "@/components/site/ThemeColorPicker";
 import { revealThemeAt } from "@/components/site/theme";
 import { poppins } from "@/assets/fonts";
 import { cn } from "@/lib/utils";
@@ -80,6 +81,7 @@ export interface TemplatePageProps {
   defaultFont?: {
     className?: string;
     fontFamily: string;
+    headingFontFamily?: string;
   };
   pages: TemplatePreviewTab[];
   whatYouGet: {
@@ -285,22 +287,34 @@ export function TemplatePage({
 }: TemplatePageProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [previewTheme, setPreviewTheme] = useState<"light" | "dark">("light");
-  const [colorMode, setColorMode] = useState<"default" | "custom">("default");
-  const [fontMode, setFontMode] = useState<"default" | "custom">("default");
+  const [selectedColor, setSelectedColor] = useState<string>("primary");
   const [device, setDevice] = useState<"desktop" | "tablet" | "mobile">("desktop");
 
+  const isDefaultColor =
+    !selectedColor || selectedColor === "primary" || selectedColor === "default";
+
+  const resolvedPrimaryColor = (() => {
+    if (isDefaultColor) return defaultPrimaryColor;
+    const presetMap: Record<string, string> = {
+      lavender: "#9b8afb",
+      indigo: "#6366f1",
+      rose: "#f43f5e",
+      emerald: "#10b981",
+    };
+    return presetMap[selectedColor] ?? selectedColor;
+  })();
+
   const resolvedDefaultFontFamily = defaultFont?.fontFamily ?? poppins.style.fontFamily;
+  const resolvedDefaultHeadingFontFamily =
+    defaultFont?.headingFontFamily ?? resolvedDefaultFontFamily;
   const resolvedDefaultFontClassName = defaultFont?.className ?? poppins.className;
 
   const previewCustomStyle = {
-    ...(colorMode === "default" ? { "--primary": defaultPrimaryColor } : {}),
-    ...(fontMode === "default"
-      ? {
-          "--font-sans": resolvedDefaultFontFamily,
-          "--font-serif": resolvedDefaultFontFamily,
-          fontFamily: resolvedDefaultFontFamily,
-        }
-      : {}),
+    "--primary": resolvedPrimaryColor,
+    "--font-sans": resolvedDefaultFontFamily,
+    "--font-serif": resolvedDefaultHeadingFontFamily,
+    "--template-heading-font": resolvedDefaultHeadingFontFamily,
+    fontFamily: resolvedDefaultFontFamily,
   } as React.CSSProperties;
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
@@ -379,77 +393,18 @@ export function TemplatePage({
         </div>
       </div>
 
-      {/* Theme Color & Font Style Control Card (50% / 50%) */}
+      {/* Theme Color Picker Card (Default template tone + swatches + custom hex) */}
+      <style>{`
+        [data-template-preview] :where(h1, h2, h3, h4, h5, h6) {
+          font-family: var(--template-heading-font);
+        }
+      `}</style>
       <div className="not-prose mb-4 rounded-2xl border border-foreground/[0.06] bg-foreground/[0.02] p-4">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="flex flex-col gap-2">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-foreground/35">
-              Theme Color
-            </span>
-            <div
-              role="tablist"
-              aria-label="Theme Color"
-              className="w-fit max-w-full flex flex-wrap items-center gap-1 p-1 bg-foreground/[0.04] rounded-xl border border-foreground/[0.06]"
-            >
-              {(
-                [
-                  { id: "default", label: "Default" },
-                  { id: "custom", label: "Custom" },
-                ] as const
-              ).map((tab) => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={colorMode === tab.id}
-                  onClick={() => setColorMode(tab.id)}
-                  className={cn(
-                    "px-3 sm:px-4 py-1.5 text-xs sm:text-sm font-medium rounded-lg transition-all cursor-pointer",
-                    colorMode === tab.id
-                      ? "bg-background text-foreground shadow-sm"
-                      : "text-foreground/50 hover:text-foreground/80",
-                  )}
-                >
-                  {tab.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-foreground/35">
-              Font Style
-            </span>
-            <div
-              role="tablist"
-              aria-label="Font Style"
-              className="w-fit max-w-full flex flex-wrap items-center gap-1 p-1 bg-foreground/[0.04] rounded-xl border border-foreground/[0.06]"
-            >
-              {(
-                [
-                  { id: "default", label: "Default" },
-                  { id: "custom", label: "Custom" },
-                ] as const
-              ).map((tab) => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={fontMode === tab.id}
-                  onClick={() => setFontMode(tab.id)}
-                  className={cn(
-                    "px-3 sm:px-4 py-1.5 text-xs sm:text-sm font-medium rounded-lg transition-all cursor-pointer",
-                    fontMode === tab.id
-                      ? "bg-background text-foreground shadow-sm"
-                      : "text-foreground/50 hover:text-foreground/80",
-                  )}
-                >
-                  {tab.label}
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
+        <ThemeColorPicker
+          color={selectedColor}
+          onChange={setSelectedColor}
+          label="Theme Color"
+        />
       </div>
 
       {/* Preview Box (Avara UI Sandbox Shell Style) */}
@@ -561,6 +516,8 @@ export function TemplatePage({
         >
           <motion.div
             key={reloadKey}
+            data-template-preview=""
+            data-color-mode={isDefaultColor ? "default" : "custom"}
             initial={false}
             animate={{
               maxWidth:
@@ -574,7 +531,7 @@ export function TemplatePage({
             style={previewCustomStyle}
             className={cn(
               "w-full",
-              fontMode === "default" && resolvedDefaultFontClassName,
+              resolvedDefaultFontClassName,
               device !== "desktop" && "border-x border-foreground/[0.06]",
             )}
           >
@@ -932,10 +889,12 @@ export function TemplatePage({
 
             <div
               key={reloadKey}
+              data-template-preview=""
+              data-color-mode={isDefaultColor ? "default" : "custom"}
               style={previewCustomStyle}
               className={cn(
                 "flex-1 w-full min-w-0",
-                fontMode === "default" && resolvedDefaultFontClassName,
+                resolvedDefaultFontClassName,
               )}
             >
               {activePage.render(previewTheme, handleTogglePreviewTheme)}
