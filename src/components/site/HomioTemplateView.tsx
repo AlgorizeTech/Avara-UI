@@ -1,7 +1,7 @@
 ﻿"use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
 import {
   Bell,
   Check,
@@ -26,7 +26,66 @@ import {
   X,
 } from "lucide-react";
 import { TemplatePage, type TemplatePreviewTab } from "@/components/site/TemplatePage";
+import { Iphone16ProMockup } from "@/components/custom/blocks/MobileMockupBlock";
 import { cn } from "@/lib/utils";
+
+function HomioAnimatedCounter({
+  target,
+  suffix = "",
+  decimals = 0,
+  useLocale = false,
+  prefersReducedMotion,
+}: {
+  target: number;
+  suffix?: string;
+  decimals?: number;
+  useLocale?: boolean;
+  prefersReducedMotion: boolean | null;
+}) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true, amount: 0.3 });
+  const [value, setValue] = useState(prefersReducedMotion ? target : 0);
+
+  useEffect(() => {
+    if (prefersReducedMotion) {
+      setValue(target);
+      return;
+    }
+    if (!inView) return;
+
+    let rafId = 0;
+    const duration = 1200;
+    const start = performance.now();
+
+    const tick = (now: number) => {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setValue(target * eased);
+      if (progress < 1) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        setValue(target);
+      }
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [inView, target, prefersReducedMotion]);
+
+  const formatted =
+    decimals > 0
+      ? value.toFixed(decimals)
+      : useLocale
+        ? Math.round(value).toLocaleString("en-US")
+        : String(Math.round(value));
+
+  return (
+    <span ref={ref} className="tabular-nums">
+      {formatted}
+      {suffix}
+    </span>
+  );
+}
 
 /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
  * Inline SVG Store Icons & Technician Avatars (zero external dependencies)
@@ -169,6 +228,21 @@ const PARTNER_LOGOS = [
   },
 ];
 
+const HOMIO_AVATAR_URLS: Record<
+  "orange-helmet" | "yellow-helmet" | "white-helmet" | "blue-vest" | "john",
+  string
+> = {
+  "orange-helmet":
+    "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,h_120,c_fill/v1790145139/pexels-photo-1036623-1790145143487.jpg",
+  "yellow-helmet":
+    "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,h_120,c_fill/v1790145142/pexels-photo-2043590-1790145143488.jpg",
+  "white-helmet":
+    "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,h_120,c_fill/v1790145139/pexels-photo-1587009-1790145143488.jpg",
+  "blue-vest":
+    "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,h_120,c_fill/v1790145139/pexels-photo-3775534-1790145143488.jpg",
+  john: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,h_120,c_fill/v1790082180/pexels-photo-1520760-1790082180553.jpg",
+};
+
 function TechnicianAvatar({
   variant = "orange-helmet",
   className,
@@ -176,81 +250,13 @@ function TechnicianAvatar({
   variant?: "orange-helmet" | "yellow-helmet" | "white-helmet" | "blue-vest" | "john";
   className?: string;
 }) {
-  const palette = {
-    "orange-helmet": {
-      bg: "#FDE8D7",
-      shirt: "var(--primary)",
-      helmet: "#F59E0B",
-      skin: "#F3C6A5",
-      hair: "#4A2E1B",
-    },
-    "yellow-helmet": {
-      bg: "#FEF3C7",
-      shirt: "#EA580C",
-      helmet: "#FACC15",
-      skin: "#F5CFAF",
-      hair: "#3B2416",
-    },
-    "white-helmet": {
-      bg: "#FFEAD5",
-      shirt: "#F97316",
-      helmet: "#FFFFFF",
-      skin: "#E8B796",
-      hair: "#291A10",
-    },
-    "blue-vest": {
-      bg: "#E0F2FE",
-      shirt: "#2563EB",
-      helmet: "#F59E0B",
-      skin: "#F2C4A0",
-      hair: "#3E2723",
-    },
-    john: {
-      bg: "#FED7AA",
-      shirt: "#EA580C",
-      helmet: "none",
-      skin: "#F3C6A5",
-      hair: "#271811",
-    },
-  }[variant];
-
   return (
-    <svg viewBox="0 0 64 64" fill="none" className={className} aria-hidden>
-      <rect width="64" height="64" rx="14" fill={palette.bg} />
-      {/* Shoulders / Shirt */}
-      <path
-        d="M12 64c0-11.046 8.954-18 20-18s20 6.954 20 18H12z"
-        fill={palette.shirt}
-      />
-      {/* Neck */}
-      <rect x="27" y="38" width="10" height="10" rx="4" fill={palette.skin} />
-      {/* Head */}
-      <circle cx="32" cy="30" r="12" fill={palette.skin} />
-      {/* Hair */}
-      <path
-        d="M20 28c0-7.18 5.373-13 12-13s12 5.82 12 13c0-3.5-3.5-5.5-12-5.5S20 24.5 20 28z"
-        fill={palette.hair}
-      />
-      {/* Helmet */}
-      {palette.helmet !== "none" && (
-        <>
-          <path
-            d="M19 25c0-7.5 5.82-13 13-13s13 5.5 13 13H19z"
-            fill={palette.helmet}
-          />
-          <rect x="17" y="23" width="30" height="3.5" rx="1.75" fill={palette.helmet} />
-        </>
-      )}
-      {/* Eyes & Smile */}
-      <circle cx="28" cy="30.5" r="1.4" fill="#27272A" />
-      <circle cx="36" cy="30.5" r="1.4" fill="#27272A" />
-      <path
-        d="M28.5 34.5c1.8 1.6 5.2 1.6 7 0"
-        stroke="#7C2D12"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
-    </svg>
+    <img
+      src={HOMIO_AVATAR_URLS[variant]}
+      alt=""
+      aria-hidden="true"
+      className={cn("rounded-[14px] object-cover", className)}
+    />
   );
 }
 
@@ -776,6 +782,9 @@ function HomioHeroPreview({
     0,
     Math.max(1, visibleSpecialistsCount),
   );
+  const activeSpecialist =
+    SPECIALISTS.find((s) => s.name === selectedSpecialist) ?? SPECIALISTS[0];
+  const activeFirstName = activeSpecialist.name.split(" ")[0];
 
   useEffect(() => {
     if (prefersReducedMotion || visibleSpecialistsCount <= 1) return;
@@ -1083,9 +1092,9 @@ function HomioHeroPreview({
         {/* Hero Visual Stage: Center Phone + Floating UI Cards */}
         <div
           ref={heroStageRef}
-          className="relative mx-auto mt-0 max-w-5xl h-[330px] @sm:h-[360px] @4xl:h-[390px]"
+          className="relative mx-auto mt-0 mb-6 @4xl:mb-8 max-w-5xl h-[300px] @sm:h-[325px] @4xl:h-[348px]"
         >
-          {/* Center iPhone Mockup */}
+          {/* Center iPhone Mockup (iPhone 16 Pro) */}
           <motion.div
             initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
@@ -1094,26 +1103,35 @@ function HomioHeroPreview({
                 ? { duration: 0 }
                 : { duration: 0.65, delay: 0.14, ease: [0.16, 1, 0.3, 1] }
             }
-            className={cn(
-              "relative mx-auto w-[275px] @sm:w-[300px] h-full rounded-t-[42px] border-t-[8px] border-x-[8px] p-3.5 overflow-hidden",
-              isDark
-                ? "border-[#2D2622] bg-[#161210]"
-                : "border-[#18181B] bg-[#FAF8F6]",
-            )}
+            style={{
+              WebkitMaskImage:
+                "linear-gradient(to bottom, black 69%, rgba(0,0,0,0.28) 82%, transparent 92%)",
+              maskImage:
+                "linear-gradient(to bottom, black 69%, rgba(0,0,0,0.28) 82%, transparent 92%)",
+            }}
+            className="relative mx-auto w-[291px] @sm:w-[316px] px-2 pt-2 h-full overflow-hidden"
           >
-            {/* Status Bar + Dynamic Island */}
-            <div className="flex items-center justify-between px-2 pt-0.5 text-[10px] font-semibold">
-              <span>9:41</span>
-              <div className="h-4 w-20 rounded-full bg-[#111111]" />
-              <PhoneStatusIcons />
-            </div>
+            <Iphone16ProMockup className="w-full h-[590px] shadow-none">
+              <div
+                className={cn(
+                  "relative h-full w-full p-3.5 pt-2.5",
+                  isDark
+                    ? "bg-[color-mix(in_oklab,var(--primary)_7%,#120F0D)] text-zinc-100"
+                    : "bg-[color-mix(in_oklab,var(--primary)_5%,white)] text-zinc-900",
+                )}
+              >
+                {/* Status Bar (flanking Iphone16ProMockup Dynamic Island) */}
+                <div className="flex items-center justify-between px-3 pt-1.5 text-[10px] font-semibold">
+                  <span>9:41</span>
+                  <PhoneStatusIcons />
+                </div>
 
             {/* App Top Welcome Row */}
-            <div className="mt-4 flex items-center justify-end gap-2">
+            <div className="mt-2.5 flex items-center justify-end gap-2">
               <div
                 className={cn(
                   "flex items-center gap-2 rounded-full pl-2 pr-1.5 py-1",
-                  isDark ? "bg-white/5" : "bg-[#FFF1E6]",
+                  isDark ? "bg-white/5" : "bg-white",
                 )}
               >
                 <span className="flex size-5 items-center justify-center rounded-full bg-primary/15 text-primary">
@@ -1125,9 +1143,23 @@ function HomioHeroPreview({
                 </span>
                 <span className="text-[9px] leading-tight">
                   <span className="block opacity-60">Morning</span>
-                  <span className="font-semibold">Ryan</span>
+                  <AnimatePresence mode="wait">
+                    <motion.span
+                      key={activeFirstName}
+                      initial={prefersReducedMotion ? false : { opacity: 0, y: 4 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={prefersReducedMotion ? undefined : { opacity: 0, y: -4 }}
+                      transition={{ duration: prefersReducedMotion ? 0 : 0.2 }}
+                      className="block font-semibold"
+                    >
+                      {activeFirstName}
+                    </motion.span>
+                  </AnimatePresence>
                 </span>
-                <TechnicianAvatar variant="john" className="size-6 rounded-full" />
+                <TechnicianAvatar
+                  variant={activeSpecialist.variant}
+                  className="size-6 rounded-full"
+                />
               </div>
             </div>
 
@@ -1167,43 +1199,44 @@ function HomioHeroPreview({
             </div>
 
             {/* Category Row */}
-            <div className="mt-4 flex items-center justify-between px-1 text-[11px]">
+            <div className="mt-2.5 flex items-center justify-between px-1 text-[11px]">
               <span className="font-semibold">Category</span>
               <span className="text-[10px] opacity-60">See all</span>
             </div>
 
-            <div className="mt-2.5 grid grid-cols-3 gap-2">
+            <div className="mt-2 flex gap-2 overflow-hidden">
               {[
-                { label: "Cleaning", bg: "from-amber-100 to-orange-50", darkBg: "from-amber-950/60 to-orange-950/40", icon: Sparkles },
-                { label: "AC Repair", bg: "from-orange-100 to-amber-50", darkBg: "from-orange-950/60 to-amber-950/40", icon: ThermometerSnowflake },
-                { label: "Appliance", bg: "from-sky-100 to-blue-50", darkBg: "from-sky-950/60 to-blue-950/40", icon: Wrench },
-              ].map((cat) => {
-                const Icon = cat.icon;
-                return (
-                  <div
-                    key={cat.label}
-                    className={cn(
-                      "rounded-xl p-2.5 bg-gradient-to-b flex flex-col items-center justify-center gap-1.5 h-20",
-                      isDark ? cat.darkBg : cat.bg,
-                    )}
-                  >
-                    <Icon className="size-5 text-primary" />
-                    <span className="text-[9.5px] font-medium">{cat.label}</span>
+                {
+                  label: "Women's salon & spa",
+                  src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796012955/image_fno289fno289fno2-1796012952366.jpg",
+                },
+                {
+                  label: "AC & appliance repair",
+                  src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796012963/image_1r8qhe1r8qhe1r8q-1796012961643.jpg",
+                },
+                {
+                  label: "Native water purifier",
+                  src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796012972/image_d0fynid0fynid0fy-1796012970402.jpg",
+                },
+              ].map((cat) => (
+                <div
+                  key={cat.label}
+                  className="relative h-20 w-[38%] shrink-0 overflow-hidden rounded-xl"
+                >
+                  <img
+                    src={cat.src}
+                    alt={cat.label}
+                    className="h-full w-full object-cover"
+                  />
+                  <div className="absolute inset-x-1 bottom-1 rounded-full bg-white/30 backdrop-blur-md px-1.5 py-0.5 text-center text-[7px] font-medium text-white truncate">
+                    {cat.label}
                   </div>
-                );
-              })}
+                </div>
+              ))}
             </div>
 
-            {/* Bottom Phone Fade */}
-            <div
-              aria-hidden
-              className={cn(
-                "pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t",
-                isDark
-                  ? "from-[#0E0B09] via-[#0E0B09]/70 to-transparent"
-                  : "from-[color-mix(in_oklab,var(--primary)_10%,white)] via-[color-mix(in_oklab,var(--primary)_7%,transparent)] to-transparent",
-              )}
-            />
+              </div>
+            </Iphone16ProMockup>
           </motion.div>
 
           {/* Floating Card 1 (Top-Left): Camille Anderson Air Cooling specialist */}
@@ -1216,7 +1249,7 @@ function HomioHeroPreview({
                 : { duration: 0.6, delay: 0.25, ease: [0.16, 1, 0.3, 1] }
             }
             className={cn(
-              "hidden @lg:flex items-center gap-3 absolute left-1/2 -translate-x-[275px] @4xl:-translate-x-[325px] top-11 @4xl:top-13 z-20 w-[265px] rounded-2xl p-2.5",
+              "hidden @lg:flex items-center gap-3 absolute left-1/2 -translate-x-[295px] @4xl:-translate-x-[355px] top-[49px] @4xl:top-[57px] z-20 w-[265px] rounded-2xl p-2.5",
               isDark
                 ? "bg-[#1D1714] shadow-[0_0_12px_color-mix(in_oklab,var(--primary)_4%,transparent)]"
                 : "bg-white shadow-[0_0_12px_color-mix(in_oklab,var(--primary)_2%,transparent)]",
@@ -1372,20 +1405,25 @@ function HomioHeroPreview({
             </span>
             <span className="leading-tight pr-1">
               <span className="block text-[9.5px] opacity-65">Welcome</span>
-              <span className="block text-[11px] font-semibold">John</span>
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={activeFirstName}
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={prefersReducedMotion ? undefined : { opacity: 0, y: -4 }}
+                  transition={{ duration: prefersReducedMotion ? 0 : 0.2 }}
+                  className="block text-[11px] font-semibold"
+                >
+                  {activeFirstName}
+                </motion.span>
+              </AnimatePresence>
             </span>
-            <TechnicianAvatar variant="john" className="size-8 rounded-full" />
+            <TechnicianAvatar
+              variant={activeSpecialist.variant}
+              className="size-8 rounded-full"
+            />
           </motion.div>
         </div>
-
-        {/* Full-width bottom gradient blending hero & phone into logo marquee */}
-        <div
-          aria-hidden
-          className={cn(
-            "pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t z-10",
-            isDark ? "from-[#0E0B09] to-transparent" : "from-white to-transparent",
-          )}
-        />
       </div>
 
       {/* ─────────────────────────────────────────────────────────────────────
@@ -1394,7 +1432,7 @@ function HomioHeroPreview({
       <section
         aria-label="Trusted partners"
         className={cn(
-          "py-9 @lg:py-11 overflow-hidden transition-colors",
+          "py-16 @lg:py-[74px] overflow-hidden transition-colors",
           isDark ? "bg-[#0E0B09]" : "bg-white",
         )}
       >
@@ -1437,11 +1475,11 @@ function HomioHeroPreview({
       <section
         id="about"
         className={cn(
-          "px-4 @sm:px-6 @lg:px-10 py-14 @lg:py-20 transition-colors",
+          "px-4 @sm:px-6 @lg:px-10 pt-0 pb-14 @lg:pb-20 transition-colors",
           isDark ? "bg-[#0E0B09]" : "bg-white",
         )}
       >
-        <div className="mx-auto max-w-5xl grid grid-cols-1 @4xl:grid-cols-12 gap-10 @4xl:gap-12 items-center">
+        <div className="mx-auto max-w-5xl grid grid-cols-1 @4xl:grid-cols-[11fr_9fr] gap-10 @4xl:gap-12 items-center">
           {/* Left: Orange Container + Bottom-Anchored My Cart Phone */}
           <motion.div
             initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
@@ -1452,7 +1490,6 @@ function HomioHeroPreview({
                 ? { duration: 0 }
                 : { duration: 0.55, ease: [0.16, 1, 0.3, 1] }
             }
-            className="@4xl:col-span-6"
           >
             <div className="rounded-3xl bg-primary pt-8 @lg:pt-10 px-5 @sm:px-8 pb-0 overflow-hidden flex justify-center">
               <motion.div
@@ -1464,19 +1501,23 @@ function HomioHeroPreview({
                     ? { duration: 0 }
                     : { duration: 0.65, delay: 0.1, ease: [0.16, 1, 0.3, 1] }
                 }
-                className={cn(
-                  "w-[270px] @sm:w-[300px] rounded-t-[40px] border-t-[7px] border-x-[7px] p-3.5 pb-4 overflow-hidden",
-                  isDark
-                    ? "border-[#2D2622] bg-[#161210] text-zinc-100"
-                    : "border-[#18181B] bg-[#FAF8F6] text-zinc-900",
-                )}
+                className="w-[270px] @sm:w-[300px] h-[410px] @sm:h-[440px] @lg:h-[470px] overflow-visible flex justify-center"
               >
-                {/* Status Bar & Dynamic Island */}
-                <div className="flex items-center justify-between px-2 pt-0.5 text-[9.5px] font-semibold">
-                  <span>9:41</span>
-                  <div className="h-3.5 w-16 rounded-full bg-[#111111]" />
-                  <PhoneStatusIcons />
-                </div>
+                <div className="origin-top scale-[1.12] @sm:scale-[1.22] @lg:scale-[1.38]">
+                  <Iphone16ProMockup className="w-[270px] @sm:w-[300px] h-[540px] shadow-none">
+                  <div
+                    className={cn(
+                      "h-full w-full p-3.5 pt-2.5 pb-4",
+                      isDark
+                        ? "bg-[color-mix(in_oklab,var(--primary)_7%,#120F0D)] text-zinc-100"
+                        : "bg-[color-mix(in_oklab,var(--primary)_5%,white)] text-zinc-900",
+                    )}
+                  >
+                    {/* Status Bar (flanking Iphone16ProMockup Dynamic Island) */}
+                    <div className="flex items-center justify-between px-3 pt-1.5 text-[9.5px] font-semibold">
+                      <span>9:41</span>
+                      <PhoneStatusIcons />
+                    </div>
 
                 {/* App Header: < | My list | Share */}
                 <div className="mt-3 flex items-center justify-between px-1">
@@ -1508,9 +1549,10 @@ function HomioHeroPreview({
                       isDark ? "bg-[#1F1916]" : "bg-white",
                     )}
                   >
-                    <TechnicianAvatar
-                      variant="orange-helmet"
-                      className="size-13 rounded-xl shrink-0"
+                    <img
+                      src="https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796012578/gemini_generated_image_mxng0emxng0emxng-1796012576462.jpg"
+                      alt="AC Check up"
+                      className="size-13 rounded-xl object-cover shrink-0"
                     />
                     <div className="min-w-0 flex-1">
                       <div className="flex items-start justify-between gap-1">
@@ -1546,9 +1588,10 @@ function HomioHeroPreview({
                       isDark ? "bg-[#1F1916]" : "bg-white",
                     )}
                   >
-                    <TechnicianAvatar
-                      variant="blue-vest"
-                      className="size-13 rounded-xl shrink-0"
+                    <img
+                      src="https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796012587/gemini_generated_image_sg8n9ssg8n9ssg8n-1796012585479.jpg"
+                      alt="AC Regular service"
+                      className="size-13 rounded-xl object-cover shrink-0"
                     />
                     <div className="min-w-0 flex-1">
                       <div className="flex items-start justify-between gap-1">
@@ -1602,9 +1645,10 @@ function HomioHeroPreview({
                         isDark ? "bg-[#1F1916]" : "bg-white",
                       )}
                     >
-                      <TechnicianAvatar
-                        variant="yellow-helmet"
-                        className="size-13 rounded-xl shrink-0"
+                      <img
+                        src="https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796012594/gemini_generated_image_rk865wrk865wrk86-1796012593535.jpg"
+                        alt="AC Installation"
+                        className="size-13 rounded-xl object-cover shrink-0"
                       />
                       <div className="min-w-0 flex-1">
                         <p className="text-[11px] font-semibold leading-tight">
@@ -1621,6 +1665,9 @@ function HomioHeroPreview({
                     </motion.div>
                   </div>
                 </div>
+                  </div>
+                </Iphone16ProMockup>
+                </div>
               </motion.div>
             </div>
           </motion.div>
@@ -1635,7 +1682,6 @@ function HomioHeroPreview({
                 ? { duration: 0 }
                 : { duration: 0.55, delay: 0.1, ease: [0.16, 1, 0.3, 1] }
             }
-            className="@4xl:col-span-6"
           >
             <span
               className={cn(
@@ -1716,14 +1762,14 @@ function HomioHeroPreview({
       <div
         style={{
           background: isDark
-            ? "radial-gradient(ellipse 75% 50% at 50% 46%, color-mix(in oklab, var(--primary) 12%, transparent), transparent 72%), #0E0B09"
-            : "radial-gradient(ellipse 80% 55% at 50% 46%, color-mix(in oklab, var(--primary) 11%, white) 0%, color-mix(in oklab, var(--primary) 4%, white) 48%, #FFFFFF 85%)",
+            ? "linear-gradient(to bottom, #0E0B09 0%, transparent 16%), radial-gradient(ellipse 85% 60% at 50% 26%, color-mix(in oklab, var(--primary) 12%, transparent), transparent 75%), #0E0B09"
+            : "linear-gradient(to bottom, #FFFFFF 0%, transparent 18%), radial-gradient(ellipse 90% 65% at 50% 26%, color-mix(in oklab, var(--primary) 9%, white) 0%, color-mix(in oklab, var(--primary) 3.5%, white) 52%, #FFFFFF 90%)",
         }}
         className="transition-colors"
       >
       <section
         id="app-review"
-        className="px-4 @sm:px-6 @lg:px-10 py-14 @lg:py-20"
+        className="px-4 @sm:px-6 @lg:px-10 py-8 @lg:py-12"
       >
         <div className="mx-auto max-w-5xl grid grid-cols-1 @4xl:grid-cols-12 gap-10 @4xl:gap-10 items-center">
           {/* Left: App Review Copy + Download App CTA */}
@@ -1776,7 +1822,7 @@ function HomioHeroPreview({
 
           {/* Right: Photo + Overlapping Floating Stats Card */}
           <div className="@4xl:col-span-7 relative flex justify-end">
-            <div className="relative w-full @4xl:w-[88%]">
+            <div className="relative w-full @4xl:w-[81%]">
               <motion.div
                 initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.97 }}
                 whileInView={{ opacity: 1, scale: 1 }}
@@ -1789,7 +1835,7 @@ function HomioHeroPreview({
                 className="rounded-3xl overflow-hidden h-[340px] @sm:h-[400px] @lg:h-[430px] bg-[#F5ECE4]"
               >
                 <img
-                  src="https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1795952583/gemini_generated_image_oy5qwroy5qwroy5q-1795952578933.jpg"
+                  src="https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796019370/gemini_generated_image_4yumog4yumog4yum-1796019366179.jpg"
                   alt="Homio technician repairing kitchen plumbing for a homeowner"
                   className="h-full w-full object-cover"
                 />
@@ -1806,7 +1852,7 @@ function HomioHeroPreview({
                     : { duration: 0.6, delay: 0.16, ease: [0.16, 1, 0.3, 1] }
                 }
                 className={cn(
-                  "mt-4 @sm:mt-0 @sm:absolute @sm:left-4 @4xl:-left-[145px] @sm:-bottom-6 z-10 w-full @sm:w-[195px] rounded-2xl p-4 @sm:p-5 grid grid-cols-3 gap-3 @sm:grid-cols-1 @sm:gap-4",
+                  "mt-4 @sm:mt-0 @sm:absolute @sm:left-4 @4xl:-left-[145px] @sm:-bottom-10 z-10 w-full @sm:w-[195px] rounded-2xl p-4 @sm:p-5 grid grid-cols-3 gap-3 @sm:grid-cols-1 @sm:gap-4",
                   isDark
                     ? "bg-[#1D1714] shadow-[0_12px_34px_color-mix(in_oklab,var(--primary)_18%,transparent)]"
                     : "bg-white shadow-[0_12px_34px_color-mix(in_oklab,var(--primary)_12%,transparent)]",
@@ -1814,14 +1860,23 @@ function HomioHeroPreview({
               >
                 <div>
                   <p className="text-[20px] font-bold tracking-tight leading-none">
-                    50,000+
+                    <HomioAnimatedCounter
+                      target={50000}
+                      suffix="+"
+                      useLocale
+                      prefersReducedMotion={prefersReducedMotion}
+                    />
                   </p>
                   <p className="mt-1 text-[10.5px] opacity-65">Loyal Users</p>
                 </div>
 
                 <div>
                   <p className="text-[20px] font-bold tracking-tight leading-none">
-                    1200+
+                    <HomioAnimatedCounter
+                      target={1200}
+                      suffix="+"
+                      prefersReducedMotion={prefersReducedMotion}
+                    />
                   </p>
                   <p className="mt-1 text-[10.5px] opacity-65">
                     Certified Home Technicians
@@ -1830,7 +1885,11 @@ function HomioHeroPreview({
 
                 <div>
                   <p className="inline-flex items-center gap-1.5 text-[20px] font-bold tracking-tight leading-none">
-                    4.9
+                    <HomioAnimatedCounter
+                      target={4.9}
+                      decimals={1}
+                      prefersReducedMotion={prefersReducedMotion}
+                    />
                     <Star className="size-4 fill-amber-400 text-amber-400" />
                   </p>
                   <p className="mt-1 text-[10.5px] opacity-65">Overall Rating</p>
@@ -2013,7 +2072,7 @@ function HomioHeroPreview({
                 </div>
               </div>
 
-              {/* Center iPhone Frame */}
+              {/* Center iPhone Frame (iPhone 16 Pro) */}
               <motion.div
                 initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -2023,20 +2082,23 @@ function HomioHeroPreview({
                     ? { duration: 0 }
                     : { duration: 0.6, ease: [0.16, 1, 0.3, 1] }
                 }
-                className={cn(
-                  "relative w-[250px] @sm:w-[265px] h-[495px] rounded-[40px] border-[7px] p-3 flex flex-col justify-between overflow-hidden",
-                  isDark
-                    ? "border-[#2D2622] bg-[#161210]"
-                    : "border-[#18181B] bg-white",
-                )}
+                className="relative"
               >
-                <div>
-                  {/* Status Bar & Dynamic Island */}
-                  <div className="flex items-center justify-between px-2 pt-0.5 text-[9.5px] font-semibold">
-                    <span>9:41</span>
-                    <div className="h-3.5 w-16 rounded-full bg-[#111111]" />
-                    <PhoneStatusIcons />
-                  </div>
+                <Iphone16ProMockup className="w-[260px] @sm:w-[275px] h-[525px]">
+                  <div
+                    className={cn(
+                      "h-full w-full p-3 pt-2.5 flex flex-col justify-between",
+                      isDark
+                        ? "bg-[color-mix(in_oklab,var(--primary)_7%,#120F0D)] text-zinc-100"
+                        : "bg-[color-mix(in_oklab,var(--primary)_5%,white)] text-zinc-900",
+                    )}
+                  >
+                    <div>
+                      {/* Status Bar (flanking Iphone16ProMockup Dynamic Island) */}
+                      <div className="flex items-center justify-between px-3 pt-1.5 text-[9.5px] font-semibold">
+                        <span>9:41</span>
+                        <PhoneStatusIcons />
+                      </div>
 
                   {/* Persistent Native App Header (stays fixed, title & right icon cross-fade) */}
                   <div className="mt-3 flex items-center justify-between px-1">
@@ -2101,7 +2163,7 @@ function HomioHeroPreview({
                           <div
                             className={cn(
                               "flex flex-1 items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[9px]",
-                              isDark ? "bg-white/8 text-zinc-400" : "bg-zinc-100 text-zinc-500",
+                              isDark ? "bg-white/8 text-zinc-400" : "bg-white text-zinc-500",
                             )}
                           >
                             <Search className="size-3 opacity-60" />
@@ -2111,7 +2173,7 @@ function HomioHeroPreview({
                           <span
                             className={cn(
                               "flex size-6 items-center justify-center rounded-full",
-                              isDark ? "bg-white/8" : "bg-zinc-100",
+                              isDark ? "bg-white/8" : "bg-white",
                             )}
                           >
                             <SlidersHorizontal className="size-3" />
@@ -2119,71 +2181,79 @@ function HomioHeroPreview({
                         </div>
 
                         {/* Title & Rating */}
-                        <div className="mt-3 px-1">
+                        <div className="mt-2.5 px-1">
                           <p className="text-[13px] font-bold">AC</p>
-                          <p className="mt-0.5 inline-flex items-center gap-1 text-[9px] opacity-70">
+                          <p className="mt-0.5 inline-flex items-center gap-1 text-[8.5px] opacity-70">
                             <Star className="size-2.5 fill-amber-400 text-amber-400" />
-                            4.86 (64k bookings)
+                            4.89 (10.1 M bookings)
                           </p>
                         </div>
 
                         {/* AC Cover Card */}
                         <div
                           className={cn(
-                            "mt-2 rounded-xl p-2 flex items-center justify-between",
-                            isDark ? "bg-white/6" : "bg-[#FAF8F6]",
+                            "mt-2 rounded-xl px-2.5 py-2 flex items-center justify-between",
+                            isDark ? "bg-white/6" : "bg-white",
                           )}
                         >
                           <div>
-                            <span className="block text-[7.5px] font-semibold text-primary uppercase">
-                              AC Cover
+                            <span className="block text-[7px] font-semibold opacity-60 uppercase">
+                              AC COVER
                             </span>
-                            <span className="text-[10px] font-medium">
+                            <span className="text-[10px] font-semibold">
                               Upto 30 days warranty
                             </span>
                           </div>
                           <ChevronRight className="size-3.5 opacity-60" />
                         </div>
 
-                        {/* 4 Mini Categories (scale-pop stagger) */}
+                        {/* 4 Mini Category Photo Cards */}
                         <div className="mt-2.5 grid grid-cols-4 gap-1.5 text-center">
                           {[
-                            { label: "Super Saver", icon: Sparkles },
-                            { label: "Repair & gas", icon: Wrench },
-                            { label: "Service", icon: ThermometerSnowflake },
-                            { label: "Install", icon: LayoutGrid },
-                          ].map((c, idx) => {
-                            const Icon = c.icon;
-                            return (
-                              <motion.div
-                                key={c.label}
-                                initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.85 }}
-                                animate={{ opacity: 1, scale: 1 }}
-                                transition={{
-                                  duration: prefersReducedMotion ? 0 : 0.9,
-                                  delay: prefersReducedMotion ? 0 : 0.14 + idx * 0.15,
-                                  ease: [0.16, 1, 0.3, 1],
-                                }}
-                              >
-                                <div
-                                  className={cn(
-                                    "h-10 rounded-lg flex items-center justify-center",
-                                    isDark ? "bg-[#231B16]" : "bg-[color-mix(in_oklab,var(--primary)_10%,white)]",
-                                  )}
-                                >
-                                  <Icon className="size-4 text-primary" />
-                                </div>
-                                <span className="mt-1 block text-[7.5px] opacity-75 truncate">
-                                  {c.label}
-                                </span>
-                              </motion.div>
-                            );
-                          })}
+                            {
+                              label: "Super Saver...",
+                              src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796012963/image_1r8qhe1r8qhe1r8q-1796012961643.jpg",
+                            },
+                            {
+                              label: "Repair & gas...",
+                              src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796012578/gemini_generated_image_mxng0emxng0emxng-1796012576462.jpg",
+                            },
+                            {
+                              label: "Service",
+                              src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796012587/gemini_generated_image_sg8n9ssg8n9ssg8n-1796012585479.jpg",
+                            },
+                            {
+                              label: "Installation/...",
+                              src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796012594/gemini_generated_image_rk865wrk865wrk86-1796012593535.jpg",
+                            },
+                          ].map((c, idx) => (
+                            <motion.div
+                              key={c.label}
+                              initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.85 }}
+                              animate={{ opacity: 1, scale: 1 }}
+                              transition={{
+                                duration: prefersReducedMotion ? 0 : 0.9,
+                                delay: prefersReducedMotion ? 0 : 0.14 + idx * 0.15,
+                                ease: [0.16, 1, 0.3, 1],
+                              }}
+                            >
+                              <div className="h-10 overflow-hidden rounded-lg">
+                                <img
+                                  src={c.src}
+                                  alt={c.label}
+                                  className="h-full w-full object-cover"
+                                />
+                              </div>
+                              <span className="mt-1 block text-[7px] opacity-75 truncate">
+                                {c.label}
+                              </span>
+                            </motion.div>
+                          ))}
                         </div>
 
-                        {/* Super Saver Packages (slides in from right like a card banner) */}
-                        <div className="mt-3">
-                          <p className="text-[10.5px] font-semibold px-0.5">
+                        {/* Super Saver Packages Banner + Bottom Add Row */}
+                        <div className="mt-2.5">
+                          <p className="text-[11px] font-semibold px-0.5">
                             Super saver packages
                           </p>
                           <motion.div
@@ -2194,18 +2264,39 @@ function HomioHeroPreview({
                               delay: prefersReducedMotion ? 0 : 0.32,
                               ease: [0.16, 1, 0.3, 1],
                             }}
-                            className="mt-1.5 rounded-xl p-2.5 bg-gradient-to-r from-primary to-[color-mix(in_oklab,var(--primary)_72%,white)] text-white"
+                            className="relative mt-1.5 overflow-hidden rounded-xl p-2.5 bg-gradient-to-r from-primary via-[color-mix(in_oklab,var(--primary)_75%,white)] to-[#F5D6BE] text-white"
                           >
-                            <span className="inline-block rounded bg-white/20 px-1.5 py-0.5 text-[7px] font-medium">
-                              Just for today
+                            <span className="inline-block rounded bg-white/85 px-1.5 py-0.5 text-[6.5px] font-semibold text-zinc-700">
+                              2 ACs PACK
                             </span>
-                            <p className="mt-1.5 text-[11px] font-bold">
+                            <p className="mt-2 text-[10.5px] font-bold leading-tight">
                               Foam-jet AC service
                             </p>
-                            <p className="text-[8px] opacity-90">
-                              Dust-free foam & jet spray
+                            <p className="mt-0.5 text-[7.5px] opacity-90 leading-snug max-w-[120px]">
+                              Dust-free filters &amp; better airflow
                             </p>
+                            <img
+                              src="https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796012963/image_1r8qhe1r8qhe1r8q-1796012961643.jpg"
+                              alt="Foam-jet AC service"
+                              className="pointer-events-none absolute right-0 top-0 h-full w-20 object-cover opacity-85 [mask-image:linear-gradient(to_left,black_55%,transparent)]"
+                            />
                           </motion.div>
+
+                          {/* Bottom Service Item + Add CTA */}
+                          <div className="mt-2 flex items-center justify-between gap-2 px-0.5">
+                            <div className="min-w-0">
+                              <p className="truncate text-[10px] font-semibold leading-tight">
+                                Foam-jet AC service
+                              </p>
+                              <p className="mt-0.5 inline-flex items-center gap-1 text-[8px] opacity-65">
+                                <Star className="size-2.5 fill-amber-400 text-amber-400" />
+                                4.89 (1.4M reviews)
+                              </p>
+                            </div>
+                            <span className="shrink-0 rounded-full bg-primary px-3.5 py-1 text-[8.5px] font-semibold text-white">
+                              Add
+                            </span>
+                          </div>
                         </div>
                       </motion.div>
                     )}
@@ -2422,6 +2513,8 @@ function HomioHeroPreview({
 
                 {/* Home Indicator */}
                 <div className="mx-auto h-1 w-20 rounded-full bg-current opacity-20" />
+                  </div>
+                </Iphone16ProMockup>
               </motion.div>
 
               {/* Right Bracket Connector (@4xl+) */}
@@ -2754,7 +2847,7 @@ function HomioHeroPreview({
       <section
         id="download"
         className={cn(
-          "px-4 @sm:px-6 @lg:px-10 py-20 @sm:py-24 @lg:py-30 transition-colors",
+          "px-4 @sm:px-6 @lg:px-10 py-10 @sm:py-12 @lg:py-14 transition-colors",
           isDark
             ? "bg-[#0E0B09]"
             : "bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--primary)_3%,white)_0%,#FFFFFF_48%,#FFFFFF_100%)]",
@@ -2774,31 +2867,36 @@ function HomioHeroPreview({
           <div className="grid grid-cols-1 @4xl:grid-cols-12 items-center gap-8">
             {/* Left Copy & Store Badges */}
             <div className="@4xl:col-span-7 relative z-10 text-white">
-              <h2 className="text-[24px] @sm:text-[30px] @lg:text-[34px] font-semibold tracking-tight leading-[1.18]">
-                <BounceWaveText
-                  text="One click for quick, safe"
-                  prefersReducedMotion={prefersReducedMotion}
-                  baseDelay={0.05}
-                  stepDelay={0.06}
-                />
-                <span className="block">
-                  <BounceWaveText
-                    text="house upkeep anytime"
-                    prefersReducedMotion={prefersReducedMotion}
-                    baseDelay={0.35}
-                    stepDelay={0.06}
-                  />
-                </span>
-              </h2>
+              <motion.h2
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={
+                  prefersReducedMotion
+                    ? { duration: 0 }
+                    : { duration: 0.6, delay: 0.08, ease: [0.16, 1, 0.3, 1] }
+                }
+                className="text-[24px] @sm:text-[30px] @lg:text-[34px] font-semibold tracking-tight leading-[1.18]"
+              >
+                One click for quick, safe
+                <span className="block">house upkeep anytime</span>
+              </motion.h2>
 
-              <p className="mt-3.5 max-w-md text-[12.5px] @sm:text-[13px] leading-relaxed text-white/90">
-                <BounceWaveText
-                  text="Hire skilled nearby experts for AC service, full cleaning, plumbing, and fixture repairs. Review clear flat rates, watch live arrivals, and pay safely right within the Homio app."
-                  prefersReducedMotion={prefersReducedMotion}
-                  baseDelay={0.45}
-                  stepDelay={0.028}
-                />
-              </p>
+              <motion.p
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={
+                  prefersReducedMotion
+                    ? { duration: 0 }
+                    : { duration: 0.6, delay: 0.18, ease: [0.16, 1, 0.3, 1] }
+                }
+                className="mt-3.5 max-w-md text-[12.5px] @sm:text-[13px] leading-relaxed text-white/90"
+              >
+                Hire skilled nearby experts for AC service, full cleaning,
+                plumbing, and fixture repairs. Review clear flat rates, watch
+                live arrivals, and pay safely right within the Homio app.
+              </motion.p>
 
               <div className="mt-7 flex flex-wrap items-center gap-3">
                 <button
@@ -2835,7 +2933,7 @@ function HomioHeroPreview({
 
             {/* Right: Two Opposite-Anchored Phones */}
             <div className="@4xl:col-span-5 relative hidden @4xl:block h-[240px]">
-              {/* Left Phone (Bottom-anchored upright dark screen) */}
+              {/* Left Phone (Bottom-anchored upright dark screen - iPhone 16 Pro) */}
               <motion.div
                 initial={prefersReducedMotion ? false : { opacity: 0, y: 26 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -2845,40 +2943,43 @@ function HomioHeroPreview({
                     ? { duration: 0 }
                     : { duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }
                 }
-                className="absolute left-0 @4xl:left-2 -bottom-12 w-[165px] h-[250px] rounded-t-[28px] border-t-[6px] border-x-[6px] border-[#18181B] bg-[radial-gradient(ellipse_90%_45%_at_50%_22%,#D9A574_0%,#2E241C_52%,#14110F_100%)] p-2.5 text-white overflow-hidden"
+                className="absolute left-0 @4xl:left-2 -bottom-12 w-[168px] h-[265px] overflow-hidden"
               >
-                {/* Dynamic Island */}
-                <div className="mx-auto h-3 w-12 rounded-full bg-[#111111]" />
+                <div className="origin-top-left scale-[0.64] w-[260px] h-[525px]">
+                  <Iphone16ProMockup className="w-[260px] h-[525px] shadow-none">
+                    <div className="h-full w-full bg-[radial-gradient(ellipse_90%_45%_at_50%_22%,#D9A574_0%,#2E241C_52%,#14110F_100%)] p-3.5 pt-11 text-white">
+                      {/* Carousel Dots */}
+                      <div className="inline-flex items-center gap-1.5 rounded-full bg-black/30 px-2.5 py-1.5">
+                        <span className="size-1.5 rounded-full bg-white" />
+                        <span className="size-1.5 rounded-full bg-white/45" />
+                        <span className="size-1.5 rounded-full bg-white/45" />
+                        <span className="size-1.5 rounded-full bg-white/45" />
+                      </div>
 
-                {/* Carousel Dots */}
-                <div className="mt-2 inline-flex items-center gap-1 rounded-full bg-black/30 px-2 py-1">
-                  <span className="size-1 rounded-full bg-white" />
-                  <span className="size-1 rounded-full bg-white/45" />
-                  <span className="size-1 rounded-full bg-white/45" />
-                  <span className="size-1 rounded-full bg-white/45" />
-                </div>
+                      {/* Glowing AC / Home Light Bar */}
+                      <div className="mt-8 mx-auto h-7 w-40 rounded-md bg-gradient-to-b from-white via-[#FDE6D0] to-[#B68456] opacity-90" />
 
-                {/* Glowing AC / Home Light Bar */}
-                <div className="mt-5 mx-auto h-5 w-28 rounded-md bg-gradient-to-b from-white via-[#FDE6D0] to-[#B68456] opacity-90" />
-
-                <div className="mt-8 px-1">
-                  <p className="text-[14px] font-semibold leading-tight tracking-tight">
-                    Home Care,
-                    <span className="block">Always Ready</span>
-                  </p>
-                  <div className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-white/15 backdrop-blur-xs px-2 py-1">
-                    <TechnicianAvatar
-                      variant="orange-helmet"
-                      className="size-4 rounded-full shrink-0"
-                    />
-                    <span className="text-[7px] text-white/90 truncate">
-                      Trusted pros at doorstep
-                    </span>
-                  </div>
+                      <div className="mt-12 px-1">
+                        <p className="text-[20px] font-semibold leading-tight tracking-tight">
+                          Home Care,
+                          <span className="block">Always Ready</span>
+                        </p>
+                        <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-white/15 backdrop-blur-xs px-3 py-1.5">
+                          <TechnicianAvatar
+                            variant="orange-helmet"
+                            className="size-5 rounded-full shrink-0"
+                          />
+                          <span className="text-[10px] text-white/90 truncate">
+                            Trusted pros at doorstep
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </Iphone16ProMockup>
                 </div>
               </motion.div>
 
-              {/* Right Phone (Top-anchored inverted AC service screen) */}
+              {/* Right Phone (Top-anchored inverted AC service screen - iPhone 16 Pro) */}
               <motion.div
                 initial={prefersReducedMotion ? false : { opacity: 0, y: -26 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -2888,64 +2989,139 @@ function HomioHeroPreview({
                     ? { duration: 0 }
                     : { duration: 0.7, delay: 0.16, ease: [0.16, 1, 0.3, 1] }
                 }
-                className="absolute right-0 -top-12 w-[170px] h-[275px] rounded-b-[28px] border-b-[6px] border-x-[6px] border-[#18181B] bg-white p-2.5 text-zinc-900 overflow-hidden"
+                className="absolute right-0 -top-12 w-[170px] h-[295px] overflow-hidden"
               >
-                <div className="h-full w-full rotate-180 flex flex-col justify-between">
-                  <div>
-                    {/* Status & Dynamic Island */}
-                    <div className="flex items-center justify-between px-1 text-[7px] font-semibold">
-                      <span>9:41</span>
-                      <div className="h-2.5 w-11 rounded-full bg-[#111111]" />
-                      <PhoneStatusIcons compact />
-                    </div>
+                <div className="absolute bottom-0 left-0 origin-bottom-left scale-[0.65] w-[260px] h-[525px]">
+                  <Iphone16ProMockup className="w-[260px] h-[525px] shadow-none rotate-180">
+                    <div className="h-full w-full bg-[color-mix(in_oklab,var(--primary)_5%,white)] p-3 pt-2.5 text-zinc-900 flex flex-col justify-between">
+                      <div>
+                        {/* Status Bar */}
+                        <div className="flex items-center justify-between px-3 pt-1.5 text-[9.5px] font-semibold">
+                          <span>9:41</span>
+                          <PhoneStatusIcons />
+                        </div>
 
-                    {/* App Header */}
-                    <div className="mt-2 flex items-center justify-between px-0.5 text-[8.5px] font-semibold">
-                      <ChevronLeft className="size-3" />
-                      <span>AC</span>
-                      <Share className="size-2.5 opacity-70" />
-                    </div>
+                        {/* App Header */}
+                        <div className="mt-3 flex items-center justify-between px-1">
+                          <span className="flex size-6 items-center justify-center rounded-full bg-zinc-100">
+                            <ChevronLeft className="size-3.5" />
+                          </span>
+                          <span className="text-[12px] font-semibold">AC</span>
+                          <span className="flex size-6 items-center justify-center rounded-full bg-zinc-100">
+                            <Share className="size-3" />
+                          </span>
+                        </div>
 
-                    {/* Search */}
-                    <div className="mt-1.5 flex items-center gap-1 rounded-full bg-zinc-100 px-2 py-1 text-[7px] text-zinc-500">
-                      <Search className="size-2.5" />
-                      <span>Your search</span>
-                    </div>
-
-                    {/* AC Cover */}
-                    <div className="mt-2 rounded-lg bg-[#FAF8F6] p-1.5">
-                      <span className="block text-[6px] font-semibold text-primary">
-                        AC COVER
-                      </span>
-                      <span className="text-[7.5px] font-medium">
-                        Upto 30 days warranty
-                      </span>
-                    </div>
-
-                    {/* 4 Mini Tiles */}
-                    <div className="mt-2 grid grid-cols-4 gap-1">
-                      {[Sparkles, Wrench, ThermometerSnowflake, LayoutGrid].map(
-                        (Icon, idx) => (
-                          <div
-                            key={idx}
-                            className="h-6 rounded bg-[color-mix(in_oklab,var(--primary)_10%,white)] flex items-center justify-center"
-                          >
-                            <Icon className="size-3 text-primary" />
+                        {/* Search Bar */}
+                        <div className="mt-2.5 flex items-center gap-1.5">
+                          <div className="flex flex-1 items-center gap-1.5 rounded-full bg-white px-2.5 py-1.5 text-[9px] text-zinc-500">
+                            <Search className="size-3 opacity-60" />
+                            <span className="flex-1">Your search</span>
+                            <Mic className="size-3 opacity-60" />
                           </div>
-                        ),
-                      )}
-                    </div>
+                          <span className="flex size-6 items-center justify-center rounded-full bg-white">
+                            <SlidersHorizontal className="size-3" />
+                          </span>
+                        </div>
 
-                    {/* Super Saver Banner */}
-                    <div className="mt-2 rounded-lg bg-gradient-to-r from-primary to-[color-mix(in_oklab,var(--primary)_72%,white)] p-2 text-white">
-                      <span className="block text-[6px] opacity-85">
-                        Just for today
-                      </span>
-                      <span className="text-[8px] font-bold">
-                        Foam-jet AC service
-                      </span>
+                        {/* Title & Rating */}
+                        <div className="mt-2.5 px-1">
+                          <p className="text-[13px] font-bold">AC</p>
+                          <p className="mt-0.5 inline-flex items-center gap-1 text-[8.5px] opacity-70">
+                            <Star className="size-2.5 fill-amber-400 text-amber-400" />
+                            4.89 (10.1 M bookings)
+                          </p>
+                        </div>
+
+                        {/* AC Cover Card */}
+                        <div className="mt-2 rounded-xl bg-white px-2.5 py-2 flex items-center justify-between">
+                          <div>
+                            <span className="block text-[7px] font-semibold opacity-60 uppercase">
+                              AC COVER
+                            </span>
+                            <span className="text-[10px] font-semibold">
+                              Upto 30 days warranty
+                            </span>
+                          </div>
+                          <ChevronRight className="size-3.5 opacity-60" />
+                        </div>
+
+                        {/* 4 Mini Category Photo Cards */}
+                        <div className="mt-2.5 grid grid-cols-4 gap-1.5 text-center">
+                          {[
+                            {
+                              label: "Super Saver...",
+                              src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796012963/image_1r8qhe1r8qhe1r8q-1796012961643.jpg",
+                            },
+                            {
+                              label: "Repair & gas...",
+                              src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796012578/gemini_generated_image_mxng0emxng0emxng-1796012576462.jpg",
+                            },
+                            {
+                              label: "Service",
+                              src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796012587/gemini_generated_image_sg8n9ssg8n9ssg8n-1796012585479.jpg",
+                            },
+                            {
+                              label: "Installation/...",
+                              src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796012594/gemini_generated_image_rk865wrk865wrk86-1796012593535.jpg",
+                            },
+                          ].map((c) => (
+                            <div key={c.label}>
+                              <div className="h-10 overflow-hidden rounded-lg">
+                                <img
+                                  src={c.src}
+                                  alt={c.label}
+                                  className="h-full w-full object-cover"
+                                />
+                              </div>
+                              <span className="mt-1 block text-[7px] opacity-75 truncate">
+                                {c.label}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+
+                        {/* Super Saver Packages Banner + Bottom Add Row */}
+                        <div className="mt-2.5">
+                          <p className="text-[11px] font-semibold px-0.5">
+                            Super saver packages
+                          </p>
+                          <div className="relative mt-1.5 overflow-hidden rounded-xl p-2.5 bg-gradient-to-r from-primary via-[color-mix(in_oklab,var(--primary)_75%,white)] to-[#F5D6BE] text-white">
+                            <span className="inline-block rounded bg-white/85 px-1.5 py-0.5 text-[6.5px] font-semibold text-zinc-700">
+                              2 ACs PACK
+                            </span>
+                            <p className="mt-2 text-[10.5px] font-bold leading-tight">
+                              Foam-jet AC service
+                            </p>
+                            <p className="mt-0.5 text-[7.5px] opacity-90 leading-snug max-w-[120px]">
+                              Dust-free filters &amp; better airflow
+                            </p>
+                            <img
+                              src="https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796012963/image_1r8qhe1r8qhe1r8q-1796012961643.jpg"
+                              alt=""
+                              className="pointer-events-none absolute right-0 top-0 h-full w-20 object-cover opacity-85 [mask-image:linear-gradient(to_left,black_55%,transparent)]"
+                            />
+                          </div>
+
+                          {/* Bottom Service Item + Add CTA */}
+                          <div className="mt-2 flex items-center justify-between gap-2 px-0.5">
+                            <div className="min-w-0">
+                              <p className="truncate text-[10px] font-semibold leading-tight">
+                                Foam-jet AC service
+                              </p>
+                              <p className="mt-0.5 inline-flex items-center gap-1 text-[8px] opacity-65">
+                                <Star className="size-2.5 fill-amber-400 text-amber-400" />
+                                4.89 (1.4M reviews)
+                              </p>
+                            </div>
+                            <span className="shrink-0 rounded-full bg-primary px-3.5 py-1 text-[8.5px] font-semibold text-white">
+                              Add
+                            </span>
+                          </div>
+                        </div>
+                      </div>
                     </div>
-                  </div>
+                  </Iphone16ProMockup>
                 </div>
               </motion.div>
             </div>
@@ -2958,7 +3134,7 @@ function HomioHeroPreview({
        * ───────────────────────────────────────────────────────────────────── */}
       <footer
         className={cn(
-          "px-4 @sm:px-6 @lg:px-10 pt-10 @lg:pt-14 pb-8 transition-colors",
+          "px-4 @sm:px-6 @lg:px-10 pt-6 @lg:pt-8 pb-8 transition-colors",
           isDark
             ? "bg-[#0E0B09]"
             : "bg-[radial-gradient(ellipse_90%_80%_at_50%_100%,color-mix(in_oklab,var(--primary)_9%,white)_0%,color-mix(in_oklab,var(--primary)_3%,white)_45%,#FFFFFF_100%)]",
