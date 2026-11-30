@@ -10,8 +10,10 @@ export default function CurvedCarouselDemo({
   color?: string;
 }) {
   return (
-    <div className="w-full max-w-full p-0">
-      <CurvedCarousel variant={variant} color={color} className="w-full" />
+    <div className="w-full">
+      <div className="mx-auto w-full rounded-3xl bg-[#F5F5F4] p-4 sm:p-6 md:p-8 dark:bg-transparent">
+        <CurvedCarousel variant={variant} color={color} className="w-full" />
+      </div>
     </div>
   );
 }

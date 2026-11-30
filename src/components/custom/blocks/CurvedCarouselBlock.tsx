@@ -2,6 +2,11 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
+import { usePrefersReducedMotion, useBlurReveal } from "@/lib/animate";
+
+/** Tray surface: white card, near-invisible ring, long soft shadow. No border. */
+const TRAY =
+  "bg-card ring-1 ring-[#F7F7F6] dark:ring-border/60 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]";
 export interface CurvedCarouselCard {
   id: string;
   title: string;
@@ -177,6 +182,11 @@ export function CurvedCarousel({
   ...props
 }: CurvedCarouselProps) {
   const carouselItems = items || CAROUSEL_ITEMS;
+  const rootRef = useRef<HTMLDivElement>(null);
+  useBlurReveal(rootRef);
+  // Reduced motion shows the deck at rest rather than drifting.
+  const reduceMotion = usePrefersReducedMotion();
+  const running = autoPlay && !reduceMotion;
   const [rotationAngle, setRotationAngle] = useState(0);
   const [marqueeAngle, setMarqueeAngle] = useState(0);
   const [windowWidth, setWindowWidth] = useState(1200);
@@ -209,7 +219,7 @@ export function CurvedCarousel({
 
     // Oscillates the giant wheel ring back and forth smoothly between -10° and +10° for arc-sweep
     const step = 0.08 * speed;
-    const timer = autoPlay
+    const timer = running
       ? setInterval(() => {
           setRotationAngle((prev) => {
             if (prev >= 10) {
@@ -232,7 +242,7 @@ export function CurvedCarousel({
       if (timer !== null) clearInterval(timer);
       window.removeEventListener("resize", handleResize);
     };
-  }, [autoPlay, speed]);
+  }, [running, speed]);
 
   // Fluid responsive parameters according to screen size:
   const isMobile = windowWidth < 640;
@@ -241,15 +251,17 @@ export function CurvedCarousel({
   const baseRadius = isMobile ? 520 : isTablet ? 720 : 960;
   const baseCenterOffset = isMobile ? 480 : isTablet ? 660 : 880;
 
-  // Custom styling for color support
-  const activeColorStyle = React.useMemo(() => {
-    if (!color || color === "primary") return { borderColor: "var(--primary)" };
-    if (color === "indigo") return { borderColor: "#6366f1" };
-    if (color === "rose") return { borderColor: "#f43f5e" };
-    if (color === "emerald") return { borderColor: "#10b981" };
-    if (color === "zinc") return { borderColor: "#71717a" };
-    return { borderColor: color };
+  // The `color` accent tints the soft shadow under each card. Cards carry no border.
+  const accent = React.useMemo(() => {
+    if (!color || color === "primary") return "var(--primary)";
+    if (color === "indigo") return "#6366f1";
+    if (color === "rose") return "#f43f5e";
+    if (color === "emerald") return "#10b981";
+    if (color === "zinc") return "#71717a";
+    return color;
   }, [color]);
+  const activeColorStyle = { "--glow": accent } as React.CSSProperties;
+  const CARD_SHADOW = "shadow-[0_1px_2px_rgba(0,0,0,0.06),0_18px_36px_-18px_var(--glow)]";
 
   if (variant === "infinite-marquee") {
     // 100% Constant Linear Speed Marquee Track with Strict 12px Card Spacing
@@ -284,16 +296,19 @@ export function CurvedCarousel({
 
     return (
       <div
+        ref={rootRef}
+        data-reveal-root=""
         className={cn(
-          "relative w-full h-[400px] sm:h-[480px] md:h-[560px] rounded-[24px] sm:rounded-[32px] overflow-hidden select-none bg-background border border-border",
+          "relative w-full h-[400px] sm:h-[480px] md:h-[560px] rounded-[1.75rem] overflow-hidden select-none",
+          TRAY,
           "flex items-center justify-center p-0 m-0 isolation-auto",
           className
         )}
         {...props}
       >
         {/* Soft edge fade vignettes */}
-        <div className="absolute left-0 top-0 bottom-0 w-28 sm:w-48 bg-gradient-to-r from-background via-background/90 to-transparent z-40 pointer-events-none" />
-        <div className="absolute right-0 top-0 bottom-0 w-28 sm:w-48 bg-gradient-to-l from-background via-background/90 to-transparent z-40 pointer-events-none" />
+        <div className="absolute left-0 top-0 bottom-0 w-28 sm:w-48 bg-gradient-to-r from-card via-card/90 to-transparent z-40 pointer-events-none" />
+        <div className="absolute right-0 top-0 bottom-0 w-28 sm:w-48 bg-gradient-to-l from-card via-card/90 to-transparent z-40 pointer-events-none" />
 
         {/* Constant Linear Speed 3D Concave Track */}
         <div
@@ -330,7 +345,8 @@ export function CurvedCarousel({
                   ...activeColorStyle,
                 }}
                 className={cn(
-                  "absolute h-[200px] sm:h-[280px] md:h-[350px] rounded-2xl overflow-hidden cursor-default shadow-xl pointer-events-none border border-foreground/80",
+                  "absolute h-[200px] sm:h-[280px] md:h-[350px] rounded-2xl overflow-hidden cursor-default pointer-events-none",
+                  CARD_SHADOW,
                   "bg-muted"
                 )}
               >
@@ -345,7 +361,7 @@ export function CurvedCarousel({
         </div>
 
         {/* Sleek Label */}
-        <div className="absolute bottom-6 sm:bottom-8 z-40 flex flex-col items-center pointer-events-none">
+        <div data-reveal="" className="absolute bottom-6 sm:bottom-8 z-40 flex flex-col items-center pointer-events-none">
           <div className="flex items-center gap-3">
             <span className="w-8 h-[1.5px] bg-foreground/30" />
             <span className="text-foreground font-mono text-xs tracking-[0.25em] uppercase font-semibold">
@@ -360,8 +376,11 @@ export function CurvedCarousel({
 
   return (
     <div
+      ref={rootRef}
+      data-reveal-root=""
       className={cn(
-        "relative w-full h-[440px] sm:h-[560px] md:h-[660px] rounded-[24px] sm:rounded-[32px] overflow-hidden select-none bg-background border border-border",
+        "relative w-full h-[440px] sm:h-[560px] md:h-[660px] rounded-[1.75rem] overflow-hidden select-none",
+        TRAY,
         "flex flex-col items-center justify-center p-0 m-0",
         className
       )}
@@ -393,8 +412,9 @@ export function CurvedCarousel({
                 ...activeColorStyle,
               }}
               className={cn(
-                "absolute w-[150px] sm:w-[210px] md:w-[280px] h-[210px] sm:h-[300px] md:h-[410px] rounded-xl sm:rounded-2xl overflow-hidden cursor-default shadow-none transition-none",
-                "bg-muted border border-foreground/80"
+                "absolute w-[150px] sm:w-[210px] md:w-[280px] h-[210px] sm:h-[300px] md:h-[410px] rounded-xl sm:rounded-2xl overflow-hidden cursor-default transition-none",
+                CARD_SHADOW,
+                "bg-muted"
               )}
             >
               {/* Pure Image Only */}
@@ -409,7 +429,7 @@ export function CurvedCarousel({
       </div>
 
       {/* SLEEK MINIMAL TYPOGRAPHY LABEL */}
-      <div className="absolute bottom-8 sm:bottom-12 z-40 flex flex-col items-center pointer-events-none">
+      <div data-reveal="" className="absolute bottom-8 sm:bottom-12 z-40 flex flex-col items-center pointer-events-none">
         <div className="flex items-center gap-3">
           <span className="w-8 h-[1.5px] bg-foreground/30" />
           <span className="text-foreground font-mono text-xs sm:text-sm tracking-[0.25em] uppercase font-semibold">

@@ -51,7 +51,19 @@ export interface CardStackProps extends React.HTMLAttributes<HTMLDivElement> {
   showHeader?: boolean;
   /** Whether the last card can be dismissed in swipe mode. Defaults to false. */
   canDismissLastCard?: boolean;
+  /**
+   * "stack" (default) piles the cards up behind the front one. "fan" shows three
+   * at once, the front card large between two smaller tilted ones, and loops
+   * forever: `loop` is always on and `swipeToDismiss` is ignored.
+   */
+  layout?: CardLayout;
+  /** Fan layout only: advance to the next card on a timer. Pauses on hover and focus. Defaults to true. */
+  autoPlay?: boolean;
+  /** Fan layout only: milliseconds between automatic advances. Defaults to 3200. */
+  autoPlayInterval?: number;
 }
+
+export type CardLayout = "stack" | "fan";
 
 // ============================================================================
 // SURFACES
@@ -69,13 +81,13 @@ const CARD_SURFACE =
  * The stack clips cards at its edges. A soft mask fades them out there instead
  * of cutting them off, so a card that leaves the deck dissolves as it reaches
  * the edge (the exit also blurs it). The fade zone is the stack's own padding,
- * so a card at rest is never dimmed.
+ * so a card at rest is never dimmed. At the bottom the padding is deeper than the fade (4rem against 2.5rem): the card stays solid and only its shadow melts away, instead of ending in a hard line.
  */
 const EDGE_MASK: React.CSSProperties = {
   maskImage:
-    "linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent), linear-gradient(to bottom, transparent, #000 1.75rem)",
+    "linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent), linear-gradient(to bottom, transparent, #000 1.75rem, #000 calc(100% - 2.5rem), transparent)",
   WebkitMaskImage:
-    "linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent), linear-gradient(to bottom, transparent, #000 1.75rem)",
+    "linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent), linear-gradient(to bottom, transparent, #000 1.75rem, #000 calc(100% - 2.5rem), transparent)",
   maskComposite: "intersect",
   WebkitMaskComposite: "source-in",
 };
@@ -136,6 +148,8 @@ const dragTilt = (x: number) => Math.min(Math.max((x / 260) * 18, -18), 18);
 
 interface CardPose {
   x: number;
+  /** Horizontal offset as a % of the card's own width (the fan layout). */
+  xPercent?: number;
   y: number;
   rotation: number;
   opacity: number;
@@ -145,28 +159,58 @@ interface CardPose {
   blur?: number;
 }
 
-/** Where a card rests at depth `offset` (0 is the front card). */
-const restPose = (offset: number, count: number): CardPose => ({
-  x: offset * 8,
-  y: -offset * 4,
-  rotation: offset * 1.6,
+/** How far a fanned side card sits from the front card, and how far a card enters or leaves from. */
+const FAN_SPREAD = 34;
+const FAN_REACH = 72;
+
+/** Where a card rests in the fan: slot 0 is the front card, -1 and 1 sit tilted behind it. */
+const fanPose = (slot: number): CardPose => ({
+  x: 0,
+  xPercent: slot * FAN_SPREAD,
+  y: Math.abs(slot) * 14,
+  rotation: slot * 7,
   opacity: 1,
-  scale: 1 - offset * 0.025,
-  zIndex: count - offset,
+  scale: 1 - Math.abs(slot) * 0.14,
+  zIndex: 3 - Math.abs(slot),
 });
+
+/** Where a card rests at depth `offset` (0 is the front card; the fan counts slots either side). */
+const restPose = (offset: number, count: number, layout: CardLayout): CardPose =>
+  layout === "fan"
+    ? fanPose(offset)
+    : {
+        x: offset * 8,
+        y: -offset * 4,
+        rotation: offset * 1.6,
+        opacity: 1,
+        scale: 1 - offset * 0.025,
+        zIndex: count - offset,
+      };
+
+/** A card that has left the deck: where it flies to. */
+interface ExitPose {
+  x: number;
+  xPercent: number;
+  rotation: number;
+}
 
 /**
  * Where a card joining the deck starts: going back, the new front card swings
- * in from the slide side; any other newcomer fades in at its slot. Changing
- * cards never blurs: that is kept for when the deck first appears.
+ * in from the slide side; any other newcomer fades in at its slot (in the fan,
+ * from beyond the edge it will sit on). Changing cards never blurs: that is
+ * kept for when the deck first appears.
  */
 const enterPose = (
   offset: number,
   count: number,
   direction: number,
   slideMultiplier: number,
-): CardPose =>
-  offset === 0 && direction < 0
+  layout: CardLayout,
+): CardPose => {
+  if (layout === "fan") {
+    return { ...fanPose(offset), xPercent: offset * FAN_REACH, scale: 0.7, opacity: 0 };
+  }
+  return offset === 0 && direction < 0
     ? {
         x: 220 * slideMultiplier,
         y: -10,
@@ -175,17 +219,18 @@ const enterPose = (
         scale: 0.98,
         zIndex: count + 2,
       }
-    : { ...restPose(offset, count), opacity: 0 };
+    : { ...restPose(offset, count, layout), opacity: 0 };
+};
 
 /**
  * First load: the front card rises in from below, and the cards behind it fan
  * out from underneath it into their slots.
  */
-const introPose = (offset: number, count: number): CardPose => {
-  const front = restPose(0, count);
+const introPose = (offset: number, count: number, layout: CardLayout): CardPose => {
+  const front = restPose(0, count, layout);
   return offset === 0
     ? { ...front, y: front.y + 16, scale: 0.95, opacity: 0, blur: 6 }
-    : { ...front, zIndex: count - offset, opacity: 0, blur: 4 };
+    : { ...front, zIndex: restPose(offset, count, layout).zIndex, opacity: 0, blur: 4 };
 };
 
 /**
@@ -194,7 +239,7 @@ const introPose = (offset: number, count: number): CardPose => {
  * style prop would be written back over GSAP's `clearProps`.
  */
 const poseStyle = (pose: CardPose): React.CSSProperties => ({
-  transform: `translate(${pose.x}px, ${pose.y}px) rotate(${pose.rotation}deg) scale(${pose.scale})`,
+  transform: `translate(calc(${pose.xPercent ?? 0}% + ${pose.x}px), ${pose.y}px) rotate(${pose.rotation}deg) scale(${pose.scale})`,
   opacity: pose.opacity,
   zIndex: pose.zIndex,
 });
@@ -262,8 +307,11 @@ interface StackCardItemProps {
   /** True for the cards on screen when the deck first mounts; read once. */
   intro: boolean;
   /** Set once the card has left the deck: it flies out, then unmounts. */
-  exit: { x: number; rotation: number } | null;
+  exit: ExitPose | null;
+  layout: CardLayout;
   isDraggable: boolean;
+  /** A click on a card beside the front one (the fan): moves it to the front. */
+  onSelect: (offset: number) => void;
   onSwipe: (dir: "left" | "right") => void;
   onExited: (id: CardStackItem["id"]) => void;
   renderCard?: (item: CardStackItem, index: number, isTop: boolean) => React.ReactNode;
@@ -278,7 +326,9 @@ function StackCardItem({
   start,
   intro,
   exit,
+  layout,
   isDraggable,
+  onSelect,
   onSwipe,
   onExited,
   renderCard,
@@ -302,13 +352,18 @@ function StackCardItem({
     latestSwipe.current = onSwipe;
   });
 
-  const rest = restPose(offset, count);
+  const rest = restPose(offset, count, layout);
   const { x, y, rotation, scale, zIndex } = rest;
+  const xPercent = rest.xPercent ?? 0;
+  const isFan = layout === "fan";
   const exiting = exit !== null;
   const exitX = exit?.x ?? 0;
+  const exitXPercent = exit?.xPercent ?? 0;
   const exitRotation = exit?.rotation ?? 0;
   const id = item.id;
   const hasBody = !renderCard;
+  /** A card beside the front one can be clicked to bring it forward. */
+  const selectable = isFan && !isTop && !exiting;
 
   // Mount: place the card in its starting pose before the first paint. It runs
   // once: dev re-runs effects on cards that are already settled, and replaying
@@ -327,7 +382,9 @@ function StackCardItem({
 
     if (exiting) {
       endDrag.current?.();
-      const target = { x: exitX, y: -10, rotation: exitRotation, opacity: 0, scale: 0.96, zIndex: count + 2 };
+      const target = isFan
+        ? { x: 0, xPercent: exitXPercent, y: 14, rotation: exitRotation, opacity: 0, scale: 0.7, zIndex: 1 }
+        : { x: exitX, y: -10, rotation: exitRotation, opacity: 0, scale: 0.96, zIndex: count + 2 };
       if (reduce) {
         gsap.set(el, target);
         onExited(id);
@@ -348,14 +405,14 @@ function StackCardItem({
       };
     }
 
-    const target = { x, y, rotation, scale, opacity: 1, zIndex };
+    const target = { x, xPercent, y, rotation, scale, opacity: 1, zIndex };
     if (reduce) {
       gsap.set(el, { ...target, clearProps: "filter" });
       blurred.current = false;
       introPending.current = false;
       return;
     }
-    const delay = introPending.current ? offset * INTRO_STAGGER : 0;
+    const delay = introPending.current ? Math.abs(offset) * INTRO_STAGGER : 0;
     const settle = gsap.to(el, {
       ...target,
       duration: SETTLE.duration,
@@ -381,7 +438,7 @@ function StackCardItem({
       settle.kill();
       unblur?.kill();
     };
-  }, [x, y, rotation, scale, zIndex, exiting, exitX, exitRotation, count, id, offset, onExited]);
+  }, [x, xPercent, y, rotation, scale, zIndex, isFan, exiting, exitX, exitXPercent, exitRotation, count, id, offset, onExited]);
 
   // First load only: the front card's parts blur in, top to bottom. A card that
   // later moves to the front already has its copy.
@@ -486,14 +543,34 @@ function StackCardItem({
       ref={ref}
       data-icon-host
       onPointerDown={handlePointerDown}
+      {...(selectable
+        ? {
+            role: "button",
+            tabIndex: 0,
+            "aria-label": `Show ${item.title}`,
+            onClick: () => onSelect(offset),
+            onKeyDown: (e: React.KeyboardEvent) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                onSelect(offset);
+              }
+            },
+          }
+        : null)}
       style={{ transformOrigin: "bottom center", ...startStyle }}
       className={cn(
-        "absolute inset-x-0 bottom-0 top-0 flex flex-col justify-between overflow-hidden p-6",
+        "absolute flex flex-col justify-between overflow-hidden",
+        // The fan's front card is as big as a stack card (420px in a full-width fan) and
+        // the side cards sit inside the fan's width, so none is ever cut off at rest.
+        isFan ? "inset-y-0 left-[20%] w-[60%]" : "inset-x-0 bottom-0 top-0",
+        "p-6",
         CARD_SURFACE,
         isDraggable
           ? "cursor-grab active:cursor-grabbing touch-none select-none"
           : isTop
           ? "cursor-default select-none"
+          : selectable
+          ? "cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           : "pointer-events-none select-none",
         cardClassName,
       )}
@@ -583,7 +660,7 @@ interface DeckEntry {
 }
 
 interface ExitingCard extends DeckEntry {
-  exit: { x: number; rotation: number };
+  exit: ExitPose;
 }
 
 const sameDeck = (a: DeckEntry[], b: DeckEntry[]) =>
@@ -595,9 +672,11 @@ interface CardDeckProps {
   count: number;
   direction: 1 | -1;
   slideMultiplier: number;
+  layout: CardLayout;
   swipeToDismiss: boolean;
   canDismiss: boolean;
   onSwipe: (dir: "left" | "right") => void;
+  onSelect: (offset: number) => void;
   renderCard?: (item: CardStackItem, index: number, isTop: boolean) => React.ReactNode;
   cardClassName?: string;
 }
@@ -607,9 +686,11 @@ function CardDeck({
   count,
   direction,
   slideMultiplier,
+  layout,
   swipeToDismiss,
   canDismiss,
   onSwipe,
+  onSelect,
   renderCard,
   cardClassName,
 }: CardDeckProps) {
@@ -629,10 +710,15 @@ function CardDeck({
       ...prev.filter((entry) => !ids.has(entry.item.id)),
       ...left.map((entry) => ({
         ...entry,
-        exit: {
-          x: direction > 0 ? flyX : -flyX,
-          rotation: direction > 0 ? flyRotation : -flyRotation,
-        },
+        // The fan's cards leave out past the side they sit on; a stack's fly off the way it was pushed.
+        exit:
+          layout === "fan"
+            ? { x: 0, xPercent: entry.offset * FAN_REACH, rotation: entry.offset * 10 }
+            : {
+                x: direction > 0 ? flyX : -flyX,
+                xPercent: 0,
+                rotation: direction > 0 ? flyRotation : -flyRotation,
+              },
       })),
     ]);
     setShown(visible);
@@ -664,12 +750,14 @@ function CardDeck({
             count={count}
             start={
               animateEntries
-                ? enterPose(offset, count, direction, slideMultiplier)
-                : introPose(offset, count)
+                ? enterPose(offset, count, direction, slideMultiplier, layout)
+                : introPose(offset, count, layout)
             }
             intro={!animateEntries}
             exit={exit}
-            isDraggable={isTop && swipeToDismiss && canDismiss}
+            layout={layout}
+            isDraggable={isTop && swipeToDismiss && canDismiss && layout === "stack"}
+            onSelect={onSelect}
             onSwipe={onSwipe}
             onExited={handleExited}
             renderCard={renderCard}
@@ -766,6 +854,9 @@ export const CardStack = React.forwardRef<HTMLDivElement, CardStackProps>(
       showNavigation = true,
       showHeader = true,
       canDismissLastCard = false,
+      layout = "stack",
+      autoPlay = true,
+      autoPlayInterval = 3200,
       onKeyDown,
       ...props
     },
@@ -776,6 +867,50 @@ export const CardStack = React.forwardRef<HTMLDivElement, CardStackProps>(
     );
     const [direction, setDirection] = useState<1 | -1>(1);
     const headerRef = useRef<HTMLDivElement>(null);
+    const rootRef = useRef<HTMLDivElement | null>(null);
+    const [paused, setPaused] = useState(false);
+    const [inView, setInView] = useState(true);
+    const isFan = layout === "fan";
+    const looping = loop || isFan;
+    const onCardChangeRef = useRef(onCardChange);
+    useLayoutEffect(() => {
+      onCardChangeRef.current = onCardChange;
+    });
+
+    // The fan auto-advances, but only while it can be seen and nobody is
+    // pointing at it or using it.
+    useEffect(() => {
+      const root = rootRef.current;
+      if (!isFan || !autoPlay || !root) return;
+      const pause = () => setPaused(true);
+      const resume = () => setPaused(false);
+      root.addEventListener("pointerenter", pause);
+      root.addEventListener("pointerleave", resume);
+      root.addEventListener("focusin", pause);
+      root.addEventListener("focusout", resume);
+      const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting));
+      observer.observe(root);
+      return () => {
+        root.removeEventListener("pointerenter", pause);
+        root.removeEventListener("pointerleave", resume);
+        root.removeEventListener("focusin", pause);
+        root.removeEventListener("focusout", resume);
+        observer.disconnect();
+      };
+    }, [isFan, autoPlay]);
+
+    // Each change of card (timed or by hand) restarts the wait.
+    const itemCount = items?.length ?? 0;
+    useEffect(() => {
+      if (!isFan || !autoPlay || paused || !inView || itemCount < 2 || prefersReducedMotion()) return;
+      const timer = window.setTimeout(() => {
+        const next = (currentIndex + 1) % itemCount;
+        setDirection(1);
+        setCurrentIndex(next);
+        onCardChangeRef.current?.(next);
+      }, autoPlayInterval);
+      return () => window.clearTimeout(timer);
+    }, [isFan, autoPlay, paused, inView, itemCount, currentIndex, autoPlayInterval]);
 
     // First load: the header's parts blur in once, just after the cards start to deal.
     useLayoutEffect(() => {
@@ -791,9 +926,9 @@ export const CardStack = React.forwardRef<HTMLDivElement, CardStackProps>(
 
     const total = items.length;
     const isCompleted = currentIndex >= total;
-    const canPrev = loop ? true : currentIndex > 0;
-    const canNext = loop ? true : currentIndex < total - 1;
-    const canDismiss = loop || canDismissLastCard || currentIndex < total - 1;
+    const canPrev = looping ? true : currentIndex > 0;
+    const canNext = looping ? true : currentIndex < total - 1;
+    const canDismiss = looping || canDismissLastCard || currentIndex < total - 1;
 
     const handlePrev = () => {
       if (!canPrev) return;
@@ -815,10 +950,16 @@ export const CardStack = React.forwardRef<HTMLDivElement, CardStackProps>(
       if (!canDismiss) return;
       const currentItem = items[currentIndex % total];
       setDirection(dismissDir === "right" ? 1 : -1);
-      const nextIdx = loop ? (currentIndex + 1) % total : currentIndex + 1;
+      const nextIdx = looping ? (currentIndex + 1) % total : currentIndex + 1;
       setCurrentIndex(nextIdx);
       onDismiss?.(currentItem, dismissDir);
       onCardChange?.(nextIdx % total);
+    };
+
+    // A click on a fanned side card brings it to the front.
+    const handleSelect = (slot: number) => {
+      if (slot > 0) handleNext();
+      else if (slot < 0) handlePrev();
     };
 
     const handleReplay = () => {
@@ -835,7 +976,7 @@ export const CardStack = React.forwardRef<HTMLDivElement, CardStackProps>(
       if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
       e.preventDefault();
       const key = e.key === "ArrowRight" ? "right" : "left";
-      if (swipeToDismiss) handleDismissCard(key);
+      if (swipeToDismiss && !isFan) handleDismissCard(key);
       else if (key === "right") handleNext();
       else handlePrev();
     };
@@ -844,10 +985,16 @@ export const CardStack = React.forwardRef<HTMLDivElement, CardStackProps>(
     const visibleItems: DeckEntry[] = [];
     const count = Math.min(visibleCards, total);
 
-    if (!isCompleted) {
+    if (isFan) {
+      // The front card, the one before it on the left and the one after it on the right.
+      const slots = total >= 3 ? [-1, 0, 1] : total === 2 ? [0, 1] : [0];
+      for (const slot of slots) {
+        visibleItems.push({ item: items[(currentIndex + slot + total) % total], offset: slot });
+      }
+    } else if (!isCompleted) {
       for (let i = 0; i < count; i++) {
         const itemIndex = (currentIndex + i) % total;
-        if (!loop && currentIndex + i >= total) {
+        if (!looping && currentIndex + i >= total) {
           break;
         }
         visibleItems.push({
@@ -862,14 +1009,19 @@ export const CardStack = React.forwardRef<HTMLDivElement, CardStackProps>(
 
     return (
       <div
-        ref={ref}
+        ref={(node) => {
+          rootRef.current = node;
+          if (typeof ref === "function") ref(node);
+          else if (ref) ref.current = node;
+        }}
         role="group"
         aria-roledescription="card stack"
         aria-label={title ?? "Card stack"}
         tabIndex={0}
         onKeyDown={handleKeyDown}
         className={cn(
-          "w-full max-w-[500px] select-none rounded-[1.75rem] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+          "w-full select-none rounded-[1.75rem] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+          isFan ? "max-w-[780px]" : "max-w-[500px]",
           className,
         )}
         {...props}
@@ -921,7 +1073,7 @@ export const CardStack = React.forwardRef<HTMLDivElement, CardStackProps>(
         )}
 
         {/* Stack container with generous padding so stacked cards and shadows never clip */}
-        <div style={EDGE_MASK} className="relative w-full overflow-hidden px-10 pb-10 pt-7">
+        <div style={EDGE_MASK} className="relative w-full overflow-hidden px-10 pb-16 pt-7">
           <div className="relative h-[210px] w-full">
             {isCompleted && <DonePanel onReplay={handleReplay} />}
             <CardDeck
@@ -929,9 +1081,11 @@ export const CardStack = React.forwardRef<HTMLDivElement, CardStackProps>(
               count={count}
               direction={direction}
               slideMultiplier={slideMultiplier}
+              layout={layout}
               swipeToDismiss={swipeToDismiss}
               canDismiss={canDismiss}
               onSwipe={handleDismissCard}
+              onSelect={handleSelect}
               renderCard={renderCard}
               cardClassName={cardClassName}
             />

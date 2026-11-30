@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-11-29T14:40:21.505Z",
-  "totalFiles": 357,
+  "generatedAt": "2026-11-30T14:40:55.156Z",
+  "totalFiles": 355,
   "files": [
     {
       "name": "docs",
@@ -277,12 +277,6 @@
       "path": "/docs-md/nextjs-cursor-animation.md",
       "url": "/docs/nextjs/cursor-animation",
       "originalMdx": "[framework]\\cursor-animation\\page.mdx"
-    },
-    {
-      "name": "nextjs/curved-carousel",
-      "path": "/docs-md/nextjs-curved-carousel.md",
-      "url": "/docs/nextjs/curved-carousel",
-      "originalMdx": "[framework]\\curved-carousel\\page.mdx"
     },
     {
       "name": "nextjs/custom-code-block",
@@ -879,12 +873,6 @@
       "originalMdx": "[framework]\\split-stepper\\page.mdx"
     },
     {
-      "name": "nextjs/squircle-carousel",
-      "path": "/docs-md/nextjs-squircle-carousel.md",
-      "url": "/docs/nextjs/squircle-carousel",
-      "originalMdx": "[framework]\\squircle-carousel\\page.mdx"
-    },
-    {
       "name": "nextjs/stepper",
       "path": "/docs-md/nextjs-stepper.md",
       "url": "/docs/nextjs/stepper",
@@ -913,6 +901,12 @@
       "path": "/docs-md/nextjs-tech-stack.md",
       "url": "/docs/nextjs/tech-stack",
       "originalMdx": "[framework]\\tech-stack\\page.mdx"
+    },
+    {
+      "name": "nextjs/templates/homio",
+      "path": "/docs-md/nextjs-templates-homio.md",
+      "url": "/docs/nextjs/templates/homio",
+      "originalMdx": "[framework]\\templates\\homio\\page.mdx"
     },
     {
       "name": "nextjs/templates/mailora",
@@ -1345,12 +1339,6 @@
       "path": "/docs-md/reactjs-cursor-animation.md",
       "url": "/docs/reactjs/cursor-animation",
       "originalMdx": "[framework]\\cursor-animation\\page.mdx"
-    },
-    {
-      "name": "reactjs/curved-carousel",
-      "path": "/docs-md/reactjs-curved-carousel.md",
-      "url": "/docs/reactjs/curved-carousel",
-      "originalMdx": "[framework]\\curved-carousel\\page.mdx"
     },
     {
       "name": "reactjs/custom-code-block",
@@ -1947,12 +1935,6 @@
       "originalMdx": "[framework]\\split-stepper\\page.mdx"
     },
     {
-      "name": "reactjs/squircle-carousel",
-      "path": "/docs-md/reactjs-squircle-carousel.md",
-      "url": "/docs/reactjs/squircle-carousel",
-      "originalMdx": "[framework]\\squircle-carousel\\page.mdx"
-    },
-    {
       "name": "reactjs/stepper",
       "path": "/docs-md/reactjs-stepper.md",
       "url": "/docs/reactjs/stepper",
@@ -1981,6 +1963,12 @@
       "path": "/docs-md/reactjs-tech-stack.md",
       "url": "/docs/reactjs/tech-stack",
       "originalMdx": "[framework]\\tech-stack\\page.mdx"
+    },
+    {
+      "name": "reactjs/templates/homio",
+      "path": "/docs-md/reactjs-templates-homio.md",
+      "url": "/docs/reactjs/templates/homio",
+      "originalMdx": "[framework]\\templates\\homio\\page.mdx"
     },
     {
       "name": "reactjs/templates/mailora",

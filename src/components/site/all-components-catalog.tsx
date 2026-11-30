@@ -157,14 +157,12 @@ const COMPONENT_META: Record<
 	"glass-panel": { countText: "Frosted Aurora Surface", illustrationType: "glass-panel" },
 	"infrastructure-topology": { countText: "Live Service Mesh", illustrationType: "infrastructure-topology" },
 	"social-links": { countText: "Brand Mark Row", illustrationType: "social-links" },
-	"squircle-carousel": { countText: "Masked Tile Slider", illustrationType: "squircle-carousel" },
 	"table-of-contents": { countText: "Scroll-Spy Nav", illustrationType: "table-of-contents" },
 	"animated-list": { countText: "Staggered Entrance", illustrationType: "animated-list" },
 	"animated-number": { countText: "Count-up", illustrationType: "counter" },
 	"chat-bubble": { countText: "Spring Motion Feed", illustrationType: "chat-bubble" },
 	"design-components-folder": { countText: "Animated File Deck", illustrationType: "design-components-folder" },
 	"cursor-animation": { countText: "10 Fluid Variants", illustrationType: "cursor-animation" },
-	"curved-carousel": { countText: "3D Arc Sway Deck", illustrationType: "curved-carousel" },
 	dock: { countText: "macOS Magnification", illustrationType: "dock" },
 	"file-upload": { countText: "Drag & Drop Motion", illustrationType: "file-upload" },
 	"floating-contact-button": { countText: "Animated Action", illustrationType: "floating-contact" },
@@ -953,21 +951,6 @@ function MiniatureIllustration({
 						</div>
 						<div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 size-4 rounded-full bg-primary text-primary-foreground font-bold text-[7px] flex items-center justify-center shadow-md">
 							↔
-						</div>
-					</div>
-				)}
-
-				{type === "curved-carousel" && (
-					<div className="w-full h-full rounded-xl bg-card border border-border flex items-center justify-center relative overflow-hidden my-auto shadow-2xs group/curved">
-						<div className="relative w-full h-full flex items-center justify-center scale-90">
-							<div className="w-8 h-12 rounded-lg bg-emerald-500/20 border border-emerald-500/40 -rotate-25 -translate-x-12 translate-y-3 opacity-60 shadow-xs" />
-							<div className="w-9 h-14 rounded-lg bg-orange-500/20 border border-orange-500/40 -rotate-12 -translate-x-6 translate-y-1 shadow-md" />
-							<div className="w-10 h-16 rounded-xl bg-primary text-primary-foreground font-mono text-[5px] flex flex-col justify-between p-1 z-10 shadow-xl border border-primary-foreground/20">
-								<span className="font-semibold">Violet</span>
-								<span className="self-end text-[4px]">004</span>
-							</div>
-							<div className="w-9 h-14 rounded-lg bg-amber-500/20 border border-amber-500/40 rotate-12 translate-x-6 translate-y-1 shadow-md" />
-							<div className="w-8 h-12 rounded-lg bg-purple-500/20 border border-purple-500/40 rotate-25 translate-x-12 translate-y-3 opacity-60 shadow-xs" />
 						</div>
 					</div>
 				)}
@@ -3124,25 +3107,6 @@ function MiniatureIllustration({
 						<span className="text-[6px] font-semibold text-muted-foreground">
 							Follow us everywhere
 						</span>
-					</div>
-				)}
-
-				{type === "squircle-carousel" && (
-					<div className="w-full flex items-center justify-center my-auto overflow-hidden">
-						<div className="grid grid-cols-5 gap-[3px]">
-							{Array.from({ length: 10 }).map((_, i) => (
-								<span
-									key={i}
-									className="size-5 rounded-[38%]"
-									style={{
-										backgroundImage:
-											"linear-gradient(135deg, var(--primary) 0%, #38bdf8 45%, #f472b6 100%)",
-										backgroundSize: "500% 200%",
-										backgroundPosition: `${(i % 5) * 25}% ${Math.floor(i / 5) * 100}%`,
-									}}
-								/>
-							))}
-						</div>
 					</div>
 				)}
 

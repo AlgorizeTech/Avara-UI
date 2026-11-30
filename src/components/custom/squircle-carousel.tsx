@@ -1,8 +1,17 @@
 "use client";
 
 import React, { useState, useRef, useEffect, useCallback } from "react";
-import { useTheme } from "next-themes";
+import { LockIcon } from "@/components/custom/ui/animated-icons";
+import { useBlurReveal } from "@/lib/animate";
 import { cn } from "@/lib/utils";
+
+/** Tray surface: white card, near-invisible ring, long soft shadow. No border. */
+const TRAY =
+  "bg-card ring-1 ring-[#F7F7F6] dark:ring-border/60 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]";
+/** A soft gray well for chips and secondary buttons. */
+const WELL = "bg-[#F7F7F6] dark:bg-background/50";
+const SOFT = "ease-[cubic-bezier(0.22,1,0.36,1)]";
+const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
 export interface SquircleCarouselItem {
     id: string | number;
@@ -92,11 +101,9 @@ export function SquircleCarousel({
     footerCaption = "Drag to explore; snaps between images",
     className,
 }: SquircleCarouselProps) {
-    const { resolvedTheme } = useTheme();
-    const isDark = resolvedTheme === "dark";
-
     const containerRef = useRef<HTMLDivElement | null>(null);
     const canvasRef = useRef<HTMLCanvasElement | null>(null);
+    useBlurReveal(containerRef);
 
     const [isDragging, setIsDragging] = useState(false);
     const [loadedImages, setLoadedImages] = useState<HTMLImageElement[]>([]);
@@ -146,22 +153,8 @@ export function SquircleCarousel({
         const width = canvas.width;
         const height = canvas.height;
 
-        let bgStyle: string;
-        const isDarkTheme = isDark;
-
-        if (containerRef.current) {
-            const computedBg = getComputedStyle(containerRef.current).backgroundColor;
-            if (computedBg && computedBg !== "rgba(0, 0, 0, 0)" && computedBg !== "transparent") {
-                bgStyle = computedBg;
-            } else {
-                bgStyle = isDarkTheme ? "#09090b" : "#ffffff";
-            }
-        } else {
-            bgStyle = isDarkTheme ? "#09090b" : "#ffffff";
-        }
-
-        ctx.fillStyle = bgStyle;
-        ctx.fillRect(0, 0, width, height);
+        // The container supplies the surface colour, so the canvas only draws tiles.
+        ctx.clearRect(0, 0, width, height);
 
         if (loadedImages.length === 0) return;
 
@@ -231,39 +224,8 @@ export function SquircleCarousel({
             }
         }
 
-        const fadeWidth = width * (Math.min(50, Math.max(0, fadeWidthPercent)) / 100);
-
-        if (fadeWidth > 0) {
-            const leftGrad = ctx.createLinearGradient(0, 0, fadeWidth, 0);
-            const rightGrad = ctx.createLinearGradient(width - fadeWidth, 0, width, 0);
-
-            if (isDarkTheme) {
-                leftGrad.addColorStop(0, "rgba(9, 9, 11, 1.0)");
-                leftGrad.addColorStop(0.5, "rgba(9, 9, 11, 0.78)");
-                leftGrad.addColorStop(1, "rgba(9, 9, 11, 0)");
-
-                rightGrad.addColorStop(0, "rgba(9, 9, 11, 0)");
-                rightGrad.addColorStop(0.5, "rgba(9, 9, 11, 0.78)");
-                rightGrad.addColorStop(1, "rgba(9, 9, 11, 1.0)");
-            } else {
-                leftGrad.addColorStop(0, "rgba(255, 255, 255, 1.0)");
-                leftGrad.addColorStop(0.5, "rgba(255, 255, 255, 0.82)");
-                leftGrad.addColorStop(1, "rgba(255, 255, 255, 0)");
-
-                rightGrad.addColorStop(0, "rgba(255, 255, 255, 0)");
-                rightGrad.addColorStop(0.5, "rgba(255, 255, 255, 0.82)");
-                rightGrad.addColorStop(1, "rgba(255, 255, 255, 1.0)");
-            }
-
-            ctx.fillStyle = leftGrad;
-            ctx.fillRect(0, 0, fadeWidth, height);
-
-            ctx.fillStyle = rightGrad;
-            ctx.fillRect(width - fadeWidth, 0, fadeWidth, height);
-        }
-
         ctx.restore();
-    }, [rows, gridGap, fadeWidthPercent, loadedImages, isDark]);
+    }, [rows, gridGap, loadedImages]);
 
     // Drag Physics Animation Loop
     useEffect(() => {
@@ -346,16 +308,37 @@ export function SquircleCarousel({
             onPointerMove={handlePointerMove}
             onPointerUp={handlePointerUp}
             onPointerCancel={handlePointerUp}
+            data-reveal-root=""
+            role="group"
+            aria-roledescription="carousel"
+            aria-label="Draggable image carousel"
             className={cn(
-                "relative w-full h-[500px] rounded-[24px] overflow-hidden border border-border bg-background text-foreground select-none transition-all",
+                "relative w-full h-[500px] rounded-[1.75rem] overflow-hidden text-foreground select-none",
+                TRAY,
                 isDragging ? "cursor-grabbing" : "cursor-grab",
                 className
             )}
         >
             <canvas
                 ref={canvasRef}
+                aria-hidden
                 className="absolute inset-0 w-full h-full object-cover pointer-events-none"
             />
+            {/* The edges melt into the surface instead of cutting off. */}
+            {fadeWidthPercent > 0 && (
+                <>
+                    <div
+                        aria-hidden
+                        className="pointer-events-none absolute inset-y-0 left-0 bg-gradient-to-r from-card via-card/80 to-transparent"
+                        style={{ width: `${Math.min(50, Math.max(0, fadeWidthPercent))}%` }}
+                    />
+                    <div
+                        aria-hidden
+                        className="pointer-events-none absolute inset-y-0 right-0 bg-gradient-to-l from-card via-card/80 to-transparent"
+                        style={{ width: `${Math.min(50, Math.max(0, fadeWidthPercent))}%` }}
+                    />
+                </>
+            )}
         </div>
     );
 
@@ -372,7 +355,7 @@ export function SquircleCarousel({
                         {title}
                     </h2>
                     {categoryTag && (
-                        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold tracking-wider uppercase bg-primary/10 text-primary border border-primary/20">
+                        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold tracking-wider uppercase bg-primary/10 text-primary">
                             {categoryTag}
                         </span>
                     )}
@@ -390,7 +373,7 @@ export function SquircleCarousel({
                         {tags.map((tag, idx) => (
                             <span
                                 key={idx}
-                                className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium border bg-muted/60 text-muted-foreground border-border"
+                                className={`px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium text-muted-foreground ${WELL}`}
                             >
                                 {tag}
                             </span>
@@ -403,7 +386,7 @@ export function SquircleCarousel({
                     {previewText && (
                         <button
                             type="button"
-                            className="px-4 py-1.5 rounded-lg text-xs font-semibold tracking-wider text-primary bg-primary/10 hover:bg-primary/20 transition-colors uppercase cursor-pointer"
+                            className={`h-9 rounded-full px-4 text-xs font-semibold tracking-wider text-foreground uppercase cursor-pointer ${WELL} transition-[background-color,scale] duration-500 ${SOFT} hover:bg-[#EFEFED] dark:hover:bg-background/70 active:scale-[0.98] active:duration-200 motion-reduce:transition-none ${FOCUS}`}
                         >
                             {previewText}
                         </button>
@@ -412,9 +395,9 @@ export function SquircleCarousel({
                     {ctaText && (
                         <button
                             type="button"
-                            className="px-4 py-1.5 rounded-lg text-xs font-semibold tracking-wider text-primary-foreground bg-primary hover:bg-primary/90 shadow-sm transition-all cursor-pointer flex items-center gap-1.5"
+                            className={`flex h-9 items-center gap-1.5 rounded-full bg-primary px-4 text-xs font-semibold tracking-wider text-primary-foreground cursor-pointer transition-[opacity,scale] duration-500 ${SOFT} hover:opacity-90 active:scale-[0.98] active:duration-200 motion-reduce:transition-none ${FOCUS}`}
                         >
-                            <span>🔒</span>
+                            <LockIcon className="size-3.5" />
                             <span>{ctaText}</span>
                         </button>
                     )}

@@ -1,15 +1,14 @@
 "use client";
 
+import type React from "react";
 import {
-  CustomCarousel,
+  FluidGlassSlider,
   HeroCarousel,
   ImageCarousel,
   RadialCarousel,
 } from "@/components/custom/carousel";
-import FluidGlassSlider from "@/components/custom/ui/FluidGlassSlider";
 
-type CarouselType = "image" | "hero" | "thumbnails" | "fluid" | "radial";
-type ThumbPosition = "bottom" | "left" | "right";
+type CarouselType = "image" | "hero" | "fluid" | "radial";
 
 const sampleImages = [
   "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1920,c_limit/v1790146210/photo-1506905925346-21bda4d32df4-1790146212208.jpg",
@@ -37,45 +36,31 @@ const sampleSlides = [
 
 export default function CarouselDemo({
   carouselType = "image",
-  thumbPosition = "bottom",
 }: {
   carouselType?: CarouselType;
-  thumbPosition?: ThumbPosition;
 }) {
   return (
     <div className="w-full">
       {carouselType === "image" && (
-        <div className="w-full rounded-xl overflow-hidden border border-border shadow-sm">
-          <ImageCarousel
-            images={sampleImages}
-            autoPlay={true}
-            autoPlayInterval={3000}
-          />
-        </div>
+        <Stage>
+          <ImageCarousel images={sampleImages} autoPlay={true} autoPlayInterval={3000} />
+        </Stage>
       )}
 
-      {carouselType === "hero" && (
-        <div className="w-full rounded-xl overflow-hidden border border-border shadow-sm">
-          <HeroCarousel slides={sampleSlides} autoPlay={true} />
-        </div>
-      )}
+      {carouselType === "hero" && <HeroCarousel slides={sampleSlides} autoPlay={true} />}
 
-      {carouselType === "thumbnails" && (
-        <div className="w-full rounded-xl overflow-hidden border border-border shadow-sm">
-          <CustomCarousel items={sampleSlides} imageButtonPosition={thumbPosition} />
-        </div>
-      )}
+      {carouselType === "fluid" && <FluidGlassSlider className="w-full" />}
 
-      {carouselType === "fluid" && (
-        <FluidGlassSlider className="rounded-xl border border-border shadow-sm w-full" />
-      )}
-
-      {carouselType === "radial" && (
-        <div className="w-full rounded-xl overflow-hidden border border-border shadow-sm bg-foreground/5">
-          <RadialCarousel autoPlay={true} autoPlayInterval={3500} />
-        </div>
-      )}
+      {carouselType === "radial" && <RadialCarousel autoPlay={true} autoPlayInterval={3500} />}
     </div>
   );
 }
 
+/** Soft stone stage so a white, shadowed carousel reads in the preview. */
+function Stage({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="mx-auto w-full rounded-3xl bg-[#F5F5F4] p-4 sm:p-6 md:p-8 dark:bg-transparent">
+      {children}
+    </div>
+  );
+}

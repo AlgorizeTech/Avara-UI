@@ -1,7 +1,16 @@
 "use client";
 
-import React, { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Hand, Pause, Play } from "lucide-react";
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import {
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  HandIcon,
+  PauseIcon,
+  PlayIcon,
+} from "@/components/custom/ui/animated-icons";
+import { blurIn, useBlurReveal, useSwapBlur } from "@/lib/animate";
 import { cn } from "@/lib/utils";
 
 /**
@@ -14,6 +23,118 @@ import { cn } from "@/lib/utils";
  */
 type StaticImageLike = { src: string; height?: number; width?: number; blurDataURL?: string };
 type ImgSrc = string | StaticImageLike;
+
+const srcOf = (img: ImgSrc) => (typeof img === "string" ? img : img.src);
+
+// ==========================================
+// DESIGN — surfaces are lit by shadow and tone, never outlined
+// ==========================================
+const SOFT = "ease-[cubic-bezier(0.22,1,0.36,1)]";
+const SURFACE_SHADOW = "shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]";
+const TRAY_SHADOW = "shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]";
+const RAISED_SHADOW = "shadow-[0_24px_48px_-24px_rgb(0_0_0/0.28)]";
+/** The near-invisible ring that keeps a white tray's edge crisp. */
+const TRAY = `bg-card ring-1 ring-[#F7F7F6] dark:ring-border/60 ${TRAY_SHADOW}`;
+const WELL = "bg-[#F7F7F6] dark:bg-background/50";
+const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+/** A round control: a soft surface that steps lighter on hover and presses in. */
+const ROUND_BUTTON = `grid shrink-0 cursor-pointer place-items-center rounded-full bg-card/90 text-foreground backdrop-blur-sm ${SURFACE_SHADOW} transition-[background-color,box-shadow,scale] duration-500 ${SOFT} hover:bg-card active:scale-[0.98] active:duration-200 motion-reduce:transition-none ${FOCUS}`;
+
+const useIsoLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
+
+type Box = { left: number; top: number; width: number; height: number };
+
+/**
+ * Where the active item of a row of buttons sits, so one pill can slide to it.
+ * Re-measured when the active item or the item count changes, and on resize.
+ */
+function useActiveBox(count: number, active: number) {
+  const refs = useRef<(HTMLElement | null)[]>([]);
+  const [box, setBox] = useState<Box | null>(null);
+
+  useIsoLayoutEffect(() => {
+    const measure = () => {
+      const el = refs.current[active];
+      if (el) {
+        setBox({ left: el.offsetLeft, top: el.offsetTop, width: el.offsetWidth, height: el.offsetHeight });
+      }
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [active, count]);
+
+  return { refs, box };
+}
+
+const PILL_SLIDE = `pointer-events-none absolute transition-[left,top,width,height] duration-700 ${SOFT} motion-reduce:transition-none`;
+
+type DotRailProps = {
+  count: number;
+  active: number;
+  onSelect: (index: number) => void;
+  className?: string;
+  dotClassName?: string;
+  activeDotClassName?: string;
+};
+
+/** Pagination dots with one indicator that slides to the active dot. */
+function DotRail({
+  count,
+  active,
+  onSelect,
+  className,
+  dotClassName = "size-2 rounded-full bg-foreground/25 transition-colors duration-500 hover:bg-foreground/45",
+  activeDotClassName = "rounded-full bg-primary",
+}: DotRailProps) {
+  const { refs, box } = useActiveBox(count, active);
+  return (
+    <div className={cn("relative flex flex-wrap items-center justify-center gap-1.5 rounded-full p-2", className)}>
+      {box && (
+        <span
+          aria-hidden
+          className={cn(PILL_SLIDE, activeDotClassName)}
+          style={{ left: box.left, top: box.top, width: box.width, height: box.height }}
+        />
+      )}
+      {Array.from({ length: count }, (_, i) => (
+        <button
+          key={i}
+          type="button"
+          ref={(node) => {
+            refs.current[i] = node;
+          }}
+          onClick={() => onSelect(i)}
+          aria-label={`Go to slide ${i + 1}`}
+          aria-current={i === active}
+          className={cn("relative z-10 cursor-pointer", FOCUS, dotClassName)}
+        />
+      ))}
+    </div>
+  );
+}
+
+/** The cross-fading image layers behind a hero or thumbnail carousel. */
+function Backdrop({ srcs, active }: { srcs: string[]; active: number }) {
+  return (
+    <>
+      {srcs.map((src, i) => (
+        <div
+          key={`${src}_${i}`}
+          aria-hidden
+          className={cn(
+            "absolute inset-0 bg-cover bg-center transition-[opacity,filter] duration-700",
+            SOFT,
+            "motion-reduce:transition-none",
+            i === active ? "opacity-100 [filter:none]" : "opacity-0 [filter:blur(10px)]",
+          )}
+          style={{ backgroundImage: `url("${src}")` }}
+        />
+      ))}
+      <div aria-hidden className="absolute inset-0 bg-black/50" />
+    </>
+  );
+}
 
 type ImageCarouselProps = {
   images?: ImgSrc[];
@@ -42,17 +163,17 @@ type ImageCarouselProps = {
 
 export function ImageCarousel({
   images = [],
-  rootClassName = "relative h-60 w-full min-w-80 overflow-hidden rounded-lg md:h-[470px] md:rounded-xl lg:h-[540px]",
-  slideClassName = "h-60 min-w-full bg-black/20 object-cover sm:h-96 md:h-[540px]",
-  arrowClassName = "absolute top-1/2 z-50 flex h-7 w-7 items-center justify-center rounded-full bg-card/80 hover:bg-card shadow-md md:h-9 md:w-9 transition-all cursor-pointer",
-  dotClassName = "rounded-full bg-white duration-500 h-2",
-  activeDotClassName = "w-8",
+  rootClassName = `relative h-60 w-full min-w-80 overflow-hidden rounded-[1.75rem] ${TRAY} md:h-[470px] lg:h-[540px]`,
+  slideClassName = "h-60 min-w-full bg-muted object-cover sm:h-96 md:h-[540px]",
+  arrowClassName = `absolute top-1/2 z-20 size-8 -translate-y-1/2 md:size-10 ${ROUND_BUTTON}`,
+  dotClassName,
+  activeDotClassName,
   prevIcon,
   nextIcon,
   autoPlay = false,
   autoPlayInterval = 3000,
-  transitionDuration = 500,
-  transitionEasing = "ease-linear",
+  transitionDuration = 700,
+  transitionEasing = "cubic-bezier(0.22, 1, 0.36, 1)",
   imageWidth = 1200,
   imageHeight = 540,
   showArrows = true,
@@ -60,14 +181,11 @@ export function ImageCarousel({
   imageComponent: Image = "img",
 }: ImageCarouselProps) {
   const [currentSlider, setCurrentSlider] = useState<number>(0);
+  const rootRef = useRef<HTMLDivElement>(null);
+  useBlurReveal(rootRef);
 
-  const defaultPrevIcon = (
-    <ArrowLeft className="h-4 w-4 text-foreground md:h-5 md:w-5" />
-  );
-
-  const defaultNextIcon = (
-    <ArrowRight className="h-4 w-4 text-foreground md:h-5 md:w-5" />
-  );
+  const defaultPrevIcon = <ArrowLeftIcon className="size-4 md:size-5" />;
+  const defaultNextIcon = <ArrowRightIcon className="size-4 md:size-5" />;
 
   const prevSlider = () =>
     setCurrentSlider((s) => (s === 0 ? images.length - 1 : s - 1));
@@ -86,31 +204,43 @@ export function ImageCarousel({
   if (!images.length) return null;
 
   return (
-    <div className={rootClassName}>
+    <div ref={rootRef} data-reveal-root="" className={rootClassName}>
       {showArrows && (
-        <button onClick={prevSlider} className={`left-3 ${arrowClassName}`}>
+        <button
+          type="button"
+          data-reveal=""
+          onClick={prevSlider}
+          aria-label="Previous slide"
+          className={`left-3 ${arrowClassName}`}
+        >
           {prevIcon ?? defaultPrevIcon}
         </button>
       )}
       {showArrows && (
-        <button onClick={nextSlider} className={`right-3 ${arrowClassName}`}>
+        <button
+          type="button"
+          data-reveal=""
+          onClick={nextSlider}
+          aria-label="Next slide"
+          className={`right-3 ${arrowClassName}`}
+        >
           {nextIcon ?? defaultNextIcon}
         </button>
       )}
       {showDots && (
-        <div className="absolute bottom-4 z-50 flex w-full items-center justify-center gap-1 rounded-full">
-          {images.map((_, idx) => (
-            <button
-              key={idx}
-              onClick={() => setCurrentSlider(idx)}
-              className={`${dotClassName} ${currentSlider === idx ? activeDotClassName : "w-2"}`}
-              aria-label={`Go to slide ${idx + 1}`}
-            />
-          ))}
+        <div data-reveal="" className="absolute inset-x-0 bottom-4 z-20 flex justify-center">
+          <DotRail
+            count={images.length}
+            active={currentSlider}
+            onSelect={setCurrentSlider}
+            dotClassName={dotClassName}
+            activeDotClassName={activeDotClassName}
+            className={`bg-card/80 backdrop-blur-sm ${SURFACE_SHADOW}`}
+          />
         </div>
       )}
       <div
-        className="relative flex transform-gpu"
+        className="relative flex transform-gpu transition-transform motion-reduce:transition-none"
         style={{
           transform: `translateX(-${currentSlider * 100}%)`,
           transitionDuration: `${transitionDuration}ms`,
@@ -118,7 +248,7 @@ export function ImageCarousel({
         }}
       >
         {images.map((img, idx) => (
-          <div key={`${String(img)}_${idx}`} className="min-w-full">
+          <div key={`${String(srcOf(img))}_${idx}`} className="min-w-full">
             <Image
               width={imageWidth}
               height={imageHeight}
@@ -164,26 +294,27 @@ export type HeroCarouselProps = {
 
 export function HeroCarousel({
   slides = [],
-  rootClassName = "relative z-50 flex h-60 max-lg:h-[360px] w-full transform flex-col items-center justify-center gap-5 overflow-hidden rounded-lg bg-cover duration-1000 ease-linear before:absolute before:inset-0 before:bg-black/50 sm:h-96 md:h-[540px] md:rounded-xl lg:gap-10 xl:flex-row",
-  textContainerClassName = "absolute max-lg:top-12 max-lg:pl-[15px] left-0 w-full lg:w-1/2 rounded-lg px-4 text-white drop-shadow-lg z-40",
+  rootClassName = `relative isolate flex h-60 max-lg:h-[360px] w-full flex-col items-center justify-center gap-5 overflow-hidden rounded-[1.75rem] ${TRAY_SHADOW} sm:h-96 md:h-[540px] lg:gap-10 xl:flex-row`,
+  textContainerClassName = "absolute max-lg:top-12 max-lg:pl-[15px] left-0 w-full lg:w-1/2 px-4 text-white drop-shadow-lg z-40",
   titleClassName = "mb-3 text-xl font-semibold sm:text-2xl lg:text-3xl",
   descriptionClassName = "text-xs sm:text-sm md:text-base lg:text-lg max-lg:line-clamp-2",
-  slideContainerClassName = "absolute -right-5 max-lg:translate-y-[80px] z-50 ml-auto w-1/2 overflow-hidden px-4 py-10 lg:-right-16",
-  slideClassName = "h-[180px] min-w-[90px] sm:h-[200px] lg:h-[320px] lg:min-w-[184px] z-50 rounded-lg duration-300",
+  slideContainerClassName = "absolute -right-5 max-lg:translate-y-[80px] z-50 ml-auto w-1/2 overflow-hidden px-4 py-8 lg:-right-16 [mask-image:linear-gradient(to_right,transparent_0%,black_22%,black_78%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_right,transparent_0%,black_22%,black_78%,transparent_100%)]",
+  slideClassName = "h-[112px] min-w-[64px] sm:h-[128px] sm:min-w-[72px] lg:h-[190px] lg:min-w-[112px] z-50 rounded-2xl",
   autoPlay = false,
   autoPlayInterval = 3000,
-  transitionDuration = 1000,
-  transitionEasing = "ease-linear",
+  transitionDuration = 700,
+  transitionEasing = "cubic-bezier(0.22, 1, 0.36, 1)",
   imageWidth = 1200,
   imageHeight = 540,
   imageComponent: Image = "img",
 }: HeroCarouselProps) {
   const [currentSlider, setCurrentSlider] = useState<number>(0);
-  const [animatingKey, setAnimatingKey] = useState<number>(0);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const textRef = useRef<HTMLDivElement>(null);
+  useBlurReveal(rootRef);
 
   const nextSlider = useCallback(() => {
     setCurrentSlider((s) => s + 1);
-    setAnimatingKey((k) => k + 1);
   }, []);
 
   useEffect(() => {
@@ -194,7 +325,7 @@ export function HeroCarousel({
   }, [autoPlay, autoPlayInterval, nextSlider, slides.length, currentSlider]);
 
   const [slideWidth, setSlideWidth] = useState<number>(200);
-  const cardRef = React.useRef<HTMLDivElement>(null);
+  const cardRef = React.useRef<HTMLButtonElement>(null);
 
   // Measures the first preview card so the track can be translated by an exact
   // pixel amount. Kept above the `slides.length` guard: hooks must run in the
@@ -211,12 +342,14 @@ export function HeroCarousel({
     return () => window.removeEventListener("resize", measure);
   }, []);
 
-  if (!slides.length) return null;
-
   // Modulo math that supports negative numbers correctly
   const positiveModulo = (n: number, m: number) => ((n % m) + m) % m;
 
-  const activeIndex = positiveModulo(currentSlider, slides.length);
+  const activeIndex = slides.length ? positiveModulo(currentSlider, slides.length) : 0;
+  useSwapBlur(textRef, activeIndex);
+
+  if (!slides.length) return null;
+
   const currentSlide = slides[activeIndex];
 
   // Center offset base so negative indexing shifts track seamlessly in both directions
@@ -228,39 +361,36 @@ export function HeroCarousel({
   const infiniteSlides = Array.from({ length: 200 }, () => slides).flat();
 
   return (
-    <div
-      className={rootClassName}
-      style={{
-        backgroundImage: `url(${String(currentSlide.img)})`,
-        transitionDuration: `${transitionDuration}ms`,
-        transitionTimingFunction: transitionEasing,
-      }}
-    >
-      <div className={textContainerClassName}>
-        <div key={animatingKey} className="animate-in fade-in slide-in-from-bottom-5 duration-700 fill-mode-forwards">
-          <h1 className={titleClassName}>{currentSlide.title}</h1>
-          <p className={descriptionClassName}>{currentSlide.des}</p>
-        </div>
+    <div ref={rootRef} data-reveal-root="" className={rootClassName}>
+      <Backdrop srcs={slides.map((slide) => srcOf(slide.img))} active={activeIndex} />
+      <div ref={textRef} className={textContainerClassName}>
+        <h1 data-swap="" className={titleClassName}>{currentSlide.title}</h1>
+        <p data-swap="" className={descriptionClassName}>{currentSlide.des}</p>
       </div>
-      <div className={slideContainerClassName}>
+      <div data-reveal="" className={slideContainerClassName}>
         <div
-          className="flex items-center gap-4 duration-500 ease-in-out transition-transform"
+          className={`flex items-center gap-4 transition-transform motion-reduce:transition-none ${SOFT}`}
           style={{
             transform: `translateX(-${virtualSliderIndex * slideWidth}px)`,
+            transitionDuration: `${transitionDuration}ms`,
+            transitionTimingFunction: transitionEasing,
           }}
         >
           {infiniteSlides.map((slide, inx) => {
             const slideIndex = positiveModulo(inx, slides.length);
+            const isActive = slideIndex === activeIndex;
             return (
-              <div
+              <button
+                type="button"
                 key={inx}
                 ref={inx === 0 ? cardRef : undefined}
-                onClick={() => {
-                  setCurrentSlider(inx - baseOffsetIndex);
-                  setAnimatingKey((k) => k + 1);
-                }}
-                className={`${slideClassName} cursor-pointer transition-transform hover:scale-105 ${
-                  slideIndex === activeIndex ? "ring-2 ring-white/80 shadow-lg scale-102" : "opacity-80 hover:opacity-100"
+                onClick={() => setCurrentSlider(inx - baseOffsetIndex)}
+                aria-label={slide.title ?? `Show slide ${slideIndex + 1}`}
+                aria-current={isActive}
+                className={`${slideClassName} shrink-0 cursor-pointer overflow-hidden transition-[opacity,scale,box-shadow] duration-700 ${SOFT} motion-reduce:transition-none ${FOCUS} ${
+                  isActive
+                    ? `scale-105 ${RAISED_SHADOW}`
+                    : `${SURFACE_SHADOW} opacity-60 hover:opacity-100`
                 }`}
               >
                 <Image
@@ -268,9 +398,9 @@ export function HeroCarousel({
                   height={imageHeight}
                   src={slide.img}
                   alt={slide.title ?? `slide-${inx}`}
-                  className="h-full w-full object-cover rounded-lg"
+                  className="h-full w-full object-cover"
                 />
-              </div>
+              </button>
             );
           })}
         </div>
@@ -307,18 +437,23 @@ export type CustomCarouselProps = {
 
 export function CustomCarousel({
   items = [],
-  rootClassName = "flex h-60 w-full flex-col items-center justify-center gap-5 overflow-hidden rounded-lg bg-cover bg-center sm:h-96 md:h-[540px] md:rounded-xl lg:gap-10",
-  textClassName = "px-5 text-center text-white drop-shadow-lg duration-300 ease-linear",
+  rootClassName = "relative flex h-60 min-w-0 flex-1 flex-col items-center justify-center gap-5 overflow-hidden rounded-[1.25rem] sm:h-96 md:h-[540px] lg:gap-10",
+  textClassName = "relative px-5 text-center text-white drop-shadow-lg",
   titleClassName = "mb-3 text-xl font-semibold lg:text-3xl",
   descClassName = "text-sm md:text-base lg:text-lg",
-  thumbClassName = "h-6 w-10 shrink-0 overflow-hidden bg-black/20 sm:h-8 md:h-12 md:w-20 cursor-pointer rounded-md md:rounded-lg",
-  activeThumbClassName = "outline-2 outline-offset-2 outline-primary",
+  thumbClassName = "h-6 w-10 shrink-0 overflow-hidden rounded-lg bg-muted sm:h-8 md:h-12 md:w-20",
+  activeThumbClassName = "",
   autoPlay = true,
   interval = 5000,
   imageButtonPosition = "bottom",
   imageComponent: Image = "img",
 }: CustomCarouselProps) {
   const [current, setCurrent] = useState<number>(0);
+  const frameRef = useRef<HTMLDivElement>(null);
+  const textRef = useRef<HTMLDivElement>(null);
+  const { refs, box } = useActiveBox(items.length, current);
+  useBlurReveal(frameRef);
+  useSwapBlur(textRef, current);
 
   useEffect(() => {
     if (!autoPlay || items.length <= 1) return;
@@ -330,59 +465,70 @@ export function CustomCarousel({
 
   if (!items.length) return null;
 
-  const CarouselContent = (
-    <div
-      className={`${rootClassName} relative min-w-0 duration-1000 ease-linear before:absolute before:inset-0 before:bg-black/50`}
-      style={{ backgroundImage: `url(${String(items[current].img)})` }}
-    >
-      <div className={textClassName}>
-        <h1 className={titleClassName}>{items[current].title}</h1>
-        <p className={descClassName}>{items[current].des}</p>
+  const isRail = imageButtonPosition !== "bottom";
+
+  const Stage = (
+    <div className={rootClassName}>
+      <Backdrop srcs={items.map((item) => srcOf(item.img))} active={current} />
+      <div ref={textRef} className={textClassName}>
+        <h1 data-swap="" className={titleClassName}>{items[current].title}</h1>
+        <p data-swap="" className={descClassName}>{items[current].des}</p>
       </div>
     </div>
   );
 
+  // One pill slides behind the thumbnails to the active one.
   const Thumbnails = (
     <div
-      className={`${imageButtonPosition === "bottom" ? "w-full flex-row flex-wrap justify-center" : "shrink-0 flex-col justify-center"} flex items-center gap-3 p-2`}
+      data-reveal=""
+      className={`relative flex items-center gap-1 rounded-[1.25rem] p-1.5 ${WELL} ${
+        isRail ? "shrink-0 flex-col justify-center" : "w-full flex-row flex-wrap justify-center"
+      }`}
     >
+      {box && (
+        <span
+          aria-hidden
+          className={`${PILL_SLIDE} rounded-xl bg-card shadow-[0_1px_2px_rgba(0,0,0,0.06),0_6px_14px_-6px_rgba(0,0,0,0.16)]`}
+          style={{ left: box.left, top: box.top, width: box.width, height: box.height }}
+        />
+      )}
       {items.map((item, index) => (
         <button
+          type="button"
           key={index}
+          ref={(node) => {
+            refs.current[index] = node;
+          }}
           onClick={() => setCurrent(index)}
-          className={`${thumbClassName} ${current === index ? activeThumbClassName : ""}`}
           aria-label={`Select slide ${index + 1}`}
+          aria-current={current === index}
+          className={`relative z-10 cursor-pointer rounded-xl p-1 transition-opacity duration-500 ${SOFT} motion-reduce:transition-none ${FOCUS} ${
+            current === index ? "opacity-100" : "opacity-60 hover:opacity-100"
+          }`}
         >
-          <Image
-            src={item.img}
-            width={1200}
-            height={540}
-            className="h-full w-full object-cover"
-            alt={item.title ?? `thumb-${index}`}
-          />
+          <span className={`block ${thumbClassName} ${current === index ? activeThumbClassName : ""}`}>
+            <Image
+              src={item.img}
+              width={1200}
+              height={540}
+              className="h-full w-full object-cover"
+              alt={item.title ?? `thumb-${index}`}
+            />
+          </span>
         </button>
       ))}
     </div>
   );
 
-  if (imageButtonPosition === "left")
-    return (
-      <div className="flex w-full items-center">
-        {Thumbnails}
-        {CarouselContent}
-      </div>
-    );
-  if (imageButtonPosition === "right")
-    return (
-      <div className="flex w-full items-center">
-        {CarouselContent}
-        {Thumbnails}
-      </div>
-    );
   return (
-    <div className="w-full">
-      {CarouselContent}
-      {Thumbnails}
+    <div
+      ref={frameRef}
+      data-reveal-root=""
+      className={`flex w-full gap-2 rounded-[1.75rem] p-2 ${TRAY} ${isRail ? "flex-row items-stretch" : "flex-col"}`}
+    >
+      {imageButtonPosition === "left" && Thumbnails}
+      {Stage}
+      {imageButtonPosition !== "left" && Thumbnails}
     </div>
   );
 }
@@ -541,6 +687,8 @@ export function RadialCarousel({
   const [isDragging, setIsDragging] = useState(false);
   const [dragStartX, setDragStartX] = useState(0);
   const [dragOffset, setDragOffset] = useState(0);
+  const rootRef = useRef<HTMLDivElement>(null);
+  useBlurReveal(rootRef);
   // `autoPlay` sets the starting state; the hub button toggles it from there.
   // A new `autoPlay` value resets it, adjusted while rendering rather than in
   // an effect.
@@ -610,6 +758,8 @@ export function RadialCarousel({
 
   return (
     <div
+      ref={rootRef}
+      data-reveal-root=""
       onMouseMove={handleMouseMove}
       onMouseUp={handleMouseUp}
       onMouseLeave={handleMouseUp}
@@ -672,11 +822,7 @@ export function RadialCarousel({
                   isDragging
                     ? "transition-none"
                     : "transition-[transform,filter,box-shadow] duration-[850ms] ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none"
-                } ${
-                  isCenter
-                    ? "ring-2 ring-primary ring-offset-2 ring-offset-background shadow-[0_28px_48px_-20px_rgb(0_0_0/0.55)]"
-                    : "ring-1 ring-black/10 dark:ring-white/10 shadow-[0_6px_18px_-10px_rgb(0_0_0/0.35)]"
-                }`}
+                } ${isCenter ? RAISED_SHADOW : SURFACE_SHADOW}`}
               >
                 <div className="relative w-full h-full">
                   <Image
@@ -733,59 +879,52 @@ export function RadialCarousel({
             onMouseDown={(e) => e.stopPropagation()}
             onTouchStart={(e) => e.stopPropagation()}
             aria-label={isPlaying ? "Pause autoplay" : "Play autoplay"}
-            className="absolute left-0 top-0 z-[70] -translate-x-1/2 -translate-y-1/2 size-11 sm:size-16 md:size-[76px] rounded-full bg-background text-foreground ring-1 ring-black/10 dark:ring-white/15 shadow-[0_10px_30px_-12px_rgb(0_0_0/0.45),inset_0_1px_0_rgb(255_255_255/0.6)] dark:shadow-[0_10px_30px_-12px_rgb(0_0_0/0.8),inset_0_1px_0_rgb(255_255_255/0.08)] grid place-items-center cursor-pointer transition-transform duration-200 hover:scale-105 active:scale-95 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className={`absolute left-0 top-0 z-[70] -translate-x-1/2 -translate-y-1/2 size-11 sm:size-16 md:size-[76px] rounded-full bg-card text-foreground ${SURFACE_SHADOW} grid place-items-center cursor-pointer transition-[scale,background-color] duration-500 ${SOFT} hover:scale-105 hover:bg-[#F7F7F6] dark:hover:bg-background/70 active:scale-[0.98] active:duration-200 motion-reduce:transition-none ${FOCUS}`}
           >
             {isPlaying ? (
-              <Pause aria-hidden className="block size-4 sm:size-5 md:size-6" fill="currentColor" strokeWidth={0} />
+              <PauseIcon aria-hidden className="block size-4 sm:size-5 md:size-6" fill="currentColor" strokeWidth={0} />
             ) : (
-              <Play aria-hidden className="block size-4 sm:size-5 md:size-6" fill="currentColor" strokeWidth={0} />
+              <PlayIcon aria-hidden className="block size-4 sm:size-5 md:size-6" fill="currentColor" strokeWidth={0} />
             )}
           </button>
         </div>
       </div>
 
       {(showArrows || showDots) && (
-        <div className="flex items-center gap-4 mt-2 z-10">
+        <div data-reveal="" className="flex items-center gap-4 mt-2 z-10">
           {showArrows && (
             <button
+              type="button"
               onClick={prevSlide}
-              className="p-2.5 rounded-full bg-background border border-border text-foreground hover:bg-muted transition-all cursor-pointer shadow-md"
+              className={`size-10 ${ROUND_BUTTON}`}
               aria-label="Previous card"
             >
-              <ArrowLeft className="w-4 h-4" />
+              <ArrowLeftIcon className="size-4" />
             </button>
           )}
 
           {showDots && (
-            <div className="flex items-center gap-1.5 max-w-[200px] overflow-hidden flex-wrap justify-center">
-              {items.map((_, idx) => (
-                <button
-                  key={idx}
-                  onClick={() => {
-                    const activeIdx = positiveModulo(current, items.length);
-                    let diff = idx - activeIdx;
-                    if (diff > Math.floor(items.length / 2)) diff -= items.length;
-                    if (diff < -Math.floor(items.length / 2)) diff += items.length;
-                    setCurrent((c) => c + diff);
-                  }}
-                  className={`h-2 rounded-full transition-all duration-300 ${
-                    positiveModulo(current, items.length) === idx
-                      ? "w-6 bg-primary"
-                      : "w-2 bg-foreground/20"
-                  }`}
-                  aria-label={`Go to slide ${idx + 1}`}
-                />
-              ))}
-            </div>
+            <DotRail
+              count={items.length}
+              active={activeIndex}
+              onSelect={(idx) => {
+                let diff = idx - activeIndex;
+                if (diff > Math.floor(items.length / 2)) diff -= items.length;
+                if (diff < -Math.floor(items.length / 2)) diff += items.length;
+                setCurrent((c) => c + diff);
+              }}
+              className="max-w-[200px]"
+            />
           )}
 
           {showArrows && (
             <button
+              type="button"
               onClick={nextSlide}
-              className="p-2.5 rounded-full bg-background border border-border text-foreground hover:bg-muted transition-all cursor-pointer shadow-md"
+              className={`size-10 ${ROUND_BUTTON}`}
               aria-label="Next card"
             >
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRightIcon className="size-4" />
             </button>
           )}
         </div>
@@ -853,6 +992,8 @@ export function FanCarousel({
   const [isDragging, setIsDragging] = useState(false);
   const [dragStartX, setDragStartX] = useState(0);
   const [dragOffset, setDragOffset] = useState(0);
+  const rootRef = useRef<HTMLDivElement>(null);
+  useBlurReveal(rootRef);
 
   const displayItems = React.useMemo(() => {
     if (!items || !items.length) return [];
@@ -912,6 +1053,8 @@ export function FanCarousel({
 
   return (
     <div
+      ref={rootRef}
+      data-reveal-root=""
       onMouseMove={handleMouseMove}
       onMouseUp={handleMouseUp}
       onMouseLeave={handleMouseUp}
@@ -920,8 +1063,11 @@ export function FanCarousel({
       className={`relative w-full max-w-full overflow-hidden py-4 flex flex-col items-center justify-center select-none ${className}`}
     >
       {/* Hand Gesture Hint Badge */}
-      <div className="absolute top-2 right-4 z-20 flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/70 backdrop-blur-md text-[11px] font-medium text-white/90 border border-white/10 pointer-events-none shadow-lg">
-        <Hand className="w-3.5 h-3.5 text-amber-400 animate-pulse" />
+      <div
+        data-reveal=""
+        className={`absolute top-2 right-4 z-20 flex items-center gap-1.5 rounded-full bg-card px-3 py-1 text-[11px] font-medium text-foreground pointer-events-none ${SURFACE_SHADOW}`}
+      >
+        <HandIcon animated={false} className="size-3.5 text-amber-500 motion-safe:animate-pulse" />
         <span>Drag active card</span>
       </div>
 
@@ -966,10 +1112,8 @@ export function FanCarousel({
                   ? "none"
                   : "transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), filter 0.85s cubic-bezier(0.16, 1, 0.3, 1)",
               }}
-              className={`absolute w-[110px] sm:w-[170px] md:w-[220px] h-[150px] sm:h-[230px] md:h-[300px] rounded-[14px] sm:rounded-[20px] md:rounded-[24px] overflow-hidden border-2 border-black/80 dark:border-black shadow-2xl cursor-grab active:cursor-grabbing ${
-                isCenter
-                  ? "ring-2 ring-primary shadow-black/60 brightness-105"
-                  : "hover:brightness-95"
+              className={`absolute w-[110px] sm:w-[170px] md:w-[220px] h-[150px] sm:h-[230px] md:h-[300px] rounded-[14px] sm:rounded-[20px] md:rounded-[24px] overflow-hidden cursor-grab active:cursor-grabbing motion-reduce:!transition-none ${
+                isCenter ? RAISED_SHADOW : SURFACE_SHADOW
               }`}
             >
               <div className="relative w-full h-full">
@@ -998,7 +1142,7 @@ export function FanCarousel({
                     ) : null}
 
                     {item.rating && (
-                      <div className="flex items-center gap-0.5 bg-black/50 backdrop-blur-md px-1 sm:px-1.5 py-0.5 rounded-full text-[9px] sm:text-xs font-semibold text-amber-400 border border-white/10">
+                      <div className="flex items-center gap-0.5 bg-black/50 backdrop-blur-md px-1 sm:px-1.5 py-0.5 rounded-full text-[9px] sm:text-xs font-semibold text-amber-400">
                         <span>★</span>
                         <span className="text-white">{item.rating}</span>
                       </div>
@@ -1010,54 +1154,46 @@ export function FanCarousel({
           );
         })}
 
-        {/* Center Pivot Hub Pin / Dot Button matching uploaded screenshot */}
-        <div
+        {/* Center Pivot Hub: rotates the wheel one card */}
+        <button
+          type="button"
           onClick={nextSlide}
-          title="Rotate wheel"
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[70] w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-zinc-950/90 border-2 border-zinc-700 shadow-2xl flex items-center justify-center cursor-pointer hover:scale-110 active:scale-95 transition-transform"
+          aria-label="Rotate wheel"
+          className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[70] size-9 sm:size-11 rounded-full bg-card ${SURFACE_SHADOW} grid place-items-center cursor-pointer transition-[scale,background-color] duration-500 ${SOFT} hover:scale-110 hover:bg-[#F7F7F6] dark:hover:bg-background/70 active:scale-[0.98] active:duration-200 motion-reduce:transition-none ${FOCUS}`}
         >
-          <div className="w-3 h-3 sm:w-4 sm:h-4 rounded-full bg-zinc-400/90 shadow-inner" />
-        </div>
+          <span aria-hidden className="size-3 sm:size-4 rounded-full bg-foreground/50" />
+        </button>
       </div>
 
       {showArrows && (
-        <div className="mt-4 flex items-center gap-3">
+        <div data-reveal="" className="mt-4 flex items-center gap-3">
           <button
             type="button"
             onClick={prevSlide}
             aria-label="Previous slide"
-            className="p-2.5 rounded-full bg-zinc-950/90 border border-zinc-700 text-white transition-transform hover:scale-110 active:scale-95"
+            className={`size-10 ${ROUND_BUTTON}`}
           >
-            <ArrowLeft className="w-4 h-4" />
+            <ArrowLeftIcon className="size-4" />
           </button>
           <button
             type="button"
             onClick={nextSlide}
             aria-label="Next slide"
-            className="p-2.5 rounded-full bg-zinc-950/90 border border-zinc-700 text-white transition-transform hover:scale-110 active:scale-95"
+            className={`size-10 ${ROUND_BUTTON}`}
           >
-            <ArrowRight className="w-4 h-4" />
+            <ArrowRightIcon className="size-4" />
           </button>
         </div>
       )}
 
       {showDots && (
-        <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
-          {displayItems.map((_, index) => (
-            <button
-              key={index}
-              type="button"
-              onClick={() => setCurrent(index)}
-              aria-label={`Go to slide ${index + 1}`}
-              aria-current={positiveModulo(current, total) === index}
-              className={cn(
-                "h-2 rounded-full transition-all",
-                positiveModulo(current, total) === index
-                  ? "w-6 bg-primary"
-                  : "w-2 bg-foreground/20",
-              )}
-            />
-          ))}
+        <div data-reveal="" className="mt-3 flex justify-center">
+          <DotRail
+            count={total}
+            active={positiveModulo(current, total)}
+            onSelect={setCurrent}
+            className="max-w-[320px]"
+          />
         </div>
       )}
     </div>
@@ -1132,6 +1268,8 @@ export type FluidGlassSliderProps = {
   className?: string;
 };
 
+const GLASS_BUTTON = `flex size-10 md:size-12 items-center justify-center rounded-full text-white backdrop-blur-sm shadow-[0_6px_14px_-6px_rgba(0,0,0,0.4)] transition-[background-color,scale] duration-500 ${SOFT} motion-reduce:transition-none ${FOCUS}`;
+
 export function FluidGlassSlider({ slides, className }: FluidGlassSliderProps) {
   const slidesData = slides && slides.length > 0 ? slides : DEFAULT_GLASS_SLIDES;
   const [currentIndex, setCurrentIndex] = useState<number>(0);
@@ -1140,9 +1278,19 @@ export function FluidGlassSlider({ slides, className }: FluidGlassSliderProps) {
   const sliderRef = useRef<HTMLDivElement | null>(null);
   const progressRef = useRef<HTMLDivElement | null>(null);
   const cursorRef = useRef<HTMLDivElement | null>(null);
+  useBlurReveal(containerRef);
 
   const isFirstSlide = currentIndex === 0;
   const isLastSlide = currentIndex === slidesData.length - 1;
+
+  // The new slide's copy blurs in as the strip arrives.
+  const last = useRef(currentIndex);
+  useEffect(() => {
+    if (last.current === currentIndex) return;
+    last.current = currentIndex;
+    const copy = sliderRef.current?.children[currentIndex]?.querySelectorAll<HTMLElement>("[data-swap]");
+    if (copy) blurIn(Array.from(copy), 55, 350);
+  }, [currentIndex]);
 
   useEffect(() => {
     if (!sliderRef.current) return;
@@ -1221,27 +1369,30 @@ export function FluidGlassSlider({ slides, className }: FluidGlassSliderProps) {
     tweenTo(cursorRef.current, { opacity: "0", scale: "0.8" }, 0.2, POWER1_OUT);
   };
 
+  const pad = (n: number) => String(n).padStart(2, "0");
+
   return (
     <div
       ref={containerRef}
+      data-reveal-root=""
       onMouseEnter={showCursor}
       onMouseLeave={hideCursor}
       className={cn(
-        "relative w-full h-[500px] md:h-[650px] overflow-hidden bg-[#111] text-white font-sans rounded-2xl shadow-xl",
+        `relative w-full h-[500px] md:h-[650px] overflow-hidden bg-[#111] text-white font-sans rounded-[1.75rem] ${TRAY_SHADOW}`,
         className,
       )}
     >
       <div
         ref={cursorRef}
-        className="fixed top-0 left-0 px-3 py-1.5 bg-white/20 backdrop-blur-md border border-white/30 text-white text-[10px] font-semibold tracking-widest uppercase flex items-center justify-center opacity-0 z-[100] pointer-events-none scale-80"
+        className="fixed top-0 left-0 px-3 py-1.5 bg-white/20 backdrop-blur-md text-white text-[10px] font-semibold tracking-widest uppercase flex items-center justify-center opacity-0 z-[100] pointer-events-none scale-80 rounded-full shadow-[0_6px_14px_-6px_rgba(0,0,0,0.4)]"
         style={{ transition: `translate 0.1s ${POWER2_OUT}` }}
       >
         VIEW
       </div>
       <header className="absolute top-0 left-0 w-full z-20 flex justify-between items-center p-6 md:p-8 pointer-events-none">
         <div className="flex-1 hidden sm:block"></div>
-        <div className="flex-1 text-left sm:text-center">
-          <h1 className="text-xl md:text-2xl font-medium tracking-wide drop-shadow-md pointer-events-auto cursor-pointer hover:opacity-70 transition">
+        <div data-reveal="" className="flex-1 text-left sm:text-center">
+          <h1 className={`text-xl md:text-2xl font-medium tracking-wide drop-shadow-md pointer-events-auto cursor-pointer hover:opacity-70 transition-opacity duration-500 ${SOFT}`}>
             Fluid Glass
           </h1>
         </div>
@@ -1264,17 +1415,17 @@ export function FluidGlassSlider({ slides, className }: FluidGlassSliderProps) {
             <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/40"></div>
 
             <div className="relative z-10 w-full">
-              <h2 className="text-3xl md:text-5xl lg:text-[4rem] font-semibold leading-[1.1] mb-8 md:mb-14 tracking-tight max-w-4xl drop-shadow-xl">
+              <h2 data-swap="" className="text-3xl md:text-5xl lg:text-[4rem] font-semibold leading-[1.1] mb-8 md:mb-14 tracking-tight max-w-4xl drop-shadow-xl">
                 {slide.title}
               </h2>
-              <p className="text-[10px] md:text-[11px] uppercase tracking-[0.2em] font-semibold text-gray-300 drop-shadow-md">
+              <p data-swap="" className="text-[10px] md:text-[11px] uppercase tracking-[0.2em] font-semibold text-gray-300 drop-shadow-md">
                 {slide.subtitle}
               </p>
             </div>
           </section>
         ))}
       </main>
-      <div className="absolute bottom-0 left-0 w-full pointer-events-none z-20 pb-6 md:pb-10 px-6 md:px-12 flex items-end">
+      <div data-reveal="" className="absolute bottom-0 left-0 w-full pointer-events-none z-20 pb-6 md:pb-10 px-6 md:px-12 flex items-end">
         <div className="w-full flex flex-col sm:flex-row sm:justify-between items-start sm:items-center gap-6 sm:gap-0">
           <div className="w-full sm:flex-1 sm:mr-12 h-[2px] bg-gray-600/30 rounded-full overflow-hidden">
             <div ref={progressRef} className="h-full bg-white w-0" />
@@ -1282,62 +1433,40 @@ export function FluidGlassSlider({ slides, className }: FluidGlassSliderProps) {
           <div className="flex items-center justify-between w-full sm:w-auto gap-8 pointer-events-auto shrink-0">
             <div className="flex gap-2">
               <button
+                type="button"
                 onClick={prevSlide}
                 disabled={isFirstSlide}
                 onMouseEnter={hideCursor}
                 onMouseLeave={showCursor}
-                className={`w-10 h-10 md:w-12 md:h-12 rounded-full backdrop-blur-sm border flex items-center justify-center transition-all ${
+                aria-label="Previous slide"
+                className={`${GLASS_BUTTON} ${
                   isFirstSlide
-                    ? "bg-black/20 border-white/10 opacity-30 cursor-not-allowed"
-                    : "bg-black/40 border-white/20 hover:bg-white/20 hover:scale-105 cursor-pointer"
+                    ? "bg-black/20 opacity-30 cursor-not-allowed"
+                    : "bg-white/15 hover:bg-white/25 hover:scale-105 active:scale-[0.98] cursor-pointer"
                 }`}
               >
-                <svg
-                  className="w-5 h-5 text-white"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M15 19l-7-7 7-7"
-                  />
-                </svg>
+                <ChevronLeftIcon className="size-5" />
               </button>
 
               <button
+                type="button"
                 onClick={nextSlide}
                 disabled={isLastSlide}
                 onMouseEnter={hideCursor}
                 onMouseLeave={showCursor}
-                className={`w-10 h-10 md:w-12 md:h-12 rounded-full backdrop-blur-sm border flex items-center justify-center transition-all ${
+                aria-label="Next slide"
+                className={`${GLASS_BUTTON} ${
                   isLastSlide
-                    ? "bg-black/20 border-white/10 opacity-30 cursor-not-allowed"
-                    : "bg-black/40 border-white/20 hover:bg-white/20 hover:scale-105 cursor-pointer"
+                    ? "bg-black/20 opacity-30 cursor-not-allowed"
+                    : "bg-white/15 hover:bg-white/25 hover:scale-105 active:scale-[0.98] cursor-pointer"
                 }`}
               >
-                <svg
-                  className="w-5 h-5 text-white"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M9 5l7 7-7 7"
-                  />
-                </svg>
+                <ChevronRightIcon className="size-5" />
               </button>
             </div>
 
             <div className="text-[11px] md:text-[13px] font-semibold tracking-widest font-mono drop-shadow-md">
-              <span>0{currentIndex + 1}</span> / 0{slidesData.length}
+              <span>{pad(currentIndex + 1)}</span> / {pad(slidesData.length)}
             </div>
           </div>
         </div>

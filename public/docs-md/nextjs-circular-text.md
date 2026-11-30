@@ -1,14 +1,12 @@
 ---
 title: "Shadcn Circular Text"
-description: "Text set on a rotating SVG circle, with room in the middle for a mark, a play button or a link. Free shadcn/ui component for React and Tailwind CSS."
+description: "Rotating text on a circle, in six clean styles, with a hover that floods the badge from its centre button. Free shadcn/ui component for React and Tailwind CSS."
 url: https://avaraui.com/docs/nextjs/circular-text
 ---
 
 # Shadcn Circular Text
 
-Text set on a rotating SVG circle, with room in the middle for a mark, a play button or a link.
-
-The text repeats as many times as fit the circumference by default, so a short phrase fills the ring and a long one goes round once. Both [Collage Hero](https://avaraui.com/docs/nextjs/hero#collage-hero) and [Fashion Hero](https://avaraui.com/docs/nextjs/hero#fashion-hero) use it as their badge.
+Rotating text on a circle, in six clean styles, with a hover that floods the badge from its centre button.
 
 ## Installation
 
@@ -25,88 +23,52 @@ npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
 npx shadcn@latest add @avara-ui/circular-text
 ```
 
-## Video badge
+## Circular Text
 
-A phrase on the ring and a play button in the middle, both in the theme colour. The ring turns once every 20 seconds and holds still under prefers-reduced-motion.
-
-- `text` is the phrase on the ring; `separator` goes between repeats, and `repeat` pins how many times it goes round instead of filling by length.
-- `children` sit in the middle, centred. Anything goes — a button, a mark, a number.
-- `color` is `var(--primary)` by default, so the ring follows your theme preset and the colour picker above with no prop. Pass any CSS colour to pin it.
+Plain, disc, soft, solid and aura surfaces, and a two-ring badge. Hover one: the centre button grows to fill the circle and the ring text blurs over to the contrasting ink.
 
 ```tsx
-import { Play } from "lucide-react";
+import { PlayIcon, ArrowUpRightIcon } from "@/components/custom/ui/animated-icons";
 import { CircularText } from "@/components/custom/blocks/CircularTextBlock";
 
-export default function VideoBadge() {
-  return (
-    // The ring is `var(--primary)` by default; the button uses the same tokens,
-    // so both follow the theme.
-    <CircularText text="Learn about us through this video" size={128} speed={20}>
-      <span className="grid size-11 place-items-center rounded-full bg-primary text-primary-foreground">
-        <Play size={14} className="ml-0.5 fill-current" />
-      </span>
-    </CircularText>
-  );
-}
-```
-
-## Stamps
-
-Two marks with their own separators, one with the inner ring — the first puts the theme colour on the ring, the second on the centre dot.
-
-- `innerRing` draws a hairline circle just inside the text, the way a rubber stamp has an edge.
-- `fontSize` and `tracking` size the ring text in units of a 100-wide circle — near enough percent of `size` — so the same values look the same at any size.
-
-```tsx
-import { CircularText } from "@/components/custom/blocks/CircularTextBlock";
-
-export default function Stamp() {
+export default function Badges() {
   return (
     <>
-      {/* Ring in the theme colour, mark in ink. */}
-      <CircularText text="Est. 2021" separator=" ✦ " size={140} fontSize={10} innerRing>
-        <span className="font-serif text-3xl italic text-foreground">tz</span>
+      {/* Bare ring: the colour is the theme's primary by default. */}
+      <CircularText text="Learn about us through this video" size={144}>
+        <button type="button" aria-label="Play video" className="grid size-12 place-items-center rounded-full bg-primary text-primary-foreground">
+          <PlayIcon className="ml-0.5 size-4 fill-current" />
+        </button>
       </CircularText>
-      {/* The other way round: ring in ink, dot in the theme colour. */}
-      <CircularText text="Open studio" size={110} fontSize={11} tracking={0.22} color="currentColor" className="text-foreground">
-        <span className="size-3 rounded-full bg-primary" />
+
+      {/* On a soft white disc, wrapped in a link. */}
+      <a href="/work" className="group rounded-full">
+        <CircularText variant="disc" text="See the work" size={144}>
+          <span className="grid size-12 place-items-center rounded-full bg-primary text-primary-foreground transition-transform duration-700 group-hover:scale-110">
+            <ArrowUpRightIcon className="size-5" />
+          </span>
+        </CircularText>
+      </a>
+
+      {/* A second ring turning the other way. */}
+      <CircularText variant="soft" text="Avara UI studio" innerText="Design · Build · Ship" size={144} />
+
+      {/* Hover floods the badge from the centre. The centre chip is bg-primary, so it merges with the flood. */}
+      <CircularText hover="fill" text="Book a call" size={144}>
+        <span className="grid size-12 place-items-center rounded-full bg-primary text-primary-foreground">
+          <ArrowUpRightIcon className="size-5" />
+        </span>
       </CircularText>
     </>
   );
 }
 ```
 
-## As a link
-
-Wrapped in an anchor, with the centre reacting to hover through a Tailwind group.
-
-- Set `color="currentColor"` and the ring takes the text colour of its parent — `text-primary` on the anchor here — so it follows the theme, a link's hover and dark-mode ink together.
-- `direction="counterclockwise"` turns the other way; `speed={0}` stops it.
-
-```tsx
-import { ArrowUpRight } from "lucide-react";
-import { CircularText } from "@/components/custom/blocks/CircularTextBlock";
-
-export default function SeeTheWork() {
-  return (
-    // `currentColor` takes the anchor's ink — `text-primary` here — so the
-    // ring, the border and the arrow all follow the theme.
-    <a href="/work" className="group rounded-full text-primary outline-none focus-visible:ring-2 focus-visible:ring-primary/50">
-      <CircularText text="See the work" size={128} color="currentColor">
-        <span className="grid size-12 place-items-center rounded-full border border-current transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-          <ArrowUpRight size={18} />
-        </span>
-      </CircularText>
-    </a>
-  );
-}
-```
-
 ## About Shadcn Circular Text
 
-**What it is.** **Shadcn Circular Text** (`CircularText`) sets text along a rotating SVG `textPath` circle around any centered `children` mark, play button, or icon link.
+**What it is.** **Shadcn Circular Text** (`CircularText`) sets text along a rotating SVG `textPath` circle around any centered `children` mark, play button, or icon link. `variant` picks what the ring sits on: `plain`, `disc`, `soft`, `solid` or `aura`. `hover="fill"` grows a disc out of the centre until it fills the ring.
 
-**How it is built.** The ring is an SVG `textPath` that spins with a Tailwind `animate-[spin_...]` class, so the project needs Tailwind and nothing else: the item has no npm dependencies. Short phrases repeat automatically around the ring with `separator`, screen readers read a single `sr-only` copy rather than individual characters, and rotation stops under `prefers-reduced-motion` (or when `speed={0}`).
+**How it is built.** The ring is an SVG `textPath` that spins with a Tailwind `animate-[spin_...]` class, so the project needs Tailwind and nothing else: the item has no npm dependencies. Surfaces are lit by shadow and tone, never outlined, and the badge blurs in on mount. The hover fill swaps the ring ink with a blur crossfade of two rings, never a colour transition. Short phrases repeat automatically around the ring with `separator`, screen readers read a single `sr-only` copy rather than individual characters, and rotation stops under `prefers-reduced-motion` (or when `speed={0}`).
 
 **When to use it.** Use it for hero video badges, studio stamps, rotating CTA buttons, and editorial decorative seals.
 
@@ -116,6 +78,7 @@ export default function SeeTheWork() {
 
 - Hero video badges, studio stamps
 - Rotating CTA buttons, editorial decorative seals
+- Glowing scroll cues and highlight badges (`variant="aura"`)
 
 **When not to use**
 
@@ -124,9 +87,11 @@ export default function SeeTheWork() {
 
 **Agent notes**
 
-- `CircularText` is a named export (also the default) of `@/components/custom/blocks/CircularTextBlock`. It accepts `text`, `separator`, `repeat`, `size`, `fontSize`, `tracking`, `speed`, `direction` (`"clockwise" | "counterclockwise"`), `radius`, `innerRing`, and `color` (defaults to `var(--primary)`), plus standard `div` props such as `className`.
+- `CircularText` is a named export (also the default) of `@/components/custom/blocks/CircularTextBlock`. It accepts `text`, `separator`, `repeat`, `variant` (`"plain" | "disc" | "soft" | "solid" | "aura"`), `innerText`, `hover` (`"none" | "fill"`), `size`, `fontSize`, `tracking`, `speed`, `direction` (`"clockwise" | "counterclockwise"`), `radius`, `innerRing`, `reveal`, `delay`, and `color` (follows the variant), plus standard `div` props such as `className`.
 - `fontSize` and `tracking` are relative to the ring, not pixels, so the same values look the same at any `size`.
 - Keep `text` short. About 30 characters, separator included, fit one turn at the defaults, and anything past the end of the path is not drawn.
+- With `hover="fill"`, give the centre its own `bg-primary` chip (`bg-primary-foreground text-primary` on `solid`) so it merges with the flood, and style it with `group-hover/ct:` classes. Keep colours still and move things instead (roll an icon out and in).
+- `aura` lets a soft glow spill about 8px past `size`, so leave a little room around it. `solid` puts the ring text in `--primary-foreground`, so give its centre `bg-primary-foreground text-primary`.
 - Pass `color="currentColor"` inside an anchor or `group` link so the ring inherits hover and focus ink colors.
 - Accessible by default via an `sr-only` text copy and `prefers-reduced-motion` pause.
 
@@ -137,13 +102,17 @@ export default function SeeTheWork() {
 | `text` | `string` | Required | The words on the ring. |
 | `separator` | `string` | `" · "` | Placed between repeats of `text`. |
 | `repeat` | `number` | fill | How many times the text goes round. Unset, enough repeats to fill the circumference. |
+| `variant` | `"plain" \| "disc" \| "soft" \| "solid" \| "aura"` | `"plain"` | What the ring sits on: nothing, a white disc, a gray well, a theme-colour disc or a white disc with a slow primary glow. |
+| `innerText` | `string` | — | Words for a smaller second ring that turns the other way. |
 | `size` | `number` | `128` | Outer size in pixels. |
 | `speed` | `number` | `22` | Seconds per full turn; `0` holds still. |
 | `direction` | `"clockwise" \| "counterclockwise"` | `"clockwise"` | Which way it turns. |
 | `fontSize`, `tracking` | `number` | `9.5`, `0.18` | Ring text size (units of a 100-wide circle) and letter spacing (em). |
-| `color` | `string` | `var(--primary)` | Ring text colour. `"currentColor"` follows the parent's text. |
+| `color` | `string` | by variant | Ring text colour: `var(--primary)` on `plain`, foreground on discs and aura, `--primary-foreground` on `solid`. `"currentColor"` follows the parent's text. |
 | `radius` | `number` | `38` | Radius of the text path, out of 50. |
 | `innerRing` | `boolean` | `false` | A hairline circle just inside the text. |
+| `hover` | `"none" \| "fill"` | `"none"` | `"fill"` floods the badge from the centre on hover or focus; the ring text blurs over to the contrasting ink. |
+| `reveal`, `delay` | `boolean`, `number` | `true`, `0` | Blur in on mount (ring first, centre just after), and milliseconds to wait first so several can stagger. |
 | `children` | `ReactNode` | — | What sits in the middle. |
 
 ## Works with other components
@@ -153,7 +122,7 @@ export default function SeeTheWork() {
 
 ## How do I make the ring inherit its parent link's hover color?
 
-Pass `color="currentColor"` so the ring text takes the colour of the nearest text-colour ancestor, such as an anchor with `text-primary`. Change that ancestor's colour on hover or focus and the ring follows. The default, `var(--primary)`, follows your theme preset but not the link's own hover state.
+Pass `color="currentColor"` so the ring text takes the colour of the nearest text-colour ancestor, such as an anchor with `text-primary`. Change that ancestor's colour on hover or focus and the ring follows. The default on `plain`, `var(--primary)`, follows your theme preset but not the link's own hover state.
 
 ## How do I put a button or icon in the middle of CircularText?
 
@@ -161,7 +130,7 @@ Pass it as `children`. It is centred in the ring, and the SVG is `aria-hidden`, 
 
 ## How do I control how often the text repeats around the ring?
 
-Leave `repeat` unset and `CircularText` fits as many copies of `text` plus `separator` as the circumference allows, estimated from `fontSize` and `tracking`. Pass `repeat` to force an exact count. `separator` defaults to ` · `, and `radius` (out of 50) moves the text path inward or outward.
+Leave `repeat` unset and `CircularText` picks the whole number of copies of `text` plus `separator` closest to the circumference, estimated from `fontSize` and `tracking`, then adjusts the spacing so the line closes the circle. Pass `repeat` to force an exact count. `separator` defaults to ` · `, and `radius` (out of 50) moves the text path inward or outward.
 
 ## How do I resize CircularText and its lettering?
 

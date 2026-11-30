@@ -2,15 +2,16 @@
 
 import { cn } from "@/lib/utils";
 import {
-  ArrowRight,
-  Minus,
-  Plus,
-  ShoppingBag,
-  ShoppingCart,
-  Trash2,
-  X,
-} from "lucide-react";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+  ArrowRightIcon,
+  CheckIcon,
+  MinusIcon,
+  PlusIcon,
+  ShoppingBagIcon,
+  Trash2Icon,
+  XIcon,
+} from "@/components/custom/ui/animated-icons";
+import { blurIn, useSwapBlur } from "@/lib/animate";
+import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
 import { getThemeStyles } from "./cart-theme";
 
 /**
@@ -46,6 +47,9 @@ const ELASTIC_OUT_04 =
 const BOUNCE_OUT =
   "linear(0, .0018 1.563%, .0074 3.125%, .0166 4.688%, .0295 6.25%, .0462 7.813%, .0665 9.375%, .0905 10.938%, .1182 12.5%, .1496 14.063%, .1846 15.625%, .2234 17.188%, .2659 18.75%, .312 20.313%, .3619 21.875%, .4154 23.438%, .4727 25%, .5279 26.42%, .5862 27.841%, .6475 29.261%, .7119 30.682%, .7794 32.102%, .8499 33.523%, .9234 34.943%, 1 36.364%, .9697 37.5%, .9313 39.063%, .8965 40.625%, .8655 42.188%, .8381 43.75%, .8145 45.313%, .7945 46.875%, .7782 48.438%, .7656 50%, .7567 51.563%, .7515 53.125%, .75 54.688%, .7522 56.25%, .7581 57.813%, .7676 59.375%, .7809 60.938%, .7979 62.5%, .8336 65.057%, .8792 67.614%, .9346 70.17%, 1 72.727%, .9727 75%, .9584 76.563%, .9478 78.125%, .9409 79.688%, .9377 81.25%, .9382 82.813%, .9424 84.375%, .9503 85.938%, .9619 87.5%, .9788 89.205%, 1 90.909%, .9883 93.182%, .9844 95.455%, .9883 97.727%, 1)";
 
+/** Every duration and delay in this file is divided by this: 1.5 plays 50% faster. */
+const SPEED = 1.5;
+
 /** Every animation still attached to an element, so a new gesture can kill them. */
 const liveAnimations = new WeakMap<Element, Set<Animation>>();
 
@@ -55,7 +59,11 @@ function play(
   options: KeyframeAnimationOptions,
 ): Animation | null {
   if (!el || typeof el.animate !== "function") return null;
-  const animation = el.animate(keyframes, options);
+  const animation = el.animate(keyframes, {
+    ...options,
+    duration: typeof options.duration === "number" ? options.duration / SPEED : options.duration,
+    delay: (options.delay ?? 0) / SPEED,
+  });
   const live = liveAnimations.get(el) ?? new Set<Animation>();
   liveAnimations.set(el, live);
   live.add(animation);
@@ -94,7 +102,11 @@ function tweenTo(
   const from = options.from ?? readStyle(el, Object.keys(to));
   killAnimationsOf([el]);
   for (const [property, value] of Object.entries(to)) el.style.setProperty(property, value);
-  return play(el, [from, to], { duration: options.duration * 1000, easing: options.easing });
+  // Reduced motion keeps the state change and drops the travel.
+  return play(el, [from, to], {
+    duration: prefersReducedMotion() ? 0 : options.duration * 1000,
+    easing: options.easing,
+  });
 }
 
 export type CartColor = "indigo" | "rose" | "emerald" | "zinc" | (string & {});
@@ -107,117 +119,432 @@ export interface CartItem {
   quantity: number;
   size?: string;
   color?: string;
-  gradient: string;
+  /** Tailwind gradient classes for the product tile, used when there is no `image`. */
+  gradient?: string;
+  /** Product photo URL, shown on the soft gray tile. */
+  image?: string;
+  /** CSS colour for the dot beside `color`. */
+  swatch?: string;
 }
 
-const ItemRow = ({
+// ==========================================
+// SURFACES — lit by shadow and tone, never outlined (DESIGN.md)
+// ==========================================
+const WELL = "bg-[#F7F7F6] dark:bg-background/50";
+const WELL_HOVER = "hover:bg-[#EFEFED] dark:hover:bg-background/70";
+const CARD =
+  "bg-card ring-1 ring-[#F7F7F6] dark:ring-border/60 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]";
+const SURFACE_SHADOW =
+  "shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]";
+const RAISED = "shadow-[0_24px_48px_-24px_rgb(0_0_0/0.28)]";
+/** Colour and margin ease for 500 ms on Soft settle; the press itself is quicker. */
+const SETTLE_PRESS =
+  "[transition:background-color_500ms_cubic-bezier(0.22,1,0.36,1),color_500ms_cubic-bezier(0.22,1,0.36,1),opacity_500ms_cubic-bezier(0.22,1,0.36,1),scale_200ms_cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none active:scale-95";
+const FOCUS =
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+
+const money = (value: number) => `$${value.toFixed(2)}`;
+
+/**
+ * Content leaves the way it arrives: blurred and fading, while the row folds
+ * away so the rows below settle into the gap. Calls `done` when it is over.
+ */
+function collapse(el: HTMLElement | null, done: () => void) {
+  if (!el || prefersReducedMotion() || typeof el.animate !== "function") return done();
+  const pad = parseFloat(getComputedStyle(el).paddingBottom) || 0;
+  el.style.overflow = "hidden";
+  const animation = play(
+    el,
+    [
+      { height: `${el.offsetHeight}px`, paddingBottom: `${pad}px`, opacity: 1, filter: "blur(0px)" },
+      { height: "0px", paddingBottom: "0px", opacity: 0, filter: "blur(6px)" },
+    ],
+    { duration: 400, easing: POWER3_OUT, fill: "forwards" },
+  );
+  if (!animation) return done();
+  animation.addEventListener("finish", done);
+}
+
+/**
+ * Order of arrival: groups top to bottom, 60 ms apart, and inside each group
+ * every `[data-reveal]` part left to right, 55 ms apart.
+ */
+function revealGroups(groups: ArrayLike<Element>, delay: number) {
+  Array.from(groups).forEach((group, index) => {
+    const parts = Array.from(group.querySelectorAll<HTMLElement>("[data-reveal]"));
+    blurIn(parts, 55, delay + index * 60, SPEED);
+  });
+}
+const revealIn = (root: Element | null, delay: number) => {
+  if (root) revealGroups(root.querySelectorAll("[data-reveal-group]"), delay);
+};
+
+function ItemRow({
   item,
+  selected,
+  onSelect,
   updateQty,
   removeItem,
+  theme,
 }: {
   item: CartItem;
+  selected: boolean;
+  onSelect: (id: string) => void;
   updateQty: (id: string, delta: number) => void;
   removeItem: (id: string) => void;
   theme: Record<string, string>;
-}) => (
-  <div className="flex gap-4 py-4 border-b border-border">
+}) {
+  const rowRef = useRef<HTMLDivElement>(null);
+  const leaving = useRef(false);
+  useSwapBlur(rowRef, item.quantity, 0, SPEED);
+
+  const remove = () => {
+    if (leaving.current) return;
+    leaving.current = true;
+    collapse(rowRef.current, () => removeItem(item.id));
+  };
+
+  return (
     <div
-      className={cn(
-        "w-20 h-24 rounded-lg bg-gradient-to-br shrink-0 shadow-inner",
-        item.gradient,
-      )}
-    />
-    <div className="flex flex-col flex-1 justify-between">
-      <div className="flex justify-between items-start gap-2">
-        <div>
-          <h4 className="text-sm font-semibold text-foreground leading-tight">
-            {item.name}
-          </h4>
-          <p className="text-xs text-muted-foreground mt-1">
-            {item.color} | Size: {item.size}
-          </p>
-        </div>
-        <span className="text-sm font-semibold text-foreground shrink-0">
-          ${(item.price * item.quantity).toFixed(2)}
-        </span>
-      </div>
-      <div className="flex items-center justify-between mt-3">
-        <div className="flex items-center bg-muted border border-border rounded-md p-0.5">
-          <button
-            onClick={() => updateQty(item.id, -1)}
-            className="w-6 h-6 flex items-center justify-center rounded text-muted-foreground hover:bg-card hover:text-foreground transition-colors active:scale-95"
-          >
-            <Minus size={14} strokeWidth={2.5} />
-          </button>
-          <span className="w-6 text-center text-xs font-semibold select-none">
-            {item.quantity}
-          </span>
-          <button
-            onClick={() => updateQty(item.id, 1)}
-            className="w-6 h-6 flex items-center justify-center rounded text-muted-foreground hover:bg-card hover:text-foreground transition-colors active:scale-95"
-          >
-            <Plus size={14} strokeWidth={2.5} />
-          </button>
-        </div>
-        <button
-          onClick={() => removeItem(item.id)}
-          className="text-muted-foreground hover:text-red-500 transition-colors p-1"
+      ref={rowRef}
+      data-reveal-group=""
+      data-item-id={item.id}
+      // A container query, not a media query: the row stacks (photo on top,
+      // details below) whenever the cart is narrow, in a drawer or on a phone.
+      className="@container relative flex items-center gap-3 pb-3"
+    >
+      <button
+        type="button"
+        role="checkbox"
+        aria-checked={selected}
+        aria-label={`Select ${item.name}`}
+        onClick={() => onSelect(item.id)}
+        data-reveal=""
+        className={cn(
+          "absolute left-5 top-5 z-10 flex size-6 shrink-0 items-center justify-center rounded-lg @[24rem]:static @[24rem]:z-auto",
+          SETTLE_PRESS,
+          FOCUS,
+          selected
+            ? "bg-foreground text-background"
+            : cn("bg-card text-transparent hover:bg-muted/50", SURFACE_SHADOW),
+        )}
+      >
+        {selected && <CheckIcon size={14} strokeWidth={3} animateOnMount />}
+      </button>
+
+      <div
+        className={cn(
+          "flex min-w-0 flex-1 flex-col gap-3 rounded-[1.75rem] p-3 @[24rem]:flex-row",
+          CARD,
+        )}
+      >
+        <div
+          data-reveal=""
+          className={cn(
+            "relative aspect-[16/10] w-full shrink-0 overflow-hidden rounded-[1.25rem] @[24rem]:aspect-auto @[24rem]:w-24 @[24rem]:self-stretch",
+            WELL,
+          )}
         >
-          <Trash2 size={16} />
-        </button>
+          {item.image ? (
+            <img src={item.image} alt={item.name} className="size-full object-cover" />
+          ) : (
+            <div
+              aria-hidden="true"
+              className={cn(
+                "absolute inset-3 rounded-xl bg-gradient-to-br shadow-inner",
+                item.gradient ?? "from-zinc-300 to-zinc-500",
+              )}
+            />
+          )}
+        </div>
+
+        <div className="flex min-w-0 flex-1 flex-col justify-between gap-2 px-1 @[24rem]:gap-1.5 @[24rem]:p-0">
+          <div className="flex items-start justify-between gap-2">
+            <h4
+              data-reveal=""
+              className="truncate text-sm font-semibold leading-tight text-foreground"
+            >
+              {item.name}
+            </h4>
+            <button
+              type="button"
+              onClick={remove}
+              aria-label={`Remove ${item.name}`}
+              data-reveal=""
+              className={cn(
+                "flex size-8 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:text-destructive",
+                WELL,
+                WELL_HOVER,
+                SETTLE_PRESS,
+                FOCUS,
+              )}
+            >
+              <Trash2Icon size={15} />
+            </button>
+          </div>
+
+          {(item.size || item.color) && (
+            <div className="flex flex-wrap gap-1.5">
+              {item.size && (
+                <span
+                  data-reveal=""
+                  className={cn(
+                    "rounded-full px-2.5 py-1 text-xs text-muted-foreground",
+                    WELL,
+                  )}
+                >
+                  Size {item.size}
+                </span>
+              )}
+              {item.color && (
+                <span
+                  data-reveal=""
+                  className={cn(
+                    "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs text-muted-foreground",
+                    WELL,
+                  )}
+                >
+                  <span
+                    aria-hidden="true"
+                    className={cn("size-2 rounded-full", !item.swatch && "bg-muted-foreground/40")}
+                    style={item.swatch ? { backgroundColor: item.swatch } : undefined}
+                  />
+                  {item.color}
+                </span>
+              )}
+            </div>
+          )}
+
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+            <div data-reveal="" className="flex items-center gap-1">
+              <button
+                type="button"
+                onClick={() => updateQty(item.id, -1)}
+                disabled={item.quantity <= 1}
+                aria-label={`Decrease quantity of ${item.name}`}
+                className={cn(
+                  "flex size-8 items-center justify-center rounded-full text-foreground disabled:pointer-events-none disabled:opacity-55",
+                  WELL,
+                  WELL_HOVER,
+                  SETTLE_PRESS,
+                  FOCUS,
+                )}
+              >
+                <MinusIcon size={14} strokeWidth={2.5} />
+              </button>
+              <span
+                data-swap=""
+                aria-live="polite"
+                className="inline-block w-7 select-none text-center text-sm font-semibold tabular-nums text-foreground"
+              >
+                {item.quantity}
+              </span>
+              <button
+                type="button"
+                onClick={() => updateQty(item.id, 1)}
+                aria-label={`Increase quantity of ${item.name}`}
+                className={cn(
+                  "flex size-8 items-center justify-center rounded-full",
+                  theme.bg,
+                  SETTLE_PRESS,
+                  FOCUS,
+                )}
+              >
+                <PlusIcon size={14} strokeWidth={2.5} />
+              </button>
+            </div>
+            <span data-reveal="" className="text-xs text-muted-foreground">
+              Total{" "}
+              <span
+                data-swap=""
+                className="inline-block text-sm font-semibold tabular-nums text-foreground"
+              >
+                {money(item.price * item.quantity)}
+              </span>
+            </span>
+          </div>
+        </div>
       </div>
     </div>
-  </div>
-);
+  );
+}
 
-const Summary = ({
-  subtotal,
+function CartHeader({
+  count,
+  hasItems,
+  onClear,
+  onClose,
+  closeRef,
   theme,
   isPage = false,
 }: {
-  subtotal: number;
+  count: number;
+  hasItems: boolean;
+  onClear: () => void;
+  onClose?: () => void;
+  closeRef?: RefObject<HTMLButtonElement | null>;
   theme: Record<string, string>;
   isPage?: boolean;
-}) => (
-  <div
-    className={cn(
-      "flex flex-col gap-3",
-      isPage
-        ? "p-6 sm:p-8 bg-muted rounded-2xl border border-border"
-        : "",
-    )}
-  >
-    <div className="flex justify-between text-sm text-muted-foreground">
-      <span>Subtotal</span>
-      <span className="font-medium text-foreground">
-        ${subtotal.toFixed(2)}
-      </span>
+}) {
+  const Heading = isPage ? "h2" : "h3";
+  return (
+    <div data-reveal-group="" className="flex items-center justify-between gap-3">
+      <div className="flex items-center gap-2.5">
+        <Heading
+          data-reveal=""
+          className={cn(
+            "font-semibold text-foreground",
+            isPage ? "text-3xl" : "text-xl",
+          )}
+        >
+          Cart
+        </Heading>
+        <span
+          data-reveal=""
+          className={cn(
+            "rounded-full px-2.5 py-1 text-xs font-medium text-muted-foreground",
+            WELL,
+          )}
+        >
+          {count} {count === 1 ? "item" : "items"}
+        </span>
+      </div>
+      <div className="flex items-center gap-2">
+        {hasItems && (
+          <button
+            type="button"
+            onClick={onClear}
+            data-reveal=""
+            className={cn(
+              "inline-flex h-9 items-center gap-1.5 rounded-full bg-card px-4 text-sm font-medium hover:bg-muted/50",
+              theme.text,
+              SURFACE_SHADOW,
+              SETTLE_PRESS,
+              FOCUS,
+            )}
+          >
+            <Trash2Icon size={14} />
+            Delete all
+          </button>
+        )}
+        {onClose && (
+          <button
+            ref={closeRef}
+            type="button"
+            onClick={onClose}
+            aria-label="Close cart"
+            data-reveal=""
+            className={cn(
+              "flex size-9 items-center justify-center rounded-full text-muted-foreground hover:text-foreground",
+              WELL,
+              WELL_HOVER,
+              SETTLE_PRESS,
+              FOCUS,
+            )}
+          >
+            <XIcon size={16} />
+          </button>
+        )}
+      </div>
     </div>
-    <div className="flex justify-between text-sm text-muted-foreground">
-      <span>Shipping</span>
-      <span className="font-medium text-foreground">
-        Calculated at checkout
-      </span>
-    </div>
-    <div className="border-t border-border my-1" />
-    <div className="flex justify-between items-end mb-4">
-      <span className="text-base font-semibold text-foreground">
-        Total
-      </span>
-      <span className="text-2xl font-bold text-foreground">
-        ${subtotal.toFixed(2)}
-      </span>
-    </div>
-    <button
+  );
+}
+
+function EmptyState({ theme, isPage = false }: { theme: Record<string, string>; isPage?: boolean }) {
+  return (
+    <div
+      data-reveal-group=""
+      data-empty=""
       className={cn(
-        "w-full py-4 rounded-xl font-semibold flex items-center justify-center gap-2 transition-all active:scale-[0.98] shadow-md hover:shadow-lg",
-        theme.bg,
+        "flex flex-col items-center justify-center gap-3 text-center",
+        isPage ? cn("rounded-[1.75rem] py-24", CARD) : "h-full py-16",
       )}
     >
-      Proceed to Checkout <ArrowRight size={18} />
-    </button>
-  </div>
-);
+      <div
+        data-reveal=""
+        className={cn(
+          "flex size-16 items-center justify-center rounded-full text-muted-foreground",
+          WELL,
+        )}
+      >
+        <ShoppingBagIcon size={26} animated={false} />
+      </div>
+      <p data-reveal="" className="text-sm text-muted-foreground">
+        Your cart is empty.
+      </p>
+      {isPage && (
+        <button
+          type="button"
+          data-reveal=""
+          className={cn(
+            "mt-2 inline-flex h-11 items-center rounded-full px-6 text-sm font-semibold",
+            theme.bg,
+            SETTLE_PRESS,
+            FOCUS,
+          )}
+        >
+          Continue Shopping
+        </button>
+      )}
+    </div>
+  );
+}
+
+function Summary({
+  subtotal,
+  count,
+  theme,
+}: {
+  subtotal: number;
+  /** Units in the checked rows. */
+  count: number;
+  theme: Record<string, string>;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  useSwapBlur(ref, subtotal, 0, SPEED);
+
+  return (
+    <div ref={ref} data-reveal-group="" className={cn("flex flex-col gap-4 rounded-[1.75rem] p-5", CARD)}>
+      <div data-reveal="" className="flex justify-between text-sm text-muted-foreground">
+        <span>
+          Subtotal · {count} {count === 1 ? "item" : "items"}
+        </span>
+        <span data-swap="" className="inline-block font-medium tabular-nums text-foreground">
+          {money(subtotal)}
+        </span>
+      </div>
+      <div data-reveal="" className="flex justify-between text-sm text-muted-foreground">
+        <span>Shipping</span>
+        <span className="font-medium text-foreground">Calculated at checkout</span>
+      </div>
+      <div
+        data-reveal=""
+        className={cn("flex items-end justify-between rounded-[1.25rem] p-4", WELL)}
+      >
+        <span className="text-sm font-medium text-muted-foreground">Total</span>
+        <span
+          data-swap=""
+          className="inline-block text-2xl font-semibold tabular-nums text-foreground"
+        >
+          {money(subtotal)}
+        </span>
+      </div>
+      <button
+        type="button"
+        disabled={count === 0}
+        data-reveal=""
+        className={cn(
+          "flex h-12 w-full items-center justify-center gap-2 rounded-full text-sm font-semibold disabled:pointer-events-none disabled:opacity-55",
+          theme.bg,
+          SETTLE_PRESS,
+          FOCUS,
+        )}
+      >
+        Proceed to Checkout <ArrowRightIcon size={18} />
+      </button>
+    </div>
+  );
+}
 
 /**
  * Every trigger animation below is decoration layered on a plain button: each
@@ -429,14 +756,17 @@ function TriggerButton({
         totalItems === 1 ? "" : "s"
       }`}
       className={cn(
-        "relative flex items-center justify-center p-3 rounded-full bg-card border border-border shadow-sm hover:shadow-md text-foreground will-change-transform",
+        "relative flex items-center justify-center rounded-full bg-card p-3 text-foreground will-change-transform",
+        SURFACE_SHADOW,
+        "hover:shadow-[0_24px_48px_-24px_rgb(0_0_0/0.28)]",
+        FOCUS,
         // Scale belongs to the press animation here - a CSS transition on it
         // would fight the spring and flatten it.
-        "transition-[background-color,box-shadow,border-color] duration-200",
+        "transition-[background-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
         // The only press feedback a reduced-motion user gets, since playPress
         // opts out for them.
         "active:bg-muted",
-        isOpen && "bg-muted",
+        isOpen && WELL,
       )}
     >
       <span
@@ -448,13 +778,13 @@ function TriggerButton({
         )}
       />
       <span ref={iconRef} className="block will-change-transform">
-        <ShoppingBag size={22} />
+        <ShoppingBagIcon size={22} animated={false} />
       </span>
       {totalItems > 0 && (
         <span
           ref={badgeRef}
           className={cn(
-            "absolute -top-1 -right-1 w-5 h-5 flex items-center justify-center text-[10px] font-semibold rounded-full shadow-sm",
+            "absolute -top-1 -right-1 w-5 h-5 flex items-center justify-center text-[10px] font-semibold rounded-full ring-2 ring-card",
             themeBg,
           )}
         >
@@ -467,8 +797,10 @@ function TriggerButton({
 
 export function CartBlock({
   initialItems = [],
+  items: controlledItems,
+  onItemsChange,
   type = "drawer",
-  color = "primary",
+  color = "default",
 }: {
   /**
    * Items the cart starts with. Own this list in the parent - the component
@@ -476,6 +808,14 @@ export function CartBlock({
    * shows its empty state.
    */
   initialItems?: readonly CartItem[];
+  /**
+   * Own the cart from the parent: pass the list here and update it from
+   * `onItemsChange`. This is how an "Add to cart" button elsewhere on the page
+   * feeds the cart. Leave it out and the cart keeps its own list.
+   */
+  items?: readonly CartItem[];
+  /** Called with the new list after a quantity change, a removal or Delete all. */
+  onItemsChange?: (items: CartItem[]) => void;
   type?: CartType;
   color?: CartColor;
 }) {
@@ -486,7 +826,22 @@ export function CartBlock({
    * the exit tween's onComplete, so the two can never disagree.
    */
   const [isLayerMounted, setIsLayerMounted] = useState(false);
-  const [items, setItems] = useState<CartItem[]>(() => [...initialItems]);
+  const [ownItems, setOwnItems] = useState<CartItem[]>(() => [...initialItems]);
+  const items = controlledItems ?? ownItems;
+  // Edits made after an animation (a row folding away) must start from the
+  // list as it is then, not as it was when the button was pressed.
+  const itemsRef = useRef<readonly CartItem[]>(items);
+  useIsomorphicLayoutEffect(() => {
+    itemsRef.current = items;
+  });
+  const setItems = (update: (current: readonly CartItem[]) => CartItem[]) => {
+    const next = update(itemsRef.current);
+    itemsRef.current = next;
+    if (controlledItems === undefined) setOwnItems(next);
+    onItemsChange?.(next);
+  };
+  /** Rows the shopper un-checked. Everything starts checked, so new rows count too. */
+  const [unchecked, setUnchecked] = useState<ReadonlySet<string>>(() => new Set());
   const { theme, style } = getThemeStyles(color);
 
   const openCart = () => {
@@ -497,27 +852,36 @@ export function CartBlock({
 
   const containerRef = useRef<HTMLDivElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const triggerRef = useRef<HTMLDivElement>(null);
 
-  const subtotal = items.reduce(
-    (acc, item) => acc + item.price * item.quantity,
-    0,
-  );
+  const checked = items.filter((item) => !unchecked.has(item.id));
+  const subtotal = checked.reduce((acc, item) => acc + item.price * item.quantity, 0);
+  const checkedCount = checked.reduce((acc, item) => acc + item.quantity, 0);
   const totalItems = items.reduce((acc, item) => acc + item.quantity, 0);
+  const isEmpty = items.length === 0;
 
-  const updateQty = (id: string, delta: number) => {
-    setItems(
-      items.map((item) => {
-        if (item.id === id) {
-          const newQty = item.quantity + delta;
-          return newQty > 0 ? { ...item, quantity: newQty } : item;
-        }
-        return item;
-      }),
+  const updateQty = (id: string, delta: number) =>
+    setItems((current) =>
+      current.map((item) =>
+        item.id === id && item.quantity + delta > 0
+          ? { ...item, quantity: item.quantity + delta }
+          : item,
+      ),
     );
-  };
 
   const removeItem = (id: string) =>
-    setItems(items.filter((item) => item.id !== id));
+    setItems((current) => current.filter((item) => item.id !== id));
+
+  const toggleChecked = (id: string) =>
+    setUnchecked((current) => {
+      const next = new Set(current);
+      if (!next.delete(id)) next.add(id);
+      return next;
+    });
+
+  const clearAll = () => collapse(listRef.current, () => setItems(() => []));
 
   // --- ANIMATION ---
   useIsomorphicLayoutEffect(() => {
@@ -546,6 +910,9 @@ export function CartBlock({
             easing: BACK_OUT_1_5,
           },
         );
+      // The content arrives once the panel is on its way, top to bottom.
+      revealIn(el, 180);
+      closeRef.current?.focus({ preventScroll: true });
       return;
     }
 
@@ -566,7 +933,34 @@ export function CartBlock({
       );
     if (exit) exit.addEventListener("finish", unmountLayer);
     else if (type === "drawer" || type === "modal") unmountLayer();
+    triggerRef.current?.querySelector("button")?.focus({ preventScroll: true });
   }, [isOpen, isLayerMounted, type]);
+
+  // The page has no panel to wait for: it introduces itself once, on mount.
+  useIsomorphicLayoutEffect(() => {
+    if (type === "page") revealIn(containerRef.current, 0);
+  }, [type]);
+
+  // A row added from outside (an "Add to cart" button) arrives like the rest.
+  const seen = useRef(new Set(items.map((item) => item.id)));
+  useIsomorphicLayoutEffect(() => {
+    const root = containerRef.current;
+    const fresh = items.filter((item) => !seen.current.has(item.id));
+    seen.current = new Set(items.map((item) => item.id));
+    if (!root || fresh.length === 0) return;
+    const rows = fresh
+      .map((item) => root.querySelector(`[data-item-id="${CSS.escape(item.id)}"]`))
+      .filter((row): row is Element => row !== null);
+    revealGroups(rows, 120);
+  }, [items]);
+
+  // Emptying the cart swaps the list for the empty state, which arrives the same way.
+  const wasEmpty = useRef(isEmpty);
+  useIsomorphicLayoutEffect(() => {
+    if (isEmpty && !wasEmpty.current && containerRef.current)
+      revealGroups(containerRef.current.querySelectorAll("[data-empty]"), 0);
+    wasEmpty.current = isEmpty;
+  }, [isEmpty]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -577,52 +971,42 @@ export function CartBlock({
     return () => document.removeEventListener("keydown", handleEsc);
   }, [isOpen]);
 
+  const rows = (
+    <div ref={listRef} className="flex flex-col">
+      {items.map((item) => (
+        <ItemRow
+          key={item.id}
+          item={item}
+          selected={!unchecked.has(item.id)}
+          onSelect={toggleChecked}
+          updateQty={updateQty}
+          removeItem={removeItem}
+          theme={theme}
+        />
+      ))}
+    </div>
+  );
+
   if (type === "page") {
     return (
-      <div className="w-full max-w-5xl mx-auto p-4 sm:p-8" style={style}>
-        <div className="flex items-center gap-3 mb-8">
-          <ShoppingCart className={cn("w-8 h-8", theme.text)} />
-          <h2 className="text-3xl font-bold text-foreground">
-            Your Cart
-          </h2>
-          <span className="ml-2 px-3 py-1 rounded-full bg-muted text-sm font-semibold text-muted-foreground">
-            {totalItems} Items
-          </span>
+      <div ref={containerRef} className="mx-auto w-full max-w-5xl p-4 sm:p-8" style={style}>
+        <div className="mb-6">
+          <CartHeader
+            isPage
+            count={totalItems}
+            hasItems={!isEmpty}
+            onClear={clearAll}
+            theme={theme}
+          />
         </div>
 
-        {items.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-24 bg-background border border-border rounded-3xl">
-            <ShoppingBag className="w-16 h-16 text-muted-foreground/40 mb-4" />
-            <h3 className="text-xl font-semibold text-foreground mb-2">
-              Your cart is empty
-            </h3>
-            <button
-              className={cn(
-                "mt-4 px-6 py-3 rounded-xl font-semibold shadow-sm transition-opacity",
-                theme.bg,
-              )}
-            >
-              Continue Shopping
-            </button>
-          </div>
+        {isEmpty ? (
+          <EmptyState isPage theme={theme} />
         ) : (
-          <div className="flex flex-col lg:flex-row gap-8">
-            <div className="flex-1 bg-background border border-border rounded-3xl p-6 sm:p-8 shadow-sm">
-              <h3 className="text-lg font-semibold text-foreground mb-4 border-b border-border pb-4">
-                Order Items
-              </h3>
-              {items.map((item) => (
-                <ItemRow
-                  key={item.id}
-                  item={item}
-                  updateQty={updateQty}
-                  removeItem={removeItem}
-                  theme={theme}
-                />
-              ))}
-            </div>
-            <div className="w-full lg:w-[380px] shrink-0">
-              <Summary subtotal={subtotal} theme={theme} isPage={true} />
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
+            <div className="min-w-0 flex-1">{rows}</div>
+            <div className="w-full shrink-0 lg:sticky lg:top-6 lg:w-[380px]">
+              <Summary subtotal={subtotal} count={checkedCount} theme={theme} />
             </div>
           </div>
         )}
@@ -635,7 +1019,7 @@ export function CartBlock({
       className="w-full flex items-center justify-center relative"
       style={style}
     >
-      <div className="relative z-[90]">
+      <div ref={triggerRef} className="relative z-[90]">
         <TriggerButton
           isOpen={isOpen}
           onToggle={() => (isOpen ? closeCart() : openCart())}
@@ -661,54 +1045,31 @@ export function CartBlock({
           <div
             ref={containerRef}
             className={cn(
-              "relative z-[101] bg-background flex flex-col shadow-2xl pointer-events-auto",
+              "relative z-[101] flex flex-col bg-background pointer-events-auto",
+              RAISED,
               type === "drawer"
-                ? "w-full max-w-md h-[100dvh] border-l border-border"
-                : "w-full max-w-lg max-h-[85vh] rounded-3xl border border-border opacity-0",
+                ? "h-[100dvh] w-full max-w-md"
+                : "max-h-[85vh] w-full max-w-lg overflow-hidden rounded-[1.75rem] opacity-0 ring-1 ring-[#F7F7F6] dark:ring-border/60",
             )}
           >
-            <div className="px-6 py-5 border-b border-border flex items-center justify-between shrink-0">
-              <div className="flex items-center gap-2">
-                <ShoppingBag className={cn("w-5 h-5", theme.text)} />
-                <h3 className="text-lg font-semibold text-foreground">
-                  Shopping Cart
-                </h3>
-                <span className="ml-2 px-2 py-0.5 rounded-full bg-muted text-xs font-semibold text-muted-foreground">
-                  {totalItems}
-                </span>
-              </div>
-              <button
-                onClick={closeCart}
-                className="w-8 h-8 flex items-center justify-center rounded-full bg-muted text-muted-foreground hover:text-foreground transition-colors"
-              >
-                <X size={16} />
-              </button>
+            <div className="shrink-0 px-5 pb-3 pt-5">
+              <CartHeader
+                count={totalItems}
+                hasItems={!isEmpty}
+                onClear={clearAll}
+                onClose={closeCart}
+                closeRef={closeRef}
+                theme={theme}
+              />
             </div>
 
-            <div className="flex-1 overflow-y-auto p-6">
-              {items.length === 0 ? (
-                <div className="h-full flex flex-col items-center justify-center text-muted-foreground space-y-4">
-                  <ShoppingCart size={48} className="opacity-20" />
-                  <p>Your cart is empty.</p>
-                </div>
-              ) : (
-                <div className="flex flex-col">
-                  {items.map((item) => (
-                    <ItemRow
-                      key={item.id}
-                      item={item}
-                      updateQty={updateQty}
-                      removeItem={removeItem}
-                      theme={theme}
-                    />
-                  ))}
-                </div>
-              )}
+            <div className="flex-1 overflow-y-auto px-5 py-2">
+              {isEmpty ? <EmptyState theme={theme} /> : rows}
             </div>
 
-            {items.length > 0 && (
-              <div className="p-6 border-t border-border bg-muted/50 shrink-0">
-                <Summary subtotal={subtotal} theme={theme} />
+            {!isEmpty && (
+              <div className="shrink-0 p-5 pt-2">
+                <Summary subtotal={subtotal} count={checkedCount} theme={theme} />
               </div>
             )}
           </div>

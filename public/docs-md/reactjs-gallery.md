@@ -554,7 +554,7 @@ export default function VideoSphereGalleryExample() {
 
 **When not to use**
 
-- Only a curved 3D arc deck: use [Curved Carousel](https://avaraui.com/docs/reactjs/curved-carousel)
+- Only a curved 3D arc deck: use [Curved Carousel](https://avaraui.com/docs/reactjs/carousel)
 - A continuously cascading image stream: use [Flow Gallery](https://avaraui.com/docs/reactjs/flow-gallery)
 
 **Agent notes**
@@ -674,7 +674,7 @@ All 6 options as live previews: https://avaraui.com/view/gallery
 
 ## Works with other components
 
-- [Curved Carousel](https://avaraui.com/docs/reactjs/curved-carousel) is the standalone 3D arc deck when you only need that one layout.
+- [Curved Carousel](https://avaraui.com/docs/reactjs/carousel) is the standalone 3D arc deck when you only need that one layout.
 - [Flow Gallery](https://avaraui.com/docs/reactjs/flow-gallery) streams images diagonally instead of orbiting them.
 - [Carousel](https://avaraui.com/docs/reactjs/carousel) covers standard hero and thumbnail sliders.
 - [Image Viewer](https://avaraui.com/docs/reactjs/image-viewer) is for product photos with magnifying zoom, thumbnails and a lightbox.

@@ -161,12 +161,12 @@ function Hero({
       {/* The customer, on the left. */}
       <div className="absolute left-[9%] top-[8.5rem] w-[52%]">
         <ChatBubble variant="received">
-          <ChatMessage className="border-0 bg-card px-3 py-2 text-[10px] leading-[1.3] text-card-foreground shadow-sm">
+          <ChatMessage className="bg-card px-3 py-2 text-[10px] leading-[1.3] text-card-foreground shadow-sm dark:bg-card">
             <span className="mb-1 flex items-center gap-1.5">
               <ChatAvatar
                 {...(chat.avatar ? { src: chat.avatar } : {})}
                 fallback={chat.from.slice(0, 1)}
-                className="order-none mt-0 h-4 w-4 bg-muted text-[8px]"
+                className="order-none mt-0 size-4 bg-muted text-[8px] text-muted-foreground"
               />
               <span className="text-[8.5px] font-semibold leading-none">{chat.from}</span>
               {chat.fromRole && <span className="text-[7.5px] leading-none text-current/45">{chat.fromRole}</span>}

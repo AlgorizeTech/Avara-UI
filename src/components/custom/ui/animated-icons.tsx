@@ -309,6 +309,11 @@ export const CheckIcon = defineIcon("Check", "draw", [
   ["path", {"d":"M20 6 9 17l-5-5"}],
 ]);
 
+export const CheckCheckIcon = defineIcon("CheckCheck", "draw", [
+  ["path", {"d":"M18 6 7 17l-5-5"}],
+  ["path", {"d":"m22 10-7.5 7.5L13 16"}],
+]);
+
 export const CheckCircle2Icon = defineIcon("CheckCircle2", "draw", [
   ["circle", {"cx":"12","cy":"12","r":"10"}],
   ["path", {"d":"m16 9-5.5 5.5L8 12"}],
@@ -444,6 +449,13 @@ export const GlobeIcon = defineIcon("Globe", "spinSlow", [
   ["circle", {"cx":"12","cy":"12","r":"10"}],
   ["path", {"d":"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"}],
   ["path", {"d":"M2 12h20"}],
+]);
+
+export const HandIcon = defineIcon("Hand", "wiggle", [
+  ["path", {"d":"M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"}],
+  ["path", {"d":"M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"}],
+  ["path", {"d":"M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"}],
+  ["path", {"d":"M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"}],
 ]);
 
 export const HashIcon = defineIcon("Hash", "pop", [
@@ -714,6 +726,15 @@ export const SmartphoneIcon = defineIcon("Smartphone", "pulse", [
   ["path", {"d":"M12 18h.01"}],
 ]);
 
+export const SmilePlusIcon = defineIcon("SmilePlus", "wiggle", [
+  ["path", {"d":"M13.267 2.08a10 10 0 1 0 8.653 8.653"}],
+  ["path", {"d":"M15 10V9"}],
+  ["path", {"d":"M16 5h6"}],
+  ["path", {"d":"M16.472 15a6 6 0 0 1-8.943 0"}],
+  ["path", {"d":"M19 2v6"}],
+  ["path", {"d":"M9 10V9"}],
+]);
+
 export const SparklesIcon = defineIcon("Sparkles", "pop", [
   ["path", {"d":"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"}],
   ["path", {"d":"M20 2v4"}],
@@ -846,6 +867,12 @@ export const ShoppingCartIcon = defineIcon("ShoppingCart", "nudgeRight", [
   ["circle", {"cx":"8","cy":"20","r":"2"}],
 ]);
 
+export const ShoppingBagIcon = defineIcon("ShoppingBag", "tilt", [
+  ["path", {"d":"M16 10a4 4 0 0 1-8 0"}],
+  ["path", {"d":"M3.103 6.034h17.794"}],
+  ["path", {"d":"M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"}],
+]);
+
 export const EyeIcon = defineIcon("Eye", "pulse", [
   ["path", {"d":"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"}],
   ["circle", {"cx":"12","cy":"12","r":"3"}],
@@ -934,4 +961,30 @@ export const ServerIcon = defineIcon("Server", "pulse", [
   ["rect", {"width":"20","height":"8","x":"2","y":"14","rx":"2","ry":"2"}],
   ["line", {"x1":"6","x2":"6.01","y1":"6","y2":"6"}],
   ["line", {"x1":"6","x2":"6.01","y1":"18","y2":"18"}],
+]);
+
+export const ArrowDownRightIcon = defineIcon("ArrowDownRight", "float", [
+  ["path", {"d":"m7 7 10 10"}],
+  ["path", {"d":"M17 7v10H7"}],
+]);
+
+export const ChartColumnBigIcon = defineIcon("ChartColumnBig", "pulse", [
+  ["path", {"d":"M3 3v16a2 2 0 0 0 2 2h16"}],
+  ["rect", {"x":"15","y":"5","width":"4","height":"12","rx":"1"}],
+  ["rect", {"x":"7","y":"8","width":"4","height":"9","rx":"1"}],
+]);
+
+export const ChartSplineIcon = defineIcon("ChartSpline", "pulse", [
+  ["path", {"d":"M3 3v16a2 2 0 0 0 2 2h16"}],
+  ["path", {"d":"M7 16c.5-2 1.5-7 4-7 2 0 2 3 4 3 2.5 0 4.5-5 5-7"}],
+]);
+
+export const PenLineIcon = defineIcon("PenLine", "tilt", [
+  ["path", {"d":"M13 21h8"}],
+  ["path", {"d":"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"}],
+]);
+
+export const WalletIcon = defineIcon("Wallet", "pop", [
+  ["path", {"d":"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"}],
+  ["path", {"d":"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"}],
 ]);

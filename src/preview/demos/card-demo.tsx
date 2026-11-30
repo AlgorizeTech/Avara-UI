@@ -403,7 +403,7 @@ export default function CardDemo({
   // White, shadowed layouts are shown on the stone stage so their shadow reads.
   if (staged) {
     return (
-      <div className="relative z-10 w-full p-4 md:p-8">
+      <div className="relative z-10 w-full">
         <div
           className={cn(
             "mx-auto flex w-full items-center justify-center rounded-3xl bg-[#F5F5F4] p-4 sm:p-6 md:p-8 dark:bg-transparent",

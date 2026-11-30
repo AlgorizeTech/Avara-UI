@@ -133,12 +133,15 @@ const ARRIVALS: CardStackItem[] = [
 
 /**
  * The deck is white and lit by a shadow, so it sits on the soft stone stage
- * (transparent in dark mode, where the card rests on the page ground).
+ * (transparent in dark mode, where the card rests on the page ground). The
+ * fan is wider, so its stage is too.
  */
-function Stage({ children }: { children: React.ReactNode }) {
+function Stage({ children, wide }: { children: React.ReactNode; wide?: boolean }) {
   return (
-    <div className="w-full p-4 md:p-8">
-      <div className="mx-auto flex w-full max-w-xl justify-center rounded-3xl bg-[#F5F5F4] p-4 sm:p-6 md:p-8 dark:bg-transparent">
+    <div className="w-full">
+      <div
+        className={`mx-auto flex w-full justify-center rounded-3xl bg-[#F5F5F4] p-4 sm:p-6 md:p-8 dark:bg-transparent ${wide ? "max-w-4xl" : "max-w-xl"}`}
+      >
         {children}
       </div>
     </div>
@@ -153,13 +156,26 @@ export default function CardStackDemo({
   showNavigation,
   showHeader,
 }: {
-  example?: "swipe" | "buttons" | "left" | "loop";
+  example?: "swipe" | "buttons" | "left" | "loop" | "fan";
   slideDirection?: "right" | "left";
   loop?: boolean;
   swipeToDismiss?: boolean;
   showNavigation?: boolean;
   showHeader?: boolean;
 }) {
+  if (example === "fan") {
+    return (
+      <Stage wide>
+        <CardStack
+          items={ARRIVALS}
+          layout="fan"
+          showHeader={showHeader ?? true}
+          showNavigation={showNavigation ?? true}
+        />
+      </Stage>
+    );
+  }
+
   if (example === "buttons") {
     return (
       <Stage>
