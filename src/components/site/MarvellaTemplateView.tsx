@@ -1061,7 +1061,7 @@ function MarvellaHeroPreview({
         {/* Mobile & md Bottom-Left // FASHION & [©2026] (< @3xl) */}
         <div className="@3xl:hidden absolute bottom-5 left-5 @md:left-8 z-20 flex flex-col gap-1.5">
           <span className="text-[9.5px] font-medium tracking-[0.06em] uppercase text-zinc-500 dark:text-zinc-400">
-            // FASHION
+            {"// FASHION"}
           </span>
           <div className="flex items-center gap-2">
             <span className="text-[9.5px] font-medium text-zinc-500 dark:text-zinc-400">
@@ -1141,7 +1141,7 @@ function MarvellaHeroPreview({
           <div className="flex flex-col items-end gap-4 w-[27%]">
             <div className="flex flex-col w-full items-start pl-3 @4xl:pl-4">
               <span className="text-[10px] font-medium tracking-[0.06em] uppercase text-zinc-500 dark:text-zinc-400 self-end mb-2 pr-10">
-                // FASHION
+                {"// FASHION"}
               </span>
               <div
                 className={cn(
