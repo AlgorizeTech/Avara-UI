@@ -558,22 +558,8 @@ export function AgentExplainerV2() {
 				{/* Dotted ground that fades out toward the edges, and the light that follows the pointer. */}
 				<div
 					aria-hidden
-					className="pointer-events-none absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_90%_70%_at_50%_18%,black,transparent)]"
-					style={{
-						backgroundImage: "radial-gradient(color-mix(in oklab, var(--foreground) 14%, transparent) 1px, transparent 1.2px)",
-						backgroundSize: "18px 18px",
-					}}
+					className="pointer-events-none absolute inset-0 -z-10"
 				/>
-				<div
-					ref={lightRef}
-					aria-hidden
-					className="pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity duration-500 group-hover/screen:opacity-100"
-					style={{
-						background:
-							"radial-gradient(320px circle at var(--mx, 50%) var(--my, 20%), color-mix(in oklab, var(--primary) 14%, transparent), transparent 70%)",
-					}}
-				/>
-
 				<div className="mb-4 flex items-center justify-between gap-3">
 					<p className="text-[11px] font-medium text-foreground/60">
 						Live walkthrough · step {scene + 1} of {SCENES.length}
