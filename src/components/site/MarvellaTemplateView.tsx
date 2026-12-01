@@ -99,6 +99,137 @@ function OrangeStarburstGlyph({ className }: { className?: string }) {
   );
 }
 
+interface MarvellaPartnerBrand {
+  name: string;
+  render: () => React.ReactNode;
+}
+
+const MARVELLA_PARTNERS: MarvellaPartnerBrand[] = [
+  {
+    name: "RotaShow",
+    render: () => (
+      <span className="inline-flex items-center gap-2">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="h-5 w-5">
+          <path d="M9 4l3 3 3-3" />
+          <rect x="4" y="7" width="16" height="12" rx="4" />
+          <path d="M10.5 11l4 2.2-4 2.2V11z" fill="currentColor" stroke="none" />
+        </svg>
+        <span className="text-[14px] @2xl:text-[15px] font-semibold tracking-tight">RotaShow</span>
+      </span>
+    ),
+  },
+  {
+    name: "waves",
+    render: () => (
+      <span className="inline-flex items-center gap-2">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true" className="h-5 w-5">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M5.5 9.5c2 2 4.5-2 6.5 0s4.5-2 6.5 0" />
+          <path d="M4.8 13.5c2.2 2 4.7-2 7 0s4.7-2 7 0" />
+        </svg>
+        <span className="text-[14.5px] @2xl:text-[15.5px] font-medium tracking-tight">waves</span>
+      </span>
+    ),
+  },
+  {
+    name: "travelers.",
+    render: () => (
+      <span className="inline-flex items-center gap-2">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-5 w-5">
+          <path d="M12 4.5c1.5 2 1.8 4.4 0 6.5-1.8-2.1-1.5-4.5 0-6.5z" />
+          <path d="M5.2 9.5c2.5.4 4.7 2.2 5.4 5-2.6-.3-4.8-2.1-5.4-5z" />
+          <path d="M18.8 9.5c-2.5.4-4.7 2.2-5.4 5 2.6-.3 4.8-2.1 5.4-5z" />
+          <path d="M7.5 16.2c2.8 2.2 6.2 2.2 9 0-.8 1.9-2.5 3.1-4.5 3.1s-3.7-1.2-4.5-3.1z" />
+        </svg>
+        <span className="text-[14.5px] @2xl:text-[15.5px] font-semibold tracking-tight">travelers.</span>
+      </span>
+    ),
+  },
+  {
+    name: "goldlines",
+    render: () => (
+      <span className="inline-flex items-center gap-2">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true" className="h-5 w-5">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M8.5 9v6M12 7v10M15.5 10v4" />
+        </svg>
+        <span className="text-[14.5px] @2xl:text-[15.5px] font-medium tracking-tight">goldlines</span>
+      </span>
+    ),
+  },
+  {
+    name: "velocity 9",
+    render: () => (
+      <span className="inline-flex items-center gap-1.5">
+        <span className="text-[14.5px] @2xl:text-[15.5px] font-semibold tracking-tight">velocity</span>
+        <span className="inline-flex h-5 w-5 items-center justify-center rounded-[5px] bg-current text-[11px] font-bold leading-none">
+          <span className="text-white dark:text-zinc-950">9</span>
+        </span>
+      </span>
+    ),
+  },
+];
+
+function MarvellaPartnerMarquee({
+  isDark,
+  prefersReducedMotion,
+}: {
+  isDark: boolean;
+  prefersReducedMotion: boolean | null;
+}) {
+  const repeatedBrands = [...MARVELLA_PARTNERS, ...MARVELLA_PARTNERS];
+
+  return (
+    <section
+      aria-label="Partner brands"
+      className={cn(
+        "not-prose relative w-full transition-colors duration-300",
+        isDark ? "bg-[#090909] text-zinc-500" : "bg-white text-zinc-400",
+      )}
+    >
+      <div className="relative z-10 mx-auto w-full max-w-[1020px] overflow-hidden py-8 @2xl:py-10">
+        {prefersReducedMotion ? (
+          <div className="flex flex-wrap items-center justify-center gap-10 @2xl:gap-14 px-6">
+            {MARVELLA_PARTNERS.map((brand, idx) => (
+              <div key={`static-${idx}`} className="shrink-0 whitespace-nowrap">
+                {brand.render()}
+              </div>
+            ))}
+          </div>
+        ) : (
+          <motion.div
+            className="flex w-max will-change-transform"
+            animate={{ x: ["0%", "-50%"] }}
+            transition={{
+              duration: 90,
+              repeat: Infinity,
+              ease: "linear",
+            }}
+          >
+            <div className="flex shrink-0 items-center gap-12 @2xl:gap-16 pr-12 @2xl:pr-16">
+              {repeatedBrands.map((brand, idx) => (
+                <div key={`a-${idx}`} className="shrink-0 whitespace-nowrap">
+                  {brand.render()}
+                </div>
+              ))}
+            </div>
+            <div
+              aria-hidden="true"
+              className="flex shrink-0 items-center gap-12 @2xl:gap-16 pr-12 @2xl:pr-16"
+            >
+              {repeatedBrands.map((brand, idx) => (
+                <div key={`b-${idx}`} className="shrink-0 whitespace-nowrap">
+                  {brand.render()}
+                </div>
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </div>
+    </section>
+  );
+}
+
 function MarvellaHeroPreview({
   theme,
   onToggleTheme,
@@ -142,22 +273,11 @@ function MarvellaHeroPreview({
   }, [prefersReducedMotion]);
 
   return (
-    <div
-      className={cn(
-        "not-prose w-full transition-colors duration-300",
-        isDark ? "bg-[#0D0D0D] text-zinc-100" : "bg-[#F3F3F1] text-zinc-950",
-      )}
-    >
-      <div
-        className={cn(
-          "@container relative mx-auto w-full max-w-[1020px] overflow-hidden",
-          "min-h-[540px] @2xl:min-h-[560px] @4xl:min-h-[580px] flex flex-col justify-between",
-        )}
-      >
-      {/* Subtle Architectural Vertical Dashed Grid Lines */}
+    <div className="not-prose @container relative w-full overflow-x-clip">
+      {/* Continuous Top-to-Bottom Vertical Dashed Grid Lines Across All Sections */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[1]"
+        className="pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 w-full max-w-[1020px] z-[5]"
       >
         {[
           { pos: "left-5 @md:left-8 @4xl:left-10", mobileHidden: false },
@@ -179,6 +299,19 @@ function MarvellaHeroPreview({
           />
         ))}
       </div>
+
+      <div
+        className={cn(
+          "w-full transition-colors duration-300",
+          isDark ? "bg-[#0D0D0D] text-zinc-100" : "bg-[#F3F3F1] text-zinc-950",
+        )}
+      >
+        <div
+          className={cn(
+            "relative mx-auto w-full max-w-[1020px] overflow-hidden",
+            "min-h-[540px] @2xl:min-h-[560px] @4xl:min-h-[580px] flex flex-col justify-between",
+          )}
+        >
 
       {/* Top Editorial Header */}
       <header className="relative z-20 flex items-start justify-between px-5 pt-5 @md:px-8 @md:pt-6 @4xl:px-10 @4xl:pt-7">
@@ -286,7 +419,7 @@ function MarvellaHeroPreview({
         {/* Oversized Background Display Typography (Behind model on all screen sizes) */}
         <div
           aria-hidden="true"
-          className="absolute bottom-[170px] @md:bottom-[155px] inset-x-5 @md:inset-x-8 @3xl:static @3xl:inset-auto z-0 @3xl:mt-2 select-none pointer-events-none"
+          className="absolute bottom-[170px] @md:bottom-[155px] inset-x-5 @md:inset-x-8 @3xl:static @3xl:inset-auto z-[6] @3xl:mt-2 select-none pointer-events-none"
         >
           <div
             className={cn(
@@ -483,8 +616,15 @@ function MarvellaHeroPreview({
             </p>
           </div>
         </div>
+        </div>
       </div>
       </div>
+
+      {/* Ultra-slow Infinite Right-to-Left Partner Logo Marquee */}
+      <MarvellaPartnerMarquee
+        isDark={isDark}
+        prefersReducedMotion={prefersReducedMotion}
+      />
     </div>
   );
 }
