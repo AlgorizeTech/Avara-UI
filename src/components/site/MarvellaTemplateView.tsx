@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion, useInView, useReducedMotion } from "motion/react";
 import { ArrowUpRight, Moon, Plus, Sun } from "lucide-react";
 import { TemplatePage, type TemplatePreviewTab } from "@/components/site/TemplatePage";
 import { dmSans, inter } from "@/assets/fonts";
@@ -227,6 +227,180 @@ function MarvellaPartnerMarquee({
         )}
       </div>
     </section>
+  );
+}
+
+const MARVELLA_FOOTER_COLUMNS = [
+  {
+    title: "MENU",
+    links: ["About", "Industries", "Product", "Categories"],
+  },
+  {
+    title: "SHOP",
+    links: ["Jacket", "Totebag", "Hat", "Blouse"],
+  },
+  {
+    title: "CART",
+    links: ["Blog", "Contact", "Terms", "Tutorials"],
+  },
+];
+
+function MarvellaFooter({
+  prefersReducedMotion,
+}: {
+  prefersReducedMotion: boolean | null;
+}) {
+  const footerRef = useRef<HTMLElement>(null);
+  const isFooterInView = useInView(footerRef, { once: true, amount: 0.1 });
+  const marqueePhrase = "marvella. - marvella. - marvella. - ";
+
+  return (
+    <footer
+      ref={footerRef}
+      aria-label="Marvella Footer"
+      className="not-prose relative z-10 w-full bg-[#090909] text-white overflow-hidden"
+    >
+      <div className="mx-auto w-full max-w-[1020px] px-5 pt-12 @md:px-8 @2xl:pt-16 @4xl:px-10">
+        {/* Top Row: Left Socials + Contact, Right 3 Link Columns */}
+        <div className="flex flex-col @3xl:flex-row justify-between gap-10">
+          {/* Left: Social Circles & Address/Contact */}
+          <div className="max-w-[230px]">
+            <div className="flex items-center gap-2">
+              <a
+                href="#instagram"
+                onClick={(e) => e.preventDefault()}
+                aria-label="Instagram"
+                className="h-8 w-8 rounded-full border border-white/35 text-white flex items-center justify-center hover:bg-white/10 transition-colors"
+              >
+                <InstagramOutlineGlyph className="h-3.5 w-3.5" />
+              </a>
+              <a
+                href="#x"
+                onClick={(e) => e.preventDefault()}
+                aria-label="X"
+                className="h-8 w-8 rounded-full border border-white/35 text-white flex items-center justify-center hover:bg-white/10 transition-colors"
+              >
+                <XOutlineGlyph className="h-3 w-3" />
+              </a>
+              <a
+                href="#youtube"
+                onClick={(e) => e.preventDefault()}
+                aria-label="YouTube"
+                className="h-8 w-8 rounded-full border border-white/35 text-white flex items-center justify-center hover:bg-white/10 transition-colors"
+              >
+                <YouTubeOutlineGlyph className="h-3.5 w-3.5" />
+              </a>
+            </div>
+
+            <div className="mt-6 space-y-3 text-[11.5px] leading-[1.55] text-zinc-300">
+              <p className="m-0">
+                9 Pearse Street, Kinsale,
+                <br />
+                Cork, China
+              </p>
+              <a
+                href="mailto:info@marvella.com"
+                onClick={(e) => e.preventDefault()}
+                className="block hover:text-white transition-colors"
+              >
+                info@marvella.com
+              </a>
+              <div className="text-zinc-300">(+12) 808 130 1190</div>
+            </div>
+          </div>
+
+          {/* Right: MENU, SHOP, CART */}
+          <div className="grid grid-cols-3 gap-8 @2xl:gap-14 @3xl:w-[52%]">
+            {MARVELLA_FOOTER_COLUMNS.map((col) => (
+              <div key={col.title}>
+                <div className="text-[10.5px] font-medium tracking-[0.06em] uppercase text-white mb-2.5">
+                  {col.title}
+                </div>
+                <ul className="m-0 list-none p-0 space-y-1.5">
+                  {col.links.map((label) => (
+                    <li key={label} className="leading-tight">
+                      <a
+                        href={`#${label.toLowerCase()}`}
+                        onClick={(e) => e.preventDefault()}
+                        className="text-[11.5px] leading-tight text-zinc-300 hover:text-white transition-colors"
+                      >
+                        {label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Middle Divider + White Get Started Pill */}
+        <div className="relative mt-8 @2xl:mt-10 flex items-center justify-end">
+          <div className="pointer-events-none absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-white/25" />
+          <button
+            type="button"
+            className="relative z-10 shrink-0 rounded-full bg-white text-zinc-950 px-4 py-1.5 text-[11px] font-medium hover:bg-zinc-200 transition-colors cursor-pointer"
+          >
+            Get Started
+          </button>
+        </div>
+
+        {/* Bottom Legal & Description Row */}
+        <div className="mt-4 flex flex-col @2xl:flex-row @2xl:items-start justify-between gap-4">
+          <p className="m-0 max-w-[320px] @md:max-w-[350px] text-[10.5px] leading-[1.55] text-zinc-400">
+            From branding to digital marketing, our expert team is here to
+            elevate your brand and connect you with your audience.
+          </p>
+
+          <div className="flex items-center gap-8 @2xl:gap-14 text-[10px] font-medium tracking-[0.06em] uppercase text-zinc-300">
+            <a
+              href="#terms"
+              onClick={(e) => e.preventDefault()}
+              className="hover:text-white transition-colors"
+            >
+              TERMS &amp; CONDITIONS
+            </a>
+            <a
+              href="#privacy"
+              onClick={(e) => e.preventDefault()}
+              className="hover:text-white transition-colors"
+            >
+              PRIVACY POLICY
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom Oversized Left-to-Right Marquee (Starts when footer enters view) */}
+      <div className="mt-8 @2xl:mt-10 w-full overflow-hidden select-none">
+        {prefersReducedMotion ? (
+          <div className="whitespace-nowrap text-[64px] @md:text-[96px] @3xl:text-[132px] font-normal leading-[0.86] tracking-[-0.045em] text-white px-5">
+            {marqueePhrase}
+          </div>
+        ) : (
+          <motion.div
+            className="flex w-max will-change-transform"
+            initial={{ x: "-50%" }}
+            animate={isFooterInView ? { x: ["-50%", "0%"] } : { x: "-50%" }}
+            transition={{
+              duration: 90,
+              repeat: Infinity,
+              ease: "linear",
+            }}
+          >
+            <div className="shrink-0 whitespace-nowrap text-[64px] @md:text-[96px] @3xl:text-[132px] font-normal leading-[0.86] tracking-[-0.045em] text-white">
+              {marqueePhrase}
+            </div>
+            <div
+              aria-hidden="true"
+              className="shrink-0 whitespace-nowrap text-[64px] @md:text-[96px] @3xl:text-[132px] font-normal leading-[0.86] tracking-[-0.045em] text-white"
+            >
+              {marqueePhrase}
+            </div>
+          </motion.div>
+        )}
+      </div>
+    </footer>
   );
 }
 
@@ -538,7 +712,7 @@ function MarvellaHeroPreview({
               "polygon(22% 0, 100% 0, 100% 78%, 78% 100%, 0 100%, 0 22%)",
           }}
           className={cn(
-            "group absolute right-5 @md:right-8 @3xl:right-[32%] @4xl:right-[33%] bottom-5 @3xl:bottom-12 z-20",
+            "group absolute right-5 @md:right-8 @3xl:right-[32%] @4xl:right-[33%] bottom-5 @3xl:bottom-12 z-30",
             "h-[62px] w-[62px] @2xl:h-[74px] @2xl:w-[74px] @4xl:h-[82px] @4xl:w-[82px] flex flex-col items-center justify-center gap-1",
             "shadow-[0_14px_32px_rgba(0,0,0,0.08)] transition-transform duration-300 hover:-translate-y-1 cursor-pointer",
             isDark ? "bg-zinc-900 text-white" : "bg-white text-zinc-950",
@@ -625,6 +799,9 @@ function MarvellaHeroPreview({
         isDark={isDark}
         prefersReducedMotion={prefersReducedMotion}
       />
+
+      {/* Editorial Black Footer with In-View Left-to-Right Marquee */}
+      <MarvellaFooter prefersReducedMotion={prefersReducedMotion} />
     </div>
   );
 }
