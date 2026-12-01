@@ -76,5 +76,5 @@ const milestones: TimelineRulerItem[] = [
 ];
 
 export default function TimelineRulerExample() {
-  return <TimelineRulerBlock items={milestones} defaultIndex={2} />;
+  return <TimelineRulerBlock items={milestones} defaultIndex={2} className="border-0 bg-transparent" />;
 }

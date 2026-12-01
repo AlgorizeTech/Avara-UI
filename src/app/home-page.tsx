@@ -25,6 +25,9 @@ const GRID = typeof window === "undefined"
 const DIRECTORY = typeof window === "undefined"
 	? (require("@/components/home/component-directory-section") as typeof import("@/components/home/component-directory-section")).ComponentDirectorySection
 	: null;
+const AGENT = typeof window === "undefined"
+	? (require("@/components/home/agent-section") as typeof import("@/components/home/agent-section")).AgentSection
+	: null;
 const FEEDBACK = typeof window === "undefined"
 	? (require("@/components/home/feedback-section") as typeof import("@/components/home/feedback-section")).FeedbackSection
 	: null;
@@ -78,6 +81,11 @@ export default function HomePage() {
 					load={() =>
 						import("@/components/home/component-directory-section").then((m) => m.ComponentDirectorySection)
 					}
+				/>
+				<LazyHydrate
+					server={AGENT}
+					className="[content-visibility:auto] [contain-intrinsic-size:auto_1500px] md:[contain-intrinsic-size:auto_1300px] lg:[contain-intrinsic-size:auto_820px]"
+					load={() => import("@/components/home/agent-section").then((m) => m.AgentSection)}
 				/>
 				<LazyHydrate
 					server={FEEDBACK}

@@ -286,3 +286,27 @@ export function useHoverPill<C extends HTMLElement = HTMLElement>() {
 
   return { containerProps, pillRef, hide };
 }
+
+/** The closest ancestor that scrolls vertically, or null when the page itself scrolls. */
+export function nearestScrollable(el: HTMLElement): HTMLElement | null {
+  for (let node = el.parentElement; node; node = node.parentElement) {
+    const { overflowY } = getComputedStyle(node);
+    if (overflowY === "auto" || overflowY === "scroll") return node;
+  }
+  return null;
+}
+
+/**
+ * Scrolls `el` to `offset` px below the top of `scroller` (the window when
+ * null). Only that scroller moves: unlike `scrollIntoView`, the page and any
+ * outer scroll area stay where they are.
+ */
+export function scrollWithin(scroller: HTMLElement | null, el: HTMLElement, offset = 24) {
+  const behavior: ScrollBehavior = prefersReducedMotion() ? "auto" : "smooth";
+  if (scroller) {
+    const top = el.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop - offset;
+    scroller.scrollTo({ top: Math.max(0, top), behavior });
+  } else {
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - offset, behavior });
+  }
+}

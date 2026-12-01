@@ -78,13 +78,25 @@ export default function ScrollAccordionDemo({
   defaultIndex?: number;
 }) {
   return (
-    <div className="w-full bg-background py-8 px-2 sm:px-8 relative rounded-3xl border border-border transition-colors duration-300">
-      <ScrollAccordionShowcase
-        items={showcaseItems}
-        displayMode={displayMode}
-        defaultIndex={defaultIndex}
-        localStorageKey="primaryColor"
-      />
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-6xl p-4 sm:p-6 md:p-8">
+        {/* The scroll area: scrolling it moves through the rows, and it never hands the wheel to the page.
+            The image-only mode has no tall column, so it needs no scroll area. */}
+        <div
+          className={
+            displayMode === "image-only"
+              ? undefined
+              : "h-[620px] overflow-y-auto overscroll-contain [scrollbar-width:thin]"
+          }
+        >
+          <ScrollAccordionShowcase
+            items={showcaseItems}
+            displayMode={displayMode}
+            defaultIndex={defaultIndex}
+            localStorageKey="primaryColor"
+          />
+        </div>
+      </div>
     </div>
   );
 }

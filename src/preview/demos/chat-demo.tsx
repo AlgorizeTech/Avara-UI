@@ -86,7 +86,7 @@ export default function ChatDemo({
   // White, shadowed shells sit on the stone stage so their shadow reads.
   return (
     <div className="w-full">
-      <div className="mx-auto w-full p-4 sm:p-6 md:p-8">
+      <div className="mx-auto w-full">
         {chat}
       </div>
     </div>

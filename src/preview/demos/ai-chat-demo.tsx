@@ -64,7 +64,7 @@ export default function AIChatDemo({
   if (staged) {
     return (
       <div className="w-full">
-        <div className="mx-auto w-full p-4 sm:p-6 md:p-8">
+        <div className="mx-auto w-full">
           {chat}
         </div>
       </div>

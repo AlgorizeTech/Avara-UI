@@ -6,53 +6,43 @@ import type { CSSProperties } from "react";
 import Link from "@/components/site/intent-link";
 import { InView } from "@/components/home/in-view";
 import { SECTION_INNER, SECTION_EYEBROW, SECTION_H2, SECTION_SUB, BTN_CLAY } from "@/components/home/shared";
-import { CatalogPreview } from "@/components/site/CatalogPreview";
-import { CATALOG_PREVIEWS, type CatalogPreviewSpec } from "@/components/site/catalog-previews";
-import { sandboxRegistry } from "@/preview/registry";
+import { PreviewCard } from "@/components/site/PreviewCard";
+import { PREVIEW_VARIANTS, type PreviewVariantKey } from "@/components/site/catalog-previews";
 
 /* ═══════════════════════════════════════════════
    COMPONENT PREVIEW CATALOG
-   The same live demo cards the all-components page shows (CatalogPreview), for
-   a hand-picked set that includes the former "Real Motion & Interactive
-   Blocks" showcase pieces.
+   A hand-picked variant of each component, shown by the same PreviewCard the
+   all-components page uses. `variant` names an entry in PREVIEW_VARIANTS, which
+   is where a preview is chosen and tuned (live, scene or image), so it looks
+   the same here as anywhere else a card shows it.
    ═══════════════════════════════════════════════ */
 
 type FeaturedItem = {
+	/** The docs page the card opens. */
 	slug: string;
+	variant: PreviewVariantKey;
 	title: string;
 	countText: string;
 	badge?: string;
-	/** For pages whose catalog demo is not the one worth featuring. */
-	live?: CatalogPreviewSpec;
 };
 
 const featuredComponents: FeaturedItem[] = [
-	{ slug: "wallet", title: "Wallet", countText: "Fintech Cardholder", badge: "New" },
-	{ slug: "card-stack", title: "Card Stack", countText: "Swipe-to-Discard Deck" },
-	{
-		slug: "carousel",
-		title: "3D Fanned Carousel",
-		countText: "Interactive 3D Slides",
-		live: { component: sandboxRegistry["carousel-3d"], width: 720 },
-	},
-	{ slug: "dock", title: "Dock", countText: "macOS Magnification", badge: "New" },
-	{ slug: "design-components-folder", title: "Components Folder", countText: "Animated File Deck" },
-	{ slug: "folder", title: "Folder", countText: "Tactile File Folder" },
-	{ slug: "pricing", title: "Pricing", countText: "Tier & Feature Matrix" },
-	{
-		slug: "accordion",
-		title: "Accordion",
-		countText: "Collapsible Content",
-		live: { component: sandboxRegistry["accordion"], width: 600, props: { variant: "inset" } },
-	},
-	{ slug: "fleet-tracker", title: "Map", countText: "Fleet Tracker Map" },
-	{ slug: "memories-card", title: "Memories Card", countText: "Stackable Cards" },
-	{ slug: "split-flap", title: "Split Flap Display", countText: "Mechanical Flip Board" },
-	{ slug: "image-compare", title: "Image Compare", countText: "Before & After Slider" },
-	{ slug: "flavour-carousel", title: "Flavour Carousel", countText: "Product Flavour Hero" },
-	{ slug: "bento-showcase", title: "Bento Showcase", countText: "Six-Card Marketing Bento" },
-	{ slug: "faq-section", title: "FAQ", countText: "Accordion & Photo Canvas" },
-	{ slug: "apple-select", title: "Apple Select", countText: "iOS Text Selection" },
+	{ slug: "image-compare", variant: "image-compare-classic", title: "Image Compare", countText: "Classic Slider" },
+	{ slug: "card", variant: "card-folders", title: "Card", countText: "Folder Cards" },
+	{ slug: "carousel", variant: "carousel-radial", title: "Carousel", countText: "Radial Carousel" },
+	{ slug: "brand-bridge", variant: "brand-bridge-hub", title: "Brand Bridge", countText: "Core Stack Hub" },
+	{ slug: "card-stack", variant: "card-stack-fan", title: "Card Stack", countText: "Fan Loop" },
+	{ slug: "chart", variant: "chart-donut", title: "Chart", countText: "Donut Chart" },
+	{ slug: "chat", variant: "chat-application", title: "Chat", countText: "Chat Application" },
+	{ slug: "carousel", variant: "carousel-photo-ring", title: "Carousel", countText: "3D Photograph Ring" },
+	{ slug: "data-maps", variant: "data-maps-density-dots", title: "Data Maps", countText: "Density Dots" },
+	{ slug: "collapsible", variant: "collapsible-settings", title: "Collapsible", countText: "Settings Panel" },
+	{ slug: "designs-toolkit", variant: "designs-toolkit-roadmap", title: "Designs Toolkit", countText: "Winding Roadmap Pathway" },
+	{ slug: "flavour-carousel", variant: "flavour-carousel", title: "Flavour Carousel", countText: "Product Flavour Hero" },
+	{ slug: "accordion", variant: "accordion-inset", title: "Accordion", countText: "Inset Panel" },
+	{ slug: "folder", variant: "folder", title: "Folder", countText: "Tactile File Folder" },
+	{ slug: "gallery", variant: "gallery-pill-carousel", title: "Gallery", countText: "3D Pill Carousel" },
+	{ slug: "carousel", variant: "carousel-3d", title: "Carousel", countText: "3D Carousel" },
 ];
 
 export function ComponentPreviewGridSection() {
@@ -74,50 +64,21 @@ export function ComponentPreviewGridSection() {
 				{/* Bottom gradient fade over the last row, with the "all components" button. */}
 				<div className="relative">
 					<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-5 py-2">
-						{featuredComponents.map((item, i) => {
-							const live = item.live ?? CATALOG_PREVIEWS[item.slug];
-							return (
-								<InView
-									key={item.slug}
-									threshold={0.1}
-									className="reveal"
-									style={{ "--reveal-i": i % 3 } as CSSProperties}>
-								<div
-									className="group/card relative flex h-full flex-col overflow-hidden rounded-2xl border border-foreground/[0.08] bg-foreground/[0.03] transition-colors duration-300 hover:bg-foreground/[0.06] focus-within:ring-2 focus-within:ring-primary/50">
-									{/* 2:1 panel: the card keeps one proportion whatever it shows. */}
-									<div className="relative m-2 mb-0 aspect-[2/1] overflow-hidden rounded-lg bg-background">
-										<div className="absolute inset-0 origin-center transition-transform duration-500 ease-out group-hover/card:scale-[1.05] motion-reduce:transition-none">
-											{live && <CatalogPreview spec={live} />}
-										</div>
-										{item.badge && (
-											<span className="absolute top-2.5 right-2.5 z-10 text-[9px] font-bold uppercase tracking-wider leading-none px-1.5 py-0.5 rounded-md bg-primary/15 text-primary border border-primary/30 backdrop-blur-sm">
-												{item.badge}
-											</span>
-										)}
-									</div>
-									<div className="group flex items-start justify-between gap-3 px-4 pb-4 pt-3.5">
-										<div className="min-w-0">
-											<h3 className="font-sans text-[15px] font-semibold leading-snug text-foreground transition-colors group-hover:text-primary">
-												{/* The one link, stretched over the card: a live preview holds
-												    real buttons, which cannot sit inside an <a>. */}
-												<Link
-													href={`/docs/nextjs/${item.slug}`}
-													className="inline-flex min-h-6 items-center outline-none after:absolute after:inset-0 after:z-20 after:rounded-2xl after:content-['']">
-													{item.title}
-												</Link>
-											</h3>
-											<p className="mt-1 line-clamp-1 text-[13px] text-foreground/50">
-												{item.countText}
-											</p>
-										</div>
-										<span className="size-7 shrink-0 rounded-lg bg-foreground/[0.05] flex items-center justify-center text-foreground/40 transition-all group-hover:bg-primary group-hover:text-primary-foreground">
-											<ArrowRight className="size-3.5" />
-										</span>
-									</div>
-								</div>
-								</InView>
-							);
-						})}
+						{featuredComponents.map((item, i) => (
+							<InView
+								key={item.variant}
+								threshold={0.1}
+								className="reveal"
+								style={{ "--reveal-i": i % 3 } as CSSProperties}>
+								<PreviewCard
+									title={item.title}
+									subtitle={item.countText}
+									href={`/docs/nextjs/${item.slug}`}
+									badge={item.badge}
+									preview={PREVIEW_VARIANTS[item.variant]}
+								/>
+							</InView>
+						))}
 					</div>
 
 					<div className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-background via-background/90 to-transparent flex items-end justify-center pb-5 pointer-events-none rounded-b-2xl z-20">

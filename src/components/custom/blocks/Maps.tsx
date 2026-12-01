@@ -125,9 +125,8 @@ const MAP_STYLES = `
 .avara-maps-root .maplibregl-popup-content {
   background: var(--card);
   color: var(--card-foreground);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.22);
+  border-radius: 20px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 18px 40px -24px rgba(0, 0, 0, 0.22);
   padding: 14px 34px 14px 14px;
   min-width: 175px;
 }
@@ -173,7 +172,7 @@ const MAP_STYLES = `
   margin: 0 12px 12px 0 !important;
   font-size: 10px !important;
   color: #52525b !important;
-  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 6px 14px -6px rgba(0, 0, 0, 0.16);
 }
 .avara-maps-root .maplibregl-ctrl-attrib.maplibregl-compact {
   padding: 0 !important;
@@ -185,7 +184,6 @@ const MAP_STYLES = `
 .avara-maps-root[data-maps-theme="dark"] .maplibregl-ctrl-attrib {
   background: rgba(24, 24, 27, 0.85) !important;
   color: #a1a1aa !important;
-  border-color: rgba(255, 255, 255, 0.08);
 }
 .avara-maps-root .maplibregl-ctrl-attrib a {
   color: inherit !important;
@@ -715,7 +713,7 @@ export default function Maps({
           ROUTE_PLANNER_STOPS.forEach((stop) => {
             const dotColor = stop.tone === "start" ? "#22c55e" : accent;
             const el = createDotMarkerEl(dotColor, stop.label, isDark);
-            const popup = new maplibregl.Popup({ offset: 14 }).setHTML(
+            const popup = new maplibregl.Popup({ offset: 14, focusAfterOpen: false }).setHTML(
               buildPopupHtml(stop.label, stop.subtitle || "", stop.detail),
             );
             const marker = new maplibregl.Marker({ element: el, anchor: "left" })
@@ -745,7 +743,7 @@ export default function Maps({
               setSelectedProperty(prop);
               map.flyTo({ center: prop.lngLat, zoom: 13 });
             };
-            const popup = new maplibregl.Popup({ offset: 14 }).setHTML(
+            const popup = new maplibregl.Popup({ offset: 14, focusAfterOpen: false }).setHTML(
               buildPopupHtml(prop.title, prop.specs, prop.priceLabel),
             );
             const marker = new maplibregl.Marker({ element: el })
@@ -828,7 +826,7 @@ export default function Maps({
               setSelectedStore(store);
               map.flyTo({ center: store.lngLat, zoom: 13 });
             };
-            const popup = new maplibregl.Popup({ offset: 14 }).setHTML(
+            const popup = new maplibregl.Popup({ offset: 14, focusAfterOpen: false }).setHTML(
               buildPopupHtml(
                 store.name,
                 store.address,
@@ -863,7 +861,7 @@ export default function Maps({
           });
           FLEET_DISPATCH_UNITS.forEach((unit) => {
             const el = createDotMarkerEl(accent, unit.label, isDark);
-            const popup = new maplibregl.Popup({ offset: 14 }).setHTML(
+            const popup = new maplibregl.Popup({ offset: 14, focusAfterOpen: false }).setHTML(
               buildPopupHtml(
                 `${unit.label} · ${unit.driver}`,
                 `${unit.status} · ETA ${unit.eta}`,
@@ -904,7 +902,7 @@ export default function Maps({
             const el = document.createElement("div");
             el.style.cssText = `padding:3px 9px;border-radius:9999px;background:#ffffff;color:#18181b;border:1.5px solid ${zone.color};font-size:11px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,0.14);cursor:pointer;`;
             el.textContent = zone.capacityLabel;
-            const popup = new maplibregl.Popup({ offset: 12 }).setHTML(
+            const popup = new maplibregl.Popup({ offset: 12, focusAfterOpen: false }).setHTML(
               buildPopupHtml(zone.name, `Capacity: ${zone.capacityLabel}`),
             );
             const marker = new maplibregl.Marker({ element: el })
@@ -1063,7 +1061,7 @@ export default function Maps({
               number,
               number,
             ];
-            new maplibregl.Popup({ offset: 10 })
+            new maplibregl.Popup({ offset: 10, focusAfterOpen: false })
               .setLngLat(coords)
               .setHTML(
                 buildPopupHtml(
@@ -1104,7 +1102,7 @@ export default function Maps({
       <div
         style={{ height }}
         className={cn(
-          "w-full rounded-2xl bg-muted animate-pulse border border-border",
+          "w-full rounded-[1.75rem] bg-muted animate-pulse",
           className,
         )}
       />
@@ -1117,7 +1115,7 @@ export default function Maps({
       data-maps-theme={isDark ? "dark" : "light"}
       style={{ height: isFullscreen ? "100vh" : height }}
       className={cn(
-        "avara-maps-root relative w-full rounded-2xl overflow-hidden border border-border/80 bg-card shadow-lg select-none",
+        "avara-maps-root relative w-full rounded-[1.75rem] overflow-hidden bg-card ring-1 ring-[#F7F7F6] dark:ring-border/60 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] select-none",
         className,
       )}
     >
@@ -1125,14 +1123,14 @@ export default function Maps({
 
       {/* FLOATING OVERLAY CARDS */}
       {variant === "route-planner" && (
-        <div className="absolute top-3.5 left-3.5 z-10 w-[230px] rounded-2xl bg-card/95 backdrop-blur-md border border-border/80 shadow-lg p-4">
+        <div className="absolute top-3.5 left-3.5 z-10 w-[230px] rounded-[1.25rem] bg-card/95 backdrop-blur-md shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] p-4">
           <p className="text-sm font-semibold text-foreground leading-tight">
             Route planner
           </p>
           <p className="text-xs text-muted-foreground mt-0.5">
             Mission Bay dispatch
           </p>
-          <div className="grid grid-cols-3 gap-2 mt-3.5 pt-3 border-t border-border/70">
+          <div className="grid grid-cols-3 gap-2 mt-4">
             <div>
               <p className="text-base font-semibold text-foreground leading-none">
                 7m
@@ -1156,14 +1154,14 @@ export default function Maps({
       )}
 
       {variant === "property-listings" && (
-        <div className="absolute top-3.5 left-3.5 z-10 w-[240px] rounded-2xl bg-card/95 backdrop-blur-md border border-border/80 shadow-lg p-4">
+        <div className="absolute top-3.5 left-3.5 z-10 w-[240px] rounded-[1.25rem] bg-card/95 backdrop-blur-md shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] p-4">
           <p className="text-sm font-semibold text-foreground leading-tight">
             6 homes in San Francisco
           </p>
           <p className="text-xs text-muted-foreground mt-0.5">
             Click a price pin to inspect
           </p>
-          <div className="mt-3 pt-3 border-t border-border/70 space-y-1.5">
+          <div className="mt-3.5 space-y-1.5">
             {PROPERTY_LISTINGS.slice(0, 3).map((item) => {
               const active = item.id === selectedProperty.id;
               return (
@@ -1193,7 +1191,7 @@ export default function Maps({
       )}
 
       {variant === "live-tracking" && (
-        <div className="absolute top-3.5 left-3.5 z-10 w-[245px] rounded-2xl bg-card/95 backdrop-blur-md border border-border/80 shadow-lg p-4">
+        <div className="absolute top-3.5 left-3.5 z-10 w-[245px] rounded-[1.25rem] bg-card/95 backdrop-blur-md shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] p-4">
           <div className="flex items-center justify-between">
             <span className="text-sm font-semibold text-foreground">
               Noah is on the way
@@ -1219,14 +1217,14 @@ export default function Maps({
       )}
 
       {variant === "store-locator" && (
-        <div className="hidden sm:block absolute top-3.5 left-3.5 z-10 w-[240px] rounded-2xl bg-card/95 backdrop-blur-md border border-border/80 shadow-lg p-4">
+        <div className="hidden sm:block absolute top-3.5 left-3.5 z-10 w-[240px] rounded-[1.25rem] bg-card/95 backdrop-blur-md shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] p-4">
           <p className="text-sm font-semibold text-foreground leading-tight">
             Pickup network
           </p>
           <p className="text-xs text-muted-foreground mt-0.5">
             Portland · 4 locations
           </p>
-          <div className="mt-3 pt-2.5 border-t border-border/70 space-y-1.5">
+          <div className="mt-3.5 space-y-1.5">
             {STORE_LOCATIONS.map((store) => {
               const active = store.id === selectedStore.id;
               return (
@@ -1260,14 +1258,14 @@ export default function Maps({
       )}
 
       {variant === "fleet-dispatch" && (
-        <div className="absolute top-3.5 left-3.5 z-10 w-[235px] rounded-2xl bg-card/95 backdrop-blur-md border border-border/80 shadow-lg p-4">
+        <div className="absolute top-3.5 left-3.5 z-10 w-[235px] rounded-[1.25rem] bg-card/95 backdrop-blur-md shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] p-4">
           <p className="text-sm font-semibold text-foreground leading-tight">
             Fleet dispatch
           </p>
           <p className="text-xs text-muted-foreground mt-0.5">
             Seattle central zone
           </p>
-          <div className="grid grid-cols-3 gap-2 mt-3.5 pt-3 border-t border-border/70">
+          <div className="grid grid-cols-3 gap-2 mt-4">
             <div>
               <p className="text-base font-semibold text-foreground leading-none">
                 18
@@ -1291,14 +1289,14 @@ export default function Maps({
       )}
 
       {variant === "coverage-zones" && (
-        <div className="absolute top-3.5 left-3.5 z-10 w-[225px] rounded-2xl bg-card/95 backdrop-blur-md border border-border/80 shadow-lg p-4">
+        <div className="absolute top-3.5 left-3.5 z-10 w-[225px] rounded-[1.25rem] bg-card/95 backdrop-blur-md shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] p-4">
           <p className="text-sm font-semibold text-foreground leading-tight">
             Coverage zones
           </p>
           <p className="text-xs text-muted-foreground mt-0.5">
             Austin delivery capacity
           </p>
-          <div className="mt-3 pt-2.5 border-t border-border/70 space-y-2">
+          <div className="mt-3.5 space-y-2">
             {COVERAGE_ZONES.map((z) => (
               <div
                 key={z.id}
@@ -1321,7 +1319,7 @@ export default function Maps({
       )}
 
       {variant === "heatmap" && (
-        <div className="absolute top-3.5 left-3.5 z-10 w-[220px] rounded-2xl bg-card/95 backdrop-blur-md border border-border/80 shadow-lg p-4">
+        <div className="absolute top-3.5 left-3.5 z-10 w-[220px] rounded-[1.25rem] bg-card/95 backdrop-blur-md shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] p-4">
           <p className="text-sm font-semibold text-foreground leading-tight">
             Pickup demand
           </p>
@@ -1339,14 +1337,14 @@ export default function Maps({
       )}
 
       {variant === "incident-monitor" && (
-        <div className="absolute top-3.5 left-3.5 z-10 w-[235px] rounded-2xl bg-card/95 backdrop-blur-md border border-border/80 shadow-lg p-4">
+        <div className="absolute top-3.5 left-3.5 z-10 w-[235px] rounded-[1.25rem] bg-card/95 backdrop-blur-md shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] p-4">
           <p className="text-sm font-semibold text-foreground leading-tight">
             Incident monitor
           </p>
           <p className="text-xs text-muted-foreground mt-0.5">
             New York operations
           </p>
-          <div className="grid grid-cols-3 gap-2 mt-3.5 pt-3 border-t border-border/70">
+          <div className="grid grid-cols-3 gap-2 mt-4">
             <div>
               <p className="text-base font-semibold text-foreground leading-none">
                 12
@@ -1371,13 +1369,13 @@ export default function Maps({
 
       {/* MAPLIBRE GL CONTROLS */}
       <div className="absolute bottom-10 right-3 z-10 flex flex-col gap-1.5">
-        <div className="flex flex-col rounded-xl bg-card/95 backdrop-blur-md border border-border/80 shadow-md overflow-hidden">
+        <div className="flex flex-col rounded-2xl bg-card/95 backdrop-blur-md shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] overflow-hidden">
           <button
             type="button"
             title="Zoom in"
             aria-label="Zoom in"
             onClick={() => mapRef.current?.zoomIn()}
-            className="w-8 h-8 flex items-center justify-center text-foreground hover:bg-muted transition-colors cursor-pointer border-b border-border/60"
+            className="w-8 h-8 flex items-center justify-center text-foreground hover:bg-muted transition-colors cursor-pointer"
           >
             <Plus className="w-4 h-4" />
           </button>
@@ -1397,7 +1395,7 @@ export default function Maps({
           title="Reset bearing to north"
           aria-label="Reset bearing to north"
           onClick={() => mapRef.current?.resetNorthPitch({ duration: 400 })}
-          className="w-8 h-8 rounded-xl bg-card/95 hover:bg-muted text-foreground border border-border/80 backdrop-blur-md flex items-center justify-center transition-colors shadow-md cursor-pointer"
+          className="w-8 h-8 rounded-full bg-card/95 hover:bg-muted text-foreground backdrop-blur-md flex items-center justify-center transition-colors duration-500 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] cursor-pointer"
         >
           <Compass className="w-4 h-4 text-rose-500" />
         </button>
@@ -1415,7 +1413,7 @@ export default function Maps({
                 });
               });
             }}
-            className="w-8 h-8 rounded-xl bg-card/95 hover:bg-muted text-foreground border border-border/80 backdrop-blur-md flex items-center justify-center transition-colors shadow-md cursor-pointer"
+            className="w-8 h-8 rounded-full bg-card/95 hover:bg-muted text-foreground backdrop-blur-md flex items-center justify-center transition-colors duration-500 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] cursor-pointer"
           >
             <LocateFixed className="w-4 h-4" />
           </button>
@@ -1429,7 +1427,7 @@ export default function Maps({
             title={isFullscreen ? "Exit fullscreen" : "Toggle fullscreen"}
             aria-label={isFullscreen ? "Exit fullscreen" : "Toggle fullscreen"}
             onClick={toggleFullscreen}
-            className="w-8 h-8 rounded-xl bg-card/95 hover:bg-muted text-foreground border border-border/80 backdrop-blur-md flex items-center justify-center transition-colors shadow-md cursor-pointer"
+            className="w-8 h-8 rounded-full bg-card/95 hover:bg-muted text-foreground backdrop-blur-md flex items-center justify-center transition-colors duration-500 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] cursor-pointer"
           >
             {isFullscreen ? (
               <Minimize2 className="w-4 h-4" />

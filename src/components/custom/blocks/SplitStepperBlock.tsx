@@ -1,8 +1,24 @@
 "use client";
 
+import {
+  ArrowRightIcon as ArrowRight,
+  CheckIcon as Check,
+} from "@/components/custom/ui/animated-icons";
+import { accentStyle } from "@/lib/accent";
+import {
+  nearestScrollable,
+  scrollWithin,
+  useBlurReveal,
+  usePrefersReducedMotion,
+} from "@/lib/animate";
 import { cn } from "@/lib/utils";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
-import React, { useRef, useState } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  useState,
+} from "react";
 
 // ==========================================
 // CARD DECK MOTION (CSS transitions)
@@ -11,13 +27,16 @@ import React, { useRef, useState } from "react";
 const EASE_POWER3_OUT =
   "linear(0, .0963, .1855, .2679, .3439, .4138, .478, .5367, .5904, .6392, .6836, .7237, .7599, .7924, .8215, .8474, .8704, .8907, .9085, .924, .9375, .9491, .959, .9674, .9744, .9802, .985, .9888, .9919, .9943, .9961, .9974, .9984, .9991, .9995, .9998, .9999, 1, 1, 1, 1)";
 
-/** The card also carries `transition-shadow`; its transition is kept alongside the deck motion. */
-const CARD_CLASS_TRANSITION = ["box-shadow"];
+/** Soft settle: the house curve for hover, colour and size changes. */
+const SOFT = "ease-[cubic-bezier(0.22,1,0.36,1)]";
+
+/** The one fixed value in the palette: the soft gray well. */
+const WELL = "bg-[#F7F7F6] dark:bg-muted";
 
 /**
- * Where a card sits in the deck — stacked behind the active card, at the
- * front, or waiting below — as a style that transitions there from wherever
- * the card is now.
+ * Where a card sits in the deck: stacked behind the active card, at the
+ * front, or waiting below (blurred, so it pulls into focus as it arrives).
+ * Returned as a style that transitions there from wherever the card is now.
  */
 function deckCardStyle(
   idx: number,
@@ -26,10 +45,12 @@ function deckCardStyle(
   cardOffset: number,
   cardDepthScale: number,
   upcomingY: number,
+  instant: boolean,
 ): React.CSSProperties {
   let y = 0;
   let scale = 1;
   let opacity = 1;
+  let blur = 0;
   let zIndex = count + 10;
   let duration = 0.6;
 
@@ -45,29 +66,22 @@ function deckCardStyle(
     y = upcomingY;
     scale = 0.95;
     opacity = 0;
+    blur = 6;
     zIndex = idx;
     duration = 0.5;
   }
 
-  const deck = ["transform", "opacity", "z-index"];
+  const properties = ["transform", "opacity", "filter", "z-index"];
   return {
     transform: `translateY(${y}px) scale(${scale})`,
     opacity,
+    filter: blur ? `blur(${blur}px)` : "none",
     zIndex,
-    transitionProperty: [...deck, ...CARD_CLASS_TRANSITION].join(", "),
-    transitionDuration: [
-      ...deck.map(() => `${duration}s`),
-      ...CARD_CLASS_TRANSITION.map(
-        () => "var(--tw-duration, var(--default-transition-duration, 150ms))",
-      ),
-    ].join(", "),
-    transitionTimingFunction: [
-      ...deck.map(() => EASE_POWER3_OUT),
-      ...CARD_CLASS_TRANSITION.map(
-        () =>
-          "var(--tw-ease, var(--default-transition-timing-function, cubic-bezier(0.4, 0, 0.2, 1)))",
-      ),
-    ].join(", "),
+    transitionProperty: properties.join(", "),
+    transitionDuration: properties
+      .map(() => (instant ? "0s" : `${duration}s`))
+      .join(", "),
+    transitionTimingFunction: properties.map(() => EASE_POWER3_OUT).join(", "),
   };
 }
 
@@ -78,6 +92,7 @@ export interface SplitStep {
   description: string;
   tags?: string[];
   cardContent: React.ReactNode;
+  /** Classes for the deck card (background and text). Borders are not needed: the card is lit by shadow. */
   color?: string;
 }
 
@@ -87,7 +102,7 @@ export interface SplitStepperProps
   stickySide?: "left" | "right";
   cardDepthScale?: number;
   cardOffset?: number;
-  /** Hex accent for the active step. Defaults to the theme's primary. */
+  /** Accent for the active step (a hex or CSS colour). Defaults to the theme's primary. */
   color?: string;
   onStepChange?: (index: number) => void;
 }
@@ -101,38 +116,119 @@ export const SplitStepper = React.forwardRef<HTMLDivElement, SplitStepperProps>(
       cardOffset = 16,
       color,
       className,
+      style,
       onStepChange,
       ...props
     },
     ref,
   ) => {
     const [activeStep, setActiveStep] = useState(0);
-    const listRefs = useRef<(HTMLDivElement | null)[]>([]);
-    const accent = color ?? "var(--primary)";
-    const isHex = !color || color.startsWith("#");
+    const rootRef = useRef<HTMLDivElement>(null);
+    useImperativeHandle(ref, () => rootRef.current as HTMLDivElement);
+    useBlurReveal(rootRef);
+    const reduceMotion = usePrefersReducedMotion();
 
-    const handleStepSelect = (index: number) => {
+    const rowRefs = useRef<(HTMLDivElement | null)[]>([]);
+    const activeRef = useRef(0);
+    // True while a click is scrolling to its step, so the scroll tracker
+    // does not fight the animation on the way.
+    const clickScrolling = useRef(false);
+    const clickTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+    const onStepChangeRef = useRef(onStepChange);
+    onStepChangeRef.current = onStepChange;
+
+    const setStep = useCallback((index: number) => {
+      if (index === activeRef.current) return;
+      activeRef.current = index;
       setActiveStep(index);
-      onStepChange?.(index);
-      listRefs.current[index]?.scrollIntoView({
-        behavior: "smooth",
-        block: "nearest",
-      });
+      onStepChangeRef.current?.(index);
+    }, []);
+
+    // Scrolling picks the step: the last card whose top has passed a focal
+    // line 40% down the scroller, or the first/last card at either end. It
+    // follows the nearest scrolling ancestor, or the page when there is none.
+    useEffect(() => {
+      const root = rootRef.current;
+      if (!root) return;
+      const scroller = nearestScrollable(root);
+      let raf = 0;
+
+      const update = () => {
+        if (clickScrolling.current) return;
+        const rows = rowRefs.current;
+        const top = scroller ? scroller.getBoundingClientRect().top : 0;
+        const height = scroller ? scroller.clientHeight : window.innerHeight;
+        const atEnd = scroller
+          ? scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 2
+          : window.scrollY + window.innerHeight >=
+            document.documentElement.scrollHeight - 2;
+        const atStart = scroller ? scroller.scrollTop <= 0 : window.scrollY <= 0;
+
+        let next = 0;
+        if (atEnd && !atStart) {
+          next = rows.length - 1;
+        } else if (!atStart) {
+          const focal = top + height * 0.4;
+          rows.forEach((row, i) => {
+            if (row && row.getBoundingClientRect().top <= focal) next = i;
+          });
+        }
+        setStep(next);
+      };
+
+      const schedule = () => {
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(update);
+      };
+      const target: HTMLElement | Window = scroller ?? window;
+      target.addEventListener("scroll", schedule, { passive: true });
+      const observer = new ResizeObserver(schedule);
+      observer.observe(root);
+
+      return () => {
+        target.removeEventListener("scroll", schedule);
+        observer.disconnect();
+        cancelAnimationFrame(raf);
+      };
+    }, [setStep, steps.length]);
+
+    useEffect(
+      () => () => {
+        if (clickTimer.current) clearTimeout(clickTimer.current);
+      },
+      [],
+    );
+
+    // A click moves the scroller (and only the scroller) to that step.
+    const handleStepSelect = (index: number) => {
+      const root = rootRef.current;
+      const row = rowRefs.current[index];
+      if (clickTimer.current) clearTimeout(clickTimer.current);
+      clickScrolling.current = true;
+      setStep(index);
+      if (root && row) scrollWithin(nearestScrollable(root), row, 16);
+      clickTimer.current = setTimeout(() => {
+        clickScrolling.current = false;
+      }, 800);
     };
 
     return (
       <div
-        ref={ref}
+        ref={rootRef}
+        data-reveal-root=""
+        style={{ ...accentStyle(color), ...style }}
         className={cn(
-          "grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-12 w-full relative items-start",
+          "relative grid w-full grid-cols-1 items-start gap-6 md:grid-cols-12 md:gap-10",
           className,
         )}
         {...props}
       >
-        {/* NARRATIVE LIST - Full width on Mobile */}
+        {/* STEP LIST: one tray, the current step sits in a soft well. */}
         <div
+          data-reveal=""
           className={cn(
-            "flex flex-col gap-4 relative z-10",
+            "relative z-10 flex flex-col gap-2 rounded-[1.75rem] bg-card p-3 ring-1 ring-[#F7F7F6] dark:ring-border/60",
+            "shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]",
             stickySide === "left"
               ? "md:order-2 md:col-span-6 lg:col-span-7"
               : "md:order-1 md:col-span-6 lg:col-span-7",
@@ -146,159 +242,132 @@ export const SplitStepper = React.forwardRef<HTMLDivElement, SplitStepperProps>(
               <div
                 key={step.id}
                 ref={(el) => {
-                  listRefs.current[index] = el;
+                  rowRefs.current[index] = el;
                 }}
-                onClick={() => handleStepSelect(index)}
                 className={cn(
-                  "group relative rounded-3xl p-5 sm:p-8 border transition-all duration-300 cursor-pointer select-none overflow-hidden",
-                  isActive
-                    ? "bg-card shadow-xl border-transparent"
-                    : "bg-muted/60 border-border/80 hover:bg-card hover:border-border",
+                  "min-h-60 rounded-[1.25rem] p-1.5 transition-[background-color,opacity] duration-500 motion-reduce:transition-none",
+                  SOFT,
+                  isActive ? WELL : "opacity-60 hover:bg-muted/50 hover:opacity-100",
                 )}
-                style={{
-                  borderColor: isActive && isHex ? accent : undefined,
-                }}
               >
-                {isActive && (
-                  <div
-                    className="absolute top-0 bottom-0 left-0 w-1.5 transition-colors duration-300"
-                    style={{ backgroundColor: isHex ? accent : undefined }}
-                  />
-                )}
-
-                <div className="flex items-start justify-between gap-4">
-                  <div className="flex items-center gap-3.5">
-                    <span
-                      className={cn(
-                        "w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center font-mono font-semibold text-sm border transition-colors duration-300",
-                        isActive
-                          ? cn(color ? "text-white" : "text-primary-foreground", "border-transparent shadow-md")
-                          : isCompleted
-                            ? "bg-muted text-foreground border-transparent"
-                            : "bg-muted text-muted-foreground border-border",
-                      )}
-                      style={{
-                        backgroundColor: isActive && isHex ? accent : undefined,
-                      }}
-                    >
-                      {isCompleted ? (
-                        <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5" />
-                      ) : (
-                        step.stepNumber
-                      )}
-                    </span>
-
-                    <h3
-                      className={cn(
-                        "text-lg sm:text-2xl font-semibold tracking-tight transition-colors duration-300",
-                        isActive
-                          ? "text-foreground"
-                          : "text-muted-foreground group-hover:text-foreground",
-                      )}
-                    >
-                      {step.title}
-                    </h3>
-                  </div>
-
-                  <div
-                    className={cn(
-                      "w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center transition-all duration-300 flex-shrink-0",
-                      isActive
-                        ? "translate-x-0 opacity-100 shadow-sm"
-                        : "-translate-x-2 opacity-0 group-hover:translate-x-0 group-hover:opacity-40",
-                    )}
-                    style={{
-                      backgroundColor: isActive ? `color-mix(in oklab, ${accent} 8%, transparent)` : "transparent",
-                      color: isActive ? accent : "currentColor",
-                    }}
-                  >
-                    <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" />
-                  </div>
-                </div>
-
-                <p
-                  className={cn(
-                    "mt-4 text-sm sm:text-base leading-relaxed transition-colors duration-300 pl-[48px] sm:pl-[54px]",
-                    isActive
-                      ? "text-muted-foreground"
-                      : "text-muted-foreground",
-                  )}
+                <button
+                  type="button"
+                  aria-current={isActive ? "step" : undefined}
+                  onClick={() => handleStepSelect(index)}
+                  className="group flex w-full cursor-pointer items-center gap-4 rounded-2xl px-3 py-3 text-left outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:px-4"
                 >
-                  {step.description}
-                </p>
+                  <span
+                    className={cn(
+                      "flex size-9 shrink-0 items-center justify-center rounded-full font-mono text-[13px] font-semibold transition-colors duration-500 motion-reduce:transition-none",
+                      SOFT,
+                      isActive
+                        ? "bg-primary text-primary-foreground"
+                        : isCompleted
+                          ? "bg-foreground/10 text-foreground"
+                          : "bg-[#F7F7F6] text-muted-foreground dark:bg-background/50",
+                    )}
+                  >
+                    {isCompleted ? (
+                      <Check className="size-4" animateOnMount />
+                    ) : (
+                      step.stepNumber
+                    )}
+                  </span>
 
-                {step.tags && step.tags.length > 0 && (
-                  <div className="flex flex-wrap gap-2 mt-6 pl-[48px] sm:pl-[54px]">
-                    {step.tags.map((tag, tIdx) => (
-                      <span
-                        key={tIdx}
-                        className={cn(
-                          "px-3 py-1 rounded-lg text-[11px] sm:text-xs font-semibold uppercase tracking-wider border transition-all duration-300",
-                          isActive
-                            ? "border-transparent shadow-xs"
-                            : "bg-transparent border-border text-muted-foreground/70",
-                        )}
-                        style={{
-                          backgroundColor: isActive ? `color-mix(in oklab, ${accent} 7%, transparent)` : undefined,
-                          color: isActive ? accent : undefined,
-                        }}
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                )}
+                  <span
+                    className={cn(
+                      "min-w-0 flex-1 text-base font-medium tracking-[-0.01em] transition-colors duration-500 motion-reduce:transition-none sm:text-lg",
+                      SOFT,
+                      isActive ? "text-foreground" : "text-foreground/80",
+                    )}
+                  >
+                    {step.title}
+                  </span>
+
+                  <span
+                    aria-hidden
+                    className={cn(
+                      "flex size-9 shrink-0 items-center justify-center rounded-full transition-[opacity,transform,background-color] duration-500 motion-reduce:transition-none",
+                      SOFT,
+                      isActive
+                        ? "translate-x-0 bg-primary/10 text-primary opacity-100"
+                        : "-translate-x-2 opacity-0 group-hover:translate-x-0 group-hover:opacity-60",
+                    )}
+                  >
+                    <ArrowRight className="size-4" />
+                  </span>
+                </button>
+
+                <div className="px-3 pb-3 pt-1 sm:px-4 sm:pl-[4.25rem]">
+                  <p className="text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
+                    {step.description}
+                  </p>
+
+                  {step.tags && step.tags.length > 0 && (
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      {step.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="rounded-full bg-primary/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-primary"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
               </div>
             );
           })}
         </div>
 
-        {/* VISUAL STACK - HIDDEN ON MOBILE (hidden md:block) */}
+        {/* VISUAL DECK: hidden on mobile, sticky beside a tall list. */}
         <div
+          data-reveal=""
+          aria-hidden
           className={cn(
-            "hidden md:block w-full sticky z-20 top-8 h-[450px] lg:h-[500px]",
+            "sticky top-8 z-20 hidden h-[420px] w-full md:block lg:h-[460px]",
             stickySide === "left"
               ? "md:order-1 md:col-span-6 lg:col-span-5"
               : "md:order-2 md:col-span-6 lg:col-span-5",
           )}
         >
-          <div className="relative w-full h-full max-w-lg mx-auto">
-            {steps.map((step, index) => {
-              return (
-                <div
-                  key={step.id}
-                  className={cn(
-                    "absolute inset-0 w-full h-full rounded-[2.5rem] p-8 border overflow-hidden shadow-2xl flex flex-col justify-between origin-top transition-shadow",
-                    step.color ||
-                      "bg-zinc-900 text-white border-white/10 dark:border-zinc-800",
-                  )}
-                  style={deckCardStyle(
-                    index,
-                    activeStep,
-                    steps.length,
-                    cardOffset,
-                    cardDepthScale,
-                    120,
-                  )}
-                >
-                  <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent pointer-events-none" />
+          <div className="relative mx-auto h-full w-full max-w-lg">
+            {steps.map((step, index) => (
+              <div
+                key={step.id}
+                className={cn(
+                  "absolute inset-0 flex h-full w-full origin-top flex-col justify-between overflow-hidden rounded-[2rem] p-7 text-white",
+                  "shadow-[0_1px_2px_rgb(0_0_0/0.08),0_24px_48px_-24px_rgb(0_0_0/0.45),inset_0_1px_0_rgb(255_255_255/0.08)]",
+                  step.color || "bg-zinc-900",
+                )}
+                style={deckCardStyle(
+                  index,
+                  activeStep,
+                  steps.length,
+                  cardOffset,
+                  cardDepthScale,
+                  120,
+                  reduceMotion,
+                )}
+              >
+                <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent" />
 
-                  <div className="flex items-center justify-between relative z-10 mb-4">
-                    <span className="px-3 py-1 rounded-full bg-white/10 backdrop-blur-md text-[11px] font-mono font-semibold tracking-widest uppercase border border-white/15">
-                      STEP // {step.stepNumber}
-                    </span>
-                    <div
-                      className="w-2.5 h-2.5 rounded-full animate-ping"
-                      style={{ backgroundColor: accent }}
-                    />
-                  </div>
-
-                  <div className="relative z-10 flex-1 flex flex-col justify-center my-2 overflow-hidden">
-                    {step.cardContent}
-                  </div>
+                <div className="relative z-10 mb-4 flex items-center justify-between">
+                  <span className="rounded-full bg-white/10 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-widest text-white/80 backdrop-blur-md">
+                    Step // {step.stepNumber}
+                  </span>
+                  <span className="relative flex size-2.5">
+                    <span className="absolute inset-0 animate-ping rounded-full bg-primary opacity-60 motion-reduce:animate-none" />
+                    <span className="relative size-2.5 rounded-full bg-primary" />
+                  </span>
                 </div>
-              );
-            })}
+
+                <div className="relative z-10 my-2 flex flex-1 flex-col justify-center overflow-hidden">
+                  {step.cardContent}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>

@@ -116,9 +116,7 @@ export default function CalendarDemo({
     <div className="w-full">
       <div
         className={cn(
-          "mx-auto w-full",
-          variant === "default" &&
-            "p-4 sm:p-6 md:p-8",
+          "mx-auto w-full"
         )}
       >
         {calendar}

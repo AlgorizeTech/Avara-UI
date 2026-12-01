@@ -25,10 +25,10 @@ npx shadcn@latest add @avara-ui/split-stepper
 
 ## Split stepper
 
-Text on the scrolling side, `cardContent` on the sticky deck.
+Scroll the steps or click one; its `cardContent` comes forward on the deck.
 
 - Pass `steps` as `{ id, stepNumber, title, description, cardContent }[]` — `cardContent` is arbitrary JSX for the sticky card.
-- `onStepChange` fires with the index whenever the reader clicks a new narrative step.
+- `onStepChange` fires with the index whenever the active step changes, by scrolling or by clicking.
 
 ```tsx
 import { SplitStepper, type SplitStep } from "@/components/custom/blocks/SplitStepperBlock";
@@ -144,7 +144,7 @@ const steps: SplitStep[] = [
     description:
       "Most landing pages fail quietly. Traffic comes in, nothing happens. We engineer high-converting layouts with engaging Motion & GSAP animations.",
     tags: ["Conversion Focused", "Figma To Code", "Mobile First"],
-    color: "bg-[#0c0c10] border-amber-500/20",
+    color: "bg-[#0c0c10]",
     cardContent: <MockLandingView />,
   },
   {
@@ -158,7 +158,7 @@ const steps: SplitStep[] = [
       "Stripe Integration",
       "Real-Time Sync",
     ],
-    color: "bg-[#090a14] border-indigo-500/20",
+    color: "bg-[#090a14]",
     cardContent: <MockSaaSView />,
   },
   {
@@ -172,7 +172,7 @@ const steps: SplitStep[] = [
       "Vector RAG Setup",
       "Custom Model Training",
     ],
-    color: "bg-[#06100c] border-emerald-500/20",
+    color: "bg-[#06100c]",
     cardContent: <MockAIView />,
   },
   {
@@ -182,7 +182,7 @@ const steps: SplitStep[] = [
     description:
       "Building a mobile app shouldn't mean managing two separate codebases. We deploy unified React Native architectures with native device capabilities.",
     tags: ["iOS & Android", "Single Codebase Build", "App Store Submission"],
-    color: "bg-[#12080a] border-rose-500/20",
+    color: "bg-[#12080a]",
     cardContent: <MockMobileView />,
   },
 ];
@@ -314,7 +314,7 @@ const steps: SplitStep[] = [
     description:
       "Most landing pages fail quietly. Traffic comes in, nothing happens. We engineer high-converting layouts with engaging Motion & GSAP animations.",
     tags: ["Conversion Focused", "Figma To Code", "Mobile First"],
-    color: "bg-[#0c0c10] border-amber-500/20",
+    color: "bg-[#0c0c10]",
     cardContent: <MockLandingView />,
   },
   {
@@ -328,7 +328,7 @@ const steps: SplitStep[] = [
       "Stripe Integration",
       "Real-Time Sync",
     ],
-    color: "bg-[#090a14] border-indigo-500/20",
+    color: "bg-[#090a14]",
     cardContent: <MockSaaSView />,
   },
   {
@@ -342,7 +342,7 @@ const steps: SplitStep[] = [
       "Vector RAG Setup",
       "Custom Model Training",
     ],
-    color: "bg-[#06100c] border-emerald-500/20",
+    color: "bg-[#06100c]",
     cardContent: <MockAIView />,
   },
   {
@@ -352,7 +352,7 @@ const steps: SplitStep[] = [
     description:
       "Building a mobile app shouldn't mean managing two separate codebases. We deploy unified React Native architectures with native device capabilities.",
     tags: ["iOS & Android", "Single Codebase Build", "App Store Submission"],
-    color: "bg-[#12080a] border-rose-500/20",
+    color: "bg-[#12080a]",
     cardContent: <MockMobileView />,
   },
 ];
@@ -482,7 +482,7 @@ const steps: SplitStep[] = [
     description:
       "Most landing pages fail quietly. Traffic comes in, nothing happens. We engineer high-converting layouts with engaging Motion & GSAP animations.",
     tags: ["Conversion Focused", "Figma To Code", "Mobile First"],
-    color: "bg-[#0c0c10] border-amber-500/20",
+    color: "bg-[#0c0c10]",
     cardContent: <MockLandingView />,
   },
   {
@@ -496,7 +496,7 @@ const steps: SplitStep[] = [
       "Stripe Integration",
       "Real-Time Sync",
     ],
-    color: "bg-[#090a14] border-indigo-500/20",
+    color: "bg-[#090a14]",
     cardContent: <MockSaaSView />,
   },
   {
@@ -510,7 +510,7 @@ const steps: SplitStep[] = [
       "Vector RAG Setup",
       "Custom Model Training",
     ],
-    color: "bg-[#06100c] border-emerald-500/20",
+    color: "bg-[#06100c]",
     cardContent: <MockAIView />,
   },
   {
@@ -520,7 +520,7 @@ const steps: SplitStep[] = [
     description:
       "Building a mobile app shouldn't mean managing two separate codebases. We deploy unified React Native architectures with native device capabilities.",
     tags: ["iOS & Android", "Single Codebase Build", "App Store Submission"],
-    color: "bg-[#12080a] border-rose-500/20",
+    color: "bg-[#12080a]",
     cardContent: <MockMobileView />,
   },
 ];
@@ -536,7 +536,7 @@ export default function DeepDeck() {
 
 ## Custom color
 
-- `color` themes the active rail, badge and arrow. A hex is applied inline; a Tailwind class also works.
+- `color` themes the active badge, arrow and tags. A hex is applied inline; a Tailwind class also works.
 
 ```tsx
 import { SplitStepper, type SplitStep } from "@/components/custom/blocks/SplitStepperBlock";
@@ -652,7 +652,7 @@ const steps: SplitStep[] = [
     description:
       "Most landing pages fail quietly. Traffic comes in, nothing happens. We engineer high-converting layouts with engaging Motion & GSAP animations.",
     tags: ["Conversion Focused", "Figma To Code", "Mobile First"],
-    color: "bg-[#0c0c10] border-amber-500/20",
+    color: "bg-[#0c0c10]",
     cardContent: <MockLandingView />,
   },
   {
@@ -666,7 +666,7 @@ const steps: SplitStep[] = [
       "Stripe Integration",
       "Real-Time Sync",
     ],
-    color: "bg-[#090a14] border-indigo-500/20",
+    color: "bg-[#090a14]",
     cardContent: <MockSaaSView />,
   },
   {
@@ -680,7 +680,7 @@ const steps: SplitStep[] = [
       "Vector RAG Setup",
       "Custom Model Training",
     ],
-    color: "bg-[#06100c] border-emerald-500/20",
+    color: "bg-[#06100c]",
     cardContent: <MockAIView />,
   },
   {
@@ -690,13 +690,13 @@ const steps: SplitStep[] = [
     description:
       "Building a mobile app shouldn't mean managing two separate codebases. We deploy unified React Native architectures with native device capabilities.",
     tags: ["iOS & Android", "Single Codebase Build", "App Store Submission"],
-    color: "bg-[#12080a] border-rose-500/20",
+    color: "bg-[#12080a]",
     cardContent: <MockMobileView />,
   },
 ];
 
 export default function BrandedSplitStepper() {
-  // color drives the active step's rail, number badge, arrow and tint.
+  // color drives the active step's number badge, arrow and tags.
   return <SplitStepper steps={steps} color="#6366f1" />;
 }
 ```
@@ -742,7 +742,7 @@ export default function BrandedSplitStepper() {
 | `SplitStep` | `description` | `string` | Required | Detailed paragraph text explaining the specific feature or step in the workflow. |
 | `SplitStep` | `tags` | `string[]` | `undefined` | An optional array of keyword strings rendered as interactive pill badges underneath the description. Glows with the active theme color when selected. |
 | `SplitStep` | `cardContent` | `React.ReactNode` | Required | The custom JSX/UI payload (e.g., analytics charts, terminals, mockups) rendered inside the sticky 3D card for this specific step. |
-| `SplitStep` | `color` | `string` | `"bg-zinc-900 text-white"` | Optional Tailwind background and border color classes applied to the specific showcase card surface (e.g., `"bg-[#090a14] border-indigo-500/20"`). |
+| `SplitStep` | `color` | `string` | `"bg-zinc-900 text-white"` | Optional Tailwind background and text classes applied to the specific deck card (e.g., `"bg-[#090a14]"`). The card is lit by shadow, so it needs no border. |
 
 ## Works with other components
 
@@ -763,7 +763,7 @@ Give each step a `cardContent` node, such as a chart, terminal or app mockup, an
 
 ## How do I react when the user changes step?
 
-Pass `onStepChange`. It receives the new step index whenever the user clicks a different narrative step. It does not fire on scroll, because the stepper is click-driven. Use it to sync analytics or other UI, and see [Scroll Accordion Showcase](https://avaraui.com/docs/nextjs/split-scroll-stepper) for the scroll-driven version.
+Pass `onStepChange`. It receives the new step index whenever the active step changes, whether the reader scrolls or clicks a step. Use it to sync analytics or other UI, and see [Scroll Accordion Showcase](https://avaraui.com/docs/nextjs/split-scroll-stepper) for the scroll-driven version.
 
 ## How do I adjust the depth of the stacked cards?
 
