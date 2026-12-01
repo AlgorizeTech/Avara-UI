@@ -213,12 +213,12 @@ const AGENT_BUBBLE = cn(BUBBLE_BASE, "rounded-2xl rounded-tl-sm bg-[#F7F7F6] tex
 const USER_BUBBLE = cn(BUBBLE_BASE, "rounded-2xl rounded-tr-sm bg-primary text-primary-foreground");
 
 const WINDOW_H = {
-	sm: "h-[236px] lg:h-[252px]",
-	md: "h-[288px] lg:h-[300px]",
-	lg: "h-[320px] lg:h-[336px]",
+	sm: "h-[300px] sm:h-[236px] lg:h-[252px]",
+	md: "h-[350px] sm:h-[288px] lg:h-[300px]",
+	lg: "h-[360px] sm:h-[320px] lg:h-[336px]",
 } as const;
 /** The slot every scene is centred in: as tall as the tallest window, so the stage never jumps between scenes. */
-const SLOT_H = "h-[320px] lg:h-[366px]";
+const SLOT_H = "h-[380px] sm:h-[320px] lg:h-[366px]";
 
 /** A window with a fixed height per size, so the stage never jumps between scenes. */
 function Window({
@@ -248,7 +248,7 @@ function Window({
 				<span className="ml-2 min-w-0 flex-1 truncate font-mono text-[10.5px] opacity-60">{title}</span>
 				<Tile glyph={glyph} size={22} />
 			</div>
-			<div className="flex min-h-0 flex-1 flex-col p-4">{children}</div>
+			<div className="flex min-h-0 flex-1 flex-col p-3 sm:p-4">{children}</div>
 		</div>
 	);
 }
@@ -283,7 +283,7 @@ function Mini({ kind }: { kind: number }) {
 						return (
 							<span
 								key={p.name}
-								className={cn("flex min-h-0 flex-col rounded-[1em] p-[0.8em]", hot ? "bg-primary text-primary-foreground" : cn(MINI_WELL, "text-foreground"))}>
+								className={cn("flex min-h-0 min-w-0 flex-col rounded-[1em] p-[0.8em]", hot ? "bg-primary text-primary-foreground" : cn(MINI_WELL, "text-foreground"))}>
 								<span className="flex items-center justify-between font-medium">
 									<b className={cn("font-medium", !hot && "text-muted-foreground")}>{p.name}</b>
 									{hot && <i className="rounded-full bg-white/25 px-[0.55em] py-[0.3em] text-[0.8em] not-italic">Popular</i>}
@@ -296,7 +296,7 @@ function Mini({ kind }: { kind: number }) {
 									{p.feats.map((f) => (
 										<span key={f} className="flex items-center gap-[0.4em] text-[0.9em]">
 											<Tick className={hot ? "" : "text-primary"} />
-											{f}
+											<span className="min-w-0 truncate">{f}</span>
 										</span>
 									))}
 								</span>
@@ -540,7 +540,7 @@ function SceneChoose({
 					<Words text="Pricing comes in 3 designs. Which one fits?" d={700} />
 				</p>
 			</div>
-			<div role="radiogroup" aria-label="Pricing design" className="relative mt-3.5 grid grid-cols-3 gap-2">
+			<div role="radiogroup" aria-label="Pricing design" className="relative mt-3.5 grid grid-cols-3 gap-2 max-sm:gap-1.5">
 				{DESIGN_ORDER.map((i, pos) => {
 					const name = DESIGNS[i];
 					const on = i === picked;
@@ -555,7 +555,7 @@ function SceneChoose({
 							onClick={() => onPick(i)}
 							style={at(1500 + pos * 220)}
 							className={cn(
-								"axv-in relative cursor-pointer rounded-2xl bg-[#F7F7F6] p-2 text-left transition-[background-color,transform] hover:-translate-y-px hover:bg-[#EFEFED] dark:bg-background/50 dark:hover:bg-background/70",
+								"axv-in relative min-w-0 cursor-pointer rounded-2xl bg-[#F7F7F6] p-2 text-left max-sm:p-1.5 transition-[background-color,transform] hover:-translate-y-px hover:bg-[#EFEFED] dark:bg-background/50 dark:hover:bg-background/70",
 								SETTLE,
 								FOCUS,
 							)}>
@@ -567,11 +567,14 @@ function SceneChoose({
 									style={at(selectAt)}
 								/>
 							)}
-							<span className="relative block h-[128px] overflow-hidden whitespace-nowrap rounded-xl bg-card p-2 text-[5px] shadow-[0_1px_2px_rgb(0_0_0/0.06),0_6px_14px_-8px_rgb(0_0_0/0.14)]">
-								<Mini kind={i} />
+							<span className="relative block h-[128px] overflow-hidden rounded-xl bg-card p-2 shadow-[0_1px_2px_rgb(0_0_0/0.06),0_6px_14px_-8px_rgb(0_0_0/0.14)] max-sm:h-auto max-sm:p-1.5 max-sm:[container-type:inline-size]">
+								{/* On phones the card is too narrow for 5px type, so the preview keeps its 164 x 112 proportions and scales with the card (cqw). */}
+								<span className="block h-full whitespace-nowrap text-[5px] max-sm:aspect-[164/112] max-sm:h-auto max-sm:text-[length:calc(100cqw/32.8)]">
+									<Mini kind={i} />
+								</span>
 							</span>
-							<span className="relative mt-2 block truncate text-[10.5px] font-semibold leading-tight text-foreground">{name}</span>
-							<span className="relative mt-0.5 block truncate text-[9.5px] leading-snug text-muted-foreground">{DESIGN_NOTES[i]}</span>
+							<span className="relative mt-2 block text-[10.5px] font-semibold leading-tight text-foreground max-sm:text-[9.5px] sm:truncate">{name}</span>
+							<span className="relative mt-0.5 block text-[9.5px] leading-snug text-muted-foreground max-sm:text-[8.5px] sm:truncate">{DESIGN_NOTES[i]}</span>
 							{on && (
 								<span className="axv-pop absolute -right-1.5 -top-1.5 size-4" style={at(selectAt + 60)}>
 									<CheckDot className="size-full" />
