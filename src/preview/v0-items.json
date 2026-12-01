@@ -977,10 +977,9 @@
     "split-flap-minimalist": "Split-Flap Display — Split-Flap — Minimalist Architectural"
   },
   "scroll-accordion": {
-    "scroll-accordion-showcase": "Scroll Accordion Showcase",
-    "text-only": "Scroll Accordion Showcase — Text only",
-    "image-only": "Scroll Accordion Showcase — Image only",
-    "starting-row": "Scroll Accordion Showcase — Starting row"
+    "stacked-rows": "Scroll Accordion Showcase — Stacked rows",
+    "fading-rows": "Scroll Accordion Showcase — Fading rows",
+    "text-only": "Scroll Accordion Showcase — Text only"
   },
   "split-stepper": {
     "split-stepper": "Split Stepper",

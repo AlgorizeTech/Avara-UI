@@ -30,9 +30,6 @@ const EASE_POWER3_OUT =
 /** Soft settle: the house curve for hover, colour and size changes. */
 const SOFT = "ease-[cubic-bezier(0.22,1,0.36,1)]";
 
-/** The one fixed value in the palette: the soft gray well. */
-const WELL = "bg-[#F7F7F6] dark:bg-muted";
-
 /**
  * Where a card sits in the deck: stacked behind the active card, at the
  * front, or waiting below (blurred, so it pulls into focus as it arrives).
@@ -223,12 +220,11 @@ export const SplitStepper = React.forwardRef<HTMLDivElement, SplitStepperProps>(
         )}
         {...props}
       >
-        {/* STEP LIST: one tray, the current step sits in a soft well. */}
+        {/* STEP LIST: one card per step; the current step is lit, the rest sit back. */}
         <div
           data-reveal=""
           className={cn(
-            "relative z-10 flex flex-col gap-2 rounded-[1.75rem] bg-card p-3 ring-1 ring-[#F7F7F6] dark:ring-border/60",
-            "shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]",
+            "relative z-10 flex flex-col gap-4",
             stickySide === "left"
               ? "md:order-2 md:col-span-6 lg:col-span-7"
               : "md:order-1 md:col-span-6 lg:col-span-7",
@@ -245,9 +241,12 @@ export const SplitStepper = React.forwardRef<HTMLDivElement, SplitStepperProps>(
                   rowRefs.current[index] = el;
                 }}
                 className={cn(
-                  "min-h-60 rounded-[1.25rem] p-1.5 transition-[background-color,opacity] duration-500 motion-reduce:transition-none",
+                  "min-h-60 rounded-[1.75rem] bg-card p-4 ring-1 transition-[opacity,box-shadow] duration-500 motion-reduce:transition-none",
+                  "shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]",
                   SOFT,
-                  isActive ? WELL : "opacity-60 hover:bg-muted/50 hover:opacity-100",
+                  isActive
+                    ? "ring-primary/25"
+                    : "opacity-60 ring-[#F7F7F6] hover:opacity-100 dark:ring-border/60",
                 )}
               >
                 <button

@@ -178,8 +178,9 @@ export default function SplitStepperDemo({
   return (
     <div className="w-full">
       <div className="mx-auto w-full max-w-5xl p-4 sm:p-6 md:p-8">
-        {/* The scroll area: scrolling it changes the step, and it never hands the wheel to the page. */}
-        <div className="h-[560px] overflow-y-auto overscroll-contain px-3 py-4 [scrollbar-width:thin]">
+        {/* The scroll area: scrolling it changes the step, and it never hands the wheel to the page.
+            No scrollbar, and the top and bottom fade out instead of cutting off. */}
+        <div className="h-[560px] overflow-y-auto overscroll-contain px-3 py-8 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [-webkit-mask-image:linear-gradient(to_bottom,transparent,black_32px,black_calc(100%-32px),transparent)] [mask-image:linear-gradient(to_bottom,transparent,black_32px,black_calc(100%-32px),transparent)]">
           <SplitStepper
             steps={steps}
             stickySide={stickySide}

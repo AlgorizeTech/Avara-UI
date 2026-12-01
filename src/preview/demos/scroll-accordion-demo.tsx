@@ -4,6 +4,7 @@ import {
   AccordionShowcaseItem,
   ScrollAccordionShowcase,
   ShowcaseDisplayMode,
+  ShowcaseRowEffect,
 } from "@/components/custom/blocks/ScrollAccordionShowcaseBlock";
 
 const showcaseItems: AccordionShowcaseItem[] = [
@@ -72,27 +73,23 @@ const showcaseItems: AccordionShowcaseItem[] = [
 export default function ScrollAccordionDemo({
   displayMode = "both",
   defaultIndex = 0,
+  rowEffect = "stack",
 }: {
   displayMode?: ShowcaseDisplayMode;
   /** Row expanded on first render. */
   defaultIndex?: number;
+  rowEffect?: ShowcaseRowEffect;
 }) {
   return (
     <div className="w-full">
       <div className="mx-auto w-full max-w-6xl p-4 sm:p-6 md:p-8">
-        {/* The scroll area: scrolling it moves through the rows, and it never hands the wheel to the page.
-            The image-only mode has no tall column, so it needs no scroll area. */}
-        <div
-          className={
-            displayMode === "image-only"
-              ? undefined
-              : "h-[620px] overflow-y-auto overscroll-contain [scrollbar-width:thin]"
-          }
-        >
+        {/* The scroll area: scrolling it moves through the rows, and it never hands the wheel to the page. */}
+        <div className="h-[620px] overflow-y-auto overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <ScrollAccordionShowcase
             items={showcaseItems}
             displayMode={displayMode}
             defaultIndex={defaultIndex}
+            rowEffect={rowEffect}
             localStorageKey="primaryColor"
           />
         </div>

@@ -93,22 +93,13 @@ export default function TextOnlyShowcase() {
   return <ScrollAccordionShowcase items={items} displayMode="text-only" />;
 }`;
 
-export const usageImageOnly = `import { ScrollAccordionShowcase, type AccordionShowcaseItem } from "@/components/custom/blocks/ScrollAccordionShowcaseBlock";
+export const usageFade = `import { ScrollAccordionShowcase, type AccordionShowcaseItem } from "@/components/custom/blocks/ScrollAccordionShowcaseBlock";
 
 ${showcaseItems}
 
-export default function ImageOnlyShowcase() {
-  // "image-only" keeps the scroll-driven visual and hides the copy.
-  return <ScrollAccordionShowcase items={items} displayMode="image-only" />;
-}`;
-
-export const usageDefaultIndex = `import { ScrollAccordionShowcase, type AccordionShowcaseItem } from "@/components/custom/blocks/ScrollAccordionShowcaseBlock";
-
-${showcaseItems}
-
-export default function ShowcaseStartingOnThird() {
-  // defaultIndex picks which row is open before the user scrolls.
-  return <ScrollAccordionShowcase items={items} defaultIndex={2} />;
+export default function FadingShowcase() {
+  // Rows dissolve as they near the top or bottom of the scroll area.
+  return <ScrollAccordionShowcase items={items} rowEffect="fade" />;
 }`;
 
 <ExampleShowcase headingLevel={2}
@@ -117,8 +108,8 @@ export default function ShowcaseStartingOnThird() {
   installation={<Installation name="scroll-accordion-showcase" usage="below" />}
   examples={[
     {
-      title: "Scroll accordion showcase",
-      description: "One row per item; the sticky card follows whichever row is active.",
+      title: "Stacked rows",
+      description: "Rows pile up at the top while the image stays fixed in the centre.",
       propNotes: [
         {
           lead: "Pass",
@@ -127,10 +118,25 @@ export default function ShowcaseStartingOnThird() {
             "as `{ id, stepNumber, title, description, image }[]` — `tags` is optional and renders as pill badges when the row expands.",
         },
       ],
-      props: { displayMode: "both" },
+      props: { displayMode: "both", rowEffect: "stack" },
       ground: "stone",
       usage: usageDefault,
       code: extractCode("src/components/custom/blocks/ScrollAccordionShowcaseBlock.tsx"),
+    },
+    {
+      title: "Fading rows",
+      propNotes: [
+        {
+          lead: "Set",
+          prop: "rowEffect",
+          value: '"fade"',
+          effect:
+            "to dissolve rows as they near the top or bottom instead of stacking them.",
+        },
+      ],
+      props: { displayMode: "both", rowEffect: "fade" },
+      ground: "stone",
+      usage: usageFade,
     },
     {
       title: "Text only",
@@ -140,53 +146,19 @@ export default function ShowcaseStartingOnThird() {
           prop: "displayMode",
           value: '"text-only"',
           effect:
-            "to drop the sticky image column and run the accordion full width.",
+            "to drop the image column and run the accordion full width.",
         },
       ],
       props: { displayMode: "text-only" },
       ground: "stone",
       usage: usageTextOnly,
     },
-    {
-      title: "Image only",
-      propNotes: [
-        {
-          lead: "Set",
-          prop: "displayMode",
-          value: '"image-only"',
-          effect:
-            "to keep the scroll-driven visual and replace the copy with a horizontal step selector.",
-        },
-      ],
-      props: { displayMode: "image-only" },
-      ground: "stone",
-      usage: usageImageOnly,
-    },
-    {
-      title: "Starting row",
-      propNotes: [
-        {
-          prop: "defaultIndex",
-          value: '{0}',
-          effect:
-            "is the zero-based row expanded before the reader scrolls.",
-        },
-        {
-          prop: "scrollerRef",
-          effect:
-            "points the internal IntersectionObserver at a custom scroll container instead of the window.",
-        },
-      ],
-      props: { displayMode: "both", defaultIndex: 2 },
-      ground: "stone",
-      usage: usageDefaultIndex,
-    },
   ]}
 />
 
 ## About Scroll Accordion Showcase
 
-**What it is.** `ScrollAccordionShowcase` combines numbered accordion rows with a sticky visual panel across three `displayMode` options (`both`, `text-only`, `image-only`), optional `tags` pills, and a `defaultIndex` starting row.
+**What it is.** `ScrollAccordionShowcase` combines numbered accordion rows with a sticky visual panel with a fixed, centred image, a `rowEffect` of `stack` or `fade`, optional `tags` pills, and a `defaultIndex` starting row.
 
 **How it is built.** Uses `IntersectionObserver` (targeting `window` or a custom `scrollerRef`) to expand rows as they cross the reading line and resolves accent colors at runtime from CSS variables or `localStorage`.
 
@@ -198,7 +170,7 @@ export default function ShowcaseStartingOnThird() {
 
 **When to use**
 
-- Scroll-triggered feature/service showcases with expanding numbered rows and a sticky preview (`displayMode="both" | "text-only" | "image-only"`)
+- Scroll-triggered feature/service showcases with expanding numbered rows and a sticky preview (`displayMode="both" | "text-only"`, `rowEffect="stack" | "fade"`)
 
 **When not to use**
 
@@ -253,17 +225,34 @@ export default function ShowcaseStartingOnThird() {
           <code>displayMode</code>
         </td>
         <td>
-          <code>"both" | "text-only" | "image-only"</code>
+          <code>"both" | "text-only"</code>
         </td>
         <td>
           <code>"both"</code>
         </td>
         <td>
-          Controls the rendered layout structure. <code>"both"</code> renders
-          the two-column grid with JS-driven sticky tracking;{" "}
-          <code>"text-only"</code> renders isolated accordion cards;{" "}
-          <code>"image-only"</code> renders a horizontal step selector bar above
-          the visual showcase card.
+          <code>"both"</code> renders the accordion beside an image pinned in
+          the centre of the scroll area; <code>"text-only"</code> renders the
+          accordion alone.
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <code>ScrollAccordionShowcase</code>
+        </td>
+        <td>
+          <code>rowEffect</code>
+        </td>
+        <td>
+          <code>"stack" | "fade"</code>
+        </td>
+        <td>
+          <code>"stack"</code>
+        </td>
+        <td>
+          <code>"stack"</code> piles scrolled rows up at the top;{" "}
+          <code>"fade"</code> dissolves rows near the top and bottom edges
+          (needs scroll-driven animation support, otherwise rows stay visible).
         </td>
       </tr>
       <tr>
@@ -505,7 +494,7 @@ Pass a React ref to that scrollable element via `scrollerRef` so the internal `I
 
 ## Can I show only text or only images?
 
-Yes. `displayMode` accepts `"both"`, `"text-only"` and `"image-only"`, and `"both"` is the default two-column layout. Use `defaultIndex`, which starts at `0`, to choose which row is expanded when the component first mounts.
+Yes for text: `displayMode="text-only"` drops the image column, and `"both"` is the default two-column layout. `rowEffect` chooses whether rows stack up at the top (`"stack"`, the default) or fade out near the edges (`"fade"`). Use `defaultIndex`, which starts at `0`, to choose which row is expanded when the component first mounts.
 
 ## How do I add tags and a badge to a step?
 

@@ -199,16 +199,6 @@ export default function DeepDeck() {
   );
 }`;
 
-export const usageColor = `import { SplitStepper, type SplitStep } from "@/components/custom/blocks/SplitStepperBlock";
-import { BarChart3, Cpu, LayoutTemplate, Smartphone, Sparkles } from "lucide-react";
-
-${splitSteps}
-
-export default function BrandedSplitStepper() {
-  // color drives the active step's number badge, arrow and tags.
-  return <SplitStepper steps={steps} color="#6366f1" />;
-}`;
-
 <ExampleShowcase minHeight={640} headingLevel={2}
   name="split-stepper"
   columns={1}
@@ -269,19 +259,6 @@ export default function BrandedSplitStepper() {
       props: { stickySide: "right", cardOffset: 40, cardDepthScale: 0.12 },
       ground: "stone",
       usage: usageDepth,
-    },
-    {
-      title: "Custom color",
-      propNotes: [
-        {
-          prop: "color",
-          effect:
-            "themes the active badge, arrow and tags. A hex is applied inline; a Tailwind class also works.",
-        },
-      ],
-      props: { stickySide: "right", color: "#6366f1" },
-      ground: "stone",
-      usage: usageColor,
     },
   ]}
 />

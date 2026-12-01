@@ -504,9 +504,12 @@ export const ScrollAccordionShowcase = React.forwardRef<
         // A. The image column is as tall as the visible area and pinned with
         // CSS sticky, so the card sits dead centre and never moves while the
         // rows scroll. Only the height is measured, never a per-frame offset.
-        if (displayMode === "both") {
+        if (displayMode !== "image-only") {
           if (desktop.matches) {
-            grid.style.setProperty("--stage-h", `${viewHeight}px`);
+            // Layout pixels (clientHeight), not the on-screen rect, which a
+            // scaled preview shrinks.
+            const stageHeight = scrolls ? scroller.clientHeight : window.innerHeight;
+            grid.style.setProperty("--stage-h", `${stageHeight}px`);
           } else {
             grid.style.removeProperty("--stage-h");
           }
@@ -692,15 +695,18 @@ export const ScrollAccordionShowcase = React.forwardRef<
           {displayMode !== "image-only" && (
             <div
               ref={rowsRef}
-              // Room above and below, so the first and last row can reach the
-              // middle of the scroll area, level with the image.
+              // Room below (and above, beside the image), so the first and last
+              // row can reach the middle of the scroll area and a stacked card
+              // can be scrolled up to its pinned spot.
               style={
                 displayMode === "both"
                   ? {
                       paddingBlock:
                         "max(0px, calc(var(--stage-h, 0px) / 2 - 3rem))",
                     }
-                  : undefined
+                  : displayMode === "text-only"
+                    ? { paddingBottom: "calc(var(--stage-h, 0px) / 2)" }
+                    : undefined
               }
               className={cn(
                 "w-full flex flex-col gap-4 sm:gap-6",
@@ -734,6 +740,7 @@ export const ScrollAccordionShowcase = React.forwardRef<
                         "group relative flex flex-col justify-between overflow-hidden rounded-[1.75rem] bg-card p-5 sm:p-7",
                         "transition-[box-shadow,transform] duration-500 motion-reduce:transition-none",
                         SOFT,
+                        "ring-1 ring-foreground/[0.07]",
                         rowEffect === "fade" && "scroll-accordion-fade",
                         isActive
                           ? cn("-translate-y-px", RAISED_SHADOW)
