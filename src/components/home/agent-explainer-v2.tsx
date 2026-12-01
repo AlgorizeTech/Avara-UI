@@ -213,12 +213,12 @@ const AGENT_BUBBLE = cn(BUBBLE_BASE, "rounded-2xl rounded-tl-sm bg-[#F7F7F6] tex
 const USER_BUBBLE = cn(BUBBLE_BASE, "rounded-2xl rounded-tr-sm bg-primary text-primary-foreground");
 
 const WINDOW_H = {
-	sm: "h-[300px] sm:h-[236px] lg:h-[252px]",
-	md: "h-[350px] sm:h-[288px] lg:h-[300px]",
-	lg: "h-[360px] sm:h-[320px] lg:h-[336px]",
+	sm: "h-[264px] sm:h-[236px] lg:h-[252px]",
+	md: "h-[334px] sm:h-[288px] lg:h-[300px]",
+	lg: "h-[290px] sm:h-[320px] lg:h-[336px]",
 } as const;
 /** The slot every scene is centred in: as tall as the tallest window, so the stage never jumps between scenes. */
-const SLOT_H = "h-[380px] sm:h-[320px] lg:h-[366px]";
+const SLOT_H = "h-[340px] sm:h-[320px] lg:h-[366px]";
 
 /** A window with a fixed height per size, so the stage never jumps between scenes. */
 function Window({
@@ -583,7 +583,7 @@ function SceneChoose({
 							{on && !touched && (
 								<span
 									aria-hidden
-									className="axv-ripple pointer-events-none absolute left-1/2 top-[58%] size-8 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/30 opacity-0"
+									className="axv-ripple pointer-events-none absolute left-1/2 top-[58%] size-8 max-sm:top-[30%] max-sm:size-5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/30 opacity-0"
 									style={at(CLICK_AT - 40)}
 								/>
 							)}
@@ -593,8 +593,8 @@ function SceneChoose({
 				{!touched && (
 					<MousePointer2
 						aria-hidden
-						className="ax-cursor pointer-events-none absolute z-10 size-4 fill-foreground text-card"
-						style={{ ...at(1500), left: "50%", top: "58%" }}
+						className="ax-cursor pointer-events-none absolute left-1/2 top-[var(--cy)] z-10 size-4 fill-foreground text-card [--cy:58%] max-sm:[--cy:30%]"
+						style={at(1500)}
 					/>
 				)}
 			</div>
@@ -744,13 +744,14 @@ export function AgentExplainerV2() {
 			ref={ref}
 			data-paused={paused ? "true" : "false"}
 			className={cn(
-				"ax-stage grid gap-4 rounded-[1.75rem] bg-card p-3 sm:p-5 lg:grid-cols-[minmax(0,330px)_minmax(0,1fr)] lg:gap-7",
+				"ax-stage flex flex-col gap-1 rounded-[1.75rem] bg-card p-3 sm:p-5 lg:grid lg:grid-cols-[minmax(0,330px)_minmax(0,1fr)] lg:gap-7",
 				TRAY_SHADOW,
 			)}>
 			{/* The screen: who is talking to whom, and what is on the wire. */}
 			<div
 				onPointerMove={follow}
-				className="group/screen relative isolate order-1 overflow-hidden rounded-[1.25rem] bg-[#F7F7F6] p-3 dark:bg-background/50 sm:p-5 lg:order-2">
+				style={{ "--o": scene * 2 + 1 } as CSSProperties}
+				className="group/screen relative isolate my-2 overflow-hidden rounded-[1.25rem] bg-[#F7F7F6] p-3 dark:bg-background/50 max-lg:[order:var(--o)] sm:p-5 lg:order-2 lg:my-0">
 				{/* Dotted ground that fades out toward the edges, and the light that follows the pointer. */}
 				<div
 					aria-hidden
@@ -866,20 +867,26 @@ export function AgentExplainerV2() {
 			{/* The steps: a timeline you can jump along, or let it play. */}
 			{/* On large screens this column is taken out of the grid's height (absolute inside a relative cell),
 			    so the stage is as tall as the screen on the right and never changes with the open step's note. */}
-			<div className="order-2 lg:relative lg:order-1">
-			<div className="flex h-full flex-col lg:absolute lg:inset-0">
-				<ol {...containerProps} className="relative flex flex-col gap-1">
-						<span ref={pillRef} aria-hidden className="pointer-events-none absolute left-0 top-0 rounded-[1.25rem] bg-foreground/[0.06] opacity-0" />
+			<div className="max-lg:contents lg:relative lg:order-1">
+			<div className="flex h-full flex-col max-lg:contents lg:absolute lg:inset-0">
+				<ol {...containerProps} className="relative flex flex-col gap-1 max-lg:contents">
+						<span ref={pillRef} aria-hidden className="pointer-events-none absolute left-0 top-0 rounded-[1.25rem] bg-foreground/[0.06] opacity-0 max-lg:hidden" />
 					{SCENES.map((s, i) => {
 						const active = i === scene;
 						const done = i < scene;
+						/* On phones the list is the page: the screen card is ordered in right after the open step (see `--o`). */
 						return (
-							<li key={s.label} data-pill className="axv-in relative z-10" style={at(180 + i * 55)}>
+							<li
+								key={s.label}
+								data-pill
+								className="axv-in relative z-10 max-lg:[order:var(--o)]"
+								style={{ ...at(180 + i * 55), "--o": i * 2 } as CSSProperties}>
 								{i < SCENES.length - 1 && (
 									<span
 										aria-hidden
 										className={cn(
 											"absolute -bottom-3 left-[32px] top-[56px] w-0.5 rounded-full transition-colors duration-700",
+											active && "max-lg:hidden",
 											done ? "bg-primary/60" : "bg-foreground/10",
 										)}
 									/>
@@ -945,7 +952,7 @@ export function AgentExplainerV2() {
 					})}
 				</ol>
 
-				<div className="mt-4 flex flex-wrap gap-2 lg:mt-auto lg:pt-5">
+				<div className="mt-4 flex flex-wrap gap-2 max-lg:order-last lg:mt-auto lg:pt-5">
 					<span style={at(560)} className="axv-in inline-flex items-center gap-2 rounded-full bg-[#F7F7F6] py-1 pl-1.5 pr-3 text-[11px] font-medium text-foreground dark:bg-background/50">
 						<Tile glyph="registry" size={22} />
 						{COMPONENT_COUNT ? `${COMPONENT_COUNT} components indexed` : "Searchable component index"}

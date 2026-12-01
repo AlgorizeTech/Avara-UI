@@ -1932,7 +1932,7 @@ button {
   60%,
   to {
     left: 50%;
-    top: 58%;
+    top: var(--cy, 58%);
   }
 }
 
