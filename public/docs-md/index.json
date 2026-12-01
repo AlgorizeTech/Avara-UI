@@ -183,6 +183,12 @@
       "originalMdx": "[framework]\\cart\\page.mdx"
     },
     {
+      "name": "nextjs/cash-calendar",
+      "path": "/docs-md/nextjs-cash-calendar.md",
+      "url": "/docs/nextjs/cash-calendar",
+      "originalMdx": "[framework]\\cash-calendar\\page.mdx"
+    },
+    {
       "name": "nextjs/chart",
       "path": "/docs-md/nextjs-chart.md",
       "url": "/docs/nextjs/chart",
@@ -1255,6 +1261,12 @@
       "path": "/docs-md/reactjs-cart.md",
       "url": "/docs/reactjs/cart",
       "originalMdx": "[framework]\\cart\\page.mdx"
+    },
+    {
+      "name": "reactjs/cash-calendar",
+      "path": "/docs-md/reactjs-cash-calendar.md",
+      "url": "/docs/reactjs/cash-calendar",
+      "originalMdx": "[framework]\\cash-calendar\\page.mdx"
     },
     {
       "name": "reactjs/chart",

@@ -5,7 +5,7 @@ import { HoneycombCarousel } from "@/components/custom/blocks/HoneycombCarouselB
 export default function HoneycombCarouselDemo() {
   return (
     <div className="w-full">
-      <div className="mx-auto w-full rounded-3xl bg-[#F5F5F4] p-4 sm:p-6 md:p-8 dark:bg-transparent">
+      <div className="mx-auto w-full p-4 sm:p-6 md:p-8">
         <HoneycombCarousel />
       </div>
     </div>

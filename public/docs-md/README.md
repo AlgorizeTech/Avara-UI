@@ -37,6 +37,7 @@ This directory contains auto-generated Markdown versions of all MDX documentatio
 - [nextjs/card-stack](/docs-md/nextjs-card-stack.md) - Source: `[framework]\card-stack\page.mdx`
 - [nextjs/carousel](/docs-md/nextjs-carousel.md) - Source: `[framework]\carousel\page.mdx`
 - [nextjs/cart](/docs-md/nextjs-cart.md) - Source: `[framework]\cart\page.mdx`
+- [nextjs/cash-calendar](/docs-md/nextjs-cash-calendar.md) - Source: `[framework]\cash-calendar\page.mdx`
 - [nextjs/chart](/docs-md/nextjs-chart.md) - Source: `[framework]\chart\page.mdx`
 - [nextjs/chat](/docs-md/nextjs-chat.md) - Source: `[framework]\chat\page.mdx`
 - [nextjs/chat-bubble](/docs-md/nextjs-chat-bubble.md) - Source: `[framework]\chat-bubble\page.mdx`
@@ -216,6 +217,7 @@ This directory contains auto-generated Markdown versions of all MDX documentatio
 - [reactjs/card-stack](/docs-md/reactjs-card-stack.md) - Source: `[framework]\card-stack\page.mdx`
 - [reactjs/carousel](/docs-md/reactjs-carousel.md) - Source: `[framework]\carousel\page.mdx`
 - [reactjs/cart](/docs-md/reactjs-cart.md) - Source: `[framework]\cart\page.mdx`
+- [reactjs/cash-calendar](/docs-md/reactjs-cash-calendar.md) - Source: `[framework]\cash-calendar\page.mdx`
 - [reactjs/chart](/docs-md/reactjs-chart.md) - Source: `[framework]\chart\page.mdx`
 - [reactjs/chat](/docs-md/reactjs-chat.md) - Source: `[framework]\chat\page.mdx`
 - [reactjs/chat-bubble](/docs-md/reactjs-chat-bubble.md) - Source: `[framework]\chat-bubble\page.mdx`

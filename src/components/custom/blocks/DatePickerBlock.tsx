@@ -1,12 +1,8 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import {
-  AlertCircle,
-  Calendar as CalendarIcon,
-  Clock,
-  RotateCcw,
-} from "lucide-react";
+import { AlertCircle, Clock, RotateCcw } from "lucide-react";
+import { CalendarIcon } from "@/components/custom/ui/animated-icons";
 import React, {
   forwardRef,
   useCallback,
@@ -30,7 +26,7 @@ import {
 // DYNAMIC THEME ENGINE
 // ==========================================
 export type DatePickerColor = "indigo" | "rose" | "emerald" | "zinc" | string;
-export type DatePickerVariant = "default" | "filled" | "underlined" | "glow" | "calendar";
+export type DatePickerVariant = "default" | "filled" | "underlined" | "glow" | "calendar" | "well";
 export type DatePickerSize = "sm" | "md" | "lg";
 
 /**
@@ -376,6 +372,15 @@ export const DatePickerBlock = forwardRef<HTMLDivElement, DatePickerBlockProps>(
           ),
           active: "",
         };
+      if (variant === "well")
+        return {
+          wrapper: cn(
+            baseWrapper,
+            "rounded-full bg-[#F7F7F6] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#EFEFED] focus-visible:ring-2 focus-visible:ring-ring dark:bg-background/50 dark:hover:bg-background/70",
+            hasError && "ring-2 ring-destructive/40",
+          ),
+          active: "ring-2 ring-ring",
+        };
       if (hasError)
         return {
           wrapper: cn(
@@ -573,7 +578,10 @@ export const DatePickerBlock = forwardRef<HTMLDivElement, DatePickerBlockProps>(
               : [unfoldOn("width"), popOn("opacity"), popOn("scale"), popOn("translate")].join(", "),
           }}
           className={cn(
-            "absolute z-50 overflow-hidden bg-popover text-popover-foreground border border-border rounded-xl shadow-xl origin-top",
+            "absolute z-50 overflow-hidden origin-top",
+            variant === "well"
+              ? "rounded-[1.75rem] bg-card text-card-foreground ring-1 ring-[#F7F7F6] shadow-[0_24px_48px_-24px_rgb(0_0_0/0.28),0_1px_2px_rgb(0_0_0/0.04)] dark:ring-border/60"
+              : "rounded-xl border border-border bg-popover text-popover-foreground shadow-xl",
             alignRight ? "right-0" : "left-0",
             // Never wider than the viewport minus a margin, so a phone still
             // sees the whole thing.

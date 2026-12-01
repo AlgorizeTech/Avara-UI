@@ -245,7 +245,7 @@ export default function AgentGraphDemo({
 
   return (
     <div
-      className="w-full relative overflow-hidden rounded-3xl bg-[#F5F5F4] dark:bg-transparent"
+      className="w-full relative overflow-hidden"
     >
       <div className="px-4 sm:px-8 md:px-10 py-16 sm:py-20 md:py-[100px] flex items-center justify-center">
         <AgentGraph

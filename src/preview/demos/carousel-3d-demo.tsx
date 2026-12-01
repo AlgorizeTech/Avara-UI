@@ -73,7 +73,7 @@ export default function Carousel3DDemo({
     // pill, arrows, dots), so repointing the token here recolours all of it.
     <div
       style={accentStyle(color)}
-      className="mx-auto relative flex min-h-[600px] w-full items-center justify-center overflow-hidden rounded-3xl bg-[#F5F5F4] px-4 py-8 sm:py-12 md:px-8 dark:bg-transparent"
+      className="mx-auto relative flex min-h-[600px] w-full items-center justify-center overflow-hidden px-4 py-8 sm:py-12 md:px-8"
     >
       {/* Subtle Ambient Backglow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3/4 h-3/4 bg-primary/5 dark:bg-primary/10 blur-[140px] rounded-full pointer-events-none" />

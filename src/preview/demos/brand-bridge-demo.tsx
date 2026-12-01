@@ -24,7 +24,7 @@ export default function BrandBridgeDemo({
 
   return (
     <div className="w-full">
-      <div className="mx-auto w-full max-w-xl rounded-3xl bg-[#F5F5F4] p-4 sm:p-6 md:p-8 dark:bg-transparent">
+      <div className="mx-auto w-full max-w-xl p-4 sm:p-6 md:p-8">
         <BrandBridge
           brands={brands}
           title={resolvedTitle}

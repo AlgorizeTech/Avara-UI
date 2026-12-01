@@ -120,7 +120,7 @@ const steps: SplitStep[] = [
     description:
       "Most landing pages fail quietly. Traffic comes in, nothing happens. We engineer high-converting layouts with engaging Motion & GSAP animations.",
     tags: ["Conversion Focused", "Figma To Code", "Mobile First"],
-    color: "bg-[#0c0c10] border-amber-500/20",
+    color: "bg-[#0c0c10]",
     cardContent: <MockLandingView />,
   },
   {
@@ -134,7 +134,7 @@ const steps: SplitStep[] = [
       "Stripe Integration",
       "Real-Time Sync",
     ],
-    color: "bg-[#090a14] border-indigo-500/20",
+    color: "bg-[#090a14]",
     cardContent: <MockSaaSView />,
   },
   {
@@ -148,7 +148,7 @@ const steps: SplitStep[] = [
       "Vector RAG Setup",
       "Custom Model Training",
     ],
-    color: "bg-[#06100c] border-emerald-500/20",
+    color: "bg-[#06100c]",
     cardContent: <MockAIView />,
   },
   {
@@ -158,7 +158,7 @@ const steps: SplitStep[] = [
     description:
       "Building a mobile app shouldn't mean managing two separate codebases. We deploy unified React Native architectures with native device capabilities.",
     tags: ["iOS & Android", "Single Codebase Build", "App Store Submission"],
-    color: "bg-[#12080a] border-rose-500/20",
+    color: "bg-[#12080a]",
     cardContent: <MockMobileView />,
   },
 ];`;
@@ -186,37 +186,14 @@ export default function ServicesSectionMirrored() {
   return <SplitStepper steps={steps} stickySide="left" />;
 }`;
 
-export const usageDepth = `import { SplitStepper, type SplitStep } from "@/components/custom/blocks/SplitStepperBlock";
-import { BarChart3, Cpu, LayoutTemplate, Smartphone, Sparkles } from "lucide-react";
-
-${splitSteps}
-
-export default function DeepDeck() {
-  // cardOffset is the vertical gap (px) between stacked cards;
-  // cardDepthScale is how much each one shrinks behind the active card.
-  return (
-    <SplitStepper steps={steps} cardOffset={40} cardDepthScale={0.12} />
-  );
-}`;
-
-export const usageColor = `import { SplitStepper, type SplitStep } from "@/components/custom/blocks/SplitStepperBlock";
-import { BarChart3, Cpu, LayoutTemplate, Smartphone, Sparkles } from "lucide-react";
-
-${splitSteps}
-
-export default function BrandedSplitStepper() {
-  // color drives the active step's rail, number badge, arrow and tint.
-  return <SplitStepper steps={steps} color="#6366f1" />;
-}`;
-
-<ExampleShowcase minHeight={430} headingLevel={2}
+<ExampleShowcase minHeight={640} headingLevel={2}
   name="split-stepper"
   columns={1}
   installation={<Installation name="split-stepper" usage="below" />}
   examples={[
     {
       title: "Split stepper",
-      description: "Text on the scrolling side, `cardContent` on the sticky deck.",
+      description: "Scroll the steps or click one; its `cardContent` comes forward on the deck.",
       propNotes: [
         {
           lead: "Pass",
@@ -227,10 +204,11 @@ export default function BrandedSplitStepper() {
         {
           prop: "onStepChange",
           effect:
-            "fires with the index whenever the reader clicks a new narrative step.",
+            "fires with the index whenever the active step changes, by scrolling or by clicking.",
         },
       ],
       props: { stickySide: "right" },
+      ground: "stone",
       usage: usageDefault,
       code: extractCode("src/components/custom/blocks/SplitStepperBlock.tsx"),
     },
@@ -246,38 +224,8 @@ export default function BrandedSplitStepper() {
         },
       ],
       props: { stickySide: "left" },
+      ground: "stone",
       usage: usageStickyLeft,
-    },
-    {
-      title: "Deck depth",
-      propNotes: [
-        {
-          prop: "cardOffset",
-          value: '{16}',
-          effect:
-            "is the pixel Y-translation applied to each stacked card.",
-        },
-        {
-          prop: "cardDepthScale",
-          value: '{0.05}',
-          effect:
-            "shrinks each deeper card by that fraction.",
-        },
-      ],
-      props: { stickySide: "right", cardOffset: 40, cardDepthScale: 0.12 },
-      usage: usageDepth,
-    },
-    {
-      title: "Custom color",
-      propNotes: [
-        {
-          prop: "color",
-          effect:
-            "themes the active rail, badge and arrow. A hex is applied inline; a Tailwind class also works.",
-        },
-      ],
-      props: { stickySide: "right", color: "#6366f1" },
-      usage: usageColor,
     },
   ]}
 />
@@ -575,9 +523,9 @@ export default function BrandedSplitStepper() {
           <code>"bg-zinc-900 text-white"</code>
         </td>
         <td>
-          Optional Tailwind background and border color classes applied to the
-          specific showcase card surface (e.g.,{" "}
-          <code>"bg-[#090a14] border-indigo-500/20"</code>).
+          Optional Tailwind background and text classes applied to the specific
+          deck card (e.g., <code>"bg-[#090a14]"</code>). The card is lit by
+          shadow, so it needs no border.
         </td>
       </tr>
     </tbody>
@@ -603,7 +551,7 @@ Give each step a `cardContent` node, such as a chart, terminal or app mockup, an
 
 ## How do I react when the user changes step?
 
-Pass `onStepChange`. It receives the new step index whenever the user clicks a different narrative step. It does not fire on scroll, because the stepper is click-driven. Use it to sync analytics or other UI, and see <DocLink to="split-scroll-stepper">Scroll Accordion Showcase</DocLink> for the scroll-driven version.
+Pass `onStepChange`. It receives the new step index whenever the active step changes, whether the reader scrolls or clicks a step. Use it to sync analytics or other UI, and see <DocLink to="split-scroll-stepper">Scroll Accordion Showcase</DocLink> for the scroll-driven version.
 
 ## How do I adjust the depth of the stacked cards?
 

@@ -6,7 +6,7 @@ url: https://avaraui.com/docs/nextjs/vertical-tabs
 
 # Shadcn Tabs
 
-A responsive tab navigation component (`VerticalTabs`) supporting horizontal and `vertical` orientations across eight `variant` styles with animated sliding indicators and keyboard navigation.
+A responsive tab navigation component (`VerticalTabs`) supporting horizontal and `vertical` orientations across nine `variant` styles with animated sliding indicators and keyboard navigation.
 
 ## Installation
 
@@ -97,7 +97,7 @@ export default function MediaTabs() {
 One prop moves the rail beside the pane. Nothing else about the API changes.
 
 - Set `orientation="vertical"` to put the rail in a fixed-width column on the left with the pane filling the rest — and to stack the two below `md`, so a phone still gets a readable list.
-- `variant` is unchanged by the switch — all eight styles render in either direction.
+- `variant` is unchanged by the switch — all nine styles render in either direction.
 
 ```tsx
 import { VerticalTabs, type TabItem } from "@/components/custom/blocks/VerticalTabs";
@@ -293,6 +293,73 @@ const tabs: TabItem[] = [
 export default function SegmentedTabs() {
   // Best for three or four short labels — it is a control, not a nav.
   return <VerticalTabs tabs={tabs} variant="segmented" />;
+}
+```
+
+## Pill
+
+The Calendar's Day / Week / Month switch: a borderless well with one raised pill that slides to the active tab.
+
+- Set `variant="pill"` for a borderless track with a card-coloured pill that glides to the active tab, plus a faint one that follows the pointer.
+
+```tsx
+import { VerticalTabs, type TabItem } from "@/components/custom/blocks/VerticalTabs";
+import { Camera, Clapperboard, Music, Settings } from "lucide-react";
+
+const tabs: TabItem[] = [
+  {
+    id: "photos",
+    label: "Photos",
+    icon: Camera, // the Lucide component itself, not a string
+    content: (
+      <p>
+        This is the PHOTOS tab content. Here you would display your photo
+        gallery, albums, or image collection grids. The smooth crossfade
+        animation makes navigating between these rich content areas feel
+        native.
+      </p>
+    ),
+  },
+  {
+    id: "music",
+    label: "Music",
+    icon: Music,
+    content: (
+      <p>
+        This is the MUSIC tab content. Imagine a playlist, audio player
+        controls, or your favorite albums rendered perfectly within this
+        dark-mode optimized space.
+      </p>
+    ),
+  },
+  {
+    id: "videos",
+    label: "Videos",
+    icon: Clapperboard,
+    content: (
+      <p>
+        This is the VIDEOS tab content. Video players, stream links, or
+        watch-later lists belong here. Notice how the active indicator clearly
+        shows your current location in the app structure.
+      </p>
+    ),
+  },
+  {
+    id: "settings",
+    label: "Settings",
+    icon: Settings,
+    content: (
+      <p>
+        Adjust your preferences, notification settings, and privacy controls
+        here.
+      </p>
+    ),
+  },
+];
+
+export default function PillTabs() {
+  // The house tab design: use it wherever a component needs tabs. It ignores `color`.
+  return <VerticalTabs tabs={tabs} variant="pill" />;
 }
 ```
 
@@ -1056,7 +1123,7 @@ export default function VerticalGlassTabs() {
 
 ## About Shadcn Tabs
 
-**What it is.** `VerticalTabs` renders accessible horizontal or vertical tab rails with eight `variant` styles (`default`, `underline`, `segmented`, `bordered`, `minimal`, `glass`, `soft`, `elevated`), icons, and directional panel transitions.
+**What it is.** `VerticalTabs` renders accessible horizontal or vertical tab rails with nine `variant` styles (`default`, `underline`, `segmented`, `pill`, `bordered`, `minimal`, `glass`, `soft`, `elevated`), icons, and directional panel transitions.
 
 **How it is built.** Implements WAI-ARIA `tablist` / `tab` / `aria-controls` keyboard navigation (`ArrowLeft`/`ArrowRight` in horizontal, `ArrowUp`/`ArrowDown` in vertical, plus `Home`/`End`). Travelling indicators and directional panel slides respect `prefers-reduced-motion` by falling back to a plain fade.
 
@@ -1066,7 +1133,7 @@ export default function VerticalGlassTabs() {
 
 **When to use**
 
-- Horizontal or vertical tabbed interfaces with 8 visual variants and directional content transitions
+- Horizontal or vertical tabbed interfaces with 9 visual variants and directional content transitions
 
 **When not to use**
 
@@ -1162,7 +1229,7 @@ All 8 options as live previews: https://avaraui.com/view/vertical-tabs
 | --- | --- | --- | --- |
 | `tabs` | `TabItem[]` | Required | Array of objects containing the tab `id`, `label`, optional `icon`, and the `content` to render. |
 | `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | Which way the tab rail runs. `horizontal` puts it across the top as a bar that scrolls sideways when the tabs outgrow the width; `vertical` puts it beside the content pane, stacking above it below `md`. |
-| `variant` | `"default" \| "glass" \| "minimal" \| "bordered" \| "underline" \| "segmented" \| "soft" \| "elevated"` | `"default"` | The visual treatment, independent of `orientation`. `default` is a filled pill on a card; `underline` marks the active tab with an accent bar and no fill; `segmented` groups the tabs in one recessed track; `soft` tints the accent instead of filling with it; `elevated` gives every tab its own card; `bordered` joins rail and pane inside one outline; `minimal` removes every background container; and `glass` frosts them. |
+| `variant` | `"default" \| "glass" \| "minimal" \| "bordered" \| "underline" \| "segmented" \| "pill" \| "soft" \| "elevated"` | `"default"` | The visual treatment, independent of `orientation`. `default` is a filled pill on a card; `underline` marks the active tab with an accent bar and no fill; `segmented` groups the tabs in one recessed track; `pill` is the Calendar&apos;s Day / Week / Month switch, a borderless track with one raised pill that slides to the active tab; `soft` tints the accent instead of filling with it; `elevated` gives every tab its own card; `bordered` joins rail and pane inside one outline; `minimal` removes every background container; and `glass` frosts them. |
 | `color` | `"primary" \| "indigo" \| "rose" \| "emerald" \| "purple" \| "zinc" \| string` | `"primary"` | Applies the active state color to the selected tab. Accepts preset names or valid hex codes (e.g. `"#FF0055"`) — a hex also derives its own label color, so pale accents stay readable. |
 | `defaultActiveId` | `string` | `tabs[0].id` | Optionally specify which tab ID should be open when the component first mounts. |
 | `className` | `string` | `—` | Merged onto the outer wrapper, so layout and background belong here. |
@@ -1181,7 +1248,7 @@ The rail is a real `tablist` where only the selected tab is in the page tab orde
 
 ## Which VerticalTabs variants are available?
 
-`variant` accepts `"default"`, `"glass"`, `"minimal"`, `"bordered"`, `"underline"`, `"segmented"`, `"soft"` and `"elevated"`, and it works independently of `orientation`. `color` sets the selected-tab accent and defaults to `"primary"`, which follows your theme.
+`variant` accepts `"default"`, `"glass"`, `"minimal"`, `"bordered"`, `"underline"`, `"segmented"`, `"pill"`, `"soft"` and `"elevated"`, and it works independently of `orientation`. `color` sets the selected-tab accent and defaults to `"primary"`, which follows your theme.
 
 ## How do I choose which tab is open first?
 

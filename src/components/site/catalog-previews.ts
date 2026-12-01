@@ -20,6 +20,18 @@ export type CatalogPreviewSpec = {
   props?: Record<string, unknown>;
 };
 
+/**
+ * A still image for a component that does not hold up as a live card: one that
+ * needs a stage far wider than a card, or an interaction (a chosen
+ * conversation, typed messages) to look like itself. Keep it a transparent
+ * WebP cropped to what the component paints, so the card's own surface shows
+ * around it. It is shown whole, never cropped.
+ */
+export type ImagePreviewSpec = { image: string; alt: string };
+
+/** What a card's preview panel can show. */
+export type PreviewSpec = CatalogPreviewSpec | ImagePreviewSpec;
+
 /** Slugs whose docs page shows a demo registered under a different name. */
 export const PREVIEW_NAME_OVERRIDES: Record<string, string> = {
   "auth-forms": "login-form",
@@ -45,7 +57,6 @@ const SECTION_WIDTH = 1200;
 
 /** Per-slug width, props or a card-specific scene; everything else uses the demo as is. */
 const OVERRIDES: Record<string, Partial<CatalogPreviewSpec>> = {
-  accordion: { width: 600 },
   "action-buttons": {
     // A card-only scene: nine buttons in three even rows.
     component: lazyRetry(() => import("./catalog-scenes/ActionButtonsScene")),
@@ -82,12 +93,110 @@ const OVERRIDES: Record<string, Partial<CatalogPreviewSpec>> = {
 
 const registeredDemos = new Set<string>(sandboxNames);
 
-function buildPreviews(): Record<string, CatalogPreviewSpec> {
-  const specs: Record<string, CatalogPreviewSpec> = {};
+/** A registered demo by name, so a variant that names a missing one fails at build, not as a blank card. */
+function registered(name: string): LazyExoticComponent<ComponentType<any>> {
+  if (!registeredDemos.has(name)) throw new Error(`catalog-previews: no sandbox demo "${name}"`);
+  return sandboxRegistry[name];
+}
+
+/** A card-only scene (see catalog-scenes/), for a variant the demo cannot show as is. */
+const scene = (load: () => Promise<{ default: ComponentType<any> }>) => lazyRetry(load);
+
+/**
+ * The best-looking preview of a component, picked variant by variant. A page
+ * with several good ones (Carousel) has several entries; the home page lists
+ * them by key, and `SLUG_VARIANT` says which one stands for the page on the
+ * all-components grid. Every grid that shows a variant uses this one entry, so
+ * a component never looks different from one place to the next.
+ */
+export const PREVIEW_VARIANTS = {
+  "accordion-inset": {
+    component: registered("accordion"),
+    width: 600,
+    props: { variant: "inset", interaction: "single" },
+  },
+  "brand-bridge-hub": {
+    component: scene(() => import("./catalog-scenes/BrandBridgeScene")),
+    width: 640,
+  },
+  "card-folders": {
+    image: "/assets/previews/folder-cards.webp",
+    alt: "Three folder cards: a photograph in a thick frame with a folder-tab panel holding the number and title.",
+  },
+  "card-stack-fan": { component: registered("card-stack"), width: 640, props: { example: "fan" } },
+  "carousel-3d": { component: registered("carousel-3d"), width: 720 },
+  "carousel-photo-ring": { component: registered("orbit-carousel"), width: 900 },
+  "carousel-radial": { component: registered("carousel"), width: 720, props: { carouselType: "radial" } },
+  "cash-calendar": {
+    image: "/assets/previews/cash-calendar.webp",
+    alt: "The cash calendar: a month of sales and dues by day, a total card and a list of what is still to collect.",
+  },
+  "chart-donut": { component: registered("chart"), width: 560, props: { type: "donut" } },
+  "chat-application": {
+    image: "/assets/previews/chat-app.webp",
+    alt: "The chat application: a contact list beside an open conversation of five messages.",
+  },
+  "chat-bubble-conversation": {
+    component: scene(() => import("./catalog-scenes/ChatBubbleScene")),
+    width: 520,
+  },
+  "collapsible-settings": { component: registered("collapsible"), width: 640, props: { layout: "settings" } },
+  "designs-toolkit-roadmap": {
+    component: scene(() => import("./catalog-scenes/DesignsToolkitRoadmapScene")),
+    width: 980,
+  },
+  "falling-tags-arena": { component: registered("falling-tags"), width: 720 },
+  "data-maps-density-dots": {
+    component: registered("data-maps"),
+    width: 720,
+    props: { variant: "dots", mapId: "map-dots" },
+  },
+  "flavour-carousel": { component: registered("flavour-carousel"), width: 1100 },
+  folder: { component: registered("folder"), width: 640 },
+  "gallery-pill-carousel": {
+    component: registered("gallery"),
+    width: 900,
+    props: { variant: "pill-carousel", autoSlide: true },
+  },
+  "image-compare-classic": {
+    component: registered("image-compare"),
+    width: 720,
+    props: { variant: "classic-slider" },
+  },
+} satisfies Record<string, PreviewSpec>;
+
+export type PreviewVariantKey = keyof typeof PREVIEW_VARIANTS;
+
+/** The variant that stands for a docs page on the all-components grid. */
+const SLUG_VARIANT: Record<string, PreviewVariantKey> = {
+  accordion: "accordion-inset",
+  "brand-bridge": "brand-bridge-hub",
+  card: "card-folders",
+  "card-stack": "card-stack-fan",
+  carousel: "carousel-radial",
+  "cash-calendar": "cash-calendar",
+  chart: "chart-donut",
+  chat: "chat-application",
+  "chat-bubble": "chat-bubble-conversation",
+  collapsible: "collapsible-settings",
+  "designs-toolkit": "designs-toolkit-roadmap",
+  "falling-tags": "falling-tags-arena",
+  "flavour-carousel": "flavour-carousel",
+  folder: "folder",
+  gallery: "gallery-pill-carousel",
+};
+
+function buildPreviews(): Record<string, PreviewSpec> {
+  const specs: Record<string, PreviewSpec> = {};
   for (const group of navigation) {
     if (group.label !== "Ui Components" && group.label !== "Website Sections") continue;
     for (const child of group.children) {
       if (!child.slug || KEEP_MINIATURE.has(child.slug)) continue;
+      const variant = SLUG_VARIANT[child.slug];
+      if (variant) {
+        specs[child.slug] = PREVIEW_VARIANTS[variant];
+        continue;
+      }
       const demo = PREVIEW_NAME_OVERRIDES[child.slug] ?? child.slug;
       const override = OVERRIDES[child.slug];
       const component =
@@ -106,4 +215,4 @@ function buildPreviews(): Record<string, CatalogPreviewSpec> {
   return specs;
 }
 
-export const CATALOG_PREVIEWS: Record<string, CatalogPreviewSpec> = buildPreviews();
+export const CATALOG_PREVIEWS: Record<string, PreviewSpec> = buildPreviews();
