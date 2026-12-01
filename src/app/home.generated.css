@@ -2541,6 +2541,12 @@ button {
   }
 }
 
+@keyframes ax-trace {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
 @keyframes ax-select {
   from {
     box-shadow: 0 0 0 0 transparent;
@@ -2686,6 +2692,13 @@ button {
   .ax-fill {
     transform-origin: left;
     animation: ax-fill var(--t, 5s) linear backwards;
+  }
+
+  /* The step's progress: a line drawn around its icon (v2 walkthrough). */
+  .ax-trace {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    animation: ax-trace var(--t, 5s) linear backwards;
   }
 
   .ax-select {

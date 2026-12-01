@@ -903,6 +903,26 @@ export function AgentExplainerV2() {
 									)}>
 									<span className="relative mt-px shrink-0 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/step:-rotate-3 group-hover/step:scale-105">
 										<Tile glyph={s.glyph} size={40} on={active || done} />
+										{active && (
+											<svg aria-hidden viewBox="0 0 46 46" className="pointer-events-none absolute -inset-[3px] size-[46px]">
+												<rect x="1.5" y="1.5" width="43" height="43" rx="13" fill="none" strokeWidth="2.5" className="stroke-foreground/10" />
+												<rect
+													key={run}
+													x="1.5"
+													y="1.5"
+													width="43"
+													height="43"
+													rx="13"
+													pathLength={1}
+													fill="none"
+													strokeWidth="2.5"
+													strokeLinecap="round"
+													className="ax-trace stroke-primary"
+													style={{ "--t": `${s.ms}ms` } as CSSProperties}
+													onAnimationEnd={() => go((scene + 1) % SCENES.length)}
+												/>
+											</svg>
+										)}
 										{done ? (
 											<CheckDot className="absolute -bottom-1 -right-1 size-4 ring-2 ring-card rounded-full" />
 										) : (
@@ -936,16 +956,6 @@ export function AgentExplainerV2() {
 											</span>
 										</span>
 									</span>
-									{active && (
-										<span className="absolute inset-x-3.5 bottom-1.5 h-[3px] overflow-hidden rounded-full bg-foreground/10">
-											<span
-												key={run}
-												className="ax-fill block h-full rounded-full bg-primary"
-												style={{ "--t": `${s.ms}ms` } as CSSProperties}
-												onAnimationEnd={() => go((scene + 1) % SCENES.length)}
-											/>
-										</span>
-									)}
 								</button>
 							</li>
 						);
