@@ -17,14 +17,14 @@ type Tone = "primary" | "paper" | "ink";
 
 const TONE: Record<GlyphName, Tone> = {
 	you: "paper",
-	agent: "primary",
-	mcp: "ink",
+	agent: "paper",
+	mcp: "paper",
 	registry: "paper",
 	chat: "paper",
 	book: "paper",
 	cards: "paper",
-	terminal: "ink",
-	seal: "primary",
+	terminal: "paper",
+	seal: "paper",
 };
 
 /** The theme's primary, blended toward another colour. */
@@ -49,7 +49,6 @@ const GLOW: Record<Tone, string> = {
 function Scene({ glyph, id }: { glyph: GlyphName; id: string }) {
 	const accent = `url(#${id}a)`;
 	const deep = mix(70, "black");
-	const ink = "var(--foreground)";
 
 	switch (glyph) {
 		case "you":
@@ -67,26 +66,26 @@ function Scene({ glyph, id }: { glyph: GlyphName; id: string }) {
 		case "agent":
 			return (
 				<>
-					<path d="M32 22v-6" stroke="white" strokeWidth="2.4" strokeLinecap="round" />
-					<circle cx="32" cy="13.5" r="3.4" fill="white" />
-					<path d="M7.5 33v7M56.5 33v7" stroke="white" strokeOpacity=".85" strokeWidth="3.4" strokeLinecap="round" />
-					<rect x="13" y="22" width="38" height="29" rx="14.5" fill={mix(32, "black")} />
-					<rect x="13" y="22" width="38" height="29" rx="14.5" fill="none" stroke="white" strokeWidth="2.4" />
-					<rect x="21" y="31" width="6.5" height="10" rx="3.25" fill="white" />
-					<rect x="36.5" y="31" width="6.5" height="10" rx="3.25" fill="white" />
-					<path d="M26 46.5c3.5 1.6 8.5 1.6 12 0" stroke="white" strokeOpacity=".5" strokeWidth="2" strokeLinecap="round" fill="none" />
+					<path d="M32 22v-6" stroke={deep} strokeWidth="2.6" strokeLinecap="round" />
+					<circle cx="32" cy="13.5" r="3.6" fill={accent} />
+					<path d="M8 33v8M56 33v8" stroke={accent} strokeWidth="4" strokeLinecap="round" />
+					<rect x="13" y="22" width="38" height="29" rx="14.5" fill={accent} />
+					<rect x="17.5" y="26.5" width="29" height="20" rx="10" fill={mix(26, "black")} />
+					<rect x="22" y="31" width="6" height="9.5" rx="3" fill="white" />
+					<rect x="36" y="31" width="6" height="9.5" rx="3" fill="white" />
+					<path d="M26.5 45c3.2 1.3 7.8 1.3 11 0" stroke="white" strokeOpacity=".55" strokeWidth="2" strokeLinecap="round" fill="none" />
 				</>
 			);
 		case "mcp":
 			return (
 				<>
-					<path d="M5 32h5M54 32h5" stroke="var(--background)" strokeOpacity=".5" strokeWidth="3" strokeLinecap="round" />
-					<rect x="10" y="26" width="17" height="12" rx="3.5" fill="var(--background)" />
-					<path d="M27 29h6M27 35h6" stroke="var(--background)" strokeWidth="2.8" strokeLinecap="round" />
-					<rect x="39" y="22" width="16" height="20" rx="5" fill="var(--background)" fillOpacity=".92" />
-					<circle cx="46.5" cy="28.5" r="2" fill={ink} />
-					<circle cx="46.5" cy="35.5" r="2" fill={ink} />
-					<path d="M36 25.5l1.3 3.7 3.7 1.3-3.7 1.3L36 35.5l-1.3-3.7L31 30.5l3.7-1.3z" fill={mix(62)} />
+					<path d="M5 32h5M54 32h5" stroke={accent} strokeOpacity=".55" strokeWidth="3" strokeLinecap="round" />
+					<rect x="10" y="26" width="17" height="12" rx="3.5" fill={accent} />
+					<path d="M27 29h6M27 35h6" stroke={accent} strokeWidth="2.8" strokeLinecap="round" />
+					<rect x="39" y="22" width="16" height="20" rx="5" fill={accent} />
+					<circle cx="46.5" cy="28.5" r="2" fill="white" />
+					<circle cx="46.5" cy="35.5" r="2" fill="white" />
+					<path d="M36 12.5l1.5 4.2 4.2 1.5-4.2 1.5L36 23.9l-1.5-4.2-4.2-1.5 4.2-1.5z" fill={mix(70, "var(--card)")} />
 				</>
 			);
 		case "registry": {
@@ -160,13 +159,13 @@ function Scene({ glyph, id }: { glyph: GlyphName; id: string }) {
 		case "terminal":
 			return (
 				<>
-					<rect x="10" y="14" width="44" height="36" rx="7.5" fill="var(--background)" fillOpacity=".1" stroke="var(--background)" strokeOpacity=".9" strokeWidth="2.4" />
-					<path d="M10.5 23h43" stroke="var(--background)" strokeOpacity=".9" strokeWidth="2.2" />
-					<circle cx="16.5" cy="18.6" r="1.5" fill="var(--background)" />
-					<circle cx="22" cy="18.6" r="1.5" fill="var(--background)" fillOpacity=".7" />
-					<circle cx="27.5" cy="18.6" r="1.5" fill="var(--background)" fillOpacity=".5" />
-					<path d="M18 30.5l6.5 5.5L18 41.5" fill="none" stroke={mix(58)} strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
-					<path d="M30 42h11" stroke="var(--background)" strokeWidth="3.2" strokeLinecap="round" />
+					<rect x="10" y="14" width="44" height="36" rx="7.5" fill={mix(14, "var(--card)")} stroke={accent} strokeWidth="2.4" />
+					<path d="M10.5 23h43" stroke={accent} strokeWidth="2.2" />
+					<circle cx="16.5" cy="18.6" r="1.5" fill={accent} />
+					<circle cx="22" cy="18.6" r="1.5" fill={accent} fillOpacity=".7" />
+					<circle cx="27.5" cy="18.6" r="1.5" fill={accent} fillOpacity=".5" />
+					<path d="M18 30.5l6.5 5.5L18 41.5" fill="none" stroke={deep} strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
+					<path d="M30 42h11" stroke={accent} strokeWidth="3.2" strokeLinecap="round" />
 				</>
 			);
 		case "seal":
@@ -175,12 +174,12 @@ function Scene({ glyph, id }: { glyph: GlyphName; id: string }) {
 					{Array.from({ length: 10 }, (_, k) => {
 						const a = (k / 10) * Math.PI * 2;
 						return (
-							<circle key={k} cx={(32 + Math.cos(a) * 16).toFixed(2)} cy={(32 + Math.sin(a) * 16).toFixed(2)} r="6.2" fill="white" />
+							<circle key={k} cx={(32 + Math.cos(a) * 16).toFixed(2)} cy={(32 + Math.sin(a) * 16).toFixed(2)} r="6.2" fill={accent} />
 						);
 					})}
-					<circle cx="32" cy="32" r="17" fill="white" />
-					<circle cx="32" cy="32" r="12.5" fill="none" stroke={mix(100)} strokeOpacity=".28" strokeWidth="1.8" />
-					<path d="M24.5 32.5l5.5 5.5 10-12" fill="none" stroke={deep} strokeWidth="4.4" strokeLinecap="round" strokeLinejoin="round" />
+					<circle cx="32" cy="32" r="17" fill={accent} />
+					<circle cx="32" cy="32" r="12.5" fill="none" stroke="white" strokeOpacity=".4" strokeWidth="1.8" />
+					<path d="M24.5 32.5l5.5 5.5 10-12" fill="none" stroke="white" strokeWidth="4.4" strokeLinecap="round" strokeLinejoin="round" />
 				</>
 			);
 	}

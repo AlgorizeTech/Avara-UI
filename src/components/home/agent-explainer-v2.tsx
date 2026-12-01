@@ -2,10 +2,11 @@
 
 import { Fragment, useEffect, useRef, useState } from "react";
 import type { CSSProperties, PointerEvent, ReactNode } from "react";
-import { ArrowUp, MousePointer2, Pause, Play } from "lucide-react";
+import { ArrowUp, Check, MousePointer2, Pause, Play } from "lucide-react";
 import { COMPONENT_COUNT, REGISTRY_NAMESPACE } from "@/config/site";
 import { CheckDot, Tile, type GlyphName } from "@/components/home/agent-art";
 import { cn } from "@/lib/utils";
+import { useHoverPill } from "@/lib/animate";
 
 /* ═══════════════════════════════════════════════
    HOW AN AI AGENT BUILDS WITH THE LIBRARY — v2
@@ -25,8 +26,10 @@ import { cn } from "@/lib/utils";
 
 const SETTLE = "duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]";
 const FOCUS = "outline-none focus-visible:ring-2 focus-visible:ring-primary/50";
-const STAGE_SHADOW = "shadow-[0_1px_2px_rgba(0,0,0,0.04),0_28px_60px_-28px_rgba(0,0,0,0.22)]";
-const WINDOW_SHADOW = "shadow-[0_1px_2px_rgb(0_0_0/0.05),0_22px_44px_-22px_rgb(0_0_0/0.28)]";
+/** DESIGN.md: Tray shadow for the outer card, Surface shadow for the windows; wells are the soft gray, never outlined. */
+const TRAY_SHADOW = "";
+const SURFACE_SHADOW = "shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]";
+const WELL = "bg-[#F7F7F6] dark:bg-background/50";
 
 const NS = REGISTRY_NAMESPACE;
 
@@ -82,13 +85,13 @@ const SCENES: Scene[] = [
 	{
 		label: "You ask",
 		note: "Describe the page in plain words and name the library. No setup, no API key.",
-		ms: 5200,
+		ms: 5600,
 		glyph: "chat",
 		nodes: [0, 1],
 		links: [0],
 		packets: [
-			{ link: 0, dir: 1, at: 500 },
-			{ link: 0, dir: -1, at: 2600 },
+			{ link: 0, dir: 1, at: 1900 },
+			{ link: 0, dir: -1, at: 3900 },
 		],
 	},
 	{
@@ -103,19 +106,19 @@ const SCENES: Scene[] = [
 	{
 		label: "MCP searches the registry",
 		note: "The MCP server gives the agent real tools, so it searches and inspects components instead of guessing.",
-		ms: 7400,
+		ms: 8000,
 		glyph: "mcp",
 		nodes: [1, 2, 3],
 		links: [1, 2],
 		packets: [
-			{ link: 1, dir: 1, at: 900 },
-			{ link: 2, dir: 1, at: 1400 },
-			{ link: 2, dir: -1, at: 2200 },
-			{ link: 1, dir: -1, at: 2700 },
-			{ link: 1, dir: 1, at: 4200 },
+			{ link: 1, dir: 1, at: 500 },
+			{ link: 2, dir: 1, at: 1200 },
+			{ link: 2, dir: -1, at: 1900 },
+			{ link: 1, dir: -1, at: 2600 },
+			{ link: 1, dir: 1, at: 3900 },
 			{ link: 2, dir: 1, at: 4600 },
-			{ link: 2, dir: -1, at: 5200 },
-			{ link: 1, dir: -1, at: 5600 },
+			{ link: 2, dir: -1, at: 5300 },
+			{ link: 1, dir: -1, at: 6000 },
 		],
 	},
 	{
@@ -126,8 +129,8 @@ const SCENES: Scene[] = [
 		nodes: [0, 1],
 		links: [0],
 		packets: [
-			{ link: 0, dir: -1, at: 500 },
-			{ link: 0, dir: 1, at: 3500 },
+			{ link: 0, dir: -1, at: 1200 },
+			{ link: 0, dir: 1, at: 3300 },
 		],
 	},
 	{
@@ -138,10 +141,10 @@ const SCENES: Scene[] = [
 		nodes: [1, 2, 3],
 		links: [1, 2],
 		packets: [
-			{ link: 1, dir: 1, at: 1300 },
-			{ link: 2, dir: 1, at: 1700 },
-			{ link: 2, dir: -1, at: 2300 },
-			{ link: 1, dir: -1, at: 2700 },
+			{ link: 1, dir: 1, at: 1100 },
+			{ link: 2, dir: 1, at: 1800 },
+			{ link: 2, dir: -1, at: 2500 },
+			{ link: 1, dir: -1, at: 3200 },
 		],
 	},
 	{
@@ -149,8 +152,8 @@ const SCENES: Scene[] = [
 		note: "Last, the skill's checklist: theme tokens, keyboard and dark mode, reduced motion, and a passing build.",
 		ms: 6000,
 		glyph: "seal",
-		nodes: [0, 1, 2, 3],
-		links: [0, 1, 2],
+		nodes: [0, 1],
+		links: [0],
 		packets: [{ link: 0, dir: -1, at: 3900 }],
 	},
 ];
@@ -167,10 +170,20 @@ const SKILL_STEPS = [
 
 /** Three real designs of the Pricing section, as its docs page shows them. */
 const DESIGNS = ["Plans + toggle", "Quote builder", "Usage based"] as const;
+const DESIGN_NOTES = ["3 tiers + toggle", "Sliders and a quote", "Metered pricing"] as const;
 
 const CHECKS = ["Theme tokens only", "Keyboard + dark mode", "Reduced motion on", "Build passes"] as const;
 
-const DOT_CLASS = "size-2 rounded-full bg-current opacity-20";
+/** macOS window controls. The three colours are literal on purpose: they are the platform's, not the theme's. */
+function Lights({ className }: { className?: string }) {
+	return (
+		<span aria-hidden className={cn("flex shrink-0 items-center gap-1.5", className)}>
+			<i className="size-2.5 rounded-full bg-[#FF5F57]" />
+			<i className="size-2.5 rounded-full bg-[#FEBC2E]" />
+			<i className="size-2.5 rounded-full bg-[#28C840]" />
+		</span>
+	);
+}
 
 /* ─── Pieces shared by the scenes ─── */
 
@@ -181,7 +194,7 @@ function Words({ text, d, step = 90 }: { text: string; d: number; step?: number 
 			{text.split(" ").map((word, i) => (
 				<Fragment key={i}>
 					{i > 0 && " "}
-					<span className="ax-word inline-block" style={at(d + i * step)}>
+					<span className="axv-word inline-block" style={at(d + i * step)}>
 						{word}
 					</span>
 				</Fragment>
@@ -190,31 +203,36 @@ function Words({ text, d, step = 90 }: { text: string; d: number; step?: number 
 	);
 }
 
-const BUBBLE = "rounded-2xl rounded-tl-sm bg-foreground/[0.05] px-3 py-2 text-[12px] leading-relaxed text-foreground";
+const BUBBLE_BASE = "max-w-[85%] px-3.5 py-2.5 text-[12.5px] leading-relaxed";
+/** The agent speaks on the left, in a soft well. You speak on the right, in the accent. */
+const AGENT_BUBBLE = cn(BUBBLE_BASE, "rounded-2xl rounded-tl-sm bg-[#F7F7F6] text-foreground dark:bg-background/50");
+const USER_BUBBLE = cn(BUBBLE_BASE, "rounded-2xl rounded-tr-sm bg-primary text-primary-foreground");
 
 /** A fixed-height window, so the stage never jumps between scenes. */
 function Window({
 	title,
 	glyph,
 	dark,
+	compact,
 	children,
 }: {
 	title: string;
 	glyph: GlyphName;
 	dark?: boolean;
+	/** A shorter window. The stage keeps its height and centres it. */
+	compact?: boolean;
 	children: ReactNode;
 }) {
 	return (
 		<div
 			className={cn(
-				"flex h-[320px] flex-col overflow-hidden rounded-2xl ring-1",
-				WINDOW_SHADOW,
-				dark ? "bg-neutral-950 text-neutral-100 ring-white/10" : "bg-card text-foreground ring-foreground/[0.07]",
+				"flex flex-col overflow-hidden rounded-[1.25rem]",
+				compact ? "h-[236px] lg:h-[252px]" : "h-[340px] lg:h-[380px]",
+				SURFACE_SHADOW,
+				dark ? "bg-neutral-950 text-neutral-100" : "bg-card text-foreground",
 			)}>
-			<div className={cn("flex items-center gap-1.5 border-b px-3.5 py-2", dark ? "border-white/10" : "border-foreground/[0.07]")}>
-				<span className={DOT_CLASS} />
-				<span className={DOT_CLASS} />
-				<span className={DOT_CLASS} />
+			<div className={cn("flex items-center gap-1.5 px-3.5 py-2", dark ? "bg-white/[0.07]" : "bg-[#EFEFED] dark:bg-white/[0.06]")}>
+				<Lights />
 				<span className="ml-2 min-w-0 flex-1 truncate font-mono text-[10.5px] opacity-60">{title}</span>
 				<Tile glyph={glyph} size={22} />
 			</div>
@@ -223,41 +241,173 @@ function Window({
 	);
 }
 
-/** A tiny wireframe of each pricing design. */
+/**
+ * A believable render of each Pricing design, not a wireframe. Every size is in
+ * `em`, so the caller picks the scale with one font size on the wrapper.
+ */
+const PLANS = [
+	{ name: "Starter", price: "$9", feats: ["3 projects", "5 GB storage", "Email support", "Basic analytics", "Community forum", "1 team member"] },
+	{ name: "Pro", price: "$29", feats: ["Unlimited projects", "100 GB storage", "Priority support", "Advanced analytics", "Custom domains", "10 team members"], hot: true },
+	{ name: "Team", price: "$79", feats: ["Everything in Pro", "1 TB storage", "SSO + roles", "Audit logs", "99.9% uptime SLA", "Unlimited members"] },
+] as const;
+const RAISED = "shadow-[0_1px_2px_rgba(0,0,0,0.06),0_3px_6px_-3px_rgba(0,0,0,0.14)]";
+const MINI_WELL = "bg-[#F7F7F6] dark:bg-background/50";
+
+function Tick({ className }: { className?: string }) {
+	return <Check aria-hidden strokeWidth={3} className={cn("size-[1.15em] shrink-0", className)} />;
+}
+
 function Mini({ kind }: { kind: number }) {
 	if (kind === 0) {
 		return (
-			<div className="flex h-full flex-col items-center gap-1.5">
-				<span className="h-1.5 w-9 rounded-full bg-foreground/15" />
-				<span className="flex w-full flex-1 gap-1">
-					<span className="flex-1 rounded bg-foreground/[0.07]" />
-					<span className="flex-1 rounded bg-primary/30" />
-					<span className="flex-1 rounded bg-foreground/[0.07]" />
+			<div className="flex h-full flex-col items-center gap-[0.8em] leading-none">
+				<span className={cn("flex rounded-full p-[0.3em] font-medium", MINI_WELL)}>
+					<i className={cn("rounded-full bg-card px-[1.1em] py-[0.5em] not-italic text-foreground", RAISED)}>Monthly</i>
+					<i className="px-[1.1em] py-[0.5em] not-italic text-muted-foreground">Yearly</i>
+				</span>
+				<span className="grid min-h-0 w-full flex-1 grid-cols-3 gap-[0.6em]">
+					{PLANS.map((p) => {
+						const hot = "hot" in p;
+						return (
+							<span
+								key={p.name}
+								className={cn("flex min-h-0 flex-col rounded-[1em] p-[0.8em]", hot ? "bg-primary text-primary-foreground" : cn(MINI_WELL, "text-foreground"))}>
+								<span className="flex items-center justify-between font-medium">
+									<b className={cn("font-medium", !hot && "text-muted-foreground")}>{p.name}</b>
+									{hot && <i className="rounded-full bg-white/25 px-[0.55em] py-[0.3em] text-[0.8em] not-italic">Popular</i>}
+								</span>
+								<b className="mt-[0.5em] flex items-baseline gap-[0.15em] text-[1.9em] font-semibold tracking-tight">
+									{p.price}
+									<span className={cn("text-[0.45em] font-medium", hot ? "opacity-70" : "text-muted-foreground")}>/mo</span>
+								</b>
+								<span className="my-[0.7em] flex flex-1 flex-col justify-evenly gap-[0.3em]">
+									{p.feats.map((f) => (
+										<span key={f} className="flex items-center gap-[0.4em] text-[0.9em]">
+											<Tick className={hot ? "" : "text-primary"} />
+											{f}
+										</span>
+									))}
+								</span>
+								<i
+									className={cn(
+										"mt-auto rounded-full bg-card py-[0.6em] text-center text-[0.9em] font-medium not-italic text-foreground",
+										!hot && RAISED,
+									)}>
+									Choose {p.name}
+								</i>
+							</span>
+						);
+					})}
 				</span>
 			</div>
 		);
 	}
 	if (kind === 1) {
+		const row = cn("flex items-center justify-between rounded-[0.8em] px-[0.8em] py-[0.6em]", MINI_WELL);
+		const toggle = (
+			<span className="relative block h-[1.4em] w-[2.4em] rounded-full bg-primary">
+				<i className="absolute right-[0.2em] top-[0.2em] size-[1em] rounded-full bg-card" />
+			</span>
+		);
+		const stepper = (value: string) => (
+			<span className="flex items-center gap-[0.6em] font-semibold text-foreground">
+				<i className={cn("grid size-[1.7em] place-items-center rounded-full bg-card not-italic", RAISED)}>−</i>
+				{value}
+				<i className={cn("grid size-[1.7em] place-items-center rounded-full bg-card not-italic", RAISED)}>+</i>
+			</span>
+		);
+		const segmented = (a: string, b: string) => (
+			<span className="flex rounded-full bg-card p-[0.25em] text-[0.9em] font-medium text-muted-foreground">
+				<i className="rounded-full bg-primary px-[0.7em] py-[0.3em] not-italic text-primary-foreground">{a}</i>
+				<i className="px-[0.7em] py-[0.3em] not-italic">{b}</i>
+			</span>
+		);
 		return (
-			<div className="flex h-full gap-1.5">
-				<span className="flex flex-1 flex-col justify-center gap-1.5">
-					{[0, 1, 2].map((n) => (
-						<span key={n} className="flex items-center gap-1">
-							<i className="size-1.5 rounded-sm bg-primary/60" />
-							<i className="h-1 flex-1 rounded-full bg-foreground/15" />
-						</span>
-					))}
+			<div className="flex h-full gap-[0.8em] leading-none">
+				<span className="flex min-w-0 flex-1 flex-col justify-between gap-[0.5em]">
+					<b className="font-semibold text-foreground">Build your plan</b>
+					<span className={row}>
+						<b className="font-medium text-foreground">Seats</b>
+						{stepper("25")}
+					</span>
+					<span className={row}>
+						<b className="font-medium text-foreground">Projects</b>
+						{stepper("12")}
+					</span>
+					<span className={row}>
+						<b className="font-medium text-foreground">Storage</b>
+						{segmented("1 TB", "5 TB")}
+					</span>
+					<span className={row}>
+						<b className="font-medium text-foreground">Region</b>
+						{segmented("US", "EU")}
+					</span>
+					<span className={row}>
+						<b className="font-medium text-foreground">Support</b>
+						{toggle}
+					</span>
 				</span>
-				<span className="w-1/3 rounded bg-foreground/[0.08]" />
+				<span className="flex w-[38%] shrink-0 flex-col rounded-[1em] bg-primary p-[0.9em] text-primary-foreground">
+					<b className="font-medium opacity-75">Estimate</b>
+					<b className="mt-[0.5em] flex items-baseline gap-[0.15em] text-[2em] font-semibold tracking-tight">
+						$145<span className="text-[0.45em] font-medium opacity-75">/mo</span>
+					</b>
+					<span className="mt-[0.9em] flex flex-1 flex-col justify-evenly text-[0.9em] opacity-90">
+						{[
+							["Seats × 25", "$75"],
+							["Projects × 12", "$24"],
+							["Storage 1 TB", "$26"],
+							["Support", "$20"],
+						].map(([k, v]) => (
+							<span key={k} className="flex justify-between">
+								<i className="not-italic opacity-80">{k}</i>
+								<i className="font-semibold not-italic">{v}</i>
+							</span>
+						))}
+					</span>
+					<i className="mt-[0.8em] rounded-full bg-card py-[0.6em] text-center text-[0.9em] font-medium not-italic text-foreground">Get a quote</i>
+				</span>
 			</div>
 		);
 	}
+	const BARS = [38, 52, 44, 66, 58, 72, 48, 80, 64, 90, 76, 96];
 	return (
-		<div className="flex h-full flex-col justify-center gap-2 px-1">
-			<span className="relative h-1 rounded-full bg-foreground/15">
-				<span className="absolute left-0 top-0 h-1 w-2/3 rounded-full bg-primary/60" />
+		<div className="flex h-full flex-col gap-[0.8em] leading-none">
+			<span className="flex items-end justify-between">
+				<span className="flex flex-col gap-[0.5em]">
+					<b className="font-medium text-muted-foreground">Usage this month</b>
+					<b className="text-[2.2em] font-semibold tracking-tight text-foreground">
+						$48<span className="ml-[0.2em] text-[0.42em] font-medium text-muted-foreground">/mo</span>
+					</b>
+				</span>
+				<i className={cn("rounded-full px-[0.9em] py-[0.55em] text-[0.9em] font-medium not-italic text-muted-foreground", MINI_WELL)}>Pay as you go</i>
 			</span>
-			<span className="mx-auto h-2.5 w-10 rounded bg-foreground/20" />
+			<span className={cn("flex min-h-[3em] flex-1 items-end gap-[0.5em] rounded-[0.8em] px-[0.8em] pb-[0.7em] pt-[1em]", MINI_WELL)}>
+				{BARS.map((h, i) => (
+					<i key={i} className={cn("flex-1 rounded-t-[0.3em] not-italic", i > 8 ? "bg-primary" : "bg-primary/35")} style={{ height: `${h}%` }} />
+				))}
+			</span>
+			<span className="relative block h-[0.55em] rounded-full bg-[#EFEFED] dark:bg-background/70">
+				<span className="absolute inset-y-0 left-0 w-[62%] rounded-full bg-primary" />
+				<span className={cn("absolute left-[62%] top-1/2 size-[1.7em] -translate-x-1/2 -translate-y-1/2 rounded-full bg-card", RAISED)} />
+			</span>
+			<span className="flex justify-between text-[0.9em] text-muted-foreground">
+				<i className="not-italic">0</i>
+				<i className="not-italic">50k requests</i>
+				<i className="not-italic">100k</i>
+			</span>
+			<span className="grid grid-cols-3 gap-[0.6em]">
+				{[
+					["Included", "50k"],
+					["Used", "62k"],
+					["Overage", "$0.0008"],
+				].map(([k, v]) => (
+					<span key={k} className={cn("flex flex-col gap-[0.5em] rounded-[0.8em] px-[0.8em] py-[0.7em]", MINI_WELL)}>
+						<b className="font-medium text-muted-foreground">{k}</b>
+						<b className="font-semibold text-foreground">{v}</b>
+					</span>
+				))}
+			</span>
 		</div>
 	);
 }
@@ -268,16 +418,16 @@ function SceneAsk() {
 	return (
 		<Window title="Chat · your project" glyph="chat">
 			<div className="space-y-3">
-				<div className="flex items-start gap-2.5">
-					<Tile glyph="you" size={28} />
-					<p className={BUBBLE}>
+				<div className="flex items-start justify-end gap-2.5">
+					<p className={USER_BUBBLE}>
 						<Words text={`Using ${NS}, add a pricing section to my landing page.`} d={700} step={110} />
 					</p>
+					<Tile glyph="you" size={28} />
 				</div>
-				<div className="ax-in flex items-start gap-2.5" style={at(2800)}>
+				<div className="axv-in flex items-start gap-2.5" style={at(2800)}>
 					<Tile glyph="agent" size={28} />
-					<p className={BUBBLE}>
-						<Words text="On it. I'll read the skill first, then look in the registry." d={3000} step={70} />
+					<p className={AGENT_BUBBLE}>
+						<Words text="On it. I'll read the skill first, then look in the registry." d={2900} step={70} />
 					</p>
 				</div>
 			</div>
@@ -285,7 +435,7 @@ function SceneAsk() {
 				<span className="flex-1">Message your agent</span>
 				<span
 					className="ax-press flex size-6 items-center justify-center rounded-full bg-primary text-primary-foreground"
-					style={at(300)}>
+					style={at(1800)}>
 					<ArrowUp className="size-3" aria-hidden />
 				</span>
 			</div>
@@ -296,12 +446,12 @@ function SceneAsk() {
 function SceneSkill() {
 	return (
 		<Window title="SKILL.md" glyph="book">
-			<div className="ax-in flex items-center gap-2 text-[11px] text-foreground/60">Read before any code is written</div>
+			<div className="axv-in flex items-center gap-2 text-[11px] text-foreground/60">Read before any code is written</div>
 			<ol className="mt-2.5 space-y-1.5">
 				{SKILL_STEPS.map((s, i) => (
 					<li
 						key={s.label}
-						className="ax-in flex items-center gap-2.5 rounded-lg bg-foreground/[0.04] px-2.5 py-1"
+						className="axv-in flex items-center gap-2.5 rounded-lg bg-foreground/[0.04] px-2.5 py-1"
 						style={at(500 + i * 620)}>
 						<span className="flex size-4 shrink-0 items-center justify-center rounded-full bg-primary text-[9px] font-bold text-primary-foreground">
 							{i + 1}
@@ -311,7 +461,7 @@ function SceneSkill() {
 					</li>
 				))}
 			</ol>
-			<p className="ax-in mt-auto text-[10.5px] text-foreground/60" style={at(4400)}>
+			<p className="axv-in mt-auto text-[10.5px] text-foreground/60" style={at(4400)}>
 				Plus the rules: theme tokens, no <span className="font-mono">next/*</span>, reduced motion.
 			</p>
 		</Window>
@@ -320,7 +470,7 @@ function SceneSkill() {
 
 function ToolCall({ name, args, d }: { name: string; args: string; d: number }) {
 	return (
-		<div className="ax-in" style={at(d)}>
+		<div className="axv-in" style={at(d)}>
 			<p className="flex items-center gap-1.5 font-semibold text-primary">
 				<Tile glyph="mcp" size={16} />
 				{name}
@@ -332,7 +482,7 @@ function ToolCall({ name, args, d }: { name: string; args: string; d: number }) 
 
 function ToolResult({ d, children }: { d: number; children: ReactNode }) {
 	return (
-		<div className="ax-in flex items-start gap-2 rounded-lg bg-foreground/[0.04] px-2.5 py-2 text-foreground" style={at(d)}>
+		<div className="axv-in flex items-start gap-2 rounded-lg bg-foreground/[0.04] px-2.5 py-2 text-foreground" style={at(d)}>
 			<CheckDot className="mt-px size-4" />
 			<span className="min-w-0 break-words">{children}</span>
 		</div>
@@ -344,17 +494,17 @@ function SceneMcp() {
 		<Window title="MCP · shadcn" glyph="mcp">
 			<div className="space-y-2 font-mono text-[10.5px] leading-snug">
 				<ToolCall name="search_items_in_registries" args={`{ registries: ["${NS}"], query: "pricing" }`} d={300} />
-				<ToolResult d={3000}>
+				<ToolResult d={3400}>
 					<b className="font-semibold">pricing</b> <span className="text-foreground/60">Pricing section</span>
 				</ToolResult>
 				<div className="pt-1">
-					<ToolCall name="view_items_in_registries" args={`{ items: ["${NS}/pricing"] }`} d={3600} />
+					<ToolCall name="view_items_in_registries" args={`{ items: ["${NS}/pricing"] }`} d={3700} />
 				</div>
-				<ToolResult d={5900}>
+				<ToolResult d={6800}>
 					Pricing.tsx, pricing-theme.ts <span className="text-foreground/60">needs button, toggle-group, tilted-card</span>
 				</ToolResult>
 			</div>
-			<p className="ax-in mt-auto text-[10.5px] text-foreground/60" style={at(6500)}>
+			<p className="axv-in mt-auto text-[10.5px] text-foreground/60" style={at(7300)}>
 				Every name above came from the registry, not from the model&apos;s memory.
 			</p>
 		</Window>
@@ -374,7 +524,7 @@ function SceneChoose({
 		<Window title="Chat · your project" glyph="cards">
 			<div className="flex items-start gap-2.5">
 				<Tile glyph="agent" size={28} />
-				<p className={BUBBLE}>
+				<p className={AGENT_BUBBLE}>
 					<Words text="Pricing comes in 3 designs. Which one fits?" d={700} />
 				</p>
 			</div>
@@ -390,18 +540,19 @@ function SceneChoose({
 							onClick={() => onPick(i)}
 							style={at(1500 + i * 220)}
 							className={cn(
-								"ax-in relative cursor-pointer rounded-xl p-2 text-left ring-1 transition-[box-shadow,background-color,transform]",
+								"axv-in relative cursor-pointer rounded-2xl p-2 text-left transition-[box-shadow,background-color,transform]",
 								SETTLE,
 								FOCUS,
 								on
 									? "-translate-y-0.5 bg-primary/[0.07] shadow-[0_10px_20px_-10px_color-mix(in_oklab,var(--primary)_55%,transparent)] ring-2 ring-primary"
-									: "bg-foreground/[0.03] ring-foreground/10 hover:-translate-y-px hover:ring-foreground/25",
+									: "bg-[#F7F7F6] hover:-translate-y-px hover:bg-[#EFEFED] dark:bg-background/50 dark:hover:bg-background/70",
 								on && !touched && "ax-select",
 							)}>
-							<span className="block h-14 rounded-lg bg-card p-1.5 shadow-[0_1px_2px_rgb(0_0_0/0.06)]">
+							<span className="block h-[172px] overflow-hidden whitespace-nowrap rounded-xl bg-card p-2 text-[5px] shadow-[0_1px_2px_rgb(0_0_0/0.06),0_6px_14px_-8px_rgb(0_0_0/0.14)]">
 								<Mini kind={i} />
 							</span>
-							<span className="mt-1.5 block text-[10px] font-medium leading-tight text-foreground">{name}</span>
+							<span className="mt-2 block truncate text-[10.5px] font-semibold leading-tight text-foreground">{name}</span>
+							<span className="mt-0.5 block truncate text-[9.5px] leading-snug text-muted-foreground">{DESIGN_NOTES[i]}</span>
 							{on && <CheckDot className="absolute -right-1.5 -top-1.5 size-4" />}
 						</button>
 					);
@@ -414,7 +565,7 @@ function SceneChoose({
 					/>
 				)}
 			</div>
-			<p className="ax-in mt-auto text-[10.5px] text-foreground/60" style={at(3800)}>
+			<p className="axv-in mt-auto text-[10.5px] text-foreground/60" style={at(3800)}>
 				Nothing is installed until you answer.
 			</p>
 		</Window>
@@ -427,9 +578,9 @@ function Ok() {
 
 function SceneInstall({ picked }: { picked: number }) {
 	return (
-		<Window title="Terminal" glyph="terminal" dark>
+		<Window title="Terminal" glyph="terminal" dark compact>
 			<div className="space-y-1.5 font-mono text-[10.5px] leading-snug">
-				<p className="ax-in text-neutral-500" style={at(0)}>
+				<p className="axv-in text-neutral-500" style={at(0)}>
 					# you chose: {DESIGNS[picked]}
 				</p>
 				<p>
@@ -437,23 +588,23 @@ function SceneInstall({ picked }: { picked: number }) {
 					<Words text={`npx shadcn@latest add ${NS}/pricing --yes`} d={300} step={120} />
 					<span aria-hidden className="ax-blink ml-0.5 inline-block h-3 w-1.5 translate-y-0.5 bg-neutral-100" />
 				</p>
-				<p className="ax-in" style={at(1500)}>
+				<p className="axv-in" style={at(2900)}>
 					<Ok />
 					Found pricing in {NS}
 				</p>
-				<p className="ax-in" style={at(2100)}>
+				<p className="axv-in" style={at(3500)}>
 					<Ok />
 					Installed button, toggle-group, tilted-card
 				</p>
-				<p className="ax-in break-all" style={at(2700)}>
+				<p className="axv-in break-all" style={at(3900)}>
 					<Ok />
 					Added components/custom/blocks/Pricing.tsx
 				</p>
-				<p className="ax-in break-all" style={at(3100)}>
+				<p className="axv-in break-all" style={at(4300)}>
 					<Ok />
 					Added components/custom/blocks/pricing-theme.ts
 				</p>
-				<p className="ax-in pt-1 text-neutral-400" style={at(4200)}>
+				<p className="axv-in pt-1 text-neutral-400" style={at(5100)}>
 					<Ok />
 					Read pricing.md: props and import path
 				</p>
@@ -465,38 +616,49 @@ function SceneInstall({ picked }: { picked: number }) {
 function SceneShip({ picked }: { picked: number }) {
 	return (
 		<Window title="Your landing page" glyph="seal">
-			<div className="overflow-hidden rounded-lg bg-foreground/[0.04] ring-1 ring-foreground/[0.06]">
-				<div className="flex items-center gap-1 px-2.5 py-1.5">
-					<span className="size-1.5 rounded-full bg-foreground/15" />
-					<span className="size-1.5 rounded-full bg-foreground/15" />
-					<span className="size-1.5 rounded-full bg-foreground/15" />
-					<span className="ml-2 h-2 flex-1 rounded-full bg-foreground/[0.07]" />
-				</div>
-				<div className="space-y-2 px-3 pb-3">
-					<div className="ax-in flex items-center justify-between" style={at(150)}>
-						<span className="h-1.5 w-10 rounded-full bg-foreground/20" />
-						<span className="h-1.5 w-16 rounded-full bg-foreground/10" />
+			<div className="flex min-h-0 flex-1 gap-4">
+				{/* The page the agent built, drawn straight into the window. */}
+				<div className="flex min-w-0 flex-1 flex-col justify-center">
+					<div className="axv-in flex items-center justify-between text-[9px] leading-none" style={at(150)}>
+						<span className="flex items-center gap-1.5 text-[10px] font-semibold text-foreground">
+							<i className="size-3 rounded-[4px] bg-primary" />
+							Acme
+						</span>
+						<span className="flex items-center gap-3 font-medium text-muted-foreground">
+							Product
+							<i className="not-italic">Docs</i>
+							<i className="rounded-full bg-foreground px-2 py-1 not-italic text-background">Sign up</i>
+						</span>
 					</div>
-					<span className="ax-in mx-auto block h-2 w-1/2 rounded-full bg-foreground/25" style={at(450)} />
-					<div className="ax-in h-[82px] rounded-md bg-card p-2 shadow-sm" style={at(800)}>
+					<div className="axv-in mt-3 text-center" style={at(450)}>
+						<p className="text-[14px] font-semibold leading-tight tracking-tight text-foreground">Simple, honest pricing</p>
+						<p className="mt-1 text-[9.5px] text-muted-foreground">Pick a plan and change it any time.</p>
+					</div>
+					<div className="axv-in mt-3 h-[136px] shrink-0 overflow-hidden whitespace-nowrap text-[6px]" style={at(800)}>
 						<Mini kind={picked} />
 					</div>
 				</div>
+				{/* What the skill's checklist found. */}
+				<div className="hidden w-[34%] shrink-0 flex-col self-center rounded-[1.25rem] bg-[#F7F7F6] p-3 dark:bg-background/50 sm:flex">
+					<p className="axv-in text-[10px] font-medium text-muted-foreground" style={at(1500)}>
+						Final checks
+					</p>
+					<ul className="mt-3 space-y-3">
+						{CHECKS.map((c, i) => (
+							<li key={c} className="axv-in flex items-center gap-2 text-[11px] leading-tight text-foreground/85" style={at(1700 + i * 450)}>
+								<CheckDot className="size-4 shrink-0" />
+								{c}
+							</li>
+						))}
+					</ul>
+					<span
+						className="axv-in mt-4 inline-flex w-fit items-center gap-1.5 rounded-full bg-card py-1 pl-1.5 pr-3 text-[11px] font-semibold text-primary shadow-[0_1px_2px_rgba(0,0,0,0.06),0_6px_14px_-6px_rgba(0,0,0,0.16)]"
+						style={at(3900)}>
+						<Tile glyph="seal" size={18} />
+						Ready to review
+					</span>
+				</div>
 			</div>
-			<ul className="mt-3 grid grid-cols-2 gap-x-3 gap-y-1.5">
-				{CHECKS.map((c, i) => (
-					<li key={c} className="ax-in flex items-center gap-1.5 text-[10.5px] text-foreground/80" style={at(1700 + i * 450)}>
-						<CheckDot className="size-4" />
-						{c}
-					</li>
-				))}
-			</ul>
-			<span
-				className="ax-in mt-auto inline-flex w-fit items-center gap-1.5 rounded-full bg-primary/10 py-1 pl-1.5 pr-3 text-[11px] font-semibold text-primary"
-				style={at(3900)}>
-				<Tile glyph="seal" size={18} />
-				Ready to review
-			</span>
 		</Window>
 	);
 }
@@ -505,12 +667,13 @@ function SceneShip({ picked }: { picked: number }) {
 
 export function AgentExplainerV2() {
 	const [ref, visible] = useVisible<HTMLDivElement>();
+	const { containerProps, pillRef } = useHoverPill<HTMLOListElement>();
 	const lightRef = useRef<HTMLDivElement>(null);
 	const [scene, setScene] = useState(0);
 	/** Bumped on every jump so a scene restarts even when it is picked again. */
 	const [run, setRun] = useState(0);
 	const [playing, setPlaying] = useState(true);
-	const [picked, setPicked] = useState(1);
+	const [picked, setPicked] = useState(0);
 	const [touched, setTouched] = useState(false);
 	const paused = !playing || !visible;
 	const current = SCENES[scene];
@@ -548,20 +711,20 @@ export function AgentExplainerV2() {
 			ref={ref}
 			data-paused={paused ? "true" : "false"}
 			className={cn(
-				"ax-stage grid gap-4 rounded-[2rem] bg-card p-3 ring-1 ring-foreground/[0.06] sm:p-5 lg:grid-cols-[minmax(0,330px)_minmax(0,1fr)] lg:gap-7",
-				STAGE_SHADOW,
+				"ax-stage grid gap-4 rounded-[1.75rem] bg-card p-3 sm:p-5 lg:grid-cols-[minmax(0,330px)_minmax(0,1fr)] lg:gap-7",
+				TRAY_SHADOW,
 			)}>
 			{/* The screen: who is talking to whom, and what is on the wire. */}
 			<div
 				onPointerMove={follow}
-				className="group/screen relative isolate order-1 overflow-hidden rounded-[1.5rem] bg-foreground/[0.035] p-3 ring-1 ring-foreground/[0.04] sm:p-5 lg:order-2">
+				className="group/screen relative isolate order-1 overflow-hidden rounded-[1.25rem] bg-[#F7F7F6] p-3 dark:bg-background/50 sm:p-5 lg:order-2">
 				{/* Dotted ground that fades out toward the edges, and the light that follows the pointer. */}
 				<div
 					aria-hidden
 					className="pointer-events-none absolute inset-0 -z-10"
 				/>
 				<div className="mb-4 flex items-center justify-between gap-3">
-					<p className="text-[11px] font-medium text-foreground/60">
+					<p className="axv-in text-[11px] font-medium text-foreground/60" style={at(0)}>
 						Live walkthrough · step {scene + 1} of {SCENES.length}
 					</p>
 					<button
@@ -569,17 +732,18 @@ export function AgentExplainerV2() {
 						onClick={() => setPlaying((p) => !p)}
 						aria-label={playing ? "Pause the walkthrough" : "Play the walkthrough"}
 						className={cn(
-							"flex h-7 cursor-pointer items-center gap-1.5 rounded-full bg-card pl-2.5 pr-3 text-[11px] font-medium text-foreground shadow-[0_2px_8px_rgba(15,23,42,0.08)] ring-1 ring-foreground/[0.06] transition-[background-color,transform] hover:bg-card/70 active:scale-95 motion-reduce:hidden",
+							"axv-in flex h-7 cursor-pointer items-center gap-1.5 rounded-full bg-card pl-2.5 pr-3 text-[11px] font-medium text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.06),0_6px_14px_-6px_rgba(0,0,0,0.16)] transition-[background-color,transform] hover:bg-card/70 active:scale-[0.98] motion-reduce:hidden",
 							SETTLE,
 							FOCUS,
-						)}>
+						)}
+						style={at(55)}>
 						{playing ? <Pause className="size-3" aria-hidden /> : <Play className="size-3" aria-hidden />}
 						{playing ? "Pause" : "Play"}
 					</button>
 				</div>
 
 				{/* The cast: tiles over a beam layer, both in the same 480 x 64 box. */}
-				<div className="relative mx-auto w-full max-w-[540px]">
+				<div className="relative mx-auto mb-4 w-full max-w-[540px]">
 					<svg viewBox={`0 0 ${VIEW_W} ${VIEW_H}`} className="block w-full overflow-visible" aria-hidden>
 						{[0, 1, 2].map((i) => {
 							const x1 = NODE_X[i] + NODE_R + GAP;
@@ -639,37 +803,45 @@ export function AgentExplainerV2() {
 								className="absolute top-0 aspect-square -translate-x-1/2"
 								style={{ left: `${(NODE_X[i] / VIEW_W) * 100}%`, width: `${((NODE_R * 2) / VIEW_W) * 100}%` }}>
 								{on && <span className="ax-ring absolute inset-0 rounded-[30%] bg-primary/25" aria-hidden />}
-								<span className={cn("relative block size-full", on && "axv-bob")} style={at(i * 420)}>
+								<span className="axv-pop relative block size-full" style={at(120 + i * 55)}>
 									<Tile glyph={glyph} on={on} className="size-full" />
 								</span>
 							</span>
 						);
 					})}
-				</div>
-				<div aria-hidden className="mb-4 mt-2 grid grid-cols-4 text-center">
-					{NODES.map(({ label }, i) => (
-						<span
-							key={label}
-							className={cn(
-								"text-[11px] font-medium transition-colors duration-500",
-								current.nodes.includes(i) ? "text-foreground" : "text-foreground/45",
-							)}>
-							{label}
-						</span>
-					))}
+					{/* Labels share the tiles' box, so each quarter is centred under its tile. */}
+					<div aria-hidden className="mt-2 grid grid-cols-4 text-center">
+						{NODES.map(({ label }, i) => (
+							<span
+								key={label}
+								style={at(220 + i * 55)}
+								className={cn(
+									"axv-in text-[11px] font-medium transition-colors duration-500",
+									current.nodes.includes(i) ? "text-foreground" : "text-foreground/45",
+								)}>
+								{label}
+							</span>
+						))}
+					</div>
 				</div>
 
-				<div key={`${scene}-${run}`}>{panel}</div>
+				<div key={`${scene}-${run}`} className="flex h-[340px] flex-col justify-center lg:h-[380px]">
+					{panel}
+				</div>
 			</div>
 
 			{/* The steps: a timeline you can jump along, or let it play. */}
-			<div className="order-2 flex flex-col lg:order-1">
-				<ol className="space-y-1">
+			{/* On large screens this column is taken out of the grid's height (absolute inside a relative cell),
+			    so the stage is as tall as the screen on the right and never changes with the open step's note. */}
+			<div className="order-2 lg:relative lg:order-1">
+			<div className="flex h-full flex-col lg:absolute lg:inset-0">
+				<ol {...containerProps} className="relative flex flex-col gap-1">
+						<span ref={pillRef} aria-hidden className="pointer-events-none absolute left-0 top-0 rounded-[1.25rem] bg-foreground/[0.06] opacity-0" />
 					{SCENES.map((s, i) => {
 						const active = i === scene;
 						const done = i < scene;
 						return (
-							<li key={s.label} className="relative">
+							<li key={s.label} data-pill className="axv-in relative z-10" style={at(180 + i * 55)}>
 								{i < SCENES.length - 1 && (
 									<span
 										aria-hidden
@@ -684,10 +856,10 @@ export function AgentExplainerV2() {
 									onClick={() => go(i)}
 									aria-current={active ? "step" : undefined}
 									className={cn(
-										"group/step relative flex w-full cursor-pointer gap-3.5 rounded-2xl px-3 py-2.5 text-left transition-[background-color,box-shadow]",
+										"group/step relative flex w-full cursor-pointer gap-3.5 rounded-[1.25rem] px-3 py-2.5 text-left transition-[background-color,box-shadow]",
 										SETTLE,
 										FOCUS,
-										active ? "bg-foreground/[0.04] ring-1 ring-foreground/[0.05]" : "hover:bg-foreground/[0.03]",
+										active && WELL,
 									)}>
 									<span className="relative mt-px shrink-0 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/step:-rotate-3 group-hover/step:scale-105">
 										<Tile glyph={s.glyph} size={40} on={active || done} />
@@ -696,9 +868,9 @@ export function AgentExplainerV2() {
 										) : (
 											<span
 												className={cn(
-													"absolute -left-1 -top-1 flex size-4 items-center justify-center rounded-full bg-card text-[9px] font-semibold tabular-nums ring-1 transition-colors",
+													"absolute -left-1 -top-1 flex size-4 items-center justify-center rounded-full bg-card text-[9px] font-semibold tabular-nums shadow-[0_1px_2px_rgba(0,0,0,0.12)] transition-colors",
 													SETTLE,
-													active ? "text-primary ring-primary/40" : "text-foreground/50 ring-foreground/10",
+													active ? "text-primary" : "text-foreground/50",
 												)}>
 												{i + 1}
 											</span>
@@ -741,15 +913,16 @@ export function AgentExplainerV2() {
 				</ol>
 
 				<div className="mt-4 flex flex-wrap gap-2 lg:mt-auto lg:pt-5">
-					<span className="inline-flex items-center gap-2 rounded-full bg-foreground/[0.04] py-1 pl-1.5 pr-3 text-[11px] font-medium text-foreground ring-1 ring-foreground/[0.05]">
+					<span style={at(560)} className="axv-in inline-flex items-center gap-2 rounded-full bg-[#F7F7F6] py-1 pl-1.5 pr-3 text-[11px] font-medium text-foreground dark:bg-background/50">
 						<Tile glyph="registry" size={22} />
 						{COMPONENT_COUNT ? `${COMPONENT_COUNT} components indexed` : "Searchable component index"}
 					</span>
-					<span className="inline-flex items-center gap-2 rounded-full bg-foreground/[0.04] py-1 pl-1.5 pr-3 text-[11px] font-medium text-foreground ring-1 ring-foreground/[0.05]">
+					<span style={at(615)} className="axv-in inline-flex items-center gap-2 rounded-full bg-[#F7F7F6] py-1 pl-1.5 pr-3 text-[11px] font-medium text-foreground dark:bg-background/50">
 						<Tile glyph="agent" size={22} />
 						Works with 5 agents
 					</span>
 				</div>
+			</div>
 			</div>
 		</div>
 	);

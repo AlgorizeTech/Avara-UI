@@ -28,7 +28,7 @@ export function AgentSectionV2() {
 		<section className="relative bg-foreground/[0.02] py-14 md:py-20">
 			<div className={SECTION_INNER}>
 				<InView className="reveal mx-auto mb-10 max-w-3xl text-center sm:mb-12">
-					<div className={cn(EYEBROW_PILL, "mb-4 py-1 pl-1.5")}>
+					<div className={cn(EYEBROW_PILL, "bg-transparent mb-4 py-1 pl-1.5")}>
 						<Tile glyph="agent" size={20} />
 						For AI agents
 					</div>

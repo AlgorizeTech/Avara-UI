@@ -1948,10 +1948,52 @@ button {
   }
 }
 
+/* v2 walkthrough entrances: the DESIGN.md blur recipe (rise from 14px down,
+   focus in). Only the START state is named and `backwards` is used, so at rest
+   no filter or transform is left on the element. */
+@keyframes axv-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(10px);
+  }
+}
+
+@keyframes axv-word {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+    filter: blur(6px);
+  }
+}
+
+@keyframes axv-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+    filter: blur(6px);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   /* v2 walkthrough: lit tiles float gently, staggered by --d. */
   .axv-bob {
     animation: axv-bob 3.6s ease-in-out infinite;
+    animation-delay: var(--d, 0ms);
+  }
+
+  .axv-in {
+    animation: axv-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: var(--d, 0ms);
+  }
+
+  .axv-word {
+    animation: axv-word 0.35s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: var(--d, 0ms);
+  }
+
+  .axv-pop {
+    animation: axv-pop 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
     animation-delay: var(--d, 0ms);
   }
 
