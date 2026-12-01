@@ -8,7 +8,7 @@ import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 
 # Shadcn Tabs
 
-A responsive tab navigation component (`VerticalTabs`) supporting horizontal and `vertical` orientations across eight `variant` styles with animated sliding indicators and keyboard navigation.
+A responsive tab navigation component (`VerticalTabs`) supporting horizontal and `vertical` orientations across nine `variant` styles with animated sliding indicators and keyboard navigation.
 
 export const usageTabsData = `const tabs: TabItem[] = [
   {
@@ -147,7 +147,7 @@ export default function ${name}() {
         {
           prop: "variant",
           effect:
-            "is unchanged by the switch — all eight styles render in either direction.",
+            "is unchanged by the switch — all nine styles render in either direction.",
         },
       ],
       props: { variant: "default", orientation: "vertical" },
@@ -206,6 +206,27 @@ export default function ${name}() {
         name: "SegmentedTabs",
         props: ' variant="segmented"',
         note: "Best for three or four short labels — it is a control, not a nav.",
+      }),
+    },
+    {
+      title: "Pill",
+      ground: "stone",
+      description:
+        "The Calendar's Day / Week / Month switch: a borderless well with one raised pill that slides to the active tab.",
+      propNotes: [
+        {
+          lead: "Set",
+          prop: "variant",
+          value: '"pill"',
+          effect:
+            "for a borderless track with a card-coloured pill that glides to the active tab, plus a faint one that follows the pointer.",
+        },
+      ],
+      props: { variant: "pill", orientation: "horizontal" },
+      usage: tabsUsage({
+        name: "PillTabs",
+        props: ' variant="pill"',
+        note: "The house tab design: use it wherever a component needs tabs. It ignores `color`.",
       }),
     },
     {
@@ -431,7 +452,7 @@ export default function ${name}() {
 
 ## About Shadcn Tabs
 
-**What it is.** `VerticalTabs` renders accessible horizontal or vertical tab rails with eight `variant` styles (`default`, `underline`, `segmented`, `bordered`, `minimal`, `glass`, `soft`, `elevated`), icons, and directional panel transitions.
+**What it is.** `VerticalTabs` renders accessible horizontal or vertical tab rails with nine `variant` styles (`default`, `underline`, `segmented`, `pill`, `bordered`, `minimal`, `glass`, `soft`, `elevated`), icons, and directional panel transitions.
 
 **How it is built.** Implements WAI-ARIA `tablist` / `tab` / `aria-controls` keyboard navigation (`ArrowLeft`/`ArrowRight` in horizontal, `ArrowUp`/`ArrowDown` in vertical, plus `Home`/`End`). Travelling indicators and directional panel slides respect `prefers-reduced-motion` by falling back to a plain fade.
 
@@ -443,7 +464,7 @@ export default function ${name}() {
 
 **When to use**
 
-- Horizontal or vertical tabbed interfaces with 8 visual variants and directional content transitions
+- Horizontal or vertical tabbed interfaces with 9 visual variants and directional content transitions
 
 **When not to use**
 
@@ -509,7 +530,7 @@ export default function ${name}() {
         <td>
           <code>
             "default" | "glass" | "minimal" | "bordered" | "underline" |
-            "segmented" | "soft" | "elevated"
+            "segmented" | "pill" | "soft" | "elevated"
           </code>
         </td>
         <td>
@@ -520,6 +541,8 @@ export default function ${name}() {
           <code>default</code> is a filled pill on a card;{" "}
           <code>underline</code> marks the active tab with an accent bar and no
           fill; <code>segmented</code> groups the tabs in one recessed track;{" "}
+          <code>pill</code> is the Calendar&apos;s Day / Week / Month switch, a
+          borderless track with one raised pill that slides to the active tab;{" "}
           <code>soft</code> tints the accent instead of filling with it;{" "}
           <code>elevated</code> gives every tab its own card;{" "}
           <code>bordered</code> joins rail and pane inside one outline;{" "}
@@ -593,7 +616,7 @@ The rail is a real `tablist` where only the selected tab is in the page tab orde
 
 ## Which VerticalTabs variants are available?
 
-`variant` accepts `"default"`, `"glass"`, `"minimal"`, `"bordered"`, `"underline"`, `"segmented"`, `"soft"` and `"elevated"`, and it works independently of `orientation`. `color` sets the selected-tab accent and defaults to `"primary"`, which follows your theme.
+`variant` accepts `"default"`, `"glass"`, `"minimal"`, `"bordered"`, `"underline"`, `"segmented"`, `"pill"`, `"soft"` and `"elevated"`, and it works independently of `orientation`. `color` sets the selected-tab accent and defaults to `"primary"`, which follows your theme.
 
 ## How do I choose which tab is open first?
 

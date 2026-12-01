@@ -1,8 +1,19 @@
 "use client";
 
+import {
+  ArrowRightIcon as ArrowRight,
+  CheckCircle2Icon as CheckCircle2,
+  SparklesIcon as Sparkles,
+} from "@/components/custom/ui/animated-icons";
+import { nearestScrollable, scrollWithin, useBlurReveal } from "@/lib/animate";
 import { cn } from "@/lib/utils";
-import { ArrowRight, CheckCircle2, Sparkles } from "lucide-react";
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  useState,
+} from "react";
 
 export interface AccordionShowcaseItem {
   id: string;
@@ -15,6 +26,7 @@ export interface AccordionShowcaseItem {
 }
 
 export type ShowcaseDisplayMode = "both" | "text-only" | "image-only";
+export type ShowcaseRowEffect = "stack" | "fade";
 
 export interface ScrollAccordionShowcaseProps
   extends React.HTMLAttributes<HTMLDivElement> {
@@ -24,11 +36,124 @@ export interface ScrollAccordionShowcaseProps
   localStorageKey?: string;
   defaultAccentColor?: string;
   scrollerRef?: React.RefObject<HTMLElement | null>;
+  /**
+   * What happens to rows as they scroll away: `"stack"` piles them up at the
+   * top, `"fade"` dissolves them near the edges of the scroll area.
+   */
+  rowEffect?: ShowcaseRowEffect;
 }
 
 const EASE_IN_OUT = "cubic-bezier(0.42, 0, 0.58, 1)";
 const EASE_OUT = "cubic-bezier(0, 0, 0.58, 1)";
 const BODY_EASE = "cubic-bezier(0.16, 1, 0.3, 1)";
+
+/** Soft settle, the house curve for hover and colour changes. */
+const SOFT = "ease-[cubic-bezier(0.22,1,0.36,1)]";
+const SURFACE_SHADOW =
+  "shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]";
+const RAISED_SHADOW = "shadow-[0_24px_48px_-24px_rgb(0_0_0/0.28)]";
+/** px each stacked card peeks out below the one before it: one card header. */
+const STACK_STEP = 72;
+const WELL = "bg-[#F7F7F6] dark:bg-background/50";
+
+/**
+ * The chip switch for `displayMode="image-only"`: one pill slides to the
+ * active chip on a borderless well track.
+ */
+function ChipSwitch({
+  items,
+  activeIndex,
+  onSelect,
+}: {
+  items: AccordionShowcaseItem[];
+  activeIndex: number;
+  onSelect: (index: number) => void;
+}) {
+  const optionRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const [pill, setPill] = useState<{ left: number; width: number } | null>(
+    null,
+  );
+  const activeId = items[activeIndex]?.id;
+
+  useEffect(() => {
+    const measure = () => {
+      const el = activeId ? optionRefs.current[activeId] : null;
+      if (el) setPill({ left: el.offsetLeft, width: el.offsetWidth });
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [activeId, items]);
+
+  const move = (event: React.KeyboardEvent, index: number) => {
+    const last = items.length - 1;
+    const next =
+      event.key === "ArrowRight" || event.key === "ArrowDown"
+        ? (index + 1) % items.length
+        : event.key === "ArrowLeft" || event.key === "ArrowUp"
+          ? (index - 1 + items.length) % items.length
+          : event.key === "Home"
+            ? 0
+            : event.key === "End"
+              ? last
+              : null;
+    if (next === null) return;
+    event.preventDefault();
+    onSelect(next);
+    optionRefs.current[items[next].id]?.focus();
+  };
+
+  return (
+    <div
+      role="radiogroup"
+      className={cn(
+        "relative mx-auto mb-6 flex max-w-full items-center gap-1 rounded-full p-1.5 sm:mb-10",
+        "[overflow-x:auto] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+        WELL,
+      )}
+    >
+      {pill && (
+        <span
+          aria-hidden
+          className={cn(
+            "pointer-events-none absolute bottom-1.5 top-1.5 rounded-full bg-card transition-[left,width] duration-700 motion-reduce:transition-none",
+            "shadow-[0_1px_2px_rgba(0,0,0,0.06),0_6px_14px_-6px_rgba(0,0,0,0.16)]",
+            SOFT,
+          )}
+          style={{ left: pill.left, width: pill.width }}
+        />
+      )}
+      {items.map((item, index) => {
+        const isActive = activeIndex === index;
+        return (
+          <button
+            key={item.id}
+            ref={(el) => {
+              optionRefs.current[item.id] = el;
+            }}
+            type="button"
+            role="radio"
+            aria-checked={isActive}
+            tabIndex={isActive ? 0 : -1}
+            onClick={() => onSelect(index)}
+            onKeyDown={(event) => move(event, index)}
+            className={cn(
+              "relative z-10 inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full px-3.5 py-1.5 font-mono text-[11px] font-medium uppercase outline-none transition-colors duration-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none sm:px-4 sm:py-2 sm:text-xs",
+              isActive
+                ? "text-foreground"
+                : "text-muted-foreground hover:text-foreground",
+            )}
+          >
+            <span>{item.stepNumber}</span>
+            <span className="max-w-[120px] truncate sm:max-w-[140px]">
+              {item.title}
+            </span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
 
 // Stable fallback for an empty `items` list, so `useWaitSwap` sees the same
 // object on every render.
@@ -37,6 +162,10 @@ const NO_ITEM = {} as AccordionShowcaseItem;
 const keyframes = `
 @keyframes scroll-accordion-image-in { from { opacity: 0; scale: 1.04; } }
 @keyframes scroll-accordion-title-in { from { opacity: 0; translate: 0 5px; } }
+@keyframes scroll-accordion-row-fade { 0% { opacity: 0; } 22% { opacity: 1; } 78% { opacity: 1; } 100% { opacity: 0; } }
+@supports (animation-timeline: view()) {
+  .scroll-accordion-fade { animation: scroll-accordion-row-fade linear both; animation-timeline: view(); }
+}
 `;
 
 type SwapFrom = { opacity: string; scale: string; translate: string };
@@ -203,18 +332,22 @@ export const ScrollAccordionShowcase = React.forwardRef<
       localStorageKey = "primaryColor",
       defaultAccentColor = "var(--primary)",
       scrollerRef,
+      rowEffect = "stack",
       className,
       ...props
     },
     ref,
   ) => {
+    const rootRef = useRef<HTMLDivElement>(null);
+    useImperativeHandle(ref, () => rootRef.current as HTMLDivElement);
+    useBlurReveal(rootRef);
     const [activeIndex, setActiveIndex] = useState(defaultIndex);
     const [accentColor, setAccentColor] = useState<string>(defaultAccentColor);
 
     // Refs for precision scroll tracking and animation lockout
     const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
     const gridRef = useRef<HTMLDivElement>(null);
-    const stickyCardRef = useRef<HTMLDivElement>(null);
+    const rowsRef = useRef<HTMLDivElement>(null);
     const activeIndexRef = useRef(defaultIndex);
     const isClickScrolling = useRef(false);
     const clickTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -348,64 +481,68 @@ export const ScrollAccordionShowcase = React.forwardRef<
       };
     }, [localStorageKey, defaultAccentColor]);
 
-    // 2. Unified 60fps Scroll Engine (Sticky Mockup Pinning + Precision Focal-Line Step Tracking)
+    // 2. Scroll engine: pins the image card and tracks the active step.
+    // It follows whatever actually scrolls (the window, or a scrollable
+    // ancestor such as a preview panel or a modal), so the showcase works
+    // wherever it is placed. Layout changes are picked up by a ResizeObserver
+    // rather than polling.
     useEffect(() => {
-      if (typeof window === "undefined") return;
+      const grid = gridRef.current;
+      if (!grid) return;
 
-      let rafId: number;
+      const scroller = scrollerRef?.current ?? nearestScrollable(grid);
+      const desktop = window.matchMedia("(min-width: 1024px)");
+      let rafId = 0;
+
       const updateEngine = () => {
-        // A. Handle Sticky Mockup Pinning
-        if (
-          gridRef.current &&
-          stickyCardRef.current &&
-          displayMode !== "text-only"
-        ) {
-          if (window.innerWidth < 1024) {
-            stickyCardRef.current.style.transform = "translate3d(0, 0, 0)";
-            stickyCardRef.current.style.position = "";
-          } else {
-            const gridRect = gridRef.current.getBoundingClientRect();
-            const cardHeight = stickyCardRef.current.offsetHeight;
-            const gridHeight = gridRef.current.offsetHeight;
-            const topOffset = 112;
+        // The visible area steps are measured against: the scroller's box when
+        // it really scrolls, otherwise the browser viewport.
+        const scrolls =
+          !!scroller && scroller.scrollHeight > scroller.clientHeight + 1;
+        const box = scrolls ? scroller.getBoundingClientRect() : null;
+        const viewTop = box ? box.top : 0;
+        const viewHeight = box ? box.height : window.innerHeight;
 
-            if (gridRect.top < topOffset) {
-              const rawOffset = topOffset - gridRect.top;
-              const maxTranslate = Math.max(0, gridHeight - cardHeight);
-              const bounded = Math.min(rawOffset, maxTranslate);
-              stickyCardRef.current.style.position = "relative";
-              stickyCardRef.current.style.transform = `translate3d(0, ${bounded}px, 0)`;
-            } else {
-              stickyCardRef.current.style.position = "";
-              stickyCardRef.current.style.transform = "translate3d(0, 0, 0)";
-            }
+        // A. The image column is as tall as the visible area and pinned with
+        // CSS sticky, so the card sits dead centre and never moves while the
+        // rows scroll. Only the height is measured, never a per-frame offset.
+        if (displayMode !== "image-only") {
+          if (desktop.matches) {
+            // Layout pixels (clientHeight), not the on-screen rect, which a
+            // scaled preview shrinks.
+            const stageHeight = scrolls ? scroller.clientHeight : window.innerHeight;
+            grid.style.setProperty("--stage-h", `${stageHeight}px`);
+          } else {
+            grid.style.removeProperty("--stage-h");
           }
         }
 
-        // B. Precision Focal-Line Step Tracking (Only on Desktop to prevent mobile layout shifts)
+        // B. Focal-line step tracking (desktop only, to avoid mobile layout shifts)
         if (
           displayMode !== "image-only" &&
           !isClickScrolling.current &&
-          window.innerWidth >= 1024
+          desktop.matches
         ) {
-          const scroller = scrollerRef?.current;
-          const focalLine = scroller
-            ? scroller.getBoundingClientRect().top +
-              scroller.clientHeight * 0.42
-            : window.innerHeight * 0.42;
-
+          const focalLine = viewTop + viewHeight * 0.5;
           let newIndex = 0;
           for (let i = 0; i < itemRefs.current.length; i++) {
             const el = itemRefs.current[i];
             if (!el) continue;
-            const rect = el.getBoundingClientRect();
-            if (rect.top <= focalLine || i === 0) {
+            if (el.getBoundingClientRect().top <= focalLine || i === 0) {
               newIndex = i;
             } else {
               break;
             }
           }
-
+          // In a scroller, the ends always mean the first and last step, so the
+          // last one is reachable even when it can never climb to the focal line.
+          if (scroller && scrolls && scroller.scrollTop > 0) {
+            const atEnd =
+              scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 2;
+            if (atEnd) newIndex = itemRefs.current.length - 1;
+          } else if (scroller && scrolls) {
+            newIndex = 0;
+          }
           if (newIndex !== activeIndexRef.current) {
             activeIndexRef.current = newIndex;
             setActiveIndex(newIndex);
@@ -413,25 +550,26 @@ export const ScrollAccordionShowcase = React.forwardRef<
         }
       };
 
-      const handleScroll = () => {
+      const schedule = () => {
         cancelAnimationFrame(rafId);
         rafId = requestAnimationFrame(updateEngine);
       };
 
-      const targetScroller = scrollerRef?.current || window;
-      targetScroller.addEventListener("scroll", handleScroll, {
-        passive: true,
-      });
-      window.addEventListener("resize", handleScroll, { passive: true });
+      window.addEventListener("scroll", schedule, { passive: true });
+      scroller?.addEventListener("scroll", schedule, { passive: true });
+      window.addEventListener("resize", schedule, { passive: true });
+      const observer = new ResizeObserver(schedule);
+      observer.observe(grid);
+      if (scroller) observer.observe(scroller);
 
       updateEngine();
-      const interval = setInterval(updateEngine, 100);
 
       return () => {
-        targetScroller.removeEventListener("scroll", handleScroll);
-        window.removeEventListener("resize", handleScroll);
+        window.removeEventListener("scroll", schedule);
+        scroller?.removeEventListener("scroll", schedule);
+        window.removeEventListener("resize", schedule);
+        observer.disconnect();
         cancelAnimationFrame(rafId);
-        clearInterval(interval);
         if (clickTimeoutRef.current) clearTimeout(clickTimeoutRef.current);
       };
     }, [displayMode, items, scrollerRef]);
@@ -442,10 +580,30 @@ export const ScrollAccordionShowcase = React.forwardRef<
       activeIndexRef.current = index;
       setActiveIndex(index);
 
-      itemRefs.current[index]?.scrollIntoView({
-        behavior: "smooth",
-        block: "center",
-      });
+      // Scroll only the showcase's own scroller, never the page around it.
+      const target = itemRefs.current[index];
+      const grid = gridRef.current;
+      const rows = rowsRef.current;
+      if (target && grid) {
+        // A stacked row that has already stuck reports its pinned position, so
+        // aim at the spot it holds in the flow instead.
+        let stuckBy = 0;
+        if (rowEffect === "stack" && rows) {
+          const gap = parseFloat(getComputedStyle(rows).rowGap) || 0;
+          let flowTop =
+            rows.getBoundingClientRect().top +
+            (parseFloat(getComputedStyle(rows).paddingTop) || 0);
+          for (let i = 0; i < index; i++) {
+            flowTop += (itemRefs.current[i]?.offsetHeight ?? 0) + gap;
+          }
+          stuckBy = flowTop - target.getBoundingClientRect().top;
+        }
+        scrollWithin(
+          scrollerRef?.current ?? nearestScrollable(grid),
+          target,
+          32 - stuckBy,
+        );
+      }
 
       clickTimeoutRef.current = setTimeout(() => {
         isClickScrolling.current = false;
@@ -501,13 +659,16 @@ export const ScrollAccordionShowcase = React.forwardRef<
 
     const activeBgGlow = hexToRgba(accentColor, 0.12);
     const activeBadgeBg = hexToRgba(accentColor, 0.1);
-    const activeBadgeBorder = hexToRgba(accentColor, 0.3);
 
     return (
       <div
-        ref={ref}
+        ref={rootRef}
+        data-reveal-root=""
         className={cn(
           "relative w-full max-w-7xl mx-auto px-4 sm:px-6 py-8 md:py-16 select-none transition-colors duration-300",
+          // The pinned image is centred in the scroll area, so the rows must
+          // run from its first to its last edge with no padding of their own.
+          displayMode === "both" && "lg:py-0",
           className,
         )}
         {...props}
@@ -515,33 +676,11 @@ export const ScrollAccordionShowcase = React.forwardRef<
         <style>{keyframes}</style>
 
         {displayMode === "image-only" && (
-          <div className="flex items-center justify-start sm:justify-center gap-2 sm:gap-3 overflow-x-auto pb-4 sm:pb-6 mb-4 sm:mb-8 border-b border-border no-scrollbar px-1">
-            {items.map((item, index) => {
-              const isActive = activeIndex === index;
-              return (
-                <button
-                  key={item.id}
-                  onClick={() => handleCardClick(index)}
-                  style={{
-                    backgroundColor: isActive ? activeBadgeBg : undefined,
-                    borderColor: isActive ? accentColor : undefined,
-                    color: isActive ? accentColor : undefined,
-                  }}
-                  className={cn(
-                    "inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-mono font-semibold uppercase transition-all duration-300 border shrink-0 cursor-pointer outline-none",
-                    isActive
-                      ? "shadow-sm scale-105"
-                      : "bg-muted border-border text-muted-foreground hover:border-border",
-                  )}
-                >
-                  <span>{item.stepNumber}</span>
-                  <span className="truncate max-w-[120px] sm:max-w-[140px]">
-                    {item.title}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
+          <ChipSwitch
+            items={items}
+            activeIndex={activeIndex}
+            onSelect={handleCardClick}
+          />
         )}
 
         <div
@@ -557,6 +696,17 @@ export const ScrollAccordionShowcase = React.forwardRef<
           {/* LEFT COLUMN: TEXT ACCORDIONS */}
           {displayMode !== "image-only" && (
             <div
+              ref={rowsRef}
+              // Room above, beside the image, so the first row starts level
+              // with it.
+              style={
+                displayMode === "both"
+                  ? {
+                      paddingTop:
+                        "max(0px, calc(var(--stage-h, 0px) / 2 - 3rem))",
+                    }
+                  : undefined
+              }
               className={cn(
                 "w-full flex flex-col gap-4 sm:gap-6",
                 displayMode === "both" ? "lg:col-span-6" : "w-full",
@@ -564,119 +714,152 @@ export const ScrollAccordionShowcase = React.forwardRef<
             >
               {items.map((item, index) => {
                 const isActive = activeIndex === index;
+                // Fading rows keep their whole card: collapsing one as it
+                // scrolls up would make it jump.
+                const isOpen = isActive || rowEffect === "fade";
                 return (
                   <div
                     key={item.id}
+                    data-reveal=""
                     ref={(el) => {
                       itemRefs.current[index] = el;
                     }}
-                    className="py-1 scroll-mt-24 transition-all duration-300"
+                    // Stacked rows pin one header lower than the one before, so
+                    // each earlier card stays visible as its own card.
+                    style={
+                      rowEffect === "stack"
+                        ? { top: 16 + index * STACK_STEP, zIndex: index + 1 }
+                        : undefined
+                    }
+                    className={cn(
+                      "scroll-mt-24 py-1",
+                      displayMode === "both" && "lg:min-h-64",
+                      rowEffect === "stack" && "lg:sticky",
+                    )}
                   >
                     <div
-                      onClick={() => handleCardClick(index)}
-                      style={{
-                        borderColor: isActive ? accentColor : undefined,
-                        boxShadow: isActive
-                          ? `0 20px 40px -15px ${hexToRgba(accentColor, 0.15)}`
-                          : undefined,
-                      }}
                       className={cn(
-                        "group relative flex flex-col justify-between p-5 sm:p-8 rounded-2xl sm:rounded-3xl border transition-all duration-500 cursor-pointer overflow-hidden bg-card outline-none",
+                        // The "inset" accordion look: a white card whose
+                        // answer sits in its own well.
+                        "group relative flex flex-col justify-between overflow-hidden rounded-[1.75rem] bg-card p-2",
+                        "transition-[box-shadow,transform] duration-500 motion-reduce:transition-none",
+                        SOFT,
+                        rowEffect === "fade" && "scroll-accordion-fade",
                         isActive
-                          ? "shadow-2xl ring-1 ring-foreground/5"
-                          : "border-border/80 opacity-85 hover:opacity-100 hover:border-border",
+                          ? cn("-translate-y-px", RAISED_SHADOW)
+                          : SURFACE_SHADOW,
                       )}
                     >
                       {isActive && (
                         <div
                           style={{ backgroundColor: activeBgGlow }}
-                          className="absolute -top-24 -right-24 w-56 h-56 rounded-full blur-3xl pointer-events-none transition-colors duration-500"
+                          className="pointer-events-none absolute -right-24 -top-24 h-56 w-56 rounded-full blur-3xl transition-colors duration-500"
                         />
                       )}
 
-                      {/* Accordion Header */}
-                      <div className="flex items-start sm:items-center justify-between gap-4 z-10">
-                        <div className="flex items-start sm:items-center gap-3 sm:gap-4 min-w-0">
+                      {/* Accordion header */}
+                      <button
+                        type="button"
+                        aria-expanded={isOpen}
+                        onClick={() => handleCardClick(index)}
+                        className="relative z-10 flex w-full cursor-pointer items-start justify-between gap-4 rounded-2xl px-3 py-3 text-left outline-none sm:px-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:items-center"
+                      >
+                        <span className="flex min-w-0 items-start gap-3 sm:items-center sm:gap-4">
                           <span
-                            style={{
-                              backgroundColor: isActive
-                                ? activeBadgeBg
-                                : undefined,
-                              borderColor: isActive
-                                ? activeBadgeBorder
-                                : undefined,
-                              color: isActive ? accentColor : undefined,
-                            }}
+                            style={
+                              isActive
+                                ? { backgroundColor: activeBadgeBg, color: accentColor }
+                                : undefined
+                            }
                             className={cn(
-                              "font-mono text-xs sm:text-sm font-semibold px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl border transition-all duration-300 shrink-0 mt-0.5 sm:mt-0",
-                              !isActive &&
-                                "bg-muted border-border text-muted-foreground",
+                              "flex size-9 shrink-0 items-center justify-center rounded-full font-mono text-[13px] font-semibold transition-colors duration-500 motion-reduce:transition-none",
+                              SOFT,
+                              !isActive && cn(WELL, "text-muted-foreground"),
                             )}
                           >
                             {item.stepNumber}
                           </span>
-                          <h3
+                          <span
                             className={cn(
-                              "text-base sm:text-2xl font-semibold tracking-tight transition-colors duration-300 leading-snug sm:leading-tight",
+                              "text-base font-medium leading-snug tracking-[-0.01em] transition-colors duration-500 motion-reduce:transition-none sm:text-2xl sm:leading-tight",
+                              SOFT,
                               isActive
                                 ? "text-foreground"
-                                : "text-muted-foreground",
+                                : "text-muted-foreground group-hover:text-foreground",
                             )}
                           >
                             {item.title}
-                          </h3>
-                        </div>
-                        <div
-                          style={{
-                            backgroundColor: isActive ? accentColor : undefined,
-                            color: isActive
-                              ? accentColor === "var(--primary)"
-                                ? "var(--primary-foreground)"
-                                : "#000000"
-                              : undefined,
-                          }}
-                          className={cn(
-                            "w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center shrink-0 transition-all duration-300 mt-0.5 sm:mt-0 self-start sm:self-center",
+                          </span>
+                        </span>
+                        <span
+                          aria-hidden
+                          style={
                             isActive
-                              ? "rotate-0 shadow-md font-semibold"
-                              : "bg-muted text-muted-foreground -rotate-45 group-hover:bg-foreground/10 group-hover:text-foreground",
+                              ? {
+                                  backgroundColor: accentColor,
+                                  color:
+                                    accentColor === "var(--primary)"
+                                      ? "var(--primary-foreground)"
+                                      : "#000000",
+                                }
+                              : undefined
+                          }
+                          className={cn(
+                            "mt-0.5 flex size-9 shrink-0 items-center justify-center self-start rounded-full transition-[background-color,color,rotate] duration-500 motion-reduce:transition-none sm:mt-0 sm:self-center",
+                            SOFT,
+                            isActive
+                              ? "rotate-0"
+                              : cn(
+                                  WELL,
+                                  "-rotate-45 text-muted-foreground group-hover:text-foreground",
+                                ),
                           )}
                         >
-                          <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2.5]" />
-                        </div>
-                      </div>
+                          <ArrowRight className="size-4" />
+                        </span>
+                      </button>
 
-                      {/* Accordion Body */}
-                      <AccordionBody isActive={isActive}>
-                        <div className="pt-4 sm:pt-6 mt-4 sm:mt-6 border-t border-border flex flex-col gap-4 sm:gap-6">
-                          {/* Inline Mobile Image for 'both' mode */}
+                      {/* Accordion body */}
+                      <AccordionBody isActive={isOpen}>
+                        <div className="relative z-10 px-1.5 pb-1.5">
+                        <div
+                          className={cn(
+                            "flex flex-col gap-4 rounded-[1.25rem] p-4 sm:gap-5 sm:p-5",
+                            WELL,
+                          )}
+                        >
+                          {/* Inline mobile image for 'both' mode */}
                           {displayMode === "both" && (
-                            <div className="block lg:hidden w-full relative rounded-xl overflow-hidden aspect-[16/10] border border-border/80 shadow-sm mt-2">
+                            <div
+                              className={cn(
+                                "relative block aspect-[16/10] w-full overflow-hidden rounded-[1.25rem] lg:hidden",
+                                SURFACE_SHADOW,
+                              )}
+                            >
                               <img
                                 src={item.image}
                                 alt={item.title}
-                                className="w-full h-full object-cover object-top"
+                                className="h-full w-full object-cover object-top"
                               />
                             </div>
                           )}
-                          <p className="text-muted-foreground text-[13px] sm:text-base leading-relaxed">
+                          <p className="text-[13px] leading-relaxed text-muted-foreground sm:text-base">
                             {item.description}
                           </p>
                           {item.tags && item.tags.length > 0 && (
-                            <div className="flex flex-wrap gap-1.5 sm:gap-2 pt-1">
-                              {item.tags.map((tag, tagIdx) => (
+                            <div className="flex flex-wrap gap-1.5 pt-1 sm:gap-2">
+                              {item.tags.map((tag) => (
                                 <span
-                                  key={tagIdx}
+                                  key={tag}
                                   style={{
                                     backgroundColor: activeBadgeBg,
-                                    borderColor: activeBadgeBorder,
                                     color: accentColor,
                                   }}
-                                  className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider border transition-colors duration-300"
+                                  className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-wider sm:text-[11px]"
                                 >
                                   <CheckCircle2
-                                    style={{ color: accentColor }}
-                                    className="w-3 h-3 sm:w-3.5 sm:h-3.5"
+                                    className="size-3.5"
+                                    animated={false}
                                   />
                                   {tag}
                                 </span>
@@ -684,11 +867,25 @@ export const ScrollAccordionShowcase = React.forwardRef<
                             </div>
                           )}
                         </div>
+                        </div>
                       </AccordionBody>
                     </div>
                   </div>
                 );
               })}
+              {/* Room below, inside the column (not padding, which sticky rows
+                  ignore): the last row can reach the middle of the scroll area
+                  and the stack stays pinned and fully visible at the end. */}
+              <div
+                aria-hidden
+                className="hidden lg:block"
+                style={{
+                  height:
+                    displayMode === "both"
+                      ? "max(0px, calc(var(--stage-h, 0px) / 2 - 3rem))"
+                      : "calc(var(--stage-h, 0px) / 2)",
+                }}
+              />
             </div>
           )}
 
@@ -704,15 +901,15 @@ export const ScrollAccordionShowcase = React.forwardRef<
               )}
             >
               <div
-                ref={stickyCardRef}
                 className={cn(
-                  "z-20 transition-transform duration-75 ease-out",
-                  displayMode === "both" && "lg:sticky lg:top-28 pt-2 lg:pt-0",
+                  displayMode === "both" &&
+                    "lg:sticky lg:top-0 lg:flex lg:h-(--stage-h) lg:items-center",
                 )}
               >
                 <div
                   className={cn(
-                    "relative w-full rounded-2xl sm:rounded-3xl overflow-hidden border border-border/80 bg-muted shadow-2xl transition-all duration-300",
+                    "relative w-full overflow-hidden rounded-[1.75rem] bg-muted",
+                    RAISED_SHADOW,
                     displayMode === "both"
                       ? "aspect-[16/11]"
                       : "aspect-video md:aspect-[16/9]",
@@ -731,14 +928,20 @@ export const ScrollAccordionShowcase = React.forwardRef<
                       alt={image.shown.title}
                       className="w-full h-full object-cover object-top"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent dark:from-black/90" />
+                    <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent dark:from-black/90" />
                   </div>
                   <div className="absolute bottom-4 sm:bottom-6 left-4 sm:left-6 right-4 sm:right-6 z-10 flex items-end justify-between pointer-events-none">
-                    <div className="flex flex-col gap-1 sm:gap-1.5 p-3.5 sm:p-5 rounded-xl sm:rounded-2xl bg-card/90 backdrop-blur-md border border-border/80 shadow-2xl max-w-sm">
+                    <div
+                      className={cn(
+                        "flex max-w-sm flex-col gap-1 rounded-[1.25rem] bg-card/90 p-3.5 backdrop-blur-md sm:gap-1.5 sm:p-5",
+                        SURFACE_SHADOW,
+                      )}
+                    >
                       <div className="inline-flex items-center gap-2">
                         <Sparkles
                           style={{ color: accentColor }}
-                          className="w-3.5 h-3.5 animate-pulse"
+                          className="size-3.5 animate-pulse motion-reduce:animate-none"
+                          animated={false}
                         />
                         <span
                           style={{ color: accentColor }}

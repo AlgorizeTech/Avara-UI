@@ -121,7 +121,7 @@ const steps: SplitStep[] = [
     description:
       "Most landing pages fail quietly. Traffic comes in, nothing happens. We engineer high-converting layouts with engaging Motion & GSAP animations.",
     tags: ["Conversion Focused", "Figma To Code", "Mobile First"],
-    color: "bg-[#0c0c10] border-amber-500/20",
+    color: "bg-[#0c0c10]",
     cardContent: <MockLandingView />,
   },
   {
@@ -135,7 +135,7 @@ const steps: SplitStep[] = [
       "Stripe Integration",
       "Real-Time Sync",
     ],
-    color: "bg-[#090a14] border-indigo-500/20",
+    color: "bg-[#090a14]",
     cardContent: <MockSaaSView />,
   },
   {
@@ -149,7 +149,7 @@ const steps: SplitStep[] = [
       "Vector RAG Setup",
       "Custom Model Training",
     ],
-    color: "bg-[#06100c] border-emerald-500/20",
+    color: "bg-[#06100c]",
     cardContent: <MockAIView />,
   },
   {
@@ -159,7 +159,7 @@ const steps: SplitStep[] = [
     description:
       "Building a mobile app shouldn't mean managing two separate codebases. We deploy unified React Native architectures with native device capabilities.",
     tags: ["iOS & Android", "Single Codebase Build", "App Store Submission"],
-    color: "bg-[#12080a] border-rose-500/20",
+    color: "bg-[#12080a]",
     cardContent: <MockMobileView />,
   },
 ];
@@ -176,16 +176,19 @@ export default function SplitStepperDemo({
   color?: string;
 }) {
   return (
-    <div className="w-full rounded-3xl border border-border bg-muted/50 relative overflow-hidden transition-colors">
-      {/* Internal Scrollable Viewport for easy previewing */}
-      <div className="w-full h-[650px] overflow-y-auto overflow-x-hidden custom-scrollbar p-6 sm:p-10 relative">
-        <SplitStepper
-          steps={steps}
-          stickySide={stickySide}
-          cardDepthScale={cardDepthScale}
-          cardOffset={cardOffset}
-          color={color}
-        />
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-5xl p-4 sm:p-6 md:p-8">
+        {/* The scroll area: scrolling it changes the step, and it never hands the wheel to the page.
+            No scrollbar, and the top and bottom fade out instead of cutting off. */}
+        <div className="h-[560px] overflow-y-auto overscroll-contain px-3 py-8 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [-webkit-mask-image:linear-gradient(to_bottom,transparent,black_32px,black_calc(100%-32px),transparent)] [mask-image:linear-gradient(to_bottom,transparent,black_32px,black_calc(100%-32px),transparent)]">
+          <SplitStepper
+            steps={steps}
+            stickySide={stickySide}
+            cardDepthScale={cardDepthScale}
+            cardOffset={cardOffset}
+            color={color}
+          />
+        </div>
       </div>
     </div>
   );

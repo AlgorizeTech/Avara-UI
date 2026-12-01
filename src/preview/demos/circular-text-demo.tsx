@@ -70,7 +70,7 @@ export default function CircularTextDemo({
 
   return (
     <div className="w-full">
-      <div className="mx-auto w-full max-w-2xl rounded-3xl bg-[#F5F5F4] p-4 sm:p-6 md:p-8 dark:bg-transparent">
+      <div className="mx-auto w-full max-w-2xl p-4 sm:p-6 md:p-8">
         <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3">
           <Cell label="Plain">
             <CircularText {...base(0)} text="Learn about us through this video" fontSize={10} tracking={0.12}>

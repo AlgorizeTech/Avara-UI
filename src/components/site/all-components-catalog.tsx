@@ -2,11 +2,9 @@
 
 import React, { useMemo, useState } from "react";
 import { useSlidingPill } from "@/components/site/sliding-pill";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { docsHref, frameworkFromPathname } from "@/lib/framework";
 import {
-	ArrowRight,
 	LayoutGrid,
 	SearchX,
 } from "lucide-react";
@@ -19,17 +17,16 @@ import {
 	type ComponentTypeId,
 } from "@/lib/component-types";
 import { sandboxNames } from "@/preview/names";
-import { CatalogPreview } from "@/components/site/CatalogPreview";
+import { PreviewCard } from "@/components/site/PreviewCard";
 import {
 	CATALOG_PREVIEWS,
 	PREVIEW_NAME_OVERRIDES,
-	type CatalogPreviewSpec,
+	type PreviewSpec,
 } from "@/components/site/catalog-previews";
 import {
 	ComponentPreviewTooltip,
 	useComponentPreviewHover,
 } from "@/components/site/ComponentPreviewTooltip";
-import { IconSlideButton } from "@/components/ui/icon-slide-button";
 import { cn } from "@/lib/utils";
 import { GsapIcon, MotionIcon, TailwindIcon } from "@/components/custom/blocks/Icons";
 import {
@@ -68,7 +65,7 @@ type PreviewCardItem = {
 	typeId: ComponentTypeId;
 	animation: AnimationLibrary[];
 	/** Set where the card shows the real component rather than a miniature. */
-	live?: CatalogPreviewSpec;
+	live?: PreviewSpec;
 };
 
 const COMPONENT_META: Record<
@@ -280,7 +277,7 @@ function MiniatureIllustration({
 	type: string;
 }) {
 	return (
-		<div className="w-full h-full rounded-lg border border-foreground/[0.06] bg-card pt-1.5 p-2.5 flex flex-col justify-between overflow-hidden relative group-hover:border-primary/25 transition-colors">
+		<div className="w-full h-full rounded-xl bg-[#FFFEFE] dark:bg-card pt-1.5 p-2.5 flex flex-col justify-between overflow-hidden relative shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]">
 			<CardHeaderMockup title={title} />
 
 			<div className="flex-1 flex flex-col justify-center items-center relative overflow-hidden">
@@ -4094,68 +4091,29 @@ function CatalogCard({
 	framework: ReturnType<typeof frameworkFromPathname>;
 	triggerProps?: React.HTMLAttributes<HTMLAnchorElement>;
 }) {
-	const miniature = <MiniatureIllustration title={item.title} type={item.illustrationType} />;
-
 	return (
-		// The card is a plain box and the title is the one link, stretched over the
-		// whole card. A live preview holds real buttons, which cannot sit inside an
-		// <a>, and one link with the component's name as its text is also what a
-		// crawler and a screen reader should see.
-		// Named group: a plain `group` would also fire every `group-hover:` class
-		// inside a live preview, so components would animate on card hover. The card
-		// zooms its preview instead, and only the footer (the arrow) uses `group`.
-		<div className="group/card relative flex h-full flex-col overflow-hidden rounded-2xl border border-foreground/[0.08] bg-foreground/[0.03] transition-colors duration-300 hover:bg-foreground/[0.06] focus-within:ring-2 focus-within:ring-primary/50">
-			{/* 2:1 panel, so the card keeps one proportion whatever it shows. */}
-			<div className="relative m-2 mb-0 aspect-[2/1] overflow-hidden rounded-lg bg-background">
-				{/* The only hover effect: a slow zoom of the whole preview, like a still image. */}
-				<div className="absolute inset-0 origin-center transition-transform duration-500 ease-out group-hover/card:scale-[1.05] motion-reduce:transition-none">
-					{item.live ? (
-						<CatalogPreview spec={item.live} fallback={miniature} />
-					) : (
-						<div className="absolute inset-0 p-2">{miniature}</div>
-					)}
-				</div>
-				{item.badge && (
-					<span className="absolute top-2.5 right-2.5 z-10 text-[9px] font-bold uppercase tracking-wider leading-none px-1.5 py-0.5 rounded-md bg-primary/15 text-primary border border-primary/30 backdrop-blur-sm">
-						{item.badge}
+		<PreviewCard
+			title={item.title}
+			subtitle={item.countText}
+			href={item.href || docsHref(framework, item.slug || "")}
+			badge={item.badge}
+			preview={item.live}
+			fallback={<MiniatureIllustration title={item.title} type={item.illustrationType} />}
+			linkProps={triggerProps}
+			titleAddon={item.animation.map((lib) => {
+				const LibIcon = lib === "gsap" ? GsapIcon : lib === "motion" ? MotionIcon : TailwindIcon;
+				return (
+					<span key={lib} title={ANIMATION_LABEL[lib]} className="inline-flex items-center leading-none">
+						<LibIcon
+							aria-hidden
+							size={16}
+							className={cn("shrink-0", lib === "motion" && "text-foreground")}
+						/>
+						<span className="sr-only">{ANIMATION_LABEL[lib]}</span>
 					</span>
-				)}
-			</div>
-			<div className="group flex items-start justify-between gap-3 px-4 pb-4 pt-3.5">
-				<div className="min-w-0">
-					<div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-						<h3 className="font-sans text-[15px] font-semibold leading-snug text-foreground transition-colors group-hover:text-primary">
-							<Link
-								href={item.href || docsHref(framework, item.slug || "")}
-								{...triggerProps}
-								className="outline-none after:absolute after:inset-0 after:z-20 after:rounded-2xl after:content-['']">
-								{item.title}
-							</Link>
-						</h3>
-						{item.animation.map((lib) => {
-							const LibIcon = lib === "gsap" ? GsapIcon : lib === "motion" ? MotionIcon : TailwindIcon;
-							return (
-								<span
-									key={lib}
-									title={ANIMATION_LABEL[lib]}
-									className="inline-flex items-center leading-none">
-									<LibIcon
-										aria-hidden
-										size={16}
-										className={cn("shrink-0", lib === "motion" && "text-foreground")}
-									/>
-									<span className="sr-only">{ANIMATION_LABEL[lib]}</span>
-								</span>
-							);
-						})}
-					</div>
-					<p className="mt-1 line-clamp-1 text-[13px] text-foreground/50">{item.countText}</p>
-				</div>
-				<IconSlideButton as="span" trigger="group">
-					<ArrowRight className="size-3.5" />
-				</IconSlideButton>
-			</div>
-		</div>
+				);
+			})}
+		/>
 	);
 }
 

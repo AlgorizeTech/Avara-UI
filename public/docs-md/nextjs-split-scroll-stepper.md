@@ -23,9 +23,9 @@ npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
 npx shadcn@latest add @avara-ui/scroll-accordion-showcase
 ```
 
-## Scroll accordion showcase
+## Stacked rows
 
-One row per item; the sticky card follows whichever row is active.
+Rows pile up at the top while the image stays fixed in the centre.
 
 - Pass `items` as `{ id, stepNumber, title, description, image }[]` — `tags` is optional and renders as pill badges when the row expands.
 
@@ -102,9 +102,81 @@ export default function ServicesShowcase() {
 }
 ```
 
+## Fading rows
+
+- Set `rowEffect="fade"` to dissolve rows as they near the top or bottom instead of stacking them.
+
+```tsx
+import { ScrollAccordionShowcase, type AccordionShowcaseItem } from "@/components/custom/blocks/ScrollAccordionShowcaseBlock";
+
+const items: AccordionShowcaseItem[] = [
+  {
+    id: "landing-page",
+    stepNumber: "01",
+    title: "Landing Page Design",
+    description:
+      "Most landing pages fail quietly. Traffic comes in, nothing happens, and budgets burn. We engineer high-converting layouts with strategic visual hierarchy and micro-interactions.",
+    tags: [
+      "CONVERSION FOCUSED DESIGN",
+      "FIGMA TO CODE CONVERSION",
+      "MOBILE FIRST RESPONSIVE",
+    ],
+    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146209/photo-1460925895917-afdab827c52f-1790146212204.jpg",
+    badgeText: "SELECTED SERVICE",
+  },
+  {
+    id: "saas-dev",
+    stepNumber: "02",
+    title: "SaaS Product Development",
+    description:
+      "Modular, multi-tenant web applications designed to scale from your first 1,000 users to millions of daily requests without refactoring your core backend architecture.",
+    tags: [
+      "MULTI-TENANT ARCHITECTURE",
+      "REAL-TIME SYNC",
+      "EDGE COMPUTED API",
+    ],
+    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146211/photo-1551288049-bebda4e38f71-1790146212211.jpg",
+    badgeText: "SELECTED SERVICE",
+  },
+  {
+    id: "ai-product",
+    stepNumber: "03",
+    title: "AI Product Development",
+    description:
+      "Building an AI product is not about plugging in an API and hoping for the best. We build custom retrieval pipelines, fine-tuned models, and intuitive streaming UI interfaces.",
+    tags: [
+      "CUSTOM RAG PIPELINES",
+      "STREAMING RESPONSES",
+      "VECTOR DATABASE SETUP",
+    ],
+    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790148864/photo-1618005182384-a83a8bd57fbe-1790148865111.jpg",
+    badgeText: "SELECTED SERVICE",
+  },
+  {
+    id: "web-app",
+    stepNumber: "04",
+    title: "Web App Development",
+    description:
+      "There is a massive difference between a static website and a mission-critical web application. We deliver complex dashboards, data tables, and secure portal architectures.",
+    tags: [
+      "SERVER-SIDE RENDERING",
+      "ROLE-BASED ACCESS CONTROL",
+      "REAL-TIME NOTIFICATIONS",
+    ],
+    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146210/photo-1504639725590-34d0984388bd-1790146212207.jpg",
+    badgeText: "SELECTED SERVICE",
+  },
+];
+
+export default function FadingShowcase() {
+  // Rows dissolve as they near the top or bottom of the scroll area.
+  return <ScrollAccordionShowcase items={items} rowEffect="fade" />;
+}
+```
+
 ## Text only
 
-- Set `displayMode="text-only"` to drop the sticky image column and run the accordion full width.
+- Set `displayMode="text-only"` to drop the image column and run the accordion full width.
 
 ```tsx
 import { ScrollAccordionShowcase, type AccordionShowcaseItem } from "@/components/custom/blocks/ScrollAccordionShowcaseBlock";
@@ -175,154 +247,9 @@ export default function TextOnlyShowcase() {
 }
 ```
 
-## Image only
-
-- Set `displayMode="image-only"` to keep the scroll-driven visual and replace the copy with a horizontal step selector.
-
-```tsx
-import { ScrollAccordionShowcase, type AccordionShowcaseItem } from "@/components/custom/blocks/ScrollAccordionShowcaseBlock";
-
-const items: AccordionShowcaseItem[] = [
-  {
-    id: "landing-page",
-    stepNumber: "01",
-    title: "Landing Page Design",
-    description:
-      "Most landing pages fail quietly. Traffic comes in, nothing happens, and budgets burn. We engineer high-converting layouts with strategic visual hierarchy and micro-interactions.",
-    tags: [
-      "CONVERSION FOCUSED DESIGN",
-      "FIGMA TO CODE CONVERSION",
-      "MOBILE FIRST RESPONSIVE",
-    ],
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146209/photo-1460925895917-afdab827c52f-1790146212204.jpg",
-    badgeText: "SELECTED SERVICE",
-  },
-  {
-    id: "saas-dev",
-    stepNumber: "02",
-    title: "SaaS Product Development",
-    description:
-      "Modular, multi-tenant web applications designed to scale from your first 1,000 users to millions of daily requests without refactoring your core backend architecture.",
-    tags: [
-      "MULTI-TENANT ARCHITECTURE",
-      "REAL-TIME SYNC",
-      "EDGE COMPUTED API",
-    ],
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146211/photo-1551288049-bebda4e38f71-1790146212211.jpg",
-    badgeText: "SELECTED SERVICE",
-  },
-  {
-    id: "ai-product",
-    stepNumber: "03",
-    title: "AI Product Development",
-    description:
-      "Building an AI product is not about plugging in an API and hoping for the best. We build custom retrieval pipelines, fine-tuned models, and intuitive streaming UI interfaces.",
-    tags: [
-      "CUSTOM RAG PIPELINES",
-      "STREAMING RESPONSES",
-      "VECTOR DATABASE SETUP",
-    ],
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790148864/photo-1618005182384-a83a8bd57fbe-1790148865111.jpg",
-    badgeText: "SELECTED SERVICE",
-  },
-  {
-    id: "web-app",
-    stepNumber: "04",
-    title: "Web App Development",
-    description:
-      "There is a massive difference between a static website and a mission-critical web application. We deliver complex dashboards, data tables, and secure portal architectures.",
-    tags: [
-      "SERVER-SIDE RENDERING",
-      "ROLE-BASED ACCESS CONTROL",
-      "REAL-TIME NOTIFICATIONS",
-    ],
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146210/photo-1504639725590-34d0984388bd-1790146212207.jpg",
-    badgeText: "SELECTED SERVICE",
-  },
-];
-
-export default function ImageOnlyShowcase() {
-  // "image-only" keeps the scroll-driven visual and hides the copy.
-  return <ScrollAccordionShowcase items={items} displayMode="image-only" />;
-}
-```
-
-## Starting row
-
-- `defaultIndex={0}` is the zero-based row expanded before the reader scrolls.
-- `scrollerRef` points the internal IntersectionObserver at a custom scroll container instead of the window.
-
-```tsx
-import { ScrollAccordionShowcase, type AccordionShowcaseItem } from "@/components/custom/blocks/ScrollAccordionShowcaseBlock";
-
-const items: AccordionShowcaseItem[] = [
-  {
-    id: "landing-page",
-    stepNumber: "01",
-    title: "Landing Page Design",
-    description:
-      "Most landing pages fail quietly. Traffic comes in, nothing happens, and budgets burn. We engineer high-converting layouts with strategic visual hierarchy and micro-interactions.",
-    tags: [
-      "CONVERSION FOCUSED DESIGN",
-      "FIGMA TO CODE CONVERSION",
-      "MOBILE FIRST RESPONSIVE",
-    ],
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146209/photo-1460925895917-afdab827c52f-1790146212204.jpg",
-    badgeText: "SELECTED SERVICE",
-  },
-  {
-    id: "saas-dev",
-    stepNumber: "02",
-    title: "SaaS Product Development",
-    description:
-      "Modular, multi-tenant web applications designed to scale from your first 1,000 users to millions of daily requests without refactoring your core backend architecture.",
-    tags: [
-      "MULTI-TENANT ARCHITECTURE",
-      "REAL-TIME SYNC",
-      "EDGE COMPUTED API",
-    ],
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146211/photo-1551288049-bebda4e38f71-1790146212211.jpg",
-    badgeText: "SELECTED SERVICE",
-  },
-  {
-    id: "ai-product",
-    stepNumber: "03",
-    title: "AI Product Development",
-    description:
-      "Building an AI product is not about plugging in an API and hoping for the best. We build custom retrieval pipelines, fine-tuned models, and intuitive streaming UI interfaces.",
-    tags: [
-      "CUSTOM RAG PIPELINES",
-      "STREAMING RESPONSES",
-      "VECTOR DATABASE SETUP",
-    ],
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790148864/photo-1618005182384-a83a8bd57fbe-1790148865111.jpg",
-    badgeText: "SELECTED SERVICE",
-  },
-  {
-    id: "web-app",
-    stepNumber: "04",
-    title: "Web App Development",
-    description:
-      "There is a massive difference between a static website and a mission-critical web application. We deliver complex dashboards, data tables, and secure portal architectures.",
-    tags: [
-      "SERVER-SIDE RENDERING",
-      "ROLE-BASED ACCESS CONTROL",
-      "REAL-TIME NOTIFICATIONS",
-    ],
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146210/photo-1504639725590-34d0984388bd-1790146212207.jpg",
-    badgeText: "SELECTED SERVICE",
-  },
-];
-
-export default function ShowcaseStartingOnThird() {
-  // defaultIndex picks which row is open before the user scrolls.
-  return <ScrollAccordionShowcase items={items} defaultIndex={2} />;
-}
-```
-
 ## About Scroll Accordion Showcase
 
-**What it is.** `ScrollAccordionShowcase` combines numbered accordion rows with a sticky visual panel across three `displayMode` options (`both`, `text-only`, `image-only`), optional `tags` pills, and a `defaultIndex` starting row.
+**What it is.** `ScrollAccordionShowcase` combines numbered accordion rows with a sticky visual panel with a fixed, centred image, a `rowEffect` of `stack` or `fade`, optional `tags` pills, and a `defaultIndex` starting row.
 
 **How it is built.** Uses `IntersectionObserver` (targeting `window` or a custom `scrollerRef`) to expand rows as they cross the reading line and resolves accent colors at runtime from CSS variables or `localStorage`.
 
@@ -332,7 +259,7 @@ export default function ShowcaseStartingOnThird() {
 
 **When to use**
 
-- Scroll-triggered feature/service showcases with expanding numbered rows and a sticky preview (`displayMode="both" | "text-only" | "image-only"`)
+- Scroll-triggered feature/service showcases with expanding numbered rows and a sticky preview (`displayMode="both" | "text-only"`, `rowEffect="stack" | "fade"`)
 
 **When not to use**
 
@@ -349,7 +276,8 @@ export default function ShowcaseStartingOnThird() {
 | Component / Interface | Prop | Type | Default | Description |
 | --- | --- | --- | --- | --- |
 | `ScrollAccordionShowcase` | `items` | `AccordionShowcaseItem[]` | Required | An array of data objects defining the numbered step badges, titles, narrative descriptions, interactive tags, and paired visual mockup images. |
-| `ScrollAccordionShowcase` | `displayMode` | `"both" \| "text-only" \| "image-only"` | `"both"` | Controls the rendered layout structure. `"both"` renders the two-column grid with JS-driven sticky tracking; `"text-only"` renders isolated accordion cards; `"image-only"` renders a horizontal step selector bar above the visual showcase card. |
+| `ScrollAccordionShowcase` | `displayMode` | `"both" \| "text-only"` | `"both"` | `"both"` renders the accordion beside an image pinned in the centre of the scroll area; `"text-only"` renders the accordion alone. |
+| `ScrollAccordionShowcase` | `rowEffect` | `"stack" \| "fade"` | `"stack"` | `"stack"` piles scrolled rows up at the top; `"fade"` dissolves rows near the top and bottom edges (needs scroll-driven animation support, otherwise rows stay visible). |
 | `ScrollAccordionShowcase` | `defaultIndex` | `number` | `0` | The initial zero-based index of the accordion card that is expanded and highlighted when the component first mounts. |
 | `ScrollAccordionShowcase` | `localStorageKey` | `string` | `"primaryColor"` | The primary storage key string monitored by the instant multi-layer detection proxy to synchronize theme colors across tabs, `Storage.prototype` mutations, and CSS root variables. |
 | `ScrollAccordionShowcase` | `defaultAccentColor` | `string` | `"var(--primary)"` | The fallback hex color string applied automatically if no valid hex or rgb color value is detected in `localStorage` or CSS root variables. |
@@ -377,7 +305,7 @@ Pass a React ref to that scrollable element via `scrollerRef` so the internal `I
 
 ## Can I show only text or only images?
 
-Yes. `displayMode` accepts `"both"`, `"text-only"` and `"image-only"`, and `"both"` is the default two-column layout. Use `defaultIndex`, which starts at `0`, to choose which row is expanded when the component first mounts.
+Yes for text: `displayMode="text-only"` drops the image column, and `"both"` is the default two-column layout. `rowEffect` chooses whether rows stack up at the top (`"stack"`, the default) or fade out near the edges (`"fade"`). Use `defaultIndex`, which starts at `0`, to choose which row is expanded when the component first mounts.
 
 ## How do I add tags and a badge to a step?
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
+import { useHoverPill } from "@/lib/animate";
 import React, {
   useEffect,
   useId,
@@ -27,6 +28,7 @@ export type TabsVariant =
   | "bordered"
   | "underline"
   | "segmented"
+  | "pill"
   | "soft"
   | "elevated";
 /** Which way the tab rail runs — above the content, or beside it. */
@@ -84,6 +86,10 @@ export function VerticalTabs({
   const indicatorRef = useRef<HTMLSpanElement>(null);
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const baseId = useId();
+  // The `pill` variant shows one hover highlight that slides to the tab under
+  // the pointer (DESIGN.md, Sliding hover pill). The hook is called for every
+  // variant, but only `pill` renders the pill and wires the handlers.
+  const { containerProps, pillRef: hoverPillRef } = useHoverPill<HTMLDivElement>();
 
   const { theme, style } = getThemeStyles(color);
   const isHorizontal = orientation === "horizontal";
@@ -189,6 +195,27 @@ export function VerticalTabs({
         ),
         indicatorMode: "fill" as null | "fill" | "bar",
       },
+      // The Calendar's Day / Week / Month switch: a borderless well for a
+      // track, one card-coloured pill that slides to the active tab on the Soft
+      // settle curve, and a second, fainter pill that follows the pointer. It
+      // ignores `color` on purpose: the selection is marked by the raised pill
+      // and the label weight, not by an accent, so it sits quietly in any theme.
+      pill: {
+        container: "gap-6",
+        menuBox: cn(
+          "bg-[#F7F7F6] p-1 gap-0 dark:bg-background/50",
+          isHorizontal ? "w-fit max-w-full rounded-full" : "rounded-[1.75rem]",
+        ),
+        contentBox:
+          "bg-card rounded-[1.75rem] p-6 md:p-10 ring-1 ring-[#F7F7F6] dark:ring-border/60 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]",
+        activeTab: "bg-transparent text-foreground",
+        inactiveTab: "bg-transparent text-muted-foreground hover:text-foreground",
+        tabExtra:
+          "z-10 rounded-full px-4 py-2 font-medium transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] [&>span]:text-sm [&>svg]:size-4",
+        indicator:
+          "rounded-full bg-card shadow-[0_1px_2px_rgba(0,0,0,0.06),0_6px_14px_-6px_rgba(0,0,0,0.16)]",
+        indicatorMode: "fill" as null | "bar" | "fill",
+      },
       // The quietest way to say "selected": the accent tinted back to a wash,
       // with the label kept in the accent rather than painted over it.
       soft: {
@@ -282,9 +309,13 @@ export function VerticalTabs({
     // The first placement is not a movement, so it is not animated — nothing
     // in this block moves on load, only in answer to a click or a keypress.
     const animate = placed.current === el && !prefersReducedMotion();
+    // The pill glides on the Soft settle curve (DESIGN.md); the other
+    // indicators keep their quicker power3.out.
+    const slide =
+      variant === "pill" ? "0.7s cubic-bezier(0.22, 1, 0.36, 1)" : `0.34s ${EASE_POWER3_OUT}`;
     el.style.transition = animate
       ? ["left", "top", "width", "height"]
-          .map((property) => `${property} 0.34s ${EASE_POWER3_OUT}`)
+          .map((property) => `${property} ${slide}`)
           .join(", ")
       : "none";
     el.style.left = `${target.left}px`;
@@ -293,7 +324,7 @@ export function VerticalTabs({
     el.style.height = `${target.height}px`;
     el.style.opacity = "1";
     placed.current = el;
-  }, [rect, isHorizontal, indicatorMode]);
+  }, [rect, isHorizontal, indicatorMode, variant]);
 
   // ---- The panel transition ------------------------------------------------
   // Enters from the side you moved toward, so the animation reports the move
@@ -371,6 +402,7 @@ export function VerticalTabs({
         role="tablist"
         aria-orientation={orientation}
         onKeyDown={onKeyDown}
+        {...(variant === "pill" ? containerProps : {})}
         className={cn(
           // `relative` makes the rail the offset parent the indicator is
           // measured against, and keeps it scrolling with the tabs.
@@ -390,6 +422,13 @@ export function VerticalTabs({
           styles.menuBox,
         )}
       >
+        {variant === "pill" && (
+          <span
+            ref={hoverPillRef}
+            aria-hidden
+            className="pointer-events-none absolute left-0 top-0 rounded-full bg-foreground/[0.06] opacity-0"
+          />
+        )}
         {indicatorMode && rect && (
           <span
             aria-hidden
@@ -413,6 +452,7 @@ export function VerticalTabs({
               type="button"
               aria-selected={isActive}
               aria-controls={panelId(tab.id)}
+              data-pill={variant === "pill" ? "" : undefined}
               tabIndex={isActive ? 0 : -1}
               ref={(node) => {
                 tabRefs.current[tab.id] = node;

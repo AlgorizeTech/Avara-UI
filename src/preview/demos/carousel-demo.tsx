@@ -59,7 +59,7 @@ export default function CarouselDemo({
 /** Soft stone stage so a white, shadowed carousel reads in the preview. */
 function Stage({ children }: { children: React.ReactNode }) {
   return (
-    <div className="mx-auto w-full rounded-3xl bg-[#F5F5F4] p-4 sm:p-6 md:p-8 dark:bg-transparent">
+    <div className="mx-auto w-full p-4 sm:p-6 md:p-8">
       {children}
     </div>
   );

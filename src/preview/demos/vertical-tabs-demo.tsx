@@ -64,6 +64,8 @@ const sampleTabs = [
  */
 const CANVAS: Partial<Record<TabsVariant, string>> = {
   elevated: "bg-muted",
+  // Lit by its shadow, so it sits on the preview's stone ground (ground: "stone").
+  pill: "bg-transparent",
 };
 
 export default function VerticalTabsDemo({
