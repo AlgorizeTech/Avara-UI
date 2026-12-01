@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
-import { motion, useInView, useReducedMotion } from "motion/react";
-import { ArrowUpRight, Moon, Plus, Sun } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
+import { ArrowRight, ArrowUpRight, Globe, Moon, Plus, Sun } from "lucide-react";
 import { TemplatePage, type TemplatePreviewTab } from "@/components/site/TemplatePage";
 import { dmSans, inter } from "@/assets/fonts";
 import { cn } from "@/lib/utils";
@@ -225,6 +225,227 @@ function MarvellaPartnerMarquee({
             </div>
           </motion.div>
         )}
+      </div>
+    </section>
+  );
+}
+
+const MARVELLA_COLLECTION_IMAGES = {
+  left: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112598/13-1796112592619.jpg",
+  right: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112597/14-1796112592617.jpg",
+};
+
+const MARVELLA_COLLECTION_ITEMS = [
+  {
+    id: "everyday-essentials",
+    title: "©Everyday Essentials",
+    year: "2025",
+    description:
+      "Refined daily silhouettes designed for effortless layering, breathable comfort, and modern utility.",
+  },
+  {
+    id: "statement-pieces",
+    title: "©Statement Pieces",
+    year: "2025",
+    description:
+      "Architectural cuts and bold proportions crafted to anchor your standout seasonal looks.",
+  },
+  {
+    id: "timeless-classics",
+    title: "©Timeless Classics",
+    year: "2024",
+    description:
+      "Your go-to wardrobe staples, crafted for comfort and effortless style.",
+  },
+  {
+    id: "seasonal-collections",
+    title: "©Seasonal Collections",
+    year: "2024",
+    description:
+      "Limited-run capsule drops blending technical fabrics with relaxed editorial tailoring.",
+  },
+];
+
+function MarvellaCollectionsSection({
+  isDark,
+  prefersReducedMotion,
+}: {
+  isDark: boolean;
+  prefersReducedMotion: boolean | null;
+}) {
+  const [activeId, setActiveId] = useState("timeless-classics");
+
+  return (
+    <section
+      aria-label="Marvella Collections"
+      className={cn(
+        "not-prose relative w-full transition-colors duration-300",
+        isDark ? "bg-[#090909] text-zinc-100" : "bg-white text-zinc-950",
+      )}
+    >
+      <div className="relative z-10 mx-auto w-full max-w-[1020px] px-5 py-10 @md:px-8 @2xl:py-14 @4xl:px-10">
+        {/* Smooth Rounded-Diagonal SVG ClipPaths for Collection Images */}
+        <svg width="0" height="0" aria-hidden="true" className="absolute">
+          <defs>
+            <clipPath id="marvella-shape-left" clipPathUnits="objectBoundingBox">
+              <path d="M 0.12,0 L 0.62,0 Q 0.70,0 0.76,0.08 L 0.96,0.34 Q 1,0.40 1,0.50 L 1,0.88 Q 1,1 0.88,1 L 0.24,1 Q 0.16,1 0.11,0.92 L 0.03,0.80 Q 0,0.74 0,0.65 L 0,0.12 Q 0,0 0.12,0 Z" />
+            </clipPath>
+            <clipPath id="marvella-shape-right" clipPathUnits="objectBoundingBox">
+              <path d="M 0.34,0 L 0.88,0 Q 1,0 1,0.12 L 1,0.68 Q 1,0.76 0.95,0.82 L 0.80,0.96 Q 0.74,1 0.65,1 L 0.12,1 Q 0,1 0,0.88 L 0,0.38 Q 0,0.30 0.06,0.23 L 0.23,0.05 Q 0.28,0 0.34,0 Z" />
+            </clipPath>
+          </defs>
+        </svg>
+
+        <div className="grid grid-cols-1 @3xl:grid-cols-12 gap-8 @3xl:gap-10 items-start">
+          {/* Left Half: Asymmetric Chamfered Studio Images & Caption */}
+          <div className="@3xl:col-span-6 grid grid-cols-1 @md:grid-cols-2 gap-6 items-start">
+            {/* Left Image + [Wear the Moment] */}
+            <div className="flex flex-col items-center">
+              <div
+                style={{
+                  clipPath: "url(#marvella-shape-left)",
+                }}
+                className="w-full overflow-hidden bg-zinc-200 dark:bg-zinc-800"
+              >
+                <img
+                  src={MARVELLA_COLLECTION_IMAGES.left}
+                  alt="Marvella olive streetwear look"
+                  className="h-[220px] @md:h-[235px] w-full object-cover object-center transition-transform duration-500 hover:scale-[1.03]"
+                />
+              </div>
+
+              <div className="mt-6 flex items-center justify-center gap-2">
+                <OrangeStarburstGlyph className="h-5 w-5 text-[#F97316]" />
+                <span className="text-[12px] font-medium tracking-tight text-zinc-700 dark:text-zinc-300">
+                  [Wear the Moment]
+                </span>
+              </div>
+            </div>
+
+            {/* Middle Copy + Staggered Chamfered Image */}
+            <div className="flex flex-col">
+              <p className="m-0 text-[11.5px] leading-[1.55] text-zinc-700 dark:text-zinc-300 max-w-[240px]">
+                From timeless classics to bold statement pieces, our collections
+                are thoughtfully .
+              </p>
+
+              <div
+                style={{
+                  clipPath: "url(#marvella-shape-right)",
+                }}
+                className="mt-5 w-full overflow-hidden bg-zinc-200 dark:bg-zinc-800"
+              >
+                <img
+                  src={MARVELLA_COLLECTION_IMAGES.right}
+                  alt="Marvella studio collection portrait"
+                  className="h-[230px] @md:h-[250px] w-full object-cover object-top transition-transform duration-500 hover:scale-[1.03]"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Right Half: Interactive Collection Accordion List */}
+          <div className="@3xl:col-span-6 flex flex-col">
+            {MARVELLA_COLLECTION_ITEMS.map((item) => {
+              const isActive = activeId === item.id;
+              return (
+                <div
+                  key={item.id}
+                  className={cn(
+                    "border-b transition-colors",
+                    isDark ? "border-white/10" : "border-zinc-200/80",
+                  )}
+                >
+                  <button
+                    type="button"
+                    onClick={() => setActiveId(item.id)}
+                    aria-expanded={isActive}
+                    className="w-full py-3.5 flex items-center justify-between gap-4 text-left cursor-pointer group"
+                  >
+                    <div className="flex items-center gap-3">
+                      {isActive && (
+                        <span
+                          className={cn(
+                            "h-8 w-8 rounded-full flex items-center justify-center shrink-0",
+                            isDark
+                              ? "bg-white text-zinc-950"
+                              : "bg-zinc-950 text-white",
+                          )}
+                        >
+                          <Globe className="h-4 w-4 stroke-[1.6]" />
+                        </span>
+                      )}
+                      <div className="flex items-baseline gap-2">
+                        <span
+                          className={cn(
+                            "text-[12.5px] font-semibold tracking-tight transition-colors",
+                            isDark ? "text-white" : "text-zinc-900",
+                          )}
+                        >
+                          {item.title}
+                        </span>
+                        <span className="text-[11px] font-normal text-zinc-400">
+                          {item.year}
+                        </span>
+                      </div>
+                    </div>
+
+                    {!isActive && (
+                      <span
+                        className={cn(
+                          "h-7 w-7 rounded-full border flex items-center justify-center shrink-0 transition-colors",
+                          isDark
+                            ? "border-white/20 text-zinc-300 group-hover:bg-white/10"
+                            : "border-zinc-300 text-zinc-700 group-hover:bg-zinc-100",
+                        )}
+                      >
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </span>
+                    )}
+                  </button>
+
+                  <AnimatePresence initial={false}>
+                    {isActive && (
+                      <motion.div
+                        initial={
+                          prefersReducedMotion
+                            ? false
+                            : { height: 0, opacity: 0 }
+                        }
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={
+                          prefersReducedMotion
+                            ? undefined
+                            : { height: 0, opacity: 0 }
+                        }
+                        transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                        className="overflow-hidden"
+                      >
+                        <div className="pb-5 pt-2 flex flex-col items-start gap-3">
+                          <p className="m-0 text-[11.5px] leading-[1.55] text-zinc-600 dark:text-zinc-400">
+                            {item.description}
+                          </p>
+                          <button
+                            type="button"
+                            className={cn(
+                              "inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-[10px] font-medium tracking-[0.05em] uppercase transition-colors cursor-pointer",
+                              isDark
+                                ? "border-white/30 text-white hover:bg-white hover:text-zinc-950"
+                                : "border-zinc-400/80 text-zinc-800 hover:bg-zinc-950 hover:text-white",
+                            )}
+                          >
+                            <span>GET STARTED</span>
+                            <ArrowRight className="h-3.5 w-3.5" />
+                          </button>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -796,6 +1017,12 @@ function MarvellaHeroPreview({
 
       {/* Ultra-slow Infinite Right-to-Left Partner Logo Marquee */}
       <MarvellaPartnerMarquee
+        isDark={isDark}
+        prefersReducedMotion={prefersReducedMotion}
+      />
+
+      {/* Editorial Collections Showcase */}
+      <MarvellaCollectionsSection
         isDark={isDark}
         prefersReducedMotion={prefersReducedMotion}
       />
