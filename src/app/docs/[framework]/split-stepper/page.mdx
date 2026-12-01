@@ -186,19 +186,6 @@ export default function ServicesSectionMirrored() {
   return <SplitStepper steps={steps} stickySide="left" />;
 }`;
 
-export const usageDepth = `import { SplitStepper, type SplitStep } from "@/components/custom/blocks/SplitStepperBlock";
-import { BarChart3, Cpu, LayoutTemplate, Smartphone, Sparkles } from "lucide-react";
-
-${splitSteps}
-
-export default function DeepDeck() {
-  // cardOffset is the vertical gap (px) between stacked cards;
-  // cardDepthScale is how much each one shrinks behind the active card.
-  return (
-    <SplitStepper steps={steps} cardOffset={40} cardDepthScale={0.12} />
-  );
-}`;
-
 <ExampleShowcase minHeight={640} headingLevel={2}
   name="split-stepper"
   columns={1}
@@ -239,26 +226,6 @@ export default function DeepDeck() {
       props: { stickySide: "left" },
       ground: "stone",
       usage: usageStickyLeft,
-    },
-    {
-      title: "Deck depth",
-      propNotes: [
-        {
-          prop: "cardOffset",
-          value: '{16}',
-          effect:
-            "is the pixel Y-translation applied to each stacked card.",
-        },
-        {
-          prop: "cardDepthScale",
-          value: '{0.05}',
-          effect:
-            "shrinks each deeper card by that fraction.",
-        },
-      ],
-      props: { stickySide: "right", cardOffset: 40, cardDepthScale: 0.12 },
-      ground: "stone",
-      usage: usageDepth,
     },
   ]}
 />

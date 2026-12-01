@@ -52,6 +52,8 @@ const SOFT = "ease-[cubic-bezier(0.22,1,0.36,1)]";
 const SURFACE_SHADOW =
   "shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]";
 const RAISED_SHADOW = "shadow-[0_24px_48px_-24px_rgb(0_0_0/0.28)]";
+/** px each stacked card peeks out below the one before it: one card header. */
+const STACK_STEP = 72;
 const WELL = "bg-[#F7F7F6] dark:bg-background/50";
 
 /**
@@ -695,18 +697,15 @@ export const ScrollAccordionShowcase = React.forwardRef<
           {displayMode !== "image-only" && (
             <div
               ref={rowsRef}
-              // Room below (and above, beside the image), so the first and last
-              // row can reach the middle of the scroll area and a stacked card
-              // can be scrolled up to its pinned spot.
+              // Room above, beside the image, so the first row starts level
+              // with it.
               style={
                 displayMode === "both"
                   ? {
-                      paddingBlock:
+                      paddingTop:
                         "max(0px, calc(var(--stage-h, 0px) / 2 - 3rem))",
                     }
-                  : displayMode === "text-only"
-                    ? { paddingBottom: "calc(var(--stage-h, 0px) / 2)" }
-                    : undefined
+                  : undefined
               }
               className={cn(
                 "w-full flex flex-col gap-4 sm:gap-6",
@@ -715,6 +714,9 @@ export const ScrollAccordionShowcase = React.forwardRef<
             >
               {items.map((item, index) => {
                 const isActive = activeIndex === index;
+                // Fading rows keep their whole card: collapsing one as it
+                // scrolls up would make it jump.
+                const isOpen = isActive || rowEffect === "fade";
                 return (
                   <div
                     key={item.id}
@@ -722,11 +724,11 @@ export const ScrollAccordionShowcase = React.forwardRef<
                     ref={(el) => {
                       itemRefs.current[index] = el;
                     }}
-                    // Stacked rows pin one step lower than the one before and
-                    // the next row slides over them.
+                    // Stacked rows pin one header lower than the one before, so
+                    // each earlier card stays visible as its own card.
                     style={
                       rowEffect === "stack"
-                        ? { top: 16 + index * 14, zIndex: index + 1 }
+                        ? { top: 16 + index * STACK_STEP, zIndex: index + 1 }
                         : undefined
                     }
                     className={cn(
@@ -737,10 +739,11 @@ export const ScrollAccordionShowcase = React.forwardRef<
                   >
                     <div
                       className={cn(
-                        "group relative flex flex-col justify-between overflow-hidden rounded-[1.75rem] bg-card p-5 sm:p-7",
+                        // The "inset" accordion look: a white card whose
+                        // answer sits in its own well.
+                        "group relative flex flex-col justify-between overflow-hidden rounded-[1.75rem] bg-card p-2",
                         "transition-[box-shadow,transform] duration-500 motion-reduce:transition-none",
                         SOFT,
-                        "ring-1 ring-foreground/[0.07]",
                         rowEffect === "fade" && "scroll-accordion-fade",
                         isActive
                           ? cn("-translate-y-px", RAISED_SHADOW)
@@ -757,9 +760,9 @@ export const ScrollAccordionShowcase = React.forwardRef<
                       {/* Accordion header */}
                       <button
                         type="button"
-                        aria-expanded={isActive}
+                        aria-expanded={isOpen}
                         onClick={() => handleCardClick(index)}
-                        className="relative z-10 flex w-full cursor-pointer items-start justify-between gap-4 rounded-2xl text-left outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:items-center"
+                        className="relative z-10 flex w-full cursor-pointer items-start justify-between gap-4 rounded-2xl px-3 py-3 text-left outline-none sm:px-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:items-center"
                       >
                         <span className="flex min-w-0 items-start gap-3 sm:items-center sm:gap-4">
                           <span
@@ -817,8 +820,14 @@ export const ScrollAccordionShowcase = React.forwardRef<
                       </button>
 
                       {/* Accordion body */}
-                      <AccordionBody isActive={isActive}>
-                        <div className="relative z-10 mt-4 flex flex-col gap-4 sm:mt-5 sm:gap-5">
+                      <AccordionBody isActive={isOpen}>
+                        <div className="relative z-10 px-1.5 pb-1.5">
+                        <div
+                          className={cn(
+                            "flex flex-col gap-4 rounded-[1.25rem] p-4 sm:gap-5 sm:p-5",
+                            WELL,
+                          )}
+                        >
                           {/* Inline mobile image for 'both' mode */}
                           {displayMode === "both" && (
                             <div
@@ -858,11 +867,25 @@ export const ScrollAccordionShowcase = React.forwardRef<
                             </div>
                           )}
                         </div>
+                        </div>
                       </AccordionBody>
                     </div>
                   </div>
                 );
               })}
+              {/* Room below, inside the column (not padding, which sticky rows
+                  ignore): the last row can reach the middle of the scroll area
+                  and the stack stays pinned and fully visible at the end. */}
+              <div
+                aria-hidden
+                className="hidden lg:block"
+                style={{
+                  height:
+                    displayMode === "both"
+                      ? "max(0px, calc(var(--stage-h, 0px) / 2 - 3rem))"
+                      : "calc(var(--stage-h, 0px) / 2)",
+                }}
+              />
             </div>
           )}
 

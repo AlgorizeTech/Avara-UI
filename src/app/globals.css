@@ -1942,7 +1942,19 @@ button {
   }
 }
 
+@keyframes axv-bob {
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  /* v2 walkthrough: lit tiles float gently, staggered by --d. */
+  .axv-bob {
+    animation: axv-bob 3.6s ease-in-out infinite;
+    animation-delay: var(--d, 0ms);
+  }
+
   .ax-in {
     animation: ax-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
     animation-delay: var(--d, 0ms);

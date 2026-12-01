@@ -983,9 +983,7 @@
   },
   "split-stepper": {
     "split-stepper": "Split Stepper",
-    "sticky-on-the-left": "Split Stepper — Sticky on the left",
-    "deck-depth": "Split Stepper — Deck depth",
-    "custom-color": "Split Stepper — Custom color"
+    "sticky-on-the-left": "Split Stepper — Sticky on the left"
   },
   "stepper": {
     "stepper": "Stepper"

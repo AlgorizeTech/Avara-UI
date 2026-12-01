@@ -30,6 +30,9 @@ const EASE_POWER3_OUT =
 /** Soft settle: the house curve for hover, colour and size changes. */
 const SOFT = "ease-[cubic-bezier(0.22,1,0.36,1)]";
 
+/** The one fixed value in the palette: the soft gray card surface. */
+const WELL = "bg-[#F7F7F6] dark:bg-background/50";
+
 /**
  * Where a card sits in the deck: stacked behind the active card, at the
  * front, or waiting below (blurred, so it pulls into focus as it arrives).
@@ -93,8 +96,7 @@ export interface SplitStep {
   color?: string;
 }
 
-export interface SplitStepperProps
-  extends React.HTMLAttributes<HTMLDivElement> {
+export interface SplitStepperProps extends React.HTMLAttributes<HTMLDivElement> {
   steps: SplitStep[];
   stickySide?: "left" | "right";
   cardDepthScale?: number;
@@ -156,10 +158,13 @@ export const SplitStepper = React.forwardRef<HTMLDivElement, SplitStepperProps>(
         const top = scroller ? scroller.getBoundingClientRect().top : 0;
         const height = scroller ? scroller.clientHeight : window.innerHeight;
         const atEnd = scroller
-          ? scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 2
+          ? scroller.scrollTop + scroller.clientHeight >=
+            scroller.scrollHeight - 2
           : window.scrollY + window.innerHeight >=
             document.documentElement.scrollHeight - 2;
-        const atStart = scroller ? scroller.scrollTop <= 0 : window.scrollY <= 0;
+        const atStart = scroller
+          ? scroller.scrollTop <= 0
+          : window.scrollY <= 0;
 
         let next = 0;
         if (atEnd && !atStart) {
@@ -220,7 +225,7 @@ export const SplitStepper = React.forwardRef<HTMLDivElement, SplitStepperProps>(
         )}
         {...props}
       >
-        {/* STEP LIST: one card per step; the current step is lit, the rest sit back. */}
+        {/* STEP LIST: one inset-panel card per step. */}
         <div
           data-reveal=""
           className={cn(
@@ -241,14 +246,17 @@ export const SplitStepper = React.forwardRef<HTMLDivElement, SplitStepperProps>(
                   rowRefs.current[index] = el;
                 }}
                 className={cn(
-                  "min-h-60 rounded-[1.75rem] bg-card p-4 ring-1 transition-[opacity,box-shadow] duration-500 motion-reduce:transition-none",
-                  "shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]",
-                  SOFT,
-                  isActive
-                    ? "ring-primary/25"
-                    : "opacity-60 ring-[#F7F7F6] hover:opacity-100 dark:ring-border/60",
+                  "rounded-[1.75rem] bg-card p-2",
+                  "shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]",
                 )}
               >
+                <span
+                  aria-hidden
+                  className={cn(
+                    "pointer-events-none absolute inset-0 rounded-[inherit] bg-gradient-to-br from-primary/10 via-transparent via-45% to-transparent transition-opacity duration-500 motion-reduce:transition-none",
+                    isActive ? "opacity-100" : "opacity-0",
+                  )}
+                />
                 <button
                   type="button"
                   aria-current={isActive ? "step" : undefined}
@@ -260,10 +268,10 @@ export const SplitStepper = React.forwardRef<HTMLDivElement, SplitStepperProps>(
                       "flex size-9 shrink-0 items-center justify-center rounded-full font-mono text-[13px] font-semibold transition-colors duration-500 motion-reduce:transition-none",
                       SOFT,
                       isActive
-                        ? "bg-primary text-primary-foreground"
+                        ? "bg-primary/15 text-primary"
                         : isCompleted
                           ? "bg-foreground/10 text-foreground"
-                          : "bg-[#F7F7F6] text-muted-foreground dark:bg-background/50",
+                          : "bg-background text-muted-foreground",
                     )}
                   >
                     {isCompleted ? (
@@ -277,7 +285,9 @@ export const SplitStepper = React.forwardRef<HTMLDivElement, SplitStepperProps>(
                     className={cn(
                       "min-w-0 flex-1 text-base font-medium tracking-[-0.01em] transition-colors duration-500 motion-reduce:transition-none sm:text-lg",
                       SOFT,
-                      isActive ? "text-foreground" : "text-foreground/80",
+                      isActive
+                        ? "text-foreground"
+                        : "text-muted-foreground group-hover:text-foreground",
                     )}
                   >
                     {step.title}
@@ -286,34 +296,36 @@ export const SplitStepper = React.forwardRef<HTMLDivElement, SplitStepperProps>(
                   <span
                     aria-hidden
                     className={cn(
-                      "flex size-9 shrink-0 items-center justify-center rounded-full transition-[opacity,transform,background-color] duration-500 motion-reduce:transition-none",
+                      "flex size-9 shrink-0 items-center justify-center rounded-full transition-colors duration-500 motion-reduce:transition-none",
                       SOFT,
                       isActive
-                        ? "translate-x-0 bg-primary/10 text-primary opacity-100"
-                        : "-translate-x-2 opacity-0 group-hover:translate-x-0 group-hover:opacity-60",
+                        ? "bg-primary text-primary-foreground"
+                        : "bg-background text-muted-foreground",
                     )}
                   >
                     <ArrowRight className="size-4" />
                   </span>
                 </button>
 
-                <div className="px-3 pb-3 pt-1 sm:px-4 sm:pl-[4.25rem]">
-                  <p className="text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
-                    {step.description}
-                  </p>
+                <div className="px-1.5 pb-1.5">
+                  <div className={cn("rounded-[1.25rem] px-4 py-3.5", WELL)}>
+                    <p className="text-sm leading-relaxed text-foreground/80 sm:text-[15px]">
+                      {step.description}
+                    </p>
 
-                  {step.tags && step.tags.length > 0 && (
-                    <div className="mt-4 flex flex-wrap gap-2">
-                      {step.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded-full bg-primary/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-primary"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  )}
+                    {step.tags && step.tags.length > 0 && (
+                      <div className="mt-4 flex flex-wrap gap-2">
+                        {step.tags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="rounded-full bg-primary/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-primary"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
                 </div>
               </div>
             );
