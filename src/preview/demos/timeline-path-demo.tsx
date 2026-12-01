@@ -79,7 +79,7 @@ const milestones: TimelinePathItem[] = [
 // page scroll instead.
 export default function TimelinePathExample() {
   return (
-    <div className="h-[39rem] w-full overflow-y-auto rounded-2xl border border-border bg-background px-6 py-8 [scrollbar-width:none] sm:px-10 [&::-webkit-scrollbar]:hidden">
+    <div className="h-[39rem] w-full overflow-y-auto px-6 py-8 [scrollbar-width:none] sm:px-10 [&::-webkit-scrollbar]:hidden">
       <TimelinePathBlock items={milestones} />
     </div>
   );

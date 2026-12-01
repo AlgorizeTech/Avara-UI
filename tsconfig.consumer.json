@@ -62,6 +62,7 @@
     "src/components/custom/blocks/CardStackBlock.tsx",
     "src/components/custom/blocks/CartBlock.tsx",
     "src/components/custom/blocks/CascadeCarouselBlock.tsx",
+    "src/components/custom/blocks/CashCalendar.tsx",
     "src/components/custom/blocks/ChartBlock.tsx",
     "src/components/custom/blocks/Chat.tsx",
     "src/components/custom/blocks/ChatBubbleBlock.tsx",

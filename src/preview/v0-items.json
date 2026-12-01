@@ -172,8 +172,6 @@
   },
   "calendar": {
     "calendar-dashboard": "Calendar — Calendar dashboard",
-    "minimal": "Calendar — Minimal",
-    "glass": "Calendar — Glass",
     "liquid-glass": "Calendar — Liquid Glass"
   },
   "card": {
@@ -239,6 +237,10 @@
     "modal": "Cart — Modal",
     "page": "Cart — Page"
   },
+  "cash-calendar": {
+    "cash-calendar": "Cash Calendar",
+    "currency-and-week-start": "Cash Calendar — Currency and week start"
+  },
   "chart": {
     "bar-chart": "Chart — Bar chart",
     "line-chart": "Chart — Line chart",
@@ -265,6 +267,10 @@
   },
   "collapsible": {
     "settings-panel": "Collapsible — Settings panel",
+    "order-summary": "Collapsible — Order summary",
+    "advanced-filters": "Collapsible — Advanced filters",
+    "release-notes": "Collapsible — Release notes",
+    "team-list-with-show-more": "Collapsible — Team list with show more",
     "file-tree": "Collapsible — File tree"
   },
   "color-picker": {
@@ -971,16 +977,13 @@
     "split-flap-minimalist": "Split-Flap Display — Split-Flap — Minimalist Architectural"
   },
   "scroll-accordion": {
-    "scroll-accordion-showcase": "Scroll Accordion Showcase",
-    "text-only": "Scroll Accordion Showcase — Text only",
-    "image-only": "Scroll Accordion Showcase — Image only",
-    "starting-row": "Scroll Accordion Showcase — Starting row"
+    "stacked-rows": "Scroll Accordion Showcase — Stacked rows",
+    "fading-rows": "Scroll Accordion Showcase — Fading rows",
+    "text-only": "Scroll Accordion Showcase — Text only"
   },
   "split-stepper": {
     "split-stepper": "Split Stepper",
-    "sticky-on-the-left": "Split Stepper — Sticky on the left",
-    "deck-depth": "Split Stepper — Deck depth",
-    "custom-color": "Split Stepper — Custom color"
+    "sticky-on-the-left": "Split Stepper — Sticky on the left"
   },
   "stepper": {
     "stepper": "Stepper"
@@ -1127,6 +1130,7 @@
     "vertical-tabs": "Tabs — Vertical tabs",
     "underline": "Tabs — Underline",
     "segmented": "Tabs — Segmented",
+    "pill": "Tabs — Pill",
     "soft": "Tabs — Soft",
     "elevated": "Tabs — Elevated",
     "minimal": "Tabs — Minimal",

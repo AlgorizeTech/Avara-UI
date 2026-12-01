@@ -83,7 +83,7 @@ export default function AnimatedTimelineDemo({
   resetKey?: number;
 }) {
   return (
-    <div className="w-full flex items-center justify-center rounded-3xl bg-[#F5F5F4] overflow-hidden dark:bg-transparent">
+    <div className="w-full flex items-center justify-center overflow-hidden">
       {/* Scrollable container to demonstrate the intersection observer */}
       <div className="w-full h-[600px] overflow-y-auto overflow-x-hidden p-6 sm:p-12 relative [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <div className="w-full max-w-3xl mx-auto pt-32 pb-48">

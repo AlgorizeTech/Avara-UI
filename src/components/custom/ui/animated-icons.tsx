@@ -422,6 +422,11 @@ export const EllipsisIcon = defineIcon("Ellipsis", "bounce", [
   ["circle", {"cx":"5","cy":"12","r":"1"}],
 ]);
 
+export const FileIcon = defineIcon("File", "pulse", [
+  ["path", {"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"}],
+  ["path", {"d":"M14 2v5a1 1 0 0 0 1 1h5"}],
+]);
+
 export const FileTextIcon = defineIcon("FileText", "pulse", [
   ["path", {"d":"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"}],
   ["path", {"d":"M14 2v5a1 1 0 0 0 1 1h5"}],
@@ -432,6 +437,10 @@ export const FileTextIcon = defineIcon("FileText", "pulse", [
 
 export const FolderIcon = defineIcon("Folder", "pulse", [
   ["path", {"d":"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"}],
+]);
+
+export const FolderOpenIcon = defineIcon("FolderOpen", "pulse", [
+  ["path", {"d":"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"}],
 ]);
 
 export const GaugeIcon = defineIcon("Gauge", "pulse", [
@@ -715,6 +724,18 @@ export const ShieldCheckIcon = defineIcon("ShieldCheck", "pop", [
 
 export const ShieldIcon = defineIcon("Shield", "pulse", [
   ["path", {"d":"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"}],
+]);
+
+export const SlidersHorizontalIcon = defineIcon("SlidersHorizontal", "pulse", [
+  ["path", {"d":"M10 5H3"}],
+  ["path", {"d":"M12 19H3"}],
+  ["path", {"d":"M14 3v4"}],
+  ["path", {"d":"M16 17v4"}],
+  ["path", {"d":"M21 12h-9"}],
+  ["path", {"d":"M21 19h-5"}],
+  ["path", {"d":"M21 5h-7"}],
+  ["path", {"d":"M8 10v4"}],
+  ["path", {"d":"M8 12H3"}],
 ]);
 
 export const SlashIcon = defineIcon("Slash", "tiltDown", [

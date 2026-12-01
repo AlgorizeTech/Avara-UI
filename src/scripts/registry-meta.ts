@@ -368,7 +368,13 @@ export const META: Record<string, ItemMeta> = {
     description:
       "A full month calendar with event dots, range selection and a dashboard layout. Reach for it when dates need to be seen in context rather than just entered.",
     categories: ["dates"],
-    docs: "Named exports: Calendar, CalendarDashboard, CalendarDayButton. Built on react-day-picker; variants are default | minimal | glass. `mockEvents` is a Record<string, string[]> keyed by date for the event dots. Pulls in `select` and `ui-button` as registry dependencies. For a plain date field, use `date-picker`.",
+    docs: "Named exports: Calendar, CalendarDashboard, CalendarDayButton. Built on react-day-picker; variants are default | minimal | glass. `mockEvents` is a Record<string, string[]> keyed by date for the event dots. `showEvents` (default true) and `showNotes` (default false) pick the content: both on adds an Events / Notes tab, both off is a plain date grid; seed notes with `mockNotes` (same date keys, `{ title, description?, time?, type? }[]`; type is general, important, urgent, idea, reminder or followup). Notes can be filtered by type and exported to CSV. Pulls in `select` and `ui-button` as registry dependencies. For a plain date field, use `date-picker`.",
+  },
+  "cash-calendar": {
+    description:
+      "A sales calendar that totals sales and dues for every day of the month, with customer faces, weekly totals, a day popover and an add and edit form. Use it to see where cash is coming in and what is still to be collected.",
+    categories: ["dates", "data-display"],
+    docs: "Named exports: CashCalendar (also the default), plus the CashEntry, CashEntryType, CashUser and CashCalendarProps types. Every entry is { id, date: 'YYYY-MM-DD', type: 'sales' | 'due', party, amount, note?, avatar? }. Seed with `defaultEntries` and `users` (the customers the form suggests); adds, edits and removes live in component state and are reported through `onEntriesChange`. Set `currency` (ISO 4217), `locale`, `weekStartsOn` (1 Monday, 0 Sunday), `color` (button fill, black and white by default) and, for stable server output, `today`. Composes date-picker and ui-animated-icons. For scheduling events rather than money, use `calendar`.",
   },
   "toggle-group": {
     description:
@@ -512,10 +518,11 @@ export const META: Record<string, ItemMeta> = {
     docs: "Named exports: ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuShortcut. The trigger suppresses the native browser menu inside its bounds. Positioned from pointer coordinates, so it opens where the user clicked rather than anchored to an element.",
   },
   collapsible: {
+    usageDependencies: ["ui-animated-icons"],
     description:
-      "A minimal show/hide disclosure with controlled and uncontrolled modes. Use it for a single expandable region where a full accordion is overkill.",
+      "A show/hide disclosure with controlled and uncontrolled modes, a soft card look and a blur-in reveal. Use it for a single expandable region where a full accordion is overkill.",
     categories: ["layout"],
-    docs: "Named exports: Collapsible, CollapsibleTrigger, CollapsibleContent. Use `defaultOpen` for uncontrolled, or `open` with `onOpenChange` to drive it yourself. For several linked sections, use `accordion`.",
+    docs: "Named exports: Collapsible, CollapsibleTrigger, CollapsibleContent, CollapsibleIndicator. Use `defaultOpen` for uncontrolled, or `open` with `onOpenChange` to drive it yourself. `variant` is `plain` (no surface, style it yourself) or `card` (soft tray, well-grey content panel). Put a `CollapsibleIndicator` (plus that turns into a minus) inside the trigger. Direct children of `CollapsibleContent` blur in one after another; closed content is `visibility:hidden`, so it leaves the tab order. For several linked sections, use `accordion`.",
   },
   "color-picker": {
     description:
@@ -546,7 +553,7 @@ export const META: Record<string, ItemMeta> = {
     description:
       "A tab panel whose rail runs across the top or down the side, with GSAP transitions between panels. Use it for settings and documentation sections with long content.",
     categories: ["navigation", "layout"],
-    docs: "Named exports: VerticalTabs, getThemeStyles (from vertical-tabs-theme.ts, which installs alongside). `tabs` take { id, label, icon?, content }. `orientation` defaults to horizontal and switches to vertical without changing the API. Variants: default | glass | minimal | bordered | underline | segmented | soft | elevated — every one renders in both orientations. Ships full tablist semantics: arrow keys along the rail, Home/End, and a focus ring drawn in your accent. `underline` and `segmented` move a single measured indicator between tabs; motion is skipped under prefers-reduced-motion.",
+    docs: "Named exports: VerticalTabs, getThemeStyles (from vertical-tabs-theme.ts, which installs alongside). `tabs` take { id, label, icon?, content }. `orientation` defaults to horizontal and switches to vertical without changing the API. Variants: default | glass | minimal | bordered | underline | segmented | pill | soft | elevated — every one renders in both orientations. Ships full tablist semantics: arrow keys along the rail, Home/End, and a focus ring drawn in your accent. `underline`, `segmented` and `pill` move a single measured indicator between tabs; motion is skipped under prefers-reduced-motion.",
   },
   item: {
     description:

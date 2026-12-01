@@ -799,38 +799,40 @@ function pickPeripheral(count: number): number {
 // ------------------------------------------
 const BentoCard = memo(function BentoCard({
   item,
-  isHero,
-  onClick,
+  slotIdx,
+  onSelect,
 }: {
   item: MovingBentoItem;
-  isHero?: boolean;
-  onClick?: () => void;
+  slotIdx: number;
+  onSelect: (slotIdx: number) => void;
 }) {
+  const isHero = slotIdx === CENTER_SLOT;
   return (
     <div
-      onClick={onClick}
+      onClick={isHero ? undefined : () => onSelect(slotIdx)}
       className={cn(
-        "group relative size-full overflow-hidden rounded-2xl select-none transition-all duration-300",
-        "border border-border/50 bg-card shadow-md hover:shadow-xl",
-        !isHero && "cursor-pointer hover:border-primary/50 hover:brightness-105 active:scale-[0.98]",
-        isHero && "ring-1 ring-primary/30 shadow-2xl"
+        "group relative size-full select-none overflow-hidden rounded-[1.25rem] bg-card",
+        "transition-[box-shadow,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+        isHero
+          ? "shadow-[0_24px_48px_-24px_rgb(0_0_0/0.28)]"
+          : "cursor-pointer shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] hover:shadow-[0_24px_48px_-24px_rgb(0_0_0/0.28)] active:scale-[0.98]",
       )}
     >
       <div
-        className="absolute inset-0 bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-105"
+        className="absolute inset-0 bg-cover bg-center transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 motion-reduce:transition-none"
         style={{ backgroundImage: `url(${item.image})` }}
       />
       <div
-        className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent transition-opacity duration-300"
+        className="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent"
         aria-hidden="true"
       />
 
-      <div className="relative size-full flex flex-col justify-end p-2.5 sm:p-4 md:p-5 z-10 pointer-events-none">
-        <h3 className="text-xs sm:text-sm md:text-base font-bold text-white leading-tight drop-shadow-sm">
+      <div className="pointer-events-none relative z-10 flex size-full flex-col justify-end p-2.5 sm:p-4 md:p-5">
+        <h3 className="text-xs font-medium leading-tight tracking-[-0.01em] text-white drop-shadow-sm sm:text-sm md:text-base">
           {item.title}
         </h3>
         {item.description && (
-          <p className="text-[10px] sm:text-xs text-white/80 mt-0.5 sm:mt-1 leading-relaxed drop-shadow-sm line-clamp-1 sm:line-clamp-2">
+          <p className="mt-0.5 line-clamp-1 text-[10px] leading-relaxed text-white/80 drop-shadow-sm sm:mt-1 sm:line-clamp-2 sm:text-xs">
             {item.description}
           </p>
         )}
@@ -857,14 +859,28 @@ export function MovingBento({
   const [bp, setBp] = useState<Breakpoint>("desktop");
   const isHovered = useRef(false);
   const isOffScreen = useRef(false);
-  const isAnimating = useRef(false);
+  // True from the moment a swap starts (or the entrance plays) until it has
+  // fully settled. A second swap, or an entrance still running under a Flip,
+  // is what used to leave cards half-moved, so nothing starts while it is set.
+  const busy = useRef(true);
   const hasEntered = useRef(false);
   const flipStateRef = useRef<Flip.FlipState | null>(null);
   const flipTweenRef = useRef<gsap.core.Timeline | gsap.core.Tween | null>(null);
+  const entranceRef = useRef<gsap.core.Tween | null>(null);
+  const onCardClickRef = useRef(onCardClick);
+  onCardClickRef.current = onCardClick;
+  const itemsRef = useRef(items);
+  itemsRef.current = items;
 
+  // Each tile is a stable identity (its React key) that shows
+  // `items[tile % items.length]`, so fewer items than slots never produce a
+  // duplicate key. A swap exchanges which tile sits in which slot.
   const [assignment, setAssignment] = useState<number[]>(() =>
-    Array.from({ length: Math.max(items.length, SLOT_COUNTS.desktop) }, (_, i) => i % items.length)
+    Array.from({ length: Math.max(items.length, SLOT_COUNTS.desktop) }, (_, i) => i),
   );
+
+  const assignmentRef = useRef(assignment);
+  assignmentRef.current = assignment;
 
   const slots = SLOTS[bp];
   const slotCount = SLOT_COUNTS[bp];
@@ -899,62 +915,93 @@ export function MovingBento({
   }, []);
 
   useIsomorphicLayoutEffect(() => {
-    if (!flipStateRef.current || !hasEntered.current) return;
     const state = flipStateRef.current;
+    if (!state) return;
     flipStateRef.current = null;
+    if (!hasEntered.current || !gridRef.current) {
+      busy.current = false;
+      return;
+    }
 
-    flipTweenRef.current?.kill();
-    isAnimating.current = true;
-
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const settle = () => {
+      busy.current = false;
+    };
     flipTweenRef.current = Flip.from(state, {
-      duration: 1.0,
+      duration: reduced ? 0 : 1.0,
       ease: "power2.inOut",
       absolute: true,
       zIndex: 20,
-      onComplete: () => {
-        isAnimating.current = false;
-      },
+      onComplete: settle,
+      onInterrupt: settle,
     });
   }, [assignment]);
 
-  const swapWithHero = (slotIdx: number) => {
-    if (slotIdx === CENTER_SLOT || isAnimating.current || !gridRef.current) return;
-    flipStateRef.current = Flip.getState(gridRef.current.querySelectorAll(DATA_SELECTOR));
+  const swapWithHero = useCallback((slotIdx: number) => {
+    const grid = gridRef.current;
+    if (slotIdx === CENTER_SLOT || busy.current || !grid) return;
+    busy.current = true;
+    flipStateRef.current = Flip.getState(grid.querySelectorAll(DATA_SELECTOR));
     setAssignment((prev) => {
       const next = [...prev];
       [next[CENTER_SLOT], next[slotIdx]] = [next[slotIdx], next[CENTER_SLOT]];
       return next;
     });
-  };
+  }, []);
+
+  const handleSelect = useCallback(
+    (slotIdx: number) => {
+      if (busy.current) return;
+      const tile = assignmentRef.current[slotIdx];
+      swapWithHero(slotIdx);
+      const list = itemsRef.current;
+      onCardClickRef.current?.(list[tile % list.length], slotIdx);
+    },
+    [swapWithHero],
+  );
 
   useEffect(() => {
     if (!autoPlay) return;
     const id = setInterval(() => {
-      if (isHovered.current || isOffScreen.current || isAnimating.current) return;
-      if (!gridRef.current) return;
-
-      const p = pickPeripheral(slotCount);
-      swapWithHero(p);
+      if (isHovered.current || isOffScreen.current || busy.current || document.hidden) return;
+      swapWithHero(pickPeripheral(slotCount));
     }, swapInterval);
     return () => clearInterval(id);
-  }, [autoPlay, swapInterval, slotCount]);
+  }, [autoPlay, swapInterval, slotCount, swapWithHero]);
 
+  // Entrance: the cards pull into focus one after another. The entrance ends
+  // before any swap may start, and is torn down cleanly if the grid unmounts
+  // (React StrictMode mounts, unmounts and mounts again in development).
   useEffect(() => {
-    if (hasEntered.current || !gridRef.current) return;
+    const grid = gridRef.current;
+    if (!grid) return;
     hasEntered.current = true;
-    gsap.fromTo(
-      gridRef.current.querySelectorAll(DATA_SELECTOR),
-      { opacity: 0, y: 24, scale: 0.94 },
+    const cards = grid.querySelectorAll(DATA_SELECTOR);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      busy.current = false;
+      return;
+    }
+    entranceRef.current = gsap.fromTo(
+      cards,
+      { opacity: 0, y: 14, filter: "blur(10px)" },
       {
         opacity: 1,
         y: 0,
-        scale: 1,
+        filter: "blur(0px)",
         duration: 0.6,
-        stagger: 0.05,
+        stagger: 0.055,
         ease: "power3.out",
-        clearProps: "opacity,transform",
+        clearProps: "opacity,transform,filter",
+        onComplete: () => {
+          busy.current = false;
+        },
       }
     );
+    return () => {
+      entranceRef.current?.kill();
+      gsap.set(cards, { clearProps: "opacity,transform,filter" });
+      busy.current = true;
+    };
   }, []);
 
   useEffect(() => () => {
@@ -984,29 +1031,19 @@ export function MovingBento({
       className={cn("relative w-full select-none", className)}
       {...props}
     >
-      {assignment.slice(0, slotCount).map((itemIdx, slotIdx) => {
-        const item = items[itemIdx] ?? items[itemIdx % items.length];
-        const isHero = slotIdx === CENTER_SLOT;
+      {assignment.slice(0, slotCount).map((tile, slotIdx) => {
+        const item = items[tile % items.length];
         return (
           <div
-            key={item.id}
-            {...{ [DATA_ATTR]: item.id }}
+            key={tile}
+            {...{ [DATA_ATTR]: `${item.id}-${tile}` }}
             style={{
               gridColumn: slots[slotIdx].gridColumn,
               gridRow: slots[slotIdx].gridRow,
             }}
             className="size-full overflow-hidden"
           >
-            <BentoCard
-              item={item}
-              isHero={isHero}
-              onClick={() => {
-                if (!isHero) {
-                  swapWithHero(slotIdx);
-                  onCardClick?.(item, slotIdx);
-                }
-              }}
-            />
+            <BentoCard item={item} slotIdx={slotIdx} onSelect={handleSelect} />
           </div>
         );
       })}

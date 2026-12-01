@@ -15,8 +15,10 @@ export default function MapsDemo({
   color?: MapsColor | string;
 }) {
   return (
-    <div className="w-full transition-all duration-300 bg-transparent">
-      <Maps key={`${variant}-${color}`} variant={variant} color={color} />
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-5xl p-4 sm:p-6 md:p-8">
+        <Maps key={`${variant}-${color}`} variant={variant} color={color} />
+      </div>
     </div>
   );
 }

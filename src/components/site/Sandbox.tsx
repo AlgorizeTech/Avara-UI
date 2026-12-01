@@ -96,6 +96,31 @@ const TAB_PILL =
 const DEVICE_PILL =
   "rounded-md bg-background shadow-[0_1px_2px_rgb(0_0_0/0.06)] ring-1 ring-foreground/[0.06]";
 
+/**
+ * What the preview stage is painted with. The default stage is the neutral
+ * grey from ExampleShowcaseV2; `ground: "stone"` swaps it for the soft stone
+ * (#F5F5F4) that demos used to fake with their own wrapper div. The card's
+ * chrome is mixed from whichever stage is active (see PREVIEW_SHELL and
+ * PREVIEW_WELL), so the shell, the well and the stage always read as one tone
+ * family instead of a fixed grey that clashes with a warm stage.
+ */
+export type PreviewGround = "stone";
+const PREVIEW_GROUNDS: Record<PreviewGround, string> = {
+  stone: "[--preview-stage:#F5F5F4] dark:[--preview-stage:#202023]",
+};
+/** Outer tray: the stage tone, deepened toward the ink. */
+const PREVIEW_SHELL = "bg-[color-mix(in_oklab,var(--preview-stage),var(--foreground)_5%)]";
+/** The well around a narrowed stage: between the tray and the stage. */
+const PREVIEW_WELL = "bg-[color-mix(in_oklab,var(--preview-stage),var(--foreground)_2%)]";
+
+/** Borderless round icon button for the fullscreen preview (close, replay). */
+const FULLSCREEN_BUTTON = cn(
+  "flex items-center justify-center rounded-full backdrop-blur-md transition-colors active:scale-95 cursor-pointer",
+  "bg-foreground/[0.06] text-foreground/70 hover:bg-foreground/[0.12] hover:text-foreground",
+  "dark:bg-foreground/[0.1] dark:text-foreground/75 dark:hover:bg-foreground/[0.18] dark:hover:text-foreground",
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+);
+
 const TAB_ICONS: Record<string, React.ReactNode> = {
   preview: <MonitorPlay className="w-4 h-4" />,
   usage: <Terminal className="w-4 h-4" />,
@@ -213,6 +238,7 @@ export function Sandbox({
   v0Item,
   minimalBar = false,
   actions,
+  ground,
 }: {
   /** Registry name of the demo (src/preview/registry.tsx). */
   name: string;
@@ -224,6 +250,8 @@ export function Sandbox({
   minimalBar?: boolean;
   /** Floats on the stage's bottom-right corner when `minimalBar` is set (the page's own action). */
   actions?: React.ReactNode;
+  /** Paints the stage with a named ground instead of the neutral grey. */
+  ground?: PreviewGround;
   /** JSON-serializable props bridged into the demo, live. */
   sandboxProps?: Record<string, unknown>;
   /**
@@ -550,7 +578,14 @@ export function Sandbox({
     // on an inset panel — with its own accents: a hairline ring and a larger
     // radius on the shell, a sliding pill (not an underline) for the tabs, and
     // the active tab's icon in the primary colour.
-    <div data-sandbox-card className="w-full my-8 rounded-2xl bg-foreground/[0.03] ring-1 ring-inset ring-foreground/[0.05] flex flex-col not-prose relative">
+    <div
+      data-sandbox-card
+      className={cn(
+        "w-full my-8 rounded-2xl ring-1 ring-inset ring-foreground/[0.06] flex flex-col not-prose relative",
+        PREVIEW_SHELL,
+        ground && PREVIEW_GROUNDS[ground],
+      )}
+    >
       {/* Top Header Bar */}
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 min-h-12 py-2 pl-2 pr-2.5">
         {minimalBar ? (
@@ -677,8 +712,8 @@ export function Sandbox({
         <div
           ref={areaRef}
           className={cn(
-            "flex items-stretch relative justify-start overflow-visible rounded-xl ring-1 ring-foreground/[0.05]",
-            "bg-foreground/[0.015] dark:bg-preview-stage",
+            "flex items-stretch relative justify-start overflow-visible rounded-xl ring-1 ring-foreground/[0.08]",
+            PREVIEW_WELL,
             !isPreviewActive && "hidden",
           )}
           style={{
@@ -792,49 +827,36 @@ export function Sandbox({
                   )
                 ))}
 
-              {/* The only chrome in fullscreen. transform-gpu gives it its own
-                  compositing layer, which an iframe whose document composites
-                  (GSAP, video, transforms) cannot paint over. */}
+              {/* The only chrome in fullscreen: close (top-right) and replay
+                  (bottom-right). transform-gpu gives each its own compositing
+                  layer, which an iframe whose document composites (GSAP, video,
+                  transforms) cannot paint over. The stage behind is the demo's
+                  own surface (near-white or near-black), so each button carries
+                  its own contrast rather than borrowing any. */}
               {isFullscreen && (
-                <button
-                  ref={closeFullscreenRef}
-                  type="button"
-                  onClick={() => setIsFullscreen(false)}
-                  className={cn(
-                    "fixed top-4 right-4 z-10 transform-gpu h-10 w-10 flex items-center justify-center rounded-full backdrop-blur-md shadow-lg transition-all active:scale-95 cursor-pointer",
-                    // The stage behind is the demo's own surface — near-white
-                    // or near-black — so the button carries its own contrast
-                    // rather than borrowing any.
-                    "bg-foreground/[0.045] border border-foreground/15 text-foreground/80 hover:bg-card hover:text-foreground",
-                    "dark:bg-foreground/[0.072] dark:border-foreground/20 dark:text-foreground/80 dark:hover:bg-foreground/[0.12] dark:hover:text-foreground",
-                    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
-                  )}
-                  title="Close fullscreen preview (Esc)"
-                  aria-label="Close fullscreen preview"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              )}
-
-              {/* Replay: remounts the preview so its entrance animation plays
-                  again from the start. Same layer trick as the close button. */}
-              {isFullscreen && (
-                <button
-                  type="button"
-                  onClick={() => setResetKey((k) => k + 1)}
-                  // Ghost button: no fill, border or shadow at rest; a soft tint
-                  // appears on hover. The stage behind is the demo's own surface,
-                  // so colours come from the theme's foreground at low opacity.
-                  className={cn(
-                    "fixed bottom-6 left-1/2 z-10 -translate-x-1/2 transform-gpu inline-flex h-9 items-center gap-2 rounded-full px-4 text-sm font-medium whitespace-nowrap text-foreground/55 transition-[color,background-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-foreground/[0.06] hover:text-foreground active:scale-[0.98] cursor-pointer",
-                    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
-                  )}
-                  title="Reload the preview to play its animation again"
-                  aria-label="Replay animation: reload the preview to play it again from the start"
-                >
-                  <RotateCcw className="size-4" aria-hidden />
-                  Replay animation
-                </button>
+                <>
+                  <button
+                    ref={closeFullscreenRef}
+                    type="button"
+                    onClick={() => setIsFullscreen(false)}
+                    className={cn(FULLSCREEN_BUTTON, "fixed top-4 right-4 z-10 h-10 w-10")}
+                    title="Close fullscreen preview (Esc)"
+                    aria-label="Close fullscreen preview"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
+                  {/* Replay: remounts the preview so its entrance animation plays
+                      again from the start. */}
+                  <button
+                    type="button"
+                    onClick={() => setResetKey((k) => k + 1)}
+                    className={cn(FULLSCREEN_BUTTON, "fixed bottom-4 right-4 z-10 h-8 w-8")}
+                    title="Replay animation"
+                    aria-label="Replay animation: reload the preview to play it again from the start"
+                  >
+                    <RotateCcw className="w-4 h-4" aria-hidden />
+                  </button>
+                </>
               )}
 
               {/* Drag Handle — a width to drag is a card idea, not a screen one. */}
@@ -964,6 +986,13 @@ export interface ShowcaseExample {
   code?: ShowcaseSnippet;
   /** Per-example overrides for the Sandbox. */
   options?: SandboxOptions;
+  /**
+   * Paints the preview stage with a named ground. `"stone"` is the soft
+   * #F5F5F4 surface for components whose own white cards need a ground to read
+   * against; leave it off to keep the neutral stage. A demo that sets this
+   * should not draw its own stone wrapper.
+   */
+  ground?: PreviewGround;
   minHeight?: number;
   maxHeight?: number;
 }
@@ -1431,7 +1460,7 @@ function ExampleCard({
   maxHeight: number;
 }) {
   // `code` feeds the Code tab below, hidden for now — rename back to `code` with it.
-  const { title, props, usage, code: _code } = example;
+  const { title, props, usage, code: _code, ground } = example;
   const anchor = example.id ?? slugify(title);
   const Heading = headingLevel === 2 ? "h2" : "h3";
 
@@ -1527,13 +1556,18 @@ function ExampleCard({
             v0Item={v0Item}
             minimalBar={previewFirst}
             actions={getCode}
+            ground={ground}
           />
         ) : (
           <button
             type="button"
             onClick={() => setMounted(true)}
             aria-label={`Load the ${title} live preview`}
-            className="my-8 w-full cursor-pointer rounded-2xl ring-1 ring-inset ring-foreground/[0.05] flex items-center justify-center bg-foreground/[0.03] outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+            className={cn(
+              "my-8 w-full cursor-pointer rounded-2xl ring-1 ring-inset ring-foreground/[0.06] flex items-center justify-center outline-none focus-visible:ring-2 focus-visible:ring-primary/50",
+              PREVIEW_SHELL,
+              ground && PREVIEW_GROUNDS[ground],
+            )}
             style={{ minHeight: (minHeight || 420) + 54 /* 48px bar + 6px inset */ }}
           >
             <span className="h-5 w-5 rounded-full border-2 border-foreground/15 border-t-transparent animate-spin motion-reduce:animate-none" />

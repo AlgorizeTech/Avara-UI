@@ -59,5 +59,5 @@ const milestones: TimelineDialItem[] = [
 ];
 
 export default function TimelineDialExample() {
-  return <TimelineDialBlock items={milestones} defaultIndex={2} />;
+  return <TimelineDialBlock items={milestones} defaultIndex={2} className="border-0 bg-transparent" />;
 }

@@ -69,7 +69,7 @@ const steps: TimelineStepsItem[] = [
 // page scroll instead.
 export default function TimelineStepsExample() {
   return (
-    <div className="h-[39rem] w-full overflow-y-auto rounded-2xl border border-border bg-background px-6 py-8 [scrollbar-width:none] sm:px-10 [&::-webkit-scrollbar]:hidden">
+    <div className="h-[39rem] w-full overflow-y-auto px-6 py-8 [scrollbar-width:none] sm:px-10 [&::-webkit-scrollbar]:hidden">
       <p className="font-mono text-xs tracking-[0.18em] text-primary uppercase">
         Our story
       </p>

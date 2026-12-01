@@ -25,6 +25,11 @@ const GRID = typeof window === "undefined"
 const DIRECTORY = typeof window === "undefined"
 	? (require("@/components/home/component-directory-section") as typeof import("@/components/home/component-directory-section")).ComponentDirectorySection
 	: null;
+/* The agent section has two designs: agent-section.tsx (v1) and agent-section-v2.tsx.
+   Swap the two paths below (and in `load`) to switch between them. */
+const AGENT = typeof window === "undefined"
+	? (require("@/components/home/agent-section-v2") as typeof import("@/components/home/agent-section-v2")).AgentSectionV2
+	: null;
 const FEEDBACK = typeof window === "undefined"
 	? (require("@/components/home/feedback-section") as typeof import("@/components/home/feedback-section")).FeedbackSection
 	: null;
@@ -78,6 +83,11 @@ export default function HomePage() {
 					load={() =>
 						import("@/components/home/component-directory-section").then((m) => m.ComponentDirectorySection)
 					}
+				/>
+				<LazyHydrate
+					server={AGENT}
+					className="[content-visibility:auto] [contain-intrinsic-size:auto_1500px] md:[contain-intrinsic-size:auto_1300px] lg:[contain-intrinsic-size:auto_820px]"
+					load={() => import("@/components/home/agent-section-v2").then((m) => m.AgentSectionV2)}
 				/>
 				<LazyHydrate
 					server={FEEDBACK}

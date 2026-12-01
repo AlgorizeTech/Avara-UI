@@ -1184,11 +1184,13 @@ type FilterItem = {
   iconClass?: string;
 };
 
-const FILTER_GROUPS: {
-  key: "types" | "platforms";
+type FilterGroup = {
+  key: keyof FilterState;
   label: string;
   items: FilterItem[];
-}[] = [
+};
+
+const FILTER_GROUPS: FilterGroup[] = [
   {
     key: "types",
     label: "Events",
@@ -1222,17 +1224,20 @@ const PLATFORM_LABEL: Record<string, string> = {
 type FilterState = {
   types: Record<string, boolean>;
   platforms: Record<string, boolean>;
+  noteTypes: Record<string, boolean>;
 };
 
 function FilterPanel({
+  groups,
   filters,
   onToggle,
   variant,
   theme,
   onWell = false,
 }: {
+  groups: FilterGroup[];
   filters: FilterState;
-  onToggle: (category: "types" | "platforms", key: string) => void;
+  onToggle: (category: keyof FilterState, key: string) => void;
   variant: CalendarVariant;
   theme: Record<string, string>;
   /** The panel itself is a gray well (minimal), so rows step up to the card tone. */
@@ -1259,7 +1264,7 @@ function FilterPanel({
   let order = 0;
   return (
     <div className="space-y-6">
-      {FILTER_GROUPS.map((group) => {
+      {groups.map((group) => {
         const active = group.items.filter((i) => filters[group.key][i.value]).length;
         return (
           <section key={group.key} aria-label={group.label}>
@@ -1357,14 +1362,49 @@ const SWITCH_IDLE: Record<Tone, string> = {
   liquid: "text-white/70 hover:text-white",
 };
 
-/** One pill that slides to the active view (DESIGN.md, Sliding pill indicator). */
-function ViewSwitch({
-  view,
+type SwitchOption<T extends string> = { value: T; label: string; Icon?: IconComponent };
+
+type CalendarMode = "events" | "notes";
+
+/**
+ * A yellow sticky note drawn as a small picture (folded corner, ruled lines,
+ * soft shadow) rather than a one-colour icon, so it keeps its colour on every
+ * variant and in both themes.
+ */
+function NoteImage({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 48 48" fill="none" aria-hidden className={className}>
+      <ellipse cx="25" cy="44" rx="15" ry="2" fill="#000" opacity=".14" />
+      <path
+        d="M11 5h26a3 3 0 0 1 3 3v22L28 42H11a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3Z"
+        fill="#FDE047"
+      />
+      <path d="M11 5h26a3 3 0 0 1 3 3v3H8V8a3 3 0 0 1 3-3Z" fill="#FACC15" />
+      <path d="M28 42v-7a5 5 0 0 1 5-5h7Z" fill="#EAB308" />
+      <rect x="13.5" y="16" width="21" height="2.5" rx="1.25" fill="#A16207" opacity=".55" />
+      <rect x="13.5" y="22" width="21" height="2.5" rx="1.25" fill="#A16207" opacity=".55" />
+      <rect x="13.5" y="28" width="10" height="2.5" rx="1.25" fill="#A16207" opacity=".55" />
+    </svg>
+  );
+}
+
+const MODE_OPTIONS: SwitchOption<CalendarMode>[] = [
+  { value: "events", label: "Events", Icon: Calendar1 },
+  { value: "notes", label: "Notes", Icon: NoteImage },
+];
+
+/** One pill that slides to the active option (DESIGN.md, Sliding pill indicator). Drives the Events / Notes tabs and the Day / Week / Month tabs. */
+function SegmentedSwitch<T extends string>({
+  value,
+  options,
   onChange,
+  label,
   variant,
 }: {
-  view: CalendarView;
-  onChange: (view: CalendarView) => void;
+  value: T;
+  options: SwitchOption<T>[];
+  onChange: (value: T) => void;
+  label: string;
   variant: CalendarVariant;
 }) {
   const tone = toneOf(variant);
@@ -1375,7 +1415,7 @@ function ViewSwitch({
 
   useLayoutEffect(() => {
     const measure = () => {
-      const el = optionRefs.current[view];
+      const el = optionRefs.current[value];
       if (!el) return;
       const next = { left: el.offsetLeft, width: el.offsetWidth };
       setPill((prev) =>
@@ -1388,13 +1428,13 @@ function ViewSwitch({
     const observer = new ResizeObserver(measure);
     observer.observe(track);
     return () => observer.disconnect();
-  }, [view]);
+  }, [value]);
 
   const onKeyDown = (e: React.KeyboardEvent, index: number) => {
     if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
     e.preventDefault();
-    const step = e.key === "ArrowRight" ? 1 : VIEW_OPTIONS.length - 1;
-    const next = VIEW_OPTIONS[(index + step) % VIEW_OPTIONS.length];
+    const step = e.key === "ArrowRight" ? 1 : options.length - 1;
+    const next = options[(index + step) % options.length];
     onChange(next.value);
     optionRefs.current[next.value]?.focus();
   };
@@ -1404,7 +1444,7 @@ function ViewSwitch({
       {...containerProps}
       ref={trackRef}
       role="tablist"
-      aria-label="Calendar view"
+      aria-label={label}
       className={cn(
         "relative flex shrink-0 rounded-full p-1 text-xs font-medium sm:text-sm",
         SWITCH_TRACK[tone],
@@ -1428,8 +1468,8 @@ function ViewSwitch({
           style={{ left: pill.left, width: pill.width }}
         />
       )}
-      {VIEW_OPTIONS.map((option, index) => {
-        const active = option.value === view;
+      {options.map((option, index) => {
+        const active = option.value === value;
         return (
           <button
             key={option.value}
@@ -1444,11 +1484,12 @@ function ViewSwitch({
             onClick={() => onChange(option.value)}
             onKeyDown={(e) => onKeyDown(e, index)}
             className={cn(
-              `relative z-10 cursor-pointer rounded-full px-3 py-1.5 transition-colors duration-500 ${SOFT} sm:px-4`,
+              `relative z-10 inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 transition-colors duration-500 ${SOFT} sm:px-4`,
               FOCUS,
               active ? SWITCH_ACTIVE[tone] : SWITCH_IDLE[tone],
             )}
           >
+            {option.Icon && <option.Icon className="size-4" animated={false} />}
             {option.label}
           </button>
         );
@@ -1844,6 +1885,441 @@ function CellEvents({
 }
 
 // ==========================================
+// NOTES: card, day popover, month-cell chips, week / day agenda
+// ==========================================
+export interface CalendarNote {
+  id: string;
+  title: string;
+  description: string;
+  date: string; // "YYYY-MM-DD"
+  time: string; // "HH:MM"
+  /** One of NOTE_TYPES: general | important | urgent | idea | reminder | followup. */
+  type: string;
+}
+
+/** A note as passed in `mockNotes`; the dashboard adds the id and date. */
+export interface CalendarNoteSeed {
+  title: string;
+  description?: string;
+  /** "HH:MM", 24-hour. Defaults to 09:00. */
+  time?: string;
+  /** general (default) | important | urgent | idea | reminder | followup */
+  type?: string;
+}
+
+/** Note types: a colour per type, written out in full so Tailwind can see every class. */
+const NOTE_TYPES = [
+  {
+    value: "general",
+    label: "General",
+    dot: "bg-slate-400",
+    plain:
+      "bg-slate-500/15 text-slate-700 hover:bg-slate-500/25 dark:bg-slate-400/15 dark:text-slate-300 dark:hover:bg-slate-400/25",
+    glass:
+      "bg-slate-400/30 text-slate-900 hover:bg-slate-400/45 dark:bg-slate-400/25 dark:text-slate-100 backdrop-blur-sm",
+    liquid: "bg-slate-400/25 text-slate-100 hover:bg-slate-400/35 backdrop-blur-sm",
+  },
+  {
+    value: "important",
+    label: "Important",
+    dot: "bg-orange-500",
+    plain:
+      "bg-orange-500/15 text-orange-800 hover:bg-orange-500/25 dark:bg-orange-400/15 dark:text-orange-300 dark:hover:bg-orange-400/25",
+    glass:
+      "bg-orange-400/30 text-orange-950 hover:bg-orange-400/45 dark:bg-orange-500/25 dark:text-orange-100 backdrop-blur-sm",
+    liquid: "bg-orange-500/25 text-orange-100 hover:bg-orange-500/35 backdrop-blur-sm",
+  },
+  {
+    value: "urgent",
+    label: "Urgent",
+    dot: "bg-red-500",
+    plain:
+      "bg-red-500/15 text-red-800 hover:bg-red-500/25 dark:bg-red-400/15 dark:text-red-300 dark:hover:bg-red-400/25",
+    glass:
+      "bg-red-400/30 text-red-950 hover:bg-red-400/45 dark:bg-red-500/25 dark:text-red-100 backdrop-blur-sm",
+    liquid: "bg-red-500/25 text-red-100 hover:bg-red-500/35 backdrop-blur-sm",
+  },
+  {
+    value: "idea",
+    label: "Idea",
+    dot: "bg-violet-500",
+    plain:
+      "bg-violet-500/15 text-violet-800 hover:bg-violet-500/25 dark:bg-violet-400/15 dark:text-violet-300 dark:hover:bg-violet-400/25",
+    glass:
+      "bg-violet-400/30 text-violet-950 hover:bg-violet-400/45 dark:bg-violet-500/25 dark:text-violet-100 backdrop-blur-sm",
+    liquid: "bg-violet-500/25 text-violet-100 hover:bg-violet-500/35 backdrop-blur-sm",
+  },
+  {
+    value: "reminder",
+    label: "Reminder",
+    dot: "bg-sky-500",
+    plain:
+      "bg-sky-500/15 text-sky-800 hover:bg-sky-500/25 dark:bg-sky-400/15 dark:text-sky-300 dark:hover:bg-sky-400/25",
+    glass:
+      "bg-sky-400/30 text-sky-950 hover:bg-sky-400/45 dark:bg-sky-500/25 dark:text-sky-100 backdrop-blur-sm",
+    liquid: "bg-sky-500/25 text-sky-100 hover:bg-sky-500/35 backdrop-blur-sm",
+  },
+  {
+    value: "followup",
+    label: "Follow-up",
+    dot: "bg-emerald-500",
+    plain:
+      "bg-emerald-500/15 text-emerald-800 hover:bg-emerald-500/25 dark:bg-emerald-400/15 dark:text-emerald-300 dark:hover:bg-emerald-400/25",
+    glass:
+      "bg-emerald-400/30 text-emerald-950 hover:bg-emerald-400/45 dark:bg-emerald-500/25 dark:text-emerald-100 backdrop-blur-sm",
+    liquid: "bg-emerald-500/25 text-emerald-100 hover:bg-emerald-500/35 backdrop-blur-sm",
+  },
+];
+
+const NOTE_TYPE_OPTIONS = NOTE_TYPES.map(({ value, label }) => ({ value, label }));
+const noteTypeOf = (type: string) => NOTE_TYPES.find((t) => t.value === type) ?? NOTE_TYPES[0];
+
+const NOTE_FILTER_GROUPS: FilterGroup[] = [
+  {
+    key: "noteTypes",
+    label: "Notes",
+    items: NOTE_TYPES.map((t) => ({ value: t.value, label: t.label, swatch: t.dot })),
+  },
+];
+
+const NOTE_CARD: Record<Tone, string> = {
+  plain: "bg-card shadow-[0_1px_2px_rgb(0_0_0/0.04)] ring-1 ring-black/[0.05] dark:ring-white/10",
+  glass: "border border-white/40 bg-white/40 dark:border-white/15 dark:bg-white/10",
+  liquid: "border border-white/20 bg-white/10",
+};
+
+const noteChipTone = (tone: Tone, type: string, gray: boolean) => {
+  if (gray) {
+    return tone === "liquid"
+      ? "bg-white/10 text-white/50"
+      : tone === "glass"
+        ? "bg-black/5 text-neutral-500 dark:bg-white/10 dark:text-white/50"
+        : "bg-muted text-muted-foreground";
+  }
+  return noteTypeOf(type)[tone];
+};
+
+const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+
+function NoteCard({
+  note,
+  variant,
+  clamp = false,
+  delay = 0,
+  onEdit,
+  onDelete,
+}: {
+  note: CalendarNote;
+  variant: CalendarVariant;
+  /** Cut the description at three lines (the agenda); the popover shows all of it. */
+  clamp?: boolean;
+  delay?: number;
+  onEdit: (note: CalendarNote) => void;
+  onDelete: (id: string) => void;
+}) {
+  const tone = toneOf(variant);
+  const type = noteTypeOf(note.type);
+  const roundButton = cn(
+    `inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-full transition-[background-color,color,transform] duration-500 ${SOFT} active:scale-95`,
+    FOCUS,
+    WELL_BUTTON[tone],
+  );
+  return (
+    <article style={at(delay)} className={cn("avara-cal-rise rounded-2xl p-3", NOTE_CARD[tone])}>
+      <div className="flex items-center gap-2.5">
+        <NoteImage className="size-9 shrink-0" />
+        <div className="min-w-0 flex-1">
+          <h5 className={cn("truncate text-sm font-semibold", TEXT[tone])}>{note.title}</h5>
+          <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span
+              className={cn(
+                "pointer-events-none inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] font-semibold",
+                type[tone],
+              )}
+            >
+              <span aria-hidden className={cn("size-1.5 rounded-full", type.dot)} />
+              {type.label}
+            </span>
+            <span className={cn("inline-flex items-center gap-1 text-xs", MUTED[tone])}>
+              <Clock className="size-3" animated={false} />
+              {formatDisplayTime(note.time)}
+            </span>
+          </div>
+        </div>
+        <div className="flex shrink-0 items-center gap-1 self-start">
+          <button type="button" aria-label={`Edit note ${note.title}`} onClick={() => onEdit(note)} className={roundButton}>
+            <Edit2 className="size-3.5" />
+          </button>
+          <button
+            type="button"
+            aria-label={`Delete note ${note.title}`}
+            onClick={() => onDelete(note.id)}
+            className={cn(roundButton, "hover:text-destructive")}
+          >
+            <Trash2 className="size-3.5" />
+          </button>
+        </div>
+      </div>
+      {note.description && (
+        <p
+          className={cn(
+            "mt-2.5 text-sm leading-relaxed break-words whitespace-pre-line",
+            MUTED[tone],
+            clamp && "line-clamp-3",
+          )}
+        >
+          {note.description}
+        </p>
+      )}
+    </article>
+  );
+}
+
+/** Every note of a day, in full. Opened from a chip or "+N more" in the month cell. */
+function NotesPopup({
+  notes,
+  dateStr,
+  placement,
+  variant,
+  onEdit,
+  onDelete,
+  onClose,
+}: {
+  notes: CalendarNote[];
+  dateStr: string;
+  placement: string;
+  variant: CalendarVariant;
+  onEdit: (note: CalendarNote) => void;
+  onDelete: (id: string) => void;
+  onClose: () => void;
+}) {
+  const tone = toneOf(variant);
+  return (
+    <>
+      <PopupBackdrop tone={tone} onClose={onClose} />
+      <div
+        role="dialog"
+        aria-label={`Notes on ${dateStr}`}
+        className={cn(
+          "avara-cal-pop fixed top-1/2 left-1/2 z-50 flex max-h-[70vh] w-[90vw] max-w-[340px] -translate-x-1/2 -translate-y-1/2 cursor-default flex-col p-3 sm:absolute sm:top-auto sm:left-auto sm:w-80 sm:translate-x-0 sm:translate-y-0",
+          placement,
+          POPUP_SURFACE[tone],
+        )}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <h4
+          className={cn("avara-cal-rise mb-2 flex items-center gap-1.5 px-1 text-xs", MUTED[tone])}
+          style={at(40)}
+        >
+          <NoteImage className="size-4" />
+          {dateStr} · {plural(notes.length, "note", "notes")}
+        </h4>
+        <div className="flex flex-col gap-2 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {notes.map((note, i) => (
+            <NoteCard
+              key={note.id}
+              note={note}
+              variant={variant}
+              delay={80 + i * 60}
+              onEdit={onEdit}
+              onDelete={onDelete}
+            />
+          ))}
+        </div>
+      </div>
+    </>
+  );
+}
+
+/** The note chips of one month cell and the popover that lists them. */
+function CellNotes({
+  notes,
+  isGray = false,
+  baseDelay,
+  dateStr,
+  popupId,
+  popupPlacement,
+  activePopupEventId,
+  setActivePopupEventId,
+  onEditNote,
+  onDeleteNote,
+  variant,
+}: {
+  notes: CalendarNote[];
+  isGray?: boolean;
+  baseDelay: number;
+  dateStr: string;
+  /** Popover id for this cell; shares the one-popover-at-a-time state with events. */
+  popupId: string;
+  popupPlacement: string;
+  activePopupEventId: string | null;
+  setActivePopupEventId: (id: string | null) => void;
+  onEditNote: (note: CalendarNote) => void;
+  onDeleteNote: (id: string) => void;
+  variant: CalendarVariant;
+}) {
+  const tone = toneOf(variant);
+  const overflow = notes.length - MAX_CHIPS;
+  const isOpen = activePopupEventId === popupId;
+  const toggle = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setActivePopupEventId(isOpen ? null : popupId);
+  };
+  return (
+    <>
+      <div className="flex-1 space-y-1 overflow-y-auto pr-0.5 [-ms-overflow-style:none] [scrollbar-width:none] sm:space-y-1.5 [&::-webkit-scrollbar]:hidden">
+        {notes.slice(0, MAX_CHIPS).map((note, i) => (
+          <button
+            key={note.id}
+            type="button"
+            aria-haspopup="dialog"
+            aria-expanded={isOpen}
+            onClick={toggle}
+            style={at(baseDelay + i * 70)}
+            className={cn(
+              `avara-cal-slide flex w-full cursor-pointer items-center gap-1 rounded-lg px-1.5 py-0.5 text-left text-[10px] font-medium transition-colors duration-500 ${SOFT} sm:gap-1.5 sm:px-2 sm:text-xs`,
+              FOCUS,
+              noteChipTone(tone, note.type, isGray),
+            )}
+          >
+            <NoteImage className={cn("size-3 shrink-0 sm:size-3.5", isGray && "opacity-60")} />
+            <span className="truncate">{note.title}</span>
+            <span className="ml-auto hidden shrink-0 pl-1 opacity-75 @[8rem]:inline">{note.time}</span>
+          </button>
+        ))}
+        {overflow > 0 && (
+          <button
+            type="button"
+            aria-haspopup="dialog"
+            aria-expanded={isOpen}
+            onClick={toggle}
+            style={at(baseDelay + MAX_CHIPS * 70)}
+            className={cn(
+              `avara-cal-slide w-full cursor-pointer rounded-lg px-1.5 py-0.5 text-left text-[10px] font-semibold transition-colors duration-500 ${SOFT} sm:px-2 sm:text-xs`,
+              FOCUS,
+              MUTED[tone],
+              tone === "plain" ? "hover:text-foreground" : "hover:text-current",
+            )}
+          >
+            <span className="hidden @[8rem]:inline">View </span>+{overflow} more
+          </button>
+        )}
+      </div>
+      {isOpen && notes.length > 0 && (
+        <NotesPopup
+          notes={notes}
+          dateStr={dateStr}
+          placement={popupPlacement}
+          variant={variant}
+          onEdit={onEditNote}
+          onDelete={onDeleteNote}
+          onClose={() => setActivePopupEventId(null)}
+        />
+      )}
+    </>
+  );
+}
+
+/** Week and day views of the notes tab: one section per day, its notes as cards. */
+function NotesAgenda({
+  days,
+  notes,
+  todayKey,
+  ariaLabel,
+  sectionClass,
+  gapClass,
+  onAdd,
+  onEdit,
+  onDelete,
+  variant,
+  theme,
+}: {
+  days: { day: number; dateKey: string }[];
+  notes: CalendarNote[];
+  todayKey: string;
+  ariaLabel: string;
+  sectionClass: string;
+  gapClass: string;
+  onAdd: (dateKey: string) => void;
+  onEdit: (note: CalendarNote) => void;
+  onDelete: (id: string) => void;
+  variant: CalendarVariant;
+  theme: Record<string, string>;
+}) {
+  const tone = toneOf(variant);
+  return (
+    <div
+      role="tabpanel"
+      aria-label={ariaLabel}
+      className={cn(
+        "relative flex max-h-[580px] min-w-0 flex-1 flex-col overflow-y-auto [scrollbar-width:none] sm:max-h-[660px] [&::-webkit-scrollbar]:hidden",
+        gapClass,
+      )}
+    >
+      {days.map((dayObj, idx) => {
+        const date = parseKey(dayObj.dateKey);
+        const dayNotes = notes.filter((n) => n.date === dayObj.dateKey);
+        const label = date.toLocaleDateString("en-US", { month: "long", day: "numeric" });
+        return (
+          <section
+            key={dayObj.dateKey}
+            aria-label={label}
+            style={at(idx * 40)}
+            className={cn("avara-cal-rise flex flex-col gap-3 p-3 sm:p-4", TEXT[tone], sectionClass)}
+          >
+            <div className="flex items-center gap-3">
+              <span
+                className={cn(
+                  "flex size-9 shrink-0 items-center justify-center rounded-full text-sm font-semibold",
+                  dayObj.dateKey === todayKey ? theme.primaryBg : WELL_BUTTON[tone],
+                )}
+              >
+                {dayObj.day}
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-sm font-semibold">
+                  {date.toLocaleDateString("en-US", { weekday: "long" })}
+                </p>
+                <p className={cn("truncate text-xs", MUTED[tone])}>
+                  {label} · {dayNotes.length ? plural(dayNotes.length, "note", "notes") : "No notes"}
+                </p>
+              </div>
+              <button
+                type="button"
+                aria-label={`Add note on ${label}`}
+                onClick={() => onAdd(dayObj.dateKey)}
+                className={cn(
+                  `inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full transition-[background-color,transform] duration-500 ${SOFT} active:scale-95`,
+                  FOCUS,
+                  WELL_BUTTON[tone],
+                )}
+              >
+                <Plus className="size-4" />
+              </button>
+            </div>
+            {dayNotes.length > 0 && (
+              <div className="grid gap-2 sm:grid-cols-2">
+                {dayNotes.map((note, i) => (
+                  <NoteCard
+                    key={note.id}
+                    note={note}
+                    variant={variant}
+                    clamp
+                    delay={idx * 40 + 60 + i * 50}
+                    onEdit={onEdit}
+                    onDelete={onDelete}
+                  />
+                ))}
+              </div>
+            )}
+          </section>
+        );
+      })}
+    </div>
+  );
+}
+
+// ==========================================
 // MAIN CALENDAR DASHBOARD
 // ==========================================
 export interface CalendarEvent {
@@ -1860,14 +2336,27 @@ export interface CalendarDashboardProps {
   color?: CalendarColor;
   /** Extra classes for the outer element, e.g. to cap its width. */
   className?: string;
+  /** Show events: the filters, the add / edit form and the CSV export. Default true. */
+  showEvents?: boolean;
+  /**
+   * Show notes. Default false. With `showEvents` also on, an Events / Notes tab
+   * appears before Day / Week / Month; with both off the calendar is a plain date grid.
+   */
+  showNotes?: boolean;
   /**
    * Initial events mapped by date key, e.g. `{"2026-10-2": ["pentest", "kickoff"]}`.
    * Month and day are not zero-padded in keys.
    */
   mockEvents?: Record<string, string[]>;
+  /**
+   * Initial notes mapped by the same date keys, e.g.
+   * `{"2026-10-2": [{ title: "Prep", description: "Bring the scope doc" }]}`.
+   */
+  mockNotes?: Record<string, CalendarNoteSeed[]>;
 }
 
 const DEFAULT_CALENDAR_MOCK_EVENTS: Record<string, string[]> = {};
+const DEFAULT_CALENDAR_MOCK_NOTES: Record<string, CalendarNoteSeed[]> = {};
 
 const MODAL_SURFACE: Record<Tone, string> = {
   plain:
@@ -1881,7 +2370,10 @@ export default function CalendarDashboard({
   variant = "default",
   color = "primary",
   className,
+  showEvents = true,
+  showNotes = false,
   mockEvents = DEFAULT_CALENDAR_MOCK_EVENTS,
+  mockNotes = DEFAULT_CALENDAR_MOCK_NOTES,
 }: CalendarDashboardProps) {
   const isDark = useThemeDetector();
   const styles = dashboardVariants[variant] || dashboardVariants.default;
@@ -1909,13 +2401,23 @@ export default function CalendarDashboard({
   const [activePopupEventId, setActivePopupEventId] = useState<string | null>(null);
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
 
+  // Events / Notes: the tab is only there when both are on. With neither, the
+  // calendar is a plain date grid (activeMode is null).
+  const [mode, setMode] = useState<CalendarMode>("events");
+  const modeOptions = MODE_OPTIONS.filter((o) => (o.value === "events" ? showEvents : showNotes));
+  const activeMode: CalendarMode | null =
+    modeOptions.find((o) => o.value === mode)?.value ?? modeOptions[0]?.value ?? null;
+  const eventsOn = activeMode === "events";
+  const notesOn = activeMode === "notes";
+
   // Filters State
   const [filters, setFilters] = useState<FilterState>({
     types: { pentest: true, kickoff: true },
     platforms: { meet: true, slack: true, discord: true },
+    noteTypes: Object.fromEntries(NOTE_TYPES.map((t) => [t.value, true])),
   });
 
-  const toggleFilter = (category: "types" | "platforms", key: string) => {
+  const toggleFilter = (category: keyof FilterState, key: string) => {
     setFilters((prev) => ({
       ...prev,
       [category]: {
@@ -1932,6 +2434,11 @@ export default function CalendarDashboard({
   const [modalTime, setModalTime] = useState("12:00");
   const [eventType, setEventType] = useState("pentest");
   const [eventPlatform, setEventPlatform] = useState("meet");
+  const [editingNote, setEditingNote] = useState<CalendarNote | null>(null);
+  const [noteType, setNoteType] = useState("general");
+  const [modalKind, setModalKind] = useState<CalendarMode>("events");
+  const isNoteModal = modalKind === "notes";
+  const isEditing = isNoteModal ? editingNote !== null : editingEvent !== null;
 
   // Initial Events Seed
   const initialEvents: CalendarEvent[] = useMemo(() => {
@@ -1976,14 +2483,55 @@ export default function CalendarDashboard({
     }
   }, [initialEvents]);
 
-  // Active Filtered Events
+  // Initial Notes Seed
+  const initialNotes: CalendarNote[] = useMemo(() => {
+    let idCounter = 1;
+    const list: CalendarNote[] = [];
+    Object.entries(mockNotes).forEach(([dateKey, seeds]) => {
+      const [y, m, d] = dateKey.split("-");
+      if (!y || !m || !d) return;
+      const formattedDate = `${y}-${m.padStart(2, "0")}-${d.padStart(2, "0")}`;
+      seeds.forEach((seed) => {
+        list.push({
+          id: `note-${idCounter++}`,
+          title: seed.title,
+          description: seed.description ?? "",
+          date: formattedDate,
+          time: seed.time ?? "09:00",
+          type: seed.type ?? "general",
+        });
+      });
+    });
+    return list;
+  }, [mockNotes]);
+
+  const [notes, setNotes] = useState<CalendarNote[]>(initialNotes);
+
+  const prevNotesRef = useRef(initialNotes);
+  useEffect(() => {
+    if (prevNotesRef.current !== initialNotes) {
+      prevNotesRef.current = initialNotes;
+      setNotes(initialNotes);
+    }
+  }, [initialNotes]);
+
+  // Notes shown: the notes tab only, narrowed by the type filter and in time order
+  const filteredNotes = useMemo(() => {
+    if (!notesOn) return [];
+    return notes
+      .filter((n) => filters.noteTypes[n.type] ?? true)
+      .sort((a, b) => a.time.localeCompare(b.time));
+  }, [notes, filters, notesOn]);
+
+  // Active Filtered Events (none while the notes tab or a plain calendar is showing)
   const filteredEvents = useMemo(() => {
+    if (!eventsOn) return [];
     return events.filter((e) => {
       const typeAllowed = filters.types[e.type] ?? true;
       const platformAllowed = filters.platforms[e.platform] ?? true;
       return typeAllowed && platformAllowed;
     });
-  }, [events, filters]);
+  }, [events, filters, eventsOn]);
 
   // Date Navigation Helpers
   const year = currentDate.getFullYear();
@@ -2091,7 +2639,7 @@ export default function CalendarDashboard({
     const scroller = timeScrollRef.current;
     const row = scroller?.querySelector<HTMLElement>('[data-hour="8"]');
     if (scroller && row) scroller.scrollTop = Math.max(0, row.offsetTop - 60);
-  }, [view]);
+  }, [view, activeMode]);
 
   // Modal Handlers
   const returnFocusRef = useRef<HTMLElement | null>(null);
@@ -2100,8 +2648,12 @@ export default function CalendarDashboard({
   };
 
   const openAddModalForDate = (dateKey: string, timeStr?: string) => {
+    if (!activeMode) return;
     rememberFocus();
     setEditingEvent(null);
+    setEditingNote(null);
+    setNoteType("general");
+    setModalKind(activeMode);
     setModalDate(dateKey);
     setModalTime(timeStr || "12:00");
     setEventType("pentest");
@@ -2112,6 +2664,7 @@ export default function CalendarDashboard({
   const openEditModal = (event: CalendarEvent) => {
     rememberFocus();
     setEditingEvent(event);
+    setModalKind("events");
     setModalDate(event.date);
     setModalTime(event.time);
     setEventType(event.type);
@@ -2120,9 +2673,21 @@ export default function CalendarDashboard({
     setActivePopupEventId(null);
   };
 
+  const openEditNote = (note: CalendarNote) => {
+    rememberFocus();
+    setEditingNote(note);
+    setNoteType(note.type);
+    setModalKind("notes");
+    setModalDate(note.date);
+    setModalTime(note.time);
+    setIsAddModalOpen(true);
+    setActivePopupEventId(null);
+  };
+
   const closeModal = () => {
     setIsAddModalOpen(false);
     setEditingEvent(null);
+    setEditingNote(null);
     returnFocusRef.current?.focus?.();
     returnFocusRef.current = null;
   };
@@ -2145,6 +2710,30 @@ export default function CalendarDashboard({
     const formData = new FormData(e.currentTarget);
     const title = formData.get("title") as string;
     const dateVal = (formData.get("date") as string) || modalDate;
+
+    if (isNoteModal) {
+      if (!title || !dateVal) return;
+      const description = ((formData.get("description") as string) || "").trim();
+      const time = (formData.get("time") as string) || modalTime;
+      const type = (formData.get("noteType") as string) || noteType;
+      if (editingNote) {
+        setNotes((prev) =>
+          prev.map((item) =>
+            item.id === editingNote.id
+              ? { ...item, title, description, date: dateVal, time, type }
+              : item,
+          ),
+        );
+      } else {
+        setNotes((prev) => [
+          ...prev,
+          { id: `note-${Date.now()}`, title, description, date: dateVal, time, type },
+        ]);
+      }
+      closeModal();
+      return;
+    }
+
     const timeVal = (formData.get("time") as string) || modalTime;
     const type = (formData.get("type") as string) || eventType;
     const platform = (formData.get("platform") as string) || eventPlatform;
@@ -2179,26 +2768,44 @@ export default function CalendarDashboard({
     setActivePopupEventId(null);
   };
 
+  const deleteNote = (id: string) => {
+    const target = notes.find((n) => n.id === id);
+    setNotes((prev) => prev.filter((n) => n.id !== id));
+    // Keep a day's popover open while it still has notes; close it with the last one.
+    if (target && !notes.some((n) => n.date === target.date && n.id !== id)) {
+      setActivePopupEventId(null);
+    }
+  };
+
+  /** Quotes a CSV field and doubles any quote inside it, so titles and descriptions can hold commas, quotes and line breaks. */
+  const csvCell = (value: string) => `"${value.replace(/"/g, '""')}"`;
+
+  /** Downloads whatever the active tab holds: every event, or every note, whatever the filters hide. */
   const handleExportCSV = () => {
-    const headers = ["ID", "Title", "Date", "Time", "Type", "Platform"];
-    const csvRows = [headers.join(",")];
-    events.forEach((e) => {
-      csvRows.push(`${e.id},"${e.title}",${e.date},${e.time},${e.type},${e.platform}`);
-    });
+    const rows = notesOn
+      ? [
+          ["ID", "Title", "Description", "Date", "Time", "Type"],
+          ...notes.map((n) => [n.id, n.title, n.description, n.date, n.time, noteTypeOf(n.type).label]),
+        ]
+      : [
+          ["ID", "Title", "Date", "Time", "Type", "Platform"],
+          ...events.map((e) => [e.id, e.title, e.date, e.time, e.type, e.platform]),
+        ];
+    const csvRows = rows.map((row) => row.map(csvCell).join(","));
     const blob = new Blob([csvRows.join("\n")], {
       type: "text/csv;charset=utf-8;",
     });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.setAttribute("download", "calendar_events.csv");
+    link.setAttribute("download", notesOn ? "calendar_notes.csv" : "calendar_events.csv");
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
   };
 
   const WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
-  const gridKey = `${view}-${calendarDays[0]?.dateKey}`;
+  const gridKey = `${activeMode}-${view}-${calendarDays[0]?.dateKey}`;
   const isPlainGrid = !isGlass;
   /** The hover pill takes the shape of the date cells it slides over. */
   const cellRound = isGlass ? "rounded-none" : "rounded-xl md:rounded-[1.25rem]";
@@ -2206,6 +2813,7 @@ export default function CalendarDashboard({
 
   const filterPanel = (onWell: boolean) => (
     <FilterPanel
+      groups={notesOn ? NOTE_FILTER_GROUPS : FILTER_GROUPS}
       filters={filters}
       onToggle={toggleFilter}
       variant={variant}
@@ -2300,22 +2908,24 @@ export default function CalendarDashboard({
                 </button>
               </div>
 
-              {filterPanel(false)}
+              {activeMode && filterPanel(false)}
 
-              <button
-                type="button"
-                onClick={() => {
-                  handleExportCSV();
-                  setIsMobileSidebarOpen(false);
-                }}
-                className={cn(
-                  `flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full text-sm font-medium transition-[background-color,transform] duration-500 ${SOFT} active:scale-[0.98]`,
-                  FOCUS,
-                  WELL_BUTTON[tone],
-                )}
-              >
-                Export CSV <Download className="size-4" />
-              </button>
+              {activeMode && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    handleExportCSV();
+                    setIsMobileSidebarOpen(false);
+                  }}
+                  className={cn(
+                    `flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full text-sm font-medium transition-[background-color,transform] duration-500 ${SOFT} active:scale-[0.98]`,
+                    FOCUS,
+                    WELL_BUTTON[tone],
+                  )}
+                >
+                  Export CSV <Download className="size-4" />
+                </button>
+              )}
             </div>
           </div>
         </div>
@@ -2352,7 +2962,7 @@ export default function CalendarDashboard({
                 />
               </div>
             </div>
-            {filterPanel(variant === "minimal")}
+            {activeMode && filterPanel(variant === "minimal")}
           </div>
         </aside>
 
@@ -2366,18 +2976,20 @@ export default function CalendarDashboard({
           >
             <div className="flex w-full items-center justify-between gap-3 lg:w-auto">
               <div className="flex min-w-0 items-center gap-2 sm:gap-3 lg:hidden">
-                <button
-                  type="button"
-                  onClick={() => setIsMobileSidebarOpen(true)}
-                  aria-label="Open calendar filters"
-                  className={cn(
-                    `avara-cal-rise inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full transition-[background-color,transform] duration-500 ${SOFT} active:scale-95`,
-                    FOCUS,
-                    WELL_BUTTON[tone],
-                  )}
-                >
-                  <Menu className="size-4" />
-                </button>
+                {activeMode && (
+                  <button
+                    type="button"
+                    onClick={() => setIsMobileSidebarOpen(true)}
+                    aria-label="Open calendar filters"
+                    className={cn(
+                      `avara-cal-rise inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full transition-[background-color,transform] duration-500 ${SOFT} active:scale-95`,
+                      FOCUS,
+                      WELL_BUTTON[tone],
+                    )}
+                  >
+                    <Menu className="size-4" />
+                  </button>
+                )}
                 <h2
                   key={periodLabel}
                   className={cn("avara-cal-rise truncate text-base font-semibold sm:text-2xl", TEXT[tone])}
@@ -2387,22 +2999,24 @@ export default function CalendarDashboard({
                 </h2>
               </div>
 
-              <button
-                type="button"
-                aria-label="Add event"
-                onClick={() => openAddModalForDate(toKey(currentDate))}
-                style={at(80)}
-                className={cn(
-                  `avara-cal-rise ml-auto inline-flex h-9 cursor-pointer items-center gap-2 rounded-full px-3.5 text-sm font-semibold transition-[background-color,opacity,transform] duration-500 ${SOFT} active:scale-[0.98] sm:px-4 lg:ml-0`,
-                  FOCUS,
-                  theme.primaryBg,
-                )}
-              >
-                <Plus className="size-4" /> <span className="hidden sm:inline">Add</span>
-              </button>
+              {activeMode && (
+                <button
+                  type="button"
+                  aria-label={notesOn ? "Add note" : "Add event"}
+                  onClick={() => openAddModalForDate(toKey(currentDate))}
+                  style={at(80)}
+                  className={cn(
+                    `avara-cal-rise ml-auto inline-flex h-9 cursor-pointer items-center gap-2 rounded-full px-3.5 text-sm font-semibold transition-[background-color,opacity,transform] duration-500 ${SOFT} active:scale-[0.98] sm:px-4 lg:ml-0`,
+                    FOCUS,
+                    theme.primaryBg,
+                  )}
+                >
+                  <Plus className="size-4" /> <span className="hidden sm:inline">Add</span>
+                </button>
+              )}
             </div>
 
-            <div className="flex w-full items-center justify-between gap-2 sm:gap-3 lg:w-auto lg:justify-end">
+            <div className="flex w-full flex-wrap items-center justify-between gap-2 sm:gap-3 lg:w-auto lg:justify-end">
               <div className="avara-cal-rise lg:hidden" style={at(110)}>
                 <NavCluster
                   onPrev={prevPeriod}
@@ -2411,21 +3025,40 @@ export default function CalendarDashboard({
                   variant={variant}
                 />
               </div>
+              {modeOptions.length > 1 && activeMode && (
+                <div className="avara-cal-rise" style={at(125)}>
+                  <SegmentedSwitch
+                    value={activeMode}
+                    options={modeOptions}
+                    onChange={setMode}
+                    label="Calendar content"
+                    variant={variant}
+                  />
+                </div>
+              )}
               <div className="avara-cal-rise" style={at(140)}>
-                <ViewSwitch view={view} onChange={setView} variant={variant} />
+                <SegmentedSwitch
+                  value={view}
+                  options={VIEW_OPTIONS}
+                  onChange={setView}
+                  label="Calendar view"
+                  variant={variant}
+                />
               </div>
-              <button
-                type="button"
-                onClick={handleExportCSV}
-                style={at(170)}
-                className={cn(
-                  `avara-cal-rise hidden h-9 cursor-pointer items-center gap-2 rounded-full px-4 text-sm font-medium transition-[background-color,transform] duration-500 ${SOFT} active:scale-[0.98] sm:inline-flex`,
-                  FOCUS,
-                  WELL_BUTTON[tone],
-                )}
-              >
-                Export <Download className="size-4" />
-              </button>
+              {activeMode && (
+                <button
+                  type="button"
+                  onClick={handleExportCSV}
+                  style={at(170)}
+                  className={cn(
+                    `avara-cal-rise hidden h-9 cursor-pointer items-center gap-2 rounded-full px-4 text-sm font-medium transition-[background-color,transform] duration-500 ${SOFT} active:scale-[0.98] sm:inline-flex`,
+                    FOCUS,
+                    WELL_BUTTON[tone],
+                  )}
+                >
+                  Export <Download className="size-4" />
+                </button>
+              )}
             </div>
           </header>
 
@@ -2474,6 +3107,7 @@ export default function CalendarDashboard({
                       key={dayObj.dateKey}
                       day={dayObj.day}
                       events={filteredEvents.filter((e) => e.date === dayObj.dateKey)}
+                      notes={notesOn ? filteredNotes.filter((n) => n.date === dayObj.dateKey) : undefined}
                       isGray={!dayObj.isCurrentMonth}
                       isToday={dayObj.dateKey === todayKey}
                       animDelay={120 + index * 14}
@@ -2484,7 +3118,9 @@ export default function CalendarDashboard({
                       dateStr={dayObj.dateKey.split("-").reverse().join(".")}
                       onDeleteEvent={deleteEvent}
                       onEditEvent={openEditModal}
-                      onClickCell={() => openAddModalForDate(dayObj.dateKey)}
+                      onEditNote={openEditNote}
+                      onDeleteNote={deleteNote}
+                      onClickCell={activeMode ? () => openAddModalForDate(dayObj.dateKey) : undefined}
                       cellClass={styles.cellBg}
                       theme={theme}
                       variant={variant}
@@ -2492,6 +3128,21 @@ export default function CalendarDashboard({
                   ))}
                 </HoverPillGroup>
               </div>
+            ) : notesOn ? (
+              <NotesAgenda
+                key={gridKey}
+                days={calendarDays}
+                notes={filteredNotes}
+                todayKey={todayKey}
+                ariaLabel={view === "week" ? "Week" : "Day"}
+                sectionClass={styles.cellBg}
+                gapClass={styles.gridGap}
+                onAdd={openAddModalForDate}
+                onEdit={openEditNote}
+                onDelete={deleteNote}
+                variant={variant}
+                theme={theme}
+              />
             ) : (
               <div
                 key={gridKey}
@@ -2614,7 +3265,9 @@ export default function CalendarDashboard({
                             dateStr={dayObj.dateKey.split("-").reverse().join(".")}
                             onDeleteEvent={deleteEvent}
                             onEditEvent={openEditModal}
-                            onClickCell={() => openAddModalForDate(dayObj.dateKey, slot.timeStr)}
+                            onClickCell={
+                              eventsOn ? () => openAddModalForDate(dayObj.dateKey, slot.timeStr) : undefined
+                            }
                             cellClass={cn(
                               styles.cellBg,
                               isGlass && dayIdx < calendarDays.length - 1 && "border-r border-white/15",
@@ -2670,7 +3323,7 @@ export default function CalendarDashboard({
                   className="avara-cal-rise text-lg font-semibold"
                   style={at(60)}
                 >
-                  {editingEvent ? "Update Event" : "Add New Event"}
+                  {isEditing ? "Update" : "Add New"} {isNoteModal ? "Note" : "Event"}
                 </h3>
                 <button
                   type="button"
@@ -2689,7 +3342,7 @@ export default function CalendarDashboard({
               <form onSubmit={handleSaveEvent} className="space-y-4 p-6">
                 <div className="avara-cal-rise" style={at(120)}>
                   <label htmlFor={`${titleId}-title`} className={labelClass}>
-                    Event Title
+                    {isNoteModal ? "Note Title" : "Event Title"}
                   </label>
                   <input
                     id={`${titleId}-title`}
@@ -2697,8 +3350,8 @@ export default function CalendarDashboard({
                     autoFocus
                     name="title"
                     type="text"
-                    defaultValue={editingEvent ? editingEvent.title : ""}
-                    placeholder="e.g. Q3 Roadmap Review"
+                    defaultValue={(isNoteModal ? editingNote?.title : editingEvent?.title) ?? ""}
+                    placeholder={isNoteModal ? "e.g. Prep questions for the client" : "e.g. Q3 Roadmap Review"}
                     className={cn(
                       `w-full cursor-text rounded-full border px-4 py-2.5 text-sm outline-none transition-[background-color,border-color,box-shadow] duration-500 ${SOFT} focus-visible:ring-2 focus-visible:ring-ring`,
                       FIELD[tone],
@@ -2706,10 +3359,46 @@ export default function CalendarDashboard({
                     )}
                   />
                 </div>
-                <div className="avara-cal-rise grid grid-cols-2 gap-4" style={at(170)}>
+                <div
+                  className="avara-cal-rise grid grid-cols-2 gap-4"
+                  style={at(170)}
+                >
                   <CustomDatePicker value={modalDate} onChange={setModalDate} variant={variant} theme={theme} />
                   <CustomTimePicker value={modalTime} onChange={setModalTime} variant={variant} theme={theme} />
                 </div>
+                {isNoteModal ? (
+                  <div className="avara-cal-rise space-y-4" style={at(220)}>
+                    <div>
+                      <span className={labelClass}>Note Type</span>
+                      <input type="hidden" name="noteType" value={noteType} />
+                      <SelectBlock
+                        options={NOTE_TYPE_OPTIONS}
+                        value={noteType}
+                        onChange={setNoteType}
+                        color={color}
+                        variant={isLiquidGlass ? "liquid-glass" : isGlass ? "glass" : "filled"}
+                        inputSize="sm"
+                      />
+                    </div>
+                    <div>
+                    <label htmlFor={`${titleId}-description`} className={labelClass}>
+                      Description
+                    </label>
+                    <textarea
+                      id={`${titleId}-description`}
+                      name="description"
+                      rows={4}
+                      defaultValue={editingNote?.description ?? ""}
+                      placeholder="Add the details you want to remember"
+                      className={cn(
+                        `w-full cursor-text resize-none rounded-2xl border px-4 py-3 text-sm outline-none transition-[background-color,border-color,box-shadow] duration-500 ${SOFT} focus-visible:ring-2 focus-visible:ring-ring`,
+                        FIELD[tone],
+                        theme.focusRing,
+                      )}
+                    />
+                    </div>
+                  </div>
+                ) : (
                 <div className="avara-cal-rise grid grid-cols-2 gap-4" style={at(220)}>
                   <div>
                     <span className={labelClass}>Event Type</span>
@@ -2736,6 +3425,7 @@ export default function CalendarDashboard({
                     />
                   </div>
                 </div>
+                )}
                 <div className="avara-cal-rise flex items-center justify-end gap-3 pt-2" style={at(270)}>
                   <button
                     type="button"
@@ -2756,7 +3446,7 @@ export default function CalendarDashboard({
                       theme.primaryBg,
                     )}
                   >
-                    {editingEvent ? "Update Event" : "Add Event"}
+                    {isEditing ? "Update" : "Add"} {isNoteModal ? "Note" : "Event"}
                   </button>
                 </div>
               </form>
@@ -2778,13 +3468,18 @@ interface CalendarCellBaseProps {
   dateStr: string;
   onDeleteEvent: (id: string) => void;
   onEditEvent: (event: CalendarEvent) => void;
-  onClickCell: () => void;
+  /** Absent when the calendar has nothing to add (events and notes both off): the cell is then inert. */
+  onClickCell?: () => void;
   cellClass?: string;
   theme: Record<string, string>;
   variant?: CalendarVariant;
 }
 
 interface CalendarCellProps extends CalendarCellBaseProps {
+  /** Notes of the day. Present on the notes tab, where they replace the event chips. */
+  notes?: CalendarNote[];
+  onEditNote: (note: CalendarNote) => void;
+  onDeleteNote: (id: string) => void;
   day: number | string;
   isGray?: boolean;
   isToday?: boolean;
@@ -2798,6 +3493,9 @@ type TimeGridCellProps = CalendarCellBaseProps;
 function CalendarCell({
   day,
   events = [],
+  notes,
+  onEditNote,
+  onDeleteNote,
   isGray,
   isToday,
   animDelay = 0,
@@ -2819,16 +3517,20 @@ function CalendarCell({
     rowIndex >= 4 ? "sm:bottom-full sm:mb-2" : "sm:top-12",
   );
   const moreId = `more:${dateStr}`;
+  const notesId = `notes:${dateStr}`;
   const isAnyPopupOpen =
-    activePopupEventId === moreId || events.some((e) => e.id === activePopupEventId);
+    activePopupEventId === moreId ||
+    activePopupEventId === notesId ||
+    events.some((e) => e.id === activePopupEventId);
 
   return (
     <div
-      data-pill
+      data-pill={onClickCell ? true : undefined}
       onClick={onClickCell}
       style={at(animDelay)}
       className={cn(
-        "avara-cal-rise @container relative flex h-full cursor-pointer flex-col p-1.5 sm:p-2",
+        "avara-cal-rise @container relative flex h-full flex-col p-1.5 sm:p-2",
+        onClickCell ? "cursor-pointer" : "cursor-default",
         isAnyPopupOpen ? "z-30" : "z-10",
         TEXT[tone],
         tone !== "plain" && "font-semibold",
@@ -2843,20 +3545,36 @@ function CalendarCell({
       >
         {day}
       </div>
-      <CellEvents
-        events={events}
-        isGray={isGray}
-        baseDelay={animDelay + 180}
-        dateStr={dateStr}
-        moreId={moreId}
-        popupPlacement={popupPlacement}
-        activePopupEventId={activePopupEventId}
-        setActivePopupEventId={setActivePopupEventId}
-        onEditEvent={onEditEvent}
-        onDeleteEvent={onDeleteEvent}
-        variant={variant}
-        theme={theme}
-      />
+      {notes ? (
+        <CellNotes
+          notes={notes}
+          isGray={isGray}
+          baseDelay={animDelay + 180}
+          dateStr={dateStr}
+          popupId={notesId}
+          popupPlacement={popupPlacement}
+          activePopupEventId={activePopupEventId}
+          setActivePopupEventId={setActivePopupEventId}
+          onEditNote={onEditNote}
+          onDeleteNote={onDeleteNote}
+          variant={variant}
+        />
+      ) : (
+        <CellEvents
+          events={events}
+          isGray={isGray}
+          baseDelay={animDelay + 180}
+          dateStr={dateStr}
+          moreId={moreId}
+          popupPlacement={popupPlacement}
+          activePopupEventId={activePopupEventId}
+          setActivePopupEventId={setActivePopupEventId}
+          onEditEvent={onEditEvent}
+          onDeleteEvent={onDeleteEvent}
+          variant={variant}
+          theme={theme}
+        />
+      )}
     </div>
   );
 }
@@ -2887,10 +3605,11 @@ function TimeGridCell({
 
   return (
     <div
-      data-pill
+      data-pill={onClickCell ? true : undefined}
       onClick={onClickCell}
       className={cn(
-        "@container relative flex h-full min-h-[52px] cursor-pointer flex-col p-1 sm:p-1.5",
+        "@container relative flex h-full min-h-[52px] flex-col p-1 sm:p-1.5",
+        onClickCell ? "cursor-pointer" : "cursor-default",
         isAnyPopupOpen ? "z-30" : "z-10",
         TEXT[tone],
         cellClass,

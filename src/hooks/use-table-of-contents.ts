@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 export interface TOCItem {
@@ -7,6 +8,9 @@ export interface TOCItem {
   text: string;
   level: number;
 }
+
+/** Distance between a scrolled-to heading and the top of the viewport, clear of the fixed header. */
+const HASH_SCROLL_OFFSET = 88;
 
 export function useTableOfContents() {
   const [toc, setToc] = useState<TOCItem[]>([]);
@@ -122,7 +126,59 @@ export function useTableOfContents() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, [toc, activeId]);
 
-  const scrollToHeading = (id: string, offset: number = 88) => {
+  // A deep link (`#route-planner`) is scrolled to once, on load, while the live
+  // previews above it still hold placeholder heights. They resize as they
+  // mount and push the target away, so the reader lands on the wrong example.
+  // Keep the target pinned until the layout has settled or the reader scrolls.
+  const pathname = usePathname();
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id) return;
+
+    const OFFSET = HASH_SCROLL_OFFSET;
+    let stopped = false;
+    let lastHeight = -1;
+    let stableSince = performance.now();
+
+    const align = () => {
+      if (stopped) return;
+      const target = document.getElementById(id);
+      const height = document.documentElement.scrollHeight;
+      if (height !== lastHeight) {
+        lastHeight = height;
+        stableSince = performance.now();
+      }
+      if (target) {
+        const delta = target.getBoundingClientRect().top - OFFSET;
+        if (Math.abs(delta) > 2) {
+          window.scrollBy({ top: delta, behavior: "instant" });
+          stableSince = performance.now();
+        }
+      }
+      // Done once nothing has moved for a while, or after a hard limit.
+      if (performance.now() - stableSince > 1500 || performance.now() - startedAt > 10000) stop();
+    };
+
+    const startedAt = performance.now();
+    const interval = window.setInterval(align, 120);
+    const observer = new ResizeObserver(align);
+    observer.observe(document.body);
+    const inputs = ["wheel", "touchstart", "keydown", "pointerdown"] as const;
+    const stop = () => {
+      stopped = true;
+      window.clearInterval(interval);
+      observer.disconnect();
+      inputs.forEach((type) => window.removeEventListener(type, stop));
+      window.removeEventListener("hashchange", stop);
+    };
+    inputs.forEach((type) => window.addEventListener(type, stop, { passive: true }));
+    window.addEventListener("hashchange", stop);
+    align();
+
+    return stop;
+  }, [pathname]);
+
+  const scrollToHeading = (id: string, offset: number = HASH_SCROLL_OFFSET) => {
     const element = document.getElementById(id);
     if (element) {
       const y = element.getBoundingClientRect().top + window.scrollY - offset;
