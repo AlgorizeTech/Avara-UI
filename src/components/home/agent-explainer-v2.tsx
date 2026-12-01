@@ -555,7 +555,7 @@ function SceneChoose({
 							onClick={() => onPick(i)}
 							style={at(1500 + pos * 220)}
 							className={cn(
-								"axv-in relative min-w-0 cursor-pointer rounded-2xl bg-[#F7F7F6] p-2 text-left max-sm:rounded-xl max-sm:p-1.5 transition-[background-color,transform] hover:-translate-y-px hover:bg-[#EFEFED] dark:bg-background/50 dark:hover:bg-background/70",
+								"axv-in relative min-w-0 cursor-pointer rounded-2xl bg-[#F7F7F6] p-2 text-left max-sm:rounded-lg max-sm:p-1.5 transition-[background-color,transform] hover:-translate-y-px hover:bg-[#EFEFED] dark:bg-background/50 dark:hover:bg-background/70",
 								SETTLE,
 								FOCUS,
 							)}>
@@ -563,11 +563,11 @@ function SceneChoose({
 							{on && (
 								<span
 									aria-hidden
-									className="axv-pick pointer-events-none absolute inset-0 rounded-2xl bg-primary/[0.07] max-sm:rounded-xl shadow-[0_10px_20px_-12px_color-mix(in_oklab,var(--primary)_45%,transparent)]"
+									className="axv-pick pointer-events-none absolute inset-0 rounded-2xl bg-primary/[0.07] max-sm:rounded-lg shadow-[0_10px_20px_-12px_color-mix(in_oklab,var(--primary)_45%,transparent)]"
 									style={at(selectAt)}
 								/>
 							)}
-							<span className="relative block h-[128px] overflow-hidden rounded-xl bg-card p-2 max-sm:rounded-lg shadow-[0_1px_2px_rgb(0_0_0/0.06),0_6px_14px_-8px_rgb(0_0_0/0.14)] max-sm:h-auto max-sm:p-1.5 max-sm:[container-type:inline-size]">
+							<span className="relative block h-[128px] overflow-hidden rounded-xl bg-card p-2 max-sm:rounded-md shadow-[0_1px_2px_rgb(0_0_0/0.06),0_6px_14px_-8px_rgb(0_0_0/0.14)] max-sm:h-auto max-sm:p-1.5 max-sm:[container-type:inline-size]">
 								{/* On phones the card is too narrow for 5px type, so the preview keeps its 164 x 112 proportions and scales with the card (cqw). */}
 								<span className="block h-full whitespace-nowrap text-[5px] max-sm:aspect-[164/112] max-sm:h-auto max-sm:text-[length:calc(100cqw/32.8)]">
 									<Mini kind={i} />
@@ -955,7 +955,7 @@ export function AgentExplainerV2() {
 				<div className="mt-4 flex flex-wrap gap-2 max-lg:order-last lg:mt-auto lg:pt-5">
 					<span style={at(560)} className="axv-in inline-flex items-center gap-2 rounded-full bg-[#F7F7F6] py-1 pl-1.5 pr-3 text-[11px] font-medium text-foreground dark:bg-background/50">
 						<Tile glyph="registry" size={22} />
-						{COMPONENT_COUNT ? `${COMPONENT_COUNT} components indexed` : "Searchable component index"}
+						{COMPONENT_COUNT ? `${COMPONENT_COUNT} components` : "Searchable component index"}
 					</span>
 					<span style={at(615)} className="axv-in inline-flex items-center gap-2 rounded-full bg-[#F7F7F6] py-1 pl-1.5 pr-3 text-[11px] font-medium text-foreground dark:bg-background/50">
 						<Tile glyph="agent" size={22} />

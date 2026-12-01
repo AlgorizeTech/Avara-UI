@@ -2456,6 +2456,25 @@ button {
   }
 }
 
+/* Illustrated tiles (src/components/home/agent-art.tsx). Light: a paper tile
+   lit from above. Dark: a deep primary-tinted slab with a quiet gloss and a
+   gray-black shadow, because a white glow on a dark page reads as a grey haze. */
+.agent-tile {
+  --tile-top: color-mix(in oklab, var(--card), white 45%);
+  --tile-bottom: color-mix(in oklab, var(--card), var(--foreground) 9%);
+  --tile-gloss: 0.9;
+  --tile-glow: color-mix(in oklab, var(--foreground) 22%, transparent);
+  --tile-glow-off: color-mix(in oklab, var(--foreground) 10%, transparent);
+}
+
+.dark .agent-tile {
+  --tile-top: color-mix(in oklab, var(--primary) 20%, var(--card));
+  --tile-bottom: color-mix(in oklab, var(--primary) 7%, var(--background));
+  --tile-gloss: 0.18;
+  --tile-glow: color-mix(in oklab, var(--primary) 22%, var(--card));
+  --tile-glow-off: color-mix(in oklab, var(--card) 80%, transparent);
+}
+
 /* "For AI agents" explainer (src/components/home/agent-explainer.tsx).
    Every effect names only its hidden START state and uses `backwards`, so an
    element's own style is the finished picture: with reduced motion (no

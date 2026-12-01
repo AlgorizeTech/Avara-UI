@@ -35,14 +35,14 @@ const paper = (pct: number) => `color-mix(in oklab, var(--card), var(--foregroun
 /** Top and bottom stop of each tone's base gradient. */
 const BASE: Record<Tone, [string, string]> = {
 	primary: [mix(72), mix(80, "black")],
-	paper: ["color-mix(in oklab, var(--card), white 45%)", paper(9)],
+	paper: ["var(--tile-top)", "var(--tile-bottom)"],
 	ink: ["color-mix(in oklab, var(--foreground) 82%, var(--primary))", "var(--foreground)"],
 };
 
 /** The tile's shadow colour per tone, so the glow matches what the tile is. */
 const GLOW: Record<Tone, string> = {
 	primary: mix(55, "transparent"),
-	paper: "color-mix(in oklab, var(--foreground) 22%, transparent)",
+	paper: "var(--tile-glow)",
 	ink: "color-mix(in oklab, var(--foreground) 38%, transparent)",
 };
 
@@ -208,7 +208,7 @@ export function Tile({
 	const lift = size ? Math.max(1, Math.round(size / 8)) : 6;
 	const filter = on
 		? `saturate(1) drop-shadow(0 ${lift}px ${lift * 1.5}px ${GLOW[tone]})`
-		: `saturate(0.2) drop-shadow(0 ${Math.max(1, lift / 3)}px ${lift / 2}px color-mix(in oklab, var(--foreground) 10%, transparent))`;
+		: `saturate(0.2) drop-shadow(0 ${Math.max(1, lift / 3)}px ${lift / 2}px var(--tile-glow-off))`;
 
 	return (
 		<svg
@@ -216,7 +216,7 @@ export function Tile({
 			width={size}
 			height={size}
 			aria-hidden
-			className={cn("shrink-0 transition-[filter,opacity] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]", !on && "opacity-80", className)}
+			className={cn("agent-tile shrink-0 transition-[filter,opacity] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]", !on && "opacity-80", className)}
 			style={{ filter, ...style }}>
 			<defs>
 				<linearGradient id={`${id}b`} x1="0" y1="0" x2="0" y2="1">
@@ -228,7 +228,7 @@ export function Tile({
 					<stop offset="1" stopColor={mix(88, "black")} />
 				</linearGradient>
 				<linearGradient id={`${id}g`} x1="0" y1="0" x2="0" y2="1">
-					<stop offset="0" stopColor="white" stopOpacity={tone === "paper" ? 0.9 : 0.42} />
+					<stop offset="0" stopColor="white" stopOpacity={tone === "paper" ? "var(--tile-gloss)" : 0.42} />
 					<stop offset="0.55" stopColor="white" stopOpacity="0" />
 				</linearGradient>
 			</defs>

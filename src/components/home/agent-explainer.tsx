@@ -721,7 +721,7 @@ export function AgentExplainer() {
 				<div className="mt-4 flex flex-wrap gap-2 lg:mt-auto lg:pt-4">
 					<span className={PILL}>
 						<Layers className="size-3.5 text-foreground/60" aria-hidden />
-						{COMPONENT_COUNT ? `${COMPONENT_COUNT} components indexed` : "Searchable component index"}
+						{COMPONENT_COUNT ? `${COMPONENT_COUNT} components` : "Searchable component index"}
 					</span>
 					<span className={PILL}>
 						<Bot className="size-3.5 text-foreground/60" aria-hidden />
