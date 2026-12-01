@@ -1,0 +1,987 @@
+"use client";
+
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import {
+  ArrowUpRight,
+  Menu,
+  Moon,
+  Sun,
+  X,
+} from "lucide-react";
+import { TemplatePage, type TemplatePreviewTab } from "@/components/site/TemplatePage";
+import { inter, plusJakartaSans } from "@/assets/fonts";
+import { cn } from "@/lib/utils";
+
+const HERO_VIDEO_URL =
+  "https://cdn.pixabay.com/video/2024/02/06/199596-910653729_large.mp4";
+
+function AnimoraLogoMark({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 28 28"
+      fill="none"
+      aria-hidden="true"
+      className={cn("h-6 w-6 shrink-0", className)}
+    >
+      <defs>
+        <radialGradient id="animoraOrb" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stopColor="#99F6E4" />
+          <stop offset="55%" stopColor="#14B8A6" />
+          <stop offset="100%" stopColor="#0F172A" />
+        </radialGradient>
+      </defs>
+      <circle cx="14" cy="14" r="12" fill="url(#animoraOrb)" />
+      <path
+        d="M5.5 11.5C8.5 9.2 19.5 9.2 22.5 11.5"
+        stroke="white"
+        strokeOpacity="0.7"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+      />
+      <path
+        d="M4.5 15.5C8.5 18 19.5 18 23.5 15.5"
+        stroke="white"
+        strokeOpacity="0.45"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+function WaveHandIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 20 20"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={cn("h-4 w-4", className)}
+    >
+      <path d="M10.5 3.5v6" />
+      <path d="M7.5 5v5.5" />
+      <path d="M13.5 5.5v5" />
+      <path d="M4.8 8.8c0-.9.7-1.6 1.6-1.6.6 0 1.1.3 1.1 1.1v3.2" />
+      <path d="M13.5 9.2c0-.8.6-1.4 1.4-1.4s1.4.6 1.4 1.4v2.6a6 6 0 0 1-6 6h-.6a5.4 5.4 0 0 1-5.1-3.6l-.9-2.5a1.3 1.3 0 0 1 .8-1.7c.7-.2 1.4.1 1.7.8l.6 1.3" />
+    </svg>
+  );
+}
+
+function InstagramGlyph({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+function WhatsAppGlyph({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M3 20l1.4-4.2A8.5 8.5 0 1 1 8.2 19.6L3 20z" />
+      <path d="M9.5 9.5c.3 1.8 2.2 3.7 4 4l1.3-1.1a.9.9 0 0 1 1-.1l1.5.7a.8.8 0 0 1 .4 1c-.4 1-1.5 1.6-2.7 1.4-2.8-.5-5.7-3.4-6.2-6.2-.2-1.2.4-2.3 1.4-2.7a.8.8 0 0 1 1 .4l.7 1.5a.9.9 0 0 1-.1 1L9.5 9.5z" />
+    </svg>
+  );
+}
+
+function FacebookGlyph({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21h2.9z" />
+    </svg>
+  );
+}
+
+interface PartnerBrand {
+  name: string;
+  icon: React.ReactNode;
+}
+
+const ANIMORA_PARTNERS: PartnerBrand[] = [
+  {
+    name: "Boltshift",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-5 w-5">
+        <path
+          fillRule="evenodd"
+          clipRule="evenodd"
+          d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1.2 4.3-4.6 6.4h3.1l-.9 5 4.6-6.4h-3.1l.9-5z"
+        />
+      </svg>
+    ),
+  },
+  {
+    name: "Epicurious",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-5 w-5">
+        <rect x="7" y="4.5" width="12" height="3.2" rx="1.6" transform="skewX(-16)" />
+        <rect x="6.2" y="10.4" width="10.5" height="3.2" rx="1.6" transform="skewX(-16)" />
+        <rect x="5.4" y="16.3" width="9" height="3.2" rx="1.6" transform="skewX(-16)" />
+      </svg>
+    ),
+  },
+  {
+    name: "Nietzsche",
+    icon: (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        aria-hidden="true"
+        className="h-5 w-5"
+      >
+        <path d="M12 2.5v4.2M12 17.3v4.2M2.5 12h4.2M17.3 12h4.2M5.3 5.3l3 3M15.7 15.7l3 3M18.7 5.3l-3 3M8.3 15.7l-3 3M7.8 3.6l1.7 3.8M14.5 16.6l1.7 3.8M3.6 7.8l3.8 1.7M16.6 14.5l3.8 1.7M16.2 3.6l-1.7 3.8M9.5 16.6l-1.7 3.8M20.4 7.8l-3.8 1.7M7.4 14.5l-3.8 1.7" />
+      </svg>
+    ),
+  },
+  {
+    name: "Quotient",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-5 w-5">
+        <path
+          fillRule="evenodd"
+          clipRule="evenodd"
+          d="M12 3.5a8.5 8.5 0 1 0 5.1 15.3l1.6 1.6a1.4 1.4 0 0 0 2-2l-1.6-1.6A8.5 8.5 0 0 0 12 3.5zm0 4.2a4.3 4.3 0 1 0 0 8.6 4.3 4.3 0 0 0 0-8.6z"
+        />
+      </svg>
+    ),
+  },
+  {
+    name: "CloudWatch",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-5 w-5">
+        <circle cx="9.5" cy="13.5" r="4.5" fillOpacity="0.65" />
+        <circle cx="14.5" cy="12" r="6" />
+      </svg>
+    ),
+  },
+];
+
+function AnimoraPartnerMarquee({
+  isDark,
+  prefersReducedMotion,
+}: {
+  isDark: boolean;
+  prefersReducedMotion: boolean | null;
+}) {
+  const repeatedBrands = [...ANIMORA_PARTNERS, ...ANIMORA_PARTNERS];
+
+  const renderPill = (brand: PartnerBrand, key: string) => (
+    <div
+      key={key}
+      className={cn(
+        "inline-flex shrink-0 items-center justify-center gap-2.5 rounded-full border",
+        "h-[58px] @2xl:h-[68px] px-7 @2xl:px-9 transition-colors",
+        isDark
+          ? "border-white/10 bg-white/[0.03] text-zinc-300"
+          : "border-zinc-200/90 bg-white text-zinc-600",
+      )}
+    >
+      <span className="shrink-0 opacity-85">{brand.icon}</span>
+      <span className="text-[14.5px] @2xl:text-[16px] font-semibold tracking-[-0.015em] whitespace-nowrap">
+        {brand.name}
+      </span>
+    </div>
+  );
+
+  return (
+    <section
+      aria-label="Trusted partner brands"
+      className="relative w-full overflow-hidden py-4 @2xl:py-6"
+    >
+      {prefersReducedMotion ? (
+        <div className="flex flex-wrap items-center justify-center gap-3.5 @2xl:gap-4 px-4">
+          {ANIMORA_PARTNERS.map((brand, idx) => renderPill(brand, `static-${idx}`))}
+        </div>
+      ) : (
+        <motion.div
+          className="flex w-max will-change-transform"
+          animate={{ x: ["0%", "-50%"] }}
+          transition={{
+            duration: 90,
+            repeat: Infinity,
+            ease: "linear",
+          }}
+        >
+          <div className="flex shrink-0 items-center gap-3.5 @2xl:gap-4 pr-3.5 @2xl:pr-4">
+            {repeatedBrands.map((brand, idx) => renderPill(brand, `a-${idx}`))}
+          </div>
+          <div
+            aria-hidden="true"
+            className="flex shrink-0 items-center gap-3.5 @2xl:gap-4 pr-3.5 @2xl:pr-4"
+          >
+            {repeatedBrands.map((brand, idx) => renderPill(brand, `b-${idx}`))}
+          </div>
+        </motion.div>
+      )}
+    </section>
+  );
+}
+
+function AnimoraExpandableDescription({
+  text,
+  isDark,
+}: {
+  text: string;
+  isDark: boolean;
+}) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const measureRef = useRef<HTMLParagraphElement>(null);
+  const [expanded, setExpanded] = useState(false);
+  const [truncatedText, setTruncatedText] = useState<string | null>(null);
+
+  useLayoutEffect(() => {
+    const container = containerRef.current;
+    const measureEl = measureRef.current;
+    if (!container || !measureEl) return;
+
+    const computeTruncation = () => {
+      const computed = window.getComputedStyle(measureEl);
+      const lineHeight = parseFloat(computed.lineHeight) || 20;
+      const maxTwoLineHeight = lineHeight * 2 + 2;
+
+      measureEl.textContent = text;
+      if (measureEl.scrollHeight <= maxTwoLineHeight) {
+        setTruncatedText(null);
+        return;
+      }
+
+      let lo = 0;
+      let hi = text.length;
+      let best = 0;
+
+      while (lo <= hi) {
+        const mid = Math.floor((lo + hi) / 2);
+        const candidate = text.slice(0, mid).trimEnd();
+        measureEl.textContent = `${candidate}.. See more`;
+        if (measureEl.scrollHeight <= maxTwoLineHeight) {
+          best = mid;
+          lo = mid + 1;
+        } else {
+          hi = mid - 1;
+        }
+      }
+
+      setTruncatedText(text.slice(0, best).trimEnd());
+    };
+
+    computeTruncation();
+    const observer = new ResizeObserver(computeTruncation);
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, [text]);
+
+  const textClass = cn(
+    "text-[12.5px] @2xl:text-[13px] leading-[1.55]",
+    isDark ? "text-zinc-300" : "text-zinc-700",
+  );
+
+  const toggleBtnClass = cn(
+    "inline font-semibold text-[inherit] leading-[inherit] transition-opacity hover:opacity-75 cursor-pointer",
+    isDark ? "text-white" : "text-zinc-950",
+  );
+
+  return (
+    <div ref={containerRef} className="relative">
+      <p
+        ref={measureRef}
+        aria-hidden="true"
+        className={cn(textClass, "m-0 pointer-events-none invisible absolute inset-x-0 top-0")}
+      />
+      <p className={cn(textClass, "m-0")}>
+        {expanded || truncatedText === null ? (
+          <>
+            {text}
+            {truncatedText !== null && (
+              <>
+                {" "}
+                <button
+                  type="button"
+                  onClick={() => setExpanded(false)}
+                  className={toggleBtnClass}
+                >
+                  See less
+                </button>
+              </>
+            )}
+          </>
+        ) : (
+          <>
+            {truncatedText}
+            {".. "}
+            <button
+              type="button"
+              onClick={() => setExpanded(true)}
+              className={toggleBtnClass}
+            >
+              See more
+            </button>
+          </>
+        )}
+      </p>
+    </div>
+  );
+}
+
+function AnimoraHeroPreview({
+  theme,
+  onToggleTheme,
+}: {
+  theme: "light" | "dark";
+  onToggleTheme?: (e: React.MouseEvent<HTMLElement>) => void;
+}) {
+  const isDark = theme === "dark";
+  const prefersReducedMotion = useReducedMotion();
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [activeNav, setActiveNav] = useState("Home");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [offerDismissed, setOfferDismissed] = useState(false);
+
+  const navItems = ["Home", "About", "Services", "Project", "Testimonial"];
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    video.muted = true;
+    video.loop = true;
+
+    const ensurePlaying = () => {
+      if (video.paused) {
+        video.play().catch(() => {
+          // Autoplay may be blocked by browser policy until user interaction
+        });
+      }
+    };
+
+    const handleEnded = () => {
+      video.currentTime = 0;
+      ensurePlaying();
+    };
+
+    ensurePlaying();
+    video.addEventListener("canplay", ensurePlaying);
+    video.addEventListener("ended", handleEnded);
+
+    return () => {
+      video.removeEventListener("canplay", ensurePlaying);
+      video.removeEventListener("ended", handleEnded);
+    };
+  }, []);
+
+  return (
+    <div
+      className={cn(
+        "not-prose @container relative w-full overflow-hidden transition-colors duration-300",
+        "p-2.5 @md:p-3.5 @4xl:p-4",
+        isDark ? "bg-[#090B0C] text-zinc-100" : "bg-white text-zinc-950",
+      )}
+    >
+      {/* Mobile / Tablet Drawer */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: prefersReducedMotion ? 0 : 0.2 }}
+              onClick={() => setMobileMenuOpen(false)}
+              className="@3xl:hidden absolute inset-0 z-40 bg-black/45 backdrop-blur-[2px]"
+            />
+            <motion.aside
+              aria-label="Mobile navigation"
+              initial={prefersReducedMotion ? false : { x: "-100%" }}
+              animate={{ x: 0 }}
+              exit={prefersReducedMotion ? undefined : { x: "-100%" }}
+              transition={
+                prefersReducedMotion
+                  ? { duration: 0 }
+                  : { duration: 0.28, ease: [0.16, 1, 0.3, 1] }
+              }
+              className={cn(
+                "@3xl:hidden absolute inset-y-0 left-0 z-50 w-64 border-r p-5 flex flex-col justify-between",
+                isDark
+                  ? "bg-[#0D1314] border-white/10 text-zinc-100"
+                  : "bg-[#F2F6F7] border-zinc-200 text-zinc-950",
+              )}
+            >
+              <div>
+                <div className="flex items-center justify-between pb-4 border-b border-current/10">
+                  <div className="flex items-center gap-2">
+                    <AnimoraLogoMark />
+                    <span className="text-[16px] font-semibold tracking-tight">
+                      Animora
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setMobileMenuOpen(false)}
+                    aria-label="Close navigation menu"
+                    className="h-8 w-8 rounded-full flex items-center justify-center hover:bg-current/10 transition-colors"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                </div>
+
+                <nav className="mt-5 flex flex-col gap-1">
+                  {navItems.map((item) => (
+                    <button
+                      key={item}
+                      type="button"
+                      onClick={() => {
+                        setActiveNav(item);
+                        setMobileMenuOpen(false);
+                      }}
+                      className={cn(
+                        "w-full text-left px-3 py-2 rounded-xl text-[14px] font-medium transition-colors",
+                        activeNav === item
+                          ? isDark
+                            ? "bg-white/10 text-white"
+                            : "bg-zinc-900/10 text-zinc-950"
+                          : "opacity-70 hover:opacity-100",
+                      )}
+                    >
+                      {item}
+                    </button>
+                  ))}
+                </nav>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(false)}
+                className={cn(
+                  "inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-[13px] font-medium",
+                  isDark
+                    ? "bg-white text-zinc-950"
+                    : "bg-zinc-950 text-white",
+                )}
+              >
+                <span>Say Hello</span>
+                <WaveHandIcon />
+              </button>
+            </motion.aside>
+          </>
+        )}
+      </AnimatePresence>
+
+      {/* Main 4-side-padded Rounded Hero Frame */}
+      <section
+        aria-label="Animora Hero"
+        className={cn(
+          "relative w-full min-h-[580px] @2xl:min-h-[640px] @4xl:min-h-[700px]",
+          "rounded-[20px] @2xl:rounded-[26px] overflow-hidden",
+          "flex flex-col justify-between shadow-[0_20px_60px_-20px_rgba(15,23,42,0.2)]",
+          isDark
+            ? "bg-gradient-to-b from-[#0A1012] via-[#10282C] to-[#050A0B]"
+            : "bg-gradient-to-b from-[#E8F0F2] via-[#7EA7AC] to-[#0B2226]",
+        )}
+      >
+        {/* Background HD Lightweight Video */}
+        <video
+          ref={videoRef}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          onEnded={(e) => {
+            e.currentTarget.currentTime = 0;
+            e.currentTarget.play().catch(() => {});
+          }}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover scale-[1.02]"
+          src={HERO_VIDEO_URL}
+        />
+
+        {/* Atmospheric Gradient Overlay for Crisp Top Typography & Bottom Contrast */}
+        <div
+          aria-hidden="true"
+          className={cn(
+            "pointer-events-none absolute inset-0 transition-opacity duration-300",
+            isDark
+              ? "bg-[linear-gradient(180deg,rgba(8,12,13,0.72)_0%,rgba(10,16,18,0.42)_30%,rgba(8,14,16,0.08)_55%,rgba(4,8,9,0.45)_100%)]"
+              : "bg-[linear-gradient(180deg,rgba(239,244,245,0.75)_0%,rgba(232,240,242,0.45)_28%,rgba(218,231,234,0.05)_52%,rgba(6,18,20,0.28)_100%)]",
+          )}
+        />
+
+        {/* Top Header Inside Hero */}
+        <header className="relative z-20 flex items-center justify-between px-5 pt-4 @md:px-8 @md:pt-6 @4xl:px-10 @4xl:pt-7">
+          {/* Left: Brand Logo */}
+          <a
+            href="#home"
+            onClick={(e) => {
+              e.preventDefault();
+              setActiveNav("Home");
+            }}
+            className="inline-flex items-center gap-2.5 focus:outline-none"
+          >
+            <AnimoraLogoMark />
+            <span
+              className={cn(
+                "text-[17px] font-semibold tracking-[-0.02em]",
+                isDark ? "text-white" : "text-zinc-950",
+              )}
+            >
+              Animora
+            </span>
+          </a>
+
+          {/* Center: Minimal Navigation Links (truly centered) */}
+          <nav
+            aria-label="Primary navigation"
+            className="hidden @3xl:flex items-center gap-7 absolute left-1/2 -translate-x-1/2"
+          >
+            {navItems.map((item) => {
+              const isActive = activeNav === item;
+              return (
+                <button
+                  key={item}
+                  type="button"
+                  onClick={() => setActiveNav(item)}
+                  className={cn(
+                    "relative text-[13px] font-medium transition-colors py-1",
+                    isDark
+                      ? isActive
+                        ? "text-white"
+                        : "text-zinc-400 hover:text-white"
+                      : isActive
+                        ? "text-zinc-950"
+                        : "text-zinc-600 hover:text-zinc-950",
+                  )}
+                >
+                  {item}
+                </button>
+              );
+            })}
+          </nav>
+
+          {/* Right: Say Hello + Theme Toggle + Mobile Menu */}
+          <div className="flex items-center gap-3">
+            {onToggleTheme && (
+              <button
+                type="button"
+                onClick={onToggleTheme}
+                aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+                className={cn(
+                  "h-7 w-7 rounded-full flex items-center justify-center transition-colors border",
+                  isDark
+                    ? "border-white/15 bg-white/10 text-zinc-200 hover:bg-white/20"
+                    : "border-zinc-900/10 bg-white/60 text-zinc-700 hover:bg-white",
+                )}
+              >
+                {isDark ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
+              </button>
+            )}
+
+            <a
+              href="#contact"
+              onClick={(e) => e.preventDefault()}
+              className={cn(
+                "hidden @md:inline-flex items-center gap-1.5 text-[13px] font-medium transition-opacity hover:opacity-75",
+                isDark ? "text-zinc-100" : "text-zinc-900",
+              )}
+            >
+              <span>Say Hello</span>
+              <WaveHandIcon />
+            </a>
+
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(true)}
+              aria-label="Open navigation menu"
+              className={cn(
+                "@3xl:hidden h-8 w-8 rounded-full flex items-center justify-center border transition-colors",
+                isDark
+                  ? "border-white/15 bg-white/10 text-white"
+                  : "border-zinc-900/10 bg-white/70 text-zinc-900",
+              )}
+            >
+              <Menu className="h-4 w-4" />
+            </button>
+          </div>
+        </header>
+
+        {/* Hero Main Content: Left Title & Right Description + CTA */}
+        <div className="relative z-20 px-5 pt-9 @md:px-8 @md:pt-12 @2xl:pt-14 @4xl:px-10 @4xl:pt-16 flex flex-col @3xl:flex-row @3xl:items-center @3xl:justify-between gap-6 @3xl:gap-14 @4xl:gap-16">
+          {/* Left: Large Display Title */}
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+            className="max-w-[540px] @5xl:max-w-[620px] shrink-0"
+          >
+            <h1
+              className={cn(
+                "m-0 text-[34px] @md:text-[44px] @3xl:text-[46px] @4xl:text-[50px] @5xl:text-[58px]",
+                "leading-[1.03] tracking-[-0.038em] font-normal",
+                isDark ? "text-white" : "text-zinc-950",
+              )}
+            >
+              Where Simplicity
+              <br />
+              Meets Genius.
+            </h1>
+          </motion.div>
+
+          {/* Right: Description & Connected Pill CTA */}
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+            className="w-full @3xl:w-[36%] @4xl:w-[38%] @5xl:w-[40%] max-w-[340px] @5xl:max-w-[435px] @3xl:mr-2 @4xl:mr-8 @5xl:mr-[100px]"
+          >
+            <AnimoraExpandableDescription
+              text="We craft bold, strategic, and unforgettable designs that don't just look good they work. Elevate your brand with clarity, creativity, and impact."
+              isDark={isDark}
+            />
+
+            {/* Connected Pill + Circular Arrow Button */}
+            <div className="mt-4">
+              <button
+                type="button"
+                className="group inline-flex items-center focus:outline-none"
+              >
+                <span
+                  className={cn(
+                    "inline-flex items-center justify-center rounded-full px-5 h-9 text-[12.5px] font-medium transition-colors",
+                    isDark
+                      ? "bg-white text-zinc-950 group-hover:bg-zinc-200"
+                      : "bg-zinc-950 text-white group-hover:bg-zinc-800",
+                  )}
+                >
+                  Get Started
+                </span>
+                <span
+                  className={cn(
+                    "-ml-1.5 inline-flex h-9 w-9 items-center justify-center rounded-full transition-all duration-300",
+                    isDark
+                      ? "bg-white text-zinc-950 group-hover:bg-zinc-200"
+                      : "bg-zinc-950 text-white group-hover:bg-zinc-800",
+                  )}
+                >
+                  <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </span>
+              </button>
+            </div>
+          </motion.div>
+        </div>
+
+        {/* Lower Section: Floating Special Offer Badge (Right-Bottom-Center) + Bottom Bar */}
+        <div className="relative z-20 mt-auto flex flex-col">
+          {/* Floating Glassmorphic Offer Badge */}
+          <div className="px-5 @md:px-8 flex justify-end pb-5 @3xl:pb-0 @3xl:block">
+            <AnimatePresence>
+              {!offerDismissed && (
+                <motion.div
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 16, scale: 0.96 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.94 }}
+                  transition={{ duration: 0.45, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
+                  className={cn(
+                    "@3xl:absolute @3xl:right-[13%] @5xl:right-[15%] @3xl:bottom-[150px] @4xl:bottom-[175px]",
+                    "w-[200px] @2xl:w-[216px] rounded-[18px] p-3",
+                    "border border-white/20 bg-white/15 dark:bg-black/30",
+                    "backdrop-blur-md shadow-[0_14px_36px_rgba(0,0,0,0.18)]",
+                  )}
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="text-[11.5px] leading-[1.3] font-medium text-white drop-shadow-sm">
+                      <div>This Special Offer</div>
+                      <div>Just for You!</div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setOfferDismissed(true)}
+                      aria-label="Dismiss special offer"
+                      className="h-5 w-5 rounded-full flex items-center justify-center text-white/80 hover:text-white hover:bg-white/15 transition-colors"
+                    >
+                      <X className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+
+                  {/* Inner White Pill */}
+                  <div className="mt-2.5 flex items-center justify-between gap-2.5 rounded-full bg-white/95 dark:bg-zinc-900/95 p-1.5 shadow-sm">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <span
+                        aria-hidden="true"
+                        className="h-8 w-8 rounded-full shrink-0 bg-[radial-gradient(circle_at_30%_30%,#CCFBF1_0%,#14B8A6_48%,#0F172A_100%)] shadow-inner"
+                      />
+                      <div className="min-w-0 leading-tight">
+                        <div className="text-[10px] font-medium text-zinc-600 dark:text-zinc-300 truncate">
+                          Monthly Plan
+                        </div>
+                        <div className="text-[12.5px] font-bold text-zinc-950 dark:text-white tabular-nums">
+                          $1000
+                          <span className="text-[9.5px] font-normal text-zinc-400 ml-0.5">
+                            /mo
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      aria-label="Explore Monthly Plan"
+                      className="h-8 w-8 rounded-full bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 flex items-center justify-center shrink-0 hover:scale-105 transition-transform"
+                    >
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+
+                  <div className="mt-2 px-1 text-[9px] text-white/75">
+                    Limited spots available
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+
+          {/* Bottom Bar: Copyright Left, Animated Scroll Down Center, Social Icons Right */}
+          <div className="relative flex items-center justify-between px-5 pb-4 @md:px-8 @md:pb-6 @4xl:px-10 @4xl:pb-7">
+            {/* Bottom Left: Copyright */}
+            <div className="text-[11.5px] font-medium text-white/90 tracking-wide drop-shadow-sm">
+              ©2026
+            </div>
+
+            {/* Bottom Center: Animated Mouse Icon + Scroll Down (truly centered) */}
+            <button
+              type="button"
+              aria-label="Scroll down"
+              className="@md:absolute @md:left-1/2 @md:-translate-x-1/2 inline-flex items-center gap-2 text-[11.5px] font-medium text-white/95 hover:text-white transition-colors drop-shadow-sm"
+            >
+              <span
+                aria-hidden="true"
+                className="relative inline-flex h-[18px] w-[12px] items-start justify-center rounded-full border border-white/80 p-[2px]"
+              >
+                <motion.span
+                  animate={
+                    prefersReducedMotion
+                      ? undefined
+                      : { y: [0, 5, 0], opacity: [1, 0.35, 1] }
+                  }
+                  transition={{
+                    duration: 1.6,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                  }}
+                  className="h-[4px] w-[2px] rounded-full bg-white"
+                />
+              </span>
+              <span>Scroll Down</span>
+            </button>
+
+            {/* Bottom Right: 3 Circular Social Buttons */}
+            <div className="flex items-center gap-2">
+              <a
+                href="#instagram"
+                onClick={(e) => e.preventDefault()}
+                aria-label="Instagram"
+                className="h-7 w-7 rounded-full bg-white text-zinc-900 flex items-center justify-center shadow-sm hover:scale-105 transition-transform"
+              >
+                <InstagramGlyph className="h-3.5 w-3.5" />
+              </a>
+              <a
+                href="#whatsapp"
+                onClick={(e) => e.preventDefault()}
+                aria-label="WhatsApp"
+                className="h-7 w-7 rounded-full bg-white text-zinc-900 flex items-center justify-center shadow-sm hover:scale-105 transition-transform"
+              >
+                <WhatsAppGlyph className="h-3.5 w-3.5" />
+              </a>
+              <a
+                href="#facebook"
+                onClick={(e) => e.preventDefault()}
+                aria-label="Facebook"
+                className="h-7 w-7 rounded-full bg-white text-zinc-900 flex items-center justify-center shadow-sm hover:scale-105 transition-transform"
+              >
+                <FacebookGlyph className="h-3.5 w-3.5" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Infinite Right-to-Left Partner Logo Marquee */}
+      <AnimoraPartnerMarquee
+        isDark={isDark}
+        prefersReducedMotion={prefersReducedMotion}
+      />
+    </div>
+  );
+}
+
+const ANIMORA_PAGES: TemplatePreviewTab[] = [
+  {
+    id: "home",
+    label: "Home",
+    path: "/",
+    render: (theme, onToggleTheme) => (
+      <AnimoraHeroPreview theme={theme} onToggleTheme={onToggleTheme} />
+    ),
+  },
+];
+
+export function AnimoraTemplateView() {
+  return (
+    <TemplatePage
+      category="Creative Studio & Agency"
+      tier="Free"
+      isNew
+      title="Animora"
+      description="A minimalist creative studio homepage template framed with subtle 4-sided padding around a full-bleed HD background video, crisp editorial typography, connected pill CTA, glassmorphic offer badge, and animated scroll indicator."
+      demoDomain="https://animora.avaraui.com"
+      defaultFont={{
+        className: cn(inter.className, plusJakartaSans.className),
+        fontFamily: inter.style.fontFamily,
+        headingFontFamily: plusJakartaSans.style.fontFamily,
+      }}
+      pages={ANIMORA_PAGES}
+      whatYouGet={{
+        description:
+          "The full source code of the Animora homepage in the preview, built as a clean Next.js project you can customize and deploy.",
+        techStack: [
+          { name: "Next.js", version: "16", iconKey: "nextjs" },
+          { name: "React", version: "19", iconKey: "react" },
+          { name: "Tailwind CSS", version: "v4", iconKey: "tailwind" },
+          { name: "TypeScript", iconKey: "typescript" },
+          { name: "Motion", iconKey: "motion" },
+          { name: "MDX", iconKey: "mdx" },
+        ],
+        features: [
+          "4-sided framed rounded hero container with full-bleed lightweight HD background video",
+          "Top header with Animora orb logo, minimal centered nav links, and Say Hello CTA",
+          "Asymmetric hero headline on the left with description and connected pill arrow CTA on the right",
+          "Dismissible glassmorphic Monthly Plan offer badge in the lower-right-center",
+          "Bottom bar with copyright, animated Scroll Down mouse indicator, and circular social icons",
+        ],
+      }}
+      pagesOverview={{
+        subtitle:
+          "A focused, atmospheric homepage hero designed for creative studios in light and dark themes.",
+        items: [
+          {
+            id: "home",
+            number: "01",
+            path: "/#header",
+            title: "Header & Navigation",
+            description:
+              "Minimal top bar inside the rounded hero frame featuring the Animora orb mark, centered nav links, theme toggle, and Say Hello link.",
+          },
+          {
+            id: "home",
+            number: "02",
+            path: "/#hero",
+            title: "Framed Video Hero",
+            description:
+              "Full-bleed HD Pexels background video with atmospheric contrast gradient, left display headline, and right description with connected pill CTA.",
+          },
+          {
+            id: "home",
+            number: "03",
+            path: "/#offer",
+            title: "Floating Offer Badge",
+            description:
+              "Frosted glassmorphic Special Offer card with Monthly Plan pricing pill, quick-action arrow button, and dismiss control.",
+          },
+          {
+            id: "home",
+            number: "04",
+            path: "/#footer-bar",
+            title: "Scroll Indicator & Socials",
+            description:
+              "Bottom overlay bar with copyright, animated bouncing mouse scroll-down indicator, and circular social links.",
+          },
+        ],
+      }}
+      pricingSection={{
+        subtitle:
+          "Both are one payment, with every update to this template included.",
+        options: [
+          {
+            label: "This template",
+            badge: "Single license",
+            price: "$80",
+            description:
+              "The Animora template on its own, ready to customize and deploy.",
+            features: [
+              "Full Next.js 16 & React 19 source code",
+              "Framed HD video hero with glassmorphic offer badge in light & dark",
+              "Commercial license for unlimited projects",
+              "Lifetime updates for this template",
+            ],
+            ctaLabel: "Buy for $80",
+          },
+          {
+            label: "All Access",
+            badge: "Best value",
+            price: "$120",
+            description:
+              "This template, every template to come, and every Pro block and component.",
+            features: [
+              "Everything in This template",
+              "Every future website template included",
+              "All Pro UI components & marketing blocks",
+              "Priority support & early-access drops",
+              "Unlimited commercial & client projects",
+            ],
+            ctaLabel: "Get All Access",
+            featured: true,
+          },
+        ],
+      }}
+      afterYouBuy={{
+        subtitle:
+          "You're taken to your downloads right after checkout. Come back any time with the email you bought with.",
+        steps: [
+          "Download the zip and unpack it.",
+          "Install and start it (Node.js 20.9 or newer).",
+          <span key="step-3">
+            Customize your brand in{" "}
+            <code className="rounded bg-foreground/[0.06] px-1.5 py-0.5 font-mono text-[12px] text-foreground">
+              lib/site.ts
+            </code>{" "}
+            and copy in{" "}
+            <code className="rounded bg-foreground/[0.06] px-1.5 py-0.5 font-mono text-[12px] text-foreground">
+              content/
+            </code>
+            .
+          </span>,
+        ],
+        terminalCommand: "npm install\nnpm run dev",
+      }}
+    />
+  );
+}

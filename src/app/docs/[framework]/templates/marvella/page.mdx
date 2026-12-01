@@ -1,0 +1,32 @@
+import { docsPageMetadata } from "@/lib/docs-metadata";
+import { SITE_NAME } from "@/config/site";
+import { MarvellaTemplateView } from "@/components/site/MarvellaTemplateView";
+import { AnimatedSectionTitle } from "@/components/site/AnimatedSectionTitle";
+import { DocsJsonLd } from "@/components/seo/DocsJsonLd";
+
+export const metadata = docsPageMetadata("templates/marvella", {
+  title: `Marvella Fashion Editorial Template - ${SITE_NAME}`,
+  description:
+    "An editorial fashion and streetwear hero template built on a 4-column dashed architectural grid with oversized background typography, layered studio portrait, orange micro-accents, and a chamfered [CHECK] CTA.",
+});
+
+<MarvellaTemplateView />
+
+<AnimatedSectionTitle icon="zap" id="built-for-production">Built For Production</AnimatedSectionTitle>
+
+<div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6 not-prose">
+  <InfoCard title="Architectural dashed grid">
+    <p>Clean 4-column dashed layout with crisp Swiss editorial hierarchy and balanced whitespace.</p>
+  </InfoCard>
+  <InfoCard title="Layered hero typography">
+    <p>Oversized tight-tracked display headline layered behind a central studio fashion portrait.</p>
+  </InfoCard>
+  <InfoCard title="Light & dark theme ready">
+    <p>Adapts seamlessly between warm off-white stone and deep obsidian dark mode with a built-in switcher.</p>
+  </InfoCard>
+  <InfoCard title="Accessible & motion-safe">
+    <p>Keyboard navigation, semantic landmarks, and reduced-motion fallbacks are baked into every interactive block.</p>
+  </InfoCard>
+</div>
+
+<DocsJsonLd slug="templates/marvella" />
