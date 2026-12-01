@@ -170,6 +170,10 @@ const SKILL_STEPS = [
 
 /** Three real designs of the Pricing section, as its docs page shows them. */
 const DESIGNS = ["Plans + toggle", "Quote builder", "Usage based"] as const;
+/** The order the three designs are laid out in: the one the agent ends up with (Plans + toggle) is in the middle. */
+const DESIGN_ORDER = [1, 0, 2] as const;
+/** When the pointer lands on its card in the pick scene (it starts at 1.5 s and takes 60% of 2.6 s), so the click and the selection start here. */
+const CLICK_AT = 3100;
 const DESIGN_NOTES = ["3 tiers + toggle", "Sliders and a quote", "Metered pricing"] as const;
 
 const CHECKS = ["Theme tokens only", "Keyboard + dark mode", "Reduced motion on", "Build passes"] as const;
@@ -208,26 +212,34 @@ const BUBBLE_BASE = "max-w-[85%] px-3.5 py-2.5 text-[12.5px] leading-relaxed";
 const AGENT_BUBBLE = cn(BUBBLE_BASE, "rounded-2xl rounded-tl-sm bg-[#F7F7F6] text-foreground dark:bg-background/50");
 const USER_BUBBLE = cn(BUBBLE_BASE, "rounded-2xl rounded-tr-sm bg-primary text-primary-foreground");
 
-/** A fixed-height window, so the stage never jumps between scenes. */
+const WINDOW_H = {
+	sm: "h-[236px] lg:h-[252px]",
+	md: "h-[288px] lg:h-[300px]",
+	lg: "h-[320px] lg:h-[336px]",
+} as const;
+/** The slot every scene is centred in: as tall as the tallest window, so the stage never jumps between scenes. */
+const SLOT_H = "h-[320px] lg:h-[366px]";
+
+/** A window with a fixed height per size, so the stage never jumps between scenes. */
 function Window({
 	title,
 	glyph,
 	dark,
-	compact,
+	size = "md",
 	children,
 }: {
 	title: string;
 	glyph: GlyphName;
 	dark?: boolean;
-	/** A shorter window. The stage keeps its height and centres it. */
-	compact?: boolean;
+	/** Windows differ in height; the stage keeps one height and centres each window in it. */
+	size?: keyof typeof WINDOW_H;
 	children: ReactNode;
 }) {
 	return (
 		<div
 			className={cn(
 				"flex flex-col overflow-hidden rounded-[1.25rem]",
-				compact ? "h-[236px] lg:h-[252px]" : "h-[340px] lg:h-[380px]",
+				WINDOW_H[size],
 				SURFACE_SHADOW,
 				dark ? "bg-neutral-950 text-neutral-100" : "bg-card text-foreground",
 			)}>
@@ -416,7 +428,7 @@ function Mini({ kind }: { kind: number }) {
 
 function SceneAsk() {
 	return (
-		<Window title="Chat · your project" glyph="chat">
+		<Window title="Chat · your project" glyph="chat" size="sm">
 			<div className="space-y-3">
 				<div className="flex items-start justify-end gap-2.5">
 					<p className={USER_BUBBLE}>
@@ -521,7 +533,7 @@ function SceneChoose({
 	onPick: (i: number) => void;
 }) {
 	return (
-		<Window title="Chat · your project" glyph="cards">
+		<Window title="Chat · your project" glyph="cards" size="lg">
 			<div className="flex items-start gap-2.5">
 				<Tile glyph="agent" size={28} />
 				<p className={AGENT_BUBBLE}>
@@ -529,8 +541,11 @@ function SceneChoose({
 				</p>
 			</div>
 			<div role="radiogroup" aria-label="Pricing design" className="relative mt-3.5 grid grid-cols-3 gap-2">
-				{DESIGNS.map((name, i) => {
+				{DESIGN_ORDER.map((i, pos) => {
+					const name = DESIGNS[i];
 					const on = i === picked;
+					/** The pointer clicks on its own at CLICK_AT; once you pick, the selection plays at once. */
+					const selectAt = touched ? 0 : CLICK_AT;
 					return (
 						<button
 							key={name}
@@ -538,22 +553,37 @@ function SceneChoose({
 							role="radio"
 							aria-checked={on}
 							onClick={() => onPick(i)}
-							style={at(1500 + i * 220)}
+							style={at(1500 + pos * 220)}
 							className={cn(
-								"axv-in relative cursor-pointer rounded-2xl p-2 text-left transition-[box-shadow,background-color,transform]",
+								"axv-in relative cursor-pointer rounded-2xl bg-[#F7F7F6] p-2 text-left transition-[background-color,transform] hover:-translate-y-px hover:bg-[#EFEFED] dark:bg-background/50 dark:hover:bg-background/70",
 								SETTLE,
 								FOCUS,
-								on
-									? "-translate-y-0.5 bg-primary/[0.07] shadow-[0_10px_20px_-10px_color-mix(in_oklab,var(--primary)_55%,transparent)] ring-2 ring-primary"
-									: "bg-[#F7F7F6] hover:-translate-y-px hover:bg-[#EFEFED] dark:bg-background/50 dark:hover:bg-background/70",
-								on && !touched && "ax-select",
 							)}>
-							<span className="block h-[172px] overflow-hidden whitespace-nowrap rounded-xl bg-card p-2 text-[5px] shadow-[0_1px_2px_rgb(0_0_0/0.06),0_6px_14px_-8px_rgb(0_0_0/0.14)]">
+							{/* The selection: it pops in over the card, so before the click the card looks like the others. */}
+							{on && (
+								<span
+									aria-hidden
+									className="axv-pick pointer-events-none absolute inset-0 rounded-2xl bg-primary/[0.07] shadow-[0_10px_20px_-12px_color-mix(in_oklab,var(--primary)_45%,transparent)]"
+									style={at(selectAt)}
+								/>
+							)}
+							<span className="relative block h-[128px] overflow-hidden whitespace-nowrap rounded-xl bg-card p-2 text-[5px] shadow-[0_1px_2px_rgb(0_0_0/0.06),0_6px_14px_-8px_rgb(0_0_0/0.14)]">
 								<Mini kind={i} />
 							</span>
-							<span className="mt-2 block truncate text-[10.5px] font-semibold leading-tight text-foreground">{name}</span>
-							<span className="mt-0.5 block truncate text-[9.5px] leading-snug text-muted-foreground">{DESIGN_NOTES[i]}</span>
-							{on && <CheckDot className="absolute -right-1.5 -top-1.5 size-4" />}
+							<span className="relative mt-2 block truncate text-[10.5px] font-semibold leading-tight text-foreground">{name}</span>
+							<span className="relative mt-0.5 block truncate text-[9.5px] leading-snug text-muted-foreground">{DESIGN_NOTES[i]}</span>
+							{on && (
+								<span className="axv-pop absolute -right-1.5 -top-1.5 size-4" style={at(selectAt + 60)}>
+									<CheckDot className="size-full" />
+								</span>
+							)}
+							{on && !touched && (
+								<span
+									aria-hidden
+									className="axv-ripple pointer-events-none absolute left-1/2 top-[58%] size-8 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/30 opacity-0"
+									style={at(CLICK_AT - 40)}
+								/>
+							)}
 						</button>
 					);
 				})}
@@ -578,7 +608,7 @@ function Ok() {
 
 function SceneInstall({ picked }: { picked: number }) {
 	return (
-		<Window title="Terminal" glyph="terminal" dark compact>
+		<Window title="Terminal" glyph="terminal" dark size="sm">
 			<div className="space-y-1.5 font-mono text-[10.5px] leading-snug">
 				<p className="axv-in text-neutral-500" style={at(0)}>
 					# you chose: {DESIGNS[picked]}
@@ -615,7 +645,7 @@ function SceneInstall({ picked }: { picked: number }) {
 
 function SceneShip({ picked }: { picked: number }) {
 	return (
-		<Window title="Your landing page" glyph="seal">
+		<Window title="Your landing page" glyph="seal" size="md">
 			<div className="flex min-h-0 flex-1 gap-4">
 				{/* The page the agent built, drawn straight into the window. */}
 				<div className="flex min-w-0 flex-1 flex-col justify-center">
@@ -634,7 +664,7 @@ function SceneShip({ picked }: { picked: number }) {
 						<p className="text-[14px] font-semibold leading-tight tracking-tight text-foreground">Simple, honest pricing</p>
 						<p className="mt-1 text-[9.5px] text-muted-foreground">Pick a plan and change it any time.</p>
 					</div>
-					<div className="axv-in mt-3 h-[136px] shrink-0 overflow-hidden whitespace-nowrap text-[6px]" style={at(800)}>
+					<div className="axv-in mx-auto mt-3 h-[136px] w-4/5 shrink-0 overflow-hidden whitespace-nowrap text-[6px]" style={at(800)}>
 						<Mini kind={picked} />
 					</div>
 				</div>
@@ -825,7 +855,7 @@ export function AgentExplainerV2() {
 					</div>
 				</div>
 
-				<div key={`${scene}-${run}`} className="flex h-[340px] flex-col justify-center lg:h-[380px]">
+				<div key={`${scene}-${run}`} className={cn("flex flex-col justify-center", SLOT_H)}>
 					{panel}
 				</div>
 			</div>

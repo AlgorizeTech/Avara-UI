@@ -3,7 +3,7 @@
 import { ArrowUpRight } from "lucide-react";
 import Link from "@/components/site/intent-link";
 import { AgentExplainerV2 } from "@/components/home/agent-explainer-v2";
-import { Tile } from "@/components/home/agent-art";
+import { Tile, type GlyphName } from "@/components/home/agent-art";
 import { InView } from "@/components/home/in-view";
 import { SECTION_INNER, SECTION_H2, SECTION_SUB, EYEBROW_PILL } from "@/components/home/shared";
 import { SITE_NAME } from "@/config/site";
@@ -16,12 +16,48 @@ import { cn } from "@/lib/utils";
    To go back to the first design, point home-page.tsx at agent-section.tsx.
    ═══════════════════════════════════════════════ */
 
-const LINK =
-	"group inline-flex items-center gap-2.5 rounded-full py-1.5 pl-1.5 pr-4 text-[13px] font-medium transition-[background-color,box-shadow,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none focus-visible:ring-2 focus-visible:ring-primary/50 active:scale-[0.98]";
-const LINK_MAIN = "bg-foreground text-background shadow-[0_10px_24px_-12px_rgb(0_0_0/0.5)] hover:bg-foreground/90";
-const LINK_SOFT = "bg-card text-foreground ring-1 ring-foreground/10 hover:bg-foreground/[0.04] hover:ring-foreground/20";
+/** DESIGN.md: a card lit by shadow, no outline; it lifts on hover and the arrow chip fills with the accent. */
+const ACTION =
+	"group flex min-w-0 items-center gap-3.5 rounded-full py-2 pl-3 pr-3.5 text-left transition-[box-shadow,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none hover:-translate-y-0.5 hover:shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] focus-visible:ring-2 focus-visible:ring-primary/50 active:scale-[0.98] motion-reduce:transition-none sm:min-w-[19rem] hover:bg-card";
 const TILT = "transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-rotate-6 group-hover:scale-105";
-const ARROW = "size-3.5 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-px group-hover:translate-x-px";
+const CHIP =
+	"flex size-9 shrink-0 items-center justify-center rounded-full transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]";
+const ARROW = "size-4 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-px group-hover:translate-x-px";
+
+function ActionLink({
+	href,
+	glyph,
+	title,
+	note,
+	primary,
+}: {
+	href: string;
+	glyph: GlyphName;
+	title: string;
+	note: string;
+	primary?: boolean;
+}) {
+	return (
+		<Link href={href} className={ACTION}>
+			<span className={TILT}>
+				<Tile glyph={glyph} size={40} />
+			</span>
+			<span className="min-w-0 flex-1">
+				<span className="block truncate text-[13.5px] font-semibold leading-tight text-foreground">{title}</span>
+				<span className="mt-0.5 block truncate text-[11.5px] leading-tight text-muted-foreground">{note}</span>
+			</span>
+			<span
+				className={cn(
+					CHIP,
+					primary
+						? "bg-primary text-primary-foreground"
+						: "bg-[#F7F7F6] text-foreground group-hover:bg-primary group-hover:text-primary-foreground dark:bg-background/50",
+				)}>
+				<ArrowUpRight className={ARROW} aria-hidden />
+			</span>
+		</Link>
+	);
+}
 
 export function AgentSectionV2() {
 	return (
@@ -43,21 +79,9 @@ export function AgentSectionV2() {
 					<AgentExplainerV2 />
 				</InView>
 
-				<div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-					<Link href="/docs/nextjs/mcp" className={cn(LINK, LINK_MAIN)}>
-						<span className={TILT}>
-							<Tile glyph="mcp" size={28} />
-						</span>
-						Set up the MCP server
-						<ArrowUpRight className={ARROW} aria-hidden />
-					</Link>
-					<Link href="/docs/nextjs/agent-skills" className={cn(LINK, LINK_SOFT)}>
-						<span className={TILT}>
-							<Tile glyph="book" size={28} />
-						</span>
-						Install the agent skill
-						<ArrowUpRight className={ARROW} aria-hidden />
-					</Link>
+				<div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center sm:gap-4">
+					<ActionLink href="/docs/nextjs/mcp" glyph="mcp" title="Set up the MCP server" note="Search and install from your agent" primary />
+					<ActionLink href="/docs/nextjs/agent-skills" glyph="book" title="Install the agent skill" note="A six-step workflow with rules" />
 				</div>
 			</div>
 		</section>

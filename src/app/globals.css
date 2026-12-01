@@ -1975,6 +1975,25 @@ button {
   }
 }
 
+/* A card being picked: its selection pops in over it, and a ring spreads from the click. */
+@keyframes axv-pick {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+@keyframes axv-ripple {
+  from {
+    opacity: 0.8;
+    transform: scale(0.2);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.8);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   /* v2 walkthrough: lit tiles float gently, staggered by --d. */
   .axv-bob {
@@ -1994,6 +2013,16 @@ button {
 
   .axv-pop {
     animation: axv-pop 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: var(--d, 0ms);
+  }
+
+  .axv-pick {
+    animation: axv-pick 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+    animation-delay: var(--d, 0ms);
+  }
+
+  .axv-ripple {
+    animation: axv-ripple 0.7s ease-out both;
     animation-delay: var(--d, 0ms);
   }
 
