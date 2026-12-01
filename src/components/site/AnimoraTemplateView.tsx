@@ -121,6 +121,134 @@ function FacebookGlyph({ className }: { className?: string }) {
   );
 }
 
+interface PartnerBrand {
+  name: string;
+  icon: React.ReactNode;
+}
+
+const ANIMORA_PARTNERS: PartnerBrand[] = [
+  {
+    name: "Boltshift",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-5 w-5">
+        <path
+          fillRule="evenodd"
+          clipRule="evenodd"
+          d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1.2 4.3-4.6 6.4h3.1l-.9 5 4.6-6.4h-3.1l.9-5z"
+        />
+      </svg>
+    ),
+  },
+  {
+    name: "Epicurious",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-5 w-5">
+        <rect x="7" y="4.5" width="12" height="3.2" rx="1.6" transform="skewX(-16)" />
+        <rect x="6.2" y="10.4" width="10.5" height="3.2" rx="1.6" transform="skewX(-16)" />
+        <rect x="5.4" y="16.3" width="9" height="3.2" rx="1.6" transform="skewX(-16)" />
+      </svg>
+    ),
+  },
+  {
+    name: "Nietzsche",
+    icon: (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        aria-hidden="true"
+        className="h-5 w-5"
+      >
+        <path d="M12 2.5v4.2M12 17.3v4.2M2.5 12h4.2M17.3 12h4.2M5.3 5.3l3 3M15.7 15.7l3 3M18.7 5.3l-3 3M8.3 15.7l-3 3M7.8 3.6l1.7 3.8M14.5 16.6l1.7 3.8M3.6 7.8l3.8 1.7M16.6 14.5l3.8 1.7M16.2 3.6l-1.7 3.8M9.5 16.6l-1.7 3.8M20.4 7.8l-3.8 1.7M7.4 14.5l-3.8 1.7" />
+      </svg>
+    ),
+  },
+  {
+    name: "Quotient",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-5 w-5">
+        <path
+          fillRule="evenodd"
+          clipRule="evenodd"
+          d="M12 3.5a8.5 8.5 0 1 0 5.1 15.3l1.6 1.6a1.4 1.4 0 0 0 2-2l-1.6-1.6A8.5 8.5 0 0 0 12 3.5zm0 4.2a4.3 4.3 0 1 0 0 8.6 4.3 4.3 0 0 0 0-8.6z"
+        />
+      </svg>
+    ),
+  },
+  {
+    name: "CloudWatch",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-5 w-5">
+        <circle cx="9.5" cy="13.5" r="4.5" fillOpacity="0.65" />
+        <circle cx="14.5" cy="12" r="6" />
+      </svg>
+    ),
+  },
+];
+
+function AnimoraPartnerMarquee({
+  isDark,
+  prefersReducedMotion,
+}: {
+  isDark: boolean;
+  prefersReducedMotion: boolean | null;
+}) {
+  const repeatedBrands = [...ANIMORA_PARTNERS, ...ANIMORA_PARTNERS];
+
+  const renderPill = (brand: PartnerBrand, key: string) => (
+    <div
+      key={key}
+      className={cn(
+        "inline-flex shrink-0 items-center justify-center gap-2.5 rounded-full border",
+        "h-[58px] @2xl:h-[68px] px-7 @2xl:px-9 transition-colors",
+        isDark
+          ? "border-white/10 bg-white/[0.03] text-zinc-300"
+          : "border-zinc-200/90 bg-white text-zinc-600",
+      )}
+    >
+      <span className="shrink-0 opacity-85">{brand.icon}</span>
+      <span className="text-[14.5px] @2xl:text-[16px] font-semibold tracking-[-0.015em] whitespace-nowrap">
+        {brand.name}
+      </span>
+    </div>
+  );
+
+  return (
+    <section
+      aria-label="Trusted partner brands"
+      className="relative w-full overflow-hidden py-4 @2xl:py-6"
+    >
+      {prefersReducedMotion ? (
+        <div className="flex flex-wrap items-center justify-center gap-3.5 @2xl:gap-4 px-4">
+          {ANIMORA_PARTNERS.map((brand, idx) => renderPill(brand, `static-${idx}`))}
+        </div>
+      ) : (
+        <motion.div
+          className="flex w-max will-change-transform"
+          animate={{ x: ["0%", "-50%"] }}
+          transition={{
+            duration: 90,
+            repeat: Infinity,
+            ease: "linear",
+          }}
+        >
+          <div className="flex shrink-0 items-center gap-3.5 @2xl:gap-4 pr-3.5 @2xl:pr-4">
+            {repeatedBrands.map((brand, idx) => renderPill(brand, `a-${idx}`))}
+          </div>
+          <div
+            aria-hidden="true"
+            className="flex shrink-0 items-center gap-3.5 @2xl:gap-4 pr-3.5 @2xl:pr-4"
+          >
+            {repeatedBrands.map((brand, idx) => renderPill(brand, `b-${idx}`))}
+          </div>
+        </motion.div>
+      )}
+    </section>
+  );
+}
+
 function AnimoraExpandableDescription({
   text,
   isDark,
@@ -705,6 +833,12 @@ function AnimoraHeroPreview({
           </div>
         </div>
       </section>
+
+      {/* Infinite Right-to-Left Partner Logo Marquee */}
+      <AnimoraPartnerMarquee
+        isDark={isDark}
+        prefersReducedMotion={prefersReducedMotion}
+      />
     </div>
   );
 }
