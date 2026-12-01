@@ -1,0 +1,625 @@
+"use client";
+
+import React, { useEffect, useRef } from "react";
+import { motion, useReducedMotion } from "motion/react";
+import { ArrowUpRight, Moon, Plus, Sun } from "lucide-react";
+import { TemplatePage, type TemplatePreviewTab } from "@/components/site/TemplatePage";
+import { dmSans, inter } from "@/assets/fonts";
+import { cn } from "@/lib/utils";
+
+const MARVELLA_MODEL_IMAGES: string[] = [
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796104296/1-1796104293397.png",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796104309/2-1796104304202.png",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796104308/3-1796104304210.png",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796104309/4-1796104304215.png",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796104308/5-1796104304221.png",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796104307/6-1796104304230.png",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796104306/7-1796104304237.png",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796104307/6-1796104304230.png",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796104308/5-1796104304221.png",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796104309/4-1796104304215.png",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796104308/3-1796104304210.png",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796104309/2-1796104304202.png",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796104308/8-1796104304244.png",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796104310/9-1796104304251.png",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796104305/10-1796104304192.png",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796104308/11-1796104304198.png",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796104310/12-1796104304258.png",
+];
+
+const MARVELLA_AVATARS = [
+  {
+    name: "Liam",
+    src: "https://images.pexels.com/photos/1043471/pexels-photo-1043471.jpeg?auto=compress&cs=tinysrgb&w=200",
+  },
+  {
+    name: "Aria",
+    src: "https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=200",
+  },
+];
+
+function InstagramOutlineGlyph({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+function XOutlineGlyph({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    </svg>
+  );
+}
+
+function YouTubeOutlineGlyph({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.75 12 4.75 12 4.75s-5.93 0-7.64.49a2.75 2.75 0 0 0-1.94 1.95A28.7 28.7 0 0 0 2 12a28.7 28.7 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.49 7.64.49 7.64.49s5.93 0 7.64-.49a2.75 2.75 0 0 0 1.94-1.95A28.7 28.7 0 0 0 22 12a28.7 28.7 0 0 0-.42-4.81zM10 15.2V8.8l5.4 3.2-5.4 3.2z" />
+    </svg>
+  );
+}
+
+function OrangeStarburstGlyph({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.4"
+      strokeLinecap="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M12 3v18M3 12h18M5.64 5.64l12.72 12.72M18.36 5.64 5.64 18.36" />
+    </svg>
+  );
+}
+
+function MarvellaHeroPreview({
+  theme,
+  onToggleTheme,
+}: {
+  theme: "light" | "dark";
+  onToggleTheme?: (e: React.MouseEvent<HTMLElement>) => void;
+}) {
+  const isDark = theme === "dark";
+  const prefersReducedMotion = useReducedMotion();
+  const imgRefs = useRef<(HTMLImageElement | null)[]>([]);
+
+  useEffect(() => {
+    if (prefersReducedMotion || MARVELLA_MODEL_IMAGES.length <= 1) return;
+
+    let rafId = 0;
+    let currentIdx = 0;
+    let lastSwap = 0;
+    const lastIdx = MARVELLA_MODEL_IMAGES.length - 1;
+
+    const tick = (now: number) => {
+      if (now - lastSwap >= 360) {
+        lastSwap = now;
+        const next = currentIdx + 1;
+
+        const prevEl = imgRefs.current[currentIdx];
+        const nextEl = imgRefs.current[next];
+        if (prevEl) prevEl.style.opacity = "0";
+        if (nextEl) nextEl.style.opacity = "1";
+        currentIdx = next;
+
+        if (currentIdx >= lastIdx) {
+          return;
+        }
+      }
+
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [prefersReducedMotion]);
+
+  return (
+    <div
+      className={cn(
+        "not-prose w-full transition-colors duration-300",
+        isDark ? "bg-[#0D0D0D] text-zinc-100" : "bg-[#F3F3F1] text-zinc-950",
+      )}
+    >
+      <div
+        className={cn(
+          "@container relative mx-auto w-full max-w-[1020px] overflow-hidden",
+          "min-h-[540px] @2xl:min-h-[560px] @4xl:min-h-[580px] flex flex-col justify-between",
+        )}
+      >
+      {/* Subtle Architectural Vertical Dashed Grid Lines */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[1]"
+      >
+        {[
+          { pos: "left-5 @md:left-8 @4xl:left-10", mobileHidden: false },
+          { pos: "left-[34%]", mobileHidden: true },
+          { pos: "left-[71%]", mobileHidden: true },
+        ].map((line, idx) => (
+          <span
+            key={idx}
+            className={cn(
+              "absolute inset-y-0 w-[1px]",
+              line.pos,
+              line.mobileHidden && "hidden @3xl:block",
+            )}
+            style={{
+              backgroundImage: isDark
+                ? "repeating-linear-gradient(to bottom, rgba(255,255,255,0.035) 0px, rgba(255,255,255,0.035) 7px, transparent 7px, transparent 13px)"
+                : "repeating-linear-gradient(to bottom, rgba(0,0,0,0.035) 0px, rgba(0,0,0,0.035) 7px, transparent 7px, transparent 13px)",
+            }}
+          />
+        ))}
+      </div>
+
+      {/* Top Editorial Header */}
+      <header className="relative z-20 flex items-start justify-between px-5 pt-5 @md:px-8 @md:pt-6 @4xl:px-10 @4xl:pt-7">
+        {/* Top Left: Contact Info */}
+        <div className="pl-2 text-[10.5px] @2xl:text-[11px] leading-[1.45] text-zinc-600 dark:text-zinc-400">
+          <a
+            href="mailto:info@marvella.com"
+            onClick={(e) => e.preventDefault()}
+            className="block hover:text-zinc-950 dark:hover:text-white transition-colors"
+          >
+            info@marvella.com
+          </a>
+          <span>(+12) 808 130 1190</span>
+        </div>
+
+        {/* Top Center: Brand Wordmark */}
+        <a
+          href="#home"
+          onClick={(e) => e.preventDefault()}
+          className={cn(
+            "text-[17px] @2xl:text-[19px] font-normal tracking-[-0.02em]",
+            isDark ? "text-white" : "text-zinc-950",
+          )}
+        >
+          marvella.
+        </a>
+
+        {/* Top Right: Social Icons + Follow us + Theme Toggle */}
+        <div className="flex items-center gap-2 @2xl:gap-2.5">
+          {onToggleTheme && (
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+              className={cn(
+                "h-7 w-7 rounded-full border flex items-center justify-center transition-colors",
+                isDark
+                  ? "border-white/20 text-zinc-300 hover:bg-white/10"
+                  : "border-zinc-400/70 text-zinc-700 hover:bg-zinc-900/5",
+              )}
+            >
+              {isDark ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
+            </button>
+          )}
+
+          <div className="flex items-center gap-1.5">
+            <a
+              href="#instagram"
+              onClick={(e) => e.preventDefault()}
+              aria-label="Instagram"
+              className={cn(
+                "h-7 w-7 rounded-full border flex items-center justify-center transition-colors",
+                isDark
+                  ? "border-white/25 text-zinc-200 hover:bg-white/10"
+                  : "border-zinc-400/75 text-zinc-800 hover:bg-zinc-900/5",
+              )}
+            >
+              <InstagramOutlineGlyph className="h-3.5 w-3.5" />
+            </a>
+            <a
+              href="#x"
+              onClick={(e) => e.preventDefault()}
+              aria-label="X"
+              className={cn(
+                "h-7 w-7 rounded-full border flex items-center justify-center transition-colors",
+                isDark
+                  ? "border-white/25 text-zinc-200 hover:bg-white/10"
+                  : "border-zinc-400/75 text-zinc-800 hover:bg-zinc-900/5",
+              )}
+            >
+              <XOutlineGlyph className="h-3 w-3" />
+            </a>
+            <a
+              href="#youtube"
+              onClick={(e) => e.preventDefault()}
+              aria-label="YouTube"
+              className={cn(
+                "h-7 w-7 rounded-full border flex items-center justify-center transition-colors",
+                isDark
+                  ? "border-white/25 text-zinc-200 hover:bg-white/10"
+                  : "border-zinc-400/75 text-zinc-800 hover:bg-zinc-900/5",
+              )}
+            >
+              <YouTubeOutlineGlyph className="h-3.5 w-3.5" />
+            </a>
+          </div>
+
+          <span className="hidden @md:inline text-[11px] font-medium text-zinc-700 dark:text-zinc-300 ml-0.5">
+            Follow us
+          </span>
+        </div>
+      </header>
+
+      {/* Main Editorial Stage */}
+      <div className="relative flex-1 flex flex-col justify-between px-5 pb-0 @3xl:pb-5 pt-4 @md:px-8 @4xl:px-10 @4xl:pb-7">
+        {/* Top-Right [SCROLL DOWN] Tag aligned after the 71% dashed line */}
+        <div className="relative z-20 flex items-center justify-end">
+          <div className="w-auto @3xl:w-[27%] @3xl:pl-3 @4xl:pl-4">
+            <span className="text-[10px] font-medium tracking-[0.04em] uppercase text-zinc-500 dark:text-zinc-400">
+              [SCROLL DOWN]
+            </span>
+          </div>
+        </div>
+
+        {/* Oversized Background Display Typography (Behind model on all screen sizes) */}
+        <div
+          aria-hidden="true"
+          className="absolute bottom-[170px] @md:bottom-[155px] inset-x-5 @md:inset-x-8 @3xl:static @3xl:inset-auto z-0 @3xl:mt-2 select-none pointer-events-none"
+        >
+          <div
+            className={cn(
+              "w-full text-right whitespace-nowrap pr-2.5 @md:pr-[30px] @3xl:pr-10",
+              "text-[11.2cqw] @md:text-[11.8cqw] @3xl:text-[122px]",
+              "font-medium leading-[0.86] tracking-[-0.055em]",
+              isDark ? "text-white" : "text-zinc-950",
+            )}
+          >
+            <div>
+              <span className="inline-block mr-4 @md:mr-10 @3xl:mr-[60px]">where</span>
+              <span>- a style</span>
+            </div>
+            <div className="mt-1">moment</div>
+          </div>
+        </div>
+
+        {/* Mobile/Tablet Editorial Info Strip (< @3xl) */}
+        <div className="relative z-20 @3xl:hidden mt-4 grid grid-cols-2 gap-4 items-start">
+          <div className="flex flex-col gap-2.5">
+            <div className="flex items-center -space-x-2">
+              {MARVELLA_AVATARS.map((avatar) => (
+                <img
+                  key={avatar.name}
+                  src={avatar.src}
+                  alt={avatar.name}
+                  className={cn(
+                    "h-7 w-7 rounded-full object-cover ring-2",
+                    isDark ? "ring-[#0D0D0D]" : "ring-[#F3F3F1]",
+                  )}
+                />
+              ))}
+              <button
+                type="button"
+                aria-label="Quick add"
+                className={cn(
+                  "relative z-10 h-7 w-7 rounded-full bg-[#F97316] text-white flex items-center justify-center ring-2 shadow-sm cursor-pointer",
+                  isDark ? "ring-[#0D0D0D]" : "ring-[#F3F3F1]",
+                )}
+              >
+                <Plus className="h-3.5 w-3.5" />
+              </button>
+            </div>
+            <p className="m-0 text-[10.5px] leading-[1.45] text-zinc-700 dark:text-zinc-300">
+              From everyday essentials to statement pieces, curated to celebrate
+              your style.
+            </p>
+          </div>
+
+          <div className="flex flex-col items-end text-right gap-2">
+            <div>
+              <div
+                className={cn(
+                  "text-[24px] font-normal tracking-[-0.03em] leading-none",
+                  isDark ? "text-white" : "text-zinc-950",
+                )}
+              >
+                320K
+              </div>
+              <span className="text-[8.5px] font-medium tracking-[0.06em] uppercase text-zinc-500 dark:text-zinc-400">
+                INFLUENCED PEOPLE
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* Central Editorial Model Reel (Bottom-anchored on all sizes) */}
+        <div className="pointer-events-none relative mt-auto pt-3 @3xl:pt-0 @3xl:absolute @3xl:bottom-0 @3xl:left-1/2 @3xl:-translate-x-1/2 z-10 flex justify-center">
+          <div
+            className={cn(
+              "relative overflow-hidden",
+              "h-[270px] @md:h-[330px] @3xl:h-[420px] @5xl:h-[465px]",
+              "w-[230px] @md:w-[280px] @3xl:w-[350px] @5xl:w-[390px]",
+            )}
+          >
+            {MARVELLA_MODEL_IMAGES.map((src, idx) => (
+              <img
+                key={`${idx}-${src}`}
+                ref={(el) => {
+                  imgRefs.current[idx] = el;
+                }}
+                src={src}
+                alt={idx === 0 ? "Marvella streetwear fashion model" : ""}
+                aria-hidden={idx !== 0}
+                loading="eager"
+                decoding="sync"
+                style={{ opacity: idx === 0 ? 1 : 0 }}
+                className="absolute inset-0 h-full w-full object-contain object-bottom"
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* Mobile & md Bottom-Left // FASHION & [©2026] (< @3xl) */}
+        <div className="@3xl:hidden absolute bottom-5 left-5 @md:left-8 z-20 flex flex-col gap-1.5">
+          <span className="text-[9.5px] font-medium tracking-[0.06em] uppercase text-zinc-500 dark:text-zinc-400">
+            // FASHION
+          </span>
+          <div className="flex items-center gap-2">
+            <span className="text-[9.5px] font-medium text-zinc-500 dark:text-zinc-400">
+              [©2026]
+            </span>
+            <OrangeStarburstGlyph className="h-4 w-4 text-[#F97316]" />
+          </div>
+        </div>
+
+        {/* Floating Chamfered [CHECK] CTA Card */}
+        <motion.button
+          type="button"
+          initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.92 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.45, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+          aria-label="Check collection"
+          style={{
+            clipPath:
+              "polygon(22% 0, 100% 0, 100% 78%, 78% 100%, 0 100%, 0 22%)",
+          }}
+          className={cn(
+            "group absolute right-5 @md:right-8 @3xl:right-[32%] @4xl:right-[33%] bottom-5 @3xl:bottom-12 z-20",
+            "h-[62px] w-[62px] @2xl:h-[74px] @2xl:w-[74px] @4xl:h-[82px] @4xl:w-[82px] flex flex-col items-center justify-center gap-1",
+            "shadow-[0_14px_32px_rgba(0,0,0,0.08)] transition-transform duration-300 hover:-translate-y-1 cursor-pointer",
+            isDark ? "bg-zinc-900 text-white" : "bg-white text-zinc-950",
+          )}
+        >
+          <ArrowUpRight className="h-4 w-4 @2xl:h-5 @2xl:w-5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          <span className="text-[8px] @2xl:text-[8.5px] font-medium tracking-[0.06em] uppercase opacity-75">
+            [CHECK]
+          </span>
+        </motion.button>
+
+        {/* Desktop Lower Left & Right Editorial Metadata + Copy (@3xl+) */}
+        <div className="hidden @3xl:flex relative z-20 mt-auto flex-row items-end justify-between gap-4 pt-3">
+          {/* Left Column: Avatar Stack + Orange +, [©2026], Orange Starburst, Editorial Copy */}
+          <div className="flex flex-col gap-4 w-[29%] max-w-[270px]">
+            <div className="flex items-center -space-x-2 pl-14">
+              {MARVELLA_AVATARS.map((avatar) => (
+                <img
+                  key={avatar.name}
+                  src={avatar.src}
+                  alt={avatar.name}
+                  className={cn(
+                    "h-8 w-8 rounded-full object-cover ring-2",
+                    isDark ? "ring-[#0D0D0D]" : "ring-[#F3F3F1]",
+                  )}
+                />
+              ))}
+              <button
+                type="button"
+                aria-label="Quick add"
+                className={cn(
+                  "relative z-10 h-8 w-8 rounded-full bg-[#F97316] text-white flex items-center justify-center ring-2 shadow-sm hover:scale-105 transition-transform cursor-pointer",
+                  isDark ? "ring-[#0D0D0D]" : "ring-[#F3F3F1]",
+                )}
+              >
+                <Plus className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="flex items-center justify-between pl-2 pr-2">
+              <span className="text-[10px] font-medium tracking-wide text-zinc-500 dark:text-zinc-400">
+                [©2026]
+              </span>
+              <OrangeStarburstGlyph className="h-5 w-5 text-[#F97316]" />
+            </div>
+
+            <p className="m-0 pl-12 text-[11px] leading-[1.5] text-zinc-700 dark:text-zinc-300">
+              From everyday essentials to statement pieces, our curated
+              collection is designed to celebrate your style, wherever life
+              takes you.
+            </p>
+          </div>
+
+          {/* Right Column: // FASHION, 320K INFLUENCED PEOPLE, Bottom Caption */}
+          <div className="flex flex-col items-end gap-4 w-[27%]">
+            <div className="flex flex-col w-full items-start pl-3 @4xl:pl-4">
+              <span className="text-[10px] font-medium tracking-[0.06em] uppercase text-zinc-500 dark:text-zinc-400 self-end mb-2 pr-10">
+                // FASHION
+              </span>
+              <div
+                className={cn(
+                  "text-[34px] font-normal tracking-[-0.03em] leading-none",
+                  isDark ? "text-white" : "text-zinc-950",
+                )}
+              >
+                320K
+              </div>
+              <span className="text-[9px] font-medium tracking-[0.06em] uppercase text-zinc-500 dark:text-zinc-400 mt-1 text-left">
+                INFLUENCED PEOPLE
+              </span>
+            </div>
+
+            <p className="m-0 text-[11px] leading-[1.45] text-zinc-700 dark:text-zinc-300 text-right max-w-[160px]">
+              Step into effortless elegance with Marvella
+            </p>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+  );
+}
+
+const MARVELLA_PAGES: TemplatePreviewTab[] = [
+  {
+    id: "home",
+    label: "Home",
+    path: "/",
+    render: (theme, onToggleTheme) => (
+      <MarvellaHeroPreview theme={theme} onToggleTheme={onToggleTheme} />
+    ),
+  },
+];
+
+export function MarvellaTemplateView() {
+  return (
+    <TemplatePage
+      category="Fashion & Editorial"
+      tier="Free"
+      isNew
+      title="Marvella"
+      description="An editorial fashion and streetwear hero template built on a 4-column dashed architectural grid with oversized background typography, layered studio portrait, orange micro-accents, and a chamfered [CHECK] CTA."
+      demoDomain="https://marvella.avaraui.com"
+      defaultFont={{
+        className: cn(inter.className, dmSans.className),
+        fontFamily: inter.style.fontFamily,
+        headingFontFamily: dmSans.style.fontFamily,
+      }}
+      pages={MARVELLA_PAGES}
+      whatYouGet={{
+        description:
+          "The full source code of the Marvella hero template in the preview, built as a clean Next.js project you can customize and deploy.",
+        techStack: [
+          { name: "Next.js", version: "16", iconKey: "nextjs" },
+          { name: "React", version: "19", iconKey: "react" },
+          { name: "Tailwind CSS", version: "v4", iconKey: "tailwind" },
+          { name: "TypeScript", iconKey: "typescript" },
+          { name: "Motion", iconKey: "motion" },
+          { name: "MDX", iconKey: "mdx" },
+        ],
+        features: [
+          "4-column dashed architectural grid with Swiss editorial spacing",
+          "Top bar with contact info, centered marvella. wordmark, and circular social icons",
+          "Oversized layered background display typography behind a studio portrait",
+          "Orange circular + and starburst micro-accents with 320K social proof metric",
+          "Floating chamfered-corner [CHECK] action card in light and dark themes",
+        ],
+      }}
+      pagesOverview={{
+        subtitle:
+          "A high-fashion editorial hero layout designed for both light and dark themes.",
+        items: [
+          {
+            id: "home",
+            number: "01",
+            path: "/#header",
+            title: "Editorial Top Bar",
+            description:
+              "Contact details on the left, lowercase marvella. wordmark in the center, and circular social links on the right.",
+          },
+          {
+            id: "home",
+            number: "02",
+            path: "/#hero",
+            title: "Layered Portrait & Typography",
+            description:
+              "Oversized tight-tracked display headline layered behind a studio streetwear portrait.",
+          },
+          {
+            id: "home",
+            number: "03",
+            path: "/#highlights",
+            title: "Metrics & Chamfered CTA",
+            description:
+              "Orange micro-accents, 320K influenced people stat, and floating corner-cut [CHECK] action card.",
+          },
+        ],
+      }}
+      pricingSection={{
+        subtitle:
+          "Both are one payment, with every update to this template included.",
+        options: [
+          {
+            label: "This template",
+            badge: "Single license",
+            price: "$80",
+            description:
+              "The Marvella template on its own, ready to customize and deploy.",
+            features: [
+              "Full Next.js 16 & React 19 source code",
+              "Editorial dashed-grid hero in light & dark themes",
+              "Commercial license for unlimited projects",
+              "Lifetime updates for this template",
+            ],
+            ctaLabel: "Buy for $80",
+          },
+          {
+            label: "All Access",
+            badge: "Best value",
+            price: "$120",
+            description:
+              "This template, every template to come, and every Pro block and component.",
+            features: [
+              "Everything in This template",
+              "Every future website template included",
+              "All Pro UI components & marketing blocks",
+              "Priority support & early-access drops",
+              "Unlimited commercial & client projects",
+            ],
+            ctaLabel: "Get All Access",
+            featured: true,
+          },
+        ],
+      }}
+      afterYouBuy={{
+        subtitle:
+          "You're taken to your downloads right after checkout. Come back any time with the email you bought with.",
+        steps: [
+          "Download the zip and unpack it.",
+          "Install and start it (Node.js 20.9 or newer).",
+          <span key="step-3">
+            Customize your brand in{" "}
+            <code className="rounded bg-foreground/[0.06] px-1.5 py-0.5 font-mono text-[12px] text-foreground">
+              lib/site.ts
+            </code>{" "}
+            and copy in{" "}
+            <code className="rounded bg-foreground/[0.06] px-1.5 py-0.5 font-mono text-[12px] text-foreground">
+              content/
+            </code>
+            .
+          </span>,
+        ],
+        terminalCommand: "npm install\nnpm run dev",
+      }}
+    />
+  );
+}
