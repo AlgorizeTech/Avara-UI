@@ -37,6 +37,7 @@ export const sandboxNames = [
   "carousel",
   "cart",
   "cascade-carousel",
+  "cash-calendar",
   "chart",
   "chat-bubble",
   "chat",

@@ -42,6 +42,7 @@ export const sandboxRegistry: Record<string, LazyExoticComponent<ComponentType<a
   "carousel": lazyRetry(() => import("./demos/carousel-demo")),
   "cart": lazyRetry(() => import("./demos/cart-demo")),
   "cascade-carousel": lazyRetry(() => import("./demos/cascade-carousel-demo")),
+  "cash-calendar": lazyRetry(() => import("./demos/cash-calendar-demo")),
   "chart": lazyRetry(() => import("./demos/chart-demo")),
   "chat-bubble": lazyRetry(() => import("./demos/chat-bubble-demo")),
   "chat": lazyRetry(() => import("./demos/chat-demo")),

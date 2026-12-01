@@ -237,8 +237,11 @@ export function useHoverPill<C extends HTMLElement = HTMLElement>() {
     if (host && item.offsetParent !== host) {
       const a = item.getBoundingClientRect();
       const b = host.getBoundingClientRect();
-      x = a.left - b.left - host.clientLeft + host.scrollLeft;
-      y = a.top - b.top - host.clientTop + host.scrollTop;
+      // Rects are in screen pixels, offsets in layout pixels. They differ inside a
+      // scaled ancestor (a zoomed preview, a device frame), so divide the scale out.
+      const scale = host.offsetWidth ? b.width / host.offsetWidth : 1;
+      x = (a.left - b.left) / scale - host.clientLeft + host.scrollLeft;
+      y = (a.top - b.top) / scale - host.clientTop + host.scrollTop;
     }
     pill.style.transform = `translate(${x}px, ${y}px)`;
     pill.style.width = `${item.offsetWidth}px`;

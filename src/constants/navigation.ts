@@ -147,6 +147,13 @@ const rawNavigation: NavigationItem[] = [
       { label: "Breadcrumb", slug: "breadcrumb", badge: "Updated", updatedOn: "2026-11-22" },
       { label: "Buttons", slug: "button" },
       { label: "Calendar", slug: "calendar" },
+      {
+        label: "Cash Calendar",
+        slug: "cash-calendar",
+        badge: "New",
+        addedOn: "2026-12-01",
+        keywords: ["cash calendar", "sales calendar", "revenue", "receivables", "advance", "due", "payments", "invoices", "cash flow"],
+      },
       { label: "Card", slug: "card", badge: "New" },
       {
         label: "Card Stack",

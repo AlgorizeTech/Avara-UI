@@ -44,7 +44,7 @@ export const COMPONENT_TYPES = {
 		description: "Fields, pickers and multi-step flows for collecting input.",
 		icon: TextCursorInput,
 		kind: "ui",
-		slugs: ["input", "form", "select", "otp-input", "date-picker", "range-date-picker", "calendar", "booking-card", "color-picker", "file-upload", "half-stars", "stepper", "split-stepper", "split-scroll-stepper", "wizard"],
+		slugs: ["input", "form", "select", "otp-input", "date-picker", "range-date-picker", "calendar", "cash-calendar", "booking-card", "color-picker", "file-upload", "half-stars", "stepper", "split-stepper", "split-scroll-stepper", "wizard"],
 	},
 	navigation: {
 		label: "Navigation & Menus",
