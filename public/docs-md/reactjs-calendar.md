@@ -60,62 +60,6 @@ export default function TeamCalendar() {
 }
 ```
 
-## Minimal
-
-- Set `variant="minimal"` to drop the card chrome so the dashboard sits flush in your own layout.
-
-```tsx
-import { CalendarDashboard } from "@/components/custom/blocks/Calendar";
-
-const y = new Date().getFullYear();
-const m = new Date().getMonth() + 1;
-const events = {
-  [`${y}-${m}-2`]: ["pentest", "kickoff"],
-  [`${y}-${m}-10`]: ["pentest", "kickoff"],
-  [`${y}-${m}-15`]: ["pentest", "kickoff"],
-  [`${y}-${m}-24`]: ["kickoff", "pentest"],
-};
-
-export default function EmbeddedCalendar() {
-  // "minimal" drops the card chrome so the dashboard sits flush inside your page.
-  return <CalendarDashboard variant="minimal" mockEvents={events} />;
-}
-```
-
-## Glass
-
-- Set `variant="glass"` to go translucent — intended to sit on a coloured or photographic surface.
-
-```tsx
-import { CalendarDashboard } from "@/components/custom/blocks/Calendar";
-
-const y = new Date().getFullYear();
-const m = new Date().getMonth() + 1;
-const events = {
-  [`${y}-${m}-2`]: ["pentest", "kickoff"],
-  [`${y}-${m}-10`]: ["pentest", "kickoff"],
-  [`${y}-${m}-15`]: ["pentest", "kickoff"],
-  [`${y}-${m}-24`]: ["kickoff", "pentest"],
-};
-
-export default function GlassCalendar() {
-  // "glass" is translucent — intended to sit on a background image or rich
-  // pattern. The photo frames it from md up; on phones the card fills the
-  // frame and the photo shows through it instead.
-  return (
-    <div
-      className="overflow-hidden rounded-2xl bg-cover bg-center md:p-8"
-      style={{
-        backgroundImage:
-          "linear-gradient(rgba(0, 0, 0, 0.48), rgba(0, 0, 0, 0.52)), url('https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg')",
-      }}
-    >
-      <CalendarDashboard variant="glass" mockEvents={events} />
-    </div>
-  );
-}
-```
-
 ## Liquid Glass
 
 - Set `variant="liquid-glass"` for an authentic physical fluid glass distortion effect with layered refraction filters and specular bevels.
@@ -132,6 +76,13 @@ const events = {
   [`${y}-${m}-24`]: ["kickoff", "pentest"],
 };
 
+const notes = {
+  [`${y}-${m}-10`]: [
+    { title: "Send the NDA", description: "Needed before the call.", time: "11:00", type: "urgent" },
+    { title: "Kick-off agenda", time: "09:30", type: "reminder" },
+  ],
+};
+
 export default function LiquidGlassCalendar() {
   return (
     <div
@@ -142,7 +93,12 @@ export default function LiquidGlassCalendar() {
       }}
     >
       <LiquidGlassSvgFilter />
-      <CalendarDashboard variant="liquid-glass" mockEvents={events} />
+      <CalendarDashboard
+        variant="liquid-glass"
+        showNotes
+        mockEvents={events}
+        mockNotes={notes}
+      />
     </div>
   );
 }
@@ -177,11 +133,11 @@ export default function LiquidGlassCalendar() {
 - Keep `mockEvents` outside the component or memoised. A new object on every render re-seeds the events and discards what the user added
 - `className` is applied to the outer element, so you can cap its width there. Its default look is a white card on a soft shadow, so give it a stone ground such as `bg-[#F5F5F4]` to make the shadow read
 
-**Ask before you pick.** This page has 4 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+**Ask before you pick.** This page has 2 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
 
-All 4 options as live previews: https://avaraui.com/view/calendar
+All 2 options as live previews: https://avaraui.com/view/calendar
 
-**When to use it.** A calendar dashboard with built-in event management, filtering, Month, Week and Day views and animated popover modals, in four looks: the default card, a flush minimal one, frosted glass and liquid glass.
+**When to use it.** A calendar dashboard with built-in event management, filtering, Month, Week and Day views and animated popover modals, in two looks: the default card and liquid glass.
 
 **When to use something else:**
 
@@ -189,11 +145,11 @@ All 4 options as live previews: https://avaraui.com/view/calendar
 
 **Gotchas:**
 
-- All four are looks of the one `calendar` item: install it once and set `variant` from the index.
+- Both are looks of the one `calendar` item: install it once and set `variant` from the index.
 - Event seed data is keyed `"YYYY-M-D"` with un-padded month and day.
-- `glass` and `liquid-glass` are meant to sit on a coloured or photographic surface.
+- `liquid-glass` is meant to sit on a coloured or photographic surface.
 
-### The 4 variants
+### The 2 variants
 
 1. **Default** (`default`): The full dashboard in its own card, with the accent colour on active states, buttons and focus rings.
    - Live: https://avaraui.com/view/calendar/default
@@ -203,23 +159,7 @@ All 4 options as live previews: https://avaraui.com/view/calendar
    - Install: `npx shadcn@latest add @avara-ui/calendar`
    - Set these props: `{"variant":"default"}`
    - Docs: https://avaraui.com/docs/nextjs/calendar#calendar-dashboard
-2. **Minimal** (`minimal`): Drops the card chrome so the dashboard sits flush in your own layout.
-   - Live: https://avaraui.com/view/calendar/minimal
-   - Best for: a calendar embedded in a page or panel that already has its own frame
-   - Avoid if: you want it to read as a self-contained card
-   - Traits: no card chrome
-   - Install: `npx shadcn@latest add @avara-ui/calendar`
-   - Set these props: `{"variant":"minimal"}`
-   - Docs: https://avaraui.com/docs/nextjs/calendar#minimal
-3. **Glass** (`glass`): Translucent, for a coloured or photographic surface.
-   - Live: https://avaraui.com/view/calendar/glass
-   - Best for: a calendar over a colourful or photographic background
-   - Avoid if: the background is plain
-   - Traits: translucent
-   - Install: `npx shadcn@latest add @avara-ui/calendar`
-   - Set these props: `{"variant":"glass"}`
-   - Docs: https://avaraui.com/docs/nextjs/calendar#glass
-4. **Liquid glass** (`liquid-glass`): A physical fluid-glass distortion with layered refraction filters and specular bevels.
+2. **Liquid glass** (`liquid-glass`): A physical fluid-glass distortion with layered refraction filters and specular bevels.
    - Live: https://avaraui.com/view/calendar/liquid-glass
    - Best for: a showpiece calendar over rich imagery
    - Avoid if: you want a restrained look or a plain background

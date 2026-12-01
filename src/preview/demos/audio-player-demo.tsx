@@ -20,7 +20,7 @@ export default function AudioPlayerDemo({
       style={{ "--theme-color": color.startsWith("#") ? color : `var(--${color},var(--primary))` } as React.CSSProperties}
       className="w-full"
     >
-      <div className="mx-auto w-full max-w-4xl rounded-3xl bg-[#F5F5F4] p-4 sm:p-6 md:p-8 dark:bg-transparent">
+      <div className="mx-auto w-full max-w-4xl p-4 sm:p-6 md:p-8">
         <AudioPlayer
           variant={variant}
           enableGlow={enableGlow}

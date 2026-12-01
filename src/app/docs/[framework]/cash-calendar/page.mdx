@@ -55,6 +55,7 @@ export default function EuroCalendar({ entries }) {
   examples={[
     {
       title: "Cash calendar",
+      ground: "stone",
       description: "Click a day to see its entries, or the plus to add one. Click an entry to edit it.",
       propNotes: [
         {
@@ -78,6 +79,7 @@ export default function EuroCalendar({ entries }) {
     },
     {
       title: "Currency and week start",
+      ground: "stone",
       propNotes: [
         {
           lead: "Set",
@@ -98,13 +100,13 @@ export default function EuroCalendar({ entries }) {
 
 ## About Shadcn Cash Calendar
 
-**What it is.** `CashCalendar` shows where money lands across a month. Each day tile carries the day's total and the faces of the customers behind it. Days that hold mostly sales are plain and ticked, days that hold mostly dues are tinted deeper the more is owed, and the busiest day is filled orange. A switch above the grid narrows everything to sales or dues.
+**What it is.** `CashCalendar` shows where money lands across a month. Each day tile lists its sales and its dues, each behind a green or red dot, with the faces of the customers behind them. A day of only sales is soft green, only dues soft red, and a mixed day blends the two in the ratio of the amounts. Empty days are light gray and the busiest day is filled orange. A switch above the grid narrows everything to sales or dues.
 
-**Sales and dues.** A **sale** is money billed and collected. A **due** is a balance still to be collected. The side cards total the month in a dot-matrix figure with a bar per week, and list the dues still to come.
+**Sales and dues.** A **sale** is money billed and collected. A **due** is a balance still to be collected. The sidebar totals the month in a dot-matrix figure with a bar per week, then lists the customers behind sales or dues on a tab, four at a time (three on a phone) with a "View +n more" button for the rest.
 
-**Adding entries.** The entry form is a modal where most things are picked: the type, the day, a customer from the suggestions or the frequent customers, an amount preset and a note preset. A new customer takes a face from the preset set, an uploaded photo, or coloured initials.
+**Adding entries.** The entry form is a short modal with no labels: the fields name themselves. The day comes from a <DocLink to="date-picker">Date Picker</DocLink>, and "Add entry" in the header opens it. Customer and note suggestions appear once you start typing. A new customer starts with a drawn male face; click it to pick the female face or add an image. The note stays hidden behind an "Add a note" button. The amount is a plain number like `50000`, which the calendar shows as `50k`, `1.25m` or `2b`, with at most two decimals and a trailing `…` when digits were cut.
 
-**How it is built.** It is a client component that needs only <DocLink to="toggle-group">Toggle Group</DocLink> and the shared animated icons. Entries live in its own state, seeded once from `defaultEntries`. The layout follows the width of its own container, so the side cards sit beside the grid when there is room and drop below it on a phone.
+**How it is built.** It is a client component that needs only the <DocLink to="date-picker">Date Picker</DocLink> and the shared animated icons. Its tabs and Today control match the <DocLink to="calendar">Calendar</DocLink>. Entries live in its own state, seeded once from `defaultEntries`. The layout follows the width of its own container, so the sidebar sits beside the grid when there is room and becomes a drawer behind a menu button on a phone.
 
 **When to use it.** Use it for a sales, invoicing or collections view. To schedule meetings and events, use <DocLink to="calendar">Calendar</DocLink>.
 
@@ -127,9 +129,9 @@ export default function EuroCalendar({ entries }) {
 - Entries are `{ id, date, type, party, amount, note?, avatar? }`. `date` is a zero-padded local `"YYYY-MM-DD"`, `type` is `"sales" | "due"` and `amount` is a plain number in major units (`1200`, not cents)
 - `defaultEntries` only seeds the first render. Added, edited and removed entries live in component state and are reported through `onEntriesChange`. Keep the seed array outside the component or memoised
 - `users` is a list of `{ name, avatar? }` the form suggests. Customers already in the entries are suggested too, so `users` only needs the ones with no entry yet. Photos are URLs or data URLs; an uploaded photo is shrunk to 160px and kept as a data URL
-- Amounts and dates are formatted with `Intl`, using `currency` (ISO 4217) and `locale`. The dot-matrix total draws `$`, `€` and `£` as symbols and leaves any other symbol out of the dots. Pass `today` (a `Date` or `"YYYY-MM-DD"`) when server and client may disagree about the date
+- Amounts and dates are formatted with `Intl`, using `currency` (ISO 4217) and `locale`. The dot-matrix total draws `$`, `€` and `£` as symbols and leaves any other symbol out of the dots. Pass `today` (a `Date` or `"YYYY-MM-DD"`) when server and client may disagree about the date. Buttons are black in light mode and white in dark mode until `color` is set to any CSS colour
 - The figure on a tile is the sum of sales and dues for that day, not net cash
-- It sizes itself from its container: the side cards sit beside the grid from about 900px wide. Set it on a stone ground such as `bg-[#F5F5F4]` so the white cards' shadows read
+- It sizes itself from its container: the sidebar sits beside the grid from about 900px wide and is a drawer below that. Set it on a stone ground such as `bg-[#F5F5F4]` so the white cards' shadows read
 - The entry form renders into `document.body` so it covers the page
 
 </AgentBrief>
@@ -190,10 +192,16 @@ export default function EuroCalendar({ entries }) {
         <td>Treats this day as today. Pass it for stable server and test output.</td>
       </tr>
       <tr>
+        <td><code>color</code></td>
+        <td><code>string</code></td>
+        <td><code>"default"</code></td>
+        <td>Fill of the Add entry button and the form's buttons. The default is black in light mode and white in dark mode; pass any CSS colour to change it.</td>
+      </tr>
+      <tr>
         <td><code>title</code></td>
         <td><code>string</code></td>
         <td><code>"Cash calendar"</code></td>
-        <td>The heading above the grid.</td>
+        <td>The accessible name of the calendar. It is not shown.</td>
       </tr>
       <tr>
         <td><code>className</code></td>
@@ -209,7 +217,6 @@ export default function EuroCalendar({ entries }) {
 
 - Use <DocLink to="calendar">Calendar</DocLink> for meetings and events rather than money.
 - Use <DocLink to="chart">Chart</DocLink> beside it for a trend over several months.
-- Use <DocLink to="toggle-group">Toggle Group</DocLink> on its own for other view switches.
 
 ## What do sales and due mean in CashCalendar?
 
@@ -221,7 +228,7 @@ Nowhere on their own. Entries live in React state, seeded from `defaultEntries`.
 
 ## Can customers have photos in CashCalendar?
 
-Yes. Give a `CashUser` or a `CashEntry` an `avatar` URL and the customer shows that photo on the tiles, in the day popover and in the form. Without one they show as coloured initials. In the form a new customer can take one of six preset faces, an uploaded photo or initials.
+Yes. Give a `CashUser` or a `CashEntry` an `avatar` URL and the customer shows that photo on the tiles, in the day popover and in the form. Without one they show as coloured initials. In the form a new customer starts with a drawn face, which can be swapped for the female face or an uploaded photo.
 
 ## Why does CashCalendar show a different day on the server and the client?
 

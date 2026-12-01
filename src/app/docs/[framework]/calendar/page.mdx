@@ -37,50 +37,6 @@ export default function TeamCalendar() {
   return <CalendarDashboard showNotes mockEvents={events} mockNotes={notes} />;
 }`;
 
-export const usageMinimal = `import { CalendarDashboard } from "@/components/custom/blocks/Calendar";
-
-const y = new Date().getFullYear();
-const m = new Date().getMonth() + 1;
-const events = {
-  [\`\${y}-\${m}-2\`]: ["pentest", "kickoff"],
-  [\`\${y}-\${m}-10\`]: ["pentest", "kickoff"],
-  [\`\${y}-\${m}-15\`]: ["pentest", "kickoff"],
-  [\`\${y}-\${m}-24\`]: ["kickoff", "pentest"],
-};
-
-export default function EmbeddedCalendar() {
-  // "minimal" drops the card chrome so the dashboard sits flush inside your page.
-  return <CalendarDashboard variant="minimal" mockEvents={events} />;
-}`;
-
-export const usageGlass = `import { CalendarDashboard } from "@/components/custom/blocks/Calendar";
-
-const y = new Date().getFullYear();
-const m = new Date().getMonth() + 1;
-const events = {
-  [\`\${y}-\${m}-2\`]: ["pentest", "kickoff"],
-  [\`\${y}-\${m}-10\`]: ["pentest", "kickoff"],
-  [\`\${y}-\${m}-15\`]: ["pentest", "kickoff"],
-  [\`\${y}-\${m}-24\`]: ["kickoff", "pentest"],
-};
-
-export default function GlassCalendar() {
-  // "glass" is translucent — intended to sit on a background image or rich
-  // pattern. The photo frames it from md up; on phones the card fills the
-  // frame and the photo shows through it instead.
-  return (
-    <div
-      className="overflow-hidden rounded-2xl bg-cover bg-center md:p-8"
-      style={{
-        backgroundImage:
-          "linear-gradient(rgba(0, 0, 0, 0.48), rgba(0, 0, 0, 0.52)), url('https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg')",
-      }}
-    >
-      <CalendarDashboard variant="glass" mockEvents={events} />
-    </div>
-  );
-}`;
-
 export const usageLiquidGlass = `import { CalendarDashboard, LiquidGlassSvgFilter } from "@/components/custom/blocks/Calendar";
 
 const y = new Date().getFullYear();
@@ -90,6 +46,13 @@ const events = {
   [\`\${y}-\${m}-10\`]: ["pentest", "kickoff"],
   [\`\${y}-\${m}-15\`]: ["pentest", "kickoff"],
   [\`\${y}-\${m}-24\`]: ["kickoff", "pentest"],
+};
+
+const notes = {
+  [\`\${y}-\${m}-10\`]: [
+    { title: "Send the NDA", description: "Needed before the call.", time: "11:00", type: "urgent" },
+    { title: "Kick-off agenda", time: "09:30", type: "reminder" },
+  ],
 };
 
 export default function LiquidGlassCalendar() {
@@ -102,7 +65,12 @@ export default function LiquidGlassCalendar() {
       }}
     >
       <LiquidGlassSvgFilter />
-      <CalendarDashboard variant="liquid-glass" mockEvents={events} />
+      <CalendarDashboard
+        variant="liquid-glass"
+        showNotes
+        mockEvents={events}
+        mockNotes={notes}
+      />
     </div>
   );
 }`;
@@ -116,6 +84,7 @@ export default function LiquidGlassCalendar() {
   examples={[
     {
       title: "Calendar dashboard",
+      ground: "stone",
       description: "Everything past the initial events and notes is internal state.",
       propNotes: [
         {
@@ -141,34 +110,6 @@ export default function LiquidGlassCalendar() {
       code: extractCode("src/components/custom/blocks/Calendar.tsx"),
     },
     {
-      title: "Minimal",
-      propNotes: [
-        {
-          lead: "Set",
-          prop: "variant",
-          value: '"minimal"',
-          effect:
-            "to drop the card chrome so the dashboard sits flush in your own layout.",
-        },
-      ],
-      props: { variant: "minimal" },
-      usage: usageMinimal,
-    },
-    {
-      title: "Glass",
-      propNotes: [
-        {
-          lead: "Set",
-          prop: "variant",
-          value: '"glass"',
-          effect:
-            "to go translucent — intended to sit on a coloured or photographic surface.",
-        },
-      ],
-      props: { variant: "glass" },
-      usage: usageGlass,
-    },
-    {
       title: "Liquid Glass",
       propNotes: [
         {
@@ -179,7 +120,7 @@ export default function LiquidGlassCalendar() {
             "for an authentic physical fluid glass distortion effect with layered refraction filters and specular bevels.",
         },
       ],
-      props: { variant: "liquid-glass" },
+      props: { variant: "liquid-glass", showNotes: true },
       usage: usageLiquidGlass,
     },
   ]}

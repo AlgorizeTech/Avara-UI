@@ -12,22 +12,18 @@ import React, {
 import { createPortal } from "react-dom";
 import { cn } from "@/lib/utils";
 import { useHoverPill } from "@/lib/animate";
+import { accentForeground, resolveAccent } from "@/lib/accent";
 import {
-  CheckIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
   DownloadIcon,
-  EyeIcon,
+  MenuIcon,
   PlusIcon,
   Trash2Icon,
   UploadIcon,
-  UserPlusIcon,
   XIcon,
 } from "@/components/custom/ui/animated-icons";
-import {
-  ToggleGroup,
-  ToggleGroupItem,
-} from "@/components/custom/blocks/ToggleGroupBlock";
+import { DatePickerBlock } from "@/components/custom/blocks/DatePickerBlock";
 
 // ==========================================
 // TYPES
@@ -44,7 +40,7 @@ export type CashEntry = {
   party: string;
   amount: number;
   note?: string;
-  /** A photo URL or data URL. Without one, the customer shows as coloured initials. */
+  /** A photo URL or data URL. New entries get a drawn face; without one the customer shows as initials. */
   avatar?: string;
 };
 
@@ -66,6 +62,12 @@ export type CashCalendarProps = {
   weekStartsOn?: 0 | 1;
   /** Treat this day as today. Pass it for stable server and test output. */
   today?: Date | string;
+  /**
+   * Fill of the Add entry button and the entry form's buttons. `"default"` is black in light mode and
+   * white in dark mode; any CSS colour (`"#6366f1"`) or docs picker swatch name restyles them, with
+   * legible text picked to match.
+   */
+  color?: string;
   title?: string;
   className?: string;
 };
@@ -79,6 +81,8 @@ type CashDirectoryUser = CashUser & { count: number; total: number };
 // DESIGN TOKENS (DESIGN.md)
 // ==========================================
 const SOFT = "ease-[cubic-bezier(0.22,1,0.36,1)]";
+/** The filled buttons. `--cash-btn` and `--cash-btn-fg` are set from the `color` prop on the root and on the form. */
+const BTN_FILL = "bg-[var(--cash-btn)] text-[var(--cash-btn-fg)]";
 const FOCUS =
   "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 const TRAY =
@@ -87,30 +91,71 @@ const RAISED =
   "rounded-[1.75rem] bg-card ring-1 ring-[#F7F7F6] shadow-[0_24px_48px_-24px_rgb(0_0_0/0.28),0_1px_2px_rgb(0_0_0/0.04)] dark:ring-border/60";
 const WELL = "bg-[#F7F7F6] dark:bg-background/50";
 const PILL = "bg-foreground/[0.06]";
+/** The light gray track Calendar puts its tabs and nav on, with a card-coloured pill on it. */
+const TRACK = "bg-[#F7F7F6] dark:bg-background/50";
+const TRACK_PILL =
+  "bg-card shadow-[0_1px_2px_rgba(0,0,0,0.06),0_6px_14px_-6px_rgba(0,0,0,0.16)]";
+/** A button that sits in a surface: a soft gray well with a hover step. */
+const WELL_BUTTON =
+  "bg-[#F7F7F6] hover:bg-[#EFEFED] text-foreground dark:bg-background/50 dark:hover:bg-background/70";
 const TILE_RADIUS = "rounded-xl @2xl/cal:rounded-[1.15rem]";
 const PEAK = "bg-orange-600 text-white";
 
+/** Sales sage and due clay: muted enough to sit beside the violet primary, the gray wells and the orange peak. */
+const SALES_DOT = "bg-[#4FA37C]";
+const DUE_DOT = "bg-[#DB6A60]";
+
 const TYPES: { id: CashEntryType; label: string; hint: string; dot: string }[] = [
-  { id: "sales", label: "Sales", hint: "Billed and collected", dot: "bg-foreground" },
-  { id: "due", label: "Due", hint: "Still to be collected", dot: "bg-primary" },
+  { id: "sales", label: "Sales", hint: "Billed and collected", dot: SALES_DOT },
+  { id: "due", label: "Due", hint: "Still to be collected", dot: DUE_DOT },
 ];
+
+/** Soft tints a day tile is washed with: pale enough that the foreground text stays readable in both themes. */
+const TILE_TINT =
+  "[--cash-sales:#e4f0e8] [--cash-due:#f8e5e1] dark:[--cash-sales:rgb(79_163_124/0.2)] dark:[--cash-due:rgb(219_106_96/0.2)]";
+
+/** Sales green into due red, split where the amounts split: a day that is 70% sales is 70% green. */
+function tintOf(sales: number, due: number): string {
+  if (due <= 0) return "var(--cash-sales)";
+  if (sales <= 0) return "var(--cash-due)";
+  const share = (sales / (sales + due)) * 100;
+  const from = Math.max(0, share - 12);
+  const to = Math.min(100, share + 12);
+  return `linear-gradient(135deg, var(--cash-sales) ${from}%, var(--cash-due) ${to}%)`;
+}
 
 const TYPE_BY_ID = Object.fromEntries(TYPES.map((t) => [t.id, t])) as Record<
   CashEntryType,
   (typeof TYPES)[number]
 >;
 
-/** Faces a new customer can take besides initials or an upload. */
-const PRESET_AVATARS = [
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,h_120,c_fill/v1790145139/pexels-photo-1036623-1790145143487.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,h_120,c_fill/v1790145142/pexels-photo-2043590-1790145143488.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,h_120,c_fill/v1790145139/pexels-photo-1587009-1790145143488.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,h_120,c_fill/v1790145139/pexels-photo-3775534-1790145143488.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,h_120,c_fill/v1790082180/pexels-photo-1520760-1790082180553.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,h_120,c_fill/v1790145141/pexels-photo-6311475-1790145143489.jpg",
-];
+type FacePalette = { bg: string; skin: string; hair: string; shirt: string };
 
-const AMOUNT_PRESETS = [500, 1000, 2500, 5000, 10000, 25000];
+const MALE_FACE: FacePalette = { bg: "#DCE6F5", skin: "#F1C9A5", hair: "#2B2118", shirt: "#3F5E9A" };
+const FEMALE_FACE: FacePalette = { bg: "#F8DDE4", skin: "#F4D3B8", hair: "#6B3F24", shirt: "#C2546E" };
+
+/** A small drawn face, kept as a data URL so a customer needs no image hosting. */
+function drawFace(gender: "male" | "female", p: FacePalette): string {
+  const back =
+    gender === "female"
+      ? `<path d="M19 28c0-10 5-16 13-16s13 6 13 16v14c0 2-2 3-4 3H23c-2 0-4-1-4-3z" fill="${p.hair}"/>`
+      : "";
+  const front =
+    gender === "female"
+      ? `<path d="M21 28c0-7 4-12 11-12s11 5 11 12c-4-1-8-4-10-7-2 4-6 6-12 7z" fill="${p.hair}"/>`
+      : `<path d="M20.5 27c-1.5-9 5-15 11.5-15s13 6 11.5 15c-1.5-5-5-8-11.5-8s-10 3-11.5 8z" fill="${p.hair}"/>`;
+  const svg =
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="${p.bg}"/>${back}` +
+    `<rect x="28" y="34" width="8" height="14" rx="3" fill="${p.skin}"/>` +
+    `<path d="M9 64c0-12 10-18 23-18s23 6 23 18z" fill="${p.shirt}"/>` +
+    `<circle cx="32" cy="27" r="11" fill="${p.skin}"/>${front}</svg>`;
+  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+}
+
+/** The two drawn faces a customer can take besides an uploaded photo. The male face is the default. */
+const MALE_AVATAR = drawFace("male", MALE_FACE);
+const FEMALE_AVATAR = drawFace("female", FEMALE_FACE);
+const DEFAULT_AVATAR = MALE_AVATAR;
 
 const NOTE_PRESETS: Record<CashEntryType, string[]> = {
   sales: ["Invoice paid", "Final payment", "Repeat order", "Year-end payment"],
@@ -188,6 +233,26 @@ function totalsOf(entries: CashEntry[] | undefined): Totals {
     totals.total += e.amount;
   }
   return totals;
+}
+
+const UNITS: [string, number][] = [
+  ["b", 1e9],
+  ["m", 1e6],
+  ["k", 1e3],
+];
+
+/** 50000 → "50k", 1234567 → "1.23m". Two decimals at most; a trailing "…" says digits were cut. */
+function abbreviate(abs: number, digits: Intl.NumberFormat): string {
+  const [suffix, unit] = UNITS.find(([, size]) => abs >= size) ?? ["", 1];
+  const scaled = Math.round((abs / unit) * 1e6) / 1e6;
+  const kept = Math.floor(scaled * 100 + 1e-6) / 100;
+  return `${digits.format(kept)}${suffix}${scaled - kept > 1e-6 ? "…" : ""}`;
+}
+
+/** Keeps digits and one decimal point, so the field always holds a plain number like 50000. */
+function cleanAmount(raw: string): string {
+  const [whole = "", ...fraction] = raw.replace(/[^\d.]/g, "").split(".");
+  return fraction.length ? `${whole}.${fraction.join("")}` : whole;
 }
 
 const lensValue = (totals: Totals, lens: Lens) => (lens === "all" ? totals.total : totals[lens]);
@@ -331,6 +396,7 @@ const GLYPHS: Record<string, string[]> = {
   $: ["00100", "01111", "10100", "01110", "00101", "11110", "00100"],
   "€": ["00110", "01001", "11110", "01000", "11110", "01001", "00110"],
   "£": ["00110", "01001", "01000", "11100", "01000", "01000", "11111"],
+  B: ["11110", "10001", "10001", "11110", "10001", "10001", "11110"],
   K: ["10001", "10010", "10100", "11000", "10100", "10010", "10001"],
   M: ["10001", "11011", "10101", "10101", "10001", "10001", "10001"],
   ".": ["0", "0", "0", "0", "0", "0", "1"],
@@ -402,34 +468,135 @@ function PillGroup({
 }
 
 function NavCluster({
-  label,
   onPrev,
+  onToday,
   onNext,
 }: {
-  label: string;
   onPrev: () => void;
+  onToday: () => void;
   onNext: () => void;
 }) {
   const base = cn(
-    "relative z-10 inline-flex size-8 cursor-pointer items-center justify-center rounded-full text-foreground transition-transform duration-500 active:scale-95",
+    "relative z-10 inline-flex h-8 cursor-pointer items-center justify-center rounded-full text-foreground transition-[color,transform] duration-500 active:scale-95",
     SOFT,
     FOCUS,
   );
   return (
-    <PillGroup
-      rounded="rounded-full"
-      className="inline-flex h-11 items-center gap-1 rounded-full bg-card p-1.5 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]"
-    >
-      <button type="button" data-pill aria-label="Previous month" onClick={onPrev} className={base}>
+    <PillGroup rounded="rounded-full" className={cn("inline-flex items-center gap-0.5 rounded-full p-1", TRACK)}>
+      <button type="button" data-pill aria-label="Previous month" onClick={onPrev} className={cn(base, "w-8")}>
         <ChevronLeftIcon className="size-4" />
       </button>
-      <span aria-live="polite" className="relative z-10 min-w-32 px-1 text-center text-sm font-medium tabular-nums">
-        {label}
-      </span>
-      <button type="button" data-pill aria-label="Next month" onClick={onNext} className={base}>
+      <button type="button" data-pill onClick={onToday} className={cn(base, "px-3 text-xs font-medium")}>
+        Today
+      </button>
+      <button type="button" data-pill aria-label="Next month" onClick={onNext} className={cn(base, "w-8")}>
         <ChevronRightIcon className="size-4" />
       </button>
     </PillGroup>
+  );
+}
+
+type SwitchOption<T extends string> = { value: T; label: string; dot?: string };
+
+/** One pill that slides to the active option on a light gray track, the tab design Calendar uses. `fill` stretches it across its parent. */
+function SegmentedSwitch<T extends string>({
+  value,
+  options,
+  onChange,
+  label,
+  fill,
+}: {
+  value: T;
+  options: SwitchOption<T>[];
+  onChange: (value: T) => void;
+  label: string;
+  fill?: boolean;
+}) {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const { containerProps, pillRef } = useHoverPill<HTMLDivElement>();
+  const optionRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const [pill, setPill] = useState<{ left: number; width: number } | null>(null);
+
+  useLayoutEffect(() => {
+    const measure = () => {
+      const el = optionRefs.current[value];
+      if (!el) return;
+      const next = { left: el.offsetLeft, width: el.offsetWidth };
+      setPill((prev) => (prev && prev.left === next.left && prev.width === next.width ? prev : next));
+    };
+    measure();
+    const track = trackRef.current;
+    if (!track || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(track);
+    return () => observer.disconnect();
+  }, [value]);
+
+  const onKeyDown = (e: React.KeyboardEvent, index: number) => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    e.preventDefault();
+    const next = options[(index + (e.key === "ArrowRight" ? 1 : options.length - 1)) % options.length];
+    onChange(next.value);
+    optionRefs.current[next.value]?.focus();
+  };
+
+  return (
+    <div
+      {...containerProps}
+      ref={trackRef}
+      role="tablist"
+      aria-label={label}
+      className={cn(
+        "relative flex rounded-full p-1 text-xs font-medium @2xl/cash:text-sm",
+        fill ? "w-full" : "shrink-0",
+        TRACK,
+      )}
+    >
+      <span
+        ref={pillRef}
+        aria-hidden
+        className={cn("pointer-events-none absolute top-0 left-0 rounded-full opacity-0", PILL)}
+      />
+      {pill && (
+        <span
+          aria-hidden
+          className={cn(
+            "pointer-events-none absolute inset-y-1 rounded-full transition-[left,width] duration-700 motion-reduce:transition-none",
+            SOFT,
+            TRACK_PILL,
+          )}
+          style={{ left: pill.left, width: pill.width }}
+        />
+      )}
+      {options.map((option, index) => {
+        const active = option.value === value;
+        return (
+          <button
+            key={option.value}
+            ref={(el) => {
+              optionRefs.current[option.value] = el;
+            }}
+            type="button"
+            role="tab"
+            data-pill
+            aria-selected={active}
+            tabIndex={active ? 0 : -1}
+            onClick={() => onChange(option.value)}
+            onKeyDown={(e) => onKeyDown(e, index)}
+            className={cn(
+              "relative z-10 inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full px-3 py-1.5 transition-colors duration-500 @2xl/cash:px-4",
+              fill && "flex-1",
+              SOFT,
+              FOCUS,
+              active ? "text-foreground" : "text-muted-foreground hover:text-foreground",
+            )}
+          >
+            {option.dot && <span aria-hidden className={cn("size-1.5 rounded-full", option.dot)} />}
+            {option.label}
+          </button>
+        );
+      })}
+    </div>
   );
 }
 
@@ -439,33 +606,19 @@ function TypeSwitch({
   onChange,
   withAll,
   label,
-  className,
+  fill,
 }: {
   value: Lens;
   onChange: (value: Lens) => void;
   withAll?: boolean;
   label: string;
-  className?: string;
+  fill?: boolean;
 }) {
-  return (
-    <ToggleGroup
-      type="single"
-      variant="segmented"
-      size="sm"
-      aria-label={label}
-      className={className}
-      value={value}
-      onValueChange={(next) => next && onChange(next as Lens)}
-    >
-      {withAll && <ToggleGroupItem value="all">All</ToggleGroupItem>}
-      {TYPES.map((t) => (
-        <ToggleGroupItem key={t.id} value={t.id} className={cn(!withAll && "flex-1")}>
-          <span aria-hidden className={cn("mr-1.5 size-1.5 rounded-full", t.dot)} />
-          {t.label}
-        </ToggleGroupItem>
-      ))}
-    </ToggleGroup>
-  );
+  const options: SwitchOption<Lens>[] = [
+    ...(withAll ? [{ value: "all" as const, label: "All" }] : []),
+    ...TYPES.map((t) => ({ value: t.id, label: t.label, dot: t.dot })),
+  ];
+  return <SegmentedSwitch value={value} options={options} onChange={onChange} label={label} fill={fill} />;
 }
 
 // ==========================================
@@ -481,7 +634,7 @@ type Formatters = {
   short: Intl.DateTimeFormat;
 };
 
-type ModalState = { mode: "add"; date: string } | { mode: "edit"; entry: CashEntry };
+type ModalState = { mode: "add"; date: string; type?: CashEntryType } | { mode: "edit"; entry: CashEntry };
 
 export function CashCalendar({
   defaultEntries = [],
@@ -491,6 +644,7 @@ export function CashCalendar({
   locale = "en-US",
   weekStartsOn = 1,
   today: todayProp,
+  color = "default",
   title = "Cash calendar",
   className,
 }: CashCalendarProps) {
@@ -503,37 +657,38 @@ export function CashCalendar({
   const [openDay, setOpenDay] = useState<string | null>(null);
   const [lens, setLens] = useState<Lens>("all");
   const [modal, setModal] = useState<ModalState | null>(null);
+  const [sideOpen, setSideOpen] = useState(false);
+  const [listType, setListType] = useState<CashEntryType>("due");
 
   const gridRef = useRef<HTMLDivElement>(null);
   const focusAfterRender = useRef<string | null>(null);
 
   // ---- formatting
   const fmt = useMemo<Formatters>(() => {
-    const money = (compact: boolean) =>
-      new Intl.NumberFormat(locale, {
-        style: "currency",
-        currency,
-        ...(compact
-          ? { notation: "compact" as const, maximumFractionDigits: 1 }
-          : { minimumFractionDigits: 0, maximumFractionDigits: 2 }),
-      });
-    const full = money(false);
-    const compact = money(true);
+    const full = new Intl.NumberFormat(locale, {
+      style: "currency",
+      currency,
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 2,
+    });
+    const digits = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
     const symbol = full.formatToParts(0).find((p) => p.type === "currency")?.value ?? currency;
     const trim = (v: number) => String(Math.round(v * 10) / 10);
     return {
       full: (n) => full.format(n),
-      compact: (n) => compact.format(n).replace(/(\d)K\b/, "$1k"),
+      compact: (n) => `${n < 0 ? "-" : ""}${symbol}${abbreviate(Math.abs(n), digits)}`,
       matrix: (n) => {
         const abs = Math.abs(n);
         const body =
-          abs >= 1e6
-            ? `${trim(abs / 1e6)}M`
-            : abs >= 1e4
-              ? `${Math.round(abs / 1e3)}K`
-              : abs >= 1e3
-                ? `${trim(abs / 1e3)}K`
-                : String(Math.round(abs));
+          abs >= 1e9
+            ? `${trim(abs / 1e9)}B`
+            : abs >= 1e6
+              ? `${trim(abs / 1e6)}M`
+              : abs >= 1e4
+                ? `${Math.round(abs / 1e3)}K`
+                : abs >= 1e3
+                  ? `${trim(abs / 1e3)}K`
+                  : String(Math.round(abs));
         return `${symbol}${body}`;
       },
       symbol,
@@ -624,6 +779,23 @@ export function CashCalendar({
     [entries, todayKey],
   );
 
+  const monthPrefix = `${cursor.y}-${pad(cursor.m + 1)}`;
+  const monthSales = useMemo(
+    () =>
+      entries
+        .filter((e) => e.type === "sales" && e.date.startsWith(monthPrefix))
+        .sort((a, b) => b.date.localeCompare(a.date) || b.amount - a.amount),
+    [entries, monthPrefix],
+  );
+
+  // On a narrow container the sidebar is a drawer; Escape closes it.
+  useEffect(() => {
+    if (!sideOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setSideOpen(false);
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [sideOpen]);
+
   // ---- navigation
   const go = useCallback((key: string, options?: { focus?: boolean; open?: boolean }) => {
     const date = parseKey(key);
@@ -690,83 +862,85 @@ export function CashCalendar({
     URL.revokeObjectURL(url);
   };
 
+  const accent = resolveAccent(color);
+  const buttonVars = {
+    "--cash-btn": accent ?? "var(--foreground)",
+    "--cash-btn-fg": accent ? accentForeground(accent) : "var(--background)",
+  } as React.CSSProperties;
   const monthName = monthFmt.format(new Date(cursor.y, cursor.m, 1));
+  const monthLabel = monthYearFmt.format(new Date(cursor.y, cursor.m, 1));
   const lensLabel = lens === "all" ? "Total" : TYPE_BY_ID[lens].label;
+  const sideId = `${useId()}-side`;
+  const nav = (
+    <NavCluster
+      onPrev={() => shiftMonth(-1)}
+      onToday={() => go(todayKey)}
+      onNext={() => shiftMonth(1)}
+    />
+  );
+  const actionBase =
+    "inline-flex h-9 cursor-pointer items-center gap-2 rounded-full px-4 text-sm font-medium transition-[background-color,opacity,transform] duration-500 active:scale-[0.98]";
 
   return (
-    <div className={cn("@container/cash w-full space-y-5", className)}>
+    <div className={cn("@container/cash w-full", className)} style={buttonVars}>
       <style>{MOTION_CSS}</style>
 
-      <header
-        className="avara-cash-rise flex flex-wrap items-end justify-between gap-x-6 gap-y-4 px-1"
-        style={at(0)}
+      <div
+        role="region"
+        aria-label={title}
+        className={cn(
+          "avara-cash-rise relative flex flex-col overflow-hidden @4xl/cash:flex-row",
+          TRAY,
+        )}
       >
-        <div className="min-w-0">
-          <p className="text-xs text-muted-foreground">{fmt.long.format(today)}</p>
-          <h3 className="mt-1.5 text-4xl leading-none font-semibold tracking-[-0.035em] text-foreground @2xl/cash:text-[2.75rem]">
-            {title}
-          </h3>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <TypeSwitch withAll label="Show" value={lens} onChange={setLens} />
-          <NavCluster
-            label={monthYearFmt.format(new Date(cursor.y, cursor.m, 1))}
-            onPrev={() => shiftMonth(-1)}
-            onNext={() => shiftMonth(1)}
-          />
-          <button
-            type="button"
-            onClick={exportCsv}
-            className={cn(
-              "inline-flex h-11 cursor-pointer items-center gap-2 rounded-full bg-foreground px-5 text-sm font-medium text-background transition-[transform,opacity] duration-500 hover:opacity-90 active:scale-[0.98]",
-              SOFT,
-              FOCUS,
-            )}
-          >
-            <DownloadIcon className="size-4" />
-            Export
-          </button>
-        </div>
-      </header>
+        <div
+          aria-hidden
+          onClick={() => setSideOpen(false)}
+          className={cn(
+            "absolute inset-0 z-30 bg-black/30 backdrop-blur-sm transition-opacity duration-500 @4xl/cash:hidden",
+            sideOpen ? "opacity-100" : "pointer-events-none opacity-0",
+          )}
+        />
 
-      <div className="grid gap-4 @4xl/cash:grid-cols-[minmax(0,1fr)_16.5rem]">
-        <section aria-label={title} className={cn("@container/cal min-w-0 p-4 @2xl/cal:p-6", TRAY)}>
-          <MonthHeader monthName={monthName} weeks={weeks} view={view} lens={lens} fmt={fmt} />
-
-          <div
-            aria-hidden
-            className="mt-5 mb-2 grid grid-cols-7 gap-1.5 text-[11px] text-muted-foreground @2xl/cal:grid-cols-[repeat(7,minmax(0,1fr))_4.75rem] @2xl/cal:gap-2"
-          >
-            {Array.from({ length: 7 }, (_, i) => (
-              <span key={i} className="truncate px-1.5">
-                {weekdayFmt.format(new Date(2021, 0, 3 + weekStartsOn + i))}
-              </span>
-            ))}
+        {/* SIDEBAR: beside the grid when there is room, a drawer when there is not */}
+        <aside
+          id={sideId}
+          aria-label="Month summary"
+          className={cn(
+            "absolute inset-y-0 left-0 z-40 flex w-80 max-w-[88%] flex-col gap-4 overflow-y-auto rounded-r-[1.75rem] bg-card p-4 shadow-[0_24px_48px_-12px_rgb(0_0_0/0.28)] transition-[translate,visibility] duration-500",
+            SOFT,
+            sideOpen ? "translate-x-0" : "invisible -translate-x-full",
+            "@4xl/cash:visible @4xl/cash:static @4xl/cash:w-72 @4xl/cash:max-w-none @4xl/cash:shrink-0 @4xl/cash:translate-x-0 @4xl/cash:rounded-none @4xl/cash:shadow-none",
+          )}
+        >
+          <div className="space-y-2.5">
+            <div className="flex items-center justify-between gap-3">
+              <h2
+                key={monthLabel}
+                aria-live="polite"
+                className="avara-cash-rise text-lg font-semibold tracking-tight text-foreground"
+              >
+                {monthLabel}
+              </h2>
+              <button
+                type="button"
+                onClick={() => setSideOpen(false)}
+                aria-label="Close summary"
+                className={cn(
+                  "inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-foreground transition-[background-color,transform] duration-500 active:scale-95 @4xl/cash:hidden",
+                  WELL,
+                  SOFT,
+                  FOCUS,
+                )}
+              >
+                <XIcon className="size-4" />
+              </button>
+            </div>
+            <div className="avara-cash-rise hidden @4xl/cash:block" style={at(60)}>
+              {nav}
+            </div>
           </div>
 
-          <MonthGrid
-            key={`${cursor.y}-${cursor.m}`}
-            gridRef={gridRef}
-            weeks={weeks}
-            lens={lens}
-            view={view}
-            selected={selected}
-            todayKey={todayKey}
-            openDay={openDay}
-            fmt={fmt}
-            byDay={byDay}
-            onPick={(key) => (openDay === key ? setOpenDay(null) : go(key, { open: true }))}
-            onKeyDown={onGridKeyDown}
-            onClose={(restoreFocus) => {
-              setOpenDay(null);
-              if (restoreFocus) focusAfterRender.current = selected;
-            }}
-            onAdd={(date) => setModal({ mode: "add", date })}
-            onEdit={(entry) => setModal({ mode: "edit", entry })}
-          />
-        </section>
-
-        <aside className="grid content-start gap-4 @2xl/cash:grid-cols-2 @4xl/cash:grid-cols-1">
           <ExpectedCard
             label={`${lensLabel} in ${monthName}`}
             value={lensValue(view.month, lens)}
@@ -778,8 +952,103 @@ export function CashCalendar({
             maxWeek={view.maxWeek}
             fmt={fmt}
           />
-          <CollectCard dues={upcomingDues} fmt={fmt} onJump={(key) => go(key, { open: true })} />
+          <EntryList
+            type={listType}
+            onType={setListType}
+            entries={listType === "due" ? upcomingDues : monthSales}
+            fmt={fmt}
+            onJump={(key) => {
+              go(key, { open: true });
+              setSideOpen(false);
+            }}
+          />
         </aside>
+
+        <main className="flex min-w-0 flex-1 flex-col">
+          <header className="flex flex-wrap items-center gap-x-3 gap-y-3 p-4 @2xl/cash:p-5 @4xl/cash:justify-end">
+            <div className="flex min-w-0 items-center gap-2.5 @4xl/cash:hidden">
+              <button
+                type="button"
+                onClick={() => setSideOpen(true)}
+                aria-label="Open month summary"
+                aria-expanded={sideOpen}
+                aria-controls={sideId}
+                className={cn(
+                  "inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-foreground transition-[background-color,transform] duration-500 active:scale-95",
+                  WELL,
+                  SOFT,
+                  FOCUS,
+                )}
+              >
+                <MenuIcon className="size-4" />
+              </button>
+              <h2
+                key={monthLabel}
+                className="avara-cash-rise truncate text-base font-semibold tracking-tight text-foreground @2xl/cash:text-2xl"
+              >
+                {monthLabel}
+              </h2>
+            </div>
+
+            <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
+              <div className="@4xl/cash:hidden">{nav}</div>
+              <TypeSwitch withAll label="Show" value={lens} onChange={setLens} />
+              <button
+                type="button"
+                onClick={() => setModal({ mode: "add", date: selected })}
+                className={cn(actionBase, BTN_FILL, "font-semibold hover:opacity-90", SOFT, FOCUS)}
+              >
+                <PlusIcon className="size-4" />
+                Add entry
+              </button>
+              <button
+                type="button"
+                onClick={exportCsv}
+                aria-label="Export CSV"
+                className={cn(actionBase, WELL_BUTTON, SOFT, FOCUS)}
+              >
+                <span className="hidden @2xl/cash:inline">Export</span>
+                <DownloadIcon className="size-4" />
+              </button>
+            </div>
+          </header>
+
+          <section className="@container/cal flex min-w-0 flex-1 flex-col px-4 pb-4 @2xl/cal:px-6 @2xl/cal:pb-6">
+            <MonthHeader weeks={weeks} view={view} lens={lens} fmt={fmt} />
+
+            <div
+              aria-hidden
+              className="mt-5 mb-2 grid grid-cols-7 gap-1.5 text-[11px] text-muted-foreground @2xl/cal:grid-cols-[repeat(7,minmax(0,1fr))_4.75rem] @2xl/cal:gap-2"
+            >
+              {Array.from({ length: 7 }, (_, i) => (
+                <span key={i} className="truncate px-1.5">
+                  {weekdayFmt.format(new Date(2021, 0, 3 + weekStartsOn + i))}
+                </span>
+              ))}
+            </div>
+
+            <MonthGrid
+              key={`${cursor.y}-${cursor.m}`}
+              gridRef={gridRef}
+              weeks={weeks}
+              lens={lens}
+              view={view}
+              selected={selected}
+              todayKey={todayKey}
+              openDay={openDay}
+              fmt={fmt}
+              byDay={byDay}
+              onPick={(key) => (openDay === key ? setOpenDay(null) : go(key, { open: true }))}
+              onKeyDown={onGridKeyDown}
+              onClose={(restoreFocus) => {
+                setOpenDay(null);
+                if (restoreFocus) focusAfterRender.current = selected;
+              }}
+              onAdd={(date) => setModal({ mode: "add", date })}
+              onEdit={(entry) => setModal({ mode: "edit", entry })}
+            />
+          </section>
+        </main>
       </div>
 
       {modal &&
@@ -788,11 +1057,12 @@ export function CashCalendar({
             key={modal.mode === "edit" ? modal.entry.id : `add-${modal.date}`}
             state={modal}
             directory={directory}
-            todayKey={todayKey}
+            weekStartsOn={weekStartsOn}
             fmt={fmt}
             onSave={saveEntry}
             onDelete={removeEntry}
             onClose={() => setModal(null)}
+            style={buttonVars}
           />,
           document.body,
         )}
@@ -818,13 +1088,11 @@ function dominantType(totals: Totals, lens: Lens): CashEntryType {
 }
 
 function MonthHeader({
-  monthName,
   weeks,
   view,
   lens,
   fmt,
 }: {
-  monthName: string;
   weeks: Cell[][];
   view: MonthView;
   lens: Lens;
@@ -834,14 +1102,11 @@ function MonthHeader({
   return (
     <div className="avara-cash-rise" style={at(60)}>
       <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-2">
-        <div>
-          <h4 className="text-lg font-semibold tracking-tight text-foreground">{monthName}</h4>
-          <p className="text-xs text-muted-foreground">Sales and dues, day by day</p>
-        </div>
+        <p className="text-xs text-muted-foreground">Sales and dues, day by day</p>
         <ul className="flex items-center gap-4 pt-1 text-xs text-muted-foreground">
           {[
-            { label: "Sales", dot: "bg-foreground" },
-            { label: "Due", dot: "bg-primary" },
+            { label: "Sales", dot: SALES_DOT },
+            { label: "Due", dot: DUE_DOT },
             { label: "Peak day", dot: "bg-orange-600" },
           ].map((item) => (
             <li key={item.label} className="flex items-center gap-1.5">
@@ -878,8 +1143,8 @@ function MonthHeader({
                   : cell.key === view.peak
                     ? "bg-orange-600"
                     : type === "sales"
-                      ? "bg-foreground"
-                      : "bg-primary/55",
+                      ? SALES_DOT
+                      : DUE_DOT,
               )}
             />
           );
@@ -949,14 +1214,14 @@ function MonthGrid({
   const peakWeek = weeks.findIndex((w) => w.some((c) => c.key === view.peak));
 
   return (
-    <div className="relative">
+    <div className="relative flex flex-1 flex-col">
       <div
         {...containerProps}
         ref={gridRef}
         role="group"
         aria-label="Days of the month"
         onKeyDown={onKeyDown}
-        className="relative grid grid-cols-7 auto-rows-[minmax(3.5rem,1fr)] gap-1.5 @2xl/cal:grid-cols-[repeat(7,minmax(0,1fr))_4.75rem] @2xl/cal:auto-rows-[minmax(5.75rem,1fr)] @2xl/cal:gap-2"
+        className="relative grid flex-1 grid-cols-7 auto-rows-[minmax(3.5rem,1fr)] gap-1.5 @2xl/cal:grid-cols-[repeat(7,minmax(0,1fr))_4.75rem] @2xl/cal:auto-rows-[minmax(5.75rem,1fr)] @2xl/cal:gap-2"
       >
         <span
           ref={pillRef}
@@ -967,7 +1232,7 @@ function MonthGrid({
           <span
             aria-hidden
             className={cn(
-              "pointer-events-none absolute top-0 left-0 z-2 ring-2 ring-foreground",
+              "pointer-events-none absolute top-0 left-0 z-2 ring-2 ring-[var(--cash-btn)]",
               TILE_RADIUS,
               placed.current && `transition-[translate,width,height] duration-500 ${SOFT}`,
             )}
@@ -993,11 +1258,12 @@ function MonthGrid({
                 const value = lensValue(totals, lens);
                 const list = byDay.get(cell.key) ?? [];
                 const faces = uniqueFaces(lens === "all" ? list : list.filter((e) => e.type === lens));
-                const type = dominantType(totals, lens);
+                const salesValue = lens === "due" ? 0 : totals.sales;
+                const dueValue = lens === "sales" ? 0 : totals.due;
                 const isPeak = view.peak === cell.key;
                 const isToday = cell.key === todayKey;
                 const isSelected = cell.key === selected;
-                const settled = !isPeak && type === "sales";
+                const tinted = value > 0 && !isPeak;
                 const label = `${fmt.long.format(cell.date)}, ${
                   value === 0 ? "nothing logged" : `${fmt.full(value)} ${lens === "all" ? "logged" : lens}`
                 }`;
@@ -1013,22 +1279,20 @@ function MonthGrid({
                     aria-expanded={openDay === cell.key}
                     aria-label={label}
                     onClick={() => onPick(cell.key)}
-                    style={at(90 + (row + col) * 28)}
+                    style={{
+                      ...at(90 + (row + col) * 28),
+                      ...(tinted && { background: tintOf(salesValue, dueValue) }),
+                    }}
                     className={cn(
                       "avara-cash-rise @container relative flex h-full min-w-0 cursor-pointer flex-col justify-between overflow-hidden p-1.5 text-left transition-transform duration-500 active:scale-[0.97] @2xl/cal:p-3",
                       SOFT,
                       TILE_RADIUS,
                       FOCUS,
                       isPeak ? PEAK : "text-foreground",
+                      value === 0 && WELL,
+                      tinted && TILE_TINT,
                     )}
                   >
-                    {value > 0 && !isPeak && type === "due" && (
-                      <span
-                        aria-hidden
-                        className="pointer-events-none absolute inset-0 bg-primary"
-                        style={{ opacity: 0.12 + 0.3 * (value / (view.maxDay || 1)) }}
-                      />
-                    )}
                     <span className="relative flex items-start justify-between gap-1">
                       <span
                         className={cn(
@@ -1051,14 +1315,24 @@ function MonthGrid({
                       )}
                     </span>
                     {value > 0 && (
-                      <span
-                        className={cn(
-                          "relative hidden items-center gap-1 text-[10px] font-semibold tracking-tight tabular-nums @[3rem]:flex @[3.5rem]:text-xs @[5rem]:text-[0.9375rem]",
-                          settled && "font-medium text-muted-foreground",
-                        )}
-                      >
-                        {settled && <CheckIcon animated={false} className="size-3 shrink-0" />}
-                        <span className="truncate">{fmt.compact(value)}</span>
+                      <span className="relative hidden flex-col gap-0.5 text-[10px] font-semibold tracking-tight tabular-nums @[3rem]:flex @[3.5rem]:text-xs @[5rem]:text-[0.8125rem]">
+                        {TYPES.map((t) => {
+                          const amount = t.id === "sales" ? salesValue : dueValue;
+                          if (amount <= 0) return null;
+                          return (
+                            <span key={t.id} className="flex items-center gap-1.5">
+                              <span
+                                aria-hidden
+                                className={cn(
+                                  "shrink-0 rounded-full",
+                                  isPeak ? "size-2 ring-1 ring-white" : "size-1.5",
+                                  t.dot,
+                                )}
+                              />
+                              <span className="truncate">{fmt.compact(amount)}</span>
+                            </span>
+                          );
+                        })}
                       </span>
                     )}
                   </button>
@@ -1234,7 +1508,13 @@ function DayPopover({
       </p>
 
       {entries.length > 0 ? (
-        <ul className="mt-4 space-y-1">
+        <ul
+          className={cn(
+            "mt-4 space-y-1",
+            // Four rows in view; the rest scroll. The padding gives the rows' negative margins room.
+            expanded && "-mx-2 max-h-[12.75rem] overflow-y-auto overflow-x-hidden overscroll-contain px-2 [scrollbar-width:thin]",
+          )}
+        >
           {rows.map((entry, i) => (
             <li key={entry.id} className="avara-cash-rise" style={at(100 + i * 45)}>
               <button
@@ -1251,7 +1531,13 @@ function DayPopover({
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm font-semibold text-foreground">{entry.party}</span>
                   <span className="block truncate text-xs text-muted-foreground">
-                    <span className={cn(entry.type === "due" && "text-primary")}>{TYPE_BY_ID[entry.type].label}</span>
+                    <span
+                      className={
+                        entry.type === "due"
+                          ? "text-[#C4493F] dark:text-[#F0948B]"
+                          : "text-[#2F8460] dark:text-[#7CCBA5]"
+                      }
+                    >{TYPE_BY_ID[entry.type].label}</span>
                     {entry.note ? ` · ${entry.note}` : ""}
                   </span>
                 </span>
@@ -1267,7 +1553,8 @@ function DayPopover({
           type="button"
           onClick={onAdd}
           className={cn(
-            "mt-4 inline-flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-primary text-sm font-medium text-primary-foreground transition-[transform,opacity] duration-500 hover:opacity-90 active:scale-[0.98]",
+            "mt-4 inline-flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-full text-sm font-medium transition-[transform,opacity] duration-500 hover:opacity-90 active:scale-[0.98]",
+            BTN_FILL,
             SOFT,
             FOCUS,
           )}
@@ -1338,7 +1625,7 @@ function ExpectedCard({
   return (
     <section
       aria-label={label}
-      className="avara-cash-rise relative flex min-h-[19rem] flex-col overflow-hidden rounded-[1.75rem] p-5 text-white shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]"
+      className="avara-cash-rise relative flex min-h-[12rem] flex-col overflow-hidden rounded-[1.5rem] p-4 text-white @4xl/cash:min-h-[17rem] @4xl/cash:rounded-[1.6rem] @4xl/cash:p-[1.125rem] shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]"
       style={{
         ...at(120),
         backgroundColor: "#a08fd0",
@@ -1347,31 +1634,69 @@ function ExpectedCard({
       }}
     >
       <p className="text-xs text-white/85">{label}</p>
-      <div className="mt-3">
+      <div className="mt-2 max-w-36 @4xl/cash:mt-3 @4xl/cash:max-w-[11.25rem]">
         <DotMatrix key={text} text={text} label={fmt.full(value)} />
       </div>
-      <p className="mt-2.5 text-xs text-white/85">
+      <p className="mt-2 text-xs leading-snug text-white/85 @4xl/cash:mt-2.5">
         {entryCount === 0
           ? "Nothing logged this month"
           : `From ${entryCount} ${entryCount === 1 ? "entry" : "entries"} across ${customerCount} ${customerCount === 1 ? "customer" : "customers"}`}
       </p>
 
-      <div className="mt-auto flex items-end justify-between gap-1.5 pt-6">
+      <div className="mt-auto flex items-end justify-between gap-1.5 pt-3 @4xl/cash:pt-5">
         {weeks.map((week, i) => {
-          const v = lensValue(weekTotals[i] ?? emptyTotals(), lens);
+          const totals = weekTotals[i] ?? emptyTotals();
+          const v = lensValue(totals, lens);
           const top = maxWeek > 0 && v === maxWeek;
+          const inMonth = week.filter((c) => c.inMonth);
+          const range = `${fmt.short.format(inMonth[0].date)} – ${fmt.short.format(inMonth[inMonth.length - 1].date)}`;
+          const weekNo = isoWeek(week[3]?.date ?? new Date());
+          const rows = TYPES.filter((t) => lens === "all" || t.id === lens);
           return (
-            <div key={i} className="flex min-w-0 flex-1 flex-col items-center gap-2">
+            <div
+              key={i}
+              tabIndex={0}
+              role="img"
+              aria-label={`Week ${weekNo}, ${range}: ${v === 0 ? "nothing logged" : fmt.full(v)}`}
+              className={cn("group relative flex min-w-0 flex-1 cursor-default flex-col items-center gap-1.5 rounded-lg", FOCUS)}
+            >
               <span
-                aria-hidden
-                title={fmt.compact(v)}
-                style={{ height: `${Math.round(30 + (maxWeek > 0 ? (v / maxWeek) * 66 : 0))}px`, ...at(260 + i * 60) }}
+                role="tooltip"
                 className={cn(
-                  "avara-cash-rise w-full max-w-9 rounded-full backdrop-blur-sm",
-                  top ? "bg-white" : "bg-white/25",
+                  "pointer-events-none absolute bottom-full z-20 mb-2 w-max min-w-32 rounded-xl bg-card p-2.5 text-left text-foreground opacity-0 shadow-[0_12px_28px_-10px_rgb(0_0_0/0.35)] ring-1 ring-[#F0F0EE] transition-[opacity,translate] duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 dark:ring-border/60",
+                  "translate-y-1",
+                  SOFT,
+                  i === 0 ? "left-0" : i === weeks.length - 1 ? "right-0" : "left-1/2 -translate-x-1/2",
                 )}
-              />
-              <span className="text-[10px] text-white/75 tabular-nums">W{isoWeek(week[3]?.date ?? new Date())}</span>
+              >
+                <span className="block text-[11px] text-muted-foreground">
+                  Week {weekNo} · {range}
+                </span>
+                <span className="mt-0.5 block text-sm font-semibold tabular-nums">
+                  {v === 0 ? "Nothing logged" : fmt.full(v)}
+                </span>
+                {v > 0 &&
+                  rows.map((t) => (
+                    <span key={t.id} className="mt-1 flex items-center justify-between gap-4 text-[11px]">
+                      <span className="flex items-center gap-1.5 text-muted-foreground">
+                        <span aria-hidden className={cn("size-1.5 rounded-full", t.dot)} />
+                        {t.label}
+                      </span>
+                      <span className="font-medium tabular-nums">{fmt.full(totals[t.id])}</span>
+                    </span>
+                  ))}
+              </span>
+              <span className="flex h-9 w-full items-end justify-center @4xl/cash:h-[5.4rem]">
+                <span
+                  aria-hidden
+                  style={{ height: `${Math.round(30 + (maxWeek > 0 ? (v / maxWeek) * 70 : 0))}%`, ...at(260 + i * 60) }}
+                  className={cn(
+                    "avara-cash-rise w-full max-w-6 rounded-full backdrop-blur-sm transition-colors duration-300 @4xl/cash:max-w-8",
+                    top ? "bg-white" : "bg-white/25 group-hover:bg-white/55 group-focus-visible:bg-white/55",
+                  )}
+                />
+              </span>
+              <span className="text-[10px] text-white/75 tabular-nums">W{weekNo}</span>
             </div>
           );
         })}
@@ -1380,59 +1705,111 @@ function ExpectedCard({
   );
 }
 
-function CollectCard({
-  dues,
+const LIST_ROWS = 4;
+
+/** Sales or dues as a switch, then the customers behind them: the top few, the rest behind "View +n more". */
+function EntryList({
+  type,
+  onType,
+  entries,
   fmt,
   onJump,
 }: {
-  dues: CashEntry[];
+  type: CashEntryType;
+  onType: (type: CashEntryType) => void;
+  entries: CashEntry[];
   fmt: Formatters;
   onJump: (key: string) => void;
 }) {
-  const total = dues.reduce((sum, d) => sum + d.amount, 0);
-  const people = new Set(dues.map((d) => d.party.toLowerCase())).size;
-  const first = dues[0];
+  const [expanded, setExpanded] = useState(false);
+  const isDue = type === "due";
+  const total = entries.reduce((sum, e) => sum + e.amount, 0);
+  const more = entries.length - LIST_ROWS;
+  const rows = expanded ? entries : entries.slice(0, LIST_ROWS);
   return (
-    <section aria-label="Collect next" className={cn("avara-cash-rise p-5", TRAY)} style={at(180)}>
-      <div className="flex items-center gap-2.5">
-        <span className="grid size-8 place-items-center rounded-full bg-foreground text-background">
-          <EyeIcon className="size-4" />
-        </span>
-        <h4 className="text-xs text-muted-foreground">Collect next</h4>
-      </div>
-      <p className="mt-4 text-lg leading-snug font-semibold tracking-tight text-foreground">
-        {dues.length === 0 ? "Nothing left to collect" : `${fmt.full(total)} still to come`}
+    <section
+      aria-label="Sales and dues by customer"
+      className="avara-cash-rise rounded-[1.5rem] p-3 ring-1 ring-[#F0F0EE] dark:ring-border/60"
+      style={at(180)}
+    >
+      <TypeSwitch
+        label="List"
+        value={type}
+        onChange={(next) => {
+          setExpanded(false);
+          onType(next as CashEntryType);
+        }}
+        fill
+      />
+      <p className="mt-3 truncate text-base leading-snug font-semibold tracking-tight text-foreground">
+        {entries.length === 0
+          ? isDue
+            ? "Nothing left to collect"
+            : "No sales this month"
+          : isDue
+            ? `${fmt.compact(total)} still to come`
+            : `${fmt.compact(total)} collected`}
       </p>
-      <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
-        {first
-          ? `${dues.length} ${dues.length === 1 ? "due" : "dues"} from ${people} ${people === 1 ? "customer" : "customers"}, the next on ${fmt.short.format(parseKey(first.date))}.`
-          : "Dues you log from today on show up here."}
-      </p>
-      {dues.length > 0 && (
-        <PillGroup className="-mx-2 mt-3">
-          {dues.slice(0, 3).map((due) => (
-            <button
-              key={due.id}
-              type="button"
-              data-pill
-              onClick={() => onJump(due.date)}
-              className={cn(
-                "relative z-10 flex w-full cursor-pointer items-center gap-2.5 rounded-2xl px-2 py-1.5 text-left transition-transform duration-500 active:scale-[0.98]",
-                SOFT,
-                FOCUS,
-              )}
-            >
-              <Avatar name={due.party} src={due.avatar} size={30} />
-              <span className="min-w-0 flex-1">
-                <span className="block truncate text-[13px] font-semibold text-foreground">{due.party}</span>
-                <span className="block text-[11px] text-muted-foreground">{fmt.short.format(parseKey(due.date))}</span>
-              </span>
-              <span className="shrink-0 text-[13px] font-semibold text-foreground tabular-nums">
-                {fmt.full(due.amount)}
-              </span>
-            </button>
-          ))}
-        </PillGroup>
+      {entries.length > 0 && (
+        <div
+          className={cn(
+            "-mx-2 mt-3",
+            // Same height open or closed (3 rows on a narrow container, 4 on a wide one): opening only adds a scrollbar.
+            expanded &&
+              "max-h-[8.625rem] overflow-y-auto overflow-x-hidden overscroll-contain [scrollbar-width:thin] @4xl/cash:max-h-[11.5rem]",
+          )}
+        >
+          <PillGroup>
+            {rows.map((entry, i) => (
+              <button
+                key={entry.id}
+                type="button"
+                data-pill
+                onClick={() => onJump(entry.date)}
+                className={cn(
+                  "relative z-10 flex h-[2.875rem] w-full cursor-pointer items-center gap-2.5 rounded-2xl px-2 text-left transition-transform duration-500 active:scale-[0.98]",
+                  !expanded && i === LIST_ROWS - 1 && "hidden @4xl/cash:flex",
+                  SOFT,
+                  FOCUS,
+                )}
+              >
+                <Avatar name={entry.party} src={entry.avatar} size={30} />
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-[13px] font-semibold text-foreground">{entry.party}</span>
+                  <span className="block text-[11px] text-muted-foreground">
+                    {fmt.short.format(parseKey(entry.date))}
+                  </span>
+                </span>
+                <span className="shrink-0 text-[13px] font-semibold text-foreground tabular-nums">
+                  {fmt.full(entry.amount)}
+                </span>
+              </button>
+            ))}
+          </PillGroup>
+        </div>
+      )}
+      {entries.length > LIST_ROWS - 1 && (
+        <button
+          type="button"
+          onClick={() => setExpanded((v) => !v)}
+          aria-expanded={expanded}
+          className={cn(
+            more === 0 && !expanded && "@4xl/cash:hidden",
+            "mt-2 inline-flex h-9 w-full cursor-pointer items-center justify-center rounded-full text-[13px] font-medium text-muted-foreground transition-[background-color,color] duration-500 hover:bg-foreground/[0.05] hover:text-foreground",
+            SOFT,
+            FOCUS,
+          )}
+        >
+          {expanded ? (
+            "Show less"
+          ) : (
+            <>
+              View +<span className="@4xl/cash:hidden">{more + 1}</span>
+              <span className="hidden @4xl/cash:inline">{more}</span>
+              {" more"}
+            </>
+          )}
+        </button>
       )}
     </section>
   );
@@ -1441,50 +1818,6 @@ function CollectCard({
 // ==========================================
 // ENTRY MODAL: everything is picked, typing is optional
 // ==========================================
-function QuickFill({
-  options,
-  isOn,
-  onPick,
-  label,
-}: {
-  options: { key: string; label: string }[];
-  isOn: (key: string) => boolean;
-  onPick: (key: string) => void;
-  label: string;
-}) {
-  return (
-    <div role="group" aria-label={label} className="flex flex-wrap gap-1.5">
-      {options.map((o) => {
-        const on = isOn(o.key);
-        return (
-          <button
-            key={o.key}
-            type="button"
-            aria-pressed={on}
-            onClick={() => onPick(o.key)}
-            className={cn(
-              "h-8 cursor-pointer rounded-full px-3 text-xs font-medium transition-[background-color,color,transform] duration-500 active:scale-95",
-              SOFT,
-              FOCUS,
-              on ? "bg-foreground text-background" : cn(WELL, "text-foreground hover:bg-foreground/[0.08]"),
-            )}
-          >
-            {o.label}
-          </button>
-        );
-      })}
-    </div>
-  );
-}
-
-function Label({ htmlFor, children }: { htmlFor?: string; children: React.ReactNode }) {
-  return (
-    <label htmlFor={htmlFor} className="block px-1 text-xs font-medium text-muted-foreground">
-      {children}
-    </label>
-  );
-}
-
 const FIELD = cn(
   "h-11 w-full rounded-full px-4 text-sm text-foreground outline-none placeholder:text-muted-foreground/70 focus-visible:ring-2 focus-visible:ring-ring",
   WELL,
@@ -1497,9 +1830,251 @@ function Match({ text, query }: { text: string; query: string }) {
   return (
     <>
       {text.slice(0, index)}
-      <span className="font-semibold text-foreground">{text.slice(index, index + query.length)}</span>
+      <span className="font-semibold text-primary">{text.slice(index, index + query.length)}</span>
       {text.slice(index + query.length)}
     </>
+  );
+}
+
+/** A text field that suggests rows once the visitor has started typing. */
+function SuggestInput<T>({
+  id,
+  value,
+  items,
+  itemKey,
+  renderItem,
+  onType,
+  onChoose,
+  placeholder,
+  leading,
+  invalid,
+  describedBy,
+  autoFocus,
+}: {
+  id: string;
+  value: string;
+  items: T[];
+  itemKey: (item: T) => string;
+  renderItem: (item: T) => React.ReactNode;
+  onType: (value: string) => void;
+  onChoose: (item: T) => void;
+  placeholder: string;
+  /** Sits inside the field's left edge, such as the customer's avatar. */
+  leading?: React.ReactNode;
+  invalid?: boolean;
+  describedBy?: string;
+  autoFocus?: boolean;
+}) {
+  const listId = useId();
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(0);
+  const query = value.trim();
+  const shown = open && query.length > 0 && items.length > 0;
+
+  useEffect(() => setActive(0), [query]);
+
+  const choose = (index: number) => {
+    const item = items[index];
+    if (item !== undefined) onChoose(item);
+    setOpen(false);
+  };
+
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      if (!query || items.length === 0) return;
+      e.preventDefault();
+      setOpen(true);
+      setActive((a) => (a + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length);
+    } else if (e.key === "Enter" && shown) {
+      e.preventDefault();
+      choose(active);
+    } else if (e.key === "Escape" && shown) {
+      e.stopPropagation();
+      setOpen(false);
+    }
+  };
+
+  return (
+    <div className="relative">
+      {leading}
+      <input
+        id={id}
+        role="combobox"
+        aria-label={placeholder}
+        aria-expanded={shown}
+        aria-controls={listId}
+        aria-autocomplete="list"
+        aria-activedescendant={shown ? `${listId}-${active}` : undefined}
+        aria-invalid={invalid}
+        aria-describedby={describedBy}
+        autoComplete="off"
+        autoFocus={autoFocus}
+        value={value}
+        placeholder={placeholder}
+        onBlur={() => setOpen(false)}
+        onChange={(e) => {
+          onType(e.target.value);
+          setOpen(true);
+        }}
+        onKeyDown={onKeyDown}
+        className={cn(FIELD, leading ? "pl-12" : undefined)}
+      />
+      {shown && (
+        <ul
+          id={listId}
+          role="listbox"
+          // Keep focus in the input while a row is pressed.
+          onMouseDown={(e) => e.preventDefault()}
+          className={cn(
+            "avara-cash-pop absolute top-[calc(100%+0.5rem)] right-0 left-0 z-20 max-h-72 space-y-0.5 overflow-y-auto bg-card/95 p-1.5 backdrop-blur-xl [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+            RAISED,
+            "rounded-[1.5rem]",
+          )}
+        >
+          {items.map((item, i) => (
+            <li
+              key={itemKey(item)}
+              id={`${listId}-${i}`}
+              role="option"
+              aria-selected={active === i}
+              onMouseMove={() => setActive(i)}
+              onClick={() => choose(i)}
+              className={cn(
+                "flex cursor-pointer items-center gap-3 rounded-[1.1rem] px-2.5 py-2 transition-colors duration-300",
+                SOFT,
+                active === i && "bg-foreground/[0.05]",
+              )}
+            >
+              {renderItem(item)}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+/** The customer's face inside the field. A click opens drawn faces and an upload. */
+function AvatarMenu({
+  name,
+  value,
+  onChange,
+}: {
+  name: string;
+  value: string;
+  onChange: (value: string) => void;
+}) {
+  const rootRef = useRef<HTMLDivElement>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
+  const [open, setOpen] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const away = (e: PointerEvent) => {
+      if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("pointerdown", away);
+    return () => document.removeEventListener("pointerdown", away);
+  }, [open]);
+
+  const pick = (src: string) => {
+    onChange(src);
+    setOpen(false);
+  };
+
+  const face = (src: string, label: string) => (
+    <button
+      key={label}
+      type="button"
+      role="radio"
+      aria-checked={value === src}
+      aria-label={label}
+      onClick={() => pick(src)}
+      className={cn(
+        "grid size-12 cursor-pointer place-items-center rounded-full transition-[transform,box-shadow] duration-500 active:scale-95",
+        SOFT,
+        FOCUS,
+        value === src ? "ring-2 ring-primary/50 ring-offset-2 ring-offset-card" : "hover:scale-105",
+      )}
+    >
+      <Avatar name={name} src={src} size={48} />
+    </button>
+  );
+
+  return (
+    <div
+      ref={rootRef}
+      className="absolute top-1/2 left-1.5 z-10 -translate-y-1/2"
+      onKeyDown={(e) => {
+        if (e.key === "Escape" && open) {
+          e.stopPropagation();
+          setOpen(false);
+        }
+      }}
+    >
+      <button
+        type="button"
+        aria-label="Choose an avatar"
+        aria-haspopup="true"
+        aria-expanded={open}
+        onClick={() => setOpen((o) => !o)}
+        className={cn(
+          "block cursor-pointer rounded-full transition-transform duration-500 hover:scale-105 active:scale-95",
+          SOFT,
+          FOCUS,
+        )}
+      >
+        <Avatar name={name || "?"} src={value} size={32} />
+      </button>
+      {open && (
+        <div
+          role="group"
+          aria-label="Avatars"
+          className={cn("avara-cash-pop absolute top-[calc(100%+0.75rem)] left-0 w-52 p-3", RAISED, "rounded-3xl")}
+        >
+          <div role="radiogroup" aria-label="Avatar" className="flex justify-center gap-4">
+            {face(MALE_AVATAR, "Male avatar")}
+            {face(FEMALE_AVATAR, "Female avatar")}
+          </div>
+          <button
+            type="button"
+            onClick={() => fileRef.current?.click()}
+            className={cn(
+              "mt-3 flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-full text-sm font-medium text-foreground transition-colors duration-500 hover:bg-[#EFEFED] dark:hover:bg-background/70",
+              WELL,
+              SOFT,
+              FOCUS,
+            )}
+          >
+            <UploadIcon className="size-4" />
+            Add image
+          </button>
+          <input
+            ref={fileRef}
+            type="file"
+            accept="image/*"
+            hidden
+            onChange={async (e) => {
+              const file = e.target.files?.[0];
+              e.target.value = "";
+              if (!file) return;
+              try {
+                setFailed(false);
+                pick(await readAvatar(file));
+              } catch {
+                setFailed(true);
+              }
+            }}
+          />
+          {failed && (
+            <p role="alert" className="mt-2 px-1 text-xs text-destructive">
+              That file could not be read as an image.
+            </p>
+          )}
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -1513,266 +2088,133 @@ function CustomerField({
   describedBy,
   onType,
   onPick,
+  onAvatar,
 }: {
   id: string;
   value: string;
-  avatar?: string;
+  avatar: string;
   directory: CashDirectoryUser[];
   fmt: Formatters;
   invalid: boolean;
   describedBy?: string;
   onType: (value: string) => void;
   onPick: (user: CashDirectoryUser) => void;
+  onAvatar: (value: string) => void;
 }) {
-  const listId = useId();
-  const [open, setOpen] = useState(false);
-  const [active, setActive] = useState(0);
   const query = value.trim();
   const matches = useMemo(
     () =>
-      directory
-        .filter((u) => !query || u.name.toLowerCase().includes(query.toLowerCase()))
-        .slice(0, 5),
+      query
+        ? directory.filter((u) => u.name.toLowerCase().includes(query.toLowerCase())).slice(0, 5)
+        : [],
     [directory, query],
   );
-  const exact = directory.some((u) => u.name.toLowerCase() === query.toLowerCase());
-  const showNew = query.length > 0 && !exact;
-  const count = matches.length + (showNew ? 1 : 0);
-
-  useEffect(() => setActive(0), [query]);
-
-  const choose = (index: number) => {
-    const user = matches[index];
-    if (user) onPick(user);
-    setOpen(false);
-  };
-
-  const onKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-      e.preventDefault();
-      setOpen(true);
-      if (count > 0) setActive((a) => (a + (e.key === "ArrowDown" ? 1 : -1) + count) % count);
-    } else if (e.key === "Enter" && open && count > 0) {
-      e.preventDefault();
-      choose(active);
-    } else if (e.key === "Escape" && open) {
-      e.stopPropagation();
-      setOpen(false);
-    }
-  };
 
   return (
-    <div className="relative">
-      <span className="pointer-events-none absolute top-1/2 left-1.5 -translate-y-1/2">
-        <Avatar name={query || "?"} src={avatar} size={32} />
-      </span>
-      <input
-        id={id}
-        role="combobox"
-        aria-expanded={open && count > 0}
-        aria-controls={listId}
-        aria-autocomplete="list"
-        aria-activedescendant={open && count > 0 ? `${listId}-${active}` : undefined}
-        aria-invalid={invalid}
-        aria-describedby={describedBy}
-        autoComplete="off"
-        autoFocus
-        value={value}
-        placeholder="Search customers or add a new one"
-        onClick={() => setOpen(true)}
-        onBlur={() => setOpen(false)}
-        onChange={(e) => {
-          onType(e.target.value);
-          setOpen(true);
-        }}
-        onKeyDown={onKeyDown}
-        className={cn(FIELD, "pl-12")}
-      />
-      {open && count > 0 && (
-        <ul
-          id={listId}
-          role="listbox"
-          // Keep focus in the input while a row is pressed.
-          onMouseDown={(e) => e.preventDefault()}
-          className={cn(
-            "avara-cash-pop absolute top-[calc(100%+0.375rem)] right-0 left-0 z-20 max-h-64 overflow-y-auto p-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
-            RAISED,
-            "rounded-3xl",
+    <SuggestInput
+      id={id}
+      value={value}
+      items={matches}
+      itemKey={(user) => user.name}
+      placeholder="Customer name"
+      invalid={invalid}
+      describedBy={describedBy}
+      autoFocus
+      onType={onType}
+      onChoose={onPick}
+      leading={<AvatarMenu name={query} value={avatar} onChange={onAvatar} />}
+      renderItem={(user) => (
+        <>
+          <Avatar name={user.name} src={user.avatar} size={36} />
+          <span className="min-w-0 flex-1">
+            <span className="block truncate text-sm font-medium text-foreground">
+              <Match text={user.name} query={query} />
+            </span>
+            <span className="block text-[11px] text-muted-foreground">
+              {user.count === 0 ? "No entries yet" : `${user.count} ${user.count === 1 ? "entry" : "entries"}`}
+            </span>
+          </span>
+          {user.count > 0 && (
+            <span className={cn("shrink-0 rounded-full px-2.5 py-1 text-xs font-medium text-foreground tabular-nums", PILL)}>
+              {fmt.compact(user.total)}
+            </span>
           )}
-        >
-          {matches.map((user, i) => (
-            <li
-              key={user.name}
-              id={`${listId}-${i}`}
-              role="option"
-              aria-selected={active === i}
-              onMouseMove={() => setActive(i)}
-              onClick={() => choose(i)}
-              className={cn(
-                "flex cursor-pointer items-center gap-3 rounded-2xl px-2.5 py-2 transition-colors duration-200",
-                active === i && "bg-foreground/[0.06]",
-              )}
-            >
-              <Avatar name={user.name} src={user.avatar} size={32} />
-              <span className="min-w-0 flex-1">
-                <span className="block truncate text-sm text-muted-foreground">
-                  <Match text={user.name} query={query} />
-                </span>
-                <span className="block text-[11px] text-muted-foreground/80">
-                  {user.count === 0
-                    ? "Customer"
-                    : `${user.count} ${user.count === 1 ? "entry" : "entries"} · ${fmt.compact(user.total)}`}
-                </span>
-              </span>
-              {user.name.toLowerCase() === query.toLowerCase() && (
-                <CheckIcon animated={false} className="size-4 text-primary" />
-              )}
-            </li>
-          ))}
-          {showNew && (
-            <li
-              id={`${listId}-${matches.length}`}
-              role="option"
-              aria-selected={active === matches.length}
-              onMouseMove={() => setActive(matches.length)}
-              onClick={() => setOpen(false)}
-              className={cn(
-                "flex cursor-pointer items-center gap-3 rounded-2xl px-2.5 py-2 transition-colors duration-200",
-                active === matches.length && "bg-foreground/[0.06]",
-              )}
-            >
-              <span className="grid size-8 place-items-center rounded-full bg-primary/10 text-primary">
-                <UserPlusIcon className="size-4" />
-              </span>
-              <span className="min-w-0 flex-1 truncate text-sm text-foreground">
-                Add <span className="font-semibold">&ldquo;{query}&rdquo;</span> as a new customer
-              </span>
-            </li>
-          )}
-        </ul>
+        </>
       )}
-    </div>
+    />
   );
 }
 
-function AvatarPicker({
-  name,
+/** Typing a note suggests matching phrases, the way the customer field does. */
+function NoteField({
+  id,
   value,
-  onChange,
+  suggestions,
+  onType,
 }: {
-  name: string;
-  value: string | undefined;
-  onChange: (value: string | undefined) => void;
+  id: string;
+  value: string;
+  suggestions: string[];
+  onType: (value: string) => void;
 }) {
-  const fileRef = useRef<HTMLInputElement>(null);
-  const [failed, setFailed] = useState(false);
-  // A face that came from a customer or an upload sits first, as its own choice.
-  const custom = value && !PRESET_AVATARS.includes(value) ? value : undefined;
-  const faces = custom ? [custom, ...PRESET_AVATARS] : PRESET_AVATARS;
-
-  const choice = (on: boolean) =>
-    cn(
-      "grid size-10 shrink-0 cursor-pointer place-items-center rounded-full transition-[transform,box-shadow] duration-500 active:scale-95",
-      SOFT,
-      FOCUS,
-      on ? "ring-2 ring-foreground ring-offset-2 ring-offset-card" : "hover:scale-105",
-    );
+  const query = value.trim().toLowerCase();
+  const matches = useMemo(
+    () => suggestions.filter((s) => s.toLowerCase().includes(query) && s.toLowerCase() !== query).slice(0, 5),
+    [suggestions, query],
+  );
 
   return (
-    <div>
-      <div
-        role="radiogroup"
-        aria-label="Avatar"
-        className="flex items-center gap-2 p-1 [overflow-x:auto] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      >
-        <button
-          type="button"
-          aria-label="Upload a photo"
-          onClick={() => fileRef.current?.click()}
-          className={cn(
-            choice(false),
-            "border border-dashed border-foreground/25 text-muted-foreground hover:text-foreground",
-          )}
-        >
-          <UploadIcon className="size-4" />
-        </button>
-        <input
-          ref={fileRef}
-          type="file"
-          accept="image/*"
-          hidden
-          onChange={async (e) => {
-            const file = e.target.files?.[0];
-            e.target.value = "";
-            if (!file) return;
-            try {
-              setFailed(false);
-              onChange(await readAvatar(file));
-            } catch {
-              setFailed(true);
-            }
-          }}
-        />
-        <button
-          type="button"
-          role="radio"
-          aria-checked={!value}
-          aria-label="Initials"
-          onClick={() => onChange(undefined)}
-          className={choice(!value)}
-        >
-          <Avatar name={name || "?"} size={40} />
-        </button>
-        {faces.map((src, i) => (
-          <button
-            key={src}
-            type="button"
-            role="radio"
-            aria-checked={value === src}
-            aria-label={custom && i === 0 ? "Current photo" : `Avatar ${custom ? i : i + 1}`}
-            onClick={() => onChange(src)}
-            className={choice(value === src)}
-          >
-            <Avatar name={name || "?"} src={src} size={40} />
-          </button>
-        ))}
-      </div>
-      {failed && (
-        <p role="alert" className="mt-1 px-1 text-xs text-destructive">
-          That file could not be read as an image.
-        </p>
+    <SuggestInput
+      id={id}
+      value={value}
+      items={matches}
+      itemKey={(s) => s}
+      placeholder="Note"
+      autoFocus
+      onType={onType}
+      onChoose={onType}
+      renderItem={(s) => (
+        <span className="min-w-0 flex-1 truncate px-1 text-sm text-foreground">
+          <Match text={s} query={value.trim()} />
+        </span>
       )}
-    </div>
+    />
   );
 }
 
 function EntryModal({
   state,
   directory,
-  todayKey,
+  weekStartsOn,
   fmt,
   onSave,
   onDelete,
   onClose,
+  style,
 }: {
   state: ModalState;
   directory: CashDirectoryUser[];
-  todayKey: string;
+  weekStartsOn: 0 | 1;
   fmt: Formatters;
   onSave: (entry: Omit<CashEntry, "id"> & { id?: string }) => void;
   onDelete: (id: string) => void;
   onClose: () => void;
+  style?: React.CSSProperties;
 }) {
   const uid = useId();
   const editing = state.mode === "edit" ? state.entry : null;
   const initialDate = state.mode === "edit" ? state.entry.date : state.date;
 
   const [date, setDate] = useState(initialDate);
-  const [type, setType] = useState<CashEntryType>(editing?.type ?? "sales");
+  const [type, setType] = useState<CashEntryType>(
+    editing?.type ?? (state.mode === "add" ? state.type : undefined) ?? "sales",
+  );
   const [party, setParty] = useState(editing?.party ?? "");
-  const [avatar, setAvatar] = useState<string | undefined>(editing?.avatar);
+  const [avatar, setAvatar] = useState(editing?.avatar ?? DEFAULT_AVATAR);
   const [amount, setAmount] = useState(editing ? String(editing.amount) : "");
   const [note, setNote] = useState(editing?.note ?? "");
+  // The note field stays out of the way until it is asked for.
+  const [noteOpen, setNoteOpen] = useState(Boolean(editing?.note));
   const [error, setError] = useState<{ field: "party" | "amount"; message: string } | null>(null);
 
   const dialogRef = useRef<HTMLFormElement>(null);
@@ -1806,21 +2248,15 @@ function EntryModal({
     }
   };
 
-  const dateOptions = useMemo(() => {
-    const tomorrow = addDays(todayKey, 1);
-    const week = addDays(todayKey, 7);
-    const named: Record<string, string> = { [todayKey]: "Today", [tomorrow]: "Tomorrow", [week]: "In a week" };
-    const keys = [...new Set([initialDate, todayKey, tomorrow, week])].sort();
-    return keys.map((key) => ({ key, label: named[key] ?? fmt.short.format(parseKey(key)) }));
-  }, [initialDate, todayKey, fmt]);
+  const dateValue = useMemo(() => parseKey(date), [date]);
 
-  const amountValue = Number.parseFloat(amount.replace(/,/g, ""));
+  const amountValue = Number.parseFloat(amount);
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!party.trim()) return setError({ field: "party", message: "Pick or type a customer." });
+    if (!party.trim()) return setError({ field: "party", message: "Enter a customer name." });
     if (!Number.isFinite(amountValue) || amountValue <= 0)
-      return setError({ field: "amount", message: "Pick an amount or type one above zero." });
+      return setError({ field: "amount", message: "Enter an amount above zero." });
     onSave({
       id: editing?.id,
       date,
@@ -1834,15 +2270,12 @@ function EntryModal({
 
   const pickUser = (user: CashDirectoryUser) => {
     setParty(user.name);
-    setAvatar(user.avatar);
+    setAvatar(user.avatar ?? DEFAULT_AVATAR);
     setError(null);
   };
 
-  const topUsers = directory.slice(0, 5);
-  const known = directory.some((u) => u.name.toLowerCase() === party.trim().toLowerCase());
-
   return (
-    <div className="fixed inset-0 z-[100] grid place-items-center p-4" onKeyDown={onKeyDown}>
+    <div className="fixed inset-0 z-[100] grid place-items-center p-4" style={style} onKeyDown={onKeyDown}>
       <div aria-hidden onClick={onClose} className="avara-cash-fade absolute inset-0 bg-black/30 backdrop-blur-sm" />
       <form
         ref={dialogRef}
@@ -1852,7 +2285,8 @@ function EntryModal({
         noValidate
         onSubmit={submit}
         className={cn(
-          "avara-cash-pop relative max-h-[calc(100dvh-2rem)] w-full max-w-[26rem] overflow-y-auto p-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+          // Tall windows let the date and avatar popovers float past the card; only a short one scrolls it.
+          "avara-cash-pop relative w-full max-w-[26rem] p-6 [@media(max-height:46rem)]:max-h-[calc(100dvh-2rem)] [@media(max-height:46rem)]:overflow-y-auto [@media(max-height:46rem)]:[scrollbar-width:none] [@media(max-height:46rem)]:[&::-webkit-scrollbar]:hidden",
           RAISED,
         )}
       >
@@ -1877,129 +2311,77 @@ function EntryModal({
           </button>
         </div>
 
-        <div className="mt-5 space-y-5">
-          <div className="space-y-1.5">
-            <Label>Type</Label>
-            <TypeSwitch label="Entry type" value={type} onChange={(v) => v !== "all" && setType(v)} className="w-full" />
-            <p className="px-1 text-xs text-muted-foreground">{TYPE_BY_ID[type].hint}</p>
-          </div>
+        <div className="mt-5 space-y-3">
+          <TypeSwitch label="Entry type" value={type} onChange={(v) => v !== "all" && setType(v)} fill />
 
-          <div className="space-y-1.5">
-            <Label>When</Label>
-            <ToggleGroup
-              type="single"
-              variant="segmented"
-              size="sm"
-              aria-label="Date"
-              className="w-full"
-              value={date}
-              onValueChange={(v) => v && setDate(v)}
+          <DatePickerBlock
+            variant="well"
+            placeholder="Date"
+            value={dateValue}
+            weekStartsOn={weekStartsOn}
+            onChange={(d) => setDate(keyOf(d))}
+          />
+
+          <CustomerField
+            id={`${uid}-party`}
+            value={party}
+            avatar={avatar}
+            directory={directory}
+            fmt={fmt}
+            invalid={error?.field === "party"}
+            describedBy={error ? `${uid}-error` : undefined}
+            onType={(v) => {
+              setParty(v);
+              setError(null);
+            }}
+            onPick={pickUser}
+            onAvatar={setAvatar}
+          />
+
+          <div className="relative">
+            <span
+              aria-hidden
+              className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-sm text-muted-foreground"
             >
-              {dateOptions.map((o) => (
-                <ToggleGroupItem key={o.key} value={o.key} className="flex-1">
-                  {o.label}
-                </ToggleGroupItem>
-              ))}
-            </ToggleGroup>
-          </div>
-
-          <div className="space-y-1.5">
-            <Label htmlFor={`${uid}-party`}>Customer</Label>
-            <CustomerField
-              id={`${uid}-party`}
-              value={party}
-              avatar={avatar}
-              directory={directory}
-              fmt={fmt}
-              invalid={error?.field === "party"}
-              describedBy={error ? `${uid}-error` : undefined}
-              onType={(v) => {
-                setParty(v);
-                setError(null);
-              }}
-              onPick={pickUser}
-            />
-            {topUsers.length > 0 && (
-              <div role="group" aria-label="Frequent customers" className="flex flex-wrap gap-1.5 pt-1">
-                {topUsers.map((user) => {
-                  const on = user.name.toLowerCase() === party.trim().toLowerCase();
-                  return (
-                    <button
-                      key={user.name}
-                      type="button"
-                      aria-pressed={on}
-                      onClick={() => pickUser(user)}
-                      className={cn(
-                        "flex h-8 max-w-full cursor-pointer items-center gap-1.5 rounded-full pr-3 pl-1 text-xs font-medium transition-[background-color,transform] duration-500 active:scale-95",
-                        SOFT,
-                        FOCUS,
-                        on ? "bg-foreground text-background" : cn(WELL, "text-foreground hover:bg-foreground/[0.08]"),
-                      )}
-                    >
-                      <Avatar name={user.name} src={user.avatar} size={24} />
-                      <span className="truncate">{user.name}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            )}
-          </div>
-
-          <div className="space-y-1.5">
-            <Label>{known ? "Avatar" : "Avatar for the new customer"}</Label>
-            <AvatarPicker name={party} value={avatar} onChange={setAvatar} />
-          </div>
-
-          <div className="space-y-2">
-            <Label htmlFor={`${uid}-amount`}>Amount</Label>
-            <div className="relative">
-              <span
-                aria-hidden
-                className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-sm text-muted-foreground"
-              >
-                {fmt.symbol}
-              </span>
-              <input
-                id={`${uid}-amount`}
-                inputMode="decimal"
-                value={amount}
-                aria-invalid={error?.field === "amount"}
-                aria-describedby={error ? `${uid}-error` : undefined}
-                placeholder="0"
-                onChange={(e) => {
-                  setAmount(e.target.value);
-                  setError(null);
-                }}
-                className={cn(FIELD, "pl-9 tabular-nums")}
-              />
-            </div>
-            <QuickFill
-              label="Amount presets"
-              options={AMOUNT_PRESETS.map((n) => ({ key: String(n), label: fmt.compact(n) }))}
-              isOn={(key) => amountValue === Number(key)}
-              onPick={(key) => {
-                setAmount(key);
-                setError(null);
-              }}
-            />
-          </div>
-
-          <div className="space-y-2">
-            <Label htmlFor={`${uid}-note`}>Note</Label>
+              {fmt.symbol}
+            </span>
             <input
+              id={`${uid}-amount`}
+              inputMode="decimal"
+              aria-label="Amount"
+              value={amount}
+              aria-invalid={error?.field === "amount"}
+              aria-describedby={error ? `${uid}-error` : undefined}
+              placeholder="Amount"
+              onChange={(e) => {
+                setAmount(cleanAmount(e.target.value));
+                setError(null);
+              }}
+              className={cn(FIELD, "pl-9 tabular-nums")}
+            />
+          </div>
+
+          {noteOpen ? (
+            <NoteField
               id={`${uid}-note`}
               value={note}
-              placeholder="Optional"
-              onChange={(e) => setNote(e.target.value)}
-              className={FIELD}
+              suggestions={NOTE_PRESETS[type]}
+              onType={setNote}
             />
-            <QuickFill
-              label="Note presets"
-              options={NOTE_PRESETS[type].map((n) => ({ key: n, label: n }))}
-              isOn={(key) => note === key}
-              onPick={(key) => setNote(note === key ? "" : key)}
-            />
-          </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setNoteOpen(true)}
+              className={cn(
+                "inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-sm font-medium text-muted-foreground transition-colors duration-500 hover:bg-foreground/[0.06] hover:text-foreground",
+                SOFT,
+                FOCUS,
+              )}
+            >
+              <PlusIcon className="size-3.5" />
+              Add a note
+            </button>
+          )}
         </div>
 
         {error && (
@@ -2037,7 +2419,8 @@ function EntryModal({
           <button
             type="submit"
             className={cn(
-              "inline-flex h-11 cursor-pointer items-center rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground transition-[transform,opacity] duration-500 hover:opacity-90 active:scale-[0.98]",
+              "inline-flex h-11 cursor-pointer items-center rounded-full px-6 text-sm font-medium transition-[transform,opacity] duration-500 hover:opacity-90 active:scale-[0.98]",
+              BTN_FILL,
               SOFT,
               FOCUS,
             )}

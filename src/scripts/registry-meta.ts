@@ -374,7 +374,7 @@ export const META: Record<string, ItemMeta> = {
     description:
       "A sales calendar that totals sales and dues for every day of the month, with customer faces, weekly totals, a day popover and an add and edit form. Use it to see where cash is coming in and what is still to be collected.",
     categories: ["dates", "data-display"],
-    docs: "Named exports: CashCalendar (also the default), plus the CashEntry, CashEntryType, CashUser and CashCalendarProps types. Every entry is { id, date: 'YYYY-MM-DD', type: 'sales' | 'due', party, amount, note?, avatar? }. Seed with `defaultEntries` and `users` (the customers the form suggests); adds, edits and removes live in component state and are reported through `onEntriesChange`. Set `currency` (ISO 4217), `locale`, `weekStartsOn` (1 Monday, 0 Sunday) and, for stable server output, `today`. Composes toggle-group (segmented) and ui-animated-icons. For scheduling events rather than money, use `calendar`.",
+    docs: "Named exports: CashCalendar (also the default), plus the CashEntry, CashEntryType, CashUser and CashCalendarProps types. Every entry is { id, date: 'YYYY-MM-DD', type: 'sales' | 'due', party, amount, note?, avatar? }. Seed with `defaultEntries` and `users` (the customers the form suggests); adds, edits and removes live in component state and are reported through `onEntriesChange`. Set `currency` (ISO 4217), `locale`, `weekStartsOn` (1 Monday, 0 Sunday), `color` (button fill, black and white by default) and, for stable server output, `today`. Composes date-picker and ui-animated-icons. For scheduling events rather than money, use `calendar`.",
   },
   "toggle-group": {
     description:
@@ -553,7 +553,7 @@ export const META: Record<string, ItemMeta> = {
     description:
       "A tab panel whose rail runs across the top or down the side, with GSAP transitions between panels. Use it for settings and documentation sections with long content.",
     categories: ["navigation", "layout"],
-    docs: "Named exports: VerticalTabs, getThemeStyles (from vertical-tabs-theme.ts, which installs alongside). `tabs` take { id, label, icon?, content }. `orientation` defaults to horizontal and switches to vertical without changing the API. Variants: default | glass | minimal | bordered | underline | segmented | soft | elevated — every one renders in both orientations. Ships full tablist semantics: arrow keys along the rail, Home/End, and a focus ring drawn in your accent. `underline` and `segmented` move a single measured indicator between tabs; motion is skipped under prefers-reduced-motion.",
+    docs: "Named exports: VerticalTabs, getThemeStyles (from vertical-tabs-theme.ts, which installs alongside). `tabs` take { id, label, icon?, content }. `orientation` defaults to horizontal and switches to vertical without changing the API. Variants: default | glass | minimal | bordered | underline | segmented | pill | soft | elevated — every one renders in both orientations. Ships full tablist semantics: arrow keys along the rail, Home/End, and a focus ring drawn in your accent. `underline`, `segmented` and `pill` move a single measured indicator between tabs; motion is skipped under prefers-reduced-motion.",
   },
   item: {
     description:

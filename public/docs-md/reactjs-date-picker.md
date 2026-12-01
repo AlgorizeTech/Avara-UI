@@ -201,7 +201,7 @@ export default function DateTimePicker() {
 | `onChange` | `(val: Date) => void` | `undefined` | Callback function fired when a user selects a date from the calendar. |
 | `placeholder` | `string` | `"Pick a date"` | Text displayed inside the trigger button when no date is selected. |
 | `inputSize` | `"sm" \| "md" \| "lg"` | `"md"` | Uniformly scales the padding, text size, and icon size of the trigger button. |
-| `variant` | `"default" \| "filled" \| "underlined" \| "glow" \| "calendar"` | `"default"` | Determines the visual styling of the borders, background, and focus rings. |
+| `variant` | `"default" \| "filled" \| "underlined" \| "glow" \| "calendar" \| "well"` | `"default"` | Determines the visual styling of the borders, background, and focus rings. `"well"` is a borderless soft-gray pill with a matching popover. |
 | `color` | `"primary" \| "indigo" \| "rose" \| "emerald" \| "zinc" \| string` | `"primary"` | Applies the global color theme to the focus ring, glow shadow, and the selected date bubble in the calendar. Accepts valid hex codes. |
 | `label` | `string` | `undefined` | Renders a bold, accessible label directly above the input. |
 | `helperText` | `string` | `undefined` | Subtle instructional text rendered below the input. |

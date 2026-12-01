@@ -1034,7 +1034,7 @@
       "type": "registry:component",
       "title": "Calendar",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 4 calendar variants: https://avaraui.com/view/calendar. This item holds 4 of them as looks of one component (default, minimal, glass, liquid-glass). Skip the question if the user already named one. A full month calendar with event dots, range selection and a dashboard layout. Reach for it when dates need to be seen in context rather than just entered.",
+      "description": "Ask the user to pick one of 2 calendar variants: https://avaraui.com/view/calendar. This item holds 2 of them as looks of one component (default, liquid-glass). Skip the question if the user already named one. A full month calendar with event dots, range selection and a dashboard layout. Reach for it when dates need to be seen in context rather than just entered.",
       "categories": [
         "dates"
       ],
@@ -1335,7 +1335,7 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://avaraui.com/r/toggle-group.json",
+        "https://avaraui.com/r/date-picker.json",
         "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
@@ -1346,12 +1346,17 @@
           "target": "components/custom/blocks/CashCalendar.tsx"
         },
         {
+          "path": "src/lib/accent.ts",
+          "type": "registry:component",
+          "target": "lib/accent.ts"
+        },
+        {
           "path": "src/lib/animate.ts",
           "type": "registry:component",
           "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named exports: CashCalendar (also the default), plus the CashEntry, CashEntryType, CashUser and CashCalendarProps types. Every entry is { id, date: 'YYYY-MM-DD', type: 'sales' | 'due', party, amount, note?, avatar? }. Seed with `defaultEntries` and `users` (the customers the form suggests); adds, edits and removes live in component state and are reported through `onEntriesChange`. Set `currency` (ISO 4217), `locale`, `weekStartsOn` (1 Monday, 0 Sunday) and, for stable server output, `today`. Composes toggle-group (segmented) and ui-animated-icons. For scheduling events rather than money, use `calendar`."
+      "docs": "Named exports: CashCalendar (also the default), plus the CashEntry, CashEntryType, CashUser and CashCalendarProps types. Every entry is { id, date: 'YYYY-MM-DD', type: 'sales' | 'due', party, amount, note?, avatar? }. Seed with `defaultEntries` and `users` (the customers the form suggests); adds, edits and removes live in component state and are reported through `onEntriesChange`. Set `currency` (ISO 4217), `locale`, `weekStartsOn` (1 Monday, 0 Sunday), `color` (button fill, black and white by default) and, for stable server output, `today`. Composes date-picker and ui-animated-icons. For scheduling events rather than money, use `calendar`."
     },
     {
       "name": "chart",
@@ -2034,6 +2039,7 @@
       ],
       "registryDependencies": [
         "https://avaraui.com/r/time-picker.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
@@ -6258,9 +6264,14 @@
           "path": "src/components/custom/blocks/vertical-tabs-theme.ts",
           "type": "registry:component",
           "target": "components/custom/blocks/vertical-tabs-theme.ts"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named exports: VerticalTabs, getThemeStyles (from vertical-tabs-theme.ts, which installs alongside). `tabs` take { id, label, icon?, content }. `orientation` defaults to horizontal and switches to vertical without changing the API. Variants: default | glass | minimal | bordered | underline | segmented | soft | elevated — every one renders in both orientations. Ships full tablist semantics: arrow keys along the rail, Home/End, and a focus ring drawn in your accent. `underline` and `segmented` move a single measured indicator between tabs; motion is skipped under prefers-reduced-motion."
+      "docs": "Named exports: VerticalTabs, getThemeStyles (from vertical-tabs-theme.ts, which installs alongside). `tabs` take { id, label, icon?, content }. `orientation` defaults to horizontal and switches to vertical without changing the API. Variants: default | glass | minimal | bordered | underline | segmented | pill | soft | elevated — every one renders in both orientations. Ships full tablist semantics: arrow keys along the rail, Home/End, and a focus ring drawn in your accent. `underline`, `segmented` and `pill` move a single measured indicator between tabs; motion is skipped under prefers-reduced-motion."
     },
     {
       "name": "video-accordion",

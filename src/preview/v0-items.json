@@ -172,8 +172,6 @@
   },
   "calendar": {
     "calendar-dashboard": "Calendar — Calendar dashboard",
-    "minimal": "Calendar — Minimal",
-    "glass": "Calendar — Glass",
     "liquid-glass": "Calendar — Liquid Glass"
   },
   "card": {
@@ -1135,6 +1133,7 @@
     "vertical-tabs": "Tabs — Vertical tabs",
     "underline": "Tabs — Underline",
     "segmented": "Tabs — Segmented",
+    "pill": "Tabs — Pill",
     "soft": "Tabs — Soft",
     "elevated": "Tabs — Elevated",
     "minimal": "Tabs — Minimal",

@@ -118,7 +118,7 @@ export default function CalendarDemo({
         className={cn(
           "mx-auto w-full",
           variant === "default" &&
-            "rounded-3xl bg-[#F5F5F4] p-4 sm:p-6 md:p-8 dark:bg-transparent",
+            "p-4 sm:p-6 md:p-8",
         )}
       >
         {calendar}

@@ -83,19 +83,23 @@ const DEMO_ENTRIES: CashEntry[] = SEED.filter(
 export default function CashCalendarDemo({
   currency = "USD",
   weekStartsOn = 1,
+  color = "primary",
 }: {
   currency?: string;
   weekStartsOn?: 0 | 1;
+  /** The docs colour picker. "primary" is its Default, which the calendar shows as black and white. */
+  color?: string;
 }) {
   // The cards are white and lit by a shadow, so they sit on the soft stone stage
   // (transparent in dark mode).
   return (
     <div className="w-full">
-      <div className="mx-auto w-full max-w-full rounded-3xl bg-[#F5F5F4] p-4 sm:p-6 md:p-8 dark:bg-transparent">
+      <div className="mx-auto w-full max-w-full">
         <CashCalendar
           key={`${currency}-${weekStartsOn}`}
           currency={currency}
           weekStartsOn={weekStartsOn}
+          color={color}
           users={USERS}
           defaultEntries={DEMO_ENTRIES}
         />
