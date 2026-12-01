@@ -451,6 +451,156 @@ function MarvellaCollectionsSection({
   );
 }
 
+function FourPointStarGlyph({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" />
+    </svg>
+  );
+}
+
+function MarvellaBrandRibbonMarquee({
+  isDark,
+  prefersReducedMotion,
+}: {
+  isDark: boolean;
+  prefersReducedMotion: boolean | null;
+}) {
+  const ribbonRef = useRef<HTMLElement>(null);
+  const isRibbonInView = useInView(ribbonRef, { once: true, amount: 0.25 });
+  const items = Array.from({ length: 10 });
+
+  const renderTrackGroup = (
+    prefix: string,
+    variant: "extra-bold" | "bold",
+    ariaHidden?: boolean,
+  ) => (
+    <div
+      aria-hidden={ariaHidden}
+      className="flex shrink-0 items-center gap-6 @2xl:gap-8 pr-6 @2xl:pr-8"
+    >
+      {items.map((_, idx) => (
+        <React.Fragment key={`${prefix}-${variant}-${idx}`}>
+          <span
+            className={cn(
+              "font-serif italic tracking-[-0.02em] text-[18px] @2xl:text-[22px] whitespace-nowrap",
+              variant === "extra-bold" ? "font-black" : "font-semibold",
+              isDark ? "text-white" : "text-zinc-950",
+            )}
+          >
+            marvella.
+          </span>
+          <motion.span
+            animate={prefersReducedMotion ? undefined : { rotate: 360 }}
+            transition={{
+              duration: 8,
+              repeat: Infinity,
+              ease: "linear",
+            }}
+            className={cn(
+              "inline-flex shrink-0",
+              isDark ? "text-zinc-100" : "text-zinc-950",
+            )}
+          >
+            <FourPointStarGlyph
+              className={
+                variant === "extra-bold"
+                  ? "h-[18px] w-[18px] @2xl:h-5 @2xl:w-5"
+                  : "h-4 w-4 @2xl:h-4.5 @2xl:w-4.5"
+              }
+            />
+          </motion.span>
+        </React.Fragment>
+      ))}
+    </div>
+  );
+
+  const diagonalWipeMask =
+    "linear-gradient(132deg, black 48.5%, transparent 51.5%)";
+
+  return (
+    <section
+      ref={ribbonRef}
+      aria-label="Marvella brand ticker"
+      className={cn(
+        "not-prose relative w-full overflow-hidden border-y transition-colors duration-300",
+        isDark
+          ? "border-white/10 bg-[#090909] text-white"
+          : "border-zinc-200/80 bg-white text-zinc-950",
+      )}
+    >
+      <div className="relative z-10 mx-auto w-full max-w-[1020px] overflow-hidden py-4 @2xl:py-5">
+        {prefersReducedMotion ? (
+          <div className="flex items-center justify-center gap-6 px-4 overflow-hidden">
+            {renderTrackGroup("static", "bold")}
+          </div>
+        ) : (
+          <div className="relative">
+            {/* Base Layer (Before wipe): Extra bold */}
+            <motion.div
+              className="flex w-max will-change-transform"
+              animate={{ x: ["0%", "-50%"] }}
+              transition={{
+                duration: 90,
+                repeat: Infinity,
+                ease: "linear",
+              }}
+            >
+              {renderTrackGroup("a", "extra-bold")}
+              {renderTrackGroup("b", "extra-bold", true)}
+            </motion.div>
+
+            {/* Single Left-to-Right Diagonal Wipe on In-View (Transitions to bold & stays) */}
+            <motion.div
+              aria-hidden="true"
+              initial={{ maskPosition: "100% 0%" }}
+              animate={
+                isRibbonInView
+                  ? { maskPosition: "0% 0%" }
+                  : { maskPosition: "100% 0%" }
+              }
+              transition={{
+                duration: 4,
+                ease: "easeInOut",
+              }}
+              style={{
+                maskImage: diagonalWipeMask,
+                WebkitMaskImage: diagonalWipeMask,
+                maskSize: "260% 100%",
+                WebkitMaskSize: "260% 100%",
+                maskRepeat: "no-repeat",
+                WebkitMaskRepeat: "no-repeat",
+              }}
+              className={cn(
+                "pointer-events-none absolute inset-0 z-10",
+                isDark ? "bg-[#090909]" : "bg-white",
+              )}
+            >
+              <motion.div
+                className="flex w-max will-change-transform"
+                animate={{ x: ["0%", "-50%"] }}
+                transition={{
+                  duration: 90,
+                  repeat: Infinity,
+                  ease: "linear",
+                }}
+              >
+                {renderTrackGroup("bold-a", "bold", true)}
+                {renderTrackGroup("bold-b", "bold", true)}
+              </motion.div>
+            </motion.div>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
 const MARVELLA_FOOTER_COLUMNS = [
   {
     title: "MENU",
@@ -1017,6 +1167,12 @@ function MarvellaHeroPreview({
 
       {/* Ultra-slow Infinite Right-to-Left Partner Logo Marquee */}
       <MarvellaPartnerMarquee
+        isDark={isDark}
+        prefersReducedMotion={prefersReducedMotion}
+      />
+
+      {/* Brand Ribbon Marquee with Rotating Stars & Diagonal Sheen */}
+      <MarvellaBrandRibbonMarquee
         isDark={isDark}
         prefersReducedMotion={prefersReducedMotion}
       />
