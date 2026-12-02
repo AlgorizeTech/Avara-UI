@@ -12,13 +12,10 @@ import {
   ClockIcon as Clock,
   DownloadIcon as Download,
   Edit2Icon as Edit2,
-  HashIcon as Hash,
   type IconComponent,
   MenuIcon as Menu,
-  MessageSquareIcon as MessageSquare,
   PlusIcon as Plus,
   Trash2Icon as Trash2,
-  VideoIcon as Video,
   XIcon as X,
 } from "@/components/custom/ui/animated-icons";
 import * as React from "react";
@@ -32,6 +29,41 @@ import { Button } from "../ui/button";
 import { buttonVariants } from "../ui/button-variants";
 import { SelectBlock } from "./SelectBlock";
 
+type BrandIcon = (props: { className?: string }) => React.ReactElement;
+
+const MeetIcon: BrandIcon = ({ className }) => (
+  <svg aria-hidden viewBox="0 0 24 24" className={className}>
+    <path fill="#00832d" d="M14.5 8.2v7.6l3.1 2.6c.5.4 1.2.1 1.2-.5V6.1c0-.6-.7-.9-1.2-.5z" />
+    <path fill="#0066da" d="M2 8.2h12.5v7.6H2z" />
+    <path fill="#e94235" d="M2 8.2V5.8C2 4.8 2.8 4 3.8 4H9l5.5 4.2z" />
+    <path fill="#ffba00" d="M2 15.8v2.4c0 1 .8 1.8 1.8 1.8H9l5.5-4.2z" />
+    <path fill="#00ac47" d="M9 4h4.7c.5 0 .8.4.8.8v3.4z" />
+    <path fill="#00832d" d="M14.5 15.8V19.2c0 .5-.4.8-.8.8H9z" />
+  </svg>
+);
+
+const SlackIcon: BrandIcon = ({ className }) => (
+  <svg aria-hidden viewBox="0 0 512 512" fill="none" className={className}>
+    <g strokeLinecap="round" strokeWidth="78">
+      <path stroke="#36c5f0" d="m110 207h97m0-97h.1v-.1" />
+      <path stroke="#2eb67d" d="m305 110v97m97 0v.1h.1" />
+      <path stroke="#ecb22e" d="m402 305h-97m0 97h-.1v.1" />
+      <path stroke="#e01e5a" d="M110 305h.1v.1m97 0v97" />
+    </g>
+  </svg>
+);
+
+const DiscordIcon: BrandIcon = ({ className }) => (
+  <svg aria-hidden viewBox="0 0 24 24" fill="#5865F2" className={className}>
+    <path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z" />
+  </svg>
+);
+
+const PLATFORM_ICON: Record<string, BrandIcon> = {
+  meet: MeetIcon,
+  slack: SlackIcon,
+  discord: DiscordIcon,
+};
 const EVENT_TYPE_OPTIONS = [
   { label: "Pentest", value: "pentest" },
   { label: "Kick-Off", value: "kickoff" },
@@ -1052,6 +1084,11 @@ const MUTED: Record<Tone, string> = {
   glass: "text-neutral-600 dark:text-white/70",
   liquid: "text-white/70",
 };
+/** Primary action on glass surfaces, where the theme primary (black) would swallow its own text. */
+const PRIMARY_ON_SURFACE: Record<Exclude<Tone, "plain">, string> = {
+  glass: "bg-neutral-900 text-white hover:opacity-90 dark:bg-white dark:text-neutral-900",
+  liquid: "bg-white/35 text-white hover:bg-white/45 backdrop-blur-md shadow-[inset_0_1px_1px_rgba(255,255,255,0.4)]",
+};
 /** A button that sits in a surface: a soft gray well with a hover step. */
 const WELL_BUTTON: Record<Tone, string> = {
   plain: `${WELL_PLAIN} text-foreground`,
@@ -1164,41 +1201,6 @@ const FILTER_GROUPS: FilterGroup[] = [
   },
 ];
 
-type BrandIcon = (props: { className?: string }) => React.ReactElement;
-
-const MeetIcon: BrandIcon = ({ className }) => (
-  <svg aria-hidden viewBox="0 0 24 24" className={className}>
-    <path fill="#00832d" d="M14.5 8.2v7.6l3.1 2.6c.5.4 1.2.1 1.2-.5V6.1c0-.6-.7-.9-1.2-.5z" />
-    <path fill="#0066da" d="M2 8.2h12.5v7.6H2z" />
-    <path fill="#e94235" d="M2 8.2V5.8C2 4.8 2.8 4 3.8 4H9l5.5 4.2z" />
-    <path fill="#ffba00" d="M2 15.8v2.4c0 1 .8 1.8 1.8 1.8H9l5.5-4.2z" />
-    <path fill="#00ac47" d="M9 4h4.7c.5 0 .8.4.8.8v3.4z" />
-    <path fill="#00832d" d="M14.5 15.8V19.2c0 .5-.4.8-.8.8H9z" />
-  </svg>
-);
-
-const SlackIcon: BrandIcon = ({ className }) => (
-  <svg aria-hidden viewBox="0 0 512 512" fill="none" className={className}>
-    <g strokeLinecap="round" strokeWidth="78">
-      <path stroke="#36c5f0" d="m110 207h97m0-97h.1v-.1" />
-      <path stroke="#2eb67d" d="m305 110v97m97 0v.1h.1" />
-      <path stroke="#ecb22e" d="m402 305h-97m0 97h-.1v.1" />
-      <path stroke="#e01e5a" d="M110 305h.1v.1m97 0v97" />
-    </g>
-  </svg>
-);
-
-const DiscordIcon: BrandIcon = ({ className }) => (
-  <svg aria-hidden viewBox="0 0 24 24" fill="#5865F2" className={className}>
-    <path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z" />
-  </svg>
-);
-
-const PLATFORM_ICON: Record<string, BrandIcon> = {
-  meet: MeetIcon,
-  slack: SlackIcon,
-  discord: DiscordIcon,
-};
 const PLATFORM_LABEL: Record<string, string> = {
   meet: "Google Meet",
   slack: "Slack",
@@ -1790,7 +1792,7 @@ function CellEvents({
   const moreOpen = activePopupEventId === moreId;
   return (
     <>
-      <div className="flex-1 space-y-1 overflow-y-auto pr-0.5 [-ms-overflow-style:none] [scrollbar-width:none] sm:space-y-1.5 [&::-webkit-scrollbar]:hidden">
+      <div className="min-h-0 flex-1 space-y-0.5 overflow-hidden sm:space-y-1">
         {events.slice(0, MAX_CHIPS).map((event, i) => {
           const isOpen = activePopupEventId === event.id;
           const PlatformIcon = PLATFORM_ICON[event.platform] ?? DiscordIcon;
@@ -1836,7 +1838,7 @@ function CellEvents({
               tone === "plain" ? "hover:text-foreground" : "hover:text-current",
             )}
           >
-            +{overflow}
+            +{overflow}<span className="hidden sm:inline"> more</span>
           </button>
         )}
       </div>
@@ -2152,7 +2154,7 @@ function CellNotes({
   };
   return (
     <>
-      <div className="flex-1 space-y-1 overflow-y-auto pr-0.5 [-ms-overflow-style:none] [scrollbar-width:none] sm:space-y-1.5 [&::-webkit-scrollbar]:hidden">
+      <div className="min-h-0 flex-1 space-y-0.5 overflow-hidden sm:space-y-1">
         {notes.slice(0, MAX_CHIPS).map((note, i) => (
           <button
             key={note.id}
@@ -2186,7 +2188,7 @@ function CellNotes({
               tone === "plain" ? "hover:text-foreground" : "hover:text-current",
             )}
           >
-            +{overflow}
+            +{overflow}<span className="hidden sm:inline"> more</span>
           </button>
         )}
       </div>
@@ -2256,7 +2258,7 @@ function NotesAgenda({
               <span
                 className={cn(
                   "flex size-9 shrink-0 items-center justify-center rounded-full text-sm font-semibold",
-                  dayObj.dateKey === todayKey ? theme.primaryBg : WELL_BUTTON[tone],
+                  dayObj.dateKey === todayKey ? (tone === "plain" ? theme.primaryBg : PRIMARY_ON_SURFACE[tone]) : WELL_BUTTON[tone],
                 )}
               >
                 {dayObj.day}
@@ -3037,7 +3039,7 @@ export default function CalendarDashboard({
                     className={cn(
                       `avara-cal-rise inline-flex h-8 w-8 cursor-pointer items-center justify-center gap-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-[background-color,opacity,transform] duration-500 ${SOFT} active:scale-[0.98] sm:h-9 sm:w-auto sm:gap-2 sm:px-4 sm:text-sm`,
                       FOCUS,
-                      theme.primaryBg,
+                      tone === "plain" ? theme.primaryBg : PRIMARY_ON_SURFACE[tone],
                     )}
                   >
                     <Plus className="size-3.5 sm:size-4" /> <span className="hidden sm:inline">{notesOn ? "Add note" : "Add event"}</span>
@@ -3096,7 +3098,7 @@ export default function CalendarDashboard({
                   rounded={cellRound}
                   pillClass={CELL_PILL_Z}
                   className={cn(
-                    "grid flex-1 auto-rows-[minmax(3.5rem,1fr)] grid-cols-7 sm:auto-rows-[minmax(5.75rem,1fr)] lg:auto-rows-[minmax(7.5rem,1fr)]",
+                    "grid flex-1 auto-rows-[6rem] grid-cols-7 sm:auto-rows-[7rem] lg:auto-rows-[8rem]",
                     styles.gridGap,
                   )}
                 >
@@ -3203,7 +3205,7 @@ export default function CalendarDashboard({
                           <span
                             className={cn(
                               "flex size-6 items-center justify-center rounded-full text-xs font-semibold sm:size-7 sm:text-sm",
-                              isToday && theme.primaryBg,
+                              isToday && (tone === "plain" ? theme.primaryBg : PRIMARY_ON_SURFACE[tone]),
                             )}
                           >
                             {dayObj.day}
@@ -3441,7 +3443,7 @@ export default function CalendarDashboard({
                     className={cn(
                       `h-11 cursor-pointer rounded-full px-6 text-sm font-semibold transition-[background-color,opacity,transform] duration-500 ${SOFT} active:scale-[0.98]`,
                       FOCUS,
-                      theme.primaryBg,
+                      tone === "plain" ? theme.primaryBg : PRIMARY_ON_SURFACE[tone],
                     )}
                   >
                     {isEditing ? "Update" : "Add"} {isNoteModal ? "Note" : "Event"}
@@ -3527,7 +3529,7 @@ function CalendarCell({
       onClick={onClickCell}
       style={at(animDelay)}
       className={cn(
-        "avara-cal-rise @container relative flex h-full flex-col p-1 lg:p-3",
+        "avara-cal-rise @container relative flex h-24 flex-col p-1 sm:h-28 lg:h-32 lg:p-3",
         onClickCell ? "cursor-pointer" : "cursor-default",
         isAnyPopupOpen ? "z-30" : "z-10",
         TEXT[tone],
@@ -3537,8 +3539,8 @@ function CalendarCell({
     >
       <div
         className={cn(
-          "mb-1 flex size-5 shrink-0 items-center justify-center rounded-full text-xs font-medium sm:mb-2 sm:size-7 sm:text-sm",
-          isToday ? theme.primaryBg : isGray && cn("opacity-50", tone === "plain" && "text-muted-foreground"),
+          "mb-0.5 flex size-5 shrink-0 items-center justify-center rounded-full text-xs font-medium sm:mb-1 sm:size-6 sm:text-sm lg:size-7",
+          isToday ? (tone === "plain" ? theme.primaryBg : PRIMARY_ON_SURFACE[tone]) : isGray && cn("opacity-50", tone === "plain" && "text-muted-foreground"),
         )}
       >
         {day}

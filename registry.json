@@ -1669,6 +1669,7 @@
       ],
       "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
@@ -1676,9 +1677,14 @@
           "path": "src/components/custom/blocks/ContextMenuBlock.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/ContextMenuBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named exports: ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuShortcut. The trigger suppresses the native browser menu inside its bounds. Positioned from pointer coordinates, so it opens where the user clicked rather than anchored to an element."
+      "docs": "Named exports: ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuShortcut, ContextMenuLabel. The trigger suppresses the native browser menu inside its bounds. Positioned from pointer coordinates, so it opens where the user clicked rather than anchored to an element. Keyboard: Menu key, Shift+F10, Enter or Space opens it; arrows, Home, End and Enter move and choose; Escape closes. Put animated icons straight inside an item; `destructive` marks Delete-style rows."
     },
     {
       "name": "conversation-timeline",
@@ -1699,6 +1705,11 @@
           "path": "src/components/custom/blocks/ConversationTimelineBlock.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/ConversationTimelineBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
       "docs": "Named export: ConversationTimeline (plus the TimelineCheckpoint type). `checkpoints` is `{ id, label, sublabel?, role? }[]`, `activeId` marks the selected row with `accent` and `onSelect` receives a clicked id. `side` puts labels left or right; `rowHeight` / `collapsedRowHeight` set the expanded and resting row sizes, `visibleCount` caps rows before scrolling and `labelWidth` fixes the label column. Hover or focus expands it; touch devices stay expanded; respects prefers-reduced-motion."

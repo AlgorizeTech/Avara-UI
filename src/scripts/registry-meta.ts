@@ -507,10 +507,11 @@ export const META: Record<string, ItemMeta> = {
     docs: "Named exports: CommandPalette, StatusIcon, PriorityIcon, DEFAULT_COMMAND_PALETTE_GROUPS, DEFAULT_NESTED_PALETTE_STATE. `variant` is 'linear' (grouped commands, pass `groups`), 'nested' (a record's actions with drill-down Status, Assignee, Priority and Project sub-menus; Backspace or the back button returns) or 'ai' (suggested questions, a skeleton, then a streamed answer with citations and sources, from a built-in knowledge base rather than a model). The palette is always open and registers no shortcut: wrap it in your own dialog and Ctrl+K listener to overlay it. Arrow keys move, Enter chooses.",
   },
   "context-menu": {
+    usageDependencies: ["ui-animated-icons"],
     description:
       "A right-click context menu that opens at the pointer, with items, separators and shortcut hints. Use it for secondary actions on a row or canvas object.",
     categories: ["overlays", "actions"],
-    docs: "Named exports: ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuShortcut. The trigger suppresses the native browser menu inside its bounds. Positioned from pointer coordinates, so it opens where the user clicked rather than anchored to an element.",
+    docs: "Named exports: ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuShortcut, ContextMenuLabel. The trigger suppresses the native browser menu inside its bounds. Positioned from pointer coordinates, so it opens where the user clicked rather than anchored to an element. Keyboard: Menu key, Shift+F10, Enter or Space opens it; arrows, Home, End and Enter move and choose; Escape closes. Put animated icons straight inside an item; `destructive` marks Delete-style rows.",
   },
   collapsible: {
     usageDependencies: ["ui-animated-icons"],

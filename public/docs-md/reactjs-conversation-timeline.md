@@ -95,7 +95,7 @@ export default function DenseRail() {
 - Named export from `@/components/custom/blocks/ConversationTimelineBlock`
 - Pass `checkpoints` (`{ id, label, role? }[]`), `activeId`, and `onSelect(id)` to scroll or highlight the target message
 - The rail is controlled: it never scrolls the chat or sets `activeId` itself, so keep `activeId` in your own state
-- `role` and `sublabel` on a checkpoint are not rendered by the rail; only `label` is shown
+- `role` sets the mark's length (user longest, system shortest); `sublabel` is not rendered. The label is the mark's accessible name
 
 ## Props Reference
 
@@ -122,7 +122,7 @@ export default function DenseRail() {
 | `id` | `string` | Unique identifier — also the React key. |
 | `label` | `string` | Text revealed when the rail expands; also the mark's accessible name. |
 | `sublabel` | `string` | Optional — reserved for richer labels. |
-| `role` | `"user" \| "assistant" \| "system"` | Optional role tag, handy for styling the conversation the rail points at. |
+| `role` | `"user" \| "assistant" \| "system"` | Optional. Sets the mark's length: user longest, assistant mid, system shortest. Also handy for styling the conversation the rail points at. |
 
 ## Works with other components
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { useHoverPill } from "@/lib/animate";
 import { cn } from "@/lib/utils";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
@@ -31,9 +32,15 @@ const useNoHover = () =>
     () => false,
   );
 
-const TRANSITION_MS = 300;
+const TRANSITION_MS = 500;
+// Soft settle: slow to start, slow to settle.
+const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
 const MARK_WIDTH = 28;
 const GAP = 12;
+// Inner padding of a row, so the hover pill has room around the mark and label.
+const ROW_PAD = 10;
+// Mark length by role: a quick visual rhythm of who said what.
+const MARK_LENGTH = { user: 28, assistant: 18, system: 10 } as const;
 
 export interface TimelineCheckpoint {
   id: string;
@@ -139,14 +146,38 @@ export function ConversationTimeline({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [expanded]);
 
+  // One hover pill slides to the row under the pointer. Rows grow while the
+  // rail opens, so the pill waits for the rail to settle, then picks up the row
+  // already under the pointer.
+  const { containerProps, pillRef, hide } = useHoverPill<HTMLDivElement>();
+  const settled = useRef(expanded);
+  useEffect(() => {
+    settled.current = false;
+    if (!expanded) {
+      hide();
+      return;
+    }
+    const t = window.setTimeout(() => {
+      settled.current = true;
+      rowRefs.current
+        .find((row) => row?.matches(":hover"))
+        ?.dispatchEvent(new PointerEvent("pointerover", { bubbles: true }));
+    }, reduce ? 0 : TRANSITION_MS + 30);
+    return () => window.clearTimeout(t);
+  }, [expanded, reduce, hide]);
+
+  const rowH = expanded ? rowHeight : collapsedRowHeight;
+  const activeIndex = checkpoints.findIndex((cp) => cp.id === activeId);
+  const hoveredIndex = checkpoints.findIndex((cp) => cp.id === hoveredId);
+
   // Height is the only animated dimension. Gap and width stay fixed so the
   // rail never resizes horizontally and only one property drives layout.
   const transition = reduce
     ? "none"
-    : `height ${TRANSITION_MS}ms var(--ease-smooth, cubic-bezier(0.4, 0, 0.2, 1))`;
+    : `height ${TRANSITION_MS}ms ${EASE}`;
   // +4px absorbs the hover nudge's translateX so it never clips against the
   // rail's own overflow-x boundary.
-  const railWidth = MARK_WIDTH + 4 + (showLabels ? GAP + labelWidth : 0);
+  const railWidth = ROW_PAD * 2 + MARK_WIDTH + 4 + (showLabels ? GAP + labelWidth : 0);
   // With the scrollbar hidden there's no native cue that a taller list
   // continues past view — fade the top/bottom edges as the affordance, but
   // only when there's actually more to scroll to.
@@ -156,122 +187,158 @@ export function ConversationTimeline({
     : undefined;
 
   return (
-    <div
-      ref={containerRef}
-      className={cn(
-        "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&::-webkit-scrollbar]:w-0 [&::-webkit-scrollbar]:h-0 relative flex flex-col overflow-y-auto overflow-x-hidden",
-        className,
-      )}
-      style={{
-        width: railWidth,
-        maxHeight: visibleCount * (expanded ? rowHeight : collapsedRowHeight),
-        transition,
-        // Native scroll anchoring doesn't handle this case (every row resizes
-        // at once) and otherwise fights our own re-anchoring above.
-        overflowAnchor: "none",
-        WebkitMaskImage: edgeFade,
-        maskImage: edgeFade,
-      }}
-      onMouseEnter={() => {
-        captureScrollAnchor();
-        setExpanded(true);
-      }}
-      onMouseLeave={() => {
-        captureScrollAnchor();
-        setExpanded(false);
-        setHoveredId(null);
-      }}
-      onFocus={() => {
-        captureScrollAnchor();
-        setExpanded(true);
-      }}
-      onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget)) {
+    <>
+      <div
+        ref={containerRef}
+        {...containerProps}
+        className={cn(
+          "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&::-webkit-scrollbar]:w-0 [&::-webkit-scrollbar]:h-0 relative flex flex-col overflow-y-auto overflow-x-hidden",
+          className,
+        )}
+        style={{
+          width: railWidth,
+          maxHeight: visibleCount * (expanded ? rowHeight : collapsedRowHeight),
+          transition,
+          // Native scroll anchoring doesn't handle this case (every row resizes
+          // at once) and otherwise fights our own re-anchoring above.
+          overflowAnchor: "none",
+          WebkitMaskImage: edgeFade,
+          maskImage: edgeFade,
+        }}
+        onPointerOver={(e) => {
+          if (settled.current) containerProps.onPointerOver(e);
+        }}
+        onMouseEnter={() => {
+          captureScrollAnchor();
+          setExpanded(true);
+        }}
+        onMouseLeave={() => {
           captureScrollAnchor();
           setExpanded(false);
-        }
-      }}
-    >
-      {checkpoints.map((cp, i) => {
-        const isActive = cp.id === activeId;
-        const isHovered = cp.id === hoveredId;
+          setHoveredId(null);
+        }}
+        onFocus={(e) => {
+          containerProps.onFocus(e);
+          captureScrollAnchor();
+          setExpanded(true);
+        }}
+        onBlur={(e) => {
+          containerProps.onBlur(e);
+          if (!e.currentTarget.contains(e.relatedTarget)) {
+            captureScrollAnchor();
+            setExpanded(false);
+          }
+        }}
+      >
+        <span
+          ref={pillRef}
+          aria-hidden
+          className="pointer-events-none absolute left-0 top-0 rounded-full bg-foreground/[0.06] opacity-0"
+        />
+        {/* The selection: one pill that glides to the active row. Rows are all
+            one height, so its offset is index * rowHeight and it rides the same
+            transition as the rows, with no measuring. Hidden at rest, where the
+            glowing mark already says which one is active. */}
+        <span
+          aria-hidden
+          className="pointer-events-none absolute left-0 top-0 w-full rounded-full"
+          style={{
+            height: rowH,
+            transform: `translateY(${Math.max(activeIndex, 0) * rowH}px)`,
+            background: `color-mix(in oklab, ${accent} 12%, transparent)`,
+            opacity: expanded && activeIndex >= 0 ? 1 : 0,
+            transition: reduce
+              ? "none"
+              : `transform ${TRANSITION_MS}ms ${EASE}, height ${TRANSITION_MS}ms ${EASE}, opacity ${TRANSITION_MS}ms ${EASE}`,
+          }}
+        />
+        {checkpoints.map((cp, i) => {
+          const isActive = cp.id === activeId;
+          const isHovered = i === hoveredIndex;
 
-        return (
-          <button
-            key={cp.id}
-            ref={(el) => {
-              rowRefs.current[i] = el;
-            }}
-            type="button"
-            onMouseEnter={() => setHoveredId(cp.id)}
-            onMouseLeave={() => setHoveredId(null)}
-            onClick={() => onSelect?.(cp.id)}
-            aria-label={cp.label}
-            aria-current={isActive || undefined}
-            className={cn(
-              "group flex items-center outline-none cursor-pointer shrink-0 active:scale-[0.96] transition-transform",
-              "focus-visible:outline-2 focus-visible:outline-offset-2",
-              "focus-visible:outline-ring",
-              isRight ? "flex-row" : "flex-row-reverse",
-            )}
-            style={{
-              height: expanded ? rowHeight : collapsedRowHeight,
-              gap: GAP,
-              transition,
-            }}
-          >
-            {/* the mark — fixed length, never moves. Standout comes from
-                colour and opacity, not width, so the line stays put on hover. */}
-            <span
-              className="shrink-0 rounded-full transition-[opacity,background-color] duration-150 ease-out"
-              style={{
-                height: 2,
-                width: MARK_WIDTH,
-                background: isActive ? accent : "currentColor",
-                opacity: isActive ? 1 : isHovered ? 0.8 : 0.28,
+          return (
+            <button
+              key={cp.id}
+              ref={(el) => {
+                rowRefs.current[i] = el;
               }}
-            />
-
-            {/* the label — invisible at rest (the collapsed row has no room
-                for it anyway), fades in once the rail expands. Font-weight
-                stays constant (active = medium, rest = normal) so it never
-                changes layout width; hover emphasis is colour + a
-                post-layout transform only, so it can never nudge the marks. */}
-            {showLabels && (
+              type="button"
+              data-pill
+              onMouseEnter={() => setHoveredId(cp.id)}
+              onMouseLeave={() => setHoveredId(null)}
+              onClick={() => onSelect?.(cp.id)}
+              aria-label={cp.label}
+              aria-current={isActive || undefined}
+              className={cn(
+                "group relative z-10 flex shrink-0 cursor-pointer items-center rounded-full outline-none active:scale-[0.98]",
+                "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+                isRight ? "flex-row" : "flex-row-reverse",
+              )}
+              style={{
+                height: expanded ? rowHeight : collapsedRowHeight,
+                gap: GAP,
+                paddingInline: ROW_PAD,
+                transition: reduce ? "none" : `${transition}, transform 200ms ${EASE}`,
+              }}
+            >
+              {/* the mark: its slot is fixed, so only its length (by role) and
+                  colour change. The active one carries a soft glow. */}
               <span
-                className={cn(
-                  "min-w-0 whitespace-nowrap tracking-[-0.01em] truncate",
-                  isRight ? "text-left origin-left" : "text-right origin-right",
-                  isActive ? "font-medium" : "font-normal",
-                  isHovered
-                    ? "text-foreground"
-                    : isActive
-                      ? "text-foreground/90"
-                      : "text-muted-foreground",
-                )}
-                style={{
-                  width: labelWidth,
-                  fontSize: 13,
-                  opacity: expanded ? 1 : 0,
-                  // Nudge only — no scale. Scaling a truncated, fixed-width,
-                  // edge-clipped label grows its rendered footprint past the
-                  // rail's own clip boundary and cuts off the ellipsis itself.
-                  transform: `translateX(${isHovered ? (isRight ? 3 : -3) : 0}px)`,
-                  // Opacity rides the same pace as the row's expand/collapse
-                  // (it's part of that motion); colour and the hover nudge are
-                  // a separate, snappier per-row response — one shared
-                  // duration for both made the hover feel sluggish.
-                  transition: reduce
-                    ? "none"
-                    : `opacity ${TRANSITION_MS}ms var(--ease-smooth, cubic-bezier(0.4, 0, 0.2, 1)), color 150ms ease-out, transform 150ms ease-out`,
-                }}
+                className={cn("flex shrink-0 items-center", isRight ? "justify-start" : "justify-end")}
+                style={{ width: MARK_WIDTH }}
               >
-                {cp.label}
+                <span
+                  className="rounded-full transition-[opacity,background-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+                  style={{
+                    height: 2,
+                    width: MARK_LENGTH[cp.role ?? "assistant"],
+                    background: isActive ? accent : "currentColor",
+                    opacity: isActive
+                      ? 1
+                      : hoveredIndex < 0
+                        ? 0.28
+                        : [0.8, 0.5, 0.38][Math.abs(i - hoveredIndex)] ?? 0.28,
+                    boxShadow: isActive
+                      ? `0 0 10px color-mix(in oklab, ${accent} 55%, transparent)`
+                      : "none",
+                  }}
+                />
               </span>
-            )}
-          </button>
-        );
-      })}
-    </div>
+
+              {/* the label blurs in from the mark's side, rows cascading 20 ms
+                  apart, and blurs out on collapse. Weight stays constant so it
+                  never changes layout width. */}
+              {showLabels && (
+                <span
+                  className={cn(
+                    "min-w-0 truncate whitespace-nowrap tracking-[-0.01em]",
+                    isRight ? "text-left" : "text-right",
+                    isActive ? "font-medium" : "font-normal",
+                    isHovered
+                      ? "text-foreground"
+                      : isActive
+                        ? "text-foreground/90"
+                        : "text-muted-foreground",
+                  )}
+                  style={{
+                    width: labelWidth,
+                    fontSize: 13,
+                    opacity: expanded ? 1 : 0,
+                    filter: expanded ? "none" : "blur(6px)",
+                    transform: `translateX(${expanded ? 0 : isRight ? -10 : 10}px)`,
+                    transition: reduce
+                      ? "none"
+                      : `opacity ${TRANSITION_MS}ms ${EASE}, filter ${TRANSITION_MS}ms ${EASE}, transform ${TRANSITION_MS}ms ${EASE}, color 300ms ${EASE}`,
+                    transitionDelay: reduce || !expanded ? "0ms" : `${Math.min(i, 8) * 20}ms`,
+                  }}
+                >
+                  {cp.label}
+                </span>
+              )}
+            </button>
+          );
+        })}
+      </div>
+    </>
   );
 }
