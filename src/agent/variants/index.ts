@@ -31,6 +31,7 @@ import { toast } from "./toast";
 import { themeSwitcher } from "./theme-switcher";
 import { chat } from "./chat";
 import { calendar } from "./calendar";
+import { colorPicker } from "./color-picker";
 import { email } from "./email";
 import { aiChat } from "./ai-chat";
 import { dataMaps } from "./data-maps";
@@ -111,6 +112,8 @@ export const pageVariants: PageVariants[] = [
   themeSwitcher,
   chat,
   calendar,
+  colorPicker,
+  colorPicker,
   email,
   aiChat,
   dataMaps,
@@ -187,9 +190,6 @@ export const NO_CHOICE_NEEDED: string[] = [
   // stat tile, blog, profile, shop tile, boarding pass, now playing). The recipe follows the content,
   // not a design preference to ask the user about (audited 2026-11-10).
   "card",
-  // Its two examples are different tools in one item (a 360-degree colour wheel and a gradient
-  // generator), chosen by the job, not two designs of one tool (audited 2026-11-10).
-  "color-picker",
   // Its two examples are scroll-pacing profiles of one cinematic layout (default or slow
   // transition), a setting rather than two designs (audited 2026-11-10).
   "scroll-split-cards",
