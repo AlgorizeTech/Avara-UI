@@ -112,7 +112,7 @@ const DESCRIPTIONS: Record<string, string> = {
   "book-flip": "A 3D book component with realistic page turns, spine shifts, centre-fold shadows, leaf peeking and a toolbar of page controls.",
   "booking-card": "A booking panel for any card: a week-paged strip of days, grouped time slots, a button that reads the choice back, and an animated confirmation.",
   button: "An animated button with a glowing line that runs around its border, a click ripple, loading states and colours that follow your theme.",
-  "color-picker": "A 360° colour wheel and gradient generator with lightness and opacity sliders, shades and tints, colour harmonies, an angle dial and one-click CSS copy.",
+  "color-picker": "A short pill that blurs open into a colour picker: a studio with area, hue and opacity sliders, a tone palette grid and a draggable-stop CSS gradient editor.",
   "component-wall": "A landing hero for a component library: a headline that keeps one word changing, an install command and two actions between two walls of screenshots.",
   "cursor-animation": "A custom cursor component with 10 animation variants, including fluid physics, particle trails, magnetic targeting, spotlight masking and crosshairs.",
   dashboard: "An admin dashboard page: totals, a period switch, an overview chart per metric, an activity feed, traffic sources, visitors by country and top authors.",

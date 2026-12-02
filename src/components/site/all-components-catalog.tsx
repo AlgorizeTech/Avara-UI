@@ -88,7 +88,7 @@ const COMPONENT_META: Record<
 	chart: { countText: "SVG Data Viz", illustrationType: "chart" },
 	chat: { countText: "Messaging Feed", illustrationType: "chat" },
 	collapsible: { countText: "Toggle Content", illustrationType: "collapsible" },
-	"color-picker": { countText: "360° Spectrum Studio", illustrationType: "color-picker" },
+	"color-picker": { countText: "3 Collapsible Pickers", illustrationType: "color-picker" },
 	piano: { countText: "Acoustic Synthesizer", illustrationType: "piano" },
 	command: { countText: "Cmd+K Palette", illustrationType: "command" },
 	"context-menu": { countText: "Right Click Menu", illustrationType: "context-menu" },

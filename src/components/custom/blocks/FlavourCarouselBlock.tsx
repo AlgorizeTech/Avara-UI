@@ -951,7 +951,7 @@ export function FlavourCarousel({
 
   return (
     <section
-      className={cn("relative w-full overflow-hidden text-[#f4f1e7]", className)}
+      className={cn("@container relative w-full overflow-hidden text-[#f4f1e7]", className)}
       style={{ background, "--fc-paper": paper, ...style } as React.CSSProperties}
       {...props}
     >
@@ -994,12 +994,12 @@ export function FlavourCarousel({
         onBlur={(e) => {
           if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setHeld(false);
         }}
-        className="relative mx-auto aspect-[4/5] w-full max-w-7xl outline-none sm:aspect-[16/11] lg:aspect-[733/426] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-current/50"
+        className="relative mx-auto aspect-[4/5] w-full max-w-7xl outline-none @min-[640px]:aspect-[16/11] @min-[1024px]:aspect-[733/426] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-current/50"
       >
         {/* The glow: the flavour's colour, soft, behind the cup. */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-[20%] top-[6%] aspect-square rounded-full opacity-40 sm:inset-x-[28%] sm:top-[2%]"
+          className="pointer-events-none absolute inset-x-[20%] top-[6%] aspect-square rounded-full opacity-40 @min-[640px]:inset-x-[28%] @min-[640px]:top-[2%]"
           style={{
             filter: "blur(70px)",
             backgroundColor: current?.tint ?? mound[0],
@@ -1043,7 +1043,7 @@ export function FlavourCarousel({
         {/* ---- The cup, standing on the peak: every picture stacked, the newest on top ---- */}
         <div
           ref={cupRef}
-          className="pointer-events-none absolute bottom-[33%] left-1/2 z-20 w-[46%] -translate-x-1/2 drop-shadow-[0_40px_40px_rgba(0,0,0,0.5)] sm:w-[30%] lg:w-[24.6%]"
+          className="pointer-events-none absolute bottom-[33%] left-1/2 z-20 w-[46%] -translate-x-1/2 drop-shadow-[0_40px_40px_rgba(0,0,0,0.5)] @min-[640px]:w-[30%] @min-[1024px]:w-[24.6%]"
           style={{ aspectRatio: "357 / 462" }}
         >
           {flavours.map((f, i) => {
@@ -1128,7 +1128,7 @@ export function FlavourCarousel({
         {/* ---- The headline, low over the powder ---- */}
         {heading && (
           <h2
-            className="absolute inset-x-4 top-[92%] z-30 text-center sm:top-[89%] font-serif font-normal leading-[1.05] tracking-[-0.02em] [text-shadow:0_2px_24px_rgba(0,0,0,0.45)]"
+            className="absolute inset-x-4 top-[92%] z-30 text-center @min-[640px]:top-[89%] font-serif font-normal leading-[1.05] tracking-[-0.02em] [text-shadow:0_2px_24px_rgba(0,0,0,0.45)]"
             style={{
               fontSize: headingSize,
               transform: "translateY(-50%)",

@@ -1005,6 +1005,27 @@ export const PenLineIcon = defineIcon("PenLine", "tilt", [
   ["path", {"d":"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"}],
 ]);
 
+export const PipetteIcon = defineIcon("Pipette", "tilt", [
+  ["path", {"d":"m12 9-8.414 8.414A2 2 0 0 0 3 18.828v1.344a2 2 0 0 1-.586 1.414A2 2 0 0 1 3.828 21h1.344a2 2 0 0 0 1.414-.586L15 12"}],
+  ["path", {"d":"m18 9 .4.4a1 1 0 1 1-3 3l-3.8-3.8a1 1 0 1 1 3-3l.4.4 3.4-3.4a1 1 0 1 1 3 3z"}],
+  ["path", {"d":"m2 22 .414-.414"}],
+]);
+
+export const ArrowLeftRightIcon = defineIcon("ArrowLeftRight", "pulse", [
+  ["path", {"d":"M8 3 4 7l4 4"}],
+  ["path", {"d":"M4 7h16"}],
+  ["path", {"d":"m16 21 4-4-4-4"}],
+  ["path", {"d":"M20 17H4"}],
+]);
+
+export const ShuffleIcon = defineIcon("Shuffle", "pulse", [
+  ["path", {"d":"m18 14 4 4-4 4"}],
+  ["path", {"d":"m18 2 4 4-4 4"}],
+  ["path", {"d":"M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"}],
+  ["path", {"d":"M2 6h1.972a4 4 0 0 1 3.6 2.2"}],
+  ["path", {"d":"M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"}],
+]);
+
 export const WalletIcon = defineIcon("Wallet", "pop", [
   ["path", {"d":"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"}],
   ["path", {"d":"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"}],

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "design-folder-cards",
+  "title": "Design Folder Cards",
+  "author": "AlgorizeTech",
+  "description": "The Design folder with a photo on each of its eight cards, which spring out of the folder, retract one at a time and lift on hover. Use it on portfolio and gallery sections to showcase a collection of images.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://avaraui.com/r/design-folder-scene.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/custom/blocks/DesignFolderCards.tsx",
+      "content": "\"use client\";\n\nimport React from \"react\";\nimport { DesignFolderScene, FAN_CARDS, useFolderFan } from \"./DesignFolderScene\";\n\nconst DEFAULT_IMAGES = [\n  \"https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790145140/photo-1426604966848-d7adac402bff-1790145143490.jpg\",\n  \"https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790145141/photo-1448375240586-882707db888b-1790145143491.jpg\",\n  \"https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790145141/photo-1464822759023-fed622ff2c3b-1790145143491.jpg\",\n  \"https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg\",\n  \"https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146210/photo-1472214103451-9374bd1c798e-1790146212205.jpg\",\n  \"https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146210/photo-1501785888041-af3ef285b470-1790146212207.jpg\",\n  \"https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146211/photo-1441974231531-c6227db76b6e-1790146212212.jpg\",\n  \"https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790148863/photo-1473448912268-2022ce9509d8-1790148865110.jpg\",\n];\n\nexport interface DesignFolderCardsProps {\n  color?: string;\n  className?: string;\n  /** Image URLs for the cards, in the order they come out. Fewer than eight repeat from the start. */\n  images?: string[];\n  /**\n   * The element used for the images. Defaults to a plain `img`, so this\n   * component works in any React app. In Next.js, pass `next/image` with\n   * `fill`-compatible props via a small wrapper if you want its optimisation.\n   */\n  imageComponent?: React.ElementType;\n}\n\n/**\n * The Design components folder with a photo on each card instead of a component\n * preview: the same eight cards spring out of the folder when it scrolls into\n * view, retract and return one at a time, and lift under the pointer.\n */\nexport function DesignFolderCards({\n  color,\n  className,\n  images = DEFAULT_IMAGES,\n  imageComponent: Img = \"img\",\n}: DesignFolderCardsProps) {\n  const { stageRef, cardMotion } = useFolderFan();\n\n  return (\n    <DesignFolderScene color={color} className={className} stageRef={stageRef}>\n      {FAN_CARDS.map((_, i) => (\n        <div\n          key={i}\n          {...cardMotion(i)}\n          className=\"absolute overflow-hidden rounded-2xl border border-border bg-card shadow-2xl\"\n        >\n          <Img\n            src={images[i % images.length]}\n            alt=\"\"\n            draggable={false}\n            className=\"size-full object-cover\"\n          />\n        </div>\n      ))}\n    </DesignFolderScene>\n  );\n}\n\nexport default DesignFolderCards;\n",
+      "type": "registry:component",
+      "target": "components/custom/blocks/DesignFolderCards.tsx"
+    }
+  ],
+  "docs": "Named export: DesignFolderCards. `color` tints the folder; leave it unset to follow the theme. `images` takes up to eight URLs (fewer repeat; defaults to eight sample photos) and `imageComponent` swaps the `img` element. The motion is the same as `design-components-folder`, with CSS transitions only. For cards that link to docs pages, use `design-components-folder`.",
+  "categories": [
+    "media",
+    "marketing"
+  ],
+  "type": "registry:component"
+}
