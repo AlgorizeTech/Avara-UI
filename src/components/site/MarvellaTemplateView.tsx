@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
-import { ArrowRight, ArrowUpRight, Globe, Moon, Plus, Sun } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Eye, Globe, Moon, Plus, Shirt, Sun } from "lucide-react";
 import { TemplatePage, type TemplatePreviewTab } from "@/components/site/TemplatePage";
 import { dmSans, inter } from "@/assets/fonts";
 import { cn } from "@/lib/utils";
@@ -230,6 +230,1014 @@ function MarvellaPartnerMarquee({
   );
 }
 
+const MARVELLA_MOMENTS_SLIDES = [
+  {
+    id: "going-distance",
+    centerTitle: "©international - going distance",
+    centerYear: "2024",
+    centerImage:
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112598/13-1796112592619.jpg",
+    rightTitle: "©international - just do it",
+    rightYear: "2024",
+    rightImage:
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112597/14-1796112592617.jpg",
+  },
+  {
+    id: "just-do-it",
+    centerTitle: "©international - just do it",
+    centerYear: "2024",
+    centerImage:
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112597/14-1796112592617.jpg",
+    rightTitle: "©international - going distance",
+    rightYear: "2024",
+    rightImage:
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112598/13-1796112592619.jpg",
+  },
+];
+
+const MARVELLA_CATEGORY_ROWS = [
+  {
+    id: "jacket",
+    num: "[01]",
+    name: "Jacket",
+    count: "(361)",
+    description:
+      "Structured outerwear and technical windbreakers engineered for everyday layering and movement.",
+    image:
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112598/13-1796112592619.jpg",
+  },
+  {
+    id: "shirt",
+    num: "[02]",
+    name: "Shirt",
+    count: "(174)",
+    description:
+      "From everyday essentials to statement pieces, our curated collection is designed to celebrate your style, wherever life takes you.",
+    image:
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112597/14-1796112592617.jpg",
+  },
+  {
+    id: "jeans",
+    num: "[03]",
+    name: "Jeans",
+    count: "(368)",
+    description:
+      "Relaxed wide-leg denim and utility cargos built with heavyweight cotton for all-day durability.",
+    image:
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112598/13-1796112592619.jpg",
+  },
+  {
+    id: "outer",
+    num: "[04]",
+    name: "Outer",
+    count: "(117)",
+    description:
+      "Oversized shells, parkas, and seasonal statement coats crafted with weather-ready finishes.",
+    image:
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112597/14-1796112592617.jpg",
+  },
+  {
+    id: "shoes",
+    num: "[05]",
+    name: "Shoes",
+    count: "(78)",
+    description:
+      "Minimalist low-top silhouettes and rugged studio footwear designed to ground any look.",
+    image:
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112598/13-1796112592619.jpg",
+  },
+];
+
+function MarvellaMomentsAndCategoriesSection({
+  isDark,
+  prefersReducedMotion,
+}: {
+  isDark: boolean;
+  prefersReducedMotion: boolean | null;
+}) {
+  const [slideIdx, setSlideIdx] = useState(0);
+  const [activeCategoryId, setActiveCategoryId] = useState<string | null>("shirt");
+
+  const currentSlide = MARVELLA_MOMENTS_SLIDES[slideIdx];
+  const activeCategory =
+    MARVELLA_CATEGORY_ROWS.find((c) => c.id === activeCategoryId) ??
+    MARVELLA_CATEGORY_ROWS[1];
+
+  const handleNextSlide = () => {
+    setSlideIdx((prev) => (prev + 1) % MARVELLA_MOMENTS_SLIDES.length);
+  };
+
+  return (
+    <section
+      aria-label="Moments and Categories Showcase"
+      className={cn(
+        "not-prose relative w-full overflow-hidden transition-colors duration-300",
+        isDark ? "bg-[#090909] text-zinc-100" : "bg-white text-zinc-950",
+      )}
+    >
+      {/* Subtle Dashed Circular Background Rings */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 mx-auto max-w-[1020px] overflow-hidden"
+      >
+        <div
+          className={cn(
+            "hidden @3xl:block absolute left-[1%] top-[18px] h-[440px] w-[440px] rounded-full border border-dashed",
+            isDark ? "border-white/[0.04]" : "border-black/[0.045]",
+          )}
+        />
+        <div
+          className={cn(
+            "hidden @3xl:block absolute left-[50%] top-[10px] h-[440px] w-[440px] rounded-full border border-dashed",
+            isDark ? "border-white/[0.04]" : "border-black/[0.045]",
+          )}
+        />
+      </div>
+
+      <div className="relative z-10 mx-auto w-full max-w-[1020px] px-5 py-14 @md:px-8 @2xl:py-20 @4xl:px-10">
+        {/* SVG ClipPaths for Moments Cards & 2-Piece Segmented Portrait */}
+        <svg width="0" height="0" aria-hidden="true" className="absolute">
+          <defs>
+            <clipPath id="marvella-moments-center" clipPathUnits="objectBoundingBox">
+              <path d="M 0.25,0 L 0.90,0 Q 1,0 1,0.12 L 1,0.62 Q 1,0.72 0.94,0.79 L 0.80,0.95 Q 0.74,1 0.65,1 L 0.08,1 Q 0,1 0,0.88 L 0,0.36 Q 0,0.28 0.05,0.21 L 0.17,0.05 Q 0.21,0 0.25,0 Z" />
+            </clipPath>
+            <clipPath id="marvella-moments-right" clipPathUnits="objectBoundingBox">
+              <path d="M 0.44,0 L 1,0 L 1,1 L 0.12,1 Q 0,1 0,0.88 L 0,0.44 Q 0,0.35 0.07,0.28 L 0.30,0.06 Q 0.36,0 0.44,0 Z" />
+            </clipPath>
+            {/* 2-Piece Split ClipPaths for [EBST PART] Portrait */}
+            <clipPath id="marvella-split-tl" clipPathUnits="objectBoundingBox">
+              <path d="M 0.28,0 L 0.585,0 Q 0.615,0 0.615,0.03 L 0.615,0.41 Q 0.615,0.44 0.595,0.462 L 0.39,0.662 Q 0.368,0.684 0.335,0.684 L 0.03,0.684 Q 0,0.684 0,0.654 L 0,0.28 Q 0,0.22 0.045,0.175 L 0.175,0.045 Q 0.22,0 0.28,0 Z" />
+            </clipPath>
+            <clipPath id="marvella-split-br" clipPathUnits="objectBoundingBox">
+              <path d="M 0.66,0 L 0.91,0 Q 1,0 1,0.09 L 1,0.72 Q 1,0.78 0.955,0.825 L 0.825,0.955 Q 0.78,1 0.72,1 L 0.09,1 Q 0,1 0,0.91 L 0,0.73 Q 0,0.70 0.03,0.70 L 0.345,0.70 Q 0.378,0.70 0.40,0.678 L 0.608,0.474 Q 0.63,0.452 0.63,0.42 L 0.63,0.03 Q 0.63,0 0.66,0 Z" />
+            </clipPath>
+          </defs>
+        </svg>
+
+        {/* PART 1: "It's - about moments ©24" */}
+        <div className="relative">
+          {/* Top Heading + Small Circle Arrow */}
+          <div className="flex items-end @3xl:items-start justify-between gap-4">
+            <h2
+              className={cn(
+                "m-0 text-[32px] @md:text-[42px] @3xl:text-[52px] font-medium leading-[0.94] tracking-[-0.045em]",
+                isDark ? "text-white" : "text-zinc-950",
+              )}
+            >
+              It&apos;s - about
+              <br />
+              moments ©24
+            </h2>
+
+            <button
+              type="button"
+              onClick={handleNextSlide}
+              aria-label="Next moment"
+              className={cn(
+                "mb-1 @3xl:mb-0 @3xl:mt-8 @3xl:mr-[42%] h-8 w-8 @3xl:h-7 @3xl:w-7 rounded-full border flex items-center justify-center transition-colors cursor-pointer shrink-0",
+                isDark
+                  ? "border-white/20 text-zinc-300 hover:bg-white/10"
+                  : "border-zinc-200 text-zinc-700 hover:bg-zinc-100",
+              )}
+            >
+              <ArrowRight className="h-3.5 w-3.5" />
+            </button>
+          </div>
+
+          {/* Mobile & Tablet (< @3xl): Clean 2-Card Editorial Grid */}
+          <div className="mt-6 @3xl:hidden flex flex-col gap-6">
+            {/* Dots + LEARN MORE bar */}
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-1.5">
+                {MARVELLA_MOMENTS_SLIDES.map((s, idx) => (
+                  <button
+                    key={s.id}
+                    type="button"
+                    onClick={() => setSlideIdx(idx)}
+                    aria-label={`Show ${s.centerTitle}`}
+                    className={cn(
+                      "h-1.5 w-1.5 rounded-full transition-colors cursor-pointer",
+                      idx === slideIdx
+                        ? "bg-[#F97316]"
+                        : isDark
+                          ? "bg-zinc-700"
+                          : "bg-zinc-300",
+                    )}
+                  />
+                ))}
+              </div>
+              <button
+                type="button"
+                className={cn(
+                  "inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1 text-[9px] font-medium tracking-[0.05em] uppercase transition-colors cursor-pointer",
+                  isDark
+                    ? "border-white/25 text-white hover:bg-white hover:text-zinc-950"
+                    : "border-zinc-300 text-zinc-800 hover:bg-zinc-950 hover:text-white",
+                )}
+              >
+                <span>LEARN MORE</span>
+                <ArrowRight className="h-3 w-3" />
+              </button>
+            </div>
+
+            {/* 1 col on mobile, 2 cols on @md */}
+            <div className="grid grid-cols-1 @md:grid-cols-2 gap-5 items-start">
+              {/* Primary Card */}
+              <div className="flex flex-col">
+                <div className="relative w-full">
+                  <div
+                    style={{ clipPath: "url(#marvella-moments-center)" }}
+                    className={cn(
+                      "w-full overflow-hidden",
+                      isDark ? "bg-zinc-900" : "bg-[#E9ECEE]",
+                    )}
+                  >
+                    <img
+                      src={currentSlide.centerImage}
+                      alt={currentSlide.centerTitle}
+                      className="h-[220px] @md:h-[210px] w-full object-cover object-top"
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleNextSlide}
+                    aria-label="Open moment details"
+                    className={cn(
+                      "absolute top-3 right-3 h-10 w-10 rounded-[12px] flex items-center justify-center shadow-[0_8px_20px_rgba(0,0,0,0.08)] cursor-pointer",
+                      isDark
+                        ? "bg-zinc-900 text-white border border-white/15"
+                        : "bg-white text-zinc-950",
+                    )}
+                  >
+                    <ArrowUpRight className="h-4 w-4" />
+                  </button>
+                </div>
+                <div className="mt-2.5 flex items-baseline gap-2">
+                  <span
+                    className={cn(
+                      "text-[10.5px] font-semibold tracking-tight",
+                      isDark ? "text-white" : "text-zinc-950",
+                    )}
+                  >
+                    {currentSlide.centerTitle}
+                  </span>
+                  <span className="text-[9px] text-zinc-400">
+                    {currentSlide.centerYear}
+                  </span>
+                </div>
+              </div>
+
+              {/* Secondary Card (hidden on small screens, shown on @md) */}
+              <div className="hidden @md:flex flex-col">
+                <div className="relative w-full">
+                  <OrangeStarburstGlyph className="absolute top-2.5 left-2.5 z-10 h-4 w-4 text-[#F97316]" />
+                  <div
+                    style={{ clipPath: "url(#marvella-moments-center)" }}
+                    className={cn(
+                      "w-full overflow-hidden",
+                      isDark ? "bg-zinc-900" : "bg-[#E9ECEE]",
+                    )}
+                  >
+                    <img
+                      src={currentSlide.rightImage}
+                      alt={currentSlide.rightTitle}
+                      className="h-[220px] @md:h-[210px] w-full object-cover object-top"
+                    />
+                  </div>
+                </div>
+                <div className="mt-2.5 flex items-baseline gap-2">
+                  <span
+                    className={cn(
+                      "text-[10.5px] font-semibold tracking-tight",
+                      isDark ? "text-white" : "text-zinc-950",
+                    )}
+                  >
+                    {currentSlide.rightTitle}
+                  </span>
+                  <span className="text-[9px] text-zinc-400">
+                    {currentSlide.rightYear}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Desktop (@3xl+): Original Staggered 12-Column Editorial Layout */}
+          <div className="hidden @3xl:grid mt-6 grid-cols-12 gap-8 items-start">
+            {/* Left Dots + LEARN MORE */}
+            <div className="col-span-3 flex flex-col items-start gap-2.5 pt-16">
+              <div className="flex items-center gap-1.5">
+                {MARVELLA_MOMENTS_SLIDES.map((s, idx) => (
+                  <button
+                    key={s.id}
+                    type="button"
+                    onClick={() => setSlideIdx(idx)}
+                    aria-label={`Show ${s.centerTitle}`}
+                    className={cn(
+                      "h-1.5 w-1.5 rounded-full transition-colors cursor-pointer",
+                      idx === slideIdx
+                        ? "bg-[#F97316]"
+                        : isDark
+                          ? "bg-zinc-700"
+                          : "bg-zinc-300",
+                    )}
+                  />
+                ))}
+              </div>
+              <button
+                type="button"
+                className={cn(
+                  "inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1 text-[9px] font-medium tracking-[0.05em] uppercase transition-colors cursor-pointer",
+                  isDark
+                    ? "border-white/25 text-white hover:bg-white hover:text-zinc-950"
+                    : "border-zinc-300 text-zinc-800 hover:bg-zinc-950 hover:text-white",
+                )}
+              >
+                <span>LEARN MORE</span>
+                <ArrowRight className="h-3 w-3" />
+              </button>
+            </div>
+
+            {/* Center Wide Chamfered Card */}
+            <div className="col-span-5 flex flex-col mt-6">
+              <div className="relative w-full">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={currentSlide.id}
+                    initial={prefersReducedMotion ? false : { opacity: 0.7 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0.7 }}
+                    transition={{ duration: 0.3 }}
+                    style={{
+                      clipPath: "url(#marvella-moments-center)",
+                    }}
+                    className={cn(
+                      "w-full overflow-hidden",
+                      isDark ? "bg-zinc-900" : "bg-[#E9ECEE]",
+                    )}
+                  >
+                    <img
+                      src={currentSlide.centerImage}
+                      alt={currentSlide.centerTitle}
+                      className="h-[230px] w-full object-cover object-top"
+                    />
+                  </motion.div>
+                </AnimatePresence>
+
+                <button
+                  type="button"
+                  onClick={handleNextSlide}
+                  aria-label="Open moment details"
+                  className={cn(
+                    "absolute top-3.5 right-3.5 h-12 w-12 rounded-[14px] flex items-center justify-center shadow-[0_8px_20px_rgba(0,0,0,0.08)] transition-transform hover:scale-105 cursor-pointer",
+                    isDark
+                      ? "bg-zinc-900 text-white border border-white/15"
+                      : "bg-white text-zinc-950",
+                  )}
+                >
+                  <ArrowUpRight className="h-4.5 w-4.5" />
+                </button>
+              </div>
+
+              <div className="mt-3 flex items-baseline gap-2">
+                <span
+                  className={cn(
+                    "text-[10px] font-semibold tracking-tight",
+                    isDark ? "text-white" : "text-zinc-950",
+                  )}
+                >
+                  {currentSlide.centerTitle}
+                </span>
+                <span className="text-[9px] text-zinc-400">
+                  {currentSlide.centerYear}
+                </span>
+              </div>
+            </div>
+
+            {/* Right Portrait Chamfered Card (Flush to Right Edge, Stepped Higher) */}
+            <div className="col-span-3 col-start-10 flex flex-col -mt-20 -mr-10">
+              <div className="relative w-full">
+                <OrangeStarburstGlyph className="absolute top-2.5 left-2 z-10 h-4 w-4 text-[#F97316]" />
+                <div
+                  style={{
+                    clipPath: "url(#marvella-moments-right)",
+                  }}
+                  className={cn(
+                    "w-full overflow-hidden",
+                    isDark ? "bg-zinc-900" : "bg-[#E9ECEE]",
+                  )}
+                >
+                  <img
+                    src={currentSlide.rightImage}
+                    alt={currentSlide.rightTitle}
+                    className="h-[230px] w-full object-cover object-top"
+                  />
+                </div>
+              </div>
+
+              <div className="mt-3 flex items-baseline gap-2">
+                <span
+                  className={cn(
+                    "text-[10px] font-semibold tracking-tight",
+                    isDark ? "text-white" : "text-zinc-950",
+                  )}
+                >
+                  {currentSlide.rightTitle}
+                </span>
+                <span className="text-[9px] text-zinc-400">
+                  {currentSlide.rightYear}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Bottom Metric Row: (45%) & To Celebrate Your Moments */}
+          <div className="mt-8 flex items-end justify-between">
+            <span
+              className={cn(
+                "text-[18px] @2xl:text-[20px] font-normal tracking-[-0.03em]",
+                isDark ? "text-white" : "text-zinc-950",
+              )}
+            >
+              (45%)
+            </span>
+            <div
+              className={cn(
+                "text-right text-[10px] leading-[1.35] @3xl:pr-12",
+                isDark ? "text-zinc-400" : "text-zinc-600",
+              )}
+            >
+              <div>To Celebrate</div>
+              <div>Your Moments</div>
+            </div>
+          </div>
+        </div>
+
+        {/* PART 2: Interactive Categories List + Segmented ©24 Portrait */}
+        <div className="mt-12 @3xl:mt-16 grid grid-cols-1 @2xl:grid-cols-12 gap-8 items-start">
+          {/* Left: [CATEGORIES] + Starburst + Interactive Accordion List */}
+          <div className="@2xl:col-span-6 relative flex flex-col">
+            <div className="mb-4 flex items-center justify-between @2xl:justify-start">
+              <OrangeStarburstGlyph className="h-4 w-4 text-[#F97316]" />
+              <span className="@2xl:hidden text-[9px] font-medium tracking-[0.06em] uppercase text-zinc-400">
+                [CATEGORIES]
+              </span>
+            </div>
+
+            <div className="relative flex">
+              {/* Vertical Rotated Label (@2xl+) */}
+              <div className="hidden @2xl:flex items-center justify-center w-6 shrink-0">
+                <span className="-rotate-90 whitespace-nowrap text-[8.5px] font-medium tracking-[0.06em] uppercase text-zinc-400">
+                  [CATEGORIES]
+                </span>
+              </div>
+
+              {/* Category Rows */}
+              <div className="flex-1 flex flex-col items-center">
+                {MARVELLA_CATEGORY_ROWS.map((cat) => {
+                  const isActive = activeCategoryId === cat.id;
+                  const hasSelection = activeCategoryId !== null;
+                  return (
+                    <div
+                      key={cat.id}
+                      className={cn(
+                        "w-full max-w-[340px] border-b transition-colors",
+                        isDark ? "border-white/10" : "border-zinc-100",
+                      )}
+                    >
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setActiveCategoryId(isActive ? null : cat.id)
+                        }
+                        aria-expanded={isActive}
+                        className="w-full py-3 @2xl:py-3.5 flex items-center justify-center gap-2 cursor-pointer group"
+                      >
+                        <span className="self-start text-[8.5px] font-medium text-zinc-400 tabular-nums pt-0.5">
+                          {cat.num}
+                        </span>
+                        <span
+                          className={cn(
+                            "text-[19px] @md:text-[22px] @2xl:text-[26px] font-normal tracking-[-0.03em] leading-none transition-colors",
+                            isActive
+                              ? isDark
+                                ? "text-white font-medium"
+                                : "text-zinc-950 font-medium"
+                              : hasSelection
+                                ? isDark
+                                  ? "text-zinc-500 group-hover:text-zinc-300"
+                                  : "text-zinc-400 group-hover:text-zinc-700"
+                                : isDark
+                                  ? "text-zinc-200 group-hover:text-white"
+                                  : "text-zinc-800 group-hover:text-zinc-950",
+                          )}
+                        >
+                          {cat.name} {cat.count}
+                        </span>
+
+                        {isActive && (
+                          <span
+                            className={cn(
+                              "h-4.5 w-4.5 rounded-full inline-flex items-center justify-center shrink-0",
+                              isDark
+                                ? "bg-white text-zinc-950"
+                                : "bg-zinc-950 text-white",
+                            )}
+                          >
+                            <Shirt className="h-2.5 w-2.5" />
+                          </span>
+                        )}
+                      </button>
+
+                      <AnimatePresence initial={false}>
+                        {isActive && (
+                          <motion.div
+                            initial={
+                              prefersReducedMotion
+                                ? false
+                                : { height: 0, opacity: 0 }
+                            }
+                            animate={{ height: "auto", opacity: 1 }}
+                            exit={
+                              prefersReducedMotion
+                                ? undefined
+                                : { height: 0, opacity: 0 }
+                            }
+                            transition={{
+                              duration: 0.28,
+                              ease: [0.16, 1, 0.3, 1],
+                            }}
+                            className="overflow-hidden"
+                          >
+                            <div className="pb-5 pt-1 flex flex-col items-center text-center gap-3.5 px-2">
+                              <p
+                                className={cn(
+                                  "m-0 text-[10.5px] leading-[1.5] max-w-[270px]",
+                                  isDark ? "text-zinc-400" : "text-zinc-600",
+                                )}
+                              >
+                                {cat.description}
+                              </p>
+                              <button
+                                type="button"
+                                className={cn(
+                                  "inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1 text-[9px] font-medium tracking-[0.05em] uppercase transition-colors cursor-pointer",
+                                  isDark
+                                    ? "border-white/25 text-white hover:bg-white hover:text-zinc-950"
+                                    : "border-zinc-300 text-zinc-800 hover:bg-zinc-950 hover:text-white",
+                                )}
+                              >
+                                <span>SEE PRODUCT</span>
+                                <ArrowRight className="h-3 w-3" />
+                              </button>
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
+          {/* Right: [EBST PART] + 2-Piece Segmented ©24 Portrait Card */}
+          <div className="@2xl:col-span-6 relative flex flex-col">
+            <div className="relative w-full max-w-[380px] @2xl:max-w-none mx-auto aspect-[1/1.06] max-h-[500px]">
+              <span
+                className={cn(
+                  "pointer-events-none absolute top-1 left-0 z-20 text-[9.5px] font-medium tracking-[0.02em]",
+                  isDark ? "text-zinc-400" : "text-zinc-700",
+                )}
+              >
+                [EBST PART]
+              </span>
+
+              {/* Giant Watermark ©24 Behind the Image */}
+              <div
+                aria-hidden="true"
+                className={cn(
+                  "pointer-events-none select-none absolute inset-x-0 top-[6%] flex items-center justify-center text-[150px] @md:text-[190px] font-medium tracking-[-0.06em] leading-none",
+                  isDark ? "text-white/[0.05]" : "text-black/[0.06]",
+                )}
+              >
+                ©24
+              </div>
+
+              {/* 2 Segmented Image Pieces */}
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeCategory.id}
+                  initial={prefersReducedMotion ? false : { opacity: 0.75 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0.75 }}
+                  transition={{ duration: 0.3 }}
+                  className="relative h-full w-full"
+                >
+                  {/* Piece 1: Top-Left */}
+                  <div
+                    style={{ clipPath: "url(#marvella-split-tl)" }}
+                    className="absolute inset-0 overflow-hidden"
+                  >
+                    <img
+                      src={activeCategory.image}
+                      alt={activeCategory.name}
+                      className="h-full w-full object-cover object-top"
+                    />
+                  </div>
+                  {/* Piece 2: Right + Bottom L-Shape */}
+                  <div
+                    style={{ clipPath: "url(#marvella-split-br)" }}
+                    className="absolute inset-0 overflow-hidden"
+                  >
+                    <img
+                      src={activeCategory.image}
+                      alt=""
+                      aria-hidden="true"
+                      className="h-full w-full object-cover object-top"
+                    />
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+
+              {/* Top-Right Dark Eye Circle */}
+              <button
+                type="button"
+                aria-label="Preview category look"
+                className={cn(
+                  "absolute top-4 right-4 z-20 h-7 w-7 rounded-full flex items-center justify-center shadow-sm transition-transform hover:scale-105 cursor-pointer",
+                  isDark
+                    ? "bg-white text-zinc-950"
+                    : "bg-zinc-950 text-white",
+                )}
+              >
+                <Eye className="h-3.5 w-3.5" />
+              </button>
+
+              {/* Bottom-Left Orange + Circle */}
+              <button
+                type="button"
+                aria-label="Highlight category"
+                className="absolute bottom-4 left-4 z-20 h-7 w-7 rounded-full bg-[#F97316] text-white flex items-center justify-center shadow-sm transition-transform hover:scale-105 cursor-pointer"
+              >
+                <Plus className="h-3.5 w-3.5 stroke-[2.2]" />
+              </button>
+
+              {/* Bottom-Right Orange Starburst */}
+              <OrangeStarburstGlyph className="absolute bottom-2.5 right-2.5 z-20 h-4 w-4 text-[#F97316]" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const MARVELLA_TESTIMONIALS = [
+  {
+    id: "jon-snow",
+    author: "JON SNOW",
+    quote:
+      "Finally, a brand that understands modern elegance! The quality is amazing & I always get when I wear my Momento.",
+    image:
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112597/14-1796112592617.jpg",
+  },
+  {
+    id: "aria-chen",
+    author: "ARIA CHEN",
+    quote:
+      "Every silhouette feels intentional and effortless. From studio days to evening walks, Momento pieces elevate my entire wardrobe.",
+    image:
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112598/13-1796112592619.jpg",
+  },
+];
+
+function MarvellaTestimonialSection({
+  isDark,
+  prefersReducedMotion,
+}: {
+  isDark: boolean;
+  prefersReducedMotion: boolean | null;
+}) {
+  const [activeTestimonial, setActiveTestimonial] = useState(0);
+  const current = MARVELLA_TESTIMONIALS[activeTestimonial];
+
+  const handleNextTestimonial = () => {
+    setActiveTestimonial((prev) => (prev + 1) % MARVELLA_TESTIMONIALS.length);
+  };
+
+  return (
+    <section
+      aria-label="Customer Testimonial & Brand Statement"
+      className={cn(
+        "not-prose relative w-full overflow-hidden transition-colors duration-300",
+        isDark ? "bg-[#0D0D0D] text-zinc-100" : "bg-[#F3F3F1] text-zinc-950",
+      )}
+    >
+      {/* Subtle Dashed Circular Background Rings */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 mx-auto max-w-[1020px] overflow-hidden"
+      >
+        <div
+          className={cn(
+            "hidden @3xl:block absolute -left-[180px] top-[10%] h-[480px] w-[480px] rounded-full border border-dashed",
+            isDark ? "border-white/[0.04]" : "border-black/[0.05]",
+          )}
+        />
+        <div
+          className={cn(
+            "hidden @3xl:block absolute -right-[160px] top-[14%] h-[440px] w-[440px] rounded-full border border-dashed",
+            isDark ? "border-white/[0.04]" : "border-black/[0.05]",
+          )}
+        />
+      </div>
+
+      <div className="relative z-10 mx-auto w-full max-w-[1020px] px-5 py-14 @md:px-8 @2xl:py-20 @4xl:px-10">
+        {/* Asymmetric Chamfered ClipPath for Testimonial Portrait */}
+        <svg width="0" height="0" aria-hidden="true" className="absolute">
+          <defs>
+            <clipPath id="marvella-testimonial-card" clipPathUnits="objectBoundingBox">
+              <path d="M 0.05,0 L 0.78,0 Q 1,0 1,0.22 L 1,0.58 Q 1,0.68 0.93,0.75 L 0.76,0.94 Q 0.70,1 0.60,1 L 0.05,1 Q 0,1 0,0.95 L 0,0.05 Q 0,0 0.05,0 Z" />
+            </clipPath>
+          </defs>
+        </svg>
+
+        {/* Top 3-Column Editorial Testimonial Grid */}
+        <div className="grid grid-cols-1 @3xl:grid-cols-12 gap-8 @3xl:gap-0 items-start">
+          {/* Left Column (~34%): Orange Star Badge, [Testimonial], Portrait Card, Arrow Button */}
+          <div className="@3xl:col-span-4 flex flex-col items-start @3xl:pr-6">
+            <div className="w-full flex justify-end mb-6 @3xl:pr-2">
+              <span className="h-7 w-7 rounded-full bg-[#F97316] text-white flex items-center justify-center shadow-sm">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                  className="h-3.5 w-3.5"
+                >
+                  <path d="M12 2.5l2.85 5.78 6.38.93-4.61 4.5 1.09 6.35L12 17.06l-5.71 3 1.09-6.35-4.61-4.5 6.38-.93L12 2.5z" />
+                </svg>
+              </span>
+            </div>
+
+            <span
+              className={cn(
+                "text-[10.5px] font-medium tracking-tight mb-3 pl-3",
+                isDark ? "text-zinc-300" : "text-zinc-700",
+              )}
+            >
+              [Testimonial]
+            </span>
+
+            <div className="relative w-full max-w-[260px]">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={current.id}
+                  initial={
+                    prefersReducedMotion ? false : { opacity: 0, scale: 0.98 }
+                  }
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={
+                    prefersReducedMotion
+                      ? { opacity: 0 }
+                      : { opacity: 0, scale: 0.98 }
+                  }
+                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                  style={{
+                    clipPath: "url(#marvella-testimonial-card)",
+                  }}
+                  className={cn(
+                    "relative w-full overflow-hidden",
+                    isDark ? "bg-zinc-900" : "bg-[#E9ECEE]",
+                  )}
+                >
+                  <img
+                    src={current.image}
+                    alt={current.author}
+                    className="h-[195px] @2xl:h-[210px] w-full object-cover object-top"
+                  />
+                  <span className="absolute top-3.5 right-4 rounded-full bg-[#F97316] px-2.5 py-0.5 text-[8.5px] font-semibold tracking-[0.06em] uppercase text-white shadow-sm">
+                    {current.author}
+                  </span>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+
+            <div className="mt-8 pl-12">
+              <button
+                type="button"
+                onClick={handleNextTestimonial}
+                aria-label="Next testimonial"
+                className={cn(
+                  "h-7 w-7 rounded-full border flex items-center justify-center transition-colors cursor-pointer",
+                  isDark
+                    ? "border-white/20 text-zinc-300 hover:bg-white/10"
+                    : "border-zinc-300 text-zinc-700 hover:bg-zinc-200/70",
+                )}
+              >
+                <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          </div>
+
+          {/* Middle Column (~37%): Large Editorial Quote + Partner Logos + Closing Quote Glyph */}
+          <div className="@3xl:col-span-5 flex flex-col justify-between min-h-[250px] @3xl:px-4">
+            <AnimatePresence mode="wait">
+              <motion.blockquote
+                key={current.id}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={
+                  prefersReducedMotion
+                    ? { opacity: 0 }
+                    : { opacity: 0, y: -8 }
+                }
+                transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                className={cn(
+                  "m-0 text-[22px] @md:text-[26px] @3xl:text-[27px] font-normal leading-[1.18] tracking-[-0.03em]",
+                  isDark ? "text-white" : "text-zinc-950",
+                )}
+              >
+                {current.quote}
+              </motion.blockquote>
+            </AnimatePresence>
+
+            <div className="mt-10 @3xl:mt-16 flex items-center justify-between gap-4">
+              <div
+                className={cn(
+                  "flex items-center gap-7 scale-90 origin-left",
+                  isDark ? "text-zinc-500" : "text-zinc-400",
+                )}
+              >
+                {MARVELLA_PARTNERS[3].render()}
+                {MARVELLA_PARTNERS[4].render()}
+              </div>
+
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "font-serif text-[28px] font-black leading-none select-none",
+                  isDark ? "text-white" : "text-zinc-950",
+                )}
+              >
+                &rdquo;
+              </span>
+            </div>
+          </div>
+
+          {/* Right Column (~29%): Pagination Dots, 400+ COLLECTIONS, 320K CUSTOMERS WORLDWIDE */}
+          <div className="@3xl:col-span-3 flex flex-col @3xl:pl-6">
+            <div className="flex items-center justify-end gap-1.5 mb-12">
+              {MARVELLA_TESTIMONIALS.map((t, idx) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => setActiveTestimonial(idx)}
+                  aria-label={`Show testimonial from ${t.author}`}
+                  className={cn(
+                    "h-1.5 w-1.5 rounded-full transition-colors cursor-pointer",
+                    idx === activeTestimonial
+                      ? isDark
+                        ? "bg-white"
+                        : "bg-zinc-950"
+                      : isDark
+                        ? "bg-zinc-700 hover:bg-zinc-500"
+                        : "bg-zinc-300 hover:bg-zinc-400",
+                  )}
+                />
+              ))}
+            </div>
+
+            <div className="flex flex-col gap-5 pl-2">
+              <div>
+                <div
+                  className={cn(
+                    "text-[24px] @2xl:text-[26px] font-normal tracking-[-0.03em] leading-none",
+                    isDark ? "text-white" : "text-zinc-950",
+                  )}
+                >
+                  400+
+                </div>
+                <span className="mt-1.5 block text-[8.5px] font-medium tracking-[0.06em] uppercase text-zinc-500 dark:text-zinc-400">
+                  COLLECTIONS
+                </span>
+              </div>
+
+              <div
+                className={cn(
+                  "h-px w-full",
+                  isDark ? "bg-white/10" : "bg-zinc-200/80",
+                )}
+              />
+
+              <div className="pl-6 @3xl:pl-8">
+                <div
+                  className={cn(
+                    "text-[24px] @2xl:text-[26px] font-normal tracking-[-0.03em] leading-none",
+                    isDark ? "text-white" : "text-zinc-950",
+                  )}
+                >
+                  320K
+                </div>
+                <span className="mt-1.5 block text-[8.5px] font-medium tracking-[0.06em] uppercase text-zinc-500 dark:text-zinc-400">
+                  CUSTOMERS WORLDWIDE
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Editorial Brand Statement */}
+        <div className="mt-14 @3xl:mt-16 flex flex-col items-center">
+          {/* Top Tag & 5-Star Rating Row */}
+          <div className="relative w-full max-w-[680px] flex items-center justify-center mb-3">
+            <span className="hidden @md:inline-block absolute left-10 text-[9.5px] font-medium text-zinc-500 dark:text-zinc-400">
+              [©2015]
+            </span>
+            <div
+              aria-label="5 out of 5 stars"
+              className="flex items-center gap-0.5 text-[#F97316]"
+            >
+              {Array.from({ length: 5 }).map((_, i) => (
+                <svg
+                  key={i}
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                  className="h-3.5 w-3.5"
+                >
+                  <path d="M12 2.5l2.85 5.78 6.38.93-4.61 4.5 1.09 6.35L12 17.06l-5.71 3 1.09-6.35-4.61-4.5 6.38-.93L12 2.5z" />
+                </svg>
+              ))}
+            </div>
+          </div>
+
+          {/* Centerpiece Statement with Inline Avatars & Pill Photo */}
+          <p
+            className={cn(
+              "m-0 max-w-[680px] text-center text-[21px] @md:text-[27px] @3xl:text-[31px] font-normal leading-[1.28] tracking-[-0.03em]",
+              isDark ? "text-white" : "text-zinc-950",
+            )}
+          >
+            At Momento, we believe{" "}
+            <span className="inline-flex items-center -space-x-2 align-middle mx-1">
+              {MARVELLA_AVATARS.map((avatar) => (
+                <img
+                  key={avatar.name}
+                  src={avatar.src}
+                  alt={avatar.name}
+                  className={cn(
+                    "h-7 w-7 @2xl:h-8 @2xl:w-8 rounded-full object-cover ring-2",
+                    isDark ? "ring-[#0D0D0D]" : "ring-[#F3F3F1]",
+                  )}
+                />
+              ))}
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "h-7 w-7 @2xl:h-8 @2xl:w-8 rounded-full bg-[#F97316] text-white inline-flex items-center justify-center ring-2",
+                  isDark ? "ring-[#0D0D0D]" : "ring-[#F3F3F1]",
+                )}
+              >
+                <Plus className="h-3.5 w-3.5 stroke-[2.4]" />
+              </span>
+            </span>{" "}
+            fashion is more than just{" "}
+            <span className="inline-block h-6 w-12 @2xl:h-7 @2xl:w-14 rounded-full overflow-hidden align-middle mx-1 bg-zinc-200 dark:bg-zinc-800">
+              <img
+                src="https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112597/14-1796112592617.jpg"
+                alt="Momento apparel detail"
+                className="h-full w-full object-cover object-center"
+              />
+            </span>{" "}
+            {"// clothing—it's an expression of who you are in every moment."}
+          </p>
+
+          {/* Bottom CTA & [Wear the Moment] Row */}
+          <div className="relative mt-6 w-full flex items-center justify-center">
+            <button
+              type="button"
+              className={cn(
+                "inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-[9.5px] font-medium tracking-[0.05em] uppercase transition-colors cursor-pointer",
+                isDark
+                  ? "border-white/25 text-white hover:bg-white hover:text-zinc-950"
+                  : "border-zinc-400/70 text-zinc-800 hover:bg-zinc-950 hover:text-white",
+              )}
+            >
+              <span>LEARN MORE</span>
+              <ArrowRight className="h-3 w-3" />
+            </button>
+
+            <span className="hidden @md:inline-block absolute right-4 @3xl:right-12 text-[10px] font-medium text-zinc-600 dark:text-zinc-400">
+              [Wear the Moment]
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 const MARVELLA_COLLECTION_IMAGES = {
   left: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112598/13-1796112592619.jpg",
   right: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112597/14-1796112592617.jpg",
@@ -300,7 +1308,7 @@ function MarvellaCollectionsSection({
           {/* Left Half: Asymmetric Chamfered Studio Images & Caption */}
           <div className="@3xl:col-span-6 grid grid-cols-1 @md:grid-cols-2 gap-6 items-start">
             {/* Left Image + [Wear the Moment] */}
-            <div className="flex flex-col items-center">
+            <div className="flex flex-col items-start @md:items-center">
               <div
                 style={{
                   clipPath: "url(#marvella-shape-left)",
@@ -314,7 +1322,7 @@ function MarvellaCollectionsSection({
                 />
               </div>
 
-              <div className="mt-6 flex items-center justify-center gap-2">
+              <div className="mt-6 flex items-center justify-start @md:justify-center gap-2">
                 <OrangeStarburstGlyph className="h-5 w-5 text-[#F97316]" />
                 <span className="text-[12px] font-medium tracking-tight text-zinc-700 dark:text-zinc-300">
                   [Wear the Moment]
@@ -445,6 +1453,419 @@ function MarvellaCollectionsSection({
               );
             })}
           </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const MARVELLA_LOOKBOOK_ITEMS = [
+  {
+    id: "ikigai-jacket-momento",
+    brand: "©ikigai -",
+    title: "jacket momento",
+    year: "2024",
+    tag: "[Other]",
+    image:
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112598/13-1796112592619.jpg",
+    alt: "Ikigai jacket momento look",
+  },
+  {
+    id: "marvella-cargo-utility",
+    brand: "©marvella -",
+    title: "cargo utility",
+    year: "2024",
+    tag: "[Other]",
+    image:
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112597/14-1796112592617.jpg",
+    alt: "Marvella cargo utility look",
+  },
+  {
+    id: "studio-relaxed-tee",
+    brand: "©studio -",
+    title: "relaxed tee",
+    year: "2025",
+    tag: "[Other]",
+    image:
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112598/13-1796112592619.jpg",
+    alt: "Studio relaxed tee look",
+  },
+  {
+    id: "ikigai-utility-vest",
+    brand: "©ikigai -",
+    title: "utility vest",
+    year: "2025",
+    tag: "[Other]",
+    image:
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112597/14-1796112592617.jpg",
+    alt: "Ikigai utility vest look",
+  },
+  {
+    id: "marvella-street-parka",
+    brand: "©marvella -",
+    title: "street parka",
+    year: "2024",
+    tag: "[Other]",
+    image:
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112598/13-1796112592619.jpg",
+    alt: "Marvella street parka look",
+  },
+  {
+    id: "studio-urban-drape",
+    brand: "©studio -",
+    title: "urban drape",
+    year: "2025",
+    tag: "[Other]",
+    image:
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112597/14-1796112592617.jpg",
+    alt: "Studio urban drape look",
+  },
+];
+
+function MarvellaLookbookCarouselSection({
+  isDark,
+  prefersReducedMotion,
+}: {
+  isDark: boolean;
+  prefersReducedMotion: boolean | null;
+}) {
+  const sectionRef = useRef<HTMLElement>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isExpanded, setIsExpanded] = useState(false);
+  const [visibleCount, setVisibleCount] = useState<1 | 2 | 4>(4);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+
+    const updateVisibleCount = (width: number) => {
+      if (width < 520) {
+        setVisibleCount(1);
+      } else if (width < 768) {
+        setVisibleCount(2);
+      } else {
+        setVisibleCount(4);
+      }
+    };
+
+    updateVisibleCount(el.clientWidth);
+
+    const observer = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        updateVisibleCount(entry.contentRect.width);
+      }
+    });
+    observer.observe(el);
+
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+
+    const findScrollParent = (node: HTMLElement | null): HTMLElement | Window => {
+      let current = node?.parentElement ?? null;
+      while (current) {
+        const style = window.getComputedStyle(current);
+        if (/(auto|scroll)/.test(style.overflowY)) {
+          return current;
+        }
+        current = current.parentElement;
+      }
+      return window;
+    };
+
+    const scrollParent = findScrollParent(el);
+
+    const updateScrollState = () => {
+      const rect = el.getBoundingClientRect();
+      const viewportTop =
+        scrollParent === window
+          ? 0
+          : (scrollParent as HTMLElement).getBoundingClientRect().top;
+      const viewportHeight =
+        scrollParent === window
+          ? window.innerHeight
+          : (scrollParent as HTMLElement).clientHeight;
+
+      const relativeTop = rect.top - viewportTop;
+      const triggerPoint = viewportHeight * 0.42;
+      setIsExpanded(relativeTop <= triggerPoint);
+    };
+
+    updateScrollState();
+    scrollParent.addEventListener("scroll", updateScrollState, { passive: true });
+    window.addEventListener("resize", updateScrollState, { passive: true });
+
+    return () => {
+      scrollParent.removeEventListener("scroll", updateScrollState);
+      window.removeEventListener("resize", updateScrollState);
+    };
+  }, []);
+
+  const visibleItems = Array.from({ length: visibleCount }, (_, offset) => {
+    return MARVELLA_LOOKBOOK_ITEMS[
+      (activeIndex + offset) % MARVELLA_LOOKBOOK_ITEMS.length
+    ];
+  });
+
+  const progressPercent =
+    ((activeIndex + 1) / MARVELLA_LOOKBOOK_ITEMS.length) * 100;
+
+  const handleNext = () => {
+    setActiveIndex((prev) => (prev + 1) % MARVELLA_LOOKBOOK_ITEMS.length);
+  };
+
+  const staggerOffset = visibleCount === 2 ? 52 : visibleCount === 4 ? 64 : 0;
+
+  return (
+    <section
+      ref={sectionRef}
+      aria-label="Marvella Lookbook Carousel"
+      className={cn(
+        "not-prose relative w-full overflow-hidden transition-colors duration-300",
+        isDark ? "bg-[#090909] text-zinc-100" : "bg-white text-zinc-950",
+      )}
+    >
+      <div className="relative z-10 mx-auto w-full max-w-[1020px] px-5 py-12 @md:px-8 @2xl:py-20 @4xl:px-10">
+        {/* Asymmetric Rounded-Chamfer SVG ClipPath for Lookbook Cards */}
+        <svg width="0" height="0" aria-hidden="true" className="absolute">
+          <defs>
+            <clipPath id="marvella-lookbook-card" clipPathUnits="objectBoundingBox">
+              <path d="M 0.34,0 L 0.88,0 Q 1,0 1,0.12 L 1,0.68 Q 1,0.76 0.95,0.82 L 0.80,0.96 Q 0.74,1 0.65,1 L 0.12,1 Q 0,1 0,0.88 L 0,0.38 Q 0,0.30 0.06,0.23 L 0.23,0.05 Q 0.28,0 0.34,0 Z" />
+            </clipPath>
+          </defs>
+        </svg>
+
+        {/* Mobile Header Row when 1 card is visible & scrolled */}
+        <AnimatePresence>
+          {visibleCount === 1 && isExpanded && (
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 4 }}
+              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+              className="mb-4 flex items-center justify-between"
+            >
+              <span
+                className={cn(
+                  "text-[11px] font-medium tracking-tight",
+                  isDark ? "text-zinc-300" : "text-zinc-700",
+                )}
+              >
+                {visibleItems[0].tag}
+              </span>
+              <button
+                type="button"
+                onClick={handleNext}
+                aria-label={`Explore ${visibleItems[0].brand} ${visibleItems[0].title}`}
+                className="h-7 w-7 rounded-full bg-[#F97316] text-white flex items-center justify-center shadow-sm hover:scale-105 transition-transform cursor-pointer"
+              >
+                <Plus className="h-3.5 w-3.5 stroke-[2.2]" />
+              </button>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* Responsive Single-Row Editorial Track (1 on mobile, 2 on md, 4 on desktop) */}
+        <div
+          className={cn(
+            "relative grid gap-4 @2xl:gap-5 items-start",
+            visibleCount === 1 && "grid-cols-1",
+            visibleCount === 2 && "grid-cols-2",
+            visibleCount === 4 && "grid-cols-4",
+          )}
+        >
+          <AnimatePresence mode="popLayout" initial={false}>
+            {visibleItems.map((item, idx) => {
+              const isFirst = idx === 0;
+              const isSecond = idx === 1;
+
+              return (
+                <motion.div
+                  key={item.id}
+                  layout={!prefersReducedMotion}
+                  initial={
+                    prefersReducedMotion ? false : { opacity: 0, x: 90 }
+                  }
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={
+                    prefersReducedMotion
+                      ? { opacity: 0 }
+                      : { opacity: 0, x: -90 }
+                  }
+                  transition={{
+                    duration: 0.55,
+                    ease: [0.16, 1, 0.3, 1],
+                    layout: { duration: 0.55, ease: [0.16, 1, 0.3, 1] },
+                  }}
+                  className="relative flex flex-col"
+                >
+                  {/* [Other] + Orange + above 2nd card when scrolled (md & desktop) */}
+                  <AnimatePresence>
+                    {isSecond && isExpanded && visibleCount >= 2 && (
+                      <motion.div
+                        initial={
+                          prefersReducedMotion
+                            ? false
+                            : { opacity: 0, y: 10 }
+                        }
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={
+                          prefersReducedMotion
+                            ? { opacity: 0 }
+                            : { opacity: 0, y: 6 }
+                        }
+                        transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                        className="pointer-events-auto absolute top-0 left-0 z-20 flex flex-col items-start gap-2"
+                      >
+                        <span
+                          className={cn(
+                            "text-[11px] font-medium tracking-tight",
+                            isDark ? "text-zinc-300" : "text-zinc-700",
+                          )}
+                        >
+                          {item.tag}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={handleNext}
+                          aria-label={`Explore ${item.brand} ${item.title}`}
+                          className="h-7 w-7 rounded-full bg-[#F97316] text-white flex items-center justify-center shadow-sm hover:scale-105 transition-transform cursor-pointer"
+                        >
+                          <Plus className="h-3.5 w-3.5 stroke-[2.2]" />
+                        </button>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+
+                  {/* Chamfered Card Image (2nd card steps down on scroll for md/desktop) */}
+                  <motion.div
+                    animate={{
+                      y: isSecond && isExpanded ? staggerOffset : 0,
+                    }}
+                    transition={
+                      prefersReducedMotion
+                        ? { duration: 0 }
+                        : { duration: 0.6, ease: [0.16, 1, 0.3, 1] }
+                    }
+                    className="relative w-full"
+                  >
+                    <div
+                      style={{
+                        clipPath: "url(#marvella-lookbook-card)",
+                      }}
+                      className={cn(
+                        "w-full overflow-hidden",
+                        isDark ? "bg-zinc-900" : "bg-[#E9ECEE]",
+                      )}
+                    >
+                      <img
+                        src={item.image}
+                        alt={item.alt}
+                        className={cn(
+                          "w-full object-cover object-top transition-transform duration-500 hover:scale-[1.03]",
+                          visibleCount === 1
+                            ? "h-[280px]"
+                            : visibleCount === 2
+                              ? "h-[240px]"
+                              : "h-[268px]",
+                        )}
+                      />
+                    </div>
+
+                    {/* Title & Year below 1st card when scrolled */}
+                    <AnimatePresence>
+                      {isFirst && isExpanded && (
+                        <motion.div
+                          initial={
+                            prefersReducedMotion
+                              ? false
+                              : { opacity: 0, y: -6 }
+                          }
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={
+                            prefersReducedMotion
+                              ? { opacity: 0 }
+                              : { opacity: 0, y: -4 }
+                          }
+                          transition={{
+                            duration: 0.4,
+                            ease: [0.16, 1, 0.3, 1],
+                          }}
+                          className="mt-3.5 flex items-start justify-between gap-2 pr-1"
+                        >
+                          <div
+                            className={cn(
+                              "text-[15px] @2xl:text-[16px] font-medium leading-[1.18] tracking-[-0.02em]",
+                              isDark ? "text-white" : "text-zinc-950",
+                            )}
+                          >
+                            <div>{item.brand}</div>
+                            <div>{item.title}</div>
+                          </div>
+                          <span className="pt-0.5 text-[10px] font-normal text-zinc-400">
+                            {item.year}
+                          </span>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </motion.div>
+                </motion.div>
+              );
+            })}
+          </AnimatePresence>
+        </div>
+
+        {/* Bottom Progress Bar & Next Pill Button */}
+        <div
+          className={cn(
+            "relative z-20 flex items-center w-full transition-[margin] duration-500",
+            visibleCount === 4 && "w-[calc(50%-10px)] ml-auto",
+            visibleCount === 1
+              ? "mt-8"
+              : visibleCount === 2
+                ? isExpanded
+                  ? "mt-20"
+                  : "mt-10"
+                : isExpanded
+                  ? "mt-8"
+                  : "mt-12",
+          )}
+        >
+          <div
+            className={cn(
+              "relative h-[1.5px] w-full overflow-hidden",
+              isDark ? "bg-white/15" : "bg-zinc-200",
+            )}
+          >
+            <motion.div
+              className={cn(
+                "absolute inset-y-0 left-0",
+                isDark ? "bg-white" : "bg-zinc-900",
+              )}
+              animate={{ width: `${progressPercent}%` }}
+              transition={
+                prefersReducedMotion
+                  ? { duration: 0 }
+                  : { duration: 0.45, ease: [0.16, 1, 0.3, 1] }
+              }
+            />
+          </div>
+
+          <button
+            type="button"
+            onClick={handleNext}
+            className={cn(
+              "absolute left-1/2 -translate-x-1/2 rounded-full border px-4 py-1 text-[11px] font-medium shadow-[0_1px_4px_rgba(0,0,0,0.04)] transition-colors cursor-pointer",
+              isDark
+                ? "border-white/15 bg-zinc-900 text-zinc-200 hover:bg-zinc-800"
+                : "border-zinc-200 bg-white text-zinc-800 hover:bg-zinc-50",
+            )}
+          >
+            Next
+          </button>
         </div>
       </div>
     </section>
@@ -859,94 +2280,116 @@ function MarvellaHeroPreview({
         >
 
       {/* Top Editorial Header */}
-      <header className="relative z-20 flex items-start justify-between px-5 pt-5 @md:px-8 @md:pt-6 @4xl:px-10 @4xl:pt-7">
-        {/* Top Left: Contact Info */}
-        <div className="pl-2 text-[10.5px] @2xl:text-[11px] leading-[1.45] text-zinc-600 dark:text-zinc-400">
+      <header className="relative z-20 flex flex-col gap-3 px-5 pt-4 @md:flex-row @md:items-start @md:justify-between @md:px-8 @md:pt-6 @4xl:px-10 @4xl:pt-7">
+        {/* Mobile Top Row: Brand left + Icons right */}
+        <div className="flex items-center justify-between @md:contents">
+          {/* Desktop Left: Contact Info */}
+          <div className="hidden @md:block pl-2 text-[10.5px] @2xl:text-[11px] leading-[1.45] text-zinc-600 dark:text-zinc-400">
+            <a
+              href="mailto:info@marvella.com"
+              onClick={(e) => e.preventDefault()}
+              className="block hover:text-zinc-950 dark:hover:text-white transition-colors"
+            >
+              info@marvella.com
+            </a>
+            <span>(+12) 808 130 1190</span>
+          </div>
+
+          {/* Brand Wordmark (Left on mobile, Center on @md+) */}
+          <a
+            href="#home"
+            onClick={(e) => e.preventDefault()}
+            className={cn(
+              "text-[18px] @2xl:text-[19px] font-normal tracking-[-0.02em]",
+              isDark ? "text-white" : "text-zinc-950",
+            )}
+          >
+            marvella.
+          </a>
+
+          {/* Top Right: Social Icons + Follow us + Theme Toggle */}
+          <div className="flex items-center gap-1.5 @2xl:gap-2.5">
+            {onToggleTheme && (
+              <button
+                type="button"
+                onClick={onToggleTheme}
+                aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+                className={cn(
+                  "h-6.5 w-6.5 @md:h-7 @md:w-7 rounded-full border flex items-center justify-center transition-colors",
+                  isDark
+                    ? "border-white/20 text-zinc-300 hover:bg-white/10"
+                    : "border-zinc-400/70 text-zinc-700 hover:bg-zinc-900/5",
+                )}
+              >
+                {isDark ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
+              </button>
+            )}
+
+            <div className="flex items-center gap-1.5">
+              <a
+                href="#instagram"
+                onClick={(e) => e.preventDefault()}
+                aria-label="Instagram"
+                className={cn(
+                  "h-6.5 w-6.5 @md:h-7 @md:w-7 rounded-full border flex items-center justify-center transition-colors",
+                  isDark
+                    ? "border-white/25 text-zinc-200 hover:bg-white/10"
+                    : "border-zinc-400/75 text-zinc-800 hover:bg-zinc-900/5",
+                )}
+              >
+                <InstagramOutlineGlyph className="h-3.5 w-3.5" />
+              </a>
+              <a
+                href="#x"
+                onClick={(e) => e.preventDefault()}
+                aria-label="X"
+                className={cn(
+                  "h-6.5 w-6.5 @md:h-7 @md:w-7 rounded-full border flex items-center justify-center transition-colors",
+                  isDark
+                    ? "border-white/25 text-zinc-200 hover:bg-white/10"
+                    : "border-zinc-400/75 text-zinc-800 hover:bg-zinc-900/5",
+                )}
+              >
+                <XOutlineGlyph className="h-3 w-3" />
+              </a>
+              <a
+                href="#youtube"
+                onClick={(e) => e.preventDefault()}
+                aria-label="YouTube"
+                className={cn(
+                  "h-6.5 w-6.5 @md:h-7 @md:w-7 rounded-full border flex items-center justify-center transition-colors",
+                  isDark
+                    ? "border-white/25 text-zinc-200 hover:bg-white/10"
+                    : "border-zinc-400/75 text-zinc-800 hover:bg-zinc-900/5",
+                )}
+              >
+                <YouTubeOutlineGlyph className="h-3.5 w-3.5" />
+              </a>
+            </div>
+
+            <span className="hidden @md:inline text-[11px] font-medium text-zinc-700 dark:text-zinc-300 ml-0.5">
+              Follow us
+            </span>
+          </div>
+        </div>
+
+        {/* Mobile Sub-row: Contact Info cleanly split left/right */}
+        <div
+          className={cn(
+            "flex @md:hidden items-center justify-between border-b pb-2.5 text-[10px] leading-none",
+            isDark
+              ? "border-white/10 text-zinc-400"
+              : "border-black/[0.06] text-zinc-600",
+          )}
+        >
           <a
             href="mailto:info@marvella.com"
             onClick={(e) => e.preventDefault()}
-            className="block hover:text-zinc-950 dark:hover:text-white transition-colors"
+            className="hover:text-zinc-950 dark:hover:text-white transition-colors"
           >
             info@marvella.com
           </a>
           <span>(+12) 808 130 1190</span>
-        </div>
-
-        {/* Top Center: Brand Wordmark */}
-        <a
-          href="#home"
-          onClick={(e) => e.preventDefault()}
-          className={cn(
-            "text-[17px] @2xl:text-[19px] font-normal tracking-[-0.02em]",
-            isDark ? "text-white" : "text-zinc-950",
-          )}
-        >
-          marvella.
-        </a>
-
-        {/* Top Right: Social Icons + Follow us + Theme Toggle */}
-        <div className="flex items-center gap-2 @2xl:gap-2.5">
-          {onToggleTheme && (
-            <button
-              type="button"
-              onClick={onToggleTheme}
-              aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-              className={cn(
-                "h-7 w-7 rounded-full border flex items-center justify-center transition-colors",
-                isDark
-                  ? "border-white/20 text-zinc-300 hover:bg-white/10"
-                  : "border-zinc-400/70 text-zinc-700 hover:bg-zinc-900/5",
-              )}
-            >
-              {isDark ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
-            </button>
-          )}
-
-          <div className="flex items-center gap-1.5">
-            <a
-              href="#instagram"
-              onClick={(e) => e.preventDefault()}
-              aria-label="Instagram"
-              className={cn(
-                "h-7 w-7 rounded-full border flex items-center justify-center transition-colors",
-                isDark
-                  ? "border-white/25 text-zinc-200 hover:bg-white/10"
-                  : "border-zinc-400/75 text-zinc-800 hover:bg-zinc-900/5",
-              )}
-            >
-              <InstagramOutlineGlyph className="h-3.5 w-3.5" />
-            </a>
-            <a
-              href="#x"
-              onClick={(e) => e.preventDefault()}
-              aria-label="X"
-              className={cn(
-                "h-7 w-7 rounded-full border flex items-center justify-center transition-colors",
-                isDark
-                  ? "border-white/25 text-zinc-200 hover:bg-white/10"
-                  : "border-zinc-400/75 text-zinc-800 hover:bg-zinc-900/5",
-              )}
-            >
-              <XOutlineGlyph className="h-3 w-3" />
-            </a>
-            <a
-              href="#youtube"
-              onClick={(e) => e.preventDefault()}
-              aria-label="YouTube"
-              className={cn(
-                "h-7 w-7 rounded-full border flex items-center justify-center transition-colors",
-                isDark
-                  ? "border-white/25 text-zinc-200 hover:bg-white/10"
-                  : "border-zinc-400/75 text-zinc-800 hover:bg-zinc-900/5",
-              )}
-            >
-              <YouTubeOutlineGlyph className="h-3.5 w-3.5" />
-            </a>
-          </div>
-
-          <span className="hidden @md:inline text-[11px] font-medium text-zinc-700 dark:text-zinc-300 ml-0.5">
-            Follow us
-          </span>
         </div>
       </header>
 
@@ -1167,6 +2610,24 @@ function MarvellaHeroPreview({
 
       {/* Ultra-slow Infinite Right-to-Left Partner Logo Marquee */}
       <MarvellaPartnerMarquee
+        isDark={isDark}
+        prefersReducedMotion={prefersReducedMotion}
+      />
+
+      {/* Moments & Interactive Categories Showcase */}
+      <MarvellaMomentsAndCategoriesSection
+        isDark={isDark}
+        prefersReducedMotion={prefersReducedMotion}
+      />
+
+      {/* Editorial Testimonial & Brand Statement */}
+      <MarvellaTestimonialSection
+        isDark={isDark}
+        prefersReducedMotion={prefersReducedMotion}
+      />
+
+      {/* Editorial Lookbook Carousel */}
+      <MarvellaLookbookCarouselSection
         isDark={isDark}
         prefersReducedMotion={prefersReducedMotion}
       />
