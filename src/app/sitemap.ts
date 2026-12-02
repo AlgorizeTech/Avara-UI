@@ -24,15 +24,7 @@ const EXCLUDED = new Set<string>(
   BUILT_FRAMEWORKS.map((framework) => `/docs/${framework}/index`),
 );
 
-/**
- * Route prefixes kept out for the same reason. The examples pages are inherited
- * Next.js tutorials, unlinked from the sidebar and marked `noindex`.
- */
-const EXCLUDED_PREFIXES = [`/docs/${DEFAULT_FRAMEWORK}/examples`];
-
-const isExcluded = (route: string) =>
-  EXCLUDED.has(route) ||
-  EXCLUDED_PREFIXES.some((prefix) => route === prefix || route.startsWith(`${prefix}/`));
+const isExcluded = (route: string) => EXCLUDED.has(route);
 
 /**
  * Dynamic segments the walker knows how to expand into real URLs.

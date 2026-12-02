@@ -5,11 +5,6 @@ import { createPortal } from "react-dom";
 import { Aperture, ArrowUpRight, Camera, Compass, MapPin, Sparkles, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import gsap from "gsap";
-import { Flip } from "gsap/dist/Flip";
-
-if (typeof window !== "undefined") {
-  gsap.registerPlugin(Flip);
-}
 
 const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
@@ -18,7 +13,7 @@ const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffec
 // A dynamic visual showcase featuring:
 // 1. Orbit Ring: revolving 3D circular photo carousel with upright rotation and mouse trail.
 // 2. Moving Bento: self-rearranging image bento grid with a dominant center hero slot,
-//    powered by fluid GSAP Flip transitions.
+//    whose cards glide into each other's places with GSAP.
 // 3. Circular Reel: interactive scroll-driven dial with passive rotation,
 //    tangential segmented ring slices, and auto-crossfading preview.
 // ==========================================
@@ -165,7 +160,7 @@ export interface VideoSphereGalleryProps extends React.HTMLAttributes<HTMLDivEle
 }
 
 export interface GalleryProps extends React.HTMLAttributes<HTMLElement> {
-  /** Gallery variant: "orbit" | "orbit-gallery" (circular revolving ring), "moving-bento" (GSAP Flip self-rearranging grid), "circular-reel" (interactive scroll-driven spinner), "pill-carousel" (3D layered pill carousel), "arc-carousel" / "arc-carousel-gallery" (3D cylindrical arc carousel), or "video-sphere" / "video-sphere-gallery" (interactive 3D video sphere showcase). */
+  /** Gallery variant: "orbit" | "orbit-gallery" (circular revolving ring), "moving-bento" (cards glide into each other's places), "circular-reel" (interactive scroll-driven spinner), "pill-carousel" (3D layered pill carousel), "arc-carousel" / "arc-carousel-gallery" (3D cylindrical arc carousel), or "video-sphere" / "video-sphere-gallery" (interactive 3D video sphere showcase). */
   variant?: "orbit" | "orbit-gallery" | "moving-bento" | "circular-reel" | "pill-carousel" | "arc-carousel" | "arc-carousel-gallery" | "video-sphere" | "video-sphere-gallery";
   /** The photographs on the orbit ring, in orbit order. */
   images?: string[];
@@ -418,7 +413,7 @@ export const DEFAULT_HIGHLIGHTS: OrbitHighlight[] = [
 ];
 
 export const DEFAULT_BENTO_HIGHLIGHTS: OrbitHighlight[] = [
-  { label: "GSAP Flip layout animation" },
+  { label: "Cards glide between slots" },
   { label: "Self-rearranging hero card", color: "#10b981" },
   { label: "Click to focus", color: "#f59e0b" },
 ];
@@ -787,11 +782,27 @@ const ASPECT_RATIOS: Record<Breakpoint, string> = {
 };
 
 const CENTER_SLOT = 0;
-const DATA_ATTR = "data-moving-id";
+const DATA_ATTR = "data-moving-slot";
 const DATA_SELECTOR = `[${DATA_ATTR}]`;
+/** How long the two cards take to trade places. */
+const SWAP_SECONDS = 1;
+/** The entrance runs about this long; a swap waits for it. */
+const ENTRANCE_MS = 1100;
 
 function pickPeripheral(count: number): number {
   return 1 + Math.floor(Math.random() * (count - 1));
+}
+
+interface Box {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+/** The two cards trading places: where each one starts, ends and which tile it is. */
+interface Flight {
+  cards: { tile: number; toSlot: number; from: Box; to: Box }[];
 }
 
 // ------------------------------------------
@@ -844,6 +855,10 @@ const BentoCard = memo(function BentoCard({
 // ------------------------------------------
 // Moving Bento Standalone Component
 // ------------------------------------------
+// The grid itself never animates. A swap hands the two cards to a pair of
+// copies that glide, at their measured pixel size, from one slot to the
+// other; when they land the real cells show the new order and the copies go.
+// There is no layout animation to get half-finished.
 export function MovingBento({
   items = DEFAULT_BENTO_ITEMS,
   swapInterval = 3000,
@@ -856,16 +871,13 @@ export function MovingBento({
   ...props
 }: MovingBentoProps) {
   const gridRef = useRef<HTMLDivElement>(null);
+  const flyerRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [bp, setBp] = useState<Breakpoint>("desktop");
   const isHovered = useRef(false);
   const isOffScreen = useRef(false);
-  // True from the moment a swap starts (or the entrance plays) until it has
-  // fully settled. A second swap, or an entrance still running under a Flip,
-  // is what used to leave cards half-moved, so nothing starts while it is set.
-  const busy = useRef(true);
-  const hasEntered = useRef(false);
-  const flipStateRef = useRef<Flip.FlipState | null>(null);
-  const flipTweenRef = useRef<gsap.core.Timeline | gsap.core.Tween | null>(null);
+  // True while a pair of cards is in flight, and until the entrance is over.
+  const flying = useRef(false);
+  const lockedUntil = useRef(0);
   const entranceRef = useRef<gsap.core.Tween | null>(null);
   const onCardClickRef = useRef(onCardClick);
   onCardClickRef.current = onCardClick;
@@ -878,6 +890,7 @@ export function MovingBento({
   const [assignment, setAssignment] = useState<number[]>(() =>
     Array.from({ length: Math.max(items.length, SLOT_COUNTS.desktop) }, (_, i) => i),
   );
+  const [flight, setFlight] = useState<Flight | null>(null);
 
   const assignmentRef = useRef(assignment);
   assignmentRef.current = assignment;
@@ -914,46 +927,64 @@ export function MovingBento({
     return () => observer.disconnect();
   }, []);
 
-  useIsomorphicLayoutEffect(() => {
-    const state = flipStateRef.current;
-    if (!state) return;
-    flipStateRef.current = null;
-    if (!hasEntered.current || !gridRef.current) {
-      busy.current = false;
-      return;
-    }
-
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const settle = () => {
-      busy.current = false;
-    };
-    flipTweenRef.current = Flip.from(state, {
-      duration: reduced ? 0 : 1.0,
-      ease: "power2.inOut",
-      absolute: true,
-      zIndex: 20,
-      onComplete: settle,
-      onInterrupt: settle,
-    });
-  }, [assignment]);
-
   const swapWithHero = useCallback((slotIdx: number) => {
     const grid = gridRef.current;
-    if (slotIdx === CENTER_SLOT || busy.current || !grid) return;
-    busy.current = true;
-    flipStateRef.current = Flip.getState(grid.querySelectorAll(DATA_SELECTOR));
-    setAssignment((prev) => {
+    if (!grid || slotIdx === CENTER_SLOT || flying.current || performance.now() < lockedUntil.current) {
+      return false;
+    }
+    const prev = assignmentRef.current;
+
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const origin = grid.getBoundingClientRect();
+      const boxOf = (slot: number): Box => {
+        const r = grid.querySelector(`[${DATA_ATTR}="${slot}"]`)!.getBoundingClientRect();
+        return { x: r.left - origin.left, y: r.top - origin.top, w: r.width, h: r.height };
+      };
+      const hero = boxOf(CENTER_SLOT);
+      const other = boxOf(slotIdx);
+      flying.current = true;
+      setFlight({
+        cards: [
+          { tile: prev[CENTER_SLOT], toSlot: slotIdx, from: hero, to: other },
+          { tile: prev[slotIdx], toSlot: CENTER_SLOT, from: other, to: hero },
+        ],
+      });
+    }
+
+    setAssignment(() => {
       const next = [...prev];
       [next[CENTER_SLOT], next[slotIdx]] = [next[slotIdx], next[CENTER_SLOT]];
       return next;
     });
+    return true;
   }, []);
+
+  // The glide: both copies are already laid out at their start box.
+  useIsomorphicLayoutEffect(() => {
+    if (!flight) return;
+    const tl = gsap.timeline({
+      onComplete: () => {
+        flying.current = false;
+        setFlight(null);
+      },
+    });
+    flight.cards.forEach((c, i) => {
+      tl.fromTo(
+        flyerRefs.current[i],
+        { left: c.from.x, top: c.from.y, width: c.from.w, height: c.from.h },
+        { left: c.to.x, top: c.to.y, width: c.to.w, height: c.to.h, duration: SWAP_SECONDS, ease: "power2.inOut" },
+        0,
+      );
+    });
+    return () => {
+      tl.kill();
+    };
+  }, [flight]);
 
   const handleSelect = useCallback(
     (slotIdx: number) => {
-      if (busy.current) return;
       const tile = assignmentRef.current[slotIdx];
-      swapWithHero(slotIdx);
+      if (!swapWithHero(slotIdx)) return;
       const list = itemsRef.current;
       onCardClickRef.current?.(list[tile % list.length], slotIdx);
     },
@@ -963,24 +994,21 @@ export function MovingBento({
   useEffect(() => {
     if (!autoPlay) return;
     const id = setInterval(() => {
-      if (isHovered.current || isOffScreen.current || busy.current || document.hidden) return;
+      if (isHovered.current || isOffScreen.current || document.hidden) return;
       swapWithHero(pickPeripheral(slotCount));
     }, swapInterval);
     return () => clearInterval(id);
   }, [autoPlay, swapInterval, slotCount, swapWithHero]);
 
-  // Entrance: the cards pull into focus one after another. The entrance ends
-  // before any swap may start, and is torn down cleanly if the grid unmounts
-  // (React StrictMode mounts, unmounts and mounts again in development).
+  // Entrance: the cards pull into focus one after another. Torn down cleanly
+  // if the grid unmounts (React StrictMode mounts, unmounts and mounts again
+  // in development).
   useEffect(() => {
     const grid = gridRef.current;
     if (!grid) return;
-    hasEntered.current = true;
     const cards = grid.querySelectorAll(DATA_SELECTOR);
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      busy.current = false;
-      return;
-    }
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    lockedUntil.current = performance.now() + ENTRANCE_MS;
     entranceRef.current = gsap.fromTo(
       cards,
       { opacity: 0, y: 14, filter: "blur(10px)" },
@@ -992,21 +1020,16 @@ export function MovingBento({
         stagger: 0.055,
         ease: "power3.out",
         clearProps: "opacity,transform,filter",
-        onComplete: () => {
-          busy.current = false;
-        },
       }
     );
     return () => {
       entranceRef.current?.kill();
       gsap.set(cards, { clearProps: "opacity,transform,filter" });
-      busy.current = true;
     };
   }, []);
 
-  useEffect(() => () => {
-    flipTweenRef.current?.kill();
-  }, []);
+  // The real cells of the two travelling cards stay hidden until they land.
+  const inFlight = flight ? flight.cards.map((c) => c.toSlot) : [];
 
   return (
     <div
@@ -1035,11 +1058,12 @@ export function MovingBento({
         const item = items[tile % items.length];
         return (
           <div
-            key={tile}
-            {...{ [DATA_ATTR]: `${item.id}-${tile}` }}
+            key={slotIdx}
+            {...{ [DATA_ATTR]: slotIdx }}
             style={{
               gridColumn: slots[slotIdx].gridColumn,
               gridRow: slots[slotIdx].gridRow,
+              visibility: inFlight.includes(slotIdx) ? "hidden" : undefined,
             }}
             className="size-full overflow-hidden"
           >
@@ -1047,6 +1071,27 @@ export function MovingBento({
           </div>
         );
       })}
+      {flight?.cards.map((c, i) => (
+        <div
+          key={c.tile}
+          ref={(el) => {
+            flyerRefs.current[i] = el;
+          }}
+          aria-hidden="true"
+          style={{
+            position: "absolute",
+            left: c.from.x,
+            top: c.from.y,
+            width: c.from.w,
+            height: c.from.h,
+            // The card growing into the hero slot passes over the one shrinking out of it.
+            zIndex: c.toSlot === CENTER_SLOT ? 30 : 20,
+            pointerEvents: "none",
+          }}
+        >
+          <BentoCard item={items[c.tile % items.length]} slotIdx={c.toSlot} onSelect={handleSelect} />
+        </div>
+      ))}
     </div>
   );
 }

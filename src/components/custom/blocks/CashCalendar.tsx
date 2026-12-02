@@ -98,7 +98,7 @@ const TRACK_PILL =
 /** A button that sits in a surface: a soft gray well with a hover step. */
 const WELL_BUTTON =
   "bg-[#F7F7F6] hover:bg-[#EFEFED] text-foreground dark:bg-background/50 dark:hover:bg-background/70";
-const TILE_RADIUS = "rounded-xl @2xl/cal:rounded-[1.15rem]";
+const TILE_RADIUS = "rounded-[6px] @md/cal:rounded-xl @2xl/cal:rounded-[1.15rem]";
 const PEAK = "bg-orange-600 text-white";
 
 /** Sales sage and due clay: muted enough to sit beside the violet primary, the gray wells and the orange peak. */
@@ -477,20 +477,20 @@ function NavCluster({
   onNext: () => void;
 }) {
   const base = cn(
-    "relative z-10 inline-flex h-8 cursor-pointer items-center justify-center rounded-full text-foreground transition-[color,transform] duration-500 active:scale-95",
+    "relative z-10 inline-flex h-7 cursor-pointer items-center justify-center rounded-full text-foreground transition-[color,transform] duration-500 active:scale-95 @2xl/cash:h-8",
     SOFT,
     FOCUS,
   );
   return (
-    <PillGroup rounded="rounded-full" className={cn("inline-flex items-center gap-0.5 rounded-full p-1", TRACK)}>
-      <button type="button" data-pill aria-label="Previous month" onClick={onPrev} className={cn(base, "w-8")}>
-        <ChevronLeftIcon className="size-4" />
+    <PillGroup rounded="rounded-full" className={cn("inline-flex items-center gap-0.5 rounded-full p-0.5 @2xl/cash:p-1", TRACK)}>
+      <button type="button" data-pill aria-label="Previous month" onClick={onPrev} className={cn(base, "w-7 @2xl/cash:w-8")}>
+        <ChevronLeftIcon className="size-3.5 @2xl/cash:size-4" />
       </button>
-      <button type="button" data-pill onClick={onToday} className={cn(base, "px-3 text-xs font-medium")}>
+      <button type="button" data-pill onClick={onToday} className={cn(base, "px-2.5 text-[11px] font-medium @2xl/cash:px-3 @2xl/cash:text-xs")}>
         Today
       </button>
-      <button type="button" data-pill aria-label="Next month" onClick={onNext} className={cn(base, "w-8")}>
-        <ChevronRightIcon className="size-4" />
+      <button type="button" data-pill aria-label="Next month" onClick={onNext} className={cn(base, "w-7 @2xl/cash:w-8")}>
+        <ChevronRightIcon className="size-3.5 @2xl/cash:size-4" />
       </button>
     </PillGroup>
   );
@@ -505,12 +505,15 @@ function SegmentedSwitch<T extends string>({
   onChange,
   label,
   fill,
+  compact,
 }: {
   value: T;
   options: SwitchOption<T>[];
   onChange: (value: T) => void;
   label: string;
   fill?: boolean;
+  /** Smaller on a narrow calendar, for the header's switch. It steps back up as the calendar widens. */
+  compact?: boolean;
 }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const { containerProps, pillRef } = useHoverPill<HTMLDivElement>();
@@ -547,7 +550,8 @@ function SegmentedSwitch<T extends string>({
       role="tablist"
       aria-label={label}
       className={cn(
-        "relative flex rounded-full p-1 text-xs font-medium @2xl/cash:text-sm",
+        "relative flex rounded-full text-xs font-medium @2xl/cash:text-sm",
+        compact ? "p-0.5 text-[11px] @2xl/cash:p-1" : "p-1",
         fill ? "w-full" : "shrink-0",
         TRACK,
       )}
@@ -561,7 +565,8 @@ function SegmentedSwitch<T extends string>({
         <span
           aria-hidden
           className={cn(
-            "pointer-events-none absolute inset-y-1 rounded-full transition-[left,width] duration-700 motion-reduce:transition-none",
+            "pointer-events-none absolute rounded-full transition-[left,width] duration-700 motion-reduce:transition-none",
+            compact ? "inset-y-0.5 @2xl/cash:inset-y-1" : "inset-y-1",
             SOFT,
             TRACK_PILL,
           )}
@@ -584,7 +589,8 @@ function SegmentedSwitch<T extends string>({
             onClick={() => onChange(option.value)}
             onKeyDown={(e) => onKeyDown(e, index)}
             className={cn(
-              "relative z-10 inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full px-3 py-1.5 transition-colors duration-500 @2xl/cash:px-4",
+              "relative z-10 inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full transition-colors duration-500",
+              compact ? "px-2.5 py-1 @2xl/cash:px-4 @2xl/cash:py-1.5" : "px-3 py-1 sm:py-1.5 @2xl/cash:px-4",
               fill && "flex-1",
               SOFT,
               FOCUS,
@@ -607,18 +613,22 @@ function TypeSwitch({
   withAll,
   label,
   fill,
+  compact,
 }: {
   value: Lens;
   onChange: (value: Lens) => void;
   withAll?: boolean;
   label: string;
   fill?: boolean;
+  compact?: boolean;
 }) {
   const options: SwitchOption<Lens>[] = [
     ...(withAll ? [{ value: "all" as const, label: "All" }] : []),
     ...TYPES.map((t) => ({ value: t.id, label: t.label, dot: t.dot })),
   ];
-  return <SegmentedSwitch value={value} options={options} onChange={onChange} label={label} fill={fill} />;
+  return (
+    <SegmentedSwitch value={value} options={options} onChange={onChange} label={label} fill={fill} compact={compact} />
+  );
 }
 
 // ==========================================
@@ -700,6 +710,7 @@ export function CashCalendar({
 
   const monthFmt = useMemo(() => new Intl.DateTimeFormat(locale, { month: "long" }), [locale]);
   const monthYearFmt = useMemo(() => new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" }), [locale]);
+  const monthYearShortFmt = useMemo(() => new Intl.DateTimeFormat(locale, { month: "short", year: "numeric" }), [locale]);
   const weekdayFmt = useMemo(() => new Intl.DateTimeFormat(locale, { weekday: "short" }), [locale]);
 
   // ---- data
@@ -869,6 +880,7 @@ export function CashCalendar({
   } as React.CSSProperties;
   const monthName = monthFmt.format(new Date(cursor.y, cursor.m, 1));
   const monthLabel = monthYearFmt.format(new Date(cursor.y, cursor.m, 1));
+  const monthLabelShort = monthYearShortFmt.format(new Date(cursor.y, cursor.m, 1));
   const lensLabel = lens === "all" ? "Total" : TYPE_BY_ID[lens].label;
   const sideId = `${useId()}-side`;
   const nav = (
@@ -879,7 +891,7 @@ export function CashCalendar({
     />
   );
   const actionBase =
-    "inline-flex h-9 cursor-pointer items-center gap-2 rounded-full px-4 text-sm font-medium transition-[background-color,opacity,transform] duration-500 active:scale-[0.98]";
+    "inline-flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-[background-color,opacity,transform] duration-500 active:scale-[0.98] @2xl/cash:h-9 @2xl/cash:gap-2 @2xl/cash:text-sm";
 
   return (
     <div className={cn("@container/cash w-full", className)} style={buttonVars}>
@@ -965,7 +977,7 @@ export function CashCalendar({
         </aside>
 
         <main className="flex min-w-0 flex-1 flex-col">
-          <header className="flex flex-wrap items-center gap-x-3 gap-y-3 p-4 @2xl/cash:p-5 @4xl/cash:justify-end">
+          <header className="flex flex-wrap items-center gap-x-3 gap-y-2 p-3 @2xl/cash:gap-y-3 @2xl/cash:p-5 @4xl/cash:justify-end">
             <div className="flex min-w-0 items-center gap-2.5 @4xl/cash:hidden">
               <button
                 type="button"
@@ -974,7 +986,7 @@ export function CashCalendar({
                 aria-expanded={sideOpen}
                 aria-controls={sideId}
                 className={cn(
-                  "inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-foreground transition-[background-color,transform] duration-500 active:scale-95",
+                  "inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-foreground transition-[background-color,transform] duration-500 active:scale-95 @2xl/cash:size-9",
                   WELL,
                   SOFT,
                   FOCUS,
@@ -986,42 +998,47 @@ export function CashCalendar({
                 key={monthLabel}
                 className="avara-cash-rise truncate text-base font-semibold tracking-tight text-foreground @2xl/cash:text-2xl"
               >
-                {monthLabel}
+                <span className="@2xl/cash:hidden">{monthLabelShort}</span>
+                <span className="hidden @2xl/cash:inline">{monthLabel}</span>
               </h2>
             </div>
 
-            <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
-              <div className="@4xl/cash:hidden">{nav}</div>
-              <TypeSwitch withAll label="Show" value={lens} onChange={setLens} />
-              <button
-                type="button"
-                onClick={() => setModal({ mode: "add", date: selected })}
-                className={cn(actionBase, BTN_FILL, "font-semibold hover:opacity-90", SOFT, FOCUS)}
-              >
-                <PlusIcon className="size-4" />
-                Add entry
-              </button>
-              <button
-                type="button"
-                onClick={exportCsv}
-                aria-label="Export CSV"
-                className={cn(actionBase, WELL_BUTTON, SOFT, FOCUS)}
-              >
-                <span className="hidden @2xl/cash:inline">Export</span>
-                <DownloadIcon className="size-4" />
-              </button>
+            <div className="ml-auto @4xl/cash:hidden">{nav}</div>
+            {/* Its own row on a phone: the nav sits beside the month above, the switch and buttons go here. */}
+            <div className="flex grow items-center justify-between gap-1.5 @2xl/cash:justify-end @2xl/cash:gap-2">
+              <TypeSwitch withAll label="Show" value={lens} onChange={setLens} compact />
+              <div className="flex items-center gap-1.5 @2xl/cash:gap-2">
+                <button
+                  type="button"
+                  onClick={() => setModal({ mode: "add", date: selected })}
+                  aria-label="Add entry"
+                  className={cn(actionBase, BTN_FILL, "w-8 font-semibold hover:opacity-90 @md/cash:w-auto @md/cash:px-3 @2xl/cash:px-4", SOFT, FOCUS)}
+                >
+                  <PlusIcon className="size-3.5 @2xl/cash:size-4" />
+                  <span className="hidden @md/cash:inline">Add entry</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={exportCsv}
+                  aria-label="Export CSV"
+                  className={cn(actionBase, WELL_BUTTON, "w-8 @2xl/cash:w-auto @2xl/cash:px-4", SOFT, FOCUS)}
+                >
+                  <span className="hidden @2xl/cash:inline">Export</span>
+                  <DownloadIcon className="size-3.5 @2xl/cash:size-4" />
+                </button>
+              </div>
             </div>
           </header>
 
-          <section className="@container/cal flex min-w-0 flex-1 flex-col px-4 pb-4 @2xl/cal:px-6 @2xl/cal:pb-6">
+          <section className="@container/cal flex min-w-0 flex-1 flex-col px-3 pb-3 @2xl/cal:px-6 @2xl/cal:pb-6">
             <MonthHeader weeks={weeks} view={view} lens={lens} fmt={fmt} />
 
             <div
               aria-hidden
-              className="mt-5 mb-2 grid grid-cols-7 gap-1.5 text-[11px] text-muted-foreground @2xl/cal:grid-cols-[repeat(7,minmax(0,1fr))_4.75rem] @2xl/cal:gap-2"
+              className="mt-3 mb-1.5 grid grid-cols-7 gap-1 text-[11px] text-muted-foreground @2xl/cal:grid-cols-[repeat(7,minmax(0,1fr))_4.75rem] @2xl/cal:gap-2"
             >
               {Array.from({ length: 7 }, (_, i) => (
-                <span key={i} className="truncate px-1.5">
+                <span key={i} className="truncate px-1 @2xl/cal:px-1.5">
                   {weekdayFmt.format(new Date(2021, 0, 3 + weekStartsOn + i))}
                 </span>
               ))}
@@ -1117,7 +1134,7 @@ function MonthHeader({
         </ul>
       </div>
 
-      <div className="mt-5 flex items-baseline justify-between gap-4 text-xs text-muted-foreground">
+      <div className="mt-3 flex items-baseline justify-between gap-4 text-xs text-muted-foreground @2xl/cal:mt-5">
         <p>
           <span className="font-semibold text-foreground tabular-nums">{fmt.compact(view.month.sales)}</span>{" "}
           sales logged
@@ -1221,7 +1238,7 @@ function MonthGrid({
         role="group"
         aria-label="Days of the month"
         onKeyDown={onKeyDown}
-        className="relative grid flex-1 grid-cols-7 auto-rows-[minmax(3.5rem,1fr)] gap-1.5 @2xl/cal:grid-cols-[repeat(7,minmax(0,1fr))_4.75rem] @2xl/cal:auto-rows-[minmax(5.75rem,1fr)] @2xl/cal:gap-2"
+        className="relative grid flex-1 grid-cols-7 auto-rows-[minmax(2.75rem,1fr)] gap-1 @2xl/cal:grid-cols-[repeat(7,minmax(0,1fr))_4.75rem] @2xl/cal:auto-rows-[minmax(5.75rem,1fr)] @2xl/cal:gap-2"
       >
         <span
           ref={pillRef}
@@ -1232,7 +1249,7 @@ function MonthGrid({
           <span
             aria-hidden
             className={cn(
-              "pointer-events-none absolute top-0 left-0 z-2 ring-2 ring-[var(--cash-btn)]",
+              "pointer-events-none absolute top-0 left-0 z-2 ring-1 ring-[var(--cash-btn)]",
               TILE_RADIUS,
               placed.current && `transition-[translate,width,height] duration-500 ${SOFT}`,
             )}
@@ -1249,7 +1266,7 @@ function MonthGrid({
               {week.map((cell, col) => {
                 if (!cell.inMonth) {
                   return (
-                    <span key={cell.key} aria-hidden className="p-2 text-[11px] text-muted-foreground/40 tabular-nums">
+                    <span key={cell.key} aria-hidden className="p-1 text-[11px] text-muted-foreground/40 tabular-nums @2xl/cal:p-2">
                       {cell.day}
                     </span>
                   );
@@ -1284,7 +1301,7 @@ function MonthGrid({
                       ...(tinted && { background: tintOf(salesValue, dueValue) }),
                     }}
                     className={cn(
-                      "avara-cash-rise @container relative flex h-full min-w-0 cursor-pointer flex-col justify-between overflow-hidden p-1.5 text-left transition-transform duration-500 active:scale-[0.97] @2xl/cal:p-3",
+                      "avara-cash-rise @container relative flex h-full min-w-0 cursor-pointer flex-col justify-between overflow-hidden p-1 text-left transition-transform duration-500 active:scale-[0.97] @2xl/cal:p-3",
                       SOFT,
                       TILE_RADIUS,
                       FOCUS,
@@ -1421,29 +1438,46 @@ function DayPopover({
   const rows = expanded ? sorted : sorted.slice(0, VISIBLE_ROWS);
   const rest = expanded ? [] : sorted.slice(VISIBLE_ROWS);
 
-  // Sit beside the tile, on whichever side has room; centre under it when neither does.
+  // Open on the first side of the tile that has room (right, left, below, above), judged against what
+  // is actually visible: the calendar's clipped frame and the viewport. Re-checked on scroll and resize.
   useLayoutEffect(() => {
     const pop = ref.current;
     const host = pop?.offsetParent as HTMLElement | null;
     if (!pop || !host) return;
-    const gap = 12;
-    const w = pop.offsetWidth;
-    const h = pop.offsetHeight;
-    const room = host.clientWidth;
-    let left: number;
-    let top = anchor.y - 8;
-    let beside = true;
-    if (anchor.x + anchor.w + gap + w <= room) {
-      left = anchor.x + anchor.w + gap;
-    } else if (anchor.x - gap - w >= 0) {
-      left = anchor.x - gap - w;
-    } else {
-      beside = false;
-      left = Math.max(0, Math.min(anchor.x + anchor.w / 2 - w / 2, room - w));
-      top = anchor.y + anchor.h + gap;
-    }
-    if (beside && top + h > host.clientHeight && h < host.clientHeight) top = host.clientHeight - h;
-    setPos({ left, top: Math.max(top, 0) });
+    const place = () => {
+      const gap = 10;
+      const edge = 8;
+      const w = pop.offsetWidth;
+      const h = pop.offsetHeight;
+      const hostBox = host.getBoundingClientRect();
+      const clip = (pop.closest("[role=region]") ?? host).getBoundingClientRect();
+      // The visible area, in the host's own coordinates.
+      const minX = Math.max(clip.left, 0) + edge - hostBox.left;
+      const maxX = Math.min(clip.right, window.innerWidth) - edge - hostBox.left;
+      const minY = Math.max(clip.top, 0) + edge - hostBox.top;
+      const maxY = Math.min(clip.bottom, window.innerHeight) - edge - hostBox.top;
+      const fitX = (x: number) => Math.max(minX, Math.min(x, maxX - w));
+      const fitY = (y: number) => Math.max(minY, Math.min(y, maxY - h));
+      const right = anchor.x + anchor.w;
+      const bottom = anchor.y + anchor.h;
+      const options = [
+        { room: maxX - (right + gap) - w, left: right + gap, top: fitY(anchor.y - 8) },
+        { room: anchor.x - gap - w - minX, left: anchor.x - gap - w, top: fitY(anchor.y - 8) },
+        { room: maxY - (bottom + gap) - h, left: fitX(anchor.x + anchor.w / 2 - w / 2), top: bottom + gap },
+        { room: anchor.y - gap - h - minY, left: fitX(anchor.x + anchor.w / 2 - w / 2), top: anchor.y - gap - h },
+      ];
+      const sides = h <= maxY - minY ? options : options.slice(2);
+      const best =
+        sides.find((o) => o.room >= 0) ?? sides.reduce((a, b) => (b.room > a.room ? b : a));
+      setPos({ left: fitX(best.left), top: fitY(best.top) });
+    };
+    place();
+    window.addEventListener("resize", place);
+    window.addEventListener("scroll", place, { passive: true, capture: true });
+    return () => {
+      window.removeEventListener("resize", place);
+      window.removeEventListener("scroll", place, { capture: true });
+    };
   }, [anchor.x, anchor.y, anchor.w, anchor.h, expanded, entries.length]);
 
   // Escape and an outside press both close it.
@@ -1469,9 +1503,12 @@ function DayPopover({
       role="dialog"
       aria-label={`Entries for ${fmt.long.format(date)}`}
       style={{ left: pos?.left ?? 0, top: pos?.top ?? 0, visibility: pos ? "visible" : "hidden" }}
-      className={cn("avara-cash-pop absolute z-30 w-[min(20rem,calc(100%-0.5rem))] p-5", RAISED)}
+      className={cn(
+        "avara-cash-pop absolute z-30 w-[min(16.5rem,calc(100%-0.5rem))] rounded-2xl p-3.5 @md/cal:w-[min(18rem,calc(100%-0.5rem))] @md/cal:rounded-[1.75rem] @md/cal:p-4 @2xl/cal:w-[min(20rem,calc(100%-0.5rem))] @2xl/cal:p-5",
+        RAISED,
+      )}
     >
-      <div className="flex items-center justify-between gap-3 text-[13px]">
+      <div className="flex items-center justify-between gap-3 text-[11px] @2xl/cal:text-[13px]">
         <span className="text-muted-foreground">{fmt.dayShort.format(date)}</span>
         <span className="flex items-center gap-3">
           {isPeak && (
@@ -1496,12 +1533,12 @@ function DayPopover({
       </div>
 
       <p
-        className="avara-cash-rise mt-2 text-[2rem] leading-none font-semibold tracking-[-0.03em] text-foreground tabular-nums"
+        className="avara-cash-rise mt-1.5 truncate text-base leading-none font-semibold tracking-[-0.02em] text-foreground tabular-nums @md/cal:text-xl @2xl/cal:mt-2 @2xl/cal:text-[2rem] @2xl/cal:tracking-[-0.03em]"
         style={at(40)}
       >
         {fmt.full(totals.total)}
       </p>
-      <p className="avara-cash-rise mt-1.5 text-xs text-muted-foreground" style={at(70)}>
+      <p className="avara-cash-rise mt-1.5 text-[11px] text-muted-foreground @2xl/cal:text-xs" style={at(70)}>
         {entries.length === 0
           ? "Nothing logged for this day yet"
           : `${entries.length} ${entries.length === 1 ? "entry" : "entries"} · ${fmt.compact(totals.sales)} sales · ${fmt.compact(totals.due)} due`}
@@ -1510,9 +1547,9 @@ function DayPopover({
       {entries.length > 0 ? (
         <ul
           className={cn(
-            "mt-4 space-y-1",
+            "mt-3 space-y-1 @2xl/cal:mt-4",
             // Four rows in view; the rest scroll. The padding gives the rows' negative margins room.
-            expanded && "-mx-2 max-h-[12.75rem] overflow-y-auto overflow-x-hidden overscroll-contain px-2 [scrollbar-width:thin]",
+            expanded && "-mx-2 max-h-[10.5rem] overflow-y-auto @2xl/cal:max-h-[12.75rem] overflow-x-hidden overscroll-contain px-2 [scrollbar-width:thin]",
           )}
         >
           {rows.map((entry, i) => (
@@ -1522,15 +1559,15 @@ function DayPopover({
                 onClick={() => onEdit(entry)}
                 aria-label={`Edit ${entry.party}, ${fmt.full(entry.amount)}`}
                 className={cn(
-                  "-mx-2 flex w-[calc(100%+1rem)] cursor-pointer items-center gap-3 rounded-2xl px-2 py-1.5 text-left transition-colors duration-500 hover:bg-foreground/[0.05]",
+                  "-mx-2 flex w-[calc(100%+1rem)] cursor-pointer items-center gap-2.5 rounded-xl px-2 py-1.5 text-left transition-colors duration-500 hover:bg-foreground/[0.05] @2xl/cal:gap-3 @2xl/cal:rounded-2xl",
                   SOFT,
                   FOCUS,
                 )}
               >
-                <Avatar name={entry.party} src={entry.avatar} size={36} />
+                <Avatar name={entry.party} src={entry.avatar} size={32} />
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-sm font-semibold text-foreground">{entry.party}</span>
-                  <span className="block truncate text-xs text-muted-foreground">
+                  <span className="block truncate text-xs font-semibold text-foreground @2xl/cal:text-sm">{entry.party}</span>
+                  <span className="block truncate text-[11px] text-muted-foreground @2xl/cal:text-xs">
                     <span
                       className={
                         entry.type === "due"
@@ -1541,7 +1578,7 @@ function DayPopover({
                     {entry.note ? ` · ${entry.note}` : ""}
                   </span>
                 </span>
-                <span className="shrink-0 text-sm font-semibold text-foreground tabular-nums">
+                <span className="shrink-0 text-xs font-semibold text-foreground tabular-nums @2xl/cal:text-sm">
                   {fmt.full(entry.amount)}
                 </span>
               </button>
@@ -1553,7 +1590,7 @@ function DayPopover({
           type="button"
           onClick={onAdd}
           className={cn(
-            "mt-4 inline-flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-full text-sm font-medium transition-[transform,opacity] duration-500 hover:opacity-90 active:scale-[0.98]",
+            "mt-3 inline-flex h-9 w-full cursor-pointer items-center justify-center gap-2 rounded-full text-xs font-medium @2xl/cal:mt-4 @2xl/cal:h-10 @2xl/cal:text-sm transition-[transform,opacity] duration-500 hover:opacity-90 active:scale-[0.98]",
             BTN_FILL,
             SOFT,
             FOCUS,
@@ -1572,7 +1609,7 @@ function DayPopover({
             aria-expanded={expanded}
             onClick={() => setExpanded((v) => !v)}
             className={cn(
-              "-mx-2 mt-2 flex w-[calc(100%+1rem)] cursor-pointer items-center gap-3 rounded-2xl px-2 py-1.5 text-left transition-colors duration-500 hover:bg-foreground/[0.05]",
+              "-mx-2 mt-2 flex w-[calc(100%+1rem)] cursor-pointer items-center gap-2.5 rounded-xl px-2 py-1.5 @2xl/cal:gap-3 @2xl/cal:rounded-2xl text-left transition-colors duration-500 hover:bg-foreground/[0.05]",
               SOFT,
               FOCUS,
             )}
@@ -1582,10 +1619,10 @@ function DayPopover({
             ) : (
               <>
                 <FaceStack faces={uniqueFaces(rest)} max={2} size={24} />
-                <span className="min-w-0 flex-1 truncate text-xs text-muted-foreground">
+                <span className="min-w-0 flex-1 truncate text-[11px] text-muted-foreground @2xl/cal:text-xs">
                   {rest.length} more {rest.length === 1 ? "entry" : "entries"}
                 </span>
-                <span className="shrink-0 text-sm font-semibold text-foreground tabular-nums">
+                <span className="shrink-0 text-xs font-semibold text-foreground tabular-nums @2xl/cal:text-sm">
                   {fmt.full(rest.reduce((sum, e) => sum + e.amount, 0))}
                 </span>
               </>
@@ -1819,7 +1856,7 @@ function EntryList({
 // ENTRY MODAL: everything is picked, typing is optional
 // ==========================================
 const FIELD = cn(
-  "h-11 w-full rounded-full px-4 text-sm text-foreground outline-none placeholder:text-muted-foreground/70 focus-visible:ring-2 focus-visible:ring-ring",
+  "h-9 w-full rounded-full px-3.5 text-xs text-foreground sm:h-11 sm:px-4 sm:text-sm outline-none placeholder:text-muted-foreground/70 focus-visible:ring-2 focus-visible:ring-ring",
   WELL,
 );
 
@@ -2127,7 +2164,7 @@ function CustomerField({
         <>
           <Avatar name={user.name} src={user.avatar} size={36} />
           <span className="min-w-0 flex-1">
-            <span className="block truncate text-sm font-medium text-foreground">
+            <span className="block truncate text-xs font-medium text-foreground sm:text-sm">
               <Match text={user.name} query={query} />
             </span>
             <span className="block text-[11px] text-muted-foreground">
@@ -2174,7 +2211,7 @@ function NoteField({
       onType={onType}
       onChoose={onType}
       renderItem={(s) => (
-        <span className="min-w-0 flex-1 truncate px-1 text-sm text-foreground">
+        <span className="min-w-0 flex-1 truncate px-1 text-xs text-foreground sm:text-sm">
           <Match text={s} query={value.trim()} />
         </span>
       )}
@@ -2275,8 +2312,12 @@ function EntryModal({
   };
 
   return (
-    <div className="fixed inset-0 z-[100] grid place-items-center p-4" style={style} onKeyDown={onKeyDown}>
-      <div aria-hidden onClick={onClose} className="avara-cash-fade absolute inset-0 bg-black/30 backdrop-blur-sm" />
+    <div
+      className="fixed inset-0 z-[100] flex overflow-y-auto p-3 [scrollbar-width:none] sm:p-4 [&::-webkit-scrollbar]:hidden"
+      style={style}
+      onKeyDown={onKeyDown}
+    >
+      <div aria-hidden onClick={onClose} className="avara-cash-fade fixed inset-0 bg-black/30 backdrop-blur-sm" />
       <form
         ref={dialogRef}
         role="dialog"
@@ -2285,17 +2326,17 @@ function EntryModal({
         noValidate
         onSubmit={submit}
         className={cn(
-          // Tall windows let the date and avatar popovers float past the card; only a short one scrolls it.
-          "avara-cash-pop relative w-full max-w-[26rem] p-6 [@media(max-height:46rem)]:max-h-[calc(100dvh-2rem)] [@media(max-height:46rem)]:overflow-y-auto [@media(max-height:46rem)]:[scrollbar-width:none] [@media(max-height:46rem)]:[&::-webkit-scrollbar]:hidden",
+          // The card never clips: the date, avatar and suggestion popovers float past it, and a short window scrolls the overlay instead.
+          "avara-cash-pop relative m-auto w-full max-w-[26rem] rounded-3xl p-4 sm:rounded-[1.75rem] sm:p-6",
           RAISED,
         )}
       >
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h2 id={`${uid}-title`} className="text-xl font-semibold tracking-tight text-foreground">
+            <h2 id={`${uid}-title`} className="text-[15px] font-semibold tracking-tight text-foreground sm:text-xl">
               {editing ? "Edit entry" : "New entry"}
             </h2>
-            <p className="mt-0.5 text-xs text-muted-foreground">{fmt.long.format(parseKey(date))}</p>
+            <p className="mt-0.5 text-[11px] text-muted-foreground sm:text-xs">{fmt.long.format(parseKey(date))}</p>
           </div>
           <button
             type="button"
@@ -2311,12 +2352,14 @@ function EntryModal({
           </button>
         </div>
 
-        <div className="mt-5 space-y-3">
+        <div className="mt-4 space-y-2.5 sm:mt-5 sm:space-y-3">
           <TypeSwitch label="Entry type" value={type} onChange={(v) => v !== "all" && setType(v)} fill />
 
           <DatePickerBlock
             variant="well"
             placeholder="Date"
+            inputSize="sm"
+            className="sm:[&>button]:min-h-11 sm:[&>button]:px-4 sm:[&>button_span]:text-sm"
             value={dateValue}
             weekStartsOn={weekStartsOn}
             onChange={(d) => setDate(keyOf(d))}
@@ -2341,7 +2384,7 @@ function EntryModal({
           <div className="relative">
             <span
               aria-hidden
-              className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-sm text-muted-foreground"
+              className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-xs text-muted-foreground sm:left-4 sm:text-sm"
             >
               {fmt.symbol}
             </span>
@@ -2357,7 +2400,7 @@ function EntryModal({
                 setAmount(cleanAmount(e.target.value));
                 setError(null);
               }}
-              className={cn(FIELD, "pl-9 tabular-nums")}
+              className={cn(FIELD, "pl-8 tabular-nums sm:pl-9")}
             />
           </div>
 
@@ -2373,7 +2416,7 @@ function EntryModal({
               type="button"
               onClick={() => setNoteOpen(true)}
               className={cn(
-                "inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-sm font-medium text-muted-foreground transition-colors duration-500 hover:bg-foreground/[0.06] hover:text-foreground",
+                "inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full px-3 text-xs font-medium text-muted-foreground sm:h-9 sm:px-3.5 sm:text-sm transition-colors duration-500 hover:bg-foreground/[0.06] hover:text-foreground",
                 SOFT,
                 FOCUS,
               )}
@@ -2390,14 +2433,14 @@ function EntryModal({
           </p>
         )}
 
-        <div className="mt-6 flex items-center gap-2">
+        <div className="mt-4 flex items-center gap-1.5 sm:mt-6 sm:gap-2">
           {editing && (
             <button
               type="button"
               aria-label="Delete entry"
               onClick={() => onDelete(editing.id)}
               className={cn(
-                "grid size-11 shrink-0 cursor-pointer place-items-center rounded-full text-destructive transition-colors duration-500 hover:bg-destructive/10",
+                "grid size-9 shrink-0 cursor-pointer place-items-center rounded-full text-destructive sm:size-11 transition-colors duration-500 hover:bg-destructive/10",
                 SOFT,
                 FOCUS,
               )}
@@ -2409,7 +2452,7 @@ function EntryModal({
             type="button"
             onClick={onClose}
             className={cn(
-              "ml-auto inline-flex h-11 cursor-pointer items-center rounded-full px-5 text-sm font-medium text-foreground transition-colors duration-500 hover:bg-foreground/[0.06]",
+              "ml-auto inline-flex h-9 cursor-pointer items-center rounded-full px-4 text-xs font-medium text-foreground sm:h-11 sm:px-5 sm:text-sm transition-colors duration-500 hover:bg-foreground/[0.06]",
               SOFT,
               FOCUS,
             )}
@@ -2419,7 +2462,7 @@ function EntryModal({
           <button
             type="submit"
             className={cn(
-              "inline-flex h-11 cursor-pointer items-center rounded-full px-6 text-sm font-medium transition-[transform,opacity] duration-500 hover:opacity-90 active:scale-[0.98]",
+              "inline-flex h-9 cursor-pointer items-center rounded-full px-5 text-xs font-medium transition-[transform,opacity] sm:h-11 sm:px-6 sm:text-sm duration-500 hover:opacity-90 active:scale-[0.98]",
               BTN_FILL,
               SOFT,
               FOCUS,

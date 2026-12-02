@@ -375,30 +375,6 @@
       "originalMdx": "[framework]\\error\\page.mdx"
     },
     {
-      "name": "nextjs/examples",
-      "path": "/docs-md/nextjs-examples.md",
-      "url": "/docs/nextjs/examples",
-      "originalMdx": "[framework]\\examples\\page.mdx"
-    },
-    {
-      "name": "nextjs/examples/button",
-      "path": "/docs-md/nextjs-examples-button.md",
-      "url": "/docs/nextjs/examples/button",
-      "originalMdx": "[framework]\\examples\\button\\page.mdx"
-    },
-    {
-      "name": "nextjs/examples/counter",
-      "path": "/docs-md/nextjs-examples-counter.md",
-      "url": "/docs/nextjs/examples/counter",
-      "originalMdx": "[framework]\\examples\\counter\\page.mdx"
-    },
-    {
-      "name": "nextjs/examples/video-text",
-      "path": "/docs-md/nextjs-examples-video-text.md",
-      "url": "/docs/nextjs/examples/video-text",
-      "originalMdx": "[framework]\\examples\\video-text\\page.mdx"
-    },
-    {
       "name": "nextjs/falling-tags",
       "path": "/docs-md/nextjs-falling-tags.md",
       "url": "/docs/nextjs/falling-tags",
@@ -1453,30 +1429,6 @@
       "path": "/docs-md/reactjs-error.md",
       "url": "/docs/reactjs/error",
       "originalMdx": "[framework]\\error\\page.mdx"
-    },
-    {
-      "name": "reactjs/examples",
-      "path": "/docs-md/reactjs-examples.md",
-      "url": "/docs/reactjs/examples",
-      "originalMdx": "[framework]\\examples\\page.mdx"
-    },
-    {
-      "name": "reactjs/examples/button",
-      "path": "/docs-md/reactjs-examples-button.md",
-      "url": "/docs/reactjs/examples/button",
-      "originalMdx": "[framework]\\examples\\button\\page.mdx"
-    },
-    {
-      "name": "reactjs/examples/counter",
-      "path": "/docs-md/reactjs-examples-counter.md",
-      "url": "/docs/reactjs/examples/counter",
-      "originalMdx": "[framework]\\examples\\counter\\page.mdx"
-    },
-    {
-      "name": "reactjs/examples/video-text",
-      "path": "/docs-md/reactjs-examples-video-text.md",
-      "url": "/docs/reactjs/examples/video-text",
-      "originalMdx": "[framework]\\examples\\video-text\\page.mdx"
     },
     {
       "name": "reactjs/falling-tags",

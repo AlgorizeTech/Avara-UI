@@ -99,8 +99,8 @@ export const frameworkFromPathname = (pathname: string): Framework => {
 };
 
 /**
- * Reads the slug out of a docs pathname — `/docs/reactjs/examples/counter/`
- * yields `examples/counter`.
+ * Reads the slug out of a docs pathname — `/docs/reactjs/counter/`
+ * yields `counter`.
  *
  * This is what active-state and prev/next matching compare against. Never
  * compare a composed href to a pathname: that comparison still typechecks after

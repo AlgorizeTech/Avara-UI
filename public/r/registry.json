@@ -2085,28 +2085,46 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "utils"
+        "https://avaraui.com/r/design-folder-scene.json"
       ],
       "files": [
         {
           "path": "src/components/custom/blocks/DesignComponentsFolder.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/DesignComponentsFolder.tsx"
-        },
-        {
-          "path": "src/components/custom/blocks/motion-curves.ts",
-          "type": "registry:component",
-          "target": "components/custom/blocks/motion-curves.ts"
         }
       ],
-      "docs": "Named export: DesignComponentsFolder. Motion drives the open and card-fan animation; `color` tints the folder. Uses next/image, so it needs edits outside Next.js. For the empty folder shape, use `design-folder-box`."
+      "docs": "Named export: DesignComponentsFolder. CSS transitions drive the card fan-out. `color` tints the folder. For the same folder with a photo on each card, use `design-folder-cards`."
     },
     {
-      "name": "design-folder-box",
+      "name": "design-folder-cards",
       "type": "registry:component",
-      "title": "Design Folder Box",
+      "title": "Design Folder Cards",
       "author": "AlgorizeTech",
-      "description": "A frosted-glass folder shape with title and subtitle, used as a decorative container. Use it on portfolio and feature sections where a plain card is too plain.",
+      "description": "The Design folder with a photo on each of its eight cards, which spring out of the folder, retract one at a time and lift on hover. Use it on portfolio and gallery sections to showcase a collection of images.",
+      "categories": [
+        "media",
+        "marketing"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/design-folder-scene.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/DesignFolderCards.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/DesignFolderCards.tsx"
+        }
+      ],
+      "docs": "Named export: DesignFolderCards. `color` tints the folder; leave it unset to follow the theme. `images` takes up to eight URLs (fewer repeat; defaults to eight sample photos) and `imageComponent` swaps the `img` element. The motion is the same as `design-components-folder`, with CSS transitions only. For cards that link to docs pages, use `design-components-folder`."
+    },
+    {
+      "name": "design-folder-scene",
+      "type": "registry:component",
+      "title": "Design Folder Scene",
+      "author": "AlgorizeTech",
+      "description": "The shared scene behind the Design folders: a scaled stage for cards, the folder with its wordmark, and the shared fan motion (`useFolderFan`, `FAN_CARDS`). Installed automatically with design-components-folder and design-folder-cards.",
       "categories": [
         "media",
         "marketing"
@@ -2117,12 +2135,22 @@
       ],
       "files": [
         {
-          "path": "src/components/custom/blocks/DesignFolderBox.tsx",
+          "path": "src/components/custom/blocks/DesignFolderScene.tsx",
           "type": "registry:component",
-          "target": "components/custom/blocks/DesignFolderBox.tsx"
+          "target": "components/custom/blocks/DesignFolderScene.tsx"
+        },
+        {
+          "path": "src/components/custom/blocks/motion-curves.ts",
+          "type": "registry:component",
+          "target": "components/custom/blocks/motion-curves.ts"
+        },
+        {
+          "path": "src/components/custom/blocks/rounded-polygon.ts",
+          "type": "registry:component",
+          "target": "components/custom/blocks/rounded-polygon.ts"
         }
       ],
-      "docs": "Named export: DesignFolderBox. Presentational only — `color` tints the glass. For the version that holds stacked cards inside the folder, use `design-components-folder`."
+      "docs": "Named export: DesignFolderScene. Not used on its own — it takes the cards as children, plus `color`, `className`, `stageRef` and `stageProps`. Also exports `useFolderFan` and the eight-card `FAN_CARDS` layout."
     },
     {
       "name": "designs-toolkit",
@@ -2689,6 +2717,11 @@
           "path": "src/components/custom/blocks/motion-curves.ts",
           "type": "registry:component",
           "target": "components/custom/blocks/motion-curves.ts"
+        },
+        {
+          "path": "src/components/custom/blocks/rounded-polygon.ts",
+          "type": "registry:component",
+          "target": "components/custom/blocks/rounded-polygon.ts"
         }
       ],
       "docs": "Named exports: Folder, SkeletonCard (plus FolderFile / FolderProps types). `files` is { thumb?, name?, progress? }[]; without files, `peek` skeleton cards show. `color` tints body, pocket, icon and cards via OKLCH; `icon` is a lucide component. Hover, tap or focus opens the fan; past five files it pages with arrows or by dragging a card. `interactive` adds drag-and-drop + click-to-browse with `onFiles`, `progress` and `onRemoveFile`. Pulls in `tooltip` for file-name hovers."
@@ -2715,6 +2748,11 @@
           "path": "src/components/custom/blocks/motion/FolderBlock.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/FolderBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/blocks/rounded-polygon.ts",
+          "type": "registry:component",
+          "target": "components/custom/blocks/rounded-polygon.ts"
         }
       ],
       "docs": "Motion build of `folder` — same props, markup and install path; install one or the other. Named exports: Folder, SkeletonCard (plus FolderFile / FolderProps types). `files` is { thumb?, name?, progress? }[]; without files, `peek` skeleton cards show. `color` tints body, pocket, icon and cards via OKLCH; `icon` is a lucide component. Hover, tap or focus opens the fan; past five files it pages with arrows or by dragging a card. `interactive` adds drag-and-drop + click-to-browse with `onFiles`, `progress` and `onRemoveFile`. Pulls in `tooltip` for file-name hovers."

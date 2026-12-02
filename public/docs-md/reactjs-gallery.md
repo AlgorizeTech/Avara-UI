@@ -606,7 +606,7 @@ All 6 options as live previews: https://avaraui.com/view/gallery
    - Install: `npx shadcn@latest add @avara-ui/gallery`
    - Set these props: `{"variant":"video-sphere"}`
    - Docs: https://avaraui.com/docs/nextjs/gallery#video-sphere-gallery
-4. **Moving bento** (`moving-bento`): A bento grid that swaps its cards' positions on a timer with a GSAP Flip animation.
+4. **Moving bento** (`moving-bento`): A bento grid that swaps its cards' positions on a timer, the two cards gliding into each other's places.
    - Live: https://avaraui.com/view/gallery/moving-bento
    - Best for: a feature or project grid that should feel alive
    - Avoid if: you want a static grid or one that visitors control
