@@ -70,7 +70,7 @@ export const sandboxRegistry: Record<string, LazyExoticComponent<ComponentType<a
   "data-table-soft": lazyRetry(() => import("./demos/data-table-soft-demo")),
   "date-picker": lazyRetry(() => import("./demos/date-picker-demo")),
   "design-components-folder": lazyRetry(() => import("./demos/design-components-folder-demo")),
-  "design-folder-box": lazyRetry(() => import("./demos/design-folder-box-demo")),
+  "design-folder-cards": lazyRetry(() => import("./demos/design-folder-cards-demo")),
   "designs-toolkit": lazyRetry(() => import("./demos/designs-toolkit-demo")),
   "dialog": lazyRetry(() => import("./demos/dialog-demo")),
   "dock": lazyRetry(() => import("./demos/dock-demo")),

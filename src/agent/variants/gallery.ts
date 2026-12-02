@@ -66,7 +66,7 @@ export const gallery: PageVariants = {
       id: "moving-bento",
       label: "Moving bento",
       group: "Grid and carousels",
-      summary: "A bento grid that swaps its cards' positions on a timer with a GSAP Flip animation.",
+      summary: "A bento grid that swaps its cards' positions on a timer, the two cards gliding into each other's places.",
       bestFor: ["a feature or project grid that should feel alive"],
       avoidIf: ["you want a static grid or one that visitors control"],
       traits: ["bento grid", "automatic position swaps", "title and description per card"],

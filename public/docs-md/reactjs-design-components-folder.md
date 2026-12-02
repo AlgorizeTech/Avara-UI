@@ -6,51 +6,48 @@ url: https://avaraui.com/docs/nextjs/design-components-folder
 
 # Shadcn Components Folder
 
-An animated folder (`DesignComponentsFolder`) that fans out eight component preview cards, plus a card-free `DesignFolderBox` with custom two-line labels, built with Tailwind CSS and CSS transitions.
+An animated folder (`DesignComponentsFolder`) that fans out eight component preview cards, plus `DesignFolderCards`, the same folder holding Folder's skeleton cards that pop up on hover, built with Tailwind CSS and CSS transitions.
 
 ## Installation
 
 Add the component by URL — no setup needed:
 
 ```bash
-npx shadcn@latest add https://avaraui.com/r/design-folder-box.json
+npx shadcn@latest add https://avaraui.com/r/design-folder-cards.json
 ```
 
 Or register the @avara-ui registry once per project and add it by name:
 
 ```bash
 npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
-npx shadcn@latest add @avara-ui/design-folder-box
+npx shadcn@latest add @avara-ui/design-folder-cards
 ```
 
-### Custom labels
+### Folder cards
 
-- `title="Design"` is the first line of the wordmark on the folder tab, defaulting to `Design`.
-- `subtitle="Components"` is the second line, defaulting to `Components`.
+Hover, focus or tap the folder to pop the cards up.
 
 ```tsx
-import { DesignFolderBox } from "@/components/custom/blocks/DesignFolderBox";
+import { DesignFolderCards } from "@/components/custom/blocks/DesignFolderCards";
 
-export default function CustomLabelBox() {
-  // `title` and `subtitle` are the only text in the box — they default to
-  // "Design" / "Components".
-  return <DesignFolderBox title="Design" subtitle="Components" />;
+export default function Showcase() {
+  return <DesignFolderCards />;
 }
 ```
 
 ## About Shadcn Components Folder
 
-**What it is.** `DesignComponentsFolder` fans eight mini previews (Calendar, Data Table, Map, Breadcrumb, Dock, File Upload, Network Graph, Navbar) out of a folder, and each card links to its docs page. `DesignFolderBox` is the same folder shape without cards, with your own `title` and `subtitle`.
+**What it is.** `DesignComponentsFolder` fans eight mini previews (Calendar, Data Table, Map, Breadcrumb, Dock, File Upload, Network Graph, Navbar) out of a folder, and each card links to its docs page. `DesignFolderCards` is the same folder holding five of Folder's skeleton cards, which pop up into an arc on hover, focus or tap.
 
-**How it is built.** Tailwind CSS and CSS transitions drawn from spring curves, with no animation library; the only npm dependency is `lucide-react`. The fan-out starts when an `IntersectionObserver` sees the folder, and the accent follows `--primary` or the `color` you pass.
+**How it is built.** Tailwind CSS and CSS transitions drawn from spring curves, with no animation library; the only npm dependency is `lucide-react` (`DesignFolderCards` also installs `folder` for its cards, and GSAP with it). The fan-out starts when an `IntersectionObserver` sees the folder, and the accent follows `--primary` or the `color` you pass.
 
-**When to use it.** Use `DesignComponentsFolder` as a landing-page or docs-home showcase of your component library. Use `DesignFolderBox` when you only want the folder with a label. For general file/photo folders, use [Folder](https://avaraui.com/docs/reactjs/folder).
+**When to use it.** Use `DesignComponentsFolder` as a landing-page or docs-home showcase of your component library. Use `DesignFolderCards` when you want the cards to open on hover instead of linking to pages. For general file/photo folders, use [Folder](https://avaraui.com/docs/reactjs/folder).
 
 ## For AI agents
 
 **When to use**
 
-- Interactive component-showcase folder (`DesignComponentsFolder`) or custom-labeled folder box (`DesignFolderBox`)
+- Interactive component-showcase folder (`DesignComponentsFolder`) or the same folder with Folder's skeleton cards that pop up on hover (`DesignFolderCards`)
 
 **When not to use**
 
@@ -58,9 +55,9 @@ export default function CustomLabelBox() {
 
 **Agent notes**
 
-- `DesignComponentsFolder` installs via `design-components-folder`; `DesignFolderBox` installs via `design-folder-box`
+- `DesignComponentsFolder` installs via `design-components-folder`; `DesignFolderCards` installs via `design-folder-cards`
 - Leave `color` unset to inherit the active `--primary` theme token
-- The eight cards and the "Design Components" wordmark are fixed in `DesignComponentsFolder`; only `DesignFolderBox` takes `title` and `subtitle`
+- The eight cards and the "Design Components" wordmark are fixed; `DesignFolderCards` takes only `color` and `className`
 - Card links point at `/docs/nextjs/<slug>`: pass `disableLinks` or your own `linkComponent` in an app that has no such routes
 
 ## Props Reference
@@ -71,10 +68,8 @@ export default function CustomLabelBox() {
 | `DesignComponentsFolder` | `disableLinks` | `boolean` | `false` | Points every card at `#` and cancels the click, so the cards no longer navigate to the `/docs/nextjs` pages. |
 | `DesignComponentsFolder` | `linkComponent` | `React.ElementType` | `"a"` | Element used for the card links. Pass `next/link` in Next.js for client-side navigation. |
 | `DesignComponentsFolder` | `className` | `string` | `undefined` | Merged onto the outer section for layout overrides. |
-| `DesignFolderBox` | `title` | `string` | `"Design"` | First line of the wordmark on the folder tab. |
-| `DesignFolderBox` | `subtitle` | `string` | `"Components"` | Second line of the wordmark on the folder tab. |
-| `DesignFolderBox` | `color` | `string` | `undefined` | Same accent resolution as the hub — a preset name, a CSS color, or unset to inherit the theme. |
-| `DesignFolderBox` | `...divProps` | `React.HTMLAttributes<HTMLDivElement>` | `—` | Every remaining prop is spread onto the root `section`, and the component forwards its ref. |
+| `DesignFolderCards` | `color` | `string` | `undefined` | Same accent resolution as the hub — a preset name, a CSS color, or unset to inherit the theme. |
+| `DesignFolderCards` | `className` | `string` | `undefined` | Merged onto the outer section for layout overrides. |
 
 ## Works with other components
 
@@ -90,11 +85,11 @@ Each card's `href` is hard-coded to a docs path such as `/docs/nextjs/calendar`.
 
 ## Can I change the cards or the wordmark in DesignComponentsFolder?
 
-Not through props. The eight cards and the "Design Components" wordmark are written into the file, which you own after install, so edit them there. If you only need a different label, use `DesignFolderBox` and set `title` and `subtitle`, which default to "Design" and "Components".
+Not through props. The eight cards are written into `DesignComponentsFolder` and the "Design Components" wordmark into `DesignFolderScene`, files you own after install, so edit them there.
 
-## What is the difference between DesignComponentsFolder and DesignFolderBox?
+## What is the difference between DesignComponentsFolder and DesignFolderCards?
 
-`DesignComponentsFolder` is the full scene: eight preview cards fan out and retract around a solid folder. `DesignFolderBox` is a frosted-glass folder with no cards, a `title` and `subtitle`, and a forwarded ref. They install separately as `design-components-folder` and `design-folder-box`.
+`DesignComponentsFolder` is the full scene: eight preview cards fan out and retract around a solid folder. `DesignFolderCards` is the same folder holding five of Folder's skeleton cards, which pop up into an arc on hover, focus or tap instead of linking to pages. They share one scene and install separately as `design-components-folder` and `design-folder-cards`.
 
 ## When does the DesignComponentsFolder animation play?
 

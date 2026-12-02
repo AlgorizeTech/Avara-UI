@@ -73,7 +73,8 @@ export const NAME_OVERRIDES: Record<string, string> = {
   "Fleet-map.tsx": "fleet-map",
   "Support-dashboard.tsx": "support-dashboard",
   "DesignComponentsFolder.tsx": "design-components-folder",
-  "DesignFolderBox.tsx": "design-folder-box",
+  "DesignFolderCards.tsx": "design-folder-cards",
+  "DesignFolderScene.tsx": "design-folder-scene",
   "CounterSectionBlock.tsx": "counter-section",
   "CtaSectionBlock.tsx": "cta-section",
   "WalletBlock.tsx": "wallet",
@@ -567,11 +568,17 @@ export const META: Record<string, ItemMeta> = {
     categories: ["media", "utilities"],
     docs: "Named exports include GoogleIcon, GitHubIcon, AppleIcon, MicrosoftIcon, SlackIcon, LinkedInIcon, TwitterIcon, FacebookIcon, EmailIcon. Inline SVG with no runtime dependency — not even `cn` — so this item installs standalone. Size via className; brand marks keep their own colours.",
   },
-  "design-folder-box": {
+  "design-folder-cards": {
     description:
-      "A frosted-glass folder shape with title and subtitle, used as a decorative container. Use it on portfolio and feature sections where a plain card is too plain.",
+      "The Design folder with a photo on each of its eight cards, which spring out of the folder, retract one at a time and lift on hover. Use it on portfolio and gallery sections to showcase a collection of images.",
     categories: ["media", "marketing"],
-    docs: "Named export: DesignFolderBox. Presentational only — `color` tints the glass. For the version that holds stacked cards inside the folder, use `design-components-folder`.",
+    docs: "Named export: DesignFolderCards. `color` tints the folder; leave it unset to follow the theme. `images` takes up to eight URLs (fewer repeat; defaults to eight sample photos) and `imageComponent` swaps the `img` element. The motion is the same as `design-components-folder`, with CSS transitions only. For cards that link to docs pages, use `design-components-folder`.",
+  },
+  "design-folder-scene": {
+    description:
+      "The shared scene behind the Design folders: a scaled stage for cards, the folder with its wordmark, and the shared fan motion (`useFolderFan`, `FAN_CARDS`). Installed automatically with design-components-folder and design-folder-cards.",
+    categories: ["media", "marketing"],
+    docs: "Named export: DesignFolderScene. Not used on its own — it takes the cards as children, plus `color`, `className`, `stageRef` and `stageProps`. Also exports `useFolderFan` and the eight-card `FAN_CARDS` layout.",
   },
 
   // ---- Phase 4C: data display ----
@@ -1082,7 +1089,7 @@ export const META: Record<string, ItemMeta> = {
     description:
       "An animated folder that opens to fan out component preview cards. Use it on portfolio and feature pages to reveal a collection on interaction.",
     categories: ["media", "marketing"],
-    docs: "Named export: DesignComponentsFolder. Motion drives the open and card-fan animation; `color` tints the folder. Uses next/image, so it needs edits outside Next.js. For the empty folder shape, use `design-folder-box`.",
+    docs: "Named export: DesignComponentsFolder. CSS transitions drive the card fan-out. `color` tints the folder. For the same folder with a photo on each card, use `design-folder-cards`.",
   },
   "memories-card": {
     description:

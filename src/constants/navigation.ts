@@ -10,7 +10,7 @@ import { docsHref, type Framework } from "@/lib/framework";
  */
 export type NavigationChild = {
   label: string;
-  /** Path below the framework segment, e.g. "accordion" or "examples/counter". */
+  /** Path below the framework segment, e.g. "accordion" or "counter". */
   slug?: string;
   href?: string;
   /**
