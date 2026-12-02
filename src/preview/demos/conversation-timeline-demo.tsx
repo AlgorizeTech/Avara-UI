@@ -55,7 +55,7 @@ const CONVERSATION: Array<TimelineCheckpoint & { body: string }> = [
 
 const ROLE_STYLE: Record<string, string> = {
   user: "self-end bg-primary text-primary-foreground",
-  assistant: "self-start bg-muted text-foreground",
+  assistant: "self-start bg-[#F7F7F6] text-foreground dark:bg-background/50",
   system: "self-center bg-transparent text-[11px] font-mono uppercase tracking-wider text-muted-foreground",
 };
 
@@ -72,7 +72,7 @@ function PairedWithChat({ accent }: { accent: string }) {
   }, [activeId]);
 
   return (
-    <div className="flex w-full max-w-2xl items-start gap-3 rounded-2xl border border-border bg-card p-3 sm:gap-6 sm:p-5">
+    <div className="flex w-full max-w-2xl items-start gap-3 rounded-[1.75rem] bg-card p-3 ring-1 ring-[#F7F7F6] shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] dark:ring-border/60 sm:gap-6 sm:p-5">
       <ConversationTimeline
         checkpoints={CONVERSATION}
         activeId={activeId}
@@ -84,7 +84,7 @@ function PairedWithChat({ accent }: { accent: string }) {
       />
       {/* p-1.5 leaves room for the active bubble's 4px ring — a scroll
           container clips anything outside its padding box. */}
-      <div className="flex h-72 min-w-0 flex-1 flex-col gap-2 overflow-y-auto p-1.5 [scrollbar-width:thin]">
+      <div className="flex h-88 min-w-0 flex-1 flex-col gap-2 overflow-y-auto p-1.5 [scrollbar-width:thin]">
         {CONVERSATION.map((m) => (
           <div
             key={m.id}
@@ -93,7 +93,7 @@ function PairedWithChat({ accent }: { accent: string }) {
             }}
             onClick={() => setActiveId(m.id)}
             // overflow-wrap:anywhere breaks paths and URLs that have no spaces.
-            className={`max-w-[85%] cursor-pointer rounded-2xl px-3.5 py-2 text-[13px] leading-relaxed [overflow-wrap:anywhere] transition-all ${ROLE_STYLE[m.role ?? "assistant"]}`}
+            className={`max-w-[85%] cursor-pointer rounded-2xl px-3.5 py-2 text-[13px] leading-relaxed [overflow-wrap:anywhere] transition-[box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${ROLE_STYLE[m.role ?? "assistant"]}`}
             style={
               m.id === activeId && m.role !== "system"
                 ? { boxShadow: `0 0 0 2px var(--card), 0 0 0 4px ${accent}` }

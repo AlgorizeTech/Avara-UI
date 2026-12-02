@@ -19,12 +19,14 @@ export default function Showcase() {
 <ExampleShowcase headingLevel={2}
   name="design-components-folder"
   colorControl
+  minHeight={380}
   colorLabel="Accent Color"
   columns={1}
   installation={<Installation name="design-components-folder" usage="below" />}
   examples={[
     {
       title: "Design components folder",
+      ground: "stone",
       description: "The cards fan out once the folder scrolls into view, then retract one at a time on hover.",
       propNotes: [
         {
@@ -53,6 +55,7 @@ export default function Showcase() {
   examples={[
     {
       title: "Folder cards",
+      ground: "stone",
       description: "The cards fan out of the folder once it scrolls into view, then retract one at a time. Hover lifts a card.",
       usage: usageCards,
       code: extractCode("src/components/custom/blocks/DesignFolderCards.tsx"),

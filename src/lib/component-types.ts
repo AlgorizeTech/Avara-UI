@@ -51,7 +51,7 @@ export const COMPONENT_TYPES = {
 		description: "Menus, tabs, palettes and wayfinding.",
 		icon: Compass,
 		kind: "ui",
-		slugs: ["breadcrumb", "menubar", "navigation", "pagination", "command", "context-menu", "dock", "vertical-tabs", "table-of-contents", "conversation-timeline"],
+		slugs: ["breadcrumb", "menubar", "navigation", "pagination", "command-palette", "context-menu", "dock", "vertical-tabs", "table-of-contents", "conversation-timeline"],
 	},
 	overlays: {
 		label: "Overlays & Feedback",

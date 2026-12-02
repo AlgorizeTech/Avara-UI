@@ -102,7 +102,7 @@ export default function LiquidGlassCalendar() {
         {
           prop: "color",
           effect:
-            "themes the active states, primary buttons and focus rings — a named key or a hex string.",
+            "recolours the Add button, active states and focus rings. It is black and white until set.",
         },
       ],
       props: { variant: "default", showNotes: true },
@@ -270,15 +270,15 @@ export default function LiquidGlassCalendar() {
           <code>color</code>
         </td>
         <td>
-          <code>"primary" | "indigo" | "rose" | "emerald" | "blue" | "zinc" | string</code>
+          <code>"default" | string</code>
         </td>
         <td>
-          <code>"primary"</code>
+          <code>"default"</code>
         </td>
         <td>
-          Applies a color theme to active states, primary buttons, and
-          focus rings. Accepts hex codes and `rgb` or `hsl` strings. An
-          unknown name falls back to <code>"primary"</code>.
+          Accent for the Add button, active states and focus rings. The
+          default is black in light mode and white in dark mode; pass any CSS
+          colour to change it.
         </td>
       </tr>
     </tbody>

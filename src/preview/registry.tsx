@@ -50,7 +50,6 @@ export const sandboxRegistry: Record<string, LazyExoticComponent<ComponentType<a
   "collage-hero": lazyRetry(() => import("./demos/collage-hero-demo")),
   "collapsible": lazyRetry(() => import("./demos/collapsible-demo")),
   "color-picker": lazyRetry(() => import("./demos/color-picker-demo")),
-  "command": lazyRetry(() => import("./demos/command-demo")),
   "command-palette": lazyRetry(() => import("./demos/command-palette-demo")),
   "component-wall": lazyRetry(() => import("./demos/component-wall-demo")),
   "confidential-folder": lazyRetry(() => import("./demos/confidential-folder-demo")),

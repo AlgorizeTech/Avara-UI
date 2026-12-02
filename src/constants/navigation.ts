@@ -178,7 +178,6 @@ const rawNavigation: NavigationItem[] = [
       },
       { label: "Collapsible", slug: "collapsible" },
       { label: "Color Picker", slug: "color-picker" },
-      { label: "Command", slug: "command" },
       {
         label: "Command Palette",
         slug: "command-palette",

@@ -211,7 +211,8 @@ export const NO_CHOICE_NEEDED: string[] = [
   "arc-process",
   // Editorial typography manifesto section with 8-card stacking nature images on hover.
   "hover-peek",
-  // Linear-style command palette with full keyboard navigation and trigger button.
+  // Always-open command palette: a command list, a drill-down sub-menu and Ask AI. The three
+  // are the same surface with different content.
   "command-palette",
   // Its two examples are the same surface-neutral card inside a plain card and a
   // liquid-glass panel: the surface comes from the container, nothing inside the card changes

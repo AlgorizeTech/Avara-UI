@@ -1060,6 +1060,11 @@
           "target": "components/custom/ui/button-variants.ts"
         },
         {
+          "path": "src/lib/accent.ts",
+          "type": "registry:component",
+          "target": "lib/accent.ts"
+        },
+        {
           "path": "src/lib/animate.ts",
           "type": "registry:component",
           "target": "lib/animate.ts"
@@ -1568,45 +1573,18 @@
       "docs": "Named export: ColorPicker. `variant` is 'studio' (default), 'palette' or 'gradient'. Pass `value` and `onChange` with a colour string in `format` ('hex', 'rgb' or 'hsl'), or a CSS gradient string for 'gradient'. The panel grows in the page flow; set it with `open` / `defaultOpen` / `onOpenChange`. Studio also takes `swatches` and `showAlpha`; `showEyeDropper` applies to studio and palette."
     },
     {
-      "name": "command",
-      "type": "registry:component",
-      "title": "Command",
-      "author": "AlgorizeTech",
-      "description": "A command palette with fuzzy search, grouped results and a dialog mode. Use it for the ⌘K quick-action menu in an application.",
-      "categories": [
-        "navigation",
-        "overlays"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "src/components/custom/blocks/CommandBlock.tsx",
-          "type": "registry:component",
-          "target": "components/custom/blocks/CommandBlock.tsx"
-        }
-      ],
-      "docs": "Named exports: Command, CommandDialog, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem, CommandSeparator. Use CommandDialog with `open` / `onOpenChange` for the overlay form, or Command inline. Set `shouldFilter` false to filter server-side yourself. Bind your own ⌘K listener — no global shortcut is registered for you."
-    },
-    {
       "name": "command-palette",
       "type": "registry:component",
       "title": "Command Palette",
       "author": "AlgorizeTech",
-      "description": "A keyboard-first Command Palette with instant search, grouped sections, shortcut keycaps, nested drill-down sub-menus, Ask AI streaming answers, and both modal trigger (Ctrl+K/⌘K) and always-open inline modes.",
+      "description": "An always-open command palette with instant search, grouped commands, shortcut keycaps, nested drill-down sub-menus and Ask AI streaming answers. It sits in your layout like a card, with no trigger or overlay.",
       "categories": [
         "navigation",
-        "overlays",
         "actions"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
@@ -1614,9 +1592,14 @@
           "path": "src/components/custom/blocks/CommandPaletteBlock.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/CommandPaletteBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named exports: CommandPalette, CommandPaletteTrigger, CommandPaletteContent, StatusIcon, PriorityIcon, DEFAULT_COMMAND_PALETTE_GROUPS, DEFAULT_NESTED_PALETTE_STATE. Pass `variant=\"linear\"` for trigger + quick navigation modal, `variant=\"nested\"` for contextual issue commands with animated drill-down Status, Assignee, Priority, and Project sub-menus (Backspace/← returns to root), `variant=\"inline\"` for an always-open embedded palette with no modal, or `variant=\"ai\"` for suggested questions, skeleton loading, and character-by-character streamed AI answers with citations and sources."
+      "docs": "Named exports: CommandPalette, StatusIcon, PriorityIcon, DEFAULT_COMMAND_PALETTE_GROUPS, DEFAULT_NESTED_PALETTE_STATE. `variant` is 'linear' (grouped commands, pass `groups`), 'nested' (a record's actions with drill-down Status, Assignee, Priority and Project sub-menus; Backspace or the back button returns) or 'ai' (suggested questions, a skeleton, then a streamed answer with citations and sources, from a built-in knowledge base rather than a model). The palette is always open and registers no shortcut: wrap it in your own dialog and Ctrl+K listener to overlay it. Arrow keys move, Enter chooses."
     },
     {
       "name": "component-wall",
@@ -1686,6 +1669,7 @@
       ],
       "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
@@ -1693,9 +1677,14 @@
           "path": "src/components/custom/blocks/ContextMenuBlock.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/ContextMenuBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named exports: ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuShortcut. The trigger suppresses the native browser menu inside its bounds. Positioned from pointer coordinates, so it opens where the user clicked rather than anchored to an element."
+      "docs": "Named exports: ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuShortcut, ContextMenuLabel. The trigger suppresses the native browser menu inside its bounds. Positioned from pointer coordinates, so it opens where the user clicked rather than anchored to an element. Keyboard: Menu key, Shift+F10, Enter or Space opens it; arrows, Home, End and Enter move and choose; Escape closes. Put animated icons straight inside an item; `destructive` marks Delete-style rows."
     },
     {
       "name": "conversation-timeline",
@@ -1716,6 +1705,11 @@
           "path": "src/components/custom/blocks/ConversationTimelineBlock.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/ConversationTimelineBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
       "docs": "Named export: ConversationTimeline (plus the TimelineCheckpoint type). `checkpoints` is `{ id, label, sublabel?, role? }[]`, `activeId` marks the selected row with `accent` and `onSelect` receives a clicked id. `side` puts labels left or right; `rowHeight` / `collapsedRowHeight` set the expanded and resting row sizes, `visibleCount` caps rows before scrolling and `labelWidth` fixes the label column. Hover or focus expands it; touch devices stay expanded; respects prefers-reduced-motion."
@@ -2166,10 +2160,9 @@
         "marketing",
         "data-display"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [

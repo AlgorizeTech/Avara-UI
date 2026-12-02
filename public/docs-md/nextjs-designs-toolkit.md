@@ -56,122 +56,7 @@ npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
 npx shadcn@latest add @avara-ui/designs-toolkit
 ```
 
-## Pinned toolkit corkboard
-
-Staggered 3-column pinned resource cards with 3D pushpins, custom icons, and connected dashed paths.
-
-- `items=creativeTools` passes custom toolkit items with titles, descriptions, icons, and empty onClick handlers.
-- `showDashedLine=true` renders decorative dashed path lines connecting the cards across columns.
-- `showGrid=true` overlays a subtle blueprint grid texture with soft radial fade mask.
-- `interactive=true` enables hover lift, accent glow shadow, and pushpin bounce micro-interactions.
-
-```tsx
-"use client";
-
-import DesignsToolkit, { DribbbleLogo } from "@/components/custom/blocks/DesignsToolkitBlock";
-import {
-  Palette,
-  Sparkles,
-  Layers,
-  Shapes,
-  Image as ImageIcon,
-} from "lucide-react";
-
-const creativeTools = [
-  {
-    number: "01",
-    title: "Freepik",
-    description: "Curated vectors, stock photos, and graphic templates for visual creatives.",
-    icon: <Palette className="w-5 h-5" />,
-    logoBg: "bg-blue-600 text-white",
-    accentColor: "blue",
-    pinColor: "#2563eb",
-    onClick: () => {},
-  },
-  {
-    number: "02",
-    title: "Pinterest",
-    description: "Visual discovery engine for finding moodboards, ideas, and creative styling.",
-    icon: <Sparkles className="w-5 h-5" />,
-    logoBg: "bg-red-600 text-white",
-    accentColor: "red",
-    pinColor: "#dc2626",
-    onClick: () => {},
-  },
-  {
-    number: "03",
-    title: "Envato",
-    description: "Marketplace for premium design assets like templates, graphics, videos, and more.",
-    icon: <Layers className="w-5 h-5" />,
-    logoBg: "bg-[#7cb342] text-zinc-950",
-    accentColor: "green",
-    pinColor: "#65a30d",
-    onClick: () => {},
-  },
-  {
-    number: "04",
-    title: "Dribbble",
-    description: "Platform for showcasing, discovering, and connecting with creative design work.",
-    icon: <DribbbleLogo />,
-    logoBg: "bg-pink-500 text-white",
-    accentColor: "pink",
-    pinColor: "#db2777",
-    onClick: () => {},
-  },
-  {
-    number: "05",
-    title: "Flaticon",
-    description: "Millions of free and premium vector icons, stickers, and UI interface graphics.",
-    icon: <Shapes className="w-5 h-5" />,
-    logoBg: "bg-emerald-500 text-white",
-    accentColor: "mint",
-    pinColor: "#059669",
-    onClick: () => {},
-  },
-  {
-    number: "06",
-    title: "Mockup World",
-    description: "Free, high-quality PSD mockups for showcasing designs in realistic settings.",
-    icon: <ImageIcon className="w-5 h-5" />,
-    logoBg: "bg-gradient-to-tr from-cyan-500 to-sky-400 text-white",
-    accentColor: "cyan",
-    pinColor: "#0891b2",
-    onClick: () => {},
-  },
-];
-
-export default function CreativeResourcesSection() {
-  return (
-    <div className="w-full max-w-6xl mx-auto py-12">
-      <DesignsToolkit
-        items={creativeTools}
-        showDashedLine={true}
-        showGrid={true}
-        interactive={true}
-      />
-    </div>
-  );
-}
-```
-
-## Examples
-
-## Installation
-
-Add the component by URL — no setup needed:
-
-```bash
-npx shadcn@latest add https://avaraui.com/r/designs-toolkit.json
-```
-
-Or register the @avara-ui registry once per project and add it by name:
-
-```bash
-npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
-npx shadcn@latest add @avara-ui/designs-toolkit
-```
-
-### Winding Roadmap Pathway
+## Winding Roadmap Pathway
 
 Tilted pastel cards pinned along an alternating zigzag timeline with notebook ruled lines and a design partner note.
 
@@ -183,7 +68,13 @@ Tilted pastel cards pinned along an alternating zigzag timeline with notebook ru
 "use client";
 
 import DesignsToolkit from "@/components/custom/blocks/DesignsToolkitBlock";
-import { MessageSquareQuote, ShieldCheck, Mail, BookOpen, RotateCcw } from "lucide-react";
+import {
+  MessageSquareQuoteIcon,
+  ShieldCheckIcon,
+  MailIcon,
+  BookOpenIcon,
+  RotateCcwIcon,
+} from "@/components/custom/ui/animated-icons";
 
 const roadmapSteps = [
   {
@@ -191,7 +82,7 @@ const roadmapSteps = [
     title: "Testimonials",
     description:
       "The only way to attract new clients, is to show your experience with the previous ones. Include: real photo, position at company, links to profiles.",
-    icon: <MessageSquareQuote className="w-5 h-5 text-orange-600 dark:text-orange-400" />,
+    icon: <MessageSquareQuoteIcon className="size-5" />,
     accentColor: "orange",
     pinColor: "#ea580c",
     onClick: () => {},
@@ -201,7 +92,7 @@ const roadmapSteps = [
     title: "Trust Badges",
     description:
       "Show all the achievements you have. Awards, certificates, payment protections, and security seals that eliminate buyer doubt.",
-    icon: <ShieldCheck className="w-5 h-5 text-blue-600 dark:text-blue-400" />,
+    icon: <ShieldCheckIcon className="size-5" />,
     accentColor: "blue",
     pinColor: "#2563eb",
     onClick: () => {},
@@ -211,7 +102,7 @@ const roadmapSteps = [
     title: "Add Contacts",
     description:
       "People need to understand that if something happens, they can reach out to you. Leave links to social media, email, and phone.",
-    icon: <Mail className="w-5 h-5 text-purple-600 dark:text-purple-400" />,
+    icon: <MailIcon className="size-5" />,
     accentColor: "purple",
     pinColor: "#8b5cf6",
     onClick: () => {},
@@ -221,7 +112,7 @@ const roadmapSteps = [
     title: "Case Studies",
     description:
       "Share detailed examples of how your product or service solved real problems. This helps visitors imagine their own success.",
-    icon: <BookOpen className="w-5 h-5 text-orange-600 dark:text-orange-400" />,
+    icon: <BookOpenIcon className="size-5" />,
     accentColor: "orange",
     pinColor: "#ea580c",
     onClick: () => {},
@@ -231,7 +122,7 @@ const roadmapSteps = [
     title: "Clear Refund Policy",
     description:
       "Offer a transparent money-back guarantee or easy return process to build instant customer trust.",
-    icon: <RotateCcw className="w-5 h-5 text-blue-600 dark:text-blue-400" />,
+    icon: <RotateCcwIcon className="size-5" />,
     accentColor: "blue",
     pinColor: "#2563eb",
     onClick: () => {},
@@ -256,7 +147,105 @@ export default function RoadmapPathwaySection() {
 }
 ```
 
-### Clean Grid (Without Dashed Lines)
+## Pinned toolkit corkboard
+
+Staggered 3-column pinned resource cards with 3D pushpins, custom icons, and connected dashed paths.
+
+- `items=creativeTools` passes custom toolkit items with titles, descriptions, icons, and empty onClick handlers.
+- `showDashedLine=true` renders decorative dashed path lines connecting the cards across columns.
+- `showGrid=true` overlays a subtle blueprint grid texture with soft radial fade mask.
+- `interactive=true` enables hover lift, a raised shadow, and pushpin bounce micro-interactions.
+
+```tsx
+"use client";
+
+import DesignsToolkit, { DribbbleLogo } from "@/components/custom/blocks/DesignsToolkitBlock";
+import {
+  PaletteIcon,
+  SparklesIcon,
+  LayersIcon,
+  ShapesIcon,
+  ImageIcon,
+} from "@/components/custom/ui/animated-icons";
+
+const creativeTools = [
+  {
+    number: "01",
+    title: "Freepik",
+    description: "Curated vectors, stock photos, and graphic templates for visual creatives.",
+    icon: <PaletteIcon className="size-5" />,
+    logoBg: "bg-blue-600 text-white",
+    accentColor: "blue",
+    pinColor: "#2563eb",
+    onClick: () => {},
+  },
+  {
+    number: "02",
+    title: "Pinterest",
+    description: "Visual discovery engine for finding moodboards, ideas, and creative styling.",
+    icon: <SparklesIcon className="size-5" />,
+    logoBg: "bg-red-600 text-white",
+    accentColor: "red",
+    pinColor: "#dc2626",
+    onClick: () => {},
+  },
+  {
+    number: "03",
+    title: "Envato",
+    description: "Marketplace for premium design assets like templates, graphics, videos, and more.",
+    icon: <LayersIcon className="size-5" />,
+    logoBg: "bg-[#7cb342] text-zinc-950",
+    accentColor: "green",
+    pinColor: "#65a30d",
+    onClick: () => {},
+  },
+  {
+    number: "04",
+    title: "Dribbble",
+    description: "Platform for showcasing, discovering, and connecting with creative design work.",
+    icon: <DribbbleLogo />,
+    logoBg: "bg-pink-500 text-white",
+    accentColor: "pink",
+    pinColor: "#db2777",
+    onClick: () => {},
+  },
+  {
+    number: "05",
+    title: "Flaticon",
+    description: "Millions of free and premium vector icons, stickers, and UI interface graphics.",
+    icon: <ShapesIcon className="size-5" />,
+    logoBg: "bg-emerald-500 text-white",
+    accentColor: "mint",
+    pinColor: "#059669",
+    onClick: () => {},
+  },
+  {
+    number: "06",
+    title: "Mockup World",
+    description: "Free, high-quality PSD mockups for showcasing designs in realistic settings.",
+    icon: <ImageIcon className="size-5" />,
+    logoBg: "bg-gradient-to-tr from-cyan-500 to-sky-400 text-white",
+    accentColor: "cyan",
+    pinColor: "#0891b2",
+    onClick: () => {},
+  },
+];
+
+export default function CreativeResourcesSection() {
+  return (
+    <div className="w-full max-w-6xl mx-auto py-12">
+      <DesignsToolkit
+        items={creativeTools}
+        showDashedLine={true}
+        showGrid={true}
+        interactive={true}
+      />
+    </div>
+  );
+}
+```
+
+## Clean Grid (Without Dashed Lines)
 
 Minimal pinned card layout configured with custom developer stack tools and icons.
 
@@ -268,20 +257,20 @@ Minimal pinned card layout configured with custom developer stack tools and icon
 
 import DesignsToolkit from "@/components/custom/blocks/DesignsToolkitBlock";
 import {
-  Globe,
-  Code2,
-  Wind,
-  Database,
-  GitBranch,
-  Zap,
-} from "lucide-react";
+  GlobeIcon,
+  CodeIcon,
+  WindIcon,
+  DatabaseIcon,
+  GitBranchIcon,
+  ZapIcon,
+} from "@/components/custom/ui/animated-icons";
 
 const developerTools = [
   {
     number: "01",
     title: "Next.js",
     description: "The React framework for high-performance production web applications.",
-    icon: <Globe className="w-5 h-5" />,
+    icon: <GlobeIcon className="size-5" />,
     logoBg: "bg-zinc-900 text-white dark:bg-zinc-800",
     accentColor: "blue",
     pinColor: "#2563eb",
@@ -291,7 +280,7 @@ const developerTools = [
     number: "02",
     title: "TypeScript",
     description: "Strongly typed programming language that builds on JavaScript syntax.",
-    icon: <Code2 className="w-5 h-5" />,
+    icon: <CodeIcon className="size-5" />,
     logoBg: "bg-blue-600 text-white",
     accentColor: "red",
     pinColor: "#dc2626",
@@ -301,7 +290,7 @@ const developerTools = [
     number: "03",
     title: "Tailwind CSS",
     description: "Utility-first CSS framework for rapid and maintainable modern UI design.",
-    icon: <Wind className="w-5 h-5" />,
+    icon: <WindIcon className="size-5" />,
     logoBg: "bg-sky-500 text-white",
     accentColor: "green",
     pinColor: "#65a30d",
@@ -311,7 +300,7 @@ const developerTools = [
     number: "04",
     title: "Supabase",
     description: "Open source Firebase alternative with PostgreSQL database and realtime sync.",
-    icon: <Database className="w-5 h-5" />,
+    icon: <DatabaseIcon className="size-5" />,
     logoBg: "bg-emerald-600 text-white",
     accentColor: "pink",
     pinColor: "#db2777",
@@ -321,7 +310,7 @@ const developerTools = [
     number: "05",
     title: "GitHub",
     description: "Cloud-based hosting service for version control, CI/CD, and collaboration.",
-    icon: <GitBranch className="w-5 h-5" />,
+    icon: <GitBranchIcon className="size-5" />,
     logoBg: "bg-zinc-950 text-white",
     accentColor: "mint",
     pinColor: "#059669",
@@ -331,7 +320,7 @@ const developerTools = [
     number: "06",
     title: "Vercel",
     description: "Frontend cloud platform for seamless continuous deployment and serverless.",
-    icon: <Zap className="w-5 h-5" />,
+    icon: <ZapIcon className="size-5" />,
     logoBg: "bg-zinc-900 text-white",
     accentColor: "cyan",
     pinColor: "#0891b2",
@@ -359,7 +348,7 @@ Hyper-realistic SVG 3D pushpins with multi-stop radial highlights, depth bevels,
 
 Switch effortlessly between the staggered 3-column corkboard `grid` and the winding alternating `roadmap` timeline pathway.
 
-Each card carries individual accent palettes with matching pastel tinted borders, glowing hover shadows, and custom icon badges.
+Each card carries its own accent palette as a soft tinted frame, lifted by layered shadows on hover, with animated icon badges.
 
 Pass any custom items with your own icons, titles, and descriptions. Cards trigger customizable onClick handlers without navigating.
 
