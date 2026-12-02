@@ -230,6 +230,351 @@ function MarvellaPartnerMarquee({
   );
 }
 
+const MARVELLA_TESTIMONIALS = [
+  {
+    id: "jon-snow",
+    author: "JON SNOW",
+    quote:
+      "Finally, a brand that understands modern elegance! The quality is amazing & I always get when I wear my Momento.",
+    image:
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112597/14-1796112592617.jpg",
+  },
+  {
+    id: "aria-chen",
+    author: "ARIA CHEN",
+    quote:
+      "Every silhouette feels intentional and effortless. From studio days to evening walks, Momento pieces elevate my entire wardrobe.",
+    image:
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112598/13-1796112592619.jpg",
+  },
+];
+
+function MarvellaTestimonialSection({
+  isDark,
+  prefersReducedMotion,
+}: {
+  isDark: boolean;
+  prefersReducedMotion: boolean | null;
+}) {
+  const [activeTestimonial, setActiveTestimonial] = useState(0);
+  const current = MARVELLA_TESTIMONIALS[activeTestimonial];
+
+  const handleNextTestimonial = () => {
+    setActiveTestimonial((prev) => (prev + 1) % MARVELLA_TESTIMONIALS.length);
+  };
+
+  return (
+    <section
+      aria-label="Customer Testimonial & Brand Statement"
+      className={cn(
+        "not-prose relative w-full overflow-hidden transition-colors duration-300",
+        isDark ? "bg-[#0D0D0D] text-zinc-100" : "bg-[#F3F3F1] text-zinc-950",
+      )}
+    >
+      {/* Subtle Dashed Circular Background Rings */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 mx-auto max-w-[1020px] overflow-hidden"
+      >
+        <div
+          className={cn(
+            "hidden @3xl:block absolute -left-[180px] top-[10%] h-[480px] w-[480px] rounded-full border border-dashed",
+            isDark ? "border-white/[0.04]" : "border-black/[0.05]",
+          )}
+        />
+        <div
+          className={cn(
+            "hidden @3xl:block absolute -right-[160px] top-[14%] h-[440px] w-[440px] rounded-full border border-dashed",
+            isDark ? "border-white/[0.04]" : "border-black/[0.05]",
+          )}
+        />
+      </div>
+
+      <div className="relative z-10 mx-auto w-full max-w-[1020px] px-5 py-14 @md:px-8 @2xl:py-20 @4xl:px-10">
+        {/* Asymmetric Chamfered ClipPath for Testimonial Portrait */}
+        <svg width="0" height="0" aria-hidden="true" className="absolute">
+          <defs>
+            <clipPath id="marvella-testimonial-card" clipPathUnits="objectBoundingBox">
+              <path d="M 0.05,0 L 0.78,0 Q 1,0 1,0.22 L 1,0.58 Q 1,0.68 0.93,0.75 L 0.76,0.94 Q 0.70,1 0.60,1 L 0.05,1 Q 0,1 0,0.95 L 0,0.05 Q 0,0 0.05,0 Z" />
+            </clipPath>
+          </defs>
+        </svg>
+
+        {/* Top 3-Column Editorial Testimonial Grid */}
+        <div className="grid grid-cols-1 @3xl:grid-cols-12 gap-8 @3xl:gap-0 items-start">
+          {/* Left Column (~34%): Orange Star Badge, [Testimonial], Portrait Card, Arrow Button */}
+          <div className="@3xl:col-span-4 flex flex-col items-start @3xl:pr-6">
+            <div className="w-full flex justify-end mb-6 @3xl:pr-2">
+              <span className="h-7 w-7 rounded-full bg-[#F97316] text-white flex items-center justify-center shadow-sm">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                  className="h-3.5 w-3.5"
+                >
+                  <path d="M12 2.5l2.85 5.78 6.38.93-4.61 4.5 1.09 6.35L12 17.06l-5.71 3 1.09-6.35-4.61-4.5 6.38-.93L12 2.5z" />
+                </svg>
+              </span>
+            </div>
+
+            <span
+              className={cn(
+                "text-[10.5px] font-medium tracking-tight mb-3 pl-3",
+                isDark ? "text-zinc-300" : "text-zinc-700",
+              )}
+            >
+              [Testimonial]
+            </span>
+
+            <div className="relative w-full max-w-[260px]">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={current.id}
+                  initial={
+                    prefersReducedMotion ? false : { opacity: 0, scale: 0.98 }
+                  }
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={
+                    prefersReducedMotion
+                      ? { opacity: 0 }
+                      : { opacity: 0, scale: 0.98 }
+                  }
+                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                  style={{
+                    clipPath: "url(#marvella-testimonial-card)",
+                  }}
+                  className={cn(
+                    "relative w-full overflow-hidden",
+                    isDark ? "bg-zinc-900" : "bg-[#E9ECEE]",
+                  )}
+                >
+                  <img
+                    src={current.image}
+                    alt={current.author}
+                    className="h-[195px] @2xl:h-[210px] w-full object-cover object-top"
+                  />
+                  <span className="absolute top-3.5 right-4 rounded-full bg-[#F97316] px-2.5 py-0.5 text-[8.5px] font-semibold tracking-[0.06em] uppercase text-white shadow-sm">
+                    {current.author}
+                  </span>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+
+            <div className="mt-8 pl-12">
+              <button
+                type="button"
+                onClick={handleNextTestimonial}
+                aria-label="Next testimonial"
+                className={cn(
+                  "h-7 w-7 rounded-full border flex items-center justify-center transition-colors cursor-pointer",
+                  isDark
+                    ? "border-white/20 text-zinc-300 hover:bg-white/10"
+                    : "border-zinc-300 text-zinc-700 hover:bg-zinc-200/70",
+                )}
+              >
+                <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          </div>
+
+          {/* Middle Column (~37%): Large Editorial Quote + Partner Logos + Closing Quote Glyph */}
+          <div className="@3xl:col-span-5 flex flex-col justify-between min-h-[250px] @3xl:px-4">
+            <AnimatePresence mode="wait">
+              <motion.blockquote
+                key={current.id}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={
+                  prefersReducedMotion
+                    ? { opacity: 0 }
+                    : { opacity: 0, y: -8 }
+                }
+                transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                className={cn(
+                  "m-0 text-[22px] @md:text-[26px] @3xl:text-[27px] font-normal leading-[1.18] tracking-[-0.03em]",
+                  isDark ? "text-white" : "text-zinc-950",
+                )}
+              >
+                {current.quote}
+              </motion.blockquote>
+            </AnimatePresence>
+
+            <div className="mt-10 @3xl:mt-16 flex items-center justify-between gap-4">
+              <div
+                className={cn(
+                  "flex items-center gap-7 scale-90 origin-left",
+                  isDark ? "text-zinc-500" : "text-zinc-400",
+                )}
+              >
+                {MARVELLA_PARTNERS[3].render()}
+                {MARVELLA_PARTNERS[4].render()}
+              </div>
+
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "font-serif text-[28px] font-black leading-none select-none",
+                  isDark ? "text-white" : "text-zinc-950",
+                )}
+              >
+                &rdquo;
+              </span>
+            </div>
+          </div>
+
+          {/* Right Column (~29%): Pagination Dots, 400+ COLLECTIONS, 320K CUSTOMERS WORLDWIDE */}
+          <div className="@3xl:col-span-3 flex flex-col @3xl:pl-6">
+            <div className="flex items-center justify-end gap-1.5 mb-12">
+              {MARVELLA_TESTIMONIALS.map((t, idx) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => setActiveTestimonial(idx)}
+                  aria-label={`Show testimonial from ${t.author}`}
+                  className={cn(
+                    "h-1.5 w-1.5 rounded-full transition-colors cursor-pointer",
+                    idx === activeTestimonial
+                      ? isDark
+                        ? "bg-white"
+                        : "bg-zinc-950"
+                      : isDark
+                        ? "bg-zinc-700 hover:bg-zinc-500"
+                        : "bg-zinc-300 hover:bg-zinc-400",
+                  )}
+                />
+              ))}
+            </div>
+
+            <div className="flex flex-col gap-5 pl-2">
+              <div>
+                <div
+                  className={cn(
+                    "text-[24px] @2xl:text-[26px] font-normal tracking-[-0.03em] leading-none",
+                    isDark ? "text-white" : "text-zinc-950",
+                  )}
+                >
+                  400+
+                </div>
+                <span className="mt-1.5 block text-[8.5px] font-medium tracking-[0.06em] uppercase text-zinc-500 dark:text-zinc-400">
+                  COLLECTIONS
+                </span>
+              </div>
+
+              <div
+                className={cn(
+                  "h-px w-full",
+                  isDark ? "bg-white/10" : "bg-zinc-200/80",
+                )}
+              />
+
+              <div className="pl-6 @3xl:pl-8">
+                <div
+                  className={cn(
+                    "text-[24px] @2xl:text-[26px] font-normal tracking-[-0.03em] leading-none",
+                    isDark ? "text-white" : "text-zinc-950",
+                  )}
+                >
+                  320K
+                </div>
+                <span className="mt-1.5 block text-[8.5px] font-medium tracking-[0.06em] uppercase text-zinc-500 dark:text-zinc-400">
+                  CUSTOMERS WORLDWIDE
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Editorial Brand Statement */}
+        <div className="mt-14 @3xl:mt-16 flex flex-col items-center">
+          {/* Top Tag & 5-Star Rating Row */}
+          <div className="relative w-full max-w-[680px] flex items-center justify-center mb-3">
+            <span className="hidden @md:inline-block absolute left-10 text-[9.5px] font-medium text-zinc-500 dark:text-zinc-400">
+              [©2015]
+            </span>
+            <div
+              aria-label="5 out of 5 stars"
+              className="flex items-center gap-0.5 text-[#F97316]"
+            >
+              {Array.from({ length: 5 }).map((_, i) => (
+                <svg
+                  key={i}
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                  className="h-3.5 w-3.5"
+                >
+                  <path d="M12 2.5l2.85 5.78 6.38.93-4.61 4.5 1.09 6.35L12 17.06l-5.71 3 1.09-6.35-4.61-4.5 6.38-.93L12 2.5z" />
+                </svg>
+              ))}
+            </div>
+          </div>
+
+          {/* Centerpiece Statement with Inline Avatars & Pill Photo */}
+          <p
+            className={cn(
+              "m-0 max-w-[680px] text-center text-[21px] @md:text-[27px] @3xl:text-[31px] font-normal leading-[1.28] tracking-[-0.03em]",
+              isDark ? "text-white" : "text-zinc-950",
+            )}
+          >
+            At Momento, we believe{" "}
+            <span className="inline-flex items-center -space-x-2 align-middle mx-1">
+              {MARVELLA_AVATARS.map((avatar) => (
+                <img
+                  key={avatar.name}
+                  src={avatar.src}
+                  alt={avatar.name}
+                  className={cn(
+                    "h-7 w-7 @2xl:h-8 @2xl:w-8 rounded-full object-cover ring-2",
+                    isDark ? "ring-[#0D0D0D]" : "ring-[#F3F3F1]",
+                  )}
+                />
+              ))}
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "h-7 w-7 @2xl:h-8 @2xl:w-8 rounded-full bg-[#F97316] text-white inline-flex items-center justify-center ring-2",
+                  isDark ? "ring-[#0D0D0D]" : "ring-[#F3F3F1]",
+                )}
+              >
+                <Plus className="h-3.5 w-3.5 stroke-[2.4]" />
+              </span>
+            </span>{" "}
+            fashion is more than just{" "}
+            <span className="inline-block h-6 w-12 @2xl:h-7 @2xl:w-14 rounded-full overflow-hidden align-middle mx-1 bg-zinc-200 dark:bg-zinc-800">
+              <img
+                src="https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112597/14-1796112592617.jpg"
+                alt="Momento apparel detail"
+                className="h-full w-full object-cover object-center"
+              />
+            </span>{" "}
+            {"// clothing—it's an expression of who you are in every moment."}
+          </p>
+
+          {/* Bottom CTA & [Wear the Moment] Row */}
+          <div className="relative mt-6 w-full flex items-center justify-center">
+            <button
+              type="button"
+              className={cn(
+                "inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-[9.5px] font-medium tracking-[0.05em] uppercase transition-colors cursor-pointer",
+                isDark
+                  ? "border-white/25 text-white hover:bg-white hover:text-zinc-950"
+                  : "border-zinc-400/70 text-zinc-800 hover:bg-zinc-950 hover:text-white",
+              )}
+            >
+              <span>LEARN MORE</span>
+              <ArrowRight className="h-3 w-3" />
+            </button>
+
+            <span className="hidden @md:inline-block absolute right-4 @3xl:right-12 text-[10px] font-medium text-zinc-600 dark:text-zinc-400">
+              [Wear the Moment]
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 const MARVELLA_COLLECTION_IMAGES = {
   left: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112598/13-1796112592619.jpg",
   right: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112597/14-1796112592617.jpg",
@@ -1580,6 +1925,12 @@ function MarvellaHeroPreview({
 
       {/* Ultra-slow Infinite Right-to-Left Partner Logo Marquee */}
       <MarvellaPartnerMarquee
+        isDark={isDark}
+        prefersReducedMotion={prefersReducedMotion}
+      />
+
+      {/* Editorial Testimonial & Brand Statement */}
+      <MarvellaTestimonialSection
         isDark={isDark}
         prefersReducedMotion={prefersReducedMotion}
       />
