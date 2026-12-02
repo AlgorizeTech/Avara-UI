@@ -1625,29 +1625,37 @@ const MARVELLA_COLLECTION_ITEMS = [
     id: "everyday-essentials",
     title: "©Everyday Essentials",
     year: "2025",
-    description:
-      "Refined daily silhouettes designed for effortless layering, breathable comfort, and modern utility.",
+    descriptionLines: [
+      "Refined daily silhouettes designed for effortless",
+      "layering, breathable comfort, and modern utility.",
+    ],
   },
   {
     id: "statement-pieces",
     title: "©Statement Pieces",
     year: "2025",
-    description:
-      "Architectural cuts and bold proportions crafted to anchor your standout seasonal looks.",
+    descriptionLines: [
+      "Architectural cuts and bold proportions crafted",
+      "to anchor your standout seasonal looks.",
+    ],
   },
   {
     id: "timeless-classics",
     title: "©Timeless Classics",
     year: "2024",
-    description:
-      "Your go-to wardrobe staples, crafted for comfort and effortless style.",
+    descriptionLines: [
+      "Your go-to wardrobe staples, crafted for",
+      "comfort and effortless style.",
+    ],
   },
   {
     id: "seasonal-collections",
     title: "©Seasonal Collections",
     year: "2024",
-    description:
-      "Limited-run capsule drops blending technical fabrics with relaxed editorial tailoring.",
+    descriptionLines: [
+      "Limited-run capsule drops blending technical",
+      "fabrics with relaxed editorial tailoring.",
+    ],
   },
 ];
 
@@ -1835,24 +1843,58 @@ function MarvellaCollectionsSection({
                             ? undefined
                             : { height: 0, opacity: 0 }
                         }
-                        transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                        transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
                         className="overflow-hidden"
                       >
                         <div className="pb-5 pt-2 flex flex-col items-start gap-3">
                           <p className="m-0 text-[11.5px] leading-[1.55] text-zinc-600 dark:text-zinc-400">
-                            {item.description}
+                            {item.descriptionLines.map((line, lineIdx) => (
+                              <span key={line} className="block">
+                                <motion.span
+                                  initial={
+                                    prefersReducedMotion
+                                      ? false
+                                      : { y: 36, opacity: 0 }
+                                  }
+                                  animate={{ y: 0, opacity: 1 }}
+                                  transition={{
+                                    duration: 1.45,
+                                    delay: 0.12 + lineIdx * 0.24,
+                                    ease: [0.16, 1, 0.3, 1],
+                                  }}
+                                  className="block"
+                                >
+                                  {line}
+                                </motion.span>
+                              </span>
+                            ))}
                           </p>
                           <button
                             type="button"
                             className={cn(
-                              "inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-[10px] font-medium tracking-[0.05em] uppercase transition-colors cursor-pointer",
+                              "inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-[10px] font-medium tracking-[0.05em] uppercase transition-colors cursor-pointer overflow-hidden",
                               isDark
                                 ? "border-white/30 text-white hover:bg-white hover:text-zinc-950"
                                 : "border-zinc-400/80 text-zinc-800 hover:bg-zinc-950 hover:text-white",
                             )}
                           >
-                            <span>GET STARTED</span>
-                            <ArrowRight className="h-3.5 w-3.5" />
+                            <motion.span
+                              initial={
+                                prefersReducedMotion
+                                  ? false
+                                  : { x: -24, opacity: 0 }
+                              }
+                              animate={{ x: 0, opacity: 1 }}
+                              transition={{
+                                duration: 0.9,
+                                delay: 0.25,
+                                ease: [0.16, 1, 0.3, 1],
+                              }}
+                              className="inline-flex items-center gap-2"
+                            >
+                              <span>GET STARTED</span>
+                              <ArrowRight className="h-3.5 w-3.5" />
+                            </motion.span>
                           </button>
                         </div>
                       </motion.div>
@@ -2572,7 +2614,18 @@ function MarvellaFooter({
         <div className="flex flex-col @3xl:flex-row justify-between gap-10">
           {/* Left: Social Circles & Address/Contact */}
           <div className="max-w-[230px]">
-            <div className="flex items-center gap-2">
+            <motion.div
+              initial={prefersReducedMotion ? false : { y: 28, opacity: 0 }}
+              animate={
+                isFooterInView ? { y: 0, opacity: 1 } : { y: 28, opacity: 0 }
+              }
+              transition={{
+                duration: 1.25,
+                delay: 0.1,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              className="flex items-center gap-2"
+            >
               <a
                 href="#instagram"
                 onClick={(e) => e.preventDefault()}
@@ -2597,33 +2650,55 @@ function MarvellaFooter({
               >
                 <YouTubeOutlineGlyph className="h-3.5 w-3.5" />
               </a>
-            </div>
+            </motion.div>
 
             <div className="mt-6 space-y-3 text-[11.5px] leading-[1.55] text-zinc-300">
-              <p className="m-0">
+              <motion.p
+                initial={prefersReducedMotion ? false : { y: 28, opacity: 0 }}
+                animate={
+                  isFooterInView ? { y: 0, opacity: 1 } : { y: 28, opacity: 0 }
+                }
+                transition={{
+                  duration: 1.25,
+                  delay: 0.18,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                className="m-0"
+              >
                 9 Pearse Street, Kinsale,
                 <br />
                 Cork, China
-              </p>
-              <a
+              </motion.p>
+              <motion.a
                 href="mailto:info@marvella.com"
                 onClick={(e) => e.preventDefault()}
+                initial={prefersReducedMotion ? false : { y: 28, opacity: 0 }}
+                animate={
+                  isFooterInView ? { y: 0, opacity: 1 } : { y: 28, opacity: 0 }
+                }
+                transition={{
+                  duration: 1.25,
+                  delay: 0.26,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
                 className="block hover:text-white transition-colors"
               >
                 info@marvella.com
-              </a>
+              </motion.a>
               <motion.div
                 initial={
-                  prefersReducedMotion ? false : { opacity: 0, scale: 0.68 }
+                  prefersReducedMotion
+                    ? false
+                    : { y: 28, opacity: 0, scale: 0.68 }
                 }
                 animate={
                   isFooterInView
-                    ? { opacity: 1, scale: 1 }
-                    : { opacity: 0, scale: 0.68 }
+                    ? { y: 0, opacity: 1, scale: 1 }
+                    : { y: 28, opacity: 0, scale: 0.68 }
                 }
                 transition={{
                   duration: 1.35,
-                  delay: 0.15,
+                  delay: 0.34,
                   ease: [0.16, 1, 0.3, 1],
                 }}
                 style={{ transformOrigin: "center center" }}
@@ -2636,8 +2711,21 @@ function MarvellaFooter({
 
           {/* Right: MENU, SHOP, CART */}
           <div className="grid grid-cols-3 gap-8 @2xl:gap-14 @3xl:w-[52%]">
-            {MARVELLA_FOOTER_COLUMNS.map((col) => (
-              <div key={col.title}>
+            {MARVELLA_FOOTER_COLUMNS.map((col, colIdx) => (
+              <motion.div
+                key={col.title}
+                initial={prefersReducedMotion ? false : { x: 32, opacity: 0 }}
+                animate={
+                  isFooterInView
+                    ? { x: 0, opacity: 1 }
+                    : { x: 32, opacity: 0 }
+                }
+                transition={{
+                  duration: 1.25,
+                  delay: 0.15 + colIdx * 0.12,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+              >
                 <div className="text-[10.5px] font-medium tracking-[0.06em] uppercase text-white mb-2.5">
                   {col.title}
                 </div>
@@ -2654,7 +2742,7 @@ function MarvellaFooter({
                     </li>
                   ))}
                 </ul>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
