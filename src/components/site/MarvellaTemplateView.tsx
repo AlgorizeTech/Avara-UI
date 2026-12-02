@@ -451,6 +451,419 @@ function MarvellaCollectionsSection({
   );
 }
 
+const MARVELLA_LOOKBOOK_ITEMS = [
+  {
+    id: "ikigai-jacket-momento",
+    brand: "©ikigai -",
+    title: "jacket momento",
+    year: "2024",
+    tag: "[Other]",
+    image:
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112598/13-1796112592619.jpg",
+    alt: "Ikigai jacket momento look",
+  },
+  {
+    id: "marvella-cargo-utility",
+    brand: "©marvella -",
+    title: "cargo utility",
+    year: "2024",
+    tag: "[Other]",
+    image:
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112597/14-1796112592617.jpg",
+    alt: "Marvella cargo utility look",
+  },
+  {
+    id: "studio-relaxed-tee",
+    brand: "©studio -",
+    title: "relaxed tee",
+    year: "2025",
+    tag: "[Other]",
+    image:
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112598/13-1796112592619.jpg",
+    alt: "Studio relaxed tee look",
+  },
+  {
+    id: "ikigai-utility-vest",
+    brand: "©ikigai -",
+    title: "utility vest",
+    year: "2025",
+    tag: "[Other]",
+    image:
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112597/14-1796112592617.jpg",
+    alt: "Ikigai utility vest look",
+  },
+  {
+    id: "marvella-street-parka",
+    brand: "©marvella -",
+    title: "street parka",
+    year: "2024",
+    tag: "[Other]",
+    image:
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112598/13-1796112592619.jpg",
+    alt: "Marvella street parka look",
+  },
+  {
+    id: "studio-urban-drape",
+    brand: "©studio -",
+    title: "urban drape",
+    year: "2025",
+    tag: "[Other]",
+    image:
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112597/14-1796112592617.jpg",
+    alt: "Studio urban drape look",
+  },
+];
+
+function MarvellaLookbookCarouselSection({
+  isDark,
+  prefersReducedMotion,
+}: {
+  isDark: boolean;
+  prefersReducedMotion: boolean | null;
+}) {
+  const sectionRef = useRef<HTMLElement>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isExpanded, setIsExpanded] = useState(false);
+  const [visibleCount, setVisibleCount] = useState<1 | 2 | 4>(4);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+
+    const updateVisibleCount = (width: number) => {
+      if (width < 520) {
+        setVisibleCount(1);
+      } else if (width < 768) {
+        setVisibleCount(2);
+      } else {
+        setVisibleCount(4);
+      }
+    };
+
+    updateVisibleCount(el.clientWidth);
+
+    const observer = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        updateVisibleCount(entry.contentRect.width);
+      }
+    });
+    observer.observe(el);
+
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+
+    const findScrollParent = (node: HTMLElement | null): HTMLElement | Window => {
+      let current = node?.parentElement ?? null;
+      while (current) {
+        const style = window.getComputedStyle(current);
+        if (/(auto|scroll)/.test(style.overflowY)) {
+          return current;
+        }
+        current = current.parentElement;
+      }
+      return window;
+    };
+
+    const scrollParent = findScrollParent(el);
+
+    const updateScrollState = () => {
+      const rect = el.getBoundingClientRect();
+      const viewportTop =
+        scrollParent === window
+          ? 0
+          : (scrollParent as HTMLElement).getBoundingClientRect().top;
+      const viewportHeight =
+        scrollParent === window
+          ? window.innerHeight
+          : (scrollParent as HTMLElement).clientHeight;
+
+      const relativeTop = rect.top - viewportTop;
+      const triggerPoint = viewportHeight * 0.42;
+      setIsExpanded(relativeTop <= triggerPoint);
+    };
+
+    updateScrollState();
+    scrollParent.addEventListener("scroll", updateScrollState, { passive: true });
+    window.addEventListener("resize", updateScrollState, { passive: true });
+
+    return () => {
+      scrollParent.removeEventListener("scroll", updateScrollState);
+      window.removeEventListener("resize", updateScrollState);
+    };
+  }, []);
+
+  const visibleItems = Array.from({ length: visibleCount }, (_, offset) => {
+    return MARVELLA_LOOKBOOK_ITEMS[
+      (activeIndex + offset) % MARVELLA_LOOKBOOK_ITEMS.length
+    ];
+  });
+
+  const progressPercent =
+    ((activeIndex + 1) / MARVELLA_LOOKBOOK_ITEMS.length) * 100;
+
+  const handleNext = () => {
+    setActiveIndex((prev) => (prev + 1) % MARVELLA_LOOKBOOK_ITEMS.length);
+  };
+
+  const staggerOffset = visibleCount === 2 ? 52 : visibleCount === 4 ? 64 : 0;
+
+  return (
+    <section
+      ref={sectionRef}
+      aria-label="Marvella Lookbook Carousel"
+      className={cn(
+        "not-prose relative w-full overflow-hidden transition-colors duration-300",
+        isDark ? "bg-[#090909] text-zinc-100" : "bg-white text-zinc-950",
+      )}
+    >
+      <div className="relative z-10 mx-auto w-full max-w-[1020px] px-5 py-12 @md:px-8 @2xl:py-20 @4xl:px-10">
+        {/* Asymmetric Rounded-Chamfer SVG ClipPath for Lookbook Cards */}
+        <svg width="0" height="0" aria-hidden="true" className="absolute">
+          <defs>
+            <clipPath id="marvella-lookbook-card" clipPathUnits="objectBoundingBox">
+              <path d="M 0.34,0 L 0.88,0 Q 1,0 1,0.12 L 1,0.68 Q 1,0.76 0.95,0.82 L 0.80,0.96 Q 0.74,1 0.65,1 L 0.12,1 Q 0,1 0,0.88 L 0,0.38 Q 0,0.30 0.06,0.23 L 0.23,0.05 Q 0.28,0 0.34,0 Z" />
+            </clipPath>
+          </defs>
+        </svg>
+
+        {/* Mobile Header Row when 1 card is visible & scrolled */}
+        <AnimatePresence>
+          {visibleCount === 1 && isExpanded && (
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 4 }}
+              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+              className="mb-4 flex items-center justify-between"
+            >
+              <span
+                className={cn(
+                  "text-[11px] font-medium tracking-tight",
+                  isDark ? "text-zinc-300" : "text-zinc-700",
+                )}
+              >
+                {visibleItems[0].tag}
+              </span>
+              <button
+                type="button"
+                onClick={handleNext}
+                aria-label={`Explore ${visibleItems[0].brand} ${visibleItems[0].title}`}
+                className="h-7 w-7 rounded-full bg-[#F97316] text-white flex items-center justify-center shadow-sm hover:scale-105 transition-transform cursor-pointer"
+              >
+                <Plus className="h-3.5 w-3.5 stroke-[2.2]" />
+              </button>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* Responsive Single-Row Editorial Track (1 on mobile, 2 on md, 4 on desktop) */}
+        <div
+          className={cn(
+            "relative grid gap-4 @2xl:gap-5 items-start",
+            visibleCount === 1 && "grid-cols-1",
+            visibleCount === 2 && "grid-cols-2",
+            visibleCount === 4 && "grid-cols-4",
+          )}
+        >
+          <AnimatePresence mode="popLayout" initial={false}>
+            {visibleItems.map((item, idx) => {
+              const isFirst = idx === 0;
+              const isSecond = idx === 1;
+
+              return (
+                <motion.div
+                  key={item.id}
+                  layout={!prefersReducedMotion}
+                  initial={
+                    prefersReducedMotion ? false : { opacity: 0, x: 90 }
+                  }
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={
+                    prefersReducedMotion
+                      ? { opacity: 0 }
+                      : { opacity: 0, x: -90 }
+                  }
+                  transition={{
+                    duration: 0.55,
+                    ease: [0.16, 1, 0.3, 1],
+                    layout: { duration: 0.55, ease: [0.16, 1, 0.3, 1] },
+                  }}
+                  className="relative flex flex-col"
+                >
+                  {/* [Other] + Orange + above 2nd card when scrolled (md & desktop) */}
+                  <AnimatePresence>
+                    {isSecond && isExpanded && visibleCount >= 2 && (
+                      <motion.div
+                        initial={
+                          prefersReducedMotion
+                            ? false
+                            : { opacity: 0, y: 10 }
+                        }
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={
+                          prefersReducedMotion
+                            ? { opacity: 0 }
+                            : { opacity: 0, y: 6 }
+                        }
+                        transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                        className="pointer-events-auto absolute top-0 left-0 z-20 flex flex-col items-start gap-2"
+                      >
+                        <span
+                          className={cn(
+                            "text-[11px] font-medium tracking-tight",
+                            isDark ? "text-zinc-300" : "text-zinc-700",
+                          )}
+                        >
+                          {item.tag}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={handleNext}
+                          aria-label={`Explore ${item.brand} ${item.title}`}
+                          className="h-7 w-7 rounded-full bg-[#F97316] text-white flex items-center justify-center shadow-sm hover:scale-105 transition-transform cursor-pointer"
+                        >
+                          <Plus className="h-3.5 w-3.5 stroke-[2.2]" />
+                        </button>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+
+                  {/* Chamfered Card Image (2nd card steps down on scroll for md/desktop) */}
+                  <motion.div
+                    animate={{
+                      y: isSecond && isExpanded ? staggerOffset : 0,
+                    }}
+                    transition={
+                      prefersReducedMotion
+                        ? { duration: 0 }
+                        : { duration: 0.6, ease: [0.16, 1, 0.3, 1] }
+                    }
+                    className="relative w-full"
+                  >
+                    <div
+                      style={{
+                        clipPath: "url(#marvella-lookbook-card)",
+                      }}
+                      className={cn(
+                        "w-full overflow-hidden",
+                        isDark ? "bg-zinc-900" : "bg-[#E9ECEE]",
+                      )}
+                    >
+                      <img
+                        src={item.image}
+                        alt={item.alt}
+                        className={cn(
+                          "w-full object-cover object-top transition-transform duration-500 hover:scale-[1.03]",
+                          visibleCount === 1
+                            ? "h-[280px]"
+                            : visibleCount === 2
+                              ? "h-[240px]"
+                              : "h-[268px]",
+                        )}
+                      />
+                    </div>
+
+                    {/* Title & Year below 1st card when scrolled */}
+                    <AnimatePresence>
+                      {isFirst && isExpanded && (
+                        <motion.div
+                          initial={
+                            prefersReducedMotion
+                              ? false
+                              : { opacity: 0, y: -6 }
+                          }
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={
+                            prefersReducedMotion
+                              ? { opacity: 0 }
+                              : { opacity: 0, y: -4 }
+                          }
+                          transition={{
+                            duration: 0.4,
+                            ease: [0.16, 1, 0.3, 1],
+                          }}
+                          className="mt-3.5 flex items-start justify-between gap-2 pr-1"
+                        >
+                          <div
+                            className={cn(
+                              "text-[15px] @2xl:text-[16px] font-medium leading-[1.18] tracking-[-0.02em]",
+                              isDark ? "text-white" : "text-zinc-950",
+                            )}
+                          >
+                            <div>{item.brand}</div>
+                            <div>{item.title}</div>
+                          </div>
+                          <span className="pt-0.5 text-[10px] font-normal text-zinc-400">
+                            {item.year}
+                          </span>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </motion.div>
+                </motion.div>
+              );
+            })}
+          </AnimatePresence>
+        </div>
+
+        {/* Bottom Progress Bar & Next Pill Button */}
+        <div
+          className={cn(
+            "relative z-20 flex items-center w-full transition-[margin] duration-500",
+            visibleCount === 4 && "w-[calc(50%-10px)] ml-auto",
+            visibleCount === 1
+              ? "mt-8"
+              : visibleCount === 2
+                ? isExpanded
+                  ? "mt-20"
+                  : "mt-10"
+                : isExpanded
+                  ? "mt-8"
+                  : "mt-12",
+          )}
+        >
+          <div
+            className={cn(
+              "relative h-[1.5px] w-full overflow-hidden",
+              isDark ? "bg-white/15" : "bg-zinc-200",
+            )}
+          >
+            <motion.div
+              className={cn(
+                "absolute inset-y-0 left-0",
+                isDark ? "bg-white" : "bg-zinc-900",
+              )}
+              animate={{ width: `${progressPercent}%` }}
+              transition={
+                prefersReducedMotion
+                  ? { duration: 0 }
+                  : { duration: 0.45, ease: [0.16, 1, 0.3, 1] }
+              }
+            />
+          </div>
+
+          <button
+            type="button"
+            onClick={handleNext}
+            className={cn(
+              "absolute left-1/2 -translate-x-1/2 rounded-full border px-4 py-1 text-[11px] font-medium shadow-[0_1px_4px_rgba(0,0,0,0.04)] transition-colors cursor-pointer",
+              isDark
+                ? "border-white/15 bg-zinc-900 text-zinc-200 hover:bg-zinc-800"
+                : "border-zinc-200 bg-white text-zinc-800 hover:bg-zinc-50",
+            )}
+          >
+            Next
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function FourPointStarGlyph({ className }: { className?: string }) {
   return (
     <svg
@@ -1167,6 +1580,12 @@ function MarvellaHeroPreview({
 
       {/* Ultra-slow Infinite Right-to-Left Partner Logo Marquee */}
       <MarvellaPartnerMarquee
+        isDark={isDark}
+        prefersReducedMotion={prefersReducedMotion}
+      />
+
+      {/* Editorial Lookbook Carousel */}
+      <MarvellaLookbookCarouselSection
         isDark={isDark}
         prefersReducedMotion={prefersReducedMotion}
       />
