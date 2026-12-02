@@ -1060,6 +1060,11 @@
           "target": "components/custom/ui/button-variants.ts"
         },
         {
+          "path": "src/lib/accent.ts",
+          "type": "registry:component",
+          "target": "lib/accent.ts"
+        },
+        {
           "path": "src/lib/animate.ts",
           "type": "registry:component",
           "target": "lib/animate.ts"
