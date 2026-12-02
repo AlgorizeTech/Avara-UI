@@ -84,7 +84,7 @@ function PairedWithChat({ accent }: { accent: string }) {
       />
       {/* p-1.5 leaves room for the active bubble's 4px ring — a scroll
           container clips anything outside its padding box. */}
-      <div className="flex h-72 min-w-0 flex-1 flex-col gap-2 overflow-y-auto p-1.5 [scrollbar-width:thin]">
+      <div className="flex h-88 min-w-0 flex-1 flex-col gap-2 overflow-y-auto p-1.5 [scrollbar-width:thin]">
         {CONVERSATION.map((m) => (
           <div
             key={m.id}
