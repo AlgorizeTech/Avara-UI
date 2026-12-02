@@ -527,9 +527,9 @@ export const META: Record<string, ItemMeta> = {
   },
   "color-picker": {
     description:
-      "An interactive 360° Color Spectrum Wheel and Color Palette component featuring 2D color picking, lightness & alpha sliders, format toggles (HEX, RGB, HSL), one-click copy, and EyeDropper API support.",
+      "A short pill that blurs open into a colour picker, in three styles: a studio (saturation area, hue and opacity sliders, typed value, presets and recents), a tone palette grid and a CSS gradient editor with draggable stops.",
     categories: ["forms", "utilities"],
-    docs: "Named export: ColorPicker. Pass `value` and `onChange`. Set `variant` to 'standalone' for full card or 'popover' for trigger dropdown. Supports `showPresets`, `showAlpha`, and `showEyeDropper`.",
+    docs: "Named export: ColorPicker. `variant` is 'studio' (default), 'palette' or 'gradient'. Pass `value` and `onChange` with a colour string in `format` ('hex', 'rgb' or 'hsl'), or a CSS gradient string for 'gradient'. The panel grows in the page flow; set it with `open` / `defaultOpen` / `onOpenChange`. Studio also takes `swatches` and `showAlpha`; `showEyeDropper` applies to studio and palette.",
   },
   piano: {
     description:

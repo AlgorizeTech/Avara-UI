@@ -6,7 +6,7 @@ url: https://avaraui.com/docs/nextjs/design-components-folder
 
 # Shadcn Components Folder
 
-An animated folder (`DesignComponentsFolder`) that fans out eight component preview cards, plus `DesignFolderCards`, the same folder holding Folder's skeleton cards that pop up on hover, built with Tailwind CSS and CSS transitions.
+An animated folder (`DesignComponentsFolder`) that fans out eight component preview cards, plus `DesignFolderCards`, the same folder with a photo on each card, built with Tailwind CSS and CSS transitions.
 
 ## Installation
 
@@ -25,7 +25,7 @@ npx shadcn@latest add @avara-ui/design-folder-cards
 
 ### Folder cards
 
-Hover, focus or tap the folder to pop the cards up.
+The cards fan out of the folder once it scrolls into view, then retract one at a time. Hover lifts a card.
 
 ```tsx
 import { DesignFolderCards } from "@/components/custom/blocks/DesignFolderCards";
@@ -37,17 +37,17 @@ export default function Showcase() {
 
 ## About Shadcn Components Folder
 
-**What it is.** `DesignComponentsFolder` fans eight mini previews (Calendar, Data Table, Map, Breadcrumb, Dock, File Upload, Network Graph, Navbar) out of a folder, and each card links to its docs page. `DesignFolderCards` is the same folder holding five of Folder's skeleton cards, which pop up into an arc on hover, focus or tap.
+**What it is.** `DesignComponentsFolder` fans eight mini previews (Calendar, Data Table, Map, Breadcrumb, Dock, File Upload, Network Graph, Navbar) out of a folder, and each card links to its docs page. `DesignFolderCards` is the same folder and motion with a photo on each of the eight cards instead.
 
-**How it is built.** Tailwind CSS and CSS transitions drawn from spring curves, with no animation library; the only npm dependency is `lucide-react` (`DesignFolderCards` also installs `folder` for its cards, and GSAP with it). The fan-out starts when an `IntersectionObserver` sees the folder, and the accent follows `--primary` or the `color` you pass.
+**How it is built.** Tailwind CSS and CSS transitions drawn from spring curves, with no animation library; the only npm dependency is `lucide-react`. The fan-out starts when an `IntersectionObserver` sees the folder, and the accent follows `--primary` or the `color` you pass.
 
-**When to use it.** Use `DesignComponentsFolder` as a landing-page or docs-home showcase of your component library. Use `DesignFolderCards` when you want the cards to open on hover instead of linking to pages. For general file/photo folders, use [Folder](https://avaraui.com/docs/nextjs/folder).
+**When to use it.** Use `DesignComponentsFolder` as a landing-page or docs-home showcase of your component library. Use `DesignFolderCards` when you want the same motion with your own photos instead of component previews. For general file/photo folders, use [Folder](https://avaraui.com/docs/nextjs/folder).
 
 ## For AI agents
 
 **When to use**
 
-- Interactive component-showcase folder (`DesignComponentsFolder`) or the same folder with Folder's skeleton cards that pop up on hover (`DesignFolderCards`)
+- Interactive component-showcase folder (`DesignComponentsFolder`) or the same folder with a photo on each card (`DesignFolderCards`)
 
 **When not to use**
 
@@ -57,7 +57,7 @@ export default function Showcase() {
 
 - `DesignComponentsFolder` installs via `design-components-folder`; `DesignFolderCards` installs via `design-folder-cards`
 - Leave `color` unset to inherit the active `--primary` theme token
-- The eight cards and the "Design Components" wordmark are fixed; `DesignFolderCards` takes only `color` and `className`
+- The eight cards and the "Design Components" wordmark are fixed; `DesignFolderCards` takes `images` (up to eight URLs), `imageComponent`, `color` and `className`
 - Card links point at `/docs/nextjs/<slug>`: pass `disableLinks` or your own `linkComponent` in an app that has no such routes
 
 ## Props Reference
@@ -70,6 +70,8 @@ export default function Showcase() {
 | `DesignComponentsFolder` | `className` | `string` | `undefined` | Merged onto the outer section for layout overrides. |
 | `DesignFolderCards` | `color` | `string` | `undefined` | Same accent resolution as the hub — a preset name, a CSS color, or unset to inherit the theme. |
 | `DesignFolderCards` | `className` | `string` | `undefined` | Merged onto the outer section for layout overrides. |
+| `DesignFolderCards` | `images` | `string[]` | `eight sample photos` | Image URLs for the cards, in the order they come out. Fewer than eight repeat from the start. |
+| `DesignFolderCards` | `imageComponent` | `React.ElementType` | `"img"` | Element used for the card images, for example a wrapper around `next/image`. |
 
 ## Works with other components
 
@@ -89,7 +91,7 @@ Not through props. The eight cards are written into `DesignComponentsFolder` and
 
 ## What is the difference between DesignComponentsFolder and DesignFolderCards?
 
-`DesignComponentsFolder` is the full scene: eight preview cards fan out and retract around a solid folder. `DesignFolderCards` is the same folder holding five of Folder's skeleton cards, which pop up into an arc on hover, focus or tap instead of linking to pages. They share one scene and install separately as `design-components-folder` and `design-folder-cards`.
+`DesignComponentsFolder` is the full scene: eight preview cards fan out and retract around a solid folder. `DesignFolderCards` is the same folder with the same motion, but each card is a photo you pass in `images` instead of a component preview that links to a page. They share one scene and install separately as `design-components-folder` and `design-folder-cards`.
 
 ## When does the DesignComponentsFolder animation play?
 
