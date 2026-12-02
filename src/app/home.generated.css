@@ -75,7 +75,7 @@
 @source "../components/custom/blocks/DataMapsBlock.tsx";
 @source "../components/custom/blocks/DatePickerBlock.tsx";
 @source "../components/custom/blocks/DesignComponentsFolder.tsx";
-@source "../components/custom/blocks/DesignFolderBox.tsx";
+@source "../components/custom/blocks/DesignFolderCards.tsx";
 @source "../components/custom/blocks/DesignFolderScene.tsx";
 @source "../components/custom/blocks/DesignsToolkitBlock.tsx";
 @source "../components/custom/blocks/DialogBlock.tsx";
@@ -438,7 +438,7 @@
 @source "../preview/demos/data-table-soft-demo.tsx";
 @source "../preview/demos/date-picker-demo.tsx";
 @source "../preview/demos/design-components-folder-demo.tsx";
-@source "../preview/demos/design-folder-box-demo.tsx";
+@source "../preview/demos/design-folder-cards-demo.tsx";
 @source "../preview/demos/designs-toolkit-demo.tsx";
 @source "../preview/demos/dialog-demo.tsx";
 @source "../preview/demos/dock-demo.tsx";

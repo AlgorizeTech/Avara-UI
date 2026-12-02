@@ -113,7 +113,6 @@ export const pageVariants: PageVariants[] = [
   chat,
   calendar,
   colorPicker,
-  colorPicker,
   email,
   aiChat,
   dataMaps,
