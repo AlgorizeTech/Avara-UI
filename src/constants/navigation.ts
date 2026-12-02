@@ -216,7 +216,6 @@ const rawNavigation: NavigationItem[] = [
       { label: "Copy Button", slug: "copy-button" },
       { label: "Counter", slug: "counter" },
       { label: "Cursor Animation", slug: "cursor-animation" },
-      { label: "Curved Carousel", slug: "curved-carousel" },
       { label: "Custom Code Block", slug: "custom-code-block" },
       { label: "Data Grid", slug: "data-grid" },
       { label: "Data Maps", slug: "data-maps" },
@@ -389,7 +388,6 @@ const rawNavigation: NavigationItem[] = [
         keywords: ["social", "share", "follow", "github", "linkedin", "x", "twitter", "instagram", "youtube", "brand icons"],
       },
       { label: "Sonner", slug: "sonner" },
-      { label: "Squircle Carousel", slug: "squircle-carousel" },
       {
         label: "Split-Flap Display",
         slug: "split-flap",

@@ -2754,6 +2754,19 @@ button {
         cover calc(var(--reveal-i, 0) * 3%)
         cover calc(36% + var(--reveal-i, 0) * 3%);
     }
+
+    /* Small screens: the percentages above grow with the element, so a tall
+       one (the agent walkthrough, ~1000px on a phone) stayed blurred while it
+       already filled the screen. Cap the reveal at ~300px of scrolling, which is
+       what a short element gets anyway, so it is sharp once its top is in. */
+    @media (max-width: 767px) {
+      .reveal,
+      .reveal[data-armed]:not([data-inview]) {
+        animation-range:
+          cover calc(var(--reveal-i, 0) * 24px)
+          cover calc(300px + var(--reveal-i, 0) * 24px);
+      }
+    }
   }
 }
 
