@@ -29,11 +29,11 @@ export function DesignComponentsFolder({
             {/* Card 0: Calendar (calendar.tsx) -> Indigo/Purple Tint */}
             <div
               {...cardMotion(0)}
-              className="absolute rounded-2xl overflow-hidden shadow-2xl border border-indigo-500/30 cursor-pointer group bg-gradient-to-br from-indigo-500/10 via-card to-purple-500/10 p-4 flex flex-col justify-between"
+              className="absolute rounded-2xl overflow-hidden shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] cursor-pointer group bg-card p-4 flex flex-col justify-between"
             >
               <Link href={disableLinks ? "#" : "/docs/nextjs/calendar"} onClick={disableLinks ? (e: React.MouseEvent) => e.preventDefault() : undefined} className="w-full h-full flex flex-col justify-between">
                 {/* Top: Miniature Illustration Container */}
-                <div className="w-full flex-1 rounded-xl border border-indigo-500/20 bg-background/80 p-2.5 flex flex-col justify-between overflow-hidden relative mb-2 group-hover:border-indigo-500/60 transition-colors">
+                <div className="w-full flex-1 rounded-xl bg-[#F7F7F6] dark:bg-background/50 p-2.5 flex flex-col justify-between overflow-hidden relative mb-2">
                   <div className="flex items-center justify-between border-b border-border/50 pb-1.5 mb-1.5 shrink-0">
                     <div className="flex items-center gap-1">
                       <span className="size-1.5 rounded-full bg-rose-500/80 inline-block" />
@@ -96,11 +96,11 @@ export function DesignComponentsFolder({
             {/* Card 1: Data Table (data-table.tsx) -> Emerald/Teal Tint */}
             <div
               {...cardMotion(1)}
-              className="absolute rounded-2xl overflow-hidden shadow-2xl border border-emerald-500/30 cursor-pointer group bg-gradient-to-br from-emerald-500/10 via-card to-teal-500/10 p-4 flex flex-col justify-between"
+              className="absolute rounded-2xl overflow-hidden shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] cursor-pointer group bg-card p-4 flex flex-col justify-between"
             >
               <Link href={disableLinks ? "#" : "/docs/nextjs/data-table"} onClick={disableLinks ? (e: React.MouseEvent) => e.preventDefault() : undefined} className="w-full h-full flex flex-col justify-between">
                 {/* Top: Miniature Illustration Container */}
-                <div className="w-full flex-1 rounded-xl border border-emerald-500/20 bg-background/80 p-2.5 flex flex-col justify-between overflow-hidden relative mb-2 group-hover:border-emerald-500/60 transition-colors">
+                <div className="w-full flex-1 rounded-xl bg-[#F7F7F6] dark:bg-background/50 p-2.5 flex flex-col justify-between overflow-hidden relative mb-2">
                   <div className="flex items-center justify-between border-b border-border/50 pb-1.5 mb-1.5 shrink-0">
                     <div className="flex items-center gap-1">
                       <span className="size-1.5 rounded-full bg-rose-500/80 inline-block" />
@@ -152,11 +152,11 @@ export function DesignComponentsFolder({
             {/* Card 2: Map (fleet-tracker.tsx) -> Blue/Sky Tint */}
             <div
               {...cardMotion(2)}
-              className="absolute rounded-2xl overflow-hidden shadow-2xl border border-sky-500/30 cursor-pointer group bg-gradient-to-br from-sky-500/10 via-card to-blue-500/10 p-4 flex flex-col justify-between"
+              className="absolute rounded-2xl overflow-hidden shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] cursor-pointer group bg-card p-4 flex flex-col justify-between"
             >
               <Link href={disableLinks ? "#" : "/docs/nextjs/fleet-tracker"} onClick={disableLinks ? (e: React.MouseEvent) => e.preventDefault() : undefined} className="w-full h-full flex flex-col justify-between">
                 {/* Top: Miniature Illustration Container */}
-                <div className="w-full flex-1 rounded-xl border border-sky-500/20 bg-background/80 p-2.5 flex flex-col justify-between overflow-hidden relative mb-2 group-hover:border-sky-500/60 transition-colors">
+                <div className="w-full flex-1 rounded-xl bg-[#F7F7F6] dark:bg-background/50 p-2.5 flex flex-col justify-between overflow-hidden relative mb-2">
                   <div className="flex items-center justify-between border-b border-border/50 pb-1.5 mb-1.5 shrink-0">
                     <div className="flex items-center gap-1">
                       <span className="size-1.5 rounded-full bg-rose-500/80 inline-block" />
@@ -201,11 +201,11 @@ export function DesignComponentsFolder({
             {/* Card 3: Breadcrumb (breadcrumb.tsx) -> Violet/Fuchsia Tint */}
             <div
               {...cardMotion(3)}
-              className="absolute rounded-2xl overflow-hidden shadow-2xl border border-violet-500/30 cursor-pointer group bg-gradient-to-br from-violet-500/10 via-card to-fuchsia-500/10 p-4 flex flex-col justify-between"
+              className="absolute rounded-2xl overflow-hidden shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] cursor-pointer group bg-card p-4 flex flex-col justify-between"
             >
               <Link href={disableLinks ? "#" : "/docs/nextjs/breadcrumb"} onClick={disableLinks ? (e: React.MouseEvent) => e.preventDefault() : undefined} className="w-full h-full flex flex-col justify-between">
                 {/* Top: Miniature Illustration Container */}
-                <div className="w-full flex-1 rounded-xl border border-violet-500/20 bg-background/80 p-2.5 flex flex-col justify-between overflow-hidden relative mb-2 group-hover:border-violet-500/60 transition-colors">
+                <div className="w-full flex-1 rounded-xl bg-[#F7F7F6] dark:bg-background/50 p-2.5 flex flex-col justify-between overflow-hidden relative mb-2">
                   <div className="flex items-center justify-between border-b border-border/50 pb-1.5 mb-1.5 shrink-0">
                     <div className="flex items-center gap-1">
                       <span className="size-1.5 rounded-full bg-rose-500/80 inline-block" />
@@ -247,11 +247,11 @@ export function DesignComponentsFolder({
             {/* Card 4: Dock (dock.tsx) -> Amber/Orange Tint */}
             <div
               {...cardMotion(4)}
-              className="absolute rounded-2xl overflow-hidden shadow-2xl border border-amber-500/30 cursor-pointer group bg-gradient-to-br from-amber-500/10 via-card to-orange-500/10 p-4 flex flex-col justify-between"
+              className="absolute rounded-2xl overflow-hidden shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] cursor-pointer group bg-card p-4 flex flex-col justify-between"
             >
               <Link href={disableLinks ? "#" : "/docs/nextjs/dock"} onClick={disableLinks ? (e: React.MouseEvent) => e.preventDefault() : undefined} className="w-full h-full flex flex-col justify-between">
                 {/* Top: Miniature Illustration Container */}
-                <div className="w-full flex-1 rounded-xl border border-amber-500/20 bg-background/80 p-2.5 flex flex-col justify-between overflow-hidden relative mb-2 group-hover:border-amber-500/60 transition-colors">
+                <div className="w-full flex-1 rounded-xl bg-[#F7F7F6] dark:bg-background/50 p-2.5 flex flex-col justify-between overflow-hidden relative mb-2">
                   <div className="flex items-center justify-between border-b border-border/50 pb-1.5 mb-1.5 shrink-0">
                     <div className="flex items-center gap-1">
                       <span className="size-1.5 rounded-full bg-rose-500/80 inline-block" />
@@ -296,11 +296,11 @@ export function DesignComponentsFolder({
             {/* Card 5: File Upload (file-upload.tsx) -> Rose/Pink Tint */}
             <div
               {...cardMotion(5)}
-              className="absolute rounded-2xl overflow-hidden shadow-2xl border border-rose-500/30 cursor-pointer group bg-gradient-to-br from-rose-500/10 via-card to-pink-500/10 p-4 flex flex-col justify-between"
+              className="absolute rounded-2xl overflow-hidden shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] cursor-pointer group bg-card p-4 flex flex-col justify-between"
             >
               <Link href={disableLinks ? "#" : "/docs/nextjs/file-upload"} onClick={disableLinks ? (e: React.MouseEvent) => e.preventDefault() : undefined} className="w-full h-full flex flex-col justify-between">
                 {/* Top: Miniature Illustration Container */}
-                <div className="w-full flex-1 rounded-xl border border-rose-500/20 bg-background/80 p-2.5 flex flex-col justify-between overflow-hidden relative mb-2 group-hover:border-rose-500/60 transition-colors">
+                <div className="w-full flex-1 rounded-xl bg-[#F7F7F6] dark:bg-background/50 p-2.5 flex flex-col justify-between overflow-hidden relative mb-2">
                   <div className="flex items-center justify-between border-b border-border/50 pb-1.5 mb-1.5 shrink-0">
                     <div className="flex items-center gap-1">
                       <span className="size-1.5 rounded-full bg-rose-500/80 inline-block" />
@@ -337,11 +337,11 @@ export function DesignComponentsFolder({
             {/* Card 6: Network Graph (network-graph.tsx) -> Cyan/Blue Tint */}
             <div
               {...cardMotion(6)}
-              className="absolute rounded-2xl overflow-hidden shadow-2xl border border-cyan-500/30 cursor-pointer group bg-gradient-to-br from-cyan-500/10 via-card to-blue-500/10 p-4 flex flex-col justify-between"
+              className="absolute rounded-2xl overflow-hidden shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] cursor-pointer group bg-card p-4 flex flex-col justify-between"
             >
               <Link href={disableLinks ? "#" : "/docs/nextjs/network-graph"} onClick={disableLinks ? (e: React.MouseEvent) => e.preventDefault() : undefined} className="w-full h-full flex flex-col justify-between">
                 {/* Top: Miniature Illustration Container */}
-                <div className="w-full flex-1 rounded-xl border border-cyan-500/20 bg-background/80 p-2.5 flex flex-col justify-between overflow-hidden relative mb-2 group-hover:border-cyan-500/60 transition-colors">
+                <div className="w-full flex-1 rounded-xl bg-[#F7F7F6] dark:bg-background/50 p-2.5 flex flex-col justify-between overflow-hidden relative mb-2">
                   <div className="flex items-center justify-between border-b border-border/50 pb-1.5 mb-1.5 shrink-0">
                     <div className="flex items-center gap-1">
                       <span className="size-1.5 rounded-full bg-rose-500/80 inline-block" />
@@ -385,11 +385,11 @@ export function DesignComponentsFolder({
             {/* Card 7: Navbar (navbar.tsx) -> Purple/Primary Tint */}
             <div
               {...cardMotion(7)}
-              className="absolute rounded-2xl overflow-hidden shadow-2xl border border-purple-500/30 cursor-pointer group bg-gradient-to-br from-purple-500/10 via-card to-indigo-500/10 p-4 flex flex-col justify-between"
+              className="absolute rounded-2xl overflow-hidden shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] cursor-pointer group bg-card p-4 flex flex-col justify-between"
             >
               <Link href={disableLinks ? "#" : "/docs/nextjs/navbar"} onClick={disableLinks ? (e: React.MouseEvent) => e.preventDefault() : undefined} className="w-full h-full flex flex-col justify-between">
                 {/* Top: Miniature Illustration Container */}
-                <div className="w-full flex-1 rounded-xl border border-purple-500/20 bg-background/80 p-2.5 flex flex-col justify-between overflow-hidden relative mb-2 group-hover:border-purple-500/60 transition-colors">
+                <div className="w-full flex-1 rounded-xl bg-[#F7F7F6] dark:bg-background/50 p-2.5 flex flex-col justify-between overflow-hidden relative mb-2">
                   <div className="flex items-center justify-between border-b border-border/50 pb-1.5 mb-1.5 shrink-0">
                     <div className="flex items-center gap-1">
                       <span className="size-1.5 rounded-full bg-rose-500/80 inline-block" />

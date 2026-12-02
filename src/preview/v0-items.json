@@ -278,15 +278,9 @@
     "palette": "Color Picker — Palette",
     "gradient": "Color Picker — Gradient"
   },
-  "command": {
-    "groups-separators-shortcuts": "Command — Groups, separators & shortcuts",
-    "command-dialog": "Command — Command dialog",
-    "external-filtering": "Command — External filtering"
-  },
   "command-palette": {
     "linear": "Command Palette — Linear",
     "nested": "Command Palette — Nested",
-    "inline": "Command Palette — Inline",
     "ask-ai": "Command Palette — Ask AI"
   },
   "component-wall": {
@@ -393,8 +387,8 @@
     "folder-cards": "Design Folder Cards — Folder cards"
   },
   "designs-toolkit": {
-    "pinned-toolkit-corkboard": "Designs Toolkit — Pinned toolkit corkboard",
     "winding-roadmap-pathway": "Designs Toolkit — Winding Roadmap Pathway",
+    "pinned-toolkit-corkboard": "Designs Toolkit — Pinned toolkit corkboard",
     "clean-grid-without-dashed-lines": "Designs Toolkit — Clean Grid (Without Dashed Lines)"
   },
   "dialog": {

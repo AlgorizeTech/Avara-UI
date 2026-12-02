@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-02T07:32:13.369Z",
-  "totalFiles": 353,
+  "generatedAt": "2026-12-02T08:26:50.896Z",
+  "totalFiles": 351,
   "files": [
     {
       "name": "docs",
@@ -223,12 +223,6 @@
       "path": "/docs-md/nextjs-color-picker.md",
       "url": "/docs/nextjs/color-picker",
       "originalMdx": "[framework]\\color-picker\\page.mdx"
-    },
-    {
-      "name": "nextjs/command",
-      "path": "/docs-md/nextjs-command.md",
-      "url": "/docs/nextjs/command",
-      "originalMdx": "[framework]\\command\\page.mdx"
     },
     {
       "name": "nextjs/command-palette",
@@ -1279,12 +1273,6 @@
       "path": "/docs-md/reactjs-color-picker.md",
       "url": "/docs/reactjs/color-picker",
       "originalMdx": "[framework]\\color-picker\\page.mdx"
-    },
-    {
-      "name": "reactjs/command",
-      "path": "/docs-md/reactjs-command.md",
-      "url": "/docs/reactjs/command",
-      "originalMdx": "[framework]\\command\\page.mdx"
     },
     {
       "name": "reactjs/command-palette",

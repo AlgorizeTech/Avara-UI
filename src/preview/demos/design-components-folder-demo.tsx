@@ -8,8 +8,10 @@ export default function DesignComponentsFolderDemo({
   color?: string;
 }) {
   return (
-    <div className="w-full p-2 sm:p-6 overflow-hidden flex flex-col justify-center items-center rounded-2xl border border-border bg-background">
-      <DesignComponentsFolder color={color} disableLinks={true} />
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-xl p-4 sm:p-6 md:p-8">
+        <DesignComponentsFolder color={color} disableLinks={true} />
+      </div>
     </div>
   );
 }

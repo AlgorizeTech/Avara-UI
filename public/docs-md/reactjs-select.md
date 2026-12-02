@@ -171,7 +171,7 @@ export default function MultiSelect() {
 
 **How it is built.** Driven by React state and positioned dropdown menus with keyboard navigation, outside-click dismissal, and theme-synced active accents.
 
-**When to use it.** Use `SelectBlock` when users pick one or more values from a structured `options` list. For free-text inputs with suggestions, use [Input](https://avaraui.com/docs/reactjs/input); for a command-style modal picker, use [Command](https://avaraui.com/docs/reactjs/command).
+**When to use it.** Use `SelectBlock` when users pick one or more values from a structured `options` list. For free-text inputs with suggestions, use [Input](https://avaraui.com/docs/reactjs/input); for a command-style picker, use [Command Palette](https://avaraui.com/docs/reactjs/command-palette).
 
 ## For AI agents
 
@@ -183,7 +183,7 @@ export default function MultiSelect() {
 **When not to use**
 
 - Free-text input with autocomplete hints — use [Input](https://avaraui.com/docs/reactjs/input) (`suggestions`)
-- Full keyboard command menu — use [Command](https://avaraui.com/docs/reactjs/command)
+- Full keyboard command menu — use [Command Palette](https://avaraui.com/docs/reactjs/command-palette)
 
 **Agent notes**
 

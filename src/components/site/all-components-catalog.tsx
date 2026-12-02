@@ -90,7 +90,7 @@ const COMPONENT_META: Record<
 	collapsible: { countText: "Toggle Content", illustrationType: "collapsible" },
 	"color-picker": { countText: "3 Collapsible Pickers", illustrationType: "color-picker" },
 	piano: { countText: "Acoustic Synthesizer", illustrationType: "piano" },
-	command: { countText: "Cmd+K Palette", illustrationType: "command" },
+	"command-palette": { countText: "3 Palette Styles", illustrationType: "command" },
 	"context-menu": { countText: "Right Click Menu", illustrationType: "context-menu" },
 	"conversation-timeline": { countText: "Chat Minimap Rail", illustrationType: "conversation-timeline" },
 	"copy-button": { countText: "Clipboard Confirm", illustrationType: "copy-button" },

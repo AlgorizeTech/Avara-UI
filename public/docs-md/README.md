@@ -2,8 +2,8 @@
 
 This directory contains auto-generated Markdown versions of all MDX documentation pages.
 
-**Generated at:** 2026-12-02T07:32:13.395Z
-**Total files:** 353
+**Generated at:** 2026-12-02T08:26:50.964Z
+**Total files:** 351
 
 ## Available Files
 
@@ -44,7 +44,6 @@ This directory contains auto-generated Markdown versions of all MDX documentatio
 - [nextjs/circular-text](/docs-md/nextjs-circular-text.md) - Source: `[framework]\circular-text\page.mdx`
 - [nextjs/collapsible](/docs-md/nextjs-collapsible.md) - Source: `[framework]\collapsible\page.mdx`
 - [nextjs/color-picker](/docs-md/nextjs-color-picker.md) - Source: `[framework]\color-picker\page.mdx`
-- [nextjs/command](/docs-md/nextjs-command.md) - Source: `[framework]\command\page.mdx`
 - [nextjs/command-palette](/docs-md/nextjs-command-palette.md) - Source: `[framework]\command-palette\page.mdx`
 - [nextjs/component-wall](/docs-md/nextjs-component-wall.md) - Source: `[framework]\component-wall\page.mdx`
 - [nextjs/context-menu](/docs-md/nextjs-context-menu.md) - Source: `[framework]\context-menu\page.mdx`
@@ -220,7 +219,6 @@ This directory contains auto-generated Markdown versions of all MDX documentatio
 - [reactjs/circular-text](/docs-md/reactjs-circular-text.md) - Source: `[framework]\circular-text\page.mdx`
 - [reactjs/collapsible](/docs-md/reactjs-collapsible.md) - Source: `[framework]\collapsible\page.mdx`
 - [reactjs/color-picker](/docs-md/reactjs-color-picker.md) - Source: `[framework]\color-picker\page.mdx`
-- [reactjs/command](/docs-md/reactjs-command.md) - Source: `[framework]\command\page.mdx`
 - [reactjs/command-palette](/docs-md/reactjs-command-palette.md) - Source: `[framework]\command-palette\page.mdx`
 - [reactjs/component-wall](/docs-md/reactjs-component-wall.md) - Source: `[framework]\component-wall\page.mdx`
 - [reactjs/context-menu](/docs-md/reactjs-context-menu.md) - Source: `[framework]\context-menu\page.mdx`

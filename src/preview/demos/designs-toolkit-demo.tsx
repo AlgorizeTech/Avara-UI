@@ -49,29 +49,26 @@ export default function DesignsToolkitDemo({
         : CREATIVE_TOOLKIT_ITEMS);
 
   return (
-    <div
-      className="w-full block"
-      style={{
-        paddingTop: "15px",
-        paddingBottom: "15px",
-        paddingLeft: "15px",
-        paddingRight: "0px",
-        boxSizing: "border-box",
-      }}
-    >
-      <DesignsToolkitBlock
-        variant={variant}
-        items={resolvedItems}
-        title={title}
-        description={description}
-        showDashedLine={showDashedLine}
-        showGrid={showGrid}
-        showLines={showLines ?? (variant === "roadmap")}
-        interactive={interactive}
-        animated={animated}
-        animationDuration={animationDuration ?? animationSpeed}
-        footerNote={footerNote}
-      />
+    <div className="w-full">
+      <div
+        className={`mx-auto w-full p-4 sm:p-6 md:p-8 ${
+          variant === "roadmap" ? "max-w-5xl" : "max-w-6xl"
+        }`}
+      >
+        <DesignsToolkitBlock
+          variant={variant}
+          items={resolvedItems}
+          title={title}
+          description={description}
+          showDashedLine={showDashedLine}
+          showGrid={showGrid}
+          showLines={showLines ?? variant === "roadmap"}
+          interactive={interactive}
+          animated={animated}
+          animationDuration={animationDuration ?? animationSpeed}
+          footerNote={footerNote}
+        />
+      </div>
     </div>
   );
 }

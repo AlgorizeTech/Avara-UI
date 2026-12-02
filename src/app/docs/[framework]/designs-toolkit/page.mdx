@@ -18,19 +18,19 @@ export const usageCreative = `"use client";
 
 import DesignsToolkit, { DribbbleLogo } from "@/components/custom/blocks/DesignsToolkitBlock";
 import {
-  Palette,
-  Sparkles,
-  Layers,
-  Shapes,
-  Image as ImageIcon,
-} from "lucide-react";
+  PaletteIcon,
+  SparklesIcon,
+  LayersIcon,
+  ShapesIcon,
+  ImageIcon,
+} from "@/components/custom/ui/animated-icons";
 
 const creativeTools = [
   {
     number: "01",
     title: "Freepik",
     description: "Curated vectors, stock photos, and graphic templates for visual creatives.",
-    icon: <Palette className="w-5 h-5" />,
+    icon: <PaletteIcon className="size-5" />,
     logoBg: "bg-blue-600 text-white",
     accentColor: "blue",
     pinColor: "#2563eb",
@@ -40,7 +40,7 @@ const creativeTools = [
     number: "02",
     title: "Pinterest",
     description: "Visual discovery engine for finding moodboards, ideas, and creative styling.",
-    icon: <Sparkles className="w-5 h-5" />,
+    icon: <SparklesIcon className="size-5" />,
     logoBg: "bg-red-600 text-white",
     accentColor: "red",
     pinColor: "#dc2626",
@@ -50,7 +50,7 @@ const creativeTools = [
     number: "03",
     title: "Envato",
     description: "Marketplace for premium design assets like templates, graphics, videos, and more.",
-    icon: <Layers className="w-5 h-5" />,
+    icon: <LayersIcon className="size-5" />,
     logoBg: "bg-[#7cb342] text-zinc-950",
     accentColor: "green",
     pinColor: "#65a30d",
@@ -70,7 +70,7 @@ const creativeTools = [
     number: "05",
     title: "Flaticon",
     description: "Millions of free and premium vector icons, stickers, and UI interface graphics.",
-    icon: <Shapes className="w-5 h-5" />,
+    icon: <ShapesIcon className="size-5" />,
     logoBg: "bg-emerald-500 text-white",
     accentColor: "mint",
     pinColor: "#059669",
@@ -80,7 +80,7 @@ const creativeTools = [
     number: "06",
     title: "Mockup World",
     description: "Free, high-quality PSD mockups for showcasing designs in realistic settings.",
-    icon: <ImageIcon className="w-5 h-5" />,
+    icon: <ImageIcon className="size-5" />,
     logoBg: "bg-gradient-to-tr from-cyan-500 to-sky-400 text-white",
     accentColor: "cyan",
     pinColor: "#0891b2",
@@ -105,20 +105,20 @@ export const usageDeveloper = `"use client";
 
 import DesignsToolkit from "@/components/custom/blocks/DesignsToolkitBlock";
 import {
-  Globe,
-  Code2,
-  Wind,
-  Database,
-  GitBranch,
-  Zap,
-} from "lucide-react";
+  GlobeIcon,
+  CodeIcon,
+  WindIcon,
+  DatabaseIcon,
+  GitBranchIcon,
+  ZapIcon,
+} from "@/components/custom/ui/animated-icons";
 
 const developerTools = [
   {
     number: "01",
     title: "Next.js",
     description: "The React framework for high-performance production web applications.",
-    icon: <Globe className="w-5 h-5" />,
+    icon: <GlobeIcon className="size-5" />,
     logoBg: "bg-zinc-900 text-white dark:bg-zinc-800",
     accentColor: "blue",
     pinColor: "#2563eb",
@@ -128,7 +128,7 @@ const developerTools = [
     number: "02",
     title: "TypeScript",
     description: "Strongly typed programming language that builds on JavaScript syntax.",
-    icon: <Code2 className="w-5 h-5" />,
+    icon: <CodeIcon className="size-5" />,
     logoBg: "bg-blue-600 text-white",
     accentColor: "red",
     pinColor: "#dc2626",
@@ -138,7 +138,7 @@ const developerTools = [
     number: "03",
     title: "Tailwind CSS",
     description: "Utility-first CSS framework for rapid and maintainable modern UI design.",
-    icon: <Wind className="w-5 h-5" />,
+    icon: <WindIcon className="size-5" />,
     logoBg: "bg-sky-500 text-white",
     accentColor: "green",
     pinColor: "#65a30d",
@@ -148,7 +148,7 @@ const developerTools = [
     number: "04",
     title: "Supabase",
     description: "Open source Firebase alternative with PostgreSQL database and realtime sync.",
-    icon: <Database className="w-5 h-5" />,
+    icon: <DatabaseIcon className="size-5" />,
     logoBg: "bg-emerald-600 text-white",
     accentColor: "pink",
     pinColor: "#db2777",
@@ -158,7 +158,7 @@ const developerTools = [
     number: "05",
     title: "GitHub",
     description: "Cloud-based hosting service for version control, CI/CD, and collaboration.",
-    icon: <GitBranch className="w-5 h-5" />,
+    icon: <GitBranchIcon className="size-5" />,
     logoBg: "bg-zinc-950 text-white",
     accentColor: "mint",
     pinColor: "#059669",
@@ -168,7 +168,7 @@ const developerTools = [
     number: "06",
     title: "Vercel",
     description: "Frontend cloud platform for seamless continuous deployment and serverless.",
-    icon: <Zap className="w-5 h-5" />,
+    icon: <ZapIcon className="size-5" />,
     logoBg: "bg-zinc-900 text-white",
     accentColor: "cyan",
     pinColor: "#0891b2",
@@ -192,7 +192,13 @@ export default function DeveloperStackSection() {
 export const usageRoadmap = `"use client";
 
 import DesignsToolkit from "@/components/custom/blocks/DesignsToolkitBlock";
-import { MessageSquareQuote, ShieldCheck, Mail, BookOpen, RotateCcw } from "lucide-react";
+import {
+  MessageSquareQuoteIcon,
+  ShieldCheckIcon,
+  MailIcon,
+  BookOpenIcon,
+  RotateCcwIcon,
+} from "@/components/custom/ui/animated-icons";
 
 const roadmapSteps = [
   {
@@ -200,7 +206,7 @@ const roadmapSteps = [
     title: "Testimonials",
     description:
       "The only way to attract new clients, is to show your experience with the previous ones. Include: real photo, position at company, links to profiles.",
-    icon: <MessageSquareQuote className="w-5 h-5 text-orange-600 dark:text-orange-400" />,
+    icon: <MessageSquareQuoteIcon className="size-5" />,
     accentColor: "orange",
     pinColor: "#ea580c",
     onClick: () => {},
@@ -210,7 +216,7 @@ const roadmapSteps = [
     title: "Trust Badges",
     description:
       "Show all the achievements you have. Awards, certificates, payment protections, and security seals that eliminate buyer doubt.",
-    icon: <ShieldCheck className="w-5 h-5 text-blue-600 dark:text-blue-400" />,
+    icon: <ShieldCheckIcon className="size-5" />,
     accentColor: "blue",
     pinColor: "#2563eb",
     onClick: () => {},
@@ -220,7 +226,7 @@ const roadmapSteps = [
     title: "Add Contacts",
     description:
       "People need to understand that if something happens, they can reach out to you. Leave links to social media, email, and phone.",
-    icon: <Mail className="w-5 h-5 text-purple-600 dark:text-purple-400" />,
+    icon: <MailIcon className="size-5" />,
     accentColor: "purple",
     pinColor: "#8b5cf6",
     onClick: () => {},
@@ -230,7 +236,7 @@ const roadmapSteps = [
     title: "Case Studies",
     description:
       "Share detailed examples of how your product or service solved real problems. This helps visitors imagine their own success.",
-    icon: <BookOpen className="w-5 h-5 text-orange-600 dark:text-orange-400" />,
+    icon: <BookOpenIcon className="size-5" />,
     accentColor: "orange",
     pinColor: "#ea580c",
     onClick: () => {},
@@ -240,7 +246,7 @@ const roadmapSteps = [
     title: "Clear Refund Policy",
     description:
       "Offer a transparent money-back guarantee or easy return process to build instant customer trust.",
-    icon: <RotateCcw className="w-5 h-5 text-blue-600 dark:text-blue-400" />,
+    icon: <RotateCcwIcon className="size-5" />,
     accentColor: "blue",
     pinColor: "#2563eb",
     onClick: () => {},
@@ -284,6 +290,38 @@ export default function RoadmapPathwaySection() {
   installation={<Installation name="designs-toolkit" usage="below" />}
   examples={[
     {
+      title: "Winding Roadmap Pathway",
+      subheading:
+        "Tilted pastel cards pinned along an alternating zigzag timeline with notebook ruled lines and a design partner note.",
+      propNotes: [
+        {
+          lead: "Set",
+          prop: "variant",
+          value: '"roadmap"',
+          effect: "switches to the alternating winding S-curve pathway layout.",
+        },
+        {
+          prop: "showLines",
+          value: "true",
+          effect: "overlays subtle notebook ruled lines across the board background.",
+        },
+        {
+          prop: "showDashedLine",
+          value: "true",
+          effect: "draws a continuous curved S-path connecting the pushpins to the footer partner note.",
+        },
+      ],
+      ground: "stone",
+      props: {
+        variant: "roadmap",
+        showDashedLine: true,
+        showLines: true,
+        interactive: true,
+      },
+      usage: usageRoadmap,
+      code: extractCode("src/components/custom/blocks/DesignsToolkitBlock.tsx"),
+    },
+    {
       title: "Pinned toolkit corkboard",
       subheading:
         "Staggered 3-column pinned resource cards with 3D pushpins, custom icons, and connected dashed paths.",
@@ -310,60 +348,18 @@ export default function RoadmapPathwaySection() {
           prop: "interactive",
           value: "true",
           effect:
-            "enables hover lift, accent glow shadow, and pushpin bounce micro-interactions.",
+            "enables hover lift, a raised shadow, and pushpin bounce micro-interactions.",
         },
       ],
+      ground: "stone",
       props: {
+        variant: "grid",
         preset: "creative",
         showDashedLine: true,
         showGrid: true,
         interactive: true,
       },
       usage: usageCreative,
-      code: extractCode("src/components/custom/blocks/DesignsToolkitBlock.tsx"),
-    },
-  ]}
-/>
-
-## Examples
-
-<ExampleShowcase
-  name="designs-toolkit"
-  minHeight={0}
-  maxHeight={2200}
-  colorControl={false}
-  columns={1}
-  installation={<Installation name="designs-toolkit" usage="below" />}
-  examples={[
-    {
-      title: "Winding Roadmap Pathway",
-      subheading:
-        "Tilted pastel cards pinned along an alternating zigzag timeline with notebook ruled lines and a design partner note.",
-      propNotes: [
-        {
-          lead: "Set",
-          prop: "variant",
-          value: '"roadmap"',
-          effect: "switches to the alternating winding S-curve pathway layout.",
-        },
-        {
-          prop: "showLines",
-          value: "true",
-          effect: "overlays subtle notebook ruled lines across the board background.",
-        },
-        {
-          prop: "showDashedLine",
-          value: "true",
-          effect: "draws a continuous curved S-path connecting the pushpins to the footer partner note.",
-        },
-      ],
-      props: {
-        variant: "roadmap",
-        showDashedLine: true,
-        showLines: true,
-        interactive: true,
-      },
-      usage: usageRoadmap,
       code: extractCode("src/components/custom/blocks/DesignsToolkitBlock.tsx"),
     },
     {
@@ -384,7 +380,9 @@ export default function RoadmapPathwaySection() {
           effect: "to hide the decorative connecting dashed lines.",
         },
       ],
+      ground: "stone",
       props: {
+        variant: "grid",
         preset: "developer",
         showDashedLine: false,
         showGrid: true,
@@ -405,8 +403,8 @@ export default function RoadmapPathwaySection() {
   <InfoCard title="Multiple Layout Variants">
     <p>Switch effortlessly between the staggered 3-column corkboard <code>grid</code> and the winding alternating <code>roadmap</code> timeline pathway.</p>
   </InfoCard>
-  <InfoCard title="Brand Badges & Glowing Borders">
-    <p>Each card carries individual accent palettes with matching pastel tinted borders, glowing hover shadows, and custom icon badges.</p>
+  <InfoCard title="Brand Badges & Soft Tints">
+    <p>Each card carries its own accent palette as a soft tinted frame, lifted by layered shadows on hover, with animated icon badges.</p>
   </InfoCard>
   <InfoCard title="Pure Reusability & Zero Navigations">
     <p>Pass any custom items with your own icons, titles, and descriptions. Cards trigger customizable onClick handlers without navigating.</p>
