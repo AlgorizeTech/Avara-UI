@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-01T12:36:16.887Z",
-  "totalFiles": 357,
+  "generatedAt": "2026-12-02T07:32:13.369Z",
+  "totalFiles": 353,
   "files": [
     {
       "name": "docs",
@@ -373,30 +373,6 @@
       "path": "/docs-md/nextjs-error.md",
       "url": "/docs/nextjs/error",
       "originalMdx": "[framework]\\error\\page.mdx"
-    },
-    {
-      "name": "nextjs/examples",
-      "path": "/docs-md/nextjs-examples.md",
-      "url": "/docs/nextjs/examples",
-      "originalMdx": "[framework]\\examples\\page.mdx"
-    },
-    {
-      "name": "nextjs/examples/button",
-      "path": "/docs-md/nextjs-examples-button.md",
-      "url": "/docs/nextjs/examples/button",
-      "originalMdx": "[framework]\\examples\\button\\page.mdx"
-    },
-    {
-      "name": "nextjs/examples/counter",
-      "path": "/docs-md/nextjs-examples-counter.md",
-      "url": "/docs/nextjs/examples/counter",
-      "originalMdx": "[framework]\\examples\\counter\\page.mdx"
-    },
-    {
-      "name": "nextjs/examples/video-text",
-      "path": "/docs-md/nextjs-examples-video-text.md",
-      "url": "/docs/nextjs/examples/video-text",
-      "originalMdx": "[framework]\\examples\\video-text\\page.mdx"
     },
     {
       "name": "nextjs/falling-tags",
@@ -909,6 +885,12 @@
       "originalMdx": "[framework]\\tech-stack\\page.mdx"
     },
     {
+      "name": "nextjs/templates/animora",
+      "path": "/docs-md/nextjs-templates-animora.md",
+      "url": "/docs/nextjs/templates/animora",
+      "originalMdx": "[framework]\\templates\\animora\\page.mdx"
+    },
+    {
       "name": "nextjs/templates/homio",
       "path": "/docs-md/nextjs-templates-homio.md",
       "url": "/docs/nextjs/templates/homio",
@@ -919,6 +901,12 @@
       "path": "/docs-md/nextjs-templates-mailora.md",
       "url": "/docs/nextjs/templates/mailora",
       "originalMdx": "[framework]\\templates\\mailora\\page.mdx"
+    },
+    {
+      "name": "nextjs/templates/marvella",
+      "path": "/docs-md/nextjs-templates-marvella.md",
+      "url": "/docs/nextjs/templates/marvella",
+      "originalMdx": "[framework]\\templates\\marvella\\page.mdx"
     },
     {
       "name": "nextjs/templates/veloce",
@@ -1443,30 +1431,6 @@
       "originalMdx": "[framework]\\error\\page.mdx"
     },
     {
-      "name": "reactjs/examples",
-      "path": "/docs-md/reactjs-examples.md",
-      "url": "/docs/reactjs/examples",
-      "originalMdx": "[framework]\\examples\\page.mdx"
-    },
-    {
-      "name": "reactjs/examples/button",
-      "path": "/docs-md/reactjs-examples-button.md",
-      "url": "/docs/reactjs/examples/button",
-      "originalMdx": "[framework]\\examples\\button\\page.mdx"
-    },
-    {
-      "name": "reactjs/examples/counter",
-      "path": "/docs-md/reactjs-examples-counter.md",
-      "url": "/docs/reactjs/examples/counter",
-      "originalMdx": "[framework]\\examples\\counter\\page.mdx"
-    },
-    {
-      "name": "reactjs/examples/video-text",
-      "path": "/docs-md/reactjs-examples-video-text.md",
-      "url": "/docs/reactjs/examples/video-text",
-      "originalMdx": "[framework]\\examples\\video-text\\page.mdx"
-    },
-    {
       "name": "reactjs/falling-tags",
       "path": "/docs-md/reactjs-falling-tags.md",
       "url": "/docs/reactjs/falling-tags",
@@ -1977,6 +1941,12 @@
       "originalMdx": "[framework]\\tech-stack\\page.mdx"
     },
     {
+      "name": "reactjs/templates/animora",
+      "path": "/docs-md/reactjs-templates-animora.md",
+      "url": "/docs/reactjs/templates/animora",
+      "originalMdx": "[framework]\\templates\\animora\\page.mdx"
+    },
+    {
       "name": "reactjs/templates/homio",
       "path": "/docs-md/reactjs-templates-homio.md",
       "url": "/docs/reactjs/templates/homio",
@@ -1987,6 +1957,12 @@
       "path": "/docs-md/reactjs-templates-mailora.md",
       "url": "/docs/reactjs/templates/mailora",
       "originalMdx": "[framework]\\templates\\mailora\\page.mdx"
+    },
+    {
+      "name": "reactjs/templates/marvella",
+      "path": "/docs-md/reactjs-templates-marvella.md",
+      "url": "/docs/reactjs/templates/marvella",
+      "originalMdx": "[framework]\\templates\\marvella\\page.mdx"
     },
     {
       "name": "reactjs/templates/veloce",

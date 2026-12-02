@@ -17,7 +17,7 @@ export const dynamic = "force-static";
  * is where every page's JavaScript and CSS live, so Google rendered the site
  * without them; the other entries named paths this site does not have. Pages
  * that must stay out of search results say so with `noindex` in their metadata
- * (the /preview iframes, the leftover /docs/*\/examples pages), which only works
+ * (the /preview iframes), which only works
  * if crawlers are allowed to fetch them and read it.
  *
  * On a deployment that is not indexable (the Vercel copy, see `INDEXABLE`) the

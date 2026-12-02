@@ -1,32 +1,17 @@
 "use client";
 
-import { useState } from "react";
-import { ColorPicker } from "@/components/custom/color-picker";
+import { ColorPicker, type ColorPickerVariant } from "@/components/custom/color-picker";
 
 export default function ColorPickerDemo({
-  variant = "standalone",
+  variant = "studio",
 }: {
-  variant?: "standalone" | "gradient";
+  variant?: ColorPickerVariant;
 }) {
-  const [selectedColor, setSelectedColor] = useState("#d0ff00");
-
   return (
-    <div className="w-full min-h-[460px] p-4 sm:p-8 flex flex-col items-center justify-center bg-muted/40 rounded-2xl border border-border overflow-x-auto">
-      {variant === "standalone" && (
-        <div className="w-full flex flex-col items-center gap-6">
-          <ColorPicker
-            value={selectedColor}
-            onChange={setSelectedColor}
-            variant="standalone"
-          />
-        </div>
-      )}
-
-      {variant === "gradient" && (
-        <div className="w-full flex flex-col items-center gap-6">
-          <ColorPicker variant="gradient" />
-        </div>
-      )}
+    <div className="w-full">
+      <div className="mx-auto flex w-full max-w-sm justify-center p-4 sm:p-6 md:p-8">
+        <ColorPicker variant={variant} />
+      </div>
     </div>
   );
 }

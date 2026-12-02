@@ -274,8 +274,9 @@
     "file-tree": "Collapsible — File tree"
   },
   "color-picker": {
-    "360-color-wheel-studio-with-harmonies-shades": "Color Picker — 360° Color Wheel Studio with Harmonies & Shades",
-    "gradient-studio-css-generator": "Color Picker — Gradient Studio & CSS Generator"
+    "studio": "Color Picker — Studio",
+    "palette": "Color Picker — Palette",
+    "gradient": "Color Picker — Gradient"
   },
   "command": {
     "groups-separators-shortcuts": "Command — Groups, separators & shortcuts",
@@ -388,8 +389,8 @@
   "design-components-folder": {
     "design-components-folder": "Design Components Folder"
   },
-  "design-folder-box": {
-    "custom-labels": "Design Folder Box — Custom labels"
+  "design-folder-cards": {
+    "folder-cards": "Design Folder Cards — Folder cards"
   },
   "designs-toolkit": {
     "pinned-toolkit-corkboard": "Designs Toolkit — Pinned toolkit corkboard",

@@ -11,7 +11,7 @@ import { animate, motion } from "motion/react";
 // A dynamic visual showcase featuring:
 // 1. Orbit Ring: revolving 3D circular photo carousel with upright rotation and mouse trail.
 // 2. Moving Bento: self-rearranging image bento grid with a dominant center hero slot,
-//    powered by fluid Motion layout transitions.
+//    whose cards glide into each other's places with Motion.
 // 3. Circular Reel: interactive scroll-driven dial with passive rotation,
 //    tangential segmented ring slices, and auto-crossfading preview.
 // ==========================================
@@ -158,7 +158,7 @@ export interface VideoSphereGalleryProps extends React.HTMLAttributes<HTMLDivEle
 }
 
 export interface GalleryProps extends React.HTMLAttributes<HTMLElement> {
-  /** Gallery variant: "orbit" | "orbit-gallery" (circular revolving ring), "moving-bento" (Motion layout self-rearranging grid), "circular-reel" (interactive scroll-driven spinner), "pill-carousel" (3D layered pill carousel), "arc-carousel" / "arc-carousel-gallery" (3D cylindrical arc carousel), or "video-sphere" / "video-sphere-gallery" (interactive 3D video sphere showcase). */
+  /** Gallery variant: "orbit" | "orbit-gallery" (circular revolving ring), "moving-bento" (cards glide into each other's places), "circular-reel" (interactive scroll-driven spinner), "pill-carousel" (3D layered pill carousel), "arc-carousel" / "arc-carousel-gallery" (3D cylindrical arc carousel), or "video-sphere" / "video-sphere-gallery" (interactive 3D video sphere showcase). */
   variant?: "orbit" | "orbit-gallery" | "moving-bento" | "circular-reel" | "pill-carousel" | "arc-carousel" | "arc-carousel-gallery" | "video-sphere" | "video-sphere-gallery";
   /** The photographs on the orbit ring, in orbit order. */
   images?: string[];
@@ -411,7 +411,7 @@ export const DEFAULT_HIGHLIGHTS: OrbitHighlight[] = [
 ];
 
 export const DEFAULT_BENTO_HIGHLIGHTS: OrbitHighlight[] = [
-  { label: "Motion layout animation" },
+  { label: "Cards glide between slots" },
   { label: "Self-rearranging hero card", color: "#10b981" },
   { label: "Click to focus", color: "#f59e0b" },
 ];
@@ -780,20 +780,33 @@ const ASPECT_RATIOS: Record<Breakpoint, string> = {
 };
 
 const CENTER_SLOT = 0;
-const DATA_ATTR = "data-moving-id";
+const DATA_ATTR = "data-moving-slot";
 const DATA_SELECTOR = `[${DATA_ATTR}]`;
+
+/** How long the two cards take to trade places. */
+const SWAP_SECONDS = 1;
+/** The entrance runs about this long; a swap waits for it. */
+const ENTRANCE_MS = 1100;
 
 function pickPeripheral(count: number): number {
   return 1 + Math.floor(Math.random() * (count - 1));
 }
 
+interface Box {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+/** The two cards trading places: where each one starts, ends and which item it is. */
+interface Flight {
+  cards: { itemIdx: number; toSlot: number; from: Box; to: Box }[];
+}
+
 // ------------------------------------------
 // Bento Card Component
 // ------------------------------------------
-/** The glide a card takes when it swaps places with the hero. */
-const BENTO_MOVE_SECONDS = 1;
-const BENTO_MOVE = { duration: BENTO_MOVE_SECONDS, ease: [0.65, 0, 0.35, 1] as const };
-
 const BentoCard = memo(function BentoCard({
   item,
   isHero,
@@ -803,39 +816,25 @@ const BentoCard = memo(function BentoCard({
   isHero?: boolean;
   onClick?: () => void;
 }) {
-  // `layout` animates the card between grid cells; its children carry `layout`
-  // too, so the picture is not stretched on the way.
   return (
-    <motion.div
-      layout
-      transition={{ layout: BENTO_MOVE }}
+    <div
       onClick={onClick}
-      style={{ borderRadius: 16 }}
       className={cn(
-        "group relative size-full overflow-hidden select-none transition-[box-shadow,border-color,filter,transform] duration-300",
+        "group relative size-full overflow-hidden rounded-2xl select-none transition-[box-shadow,border-color,filter,transform] duration-300",
         "border border-border/50 bg-card shadow-md hover:shadow-xl",
         !isHero && "cursor-pointer hover:border-primary/50 hover:brightness-105 active:scale-[0.98]",
         isHero && "ring-1 ring-primary/30 shadow-2xl"
       )}
     >
-      <motion.div
-        layout
-        transition={{ layout: BENTO_MOVE }}
+      <div
         className="absolute inset-0 bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-105"
         style={{ backgroundImage: `url(${item.image})` }}
       />
-      <motion.div
-        layout
-        transition={{ layout: BENTO_MOVE }}
+      <div
         className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"
         aria-hidden="true"
       />
-
-      <motion.div
-        layout="position"
-        transition={{ layout: BENTO_MOVE }}
-        className="relative size-full flex flex-col justify-end p-2.5 sm:p-4 md:p-5 z-10 pointer-events-none"
-      >
+      <div className="relative size-full flex flex-col justify-end p-2.5 sm:p-4 md:p-5 z-10 pointer-events-none">
         <h3 className="text-xs sm:text-sm md:text-base font-bold text-white leading-tight drop-shadow-sm">
           {item.title}
         </h3>
@@ -844,14 +843,18 @@ const BentoCard = memo(function BentoCard({
             {item.description}
           </p>
         )}
-      </motion.div>
-    </motion.div>
+      </div>
+    </div>
   );
 });
 
 // ------------------------------------------
 // Moving Bento Standalone Component
 // ------------------------------------------
+// The grid itself never animates. A swap hands the two cards to a pair of
+// copies that glide, at their measured pixel size, from one slot to the
+// other; when they land the real cells show the new order and the copies go.
+// There is no layout animation to get half-finished.
 export function MovingBento({
   items = DEFAULT_BENTO_ITEMS,
   swapInterval = 3000,
@@ -867,15 +870,15 @@ export function MovingBento({
   const [bp, setBp] = useState<Breakpoint>("desktop");
   const isHovered = useRef(false);
   const isOffScreen = useRef(false);
-  const isAnimating = useRef(false);
   const hasEntered = useRef(false);
-  const moveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  // The two cards mid-swap ride above their neighbours until they land.
-  const [lifted, setLifted] = useState<(string | number)[]>([]);
+  // True while a pair of cards is in flight, and until the entrance is over.
+  const flying = useRef(false);
+  const lockedUntil = useRef(0);
 
   const [assignment, setAssignment] = useState<number[]>(() =>
     Array.from({ length: Math.max(items.length, SLOT_COUNTS.desktop) }, (_, i) => i % items.length)
   );
+  const [flight, setFlight] = useState<Flight | null>(null);
 
   // The autoplay timer outlives renders, so it reads the latest layout from here.
   const assignmentRef = useRef(assignment);
@@ -914,35 +917,42 @@ export function MovingBento({
   }, []);
 
   const swapWithHero = (slotIdx: number) => {
-    if (slotIdx === CENTER_SLOT || isAnimating.current || !gridRef.current) return;
-    const current = assignmentRef.current;
-    const swapped = [items[current[CENTER_SLOT]], items[current[slotIdx]]]
-      .filter(Boolean)
-      .map((item) => item.id);
+    const grid = gridRef.current;
+    if (!grid || slotIdx === CENTER_SLOT || flying.current || performance.now() < lockedUntil.current) {
+      return false;
+    }
+    const prev = assignmentRef.current;
 
-    isAnimating.current = true;
-    setLifted(swapped);
-    if (moveTimer.current) clearTimeout(moveTimer.current);
-    moveTimer.current = setTimeout(() => {
-      isAnimating.current = false;
-      setLifted([]);
-    }, BENTO_MOVE_SECONDS * 1000);
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const origin = grid.getBoundingClientRect();
+      const boxOf = (slot: number): Box => {
+        const r = grid.querySelector(`[${DATA_ATTR}="${slot}"]`)!.getBoundingClientRect();
+        return { x: r.left - origin.left, y: r.top - origin.top, w: r.width, h: r.height };
+      };
+      const hero = boxOf(CENTER_SLOT);
+      const other = boxOf(slotIdx);
+      flying.current = true;
+      setFlight({
+        cards: [
+          { itemIdx: prev[CENTER_SLOT], toSlot: slotIdx, from: hero, to: other },
+          { itemIdx: prev[slotIdx], toSlot: CENTER_SLOT, from: other, to: hero },
+        ],
+      });
+    }
 
-    setAssignment((prev) => {
+    setAssignment(() => {
       const next = [...prev];
       [next[CENTER_SLOT], next[slotIdx]] = [next[slotIdx], next[CENTER_SLOT]];
       return next;
     });
+    return true;
   };
 
   useEffect(() => {
     if (!autoPlay) return;
     const id = setInterval(() => {
-      if (isHovered.current || isOffScreen.current || isAnimating.current) return;
-      if (!gridRef.current) return;
-
-      const p = pickPeripheral(slotCount);
-      swapWithHero(p);
+      if (isHovered.current || isOffScreen.current) return;
+      swapWithHero(pickPeripheral(slotCount));
     }, swapInterval);
     return () => clearInterval(id);
   }, [autoPlay, swapInterval, slotCount]);
@@ -950,6 +960,7 @@ export function MovingBento({
   useEffect(() => {
     if (hasEntered.current || !gridRef.current) return;
     hasEntered.current = true;
+    lockedUntil.current = performance.now() + ENTRANCE_MS;
     const cards = Array.from(gridRef.current.querySelectorAll<HTMLElement>(DATA_SELECTOR));
     const entrances = cards.map((card, i) =>
       animate(
@@ -968,9 +979,8 @@ export function MovingBento({
     });
   }, []);
 
-  useEffect(() => () => {
-    if (moveTimer.current) clearTimeout(moveTimer.current);
-  }, []);
+  // The real cells of the two travelling cards stay hidden until they land.
+  const inFlight = flight ? flight.cards.map((c) => c.toSlot) : [];
 
   return (
     <div
@@ -1000,12 +1010,12 @@ export function MovingBento({
         const isHero = slotIdx === CENTER_SLOT;
         return (
           <div
-            key={item.id}
-            {...{ [DATA_ATTR]: item.id }}
+            key={slotIdx}
+            {...{ [DATA_ATTR]: slotIdx }}
             style={{
               gridColumn: slots[slotIdx].gridColumn,
               gridRow: slots[slotIdx].gridRow,
-              zIndex: lifted.includes(item.id) ? 20 : undefined,
+              visibility: inFlight.includes(slotIdx) ? "hidden" : undefined,
             }}
             className="size-full"
           >
@@ -1013,15 +1023,33 @@ export function MovingBento({
               item={item}
               isHero={isHero}
               onClick={() => {
-                if (!isHero) {
-                  swapWithHero(slotIdx);
-                  onCardClick?.(item, slotIdx);
-                }
+                if (!isHero && swapWithHero(slotIdx)) onCardClick?.(item, slotIdx);
               }}
             />
           </div>
         );
       })}
+      {flight?.cards.map((c, i) => (
+        <motion.div
+          key={c.itemIdx}
+          aria-hidden="true"
+          initial={{ left: c.from.x, top: c.from.y, width: c.from.w, height: c.from.h }}
+          animate={{ left: c.to.x, top: c.to.y, width: c.to.w, height: c.to.h }}
+          transition={{ duration: SWAP_SECONDS, ease: [0.65, 0, 0.35, 1] }}
+          onAnimationComplete={
+            i === 0
+              ? () => {
+                  flying.current = false;
+                  setFlight(null);
+                }
+              : undefined
+          }
+          // The card growing into the hero slot passes over the one shrinking out of it.
+          style={{ position: "absolute", zIndex: c.toSlot === CENTER_SLOT ? 30 : 20, pointerEvents: "none" }}
+        >
+          <BentoCard item={items[c.itemIdx] ?? items[c.itemIdx % items.length]} isHero={c.toSlot === CENTER_SLOT} />
+        </motion.div>
+      ))}
     </div>
   );
 }

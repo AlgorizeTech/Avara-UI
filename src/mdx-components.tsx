@@ -167,7 +167,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
       // Otherwise, it's inline code, so style it appropriately
       return (
         <code
-          className="bg-foreground/[0.06] px-1.5 py-0.5 rounded text-[12px] font-mono text-foreground/70 whitespace-nowrap"
+          className="bg-foreground/[0.06] px-1.5 py-0.5 rounded text-[12px] font-mono text-foreground/70"
           {...props}
         >
           {children}

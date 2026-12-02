@@ -28,7 +28,7 @@ export function DocLink({
   className,
   ...rest
 }: {
-  /** Path below the framework segment, e.g. "hero" or "examples/counter". */
+  /** Path below the framework segment, e.g. "hero" or "counter". */
   to?: string;
   href?: string;
   children?: React.ReactNode;

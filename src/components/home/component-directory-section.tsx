@@ -1,7 +1,7 @@
 "use client";
 
 import { InView } from "@/components/home/in-view";
-import { useId, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import { ArrowRight } from "lucide-react";
 
 import Link from "@/components/site/intent-link";
@@ -9,6 +9,7 @@ import { CHIP, SECTION_H2, SECTION_SUB } from "@/components/home/shared";
 import { COMPONENT_COUNT } from "@/config/site";
 import { navigation } from "@/constants/navigation";
 import { COMPONENT_TYPES, TYPE_OF_SLUG, type ComponentTypeDef, type ComponentTypeId } from "@/lib/component-types";
+import { useHoverPill } from "@/lib/animate";
 import { docsHref } from "@/lib/framework";
 import { cn } from "@/lib/utils";
 
@@ -46,6 +47,36 @@ export function ComponentDirectorySection() {
 	const [active, setActive] = useState(TABS[0]?.id);
 	const uid = useId();
 	const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+	const trackRef = useRef<HTMLDivElement>(null);
+	const { containerProps, pillRef } = useHoverPill<HTMLDivElement>();
+	// The active pill's place in the track. `ready` switches the slide on only after
+	// the first measurement, so the pill appears under the active tab instead of flying in.
+	const [slot, setSlot] = useState<{ left: number; width: number } | null>(null);
+	const [ready, setReady] = useState(false);
+
+	useLayoutEffect(() => {
+		const track = trackRef.current;
+		const tab = active ? tabRefs.current[active] : null;
+		if (!track || !tab) return;
+		const measure = () => {
+			setSlot((prev) =>
+				prev && prev.left === tab.offsetLeft && prev.width === tab.offsetWidth
+					? prev
+					: { left: tab.offsetLeft, width: tab.offsetWidth },
+			);
+		};
+		measure();
+		const observer = new ResizeObserver(measure);
+		observer.observe(track);
+		return () => observer.disconnect();
+	}, [active]);
+
+	useEffect(() => {
+		if (!slot) return;
+		const frame = requestAnimationFrame(() => setReady(true));
+		return () => cancelAnimationFrame(frame);
+	}, [slot]);
+
 	if (TABS.length === 0) return null;
 
 	const move = (event: KeyboardEvent, index: number) => {
@@ -95,9 +126,25 @@ export function ComponentDirectorySection() {
 
 				<div className="mb-6 flex flex-col items-center gap-3 sm:flex-row sm:justify-between">
 					<div
+						{...containerProps}
+						ref={trackRef}
 						role="tablist"
 						aria-label="Component directory"
-						className="inline-flex rounded-full bg-foreground/[0.05] p-1">
+						className="relative inline-flex rounded-full p-1.5 bg-card">
+						<span
+							ref={pillRef}
+							aria-hidden
+							className="pointer-events-none absolute left-0 top-0 rounded-full bg-foreground/[0.06] opacity-0"
+						/>
+						<span
+							aria-hidden
+							className={cn(
+								"pointer-events-none absolute inset-y-1.5 rounded-full bg-foreground shadow-[0_1px_2px_rgba(0,0,0,0.06),0_6px_14px_-6px_rgba(0,0,0,0.16)] motion-reduce:transition-none",
+								ready && "transition-[left,width] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]",
+								!slot && "opacity-0",
+							)}
+							style={slot ? { left: slot.left, width: slot.width } : undefined}
+						/>
 						{TABS.map((tab, index) => {
 							const on = active === tab.id;
 							return (
@@ -112,11 +159,12 @@ export function ComponentDirectorySection() {
 									aria-selected={on}
 									aria-controls={`${uid}-panel-${tab.id}`}
 									tabIndex={on ? 0 : -1}
+									data-pill
 									onClick={() => setActive(tab.id)}
 									onKeyDown={(event) => move(event, index)}
 									className={cn(
-										"inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary/50",
-										on ? "bg-foreground text-background" : "text-foreground/60 hover:text-foreground",
+										"relative z-10 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-medium outline-none transition-colors duration-500 focus-visible:ring-2 focus-visible:ring-primary/50",
+										on ? "text-background" : "text-foreground/60 hover:text-foreground",
 									)}>
 									{tab.label}
 									<span className="tabular-nums opacity-80">{tab.cells.length}</span>

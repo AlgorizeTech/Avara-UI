@@ -65,7 +65,7 @@ export const sandboxNames = [
   "data-table-soft",
   "date-picker",
   "design-components-folder",
-  "design-folder-box",
+  "design-folder-cards",
   "designs-toolkit",
   "dialog",
   "dock",
