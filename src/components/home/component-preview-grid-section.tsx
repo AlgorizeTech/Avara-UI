@@ -27,22 +27,18 @@ type FeaturedItem = {
 };
 
 const featuredComponents: FeaturedItem[] = [
-	{ slug: "image-compare", variant: "image-compare-classic", title: "Image Compare", countText: "Classic Slider" },
 	{ slug: "card", variant: "card-folders", title: "Card", countText: "Folder Cards" },
 	{ slug: "carousel", variant: "carousel-radial", title: "Carousel", countText: "Radial Carousel" },
-	{ slug: "brand-bridge", variant: "brand-bridge-hub", title: "Brand Bridge", countText: "Core Stack Hub" },
 	{ slug: "card-stack", variant: "card-stack-fan", title: "Card Stack", countText: "Fan Loop" },
-	{ slug: "chart", variant: "chart-donut", title: "Chart", countText: "Donut Chart" },
-	{ slug: "chat", variant: "chat-application", title: "Chat", countText: "Chat Application" },
-	{ slug: "carousel", variant: "carousel-photo-ring", title: "Carousel", countText: "3D Photograph Ring" },
-	{ slug: "data-maps", variant: "data-maps-density-dots", title: "Data Maps", countText: "Density Dots" },
-	{ slug: "collapsible", variant: "collapsible-settings", title: "Collapsible", countText: "Settings Panel" },
-	{ slug: "designs-toolkit", variant: "designs-toolkit-roadmap", title: "Designs Toolkit", countText: "Winding Roadmap Pathway" },
-	{ slug: "flavour-carousel", variant: "flavour-carousel", title: "Flavour Carousel", countText: "Product Flavour Hero" },
-	{ slug: "accordion", variant: "accordion-inset", title: "Accordion", countText: "Inset Panel" },
 	{ slug: "folder", variant: "folder", title: "Folder", countText: "Tactile File Folder" },
-	{ slug: "gallery", variant: "gallery-pill-carousel", title: "Gallery", countText: "3D Pill Carousel" },
+	{ slug: "image-compare", variant: "image-compare-classic", title: "Image Compare", countText: "Classic Slider" },
+	{ slug: "collapsible", variant: "collapsible-settings", title: "Collapsible", countText: "Settings Panel" },
+	{ slug: "flavour-carousel", variant: "flavour-carousel", title: "Flavour Carousel", countText: "Product Flavour Hero" },
+	{ slug: "brand-bridge", variant: "brand-bridge-hub", title: "Brand Bridge", countText: "Core Stack Hub" },
+	{ slug: "chart", variant: "chart-donut", title: "Chart", countText: "Donut Chart" },
+	{ slug: "designs-toolkit", variant: "designs-toolkit-roadmap", title: "Designs Toolkit", countText: "Winding Roadmap Pathway" },
 	{ slug: "carousel", variant: "carousel-3d", title: "Carousel", countText: "3D Carousel" },
+	{ slug: "carousel", variant: "carousel-photo-ring", title: "Carousel", countText: "3D Photograph Ring" },
 ];
 
 export function ComponentPreviewGridSection() {
@@ -63,7 +59,7 @@ export function ComponentPreviewGridSection() {
 
 				{/* Bottom gradient fade over the last row, with the "all components" button. */}
 				<div className="relative">
-					<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-5 py-2">
+					<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 py-2">
 						{featuredComponents.map((item, i) => (
 							<InView
 								key={item.variant}
