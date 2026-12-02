@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-02T05:43:16.775Z",
-  "totalFiles": 349,
+  "generatedAt": "2026-12-01T12:14:01.076Z",
+  "totalFiles": 359,
   "files": [
     {
       "name": "docs",
@@ -885,6 +885,12 @@
       "originalMdx": "[framework]\\tech-stack\\page.mdx"
     },
     {
+      "name": "nextjs/templates/animora",
+      "path": "/docs-md/nextjs-templates-animora.md",
+      "url": "/docs/nextjs/templates/animora",
+      "originalMdx": "[framework]\\templates\\animora\\page.mdx"
+    },
+    {
       "name": "nextjs/templates/homio",
       "path": "/docs-md/nextjs-templates-homio.md",
       "url": "/docs/nextjs/templates/homio",
@@ -895,6 +901,12 @@
       "path": "/docs-md/nextjs-templates-mailora.md",
       "url": "/docs/nextjs/templates/mailora",
       "originalMdx": "[framework]\\templates\\mailora\\page.mdx"
+    },
+    {
+      "name": "nextjs/templates/marvella",
+      "path": "/docs-md/nextjs-templates-marvella.md",
+      "url": "/docs/nextjs/templates/marvella",
+      "originalMdx": "[framework]\\templates\\marvella\\page.mdx"
     },
     {
       "name": "nextjs/templates/veloce",
@@ -1929,6 +1941,12 @@
       "originalMdx": "[framework]\\tech-stack\\page.mdx"
     },
     {
+      "name": "reactjs/templates/animora",
+      "path": "/docs-md/reactjs-templates-animora.md",
+      "url": "/docs/reactjs/templates/animora",
+      "originalMdx": "[framework]\\templates\\animora\\page.mdx"
+    },
+    {
       "name": "reactjs/templates/homio",
       "path": "/docs-md/reactjs-templates-homio.md",
       "url": "/docs/reactjs/templates/homio",
@@ -1939,6 +1957,12 @@
       "path": "/docs-md/reactjs-templates-mailora.md",
       "url": "/docs/reactjs/templates/mailora",
       "originalMdx": "[framework]\\templates\\mailora\\page.mdx"
+    },
+    {
+      "name": "reactjs/templates/marvella",
+      "path": "/docs-md/reactjs-templates-marvella.md",
+      "url": "/docs/reactjs/templates/marvella",
+      "originalMdx": "[framework]\\templates\\marvella\\page.mdx"
     },
     {
       "name": "reactjs/templates/veloce",
