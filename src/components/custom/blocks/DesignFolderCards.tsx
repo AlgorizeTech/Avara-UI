@@ -46,7 +46,7 @@ export function DesignFolderCards({
         <div
           key={i}
           {...cardMotion(i)}
-          className="absolute overflow-hidden rounded-2xl border border-border bg-card shadow-2xl"
+          className="absolute overflow-hidden rounded-2xl bg-card shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]"
         >
           <Img
             src={images[i % images.length]}

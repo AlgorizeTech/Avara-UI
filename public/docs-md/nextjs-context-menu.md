@@ -28,6 +28,7 @@ npx shadcn@latest add @avara-ui/context-menu
 `ContextMenuLabel` titles a group and `ContextMenuShortcut` right-aligns the hotkey.
 
 - Set `disabled` on an item to fade it, drop its hover state and stop `onClick` firing.
+- Set `destructive` on an item to keep it in the destructive colour.
 
 ```tsx
 "use client";
@@ -41,7 +42,14 @@ import {
   ContextMenuShortcut,
   ContextMenuTrigger,
 } from "@/components/custom/blocks/ContextMenuBlock";
-import { Copy, Download, FileEdit, Scissors, Share2, Trash } from "lucide-react";
+import {
+  CopyIcon,
+  DownloadIcon,
+  PencilIcon,
+  ScissorsIcon,
+  Share2Icon,
+  Trash2Icon,
+} from "@/components/custom/ui/animated-icons";
 
 export default function DocumentMenu() {
   // The live preview raises a toast here; this logs instead so the snippet
@@ -50,59 +58,51 @@ export default function DocumentMenu() {
 
   return (
     <ContextMenu>
-      <ContextMenuTrigger className="w-full max-w-[280px] sm:max-w-lg min-h-[160px] sm:min-h-[220px] border-2 border-dashed border-foreground/20 bg-background rounded-2xl flex flex-col items-center justify-center p-5 sm:p-8 text-center transition-colors hover:border-primary/50 cursor-pointer">
-        <div className="flex flex-col items-center justify-center w-full px-4">
-          <h3 className="font-semibold text-xs sm:text-base text-foreground">
-            Click / Right-Click / Touch Area
-          </h3>
-          <p className="text-[11px] sm:text-sm text-muted-foreground mt-1.5 leading-relaxed">
-            Click or right-click (long-press on mobile) inside this box to open
-            the context menu.
-          </p>
+      <ContextMenuTrigger className="w-full max-w-md rounded-[1.75rem] bg-card p-3 text-left shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]">
+        <p className="px-1.5 py-1.5 text-sm font-medium text-foreground">Brand guidelines.pdf</p>
+        <div className="grid min-h-28 place-items-center rounded-[1.25rem] bg-[#F7F7F6] px-4 py-8 text-xs text-muted-foreground dark:bg-background/50">
+          Right-click, or press and hold, to open the menu.
         </div>
       </ContextMenuTrigger>
 
-      <ContextMenuContent className="w-48 sm:w-64">
-        <ContextMenuLabel>Document Actions</ContextMenuLabel>
+      <ContextMenuContent>
+        <ContextMenuLabel>Document</ContextMenuLabel>
         <ContextMenuItem onClick={() => run("Edit")}>
-          <FileEdit className="w-4 h-4 mr-2" />
-          Edit File
+          <PencilIcon />
+          Edit file
           <ContextMenuShortcut>⌘E</ContextMenuShortcut>
         </ContextMenuItem>
         <ContextMenuItem onClick={() => run("Download")}>
-          <Download className="w-4 h-4 mr-2" />
+          <DownloadIcon />
           Download PDF
           <ContextMenuShortcut>⌘S</ContextMenuShortcut>
         </ContextMenuItem>
         <ContextMenuItem onClick={() => run("Share")}>
-          <Share2 className="w-4 h-4 mr-2" />
-          Share Link
+          <Share2Icon />
+          Share link
         </ContextMenuItem>
 
         <ContextMenuSeparator />
 
         <ContextMenuLabel>Clipboard</ContextMenuLabel>
         <ContextMenuItem onClick={() => run("Copy")}>
-          <Copy className="w-4 h-4 mr-2" />
+          <CopyIcon />
           Copy
           <ContextMenuShortcut>⌘C</ContextMenuShortcut>
         </ContextMenuItem>
 
         {/* disabled dims the row and swallows the click */}
         <ContextMenuItem disabled>
-          <Scissors className="w-4 h-4 mr-2" />
+          <ScissorsIcon />
           Cut
           <ContextMenuShortcut>⌘X</ContextMenuShortcut>
         </ContextMenuItem>
 
         <ContextMenuSeparator />
 
-        {/* className restyles a single destructive row */}
-        <ContextMenuItem
-          onClick={() => run("Delete")}
-          className="text-destructive focus:bg-destructive/10 focus:text-destructive"
-        >
-          <Trash className="w-4 h-4 mr-2" />
+        {/* destructive keeps the row in the destructive colour */}
+        <ContextMenuItem destructive onClick={() => run("Delete")}>
+          <Trash2Icon />
           Delete
           <ContextMenuShortcut>⌘⌫</ContextMenuShortcut>
         </ContextMenuItem>
@@ -137,17 +137,19 @@ export default function DocumentMenu() {
 - The trigger also opens on a plain left click; pass your own `onClick` to `ContextMenuTrigger` to replace that handler
 - `ContextMenuShortcut` only renders a hint, so wire the real hotkey yourself
 - Set `color` on `ContextMenu` and `variant` (`"default"`, `"minimal"` or `"glass"`) on `ContextMenuContent`
+- Mark Delete-style rows with `destructive`; put animated icons directly inside an item, they are sized and muted for you
 - Pass `disabled` on `ContextMenuItem` to dim the row and prevent `onClick`
 
 ## Props Reference
 
 | Component | Prop | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `ContextMenu` | `color` | `"primary" \| "indigo" \| "rose" \| "emerald" \| "blue" \| "zinc" \| string` | `"primary"` | Applies theme accent color to item hover states and trigger container focus/hover borders. Accepts the preset names or a custom string starting with `#`, `rgb` or `hsl`. |
+| `ContextMenu` | `color` | `"primary" \| "indigo" \| "rose" \| "emerald" \| "blue" \| "zinc" \| string` | `"primary"` | Applies the theme accent color to the text and icon of a hovered or focused item. Accepts the preset names or a custom string starting with `#`, `rgb` or `hsl`. |
 | `ContextMenuTrigger` | `className` | `string` | `undefined` | Standard Tailwind CSS overrides for the boundary container that intercepts the right-click event. |
-| `ContextMenuContent` | `variant` | `"default" \| "minimal" \| "glass"` | `"default"` | Surface style of the floating menu: solid popover, lightly blurred, or heavily blurred glass. |
+| `ContextMenuContent` | `variant` | `"default" \| "minimal" \| "glass"` | `"default"` | Surface of the floating menu: a ringed card, a lighter card, or frosted glass. |
 | `ContextMenuContent` | `className` | `string` | `undefined` | Standard Tailwind CSS overrides for the floating menu card. By default, you usually want to set a width here (e.g., `w-64` ). |
 | `ContextMenuItem` | `disabled` | `boolean` | `false` | If true, the item becomes slightly transparent, ignores hover effects, and prevents `onClick` events from firing. |
+| `ContextMenuItem` | `destructive` | `boolean` | `false` | Keeps the row, and its icon, in the destructive colour for actions such as Delete. |
 | `ContextMenuItem` | `onClick` | `(e: React.MouseEvent) => void` | `undefined` | Event handler fired when the user left-clicks the item. Clicking an item automatically closes the context menu. |
 | `ContextMenuItem` | `inset` | `boolean` | `false` | If true, adds left padding to the item. This is incredibly useful when aligning text items with other items that have icons. |
 | `ContextMenuLabel` | `inset` | `boolean` | `false` | If true, adds left padding to match the alignment of inset menu items. |
@@ -177,11 +179,11 @@ Pressing `Escape`, pressing the mouse or touching anywhere outside the menu, scr
 
 ## How do I change the ContextMenu color or surface style?
 
-Set `color` on `ContextMenu` to `"primary"`, `"indigo"`, `"rose"`, `"emerald"`, `"blue"` or `"zinc"`, or pass a hex, `rgb` or `hsl` string. It tints item hover and the trigger's hover border. Set `variant` on `ContextMenuContent` to `"default"`, `"minimal"` or `"glass"` for the surface.
+Set `color` on `ContextMenu` to `"primary"`, `"indigo"`, `"rose"`, `"emerald"`, `"blue"` or `"zinc"`, or pass a hex, `rgb` or `hsl` string. It tints the text and icon of the hovered or focused item. Set `variant` on `ContextMenuContent` to `"default"`, `"minimal"` or `"glass"` for the surface.
 
 ## Is ContextMenu keyboard accessible?
 
-Only partly. The menu has `role="menu"`, items have `role="menuitem"` and `Escape` closes it. But there is no arrow-key navigation, and the trigger is a plain `div` that is not focusable, so keyboard users cannot open it. Offer the same actions through visible buttons as well.
+Yes. `ContextMenuTrigger` is focusable and opens with the Menu key, `Shift+F10`, `Enter` or `Space`. Focus moves into the menu, `ArrowUp` and `ArrowDown` move between enabled items, `Home` and `End` jump to the ends, and `Enter` or `Space` runs the focused item. `Escape` closes it and returns focus to the trigger. The menu has `role="menu"` and items have `role="menuitem"`.
 
 ---
 

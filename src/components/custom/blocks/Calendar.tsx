@@ -12,25 +12,58 @@ import {
   ClockIcon as Clock,
   DownloadIcon as Download,
   Edit2Icon as Edit2,
-  HashIcon as Hash,
   type IconComponent,
   MenuIcon as Menu,
-  MessageSquareIcon as MessageSquare,
   PlusIcon as Plus,
   Trash2Icon as Trash2,
-  VideoIcon as Video,
   XIcon as X,
 } from "@/components/custom/ui/animated-icons";
 import * as React from "react";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { DayButton, DayPicker, getDefaultClassNames } from "react-day-picker";
 
+import { accentTokens, isDefaultAccent, resolveAccent } from "@/lib/accent";
 import { useHoverPill } from "@/lib/animate";
 import { cn } from "@/lib/utils";
 import { Button } from "../ui/button";
 import { buttonVariants } from "../ui/button-variants";
 import { SelectBlock } from "./SelectBlock";
 
+type BrandIcon = (props: { className?: string }) => React.ReactElement;
+
+const MeetIcon: BrandIcon = ({ className }) => (
+  <svg aria-hidden viewBox="0 0 24 24" className={className}>
+    <path fill="#00832d" d="M14.5 8.2v7.6l3.1 2.6c.5.4 1.2.1 1.2-.5V6.1c0-.6-.7-.9-1.2-.5z" />
+    <path fill="#0066da" d="M2 8.2h12.5v7.6H2z" />
+    <path fill="#e94235" d="M2 8.2V5.8C2 4.8 2.8 4 3.8 4H9l5.5 4.2z" />
+    <path fill="#ffba00" d="M2 15.8v2.4c0 1 .8 1.8 1.8 1.8H9l5.5-4.2z" />
+    <path fill="#00ac47" d="M9 4h4.7c.5 0 .8.4.8.8v3.4z" />
+    <path fill="#00832d" d="M14.5 15.8V19.2c0 .5-.4.8-.8.8H9z" />
+  </svg>
+);
+
+const SlackIcon: BrandIcon = ({ className }) => (
+  <svg aria-hidden viewBox="0 0 512 512" fill="none" className={className}>
+    <g strokeLinecap="round" strokeWidth="78">
+      <path stroke="#36c5f0" d="m110 207h97m0-97h.1v-.1" />
+      <path stroke="#2eb67d" d="m305 110v97m97 0v.1h.1" />
+      <path stroke="#ecb22e" d="m402 305h-97m0 97h-.1v.1" />
+      <path stroke="#e01e5a" d="M110 305h.1v.1m97 0v97" />
+    </g>
+  </svg>
+);
+
+const DiscordIcon: BrandIcon = ({ className }) => (
+  <svg aria-hidden viewBox="0 0 24 24" fill="#5865F2" className={className}>
+    <path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z" />
+  </svg>
+);
+
+const PLATFORM_ICON: Record<string, BrandIcon> = {
+  meet: MeetIcon,
+  slack: SlackIcon,
+  discord: DiscordIcon,
+};
 const EVENT_TYPE_OPTIONS = [
   { label: "Pentest", value: "pentest" },
   { label: "Kick-Off", value: "kickoff" },
@@ -145,14 +178,8 @@ const getSlotIndexForTime = (timeStr?: string) => {
   return 0;
 };
 
-// Added (string & {}) so it accepts arbitrary hex codes without losing IDE autocomplete for the presets
-export type CalendarColor =
-  | "indigo"
-  | "rose"
-  | "emerald"
-  | "blue"
-  | "zinc"
-  | (string & {});
+/** `"default"` is black in light mode and white in dark mode; any CSS colour or docs picker swatch name restyles the accents. */
+export type CalendarColor = "default" | (string & {});
 
 const dashboardVariants: Record<CalendarVariant, Record<string, string>> = {
   default: {
@@ -162,10 +189,10 @@ const dashboardVariants: Record<CalendarVariant, Record<string, string>> = {
       "bg-card text-card-foreground",
     header:
       "bg-card text-card-foreground",
-    gridOuter: "p-2 pt-0 sm:p-3 sm:pt-0",
-    gridGap: "gap-1.5 sm:gap-2",
+    gridOuter: "px-3 pb-3 lg:px-6 lg:pb-6",
+    gridGap: "gap-1 lg:gap-2",
     gridHeader: "bg-card/95 backdrop-blur-sm",
-    cellBg: "rounded-xl md:rounded-[1.25rem] bg-[#F7F7F6] dark:bg-background/50",
+    cellBg: "rounded-[6px] sm:rounded-xl lg:rounded-[1.15rem] bg-[#F7F7F6] dark:bg-background/50",
   },
   minimal: {
     wrapper: "bg-transparent border-none",
@@ -175,7 +202,7 @@ const dashboardVariants: Record<CalendarVariant, Record<string, string>> = {
     gridOuter: "bg-transparent p-0",
     gridGap: "gap-2 sm:gap-3",
     gridHeader: "bg-background/90 backdrop-blur-sm",
-    cellBg: "rounded-xl md:rounded-[1.25rem] bg-[#F7F7F6] dark:bg-background/50",
+    cellBg: "rounded-[6px] sm:rounded-xl lg:rounded-[1.15rem] bg-[#F7F7F6] dark:bg-background/50",
   },
   glass: {
     wrapper:
@@ -205,54 +232,13 @@ const dashboardVariants: Record<CalendarVariant, Record<string, string>> = {
   },
 };
 
-const colorThemes: Record<string, Record<string, string>> = {
-  primary: {
-    primaryBg: "bg-primary hover:opacity-90 text-primary-foreground shadow-sm",
-    primaryText: "text-primary",
-    lightBg: "bg-primary/15 text-primary dark:bg-primary/20 dark:text-primary",
-    focusRing: "focus:ring-ring",
-    pulse: "bg-primary",
-  },
-  indigo: {
-    primaryBg:
-      "bg-indigo-600 hover:bg-indigo-700 text-white shadow-indigo-500/20",
-    primaryText: "text-indigo-600 dark:text-indigo-400",
-    lightBg:
-      "bg-indigo-100 text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300",
-    focusRing: "focus:ring-indigo-500",
-    pulse: "bg-indigo-500",
-  },
-  rose: {
-    primaryBg: "bg-rose-600 hover:bg-rose-700 text-white shadow-rose-500/20",
-    primaryText: "text-rose-600 dark:text-rose-400",
-    lightBg: "bg-rose-100 text-rose-700 dark:bg-rose-900/50 dark:text-rose-300",
-    focusRing: "focus:ring-rose-500",
-    pulse: "bg-rose-500",
-  },
-  emerald: {
-    primaryBg:
-      "bg-emerald-600 hover:bg-emerald-700 text-white shadow-emerald-500/20",
-    primaryText: "text-emerald-600 dark:text-emerald-400",
-    lightBg:
-      "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300",
-    focusRing: "focus:ring-emerald-500",
-    pulse: "bg-emerald-500",
-  },
-  blue: {
-    primaryBg: "bg-blue-600 hover:bg-blue-700 text-white shadow-blue-500/20",
-    primaryText: "text-blue-600 dark:text-blue-400",
-    lightBg: "bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300",
-    focusRing: "focus:ring-blue-500",
-    pulse: "bg-blue-500",
-  },
-  zinc: {
-    primaryBg:
-      "bg-zinc-900 hover:bg-zinc-800 text-white dark:bg-white dark:hover:bg-gray-200 dark:text-black shadow-zinc-900/20",
-    primaryText: "text-zinc-900 dark:text-white",
-    lightBg: "bg-zinc-200 text-zinc-900 dark:bg-zinc-800 dark:text-white",
-    focusRing: "focus:ring-zinc-500 dark:focus:ring-zinc-400",
-    pulse: "bg-zinc-900 dark:bg-white",
-  },
+/** Every accent runs through `--primary`, which the root points at the `color` prop (black and white by default). */
+const PRIMARY_THEME: Record<string, string> = {
+  primaryBg: "bg-primary hover:opacity-90 text-primary-foreground shadow-sm",
+  primaryText: "text-primary",
+  lightBg: "bg-primary/15 text-primary dark:bg-primary/20 dark:text-primary",
+  focusRing: "focus:ring-ring",
+  pulse: "bg-primary",
 };
 
 // --- START: react-day-picker wrapper ---
@@ -1098,6 +1084,11 @@ const MUTED: Record<Tone, string> = {
   glass: "text-neutral-600 dark:text-white/70",
   liquid: "text-white/70",
 };
+/** Primary action on glass surfaces, where the theme primary (black) would swallow its own text. */
+const PRIMARY_ON_SURFACE: Record<Exclude<Tone, "plain">, string> = {
+  glass: "bg-neutral-900 text-white hover:opacity-90 dark:bg-white dark:text-neutral-900",
+  liquid: "bg-white/35 text-white hover:bg-white/45 backdrop-blur-md shadow-[inset_0_1px_1px_rgba(255,255,255,0.4)]",
+};
 /** A button that sits in a surface: a soft gray well with a hover step. */
 const WELL_BUTTON: Record<Tone, string> = {
   plain: `${WELL_PLAIN} text-foreground`,
@@ -1203,18 +1194,13 @@ const FILTER_GROUPS: FilterGroup[] = [
     key: "platforms",
     label: "Platforms",
     items: [
-      { value: "meet", label: "Google Meet", Icon: Video, iconClass: "text-emerald-600 dark:text-emerald-400" },
-      { value: "slack", label: "Slack", Icon: Hash, iconClass: "text-sky-500" },
-      { value: "discord", label: "Discord", Icon: MessageSquare, iconClass: "text-indigo-500" },
+      { value: "meet", label: "Google Meet", Icon: MeetIcon },
+      { value: "slack", label: "Slack", Icon: SlackIcon },
+      { value: "discord", label: "Discord", Icon: DiscordIcon },
     ],
   },
 ];
 
-const PLATFORM_ICON: Record<string, IconComponent> = {
-  meet: Video,
-  slack: Hash,
-  discord: MessageSquare,
-};
 const PLATFORM_LABEL: Record<string, string> = {
   meet: "Google Meet",
   slack: "Slack",
@@ -1446,7 +1432,7 @@ function SegmentedSwitch<T extends string>({
       role="tablist"
       aria-label={label}
       className={cn(
-        "relative flex shrink-0 rounded-full p-1 text-xs font-medium sm:text-sm",
+        "relative flex max-w-full shrink-0 rounded-full p-1 text-xs font-medium sm:text-sm",
         SWITCH_TRACK[tone],
       )}
     >
@@ -1607,7 +1593,7 @@ function EventPopup({
   onClose: () => void;
 }) {
   const tone = toneOf(variant);
-  const PlatformIcon = PLATFORM_ICON[event.platform] ?? MessageSquare;
+  const PlatformIcon = PLATFORM_ICON[event.platform] ?? DiscordIcon;
   const dot = tone === "plain" ? theme.pulse : "bg-emerald-400";
   const roundButton = cn(
     `inline-flex size-8 cursor-pointer items-center justify-center rounded-full transition-[background-color,color,transform] duration-500 ${SOFT} active:scale-95`,
@@ -1686,6 +1672,7 @@ function EventPopup({
         </div>
         <button
           type="button"
+          aria-label={`Join with ${PLATFORM_LABEL[event.platform] ?? "Discord"}`}
           className={cn(
             `avara-cal-rise flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full text-sm font-semibold transition-[background-color,transform] duration-500 ${SOFT} active:scale-[0.98]`,
             FOCUS,
@@ -1693,7 +1680,7 @@ function EventPopup({
           )}
           style={at(220)}
         >
-          Join with {PLATFORM_LABEL[event.platform] ?? "Discord"}
+          <span className="hidden sm:inline">Join with {PLATFORM_LABEL[event.platform] ?? "Discord"}</span>
           <PlatformIcon className="size-4" />
         </button>
       </div>
@@ -1805,10 +1792,10 @@ function CellEvents({
   const moreOpen = activePopupEventId === moreId;
   return (
     <>
-      <div className="flex-1 space-y-1 overflow-y-auto pr-0.5 [-ms-overflow-style:none] [scrollbar-width:none] sm:space-y-1.5 [&::-webkit-scrollbar]:hidden">
+      <div className="min-h-0 flex-1 space-y-0.5 overflow-hidden sm:space-y-1">
         {events.slice(0, MAX_CHIPS).map((event, i) => {
           const isOpen = activePopupEventId === event.id;
-          const PlatformIcon = PLATFORM_ICON[event.platform] ?? MessageSquare;
+          const PlatformIcon = PLATFORM_ICON[event.platform] ?? DiscordIcon;
           return (
             <button
               key={event.id}
@@ -1851,7 +1838,7 @@ function CellEvents({
               tone === "plain" ? "hover:text-foreground" : "hover:text-current",
             )}
           >
-            <span className="hidden @[8rem]:inline">View </span>+{overflow} more
+            +{overflow}<span className="hidden sm:inline"> more</span>
           </button>
         )}
       </div>
@@ -2167,7 +2154,7 @@ function CellNotes({
   };
   return (
     <>
-      <div className="flex-1 space-y-1 overflow-y-auto pr-0.5 [-ms-overflow-style:none] [scrollbar-width:none] sm:space-y-1.5 [&::-webkit-scrollbar]:hidden">
+      <div className="min-h-0 flex-1 space-y-0.5 overflow-hidden sm:space-y-1">
         {notes.slice(0, MAX_CHIPS).map((note, i) => (
           <button
             key={note.id}
@@ -2201,7 +2188,7 @@ function CellNotes({
               tone === "plain" ? "hover:text-foreground" : "hover:text-current",
             )}
           >
-            <span className="hidden @[8rem]:inline">View </span>+{overflow} more
+            +{overflow}<span className="hidden sm:inline"> more</span>
           </button>
         )}
       </div>
@@ -2271,7 +2258,7 @@ function NotesAgenda({
               <span
                 className={cn(
                   "flex size-9 shrink-0 items-center justify-center rounded-full text-sm font-semibold",
-                  dayObj.dateKey === todayKey ? theme.primaryBg : WELL_BUTTON[tone],
+                  dayObj.dateKey === todayKey ? (tone === "plain" ? theme.primaryBg : PRIMARY_ON_SURFACE[tone]) : WELL_BUTTON[tone],
                 )}
               >
                 {dayObj.day}
@@ -2333,6 +2320,7 @@ export interface CalendarEvent {
 
 export interface CalendarDashboardProps {
   variant?: CalendarVariant;
+  /** Accent for the Add button, active states and focus rings. `"default"` is black in light mode and white in dark mode. */
   color?: CalendarColor;
   /** Extra classes for the outer element, e.g. to cap its width. */
   className?: string;
@@ -2368,7 +2356,7 @@ const MODAL_SURFACE: Record<Tone, string> = {
 
 export default function CalendarDashboard({
   variant = "default",
-  color = "primary",
+  color = "default",
   className,
   showEvents = true,
   showNotes = false,
@@ -2377,24 +2365,22 @@ export default function CalendarDashboard({
 }: CalendarDashboardProps) {
   const isDark = useThemeDetector();
   const styles = dashboardVariants[variant] || dashboardVariants.default;
-  const theme = colorThemes[color] || colorThemes.primary;
+  const theme = PRIMARY_THEME;
   const tone = toneOf(variant);
   const isLiquidGlass = variant === "liquid-glass";
   const isGlass = tone !== "plain";
   const titleId = React.useId();
 
-  // Check if color is a custom hex (starts with #) or arbitrary CSS color
-  const isCustomColor =
-    typeof color === "string" &&
-    (color.startsWith("#") || color.startsWith("rgb") || color.startsWith("hsl"));
-
-  const customVars = isCustomColor
-    ? ({
-        "--primary": color,
-        "--primary-foreground": "#ffffff",
-        "--ring": color,
-      } as React.CSSProperties)
-    : undefined;
+  // Default is black and white: the primary token follows the page's own foreground and background.
+  const accent = resolveAccent(color);
+  const customVars = (
+    isDefaultAccent(color)
+      ? {
+          "--primary": "var(--foreground)",
+          "--primary-foreground": isLiquidGlass ? "#09090b" : "var(--background)",
+        }
+      : accentTokens(color)
+  ) as React.CSSProperties;
 
   const [currentDate, setCurrentDate] = useState(new Date());
   const [view, setView] = useState<CalendarView>("month");
@@ -2630,6 +2616,19 @@ export default function CalendarDashboard({
     return currentDate.toLocaleDateString("en-US", { month: "long", year: "numeric" });
   }, [view, currentDate, calendarDays]);
 
+  /** The phone heading: "Dec 2026" rather than "December 2026". */
+  const periodLabelShort = useMemo(
+    () =>
+      view === "week"
+        ? periodLabel
+        : currentDate.toLocaleDateString("en-US", {
+            month: "short",
+            ...(view === "day" && { day: "numeric" }),
+            year: "numeric",
+          }),
+    [view, currentDate, periodLabel],
+  );
+
   const todayKey = toKey(new Date());
 
   // The week and day views open at the working day instead of midnight.
@@ -2808,7 +2807,7 @@ export default function CalendarDashboard({
   const gridKey = `${activeMode}-${view}-${calendarDays[0]?.dateKey}`;
   const isPlainGrid = !isGlass;
   /** The hover pill takes the shape of the date cells it slides over. */
-  const cellRound = isGlass ? "rounded-none" : "rounded-xl md:rounded-[1.25rem]";
+  const cellRound = isGlass ? "rounded-none" : "rounded-[6px] sm:rounded-xl lg:rounded-[1.15rem]";
   const labelClass = cn("mb-1.5 ml-1 block text-sm font-medium", isGlass ? "text-current opacity-90" : "text-foreground");
 
   const filterPanel = (onWell: boolean) => (
@@ -2970,61 +2969,46 @@ export default function CalendarDashboard({
         <main className="flex h-full min-w-0 flex-1 flex-col">
           <header
             className={cn(
-              "z-10 flex flex-shrink-0 flex-col items-start justify-between gap-4 p-4 transition-colors duration-300 sm:p-5 lg:flex-row lg:items-center",
+              "z-10 flex flex-shrink-0 flex-wrap items-center gap-x-3 gap-y-2 p-3 transition-colors duration-300 sm:gap-y-3 sm:p-5 lg:justify-end",
               styles.header,
             )}
           >
-            <div className="flex w-full items-center justify-between gap-3 lg:w-auto">
-              <div className="flex min-w-0 items-center gap-2 sm:gap-3 lg:hidden">
-                {activeMode && (
-                  <button
-                    type="button"
-                    onClick={() => setIsMobileSidebarOpen(true)}
-                    aria-label="Open calendar filters"
-                    className={cn(
-                      `avara-cal-rise inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full transition-[background-color,transform] duration-500 ${SOFT} active:scale-95`,
-                      FOCUS,
-                      WELL_BUTTON[tone],
-                    )}
-                  >
-                    <Menu className="size-4" />
-                  </button>
-                )}
-                <h2
-                  key={periodLabel}
-                  className={cn("avara-cal-rise truncate text-base font-semibold sm:text-2xl", TEXT[tone])}
-                  style={at(40)}
-                >
-                  {periodLabel}
-                </h2>
-              </div>
-
+            <div className="flex min-w-0 items-center gap-2.5 lg:hidden">
               {activeMode && (
                 <button
                   type="button"
-                  aria-label={notesOn ? "Add note" : "Add event"}
-                  onClick={() => openAddModalForDate(toKey(currentDate))}
-                  style={at(80)}
+                  onClick={() => setIsMobileSidebarOpen(true)}
+                  aria-label="Open calendar filters"
                   className={cn(
-                    `avara-cal-rise ml-auto inline-flex h-9 cursor-pointer items-center gap-2 rounded-full px-3.5 text-sm font-semibold transition-[background-color,opacity,transform] duration-500 ${SOFT} active:scale-[0.98] sm:px-4 lg:ml-0`,
+                    `avara-cal-rise inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full transition-[background-color,transform] duration-500 ${SOFT} active:scale-95 sm:size-9`,
                     FOCUS,
-                    theme.primaryBg,
+                    WELL_BUTTON[tone],
                   )}
                 >
-                  <Plus className="size-4" /> <span className="hidden sm:inline">Add</span>
+                  <Menu className="size-4" />
                 </button>
               )}
+              <h2
+                key={periodLabel}
+                className={cn("avara-cal-rise truncate text-base font-semibold tracking-tight sm:text-2xl", TEXT[tone])}
+                style={at(40)}
+              >
+                <span className="sm:hidden">{periodLabelShort}</span>
+                <span className="hidden sm:inline">{periodLabel}</span>
+              </h2>
             </div>
 
-            <div className="flex w-full flex-wrap items-center justify-between gap-2 sm:gap-3 lg:w-auto lg:justify-end">
-              <div className="avara-cal-rise lg:hidden" style={at(110)}>
-                <NavCluster
-                  onPrev={prevPeriod}
-                  onNext={nextPeriod}
-                  onToday={goToToday}
-                  variant={variant}
-                />
-              </div>
+            <div className="avara-cal-rise ml-auto lg:hidden" style={at(110)}>
+              <NavCluster
+                onPrev={prevPeriod}
+                onNext={nextPeriod}
+                onToday={goToToday}
+                variant={variant}
+              />
+            </div>
+
+            {/* Its own row on a phone: the nav sits beside the month above, the switches and buttons go here. */}
+            <div className="flex min-w-0 grow flex-wrap items-center justify-between gap-1.5 sm:justify-end sm:gap-2">
               {modeOptions.length > 1 && activeMode && (
                 <div className="avara-cal-rise" style={at(125)}>
                   <SegmentedSwitch
@@ -3046,18 +3030,34 @@ export default function CalendarDashboard({
                 />
               </div>
               {activeMode && (
-                <button
-                  type="button"
-                  onClick={handleExportCSV}
-                  style={at(170)}
-                  className={cn(
-                    `avara-cal-rise hidden h-9 cursor-pointer items-center gap-2 rounded-full px-4 text-sm font-medium transition-[background-color,transform] duration-500 ${SOFT} active:scale-[0.98] sm:inline-flex`,
-                    FOCUS,
-                    WELL_BUTTON[tone],
-                  )}
-                >
-                  Export <Download className="size-4" />
-                </button>
+                <div className="flex items-center gap-1.5 sm:gap-2">
+                  <button
+                    type="button"
+                    aria-label={notesOn ? "Add note" : "Add event"}
+                    onClick={() => openAddModalForDate(toKey(currentDate))}
+                    style={at(160)}
+                    className={cn(
+                      `avara-cal-rise inline-flex h-8 w-8 cursor-pointer items-center justify-center gap-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-[background-color,opacity,transform] duration-500 ${SOFT} active:scale-[0.98] sm:h-9 sm:w-auto sm:gap-2 sm:px-4 sm:text-sm`,
+                      FOCUS,
+                      tone === "plain" ? theme.primaryBg : PRIMARY_ON_SURFACE[tone],
+                    )}
+                  >
+                    <Plus className="size-3.5 sm:size-4" /> <span className="hidden sm:inline">{notesOn ? "Add note" : "Add event"}</span>
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Export CSV"
+                    onClick={handleExportCSV}
+                    style={at(180)}
+                    className={cn(
+                      `avara-cal-rise inline-flex h-8 w-8 cursor-pointer items-center justify-center gap-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-[background-color,transform] duration-500 ${SOFT} active:scale-[0.98] sm:h-9 sm:w-auto sm:gap-2 sm:px-4 sm:text-sm`,
+                      FOCUS,
+                      WELL_BUTTON[tone],
+                    )}
+                  >
+                    <span className="hidden sm:inline">Export</span> <Download className="size-3.5 sm:size-4" />
+                  </button>
+                </div>
               )}
             </div>
           </header>
@@ -3098,7 +3098,7 @@ export default function CalendarDashboard({
                   rounded={cellRound}
                   pillClass={CELL_PILL_Z}
                   className={cn(
-                    "grid flex-1 auto-rows-[minmax(65px,1fr)] grid-cols-7 md:auto-rows-[minmax(95px,1fr)] lg:auto-rows-[minmax(120px,1fr)]",
+                    "grid flex-1 auto-rows-[6rem] grid-cols-7 sm:auto-rows-[7rem] lg:auto-rows-[8rem]",
                     styles.gridGap,
                   )}
                 >
@@ -3205,7 +3205,7 @@ export default function CalendarDashboard({
                           <span
                             className={cn(
                               "flex size-6 items-center justify-center rounded-full text-xs font-semibold sm:size-7 sm:text-sm",
-                              isToday && theme.primaryBg,
+                              isToday && (tone === "plain" ? theme.primaryBg : PRIMARY_ON_SURFACE[tone]),
                             )}
                           >
                             {dayObj.day}
@@ -3375,7 +3375,7 @@ export default function CalendarDashboard({
                         options={NOTE_TYPE_OPTIONS}
                         value={noteType}
                         onChange={setNoteType}
-                        color={color}
+                        color={accent ?? "zinc"}
                         variant={isLiquidGlass ? "liquid-glass" : isGlass ? "glass" : "filled"}
                         inputSize="sm"
                       />
@@ -3407,7 +3407,7 @@ export default function CalendarDashboard({
                       options={EVENT_TYPE_OPTIONS}
                       value={eventType}
                       onChange={setEventType}
-                      color={color}
+                      color={accent ?? "zinc"}
                       variant={isLiquidGlass ? "liquid-glass" : isGlass ? "glass" : "filled"}
                       inputSize="sm"
                     />
@@ -3419,7 +3419,7 @@ export default function CalendarDashboard({
                       options={EVENT_PLATFORM_OPTIONS}
                       value={eventPlatform}
                       onChange={setEventPlatform}
-                      color={color}
+                      color={accent ?? "zinc"}
                       variant={isLiquidGlass ? "liquid-glass" : isGlass ? "glass" : "filled"}
                       inputSize="sm"
                     />
@@ -3443,7 +3443,7 @@ export default function CalendarDashboard({
                     className={cn(
                       `h-11 cursor-pointer rounded-full px-6 text-sm font-semibold transition-[background-color,opacity,transform] duration-500 ${SOFT} active:scale-[0.98]`,
                       FOCUS,
-                      theme.primaryBg,
+                      tone === "plain" ? theme.primaryBg : PRIMARY_ON_SURFACE[tone],
                     )}
                   >
                     {isEditing ? "Update" : "Add"} {isNoteModal ? "Note" : "Event"}
@@ -3529,7 +3529,7 @@ function CalendarCell({
       onClick={onClickCell}
       style={at(animDelay)}
       className={cn(
-        "avara-cal-rise @container relative flex h-full flex-col p-1.5 sm:p-2",
+        "avara-cal-rise @container relative flex h-24 flex-col p-1 sm:h-28 lg:h-32 lg:p-3",
         onClickCell ? "cursor-pointer" : "cursor-default",
         isAnyPopupOpen ? "z-30" : "z-10",
         TEXT[tone],
@@ -3539,8 +3539,8 @@ function CalendarCell({
     >
       <div
         className={cn(
-          "mb-1 flex size-5 shrink-0 items-center justify-center rounded-full text-xs font-medium sm:mb-2 sm:size-7 sm:text-sm",
-          isToday ? theme.primaryBg : isGray && cn("opacity-50", tone === "plain" && "text-muted-foreground"),
+          "mb-0.5 flex size-5 shrink-0 items-center justify-center rounded-full text-xs font-medium sm:mb-1 sm:size-6 sm:text-sm lg:size-7",
+          isToday ? (tone === "plain" ? theme.primaryBg : PRIMARY_ON_SURFACE[tone]) : isGray && cn("opacity-50", tone === "plain" && "text-muted-foreground"),
         )}
       >
         {day}

@@ -131,7 +131,7 @@ export default function InlineShortcut() {
 
 ## Works with other components
 
-- Pair `Kbd` inside [Command](https://avaraui.com/docs/reactjs/command) and [Command Palette](https://avaraui.com/docs/reactjs/command-palette) item rows and triggers.
+- Pair `Kbd` inside [Command Palette](https://avaraui.com/docs/reactjs/command-palette) item rows and search triggers.
 - Put `Kbd` in [Tooltip](https://avaraui.com/docs/reactjs/tooltip) labels to surface keyboard shortcuts on hover.
 
 ## How do I show a shortcut like Cmd+K with Kbd?

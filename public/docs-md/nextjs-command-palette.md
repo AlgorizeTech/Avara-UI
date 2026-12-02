@@ -1,12 +1,12 @@
 ---
 title: "Command Palette"
-description: "Shadcn Command Palette. A keyboard-first `CommandPalette` with `linear`, `nested` drill-down, `inline`."
+description: "An always-open `CommandPalette` with searchable commands, nested drill-down menus and streaming Ask AI answers. Free shadcn/ui Command Palette component."
 url: https://avaraui.com/docs/nextjs/command-palette
 ---
 
 # Command Palette
 
-A keyboard-first `CommandPalette` with `linear`, `nested` drill-down, `inline`, and streaming `ai` variants triggered via search bar or `Ctrl+K`.
+An always-open `CommandPalette` with searchable commands, nested drill-down menus and streaming Ask AI answers.
 
 ## Installation
 
@@ -25,39 +25,32 @@ npx shadcn@latest add @avara-ui/command-palette
 
 ## Linear
 
-Click the search box in the top right (or press Ctrl+K) to open the command palette modal over the dimmed overlay.
+Grouped commands with shortcut keycaps. Type to filter, arrow keys to move.
 
-- Pass `variant="linear"` selects the Linear-inspired command palette variant.
-- `triggerPlaceholder="Search anything..."` sets the placeholder label inside the initial search bar trigger.
+- Pass `groups` to supply your own commands.
 
 ```tsx
 "use client";
 
 import { CommandPalette } from "@/components/custom/blocks/CommandPaletteBlock";
 
-export default function AppHeader() {
+export default function QuickActions() {
   return (
-    <header className="flex items-center justify-between p-4 border-b">
-      <span className="text-sm font-medium">Projects</span>
-
-      {/* Renders the search box trigger initially; opens modal on click or Ctrl+K */}
-      <CommandPalette
-        variant="linear"
-        triggerPlaceholder="Search anything..."
-        placeholder="Search pages, projects and actions"
-        onSelect={(item) => console.log("Selected:", item.id)}
-      />
-    </header>
+    <CommandPalette
+      variant="linear"
+      placeholder="Search pages, projects and actions"
+      onSelect={(item) => console.log("Selected:", item.id)}
+    />
   );
 }
 ```
 
 ## Nested
 
-Contextual issue actions with drill-down sub-menus for Status, Assignee, Priority, and Project. Press Backspace or click ← to return.
+Actions for one record, with Status, Assignee, Priority and Project sub-menus.
 
-- Pass `variant="nested"` enables contextual badge pills and multi-level sub-menus with live selection checkmarks.
-- `contextId="AVA-214"` displays the active record identifier pill beside the search input.
+- Use `variant="nested"` for drill-down sub-menus. Backspace goes back.
+- `nestedState` holds the current values, so keep it in state.
 
 ```tsx
 "use client";
@@ -69,158 +62,106 @@ import {
   type NestedPaletteState,
 } from "@/components/custom/blocks/CommandPaletteBlock";
 
-export default function IssueCommandHeader() {
-  const [issueState, setIssueState] = useState<NestedPaletteState>(
+export default function IssueActions() {
+  const [issue, setIssue] = useState<NestedPaletteState>(
     DEFAULT_NESTED_PALETTE_STATE,
   );
 
   return (
-    <header className="flex items-center justify-between p-4 border-b">
-      <span className="text-sm font-medium">Rewrite the welcome email</span>
-
-      {/* Contextual drill-down palette with Status, Assignee, Priority & Project sub-menus */}
-      <CommandPalette
-        variant="nested"
-        contextId="AVA-214"
-        contextTitle="Rewrite the welcome email"
-        nestedState={issueState}
-        onNestedStateChange={setIssueState}
-        triggerPlaceholder="Search anything..."
-      />
-    </header>
-  );
-}
-```
-
-## Inline
-
-Always-open embedded command palette without a trigger bar or modal overlay — type immediately to filter items.
-
-- Pass `variant="inline"` renders the palette permanently open directly in your layout with no backdrop modal.
-
-```tsx
-"use client";
-
-import { CommandPalette } from "@/components/custom/blocks/CommandPaletteBlock";
-
-export default function InlineCommandPalette() {
-  return (
-    <div className="w-full max-w-xl mx-auto p-4">
-      {/* Always-open inline palette — no modal or trigger button */}
-      <CommandPalette
-        variant="inline"
-        placeholder="Search pages, projects and actions"
-        onSelect={(item) => console.log("Selected:", item.id)}
-      />
-    </div>
+    <CommandPalette
+      variant="nested"
+      contextId="AVA-214"
+      contextTitle="Rewrite the welcome email"
+      nestedState={issue}
+      onNestedStateChange={setIssue}
+    />
   );
 }
 ```
 
 ## Ask AI
 
-Search or ask any question — displays a skeleton loader, streams the answer character by character with citations, and lists matching help center sources (or a support fallback).
+Suggested questions, then a streamed answer with citations and sources.
 
-- Pass `variant="ai"` enables suggested questions, skeleton loading state, streamed AI answers with citations, and follow-up queries.
+- Use `variant="ai"` for Ask AI. Answers come from a built-in knowledge base, not a model.
 
 ```tsx
 "use client";
 
 import { CommandPalette } from "@/components/custom/blocks/CommandPaletteBlock";
 
-export default function AskAiCommandPalette() {
+export default function HelpSearch() {
   return (
-    <header className="flex items-center justify-between p-4 border-b">
-      <span className="text-sm font-medium">Help Center</span>
-
-      {/* Click trigger or press Ctrl+K; click any question or type your own to stream an AI answer */}
-      <CommandPalette
-        variant="ai"
-        triggerPlaceholder="Search anything..."
-        placeholder="Search or ask a question"
-        onSelect={(item) => console.log("Selected:", item.id)}
-      />
-    </header>
+    <CommandPalette
+      variant="ai"
+      placeholder="Search or ask a question"
+      onSelect={(item) => console.log("Selected:", item.id)}
+    />
   );
 }
 ```
 
 ## About Command Palette
 
-**What it is.** `CommandPalette` is a high-level command launcher shipping four `variant` presets: `linear` (header trigger + `Ctrl+K` modal), `nested` (contextual `contextId` pill + drill-down sub-menus), `inline` (always-open embedded palette), and `ai` (streaming AI answers with citations).
+**What it is.** `CommandPalette` is a command list that sits open in your layout, in three `variant` presets: `linear` (grouped commands), `nested` (sub-menus for one record) and `ai` (suggested questions and streamed answers with sources).
 
-**How it is built.** Handles the `Ctrl+K` / `⌘K` shortcut, filtering, nested sub-menu navigation (`Backspace` to go back) and the modal overlay in a single component. The only npm dependency is `lucide-react`. The `ai` variant is a front-end demo: its answers come from a built-in knowledge base, not a model.
+**How it is built.** One tray with a search field, a list and a row of key hints. A single pill slides to the active row, whether the pointer or the arrow keys moved it, and rows blur in from the top down. The icons are the animated set, and nothing needs an animation library.
 
-**When to use it.** Use `CommandPalette` when you want a ready-made `Ctrl+K` launcher or Ask-AI search modal. For low-level composable menu primitives, use [Command](https://avaraui.com/docs/nextjs/command).
+**When to use it.** Use it where a command list belongs on the page: a settings sidebar, an app home, a help center. For a `Ctrl+K` overlay, wrap it in your own dialog.
 
 ## For AI agents
 
 **When to use**
 
-- Ready-to-use `Ctrl+K` launchers (`linear`), contextual issue action menus (`nested`), embedded search (`inline`), or Ask-AI modals (`ai`)
+- A searchable command list, a record's actions with drill-down sub-menus, or a help search that answers questions
 
 **When not to use**
 
-- Custom low-level command menu composition — use [Command](https://avaraui.com/docs/nextjs/command)
+- A plain dropdown of options — use [Select](https://avaraui.com/docs/nextjs/select)
 
 **Agent notes**
 
 - Named export: `import { CommandPalette } from "@/components/custom/blocks/CommandPaletteBlock"`
-- Pass `contextId` with `variant="nested"` to show the active record badge beside the search input
-- Pass `groups` to supply your own commands; only the `linear` and `inline` variants read it, while `nested` and `ai` ignore it
-- `variant="ai"` does not call a model. Answers are canned entries matched by keyword, so connect your own backend if you need real answers
-- `onOpenChange` only fires in controlled mode (when `open` is set); use `defaultOpen` for uncontrolled use
+- The palette is always open. It has no trigger, backdrop or shortcut, so wrap it in your own dialog and `Ctrl+K` listener to overlay it
+- Pass `groups` to supply your own commands; only `variant="linear"` reads it
+- Pass `contextId` and `contextTitle` with `variant="nested"` to name the record
+- `variant="ai"` does not call a model. Answers are canned entries matched by keyword, so connect your own backend for real answers
 
 ## Props Reference
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `variant` | `"linear" \| "nested" \| "inline" \| "ai"` | `"linear"` | Selects the command palette variant. `linear` renders the trigger + grouped modal; `nested` enables contextual issue actions with drill-down sub-menus; `inline` renders the palette always open directly on the page without a modal; `ai` adds suggested questions and streamed AI answers with sources. |
-| `open` | `boolean` | `undefined` | Controls the visibility of the command palette modal (controlled mode). |
-| `defaultOpen` | `boolean` | `false` | Sets the initial open state when using the component in uncontrolled mode. |
-| `onOpenChange` | `(open: boolean) => void` | `undefined` | Controlled mode only (when `open` is set): called with the next state on trigger click, backdrop click, Escape, or `Ctrl+K` / `⌘K`. Uncontrolled instances toggle internally and do not call it. |
-| `triggerPlaceholder` | `string` | `"Search anything..."` | Placeholder label displayed inside the initial search bar trigger button. |
-| `placeholder` | `string` | `"Search pages, projects and actions"` | Search input placeholder inside the open modal dialog (defaults to `"Type a command or search"` in the `nested` variant). |
-| `groups` | `CommandPaletteGroupType[]` | `DEFAULT_COMMAND_PALETTE_GROUPS` | Grouped sections and items (with icons, tags, shortcut keycaps, and keywords) displayed in the `linear` and `inline` variants. Ignored by `nested` and `ai`. |
-| `onSelect` | `(item: CommandPaletteItemType) => void` | `undefined` | Callback fired when an item is clicked or activated with the `Enter` key. |
-| `shortcuts` | `string[]` | `["Ctrl", "K"]` | Shortcut keycap badges rendered on the right of the trigger bar. Automatically displays `⌘` on macOS. |
-| `contextId` | `string` | `"AVA-214"` | Record/issue identifier badge rendered beside the search input in the `nested` variant. |
-| `contextTitle` | `string` | `"Rewrite the welcome email"` | Primary section heading shown in the root view of the `nested` variant. |
-| `nestedState` | `NestedPaletteState` | `DEFAULT_NESTED_PALETTE_STATE` | Current values for `status`, `assignee`, `priority`, and `project` in the `nested` variant. |
-| `onNestedStateChange` | `(next: NestedPaletteState) => void` | `undefined` | Callback fired whenever a user selects an option inside a nested sub-menu. |
-| `color` | `string` | `undefined` | Optional custom accent color override (hex or CSS custom property). |
-| `triggerClassName` | `string` | `undefined` | Additional Tailwind CSS classes applied directly to the trigger search bar button. |
-| `className` | `string` | `undefined` | Standard Tailwind CSS overrides applied to the outer container. |
+| `variant` | `"linear" \| "nested" \| "ai"` | `"linear"` | The palette: grouped commands, drill-down sub-menus for one record, or Ask AI. |
+| `placeholder` | `string` | By variant | Placeholder in the search field. |
+| `groups` | `CommandPaletteGroupType[]` | `DEFAULT_COMMAND_PALETTE_GROUPS` | Grouped commands for `linear`. Each item takes `id` and `label`, plus optional `icon`, `tag`, `shortcuts`, `keywords`, `onSelect` and `disabled`. |
+| `onSelect` | `(item: CommandPaletteItemType) => void` | `undefined` | Called when a command, page or source is clicked or chosen with `Enter`. |
+| `contextId` | `string` | `"AVA-214"` | `nested`: the record's identifier, shown beside the search field. |
+| `contextTitle` | `string` | `"Rewrite the welcome email"` | `nested`: the heading of the first group. |
+| `nestedState` | `NestedPaletteState` | `DEFAULT_NESTED_PALETTE_STATE` | `nested`: current `status`, `assignee`, `priority` and `project`. When set, it takes precedence over the palette's own copy. |
+| `onNestedStateChange` | `(next: NestedPaletteState) => void` | `undefined` | `nested`: called with the new state when an option is chosen. |
+| `className` | `string` | `undefined` | Classes for the outer tray. It is `max-w-xl` by default. |
 
 ## Works with other components
 
-- Embed `CommandPalette` inside [Navbar](https://avaraui.com/docs/nextjs/navbar) or [Sidebar](https://avaraui.com/docs/nextjs/sidebar) headers.
+- Put `CommandPalette` in a [Sidebar](https://avaraui.com/docs/nextjs/sidebar) or on an app home as a launcher.
+- Show shortcut hints elsewhere with [Kbd](https://avaraui.com/docs/nextjs/kbd).
 - Pair `variant="ai"` with [AI Chat](https://avaraui.com/docs/nextjs/ai-chat) for a full conversation after the first answer.
-- Use [Command](https://avaraui.com/docs/nextjs/command) when you want to compose the menu from primitives instead.
 
-## How do I embed CommandPalette inline without a modal overlay?
+## How do I open CommandPalette with Ctrl+K?
 
-Set `variant="inline"`. The palette renders open inside your layout with no trigger bar, no backdrop and no `Ctrl+K` listener, and it fills up to `max-w-xl` of its container. Pass `groups` and `onSelect` as usual; `onOpenChange`, `open` and `shortcuts` have no effect in this variant.
+It is always open, so it has no trigger and no shortcut. Render it inside your own dialog, listen for `Ctrl+K` or `⌘K` yourself and toggle the dialog. The palette then sits in the overlay like any other content.
 
-## How do I control CommandPalette's open state from my own button?
+## How do I add my own commands?
 
-Pass `open` and `onOpenChange`. Once `open` is defined the palette is controlled: it calls `onOpenChange(next)` on trigger click, backdrop click, Escape or `Ctrl+K`, and you must store the value. Leave `open` out and use `defaultOpen` if you want it to manage itself.
+Pass `groups`, an array of `{ heading, items }`. Each item takes `id` and `label`, plus optional `icon`, `tag`, `shortcuts`, `keywords`, `onSelect` and `disabled`. Typing filters on label, tag and keywords, and `Enter` skips disabled items. The palette-level `onSelect` also receives the chosen item.
 
-## Can I change the CommandPalette shortcut from Ctrl+K?
+## How do I keep the Status or Assignee a user picks?
 
-Not through props. The `shortcuts` prop only changes the keycap badges shown on the trigger, and on macOS a leading `"Ctrl"` displays as `⌘`. The listener on `window` always responds to `Ctrl` or `⌘` plus `K`, so changing the key means editing the component's source.
-
-## How do I add my own commands to the linear variant?
-
-Pass `groups`, an array of `{ heading, items }`. Each item takes `id` and `label`, plus optional `icon`, `tag`, `shortcuts`, `keywords`, `onSelect` and `disabled`. Typing filters on label, tag and keywords, and `Enter` skips disabled items. The component-level `onSelect` also receives the chosen item.
-
-## How do I keep the Status or Assignee a user picks in the nested variant?
-
-Pass both `nestedState` and `onNestedStateChange`, and store the value in React state, starting from `DEFAULT_NESTED_PALETTE_STATE`. When `nestedState` is set, it takes precedence over the palette's internal copy. Without `onNestedStateChange`, picking an option will not change the displayed values.
+Pass both `nestedState` and `onNestedStateChange`, and store the value in React state, starting from `DEFAULT_NESTED_PALETTE_STATE`. Without `nestedState` the palette keeps its own copy, which is lost on unmount.
 
 ## Does the Ask AI variant call a real AI model?
 
-No. `variant="ai"` is a front-end demo. It matches your question against a built-in `AI_KNOWLEDGE_BASE` by keyword, shows a skeleton for about a second, then types the canned answer with citations. Unmatched questions get a support fallback message. Wire your own backend to it if you need real answers.
+No. `variant="ai"` is a front-end demo. It matches your question against a built-in `AI_KNOWLEDGE_BASE` by keyword, shows a skeleton for about a second, then types the canned answer with citations. Unmatched questions get a support fallback. Wire your own backend to it if you need real answers.
 
 ---
 

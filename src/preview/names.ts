@@ -45,7 +45,6 @@ export const sandboxNames = [
   "collage-hero",
   "collapsible",
   "color-picker",
-  "command",
   "command-palette",
   "component-wall",
   "confidential-folder",
