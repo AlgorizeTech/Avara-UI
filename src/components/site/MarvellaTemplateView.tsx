@@ -487,8 +487,8 @@ function MarvellaMomentsAndCategoriesSection({
                 </div>
               </div>
 
-              {/* Secondary Card */}
-              <div className="flex flex-col">
+              {/* Secondary Card (hidden on small screens, shown on @md) */}
+              <div className="hidden @md:flex flex-col">
                 <div className="relative w-full">
                   <OrangeStarburstGlyph className="absolute top-2.5 left-2.5 z-10 h-4 w-4 text-[#F97316]" />
                   <div
@@ -1308,7 +1308,7 @@ function MarvellaCollectionsSection({
           {/* Left Half: Asymmetric Chamfered Studio Images & Caption */}
           <div className="@3xl:col-span-6 grid grid-cols-1 @md:grid-cols-2 gap-6 items-start">
             {/* Left Image + [Wear the Moment] */}
-            <div className="flex flex-col items-center">
+            <div className="flex flex-col items-start @md:items-center">
               <div
                 style={{
                   clipPath: "url(#marvella-shape-left)",
@@ -1322,7 +1322,7 @@ function MarvellaCollectionsSection({
                 />
               </div>
 
-              <div className="mt-6 flex items-center justify-center gap-2">
+              <div className="mt-6 flex items-center justify-start @md:justify-center gap-2">
                 <OrangeStarburstGlyph className="h-5 w-5 text-[#F97316]" />
                 <span className="text-[12px] font-medium tracking-tight text-zinc-700 dark:text-zinc-300">
                   [Wear the Moment]
@@ -2280,94 +2280,116 @@ function MarvellaHeroPreview({
         >
 
       {/* Top Editorial Header */}
-      <header className="relative z-20 flex items-start justify-between px-5 pt-5 @md:px-8 @md:pt-6 @4xl:px-10 @4xl:pt-7">
-        {/* Top Left: Contact Info */}
-        <div className="pl-2 text-[10.5px] @2xl:text-[11px] leading-[1.45] text-zinc-600 dark:text-zinc-400">
+      <header className="relative z-20 flex flex-col gap-3 px-5 pt-4 @md:flex-row @md:items-start @md:justify-between @md:px-8 @md:pt-6 @4xl:px-10 @4xl:pt-7">
+        {/* Mobile Top Row: Brand left + Icons right */}
+        <div className="flex items-center justify-between @md:contents">
+          {/* Desktop Left: Contact Info */}
+          <div className="hidden @md:block pl-2 text-[10.5px] @2xl:text-[11px] leading-[1.45] text-zinc-600 dark:text-zinc-400">
+            <a
+              href="mailto:info@marvella.com"
+              onClick={(e) => e.preventDefault()}
+              className="block hover:text-zinc-950 dark:hover:text-white transition-colors"
+            >
+              info@marvella.com
+            </a>
+            <span>(+12) 808 130 1190</span>
+          </div>
+
+          {/* Brand Wordmark (Left on mobile, Center on @md+) */}
+          <a
+            href="#home"
+            onClick={(e) => e.preventDefault()}
+            className={cn(
+              "text-[18px] @2xl:text-[19px] font-normal tracking-[-0.02em]",
+              isDark ? "text-white" : "text-zinc-950",
+            )}
+          >
+            marvella.
+          </a>
+
+          {/* Top Right: Social Icons + Follow us + Theme Toggle */}
+          <div className="flex items-center gap-1.5 @2xl:gap-2.5">
+            {onToggleTheme && (
+              <button
+                type="button"
+                onClick={onToggleTheme}
+                aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+                className={cn(
+                  "h-6.5 w-6.5 @md:h-7 @md:w-7 rounded-full border flex items-center justify-center transition-colors",
+                  isDark
+                    ? "border-white/20 text-zinc-300 hover:bg-white/10"
+                    : "border-zinc-400/70 text-zinc-700 hover:bg-zinc-900/5",
+                )}
+              >
+                {isDark ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
+              </button>
+            )}
+
+            <div className="flex items-center gap-1.5">
+              <a
+                href="#instagram"
+                onClick={(e) => e.preventDefault()}
+                aria-label="Instagram"
+                className={cn(
+                  "h-6.5 w-6.5 @md:h-7 @md:w-7 rounded-full border flex items-center justify-center transition-colors",
+                  isDark
+                    ? "border-white/25 text-zinc-200 hover:bg-white/10"
+                    : "border-zinc-400/75 text-zinc-800 hover:bg-zinc-900/5",
+                )}
+              >
+                <InstagramOutlineGlyph className="h-3.5 w-3.5" />
+              </a>
+              <a
+                href="#x"
+                onClick={(e) => e.preventDefault()}
+                aria-label="X"
+                className={cn(
+                  "h-6.5 w-6.5 @md:h-7 @md:w-7 rounded-full border flex items-center justify-center transition-colors",
+                  isDark
+                    ? "border-white/25 text-zinc-200 hover:bg-white/10"
+                    : "border-zinc-400/75 text-zinc-800 hover:bg-zinc-900/5",
+                )}
+              >
+                <XOutlineGlyph className="h-3 w-3" />
+              </a>
+              <a
+                href="#youtube"
+                onClick={(e) => e.preventDefault()}
+                aria-label="YouTube"
+                className={cn(
+                  "h-6.5 w-6.5 @md:h-7 @md:w-7 rounded-full border flex items-center justify-center transition-colors",
+                  isDark
+                    ? "border-white/25 text-zinc-200 hover:bg-white/10"
+                    : "border-zinc-400/75 text-zinc-800 hover:bg-zinc-900/5",
+                )}
+              >
+                <YouTubeOutlineGlyph className="h-3.5 w-3.5" />
+              </a>
+            </div>
+
+            <span className="hidden @md:inline text-[11px] font-medium text-zinc-700 dark:text-zinc-300 ml-0.5">
+              Follow us
+            </span>
+          </div>
+        </div>
+
+        {/* Mobile Sub-row: Contact Info cleanly split left/right */}
+        <div
+          className={cn(
+            "flex @md:hidden items-center justify-between border-b pb-2.5 text-[10px] leading-none",
+            isDark
+              ? "border-white/10 text-zinc-400"
+              : "border-black/[0.06] text-zinc-600",
+          )}
+        >
           <a
             href="mailto:info@marvella.com"
             onClick={(e) => e.preventDefault()}
-            className="block hover:text-zinc-950 dark:hover:text-white transition-colors"
+            className="hover:text-zinc-950 dark:hover:text-white transition-colors"
           >
             info@marvella.com
           </a>
           <span>(+12) 808 130 1190</span>
-        </div>
-
-        {/* Top Center: Brand Wordmark */}
-        <a
-          href="#home"
-          onClick={(e) => e.preventDefault()}
-          className={cn(
-            "text-[17px] @2xl:text-[19px] font-normal tracking-[-0.02em]",
-            isDark ? "text-white" : "text-zinc-950",
-          )}
-        >
-          marvella.
-        </a>
-
-        {/* Top Right: Social Icons + Follow us + Theme Toggle */}
-        <div className="flex items-center gap-2 @2xl:gap-2.5">
-          {onToggleTheme && (
-            <button
-              type="button"
-              onClick={onToggleTheme}
-              aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-              className={cn(
-                "h-7 w-7 rounded-full border flex items-center justify-center transition-colors",
-                isDark
-                  ? "border-white/20 text-zinc-300 hover:bg-white/10"
-                  : "border-zinc-400/70 text-zinc-700 hover:bg-zinc-900/5",
-              )}
-            >
-              {isDark ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
-            </button>
-          )}
-
-          <div className="flex items-center gap-1.5">
-            <a
-              href="#instagram"
-              onClick={(e) => e.preventDefault()}
-              aria-label="Instagram"
-              className={cn(
-                "h-7 w-7 rounded-full border flex items-center justify-center transition-colors",
-                isDark
-                  ? "border-white/25 text-zinc-200 hover:bg-white/10"
-                  : "border-zinc-400/75 text-zinc-800 hover:bg-zinc-900/5",
-              )}
-            >
-              <InstagramOutlineGlyph className="h-3.5 w-3.5" />
-            </a>
-            <a
-              href="#x"
-              onClick={(e) => e.preventDefault()}
-              aria-label="X"
-              className={cn(
-                "h-7 w-7 rounded-full border flex items-center justify-center transition-colors",
-                isDark
-                  ? "border-white/25 text-zinc-200 hover:bg-white/10"
-                  : "border-zinc-400/75 text-zinc-800 hover:bg-zinc-900/5",
-              )}
-            >
-              <XOutlineGlyph className="h-3 w-3" />
-            </a>
-            <a
-              href="#youtube"
-              onClick={(e) => e.preventDefault()}
-              aria-label="YouTube"
-              className={cn(
-                "h-7 w-7 rounded-full border flex items-center justify-center transition-colors",
-                isDark
-                  ? "border-white/25 text-zinc-200 hover:bg-white/10"
-                  : "border-zinc-400/75 text-zinc-800 hover:bg-zinc-900/5",
-              )}
-            >
-              <YouTubeOutlineGlyph className="h-3.5 w-3.5" />
-            </a>
-          </div>
-
-          <span className="hidden @md:inline text-[11px] font-medium text-zinc-700 dark:text-zinc-300 ml-0.5">
-            Follow us
-          </span>
         </div>
       </header>
 
