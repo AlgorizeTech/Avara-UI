@@ -21,7 +21,9 @@ import {
 } from "lucide-react";
 import { Cli } from "@/components/site/cli";
 import { AnimatedSectionTitle } from "@/components/site/AnimatedSectionTitle";
+import { ThemeColorPicker } from "@/components/site/ThemeColorPicker";
 import { revealThemeAt } from "@/components/site/theme";
+import { poppins } from "@/assets/fonts";
 import { cn } from "@/lib/utils";
 
 export type TechIconKey =
@@ -75,6 +77,12 @@ export interface TemplatePageProps {
   title: string;
   description: string;
   demoDomain: string;
+  defaultPrimaryColor?: string;
+  defaultFont?: {
+    className?: string;
+    fontFamily: string;
+    headingFontFamily?: string;
+  };
   pages: TemplatePreviewTab[];
   whatYouGet: {
     description: string;
@@ -269,6 +277,8 @@ export function TemplatePage({
   title,
   description,
   demoDomain,
+  defaultPrimaryColor = "#FA641E",
+  defaultFont,
   pages,
   whatYouGet,
   pagesOverview,
@@ -277,7 +287,35 @@ export function TemplatePage({
 }: TemplatePageProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [previewTheme, setPreviewTheme] = useState<"light" | "dark">("light");
+  const [selectedColor, setSelectedColor] = useState<string>("primary");
   const [device, setDevice] = useState<"desktop" | "tablet" | "mobile">("desktop");
+
+  const isDefaultColor =
+    !selectedColor || selectedColor === "primary" || selectedColor === "default";
+
+  const resolvedPrimaryColor = (() => {
+    if (isDefaultColor) return defaultPrimaryColor;
+    const presetMap: Record<string, string> = {
+      lavender: "#9b8afb",
+      indigo: "#6366f1",
+      rose: "#f43f5e",
+      emerald: "#10b981",
+    };
+    return presetMap[selectedColor] ?? selectedColor;
+  })();
+
+  const resolvedDefaultFontFamily = defaultFont?.fontFamily ?? poppins.style.fontFamily;
+  const resolvedDefaultHeadingFontFamily =
+    defaultFont?.headingFontFamily ?? resolvedDefaultFontFamily;
+  const resolvedDefaultFontClassName = defaultFont?.className ?? poppins.className;
+
+  const previewCustomStyle = {
+    "--primary": resolvedPrimaryColor,
+    "--font-sans": resolvedDefaultFontFamily,
+    "--font-serif": resolvedDefaultHeadingFontFamily,
+    "--template-heading-font": resolvedDefaultHeadingFontFamily,
+    fontFamily: resolvedDefaultFontFamily,
+  } as React.CSSProperties;
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
   const previewRef = useRef<HTMLDivElement>(null);
@@ -353,6 +391,20 @@ export function TemplatePage({
             <ArrowUpRight className="size-3.5" aria-hidden="true" />
           </button>
         </div>
+      </div>
+
+      {/* Theme Color Picker Card (Default template tone + swatches + custom hex) */}
+      <style>{`
+        [data-template-preview] :where(h1, h2, h3, h4, h5, h6) {
+          font-family: var(--template-heading-font);
+        }
+      `}</style>
+      <div className="not-prose mb-4 rounded-2xl border border-foreground/[0.06] bg-foreground/[0.02] p-4">
+        <ThemeColorPicker
+          color={selectedColor}
+          onChange={setSelectedColor}
+          label="Theme Color"
+        />
       </div>
 
       {/* Preview Box (Avara UI Sandbox Shell Style) */}
@@ -464,6 +516,8 @@ export function TemplatePage({
         >
           <motion.div
             key={reloadKey}
+            data-template-preview=""
+            data-color-mode={isDefaultColor ? "default" : "custom"}
             initial={false}
             animate={{
               maxWidth:
@@ -474,8 +528,10 @@ export function TemplatePage({
                 ? { duration: 0 }
                 : { duration: 0.72, ease: [0.16, 1, 0.3, 1] }
             }
+            style={previewCustomStyle}
             className={cn(
               "w-full",
+              resolvedDefaultFontClassName,
               device !== "desktop" && "border-x border-foreground/[0.06]",
             )}
           >
@@ -833,7 +889,13 @@ export function TemplatePage({
 
             <div
               key={reloadKey}
-              className="flex-1 w-full min-w-0"
+              data-template-preview=""
+              data-color-mode={isDefaultColor ? "default" : "custom"}
+              style={previewCustomStyle}
+              className={cn(
+                "flex-1 w-full min-w-0",
+                resolvedDefaultFontClassName,
+              )}
             >
               {activePage.render(previewTheme, handleTogglePreviewTheme)}
             </div>

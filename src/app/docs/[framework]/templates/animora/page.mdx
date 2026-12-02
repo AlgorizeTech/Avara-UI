@@ -1,0 +1,32 @@
+import { docsPageMetadata } from "@/lib/docs-metadata";
+import { SITE_NAME } from "@/config/site";
+import { AnimoraTemplateView } from "@/components/site/AnimoraTemplateView";
+import { AnimatedSectionTitle } from "@/components/site/AnimatedSectionTitle";
+import { DocsJsonLd } from "@/components/seo/DocsJsonLd";
+
+export const metadata = docsPageMetadata("templates/animora", {
+  title: `Animora Creative Studio Template - ${SITE_NAME}`,
+  description:
+    "A minimalist creative studio homepage template framed with subtle 4-sided padding around a full-bleed HD background video, crisp editorial typography, connected pill CTA, glassmorphic offer badge, and animated scroll indicator.",
+});
+
+<AnimoraTemplateView />
+
+<AnimatedSectionTitle icon="zap" id="built-for-production">Built For Production</AnimatedSectionTitle>
+
+<div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6 not-prose">
+  <InfoCard title="Framed HD video hero">
+    <p>Surrounded by balanced 4-sided padding with rounded corners, full-bleed lightweight HD background video, and crisp atmospheric contrast.</p>
+  </InfoCard>
+  <InfoCard title="Glassmorphic offer badge">
+    <p>Includes a dismissible frosted-glass Special Offer card with Monthly Plan pricing pill and quick-action arrow button.</p>
+  </InfoCard>
+  <InfoCard title="Light & dark theme ready">
+    <p>Adapts seamlessly between light and dark modes with atmospheric gradient overlays and a built-in theme switcher.</p>
+  </InfoCard>
+  <InfoCard title="Accessible & motion-safe">
+    <p>Keyboard navigation, semantic landmarks, and reduced-motion fallbacks are baked into every interactive block.</p>
+  </InfoCard>
+</div>
+
+<DocsJsonLd slug="templates/animora" />
