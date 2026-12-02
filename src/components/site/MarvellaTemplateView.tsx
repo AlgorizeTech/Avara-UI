@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
-import { ArrowRight, ArrowUpRight, Globe, Moon, Plus, Sun } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Eye, Globe, Moon, Plus, Shirt, Sun } from "lucide-react";
 import { TemplatePage, type TemplatePreviewTab } from "@/components/site/TemplatePage";
 import { dmSans, inter } from "@/assets/fonts";
 import { cn } from "@/lib/utils";
@@ -225,6 +225,669 @@ function MarvellaPartnerMarquee({
             </div>
           </motion.div>
         )}
+      </div>
+    </section>
+  );
+}
+
+const MARVELLA_MOMENTS_SLIDES = [
+  {
+    id: "going-distance",
+    centerTitle: "©international - going distance",
+    centerYear: "2024",
+    centerImage:
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112598/13-1796112592619.jpg",
+    rightTitle: "©international - just do it",
+    rightYear: "2024",
+    rightImage:
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112597/14-1796112592617.jpg",
+  },
+  {
+    id: "just-do-it",
+    centerTitle: "©international - just do it",
+    centerYear: "2024",
+    centerImage:
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112597/14-1796112592617.jpg",
+    rightTitle: "©international - going distance",
+    rightYear: "2024",
+    rightImage:
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112598/13-1796112592619.jpg",
+  },
+];
+
+const MARVELLA_CATEGORY_ROWS = [
+  {
+    id: "jacket",
+    num: "[01]",
+    name: "Jacket",
+    count: "(361)",
+    description:
+      "Structured outerwear and technical windbreakers engineered for everyday layering and movement.",
+    image:
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112598/13-1796112592619.jpg",
+  },
+  {
+    id: "shirt",
+    num: "[02]",
+    name: "Shirt",
+    count: "(174)",
+    description:
+      "From everyday essentials to statement pieces, our curated collection is designed to celebrate your style, wherever life takes you.",
+    image:
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112597/14-1796112592617.jpg",
+  },
+  {
+    id: "jeans",
+    num: "[03]",
+    name: "Jeans",
+    count: "(368)",
+    description:
+      "Relaxed wide-leg denim and utility cargos built with heavyweight cotton for all-day durability.",
+    image:
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112598/13-1796112592619.jpg",
+  },
+  {
+    id: "outer",
+    num: "[04]",
+    name: "Outer",
+    count: "(117)",
+    description:
+      "Oversized shells, parkas, and seasonal statement coats crafted with weather-ready finishes.",
+    image:
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112597/14-1796112592617.jpg",
+  },
+  {
+    id: "shoes",
+    num: "[05]",
+    name: "Shoes",
+    count: "(78)",
+    description:
+      "Minimalist low-top silhouettes and rugged studio footwear designed to ground any look.",
+    image:
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112598/13-1796112592619.jpg",
+  },
+];
+
+function MarvellaMomentsAndCategoriesSection({
+  isDark,
+  prefersReducedMotion,
+}: {
+  isDark: boolean;
+  prefersReducedMotion: boolean | null;
+}) {
+  const [slideIdx, setSlideIdx] = useState(0);
+  const [activeCategoryId, setActiveCategoryId] = useState<string | null>("shirt");
+
+  const currentSlide = MARVELLA_MOMENTS_SLIDES[slideIdx];
+  const activeCategory =
+    MARVELLA_CATEGORY_ROWS.find((c) => c.id === activeCategoryId) ??
+    MARVELLA_CATEGORY_ROWS[1];
+
+  const handleNextSlide = () => {
+    setSlideIdx((prev) => (prev + 1) % MARVELLA_MOMENTS_SLIDES.length);
+  };
+
+  return (
+    <section
+      aria-label="Moments and Categories Showcase"
+      className={cn(
+        "not-prose relative w-full overflow-hidden transition-colors duration-300",
+        isDark ? "bg-[#090909] text-zinc-100" : "bg-white text-zinc-950",
+      )}
+    >
+      {/* Subtle Dashed Circular Background Rings */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 mx-auto max-w-[1020px] overflow-hidden"
+      >
+        <div
+          className={cn(
+            "hidden @3xl:block absolute left-[1%] top-[18px] h-[440px] w-[440px] rounded-full border border-dashed",
+            isDark ? "border-white/[0.04]" : "border-black/[0.045]",
+          )}
+        />
+        <div
+          className={cn(
+            "hidden @3xl:block absolute left-[50%] top-[10px] h-[440px] w-[440px] rounded-full border border-dashed",
+            isDark ? "border-white/[0.04]" : "border-black/[0.045]",
+          )}
+        />
+      </div>
+
+      <div className="relative z-10 mx-auto w-full max-w-[1020px] px-5 py-14 @md:px-8 @2xl:py-20 @4xl:px-10">
+        {/* SVG ClipPaths for Moments Cards & 2-Piece Segmented Portrait */}
+        <svg width="0" height="0" aria-hidden="true" className="absolute">
+          <defs>
+            <clipPath id="marvella-moments-center" clipPathUnits="objectBoundingBox">
+              <path d="M 0.25,0 L 0.90,0 Q 1,0 1,0.12 L 1,0.62 Q 1,0.72 0.94,0.79 L 0.80,0.95 Q 0.74,1 0.65,1 L 0.08,1 Q 0,1 0,0.88 L 0,0.36 Q 0,0.28 0.05,0.21 L 0.17,0.05 Q 0.21,0 0.25,0 Z" />
+            </clipPath>
+            <clipPath id="marvella-moments-right" clipPathUnits="objectBoundingBox">
+              <path d="M 0.44,0 L 1,0 L 1,1 L 0.12,1 Q 0,1 0,0.88 L 0,0.44 Q 0,0.35 0.07,0.28 L 0.30,0.06 Q 0.36,0 0.44,0 Z" />
+            </clipPath>
+            {/* 2-Piece Split ClipPaths for [EBST PART] Portrait */}
+            <clipPath id="marvella-split-tl" clipPathUnits="objectBoundingBox">
+              <path d="M 0.28,0 L 0.585,0 Q 0.615,0 0.615,0.03 L 0.615,0.41 Q 0.615,0.44 0.595,0.462 L 0.39,0.662 Q 0.368,0.684 0.335,0.684 L 0.03,0.684 Q 0,0.684 0,0.654 L 0,0.28 Q 0,0.22 0.045,0.175 L 0.175,0.045 Q 0.22,0 0.28,0 Z" />
+            </clipPath>
+            <clipPath id="marvella-split-br" clipPathUnits="objectBoundingBox">
+              <path d="M 0.66,0 L 0.91,0 Q 1,0 1,0.09 L 1,0.72 Q 1,0.78 0.955,0.825 L 0.825,0.955 Q 0.78,1 0.72,1 L 0.09,1 Q 0,1 0,0.91 L 0,0.73 Q 0,0.70 0.03,0.70 L 0.345,0.70 Q 0.378,0.70 0.40,0.678 L 0.608,0.474 Q 0.63,0.452 0.63,0.42 L 0.63,0.03 Q 0.63,0 0.66,0 Z" />
+            </clipPath>
+          </defs>
+        </svg>
+
+        {/* PART 1: "It's - about moments ©24" */}
+        <div className="relative">
+          {/* Top Heading + Small Circle Arrow */}
+          <div className="flex items-end @3xl:items-start justify-between gap-4">
+            <h2
+              className={cn(
+                "m-0 text-[32px] @md:text-[42px] @3xl:text-[52px] font-medium leading-[0.94] tracking-[-0.045em]",
+                isDark ? "text-white" : "text-zinc-950",
+              )}
+            >
+              It&apos;s - about
+              <br />
+              moments ©24
+            </h2>
+
+            <button
+              type="button"
+              onClick={handleNextSlide}
+              aria-label="Next moment"
+              className={cn(
+                "mb-1 @3xl:mb-0 @3xl:mt-8 @3xl:mr-[42%] h-8 w-8 @3xl:h-7 @3xl:w-7 rounded-full border flex items-center justify-center transition-colors cursor-pointer shrink-0",
+                isDark
+                  ? "border-white/20 text-zinc-300 hover:bg-white/10"
+                  : "border-zinc-200 text-zinc-700 hover:bg-zinc-100",
+              )}
+            >
+              <ArrowRight className="h-3.5 w-3.5" />
+            </button>
+          </div>
+
+          {/* Mobile & Tablet (< @3xl): Clean 2-Card Editorial Grid */}
+          <div className="mt-6 @3xl:hidden flex flex-col gap-6">
+            {/* Dots + LEARN MORE bar */}
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-1.5">
+                {MARVELLA_MOMENTS_SLIDES.map((s, idx) => (
+                  <button
+                    key={s.id}
+                    type="button"
+                    onClick={() => setSlideIdx(idx)}
+                    aria-label={`Show ${s.centerTitle}`}
+                    className={cn(
+                      "h-1.5 w-1.5 rounded-full transition-colors cursor-pointer",
+                      idx === slideIdx
+                        ? "bg-[#F97316]"
+                        : isDark
+                          ? "bg-zinc-700"
+                          : "bg-zinc-300",
+                    )}
+                  />
+                ))}
+              </div>
+              <button
+                type="button"
+                className={cn(
+                  "inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1 text-[9px] font-medium tracking-[0.05em] uppercase transition-colors cursor-pointer",
+                  isDark
+                    ? "border-white/25 text-white hover:bg-white hover:text-zinc-950"
+                    : "border-zinc-300 text-zinc-800 hover:bg-zinc-950 hover:text-white",
+                )}
+              >
+                <span>LEARN MORE</span>
+                <ArrowRight className="h-3 w-3" />
+              </button>
+            </div>
+
+            {/* 1 col on mobile, 2 cols on @md */}
+            <div className="grid grid-cols-1 @md:grid-cols-2 gap-5 items-start">
+              {/* Primary Card */}
+              <div className="flex flex-col">
+                <div className="relative w-full">
+                  <div
+                    style={{ clipPath: "url(#marvella-moments-center)" }}
+                    className={cn(
+                      "w-full overflow-hidden",
+                      isDark ? "bg-zinc-900" : "bg-[#E9ECEE]",
+                    )}
+                  >
+                    <img
+                      src={currentSlide.centerImage}
+                      alt={currentSlide.centerTitle}
+                      className="h-[220px] @md:h-[210px] w-full object-cover object-top"
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleNextSlide}
+                    aria-label="Open moment details"
+                    className={cn(
+                      "absolute top-3 right-3 h-10 w-10 rounded-[12px] flex items-center justify-center shadow-[0_8px_20px_rgba(0,0,0,0.08)] cursor-pointer",
+                      isDark
+                        ? "bg-zinc-900 text-white border border-white/15"
+                        : "bg-white text-zinc-950",
+                    )}
+                  >
+                    <ArrowUpRight className="h-4 w-4" />
+                  </button>
+                </div>
+                <div className="mt-2.5 flex items-baseline gap-2">
+                  <span
+                    className={cn(
+                      "text-[10.5px] font-semibold tracking-tight",
+                      isDark ? "text-white" : "text-zinc-950",
+                    )}
+                  >
+                    {currentSlide.centerTitle}
+                  </span>
+                  <span className="text-[9px] text-zinc-400">
+                    {currentSlide.centerYear}
+                  </span>
+                </div>
+              </div>
+
+              {/* Secondary Card */}
+              <div className="flex flex-col">
+                <div className="relative w-full">
+                  <OrangeStarburstGlyph className="absolute top-2.5 left-2.5 z-10 h-4 w-4 text-[#F97316]" />
+                  <div
+                    style={{ clipPath: "url(#marvella-moments-center)" }}
+                    className={cn(
+                      "w-full overflow-hidden",
+                      isDark ? "bg-zinc-900" : "bg-[#E9ECEE]",
+                    )}
+                  >
+                    <img
+                      src={currentSlide.rightImage}
+                      alt={currentSlide.rightTitle}
+                      className="h-[220px] @md:h-[210px] w-full object-cover object-top"
+                    />
+                  </div>
+                </div>
+                <div className="mt-2.5 flex items-baseline gap-2">
+                  <span
+                    className={cn(
+                      "text-[10.5px] font-semibold tracking-tight",
+                      isDark ? "text-white" : "text-zinc-950",
+                    )}
+                  >
+                    {currentSlide.rightTitle}
+                  </span>
+                  <span className="text-[9px] text-zinc-400">
+                    {currentSlide.rightYear}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Desktop (@3xl+): Original Staggered 12-Column Editorial Layout */}
+          <div className="hidden @3xl:grid mt-6 grid-cols-12 gap-8 items-start">
+            {/* Left Dots + LEARN MORE */}
+            <div className="col-span-3 flex flex-col items-start gap-2.5 pt-16">
+              <div className="flex items-center gap-1.5">
+                {MARVELLA_MOMENTS_SLIDES.map((s, idx) => (
+                  <button
+                    key={s.id}
+                    type="button"
+                    onClick={() => setSlideIdx(idx)}
+                    aria-label={`Show ${s.centerTitle}`}
+                    className={cn(
+                      "h-1.5 w-1.5 rounded-full transition-colors cursor-pointer",
+                      idx === slideIdx
+                        ? "bg-[#F97316]"
+                        : isDark
+                          ? "bg-zinc-700"
+                          : "bg-zinc-300",
+                    )}
+                  />
+                ))}
+              </div>
+              <button
+                type="button"
+                className={cn(
+                  "inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1 text-[9px] font-medium tracking-[0.05em] uppercase transition-colors cursor-pointer",
+                  isDark
+                    ? "border-white/25 text-white hover:bg-white hover:text-zinc-950"
+                    : "border-zinc-300 text-zinc-800 hover:bg-zinc-950 hover:text-white",
+                )}
+              >
+                <span>LEARN MORE</span>
+                <ArrowRight className="h-3 w-3" />
+              </button>
+            </div>
+
+            {/* Center Wide Chamfered Card */}
+            <div className="col-span-5 flex flex-col mt-6">
+              <div className="relative w-full">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={currentSlide.id}
+                    initial={prefersReducedMotion ? false : { opacity: 0.7 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0.7 }}
+                    transition={{ duration: 0.3 }}
+                    style={{
+                      clipPath: "url(#marvella-moments-center)",
+                    }}
+                    className={cn(
+                      "w-full overflow-hidden",
+                      isDark ? "bg-zinc-900" : "bg-[#E9ECEE]",
+                    )}
+                  >
+                    <img
+                      src={currentSlide.centerImage}
+                      alt={currentSlide.centerTitle}
+                      className="h-[230px] w-full object-cover object-top"
+                    />
+                  </motion.div>
+                </AnimatePresence>
+
+                <button
+                  type="button"
+                  onClick={handleNextSlide}
+                  aria-label="Open moment details"
+                  className={cn(
+                    "absolute top-3.5 right-3.5 h-12 w-12 rounded-[14px] flex items-center justify-center shadow-[0_8px_20px_rgba(0,0,0,0.08)] transition-transform hover:scale-105 cursor-pointer",
+                    isDark
+                      ? "bg-zinc-900 text-white border border-white/15"
+                      : "bg-white text-zinc-950",
+                  )}
+                >
+                  <ArrowUpRight className="h-4.5 w-4.5" />
+                </button>
+              </div>
+
+              <div className="mt-3 flex items-baseline gap-2">
+                <span
+                  className={cn(
+                    "text-[10px] font-semibold tracking-tight",
+                    isDark ? "text-white" : "text-zinc-950",
+                  )}
+                >
+                  {currentSlide.centerTitle}
+                </span>
+                <span className="text-[9px] text-zinc-400">
+                  {currentSlide.centerYear}
+                </span>
+              </div>
+            </div>
+
+            {/* Right Portrait Chamfered Card (Flush to Right Edge, Stepped Higher) */}
+            <div className="col-span-3 col-start-10 flex flex-col -mt-20 -mr-10">
+              <div className="relative w-full">
+                <OrangeStarburstGlyph className="absolute top-2.5 left-2 z-10 h-4 w-4 text-[#F97316]" />
+                <div
+                  style={{
+                    clipPath: "url(#marvella-moments-right)",
+                  }}
+                  className={cn(
+                    "w-full overflow-hidden",
+                    isDark ? "bg-zinc-900" : "bg-[#E9ECEE]",
+                  )}
+                >
+                  <img
+                    src={currentSlide.rightImage}
+                    alt={currentSlide.rightTitle}
+                    className="h-[230px] w-full object-cover object-top"
+                  />
+                </div>
+              </div>
+
+              <div className="mt-3 flex items-baseline gap-2">
+                <span
+                  className={cn(
+                    "text-[10px] font-semibold tracking-tight",
+                    isDark ? "text-white" : "text-zinc-950",
+                  )}
+                >
+                  {currentSlide.rightTitle}
+                </span>
+                <span className="text-[9px] text-zinc-400">
+                  {currentSlide.rightYear}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Bottom Metric Row: (45%) & To Celebrate Your Moments */}
+          <div className="mt-8 flex items-end justify-between">
+            <span
+              className={cn(
+                "text-[18px] @2xl:text-[20px] font-normal tracking-[-0.03em]",
+                isDark ? "text-white" : "text-zinc-950",
+              )}
+            >
+              (45%)
+            </span>
+            <div
+              className={cn(
+                "text-right text-[10px] leading-[1.35] @3xl:pr-12",
+                isDark ? "text-zinc-400" : "text-zinc-600",
+              )}
+            >
+              <div>To Celebrate</div>
+              <div>Your Moments</div>
+            </div>
+          </div>
+        </div>
+
+        {/* PART 2: Interactive Categories List + Segmented ©24 Portrait */}
+        <div className="mt-12 @3xl:mt-16 grid grid-cols-1 @2xl:grid-cols-12 gap-8 items-start">
+          {/* Left: [CATEGORIES] + Starburst + Interactive Accordion List */}
+          <div className="@2xl:col-span-6 relative flex flex-col">
+            <div className="mb-4 flex items-center justify-between @2xl:justify-start">
+              <OrangeStarburstGlyph className="h-4 w-4 text-[#F97316]" />
+              <span className="@2xl:hidden text-[9px] font-medium tracking-[0.06em] uppercase text-zinc-400">
+                [CATEGORIES]
+              </span>
+            </div>
+
+            <div className="relative flex">
+              {/* Vertical Rotated Label (@2xl+) */}
+              <div className="hidden @2xl:flex items-center justify-center w-6 shrink-0">
+                <span className="-rotate-90 whitespace-nowrap text-[8.5px] font-medium tracking-[0.06em] uppercase text-zinc-400">
+                  [CATEGORIES]
+                </span>
+              </div>
+
+              {/* Category Rows */}
+              <div className="flex-1 flex flex-col items-center">
+                {MARVELLA_CATEGORY_ROWS.map((cat) => {
+                  const isActive = activeCategoryId === cat.id;
+                  const hasSelection = activeCategoryId !== null;
+                  return (
+                    <div
+                      key={cat.id}
+                      className={cn(
+                        "w-full max-w-[340px] border-b transition-colors",
+                        isDark ? "border-white/10" : "border-zinc-100",
+                      )}
+                    >
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setActiveCategoryId(isActive ? null : cat.id)
+                        }
+                        aria-expanded={isActive}
+                        className="w-full py-3 @2xl:py-3.5 flex items-center justify-center gap-2 cursor-pointer group"
+                      >
+                        <span className="self-start text-[8.5px] font-medium text-zinc-400 tabular-nums pt-0.5">
+                          {cat.num}
+                        </span>
+                        <span
+                          className={cn(
+                            "text-[19px] @md:text-[22px] @2xl:text-[26px] font-normal tracking-[-0.03em] leading-none transition-colors",
+                            isActive
+                              ? isDark
+                                ? "text-white font-medium"
+                                : "text-zinc-950 font-medium"
+                              : hasSelection
+                                ? isDark
+                                  ? "text-zinc-500 group-hover:text-zinc-300"
+                                  : "text-zinc-400 group-hover:text-zinc-700"
+                                : isDark
+                                  ? "text-zinc-200 group-hover:text-white"
+                                  : "text-zinc-800 group-hover:text-zinc-950",
+                          )}
+                        >
+                          {cat.name} {cat.count}
+                        </span>
+
+                        {isActive && (
+                          <span
+                            className={cn(
+                              "h-4.5 w-4.5 rounded-full inline-flex items-center justify-center shrink-0",
+                              isDark
+                                ? "bg-white text-zinc-950"
+                                : "bg-zinc-950 text-white",
+                            )}
+                          >
+                            <Shirt className="h-2.5 w-2.5" />
+                          </span>
+                        )}
+                      </button>
+
+                      <AnimatePresence initial={false}>
+                        {isActive && (
+                          <motion.div
+                            initial={
+                              prefersReducedMotion
+                                ? false
+                                : { height: 0, opacity: 0 }
+                            }
+                            animate={{ height: "auto", opacity: 1 }}
+                            exit={
+                              prefersReducedMotion
+                                ? undefined
+                                : { height: 0, opacity: 0 }
+                            }
+                            transition={{
+                              duration: 0.28,
+                              ease: [0.16, 1, 0.3, 1],
+                            }}
+                            className="overflow-hidden"
+                          >
+                            <div className="pb-5 pt-1 flex flex-col items-center text-center gap-3.5 px-2">
+                              <p
+                                className={cn(
+                                  "m-0 text-[10.5px] leading-[1.5] max-w-[270px]",
+                                  isDark ? "text-zinc-400" : "text-zinc-600",
+                                )}
+                              >
+                                {cat.description}
+                              </p>
+                              <button
+                                type="button"
+                                className={cn(
+                                  "inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1 text-[9px] font-medium tracking-[0.05em] uppercase transition-colors cursor-pointer",
+                                  isDark
+                                    ? "border-white/25 text-white hover:bg-white hover:text-zinc-950"
+                                    : "border-zinc-300 text-zinc-800 hover:bg-zinc-950 hover:text-white",
+                                )}
+                              >
+                                <span>SEE PRODUCT</span>
+                                <ArrowRight className="h-3 w-3" />
+                              </button>
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
+          {/* Right: [EBST PART] + 2-Piece Segmented ©24 Portrait Card */}
+          <div className="@2xl:col-span-6 relative flex flex-col">
+            <div className="relative w-full max-w-[380px] @2xl:max-w-none mx-auto aspect-[1/1.06] max-h-[500px]">
+              <span
+                className={cn(
+                  "pointer-events-none absolute top-1 left-0 z-20 text-[9.5px] font-medium tracking-[0.02em]",
+                  isDark ? "text-zinc-400" : "text-zinc-700",
+                )}
+              >
+                [EBST PART]
+              </span>
+
+              {/* Giant Watermark ©24 Behind the Image */}
+              <div
+                aria-hidden="true"
+                className={cn(
+                  "pointer-events-none select-none absolute inset-x-0 top-[6%] flex items-center justify-center text-[150px] @md:text-[190px] font-medium tracking-[-0.06em] leading-none",
+                  isDark ? "text-white/[0.05]" : "text-black/[0.06]",
+                )}
+              >
+                ©24
+              </div>
+
+              {/* 2 Segmented Image Pieces */}
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeCategory.id}
+                  initial={prefersReducedMotion ? false : { opacity: 0.75 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0.75 }}
+                  transition={{ duration: 0.3 }}
+                  className="relative h-full w-full"
+                >
+                  {/* Piece 1: Top-Left */}
+                  <div
+                    style={{ clipPath: "url(#marvella-split-tl)" }}
+                    className="absolute inset-0 overflow-hidden"
+                  >
+                    <img
+                      src={activeCategory.image}
+                      alt={activeCategory.name}
+                      className="h-full w-full object-cover object-top"
+                    />
+                  </div>
+                  {/* Piece 2: Right + Bottom L-Shape */}
+                  <div
+                    style={{ clipPath: "url(#marvella-split-br)" }}
+                    className="absolute inset-0 overflow-hidden"
+                  >
+                    <img
+                      src={activeCategory.image}
+                      alt=""
+                      aria-hidden="true"
+                      className="h-full w-full object-cover object-top"
+                    />
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+
+              {/* Top-Right Dark Eye Circle */}
+              <button
+                type="button"
+                aria-label="Preview category look"
+                className={cn(
+                  "absolute top-4 right-4 z-20 h-7 w-7 rounded-full flex items-center justify-center shadow-sm transition-transform hover:scale-105 cursor-pointer",
+                  isDark
+                    ? "bg-white text-zinc-950"
+                    : "bg-zinc-950 text-white",
+                )}
+              >
+                <Eye className="h-3.5 w-3.5" />
+              </button>
+
+              {/* Bottom-Left Orange + Circle */}
+              <button
+                type="button"
+                aria-label="Highlight category"
+                className="absolute bottom-4 left-4 z-20 h-7 w-7 rounded-full bg-[#F97316] text-white flex items-center justify-center shadow-sm transition-transform hover:scale-105 cursor-pointer"
+              >
+                <Plus className="h-3.5 w-3.5 stroke-[2.2]" />
+              </button>
+
+              {/* Bottom-Right Orange Starburst */}
+              <OrangeStarburstGlyph className="absolute bottom-2.5 right-2.5 z-20 h-4 w-4 text-[#F97316]" />
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -1925,6 +2588,12 @@ function MarvellaHeroPreview({
 
       {/* Ultra-slow Infinite Right-to-Left Partner Logo Marquee */}
       <MarvellaPartnerMarquee
+        isDark={isDark}
+        prefersReducedMotion={prefersReducedMotion}
+      />
+
+      {/* Moments & Interactive Categories Showcase */}
+      <MarvellaMomentsAndCategoriesSection
         isDark={isDark}
         prefersReducedMotion={prefersReducedMotion}
       />
