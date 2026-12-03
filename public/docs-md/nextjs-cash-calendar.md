@@ -57,26 +57,6 @@ export default function SalesCalendar() {
 }
 ```
 
-## Currency and week start
-
-- Set `currency="EUR"` and `locale` to format every amount and date for another market.
-- `weekStartsOn` is `1` for Monday (the default) or `0` for Sunday.
-
-```tsx
-import { CashCalendar } from "@/components/custom/blocks/CashCalendar";
-
-export default function EuroCalendar({ entries }) {
-  return (
-    <CashCalendar
-      currency="EUR"
-      locale="de-DE"
-      weekStartsOn={1}
-      defaultEntries={entries}
-    />
-  );
-}
-```
-
 ## About Shadcn Cash Calendar
 
 **What it is.** `CashCalendar` shows where money lands across a month. Each day tile lists its sales and its dues, each behind a green or red dot, with the faces of the customers behind them. A day of only sales is soft green, only dues soft red, and a mixed day blends the two in the ratio of the amounts. Empty days are light gray and the busiest day is filled orange. A switch above the grid narrows everything to sales or dues.

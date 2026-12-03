@@ -500,23 +500,18 @@ export const META: Record<string, ItemMeta> = {
     categories: ["navigation", "marketing"],
     docs: "Named exports: NavbarBlock, getThemeStyles (from navbar-theme.ts, which installs alongside). Variants: default | floating | centered | minimal | glass | spotlight | ecommerce-mega-nav. Links render through `linkComponent` (a plain `a` by default; pass next/link in Next.js). The mobile menu toggles are the `button` item, which installs alongside. For app chrome with dropdown panels, use `navigation-menu`.",
   },
-  command: {
-    description:
-      "A command palette with fuzzy search, grouped results and a dialog mode. Use it for the ⌘K quick-action menu in an application.",
-    categories: ["navigation", "overlays"],
-    docs: "Named exports: Command, CommandDialog, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem, CommandSeparator. Use CommandDialog with `open` / `onOpenChange` for the overlay form, or Command inline. Set `shouldFilter` false to filter server-side yourself. Bind your own ⌘K listener — no global shortcut is registered for you.",
-  },
   "command-palette": {
     description:
-      "A keyboard-first Command Palette with instant search, grouped sections, shortcut keycaps, nested drill-down sub-menus, Ask AI streaming answers, and both modal trigger (Ctrl+K/⌘K) and always-open inline modes.",
-    categories: ["navigation", "overlays", "actions"],
-    docs: "Named exports: CommandPalette, CommandPaletteTrigger, CommandPaletteContent, StatusIcon, PriorityIcon, DEFAULT_COMMAND_PALETTE_GROUPS, DEFAULT_NESTED_PALETTE_STATE. Pass `variant=\"linear\"` for trigger + quick navigation modal, `variant=\"nested\"` for contextual issue commands with animated drill-down Status, Assignee, Priority, and Project sub-menus (Backspace/← returns to root), `variant=\"inline\"` for an always-open embedded palette with no modal, or `variant=\"ai\"` for suggested questions, skeleton loading, and character-by-character streamed AI answers with citations and sources.",
+      "An always-open command palette with instant search, grouped commands, shortcut keycaps, nested drill-down sub-menus and Ask AI streaming answers. It sits in your layout like a card, with no trigger or overlay.",
+    categories: ["navigation", "actions"],
+    docs: "Named exports: CommandPalette, StatusIcon, PriorityIcon, DEFAULT_COMMAND_PALETTE_GROUPS, DEFAULT_NESTED_PALETTE_STATE. `variant` is 'linear' (grouped commands, pass `groups`), 'nested' (a record's actions with drill-down Status, Assignee, Priority and Project sub-menus; Backspace or the back button returns) or 'ai' (suggested questions, a skeleton, then a streamed answer with citations and sources, from a built-in knowledge base rather than a model). The palette is always open and registers no shortcut: wrap it in your own dialog and Ctrl+K listener to overlay it. Arrow keys move, Enter chooses.",
   },
   "context-menu": {
+    usageDependencies: ["ui-animated-icons"],
     description:
       "A right-click context menu that opens at the pointer, with items, separators and shortcut hints. Use it for secondary actions on a row or canvas object.",
     categories: ["overlays", "actions"],
-    docs: "Named exports: ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuShortcut. The trigger suppresses the native browser menu inside its bounds. Positioned from pointer coordinates, so it opens where the user clicked rather than anchored to an element.",
+    docs: "Named exports: ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuShortcut, ContextMenuLabel. The trigger suppresses the native browser menu inside its bounds. Positioned from pointer coordinates, so it opens where the user clicked rather than anchored to an element. Keyboard: Menu key, Shift+F10, Enter or Space opens it; arrows, Home, End and Enter move and choose; Escape closes. Put animated icons straight inside an item; `destructive` marks Delete-style rows.",
   },
   collapsible: {
     usageDependencies: ["ui-animated-icons"],

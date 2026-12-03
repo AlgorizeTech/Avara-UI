@@ -9,18 +9,23 @@ import React, {
 } from "react";
 import { cn } from "@/lib/utils";
 import {
-  Palette,
-  Sparkles,
-  Layers,
-  Shapes,
-  Image as ImageIcon,
-  Globe,
-  Code2,
-  Wind,
-  Database,
-  GitBranch,
-  Zap,
-} from "lucide-react";
+  BookOpenIcon,
+  CodeIcon,
+  DatabaseIcon,
+  GitBranchIcon,
+  GlobeIcon,
+  ImageIcon,
+  LayersIcon,
+  MailIcon,
+  MessageSquareQuoteIcon,
+  PaletteIcon,
+  RotateCcwIcon,
+  ShapesIcon,
+  ShieldCheckIcon,
+  SparklesIcon,
+  WindIcon,
+  ZapIcon,
+} from "@/components/custom/ui/animated-icons";
 
 export interface ToolkitItem {
   id?: string;
@@ -59,6 +64,63 @@ export interface DesignsToolkitProps
   footerNote?: FooterNote;
 }
 
+// Soft settle: the one curve every transition here uses.
+const SOFT = "cubic-bezier(0.22, 1, 0.36, 1)";
+const SURFACE_SHADOW =
+  "0 1px 2px rgba(0,0,0,0.04), 0 12px 32px -16px rgba(0,0,0,0.18)";
+const RAISED_SHADOW =
+  "0 1px 2px rgba(0,0,0,0.04), 0 24px 48px -24px rgb(0 0 0 / 0.28)";
+// Inline transitions beat classes, so reduced motion needs the important flag.
+const NO_MOTION = "motion-reduce:transition-none!";
+
+/**
+ * Blur-in for one part of a card: it enters from blur and 14px away, and the
+ * filter is dropped (not left at blur(0)) once it has settled. `index` is its
+ * place in the left-to-right, top-to-bottom order of arrival.
+ */
+function reveal(
+  on: boolean,
+  index: number,
+  duration: number,
+  axis: "x" | "y" = "y",
+): React.CSSProperties {
+  const ms = Math.round(duration * 0.3);
+  return {
+    opacity: on ? 1 : 0,
+    transform: on
+      ? "none"
+      : axis === "x"
+        ? "translate3d(-14px, 0, 0)"
+        : "translate3d(0, 14px, 0)",
+    filter: on ? "none" : "blur(10px)",
+    transition: `opacity ${ms}ms ease-out, transform ${ms}ms ${SOFT}, filter ${ms}ms ease-out`,
+    transitionDelay: on
+      ? `${Math.round(duration * 0.14 + index * duration * 0.035)}ms`
+      : "0ms",
+  };
+}
+
+/** The pushpin lands first: it drops in from above, then the card fills in. */
+function pinDrop(on: boolean, duration: number): React.CSSProperties {
+  const ms = Math.round(duration * 0.45);
+  return {
+    opacity: on ? 1 : 0,
+    transform: on ? "none" : "translate3d(0, -10px, 0) scale(1.5)",
+    filter: on ? "none" : "blur(6px)",
+    transition: `opacity ${ms}ms ease-out, transform ${ms}ms ${SOFT}, filter ${ms}ms ease-out`,
+  };
+}
+
+/** True one frame after mount, so a card that starts visible still plays its entrance. */
+function usePostMount() {
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const id = requestAnimationFrame(() => setReady(true));
+    return () => cancelAnimationFrame(id);
+  }, []);
+  return ready;
+}
+
 // Realistic 3D pushpin with highlights and depth shadow
 function PushPin({
   color = "#2563eb",
@@ -82,7 +144,7 @@ function PushPin({
         viewBox="0 0 32 32"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="drop-shadow-[0_4px_6px_rgba(0,0,0,0.35)] transition-transform duration-300 group-hover:scale-110"
+        className="drop-shadow-[0_4px_6px_rgba(0,0,0,0.35)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110 motion-reduce:transition-none"
       >
         <defs>
           <radialGradient
@@ -184,7 +246,7 @@ export const CREATIVE_TOOLKIT_ITEMS: ToolkitItem[] = [
     title: "Freepik",
     description:
       "Freepik offers free and premium vectors, photos, PSDs, and mockups for graphic designers.",
-    icon: <Palette className="w-5 h-5" />,
+    icon: <PaletteIcon className="size-5" />,
     logoBg: "bg-blue-600 text-white",
     accentColor: "blue",
     pinColor: "#2563eb",
@@ -196,7 +258,7 @@ export const CREATIVE_TOOLKIT_ITEMS: ToolkitItem[] = [
     title: "Pinterest",
     description:
       "Pinterest is a visual platform for discovering, saving, and sharing creative ideas.",
-    icon: <Sparkles className="w-5 h-5" />,
+    icon: <SparklesIcon className="size-5" />,
     logoBg: "bg-red-600 text-white",
     accentColor: "red",
     pinColor: "#dc2626",
@@ -208,7 +270,7 @@ export const CREATIVE_TOOLKIT_ITEMS: ToolkitItem[] = [
     title: "Envato",
     description:
       "Envato is a marketplace for premium design assets like templates, graphics, videos, and more.",
-    icon: <Layers className="w-5 h-5" />,
+    icon: <LayersIcon className="size-5" />,
     logoBg: "bg-[#7cb342] text-zinc-950",
     accentColor: "green",
     pinColor: "#65a30d",
@@ -232,7 +294,7 @@ export const CREATIVE_TOOLKIT_ITEMS: ToolkitItem[] = [
     title: "Flaticon",
     description:
       "Flaticon offers millions of free and premium vector icons, stickers, and UI interface graphics.",
-    icon: <Shapes className="w-5 h-5" />,
+    icon: <ShapesIcon className="size-5" />,
     logoBg: "bg-emerald-500 text-white",
     accentColor: "mint",
     pinColor: "#059669",
@@ -244,7 +306,7 @@ export const CREATIVE_TOOLKIT_ITEMS: ToolkitItem[] = [
     title: "Mockup World",
     description:
       "Mockup World offers free, high-quality PSD mockups for showcasing designs in realistic settings.",
-    icon: <ImageIcon className="w-5 h-5" />,
+    icon: <ImageIcon className="size-5" />,
     logoBg: "bg-gradient-to-tr from-cyan-500 to-sky-400 text-white",
     accentColor: "cyan",
     pinColor: "#0891b2",
@@ -259,7 +321,7 @@ export const DEVELOPER_TOOLKIT_ITEMS: ToolkitItem[] = [
     title: "Next.js",
     description:
       "The React framework for high-performance production web applications.",
-    icon: <Globe className="w-5 h-5" />,
+    icon: <GlobeIcon className="size-5" />,
     logoBg: "bg-zinc-900 text-white dark:bg-zinc-800",
     accentColor: "blue",
     pinColor: "#2563eb",
@@ -271,7 +333,7 @@ export const DEVELOPER_TOOLKIT_ITEMS: ToolkitItem[] = [
     title: "TypeScript",
     description:
       "Strongly typed programming language that builds on JavaScript syntax.",
-    icon: <Code2 className="w-5 h-5" />,
+    icon: <CodeIcon className="size-5" />,
     logoBg: "bg-blue-600 text-white",
     accentColor: "red",
     pinColor: "#dc2626",
@@ -283,7 +345,7 @@ export const DEVELOPER_TOOLKIT_ITEMS: ToolkitItem[] = [
     title: "Tailwind CSS",
     description:
       "Utility-first CSS framework for rapid and maintainable UI design.",
-    icon: <Wind className="w-5 h-5" />,
+    icon: <WindIcon className="size-5" />,
     logoBg: "bg-sky-500 text-white",
     accentColor: "green",
     pinColor: "#65a30d",
@@ -295,7 +357,7 @@ export const DEVELOPER_TOOLKIT_ITEMS: ToolkitItem[] = [
     title: "Supabase",
     description:
       "Open source Firebase alternative with PostgreSQL database and realtime sync.",
-    icon: <Database className="w-5 h-5" />,
+    icon: <DatabaseIcon className="size-5" />,
     logoBg: "bg-emerald-600 text-white",
     accentColor: "pink",
     pinColor: "#db2777",
@@ -307,7 +369,7 @@ export const DEVELOPER_TOOLKIT_ITEMS: ToolkitItem[] = [
     title: "GitHub",
     description:
       "Cloud-based hosting service for version control, CI/CD, and collaboration.",
-    icon: <GitBranch className="w-5 h-5" />,
+    icon: <GitBranchIcon className="size-5" />,
     logoBg: "bg-zinc-950 text-white",
     accentColor: "mint",
     pinColor: "#059669",
@@ -319,7 +381,7 @@ export const DEVELOPER_TOOLKIT_ITEMS: ToolkitItem[] = [
     title: "Vercel",
     description:
       "Frontend cloud platform for seamless continuous deployment and serverless.",
-    icon: <Zap className="w-5 h-5" />,
+    icon: <ZapIcon className="size-5" />,
     logoBg: "bg-zinc-900 text-white",
     accentColor: "cyan",
     pinColor: "#0891b2",
@@ -334,6 +396,7 @@ export const ROADMAP_TOOLKIT_ITEMS: ToolkitItem[] = [
     title: "Testimonials",
     description:
       "The only way to attract new clients, is to show your experience with the previous ones. Include: real photo, position at company, links their profiles",
+    icon: <MessageSquareQuoteIcon className="size-5" />,
     accentColor: "orange",
     pinColor: "#ea580c",
     onClick: () => {},
@@ -344,6 +407,7 @@ export const ROADMAP_TOOLKIT_ITEMS: ToolkitItem[] = [
     title: "Trust Badges",
     description:
       "Show all the achievements you have. Awards, certificates, payment protections, etc.",
+    icon: <ShieldCheckIcon className="size-5" />,
     accentColor: "blue",
     pinColor: "#3b82f6",
     onClick: () => {},
@@ -354,6 +418,7 @@ export const ROADMAP_TOOLKIT_ITEMS: ToolkitItem[] = [
     title: "Add Contacts",
     description:
       "People need to understand that if something will happen, they can always reach out to you. Leave links to your social media, your email and the phone",
+    icon: <MailIcon className="size-5" />,
     accentColor: "purple",
     pinColor: "#8b5cf6",
     onClick: () => {},
@@ -364,6 +429,7 @@ export const ROADMAP_TOOLKIT_ITEMS: ToolkitItem[] = [
     title: "Case Studies",
     description:
       "Share detailed examples of how your product or service solved real problems. This helps visitors imagine their own success.",
+    icon: <BookOpenIcon className="size-5" />,
     accentColor: "orange",
     pinColor: "#ea580c",
     onClick: () => {},
@@ -374,6 +440,7 @@ export const ROADMAP_TOOLKIT_ITEMS: ToolkitItem[] = [
     title: "Clear Refund Policy",
     description:
       "Offer a transparent money-back guarantee or easy return process",
+    icon: <RotateCcwIcon className="size-5" />,
     accentColor: "blue",
     pinColor: "#3b82f6",
     onClick: () => {},
@@ -382,69 +449,49 @@ export const ROADMAP_TOOLKIT_ITEMS: ToolkitItem[] = [
 
 export const DEFAULT_TOOLKIT_ITEMS: ToolkitItem[] = CREATIVE_TOOLKIT_ITEMS;
 
+// Each accent is a soft tinted frame (no outline); the shadow does the lifting.
 const ACCENT_STYLES: Record<
   string,
-  {
-    outerBorder: string;
-    numColor: string;
-    tagGlow: string;
-    pin: string;
-  }
+  { tint: string; numColor: string; pin: string }
 > = {
   blue: {
-    outerBorder:
-      "border-blue-400/50 bg-blue-50/40 dark:border-blue-500/40 dark:bg-blue-950/20",
+    tint: "bg-blue-50/70 dark:bg-blue-950/25",
     numColor: "text-blue-600 dark:text-blue-400",
-    tagGlow: "group-hover:shadow-[0_12px_30px_-8px_rgba(37,99,235,0.25)]",
     pin: "#2563eb",
   },
   red: {
-    outerBorder:
-      "border-rose-400/50 bg-rose-50/40 dark:border-rose-500/40 dark:bg-rose-950/20",
+    tint: "bg-rose-50/70 dark:bg-rose-950/25",
     numColor: "text-rose-600 dark:text-rose-400",
-    tagGlow: "group-hover:shadow-[0_12px_30px_-8px_rgba(225,29,72,0.25)]",
     pin: "#dc2626",
   },
   green: {
-    outerBorder:
-      "border-lime-400/50 bg-lime-50/40 dark:border-lime-500/40 dark:bg-lime-950/20",
+    tint: "bg-lime-50/70 dark:bg-lime-950/25",
     numColor: "text-lime-600 dark:text-lime-400",
-    tagGlow: "group-hover:shadow-[0_12px_30px_-8px_rgba(101,163,13,0.25)]",
     pin: "#65a30d",
   },
   pink: {
-    outerBorder:
-      "border-pink-400/50 bg-pink-50/40 dark:border-pink-500/40 dark:bg-pink-950/20",
+    tint: "bg-pink-50/70 dark:bg-pink-950/25",
     numColor: "text-pink-600 dark:text-pink-400",
-    tagGlow: "group-hover:shadow-[0_12px_30px_-8px_rgba(219,39,119,0.25)]",
     pin: "#db2777",
   },
   mint: {
-    outerBorder:
-      "border-emerald-400/50 bg-emerald-50/40 dark:border-emerald-500/40 dark:bg-emerald-950/20",
+    tint: "bg-emerald-50/70 dark:bg-emerald-950/25",
     numColor: "text-emerald-600 dark:text-emerald-400",
-    tagGlow: "group-hover:shadow-[0_12px_30px_-8px_rgba(5,150,105,0.25)]",
     pin: "#059669",
   },
   cyan: {
-    outerBorder:
-      "border-cyan-400/50 bg-cyan-50/40 dark:border-cyan-500/40 dark:bg-cyan-950/20",
+    tint: "bg-cyan-50/70 dark:bg-cyan-950/25",
     numColor: "text-cyan-600 dark:text-cyan-400",
-    tagGlow: "group-hover:shadow-[0_12px_30px_-8px_rgba(8,145,178,0.25)]",
     pin: "#0891b2",
   },
   orange: {
-    outerBorder:
-      "border-orange-300/50 bg-orange-50/40 dark:border-orange-500/30 dark:bg-orange-950/20",
+    tint: "bg-orange-50/70 dark:bg-orange-950/25",
     numColor: "text-orange-600 dark:text-orange-500",
-    tagGlow: "group-hover:shadow-[0_14px_32px_-8px_rgba(234,88,12,0.25)]",
     pin: "#ea580c",
   },
   purple: {
-    outerBorder:
-      "border-purple-300/50 bg-purple-50/40 dark:border-purple-500/30 dark:bg-purple-950/20",
+    tint: "bg-purple-50/70 dark:bg-purple-950/25",
     numColor: "text-purple-600 dark:text-purple-400",
-    tagGlow: "group-hover:shadow-[0_14px_32px_-8px_rgba(139,92,246,0.25)]",
     pin: "#8b5cf6",
   },
 };
@@ -469,13 +516,14 @@ export default function DesignsToolkitBlock({
   const resolvedDefaultItems =
     variant === "roadmap" ? ROADMAP_TOOLKIT_ITEMS : CREATIVE_TOOLKIT_ITEMS;
   const activeItems = items ?? resolvedDefaultItems;
-  const duration = animationDuration ?? animationSpeed ?? 1150;
+  // Not animated: zero-length transitions, so the end state shows at once.
+  const duration = animated ? (animationDuration ?? animationSpeed ?? 1150) : 0;
   const [animStep, setAnimStep] = useState<number>(
     animated ? 0 : variant === "roadmap" ? 11 : 6,
   );
   const [breakpoint, setBreakpoint] = useState<"sm" | "md" | "lg">("lg");
-  const svgId = useId().replace(/:/g, "-");
   const containerRef = useRef<HTMLDivElement>(null);
+  const ready = usePostMount();
   const hasStartedRef = useRef<boolean>(!autoStartOnView);
   const timeoutsRef = useRef<ReturnType<typeof setTimeout>[]>([]);
 
@@ -501,9 +549,15 @@ export default function DesignsToolkitBlock({
   // Choreographed animation sequence tailored for each breakpoint, scaled by duration
   const startAnimation = useCallback(() => {
     clearAllTimeouts();
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setAnimStep(variant === "roadmap" ? 11 : 6);
+      return;
+    }
+
     setAnimStep(0);
 
-    const w = typeof window !== "undefined" ? window.innerWidth : 1200;
+    const w = window.innerWidth;
     const factor = duration / 1150;
 
     if (variant === "roadmap") {
@@ -602,9 +656,8 @@ export default function DesignsToolkitBlock({
     <div
       ref={containerRef}
       className={cn(
-        "relative w-full rounded-3xl border border-border/80 bg-background/95 dark:bg-zinc-950/95 overflow-hidden flex flex-col p-6 sm:p-10 md:p-14 select-none",
-        variant === "roadmap" &&
-          "p-6 sm:p-10 lg:p-12 bg-[#f8f9fa] dark:bg-[#0b0c0e] border-zinc-200/80 dark:border-zinc-800",
+        "relative w-full overflow-hidden flex flex-col p-6 sm:p-10 md:p-14 select-none rounded-[1.75rem] bg-card ring-1 ring-[#F7F7F6] dark:ring-border/60 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]",
+        variant === "roadmap" && "p-6 sm:p-10 lg:p-12",
         className,
       )}
       {...props}
@@ -615,7 +668,7 @@ export default function DesignsToolkitBlock({
           className="absolute inset-0 pointer-events-none z-0"
           style={{
             backgroundImage:
-              "repeating-linear-gradient(to bottom, transparent, transparent 33px, rgba(0, 0, 0, 0.05) 33px, rgba(0, 0, 0, 0.05) 34px)",
+              "repeating-linear-gradient(to bottom, transparent, transparent 33px, color-mix(in oklab, var(--foreground) 5%, transparent) 33px, color-mix(in oklab, var(--foreground) 5%, transparent) 34px)",
           }}
         />
       )}
@@ -643,7 +696,7 @@ export default function DesignsToolkitBlock({
       {variant === "grid" && showDashedLine && (
         <svg
           className={cn(
-            "absolute inset-0 w-full h-full pointer-events-none z-0 hidden lg:block transition-opacity duration-1000",
+            "absolute inset-0 w-full h-full pointer-events-none z-0 hidden lg:block transition-opacity duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
             animStep >= 5 ? "opacity-100" : "opacity-0",
           )}
           xmlns="http://www.w3.org/2000/svg"
@@ -681,7 +734,7 @@ export default function DesignsToolkitBlock({
       {variant === "grid" && showDashedLine && (
         <svg
           className={cn(
-            "absolute inset-0 w-full h-full pointer-events-none z-0 hidden md:max-lg:block transition-opacity duration-1000",
+            "absolute inset-0 w-full h-full pointer-events-none z-0 hidden md:max-lg:block transition-opacity duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
             animStep >= 2 ? "opacity-100" : "opacity-0",
           )}
           xmlns="http://www.w3.org/2000/svg"
@@ -699,402 +752,32 @@ export default function DesignsToolkitBlock({
         </svg>
       )}
 
-      {/* Roadmap S-Curve Dashed Connector Path (Animated Smoothly Segment by Segment) */}
       {variant === "roadmap" && showDashedLine && (
-        <>
-          {/* Desktop & Tablet Curved Connector Path through Card Centers */}
-          <svg
-            className="absolute inset-0 w-full h-full pointer-events-none z-0 hidden sm:block"
-            viewBox="0 0 800 1200"
-            preserveAspectRatio="none"
-            fill="none"
-          >
-            <defs>
-              <marker
-                id={`roadmap-arrow-${svgId}`}
-                viewBox="0 0 10 10"
-                refX="8"
-                refY="5"
-                markerWidth="8"
-                markerHeight="8"
-                orient="auto"
-              >
-                <path
-                  d="M 0 1.5 L 8 5 L 0 8.5 Z"
-                  fill="currentColor"
-                  className="text-zinc-500 dark:text-zinc-400"
-                />
-              </marker>
-
-              {/* Segment 1: Card 01 (center 200, 140) -> Card 02 (center 600, 290) */}
-              <mask id={`mask-seg-1-${svgId}`}>
-                <path
-                  d="M 200 140 C 380 140, 440 290, 600 290"
-                  fill="none"
-                  stroke="white"
-                  strokeWidth="20"
-                  pathLength="100"
-                  strokeDasharray="100"
-                  strokeDashoffset={animStep >= 2 ? "0" : "100"}
-                  style={{
-                    transition: `stroke-dashoffset ${Math.round(
-                      650 * (duration / 1150),
-                    )}ms cubic-bezier(0.4, 0, 0.2, 1)`,
-                  }}
-                />
-              </mask>
-
-              {/* Segment 2: Card 02 (center 600, 290) -> Card 03 (center 200, 480) */}
-              <mask id={`mask-seg-2-${svgId}`}>
-                <path
-                  d="M 600 290 C 440 290, 380 480, 200 480"
-                  fill="none"
-                  stroke="white"
-                  strokeWidth="20"
-                  pathLength="100"
-                  strokeDasharray="100"
-                  strokeDashoffset={animStep >= 4 ? "0" : "100"}
-                  style={{
-                    transition: `stroke-dashoffset ${Math.round(
-                      650 * (duration / 1150),
-                    )}ms cubic-bezier(0.4, 0, 0.2, 1)`,
-                  }}
-                />
-              </mask>
-
-              {/* Segment 3: Card 03 (center 200, 480) -> Card 04 (center 600, 660) */}
-              <mask id={`mask-seg-3-${svgId}`}>
-                <path
-                  d="M 200 480 C 380 480, 440 660, 600 660"
-                  fill="none"
-                  stroke="white"
-                  strokeWidth="20"
-                  pathLength="100"
-                  strokeDasharray="100"
-                  strokeDashoffset={animStep >= 6 ? "0" : "100"}
-                  style={{
-                    transition: `stroke-dashoffset ${Math.round(
-                      650 * (duration / 1150),
-                    )}ms cubic-bezier(0.4, 0, 0.2, 1)`,
-                  }}
-                />
-              </mask>
-
-              {/* Segment 4: Card 04 (center 600, 660) -> Card 05 (center 200, 850) */}
-              <mask id={`mask-seg-4-${svgId}`}>
-                <path
-                  d="M 600 660 C 440 660, 380 850, 200 850"
-                  fill="none"
-                  stroke="white"
-                  strokeWidth="20"
-                  pathLength="100"
-                  strokeDasharray="100"
-                  strokeDashoffset={animStep >= 8 ? "0" : "100"}
-                  style={{
-                    transition: `stroke-dashoffset ${Math.round(
-                      650 * (duration / 1150),
-                    )}ms cubic-bezier(0.4, 0, 0.2, 1)`,
-                  }}
-                />
-              </mask>
-
-              {/* Segment 5: Card 05 (center 200, 850) -> Partner Note (center 495, 1030) */}
-              <mask id={`mask-seg-5-${svgId}`}>
-                <path
-                  d="M 200 850 C 270 980, 400 1030, 495 1030"
-                  fill="none"
-                  stroke="white"
-                  strokeWidth="20"
-                  pathLength="100"
-                  strokeDasharray="100"
-                  strokeDashoffset={animStep >= 10 ? "0" : "100"}
-                  style={{
-                    transition: `stroke-dashoffset ${Math.round(
-                      650 * (duration / 1150),
-                    )}ms cubic-bezier(0.4, 0, 0.2, 1)`,
-                  }}
-                />
-              </mask>
-            </defs>
-
-            {/* Segment 1 Path */}
-            <path
-              d="M 200 140 C 380 140, 440 290, 600 290"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeDasharray="5 5"
-              vectorEffect="non-scaling-stroke"
-              className="text-zinc-400/80 dark:text-zinc-600/80"
-              mask={`url(#mask-seg-1-${svgId})`}
-            />
-
-            {/* Segment 2 Path */}
-            <path
-              d="M 600 290 C 440 290, 380 480, 200 480"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeDasharray="5 5"
-              vectorEffect="non-scaling-stroke"
-              className="text-zinc-400/80 dark:text-zinc-600/80"
-              mask={`url(#mask-seg-2-${svgId})`}
-            />
-
-            {/* Segment 3 Path */}
-            <path
-              d="M 200 480 C 380 480, 440 660, 600 660"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeDasharray="5 5"
-              vectorEffect="non-scaling-stroke"
-              className="text-zinc-400/80 dark:text-zinc-600/80"
-              mask={`url(#mask-seg-3-${svgId})`}
-            />
-
-            {/* Segment 4 Path */}
-            <path
-              d="M 600 660 C 440 660, 380 850, 200 850"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeDasharray="5 5"
-              vectorEffect="non-scaling-stroke"
-              className="text-zinc-400/80 dark:text-zinc-600/80"
-              mask={`url(#mask-seg-4-${svgId})`}
-            />
-
-            {/* Segment 5 Path with final Arrow pointing to partner note */}
-            <path
-              d="M 200 850 C 270 980, 400 1030, 495 1030"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeDasharray="5 5"
-              vectorEffect="non-scaling-stroke"
-              className="text-zinc-400/80 dark:text-zinc-600/80"
-              mask={`url(#mask-seg-5-${svgId})`}
-              markerEnd={`url(#roadmap-arrow-${svgId})`}
-            />
-
-            {/* Standalone Arrowhead Polygon at the end of Segment 5 */}
-            <polygon
-              points="490,1024 502,1030 490,1036"
-              fill="currentColor"
-              className={cn(
-                "text-zinc-500 dark:text-zinc-400 transition-opacity duration-300",
-                animStep >= 10 ? "opacity-100" : "opacity-0",
-              )}
-              style={{
-                transitionDelay:
-                  animStep >= 10
-                    ? `${Math.round(580 * (duration / 1150))}ms`
-                    : "0ms",
-              }}
-            />
-          </svg>
-
-          {/* Mobile Straight Vertical Dashed Connector (Animated Smoothly Segment by Segment) */}
-          <svg
-            className="absolute inset-0 w-full h-full pointer-events-none z-0 sm:hidden"
-            viewBox="0 0 100 1450"
-            preserveAspectRatio="none"
-            fill="none"
-          >
-            <defs>
-              {/* Mobile Segment 1 Mask (Card 01 -> Card 02) */}
-              <mask id={`m-mask-seg-1-${svgId}`}>
-                <line
-                  x1="50"
-                  y1="110"
-                  x2="50"
-                  y2="370"
-                  stroke="white"
-                  strokeWidth="30"
-                  pathLength="100"
-                  strokeDasharray="100"
-                  strokeDashoffset={animStep >= 2 ? "0" : "100"}
-                  style={{
-                    transition: `stroke-dashoffset ${Math.round(
-                      650 * (duration / 1150),
-                    )}ms cubic-bezier(0.4, 0, 0.2, 1)`,
-                  }}
-                />
-              </mask>
-
-              {/* Mobile Segment 2 Mask (Card 02 -> Card 03) */}
-              <mask id={`m-mask-seg-2-${svgId}`}>
-                <line
-                  x1="50"
-                  y1="370"
-                  x2="50"
-                  y2="630"
-                  stroke="white"
-                  strokeWidth="30"
-                  pathLength="100"
-                  strokeDasharray="100"
-                  strokeDashoffset={animStep >= 4 ? "0" : "100"}
-                  style={{
-                    transition: `stroke-dashoffset ${Math.round(
-                      650 * (duration / 1150),
-                    )}ms cubic-bezier(0.4, 0, 0.2, 1)`,
-                  }}
-                />
-              </mask>
-
-              {/* Mobile Segment 3 Mask (Card 03 -> Card 04) */}
-              <mask id={`m-mask-seg-3-${svgId}`}>
-                <line
-                  x1="50"
-                  y1="630"
-                  x2="50"
-                  y2="890"
-                  stroke="white"
-                  strokeWidth="30"
-                  pathLength="100"
-                  strokeDasharray="100"
-                  strokeDashoffset={animStep >= 6 ? "0" : "100"}
-                  style={{
-                    transition: `stroke-dashoffset ${Math.round(
-                      650 * (duration / 1150),
-                    )}ms cubic-bezier(0.4, 0, 0.2, 1)`,
-                  }}
-                />
-              </mask>
-
-              {/* Mobile Segment 4 Mask (Card 04 -> Card 05) */}
-              <mask id={`m-mask-seg-4-${svgId}`}>
-                <line
-                  x1="50"
-                  y1="890"
-                  x2="50"
-                  y2="1150"
-                  stroke="white"
-                  strokeWidth="30"
-                  pathLength="100"
-                  strokeDasharray="100"
-                  strokeDashoffset={animStep >= 8 ? "0" : "100"}
-                  style={{
-                    transition: `stroke-dashoffset ${Math.round(
-                      650 * (duration / 1150),
-                    )}ms cubic-bezier(0.4, 0, 0.2, 1)`,
-                  }}
-                />
-              </mask>
-
-              {/* Mobile Segment 5 Mask (Card 05 -> Partner Note) */}
-              <mask id={`m-mask-seg-5-${svgId}`}>
-                <line
-                  x1="50"
-                  y1="1150"
-                  x2="50"
-                  y2="1310"
-                  stroke="white"
-                  strokeWidth="30"
-                  pathLength="100"
-                  strokeDasharray="100"
-                  strokeDashoffset={animStep >= 10 ? "0" : "100"}
-                  style={{
-                    transition: `stroke-dashoffset ${Math.round(
-                      650 * (duration / 1150),
-                    )}ms cubic-bezier(0.4, 0, 0.2, 1)`,
-                  }}
-                />
-              </mask>
-            </defs>
-
-            {/* Mobile Segments with non-scaling-stroke so dots never become large */}
-            <line
-              x1="50"
-              y1="110"
-              x2="50"
-              y2="370"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeDasharray="4 4"
-              vectorEffect="non-scaling-stroke"
-              className="text-zinc-400/80 dark:text-zinc-600/80"
-              mask={`url(#m-mask-seg-1-${svgId})`}
-            />
-            <line
-              x1="50"
-              y1="370"
-              x2="50"
-              y2="630"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeDasharray="4 4"
-              vectorEffect="non-scaling-stroke"
-              className="text-zinc-400/80 dark:text-zinc-600/80"
-              mask={`url(#m-mask-seg-2-${svgId})`}
-            />
-            <line
-              x1="50"
-              y1="630"
-              x2="50"
-              y2="890"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeDasharray="4 4"
-              vectorEffect="non-scaling-stroke"
-              className="text-zinc-400/80 dark:text-zinc-600/80"
-              mask={`url(#m-mask-seg-3-${svgId})`}
-            />
-            <line
-              x1="50"
-              y1="890"
-              x2="50"
-              y2="1150"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeDasharray="4 4"
-              vectorEffect="non-scaling-stroke"
-              className="text-zinc-400/80 dark:text-zinc-600/80"
-              mask={`url(#m-mask-seg-4-${svgId})`}
-            />
-            <line
-              x1="50"
-              y1="1150"
-              x2="50"
-              y2="1310"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeDasharray="4 4"
-              vectorEffect="non-scaling-stroke"
-              className="text-zinc-400/80 dark:text-zinc-600/80"
-              mask={`url(#m-mask-seg-5-${svgId})`}
-            />
-
-            {/* Downward Arrowhead pointing to mobile partner note */}
-            <polygon
-              points="47,1308 50,1316 53,1308"
-              fill="currentColor"
-              className={cn(
-                "text-zinc-500 dark:text-zinc-400 transition-opacity duration-300",
-                animStep >= 10 ? "opacity-100" : "opacity-0",
-              )}
-              style={{
-                transitionDelay:
-                  animStep >= 10
-                    ? `${Math.round(580 * (duration / 1150))}ms`
-                    : "0ms",
-              }}
-            />
-          </svg>
-        </>
+        <RoadmapConnectors animStep={animStep} duration={duration} />
       )}
 
       {/* Optional Section Title & Description */}
       {(title || description) && (
         <div className="relative z-10 mb-8 sm:mb-12 text-center max-w-xl mx-auto">
           {title && (
-            <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground font-serif">
+            <h3
+              style={reveal(ready, 0, duration)}
+              className={cn(
+                "text-2xl sm:text-3xl font-bold tracking-tight text-foreground font-serif",
+                NO_MOTION,
+              )}
+            >
               {title}
             </h3>
           )}
           {description && (
-            <p className="text-sm text-muted-foreground mt-2 leading-relaxed">
+            <p
+              style={reveal(ready, 1, duration)}
+              className={cn(
+                "text-sm text-muted-foreground mt-2 leading-relaxed",
+                NO_MOTION,
+              )}
+            >
               {description}
             </p>
           )}
@@ -1103,203 +786,13 @@ export default function DesignsToolkitBlock({
 
       {/* RESPONSIVE LAYOUT DISPATCHER */}
       {variant === "roadmap" ? (
-        /* ========================================================================= */
-        /* ROADMAP VARIANT: Winding S-Curve Pathway (Alternating Zigzag)             */
-        /* ========================================================================= */
-        <div className="relative z-10 w-full max-w-3xl mx-auto">
-          {/* Desktop & Tablet: 2 Columns Staggered Zigzag */}
-          <div className="hidden sm:grid grid-cols-2 gap-x-12 md:gap-x-16 gap-y-12 items-start">
-            {/* Col 1 (Left): Cards 01, 03, 05 */}
-            <div className="flex flex-col gap-16 md:gap-20">
-              {/* Card 01: Emerges at step 1 */}
-              {activeItems[0] && (
-                <RoadmapCard
-                  item={activeItems[0]}
-                  tilt="rotate-[4deg]"
-                  interactive={interactive}
-                  isSettled={animStep >= 1}
-                  duration={duration}
-                  emergeStyle={{
-                    transform:
-                      animStep >= 1
-                        ? undefined
-                        : "translate3d(-2rem, -1rem, 0) scale(0.92)",
-                    opacity: animStep >= 1 ? 1 : 0,
-                    pointerEvents: animStep >= 1 ? "auto" : "none",
-                  }}
-                />
-              )}
-              {/* Card 03: Emerges at step 5 after Line 2 finishes drawing */}
-              {activeItems[2] && (
-                <RoadmapCard
-                  item={activeItems[2]}
-                  tilt="rotate-[4deg]"
-                  interactive={interactive}
-                  isSettled={animStep >= 5}
-                  duration={duration}
-                  emergeStyle={{
-                    transform:
-                      animStep >= 5
-                        ? undefined
-                        : "translate3d(-2rem, -1rem, 0) scale(0.92)",
-                    opacity: animStep >= 5 ? 1 : 0,
-                    pointerEvents: animStep >= 5 ? "auto" : "none",
-                  }}
-                />
-              )}
-              {/* Card 05: Emerges at step 9 after Line 4 finishes drawing */}
-              {activeItems[4] && (
-                <RoadmapCard
-                  item={activeItems[4]}
-                  tilt="rotate-[3deg]"
-                  interactive={interactive}
-                  isSettled={animStep >= 9}
-                  duration={duration}
-                  emergeStyle={{
-                    transform:
-                      animStep >= 9
-                        ? undefined
-                        : "translate3d(-2rem, -1rem, 0) scale(0.92)",
-                    opacity: animStep >= 9 ? 1 : 0,
-                    pointerEvents: animStep >= 9 ? "auto" : "none",
-                  }}
-                />
-              )}
-            </div>
-
-            {/* Col 2 (Right): Cards 02, 04, and Footer Note */}
-            <div className="flex flex-col gap-16 md:gap-20 pt-28 md:pt-32">
-              {/* Card 02: Emerges at step 3 after Line 1 finishes drawing */}
-              {activeItems[1] && (
-                <RoadmapCard
-                  item={activeItems[1]}
-                  tilt="rotate-[4deg]"
-                  interactive={interactive}
-                  isSettled={animStep >= 3}
-                  duration={duration}
-                  emergeStyle={{
-                    transform:
-                      animStep >= 3
-                        ? undefined
-                        : "translate3d(2rem, -1rem, 0) scale(0.92)",
-                    opacity: animStep >= 3 ? 1 : 0,
-                    pointerEvents: animStep >= 3 ? "auto" : "none",
-                  }}
-                />
-              )}
-              {/* Card 04: Emerges at step 7 after Line 3 finishes drawing */}
-              {activeItems[3] && (
-                <RoadmapCard
-                  item={activeItems[3]}
-                  tilt="-rotate-[3.5deg]"
-                  interactive={interactive}
-                  isSettled={animStep >= 7}
-                  duration={duration}
-                  emergeStyle={{
-                    transform:
-                      animStep >= 7
-                        ? undefined
-                        : "translate3d(2rem, -1rem, 0) scale(0.92)",
-                    opacity: animStep >= 7 ? 1 : 0,
-                    pointerEvents: animStep >= 7 ? "auto" : "none",
-                  }}
-                />
-              )}
-              {/* Footer Partner Note: Emerges at step 11 after Line 5 with arrow finishes drawing */}
-              <div
-                style={{
-                  transition: `opacity ${Math.round(
-                    duration * 0.65,
-                  )}ms ease, transform ${duration}ms cubic-bezier(0.16, 1, 0.3, 1)`,
-                  opacity: animStep >= 11 ? 1 : 0,
-                  transform:
-                    animStep >= 11
-                      ? "translate3d(0, 0, 0)"
-                      : "translate3d(1.5rem, 1rem, 0)",
-                }}
-                className="pt-4 flex flex-col items-center justify-center text-center select-none"
-              >
-                <img
-                  src={
-                    footerNote?.avatar ||
-                    "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=96&h=96&fit=crop&crop=faces"
-                  }
-                  alt="Design partner"
-                  width={40}
-                  height={40}
-                  decoding="async"
-                  className="w-10 h-10 rounded-full object-cover shadow-sm ring-1 ring-black/10 dark:ring-white/10"
-                />
-                <div className="mt-2 text-center text-xs sm:text-[13px] text-zinc-600 dark:text-zinc-400 font-medium leading-tight">
-                  {footerNote?.text || (
-                    <>
-                      Your{" "}
-                      <span className="text-[#ea580c] font-semibold">
-                        {footerNote?.highlightText || "all in one"}
-                      </span>
-                      <br />
-                      design partner.
-                    </>
-                  )}
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Mobile Screen: 1 Column Stack */}
-          <div className="sm:hidden flex flex-col gap-10 w-full max-w-xs mx-auto">
-            {activeItems.map((item, idx) => (
-              <RoadmapCard
-                key={item.id || idx}
-                item={item}
-                tilt={idx % 2 === 0 ? "rotate-[3deg]" : "-rotate-[3deg]"}
-                interactive={interactive}
-                isSettled={animStep >= idx * 2 + 1}
-                duration={duration}
-                emergeStyle={{
-                  opacity: animStep >= idx * 2 + 1 ? 1 : 0,
-                  transform:
-                    animStep >= idx * 2 + 1
-                      ? undefined
-                      : "translate3d(0, -1rem, 0) scale(0.95)",
-                  pointerEvents: animStep >= idx * 2 + 1 ? "auto" : "none",
-                }}
-              />
-            ))}
-            {/* Mobile Footer Note */}
-            <div
-              style={{
-                transition: `opacity ${Math.round(duration * 0.65)}ms ease`,
-                opacity: animStep >= 11 ? 1 : 0,
-              }}
-              className="pt-4 flex flex-col items-center justify-center text-center"
-            >
-              <img
-                src={
-                  footerNote?.avatar ||
-                  "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=96&h=96&fit=crop&crop=faces"
-                }
-                alt="Design partner"
-                width={36}
-                height={36}
-                decoding="async"
-                className="w-9 h-9 rounded-full object-cover shadow-sm ring-1 ring-black/10 dark:ring-white/10"
-              />
-              <div className="mt-2 text-xs text-zinc-600 dark:text-zinc-400 font-medium leading-tight">
-                {footerNote?.text || (
-                  <>
-                    Your{" "}
-                    <span className="text-[#ea580c] font-semibold">
-                      {footerNote?.highlightText || "all in one"}
-                    </span>
-                    <br />
-                    design partner.
-                  </>
-                )}
-              </div>
-            </div>
-          </div>
-        </div>
+        <RoadmapBoard
+          items={activeItems}
+          animStep={animStep}
+          duration={duration}
+          interactive={interactive}
+          footerNote={footerNote}
+        />
       ) : (
         <>
           {breakpoint === "lg" && (
@@ -1676,6 +1169,8 @@ function ToolkitCard({
   duration?: number;
 }) {
   const accent = ACCENT_STYLES[item.accentColor] || ACCENT_STYLES.blue;
+  const shown = usePostMount();
+  const on = !!isSettled && shown;
 
   return (
     <div
@@ -1695,32 +1190,38 @@ function ToolkitCard({
       style={{
         ...emergeStyle,
         transition: isSettled
-          ? "transform 650ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 650ms cubic-bezier(0.16, 1, 0.3, 1), opacity 400ms ease"
-          : `transform ${duration}ms cubic-bezier(0.16, 1, 0.3, 1), opacity ${Math.round(
+          ? `transform 650ms ${SOFT}, translate 600ms ${SOFT}, scale 200ms ease, box-shadow 600ms ${SOFT}, opacity 400ms ease`
+          : `transform ${duration}ms ${SOFT}, opacity ${Math.round(
               duration * 0.65,
-            )}ms ease-out, box-shadow 400ms ease`,
+            )}ms ease-out`,
       }}
       className={cn(
-        "group relative rounded-[28px] p-2.5 sm:p-3 border-2 will-change-transform text-left outline-none select-none",
-        accent.outerBorder,
-        accent.tagGlow,
+        "group relative rounded-[1.75rem] p-2.5 sm:p-3 will-change-transform text-left outline-none select-none",
+        "shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]",
+        NO_MOTION,
+        accent.tint,
         interactive &&
           isSettled &&
-          "hover:-translate-y-1.5 hover:shadow-xl hover:z-40 cursor-pointer active:scale-[0.99] focus-visible:ring-2 focus-visible:ring-primary",
+          "cursor-pointer hover:-translate-y-1.5 hover:shadow-[0_1px_2px_rgba(0,0,0,0.04),0_24px_48px_-24px_rgb(0_0_0/0.28)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
       )}
     >
-      {/* 3D Pushpin on the top border */}
-      <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-30">
+      {/* 3D Pushpin: lands first, then the card content cascades in */}
+      <div
+        className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-30"
+        style={pinDrop(on, duration)}
+      >
         <PushPin color={item.pinColor || accent.pin} />
       </div>
 
-      {/* Inner Card White Body */}
-      <div className="relative z-10 w-full rounded-[20px] bg-card text-card-foreground p-5 sm:p-6 shadow-sm border border-border/40 flex flex-col justify-between min-h-[180px] sm:min-h-[200px]">
+      {/* Inner card */}
+      <div className="relative z-10 w-full rounded-[1.25rem] bg-card text-card-foreground p-5 sm:p-6 shadow-[0_1px_2px_rgba(0,0,0,0.06),0_6px_14px_-6px_rgba(0,0,0,0.16)] flex flex-col justify-between min-h-[180px] sm:min-h-[200px]">
         {/* Top Row: Number & Logo */}
         <div className="flex items-center justify-between gap-3">
           <span
+            style={reveal(on, 0, duration, "x")}
             className={cn(
               "text-2xl sm:text-3xl font-extrabold tracking-tight font-sans leading-none",
+              NO_MOTION,
               accent.numColor,
             )}
           >
@@ -1728,21 +1229,38 @@ function ToolkitCard({
           </span>
 
           <div
-            className={cn(
-              "w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center shrink-0 shadow-sm transition-transform duration-300 group-hover:scale-105",
-              item.logoBg || "bg-primary text-primary-foreground",
-            )}
+            style={reveal(on, 1, duration, "x")}
+            className={cn("shrink-0", NO_MOTION)}
           >
-            {item.icon}
+            <div
+              className={cn(
+                "w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center shadow-[0_1px_2px_rgba(0,0,0,0.12)] transition-[scale] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 motion-reduce:transition-none",
+                item.logoBg || "bg-primary text-primary-foreground",
+              )}
+            >
+              {item.icon}
+            </div>
           </div>
         </div>
 
         {/* Title & Description */}
         <div className="mt-4 flex-1">
-          <h4 className="text-base sm:text-lg font-bold tracking-tight text-foreground flex items-center gap-1.5 font-sans">
-            <span>{item.title}</span>
+          <h4
+            style={reveal(on, 2, duration)}
+            className={cn(
+              "text-base sm:text-lg font-bold tracking-tight text-foreground font-sans",
+              NO_MOTION,
+            )}
+          >
+            {item.title}
           </h4>
-          <p className="text-xs sm:text-[13px] text-muted-foreground leading-relaxed mt-1.5">
+          <p
+            style={reveal(on, 3, duration)}
+            className={cn(
+              "text-xs sm:text-[13px] text-muted-foreground leading-relaxed mt-1.5",
+              NO_MOTION,
+            )}
+          >
             {item.description}
           </p>
         </div>
@@ -1809,7 +1327,7 @@ function JellyPushPin({
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         className={cn(
-          "relative z-10 drop-shadow-[0_4px_6px_rgba(0,0,0,0.3)] transition-transform duration-500",
+          "relative z-10 drop-shadow-[0_4px_6px_rgba(0,0,0,0.3)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
           isHovered ? "scale-110" : "scale-100",
         )}
       >
@@ -1833,7 +1351,7 @@ function JellyPushPin({
         </defs>
 
         {/* Soft shadow under base */}
-        <ellipse cx="17" cy="18.5" r="11" fill="rgba(0,0,0,0.22)" />
+        <ellipse cx="17" cy="18.5" rx="10.5" ry="10.5" fill="rgba(0,0,0,0.22)" />
 
         {/* Outer flange ring */}
         <circle cx="17" cy="17" r="10.5" fill={`url(#jelly-rim-${pinId})`} />
@@ -1867,159 +1385,118 @@ function JellyPushPin({
   );
 }
 
+const ZERO_GLYPH =
+  "M 20 6 C 11 7, 5 16, 6 25 C 7 33, 14 36, 20 34 C 26 32, 28 23, 27 15 C 26 9, 23 6, 19 6";
+
+// Second digit of a handwritten "0N" number (the leading 0 is shared).
+const DIGIT_GLYPHS: Record<string, string> = {
+  "1": "M 37 17 C 40 15, 45 12, 48 9 L 48 35",
+  "2": "M 36 15 C 37 10, 42 7, 47 9 C 52 11, 52 17, 47 22 L 37 34 L 54 34",
+  "3": "M 37 12 C 40 8, 48 7, 50 12 C 52 17, 46 20, 42 20 C 47 21, 52 24, 51 29 C 50 34, 43 36, 38 34",
+  "4": "M 47 8 L 36 24 L 54 24 M 47 8 L 47 35",
+  "5": "M 50 9 L 39 9 L 38 21 C 41 18, 48 18, 51 22 C 54 26, 51 33, 46 35 C 41 36, 36 33, 36 29",
+};
+
+/** A hand-drawn "0N" that writes itself in when `drawn` turns true. */
 function HandwrittenNumber({
   num,
   color,
+  drawn = true,
+  duration = 1150,
   className,
 }: {
   num: string;
   color: string;
+  drawn?: boolean;
+  duration?: number;
   className?: string;
 }) {
-  if (num === "01") {
+  const digit = num.length === 2 && num[0] === "0" ? DIGIT_GLYPHS[num[1]] : undefined;
+  if (!digit) {
     return (
-      <svg
-        viewBox="0 0 65 38"
-        className={cn("w-14 h-8 select-none", className)}
-        fill="none"
-        stroke={color}
-        strokeWidth="3.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        {/* 0 */}
-        <path d="M 20 6 C 11 7, 5 16, 6 25 C 7 33, 14 36, 20 34 C 26 32, 28 23, 27 15 C 26 9, 23 6, 19 6" />
-        {/* 1 */}
-        <path d="M 37 17 C 40 15, 45 12, 48 9 L 48 35" />
-      </svg>
+      <span className={cn("text-2xl font-bold italic", className)} style={{ color }}>
+        {num}
+      </span>
     );
   }
-  if (num === "02") {
-    return (
-      <svg
-        viewBox="0 0 65 38"
-        className={cn("w-14 h-8 select-none", className)}
-        fill="none"
-        stroke={color}
-        strokeWidth="3.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        {/* 0 */}
-        <path d="M 20 6 C 11 7, 5 16, 6 25 C 7 33, 14 36, 20 34 C 26 32, 28 23, 27 15 C 26 9, 23 6, 19 6" />
-        {/* 2 */}
-        <path d="M 36 15 C 37 10, 42 7, 47 9 C 52 11, 52 17, 47 22 L 37 34 L 54 34" />
-      </svg>
-    );
-  }
-  if (num === "03") {
-    return (
-      <svg
-        viewBox="0 0 65 38"
-        className={cn("w-14 h-8 select-none", className)}
-        fill="none"
-        stroke={color}
-        strokeWidth="3.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        {/* 0 */}
-        <path d="M 20 6 C 11 7, 5 16, 6 25 C 7 33, 14 36, 20 34 C 26 32, 28 23, 27 15 C 26 9, 23 6, 19 6" />
-        {/* 3 */}
-        <path d="M 37 12 C 40 8, 48 7, 50 12 C 52 17, 46 20, 42 20 C 47 21, 52 24, 51 29 C 50 34, 43 36, 38 34" />
-      </svg>
-    );
-  }
-  if (num === "04") {
-    return (
-      <svg
-        viewBox="0 0 65 38"
-        className={cn("w-14 h-8 select-none", className)}
-        fill="none"
-        stroke={color}
-        strokeWidth="3.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        {/* 0 */}
-        <path d="M 20 6 C 11 7, 5 16, 6 25 C 7 33, 14 36, 20 34 C 26 32, 28 23, 27 15 C 26 9, 23 6, 19 6" />
-        {/* 4 */}
-        <path d="M 47 8 L 36 24 L 54 24 M 47 8 L 47 35" />
-      </svg>
-    );
-  }
-  if (num === "05") {
-    return (
-      <svg
-        viewBox="0 0 65 38"
-        className={cn("w-14 h-8 select-none", className)}
-        fill="none"
-        stroke={color}
-        strokeWidth="3.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        {/* 0 */}
-        <path d="M 20 6 C 11 7, 5 16, 6 25 C 7 33, 14 36, 20 34 C 26 32, 28 23, 27 15 C 26 9, 23 6, 19 6" />
-        {/* 5 */}
-        <path d="M 50 9 L 39 9 L 38 21 C 41 18, 48 18, 51 22 C 54 26, 51 33, 46 35 C 41 36, 36 33, 36 29" />
-      </svg>
-    );
-  }
-  return <span className={cn("text-2xl font-bold italic", color)}>{num}</span>;
+
+  const stroke = (delay: number): React.CSSProperties => ({
+    strokeDashoffset: drawn ? 0 : 1,
+    opacity: drawn ? 1 : 0,
+    transition: `stroke-dashoffset ${Math.round(duration * 0.55)}ms ${SOFT} ${Math.round(
+      duration * (0.16 + delay),
+    )}ms, opacity 120ms linear ${Math.round(duration * (0.16 + delay))}ms`,
+  });
+
+  return (
+    <svg
+      viewBox="0 0 65 38"
+      className={cn("w-14 h-8 select-none", className)}
+      fill="none"
+      stroke={color}
+      strokeWidth="3.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path
+        d={ZERO_GLYPH}
+        pathLength={1}
+        strokeDasharray={1}
+        style={stroke(0)}
+        className={NO_MOTION}
+      />
+      <path
+        d={digit}
+        pathLength={1}
+        strokeDasharray={1}
+        style={stroke(0.12)}
+        className={NO_MOTION}
+      />
+    </svg>
+  );
 }
+
+const ROADMAP_PADS: Record<
+  string,
+  { padBg: string; color: string; pinAccent: "orange" | "blue" | "purple" }
+> = {
+  orange: {
+    padBg: "bg-[#fef3ee] dark:bg-[#251712]",
+    color: "#ff6a3d",
+    pinAccent: "orange",
+  },
+  blue: {
+    padBg: "bg-[#eef2ff] dark:bg-[#121c2d]",
+    color: "#3b82f6",
+    pinAccent: "blue",
+  },
+  purple: {
+    padBg: "bg-[#f5eefc] dark:bg-[#211530]",
+    color: "#9333ea",
+    pinAccent: "purple",
+  },
+};
 
 function RoadmapCard({
   item,
-  tilt,
+  tilt = 4,
   interactive = true,
   isSettled,
   emergeStyle,
   duration = 1150,
 }: {
   item: ToolkitItem;
-  tilt?: string;
+  /** Resting rotation in degrees. */
+  tilt?: number;
   interactive?: boolean;
   isSettled?: boolean;
   emergeStyle?: React.CSSProperties;
   duration?: number;
 }) {
   const [isHovered, setIsHovered] = useState(false);
-
-  const padConfigs: Record<
-    string,
-    {
-      padBg: string;
-      color: string;
-      pinAccent: "orange" | "blue" | "purple";
-    }
-  > = {
-    orange: {
-      padBg: "bg-[#fef3ee] dark:bg-[#251712]",
-      color: "#ff6a3d",
-      pinAccent: "orange",
-    },
-    blue: {
-      padBg: "bg-[#eef2ff] dark:bg-[#121c2d]",
-      color: "#3b82f6",
-      pinAccent: "blue",
-    },
-    purple: {
-      padBg: "bg-[#f5eefc] dark:bg-[#211530]",
-      color: "#9333ea",
-      pinAccent: "purple",
-    },
-  };
-
-  const config = padConfigs[item.accentColor] || padConfigs.orange;
-
-  // Resting angle based on tilt class
-  const restingTransform =
-    tilt === "-rotate-[3.5deg]"
-      ? "rotate(-3.5deg)"
-      : tilt === "rotate-[3deg]"
-        ? "rotate(3deg)"
-        : "rotate(4deg)";
+  const shown = usePostMount();
+  const on = !!isSettled && shown;
+  const config = ROADMAP_PADS[item.accentColor] || ROADMAP_PADS.orange;
 
   return (
     <div
@@ -2047,58 +1524,359 @@ function RoadmapCard({
         transform: isSettled
           ? isHovered
             ? "rotate(0deg) translate3d(0, -10px, 0)"
-            : restingTransform
+            : `rotate(${tilt}deg)`
           : emergeStyle?.transform,
-        boxShadow: isHovered
-          ? "0 30px 65px -12px rgba(0, 0, 0, 0.2), 0 8px 24px rgba(0, 0, 0, 0.06)"
-          : "0 22px 45px -12px rgba(0, 0, 0, 0.12), 0 4px 16px rgba(0, 0, 0, 0.04)",
+        boxShadow: isHovered ? RAISED_SHADOW : SURFACE_SHADOW,
         transition: isSettled
-          ? "transform 700ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 700ms cubic-bezier(0.16, 1, 0.3, 1), opacity 500ms ease"
-          : `transform ${duration}ms cubic-bezier(0.16, 1, 0.3, 1), opacity ${Math.round(
+          ? `transform 700ms ${SOFT}, box-shadow 700ms ${SOFT}, opacity 500ms ease, scale 200ms ease`
+          : `transform ${duration}ms ${SOFT}, opacity ${Math.round(
               duration * 0.65,
             )}ms ease-out`,
         zIndex: isHovered ? 40 : 10,
       }}
       className={cn(
-        "group relative rounded-[28px] bg-white dark:bg-zinc-900 p-2.5 pb-3 sm:p-3 sm:pb-3.5",
-        "border border-black/[0.04] dark:border-white/[0.08] will-change-transform text-left outline-none select-none w-full max-w-[310px] mx-auto",
+        "group relative rounded-[1.75rem] bg-card p-2.5 pb-3 sm:p-3 sm:pb-3.5",
+        "will-change-transform text-left outline-none select-none w-full max-w-[310px] mx-auto",
+        NO_MOTION,
         interactive &&
           isSettled &&
-          "cursor-pointer focus-visible:ring-2 focus-visible:ring-primary",
+          "cursor-pointer active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
       )}
     >
       {/* 3D Jelly Pushpin pinned at top center */}
-      <div className="absolute -top-4 left-1/2 -translate-x-1/2 z-30">
+      <div
+        className="absolute -top-4 left-1/2 -translate-x-1/2 z-30"
+        style={pinDrop(on, duration)}
+      >
         <JellyPushPin accent={config.pinAccent} isHovered={isHovered} />
       </div>
 
-      {/* Inner Pastel Box */}
+      {/* Inner pastel panel */}
       <div
         className={cn(
-          "rounded-[20px] p-5 pt-4 flex flex-col justify-start min-h-[195px] sm:min-h-[210px]",
+          "rounded-[1.25rem] p-5 pt-4 flex flex-col justify-start min-h-[195px] sm:min-h-[210px]",
           config.padBg,
         )}
       >
-        {/* Handwritten Number */}
+        {/* Handwritten number + icon */}
         <div className="mb-1.5 flex items-center justify-between">
-          <HandwrittenNumber num={item.number} color={config.color} />
+          <HandwrittenNumber
+            num={item.number}
+            color={config.color}
+            drawn={on}
+            duration={duration}
+          />
           {item.icon && (
-            <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0">
+            <div
+              style={{ ...reveal(on, 1, duration, "x"), color: config.color }}
+              className={cn(
+                "size-9 rounded-full bg-card/70 shadow-[0_1px_2px_rgba(0,0,0,0.06)] flex items-center justify-center shrink-0",
+                NO_MOTION,
+              )}
+            >
               {item.icon}
             </div>
           )}
         </div>
 
         {/* Title */}
-        <h4 className="text-[17px] sm:text-[18px] font-bold text-zinc-900 dark:text-zinc-100 tracking-tight leading-snug">
+        <h4
+          style={reveal(on, 2, duration)}
+          className={cn(
+            "text-[17px] sm:text-[18px] font-bold text-foreground tracking-tight leading-snug",
+            NO_MOTION,
+          )}
+        >
           {item.title}
         </h4>
 
         {/* Description */}
-        <p className="text-[11.5px] sm:text-[12px] text-zinc-600 dark:text-zinc-400 leading-[1.55] mt-2">
+        <p
+          style={reveal(on, 3, duration)}
+          className={cn(
+            "text-[11.5px] sm:text-[12px] text-muted-foreground leading-[1.55] mt-2",
+            NO_MOTION,
+          )}
+        >
           {item.description}
         </p>
       </div>
     </div>
+  );
+}
+
+function RoadmapFooter({
+  note,
+  on,
+  duration,
+  size,
+}: {
+  note?: FooterNote;
+  on: boolean;
+  duration: number;
+  size: "sm" | "md";
+}) {
+  return (
+    <div className="pt-4 flex flex-col items-center justify-center text-center select-none">
+      <img
+        src={
+          note?.avatar ||
+          "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=96&h=96&fit=crop&crop=faces"
+        }
+        alt="Design partner"
+        width={size === "md" ? 40 : 36}
+        height={size === "md" ? 40 : 36}
+        decoding="async"
+        style={reveal(on, 0, duration)}
+        className={cn(
+          "rounded-full object-cover ring-2 ring-card shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]",
+          size === "md" ? "size-10" : "size-9",
+          NO_MOTION,
+        )}
+      />
+      <div
+        style={reveal(on, 1, duration)}
+        className={cn(
+          "mt-2 text-xs sm:text-[13px] text-muted-foreground font-medium leading-tight",
+          NO_MOTION,
+        )}
+      >
+        {note?.text || (
+          <>
+            Your{" "}
+            <span className="text-[#ea580c] font-semibold">
+              {note?.highlightText || "all in one"}
+            </span>
+            <br />
+            design partner.
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// Which column each roadmap card sits in, the animation step it emerges at,
+// and its resting tilt. Even steps are the connector lines between them.
+const ROADMAP_SLOTS = [
+  { col: 0, step: 1, tilt: 4 },
+  { col: 1, step: 3, tilt: 4 },
+  { col: 0, step: 5, tilt: 4 },
+  { col: 1, step: 7, tilt: -3.5 },
+  { col: 0, step: 9, tilt: 3 },
+] as const;
+
+const ROADMAP_FOOTER_STEP = 11;
+
+function emerge(on: boolean, x: string, scale = 0.92): React.CSSProperties {
+  return {
+    opacity: on ? 1 : 0,
+    transform: on ? undefined : `translate3d(${x}, -1rem, 0) scale(${scale})`,
+    pointerEvents: on ? "auto" : "none",
+  };
+}
+
+function RoadmapBoard({
+  items,
+  animStep,
+  duration,
+  interactive,
+  footerNote,
+}: {
+  items: ToolkitItem[];
+  animStep: number;
+  duration: number;
+  interactive: boolean;
+  footerNote?: FooterNote;
+}) {
+  const footerOn = animStep >= ROADMAP_FOOTER_STEP;
+
+  const column = (col: 0 | 1) =>
+    ROADMAP_SLOTS.map((slot, i) => {
+      const item = items[i];
+      if (!item || slot.col !== col) return null;
+      const settled = animStep >= slot.step;
+      return (
+        <RoadmapCard
+          key={item.id ?? i}
+          item={item}
+          tilt={slot.tilt}
+          interactive={interactive}
+          isSettled={settled}
+          duration={duration}
+          emergeStyle={emerge(settled, col === 0 ? "-2rem" : "2rem")}
+        />
+      );
+    });
+
+  return (
+    <div className="relative z-10 w-full max-w-3xl mx-auto">
+      {/* Desktop & tablet: two staggered columns */}
+      <div className="hidden sm:grid grid-cols-2 gap-x-12 md:gap-x-16 gap-y-12 items-start">
+        <div className="flex flex-col gap-16 md:gap-20">{column(0)}</div>
+        <div className="flex flex-col gap-16 md:gap-20 pt-28 md:pt-32">
+          {column(1)}
+          <RoadmapFooter
+            note={footerNote}
+            on={footerOn}
+            duration={duration}
+            size="md"
+          />
+        </div>
+      </div>
+
+      {/* Mobile: single column */}
+      <div className="sm:hidden flex flex-col gap-10 w-full max-w-xs mx-auto">
+        {items.map((item, idx) => {
+          const settled = animStep >= idx * 2 + 1;
+          return (
+            <RoadmapCard
+              key={item.id ?? idx}
+              item={item}
+              tilt={idx % 2 === 0 ? 3 : -3}
+              interactive={interactive}
+              isSettled={settled}
+              duration={duration}
+              emergeStyle={emerge(settled, "0px", 0.95)}
+            />
+          );
+        })}
+        <RoadmapFooter
+          note={footerNote}
+          on={footerOn}
+          duration={duration}
+          size="sm"
+        />
+      </div>
+    </div>
+  );
+}
+
+// Connector segments, drawn in order as each card lands. `step` is the
+// animation step at which the segment starts drawing; `mobile` is its
+// [from, to] on the straight vertical connector.
+const ROADMAP_SEGMENTS = [
+  { d: "M 200 140 C 380 140, 440 290, 600 290", step: 2, mobile: [110, 370] },
+  { d: "M 600 290 C 440 290, 380 480, 200 480", step: 4, mobile: [370, 630] },
+  { d: "M 200 480 C 380 480, 440 660, 600 660", step: 6, mobile: [630, 890] },
+  { d: "M 600 660 C 440 660, 380 850, 200 850", step: 8, mobile: [890, 1150] },
+  { d: "M 200 850 C 270 980, 400 1030, 495 1030", step: 10, mobile: [1150, 1310] },
+] as const;
+
+function RoadmapConnectors({
+  animStep,
+  duration,
+}: {
+  animStep: number;
+  duration: number;
+}) {
+  const id = useId().replace(/:/g, "-");
+  const drawMs = Math.round(650 * (duration / 1150));
+  const last = ROADMAP_SEGMENTS.length - 1;
+  const lastStep = ROADMAP_SEGMENTS[last].step;
+  const arrowStyle: React.CSSProperties = {
+    transitionDelay:
+      animStep >= lastStep ? `${Math.round(580 * (duration / 1150))}ms` : "0ms",
+  };
+  const maskDraw = (step: number): React.SVGProps<SVGPathElement> => ({
+    pathLength: 100,
+    strokeDasharray: 100,
+    strokeDashoffset: animStep >= step ? 0 : 100,
+    style: { transition: `stroke-dashoffset ${drawMs}ms ${SOFT}` },
+    className: NO_MOTION,
+  });
+  const dash = "text-foreground/25";
+  const arrow = cn(
+    "text-foreground/45 transition-opacity duration-300 motion-reduce:transition-none",
+    animStep >= lastStep ? "opacity-100" : "opacity-0",
+  );
+
+  return (
+    <>
+      {/* Desktop & tablet: curved connector through the card centres */}
+      <svg
+        className="absolute inset-0 w-full h-full pointer-events-none z-0 hidden sm:block"
+        viewBox="0 0 800 1200"
+        preserveAspectRatio="none"
+        fill="none"
+      >
+        <defs>
+          {ROADMAP_SEGMENTS.map((seg, i) => (
+            <mask key={i} id={`mask-seg-${i}-${id}`}>
+              <path
+                d={seg.d}
+                fill="none"
+                stroke="white"
+                strokeWidth="20"
+                {...maskDraw(seg.step)}
+              />
+            </mask>
+          ))}
+        </defs>
+
+        {ROADMAP_SEGMENTS.map((seg, i) => (
+          <path
+            key={i}
+            d={seg.d}
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeDasharray="5 5"
+            vectorEffect="non-scaling-stroke"
+            className={dash}
+            mask={`url(#mask-seg-${i}-${id})`}
+          />
+        ))}
+
+        <polygon
+          points="490,1024 502,1030 490,1036"
+          fill="currentColor"
+          className={arrow}
+          style={arrowStyle}
+        />
+      </svg>
+
+      {/* Mobile: straight vertical connector */}
+      <svg
+        className="absolute inset-0 w-full h-full pointer-events-none z-0 sm:hidden"
+        viewBox="0 0 100 1450"
+        preserveAspectRatio="none"
+        fill="none"
+      >
+        <defs>
+          {ROADMAP_SEGMENTS.map((seg, i) => (
+            <mask key={i} id={`m-mask-seg-${i}-${id}`}>
+              <path
+                d={`M 50 ${seg.mobile[0]} L 50 ${seg.mobile[1]}`}
+                fill="none"
+                stroke="white"
+                strokeWidth="30"
+                {...maskDraw(seg.step)}
+              />
+            </mask>
+          ))}
+        </defs>
+
+        {ROADMAP_SEGMENTS.map((seg, i) => (
+          <path
+            key={i}
+            d={`M 50 ${seg.mobile[0]} L 50 ${seg.mobile[1]}`}
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeDasharray="4 4"
+            vectorEffect="non-scaling-stroke"
+            className={dash}
+            mask={`url(#m-mask-seg-${i}-${id})`}
+          />
+        ))}
+
+        <polygon
+          points="47,1308 50,1316 53,1308"
+          fill="currentColor"
+          className={arrow}
+          style={arrowStyle}
+        />
+      </svg>
+    </>
   );
 }

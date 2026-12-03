@@ -34,19 +34,6 @@ export default function SalesCalendar() {
   );
 }`;
 
-export const usageLocale = `import { CashCalendar } from "@/components/custom/blocks/CashCalendar";
-
-export default function EuroCalendar({ entries }) {
-  return (
-    <CashCalendar
-      currency="EUR"
-      locale="de-DE"
-      weekStartsOn={1}
-      defaultEntries={entries}
-    />
-  );
-}`;
-
 <ExampleShowcase
   headingLevel={2}
   name="cash-calendar"
@@ -76,24 +63,6 @@ export default function EuroCalendar({ entries }) {
       props: {},
       usage: usageDefault,
       code: extractCode("src/components/custom/blocks/CashCalendar.tsx"),
-    },
-    {
-      title: "Currency and week start",
-      ground: "stone",
-      propNotes: [
-        {
-          lead: "Set",
-          prop: "currency",
-          value: '"EUR"',
-          effect: "and `locale` to format every amount and date for another market.",
-        },
-        {
-          prop: "weekStartsOn",
-          effect: "is `1` for Monday (the default) or `0` for Sunday.",
-        },
-      ],
-      props: { currency: "EUR", weekStartsOn: 0 },
-      usage: usageLocale,
     },
   ]}
 />

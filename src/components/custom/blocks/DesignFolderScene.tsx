@@ -14,6 +14,11 @@ const FOLDER_W = 720;
 const FOLDER_H = 440;
 const FOLDER_PATH = designFolderOutline(FOLDER_W, FOLDER_H);
 
+// The widest the scene may grow: 379px, the width it shows at the md breakpoint
+// (768px screen), and 20% more (455px) from lg up, so larger screens do not
+// scale the scene up any further.
+const FRAME_MAX_W = "max-w-[379px] lg:max-w-[455px]";
+
 const ACCENT_PRESETS: Record<string, string> = {
   indigo: "#6366f1",
   rose: "#f43f5e",
@@ -64,13 +69,13 @@ export function DesignFolderScene({ color, className, stageRef, stageProps, chil
   return (
     <section
       style={customStyle}
-      className={cn("relative w-full py-8 md:py-16 select-none flex justify-center items-center", className)}
+      className={cn("relative w-full py-4 md:py-8 select-none flex justify-center items-center", className)}
     >
       {/* The frame takes the container's width and the scaled height; the stage
           inside is always laid out at full size and scaled to fit. */}
       <div
         ref={frameRef}
-        className={cn("w-full max-w-[960px]", scale === null && "invisible")}
+        className={cn("w-full", FRAME_MAX_W, scale === null && "invisible")}
         style={{ height: STAGE_H * (scale ?? 1) }}
       >
         <div
@@ -89,7 +94,7 @@ export function DesignFolderScene({ color, className, stageRef, stageProps, chil
               <svg
                 className="absolute inset-0 w-full h-full overflow-visible"
                 viewBox={`0 0 ${FOLDER_W} ${FOLDER_H}`}
-                style={{ filter: "drop-shadow(0 4px 10px rgba(0,0,0,0.09))" }}
+                style={{ filter: "drop-shadow(0 1px 2px rgba(0,0,0,0.04)) drop-shadow(0 18px 24px rgba(0,0,0,0.1))" }}
                 aria-hidden
               >
                 <defs>

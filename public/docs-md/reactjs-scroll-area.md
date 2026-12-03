@@ -1110,7 +1110,7 @@ All 3 options as live previews: https://avaraui.com/view/scroll-area
 
 ## Works with other components
 
-- Embed `ScrollAreaBlock` inside [Resizable](https://avaraui.com/docs/reactjs/resizable), [Drawer](https://avaraui.com/docs/reactjs/drawer), and [Command](https://avaraui.com/docs/reactjs/command) lists.
+- Embed `ScrollAreaBlock` inside [Resizable](https://avaraui.com/docs/reactjs/resizable), [Drawer](https://avaraui.com/docs/reactjs/drawer), and [Command Palette](https://avaraui.com/docs/reactjs/command-palette) lists.
 
 ## How do I add a custom scrollbar with Tailwind and React?
 
