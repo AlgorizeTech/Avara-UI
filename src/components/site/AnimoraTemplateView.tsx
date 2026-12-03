@@ -16,6 +16,7 @@ import {
   ArrowUpRight,
   Menu,
   Moon,
+  Search,
   Sun,
   X,
 } from "lucide-react";
@@ -725,6 +726,14 @@ const ANIMORA_SERVICES: AnimoraServiceItem[] = [
   },
 ];
 
+const OUR_WORK_FILTERS = [
+  "All",
+  "Interface Design",
+  "Social Media Animations",
+  "Brand Guidelines",
+  "Custom Illustrations",
+];
+
 function AnimoraServicesSection({
   isDark,
   prefersReducedMotion,
@@ -733,6 +742,8 @@ function AnimoraServicesSection({
   prefersReducedMotion: boolean | null;
 }) {
   const [hoveredService, setHoveredService] = useState<string | null>(null);
+  const [workQuery, setWorkQuery] = useState("");
+  const [workFilter, setWorkFilter] = useState("All");
 
   return (
     <section
@@ -956,6 +967,141 @@ function AnimoraServicesSection({
             </div>
           );
         })}
+      </div>
+
+      {/* (03) OUR WORK Header + Search & Filter */}
+      <div
+        id="project"
+        className="mt-14 @md:mt-20 @4xl:mt-24 pt-6 grid grid-cols-1 @3xl:grid-cols-12 gap-8 items-end"
+      >
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, x: -48 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+          className="@3xl:col-span-6"
+        >
+          <span className="inline-block text-[11px] @2xl:text-[11.5px] font-medium tracking-[0.04em] uppercase text-zinc-400">
+            (03) OUR WORK
+          </span>
+          <h2 className="mt-3 @md:mt-4 m-0 text-[30px] @md:text-[40px] @3xl:text-[46px] @4xl:text-[52px] leading-[1.06] tracking-[-0.035em] font-normal text-white">
+            Minimal, Modern &amp;
+            <br />
+            Unforgettable.
+          </h2>
+        </motion.div>
+
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.85, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+          className="@3xl:col-span-5 @3xl:col-start-8 flex flex-col gap-5 pb-1"
+        >
+          {/* Search Input Row */}
+          <form
+            onSubmit={(e) => e.preventDefault()}
+            className="border-b border-white/15 pb-3 flex items-center justify-between gap-3"
+          >
+            <div className="flex items-center gap-2.5 flex-1 min-w-0">
+              <Search className="h-4 w-4 text-zinc-400 shrink-0" />
+              <input
+                type="text"
+                value={workQuery}
+                onChange={(e) => setWorkQuery(e.target.value)}
+                placeholder="Search Our Work..."
+                aria-label="Search Our Work"
+                className="w-full bg-transparent text-[13px] text-white placeholder:text-zinc-500 focus:outline-none"
+              />
+            </div>
+
+            <button
+              type="submit"
+              className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-zinc-200 hover:text-white transition-colors shrink-0 cursor-pointer"
+            >
+              <span>Search</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </button>
+          </form>
+
+          {/* Filter Pills Row: Infinite Right-to-Left Marquee (no scrollbar) */}
+          <div className="flex items-center gap-3 min-w-0">
+            <span className="text-[11.5px] text-zinc-400 shrink-0">
+              Filter :
+            </span>
+            <div
+              className="relative flex-1 min-w-0 overflow-hidden"
+              style={{
+                maskImage:
+                  "linear-gradient(to right, transparent 0%, black 10%, black 84%, transparent 100%)",
+                WebkitMaskImage:
+                  "linear-gradient(to right, transparent 0%, black 10%, black 84%, transparent 100%)",
+              }}
+            >
+              {prefersReducedMotion ? (
+                <div className="flex flex-wrap items-center gap-2">
+                  {OUR_WORK_FILTERS.map((filter) => {
+                    const isSelected = workFilter === filter;
+                    return (
+                      <button
+                        key={filter}
+                        type="button"
+                        onClick={() => setWorkFilter(filter)}
+                        className={cn(
+                          "inline-flex shrink-0 items-center rounded-full border px-4 py-1.5 text-[11.5px] font-normal whitespace-nowrap transition-colors cursor-pointer",
+                          isSelected
+                            ? "border-white/25 bg-white/[0.12] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]"
+                            : "border-white/10 bg-white/[0.03] text-zinc-400 hover:text-zinc-200 hover:border-white/20",
+                        )}
+                      >
+                        {filter}
+                      </button>
+                    );
+                  })}
+                </div>
+              ) : (
+                <motion.div
+                  className="flex w-max will-change-transform"
+                  animate={{ x: ["0%", "-50%"] }}
+                  transition={{
+                    duration: 42,
+                    repeat: Infinity,
+                    ease: "linear",
+                  }}
+                >
+                  {[0, 1].map((dupIdx) => (
+                    <div
+                      key={dupIdx}
+                      aria-hidden={dupIdx === 1}
+                      className="flex shrink-0 items-center gap-2 pr-2"
+                    >
+                      {[...OUR_WORK_FILTERS, ...OUR_WORK_FILTERS].map(
+                        (filter, idx) => {
+                          const isSelected = workFilter === filter;
+                          return (
+                            <button
+                              key={`${dupIdx}-${filter}-${idx}`}
+                              type="button"
+                              onClick={() => setWorkFilter(filter)}
+                              className={cn(
+                                "inline-flex shrink-0 items-center rounded-full border px-4 py-1.5 text-[11.5px] font-normal whitespace-nowrap transition-colors cursor-pointer",
+                                isSelected
+                                  ? "border-white/25 bg-white/[0.12] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]"
+                                  : "border-white/10 bg-white/[0.03] text-zinc-400 hover:text-zinc-200 hover:border-white/20",
+                              )}
+                            >
+                              {filter}
+                            </button>
+                          );
+                        },
+                      )}
+                    </div>
+                  ))}
+                </motion.div>
+              )}
+            </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   );
