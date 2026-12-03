@@ -575,7 +575,7 @@ function MarvellaMomentsAndCategoriesSection({
                     className={cn(
                       "h-1.5 w-1.5 rounded-full transition-colors cursor-pointer",
                       idx === slideIdx
-                        ? "bg-[#F97316]"
+                        ? "bg-[var(--primary)]"
                         : isDark
                           ? "bg-zinc-700"
                           : "bg-zinc-300",
@@ -704,7 +704,7 @@ function MarvellaMomentsAndCategoriesSection({
                   }}
                   className="relative w-full"
                 >
-                  <OrangeStarburstGlyph className="absolute top-2.5 left-2.5 z-10 h-4 w-4 text-[#F97316]" />
+                  <OrangeStarburstGlyph className="absolute top-2.5 left-2.5 z-10 h-4 w-4 text-[var(--primary)]" />
                   <div
                     style={{ clipPath: "url(#marvella-moments-center)" }}
                     className={cn(
@@ -765,7 +765,7 @@ function MarvellaMomentsAndCategoriesSection({
                     className={cn(
                       "h-1.5 w-1.5 rounded-full transition-colors cursor-pointer",
                       idx === slideIdx
-                        ? "bg-[#F97316]"
+                        ? "bg-[var(--primary)]"
                         : isDark
                           ? "bg-zinc-700"
                           : "bg-zinc-300",
@@ -905,7 +905,7 @@ function MarvellaMomentsAndCategoriesSection({
                   style={{ transformOrigin: "center center" }}
                   className="absolute top-0 left-2 z-10 inline-flex"
                 >
-                  <OrangeStarburstGlyph className="h-6 w-6 text-[#F97316]" />
+                  <OrangeStarburstGlyph className="h-6 w-6 text-[var(--primary)]" />
                 </motion.span>
                 <motion.div
                   initial={
@@ -1044,7 +1044,7 @@ function MarvellaMomentsAndCategoriesSection({
               style={{ transformOrigin: "center center" }}
               className="inline-flex"
             >
-              <OrangeStarburstGlyph className="h-4 w-4 text-[#F97316]" />
+              <OrangeStarburstGlyph className="h-4 w-4 text-[var(--primary)]" />
             </motion.span>
               <span className="@2xl:hidden text-[9px] font-medium tracking-[0.06em] uppercase text-zinc-400">
                 [CATEGORIES]
@@ -1278,13 +1278,13 @@ function MarvellaMomentsAndCategoriesSection({
               <button
                 type="button"
                 aria-label="Highlight category"
-                className="absolute bottom-4 left-4 z-20 h-7 w-7 rounded-full bg-[#F97316] text-white flex items-center justify-center shadow-sm transition-transform hover:scale-105 cursor-pointer"
+                className="absolute bottom-4 left-4 z-20 h-7 w-7 rounded-full bg-[var(--primary)] text-white flex items-center justify-center shadow-sm transition-transform hover:scale-105 cursor-pointer"
               >
                 <Plus className="h-3.5 w-3.5 stroke-[2.2]" />
               </button>
 
               {/* Bottom-Right Orange Starburst */}
-              <OrangeStarburstGlyph className="absolute bottom-2.5 right-2.5 z-20 h-4 w-4 text-[#F97316]" />
+              <OrangeStarburstGlyph className="absolute bottom-2.5 right-2.5 z-20 h-4 w-4 text-[var(--primary)]" />
             </div>
           </div>
         </div>
@@ -1477,7 +1477,7 @@ function MarvellaTestimonialSection({
           {/* Left Column (~34%): Orange Star Badge, [Testimonial], Portrait Card, Arrow Button */}
           <div className="@3xl:col-span-4 flex flex-col items-start @3xl:pr-6">
             <div className="w-full flex justify-end mb-6 @3xl:pr-2">
-              <span className="h-7 w-7 rounded-full bg-[#F97316] text-white flex items-center justify-center shadow-sm">
+              <span className="h-7 w-7 rounded-full bg-[var(--primary)] text-white flex items-center justify-center shadow-sm">
                 <svg
                   viewBox="0 0 24 24"
                   fill="currentColor"
@@ -1525,7 +1525,7 @@ function MarvellaTestimonialSection({
                     alt={current.author}
                     className="h-[195px] @2xl:h-[210px] w-full object-cover object-top"
                   />
-                  <span className="absolute top-3.5 right-4 rounded-full bg-[#F97316] px-2.5 py-0.5 text-[8.5px] font-semibold tracking-[0.06em] uppercase text-white shadow-sm">
+                  <span className="absolute top-3.5 right-4 rounded-full bg-[var(--primary)] px-2.5 py-0.5 text-[8.5px] font-semibold tracking-[0.06em] uppercase text-white shadow-sm">
                     {current.author}
                   </span>
                 </motion.div>
@@ -1809,7 +1809,7 @@ function MarvellaEditorialStatement({
         </motion.span>
         <div
           aria-label="5 out of 5 stars"
-          className="flex items-center gap-0.5 text-[#F97316]"
+          className="flex items-center gap-0.5 text-[var(--primary)]"
         >
           {Array.from({ length: 5 }).map((_, i) => (
             <motion.svg
@@ -1882,7 +1882,7 @@ function MarvellaEditorialStatement({
             <span
               aria-hidden="true"
               className={cn(
-                "h-7 w-7 @2xl:h-8 @2xl:w-8 rounded-full bg-[#F97316] text-white inline-flex items-center justify-center ring-2",
+                "h-7 w-7 @2xl:h-8 @2xl:w-8 rounded-full bg-[var(--primary)] text-white inline-flex items-center justify-center ring-2",
                 isDark ? "ring-[#0D0D0D]" : "ring-[#F3F3F1]",
               )}
             >
@@ -2131,7 +2131,7 @@ function MarvellaCollectionsSection({
                 style={{ transformOrigin: "center center" }}
                 className="inline-flex"
               >
-                <OrangeStarburstGlyph className="h-5 w-5 text-[#F97316]" />
+                <OrangeStarburstGlyph className="h-5 w-5 text-[var(--primary)]" />
               </motion.span>
                 <span className="text-[12px] font-medium tracking-tight text-zinc-700 dark:text-zinc-300">
                   [Wear the Moment]
@@ -2718,7 +2718,7 @@ function MarvellaLookbookCarouselSection({
                   ease: [0.16, 1, 0.3, 1],
                 }}
                 style={{ transformOrigin: "center center" }}
-                className="h-7 w-7 rounded-full bg-[#F97316] text-white flex items-center justify-center shadow-sm hover:scale-105 transition-transform cursor-pointer"
+                className="h-7 w-7 rounded-full bg-[var(--primary)] text-white flex items-center justify-center shadow-sm hover:scale-105 transition-transform cursor-pointer"
               >
                 <Plus className="h-3.5 w-3.5 stroke-[2.2]" />
               </motion.button>
@@ -2803,7 +2803,7 @@ function MarvellaLookbookCarouselSection({
                         ease: [0.16, 1, 0.3, 1],
                       }}
                       style={{ transformOrigin: "center center" }}
-                      className="h-7 w-7 rounded-full bg-[#F97316] text-white flex items-center justify-center shadow-sm hover:scale-105 transition-transform cursor-pointer"
+                      className="h-7 w-7 rounded-full bg-[var(--primary)] text-white flex items-center justify-center shadow-sm hover:scale-105 transition-transform cursor-pointer"
                     >
                       <Plus className="h-3.5 w-3.5 stroke-[2.2]" />
                     </motion.button>
@@ -3853,7 +3853,7 @@ function MarvellaHeroPreview({
                 type="button"
                 aria-label="Quick add"
                 className={cn(
-                  "relative z-10 h-7 w-7 rounded-full bg-[#F97316] text-white flex items-center justify-center ring-2 shadow-sm cursor-pointer",
+                  "relative z-10 h-7 w-7 rounded-full bg-[var(--primary)] text-white flex items-center justify-center ring-2 shadow-sm cursor-pointer",
                   isDark ? "ring-[#0D0D0D]" : "ring-[#F3F3F1]",
                 )}
               >
@@ -3945,7 +3945,7 @@ function MarvellaHeroPreview({
               style={{ transformOrigin: "center center" }}
               className="inline-flex"
             >
-              <OrangeStarburstGlyph className="h-4 w-4 text-[#F97316]" />
+              <OrangeStarburstGlyph className="h-4 w-4 text-[var(--primary)]" />
             </motion.span>
           </div>
         </div>
@@ -3995,7 +3995,7 @@ function MarvellaHeroPreview({
                 type="button"
                 aria-label="Quick add"
                 className={cn(
-                  "relative z-10 h-8 w-8 rounded-full bg-[#F97316] text-white flex items-center justify-center ring-2 shadow-sm hover:scale-105 transition-transform cursor-pointer",
+                  "relative z-10 h-8 w-8 rounded-full bg-[var(--primary)] text-white flex items-center justify-center ring-2 shadow-sm hover:scale-105 transition-transform cursor-pointer",
                   isDark ? "ring-[#0D0D0D]" : "ring-[#F3F3F1]",
                 )}
               >
@@ -4020,7 +4020,7 @@ function MarvellaHeroPreview({
                 style={{ transformOrigin: "center center" }}
                 className="inline-flex"
               >
-                <OrangeStarburstGlyph className="h-5 w-5 text-[#F97316]" />
+                <OrangeStarburstGlyph className="h-5 w-5 text-[var(--primary)]" />
               </motion.span>
             </div>
 
@@ -4205,6 +4205,7 @@ export function MarvellaTemplateView() {
       title="Marvella"
       description="An editorial fashion and streetwear hero template built on a 4-column dashed architectural grid with oversized background typography, layered studio portrait, orange micro-accents, and a chamfered [CHECK] CTA."
       demoDomain="https://marvella.avaraui.com"
+      defaultPrimaryColor="#F97316"
       defaultFont={{
         className: cn(inter.className, dmSans.className),
         fontFamily: inter.style.fontFamily,
