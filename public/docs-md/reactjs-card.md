@@ -1190,7 +1190,7 @@ export default function BoardingPassCard() {
 ## Works with other components
 
 - Place [Button](https://avaraui.com/docs/reactjs/button) or [Action Button](https://avaraui.com/docs/reactjs/action-buttons) inside `CardFooter` for primary card actions.
-- Combine `ProductCard` with [Cart](https://avaraui.com/docs/reactjs/cart) and [Half Stars](https://avaraui.com/docs/reactjs/half-stars) for storefront listings.
+- Combine `ProductCard` with [Cart](https://avaraui.com/docs/reactjs/cart) and [Star Rating](https://avaraui.com/docs/reactjs/star-rating) for storefront listings.
 - Display [Avatar Stack](https://avaraui.com/docs/reactjs/avatar-stack) or [Verify Badge](https://avaraui.com/docs/reactjs/verify-badge) inside author and profile cards.
 - Use [Profile Card](https://avaraui.com/docs/reactjs/profile-card) when you want a ready-made person tile instead of composing one from `Card` parts.
 

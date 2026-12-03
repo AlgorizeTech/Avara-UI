@@ -9,7 +9,7 @@ import { extractCode } from "@/lib/code";
 
 A booking flow for a page that ends in an appointment: a practitioner's portrait and contact details, their scores as stars, two small charts, and a booking panel with a strip of days, time slots in groups, and a confirmation that draws itself in once the booking is made.
 
-`BookAppointment` is built from library pieces: the surface is <DocLink to="glass-panel">Glass Panel</DocLink>, the scores are <DocLink to="half-stars">Half Stars</DocLink> and the booking panel is <DocLink to="booking-card">Booking Card</DocLink>. Hand it a `practitioner`, some `slotGroups` and an `onBook`, and it lays the page out.
+`BookAppointment` is built from library pieces: the surface is <DocLink to="glass-panel">Glass Panel</DocLink>, the scores are <DocLink to="star-rating">Star Rating</DocLink> and the booking panel is <DocLink to="booking-card">Booking Card</DocLink>. Hand it a `practitioner`, some `slotGroups` and an `onBook`, and it lays the page out.
 
 <AgentVariants slug="book-appointment" />
 
@@ -244,7 +244,7 @@ Choosing a new day clears the slot, since availability changes with the day. The
 
 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6 not-prose">
   <InfoCard title="Built from the library">
-    <p>Glass Panel for the surface, Half Stars for the scores, Chart for the donut and bar, Booking Card for the booking. Install this one item and all four come with it.</p>
+    <p>Glass Panel for the surface, Star Rating for the scores, Chart for the donut and bar, Booking Card for the booking. Install this one item and all four come with it.</p>
   </InfoCard>
   <InfoCard title="A confirmation that shows what happened">
     <p>When onBook resolves, a check draws itself over the form and the day, time and place rise in beneath it. Book another clears it. It holds still under prefers-reduced-motion.</p>
@@ -300,7 +300,7 @@ Choosing a new day clears the slot, since availability changes with the day. The
         <td><code>scores</code></td>
         <td><code>&#123; label: string; value: number &#125;[]</code></td>
         <td><code>[]</code></td>
-        <td>Named scores out of 5, shown as <code>HalfStars</code> under the summary.</td>
+        <td>Named scores out of 5, shown as <code>StarRating</code> under the summary.</td>
       </tr>
       <tr>
         <td><code>visitReasons</code></td>

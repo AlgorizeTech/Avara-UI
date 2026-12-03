@@ -8,7 +8,7 @@ url: https://avaraui.com/docs/nextjs/cart
 
 A shopping cart with soft item cards, quantity steppers, checkbox selection and drawer, modal and page layouts.
 
-The preview below is a small shop: press **Add to cart** on a product and it lands in the cart as a new row, or bumps the quantity if it is already there. The buttons are black with white text by default, and the colour picker recolours them the same way it does on Action Buttons.
+The preview below is a small shop: press **Add to cart** on a product and it lands in the cart as a new row, or bumps the quantity if it is already there. The buttons use the theme primary by default, and the colour picker recolours them the same way it does on Action Buttons.
 
 One `type` prop switches the whole presentation — the cart state, quantity steppers and subtotal math are identical in all three. Leave the first two previews alone for a moment and the bag trigger tilts and rings to invite the click; press it and it squashes, springs back and pushes a ripple out as the panel arrives. Every one of those tweens is skipped under `prefers-reduced-motion: reduce`.
 
@@ -34,7 +34,7 @@ Wait a beat and the bag nudges itself; click it to play the press and the slide-
 - `type="drawer"` is the default — the panel slides in from the right edge over a blurred overlay.
 - `initialItems` seeds the cart from the parent. The component ships no sample data — without it you get the empty state. Each item is `{ id, name, price, quantity, size?, color?, swatch?, image?, gradient? }`.
 - `items` hands the cart to the parent, with `onItemsChange`. An "Add to cart" button anywhere on the page feeds the cart by updating that list.
-- `color` themes the primary buttons, focus rings, badges and icons. The default is black with white text, flipped in dark mode. Takes `primary` (your theme colour), `indigo`, `rose`, `emerald`, `zinc` or a hex.
+- `color` themes the primary buttons, focus rings, badges and icons. The default is your theme's primary colour. Takes `primary` (the same), `indigo`, `rose`, `emerald`, `zinc` or a hex.
 
 ```tsx
 import {
@@ -172,7 +172,7 @@ export default function CartPage() {
 - To add a product from another component, keep the list in your own state, pass it as `items`, and update it from your Add to cart button and from `onItemsChange`.
 - Ships no hardcoded sample data; omitting `initialItems` renders the empty cart state.
 - `initialItems` is read once on mount. Later changes to it do not update the cart. Use `items` when the parent needs to change the cart after mount.
-- The default `color` is black buttons with white text (flipped in dark mode); `"primary"` uses the theme colour.
+- The default `color` uses the theme primary; `"primary"` is the same.
 - Each `CartItem` needs `id`, `name`, `price` (a number) and `quantity`. `image` is a product photo URL; without it the tile shows `gradient`, a Tailwind gradient class string such as `"from-zinc-700 to-black"`. `swatch` is the CSS colour of the dot beside `color`.
 - Every row starts checked. The summary adds up only the checked rows, and the checkout button disables when none are checked.
 - `type="page"` drops the floating bag trigger and renders items beside an order summary.
@@ -187,7 +187,7 @@ export default function CartPage() {
 | `items` | `CartItem[]` | `undefined` | Puts the parent in charge of the list. Pass it with `onItemsChange` and add rows by updating it. Without it the cart owns its items, seeded once from `initialItems`. |
 | `onItemsChange` | `(items: CartItem[]) => void` | `undefined` | Called with the new list after a quantity change, a removal or Delete all. |
 | `type` | `"drawer" \| "modal" \| "page"` | `"drawer"` | Determines the structural layout and animation style of the cart. |
-| `color` | `"primary" \| "indigo" \| "rose" \| "emerald" \| "zinc" \| string` | `"default"` | Applies global color themes to the primary buttons, focus rings, badges, and icons. The default is black with white text, flipped in dark mode; `"primary"` uses your theme colour. Accepts preset theme names or valid custom hex codes (e.g. `"#00FF00"`). |
+| `color` | `"primary" \| "indigo" \| "rose" \| "emerald" \| "zinc" \| string` | `"default"` | Applies global color themes to the primary buttons, focus rings, badges, and icons. The default is your theme colour; `"primary"` is the same. Accepts preset theme names or valid custom hex codes (e.g. `"#00FF00"`). |
 
 ## Works with other components
 

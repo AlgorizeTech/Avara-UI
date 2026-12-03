@@ -87,7 +87,7 @@ export default function CashCalendarDemo({
 }: {
   currency?: string;
   weekStartsOn?: 0 | 1;
-  /** The docs colour picker. "primary" is its Default, which the calendar shows as black and white. */
+  /** The docs colour picker. "primary" is its Default, which the calendar shows as the theme primary. */
   color?: string;
 }) {
   // The cards are white and lit by a shadow, so they sit on the soft stone stage

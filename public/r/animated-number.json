@@ -36,7 +36,7 @@
       "target": "components/custom/blocks/motion-curves.ts"
     }
   ],
-  "docs": "Named export: AnimatedNumber. `value` is the target; `format` turns the running number into text (a currency string, say) and defaults to toLocaleString; `duration` is in seconds. Screen readers get the final value, not the count. GSAP build; honours prefers-reduced-motion. For a stat card with a label, use `counter`.",
+  "docs": "Named export: AnimatedNumber. `value` is the target; `format` turns the running number into text (a currency string, say) and defaults to toLocaleString; `duration` is in seconds. Screen readers get the final value, not the count. GSAP build; honours prefers-reduced-motion. For a stat card with a label, use `counter-section`.",
   "categories": [
     "data-display",
     "typography"

@@ -916,6 +916,15 @@ export const ZapIcon = defineIcon("Zap", "flash", [
   ["path", {"d":"M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z"}],
 ]);
 
+export const GripVerticalIcon = defineIcon("GripVertical", "pulse", [
+  ["circle", {"cx":"9","cy":"12","r":"1"}],
+  ["circle", {"cx":"9","cy":"5","r":"1"}],
+  ["circle", {"cx":"9","cy":"19","r":"1"}],
+  ["circle", {"cx":"15","cy":"12","r":"1"}],
+  ["circle", {"cx":"15","cy":"5","r":"1"}],
+  ["circle", {"cx":"15","cy":"19","r":"1"}],
+]);
+
 export const HeartIcon = defineIcon("Heart", "pulseBeat", [
   ["path", {"d":"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"}],
 ]);

@@ -3,109 +3,151 @@
 import {
   Button,
   Drawer,
+  DrawerBody,
+  DrawerClose,
   DrawerContent,
   DrawerDescription,
   DrawerFooter,
   DrawerHeader,
+  DrawerItem,
   DrawerOverlay,
+  DrawerSection,
   DrawerTitle,
 } from "@/components/custom/blocks/Drawer";
-import React, { useState } from "react";
+import {
+  BellIcon,
+  CalendarIcon,
+  CheckCheckIcon,
+  FolderIcon,
+  HomeIcon,
+  LifeBuoyIcon,
+  Link2Icon,
+  LogOutIcon,
+  MailIcon,
+  MessageCircleIcon,
+  SettingsIcon,
+  UserRoundIcon,
+} from "@/components/custom/ui/animated-icons";
+import React, { useEffect, useState } from "react";
 
-type Side = "top" | "bottom" | "left" | "right";
+export type DrawerDemoVariant = "notifications" | "share" | "navigation";
 
-/** One trigger + one drawer, so several can live side by side in a frame. */
-function DrawerTile({ side }: { side: Side }) {
-  const [isOpen, setIsOpen] = useState(false);
+const SIDE = { notifications: "right", share: "bottom", navigation: "left" } as const;
 
+function Notifications({ onClose }: { onClose: () => void }) {
   return (
     <>
-      <Button variant="outline" onClick={() => setIsOpen(true)}>
-        {side}
-      </Button>
-      <Drawer open={isOpen} onOpenChange={setIsOpen} side={side}>
-        <DrawerOverlay />
-        <DrawerContent>
-          <DrawerHeader>
-            <DrawerTitle>side=&quot;{side}&quot;</DrawerTitle>
-            <DrawerDescription>
-              The drawer slides in from the {side} edge and sizes itself to
-              match.
-            </DrawerDescription>
-          </DrawerHeader>
-          <DrawerFooter>
-            <Button onClick={() => setIsOpen(false)}>Close</Button>
-          </DrawerFooter>
-        </DrawerContent>
-      </Drawer>
+      <DrawerHeader>
+        <div>
+          <DrawerTitle>Notifications</DrawerTitle>
+          <DrawerDescription>3 new since you last looked.</DrawerDescription>
+        </div>
+        <DrawerClose />
+      </DrawerHeader>
+      <DrawerBody className="flex flex-col gap-5">
+        <DrawerSection title="New">
+          <DrawerItem icon={<MessageCircleIcon />} title="Maya replied to your comment" description="“Shipping the new onboarding on Friday.”" trailing="2m" />
+          <DrawerItem icon={<UserRoundIcon />} title="Daniel joined Design Team" description="Invited by you" trailing="1h" />
+          <DrawerItem icon={<CalendarIcon />} title="Review moved to 3 pm" description="Roadmap sync" trailing="3h" />
+        </DrawerSection>
+        <DrawerSection title="Earlier">
+          <DrawerItem icon={<FolderIcon />} title="Q4 brief was shared with you" description="Marketing" trailing="Mon" />
+          <DrawerItem icon={<MailIcon />} title="Weekly digest is ready" description="12 updates across 4 projects" trailing="Sun" />
+        </DrawerSection>
+      </DrawerBody>
+      <DrawerFooter>
+        <Button variant="soft" onClick={onClose}>
+          <CheckCheckIcon className="size-4" />
+          Mark all as read
+        </Button>
+        <Button onClick={onClose}>Done</Button>
+      </DrawerFooter>
+    </>
+  );
+}
+
+function Share({ onClose }: { onClose: () => void }) {
+  return (
+    <>
+      <DrawerHeader>
+        <div>
+          <DrawerTitle>Share this project</DrawerTitle>
+          <DrawerDescription>Anyone with the link can view. Drag the handle down to dismiss.</DrawerDescription>
+        </div>
+      </DrawerHeader>
+      <DrawerBody>
+        <DrawerSection>
+          <DrawerItem icon={<Link2Icon />} title="Copy link" description="acme.co/p/orbit-redesign" onClick={onClose} />
+          <DrawerItem icon={<MailIcon />} title="Send by email" description="Opens your mail app" href="mailto:" />
+          <DrawerItem icon={<MessageCircleIcon />} title="Send as a message" description="Share in a team channel" onClick={onClose} />
+        </DrawerSection>
+      </DrawerBody>
+      <DrawerFooter>
+        <Button variant="soft" onClick={onClose}>
+          Cancel
+        </Button>
+      </DrawerFooter>
+    </>
+  );
+}
+
+function Navigation({ onClose }: { onClose: () => void }) {
+  return (
+    <>
+      <DrawerHeader>
+        <div className="flex items-center gap-3">
+          <span className="grid size-11 place-items-center rounded-full bg-primary text-sm font-semibold text-primary-foreground">AO</span>
+          <div>
+            <DrawerTitle className="text-base">Ava Okafor</DrawerTitle>
+            <DrawerDescription className="mt-0">ava@acme.co</DrawerDescription>
+          </div>
+        </div>
+        <DrawerClose />
+      </DrawerHeader>
+      <DrawerBody className="flex flex-col gap-5">
+        <DrawerSection title="Workspace">
+          <DrawerItem icon={<HomeIcon />} title="Overview" href="#" />
+          <DrawerItem icon={<FolderIcon />} title="Projects" trailing="12" />
+          <DrawerItem icon={<CalendarIcon />} title="Calendar" trailing="3" />
+        </DrawerSection>
+        <DrawerSection title="Support">
+          <DrawerItem icon={<BellIcon />} title="Notifications" trailing="3" />
+          <DrawerItem icon={<SettingsIcon />} title="Settings" href="#" />
+          <DrawerItem icon={<LifeBuoyIcon />} title="Help centre" href="#" />
+        </DrawerSection>
+      </DrawerBody>
+      <DrawerFooter>
+        <Button variant="soft" className="w-full sm:w-auto" onClick={onClose}>
+          <LogOutIcon className="size-4" />
+          Sign out
+        </Button>
+      </DrawerFooter>
     </>
   );
 }
 
 export default function DrawerDemo({
-  side = "right",
+  variant = "notifications",
   open = false,
-  showAll,
 }: {
-  side?: Side;
+  variant?: DrawerDemoVariant;
   open?: boolean;
-  /** Render-all mode: one trigger per edge in a single frame. */
-  showAll?: "sides";
 }) {
   const [isOpen, setIsOpen] = useState(open);
-
-  React.useEffect(() => {
-    setIsOpen(open);
-  }, [open]);
-
-  if (showAll === "sides") {
-    return (
-      <div className="w-full flex flex-wrap items-center justify-center gap-4 min-h-[400px] bg-background transition-colors duration-300">
-        {(["top", "right", "bottom", "left"] as Side[]).map((s) => (
-          <DrawerTile key={s} side={s} />
-        ))}
-      </div>
-    );
-  }
+  useEffect(() => setIsOpen(open), [open, variant]);
+  const close = () => setIsOpen(false);
+  const label = { notifications: "Open notifications", share: "Open share sheet", navigation: "Open menu" }[variant];
 
   return (
-    <div className="w-full flex items-center justify-center min-h-[500px] py-8 px-4 bg-background transition-colors duration-300">
-      <Button onClick={() => setIsOpen(true)}>Open Drawer ({side})</Button>
+    <div className="flex min-h-[560px] w-full items-center justify-center px-4 py-8">
+      <Button onClick={() => setIsOpen(true)}>{label}</Button>
 
-      <Drawer open={isOpen} onOpenChange={setIsOpen} side={side}>
+      <Drawer open={isOpen} onOpenChange={setIsOpen} side={SIDE[variant]}>
         <DrawerOverlay />
         <DrawerContent>
-          <DrawerHeader>
-            <DrawerTitle>Interactive Drawer</DrawerTitle>
-            <DrawerDescription>
-              This drawer slides in from the {side}. It uses CSS transitions for
-              butter-smooth easing and handles its own unmount lifecycles.
-            </DrawerDescription>
-          </DrawerHeader>
-
-          <div className="p-6 flex-1 overflow-y-auto">
-            <div className="flex flex-col gap-4">
-              <div className="p-4 rounded-xl border border-border bg-muted/50">
-                <p className="text-sm font-medium text-foreground/80">
-                  Put your navigation links, forms, or detailed information
-                  inside this content area. Scroll works perfectly without
-                  pushing the header off screen.
-                </p>
-              </div>
-              <div className="h-8 w-3/4 bg-muted rounded-md animate-pulse" />
-              <div className="h-8 w-1/2 bg-muted rounded-md animate-pulse" />
-              <div className="h-8 w-full bg-muted rounded-md animate-pulse" />
-              <div className="h-8 w-2/3 bg-muted rounded-md animate-pulse" />
-              <div className="h-8 w-full bg-muted rounded-md animate-pulse" />
-            </div>
-          </div>
-
-          <DrawerFooter>
-            <Button onClick={() => setIsOpen(false)}>Save changes</Button>
-            <Button variant="outline" onClick={() => setIsOpen(false)}>
-              Cancel
-            </Button>
-          </DrawerFooter>
+          {variant === "notifications" && <Notifications onClose={close} />}
+          {variant === "share" && <Share onClose={close} />}
+          {variant === "navigation" && <Navigation onClose={close} />}
         </DrawerContent>
       </Drawer>
     </div>

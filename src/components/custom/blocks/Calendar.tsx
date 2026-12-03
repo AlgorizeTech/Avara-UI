@@ -22,7 +22,7 @@ import * as React from "react";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { DayButton, DayPicker, getDefaultClassNames } from "react-day-picker";
 
-import { accentTokens, isDefaultAccent, resolveAccent } from "@/lib/accent";
+import { accentTokens, resolveAccent } from "@/lib/accent";
 import { useHoverPill } from "@/lib/animate";
 import { cn } from "@/lib/utils";
 import { Button } from "../ui/button";
@@ -178,7 +178,7 @@ const getSlotIndexForTime = (timeStr?: string) => {
   return 0;
 };
 
-/** `"default"` is black in light mode and white in dark mode; any CSS colour or docs picker swatch name restyles the accents. */
+/** `"default"` is the theme's `--primary`; any CSS colour or docs picker swatch name restyles the accents. */
 export type CalendarColor = "default" | (string & {});
 
 const dashboardVariants: Record<CalendarVariant, Record<string, string>> = {
@@ -232,7 +232,7 @@ const dashboardVariants: Record<CalendarVariant, Record<string, string>> = {
   },
 };
 
-/** Every accent runs through `--primary`, which the root points at the `color` prop (black and white by default). */
+/** Every accent runs through `--primary`, which the root points at the `color` prop (the theme primary by default). */
 const PRIMARY_THEME: Record<string, string> = {
   primaryBg: "bg-primary hover:opacity-90 text-primary-foreground shadow-sm",
   primaryText: "text-primary",
@@ -1084,9 +1084,9 @@ const MUTED: Record<Tone, string> = {
   glass: "text-neutral-600 dark:text-white/70",
   liquid: "text-white/70",
 };
-/** Primary action on glass surfaces, where the theme primary (black) would swallow its own text. */
+/** Primary action on glass surfaces. Glass takes the accent; liquid glass stays a white pane over its photo. */
 const PRIMARY_ON_SURFACE: Record<Exclude<Tone, "plain">, string> = {
-  glass: "bg-neutral-900 text-white hover:opacity-90 dark:bg-white dark:text-neutral-900",
+  glass: "bg-primary text-primary-foreground hover:opacity-90",
   liquid: "bg-white/35 text-white hover:bg-white/45 backdrop-blur-md shadow-[inset_0_1px_1px_rgba(255,255,255,0.4)]",
 };
 /** A button that sits in a surface: a soft gray well with a hover step. */
@@ -2320,7 +2320,7 @@ export interface CalendarEvent {
 
 export interface CalendarDashboardProps {
   variant?: CalendarVariant;
-  /** Accent for the Add button, active states and focus rings. `"default"` is black in light mode and white in dark mode. */
+  /** Accent for the Add button, active states and focus rings. `"default"` is the theme's `--primary`. */
   color?: CalendarColor;
   /** Extra classes for the outer element, e.g. to cap its width. */
   className?: string;
@@ -2371,16 +2371,9 @@ export default function CalendarDashboard({
   const isGlass = tone !== "plain";
   const titleId = React.useId();
 
-  // Default is black and white: the primary token follows the page's own foreground and background.
+  // Default leaves `--primary` alone, so the accents follow the theme.
   const accent = resolveAccent(color);
-  const customVars = (
-    isDefaultAccent(color)
-      ? {
-          "--primary": "var(--foreground)",
-          "--primary-foreground": isLiquidGlass ? "#09090b" : "var(--background)",
-        }
-      : accentTokens(color)
-  ) as React.CSSProperties;
+  const customVars = accentTokens(color) as React.CSSProperties;
 
   const [currentDate, setCurrentDate] = useState(new Date());
   const [view, setView] = useState<CalendarView>("month");

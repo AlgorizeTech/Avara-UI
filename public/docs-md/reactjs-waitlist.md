@@ -8,7 +8,7 @@ url: https://avaraui.com/docs/nextjs/waitlist
 
 A pre-launch sign-up in three layouts. **Card** is a compact card with the field over the button. **Launch** puts your mark and a live countdown to the opening date over the form on a wide panel. **Queue** sets the form as a pill on a soft ground, with the faces of who is already in and a bar of early spots claimed. In every layout the form becomes the reader's place in line when your promise resolves: a number that counts up, with an invite link to copy.
 
-`Waitlist` is built from library pieces: the countdown is the [Counter](https://avaraui.com/docs/reactjs/counter)'s slide variant, the field is [Input](https://avaraui.com/docs/reactjs/input), the action is [Button](https://avaraui.com/docs/reactjs/button), the faces are an [Avatar Stack](https://avaraui.com/docs/reactjs/avatar-stack), the spots bar is [Progress](https://avaraui.com/docs/reactjs/progress) and the invite link is a [Copy Button](https://avaraui.com/docs/reactjs/copy-button). Every piece of copy is a named part — `Mark`, `Countdown`, `Heading`, `Intro`, `Form`, `Proof`, `Spots` — so the words are yours.
+`Waitlist` is built from library pieces: the countdown is the [Countdown](https://avaraui.com/docs/reactjs/counter)'s slide variant, the field is [Input](https://avaraui.com/docs/reactjs/input), the action is [Button](https://avaraui.com/docs/reactjs/button), the faces are an [Avatar Stack](https://avaraui.com/docs/reactjs/avatar-stack), the spots bar is [Progress](https://avaraui.com/docs/reactjs/progress) and the invite link is a [Copy Button](https://avaraui.com/docs/reactjs/copy-button). Every piece of copy is a named part — `Mark`, `Countdown`, `Heading`, `Intro`, `Form`, `Proof`, `Spots` — so the words are yours.
 
 ## For AI agents
 
@@ -247,7 +247,7 @@ A real email field with a label, a submit button with a busy state, an alert for
 
 | Part | Prop | Type | Description |
 | --- | --- | --- | --- |
-| `Countdown` | `date` | `Date \| string` | When the doors open. Days, hours, minutes and seconds to it are shown, ticking — the [Counter](https://avaraui.com/docs/reactjs/counter)'s `slide` countdown. |
+| `Countdown` | `date` | `Date \| string` | When the doors open. Days, hours, minutes and seconds to it are shown, ticking — the [Countdown](https://avaraui.com/docs/reactjs/counter)'s `slide` variant. |
 | `Countdown` | `label`, `doneLabel` | `string` | The line over the figures (`"Launching in"`), and what replaces them once the date has passed (`"Now live"`). |
 | `Proof` | `avatars` | `string[]` | Up to four faces, stacked, with the rest folded into a count; the line is the children. |
 | `Spots` | `claimed`, `total` | `number` | How many early places are gone, of how many. The figure counts up and the bar fills to match; pass children to write the line yourself. |

@@ -1,0 +1,137 @@
+import { docsPageMetadata } from "@/lib/docs-metadata";
+
+export const metadata = docsPageMetadata("kanban-board");
+
+import { ExampleShowcaseV2 as ExampleShowcase } from "@/components/site/ExampleShowcaseV2";
+import { extractCode, extractMotionCode } from "@/lib/code";
+import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
+
+# Shadcn Kanban Board
+
+A React Kanban board with drag-and-drop cards between columns, spring dragging and a keyboard-friendly grip.
+
+export const usageBoard = `import KanbanBoard, { type KanbanCardItem } from "@/components/custom/kanban-board";
+
+const columns = [
+  { id: "todo", title: "To do" },
+  { id: "doing", title: "In progress" },
+  { id: "done", title: "Done" },
+];
+
+const items: KanbanCardItem[] = [
+  { id: "1", title: "System performance audit", description: "Split the bundle and bring LCP under 0.8 s.", date: "Aug 30", badge: "Performance", column: "todo" },
+  { id: "2", title: "Security vulnerability patch", description: "Upgrade dependencies and rotate API tokens.", date: "Aug 31", badge: "Security", column: "doing" },
+  { id: "3", title: "Component library release", description: "Publish 2.4 with dark mode tokens.", date: "Sep 2", badge: "Library", column: "done", linkText: "View release notes", linkUrl: "/releases/2-4" },
+];
+
+export default function Sprint() {
+  return (
+    <KanbanBoard
+      items={items}
+      columns={columns}
+      title="Sprint board"
+      onReorder={(next) => console.log(next.map((i) => [i.id, i.column]))}
+    />
+  );
+}`;
+
+<ExampleShowcase minHeight={520}
+  headingLevel={2}
+  name="kanban-board"
+  colorControl
+  columns={1}
+  installation={<Installation name="kanban-board" usage="below" />}
+  examples={[
+    {
+      title: "Board",
+      ground: "stone",
+      description: "Columns of cards. Drag a card up or down a column, or onto another one; the rest glide aside.",
+      propNotes: [
+        { prop: "columns", effect: "sets the columns; each card's `column` says where it sits." },
+        { prop: "onReorder", effect: "returns the cards with each moved card's new `column`." },
+      ],
+      props: { title: "Sprint board", subtitle: "Drag a card to another column, or use the arrow keys on its grip." },
+      usage: usageBoard,
+      code: extractMotionCode("src/components/custom/kanban-board.tsx"),
+    },
+  ]}
+/>
+
+## About Shadcn Kanban Board
+
+**What it is.** `KanbanBoard` is a drag-and-drop Kanban board for React. Cards carry a title, a note, a date, a badge and an optional link, and sit in columns you define. It reports every move through `onReorder`.
+
+**How it is built.** It ships as a GSAP build (the default) and a Motion build. Both lift a copy of the held card, find the column and slot under the pointer and glide the other cards aside, then settle the card home on release. A mouse or pen drags from anywhere on a card; a finger drags by the grip so the page still scrolls. On narrow screens the columns scroll sideways, and the lane scrolls itself while a card is held near its edge.
+
+**When to use it.** Task boards, sprint boards, status pipelines and roadmaps where items move between stages. For a single reorderable list, use <DocLink to="draggable-card-list">Draggable Card List</DocLink>.
+
+## For AI agents
+
+<AgentBrief name="kanban-board">
+
+**When to use**
+
+- A board where people move rich items between stages: tasks, sprints, support tickets, hiring pipelines
+
+**When not to use**
+
+- A single list where people only set the order: use <DocLink to="draggable-card-list">Draggable Card List</DocLink>
+- Sorting a table by column: use <DocLink to="data-table">Data Table</DocLink>
+
+**Agent notes**
+
+- Default export and named `KanbanBoard`, with types `KanbanCardItem`, `KanbanColumn` and `KanbanBoardProps`, from `@/components/custom/kanban-board`. The Motion build installs as `kanban-board-motion`; install one
+- It holds its own order and reports it through `onReorder`. Pass a new `items` array to reset it
+- Pass `columns` (`{ id, title }[]`; default To do, In progress, Done). A card names its column with `column`, and a moved card comes back from `onReorder` with its new `column`
+- Cards: `{ id, title, description?, date?, badge?, hue?, linkText?, linkUrl?, column? }`. `hue` is 0 to 360; without it the colour comes from the badge, so it stays the same
+- Keyboard: focus the grip and press Arrow Up or Arrow Down to move within a column, Arrow Left or Arrow Right to move to the next column
+- Honours `prefers-reduced-motion`
+
+</AgentBrief>
+
+## Props Reference
+
+<div className="overflow-x-auto mb-8">
+  <table>
+    <thead>
+      <tr><th>Component</th><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>KanbanBoard</code></td><td><code>items</code></td><td><code>KanbanCardItem[]</code></td><td>four sample tasks</td><td>The cards, in order.</td></tr>
+      <tr><td><code>KanbanBoard</code></td><td><code>columns</code></td><td><code>{"{ id, title }[]"}</code></td><td>To do, In progress, Done</td><td>The columns, left to right.</td></tr>
+      <tr><td><code>KanbanBoard</code></td><td><code>onReorder</code></td><td><code>(items) =&gt; void</code></td><td>-</td><td>Called with the new order after each move.</td></tr>
+      <tr><td><code>KanbanBoard</code></td><td><code>title / subtitle</code></td><td><code>string</code></td><td>-</td><td>Heading above the board.</td></tr>
+      <tr><td><code>KanbanBoard</code></td><td><code>enableBadges</code></td><td><code>boolean</code></td><td><code>true</code></td><td>Show the badge chips.</td></tr>
+      <tr><td><code>KanbanBoard</code></td><td><code>className / cardClassName</code></td><td><code>string</code></td><td>-</td><td>Classes for the board and for each card.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+## Works with other components
+
+- Open a card's details in a <DocLink to="drawer">Drawer</DocLink> from its link.
+- Show progress through the board with <DocLink to="counter">Counter</DocLink> (`circular`).
+- Use <DocLink to="draggable-card-list">Draggable Card List</DocLink> when there is one list and no stages.
+
+## How do I build a Kanban board with shadcn/ui?
+
+Install `kanban-board` from the registry, pass `columns` and `items` (each with a `column` id) and render `KanbanBoard`. It uses your theme's CSS variables, so it follows your shadcn/ui colours and dark mode.
+
+## How do I get the new order after a drag?
+
+Pass `onReorder`. It receives the whole array in its new order after every move, and each moved card carries its new `column`, so you can save it. The board keeps the order itself, so you do not have to feed it back.
+
+## Can I move cards with the keyboard?
+
+Yes. Tab to a card's grip and press Arrow Up or Arrow Down to move it within its column, or Arrow Left or Arrow Right to move it to the next column. A screen reader hears the new column and position.
+
+## Does dragging work on touch screens?
+
+Yes, by the grip. A finger on the body of a card scrolls the page, and a finger on the grip drags the card. A mouse or a pen can drag from anywhere on the card.
+
+## What is the difference between the GSAP and Motion builds?
+
+They look and move the same. Install `kanban-board` for the GSAP build or `kanban-board-motion` for the Motion one, whichever your project already uses; one item never ships both.
+
+<DocsJsonLd slug="kanban-board" />
+<FaqJsonLd slug="kanban-board" />

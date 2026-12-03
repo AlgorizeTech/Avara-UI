@@ -8,97 +8,61 @@ import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 
 # Shadcn Heart Signal
 
-An HTML5 Canvas heartbeat visualizer (`HeartSignal`) with `ecg-line`, `pulse-heart`, and `cardiac-wave` variants, a BPM badge, and theme-aware colours. It animates the `bpm` you pass; it does not read a sensor.
+Heart-rate readouts: a vitals monitor with a live ECG trace, and a compact strip that opens into it.
 
-export const usageECG = `import { HeartSignal } from "@/components/custom/blocks/HeartSignalBlock";
+export const usageMonitor = `import { HeartSignal } from "@/components/custom/blocks/HeartSignalBlock";
 
-export default function ECGDemo() {
-  return (
-    <HeartSignal
-      variant="ecg-line"
-      bpm={75}
-      speed={0.25}
-      showBPM={true}
-      showGrid={true}
-    />
-  );
+export default function Vitals() {
+  return <HeartSignal variant="monitor" bpm={72} label="Heart rate" />;
 }`;
 
-export const usagePulseHeart = `import { HeartSignal } from "@/components/custom/blocks/HeartSignalBlock";
+export const usageStrip = `import { HeartSignal } from "@/components/custom/blocks/HeartSignalBlock";
 
-export default function PulseHeartDemo() {
-  return (
-    <HeartSignal
-      variant="pulse-heart"
-      bpm={75}
-      speed={0.25}
-      showBPM={true}
-      showGrid={true}
-    />
-  );
-}`;
-
-export const usageCardiacWave = `import { HeartSignal } from "@/components/custom/blocks/HeartSignalBlock";
-
-export default function CardiacWaveDemo() {
-  return (
-    <HeartSignal
-      variant="cardiac-wave"
-      bpm={75}
-      speed={0.25}
-      showBPM={true}
-      showGrid={true}
-    />
-  );
+export default function Vitals() {
+  return <HeartSignal variant="strip" bpm={72} />;
 }`;
 
 <ExampleShowcase
-  minHeight={380}
+  minHeight={460}
   headingLevel={2}
   name="heart-signal"
   colorControl
   controls={[
-    { name: "speed", label: "Animation Speed", min: 0.05, max: 1, step: 0.05, defaultValue: 0.25 },
-    { name: "bpm", label: "Heart Rate (BPM)", min: 40, max: 180, step: 5, defaultValue: 75 },
+    { name: "bpm", label: "Heart rate (bpm)", min: 40, max: 180, step: 5, defaultValue: 72 },
   ]}
   columns={1}
   installation={<Installation name="heart-signal" usage="below" />}
   examples={[
     {
-      title: "Real-time EKG Waveform Monitor",
+      title: "Vitals monitor",
+      ground: "stone",
+      description: "A live reading, its zone, a scrolling ECG trace and the min, average and max so far.",
       propNotes: [
-        { lead: "Use", prop: "variant", value: '"ecg-line"', effect: "for classic EKG P-Q-R-S-T heartbeat monitor waveform trace." },
+        { prop: "bpm", effect: "is the rate shown; the reading drifts a few beats around it unless `live={false}`." },
+        { prop: "showStats", effect: "toggles the min, average and max wells." },
       ],
-      props: { variant: "ecg-line" },
-      usage: usageECG,
+      props: { variant: "monitor" },
+      usage: usageMonitor,
       code: extractCode("src/components/custom/blocks/HeartSignalBlock.tsx"),
     },
     {
-      title: "Anatomical Cardiac Heart Sweep",
-      propNotes: [
-        { lead: "Use", prop: "variant", value: '"pulse-heart"', effect: "for central cardiac heart silhouette with progressive left-to-right color sweep fill." },
-      ],
-      props: { variant: "pulse-heart" },
-      usage: usagePulseHeart,
-    },
-    {
-      title: "Fluid Cardiac Wave Visualizer",
-      propNotes: [
-        { lead: "Use", prop: "variant", value: '"cardiac-wave"', effect: "for multi-lead sine wave stream with audio-visual equalizer bars." },
-      ],
-      props: { variant: "cardiac-wave" },
-      usage: usageCardiacWave,
+      title: "Compact strip",
+      ground: "stone",
+      description: "The reading and a short trace in one pill. Press it and the same surface grows into the vitals monitor.",
+      propNotes: [{ prop: "variant", value: '"strip"', effect: "for a one-line status that opens on press." }],
+      props: { variant: "strip" },
+      usage: usageStrip,
     },
   ]}
 />
 
 ## About Shadcn Heart Signal
 
-**What it is.** `HeartSignal` renders live cardiac telemetry visuals in three modes (`ecg-line` P-Q-R-S-T trace, `pulse-heart` anatomical sweep, and `cardiac-wave` multi-lead visualizer) with an optional BPM badge (showing your `bpm` value) and background grid.
+**What it is.** `HeartSignal` shows a heart rate two ways: a vitals card with a live ECG trace, and a compact strip that grows into that card when pressed. It animates the `bpm` you pass and drifts a few beats around it; it does not read a sensor.
 
-**How it is built.** Drawn on an HTML5 Canvas with `requestAnimationFrame`, resizing with its container. It resolves the theme's `--primary` colour (and re-reads it when the theme changes) and uses `useTheme` from `next-themes` to tell light from dark, so the registry item installs that package.
+**How it is built.** The trace is a canvas drawn with `requestAnimationFrame` that pauses off screen and draws still under reduced motion. The heart beats in time with the Web Animations API, and the figure and zone blur between values. It follows your theme's `--primary`, so the Themes page restyles it.
 
-**When to use it.** Use `HeartSignal` in health, fitness, medical telemetry dashboards, or status hero cards.
+**When to use it.** Health and fitness dashboards, vital-sign cards, wearable previews, status headers.
 
 ## For AI agents
 
@@ -106,20 +70,19 @@ export default function CardiacWaveDemo() {
 
 **When to use**
 
-- Health/fitness dashboards, vital-sign cards, and real-time telemetry headers (`ecg-line`, `pulse-heart`, `cardiac-wave`)
+- A vitals card, pulse tile or compact heart-rate pill in a health or fitness UI
 
 **When not to use**
 
-- Standard time-series line/bar charts — use <DocLink to="chart">Chart</DocLink>
-- Simple live status badges — use <DocLink to="live-pulse-pill">Live Pulse Pill</DocLink>
+- Time-series history: use <DocLink to="chart">Chart</DocLink>
+- A plain live status badge: use <DocLink to="live-pulse-pill">Live Pulse Pill</DocLink>
 
 **Agent notes**
 
 - Named export: `import { HeartSignal } from "@/components/custom/blocks/HeartSignalBlock"`
-- Configure `bpm` (default `75`), `speed` (default `0.25`), `showBPM`, and `showGrid`
-- It is a visual only: `bpm` is a number you supply, not a measured value
-- The root is `w-full h-full` with a minimum height of 450px (540px from `sm`, 640px from `lg`); override with `className`
-- There is no `prefers-reduced-motion` handling, so render it conditionally for users who need less motion
+- `bpm` is a number you supply, not a measured value. Feed it your sensor's latest reading; set `live={false}` to stop the drift
+- `monitor` sizes to its container (up to `max-w-md`); `strip` is a fixed-width pill that widens to the same size when opened
+- Honours `prefers-reduced-motion`: the trace is drawn still and nothing beats
 
 </AgentBrief>
 
@@ -128,85 +91,44 @@ export default function CardiacWaveDemo() {
 <div className="overflow-x-auto mb-8">
   <table>
     <thead>
-      <tr>
-        <th>Prop</th>
-        <th>Type</th>
-        <th>Default</th>
-        <th>Description</th>
-      </tr>
+      <tr><th>Component</th><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr>
     </thead>
     <tbody>
-      <tr>
-        <td><code>variant</code></td>
-        <td><code>HeartSignalVariant</code></td>
-        <td><code>"ecg-line"</code></td>
-        <td>Selects between <code>"ecg-line"</code>, <code>"pulse-heart"</code>, and <code>"cardiac-wave"</code> animation variants.</td>
-      </tr>
-      <tr>
-        <td><code>bpm</code></td>
-        <td><code>number</code></td>
-        <td><code>75</code></td>
-        <td>Heart rate in beats per minute. It scales the animation rate and is the number shown in the badge.</td>
-      </tr>
-      <tr>
-        <td><code>speed</code></td>
-        <td><code>number</code></td>
-        <td><code>0.25</code></td>
-        <td>Animation speed multiplier for ultra-smooth wave cycles.</td>
-      </tr>
-      <tr>
-        <td><code>showBPM</code></td>
-        <td><code>boolean</code></td>
-        <td><code>true</code></td>
-        <td>Displays floating vital statistics BPM badge overlay.</td>
-      </tr>
-      <tr>
-        <td><code>showGrid</code></td>
-        <td><code>boolean</code></td>
-        <td><code>true</code></td>
-        <td>Renders medical telemetry grid background lines.</td>
-      </tr>
-      <tr>
-        <td><code>className</code></td>
-        <td><code>string</code></td>
-        <td><code>undefined</code></td>
-        <td>Merged onto the root, which has a minimum height of 450px (540px from <code>sm</code>, 640px from <code>lg</code>). Other <code>div</code> attributes are passed through.</td>
-      </tr>
-      <tr>
-        <td><code>color</code></td>
-        <td><code>string</code></td>
-        <td><code>adaptive</code></td>
-        <td>Stroke and glow colour. Accepts <code>indigo</code>, <code>rose</code>, <code>emerald</code>, <code>zinc</code> or any CSS colour string. Unset, <code>"primary"</code> and <code>"default"</code> follow the theme's <code>--primary</code>.</td>
-      </tr>
+      <tr><td><code>HeartSignal</code></td><td><code>variant</code></td><td><code><code>"monitor" | "strip"</code></code></td><td><code>"monitor"</code></td><td>The design.</td></tr>
+      <tr><td><code>HeartSignal</code></td><td><code>bpm</code></td><td><code>number</code></td><td><code>72</code></td><td>The rate shown and animated.</td></tr>
+      <tr><td><code>HeartSignal</code></td><td><code>label</code></td><td><code>string</code></td><td><code>"Heart rate"</code></td><td>Heading of the card, and of the opened strip.</td></tr>
+      <tr><td><code>HeartSignal</code></td><td><code>live</code></td><td><code>boolean</code></td><td><code>true</code></td><td>Lets the reading drift a few beats around <code>bpm</code>.</td></tr>
+      <tr><td><code>HeartSignal</code></td><td><code>showStats</code></td><td><code>boolean</code></td><td><code>true</code></td><td>The min, average and max wells.</td></tr>
+      <tr><td><code>HeartSignal</code></td><td><code>className</code></td><td><code>string</code></td><td>-</td><td>Merged onto the root. Other <code>div</code> attributes are passed through.</td></tr>
     </tbody>
   </table>
 </div>
 
 ## Works with other components
 
-- Pair `HeartSignal` inside <DocLink to="card">Card</DocLink> or <DocLink to="counter">Counter</DocLink> health metric tiles.
-- Combine with <DocLink to="live-pulse-pill">Live Pulse Pill</DocLink> to show live sensor/monitoring status.
-- Use <DocLink to="chart">Chart</DocLink> beside it for the history that a decorative waveform cannot show.
+- Place `HeartSignal` in a <DocLink to="card">Card</DocLink> or beside <DocLink to="counter">Counter</DocLink> metric tiles.
+- Pair the `strip` with <DocLink to="live-pulse-pill">Live Pulse Pill</DocLink> for a monitoring header.
+- Use <DocLink to="chart">Chart</DocLink> for the history a live trace cannot show.
 
 ## Does HeartSignal read real heart-rate data?
 
-No. `HeartSignal` draws a synthetic waveform from the `bpm` and `speed` you pass and prints your `bpm` in the badge. To show live readings, feed it the latest value from your sensor or API as `bpm`. It is a visual, not a medical instrument.
+No. It draws a synthetic trace from the `bpm` you pass. To show live readings, feed it your sensor's latest value as `bpm`. It is a visual, not a medical instrument.
 
-## How do I change the HeartSignal beat rate?
+## How do I change the beat rate?
 
-Change `bpm` and `speed`, which both scale how fast the trace moves, so raising either speeds it up. The defaults are `75` and `0.25`. Because `bpm` is also the number in the badge, set it to the value you want people to read.
+Change `bpm`. The trace speed and the beat of the heart both follow it, and the zone (Resting, Light, Elevated, Peak) updates with the figure.
+
+## How do I stop the reading from drifting?
+
+Pass `live={false}`. The figure then stays at `bpm`, and the min, average and max wells hold the same value.
 
 ## How do I change the HeartSignal colour?
 
-Pass `color` as `indigo`, `rose`, `emerald`, `zinc` or any CSS colour string. Leave it unset, or use `"primary"`, to follow your theme's `--primary`, which the component re-reads when the theme switches. The stroke, glow and badge dot use that colour.
+It uses your theme's `--primary` for the trace and the heart, so change the theme or the colour picker above rather than passing a colour.
 
-## How do I resize HeartSignal or hide the badge and grid?
+## Does HeartSignal respect reduced motion?
 
-It fills its container with a minimum height of 450px, 540px from `sm` and 640px from `lg`; override that with `className`. Set `showBPM={false}` to remove the badge and `showGrid={false}` to remove the background grid lines.
-
-## Does HeartSignal need Next.js, and does it respect reduced motion?
-
-It imports `useTheme` from `next-themes`, which the registry item installs, and has no `next/*` imports. In Vite, wrap the app in a next-themes `ThemeProvider` so dark mode is detected. The canvas runs continuously with no `prefers-reduced-motion` check, so render it conditionally if needed.
+Yes. The trace is drawn as a still strip, the heart does not beat, the live dot stops pinging.
 
 <DocsJsonLd slug="heart-signal" />
 <FaqJsonLd slug="heart-signal" />

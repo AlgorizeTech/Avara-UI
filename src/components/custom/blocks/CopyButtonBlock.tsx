@@ -1,8 +1,8 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { CheckIcon, CopyIcon, XIcon } from "@/components/custom/ui/animated-icons";
-import React, { forwardRef, useState } from "react";
+import { CheckIcon, CopyIcon, TerminalIcon, XIcon } from "@/components/custom/ui/animated-icons";
+import React, { forwardRef, useEffect, useRef, useState } from "react";
 import { useCopyToClipboard } from "./copy-button-hooks";
 
 export type { CopyStatus } from "./copy-button-hooks";
@@ -11,7 +11,8 @@ export type { CopyStatus } from "./copy-button-hooks";
 // THEME
 // ==========================================
 export type CopyButtonColor = "mono" | "primary" | "indigo" | "rose" | "emerald" | "zinc" | string;
-export type CopyButtonVariant = "solid" | "outline" | "ghost" | "soft";
+/** `chip` is a white pill with the icon in its own round well; it fills with the accent on copy. */
+export type CopyButtonVariant = "solid" | "outline" | "ghost" | "soft" | "chip";
 export type CopyButtonSize = "sm" | "md" | "lg";
 
 // The lit edge every filled button shares (same as Action Buttons).
@@ -66,7 +67,7 @@ const getTheme = (color: string) => {
       style: { "--copy-color": color } as React.CSSProperties,
     };
   }
-  return { theme: colorThemes[color] ?? colorThemes.mono, style: {} };
+  return { theme: colorThemes[color] ?? colorThemes.primary, style: {} };
 };
 
 // Keyframes ship inline so the block stays self-contained — no plugin, no
@@ -98,7 +99,7 @@ export interface CopyButtonProps
   timeout?: number;
   variant?: CopyButtonVariant;
   size?: CopyButtonSize;
-  /** Theme colour — a preset name or any hex code. Default "mono" (black in light mode, white in dark). */
+  /** Theme colour — a preset name or any hex code. Default "primary" (the theme's `--primary`); "mono" is black in light mode and white in dark. */
   color?: CopyButtonColor;
   /** Fires after the clipboard write with the value and whether it succeeded. */
   onCopy?: (value: string, ok: boolean) => void;
@@ -115,7 +116,7 @@ export const CopyButton = forwardRef<HTMLButtonElement, CopyButtonProps>(
       timeout = 2000,
       variant = "solid",
       size = "md",
-      color = "mono",
+      color = "primary",
       onCopy,
       className,
       style,
@@ -133,9 +134,9 @@ export const CopyButton = forwardRef<HTMLButtonElement, CopyButtonProps>(
     if (!interacted && status !== "idle") setInteracted(true);
 
     const sizes = {
-      sm: { btn: "h-8 text-xs gap-1.5", pad: "px-3.5", square: "w-8", icon: "size-3.5" },
-      md: { btn: "h-10 text-sm gap-2", pad: "px-5", square: "w-10", icon: "size-4" },
-      lg: { btn: "h-12 text-sm gap-2", pad: "px-7", square: "w-12", icon: "size-5" },
+      sm: { btn: "h-8 text-xs gap-1.5", pad: "px-3.5", chipPad: "pl-1 pr-3.5", chip: "size-6", square: "w-8", icon: "size-3.5" },
+      md: { btn: "h-10 text-sm gap-2", pad: "px-5", chipPad: "pl-1 pr-5", chip: "size-8", square: "w-10", icon: "size-4" },
+      lg: { btn: "h-12 text-sm gap-2.5", pad: "px-7", chipPad: "pl-1.5 pr-6", chip: "size-9", square: "w-12", icon: "size-5" },
     }[size];
 
     const variants = {
@@ -145,7 +146,9 @@ export const CopyButton = forwardRef<HTMLButtonElement, CopyButtonProps>(
       outline:
         "bg-card text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.06),0_6px_14px_-6px_rgba(0,0,0,0.16)] hover:bg-[#F7F7F6] dark:hover:bg-background/70",
       ghost: "bg-transparent text-foreground hover:bg-[#F7F7F6] dark:hover:bg-background/50",
+      chip: "bg-card text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] hover:bg-[#F7F7F6] dark:hover:bg-background/70",
     };
+    const isChip = variant === "chip" && !iconOnly;
 
     const isCopied = status === "copied";
     const isError = status === "error";
@@ -174,24 +177,42 @@ export const CopyButton = forwardRef<HTMLButtonElement, CopyButtonProps>(
           // Hover is slow and soft; the press stays quick.
           "[transition:background-color_500ms_cubic-bezier(0.22,1,0.36,1),color_500ms_cubic-bezier(0.22,1,0.36,1),box-shadow_500ms_cubic-bezier(0.22,1,0.36,1),transform_200ms_cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
           sizes.btn,
-          iconOnly ? sizes.square : sizes.pad,
+          iconOnly ? sizes.square : isChip ? sizes.chipPad : sizes.pad,
           variants[variant],
           theme.ring,
           // Success flashes the accent, whatever the resting variant is.
-          isCopied && variant !== "solid" && cn(theme.text),
+          isCopied && variant !== "solid" && !isChip && cn(theme.text),
           isError && "text-red-600 dark:text-red-400",
           className,
         )}
         style={{ ...themeStyle, ...style }}
         {...props}
       >
-        {/* Swapping the element (via key) replays the icon's own motion. */}
-        <Icon
-          key={status}
-          className={cn(sizes.icon, "shrink-0")}
-          animateOnMount={interacted}
-          strokeWidth={isCopied ? 3 : 2}
-        />
+        {/* Swapping the element (via key) replays the icon's own motion. The
+            chip variant holds it in a round well that fills with the accent. */}
+        {isChip ? (
+          <span
+            className={cn(
+              "grid shrink-0 place-items-center rounded-full",
+              "[transition:background-color_500ms_cubic-bezier(0.22,1,0.36,1),color_500ms_cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+              sizes.chip,
+              isCopied
+                ? theme.solid
+                : isError
+                  ? "bg-red-500/10 text-red-600 dark:text-red-400"
+                  : "bg-[#F7F7F6] text-foreground dark:bg-background/50",
+            )}
+          >
+            <Icon key={status} className={sizes.icon} animateOnMount={interacted} strokeWidth={isCopied ? 3 : 2} />
+          </span>
+        ) : (
+          <Icon
+            key={status}
+            className={cn(sizes.icon, "shrink-0")}
+            animateOnMount={interacted}
+            strokeWidth={isCopied ? 3 : 2}
+          />
+        )}
         {!iconOnly && (
           <span
             key={`label-${status}`}
@@ -234,7 +255,7 @@ export const CopyField = forwardRef<HTMLDivElement, CopyFieldProps>(
       label,
       buttonProps,
       size = "md",
-      color = "mono",
+      color = "primary",
       inset = false,
       selectOnClick = true,
       prefix,
@@ -290,3 +311,80 @@ export const CopyField = forwardRef<HTMLDivElement, CopyFieldProps>(
   },
 );
 CopyField.displayName = "CopyField";
+
+// ==========================================
+// COPY SNIPPET (a command or a few lines, in a tray)
+// ==========================================
+export interface CopySnippetProps
+  extends Omit<React.HTMLAttributes<HTMLDivElement>, "color" | "title"> {
+  /** The text shown and copied. One prompt per line. */
+  value: string;
+  /** Caption in the header. Default "Terminal". */
+  title?: React.ReactNode;
+  /** Prefix shown before each line; pass "" to hide it. Default "$". */
+  prompt?: string;
+  color?: CopyButtonColor;
+  /** How long the copied wash and confirmation linger, in ms. Default 2000. */
+  timeout?: number;
+}
+
+export const CopySnippet = forwardRef<HTMLDivElement, CopySnippetProps>(
+  ({ value, title = "Terminal", prompt = "$", color = "primary", timeout = 2000, className, ...props }, ref) => {
+    const { theme, style } = getTheme(color);
+    // The prompts take the accent while the confirmation lingers.
+    const [lit, setLit] = useState(false);
+    const timer = useRef<number | undefined>(undefined);
+    useEffect(() => () => window.clearTimeout(timer.current), []);
+
+    return (
+      <div
+        ref={ref}
+        className={cn(
+          "w-full overflow-hidden rounded-[1.75rem] bg-card p-2 ring-1 ring-[#F7F7F6] dark:ring-border/60 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]",
+          className,
+        )}
+        style={style}
+        {...props}
+      >
+        <div className="flex items-center justify-between gap-3 py-1 pl-3.5 pr-1">
+          <span className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
+            <TerminalIcon className="size-3.5" /> {title}
+          </span>
+          <CopyButton
+            value={value}
+            variant="chip"
+            size="sm"
+            color={color}
+            timeout={timeout}
+            onCopy={(_, ok) => {
+              setLit(ok);
+              window.clearTimeout(timer.current);
+              timer.current = window.setTimeout(() => setLit(false), timeout);
+            }}
+          />
+        </div>
+        {/* `overflow-auto`, not `overflow-x-auto`: globals.css restyles the bare
+            class (it is the docs table wrapper). */}
+        <pre
+          className={cn(
+            "overflow-auto rounded-[1.25rem] bg-[#F7F7F6] px-4 py-3.5 text-[13px] leading-relaxed text-foreground [scrollbar-width:none] dark:bg-background/50",
+          )}
+        >
+          <code className="grid gap-0.5">
+            {value.split("\n").map((line, i) => (
+              <span key={i} className="flex gap-3">
+                {prompt && (
+                  <span aria-hidden className={cn("select-none [transition:color_500ms_cubic-bezier(0.22,1,0.36,1)]", lit ? theme.text : "text-muted-foreground")}>
+                    {prompt}
+                  </span>
+                )}
+                <span className="min-w-0 whitespace-pre">{line}</span>
+              </span>
+            ))}
+          </code>
+        </pre>
+      </div>
+    );
+  },
+);
+CopySnippet.displayName = "CopySnippet";

@@ -42,7 +42,7 @@ const RAIL_PX = 192;
 
 // ==========================================
 // MOTION
-// Same curves as RangeDatePicker so both pickers unfold identically: panels
+// Same curves as DateRangePicker so both pickers unfold identically: panels
 // unfold on a spring (stiffness 240, damping 30, mass 0.9, drawn as a CSS
 // `linear()` curve) and fold away on a short ease. Reduced motion: instant.
 // ==========================================
@@ -231,7 +231,7 @@ export const DatePickerBlock = forwardRef<HTMLDivElement, DatePickerBlockProps>(
     const reduceMotion = useReducedMotion();
     // The time panel is absent until a day lands: the popover opens on the
     // calendar alone, unfolds on the first pick, and folds away again if the
-    // date is cleared. Mirrors `railOpen` in RangeDatePicker.
+    // date is cleared. Mirrors `railOpen` in DateRangePicker.
     const railOpen = showTime && Boolean(value);
 
     // Close on click outside

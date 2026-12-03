@@ -4,7 +4,6 @@ import React, { useEffect, useRef, useState } from "react";
 import { ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import Button from "./Button";
-import { CounterBlock } from "./CounterBlock";
 import { GlassBackdrop, GlassPanel, type GlassPanelProps } from "./GlassPanelBlock";
 import { TextAnimation } from "./TextAnimationBlock";
 import { accentTokens } from "@/lib/accent";
@@ -134,21 +133,71 @@ function Stat({
         </>
       )}
       <p className="relative z-10 text-[2.9rem] font-semibold leading-none tracking-[-0.03em]">
-        <CounterBlock
-          type="animated"
-          bare
-          startOnView
-          targetValue={value}
-          decimals={decimals}
-          prefix={prefix}
-          suffix={suffix}
-          color="zinc"
-        />
+        <CountUp value={value} decimals={decimals} prefix={prefix} suffix={suffix} />
       </p>
       <p className={cn("relative z-10 mt-3 max-w-[11rem] text-[11px] leading-snug", accent ? "text-primary-foreground/80" : "text-foreground/55")}>
         {caption}
       </p>
     </Card>
+  );
+}
+
+// ------------------------------------------
+// CountUp — a figure that counts up once it is on screen
+// ------------------------------------------
+function CountUp({
+  value,
+  decimals = 0,
+  prefix = "",
+  suffix = "",
+}: {
+  value: number;
+  decimals?: number;
+  prefix?: string;
+  suffix?: string;
+}) {
+  const [shown, setShown] = useState(0);
+  const ref = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    let frame = 0;
+    const count = () => {
+      if (reduced) return setShown(value);
+      const start = performance.now();
+      frame = requestAnimationFrame(function tick(now) {
+        const p = Math.min((now - start) / 2000, 1);
+        setShown((1 - Math.pow(1 - p, 4)) * value);
+        if (p < 1) frame = requestAnimationFrame(tick);
+      });
+    };
+    if (typeof IntersectionObserver === "undefined") {
+      count();
+      return () => cancelAnimationFrame(frame);
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        count();
+      },
+      { threshold: 0.3 },
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, [value]);
+
+  return (
+    <span ref={ref} className="tabular-nums">
+      {prefix}
+      {shown.toLocaleString(undefined, { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}
+      {suffix}
+    </span>
   );
 }
 

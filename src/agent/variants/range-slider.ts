@@ -1,0 +1,107 @@
+import type { PageVariants } from "./types";
+
+/**
+ * Range slider: one registry item (`range-slider`) exporting `RangeSlider`
+ * (skins chosen with `variant`) and `CircularRangeSlider` (a dial). One thumb or
+ * two is a value shape, not a design, so the price, single value and stepped
+ * examples collapse into the pill and dotted skins. Claims come from
+ * src/app/docs/[framework]/range-slider/page.mdx.
+ */
+export const rangeSlider: PageVariants = {
+  slug: "range-slider",
+  intro: "A slider for picking a number or a range from a bounded scale. Pass a number for one thumb or `[from, to]` for two. It draws no heading or readout: build those beside it.",
+  whenNot: [
+    { use: "Toggle Group", slug: "toggle-group", reason: "a few exact choices rather than a scale" },
+  ],
+  gotchas: [
+    "All of them are skins of the one `range-slider` item: install it once and set `variant` (`pill`, `dotted`, `classic`, `tile`, `flight`) on `RangeSlider`, or use `CircularRangeSlider` for the dial.",
+    "`flight` takes a single thumb; `tile` draws `label` and the value inside the tile.",
+    "One thumb or two is just the shape of `value` (number or `[from, to]`), not a separate design.",
+  ],
+  variants: [
+    {
+      id: "pill",
+      label: "Pill",
+      group: "Bars",
+      summary: "The default bar with a pill thumb; one value or a range.",
+      bestFor: ["price filters and volume or brightness controls"],
+      avoidIf: ["you want visible steps or a bold, branded control"],
+      traits: ["plain bar", "one or two thumbs", "default skin"],
+      item: "range-slider",
+      demo: "range-slider",
+      example: "Price range",
+      props: { variant: "price" },
+      setProps: { variant: "pill" },
+    },
+    {
+      id: "dotted",
+      label: "Dotted steps",
+      group: "Bars",
+      summary: "A dot per step and a slim thumb that stays inside the range.",
+      bestFor: ["a few discrete quantities such as seats or guests"],
+      avoidIf: ["the scale is continuous with many values"],
+      traits: ["dot per step", "slim thumb", "discrete"],
+      item: "range-slider",
+      demo: "range-slider",
+      example: "Stepped",
+      props: { variant: "steps" },
+      setProps: { variant: "dotted" },
+    },
+    {
+      id: "classic",
+      label: "Classic",
+      group: "Bars",
+      summary: "Round thumbs, a tick per step and a value bubble on hover.",
+      bestFor: ["time or date range pickers that need readable ticks"],
+      avoidIf: ["you want a minimal bar with no ticks"],
+      traits: ["round thumbs", "step ticks", "hover value bubble"],
+      item: "range-slider",
+      demo: "range-slider",
+      example: "Classic",
+      props: { variant: "classic" },
+      setProps: { variant: "classic" },
+    },
+    {
+      id: "tile",
+      label: "Tile",
+      group: "Statement",
+      summary: "A button-like tile that draws its label and value inside and slides as you drag.",
+      bestFor: ["settings panels with several labelled controls, such as colour channels"],
+      avoidIf: ["you need a range with two thumbs"],
+      traits: ["label inside", "value inside", "compact tile"],
+      item: "range-slider",
+      demo: "range-slider",
+      example: "Tile",
+      props: { variant: "tile" },
+      setProps: { variant: "tile" },
+    },
+    {
+      id: "flight",
+      label: "Flight",
+      group: "Statement",
+      summary: "A glowing bar with a plane at its tip and a readout on the right.",
+      bestFor: ["travel and booking pages, or a playful progress-like picker"],
+      avoidIf: ["you need two thumbs or a sober admin look"],
+      traits: ["glow from theme colour", "plane thumb", "single thumb"],
+      item: "range-slider",
+      demo: "range-slider",
+      example: "Flight",
+      props: { variant: "flight" },
+      setProps: { variant: "flight" },
+    },
+    {
+      id: "circular",
+      label: "Circular dial",
+      group: "Statement",
+      summary: "A ring dial with a gap between fill and track; children sit in the middle.",
+      bestFor: ["thermostat, volume or timer style controls with a central readout"],
+      avoidIf: ["space is a thin strip"],
+      traits: ["ring", "centre content slot", "separate CircularRangeSlider export"],
+      item: "range-slider",
+      demo: "range-slider",
+      example: "Circular",
+      props: { variant: "circular" },
+      setProps: {},
+    },
+  ],
+};

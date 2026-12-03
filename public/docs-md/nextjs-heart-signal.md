@@ -1,12 +1,12 @@
 ---
 title: "Shadcn Heart Signal"
-description: "Shadcn Heart Signal. A heartbeat and pulse visualisation with three animation variants (ECG line, pulse heart, cardiac wave)."
+description: "A heart-rate readout in two designs: a vitals card with a live ECG trace and a compact strip that opens into it. Free shadcn/ui Heart Signal component."
 url: https://avaraui.com/docs/nextjs/heart-signal
 ---
 
 # Shadcn Heart Signal
 
-An HTML5 Canvas heartbeat visualizer (`HeartSignal`) with `ecg-line`, `pulse-heart`, and `cardiac-wave` variants, a BPM badge, and theme-aware colours. It animates the `bpm` you pass; it does not read a sensor.
+Heart-rate readouts: a vitals monitor with a live ECG trace, and a compact strip that opens into it.
 
 ## Installation
 
@@ -23,167 +23,132 @@ npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
 npx shadcn@latest add @avara-ui/heart-signal
 ```
 
-## Real-time EKG Waveform Monitor
+## Vitals monitor
 
-- Use `variant="ecg-line"` for classic EKG P-Q-R-S-T heartbeat monitor waveform trace.
+A live reading, its zone, a scrolling ECG trace and the min, average and max so far.
+
+- `bpm` is the rate shown; the reading drifts a few beats around it unless `live={false}`.
+- `showStats` toggles the min, average and max wells.
 
 ```tsx
 import { HeartSignal } from "@/components/custom/blocks/HeartSignalBlock";
 
-export default function ECGDemo() {
-  return (
-    <HeartSignal
-      variant="ecg-line"
-      bpm={75}
-      speed={0.25}
-      showBPM={true}
-      showGrid={true}
-    />
-  );
+export default function Vitals() {
+  return <HeartSignal variant="monitor" bpm={72} label="Heart rate" />;
 }
 ```
 
-## Anatomical Cardiac Heart Sweep
+## Compact strip
 
-- Use `variant="pulse-heart"` for central cardiac heart silhouette with progressive left-to-right color sweep fill.
+The reading and a short trace in one pill. Press it and the same surface grows into the vitals monitor.
 
-```tsx
-import { HeartSignal } from "@/components/custom/blocks/HeartSignalBlock";
-
-export default function PulseHeartDemo() {
-  return (
-    <HeartSignal
-      variant="pulse-heart"
-      bpm={75}
-      speed={0.25}
-      showBPM={true}
-      showGrid={true}
-    />
-  );
-}
-```
-
-## Fluid Cardiac Wave Visualizer
-
-- Use `variant="cardiac-wave"` for multi-lead sine wave stream with audio-visual equalizer bars.
+- `variant="strip"` for a one-line status that opens on press.
 
 ```tsx
 import { HeartSignal } from "@/components/custom/blocks/HeartSignalBlock";
 
-export default function CardiacWaveDemo() {
-  return (
-    <HeartSignal
-      variant="cardiac-wave"
-      bpm={75}
-      speed={0.25}
-      showBPM={true}
-      showGrid={true}
-    />
-  );
+export default function Vitals() {
+  return <HeartSignal variant="strip" bpm={72} />;
 }
 ```
 
 ## About Shadcn Heart Signal
 
-**What it is.** `HeartSignal` renders live cardiac telemetry visuals in three modes (`ecg-line` P-Q-R-S-T trace, `pulse-heart` anatomical sweep, and `cardiac-wave` multi-lead visualizer) with an optional BPM badge (showing your `bpm` value) and background grid.
+**What it is.** `HeartSignal` shows a heart rate two ways: a vitals card with a live ECG trace, and a compact strip that grows into that card when pressed. It animates the `bpm` you pass and drifts a few beats around it; it does not read a sensor.
 
-**How it is built.** Drawn on an HTML5 Canvas with `requestAnimationFrame`, resizing with its container. It resolves the theme's `--primary` colour (and re-reads it when the theme changes) and uses `useTheme` from `next-themes` to tell light from dark, so the registry item installs that package.
+**How it is built.** The trace is a canvas drawn with `requestAnimationFrame` that pauses off screen and draws still under reduced motion. The heart beats in time with the Web Animations API, and the figure and zone blur between values. It follows your theme's `--primary`, so the Themes page restyles it.
 
-**When to use it.** Use `HeartSignal` in health, fitness, medical telemetry dashboards, or status hero cards.
+**When to use it.** Health and fitness dashboards, vital-sign cards, wearable previews, status headers.
 
 ## For AI agents
 
 **When to use**
 
-- Health/fitness dashboards, vital-sign cards, and real-time telemetry headers (`ecg-line`, `pulse-heart`, `cardiac-wave`)
+- A vitals card, pulse tile or compact heart-rate pill in a health or fitness UI
 
 **When not to use**
 
-- Standard time-series line/bar charts — use [Chart](https://avaraui.com/docs/nextjs/chart)
-- Simple live status badges — use [Live Pulse Pill](https://avaraui.com/docs/nextjs/live-pulse-pill)
+- Time-series history: use [Chart](https://avaraui.com/docs/nextjs/chart)
+- A plain live status badge: use [Live Pulse Pill](https://avaraui.com/docs/nextjs/live-pulse-pill)
 
 **Agent notes**
 
 - Named export: `import { HeartSignal } from "@/components/custom/blocks/HeartSignalBlock"`
-- Configure `bpm` (default `75`), `speed` (default `0.25`), `showBPM`, and `showGrid`
-- It is a visual only: `bpm` is a number you supply, not a measured value
-- The root is `w-full h-full` with a minimum height of 450px (540px from `sm`, 640px from `lg`); override with `className`
-- There is no `prefers-reduced-motion` handling, so render it conditionally for users who need less motion
+- `bpm` is a number you supply, not a measured value. Feed it your sensor's latest reading; set `live={false}` to stop the drift
+- `monitor` sizes to its container (up to `max-w-md`); `strip` is a fixed-width pill that widens to the same size when opened
+- Honours `prefers-reduced-motion`: the trace is drawn still and nothing beats
 
-**Ask before you pick.** This page has 3 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+**Ask before you pick.** This page has 2 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
 
-All 3 options as live previews: https://avaraui.com/view/heart-signal
+All 2 options as live previews: https://avaraui.com/view/heart-signal
 
-**When to use it.** A slow, smooth cardiac telemetry visualisation drawn on an HTML5 canvas, with a live BPM badge and your theme colour, in three looks: an EKG trace, a heart silhouette with a sweep and a multi-lead wave.
+**When to use it.** A heart-rate readout in two designs: a vitals card with a live ECG trace and a compact strip that opens into it. It animates the bpm you pass; it does not read a sensor.
+
+**When to use something else:**
+
+- [Chart](https://avaraui.com/docs/nextjs/chart): you need real history over time rather than a live-looking readout.
+- [Live Pulse Pill](https://avaraui.com/docs/nextjs/live-pulse-pill): you only need a small live status badge.
 
 **Gotchas:**
 
-- All three are looks of the one `heart-signal` item: install it once and set `variant` from the index.
+- Both are looks of the one `heart-signal` item: install it once and set `variant` from the index.
+- `bpm` is a number you supply, not a measured value.
 
-### The 3 variants
+### The 2 variants
 
-1. **EKG waveform** (`ecg-line`): A classic EKG P-Q-R-S-T heartbeat monitor trace.
-   - Live: https://avaraui.com/view/heart-signal/ecg-line
-   - Best for: health, fitness or medical telemetry that should read as a heart monitor
-   - Avoid if: you want an illustrated heart rather than a waveform
-   - Traits: monitor-style trace, live BPM badge
+1. **Vitals monitor** (`monitor`): A card with the reading, its zone, a scrolling ECG trace and min, average and max wells.
+   - Live: https://avaraui.com/view/heart-signal/monitor
+   - Best for: a health or fitness dashboard
+   - Avoid if: you need a one-line status
+   - Traits: ECG trace, live drift, min avg max, zone chip
    - Install: `npx shadcn@latest add @avara-ui/heart-signal`
-   - Set these props: `{"variant":"ecg-line"}`
-   - Docs: https://avaraui.com/docs/nextjs/heart-signal#real-time-ekg-waveform-monitor
-2. **Heart sweep** (`pulse-heart`): A central heart silhouette with a progressive left-to-right colour sweep fill.
-   - Live: https://avaraui.com/view/heart-signal/pulse-heart
-   - Best for: a friendly, illustrative heart for a header or card
-   - Avoid if: you want a technical monitor feel
-   - Traits: heart silhouette, colour sweep, live BPM badge
+   - Set these props: `{"variant":"monitor"}`
+   - Docs: https://avaraui.com/docs/nextjs/heart-signal#vitals-monitor
+2. **Compact strip** (`strip`): The reading and a short ECG trace in one pill that grows into the vitals card when pressed.
+   - Live: https://avaraui.com/view/heart-signal/strip
+   - Best for: a header or a watch face
+   - Avoid if: you always want the full card showing
+   - Traits: one pill, expands on press, mini trace
    - Install: `npx shadcn@latest add @avara-ui/heart-signal`
-   - Set these props: `{"variant":"pulse-heart"}`
-   - Docs: https://avaraui.com/docs/nextjs/heart-signal#anatomical-cardiac-heart-sweep
-3. **Cardiac wave** (`cardiac-wave`): A multi-lead sine wave stream with audio-visual equalizer bars.
-   - Live: https://avaraui.com/view/heart-signal/cardiac-wave
-   - Best for: an energetic header or dashboard accent
-   - Avoid if: you want a single clear heartbeat trace
-   - Traits: multi-lead waves, equalizer bars, live BPM badge
-   - Install: `npx shadcn@latest add @avara-ui/heart-signal`
-   - Set these props: `{"variant":"cardiac-wave"}`
-   - Docs: https://avaraui.com/docs/nextjs/heart-signal#fluid-cardiac-wave-visualizer
+   - Set these props: `{"variant":"strip"}`
+   - Docs: https://avaraui.com/docs/nextjs/heart-signal#compact-strip
 
 ## Props Reference
 
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `variant` | `HeartSignalVariant` | `"ecg-line"` | Selects between `"ecg-line"`, `"pulse-heart"`, and `"cardiac-wave"` animation variants. |
-| `bpm` | `number` | `75` | Heart rate in beats per minute. It scales the animation rate and is the number shown in the badge. |
-| `speed` | `number` | `0.25` | Animation speed multiplier for ultra-smooth wave cycles. |
-| `showBPM` | `boolean` | `true` | Displays floating vital statistics BPM badge overlay. |
-| `showGrid` | `boolean` | `true` | Renders medical telemetry grid background lines. |
-| `className` | `string` | `undefined` | Merged onto the root, which has a minimum height of 450px (540px from `sm`, 640px from `lg`). Other `div` attributes are passed through. |
-| `color` | `string` | `adaptive` | Stroke and glow colour. Accepts `indigo`, `rose`, `emerald`, `zinc` or any CSS colour string. Unset, `"primary"` and `"default"` follow the theme's `--primary`. |
+| Component | Prop | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `HeartSignal` | `variant` | `<code>"monitor" \| "strip"` | `"monitor"` | The design. |
+| `HeartSignal` | `bpm` | `number` | `72` | The rate shown and animated. |
+| `HeartSignal` | `label` | `string` | `"Heart rate"` | Heading of the card, and of the opened strip. |
+| `HeartSignal` | `live` | `boolean` | `true` | Lets the reading drift a few beats around `bpm`. |
+| `HeartSignal` | `showStats` | `boolean` | `true` | The min, average and max wells. |
+| `HeartSignal` | `className` | `string` | - | Merged onto the root. Other `div` attributes are passed through. |
 
 ## Works with other components
 
-- Pair `HeartSignal` inside [Card](https://avaraui.com/docs/nextjs/card) or [Counter](https://avaraui.com/docs/nextjs/counter) health metric tiles.
-- Combine with [Live Pulse Pill](https://avaraui.com/docs/nextjs/live-pulse-pill) to show live sensor/monitoring status.
-- Use [Chart](https://avaraui.com/docs/nextjs/chart) beside it for the history that a decorative waveform cannot show.
+- Place `HeartSignal` in a [Card](https://avaraui.com/docs/nextjs/card) or beside [Counter](https://avaraui.com/docs/nextjs/counter) metric tiles.
+- Pair the `strip` with [Live Pulse Pill](https://avaraui.com/docs/nextjs/live-pulse-pill) for a monitoring header.
+- Use [Chart](https://avaraui.com/docs/nextjs/chart) for the history a live trace cannot show.
 
 ## Does HeartSignal read real heart-rate data?
 
-No. `HeartSignal` draws a synthetic waveform from the `bpm` and `speed` you pass and prints your `bpm` in the badge. To show live readings, feed it the latest value from your sensor or API as `bpm`. It is a visual, not a medical instrument.
+No. It draws a synthetic trace from the `bpm` you pass. To show live readings, feed it your sensor's latest value as `bpm`. It is a visual, not a medical instrument.
 
-## How do I change the HeartSignal beat rate?
+## How do I change the beat rate?
 
-Change `bpm` and `speed`, which both scale how fast the trace moves, so raising either speeds it up. The defaults are `75` and `0.25`. Because `bpm` is also the number in the badge, set it to the value you want people to read.
+Change `bpm`. The trace speed and the beat of the heart both follow it, and the zone (Resting, Light, Elevated, Peak) updates with the figure.
+
+## How do I stop the reading from drifting?
+
+Pass `live={false}`. The figure then stays at `bpm`, and the min, average and max wells hold the same value.
 
 ## How do I change the HeartSignal colour?
 
-Pass `color` as `indigo`, `rose`, `emerald`, `zinc` or any CSS colour string. Leave it unset, or use `"primary"`, to follow your theme's `--primary`, which the component re-reads when the theme switches. The stroke, glow and badge dot use that colour.
+It uses your theme's `--primary` for the trace and the heart, so change the theme or the colour picker above rather than passing a colour.
 
-## How do I resize HeartSignal or hide the badge and grid?
+## Does HeartSignal respect reduced motion?
 
-It fills its container with a minimum height of 450px, 540px from `sm` and 640px from `lg`; override that with `className`. Set `showBPM={false}` to remove the badge and `showGrid={false}` to remove the background grid lines.
-
-## Does HeartSignal need Next.js, and does it respect reduced motion?
-
-It imports `useTheme` from `next-themes`, which the registry item installs, and has no `next/*` imports. In Vite, wrap the app in a next-themes `ThemeProvider` so dark mode is detected. The canvas runs continuously with no `prefers-reduced-motion` check, so render it conditionally if needed.
+Yes. The trace is drawn as a still strip, the heart does not beat, the live dot stops pinging.
 
 ---
 

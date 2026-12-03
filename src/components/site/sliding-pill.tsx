@@ -29,14 +29,14 @@ type Box = { x: number; y: number; w: number; h: number };
  * hydration pass match). Once the pill has measured the option it takes over
  * in the same frame, before anything is painted.
  */
-export function useSlidingPill<T extends HTMLElement = HTMLDivElement>(activeKey: unknown) {
+export function useSlidingPill<T extends HTMLElement = HTMLDivElement>(activeKey: unknown, attribute = "data-pill-active") {
   // A callback ref held in state: a container that mounts later (a toolbar
   // that only shows on one tab) still gets measured when it appears.
   const [container, ref] = useState<T | null>(null);
   const [box, setBox] = useState<Box | null>(null);
 
   const measure = useCallback(() => {
-    const active = container?.querySelector<HTMLElement>("[data-pill-active]");
+    const active = container?.querySelector<HTMLElement>(`[${attribute}]`);
     if (!container || !active) {
       setBox(null);
       return;
@@ -44,9 +44,18 @@ export function useSlidingPill<T extends HTMLElement = HTMLDivElement>(activeKey
     // offsetLeft / offsetTop are relative to the container (it is `relative`),
     // and unaffected by any transform on an ancestor — which matters inside the
     // scaled preview frames.
+    // An option wrapped in an element that is itself a containing block (a
+    // wrapper with a filter or transform, say) reports its offsets against that
+    // wrapper, so add up the chain until the container is reached.
+    let x = 0;
+    let y = 0;
+    for (let el: HTMLElement | null = active; el && el !== container; el = el.offsetParent as HTMLElement | null) {
+      x += el.offsetLeft;
+      y += el.offsetTop;
+    }
     const next = {
-      x: active.offsetLeft,
-      y: active.offsetTop,
+      x,
+      y,
       w: active.offsetWidth,
       h: active.offsetHeight,
     };
@@ -55,7 +64,7 @@ export function useSlidingPill<T extends HTMLElement = HTMLDivElement>(activeKey
         ? prev
         : next,
     );
-  }, [container]);
+  }, [container, attribute]);
 
   useIsomorphicLayoutEffect(() => {
     measure();

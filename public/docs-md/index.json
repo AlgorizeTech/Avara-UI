@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-02T12:23:01.803Z",
-  "totalFiles": 351,
+  "generatedAt": "2026-12-03T10:36:24.229Z",
+  "totalFiles": 355,
   "files": [
     {
       "name": "docs",
@@ -321,6 +321,12 @@
       "originalMdx": "[framework]\\date-picker\\page.mdx"
     },
     {
+      "name": "nextjs/date-range-picker",
+      "path": "/docs-md/nextjs-date-range-picker.md",
+      "url": "/docs/nextjs/date-range-picker",
+      "originalMdx": "[framework]\\date-range-picker\\page.mdx"
+    },
+    {
       "name": "nextjs/design-components-folder",
       "path": "/docs-md/nextjs-design-components-folder.md",
       "url": "/docs/nextjs/design-components-folder",
@@ -471,12 +477,6 @@
       "originalMdx": "[framework]\\guest-morph\\page.mdx"
     },
     {
-      "name": "nextjs/half-stars",
-      "path": "/docs-md/nextjs-half-stars.md",
-      "url": "/docs/nextjs/half-stars",
-      "originalMdx": "[framework]\\half-stars\\page.mdx"
-    },
-    {
       "name": "nextjs/heart-signal",
       "path": "/docs-md/nextjs-heart-signal.md",
       "url": "/docs/nextjs/heart-signal",
@@ -547,6 +547,12 @@
       "path": "/docs-md/nextjs-item.md",
       "url": "/docs/nextjs/item",
       "originalMdx": "[framework]\\item\\page.mdx"
+    },
+    {
+      "name": "nextjs/kanban-board",
+      "path": "/docs-md/nextjs-kanban-board.md",
+      "url": "/docs/nextjs/kanban-board",
+      "originalMdx": "[framework]\\kanban-board\\page.mdx"
     },
     {
       "name": "nextjs/kbd",
@@ -747,10 +753,10 @@
       "originalMdx": "[framework]\\radio-button\\page.mdx"
     },
     {
-      "name": "nextjs/range-date-picker",
-      "path": "/docs-md/nextjs-range-date-picker.md",
-      "url": "/docs/nextjs/range-date-picker",
-      "originalMdx": "[framework]\\range-date-picker\\page.mdx"
+      "name": "nextjs/range-slider",
+      "path": "/docs-md/nextjs-range-slider.md",
+      "url": "/docs/nextjs/range-slider",
+      "originalMdx": "[framework]\\range-slider\\page.mdx"
     },
     {
       "name": "nextjs/resizable",
@@ -847,6 +853,12 @@
       "path": "/docs-md/nextjs-split-stepper.md",
       "url": "/docs/nextjs/split-stepper",
       "originalMdx": "[framework]\\split-stepper\\page.mdx"
+    },
+    {
+      "name": "nextjs/star-rating",
+      "path": "/docs-md/nextjs-star-rating.md",
+      "url": "/docs/nextjs/star-rating",
+      "originalMdx": "[framework]\\star-rating\\page.mdx"
     },
     {
       "name": "nextjs/stepper",
@@ -1371,6 +1383,12 @@
       "originalMdx": "[framework]\\date-picker\\page.mdx"
     },
     {
+      "name": "reactjs/date-range-picker",
+      "path": "/docs-md/reactjs-date-range-picker.md",
+      "url": "/docs/reactjs/date-range-picker",
+      "originalMdx": "[framework]\\date-range-picker\\page.mdx"
+    },
+    {
       "name": "reactjs/design-components-folder",
       "path": "/docs-md/reactjs-design-components-folder.md",
       "url": "/docs/reactjs/design-components-folder",
@@ -1521,12 +1539,6 @@
       "originalMdx": "[framework]\\guest-morph\\page.mdx"
     },
     {
-      "name": "reactjs/half-stars",
-      "path": "/docs-md/reactjs-half-stars.md",
-      "url": "/docs/reactjs/half-stars",
-      "originalMdx": "[framework]\\half-stars\\page.mdx"
-    },
-    {
       "name": "reactjs/heart-signal",
       "path": "/docs-md/reactjs-heart-signal.md",
       "url": "/docs/reactjs/heart-signal",
@@ -1597,6 +1609,12 @@
       "path": "/docs-md/reactjs-item.md",
       "url": "/docs/reactjs/item",
       "originalMdx": "[framework]\\item\\page.mdx"
+    },
+    {
+      "name": "reactjs/kanban-board",
+      "path": "/docs-md/reactjs-kanban-board.md",
+      "url": "/docs/reactjs/kanban-board",
+      "originalMdx": "[framework]\\kanban-board\\page.mdx"
     },
     {
       "name": "reactjs/kbd",
@@ -1797,10 +1815,10 @@
       "originalMdx": "[framework]\\radio-button\\page.mdx"
     },
     {
-      "name": "reactjs/range-date-picker",
-      "path": "/docs-md/reactjs-range-date-picker.md",
-      "url": "/docs/reactjs/range-date-picker",
-      "originalMdx": "[framework]\\range-date-picker\\page.mdx"
+      "name": "reactjs/range-slider",
+      "path": "/docs-md/reactjs-range-slider.md",
+      "url": "/docs/reactjs/range-slider",
+      "originalMdx": "[framework]\\range-slider\\page.mdx"
     },
     {
       "name": "reactjs/resizable",
@@ -1897,6 +1915,12 @@
       "path": "/docs-md/reactjs-split-stepper.md",
       "url": "/docs/reactjs/split-stepper",
       "originalMdx": "[framework]\\split-stepper\\page.mdx"
+    },
+    {
+      "name": "reactjs/star-rating",
+      "path": "/docs-md/reactjs-star-rating.md",
+      "url": "/docs/reactjs/star-rating",
+      "originalMdx": "[framework]\\star-rating\\page.mdx"
     },
     {
       "name": "reactjs/stepper",

@@ -1,0 +1,281 @@
+import { docsPageMetadata } from "@/lib/docs-metadata";
+
+export const metadata = docsPageMetadata("star-rating");
+
+import { ExampleShowcaseV2 as ExampleShowcase } from "@/components/site/ExampleShowcaseV2";
+import { extractCode } from "@/lib/code";
+import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
+
+# Shadcn Star Rating
+
+Star rating components: a half-star picker with a note, a review breakdown and a compact score pill.
+
+export const usagePicker = `"use client";
+
+import { RatingPicker } from "@/components/custom/blocks/StarRatingBlock";
+
+export default function StayRating() {
+  return (
+    <RatingPicker
+      title="How was your stay?"
+      onSubmit={({ rating, comment }) => console.log(rating, comment)}
+    />
+  );
+}`;
+
+export const usageSummary = `import { RatingSummary } from "@/components/custom/blocks/StarRatingBlock";
+
+export default function ProductReviews() {
+  return (
+    <RatingSummary
+      rating={4.6}
+      // Ratings per star, five stars first.
+      distribution={[1284, 402, 96, 31, 18]}
+    />
+  );
+}`;
+
+export const usageChip = `import { RatingChip } from "@/components/custom/blocks/StarRatingBlock";
+
+export default function ProductScore() {
+  return (
+    <RatingChip
+      rating={4.8}
+      count={1284}
+      label="reviews"
+      // Optional: ratings per star, five stars first. Click the chip to open the breakdown.
+      distribution={[1284, 402, 96, 31, 18]}
+    />
+  );
+}`;
+
+<ExampleShowcase
+  minHeight={432}
+  headingLevel={2}
+  name="star-rating"
+  colorControl
+  columns={1}
+  installation={<Installation name="star-rating" usage="below" />}
+  examples={[
+    {
+      title: "Rating picker",
+      ground: "stone",
+      description: "Hover to preview a score and its word, click to pick, then add a note and send.",
+      propNotes: [
+        { prop: "allowHalf", effect: "picks in 0.5 steps by default; pass `{false}` for whole stars." },
+        { prop: "onSubmit", effect: "receives the rating and the note." },
+      ],
+      props: { variant: "picker" },
+      usage: usagePicker,
+      code: extractCode("src/components/custom/blocks/StarRatingBlock.tsx"),
+    },
+    {
+      title: "Rating chip",
+      description: "A compact score for product cards and page headers.",
+      propNotes: [
+        { prop: "count", effect: "and `label` set the text after the stars." },
+      ],
+      props: { variant: "chip" },
+      usage: usageChip,
+    },
+    {
+      title: "Rating summary",
+      ground: "stone",
+      description: "The average, its stars and a bar per level that fills as the card scrolls into view.",
+      propNotes: [
+        { prop: "distribution", effect: "is the count of ratings per star, five stars first." },
+      ],
+      props: { variant: "summary" },
+      usage: usageSummary,
+    },
+  ]}
+/>
+
+## About Shadcn Star Rating
+
+**What it is.** Four exports share one star: `RatingPicker` (a card to collect a rating and a note), `RatingSummary` (average and breakdown), `RatingChip` (a score pill) and `StarRating`, the row of stars they are built from.
+
+**How it is built.** React and inline SVG, no dependencies. Each star is an empty glyph under a filled one clipped to the rating, so any decimal fills exactly and the fill glides when the value changes. Cards reveal with a blur, and the picker's note makes room instead of popping in.
+
+**When to use it.** Product pages, review lists, feedback prompts after a booking or an order.
+
+## For AI agents
+
+<AgentBrief name="star-rating">
+
+**When to use**
+
+- Collecting a rating with an optional note (`RatingPicker`), showing a review breakdown (`RatingSummary`) or a compact score (`RatingChip`)
+- A bare row of stars at any decimal (`StarRating`), read-only or interactive
+
+**When not to use**
+
+- Binary favorite/like toggles: use <DocLink to="toggle">Toggle</DocLink> or <DocLink to="action-buttons">Action Button</DocLink> (`StarButton`)
+
+**Agent notes**
+
+- Named exports: `StarRating`, `RatingPicker`, `RatingSummary`, `RatingChip` from `@/components/custom/blocks/StarRatingBlock`
+- `activeColor` and `inactiveColor` take Tailwind text colour classes (`"text-amber-400"`), not hex
+- `StarRating` is controlled: hold the value and update it in `onRatingChange`. `RatingPicker` holds its own value and reports through `onChange` and `onSubmit`
+- An interactive `StarRating` is a slider: arrow keys step by `step` (or 0.5 / 1), Home and End jump to the ends
+
+</AgentBrief>
+
+## Props Reference
+
+<div className="overflow-x-auto mb-8">
+  <table>
+    <thead>
+      <tr>
+        <th>Component</th>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>StarRating</code></td>
+        <td><code>rating</code></td>
+        <td><code>number</code></td>
+        <td><strong>Required</strong></td>
+        <td>The current rating value to display (e.g., <code>3.5</code> or <code>4.8</code>).</td>
+      </tr>
+      <tr>
+        <td><code>StarRating</code></td>
+        <td><code>maxStars</code></td>
+        <td><code>number</code></td>
+        <td><code>5</code></td>
+        <td>The total number of stars to display.</td>
+      </tr>
+      <tr>
+        <td><code>StarRating</code></td>
+        <td><code>size</code></td>
+        <td><code>number</code></td>
+        <td><code>24</code></td>
+        <td>The width and height of each individual star in pixels.</td>
+      </tr>
+      <tr>
+        <td><code>StarRating</code></td>
+        <td><code>activeColor</code></td>
+        <td><code>string</code></td>
+        <td><code>"text-primary"</code></td>
+        <td>Tailwind text color class for the filled (active) portion of the stars.</td>
+      </tr>
+      <tr>
+        <td><code>StarRating</code></td>
+        <td><code>inactiveColor</code></td>
+        <td><code>string</code></td>
+        <td><code>"text-foreground/15"</code></td>
+        <td>Tailwind text color class for the empty (inactive) portion of the stars.</td>
+      </tr>
+      <tr>
+        <td><code>StarRating</code></td>
+        <td><code>showText</code></td>
+        <td><code>boolean</code></td>
+        <td><code>true</code></td>
+        <td>If true, displays the numerical rating text next to the stars (e.g. <code>4.8 / 5</code>).</td>
+      </tr>
+      <tr>
+        <td><code>StarRating</code></td>
+        <td><code>interactive</code></td>
+        <td><code>boolean</code></td>
+        <td><code>false</code></td>
+        <td>If true, enables hover states and clicking to change the rating.</td>
+      </tr>
+      <tr>
+        <td><code>StarRating</code></td>
+        <td><code>allowHalf</code></td>
+        <td><code>boolean</code></td>
+        <td><code>true</code></td>
+        <td>(Legacy) If true and <code>interactive</code> is true, allows users to select 0.5 increments.</td>
+      </tr>
+      <tr>
+        <td><code>StarRating</code></td>
+        <td><code>step</code></td>
+        <td><code>number</code></td>
+        <td><code>allowHalf ? 0.5 : 1</code></td>
+        <td>Defines the precision increment (e.g. <code>0.1</code> for continuous). Overrides <code>allowHalf</code>.</td>
+      </tr>
+      <tr>
+        <td><code>StarRating</code></td>
+        <td><code>onRatingChange</code></td>
+        <td><code>(rating: number) =&gt; void</code></td>
+        <td><code>undefined</code></td>
+        <td>Callback function fired when a user clicks to set a new rating.</td>
+      </tr>
+      <tr>
+        <td><code>StarRating</code></td>
+        <td><code>onHoverChange</code></td>
+        <td><code>(rating: number) =&gt; void</code></td>
+        <td><code>undefined</code></td>
+        <td>Callback function fired when a user hovers over the stars, updating the temporary display rating.</td>
+      </tr>
+      <tr>
+        <td><code>StarRating</code></td>
+        <td><code>className</code></td>
+        <td><code>string</code></td>
+        <td><code>undefined</code></td>
+        <td>Optional Tailwind CSS classes to override or extend the outer container's styling.</td>
+      </tr>
+      <tr><td><code>RatingPicker</code></td><td><code>title</code>, <code>description</code></td><td><code>string</code></td><td>a stay prompt</td><td>The heading and the line under it.</td></tr>
+      <tr><td><code>RatingPicker</code></td><td><code>labels</code></td><td><code>string[]</code></td><td>Poor to Excellent</td><td>A word per whole star, lowest first.</td></tr>
+      <tr><td><code>RatingPicker</code></td><td><code>allowHalf</code></td><td><code>boolean</code></td><td><code>true</code></td><td>Pick in 0.5 steps.</td></tr>
+      <tr><td><code>RatingPicker</code></td><td><code>withComment</code></td><td><code>boolean</code></td><td><code>true</code></td><td>Ask for a note once a rating is chosen.</td></tr>
+      <tr><td><code>RatingPicker</code></td><td><code>onChange</code>, <code>onSubmit</code></td><td><code>function</code></td><td>-</td><td>Fire on every pick, and on Send with <code>{"{ rating, comment }"}</code>.</td></tr>
+      <tr><td><code>RatingSummary</code></td><td><code>rating</code>, <code>distribution</code></td><td><code>number</code>, <code>number[]</code></td><td><strong>Required</strong></td><td>The average and the count per star, five stars first.</td></tr>
+      <tr><td><code>RatingChip</code></td><td><code>rating</code>, <code>count</code>, <code>label</code>, <code>distribution</code></td><td><code>number</code>, <code>number</code>, <code>string</code>, <code>number[]</code></td><td><code>rating</code> required</td><td>The score, the count and its word. Pass <code>distribution</code> and the chip opens into a 1-5 star breakdown.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+## Interface Reference
+
+If you are using TypeScript, you can import the `StarRatingProps` interface for strong typing:
+
+```tsx
+interface StarRatingProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onChange'> {
+  rating: number;
+  maxStars?: number;
+  size?: number;
+  activeColor?: string;
+  inactiveColor?: string;
+  showText?: boolean;
+  interactive?: boolean;
+  allowHalf?: boolean;
+  step?: number;
+  onRatingChange?: (rating: number) => void;
+  onHoverChange?: (rating: number) => void;
+}
+```
+
+## Works with other components
+
+- Embed `StarRating` inside <DocLink to="card">Card</DocLink> (`ProductCard`) layouts, or beside testimonials in a <DocLink to="reviews">Reviews</DocLink> section.
+- Pair `RatingPicker` or an interactive `StarRating` with <DocLink to="form">Form</DocLink> for review submission dialogs.
+- <DocLink to="book-appointment">Book Appointment</DocLink> shows named scores out of 5 with `StarRating`.
+- For a like or upvote toggle rather than a score, use <DocLink to="action-buttons">Action Button</DocLink> (`StarButton`).
+
+## How do I show a rating like 4.3 with partial stars in StarRating?
+
+Pass the number as `rating`, for example `<StarRating rating={4.3} />`. Each star is clipped to its share of the value, so the fifth star here fills to 30%. Values are clamped between 0 and `maxStars`, and `showText={false}` hides the "4.3 / 5" label.
+
+## How do I make StarRating interactive and save the rating?
+
+Set `interactive` and keep the rating in state, updating it from `onRatingChange`. The component does not store a chosen value itself, so without that update the stars snap back after a click. Hover shows a preview rating, and `onHoverChange` reports it.
+
+## How should I configure step vs allowHalf for interactive ratings?
+
+`allowHalf` (on by default) picks in 0.5 steps, and `allowHalf={false}` picks whole stars. `step` overrides both, so `step={0.1}` allows tenths. For user-submitted ratings, whole or half stars are easier to click accurately than `0.1` precision.
+
+## How do I change the StarRating colour and size?
+
+Use `activeColor` and `inactiveColor` with Tailwind text colour classes such as `text-yellow-400`, not hex values, because the stars use `currentColor`. `size` sets each star's width and height in pixels (24 by default), and `maxStars` changes the scale length from 5.
+
+## Is StarRating keyboard accessible?
+
+Yes. An interactive row is a slider: Tab focuses it, the arrow keys change the value by one step, and Home and End jump to 0 and the maximum. Hover and the click pop are skipped for touch and under reduced motion.
+
+<DocsJsonLd slug="star-rating" />
+<FaqJsonLd slug="star-rating" />

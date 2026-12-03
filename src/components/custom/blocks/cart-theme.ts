@@ -3,15 +3,7 @@
 import React from "react";
 
 const colorThemes: Record<string, Record<string, string>> = {
-  // Black buttons with white text, flipped in dark mode. The theme's own
-  // primary colour is never read, so a restyled theme leaves this one alone.
-  default: {
-    bg: "bg-foreground hover:bg-foreground/90 text-background",
-    text: "text-foreground",
-    border: "border-foreground/30",
-    bgSoft: "bg-foreground/10",
-    ring: "focus:ring-foreground",
-  },
+  // `default` is set to this after the table, so it follows the theme's primary.
   primary: {
     bg: "bg-primary hover:bg-primary/90 text-primary-foreground",
     text: "text-primary",
@@ -48,6 +40,8 @@ const colorThemes: Record<string, Record<string, string>> = {
     ring: "focus:ring-zinc-900 dark:focus:ring-zinc-100",
   },
 };
+
+colorThemes.default = colorThemes.primary;
 
 const hexToRgb = (hex: string) => {
   let cleanHex = hex.replace(/^#/, "");

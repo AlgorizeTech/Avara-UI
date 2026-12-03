@@ -3,40 +3,24 @@
 import { FloatingContactButtonBlock } from "@/components/custom/blocks/FloatingContactButtonBlock";
 
 export default function FloatingContactButtonDemo({
+  variant = "chat",
   position = "bottom-right",
-  title = "Chat with us",
-  subtitle,
-  avatarUrl,
   defaultOpen = true,
-  color = "primary",
   renderKey = 0,
 }: {
+  variant?: "chat" | "menu";
   position?: "bottom-right" | "bottom-left";
-  title?: string;
-  subtitle?: string;
-  avatarUrl?: string;
   defaultOpen?: boolean;
-  color?: string;
   renderKey?: number;
 }) {
   return (
-    <div className="w-full relative flex items-center justify-center overflow-hidden min-h-[640px]">
-      <div className="absolute top-8 left-8 right-8 text-center max-w-sm mx-auto pointer-events-none opacity-40">
-        <p className="text-xs font-mono uppercase tracking-widest text-muted-foreground">
-          Interactive Preview Container
-        </p>
-      </div>
-
+    <div className="relative min-h-[660px] w-full overflow-hidden">
       <FloatingContactButtonBlock
-        key={`${renderKey}-${position}-${defaultOpen}-${subtitle}-${avatarUrl}`}
+        key={`${renderKey}-${variant}-${position}-${defaultOpen}`}
+        variant={variant}
         position={position}
         containerMode="absolute"
-        title={title}
-        subtitle={subtitle}
-        avatarUrl={avatarUrl}
         defaultOpen={defaultOpen}
-        defaultAccentColor={color}
-        localStorageKey="primaryColor"
       />
     </div>
   );

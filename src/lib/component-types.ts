@@ -44,7 +44,7 @@ export const COMPONENT_TYPES = {
 		description: "Fields, pickers and multi-step flows for collecting input.",
 		icon: TextCursorInput,
 		kind: "ui",
-		slugs: ["input", "form", "select", "otp-input", "date-picker", "range-date-picker", "calendar", "cash-calendar", "booking-card", "color-picker", "file-upload", "half-stars", "stepper", "split-stepper", "split-scroll-stepper", "wizard"],
+		slugs: ["input", "form", "select", "otp-input", "date-picker", "date-range-picker", "calendar", "cash-calendar", "booking-card", "color-picker", "file-upload", "star-rating", "stepper", "split-stepper", "split-scroll-stepper", "wizard"],
 	},
 	navigation: {
 		label: "Navigation & Menus",
@@ -72,7 +72,7 @@ export const COMPONENT_TYPES = {
 		description: "Cards, decks, folders and scroll-driven stacks.",
 		icon: Layers,
 		kind: "ui",
-		slugs: ["card", "card-stack", "tilted-card", "memories-card", "wallet", "folder", "secure-envelope", "design-components-folder", "scroll-stack", "scroll-split-cards", "draggable-card-list", "book-flip"],
+		slugs: ["card", "card-stack", "tilted-card", "memories-card", "wallet", "folder", "secure-envelope", "design-components-folder", "scroll-stack", "scroll-split-cards", "draggable-card-list", "kanban-board", "book-flip"],
 	},
 	data: {
 		label: "Data Display",
