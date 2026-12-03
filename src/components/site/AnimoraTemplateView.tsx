@@ -249,6 +249,238 @@ function AnimoraPartnerMarquee({
   );
 }
 
+const ABOUT_AVATARS = [
+  {
+    src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,h_120,c_fill/v1790145139/pexels-photo-1036623-1790145143487.jpg",
+    alt: "Client portrait 1",
+  },
+  {
+    src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,h_120,c_fill/v1790145142/pexels-photo-2043590-1790145143488.jpg",
+    alt: "Client portrait 2",
+  },
+  {
+    src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,h_120,c_fill/v1790082180/pexels-photo-1520760-1790082180553.jpg",
+    alt: "Client portrait 3",
+  },
+];
+
+function StarGlyph({ filled, isDark }: { filled: boolean; isDark: boolean }) {
+  return (
+    <svg
+      viewBox="0 0 20 20"
+      aria-hidden="true"
+      className={cn(
+        "h-4 w-4 shrink-0",
+        filled
+          ? "text-[#FBBF24]"
+          : isDark
+            ? "text-zinc-700"
+            : "text-zinc-200",
+      )}
+      fill="currentColor"
+    >
+      <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 0 0 .95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.447a1 1 0 0 0-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.367-2.447a1 1 0 0 0-1.176 0l-3.367 2.447c-.784.57-1.838-.197-1.539-1.118l1.286-3.957a1 1 0 0 0-.364-1.118L2.063 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 0 0 .95-.69l1.286-3.957z" />
+    </svg>
+  );
+}
+
+function AnimoraAboutSection({
+  isDark,
+  prefersReducedMotion,
+}: {
+  isDark: boolean;
+  prefersReducedMotion: boolean | null;
+}) {
+  return (
+    <section
+      id="about"
+      aria-labelledby="animora-about-heading"
+      className="px-4 py-12 @md:px-6 @md:py-16 @3xl:px-8 @4xl:px-10 @4xl:py-20"
+    >
+      {/* Top Row: Label Left + Display Headline Right */}
+      <div className="grid grid-cols-1 @3xl:grid-cols-12 gap-4 @3xl:gap-8 items-start">
+        <div className="@3xl:col-span-4 pt-1.5">
+          <span
+            className={cn(
+              "inline-block text-[11px] @2xl:text-[11.5px] font-medium tracking-[0.04em] uppercase",
+              isDark ? "text-zinc-400" : "text-zinc-500",
+            )}
+          >
+            (01) ABOUT US
+          </span>
+        </div>
+
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          className="@3xl:col-span-8"
+        >
+          <h2
+            id="animora-about-heading"
+            className={cn(
+              "m-0 text-[30px] @md:text-[38px] @3xl:text-[42px] @4xl:text-[48px] @5xl:text-[52px]",
+              "leading-[1.06] tracking-[-0.035em] font-normal",
+              isDark ? "text-white" : "text-zinc-950",
+            )}
+          >
+            More Than Aesthetic —
+            <br />
+            We Design for Impact.
+          </h2>
+        </motion.div>
+      </div>
+
+      {/* Bottom Row: Satisfaction Metric Left + 2 Square Images & Copy/CTA Right */}
+      <div className="mt-10 @md:mt-14 @4xl:mt-16 grid grid-cols-1 @3xl:grid-cols-12 gap-8 items-end">
+        {/* Bottom Left: 4.8 Rating & Avatars */}
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.5, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
+          className="@3xl:col-span-4 flex flex-col justify-end pb-1"
+        >
+          <div
+            className={cn(
+              "text-[48px] @md:text-[54px] @4xl:text-[60px] font-normal leading-none tracking-[-0.04em] tabular-nums",
+              isDark ? "text-white" : "text-zinc-950",
+            )}
+          >
+            4.8
+          </div>
+
+          <div
+            className="mt-2.5 flex items-center gap-1"
+            aria-label="4.8 out of 5 stars"
+          >
+            <StarGlyph filled isDark={isDark} />
+            <StarGlyph filled isDark={isDark} />
+            <StarGlyph filled isDark={isDark} />
+            <StarGlyph filled isDark={isDark} />
+            <StarGlyph filled={false} isDark={isDark} />
+          </div>
+
+          <div
+            className={cn(
+              "mt-3 text-[10px] @2xl:text-[10.5px] font-medium tracking-[0.04em] uppercase",
+              isDark ? "text-zinc-400" : "text-zinc-500",
+            )}
+          >
+            CUSTOMER SATISFACTION
+          </div>
+
+          <div className="mt-2.5 flex items-center">
+            {ABOUT_AVATARS.map((avatar, index) => (
+              <img
+                key={avatar.src}
+                src={avatar.src}
+                alt={avatar.alt}
+                loading="lazy"
+                className={cn(
+                  "h-8 w-8 rounded-full object-cover ring-2",
+                  index > 0 && "-ml-2",
+                  isDark ? "ring-[#090B0C]" : "ring-white",
+                )}
+              />
+            ))}
+            <span
+              className={cn(
+                "-ml-2 flex h-8 w-8 items-center justify-center rounded-full ring-2 text-[10.5px] font-medium tabular-nums",
+                isDark
+                  ? "bg-white text-zinc-950 ring-[#090B0C]"
+                  : "bg-zinc-950 text-white ring-white",
+              )}
+            >
+              2+
+            </span>
+          </div>
+        </motion.div>
+
+        {/* Bottom Right: Two Square Images + Description & Learn More CTA */}
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.5, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+          className="@3xl:col-span-8 grid grid-cols-1 @md:grid-cols-12 gap-5 @3xl:gap-6 items-start"
+        >
+          <div className="@md:col-span-7 grid grid-cols-2 gap-3 @2xl:gap-4">
+            <div
+              className={cn(
+                "aspect-square overflow-hidden rounded-[18px] @2xl:rounded-[20px]",
+                isDark ? "bg-zinc-900" : "bg-zinc-100",
+              )}
+            >
+              <img
+                src="https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796263448/1-1796263444852.jpg"
+                alt="Sculptural glass sphere aesthetic"
+                loading="lazy"
+                className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+              />
+            </div>
+
+            <div
+              className={cn(
+                "aspect-square overflow-hidden rounded-[18px] @2xl:rounded-[20px]",
+                isDark ? "bg-zinc-900" : "bg-zinc-100",
+              )}
+            >
+              <img
+                src="https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796263496/2-1796263494327.jpg"
+                alt="Translucent ice arch aesthetic"
+                loading="lazy"
+                className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+              />
+            </div>
+          </div>
+
+          <div className="@md:col-span-5 flex flex-col justify-start pt-0.5">
+            <p
+              className={cn(
+                "m-0 text-[12.5px] @2xl:text-[13.5px] leading-[1.55]",
+                isDark ? "text-zinc-300" : "text-zinc-600",
+              )}
+            >
+              We&apos;re not just another agency—we&apos;re a design powerhouse
+              that cuts the excess and sharpens what truly matters.
+            </p>
+
+            <div className="mt-5">
+              <button
+                type="button"
+                className="group inline-flex items-center focus:outline-none"
+              >
+                <span
+                  className={cn(
+                    "inline-flex items-center justify-center rounded-full px-5 h-10 text-[12.5px] font-medium transition-colors",
+                    isDark
+                      ? "bg-white text-zinc-950 group-hover:bg-zinc-200"
+                      : "bg-zinc-950 text-white group-hover:bg-zinc-800",
+                  )}
+                >
+                  Learn More
+                </span>
+                <span
+                  className={cn(
+                    "-ml-1.5 inline-flex h-10 w-10 items-center justify-center rounded-full transition-all duration-300",
+                    isDark
+                      ? "bg-white text-zinc-950 group-hover:bg-zinc-200"
+                      : "bg-zinc-950 text-white group-hover:bg-zinc-800",
+                  )}
+                >
+                  <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </span>
+              </button>
+            </div>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
 function AnimoraExpandableDescription({
   text,
   isDark,
@@ -836,6 +1068,12 @@ function AnimoraHeroPreview({
 
       {/* Infinite Right-to-Left Partner Logo Marquee */}
       <AnimoraPartnerMarquee
+        isDark={isDark}
+        prefersReducedMotion={prefersReducedMotion}
+      />
+
+      {/* (01) ABOUT US Section */}
+      <AnimoraAboutSection
         isDark={isDark}
         prefersReducedMotion={prefersReducedMotion}
       />
