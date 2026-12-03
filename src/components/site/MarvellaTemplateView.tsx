@@ -13,6 +13,7 @@ import {
 } from "motion/react";
 import { ArrowRight, ArrowUpRight, Eye, Globe, Moon, Plus, Shirt, Sun } from "lucide-react";
 import { TemplatePage, type TemplatePreviewTab } from "@/components/site/TemplatePage";
+import { ArrowRightIcon, type ArrowRightIconHandle } from "@/components/ui/arrow-right-icon";
 import { dmSans, inter } from "@/assets/fonts";
 import { cn } from "@/lib/utils";
 
@@ -627,7 +628,7 @@ function MarvellaMomentsAndCategoriesSection({
                     delay: 0.25,
                     ease: [0.16, 1, 0.3, 1],
                   }}
-                  className="relative w-full"
+                  className="group relative w-full"
                 >
                   <div
                     style={{ clipPath: "url(#marvella-moments-center)" }}
@@ -648,6 +649,7 @@ function MarvellaMomentsAndCategoriesSection({
                     aria-label="Open moment details"
                     className={cn(
                       "absolute top-3 right-3 h-10 w-10 rounded-[12px] flex items-center justify-center shadow-[0_8px_20px_rgba(0,0,0,0.08)] cursor-pointer",
+                      "opacity-0 scale-75 pointer-events-none transition-all duration-300 group-hover:opacity-100 group-hover:scale-100 group-hover:pointer-events-auto focus-visible:opacity-100 focus-visible:scale-100 focus-visible:pointer-events-auto",
                       isDark
                         ? "bg-zinc-900 text-white border border-white/15"
                         : "bg-white text-zinc-950",
@@ -815,7 +817,7 @@ function MarvellaMomentsAndCategoriesSection({
                   delay: 0.25,
                   ease: [0.16, 1, 0.3, 1],
                 }}
-                className="relative w-full"
+                className="group relative w-full"
               >
                 <AnimatePresence mode="wait">
                   <motion.div
@@ -845,7 +847,8 @@ function MarvellaMomentsAndCategoriesSection({
                   onClick={handleNextSlide}
                   aria-label="Open moment details"
                   className={cn(
-                    "absolute top-3.5 right-3.5 h-12 w-12 rounded-[14px] flex items-center justify-center shadow-[0_8px_20px_rgba(0,0,0,0.08)] transition-transform hover:scale-105 cursor-pointer",
+                    "absolute top-3.5 right-3.5 h-12 w-12 rounded-[14px] flex items-center justify-center shadow-[0_8px_20px_rgba(0,0,0,0.08)] hover:scale-105 cursor-pointer",
+                    "opacity-0 scale-75 pointer-events-none transition-all duration-300 group-hover:opacity-100 group-hover:scale-100 group-hover:pointer-events-auto focus-visible:opacity-100 focus-visible:scale-100 focus-visible:pointer-events-auto",
                     isDark
                       ? "bg-zinc-900 text-white border border-white/15"
                       : "bg-white text-zinc-950",
@@ -2037,6 +2040,7 @@ function MarvellaCollectionsSection({
 }) {
   const [activeId, setActiveId] = useState("timeless-classics");
   const collectionsRef = useRef<HTMLElement>(null);
+  const arrowRefs = useRef<Record<string, ArrowRightIconHandle | null>>({});
   const [isExpanded, setIsExpanded] = useState(false);
 
   useEffect(() => {
@@ -2082,6 +2086,24 @@ function MarvellaCollectionsSection({
       window.removeEventListener("resize", updateScrollState);
     };
   }, []);
+
+  useEffect(() => {
+    if (prefersReducedMotion) return;
+
+    const triggerAll = () => {
+      Object.values(arrowRefs.current).forEach((handle) => {
+        handle?.startAnimation();
+      });
+    };
+
+    const initialTimer = window.setTimeout(triggerAll, 300);
+    const interval = window.setInterval(triggerAll, 1800);
+
+    return () => {
+      window.clearTimeout(initialTimer);
+      window.clearInterval(interval);
+    };
+  }, [activeId, prefersReducedMotion]);
 
   return (
     <section
@@ -2202,22 +2224,43 @@ function MarvellaCollectionsSection({
                   <button
                     type="button"
                     onClick={() => setActiveId(item.id)}
+                    onMouseEnter={() => arrowRefs.current[item.id]?.startAnimation()}
+                    onMouseLeave={() => arrowRefs.current[item.id]?.stopAnimation()}
                     aria-expanded={isActive}
                     className="w-full py-3.5 flex items-center justify-between gap-4 text-left cursor-pointer group"
                   >
                     <div className="flex items-center gap-3">
-                      {isActive && (
-                        <span
-                          className={cn(
-                            "h-8 w-8 rounded-full flex items-center justify-center shrink-0",
-                            isDark
-                              ? "bg-white text-zinc-950"
-                              : "bg-zinc-950 text-white",
-                          )}
-                        >
-                          <Globe className="h-4 w-4 stroke-[1.6]" />
-                        </span>
-                      )}
+                      <AnimatePresence>
+                        {isActive && (
+                          <motion.span
+                            key={`globe-bg-${item.id}`}
+                            initial={
+                              prefersReducedMotion
+                                ? false
+                                : { opacity: 0, scale: 0.35 }
+                            }
+                            animate={{ opacity: 1, scale: 1 }}
+                            exit={
+                              prefersReducedMotion
+                                ? { opacity: 0 }
+                                : { opacity: 0, scale: 0.35 }
+                            }
+                            transition={{
+                              duration: 0.95,
+                              ease: [0.16, 1, 0.3, 1],
+                            }}
+                            style={{ transformOrigin: "center center" }}
+                            className={cn(
+                              "h-8 w-8 rounded-full flex items-center justify-center shrink-0",
+                              isDark
+                                ? "bg-white text-zinc-950"
+                                : "bg-zinc-950 text-white",
+                            )}
+                          >
+                            <Globe className="h-4 w-4 stroke-[1.6]" />
+                          </motion.span>
+                        )}
+                      </AnimatePresence>
                       <div className="flex items-baseline gap-2">
                         <span
                           className={cn(
@@ -2242,7 +2285,12 @@ function MarvellaCollectionsSection({
                             : "border-zinc-300 text-zinc-700 group-hover:bg-zinc-100",
                         )}
                       >
-                        <ArrowRight className="h-3.5 w-3.5" />
+                        <ArrowRightIcon
+                          ref={(el) => {
+                            arrowRefs.current[item.id] = el;
+                          }}
+                          size={14}
+                        />
                       </span>
                     )}
                   </button>
