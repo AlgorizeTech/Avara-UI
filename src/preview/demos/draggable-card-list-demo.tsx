@@ -3,8 +3,10 @@ import DraggableCardList, { DraggableCardListProps } from "@/components/custom/d
 
 export default function DraggableCardListDemo(props: DraggableCardListProps) {
     return (
-        <div className="w-full min-h-[580px] sm:min-h-[620px] flex items-center justify-center p-4 bg-background overflow-hidden relative">
-            <DraggableCardList {...props} />
+        <div className="w-full">
+            <div className="mx-auto w-full max-w-4xl p-4 sm:p-6 md:p-8">
+                <DraggableCardList {...props} />
+            </div>
         </div>
     );
 }

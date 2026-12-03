@@ -184,7 +184,7 @@ export default function DateTimePicker() {
 
 **How it is built.** Native JavaScript `Date` math and `Intl.DateTimeFormat`, so no date library is needed; the only npm dependency is `lucide-react` for icons. The month grid sits in a fixed-height stage, so the card does not resize between 5- and 6-week months, and panels unfold on a spring that switches off under `prefers-reduced-motion`.
 
-**When to use it.** Use `DatePickerBlock` for single dates or date+time selection. For start-to-end date spans or priced booking calendars, use [Range Date Picker](https://avaraui.com/docs/nextjs/range-date-picker).
+**When to use it.** Use `DatePickerBlock` for single dates or date+time selection. For start-to-end date spans or priced booking calendars, use [Date Range Picker](https://avaraui.com/docs/nextjs/date-range-picker).
 
 ## For AI agents
 
@@ -195,7 +195,7 @@ export default function DateTimePicker() {
 
 **When not to use**
 
-- Start-to-end date ranges or priced hotel/flight calendars — use [Range Date Picker](https://avaraui.com/docs/nextjs/range-date-picker)
+- Start-to-end date ranges or priced hotel/flight calendars — use [Date Range Picker](https://avaraui.com/docs/nextjs/date-range-picker)
 - Full event scheduling dashboards — use [Calendar](https://avaraui.com/docs/nextjs/calendar)
 
 **Agent notes**
@@ -228,7 +228,7 @@ export default function DateTimePicker() {
 ## Works with other components
 
 - Pair `DatePickerBlock` with [Input](https://avaraui.com/docs/nextjs/input), [Select](https://avaraui.com/docs/nextjs/select), and [Form](https://avaraui.com/docs/nextjs/form).
-- Use [Range Date Picker](https://avaraui.com/docs/nextjs/range-date-picker) when users need both a start and end date.
+- Use [Date Range Picker](https://avaraui.com/docs/nextjs/date-range-picker) when users need both a start and end date.
 
 ## How do I enable time selection alongside the calendar?
 

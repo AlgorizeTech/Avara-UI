@@ -305,18 +305,24 @@
     "icon-only": "Copy Button — Icon only",
     "copy-field": "Copy Button — Copy field",
     "inset-button": "Copy Button — Inset button",
-    "in-a-code-block": "Copy Button — In a code block",
+    "snippet": "Copy Button — Snippet",
     "custom-labels-timing": "Copy Button — Custom labels & timing"
   },
-  "counter": {
-    "slide-countdown": "Counter — Slide countdown",
-    "stepper": "Counter — Stepper",
-    "outline-stepper": "Counter — Outline stepper",
-    "soft-stepper": "Counter — Soft stepper",
-    "vertical-stepper": "Counter — Vertical stepper",
-    "animated-ticker": "Counter — Animated ticker",
-    "circular-progress": "Counter — Circular progress",
-    "countdown": "Counter — Countdown"
+  "scale-picker": {
+    "scale-picker": "Scale Picker"
+  },
+  "countdown": {
+    "countdown-tray": "Countdown",
+    "slide-countdown": "Countdown — Slide countdown"
+  },
+  "quantity-stepper": {
+    "stepper": "Quantity Stepper — Stepper",
+    "soft-stepper": "Quantity Stepper — Soft stepper",
+    "card-stepper": "Quantity Stepper — Card stepper",
+    "vertical-stepper": "Quantity Stepper — Vertical stepper"
+  },
+  "circular-progress": {
+    "circular-progress": "Circular Progress"
   },
   "counter-section": {
     "1-cyber-hud-terminal-telemetry": "Counter Section — 1. Cyber HUD (Terminal & Telemetry)",
@@ -379,6 +385,14 @@
     "disable-past-dates": "Date Picker — Disable past dates",
     "date-time": "Date Picker — Date & time"
   },
+  "date-range-picker": {
+    "single-month-date-range-picker": "Date Range Picker — Single Month Date Range Picker",
+    "single-month-priced-date-range-picker": "Date Range Picker — Single Month Priced Date Range Picker",
+    "dual-month-date-range-picker": "Date Range Picker — Dual Month Date Range Picker",
+    "dual-month-priced-date-range-picker": "Date Range Picker — Dual Month Priced Date Range Picker",
+    "disable-past-dates": "Date Range Picker — Disable past dates",
+    "range-with-times": "Date Range Picker — Range with times"
+  },
   "design-components-folder": {
     "design-components-folder": "Design Components Folder"
   },
@@ -409,17 +423,17 @@
     "badges-active-app": "Dock — Badges & active app"
   },
   "draggable-card-list": {
-    "classic-card-list": "Draggable Card List — Classic Card List",
-    "modern-ambient-tint-card-list": "Draggable Card List — Modern Ambient Tint Card List"
+    "list": "Draggable Card List — List",
+    "cards": "Draggable Card List — Cards"
   },
   "draggable-card-list-motion": {
-    "classic-card-list": "Draggable Card List — Classic Card List",
-    "modern-ambient-tint-card-list": "Draggable Card List — Modern Ambient Tint Card List"
+    "list": "Draggable Card List — List",
+    "cards": "Draggable Card List — Cards"
   },
   "drawer": {
-    "drawer": "Drawer",
+    "side-panel": "Drawer — Side panel",
     "bottom-sheet": "Drawer — Bottom sheet",
-    "open-on-mount": "Drawer — Open on mount"
+    "navigation-menu": "Drawer — Navigation menu"
   },
   "email": {
     "email-dashboard": "Email — Email dashboard",
@@ -435,13 +449,9 @@
     "prismatic-aurora-glass": "Error — Prismatic Aurora Glass"
   },
   "falling-tags": {
-    "interactive-physics-arena": "Falling Tags — Interactive physics arena",
-    "colorful": "Falling Tags — Colorful",
-    "glass": "Falling Tags — Glass",
-    "neon": "Falling Tags — Neon",
-    "pastel": "Falling Tags — Pastel",
-    "monochrome": "Falling Tags — Monochrome",
-    "black-and-white": "Falling Tags — Black and white"
+    "soft": "Falling Tags — Soft",
+    "tinted": "Falling Tags — Tinted",
+    "solid": "Falling Tags — Solid"
   },
   "faq-section": {
     "1-homepage-faq-section": "Faq Section — 1. Homepage FAQ Section",
@@ -449,17 +459,9 @@
   },
   "upload": {
     "dropzone": "Upload — Dropzone",
-    "upload-states": "Upload — Upload states"
-  },
-  "input": {
-    "simple-file-input": "Input — Simple file input",
-    "password-strength": "Input — Password Strength",
-    "input": "Input",
-    "filled": "Input — Filled",
-    "underlined": "Input — Underlined",
-    "password": "Input — Password",
-    "autocomplete": "Input — Autocomplete",
-    "input-pill": "Input — Pill badge"
+    "upload-queue": "Upload — Upload queue",
+    "inline": "Upload — Inline",
+    "photo": "Upload — Photo"
   },
   "folder": {
     "folder-drop-target": "Folder — Folder drop target",
@@ -494,10 +496,8 @@
     "incident-monitor": "Maps — Incident Monitor"
   },
   "floating-contact-button": {
-    "floating-contact-button": "Floating Contact Button",
-    "bottom-left": "Floating Contact Button — Bottom left",
-    "collapsed": "Floating Contact Button — Collapsed",
-    "branded-header": "Floating Contact Button — Branded header"
+    "chat": "Floating Contact Button — Chat",
+    "contact-menu": "Floating Contact Button — Contact menu"
   },
   "flow-gallery": {
     "top-left-to-bottom-right-flow-stream": "Flow Gallery — Top-Left to Bottom-Right Flow Stream",
@@ -523,8 +523,9 @@
     "quantum-particle-beam-lines-footer": "Footer — Quantum Particle Beam Lines Footer"
   },
   "form": {
-    "react-hook-form-zod": "Form — React Hook Form + Zod",
-    "submitting": "Form — Submitting"
+    "sign-up": "Form — Sign up",
+    "contact": "Form — Contact",
+    "multi-step": "Form — Multi-step"
   },
   "gallery": {
     "orbit-gallery": "Gallery — Orbit Gallery",
@@ -554,16 +555,9 @@
   "guest-morph-motion": {
     "guest-morph": "Guest Morph"
   },
-  "half-stars": {
-    "full-stars": "Half Stars — Full stars",
-    "half-stars": "Half Stars",
-    "continuous-fractions": "Half Stars — Continuous fractions",
-    "custom-scale-and-colors": "Half Stars — Custom scale and colors"
-  },
   "heart-signal": {
-    "real-time-ekg-waveform-monitor": "Heart Signal — Real-time EKG Waveform Monitor",
-    "anatomical-cardiac-heart-sweep": "Heart Signal — Anatomical Cardiac Heart Sweep",
-    "fluid-cardiac-wave-visualizer": "Heart Signal — Fluid Cardiac Wave Visualizer"
+    "vitals-monitor": "Heart Signal — Vitals monitor",
+    "compact-strip": "Heart Signal — Compact strip"
   },
   "honeycomb-hero": {
     "wander-the-fjords": "Honeycomb Hero — Wander the fjords"
@@ -644,6 +638,15 @@
     "orbital-mesh": "Infrastructure Topology — Orbital Mesh",
     "pulse-pipeline": "Infrastructure Topology — Pulse Pipeline"
   },
+  "input": {
+    "password-strength": "Input — Password Strength",
+    "input": "Input",
+    "filled": "Input — Filled",
+    "underlined": "Input — Underlined",
+    "password": "Input — Password",
+    "autocomplete": "Input — Autocomplete",
+    "input-pill": "Input — Pill badge"
+  },
   "invoice": {
     "default-dashboard-invoice": "Invoice — Default Dashboard Invoice",
     "asymmetric-split": "Invoice — Asymmetric Split",
@@ -654,6 +657,12 @@
   "item": {
     "item": "Item",
     "card": "Item — Card"
+  },
+  "kanban-board": {
+    "board": "Kanban Board — Board"
+  },
+  "kanban-board-motion": {
+    "board": "Kanban Board — Board"
   },
   "kbd": {
     "kbd": "Kbd",
@@ -848,14 +857,6 @@
     "with-icons": "Radio Button — With Icons",
     "with-ripple": "Radio Button — With Ripple"
   },
-  "range-date-picker": {
-    "single-month-range-date-picker": "Range Date Picker — Single Month Range Date Picker",
-    "single-month-priced-range-date-picker": "Range Date Picker — Single Month Priced Range Date Picker",
-    "dual-month-range-date-picker": "Range Date Picker — Dual Month Range Date Picker",
-    "dual-month-priced-range-date-picker": "Range Date Picker — Dual Month Priced Range Date Picker",
-    "disable-past-dates": "Range Date Picker — Disable past dates",
-    "range-with-times": "Range Date Picker — Range with times"
-  },
   "resizable": {
     "resizable-layout": "Resizable — Resizable layout",
     "horizontal-split": "Resizable — Horizontal split",
@@ -978,6 +979,11 @@
   "split-stepper": {
     "split-stepper": "Split Stepper",
     "sticky-on-the-left": "Split Stepper — Sticky on the left"
+  },
+  "star-rating": {
+    "rating-picker": "Star Rating — Rating picker",
+    "rating-chip": "Star Rating — Rating chip",
+    "rating-summary": "Star Rating — Rating summary"
   },
   "stepper": {
     "stepper": "Stepper"

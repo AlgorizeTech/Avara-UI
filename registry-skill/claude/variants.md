@@ -73,7 +73,7 @@ Install the chosen variant's own `install` command from the index. Several looks
 - `navbar`: 7 variants. All live: https://avaraui.com/view/navbar
 - `pricing`: 12 variants. All live: https://avaraui.com/view/pricing
 - `scroll-stack`: 6 variants. All live: https://avaraui.com/view/scroll-stack
-- `file-upload`: 3 variants. All live: https://avaraui.com/view/file-upload
+- `file-upload`: 5 variants. All live: https://avaraui.com/view/file-upload
 - `video-player`: 4 variants. All live: https://avaraui.com/view/video-player
 - `audio-player`: 3 variants. All live: https://avaraui.com/view/audio-player
 - `auth-forms`: 13 variants. All live: https://avaraui.com/view/auth-forms
@@ -105,7 +105,11 @@ Install the chosen variant's own `install` command from the index. Several looks
 - `ai-chat`: 5 variants. All live: https://avaraui.com/view/ai-chat
 - `data-maps`: 2 variants. All live: https://avaraui.com/view/data-maps
 - `draggable-card-list`: 2 variants. All live: https://avaraui.com/view/draggable-card-list
-- `heart-signal`: 3 variants. All live: https://avaraui.com/view/heart-signal
+- `kanban-board`: 1 variants. All live: https://avaraui.com/view/kanban-board
+- `drawer`: 3 variants. All live: https://avaraui.com/view/drawer
+- `floating-contact-button`: 2 variants. All live: https://avaraui.com/view/floating-contact-button
+- `star-rating`: 3 variants. All live: https://avaraui.com/view/star-rating
+- `heart-signal`: 2 variants. All live: https://avaraui.com/view/heart-signal
 - `image-viewer`: 4 variants. All live: https://avaraui.com/view/image-viewer
 - `input`: 5 variants. All live: https://avaraui.com/view/input
 - `invoice`: 3 variants. All live: https://avaraui.com/view/invoice
@@ -113,7 +117,7 @@ Install the chosen variant's own `install` command from the index. Several looks
 - `fleet-tracker`: 11 variants. All live: https://avaraui.com/view/fleet-tracker
 - `modern-scroll-stack`: 2 variants. All live: https://avaraui.com/view/modern-scroll-stack
 - `particle-canvas`: 2 variants. All live: https://avaraui.com/view/particle-canvas
-- `range-date-picker`: 4 variants. All live: https://avaraui.com/view/range-date-picker
+- `date-range-picker`: 4 variants. All live: https://avaraui.com/view/date-range-picker
 - `scroll-area`: 3 variants. All live: https://avaraui.com/view/scroll-area
 - `split-flap`: 2 variants. All live: https://avaraui.com/view/split-flap
 - `terminal`: 3 variants. All live: https://avaraui.com/view/terminal
@@ -137,6 +141,6 @@ Install the chosen variant's own `install` command from the index. Several looks
 - `profile-card`: 2 variants. All live: https://avaraui.com/view/profile-card
 - `radio-button`: 11 variants. All live: https://avaraui.com/view/radio-button
 - `secure-envelope`: 4 variants. All live: https://avaraui.com/view/secure-envelope
-- `falling-tags`: 7 variants. All live: https://avaraui.com/view/falling-tags
+- `falling-tags`: 3 variants. All live: https://avaraui.com/view/falling-tags
 
 An index entry with `choose: true` is the authority: it lists every variant and its live link.

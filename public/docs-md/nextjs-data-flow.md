@@ -8,7 +8,7 @@ url: https://avaraui.com/docs/nextjs/data-flow
 
 A section that shows where the data comes from and what comes out: source cards on the left feed one node in the middle, which fans out to result cards on the right. The connectors are real curves measured from the cards, so they hold at any width. When the section scrolls into view they draw themselves in, and a dash keeps moving along every line.
 
-`DataFlow` is built on [Flowchart](https://avaraui.com/docs/nextjs/flowchart) and [Apple Select](https://avaraui.com/docs/nextjs/apple-select), which install alongside. Every card is a named part — `Source`, `Core`, `Output` — so the content is entirely yours. The example fills its output cards with [Half Stars](https://avaraui.com/docs/nextjs/half-stars) and [Button](https://avaraui.com/docs/nextjs/button), which you add as you need them.
+`DataFlow` is built on [Flowchart](https://avaraui.com/docs/nextjs/flowchart) and [Apple Select](https://avaraui.com/docs/nextjs/apple-select), which install alongside. Every card is a named part — `Source`, `Core`, `Output` — so the content is entirely yours. The example fills its output cards with [Star Rating](https://avaraui.com/docs/nextjs/star-rating) and [Button](https://avaraui.com/docs/nextjs/button), which you add as you need them.
 
 ## Installation
 
@@ -40,7 +40,7 @@ Three columns on desktop with curves drawn between them; below that the columns 
 import { ArrowUpRight, Download } from "lucide-react";
 import Button from "@/components/custom/blocks/Button";
 import { DataFlow } from "@/components/custom/blocks/DataFlowBlock";
-import { HalfStars } from "@/components/custom/blocks/HalfStarsBlock";
+import { StarRating } from "@/components/custom/blocks/StarRatingBlock";
 import { AppStoreIcon, CapterraIcon, G2Icon, GooglePlayIcon, RedditIcon, UpworkIcon } from "@/components/custom/blocks/Icons";
 
 const APP_STORES = [
@@ -87,7 +87,7 @@ export default function Intelligence() {
       <DataFlow.Output title="Raw Customer Reviews" badge="1M+ read">
         <DataFlow.Row className="flex-col items-stretch gap-1.5">
           <span className="flex items-center justify-between">
-            <HalfStars rating={2} size={10} showText={false} activeColor="text-primary" />
+            <StarRating rating={2} size={10} showText={false} activeColor="text-primary" />
             <a href="/reviews/1" className="inline-flex items-center gap-0.5 text-[10px]">
               Open on G2 <ArrowUpRight size={10} />
             </a>
@@ -114,7 +114,7 @@ Each curve is a `FlowConnection` from [Flowchart](https://avaraui.com/docs/nextj
 
 ## Features
 
-Flowchart draws the connectors and Apple Select picks out the intro's phrases; both install with this item. The example's output cards use Half Stars and Button — add whichever pieces your own cards need.
+Flowchart draws the connectors and Apple Select picks out the intro's phrases; both install with this item. The example's output cards use Star Rating and Button — add whichever pieces your own cards need.
 
 A single timeline plays when the section first appears: sources, lines, core, lines, outputs. After that the only motion is the dash travelling along each line — and it holds still under prefers-reduced-motion.
 

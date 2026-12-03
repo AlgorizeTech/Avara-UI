@@ -15,7 +15,7 @@ import Button from "./Button";
 import { InputBlock } from "./InputBlock";
 import { AvatarStack } from "./AvatarStackBlock";
 import { CopyButton } from "./CopyButtonBlock";
-import { CounterBlock } from "./CounterBlock";
+import { Countdown as CountdownTiles } from "./CountdownBlock";
 import { Progress } from "./ProgressBlock";
 import { useCountUp } from "./progress-hooks";
 
@@ -137,7 +137,7 @@ function Countdown({ date, label = "Launching in", doneLabel = "Now live", class
   return (
     <Reveal className="mb-8">
       <div className={cn("flex flex-col items-center", className)} {...props}>
-        <CounterBlock type="countdown" variant="slide" color="inherit" targetDate={date} label={label} doneLabel={doneLabel} />
+        <CountdownTiles variant="slide" color="inherit" targetDate={date} label={label} doneLabel={doneLabel} />
       </div>
     </Reveal>
   );

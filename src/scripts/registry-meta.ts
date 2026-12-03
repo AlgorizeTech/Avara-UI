@@ -272,11 +272,11 @@ export const META: Record<string, ItemMeta> = {
     categories: ["data-display", "commerce"],
     docs: "Supports variant=('standard' | 'compact' | 'horizontal'), title, price, colors, badge, rating, onAddToCart, onBuyNow, and onQuickView.",
   },
-  "range-date-picker": {
+  "date-range-picker": {
     description:
-      "An interactive Range Date Picker featuring single month, dual-month, and rate-priced calendar layouts with customizable theme colors.",
+      "An interactive Date Range Picker featuring single month, dual-month, and rate-priced calendar layouts with customizable theme colors.",
     categories: ["forms", "utilities"],
-    docs: "Named export: RangeDatePicker. Supports variant=('single' | 'dual' | 'priced-single' | 'priced-dual'), getPrice, color, value={from, to}, onChange, disablePast / minDate / maxDate. `showTime` adds Start / End time columns: the card opens as a bare calendar (empty when uncontrolled) and a time rail unfolds beside it on the first pick — under it when narrow — and folds away on Clear; `timeFormat` (12h | 24h) and `minuteStep` tune the columns. Installs time-picker alongside.",
+    docs: "Named export: DateRangePicker. Supports variant=('single' | 'dual' | 'priced-single' | 'priced-dual'), getPrice, color, value={from, to}, onChange, disablePast / minDate / maxDate. `showTime` adds Start / End time columns: the card opens as a bare calendar (empty when uncontrolled) and a time rail unfolds beside it on the first pick — under it when narrow — and folds away on Clear; `timeFormat` (12h | 24h) and `minuteStep` tune the columns. Installs time-picker alongside.",
   },
   "otp-input": {
     description:
@@ -300,13 +300,13 @@ export const META: Record<string, ItemMeta> = {
     description:
       "A clipboard button that confirms the copy in place — the icon pops to a check and the label swaps to \"Copied!\" — plus a read-only Copy Field for links, tokens and commands. Use it anywhere a value needs to be copied without a toast.",
     categories: ["actions", "forms"],
-    docs: "Named exports: CopyButton, CopyField; the useCopyToClipboard hook is exported from copy-button-hooks.ts, which installs alongside. `value` is the text copied; `label` / `copiedLabel` / `errorLabel` set the three states, `timeout` how long the confirmation lingers, `iconOnly` drops the label. Variants are solid | soft | outline | ghost, sizes sm | md | lg, `color` a preset or hex. CopyField wraps a read-only input with the button beside it (or `inset` inside it) and forwards `buttonProps`. Falls back to execCommand where the Clipboard API is unavailable.",
+    docs: "Named exports: CopyButton, CopyField, CopySnippet; the useCopyToClipboard hook is exported from copy-button-hooks.ts, which installs alongside. `value` is the text copied; `label` / `copiedLabel` / `errorLabel` set the three states, `timeout` how long the confirmation lingers, `iconOnly` drops the label. Variants are solid | soft | chip | outline | ghost (chip: white pill, icon in its own well that fills on copy), sizes sm | md | lg, `color` a preset or hex. CopySnippet shows a command or a few lines in a tray (`value`, `title`, `prompt`). CopyField wraps a read-only input with the button beside it (or `inset` inside it) and forwards `buttonProps`. Falls back to execCommand where the Clipboard API is unavailable.",
   },
   "time-picker": {
     description:
       "Scrollable hour / minute / AM-PM columns for choosing a time of day, with themed selection and disabled ranges. The building block behind the date pickers' time mode.",
     categories: ["dates", "forms"],
-    docs: "Named export: TimePicker. The setTime, roundToStep and formatTime helpers live in time-picker-utils.ts, which installs alongside. `value` is a Date whose day is preserved on change; `format` is 12h | 24h, `minuteStep` sets granularity, and `minTime` / `maxTime` disable times outside a window on that day. Used by `date-picker` and `range-date-picker` when `showTime` is on.",
+    docs: "Named export: TimePicker. The setTime, roundToStep and formatTime helpers live in time-picker-utils.ts, which installs alongside. `value` is a Date whose day is preserved on change; `format` is 12h | 24h, `minuteStep` sets granularity, and `minTime` / `maxTime` disable times outside a window on that day. Used by `date-picker` and `date-range-picker` when `showTime` is on.",
   },
   "selection-frame": {
     description:
@@ -355,9 +355,9 @@ export const META: Record<string, ItemMeta> = {
   form: {
     usageDependencies: ["input"],
     description:
-      "Form scaffolding — wrapper, field, error and submit — with a shared color theme and a glitch error variant. Use it to keep field spacing and validation styling consistent across a form.",
+      "Form parts on a soft tray: fields in gray wells, errors that make room, a sliding choice control, multi-step progress and a success state. Use it to keep spacing and validation consistent across a form.",
     categories: ["forms"],
-    docs: "Named exports: FormWrapper, FormField, FormError, FormSubmit, getThemeStyles (from form-theme.ts, which installs alongside). Layout and styling only — bring your own state, via react-hook-form or otherwise. FormSubmit takes `isSubmitting` to render its pending state.",
+    docs: "Named exports: FormWrapper, FormField, FormError, FormInput, FormTextarea, FormChoices, FormSubmit, FormProgress, FormStep, FormSuccess. Layout, styling and motion only: bring your own state, via react-hook-form or otherwise (FormInput and FormTextarea forward the ref). FormField links its label, hint and error to its single child with id and aria attributes. FormSubmit takes `isSubmitting` and `loadingLabel`. FormStep blurs its children in when its key changes.",
   },
   "date-picker": {
     description:
@@ -391,21 +391,21 @@ export const META: Record<string, ItemMeta> = {
   },
   upload: {
     description:
-      "A drag-and-drop file dropzone with per-file progress, previews, retry and time-remaining. Use it for multi-file uploads where users need to watch each file land.",
+      "A drag-and-drop dropzone in three designs (card, one-line row, single image) and an upload queue with per-file progress, retry and remove. Use it for attachments and media uploads.",
     categories: ["forms", "feedback"],
-    docs: "Named exports: Dropzone, UploadItem, formatBytes, formatTimeLeft. Dropzone handles the drop target and reports via `onFilesDrop`; render an UploadItem per file and drive its `status` and `progress` yourself. No transport is included — wire it to your own upload call.",
+    docs: "Named exports: Dropzone, UploadItem, formatBytes, formatTimeLeft. Dropzone takes `variant` (tray | inline | photo), `accept`, `maxSize` (MB, helper text only), `multiple`, `heading`, `hint` and `onClear` (photo) and reports files through `onFilesDrop`; it is focusable and opens the picker on Enter or Space. Render an UploadItem per file and drive its `status` and `progress` yourself; it calls `onRemove(id)` after its exit has played. No transport is included: wire it to your own upload call.",
   },
-  "half-stars": {
+  "star-rating": {
     description:
-      "A star rating supporting half-star precision, in read-only or interactive mode. Use it for reviews and any score shown out of five.",
+      "Star ratings: a half-star picker card with a note, a review breakdown with a bar per level, a compact score pill and the StarRating row they are built from.",
     categories: ["forms", "data-display"],
-    docs: "Named export: HalfStars. Set `interactive` to let users pick a rating and `allowHalf` for half-star steps. `onHoverChange` fires during hover so you can preview the value before commit. Leave `interactive` off to render a static score.",
+    docs: "Named exports: StarRating, RatingPicker, RatingSummary, RatingChip. StarRating fills stars to any decimal (`rating`, `maxStars`, `size`, `activeColor` / `inactiveColor` as text classes); with `interactive` it is a keyboard slider (`step` or `allowHalf`, `onRatingChange`, `onHoverChange`). RatingPicker holds its own value (`title`, `labels`, `allowHalf`, `withComment`, `onChange`, `onSubmit({ rating, comment })`). RatingSummary takes `rating` and `distribution` (counts, five stars first). RatingChip takes `rating`, `count`, `label`.",
   },
   "heart-signal": {
     description:
-      "A slow, ultra-smooth cardiac heart signal waveform component with 2 visual variants (realtime EKG line trace and fluid multi-lead cardiac wave).",
+      "A heart-rate readout in two designs: a vitals card with a live ECG trace and a compact strip that opens into it. Use it for health and fitness dashboards.",
     categories: ["data-display", "media"],
-    docs: "Named export: HeartSignal. Supports 2 smooth variants (ecg-line and cardiac-wave), live BPM telemetry badge, speed control, and active theme color integration.",
+    docs: "Named export: HeartSignal. `variant` is monitor | strip; `bpm` is the rate you supply (it does not read a sensor), `live` lets the reading drift a few beats, `label` titles the monitor and `showStats` toggles its min, average and max. The strip opens into the monitor on press. Canvas trace that pauses off screen; honours reduced motion.",
   },
   "squircle-carousel": {
     description:
@@ -684,20 +684,20 @@ export const META: Record<string, ItemMeta> = {
     description:
       "A six-card marketing bento on black: a hero with a live chat, a case-studies laptop, a headline, figures that scroll up, the plans on a phone, and a team strip that scrolls left. Use it as the showcase section of an agency or services landing page.",
     categories: ["marketing", "layout"],
-    docs: "Named export: BentoShowcase, with parts Card, Hero, CaseStudies, Headline, Stats, Phone and Team. Composed from the marquee, chat-bubble, half-stars, mobile-mockup and button items, which install alongside it. Headlines are children — wrap the display phrase in <em> for the serif italic; `Card` takes a `tone` and grid placement via className.",
+    docs: "Named export: BentoShowcase, with parts Card, Hero, CaseStudies, Headline, Stats, Phone and Team. Composed from the marquee, chat-bubble, star-rating, mobile-mockup and button items, which install alongside it. Headlines are children — wrap the display phrase in <em> for the serif italic; `Card` takes a `tone` and grid placement via className.",
   },
   "book-appointment": {
     description:
       "A practitioner's page that ends in an appointment: portrait and contact, scores as stars, two small charts, and a booking panel — glass or solid. Use it for clinics, salons, consultations.",
     categories: ["forms", "marketing"],
-    docs: "Named export: BookAppointment. Composed from the booking-card, glass-panel, half-stars and chart items, which install alongside it. Pass `practitioner`, `slotGroups` and `onBook`; `scores`, `visitReasons` and `activities` fill the stars, donut and bar; `variant` switches glass to solid.",
+    docs: "Named export: BookAppointment. Composed from the booking-card, glass-panel, star-rating and chart items, which install alongside it. Pass `practitioner`, `slotGroups` and `onBook`; `scores`, `visitReasons` and `activities` fill the stars, donut and bar; `variant` switches glass to solid.",
   },
   "data-flow": {
-    usageDependencies: ["button", "half-stars", "icons"],
+    usageDependencies: ["button", "star-rating", "icons"],
     description:
       "A sources → core → outputs section: platform cards on the left feed one node in the middle, which fans out to result cards on the right, with curved connectors that draw in on first view and then carry a moving dash. Use it to explain a pipeline, an integration, or where an AI product's data comes from.",
     categories: ["marketing", "data-display"],
-    docs: "Named export: DataFlow, with parts Source, Core, Output, Pill, Tag and Row. Composed from the flowchart and apple-select items, which install alongside it (`intro` + `highlights` render through AppleSelect); the docs example also uses half-stars and button inside its output cards. Connectors are measured from the cards at runtime (ResizeObserver), hidden below lg; `reveal` is in-view or immediate; `accent` pins the dash colour, otherwise it follows --primary. Wrap intro phrases in <mark> for black pills.",
+    docs: "Named export: DataFlow, with parts Source, Core, Output, Pill, Tag and Row. Composed from the flowchart and apple-select items, which install alongside it (`intro` + `highlights` render through AppleSelect); the docs example also uses star-rating and button inside its output cards. Connectors are measured from the cards at runtime (ResizeObserver), hidden below lg; `reveal` is in-view or immediate; `accent` pins the dash colour, otherwise it follows --primary. Wrap intro phrases in <mark> for black pills.",
   },
   "platform-grid": {
     usageDependencies: ["icons"],
@@ -710,7 +710,7 @@ export const META: Record<string, ItemMeta> = {
     description:
       "A product hero on a soft grey ground: a headline that rises in word by word, one line and one call to action, then a bento of frosted cards — integrations, two figures that count up, two portraits and a team card with faces scattered over it. Use it as the opening section of a SaaS or AI product site.",
     categories: ["marketing", "layout"],
-    docs: "Named export: SupportHero, with parts Card, Integrations, Stat, Photo and Team. Composed from the glass-panel, text-animation, counter and button items, which install alongside it. Cards land in one staggered pass after the headline (`reveal` in-view or immediate); Stats count up when on screen; hover lifts cards, zooms portraits and drifts the faces. `cta` takes a label plus `onClick` or `href`.",
+    docs: "Named export: SupportHero, with parts Card, Integrations, Stat, Photo and Team. Composed from the glass-panel, text-animation and button items, which install alongside it. Cards land in one staggered pass after the headline (`reveal` in-view or immediate); Stats count up when on screen; hover lifts cards, zooms portraits and drifts the faces. `cta` takes a label plus `onClick` or `href`.",
   },
   "circular-text": {
     description:
@@ -735,7 +735,7 @@ export const META: Record<string, ItemMeta> = {
       "A landing hero for a component library: a headline that blurs in word by word and keeps one word turning, a lead, an install command that names whichever card a camera has just landed on, two actions, a line of trust and the tools it is built with in batches — centred between two walls of screenshots that never end, one camera resting high and the other low, or on the left of a single wall.",
     categories: ["marketing", "layout"],
     usageDependencies: ["tech-stack", "icons"],
-    docs: "Named export: ComponentWall (plus the ComponentWallItem type). Composed from the image-wall, text-animation, copy-button, avatar-stack and half-stars items, which install alongside it, and takes a tech-stack in its `stack` slot. Pass `badge` ({ label, href? }), `heading` (a string, revealed word by word; write `{word}` where `headingWords` take turns every `wordInterval` ms, and name one word in `accent` for the primary colour), `description` (a string or inline JSX — it renders inside a <p>), `install` ({ command } — write `{item}` where the focused card's `slug` goes, e.g. `npx shadcn@latest add " + REGISTRY_NAMESPACE + "/{item}`), `primaryAction`/`secondaryAction` ({ label, href, icon? }), `trust` ({ text, avatars?, rating? }), `items` ({ title, image, slug? }[] — every screenshot sits in the same 493:332 frame; slug defaults to the title in kebab-case) and `stack` (a node — a <TechStack> of <TechStackGroup>s of <TechStackTool name icon />: the tools over the lower wall on desktop and under the band on phones; in the centred layout it closes the copy column, where the compact variant fits). `columns`, `interval` (ms the camera rests; 0 holds still), `order` (serial | shuffle), `zoom`, `intro` (ms the camera drifts with nothing in focus while the copy arrives; default 1800) and `onFocus` pass straight to the wall; `layout` is split (copy left, wall right), center (copy between two walls — the left camera resting high, the right low, taking turns, the second wall dealing the same items from halfway through; the tools sit under the copy; zoom defaults to 0.9; below lg a single band of every card sits between the copy and the tools), or center-background (`persistentBackground`); `showMobileWall` (boolean, default true: set to false to completely hide wall animations on small screens <lg across all layouts); `linkComponent` takes next/link. The headline uses your theme's font-serif, the command font-mono; colours are theme tokens.",
+    docs: "Named export: ComponentWall (plus the ComponentWallItem type). Composed from the image-wall, text-animation, copy-button, avatar-stack and star-rating items, which install alongside it, and takes a tech-stack in its `stack` slot. Pass `badge` ({ label, href? }), `heading` (a string, revealed word by word; write `{word}` where `headingWords` take turns every `wordInterval` ms, and name one word in `accent` for the primary colour), `description` (a string or inline JSX — it renders inside a <p>), `install` ({ command } — write `{item}` where the focused card's `slug` goes, e.g. `npx shadcn@latest add " + REGISTRY_NAMESPACE + "/{item}`), `primaryAction`/`secondaryAction` ({ label, href, icon? }), `trust` ({ text, avatars?, rating? }), `items` ({ title, image, slug? }[] — every screenshot sits in the same 493:332 frame; slug defaults to the title in kebab-case) and `stack` (a node — a <TechStack> of <TechStackGroup>s of <TechStackTool name icon />: the tools over the lower wall on desktop and under the band on phones; in the centred layout it closes the copy column, where the compact variant fits). `columns`, `interval` (ms the camera rests; 0 holds still), `order` (serial | shuffle), `zoom`, `intro` (ms the camera drifts with nothing in focus while the copy arrives; default 1800) and `onFocus` pass straight to the wall; `layout` is split (copy left, wall right), center (copy between two walls — the left camera resting high, the right low, taking turns, the second wall dealing the same items from halfway through; the tools sit under the copy; zoom defaults to 0.9; below lg a single band of every card sits between the copy and the tools), or center-background (`persistentBackground`); `showMobileWall` (boolean, default true: set to false to completely hide wall animations on small screens <lg across all layouts); `linkComponent` takes next/link. The headline uses your theme's font-serif, the command font-mono; colours are theme tokens.",
   },
   "portfolio-showcase": {
     description:
@@ -812,7 +812,7 @@ export const META: Record<string, ItemMeta> = {
     description:
       "A pre-launch sign-up in three layouts: a compact card, a brand mark with a live countdown over the form, or a pill on a soft ground with the faces already in and a bar of the spots claimed. The form becomes the reader's place in line — a number that counts up, and an invite link to copy — when your promise resolves.",
     categories: ["marketing", "forms"],
-    docs: "Named export: Waitlist, with parts Mark, Countdown, Heading, Intro, Form, Proof and Spots. Composed from the counter, input, button, avatar-stack, progress and copy-button items, which install alongside it. `variant` is card | launch | queue, each styled for light and dark mode; `Countdown` takes a `date` and is the counter's slide countdown; `Form` takes `onJoin(email)` — resolve a number to show it as the place in line, throw an Error to show its message — plus `action`, `shareUrl`, `note` and the success copy; `Spots` takes `claimed` and `total`; `accent` pins the colour; `reveal` is in-view or immediate.",
+    docs: "Named export: Waitlist, with parts Mark, Countdown, Heading, Intro, Form, Proof and Spots. Composed from the countdown, input, button, avatar-stack, progress and copy-button items, which install alongside it. `variant` is card | launch | queue, each styled for light and dark mode; `Countdown` takes a `date` and is the countdown item's slide variant; `Form` takes `onJoin(email)` — resolve a number to show it as the place in line, throw an Error to show its message — plus `action`, `shareUrl`, `note` and the success copy; `Spots` takes `claimed` and `total`; `accent` pins the colour; `reveal` is in-view or immediate.",
   },
   "glass-panel": {
     description:
@@ -932,9 +932,9 @@ export const META: Record<string, ItemMeta> = {
   },
   drawer: {
     description:
-      "A panel that slides in from any screen edge, with overlay and GSAP easing. Use it for mobile navigation, filters and detail panels.",
+      "A panel that floats in from any screen edge over a soft veil: side panels, menus and a bottom sheet with a drag handle. Use it for navigation, notifications, filters and share sheets.",
     categories: ["overlays"],
-    docs: "Named exports: Drawer, DrawerOverlay, DrawerContent, DrawerHeader, DrawerTitle, DrawerDescription, DrawerFooter. `side` chooses the entry edge. Controlled via `open` and `onOpenChange`. Note it also exports a local `Button` used by its demo — import your own for real use.",
+    docs: "Named exports: Drawer, DrawerOverlay, DrawerContent, DrawerHeader, DrawerTitle, DrawerDescription, DrawerClose, DrawerBody, DrawerFooter, DrawerSection, DrawerItem, Button. `side` chooses the edge (top | right | bottom | left; bottom adds a drag handle that dismisses on a pull or flick). Controlled via `open` and `onOpenChange`. A modal dialog: focus moves in and is trapped, Escape closes, focus returns. DrawerSection groups DrawerItem rows with a sliding highlight. Button is a local pill for the footer; import your own for real use.",
   },
   popover: {
     description:
@@ -1070,9 +1070,9 @@ export const META: Record<string, ItemMeta> = {
   },
   "floating-contact-button": {
     description:
-      "A floating support bubble that expands into a chat panel, with state persisted to localStorage. Use it for live chat and contact widgets on marketing sites.",
+      "A floating contact launcher that opens a chat panel with quick replies or a menu of contact channels. Use it for support and sales entry points on marketing sites.",
     categories: ["communication", "marketing"],
-    docs: "Named export: FloatingContactButtonBlock. `position` is bottom-right | bottom-left; `containerMode` fixed pins it to the viewport while absolute scopes it to a parent. Open state survives reloads via `localStorageKey`. Messages are local — connect your own backend.",
+    docs: "Named export: FloatingContactButtonBlock. `variant` is chat | menu; `position` is bottom-right | bottom-left; `containerMode` fixed pins it to the viewport while absolute scopes it to a parent. Chat takes `initialMessages`, `suggestions`, `autoReply` (or false) and `onSendMessage`; menu takes `channels` ({ id, label, description, icon, href, onSelect }). `title`, `subtitle`, `avatarUrl`, `team` and `launcherLabel` brand it. Messages are local: connect your own backend. Colours follow the theme's primary.",
   },
   "theme-switcher": {
     description:
@@ -1115,7 +1115,7 @@ export const META: Record<string, ItemMeta> = {
     description:
       "A number that counts up when it scrolls into view, then counts from where it is to each new value. Use it for totals, balances and statistics that change.",
     categories: ["data-display", "typography"],
-    docs: "Named export: AnimatedNumber. `value` is the target; `format` turns the running number into text (a currency string, say) and defaults to toLocaleString; `duration` is in seconds. Screen readers get the final value, not the count. GSAP build; honours prefers-reduced-motion. For a stat card with a label, use `counter`.",
+    docs: "Named export: AnimatedNumber. `value` is the target; `format` turns the running number into text (a currency string, say) and defaults to toLocaleString; `duration` is in seconds. Screen readers get the final value, not the count. GSAP build; honours prefers-reduced-motion. For a stat card with a label, use `counter-section`.",
   },
   "animated-typography": {
     description:
@@ -1129,11 +1129,29 @@ export const META: Record<string, ItemMeta> = {
     categories: ["typography", "marketing"],
     docs: "Named export: TextAnimation. `text` is a plain string it splits internally; `as` sets the rendered element and `delay` / `duration` control timing; `renderWord(word, index)` swaps what a word renders as on the word-level variants (pop-in, flip, blur-in-up) while keeping its entrance. For dependency-free effects, use `animated-typography`.",
   },
-  counter: {
+  "scale-picker": {
     description:
-      "A number component in four modes — stepper, count-up, circular progress and countdown. Use it for quantity inputs and animated statistics.",
-    categories: ["data-display", "forms"],
-    docs: "Named exports: CounterBlock, getThemeStyles (from counter-theme.ts, which installs alongside). `type` is stepper | animated | circular | countdown — stepper is an input with min/max, the others are display-only. Variants: default | outline | soft | vertical for the stepper; `slide` for the countdown (soft tiles, only the figure that changed slides — the same countdown the waitlist item uses). The countdown takes `targetDate` (Date, ISO string or timestamp) and `doneLabel`. The animated type also takes `bare` (just the figure, no card), `decimals`, `startOnView` (count once visible) and `className`. `color` accepts a theme name, a hex code or `inherit`.",
+      "A big figure over a scale you scroll, drag or arrow-key through. Use it to pick an age, size, weight or any number in a range.",
+    categories: ["forms", "data-display"],
+    docs: "Named export: ScalePicker (plus getThemeStyles from counter-theme.ts, which installs alongside). Props: min, max, initialValue, label, suffix (the unit under the figure), color (a theme name, a hex code or `inherit`) and onChange(value). One scroll gesture moves one notch, a harder scroll steps one at a time; the page scrolls on once an end is reached. It is a role=\"slider\": Arrow keys, PageUp/PageDown, Home and End work. The count is internal; there is no controlled `value` prop.",
+  },
+  "quantity-stepper": {
+    description:
+      "A plus and minus quantity control in four layouts. Use it for cart quantities, seats and guest counts.",
+    categories: ["forms", "commerce"],
+    docs: "Named export: QuantityStepper (plus getThemeStyles from counter-theme.ts, which installs alongside). `variant` is default (pill) | soft | vertical | card (a quantity card with an `n of max` chip and a meter). `min` and `max` clamp the value and disable the buttons at each end; `initialValue` is where it starts, `label` captions it, `color` takes a theme name, a hex code or `inherit`, and `onChange(value)` fires on each change. The count is internal; there is no controlled `value` prop.",
+  },
+  countdown: {
+    description:
+      "A countdown to a date as a tray of cells or compact slide tiles. Use it for launches, sales and event deadlines.",
+    categories: ["dates", "marketing"],
+    docs: "Named export: Countdown (plus getThemeStyles from counter-theme.ts, which installs alongside). `variant` is default (a tray with one cell per unit under a clock pill) | slide (compact tiles for a coloured ground; the same countdown the waitlist item uses). `targetDate` is a Date, ISO string or timestamp (three days from mount if left out); `label` captions it and `doneLabel` replaces the label once the date has passed. Figures read `--` until the first client tick so server and client paint the same. `color` takes a theme name, a hex code or `inherit`.",
+  },
+  "circular-progress": {
+    description:
+      "An animated SVG ring that fills to a percentage with the figure counting up in the middle. Use it for storage, goal and completion readouts.",
+    categories: ["data-display", "feedback"],
+    docs: "Named export: CircularProgress (plus getThemeStyles from counter-theme.ts, which installs alongside). `value` is a percentage, clamped to 0-100 for the ring; `suffix` (e.g. \"%\") sits beside the figure, `label` captions it and `color` takes a theme name, a hex code or `inherit`. Display-only.",
   },
   carousel: {
     description:
@@ -1179,9 +1197,15 @@ export const META: Record<string, ItemMeta> = {
   },
   "draggable-card-list": {
     description:
-      "An interactive reorderable card list with 60fps Motion spring physics, right-side grip handles, and custom card metadata.",
+      "Reorder a list by dragging, with spring dragging and a keyboard-friendly grip. Two designs: rows in one tray, or separate cards with an icon chip. Use it for backlogs, priority lists and roadmaps. For columns, see the Kanban Board.",
     categories: ["data-display", "layout"],
-    docs: "Named exports: DraggableCardList, DraggableCardItem. Accepts `items` ({ id, title, description, date, badge, linkText, linkUrl, completed }), `onReorder`, `title`, `dragHandlePosition` ('right' | 'left'), `enableCheckboxes`, and `enableBadges`.",
+    docs: "Named exports: DraggableCardList, DraggableCardItem (from draggable-card-list.tsx; the look lives in draggable-card/parts.tsx, which installs alongside). Accepts `items` ({ id, title, description, date, badge, hue, icon, linkText, linkUrl }), `variant` (list | cards, default list), `onReorder`, `title`, `subtitle`, `dragHandlePosition` (left | right) and `enableBadges`. The grip is a button: Arrow Up and Arrow Down reorder the item.",
+  },
+  "kanban-board": {
+    description:
+      "A Kanban board with drag-and-drop cards between columns, spring dragging and a keyboard-friendly grip. Use it for task boards, sprint boards and status pipelines.",
+    categories: ["data-display", "layout"],
+    docs: "Named exports: KanbanBoard, KanbanCardItem, KanbanColumn (from kanban-board.tsx; the look lives in kanban-board/parts.tsx and the drag engine in kanban-board/board.tsx, which install alongside). Accepts `items` ({ id, title, description, date, badge, hue, linkText, linkUrl, column }), `columns` ({ id, title }[], default To do, In progress, Done), `onReorder`, `title`, `subtitle` and `enableBadges`. A card sits in the column named by its `column`, and a moved card comes back from `onReorder` with its new `column`. The grip is a button: Arrow Up and Arrow Down reorder within a column, Arrow Left and Arrow Right move the card to the next column.",
   },
   "infrastructure-topology": {
     description:
@@ -1392,9 +1416,9 @@ export const META: Record<string, ItemMeta> = {
   "falling-tags": {
     title: "Falling Tags",
     description:
-      "A physics-based interactive tags playground where badges float, fall under gravity, collide realistically, and can be dragged and thrown.",
+      "A physics playground where tags float, fall under gravity, collide and can be grabbed and thrown, in three looks: soft, tinted and solid.",
     categories: ["marketing", "data-display"],
-    docs: "Named exports: FallingTagsBlock (default), FallingTagItem, FallingTagPalette.",
+    docs: "Named exports: FallingTagsBlock (default), FallingTagItem, FallingTagVariant. `variant` is soft | tinted | solid; `tags` takes strings or { id, label, icon, hue, bg, text, className }; gravity, bounce, friction, hoverDuration and height tune the arena; `showControls` adds Drop again, Scatter and Float.",
   },
   "designs-toolkit": {
     title: "Designs Toolkit",

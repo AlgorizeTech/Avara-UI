@@ -2,8 +2,8 @@
 
 This directory contains auto-generated Markdown versions of all MDX documentation pages.
 
-**Generated at:** 2026-12-03T04:02:49.194Z
-**Total files:** 351
+**Generated at:** 2026-12-03T08:47:12.407Z
+**Total files:** 353
 
 ## Available Files
 
@@ -60,6 +60,7 @@ This directory contains auto-generated Markdown versions of all MDX documentatio
 - [nextjs/data-maps](/docs-md/nextjs-data-maps.md) - Source: `[framework]\data-maps\page.mdx`
 - [nextjs/data-table](/docs-md/nextjs-data-table.md) - Source: `[framework]\data-table\page.mdx`
 - [nextjs/date-picker](/docs-md/nextjs-date-picker.md) - Source: `[framework]\date-picker\page.mdx`
+- [nextjs/date-range-picker](/docs-md/nextjs-date-range-picker.md) - Source: `[framework]\date-range-picker\page.mdx`
 - [nextjs/design-components-folder](/docs-md/nextjs-design-components-folder.md) - Source: `[framework]\design-components-folder\page.mdx`
 - [nextjs/designs-toolkit](/docs-md/nextjs-designs-toolkit.md) - Source: `[framework]\designs-toolkit\page.mdx`
 - [nextjs/dialog](/docs-md/nextjs-dialog.md) - Source: `[framework]\dialog\page.mdx`
@@ -85,7 +86,6 @@ This directory contains auto-generated Markdown versions of all MDX documentatio
 - [nextjs/glass-panel](/docs-md/nextjs-glass-panel.md) - Source: `[framework]\glass-panel\page.mdx`
 - [nextjs/gsap-components](/docs-md/nextjs-gsap-components.md) - Source: `[framework]\gsap-components\page.mdx`
 - [nextjs/guest-morph](/docs-md/nextjs-guest-morph.md) - Source: `[framework]\guest-morph\page.mdx`
-- [nextjs/half-stars](/docs-md/nextjs-half-stars.md) - Source: `[framework]\half-stars\page.mdx`
 - [nextjs/heart-signal](/docs-md/nextjs-heart-signal.md) - Source: `[framework]\heart-signal\page.mdx`
 - [nextjs/hero](/docs-md/nextjs-hero.md) - Source: `[framework]\hero\page.mdx`
 - [nextjs/hover-peek](/docs-md/nextjs-hover-peek.md) - Source: `[framework]\hover-peek\page.mdx`
@@ -98,6 +98,7 @@ This directory contains auto-generated Markdown versions of all MDX documentatio
 - [nextjs/installation](/docs-md/nextjs-installation.md) - Source: `[framework]\installation\_content\nextjs.mdx`
 - [nextjs/invoice](/docs-md/nextjs-invoice.md) - Source: `[framework]\invoice\page.mdx`
 - [nextjs/item](/docs-md/nextjs-item.md) - Source: `[framework]\item\page.mdx`
+- [nextjs/kanban-board](/docs-md/nextjs-kanban-board.md) - Source: `[framework]\kanban-board\page.mdx`
 - [nextjs/kbd](/docs-md/nextjs-kbd.md) - Source: `[framework]\kbd\page.mdx`
 - [nextjs/live-pulse-pill](/docs-md/nextjs-live-pulse-pill.md) - Source: `[framework]\live-pulse-pill\page.mdx`
 - [nextjs/loader](/docs-md/nextjs-loader.md) - Source: `[framework]\loader\page.mdx`
@@ -131,7 +132,6 @@ This directory contains auto-generated Markdown versions of all MDX documentatio
 - [nextjs/qr-code-generator](/docs-md/nextjs-qr-code-generator.md) - Source: `[framework]\qr-code-generator\page.mdx`
 - [nextjs/radial-orbital-timeline](/docs-md/nextjs-radial-orbital-timeline.md) - Source: `[framework]\radial-orbital-timeline\page.mdx`
 - [nextjs/radio-button](/docs-md/nextjs-radio-button.md) - Source: `[framework]\radio-button\page.mdx`
-- [nextjs/range-date-picker](/docs-md/nextjs-range-date-picker.md) - Source: `[framework]\range-date-picker\page.mdx`
 - [nextjs/resizable](/docs-md/nextjs-resizable.md) - Source: `[framework]\resizable\page.mdx`
 - [nextjs/reviews](/docs-md/nextjs-reviews.md) - Source: `[framework]\reviews\page.mdx`
 - [nextjs/ribbon-drift](/docs-md/nextjs-ribbon-drift.md) - Source: `[framework]\ribbon-drift\page.mdx`
@@ -148,6 +148,7 @@ This directory contains auto-generated Markdown versions of all MDX documentatio
 - [nextjs/split-flap](/docs-md/nextjs-split-flap.md) - Source: `[framework]\split-flap\page.mdx`
 - [nextjs/split-scroll-stepper](/docs-md/nextjs-split-scroll-stepper.md) - Source: `[framework]\split-scroll-stepper\page.mdx`
 - [nextjs/split-stepper](/docs-md/nextjs-split-stepper.md) - Source: `[framework]\split-stepper\page.mdx`
+- [nextjs/star-rating](/docs-md/nextjs-star-rating.md) - Source: `[framework]\star-rating\page.mdx`
 - [nextjs/stepper](/docs-md/nextjs-stepper.md) - Source: `[framework]\stepper\page.mdx`
 - [nextjs/support-dashboard](/docs-md/nextjs-support-dashboard.md) - Source: `[framework]\support-dashboard\page.mdx`
 - [nextjs/table](/docs-md/nextjs-table.md) - Source: `[framework]\table\page.mdx`
@@ -235,6 +236,7 @@ This directory contains auto-generated Markdown versions of all MDX documentatio
 - [reactjs/data-maps](/docs-md/reactjs-data-maps.md) - Source: `[framework]\data-maps\page.mdx`
 - [reactjs/data-table](/docs-md/reactjs-data-table.md) - Source: `[framework]\data-table\page.mdx`
 - [reactjs/date-picker](/docs-md/reactjs-date-picker.md) - Source: `[framework]\date-picker\page.mdx`
+- [reactjs/date-range-picker](/docs-md/reactjs-date-range-picker.md) - Source: `[framework]\date-range-picker\page.mdx`
 - [reactjs/design-components-folder](/docs-md/reactjs-design-components-folder.md) - Source: `[framework]\design-components-folder\page.mdx`
 - [reactjs/designs-toolkit](/docs-md/reactjs-designs-toolkit.md) - Source: `[framework]\designs-toolkit\page.mdx`
 - [reactjs/dialog](/docs-md/reactjs-dialog.md) - Source: `[framework]\dialog\page.mdx`
@@ -260,7 +262,6 @@ This directory contains auto-generated Markdown versions of all MDX documentatio
 - [reactjs/glass-panel](/docs-md/reactjs-glass-panel.md) - Source: `[framework]\glass-panel\page.mdx`
 - [reactjs/gsap-components](/docs-md/reactjs-gsap-components.md) - Source: `[framework]\gsap-components\page.mdx`
 - [reactjs/guest-morph](/docs-md/reactjs-guest-morph.md) - Source: `[framework]\guest-morph\page.mdx`
-- [reactjs/half-stars](/docs-md/reactjs-half-stars.md) - Source: `[framework]\half-stars\page.mdx`
 - [reactjs/heart-signal](/docs-md/reactjs-heart-signal.md) - Source: `[framework]\heart-signal\page.mdx`
 - [reactjs/hero](/docs-md/reactjs-hero.md) - Source: `[framework]\hero\page.mdx`
 - [reactjs/hover-peek](/docs-md/reactjs-hover-peek.md) - Source: `[framework]\hover-peek\page.mdx`
@@ -273,6 +274,7 @@ This directory contains auto-generated Markdown versions of all MDX documentatio
 - [reactjs/installation](/docs-md/reactjs-installation.md) - Source: `[framework]\installation\_content\reactjs.mdx`
 - [reactjs/invoice](/docs-md/reactjs-invoice.md) - Source: `[framework]\invoice\page.mdx`
 - [reactjs/item](/docs-md/reactjs-item.md) - Source: `[framework]\item\page.mdx`
+- [reactjs/kanban-board](/docs-md/reactjs-kanban-board.md) - Source: `[framework]\kanban-board\page.mdx`
 - [reactjs/kbd](/docs-md/reactjs-kbd.md) - Source: `[framework]\kbd\page.mdx`
 - [reactjs/live-pulse-pill](/docs-md/reactjs-live-pulse-pill.md) - Source: `[framework]\live-pulse-pill\page.mdx`
 - [reactjs/loader](/docs-md/reactjs-loader.md) - Source: `[framework]\loader\page.mdx`
@@ -306,7 +308,6 @@ This directory contains auto-generated Markdown versions of all MDX documentatio
 - [reactjs/qr-code-generator](/docs-md/reactjs-qr-code-generator.md) - Source: `[framework]\qr-code-generator\page.mdx`
 - [reactjs/radial-orbital-timeline](/docs-md/reactjs-radial-orbital-timeline.md) - Source: `[framework]\radial-orbital-timeline\page.mdx`
 - [reactjs/radio-button](/docs-md/reactjs-radio-button.md) - Source: `[framework]\radio-button\page.mdx`
-- [reactjs/range-date-picker](/docs-md/reactjs-range-date-picker.md) - Source: `[framework]\range-date-picker\page.mdx`
 - [reactjs/resizable](/docs-md/reactjs-resizable.md) - Source: `[framework]\resizable\page.mdx`
 - [reactjs/reviews](/docs-md/reactjs-reviews.md) - Source: `[framework]\reviews\page.mdx`
 - [reactjs/ribbon-drift](/docs-md/reactjs-ribbon-drift.md) - Source: `[framework]\ribbon-drift\page.mdx`
@@ -323,6 +324,7 @@ This directory contains auto-generated Markdown versions of all MDX documentatio
 - [reactjs/split-flap](/docs-md/reactjs-split-flap.md) - Source: `[framework]\split-flap\page.mdx`
 - [reactjs/split-scroll-stepper](/docs-md/reactjs-split-scroll-stepper.md) - Source: `[framework]\split-scroll-stepper\page.mdx`
 - [reactjs/split-stepper](/docs-md/reactjs-split-stepper.md) - Source: `[framework]\split-stepper\page.mdx`
+- [reactjs/star-rating](/docs-md/reactjs-star-rating.md) - Source: `[framework]\star-rating\page.mdx`
 - [reactjs/stepper](/docs-md/reactjs-stepper.md) - Source: `[framework]\stepper\page.mdx`
 - [reactjs/support-dashboard](/docs-md/reactjs-support-dashboard.md) - Source: `[framework]\support-dashboard\page.mdx`
 - [reactjs/table](/docs-md/reactjs-table.md) - Source: `[framework]\table\page.mdx`

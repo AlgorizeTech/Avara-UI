@@ -3,7 +3,7 @@
 import { BookingCard, type Booking, type BookingSlot } from "@/components/custom/blocks/BookingCardBlock";
 import { ChartBlock } from "@/components/custom/blocks/ChartBlock";
 import { GlassBackdrop, GlassPanel, type SurfaceVariant } from "@/components/custom/blocks/GlassPanelBlock";
-import { HalfStars } from "@/components/custom/blocks/HalfStarsBlock";
+import { StarRating } from "@/components/custom/blocks/StarRatingBlock";
 import { Languages, Mail, MapPin, Phone } from "lucide-react";
 import React from "react";
 
@@ -11,7 +11,7 @@ import React from "react";
 // BOOK APPOINTMENT — a practitioner's page that ends in a booking
 // ==========================================
 // Composed entirely from library pieces: `GlassBackdrop` + `GlassPanel` for
-// the surface, `HalfStars` for the scores, `ChartBlock` for the donut and the
+// the surface, `StarRating` for the scores, `ChartBlock` for the donut and the
 // stacked bar, and `BookingCard` for the booking itself.
 
 export interface Practitioner {
@@ -159,7 +159,7 @@ export function BookAppointment({
                 <div key={s.label} className="shrink-0">
                   <p className="text-xs text-foreground/50">{s.label}</p>
                   <div className="mt-1 flex items-center gap-2">
-                    <HalfStars
+                    <StarRating
                       rating={s.value}
                       size={14}
                       showText={false}

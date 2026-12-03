@@ -8,109 +8,36 @@ import { extractCode } from "@/lib/code";
 
 # Shadcn Counter
 
-Animated counters: a stepper, a number ticker, circular progress and countdown timers.
+Four animated counters on soft shadowed surfaces: a scale picker, a countdown, a quantity stepper and circular progress. Each is its own component with its own install command, so you add only the one you need.
 
 The `slide` countdown is the same one the <DocLink to="waitlist">Waitlist</DocLink> launch panel uses.
 
-Explore the different variations of the Counter component — each example shows a live preview with the exact code to copy.
+export const usageScale = `import { ScalePicker } from "@/components/custom/blocks/ScalePickerBlock";
 
-export const usageStepper = `import { CounterBlock } from "@/components/custom/blocks/CounterBlock";
-
-export default function QuantityStepper() {
+export default function AgePicker() {
   return (
-    <CounterBlock
-      type="stepper"
-      label="Select Quantity"
-      initialValue={1}
-      min={1}
-      max={10}
+    <ScalePicker
+      label="How old are you?"
+      suffix="years old"
+      initialValue={43}
+      min={18}
+      max={90}
+      onChange={(age) => console.log(age)}
     />
   );
 }`;
 
-export const usageOutline = `import { CounterBlock } from "@/components/custom/blocks/CounterBlock";
-
-export default function OutlineStepper() {
-  return (
-    <CounterBlock
-      type="stepper"
-      variant="outline"
-      label="Select Quantity"
-      initialValue={1}
-      min={1}
-      max={10}
-    />
-  );
-}`;
-
-export const usageSoft = `import { CounterBlock } from "@/components/custom/blocks/CounterBlock";
-
-export default function SoftStepper() {
-  return (
-    <CounterBlock
-      type="stepper"
-      variant="soft"
-      label="Select Quantity"
-      initialValue={1}
-      min={1}
-      max={10}
-    />
-  );
-}`;
-
-export const usageVertical = `import { CounterBlock } from "@/components/custom/blocks/CounterBlock";
-
-export default function VerticalStepper() {
-  return (
-    <CounterBlock
-      type="stepper"
-      variant="vertical"
-      label="Select Quantity"
-      initialValue={1}
-      min={1}
-      max={10}
-    />
-  );
-}`;
-
-export const usageAnimated = `import { CounterBlock } from "@/components/custom/blocks/CounterBlock";
-
-export default function SubscriberTicker() {
-  return (
-    <CounterBlock
-      type="animated"
-      label="Total Subscribers"
-      targetValue={12500}
-      prefix="+"
-    />
-  );
-}`;
-
-export const usageCircular = `import { CounterBlock } from "@/components/custom/blocks/CounterBlock";
-
-export default function StorageMeter() {
-  return (
-    <CounterBlock
-      type="circular"
-      label="Storage Used"
-      targetValue={78}
-      suffix="%"
-    />
-  );
-}`;
-
-export const usageCountdown = `import { CounterBlock } from "@/components/custom/blocks/CounterBlock";
+export const usageCountdown = `import { Countdown } from "@/components/custom/blocks/CountdownBlock";
 
 export default function LaunchCountdown() {
-  return <CounterBlock type="countdown" label="Next Product Launch" />;
+  return <Countdown label="Next Product Launch" />;
 }`;
 
-export const usageSlide = `import { CounterBlock } from "@/components/custom/blocks/CounterBlock";
+export const usageSlide = `import { Countdown } from "@/components/custom/blocks/CountdownBlock";
 
 export default function OpensIn() {
   return (
-    <CounterBlock
-      type="countdown"
+    <Countdown
       variant="slide"
       label="Launches in"
       doneLabel="We're live"
@@ -119,82 +46,152 @@ export default function OpensIn() {
   );
 }`;
 
+export const usageStepper = `import { QuantityStepper } from "@/components/custom/blocks/QuantityStepperBlock";
+
+export default function QuantityPicker() {
+  return <QuantityStepper label="Select Quantity" initialValue={1} min={1} max={10} />;
+}`;
+
+export const usageSoft = `import { QuantityStepper } from "@/components/custom/blocks/QuantityStepperBlock";
+
+export default function SoftStepper() {
+  return <QuantityStepper variant="soft" label="Select Quantity" initialValue={1} min={1} max={10} />;
+}`;
+
+export const usageCard = `import { QuantityStepper } from "@/components/custom/blocks/QuantityStepperBlock";
+
+export default function SeatPicker() {
+  return <QuantityStepper variant="card" label="Seats" initialValue={2} min={1} max={10} />;
+}`;
+
+export const usageVertical = `import { QuantityStepper } from "@/components/custom/blocks/QuantityStepperBlock";
+
+export default function VerticalStepper() {
+  return <QuantityStepper variant="vertical" label="Select Quantity" initialValue={1} min={1} max={10} />;
+}`;
+
+export const usageCircular = `import { CircularProgress } from "@/components/custom/blocks/CircularProgressBlock";
+
+export default function StorageMeter() {
+  return <CircularProgress label="Storage Used" value={78} suffix="%" />;
+}`;
+
 <ExampleShowcase minHeight={290} headingLevel={2}
-  name="counter"
+  name="scale-picker"
   colorControl
   columns={1}
-  installation={<Installation name="counter" usage="below" />}
+  installation={<Installation name="scale-picker" usage="below" />}
   examples={[
     {
-      title: "Slide countdown",
-      description: "Days, hours, minutes and seconds to a date on soft tiles. Watch the seconds: only the figure that changed slides, the others hold still.",
+      title: "Scale picker",
+      ground: "stone",
+      description: "Scroll to move the figure one notch at a time, or drag the scale or use the arrow keys. The page scrolls on once an end is reached.",
       propNotes: [
         {
-          lead: "Set",
-          prop: "type",
-          value: '"countdown"',
-          effect: "with `variant=\"slide\"` for the tile design. The figures read `--` until the first tick, so server and client paint the same.",
+          prop: "min",
+          effect: "and `max` bound the scale, `initialValue` is where it starts and `suffix` is the unit under the figure.",
         },
+        { prop: "onChange", effect: "fires with the new figure each time it changes." },
+      ],
+      usage: usageScale,
+      code: extractCode("src/components/custom/blocks/ScalePickerBlock.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase minHeight={290} headingLevel={2}
+  name="countdown"
+  colorControl
+  columns={1}
+  installation={<Installation name="countdown" usage="below" />}
+  examples={[
+    {
+      title: "Countdown",
+      id: "countdown-tray",
+      ground: "stone",
+      description: "A tray with one gray cell per unit under a pill with a clock.",
+      propNotes: [
         {
           prop: "targetDate",
           effect: "is a `Date`, ISO string or timestamp; left out, it counts three days from mount.",
+        },
+      ],
+      usage: usageCountdown,
+      code: extractCode("src/components/custom/blocks/CountdownBlock.tsx"),
+    },
+    {
+      title: "Slide countdown",
+      description: "Days, hours, minutes and seconds on soft tiles. Watch the seconds: only the figure that changed rolls, the others hold still.",
+      propNotes: [
+        {
+          lead: "Use",
+          prop: "variant",
+          value: '"slide"',
+          effect: "for the tile design. The figures read `--` until the first tick, so server and client paint the same.",
         },
         {
           prop: "doneLabel",
           effect: "replaces `label` once the date has passed, and the figures go away.",
         },
       ],
-      props: { type: "countdown", variant: "slide" },
+      props: { variant: "slide" },
       usage: usageSlide,
-      code: extractCode("src/components/custom/blocks/CounterBlock.tsx"),
     },
+  ]}
+/>
+
+<ExampleShowcase minHeight={290} headingLevel={2}
+  name="quantity-stepper"
+  colorControl
+  columns={1}
+  installation={<Installation name="quantity-stepper" usage="below" />}
+  examples={[
     {
       title: "Stepper",
-      description: "An interactive quantity picker.",
+      ground: "stone",
+      description: "An interactive quantity picker: a white pill with a gray minus and an accent plus. The figure rolls with a blur as it changes.",
       propNotes: [
-        {
-          prop: "type",
-          value: '"stepper"',
-          effect: "renders the plus/minus quantity control.",
-        },
         {
           prop: "min",
           effect: "and `max` clamp the value — the buttons disable at each end.",
         },
         { prop: "initialValue", effect: "is where it starts; state is internal from then on." },
-        { prop: "label", effect: "captions the control above the buttons." },
       ],
-      props: { type: "stepper" },
       usage: usageStepper,
-    },
-    {
-      title: "Outline stepper",
-      propNotes: [
-        {
-          lead: "Use",
-          prop: "variant",
-          value: '"outline"',
-          effect: "for a bordered, transparent stepper.",
-        },
-      ],
-      props: { type: "stepper", variant: "outline" },
-      usage: usageOutline,
+      code: extractCode("src/components/custom/blocks/QuantityStepperBlock.tsx"),
     },
     {
       title: "Soft stepper",
+      ground: "stone",
       propNotes: [
         {
           lead: "Use",
           prop: "variant",
           value: '"soft"',
-          effect: "for a tinted, low-contrast stepper.",
+          effect: "for a gray well with white round buttons.",
         },
       ],
-      props: { type: "stepper", variant: "soft" },
+      props: { variant: "soft" },
       usage: usageSoft,
     },
     {
+      title: "Card stepper",
+      ground: "stone",
+      description: "A quantity card with the figure large, an `n of max` chip and a meter that fills as the count climbs.",
+      propNotes: [
+        {
+          lead: "Use",
+          prop: "variant",
+          value: '"card"',
+          effect: "when the quantity is the main thing on the surface, such as seats or guests.",
+        },
+      ],
+      props: { variant: "card" },
+      usage: usageCard,
+    },
+    {
       title: "Vertical stepper",
+      ground: "stone",
       propNotes: [
         {
           lead: "Use",
@@ -203,58 +200,41 @@ export default function OpensIn() {
           effect: "to stack the controls for tight sidebars.",
         },
       ],
-      props: { type: "stepper", variant: "vertical" },
+      props: { variant: "vertical" },
       usage: usageVertical,
     },
-    {
-      title: "Animated ticker",
-      propNotes: [
-        {
-          lead: "Set",
-          prop: "type",
-          value: '"animated"',
-          effect: "to interpolate from zero up to `targetValue` when it scrolls into view.",
-        },
-      ],
-      props: { type: "animated" },
-      usage: usageAnimated,
-    },
+  ]}
+/>
+
+<ExampleShowcase minHeight={290} headingLevel={2}
+  name="circular-progress"
+  colorControl
+  columns={1}
+  installation={<Installation name="circular-progress" usage="below" />}
+  examples={[
     {
       title: "Circular progress",
+      ground: "stone",
+      description: "An animated SVG ring that fills to the value while the figure counts up inside it.",
       propNotes: [
         {
-          lead: "Set",
-          prop: "type",
-          value: '"circular"',
-          effect: "to draw the value as an animated SVG ring instead of a number alone.",
+          prop: "value",
+          effect: "is a percentage, clamped to 0–100 for the ring; `suffix` such as `\"%\"` sits beside the figure.",
         },
       ],
-      props: { type: "circular" },
       usage: usageCircular,
-    },
-    {
-      title: "Countdown",
-      propNotes: [
-        {
-          lead: "Set",
-          prop: "type",
-          value: '"countdown"',
-          effect: "to tick down to a target date rather than counting up. This is the default design — framed figures under a pill with a clock.",
-        },
-      ],
-      props: { type: "countdown" },
-      usage: usageCountdown,
+      code: extractCode("src/components/custom/blocks/CircularProgressBlock.tsx"),
     },
   ]}
 />
 
 ## About Shadcn Counter
 
-**What it is.** **Shadcn Counter** (`CounterBlock`) is a multi-mode animated counter supporting quantity steppers, stat tickers, circular progress counters, and countdown timers (default framed or `slide` tiles).
+**What it is.** **Shadcn Counter** is four separate components that share a look: `ScalePicker` (scroll, drag or arrow-key through a range), `Countdown` (a tray of cells or compact `slide` tiles), `QuantityStepper` (plus and minus in four layouts) and `CircularProgress` (an animated ring).
 
-**How it is built.** `CounterBlock` switches behavior via `type` (`"stepper"`, `"animated"`, `"circular"`, `"countdown"`) and `variant="slide"` for countdown tiles where only the figure that changed slides, hydrating safely (`--` until the first client tick). The only npm dependency is `lucide-react`.
+**How it is built.** Each one installs on its own and takes only the props it needs. They share a small theme helper (`counter-theme.ts`) and, for the rolling figure, `counter-roll.ts`, which install alongside. Icons come from the bundled `ui-animated-icons` component, so there is no extra npm dependency.
 
-**When to use it.** Use it for cart quantity controls, KPI stat cards, goal progress rings, and product launch or event countdowns.
+**When to use it.** Use `ScalePicker` for age or size pickers, `QuantityStepper` for cart quantities, `CircularProgress` for goal rings, and `Countdown` for product launch or event deadlines.
 
 ## For AI agents
 
@@ -262,8 +242,8 @@ export default function OpensIn() {
 
 **When to use**
 
-- Cart quantity controls, KPI stat cards
-- Goal progress rings, product launch or event countdowns
+- Age, size or value pickers (`scale-picker`), cart quantity controls (`quantity-stepper`)
+- Goal progress rings (`circular-progress`), product launch or event countdowns (`countdown`)
 
 **When not to use**
 
@@ -272,16 +252,19 @@ export default function OpensIn() {
 
 **Agent notes**
 
-- `CounterBlock` supports `type`: `"countdown"`, `"stepper"`, `"animated"`, and `"circular"`.
-- For the sliding tile countdown, pass `type="countdown"` with `variant="slide"`, `targetDate`, and `doneLabel`.
-- For quantity steppers, use `min` and `max` to clamp values and automatically disable boundary buttons.
-- The stepper keeps its count in internal state and has no `onChange` or `value` prop, so you cannot read the number from the parent without editing the source.
-- `prefix`, `bare`, `decimals`, `startOnView` and `className` apply to `type="animated"` only; `circular` reads `targetValue` as a percentage from 0 to 100.
-- Use `color="inherit"` to take the surrounding text colour.
+- These are four registry items, not one: `scale-picker` (`ScalePicker`), `countdown` (`Countdown`), `quantity-stepper` (`QuantityStepper`) and `circular-progress` (`CircularProgress`). Install only the one the job needs.
+- `ScalePicker` takes `min`, `max`, `initialValue`, `label` and `suffix`; one scroll gesture moves one notch.
+- `Countdown` takes `targetDate` and `doneLabel`; `variant="slide"` is the tile design the Waitlist uses.
+- `QuantityStepper` takes `variant` (`default`, `soft`, `vertical`, `card`) and clamps to `min` and `max`, disabling the buttons at each end.
+- `ScalePicker` and `QuantityStepper` keep their count in internal state and expose it through `onChange(value)`; there is no controlled `value` prop.
+- `CircularProgress` reads `value` as a percentage from 0 to 100.
+- Every one takes `color`; use `color="inherit"` to take the surrounding text colour.
 
 </AgentBrief>
 
 ## Props Reference
+
+### ScalePicker
 
 <div className="overflow-x-auto">
   <table>
@@ -296,30 +279,51 @@ export default function OpensIn() {
     <tbody>
       <tr>
         <td>
-          <code>type</code>
+          <code>min / max</code>
         </td>
         <td>
-          <code>"stepper" | "animated" | "circular" | "countdown"</code>
+          <code>number</code>
         </td>
         <td>
-          <code>"stepper"</code>
+          <code>0</code> / <code>100</code>
         </td>
-        <td>Determines the core functionality and layout of the counter.</td>
+        <td>The ends of the scale.</td>
       </tr>
       <tr>
         <td>
-          <code>variant</code>
+          <code>initialValue</code>
         </td>
         <td>
-          <code>"default" | "outline" | "soft" | "vertical" | "slide"</code>
+          <code>number</code>
         </td>
         <td>
-          <code>"default"</code>
+          <code>50</code>
+        </td>
+        <td>Where it starts, clamped into the range.</td>
+      </tr>
+      <tr>
+        <td>
+          <code>label</code>
         </td>
         <td>
-          <code>outline</code>, <code>soft</code> and <code>vertical</code> are layouts for the{" "}
-          <code>stepper</code> type; <code>slide</code> is the <code>countdown</code>'s tile design, where a figure that changes slides out above as the new one comes up from below.
+          <code>string</code>
         </td>
+        <td>
+          —
+        </td>
+        <td>The caption above the figure.</td>
+      </tr>
+      <tr>
+        <td>
+          <code>suffix</code>
+        </td>
+        <td>
+          <code>string</code>
+        </td>
+        <td>
+          —
+        </td>
+        <td>The unit under the figure, e.g. <code>"years old"</code>.</td>
       </tr>
       <tr>
         <td>
@@ -331,135 +335,48 @@ export default function OpensIn() {
         <td>
           <code>"primary"</code>
         </td>
-        <td>
-          Applies global color themes. Accepts valid hex codes (e.g.{" "}
-          <code>"#00FF00"</code>). <code>inherit</code> takes the surrounding text colour, for a counter inside a section that sets its own.
-        </td>
+        <td>A theme name or a valid hex code (e.g. <code>"#00FF00"</code>). <code>inherit</code> takes the surrounding text colour, for a counter inside a section that sets its own.</td>
       </tr>
       <tr>
         <td>
-          <code>label</code>
+          <code>onChange</code>
         </td>
         <td>
-          <code>string</code>
+          <code>(value: number) =&gt; void</code>
         </td>
         <td>
-          <code>"Counter"</code>
+          —
         </td>
-        <td>The descriptive text rendered alongside the counter value.</td>
+        <td>Fires with the new figure each time it changes.</td>
       </tr>
+    </tbody>
+  </table>
+</div>
+
+### Countdown
+
+<div className="overflow-x-auto">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
       <tr>
         <td>
-          <code>targetValue</code>
+          <code>variant</code>
         </td>
         <td>
-          <code>number</code>
+          <code>"default" | "slide"</code>
         </td>
         <td>
-          <code>100</code>
+          <code>"default"</code>
         </td>
-        <td>
-          The final number to animate towards (used in <code>animated</code> and{" "}
-          <code>circular</code> types). In <code>circular</code> it is read as a percentage and clamped to 0–100.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>initialValue</code>
-        </td>
-        <td>
-          <code>number</code>
-        </td>
-        <td>
-          <code>1</code>
-        </td>
-        <td>
-          The starting value for the <code>stepper</code> type.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>min</code> / <code>max</code>
-        </td>
-        <td>
-          <code>number</code>
-        </td>
-        <td>
-          <code>0</code> / <code>100</code>
-        </td>
-        <td>
-          Sets the bounds for the <code>stepper</code> type, automatically
-          disabling buttons when limits are reached.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>prefix</code> / <code>suffix</code>
-        </td>
-        <td>
-          <code>string</code>
-        </td>
-        <td>
-          <code>""</code>
-        </td>
-        <td>
-          Strings to put before or after the number (e.g. <code>"$"</code> or{" "}
-          <code>"%"</code>). <code>prefix</code> works on <code>animated</code> only; <code>suffix</code> works on <code>animated</code> and <code>circular</code>.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>bare</code>
-        </td>
-        <td>
-          <code>boolean</code>
-        </td>
-        <td>
-          <code>false</code>
-        </td>
-        <td>
-          <strong>Animated only:</strong> render just the figure as a <code>span</code>, no card — it inherits the surrounding type. For a number inside your own layout.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>decimals</code>
-        </td>
-        <td>
-          <code>number</code>
-        </td>
-        <td>
-          <code>0</code>
-        </td>
-        <td>
-          <strong>Animated only:</strong> decimal places shown while counting, e.g. <code>1</code> for 5.5.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>startOnView</code>
-        </td>
-        <td>
-          <code>boolean</code>
-        </td>
-        <td>
-          <code>false</code>
-        </td>
-        <td>
-          <strong>Animated only:</strong> wait until the counter is on screen before counting, so a figure below the fold is seen counting. Under prefers-reduced-motion the target is shown at once.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>className</code>
-        </td>
-        <td>
-          <code>string</code>
-        </td>
-        <td>—</td>
-        <td>
-          <strong>Animated only:</strong> classes for the figure (<code>bare</code>) or the card.
-        </td>
+        <td><code>default</code> is a tray with one cell per unit under a clock pill; <code>slide</code> is compact tiles where only the figure that changed rolls.</td>
       </tr>
       <tr>
         <td>
@@ -471,9 +388,19 @@ export default function OpensIn() {
         <td>
           <code>3 days from now</code>
         </td>
+        <td>When the timer reaches zero — a <code>Date</code>, an ISO string or a timestamp.</td>
+      </tr>
+      <tr>
         <td>
-          <strong>Countdown only:</strong> when the timer reaches zero — a <code>Date</code>, an ISO string or a timestamp.
+          <code>label</code>
         </td>
+        <td>
+          <code>string</code>
+        </td>
+        <td>
+          —
+        </td>
+        <td>The caption above the figures.</td>
       </tr>
       <tr>
         <td>
@@ -485,9 +412,173 @@ export default function OpensIn() {
         <td>
           <code>"Time's up"</code>
         </td>
+        <td>What the label becomes once the date has passed. Both variants drop their figures then.</td>
+      </tr>
+      <tr>
         <td>
-          <strong>Countdown only:</strong> what the label becomes once the date has passed. The <code>slide</code> variant also hides its figures then.
+          <code>color</code>
         </td>
+        <td>
+          <code>"primary" | "indigo" | "rose" | "emerald" | "zinc" | "inherit" | string</code>
+        </td>
+        <td>
+          <code>"primary"</code>
+        </td>
+        <td>A theme name or a valid hex code (e.g. <code>"#00FF00"</code>). <code>inherit</code> takes the surrounding text colour, for a counter inside a section that sets its own.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+### QuantityStepper
+
+<div className="overflow-x-auto">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <code>variant</code>
+        </td>
+        <td>
+          <code>"default" | "soft" | "vertical" | "card"</code>
+        </td>
+        <td>
+          <code>"default"</code>
+        </td>
+        <td><code>default</code> is a pill, <code>soft</code> a gray well, <code>vertical</code> stacks the controls and <code>card</code> adds an <code>n of max</code> chip and a meter.</td>
+      </tr>
+      <tr>
+        <td>
+          <code>min / max</code>
+        </td>
+        <td>
+          <code>number</code>
+        </td>
+        <td>
+          <code>0</code> / <code>100</code>
+        </td>
+        <td>Clamp the value; the buttons disable at each end.</td>
+      </tr>
+      <tr>
+        <td>
+          <code>initialValue</code>
+        </td>
+        <td>
+          <code>number</code>
+        </td>
+        <td>
+          <code>1</code>
+        </td>
+        <td>Where it starts; the count is internal from then on.</td>
+      </tr>
+      <tr>
+        <td>
+          <code>label</code>
+        </td>
+        <td>
+          <code>string</code>
+        </td>
+        <td>
+          —
+        </td>
+        <td>Captions the control.</td>
+      </tr>
+      <tr>
+        <td>
+          <code>color</code>
+        </td>
+        <td>
+          <code>"primary" | "indigo" | "rose" | "emerald" | "zinc" | "inherit" | string</code>
+        </td>
+        <td>
+          <code>"primary"</code>
+        </td>
+        <td>A theme name or a valid hex code (e.g. <code>"#00FF00"</code>). <code>inherit</code> takes the surrounding text colour, for a counter inside a section that sets its own.</td>
+      </tr>
+      <tr>
+        <td>
+          <code>onChange</code>
+        </td>
+        <td>
+          <code>(value: number) =&gt; void</code>
+        </td>
+        <td>
+          —
+        </td>
+        <td>Fires with the new figure each time it changes.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+### CircularProgress
+
+<div className="overflow-x-auto">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <code>value</code>
+        </td>
+        <td>
+          <code>number</code>
+        </td>
+        <td>
+          <code>100</code>
+        </td>
+        <td>A percentage, clamped to 0–100 for the ring. The figure counts up to it.</td>
+      </tr>
+      <tr>
+        <td>
+          <code>suffix</code>
+        </td>
+        <td>
+          <code>string</code>
+        </td>
+        <td>
+          —
+        </td>
+        <td>Shown beside the figure, e.g. <code>"%"</code>.</td>
+      </tr>
+      <tr>
+        <td>
+          <code>label</code>
+        </td>
+        <td>
+          <code>string</code>
+        </td>
+        <td>
+          —
+        </td>
+        <td>The caption under the ring.</td>
+      </tr>
+      <tr>
+        <td>
+          <code>color</code>
+        </td>
+        <td>
+          <code>"primary" | "indigo" | "rose" | "emerald" | "zinc" | "inherit" | string</code>
+        </td>
+        <td>
+          <code>"primary"</code>
+        </td>
+        <td>A theme name or a valid hex code (e.g. <code>"#00FF00"</code>). <code>inherit</code> takes the surrounding text colour, for a counter inside a section that sets its own.</td>
       </tr>
     </tbody>
   </table>
@@ -495,33 +586,37 @@ export default function OpensIn() {
 
 ## Works with other components
 
-- Combine `CounterBlock` with <DocLink to="split-flap">Split-Flap Display</DocLink> for mechanical counters.
-- Pair it with <DocLink to="progress">Progress</DocLink> for linear goal bars and <DocLink to="card">Card</DocLink> for KPI metric tiles.
+- Combine `Countdown` and `QuantityStepper` with <DocLink to="split-flap">Split-Flap Display</DocLink> for mechanical counters.
+- Pair `CircularProgress` with <DocLink to="progress">Progress</DocLink> for linear goal bars and <DocLink to="card">Card</DocLink> for KPI metric tiles.
 - Use the `slide` countdown in <DocLink to="waitlist">Waitlist</DocLink>-style launch panels, or see <DocLink to="counter-section">Counter Section</DocLink> for full-width stats layouts.
+
+## Which counter do I install?
+
+Each one is its own item: `scale-picker` for a scrollable range, `countdown` for a deadline, `quantity-stepper` for plus and minus, and `circular-progress` for a ring. Add the one you need; they do not depend on each other.
 
 ## How does the slide countdown avoid SSR hydration mismatches?
 
-The countdown only reads the clock inside an effect, so with `variant="slide"` every tile renders `--` until the first client tick. Server HTML and the first client paint then match. The default framed countdown shows `00` in each tile for the same first render.
+`Countdown` only reads the clock inside an effect, so every cell and tile renders `--` until the first client tick. Server HTML and the first client paint then match.
 
 ## What happens when the countdown reaches targetDate?
 
-`doneLabel` (default `"Time's up"`) replaces `label`. With `variant="slide"` the figures are removed and only that text remains. The default framed countdown keeps its four tiles on screen, reading `00`. Pass `targetDate` as a `Date`, ISO string or timestamp; without it, the timer counts down three days from mount.
+`doneLabel` (default `"Time's up"`) replaces `label`. The figures are removed and only that text remains. Pass `targetDate` as a `Date`, ISO string or timestamp; without it, the timer counts down three days from mount.
 
-## How do I get the current value out of the stepper?
+## How do I get the current value out of the stepper or scale picker?
 
-You cannot with the current API. The stepper keeps its count in internal state, starting at `initialValue`, and exposes no `onChange` or `value` prop. If a cart or form needs the number, edit `StepperCounter` in the installed file to call a callback when the count changes.
+Pass `onChange`. It fires with the new figure each time `QuantityStepper` or `ScalePicker` changes, so a cart or form can keep its own copy. The count itself is internal, starting at `initialValue`; there is no controlled `value` prop.
 
-## How do I make the animated counter start when it scrolls into view?
+## How does the scale picker change its figure?
 
-Set `startOnView` on a `type="animated"` counter. It then waits until about 30% of the element is visible before counting up to `targetValue`. Without it, the count starts on mount. Use `decimals` for fractional figures, and `bare` to render just the number as a `span` inside your own layout.
+One scroll gesture moves it one notch, and a harder scroll steps one number at a time rather than jumping. Scrolling down raises the figure and scrolling up lowers it. Dragging the scale or pressing the arrow keys (`Home`, `End`, `PageUp` and `PageDown` too) does the same. Once it reaches `min` or `max`, the wheel scrolls the page again, so it never traps a visitor. It is a `role="slider"` and follows the theme, so it is dark in dark mode.
 
-## Does Counter respect prefers-reduced-motion?
+## Do the counters respect prefers-reduced-motion?
 
-Partly. The animated ticker skips the tween and shows `targetValue` straight away, and the slide countdown drops its slide animation. The stepper's small scale pop on each press and the circular ring's fill animation do not check the preference. The slide countdown is a `role="timer"` with `aria-live="off"`, so screen readers are not told every second.
+Mostly. The stepper, scale picker and countdown figures swap without the blur roll. The circular ring's fill animation does not check the preference. The countdown is a `role="timer"` with `aria-live="off"`, so screen readers are not told every second.
 
-## How do I use the circular counter and what range does it take?
+## How do I use CircularProgress and what range does it take?
 
-Set `type="circular"` with `targetValue` and an optional `suffix` such as `"%"`. The ring is drawn from the value as a percentage, so numbers are clamped between 0 and 100 for the arc, and the centre shows the animated whole number. Use `color` to recolour the stroke.
+Pass `value` and an optional `suffix` such as `"%"`. The ring is drawn from the value as a percentage, so it is clamped between 0 and 100 for the arc, and the centre shows the animated whole number. Use `color` to recolour the stroke.
 
 <DocsJsonLd slug="counter" />
 <FaqJsonLd slug="counter" />

@@ -89,31 +89,10 @@ export default function InviteLink() {
   );
 }`;
 
-export const usageCode = `import { CopyButton } from "@/components/custom/blocks/CopyButtonBlock";
-import { TerminalIcon as Terminal } from "@/components/custom/ui/animated-icons";
+export const usageSnippet = `import { CopySnippet } from "@/components/custom/blocks/CopyButtonBlock";
 
-const SNIPPET = "npx shadcn@latest add ${REGISTRY_NAMESPACE}/copy-button";
-
-export default function CommandBlock() {
-  return (
-    <div className="w-full max-w-lg overflow-hidden rounded-[1.25rem] bg-[#F7F7F6] dark:bg-background/50">
-      <div className="flex items-center justify-between px-4 py-2">
-        <span className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
-          <Terminal className="h-3.5 w-3.5" /> Terminal
-        </span>
-        {/* ghost + a custom className blends it into the toolbar in both themes */}
-        <CopyButton
-          value={SNIPPET}
-          size="sm"
-          variant="ghost"
-          className="text-muted-foreground hover:bg-foreground/[0.06] hover:text-foreground"
-        />
-      </div>
-      <pre className="overflow-auto px-4 py-4 text-[13px] leading-relaxed text-foreground">
-        <code>{SNIPPET}</code>
-      </pre>
-    </div>
-  );
+export default function InstallCommand() {
+  return <CopySnippet value="npx shadcn@latest add ${REGISTRY_NAMESPACE}/copy-button" />;
 }`;
 
 export const usageLabels = `import { CopyButton } from "@/components/custom/blocks/CopyButtonBlock";
@@ -168,11 +147,12 @@ export default function CustomLabels() {
     },
     {
       title: "Variants",
+      ground: "stone",
       propNotes: [
         {
           prop: "variant",
           effect:
-            'is `"solid"` (default), `"soft"`, `"outline"` or `"ghost"`. Every variant flashes the theme colour on success so the confirmation reads even on a quiet button.',
+            'is `"solid"` (default), `"soft"`, `"chip"`, `"outline"` or `"ghost"`. `chip` is a white pill with the icon in its own round well, which fills with the theme colour on success. The other quiet variants flash the theme colour.',
         },
       ],
       props: { example: "variants" },
@@ -230,17 +210,18 @@ export default function CustomLabels() {
       usage: usageInset,
     },
     {
-      title: "In a code block",
+      title: "Snippet",
+      ground: "stone",
+      description: "A command in a tray with a chip button. The prompt takes the accent while the confirmation lingers.",
       propNotes: [
         {
-          lead: "Combine",
-          prop: 'variant="ghost"',
-          effect:
-            "with a `className` to blend the button into any toolbar — here a terminal header that follows the light and dark theme.",
+          prop: "value",
+          effect: "is the text shown and copied; each line gets its own `prompt` (`$` by default, or `\"\"` to hide it).",
         },
+        { prop: "title", effect: "captions the header, `Terminal` by default." },
       ],
-      props: { example: "code" },
-      usage: usageCode,
+      props: { example: "snippet" },
+      usage: usageSnippet,
     },
     {
       title: "Custom labels & timing",
@@ -259,7 +240,7 @@ export default function CustomLabels() {
 
 ## About Shadcn Copy Button
 
-**What it is.** A clipboard suite shipping `CopyButton` (`solid`, `soft`, `outline`, and `ghost` variants), `CopyField` (read-only input with beside or `inset` copy trigger), and the `useCopyToClipboard(timeout?)` hook (`{ copy, status, copied }`).
+**What it is.** A clipboard suite shipping `CopyButton` (`solid`, `soft`, `chip`, `outline`, and `ghost` variants), `CopySnippet` (a command in a tray), `CopyField` (read-only input with beside or `inset` copy trigger), and the `useCopyToClipboard(timeout?)` hook (`{ copy, status, copied }`).
 
 **How it is built.** Uses the async Clipboard API with a hidden-textarea fallback where it is unavailable (older browsers, non-secure origins), an `aria-live="polite"` button for screen readers, and an honest `"error"` (`Failed`) state if a write is blocked. Icons come from the bundled `ui-animated-icons` component, so there is no extra npm dependency.
 
@@ -342,7 +323,7 @@ export default function CustomLabels() {
       </tr>
       <tr>
         <td><code>variant</code></td>
-        <td><code>"solid" | "soft" | "outline" | "ghost"</code></td>
+        <td><code>"solid" | "soft" | "chip" | "outline" | "ghost"</code></td>
         <td><code>"solid"</code></td>
         <td>Visual style.</td>
       </tr>
@@ -369,6 +350,47 @@ export default function CustomLabels() {
 </div>
 
 Every other `<button>` attribute (`className`, `disabled`, `onClick`…) is forwarded. Calling `preventDefault()` in your own `onClick` cancels the copy.
+
+### `<CopySnippet>` Props
+
+<div className="overflow-x-auto">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>value</code></td>
+        <td><code>string</code></td>
+        <td><strong>Required</strong></td>
+        <td>The text shown and copied. Each line gets its own prompt.</td>
+      </tr>
+      <tr>
+        <td><code>title</code></td>
+        <td><code>ReactNode</code></td>
+        <td><code>"Terminal"</code></td>
+        <td>Caption in the header.</td>
+      </tr>
+      <tr>
+        <td><code>prompt</code></td>
+        <td><code>string</code></td>
+        <td><code>"$"</code></td>
+        <td>Prefix before each line; pass <code>""</code> to hide it.</td>
+      </tr>
+      <tr>
+        <td><code>color</code> / <code>timeout</code></td>
+        <td><code>string</code> / <code>number</code></td>
+        <td><code>"primary"</code> / <code>2000</code></td>
+        <td>Accent for the chip and the lit prompt, and how long the confirmation lingers.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 
 ### `<CopyField>` Props
 
@@ -438,7 +460,7 @@ Every other `<button>` attribute (`className`, `disabled`, `onClick`…) is forw
 ## Works with other components
 
 - Embed `CopyField` inside <DocLink to="dialog">Dialog</DocLink> for share-profile or invite-link modals.
-- Place `CopyButton` with `variant="ghost"` inside <DocLink to="terminal">Terminal</DocLink> or <DocLink to="custom-code-block">Custom Code Block</DocLink> headers.
+- Use `CopySnippet` for install commands, or place `CopyButton` with `variant="ghost"` inside <DocLink to="terminal">Terminal</DocLink> or <DocLink to="custom-code-block">Custom Code Block</DocLink> headers.
 - Pair `onCopy` with <DocLink to="sonner">Sonner</DocLink> if you also want a global notification.
 
 ## What happens if the clipboard API is blocked?

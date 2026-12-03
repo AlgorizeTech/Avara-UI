@@ -1,12 +1,12 @@
 ---
 title: "Shadcn Form"
-description: "Shadcn Form. A state-agnostic form wrapper (`FormWrapper`, `FormField`."
+description: "Form parts on a soft tray: fields in wells, errors that make room, choices, multi-step progress and a success state. Free shadcn/ui Form."
 url: https://avaraui.com/docs/nextjs/form
 ---
 
 # Shadcn Form
 
-A state-agnostic form wrapper (`FormWrapper`, `FormField`, `FormSubmit`) with a spinning glow border and animated error text that works with plain `useState` or `react-hook-form` + `zod`.
+Form parts on a soft tray: fields in wells, errors that make room, choices, multi-step progress and a success state.
 
 ## Installation
 
@@ -23,9 +23,12 @@ npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
 npx shadcn@latest add @avara-ui/form
 ```
 
-## React Hook Form + Zod
+## Sign up
 
-- Pass `onSubmit` the result of RHF's `handleSubmit()` directly — `FormWrapper` never breaks child `ref`s, so `register()` just works.
+Fields check as you leave them, errors make room instead of jumping, and the button shows its progress. Works with react-hook-form and Zod.
+
+- `FormField` wires its label, hint and error to the control inside it.
+- `isSubmitting` on `FormSubmit` swaps the label for a spinner and disables the button.
 
 ```tsx
 "use client";
@@ -35,18 +38,18 @@ import { useForm } from "react-hook-form";
 import * as z from "zod";
 import {
   FormField,
+  FormInput,
   FormSubmit,
   FormWrapper,
 } from "@/components/custom/blocks/FormBlock";
-import { InputBlock } from "@/components/custom/blocks/InputBlock";
 
 const schema = z.object({
-  companyName: z.string().min(2, "Company name is strictly required."),
-  workEmail: z.string().email("Invalid corporate email format detected."),
-  password: z.string().min(8, "Security requirement: Minimum 8 characters."),
+  name: z.string().min(2, "Tell us your name."),
+  email: z.string().email("That email does not look right."),
+  password: z.string().min(8, "Use at least 8 characters."),
 });
 
-export default function EnterpriseForm() {
+export default function Signup() {
   const {
     register,
     handleSubmit,
@@ -55,63 +58,129 @@ export default function EnterpriseForm() {
 
   return (
     <FormWrapper
-      title="Enterprise Registration"
-      description="Click inside the fields and immediately blur away to trigger Zod validation states."
+      title="Create your account"
+      description="Leave a field and it is checked."
       onSubmit={handleSubmit(async (data) => console.log(data))}
     >
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-        <div className="sm:col-span-2">
-          <FormField label="Company Name" error={errors.companyName?.message}>
-            <InputBlock {...register("companyName")} placeholder="e.g. Acme Corp" />
-          </FormField>
-        </div>
+      <FormField label="Full name" error={errors.name?.message}>
+        <FormInput {...register("name")} placeholder="Ada Lovelace" />
+      </FormField>
+      <FormField label="Work email" error={errors.email?.message}>
+        <FormInput {...register("email")} type="email" placeholder="ada@company.com" />
+      </FormField>
+      <FormField label="Password" hint="At least 8 characters." error={errors.password?.message}>
+        <FormInput {...register("password")} type="password" />
+      </FormField>
 
-        <FormField label="Work Email" error={errors.workEmail?.message}>
-          <InputBlock
-            {...register("workEmail")}
-            type="email"
-            placeholder="name@company.com"
-          />
-        </FormField>
-
-        <FormField label="Secure Password" error={errors.password?.message}>
-          <InputBlock {...register("password")} type="password" placeholder="••••••••" />
-        </FormField>
-      </div>
-
-      <FormSubmit isSubmitting={isSubmitting}>Create Workspace</FormSubmit>
+      <FormSubmit isSubmitting={isSubmitting} loadingLabel="Creating workspace">
+        Create account
+      </FormSubmit>
     </FormWrapper>
   );
 }
 ```
 
-## Submitting
+## Contact
 
-- Pass `isSubmitting` to `FormSubmit` to swap the label for a spinner and disable the button, which is what blocks double submits.
+A choice, a message and a thank-you state that replaces the form.
+
+- `FormChoices` is one choice out of a few, with a pill that glides to the selected option.
+- `FormSuccess` takes the form's place once it is sent.
 
 ```tsx
 "use client";
 
+import { useState } from "react";
+import {
+  FormChoices,
+  FormField,
+  FormSubmit,
+  FormSuccess,
+  FormTextarea,
+  FormWrapper,
+} from "@/components/custom/blocks/FormBlock";
+
+export default function Contact() {
+  const [topic, setTopic] = useState("sales");
+  const [sent, setSent] = useState(false);
+
+  return (
+    <FormWrapper
+      title="Talk to us"
+      description="We reply within one working day."
+      onSubmit={(e) => {
+        e.preventDefault();
+        setSent(true);
+      }}
+    >
+      {sent ? (
+        <FormSuccess title="Message sent" description="Someone will be in touch shortly." />
+      ) : (
+        <>
+          <FormField label="What is it about?">
+            <FormChoices
+              label="Topic"
+              value={topic}
+              onChange={setTopic}
+              options={[
+                { value: "sales", label: "Sales" },
+                { value: "support", label: "Support" },
+                { value: "other", label: "Other" },
+              ]}
+            />
+          </FormField>
+          <FormField label="Message">
+            <FormTextarea placeholder="Tell us a little about what you need" />
+          </FormField>
+          <FormSubmit>Send message</FormSubmit>
+        </>
+      )}
+    </FormWrapper>
+  );
+}
+```
+
+## Multi-step
+
+A progress bar, back and continue, and fields that blur in at each step.
+
+- `FormStep` blurs its children in whenever its `key` changes.
+- `FormProgress` takes the current `step` and the `total`.
+
+```tsx
+"use client";
+
+import { useState } from "react";
 import {
   FormField,
+  FormInput,
+  FormProgress,
+  FormStep,
   FormSubmit,
   FormWrapper,
 } from "@/components/custom/blocks/FormBlock";
-import { InputBlock } from "@/components/custom/blocks/InputBlock";
 
-export default function SubmittingForm() {
+export default function SetupSteps() {
+  const [step, setStep] = useState(1);
+
   return (
     <FormWrapper
-      title="Newsletter Signup"
-      description="FormSubmit swaps its label for a spinner and disables itself while isSubmitting is true."
-      onSubmit={(e) => e.preventDefault()}
+      title="Set up your workspace"
+      onSubmit={(e) => {
+        e.preventDefault();
+        setStep((s) => Math.min(3, s + 1));
+      }}
     >
-      <FormField label="Email Address">
-        <InputBlock type="email" placeholder="Enter your email..." />
-      </FormField>
+      <FormProgress step={step} total={3} label={["Account", "Workspace", "Invite"][step - 1]} />
 
-      {/* Wire this to react-hook-form's formState.isSubmitting */}
-      <FormSubmit isSubmitting>Subscribe Now</FormSubmit>
+      {/* A new key blurs the next step's fields in. */}
+      <FormStep key={step}>
+        <FormField label={step === 1 ? "Email" : step === 2 ? "Workspace name" : "Teammate"}>
+          <FormInput placeholder="Type here" />
+        </FormField>
+      </FormStep>
+
+      <FormSubmit>{step === 3 ? "Finish" : "Continue"}</FormSubmit>
     </FormWrapper>
   );
 }
@@ -119,72 +188,75 @@ export default function SubmittingForm() {
 
 ## About Shadcn Form
 
-**What it is.** `FormWrapper`, `FormField` and `FormSubmit` provide a styled form container with a spinning glow border that brightens on hover, glitching error text, and a submit button that disables itself while `isSubmitting` is true.
+**What it is.** A set of form parts on one soft tray: `FormWrapper`, `FormField`, `FormInput`, `FormTextarea`, `FormChoices`, `FormSubmit`, `FormProgress`, `FormStep` and `FormSuccess`. They carry layout, labels, errors and motion; the state is yours, with `useState` or `react-hook-form` and Zod.
 
-**How it is built.** `color` sets one CSS variable on the wrapper that tints the border and the submit button. The wrapper never clones or intercepts child `ref`s, so native HTML forms, controlled `useState`, and `react-hook-form` (`register()` + `zodResolver`) all work out of the box.
+**How it is built.** React with no animation library. Fields sit in soft gray wells with no border, an error opens a row for itself and blurs in, and the form arrives top to bottom. `FormField` links its label, hint and error to the control with `id`, `aria-invalid` and `aria-describedby`. It follows your theme's `--primary`, so the Themes page restyles it.
 
-**When to use it.** Use `FormWrapper` for single-step forms, settings panels, and schema-validated inputs. For multi-step flows, use [Wizard](https://avaraui.com/docs/nextjs/wizard) or [Stepper](https://avaraui.com/docs/nextjs/stepper).
+**When to use it.** Sign-up and contact forms, onboarding flows, settings pages and anywhere fields need consistent spacing and validation styling.
 
 ## For AI agents
 
 **When to use**
 
-- Single-page forms with `react-hook-form` + `zod` or plain `useState`
-- Forms needing built-in `isSubmitting` loading lock on `FormSubmit`
+- Any form that needs consistent fields, validation messages and a submit button: sign-up, contact, onboarding, settings
 
 **When not to use**
 
-- Pre-built login/signup/onboarding screens — use [Auth Forms](https://avaraui.com/docs/nextjs/auth-forms)
-- Multi-step flows — use [Wizard](https://avaraui.com/docs/nextjs/wizard)
+- A login or register screen with social buttons: use [Auth Forms](https://avaraui.com/docs/nextjs/auth-forms)
+- Selecting from a long list: use [Select](https://avaraui.com/docs/nextjs/select)
 
 **Agent notes**
 
-- Named exports from `@/components/custom/blocks/FormBlock`: `FormWrapper`, `FormField`, `FormError`, `FormSubmit`
-- `FormSubmit` is a `type="submit"` button, so pass `onSubmit` to `FormWrapper` (that renders the `<form>`) or it will not submit anything
-- `FormField` renders its `label` without `htmlFor`; give the input its own `aria-label` or `id` handling if screen readers need the name
-- Install optional schema packages (`npm install react-hook-form zod @hookform/resolvers`) only if using `zodResolver`
+- Named exports from `@/components/custom/blocks/FormBlock`: `FormWrapper`, `FormField`, `FormError`, `FormInput`, `FormTextarea`, `FormChoices`, `FormSubmit`, `FormProgress`, `FormStep`, `FormSuccess`
+- Layout and styling only: bring your own state. With react-hook-form, spread `register("name")` on `FormInput` or `FormTextarea` (they forward the ref) and pass `errors.name?.message` to `FormField`
+- `FormField` clones its single child to add `id`, `aria-invalid` and `aria-describedby`, so give it one control as the child
+- `FormSubmit` is `type="submit"`; pass `isSubmitting` to disable it and show `loadingLabel`
+- Honours `prefers-reduced-motion`: fields and errors appear without animating
 
 ## Props Reference
 
 | Component | Prop | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `FormWrapper` | `title` | `string` | `undefined` | Heading shown above the divider. Omit it (along with `description`) to drop the header entirely. |
-| `FormWrapper` | `description` | `string` | `undefined` | Supporting copy rendered under the title. |
-| `FormWrapper` | `color` | `"primary" \| "indigo" \| "rose" \| "emerald" \| "zinc" \| string` | `"primary"` | Drives the animated border and the submit button. Accepts a preset name or a hex string starting with `#`; any other string falls back to `primary`. |
-| `FormWrapper` | `onSubmit` | `(e: React.FormEvent) => void` | `undefined` | When provided the children are wrapped in a `<form>`; otherwise a plain `<div>` is used. |
-| `FormField` | `label` | `string` | `undefined` | Field label. Turns red automatically while `error` is set. |
-| `FormField` | `error` | `string` | `undefined` | Message to render below the input. Falsy values render nothing. |
-| `FormField` | `errorVariant` | `"glitch" \| "default"` | `"glitch"` | Selects the animated RGB-split error text or the static one. |
-| `FormError` | `message` | `string` | `undefined` | Standalone error renderer, for when you are not using `FormField`. |
-| `FormError` | `variant` | `"glitch" \| "default"` | `"glitch"` | Animated RGB-split text or the static red text. |
-| `FormSubmit` | `isSubmitting` | `boolean` | `false` | Replaces the label with a spinner and disables the button. |
+| `FormWrapper` | `title / description` | `string` | - | Header text. |
+| `FormWrapper` | `icon` | `ReactNode` | - | A chip above the title. |
+| `FormWrapper` | `onSubmit` | `(e: FormEvent) => void` | - | Renders a `form` element. Without it the children render in a `div`. |
+| `FormField` | `label / hint` | `string` | - | The label, and a note under the control. |
+| `FormField` | `error` | `string` | - | Opens an error row under the control. |
+| `FormField` | `optional` | `boolean` | `false` | Marks the field as optional. |
+| `FormInput` | `icon` | `ReactNode` | - | A leading icon inside the field. Other `input` attributes pass through. |
+| `FormTextarea` | `rows` | `number` | `4` | Visible lines. Other `textarea` attributes pass through. |
+| `FormChoices` | `options / value / onChange` | `&#123; value, label &#125;[], string, function` | Required | One choice out of a few. |
+| `FormChoices` | `label` | `string` | Required | Names the group for screen readers. |
+| `FormSubmit` | `isSubmitting` | `boolean` | `false` | Disables the button and shows a spinner. |
+| `FormSubmit` | `loadingLabel` | `string` | `"Please wait"` | Text beside the spinner. |
+| `FormProgress` | `step / total / label` | `number, number, string` | step, total required | The current step from 1, the number of steps, and its name. |
+| `FormSuccess` | `title / description / actionLabel / onAction` | `string, string, string, function` | - | The state after a submit. |
 
 ## Works with other components
 
-- Compose [Input](https://avaraui.com/docs/nextjs/input), [Select](https://avaraui.com/docs/nextjs/select), and [Date Picker](https://avaraui.com/docs/nextjs/date-picker) fields inside `FormWrapper`.
-- Pair `onSubmit` with [Sonner](https://avaraui.com/docs/nextjs/sonner) or [Alert](https://avaraui.com/docs/nextjs/alert) for server response feedback.
-- Use [Auth Forms](https://avaraui.com/docs/nextjs/auth-forms) when you want finished login and signup screens instead of assembling fields.
-- Split a long form into steps with [Wizard](https://avaraui.com/docs/nextjs/wizard) and keep a `FormWrapper` on each step.
+- Open a form in a [Dialog](https://avaraui.com/docs/nextjs/dialog) or a [Drawer](https://avaraui.com/docs/nextjs/drawer).
+- Add a photo field with the `photo` [File Upload](https://avaraui.com/docs/nextjs/file-upload) dropzone.
+- Collect a score with [Star Rating](https://avaraui.com/docs/nextjs/star-rating) (`RatingPicker`) at the end of a flow.
 
-## Does FormWrapper require react-hook-form or Zod?
+## Does Form require react-hook-form or Zod?
 
-No. `FormWrapper` is state-agnostic and works with plain `useState` or native form handlers. The `react-hook-form`, `zod` and `@hookform/resolvers` packages are only needed if you want schema validation, and the registry item itself has no npm dependencies.
+No. The parts hold no state, so plain `useState` works. With react-hook-form, spread `register("field")` on `FormInput` and pass `errors.field?.message` to `FormField`.
 
-## How do I use FormWrapper with react-hook-form and Zod?
+## How do I show validation errors?
 
-Pass `handleSubmit(...)` as `onSubmit`, spread `register("name")` onto each input (the example uses `InputBlock`), and give each `FormField` `error={errors.name?.message}`. Set `isSubmitting` from `formState` on `FormSubmit`. `FormWrapper` never touches child refs, so `register()` keeps working with `zodResolver`.
+Pass the message to `FormField` as `error`. The row opens under the control, the text blurs in, the control gets a destructive ring and `aria-invalid`, and an empty `error` closes it again.
 
-## How do I stop users from submitting a form twice?
+## How do I stop users from submitting twice?
 
-Pass `isSubmitting` to `FormSubmit`. While it is true the button is disabled and shows a spinner instead of its label. Wire it to `formState.isSubmitting` from react-hook-form, or to your own loading state. Without that prop the button stays enabled.
+Pass `isSubmitting` to `FormSubmit`, for example react-hook-form's `formState.isSubmitting`. The button disables itself and swaps its label for a spinner and `loadingLabel`.
 
-## How do I change the FormWrapper border and button colour?
+## How do I build a multi-step form?
 
-Set `color` on `FormWrapper` to `primary` (the default, following your theme's `--primary`), `indigo`, `rose`, `emerald` or `zinc`, or pass a hex string such as `#0ea5e9`. One value tints the spinning border and the submit button, and the button text switches with it.
+Hold the step in state, render `FormProgress` with it, and put each step's fields in a `FormStep` with `key={step}` so they blur in on every change.
 
-## Can I turn off the glitch effect on FormField errors?
+## How do I change the form colours?
 
-Yes. Set `errorVariant="default"` on `FormField` for static red text, or use `variant="default"` on a standalone `FormError`. The glitch animation has no `prefers-reduced-motion` check, so choose the default variant for audiences who need less motion. The message text is the same in both. The message text is the same in both.
+The button, the focus ring and the progress bar use your theme's `--primary`. Change the theme or the picker above rather than passing a colour.
 
 ---
 

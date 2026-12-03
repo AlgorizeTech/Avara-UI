@@ -1,632 +1,443 @@
 "use client";
 
-import React, { useEffect, useRef, useState, useSyncExternalStore } from "react";
-
-/**
- * False while server-rendering and during hydration, true afterwards — without
- * the extra render an effect-flipped useState costs.
- */
-const subscribeToNothing = () => () => {};
-const useIsMounted = () =>
-  useSyncExternalStore(
-    subscribeToNothing,
-    () => true,
-    () => false,
-  );
-
-import { useTheme } from "next-themes";
+import React, { useEffect, useId, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
+import { ChevronDownIcon, HeartIcon } from "@/components/custom/ui/animated-icons";
+import {
+  useBlurReveal,
+  useInView,
+  usePrefersReducedMotion,
+  useSwapBlur,
+} from "@/lib/animate";
 
-export type HeartSignalVariant = "ecg-line" | "cardiac-wave" | "pulse-heart";
+export type HeartSignalVariant = "monitor" | "strip";
 
 export interface HeartSignalProps extends React.HTMLAttributes<HTMLDivElement> {
+  /** `monitor` is a vitals card, `strip` a compact pill that opens into it. */
   variant?: HeartSignalVariant;
+  /** Beats per minute to show. It does not read a sensor. */
   bpm?: number;
-  speed?: number;
-  color?: string;
-  showBPM?: boolean;
-  showGrid?: boolean;
-  className?: string;
+  /** Heading of the monitor card, and of the opened strip. */
+  label?: string;
+  /** Lets the reading drift a few beats around `bpm`, like a live feed. */
+  live?: boolean;
+  /** Shows the min, average and max wells under the trace. */
+  showStats?: boolean;
 }
 
-const PRESET_ACCENT_HEX: Record<string, string> = {
-  indigo: "#6366f1",
-  rose: "#f43f5e",
-  emerald: "#10b981",
-  zinc: "#18181b",
-};
+const TRAY =
+  "rounded-[1.75rem] bg-card ring-1 ring-[#F7F7F6] dark:ring-border/60 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]";
+const WELL = "bg-[#F7F7F6] dark:bg-background/50";
 
-/** Turns a preset accent name or custom hex string into a CSS color, or null for default theme. */
-function resolveColorAccent(color?: string): string | null {
-  if (!color || color === "primary" || color === "default") return null;
-  return PRESET_ACCENT_HEX[color] ?? color;
+/** The shape of one heartbeat: P wave, QRS spike, T wave. `t` is 0 to 1 across the beat. */
+function beatShape(t: number) {
+  const g = (c: number, w: number, a: number) => a * Math.exp(-((t - c) ** 2) / (2 * w * w));
+  return g(0.17, 0.028, 0.13) - g(0.305, 0.008, 0.16) + g(0.335, 0.009, 1) - g(0.37, 0.011, 0.3) + g(0.62, 0.05, 0.24);
 }
 
-export function HeartSignal({
-  variant = "ecg-line",
-  bpm = 75,
-  speed = 0.25,
-  color,
-  showBPM = true,
-  showGrid = true,
-  className,
-  ...props
-}: HeartSignalProps) {
-  const { resolvedTheme } = useTheme();
-  const mounted = useIsMounted();
-  const [themePrimaryColor, setThemePrimaryColor] = useState<string>("currentColor");
-  const [themeTrackColor, setThemeTrackColor] = useState<string | null>(null);
+function zoneOf(bpm: number) {
+  if (bpm < 70) return "Resting";
+  if (bpm < 100) return "Light";
+  if (bpm < 140) return "Elevated";
+  return "Peak";
+}
 
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const animationFrameRef = useRef<number | null>(null);
+/** A reading that wanders a few beats around `base`, and the min, average and max seen so far. */
+function useLiveBpm(base: number, live: boolean) {
+  const [state, setState] = useState({ bpm: base, min: base, max: base, avg: base });
+  const stats = useRef({ sum: base, n: 1, min: base, max: base, drift: 0 });
 
+  useEffect(() => {
+    stats.current = { sum: base, n: 1, min: base, max: base, drift: 0 };
+    setState({ bpm: base, min: base, max: base, avg: base });
+    if (!live) return;
+    const id = window.setInterval(() => {
+      const s = stats.current;
+      s.drift = Math.max(-6, Math.min(6, s.drift + (Math.random() - 0.5) * 4 - s.drift * 0.25));
+      const bpm = Math.round(base + s.drift);
+      s.sum += bpm;
+      s.n += 1;
+      s.min = Math.min(s.min, bpm);
+      s.max = Math.max(s.max, bpm);
+      setState({ bpm, min: s.min, max: s.max, avg: Math.round(s.sum / s.n) });
+    }, 1500);
+    return () => window.clearInterval(id);
+  }, [base, live]);
 
-  // Real-time semantic CSS theme color resolver (supports standard CSS vars and Shadcn HSL variables)
-  const getActivePrimaryColor = (): string => {
-    if (typeof window === "undefined") return resolvedTheme === "dark" ? "#f43f5e" : "#e11d48";
-    try {
-      // 1. Direct CSS variable evaluation
-      const dummy = document.createElement("div");
-      dummy.style.color = "var(--primary)";
-      dummy.style.position = "absolute";
-      dummy.style.visibility = "hidden";
-      dummy.style.pointerEvents = "none";
-      document.body.appendChild(dummy);
-      let computedColor = window.getComputedStyle(dummy).color;
-      document.body.removeChild(dummy);
+  return state;
+}
 
-      if (computedColor && computedColor !== "rgba(0, 0, 0, 0)" && computedColor !== "transparent") {
-        return computedColor;
+/** Beats an element on every heartbeat: a quick double thump. */
+function useBeat(ref: React.RefObject<HTMLElement | null>, bpm: number, enabled = true) {
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !enabled || typeof el.animate !== "function") return;
+    const a = el.animate(
+      [
+        { transform: "scale(1)", offset: 0 },
+        { transform: "scale(1.2)", offset: 0.12 },
+        { transform: "scale(1)", offset: 0.26 },
+        { transform: "scale(1.1)", offset: 0.38 },
+        { transform: "scale(1)", offset: 0.55 },
+        { transform: "scale(1)", offset: 1 },
+      ],
+      { duration: 60000 / bpm, iterations: Infinity, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
+    );
+    return () => a.cancel();
+  }, [ref, bpm, enabled]);
+}
+
+/** A scrolling ECG trace on a canvas. It pauses off screen and draws still under reduced motion. */
+function EcgTrace({ bpm, className, line = 2.25 }: { bpm: number; className?: string; line?: number }) {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const bpmRef = useRef(bpm);
+  const visible = useInView(canvas);
+  const still = usePrefersReducedMotion();
+  bpmRef.current = bpm;
+
+  useEffect(() => {
+    const el = canvas.current;
+    const ctx = el?.getContext("2d");
+    if (!el || !ctx) return;
+
+    let w = 0;
+    let h = 0;
+    const fit = () => {
+      const dpr = window.devicePixelRatio || 1;
+      w = el.clientWidth;
+      h = el.clientHeight;
+      el.width = Math.max(1, Math.round(w * dpr));
+      el.height = Math.max(1, Math.round(h * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    fit();
+    const ro = new ResizeObserver(() => {
+      fit();
+      if (still) drawStill();
+    });
+    ro.observe(el);
+
+    const yOf = (v: number) => h * 0.74 - v * h * 0.58;
+    const color = () => getComputedStyle(el).color;
+
+    function drawStill() {
+      ctx!.clearRect(0, 0, w, h);
+      ctx!.strokeStyle = color();
+      ctx!.lineWidth = line;
+      ctx!.lineJoin = "round";
+      ctx!.beginPath();
+      for (let x = 0; x <= w; x += 1) {
+        const t = ((x / w) * 2.6) % 1;
+        const y = yOf(beatShape(t));
+        if (x === 0) ctx!.moveTo(x, y);
+        else ctx!.lineTo(x, y);
       }
-
-      // 2. Shadcn HSL CSS variable format fallback (hsl(var(--primary)))
-      const dummyHsl = document.createElement("div");
-      dummyHsl.style.color = "hsl(var(--primary))";
-      dummyHsl.style.position = "absolute";
-      dummyHsl.style.visibility = "hidden";
-      dummyHsl.style.pointerEvents = "none";
-      document.body.appendChild(dummyHsl);
-      computedColor = window.getComputedStyle(dummyHsl).color;
-      document.body.removeChild(dummyHsl);
-
-      if (computedColor && computedColor !== "rgba(0, 0, 0, 0)" && computedColor !== "transparent") {
-        return computedColor;
-      }
-    } catch {
-      // Colour could not be resolved; the theme default below is used.
+      ctx!.stroke();
     }
-    return resolvedTheme === "dark" ? "#f43f5e" : "#e11d48";
-  };
 
-  // Dynamically observe and resolve exact active site theme --primary CSS color variable
-  useEffect(() => {
-    if (typeof window === "undefined" || !mounted) return;
+    if (still) {
+      drawStill();
+      return () => ro.disconnect();
+    }
+    if (!visible) return () => ro.disconnect();
 
-    const updateThemeColor = () => {
-      const activeColor = getActivePrimaryColor();
-      setThemePrimaryColor(activeColor);
+    const PX_PER_MS = 0.11;
+    const points: { t: number; v: number }[] = [];
+    let phase = 0;
+    let last = performance.now();
+    let raf = 0;
 
-      // The unlit track follows the theme's --muted surface.
-      const probe = document.createElement("div");
-      probe.style.color = "var(--muted)";
-      probe.style.position = "absolute";
-      probe.style.visibility = "hidden";
-      probe.style.pointerEvents = "none";
-      document.body.appendChild(probe);
-      const muted = window.getComputedStyle(probe).color;
-      document.body.removeChild(probe);
-      setThemeTrackColor(muted && muted !== "rgba(0, 0, 0, 0)" && muted !== "transparent" ? muted : null);
-    };
+    const frame = (now: number) => {
+      const dt = now - last;
+      last = now;
+      phase = (phase + (dt * bpmRef.current) / 60000) % 1;
+      points.push({ t: now, v: beatShape(phase) });
+      while (points.length && (now - points[0].t) * PX_PER_MS > w + 12) points.shift();
 
-    updateThemeColor();
+      ctx.clearRect(0, 0, w, h);
+      const c = color();
+      ctx.strokeStyle = c;
+      ctx.fillStyle = c;
+      ctx.lineWidth = line;
+      ctx.lineJoin = "round";
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      points.forEach((p, i) => {
+        const x = w - 6 - (now - p.t) * PX_PER_MS;
+        if (i === 0) ctx.moveTo(x, yOf(p.v));
+        else ctx.lineTo(x, yOf(p.v));
+      });
+      ctx.stroke();
 
-    const observer = new MutationObserver(() => updateThemeColor());
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["class", "style", "data-theme"],
-    });
-
-    return () => observer.disconnect();
-  }, [mounted, resolvedTheme]);
-
-  // Resolve picked color from color picker or fallback to exact active header primary theme color
-  const resolvedPickerColor = resolveColorAccent(color);
-  const effectiveColor =
-    resolvedPickerColor ||
-    (themePrimaryColor !== "currentColor"
-      ? themePrimaryColor
-      : getActivePrimaryColor());
-
-  // Real-time Canvas Rendering Engine
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    const container = containerRef.current;
-    if (!canvas || !container) return;
-
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    let width = (canvas.width = container.clientWidth);
-    let height = (canvas.height = container.clientHeight);
-
-    // Applied on the next frame, and only when the size really changed: resizing the
-    // canvas inside the observer callback makes the browser report "ResizeObserver
-    // loop completed with undelivered notifications" on every layout pass.
-    let resizeFrame = 0;
-    const handleResize = () => {
-      resizeFrame = 0;
-      if (!container || !canvas) return;
-      if (canvas.width !== container.clientWidth) width = canvas.width = container.clientWidth;
-      if (canvas.height !== container.clientHeight) height = canvas.height = container.clientHeight;
-    };
-
-    const resizeObserver = new ResizeObserver(() => {
-      if (!resizeFrame) resizeFrame = requestAnimationFrame(handleResize);
-    });
-    resizeObserver.observe(container);
-
-    let time = 0;
-    const maxHistory = 450;
-    const historyPoints: number[] = [];
-
-    // Sharp linear piecewise vertex calculator
-    const getSharpPiecewiseY = (cycleNorm: number, h: number, pScale: number, dScale: number, tScale: number): number => {
-      const cy = h / 2;
-      const tNorm = ((cycleNorm % 1) + 1) % 1;
-
-      const keypoints: [number, number][] = [
-        [0.0, 0],
-        [0.06, 0],
-        [0.10, -h * 0.16 * tScale],
-        [0.14, 0],
-        [0.18, h * 0.20 * dScale],
-        [0.23, -h * 0.44 * pScale],
-        [0.28, h * 0.24 * dScale],
-        [0.32, 0],
-        [0.40, 0],
-        [0.45, -h * 0.14 * tScale],
-        [0.50, 0],
-        [1.0, 0],
-      ];
-
-      for (let i = 0; i < keypoints.length - 1; i++) {
-        const [t1, y1] = keypoints[i];
-        const [t2, y2] = keypoints[i + 1];
-
-        if (tNorm >= t1 && tNorm <= t2) {
-          const segP = (tNorm - t1) / (t2 - t1);
-          return cy + (y1 + segP * (y2 - y1));
-        }
-      }
-
-      return cy;
-    };
-
-    // Smooth Reference Image Waveform Calculator for Pulse Heart Variant
-    const getReferenceSmoothWaveY = (t: number, h: number, amplitudeMult = 1.0): number => {
-      const cy = h / 2;
-      const tNorm = ((t % 1) + 1) % 1;
-
-      if (tNorm < 0.08 || tNorm > 0.92) return cy;
-
-      // Left EKG Pulse Wave
-      if (tNorm >= 0.08 && tNorm < 0.16) {
-        const p = (tNorm - 0.08) / 0.08;
-        return cy - Math.sin(p * Math.PI) * (h * 0.14 * amplitudeMult);
-      }
-      if (tNorm >= 0.16 && tNorm < 0.22) {
-        const p = (tNorm - 0.16) / 0.06;
-        return cy + Math.sin(p * Math.PI) * (h * 0.2 * amplitudeMult);
-      }
-      if (tNorm >= 0.22 && tNorm < 0.32) {
-        const p = (tNorm - 0.22) / 0.10;
-        return cy - Math.sin(p * Math.PI) * (h * 0.38 * amplitudeMult);
-      }
-      if (tNorm >= 0.32 && tNorm < 0.38) {
-        const p = (tNorm - 0.32) / 0.06;
-        return cy + Math.sin(p * Math.PI) * (h * 0.22 * amplitudeMult);
-      }
-
-      // Middle baseline segment behind organ
-      if (tNorm >= 0.38 && tNorm < 0.62) return cy;
-
-      // Right EKG Pulse Wave
-      if (tNorm >= 0.62 && tNorm < 0.68) {
-        const p = (tNorm - 0.62) / 0.06;
-        return cy - Math.sin(p * Math.PI) * (h * 0.14 * amplitudeMult);
-      }
-      if (tNorm >= 0.68 && tNorm < 0.74) {
-        const p = (tNorm - 0.68) / 0.06;
-        return cy + Math.sin(p * Math.PI) * (h * 0.2 * amplitudeMult);
-      }
-      if (tNorm >= 0.74 && tNorm < 0.84) {
-        const p = (tNorm - 0.74) / 0.10;
-        return cy - Math.sin(p * Math.PI) * (h * 0.4 * amplitudeMult);
-      }
-      if (tNorm >= 0.84 && tNorm < 0.92) {
-        const p = (tNorm - 0.84) / 0.08;
-        return cy + Math.sin(p * Math.PI) * (h * 0.22 * amplitudeMult);
-      }
-
-      return cy;
-    };
-
-    // Clean Classic Vector SVG Heart Icon
-    const drawClassicHeartIcon = (c: CanvasRenderingContext2D, cx: number, cy: number, scale: number) => {
-      c.save();
-      c.translate(cx, cy);
-      c.scale(scale * 6.5, scale * 6.5);
-      c.translate(-12, -12);
-
-      const path = new Path2D(
-        "M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
-      );
-      c.fill(path);
-      c.restore();
-    };
-
-    const render = () => {
-      const isDark = resolvedTheme === "dark";
-      const currentBaselineY = height / 2;
-
-      // 100% Solid Opaque Base Colors (Zero Alpha Overlap Seams): the theme's
-      // --muted, with neutral hex fallbacks until it resolves.
-      const baseSolidColor = themeTrackColor ?? (isDark ? "#27272a" : "#e4e4e7");
-
-      const pulseFrequency = (bpm / 120) * speed * 0.35;
-      time += 0.004 * pulseFrequency * 60;
-
-      ctx.clearRect(0, 0, width, height);
-
-      const gridSize = width < 640 ? 24 : 32;
-
-      // 1. GRID BACKGROUND LAYER
-      if (showGrid) {
-        ctx.strokeStyle = isDark ? "rgba(255, 255, 255, 0.04)" : "rgba(0, 0, 0, 0.035)";
-        ctx.lineWidth = 1;
-
-        for (let x = 0; x < width; x += gridSize) {
-          ctx.beginPath();
-          ctx.moveTo(x, 0);
-          ctx.lineTo(x, height);
-          ctx.stroke();
-        }
-
-        for (let y = 0; y < height; y += gridSize) {
-          ctx.beginPath();
-          ctx.moveTo(0, y);
-          ctx.lineTo(width, y);
-          ctx.stroke();
-        }
-      }
-
-      // VARIANT 1: "ecg-line"
-      if (variant === "ecg-line") {
-        ctx.lineJoin = "miter";
-        ctx.lineCap = "square";
-        ctx.miterLimit = 10;
-
-        const cycleProgress = time * 0.38;
-        const beatIndex = Math.floor(cycleProgress);
-
-        const peakScale = 0.55 + Math.abs(Math.sin(beatIndex * 2.3) * 0.55 + Math.cos(beatIndex * 0.9) * 0.25);
-        const dipScale = 0.6 + Math.abs(Math.cos(beatIndex * 1.8) * 0.45);
-        const tWaveScale = 0.6 + Math.abs(Math.sin(beatIndex * 1.3) * 0.45);
-
-        const cycle = cycleProgress % 1;
-        const signalY = getSharpPiecewiseY(cycle, height, peakScale, dipScale, tWaveScale);
-
-        historyPoints.push(signalY);
-        if (historyPoints.length > maxHistory) {
-          historyPoints.shift();
-        }
-
-        const targetPercent = width >= 768 ? 0.82 : 0.72;
-        const targetThresholdX = width * targetPercent;
-        const stepX = targetThresholdX / (maxHistory - 1);
-        const strokeW = width < 640 ? 2.8 : 3.2;
-
-        // Ambient outer glow trace
-        ctx.save();
+      const head = points[points.length - 1];
+      if (head) {
+        const x = w - 6;
+        const y = yOf(head.v);
+        ctx.globalAlpha = 0.18;
         ctx.beginPath();
-        for (let i = 0; i < historyPoints.length; i++) {
-          const px = i * stepX;
-          const py = historyPoints[i];
-          if (i === 0) ctx.moveTo(px, py);
-          else ctx.lineTo(px, py);
-        }
-        ctx.strokeStyle = effectiveColor;
-        ctx.globalAlpha = 0.25;
-        ctx.lineWidth = strokeW * 2.2;
-        ctx.stroke();
-        ctx.restore();
-
-        // Main sharp line trace
-        ctx.save();
-        ctx.beginPath();
-        for (let i = 0; i < historyPoints.length; i++) {
-          const px = i * stepX;
-          const py = historyPoints[i];
-          if (i === 0) ctx.moveTo(px, py);
-          else ctx.lineTo(px, py);
-        }
-
-        ctx.strokeStyle = effectiveColor;
-        ctx.lineWidth = strokeW;
-        ctx.stroke();
-        ctx.restore();
-
-        // Active Glowing Tip Cursor
-        if (historyPoints.length > 0) {
-          const headX = Math.min((historyPoints.length - 1) * stepX, targetThresholdX);
-          const headY = historyPoints[historyPoints.length - 1];
-
-          const pulseRing = (time * 4) % 1;
-          const dotR = width < 640 ? 6 : 7;
-
-          ctx.strokeStyle = effectiveColor;
-          ctx.globalAlpha = (1 - pulseRing) * 0.85;
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.arc(headX, headY, dotR - 1 + pulseRing * 13, 0, Math.PI * 2);
-          ctx.stroke();
-          ctx.globalAlpha = 1.0;
-
-          ctx.fillStyle = effectiveColor;
-          ctx.beginPath();
-          ctx.arc(headX, headY, dotR, 0, Math.PI * 2);
-          ctx.fill();
-
-          ctx.fillStyle = "#ffffff";
-          ctx.beginPath();
-          ctx.arc(headX, headY, dotR * 0.4, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-
-      // VARIANT 2: "cardiac-wave"
-      else if (variant === "cardiac-wave") {
-        const leads = 3;
-        const strokeW = width < 640 ? 2.6 : 3.2;
-
-        for (let l = 0; l < leads; l++) {
-          ctx.beginPath();
-          const opacity = 1 - l * 0.28;
-          const freq = 0.012 + l * 0.004;
-
-          const waveModulation = 0.75 + Math.sin(time * 0.25 + l) * 0.35;
-          const amp = height * (0.2 - l * 0.04) * waveModulation;
-          const speedOffset = time * (0.35 + l * 0.12);
-
-          for (let x = 0; x < width; x += 3) {
-            const y = currentBaselineY + Math.sin(x * freq + speedOffset) * amp * Math.sin((x / width) * Math.PI);
-            if (x === 0) ctx.moveTo(x, y);
-            else ctx.lineTo(x, y);
-          }
-
-          ctx.strokeStyle = effectiveColor;
-          ctx.globalAlpha = opacity;
-          ctx.lineWidth = strokeW - l * 0.5;
-          ctx.stroke();
-        }
-        ctx.globalAlpha = 1.0;
-
-        // Soft bottom equalizer bars
-        const bars = width < 640 ? 18 : 24;
-        const barWidth = width / (bars * 2.2);
-        for (let i = 0; i < bars; i++) {
-          const dynamicHeightMod = 0.65 + Math.sin(time * 0.9 + i) * 0.4;
-          const barHeight = (12 + Math.abs(Math.sin(time * 0.9 + i * 0.3)) * (height * 0.18)) * dynamicHeightMod;
-          const bx = (i * width) / bars + barWidth;
-          const by = height - 16;
-
-          ctx.fillStyle = effectiveColor;
-          ctx.globalAlpha = 0.45 + Math.sin(time * 1.2 + i) * 0.2;
-          ctx.fillRect(bx, by - barHeight, barWidth, barHeight);
-        }
-        ctx.globalAlpha = 1.0;
-      }
-
-      // VARIANT 3: "pulse-heart"
-      else if (variant === "pulse-heart") {
-        ctx.lineJoin = "round";
-        ctx.lineCap = "round";
-
-        const padX = width < 640 ? 35 : 70;
-        const startX = padX;
-        const endX = width - padX;
-        const drawW = endX - startX;
-        const centerX = width / 2;
-        const baseHeartScale = Math.min(width, height) * 0.00165;
-
-        const sweepProgress = (time * 0.14) % 1;
-        const sweepX = startX + sweepProgress * drawW;
-
-        const distFromCenter = Math.abs(sweepX - centerX);
-        const heartPulse = distFromCenter < 110 ? Math.sin((1 - distFromCenter / 110) * Math.PI) * 0.12 : 0;
-        const currentHeartScale = baseHeartScale * (1 + heartPulse);
-
-        const heartOverlapRadius = 46 * currentHeartScale;
-        const heartLeftWallX = centerX - heartOverlapRadius;
-        const heartRightWallX = centerX + heartOverlapRadius;
-
-        const drawExteriorWaveformSegments = (c: CanvasRenderingContext2D) => {
-          c.beginPath();
-          const points = 350;
-
-          let drawingLeft = false;
-          for (let i = 0; i <= points; i++) {
-            const t = i / points;
-            const px = startX + t * drawW;
-            if (px > heartLeftWallX) break;
-
-            const py = getReferenceSmoothWaveY(t, height, 0.55);
-            if (!drawingLeft) {
-              c.moveTo(px, py);
-              drawingLeft = true;
-            } else {
-              c.lineTo(px, py);
-            }
-          }
-
-          let drawingRight = false;
-          for (let i = 0; i <= points; i++) {
-            const t = i / points;
-            const px = startX + t * drawW;
-            if (px < heartRightWallX) continue;
-
-            const py = getReferenceSmoothWaveY(t, height, 0.55);
-            if (!drawingRight) {
-              c.moveTo(px, py);
-              drawingRight = true;
-            } else {
-              c.lineTo(px, py);
-            }
-          }
-        };
-
-        const dotR = width < 640 ? 7 : 9;
-
-        // 1. Base Track Layer
-        ctx.save();
-        ctx.fillStyle = baseSolidColor;
-        ctx.beginPath();
-        ctx.arc(startX, currentBaselineY, dotR, 0, Math.PI * 2);
+        ctx.arc(x, y, line * 3.4, 0, Math.PI * 2);
         ctx.fill();
-
+        ctx.globalAlpha = 1;
         ctx.beginPath();
-        ctx.arc(endX, currentBaselineY, dotR, 0, Math.PI * 2);
+        ctx.arc(x, y, line * 1.4, 0, Math.PI * 2);
         ctx.fill();
-
-        drawExteriorWaveformSegments(ctx);
-        ctx.strokeStyle = baseSolidColor;
-        ctx.lineWidth = 3.8;
-        ctx.stroke();
-
-        drawClassicHeartIcon(ctx, centerX, currentBaselineY, currentHeartScale);
-        ctx.restore();
-
-        // 2. Vibrant Primary Color Sweep Layer
-        ctx.save();
-        ctx.beginPath();
-        ctx.rect(0, 0, sweepX, height);
-        ctx.clip();
-
-        drawExteriorWaveformSegments(ctx);
-        ctx.strokeStyle = effectiveColor;
-        ctx.globalAlpha = 0.3;
-        ctx.lineWidth = 8;
-        ctx.stroke();
-
-        drawExteriorWaveformSegments(ctx);
-        ctx.strokeStyle = effectiveColor;
-        ctx.globalAlpha = 1.0;
-        ctx.lineWidth = 4.2;
-        ctx.stroke();
-
-        ctx.save();
-        ctx.fillStyle = effectiveColor;
-        drawClassicHeartIcon(ctx, centerX, currentBaselineY, currentHeartScale);
-        ctx.restore();
-
-        if (sweepX >= startX) {
-          ctx.fillStyle = effectiveColor;
-          ctx.beginPath();
-          ctx.arc(startX, currentBaselineY, dotR, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        if (sweepX >= endX - 5) {
-          ctx.fillStyle = effectiveColor;
-          ctx.beginPath();
-          ctx.arc(endX, currentBaselineY, dotR, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        ctx.restore();
-
-        // 3. Leading Sweep Head Tip
-        if (sweepX >= startX && sweepX <= endX) {
-          if (sweepX < heartLeftWallX || sweepX > heartRightWallX) {
-            const sweepNorm = sweepProgress;
-            const sweepY = getReferenceSmoothWaveY(sweepNorm, height, 0.55);
-            const pulseRing = (time * 4) % 1;
-
-            ctx.save();
-            ctx.strokeStyle = effectiveColor;
-            ctx.globalAlpha = (1 - pulseRing) * 0.85;
-            ctx.lineWidth = 2.2;
-            ctx.beginPath();
-            ctx.arc(sweepX, sweepY, dotR + pulseRing * 14, 0, Math.PI * 2);
-            ctx.stroke();
-            ctx.globalAlpha = 1.0;
-
-            ctx.fillStyle = effectiveColor;
-            ctx.beginPath();
-            ctx.arc(sweepX, sweepY, dotR + 1, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.fillStyle = "#ffffff";
-            ctx.beginPath();
-            ctx.arc(sweepX, sweepY, dotR * 0.4, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.restore();
-          }
-        }
       }
-
-      animationFrameRef.current = requestAnimationFrame(render);
+      raf = requestAnimationFrame(frame);
     };
-
-    render();
+    raf = requestAnimationFrame(frame);
 
     return () => {
-      if (animationFrameRef.current) {
-        cancelAnimationFrame(animationFrameRef.current);
-      }
-      if (resizeFrame) cancelAnimationFrame(resizeFrame);
-      resizeObserver.disconnect();
+      cancelAnimationFrame(raf);
+      ro.disconnect();
     };
-  }, [variant, bpm, speed, effectiveColor, themeTrackColor, showGrid, resolvedTheme]);
+  }, [visible, still, line]);
 
   return (
-    <div
-      ref={containerRef}
-      className={cn(
-        "relative w-full h-full min-h-[450px] sm:min-h-[540px] lg:min-h-[640px] flex items-center justify-center select-none overflow-hidden rounded-2xl bg-card text-card-foreground border border-border p-3 sm:p-5 md:p-6",
-        className
-      )}
-      {...props}
-    >
-      {/* Realtime Canvas Renderer */}
-      {/* Out of flow, so the canvas can never change the size of the box it measures. */}
-      <canvas ref={canvasRef} className="absolute inset-0 block h-full w-full" />
+    <canvas
+      ref={canvas}
+      aria-hidden
+      className={cn("block w-full text-primary [mask-image:linear-gradient(90deg,transparent,black_30%)]", className)}
+    />
+  );
+}
 
-      {/* Floating BPM Vital Telemetry Badge */}
-      {showBPM && (
-        <div className="absolute top-4 left-4 sm:top-5 sm:left-5 flex items-center gap-2 px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl bg-background/90 backdrop-blur-md border border-border shadow-sm pointer-events-none z-10">
-          <div className="relative flex items-center justify-center">
-            <span
-              className="w-2.5 h-2.5 rounded-full animate-ping absolute"
-              style={{ backgroundColor: effectiveColor }}
-            />
-            <span
-              className="w-2.5 h-2.5 rounded-full relative"
-              style={{ backgroundColor: effectiveColor }}
-            />
-          </div>
-          <div className="flex items-baseline gap-1">
-            <span className="text-sm sm:text-base font-semibold tracking-tight text-foreground leading-none">
-              {bpm}
+function LiveDot() {
+  return (
+    <span className="relative flex size-2">
+      <span className="absolute inline-flex size-full rounded-full bg-emerald-500/60 motion-safe:animate-ping motion-reduce:animate-none" />
+      <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
+    </span>
+  );
+}
+
+/** The number, swapping with a blur each time it changes. */
+function Reading({ value, className }: { value: number; className?: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  useSwapBlur(ref, value, 0, 2);
+  return (
+    <span ref={ref} data-swap className={cn("inline-block tabular-nums", className)}>
+      {value}
+    </span>
+  );
+}
+
+function Monitor({ bpm, label, live, showStats, className, ...rest }: Required<Pick<HeartSignalProps, "bpm" | "label" | "live" | "showStats">> & React.HTMLAttributes<HTMLDivElement>) {
+  const root = useRef<HTMLDivElement>(null);
+  const heart = useRef<HTMLSpanElement>(null);
+  const zoneRef = useRef<HTMLSpanElement>(null);
+  const reading = useLiveBpm(bpm, live);
+  const still = usePrefersReducedMotion();
+  const zone = zoneOf(reading.bpm);
+  useBlurReveal(root);
+  useBeat(heart, reading.bpm, !still);
+  useSwapBlur(zoneRef, zone, 0, 1.5);
+
+  return (
+    <div ref={root} data-reveal-root className={cn("w-full max-w-md p-6", TRAY, className)} {...rest}>
+      <div data-reveal className="flex items-center justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <span className={cn("grid size-10 place-items-center rounded-full text-primary", WELL)}>
+            <span ref={heart} className="grid">
+              <HeartIcon className="size-5 fill-current" animated={false} />
             </span>
-            <span className="text-[9px] sm:text-[10px] font-semibold text-muted-foreground uppercase leading-none">
-              BPM
-            </span>
+          </span>
+          <div>
+            <p className="text-sm font-medium text-foreground">{label}</p>
+            <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
+              <LiveDot />
+              Live
+            </p>
           </div>
         </div>
+        <span ref={zoneRef} data-swap className={cn("rounded-full px-3 py-1 text-xs font-medium text-foreground", WELL)}>
+          {zone}
+        </span>
+      </div>
+
+      <p data-reveal className="mt-6 flex items-baseline gap-2">
+        <Reading value={reading.bpm} className="text-6xl font-semibold leading-none tracking-tight text-foreground" />
+        <span className="text-sm text-muted-foreground">bpm</span>
+      </p>
+
+      <div data-reveal className={cn("mt-5 overflow-hidden rounded-[1.25rem]", WELL)}>
+        <EcgTrace bpm={reading.bpm} className="h-28" />
+      </div>
+
+      {showStats && (
+        <dl className="mt-3 grid grid-cols-3 gap-3">
+          {[
+            ["Min", reading.min],
+            ["Avg", reading.avg],
+            ["Max", reading.max],
+          ].map(([name, value]) => (
+            <div key={name} data-reveal className={cn("rounded-[1.25rem] px-4 py-3", WELL)}>
+              <dt className="text-xs text-muted-foreground">{name}</dt>
+              <dd className="mt-0.5 text-lg font-semibold text-foreground">
+                <Reading value={value as number} />
+              </dd>
+            </div>
+          ))}
+        </dl>
       )}
     </div>
   );
+}
+
+const SETTLE_CLASS = "ease-[cubic-bezier(0.22,1,0.36,1)]";
+
+/** A one-line pill that opens into the vitals monitor: one shell grows, its parts travel with it. */
+function Strip({ bpm, label, live, showStats, className, style, ...rest }: Required<Pick<HeartSignalProps, "bpm" | "label" | "live" | "showStats">> & React.HTMLAttributes<HTMLDivElement>) {
+  const root = useRef<HTMLDivElement>(null);
+  const heart = useRef<HTMLSpanElement>(null);
+  const zoneRef = useRef<HTMLSpanElement>(null);
+  const [open, setOpen] = useState(false);
+  const bodyId = useId();
+  const reading = useLiveBpm(bpm, live);
+  const still = usePrefersReducedMotion();
+  const zone = zoneOf(reading.bpm);
+  useBlurReveal(root);
+  useBeat(heart, reading.bpm, !still);
+  useSwapBlur(zoneRef, zone, 0, 1.5);
+
+  // Escape and an outside press both close it.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onDown = (e: PointerEvent) => {
+      if (!root.current?.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onDown);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onDown);
+    };
+  }, [open]);
+
+  /** Each part of the open card blurs in on its own beat, and leaves together, fast. */
+  const part = (i: number) => ({
+    className: cn(
+      "transition-[opacity,filter,transform] motion-reduce:transition-none",
+      SETTLE_CLASS,
+      open ? "translate-y-0 opacity-100 [filter:none] duration-500" : "translate-y-3.5 opacity-0 [filter:blur(10px)] duration-150",
+    ),
+    style: { transitionDelay: open ? `${240 + i * 55}ms` : "0ms" },
+  });
+  /** The same blur for the two things that trade places inside the row. */
+  const swap = (shown: boolean, delay = 0) => ({
+    className: cn(
+      "transition-[opacity,filter,transform] duration-500 motion-reduce:transition-none",
+      SETTLE_CLASS,
+      shown ? "translate-x-0 opacity-100 [filter:none]" : "pointer-events-none -translate-x-3.5 opacity-0 [filter:blur(8px)]",
+    ),
+    style: { transitionDelay: shown ? `${delay}ms` : "0ms" },
+  });
+
+  return (
+    <div
+      ref={root}
+      data-reveal-root
+      className={cn(
+        "max-w-full overflow-hidden transition-[width] duration-700 motion-reduce:transition-none",
+        SETTLE_CLASS,
+        TRAY,
+        className,
+      )}
+      style={{ ...style, width: open ? "min(100%, 28rem)" : "18rem" }}
+      {...rest}
+    >
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={bodyId}
+        onClick={() => setOpen((v) => !v)}
+        className="flex w-full items-center gap-3 rounded-full p-1.5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+      >
+        <span data-reveal className={cn("grid size-10 shrink-0 place-items-center rounded-full text-primary", WELL)}>
+          <span ref={heart} className="grid">
+            <HeartIcon className="size-5 fill-current" animated={false} />
+          </span>
+        </span>
+        <p data-reveal className="flex shrink-0 items-baseline gap-1.5">
+          <Reading value={reading.bpm} className="text-lg font-semibold text-foreground" />
+          <span className="text-xs text-muted-foreground">bpm</span>
+        </p>
+        <span data-reveal className="relative h-10 min-w-0 flex-1">
+          <span aria-hidden={open} className={cn("absolute inset-0 flex items-center", swap(!open, 0).className)} style={swap(!open, 0).style}>
+            <EcgTrace bpm={reading.bpm} className="h-8" line={1.75} />
+          </span>
+          <span aria-hidden={!open} className={cn("absolute inset-0 flex flex-col justify-center pl-1", swap(open, 300).className)} style={swap(open, 300).style}>
+            <span className="truncate text-sm font-medium text-foreground">{label}</span>
+            <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
+              <LiveDot />
+              Live
+            </span>
+          </span>
+        </span>
+        <span data-reveal className={cn("grid size-10 shrink-0 place-items-center rounded-full text-foreground", WELL)}>
+          <span className={cn("grid transition-transform duration-700 motion-reduce:transition-none", SETTLE_CLASS, open && "rotate-180")}>
+            <ChevronDownIcon className="size-4" />
+          </span>
+        </span>
+      </button>
+
+      <div
+        id={bodyId}
+        className={cn(
+          "grid transition-[grid-template-rows,visibility] duration-700 motion-reduce:transition-none",
+          SETTLE_CLASS,
+          open ? "visible grid-rows-[1fr]" : "invisible grid-rows-[0fr]",
+        )}
+      >
+        <div className="min-h-0 overflow-hidden">
+          <div className="px-3 pb-3 pt-2">
+            <div {...part(0)} className={cn("relative overflow-hidden rounded-[1.25rem]", WELL, part(0).className)}>
+              <span
+                ref={zoneRef}
+                data-swap
+                className="absolute left-3 top-3 z-10 rounded-full bg-card px-3 py-1 text-xs font-medium text-foreground shadow-[0_1px_2px_rgb(0_0_0/0.05)]"
+              >
+                {zone}
+              </span>
+              <EcgTrace bpm={reading.bpm} className="h-28" />
+            </div>
+            {showStats && (
+              <dl className="mt-3 grid grid-cols-3 gap-3">
+                {[
+                  ["Min", reading.min],
+                  ["Avg", reading.avg],
+                  ["Max", reading.max],
+                ].map(([name, value], i) => (
+                  <div key={name} {...part(i + 1)} className={cn("rounded-[1.25rem] px-4 py-3", WELL, part(i + 1).className)}>
+                    <dt className="text-xs text-muted-foreground">{name}</dt>
+                    <dd className="mt-0.5 text-lg font-semibold text-foreground">
+                      <Reading value={value as number} />
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * A heartbeat readout in two designs. It animates the `bpm` you pass, with a
+ * small live drift; it does not read a sensor.
+ */
+export function HeartSignal({
+  variant = "monitor",
+  bpm = 72,
+  label = "Heart rate",
+  live = true,
+  showStats = true,
+  ...props
+}: HeartSignalProps) {
+  if (variant === "strip") return <Strip bpm={bpm} label={label} live={live} showStats={showStats} {...props} />;
+  return <Monitor bpm={bpm} label={label} live={live} showStats={showStats} {...props} />;
 }
 
 export default HeartSignal;

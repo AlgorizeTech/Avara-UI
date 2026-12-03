@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import { cn } from "@/lib/utils";
 import { Star, ArrowLeft, ArrowRight, Play, X } from "lucide-react";
-import { HalfStars } from "@/components/custom/blocks/HalfStarsBlock";
+import { StarRating } from "@/components/custom/blocks/StarRatingBlock";
 import { springLinear } from "./motion-curves";
 
 export type ReviewsVariant =
@@ -624,7 +624,7 @@ function StackedCardsCarousel({
 					className="flex items-center gap-1.5"
 					style={{ animation: `reviews-rating-in 0.25s ${EASE_OUT} backwards` }}
 				>
-					<HalfStars
+					<StarRating
 						rating={rating.shown.rating}
 						size={16}
 						showText={false}
@@ -713,7 +713,7 @@ function ReviewCard({
 			{/* Top Bar: Stars Badge + Verified Tag */}
 			<div className="flex items-center justify-between gap-2 mb-3">
 				<div className="flex items-center gap-1 bg-amber-500/10 border border-amber-500/20 px-2.5 py-1 rounded-full text-amber-500">
-					<HalfStars
+					<StarRating
 						rating={review.rating}
 						size={14}
 						showText={false}
