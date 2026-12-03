@@ -106,7 +106,7 @@ export default function Booking() {
 
 **When not to use**
 
-- Multi-day date ranges or hotel pricing: use [Range Date Picker](https://avaraui.com/docs/reactjs/range-date-picker)
+- Multi-day date ranges or hotel pricing: use [Date Range Picker](https://avaraui.com/docs/reactjs/date-range-picker)
 - Full Month/Week/Day event dashboards: use [Calendar](https://avaraui.com/docs/reactjs/calendar)
 
 **Agent notes**

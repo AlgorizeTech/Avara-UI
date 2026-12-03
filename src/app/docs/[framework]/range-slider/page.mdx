@@ -1,0 +1,157 @@
+import { docsPageMetadata } from "@/lib/docs-metadata";
+
+export const metadata = docsPageMetadata("range-slider");
+
+import { ExampleShowcaseV2 as ExampleShowcase } from "@/components/site/ExampleShowcaseV2";
+import { extractCode } from "@/lib/code";
+import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
+
+# Shadcn Range Slider
+
+A slider in five skins (pill, classic, dotted, tile and flight) plus a circular dial. One thumb or two. Headings and readouts are yours to place around it.
+
+<ExampleShowcase
+  minHeight={300}
+  headingLevel={2}
+  name="range-slider"
+  colorControl
+  columns={1}
+  installation={<Installation name="range-slider" usage="below" />}
+  examples={[
+    {
+      title: "Price range",
+      ground: "stone",
+      description: "Two thumbs. The histogram, stay count and Min and Max cards are your own markup around the slider.",
+      props: { variant: "price" },
+      usage: extractCode("src/preview/demos/range-slider-examples/price.tsx"),
+      code: extractCode("src/components/custom/blocks/RangeSliderBlock.tsx"),
+    },
+    {
+      title: "Single value",
+      ground: "stone",
+      description: "One thumb, controlled from your own state. The player card and icon are your own markup.",
+      propNotes: [
+        { prop: "value", effect: "with `onValueChange` makes it controlled." },
+      ],
+      props: { variant: "volume" },
+      usage: extractCode("src/preview/demos/range-slider-examples/volume.tsx"),
+    },
+    {
+      title: "Stepped",
+      ground: "stone",
+      description: "The dotted bar: a dot per step and a slim thumb that stays inside the range.",
+      props: { variant: "steps" },
+      usage: extractCode("src/preview/demos/range-slider-examples/steps.tsx"),
+    },
+    {
+      title: "Classic",
+      ground: "stone",
+      description: "Two round thumbs on the classic bar, with a tick per hour and a value bubble on hover. The time cards are your own markup.",
+      props: { variant: "classic" },
+      usage: extractCode("src/preview/demos/range-slider-examples/classic.tsx"),
+    },
+    {
+      title: "Tile",
+      ground: "stone",
+      description: "The button tile as a slider, three of them driving a live swatch.",
+      propNotes: [{ prop: "label", effect: "is drawn on the left of the tile." }],
+      props: { variant: "tile" },
+      usage: extractCode("src/preview/demos/range-slider-examples/tile.tsx"),
+    },
+    {
+      title: "Flight",
+      ground: "stone",
+      description: "A glowing bar with a plane at its tip, lit from the theme colour. The route card around it is your own markup.",
+      propNotes: [{ prop: "format", effect: "turns the value into the readout on the right." }],
+      props: { variant: "flight" },
+      usage: extractCode("src/preview/demos/range-slider-examples/flight.tsx"),
+    },
+    {
+      title: "Circular",
+      ground: "stone",
+      description: "A ring that stops just short of where it starts, with a clean gap between the fill and the track. Whatever you pass as children sits in the middle.",
+      props: { variant: "circular" },
+      usage: extractCode("src/preview/demos/range-slider-examples/circular.tsx"),
+    },
+  ]}
+/>
+
+## About Shadcn Range Slider
+
+**What it is.** Two exports, `RangeSlider` (straight) and `CircularRangeSlider` (a dial). Pass a number for a single thumb or `[from, to]` for a range. Neither draws a heading or readout: build that beside them.
+
+**How it is built.** React and Tailwind, no dependencies. Pointer capture drives the drag, so it works with mouse, touch and pen. Colours come from the theme tokens, so every preset and dark mode restyle it.
+
+**When to use it.** Price and date filters, volume and brightness, seat or quantity pickers.
+
+## For AI agents
+
+<AgentBrief name="range-slider">
+
+**When to use**
+
+- Picking a number or a range from a bounded scale, with live feedback
+- Price and quantity filters with a min and a max
+
+**When not to use**
+
+- A few exact choices: use <DocLink to="toggle-group">Toggle Group</DocLink>
+- A big figure picked by scrolling: use Scale Picker
+
+**Agent notes**
+
+- Named exports: `RangeSlider` and `CircularRangeSlider` from `@/components/custom/blocks/RangeSliderBlock`
+- The slider draws no label or readout. Render those yourself and read the value from `onValueChange`; `label` is only the accessible name
+- `CircularRangeSlider` takes `children` for the middle of the ring
+- The value shape follows the input: `number` gives a number back, `[number, number]` gives a pair back
+- Controlled when `value` is set; hold it in state and update it in `onValueChange`
+- Thumbs never cross. Each is `role="slider"`; arrows step, PageUp/PageDown move a tenth, Home/End jump to the ends
+
+</AgentBrief>
+
+## Props Reference
+
+<div className="overflow-x-auto mb-8">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><code>value</code>, <code>defaultValue</code></td><td><code>number | [number, number]</code></td><td>the midpoint</td><td>One thumb or two. Set <code>value</code> to control it.</td></tr>
+      <tr><td><code>onValueChange</code></td><td><code>(value) =&gt; void</code></td><td>-</td><td>Fires on every move, in the same shape as <code>value</code>.</td></tr>
+      <tr><td><code>min</code>, <code>max</code>, <code>step</code></td><td><code>number</code></td><td><code>0</code>, <code>100</code>, <code>1</code></td><td>The scale and its snap size.</td></tr>
+      <tr><td><code>format</code></td><td><code>(value: number) =&gt; string</code></td><td><code>String</code></td><td>Text for the readout and screen readers.</td></tr>
+      <tr><td><code>label</code></td><td><code>string</code></td><td>-</td><td>Accessible name for the thumbs. Not drawn.</td></tr>
+      <tr><td><code>marks</code></td><td><code>number[]</code></td><td>-</td><td>Values labelled under the track. <code>RangeSlider</code> only.</td></tr>
+      <tr><td><code>formatMark</code></td><td><code>(value: number) =&gt; string</code></td><td><code>format</code></td><td>Text for each mark, such as <code>String</code> for bare numbers. <code>RangeSlider</code> only.</td></tr>
+      <tr><td><code>children</code></td><td><code>ReactNode</code></td><td>-</td><td>Drawn in the middle of the ring. <code>CircularRangeSlider</code> only.</td></tr>
+      <tr><td><code>variant</code></td><td><code>"pill" | "classic" | "dotted" | "tile" | "flight"</code></td><td><code>"pill"</code></td><td>The skin. <code>RangeSlider</code> only. <code>classic</code> adds step ticks and a value bubble. <code>tile</code> draws <code>label</code> and the value inside; <code>flight</code> takes one thumb.</td></tr>
+      <tr><td><code>disabled</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Fades the slider and ignores input.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+## Works with other components
+
+- Put it in a <DocLink to="card">Card</DocLink> or a filter sidebar filter sidebar.
+- For a plain shadcn input slider, use `ui/slider`.
+
+## How do I make a price range slider?
+
+Pass a two-number `defaultValue`, such as `[240, 720]`, and a `format` that adds the currency. `onValueChange` returns `[from, to]`.
+
+## How do I control the value?
+
+Set `value` and update it in `onValueChange`. With only `defaultValue` the slider keeps its own state.
+
+## Is it keyboard accessible?
+
+Yes. Each thumb is focusable. Arrow keys move one `step`, PageUp and PageDown move a tenth of the scale, and Home and End jump to the ends. `aria-valuetext` uses your `format`.
+
+<DocsJsonLd slug="range-slider" />
+<FaqJsonLd slug="range-slider" />

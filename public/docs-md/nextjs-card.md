@@ -1198,7 +1198,7 @@ export default function BoardingPassCard() {
 ## Works with other components
 
 - Place [Button](https://avaraui.com/docs/nextjs/button) or [Action Button](https://avaraui.com/docs/nextjs/action-buttons) inside `CardFooter` for primary card actions.
-- Combine `ProductCard` with [Cart](https://avaraui.com/docs/nextjs/cart) and [Half Stars](https://avaraui.com/docs/nextjs/half-stars) for storefront listings.
+- Combine `ProductCard` with [Cart](https://avaraui.com/docs/nextjs/cart) and [Star Rating](https://avaraui.com/docs/nextjs/star-rating) for storefront listings.
 - Display [Avatar Stack](https://avaraui.com/docs/nextjs/avatar-stack) or [Verify Badge](https://avaraui.com/docs/nextjs/verify-badge) inside author and profile cards.
 - Use [Profile Card](https://avaraui.com/docs/nextjs/profile-card) when you want a ready-made person tile instead of composing one from `Card` parts.
 

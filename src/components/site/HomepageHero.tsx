@@ -17,7 +17,7 @@ import { Terminal } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { StackAvatar } from "@/components/custom/blocks/AvatarStackBlock";
 import { CopyButton } from "@/components/custom/blocks/CopyButtonBlock";
-import { HalfStars } from "@/components/custom/blocks/HalfStarsBlock";
+import { StarRating } from "@/components/custom/blocks/StarRatingBlock";
 import { TextAnimation } from "@/components/custom/blocks/TextAnimationBlock";
 import type { WallItem } from "@/components/custom/blocks/ImageWallBlock";
 
@@ -735,7 +735,7 @@ export const HomepageHero = forwardRef<HTMLElement, HomepageHeroProps>(
             <div className="flex flex-col items-center gap-1 sm:items-start sm:border-l sm:border-border sm:pl-5 sm:text-left">
               {typeof trust.rating === "number" && (
                 <div className="flex items-center gap-2">
-                  <HalfStars rating={trust.rating} size={15} showText={false} />
+                  <StarRating rating={trust.rating} size={15} showText={false} />
                   <span className="text-sm font-semibold tabular-nums leading-none text-foreground">{trust.rating.toFixed(1)}</span>
                 </div>
               )}

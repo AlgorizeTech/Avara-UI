@@ -1,12 +1,12 @@
 ---
 title: "Shadcn Floating Contact Button"
-description: "Shadcn Floating Contact Button. A corner-anchored floating support widget (`FloatingContactButtonBlock`) that expands into a glassmorphic chat panel with…"
+description: "A floating contact launcher that opens a chat panel or a menu of contact channels. Free shadcn/ui Floating Contact Button component for React and Tailwind CSS."
 url: https://avaraui.com/docs/nextjs/floating-contact-button
 ---
 
 # Shadcn Floating Contact Button
 
-A corner-anchored floating support widget (`FloatingContactButtonBlock`) that expands into a glassmorphic chat panel with simulated replies and theme syncing.
+A floating contact launcher that opens a chat panel or a menu of contact channels.
 
 ## Installation
 
@@ -23,13 +23,12 @@ npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
 npx shadcn@latest add @avara-ui/floating-contact-button
 ```
 
-## Floating contact button
+## Chat
 
-A corner-anchored trigger that expands into a glass chat panel.
+A launcher that opens a conversation with quick replies, a typing indicator and a composer.
 
-- `onSendMessage` is where you forward the typed text — the widget does not send anything itself.
-- `containerMode="fixed"` anchors to the viewport for real pages; use `"absolute"` to keep it inside a bounded box.
-- `initialMessages` seeds the thread the reader sees on opening.
+- `onSendMessage` is where you forward the typed text. The widget sends nothing itself.
+- `containerMode="fixed"` anchors to the viewport on a real page; the previews use `"absolute"`.
 
 ```tsx
 "use client";
@@ -40,55 +39,31 @@ export default function SupportWidget() {
   return (
     <FloatingContactButtonBlock
       title="Chat with us"
-      subtitle="We typically reply in a few minutes"
-      position="bottom-right"
+      suggestions={["Pricing", "Book a demo", "Talk to support"]}
       onSendMessage={(message) => console.log("Send to your inbox:", message)}
     />
   );
 }
 ```
 
-## Bottom left
+## Contact menu
 
-- Set `position="bottom-left"` to move the anchor and mirror the popup's transform origin with it.
+A list of ways to reach you, each a row with an icon, a note and a link.
 
-```tsx
-import { FloatingContactButtonBlock } from "@/components/custom/blocks/FloatingContactButtonBlock";
-
-export default function LeftAnchoredWidget() {
-  // Anchors to the opposite corner; the popup and its origin flip with it.
-  return <FloatingContactButtonBlock position="bottom-left" />;
-}
-```
-
-## Collapsed
-
-- Set `defaultOpen={false}` — the default, and what a real page ships: the widget waits as a single button.
+- `channels` are the rows. A row with `href` is a link, otherwise a button that calls `onSelect`.
 
 ```tsx
 import { FloatingContactButtonBlock } from "@/components/custom/blocks/FloatingContactButtonBlock";
 
-export default function CollapsedWidget() {
-  // Start collapsed — the usual behaviour on a real page.
-  return <FloatingContactButtonBlock defaultOpen={false} />;
-}
-```
-
-## Branded header
-
-- `title="Nexus Support"` is the headline in the panel header, beside the sparkles badge.
-- `subtitle` is the status line under it, and `avatarUrl` the agent photo with its online dot.
-
-```tsx
-import { FloatingContactButtonBlock } from "@/components/custom/blocks/FloatingContactButtonBlock";
-
-export default function BrandedWidget() {
-  // `title`, `subtitle` and `avatarUrl` make up the popup header.
+export default function ContactMenu() {
   return (
     <FloatingContactButtonBlock
-      title="Nexus Support"
-      subtitle="Online · replies in ~2 min"
-      avatarUrl="https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_250,c_limit/v1790150483/photo-1534528741775-53994a69daeb-1790150482280.jpg"
+      variant="menu"
+      channels={[
+        { id: "mail", label: "Email support", description: "hello@acme.com", icon: "mail", href: "mailto:hello@acme.com" },
+        { id: "call", label: "Call sales", description: "Mon to Fri, 9 to 6", icon: "phone", href: "tel:+15550100" },
+        { id: "demo", label: "Book a demo", description: "A 20 minute walkthrough", icon: "calendar", href: "/demo" },
+      ]}
     />
   );
 }
@@ -96,89 +71,104 @@ export default function BrandedWidget() {
 
 ## About Shadcn Floating Contact Button
 
-**What it is.** `FloatingContactButtonBlock` is a corner-anchored support launcher (`bottom-right` or `bottom-left`) that expands into a glassmorphic chat panel with `initialMessages`, custom agent `title`/`subtitle`/`avatarUrl`, and an `onSendMessage` callback.
+**What it is.** `FloatingContactButtonBlock` is a corner launcher that opens either a chat panel (`variant="chat"`) or a menu of contact channels (`variant="menu"`). The closed launcher is a pill with a few team faces and a label that folds into a round close button.
 
-**How it is built.** Animated with CSS keyframes and transitions (no animation library; the only npm dependency is `lucide-react`). `containerMode="fixed"` anchors it to the viewport and `containerMode="absolute"` to the nearest positioned parent. Replies are simulated: the widget keeps the thread in its own state and answers with a canned message, and your code only sees each sent message through `onSendMessage`.
+**How it is built.** React and the Web Animations API, no animation library. The panel blurs and rises in with its parts arriving top to bottom, and new messages settle in the same way. It follows your theme's `--primary` for the send button and your own messages, so the Themes page restyles it.
 
-**When to use it.** Use `FloatingContactButtonBlock` for lightweight landing-page or docs support widgets. For full-screen or embedded multi-turn AI assistants, use [AI Chat](https://avaraui.com/docs/nextjs/ai-chat) or [Chat](https://avaraui.com/docs/nextjs/chat).
+**When to use it.** A support or sales entry point on a marketing site, a docs site or an app.
 
 ## For AI agents
 
 **When to use**
 
-- Corner-anchored support chat launchers with expandable glass panels
-- Branded support headers (`title`, `subtitle`, `avatarUrl`) and `onSendMessage` integration
+- A persistent contact entry point: live chat, or a menu of email, phone and booking links
 
 **When not to use**
 
-- Full-page or inline AI chat threads — use [AI Chat](https://avaraui.com/docs/nextjs/ai-chat) or [Chat](https://avaraui.com/docs/nextjs/chat)
+- A full chat page or inbox: use [Chat](https://avaraui.com/docs/nextjs/chat) or [AI Chat](https://avaraui.com/docs/nextjs/ai-chat)
+- A modal contact form: use [Form](https://avaraui.com/docs/nextjs/form) in a [Dialog](https://avaraui.com/docs/nextjs/dialog)
 
 **Agent notes**
 
 - Named export: `import { FloatingContactButtonBlock } from "@/components/custom/blocks/FloatingContactButtonBlock"`
-- Defaults to `defaultOpen={false}` and `containerMode="fixed"`; set `containerMode="absolute"` only inside bounded preview containers
-- There is no controlled `open` prop and no way to push agent replies in; `onSendMessage(text)` receives the user's text and the built-in reply is a placeholder
-- The accent colour is read from `localStorage` (a hex value under `localStorageKey` and a few other keys) every 100 ms, falling back to `defaultAccentColor`
-- The launcher and close buttons have no `aria-label`; add one if you ship it
+- Replies are simulated (`autoReply`, or `false` for none). Forward the visitor's text from `onSendMessage` to your own backend
+- `containerMode="fixed"` (default) anchors to the viewport; `"absolute"` anchors to the nearest positioned parent
+- Escape closes the panel and returns focus to the launcher. It moves focus into the panel when opened by a click or key
+- Honours `prefers-reduced-motion`: the panel appears and leaves without animating
+
+**Ask before you pick.** This page has 2 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+
+All 2 options as live previews: https://avaraui.com/view/floating-contact-button
+
+**When to use it.** A corner launcher for support and sales. It opens either a chat panel or a menu of ways to get in touch.
+
+**Gotchas:**
+
+- Both are looks of the one `floating-contact-button` item: install it once and set `variant` from the index.
+- Replies are simulated; forward `onSendMessage` to your own backend.
+
+### The 2 variants
+
+1. **Chat** (`chat`): A launcher that opens a conversation with quick replies, a typing indicator and a composer.
+   - Live: https://avaraui.com/view/floating-contact-button/chat
+   - Best for: live chat on a marketing or docs site
+   - Avoid if: you only have email, phone or booking links
+   - Traits: quick replies, typing indicator, composer
+   - Install: `npx shadcn@latest add @avara-ui/floating-contact-button`
+   - Set these props: `{"variant":"chat"}`
+   - Docs: https://avaraui.com/docs/nextjs/floating-contact-button#chat
+2. **Contact menu** (`menu`): A list of ways to reach you, each a row with an icon, a note and a link.
+   - Live: https://avaraui.com/view/floating-contact-button/menu
+   - Best for: a site with email, phone and a booking link instead of live chat
+   - Avoid if: you want a live conversation
+   - Traits: channel rows, icons, links
+   - Install: `npx shadcn@latest add @avara-ui/floating-contact-button`
+   - Set these props: `{"variant":"menu"}`
+   - Docs: https://avaraui.com/docs/nextjs/floating-contact-button#contact-menu
 
 ## Props Reference
 
-### FloatingContactButtonBlock Props
-
-Extends `React.HTMLAttributes<HTMLDivElement>`. Accepts all standard native `<div>` attributes.
-
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `position` | `"bottom-right" \| "bottom-left"` | `"bottom-right"` | Determines which viewport or container corner the trigger button and expanded chat modal adhere to. |
-| `containerMode` | `"fixed" \| "absolute"` | `"fixed"` | Layout positioning engine. Use `"fixed"` for production web pages to anchor to the viewport; use `"absolute"` inside documentation preview boxes. |
-| `title` | `string` | `"Chat with us"` | The primary headline string rendered in the chat modal header next to the sparkles badge. |
-| `subtitle` | `string` | `"We typically reply in a few minutes"` | The secondary status string displayed beneath the title in the header. |
-| `avatarUrl` | `string` | `"https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_250,c_limit/v1790150483/photo-1534528741775-53994a69daeb-1790150482280.jpg"` | Image URL for the support agent avatar rendered in the header with an online status badge. |
-| `defaultOpen` | `boolean` | `false` | Whether the chat modal should render expanded by default when the component mounts. |
-| `localStorageKey` | `string` | `"primaryColor"` | The `localStorage` key checked first for a hex colour, ahead of `primaryColor`, `docs-theme-color`, `theme-color`, `accentColor` and `color`. It is re-read every 100 ms and on `storage` events. |
-| `defaultAccentColor` | `string` | `"var(--primary)"` | The fallback colour for the header, user message bubbles, and trigger button when no hex colour is found in storage. Accepts a hex, `rgb`, `hsl` or `var(...)` value, or a name such as `indigo`, `rose`, `emerald`, `zinc`, `amber`, `violet`, `cyan` or `blue`. |
-| `initialMessages` | `ChatMessage[]` | Default greeting array | An array of message objects populated in the chat thread when the user opens the widget. |
-| `onSendMessage` | `(message: string) => void` | `undefined` | Callback function fired whenever the user submits a new text message via the input bar. |
-
-### ChatMessage Interface
-
-Used for structuring items inside the `initialMessages` array and managing conversation state.
-
-| Property | Type | Required | Description |
-| --- | --- | --- | --- |
-| `id` | `string` | Yes | A unique string identifier required for React list rendering; each new message animates in once, when it mounts. |
-| `text` | `string` | Yes | The text body string rendered inside the message bubble. |
-| `sender` | `"user" \| "agent"` | Yes | Determines bubble alignment and styling. `"user"` aligns right with the accent color; `"agent"` aligns left with neutral styling. |
-| `timestamp` | `string` | Yes | Formatted time string (e.g., `"2:45 PM"` or `"Just now"`) displayed beneath the message bubble. |
+| Component | Prop | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `FloatingContactButtonBlock` | `variant` | `<code>"chat" \| "menu"` | `"chat"` | A conversation or a list of contact channels. |
+| `FloatingContactButtonBlock` | `position` | `<code>"bottom-right" \| "bottom-left"` | `"bottom-right"` | The corner it anchors to. |
+| `FloatingContactButtonBlock` | `containerMode` | `<code>"fixed" \| "absolute"` | `"fixed"` | Anchor to the viewport or to the nearest positioned parent. |
+| `FloatingContactButtonBlock` | `title / subtitle` | `string` | by variant | The panel heading and the line under it. |
+| `FloatingContactButtonBlock` | `avatarUrl` | `string` | a team photo | The agent in the chat header. |
+| `FloatingContactButtonBlock` | `team` | `string[]` | three photos | Faces on the closed launcher. |
+| `FloatingContactButtonBlock` | `launcherLabel` | `string` | by variant | Text on the closed launcher. |
+| `FloatingContactButtonBlock` | `defaultOpen` | `boolean` | `false` | Start with the panel open. |
+| `FloatingContactButtonBlock` | `initialMessages` | `ChatMessage[]` | a greeting | The thread the visitor sees first. |
+| `FloatingContactButtonBlock` | `suggestions` | `string[]` | three quick replies | Chips under the greeting. They go away after the first message. |
+| `FloatingContactButtonBlock` | `autoReply` | `string \| false` | a thank-you | The simulated reply, or `false` for none. |
+| `FloatingContactButtonBlock` | `channels` | `ContactChannel[]` | chat, email, call, demo | Rows of the menu variant: `id`, `label`, `description`, `icon`, `href`, `onSelect`. |
+| `FloatingContactButtonBlock` | `onSendMessage` | `(message: string) => void` | - | Called with each message the visitor sends. |
 
 ## Works with other components
 
-- Pair with [Chat Bubble](https://avaraui.com/docs/nextjs/chat-bubble) or [Chat](https://avaraui.com/docs/nextjs/chat) if you expand into a full messaging view.
-- Combine with [Sonner](https://avaraui.com/docs/nextjs/sonner) to confirm offline ticket submissions.
+- Pair the `menu` variant with [Form](https://avaraui.com/docs/nextjs/form) for a contact request that goes beyond a link.
+- Use [Chat](https://avaraui.com/docs/nextjs/chat) when the conversation needs its own page.
+- Put it on a [Hero](https://avaraui.com/docs/nextjs/hero) or pricing page as the always-available way to ask a question.
 
-## How do I keep the Floating Contact Button inside a container vs the viewport?
+## How do I keep the Floating Contact Button inside a container?
 
-Leave `containerMode="fixed"` (the default) to pin the widget to the viewport corner. Pass `containerMode="absolute"` to anchor it to the nearest positioned parent, so give that parent `position: relative`. In absolute mode the widget scales down, to a minimum of half size, when the parent is narrower than 460px.
+Set `containerMode="absolute"` and give the parent `position: relative`. The default `fixed` pins it to the viewport, which is what a real page wants.
 
-## How do I receive the messages visitors type into FloatingContactButtonBlock?
+## How do I receive the messages visitors type?
 
-Pass `onSendMessage`. It runs with the trimmed text each time a visitor submits the form. The widget then shows a typing indicator and, after about 1.2 seconds, adds a canned "Thanks for reaching out!" reply. To show real agent replies, change the `handleSend` logic in the installed file.
+Pass `onSendMessage`. It receives the trimmed text of each message. The built-in reply is only a placeholder, so set `autoReply={false}` and append your own agent messages through your backend.
 
-## How does FloatingContactButtonBlock choose its accent colour?
+## How does the widget choose its colour?
 
-It looks in `localStorage` for a hex value under `localStorageKey` (default `"primaryColor"`), then under `docs-theme-color`, `theme-color`, `accentColor` and `color`. If none holds a hex colour it uses `defaultAccentColor`, which is `var(--primary)` by default. While mounted it re-checks every 100 ms and wraps `setItem`.
+It uses your theme's `--primary` for the send button, the launcher chip and the visitor's messages, so change the theme or the picker above rather than passing a colour.
 
-## How do I brand the support panel and move it to the left?
+## How do I switch between chat and a contact menu?
 
-Set `title` (default "Chat with us"), `subtitle` and `avatarUrl` for the header, and `initialMessages` for the opening thread. Each message needs `id`, `text`, `sender` (`"user"` or `"agent"`) and `timestamp`. Use `position="bottom-left"` to move the launcher and mirror the panel's transform origin.
+Set `variant="menu"` and pass `channels`. Each row is a link when it has an `href` and a button otherwise.
 
-## Can I open or close the contact button from my own code?
+## Is the Floating Contact Button keyboard accessible?
 
-Only at mount. `defaultOpen` sets the initial state, but there is no controlled `open` prop or imperative handle; the launcher and the header's close button toggle the state inside the component. To control it from outside, lift the `isOpen` state out of the installed file and expose it as a prop.
-
-## Is the Floating Contact Button accessible to screen readers and keyboards?
-
-Partly. The launcher, close button and send button are native `button` elements, and the message field is a real `input` in a `form`, so Tab and Enter work. The source sets no `aria-label` or role on the launcher or close button, and it does not close on Escape, so add labels before shipping.
+Yes. The launcher reports `aria-expanded`, the panel is a labelled dialog, focus moves into it on open, Escape closes it and returns focus to the launcher, and every control keeps a visible focus ring.
 
 ---
 

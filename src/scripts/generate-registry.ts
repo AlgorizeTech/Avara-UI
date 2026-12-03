@@ -27,7 +27,7 @@
  * consumer picks one build at install time and every usage snippet reads the
  * same for both. A motion file imports sibling twins relatively
  * ("./TextAnimationBlock") and shared, library-free blocks by alias
- * ("@/components/custom/blocks/HalfStarsBlock"); both forms survive install.
+ * ("@/components/custom/blocks/StarRatingBlock"); both forms survive install.
  */
 
 import "./load-env";

@@ -3,7 +3,7 @@
 import { ArrowUpRight, Download, Handshake, TrendingUp } from "lucide-react";
 import Button from "@/components/custom/blocks/Button";
 import { DataFlow } from "@/components/custom/blocks/DataFlowBlock";
-import { HalfStars } from "@/components/custom/blocks/HalfStarsBlock";
+import { StarRating } from "@/components/custom/blocks/StarRatingBlock";
 import {
   AppStoreIcon,
   CapterraIcon,
@@ -118,7 +118,7 @@ export default function DataFlowDemo({
       <DataFlow.Output title="Raw Customer Reviews" badge="1M+ read">
         <DataFlow.Row className="flex-col items-stretch gap-1.5">
           <span className="flex items-center justify-between">
-            <HalfStars rating={2} size={10} showText={false} activeColor="text-primary" inactiveColor="text-foreground/15" className="gap-0" role="img" aria-label="2 out of 5" />
+            <StarRating rating={2} size={10} showText={false} activeColor="text-primary" inactiveColor="text-foreground/15" className="gap-0" role="img" aria-label="2 out of 5" />
             <a href="#" className="inline-flex items-center gap-0.5 text-[10px] font-medium text-foreground/60 hover:text-foreground">
               Open on G2 <ArrowUpRight size={10} />
             </a>

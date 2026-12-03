@@ -56,7 +56,7 @@ const transformNavigation = (): MenuItem[] => {
 const menuData = transformNavigation();
 
 // Mirrors the desktop sidebar: badges are accent tints, whatever they say.
-const BADGE = 'text-[9px] font-bold uppercase tracking-wider leading-none px-1.5 py-0.5 rounded-md bg-primary/15 text-primary border border-primary/30 ml-1.5';
+const BADGE = 'text-[10px] font-medium leading-none tracking-normal px-1.5 py-[3px] rounded-full bg-primary/10 text-primary ml-1.5 shrink-0';
 
 const MenuItem: React.FC<{ item: MenuItem; isNested?: boolean; onClose: () => void }> = ({
   item,

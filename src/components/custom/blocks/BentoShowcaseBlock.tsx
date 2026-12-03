@@ -5,7 +5,7 @@ import { MessageCircle, Phone, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import Button from "./Button";
 import { ChatAvatar, ChatBubble, ChatMessage } from "./ChatBubbleBlock";
-import { HalfStars } from "./HalfStarsBlock";
+import { StarRating } from "./StarRatingBlock";
 import { MarqueeBlock } from "./MarqueeBlock";
 import { Iphone17ProMaxMockup } from "./MobileMockupBlock";
 
@@ -277,7 +277,7 @@ function CaseStudies({
       <div className="absolute right-6 top-4 z-10 flex flex-col items-end">
         <div className="flex items-center gap-1.5">
           {logo}
-          <HalfStars
+          <StarRating
             rating={rating}
             size={13}
             showText={false}

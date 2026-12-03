@@ -3,139 +3,73 @@ import { docsPageMetadata } from "@/lib/docs-metadata";
 export const metadata = docsPageMetadata("draggable-card-list");
 
 import { ExampleShowcaseV2 as ExampleShowcase } from "@/components/site/ExampleShowcaseV2";
+import { extractCode, extractMotionCode } from "@/lib/code";
 import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
-import { extractMotionCode } from "@/lib/code";
 
 # Shadcn Draggable Card List
 
-A reorderable card list with spring-driven dragging, grip handles and status badges, in GSAP and Motion builds.
+A list of rows or cards you reorder by dragging, with spring dragging and a keyboard-friendly grip. For columns, see <DocLink to="kanban-board">Kanban Board</DocLink>.
 
-export const usageClassic = `import DraggableCardList, { type DraggableCardItem } from "@/components/custom/draggable-card-list";
+export const usageList = `import DraggableCardList, { type DraggableCardItem } from "@/components/custom/draggable-card-list";
 
-const sampleCards: DraggableCardItem[] = [
-  {
-    id: "1",
-    title: "System Performance Audit",
-    description: "Optimize bundle splitting, reduce LCP to 0.8s, and tree-shake unused assets",
-    date: "2026-08-30",
-    badge: "PERFORMANCE",
-    badgeStyle: "bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/30",
-    hoverBorderColor: "hover:border-amber-500/80 dark:hover:border-amber-400/80",
-  },
-  {
-    id: "2",
-    title: "Security Vulnerability Patch",
-    description: "Upgrade dependencies, sanitize input payloads, and rotate API tokens",
-    date: "2026-08-30",
-    badge: "SECURITY",
-    badgeStyle: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30",
-    hoverBorderColor: "hover:border-emerald-500/80 dark:hover:border-emerald-400/80",
-  },
-  {
-    id: "3",
-    title: "UI Component Library Release",
-    description: "Publish version 2.4 with dark mode token updates and accessible aria roles",
-    date: "2026-08-30",
-    badge: "LIBRARY",
-    badgeStyle: "bg-purple-500/10 text-purple-700 dark:text-purple-300 border border-purple-500/30",
-    hoverBorderColor: "hover:border-purple-500/80 dark:hover:border-purple-400/80",
-  },
-  {
-    id: "4",
-    title: "Database Schema Migration",
-    description: "Execute zero-downtime PostgreSQL indexing and partition query optimization",
-    date: "2026-08-30",
-    badge: "DATABASE",
-    badgeStyle: "bg-blue-500/10 text-blue-700 dark:text-blue-300 border border-blue-500/30",
-    hoverBorderColor: "hover:border-blue-500/80 dark:hover:border-blue-400/80",
-    linkText: "View database migration logs",
-    linkUrl: "#",
-  },
+const items: DraggableCardItem[] = [
+  { id: "1", title: "System performance audit", description: "Split the bundle and bring LCP under 0.8 s.", date: "Aug 30", badge: "Performance" },
+  { id: "2", title: "Security vulnerability patch", description: "Upgrade dependencies and rotate API tokens.", date: "Aug 31", badge: "Security" },
+  { id: "3", title: "Component library release", description: "Publish 2.4 with dark mode tokens.", date: "Sep 2", badge: "Library" },
 ];
 
-export default function DraggableCardListClassicDemo() {
+export default function Backlog() {
   return (
     <DraggableCardList
-      items={sampleCards}
-      variant="classic"
+      items={items}
+      variant="list"
+      title="This week"
+      subtitle="Drag a row, or use the arrow keys on its grip."
+      onReorder={(next) => console.log(next.map((i) => i.id))}
     />
   );
 }`;
 
-export const usageModern = `import DraggableCardList, { type DraggableCardItem } from "@/components/custom/draggable-card-list";
+export const usageCards = `import DraggableCardList, { type DraggableCardItem } from "@/components/custom/draggable-card-list";
+import { ShieldCheckIcon, GaugeIcon } from "@/components/custom/ui/animated-icons";
 
-const sampleCards: DraggableCardItem[] = [
-  {
-    id: "1",
-    title: "System Performance Audit",
-    description: "Optimize bundle splitting, reduce LCP to 0.8s, and tree-shake unused assets",
-    date: "2026-08-30",
-    badge: "PERFORMANCE",
-    badgeStyle: "bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/30",
-    accentColor: "from-amber-400 via-orange-500 to-yellow-500",
-    hoverBorderColor: "hover:border-amber-500/80 dark:hover:border-amber-400/80",
-  },
-  {
-    id: "2",
-    title: "Security Vulnerability Patch",
-    description: "Upgrade dependencies, sanitize input payloads, and rotate API tokens",
-    date: "2026-08-30",
-    badge: "SECURITY",
-    badgeStyle: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30",
-    accentColor: "from-emerald-400 via-teal-500 to-cyan-500",
-    hoverBorderColor: "hover:border-emerald-500/80 dark:hover:border-emerald-400/80",
-  },
-  {
-    id: "3",
-    title: "UI Component Library Release",
-    description: "Publish version 2.4 with dark mode token updates and accessible aria roles",
-    date: "2026-08-30",
-    badge: "LIBRARY",
-    badgeStyle: "bg-purple-500/10 text-purple-700 dark:text-purple-300 border border-purple-500/30",
-    accentColor: "from-purple-400 via-indigo-500 to-violet-500",
-    hoverBorderColor: "hover:border-purple-500/80 dark:hover:border-purple-400/80",
-  },
-  {
-    id: "4",
-    title: "Database Schema Migration",
-    description: "Execute zero-downtime PostgreSQL indexing and partition query optimization",
-    date: "2026-08-30",
-    badge: "DATABASE",
-    badgeStyle: "bg-blue-500/10 text-blue-700 dark:text-blue-300 border border-blue-500/30",
-    accentColor: "from-blue-400 via-indigo-500 to-cyan-500",
-    hoverBorderColor: "hover:border-blue-500/80 dark:hover:border-blue-400/80",
-    linkText: "View database migration logs",
-    linkUrl: "#",
-  },
+const items: DraggableCardItem[] = [
+  { id: "1", title: "System performance audit", description: "Split the bundle and bring LCP under 0.8 s.", badge: "Performance", icon: <GaugeIcon className="size-5" /> },
+  { id: "2", title: "Security vulnerability patch", description: "Upgrade dependencies and rotate API tokens.", badge: "Security", icon: <ShieldCheckIcon className="size-5" /> },
 ];
 
-export default function DraggableCardListModernDemo() {
-  return (
-    <DraggableCardList
-      items={sampleCards}
-      variant="modern"
-    />
-  );
+export default function Roadmap() {
+  return <DraggableCardList items={items} variant="cards" dragHandlePosition="right" />;
 }`;
 
-<ExampleShowcase minHeight={440}
+<ExampleShowcase minHeight={520}
+  headingLevel={2}
   name="draggable-card-list"
-  colorControl={false}
+  colorControl
   columns={1}
   installation={<Installation name="draggable-card-list" usage="below" />}
   examples={[
     {
-      title: "Classic Card List",
-      description: "Reorderable cards with right-side drag grip handles, dynamic border hover color shift, and pastel bordered badges.",
-      props: { variant: "classic" },
-      usage: usageClassic,
+      title: "List",
+      ground: "stone",
+      description: "Rows in one tray. The row you hold lifts out of the tray while the others glide aside.",
+      propNotes: [
+        { prop: "variant", value: '"list"', effect: "keeps the rows in one tray; `cards` gives each item its own card." },
+      ],
+      props: { variant: "list", title: "This week", subtitle: "Drag a row, or use the arrow keys on its grip." },
+      usage: usageList,
       code: extractMotionCode("src/components/custom/draggable-card-list.tsx"),
     },
     {
-      title: "Modern Ambient Tint Card List",
-      description: "Reorderable cards with subtle ambient gradient tones, glowing left accent bar, separated footer, floating grip handles, and dynamic hover border color shift.",
-      props: { variant: "modern" },
-      usage: usageModern,
+      title: "Cards",
+      ground: "stone",
+      description: "Separate shadowed cards, each with a tinted icon chip, a badge and a grip on the right.",
+      propNotes: [
+        { prop: "icon", effect: "on an item fills the chip; `hue` tints it and its badge." },
+        { prop: "dragHandlePosition", value: '"right"', effect: "moves the grip to the other side." },
+      ],
+      props: { variant: "cards", dragHandlePosition: "right" },
+      usage: usageCards,
       code: extractMotionCode("src/components/custom/draggable-card-list.tsx"),
     },
   ]}
@@ -143,19 +77,11 @@ export default function DraggableCardListModernDemo() {
 
 ## About Shadcn Draggable Card List
 
-**What it is.** **Shadcn Draggable Card List** (`DraggableCardList`) is a reorderable card list with grip handles (on the right by default, or the left with `dragHandlePosition`), optional status badges, and a hover border colour you set per card.
+**What it is.** `DraggableCardList` is a drag-to-reorder list in two designs: `list` (rows in one tray) and `cards` (separate cards with an icon chip). Cards carry a title, a note, a date, a badge and a link, and report the new order through `onReorder`.
 
-**How it is built.** Ships as a GSAP build (the default) and a Motion build on its `Reorder` engine — both lift, swap, and settle cards with spring physics and emit the updated item array via `onReorder`.
+**How it is built.** It ships as a GSAP build (the default) and a Motion build on `Reorder`. Both lift the held card, swap neighbours when it passes their middle and spring it home on release. A mouse or pen drags from anywhere on a card; a finger drags by the grip so the page still scrolls. The grip is a button: Arrow Up and Arrow Down move the item and a live region announces the new position.
 
-**When to use it.** Use it for task backlogs, priority queues, playlist tracks, and roadmap boards where users reorder rich multi-line cards without accidental drags during text selection.
-
-**Features.**
-
-- **Butter-Smooth Spring Reordering**: Cards lift, swap and glide into place on springs. Ships as a GSAP build (the default) and a Motion build on its `Reorder` engine — pick either from the Code tab; both reorder on the same rules with the same springs.
-- **2 Distinct Card Variants**: Supports `"classic"` (clean cards with border hover shift) and `"modern"` (ambient gradient tone with glowing accent strip & separated footer).
-- **Per-Card Hover Border**: Each item's `hoverBorderColor` (a Tailwind `hover:border-*` class) sets the border colour on hover, and falls back to `hover:border-primary/80`.
-- **Pastel Badges**: Each item's `badge` text is styled by its `badgeStyle` class string, for example `bg-amber-500/10 text-amber-700 border border-amber-500/30`.
-- **Grip Handles**: The `"modern"` variant starts a drag only from the grip handle, so text stays selectable. The `"classic"` variant also drags from anywhere on the card and disables text selection.
+**When to use it.** Task backlogs, priority queues and roadmaps where people order multi-line items. Use <DocLink to="kanban-board">Kanban Board</DocLink> when items also move between stages.
 
 ## For AI agents
 
@@ -163,133 +89,68 @@ export default function DraggableCardListModernDemo() {
 
 **When to use**
 
-- Task backlogs, priority queues, playlist tracks, and roadmap boards where users reorder rich multi-line cards without accidental drags during text selection
+- A list where people set the order of rich items: tasks, priorities, roadmap steps
 
 **When not to use**
 
-- A single static card: use <DocLink to="card">Card</DocLink>
-- Plain list rows that never reorder: use <DocLink to="item">Item</DocLink>
+- Cards that move between columns: use <DocLink to="kanban-board">Kanban Board</DocLink>
+- Sorting a table by column: use <DocLink to="data-table">Data Table</DocLink>
+- A static ordered list: use <DocLink to="animated-list">Animated List</DocLink>
 
 **Agent notes**
 
-- `DraggableCardList` accepts `items` (`DraggableCardItem[]`), `variant` (`"classic" | "modern"`), `onReorder`, and `onToggleComplete`.
-- `"modern"` cards drag only by their grip handle; `"classic"` cards drag from the whole card or the handle. `dragHandlePosition` moves the handle to the `"left"`.
-- `items` seeds the list's own state, and `onReorder` receives the full re-ordered array on every swap during a drag, not only on drop.
-- Install the GSAP build (`draggable-card-list`) or the Motion build (`draggable-card-list-motion`), not both.
-- Use `variant="classic"` for clean bordered cards and `variant="modern"` for ambient gradient tints with a left accent bar.
+- Default export and named `DraggableCardList`, with types `DraggableCardItem` and `DraggableCardListProps`, from `@/components/custom/draggable-card-list`. The Motion build installs as `draggable-card-list-motion`; install one
+- It holds its own order and reports it through `onReorder`. Pass a new `items` array to reset it. `variant` defaults to `"list"`
+- Items: `{ id, title, description?, date?, badge?, hue?, icon?, linkText?, linkUrl? }`. `hue` is 0 to 360; without it the colour comes from the badge, so it stays the same
+- Keyboard: focus the grip and press Arrow Up or Arrow Down
+- Honours `prefers-reduced-motion`
 
 </AgentBrief>
 
 ## Props Reference
 
-<div className="overflow-x-auto">
+<div className="overflow-x-auto mb-8">
   <table>
     <thead>
-      <tr>
-        <th>Prop</th>
-        <th>Type</th>
-        <th>Default</th>
-        <th>Description</th>
-      </tr>
+      <tr><th>Component</th><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr>
     </thead>
     <tbody>
-      <tr>
-        <td><code>items</code></td>
-        <td><code>DraggableCardItem[]</code></td>
-        <td><code>DEFAULT_ITEMS</code></td>
-        <td>Array of card item objects to display and reorder.</td>
-      </tr>
-      <tr>
-        <td><code>variant</code></td>
-        <td><code>"classic" | "modern"</code></td>
-        <td><code>"classic"</code></td>
-        <td>Design style variant of the cards.</td>
-      </tr>
-      <tr>
-        <td><code>onReorder</code></td>
-        <td><code>{`(newItems: DraggableCardItem[]) => void`}</code></td>
-        <td><code>undefined</code></td>
-        <td>Callback fired when the list order changes.</td>
-      </tr>
-      <tr>
-        <td><code>onToggleComplete</code></td>
-        <td><code>{`(id: string | number, completed: boolean) => void`}</code></td>
-        <td><code>undefined</code></td>
-        <td>Callback fired when a card's completion checkbox is toggled.</td>
-      </tr>
-      <tr>
-        <td><code>title</code></td>
-        <td><code>string</code></td>
-        <td><code>undefined</code></td>
-        <td>Optional title heading text rendered above the list.</td>
-      </tr>
-      <tr>
-        <td><code>subtitle</code></td>
-        <td><code>string</code></td>
-        <td><code>undefined</code></td>
-        <td>Optional sub-heading text rendered under the title.</td>
-      </tr>
-      <tr>
-        <td><code>dragHandlePosition</code></td>
-        <td><code>"right" | "left"</code></td>
-        <td><code>"right"</code></td>
-        <td>Position of the grip handle icon on each card.</td>
-      </tr>
-      <tr>
-        <td><code>enableCheckboxes</code></td>
-        <td><code>boolean</code></td>
-        <td><code>false</code></td>
-        <td>Toggles completion checkboxes on cards.</td>
-      </tr>
-      <tr>
-        <td><code>enableBadges</code></td>
-        <td><code>boolean</code></td>
-        <td><code>true</code></td>
-        <td>Toggles category badges on cards.</td>
-      </tr>
-      <tr>
-        <td><code>className</code></td>
-        <td><code>string</code></td>
-        <td><code>undefined</code></td>
-        <td>Classes for the outer container.</td>
-      </tr>
-      <tr>
-        <td><code>cardClassName</code></td>
-        <td><code>string</code></td>
-        <td><code>undefined</code></td>
-        <td>Classes merged onto every card.</td>
-      </tr>
+      <tr><td><code>DraggableCardList</code></td><td><code>items</code></td><td><code>DraggableCardItem[]</code></td><td>four sample tasks</td><td>The items, in order.</td></tr>
+      <tr><td><code>DraggableCardList</code></td><td><code>variant</code></td><td><code><code>"list" | "cards"</code></code></td><td><code>"list"</code></td><td>Rows in one tray, or separate cards.</td></tr>
+      <tr><td><code>DraggableCardList</code></td><td><code>onReorder</code></td><td><code>(items) =&gt; void</code></td><td>-</td><td>Called with the new order after each move.</td></tr>
+      <tr><td><code>DraggableCardList</code></td><td><code>title / subtitle</code></td><td><code>string</code></td><td>-</td><td>Heading above the list.</td></tr>
+      <tr><td><code>DraggableCardList</code></td><td><code>dragHandlePosition</code></td><td><code><code>"left" | "right"</code></code></td><td><code>"left"</code></td><td>Side of the grip.</td></tr>
+      <tr><td><code>DraggableCardList</code></td><td><code>enableBadges</code></td><td><code>boolean</code></td><td><code>true</code></td><td>Show the badge chips.</td></tr>
+      <tr><td><code>DraggableCardList</code></td><td><code>className / cardClassName</code></td><td><code>string</code></td><td>-</td><td>Classes for the list and for each card.</td></tr>
     </tbody>
   </table>
 </div>
 
 ## Works with other components
 
-Pair `DraggableCardList` with <DocLink to="card">Card</DocLink> for surrounding dashboard sections, <DocLink to="item">Item</DocLink> for compact non-draggable rows, and <DocLink to="toast">Toast</DocLink> to confirm saved order changes.
+- Put a `list` inside a <DocLink to="card">Card</DocLink> or a <DocLink to="drawer">Drawer</DocLink> for a settings panel.
+- Show progress through the tasks with <DocLink to="counter">Counter</DocLink> (`circular`).
+- Use <DocLink to="animated-list">Animated List</DocLink> when the order is fixed and items only arrive.
 
-## Which part of a card starts a drag in DraggableCardList?
+## How do I get the new order after a drag?
 
-It depends on `variant`. A `"modern"` card starts a drag only from its grip handle, so its text stays selectable. A `"classic"` card drags from anywhere on the card, or the handle, and turns off text selection. `dragHandlePosition` places the handle on the `"right"` (default) or `"left"`.
+Pass `onReorder`. It receives the whole array in its new order after every move, so you can save it. The component keeps the order itself, so you do not have to feed it back.
 
-## How do I save the new order from DraggableCardList?
+## Can I reorder with the keyboard?
 
-Pass `onReorder`. It receives the whole re-ordered `DraggableCardItem[]`, and it fires on every swap while a card is being dragged, not once on release. Debounce your save call. `items` only seeds the list's internal state; passing a different array reference re-seeds it.
+Yes. Tab to an item's grip and press Arrow Up or Arrow Down. The item glides into place and a screen reader hears its new position.
 
-## Does DraggableCardList support both GSAP and Motion?
+## Does dragging work on touch screens?
 
-Yes. `draggable-card-list` is the GSAP build, with `gsap` and `lucide-react` as dependencies, and `draggable-card-list-motion` uses `motion`'s `Reorder`. Both install to `components/custom/draggable-card-list.tsx` with the same props, so pick one rather than both. Reordering follows the same rules in each: a card lifts, neighbours glide aside on springs, and it settles home on release.
+Yes, by the grip. A finger on the body of a card scrolls the page, and a finger on the grip drags the card. A mouse or a pen can drag from anywhere on the card.
 
-## How do I add completion checkboxes to DraggableCardList?
+## How do I change the colours of badges and icons?
 
-Set `enableCheckboxes` and handle `onToggleComplete(id, completed)`. Each card then shows a circle button that flips its `completed` flag, strikes through the title and dims the card. Badges are on by default; hide them with `enableBadges={false}`, or style each with `badgeStyle`.
+Set `hue` (0 to 360) on an item. It tints the badge and the icon chip in light and dark mode. Without it the hue comes from the badge text, so a label keeps its colour.
 
-## How do I set each card's colours in DraggableCardList?
+## What is the difference between the GSAP and Motion builds?
 
-Set them per item. `accentColor` takes Tailwind gradient classes for the `"modern"` left bar, such as `from-amber-400 via-orange-500 to-yellow-500`. `hoverBorderColor` takes a `hover:border-*` class and `badgeStyle` the badge classes. Spell the full class names in your own source so Tailwind generates them.
-
-## Can I reorder DraggableCardList with the keyboard?
-
-No. Reordering uses pointer events only. The grip handle is a plain `div` with `aria-label="Drag to reorder"`, with no `tabIndex` or key handlers, so keyboard and screen-reader users cannot move cards. Provide separate move up and move down buttons if you need that.
+They look and move the same. Install `draggable-card-list` for the GSAP build or `draggable-card-list-motion` for the Motion one, whichever your project already uses; one item never ships both.
 
 <DocsJsonLd slug="draggable-card-list" />
 <FaqJsonLd slug="draggable-card-list" />

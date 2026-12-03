@@ -9,14 +9,14 @@ import { extractCode } from "@/lib/code";
 
 A section that shows where the data comes from and what comes out: source cards on the left feed one node in the middle, which fans out to result cards on the right. The connectors are real curves measured from the cards, so they hold at any width. When the section scrolls into view they draw themselves in, and a dash keeps moving along every line.
 
-`DataFlow` is built on <DocLink to="flowchart">Flowchart</DocLink> and <DocLink to="apple-select">Apple Select</DocLink>, which install alongside. Every card is a named part — `Source`, `Core`, `Output` — so the content is entirely yours. The example fills its output cards with <DocLink to="half-stars">Half Stars</DocLink> and <DocLink to="button">Button</DocLink>, which you add as you need them.
+`DataFlow` is built on <DocLink to="flowchart">Flowchart</DocLink> and <DocLink to="apple-select">Apple Select</DocLink>, which install alongside. Every card is a named part — `Source`, `Core`, `Output` — so the content is entirely yours. The example fills its output cards with <DocLink to="star-rating">Star Rating</DocLink> and <DocLink to="button">Button</DocLink>, which you add as you need them.
 
 export const usageSection = `"use client";
 
 import { ArrowUpRight, Download } from "lucide-react";
 import Button from "@/components/custom/blocks/Button";
 import { DataFlow } from "@/components/custom/blocks/DataFlowBlock";
-import { HalfStars } from "@/components/custom/blocks/HalfStarsBlock";
+import { StarRating } from "@/components/custom/blocks/StarRatingBlock";
 import { AppStoreIcon, CapterraIcon, G2Icon, GooglePlayIcon, RedditIcon, UpworkIcon } from "@/components/custom/blocks/Icons";
 
 const APP_STORES = [
@@ -63,7 +63,7 @@ export default function Intelligence() {
       <DataFlow.Output title="Raw Customer Reviews" badge="1M+ read">
         <DataFlow.Row className="flex-col items-stretch gap-1.5">
           <span className="flex items-center justify-between">
-            <HalfStars rating={2} size={10} showText={false} activeColor="text-primary" />
+            <StarRating rating={2} size={10} showText={false} activeColor="text-primary" />
             <a href="/reviews/1" className="inline-flex items-center gap-0.5 text-[10px]">
               Open on G2 <ArrowUpRight size={10} />
             </a>
@@ -127,7 +127,7 @@ Each curve is a `FlowConnection` from <DocLink to="flowchart">Flowchart</DocLink
 
 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6 not-prose">
   <InfoCard title="Built from the library">
-    <p>Flowchart draws the connectors and Apple Select picks out the intro's phrases; both install with this item. The example's output cards use Half Stars and Button — add whichever pieces your own cards need.</p>
+    <p>Flowchart draws the connectors and Apple Select picks out the intro's phrases; both install with this item. The example's output cards use Star Rating and Button — add whichever pieces your own cards need.</p>
   </InfoCard>
   <InfoCard title="One reveal, then a pulse">
     <p>A single timeline plays when the section first appears: sources, lines, core, lines, outputs. After that the only motion is the dash travelling along each line — and it holds still under prefers-reduced-motion.</p>

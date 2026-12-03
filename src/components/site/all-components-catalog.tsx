@@ -104,7 +104,7 @@ const COMPONENT_META: Record<
 	drawer: { countText: "Slideover Sheet", illustrationType: "drawer" },
 	folder: { countText: "Tactile File Folder", illustrationType: "folder" },
 	form: { countText: "Validated Forms", illustrationType: "form" },
-	"half-stars": { countText: "Rating Stars", illustrationType: "half-stars" },
+	"star-rating": { countText: "Rating Stars", illustrationType: "star-rating" },
 	"audio-player": { countText: "Audio Hero & Bar", illustrationType: "hero-videoplayer" },
 	"video-player": { countText: "Video Players", illustrationType: "hero-videoplayer" },
 	"image-compare": { countText: "Before & After Slider", illustrationType: "image-compare" },
@@ -125,7 +125,7 @@ const COMPONENT_META: Record<
 	popover: { countText: "Context Popup", illustrationType: "popover" },
 	progress: { countText: "Loading Bars", illustrationType: "progress" },
 	"qr-code-generator": { countText: "QR Generator", illustrationType: "qr", titleOverride: "QR Code" },
-	"range-date-picker": { countText: "Priced Range Calendar", illustrationType: "range-date-picker" },
+	"date-range-picker": { countText: "Priced Range Calendar", illustrationType: "date-range-picker" },
 	resizable: { countText: "Split Panels", illustrationType: "resizable" },
 	"scroll-area": { countText: "Custom Scrollbar", illustrationType: "scroll-area" },
 	select: { countText: "Dropdown Menu", illustrationType: "select" },
@@ -150,6 +150,7 @@ const COMPONENT_META: Record<
 	"booking-card": { countText: "Days & Time Slots", illustrationType: "booking-card" },
 	"circular-text": { countText: "Rotating Ring Text", illustrationType: "circular-text" },
 	"draggable-card-list": { countText: "Spring Reorder List", illustrationType: "draggable-card-list" },
+	"kanban-board": { countText: "Drag & Drop Columns", illustrationType: "kanban-board" },
 	"flow-gallery": { countText: "3D Cascading Stream", illustrationType: "flow-gallery" },
 	"glass-panel": { countText: "Frosted Aurora Surface", illustrationType: "glass-panel" },
 	"infrastructure-topology": { countText: "Live Service Mesh", illustrationType: "infrastructure-topology" },
@@ -2674,7 +2675,7 @@ function MiniatureIllustration({
 					</div>
 				)}
 
-				{type === "half-stars" && (
+				{type === "star-rating" && (
 					<div className="w-full flex items-center justify-center gap-1 my-auto text-amber-400 text-xs">
 						<span>★</span>
 						<span>★</span>
@@ -2726,7 +2727,7 @@ function MiniatureIllustration({
 					</div>
 				)}
 
-				{type === "range-date-picker" && (
+				{type === "date-range-picker" && (
 					<div className="w-full h-full p-1 rounded-xl bg-background border border-border/80 flex flex-col justify-center items-center overflow-hidden">
 						<div className="w-[97%] p-1.5 rounded-lg bg-card border border-border shadow-xs space-y-1 my-auto">
 							{/* Month Header with Prev / Next Navigation */}
@@ -3004,6 +3005,29 @@ function MiniatureIllustration({
 								<span className="text-[7px] leading-none text-muted-foreground/70 tracking-[-2px]">
 									⋮⋮
 								</span>
+							</div>
+						))}
+					</div>
+				)}
+
+				{type === "kanban-board" && (
+					<div className="w-full max-w-[136px] mx-auto my-auto grid grid-cols-3 gap-1">
+						{[
+							{ cards: ["bg-rose-300", "bg-sky-300"], lift: false },
+							{ cards: ["bg-emerald-300"], lift: true },
+							{ cards: ["bg-amber-300", "bg-violet-300"], lift: false },
+						].map((col, i) => (
+							<div key={i} className="rounded-md bg-muted/70 p-0.5 space-y-0.5">
+								<div className="h-[3px] w-1/2 rounded bg-foreground/30" />
+								{col.cards.map((c) => (
+									<div
+										key={c}
+										className={`rounded-[3px] bg-background border p-0.5 space-y-0.5 ${col.lift ? "border-primary/30 shadow-md -rotate-3 scale-[1.06]" : "border-border"}`}>
+										<div className={`h-[3px] w-1/2 rounded-full ${c}`} />
+										<div className="h-[2px] w-full rounded bg-foreground/30" />
+										<div className="h-[2px] w-2/3 rounded bg-foreground/15" />
+									</div>
+								))}
 							</div>
 						))}
 					</div>

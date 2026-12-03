@@ -40,7 +40,7 @@ export default function CopyLink() {
 
 ## Variants
 
-- `variant` is `"solid"` (default), `"soft"`, `"outline"` or `"ghost"`. Every variant flashes the theme colour on success so the confirmation reads even on a quiet button.
+- `variant` is `"solid"` (default), `"soft"`, `"chip"`, `"outline"` or `"ghost"`. `chip` is a white pill with the icon in its own round well, which fills with the theme colour on success. The other quiet variants flash the theme colour.
 
 ```tsx
 import { CopyButton } from "@/components/custom/blocks/CopyButtonBlock";
@@ -139,36 +139,18 @@ export default function InviteLink() {
 }
 ```
 
-## In a code block
+## Snippet
 
-- Combine `variant="ghost"` with a `className` to blend the button into any toolbar — here a terminal header that follows the light and dark theme.
+A command in a tray with a chip button. The prompt takes the accent while the confirmation lingers.
+
+- `value` is the text shown and copied; each line gets its own `prompt` (`$` by default, or `""` to hide it).
+- `title` captions the header, `Terminal` by default.
 
 ```tsx
-import { CopyButton } from "@/components/custom/blocks/CopyButtonBlock";
-import { TerminalIcon as Terminal } from "@/components/custom/ui/animated-icons";
+import { CopySnippet } from "@/components/custom/blocks/CopyButtonBlock";
 
-const SNIPPET = "npx shadcn@latest add @avara-ui/copy-button";
-
-export default function CommandBlock() {
-  return (
-    <div className="w-full max-w-lg overflow-hidden rounded-[1.25rem] bg-[#F7F7F6] dark:bg-background/50">
-      <div className="flex items-center justify-between px-4 py-2">
-        <span className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
-          <Terminal className="h-3.5 w-3.5" /> Terminal
-        </span>
-        {/* ghost + a custom className blends it into the toolbar in both themes */}
-        <CopyButton
-          value={SNIPPET}
-          size="sm"
-          variant="ghost"
-          className="text-muted-foreground hover:bg-foreground/[0.06] hover:text-foreground"
-        />
-      </div>
-      <pre className="overflow-auto px-4 py-4 text-[13px] leading-relaxed text-foreground">
-        <code>{SNIPPET}</code>
-      </pre>
-    </div>
-  );
+export default function InstallCommand() {
+  return <CopySnippet value="npx shadcn@latest add @avara-ui/copy-button" />;
 }
 ```
 
@@ -204,7 +186,7 @@ export default function CustomLabels() {
 
 ## About Shadcn Copy Button
 
-**What it is.** A clipboard suite shipping `CopyButton` (`solid`, `soft`, `outline`, and `ghost` variants), `CopyField` (read-only input with beside or `inset` copy trigger), and the `useCopyToClipboard(timeout?)` hook (`{ copy, status, copied }`).
+**What it is.** A clipboard suite shipping `CopyButton` (`solid`, `soft`, `chip`, `outline`, and `ghost` variants), `CopySnippet` (a command in a tray), `CopyField` (read-only input with beside or `inset` copy trigger), and the `useCopyToClipboard(timeout?)` hook (`{ copy, status, copied }`).
 
 **How it is built.** Uses the async Clipboard API with a hidden-textarea fallback where it is unavailable (older browsers, non-secure origins), an `aria-live="polite"` button for screen readers, and an honest `"error"` (`Failed`) state if a write is blocked. Icons come from the bundled `ui-animated-icons` component, so there is no extra npm dependency.
 
@@ -242,12 +224,21 @@ export default function CustomLabels() {
 | `errorLabel` | `ReactNode` | `"Failed"` | Label shown when the clipboard write is refused. |
 | `iconOnly` | `boolean` | `false` | Hide the label and render a square icon button with an accessible name. |
 | `timeout` | `number` | `2000` | How long the copied / failed state lingers, in ms. |
-| `variant` | `"solid" \| "soft" \| "outline" \| "ghost"` | `"solid"` | Visual style. |
+| `variant` | `"solid" \| "soft" \| "chip" \| "outline" \| "ghost"` | `"solid"` | Visual style. |
 | `size` | `"sm" \| "md" \| "lg"` | `"md"` | Height, padding and icon size. |
 | `color` | `"primary" \| "mono" \| "indigo" \| "rose" \| "emerald" \| string` | `"primary"` | Theme colour for the solid / soft fills, the success flash and the focus ring. Accepts a preset name or a hex code starting with `#`; any other string falls back to `"primary"`. |
 | `onCopy` | `(value: string, ok: boolean) => void` | — | Fires after the write with the value and whether it succeeded. |
 
 Every other `<button>` attribute (`className`, `disabled`, `onClick`…) is forwarded. Calling `preventDefault()` in your own `onClick` cancels the copy.
+
+### `<CopySnippet>` Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `string` | Required | The text shown and copied. Each line gets its own prompt. |
+| `title` | `ReactNode` | `"Terminal"` | Caption in the header. |
+| `prompt` | `string` | `"$"` | Prefix before each line; pass `""` to hide it. |
+| `color` / `timeout` | `string` / `number` | `"primary"` / `2000` | Accent for the chip and the lit prompt, and how long the confirmation lingers. |
 
 ### `<CopyField>` Props
 
@@ -265,7 +256,7 @@ Every other `<button>` attribute (`className`, `disabled`, `onClick`…) is forw
 ## Works with other components
 
 - Embed `CopyField` inside [Dialog](https://avaraui.com/docs/nextjs/dialog) for share-profile or invite-link modals.
-- Place `CopyButton` with `variant="ghost"` inside [Terminal](https://avaraui.com/docs/nextjs/terminal) or [Custom Code Block](https://avaraui.com/docs/nextjs/custom-code-block) headers.
+- Use `CopySnippet` for install commands, or place `CopyButton` with `variant="ghost"` inside [Terminal](https://avaraui.com/docs/nextjs/terminal) or [Custom Code Block](https://avaraui.com/docs/nextjs/custom-code-block) headers.
 - Pair `onCopy` with [Sonner](https://avaraui.com/docs/nextjs/sonner) if you also want a global notification.
 
 ## What happens if the clipboard API is blocked?
