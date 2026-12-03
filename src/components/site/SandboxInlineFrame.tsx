@@ -1,6 +1,7 @@
 "use client";
 
-import { accentStyle } from "@/lib/accent";
+import { previewTokens } from "@/lib/theme-accent";
+import { useTheme } from "next-themes";
 import { cn } from "@/lib/utils";
 import { SandboxErrorBoundary } from "@/preview/SandboxErrorBoundary";
 import { sandboxRegistry } from "@/preview/registry";
@@ -129,6 +130,9 @@ function InlineStage({
   const stageRef = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
   const markReady = useCallback(() => setReady(true), []);
+  // A theme preset sets the whole token set, so it needs the colour mode.
+  const { resolvedTheme } = useTheme();
+  const tokens = previewTokens(accent, resolvedTheme === "dark" ? "dark" : "light");
 
   // Sizing rules match SandboxFrame: the card is never shorter than `minHeight`,
   // follows the demo's height, and `maxHeight` caps it (then it scrolls).
@@ -258,7 +262,7 @@ function InlineStage({
           ready ? "opacity-100" : "opacity-0",
         )}
         style={{
-          ...accentStyle(accent),
+          ...(tokens as React.CSSProperties),
           width: viewportWidth,
           height: initialHeights.stage,
           transform: safeScale !== 1 ? `scale(${safeScale})` : undefined,

@@ -29,7 +29,7 @@ Everything past the initial events and notes is internal state.
 
 - Turn on `showNotes` for notes with a title, description, time and type. Next to events it adds an Events / Notes tab; `showEvents={false}` leaves notes alone, and with both off it is a plain date grid.
 - Seed `mockEvents` with a map of `"YYYY-M-D"` to an array of event types (`"pentest"`, `"kickoff"`). Note the un-padded month and day.
-- `color` recolours the Add button, active states and focus rings. It is black and white until set.
+- `color` recolours the Add button, active states and focus rings. It follows the theme primary until set.
 
 ```tsx
 import { CalendarDashboard } from "@/components/custom/blocks/Calendar";
@@ -178,7 +178,7 @@ All 2 options as live previews: https://avaraui.com/view/calendar
 | `showNotes` | `boolean` | `false` | Shows notes. With `showEvents` also on, an Events / Notes tab appears before Day / Week / Month. With both off, the calendar is a plain date grid. |
 | `variant` | `"default" \| "minimal" \| "glass" \| "liquid-glass"` | `"default"` | Applies overarching structural layouts, including borders, padding, and grid-gaps. |
 | `className` | `string` | `undefined` | Extra classes for the outer element. |
-| `color` | `"default" \| string` | `"default"` | Accent for the Add button, active states and focus rings. The default is black in light mode and white in dark mode; pass any CSS colour to change it. |
+| `color` | `"default" \| string` | `"default"` | Accent for the Add button, active states and focus rings. The default is the theme primary; pass any CSS colour to change it. |
 
 ## Works with other components
 

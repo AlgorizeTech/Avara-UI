@@ -285,7 +285,7 @@ export default function CustomLabels() {
 - Named exports: `CopyButton`, `CopyField` from `@/components/custom/blocks/CopyButtonBlock`; `useCopyToClipboard` from `@/components/custom/blocks/copy-button-hooks`
 - Pass `iconOnly` on `CopyButton` for toolbar/table cells; use `buttonProps` on `CopyField` to forward `label`, `variant`, or `timeout`
 - `useCopyToClipboard` lives in a separate file that is installed with the component, so import it from `copy-button-hooks`, not `CopyButtonBlock`
-- `color` defaults to `"mono"` (black in light mode, white in dark). It also takes `"primary"`, `"indigo"`, `"rose"`, `"emerald"` or a `#` hex code
+- `color` defaults to `"primary"` (the theme accent). It also takes `"mono"` (black in light mode, white in dark), `"indigo"`, `"rose"`, `"emerald"` or a `#` hex code
 
 </AgentBrief>
 
@@ -354,9 +354,9 @@ export default function CustomLabels() {
       </tr>
       <tr>
         <td><code>color</code></td>
-        <td><code>"mono" | "primary" | "indigo" | "rose" | "emerald" | string</code></td>
-        <td><code>"mono"</code></td>
-        <td>Theme colour for the solid / soft fills, the success flash and the focus ring. Accepts a preset name or a hex code starting with <code>#</code>; any other string falls back to <code>"mono"</code>.</td>
+        <td><code>"primary" | "mono" | "indigo" | "rose" | "emerald" | string</code></td>
+        <td><code>"primary"</code></td>
+        <td>Theme colour for the solid / soft fills, the success flash and the focus ring. Accepts a preset name or a hex code starting with <code>#</code>; any other string falls back to <code>"primary"</code>.</td>
       </tr>
       <tr>
         <td><code>onCopy</code></td>
@@ -428,7 +428,7 @@ Every other `<button>` attribute (`className`, `disabled`, `onClick`…) is forw
       <tr>
         <td><code>color</code></td>
         <td><code>string</code></td>
-        <td><code>"mono"</code></td>
+        <td><code>"primary"</code></td>
         <td>Theme colour shared by the button and the field's focus ring.</td>
       </tr>
     </tbody>
@@ -459,7 +459,7 @@ With `iconOnly`, the button drops its text and sets `aria-label` to `"Copy to cl
 
 ## How do I change the CopyButton color?
 
-The default `"mono"` is black in light mode and white in dark. Set `color` to `"primary"` (the theme accent), `"indigo"`, `"rose"`, `"emerald"` or a hex code starting with `#`. It tints the `solid` and `soft` fills, the focus ring, and the text flash on success. `outline` and `ghost` stay neutral at rest. An unrecognised name falls back to `"mono"`.
+The default `"primary"` is your theme accent. Set `color` to `"mono"` (black in light mode, white in dark), `"indigo"`, `"rose"`, `"emerald"` or a hex code starting with `#`. It tints the `solid` and `soft` fills, the focus ring, and the text flash on success. `outline` and `ghost` stay neutral at rest. An unrecognised name falls back to `"primary"`.
 
 ## How do I put the copy button inside a CopyField input?
 

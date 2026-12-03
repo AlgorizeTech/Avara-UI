@@ -63,8 +63,7 @@ export type CashCalendarProps = {
   /** Treat this day as today. Pass it for stable server and test output. */
   today?: Date | string;
   /**
-   * Fill of the Add entry button and the entry form's buttons. `"default"` is black in light mode and
-   * white in dark mode; any CSS colour (`"#6366f1"`) or docs picker swatch name restyles them, with
+   * Accent of the Add entry button, the entry form's buttons, the peak day and the summary card (a one-colour gradient). `"default"` is the theme's `--primary`; any CSS colour (`"#6366f1"`) or docs picker swatch name restyles them, with
    * legible text picked to match.
    */
   color?: string;
@@ -99,9 +98,10 @@ const TRACK_PILL =
 const WELL_BUTTON =
   "bg-[#F7F7F6] hover:bg-[#EFEFED] text-foreground dark:bg-background/50 dark:hover:bg-background/70";
 const TILE_RADIUS = "rounded-[6px] @md/cal:rounded-xl @2xl/cal:rounded-[1.15rem]";
-const PEAK = "bg-orange-600 text-white";
+/** The peak day takes the `color` prop, so it follows the docs picker like the buttons. */
+const PEAK = BTN_FILL;
 
-/** Sales sage and due clay: muted enough to sit beside the violet primary, the gray wells and the orange peak. */
+/** Sales sage and due clay: muted enough to sit beside the violet primary, the gray wells and the accent peak. */
 const SALES_DOT = "bg-[#4FA37C]";
 const DUE_DOT = "bg-[#DB6A60]";
 
@@ -418,7 +418,7 @@ function DotMatrix({ text, label }: { text: string; label: string }) {
             cx={col + x + 0.5}
             cy={y + 0.5}
             r={0.4}
-            fill="#fff"
+            fill="currentColor"
             fillOpacity={cell === "1" ? 0.96 : 0.09}
             className={cell === "1" ? "avara-cash-fade" : undefined}
             style={cell === "1" ? { animationDelay: `${120 + (col + x) * 14}ms` } : undefined}
@@ -875,8 +875,8 @@ export function CashCalendar({
 
   const accent = resolveAccent(color);
   const buttonVars = {
-    "--cash-btn": accent ?? "var(--foreground)",
-    "--cash-btn-fg": accent ? accentForeground(accent) : "var(--background)",
+    "--cash-btn": accent ?? "var(--primary)",
+    "--cash-btn-fg": accent ? accentForeground(accent) : "var(--primary-foreground)",
   } as React.CSSProperties;
   const monthName = monthFmt.format(new Date(cursor.y, cursor.m, 1));
   const monthLabel = monthYearFmt.format(new Date(cursor.y, cursor.m, 1));
@@ -1124,7 +1124,7 @@ function MonthHeader({
           {[
             { label: "Sales", dot: SALES_DOT },
             { label: "Due", dot: DUE_DOT },
-            { label: "Peak day", dot: "bg-orange-600" },
+            { label: "Peak day", dot: "bg-[var(--cash-btn)]" },
           ].map((item) => (
             <li key={item.label} className="flex items-center gap-1.5">
               <span aria-hidden className={cn("size-1.5 rounded-full", item.dot)} />
@@ -1158,7 +1158,7 @@ function MonthHeader({
                 value === 0
                   ? "bg-foreground/15"
                   : cell.key === view.peak
-                    ? "bg-orange-600"
+                    ? "bg-[var(--cash-btn)]"
                     : type === "sales"
                       ? SALES_DOT
                       : DUE_DOT,
@@ -1249,7 +1249,7 @@ function MonthGrid({
           <span
             aria-hidden
             className={cn(
-              "pointer-events-none absolute top-0 left-0 z-2 ring-1 ring-[var(--cash-btn)]",
+              "pointer-events-none absolute top-0 left-0 z-2 bg-black/[0.08] dark:bg-black/25",
               TILE_RADIUS,
               placed.current && `transition-[translate,width,height] duration-500 ${SOFT}`,
             )}
@@ -1316,10 +1316,10 @@ function MonthGrid({
                           "grid h-[1.125rem] min-w-[1.125rem] place-items-center rounded-full px-1 text-[11px] font-medium tabular-nums",
                           isToday
                             ? isPeak
-                              ? "bg-white text-orange-700"
+                              ? "bg-[var(--cash-btn-fg)] text-[var(--cash-btn)]"
                               : "bg-foreground text-background"
                             : isPeak
-                              ? "text-white/80"
+                              ? "text-[var(--cash-btn-fg)] opacity-80"
                               : "text-muted-foreground",
                         )}
                       >
@@ -1342,7 +1342,7 @@ function MonthGrid({
                                 aria-hidden
                                 className={cn(
                                   "shrink-0 rounded-full",
-                                  isPeak ? "size-2 ring-1 ring-white" : "size-1.5",
+                                  isPeak ? "size-2 ring-1 ring-[var(--cash-btn-fg)]" : "size-1.5",
                                   t.dot,
                                 )}
                               />
@@ -1365,7 +1365,7 @@ function MonthGrid({
                 <span
                   className={cn(
                     "truncate text-sm font-semibold tabular-nums",
-                    isPeakWeek && weekValue > 0 ? "text-orange-600" : "text-foreground",
+                    isPeakWeek && weekValue > 0 ? "text-[var(--cash-btn)]" : "text-foreground",
                   )}
                 >
                   {weekValue > 0 ? fmt.compact(weekValue) : "—"}
@@ -1375,7 +1375,7 @@ function MonthGrid({
                     className={cn(
                       "block h-full rounded-full transition-[width] duration-700",
                       SOFT,
-                      isPeakWeek ? "bg-orange-600" : "bg-foreground",
+                      isPeakWeek ? "bg-[var(--cash-btn)]" : "bg-foreground",
                     )}
                     style={{ width: `${view.maxWeek > 0 ? (weekValue / view.maxWeek) * 100 : 0}%` }}
                   />
@@ -1512,8 +1512,8 @@ function DayPopover({
         <span className="text-muted-foreground">{fmt.dayShort.format(date)}</span>
         <span className="flex items-center gap-3">
           {isPeak && (
-            <span className="flex items-center gap-1.5 text-xs font-medium text-orange-600">
-              <span aria-hidden className="size-1.5 rounded-full bg-orange-600" />
+            <span className="flex items-center gap-1.5 text-xs font-medium text-[var(--cash-btn)]">
+              <span aria-hidden className="size-1.5 rounded-full bg-[var(--cash-btn)]" />
               Peak day
             </span>
           )}
@@ -1662,19 +1662,19 @@ function ExpectedCard({
   return (
     <section
       aria-label={label}
-      className="avara-cash-rise relative flex min-h-[12rem] flex-col overflow-hidden rounded-[1.5rem] p-4 text-white @4xl/cash:min-h-[17rem] @4xl/cash:rounded-[1.6rem] @4xl/cash:p-[1.125rem] shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]"
+      className="avara-cash-rise relative flex min-h-[12rem] flex-col overflow-hidden rounded-[1.5rem] p-4 text-[var(--cash-btn-fg)] @4xl/cash:min-h-[17rem] @4xl/cash:rounded-[1.6rem] @4xl/cash:p-[1.125rem] shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]"
       style={{
         ...at(120),
-        backgroundColor: "#a08fd0",
+        backgroundColor: "var(--cash-btn)",
         backgroundImage:
-          "radial-gradient(120% 75% at 15% 0%, #7d86dc 0%, transparent 62%), radial-gradient(90% 70% at 95% 105%, #f4875f 0%, transparent 66%), radial-gradient(80% 60% at 5% 95%, #d95b73 0%, transparent 70%), linear-gradient(180deg, #8d8ed8, #c98fb4)",
+          "linear-gradient(160deg, color-mix(in oklab, var(--cash-btn) 76%, var(--cash-btn-fg)) 0%, var(--cash-btn) 72%)",
       }}
     >
-      <p className="text-xs text-white/85">{label}</p>
+      <p className="text-xs opacity-85">{label}</p>
       <div className="mt-2 max-w-36 @4xl/cash:mt-3 @4xl/cash:max-w-[11.25rem]">
         <DotMatrix key={text} text={text} label={fmt.full(value)} />
       </div>
-      <p className="mt-2 text-xs leading-snug text-white/85 @4xl/cash:mt-2.5">
+      <p className="mt-2 text-xs leading-snug opacity-85 @4xl/cash:mt-2.5">
         {entryCount === 0
           ? "Nothing logged this month"
           : `From ${entryCount} ${entryCount === 1 ? "entry" : "entries"} across ${customerCount} ${customerCount === 1 ? "customer" : "customers"}`}
@@ -1729,11 +1729,11 @@ function ExpectedCard({
                   style={{ height: `${Math.round(30 + (maxWeek > 0 ? (v / maxWeek) * 70 : 0))}%`, ...at(260 + i * 60) }}
                   className={cn(
                     "avara-cash-rise w-full max-w-6 rounded-full backdrop-blur-sm transition-colors duration-300 @4xl/cash:max-w-8",
-                    top ? "bg-white" : "bg-white/25 group-hover:bg-white/55 group-focus-visible:bg-white/55",
+                    top ? "bg-current" : "bg-current/25 group-hover:bg-current/55 group-focus-visible:bg-current/55",
                   )}
                 />
               </span>
-              <span className="text-[10px] text-white/75 tabular-nums">W{weekNo}</span>
+              <span className="text-[10px] opacity-75 tabular-nums">W{weekNo}</span>
             </div>
           );
         })}

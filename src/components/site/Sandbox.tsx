@@ -39,6 +39,7 @@ import { PreviewFrameContext } from "@/components/site/preview-frame-context";
 import { prefetchHighlight, warmHighlighter } from "@/components/custom/ui/code-renderer-core";
 import { ThemeColorPicker } from "@/components/site/ThemeColorPicker";
 import { isDefaultAccent, toBlockColor } from "@/lib/accent";
+import { isThemeAccent } from "@/lib/theme-accent";
 import { slugify } from "@/lib/open-in-v0";
 import { OpenInV0Button, v0ItemFor } from "@/components/site/open-in-v0-button";
 import { GetCodeSheet } from "@/components/site/GetCodeSheet";
@@ -1190,11 +1191,9 @@ export function ExampleShowcase({
   const [localColor, setLocalColor] = useState(defaultColor);
   const color = shared ? shared.color : localColor;
   const setColor = shared ? shared.setColor : setLocalColor;
-  const ownsPicker = colorControl
-    ? shared
-      ? shared.claimPicker(instanceId)
-      : true
-    : false;
+  // The picker is a theme switcher, so every gallery offers it; `colorControl`
+  // only decides whether the accent is also bridged into the demo's props.
+  const ownsPicker = shared ? shared.claimPicker(instanceId) : true;
 
   const seededRef = useRef(false);
   useEffect(() => {
@@ -1257,14 +1256,15 @@ export function ExampleShowcase({
   const bareSwatches = installation !== undefined && controls.length === 0;
   const controlCard =
     ownsPicker && bareSwatches ? (
-      <ThemeColorPicker hideLabel color={color} onChange={setColor} label={colorLabel} />
+      <ThemeColorPicker themes color={color} onChange={setColor} label="Theme" />
     ) : ownsPicker || controls.length > 0 ? (
       <ShowcaseControlCard>
         {ownsPicker && (
           <ThemeColorPicker
+            themes
             color={color}
             onChange={setColor}
-            label={colorLabel}
+            label="Theme"
             className="sm:max-w-sm"
           />
         )}
@@ -1311,8 +1311,11 @@ export function ExampleShowcase({
             ...example.props,
             ...filteredControls,
           };
+          // A picked website theme restyles the preview through tokens alone;
+          // the component, its props and the copied code stay on "Default".
+          const propColor = isThemeAccent(color) ? DEFAULT_SHOWCASE_COLOR : color;
           if (colorControl) {
-            effectiveProps[colorProp] = color;
+            effectiveProps[colorProp] = propColor;
           }
 
           // The demos know the picker's "lavender" id, the blocks don't — so the
@@ -1325,16 +1328,16 @@ export function ExampleShowcase({
               colorControl
                 ? {
                     ...effectiveProps,
-                    [colorProp]: isDefaultAccent(color)
+                    [colorProp]: isDefaultAccent(propColor)
                       ? undefined
-                      : toBlockColor(color),
+                      : toBlockColor(propColor),
                   }
                 : effectiveProps,
             );
 
           const colorAppliedUsage =
             rawUsage && colorControl
-              ? applyUsageColor(rawUsage, color, colorProp)
+              ? applyUsageColor(rawUsage, propColor, colorProp)
               : rawUsage;
 
           const effectiveUsage = colorAppliedUsage
@@ -1362,7 +1365,7 @@ export function ExampleShowcase({
                 code: effectiveCode,
               }}
               controlCard={index === 0 ? controlCard : null}
-              accent={colorControl ? color : undefined}
+              accent={color}
               options={example.options ?? options}
               minHeight={example.minHeight ?? minHeight}
               maxHeight={example.maxHeight ?? maxHeight}

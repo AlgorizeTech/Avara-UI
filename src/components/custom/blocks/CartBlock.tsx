@@ -225,7 +225,7 @@ function ItemRow({
           SETTLE_PRESS,
           FOCUS,
           selected
-            ? "bg-foreground text-background"
+            ? "bg-primary text-primary-foreground"
             : cn("bg-card text-transparent hover:bg-muted/50", SURFACE_SHADOW),
         )}
       >

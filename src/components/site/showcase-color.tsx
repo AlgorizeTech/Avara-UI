@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { DEFAULT_THEME_ACCENT } from "@/lib/theme-accent";
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 
 export const DEFAULT_SHOWCASE_COLOR = "primary";
@@ -37,7 +38,7 @@ const ShowcaseColorContext = createContext<ShowcaseColorContextValue | null>(nul
  */
 export function ShowcaseColorProvider({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const [color, setColor] = useState(DEFAULT_SHOWCASE_COLOR);
+  const [color, setColor] = useState(DEFAULT_THEME_ACCENT);
   const [sharedControls, setSharedControls] = useState<Record<string, number>>({});
   const pickerOwnerRef = useRef<string | null>(null);
   const sharedCodeRef = useRef(new Map<string, unknown>());
@@ -50,7 +51,7 @@ export function ShowcaseColorProvider({ children }: { children: React.ReactNode 
   }
 
   useEffect(() => {
-    setColor(DEFAULT_SHOWCASE_COLOR);
+    setColor(DEFAULT_THEME_ACCENT);
     setSharedControls({});
   }, [pathname]);
 

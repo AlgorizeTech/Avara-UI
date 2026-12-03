@@ -228,7 +228,7 @@ export default function CustomLabels() {
 - Named exports: `CopyButton`, `CopyField` from `@/components/custom/blocks/CopyButtonBlock`; `useCopyToClipboard` from `@/components/custom/blocks/copy-button-hooks`
 - Pass `iconOnly` on `CopyButton` for toolbar/table cells; use `buttonProps` on `CopyField` to forward `label`, `variant`, or `timeout`
 - `useCopyToClipboard` lives in a separate file that is installed with the component, so import it from `copy-button-hooks`, not `CopyButtonBlock`
-- `color` defaults to `"mono"` (black in light mode, white in dark). It also takes `"primary"`, `"indigo"`, `"rose"`, `"emerald"` or a `#` hex code
+- `color` defaults to `"primary"` (the theme accent). It also takes `"mono"` (black in light mode, white in dark), `"indigo"`, `"rose"`, `"emerald"` or a `#` hex code
 
 ## Props Reference
 
@@ -244,7 +244,7 @@ export default function CustomLabels() {
 | `timeout` | `number` | `2000` | How long the copied / failed state lingers, in ms. |
 | `variant` | `"solid" \| "soft" \| "outline" \| "ghost"` | `"solid"` | Visual style. |
 | `size` | `"sm" \| "md" \| "lg"` | `"md"` | Height, padding and icon size. |
-| `color` | `"mono" \| "primary" \| "indigo" \| "rose" \| "emerald" \| string` | `"mono"` | Theme colour for the solid / soft fills, the success flash and the focus ring. Accepts a preset name or a hex code starting with `#`; any other string falls back to `"mono"`. |
+| `color` | `"primary" \| "mono" \| "indigo" \| "rose" \| "emerald" \| string` | `"primary"` | Theme colour for the solid / soft fills, the success flash and the focus ring. Accepts a preset name or a hex code starting with `#`; any other string falls back to `"primary"`. |
 | `onCopy` | `(value: string, ok: boolean) => void` | — | Fires after the write with the value and whether it succeeded. |
 
 Every other `<button>` attribute (`className`, `disabled`, `onClick`…) is forwarded. Calling `preventDefault()` in your own `onClick` cancels the copy.
@@ -260,7 +260,7 @@ Every other `<button>` attribute (`className`, `disabled`, `onClick`…) is forw
 | `prefix` | `ReactNode` | — | Icon or adornment on the field's left side. |
 | `selectOnClick` | `boolean` | `true` | Select the whole value when the input is clicked. |
 | `size` | `"sm" \| "md" \| "lg"` | `"md"` | Field and button height. |
-| `color` | `string` | `"mono"` | Theme colour shared by the button and the field's focus ring. |
+| `color` | `string` | `"primary"` | Theme colour shared by the button and the field's focus ring. |
 
 ## Works with other components
 
@@ -286,7 +286,7 @@ With `iconOnly`, the button drops its text and sets `aria-label` to `"Copy to cl
 
 ## How do I change the CopyButton color?
 
-The default `"mono"` is black in light mode and white in dark. Set `color` to `"primary"` (the theme accent), `"indigo"`, `"rose"`, `"emerald"` or a hex code starting with `#`. It tints the `solid` and `soft` fills, the focus ring, and the text flash on success. `outline` and `ghost` stay neutral at rest. An unrecognised name falls back to `"mono"`.
+The default `"primary"` is your theme accent. Set `color` to `"mono"` (black in light mode, white in dark), `"indigo"`, `"rose"`, `"emerald"` or a hex code starting with `#`. It tints the `solid` and `soft` fills, the focus ring, and the text flash on success. `outline` and `ghost` stay neutral at rest. An unrecognised name falls back to `"primary"`.
 
 ## How do I put the copy button inside a CopyField input?
 
