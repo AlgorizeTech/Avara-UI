@@ -1,13 +1,18 @@
 import React from "react";
+import { useTheme } from "next-themes";
 import { cn } from "@/lib/utils";
+import { THEME_PRESETS } from "@/lib/theme-presets";
+import { DEFAULT_THEME_ACCENT, toThemeAccent } from "@/lib/theme-accent";
+import { resolveAccent } from "@/lib/accent";
+import { Cell, Shell } from "@/components/custom/color-picker";
 
 export interface ThemeColorPickerProps {
 	color: string;
 	onChange: (color: string) => void;
 	label?: string;
 	className?: string;
-	/** Keeps the label for screen readers only, so just the swatch pill shows. */
-	hideLabel?: boolean;
+	/** Adds a "Themes" panel: pick one of the website themes for the preview only. */
+	themes?: boolean;
 }
 
 /** Preset swatches, in display order. Ids must match `PRESET_HEX` in lib/accent. */
@@ -21,74 +26,138 @@ const SWATCHES = [
 const SELECTED_RING =
 	"ring-2 ring-offset-1 sm:ring-offset-2 ring-offset-background ring-foreground/70";
 
+const isDefault = (c?: string) => !c || c === "default" || c === "primary";
+
 export function ThemeColorPicker({
 	color,
 	onChange,
-	label = "Theme Color",
+	label = "Theme",
 	className,
-	hideLabel = false,
+	themes = false,
 }: ThemeColorPickerProps) {
+	const [open, setOpen] = React.useState(false);
+	const { resolvedTheme } = useTheme();
+	const mode = resolvedTheme === "dark" ? "dark" : "light";
+
+	// What the collapsed pill shows: the chosen colour (black until one is picked).
+	const preset = THEME_PRESETS.find((p) => toThemeAccent(p.name) === color);
+	const fill = preset
+		? preset.colors[mode].primary
+		: isDefault(color)
+			? "var(--primary)"
+			: (resolveAccent(color) ?? "var(--primary)");
+	const note = preset ? preset.label : isDefault(color) ? "Default" : color;
+
 	return (
-		<div
-			className={cn("flex flex-col gap-2", className)}>
-			<label
-				className={cn(
-					"text-[11px] font-semibold uppercase tracking-[0.08em] text-foreground/35",
-					hideLabel && "sr-only",
-				)}>
-				{label}
-			</label>
-			<div className="w-fit max-w-full flex flex-wrap items-center justify-start gap-x-1 gap-y-1.5 sm:gap-x-1.5 p-1 bg-foreground/[0.04] rounded-xl border border-foreground/[0.06]">
-				<button
-					onClick={() => onChange("primary")}
-					className={`px-2 sm:px-4 py-1.5 text-xs sm:text-sm font-medium rounded-lg capitalize transition-all cursor-pointer ${
-						color === "default" || color === "primary" || !color
-							? "bg-background text-foreground shadow-sm"
-							: "text-foreground/50 hover:text-foreground/80"
-					}`}>
-					Default
-				</button>
-				{/* Below sm the row has no width to spare — drop the separator, not the swatches. */}
-				<div className="hidden sm:block w-px h-4 bg-foreground/10" />
-				<div className="flex items-center gap-1 sm:gap-1.5">
+		<Shell
+			open={open}
+			setOpen={setOpen}
+			label={label}
+			note={note}
+			fill={fill}
+			className={cn(themes && "max-w-[22rem]", className)}>
+			{!themes && (
+			<Cell row={0}>
+				<div className="flex flex-wrap items-center gap-1.5 px-1">
+					<button
+						type="button"
+						onClick={() => onChange("primary")}
+						className={cn(
+							"rounded-full px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer",
+							isDefault(color)
+								? "bg-primary text-primary-foreground"
+								: "bg-muted/60 text-muted-foreground hover:text-foreground",
+						)}>
+						Default
+					</button>
 					{SWATCHES.map((c) => (
 						<button
 							key={c.id}
+							type="button"
 							onClick={() => onChange(c.id)}
-							className={`w-6 h-6 sm:w-7 sm:h-7 shrink-0 rounded-full transition-all duration-200 outline-none flex items-center justify-center cursor-pointer ${c.bg} ${
-								color === c.id
-									? `${SELECTED_RING} scale-110`
-									: "hover:scale-110 opacity-85 hover:opacity-100"
-							}`}
 							title={c.id}
+							aria-label={c.id}
+							aria-pressed={color === c.id}
+							className={cn(
+								"size-7 shrink-0 rounded-full transition-all duration-200 cursor-pointer",
+								c.bg,
+								color === c.id ? `${SELECTED_RING} scale-110` : "hover:scale-110",
+							)}
 						/>
 					))}
-
-					<div className="w-px h-4 bg-foreground/10 sm:mx-0.5" />
-
-					{/* Custom Color Picker */}
 					<div
-						className={`relative flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 shrink-0 rounded-full overflow-hidden border transition-all cursor-pointer ${
+						className={cn(
+							"relative size-7 shrink-0 overflow-hidden rounded-full border transition-all cursor-pointer",
 							color.startsWith("#")
-								? `border-foreground/70 scale-110 ${SELECTED_RING}`
-								: "border-foreground/15 hover:scale-110"
-						}`}>
+								? `border-foreground/70 ${SELECTED_RING}`
+								: "border-foreground/15 hover:scale-110",
+						)}>
 						<input
 							type="color"
+							aria-label="Custom colour"
 							value={color.startsWith("#") ? color : "#9b8afb"}
 							onChange={(e) => onChange(e.target.value)}
-							className="absolute inset-[-10px] w-10 h-10 cursor-pointer opacity-0"
-							title="Custom Hex Color"
+							className="absolute inset-[-10px] size-10 cursor-pointer opacity-0"
 						/>
 						<div
-							className="w-full h-full"
+							className="size-full"
 							style={{
-								backgroundColor: color.startsWith("#") ? color : "transparent",
+								background: color.startsWith("#")
+									? color
+									: "conic-gradient(#ef4444,#eab308,#22c55e,#06b6d4,#8b5cf6,#ef4444)",
 							}}
 						/>
 					</div>
 				</div>
-			</div>
-		</div>
+			</Cell>
+			)}
+			{themes && (
+				<div className="grid max-h-72 grid-cols-3 gap-2 overflow-y-auto p-1">
+					{THEME_PRESETS.map((p, i) => {
+						const c = p.colors[mode];
+						const value = toThemeAccent(p.name);
+						const selected = color === value;
+						return (
+							<Cell key={p.name} row={1 + (i >> 1)} col={i & 1}>
+								<button
+									type="button"
+									aria-pressed={selected}
+									onClick={() => onChange(selected ? DEFAULT_THEME_ACCENT : value)}
+									style={{ background: c.background, color: c.foreground, borderColor: c.border }}
+									className={cn(
+										"flex w-full flex-col gap-3 rounded-2xl border p-3 text-left cursor-pointer transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md motion-reduce:transition-none",
+										selected && SELECTED_RING,
+									)}>
+									<span className="flex -space-x-2">
+										{[c.primary, c.secondary, c.accent, c.muted].map((fill, j) => (
+											<span
+												key={j}
+												className="size-6 rounded-full shadow-[0_1px_2px_rgb(0_0_0/0.18)] ring-2"
+												style={{ background: fill, ["--tw-ring-color" as string]: c.background }}
+											/>
+										))}
+									</span>
+									<span className="flex items-center justify-between gap-2">
+										<span className="truncate text-xs font-medium">{p.label}</span>
+										{selected && (
+											<svg viewBox="0 0 12 12" aria-hidden className="size-3 shrink-0">
+												<path
+													d="m2.5 6.2 2.2 2.2 4.8-4.8"
+													fill="none"
+													stroke="currentColor"
+													strokeWidth="1.6"
+													strokeLinecap="round"
+													strokeLinejoin="round"
+												/>
+											</svg>
+										)}
+									</span>
+								</button>
+							</Cell>
+						);
+					})}
+				</div>
+			)}
+		</Shell>
 	);
 }

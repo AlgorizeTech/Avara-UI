@@ -261,7 +261,8 @@ const PICKER_CSS = `
 const cellStyle = (row: number, col = 0, step = 40): CSSProperties => ({ "--d": 120 + row * 55 + col * step }) as CSSProperties;
 
 /** One part of the opened body, so nothing sits at rest while its neighbours blur in. `x` slides it in from the left, as a cell inside a row. */
-function Cell({
+/** Exported so a host (the docs site) can build its own opened body inside the same tray. */
+export function Cell({
   row,
   col,
   x,
@@ -299,7 +300,7 @@ const CHECKER: CSSProperties = {
  * The shared shell: one white tray whose header is the collapsed pill. Opening
  * grows the same surface in place, so the swatch never leaves.
  */
-function Shell({
+export function Shell({
   open,
   setOpen,
   label,
