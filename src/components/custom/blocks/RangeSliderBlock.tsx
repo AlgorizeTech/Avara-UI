@@ -435,7 +435,7 @@ export interface CircularRangeSliderProps
 // A near-full ring: min sits at 12 o'clock and max stops ARC_GAP degrees short of it,
 // so the two round ends never touch.
 const ARC_START = -90;
-const ARC_GAP = 12;
+const ARC_GAP = 15;
 const ARC_SWEEP = 360 - ARC_GAP;
 const ARC_LEN = (ARC_SWEEP / 360) * 100;
 const ARC_RADIUS = 42;
