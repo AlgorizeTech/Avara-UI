@@ -295,7 +295,10 @@ function AnimoraAboutSection({
     <section
       id="about"
       aria-labelledby="animora-about-heading"
-      className="px-4 py-12 @md:px-6 @md:py-16 @3xl:px-8 @4xl:px-10 @4xl:py-20"
+      className={cn(
+        "sticky top-0 z-10 px-4 py-12 @md:px-6 @md:py-16 @3xl:px-8 @4xl:px-10 @4xl:py-20 transition-colors duration-300",
+        isDark ? "bg-[#090B0C]" : "bg-white",
+      )}
     >
       {/* Top Row: Label Left + Display Headline Right */}
       <div className="grid grid-cols-1 @3xl:grid-cols-12 gap-4 @3xl:gap-8 items-start">
@@ -481,6 +484,380 @@ function AnimoraAboutSection({
   );
 }
 
+function CrosshairReticleIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.4"
+      strokeLinecap="round"
+      aria-hidden="true"
+      className={cn("h-5 w-5", className)}
+    >
+      <circle cx="12" cy="12" r="7" />
+      <circle cx="12" cy="12" r="2" fill="currentColor" stroke="none" />
+      <path d="M12 2.5v3.2M12 18.3v3.2M2.5 12h3.2M18.3 12h3.2" />
+    </svg>
+  );
+}
+
+const ABOUT_SERVICE_IMAGE_1 =
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796263448/1-1796263444852.jpg";
+const ABOUT_SERVICE_IMAGE_2 =
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796263496/2-1796263494327.jpg";
+
+function SlidingCharacterText({
+  text,
+  baseDelay = 0.22,
+  prefersReducedMotion,
+}: {
+  text: string;
+  baseDelay?: number;
+  prefersReducedMotion: boolean | null;
+}) {
+  if (prefersReducedMotion) {
+    return <>{text}</>;
+  }
+
+  let runningCharIndex = 0;
+  const words = text.split(" ");
+
+  return (
+    <>
+      {words.map((word, wordIdx) => {
+        const startIdx = runningCharIndex;
+        runningCharIndex += word.length + 1;
+        return (
+          <span
+            key={`${wordIdx}-${word}`}
+            className="inline-block whitespace-nowrap"
+          >
+            {Array.from(word).map((char, charIdx) => (
+              <motion.span
+                key={charIdx}
+                initial={{ opacity: 0, x: 8 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{
+                  duration: 0.28,
+                  delay: baseDelay + (startIdx + charIdx) * 0.009,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="inline-block"
+              >
+                {char}
+              </motion.span>
+            ))}
+            {wordIdx < words.length - 1 ? "\u00A0" : ""}
+          </span>
+        );
+      })}
+    </>
+  );
+}
+
+interface AnimoraServiceItem {
+  id: string;
+  title: string;
+  description: string;
+  image: string;
+  tags: string[];
+}
+
+const ANIMORA_SERVICES: AnimoraServiceItem[] = [
+  {
+    id: "branding",
+    title: "Branding & Identity",
+    description:
+      "We build cohesive brand systems, memorable logos, and visual languages that set your business apart with lasting clarity.",
+    image: ABOUT_SERVICE_IMAGE_1,
+    tags: [
+      "Typography",
+      "Logo Design",
+      "Brand Guidelines",
+      "Visual Identity",
+      "Brand Strategy",
+    ],
+  },
+  {
+    id: "uiux",
+    title: "UI/UX Design",
+    description:
+      "A great product isn't just about looks—it's about how it works. We design intuitive, user-friendly experiences that keep people engaged and coming back for more.",
+    image: ABOUT_SERVICE_IMAGE_2,
+    tags: [
+      "Wireframing & Prototyping",
+      "Interface Design",
+      "User Research & Strategy",
+      "Design Systems",
+    ],
+  },
+  {
+    id: "illustration",
+    title: "Illustration",
+    description:
+      "Bespoke editorial artwork, expressive character design, and crisp iconography crafted to give your brand a signature voice.",
+    image: ABOUT_SERVICE_IMAGE_1,
+    tags: [
+      "Custom Illustrations",
+      "Character Design",
+      "Iconography",
+      "Marketing Visuals",
+      "Editorial Art",
+    ],
+  },
+  {
+    id: "animation",
+    title: "Animation",
+    description:
+      "Fluid UI motion, kinetic typography, and captivating 3D loops that bring static interfaces and stories to life.",
+    image: ABOUT_SERVICE_IMAGE_2,
+    tags: [
+      "Explainer Videos",
+      "UI Motion Design",
+      "Social Media Animations",
+      "Logo Animation",
+      "Micro-interactions",
+    ],
+  },
+];
+
+function AnimoraServicesSection({
+  isDark,
+  prefersReducedMotion,
+}: {
+  isDark: boolean;
+  prefersReducedMotion: boolean | null;
+}) {
+  const [hoveredService, setHoveredService] = useState<string | null>(null);
+
+  return (
+    <section
+      id="services"
+      aria-labelledby="animora-services-heading"
+      className={cn(
+        "relative z-20 w-full overflow-hidden rounded-[22px] @md:rounded-[28px] @4xl:rounded-[34px]",
+        "px-5 py-10 @md:px-8 @md:py-14 @4xl:px-12 @4xl:py-16 text-white",
+        isDark ? "bg-[#111316] border border-white/10" : "bg-[#060608]",
+      )}
+    >
+      {/* Top Header: (02) OUR SERVICES + Precision - Crafted Designs + Reticle Icons */}
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <span className="inline-block text-[11px] @2xl:text-[11.5px] font-medium tracking-[0.04em] uppercase text-zinc-400">
+            (02) OUR SERVICES
+          </span>
+          <motion.h2
+            id="animora-services-heading"
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-3 @md:mt-4 m-0 text-[28px] @md:text-[38px] @3xl:text-[44px] @4xl:text-[50px] leading-[1.08] tracking-[-0.035em] font-normal text-white"
+          >
+            Precision - Crafted Designs
+          </motion.h2>
+        </div>
+
+        <div
+          className="flex items-center gap-2 pt-1 text-zinc-400 shrink-0"
+          aria-hidden="true"
+        >
+          <CrosshairReticleIcon />
+          <CrosshairReticleIcon />
+        </div>
+      </div>
+
+      {/* Divider */}
+      <div className="mt-8 @md:mt-11 border-t border-white/10" />
+
+      {/* Service Rows */}
+      <div className="divide-y divide-white/10">
+        {ANIMORA_SERVICES.map((service, rowIdx) => {
+          const isHovered = hoveredService === service.id;
+          const repeatedTags = [...service.tags, ...service.tags];
+
+          return (
+            <div
+              key={service.id}
+              onMouseEnter={() => setHoveredService(service.id)}
+              onMouseLeave={() => setHoveredService(null)}
+              onClick={() =>
+                setHoveredService((prev) =>
+                  prev === service.id ? null : service.id,
+                )
+              }
+              className="group w-full py-8 @md:py-11 @4xl:py-14 flex flex-col gap-5 @md:gap-6 cursor-pointer transition-colors"
+            >
+              {/* Main Row: Left Center-Zoom Preview Image (on hover) + Title/Description + Right Arrow */}
+              <div className="flex items-start justify-between gap-4">
+                <div
+                  className={cn(
+                    "relative flex-1 min-w-0 transition-[min-height] duration-[680ms] ease-[cubic-bezier(0.22,1,0.36,1)]",
+                    isHovered && "@md:min-h-[175px] @4xl:min-h-[205px]",
+                  )}
+                >
+                  <AnimatePresence initial={false}>
+                    {isHovered && (
+                      <motion.div
+                        key={`${service.id}-preview`}
+                        initial={
+                          prefersReducedMotion
+                            ? { opacity: 1 }
+                            : { scale: 0.45, opacity: 0 }
+                        }
+                        animate={{ scale: 1, opacity: 1 }}
+                        exit={
+                          prefersReducedMotion
+                            ? { opacity: 0 }
+                            : { scale: 0.45, opacity: 0 }
+                        }
+                        transition={{
+                          duration: 0.68,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
+                        style={{ transformOrigin: "center center" }}
+                        className="mb-4 @md:mb-0 @md:absolute @md:left-0 @md:top-0 w-[210px] @md:w-[250px] @4xl:w-[290px] h-[145px] @md:h-[175px] @4xl:h-[205px] overflow-hidden rounded-[14px] @md:rounded-[18px] bg-zinc-900 pointer-events-none"
+                      >
+                        <img
+                          src={service.image}
+                          alt={service.title}
+                          className="h-full w-full object-cover"
+                        />
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+
+                  <div
+                    className={cn(
+                      "min-w-0 transition-[padding] duration-[680ms] ease-[cubic-bezier(0.22,1,0.36,1)]",
+                      isHovered ? "@md:pl-[278px] @4xl:pl-[318px]" : "pl-0",
+                    )}
+                  >
+                    <div className="max-w-[460px]">
+                      <span className="block text-[21px] @md:text-[28px] @4xl:text-[32px] font-normal tracking-[-0.025em] text-white/95 group-hover:text-white transition-colors">
+                        {service.title}
+                      </span>
+
+                      <AnimatePresence initial={false}>
+                        {isHovered && (
+                          <motion.p
+                            key={`${service.id}-desc`}
+                            initial={
+                              prefersReducedMotion
+                                ? { opacity: 1 }
+                                : { opacity: 0, height: 0, marginTop: 0, x: 8 }
+                            }
+                            animate={{
+                              opacity: 1,
+                              height: "auto",
+                              marginTop: 12,
+                              x: 0,
+                            }}
+                            exit={
+                              prefersReducedMotion
+                                ? { opacity: 0 }
+                                : { opacity: 0, height: 0, marginTop: 0, x: 8 }
+                            }
+                            transition={{
+                              duration: 0.68,
+                              ease: [0.22, 1, 0.36, 1],
+                            }}
+                            className="m-0 overflow-hidden text-[12px] @2xl:text-[13px] leading-[1.55] text-zinc-400"
+                          >
+                            <SlidingCharacterText
+                              text={service.description}
+                              baseDelay={0.22}
+                              prefersReducedMotion={prefersReducedMotion}
+                            />
+                          </motion.p>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  aria-label={`Explore ${service.title}`}
+                  className={cn(
+                    "inline-flex h-9 w-9 @md:h-10 @md:w-10 shrink-0 items-center justify-center rounded-full border transition-all duration-300",
+                    isHovered
+                      ? "border-white/30 bg-white/10 text-white"
+                      : "border-white/12 bg-white/[0.02] text-zinc-400 group-hover:border-white/30 group-hover:bg-white/10 group-hover:text-white",
+                  )}
+                >
+                  <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </button>
+              </div>
+
+              {/* Bottom Right: Continuous Right-to-Left Tag Marquee */}
+              <div className="flex justify-end">
+                <div
+                  className="relative w-full @md:w-[56%] @3xl:w-[46%] overflow-hidden"
+                  style={{
+                    maskImage:
+                      "linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%)",
+                    WebkitMaskImage:
+                      "linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%)",
+                  }}
+                >
+                  {prefersReducedMotion ? (
+                    <div className="flex flex-wrap justify-end gap-2">
+                      {service.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="inline-flex shrink-0 items-center rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1 text-[11px] font-normal text-zinc-300 whitespace-nowrap"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  ) : (
+                    <motion.div
+                      className="flex w-max will-change-transform"
+                      animate={{ x: ["0%", "-50%"] }}
+                      transition={{
+                        duration: 42 + rowIdx * 4,
+                        repeat: Infinity,
+                        ease: "linear",
+                      }}
+                    >
+                      <div className="flex shrink-0 items-center gap-2 pr-2">
+                        {repeatedTags.map((tag, idx) => (
+                          <span
+                            key={`${service.id}-a-${idx}`}
+                            className="inline-flex shrink-0 items-center rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1 text-[11px] font-normal text-zinc-300 whitespace-nowrap"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                      <div
+                        aria-hidden="true"
+                        className="flex shrink-0 items-center gap-2 pr-2"
+                      >
+                        {repeatedTags.map((tag, idx) => (
+                          <span
+                            key={`${service.id}-b-${idx}`}
+                            className="inline-flex shrink-0 items-center rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1 text-[11px] font-normal text-zinc-300 whitespace-nowrap"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    </motion.div>
+                  )}
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
 function AnimoraExpandableDescription({
   text,
   isDark,
@@ -635,7 +1012,7 @@ function AnimoraHeroPreview({
   return (
     <div
       className={cn(
-        "not-prose @container relative w-full overflow-hidden transition-colors duration-300",
+        "not-prose @container relative w-full overflow-x-clip transition-colors duration-300",
         "p-2.5 @md:p-3.5 @4xl:p-4",
         isDark ? "bg-[#090B0C] text-zinc-100" : "bg-white text-zinc-950",
       )}
@@ -1074,6 +1451,12 @@ function AnimoraHeroPreview({
 
       {/* (01) ABOUT US Section */}
       <AnimoraAboutSection
+        isDark={isDark}
+        prefersReducedMotion={prefersReducedMotion}
+      />
+
+      {/* (02) OUR SERVICES Section — slides over About on scroll */}
+      <AnimoraServicesSection
         isDark={isDark}
         prefersReducedMotion={prefersReducedMotion}
       />
