@@ -1,7 +1,15 @@
 "use client";
 
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
+import {
+  AnimatePresence,
+  motion,
+  useInView,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+} from "motion/react";
 import {
   ArrowDownLeft,
   ArrowRight,
@@ -306,18 +314,76 @@ function AnimoraAboutSection({
   isDark: boolean;
   prefersReducedMotion: boolean | null;
 }) {
+  const sectionRef = useRef<HTMLElement>(null);
+  const rawScrollProgress = useMotionValue(0);
+  const smoothProgress = useSpring(rawScrollProgress, {
+    stiffness: 200,
+    damping: 30,
+    mass: 0.35,
+  });
+  const ratingX = useTransform(smoothProgress, [0, 1], [0, -160]);
+  const titleY = useTransform(smoothProgress, [0, 1], [0, -110]);
+  const rightX = useTransform(smoothProgress, [0, 1], [0, 160]);
+  const scrollFade = useTransform(smoothProgress, [0, 0.85, 1], [1, 0.5, 0.15]);
+
+  useEffect(() => {
+    if (prefersReducedMotion) return;
+    const aboutEl = sectionRef.current;
+    if (!aboutEl) return;
+
+    // Find nearest scrollable ancestor (supports both TemplatePage inline preview & fullscreen)
+    let scrollEl: HTMLElement | null = aboutEl.parentElement;
+    while (scrollEl) {
+      const style = window.getComputedStyle(scrollEl);
+      if (
+        style.overflowY === "auto" ||
+        style.overflowY === "scroll"
+      ) {
+        break;
+      }
+      scrollEl = scrollEl.parentElement;
+    }
+
+    const updateProgress = () => {
+      const servicesEl = aboutEl.nextElementSibling as HTMLElement | null;
+      if (!servicesEl) return;
+
+      const containerTop = scrollEl ? scrollEl.getBoundingClientRect().top : 0;
+      const aboutHeight = aboutEl.offsetHeight || 400;
+      const servicesTop = servicesEl.getBoundingClientRect().top - containerTop;
+      const raw = (aboutHeight - servicesTop) / aboutHeight;
+      rawScrollProgress.set(Math.max(0, Math.min(1, raw)));
+    };
+
+    updateProgress();
+    const target: HTMLElement | Window = scrollEl ?? window;
+    target.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress, { passive: true });
+
+    return () => {
+      target.removeEventListener("scroll", updateProgress);
+      window.removeEventListener("resize", updateProgress);
+    };
+  }, [prefersReducedMotion, rawScrollProgress]);
+
   return (
     <section
+      ref={sectionRef}
       id="about"
       aria-labelledby="animora-about-heading"
       className={cn(
-        "sticky top-0 z-10 px-4 py-12 @md:px-6 @md:py-16 @3xl:px-8 @4xl:px-10 @4xl:py-20 transition-colors duration-300",
+        "sticky top-0 z-10 overflow-hidden px-4 py-12 @md:px-6 @md:py-16 @3xl:px-8 @4xl:px-10 @4xl:py-20 transition-colors duration-300",
         isDark ? "bg-[#090B0C]" : "bg-white",
       )}
     >
       {/* Top Row: Label Left + Display Headline Right */}
       <div className="grid grid-cols-1 @3xl:grid-cols-12 gap-4 @3xl:gap-8 items-start">
-        <div className="@3xl:col-span-4 pt-1.5">
+        <motion.div
+          style={
+            prefersReducedMotion ? undefined : { x: ratingX, opacity: scrollFade }
+          }
+          className="@3xl:col-span-4 pt-1.5 will-change-transform"
+        >
           <span
             className={cn(
               "inline-block text-[11px] @2xl:text-[11.5px] font-medium tracking-[0.04em] uppercase",
@@ -326,40 +392,54 @@ function AnimoraAboutSection({
           >
             (01) ABOUT US
           </span>
-        </div>
+        </motion.div>
 
         <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="@3xl:col-span-8"
+          style={
+            prefersReducedMotion ? undefined : { y: titleY, opacity: scrollFade }
+          }
+          className="@3xl:col-span-8 will-change-transform"
         >
-          <h2
-            id="animora-about-heading"
-            className={cn(
-              "m-0 text-[30px] @md:text-[38px] @3xl:text-[42px] @4xl:text-[48px] @5xl:text-[52px]",
-              "leading-[1.06] tracking-[-0.035em] font-normal",
-              isDark ? "text-white" : "text-zinc-950",
-            )}
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
           >
-            More Than Aesthetic —
-            <br />
-            We Design for Impact.
-          </h2>
+            <h2
+              id="animora-about-heading"
+              className={cn(
+                "m-0 text-[30px] @md:text-[38px] @3xl:text-[42px] @4xl:text-[48px] @5xl:text-[52px]",
+                "leading-[1.06] tracking-[-0.035em] font-normal",
+                isDark ? "text-white" : "text-zinc-950",
+              )}
+            >
+              More Than Aesthetic —
+              <br />
+              We Design for Impact.
+            </h2>
+          </motion.div>
         </motion.div>
       </div>
 
       {/* Bottom Row: Satisfaction Metric Left + 2 Square Images & Copy/CTA Right */}
       <div className="mt-10 @md:mt-14 @4xl:mt-16 grid grid-cols-1 @3xl:grid-cols-12 gap-8 items-end">
-        {/* Bottom Left: 4.8 Rating & Avatars */}
+        {/* Bottom Left: 4.8 Rating & Avatars (glides left on scroll) */}
         <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.5, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
-          className="@3xl:col-span-4 flex flex-col justify-end pb-1"
+          style={
+            prefersReducedMotion
+              ? undefined
+              : { x: ratingX, opacity: scrollFade }
+          }
+          className="@3xl:col-span-4 pb-1 will-change-transform"
         >
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.5, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
+            className="flex flex-col justify-end"
+          >
           <div
             className={cn(
               "text-[48px] @md:text-[54px] @4xl:text-[60px] font-normal leading-none tracking-[-0.04em] tabular-nums",
@@ -414,6 +494,7 @@ function AnimoraAboutSection({
               2+
             </span>
           </div>
+          </motion.div>
         </motion.div>
 
         {/* Bottom Right: Two Square Images + Description & Learn More CTA */}
@@ -454,7 +535,14 @@ function AnimoraAboutSection({
             </div>
           </div>
 
-          <div className="@md:col-span-5 flex flex-col justify-start pt-0.5">
+          <motion.div
+            style={
+              prefersReducedMotion
+                ? undefined
+                : { x: rightX, opacity: scrollFade }
+            }
+            className="@md:col-span-5 flex flex-col justify-start pt-0.5 will-change-transform"
+          >
             <p
               className={cn(
                 "m-0 text-[12.5px] @2xl:text-[13.5px] leading-[1.55]",
@@ -492,7 +580,7 @@ function AnimoraAboutSection({
                 </span>
               </button>
             </div>
-          </div>
+          </motion.div>
         </motion.div>
       </div>
     </section>
