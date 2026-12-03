@@ -4737,6 +4737,30 @@
       "docs": "Named export: RadioButtonGroup (also default-exported), plus RadioButtonGroupProps, RadioButtonOption, and RadioButtonVariant types. Supports variant='default' | 'subscription-plans' | 'grid' | 'with-icons' | 'custom-indicator' | 'icon-cards'."
     },
     {
+      "name": "range-slider",
+      "type": "registry:component",
+      "title": "Range Slider",
+      "author": "AlgorizeTech",
+      "description": "A single or dual-thumb slider with a live readout, a floating value bubble and step ticks. Use it for price filters, volume, quantities and any number in a range.",
+      "categories": [
+        "forms",
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/RangeSliderBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/RangeSliderBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: RangeSlider (straight) and CircularRangeSlider (a full ring whose `children` sit in the middle). Neither draws a heading or readout: render those beside the slider. `value` / `defaultValue` is a number for one thumb or `[from, to]` for two (thumbs never cross); `onValueChange` returns the same shape. `min`, `max`, `step`, `format(value)` (bubble and aria-valuetext), `label` (accessible name only), `marks` (RangeSlider only; values labelled under the track; with 24 steps or fewer the track also shows a tick per step) and `disabled`. Each thumb is a role=slider: arrows step, PageUp/PageDown move a tenth, Home/End jump to the ends."
+    },
+    {
       "name": "register-form",
       "type": "registry:component",
       "title": "Register Form",

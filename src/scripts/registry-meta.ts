@@ -401,6 +401,12 @@ export const META: Record<string, ItemMeta> = {
     categories: ["forms", "data-display"],
     docs: "Named exports: StarRating, RatingPicker, RatingSummary, RatingChip. StarRating fills stars to any decimal (`rating`, `maxStars`, `size`, `activeColor` / `inactiveColor` as text classes); with `interactive` it is a keyboard slider (`step` or `allowHalf`, `onRatingChange`, `onHoverChange`). RatingPicker holds its own value (`title`, `labels`, `allowHalf`, `withComment`, `onChange`, `onSubmit({ rating, comment })`). RatingSummary takes `rating` and `distribution` (counts, five stars first). RatingChip takes `rating`, `count`, `label`.",
   },
+  "range-slider": {
+    description:
+      "A single or dual-thumb slider with a live readout, a floating value bubble and step ticks. Use it for price filters, volume, quantities and any number in a range.",
+    categories: ["forms", "data-display"],
+    docs: "Named exports: RangeSlider (straight) and CircularRangeSlider (a full ring whose `children` sit in the middle). Neither draws a heading or readout: render those beside the slider. `value` / `defaultValue` is a number for one thumb or `[from, to]` for two (thumbs never cross); `onValueChange` returns the same shape. `min`, `max`, `step`, `format(value)` (bubble and aria-valuetext), `label` (accessible name only), `marks` (RangeSlider only; values labelled under the track; with 24 steps or fewer the track also shows a tick per step) and `disabled`. Each thumb is a role=slider: arrows step, PageUp/PageDown move a tenth, Home/End jump to the ends.",
+  },
   "heart-signal": {
     description:
       "A heart-rate readout in two designs: a vitals card with a live ECG trace and a compact strip that opens into it. Use it for health and fitness dashboards.",

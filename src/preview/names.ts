@@ -160,6 +160,7 @@ export const sandboxNames = [
   "quantity-stepper",
   "radial-orbital-timeline",
   "radio-button",
+  "range-slider",
   "register-form",
   "resizable",
   "reviews",

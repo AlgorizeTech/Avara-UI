@@ -162,6 +162,7 @@
     "src/components/custom/blocks/QuantityStepperBlock.tsx",
     "src/components/custom/blocks/RadialOrbitalTimeline.tsx",
     "src/components/custom/blocks/RadioButtonBlock.tsx",
+    "src/components/custom/blocks/RangeSliderBlock.tsx",
     "src/components/custom/blocks/RegisterForm.tsx",
     "src/components/custom/blocks/ResizableBlock.tsx",
     "src/components/custom/blocks/ReviewsBlock.tsx",

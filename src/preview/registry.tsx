@@ -165,6 +165,7 @@ export const sandboxRegistry: Record<string, LazyExoticComponent<ComponentType<a
   "quantity-stepper": lazyRetry(() => import("./demos/quantity-stepper-demo")),
   "radial-orbital-timeline": lazyRetry(() => import("./demos/radial-orbital-timeline-demo")),
   "radio-button": lazyRetry(() => import("./demos/radio-button-demo")),
+  "range-slider": lazyRetry(() => import("./demos/range-slider-demo")),
   "register-form": lazyRetry(() => import("./demos/register-form-demo")),
   "resizable": lazyRetry(() => import("./demos/resizable-demo")),
   "reviews": lazyRetry(() => import("./demos/reviews-demo")),

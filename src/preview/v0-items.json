@@ -857,6 +857,15 @@
     "with-icons": "Radio Button — With Icons",
     "with-ripple": "Radio Button — With Ripple"
   },
+  "range-slider": {
+    "price-range": "Range Slider — Price range",
+    "single-value": "Range Slider — Single value",
+    "stepped": "Range Slider — Stepped",
+    "classic": "Range Slider — Classic",
+    "tile": "Range Slider — Tile",
+    "flight": "Range Slider — Flight",
+    "circular": "Range Slider — Circular"
+  },
   "resizable": {
     "resizable-layout": "Resizable — Resizable layout",
     "horizontal-split": "Resizable — Horizontal split",

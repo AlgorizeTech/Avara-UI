@@ -248,6 +248,7 @@ const rawNavigation: NavigationItem[] = [
         keywords: ["glass", "glassmorphism", "frosted", "aurora", "bento", "panel", "card", "backdrop"],
       },
       { label: "Guest Morph", slug: "guest-morph", badge: "New", addedOn: "2026-11-28", keywords: ["guest", "invite", "rsvp", "event", "people", "pill", "morph", "pending"] },
+      { label: "Range Slider", slug: "range-slider", badge: "New", addedOn: "2026-12-03", keywords: ["slider", "range", "price", "filter", "volume", "dual", "thumb"] },
       { label: "Star Rating", slug: "star-rating", badge: "New", addedOn: "2026-12-03" },
       { label: "Heart Signal", slug: "heart-signal", badge: "Updated", updatedOn: "2026-12-02" },
       { label: "Image Compare", slug: "image-compare" },
