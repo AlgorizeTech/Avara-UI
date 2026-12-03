@@ -15,7 +15,7 @@ runs on GSAP. Prefer Motion? Many of these also have a
 
 **Forms & Inputs**
 
-- [File Upload](https://avaraui.com/docs-md/nextjs-file-upload.md): A file upload suite featuring a drag-and-drop `Dropzone` + `UploadItem` queue, `InputBlock` file mode, and an interactive `Folder` drop target. (Motion build available)
+- [File Upload](https://avaraui.com/docs-md/nextjs-file-upload.md): A file upload suite: a drag-and-drop dropzone in three designs, an upload queue with progress and retry, and a folder drop target. (Motion build available)
 
 **Navigation & Menus**
 
@@ -28,8 +28,9 @@ runs on GSAP. Prefer Motion? Many of these also have a
 **Cards & Stacks**
 
 - [Card Stack](https://avaraui.com/docs-md/nextjs-card-stack.md): A layered card deck (`CardStack`) with drag-to-discard swipes, previous and next buttons, optional looping, a three-card looping fan, and a choice of… (Motion build available)
-- [Draggable Card List](https://avaraui.com/docs-md/nextjs-draggable-card-list.md): A reorderable card list with spring-driven dragging, grip handles and status badges, in GSAP and Motion builds. (Motion build available)
+- [Draggable Card List](https://avaraui.com/docs-md/nextjs-draggable-card-list.md): A list of rows or cards you reorder by dragging, with spring dragging and a keyboard-friendly grip. (Motion build available)
 - [Folder](https://avaraui.com/docs-md/nextjs-folder.md): A tactile folder (`Folder`, `SkeletonCard`) with a 3D frosted-glass pocket, OKLCH color-derived shades, and fanned card previews on hover, tap, or… (Motion build available)
+- [Kanban Board](https://avaraui.com/docs-md/nextjs-kanban-board.md): A React Kanban board with drag-and-drop cards between columns, spring dragging and a keyboard-friendly grip. (Motion build available)
 - [Memories Card](https://avaraui.com/docs-md/nextjs-memories-card.md): An interactive 3D-tilting photo card stack (`MemoriesCard`) with a fanned background deck, drag-to-cycle gestures, and `onCardChange` index tracking. (Motion build available)
 - [Scroll Stack](https://avaraui.com/docs-md/nextjs-scroll-stack.md): Scroll-driven 3D card stacks built with GSAP ScrollTrigger: cards stick while the next one slides up over them. (Motion build available)
 

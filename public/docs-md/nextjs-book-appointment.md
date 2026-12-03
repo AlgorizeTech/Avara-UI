@@ -8,7 +8,7 @@ url: https://avaraui.com/docs/nextjs/book-appointment
 
 A booking flow for a page that ends in an appointment: a practitioner's portrait and contact details, their scores as stars, two small charts, and a booking panel with a strip of days, time slots in groups, and a confirmation that draws itself in once the booking is made.
 
-`BookAppointment` is built from library pieces: the surface is [Glass Panel](https://avaraui.com/docs/nextjs/glass-panel), the scores are [Half Stars](https://avaraui.com/docs/nextjs/half-stars) and the booking panel is [Booking Card](https://avaraui.com/docs/nextjs/booking-card). Hand it a `practitioner`, some `slotGroups` and an `onBook`, and it lays the page out.
+`BookAppointment` is built from library pieces: the surface is [Glass Panel](https://avaraui.com/docs/nextjs/glass-panel), the scores are [Star Rating](https://avaraui.com/docs/nextjs/star-rating) and the booking panel is [Booking Card](https://avaraui.com/docs/nextjs/booking-card). Hand it a `practitioner`, some `slotGroups` and an `onBook`, and it lays the page out.
 
 ## For AI agents
 
@@ -253,7 +253,7 @@ Choosing a new day clears the slot, since availability changes with the day. The
 
 ## Features
 
-Glass Panel for the surface, Half Stars for the scores, Chart for the donut and bar, Booking Card for the booking. Install this one item and all four come with it.
+Glass Panel for the surface, Star Rating for the scores, Chart for the donut and bar, Booking Card for the booking. Install this one item and all four come with it.
 
 When onBook resolves, a check draws itself over the form and the day, time and place rise in beneath it. Book another clears it. It holds still under prefers-reduced-motion.
 
@@ -271,7 +271,7 @@ The default days are built on the client, so a server render never guesses the v
 | `slotGroups` | `&#123; label: string; slots: &#123; label: string; taken?: boolean &#125;[] &#125;[]` | — | Times on offer. The groups are joined, in order, into one scrolling line. |
 | `onBook` | `(booking: &#123; day: Date; slot: string &#125;) => void \| Promise<void>` | — | Called on confirm. Return a promise to hold the busy state; a rejection returns to the form. |
 | `unavailable` | `(day: Date) => boolean` | — | Days with nothing free — struck through, not selectable. |
-| `scores` | `&#123; label: string; value: number &#125;[]` | `[]` | Named scores out of 5, shown as `HalfStars` under the summary. |
+| `scores` | `&#123; label: string; value: number &#125;[]` | `[]` | Named scores out of 5, shown as `StarRating` under the summary. |
 | `visitReasons` | `&#123; label: string; value: number &#125;[]` | — | Shares in percent for the donut. Omit to leave the panel out. |
 | `activities` | `&#123; label: string; value: number &#125;[]` | — | Shares in percent for the stacked bar. Omit to leave the panel out. |
 | `bookingHeading` | `string` | `&quot;Schedule a visit&quot;` | Heading over the booking panel. |

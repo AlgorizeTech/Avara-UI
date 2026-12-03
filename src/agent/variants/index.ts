@@ -36,6 +36,10 @@ import { email } from "./email";
 import { aiChat } from "./ai-chat";
 import { dataMaps } from "./data-maps";
 import { draggableCardList } from "./draggable-card-list";
+import { rangeSlider } from "./range-slider";
+import { drawer } from "./drawer";
+import { floatingContactButton } from "./floating-contact-button";
+import { starRating } from "./star-rating";
 import { heartSignal } from "./heart-signal";
 import { imageViewer } from "./image-viewer";
 import { input } from "./input";
@@ -44,7 +48,7 @@ import { item } from "./item";
 import { fleetTracker } from "./fleet-tracker";
 import { modernScrollStack } from "./modern-scroll-stack";
 import { particleCanvas } from "./particle-canvas";
-import { rangeDatePicker } from "./range-date-picker";
+import { dateRangePicker } from "./date-range-picker";
 import { scrollArea } from "./scroll-area";
 import { splitFlap } from "./split-flap";
 import { terminal } from "./terminal";
@@ -117,6 +121,10 @@ export const pageVariants: PageVariants[] = [
   aiChat,
   dataMaps,
   draggableCardList,
+  rangeSlider,
+  drawer,
+  floatingContactButton,
+  starRating,
   heartSignal,
   imageViewer,
   input,
@@ -125,7 +133,7 @@ export const pageVariants: PageVariants[] = [
   fleetTracker,
   modernScrollStack,
   particleCanvas,
-  rangeDatePicker,
+  dateRangePicker,
   scrollArea,
   splitFlap,
   terminal,
@@ -158,6 +166,9 @@ export const pageVariants: PageVariants[] = [
  * section 7). `check:variants` rejects a page that is here and also has a file.
  */
 export const NO_CHOICE_NEEDED: string[] = [
+  // One design (the board); the Motion build behaves identically, so it is an engine choice,
+  // not a look (audited 2026-12-03).
+  "kanban-board",
   // One example, one `<Installation>`, no `variant` prop (confirmed 2026-11-09).
   "data-flow",
   // Two items on the page, but they do different jobs (render vs scan), not

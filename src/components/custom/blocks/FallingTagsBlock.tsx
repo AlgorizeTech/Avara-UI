@@ -9,11 +9,17 @@ import React, {
 } from "react";
 import { cn } from "@/lib/utils";
 import {
-  RotateCcw,
-  Sparkles,
-  Flame,
-  MousePointer2,
-} from "lucide-react";
+  HandIcon,
+  RotateCcwIcon,
+  WindIcon,
+  ZapIcon,
+} from "@/components/custom/ui/animated-icons";
+import { useBlurReveal } from "@/lib/animate";
+
+const TRAY =
+  "rounded-[1.75rem] bg-card ring-1 ring-[#F7F7F6] dark:ring-border/60 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]";
+const CONTROL =
+  "inline-flex h-8 items-center gap-1.5 rounded-full bg-[#F7F7F6] px-3 text-xs font-medium text-foreground transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#EFEFED] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring dark:bg-background/50 dark:hover:bg-background/70";
 
 const subscribeToNothing = () => () => {};
 const useIsMounted = () =>
@@ -23,23 +29,18 @@ const useIsMounted = () =>
     () => false,
   );
 
-export type FallingTagPalette =
-  | "default"
-  | "colorful"
-  | "glass"
-  | "pastel"
-  | "monochrome"
-  | "neon"
-  | "black-and-white"
-  | "black-white";
+/** `soft` is a white pill with a colour dot, `tinted` a pill in its own pastel, `solid` a bold primary or foreground pill. */
+export type FallingTagVariant = "soft" | "tinted" | "solid";
 
 export interface FallingTagItem {
   id: string;
   label: string;
   icon?: React.ReactNode;
-  color?: string;
+  /** Hue (0 to 360) of the dot or tint. Defaults to one derived from the label, so a tag keeps its colour. */
+  hue?: number;
+  /** Replaces the background classes of the variant. */
   bg?: string;
-  border?: string;
+  /** Replaces the text classes of the variant. */
   text?: string;
   className?: string;
 }
@@ -47,8 +48,8 @@ export interface FallingTagItem {
 export interface FallingTagsProps extends React.HTMLAttributes<HTMLDivElement> {
   /** Array of tag labels or tag objects */
   tags?: (string | FallingTagItem)[];
-  /** Color palette preset */
-  palette?: FallingTagPalette;
+  /** The look of the tags (default: "soft") */
+  variant?: FallingTagVariant;
   /** Gravity strength (default: 0.55) */
   gravity?: number;
   /** Bounce / restitution between 0 and 1 (default: 0.48) */
@@ -96,80 +97,39 @@ const DEFAULT_TAG_LABELS = [
   "Creative Coding",
 ];
 
-const PALETTES: Record<FallingTagPalette, { bg: string; text: string; border: string }[]> = {
-  default: [
-    { bg: "bg-zinc-900 dark:bg-white", text: "text-white dark:text-zinc-950", border: "border-zinc-800 dark:border-zinc-200" },
-    { bg: "bg-blue-500", text: "text-white", border: "border-blue-400" },
-    { bg: "bg-emerald-500", text: "text-white", border: "border-emerald-400" },
-    { bg: "bg-amber-400", text: "text-zinc-950", border: "border-amber-300" },
-    { bg: "bg-violet-500", text: "text-white", border: "border-violet-400" },
-    { bg: "bg-rose-500", text: "text-white", border: "border-rose-400" },
-    { bg: "bg-cyan-500", text: "text-white", border: "border-cyan-400" },
-    { bg: "bg-orange-500", text: "text-white", border: "border-orange-400" },
-  ],
-  colorful: [
-    { bg: "bg-indigo-600", text: "text-white", border: "border-indigo-400/60" },
-    { bg: "bg-emerald-500", text: "text-white", border: "border-emerald-400/60" },
-    { bg: "bg-rose-500", text: "text-white", border: "border-rose-400/60" },
-    { bg: "bg-amber-500", text: "text-white", border: "border-amber-400/60" },
-    { bg: "bg-sky-500", text: "text-white", border: "border-sky-400/60" },
-    { bg: "bg-purple-600", text: "text-white", border: "border-purple-400/60" },
-    { bg: "bg-teal-500", text: "text-white", border: "border-teal-400/60" },
-    { bg: "bg-fuchsia-500", text: "text-white", border: "border-fuchsia-400/60" },
-  ],
-  glass: [
-    { bg: "bg-white/40 dark:bg-zinc-900/50 backdrop-blur-md", text: "text-zinc-900 dark:text-white", border: "border-white/50 dark:border-white/20" },
-    { bg: "bg-blue-500/25 dark:bg-blue-500/20 backdrop-blur-md", text: "text-blue-900 dark:text-blue-200", border: "border-blue-400/40" },
-    { bg: "bg-emerald-500/25 dark:bg-emerald-500/20 backdrop-blur-md", text: "text-emerald-900 dark:text-emerald-200", border: "border-emerald-400/40" },
-    { bg: "bg-amber-500/25 dark:bg-amber-500/20 backdrop-blur-md", text: "text-amber-900 dark:text-amber-200", border: "border-amber-400/40" },
-    { bg: "bg-purple-500/25 dark:bg-purple-500/20 backdrop-blur-md", text: "text-purple-900 dark:text-purple-200", border: "border-purple-400/40" },
-  ],
-  pastel: [
-    { bg: "bg-rose-100 dark:bg-rose-950/60", text: "text-rose-900 dark:text-rose-200", border: "border-rose-200 dark:border-rose-800" },
-    { bg: "bg-sky-100 dark:bg-sky-950/60", text: "text-sky-900 dark:text-sky-200", border: "border-sky-200 dark:border-sky-800" },
-    { bg: "bg-emerald-100 dark:bg-emerald-950/60", text: "text-emerald-900 dark:text-emerald-200", border: "border-emerald-200 dark:border-emerald-800" },
-    { bg: "bg-amber-100 dark:bg-amber-950/60", text: "text-amber-900 dark:text-amber-200", border: "border-amber-200 dark:border-amber-800" },
-    { bg: "bg-violet-100 dark:bg-violet-950/60", text: "text-violet-900 dark:text-violet-200", border: "border-violet-200 dark:border-violet-800" },
-    { bg: "bg-teal-100 dark:bg-teal-950/60", text: "text-teal-900 dark:text-teal-200", border: "border-teal-200 dark:border-teal-800" },
-  ],
-  monochrome: [
-    { bg: "bg-zinc-950 dark:bg-white", text: "text-white dark:text-zinc-950", border: "border-zinc-800 dark:border-zinc-200" },
-    { bg: "bg-zinc-800 dark:bg-zinc-100", text: "text-zinc-100 dark:text-zinc-900", border: "border-zinc-700 dark:border-zinc-300" },
-    { bg: "bg-zinc-700 dark:bg-zinc-200", text: "text-zinc-100 dark:text-zinc-800", border: "border-zinc-600 dark:border-zinc-400" },
-    { bg: "bg-zinc-900 dark:bg-zinc-50", text: "text-zinc-200 dark:text-zinc-900", border: "border-zinc-800 dark:border-zinc-200" },
-  ],
-  neon: [
-    { bg: "bg-emerald-500", text: "text-zinc-950 font-bold", border: "border-emerald-300 shadow-[0_0_15px_rgba(16,185,129,0.5)]" },
-    { bg: "bg-cyan-400", text: "text-zinc-950 font-bold", border: "border-cyan-200 shadow-[0_0_15px_rgba(34,211,238,0.5)]" },
-    { bg: "bg-fuchsia-500", text: "text-white font-bold", border: "border-fuchsia-300 shadow-[0_0_15px_rgba(217,70,239,0.5)]" },
-    { bg: "bg-yellow-400", text: "text-zinc-950 font-bold", border: "border-yellow-200 shadow-[0_0_15px_rgba(250,204,21,0.5)]" },
-    { bg: "bg-violet-500", text: "text-white font-bold", border: "border-violet-300 shadow-[0_0_15px_rgba(139,92,246,0.5)]" },
-  ],
-  "black-and-white": [
-    {
-      bg: "bg-black dark:bg-black",
-      text: "text-white dark:text-white font-medium",
-      border: "border-white dark:border-white shadow-xs",
-    },
-    {
-      bg: "bg-white dark:bg-white",
-      text: "text-black dark:text-black font-medium",
-      border: "border-black dark:border-black shadow-xs",
-    },
-  ],
-  "black-white": [
-    {
-      bg: "bg-black dark:bg-black",
-      text: "text-white dark:text-white font-medium",
-      border: "border-white dark:border-white shadow-xs",
-    },
-    {
-      bg: "bg-white dark:bg-white",
-      text: "text-black dark:text-black font-medium",
-      border: "border-black dark:border-black shadow-xs",
-    },
-  ],
-};
+const SURFACE_SHADOW =
+  "shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] hover:shadow-[0_24px_48px_-24px_rgb(0_0_0/0.28)]";
+
+/** A stable hue per label, so a tag keeps its colour wherever it appears. */
+function hueOf(item: FallingTagItem) {
+  if (item.hue !== undefined) return item.hue;
+  let h = 0;
+  for (let i = 0; i < item.label.length; i++) h = (h * 31 + item.label.charCodeAt(i)) % 360;
+  return h;
+}
+
+function tagLook(variant: FallingTagVariant, item: FallingTagItem, index: number) {
+  const hue = hueOf(item);
+  if (variant === "tinted") {
+    return {
+      className:
+        "bg-[oklch(0.95_0.045_var(--h))] text-[oklch(0.36_0.1_var(--h))] dark:bg-[oklch(0.34_0.07_var(--h))] dark:text-[oklch(0.92_0.05_var(--h))]",
+      dot: false,
+      hue,
+    };
+  }
+  if (variant === "solid") {
+    return {
+      className: cn(
+        index % 2 === 0 ? "bg-primary text-primary-foreground" : "bg-foreground text-background",
+        SURFACE_SHADOW,
+      ),
+      dot: false,
+      hue,
+    };
+  }
+  return { className: cn("bg-card text-foreground", SURFACE_SHADOW), dot: true, hue };
+}
 
 // Physics Rigid-Body Tag
 interface PhysicsTag {
@@ -194,7 +154,6 @@ interface PhysicsTag {
   invInertia: number;
   floatPhase: number;
   floatSpeed: number;
-  styleClass: { bg: string; text: string; border: string };
   initialTargetY: number;
   isSleeping: boolean;
   sleepFrames: number;
@@ -358,7 +317,7 @@ const normalizeTags = (list: (string | FallingTagItem)[]): FallingTagItem[] =>
 
 export default function FallingTagsBlock({
   tags = DEFAULT_TAG_LABELS,
-  palette = "default",
+  variant = "soft",
   gravity = 0.55,
   bounce = 0.48,
   friction = 0.985,
@@ -374,6 +333,8 @@ export default function FallingTagsBlock({
 }: FallingTagsProps) {
   const isMounted = useIsMounted();
   const containerRef = useRef<HTMLDivElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  useBlurReveal(rootRef);
   const tagElementsRef = useRef<Map<string, HTMLDivElement>>(new Map());
 
   const [activeGravity, setActiveGravity] = useState<boolean>(true);
@@ -441,18 +402,35 @@ export default function FallingTagsBlock({
     stateRef.current.hoverDuration = hoverDuration;
   }, [gravity, bounce, friction, hoverDuration]);
 
-  // Normalized tag list
-  const normalizedTags: FallingTagItem[] = React.useMemo(() => normalizeTags(tags), [tags]);
+  // How many tags fit the arena, and whether to draw them smaller. Measured from the arena size
+  // so a narrow phone gets fewer, smaller tags instead of an over-packed, jittering pile.
+  const [fit, setFit] = useState<{ compact: boolean; max: number }>({ compact: false, max: Infinity });
 
   // The simulation only depends on each tag's id and label. Key it on that content so an
   // inline `tags={[...]}` array (new identity on every parent render) does not reset the physics.
   const layoutKey = JSON.stringify(
     tags.map((t) => (typeof t === "string" ? t : [t.id, t.label])),
   );
-  const layoutTags: FallingTagItem[] = React.useMemo(
+  const allTags: FallingTagItem[] = React.useMemo(
     () => normalizeTags(tags),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [layoutKey],
+  );
+  // Only the first `max` tags are shown; the rest are dropped on narrow arenas.
+  const layoutTags = React.useMemo(() => allTags.slice(0, fit.max), [allTags, fit.max]);
+  const normalizedTags = layoutTags;
+
+  const updateFit = useCallback(
+    (w: number, h: number) => {
+      const compact = w < 520;
+      // Average footprint of one tag (label + padding + gap), then fill ~40% of the arena.
+      const avgLabel = allTags.reduce((sum, t) => sum + t.label.length, 0) / Math.max(allTags.length, 1);
+      const tagW = avgLabel * (compact ? 6.8 : 8.2) + (compact ? 24 : 32) + 4;
+      const tagH = (compact ? 28 : 36) + 4;
+      const max = Math.max(4, Math.floor((0.4 * w * h) / (tagW * tagH)));
+      setFit((prev) => (prev.compact === compact && prev.max === max ? prev : { compact, max }));
+    },
+    [allTags],
   );
 
   // Measure exact unrotated rendered DOM dimensions
@@ -521,7 +499,6 @@ export default function FallingTagsBlock({
     stateRef.current.height = h;
 
     const isSmallScreen = width < 520;
-    const paletteList = PALETTES[palette] || PALETTES.default;
     const padding = isSmallScreen ? 10 : 16;
     const availableWidth = width - padding * 2;
 
@@ -549,7 +526,6 @@ export default function FallingTagsBlock({
       const startY = 36 + rowIndex * (isSmallScreen ? 36 : 42) + (Math.random() - 0.5) * 8;
       const baseAngle = (Math.random() - 0.5) * 0.28;
 
-      const styleClass = paletteList[index % paletteList.length];
       const clampedX = clamp(startX, tagW / 2 + 8, width - tagW / 2 - 8);
 
       items.push({
@@ -574,7 +550,6 @@ export default function FallingTagsBlock({
         invInertia: 1 / inertia,
         floatPhase: Math.random() * Math.PI * 2,
         floatSpeed: 1.2 + Math.random() * 1.2,
-        styleClass,
         initialTargetY: startY,
         isSleeping: false,
         sleepFrames: 0,
@@ -617,7 +592,7 @@ export default function FallingTagsBlock({
     requestAnimationFrame(() => {
       measureTags();
     });
-  }, [layoutTags, height, palette, measureTags]);
+  }, [layoutTags, height, measureTags]);
 
   // Main Physics Simulation Loop
   useEffect(() => {
@@ -1049,6 +1024,7 @@ export default function FallingTagsBlock({
       for (const entry of entries) {
         const { width, height: h } = entry.contentRect;
         if (width > 0 && h > 0) {
+          updateFit(width, h);
           const prevW = stateRef.current.width;
           const prevH = stateRef.current.height;
           const widthDiff = Math.abs(width - prevW);
@@ -1109,7 +1085,7 @@ export default function FallingTagsBlock({
       ro.disconnect();
       if (observer) observer.disconnect();
     };
-  }, [isMounted, autoStartOnView, initTags, measureTags]);
+  }, [isMounted, autoStartOnView, initTags, measureTags, updateFit]);
 
   // Pointer Interaction (Mouse & Touch Grab & Throw)
   const handlePointerDown = (id: string, e: React.PointerEvent) => {
@@ -1224,119 +1200,101 @@ export default function FallingTagsBlock({
 
   return (
     <div
-      className={cn(
-        "relative w-full rounded-3xl border overflow-hidden flex flex-col select-none",
-        palette === "glass"
-          ? "border-white/20 bg-black/20 dark:bg-black/35 backdrop-blur-xs text-white"
-          : "border-border/80 bg-background/95 dark:bg-zinc-950/95",
-        className,
-      )}
+      ref={rootRef}
+      data-reveal-root
+      className={cn("relative flex w-full select-none flex-col overflow-hidden", TRAY, className)}
       {...props}
     >
-      {/* Header & Controls Bar */}
       {(title || showControls) && (
-        <div className="relative z-20 flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5 border-b border-border/60 backdrop-blur-sm bg-background/50 dark:bg-zinc-950/50">
-          <div>
-            {title && (
-              <h3 className="text-base sm:text-lg font-bold tracking-tight text-foreground flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-amber-500" />
-                {title}
-              </h3>
-            )}
-            {description && (
-              <p className="text-xs text-muted-foreground mt-0.5 max-w-md">
-                {description}
-              </p>
-            )}
+        <div className="flex flex-wrap items-center justify-between gap-3 p-4 sm:px-6 pb-2 pt-5">
+          <div data-reveal>
+            {title && <h3 className="text-base font-semibold tracking-tight text-foreground">{title}</h3>}
+            {description && <p className="mt-0.5 max-w-md text-sm text-muted-foreground">{description}</p>}
           </div>
 
           {showControls && (
-            <div className="flex items-center gap-2 ml-auto">
-              <button
-                type="button"
-                onClick={handleDropAgain}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-muted hover:bg-muted/80 text-foreground transition-all cursor-pointer active:scale-95 shadow-xs"
-                title="Restart falling animation"
-              >
-                <RotateCcw className="w-3.5 h-3.5" />
-                <span>Drop Again</span>
+            <div className="flex flex-wrap items-center gap-2 sm:ml-auto">
+              <button type="button" data-reveal onClick={handleDropAgain} className={CONTROL}>
+                <RotateCcwIcon className="size-3" />
+                Drop again
               </button>
-
-              <button
-                type="button"
-                onClick={handleScatter}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-muted hover:bg-muted/80 text-foreground transition-all cursor-pointer active:scale-95 shadow-xs"
-                title="Explode/scatter all tags upwards"
-              >
-                <Flame className="w-3.5 h-3.5 text-orange-500" />
-                <span>Scatter</span>
+              <button type="button" data-reveal onClick={handleScatter} className={CONTROL}>
+                <ZapIcon className="size-3" />
+                Scatter
               </button>
-
               <button
                 type="button"
+                data-reveal
                 onClick={handleToggleGravity}
+                aria-pressed={!activeGravity}
                 className={cn(
-                  "inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer active:scale-95 shadow-xs",
-                  activeGravity
-                    ? "bg-muted hover:bg-muted/80 text-foreground"
-                    : "bg-primary text-primary-foreground font-bold shadow-md",
+                  CONTROL,
+                  !activeGravity && "bg-primary text-primary-foreground hover:bg-primary hover:opacity-90 dark:bg-primary dark:hover:bg-primary",
                 )}
-                title="Toggle zero-gravity float"
               >
-                <span>{activeGravity ? "Gravity On" : "Zero-G Float"}</span>
+                <WindIcon className="size-3" />
+                {activeGravity ? "Float" : "Gravity"}
               </button>
             </div>
           )}
         </div>
       )}
 
-      {/* Interactive Physics Arena */}
-      <div
-        ref={containerRef}
-        style={{ height }}
-        className="relative w-full overflow-hidden touch-none cursor-default bg-radial-[at_50%_0%] from-muted/30 to-transparent"
-      >
-        {/* Subtle Watermark or Floor line */}
-        <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-border to-transparent pointer-events-none" />
+      <div className="p-3">
+        <div
+          ref={containerRef}
+          style={{ height }}
+          className="relative w-full cursor-default touch-none overflow-hidden rounded-[1.25rem] bg-[#F7F7F6] dark:bg-background/50"
+        >
+          {normalizedTags.map((item, index) => {
+            const look = tagLook(variant, item, index);
+            return (
+              <div
+                key={item.id}
+                ref={(el) => {
+                  if (el) tagElementsRef.current.set(item.id, el);
+                  else tagElementsRef.current.delete(item.id);
+                }}
+                onPointerDown={(e) => handlePointerDown(item.id, e)}
+                className={cn(
+                  "absolute left-0 top-0 flex cursor-grab select-none items-center whitespace-nowrap rounded-full font-medium leading-none will-change-transform transition-shadow duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] active:cursor-grabbing",
+                  fit.compact ? "gap-1.5 px-3 py-2 text-xs" : "gap-2 px-4 py-2.5 text-sm",
+                  look.className,
+                  item.bg,
+                  item.text,
+                  item.className,
+                )}
+                style={
+                  {
+                    "--h": look.hue,
+                    transformOrigin: "center center",
+                    touchAction: "none",
+                    WebkitUserSelect: "none",
+                    userSelect: "none",
+                  } as React.CSSProperties
+                }
+              >
+                {item.icon ? (
+                  <span className="shrink-0">{item.icon}</span>
+                ) : look.dot ? (
+                  <span
+                    aria-hidden
+                    className="size-2 shrink-0 rounded-full"
+                    style={{ background: `oklch(0.72 0.15 ${look.hue})` }}
+                  />
+                ) : null}
+                <span className="truncate">{item.label}</span>
+              </div>
+            );
+          })}
 
-        {/* Tags Container */}
-        {normalizedTags.map((item, index) => {
-          const paletteList = PALETTES[palette] || PALETTES.default;
-          const style = paletteList[index % paletteList.length];
-
-          return (
-            <div
-              key={item.id}
-              ref={(el) => {
-                if (el) tagElementsRef.current.set(item.id, el);
-                else tagElementsRef.current.delete(item.id);
-              }}
-              onPointerDown={(e) => handlePointerDown(item.id, e)}
-              className={cn(
-                "absolute left-0 top-0 will-change-transform flex items-center justify-center gap-1.5 px-3 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-semibold tracking-wide border rounded-[var(--radius)] shadow-xs transition-[box-shadow,filter] cursor-grab active:cursor-grabbing select-none leading-none whitespace-nowrap",
-                item.bg || style.bg,
-                item.text || style.text,
-                item.border || style.border,
-                item.className,
-                interactive && "hover:shadow-md hover:brightness-105",
-              )}
-              style={{
-                transformOrigin: "center center",
-                touchAction: "none",
-                WebkitUserSelect: "none",
-                userSelect: "none",
-              }}
-            >
-              {item.icon && <span className="shrink-0">{item.icon}</span>}
-              <span className="truncate">{item.label}</span>
-            </div>
-          );
-        })}
-
-        {/* Drag Hint overlay */}
-        <div className="absolute right-4 bottom-3 z-10 pointer-events-none flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground/60">
-          <MousePointer2 className="w-3.5 h-3.5" />
-          <span>Grab & toss any tag</span>
+          <p
+            data-reveal
+            className="pointer-events-none absolute bottom-3 right-4 z-10 flex items-center gap-1.5 text-xs text-muted-foreground"
+          >
+            <HandIcon className="size-3.5" animated={false} />
+            Grab and toss any tag
+          </p>
         </div>
       </div>
     </div>

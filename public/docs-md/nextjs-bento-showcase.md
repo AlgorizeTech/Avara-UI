@@ -8,7 +8,7 @@ url: https://avaraui.com/docs/nextjs/bento-showcase
 
 A six-card marketing bento grid for agency and services landing pages: a hero with a live chat, a laptop of case studies, one line that says what you do, figures that scroll up, the plans on a phone, and a strip of the team that scrolls left. Flat cards, pastels on white in light mode and the same hues deepened on black in dark mode.
 
-`BentoShowcase` is built from library pieces: the moving cards are [Marquee](https://avaraui.com/docs/nextjs/marquee), the conversation is [Chat Bubble](https://avaraui.com/docs/nextjs/chat-bubble), the rating is [Half Stars](https://avaraui.com/docs/nextjs/half-stars), the device is [Mobile Mockup](https://avaraui.com/docs/nextjs/mobile-mockup) and the call to action is [Button](https://avaraui.com/docs/nextjs/button). Each card is a named part — `Hero`, `CaseStudies`, `Headline`, `Stats`, `Phone`, `Team` — so a page can leave one out, reorder them, or add its own with `BentoShowcase.Card`.
+`BentoShowcase` is built from library pieces: the moving cards are [Marquee](https://avaraui.com/docs/nextjs/marquee), the conversation is [Chat Bubble](https://avaraui.com/docs/nextjs/chat-bubble), the rating is [Star Rating](https://avaraui.com/docs/nextjs/star-rating), the device is [Mobile Mockup](https://avaraui.com/docs/nextjs/mobile-mockup) and the call to action is [Button](https://avaraui.com/docs/nextjs/button). Each card is a named part — `Hero`, `CaseStudies`, `Headline`, `Stats`, `Phone`, `Team` — so a page can leave one out, reorder them, or add its own with `BentoShowcase.Card`.
 
 ## Installation
 
@@ -139,7 +139,7 @@ The built-in parts carry their own placement (`Hero` is column 1, rows 1–2; `P
 
 ## Features
 
-Marquee for both scrolling cards, Chat Bubble for the conversation, Half Stars for the rating, Mobile Mockup for the device and Button for the call to action. Install this one item and all five come with it.
+Marquee for both scrolling cards, Chat Bubble for the conversation, Star Rating for the rating, Mobile Mockup for the device and Button for the call to action. Install this one item and all five come with it.
 
 The figures scroll up and the team scrolls left; the chat pops in once. Both marquees pause under the pointer and stay put under prefers-reduced-motion, with the content still readable.
 

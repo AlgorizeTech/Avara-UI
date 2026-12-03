@@ -69,10 +69,9 @@ const transformNavigation = (): MenuItemType[] => {
 // pin the whole sidebar to whichever framework happened to build first.
 const menuData = transformNavigation();
 
-// Reicon's status badge (their "BETA"): tiny bold uppercase in the accent on
-// an accent tint with a hairline, the same for every label.
+// Status badge: small sentence-case pill on a soft accent tint, no border.
 const BADGE =
-  "text-[9px] font-bold uppercase tracking-wider leading-none px-1.5 py-0.5 rounded-md bg-primary/15 text-primary border border-primary/30";
+  "text-[9px] font-medium leading-none tracking-normal px-1.5 py-[3px] rounded-full bg-primary/10 text-primary";
 
 // 2. Recursive active checker: returns true if THIS item or ANY descendant is active
 // Matches on slug, never on a composed href. An href comparison still typechecks
@@ -152,7 +151,7 @@ const MenuItem: React.FC<{
 
   const triggerContent = (
     <span className="flex items-center justify-between w-full truncate pr-1">
-      <span className="flex items-center gap-2 truncate">
+      <span className="flex min-w-0 items-center gap-2">
         {hasChildren && (
           <span className="text-foreground/35 shrink-0 transition-transform duration-200">
             {actualIsOpen ? (

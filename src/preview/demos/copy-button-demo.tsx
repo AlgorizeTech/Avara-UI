@@ -7,10 +7,11 @@ import {
   type CopyButtonSize,
   type CopyButtonVariant,
   CopyField,
+  CopySnippet,
 } from "@/components/custom/blocks/CopyButtonBlock";
-import { Link2Icon as Link2, TerminalIcon as Terminal } from "@/components/custom/ui/animated-icons";
+import { Link2Icon as Link2 } from "@/components/custom/ui/animated-icons";
 
-const VARIANTS: CopyButtonVariant[] = ["solid", "soft", "outline", "ghost"];
+const VARIANTS: CopyButtonVariant[] = ["solid", "soft", "chip", "outline", "ghost"];
 const SIZES: CopyButtonSize[] = ["sm", "md", "lg"];
 
 const SNIPPET = `npx shadcn@latest add ${REGISTRY_NAMESPACE}/copy-button`;
@@ -25,7 +26,7 @@ export default function CopyButtonDemo({
   variant?: CopyButtonVariant;
   size?: CopyButtonSize;
   /** Which preview to render. */
-  example?: "basic" | "variants" | "sizes" | "icon" | "field" | "inset" | "code" | "labels";
+  example?: "basic" | "variants" | "sizes" | "icon" | "field" | "inset" | "code" | "labels" | "snippet";
 }) {
   // The picker's "Default" chip means the theme's primary.
   const color = isDefaultAccent(pickerColor) ? "primary" : toBlockColor(pickerColor);
@@ -103,29 +104,10 @@ export default function CopyButtonDemo({
     );
   }
 
-  if (example === "code") {
+  if (example === "snippet") {
     return (
       <div className={frame}>
-        <div className="w-full max-w-lg overflow-hidden rounded-[1.25rem] bg-[#F7F7F6] dark:bg-background/50">
-          <div className="flex items-center justify-between px-4 py-2">
-            <span className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
-              <Terminal className="h-3.5 w-3.5" /> Terminal
-            </span>
-            <CopyButton
-              value={SNIPPET}
-              size="sm"
-              variant="ghost"
-              color={color}
-              className="text-muted-foreground hover:bg-foreground/[0.06] hover:text-foreground"
-            />
-          </div>
-          {/* `overflow-auto`, not `overflow-x-auto`: globals.css zeroes the
-              padding of every bare `.overflow-x-auto` (it is the docs table
-              wrapper class), which would strip this block's gutter. */}
-          <pre className="overflow-auto px-4 py-4 text-[13px] leading-relaxed text-foreground [scrollbar-width:none]">
-            <code>{SNIPPET}</code>
-          </pre>
-        </div>
+        <CopySnippet className="max-w-lg" value={SNIPPET} color={color} />
       </div>
     );
   }

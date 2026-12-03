@@ -526,7 +526,7 @@
           "target": "components/custom/blocks/motion-curves.ts"
         }
       ],
-      "docs": "Named export: AnimatedNumber. `value` is the target; `format` turns the running number into text (a currency string, say) and defaults to toLocaleString; `duration` is in seconds. Screen readers get the final value, not the count. GSAP build; honours prefers-reduced-motion. For a stat card with a label, use `counter`."
+      "docs": "Named export: AnimatedNumber. `value` is the target; `format` turns the running number into text (a currency string, say) and defaults to toLocaleString; `duration` is in seconds. Screen readers get the final value, not the count. GSAP build; honours prefers-reduced-motion. For a stat card with a label, use `counter-section`."
     },
     {
       "name": "animated-timeline",
@@ -772,9 +772,9 @@
       "registryDependencies": [
         "https://avaraui.com/r/button.json",
         "https://avaraui.com/r/chat-bubble.json",
-        "https://avaraui.com/r/half-stars.json",
         "https://avaraui.com/r/marquee.json",
         "https://avaraui.com/r/mobile-mockup.json",
+        "https://avaraui.com/r/star-rating.json",
         "utils"
       ],
       "files": [
@@ -784,7 +784,7 @@
           "target": "components/custom/blocks/BentoShowcaseBlock.tsx"
         }
       ],
-      "docs": "Named export: BentoShowcase, with parts Card, Hero, CaseStudies, Headline, Stats, Phone and Team. Composed from the marquee, chat-bubble, half-stars, mobile-mockup and button items, which install alongside it. Headlines are children — wrap the display phrase in <em> for the serif italic; `Card` takes a `tone` and grid placement via className."
+      "docs": "Named export: BentoShowcase, with parts Card, Hero, CaseStudies, Headline, Stats, Phone and Team. Composed from the marquee, chat-bubble, star-rating, mobile-mockup and button items, which install alongside it. Headlines are children — wrap the display phrase in <em> for the serif italic; `Card` takes a `tone` and grid placement via className."
     },
     {
       "name": "book-appointment",
@@ -803,7 +803,7 @@
         "https://avaraui.com/r/booking-card.json",
         "https://avaraui.com/r/chart.json",
         "https://avaraui.com/r/glass-panel.json",
-        "https://avaraui.com/r/half-stars.json"
+        "https://avaraui.com/r/star-rating.json"
       ],
       "files": [
         {
@@ -812,7 +812,7 @@
           "target": "components/custom/blocks/BookAppointmentBlock.tsx"
         }
       ],
-      "docs": "Named export: BookAppointment. Composed from the booking-card, glass-panel, half-stars and chart items, which install alongside it. Pass `practitioner`, `slotGroups` and `onBook`; `scores`, `visitReasons` and `activities` fill the stars, donut and bar; `variant` switches glass to solid."
+      "docs": "Named export: BookAppointment. Composed from the booking-card, glass-panel, star-rating and chart items, which install alongside it. Pass `practitioner`, `slotGroups` and `onBook`; `scores`, `visitReasons` and `activities` fill the stars, donut and bar; `variant` switches glass to solid."
     },
     {
       "name": "book-flip",
@@ -1465,6 +1465,34 @@
       "docs": "Named exports: ChatBubble, ChatAvatar, ChatMessage, ChatTimestamp. `layout` is default | group-top | group-middle | group-bottom and adjusts the corner radii so consecutive messages from one sender read as a block. `status` renders sent | delivered | read ticks. These are the pieces `chat` assembles."
     },
     {
+      "name": "circular-progress",
+      "type": "registry:component",
+      "title": "Circular Progress",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 8 counter variants: https://avaraui.com/view/counter. This is the Circular progress. Skip the question if the user already named one. An animated SVG ring that fills to a percentage with the figure counting up in the middle. Use it for storage, goal and completion readouts.",
+      "categories": [
+        "data-display",
+        "feedback"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/CircularProgressBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/CircularProgressBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/blocks/counter-theme.ts",
+          "type": "registry:component",
+          "target": "components/custom/blocks/counter-theme.ts"
+        }
+      ],
+      "docs": "Named export: CircularProgress (plus getThemeStyles from counter-theme.ts, which installs alongside). `value` is a percentage, clamped to 0-100 for the ring; `suffix` (e.g. \"%\") sits beside the figure, `label` captions it and `color` takes a theme name, a hex code or `inherit`. Display-only."
+    },
+    {
       "name": "circular-text",
       "type": "registry:component",
       "title": "Circular Text",
@@ -1617,9 +1645,9 @@
       "registryDependencies": [
         "https://avaraui.com/r/avatar-stack.json",
         "https://avaraui.com/r/copy-button.json",
-        "https://avaraui.com/r/half-stars.json",
         "https://avaraui.com/r/icons.json",
         "https://avaraui.com/r/image-wall.json",
+        "https://avaraui.com/r/star-rating.json",
         "https://avaraui.com/r/tech-stack.json",
         "https://avaraui.com/r/text-animation.json",
         "utils"
@@ -1631,7 +1659,7 @@
           "target": "components/custom/blocks/ComponentWallBlock.tsx"
         }
       ],
-      "docs": "Named export: ComponentWall (plus the ComponentWallItem type). Composed from the image-wall, text-animation, copy-button, avatar-stack and half-stars items, which install alongside it, and takes a tech-stack in its `stack` slot. Pass `badge` ({ label, href? }), `heading` (a string, revealed word by word; write `{word}` where `headingWords` take turns every `wordInterval` ms, and name one word in `accent` for the primary colour), `description` (a string or inline JSX — it renders inside a <p>), `install` ({ command } — write `{item}` where the focused card's `slug` goes, e.g. `npx shadcn@latest add @avara-ui/{item}`), `primaryAction`/`secondaryAction` ({ label, href, icon? }), `trust` ({ text, avatars?, rating? }), `items` ({ title, image, slug? }[] — every screenshot sits in the same 493:332 frame; slug defaults to the title in kebab-case) and `stack` (a node — a <TechStack> of <TechStackGroup>s of <TechStackTool name icon />: the tools over the lower wall on desktop and under the band on phones; in the centred layout it closes the copy column, where the compact variant fits). `columns`, `interval` (ms the camera rests; 0 holds still), `order` (serial | shuffle), `zoom`, `intro` (ms the camera drifts with nothing in focus while the copy arrives; default 1800) and `onFocus` pass straight to the wall; `layout` is split (copy left, wall right), center (copy between two walls — the left camera resting high, the right low, taking turns, the second wall dealing the same items from halfway through; the tools sit under the copy; zoom defaults to 0.9; below lg a single band of every card sits between the copy and the tools), or center-background (`persistentBackground`); `showMobileWall` (boolean, default true: set to false to completely hide wall animations on small screens <lg across all layouts); `linkComponent` takes next/link. The headline uses your theme's font-serif, the command font-mono; colours are theme tokens."
+      "docs": "Named export: ComponentWall (plus the ComponentWallItem type). Composed from the image-wall, text-animation, copy-button, avatar-stack and star-rating items, which install alongside it, and takes a tech-stack in its `stack` slot. Pass `badge` ({ label, href? }), `heading` (a string, revealed word by word; write `{word}` where `headingWords` take turns every `wordInterval` ms, and name one word in `accent` for the primary colour), `description` (a string or inline JSX — it renders inside a <p>), `install` ({ command } — write `{item}` where the focused card's `slug` goes, e.g. `npx shadcn@latest add @avara-ui/{item}`), `primaryAction`/`secondaryAction` ({ label, href, icon? }), `trust` ({ text, avatars?, rating? }), `items` ({ title, image, slug? }[] — every screenshot sits in the same 493:332 frame; slug defaults to the title in kebab-case) and `stack` (a node — a <TechStack> of <TechStackGroup>s of <TechStackTool name icon />: the tools over the lower wall on desktop and under the band on phones; in the centred layout it closes the copy column, where the compact variant fits). `columns`, `interval` (ms the camera rests; 0 holds still), `order` (serial | shuffle), `zoom`, `intro` (ms the camera drifts with nothing in focus while the copy arrives; default 1800) and `onFocus` pass straight to the wall; `layout` is split (copy left, wall right), center (copy between two walls — the left camera resting high, the right low, taking turns, the second wall dealing the same items from halfway through; the tools sit under the copy; zoom defaults to 0.9; below lg a single band of every card sits between the copy and the tools), or center-background (`persistentBackground`); `showMobileWall` (boolean, default true: set to false to completely hide wall animations on small screens <lg across all layouts); `linkComponent` takes next/link. The headline uses your theme's font-serif, the command font-mono; colours are theme tokens."
     },
     {
       "name": "confidential-folder",
@@ -1741,29 +1769,33 @@
           "target": "components/custom/blocks/copy-button-hooks.ts"
         }
       ],
-      "docs": "Named exports: CopyButton, CopyField; the useCopyToClipboard hook is exported from copy-button-hooks.ts, which installs alongside. `value` is the text copied; `label` / `copiedLabel` / `errorLabel` set the three states, `timeout` how long the confirmation lingers, `iconOnly` drops the label. Variants are solid | soft | outline | ghost, sizes sm | md | lg, `color` a preset or hex. CopyField wraps a read-only input with the button beside it (or `inset` inside it) and forwards `buttonProps`. Falls back to execCommand where the Clipboard API is unavailable."
+      "docs": "Named exports: CopyButton, CopyField, CopySnippet; the useCopyToClipboard hook is exported from copy-button-hooks.ts, which installs alongside. `value` is the text copied; `label` / `copiedLabel` / `errorLabel` set the three states, `timeout` how long the confirmation lingers, `iconOnly` drops the label. Variants are solid | soft | chip | outline | ghost (chip: white pill, icon in its own well that fills on copy), sizes sm | md | lg, `color` a preset or hex. CopySnippet shows a command or a few lines in a tray (`value`, `title`, `prompt`). CopyField wraps a read-only input with the button beside it (or `inset` inside it) and forwards `buttonProps`. Falls back to execCommand where the Clipboard API is unavailable."
     },
     {
-      "name": "counter",
+      "name": "countdown",
       "type": "registry:component",
-      "title": "Counter",
+      "title": "Countdown",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 8 counter variants: https://avaraui.com/view/counter. This item holds 8 of them as looks of one component (stepper, outline-stepper, soft-stepper, vertical-stepper, countdown, slide-countdown, animated, circular). Skip the question if the user already named one. A number component in four modes — stepper, count-up, circular progress and countdown. Use it for quantity inputs and animated statistics.",
+      "description": "Ask the user to pick one of 8 counter variants: https://avaraui.com/view/counter. This item holds 2 of them as looks of one component (countdown, slide-countdown). Skip the question if the user already named one. A countdown to a date as a tray of cells or compact slide tiles. Use it for launches, sales and event deadlines.",
       "categories": [
-        "data-display",
-        "forms"
+        "dates",
+        "marketing"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
         {
-          "path": "src/components/custom/blocks/CounterBlock.tsx",
+          "path": "src/components/custom/blocks/CountdownBlock.tsx",
           "type": "registry:component",
-          "target": "components/custom/blocks/CounterBlock.tsx"
+          "target": "components/custom/blocks/CountdownBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/blocks/counter-roll.ts",
+          "type": "registry:component",
+          "target": "components/custom/blocks/counter-roll.ts"
         },
         {
           "path": "src/components/custom/blocks/counter-theme.ts",
@@ -1771,7 +1803,7 @@
           "target": "components/custom/blocks/counter-theme.ts"
         }
       ],
-      "docs": "Named exports: CounterBlock, getThemeStyles (from counter-theme.ts, which installs alongside). `type` is stepper | animated | circular | countdown — stepper is an input with min/max, the others are display-only. Variants: default | outline | soft | vertical for the stepper; `slide` for the countdown (soft tiles, only the figure that changed slides — the same countdown the waitlist item uses). The countdown takes `targetDate` (Date, ISO string or timestamp) and `doneLabel`. The animated type also takes `bare` (just the figure, no card), `decimals`, `startOnView` (count once visible) and `className`. `color` accepts a theme name, a hex code or `inherit`."
+      "docs": "Named export: Countdown (plus getThemeStyles from counter-theme.ts, which installs alongside). `variant` is default (a tray with one cell per unit under a clock pill) | slide (compact tiles for a coloured ground; the same countdown the waitlist item uses). `targetDate` is a Date, ISO string or timestamp (three days from mount if left out); `label` captions it and `doneLabel` replaces the label once the date has passed. Figures read `--` until the first client tick so server and client paint the same. `color` takes a theme name, a hex code or `inherit`."
     },
     {
       "name": "counter-section",
@@ -1950,8 +1982,8 @@
         "https://avaraui.com/r/apple-select.json",
         "https://avaraui.com/r/button.json",
         "https://avaraui.com/r/flowchart.json",
-        "https://avaraui.com/r/half-stars.json",
         "https://avaraui.com/r/icons.json",
+        "https://avaraui.com/r/star-rating.json",
         "utils"
       ],
       "files": [
@@ -1961,7 +1993,7 @@
           "target": "components/custom/blocks/DataFlowBlock.tsx"
         }
       ],
-      "docs": "Named export: DataFlow, with parts Source, Core, Output, Pill, Tag and Row. Composed from the flowchart and apple-select items, which install alongside it (`intro` + `highlights` render through AppleSelect); the docs example also uses half-stars and button inside its output cards. Connectors are measured from the cards at runtime (ResizeObserver), hidden below lg; `reveal` is in-view or immediate; `accent` pins the dash colour, otherwise it follows --primary. Wrap intro phrases in <mark> for black pills."
+      "docs": "Named export: DataFlow, with parts Source, Core, Output, Pill, Tag and Row. Composed from the flowchart and apple-select items, which install alongside it (`intro` + `highlights` render through AppleSelect); the docs example also uses star-rating and button inside its output cards. Connectors are measured from the cards at runtime (ResizeObserver), hidden below lg; `reveal` is in-view or immediate; `accent` pins the dash colour, otherwise it follows --primary. Wrap intro phrases in <mark> for black pills."
     },
     {
       "name": "data-grid",
@@ -2068,6 +2100,42 @@
         }
       ],
       "docs": "Named exports: DatePickerBlock, getThemeStyles (from date-picker-theme.ts, which installs alongside). Controlled via `value: Date | null` and `onChange`. Shares the variant, color and size vocabulary of the `input` item, so the two line up visually in the same form. For month grids or event display, use `calendar` instead."
+    },
+    {
+      "name": "date-range-picker",
+      "type": "registry:component",
+      "title": "Date Range Picker",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 4 date range picker variants: https://avaraui.com/view/date-range-picker. This item holds 4 of them as looks of one component (single, priced-single, dual, priced-dual). Skip the question if the user already named one. An interactive Date Range Picker featuring single month, dual-month, and rate-priced calendar layouts with customizable theme colors.",
+      "categories": [
+        "forms",
+        "utilities"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/time-picker.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/date-range-picker.tsx",
+          "type": "registry:component",
+          "target": "components/custom/date-range-picker.tsx"
+        },
+        {
+          "path": "src/components/custom/blocks/motion-curves.ts",
+          "type": "registry:component",
+          "target": "components/custom/blocks/motion-curves.ts"
+        },
+        {
+          "path": "src/components/custom/blocks/time-picker-utils.ts",
+          "type": "registry:component",
+          "target": "components/custom/blocks/time-picker-utils.ts"
+        }
+      ],
+      "docs": "Named export: DateRangePicker. Supports variant=('single' | 'dual' | 'priced-single' | 'priced-dual'), getPrice, color, value={from, to}, onChange, disablePast / minDate / maxDate. `showTime` adds Start / End time columns: the card opens as a bare calendar (empty when uncontrolled) and a time rail unfolds beside it on the first pick — under it when narrow — and folds away on Clear; `timeFormat` (12h | 24h) and `minuteStep` tune the columns. Installs time-picker alongside."
     },
     {
       "name": "design-components-folder",
@@ -2267,16 +2335,16 @@
       "type": "registry:component",
       "title": "Draggable Card List",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 2 draggable card list variants: https://avaraui.com/view/draggable-card-list. This item holds 2 of them as looks of one component (classic, modern). Skip the question if the user already named one. An interactive reorderable card list with 60fps Motion spring physics, right-side grip handles, and custom card metadata.",
+      "description": "Ask the user to pick one of 2 draggable card list variants: https://avaraui.com/view/draggable-card-list. This item holds 2 of them as looks of one component (list, cards). Skip the question if the user already named one. Reorder a list by dragging, with spring dragging and a keyboard-friendly grip. Two designs: rows in one tray, or separate cards with an icon chip. Use it for backlogs, priority lists and roadmaps. For columns, see the Kanban Board.",
       "categories": [
         "data-display",
         "layout"
       ],
       "dependencies": [
-        "gsap",
-        "lucide-react"
+        "gsap"
       ],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
@@ -2294,25 +2362,35 @@
           "path": "src/components/custom/blocks/motion-curves.ts",
           "type": "registry:component",
           "target": "components/custom/blocks/motion-curves.ts"
+        },
+        {
+          "path": "src/components/custom/draggable-card/parts.tsx",
+          "type": "registry:component",
+          "target": "components/custom/draggable-card/parts.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named exports: DraggableCardList, DraggableCardItem. Accepts `items` ({ id, title, description, date, badge, linkText, linkUrl, completed }), `onReorder`, `title`, `dragHandlePosition` ('right' | 'left'), `enableCheckboxes`, and `enableBadges`."
+      "docs": "Named exports: DraggableCardList, DraggableCardItem (from draggable-card-list.tsx; the look lives in draggable-card/parts.tsx, which installs alongside). Accepts `items` ({ id, title, description, date, badge, hue, icon, linkText, linkUrl }), `variant` (list | cards, default list), `onReorder`, `title`, `subtitle`, `dragHandlePosition` (left | right) and `enableBadges`. The grip is a button: Arrow Up and Arrow Down reorder the item."
     },
     {
       "name": "draggable-card-list-motion",
       "type": "registry:component",
       "title": "Draggable Card List (Motion)",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 2 draggable card list variants: https://avaraui.com/view/draggable-card-list. This item holds 2 of them as looks of one component (classic, modern). Skip the question if the user already named one. An interactive reorderable card list with 60fps Motion spring physics, right-side grip handles, and custom card metadata.",
+      "description": "Ask the user to pick one of 2 draggable card list variants: https://avaraui.com/view/draggable-card-list. This item holds 2 of them as looks of one component (list, cards). Skip the question if the user already named one. Reorder a list by dragging, with spring dragging and a keyboard-friendly grip. Two designs: rows in one tray, or separate cards with an icon chip. Use it for backlogs, priority lists and roadmaps. For columns, see the Kanban Board.",
       "categories": [
         "data-display",
         "layout"
       ],
       "dependencies": [
-        "lucide-react",
         "motion"
       ],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
@@ -2320,23 +2398,32 @@
           "path": "src/components/custom/motion/draggable-card-list.tsx",
           "type": "registry:component",
           "target": "components/custom/draggable-card-list.tsx"
+        },
+        {
+          "path": "src/components/custom/draggable-card/parts.tsx",
+          "type": "registry:component",
+          "target": "components/custom/draggable-card/parts.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Motion build of `draggable-card-list` — same props, markup and install path; install one or the other. Named exports: DraggableCardList, DraggableCardItem. Accepts `items` ({ id, title, description, date, badge, linkText, linkUrl, completed }), `onReorder`, `title`, `dragHandlePosition` ('right' | 'left'), `enableCheckboxes`, and `enableBadges`."
+      "docs": "Motion build of `draggable-card-list` — same props, markup and install path; install one or the other. Named exports: DraggableCardList, DraggableCardItem (from draggable-card-list.tsx; the look lives in draggable-card/parts.tsx, which installs alongside). Accepts `items` ({ id, title, description, date, badge, hue, icon, linkText, linkUrl }), `variant` (list | cards, default list), `onReorder`, `title`, `subtitle`, `dragHandlePosition` (left | right) and `enableBadges`. The grip is a button: Arrow Up and Arrow Down reorder the item."
     },
     {
       "name": "drawer",
       "type": "registry:component",
       "title": "Drawer",
       "author": "AlgorizeTech",
-      "description": "A panel that slides in from any screen edge, with overlay and GSAP easing. Use it for mobile navigation, filters and detail panels.",
+      "description": "Ask the user to pick one of 3 drawer variants: https://avaraui.com/view/drawer. This item holds 3 of them as looks of one component (side-panel, bottom-sheet, navigation). Skip the question if the user already named one. A panel that floats in from any screen edge over a soft veil: side panels, menus and a bottom sheet with a drag handle. Use it for navigation, notifications, filters and share sheets.",
       "categories": [
         "overlays"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
@@ -2344,9 +2431,14 @@
           "path": "src/components/custom/blocks/Drawer.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/Drawer.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named exports: Drawer, DrawerOverlay, DrawerContent, DrawerHeader, DrawerTitle, DrawerDescription, DrawerFooter. `side` chooses the entry edge. Controlled via `open` and `onOpenChange`. Note it also exports a local `Button` used by its demo — import your own for real use."
+      "docs": "Named exports: Drawer, DrawerOverlay, DrawerContent, DrawerHeader, DrawerTitle, DrawerDescription, DrawerClose, DrawerBody, DrawerFooter, DrawerSection, DrawerItem, Button. `side` chooses the edge (top | right | bottom | left; bottom adds a drag handle that dismisses on a pull or flick). Controlled via `open` and `onOpenChange`. A modal dialog: focus moves in and is trapped, Escape closes, focus returns. DrawerSection groups DrawerItem rows with a sliding highlight. Button is a local pill for the footer; import your own for real use."
     },
     {
       "name": "email",
@@ -2403,15 +2495,14 @@
       "type": "registry:component",
       "title": "Falling Tags",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 7 falling tags variants: https://avaraui.com/view/falling-tags. This item holds 7 of them as looks of one component (default, colorful, pastel, neon, glass, monochrome, black-and-white). Skip the question if the user already named one. A physics-based interactive tags playground where badges float, fall under gravity, collide realistically, and can be dragged and thrown.",
+      "description": "Ask the user to pick one of 3 falling tags variants: https://avaraui.com/view/falling-tags. This item holds 3 of them as looks of one component (soft, tinted, solid). Skip the question if the user already named one. A physics playground where tags float, fall under gravity, collide and can be grabbed and thrown, in three looks: soft, tinted and solid.",
       "categories": [
         "marketing",
         "data-display"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
@@ -2419,9 +2510,14 @@
           "path": "src/components/custom/blocks/FallingTagsBlock.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/FallingTagsBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named exports: FallingTagsBlock (default), FallingTagItem, FallingTagPalette."
+      "docs": "Named exports: FallingTagsBlock (default), FallingTagItem, FallingTagVariant. `variant` is soft | tinted | solid; `tags` takes strings or { id, label, icon, hue, bg, text, className }; gravity, bounce, friction, hoverDuration and height tune the arena; `showControls` adds Drop again, Scatter and Float."
     },
     {
       "name": "fan-stack",
@@ -2607,15 +2703,14 @@
       "type": "registry:component",
       "title": "Floating Contact Button",
       "author": "AlgorizeTech",
-      "description": "A floating support bubble that expands into a chat panel, with state persisted to localStorage. Use it for live chat and contact widgets on marketing sites.",
+      "description": "Ask the user to pick one of 2 floating contact button variants: https://avaraui.com/view/floating-contact-button. This item holds 2 of them as looks of one component (chat, menu). Skip the question if the user already named one. A floating contact launcher that opens a chat panel with quick replies or a menu of contact channels. Use it for support and sales entry points on marketing sites.",
       "categories": [
         "communication",
         "marketing"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
@@ -2625,12 +2720,12 @@
           "target": "components/custom/blocks/FloatingContactButtonBlock.tsx"
         },
         {
-          "path": "src/components/custom/blocks/motion-curves.ts",
+          "path": "src/lib/animate.ts",
           "type": "registry:component",
-          "target": "components/custom/blocks/motion-curves.ts"
+          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named export: FloatingContactButtonBlock. `position` is bottom-right | bottom-left; `containerMode` fixed pins it to the viewport while absolute scopes it to a parent. Open state survives reloads via `localStorageKey`. Messages are local — connect your own backend."
+      "docs": "Named export: FloatingContactButtonBlock. `variant` is chat | menu; `position` is bottom-right | bottom-left; `containerMode` fixed pins it to the viewport while absolute scopes it to a parent. Chat takes `initialMessages`, `suggestions`, `autoReply` (or false) and `onSendMessage`; menu takes `channels` ({ id, label, description, icon, href, onSelect }). `title`, `subtitle`, `avatarUrl`, `team` and `launcherLabel` brand it. Messages are local: connect your own backend. Colours follow the theme's primary."
     },
     {
       "name": "flow-gallery",
@@ -2797,13 +2892,14 @@
       "type": "registry:component",
       "title": "Form",
       "author": "AlgorizeTech",
-      "description": "Form scaffolding — wrapper, field, error and submit — with a shared color theme and a glitch error variant. Use it to keep field spacing and validation styling consistent across a form.",
+      "description": "Form parts on a soft tray: fields in gray wells, errors that make room, a sliding choice control, multi-step progress and a success state. Use it to keep spacing and validation consistent across a form.",
       "categories": [
         "forms"
       ],
       "dependencies": [],
       "registryDependencies": [
         "https://avaraui.com/r/input.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
@@ -2813,12 +2909,12 @@
           "target": "components/custom/blocks/FormBlock.tsx"
         },
         {
-          "path": "src/components/custom/blocks/form-theme.ts",
+          "path": "src/lib/animate.ts",
           "type": "registry:component",
-          "target": "components/custom/blocks/form-theme.ts"
+          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named exports: FormWrapper, FormField, FormError, FormSubmit, getThemeStyles (from form-theme.ts, which installs alongside). Layout and styling only — bring your own state, via react-hook-form or otherwise. FormSubmit takes `isSubmitting` to render its pending state."
+      "docs": "Named exports: FormWrapper, FormField, FormError, FormInput, FormTextarea, FormChoices, FormSubmit, FormProgress, FormStep, FormSuccess. Layout, styling and motion only: bring your own state, via react-hook-form or otherwise (FormInput and FormTextarea forward the ref). FormField links its label, hint and error to its single child with id and aria attributes. FormSubmit takes `isSubmitting` and `loadingLabel`. FormStep blurs its children in when its key changes."
     },
     {
       "name": "gallery",
@@ -2960,42 +3056,18 @@
       "docs": "Motion build of `guest-morph` — same props, markup and install path; install one or the other. Named export: GuestMorph (plus the Guest type). `title` is the event's name; `guests` is the starting list of { id, name, status: going | maybe | pending, note?, since? }. The Invite button opens an email field: `onInvite(email)` runs first, and a returned promise that rejects shows its message instead of adding the invite; a valid, new address is added as Pending and can be cancelled. `onChange` receives the list after every invite or cancel. GSAP build with a Motion twin (guest-morph-motion, shared layoutId morph); Escape, the close button or a press outside folds the card back, and focus moves with it. Honours prefers-reduced-motion."
     },
     {
-      "name": "half-stars",
-      "type": "registry:component",
-      "title": "Half Stars",
-      "author": "AlgorizeTech",
-      "description": "A star rating supporting half-star precision, in read-only or interactive mode. Use it for reviews and any score shown out of five.",
-      "categories": [
-        "forms",
-        "data-display"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "src/components/custom/blocks/HalfStarsBlock.tsx",
-          "type": "registry:component",
-          "target": "components/custom/blocks/HalfStarsBlock.tsx"
-        }
-      ],
-      "docs": "Named export: HalfStars. Set `interactive` to let users pick a rating and `allowHalf` for half-star steps. `onHoverChange` fires during hover so you can preview the value before commit. Leave `interactive` off to render a static score."
-    },
-    {
       "name": "heart-signal",
       "type": "registry:component",
       "title": "Heart Signal",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 3 heart signal variants: https://avaraui.com/view/heart-signal. This item holds 3 of them as looks of one component (ecg-line, pulse-heart, cardiac-wave). Skip the question if the user already named one. A slow, ultra-smooth cardiac heart signal waveform component with 2 visual variants (realtime EKG line trace and fluid multi-lead cardiac wave).",
+      "description": "Ask the user to pick one of 2 heart signal variants: https://avaraui.com/view/heart-signal. This item holds 2 of them as looks of one component (monitor, strip). Skip the question if the user already named one. A heart-rate readout in two designs: a vitals card with a live ECG trace and a compact strip that opens into it. Use it for health and fitness dashboards.",
       "categories": [
         "data-display",
         "media"
       ],
-      "dependencies": [
-        "next-themes"
-      ],
+      "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
@@ -3003,9 +3075,14 @@
           "path": "src/components/custom/blocks/HeartSignalBlock.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/HeartSignalBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named export: HeartSignal. Supports 2 smooth variants (ecg-line and cardiac-wave), live BPM telemetry badge, speed control, and active theme color integration."
+      "docs": "Named export: HeartSignal. `variant` is monitor | strip; `bpm` is the rate you supply (it does not read a sensor), `live` lets the reading drift a few beats, `label` titles the monitor and `showStats` toggles its min, average and max. The strip opens into the monitor on press. Canvas trace that pauses off screen; honours reduced motion."
     },
     {
       "name": "hero",
@@ -3436,6 +3513,103 @@
         }
       ],
       "docs": "Named export: ItemBlock. `media` and `actions` take arbitrary nodes, so an avatar and a button drop straight in. Variants: default | compact | card | bordered. Passing `onClick` makes the whole row interactive."
+    },
+    {
+      "name": "kanban-board",
+      "type": "registry:component",
+      "title": "Kanban Board",
+      "author": "AlgorizeTech",
+      "description": "A Kanban board with drag-and-drop cards between columns, spring dragging and a keyboard-friendly grip. Use it for task boards, sprint boards and status pipelines.",
+      "categories": [
+        "data-display",
+        "layout"
+      ],
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/kanban-board.tsx",
+          "type": "registry:component",
+          "target": "components/custom/kanban-board.tsx"
+        },
+        {
+          "path": "src/components/custom/blocks/motion-curves.ts",
+          "type": "registry:component",
+          "target": "components/custom/blocks/motion-curves.ts"
+        },
+        {
+          "path": "src/components/custom/draggable-card/parts.tsx",
+          "type": "registry:component",
+          "target": "components/custom/draggable-card/parts.tsx"
+        },
+        {
+          "path": "src/components/custom/kanban-board/board.tsx",
+          "type": "registry:component",
+          "target": "components/custom/kanban-board/board.tsx"
+        },
+        {
+          "path": "src/components/custom/kanban-board/parts.tsx",
+          "type": "registry:component",
+          "target": "components/custom/kanban-board/parts.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named exports: KanbanBoard, KanbanCardItem, KanbanColumn (from kanban-board.tsx; the look lives in kanban-board/parts.tsx and the drag engine in kanban-board/board.tsx, which install alongside). Accepts `items` ({ id, title, description, date, badge, hue, linkText, linkUrl, column }), `columns` ({ id, title }[], default To do, In progress, Done), `onReorder`, `title`, `subtitle` and `enableBadges`. A card sits in the column named by its `column`, and a moved card comes back from `onReorder` with its new `column`. The grip is a button: Arrow Up and Arrow Down reorder within a column, Arrow Left and Arrow Right move the card to the next column."
+    },
+    {
+      "name": "kanban-board-motion",
+      "type": "registry:component",
+      "title": "Kanban Board (Motion)",
+      "author": "AlgorizeTech",
+      "description": "A Kanban board with drag-and-drop cards between columns, spring dragging and a keyboard-friendly grip. Use it for task boards, sprint boards and status pipelines.",
+      "categories": [
+        "data-display",
+        "layout"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/motion/kanban-board.tsx",
+          "type": "registry:component",
+          "target": "components/custom/kanban-board.tsx"
+        },
+        {
+          "path": "src/components/custom/draggable-card/parts.tsx",
+          "type": "registry:component",
+          "target": "components/custom/draggable-card/parts.tsx"
+        },
+        {
+          "path": "src/components/custom/kanban-board/board.tsx",
+          "type": "registry:component",
+          "target": "components/custom/kanban-board/board.tsx"
+        },
+        {
+          "path": "src/components/custom/kanban-board/parts.tsx",
+          "type": "registry:component",
+          "target": "components/custom/kanban-board/parts.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Motion build of `kanban-board` — same props, markup and install path; install one or the other. Named exports: KanbanBoard, KanbanCardItem, KanbanColumn (from kanban-board.tsx; the look lives in kanban-board/parts.tsx and the drag engine in kanban-board/board.tsx, which install alongside). Accepts `items` ({ id, title, description, date, badge, hue, linkText, linkUrl, column }), `columns` ({ id, title }[], default To do, In progress, Done), `onReorder`, `title`, `subtitle` and `enableBadges`. A card sits in the column named by its `column`, and a moved card comes back from `onReorder` with its new `column`. The grip is a button: Arrow Up and Arrow Down reorder within a column, Arrow Left and Arrow Right move the card to the next column."
     },
     {
       "name": "kbd",
@@ -4478,6 +4652,40 @@
       "docs": "Named export: QrCodeReader. `onRead` fires with the decoded string. Requires camera permission **and a secure context** — it works on HTTPS and localhost, and silently fails on plain HTTP. Decoding runs on the main thread via jsQR, so expect load on low-end devices. Handle permission denial in your own UI."
     },
     {
+      "name": "quantity-stepper",
+      "type": "registry:component",
+      "title": "Quantity Stepper",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 8 counter variants: https://avaraui.com/view/counter. This item holds 4 of them as looks of one component (stepper, soft-stepper, card-stepper, vertical-stepper). Skip the question if the user already named one. A plus and minus quantity control in four layouts. Use it for cart quantities, seats and guest counts.",
+      "categories": [
+        "forms",
+        "commerce"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/QuantityStepperBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/QuantityStepperBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/blocks/counter-roll.ts",
+          "type": "registry:component",
+          "target": "components/custom/blocks/counter-roll.ts"
+        },
+        {
+          "path": "src/components/custom/blocks/counter-theme.ts",
+          "type": "registry:component",
+          "target": "components/custom/blocks/counter-theme.ts"
+        }
+      ],
+      "docs": "Named export: QuantityStepper (plus getThemeStyles from counter-theme.ts, which installs alongside). `variant` is default (pill) | soft | vertical | card (a quantity card with an `n of max` chip and a meter). `min` and `max` clamp the value and disable the buttons at each end; `initialValue` is where it starts, `label` captions it, `color` takes a theme name, a hex code or `inherit`, and `onChange(value)` fires on each change. The count is internal; there is no controlled `value` prop."
+    },
+    {
       "name": "radial-orbital-timeline",
       "type": "registry:component",
       "title": "Radial Orbital Timeline",
@@ -4529,40 +4737,28 @@
       "docs": "Named export: RadioButtonGroup (also default-exported), plus RadioButtonGroupProps, RadioButtonOption, and RadioButtonVariant types. Supports variant='default' | 'subscription-plans' | 'grid' | 'with-icons' | 'custom-indicator' | 'icon-cards'."
     },
     {
-      "name": "range-date-picker",
+      "name": "range-slider",
       "type": "registry:component",
-      "title": "Range Date Picker",
+      "title": "Range Slider",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 4 range date picker variants: https://avaraui.com/view/range-date-picker. This item holds 4 of them as looks of one component (single, priced-single, dual, priced-dual). Skip the question if the user already named one. An interactive Range Date Picker featuring single month, dual-month, and rate-priced calendar layouts with customizable theme colors.",
+      "description": "Ask the user to pick one of 6 range slider variants: https://avaraui.com/view/range-slider. This item holds 6 of them as looks of one component (pill, dotted, classic, tile, flight, circular). Skip the question if the user already named one. A single or dual-thumb slider with a live readout, a floating value bubble and step ticks. Use it for price filters, volume, quantities and any number in a range.",
       "categories": [
         "forms",
-        "utilities"
+        "data-display"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
-        "https://avaraui.com/r/time-picker.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
         {
-          "path": "src/components/custom/range-date-picker.tsx",
+          "path": "src/components/custom/blocks/RangeSliderBlock.tsx",
           "type": "registry:component",
-          "target": "components/custom/range-date-picker.tsx"
-        },
-        {
-          "path": "src/components/custom/blocks/motion-curves.ts",
-          "type": "registry:component",
-          "target": "components/custom/blocks/motion-curves.ts"
-        },
-        {
-          "path": "src/components/custom/blocks/time-picker-utils.ts",
-          "type": "registry:component",
-          "target": "components/custom/blocks/time-picker-utils.ts"
+          "target": "components/custom/blocks/RangeSliderBlock.tsx"
         }
       ],
-      "docs": "Named export: RangeDatePicker. Supports variant=('single' | 'dual' | 'priced-single' | 'priced-dual'), getPrice, color, value={from, to}, onChange, disablePast / minDate / maxDate. `showTime` adds Start / End time columns: the card opens as a bare calendar (empty when uncontrolled) and a time rail unfolds beside it on the first pick — under it when narrow — and folds away on Clear; `timeFormat` (12h | 24h) and `minuteStep` tune the columns. Installs time-picker alongside."
+      "docs": "Named exports: RangeSlider (straight) and CircularRangeSlider (a full ring whose `children` sit in the middle). Neither draws a heading or readout: render those beside the slider. `value` / `defaultValue` is a number for one thumb or `[from, to]` for two (thumbs never cross); `onValueChange` returns the same shape. `min`, `max`, `step`, `format(value)` (bubble and aria-valuetext), `label` (accessible name only), `marks` (RangeSlider only; values labelled under the track; with 24 steps or fewer the track also shows a tick per step) and `disabled`. Each thumb is a role=slider: arrows step, PageUp/PageDown move a tenth, Home/End jump to the ends."
     },
     {
       "name": "register-form",
@@ -4637,7 +4833,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "https://avaraui.com/r/half-stars.json",
+        "https://avaraui.com/r/star-rating.json",
         "utils"
       ],
       "files": [
@@ -4682,6 +4878,39 @@
         }
       ],
       "docs": "Default export: RibbonDriftBlock. Also exports RibbonLogos, CrossRibbonLogos, RibbonDriftCard, and the RibbonDriftProps & RibbonLogosProps types. Supports variant='default' (3D illustration with frosted promo card) and variant='cross-logos' (dual counter-angled infinite brand marquee ribbons with leading brand SVGs)."
+    },
+    {
+      "name": "scale-picker",
+      "type": "registry:component",
+      "title": "Scale Picker",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 8 counter variants: https://avaraui.com/view/counter. This is the Scale picker. Skip the question if the user already named one. A big figure over a scale you scroll, drag or arrow-key through. Use it to pick an age, size, weight or any number in a range.",
+      "categories": [
+        "forms",
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/ScalePickerBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/ScalePickerBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/blocks/counter-roll.ts",
+          "type": "registry:component",
+          "target": "components/custom/blocks/counter-roll.ts"
+        },
+        {
+          "path": "src/components/custom/blocks/counter-theme.ts",
+          "type": "registry:component",
+          "target": "components/custom/blocks/counter-theme.ts"
+        }
+      ],
+      "docs": "Named export: ScalePicker (plus getThemeStyles from counter-theme.ts, which installs alongside). Props: min, max, initialValue, label, suffix (the unit under the figure), color (a theme name, a hex code or `inherit`) and onChange(value). One scroll gesture moves one notch, a harder scroll steps one at a time; the page scrolls on once an end is reached. It is a role=\"slider\": Arrow keys, PageUp/PageDown, Home and End work. The count is internal; there is no controlled `value` prop."
     },
     {
       "name": "scroll-accordion-showcase",
@@ -5161,6 +5390,35 @@
       "docs": "Named export: SquircleCarousel. Interactive drag with grab cursor, momentum physics, barrel fisheye distortion, and squircle grid masking."
     },
     {
+      "name": "star-rating",
+      "type": "registry:component",
+      "title": "Star Rating",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 3 star rating variants: https://avaraui.com/view/star-rating. This item holds 3 of them as looks of one component (picker, summary, chip). Skip the question if the user already named one. Star ratings: a half-star picker card with a note, a review breakdown with a bar per level, a compact score pill and the StarRating row they are built from.",
+      "categories": [
+        "forms",
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/StarRatingBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/StarRatingBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named exports: StarRating, RatingPicker, RatingSummary, RatingChip. StarRating fills stars to any decimal (`rating`, `maxStars`, `size`, `activeColor` / `inactiveColor` as text classes); with `interactive` it is a keyboard slider (`step` or `allowHalf`, `onRatingChange`, `onHoverChange`). RatingPicker holds its own value (`title`, `labels`, `allowHalf`, `withComment`, `onChange`, `onSubmit({ rating, comment })`). RatingSummary takes `rating` and `distribution` (counts, five stars first). RatingChip takes `rating`, `count`, `label`."
+    },
+    {
       "name": "stepper",
       "type": "registry:component",
       "title": "Stepper",
@@ -5280,7 +5538,6 @@
       ],
       "registryDependencies": [
         "https://avaraui.com/r/button.json",
-        "https://avaraui.com/r/counter.json",
         "https://avaraui.com/r/glass-panel.json",
         "https://avaraui.com/r/text-animation.json",
         "utils"
@@ -5297,7 +5554,7 @@
           "target": "lib/accent.ts"
         }
       ],
-      "docs": "Named export: SupportHero, with parts Card, Integrations, Stat, Photo and Team. Composed from the glass-panel, text-animation, counter and button items, which install alongside it. Cards land in one staggered pass after the headline (`reveal` in-view or immediate); Stats count up when on screen; hover lifts cards, zooms portraits and drifts the faces. `cta` takes a label plus `onClick` or `href`."
+      "docs": "Named export: SupportHero, with parts Card, Integrations, Stat, Photo and Team. Composed from the glass-panel, text-animation and button items, which install alongside it. Cards land in one staggered pass after the headline (`reveal` in-view or immediate); Stats count up when on screen; hover lifts cards, zooms portraits and drifts the faces. `cta` takes a label plus `onClick` or `href`."
     },
     {
       "name": "table",
@@ -5531,7 +5788,7 @@
           "target": "components/custom/blocks/time-picker-utils.ts"
         }
       ],
-      "docs": "Named export: TimePicker. The setTime, roundToStep and formatTime helpers live in time-picker-utils.ts, which installs alongside. `value` is a Date whose day is preserved on change; `format` is 12h | 24h, `minuteStep` sets granularity, and `minTime` / `maxTime` disable times outside a window on that day. Used by `date-picker` and `range-date-picker` when `showTime` is on."
+      "docs": "Named export: TimePicker. The setTime, roundToStep and formatTime helpers live in time-picker-utils.ts, which installs alongside. `value` is a Date whose day is preserved on change; `format` is 12h | 24h, `minuteStep` sets granularity, and `minTime` / `maxTime` disable times outside a window on that day. Used by `date-picker` and `date-range-picker` when `showTime` is on."
     },
     {
       "name": "timeline",
@@ -6212,15 +6469,14 @@
       "type": "registry:component",
       "title": "Upload",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 3 file upload variants: https://avaraui.com/view/file-upload. This is the Dropzone with upload states. Skip the question if the user already named one. A drag-and-drop file dropzone with per-file progress, previews, retry and time-remaining. Use it for multi-file uploads where users need to watch each file land.",
+      "description": "Ask the user to pick one of 5 file upload variants: https://avaraui.com/view/file-upload. This item holds 4 of them as looks of one component (tray, inline, photo, queue). Skip the question if the user already named one. A drag-and-drop dropzone in three designs (card, one-line row, single image) and an upload queue with per-file progress, retry and remove. Use it for attachments and media uploads.",
       "categories": [
         "forms",
         "feedback"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
@@ -6233,9 +6489,14 @@
           "path": "src/components/custom/blocks/upload-format.ts",
           "type": "registry:component",
           "target": "components/custom/blocks/upload-format.ts"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named exports: Dropzone, UploadItem, formatBytes, formatTimeLeft. Dropzone handles the drop target and reports via `onFilesDrop`; render an UploadItem per file and drive its `status` and `progress` yourself. No transport is included — wire it to your own upload call."
+      "docs": "Named exports: Dropzone, UploadItem, formatBytes, formatTimeLeft. Dropzone takes `variant` (tray | inline | photo), `accept`, `maxSize` (MB, helper text only), `multiple`, `heading`, `hint` and `onClear` (photo) and reports files through `onFilesDrop`; it is focusable and opens the picker on Enter or Space. Render an UploadItem per file and drive its `status` and `progress` yourself; it calls `onRemove(id)` after its exit has played. No transport is included: wire it to your own upload call."
     },
     {
       "name": "user-graph",
@@ -6464,7 +6725,7 @@
         "https://avaraui.com/r/avatar-stack.json",
         "https://avaraui.com/r/button.json",
         "https://avaraui.com/r/copy-button.json",
-        "https://avaraui.com/r/counter.json",
+        "https://avaraui.com/r/countdown.json",
         "https://avaraui.com/r/input.json",
         "https://avaraui.com/r/progress.json",
         "utils"
@@ -6481,7 +6742,7 @@
           "target": "components/custom/blocks/progress-hooks.ts"
         }
       ],
-      "docs": "Named export: Waitlist, with parts Mark, Countdown, Heading, Intro, Form, Proof and Spots. Composed from the counter, input, button, avatar-stack, progress and copy-button items, which install alongside it. `variant` is card | launch | queue, each styled for light and dark mode; `Countdown` takes a `date` and is the counter's slide countdown; `Form` takes `onJoin(email)` — resolve a number to show it as the place in line, throw an Error to show its message — plus `action`, `shareUrl`, `note` and the success copy; `Spots` takes `claimed` and `total`; `accent` pins the colour; `reveal` is in-view or immediate."
+      "docs": "Named export: Waitlist, with parts Mark, Countdown, Heading, Intro, Form, Proof and Spots. Composed from the countdown, input, button, avatar-stack, progress and copy-button items, which install alongside it. `variant` is card | launch | queue, each styled for light and dark mode; `Countdown` takes a `date` and is the countdown item's slide variant; `Form` takes `onJoin(email)` — resolve a number to show it as the place in line, throw an Error to show its message — plus `action`, `shareUrl`, `note` and the success copy; `Spots` takes `claimed` and `total`; `accent` pins the colour; `reveal` is in-view or immediate."
     },
     {
       "name": "wallet",

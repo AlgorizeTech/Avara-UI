@@ -104,3 +104,15 @@ export const getThemeStyles = (color: string): { theme: CounterTheme; style: Rea
   }
   return { theme: colorThemes[color] ?? PRIMARY, style: {} };
 };
+
+// Surfaces shared by the counter components (shadow and tone, never a stroke).
+export const SURFACE =
+  "bg-card shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]";
+export const TRAY =
+  "bg-card ring-1 ring-[#F7F7F6] dark:ring-border/60 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]";
+export const WELL = "bg-[#F7F7F6] dark:bg-background/50";
+export const WELL_HOVER = "hover:bg-[#EFEFED] dark:hover:bg-background/70";
+export const SETTLE = "ease-[cubic-bezier(0.22,1,0.36,1)]";
+export const FOCUS =
+  "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+export const CAPTION = "text-xs font-medium text-muted-foreground";

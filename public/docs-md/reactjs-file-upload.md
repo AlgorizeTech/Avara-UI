@@ -1,12 +1,12 @@
 ---
 title: "Shadcn File Upload"
-description: "A file upload dropzone with an upload queue and upload states, plus a simple file input and a folder drop target. Shadcn/ui with GSAP and Motion builds."
+description: "A file upload dropzone in three designs, an upload queue with progress and retry, and a folder drop target. Shadcn/ui with GSAP and Motion builds."
 url: https://avaraui.com/docs/nextjs/file-upload
 ---
 
 # Shadcn File Upload
 
-A file upload suite featuring a drag-and-drop `Dropzone` + `UploadItem` queue, `InputBlock` file mode, and an interactive `Folder` drop target.
+A file upload suite: a drag-and-drop dropzone in three designs, an upload queue with progress and retry, and a folder drop target.
 
 ## Installation
 
@@ -85,110 +85,127 @@ export default function DropZone() {
 
 ## About Shadcn File Upload
 
-**What it is.** Three composable file-upload surfaces: the `Dropzone` + `UploadItem` upload queue (`upload`), `InputBlock type="file"` for simple forms (`input`), and an interactive `Folder` drop target (`folder`).
+**What it is.** `Dropzone` and `UploadItem` make up an upload flow: a drop target in three designs (`tray`, `inline`, `photo`) and a row per file with progress, retry and remove. The `Folder` block below is a playful drop target too.
 
-**How it is built.** `Dropzone` hands the dropped or picked files to `onFilesDrop` as a `File[]`, and each `UploadItem` renders a row for one `FileUploadState` in its `idle`, `uploading`, `paused`, `error` or `success` state. None of these components uploads anything or checks file size: you run the request and feed `progress` back in. `accept` is passed to the native file input, and `maxSize` only changes the helper text.
+**How it is built.** React and the Web Animations API, no animation library. The dropzone hands files to `onFilesDrop` as a `File[]`; it does not upload anything or check sizes. Each `UploadItem` renders one `FileUploadState` (`idle`, `uploading`, `paused`, `error` or `success`), and its colour, note and icon follow the status. Files drop and pick with the keyboard too.
 
-**When to use it.** Use `Dropzone` + `UploadItem` when uploads need per-file progress, retry, or thumbnails; use `InputBlock type="file"` for simple form attachments; use `Folder` for playful drag-and-drop targets.
+**When to use it.** Attachments, media libraries, avatar and cover pickers, and any form that takes files.
 
 ## For AI agents
 
 **When to use**
 
-- Multi-file upload queues with per-file progress, thumbnails, and retry (`Dropzone` + `UploadItem` from `UploadBlock`)
-- Simple form file attachments (`InputBlock` with `type="file"`) or visual folder dropzones (`Folder` with `interactive`)
+- A drop target with a per-file queue (`Dropzone` + `UploadItem`), a one-line attach row (`inline`) or a single image picker (`photo`)
+- A visual folder target (`Folder` with `interactive`)
 
 **When not to use**
 
-- Plain text or password fields — use [Input](https://avaraui.com/docs/reactjs/input)
+- Plain text fields: use [Input](https://avaraui.com/docs/reactjs/input)
 
 **Agent notes**
 
-- `Dropzone` and `UploadItem` install via the `upload` registry item (`@/components/custom/blocks/UploadBlock`); `InputBlock` via `input`; `Folder` via `folder`
-- `maxSize` is specified in megabytes and only changes the helper text; validate size (and dropped file types) yourself in `onFilesDrop`
+- Install `upload` for `Dropzone` and `UploadItem` (`@/components/custom/blocks/UploadBlock`); `folder` for the folder target
+- `maxSize` is in megabytes and only changes the helper text; validate size and type yourself in `onFilesDrop`
 - The components do not upload: create each `FileUploadState` (`id`, `file`, `progress`, `status`, optional `timeLeft`, `errorMessage`, `previewUrl`) and update `progress` and `status` as your request runs
-- `UploadItem` shows a Retry button for `"error"` and `"paused"` rows when `onRetry` is passed; nothing in it pauses an upload
-- `Folder` has a GSAP build (`folder`) and a Motion build (`folder-motion`); install one
+- `UploadItem` shows Retry on `"error"` rows when `onRetry` is passed, and calls `onRemove(id)` after its exit has played, so remove the row from state there
+- The dropzone is focusable: Enter or Space opens the file picker
+- Honours `prefers-reduced-motion`
 
-**Ask before you pick.** This page has 3 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+**Ask before you pick.** This page has 5 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
 
-All 3 options as live previews: https://avaraui.com/view/file-upload
+All 5 options as live previews: https://avaraui.com/view/file-upload
 
-**When to use it.** Ways to let a visitor attach files. Three designs: a full dropzone with per-file progress, a plain file field with previews inside a form, and a folder you drop files onto.
+**When to use it.** Ways to let a visitor attach files: a dropzone card, an upload queue with per-file progress, a one-line row, a single image picker, and a folder you drop files onto.
 
 **Gotchas:**
 
-- `input` and `folder` are general components used for much more than uploads. Install the one that matches the chosen design and set its props from the index.
+- The dropzone designs and the queue are one `upload` item: install it once and set `variant` on `Dropzone`.
+- `folder` is a general component used for much more than uploads. Install it for the folder design.
 
-### The 3 variants
+### The 5 variants
 
-1. **Dropzone with upload states** (`dropzone`): A drag-and-drop zone with a row per file: progress, pause, retry, time remaining and success or error states.
-   - Live: https://avaraui.com/view/file-upload/dropzone
-   - Best for: multi-file uploads where users need to watch each file land
-   - Avoid if: you only need to attach one file to a form
-   - Traits: drag feedback, per-file progress, retry, size limit in megabytes
+1. **Dropzone card** (`tray`): A card with fanned file chips that lift when you hover or drag a file over it.
+   - Live: https://avaraui.com/view/file-upload/tray
+   - Best for: a main upload area on a page or in a dialog
+   - Avoid if: you only need a single image
+   - Traits: fanned chips, drag feedback, browse button
    - Install: `npx shadcn@latest add @avara-ui/upload`
+   - Set these props: `{"variant":"tray"}`
    - Docs: https://avaraui.com/docs/nextjs/file-upload#dropzone
-2. **File input with previews** (`file-input`): The Input block in file mode: a drag-and-drop field with previews and removal, built to sit inside a form.
-   - Live: https://avaraui.com/view/file-upload/file-input
-   - Best for: a form that just needs files attached
-   - Avoid if: users need to see progress and retry for each file
-   - Traits: inside a form, previews, removal, returns native File[]
-   - Install: `npx shadcn@latest add @avara-ui/input`
-   - Set these props: `{"inputType":"file"}`
-   - Docs: https://avaraui.com/docs/nextjs/file-upload#simple-file-input
-3. **Folder drop target** (`folder-drop`): A tactile frosted-glass folder that takes dropped or picked files; each file becomes a card with its own progress bar.
+2. **One-line row** (`inline`): A single row with an icon, text and a browse button, for forms and settings.
+   - Live: https://avaraui.com/view/file-upload/inline
+   - Best for: attaching files inside a form
+   - Avoid if: you want a big drop area
+   - Traits: one line, drag feedback
+   - Install: `npx shadcn@latest add @avara-ui/upload`
+   - Set these props: `{"variant":"inline"}`
+   - Docs: https://avaraui.com/docs/nextjs/file-upload#inline
+3. **Single image** (`photo`): One image: drop it and it previews with Replace and Remove.
+   - Live: https://avaraui.com/view/file-upload/photo
+   - Best for: an avatar or cover image field
+   - Avoid if: you accept many files
+   - Traits: one file, preview, replace and remove
+   - Install: `npx shadcn@latest add @avara-ui/upload`
+   - Set these props: `{"variant":"photo"}`
+   - Docs: https://avaraui.com/docs/nextjs/file-upload#photo
+4. **Upload queue** (`queue`): A dropzone with a row per file: progress, time left, retry and remove, with rows that make room as they come and go.
+   - Live: https://avaraui.com/view/file-upload/queue
+   - Best for: multi-file uploads where users watch each file land
+   - Avoid if: you only need to attach one file
+   - Traits: per-file progress, retry, remove, rows animate in and out
+   - Install: `npx shadcn@latest add @avara-ui/upload`
+   - Docs: https://avaraui.com/docs/nextjs/file-upload#upload-queue
+5. **Folder drop target** (`folder-drop`): A tactile folder that takes dropped or picked files; each file becomes a card with its own progress bar.
    - Live: https://avaraui.com/view/file-upload/folder-drop
    - Best for: galleries and file groups where a folder metaphor fits
    - Avoid if: you want a plain form field
-   - Traits: folder metaphor, cards per file, progress bar, follows the theme colour
+   - Traits: folder metaphor, cards per file, progress bar
    - Install: `npx shadcn@latest add @avara-ui/folder`
    - Docs: https://avaraui.com/docs/nextjs/file-upload#folder-drop-target
 
 ## Props Reference
 
-| Component / Interface | Prop | Type | Default | Description |
+| Component | Prop | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `Dropzone` | `onFilesDrop` | `(files: File[]) => void` | Required | Callback function triggered when the user drops files into the zone or selects them via the native file browser. Receives every file as dropped, with no filtering. |
-| `Dropzone` | `maxSize` | `number` | `50` | File size in Megabytes (MB) shown in the helper text ("up to 50 MB"). It is display only; the component does not reject larger files. |
-| `Dropzone` | `accept` | `string` | `undefined` | Native HTML input accept string restricting the types offered by the browse dialog (e.g., `"image/*,application/pdf"`). Files dropped onto the zone are not filtered by it. |
-| `UploadItem` | `item` | `FileUploadState` | Required | The data object tracking the specific file's progress, status, and metadata. |
-| `UploadItem` | `onRetry` | `(id: string) => void` | `undefined` | Callback fired when the user clicks the inline "Retry" button after a file fails to upload. |
-| `UploadItem` | `onRemove` | `(id: string) => void` | `undefined` | Callback fired when the user clicks the "X" button to cancel an upload or clear a completed file from the queue. |
-| `FileUploadState` | `status` | `"idle" \| "uploading" \| "paused" \| "error" \| "success"` | Required | The core state machine parameter that drives the UI colors, icons, and messaging for the specific upload item. |
-| `InputBlock` | `type` | `"file"` | `"text"` | Switches the Input block into the drag-and-drop zone shown in the simple file input example. |
-| `InputBlock` | `onFilesChange` | `(files: File[]) => void` | `undefined` | Fired when files are dropped, selected, or removed, with the current native `File[]`. |
-| `InputBlock` | `multiple` / `accept` | `boolean` / `string` | `false` / `undefined` | Allow several files, and restrict types with the standard HTML accept string (e.g. `"image/*"`). |
-| `FileUploadState` | `previewUrl` | `string` | `undefined` | Optional local Blob URL used to render instant client-side image thumbnails before the upload completes. |
+| `Dropzone` | `onFilesDrop` | `(files: File[]) => void` | Required | Called with the dropped or picked files, unfiltered. |
+| `Dropzone` | `variant` | `<code>"tray" \| "inline" \| "photo"` | `"tray"` | The design. `photo` takes one image and previews it. |
+| `Dropzone` | `maxSize` | `number` | `50` | Megabytes shown in the helper text. Display only. |
+| `Dropzone` | `accept` | `string` | - | Native accept string for the file picker. Dropped files are not filtered by it. |
+| `Dropzone` | `multiple` | `boolean` | `true` | More than one file. `false` for `photo`. |
+| `Dropzone` | `heading / hint` | `string` | - | Replace the heading and the helper line. |
+| `Dropzone` | `onClear` | `() => void` | - | Photo only: the preview was removed. |
+| `Dropzone` | `items` | `FileUploadState[]` | - | Tray and inline: your uploads, listed under the card as progress rows. Pair with `onItemRetry` and `onItemRemove`. |
+| `Dropzone` | `showFiles` | `boolean` | `true` | Tray and inline: list the picked files under the card. Turn off to render your own list. |
+| `Dropzone` | `onFileRemove` | `(file: File) => void` | - | Tray and inline: a file was removed from the list. |
+| `UploadItem` | `item` | `FileUploadState` | Required | `id`, `file`, `progress` (0 to 100), `status`, and optional `timeLeft`, `errorMessage`, `previewUrl`. |
+| `UploadItem` | `onRetry` | `(id: string) => void` | - | Shows a retry button on error rows. |
+| `UploadItem` | `onRemove` | `(id: string) => void` | - | Called after the row has left. |
 
 ## Works with other components
 
-- Pair `Dropzone` + `UploadItem` inside [Form](https://avaraui.com/docs/reactjs/form) or [Dialog](https://avaraui.com/docs/reactjs/dialog) upload modals.
-- See [Input](https://avaraui.com/docs/reactjs/input) for `InputBlock` text/password modes and [Folder](https://avaraui.com/docs/reactjs/folder) for standalone animated folder cards.
+- Wrap the queue in a [Card](https://avaraui.com/docs/reactjs/card) or a [Dialog](https://avaraui.com/docs/reactjs/dialog) for an import flow.
+- Use the `photo` variant inside [Form](https://avaraui.com/docs/reactjs/form) for an avatar or cover field.
+- Show overall progress beside the queue with [Counter](https://avaraui.com/docs/reactjs/counter) (`circular`).
 
-## Does Dropzone upload files or check their size and type?
+## Does the Dropzone upload files?
 
-No. `Dropzone` only collects files and calls `onFilesDrop` with a `File[]`. `accept` goes to the native file input and filters the browse dialog, but dropped files are not filtered. `maxSize` only changes the "up to N MB" helper text, so check `file.size` and `file.type` yourself.
+No. It hands the files to `onFilesDrop`. You send them to your storage, then update each row's `progress` and `status` so `UploadItem` reflects it.
 
-## How do I handle failed uploads and retries?
+## How do I limit file types and size?
 
-Set an item's `status` to `"error"` and, if you like, an `errorMessage` (the row shows "Connection lost" otherwise). When you pass `onRetry` to `UploadItem`, a Retry button appears on `"error"` and `"paused"` rows and calls `onRetry(id)` for that file only, leaving other rows alone.
+Pass `accept` for the file picker and check `file.type` and `file.size` in `onFilesDrop`, because dropped files bypass `accept`. `maxSize` only prints the limit in the helper text.
 
-## How do I show progress and time remaining on an UploadItem?
+## How do I show progress, errors and retries?
 
-Keep a `FileUploadState[]` in state and update each item's `progress` (0 to 100) from your upload request. The bar tweens to the new value. `timeLeft` is in seconds and renders as "12s left" or "1m 5s left"; leave it unset to see "Calculating...". `previewUrl` adds an image thumbnail.
+Render an `UploadItem` per file with its `status`: `uploading` fills the bar, `success` turns it green with a tick and `error` turns it red with your `errorMessage` and a Retry button when `onRetry` is set.
 
-## Should I use Dropzone, InputBlock type="file" or Folder?
+## Can I use it for a single image like an avatar?
 
-Use `Dropzone` plus `UploadItem` (`upload`) when you need a per-file queue with progress. Use `InputBlock` with `type="file"` (`input`) for a form field that reports `File[]` through `onFilesChange`. Use `Folder` with `interactive` (`folder`) as a playful drop target. `Dropzone` always accepts several files; `InputBlock` needs `multiple`.
+Yes. `variant="photo"` accepts one file, previews it and offers Replace and Remove. Remove calls `onClear` and frees the preview URL.
 
-## Can keyboard users open the file picker?
+## Is the Dropzone keyboard accessible?
 
-Not by default. `Dropzone` and the `InputBlock` file zone are plain `div` elements with click handlers, without `tabIndex` or a role. For `Dropzone`, pass `tabIndex={0}`, `role="button"` and an `onKeyDown` that calls `e.currentTarget.click()` on Enter. An `interactive` `Folder` is focusable but has no key handler to open the picker.
-
-## How do I change the colours of the upload components?
-
-They use theme tokens, so a Themes preset restyles them. The `Dropzone` drag highlight and the `UploadItem` progress bar use `--primary`, while error rows use rose and success rows use emerald. `Dropzone` takes `className`, `Folder` takes `color`, and you can edit the installed file for anything else.
+Yes. It is a focusable button: Enter or Space opens the file picker, and every action in an `UploadItem` is a labelled button with a visible focus ring.
 
 ---
 

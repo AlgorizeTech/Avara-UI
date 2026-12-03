@@ -110,7 +110,7 @@ export default function LiquidGlassCalendar() {
 
 **How it is built.** It is a client component built on `react-day-picker`. Events live in its own state, seeded once from `mockEvents`, and nothing is saved or sent anywhere. The `color` prop themes the active accents, and the root copies the `dark` class from the page.
 
-**When to use it.** Use `CalendarDashboard` for a full event-management view or a scheduling demo. For form date fields, use [Date Picker](https://avaraui.com/docs/nextjs/date-picker) or [Range Date Picker](https://avaraui.com/docs/nextjs/range-date-picker).
+**When to use it.** Use `CalendarDashboard` for a full event-management view or a scheduling demo. For form date fields, use [Date Picker](https://avaraui.com/docs/nextjs/date-picker) or [Date Range Picker](https://avaraui.com/docs/nextjs/date-range-picker).
 
 ## For AI agents
 
@@ -121,7 +121,7 @@ export default function LiquidGlassCalendar() {
 **When not to use**
 
 - Single date form inputs — use [Date Picker](https://avaraui.com/docs/nextjs/date-picker)
-- Date range booking pickers — use [Range Date Picker](https://avaraui.com/docs/nextjs/range-date-picker)
+- Date range booking pickers — use [Date Range Picker](https://avaraui.com/docs/nextjs/date-range-picker)
 
 **Agent notes**
 

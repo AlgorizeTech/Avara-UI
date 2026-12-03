@@ -14,7 +14,7 @@ import { Terminal } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { AvatarStack, type StackAvatar } from "./AvatarStackBlock";
 import { CopyButton } from "./CopyButtonBlock";
-import { HalfStars } from "./HalfStarsBlock";
+import { StarRating } from "./StarRatingBlock";
 import { ImageWall, type ImageWallProps, type WallItem } from "./ImageWallBlock";
 import { TextAnimation } from "./TextAnimationBlock";
 
@@ -626,7 +626,7 @@ export const ComponentWall = forwardRef<HTMLElement, ComponentWallProps>(
             <div className={cn("flex flex-col gap-1 sm:border-l sm:border-border sm:pl-5", centered && "items-center sm:items-start sm:text-left")}>
               {typeof trust.rating === "number" && (
                 <div className="flex items-center gap-2">
-                  <HalfStars rating={trust.rating} size={15} showText={false} />
+                  <StarRating rating={trust.rating} size={15} showText={false} />
                   <span className="text-sm font-semibold tabular-nums leading-none text-foreground">{trust.rating.toFixed(1)}</span>
                 </div>
               )}

@@ -8,231 +8,129 @@ import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 
 # Shadcn File Upload
 
-A file upload suite featuring a drag-and-drop `Dropzone` + `UploadItem` queue, `InputBlock` file mode, and an interactive `Folder` drop target.
+A file upload suite: a drag-and-drop dropzone in three designs, an upload queue with progress and retry, and a folder drop target.
 
-export const usageDropzone = `"use client";
+export const usageTray = `import { Dropzone } from "@/components/custom/blocks/UploadBlock";
 
+export default function UploadCard() {
+  return (
+    <Dropzone
+      accept="image/*,application/pdf"
+      maxSize={50}
+      onFilesDrop={(files) => console.log(files)}
+    />
+  );
+}`;
+
+export const usageInline = `import { Dropzone } from "@/components/custom/blocks/UploadBlock";
+
+export default function AttachRow() {
+  // A single row for forms and settings pages.
+  return <Dropzone variant="inline" onFilesDrop={(files) => console.log(files)} />;
+}`;
+
+export const usagePhoto = `import { Dropzone } from "@/components/custom/blocks/UploadBlock";
+
+export default function CoverImage() {
+  // One image. It previews the pick and offers Replace and Remove.
+  return (
+    <Dropzone
+      variant="photo"
+      accept="image/*"
+      maxSize={10}
+      onFilesDrop={([file]) => console.log(file)}
+      onClear={() => console.log("removed")}
+    />
+  );
+}`;
+
+export const usageQueue = `"use client";
+
+import { useState } from "react";
 import {
   Dropzone,
   UploadItem,
   type FileUploadState,
 } from "@/components/custom/blocks/UploadBlock";
-import { useState } from "react";
 
-// Rows fade up in; a removed row fades up out and closes its gap, so the
-// rows under it slide up. \`animationend\` then drops it from state.
-const queueCss = \`
-.upload-row { display: grid; grid-template-rows: 1fr; margin-top: 8px;
-  animation: upload-row-in 0.3s cubic-bezier(0, 0, 0.58, 1) backwards; }
-.upload-row > * { min-height: 0; }
-.upload-row[data-leaving] { animation: upload-row-out 0.3s cubic-bezier(0, 0, 0.58, 1) forwards; }
-@keyframes upload-row-in { from { opacity: 0; transform: translateY(20px); } }
-@keyframes upload-row-out {
-  to { opacity: 0; transform: translateY(-20px); grid-template-rows: 0fr; margin-top: 0; }
-}
-\`;
-
-export default function FileUploader() {
+export default function UploadQueue() {
   const [files, setFiles] = useState<FileUploadState[]>([]);
-  const [leaving, setLeaving] = useState<string[]>([]);
 
-  const handleFilesDrop = (droppedFiles: File[]) => {
-    const newItems: FileUploadState[] = droppedFiles.map((file) => ({
-      id: Math.random().toString(36).substring(7),
+  const add = (dropped: File[]) => {
+    const rows = dropped.map((file) => ({
+      id: crypto.randomUUID(),
       file,
-      progress: 100,
-      status: "success",
-      previewUrl: file.type.startsWith("image/")
-        ? URL.createObjectURL(file)
-        : undefined,
+      progress: 0,
+      status: "uploading" as const,
     }));
-    setFiles((prev) => [...newItems, ...prev]);
-  };
-
-  const handleRemove = (id: string) => {
-    setLeaving((prev) => [...prev, id]);
-  };
-
-  const handleGone = (id: string) => {
-    setFiles((prev) => prev.filter((f) => f.id !== id));
-    setLeaving((prev) => prev.filter((l) => l !== id));
+    setFiles((list) => [...rows, ...list]);
+    // Start your own request per row, then update its progress and status:
+    // setFiles((list) => list.map((f) => (f.id === id ? { ...f, progress: 60 } : f)));
   };
 
   return (
-    <div className="w-full max-w-md flex flex-col gap-6 mx-auto">
-      <Dropzone
-        onFilesDrop={handleFilesDrop}
-        accept="image/*,application/pdf"
-        maxSize={5}
-      />
-
-      {files.length > 0 && (
-        <div className="flex flex-col">
-          <style>{queueCss}</style>
-          <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-muted-foreground px-1">
-            <span>Uploaded Files ({files.length - leaving.length})</span>
-          </div>
-
-          {files.map((item) => (
-            <div
-              key={item.id}
-              className="upload-row"
-              data-leaving={leaving.includes(item.id) || undefined}
-              onAnimationEnd={(e) => {
-                if (e.target === e.currentTarget && leaving.includes(item.id)) handleGone(item.id);
-              }}
-            >
-              <div>
-                <UploadItem item={item} onRemove={handleRemove} />
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
+    <div className="flex flex-col gap-4">
+      <Dropzone variant="inline" onFilesDrop={add} />
+      <div className="flex flex-col">
+        {files.map((item) => (
+          <UploadItem
+            key={item.id}
+            item={item}
+            onRetry={(id) => console.log("retry", id)}
+            // Fires after the row has played its exit.
+            onRemove={(id) => setFiles((list) => list.filter((f) => f.id !== id))}
+          />
+        ))}
+      </div>
     </div>
   );
 }`;
 
-export const usageStates = `"use client";
-
-import {
-  UploadItem,
-  type FileUploadState,
-} from "@/components/custom/blocks/UploadBlock";
-
-// status is the state machine that drives every colour, icon and action
-// on the row. progress/timeLeft/errorMessage come along for the ride.
-const queue: FileUploadState[] = [
-  {
-    id: "1",
-    file: new File([], "quarterly-report.pdf", { type: "application/pdf" }),
-    progress: 42,
-    status: "uploading",
-    timeLeft: 12,
-  },
-  {
-    id: "2",
-    file: new File([], "product-shot.png", { type: "image/png" }),
-    progress: 66,
-    status: "paused",
-  },
-  {
-    id: "3",
-    file: new File([], "launch-teaser.mp4", { type: "video/mp4" }),
-    progress: 89,
-    status: "error",
-    errorMessage: "Connection lost",
-  },
-  {
-    id: "4",
-    file: new File([], "brand-guidelines.pdf", { type: "application/pdf" }),
-    progress: 100,
-    status: "success",
-    timeLeft: 0,
-  },
-];
-
-export default function UploadStates() {
-  return (
-    <div className="flex flex-col gap-3">
-      {queue.map((item) => (
-        <UploadItem
-          key={item.id}
-          item={item}
-          onRetry={() => {}}
-          onRemove={() => {}}
-        />
-      ))}
-    </div>
-  );
-}`;
-
-<ExampleShowcase minHeight={290}
+<ExampleShowcase minHeight={360}
   headingLevel={2}
   name="upload"
-  colorControl={false}
+  colorControl
   columns={1}
   installation={<Installation name="upload" usage="below" />}
   examples={[
     {
       title: "Dropzone",
+      ground: "stone",
+      description: "A card with fanned file chips that lift when you hover or drag a file over it.",
       propNotes: [
-        {
-          lead: "Use",
-          prop: "accept",
-          effect:
-            "with a native input accept string such as `\"image/*,application/pdf\"` to restrict types.",
-        },
-        {
-          prop: "maxSize",
-          value: '{50}',
-          effect:
-            "is the limit in **megabytes**, and is echoed in the helper text automatically.",
-        },
+        { prop: "accept", effect: "is a native accept string such as `\"image/*,application/pdf\"`." },
+        { prop: "maxSize", value: '{50}', effect: "is in megabytes and only changes the helper text." },
       ],
-      props: { layout: "dropzone" },
-      usage: usageDropzone,
+      props: { variant: "tray" },
+      usage: usageTray,
       code: extractCode("src/components/custom/blocks/UploadBlock.tsx"),
     },
     {
-      title: "Upload states",
+      title: "Upload queue",
+      ground: "stone",
+      description: "Drop a file and it joins the list, with progress, retry and remove. Rows make room as they arrive and leave.",
       propNotes: [
-        {
-          prop: "status",
-          effect: "drives the whole row: `idle`, `uploading`, `paused`, `error` and `success` each pick their own colours, icon and messaging.",
-        },
+        { prop: "UploadItem", effect: "shows one `FileUploadState`. You run the request and feed `progress` and `status` back in." },
+        { prop: "onRemove", effect: "fires after the row has finished its exit." },
       ],
-      props: { showAll: "states" },
-      usage: usageStates,
+      props: { variant: "queue" },
+      usage: usageQueue,
     },
-  ]}
-/>
-
-export const usageFileInput = `"use client";
-
-import { InputBlock } from "@/components/custom/blocks/InputBlock";
-
-export default function FileUploadInput() {
-  // type="file" turns the Input block into a drag-and-drop zone with
-  // previews, sizes and remove buttons — no queue state to manage.
-  return (
-    <InputBlock
-      type="file"
-      multiple
-      accept="image/*"
-      label="Upload Portfolio"
-      helperText="Attach your files here."
-      onFilesChange={(files) => console.log("Uploaded files:", files)}
-    />
-  );
-}`;
-
-<ExampleShowcase
-  name="input"
-  colorControl={false}
-  colorLabel="Active Color"
-  columns={1}
-  installation={<Installation name="input" usage="below" />}
-  examples={[
     {
-      title: "Simple file input",
-      description: "For a form that just needs files attached: the `Input` block in file mode, with previews and removal built in.",
-      propNotes: [
-        {
-          lead: "Set",
-          prop: "type",
-          value: '"file"',
-          effect: "on `InputBlock` to turn the field into a drag-and-drop zone with previews.",
-        },
-        {
-          prop: "onFilesChange",
-          effect: "returns native `File[]` on drop, selection and removal.",
-        },
-      ],
-      props: { inputType: "file", isMultiple: true, isImageOnly: true },
-      usage: usageFileInput,
-      code: extractCode("src/components/custom/blocks/InputBlock.tsx"),
-      minHeight: 290,
+      title: "Inline",
+      ground: "stone",
+      description: "A single row for forms and settings pages.",
+      propNotes: [{ prop: "variant", value: '"inline"', effect: "keeps the same drop and browse behaviour in one line." }],
+      props: { variant: "inline" },
+      usage: usageInline,
+    },
+    {
+      title: "Photo",
+      ground: "stone",
+      description: "One image: drop it and it previews with Replace and Remove.",
+      propNotes: [{ prop: "onClear", effect: "fires when the preview is removed." }],
+      props: { variant: "photo" },
+      usage: usagePhoto,
     },
   ]}
 />
@@ -317,11 +215,11 @@ export default function DropZone() {
 
 ## About Shadcn File Upload
 
-**What it is.** Three composable file-upload surfaces: the `Dropzone` + `UploadItem` upload queue (`upload`), `InputBlock type="file"` for simple forms (`input`), and an interactive `Folder` drop target (`folder`).
+**What it is.** `Dropzone` and `UploadItem` make up an upload flow: a drop target in three designs (`tray`, `inline`, `photo`) and a row per file with progress, retry and remove. The `Folder` block below is a playful drop target too.
 
-**How it is built.** `Dropzone` hands the dropped or picked files to `onFilesDrop` as a `File[]`, and each `UploadItem` renders a row for one `FileUploadState` in its `idle`, `uploading`, `paused`, `error` or `success` state. None of these components uploads anything or checks file size: you run the request and feed `progress` back in. `accept` is passed to the native file input, and `maxSize` only changes the helper text.
+**How it is built.** React and the Web Animations API, no animation library. The dropzone hands files to `onFilesDrop` as a `File[]`; it does not upload anything or check sizes. Each `UploadItem` renders one `FileUploadState` (`idle`, `uploading`, `paused`, `error` or `success`), and its colour, note and icon follow the status. Files drop and pick with the keyboard too.
 
-**When to use it.** Use `Dropzone` + `UploadItem` when uploads need per-file progress, retry, or thumbnails; use `InputBlock type="file"` for simple form attachments; use `Folder` for playful drag-and-drop targets.
+**When to use it.** Attachments, media libraries, avatar and cover pickers, and any form that takes files.
 
 ## For AI agents
 
@@ -329,20 +227,21 @@ export default function DropZone() {
 
 **When to use**
 
-- Multi-file upload queues with per-file progress, thumbnails, and retry (`Dropzone` + `UploadItem` from `UploadBlock`)
-- Simple form file attachments (`InputBlock` with `type="file"`) or visual folder dropzones (`Folder` with `interactive`)
+- A drop target with a per-file queue (`Dropzone` + `UploadItem`), a one-line attach row (`inline`) or a single image picker (`photo`)
+- A visual folder target (`Folder` with `interactive`)
 
 **When not to use**
 
-- Plain text or password fields — use <DocLink to="input">Input</DocLink>
+- Plain text fields: use <DocLink to="input">Input</DocLink>
 
 **Agent notes**
 
-- `Dropzone` and `UploadItem` install via the `upload` registry item (`@/components/custom/blocks/UploadBlock`); `InputBlock` via `input`; `Folder` via `folder`
-- `maxSize` is specified in megabytes and only changes the helper text; validate size (and dropped file types) yourself in `onFilesDrop`
+- Install `upload` for `Dropzone` and `UploadItem` (`@/components/custom/blocks/UploadBlock`); `folder` for the folder target
+- `maxSize` is in megabytes and only changes the helper text; validate size and type yourself in `onFilesDrop`
 - The components do not upload: create each `FileUploadState` (`id`, `file`, `progress`, `status`, optional `timeLeft`, `errorMessage`, `previewUrl`) and update `progress` and `status` as your request runs
-- `UploadItem` shows a Retry button for `"error"` and `"paused"` rows when `onRetry` is passed; nothing in it pauses an upload
-- `Folder` has a GSAP build (`folder`) and a Motion build (`folder-motion`); install one
+- `UploadItem` shows Retry on `"error"` rows when `onRetry` is passed, and calls `onRemove(id)` after its exit has played, so remove the row from state there
+- The dropzone is focusable: Enter or Space opens the file picker
+- Honours `prefers-reduced-motion`
 
 </AgentBrief>
 
@@ -351,247 +250,51 @@ export default function DropZone() {
 <div className="overflow-x-auto mb-8">
   <table>
     <thead>
-      <tr>
-        <th>Component / Interface</th>
-        <th>Prop</th>
-        <th>Type</th>
-        <th>Default</th>
-        <th>Description</th>
-      </tr>
+      <tr><th>Component</th><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr>
     </thead>
     <tbody>
-      <tr>
-        <td>
-          <code>Dropzone</code>
-        </td>
-        <td>
-          <code>onFilesDrop</code>
-        </td>
-        <td>
-          <code>(files: File[]) =&gt; void</code>
-        </td>
-        <td>
-          <strong>Required</strong>
-        </td>
-        <td>
-          Callback function triggered when the user drops files into the zone or
-          selects them via the native file browser. Receives every file as
-          dropped, with no filtering.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>Dropzone</code>
-        </td>
-        <td>
-          <code>maxSize</code>
-        </td>
-        <td>
-          <code>number</code>
-        </td>
-        <td>
-          <code>50</code>
-        </td>
-        <td>
-          File size in Megabytes (MB) shown in the helper text ("up to 50 MB"). It
-          is display only; the component does not reject larger files.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>Dropzone</code>
-        </td>
-        <td>
-          <code>accept</code>
-        </td>
-        <td>
-          <code>string</code>
-        </td>
-        <td>
-          <code>undefined</code>
-        </td>
-        <td>
-          Native HTML input accept string restricting the types offered by the
-          browse dialog (e.g., <code>"image/*,application/pdf"</code>). Files
-          dropped onto the zone are not filtered by it.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>UploadItem</code>
-        </td>
-        <td>
-          <code>item</code>
-        </td>
-        <td>
-          <code>FileUploadState</code>
-        </td>
-        <td>
-          <strong>Required</strong>
-        </td>
-        <td>
-          The data object tracking the specific file's progress, status, and
-          metadata.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>UploadItem</code>
-        </td>
-        <td>
-          <code>onRetry</code>
-        </td>
-        <td>
-          <code>(id: string) =&gt; void</code>
-        </td>
-        <td>
-          <code>undefined</code>
-        </td>
-        <td>
-          Callback fired when the user clicks the inline "Retry" button after a
-          file fails to upload.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>UploadItem</code>
-        </td>
-        <td>
-          <code>onRemove</code>
-        </td>
-        <td>
-          <code>(id: string) =&gt; void</code>
-        </td>
-        <td>
-          <code>undefined</code>
-        </td>
-        <td>
-          Callback fired when the user clicks the "X" button to cancel an upload
-          or clear a completed file from the queue.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>FileUploadState</code>
-        </td>
-        <td>
-          <code>status</code>
-        </td>
-        <td>
-          <code>"idle" | "uploading" | "paused" | "error" | "success"</code>
-        </td>
-        <td>
-          <strong>Required</strong>
-        </td>
-        <td>
-          The core state machine parameter that drives the UI colors, icons, and
-          messaging for the specific upload item.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>InputBlock</code>
-        </td>
-        <td>
-          <code>type</code>
-        </td>
-        <td>
-          <code>"file"</code>
-        </td>
-        <td>
-          <code>"text"</code>
-        </td>
-        <td>
-          Switches the Input block into the drag-and-drop zone shown in the
-          simple file input example.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>InputBlock</code>
-        </td>
-        <td>
-          <code>onFilesChange</code>
-        </td>
-        <td>
-          <code>(files: File[]) =&gt; void</code>
-        </td>
-        <td>
-          <code>undefined</code>
-        </td>
-        <td>
-          Fired when files are dropped, selected, or removed, with the current
-          native <code>File[]</code>.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>InputBlock</code>
-        </td>
-        <td>
-          <code>multiple</code> / <code>accept</code>
-        </td>
-        <td>
-          <code>boolean</code> / <code>string</code>
-        </td>
-        <td>
-          <code>false</code> / <code>undefined</code>
-        </td>
-        <td>
-          Allow several files, and restrict types with the standard HTML accept
-          string (e.g. <code>"image/*"</code>).
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>FileUploadState</code>
-        </td>
-        <td>
-          <code>previewUrl</code>
-        </td>
-        <td>
-          <code>string</code>
-        </td>
-        <td>
-          <code>undefined</code>
-        </td>
-        <td>
-          Optional local Blob URL used to render instant client-side image
-          thumbnails before the upload completes.
-        </td>
-      </tr>
+      <tr><td><code>Dropzone</code></td><td><code>onFilesDrop</code></td><td><code>(files: File[]) =&gt; void</code></td><td><strong>Required</strong></td><td>Called with the dropped or picked files, unfiltered.</td></tr>
+      <tr><td><code>Dropzone</code></td><td><code>variant</code></td><td><code><code>"tray" | "inline" | "photo"</code></code></td><td><code>"tray"</code></td><td>The design. <code>photo</code> takes one image and previews it.</td></tr>
+      <tr><td><code>Dropzone</code></td><td><code>maxSize</code></td><td><code>number</code></td><td><code>50</code></td><td>Megabytes shown in the helper text. Display only.</td></tr>
+      <tr><td><code>Dropzone</code></td><td><code>accept</code></td><td><code>string</code></td><td>-</td><td>Native accept string for the file picker. Dropped files are not filtered by it.</td></tr>
+      <tr><td><code>Dropzone</code></td><td><code>multiple</code></td><td><code>boolean</code></td><td><code>true</code></td><td>More than one file. <code>false</code> for <code>photo</code>.</td></tr>
+      <tr><td><code>Dropzone</code></td><td><code>heading / hint</code></td><td><code>string</code></td><td>-</td><td>Replace the heading and the helper line.</td></tr>
+      <tr><td><code>Dropzone</code></td><td><code>onClear</code></td><td><code>() =&gt; void</code></td><td>-</td><td>Photo only: the preview was removed.</td></tr>
+      <tr><td><code>Dropzone</code></td><td><code>items</code></td><td><code>FileUploadState[]</code></td><td>-</td><td>Tray and inline: your uploads, listed under the card as progress rows. Pair with <code>onItemRetry</code> and <code>onItemRemove</code>.</td></tr>
+      <tr><td><code>Dropzone</code></td><td><code>showFiles</code></td><td><code>boolean</code></td><td><code>true</code></td><td>Tray and inline: list the picked files under the card. Turn off to render your own list.</td></tr>
+      <tr><td><code>Dropzone</code></td><td><code>onFileRemove</code></td><td><code>(file: File) =&gt; void</code></td><td>-</td><td>Tray and inline: a file was removed from the list.</td></tr>
+      <tr><td><code>UploadItem</code></td><td><code>item</code></td><td><code>FileUploadState</code></td><td><strong>Required</strong></td><td><code>id</code>, <code>file</code>, <code>progress</code> (0 to 100), <code>status</code>, and optional <code>timeLeft</code>, <code>errorMessage</code>, <code>previewUrl</code>.</td></tr>
+      <tr><td><code>UploadItem</code></td><td><code>onRetry</code></td><td><code>(id: string) =&gt; void</code></td><td>-</td><td>Shows a retry button on error rows.</td></tr>
+      <tr><td><code>UploadItem</code></td><td><code>onRemove</code></td><td><code>(id: string) =&gt; void</code></td><td>-</td><td>Called after the row has left.</td></tr>
     </tbody>
   </table>
 </div>
 
 ## Works with other components
 
-- Pair `Dropzone` + `UploadItem` inside <DocLink to="form">Form</DocLink> or <DocLink to="dialog">Dialog</DocLink> upload modals.
-- See <DocLink to="input">Input</DocLink> for `InputBlock` text/password modes and <DocLink to="folder">Folder</DocLink> for standalone animated folder cards.
+- Wrap the queue in a <DocLink to="card">Card</DocLink> or a <DocLink to="dialog">Dialog</DocLink> for an import flow.
+- Use the `photo` variant inside <DocLink to="form">Form</DocLink> for an avatar or cover field.
+- Show overall progress beside the queue with <DocLink to="counter">Counter</DocLink> (`circular`).
 
-## Does Dropzone upload files or check their size and type?
+## Does the Dropzone upload files?
 
-No. `Dropzone` only collects files and calls `onFilesDrop` with a `File[]`. `accept` goes to the native file input and filters the browse dialog, but dropped files are not filtered. `maxSize` only changes the "up to N MB" helper text, so check `file.size` and `file.type` yourself.
+No. It hands the files to `onFilesDrop`. You send them to your storage, then update each row's `progress` and `status` so `UploadItem` reflects it.
 
-## How do I handle failed uploads and retries?
+## How do I limit file types and size?
 
-Set an item's `status` to `"error"` and, if you like, an `errorMessage` (the row shows "Connection lost" otherwise). When you pass `onRetry` to `UploadItem`, a Retry button appears on `"error"` and `"paused"` rows and calls `onRetry(id)` for that file only, leaving other rows alone.
+Pass `accept` for the file picker and check `file.type` and `file.size` in `onFilesDrop`, because dropped files bypass `accept`. `maxSize` only prints the limit in the helper text.
 
-## How do I show progress and time remaining on an UploadItem?
+## How do I show progress, errors and retries?
 
-Keep a `FileUploadState[]` in state and update each item's `progress` (0 to 100) from your upload request. The bar tweens to the new value. `timeLeft` is in seconds and renders as "12s left" or "1m 5s left"; leave it unset to see "Calculating...". `previewUrl` adds an image thumbnail.
+Render an `UploadItem` per file with its `status`: `uploading` fills the bar, `success` turns it green with a tick and `error` turns it red with your `errorMessage` and a Retry button when `onRetry` is set.
 
-## Should I use Dropzone, InputBlock type="file" or Folder?
+## Can I use it for a single image like an avatar?
 
-Use `Dropzone` plus `UploadItem` (`upload`) when you need a per-file queue with progress. Use `InputBlock` with `type="file"` (`input`) for a form field that reports `File[]` through `onFilesChange`. Use `Folder` with `interactive` (`folder`) as a playful drop target. `Dropzone` always accepts several files; `InputBlock` needs `multiple`.
+Yes. `variant="photo"` accepts one file, previews it and offers Replace and Remove. Remove calls `onClear` and frees the preview URL.
 
-## Can keyboard users open the file picker?
+## Is the Dropzone keyboard accessible?
 
-Not by default. `Dropzone` and the `InputBlock` file zone are plain `div` elements with click handlers, without `tabIndex` or a role. For `Dropzone`, pass `tabIndex={0}`, `role="button"` and an `onKeyDown` that calls `e.currentTarget.click()` on Enter. An `interactive` `Folder` is focusable but has no key handler to open the picker.
-
-## How do I change the colours of the upload components?
-
-They use theme tokens, so a Themes preset restyles them. The `Dropzone` drag highlight and the `UploadItem` progress bar use `--primary`, while error rows use rose and success rows use emerald. `Dropzone` takes `className`, `Folder` takes `color`, and you can edit the installed file for anything else.
+Yes. It is a focusable button: Enter or Space opens the file picker, and every action in an `UploadItem` is a labelled button with a visible focus ring.
 
 <DocsJsonLd slug="file-upload" />
 <FaqJsonLd slug="file-upload" />
