@@ -123,6 +123,19 @@ function FacebookGlyph({ className }: { className?: string }) {
   );
 }
 
+function YouTubeGlyph({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9A28.4 28.4 0 0 0 2 12a28.4 28.4 0 0 0 .4 4.8 2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9A28.4 28.4 0 0 0 22 12a28.4 28.4 0 0 0-.4-4.8zM10 15.1V8.9l5.2 3.1-5.2 3.1z" />
+    </svg>
+  );
+}
+
 interface PartnerBrand {
   name: string;
   icon: React.ReactNode;
@@ -1225,6 +1238,368 @@ function AnimoraTestimonialSection({
   );
 }
 
+const FOOTER_LINK_COLUMNS = [
+  {
+    heading: "GENERAL",
+    links: ["Home", "About", "Services", "Project", "Testimonial"],
+  },
+  {
+    heading: "ABOUT",
+    links: ["Pricing", "Careers", "Discount"],
+  },
+  {
+    heading: "RESOURCES",
+    links: ["Free Content", "Glossary", "Tutorials"],
+  },
+];
+
+function AnimoraFooterSection({
+  isDark,
+  prefersReducedMotion,
+}: {
+  isDark: boolean;
+  prefersReducedMotion: boolean | null;
+}) {
+  const footerRef = useRef<HTMLElement>(null);
+  const isInView = useInView(footerRef, { once: true, amount: 0.15 });
+  const [email, setEmail] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email.trim()) return;
+    setSubmitted(true);
+    setEmail("");
+  };
+
+  const revealProps = (delay: number) =>
+    prefersReducedMotion
+      ? {}
+      : {
+          initial: { opacity: 0, y: 26 },
+          animate: isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 26 },
+          transition: {
+            duration: 0.92,
+            delay,
+            ease: [0.16, 1, 0.3, 1] as const,
+          },
+        };
+
+  return (
+    <footer
+      ref={footerRef}
+      aria-label="Site footer"
+      className={cn(
+        "relative z-20 w-full overflow-hidden rounded-[22px] @md:rounded-[28px] @4xl:rounded-[34px]",
+        "px-5 pt-10 pb-6 @md:px-8 @md:pt-14 @md:pb-8 @4xl:px-12 @4xl:pt-16 @4xl:pb-9 text-white",
+        isDark ? "bg-[#111316] border border-white/10" : "bg-[#060608]",
+      )}
+    >
+      {/* Top Row: Headline + Tilted Image Card + Email Input Left | 2x2 Contact Info Right */}
+      <div className="grid grid-cols-1 @3xl:grid-cols-12 gap-10 @3xl:gap-8 items-start">
+        {/* Left Side */}
+        <div className="@3xl:col-span-7">
+          <div className="relative flex items-start">
+            <motion.h2
+              initial={
+                prefersReducedMotion ? false : { x: -110, opacity: 0 }
+              }
+              animate={
+                prefersReducedMotion || isInView
+                  ? { x: 0, opacity: 1 }
+                  : { x: -110, opacity: 0 }
+              }
+              transition={{
+                duration: 1.45,
+                delay: prefersReducedMotion ? 0 : 0.1,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              className="relative z-10 m-0 text-[26px] @md:text-[31px] @3xl:text-[33px] @4xl:text-[37px] leading-[1.08] tracking-[-0.035em] font-normal text-white whitespace-nowrap"
+            >
+              Let&apos;s Create Something
+              <br />
+              Legendary.
+            </motion.h2>
+
+            {/* Stacked Tilted Image Accent */}
+            <div
+              aria-hidden="true"
+              className="relative z-20 hidden @sm:block shrink-0 mt-1 -ml-1.5 @md:-ml-2"
+            >
+              <motion.div
+                initial={
+                  prefersReducedMotion ? false : { scale: 0, opacity: 0 }
+                }
+                animate={
+                  prefersReducedMotion || isInView
+                    ? { scale: [0, 1.22, 0.89, 1], opacity: [0, 1, 1, 1] }
+                    : { scale: 0, opacity: 0 }
+                }
+                transition={{
+                  duration: 1.05,
+                  delay: prefersReducedMotion ? 0 : 0.08,
+                  times: [0, 0.35, 0.7, 1],
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="absolute inset-0 z-0"
+              >
+                <div className="h-full w-full -translate-x-4 translate-y-3 -rotate-[16deg] rounded-[14px] @md:rounded-[16px] bg-zinc-600/45 border border-white/10" />
+              </motion.div>
+
+              <motion.div
+                initial={
+                  prefersReducedMotion ? false : { scale: 0, opacity: 0 }
+                }
+                animate={
+                  prefersReducedMotion || isInView
+                    ? { scale: [0, 1.22, 0.89, 1], opacity: [0, 1, 1, 1] }
+                    : { scale: 0, opacity: 0 }
+                }
+                transition={{
+                  duration: 1.15,
+                  delay: prefersReducedMotion ? 0 : 0.3,
+                  times: [0, 0.35, 0.7, 1],
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="relative z-10"
+              >
+                <div className="relative h-[104px] w-[100px] @md:h-[124px] @md:w-[118px] rotate-[15deg] overflow-hidden rounded-[14px] @md:rounded-[16px] shadow-xl">
+                  <img
+                    src={ABOUT_SERVICE_IMAGE_2}
+                    alt=""
+                    loading="lazy"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+              </motion.div>
+            </div>
+          </div>
+
+          <motion.form
+            onSubmit={handleSubmit}
+            initial={prefersReducedMotion ? false : { x: -110, opacity: 0 }}
+            animate={
+              prefersReducedMotion || isInView
+                ? { x: 0, opacity: 1 }
+                : { x: -110, opacity: 0 }
+            }
+            transition={{
+              duration: 1.45,
+              delay: prefersReducedMotion ? 0 : 0.32,
+              ease: [0.16, 1, 0.3, 1],
+            }}
+            className="mt-8 @md:mt-10 max-w-[300px] border-b border-white/20 pb-2.5 flex items-center justify-between gap-3"
+          >
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                if (submitted) setSubmitted(false);
+              }}
+              placeholder={
+                submitted ? "Thanks! We'll be in touch." : "Send email to us"
+              }
+              aria-label="Send email to us"
+              className="w-full bg-transparent text-[12.5px] @md:text-[13px] text-white placeholder:text-zinc-500 focus:outline-none"
+            />
+            <button
+              type="submit"
+              aria-label="Submit email"
+              className="shrink-0 text-zinc-300 hover:text-white transition-colors"
+            >
+              <ArrowUpRight className="h-4 w-4" />
+            </button>
+          </motion.form>
+        </div>
+
+        {/* Right Side: 2x2 Contact Grid (aligned with RESOURCES right edge) */}
+        <div className="@3xl:col-span-5 grid grid-cols-2 gap-x-8 gap-y-8">
+          <div>
+            <motion.div
+              {...revealProps(0.08)}
+              className="text-[10px] font-medium tracking-[0.06em] uppercase text-zinc-500"
+            >
+              LOCATION
+            </motion.div>
+            <div className="mt-2 text-[12.5px] @md:text-[13.5px] leading-[1.45] text-zinc-200">
+              <motion.div {...revealProps(0.22)}>4517 Washington Ave.</motion.div>
+              <motion.div {...revealProps(0.36)}>Manchester, 39495</motion.div>
+            </div>
+          </div>
+
+          <div>
+            <motion.div
+              {...revealProps(0.08)}
+              className="text-[10px] font-medium tracking-[0.06em] uppercase text-zinc-500"
+            >
+              CALL US
+            </motion.div>
+            <motion.div
+              {...revealProps(0.22)}
+              className="mt-2 text-[12.5px] @md:text-[13.5px] leading-[1.45] text-zinc-200 tabular-nums"
+            >
+              + (201) 555-0124
+            </motion.div>
+          </div>
+
+          <div>
+            <motion.div
+              {...revealProps(0.48)}
+              className="text-[10px] font-medium tracking-[0.06em] uppercase text-zinc-500"
+            >
+              EMAIL
+            </motion.div>
+            <motion.div
+              {...revealProps(0.62)}
+              className="mt-2 text-[12.5px] @md:text-[13.5px] leading-[1.45] text-zinc-200"
+            >
+              hello@animora.com
+            </motion.div>
+          </div>
+
+          <div>
+            <motion.div
+              {...revealProps(0.48)}
+              className="text-[10px] font-medium tracking-[0.06em] uppercase text-zinc-500"
+            >
+              OPEN TIME
+            </motion.div>
+            <motion.div
+              {...revealProps(0.62)}
+              className="mt-2 text-[12.5px] @md:text-[13.5px] leading-[1.45] text-zinc-200 tabular-nums"
+            >
+              09.00am - 06.00pm
+            </motion.div>
+          </div>
+        </div>
+      </div>
+
+      {/* Divider */}
+      <div className="mt-10 @md:mt-14 border-t border-white/10" />
+
+      {/* Middle Row: 3 Navigation Columns + Social Icons */}
+      <div className="mt-8 @md:mt-10 grid grid-cols-2 @md:grid-cols-4 gap-8">
+        {FOOTER_LINK_COLUMNS.map((col) => (
+          <div key={col.heading}>
+            <motion.div
+              {...revealProps(0.16)}
+              className="text-[10px] font-medium tracking-[0.06em] uppercase text-zinc-500"
+            >
+              {col.heading}
+            </motion.div>
+            <ul className="mt-3.5 m-0 p-0 list-none space-y-2.5">
+              {col.links.map((link, linkIdx) => (
+                <motion.li key={link} {...revealProps(0.28 + linkIdx * 0.12)}>
+                  <a
+                    href={`#${link.toLowerCase().replace(/\s+/g, "-")}`}
+                    onClick={(e) => e.preventDefault()}
+                    className="text-[12.5px] @md:text-[13px] text-zinc-300 hover:text-white transition-colors"
+                  >
+                    {link}
+                  </a>
+                </motion.li>
+              ))}
+            </ul>
+          </div>
+        ))}
+
+        <div>
+          <motion.div
+            {...revealProps(0.16)}
+            className="text-[10px] font-medium tracking-[0.06em] uppercase text-zinc-500"
+          >
+            SOCIAL
+          </motion.div>
+          <motion.div
+            {...revealProps(0.28)}
+            className="mt-3.5 flex items-center gap-2.5"
+          >
+            <a
+              href="#instagram"
+              onClick={(e) => e.preventDefault()}
+              aria-label="Instagram"
+              className="h-9 w-9 rounded-full border border-white/15 bg-white/[0.02] flex items-center justify-center text-zinc-300 hover:bg-white hover:text-zinc-950 transition-colors"
+            >
+              <InstagramGlyph className="h-3.5 w-3.5" />
+            </a>
+            <a
+              href="#whatsapp"
+              onClick={(e) => e.preventDefault()}
+              aria-label="WhatsApp"
+              className="h-9 w-9 rounded-full border border-white/15 bg-white/[0.02] flex items-center justify-center text-zinc-300 hover:bg-white hover:text-zinc-950 transition-colors"
+            >
+              <WhatsAppGlyph className="h-3.5 w-3.5" />
+            </a>
+            <a
+              href="#facebook"
+              onClick={(e) => e.preventDefault()}
+              aria-label="Facebook"
+              className="h-9 w-9 rounded-full border border-white/15 bg-white/[0.02] flex items-center justify-center text-zinc-300 hover:bg-white hover:text-zinc-950 transition-colors"
+            >
+              <FacebookGlyph className="h-3.5 w-3.5" />
+            </a>
+            <a
+              href="#youtube"
+              onClick={(e) => e.preventDefault()}
+              aria-label="YouTube"
+              className="h-9 w-9 rounded-full border border-white/15 bg-white/[0.02] flex items-center justify-center text-zinc-300 hover:bg-white hover:text-zinc-950 transition-colors"
+            >
+              <YouTubeGlyph className="h-3.5 w-3.5" />
+            </a>
+          </motion.div>
+        </div>
+      </div>
+
+      {/* Giant Edge-to-Edge Marquee Wordmark */}
+      <div className="mt-3.5 @md:mt-7 -mx-5 @md:-mx-8 @4xl:-mx-12 overflow-x-hidden py-1 select-none">
+        {prefersReducedMotion ? (
+          <div className="px-5 text-[64px] @md:text-[104px] @3xl:text-[132px] @4xl:text-[152px] leading-[1.18] tracking-[-0.04em] font-normal text-white whitespace-nowrap">
+            Creative-Agency-Animora
+          </div>
+        ) : (
+          <motion.div
+            className="flex w-max will-change-transform"
+            animate={{ x: ["0%", "-50%"] }}
+            transition={{ duration: 90, repeat: Infinity, ease: "linear" }}
+          >
+            <span className="pr-10 text-[64px] @md:text-[104px] @3xl:text-[132px] @4xl:text-[152px] leading-[1.18] tracking-[-0.04em] font-normal text-white whitespace-nowrap">
+              Creative-Agency-Animora-Creative-Agency-Animora-
+            </span>
+            <span
+              aria-hidden="true"
+              className="pr-10 text-[64px] @md:text-[104px] @3xl:text-[132px] @4xl:text-[152px] leading-[1.18] tracking-[-0.04em] font-normal text-white whitespace-nowrap"
+            >
+              Creative-Agency-Animora-Creative-Agency-Animora-
+            </span>
+          </motion.div>
+        )}
+      </div>
+
+      {/* Bottom Legal Bar */}
+      <div className="mt-8 @md:mt-11 flex flex-col @md:flex-row items-center justify-between gap-3 text-[11px] text-zinc-400">
+        <div>© 2026 Animora, All rights reserved</div>
+        <div className="flex items-center gap-6">
+          <a
+            href="#terms"
+            onClick={(e) => e.preventDefault()}
+            className="hover:text-white transition-colors"
+          >
+            Terms &amp; Condition
+          </a>
+          <a
+            href="#privacy"
+            onClick={(e) => e.preventDefault()}
+            className="hover:text-white transition-colors"
+          >
+            Privacy Policy
+          </a>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
 function AnimoraExpandableDescription({
   text,
   isDark,
@@ -1830,6 +2205,12 @@ function AnimoraHeroPreview({
 
       {/* (04) TESTIMONIAL Section */}
       <AnimoraTestimonialSection
+        isDark={isDark}
+        prefersReducedMotion={prefersReducedMotion}
+      />
+
+      {/* Rounded Dark Footer */}
+      <AnimoraFooterSection
         isDark={isDark}
         prefersReducedMotion={prefersReducedMotion}
       />
