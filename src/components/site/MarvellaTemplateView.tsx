@@ -422,9 +422,6 @@ function MarvellaMomentsAndCategoriesSection({
   const isCategoriesInView = useInView(categoriesRef, { once: true, amount: 0.15 });
 
   const currentSlide = MARVELLA_MOMENTS_SLIDES[slideIdx];
-  const activeCategory =
-    MARVELLA_CATEGORY_ROWS.find((c) => c.id === activeCategoryId) ??
-    MARVELLA_CATEGORY_ROWS[1];
 
   const handleNextSlide = () => {
     setSlideIdx((prev) => (prev + 1) % MARVELLA_MOMENTS_SLIDES.length);
