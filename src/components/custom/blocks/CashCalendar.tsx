@@ -63,8 +63,7 @@ export type CashCalendarProps = {
   /** Treat this day as today. Pass it for stable server and test output. */
   today?: Date | string;
   /**
-   * Accent of the Add entry button, the entry form's buttons, the peak day and the summary card (a one-colour gradient). `"default"` is black in light mode and
-   * white in dark mode; any CSS colour (`"#6366f1"`) or docs picker swatch name restyles them, with
+   * Accent of the Add entry button, the entry form's buttons, the peak day and the summary card (a one-colour gradient). `"default"` is the theme's `--primary`; any CSS colour (`"#6366f1"`) or docs picker swatch name restyles them, with
    * legible text picked to match.
    */
   color?: string;
@@ -876,8 +875,8 @@ export function CashCalendar({
 
   const accent = resolveAccent(color);
   const buttonVars = {
-    "--cash-btn": accent ?? "var(--foreground)",
-    "--cash-btn-fg": accent ? accentForeground(accent) : "var(--background)",
+    "--cash-btn": accent ?? "var(--primary)",
+    "--cash-btn-fg": accent ? accentForeground(accent) : "var(--primary-foreground)",
   } as React.CSSProperties;
   const monthName = monthFmt.format(new Date(cursor.y, cursor.m, 1));
   const monthLabel = monthYearFmt.format(new Date(cursor.y, cursor.m, 1));

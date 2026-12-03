@@ -2,7 +2,7 @@ import React from "react";
 import { useTheme } from "next-themes";
 import { cn } from "@/lib/utils";
 import { THEME_PRESETS } from "@/lib/theme-presets";
-import { DEFAULT_THEME_ACCENT, toThemeAccent } from "@/lib/theme-accent";
+import { toThemeAccent } from "@/lib/theme-accent";
 import { resolveAccent } from "@/lib/accent";
 import { Cell, Shell } from "@/components/custom/color-picker";
 
@@ -112,6 +112,22 @@ export function ThemeColorPicker({
 			</Cell>
 			)}
 			{themes && (
+				<Cell row={0}>
+					<div className="flex items-center justify-between gap-2 px-1">
+						<span className="text-xs text-muted-foreground">
+							{isDefault(color) ? "Using the site theme" : "Applies to this page's previews only"}
+						</span>
+						<button
+							type="button"
+							disabled={isDefault(color)}
+							onClick={() => onChange("primary")}
+							className="rounded-full bg-muted/60 px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors cursor-pointer hover:text-foreground disabled:cursor-default disabled:opacity-40 disabled:hover:text-muted-foreground">
+							Reset
+						</button>
+					</div>
+				</Cell>
+			)}
+			{themes && (
 				<div className="grid max-h-72 grid-cols-3 gap-2 overflow-y-auto p-1">
 					{THEME_PRESETS.map((p, i) => {
 						const c = p.colors[mode];
@@ -122,7 +138,7 @@ export function ThemeColorPicker({
 								<button
 									type="button"
 									aria-pressed={selected}
-									onClick={() => onChange(selected ? DEFAULT_THEME_ACCENT : value)}
+									onClick={() => onChange(selected ? "primary" : value)}
 									style={{ background: c.background, color: c.foreground, borderColor: c.border }}
 									className={cn(
 										"flex w-full flex-col gap-3 rounded-2xl border p-3 text-left cursor-pointer transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md motion-reduce:transition-none",
