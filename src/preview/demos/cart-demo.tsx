@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import { useState } from "react";
 import {
   CartBlock,
   CartColor,
@@ -62,14 +62,6 @@ const initialCart: CartItem[] = [
   { ...products[1], quantity: 2 },
 ];
 
-// The picker on "Default" keeps the buttons black with white text, flipped in
-// dark mode. Picking a swatch recolours them, the same as Action Buttons.
-const MONO_STYLE = {
-  "--primary": "var(--foreground)",
-  "--primary-foreground": "var(--background)",
-  "--ring": "var(--foreground)",
-} as CSSProperties;
-
 export default function CartDemo({
   type = "drawer",
   color = "primary",
@@ -78,7 +70,6 @@ export default function CartDemo({
   color?: CartColor | string;
 }) {
   const [items, setItems] = useState<CartItem[]>(initialCart);
-  const isDefault = color === "primary" || color === "default";
 
   const addToCart = (product: Product) =>
     setItems((current) =>
@@ -92,7 +83,7 @@ export default function CartDemo({
   const cart = (
     <CartBlock
       type={type}
-      color={isDefault ? "default" : "primary"}
+      color="primary"
       items={items}
       onItemsChange={setItems}
     />
@@ -140,7 +131,7 @@ export default function CartDemo({
   );
 
   return (
-    <div className="w-full" style={isDefault ? MONO_STYLE : getButtonThemeStyle(color)}>
+    <div className="w-full" style={getButtonThemeStyle(color)}>
       <div
         className={`mx-auto w-full p-4 sm:p-6 md:p-8 ${
           type === "page" ? "max-w-6xl" : "min-h-[600px] max-w-3xl"

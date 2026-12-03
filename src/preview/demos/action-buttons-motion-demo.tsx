@@ -1,6 +1,5 @@
 "use client";
 
-import type { CSSProperties } from "react";
 
 import {
   AddToCart,
@@ -16,14 +15,6 @@ import {
 import { getButtonThemeStyle } from "@/components/custom/blocks/button-theme";
 
 const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
-
-// Picker on "Default": black buttons with white text, flipped in dark mode,
-// instead of the theme's primary colour. Picking a swatch overrides this.
-const MONO_STYLE = {
-  "--primary": "var(--foreground)",
-  "--primary-foreground": "var(--background)",
-  "--ring": "var(--foreground)",
-} as CSSProperties;
 
 const groups = {
   "slide-to-deploy": () => (
@@ -92,11 +83,7 @@ export default function ActionButtonsDemo({
   return (
     <div
       className={`w-full h-full flex justify-center p-4 sm:p-8 m-0 ${stage}`}
-      style={
-        color === "primary" || color === "default"
-          ? MONO_STYLE
-          : getButtonThemeStyle(color)
-      }
+      style={getButtonThemeStyle(color)}
     >
       <div className="flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6">
         <Group />

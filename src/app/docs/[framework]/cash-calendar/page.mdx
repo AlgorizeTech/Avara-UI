@@ -69,7 +69,7 @@ export default function SalesCalendar() {
 
 ## About Shadcn Cash Calendar
 
-**What it is.** `CashCalendar` shows where money lands across a month. Each day tile lists its sales and its dues, each behind a green or red dot, with the faces of the customers behind them. A day of only sales is soft green, only dues soft red, and a mixed day blends the two in the ratio of the amounts. Empty days are light gray and the busiest day is filled orange. A switch above the grid narrows everything to sales or dues.
+**What it is.** `CashCalendar` shows where money lands across a month. Each day tile lists its sales and its dues, each behind a green or red dot, with the faces of the customers behind them. A day of only sales is soft green, only dues soft red, and a mixed day blends the two in the ratio of the amounts. Empty days are light gray and the busiest day is filled with the accent colour (the theme primary by default). A switch above the grid narrows everything to sales or dues.
 
 **Sales and dues.** A **sale** is money billed and collected. A **due** is a balance still to be collected. The sidebar totals the month in a dot-matrix figure with a bar per week, then lists the customers behind sales or dues on a tab, four at a time (three on a phone) with a "View +n more" button for the rest.
 
@@ -98,7 +98,7 @@ export default function SalesCalendar() {
 - Entries are `{ id, date, type, party, amount, note?, avatar? }`. `date` is a zero-padded local `"YYYY-MM-DD"`, `type` is `"sales" | "due"` and `amount` is a plain number in major units (`1200`, not cents)
 - `defaultEntries` only seeds the first render. Added, edited and removed entries live in component state and are reported through `onEntriesChange`. Keep the seed array outside the component or memoised
 - `users` is a list of `{ name, avatar? }` the form suggests. Customers already in the entries are suggested too, so `users` only needs the ones with no entry yet. Photos are URLs or data URLs; an uploaded photo is shrunk to 160px and kept as a data URL
-- Amounts and dates are formatted with `Intl`, using `currency` (ISO 4217) and `locale`. The dot-matrix total draws `$`, `€` and `£` as symbols and leaves any other symbol out of the dots. Pass `today` (a `Date` or `"YYYY-MM-DD"`) when server and client may disagree about the date. Buttons are black in light mode and white in dark mode until `color` is set to any CSS colour
+- Amounts and dates are formatted with `Intl`, using `currency` (ISO 4217) and `locale`. The dot-matrix total draws `$`, `€` and `£` as symbols and leaves any other symbol out of the dots. Pass `today` (a `Date` or `"YYYY-MM-DD"`) when server and client may disagree about the date. Buttons use the theme primary until `color` is set to any CSS colour
 - The figure on a tile is the sum of sales and dues for that day, not net cash
 - It sizes itself from its container: the sidebar sits beside the grid from about 900px wide and is a drawer below that. Set it on a stone ground such as `bg-[#F5F5F4]` so the white cards' shadows read
 - The entry form renders into `document.body` so it covers the page
@@ -164,7 +164,7 @@ export default function SalesCalendar() {
         <td><code>color</code></td>
         <td><code>string</code></td>
         <td><code>"default"</code></td>
-        <td>Fill of the Add entry button and the form's buttons. The default is black in light mode and white in dark mode; pass any CSS colour to change it.</td>
+        <td>Fill of the Add entry button and the form's buttons. The default is the theme primary; pass any CSS colour to change it.</td>
       </tr>
       <tr>
         <td><code>title</code></td>

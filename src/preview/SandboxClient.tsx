@@ -2,7 +2,7 @@
 
 import { Suspense, useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
-import { accentTokens } from "@/lib/accent";
+import { previewTokens } from "@/lib/theme-accent";
 import { SandboxErrorBoundary } from "./SandboxErrorBoundary";
 import { sandboxRegistry } from "./registry";
 
@@ -67,14 +67,26 @@ export function SandboxClient({ name }: { name: string }) {
   // (and re-injects it on every storage event), so a body-level override both
   // wins the cascade and never gets clobbered — while portals mounted on body
   // still inherit it. "Default" removes the override so the site theme shows.
+  // A theme preset sets the whole token set, so it needs the page's colour mode
+  // (next-themes toggles `dark` on <html>) and must clear what it set before.
+  const [dark, setDark] = useState(false);
   useEffect(() => {
-    const tokens = accentTokens(accent ?? undefined);
+    const root = document.documentElement;
+    const read = () => setDark(root.classList.contains("dark"));
+    read();
+    const observer = new MutationObserver(read);
+    observer.observe(root, { attributes: true, attributeFilter: ["class"] });
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
     const body = document.body;
-    for (const name of ["--primary", "--primary-foreground", "--ring"]) {
-      if (tokens[name]) body.style.setProperty(name, tokens[name]);
-      else body.style.removeProperty(name);
-    }
-  }, [accent]);
+    const tokens = previewTokens(accent ?? undefined, dark ? "dark" : "light");
+    for (const [name, value] of Object.entries(tokens)) body.style.setProperty(name, value);
+    return () => {
+      for (const name of Object.keys(tokens)) body.style.removeProperty(name);
+    };
+  }, [accent, dark]);
 
   useEffect(() => {
     setDemoProps((current) => {

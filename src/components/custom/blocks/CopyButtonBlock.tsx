@@ -66,7 +66,7 @@ const getTheme = (color: string) => {
       style: { "--copy-color": color } as React.CSSProperties,
     };
   }
-  return { theme: colorThemes[color] ?? colorThemes.mono, style: {} };
+  return { theme: colorThemes[color] ?? colorThemes.primary, style: {} };
 };
 
 // Keyframes ship inline so the block stays self-contained — no plugin, no
@@ -98,7 +98,7 @@ export interface CopyButtonProps
   timeout?: number;
   variant?: CopyButtonVariant;
   size?: CopyButtonSize;
-  /** Theme colour — a preset name or any hex code. Default "mono" (black in light mode, white in dark). */
+  /** Theme colour — a preset name or any hex code. Default "primary" (the theme's `--primary`); "mono" is black in light mode and white in dark. */
   color?: CopyButtonColor;
   /** Fires after the clipboard write with the value and whether it succeeded. */
   onCopy?: (value: string, ok: boolean) => void;
@@ -115,7 +115,7 @@ export const CopyButton = forwardRef<HTMLButtonElement, CopyButtonProps>(
       timeout = 2000,
       variant = "solid",
       size = "md",
-      color = "mono",
+      color = "primary",
       onCopy,
       className,
       style,
@@ -234,7 +234,7 @@ export const CopyField = forwardRef<HTMLDivElement, CopyFieldProps>(
       label,
       buttonProps,
       size = "md",
-      color = "mono",
+      color = "primary",
       inset = false,
       selectOnClick = true,
       prefix,

@@ -5,7 +5,7 @@ import type { CSSProperties } from "react";
 
 /**
  * The accent a named colour (or any CSS colour) stands for. Returns `{}` for
- * the default, so Button keeps its black and white. Besides the `--primary`
+ * the default, so Button follows the theme's `--primary`. Besides the `--primary`
  * family it writes `--btn-primary`, `--btn-primary-foreground` and
  * `--btn-secondary`, which is what a Button picks up from a parent element.
  */
@@ -49,18 +49,15 @@ export function getButtonThemeStyle(color?: string): CSSProperties {
 }
 
 /**
- * Button's own accent: the foreground / background pair (black on white,
- * flipped in dark mode) unless a `color` is given or a parent sets
- * `--btn-primary`. The theme's `--primary` is never read.
+ * Button's own accent: the theme's `--primary` unless a `color` is given or a
+ * parent sets `--btn-primary`. `--primary` itself is left to inherit; only the
+ * brand gradient pair is pointed at it.
  */
 export function getButtonAccentStyle(color?: string): CSSProperties {
   return {
-    "--primary": "var(--btn-primary, var(--foreground))",
-    "--primary-foreground": "var(--btn-primary-foreground, var(--background))",
-    "--ring": "var(--btn-primary, var(--foreground))",
-    "--brand": "var(--btn-primary, var(--foreground))",
+    "--brand": "var(--btn-primary, var(--primary))",
     "--brand-secondary":
-      "var(--btn-secondary, color-mix(in oklab, var(--foreground) 65%, var(--background)))",
+      "var(--btn-secondary, color-mix(in oklab, var(--primary) 65%, var(--background)))",
     ...getButtonThemeStyle(color),
   } as CSSProperties;
 }

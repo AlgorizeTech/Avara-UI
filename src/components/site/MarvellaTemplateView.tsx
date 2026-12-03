@@ -230,6 +230,61 @@ function MarvellaPartnerMarquee({
   );
 }
 
+function MarvellaCountUp({
+  target,
+  suffix = "",
+  active = true,
+  prefersReducedMotion,
+}: {
+  target: number;
+  suffix?: string;
+  active?: boolean;
+  prefersReducedMotion: boolean | null;
+}) {
+  const [value, setValue] = useState(prefersReducedMotion ? target : 0);
+
+  useEffect(() => {
+    if (prefersReducedMotion) {
+      setValue(target);
+      return;
+    }
+    if (!active) return;
+
+    let rafId = 0;
+    const duration = 2000;
+    const startDelay = 350;
+    let startTime: number | null = null;
+
+    const tick = (now: number) => {
+      if (startTime === null) {
+        startTime = now + startDelay;
+      }
+      if (now < startTime) {
+        rafId = window.requestAnimationFrame(tick);
+        return;
+      }
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setValue(Math.round(eased * target));
+
+      if (progress < 1) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [target, active, prefersReducedMotion]);
+
+  return (
+    <>
+      {value}
+      {suffix}
+    </>
+  );
+}
+
 const MARVELLA_MOMENTS_SLIDES = [
   {
     id: "going-distance",
@@ -261,8 +316,11 @@ const MARVELLA_CATEGORY_ROWS = [
     num: "[01]",
     name: "Jacket",
     count: "(361)",
-    description:
-      "Structured outerwear and technical windbreakers engineered for everyday layering and movement.",
+    descriptionLines: [
+      "Structured outerwear and technical",
+      "windbreakers engineered for everyday",
+      "layering and movement.",
+    ],
     image:
       "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112598/13-1796112592619.jpg",
   },
@@ -271,8 +329,11 @@ const MARVELLA_CATEGORY_ROWS = [
     num: "[02]",
     name: "Shirt",
     count: "(174)",
-    description:
-      "From everyday essentials to statement pieces, our curated collection is designed to celebrate your style, wherever life takes you.",
+    descriptionLines: [
+      "From everyday essentials to statement pieces, our",
+      "curated collection is designed to celebrate your style,",
+      "wherever life takes you.",
+    ],
     image:
       "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112597/14-1796112592617.jpg",
   },
@@ -281,8 +342,11 @@ const MARVELLA_CATEGORY_ROWS = [
     num: "[03]",
     name: "Jeans",
     count: "(368)",
-    description:
-      "Relaxed wide-leg denim and utility cargos built with heavyweight cotton for all-day durability.",
+    descriptionLines: [
+      "Relaxed wide-leg denim and utility",
+      "cargos built with heavyweight cotton",
+      "for all-day durability.",
+    ],
     image:
       "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112598/13-1796112592619.jpg",
   },
@@ -291,8 +355,11 @@ const MARVELLA_CATEGORY_ROWS = [
     num: "[04]",
     name: "Outer",
     count: "(117)",
-    description:
-      "Oversized shells, parkas, and seasonal statement coats crafted with weather-ready finishes.",
+    descriptionLines: [
+      "Oversized shells, parkas, and seasonal",
+      "statement coats crafted with",
+      "weather-ready finishes.",
+    ],
     image:
       "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112597/14-1796112592617.jpg",
   },
@@ -301,8 +368,11 @@ const MARVELLA_CATEGORY_ROWS = [
     num: "[05]",
     name: "Shoes",
     count: "(78)",
-    description:
-      "Minimalist low-top silhouettes and rugged studio footwear designed to ground any look.",
+    descriptionLines: [
+      "Minimalist low-top silhouettes and",
+      "rugged studio footwear designed to",
+      "ground any look.",
+    ],
     image:
       "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112598/13-1796112592619.jpg",
   },
@@ -317,6 +387,10 @@ function MarvellaMomentsAndCategoriesSection({
 }) {
   const [slideIdx, setSlideIdx] = useState(0);
   const [activeCategoryId, setActiveCategoryId] = useState<string | null>("shirt");
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const isHeadingInView = useInView(headingRef, { once: true, amount: 0.2 });
+  const categoriesRef = useRef<HTMLDivElement>(null);
+  const isCategoriesInView = useInView(categoriesRef, { once: true, amount: 0.15 });
 
   const currentSlide = MARVELLA_MOMENTS_SLIDES[slideIdx];
   const activeCategory =
@@ -379,29 +453,84 @@ function MarvellaMomentsAndCategoriesSection({
           {/* Top Heading + Small Circle Arrow */}
           <div className="flex items-end @3xl:items-start justify-between gap-4">
             <h2
+              ref={headingRef}
               className={cn(
                 "m-0 text-[32px] @md:text-[42px] @3xl:text-[52px] font-medium leading-[0.94] tracking-[-0.045em]",
                 isDark ? "text-white" : "text-zinc-950",
               )}
             >
-              It&apos;s - about
-              <br />
-              moments ©24
+              <span className="block">
+                <motion.span
+                  initial={
+                    prefersReducedMotion ? false : { y: 36, opacity: 0 }
+                  }
+                  animate={
+                    isHeadingInView
+                      ? { y: 0, opacity: 1 }
+                      : { y: 36, opacity: 0 }
+                  }
+                  transition={{
+                    duration: 1.85,
+                    delay: 0.15,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
+                  className="block"
+                >
+                  It&apos;s - about
+                </motion.span>
+              </span>
+              <span className="block">
+                <motion.span
+                  initial={
+                    prefersReducedMotion ? false : { y: 36, opacity: 0 }
+                  }
+                  animate={
+                    isHeadingInView
+                      ? { y: 0, opacity: 1 }
+                      : { y: 36, opacity: 0 }
+                  }
+                  transition={{
+                    duration: 1.85,
+                    delay: 0.39,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
+                  className="block tabular-nums"
+                >
+                  moments ©
+                  <MarvellaCountUp
+                    target={24}
+                    active={isHeadingInView}
+                    prefersReducedMotion={prefersReducedMotion}
+                  />
+                </motion.span>
+              </span>
             </h2>
 
-            <button
+            <motion.button
               type="button"
               onClick={handleNextSlide}
               aria-label="Next moment"
+              initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.68 }}
+              animate={
+                isHeadingInView
+                  ? { opacity: 1, scale: 1 }
+                  : { opacity: 0, scale: 0.68 }
+              }
+              transition={{
+                duration: 1.5,
+                delay: 0.35,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              style={{ transformOrigin: "center center" }}
               className={cn(
-                "mb-1 @3xl:mb-0 @3xl:mt-8 @3xl:mr-[42%] h-8 w-8 @3xl:h-7 @3xl:w-7 rounded-full border flex items-center justify-center transition-colors cursor-pointer shrink-0",
+                "mb-1 @3xl:mb-0 @3xl:mt-10 @3xl:mr-[42%] h-7 w-10 @3xl:h-6.5 @3xl:w-9.5 rounded-full border flex items-center justify-center transition-colors cursor-pointer shrink-0",
                 isDark
-                  ? "border-white/20 text-zinc-300 hover:bg-white/10"
-                  : "border-zinc-200 text-zinc-700 hover:bg-zinc-100",
+                  ? "border-white/25 text-zinc-300 hover:bg-white/10"
+                  : "border-zinc-300 text-zinc-700 hover:bg-zinc-100",
               )}
             >
               <ArrowRight className="h-3.5 w-3.5" />
-            </button>
+            </motion.button>
           </div>
 
           {/* Mobile & Tablet (< @3xl): Clean 2-Card Editorial Grid */}
@@ -426,8 +555,20 @@ function MarvellaMomentsAndCategoriesSection({
                   />
                 ))}
               </div>
-              <button
+              <motion.button
                 type="button"
+                initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.68 }}
+                animate={
+                  isHeadingInView
+                    ? { opacity: 1, scale: 1 }
+                    : { opacity: 0, scale: 0.68 }
+                }
+                transition={{
+                  duration: 1.5,
+                  delay: 0.35,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                style={{ transformOrigin: "center center" }}
                 className={cn(
                   "inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1 text-[9px] font-medium tracking-[0.05em] uppercase transition-colors cursor-pointer",
                   isDark
@@ -437,14 +578,29 @@ function MarvellaMomentsAndCategoriesSection({
               >
                 <span>LEARN MORE</span>
                 <ArrowRight className="h-3 w-3" />
-              </button>
+              </motion.button>
             </div>
 
             {/* 1 col on mobile, 2 cols on @md */}
             <div className="grid grid-cols-1 @md:grid-cols-2 gap-5 items-start">
               {/* Primary Card */}
               <div className="flex flex-col">
-                <div className="relative w-full">
+                <motion.div
+                  initial={
+                    prefersReducedMotion ? false : { y: 36, opacity: 0 }
+                  }
+                  animate={
+                    isHeadingInView
+                      ? { y: 0, opacity: 1 }
+                      : { y: 36, opacity: 0 }
+                  }
+                  transition={{
+                    duration: 1.85,
+                    delay: 0.25,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
+                  className="relative w-full"
+                >
                   <div
                     style={{ clipPath: "url(#marvella-moments-center)" }}
                     className={cn(
@@ -471,8 +627,23 @@ function MarvellaMomentsAndCategoriesSection({
                   >
                     <ArrowUpRight className="h-4 w-4" />
                   </button>
-                </div>
-                <div className="mt-2.5 flex items-baseline gap-2">
+                </motion.div>
+                <motion.div
+                  initial={
+                    prefersReducedMotion ? false : { y: 36, opacity: 0 }
+                  }
+                  animate={
+                    isHeadingInView
+                      ? { y: 0, opacity: 1 }
+                      : { y: 36, opacity: 0 }
+                  }
+                  transition={{
+                    duration: 1.85,
+                    delay: 0.45,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
+                  className="mt-2.5 flex items-baseline gap-2"
+                >
                   <span
                     className={cn(
                       "text-[10.5px] font-semibold tracking-tight",
@@ -484,12 +655,27 @@ function MarvellaMomentsAndCategoriesSection({
                   <span className="text-[9px] text-zinc-400">
                     {currentSlide.centerYear}
                   </span>
-                </div>
+                </motion.div>
               </div>
 
               {/* Secondary Card (hidden on small screens, shown on @md) */}
               <div className="hidden @md:flex flex-col">
-                <div className="relative w-full">
+                <motion.div
+                  initial={
+                    prefersReducedMotion ? false : { y: 36, opacity: 0 }
+                  }
+                  animate={
+                    isHeadingInView
+                      ? { y: 0, opacity: 1 }
+                      : { y: 36, opacity: 0 }
+                  }
+                  transition={{
+                    duration: 1.85,
+                    delay: 0.4,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
+                  className="relative w-full"
+                >
                   <OrangeStarburstGlyph className="absolute top-2.5 left-2.5 z-10 h-4 w-4 text-[#F97316]" />
                   <div
                     style={{ clipPath: "url(#marvella-moments-center)" }}
@@ -504,8 +690,23 @@ function MarvellaMomentsAndCategoriesSection({
                       className="h-[220px] @md:h-[210px] w-full object-cover object-top"
                     />
                   </div>
-                </div>
-                <div className="mt-2.5 flex items-baseline gap-2">
+                </motion.div>
+                <motion.div
+                  initial={
+                    prefersReducedMotion ? false : { y: 36, opacity: 0 }
+                  }
+                  animate={
+                    isHeadingInView
+                      ? { y: 0, opacity: 1 }
+                      : { y: 36, opacity: 0 }
+                  }
+                  transition={{
+                    duration: 1.85,
+                    delay: 0.58,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
+                  className="mt-2.5 flex items-baseline gap-2"
+                >
                   <span
                     className={cn(
                       "text-[10.5px] font-semibold tracking-tight",
@@ -517,7 +718,7 @@ function MarvellaMomentsAndCategoriesSection({
                   <span className="text-[9px] text-zinc-400">
                     {currentSlide.rightYear}
                   </span>
-                </div>
+                </motion.div>
               </div>
             </div>
           </div>
@@ -544,8 +745,20 @@ function MarvellaMomentsAndCategoriesSection({
                   />
                 ))}
               </div>
-              <button
+              <motion.button
                 type="button"
+                initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.68 }}
+                animate={
+                  isHeadingInView
+                    ? { opacity: 1, scale: 1 }
+                    : { opacity: 0, scale: 0.68 }
+                }
+                transition={{
+                  duration: 1.5,
+                  delay: 0.35,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                style={{ transformOrigin: "center center" }}
                 className={cn(
                   "inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1 text-[9px] font-medium tracking-[0.05em] uppercase transition-colors cursor-pointer",
                   isDark
@@ -555,12 +768,27 @@ function MarvellaMomentsAndCategoriesSection({
               >
                 <span>LEARN MORE</span>
                 <ArrowRight className="h-3 w-3" />
-              </button>
+              </motion.button>
             </div>
 
             {/* Center Wide Chamfered Card */}
             <div className="col-span-5 flex flex-col mt-6">
-              <div className="relative w-full">
+              <motion.div
+                initial={
+                  prefersReducedMotion ? false : { y: 36, opacity: 0 }
+                }
+                animate={
+                  isHeadingInView
+                    ? { y: 0, opacity: 1 }
+                    : { y: 36, opacity: 0 }
+                }
+                transition={{
+                  duration: 1.85,
+                  delay: 0.25,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                className="relative w-full"
+              >
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={currentSlide.id}
@@ -597,9 +825,24 @@ function MarvellaMomentsAndCategoriesSection({
                 >
                   <ArrowUpRight className="h-4.5 w-4.5" />
                 </button>
-              </div>
+              </motion.div>
 
-              <div className="mt-3 flex items-baseline gap-2">
+              <motion.div
+                initial={
+                  prefersReducedMotion ? false : { y: 36, opacity: 0 }
+                }
+                animate={
+                  isHeadingInView
+                    ? { y: 0, opacity: 1 }
+                    : { y: 36, opacity: 0 }
+                }
+                transition={{
+                  duration: 1.85,
+                  delay: 0.45,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                className="mt-3 flex items-baseline gap-2"
+              >
                 <span
                   className={cn(
                     "text-[10px] font-semibold tracking-tight",
@@ -611,14 +854,45 @@ function MarvellaMomentsAndCategoriesSection({
                 <span className="text-[9px] text-zinc-400">
                   {currentSlide.centerYear}
                 </span>
-              </div>
+              </motion.div>
             </div>
 
             {/* Right Portrait Chamfered Card (Flush to Right Edge, Stepped Higher) */}
             <div className="col-span-3 col-start-10 flex flex-col -mt-20 -mr-10">
               <div className="relative w-full">
-                <OrangeStarburstGlyph className="absolute top-2.5 left-2 z-10 h-4 w-4 text-[#F97316]" />
-                <div
+                <motion.span
+                  initial={
+                    prefersReducedMotion ? false : { opacity: 0, scale: 0.68 }
+                  }
+                  animate={
+                    isHeadingInView
+                      ? { opacity: 1, scale: 1 }
+                      : { opacity: 0, scale: 0.68 }
+                  }
+                  transition={{
+                    duration: 1.5,
+                    delay: 0.35,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
+                  style={{ transformOrigin: "center center" }}
+                  className="absolute top-0 left-2 z-10 inline-flex"
+                >
+                  <OrangeStarburstGlyph className="h-6 w-6 text-[#F97316]" />
+                </motion.span>
+                <motion.div
+                  initial={
+                    prefersReducedMotion ? false : { y: 36, opacity: 0 }
+                  }
+                  animate={
+                    isHeadingInView
+                      ? { y: 0, opacity: 1 }
+                      : { y: 36, opacity: 0 }
+                  }
+                  transition={{
+                    duration: 1.85,
+                    delay: 0.4,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
                   style={{
                     clipPath: "url(#marvella-moments-right)",
                   }}
@@ -632,10 +906,25 @@ function MarvellaMomentsAndCategoriesSection({
                     alt={currentSlide.rightTitle}
                     className="h-[230px] w-full object-cover object-top"
                   />
-                </div>
+                </motion.div>
               </div>
 
-              <div className="mt-3 flex items-baseline gap-2">
+              <motion.div
+                initial={
+                  prefersReducedMotion ? false : { y: 36, opacity: 0 }
+                }
+                animate={
+                  isHeadingInView
+                    ? { y: 0, opacity: 1 }
+                    : { y: 36, opacity: 0 }
+                }
+                transition={{
+                  duration: 1.85,
+                  delay: 0.58,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                className="mt-3 flex items-baseline gap-2"
+              >
                 <span
                   className={cn(
                     "text-[10px] font-semibold tracking-tight",
@@ -647,38 +936,88 @@ function MarvellaMomentsAndCategoriesSection({
                 <span className="text-[9px] text-zinc-400">
                   {currentSlide.rightYear}
                 </span>
-              </div>
+              </motion.div>
             </div>
           </div>
 
           {/* Bottom Metric Row: (45%) & To Celebrate Your Moments */}
           <div className="mt-8 flex items-end justify-between">
-            <span
+            <motion.span
+              initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.68 }}
+              animate={
+                isHeadingInView
+                  ? { opacity: 1, scale: 1 }
+                  : { opacity: 0, scale: 0.68 }
+              }
+              transition={{
+                duration: 1.5,
+                delay: 0.45,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              style={{ transformOrigin: "center center" }}
               className={cn(
-                "text-[18px] @2xl:text-[20px] font-normal tracking-[-0.03em]",
+                "inline-block tabular-nums text-[18px] @2xl:text-[20px] font-normal tracking-[-0.03em]",
                 isDark ? "text-white" : "text-zinc-950",
               )}
             >
-              (45%)
-            </span>
+              (
+              <MarvellaCountUp
+                target={45}
+                suffix="%"
+                active={isHeadingInView}
+                prefersReducedMotion={prefersReducedMotion}
+              />
+              )
+            </motion.span>
             <div
               className={cn(
                 "text-right text-[10px] leading-[1.35] @3xl:pr-12",
                 isDark ? "text-zinc-400" : "text-zinc-600",
               )}
             >
-              <div>To Celebrate</div>
-              <div>Your Moments</div>
+              {["To Celebrate", "Your Moments"].map((line, idx) => (
+                <span key={line} className="block">
+                  <motion.span
+                    initial={
+                      prefersReducedMotion ? false : { y: 36, opacity: 0 }
+                    }
+                    animate={
+                      isHeadingInView
+                        ? { y: 0, opacity: 1 }
+                        : { y: 36, opacity: 0 }
+                    }
+                    transition={{
+                      duration: 1.85,
+                      delay: 0.35 + idx * 0.24,
+                      ease: [0.16, 1, 0.3, 1],
+                    }}
+                    className="block"
+                  >
+                    {line}
+                  </motion.span>
+                </span>
+              ))}
             </div>
           </div>
         </div>
 
         {/* PART 2: Interactive Categories List + Segmented ©24 Portrait */}
-        <div className="mt-12 @3xl:mt-16 grid grid-cols-1 @2xl:grid-cols-12 gap-8 items-start">
+        <div
+          ref={categoriesRef}
+          className="mt-12 @3xl:mt-16 grid grid-cols-1 @2xl:grid-cols-12 gap-8 items-start"
+        >
           {/* Left: [CATEGORIES] + Starburst + Interactive Accordion List */}
           <div className="@2xl:col-span-6 relative flex flex-col">
             <div className="mb-4 flex items-center justify-between @2xl:justify-start">
+              <motion.span
+              initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.68 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 1.05, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
+              style={{ transformOrigin: "center center" }}
+              className="inline-flex"
+            >
               <OrangeStarburstGlyph className="h-4 w-4 text-[#F97316]" />
+            </motion.span>
               <span className="@2xl:hidden text-[9px] font-medium tracking-[0.06em] uppercase text-zinc-400">
                 [CATEGORIES]
               </span>
@@ -694,12 +1033,24 @@ function MarvellaMomentsAndCategoriesSection({
 
               {/* Category Rows */}
               <div className="flex-1 flex flex-col items-center">
-                {MARVELLA_CATEGORY_ROWS.map((cat) => {
+                {MARVELLA_CATEGORY_ROWS.map((cat, idx) => {
                   const isActive = activeCategoryId === cat.id;
-                  const hasSelection = activeCategoryId !== null;
                   return (
-                    <div
+                    <motion.div
                       key={cat.id}
+                      initial={
+                        prefersReducedMotion ? false : { y: 36, opacity: 0 }
+                      }
+                      animate={
+                        isCategoriesInView
+                          ? { y: 0, opacity: 1 }
+                          : { y: 36, opacity: 0 }
+                      }
+                      transition={{
+                        duration: 1.85,
+                        delay: 0.15 + idx * 0.18,
+                        ease: [0.16, 1, 0.3, 1],
+                      }}
                       className={cn(
                         "w-full max-w-[340px] border-b transition-colors",
                         isDark ? "border-white/10" : "border-zinc-100",
@@ -718,18 +1069,10 @@ function MarvellaMomentsAndCategoriesSection({
                         </span>
                         <span
                           className={cn(
-                            "text-[19px] @md:text-[22px] @2xl:text-[26px] font-normal tracking-[-0.03em] leading-none transition-colors",
-                            isActive
-                              ? isDark
-                                ? "text-white font-medium"
-                                : "text-zinc-950 font-medium"
-                              : hasSelection
-                                ? isDark
-                                  ? "text-zinc-500 group-hover:text-zinc-300"
-                                  : "text-zinc-400 group-hover:text-zinc-700"
-                                : isDark
-                                  ? "text-zinc-200 group-hover:text-white"
-                                  : "text-zinc-800 group-hover:text-zinc-950",
+                            "text-[19px] @md:text-[22px] @2xl:text-[26px] font-medium tracking-[-0.03em] leading-none transition-colors",
+                            isDark
+                              ? "text-white"
+                              : "text-zinc-950",
                           )}
                         >
                           {cat.name} {cat.count}
@@ -764,7 +1107,7 @@ function MarvellaMomentsAndCategoriesSection({
                                 : { height: 0, opacity: 0 }
                             }
                             transition={{
-                              duration: 0.28,
+                              duration: 0.75,
                               ease: [0.16, 1, 0.3, 1],
                             }}
                             className="overflow-hidden"
@@ -772,29 +1115,63 @@ function MarvellaMomentsAndCategoriesSection({
                             <div className="pb-5 pt-1 flex flex-col items-center text-center gap-3.5 px-2">
                               <p
                                 className={cn(
-                                  "m-0 text-[10.5px] leading-[1.5] max-w-[270px]",
+                                  "m-0 text-[10.5px] leading-[1.5] max-w-[290px]",
                                   isDark ? "text-zinc-400" : "text-zinc-600",
                                 )}
                               >
-                                {cat.description}
+                                {cat.descriptionLines.map((line, lineIdx) => (
+                                  <span key={line} className="block">
+                                    <motion.span
+                                      initial={
+                                        prefersReducedMotion
+                                          ? false
+                                          : { y: 36, opacity: 0 }
+                                      }
+                                      animate={{ y: 0, opacity: 1 }}
+                                      transition={{
+                                        duration: 1.45,
+                                        delay: 0.12 + lineIdx * 0.24,
+                                        ease: [0.16, 1, 0.3, 1],
+                                      }}
+                                      className="block"
+                                    >
+                                      {line}
+                                    </motion.span>
+                                  </span>
+                                ))}
                               </p>
                               <button
                                 type="button"
                                 className={cn(
-                                  "inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1 text-[9px] font-medium tracking-[0.05em] uppercase transition-colors cursor-pointer",
+                                  "inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1 text-[9px] font-medium tracking-[0.05em] uppercase transition-colors cursor-pointer overflow-hidden",
                                   isDark
                                     ? "border-white/25 text-white hover:bg-white hover:text-zinc-950"
                                     : "border-zinc-300 text-zinc-800 hover:bg-zinc-950 hover:text-white",
                                 )}
                               >
-                                <span>SEE PRODUCT</span>
-                                <ArrowRight className="h-3 w-3" />
+                                <motion.span
+                                  initial={
+                                    prefersReducedMotion
+                                      ? false
+                                      : { x: -24, opacity: 0 }
+                                  }
+                                  animate={{ x: 0, opacity: 1 }}
+                                  transition={{
+                                    duration: 0.9,
+                                    delay: 0.25,
+                                    ease: [0.16, 1, 0.3, 1],
+                                  }}
+                                  className="inline-flex items-center gap-1.5"
+                                >
+                                  <span>SEE PRODUCT</span>
+                                  <ArrowRight className="h-3 w-3" />
+                                </motion.span>
                               </button>
                             </div>
                           </motion.div>
                         )}
                       </AnimatePresence>
-                    </div>
+                    </motion.div>
                   );
                 })}
               </div>
@@ -1248,29 +1625,37 @@ const MARVELLA_COLLECTION_ITEMS = [
     id: "everyday-essentials",
     title: "©Everyday Essentials",
     year: "2025",
-    description:
-      "Refined daily silhouettes designed for effortless layering, breathable comfort, and modern utility.",
+    descriptionLines: [
+      "Refined daily silhouettes designed for effortless",
+      "layering, breathable comfort, and modern utility.",
+    ],
   },
   {
     id: "statement-pieces",
     title: "©Statement Pieces",
     year: "2025",
-    description:
-      "Architectural cuts and bold proportions crafted to anchor your standout seasonal looks.",
+    descriptionLines: [
+      "Architectural cuts and bold proportions crafted",
+      "to anchor your standout seasonal looks.",
+    ],
   },
   {
     id: "timeless-classics",
     title: "©Timeless Classics",
     year: "2024",
-    description:
-      "Your go-to wardrobe staples, crafted for comfort and effortless style.",
+    descriptionLines: [
+      "Your go-to wardrobe staples, crafted for",
+      "comfort and effortless style.",
+    ],
   },
   {
     id: "seasonal-collections",
     title: "©Seasonal Collections",
     year: "2024",
-    description:
-      "Limited-run capsule drops blending technical fabrics with relaxed editorial tailoring.",
+    descriptionLines: [
+      "Limited-run capsule drops blending technical",
+      "fabrics with relaxed editorial tailoring.",
+    ],
   },
 ];
 
@@ -1282,9 +1667,15 @@ function MarvellaCollectionsSection({
   prefersReducedMotion: boolean | null;
 }) {
   const [activeId, setActiveId] = useState("timeless-classics");
+  const collectionsRef = useRef<HTMLElement>(null);
+  const isCollectionsInView = useInView(collectionsRef, {
+    once: true,
+    amount: 0.2,
+  });
 
   return (
     <section
+      ref={collectionsRef}
       aria-label="Marvella Collections"
       className={cn(
         "not-prose relative w-full transition-colors duration-300",
@@ -1323,7 +1714,15 @@ function MarvellaCollectionsSection({
               </div>
 
               <div className="mt-6 flex items-center justify-start @md:justify-center gap-2">
+                <motion.span
+                initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.68 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 1.05, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                style={{ transformOrigin: "center center" }}
+                className="inline-flex"
+              >
                 <OrangeStarburstGlyph className="h-5 w-5 text-[#F97316]" />
+              </motion.span>
                 <span className="text-[12px] font-medium tracking-tight text-zinc-700 dark:text-zinc-300">
                   [Wear the Moment]
                 </span>
@@ -1332,10 +1731,28 @@ function MarvellaCollectionsSection({
 
             {/* Middle Copy + Staggered Chamfered Image */}
             <div className="flex flex-col">
-              <p className="m-0 text-[11.5px] leading-[1.55] text-zinc-700 dark:text-zinc-300 max-w-[240px]">
+              <motion.p
+                initial={
+                  prefersReducedMotion
+                    ? false
+                    : { opacity: 0, x: -48, scale: 0.92 }
+                }
+                animate={
+                  isCollectionsInView
+                    ? { opacity: 1, x: 0, scale: 1 }
+                    : { opacity: 0, x: -48, scale: 0.92 }
+                }
+                transition={{
+                  duration: 1.35,
+                  delay: 0.15,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                style={{ transformOrigin: "left center" }}
+                className="m-0 text-[11.5px] leading-[1.55] text-zinc-700 dark:text-zinc-300 max-w-[240px]"
+              >
                 From timeless classics to bold statement pieces, our collections
                 are thoughtfully .
-              </p>
+              </motion.p>
 
               <div
                 style={{
@@ -1426,24 +1843,58 @@ function MarvellaCollectionsSection({
                             ? undefined
                             : { height: 0, opacity: 0 }
                         }
-                        transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                        transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
                         className="overflow-hidden"
                       >
                         <div className="pb-5 pt-2 flex flex-col items-start gap-3">
                           <p className="m-0 text-[11.5px] leading-[1.55] text-zinc-600 dark:text-zinc-400">
-                            {item.description}
+                            {item.descriptionLines.map((line, lineIdx) => (
+                              <span key={line} className="block">
+                                <motion.span
+                                  initial={
+                                    prefersReducedMotion
+                                      ? false
+                                      : { y: 36, opacity: 0 }
+                                  }
+                                  animate={{ y: 0, opacity: 1 }}
+                                  transition={{
+                                    duration: 1.45,
+                                    delay: 0.12 + lineIdx * 0.24,
+                                    ease: [0.16, 1, 0.3, 1],
+                                  }}
+                                  className="block"
+                                >
+                                  {line}
+                                </motion.span>
+                              </span>
+                            ))}
                           </p>
                           <button
                             type="button"
                             className={cn(
-                              "inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-[10px] font-medium tracking-[0.05em] uppercase transition-colors cursor-pointer",
+                              "inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-[10px] font-medium tracking-[0.05em] uppercase transition-colors cursor-pointer overflow-hidden",
                               isDark
                                 ? "border-white/30 text-white hover:bg-white hover:text-zinc-950"
                                 : "border-zinc-400/80 text-zinc-800 hover:bg-zinc-950 hover:text-white",
                             )}
                           >
-                            <span>GET STARTED</span>
-                            <ArrowRight className="h-3.5 w-3.5" />
+                            <motion.span
+                              initial={
+                                prefersReducedMotion
+                                  ? false
+                                  : { x: -24, opacity: 0 }
+                              }
+                              animate={{ x: 0, opacity: 1 }}
+                              transition={{
+                                duration: 0.9,
+                                delay: 0.25,
+                                ease: [0.16, 1, 0.3, 1],
+                              }}
+                              className="inline-flex items-center gap-2"
+                            >
+                              <span>GET STARTED</span>
+                              <ArrowRight className="h-3.5 w-3.5" />
+                            </motion.span>
                           </button>
                         </div>
                       </motion.div>
@@ -1530,7 +1981,9 @@ function MarvellaLookbookCarouselSection({
   prefersReducedMotion: boolean | null;
 }) {
   const sectionRef = useRef<HTMLElement>(null);
+  const isSectionInView = useInView(sectionRef, { once: true, amount: 0.15 });
   const [activeIndex, setActiveIndex] = useState(0);
+  const [hasInteracted, setHasInteracted] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
   const [visibleCount, setVisibleCount] = useState<1 | 2 | 4>(4);
 
@@ -1614,6 +2067,7 @@ function MarvellaLookbookCarouselSection({
     ((activeIndex + 1) / MARVELLA_LOOKBOOK_ITEMS.length) * 100;
 
   const handleNext = () => {
+    setHasInteracted(true);
     setActiveIndex((prev) => (prev + 1) % MARVELLA_LOOKBOOK_ITEMS.length);
   };
 
@@ -1641,30 +2095,50 @@ function MarvellaLookbookCarouselSection({
         {/* Mobile Header Row when 1 card is visible & scrolled */}
         <AnimatePresence>
           {visibleCount === 1 && isExpanded && (
-            <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 4 }}
-              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-              className="mb-4 flex items-center justify-between"
-            >
-              <span
+            <div className="mb-4 flex items-center justify-between">
+              <motion.span
+                initial={
+                  prefersReducedMotion ? false : { opacity: 0, scale: 0.68 }
+                }
+                animate={{ opacity: 1, scale: 1 }}
+                exit={
+                  prefersReducedMotion
+                    ? { opacity: 0 }
+                    : { opacity: 0, scale: 0.68 }
+                }
+                transition={{ duration: 1.25, ease: [0.16, 1, 0.3, 1] }}
+                style={{ transformOrigin: "center center" }}
                 className={cn(
-                  "text-[11px] font-medium tracking-tight",
+                  "inline-block text-[11px] font-medium tracking-tight",
                   isDark ? "text-zinc-300" : "text-zinc-700",
                 )}
               >
                 {visibleItems[0].tag}
-              </span>
-              <button
+              </motion.span>
+              <motion.button
                 type="button"
                 onClick={handleNext}
                 aria-label={`Explore ${visibleItems[0].brand} ${visibleItems[0].title}`}
+                initial={
+                  prefersReducedMotion ? false : { opacity: 0, scale: 0.68 }
+                }
+                animate={{ opacity: 1, scale: 1 }}
+                exit={
+                  prefersReducedMotion
+                    ? { opacity: 0 }
+                    : { opacity: 0, scale: 0.68 }
+                }
+                transition={{
+                  duration: 1.25,
+                  delay: 0.15,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                style={{ transformOrigin: "center center" }}
                 className="h-7 w-7 rounded-full bg-[#F97316] text-white flex items-center justify-center shadow-sm hover:scale-105 transition-transform cursor-pointer"
               >
                 <Plus className="h-3.5 w-3.5 stroke-[2.2]" />
-              </button>
-            </motion.div>
+              </motion.button>
+            </div>
           )}
         </AnimatePresence>
 
@@ -1677,9 +2151,86 @@ function MarvellaLookbookCarouselSection({
             visibleCount === 4 && "grid-cols-4",
           )}
         >
+          {/* Fixed 2nd-column [Other] + Orange + (never slides left; hides & zooms back in on Next) */}
+          {visibleCount >= 2 && (
+            <div
+              className={cn(
+                "pointer-events-none absolute top-0 z-20",
+                visibleCount === 2
+                  ? "left-[calc(50%+8px)] @2xl:left-[calc(50%+10px)]"
+                  : "left-[calc(25%+5px)]",
+              )}
+            >
+              <AnimatePresence mode="popLayout" initial={false}>
+                {isExpanded && (
+                  <motion.div
+                    key={activeIndex}
+                    initial={
+                      prefersReducedMotion
+                        ? false
+                        : { opacity: 0, scale: 0.68 }
+                    }
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{
+                      opacity: 0,
+                      scale: 0.68,
+                      transition: { duration: 0.2 },
+                    }}
+                    transition={{
+                      duration: 1.35,
+                      ease: [0.16, 1, 0.3, 1],
+                    }}
+                    style={{ transformOrigin: "center center" }}
+                    className="pointer-events-auto flex flex-col items-start gap-2"
+                  >
+                    <motion.span
+                      initial={
+                        prefersReducedMotion
+                          ? false
+                          : { opacity: 0, scale: 0.68 }
+                      }
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{
+                        duration: 1.35,
+                        delay: 1.0,
+                        ease: [0.16, 1, 0.3, 1],
+                      }}
+                      style={{ transformOrigin: "center center" }}
+                      className={cn(
+                        "inline-block text-[11px] font-medium tracking-tight",
+                        isDark ? "text-zinc-300" : "text-zinc-700",
+                      )}
+                    >
+                      {visibleItems[1]?.tag ?? "[Other]"}
+                    </motion.span>
+                    <motion.button
+                      type="button"
+                      onClick={handleNext}
+                      aria-label={`Explore ${visibleItems[1]?.brand ?? ""} ${visibleItems[1]?.title ?? ""}`}
+                      initial={
+                        prefersReducedMotion
+                          ? false
+                          : { opacity: 0, scale: 0.68 }
+                      }
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{
+                        duration: 1.35,
+                        delay: 1.08,
+                        ease: [0.16, 1, 0.3, 1],
+                      }}
+                      style={{ transformOrigin: "center center" }}
+                      className="h-7 w-7 rounded-full bg-[#F97316] text-white flex items-center justify-center shadow-sm hover:scale-105 transition-transform cursor-pointer"
+                    >
+                      <Plus className="h-3.5 w-3.5 stroke-[2.2]" />
+                    </motion.button>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          )}
+
           <AnimatePresence mode="popLayout" initial={false}>
             {visibleItems.map((item, idx) => {
-              const isFirst = idx === 0;
               const isSecond = idx === 1;
 
               return (
@@ -1687,59 +2238,30 @@ function MarvellaLookbookCarouselSection({
                   key={item.id}
                   layout={!prefersReducedMotion}
                   initial={
-                    prefersReducedMotion ? false : { opacity: 0, x: 90 }
+                    prefersReducedMotion
+                      ? false
+                      : hasInteracted
+                        ? { opacity: 0, x: 90 }
+                        : { opacity: 0, x: 110 }
                   }
-                  animate={{ opacity: 1, x: 0 }}
+                  animate={
+                    isSectionInView || hasInteracted
+                      ? { opacity: 1, x: 0 }
+                      : { opacity: 0, x: 110 }
+                  }
                   exit={
                     prefersReducedMotion
                       ? { opacity: 0 }
                       : { opacity: 0, x: -90 }
                   }
                   transition={{
-                    duration: 0.55,
+                    duration: !hasInteracted ? 1.75 : 1.15,
+                    delay: !hasInteracted ? idx * 0.24 : 0,
                     ease: [0.16, 1, 0.3, 1],
-                    layout: { duration: 0.55, ease: [0.16, 1, 0.3, 1] },
+                    layout: { duration: 1.15, ease: [0.16, 1, 0.3, 1] },
                   }}
                   className="relative flex flex-col"
                 >
-                  {/* [Other] + Orange + above 2nd card when scrolled (md & desktop) */}
-                  <AnimatePresence>
-                    {isSecond && isExpanded && visibleCount >= 2 && (
-                      <motion.div
-                        initial={
-                          prefersReducedMotion
-                            ? false
-                            : { opacity: 0, y: 10 }
-                        }
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={
-                          prefersReducedMotion
-                            ? { opacity: 0 }
-                            : { opacity: 0, y: 6 }
-                        }
-                        transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                        className="pointer-events-auto absolute top-0 left-0 z-20 flex flex-col items-start gap-2"
-                      >
-                        <span
-                          className={cn(
-                            "text-[11px] font-medium tracking-tight",
-                            isDark ? "text-zinc-300" : "text-zinc-700",
-                          )}
-                        >
-                          {item.tag}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={handleNext}
-                          aria-label={`Explore ${item.brand} ${item.title}`}
-                          className="h-7 w-7 rounded-full bg-[#F97316] text-white flex items-center justify-center shadow-sm hover:scale-105 transition-transform cursor-pointer"
-                        >
-                          <Plus className="h-3.5 w-3.5 stroke-[2.2]" />
-                        </button>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-
                   {/* Chamfered Card Image (2nd card steps down on scroll for md/desktop) */}
                   <motion.div
                     animate={{
@@ -1748,7 +2270,7 @@ function MarvellaLookbookCarouselSection({
                     transition={
                       prefersReducedMotion
                         ? { duration: 0 }
-                        : { duration: 0.6, ease: [0.16, 1, 0.3, 1] }
+                        : { duration: 1.35, ease: [0.16, 1, 0.3, 1] }
                     }
                     className="relative w-full"
                   >
@@ -1774,47 +2296,78 @@ function MarvellaLookbookCarouselSection({
                         )}
                       />
                     </div>
-
-                    {/* Title & Year below 1st card when scrolled */}
-                    <AnimatePresence>
-                      {isFirst && isExpanded && (
-                        <motion.div
-                          initial={
-                            prefersReducedMotion
-                              ? false
-                              : { opacity: 0, y: -6 }
-                          }
-                          animate={{ opacity: 1, y: 0 }}
-                          exit={
-                            prefersReducedMotion
-                              ? { opacity: 0 }
-                              : { opacity: 0, y: -4 }
-                          }
-                          transition={{
-                            duration: 0.4,
-                            ease: [0.16, 1, 0.3, 1],
-                          }}
-                          className="mt-3.5 flex items-start justify-between gap-2 pr-1"
-                        >
-                          <div
-                            className={cn(
-                              "text-[15px] @2xl:text-[16px] font-medium leading-[1.18] tracking-[-0.02em]",
-                              isDark ? "text-white" : "text-zinc-950",
-                            )}
-                          >
-                            <div>{item.brand}</div>
-                            <div>{item.title}</div>
-                          </div>
-                          <span className="pt-0.5 text-[10px] font-normal text-zinc-400">
-                            {item.year}
-                          </span>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
                   </motion.div>
                 </motion.div>
               );
             })}
+          </AnimatePresence>
+        </div>
+
+        {/* Fixed 1st-column Title & Year (stays in place; zooms in/out on Next) */}
+        <div
+          className={cn(
+            "relative",
+            visibleCount === 1 && "w-full",
+            visibleCount === 2 && "w-[calc(50%-8px)] @2xl:w-[calc(50%-10px)]",
+            visibleCount === 4 && "w-[calc(25%-15px)]",
+          )}
+        >
+          <AnimatePresence mode="popLayout" initial={false}>
+            {isExpanded && (
+              <motion.div
+                key={visibleItems[0].id}
+                initial={prefersReducedMotion ? false : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0, transition: { duration: 0.18 } }}
+                transition={{ duration: 0.25 }}
+                className="mt-3.5 flex items-start justify-between gap-2 pr-1"
+              >
+                <motion.div
+                  initial={
+                    prefersReducedMotion ? false : { opacity: 0, scale: 0.68 }
+                  }
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={
+                    prefersReducedMotion
+                      ? { opacity: 0 }
+                      : { opacity: 0, scale: 0.68, transition: { duration: 0.18 } }
+                  }
+                  transition={{
+                    duration: 1.35,
+                    delay: 1.0,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
+                  style={{ transformOrigin: "left center" }}
+                  className={cn(
+                    "text-[15px] @2xl:text-[16px] font-medium leading-[1.18] tracking-[-0.02em]",
+                    isDark ? "text-white" : "text-zinc-950",
+                  )}
+                >
+                  <div>{visibleItems[0].brand}</div>
+                  <div>{visibleItems[0].title}</div>
+                </motion.div>
+                <motion.span
+                  initial={
+                    prefersReducedMotion ? false : { opacity: 0, scale: 0.68 }
+                  }
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={
+                    prefersReducedMotion
+                      ? { opacity: 0 }
+                      : { opacity: 0, scale: 0.68, transition: { duration: 0.18 } }
+                  }
+                  transition={{
+                    duration: 1.35,
+                    delay: 1.08,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
+                  style={{ transformOrigin: "center center" }}
+                  className="inline-block pt-0.5 text-[10px] font-normal text-zinc-400"
+                >
+                  {visibleItems[0].year}
+                </motion.span>
+              </motion.div>
+            )}
           </AnimatePresence>
         </div>
 
@@ -1827,10 +2380,10 @@ function MarvellaLookbookCarouselSection({
               ? "mt-8"
               : visibleCount === 2
                 ? isExpanded
-                  ? "mt-20"
+                  ? "mt-10"
                   : "mt-10"
                 : isExpanded
-                  ? "mt-8"
+                  ? "-mt-4"
                   : "mt-12",
           )}
         >
@@ -1849,7 +2402,7 @@ function MarvellaLookbookCarouselSection({
               transition={
                 prefersReducedMotion
                   ? { duration: 0 }
-                  : { duration: 0.45, ease: [0.16, 1, 0.3, 1] }
+                  : { duration: 1.15, ease: [0.16, 1, 0.3, 1] }
               }
             />
           </div>
@@ -2043,7 +2596,11 @@ function MarvellaFooter({
   prefersReducedMotion: boolean | null;
 }) {
   const footerRef = useRef<HTMLElement>(null);
+  const dividerRef = useRef<HTMLDivElement>(null);
+  const marqueeRef = useRef<HTMLDivElement>(null);
   const isFooterInView = useInView(footerRef, { once: true, amount: 0.1 });
+  const isDividerInView = useInView(dividerRef, { once: true, amount: 0.6 });
+  const isMarqueeInView = useInView(marqueeRef, { once: true, amount: 0.5 });
   const marqueePhrase = "marvella. - marvella. - marvella. - ";
 
   return (
@@ -2057,7 +2614,18 @@ function MarvellaFooter({
         <div className="flex flex-col @3xl:flex-row justify-between gap-10">
           {/* Left: Social Circles & Address/Contact */}
           <div className="max-w-[230px]">
-            <div className="flex items-center gap-2">
+            <motion.div
+              initial={prefersReducedMotion ? false : { y: 28, opacity: 0 }}
+              animate={
+                isFooterInView ? { y: 0, opacity: 1 } : { y: 28, opacity: 0 }
+              }
+              transition={{
+                duration: 1.25,
+                delay: 0.1,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              className="flex items-center gap-2"
+            >
               <a
                 href="#instagram"
                 onClick={(e) => e.preventDefault()}
@@ -2082,29 +2650,82 @@ function MarvellaFooter({
               >
                 <YouTubeOutlineGlyph className="h-3.5 w-3.5" />
               </a>
-            </div>
+            </motion.div>
 
             <div className="mt-6 space-y-3 text-[11.5px] leading-[1.55] text-zinc-300">
-              <p className="m-0">
+              <motion.p
+                initial={prefersReducedMotion ? false : { y: 28, opacity: 0 }}
+                animate={
+                  isFooterInView ? { y: 0, opacity: 1 } : { y: 28, opacity: 0 }
+                }
+                transition={{
+                  duration: 1.25,
+                  delay: 0.18,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                className="m-0"
+              >
                 9 Pearse Street, Kinsale,
                 <br />
                 Cork, China
-              </p>
-              <a
+              </motion.p>
+              <motion.a
                 href="mailto:info@marvella.com"
                 onClick={(e) => e.preventDefault()}
+                initial={prefersReducedMotion ? false : { y: 28, opacity: 0 }}
+                animate={
+                  isFooterInView ? { y: 0, opacity: 1 } : { y: 28, opacity: 0 }
+                }
+                transition={{
+                  duration: 1.25,
+                  delay: 0.26,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
                 className="block hover:text-white transition-colors"
               >
                 info@marvella.com
-              </a>
-              <div className="text-zinc-300">(+12) 808 130 1190</div>
+              </motion.a>
+              <motion.div
+                initial={
+                  prefersReducedMotion
+                    ? false
+                    : { y: 28, opacity: 0, scale: 0.68 }
+                }
+                animate={
+                  isFooterInView
+                    ? { y: 0, opacity: 1, scale: 1 }
+                    : { y: 28, opacity: 0, scale: 0.68 }
+                }
+                transition={{
+                  duration: 1.35,
+                  delay: 0.34,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                style={{ transformOrigin: "center center" }}
+                className="w-fit text-zinc-300"
+              >
+                (+12) 808 130 1190
+              </motion.div>
             </div>
           </div>
 
           {/* Right: MENU, SHOP, CART */}
           <div className="grid grid-cols-3 gap-8 @2xl:gap-14 @3xl:w-[52%]">
-            {MARVELLA_FOOTER_COLUMNS.map((col) => (
-              <div key={col.title}>
+            {MARVELLA_FOOTER_COLUMNS.map((col, colIdx) => (
+              <motion.div
+                key={col.title}
+                initial={prefersReducedMotion ? false : { x: 32, opacity: 0 }}
+                animate={
+                  isFooterInView
+                    ? { x: 0, opacity: 1 }
+                    : { x: 32, opacity: 0 }
+                }
+                transition={{
+                  duration: 1.25,
+                  delay: 0.15 + colIdx * 0.12,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+              >
                 <div className="text-[10.5px] font-medium tracking-[0.06em] uppercase text-white mb-2.5">
                   {col.title}
                 </div>
@@ -2121,50 +2742,119 @@ function MarvellaFooter({
                     </li>
                   ))}
                 </ul>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
 
         {/* Middle Divider + White Get Started Pill */}
-        <div className="relative mt-8 @2xl:mt-10 flex items-center justify-end">
-          <div className="pointer-events-none absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-white/25" />
-          <button
+        <div
+          ref={dividerRef}
+          className="relative mt-8 @2xl:mt-10 flex items-center justify-end"
+        >
+          <motion.div
+            initial={prefersReducedMotion ? false : { scaleX: 0 }}
+            animate={isDividerInView ? { scaleX: 1 } : { scaleX: 0 }}
+            transition={{
+              duration: 2.8,
+              delay: 0.35,
+              ease: [0.16, 1, 0.3, 1],
+            }}
+            style={{ transformOrigin: "right center" }}
+            className="pointer-events-none absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-white/40"
+          />
+          <motion.button
             type="button"
+            initial={prefersReducedMotion ? false : { x: 48, opacity: 0 }}
+            animate={
+              isDividerInView ? { x: 0, opacity: 1 } : { x: 48, opacity: 0 }
+            }
+            transition={{
+              duration: 1.25,
+              delay: 0.15,
+              ease: [0.16, 1, 0.3, 1],
+            }}
             className="relative z-10 shrink-0 rounded-full bg-white text-zinc-950 px-4 py-1.5 text-[11px] font-medium hover:bg-zinc-200 transition-colors cursor-pointer"
           >
             Get Started
-          </button>
+          </motion.button>
         </div>
 
         {/* Bottom Legal & Description Row */}
         <div className="mt-4 flex flex-col @2xl:flex-row @2xl:items-start justify-between gap-4">
-          <p className="m-0 max-w-[320px] @md:max-w-[350px] text-[10.5px] leading-[1.55] text-zinc-400">
+          <motion.p
+            initial={
+              prefersReducedMotion ? false : { opacity: 0, scale: 0.68 }
+            }
+            animate={
+              isFooterInView
+                ? { opacity: 1, scale: 1 }
+                : { opacity: 0, scale: 0.68 }
+            }
+            transition={{
+              duration: 1.35,
+              delay: 0.15,
+              ease: [0.16, 1, 0.3, 1],
+            }}
+            style={{ transformOrigin: "center center" }}
+            className="m-0 max-w-[320px] @md:max-w-[350px] text-[10.5px] leading-[1.55] text-zinc-400"
+          >
             From branding to digital marketing, our expert team is here to
             elevate your brand and connect you with your audience.
-          </p>
+          </motion.p>
 
           <div className="flex items-center gap-8 @2xl:gap-14 text-[10px] font-medium tracking-[0.06em] uppercase text-zinc-300">
-            <a
+            <motion.a
               href="#terms"
               onClick={(e) => e.preventDefault()}
-              className="hover:text-white transition-colors"
+              initial={
+                prefersReducedMotion ? false : { opacity: 0, scale: 0.68 }
+              }
+              animate={
+                isFooterInView
+                  ? { opacity: 1, scale: 1 }
+                  : { opacity: 0, scale: 0.68 }
+              }
+              transition={{
+                duration: 1.35,
+                delay: 0.22,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              style={{ transformOrigin: "center center" }}
+              className="inline-block hover:text-white transition-colors"
             >
               TERMS &amp; CONDITIONS
-            </a>
-            <a
+            </motion.a>
+            <motion.a
               href="#privacy"
               onClick={(e) => e.preventDefault()}
-              className="hover:text-white transition-colors"
+              initial={
+                prefersReducedMotion ? false : { opacity: 0, scale: 0.68 }
+              }
+              animate={
+                isFooterInView
+                  ? { opacity: 1, scale: 1 }
+                  : { opacity: 0, scale: 0.68 }
+              }
+              transition={{
+                duration: 1.35,
+                delay: 0.3,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              style={{ transformOrigin: "center center" }}
+              className="inline-block hover:text-white transition-colors"
             >
               PRIVACY POLICY
-            </a>
+            </motion.a>
           </div>
         </div>
       </div>
 
-      {/* Bottom Oversized Left-to-Right Marquee (Starts when footer enters view) */}
-      <div className="mt-8 @2xl:mt-10 w-full overflow-hidden select-none">
+      {/* Bottom Oversized Left-to-Right Marquee (Starts when marquee enters view) */}
+      <div
+        ref={marqueeRef}
+        className="mt-8 @2xl:mt-10 w-full overflow-hidden select-none"
+      >
         {prefersReducedMotion ? (
           <div className="whitespace-nowrap text-[64px] @md:text-[96px] @3xl:text-[132px] font-normal leading-[0.86] tracking-[-0.045em] text-white px-5">
             {marqueePhrase}
@@ -2173,9 +2863,10 @@ function MarvellaFooter({
           <motion.div
             className="flex w-max will-change-transform"
             initial={{ x: "-50%" }}
-            animate={isFooterInView ? { x: ["-50%", "0%"] } : { x: "-50%" }}
+            animate={isMarqueeInView ? { x: ["-50%", "0%"] } : { x: "-50%" }}
             transition={{
-              duration: 90,
+              duration: 55,
+              delay: 0.2,
               repeat: Infinity,
               ease: "linear",
             }}
@@ -2239,7 +2930,12 @@ function MarvellaHeroPreview({
   }, [prefersReducedMotion]);
 
   return (
-    <div className="not-prose @container relative w-full overflow-x-clip">
+    <motion.div
+      initial={prefersReducedMotion ? false : { opacity: 0, y: 120 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 1.9, ease: [0.16, 1, 0.3, 1] }}
+      className="not-prose @container relative w-full overflow-x-clip"
+    >
       {/* Continuous Top-to-Bottom Vertical Dashed Grid Lines Across All Sections */}
       <div
         aria-hidden="true"
@@ -2284,36 +2980,62 @@ function MarvellaHeroPreview({
         {/* Mobile Top Row: Brand left + Icons right */}
         <div className="flex items-center justify-between @md:contents">
           {/* Desktop Left: Contact Info */}
-          <div className="hidden @md:block pl-2 text-[10.5px] @2xl:text-[11px] leading-[1.45] text-zinc-600 dark:text-zinc-400">
-            <a
+          <div className="hidden @md:flex flex-col gap-1.5 pl-2 text-[10.5px] @2xl:text-[11px] leading-tight text-zinc-600 dark:text-zinc-400">
+            <motion.a
               href="mailto:info@marvella.com"
               onClick={(e) => e.preventDefault()}
-              className="block hover:text-zinc-950 dark:hover:text-white transition-colors"
+              initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.68 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 1.5, delay: 0.65, ease: [0.16, 1, 0.3, 1] }}
+              style={{ transformOrigin: "center center" }}
+              className="block w-fit hover:text-zinc-950 dark:hover:text-white transition-colors"
             >
               info@marvella.com
-            </a>
-            <span>(+12) 808 130 1190</span>
+            </motion.a>
+            <motion.span
+              initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.68 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 1.5, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
+              style={{ transformOrigin: "center center" }}
+              className="block w-fit"
+            >
+              (+12) 808 130 1190
+            </motion.span>
           </div>
 
           {/* Brand Wordmark (Left on mobile, Center on @md+) */}
-          <a
+          <motion.a
             href="#home"
             onClick={(e) => e.preventDefault()}
+            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.68 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.5, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            style={{ transformOrigin: "center center" }}
             className={cn(
-              "text-[18px] @2xl:text-[19px] font-normal tracking-[-0.02em]",
+              "inline-block text-[18px] @2xl:text-[19px] font-normal tracking-[-0.02em]",
               isDark ? "text-white" : "text-zinc-950",
             )}
           >
             marvella.
-          </a>
+          </motion.a>
 
           {/* Top Right: Social Icons + Follow us + Theme Toggle */}
           <div className="flex items-center gap-1.5 @2xl:gap-2.5">
             {onToggleTheme && (
-              <button
+              <motion.button
                 type="button"
                 onClick={onToggleTheme}
                 aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+                initial={
+                  prefersReducedMotion ? false : { opacity: 0, scale: 0.35 }
+                }
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{
+                  duration: 1.65,
+                  delay: 0.5,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                style={{ transformOrigin: "center center" }}
                 className={cn(
                   "h-6.5 w-6.5 @md:h-7 @md:w-7 rounded-full border flex items-center justify-center transition-colors",
                   isDark
@@ -2321,54 +3043,100 @@ function MarvellaHeroPreview({
                     : "border-zinc-400/70 text-zinc-700 hover:bg-zinc-900/5",
                 )}
               >
-                {isDark ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
-              </button>
+                <motion.span
+                  initial={
+                    prefersReducedMotion ? false : { opacity: 0, scale: 0.4 }
+                  }
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{
+                    duration: 0.85,
+                    delay: 1.05,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
+                  className="inline-flex items-center justify-center"
+                >
+                  {isDark ? (
+                    <Sun className="h-3.5 w-3.5" />
+                  ) : (
+                    <Moon className="h-3.5 w-3.5" />
+                  )}
+                </motion.span>
+              </motion.button>
             )}
 
-            <div className="flex items-center gap-1.5">
-              <a
-                href="#instagram"
-                onClick={(e) => e.preventDefault()}
-                aria-label="Instagram"
-                className={cn(
-                  "h-6.5 w-6.5 @md:h-7 @md:w-7 rounded-full border flex items-center justify-center transition-colors",
-                  isDark
-                    ? "border-white/25 text-zinc-200 hover:bg-white/10"
-                    : "border-zinc-400/75 text-zinc-800 hover:bg-zinc-900/5",
-                )}
-              >
-                <InstagramOutlineGlyph className="h-3.5 w-3.5" />
-              </a>
-              <a
-                href="#x"
-                onClick={(e) => e.preventDefault()}
-                aria-label="X"
-                className={cn(
-                  "h-6.5 w-6.5 @md:h-7 @md:w-7 rounded-full border flex items-center justify-center transition-colors",
-                  isDark
-                    ? "border-white/25 text-zinc-200 hover:bg-white/10"
-                    : "border-zinc-400/75 text-zinc-800 hover:bg-zinc-900/5",
-                )}
-              >
-                <XOutlineGlyph className="h-3 w-3" />
-              </a>
-              <a
-                href="#youtube"
-                onClick={(e) => e.preventDefault()}
-                aria-label="YouTube"
-                className={cn(
-                  "h-6.5 w-6.5 @md:h-7 @md:w-7 rounded-full border flex items-center justify-center transition-colors",
-                  isDark
-                    ? "border-white/25 text-zinc-200 hover:bg-white/10"
-                    : "border-zinc-400/75 text-zinc-800 hover:bg-zinc-900/5",
-                )}
-              >
-                <YouTubeOutlineGlyph className="h-3.5 w-3.5" />
-              </a>
+            <div className="relative z-10 flex items-center gap-1.5">
+              {[
+                {
+                  href: "#instagram",
+                  label: "Instagram",
+                  icon: <InstagramOutlineGlyph className="h-3.5 w-3.5" />,
+                },
+                {
+                  href: "#x",
+                  label: "X",
+                  icon: <XOutlineGlyph className="h-3 w-3" />,
+                },
+                {
+                  href: "#youtube",
+                  label: "YouTube",
+                  icon: <YouTubeOutlineGlyph className="h-3.5 w-3.5" />,
+                },
+              ].map((item, idx) => (
+                <motion.a
+                  key={item.label}
+                  href={item.href}
+                  onClick={(e) => e.preventDefault()}
+                  aria-label={item.label}
+                  initial={
+                    prefersReducedMotion ? false : { opacity: 0, scale: 0.35 }
+                  }
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{
+                    duration: 1.15,
+                    delay: 0.45 + idx * 0.12,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
+                  style={{ transformOrigin: "center center" }}
+                  className={cn(
+                    "h-6.5 w-6.5 @md:h-7 @md:w-7 rounded-full border flex items-center justify-center transition-colors",
+                    isDark
+                      ? "border-white/25 text-zinc-200 hover:bg-white/10"
+                      : "border-zinc-400/75 text-zinc-800 hover:bg-zinc-900/5",
+                  )}
+                >
+                  <motion.span
+                    initial={
+                      prefersReducedMotion ? false : { opacity: 0, scale: 0.4 }
+                    }
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{
+                      duration: 0.85,
+                      delay: 1.15 + idx * 0.12,
+                      ease: [0.16, 1, 0.3, 1],
+                    }}
+                    className="inline-flex items-center justify-center"
+                  >
+                    {item.icon}
+                  </motion.span>
+                </motion.a>
+              ))}
             </div>
 
-            <span className="hidden @md:inline text-[11px] font-medium text-zinc-700 dark:text-zinc-300 ml-0.5">
-              Follow us
+            <span className="hidden @md:inline-block overflow-hidden ml-0.5">
+              <motion.span
+                initial={
+                  prefersReducedMotion ? false : { x: -40, opacity: 0 }
+                }
+                animate={{ x: 0, opacity: 1 }}
+                transition={{
+                  duration: 1.25,
+                  delay: 1.35,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                className="inline-block text-[11px] font-medium text-zinc-700 dark:text-zinc-300"
+              >
+                Follow us
+              </motion.span>
             </span>
           </div>
         </div>
@@ -2398,9 +3166,15 @@ function MarvellaHeroPreview({
         {/* Top-Right [SCROLL DOWN] Tag aligned after the 71% dashed line */}
         <div className="relative z-20 flex items-center justify-end">
           <div className="w-auto @3xl:w-[27%] @3xl:pl-3 @4xl:pl-4">
-            <span className="text-[10px] font-medium tracking-[0.04em] uppercase text-zinc-500 dark:text-zinc-400">
+            <motion.span
+              initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.68 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 1.5, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
+              style={{ transformOrigin: "center center" }}
+              className="inline-block text-[10px] font-medium tracking-[0.04em] uppercase text-zinc-500 dark:text-zinc-400"
+            >
               [SCROLL DOWN]
-            </span>
+            </motion.span>
           </div>
         </div>
 
@@ -2418,10 +3192,58 @@ function MarvellaHeroPreview({
             )}
           >
             <div>
-              <span className="inline-block mr-4 @md:mr-10 @3xl:mr-[60px]">where</span>
-              <span>- a style</span>
+              <motion.span
+                initial={
+                  prefersReducedMotion
+                    ? false
+                    : { opacity: 0, x: 54, scale: 0.78 }
+                }
+                animate={{ opacity: 1, x: 0, scale: 1 }}
+                transition={{
+                  duration: 1.65,
+                  delay: 0.35,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                style={{ transformOrigin: "right center" }}
+                className="inline-block mr-4 @md:mr-10 @3xl:mr-[60px]"
+              >
+                where
+              </motion.span>
+              <motion.span
+                initial={
+                  prefersReducedMotion
+                    ? false
+                    : { opacity: 0, x: -54, scale: 0.78 }
+                }
+                animate={{ opacity: 1, x: 0, scale: 1 }}
+                transition={{
+                  duration: 1.65,
+                  delay: 0.35,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                style={{ transformOrigin: "left center" }}
+                className="inline-block"
+              >
+                - a style
+              </motion.span>
             </div>
-            <div className="mt-1">moment</div>
+            <motion.div
+              initial={
+                prefersReducedMotion
+                  ? false
+                  : { opacity: 0, x: -54, scale: 0.78 }
+              }
+              animate={{ opacity: 1, x: 0, scale: 1 }}
+              transition={{
+                duration: 1.65,
+                delay: 0.48,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              style={{ transformOrigin: "left center" }}
+              className="mt-1 inline-block"
+            >
+              moment
+            </motion.div>
           </div>
         </div>
 
@@ -2461,15 +3283,28 @@ function MarvellaHeroPreview({
             <div>
               <div
                 className={cn(
-                  "text-[24px] font-normal tracking-[-0.03em] leading-none",
+                  "text-[24px] font-normal tracking-[-0.03em] leading-none tabular-nums",
                   isDark ? "text-white" : "text-zinc-950",
                 )}
               >
-                320K
+                <MarvellaCountUp
+                  target={320}
+                  suffix="K"
+                  prefersReducedMotion={prefersReducedMotion}
+                />
               </div>
-              <span className="text-[8.5px] font-medium tracking-[0.06em] uppercase text-zinc-500 dark:text-zinc-400">
+              <motion.span
+                initial={prefersReducedMotion ? false : { opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{
+                  duration: 0.9,
+                  delay: 0.3,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                className="inline-block text-[8.5px] font-medium tracking-[0.06em] uppercase text-zinc-500 dark:text-zinc-400"
+              >
                 INFLUENCED PEOPLE
-              </span>
+              </motion.span>
             </div>
           </div>
         </div>
@@ -2507,21 +3342,36 @@ function MarvellaHeroPreview({
             {"// FASHION"}
           </span>
           <div className="flex items-center gap-2">
-            <span className="text-[9.5px] font-medium text-zinc-500 dark:text-zinc-400">
+            <motion.span
+              initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.68 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 1.05, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
+              style={{ transformOrigin: "center center" }}
+              className="inline-block text-[9.5px] font-medium text-zinc-500 dark:text-zinc-400"
+            >
               [©2026]
-            </span>
-            <OrangeStarburstGlyph className="h-4 w-4 text-[#F97316]" />
+            </motion.span>
+            <motion.span
+              initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.68 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 1.05, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
+              style={{ transformOrigin: "center center" }}
+              className="inline-flex"
+            >
+              <OrangeStarburstGlyph className="h-4 w-4 text-[#F97316]" />
+            </motion.span>
           </div>
         </div>
 
         {/* Floating Chamfered [CHECK] CTA Card */}
         <motion.button
           type="button"
-          initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.92 }}
+          initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.68 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.45, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 1.5, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
           aria-label="Check collection"
           style={{
+            transformOrigin: "center center",
             clipPath:
               "polygon(22% 0, 100% 0, 100% 78%, 78% 100%, 0 100%, 0 22%)",
           }}
@@ -2541,7 +3391,7 @@ function MarvellaHeroPreview({
         {/* Desktop Lower Left & Right Editorial Metadata + Copy (@3xl+) */}
         <div className="hidden @3xl:flex relative z-20 mt-auto flex-row items-end justify-between gap-4 pt-3">
           {/* Left Column: Avatar Stack + Orange +, [©2026], Orange Starburst, Editorial Copy */}
-          <div className="flex flex-col gap-4 w-[29%] max-w-[270px]">
+          <div className="flex flex-col gap-12 w-[29%] max-w-[270px]">
             <div className="flex items-center -space-x-2 pl-14">
               {MARVELLA_AVATARS.map((avatar) => (
                 <img
@@ -2567,40 +3417,138 @@ function MarvellaHeroPreview({
             </div>
 
             <div className="flex items-center justify-between pl-2 pr-2">
-              <span className="text-[10px] font-medium tracking-wide text-zinc-500 dark:text-zinc-400">
+              <motion.span
+                initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.68 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 1.05, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                style={{ transformOrigin: "center center" }}
+                className="inline-block text-[10px] font-medium tracking-wide text-zinc-500 dark:text-zinc-400"
+              >
                 [©2026]
-              </span>
-              <OrangeStarburstGlyph className="h-5 w-5 text-[#F97316]" />
+              </motion.span>
+              <motion.span
+                initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.68 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 1.05, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                style={{ transformOrigin: "center center" }}
+                className="inline-flex"
+              >
+                <OrangeStarburstGlyph className="h-5 w-5 text-[#F97316]" />
+              </motion.span>
             </div>
 
-            <p className="m-0 pl-12 text-[11px] leading-[1.5] text-zinc-700 dark:text-zinc-300">
-              From everyday essentials to statement pieces, our curated
-              collection is designed to celebrate your style, wherever life
-              takes you.
+            <p className="m-0 ml-12 max-w-[205px] text-[10.5px] leading-[1.5] text-zinc-700 dark:text-zinc-300">
+              {[
+                "From everyday essentials to statement",
+                "pieces, our curated collection is",
+                "designed to celebrate your style,",
+                "wherever life takes you.",
+              ].map((line, idx) => (
+                <span key={line} className="block">
+                  <motion.span
+                    initial={
+                      prefersReducedMotion ? false : { y: 36, opacity: 0 }
+                    }
+                    animate={{ y: 0, opacity: 1 }}
+                    transition={{
+                      duration: 1.85,
+                      delay: 0.35 + idx * 0.24,
+                      ease: [0.16, 1, 0.3, 1],
+                    }}
+                    className="block"
+                  >
+                    {line}
+                  </motion.span>
+                </span>
+              ))}
             </p>
           </div>
 
           {/* Right Column: // FASHION, 320K INFLUENCED PEOPLE, Bottom Caption */}
-          <div className="flex flex-col items-end gap-4 w-[27%]">
+          <div className="flex flex-col items-end gap-12 w-[27%]">
             <div className="flex flex-col w-full items-start pl-3 @4xl:pl-4">
-              <span className="text-[10px] font-medium tracking-[0.06em] uppercase text-zinc-500 dark:text-zinc-400 self-end mb-2 pr-10">
+              <motion.span
+                initial={
+                  prefersReducedMotion
+                    ? false
+                    : { opacity: 0, x: -54, scale: 0.78 }
+                }
+                animate={{ opacity: 1, x: 0, scale: 1 }}
+                transition={{
+                  duration: 1.65,
+                  delay: 0.35,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                style={{ transformOrigin: "left center" }}
+                className="inline-block text-[10px] font-medium tracking-[0.06em] uppercase text-zinc-500 dark:text-zinc-400 self-end mb-2 pr-10"
+              >
                 {"// FASHION"}
-              </span>
-              <div
+              </motion.span>
+              <motion.div
+                initial={
+                  prefersReducedMotion
+                    ? false
+                    : { opacity: 0, x: -54, scale: 0.78 }
+                }
+                animate={{ opacity: 1, x: 0, scale: 1 }}
+                transition={{
+                  duration: 1.65,
+                  delay: 0.42,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                style={{ transformOrigin: "left center" }}
                 className={cn(
-                  "text-[34px] font-normal tracking-[-0.03em] leading-none",
+                  "text-[34px] font-normal tracking-[-0.03em] leading-none tabular-nums",
                   isDark ? "text-white" : "text-zinc-950",
                 )}
               >
-                320K
-              </div>
-              <span className="text-[9px] font-medium tracking-[0.06em] uppercase text-zinc-500 dark:text-zinc-400 mt-1 text-left">
+                <MarvellaCountUp
+                  target={320}
+                  suffix="K"
+                  prefersReducedMotion={prefersReducedMotion}
+                />
+              </motion.div>
+              <motion.span
+                initial={
+                  prefersReducedMotion
+                    ? false
+                    : { opacity: 0, x: -54, scale: 0.78 }
+                }
+                animate={{ opacity: 1, x: 0, scale: 1 }}
+                transition={{
+                  duration: 1.65,
+                  delay: 0.5,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                style={{ transformOrigin: "left center" }}
+                className="inline-block text-[9px] font-medium tracking-[0.06em] uppercase text-zinc-500 dark:text-zinc-400 mt-1 text-left"
+              >
                 INFLUENCED PEOPLE
-              </span>
+              </motion.span>
             </div>
 
-            <p className="m-0 text-[11px] leading-[1.45] text-zinc-700 dark:text-zinc-300 text-right max-w-[160px]">
-              Step into effortless elegance with Marvella
+            <p className="m-0 text-[11px] leading-[1.45] text-zinc-700 dark:text-zinc-300 text-left max-w-[165px]">
+              {[
+                "Step into effortless",
+                "elegance with Marvella",
+              ].map((line, idx) => (
+                <span key={line} className="block">
+                  <motion.span
+                    initial={
+                      prefersReducedMotion ? false : { y: 36, opacity: 0 }
+                    }
+                    animate={{ y: 0, opacity: 1 }}
+                    transition={{
+                      duration: 1.85,
+                      delay: 0.35 + idx * 0.24,
+                      ease: [0.16, 1, 0.3, 1],
+                    }}
+                    className="block"
+                  >
+                    {line}
+                  </motion.span>
+                </span>
+              ))}
             </p>
           </div>
         </div>
@@ -2646,7 +3594,7 @@ function MarvellaHeroPreview({
 
       {/* Editorial Black Footer with In-View Left-to-Right Marquee */}
       <MarvellaFooter prefersReducedMotion={prefersReducedMotion} />
-    </div>
+    </motion.div>
   );
 }
 

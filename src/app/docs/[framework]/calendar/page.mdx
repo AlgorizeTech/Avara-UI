@@ -102,7 +102,7 @@ export default function LiquidGlassCalendar() {
         {
           prop: "color",
           effect:
-            "recolours the Add button, active states and focus rings. It is black and white until set.",
+            "recolours the Add button, active states and focus rings. It follows the theme primary until set.",
         },
       ],
       props: { variant: "default", showNotes: true },
@@ -277,8 +277,7 @@ export default function LiquidGlassCalendar() {
         </td>
         <td>
           Accent for the Add button, active states and focus rings. The
-          default is black in light mode and white in dark mode; pass any CSS
-          colour to change it.
+          default is the theme primary; pass any CSS colour to change it.
         </td>
       </tr>
     </tbody>

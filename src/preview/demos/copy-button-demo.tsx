@@ -27,8 +27,8 @@ export default function CopyButtonDemo({
   /** Which preview to render. */
   example?: "basic" | "variants" | "sizes" | "icon" | "field" | "inset" | "code" | "labels";
 }) {
-  // The picker's "Default" chip means the component's own black and white.
-  const color = isDefaultAccent(pickerColor) ? "mono" : toBlockColor(pickerColor);
+  // The picker's "Default" chip means the theme's primary.
+  const color = isDefaultAccent(pickerColor) ? "primary" : toBlockColor(pickerColor);
   const frame = "w-full flex items-center justify-center min-h-[300px] px-6 relative z-10";
 
   if (example === "variants") {
