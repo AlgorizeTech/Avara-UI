@@ -128,7 +128,7 @@ export function ThemeColorPicker({
 				</Cell>
 			)}
 			{themes && (
-				<div className="grid max-h-72 grid-cols-3 gap-2 overflow-y-auto p-1">
+				<div className="grid max-h-72 grid-cols-3 gap-2 overflow-y-auto p-1 py-1.5">
 					{THEME_PRESETS.map((p, i) => {
 						const c = p.colors[mode];
 						const value = toThemeAccent(p.name);

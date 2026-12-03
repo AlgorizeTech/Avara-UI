@@ -411,7 +411,7 @@ No extra packages. It needs only React and the `cn` helper, with no `next/*` imp
 
 ## How do I change the Button colour?
 
-Pass `color` with a named preset such as `"indigo"` or `"rose"`, or any hex value. Leave it unset and the button is black on white, flipped in dark mode. It never reads your theme's `--primary`.
+Pass `color` with a named preset such as `"indigo"` or `"rose"`, or any hex value. Leave it unset and the button follows your theme's `--primary`.
 
 ## How is Button different from Action Button?
 
