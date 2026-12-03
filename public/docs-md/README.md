@@ -2,8 +2,8 @@
 
 This directory contains auto-generated Markdown versions of all MDX documentation pages.
 
-**Generated at:** 2026-12-03T08:47:12.407Z
-**Total files:** 353
+**Generated at:** 2026-12-03T10:36:24.245Z
+**Total files:** 355
 
 ## Available Files
 
@@ -132,6 +132,7 @@ This directory contains auto-generated Markdown versions of all MDX documentatio
 - [nextjs/qr-code-generator](/docs-md/nextjs-qr-code-generator.md) - Source: `[framework]\qr-code-generator\page.mdx`
 - [nextjs/radial-orbital-timeline](/docs-md/nextjs-radial-orbital-timeline.md) - Source: `[framework]\radial-orbital-timeline\page.mdx`
 - [nextjs/radio-button](/docs-md/nextjs-radio-button.md) - Source: `[framework]\radio-button\page.mdx`
+- [nextjs/range-slider](/docs-md/nextjs-range-slider.md) - Source: `[framework]\range-slider\page.mdx`
 - [nextjs/resizable](/docs-md/nextjs-resizable.md) - Source: `[framework]\resizable\page.mdx`
 - [nextjs/reviews](/docs-md/nextjs-reviews.md) - Source: `[framework]\reviews\page.mdx`
 - [nextjs/ribbon-drift](/docs-md/nextjs-ribbon-drift.md) - Source: `[framework]\ribbon-drift\page.mdx`
@@ -308,6 +309,7 @@ This directory contains auto-generated Markdown versions of all MDX documentatio
 - [reactjs/qr-code-generator](/docs-md/reactjs-qr-code-generator.md) - Source: `[framework]\qr-code-generator\page.mdx`
 - [reactjs/radial-orbital-timeline](/docs-md/reactjs-radial-orbital-timeline.md) - Source: `[framework]\radial-orbital-timeline\page.mdx`
 - [reactjs/radio-button](/docs-md/reactjs-radio-button.md) - Source: `[framework]\radio-button\page.mdx`
+- [reactjs/range-slider](/docs-md/reactjs-range-slider.md) - Source: `[framework]\range-slider\page.mdx`
 - [reactjs/resizable](/docs-md/reactjs-resizable.md) - Source: `[framework]\resizable\page.mdx`
 - [reactjs/reviews](/docs-md/reactjs-reviews.md) - Source: `[framework]\reviews\page.mdx`
 - [reactjs/ribbon-drift](/docs-md/reactjs-ribbon-drift.md) - Source: `[framework]\ribbon-drift\page.mdx`

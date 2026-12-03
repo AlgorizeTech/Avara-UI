@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-03T08:47:12.146Z",
-  "totalFiles": 353,
+  "generatedAt": "2026-12-03T10:36:24.229Z",
+  "totalFiles": 355,
   "files": [
     {
       "name": "docs",
@@ -751,6 +751,12 @@
       "path": "/docs-md/nextjs-radio-button.md",
       "url": "/docs/nextjs/radio-button",
       "originalMdx": "[framework]\\radio-button\\page.mdx"
+    },
+    {
+      "name": "nextjs/range-slider",
+      "path": "/docs-md/nextjs-range-slider.md",
+      "url": "/docs/nextjs/range-slider",
+      "originalMdx": "[framework]\\range-slider\\page.mdx"
     },
     {
       "name": "nextjs/resizable",
@@ -1807,6 +1813,12 @@
       "path": "/docs-md/reactjs-radio-button.md",
       "url": "/docs/reactjs/radio-button",
       "originalMdx": "[framework]\\radio-button\\page.mdx"
+    },
+    {
+      "name": "reactjs/range-slider",
+      "path": "/docs-md/reactjs-range-slider.md",
+      "url": "/docs/reactjs/range-slider",
+      "originalMdx": "[framework]\\range-slider\\page.mdx"
     },
     {
       "name": "reactjs/resizable",
