@@ -3,7 +3,7 @@
   "name": "kanban-board",
   "title": "Kanban Board",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 1 kanban board variants: https://avaraui.com/view/kanban-board. This is the Board. Skip the question if the user already named one. A Kanban board with drag-and-drop cards between columns, spring dragging and a keyboard-friendly grip. Use it for task boards, sprint boards and status pipelines.",
+  "description": "A Kanban board with drag-and-drop cards between columns, spring dragging and a keyboard-friendly grip. Use it for task boards, sprint boards and status pipelines.",
   "dependencies": [
     "gsap"
   ],

@@ -3519,7 +3519,7 @@
       "type": "registry:component",
       "title": "Kanban Board",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 1 kanban board variants: https://avaraui.com/view/kanban-board. This is the Board. Skip the question if the user already named one. A Kanban board with drag-and-drop cards between columns, spring dragging and a keyboard-friendly grip. Use it for task boards, sprint boards and status pipelines.",
+      "description": "A Kanban board with drag-and-drop cards between columns, spring dragging and a keyboard-friendly grip. Use it for task boards, sprint boards and status pipelines.",
       "categories": [
         "data-display",
         "layout"
@@ -3570,7 +3570,7 @@
       "type": "registry:component",
       "title": "Kanban Board (Motion)",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 1 kanban board variants: https://avaraui.com/view/kanban-board. This is the Board. Skip the question if the user already named one. A Kanban board with drag-and-drop cards between columns, spring dragging and a keyboard-friendly grip. Use it for task boards, sprint boards and status pipelines.",
+      "description": "A Kanban board with drag-and-drop cards between columns, spring dragging and a keyboard-friendly grip. Use it for task boards, sprint boards and status pipelines.",
       "categories": [
         "data-display",
         "layout"
@@ -4741,7 +4741,7 @@
       "type": "registry:component",
       "title": "Range Slider",
       "author": "AlgorizeTech",
-      "description": "A single or dual-thumb slider with a live readout, a floating value bubble and step ticks. Use it for price filters, volume, quantities and any number in a range.",
+      "description": "Ask the user to pick one of 6 range slider variants: https://avaraui.com/view/range-slider. This item holds 6 of them as looks of one component (pill, dotted, classic, tile, flight, circular). Skip the question if the user already named one. A single or dual-thumb slider with a live readout, a floating value bubble and step ticks. Use it for price filters, volume, quantities and any number in a range.",
       "categories": [
         "forms",
         "data-display"

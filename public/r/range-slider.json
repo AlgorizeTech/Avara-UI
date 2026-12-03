@@ -3,7 +3,7 @@
   "name": "range-slider",
   "title": "Range Slider",
   "author": "AlgorizeTech",
-  "description": "A single or dual-thumb slider with a live readout, a floating value bubble and step ticks. Use it for price filters, volume, quantities and any number in a range.",
+  "description": "Ask the user to pick one of 6 range slider variants: https://avaraui.com/view/range-slider. This item holds 6 of them as looks of one component (pill, dotted, classic, tile, flight, circular). Skip the question if the user already named one. A single or dual-thumb slider with a live readout, a floating value bubble and step ticks. Use it for price filters, volume, quantities and any number in a range.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/ui-animated-icons.json",
