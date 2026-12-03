@@ -5,6 +5,7 @@ import { THEME_PRESETS } from "@/lib/theme-presets";
 import { toThemeAccent } from "@/lib/theme-accent";
 import { resolveAccent } from "@/lib/accent";
 import { Cell, Shell } from "@/components/custom/color-picker";
+import { useSlidingPill } from "@/components/site/sliding-pill";
 
 export interface ThemeColorPickerProps {
 	color: string;
@@ -38,6 +39,18 @@ export function ThemeColorPicker({
 	const [open, setOpen] = React.useState(false);
 	const { resolvedTheme } = useTheme();
 	const mode = resolvedTheme === "dark" ? "dark" : "light";
+	const pill = useSlidingPill(color);
+	const [hovered, setHovered] = React.useState<string | null>(null);
+	const hover = useSlidingPill(hovered, "data-pill-hover");
+	const { ref: setPillRef } = pill;
+	const { ref: setHoverRef } = hover;
+	const gridRef = React.useCallback(
+		(el: HTMLDivElement | null) => {
+			setPillRef(el);
+			setHoverRef(el);
+		},
+		[setPillRef, setHoverRef],
+	);
 
 	// What the collapsed pill shows: the chosen colour (black until one is picked).
 	const preset = THEME_PRESETS.find((p) => toThemeAccent(p.name) === color);
@@ -55,6 +68,7 @@ export function ThemeColorPicker({
 			label={label}
 			note={note}
 			fill={fill}
+			overlay
 			className={cn(themes && "max-w-[22rem]", className)}>
 			{!themes && (
 			<Cell row={0}>
@@ -128,7 +142,11 @@ export function ThemeColorPicker({
 				</Cell>
 			)}
 			{themes && (
-				<div className="grid max-h-72 grid-cols-3 gap-2 overflow-y-auto p-1 py-1.5">
+				<div
+					ref={gridRef}
+					onPointerLeave={() => setHovered(null)}
+					className="relative grid max-h-72 grid-cols-3 gap-2 overflow-y-auto p-1 py-1.5">
+					{pill.pill("z-10 rounded-2xl bg-foreground/[0.09]")}
 					{THEME_PRESETS.map((p, i) => {
 						const c = p.colors[mode];
 						const value = toThemeAccent(p.name);
@@ -138,11 +156,16 @@ export function ThemeColorPicker({
 								<button
 									type="button"
 									aria-pressed={selected}
+									data-pill-active={selected || undefined}
+									data-pill-hover={hovered === p.name || undefined}
+									onPointerEnter={() => setHovered(p.name)}
+									onFocus={() => setHovered(p.name)}
+									onBlur={() => setHovered(null)}
 									onClick={() => onChange(selected ? "primary" : value)}
 									style={{ background: c.background, color: c.foreground, borderColor: c.border }}
 									className={cn(
-										"flex w-full flex-col gap-3 rounded-2xl border p-3 text-left cursor-pointer transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md motion-reduce:transition-none",
-										selected && SELECTED_RING,
+										"relative flex w-full flex-col gap-3 rounded-2xl border p-3 text-left cursor-pointer",
+										selected && !pill.ready && "after:pointer-events-none after:absolute after:inset-0 after:rounded-2xl after:bg-foreground/[0.09]",
 									)}>
 									<span className="flex -space-x-2">
 										{[c.primary, c.secondary, c.accent, c.muted].map((fill, j) => (
@@ -172,6 +195,7 @@ export function ThemeColorPicker({
 							</Cell>
 						);
 					})}
+					{hover.pill("z-10 rounded-2xl bg-foreground/[0.05]")}
 				</div>
 			)}
 		</Shell>

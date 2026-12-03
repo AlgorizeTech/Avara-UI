@@ -1191,11 +1191,9 @@ export function ExampleShowcase({
   const [localColor, setLocalColor] = useState(defaultColor);
   const color = shared ? shared.color : localColor;
   const setColor = shared ? shared.setColor : setLocalColor;
-  const ownsPicker = colorControl
-    ? shared
-      ? shared.claimPicker(instanceId)
-      : true
-    : false;
+  // The picker is a theme switcher, so every gallery offers it; `colorControl`
+  // only decides whether the accent is also bridged into the demo's props.
+  const ownsPicker = shared ? shared.claimPicker(instanceId) : true;
 
   const seededRef = useRef(false);
   useEffect(() => {
@@ -1367,7 +1365,7 @@ export function ExampleShowcase({
                 code: effectiveCode,
               }}
               controlCard={index === 0 ? controlCard : null}
-              accent={colorControl ? color : undefined}
+              accent={color}
               options={example.options ?? options}
               minHeight={example.minHeight ?? minHeight}
               maxHeight={example.maxHeight ?? maxHeight}

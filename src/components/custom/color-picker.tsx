@@ -243,6 +243,8 @@ const PICKER_CSS = `
 .ui-cp-panel{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows 700ms var(--ui-cp-ease),visibility 0s linear 700ms}
 .ui-cp-panel[data-state="open"]{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows 700ms var(--ui-cp-ease),visibility 0s}
 .ui-cp-inner{min-height:0;overflow:hidden}
+.ui-cp-panel.ui-cp-float{opacity:0;filter:blur(8px);transition:grid-template-rows 700ms var(--ui-cp-ease),opacity 200ms ease-in,filter 200ms ease-in,visibility 0s linear 700ms}
+.ui-cp-panel.ui-cp-float[data-state="open"]{opacity:1;filter:none;transition:grid-template-rows 700ms var(--ui-cp-ease),opacity 320ms var(--ui-cp-ease),filter 320ms var(--ui-cp-ease),visibility 0s}
 @keyframes ui-cp-in{from{opacity:0;translate:0 14px;filter:blur(10px)}}
 @keyframes ui-cp-in-x{from{opacity:0;translate:-14px 0;filter:blur(10px)}}
 @keyframes ui-cp-out{from{opacity:1;translate:none;filter:none}to{opacity:0;translate:0 -4px;filter:blur(6px)}}
@@ -308,6 +310,7 @@ export function Shell({
   fill,
   children,
   className,
+  overlay = false,
 }: {
   open: boolean;
   setOpen: (open: boolean) => void;
@@ -317,6 +320,8 @@ export function Shell({
   fill: string;
   children: ReactNode;
   className?: string;
+  /** Opens over the content below instead of pushing it down: one card that grows in place, and blurs away on close. */
+  overlay?: boolean;
 }) {
   const root = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -341,21 +346,17 @@ export function Shell({
     }
   };
 
-  return (
-    <div
-      ref={root}
-      data-state={state}
-      onKeyDown={onKeyDown}
-      className={cn(
-        "ui-cp w-full max-w-[19rem] rounded-[1.75rem] bg-card p-1.5 text-card-foreground",
-        "ring-1 ring-[#F7F7F6] dark:ring-border/60",
-        "shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]",
-        "transition-shadow duration-700 motion-reduce:transition-none",
-        SOFT,
-        "data-[state=open]:shadow-[0_24px_48px_-24px_rgb(0_0_0/0.28)]",
-        className,
-      )}
-    >
+  const tray = cn(
+    "ui-cp w-full rounded-[1.75rem] bg-card p-1.5 text-card-foreground",
+    "ring-1 ring-[#F7F7F6] dark:ring-border/60",
+    "shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]",
+    "transition-shadow duration-700 motion-reduce:transition-none",
+    SOFT,
+    "data-[state=open]:shadow-[0_24px_48px_-24px_rgb(0_0_0/0.28)]",
+  );
+
+  const content = (
+    <>
       <style>{PICKER_CSS}</style>
       <button
         ref={trigger}
@@ -392,11 +393,27 @@ export function Shell({
           <PaletteIcon className="size-4" />
         </span>
       </button>
-      <div id={panelId} data-state={state} className="ui-cp-panel">
+      <div id={panelId} data-state={state} className={cn("ui-cp-panel", overlay && "ui-cp-float")}>
         <div className="ui-cp-inner">
           <div className="flex flex-col gap-2.5 px-2 pb-2 pt-1.5">{children}</div>
         </div>
       </div>
+    </>
+  );
+
+  // Overlay: the root keeps the closed pill's height (tray padding 6 + trigger
+  // padding 8 + 36px swatch, both sides = 4rem), and the tray floats from its top.
+  return (
+    <div
+      ref={root}
+      data-state={state}
+      onKeyDown={onKeyDown}
+      className={cn(
+        overlay ? "relative z-10 h-16 w-full max-w-[19rem] data-[state=open]:z-50" : cn(tray, "max-w-[19rem]"),
+        className,
+      )}
+    >
+      {overlay ? <div data-state={state} className={cn(tray, "absolute inset-x-0 top-0")}>{content}</div> : content}
     </div>
   );
 }
