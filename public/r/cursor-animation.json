@@ -3,7 +3,7 @@
   "name": "cursor-animation",
   "title": "Cursor Animation",
   "author": "AlgorizeTech",
-  "description": "Soft custom cursors for a region: image trail, label pill, frosted disc, pixel trail, name tag, magnetic frame and glow trail. Use it on portfolio and agency sites.",
+  "description": "Ask the user to pick one of 7 cursor animation variants: https://avaraui.com/view/cursor-animation. This item holds 7 of them as looks of one component (image-trail, pixel-trail, glow-trail, label, cursor, name-tag, magnetic). Skip the question if the user already named one. Soft custom cursors for a region: image trail, label pill, frosted disc, pixel trail, name tag, magnetic frame and glow trail. Use it on portfolio and agency sites.",
   "dependencies": [
     "gsap"
   ],

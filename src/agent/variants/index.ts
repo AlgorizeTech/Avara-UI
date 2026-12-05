@@ -68,6 +68,7 @@ import { carousel } from "./carousel";
 import { infrastructureTopology } from "./infrastructure-topology";
 import { animatedTimeline } from "./animated-timeline";
 import { brandBridge } from "./brand-bridge";
+import { cursorAnimation } from "./cursor-animation";
 import { profileCard } from "./profile-card";
 import { radioButton } from "./radio-button";
 import { secureEnvelope } from "./secure-envelope";
@@ -148,6 +149,7 @@ export const pageVariants: PageVariants[] = [
   carousel,
   infrastructureTopology,
   brandBridge,
+  cursorAnimation,
   profileCard,
   radioButton,
   secureEnvelope,
