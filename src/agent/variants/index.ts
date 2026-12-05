@@ -26,7 +26,6 @@ import { verticalTabs } from "./vertical-tabs";
 import { accordion } from "./accordion";
 import { gallery } from "./gallery";
 import { imageCompare } from "./image-compare";
-import { cursorAnimation } from "./cursor-animation";
 import { toast } from "./toast";
 import { themeSwitcher } from "./theme-switcher";
 import { chat } from "./chat";
@@ -37,7 +36,6 @@ import { aiChat } from "./ai-chat";
 import { dataMaps } from "./data-maps";
 import { draggableCardList } from "./draggable-card-list";
 import { rangeSlider } from "./range-slider";
-import { drawer } from "./drawer";
 import { floatingContactButton } from "./floating-contact-button";
 import { starRating } from "./star-rating";
 import { heartSignal } from "./heart-signal";
@@ -59,7 +57,6 @@ import { otpInput } from "./otp-input";
 import { progress } from "./progress";
 import { select } from "./select";
 import { socialLinks } from "./social-links";
-import { table } from "./table";
 import { techStack } from "./tech-stack";
 import { timeline } from "./timeline";
 import { breadcrumb } from "./breadcrumb";
@@ -111,7 +108,6 @@ export const pageVariants: PageVariants[] = [
   accordion,
   gallery,
   imageCompare,
-  cursorAnimation,
   toast,
   themeSwitcher,
   chat,
@@ -122,7 +118,6 @@ export const pageVariants: PageVariants[] = [
   dataMaps,
   draggableCardList,
   rangeSlider,
-  drawer,
   floatingContactButton,
   starRating,
   heartSignal,
@@ -144,7 +139,6 @@ export const pageVariants: PageVariants[] = [
   progress,
   select,
   socialLinks,
-  table,
   techStack,
   timeline,
   breadcrumb,
@@ -174,10 +168,9 @@ export const NO_CHOICE_NEEDED: string[] = [
   // Two items on the page, but they do different jobs (render vs scan), not
   // alternative designs of one section (audited 2026-11-09).
   "qr-code-generator",
-  // The soft-table preview installs `table`; the searchable data table installs
-  // `advanced-table`. One is the primitives, the other a ready-made table, not
-  // two designs of one (audited 2026-11-26).
-  "data-table",
+  // One look and one `<Installation>`; sorting, tabs, search, paging and
+  // selection are props, not variants (audited 2026-12-05).
+  "table",
   // A components showcase and a decorative frosted-glass folder shape: two
   // different components, not two designs of one (audited 2026-11-09).
   "design-components-folder",

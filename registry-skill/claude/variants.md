@@ -95,7 +95,6 @@ Install the chosen variant's own `install` command from the index. Several looks
 - `accordion`: 6 variants. All live: https://avaraui.com/view/accordion
 - `gallery`: 6 variants. All live: https://avaraui.com/view/gallery
 - `image-compare`: 10 variants. All live: https://avaraui.com/view/image-compare
-- `cursor-animation`: 11 variants. All live: https://avaraui.com/view/cursor-animation
 - `toast`: 4 variants. All live: https://avaraui.com/view/toast
 - `theme-switcher`: 3 variants. All live: https://avaraui.com/view/theme-switcher
 - `chat`: 3 variants. All live: https://avaraui.com/view/chat
@@ -106,7 +105,6 @@ Install the chosen variant's own `install` command from the index. Several looks
 - `data-maps`: 2 variants. All live: https://avaraui.com/view/data-maps
 - `draggable-card-list`: 2 variants. All live: https://avaraui.com/view/draggable-card-list
 - `range-slider`: 6 variants. All live: https://avaraui.com/view/range-slider
-- `drawer`: 3 variants. All live: https://avaraui.com/view/drawer
 - `floating-contact-button`: 2 variants. All live: https://avaraui.com/view/floating-contact-button
 - `star-rating`: 3 variants. All live: https://avaraui.com/view/star-rating
 - `heart-signal`: 2 variants. All live: https://avaraui.com/view/heart-signal
@@ -128,7 +126,6 @@ Install the chosen variant's own `install` command from the index. Several looks
 - `progress`: 2 variants. All live: https://avaraui.com/view/progress
 - `select`: 2 variants. All live: https://avaraui.com/view/select
 - `social-links`: 4 variants. All live: https://avaraui.com/view/social-links
-- `table`: 3 variants. All live: https://avaraui.com/view/table
 - `tech-stack`: 2 variants. All live: https://avaraui.com/view/tech-stack
 - `timeline`: 5 variants. All live: https://avaraui.com/view/timeline
 - `breadcrumb`: 2 variants. All live: https://avaraui.com/view/breadcrumb

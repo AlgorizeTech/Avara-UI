@@ -248,6 +248,7 @@ function InlineStage({
     // h3s) are sample content, not part of the page's outline or its TOC.
     <div
       data-toc-skip
+      data-overlay-boundary=""
       ref={wrapperRef}
       className={cn("relative w-full overflow-hidden", className)}
       style={{ height: initialHeights.wrapper }}

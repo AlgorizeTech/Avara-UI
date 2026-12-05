@@ -323,7 +323,7 @@ export default function ConstrainedSidebar() {
 
 ## Works with other components
 
-- Combine `ResizablePanel` panes with [Scroll Area](https://avaraui.com/docs/reactjs/scroll-area), [Terminal](https://avaraui.com/docs/reactjs/terminal), and [Custom Code Block](https://avaraui.com/docs/reactjs/custom-code-block) for IDE/playground layouts.
+- Combine `ResizablePanel` panes with [Scroll Area](https://avaraui.com/docs/reactjs/scroll-area), [Terminal](https://avaraui.com/docs/reactjs/terminal), and [Code Block](https://avaraui.com/docs/reactjs/code-block) for IDE/playground layouts.
 
 ## How do I make a resizable split panel layout in React?
 

@@ -79,7 +79,7 @@ export const COMPONENT_TYPES = {
 		description: "Tables, timelines, counters and readouts.",
 		icon: Table,
 		kind: "ui",
-		slugs: ["table", "data-table", "data-grid", "invoice", "counter", "split-flap", "avatar-stack", "timeline", "animated-timeline", "radial-orbital-timeline", "custom-code-block", "terminal", "api-playground", "tech-stack", "qr-code-generator"],
+		slugs: ["table", "data-grid", "invoice", "counter", "split-flap", "avatar-stack", "timeline", "animated-timeline", "radial-orbital-timeline", "code-block", "terminal", "api-playground", "tech-stack", "qr-code-generator"],
 	},
 	charts: {
 		label: "Charts, Maps & Graphs",

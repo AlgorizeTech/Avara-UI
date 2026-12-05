@@ -169,6 +169,7 @@ const rawNavigation: NavigationItem[] = [
         slug: "circular-text", badge: "Updated", updatedOn: "2026-12-02",
         keywords: ["circular", "circle", "text", "rotating", "spinning", "badge", "stamp", "textpath", "ring"],
       },
+      { label: "Code Block", slug: "code-block", badge: "Updated", updatedOn: "2026-12-05" },
       { label: "Collapsible", slug: "collapsible", badge: "Updated", updatedOn: "2026-12-02" },
       { label: "Color Picker", slug: "color-picker", badge: "Updated", updatedOn: "2026-12-02" },
       {
@@ -206,10 +207,7 @@ const rawNavigation: NavigationItem[] = [
       { label: "Copy Button", slug: "copy-button", badge: "Updated", updatedOn: "2026-12-02" },
       { label: "Counter", slug: "counter", badge: "Updated", updatedOn: "2026-12-02" },
       { label: "Cursor Animation", slug: "cursor-animation" },
-      { label: "Custom Code Block", slug: "custom-code-block" },
       { label: "Data Grid", slug: "data-grid" },
-      { label: "Data Maps", slug: "data-maps" },
-      { label: "Data Table", slug: "data-table" },
       { label: "Date Picker", slug: "date-picker" },
       { label: "Dialog", slug: "dialog" },
       { label: "Dock", slug: "dock" },
@@ -440,6 +438,7 @@ const rawNavigation: NavigationItem[] = [
         ],
       },
       { label: "Wizard", slug: "wizard" },
+      { label: "World Map", slug: "data-maps", badge: "Updated", updatedOn: "2026-12-05" },
     ],
   },
   {

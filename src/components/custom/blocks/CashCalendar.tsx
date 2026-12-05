@@ -2356,10 +2356,7 @@ function EntryModal({
           <TypeSwitch label="Entry type" value={type} onChange={(v) => v !== "all" && setType(v)} fill />
 
           <DatePickerBlock
-            variant="well"
             placeholder="Date"
-            inputSize="sm"
-            className="sm:[&>button]:min-h-11 sm:[&>button]:px-4 sm:[&>button_span]:text-sm"
             value={dateValue}
             weekStartsOn={weekStartsOn}
             onChange={(d) => setDate(keyOf(d))}

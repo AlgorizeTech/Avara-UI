@@ -1,12 +1,12 @@
 ---
 title: "Shadcn Table"
-description: "Shadcn Table. A set of composable, stateless table primitives (`Table`, `TableHead`, `TableRow`, `TableCell`) that map any API data shape directly into JSX."
+description: "A shadcn table with sliding-pill tabs, search, sorting, paging and row selection, softly blurred in. Free shadcn/ui Table component for React and Tailwind CSS."
 url: https://avaraui.com/docs/nextjs/table
 ---
 
 # Shadcn Table
 
-A set of composable, stateless table primitives (`Table`, `TableHead`, `TableRow`, `TableCell`) that map any API data shape directly into JSX.
+A shadcn table with sliding-pill tabs, search, sorting, paging and row selection, softly blurred in.
 
 ## Installation
 
@@ -23,99 +23,127 @@ npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
 npx shadcn@latest add @avara-ui/table
 ```
 
-### Comparison (soft)
+## Team members
 
-The same soft table as a plan comparison: features down the side, plans across the top, ticks and limits centred under their headers.
-
-- `align="center"` on both `TableHead` and `TableCell` lines the ticks and values up under each plan.
+Filter by status, search, sort a column, tick rows for the batch bar and page through 14 people.
 
 ```tsx
-import { Check, Minus } from "lucide-react";
-import {
-  Table,
-  TableBadge,
-  TableBody,
-  TableCell,
-  TableContent,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/custom/blocks/TableBlock";
-import { accentStyle } from "@/lib/accent";
+import { Table, TableAction, TableBadge, type TableBadgeTone, type TableColumn, TablePerson, type TableTab } from "@/components/custom/blocks/TableBlock";
+import { PenLineIcon, PlusIcon, Trash2Icon, DownloadIcon } from "@/components/custom/ui/animated-icons";
 
-const PLANS = ["Free", "Pro", "Team"] as const;
-type Plan = (typeof PLANS)[number];
+type Status = "active" | "invited" | "suspended";
 
-// `true` is included, `false` is not, a string is the limit.
-type Value = boolean | string;
-
-const FEATURES: { feature: string; values: Record<Plan, Value> }[] = [
-  { feature: "Projects", values: { Free: "3", Pro: "Unlimited", Team: "Unlimited" } },
-  { feature: "Team members", values: { Free: "1", Pro: "5", Team: "Unlimited" } },
-  { feature: "Storage", values: { Free: "2 GB", Pro: "100 GB", Team: "1 TB" } },
-  { feature: "Custom domains", values: { Free: false, Pro: true, Team: true } },
-  { feature: "Analytics", values: { Free: "Basic", Pro: "Advanced", Team: "Advanced" } },
-  { feature: "Version history", values: { Free: "7 days", Pro: "90 days", Team: "Forever" } },
-  { feature: "Single sign-on", values: { Free: false, Pro: false, Team: true } },
-  { feature: "Priority support", values: { Free: false, Pro: true, Team: true } },
-];
-
-function PlanValue({ value }: { value: Value }) {
-  if (value === true) {
-    return (
-      <span className="inline-flex size-6 items-center justify-center rounded-full bg-primary/10 text-primary">
-        <Check className="size-3.5" strokeWidth={2.5} aria-hidden="true" />
-        <span className="sr-only">Included</span>
-      </span>
-    );
-  }
-  if (value === false) {
-    return (
-      <span className="inline-flex size-6 items-center justify-center text-muted-foreground/60">
-        <Minus className="size-3.5" aria-hidden="true" />
-        <span className="sr-only">Not included</span>
-      </span>
-    );
-  }
-  return <span className="text-foreground">{value}</span>;
+interface Member {
+  id: string;
+  // Nested on purpose: cells read whatever shape your API returns.
+  person: { name: string; email: string; image?: string };
+  role: string;
+  status: Status;
+  seats: number;
+  mrr: number;
 }
 
-export default function PlanComparison({ color }: { color?: string } = {}) {
+const photo = (path: string) =>
+  `https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,h_120,c_fill/${path}`;
+
+const MEMBERS: Member[] = [
+  { id: "m1", person: { name: "Amara Okafor", email: "amara@northwind.io", image: photo("v1790145139/pexels-photo-1036623-1790145143487.jpg") }, role: "Owner", status: "active", seats: 24, mrr: 4820 },
+  { id: "m2", person: { name: "Liam Chen", email: "liam@lumen.studio", image: photo("v1790145142/pexels-photo-2043590-1790145143488.jpg") }, role: "Admin", status: "active", seats: 12, mrr: 2160 },
+  { id: "m3", person: { name: "Sofia Marin", email: "sofia@acme.io", image: photo("v1790145139/pexels-photo-1587009-1790145143488.jpg") }, role: "Billing", status: "invited", seats: 0, mrr: 0 },
+  { id: "m4", person: { name: "Noah Williams", email: "noah@fabrikam.co", image: photo("v1790145139/pexels-photo-3775534-1790145143488.jpg") }, role: "Developer", status: "active", seats: 8, mrr: 1290 },
+  { id: "m5", person: { name: "Priya Raman", email: "priya@tailspin.dev", image: photo("v1790082180/pexels-photo-1520760-1790082180553.jpg") }, role: "Designer", status: "suspended", seats: 5, mrr: 740 },
+  { id: "m6", person: { name: "Mateo Silva", email: "mateo@contoso.com", image: photo("v1790145141/pexels-photo-6311475-1790145143489.jpg") }, role: "Developer", status: "active", seats: 16, mrr: 3080 },
+  { id: "m7", person: { name: "Hana Kobayashi", email: "hana@proseware.jp" }, role: "Admin", status: "active", seats: 9, mrr: 1875 },
+  { id: "m8", person: { name: "Oliver Grant", email: "oliver@litware.io" }, role: "Viewer", status: "invited", seats: 0, mrr: 0 },
+  { id: "m9", person: { name: "Zainab Bello", email: "zainab@wideworld.ng" }, role: "Developer", status: "active", seats: 21, mrr: 5610 },
+  { id: "m10", person: { name: "Lucas Meyer", email: "lucas@adventure.de" }, role: "Designer", status: "suspended", seats: 3, mrr: 450 },
+  { id: "m11", person: { name: "Isla Murray", email: "isla@lucerne.co.uk" }, role: "Billing", status: "active", seats: 6, mrr: 960 },
+  { id: "m12", person: { name: "Kenji Aoki", email: "kenji@northwind.io" }, role: "Viewer", status: "active", seats: 2, mrr: 320 },
+  { id: "m13", person: { name: "Camila Duarte", email: "camila@lumen.studio" }, role: "Developer", status: "invited", seats: 0, mrr: 0 },
+  { id: "m14", person: { name: "Ethan Brooks", email: "ethan@acme.io" }, role: "Admin", status: "active", seats: 11, mrr: 2240 },
+];
+
+const TONE: Record<Status, TableBadgeTone> = {
+  active: "success",
+  invited: "warning",
+  suspended: "danger",
+};
+
+const money = (value: number) =>
+  new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(value);
+
+const columns: TableColumn<Member>[] = [
+  {
+    key: "person",
+    header: "Member",
+    sort: (row) => row.person.name,
+    cell: (row) => <TablePerson name={row.person.name} detail={row.person.email} image={row.person.image} />,
+  },
+  { key: "role", header: "Role", sort: true, cell: (row) => <span className="text-muted-foreground">{row.role}</span> },
+  {
+    key: "status",
+    header: "Status",
+    sort: true,
+    cell: (row) => <TableBadge tone={TONE[row.status]}>{row.status[0].toUpperCase() + row.status.slice(1)}</TableBadge>,
+  },
+  { key: "seats", header: "Seats", align: "right", sort: true },
+  {
+    key: "mrr",
+    header: "MRR",
+    align: "right",
+    sort: true,
+    cell: (row) => <span className="font-medium text-foreground">{money(row.mrr)}</span>,
+  },
+  {
+    key: "actions",
+    header: <span className="sr-only">Actions</span>,
+    align: "right",
+    cell: (row) => (
+      <TableAction
+        aria-label={`Edit ${row.person.name}`}
+        icon={<PenLineIcon className="size-4" />}
+        className="bg-transparent text-muted-foreground hover:text-foreground"
+      />
+    ),
+  },
+];
+
+const tabs: TableTab<Member>[] = [
+  { value: "all", label: "All" },
+  { value: "active", label: "Active", match: (row) => row.status === "active" },
+  { value: "invited", label: "Invited", match: (row) => row.status === "invited" },
+  { value: "suspended", label: "Suspended", match: (row) => row.status === "suspended" },
+];
+
+export default function TableDemo() {
   return (
-    <div className="w-full" style={accentStyle(color)}>
-      <Table variant="soft" color={color}>
-      <TableContent aria-label="Compare plans">
-        <TableHeader>
-          <TableRow isHeader>
-            <TableHead className="min-w-44">Feature</TableHead>
-            {PLANS.map((plan) => (
-              <TableHead key={plan} align="center" className="min-w-28">
-                <span className="inline-flex items-center gap-2">
-                  {plan}
-                  {plan === "Pro" && (
-                    <TableBadge tone="info" dot={false} className="h-5 px-2 text-[10px] normal-case tracking-normal">
-                      Popular
-                    </TableBadge>
-                  )}
-                </span>
-              </TableHead>
-            ))}
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {FEATURES.map(({ feature, values }) => (
-            <TableRow key={feature}>
-              <TableCell className="font-medium">{feature}</TableCell>
-              {PLANS.map((plan) => (
-                <TableCell key={plan} align="center">
-                  <PlanValue value={values[plan]} />
-                </TableCell>
-              ))}
-            </TableRow>
-          ))}
-        </TableBody>
-      </TableContent>
-    </Table>
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-5xl p-4 sm:p-6 md:p-8">
+        <Table
+          title="Team members"
+          description="Everyone with access to this workspace."
+          actions={
+            <TableAction primary icon={<PlusIcon className="size-4" />}>
+              Invite member
+            </TableAction>
+          }
+          rows={MEMBERS}
+          columns={columns}
+          tabs={tabs}
+          searchable
+          searchPlaceholder="Search members"
+          selectable
+          pageSize={6}
+          selectionActions={(selected) => (
+            <>
+              <TableAction icon={<DownloadIcon className="size-4" />}>Export {selected.length}</TableAction>
+              <TableAction danger icon={<Trash2Icon className="size-4" />}>
+                Remove
+              </TableAction>
+            </>
+          )}
+        />
+      </div>
     </div>
   );
 }
@@ -123,160 +151,97 @@ export default function PlanComparison({ color }: { color?: string } = {}) {
 
 ## About Shadcn Table
 
-**What it is.** A composable suite of table primitives (`Table`, `TableContent`, `TableHeader`, `TableBody`, `TableFooter`, `TableHead`, `TableRow`, `TableCell`, `TableExpandedRow`, `TableEmpty`, `TableRowActions`, `TablePerson`, `TableBadge`) with `default`, `minimal`, and `soft` variants.
+**What it is.** `Table` takes `rows` and `columns` and returns a finished data table: filter tabs with live counts, a search field, sortable headers, a row highlight that glides under the pointer, checkboxes with a batch bar, and a pager. State lives inside it, so a working table is one component and two arrays.
 
-**How it is built.** Each primitive renders native semantic `<table>`, `<thead>`, `<tbody>`, `<tr>`, `<th>`, and `<td>` markup while sharing `variant`, `size`, and theme tokens from context. Sorting and row expansion are controlled props so the table never mutates your data behind your back.
+**How it is built.** It renders a native `<table>` with `aria-sort`, `aria-selected` and labelled controls. The tabs and page numbers share one sliding pill, rows and cells blur in with a short stagger whenever the page, tab or sort changes, and reduced motion shows the end state at once. Colours come from your theme tokens.
 
-**When to use it.** Use `Table` when you want full control over row JSX, server-side sorting, or custom cells without column definitions. When you want client-side search, multi-column sorting, pagination, and batch selection wired up automatically, use [Data Table](https://avaraui.com/docs/reactjs/data-table).
+**When to use it.** Reach for it when people scan, filter and act on a list of records. Use [Data Grid](https://avaraui.com/docs/reactjs/data-grid) when they edit values in place, and a plain `<table>` when you need an arrangement `Table` does not offer.
 
 ## For AI agents
 
 **When to use**
 
-- Read-only, comparison, or server-driven tables where rows map directly from any API shape into JSX
-- Expandable rows (`TableExpandToggle` + `TableExpandedRow`), hover/focus row actions (`TableRowActions`), or `variant="soft"` admin/comparison tables
+- Read-only record lists with filter tabs, search, sorting, paging and row selection
+- Any API shape: `cell` receives the whole row, so nested fields need no mapping
 
 **When not to use**
 
-- Client-side search, filters, pagination, and batch row selection out of the box — use [Data Table](https://avaraui.com/docs/reactjs/data-table)
-- Spreadsheet-style inline cell editing — use [Data Grid](https://avaraui.com/docs/reactjs/data-grid)
+- Spreadsheet-style cell editing: use [Data Grid](https://avaraui.com/docs/reactjs/data-grid)
+- Server-side sorting or paging: render your own `<table>`, or hand `Table` one page of rows with `pageSize={0}`
 
 **Agent notes**
 
-- Named exports from `@/components/custom/blocks/TableBlock`
-- `TableEmpty` and `TableExpandedRow` require an accurate `colSpan` matching your visible column count
-- Sorting (`sortable`, `sortDirection`, `onSort`) is controlled and stateless
-
-**Ask before you pick.** This page has 3 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
-
-All 3 options as live previews: https://avaraui.com/view/table
-
-**When to use it.** A set of composable table primitives: you write the rows and the component supplies structure, spacing and theming, with no column config and no required row shape. Three looks: the default card, a minimal one and the soft admin-dashboard look.
-
-**When to use something else:**
-
-- [Data Table](https://avaraui.com/docs/reactjs/data-table): for a data table with search, filters and paging wired up for you.
-
-**Gotchas:**
-
-- All three are looks of the one `table` item: install it once and set `variant` on `Table` from the index.
-- Sortable headers, expandable rows, pagination and row actions are composition on any look; the table never reorders your data behind your back.
-- `size` on `Table` sets the spacing for every cell and header through context.
-
-### The 3 variants
-
-1. **Default card** (`default`): The table inside a card wrapper: the default look.
-   - Live: https://avaraui.com/view/table/default
-   - Best for: a data table on a plain page
-   - Avoid if: the table already sits in a container that supplies the frame
-   - Traits: card wrapper, default look
-   - Install: `npx shadcn@latest add @avara-ui/table`
-   - Docs: https://avaraui.com/docs/nextjs/table#composable-table
-2. **Minimal** (`minimal`): The card wrapper is dropped so the table sits directly on the page.
-   - Live: https://avaraui.com/view/table/minimal
-   - Best for: a table inside a layout that already provides the surface
-   - Avoid if: you want it to read as a self-contained card
-   - Traits: no card wrapper
-   - Install: `npx shadcn@latest add @avara-ui/table`
-   - Set these props: `{"variant":"minimal"}`
-   - Docs: https://avaraui.com/docs/nextjs/table#minimal
-3. **Soft** (`soft`): A read-only admin-dashboard look: rounded panel, tinted header band, calm dividers and soft row hover.
-   - Live: https://avaraui.com/view/table/soft
-   - Best for: an admin or settings area with a gentle, dashboard-style table
-   - Avoid if: you need search, filters or paging built in
-   - Traits: rounded panel on a hairline ring, tinted header band, tints mixed from the table colour
-   - Install: `npx shadcn@latest add @avara-ui/table`
-   - Set these props: `{"variant":"soft"}`
-   - Docs: https://avaraui.com/docs/nextjs/table#soft-variant
+- Named exports from `@/components/custom/blocks/TableBlock`: `Table`, `TablePerson`, `TableBadge`, `TableAction`
+- `columns` is stable config: define it outside the component, or memoise it
+- Sorting, search, tab and page state are internal; read selection with `onSelectionChange`
+- `sort` on a column is `true` (sort by its `key` field) or a function returning the value to sort by
 
 ## Props Reference
-
-### Components
-
-| Component | Renders | Purpose |
-| --- | --- | --- |
-| `Table` | `div` | The card wrapper. Provides variant, size and colour by context. |
-| `TableHeading` | `div` | Title bar above the table. Children align to the right as an action slot. |
-| `TableContent` | `div > table` | Horizontal scroll container plus the table element. |
-| `TableHeader` | `thead` | Plain pass-through. |
-| `TableBody` | `tbody` | Optional staggered entrance animation. |
-| `TableRow` | `tr` | Body row, or a header row with `isHeader`. |
-| `TableHead` | `th` | Header cell, optionally sortable. |
-| `TableCell` | `td` | Body cell. |
-| `TableFooter` | `div` | Footer bar below the table — pagers, totals, bulk controls. |
-| `TableEmpty` | `tr > td` | Full-width empty state row. |
-| `TableExpandedRow` | `tr > td` | Animated detail panel beneath a row. |
-| `TableExpandToggle` | `button` | Rotating chevron for the row above. |
-| `TableRowActions` | `div` | Reveals its buttons on row hover or keyboard focus (always visible in `soft`). |
-| `TableRowAction` | `button` | Round icon button for a row action; `label` is required, `tone="danger"` for deletes. |
-| `TableAction` | `button` | Toolbar button in the table's look — `variant` primary, secondary or ghost. |
-| `TableBadge` | `span` | Status pill with a dot (`tone`: neutral, success, warning, danger, info), or a tag with `dot={"{false}"}`. |
-| `TablePerson` | `div` | Avatar (photo or initials), a name and a muted second line. |
 
 ### `Table`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `variant` | `"default" \| "minimal" \| "glass" \| "soft"` | `"default"` | Bordered card, bare table, frosted glass panel, or the admin-dashboard look (see [Data Table](https://avaraui.com/docs/reactjs/data-table) for the full soft example). |
-| `size` | `"sm" \| "md" \| "lg"` | `"md"` | Row density — cell padding and text size. |
-| `color` | `"primary" \| "indigo" \| "rose" \| "emerald" \| "zinc" \| (hex)` | `"primary"` | Accent for selected rows and interactive affordances. Any `#rrggbb` works. |
+| `rows` | `T[]` | — | The records to show. |
+| `columns` | `TableColumn<T>[]` | — | One entry per column. |
+| `getRowId` | `(row, index) => string` | `row.id` | Stable id used for selection and row animation. |
+| `title`, `description` | `ReactNode` | — | Heading block at the top left. |
+| `actions` | `ReactNode` | — | Controls at the top right. |
+| `tabs` | `TableTab<T>[]` | — | Filter tabs. `match` keeps a row; leave it out for an All tab. Counts follow the search. |
+| `searchable` | `boolean` | `false` | Search field. Matches any text in the row, including nested fields. |
+| `searchPlaceholder` | `string` | `"Search"` | Placeholder and accessible name of the field. |
+| `pageSize` | `number` | `8` | Rows per page. `0` shows every row and hides the pager. |
+| `selectable` | `boolean` | `false` | Checkbox column and a header checkbox for the current page. |
+| `selectionActions` | `(selected, clear) => ReactNode` | — | Buttons in the bar that appears once rows are selected. |
+| `onSelectionChange` | `(selected: T[]) => void` | — | Fires with the selected rows. |
+| `empty` | `ReactNode` | `"No results match."` | Shown when nothing matches. |
+| `label` | `string` | — | Accessible name when there is no `title`. |
 
-### `TableHead`
+### `TableColumn`
 
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `align` | `"left" \| "center" \| "right"` | `"left"` | Text alignment. |
-| `sortable` | `boolean` | `false` | Renders the header as a sort button. |
-| `sortDirection` | `"asc" \| "desc" \| null` | `null` | Controlled — drives the chevron and `aria-sort`. |
-| `onSort` | `() => void` | — | Fired on click. You reorder the data. |
+| Field | Type | Description |
+| --- | --- | --- |
+| `key` | `string` | Unique id, and the row field read by default for the cell and for sorting. |
+| `header` | `ReactNode` | Column heading. |
+| `cell` | `(row) => ReactNode` | Custom cell. Defaults to the `key` field. |
+| `sort` | `boolean \| (row) => string \| number` | Makes the header sortable. A function returns the value to sort by. |
+| `align` | `"left" \| "center" \| "right"` | Aligns the heading and cells. Numbers read best on the right. |
+| `className` | `string` | Extra classes for the heading and every cell. |
 
-### `TableRow`, `TableCell`, `TableBody`
+### Cell helpers
 
-| Component | Prop | Type | Description |
-| --- | --- | --- | --- |
-| `TableRow` | `isHeader` | `boolean` | Applies header styling instead of body row styling. |
-| `TableRow` | `selected` | `boolean` | Applies the selected background and sets `data-selected`. |
-| `TableCell` | `align` | `"left" \| "center" \| "right"` | Text alignment. |
-| `TableBody` | `animate` | `boolean` | Staggered entrance (Web Animations API) for direct child rows. Off by default. |
-| `TableBody` | `animateKey` | `React.Key` | Change it to replay the entrance — e.g. on sort or page change. |
-
-### `TableExpandedRow`, `TableEmpty`, `TableRowActions`
-
-| Component | Prop | Type | Description |
-| --- | --- | --- | --- |
-| `TableExpandedRow` | `open` | `boolean` | Grid-animates the panel open or closed. |
-| `TableExpandedRow` | `colSpan` | `number` | Required. Must match your column count. |
-| `TableEmpty` | `colSpan` | `number` | Required. Defaults its text to &ldquo;No data available.&rdquo; |
-| `TableRowActions` | `align` | `"left" \| "center" \| "right"` | Horizontal alignment inside the cell. Defaults to `"right"`. |
-| `TableRowActions` | `alwaysVisible` | `boolean` | Skip the hover reveal and keep the buttons visible. Defaults to visible in the `soft` variant. |
-
-Every primitive also forwards its ref and accepts the native attributes of the element it renders.
+| Component | Props | Renders |
+| --- | --- | --- |
+| `TablePerson` | `name`, `detail`, `image` | Avatar, name and a muted second line. Without `image` the initials sit on a colour that stays the same for that name. |
+| `TableBadge` | `tone`: neutral, success, warning, danger, info | A status pill with a tone dot. |
+| `TableAction` | `icon`, `danger`, button props | A round button. Icon only is a circle; with children it is a pill. |
 
 ## Works with other components
 
-- Upgrade to [Data Table](https://avaraui.com/docs/reactjs/data-table) when you need built-in search, filter tabs, pagination, and batch row selection.
-- Pair row actions with [Dialog](https://avaraui.com/docs/reactjs/dialog) for delete confirmations or [Popover](https://avaraui.com/docs/reactjs/popover) for quick filters.
-- Render [Avatar Stack](https://avaraui.com/docs/reactjs/avatar-stack) or [Verify Badge](https://avaraui.com/docs/reactjs/verify-badge) inside table cells.
+- Put [Avatar Stack](https://avaraui.com/docs/reactjs/avatar-stack) or [Verify Badge](https://avaraui.com/docs/reactjs/verify-badge) inside a cell.
+- Open a [Dialog](https://avaraui.com/docs/reactjs/dialog) from a row action to confirm a delete.
+- Show a [Skeleton](https://avaraui.com/docs/reactjs/skeleton) of the same shape while the rows load.
+- Pair it with [Date Range Picker](https://avaraui.com/docs/reactjs/date-range-picker) in `actions` to filter by period.
 
-## When should I use Table vs Data Table?
+## Is Table the same as a data table?
 
-Use `Table` when you want stateless primitives that you map your own API data into. Move to [Data Table](https://avaraui.com/docs/reactjs/data-table) when you need built-in search, filter tabs, pagination and batch row selection. `Table` has no state of its own, so you control sorting and selection.
+Yes. `Table` is the data table: one component that takes rows and columns and brings search, filter tabs, sorting, paging and selection with it.
 
-## How do I add sortable column headers?
+## How do I make a column sortable?
 
-Set `sortable` on `TableHead` and control `sortDirection` with `"asc"`, `"desc"` or `null`. The head renders as a sort button, shows a chevron and sets `aria-sort`. `onSort` fires on click, and you reorder the data yourself because the table never sorts rows.
+Set `sort: true` on the column to sort by its `key` field, or give it a function such as `sort: (row) => row.person.name` when the value is nested or computed. Clicking the header cycles ascending, descending and off.
 
-## How do I highlight selected rows or add an expandable row?
+## How do I filter with tabs?
 
-Pass `selected` to `TableRow` to apply the selected background and `data-selected`. For details panels, render a `TableExpandedRow` with `open` and a `colSpan` matching your column count. It animates open and closed with a grid transition.
+Pass `tabs` with a `match` function for each one, such as `match: (row) => row.status === "active"`. A tab with no `match` shows every row. Each tab's count follows the search box.
 
-## How do I keep TableEmpty and TableExpandedRow aligned?
+## How do I act on selected rows?
 
-Both require a `colSpan`, so set it to the number of columns in your table. `TableEmpty` shows "No data available." by default. A `colSpan` that is too small leaves the empty or expanded cell narrower than the header row.
+Add `selectable`, then return buttons from `selectionActions`. It receives the selected rows and a `clear` function. Use `onSelectionChange` when you need the selection elsewhere.
 
-## How do I switch the table style or density?
+## Can I page on the server?
 
-Set `variant` to `"default"`, `"minimal"`, `"glass"` or `"soft"` on `Table`, and `size` to `"sm"`, `"md"` or `"lg"` for row density. `color` sets the accent for selected rows. `TableBody` can add a staggered entrance with `animate`, replayed by changing `animateKey`.
+Pass the current page of rows with `pageSize={0}` so `Table` does not page again, and render your own pager below it. Sorting and search still run on the rows you pass.
 
 ---
 

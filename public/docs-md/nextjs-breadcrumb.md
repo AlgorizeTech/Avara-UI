@@ -147,7 +147,7 @@ All 2 options as live previews: https://avaraui.com/view/breadcrumb
 
 ## Works with other components
 
-- Place `BreadcrumbBlock` above [Table of Contents](https://avaraui.com/docs/nextjs/table-of-contents), [Data Table](https://avaraui.com/docs/nextjs/data-table), or [Sidebar](https://avaraui.com/docs/nextjs/sidebar) content headers.
+- Place `BreadcrumbBlock` above [Table of Contents](https://avaraui.com/docs/nextjs/table-of-contents), [Table](https://avaraui.com/docs/nextjs/table), or [Sidebar](https://avaraui.com/docs/nextjs/sidebar) content headers.
 - Pair it with the [Navbar](https://avaraui.com/docs/nextjs/navbar): the navbar holds the top-level sections and the breadcrumb shows where you are inside one.
 
 ## How do I use Next.js Link with BreadcrumbBlock or BreadcrumbLink?

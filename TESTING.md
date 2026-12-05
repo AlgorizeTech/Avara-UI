@@ -99,13 +99,13 @@ npx shadcn@latest add http://localhost:3000/r/date-picker.json --yes
 
 Expect the block plus its `time-picker` dependency to be written.
 
-**Relative sibling import** — `advanced-table` imports `./SelectBlock`:
+**Relative sibling import** — `fleet-tracker` imports `./Fleet-map`:
 
 ```bash
-npx shadcn@latest add http://localhost:3000/r/advanced-table.json --yes
+npx shadcn@latest add http://localhost:3000/r/fleet-tracker.json --yes
 ```
 
-`SelectBlock.tsx` and `AdvancedTableBlock.tsx` must land in the **same
+`Fleet-map.tsx` and its sibling block must land in the **same
 directory**, or the relative import breaks. This is why targets mirror the
 source structure instead of being flattened.
 
@@ -170,7 +170,6 @@ Priority items to verify:
 | `calendar` | `react-day-picker` + two registry deps |
 | `carousel-3d` | `motion` auto-install |
 | `date-picker` | registry dependency graph |
-| `advanced-table` | relative sibling import, static |
 | `fleet-tracker` | relative sibling import, **dynamic** — `lazy(() => import("./Fleet-map"))` |
 
 Install `fleet-tracker` on its own and render it. A dynamic import is invisible

@@ -30,6 +30,7 @@ export type InputColor = "indigo" | "rose" | "emerald" | "zinc" | string;
 export type InputVariant =
   | "default"
   | "filled"
+  | "soft"
   | "underlined"
   | "glow"
   | "pill"
@@ -329,6 +330,17 @@ export const InputBlock = forwardRef<HTMLInputElement, InputBlockProps>(
               leftIcon && "pl-1.5",
             ),
             active: cn("focus-within:ring-4 transition-all", theme.ring),
+          };
+        case "soft":
+          // Accordion look: a 2px card-coloured margin (clipped out of the
+          // background) around a soft gray well that darkens on focus.
+          return {
+            wrapper: cn(
+              baseWrapper,
+              "rounded-xl border-2 border-card bg-clip-padding bg-[#F7F7F6] dark:bg-background/50",
+            ),
+            active:
+              "focus-within:bg-[#EBEBE8] dark:focus-within:bg-background/80",
           };
         case "filled":
           return {

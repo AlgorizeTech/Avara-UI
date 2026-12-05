@@ -193,6 +193,30 @@ export function blurIn(parts: HTMLElement[], stagger = 55, delay = 0, speed = 1)
   });
 }
 
+/**
+ * Plays an overlay's arrival, top to bottom with each row left to right: a row
+ * (`data-row`) runs its `data-arrive` cells 55 ms apart, rows and single parts
+ * start 60 ms apart after `base` ms. `loose` is a selector for children that
+ * arrive as one part each without being marked, such as a body's direct children.
+ * `speed` divides every time, as in `blurIn`.
+ */
+export function arriveIn(root: HTMLElement, base: number, loose = "", speed = 1) {
+  const all = Array.from(
+    root.querySelectorAll<HTMLElement>(`[data-row], [data-arrive]${loose ? `, ${loose}` : ""}`),
+  );
+  const units = all.filter((el) => {
+    if (el.parentElement?.closest("[data-row]")) return false;
+    if (el.matches("[data-row], [data-arrive]")) return true;
+    return !el.querySelector("[data-row], [data-arrive]");
+  });
+  units.forEach((unit, i) => {
+    const start = base + Math.min(i, 9) * 60;
+    const cells = unit.matches("[data-row]") ? Array.from(unit.querySelectorAll<HTMLElement>("[data-arrive]")) : [];
+    if (cells.length === 0) blurIn([unit], 0, start, speed);
+    else cells.forEach((cell, c) => blurIn([cell], 0, start + c * 55, speed));
+  });
+}
+
 /** Blurs the `[data-swap]` parts of `ref` in whenever `key` changes, but not on mount. */
 export function useSwapBlur(ref: RefObject<HTMLElement | null>, key: unknown, delay = 0, speed = 1) {
   const last = useRef(key);

@@ -264,6 +264,13 @@
   "circular-text": {
     "circular-text": "Circular Text"
   },
+  "code-block": {
+    "code-block": "Code Block",
+    "multiple-files": "Code Block — Multiple files",
+    "install-commands": "Code Block — Install commands",
+    "highlights-and-diff": "Code Block — Highlights and diff",
+    "shell-commands": "Code Block — Shell commands"
+  },
   "collapsible": {
     "settings-panel": "Collapsible — Settings panel",
     "order-summary": "Collapsible — Order summary",
@@ -337,23 +344,13 @@
     "mobile-app-showcase-variant-mobile-app": "Cta Section — Mobile App Showcase — variant=\"mobile-app\""
   },
   "cursor-animation": {
-    "image-trail-cursor": "Cursor Animation — Image Trail Cursor",
-    "glow-cursor": "Cursor Animation — Glow Cursor",
-    "magnetic-target-cursor": "Cursor Animation — Magnetic Target Cursor",
-    "particle-trail-cursor": "Cursor Animation — Particle Trail Cursor",
-    "badge-label-cursor": "Cursor Animation — Badge Label Cursor",
-    "spotlight-mask-cursor": "Cursor Animation — Spotlight Mask Cursor",
-    "expand-scaling-cursor": "Cursor Animation — Expand Scaling Cursor",
-    "precision-crosshair-cursor": "Cursor Animation — Precision Crosshair Cursor",
-    "smooth-ring-cursor": "Cursor Animation — Smooth Ring Cursor",
-    "radial-pulse-cursor": "Cursor Animation — Radial Pulse Cursor",
-    "sonar-wave-cursor": "Cursor Animation — Sonar Wave Cursor"
-  },
-  "custom-code-block": {
-    "code-block": "Custom Code Block — Code block",
-    "typescript": "Custom Code Block — TypeScript",
-    "shell-commands": "Custom Code Block — Shell commands",
-    "multiple-files": "Custom Code Block — Multiple files"
+    "image-trail": "Cursor Animation — Image Trail",
+    "label-pill": "Cursor Animation — Label Pill",
+    "frosted-disc": "Cursor Animation — Frosted Disc",
+    "pixel-trail": "Cursor Animation — Pixel Trail",
+    "name-tag": "Cursor Animation — Name Tag",
+    "magnetic": "Cursor Animation — Magnetic",
+    "glow-trail": "Cursor Animation — Glow Trail"
   },
   "dashboard": {
     "admin-overview": "Dashboard — Admin overview",
@@ -365,25 +362,21 @@
   },
   "data-grid": {
     "data-grid": "Data Grid",
-    "read-only": "Data Grid — Read only"
+    "read-only": "Data Grid — Read only",
+    "compact-numbers": "Data Grid — Compact numbers"
   },
   "data-maps": {
     "filled-regions": "Data Maps — Filled regions",
     "density-dots": "Data Maps — Density dots",
     "zoomable": "Data Maps — Zoomable"
   },
-  "data-table-soft": {
-    "soft-variant": "Shadcn Data Table — Soft variant"
-  },
-  "advanced-table": {
-    "searchable-datatable": "Advanced Table — Searchable DataTable"
-  },
   "date-picker": {
-    "inline-calendar": "Date Picker — Inline Calendar",
+    "inline": "Date Picker — Inline",
     "date-picker": "Date Picker",
+    "date-and-time": "Date Picker — Date and time",
+    "future-dates-only": "Date Picker — Future dates only",
     "error": "Date Picker — Error",
-    "disable-past-dates": "Date Picker — Disable past dates",
-    "date-time": "Date Picker — Date & time"
+    "sunday-start": "Date Picker — Sunday start"
   },
   "date-range-picker": {
     "single-month-date-range-picker": "Date Range Picker — Single Month Date Range Picker",
@@ -405,13 +398,9 @@
     "clean-grid-without-dashed-lines": "Designs Toolkit — Clean Grid (Without Dashed Lines)"
   },
   "dialog": {
-    "dialog": "Dialog",
-    "form-dialog": "Dialog — Form dialog",
-    "size-variations": "Dialog — Size variations",
-    "destructive-confirm": "Dialog — Destructive confirm",
-    "confirm-before-deleting": "Dialog — Confirm before deleting",
-    "without-close-button": "Dialog — Without close button",
-    "controlled": "Dialog — Controlled",
+    "delete-workspace": "Dialog — Delete workspace",
+    "share": "Dialog — Share",
+    "settings": "Dialog — Settings",
     "dialog-inside-a-dialog": "Dialog — Dialog inside a dialog"
   },
   "dock": {
@@ -431,9 +420,10 @@
     "cards": "Draggable Card List — Cards"
   },
   "drawer": {
-    "side-panel": "Drawer — Side panel",
-    "bottom-sheet": "Drawer — Bottom sheet",
-    "navigation-menu": "Drawer — Navigation menu"
+    "right-drawer-order-details": "Drawer — Right Drawer: Order details",
+    "left-drawer-notifications": "Drawer — Left Drawer: Notifications",
+    "right-drawer-shopping-cart": "Drawer — Right Drawer: Shopping cart",
+    "left-drawer-product-filters": "Drawer — Left Drawer: Product filters"
   },
   "email": {
     "email-dashboard": "Email — Email dashboard",
@@ -1003,20 +993,8 @@
     "glass": "Shadcn Support Dashboard — Glass",
     "support-liquid-glass": "Shadcn Support Dashboard — Liquid glass"
   },
-  "table-soft": {
-    "soft-variant": "Shadcn Table — Soft variant"
-  },
   "table": {
-    "composable-table": "Table — Composable table",
-    "minimal": "Table — Minimal",
-    "sortable-headers": "Table — Sortable headers",
-    "expandable-rows": "Table — Expandable rows",
-    "pagination": "Table — Pagination",
-    "row-actions": "Table — Row actions",
-    "sizes": "Table — Sizes"
-  },
-  "table-soft-comparison": {
-    "comparison-soft": "Shadcn Table — Comparison (soft)"
+    "team-members": "Table — Team members"
   },
   "table-of-contents": {
     "table-of-contents-left-side-navigation": "Table Of Contents — Table of Contents (Left Side Navigation)"

@@ -184,7 +184,7 @@ export default function BareTerminal() {
 
 **When not to use**
 
-- Syntax-highlighted multi-line code with a file name: use [Custom Code Block](https://avaraui.com/docs/nextjs/custom-code-block)
+- Syntax-highlighted multi-line code with a file name: use [Code Block](https://avaraui.com/docs/nextjs/code-block)
 - An interactive request builder: use [API Playground](https://avaraui.com/docs/nextjs/api-playground)
 
 **Agent notes**
@@ -243,7 +243,7 @@ All 3 options as live previews: https://avaraui.com/view/terminal
 
 ## Works with other components
 
-Pair `TerminalBlock` with [Custom Code Block](https://avaraui.com/docs/nextjs/custom-code-block) for multi-file tabbed source code, [Copy Button](https://avaraui.com/docs/nextjs/copy-button) for inline command copying, and [API Playground](https://avaraui.com/docs/nextjs/api-playground) for interactive endpoint testing.
+Pair `TerminalBlock` with [Code Block](https://avaraui.com/docs/nextjs/code-block) for multi-file tabbed source code, [Copy Button](https://avaraui.com/docs/nextjs/copy-button) for inline command copying, and [API Playground](https://avaraui.com/docs/nextjs/api-playground) for interactive endpoint testing.
 
 ## How do I show a code snippet in a macOS-style terminal window in React?
 
@@ -261,9 +261,9 @@ Pass a `language` string such as `"bash"`, which is also the default. It drives 
 
 Set `variant` to `"default"`, `"glass"` or `"minimal"` for the window chrome. `color` accepts `"primary"`, `"indigo"`, `"rose"`, `"emerald"` or `"zinc"`, or a custom string, and tints the language badge and border. The default is `"primary"`.
 
-## When should I use Terminal instead of Custom Code Block?
+## When should I use Terminal instead of Code Block?
 
-Use `TerminalBlock` for a single command or short snippet in a terminal frame. Use [Custom Code Block](https://avaraui.com/docs/nextjs/custom-code-block) when you need multi-file tabbed source code. For a bare inline command with a copy action, [Copy Button](https://avaraui.com/docs/nextjs/copy-button) is lighter.
+Use `TerminalBlock` for a single command or short snippet in a terminal frame. Use [Code Block](https://avaraui.com/docs/nextjs/code-block) when you need multi-file tabbed source code. For a bare inline command with a copy action, [Copy Button](https://avaraui.com/docs/nextjs/copy-button) is lighter.
 
 ---
 

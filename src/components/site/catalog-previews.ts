@@ -35,7 +35,6 @@ export type PreviewSpec = CatalogPreviewSpec | ImagePreviewSpec;
 /** Slugs whose docs page shows a demo registered under a different name. */
 export const PREVIEW_NAME_OVERRIDES: Record<string, string> = {
   "auth-forms": "login-form",
-  "data-table": "advanced-table",
   "file-upload": "upload",
   "fleet-tracker": "fleet",
   navigation: "navigation-menu",

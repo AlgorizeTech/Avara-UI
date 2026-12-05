@@ -218,7 +218,7 @@ export default function NotificationCard() {
 
 ## Works with other components
 
-- Display beside names in [Profile Card](https://avaraui.com/docs/nextjs/profile-card), [Avatar Stack](https://avaraui.com/docs/nextjs/avatar-stack), and [Data Table](https://avaraui.com/docs/nextjs/data-table).
+- Display beside names in [Profile Card](https://avaraui.com/docs/nextjs/profile-card), [Avatar Stack](https://avaraui.com/docs/nextjs/avatar-stack), and [Table](https://avaraui.com/docs/nextjs/table).
 - Pair with [Tooltip](https://avaraui.com/docs/nextjs/tooltip) to explain verification criteria on hover.
 
 ## How do I add a verified checkmark badge next to a username?
@@ -239,7 +239,7 @@ Set `animate` to `true`. It adds a continuous, subtle pulse to the badge backgro
 
 ## How do I explain what verified means?
 
-Pair `VerifyBadge` with [Tooltip](https://avaraui.com/docs/nextjs/tooltip) to show a short explanation on hover and focus. It also fits next to names in [Profile Card](https://avaraui.com/docs/nextjs/profile-card), [Avatar Stack](https://avaraui.com/docs/nextjs/avatar-stack) and [Data Table](https://avaraui.com/docs/nextjs/data-table) rows.
+Pair `VerifyBadge` with [Tooltip](https://avaraui.com/docs/nextjs/tooltip) to show a short explanation on hover and focus. It also fits next to names in [Profile Card](https://avaraui.com/docs/nextjs/profile-card), [Avatar Stack](https://avaraui.com/docs/nextjs/avatar-stack) and [Table](https://avaraui.com/docs/nextjs/table) rows.
 
 ---
 

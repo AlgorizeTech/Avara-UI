@@ -1,112 +1,54 @@
 import { docsPageMetadata } from "@/lib/docs-metadata";
-import { REGISTRY_ADD_ARGS, REGISTRY_NAMESPACE } from "@/lib/registry";
+import { REGISTRY_ADD_ARGS } from "@/lib/registry";
 
-export const metadata = docsPageMetadata("custom-code-block");
+export const metadata = docsPageMetadata("code-block");
 
 import { ExampleShowcaseV2 as ExampleShowcase } from "@/components/site/ExampleShowcaseV2";
 import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 import { extractCode } from "@/lib/code";
 
-# Shadcn Custom Code Block
+# Shadcn Code Block
 
-A code block with a built-in syntax highlighter, language icons, multi-file tabs, line numbers and a copy button.
+A soft, animated code block with a sliding file switcher, line numbers, line highlights and one-click copy.
 
-This `CustomCodeBlock` provides an elegant interface to display code snippets, complete with macOS-style window controls, dynamic language badges, and a custom syntax highlighter optimized for both light and dark themes.
-
-Every block ships with macOS window controls, a header badge that shows `fileName` (or the language name when there is none), and a copy button.
-
-export const htmlSource = `const html = \`<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Modern Card UI</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <main class="app-container" id="app">
-    <section class="card glass-effect">
-      <header class="card-header">
-        <div class="status-indicator online"></div>
-        <h2 class="title" data-testid="main-title">Project Alpha</h2>
-        <span class="badge">v2.4.1</span>
-      </header>
-
-      <div class="card-body">
-        <p class="description">
-          Deploy your applications to the edge in milliseconds.
-          Experience blazing fast performance worldwide.
-        </p>
-        <div class="metrics">
-          <div class="metric"><span class="value">99.9%</span> Uptime</div>
-          <div class="metric"><span class="value">12ms</span> Latency</div>
-        </div>
-      </div>
-
-      <footer class="card-footer">
-        <button class="btn btn-primary" onclick="deploy()">Deploy Now</button>
-        <button class="btn btn-secondary">Settings</button>
-      </footer>
-    </section>
-  </main>
-</body>
-</html>\`;`;
+export const htmlSource = `const html = \`<main class="app" id="app">
+  <section class="card">
+    <header class="card-header">
+      <h2 class="title">Project Alpha</h2>
+      <span class="badge">v2.4.1</span>
+    </header>
+    <p class="description">
+      Deploy your applications to the edge in milliseconds.
+    </p>
+    <button class="btn" onclick="deploy()">Deploy now</button>
+  </section>
+</main>\`;`;
 
 export const cssSource = `const css = \`:root {
-  --primary-color: #6366f1;
-  --bg-dark: #0f172a;
-  --text-light: #f8fafc;
-  --glass-bg: rgba(255, 255, 255, 0.1);
-  --glass-border: rgba(255, 255, 255, 0.2);
+  --primary: #6366f1;
+  --surface: rgba(255, 255, 255, 0.1);
 }
 
-.glass-effect {
-  background: var(--glass-bg);
+.card {
+  background: var(--surface);
   backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--glass-border);
   border-radius: 16px;
   box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
 }
 
-.card-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 1.5rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-.status-indicator.online {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background-color: #10b981;
-  box-shadow: 0 0 10px #10b981;
-  animation: pulse 2s infinite;
-}
-
-@keyframes pulse {
-  0% { transform: scale(0.95); opacity: 1; }
-  50% { transform: scale(1.1); opacity: 0.8; }
-  100% { transform: scale(0.95); opacity: 1; }
+.btn:hover {
+  transform: translateY(-1px);
+  transition: transform 300ms ease;
 }\`;`;
 
-export const tsxSource = `const tsx = \`import React, { useState, useEffect } from "react";
-import { Activity, Server, Zap } from "lucide-react";
+export const tsxSource = `const tsx = \`import { useEffect, useState } from "react";
 
 interface SystemMetrics {
   ping: number;
   load: number;
 }
 
-interface SystemStatusProps {
-  serverName: string;
-  defaultStatus: "Operational" | "Degraded" | "Outage";
-}
-
-export function SystemStatus({ serverName, defaultStatus }: SystemStatusProps) {
-  const [status, setStatus] = useState(defaultStatus);
+export function SystemStatus({ serverName }: { serverName: string }) {
   const [metrics, setMetrics] = useState<SystemMetrics>({ ping: 45, load: 2.1 });
 
   useEffect(() => {
@@ -114,7 +56,7 @@ export function SystemStatus({ serverName, defaultStatus }: SystemStatusProps) {
     const interval = setInterval(() => {
       setMetrics({
         ping: Math.floor(Math.random() * 20) + 30,
-        load: Number((Math.random() * 3 + 1).toFixed(2))
+        load: Number((Math.random() * 3 + 1).toFixed(2)),
       });
     }, 3000);
 
@@ -122,91 +64,39 @@ export function SystemStatus({ serverName, defaultStatus }: SystemStatusProps) {
   }, []);
 
   return (
-    <div className="p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
-      <div className="flex justify-between items-center mb-6">
-        <h3 className="text-xl font-semibold flex items-center gap-2 text-zinc-900 dark:text-white">
-          <Server className="w-5 h-5 text-indigo-500" />
-          {serverName}
-        </h3>
-        <span className="px-3 py-1 bg-emerald-100 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 rounded-full text-xs font-semibold uppercase tracking-wider">
-          {status}
-        </span>
-      </div>
-
-      <div className="grid grid-cols-2 gap-4">
-        <div className="p-4 bg-zinc-50 dark:bg-zinc-800/50 rounded-xl">
-          <div className="text-zinc-500 dark:text-zinc-400 text-sm mb-1 flex items-center gap-1">
-            <Activity className="w-4 h-4"/> Ping
-          </div>
-          <div className="text-2xl font-bold text-zinc-900 dark:text-white">{metrics.ping}ms</div>
-        </div>
-        <div className="p-4 bg-zinc-50 dark:bg-zinc-800/50 rounded-xl">
-          <div className="text-zinc-500 dark:text-zinc-400 text-sm mb-1 flex items-center gap-1">
-            <Zap className="w-4 h-4"/> Load
-          </div>
-          <div className="text-2xl font-bold text-zinc-900 dark:text-white">{metrics.load}%</div>
-        </div>
-      </div>
+    <div className="rounded-2xl bg-card p-6">
+      <h3 className="text-xl font-semibold">{serverName}</h3>
+      <p className="text-sm text-muted-foreground">
+        {metrics.ping}ms ping, {metrics.load}% load
+      </p>
     </div>
   );
 }\`;`;
 
-export const bashSource = `const commands = \`# Initialize a new Next.js project with Tailwind CSS
-npx create-next-app@latest my-app --typescript --tailwind --eslint
-
-# Navigate into the project directory
+export const shellSource = `const shell = \`# Create the app
+npx create-next-app@latest my-app --typescript --tailwind
 cd my-app
 
-# Install additional UI dependencies and icons
-npm install clsx tailwind-merge motion lucide-react
-
-# Add Shadcn UI components for faster development
-npx shadcn@latest init
+# Add the component and start the dev server
 npx shadcn@latest ${REGISTRY_ADD_ARGS}
-npx shadcn@latest add ${REGISTRY_NAMESPACE}/button ${REGISTRY_NAMESPACE}/card ${REGISTRY_NAMESPACE}/dialog
+npm run dev\`;`;
 
-# Start the development server on port 3000
-npm run dev
+export const diffSource = `const diff = \`export function getGreeting(name: string) {
+  const hour = new Date().getHours();
+  return "Hello, " + name;
+  const part = hour < 12 ? "morning" : "evening";
+  return "Good " + part + ", " + name;
+}\`;`;
 
-# The server is now running at http://localhost:3000
-# Press Ctrl+C to stop the server\`;`;
-
-export const usageDefault = `import { CustomCodeBlock } from "@/components/custom/blocks/CustomCodeBlock";
-
-${htmlSource}
-
-export default function Snippet() {
-  return <CustomCodeBlock code={html} language="html" fileName="index.html" />;
-}`;
-
-export const usageTypescript = `import { CustomCodeBlock } from "@/components/custom/blocks/CustomCodeBlock";
+export const usageDefault = `import { CodeBlock } from "@/components/custom/blocks/CodeBlock";
 
 ${tsxSource}
 
-export default function TypeScriptBlock() {
-  // \`language\` drives both the highlighter and the icon in the header;
-  // \`fileName\` is the label beside it.
-  return (
-    <CustomCodeBlock
-      code={tsx}
-      language="tsx"
-      fileName="SystemStatus.tsx"
-    />
-  );
+export default function Snippet() {
+  return <CodeBlock code={tsx} language="tsx" fileName="SystemStatus.tsx" />;
 }`;
 
-export const usageBash = `import { CustomCodeBlock } from "@/components/custom/blocks/CustomCodeBlock";
-
-${bashSource}
-
-export default function ShellBlock() {
-  // Shell snippets get a terminal icon and comment-aware highlighting.
-  return (
-    <CustomCodeBlock code={commands} language="bash" fileName="terminal" />
-  );
-}`;
-
-export const usageTabs = `import { CustomCodeBlock } from "@/components/custom/blocks/CustomCodeBlock";
+export const usageTabs = `import { CodeBlock } from "@/components/custom/blocks/CodeBlock";
 
 ${htmlSource}
 
@@ -214,10 +104,9 @@ ${cssSource}
 
 ${tsxSource}
 
-// Pass \`tabs\` instead of \`code\` to switch between related files in one block.
 export default function MultiFileSnippet() {
   return (
-    <CustomCodeBlock
+    <CodeBlock
       tabs={[
         { code: html, language: "html", fileName: "index.html" },
         { code: css, language: "css", fileName: "style.css" },
@@ -227,105 +116,133 @@ export default function MultiFileSnippet() {
   );
 }`;
 
+export const usageInstall = `import { CodeBlock } from "@/components/custom/blocks/CodeBlock";
+
+export default function InstallSnippet() {
+  return (
+    <CodeBlock
+      language="bash"
+      tabs={[
+        { label: "npm", code: "npm install gsap" },
+        { label: "pnpm", code: "pnpm add gsap" },
+        { label: "yarn", code: "yarn add gsap" },
+        { label: "bun", code: "bun add gsap" },
+      ]}
+    />
+  );
+}`;
+
+export const usageDiff = `import { CodeBlock } from "@/components/custom/blocks/CodeBlock";
+
+${diffSource}
+
+export default function DiffSnippet() {
+  return (
+    <CodeBlock
+      code={diff}
+      language="ts"
+      fileName="greeting.ts"
+      marks={{ 2: "focus", 3: "remove", 4: "add", 5: "add" }}
+    />
+  );
+}`;
+
+export const usageShell = `import { CodeBlock } from "@/components/custom/blocks/CodeBlock";
+
+${shellSource}
+
+export default function ShellSnippet() {
+  return <CodeBlock code={shell} language="bash" fileName="Terminal" />;
+}`;
+
 <ExampleShowcase headingLevel={2}
-  name="custom-code-block"
+  name="code-block"
   colorControl={false}
   columns={1}
-  installation={<Installation name="custom-code-block" usage="below" />}
+  installation={<Installation name="code-block" usage="below" />}
   examples={[
     {
       title: "Code block",
       propNotes: [
-        {
-          lead: "Pass",
-          prop: "code",
-          effect: "as the raw source string — the block does not read children.",
-        },
-        {
-          prop: "language",
-          effect:
-            "drives both the highlighter and the header icon. Defaults to `typescript`.",
-        },
-        { prop: "fileName", effect: "is the label shown beside that icon." },
+        { lead: "Pass", prop: "code", effect: "as the raw source and `language` for the colours and icon." },
+        { prop: "maxLines", effect: "folds a long file behind a \"show more\" button. `0` shows it all." },
       ],
-      props: { activeTab: "HTML" },
+      props: { example: "default" },
+      ground: "stone",
+      minHeight: 520,
       usage: usageDefault,
-      code: extractCode("src/components/custom/blocks/CustomCodeBlock.tsx"),
+      code: extractCode("src/components/custom/blocks/CodeBlock.tsx"),
     },
     {
-      minHeight: 450,
-      title: "TypeScript",
-      propNotes: [
-        {
-          lead: "Set",
-          prop: "language",
-          value: '"tsx"',
-          effect: "— or `\"ts\"` — for TypeScript highlighting and the matching badge.",
-        },
-      ],
-      props: { activeTab: "TypeScript" },
-      usage: usageTypescript,
-    },
-    {
-      minHeight: 450,
-      title: "Shell commands",
-      propNotes: [
-        {
-          lead: "Set",
-          prop: "language",
-          value: '"bash"',
-          effect: "to swap the badge for a terminal icon and dim comment lines.",
-        },
-      ],
-      props: { activeTab: "Terminal" },
-      usage: usageBash,
-    },
-    {
-      minHeight: 450,
       title: "Multiple files",
       propNotes: [
-        {
-          lead: "Pass",
-          prop: "tabs",
-          effect:
-            "instead of `code` to group related files behind a switcher in one block.",
-        },
+        { lead: "Pass", prop: "tabs", effect: "instead of `code`. One pill slides to the active file." },
       ],
       props: { example: "tabs" },
+      ground: "stone",
+      minHeight: 420,
       usage: usageTabs,
+    },
+    {
+      title: "Install commands",
+      propNotes: [
+        { lead: "Give each tab a", prop: "label", effect: "to switch package managers in one block." },
+      ],
+      props: { example: "install" },
+      ground: "stone",
+      usage: usageInstall,
+    },
+    {
+      title: "Highlights and diff",
+      propNotes: [
+        { lead: "Mark lines with", prop: "marks", effect: "as `add`, `remove` or `focus`, keyed by line number." },
+      ],
+      props: { example: "diff" },
+      ground: "stone",
+      usage: usageDiff,
+    },
+    {
+      title: "Shell commands",
+      propNotes: [
+        { lead: "Use", prop: "language", value: '"bash"', effect: "for a `$` prompt and no line numbers." },
+      ],
+      props: { example: "shell" },
+      ground: "stone",
+      usage: usageShell,
     },
   ]}
 />
 
-## About Shadcn Custom Code Block
+## About Shadcn Code Block
 
-**What it is.** **Shadcn Custom Code Block** (`CustomCodeBlock`) is a code viewer with macOS-style window controls, language badges, line numbers, multi-file tab switching, and clipboard copy feedback. It needs no highlighter library; the only npm dependency is `lucide-react`.
+**What it is.** **Shadcn Code Block** (`CodeBlock`) is a single code viewer for docs, tutorials and install guides. It shows a file chip or a sliding file switcher, line numbers, line marks, folding and a copy button.
 
-**How it is built.** Instead of bundling PrismJS or Shiki, `CustomCodeBlock` uses a lightweight regex syntax highlighter tuned for light and dark themes, driven by `language` and `fileName` (or `tabs` for multi-file groups). It has dedicated rules for `html`/`xml`, `css` and `bash`/`sh`; every other language uses the JavaScript and TypeScript rules.
+**How it is built.** A built-in tokenizer colours `js`/`ts`/`tsx`/`jsx`, `json`, `css`, `html`, `bash` and `python`, and renders plain React nodes, so no highlighter library and no site stylesheet is needed. The text colours follow light and dark mode, and the surface follows your theme tokens. Motion is GSAP: the header and lines blur in once on load, and again when you switch files or unfold.
 
-**When to use it.** Use it for developer documentation, interactive tutorials, component installation snippets, and technical blog posts.
+**When to use it.** Use it wherever readers copy code. For a terminal window use <DocLink to="terminal">Terminal</DocLink>.
 
 ## For AI agents
 
-<AgentBrief name="custom-code-block">
+<AgentBrief name="code-block">
 
 **When to use**
 
-- Developer documentation, interactive tutorials
-- Component installation snippets, technical blog posts
+- Developer docs, tutorials, install steps and changelogs
+- Several related files, or package-manager commands, behind one switcher
 
 **When not to use**
 
-- A shell command in a terminal window: use <DocLink to="terminal">Terminal</DocLink>
+- A terminal window with window chrome: use <DocLink to="terminal">Terminal</DocLink>
 - Requests the reader can send and inspect: use <DocLink to="api-playground">API Playground</DocLink>
 
 **Agent notes**
 
-- `CustomCodeBlock` accepts `code` (raw string), `language` (defaults to `"typescript"`), and `fileName`.
-- Pass `tabs` instead of `code` to group multiple related files behind a built-in tab switcher.
-- Uses a lightweight custom regex highlighter with no external PrismJS or Shiki dependencies.
-- Pass `language` in lowercase (`"html"`, `"css"`, `"bash"`); the highlighter compares it exactly, so `"HTML"` falls back to the JavaScript rules.
-- A `tabs` item is `{ code, language, fileName }` and all three fields are required. Line numbers are always shown.
+- `CodeBlock` takes `code`, `language` (default `"tsx"`) and `fileName`. Pass `tabs` instead of `code` for several files.
+- A `tabs` item is `{ code, language?, fileName?, label?, marks? }`. `language` falls back to the block's `language`, and `label` overrides `fileName` on the tab.
+- `marks` is `Record<number, "add" | "remove" | "focus">`, keyed by 1-based line number.
+- Line numbers default to on, and off for shell snippets, which show a `$` prompt instead. Override with `showLineNumbers`.
+- Files longer than `maxLines + 3` (default 16) fold. Unknown languages use the JavaScript rules.
+- Copy always copies the raw source, without line numbers, marks or the `$` prompt.
 
 </AgentBrief>
 
@@ -335,7 +252,6 @@ export default function MultiFileSnippet() {
   <table>
     <thead>
       <tr>
-        <th>Component</th>
         <th>Prop</th>
         <th>Type</th>
         <th>Default</th>
@@ -344,58 +260,46 @@ export default function MultiFileSnippet() {
     </thead>
     <tbody>
       <tr>
-        <td>
-          <code>CustomCodeBlock</code>
-        </td>
-        <td>
-          <code>code</code>
-        </td>
-        <td>
-          <code>string</code>
-        </td>
+        <td><code>code</code></td>
+        <td><code>string</code></td>
         <td>-</td>
-        <td>The raw code string to display.</td>
+        <td>The raw source for a single file. Ignored when <code>tabs</code> is not empty.</td>
       </tr>
       <tr>
-        <td>
-          <code>CustomCodeBlock</code>
-        </td>
-        <td>
-          <code>language</code>
-        </td>
-        <td>
-          <code>string</code>
-        </td>
-        <td>
-          <code>"typescript"</code>
-        </td>
-        <td>The programming language for syntax highlighting (e.g. "javascript", "tsx", "html", "bash").</td>
+        <td><code>language</code></td>
+        <td><code>string</code></td>
+        <td><code>"tsx"</code></td>
+        <td>Picks the colours, the icon and the language label. Case-insensitive.</td>
       </tr>
       <tr>
-        <td>
-          <code>CustomCodeBlock</code>
-        </td>
-        <td>
-          <code>fileName</code>
-        </td>
-        <td>
-          <code>string</code>
-        </td>
+        <td><code>fileName</code></td>
+        <td><code>string</code></td>
         <td>-</td>
-        <td>Optional custom file name to display in the header (e.g. "app.tsx"). Without it the header shows the language name.</td>
+        <td>The label in the header chip. Without it the chip shows the language name.</td>
       </tr>
       <tr>
-        <td>
-          <code>CustomCodeBlock</code>
-        </td>
-        <td>
-          <code>tabs</code>
-        </td>
-        <td>
-          <code>{`{ code: string; language: string; fileName: string }[]`}</code>
-        </td>
+        <td><code>tabs</code></td>
+        <td><code>{`{ code: string; language?: string; fileName?: string; label?: string; marks?: Record<number, LineMark> }[]`}</code></td>
         <td>-</td>
-        <td>Groups several files behind a tab switcher. When non-empty it replaces <code>code</code>, <code>language</code> and <code>fileName</code>.</td>
+        <td>Groups several files behind one sliding-pill switcher.</td>
+      </tr>
+      <tr>
+        <td><code>marks</code></td>
+        <td><code>{`Record<number, "add" | "remove" | "focus">`}</code></td>
+        <td>-</td>
+        <td>Line marks for the single-file form, keyed by 1-based line number.</td>
+      </tr>
+      <tr>
+        <td><code>showLineNumbers</code></td>
+        <td><code>boolean</code></td>
+        <td>on, off for shell</td>
+        <td>Shows the line-number gutter.</td>
+      </tr>
+      <tr>
+        <td><code>maxLines</code></td>
+        <td><code>number</code></td>
+        <td><code>16</code></td>
+        <td>Lines shown before a long file folds. <code>0</code> never folds.</td>
       </tr>
     </tbody>
   </table>
@@ -403,33 +307,33 @@ export default function MultiFileSnippet() {
 
 ## Works with other components
 
-- Pair `CustomCodeBlock` with <DocLink to="terminal">Terminal Snippet</DocLink> for CLI-focused command windows.
+- Pair `CodeBlock` with <DocLink to="terminal">Terminal</DocLink> for command windows.
 - Use <DocLink to="api-playground">API Playground</DocLink> for live request testing.
 - Use <DocLink to="copy-button">Copy Button</DocLink> for standalone inline copy triggers.
 
-## Does CustomCodeBlock require Prism or Shiki?
+## Does CodeBlock require Prism or Shiki?
 
-No. It runs a built-in regex highlighter, so there is nothing to configure and no highlighter in your bundle. The only npm dependency is `lucide-react` for the header and copy icons. Because the highlighter is simple, it colours tokens by pattern and does not parse the language the way Shiki does.
+No. It runs a small built-in tokenizer, so there is nothing to configure and no highlighter in your bundle. It colours tokens by pattern and does not parse the language the way Shiki does, so rare syntax may be coloured loosely.
 
-## Which languages does CustomCodeBlock highlight?
+## Which languages does CodeBlock highlight?
 
-It has dedicated rules for `html` or `xml`, `css`, and `bash` or `sh`. Any other value, including `json` or `python`, is highlighted with the JavaScript and TypeScript rules. Pass `language` in lowercase, because those checks are exact, and note that the header icon is matched case-insensitively.
+`js`, `jsx`, `ts`, `tsx`, `json`, `css`, `html` (and `xml`, `svg`), `bash` (and `sh`, `shell`, `zsh`), and `python`. `text` and `markdown` stay plain. Any other value uses the JavaScript rules.
 
-## How do I display multiple files in one block?
+## How do I show several files or package managers?
 
-Pass an array to `tabs` instead of `code`. Each entry needs `code`, `language` and `fileName`, and the tab label is the `fileName`. The header icon, highlighting and the copy button all follow the active tab. Once `tabs` is non-empty, the `code`, `language` and `fileName` props are ignored.
+Pass `tabs`. Each tab needs `code`. Use `fileName` for file tabs or `label` for short names such as `npm` and `pnpm`. The icon, colours, language label and copy button follow the active tab, and the arrow keys, Home and End move between tabs.
 
-## What does the copy button copy, and why might it fail?
+## How do I highlight or diff lines?
 
-It copies the active tab's raw `code` without line numbers, using `navigator.clipboard.writeText`, and shows a check for two seconds. There is no fallback, so on a non-secure (http) page or when permission is denied, it only logs an error to the console. <DocLink to="copy-button">Copy Button</DocLink> has a fallback and a visible failed state.
+Pass `marks` with 1-based line numbers: `add` and `remove` tint the line green or red and show a `+` or `−`, and `focus` adds a quiet tint. A tabbed block takes `marks` on each tab.
 
-## How do I change or hide the file name and line numbers?
+## What does the copy button copy?
 
-Set `fileName` to change the label beside the language icon. Without it, the header shows the language name, such as `TypeScript`, or `Terminal` for `bash`. Line numbers are always rendered and there is no prop to hide them, so remove the numbered `span` in the installed source if you do not want them.
+The active file's raw `code`, with no line numbers, marks or shell prompt. It uses the Clipboard API and falls back to a hidden textarea on non-secure pages. The icon turns into a check for two seconds.
 
-## Is it safe to show untrusted code in CustomCodeBlock?
+## Is it safe to show untrusted code?
 
-The code is displayed as text. Before highlighting, the component escapes `&`, `<` and `>` in the `code` string, and only then wraps tokens in styled `span` elements injected with `dangerouslySetInnerHTML`. HTML tags inside a snippet therefore appear literally and do not run.
+Yes. Tokens are rendered as React text, never as injected HTML, so tags inside a snippet appear literally and do not run.
 
-<DocsJsonLd slug="custom-code-block" />
-<FaqJsonLd slug="custom-code-block" />
+<DocsJsonLd slug="code-block" />
+<FaqJsonLd slug="code-block" />

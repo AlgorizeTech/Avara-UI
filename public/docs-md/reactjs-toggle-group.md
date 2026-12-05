@@ -347,7 +347,7 @@ All 4 options as live previews: https://avaraui.com/view/toggle-group
 
 - Pair `ToggleGroup` with [Tooltip](https://avaraui.com/docs/reactjs/tooltip) for icon-only toolbar actions.
 - Use [Toggle](https://avaraui.com/docs/reactjs/toggle) when controls are independent rather than grouped.
-- Combine `variant="segmented"` with [Data Table](https://avaraui.com/docs/reactjs/data-table) or [Chart](https://avaraui.com/docs/reactjs/chart) view switchers.
+- Combine `variant="segmented"` with [Table](https://avaraui.com/docs/reactjs/table) or [Chart](https://avaraui.com/docs/reactjs/chart) view switchers.
 
 ## How do I build a single-select segmented control in React?
 

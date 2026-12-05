@@ -1,184 +1,54 @@
 "use client";
 
+import { forwardRef, useCallback, useEffect, useId, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
-import { AlertCircle, Clock, RotateCcw } from "lucide-react";
-import { CalendarIcon } from "@/components/custom/ui/animated-icons";
-import React, {
-  forwardRef,
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  useSyncExternalStore,
-} from "react";
-import { CalendarPanel } from "./internal/CalendarPanel";
-import { getThemeStyles } from "./date-picker-theme";
-import { springLinear } from "./motion-curves";
-import { TimePicker } from "./TimePickerBlock";
 import {
-  formatTime,
-  roundToStep,
-  setTime,
-  type TimeFormat,
-} from "./time-picker-utils";
+  CalendarIcon,
+  ChevronDownIcon,
+} from "@/components/custom/ui/animated-icons";
+import { DatePickerPanel, type DatePickerTimeFormat } from "./internal/DatePickerPanel";
+import {
+  DATE_PICKER_CSS,
+  FOCUS,
+  SOFT,
+  TRAY_SHADOW,
+  WELL,
+  WELL_ACTIVE,
+  WELL_HOVER,
+  startOfDay,
+  useSwapIn,
+} from "./internal/date-picker-kit";
 
-// ==========================================
-// DYNAMIC THEME ENGINE
-// ==========================================
-export type DatePickerColor = "indigo" | "rose" | "emerald" | "zinc" | string;
-export type DatePickerVariant = "default" | "filled" | "underlined" | "glow" | "calendar" | "well";
-export type DatePickerSize = "sm" | "md" | "lg";
+export type { DatePickerTimeFormat };
 
-/**
- * Popover widths: the calendar alone (18rem) and the calendar with the time
- * rail unfolded beside it (30rem). The 12rem difference is exactly the rail
- * plus its gutter, so the calendar grid keeps its size while the rail opens.
- */
-const POPOVER_PX = 288;
-const WIDE_POPOVER_PX = 480;
-
-/** The time rail beside the calendar: its w-44 column plus the ml-4 gutter. */
-const RAIL_PX = 192;
-
-// ==========================================
-// MOTION
-// Same curves as DateRangePicker so both pickers unfold identically: panels
-// unfold on a spring (stiffness 240, damping 30, mass 0.9, drawn as a CSS
-// `linear()` curve) and fold away on a short ease. Reduced motion: instant.
-// ==========================================
-const UNFOLD = springLinear({ stiffness: 240, damping: 30, mass: 0.9 });
-const unfoldOn = (property: string) => `${property} ${UNFOLD.duration}ms ${UNFOLD.easing}`;
-const settleOn = (property: string) => `${property} 0.28s cubic-bezier(0.22, 1, 0.36, 1)`;
-const popOn = (property: string) => `${property} 0.2s cubic-bezier(0, 0, 0.58, 1)`;
-
-const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
-const subscribeReducedMotion = (onChange: () => void) => {
-  const mq = window.matchMedia(REDUCED_MOTION);
-  mq.addEventListener("change", onChange);
-  return () => mq.removeEventListener("change", onChange);
-};
-/** The visitor's reduced-motion setting; false while server-rendering. */
-function useReducedMotion() {
-  return useSyncExternalStore(
-    subscribeReducedMotion,
-    () => window.matchMedia(REDUCED_MOTION).matches,
-    () => false,
-  );
-}
-
-type FoldPhase = "closed" | "entering" | "open" | "closing";
-
-/**
- * A panel that unfolds when `show` turns on and folds away before it leaves:
- * open on the spring, closed on the ease, already open if shown from the
- * start, and still showing what it last showed while it folds. `axis="x"`
- * unfolds its width to `size`; `axis="y"` its height to whatever it holds.
- */
-function Fold({
-  show,
-  axis,
-  size,
-  instant,
-  className,
-  children,
-}: {
-  show: boolean;
-  axis: "x" | "y";
-  size?: number | string;
-  instant: boolean;
-  className?: string;
-  children: React.ReactNode;
-}) {
-  const [phase, setPhase] = useState<FoldPhase>(show ? "open" : "closed");
-  // What it last showed, kept so the panel still holds it while it folds.
-  const [shown, setShown] = useState(children);
-  if (show && shown !== children) setShown(children);
-
-  // Follow `show` while rendering, so the new phase is what first commits.
-  if (show && phase === "closed") setPhase(instant ? "open" : "entering");
-  else if (show && phase === "closing") setPhase("open");
-  else if (!show && (phase === "open" || phase === "entering")) setPhase(instant ? "closed" : "closing");
-
-  // Entering: the panel mounts with the folded look; commit it, then
-  // transition to the open one before the first paint.
-  const enter = useCallback((el: HTMLDivElement | null) => {
-    if (!el) return;
-    void el.offsetWidth;
-    setPhase((p) => (p === "entering" ? "open" : p));
-  }, []);
-
-  // In case the fold never reports its end (a hidden tab, `display: none`).
-  useEffect(() => {
-    if (phase !== "closing") return;
-    const t = window.setTimeout(() => setPhase("closed"), 400);
-    return () => window.clearTimeout(t);
-  }, [phase]);
-
-  if (phase === "closed") return null;
-
-  const open = phase === "open";
-  const dimension = axis === "x" ? "width" : "grid-template-rows";
-  const on = phase === "closing" ? settleOn : unfoldOn;
-  return (
-    <div
-      ref={enter}
-      className={className}
-      style={{
-        ...(axis === "x"
-          ? { width: open ? size : 0 }
-          : { display: "grid", gridTemplateRows: open ? "1fr" : "0fr" }),
-        opacity: open ? 1 : 0,
-        transition: instant ? "none" : `${on(dimension)}, ${on("opacity")}`,
-      }}
-      onTransitionEnd={(e) => {
-        if (phase === "closing" && e.target === e.currentTarget && e.propertyName === dimension) setPhase("closed");
-      }}
-    >
-      {axis === "x" ? shown : <div className="min-h-0">{shown}</div>}
-    </div>
-  );
-}
-
-const startOfDay = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
-const endOfDay = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate(), 23, 59, 59, 999);
-const isSameDay = (d1: Date, d2: Date) =>
-  d1.getDate() === d2.getDate() &&
-  d1.getMonth() === d2.getMonth() &&
-  d1.getFullYear() === d2.getFullYear();
-
-// ==========================================
-// DATEPICKER COMPONENT
-// ==========================================
 export interface DatePickerBlockProps {
+  /** The selected date. Omit it to let the picker keep its own state. */
   value?: Date | null;
   onChange?: (date: Date) => void;
   placeholder?: string;
-  variant?: DatePickerVariant;
-  color?: DatePickerColor;
-  inputSize?: DatePickerSize;
   label?: string;
   helperText?: string;
+  /** Turns the field's ring red and replaces `helperText`. */
   error?: string;
   disabled?: boolean;
-  /** Greys out every day before today so it cannot be picked. */
+  /** Greys out every day before today. */
   disablePast?: boolean;
-  /** Earliest selectable day (inclusive). Combine with `disablePast` freely — the later bound wins. */
+  /** Earliest selectable day (inclusive). With `disablePast`, the later bound wins. */
   minDate?: Date;
   /** Latest selectable day (inclusive). */
   maxDate?: Date;
   /** First day of the week: 1 = Monday (default), 0 = Sunday. */
   weekStartsOn?: 0 | 1;
-  /**
-   * Adds hour / minute (and AM-PM) columns. The popover opens on the calendar
-   * alone and unfolds the columns — beside it when there is room, below it
-   * otherwise — as soon as a day is picked, staying open until Done. `value`
-   * then carries the time as well as the day.
-   */
+  /** Adds hour, minute and AM / PM controls. The popover then stays open until Done. */
   showTime?: boolean;
   /** 12-hour clock with AM / PM, or 24-hour. Default "12h". */
-  timeFormat?: TimeFormat;
-  /** Minute granularity of the time columns. Default 5. */
+  timeFormat?: DatePickerTimeFormat;
+  /** Minute granularity of the time stepper. Default 5. */
   minuteStep?: number;
+  /** Draws the calendar on the page instead of in a popover. */
+  inline?: boolean;
+  /** BCP 47 locale for month, weekday and date names. Default "en-US". */
+  locale?: string;
   className?: string;
 }
 
@@ -188,9 +58,6 @@ export const DatePickerBlock = forwardRef<HTMLDivElement, DatePickerBlockProps>(
       value,
       onChange,
       placeholder = "Pick a date",
-      variant = "default",
-      color = "primary",
-      inputSize = "md",
       label,
       helperText,
       error,
@@ -202,491 +69,218 @@ export const DatePickerBlock = forwardRef<HTMLDivElement, DatePickerBlockProps>(
       showTime = false,
       timeFormat = "12h",
       minuteStep = 5,
+      inline = false,
+      locale = "en-US",
       className,
     },
     ref,
   ) => {
-    const [isOpen, setIsOpen] = useState(false);
-    const [viewDate, setViewDate] = useState(value || new Date());
-    // The time a freshly picked day receives — "now" rounded up to the step.
-    // The columns only exist once a day is chosen, so this seeds that first
-    // pick rather than being something the user edits beforehand.
-    const [pendingTime, setPendingTime] = useState(() => roundToStep(new Date(), minuteStep));
-    // With time columns the popover can go wide and put them to the right of
-    // the calendar — but only when the viewport has room for that width, so it
-    // never runs off-screen in a narrow column or on a phone. `alignRight`
-    // flips the popover to hang from the trigger's right edge when that is the
-    // side with space.
-    const [sideLayout, setSideLayout] = useState(false);
-    const [alignRight, setAlignRight] = useState(false);
-    const containerRef = useRef<HTMLDivElement>(null);
-    const { theme, style } = getThemeStyles(color);
+    const uid = useId();
+    const triggerRef = useRef<HTMLButtonElement>(null);
+    const rootRef = useRef<HTMLDivElement>(null);
+    const [open, setOpen] = useState(false);
+    const [inner, setInner] = useState<Date | null>(null);
 
-    // containerRef drives the click-outside handler, so the forwarded ref is
-    // mirrored onto it rather than replacing it.
-    React.useImperativeHandle(ref, () => containerRef.current as HTMLDivElement);
+    const current = value === undefined ? inner : value;
+    const commit = (date: Date) => {
+      if (value === undefined) setInner(date);
+      onChange?.(date);
+    };
 
-    const hasError = Boolean(error);
+    // The earliest bound is the later of `minDate` and today (with `disablePast`).
+    const min = (() => {
+      const bounds = [minDate && startOfDay(minDate), disablePast ? startOfDay(new Date()) : undefined].filter(
+        (d): d is Date => !!d,
+      );
+      return bounds.length ? new Date(Math.max(...bounds.map((d) => d.getTime()))) : undefined;
+    })();
+    const max = maxDate && startOfDay(maxDate);
 
-    const reduceMotion = useReducedMotion();
-    // The time panel is absent until a day lands: the popover opens on the
-    // calendar alone, unfolds on the first pick, and folds away again if the
-    // date is cleared. Mirrors `railOpen` in DateRangePicker.
-    const railOpen = showTime && Boolean(value);
-
-    // Close on click outside
-    useEffect(() => {
-      // Resolve the document the picker actually lives in (supports iframe rendering).
-      const doc = containerRef.current?.ownerDocument ?? document;
-      const handleClickOutside = (event: MouseEvent) => {
-        if (
-          containerRef.current &&
-          !containerRef.current.contains(event.target as Node)
-        ) {
-          setIsOpen(false);
-        }
-      };
-      doc.addEventListener("mousedown", handleClickOutside);
-      return () => doc.removeEventListener("mousedown", handleClickOutside);
+    const close = useCallback((returnFocus: boolean) => {
+      setOpen(false);
+      if (returnFocus) triggerRef.current?.focus({ preventScroll: true });
     }, []);
 
-    // Sync view date with value when opened (or when value changes while open).
-    // Tracked while rendering rather than in an effect, so the calendar never
-    // paints a frame on the old month first.
-    const [syncedTo, setSyncedTo] = useState({ isOpen, value });
-    if (syncedTo.isOpen !== isOpen || syncedTo.value !== value) {
-      setSyncedTo({ isOpen, value });
-      if (isOpen && value) setViewDate(value);
-    }
+    const toggle = () => {
+      if (disabled) return;
+      if (open) return close(false);
+      setOpen(true);
+    };
 
-    // Measure the room on either side of the trigger whenever the popover opens
-    // or the window resizes, and pick the widest layout that fits on-screen.
+    // Escape and an outside press close the popover.
     useEffect(() => {
-      if (!isOpen) return;
-      const el = containerRef.current;
-      if (!el) return;
-      const win = el.ownerDocument.defaultView ?? window;
-      const MARGIN = 16;
-      const measure = () => {
-        const rect = el.getBoundingClientRect();
-        const roomRight = win.innerWidth - rect.left - MARGIN;
-        const roomLeft = rect.right - MARGIN;
-        const wide = showTime && (roomRight >= WIDE_POPOVER_PX || roomLeft >= WIDE_POPOVER_PX);
-        const need = wide ? WIDE_POPOVER_PX : POPOVER_PX;
-        setSideLayout(wide);
-        // Hang from the right edge only when the left-anchored popover would
-        // overflow the viewport and the other side actually has the room.
-        setAlignRight(roomRight < need && roomLeft >= need);
+      if (!open) return;
+      const onKey = (e: KeyboardEvent) => {
+        if (e.key === "Escape") close(true);
       };
-      measure();
-      win.addEventListener("resize", measure);
-      return () => win.removeEventListener("resize", measure);
-    }, [showTime, isOpen]);
+      const onDown = (e: PointerEvent) => {
+        if (!rootRef.current?.contains(e.target as Node)) close(false);
+      };
+      document.addEventListener("keydown", onKey);
+      document.addEventListener("pointerdown", onDown);
+      return () => {
+        document.removeEventListener("keydown", onKey);
+        document.removeEventListener("pointerdown", onDown);
+      };
+    }, [open, close]);
 
-    // --- Bounds ---
-    // `disablePast` is sugar for minDate = today; whichever lower bound is
-    // later wins, so both can be passed together without surprises.
-    const today = new Date();
-    const lowerCandidates = [
-      disablePast ? startOfDay(today) : null,
-      minDate ? startOfDay(minDate) : null,
-    ].filter(Boolean) as Date[];
-    const lower = lowerCandidates.length
-      ? new Date(Math.max(...lowerCandidates.map((d) => d.getTime())))
+    const dayText = current
+      ? new Intl.DateTimeFormat(locale, {
+          weekday: "short",
+          month: "short",
+          day: "numeric",
+          year: "numeric",
+        }).format(current)
       : null;
-    const upper = maxDate ? endOfDay(maxDate) : null;
-    const isDayDisabled = (date: Date) =>
-      (lower !== null && endOfDay(date) < lower) ||
-      (upper !== null && startOfDay(date) > upper);
-
-    // Time bounds only bite on the boundary days themselves — any other day
-    // has every time available. On today, with `disablePast`, the floor is the
-    // current moment rather than midnight.
-    const timeSource = value ?? pendingTime;
-    const minTime =
-      lower && value && isSameDay(value, lower)
-        ? disablePast && isSameDay(lower, today)
-          ? today
-          : lower
+    const timeText =
+      current && showTime
+        ? new Intl.DateTimeFormat(locale, {
+            hour: "numeric",
+            minute: "2-digit",
+            hour12: timeFormat === "12h",
+          }).format(current)
         : null;
-    const maxTime = upper && value && isSameDay(value, upper) ? upper : null;
+    const fieldText = useSwapIn<HTMLSpanElement>(`${dayText}${timeText}`, 0, 6);
 
-    const handleSelectDate = (date: Date) => {
-      if (isDayDisabled(date)) return;
-      let newDate = date;
-      if (showTime) {
-        newDate = setTime(newDate, timeSource.getHours(), timeSource.getMinutes());
-        // Landing on today with a time that has already passed: bump to now.
-        if (disablePast && isSameDay(newDate, today) && newDate < today) {
-          newDate = roundToStep(today, minuteStep);
-        }
-      }
-      if (onChange) onChange(newDate);
-      // With time columns the popover stays open so the time can be set too.
-      if (!showTime) setIsOpen(false);
-    };
-
-    const handleTimeChange = (next: Date) => {
-      if (value) onChange?.(next);
-      else setPendingTime(next);
-    };
-
-    // --- Formatting ---
-    const formatDate = (date: Date) => {
-      const day = new Intl.DateTimeFormat("en-US", {
-        month: "short",
-        day: "numeric",
-        year: "numeric",
-      }).format(date);
-      return showTime ? `${day}, ${formatTime(date, timeFormat)}` : day;
-    };
-
-    // --- Size Classes ---
-    const sizeClasses = {
-      sm: {
-        wrapper: "min-h-9 px-3 py-1.5",
-        text: "text-xs",
-        icon: "w-3.5 h-3.5",
-      },
-      md: { wrapper: "min-h-11 px-4 py-2.5", text: "text-sm", icon: "w-4 h-4" },
-      lg: {
-        wrapper: "min-h-14 px-5 py-3.5",
-        text: "text-base",
-        icon: "w-5 h-5",
-      },
-    };
-    const s = sizeClasses[inputSize];
-
-    // --- Variant Styles ---
-    const getVariantStyles = () => {
-      const baseWrapper = cn(
-        "relative flex items-center justify-between w-full transition-all duration-300 cursor-pointer outline-none",
-        s.wrapper,
-      );
-
-      if (disabled)
-        return {
-          wrapper: cn(
-            baseWrapper,
-            "opacity-50 cursor-not-allowed border border-border bg-muted",
-          ),
-          active: "",
-        };
-      if (variant === "well")
-        return {
-          wrapper: cn(
-            baseWrapper,
-            "rounded-full bg-[#F7F7F6] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#EFEFED] focus-visible:ring-2 focus-visible:ring-ring dark:bg-background/50 dark:hover:bg-background/70",
-            hasError && "ring-2 ring-destructive/40",
-          ),
-          active: "ring-2 ring-ring",
-        };
-      if (hasError)
-        return {
-          wrapper: cn(
-            baseWrapper,
-            "border border-red-500 bg-background",
-            variant === "underlined" && "border-0 border-b-2 rounded-none",
-            variant !== "underlined" && "rounded-xl",
-          ),
-          active: "ring-4 ring-red-500/10",
-        };
-
-      switch (variant) {
-        case "filled":
-          return {
-            wrapper: cn(
-              baseWrapper,
-              "bg-muted border border-transparent rounded-xl",
-            ),
-            active: cn("bg-background ring-4", theme.ring),
-          };
-        case "underlined":
-          return {
-            wrapper: cn(
-              baseWrapper,
-              "border-b-2 border-border bg-transparent rounded-none px-0",
-            ),
-            active: theme.ring.split(" ")[1],
-          };
-        case "glow":
-          return {
-            wrapper: cn(
-              baseWrapper,
-              "bg-background border border-border rounded-xl shadow-sm",
-            ),
-            active: theme.glow,
-          };
-        case "default":
-        default:
-          return {
-            wrapper: cn(
-              baseWrapper,
-              "bg-background border border-border rounded-xl shadow-sm",
-            ),
-            active: cn("ring-4", theme.ring),
-          };
-      }
-    };
-
-    const styles = getVariantStyles();
-
-    // Only the side rail widens the popover; the stacked panel grows downward.
-    const popoverWidth = railOpen && sideLayout ? WIDE_POPOVER_PX : POPOVER_PX;
-
-    const timeHeader = (
-      <div className="flex items-center justify-between mb-2">
-        <span className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-          <Clock className="w-3.5 h-3.5" /> Time
-        </span>
-        <span
-          className={cn(
-            "text-xs font-semibold tabular-nums",
-            value ? theme.text : "text-muted-foreground",
-          )}
-        >
-          {formatTime(timeSource, timeFormat)}
-        </span>
-      </div>
+    const panel = (
+      <DatePickerPanel
+        value={current}
+        onChange={commit}
+        onPick={() => window.setTimeout(() => close(true), 260)}
+        onDone={() => close(true)}
+        min={min}
+        max={max}
+        weekStartsOn={weekStartsOn}
+        locale={locale}
+        showTime={showTime}
+        timeFormat={timeFormat}
+        minuteStep={minuteStep}
+        open={inline ? true : open}
+        focusOnOpen={!inline}
+      />
     );
 
-    if (variant === "calendar") {
-      return (
-        <article
-          ref={containerRef}
-          style={style}
-          className={cn(
-            "w-full max-w-sm rounded-3xl bg-card border border-border/60 p-6 flex flex-col gap-4 text-foreground select-none overflow-hidden shadow-lg mx-auto my-auto",
-            disabled && "opacity-60 pointer-events-none",
-            className,
-          )}
-        >
-          <CalendarPanel
-            viewDate={viewDate}
-            onViewDateChange={setViewDate}
-            value={value}
-            onSelect={(date) => onChange?.(date)}
-            isDayDisabled={isDayDisabled}
-            lower={lower}
-            upper={upper}
-            color={color}
-            weekStartsOn={weekStartsOn}
-            reduceMotion={reduceMotion}
-            active={true}
-          />
-
-          {/* Bottom Footer Status Bar */}
-          <footer className="flex items-center justify-between pt-3 mt-1 border-t border-border/60">
-            <div className="text-[11px] font-medium text-muted-foreground truncate max-w-[240px]">
-              {value ? (
-                <span className="flex items-center gap-1.5">
-                  <span
-                    className={cn("size-2 rounded-full", theme.bg.split(" ")[0])}
-                  />
-                  <strong className="text-foreground">
-                    {formatDate(value)}
-                  </strong>
-                </span>
-              ) : (
-                <span>{placeholder || "Select a date"}</span>
-              )}
-            </div>
-
-            {value && (
-              <button
-                type="button"
-                onClick={() => {
-                  const now = new Date();
-                  onChange?.(now);
-                  setViewDate(now);
-                }}
-                className="flex items-center gap-1 px-2.5 py-1 rounded-lg border border-border/80 text-[11px] font-semibold text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
-              >
-                <RotateCcw className="size-3" />
-                Reset
-              </button>
-            )}
-          </footer>
-        </article>
-      );
-    }
+    const described = error ? `${uid}-error` : helperText ? `${uid}-help` : undefined;
 
     return (
-      <div
-        ref={containerRef}
-        className={cn("flex flex-col gap-1.5 w-full relative", className)}
-        style={style}
-      >
-        {/* Label */}
+      <div ref={ref} className={cn("w-full", className)}>
         {label && (
           <label
-            className={cn(
-              "text-sm font-semibold",
-              hasError ? "text-red-500" : "text-foreground",
-              disabled && "opacity-50",
-            )}
+            htmlFor={inline ? undefined : `${uid}-trigger`}
+            className="mb-2 block text-sm font-medium text-foreground"
           >
             {label}
           </label>
         )}
 
-        {/* Trigger Button */}
-        <button
-          type="button"
-          disabled={disabled}
-          onClick={() => setIsOpen(!isOpen)}
-          className={cn(styles.wrapper, isOpen && styles.active)}
-        >
-          <div className="flex items-center gap-2 overflow-hidden w-full">
+        {inline ? (
+          <div
+            role="group"
+            aria-label={label ?? "Calendar"}
+            aria-disabled={disabled}
+            className={cn(
+              "mx-auto w-full max-w-[20rem] rounded-[1.75rem] bg-card ring-1 ring-[#F7F7F6] dark:ring-border/60",
+              TRAY_SHADOW,
+              disabled && "pointer-events-none opacity-60",
+            )}
+          >
+            {panel}
+          </div>
+        ) : (
+          // The root keeps the closed field's height (44px well + 2px margin each side),
+          // so the tray that grows from its top floats over what follows: no layout shift.
+          <div ref={rootRef} className="relative z-10 h-12 w-full data-[state=open]:z-50" data-state={open ? "open" : "closed"}>
+            <style>{DATE_PICKER_CSS}</style>
             <div
+              data-state={open ? "open" : "closed"}
               className={cn(
-                "shrink-0 text-muted-foreground",
-                isOpen && theme.text,
+                "ui-dp absolute inset-x-0 top-0 rounded-[1.75rem] bg-card p-0.5",
+                "transition-shadow duration-700 motion-reduce:transition-none",
+                SOFT,
+                "data-[state=open]:shadow-[0_24px_48px_-24px_rgb(0_0_0/0.28)] data-[state=open]:ring-1 data-[state=open]:ring-[#F7F7F6] dark:data-[state=open]:ring-border/60",
               )}
             >
-              <CalendarIcon className={s.icon} />
-            </div>
-            <span
-              className={cn(
-                "truncate",
-                s.text,
-                !value
-                  ? "text-muted-foreground"
-                  : "text-foreground",
-              )}
-            >
-              {value ? formatDate(value) : placeholder}
-            </span>
-          </div>
-
-          <div className="absolute right-4 flex items-center gap-2 shrink-0 bg-transparent">
-            {hasError && <AlertCircle className={cn(s.icon, "text-red-500")} />}
-          </div>
-        </button>
-
-        {/* Calendar Popover — grows in step with the time rail beside it.
-            Closed, it is out of the tab order as well as out of sight. */}
-        <div
-          inert={!isOpen}
-          style={{
-            width: popoverWidth,
-            opacity: isOpen ? 1 : 0,
-            scale: `1 ${isOpen ? 1 : 0.95}`,
-            translate: `0 ${isOpen ? 0 : -8}px`,
-            transition: reduceMotion
-              ? "none"
-              : [unfoldOn("width"), popOn("opacity"), popOn("scale"), popOn("translate")].join(", "),
-          }}
-          className={cn(
-            "absolute z-50 overflow-hidden origin-top",
-            variant === "well"
-              ? "rounded-[1.75rem] bg-card text-card-foreground ring-1 ring-[#F7F7F6] shadow-[0_24px_48px_-24px_rgb(0_0_0/0.28),0_1px_2px_rgb(0_0_0/0.04)] dark:ring-border/60"
-              : "rounded-xl border border-border bg-popover text-popover-foreground shadow-xl",
-            alignRight ? "right-0" : "left-0",
-            // Never wider than the viewport minus a margin, so a phone still
-            // sees the whole thing.
-            "max-w-[calc(100vw-2rem)]",
-            variant === "underlined" ? "top-[100%]" : "top-[calc(100%+8px)]",
-            isOpen ? "pointer-events-auto" : "pointer-events-none",
-          )}
-        >
-          <div className="p-4">
-            <div className={cn(showTime && sideLayout && "flex items-stretch")}>
-              <div className="min-w-0 flex-1">
-                <CalendarPanel
-                  viewDate={viewDate}
-                  onViewDateChange={setViewDate}
-                  value={value}
-                  onSelect={handleSelectDate}
-                  isDayDisabled={isDayDisabled}
-                  lower={lower}
-                  upper={upper}
-                  color={color}
-                  weekStartsOn={weekStartsOn}
-                  reduceMotion={reduceMotion}
-                  active={isOpen}
-                />
-              </div>
-
-              {/* Time — unfolds to the RIGHT of the calendar on the first pick
-                  when there is room, and DOWN from under it otherwise. The
-                  inner column is a fixed width so the lists are never squeezed
-                  mid-unfold, and its margin rides along so the calendar holds
-                  still. */}
-              <Fold
-                show={railOpen && sideLayout}
-                axis="x"
-                size={RAIL_PX}
-                instant={reduceMotion}
-                className="shrink-0 overflow-hidden"
-              >
-                <div className="flex h-full w-44 ml-4 flex-col border-l border-border pl-4">
-                  {timeHeader}
-                  {/* The picker fills whatever height the calendar gives
-                      the row — absolutely positioned so its long lists
-                      never stretch the popover themselves. */}
-                  <div className="relative flex-1 min-h-32">
-                    <TimePicker
-                      value={timeSource}
-                      onChange={handleTimeChange}
-                      format={timeFormat}
-                      minuteStep={minuteStep}
-                      minTime={minTime}
-                      maxTime={maxTime}
-                      color={color}
-                      className="absolute inset-0 h-auto"
-                    />
-                  </div>
-                </div>
-              </Fold>
-            </div>
-
-            <Fold show={railOpen && !sideLayout} axis="y" instant={reduceMotion} className="overflow-hidden">
-              <div className="mt-4 pt-4 border-t border-border">
-                {timeHeader}
-                <TimePicker
-                  value={timeSource}
-                  onChange={handleTimeChange}
-                  format={timeFormat}
-                  minuteStep={minuteStep}
-                  minTime={minTime}
-                  maxTime={maxTime}
-                  color={color}
-                />
-              </div>
-            </Fold>
-
-            {/* Done confirms the day and its time, so it rides in with the
-                panel rather than sitting under an empty calendar. */}
-            <Fold show={railOpen} axis="y" instant={reduceMotion} className="overflow-hidden">
               <button
+                ref={triggerRef}
+                id={`${uid}-trigger`}
                 type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setIsOpen(false);
-                }}
+                disabled={disabled}
+                aria-haspopup="dialog"
+                aria-expanded={open}
+                aria-controls={`${uid}-panel`}
+                aria-describedby={described}
+                onClick={toggle}
                 className={cn(
-                  "mt-3 w-full h-9 rounded-lg text-sm font-semibold transition-colors",
-                  theme.bg,
+                  "group flex h-11 w-full cursor-pointer items-center gap-2.5 rounded-full p-1 pr-3.5 text-left text-sm",
+                  "transition-[background-color,transform] duration-500 active:scale-[0.98]",
+                  "disabled:cursor-not-allowed disabled:opacity-55 disabled:active:scale-100",
+                  WELL,
+                  WELL_HOVER,
+                  WELL_ACTIVE,
+                  open && "bg-[#EBEBE8] dark:bg-background/80",
+                  SOFT,
+                  FOCUS,
+                  error && "ring-2 ring-destructive/50",
                 )}
               >
-                Done
+                <span
+                  className={cn(
+                    "grid size-9 shrink-0 place-items-center rounded-full bg-card text-foreground",
+                    "shadow-[0_1px_2px_rgba(0,0,0,0.06),0_6px_14px_-6px_rgba(0,0,0,0.16)]",
+                  )}
+                >
+                  <CalendarIcon className="size-4" />
+                </span>
+                <span
+                  ref={fieldText}
+                  className={cn(
+                    "min-w-0 flex-1 truncate",
+                    current ? "font-medium text-foreground" : "text-muted-foreground",
+                  )}
+                >
+                  {current ? (
+                    <>
+                      {dayText}
+                      {timeText && <span className="text-muted-foreground"> · {timeText}</span>}
+                    </>
+                  ) : (
+                    placeholder
+                  )}
+                </span>
+                <ChevronDownIcon
+                  className={cn(
+                    "size-4 shrink-0 text-muted-foreground transition-transform duration-500",
+                    SOFT,
+                    open && "rotate-180",
+                  )}
+                />
               </button>
-            </Fold>
-          </div>
-        </div>
 
-        {/* Helper & Error Text */}
-        {error && (
-          <p className="text-xs font-semibold text-red-500 flex items-center gap-1 mt-0.5">
-            <AlertCircle className="w-3.5 h-3.5" /> {error}
-          </p>
+              <div
+                id={`${uid}-panel`}
+                role="dialog"
+                aria-label={label ?? "Choose a date"}
+                inert={!open}
+                data-state={open ? "open" : "closed"}
+                className="ui-dp-panel"
+              >
+                <div className="ui-dp-inner">
+                  <div className="mx-auto w-full max-w-[20rem]">{panel}</div>
+                </div>
+              </div>
+            </div>
+          </div>
         )}
-        {helperText && !error && (
-          <p className="text-xs font-medium text-muted-foreground mt-0.5">
+
+        {error ? (
+          <p id={`${uid}-error`} role="alert" className="mt-2 text-xs text-destructive">
+            {error}
+          </p>
+        ) : helperText ? (
+          <p id={`${uid}-help`} className="mt-2 text-xs text-muted-foreground">
             {helperText}
           </p>
-        )}
+        ) : null}
       </div>
     );
   },
