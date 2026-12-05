@@ -210,7 +210,7 @@ const rawNavigation: NavigationItem[] = [
       { label: "Data Grid", slug: "data-grid", badge: "Updated", updatedOn: "2026-12-05" },
       { label: "Date Picker", slug: "date-picker", badge: "Updated", updatedOn: "2026-12-05" },
       { label: "Dialog", slug: "dialog", badge: "Updated", updatedOn: "2026-12-05" },
-      { label: "Dock", slug: "dock" },
+      { label: "Dock", slug: "dock", badge: "Updated", updatedOn: "2026-12-05" },
       { label: "Draggable Card List", slug: "draggable-card-list", badge: "Updated", updatedOn: "2026-12-02" },
       { label: "Drawer", slug: "drawer", badge: "Updated", updatedOn: "2026-12-05" },
       {

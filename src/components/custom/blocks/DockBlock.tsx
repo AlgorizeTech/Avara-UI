@@ -148,12 +148,12 @@ export const Dock = React.forwardRef<HTMLDivElement, DockProps>(
           ...style,
         }}
         className={cn(
-          "mx-auto flex items-end justify-center rounded-2xl shadow-2xl transition-all duration-300",
+          "mx-auto flex items-end justify-center rounded-[1.75rem] transition-[height,gap,padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
           isSmallMobile && isCrowded
             ? "px-1.5 pt-1 pb-0.5"
             : "px-2 sm:px-4 pt-1 sm:pt-2.5 pb-0.5 sm:pb-2.5",
-          "bg-card/70 backdrop-blur-xl border border-border/80",
-          "ring-1 ring-foreground/5",
+          "bg-card ring-1 ring-[#F7F7F6] dark:ring-border/60",
+          "shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]",
           "w-fit max-w-[calc(100%-0.5rem)] sm:max-w-full overflow-visible",
           className,
         )}
@@ -269,7 +269,7 @@ const DockIcon: React.FC<DockIconProps> = ({
         ref={tooltipRef}
         aria-hidden={!isHovered}
         style={{ opacity: 0, visibility: "hidden" }}
-        className="absolute -top-6 sm:-top-9 px-1.5 py-0.5 rounded text-[8px] sm:text-xs font-semibold whitespace-nowrap pointer-events-none shadow-md bg-primary text-primary-foreground border border-foreground z-50"
+        className="absolute -top-6 sm:-top-9 px-2.5 py-1 rounded-full text-[10px] sm:text-xs font-medium whitespace-nowrap pointer-events-none bg-card text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] z-50"
       >
         {item.label}
       </div>
@@ -286,16 +286,18 @@ const DockIcon: React.FC<DockIconProps> = ({
         }}
         aria-label={item.label}
         className={cn(
-          "relative flex items-center justify-center rounded-xl shadow-lg transition-colors cursor-pointer select-none shrink-0",
-          "bg-gradient-to-t from-muted to-card",
-          "border border-border/80 hover:border-foreground/30",
-          "text-foreground active:scale-95",
+          "relative flex items-center justify-center rounded-2xl transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer select-none shrink-0 motion-reduce:transition-none",
+          "bg-[#F7F7F6] hover:bg-[#EFEFED] dark:bg-background/50 dark:hover:bg-background/70",
+          "shadow-[0_1px_2px_rgba(0,0,0,0.06),0_6px_14px_-6px_rgba(0,0,0,0.16)]",
+          "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+          "text-foreground active:scale-[0.98]",
         )}
       >
         {/* Notification Badge */}
         {item.badge && (
-          <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5 sm:h-4 sm:min-w-4 items-center justify-center rounded-full bg-rose-500 px-1 text-[9px] sm:text-[10px] font-semibold text-white shadow-sm border border-card animate-pulse">
-            {item.badge}
+          <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5 sm:h-4 sm:min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[9px] sm:text-[10px] font-semibold text-primary-foreground ring-2 ring-card">
+            <span aria-hidden className="absolute inset-0 rounded-full bg-primary/40 animate-ping motion-reduce:animate-none" />
+            <span className="relative">{item.badge}</span>
           </span>
         )}
 
