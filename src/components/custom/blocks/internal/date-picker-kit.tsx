@@ -25,7 +25,9 @@ export const DATE_PICKER_CSS = `
 @media (prefers-reduced-motion:reduce){.ui-dp-panel{transition-duration:1ms!important;transition-delay:0s!important}}
 `;
 /** The field's darker well while focused or open. */
-export const WELL_ACTIVE = "focus-visible:bg-[#EBEBE8] dark:focus-visible:bg-background/80";
+export const WELL_ACTIVE = "focus-visible:bg-[#F1F1EF] dark:focus-visible:bg-background/[0.65]";
+/** The field's hover shade: a quarter of the way to the focused one. */
+export const FIELD_HOVER = "hover:bg-[#F4F4F3] dark:hover:bg-background/[0.575]";
 export const TRAY_SHADOW =
   "shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]";
 export const PILL_SHADOW =

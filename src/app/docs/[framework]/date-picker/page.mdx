@@ -66,25 +66,6 @@ export default function InlineCalendar() {
   );
 }`;
 
-export const usageFuture = `"use client";
-
-import { useState } from "react";
-import { DatePickerBlock } from "@/components/custom/blocks/DatePickerBlock";
-
-export default function FutureOnly() {
-  const [date, setDate] = useState<Date | null>(null);
-
-  return (
-    <DatePickerBlock
-      value={date}
-      onChange={setDate}
-      disablePast
-      label="Delivery date"
-      helperText="Today and later only."
-    />
-  );
-}`;
-
 export const usageError = `"use client";
 
 import { useState } from "react";
@@ -103,30 +84,12 @@ export default function RequiredDate() {
   );
 }`;
 
-export const usageMinimal = `"use client";
-
-import { useState } from "react";
-import { DatePickerBlock } from "@/components/custom/blocks/DatePickerBlock";
-
-export default function SundayStart() {
-  const [date, setDate] = useState<Date | null>(null);
-
-  return (
-    <DatePickerBlock
-      value={date}
-      onChange={setDate}
-      weekStartsOn={0}
-      label="Birthday"
-      placeholder="Select your birthday"
-    />
-  );
-}`;
-
 <ExampleShowcase
   headingLevel={2}
   name="date-picker"
   columns={1}
-  minHeight={360}
+  minHeight={488}
+  align="top"
   installation={<Installation name="date-picker" usage="below" />}
   examples={[
     {
@@ -139,7 +102,8 @@ export default function SundayStart() {
           effect: "to draw the calendar on the page instead of in a popover.",
         },
       ],
-      minHeight: 360,
+      minHeight: 400,
+      align: "center",
       ground: "stone",
       props: { inline: true, label: "Pick a day" },
       usage: usageInline,
@@ -164,23 +128,12 @@ export default function SundayStart() {
         {
           lead: "Set",
           prop: "showTime",
-          effect: "to add hour, minute and AM / PM controls. The popover stays open until Done.",
+          effect: "to unfold a time rail beside the calendar once a day is picked (under it on a phone). The popover stays open until Done.",
         },
       ],
+      minHeight: 488,
       props: { showTime: true, disablePast: true, label: "Launch date and time", helperText: "Pick a day, set the time, then press Done." },
       usage: usageTime,
-    },
-    {
-      title: "Future dates only",
-      propNotes: [
-        {
-          lead: "Use",
-          prop: "disablePast",
-          effect: "to grey out earlier days. `minDate` and `maxDate` set any window.",
-        },
-      ],
-      props: { disablePast: true, label: "Delivery date", helperText: "Today and later only." },
-      usage: usageFuture,
     },
     {
       title: "Error",
@@ -193,17 +146,6 @@ export default function SundayStart() {
       ],
       props: { label: "Launch date", error: "Please choose a launch date." },
       usage: usageError,
-    },
-    {
-      title: "Sunday start",
-      propNotes: [
-        {
-          prop: "weekStartsOn",
-          effect: "set to `0` starts the week on Sunday.",
-        },
-      ],
-      props: { weekStartsOn: 0, label: "Birthday", placeholder: "Select your birthday" },
-      usage: usageMinimal,
     },
   ]}
 />
@@ -257,7 +199,7 @@ export default function SundayStart() {
       <tr><td><code>minDate</code></td><td><code>Date</code></td><td><code>undefined</code></td><td>Earliest selectable day. With <code>disablePast</code>, the later one wins.</td></tr>
       <tr><td><code>maxDate</code></td><td><code>Date</code></td><td><code>undefined</code></td><td>Latest selectable day.</td></tr>
       <tr><td><code>weekStartsOn</code></td><td><code>0 | 1</code></td><td><code>1</code></td><td>First day of the week: <code>1</code> Monday, <code>0</code> Sunday.</td></tr>
-      <tr><td><code>showTime</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Adds hour, minute and AM / PM controls and a Done button.</td></tr>
+      <tr><td><code>showTime</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Unfolds a time rail (hour, minute, AM / PM) beside the calendar after a day is picked, with a Done button.</td></tr>
       <tr><td><code>timeFormat</code></td><td><code>"12h" | "24h"</code></td><td><code>"12h"</code></td><td>12-hour clock with AM / PM, or 24-hour.</td></tr>
       <tr><td><code>minuteStep</code></td><td><code>number</code></td><td><code>5</code></td><td>Minute granularity of the stepper.</td></tr>
       <tr><td><code>inline</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Draws the calendar on the page instead of in a popover.</td></tr>
@@ -274,7 +216,7 @@ export default function SundayStart() {
 
 ## How do I enable time selection alongside the calendar?
 
-Pass `showTime`. Hour and minute steppers and an AM / PM switch appear under the month, and the popover stays open until **Done**. The `Date` in `value` carries the time; `timeFormat="24h"` and `minuteStep` adjust the clock.
+Pass `showTime`. Once a day is picked, a time rail unfolds beside the calendar (under it on a phone) with hour and minute steppers and an AM / PM switch, and the popover stays open until **Done**. The `Date` in `value` carries the time; `timeFormat="24h"` and `minuteStep` adjust the clock.
 
 ## How do I block past dates or limit `DatePickerBlock` to a date window?
 

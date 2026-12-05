@@ -16,6 +16,7 @@ import {
   type ComponentProps,
 } from "react";
 import { SandboxFrame } from "./SandboxFrame";
+import { SANDBOX_ALIGN_CLASS } from "./sandbox-align";
 
 type FrameProps = ComponentProps<typeof SandboxFrame>;
 
@@ -122,6 +123,7 @@ function InlineStage({
   resetKey = 0,
   minHeight = 0,
   maxHeight,
+  align = "center",
   className,
 }: FrameProps & { viewportWidth: number }) {
   const Demo = sandboxRegistry[name] as (typeof sandboxRegistry)[string] | undefined;
@@ -259,7 +261,8 @@ function InlineStage({
         ref={stageRef}
         data-sandbox="true"
         className={cn(
-          "absolute top-0 left-0 flex flex-col items-center justify-center overflow-y-auto overflow-x-hidden",
+          "absolute top-0 left-0 flex flex-col items-center overflow-y-auto overflow-x-hidden",
+          SANDBOX_ALIGN_CLASS[align],
           ready ? "opacity-100" : "opacity-0",
         )}
         style={{
@@ -270,7 +273,9 @@ function InlineStage({
           transformOrigin: "top left",
         }}
       >
-        <div ref={contentRef} className="flex w-full flex-col items-center p-3! xl:p-5!">
+        <div ref={contentRef} className={cn(
+            "flex w-full flex-col items-center p-3! xl:p-5!"
+          )}>
           <SandboxErrorBoundary key={resetKey} name={name}>
             <Suspense fallback={null}>
               <Demo key={resetKey} {...(sandboxProps ?? {})} />

@@ -332,15 +332,19 @@ export const InputBlock = forwardRef<HTMLInputElement, InputBlockProps>(
             active: cn("focus-within:ring-4 transition-all", theme.ring),
           };
         case "soft":
-          // Accordion look: a 2px card-coloured margin (clipped out of the
-          // background) around a soft gray well that darkens on focus.
+          // Accordion look, as in the date picker: a 6px card-coloured margin
+          // (clipped out of the background) around a soft gray well that
+          // darkens on focus. The min-heights add the margin to each size.
           return {
             wrapper: cn(
               baseWrapper,
-              "rounded-xl border-2 border-card bg-clip-padding bg-[#F7F7F6] dark:bg-background/50",
+              "rounded-[1.75rem] border-[6px] border-card bg-clip-padding bg-[#F7F7F6] dark:bg-background/50",
+              inputSize === "sm" && "min-h-[3.25rem]",
+              inputSize === "md" && "min-h-14",
+              inputSize === "lg" && "min-h-[4.5rem]",
             ),
             active:
-              "focus-within:bg-[#EBEBE8] dark:focus-within:bg-background/80",
+              "hover:bg-[#F4F4F3] focus-within:bg-[#F1F1EF] dark:hover:bg-background/[0.575] dark:focus-within:bg-background/[0.65]",
           };
         case "filled":
           return {

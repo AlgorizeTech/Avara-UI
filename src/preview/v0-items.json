@@ -374,9 +374,7 @@
     "inline": "Date Picker — Inline",
     "date-picker": "Date Picker",
     "date-and-time": "Date Picker — Date and time",
-    "future-dates-only": "Date Picker — Future dates only",
-    "error": "Date Picker — Error",
-    "sunday-start": "Date Picker — Sunday start"
+    "error": "Date Picker — Error"
   },
   "date-range-picker": {
     "single-month-date-range-picker": "Date Range Picker — Single Month Date Range Picker",
@@ -632,6 +630,7 @@
     "password-strength": "Input — Password Strength",
     "input": "Input",
     "filled": "Input — Filled",
+    "soft": "Input — Soft",
     "underlined": "Input — Underlined",
     "password": "Input — Password",
     "autocomplete": "Input — Autocomplete",

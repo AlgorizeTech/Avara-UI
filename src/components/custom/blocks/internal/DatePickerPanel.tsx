@@ -231,7 +231,8 @@ export function DatePickerPanel({
   const stepYear = (n: number) => pickYear(view.getFullYear() + n);
 
   return (
-    <div ref={panelRef} className={cn("p-3 sm:p-4", className)}>
+    <div ref={panelRef} className={cn("flex w-full flex-col sm:mx-auto sm:w-fit sm:flex-row", className)}>
+      <div className="min-w-0 p-3 sm:w-80 sm:shrink-0 sm:p-4">
       <div data-arrive className="flex items-center justify-between gap-1">
         <button
           type="button"
@@ -400,29 +401,16 @@ export function DatePickerPanel({
         </div>
       </div>
 
+      </div>
+
       {showTime && (
-        <TimeRow
+        <TimeRail
           value={value}
           onChange={onChange}
+          onDone={onDone}
           format={timeFormat}
           step={minuteStep}
         />
-      )}
-
-      {showTime && onDone && (
-        <button
-          type="button"
-          data-arrive
-          onClick={onDone}
-          className={cn(
-            "mt-3 h-11 w-full cursor-pointer rounded-full bg-primary text-sm font-medium text-primary-foreground",
-            "transition-[opacity,transform] duration-500 hover:opacity-90 active:scale-[0.98]",
-            SOFT,
-            FOCUS,
-          )}
-        >
-          Done
-        </button>
       )}
     </div>
   );
@@ -523,20 +511,25 @@ function YearColumn({
 }
 
 // ==========================================
-// Time row: hour and minute steppers, plus an AM / PM switch on a 12-hour clock.
+// Time rail: once a day is picked it unfolds beside the calendar (below it on a
+// phone) with hour and minute steppers, an AM / PM switch and Done.
 // ==========================================
 
-function TimeRow({
+function TimeRail({
   value,
   onChange,
+  onDone,
   format,
   step,
 }: {
   value: Date | null;
   onChange: (date: Date) => void;
+  onDone?: () => void;
   format: DatePickerTimeFormat;
   step: number;
 }) {
+  const railRef = useRef<HTMLDivElement>(null);
+  const shown = !!value;
   const h24 = value ? value.getHours() : 9;
   const minute = value ? value.getMinutes() : 0;
   const pm = h24 >= 12;
@@ -545,6 +538,15 @@ function TimeRow({
   const hourSwap = useSwapIn<HTMLSpanElement>(shownHour, 0, 6);
   const minuteSwap = useSwapIn<HTMLSpanElement>(minute, 0, 6);
   const meridiem = useActivePill(value ? (pm ? "pm" : "am") : null, "meridiem");
+  const meridiemHover = useHoverPill<HTMLDivElement>();
+
+  // The parts blur in one after another as the rail unfolds.
+  useEffect(() => {
+    if (!shown) return;
+    railRef.current
+      ?.querySelectorAll("[data-rail]")
+      .forEach((el, i) => enter(el, { x: -14, y: 0, delay: 200 + i * 45, duration: 420 }));
+  }, [shown]);
 
   const set = (h: number, m: number) => {
     if (!value) return;
@@ -553,66 +555,75 @@ function TimeRow({
     onChange(next);
   };
   const stepHour = (n: number) => set((h24 + n + 24) % 24, minute);
-  const stepMinute = (n: number) => {
-    const total = (Math.round(minute / step) * step + n * step + 60) % 60;
-    set(h24, total);
-  };
+  const stepMinute = (n: number) =>
+    set(h24, (Math.round(minute / step) * step + n * step + 60) % 60);
 
   return (
     <div
-      data-arrive
-      role="group"
-      aria-label="Time"
+      aria-hidden={!shown}
+      inert={!shown}
       className={cn(
-        "mt-3 flex items-center justify-between gap-1 rounded-full p-1.5 sm:gap-2",
-        WELL,
-        !value && "opacity-55",
+        "grid overflow-hidden transition-[grid-template-rows,width,opacity] duration-700 motion-reduce:transition-none sm:block",
+        SOFT,
+        shown ? "grid-rows-[1fr] opacity-100 sm:w-48" : "grid-rows-[0fr] opacity-0 sm:w-0",
       )}
     >
-      <ClockIcon className="ml-2 hidden size-4 shrink-0 text-muted-foreground sm:block" />
-      <div className="flex items-center gap-0.5">
-        <Stepper
-          label="hour"
-          disabled={!value}
-          onStep={stepHour}
-          valueText={String(shownHour).padStart(2, "0")}
-          swapRef={hourSwap}
-        />
-        <span aria-hidden className="text-sm font-medium text-muted-foreground">:</span>
-        <Stepper
-          label="minute"
-          disabled={!value}
-          onStep={stepMinute}
-          valueText={String(minute).padStart(2, "0")}
-          swapRef={minuteSwap}
-        />
-      </div>
-      {twelve && (
-        <div role="radiogroup" aria-label="AM or PM" className="relative flex rounded-full p-0.5">
-          <ActivePill box={meridiem.box} className={cn("bg-card", PILL_SHADOW)} />
-          {(["am", "pm"] as const).map((half) => (
+      <div ref={railRef} className="min-h-0 sm:h-full sm:w-48">
+        <div role="group" aria-label="Time" className="flex h-full flex-col gap-2 p-3 pt-0 sm:p-4 sm:pl-0">
+          <p data-rail className="flex items-center gap-1.5 px-1 text-xs text-muted-foreground sm:mt-1">
+            <ClockIcon className="size-3.5" />
+            Time
+          </p>
+          <Stepper label="Hour" valueText={String(shownHour).padStart(2, "0")} onStep={stepHour} swapRef={hourSwap} />
+          <Stepper label="Minute" valueText={String(minute).padStart(2, "0")} onStep={stepMinute} swapRef={minuteSwap} />
+          {twelve && (
+            <div
+              {...meridiemHover.containerProps}
+              data-rail
+              role="radiogroup"
+              aria-label="AM or PM"
+              className={cn("relative flex rounded-full p-1", WELL)}
+            >
+              <span ref={meridiemHover.pillRef} aria-hidden className={HOVER_PILL} />
+              <ActivePill box={meridiem.box} className={cn("bg-card", PILL_SHADOW)} />
+              {(["am", "pm"] as const).map((half) => (
+                <button
+                  key={half}
+                  ref={meridiem.register(half)}
+                  type="button"
+                  role="radio"
+                  data-pill=""
+                  aria-checked={(half === "pm") === pm}
+                  onClick={() => set(half === "pm" ? (h24 % 12) + 12 : h24 % 12, minute)}
+                  className={cn(
+                    "relative z-10 h-8 flex-1 cursor-pointer rounded-full text-xs font-medium uppercase transition-colors duration-500",
+                    SOFT,
+                    FOCUS,
+                    (half === "pm") === pm ? "text-foreground" : "text-muted-foreground hover:text-foreground",
+                  )}
+                >
+                  {half}
+                </button>
+              ))}
+            </div>
+          )}
+          {onDone && (
             <button
-              key={half}
-              ref={meridiem.register(half)}
+              data-rail
               type="button"
-              role="radio"
-              aria-checked={!!value && (half === "pm") === pm}
-              disabled={!value}
-              onClick={() => value && set(half === "pm" ? (h24 % 12) + 12 : h24 % 12, minute)}
+              onClick={onDone}
               className={cn(
-                "relative z-10 h-7 w-9 cursor-pointer rounded-full text-[11px] font-medium uppercase transition-colors duration-500 sm:text-xs",
+                "mt-1 h-11 w-full cursor-pointer rounded-full bg-primary text-sm font-medium text-primary-foreground sm:mt-auto",
+                "transition-[opacity,transform] duration-500 hover:opacity-90 active:scale-[0.98]",
                 SOFT,
                 FOCUS,
-                value && (half === "pm") === pm
-                  ? "text-foreground"
-                  : "text-muted-foreground hover:text-foreground",
               )}
             >
-              {half}
+              Done
             </button>
-          ))}
+          )}
         </div>
-      )}
+      </div>
     </div>
   );
 }
@@ -621,19 +632,16 @@ function Stepper({
   label,
   valueText,
   onStep,
-  disabled,
   swapRef,
 }: {
   label: string;
   valueText: string;
   onStep: (n: number) => void;
-  disabled: boolean;
   swapRef: React.RefObject<HTMLSpanElement | null>;
 }) {
   const btn = cn(
-    "grid size-6 shrink-0 cursor-pointer place-items-center rounded-full text-muted-foreground sm:size-7",
+    "grid size-8 shrink-0 cursor-pointer place-items-center rounded-full text-muted-foreground",
     "transition-[color,background-color,transform] duration-500 hover:bg-card hover:text-foreground active:scale-[0.98]",
-    "disabled:cursor-not-allowed disabled:hover:bg-transparent",
     SOFT,
     FOCUS,
   );
@@ -643,8 +651,8 @@ function Stepper({
     onStep(e.key === "ArrowUp" ? 1 : -1);
   };
   return (
-    <div className="flex items-center">
-      <button type="button" aria-label={`Earlier ${label}`} disabled={disabled} onClick={() => onStep(-1)} className={btn}>
+    <div data-rail className={cn("flex items-center justify-between rounded-full p-1", WELL)}>
+      <button type="button" aria-label={`Earlier ${label.toLowerCase()}`} onClick={() => onStep(-1)} className={btn}>
         <MinusIcon className="size-3.5" />
       </button>
       <span
@@ -652,18 +660,15 @@ function Stepper({
         aria-label={label}
         aria-valuetext={valueText}
         aria-valuenow={Number(valueText)}
-        tabIndex={disabled ? -1 : 0}
+        tabIndex={0}
         onKeyDown={onKey}
-        className={cn(
-          "w-6 select-none rounded-md text-center text-sm font-medium tabular-nums text-foreground",
-          FOCUS,
-        )}
+        className={cn("select-none rounded-md px-2 text-center text-sm font-medium tabular-nums text-foreground", FOCUS)}
       >
         <span ref={swapRef} className="inline-block">
           {valueText}
         </span>
       </span>
-      <button type="button" aria-label={`Later ${label}`} disabled={disabled} onClick={() => onStep(1)} className={btn}>
+      <button type="button" aria-label={`Later ${label.toLowerCase()}`} onClick={() => onStep(1)} className={btn}>
         <PlusIcon className="size-3.5" />
       </button>
     </div>

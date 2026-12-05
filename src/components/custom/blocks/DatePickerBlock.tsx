@@ -14,7 +14,7 @@ import {
   TRAY_SHADOW,
   WELL,
   WELL_ACTIVE,
-  WELL_HOVER,
+  FIELD_HOVER,
   startOfDay,
   useSwapIn,
 } from "./internal/date-picker-kit";
@@ -47,6 +47,8 @@ export interface DatePickerBlockProps {
   minuteStep?: number;
   /** Draws the calendar on the page instead of in a popover. */
   inline?: boolean;
+  /** Called when the calendar opens or closes, e.g. to make room for it on the page. */
+  onOpenChange?: (open: boolean) => void;
   /** BCP 47 locale for month, weekday and date names. Default "en-US". */
   locale?: string;
   className?: string;
@@ -71,6 +73,7 @@ export const DatePickerBlock = forwardRef<HTMLDivElement, DatePickerBlockProps>(
       minuteStep = 5,
       inline = false,
       locale = "en-US",
+      onOpenChange,
       className,
     },
     ref,
@@ -106,6 +109,11 @@ export const DatePickerBlock = forwardRef<HTMLDivElement, DatePickerBlockProps>(
       if (open) return close(false);
       setOpen(true);
     };
+
+    useEffect(() => {
+      onOpenChange?.(open);
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [open]);
 
     // Escape and an outside press close the popover.
     useEffect(() => {
@@ -160,6 +168,8 @@ export const DatePickerBlock = forwardRef<HTMLDivElement, DatePickerBlockProps>(
       />
     );
 
+    // The time rail unfolds once a day is picked, widening the card on wider screens.
+    const wide = showTime && !!current;
     const described = error ? `${uid}-error` : helperText ? `${uid}-help` : undefined;
 
     return (
@@ -179,7 +189,9 @@ export const DatePickerBlock = forwardRef<HTMLDivElement, DatePickerBlockProps>(
             aria-label={label ?? "Calendar"}
             aria-disabled={disabled}
             className={cn(
-              "mx-auto w-full max-w-[20rem] rounded-[1.75rem] bg-card ring-1 ring-[#F7F7F6] dark:ring-border/60",
+              "mx-auto w-full max-w-[20rem] rounded-[1.75rem] bg-card ring-1 ring-[#F7F7F6] transition-[max-width] duration-700 dark:ring-border/60 motion-reduce:transition-none",
+              SOFT,
+              wide && "sm:max-w-[32rem]",
               TRAY_SHADOW,
               disabled && "pointer-events-none opacity-60",
             )}
@@ -194,9 +206,11 @@ export const DatePickerBlock = forwardRef<HTMLDivElement, DatePickerBlockProps>(
             <div
               data-state={open ? "open" : "closed"}
               className={cn(
-                "ui-dp absolute inset-x-0 top-0 rounded-[1.75rem] bg-card p-1.5",
-                "transition-shadow duration-700 motion-reduce:transition-none",
+                "ui-dp absolute left-0 top-0 w-full rounded-[1.75rem] bg-card p-1.5",
+                "transition-[box-shadow,width] duration-700 motion-reduce:transition-none",
                 SOFT,
+                // The time rail widens the tray past the field once a day is picked.
+                wide && "sm:w-[max(100%,min(32rem,calc(100vw-2rem)))]",
                 "data-[state=open]:shadow-[0_24px_48px_-24px_rgb(0_0_0/0.28)] data-[state=open]:ring-1 data-[state=open]:ring-[#F7F7F6] dark:data-[state=open]:ring-border/60",
               )}
             >
@@ -215,9 +229,9 @@ export const DatePickerBlock = forwardRef<HTMLDivElement, DatePickerBlockProps>(
                   "transition-[background-color,transform] duration-500 active:scale-[0.98]",
                   "disabled:cursor-not-allowed disabled:opacity-55 disabled:active:scale-100",
                   WELL,
-                  WELL_HOVER,
+                  FIELD_HOVER,
                   WELL_ACTIVE,
-                  open && "bg-[#EBEBE8] dark:bg-background/80",
+                  open && "bg-[#F1F1EF] hover:bg-[#F1F1EF] dark:bg-background/[0.65] dark:hover:bg-background/[0.65]",
                   SOFT,
                   FOCUS,
                   error && "ring-2 ring-destructive/50",
@@ -265,7 +279,14 @@ export const DatePickerBlock = forwardRef<HTMLDivElement, DatePickerBlockProps>(
                 className="ui-dp-panel"
               >
                 <div className="ui-dp-inner">
-                  <div className="mx-auto w-full max-w-[20rem]">{panel}</div>
+                  <div
+                    className={cn(
+                      "mx-auto w-full max-w-[20rem]",
+                      showTime && "sm:max-w-none",
+                    )}
+                  >
+                    {panel}
+                  </div>
                 </div>
               </div>
             </div>
