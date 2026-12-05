@@ -289,7 +289,7 @@ All 4 options as live previews: https://avaraui.com/view/date-range-picker
 
 ## Works with other components
 
-- Pair `DateRangePicker` with [Data Table](https://avaraui.com/docs/nextjs/data-table) or [Chart](https://avaraui.com/docs/nextjs/chart) for analytics date-range filtering.
+- Pair `DateRangePicker` with [Table](https://avaraui.com/docs/nextjs/table) or [Chart](https://avaraui.com/docs/nextjs/chart) for analytics date-range filtering.
 - Combine priced variants with [Booking Card](https://avaraui.com/docs/nextjs/booking-card) or [Action Button](https://avaraui.com/docs/nextjs/action-buttons) (`PaymentButton`).
 - Use [Date Picker](https://avaraui.com/docs/nextjs/date-picker) instead when the user picks only one day.
 

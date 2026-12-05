@@ -328,7 +328,7 @@ export default function IncidentMonitorMap() {
 **When not to use**
 
 - Country-level aggregates: use [Data Maps](https://avaraui.com/docs/nextjs/data-maps)
-- Sortable records with no map: use [Data Table](https://avaraui.com/docs/nextjs/data-table)
+- Sortable records with no map: use [Table](https://avaraui.com/docs/nextjs/table)
 
 **Agent notes**
 
@@ -455,7 +455,7 @@ All 11 options as live previews: https://avaraui.com/view/fleet-tracker
 
 ## Works with other components
 
-Pair `FleetTracker` with [Data Maps](https://avaraui.com/docs/nextjs/data-maps) for country-level choropleth analytics, [Data Table](https://avaraui.com/docs/nextjs/data-table) for dispatch logs, and [Live Pulse Pill](https://avaraui.com/docs/nextjs/live-pulse-pill) for active telemetry badges.
+Pair `FleetTracker` with [Data Maps](https://avaraui.com/docs/nextjs/data-maps) for country-level choropleth analytics, [Table](https://avaraui.com/docs/nextjs/table) for dispatch logs, and [Live Pulse Pill](https://avaraui.com/docs/nextjs/live-pulse-pill) for active telemetry badges.
 
 ## What is the difference between `fleet-map` and `maps`?
 

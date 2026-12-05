@@ -196,7 +196,7 @@ export default function CustomerDirectory() {
 
 **How it is built.** Strictly controlled via `currentPage`, `totalPages`, and `onPageChange` so client-side and server-side datasets use the exact same API. Page numbers are buttons, not links, and the rows-per-page and page dropdowns are custom listboxes rather than native `<select>` elements.
 
-**When to use it.** Use `Pagination` below [Table](https://avaraui.com/docs/nextjs/table), search results, and galleries. For built-in client-side pagination, [Data Table](https://avaraui.com/docs/nextjs/data-table) includes one out of the box.
+**When to use it.** Use `Pagination` below [Table](https://avaraui.com/docs/nextjs/table), search results, and galleries. For client-side paging of in-memory rows, [Table](https://avaraui.com/docs/nextjs/table) includes a pager.
 
 ## For AI agents
 
@@ -206,7 +206,7 @@ export default function CustomerDirectory() {
 
 **When not to use**
 
-- Client-side tables that already use [Data Table](https://avaraui.com/docs/nextjs/data-table) built-in pagination
+- Client-side tables that already use [Table](https://avaraui.com/docs/nextjs/table) built-in pagination
 
 **Agent notes**
 
@@ -234,8 +234,8 @@ export default function CustomerDirectory() {
 
 ## Works with other components
 
-- Drop `Pagination` into `TableFooter` of [Table](https://avaraui.com/docs/nextjs/table) for server-paginated datasets.
-- Use [Data Table](https://avaraui.com/docs/nextjs/data-table) when you want client-side paging wired to rows, search and sorting for you.
+- Put `Pagination` below a [Table](https://avaraui.com/docs/nextjs/table) for server-paginated datasets, and leave the Table's own pager off with `pageSize={0}`.
+- Use [Table](https://avaraui.com/docs/nextjs/table) when you want client-side paging wired to rows, search and sorting for you.
 - Place it at the bottom of a [Card](https://avaraui.com/docs/nextjs/card) that holds a results list or a gallery.
 
 ## How does siblingCount decide which page numbers Pagination shows?

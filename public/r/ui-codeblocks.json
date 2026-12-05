@@ -19,7 +19,7 @@
       "target": "components/custom/ui/codeblocks.tsx"
     }
   ],
-  "docs": "Named export: CodeBlocks. The minimal internal code viewer — for multi-file tabs and filename headers, use `custom-code-block`; for CLI commands, use `terminal`. Installs `ui-code-renderer` alongside it, which brings in Shiki.",
+  "docs": "Named export: CodeBlocks. The minimal internal code viewer — for multi-file tabs and filename headers, use `code-block`; for CLI commands, use `terminal`. Installs `ui-code-renderer` alongside it, which brings in Shiki.",
   "categories": [
     "code"
   ],

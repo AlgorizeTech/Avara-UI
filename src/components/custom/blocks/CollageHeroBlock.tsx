@@ -363,7 +363,7 @@ export function CollageHero({
           <div data-kg-foot="" className="sm:justify-self-end">
             {video && (
               <Dialog>
-                <DialogTrigger className="group flex items-center gap-4 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-primary/50">
+                <DialogTrigger variant="plain" className="group flex items-center gap-4 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-primary/50">
                   <span className="grid size-12 shrink-0 place-items-center rounded-full border-2 border-primary/70 text-primary transition-all duration-300 group-hover:scale-105 group-hover:bg-primary group-hover:text-primary-foreground">
                     <Play size={16} className="ml-0.5 fill-current" />
                   </span>
@@ -372,7 +372,7 @@ export function CollageHero({
                     <span className="block max-w-[15rem] text-[13px] font-medium leading-snug">{video.text}</span>
                   </span>
                 </DialogTrigger>
-                <DialogContent size="lg" className="p-0">
+                <DialogContent size="lg">
                   <div className="aspect-video w-full overflow-hidden rounded-2xl bg-black">
                     <iframe
                       src={video.url}

@@ -231,6 +231,7 @@ export function FashionHero({
             {video ? (
               <Dialog>
                 <DialogTrigger
+                  variant="plain"
                   aria-label={video.badge}
                   className="group/badge rounded-full outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
                 >
@@ -240,7 +241,7 @@ export function FashionHero({
                     </span>
                   </CircularText>
                 </DialogTrigger>
-                <DialogContent size="lg" className="p-0">
+                <DialogContent size="lg">
                   <div className="aspect-video w-full overflow-hidden rounded-2xl bg-black">
                     <iframe
                       src={video.url}

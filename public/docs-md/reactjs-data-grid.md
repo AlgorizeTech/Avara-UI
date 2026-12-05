@@ -1,16 +1,12 @@
 ---
 title: "Shadcn Data Grid"
-description: "A keyboard-navigable data grid with Excel-style inline editing. Free shadcn/ui Data Grid component for React, Next.js and Tailwind CSS."
+description: "A soft, editable data grid with a gliding cell cursor, sliding status tabs, search and keyboard editing. Free shadcn/ui component for React and Tailwind CSS."
 url: https://avaraui.com/docs/nextjs/data-grid
 ---
 
 # Shadcn Data Grid
 
-A keyboard-navigable data grid with Excel-style inline editing.
-
-`DataGridBlock` needs no grid library; its only npm dependency is `lucide-react`. It tracks the active cell as a `{ row, col }` coordinate, supports `ArrowUp/Down/Left/Right` navigation, `Tab` flow and `Enter` to edit and save, and passes the updated rows to `onChange`.
-
-Click any cell and drive the grid from the keyboard: arrows to move, `Tab` to flow, `Enter` (or a double-click) to edit, `Enter` again to save and drop to the next row.
+A soft, editable data grid with a gliding cell cursor, sliding status tabs, search and keyboard editing.
 
 ## Installation
 
@@ -29,175 +25,237 @@ npx shadcn@latest add @avara-ui/data-grid
 
 ## Data grid
 
-- Pass `columns` as `{ field, headerName }[]` — `field` must match a key in your row objects exactly.
-- `data` is the row array; the grid owns the editing state from there.
-- `onChange` fires with the whole mutated array after a cell is saved via Enter, Tab or click-away.
-- `color` accents the active cell's focus ring and the drag handle. Hex codes work.
+- Give each column a `type` to format and edit it. A `status` column also builds the filter tabs.
+- `onChange` receives the whole row array after every save.
 
 ```tsx
 import { useState } from "react";
-import { DataGridBlock } from "@/components/custom/blocks/DataGridBlock";
+import { DataGrid, type GridColumn } from "@/components/custom/blocks/DataGrid";
 
-import { type GridColumn } from "@/components/custom/blocks/DataGridBlock";
-
-const COLUMNS: GridColumn[] = [
-  { field: "id", headerName: "Transaction ID", width: 120, readOnly: true },
-  { field: "customer", headerName: "Customer Name", width: 200 },
-  { field: "amount", headerName: "Amount ($)", type: "number", width: 120 },
-  { field: "status", headerName: "Status", width: 120 },
-  { field: "date", headerName: "Date", width: 140 },
+const columns: GridColumn[] = [
+  { field: "id", header: "Invoice", width: 110, readOnly: true },
+  { field: "customer", header: "Customer", type: "person", width: 200 },
+  { field: "amount", header: "Amount", type: "currency", width: 130 },
+  {
+    field: "status",
+    header: "Status",
+    type: "status",
+    width: 140,
+    options: [
+      { value: "paid", label: "Paid", tone: "success" },
+      { value: "pending", label: "Pending", tone: "warning" },
+      { value: "overdue", label: "Overdue", tone: "danger" },
+    ],
+  },
+  { field: "due", header: "Due", type: "date", width: 130 },
 ];
 
-const ROWS = [
-  { id: "TX-101", customer: "Acme Corp", amount: 4500.5, status: "Paid", date: "2023-10-12" },
-  { id: "TX-102", customer: "Global Tech", amount: 1200.0, status: "Pending", date: "2023-10-14" },
-  { id: "TX-103", customer: "Stark Ind.", amount: 8900.25, status: "Overdue", date: "2023-09-30" },
-  { id: "TX-104", customer: "Wayne Ent.", amount: 15500.0, status: "Paid", date: "2023-10-01" },
-  { id: "TX-105", customer: "Initech", amount: 340.0, status: "Paid", date: "2023-10-15" },
-  { id: "TX-106", customer: "Soylent Corp", amount: 950.75, status: "Pending", date: "2023-10-16" },
-  { id: "TX-107", customer: "Umbrella Corp", amount: 12000.0, status: "Paid", date: "2023-10-10" },
-  { id: "TX-108", customer: "Massive Dynamic", amount: 450.0, status: "Paid", date: "2023-10-05" },
+const rows = [
+  { id: "INV-101", customer: "Acme Corp", amount: 4500.5, status: "paid", due: "2026-10-12" },
+  { id: "INV-102", customer: "Global Tech", amount: 1200, status: "pending", due: "2026-10-14" },
+  { id: "INV-103", customer: "Stark Industries", amount: 8900.25, status: "overdue", due: "2026-09-30" },
+  { id: "INV-104", customer: "Wayne Enterprises", amount: 15500, status: "paid", due: "2026-10-01" },
+  { id: "INV-105", customer: "Initech", amount: 340, status: "paid", due: "2026-10-15" },
+  { id: "INV-106", customer: "Soylent Corp", amount: 950.75, status: "pending", due: "2026-10-16" },
+  { id: "INV-107", customer: "Umbrella Group", amount: 12000, status: "paid", due: "2026-10-10" },
+  { id: "INV-108", customer: "Massive Dynamic", amount: 450, status: "overdue", due: "2026-09-18" },
 ];
 
-export default function Ledger() {
-  const [data, setData] = useState<Record<string, unknown>[]>(ROWS);
+export default function Invoices() {
+  const [data, setData] = useState(rows);
 
   return (
-    <DataGridBlock
-      title="Financial Ledger"
-      columns={COLUMNS}
-      data={data}
-      onChange={setData}
-    />
+    <div className="mx-auto w-full max-w-7xl lg:p-4">
+      <DataGrid
+        title="Invoices"
+        description="Press Enter on a cell to edit it."
+        columns={columns}
+        data={data}
+        onChange={setData}
+      />
+    </div>
   );
 }
 ```
 
 ## Read only
 
-- Set `readOnly` to lock every cell against double-click and keyboard editing, while arrow-key navigation still works.
+- Pass `readOnly` to lock every cell. Moving, sorting and copying still work.
 
 ```tsx
-import { DataGridBlock } from "@/components/custom/blocks/DataGridBlock";
+import { useState } from "react";
+import { DataGrid, type GridColumn } from "@/components/custom/blocks/DataGrid";
 
-import { type GridColumn } from "@/components/custom/blocks/DataGridBlock";
-
-const COLUMNS: GridColumn[] = [
-  { field: "id", headerName: "Transaction ID", width: 120, readOnly: true },
-  { field: "customer", headerName: "Customer Name", width: 200 },
-  { field: "amount", headerName: "Amount ($)", type: "number", width: 120 },
-  { field: "status", headerName: "Status", width: 120 },
-  { field: "date", headerName: "Date", width: 140 },
+const columns: GridColumn[] = [
+  { field: "id", header: "Invoice", width: 110, readOnly: true },
+  { field: "customer", header: "Customer", type: "person", width: 200 },
+  { field: "amount", header: "Amount", type: "currency", width: 130 },
+  {
+    field: "status",
+    header: "Status",
+    type: "status",
+    width: 140,
+    options: [
+      { value: "paid", label: "Paid", tone: "success" },
+      { value: "pending", label: "Pending", tone: "warning" },
+      { value: "overdue", label: "Overdue", tone: "danger" },
+    ],
+  },
+  { field: "due", header: "Due", type: "date", width: 130 },
 ];
 
-const ROWS = [
-  { id: "TX-101", customer: "Acme Corp", amount: 4500.5, status: "Paid", date: "2023-10-12" },
-  { id: "TX-102", customer: "Global Tech", amount: 1200.0, status: "Pending", date: "2023-10-14" },
-  { id: "TX-103", customer: "Stark Ind.", amount: 8900.25, status: "Overdue", date: "2023-09-30" },
-  { id: "TX-104", customer: "Wayne Ent.", amount: 15500.0, status: "Paid", date: "2023-10-01" },
-  { id: "TX-105", customer: "Initech", amount: 340.0, status: "Paid", date: "2023-10-15" },
-  { id: "TX-106", customer: "Soylent Corp", amount: 950.75, status: "Pending", date: "2023-10-16" },
-  { id: "TX-107", customer: "Umbrella Corp", amount: 12000.0, status: "Paid", date: "2023-10-10" },
-  { id: "TX-108", customer: "Massive Dynamic", amount: 450.0, status: "Paid", date: "2023-10-05" },
+const rows = [
+  { id: "INV-101", customer: "Acme Corp", amount: 4500.5, status: "paid", due: "2026-10-12" },
+  { id: "INV-102", customer: "Global Tech", amount: 1200, status: "pending", due: "2026-10-14" },
+  { id: "INV-103", customer: "Stark Industries", amount: 8900.25, status: "overdue", due: "2026-09-30" },
+  { id: "INV-104", customer: "Wayne Enterprises", amount: 15500, status: "paid", due: "2026-10-01" },
+  { id: "INV-105", customer: "Initech", amount: 340, status: "paid", due: "2026-10-15" },
+  { id: "INV-106", customer: "Soylent Corp", amount: 950.75, status: "pending", due: "2026-10-16" },
+  { id: "INV-107", customer: "Umbrella Group", amount: 12000, status: "paid", due: "2026-10-10" },
+  { id: "INV-108", customer: "Massive Dynamic", amount: 450, status: "overdue", due: "2026-09-18" },
 ];
 
-export default function ReadOnlyGrid() {
-  // Keyboard navigation still works — only editing is disabled.
+export default function ReadOnlyInvoices() {
+  const [data, setData] = useState(rows);
+
   return (
-    <DataGridBlock
-      title="Financial Ledger"
-      description="View mode only."
-      columns={COLUMNS}
-      data={ROWS}
-      readOnly
-    />
+    <div className="mx-auto w-full max-w-7xl lg:p-4">
+      <DataGrid
+        title="Invoices"
+        description="View only. You can still move, sort and copy."
+        columns={columns}
+        data={data}
+        onChange={setData}
+        readOnly
+      />
+    </div>
+  );
+}
+```
+
+## Compact numbers
+
+- Use `density="compact"` for tighter rows. Numbers right-align on their own.
+
+```tsx
+import { useState } from "react";
+import { DataGrid, type GridColumn } from "@/components/custom/blocks/DataGrid";
+
+const columns: GridColumn[] = [
+  { field: "sku", header: "SKU", width: 110, readOnly: true },
+  { field: "item", header: "Item", width: 200 },
+  { field: "qty", header: "In stock", type: "number", width: 120 },
+  { field: "price", header: "Price", type: "currency", width: 120 },
+];
+
+const rows = [
+  { sku: "TS-01", item: "Cotton tee", qty: 128, price: 24 },
+  { sku: "HD-04", item: "Fleece hoodie", qty: 42, price: 68 },
+  { sku: "CP-02", item: "Canvas cap", qty: 0, price: 19.5 },
+  { sku: "TB-09", item: "Tote bag", qty: 215, price: 14 },
+  { sku: "SK-03", item: "Wool socks", qty: 76, price: 12 },
+];
+
+export default function Inventory() {
+  const [data, setData] = useState(rows);
+
+  return (
+    <div className="mx-auto w-full max-w-7xl lg:p-4">
+      <DataGrid
+        title="Inventory"
+        description="Click a cell and type to change it."
+        columns={columns}
+        data={data}
+        onChange={setData}
+        density="compact"
+        showExport={false}
+      />
+    </div>
   );
 }
 ```
 
 ## About Shadcn Data Grid
 
-**What it is.** **Shadcn Data Grid** (`DataGridBlock`) is a keyboard-navigable, Excel-style inline editing table with column definitions, roving cell focus, and configurable read-only mode.
+**What it is.** **Shadcn Data Grid** (`DataGrid`) is an editable grid for values people change in place: invoices, stock, prices, scores. It has typed columns, status chips, search, sortable headers and a footer count.
 
-**How it is built.** Built around a `{ row, col }` roving coordinate state with no grid library, `DataGridBlock` handles arrow-key movement, `Tab` flow, `Enter` or double-click cell editing, and emits the updated row array via `onChange`.
+**How it is built.** One cursor glides between cells, one pill slides between rows on hover and one pill slides between status tabs. There is no grid or animation library: just React, the Web Animations API and your theme tokens.
 
-**When to use it.** Use it for spreadsheet-like editors, bulk inventory tables, pricing matrices, and financial or operational dashboards where users edit cells directly in place.
+**When to use it.** Use it when readers edit. For read-only reporting with pagination and selection use [Table](https://avaraui.com/docs/reactjs/table).
 
 ## For AI agents
 
 **When to use**
 
-- Spreadsheet-like editors, bulk inventory tables, pricing matrices, and financial or operational dashboards where users edit cells directly in place
+- Spreadsheet-like editing of invoices, stock, pricing and gradebooks
+- Small and medium row counts that people scan, filter and fix in place
 
 **When not to use**
 
-- A read-only table with sorting and filtering: use [Data Table](https://avaraui.com/docs/reactjs/data-table)
-- A simple static table: use [Table](https://avaraui.com/docs/reactjs/table)
+- Read-only reports with pagination, row selection or batch actions: use [Table](https://avaraui.com/docs/reactjs/table)
+- Thousands of rows: the grid renders every row, with no virtualization
 
 **Agent notes**
 
-- `DataGridBlock` accepts `columns` (`{ field, headerName }[]`), `data` (row objects), `onChange`, `readOnly`, and `color`.
-- Each `field` in `columns` must match a key on the row objects; arrow keys, `Tab`, `Enter`, and double-click editing work out of the box.
-- Pass `readOnly={true}` to disable editing while preserving keyboard cell navigation.
-- Pass `data` as a stable reference (state or a constant): the grid re-syncs whenever the `data` prop changes identity, so an array literal created in render resets edits.
-- The title row, description and `Export CSV` button render only when `title` or `description` is set.
-- It renders every row with no virtualization or pagination, and a column whose `field` is `"status"` is drawn as a coloured pill.
+- `DataGrid` takes `columns`, `data` and `onChange`. A column is `{ field, header, width?, type?, options?, currency?, readOnly?, sortable? }`.
+- `type` is `text`, `person`, `number`, `currency`, `date` or `status`. A `status` column needs `options` (`{ value, label?, tone? }`), and builds the filter tabs.
+- Keep `data` a stable reference (state or a constant). The grid resets its rows when the `data` identity changes.
+- Edits save on Enter, Tab or click-away. Numbers saved from an empty or invalid entry become `0`.
+- Keys: arrows move, Enter or F2 edits, typing starts an edit, Escape cancels, Delete clears, Cmd/Ctrl+C copies, paste fills the cell.
 
 ## Props Reference
 
-| Component | Prop | Type | Default | Description |
-| --- | --- | --- | --- | --- |
-| `DataGridBlock` | `columns` | `GridColumn[]` | Required | Defines the schema, headers, and specific behaviors of the grid columns. See the GridColumn object reference below. |
-| `DataGridBlock` | `data` | `Record<string, any>[]` | Required | The array of row objects to display in the grid. The keys in these objects must perfectly match the `field` strings defined in your columns array. |
-| `DataGridBlock` | `onChange` | `(newData: T[]) => void` | `undefined` | A callback fired immediately after a user successfully edits and saves a cell value (via Enter, Tab, or clicking away). Returns the newly mutated data array. |
-| `DataGridBlock` | `color` | `"blue" \| "indigo" \| "emerald" \| "rose" \| "zinc" \| string` | `"primary"` | The accent color applied to the active cell's focus ring, the corner handle, the header tint and the export button. Accepts a preset name or a custom hex code. |
-| `DataGridBlock` | `showRowNumbers` | `boolean` | `true` | If true, renders a left-hand column displaying the 1-based index of every row. |
-| `DataGridBlock` | `readOnly` | `boolean` | `false` | If true, globally disables all double-click and keyboard editing capabilities across the entire grid, while preserving the ability to navigate via arrow keys. |
-| `DataGridBlock` | `title` | `string` | `undefined` | An optional header title displayed above the grid (e.g. &quot;Financial Ledger&quot;). |
-| `DataGridBlock` | `description` | `string` | `undefined` | An optional subtitle or instructions rendered below the title. |
-| `DataGridBlock` | `showExport` | `boolean` | `true` | Whether to render the built-in &quot;Export CSV&quot; button in the header. The header only appears when `title` or `description` is set. |
-| `DataGridBlock` | `exportFileName` | `string` | `undefined` | Custom file name for the downloaded CSV file. Without it the name is the slugified `title` plus `.csv`, or `data-grid.csv` when there is no title. |
-| `DataGridBlock` | `onExport` | `(data: T[]) => void` | `undefined` | Optional callback triggered when the user clicks the &quot;Export CSV&quot; button. |
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `columns` | `GridColumn[]` | Required | The schema. Each `field` must match a key of your rows. |
+| `data` | `T[]` | Required | The row objects. |
+| `onChange` | `(rows: T[]) => void` | - | Fires with the whole array after a cell is saved, pasted or cleared. |
+| `title`, `description` | `string` | - | The heading above the grid. |
+| `readOnly` | `boolean` | `false` | Locks every cell. |
+| `tabs` | `boolean` | `true` | Filter tabs from the first `status` column. |
+| `searchable` | `boolean` | `true` | Shows the search field. |
+| `showExport` | `boolean` | `true` | Shows the CSV export button. It exports the rows currently shown. |
+| `exportFileName` | `string` | slug of `title` | The CSV name, without the extension. |
+| `density` | `"comfortable" \| "compact"` | `"comfortable"` | The row height. |
+| `maxHeight` | `number` | - | Caps the height in px and scrolls past it with the header pinned. Without it the grid grows with its rows. |
+| `showRowNumbers` | `boolean` | `true` | Shows the row number gutter. |
 
-### GridColumn Object
+### GridColumn
 
-| Object | Property | Type | Default | Description |
-| --- | --- | --- | --- | --- |
-| `GridColumn` | `field` | `string` | Required | The object key to look up in your `data` array to populate this specific column's cells. |
-| `GridColumn` | `headerName` | `string` | Required | The human-readable title displayed inside the sticky table header for this column. |
-| `GridColumn` | `width` | `string \| number` | `120` | The minimum width of the column. Can be a number (pixels) or a CSS string (e.g., `"250px"`). |
-| `GridColumn` | `type` | `"text" \| "number"` | `"text"` | Determines the underlying HTML input type rendered during inline editing. Setting this to `"number"` also applies a monospaced font to the cell values and stores edits as numbers (an empty or invalid entry becomes `0`). |
-| `GridColumn` | `readOnly` | `boolean` | `false` | If true, completely locks editing capabilities for this specific column (e.g., for auto-generated IDs or timestamps), even if the global grid itself is editable. |
+| Property | Type | Default | Description |
+| --- | --- | --- | --- |
+| `field`, `header` | `string` | Required | The row key and the header text. |
+| `type` | `"text" \| "person" \| "number" \| "currency" \| "date" \| "status"` | `"text"` | How the cell is drawn and edited. `person` adds a face on a stable colour. |
+| `options` | `{ value: string; label?: string; tone?: "success" \| "warning" \| "danger" \| "info" \| "neutral" }[]` | - | The choices of a `status` column. |
+| `currency` | `string` | `"USD"` | ISO code for a `currency` column. |
+| `width` | `number` | `140` | Minimum width in px. Spare space is shared. |
+| `readOnly`, `sortable` | `boolean` | `false`, `true` | Lock one column, or turn off its header sort. |
 
 ## Works with other components
 
-- Combine `DataGridBlock` with [Data Table](https://avaraui.com/docs/reactjs/data-table) for filterable read-only reporting.
 - Use [Table](https://avaraui.com/docs/reactjs/table) for simple static tables.
-- Pair it with [Toast](https://avaraui.com/docs/reactjs/toast) to confirm cell saves from `onChange`.
+- Pair it with [Toast](https://avaraui.com/docs/reactjs/toast) to confirm saves from `onChange`.
+- Put it beside a [Chart](https://avaraui.com/docs/reactjs/chart) to edit the numbers behind it.
 
-## What keyboard shortcuts does DataGridBlock support?
+## What does Data Grid add over Data Table?
 
-Click a cell, then use the arrow keys to move and `Tab` or `Shift+Tab` to flow across rows. `Enter` or `F2` starts editing, as does typing a character, and `Enter` again saves and drops one row. `Tab` saves and moves right, `Escape` cancels an edit, and `Delete` or `Backspace` clears the cell.
+Data Grid is for editing. It has a cell cursor, keyboard editing, copy and paste, and typed cells. Data Table is for reading: pagination, row selection and batch actions. The two names follow the usual split in grid libraries, so a reader knows which one edits.
 
-## Does DataGridBlock require external grid libraries?
+## How do I edit a cell?
 
-No grid library is needed. `DataGridBlock` handles cell focus and inline editing with its own `{ row, col }` state, and its only npm dependency is `lucide-react` for the export icon. The file has no `next/*` imports, so it works the same way in Next.js and Vite projects.
+Click it, then press `Enter` or `F2`, double-click it, or just start typing. `Enter` saves and moves down, `Tab` saves and moves right, `Escape` cancels. A status cell opens a list of its options.
 
-## How do I get edited rows back into my state or API?
+## Can I copy and paste cells?
 
-Pass `onChange`. It receives the whole updated array after a save from `Enter`, `Tab` or clicking away, and after `Delete` clears a cell. Hold the rows in `useState` and pass the setter. Keep the `data` reference stable, because the grid resets its rows whenever that prop changes identity.
+Yes. `Cmd/Ctrl+C` copies the active cell as plain text. Paste into a cell to fill it. Pasted text goes through the same parsing as typing, so a number column stores a number, and a status column only accepts one of its option values.
 
-## How do number columns behave when editing?
+## How do the filter tabs work?
 
-Set `type: "number"` on the column. The editor becomes an `input type="number"`, the cell uses a monospaced font, and the saved value is stored as a number. An empty or invalid entry is saved as `0`, not as an empty cell, so validate it in `onChange` if blanks matter.
+Add a `status` column with `options`. The grid builds an All tab plus one per option, with counts. Search and tabs combine, and both leave your `data` untouched. Set `tabs={false}` to hide them.
 
-## How do I lock one column but keep the rest editable?
+## Does it need a grid or animation library?
 
-Set `readOnly: true` on that `GridColumn`. Its cells show dimmed, cannot be edited and are skipped by `Delete`, while other columns stay editable. The grid-level `readOnly` prop locks every column. In both cases, arrow-key navigation still works, so people can move through and read the cells.
-
-## How do I export DataGridBlock to CSV?
-
-Set a `title` or `description`, and the header shows an `Export CSV` button, enabled by default through `showExport`. It downloads every row and column with values in quotes. Use `exportFileName` to set the file name, which otherwise comes from the title, and `onExport` to react after the download.
+No. Motion uses the Web Animations API and CSS, the icons come from the shipped animated icon set, and nothing imports `next/*`. It works in Next.js and Vite.
 
 ---
 

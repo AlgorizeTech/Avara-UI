@@ -67,7 +67,8 @@ export const NAME_OVERRIDES: Record<string, string> = {
   // Filename → item name
   "ThreeDCarouselBlock.tsx": "carousel-3d",
   "Alerts.tsx": "alert",
-  "CustomCodeBlock.tsx": "custom-code-block",
+  "CodeBlock.tsx": "code-block",
+  "DataGrid.tsx": "data-grid",
   "Ai-chat.tsx": "ai-chat",
   "AiChatWorkspace.tsx": "ai-chat-workspace",
   "Fleet-map.tsx": "fleet-map",
@@ -361,9 +362,9 @@ export const META: Record<string, ItemMeta> = {
   },
   "date-picker": {
     description:
-      "A single-date field with a popover calendar, typed entry and validation states. Use it for one-off dates such as a deadline or birth date.",
+      "A soft, animated single-date field with a popover or inline calendar, a month and year jump with a scrolling year list and an optional time row. Use it for one-off dates such as a deadline or birth date.",
     categories: ["forms", "dates"],
-    docs: "Named exports: DatePickerBlock, getThemeStyles (from date-picker-theme.ts, which installs alongside). Controlled via `value: Date | null` and `onChange`. Shares the variant, color and size vocabulary of the `input` item, so the two line up visually in the same form. For month grids or event display, use `calendar` instead.",
+    docs: "Named export: DatePickerBlock. Controlled via `value: Date | null` and `onChange`, or uncontrolled when `value` is omitted. Set `inline` for an always-visible calendar, `showTime` (with `timeFormat`, `minuteStep`) for a date and time, and `disablePast`, `minDate`, `maxDate` to bound the days. Colours come from the theme tokens: there are no `variant`, `color` or `inputSize` props. For event display, use `calendar` instead.",
   },
   calendar: {
     description:
@@ -585,21 +586,15 @@ export const META: Record<string, ItemMeta> = {
   // ---- Phase 4C: data display ----
   table: {
     description:
-      "Composable table primitives — you write the rows, so no column config and no required data shape. Use it for tabular data you want full control over.",
+      "A calm, animated data table: sliding-pill filter tabs with live counts, search, sortable columns, a gliding row highlight, row selection with a batch bar and paging. Rows are blur-staggered in. Pass columns and rows; no variants to pick.",
     categories: ["data-display"],
-    docs: "Named exports: Table, TableHeading, TableContent, TableHeader, TableBody, TableRow, TableHead, TableCell, TableFooter, TableEmpty, TableExpandedRow, TableExpandToggle, TableRowActions, useTableStyles, getThemeStyles. Each primitive renders its native element and forwards refs, so `colSpan` and aria attributes pass through. Variant (default | minimal | glass | soft), size (sm | md | lg) and color are set once on `Table` and read from context; `soft` is the admin-dashboard look (rounded panel, tinted header band, pill controls, round row actions). Also exports the stateful DataTable family — DataTableTabs, DataTableFilter, DataTableReset, DataTableBatchAction — and the cell/toolbar parts TableAction, TableRowAction, TableBadge and TablePerson. `sticky` on TableHead/TableCell pins a column to the right edge. Sorting and expansion are controlled props — the component never reorders your data. For search, paging, selection and batch actions wired up for you, use `advanced-table`.",
-  },
-  "advanced-table": {
-    description:
-      "A stateful data table with search, typed sorting, pagination, row selection and batch actions — composed, so your data keeps its own shape.",
-    categories: ["data-display"],
-    docs: "Named exports: DataTable plus DataTableHeading/Content/Header/Body/Row/Head/Cell/Footer/Empty, DataTableSearch, DataTablePageSize, DataTableSelect, DataTableSelectAll, DataTableBatchBar, DataTableInfo, DataTablePagination, DataTableExpandToggle, DataTableExpandedRow, DataTableTabs, DataTableFilter, DataTableReset, DataTableBatchAction, TableAction, TableRowAction, TableBadge, TablePerson, useDataTable, resolveAccessor. `DataTableTabs` and `DataTableFilter` filter one field each by exact match (`by` is a dot path or accessor); `useDataTable` exposes `filters`, `isFiltered` and `resetAll`. `variant=\"soft\"` gives the admin-dashboard look. `DataTableBody` takes a render function receiving the current page of rows. `getRowId` defaults to id → _id → uuid; `sortBy` accepts a dot path or an accessor function (add `sortId` for functions). Builds on `table` and depends on `select` for the page-size control.",
+    docs: "Named exports: Table, TablePerson, TableBadge, TableAction and the types TableProps, TableColumn, TableTab. `Table` is data-driven: `rows` plus `columns` ({ key, header, cell?, sort?, align?, className? }). Optional props: `title`, `description`, `actions`, `tabs` ({ value, label, match? } — counts follow the search), `searchable`, `pageSize` (0 turns paging off), `selectable` with `selectionActions(selected, clear)` and `onSelectionChange`, `getRowId` (defaults to `id`), `empty`. `sort` is `true` (sort by the key's field) or a function returning the value to sort by. `cell` receives the row, so nested API shapes need no mapping. State is internal and uncontrolled. Rows and cells animate with blur on load and whenever page, tab or sort changes; the tray expects a stone preview ground.",
   },
   "data-grid": {
     description:
-      "An editable spreadsheet-style grid with inline cell editing and keyboard navigation. Use it when users need to change values in place rather than just read them.",
+      "A soft, editable data grid with a gliding cell cursor, sliding status tabs, search, sortable columns and keyboard editing. Use it when people change values in place.",
     categories: ["data-display"],
-    docs: "Named exports: DataGridBlock, getThemeStyles (from data-grid-theme.ts, which installs alongside). `columns` take { field, headerName, width?, type?, readOnly? } — `type` number constrains input. Editing is local to the component, so persist changes through your own handler. Zero runtime dependencies.",
+    docs: "Named export: DataGrid (generic over the row shape). `columns` take { field, header, width?, type?, options?, currency?, readOnly?, sortable? }; `type` is text | person | number | currency | date | status, and a status column's `options` ({ value, label?, tone? }) also build the filter tabs. Pass `data` and `onChange`; edits are saved on Enter, Tab or click-away. Arrow keys move, Enter/F2 or typing edits, Escape cancels, Delete clears, Cmd/Ctrl+C copies and paste fills the cell. Keep `data` a stable reference. Needs `@/lib/animate` and `ui-animated-icons`, which install alongside. No animation library.",
   },
   chart: {
     description:
@@ -923,11 +918,11 @@ export const META: Record<string, ItemMeta> = {
 
   // ---- Phase 4D: overlays, feedback & messaging ----
   dialog: {
-    usageDependencies: ["copy-button"],
+    usageDependencies: ["vertical-tabs"],
     description:
-      "A composable modal dialog with focus trapping, overlay and controlled or uncontrolled open state. Use it as the general-purpose dialog primitive.",
+      "A centred dialog that grows out of its trigger button over a blurred veil, and becomes a draggable bottom sheet on phones. Its parts arrive top to bottom. Use it for confirmations, short forms, settings with tabs.",
     categories: ["overlays"],
-    docs: "Named exports: Dialog, DialogTrigger, DialogClose, DialogContent, DialogHeader, DialogFooter, DialogTitle, DialogDescription, useDialog (from dialog-context.ts, which installs alongside), plus the DialogSize type. Use `defaultOpen` for uncontrolled, or `open` with `onOpenChange` to drive it — `onOpenChange` also fires on Escape and backdrop clicks, which is where you refuse a dismissal while async work is in flight. Size the panel with `size`: sm | md | lg | xl | full, where full fills the viewport and drops the rounding, border and height cap; `className` is merged after it and wins. `hideCloseButton` drops the built-in X. Dialogs nest — render one inside another's content and the inner one portals above its parent, with Escape and backdrop clicks reaching only the topmost. For a controlled overlay you drive entirely from your own state, use `modal`.",
+    docs: "Named exports: Dialog, DialogTrigger, DialogClose, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogBody, DialogFooter. One look, no variants. `size` on DialogContent is sm | md | lg; `closeButton={false}` drops the corner X. DialogHeader takes `icon` and `tone` (default | danger | success). DialogTrigger and DialogClose take `variant`: primary | soft | danger | plain (plain adds no styling). Uncontrolled by default; pass `open` with `onOpenChange` to control it, which also fires on Escape and a veil click, so refuse a dismissal there while async work runs. `swapKey` on DialogBody and DialogFooter blurs their content in again when it changes. Mark the field to focus first with `data-autofocus`. Dialogs nest: render one inside another's content and Escape reaches only the topmost. For tabs inside a dialog, compose VerticalTabs variant=\"pill\" in DialogBody. For a side panel use `drawer`; for a layer you drive entirely yourself, use `modal`.",
   },
   modal: {
     description:
@@ -938,9 +933,9 @@ export const META: Record<string, ItemMeta> = {
   },
   drawer: {
     description:
-      "A panel that floats in from any screen edge over a soft veil: side panels, menus and a bottom sheet with a drag handle. Use it for navigation, notifications, filters and share sheets.",
+      "A panel that floats in from the edge over a soft, blurred veil, and becomes a draggable bottom sheet on phones. Includes tabs with a sliding pill and rows with a sliding hover highlight. Use it for details, notifications, menus and filters.",
     categories: ["overlays"],
-    docs: "Named exports: Drawer, DrawerOverlay, DrawerContent, DrawerHeader, DrawerTitle, DrawerDescription, DrawerClose, DrawerBody, DrawerFooter, DrawerSection, DrawerItem, Button. `side` chooses the edge (top | right | bottom | left; bottom adds a drag handle that dismisses on a pull or flick). Controlled via `open` and `onOpenChange`. A modal dialog: focus moves in and is trapped, Escape closes, focus returns. DrawerSection groups DrawerItem rows with a sliding highlight. Button is a local pill for the footer; import your own for real use.",
+    docs: "Named exports: Drawer, DrawerTrigger, DrawerContent, DrawerHeader, DrawerTitle, DrawerDescription, DrawerBody, DrawerFooter, DrawerClose, DrawerTabs, DrawerSection, DrawerItem. No variants: `side` is right (default) or left on a wide screen, and under 640 px it is a bottom sheet with a drag handle (pull or flick to dismiss). Uncontrolled via DrawerTrigger, or controlled with `open` and `onOpenChange`. A modal dialog: focus moves in and is trapped, Escape closes, focus returns. DrawerTabs is a sliding-pill switch; DrawerBody `swapKey` blurs content in when it changes.",
   },
   popover: {
     description:
@@ -982,7 +977,7 @@ export const META: Record<string, ItemMeta> = {
     description:
       "A compact code surface with syntax colouring and a copy button, used inside the docs site. Install it for a lightweight code display without tabs.",
     categories: ["code"],
-    docs: "Named export: CodeBlocks. The minimal internal code viewer — for multi-file tabs and filename headers, use `custom-code-block`; for CLI commands, use `terminal`. Installs `ui-code-renderer` alongside it, which brings in Shiki.",
+    docs: "Named export: CodeBlocks. The minimal internal code viewer — for multi-file tabs and filename headers, use `code-block`; for CLI commands, use `terminal`. Installs `ui-code-renderer` alongside it, which brings in Shiki.",
   },
   "ui-code-renderer": {
     description:
@@ -990,17 +985,17 @@ export const META: Record<string, ItemMeta> = {
     categories: ["code"],
     docs: "Named export: CodeRenderer, plus `warmHighlighter` and `prefetchHighlight` for callers that know a snippet before it is shown — prefetching one makes its first paint already highlighted, with no unstyled flash. Takes `code` and a Shiki `lang`. One Shiki instance and one markup cache are shared by every block on the page. A snippet that is still cold renders inside `pre.shiki-pending`; style that class to match your `.shiki` metrics so the swap does not shift the page. Pulled in automatically by `ui-codeblocks` — install it directly only if you are building your own code surface.",
   },
-  "custom-code-block": {
+  "code-block": {
     description:
-      "A tabbed code viewer with filenames, language badges and per-tab copy. Use it in documentation to show the same example across several files.",
+      "A soft, animated code block with a sliding file switcher, line numbers, line highlights and one-click copy. Use it in documentation to show a snippet, several files or install commands.",
     categories: ["code"],
-    docs: "Named exports: CustomCodeBlock, CodeTab. `tabs` take { code, language, fileName }; a single tab renders without the tab strip. Uses `lucide-react` for file-type icons. Highlighting is a built-in regex tokenizer, not Shiki or Prism — good for snippets, not a full editor.",
+    docs: "Named exports: CodeBlock, CodeTab, LineMark. Pass `code` + `language` (default tsx) + `fileName`, or `tabs` ({ code, language?, fileName?, label?, marks? }) for several files behind a sliding pill. `marks` is a { [line]: \"add\" | \"remove\" | \"focus\" } map; `maxLines` (default 16) folds long files; line numbers are off for shell. Highlighting is a built-in tokenizer, not Shiki or Prism — good for snippets, not a full editor. Motion is GSAP; icons come from `ui-animated-icons`.",
   },
   terminal: {
     description:
       "A terminal-styled code block with a title bar, window controls and copy button. Use it to present install and CLI commands the way a reader expects to see them.",
     categories: ["code"],
-    docs: "Named exports: TerminalBlock, getThemeStyles (from terminal-theme.ts, which installs alongside). `code` is the only required prop; `language` defaults to bash and also understands sh, shell, terminal, html, xml, css and a generic JS/TS fallback. `filename` fills the title bar and `copyable` toggles the copy button. Variants: default | glass | minimal. Highlighting is a built-in regex tokenizer, not Shiki or Prism — good for snippets, not a full editor. For several files behind tabs, use `custom-code-block`.",
+    docs: "Named exports: TerminalBlock, getThemeStyles (from terminal-theme.ts, which installs alongside). `code` is the only required prop; `language` defaults to bash and also understands sh, shell, terminal, html, xml, css and a generic JS/TS fallback. `filename` fills the title bar and `copyable` toggles the copy button. Variants: default | glass | minimal. Highlighting is a built-in regex tokenizer, not Shiki or Prism — good for snippets, not a full editor. For several files behind tabs, use `code-block`.",
   },
   chat: {
     description:
@@ -1293,9 +1288,9 @@ export const META: Record<string, ItemMeta> = {
   },
   "cursor-animation": {
     description:
-      "A custom cursor with magnetic, glow, trail, spotlight and crosshair effects, scoped to its children. Use it on portfolio and agency sites.",
+      "Soft custom cursors for a region: image trail, label pill, frosted disc, pixel trail, name tag, magnetic frame and glow trail. Use it on portfolio and agency sites.",
     categories: ["utilities", "marketing"],
-    docs: "Named export: CursorAnimation. `variant` is magnetic | glow | trail | badge | spotlight | expand | crosshair; `trailCount` sets trail length and `label` fills the badge variant. Wrap a region rather than the page so normal cursors survive elsewhere. Pointer-only — no effect on touch.",
+    docs: "Named export: CursorAnimation. `variant` is image-trail | label | cursor | pixel-trail | name-tag | magnetic | glow-trail; `images`, `distance`, `label` tune the trail, `name` the tag, `columns` the pixel grid width. `label` reads `data-cursor-label`; `cursor` is a spring-follow dot reading `data-cursor-grow`; `magnetic` reads `data-cursor-magnet`. Custom cursors yield to elements that set their own cursor. Wrap a region rather than the page. Pointer-only — no effect on touch.",
   },
   "ui-fluid-glass-slider": {
     description:

@@ -10,6 +10,7 @@ import {
 import { useMotionLibrary } from "@/contexts/motion-library-context";
 import { MotionLibraryTabs } from "@/components/site/motion-library-tabs";
 import { sandboxNames } from "@/preview/names";
+import type { SandboxAlign } from "@/components/site/sandbox-align";
 import { cn } from "@/lib/utils";
 import type { BuiltinLanguage } from "shiki";
 import {
@@ -240,9 +241,12 @@ export function Sandbox({
   minimalBar = false,
   actions,
   ground,
+  align,
 }: {
   /** Registry name of the demo (src/preview/registry.tsx). */
   name: string;
+  /** Where the demo sits in a card taller than it is. Default centred. */
+  align?: SandboxAlign;
   /**
    * A preview-only card keeps just the view tools in its bar: no tab pills, no
    * build switch, no width readout, and no device switcher on a phone (it is
@@ -802,6 +806,7 @@ export function Sandbox({
                   resetKey={resetKey}
                   minHeight={minHeight}
                   maxHeight={maxHeight}
+                  align={align}
                   fill={isFullscreen}
                   className={isFullscreen ? "h-full" : undefined}
                 />
@@ -994,6 +999,8 @@ export interface ShowcaseExample {
    * should not draw its own stone wrapper.
    */
   ground?: PreviewGround;
+  /** Where the demo sits in a card taller than it is: `"center"` (default), `"top"` or `"bottom"`. */
+  align?: SandboxAlign;
   minHeight?: number;
   maxHeight?: number;
 }
@@ -1126,6 +1133,7 @@ export function ExampleShowcase({
   options,
   minHeight = 550,
   maxHeight = 1400,
+  align,
   className,
   colorControl = true,
   defaultColor = DEFAULT_SHOWCASE_COLOR,
@@ -1161,6 +1169,7 @@ export function ExampleShowcase({
   /** Defaults for all examples (per-example wins). */
   minHeight?: number;
   maxHeight?: number;
+  align?: SandboxAlign;
   className?: string;
   /**
    * Opts this gallery into the page's theme color: every example gets the
@@ -1369,6 +1378,7 @@ export function ExampleShowcase({
               options={example.options ?? options}
               minHeight={example.minHeight ?? minHeight}
               maxHeight={example.maxHeight ?? maxHeight}
+              align={example.align ?? align}
               headingLevel={headingLevel}
               installation={installation}
             />
@@ -1444,10 +1454,12 @@ function ExampleCard({
   options,
   minHeight,
   maxHeight,
+  align,
   headingLevel,
   installation,
 }: {
   name: string;
+  align?: SandboxAlign;
   headingLevel: 2 | 3;
   /** Set → the preview-first card; see ExampleShowcase. */
   installation?: React.ReactNode;
@@ -1560,6 +1572,7 @@ function ExampleCard({
             minimalBar={previewFirst}
             actions={getCode}
             ground={ground}
+            align={align}
           />
         ) : (
           <button

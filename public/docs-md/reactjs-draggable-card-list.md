@@ -95,7 +95,7 @@ export default function Roadmap() {
 **When not to use**
 
 - Cards that move between columns: use [Kanban Board](https://avaraui.com/docs/reactjs/kanban-board)
-- Sorting a table by column: use [Data Table](https://avaraui.com/docs/reactjs/data-table)
+- Sorting a table by column: use [Table](https://avaraui.com/docs/reactjs/table)
 - A static ordered list: use [Animated List](https://avaraui.com/docs/reactjs/animated-list)
 
 **Agent notes**

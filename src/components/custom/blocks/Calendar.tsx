@@ -2869,7 +2869,7 @@ export default function CalendarDashboard({
           />
           <div
             className={cn(
-              `relative z-10 flex h-full w-72 max-w-[80vw] flex-col overflow-y-auto p-5 transition-transform duration-500 ${SOFT}`,
+              `relative z-10 flex h-full w-72 max-w-[80vw] flex-col overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden p-5 transition-transform duration-500 ${SOFT}`,
               isMobileSidebarOpen ? "translate-x-0" : "-translate-x-full",
               tone === "liquid"
                 ? "overflow-hidden rounded-r-2xl border-r border-white/25 bg-black/40 text-white shadow-2xl backdrop-blur-2xl"
@@ -2925,7 +2925,7 @@ export default function CalendarDashboard({
         {/* SIDEBAR */}
         <aside
           className={cn(
-            "relative z-10 hidden w-64 flex-shrink-0 overflow-y-auto p-5 transition-colors duration-300 lg:block",
+            "relative z-10 hidden w-64 flex-shrink-0 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden p-5 transition-colors duration-300 lg:block",
             styles.sidebar,
             isLiquidGlass && "rounded-l-[22px] sm:rounded-l-[28px]",
           )}

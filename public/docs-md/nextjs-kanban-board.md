@@ -80,7 +80,7 @@ export default function Sprint() {
 **When not to use**
 
 - A single list where people only set the order: use [Draggable Card List](https://avaraui.com/docs/nextjs/draggable-card-list)
-- Sorting a table by column: use [Data Table](https://avaraui.com/docs/nextjs/data-table)
+- Sorting a table by column: use [Table](https://avaraui.com/docs/nextjs/table)
 
 **Agent notes**
 
@@ -90,27 +90,6 @@ export default function Sprint() {
 - Cards: `{ id, title, description?, date?, badge?, hue?, linkText?, linkUrl?, column? }`. `hue` is 0 to 360; without it the colour comes from the badge, so it stays the same
 - Keyboard: focus the grip and press Arrow Up or Arrow Down to move within a column, Arrow Left or Arrow Right to move to the next column
 - Honours `prefers-reduced-motion`
-
-**Ask before you pick.** This page has 1 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
-
-All 1 options as live previews: https://avaraui.com/view/kanban-board
-
-**When to use it.** A Kanban board: columns of cards you drag within a column or onto another one, with a keyboard-friendly grip.
-
-**Gotchas:**
-
-- A Motion build (`kanban-board-motion`) is also published and behaves the same; use it only if the project already uses Motion rather than GSAP.
-
-### The 1 variants
-
-1. **Board** (`board`): Columns of cards; drag a card within a column or onto another one.
-   - Live: https://avaraui.com/view/kanban-board/board
-   - Best for: a kanban or status board where items move between stages
-   - Avoid if: there is one flat list with no stages: use `draggable-card-list`
-   - Traits: columns, move between columns, lifted copy while held, arrow-key move
-   - Install: `npx shadcn@latest add @avara-ui/kanban-board`
-   - Set these props: `{}`
-   - Docs: https://avaraui.com/docs/nextjs/kanban-board#board
 
 ## Props Reference
 

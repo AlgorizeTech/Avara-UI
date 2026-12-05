@@ -170,7 +170,7 @@ export default function CustomSkeleton() {
 
 ## Works with other components
 
-- Mirror the geometry of [Card](https://avaraui.com/docs/nextjs/card), [Item](https://avaraui.com/docs/nextjs/item), and [Data Table](https://avaraui.com/docs/nextjs/data-table) rows while loading.
+- Mirror the geometry of [Card](https://avaraui.com/docs/nextjs/card), [Item](https://avaraui.com/docs/nextjs/item), and [Table](https://avaraui.com/docs/nextjs/table) rows while loading.
 - Pair with [Loader](https://avaraui.com/docs/nextjs/loader) for action button or overlay spinners.
 
 ## How do I add a loading skeleton in React with Tailwind?

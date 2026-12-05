@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import { useTheme } from "next-themes";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { revealThemeAt } from "./theme";
+import type { SandboxAlign } from "./sandbox-align";
 
 /**
  * Embeds a /sandbox/[name] page in an iframe. The demo runs as a REAL
@@ -22,6 +23,7 @@ export function SandboxFrame({
   minHeight = 0,
   maxHeight,
   fill = false,
+  align = "center",
   className,
 }: {
   /** Registry name of the demo (src/preview/registry.tsx). */
@@ -55,6 +57,8 @@ export function SandboxFrame({
    * throwing it away and loading a second one.
    */
   fill?: boolean;
+  /** Where the demo sits in a card taller than it is. Default centred. */
+  align?: SandboxAlign;
   className?: string;
 }) {
   const iframeRef = useRef<HTMLIFrameElement>(null);
@@ -86,9 +90,10 @@ export function SandboxFrame({
     const query = new URLSearchParams();
     if (propsRef.current) query.set("props", JSON.stringify(propsRef.current));
     if (!isDefaultAccent(accentRef.current)) query.set("accent", accentRef.current!);
+    if (align !== "center") query.set("align", align);
     const search = query.toString();
     return `/preview/${name}${search ? `?${search}` : ""}`;
-  }, [name]);
+  }, [name, align]);
 
   const post = (message: Record<string, unknown>) => {
     iframeRef.current?.contentWindow?.postMessage(

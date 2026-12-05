@@ -256,7 +256,7 @@ Every other `<button>` attribute (`className`, `disabled`, `onClick`…) is forw
 ## Works with other components
 
 - Embed `CopyField` inside [Dialog](https://avaraui.com/docs/nextjs/dialog) for share-profile or invite-link modals.
-- Use `CopySnippet` for install commands, or place `CopyButton` with `variant="ghost"` inside [Terminal](https://avaraui.com/docs/nextjs/terminal) or [Custom Code Block](https://avaraui.com/docs/nextjs/custom-code-block) headers.
+- Use `CopySnippet` for install commands, or place `CopyButton` with `variant="ghost"` inside [Terminal](https://avaraui.com/docs/nextjs/terminal) or [Code Block](https://avaraui.com/docs/nextjs/code-block) headers.
 - Pair `onCopy` with [Sonner](https://avaraui.com/docs/nextjs/sonner) if you also want a global notification.
 
 ## What happens if the clipboard API is blocked?

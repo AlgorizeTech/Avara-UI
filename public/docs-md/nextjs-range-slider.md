@@ -514,6 +514,73 @@ export default function Thermostat() {
 - Controlled when `value` is set; hold it in state and update it in `onValueChange`
 - Thumbs never cross. Each is `role="slider"`; arrows step, PageUp/PageDown move a tenth, Home/End jump to the ends
 
+**Ask before you pick.** This page has 6 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+
+All 6 options as live previews: https://avaraui.com/view/range-slider
+
+**When to use it.** A slider for picking a number or a range from a bounded scale. Pass a number for one thumb or `[from, to]` for two. It draws no heading or readout: build those beside it.
+
+**When to use something else:**
+
+- [Toggle Group](https://avaraui.com/docs/nextjs/toggle-group): a few exact choices rather than a scale.
+
+**Gotchas:**
+
+- All of them are skins of the one `range-slider` item: install it once and set `variant` (`pill`, `dotted`, `classic`, `tile`, `flight`) on `RangeSlider`, or use `CircularRangeSlider` for the dial.
+- `flight` takes a single thumb; `tile` draws `label` and the value inside the tile.
+- One thumb or two is just the shape of `value` (number or `[from, to]`), not a separate design.
+
+### The 6 variants
+
+1. **Pill** (`pill`): The default bar with a pill thumb; one value or a range.
+   - Live: https://avaraui.com/view/range-slider/pill
+   - Best for: price filters and volume or brightness controls
+   - Avoid if: you want visible steps or a bold, branded control
+   - Traits: plain bar, one or two thumbs, default skin
+   - Install: `npx shadcn@latest add @avara-ui/range-slider`
+   - Set these props: `{"variant":"pill"}`
+   - Docs: https://avaraui.com/docs/nextjs/range-slider#price-range
+2. **Dotted steps** (`dotted`): A dot per step and a slim thumb that stays inside the range.
+   - Live: https://avaraui.com/view/range-slider/dotted
+   - Best for: a few discrete quantities such as seats or guests
+   - Avoid if: the scale is continuous with many values
+   - Traits: dot per step, slim thumb, discrete
+   - Install: `npx shadcn@latest add @avara-ui/range-slider`
+   - Set these props: `{"variant":"dotted"}`
+   - Docs: https://avaraui.com/docs/nextjs/range-slider#stepped
+3. **Classic** (`classic`): Round thumbs, a tick per step and a value bubble on hover.
+   - Live: https://avaraui.com/view/range-slider/classic
+   - Best for: time or date range pickers that need readable ticks
+   - Avoid if: you want a minimal bar with no ticks
+   - Traits: round thumbs, step ticks, hover value bubble
+   - Install: `npx shadcn@latest add @avara-ui/range-slider`
+   - Set these props: `{"variant":"classic"}`
+   - Docs: https://avaraui.com/docs/nextjs/range-slider#classic
+4. **Tile** (`tile`): A button-like tile that draws its label and value inside and slides as you drag.
+   - Live: https://avaraui.com/view/range-slider/tile
+   - Best for: settings panels with several labelled controls, such as colour channels
+   - Avoid if: you need a range with two thumbs
+   - Traits: label inside, value inside, compact tile
+   - Install: `npx shadcn@latest add @avara-ui/range-slider`
+   - Set these props: `{"variant":"tile"}`
+   - Docs: https://avaraui.com/docs/nextjs/range-slider#tile
+5. **Flight** (`flight`): A glowing bar with a plane at its tip and a readout on the right.
+   - Live: https://avaraui.com/view/range-slider/flight
+   - Best for: travel and booking pages, or a playful progress-like picker
+   - Avoid if: you need two thumbs or a sober admin look
+   - Traits: glow from theme colour, plane thumb, single thumb
+   - Install: `npx shadcn@latest add @avara-ui/range-slider`
+   - Set these props: `{"variant":"flight"}`
+   - Docs: https://avaraui.com/docs/nextjs/range-slider#flight
+6. **Circular dial** (`circular`): A ring dial with a gap between fill and track; children sit in the middle.
+   - Live: https://avaraui.com/view/range-slider/circular
+   - Best for: thermostat, volume or timer style controls with a central readout
+   - Avoid if: space is a thin strip
+   - Traits: ring, centre content slot, separate CircularRangeSlider export
+   - Install: `npx shadcn@latest add @avara-ui/range-slider`
+   - Set these props: `{}`
+   - Docs: https://avaraui.com/docs/nextjs/range-slider#circular
+
 ## Props Reference
 
 | Prop | Type | Default | Description |

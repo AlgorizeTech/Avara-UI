@@ -363,7 +363,7 @@ html.dark .shiki span {
 }
 
 /* Pure Table Grid Layout */
-.prose table {
+.prose table:not(.not-prose *) {
   width: 100% !important;
   max-width: 100% !important;
   border-collapse: separate !important;
@@ -379,12 +379,12 @@ html.dark .shiki span {
 }
 
 /* Cells wrap on every device instead of stretching the table onto one line. */
-.prose th,
-.prose td,
-.prose th code,
-.prose td code,
-.prose th a,
-.prose td a {
+.prose th:not(.not-prose *),
+.prose td:not(.not-prose *),
+.prose th:not(.not-prose *) code,
+.prose td:not(.not-prose *) code,
+.prose th:not(.not-prose *) a,
+.prose td:not(.not-prose *) a {
   white-space: normal !important;
   hyphens: none;
 }
@@ -393,30 +393,30 @@ html.dark .shiki span {
    Description): wrap between words, but never split a word or a type token in
    half. They also hold a readable minimum width so they never collapse to a
    sliver when the Description column is long. */
-.prose th:not(:last-child),
-.prose td:not(:last-child),
-.prose th:not(:last-child) code,
-.prose td:not(:last-child) code,
-.prose th:not(:last-child) a,
-.prose td:not(:last-child) a {
+.prose th:not(.not-prose *):not(:last-child),
+.prose td:not(.not-prose *):not(:last-child),
+.prose th:not(.not-prose *):not(:last-child) code,
+.prose td:not(.not-prose *):not(:last-child) code,
+.prose th:not(.not-prose *):not(:last-child) a,
+.prose td:not(.not-prose *):not(:last-child) a {
   word-break: normal !important;
   overflow-wrap: normal !important;
 }
 
-.prose th:nth-child(1):not(:last-child),
-.prose td:nth-child(1):not(:last-child),
-.prose th:nth-child(2):not(:last-child),
-.prose td:nth-child(2):not(:last-child) {
+.prose th:not(.not-prose *):nth-child(1):not(:last-child),
+.prose td:not(.not-prose *):nth-child(1):not(:last-child),
+.prose th:not(.not-prose *):nth-child(2):not(:last-child),
+.prose td:not(.not-prose *):nth-child(2):not(:last-child) {
   min-width: 8rem !important;
 }
 
-.prose th:nth-child(3):not(:last-child),
-.prose td:nth-child(3):not(:last-child) {
+.prose th:not(.not-prose *):nth-child(3):not(:last-child),
+.prose td:not(.not-prose *):nth-child(3):not(:last-child) {
   min-width: 6.5rem !important;
 }
 
-.prose th:nth-child(4):not(:last-child),
-.prose td:nth-child(4):not(:last-child) {
+.prose th:not(.not-prose *):nth-child(4):not(:last-child),
+.prose td:not(.not-prose *):nth-child(4):not(:last-child) {
   min-width: 5rem !important;
 }
 
@@ -424,12 +424,12 @@ html.dark .shiki span {
    allowed to break a long word, so the table can always fit its container.
    `overflow-wrap: anywhere` (not break-word) is what actually shrinks the
    cell's min-content width. */
-.prose th:last-child,
-.prose td:last-child,
-.prose th:last-child code,
-.prose td:last-child code,
-.prose th:last-child a,
-.prose td:last-child a {
+.prose th:not(.not-prose *):last-child,
+.prose td:not(.not-prose *):last-child,
+.prose th:not(.not-prose *):last-child code,
+.prose td:not(.not-prose *):last-child code,
+.prose th:not(.not-prose *):last-child a,
+.prose td:not(.not-prose *):last-child a {
   word-break: break-word !important;
   overflow-wrap: anywhere !important;
 }
@@ -437,19 +437,19 @@ html.dark .shiki span {
 /* …but it still needs a floor, otherwise the auto layout squeezes it into a
    few-characters-per-line sliver and the prose breaks mid-word. Below xl the
    table is allowed to scroll, so it can afford a generous minimum. */
-.prose th:last-child,
-.prose td:last-child {
+.prose th:not(.not-prose *):last-child,
+.prose td:not(.not-prose *):last-child {
   min-width: 15rem !important;
 }
 
-.prose th code,
-.prose td code {
+.prose th:not(.not-prose *) code,
+.prose td:not(.not-prose *) code {
   display: inline !important;
   max-width: 100% !important;
 }
 
 /* Outer scroll wrapper: positions scrollbar directly at bottom border of table */
-.prose div:has(> table),
+.prose div:has(> table):not(.not-prose *),
 .prose .overflow-x-auto,
 .overflow-x-auto {
   width: 100% !important;
@@ -470,7 +470,7 @@ html.dark .shiki span {
 }
 
 /* Custom WebKit Sleek Pill Scrollbar with Visible Gray Track Background */
-.prose div:has(> table)::-webkit-scrollbar,
+.prose div:has(> table):not(.not-prose *)::-webkit-scrollbar,
 .prose .overflow-x-auto::-webkit-scrollbar,
 .overflow-x-auto::-webkit-scrollbar {
   height: 8px !important;
@@ -478,19 +478,19 @@ html.dark .shiki span {
 }
 
 /* KILL ALL SCROLLBAR ARROW BUTTONS & ANGLES IN ALL BROWSERS (Windows/Mac/Linux) */
-.prose div:has(> table)::-webkit-scrollbar-button,
+.prose div:has(> table):not(.not-prose *)::-webkit-scrollbar-button,
 .prose .overflow-x-auto::-webkit-scrollbar-button,
 .overflow-x-auto::-webkit-scrollbar-button,
-.prose div:has(> table)::-webkit-scrollbar-button:single-button,
+.prose div:has(> table):not(.not-prose *)::-webkit-scrollbar-button:single-button,
 .prose .overflow-x-auto::-webkit-scrollbar-button:single-button,
 .overflow-x-auto::-webkit-scrollbar-button:single-button,
-.prose div:has(> table)::-webkit-scrollbar-button:horizontal:decrement,
+.prose div:has(> table):not(.not-prose *)::-webkit-scrollbar-button:horizontal:decrement,
 .prose .overflow-x-auto::-webkit-scrollbar-button:horizontal:decrement,
 .overflow-x-auto::-webkit-scrollbar-button:horizontal:decrement,
-.prose div:has(> table)::-webkit-scrollbar-button:horizontal:increment,
+.prose div:has(> table):not(.not-prose *)::-webkit-scrollbar-button:horizontal:increment,
 .prose .overflow-x-auto::-webkit-scrollbar-button:horizontal:increment,
 .overflow-x-auto::-webkit-scrollbar-button:horizontal:increment,
-.prose div:has(> table)::-webkit-scrollbar-corner,
+.prose div:has(> table):not(.not-prose *)::-webkit-scrollbar-corner,
 .prose .overflow-x-auto::-webkit-scrollbar-corner,
 .overflow-x-auto::-webkit-scrollbar-corner {
   display: none !important;
@@ -501,7 +501,7 @@ html.dark .shiki span {
 }
 
 /* Track (where the scrollbar slides) */
-.prose div:has(> table)::-webkit-scrollbar-track,
+.prose div:has(> table):not(.not-prose *)::-webkit-scrollbar-track,
 .prose .overflow-x-auto::-webkit-scrollbar-track,
 .overflow-x-auto::-webkit-scrollbar-track {
   background: color-mix(in oklab, var(--foreground) 6%, transparent) !important;
@@ -511,7 +511,7 @@ html.dark .shiki span {
 
 /* Thumb (the draggable bar). The transparent border + padding-box clip
    insets it from the track without having to know the track's colour. */
-.prose div:has(> table)::-webkit-scrollbar-thumb,
+.prose div:has(> table):not(.not-prose *)::-webkit-scrollbar-thumb,
 .prose .overflow-x-auto::-webkit-scrollbar-thumb,
 .overflow-x-auto::-webkit-scrollbar-thumb {
   background: color-mix(in oklab, var(--foreground) 30%, transparent) !important;
@@ -521,7 +521,7 @@ html.dark .shiki span {
   transition: background-color 0.2s ease-in-out !important;
 }
 
-.prose div:has(> table)::-webkit-scrollbar-thumb:hover,
+.prose div:has(> table):not(.not-prose *)::-webkit-scrollbar-thumb:hover,
 .prose .overflow-x-auto::-webkit-scrollbar-thumb:hover,
 .overflow-x-auto::-webkit-scrollbar-thumb:hover {
   background: color-mix(in oklab, var(--foreground) 45%, transparent) !important;
@@ -530,12 +530,12 @@ html.dark .shiki span {
 
 /* Reicon's table skin: every line and tint is the ink at a low alpha, so one
    rule set serves both modes and any customizer preset. */
-.prose thead {
+.prose thead:not(.not-prose *) {
   background: transparent !important;
   background-color: transparent !important;
 }
 
-.prose th {
+.prose th:not(.not-prose *) {
   padding: 0.625rem 1rem !important;
   font-weight: 600 !important;
   font-size: 11px !important;
@@ -548,25 +548,25 @@ html.dark .shiki span {
   border-right: 1px solid color-mix(in oklab, var(--foreground) 6%, transparent) !important;
 }
 
-.prose th:last-child {
+.prose th:not(.not-prose *):last-child {
   border-right: none !important;
 }
 
 /* Rows. A <tr> can't draw a border in a border-spacing table, so the row
    divider sits on its cells. */
-.prose tbody tr {
+.prose tbody:not(.not-prose *) tr {
   transition: background-color 0.15s ease !important;
 }
 
-.prose tbody tr:not(:last-child) td {
+.prose tbody:not(.not-prose *) tr:not(:last-child) td {
   border-bottom: 1px solid color-mix(in oklab, var(--foreground) 8%, transparent) !important;
 }
 
-.prose tbody tr:hover {
+.prose tbody:not(.not-prose *) tr:hover {
   background-color: color-mix(in oklab, var(--foreground) 7%, transparent) !important;
 }
 
-.prose td {
+.prose td:not(.not-prose *) {
   padding: 0.625rem 1rem !important;
   border-right: 1px solid color-mix(in oklab, var(--foreground) 6%, transparent) !important;
   vertical-align: top !important;
@@ -575,12 +575,12 @@ html.dark .shiki span {
   color: color-mix(in oklab, var(--foreground) 55%, transparent) !important;
 }
 
-.prose td:first-child {
+.prose td:not(.not-prose *):first-child {
   font-weight: 500 !important;
   color: var(--foreground) !important;
 }
 
-.prose td:last-child {
+.prose td:not(.not-prose *):last-child {
   border-right: none !important;
   font-size: 12.5px !important;
 }
@@ -588,8 +588,8 @@ html.dark .shiki span {
 /* Prop / Type / Default (non-last cells) are plain monospace text, not
    chips: the name in the first column in the ink, every other value a step
    lighter. */
-.prose td:not(:last-child) code,
-.prose th:not(:last-child) code,
+.prose td:not(.not-prose *):not(:last-child) code,
+.prose th:not(.not-prose *):not(:last-child) code,
 .vitepress-table td:not(:last-child) code,
 .vitepress-table th:not(:last-child) code {
   display: inline !important;
@@ -607,17 +607,17 @@ html.dark .shiki span {
   color: color-mix(in oklab, var(--foreground) 70%, transparent) !important;
 }
 
-.prose td:first-child:not(:last-child) code,
+.prose td:not(.not-prose *):first-child:not(:last-child) code,
 .vitepress-table td:first-child:not(:last-child) code {
   font-weight: 500 !important;
   color: var(--foreground) !important;
 }
 
 /* Table Cursor Behavior */
-.prose table,
-.prose table tr,
-.prose table td,
-.prose table th,
+.prose table:not(.not-prose *),
+.prose table:not(.not-prose *) tr,
+.prose table:not(.not-prose *) td,
+.prose table:not(.not-prose *) th,
 .vitepress-table table,
 .vitepress-table tr,
 .vitepress-table td,
@@ -625,9 +625,9 @@ html.dark .shiki span {
   cursor: pointer !important;
 }
 
-.prose table td p,
-.prose table td span,
-.prose table td code,
+.prose table:not(.not-prose *) td p,
+.prose table:not(.not-prose *) td span,
+.prose table:not(.not-prose *) td code,
 .vitepress-table td p,
 .vitepress-table td span,
 .vitepress-table td code {
@@ -644,36 +644,36 @@ html.dark .shiki span {
    Padding is tightened here so the fixed-width columns leave the Description
    column as much room as possible. */
 @media (min-width: 1024px) {
-  .prose table {
+  .prose table:not(.not-prose *) {
     width: 100% !important;
     min-width: 0 !important;
     max-width: 100% !important;
     table-layout: auto !important;
   }
 
-  .prose th,
-  .prose td {
+  .prose th:not(.not-prose *),
+  .prose td:not(.not-prose *) {
     padding: 0.75rem !important;
   }
 
   /* The no-break columns shrink to exactly their content; the Description
      column takes everything that is left over, instead of the mono columns
      hogging the surplus. */
-  .prose th:not(:last-child),
-  .prose td:not(:last-child) {
+  .prose th:not(.not-prose *):not(:last-child),
+  .prose td:not(.not-prose *):not(:last-child) {
     width: 1% !important;
   }
 
-  .prose th:last-child,
-  .prose td:last-child {
+  .prose th:not(.not-prose *):last-child,
+  .prose td:not(.not-prose *):last-child {
     width: 99% !important;
   }
 
   /* The generous Description floor is a small-screen affordance (there the
      table scrolls anyway). From lg up the table has to fit the container, so
      the floor drops to whatever is left after the fixed columns. */
-  .prose th:last-child,
-  .prose td:last-child {
+  .prose th:not(.not-prose *):last-child,
+  .prose td:not(.not-prose *):last-child {
     min-width: 6rem !important;
   }
 }
@@ -681,7 +681,7 @@ html.dark .shiki span {
 /* Scroll rather than clip, at every width. On a wide screen the table fits, so
    no scrollbar is drawn; it only appears on the narrow layouts where four
    no-break columns genuinely cannot fit the content area. */
-.prose div:has(> table),
+.prose div:has(> table):not(.not-prose *),
 .prose .overflow-x-auto,
 .overflow-x-auto {
   overflow-x: auto !important;
@@ -690,7 +690,7 @@ html.dark .shiki span {
 /* < 1024px (md & mobile): keep a readable minimum width and scroll horizontally.
    Text still wraps inside each column. */
 @media (max-width: 1023px) {
-  .prose table {
+  .prose table:not(.not-prose *) {
     min-width: 560px !important;
   }
 }

@@ -98,7 +98,7 @@ export function DesignComponentsFolder({
               {...cardMotion(1)}
               className="absolute rounded-2xl overflow-hidden shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] cursor-pointer group bg-card p-4 flex flex-col justify-between"
             >
-              <Link href={disableLinks ? "#" : "/docs/nextjs/data-table"} onClick={disableLinks ? (e: React.MouseEvent) => e.preventDefault() : undefined} className="w-full h-full flex flex-col justify-between">
+              <Link href={disableLinks ? "#" : "/docs/nextjs/table"} onClick={disableLinks ? (e: React.MouseEvent) => e.preventDefault() : undefined} className="w-full h-full flex flex-col justify-between">
                 {/* Top: Miniature Illustration Container */}
                 <div className="w-full flex-1 rounded-xl bg-[#F7F7F6] dark:bg-background/50 p-2.5 flex flex-col justify-between overflow-hidden relative mb-2">
                   <div className="flex items-center justify-between border-b border-border/50 pb-1.5 mb-1.5 shrink-0">
