@@ -187,14 +187,14 @@ export const DatePickerBlock = forwardRef<HTMLDivElement, DatePickerBlockProps>(
             {panel}
           </div>
         ) : (
-          // The root keeps the closed field's height (44px well + 2px margin each side),
+          // The root keeps the closed field's height (44px well + 6px margin each side),
           // so the tray that grows from its top floats over what follows: no layout shift.
-          <div ref={rootRef} className="relative z-10 h-12 w-full data-[state=open]:z-50" data-state={open ? "open" : "closed"}>
+          <div ref={rootRef} className="relative z-10 h-14 w-full data-[state=open]:z-50" data-state={open ? "open" : "closed"}>
             <style>{DATE_PICKER_CSS}</style>
             <div
               data-state={open ? "open" : "closed"}
               className={cn(
-                "ui-dp absolute inset-x-0 top-0 rounded-[1.75rem] bg-card p-0.5",
+                "ui-dp absolute inset-x-0 top-0 rounded-[1.75rem] bg-card p-1.5",
                 "transition-shadow duration-700 motion-reduce:transition-none",
                 SOFT,
                 "data-[state=open]:shadow-[0_24px_48px_-24px_rgb(0_0_0/0.28)] data-[state=open]:ring-1 data-[state=open]:ring-[#F7F7F6] dark:data-[state=open]:ring-border/60",
