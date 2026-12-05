@@ -32,12 +32,10 @@ export default function BottomNav() {
   ];
 
   return (
-    <div className="relative w-full flex flex-col items-center justify-end min-h-[420px]">
-      <div className="absolute top-6 left-6 text-xs font-mono text-muted-foreground">
-        Active App:{" "}
-        <span className="text-foreground uppercase font-semibold">
-          {active}
-        </span>
+    <div className="relative flex min-h-[180px] w-full flex-col items-center justify-end sm:min-h-[246px]">
+      <div className="absolute left-0 top-0 text-xs text-muted-foreground">
+        Active app:{" "}
+        <span className="font-medium text-foreground">{active}</span>
       </div>
 
       <Dock items={items} />
@@ -63,12 +61,10 @@ export default function CompactNav() {
   ];
 
   return (
-    <div className="relative w-full flex flex-col items-center justify-end min-h-[420px]">
-      <div className="absolute top-6 left-6 text-xs font-mono text-muted-foreground">
-        Active App:{" "}
-        <span className="text-foreground uppercase font-semibold">
-          {active}
-        </span>
+    <div className="relative flex min-h-[180px] w-full flex-col items-center justify-end sm:min-h-[246px]">
+      <div className="absolute left-0 top-0 text-xs text-muted-foreground">
+        Active app:{" "}
+        <span className="font-medium text-foreground">{active}</span>
       </div>
 
       <Dock items={items} />

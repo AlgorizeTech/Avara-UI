@@ -2,15 +2,15 @@
 
 import { Dock, DockItem } from "@/components/custom/blocks/DockBlock";
 import {
-  Compass,
-  FolderGit2,
-  Code2,
-  Home,
-  Mail,
-  Settings,
-  Sparkles,
-  Terminal,
-} from "lucide-react";
+  CodeIcon,
+  CompassIcon,
+  GitBranchIcon,
+  HomeIcon,
+  MailIcon,
+  SettingsIcon,
+  SparklesIcon,
+  TerminalIcon,
+} from "@/components/custom/ui/animated-icons";
 import { useState } from "react";
 
 export default function DockDemo({
@@ -40,21 +40,21 @@ export default function DockDemo({
     {
       id: "home",
       label: "Dashboard",
-      icon: <Home className="w-full h-full" />,
+      icon: <HomeIcon className="w-full h-full" />,
       isActive: active === "home",
       onClick: () => setActive("home"),
     },
     {
       id: "compass",
       label: "Explore",
-      icon: <Compass className="w-full h-full" />,
+      icon: <CompassIcon className="w-full h-full" />,
       isActive: active === "compass",
       onClick: () => setActive("compass"),
     },
     {
       id: "mail",
       label: "Messages",
-      icon: <Mail className="w-full h-full" />,
+      icon: <MailIcon className="w-full h-full" />,
       badge: 3,
       isActive: active === "mail",
       onClick: () => setActive("mail"),
@@ -62,35 +62,35 @@ export default function DockDemo({
     {
       id: "terminal",
       label: "Terminal",
-      icon: <Terminal className="w-full h-full" />,
+      icon: <TerminalIcon className="w-full h-full" />,
       isActive: active === "terminal",
       onClick: () => setActive("terminal"),
     },
     {
       id: "projects",
       label: "Repositories",
-      icon: <FolderGit2 className="w-full h-full" />,
+      icon: <GitBranchIcon className="w-full h-full" />,
       isActive: active === "projects",
       onClick: () => setActive("projects"),
     },
     {
       id: "ai",
       label: "AI Assistant",
-      icon: <Sparkles className="w-full h-full text-amber-500" />,
+      icon: <SparklesIcon className="w-full h-full" />,
       isActive: active === "ai",
       onClick: () => setActive("ai"),
     },
     {
       id: "code",
       label: "Code",
-      icon: <Code2 className="w-full h-full" />,
+      icon: <CodeIcon className="w-full h-full" />,
       isActive: active === "code",
       onClick: () => setActive("code"),
     },
     {
       id: "settings",
       label: "Settings",
-      icon: <Settings className="w-full h-full" />,
+      icon: <SettingsIcon className="w-full h-full" />,
       isActive: active === "settings",
       onClick: () => setActive("settings"),
     },
@@ -104,28 +104,23 @@ export default function DockDemo({
       : allItems;
 
   return (
-    <div className="w-full flex flex-col items-center justify-end bg-background pt-14 sm:pt-24 pb-6 sm:pb-12 px-2 sm:px-8 relative overflow-visible min-h-[200px] sm:min-h-[420px] rounded-3xl border border-border transition-colors duration-300">
-      {/* Subtle Ambient Backglow */}
-      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 w-3/4 h-32 bg-gradient-to-t from-foreground/10 via-foreground/5 to-transparent blur-3xl rounded-full pointer-events-none" />
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-2xl p-4 sm:p-6 md:p-8">
+        <div className="relative flex min-h-[180px] w-full flex-col items-center justify-end sm:min-h-[246px]">
+          <div className="absolute left-0 top-0 text-xs text-muted-foreground">
+            Active app:{" "}
+            <span className="font-medium text-foreground">{active}</span>
+          </div>
 
-      {/* Dummy Desktop Workplace State Indicator */}
-      <div className="absolute top-6 left-6 text-xs font-mono text-muted-foreground">
-        Active App:{" "}
-        <span className="text-foreground uppercase font-semibold">
-          {active}
-        </span>
-      </div>
-
-      {/* Interactive Dock Container with Customized Dimensions */}
-      <div className="relative z-10 w-full flex justify-center pb-2 sm:pb-4 overflow-visible">
-        <Dock
-          items={sampleItems}
-          containerHeight={containerHeight}
-          baseSize={baseSize}
-          magnification={magnification}
-          distance={distance}
-          gap={gap}
-        />
+          <Dock
+            items={sampleItems}
+            containerHeight={containerHeight}
+            baseSize={baseSize}
+            magnification={magnification}
+            distance={distance}
+            gap={gap}
+          />
+        </div>
       </div>
     </div>
   );
