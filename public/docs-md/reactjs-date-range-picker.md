@@ -289,7 +289,7 @@ All 4 options as live previews: https://avaraui.com/view/date-range-picker
 
 ## Works with other components
 
-- Pair `DateRangePicker` with [Data Table](https://avaraui.com/docs/reactjs/data-table) or [Chart](https://avaraui.com/docs/reactjs/chart) for analytics date-range filtering.
+- Pair `DateRangePicker` with [Table](https://avaraui.com/docs/reactjs/table) or [Chart](https://avaraui.com/docs/reactjs/chart) for analytics date-range filtering.
 - Combine priced variants with [Booking Card](https://avaraui.com/docs/reactjs/booking-card) or [Action Button](https://avaraui.com/docs/reactjs/action-buttons) (`PaymentButton`).
 - Use [Date Picker](https://avaraui.com/docs/reactjs/date-picker) instead when the user picks only one day.
 

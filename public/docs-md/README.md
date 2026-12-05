@@ -2,8 +2,8 @@
 
 This directory contains auto-generated Markdown versions of all MDX documentation pages.
 
-**Generated at:** 2026-12-03T10:36:24.245Z
-**Total files:** 355
+**Generated at:** 2026-12-05T13:13:43.940Z
+**Total files:** 353
 
 ## Available Files
 
@@ -42,6 +42,7 @@ This directory contains auto-generated Markdown versions of all MDX documentatio
 - [nextjs/chat](/docs-md/nextjs-chat.md) - Source: `[framework]\chat\page.mdx`
 - [nextjs/chat-bubble](/docs-md/nextjs-chat-bubble.md) - Source: `[framework]\chat-bubble\page.mdx`
 - [nextjs/circular-text](/docs-md/nextjs-circular-text.md) - Source: `[framework]\circular-text\page.mdx`
+- [nextjs/code-block](/docs-md/nextjs-code-block.md) - Source: `[framework]\code-block\page.mdx`
 - [nextjs/collapsible](/docs-md/nextjs-collapsible.md) - Source: `[framework]\collapsible\page.mdx`
 - [nextjs/color-picker](/docs-md/nextjs-color-picker.md) - Source: `[framework]\color-picker\page.mdx`
 - [nextjs/command-palette](/docs-md/nextjs-command-palette.md) - Source: `[framework]\command-palette\page.mdx`
@@ -53,12 +54,10 @@ This directory contains auto-generated Markdown versions of all MDX documentatio
 - [nextjs/counter-section](/docs-md/nextjs-counter-section.md) - Source: `[framework]\counter-section\page.mdx`
 - [nextjs/cta-section](/docs-md/nextjs-cta-section.md) - Source: `[framework]\cta-section\page.mdx`
 - [nextjs/cursor-animation](/docs-md/nextjs-cursor-animation.md) - Source: `[framework]\cursor-animation\page.mdx`
-- [nextjs/custom-code-block](/docs-md/nextjs-custom-code-block.md) - Source: `[framework]\custom-code-block\page.mdx`
 - [nextjs/dashboard](/docs-md/nextjs-dashboard.md) - Source: `[framework]\dashboard\page.mdx`
 - [nextjs/data-flow](/docs-md/nextjs-data-flow.md) - Source: `[framework]\data-flow\page.mdx`
 - [nextjs/data-grid](/docs-md/nextjs-data-grid.md) - Source: `[framework]\data-grid\page.mdx`
 - [nextjs/data-maps](/docs-md/nextjs-data-maps.md) - Source: `[framework]\data-maps\page.mdx`
-- [nextjs/data-table](/docs-md/nextjs-data-table.md) - Source: `[framework]\data-table\page.mdx`
 - [nextjs/date-picker](/docs-md/nextjs-date-picker.md) - Source: `[framework]\date-picker\page.mdx`
 - [nextjs/date-range-picker](/docs-md/nextjs-date-range-picker.md) - Source: `[framework]\date-range-picker\page.mdx`
 - [nextjs/design-components-folder](/docs-md/nextjs-design-components-folder.md) - Source: `[framework]\design-components-folder\page.mdx`
@@ -219,6 +218,7 @@ This directory contains auto-generated Markdown versions of all MDX documentatio
 - [reactjs/chat](/docs-md/reactjs-chat.md) - Source: `[framework]\chat\page.mdx`
 - [reactjs/chat-bubble](/docs-md/reactjs-chat-bubble.md) - Source: `[framework]\chat-bubble\page.mdx`
 - [reactjs/circular-text](/docs-md/reactjs-circular-text.md) - Source: `[framework]\circular-text\page.mdx`
+- [reactjs/code-block](/docs-md/reactjs-code-block.md) - Source: `[framework]\code-block\page.mdx`
 - [reactjs/collapsible](/docs-md/reactjs-collapsible.md) - Source: `[framework]\collapsible\page.mdx`
 - [reactjs/color-picker](/docs-md/reactjs-color-picker.md) - Source: `[framework]\color-picker\page.mdx`
 - [reactjs/command-palette](/docs-md/reactjs-command-palette.md) - Source: `[framework]\command-palette\page.mdx`
@@ -230,12 +230,10 @@ This directory contains auto-generated Markdown versions of all MDX documentatio
 - [reactjs/counter-section](/docs-md/reactjs-counter-section.md) - Source: `[framework]\counter-section\page.mdx`
 - [reactjs/cta-section](/docs-md/reactjs-cta-section.md) - Source: `[framework]\cta-section\page.mdx`
 - [reactjs/cursor-animation](/docs-md/reactjs-cursor-animation.md) - Source: `[framework]\cursor-animation\page.mdx`
-- [reactjs/custom-code-block](/docs-md/reactjs-custom-code-block.md) - Source: `[framework]\custom-code-block\page.mdx`
 - [reactjs/dashboard](/docs-md/reactjs-dashboard.md) - Source: `[framework]\dashboard\page.mdx`
 - [reactjs/data-flow](/docs-md/reactjs-data-flow.md) - Source: `[framework]\data-flow\page.mdx`
 - [reactjs/data-grid](/docs-md/reactjs-data-grid.md) - Source: `[framework]\data-grid\page.mdx`
 - [reactjs/data-maps](/docs-md/reactjs-data-maps.md) - Source: `[framework]\data-maps\page.mdx`
-- [reactjs/data-table](/docs-md/reactjs-data-table.md) - Source: `[framework]\data-table\page.mdx`
 - [reactjs/date-picker](/docs-md/reactjs-date-picker.md) - Source: `[framework]\date-picker\page.mdx`
 - [reactjs/date-range-picker](/docs-md/reactjs-date-range-picker.md) - Source: `[framework]\date-range-picker\page.mdx`
 - [reactjs/design-components-folder](/docs-md/reactjs-design-components-folder.md) - Source: `[framework]\design-components-folder\page.mdx`

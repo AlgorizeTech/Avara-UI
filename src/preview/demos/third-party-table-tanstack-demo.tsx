@@ -19,17 +19,6 @@ import {
   tableFeatures,
   useTable,
 } from "@tanstack/react-table";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableContent,
-  TableEmpty,
-  TableHead,
-  TableHeader,
-  TableHeading,
-  TableRow,
-} from "@/components/custom/blocks/TableBlock";
 import { Badge } from "@/components/custom/ui/badge";
 import Button from "@/components/custom/blocks/Button";
 
@@ -107,10 +96,8 @@ const columns = helper.columns([
 
 /**
  * TanStack Table is headless: it hands back header groups, a row model and
- * the sort/filter/page state, and renders nothing. That makes it a direct
- * fit for the `Table` primitives — `TableHead` already takes `sortable`,
- * `sortDirection` and `onSort`, which is exactly the shape a v9 header
- * exposes.
+ * the sort/filter/page state, and renders nothing. So the markup is yours, here
+ * a plain table on theme tokens.
  */
 export default function TanStackDataTable() {
   const [globalFilter, setGlobalFilter] = useState("");
@@ -128,78 +115,79 @@ export default function TanStackDataTable() {
   const rows = table.getRowModel().rows;
 
   return (
-    <Table variant="default" className="w-full max-w-4xl">
-      <TableHeading title="Invoices" description="Sorted, filtered and paged by TanStack Table">
+    <div className="w-full max-w-4xl rounded-[1.75rem] bg-card p-4 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]">
+      <div className="flex flex-wrap items-center justify-between gap-3 px-2 pb-3">
+        <div>
+          <h3 className="text-base font-semibold">Invoices</h3>
+          <p className="text-sm text-muted-foreground">Sorted, filtered and paged by TanStack Table</p>
+        </div>
         <input
           value={globalFilter}
           onChange={(event) => setGlobalFilter(event.target.value)}
           placeholder="Search invoices…"
-          className="h-9 w-56 rounded-md border border-border bg-background px-3 text-sm outline-none placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring"
+          aria-label="Search invoices"
+          className="h-10 w-56 rounded-full bg-[#F7F7F6] px-4 text-sm outline-none placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring dark:bg-background/50"
         />
-      </TableHeading>
+      </div>
 
-      <TableContent>
-        <TableHeader>
-          {table.getHeaderGroups().map((group) => (
-            <TableRow key={group.id} isHeader>
-              {group.headers.map((header) => (
-                <TableHead
-                  key={header.id}
-                  align={header.column.id === "amount" ? "right" : "left"}
-                  sortable={header.column.getCanSort()}
-                  sortDirection={header.column.getIsSorted() || null}
-                  onSort={() => header.column.toggleSorting()}
-                >
-                  {header.isPlaceholder ? null : <table.FlexRender header={header} />}
-                </TableHead>
-              ))}
-            </TableRow>
-          ))}
-        </TableHeader>
+      <div className="overflow-x-auto">
+        <table className="w-full min-w-[32rem] text-sm">
+          <thead>
+            {table.getHeaderGroups().map((group) => (
+              <tr key={group.id}>
+                {group.headers.map((header) => (
+                  <th
+                    key={header.id}
+                    scope="col"
+                    className={`px-3 py-2 text-xs font-medium text-muted-foreground ${header.column.id === "amount" ? "text-right" : "text-left"}`}
+                  >
+                    {header.column.getCanSort() ? (
+                      <button type="button" onClick={() => header.column.toggleSorting()} className="hover:text-foreground">
+                        {header.isPlaceholder ? null : <table.FlexRender header={header} />}
+                        {{ asc: " ↑", desc: " ↓" }[header.column.getIsSorted() as string] ?? ""}
+                      </button>
+                    ) : (
+                      <table.FlexRender header={header} />
+                    )}
+                  </th>
+                ))}
+              </tr>
+            ))}
+          </thead>
+          <tbody>
+            {rows.length === 0 && (
+              <tr>
+                <td colSpan={columns.length} className="px-3 py-10 text-center text-muted-foreground">
+                  No invoices match that search.
+                </td>
+              </tr>
+            )}
+            {rows.map((row) => (
+              <tr key={row.id} className="hover:bg-foreground/[0.04]">
+                {row.getAllCells().map((cell) => (
+                  <td key={cell.id} className={`px-3 py-3 ${cell.column.id === "amount" ? "text-right" : "text-left"}`}>
+                    <table.FlexRender cell={cell} />
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
 
-        <TableBody>
-          {rows.length === 0 && (
-            <TableEmpty colSpan={columns.length}>No invoices match that search.</TableEmpty>
-          )}
-
-          {rows.map((row) => (
-            <TableRow key={row.id}>
-              {row.getAllCells().map((cell) => (
-                <TableCell
-                  key={cell.id}
-                  align={cell.column.id === "amount" ? "right" : "left"}
-                >
-                  <table.FlexRender cell={cell} />
-                </TableCell>
-              ))}
-            </TableRow>
-          ))}
-        </TableBody>
-      </TableContent>
-
-      <div className="flex items-center justify-between gap-3 border-t border-border px-4 py-3">
+      <div className="flex items-center justify-between gap-3 px-2 pt-3">
         <p className="text-sm text-muted-foreground">
           Page {table.state.pagination.pageIndex + 1} of {Math.max(table.getPageCount(), 1)}
         </p>
         <div className="flex gap-2">
-          <Button
-            size="sm"
-            variant="outline"
-            onClick={() => table.previousPage()}
-            disabled={!table.getCanPreviousPage()}
-          >
+          <Button size="sm" variant="outline" onClick={() => table.previousPage()} disabled={!table.getCanPreviousPage()}>
             Previous
           </Button>
-          <Button
-            size="sm"
-            variant="outline"
-            onClick={() => table.nextPage()}
-            disabled={!table.getCanNextPage()}
-          >
+          <Button size="sm" variant="outline" onClick={() => table.nextPage()} disabled={!table.getCanNextPage()}>
             Next
           </Button>
         </div>
       </div>
-    </Table>
+    </div>
   );
 }

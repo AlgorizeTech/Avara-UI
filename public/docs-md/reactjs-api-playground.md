@@ -99,7 +99,7 @@ export default function UsersEndpointDocs() {
 
 **When not to use**
 
-- A static, read-only code sample: use [Custom Code Block](https://avaraui.com/docs/reactjs/custom-code-block)
+- A static, read-only code sample: use [Code Block](https://avaraui.com/docs/reactjs/code-block)
 - Shell commands and install snippets: use [Terminal](https://avaraui.com/docs/reactjs/terminal)
 
 **Agent notes**
@@ -156,7 +156,7 @@ The Response Object — exported as `ApiResponse` (required return type):
 
 ## Works with other components
 
-- [Custom Code Block](https://avaraui.com/docs/reactjs/custom-code-block) for the SDK or request samples shown beside the playground.
+- [Code Block](https://avaraui.com/docs/reactjs/code-block) for the SDK or request samples shown beside the playground.
 - [Terminal](https://avaraui.com/docs/reactjs/terminal) for a cURL equivalent of the request the reader just built.
 - [Tabs](https://avaraui.com/docs/reactjs/vertical-tabs) to switch between languages or endpoints above a playground.
 

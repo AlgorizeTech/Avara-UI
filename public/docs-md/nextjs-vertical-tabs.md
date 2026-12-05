@@ -1236,7 +1236,7 @@ All 8 options as live previews: https://avaraui.com/view/vertical-tabs
 
 ## Works with other components
 
-- Render [Card](https://avaraui.com/docs/nextjs/card), [Form](https://avaraui.com/docs/nextjs/form), or [Data Table](https://avaraui.com/docs/nextjs/data-table) views inside each tab's `content`.
+- Render [Card](https://avaraui.com/docs/nextjs/card), [Form](https://avaraui.com/docs/nextjs/form), or [Table](https://avaraui.com/docs/nextjs/table) views inside each tab's `content`.
 
 ## How do I build vertical tabs in React?
 
@@ -1256,7 +1256,7 @@ Set `defaultActiveId` to the `id` of a tab. If you omit it, the first tab in `ta
 
 ## What can I put inside a tab panel?
 
-Anything you can render as a React node in `content`. Examples include a [Card](https://avaraui.com/docs/nextjs/card), a [Form](https://avaraui.com/docs/nextjs/form) or a [Data Table](https://avaraui.com/docs/nextjs/data-table). Use `className` to set layout and background on the outer wrapper.
+Anything you can render as a React node in `content`. Examples include a [Card](https://avaraui.com/docs/nextjs/card), a [Form](https://avaraui.com/docs/nextjs/form) or a [Table](https://avaraui.com/docs/nextjs/table). Use `className` to set layout and background on the outer wrapper.
 
 ---
 

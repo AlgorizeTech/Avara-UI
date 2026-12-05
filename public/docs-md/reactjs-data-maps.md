@@ -1,14 +1,14 @@
 ---
-title: "Shadcn Data Maps"
-description: "Shadcn Data Maps component. A React-Leaflet choropleth map for geographic data and user distributions, with no external map tiles."
+title: "Shadcn World Map"
+description: "Shadcn World Map component. A React-Leaflet choropleth map for geographic data and user distributions, with no external map tiles."
 url: https://avaraui.com/docs/nextjs/data-maps
 ---
 
-# Shadcn Data Maps
+# Shadcn World Map
 
 A React-Leaflet choropleth world map for geographic data, painted from GeoJSON with no raster tiles.
 
-It has hover tooltips, solid-fill and density-dot variants, flag badges and trend indicators, and it follows your site's light or dark mode. Hover any highlighted country for its data card.
+Countries are shaded on a soft ramp by value, with a legend, an Active / New metric switch, hover cards with trend chips and click-to-pin. It has solid-fill and density-dot variants and follows your site's light or dark mode.
 
 ## Installation
 
@@ -27,25 +27,47 @@ npx shadcn@latest add @avara-ui/data-maps
 
 ## Filled regions
 
-- Pass `dataPoints` as `{ id, name, flag, active, activeTrend }[]` — `id` is the ISO-3 country code the map matches on.
-- `variant="fill"` is the default: it paints each matched country polygon in the accent colour and dims the rest.
+- Pass `dataPoints` as `{ id, name, values, trends }[]` — `id` is the ISO-3 country code, and `values` is keyed by filter id. A country only lights up for the filters it has a value for.
+- `metrics` lists the filters, each with its own `color` and `format` and its own set of countries. Two or more add a filter switch; one is a plain map. Set `showFilter={false}` to hide the switch.
+- `variant="fill"` is the default: it shades each matched country on a ramp of the accent colour, darker for higher values, and leaves the rest a soft grey. Click a country to pin it.
 
 ```tsx
 import {
   DataMaps,
+  type DataMapsMetric,
   type DataPoint,
 } from "@/components/custom/blocks/DataMapsBlock";
 
+const metrics: DataMapsMetric[] = [
+  { id: "customers", label: "Customers", color: "#6366f1", format: (n) => `${n}K customers` },
+  { id: "offices", label: "Offices", color: "#10b981", format: (n) => `${n} people` },
+  { id: "partners", label: "Partners", color: "#f59e0b", format: (n) => `${n} partners` },
+];
+
+// Each country only carries the filters it belongs to.
 const mapData: DataPoint[] = [
-  { id: "CHN", name: "China", flag: "🇨🇳", active: 13.7, activeTrend: "up", new: 0.1, newTrend: "down" },
-  { id: "IND", name: "India", flag: "🇮🇳", active: 8.4, activeTrend: "up", new: 0.3, newTrend: "up" },
-  { id: "USA", name: "United States", flag: "🇺🇸", active: 11.2, activeTrend: "down", new: 0.5, newTrend: "down" },
+  { id: "USA", name: "United States", values: { customers: 38, offices: 420 }, trends: { customers: "up", offices: "up" } },
+  { id: "GBR", name: "United Kingdom", values: { customers: 12, offices: 130 }, trends: { customers: "down", offices: "up" } },
+  { id: "DEU", name: "Germany", values: { customers: 15, offices: 85 }, trends: { customers: "up", offices: "up" } },
+  { id: "FRA", name: "France", values: { customers: 9, partners: 14 }, trends: { customers: "up", partners: "up" } },
+  { id: "CAN", name: "Canada", values: { customers: 7, offices: 25 }, trends: { customers: "up", offices: "up" } },
+  { id: "BRA", name: "Brazil", values: { customers: 11, offices: 55 }, trends: { customers: "up", offices: "down" } },
+  { id: "IND", name: "India", values: { customers: 22, offices: 260 }, trends: { customers: "up", offices: "up" } },
+  { id: "JPN", name: "Japan", values: { customers: 10, offices: 40 }, trends: { customers: "down", offices: "down" } },
+  { id: "AUS", name: "Australia", values: { customers: 6, offices: 30 }, trends: { customers: "up", offices: "up" } },
+  { id: "MEX", name: "Mexico", values: { customers: 5, partners: 11 }, trends: { customers: "up", partners: "up" } },
+  { id: "ESP", name: "Spain", values: { customers: 6, partners: 9 }, trends: { customers: "down", partners: "up" } },
+  { id: "ITA", name: "Italy", values: { customers: 5, partners: 8 }, trends: { customers: "up", partners: "down" } },
+  { id: "ZAF", name: "South Africa", values: { customers: 3, partners: 6 }, trends: { customers: "up", partners: "up" } },
+  { id: "NGA", name: "Nigeria", values: { partners: 4 }, trends: { partners: "up" } },
+  { id: "KOR", name: "South Korea", values: { partners: 12 }, trends: { partners: "up" } },
+  { id: "TUR", name: "Turkey", values: { partners: 5 }, trends: { partners: "down" } },
 ];
 
 export default function AnalyticsDashboard() {
   return (
     <div className="w-full h-[500px]">
-      <DataMaps dataPoints={mapData} variant="fill" zoom={2} center={[30, 0]} />
+      <DataMaps dataPoints={mapData} metrics={metrics} variant="fill" zoom={2} center={[30, 0]} />
     </div>
   );
 }
@@ -58,19 +80,40 @@ export default function AnalyticsDashboard() {
 ```tsx
 import {
   DataMaps,
+  type DataMapsMetric,
   type DataPoint,
 } from "@/components/custom/blocks/DataMapsBlock";
 
+const metrics: DataMapsMetric[] = [
+  { id: "customers", label: "Customers", color: "#6366f1", format: (n) => `${n}K customers` },
+  { id: "offices", label: "Offices", color: "#10b981", format: (n) => `${n} people` },
+  { id: "partners", label: "Partners", color: "#f59e0b", format: (n) => `${n} partners` },
+];
+
+// Each country only carries the filters it belongs to.
 const mapData: DataPoint[] = [
-  { id: "CHN", name: "China", flag: "🇨🇳", active: 13.7, activeTrend: "up", new: 0.1, newTrend: "down" },
-  { id: "IND", name: "India", flag: "🇮🇳", active: 8.4, activeTrend: "up", new: 0.3, newTrend: "up" },
-  { id: "USA", name: "United States", flag: "🇺🇸", active: 11.2, activeTrend: "down", new: 0.5, newTrend: "down" },
+  { id: "USA", name: "United States", values: { customers: 38, offices: 420 }, trends: { customers: "up", offices: "up" } },
+  { id: "GBR", name: "United Kingdom", values: { customers: 12, offices: 130 }, trends: { customers: "down", offices: "up" } },
+  { id: "DEU", name: "Germany", values: { customers: 15, offices: 85 }, trends: { customers: "up", offices: "up" } },
+  { id: "FRA", name: "France", values: { customers: 9, partners: 14 }, trends: { customers: "up", partners: "up" } },
+  { id: "CAN", name: "Canada", values: { customers: 7, offices: 25 }, trends: { customers: "up", offices: "up" } },
+  { id: "BRA", name: "Brazil", values: { customers: 11, offices: 55 }, trends: { customers: "up", offices: "down" } },
+  { id: "IND", name: "India", values: { customers: 22, offices: 260 }, trends: { customers: "up", offices: "up" } },
+  { id: "JPN", name: "Japan", values: { customers: 10, offices: 40 }, trends: { customers: "down", offices: "down" } },
+  { id: "AUS", name: "Australia", values: { customers: 6, offices: 30 }, trends: { customers: "up", offices: "up" } },
+  { id: "MEX", name: "Mexico", values: { customers: 5, partners: 11 }, trends: { customers: "up", partners: "up" } },
+  { id: "ESP", name: "Spain", values: { customers: 6, partners: 9 }, trends: { customers: "down", partners: "up" } },
+  { id: "ITA", name: "Italy", values: { customers: 5, partners: 8 }, trends: { customers: "up", partners: "down" } },
+  { id: "ZAF", name: "South Africa", values: { customers: 3, partners: 6 }, trends: { customers: "up", partners: "up" } },
+  { id: "NGA", name: "Nigeria", values: { partners: 4 }, trends: { partners: "up" } },
+  { id: "KOR", name: "South Korea", values: { partners: 12 }, trends: { partners: "up" } },
+  { id: "TUR", name: "Turkey", values: { partners: 5 }, trends: { partners: "down" } },
 ];
 
 export default function DensityMap() {
   // `dots` places a pulsing marker at each country's centroid instead of
   // filling the polygon — better when the regions are small or crowded.
-  return <DataMaps dataPoints={mapData} variant="dots" zoom={2} center={[30, 0]} />;
+  return <DataMaps dataPoints={mapData} metrics={metrics} variant="dots" zoom={2} center={[30, 0]} />;
 }
 ```
 
@@ -83,13 +126,34 @@ export default function DensityMap() {
 ```tsx
 import {
   DataMaps,
+  type DataMapsMetric,
   type DataPoint,
 } from "@/components/custom/blocks/DataMapsBlock";
 
+const metrics: DataMapsMetric[] = [
+  { id: "customers", label: "Customers", color: "#6366f1", format: (n) => `${n}K customers` },
+  { id: "offices", label: "Offices", color: "#10b981", format: (n) => `${n} people` },
+  { id: "partners", label: "Partners", color: "#f59e0b", format: (n) => `${n} partners` },
+];
+
+// Each country only carries the filters it belongs to.
 const mapData: DataPoint[] = [
-  { id: "CHN", name: "China", flag: "🇨🇳", active: 13.7, activeTrend: "up", new: 0.1, newTrend: "down" },
-  { id: "IND", name: "India", flag: "🇮🇳", active: 8.4, activeTrend: "up", new: 0.3, newTrend: "up" },
-  { id: "USA", name: "United States", flag: "🇺🇸", active: 11.2, activeTrend: "down", new: 0.5, newTrend: "down" },
+  { id: "USA", name: "United States", values: { customers: 38, offices: 420 }, trends: { customers: "up", offices: "up" } },
+  { id: "GBR", name: "United Kingdom", values: { customers: 12, offices: 130 }, trends: { customers: "down", offices: "up" } },
+  { id: "DEU", name: "Germany", values: { customers: 15, offices: 85 }, trends: { customers: "up", offices: "up" } },
+  { id: "FRA", name: "France", values: { customers: 9, partners: 14 }, trends: { customers: "up", partners: "up" } },
+  { id: "CAN", name: "Canada", values: { customers: 7, offices: 25 }, trends: { customers: "up", offices: "up" } },
+  { id: "BRA", name: "Brazil", values: { customers: 11, offices: 55 }, trends: { customers: "up", offices: "down" } },
+  { id: "IND", name: "India", values: { customers: 22, offices: 260 }, trends: { customers: "up", offices: "up" } },
+  { id: "JPN", name: "Japan", values: { customers: 10, offices: 40 }, trends: { customers: "down", offices: "down" } },
+  { id: "AUS", name: "Australia", values: { customers: 6, offices: 30 }, trends: { customers: "up", offices: "up" } },
+  { id: "MEX", name: "Mexico", values: { customers: 5, partners: 11 }, trends: { customers: "up", partners: "up" } },
+  { id: "ESP", name: "Spain", values: { customers: 6, partners: 9 }, trends: { customers: "down", partners: "up" } },
+  { id: "ITA", name: "Italy", values: { customers: 5, partners: 8 }, trends: { customers: "up", partners: "down" } },
+  { id: "ZAF", name: "South Africa", values: { customers: 3, partners: 6 }, trends: { customers: "up", partners: "up" } },
+  { id: "NGA", name: "Nigeria", values: { partners: 4 }, trends: { partners: "up" } },
+  { id: "KOR", name: "South Korea", values: { partners: 12 }, trends: { partners: "up" } },
+  { id: "TUR", name: "Turkey", values: { partners: 5 }, trends: { partners: "down" } },
 ];
 
 export default function ZoomableMap() {
@@ -99,6 +163,7 @@ export default function ZoomableMap() {
   return (
     <DataMaps
       dataPoints={mapData}
+      metrics={metrics}
       variant="fill"
       zoomable
       scrollWheelZoom
@@ -110,9 +175,9 @@ export default function ZoomableMap() {
 }
 ```
 
-## About Shadcn Data Maps
+## About Shadcn World Map
 
-**What it is.** **Shadcn Data Maps** (`DataMaps`, exported from `DataMapsBlock.tsx`) is a React-Leaflet choropleth and density-dot world map that renders country polygons from GeoJSON without raster map tiles.
+**What it is.** **Shadcn World Map** (`DataMaps`, exported from `DataMapsBlock.tsx`) is a React-Leaflet choropleth and density-dot world map that renders country polygons from GeoJSON without raster map tiles.
 
 **How it is built.** `DataMaps` loads Leaflet with a dynamic `import()` after client mount and fetches the country GeoJSON at runtime, but the file also imports `useMap` from `react-leaflet` at the top, which touches `window` when it loads. In Next.js render it from a client-only boundary; a Vite SPA needs nothing extra. It matches ISO-3 country codes from `dataPoints`, and supports `"fill"` polygon shading, `"dots"` pulsing centroid markers, and optional `zoomable` controls.
 
@@ -175,10 +240,11 @@ All 2 options as live previews: https://avaraui.com/view/data-maps
 | --- | --- | --- | --- | --- |
 | `DataMaps` | `dataPoints` | `DataPoint[]` | Required | An array of data point objects to display on the map. See the DataPoint reference below. |
 | `DataMaps` | `variant` | `"fill" \| "dots"` | `"fill"` | The visual style of the map. `fill` colors the entire country polygon, while `dots` places a pulsing dot at the center of the country. |
+| `DataMaps` | `defaultMetric` | `"active" \| "new"` | `"active"` | Which metric shades the countries first. When the data has both `active` and `new`, a switch on the map changes it. |
 | `DataMaps` | `center` | `[number, number]` | `[20, 0]` | The initial latitude and longitude coordinates to center the map on. |
 | `DataMaps` | `zoom` | `number` | `2` | The initial zoom level of the map. When `zoomable` is false, a container narrower than 640px lowers it to `1`, and narrower than 450px to `0`. |
 | `DataMaps` | `highlightColor` | `string` | `var(--primary)` | The default fill color for highlighted countries. |
-| `DataMaps` | `defaultColor` | `string` | `var(--map-default-fill)` | The fill color for non-highlighted countries. The default is a theme-aware mix of `--foreground` and `--muted`. |
+| `DataMaps` | `defaultColor` | `string` | `var(--map-default-fill)` | The fill color for non-highlighted countries. The default is a theme-aware mix of `--foreground` and `--card`. |
 | `DataMaps` | `zoomable` | `boolean` | `false` | Adds the zoom control (bottom right), double-click, touch, box and keyboard zoom. |
 | `DataMaps` | `scrollWheelZoom` | `boolean` | `false` | Also binds the mouse wheel. Only has an effect when `zoomable` is true. |
 | `DataMaps` | `minZoom / maxZoom` | `number` | `1 / 8` | Lowest and highest zoom level the reader can reach. |
@@ -214,11 +280,11 @@ Yes. By default the map fetches `countries.geo.json` from raw.githubusercontent.
 
 ## What does the DataMaps hover card show?
 
-Hovering a country in `dataPoints` shows its `name`, a flag image from flagcdn.com, an `Active:` row when `active` is set and a `New:` row when `new` is set. A green or red arrow follows a value when its trend is `"up"` or `"down"`. The `flag` field is not rendered.
+Hovering a country in `dataPoints` shows its `name`, a round flag from flagcdn.com, and an `Active` and `New` row when those values are set, each with a bar sized against the highest value and a green or red trend chip for `"up"` or `"down"`. Clicking the country pins it in a chip at the top right. The `flag` field is not rendered.
 
 ## How do I color countries individually on DataMaps?
 
-Set `highlightColor` for the shared accent, `defaultColor` for countries without data, and `color` on a single `DataPoint` to override the accent for that country. Any CSS color works, including `var(--primary)`. Hovering any country tints it with its own color or the accent at 70% opacity.
+Set `highlightColor` for the shared accent, `defaultColor` for countries without data, and `color` on a single `DataPoint` to override the accent for that country. Any CSS color works, including `var(--primary)`. Countries with data are shaded from 32% to 100% of the accent by value; a `color` on a point is used as is.
 
 ## How do I make DataMaps zoomable without hijacking page scroll?
 

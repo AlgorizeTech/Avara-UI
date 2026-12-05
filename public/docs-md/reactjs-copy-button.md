@@ -256,7 +256,7 @@ Every other `<button>` attribute (`className`, `disabled`, `onClick`…) is forw
 ## Works with other components
 
 - Embed `CopyField` inside [Dialog](https://avaraui.com/docs/reactjs/dialog) for share-profile or invite-link modals.
-- Use `CopySnippet` for install commands, or place `CopyButton` with `variant="ghost"` inside [Terminal](https://avaraui.com/docs/reactjs/terminal) or [Custom Code Block](https://avaraui.com/docs/reactjs/custom-code-block) headers.
+- Use `CopySnippet` for install commands, or place `CopyButton` with `variant="ghost"` inside [Terminal](https://avaraui.com/docs/reactjs/terminal) or [Code Block](https://avaraui.com/docs/reactjs/code-block) headers.
 - Pair `onCopy` with [Sonner](https://avaraui.com/docs/reactjs/sonner) if you also want a global notification.
 
 ## What happens if the clipboard API is blocked?

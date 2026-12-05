@@ -50,6 +50,19 @@ export default function FilledInput() {
   );
 }`;
 
+export const usageSoft = `import { InputBlock } from "@/components/custom/blocks/InputBlock";
+
+export default function SoftInput() {
+  return (
+    <InputBlock
+      variant="soft"
+      label="Email Address"
+      placeholder="Enter your email..."
+      helperText="We'll never share your data."
+    />
+  );
+}`;
+
 export const usageUnderlined = `import { InputBlock } from "@/components/custom/blocks/InputBlock";
 
 export default function UnderlinedInput() {
@@ -209,6 +222,20 @@ export default function DestinationInput() {
       usage: usageFilled,
     },
     {
+      title: "Soft",
+      propNotes: [
+        {
+          lead: "Use",
+          prop: "variant",
+          value: '"soft"',
+          effect:
+            "for a soft gray well inside a white margin that darkens on focus, the same look as the Date Picker.",
+        },
+      ],
+      props: { variant: "soft" },
+      usage: usageSoft,
+    },
+    {
       title: "Underlined",
       propNotes: [
         {
@@ -289,7 +316,7 @@ export default function DestinationInput() {
 
 ## About Shadcn Input
 
-**What it is.** `InputBlock` is a styled text-field component supporting `default`, `filled`, `underlined`, `glow`, `pill` and `password-strength` variants, plus built-in password visibility toggles and keyboard-navigable autocomplete suggestions.
+**What it is.** `InputBlock` is a styled text-field component supporting `default`, `filled`, `soft`, `underlined`, `glow`, `pill` and `password-strength` variants, plus built-in password visibility toggles and keyboard-navigable autocomplete suggestions.
 
 **How it is built.** Extends native `React.InputHTMLAttributes<HTMLInputElement>` with Tailwind CSS styling and focus and error rings that follow `--primary` or `color`. Suggestions use the ARIA `combobox` and `listbox` roles, and the strength bar has `role="meter"`. It forwards its ref to the `input` and needs only `lucide-react`.
 
@@ -417,7 +444,7 @@ This component extends `React.InputHTMLAttributes<HTMLInputElement>`, meaning yo
           <code>variant</code>
         </td>
         <td>
-          <code>"default" | "filled" | "underlined" | "glow" | "pill" | "password-strength"</code>
+          <code>"default" | "filled" | "soft" | "underlined" | "glow" | "pill" | "password-strength"</code>
         </td>
         <td>
           <code>"default"</code>

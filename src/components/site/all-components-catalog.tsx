@@ -95,10 +95,9 @@ const COMPONENT_META: Record<
 	"conversation-timeline": { countText: "Chat Minimap Rail", illustrationType: "conversation-timeline" },
 	"copy-button": { countText: "Clipboard Confirm", illustrationType: "copy-button" },
 	counter: { countText: "Animated Numbers", illustrationType: "counter" },
-	"custom-code-block": { countText: "Code Highlighter", illustrationType: "code-block" },
-	"data-grid": { countText: "Advanced Grid", illustrationType: "data-grid" },
+	"code-block": { countText: "Code Highlighter", illustrationType: "code-block" },
+	"data-grid": { countText: "Editable Grid", illustrationType: "data-grid" },
 	"data-maps": { countText: "Vector Map Analytics", illustrationType: "data-maps" },
-	"data-table": { countText: "Sortable Table", illustrationType: "data-table" },
 	"date-picker": { countText: "Calendar Input", illustrationType: "date-picker" },
 	dialog: { countText: "Modal Dialog", illustrationType: "dialog" },
 	drawer: { countText: "Slideover Sheet", illustrationType: "drawer" },
@@ -160,7 +159,7 @@ const COMPONENT_META: Record<
 	"animated-number": { countText: "Count-up", illustrationType: "counter" },
 	"chat-bubble": { countText: "Spring Motion Feed", illustrationType: "chat-bubble" },
 	"design-components-folder": { countText: "Animated File Deck", illustrationType: "design-components-folder" },
-	"cursor-animation": { countText: "10 Fluid Variants", illustrationType: "cursor-animation" },
+	"cursor-animation": { countText: "5 Soft Variants", illustrationType: "cursor-animation" },
 	dock: { countText: "macOS Magnification", illustrationType: "dock" },
 	"file-upload": { countText: "Drag & Drop Motion", illustrationType: "file-upload" },
 	"floating-contact-button": { countText: "Animated Action", illustrationType: "floating-contact" },
@@ -970,7 +969,7 @@ function MiniatureIllustration({
 								Custom Cursor
 							</div>
 							<div className="text-[5.5px] text-muted-foreground font-semibold">
-								10 Motion Styles
+								5 Cursor Styles
 							</div>
 						</div>
 
@@ -1760,99 +1759,6 @@ function MiniatureIllustration({
 							<span>#02</span>
 							<span>Sarah</span>
 							<span className="text-sky-500 font-semibold">User</span>
-						</div>
-					</div>
-				)}
-
-				{type === "data-table" && (
-					<div className="w-full p-1.5 rounded-xl bg-card border border-border/80 space-y-1 my-auto text-[6px]">
-						{/* Table Toolbar Header */}
-						<div className="flex justify-between items-center border-b border-border/40 pb-1 px-0.5">
-							<div className="flex items-center gap-1">
-								<span className="font-extrabold text-foreground text-[6.5px]">
-									Invoices
-								</span>
-								<span className="px-1 py-0.2 rounded bg-primary/10 text-primary font-mono text-[5px]">
-									128 total
-								</span>
-							</div>
-							<div className="px-1.5 py-0.5 pb-0.25 rounded bg-muted text-muted-foreground font-mono text-[5px] flex items-center gap-0.5">
-								<span>Filter</span>
-								<span className="text-[4.5px]">▼</span>
-							</div>
-						</div>
-
-						{/* Table Column Headers */}
-						<div className="grid grid-cols-12 gap-1 font-extrabold text-muted-foreground border-b border-border/40 pb-0.5 px-0.5 text-[5.5px]">
-							<span className="col-span-1 text-center">☐</span>
-							<span className="col-span-4">Customer</span>
-							<span className="col-span-3">Status</span>
-							<span className="col-span-4 text-right">Amount</span>
-						</div>
-
-						{/* Table Rows */}
-						<div className="space-y-0.5 text-[5.5px]">
-							<div className="grid grid-cols-12 gap-1 items-center bg-primary/5 pb-0 p-0.25 rounded border border-primary/20">
-								<span className="col-span-1 text-center text-primary font-semibold">
-									☑
-								</span>
-								<span className="col-span-4 font-semibold text-foreground truncate">
-									Alex Rivers
-								</span>
-								<span className="col-span-3">
-									<span className="px-1 py-0.2 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-extrabold text-[5px]">
-										Paid
-									</span>
-								</span>
-								<span className="col-span-4 text-right font-extrabold text-foreground">
-									$1,250.00
-								</span>
-							</div>
-
-							<div className="grid grid-cols-12 gap-1 items-center p-0.5 border-b border-border/20">
-								<span className="col-span-1 text-center text-muted-foreground/60">
-									☐
-								</span>
-								<span className="col-span-4 font-medium text-foreground truncate">
-									Sarah Chen
-								</span>
-								<span className="col-span-3">
-									<span className="px-1 py-0.2 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 font-extrabold text-[5px]">
-										Pending
-									</span>
-								</span>
-								<span className="col-span-4 text-right font-semibold text-foreground">
-									$420.00
-								</span>
-							</div>
-
-							{/* <div className="grid grid-cols-12 gap-1 items-center p-0.5">
-								<span className="col-span-1 text-center text-muted-foreground/60">
-									☐
-								</span>
-								<span className="col-span-4 font-medium text-foreground truncate">
-									TechCorp Inc
-								</span>
-								<span className="col-span-3">
-									<span className="px-1 py-0.2 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-extrabold text-[5px]">
-										Paid
-									</span>
-								</span>
-								<span className="col-span-4 text-right font-semibold text-foreground">
-									$3,890.00
-								</span>
-							</div> */}
-						</div>
-
-						{/* Table Footer Pagination */}
-						<div className="flex justify-between items-center px-0.5 text-[5px] text-muted-foreground font-medium">
-							<span>Page 1 of 12</span>
-							<div className="flex gap-0.5 font-semibold">
-								<span className="px-1 py-0.2 rounded bg-muted">‹ Prev</span>
-								<span className="px-1 py-0.2 rounded bg-muted text-foreground">
-									Next ›
-								</span>
-							</div>
 						</div>
 					</div>
 				)}

@@ -13,11 +13,11 @@ Each name below is a docs page slug. Its summary, install command and Markdown a
 
 - **Layout & Containers** (components): `accordion`, `collapsible`, `glass-panel`, `item`, `magic-bento`, `masonry-grid`, `mobile-mockup`, `resizable`, `scroll-area`
 - **More Components** (components): `action-buttons`, `brand-bridge`, `designs-toolkit`, `falling-tags`, `guest-morph`, `range-slider`, `live-pulse-pill`, `modern-scroll-stack`, `profile-card`, `radio-button`, `ribbon-drift`, `voice-note`
-- **Charts, Maps & Graphs** (components): `agent-graph`, `chart`, `data-maps`, `flowchart`, `infrastructure-topology`, `fleet-tracker`, `network-graph`, `user-graph`
+- **Charts, Maps & Graphs** (components): `agent-graph`, `chart`, `flowchart`, `infrastructure-topology`, `fleet-tracker`, `network-graph`, `user-graph`, `data-maps`
 - **Apps & Messaging** (components): `ai-chat`, `cart`, `chat`, `chat-bubble`, `email`, `piano`
 - **Overlays & Feedback** (components): `alert`, `dialog`, `drawer`, `loader`, `modal`, `popover`, `progress`, `skeleton`, `sonner`, `toast`, `tooltip`
 - **Text & Effects** (components): `animated-list`, `animated-number`, `animated-typography`, `apple-select`, `circular-text`, `cursor-animation`, `heart-signal`, `particle-canvas`, `selection-frame`, `text-animation`
-- **Data Display** (components): `animated-timeline`, `api-playground`, `avatar-stack`, `counter`, `custom-code-block`, `data-grid`, `data-table`, `invoice`, `qr-code-generator`, `radial-orbital-timeline`, `split-flap`, `table`, `tech-stack`, `terminal`, `timeline`
+- **Data Display** (components): `animated-timeline`, `api-playground`, `avatar-stack`, `code-block`, `counter`, `data-grid`, `invoice`, `qr-code-generator`, `radial-orbital-timeline`, `split-flap`, `table`, `tech-stack`, `terminal`, `timeline`
 - **Media & Carousels** (components): `audio-player`, `carousel`, `flow-gallery`, `gallery`, `image-compare`, `image-wall`, `marquee`, `video-accordion`, `video-player`
 - **Cards & Stacks** (components): `book-flip`, `card`, `card-stack`, `design-components-folder`, `draggable-card-list`, `folder`, `kanban-board`, `memories-card`, `scroll-split-cards`, `scroll-stack`, `secure-envelope`, `tilted-card`, `wallet`
 - **Forms & Inputs** (components): `booking-card`, `calendar`, `cash-calendar`, `color-picker`, `date-picker`, `file-upload`, `form`, `star-rating`, `input`, `otp-input`, `date-range-picker`, `select`, `split-scroll-stepper`, `split-stepper`, `stepper`, `wizard`

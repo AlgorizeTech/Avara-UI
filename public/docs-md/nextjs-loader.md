@@ -188,7 +188,7 @@ All 5 options as live previews: https://avaraui.com/view/loader
 
 ## Works with other components
 
-- Pair `LoaderBlock` with [Button](https://avaraui.com/docs/nextjs/button), [Dialog](https://avaraui.com/docs/nextjs/dialog), or [Data Table](https://avaraui.com/docs/nextjs/data-table) loading overlays.
+- Pair `LoaderBlock` with [Button](https://avaraui.com/docs/nextjs/button), [Dialog](https://avaraui.com/docs/nextjs/dialog), or [Table](https://avaraui.com/docs/nextjs/table) loading overlays.
 - Use [Skeleton](https://avaraui.com/docs/nextjs/skeleton) instead when you want to preserve card/list layout geometry while data loads.
 - Switch to [Progress](https://avaraui.com/docs/nextjs/progress) once you know how far along the task is.
 

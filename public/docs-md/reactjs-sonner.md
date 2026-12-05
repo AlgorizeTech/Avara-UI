@@ -353,7 +353,7 @@ export default function PositionDemo() {
 
 ## Works with other components
 
-- Pair `toast()` with [Copy Button](https://avaraui.com/docs/reactjs/copy-button), [Data Table](https://avaraui.com/docs/reactjs/data-table) batch actions, or [Dialog](https://avaraui.com/docs/reactjs/dialog) submissions.
+- Pair `toast()` with [Copy Button](https://avaraui.com/docs/reactjs/copy-button), [Table](https://avaraui.com/docs/reactjs/table) batch actions, or [Dialog](https://avaraui.com/docs/reactjs/dialog) submissions.
 - Use [Alert](https://avaraui.com/docs/reactjs/alert) instead when a message should remain inline on the page.
 - Switch to [Toast](https://avaraui.com/docs/reactjs/toast) if you want `glow` or `glass` toast variants.
 

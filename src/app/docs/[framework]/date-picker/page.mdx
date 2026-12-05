@@ -8,76 +8,22 @@ import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 
 # Shadcn Date Picker
 
-A Date Picker (`DatePickerBlock`) with inline calendar and dropdown modes, month/year jump navigation, disabled past dates, and optional time columns.
+A soft, animated date field: pick a day from a popover calendar with a month and year jump and an optional time row.
 
 export const usageDefault = `"use client";
 
 import { useState } from "react";
 import { DatePickerBlock } from "@/components/custom/blocks/DatePickerBlock";
 
-export default function LaunchDatePicker() {
+export default function LaunchDate() {
   const [date, setDate] = useState<Date | null>(null);
 
   return (
     <DatePickerBlock
       value={date}
       onChange={setDate}
-      label="Launch Date"
-      placeholder="Select a date"
-      helperText="Choose the date for your next launch."
-    />
-  );
-}`;
-
-export const usageError = `"use client";
-
-import { useState } from "react";
-import { DatePickerBlock } from "@/components/custom/blocks/DatePickerBlock";
-
-export default function ValidatedDatePicker() {
-  const [date, setDate] = useState<Date | null>(null);
-
-  const isPast = (d: Date | null) => {
-    if (!d) return true;
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    const target = new Date(d);
-    target.setHours(0, 0, 0, 0);
-    return target.getTime() < today.getTime();
-  };
-
-  const hasError = isPast(date);
-
-  return (
-    <DatePickerBlock
-      value={date}
-      onChange={setDate}
-      label="Launch Date"
-      placeholder="Select a date"
-      helperText={!hasError ? "Valid launch date selected." : undefined}
-      error={hasError ? "Please select a valid date in the future." : undefined}
-    />
-  );
-}`;
-
-export const usageDisablePast = `"use client";
-
-import { useState } from "react";
-import { DatePickerBlock } from "@/components/custom/blocks/DatePickerBlock";
-
-export default function FutureOnlyPicker() {
-  const [date, setDate] = useState<Date | null>(null);
-
-  // Every day before today is greyed out and cannot be clicked.
-  // Use minDate / maxDate for an arbitrary window instead.
-  return (
-    <DatePickerBlock
-      value={date}
-      onChange={setDate}
-      disablePast
-      label="Launch Date"
-      placeholder="Select a date"
-      helperText="Only today and future dates can be picked."
+      label="Launch date"
+      helperText="Choose the day your next release goes live."
     />
   );
 }`;
@@ -87,43 +33,53 @@ export const usageTime = `"use client";
 import { useState } from "react";
 import { DatePickerBlock } from "@/components/custom/blocks/DatePickerBlock";
 
-export default function DateTimePicker() {
+export default function LaunchDateTime() {
   const [date, setDate] = useState<Date | null>(null);
 
-  // showTime adds hour / minute / AM-PM columns — to the right of the
-  // calendar when the viewport has room, under it otherwise. Picking a
-  // day keeps the popover open until Done, and the Date you receive carries
-  // the time. Pair it with disablePast to also block times that have passed
-  // today.
   return (
     <DatePickerBlock
       value={date}
       onChange={setDate}
       showTime
-      minuteStep={5}
-      timeFormat="12h"
       disablePast
-      label="Launch Date"
-      placeholder="Select date & time"
-      helperText="Pick a day, then set the time and hit Done."
+      label="Launch date and time"
+      helperText="Pick a day, set the time, then press Done."
     />
   );
 }`;
 
-export const usageCalendar = `"use client";
+export const usageInline = `"use client";
 
 import { useState } from "react";
 import { DatePickerBlock } from "@/components/custom/blocks/DatePickerBlock";
 
-export default function InlineCalendarDatePicker() {
+export default function InlineCalendar() {
   const [date, setDate] = useState<Date | null>(() => new Date());
 
   return (
     <DatePickerBlock
-      variant="calendar"
       value={date}
       onChange={setDate}
-      color="primary"
+      inline
+      label="Pick a day"
+    />
+  );
+}`;
+
+export const usageError = `"use client";
+
+import { useState } from "react";
+import { DatePickerBlock } from "@/components/custom/blocks/DatePickerBlock";
+
+export default function RequiredDate() {
+  const [date, setDate] = useState<Date | null>(null);
+
+  return (
+    <DatePickerBlock
+      value={date}
+      onChange={setDate}
+      label="Launch date"
+      error={!date ? "Please choose a launch date." : undefined}
     />
   );
 }`;
@@ -131,49 +87,53 @@ export default function InlineCalendarDatePicker() {
 <ExampleShowcase
   headingLevel={2}
   name="date-picker"
-  colorControl
   columns={1}
-  minHeight={360}
+  minHeight={488}
+  align="top"
   installation={<Installation name="date-picker" usage="below" />}
   examples={[
     {
-      title: "Inline Calendar",
-      description: "Compact inline single-month calendar card for direct date selection.",
+      title: "Inline",
+      description: "The calendar drawn on the page, with a month and year jump that scrolls.",
       propNotes: [
         {
           lead: "Set",
-          prop: "variant",
-          value: '"calendar"',
-          effect:
-            "renders the calendar inline inside a bordered card with a live selected-date footer and Reset action instead of a dropdown trigger.",
+          prop: "inline",
+          effect: "to draw the calendar on the page instead of in a popover.",
         },
       ],
-      props: { variant: "calendar" },
-      usage: usageCalendar,
+      minHeight: 400,
+      align: "center",
+      ground: "stone",
+      props: { inline: true, label: "Pick a day" },
+      usage: usageInline,
       code: extractCode("src/components/custom/blocks/DatePickerBlock.tsx"),
     },
     {
       title: "Date picker",
+      description: "A pill field at the top; the calendar opens below it, or on the side with most room.",
       propNotes: [
         {
           lead: "Control it with",
           prop: "value",
-          effect:
-            "and `onChange` — both work with a plain `Date | null`.",
-        },
-        {
-          prop: "placeholder",
-          effect:
-            "is the trigger text while nothing is selected, defaulting to `Pick a date`.",
-        },
-        {
-          prop: "label",
-          effect:
-            "renders a bold label above the input and `helperText` a subtle line below it.",
+          effect: "and `onChange`, a plain `Date | null`. Leave `value` out and it keeps its own state.",
         },
       ],
-      props: { variant: "default", inputSize: "md" },
+      props: { label: "Launch date", helperText: "Choose the day your next release goes live." },
       usage: usageDefault,
+    },
+    {
+      title: "Date and time",
+      propNotes: [
+        {
+          lead: "Set",
+          prop: "showTime",
+          effect: "to unfold a time rail beside the calendar once a day is picked (under it on a phone). The popover stays open until Done.",
+        },
+      ],
+      minHeight: 488,
+      props: { showTime: true, disablePast: true, label: "Launch date and time", helperText: "Pick a day, set the time, then press Done." },
+      usage: usageTime,
     },
     {
       title: "Error",
@@ -181,57 +141,22 @@ export default function InlineCalendarDatePicker() {
         {
           lead: "Pass",
           prop: "error",
-          effect:
-            "to turn the trigger red, add an alert icon and replace `helperText` with your message.",
+          effect: "to ring the field in red and replace the helper text.",
         },
       ],
-      props: { showError: true },
+      props: { label: "Launch date", error: "Please choose a launch date." },
       usage: usageError,
-    },
-    {
-      title: "Disable past dates",
-      propNotes: [
-        {
-          lead: "Set",
-          prop: "disablePast",
-          effect:
-            "to grey out every day before today. `minDate` and `maxDate` bound the calendar to any window; when both a lower bound and `disablePast` are given, the later one wins.",
-        },
-      ],
-      props: { disablePast: true },
-      usage: usageDisablePast,
-    },
-    {
-      title: "Date & time",
-      description: "Pick a day, then scroll the columns — Done closes the popover. The columns sit to the right of the calendar when the viewport has room, and under it otherwise.",
-      propNotes: [
-        {
-          lead: "Set",
-          prop: "showTime",
-          effect:
-            "to add hour / minute / AM-PM columns under the calendar; the selected `Date` carries the time and the trigger shows it. `timeFormat` switches to a 24-hour clock and `minuteStep` sets the granularity.",
-        },
-        {
-          lead: "With",
-          prop: "disablePast",
-          effect:
-            "as well, times that have already passed today are disabled too, and landing on today snaps the time forward to now.",
-        },
-      ],
-      minHeight: 480,
-      props: { showTime: true, disablePast: true },
-      usage: usageTime,
     },
   ]}
 />
 
 ## About Shadcn Date Picker
 
-**What it is.** `DatePickerBlock` is a single-date and date-time selector with a popover trigger or inline `variant="calendar"` card, built-in month/year jump view, `disablePast`/`minDate`/`maxDate` bounds, and optional `showTime` hour/minute columns.
+**What it is.** `DatePickerBlock` selects one date, or a date and time. The field is a soft pill; the calendar blurs in beside it with a month and year jump and a sliding highlight on the chosen day.
 
-**How it is built.** Native JavaScript `Date` math and `Intl.DateTimeFormat`, so no date library is needed; the only npm dependency is `lucide-react` for icons. The month grid sits in a fixed-height stage, so the card does not resize between 5- and 6-week months, and panels unfold on a spring that switches off under `prefers-reduced-motion`.
+**How it is built.** Native `Date` and `Intl.DateTimeFormat`, so no date library. The popover opens below, above or beside the field, wherever there is room, and every part has a keyboard path. Motion switches off under `prefers-reduced-motion`.
 
-**When to use it.** Use `DatePickerBlock` for single dates or date+time selection. For start-to-end date spans or priced booking calendars, use <DocLink to="date-range-picker">Date Range Picker</DocLink>.
+**When to use it.** Use it for a single date or date and time. For a start and end, use <DocLink to="date-range-picker">Date Range Picker</DocLink>.
 
 ## For AI agents
 
@@ -239,18 +164,19 @@ export default function InlineCalendarDatePicker() {
 
 **When to use**
 
-- Single date or date-and-time form fields (`value: Date | null`, `onChange`)
-- Inline single-month selection cards (`variant="calendar"`)
+- A single date or date-and-time form field (`value: Date | null`, `onChange`)
+- An always-visible month calendar for choosing one day (`inline`)
 
 **When not to use**
 
-- Start-to-end date ranges or priced hotel/flight calendars — use <DocLink to="date-range-picker">Date Range Picker</DocLink>
-- Full event scheduling dashboards — use <DocLink to="calendar">Calendar</DocLink>
+- A start and end date or priced booking calendar: use <DocLink to="date-range-picker">Date Range Picker</DocLink>
+- A full event schedule: use <DocLink to="calendar">Calendar</DocLink>
 
 **Agent notes**
 
 - Named export: `import { DatePickerBlock } from "@/components/custom/blocks/DatePickerBlock"`
-- Pass `showTime` for hour/minute/AM-PM columns (`timeFormat` for 24h, `minuteStep` for granularity); with `disablePast`, today's past times are also disabled
+- Controlled with `value` and `onChange`, or uncontrolled when `value` is omitted
+- The old `variant`, `color` and `inputSize` props are gone; colours follow the theme tokens
 
 </AgentBrief>
 
@@ -259,192 +185,26 @@ export default function InlineCalendarDatePicker() {
 <div className="overflow-x-auto">
   <table>
     <thead>
-      <tr>
-        <th>Prop</th>
-        <th>Type</th>
-        <th>Default</th>
-        <th>Description</th>
-      </tr>
+      <tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr>
     </thead>
     <tbody>
-      <tr>
-        <td>
-          <code>value</code>
-        </td>
-        <td>
-          <code>Date | null</code>
-        </td>
-        <td>
-          <code>undefined</code>
-        </td>
-        <td>The currently selected JavaScript Date object.</td>
-      </tr>
-      <tr>
-        <td>
-          <code>onChange</code>
-        </td>
-        <td>
-          <code>(val: Date) =&gt; void</code>
-        </td>
-        <td>
-          <code>undefined</code>
-        </td>
-        <td>
-          Callback function fired when a user selects a date from the calendar.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>placeholder</code>
-        </td>
-        <td>
-          <code>string</code>
-        </td>
-        <td>
-          <code>"Pick a date"</code>
-        </td>
-        <td>
-          Text displayed inside the trigger button when no date is selected.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>inputSize</code>
-        </td>
-        <td>
-          <code>"sm" | "md" | "lg"</code>
-        </td>
-        <td>
-          <code>"md"</code>
-        </td>
-        <td>
-          Uniformly scales the padding, text size, and icon size of the trigger
-          button.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>variant</code>
-        </td>
-        <td>
-          <code>"default" | "filled" | "underlined" | "glow" | "calendar" | "well"</code>
-        </td>
-        <td>
-          <code>"default"</code>
-        </td>
-        <td>
-          Determines the visual styling of the borders, background, and focus
-          rings. <code>"well"</code> is a borderless soft-gray pill with a matching popover.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>color</code>
-        </td>
-        <td>
-          <code>"primary" | "indigo" | "rose" | "emerald" | "zinc" | string</code>
-        </td>
-        <td>
-          <code>"primary"</code>
-        </td>
-        <td>
-          Applies the global color theme to the focus ring, glow shadow, and the
-          selected date bubble in the calendar. Accepts valid hex codes.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>label</code>
-        </td>
-        <td>
-          <code>string</code>
-        </td>
-        <td>
-          <code>undefined</code>
-        </td>
-        <td>Renders a bold, accessible label directly above the input.</td>
-      </tr>
-      <tr>
-        <td>
-          <code>helperText</code>
-        </td>
-        <td>
-          <code>string</code>
-        </td>
-        <td>
-          <code>undefined</code>
-        </td>
-        <td>Subtle instructional text rendered below the input.</td>
-      </tr>
-      <tr>
-        <td>
-          <code>error</code>
-        </td>
-        <td>
-          <code>string</code>
-        </td>
-        <td>
-          <code>undefined</code>
-        </td>
-        <td>
-          If provided, turns the input red, adds an alert icon, and replaces the
-          helper text with the error message.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>disabled</code>
-        </td>
-        <td>
-          <code>boolean</code>
-        </td>
-        <td>
-          <code>false</code>
-        </td>
-        <td>Disables interactions and applies a faded, read-only style.</td>
-      </tr>
-      <tr>
-        <td><code>disablePast</code></td>
-        <td><code>boolean</code></td>
-        <td><code>false</code></td>
-        <td>Greys out every day before today so it cannot be picked. With <code>showTime</code>, times already passed today are disabled as well.</td>
-      </tr>
-      <tr>
-        <td><code>minDate</code></td>
-        <td><code>Date</code></td>
-        <td><code>undefined</code></td>
-        <td>Earliest selectable day (inclusive). Combined with <code>disablePast</code>, the later bound wins.</td>
-      </tr>
-      <tr>
-        <td><code>maxDate</code></td>
-        <td><code>Date</code></td>
-        <td><code>undefined</code></td>
-        <td>Latest selectable day (inclusive).</td>
-      </tr>
-      <tr>
-        <td><code>weekStartsOn</code></td>
-        <td><code>0 | 1</code></td>
-        <td><code>1</code></td>
-        <td>First day of the week: <code>1</code> for Monday, <code>0</code> for Sunday.</td>
-      </tr>
-      <tr>
-        <td><code>showTime</code></td>
-        <td><code>boolean</code></td>
-        <td><code>false</code></td>
-        <td>Adds hour / minute (and AM-PM) columns — to the right of the calendar when the viewport has room (the popover widens to 30rem), under it otherwise. The popover also flips to hang from the trigger's right edge when that is the side with space. Picking a day keeps the popover open until <strong>Done</strong>, and <code>value</code> carries the chosen time.</td>
-      </tr>
-      <tr>
-        <td><code>timeFormat</code></td>
-        <td><code>"12h" | "24h"</code></td>
-        <td><code>"12h"</code></td>
-        <td>12-hour clock with an AM / PM column, or a 24-hour one.</td>
-      </tr>
-      <tr>
-        <td><code>minuteStep</code></td>
-        <td><code>number</code></td>
-        <td><code>5</code></td>
-        <td>Minute granularity of the time columns.</td>
-      </tr>
+      <tr><td><code>value</code></td><td><code>Date | null</code></td><td><code>undefined</code></td><td>The selected date. Omit it and the picker keeps its own state.</td></tr>
+      <tr><td><code>onChange</code></td><td><code>(date: Date) =&gt; void</code></td><td><code>undefined</code></td><td>Fires when a day or the time changes.</td></tr>
+      <tr><td><code>placeholder</code></td><td><code>string</code></td><td><code>"Pick a date"</code></td><td>Field text while nothing is selected.</td></tr>
+      <tr><td><code>label</code></td><td><code>string</code></td><td><code>undefined</code></td><td>Label above the field.</td></tr>
+      <tr><td><code>helperText</code></td><td><code>string</code></td><td><code>undefined</code></td><td>Hint below the field.</td></tr>
+      <tr><td><code>error</code></td><td><code>string</code></td><td><code>undefined</code></td><td>Rings the field in red and replaces the helper text.</td></tr>
+      <tr><td><code>disabled</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Fades the field and blocks interaction.</td></tr>
+      <tr><td><code>disablePast</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Greys out every day before today.</td></tr>
+      <tr><td><code>minDate</code></td><td><code>Date</code></td><td><code>undefined</code></td><td>Earliest selectable day. With <code>disablePast</code>, the later one wins.</td></tr>
+      <tr><td><code>maxDate</code></td><td><code>Date</code></td><td><code>undefined</code></td><td>Latest selectable day.</td></tr>
+      <tr><td><code>weekStartsOn</code></td><td><code>0 | 1</code></td><td><code>1</code></td><td>First day of the week: <code>1</code> Monday, <code>0</code> Sunday.</td></tr>
+      <tr><td><code>showTime</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Unfolds a time rail (hour, minute, AM / PM) beside the calendar after a day is picked, with a Done button.</td></tr>
+      <tr><td><code>timeFormat</code></td><td><code>"12h" | "24h"</code></td><td><code>"12h"</code></td><td>12-hour clock with AM / PM, or 24-hour.</td></tr>
+      <tr><td><code>minuteStep</code></td><td><code>number</code></td><td><code>5</code></td><td>Minute granularity of the stepper.</td></tr>
+      <tr><td><code>inline</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Draws the calendar on the page instead of in a popover.</td></tr>
+      <tr><td><code>locale</code></td><td><code>string</code></td><td><code>"en-US"</code></td><td>Locale for month, weekday and date names.</td></tr>
+      <tr><td><code>className</code></td><td><code>string</code></td><td><code>undefined</code></td><td>Extra classes on the outer wrapper.</td></tr>
     </tbody>
   </table>
 </div>
@@ -456,27 +216,27 @@ export default function InlineCalendarDatePicker() {
 
 ## How do I enable time selection alongside the calendar?
 
-Pass `showTime` to `DatePickerBlock`. After a day is picked, hour and minute columns unfold beside the calendar, or under it on narrow screens, and the popover stays open until **Done**. The `Date` in `value` carries the time; `timeFormat="24h"` and `minuteStep` adjust the clock.
+Pass `showTime`. Once a day is picked, a time rail unfolds beside the calendar (under it on a phone) with hour and minute steppers and an AM / PM switch, and the popover stays open until **Done**. The `Date` in `value` carries the time; `timeFormat="24h"` and `minuteStep` adjust the clock.
 
 ## How do I block past dates or limit `DatePickerBlock` to a date window?
 
-Use `disablePast` to grey out every day before today, or `minDate` and `maxDate` for an inclusive window. You can combine `disablePast` with `minDate`; the later lower bound wins. Disabled days cannot be selected, and with `showTime` the times already passed today are disabled too.
+Use `disablePast` to grey out every day before today, or `minDate` and `maxDate` for an inclusive window. With both `disablePast` and `minDate`, the later bound wins. Disabled days stay focusable but cannot be selected.
 
 ## Can `DatePickerBlock` start the week on Sunday?
 
-Yes. Pass `weekStartsOn={0}` for a Sunday-first grid; the default is `1`, which starts on Monday. The setting only changes the column order and leading days of each month, and it applies to every variant, including the inline `variant="calendar"` card.
+Yes. Pass `weekStartsOn={0}`; the default is `1`, Monday. It applies to the popover and to `inline`.
 
 ## Does `DatePickerBlock` need date-fns or another date library?
 
-No. It does its calendar math with the native `Date` object and formats with `Intl.DateTimeFormat` in `en-US`. The only npm dependency is `lucide-react`, and the file has no `next/*` imports, so it installs the same way in Next.js and Vite projects. `onChange` hands you a plain `Date`.
+No. It uses the native `Date` and `Intl.DateTimeFormat`, formatted in `locale` (`en-US` by default). It has no `next/*` imports, so it installs the same way in Next.js and Vite. `onChange` hands you a plain `Date`.
 
-## How do I change the accent colour of the date picker?
+## How do I change the colour of the date picker?
 
-Set `color` to `"primary"` (the default, following your theme token), `"indigo"`, `"rose"`, `"emerald"`, `"zinc"`, or a hex string such as `"#0ea5e9"`. It tints the focus ring, the selected day and the **Done** button. `variant` and `inputSize` control the trigger's look and size.
+It follows your theme tokens: the selected day and **Done** use `primary`, the field and tray use `card` and the soft well grey. Change them in your theme, or pick a preset on the Themes page.
 
 ## Is `DatePickerBlock` accessible to keyboard and screen-reader users?
 
-The trigger is a native `button`, each day is a `button` with a full-date `aria-label` and `aria-pressed`, and the month arrows are labelled. A closed popover is `inert`, so it leaves the tab order. It closes on an outside click or **Done**, not on Escape. Animations become instant under `prefers-reduced-motion`.
+The field is a native `button` with `aria-expanded`. In the calendar, arrow keys move by day and week, Home and End jump to the week's edges, and Page Up and Page Down change month (with Shift, year). Escape closes and returns focus to the field. Each day has a full-date `aria-label`. Motion becomes instant under `prefers-reduced-motion`.
 
 <DocsJsonLd slug="date-picker" />
 <FaqJsonLd slug="date-picker" />

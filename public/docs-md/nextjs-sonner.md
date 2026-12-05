@@ -367,7 +367,7 @@ export default function PositionDemo() {
 
 ## Works with other components
 
-- Pair `toast()` with [Copy Button](https://avaraui.com/docs/nextjs/copy-button), [Data Table](https://avaraui.com/docs/nextjs/data-table) batch actions, or [Dialog](https://avaraui.com/docs/nextjs/dialog) submissions.
+- Pair `toast()` with [Copy Button](https://avaraui.com/docs/nextjs/copy-button), [Table](https://avaraui.com/docs/nextjs/table) batch actions, or [Dialog](https://avaraui.com/docs/nextjs/dialog) submissions.
 - Use [Alert](https://avaraui.com/docs/nextjs/alert) instead when a message should remain inline on the page.
 - Switch to [Toast](https://avaraui.com/docs/nextjs/toast) if you want `glow` or `glass` toast variants.
 

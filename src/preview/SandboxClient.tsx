@@ -3,6 +3,7 @@
 import { Suspense, useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { previewTokens } from "@/lib/theme-accent";
+import { SANDBOX_ALIGN_CLASS, type SandboxAlign } from "@/components/site/sandbox-align";
 import { SandboxErrorBoundary } from "./SandboxErrorBoundary";
 import { sandboxRegistry } from "./registry";
 
@@ -54,10 +55,16 @@ export function SandboxClient({ name }: { name: string }) {
   // entrance plays again without loading this document a second time.
   const [replay, setReplay] = useState(0);
 
+  // Vertical placement, from `?align=`; centred unless the example asks.
+  const [align, setAlign] = useState<SandboxAlign>("center");
+
   useEffect(() => {
     try {
-      const raw = new URLSearchParams(window.location.search).get("accent");
+      const query = new URLSearchParams(window.location.search);
+      const raw = query.get("accent");
       if (raw) setAccent(raw);
+      const alignRaw = query.get("align");
+      if (alignRaw === "top" || alignRaw === "bottom") setAlign(alignRaw);
     } catch {
       // Malformed URL — the live sandbox:accent message will set it anyway.
     }
@@ -313,14 +320,16 @@ export function SandboxClient({ name }: { name: string }) {
     <div
       className={cn(
         "w-full flex flex-col",
-        isZeroPadded ? "min-h-0 justify-start items-start" : "min-h-screen justify-center items-center",
+        isZeroPadded ? "min-h-0 justify-start items-start" : ["min-h-screen items-center", SANDBOX_ALIGN_CLASS[align]],
       )}
     >
       <div
         ref={contentRef}
         className={cn(
           "w-full flex flex-col",
-          isZeroPadded ? "p-0 items-start m-0" : "py-6 px-4 items-center",
+          isZeroPadded
+            ? "p-0 items-start m-0"
+            : "py-6 px-4 items-center",
         )}
       >
         <SandboxErrorBoundary key={replay} name={name}>

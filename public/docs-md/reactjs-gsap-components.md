@@ -36,6 +36,7 @@ runs on GSAP. Prefer Motion? Many of these also have a
 
 **Data Display**
 
+- [Code Block](https://avaraui.com/docs-md/nextjs-code-block.md): A soft, animated code block with a sliding file switcher, line numbers, line highlights and one-click copy.
 - [Split-Flap Display](https://avaraui.com/docs-md/nextjs-split-flap.md): A Solari-style split-flap display with 3D flips, split creases and synthesized click sounds. (Motion build available)
 
 **Media & Carousels**
@@ -51,6 +52,7 @@ runs on GSAP. Prefer Motion? Many of these also have a
 
 - [Animated List](https://avaraui.com/docs-md/nextjs-animated-list.md): An animated list: items rise and blur in, then fade and glide as they are added, removed or filtered.
 - [Animated Number](https://avaraui.com/docs-md/nextjs-animated-number.md): A number that counts up when it scrolls into view, then counts, rolls or blurs to each new value.
+- [Cursor Animation](https://avaraui.com/docs-md/nextjs-cursor-animation.md): Seven soft, blurred cursor effects for any region: an image trail, a label pill, a frosted disc, a pixel trail, a name tag, a magnetic frame and a…
 
 **More Components**
 

@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-03T10:36:24.229Z",
-  "totalFiles": 355,
+  "generatedAt": "2026-12-05T13:13:43.925Z",
+  "totalFiles": 353,
   "files": [
     {
       "name": "docs",
@@ -213,6 +213,12 @@
       "originalMdx": "[framework]\\circular-text\\page.mdx"
     },
     {
+      "name": "nextjs/code-block",
+      "path": "/docs-md/nextjs-code-block.md",
+      "url": "/docs/nextjs/code-block",
+      "originalMdx": "[framework]\\code-block\\page.mdx"
+    },
+    {
       "name": "nextjs/collapsible",
       "path": "/docs-md/nextjs-collapsible.md",
       "url": "/docs/nextjs/collapsible",
@@ -279,12 +285,6 @@
       "originalMdx": "[framework]\\cursor-animation\\page.mdx"
     },
     {
-      "name": "nextjs/custom-code-block",
-      "path": "/docs-md/nextjs-custom-code-block.md",
-      "url": "/docs/nextjs/custom-code-block",
-      "originalMdx": "[framework]\\custom-code-block\\page.mdx"
-    },
-    {
       "name": "nextjs/dashboard",
       "path": "/docs-md/nextjs-dashboard.md",
       "url": "/docs/nextjs/dashboard",
@@ -307,12 +307,6 @@
       "path": "/docs-md/nextjs-data-maps.md",
       "url": "/docs/nextjs/data-maps",
       "originalMdx": "[framework]\\data-maps\\page.mdx"
-    },
-    {
-      "name": "nextjs/data-table",
-      "path": "/docs-md/nextjs-data-table.md",
-      "url": "/docs/nextjs/data-table",
-      "originalMdx": "[framework]\\data-table\\page.mdx"
     },
     {
       "name": "nextjs/date-picker",
@@ -1275,6 +1269,12 @@
       "originalMdx": "[framework]\\circular-text\\page.mdx"
     },
     {
+      "name": "reactjs/code-block",
+      "path": "/docs-md/reactjs-code-block.md",
+      "url": "/docs/reactjs/code-block",
+      "originalMdx": "[framework]\\code-block\\page.mdx"
+    },
+    {
       "name": "reactjs/collapsible",
       "path": "/docs-md/reactjs-collapsible.md",
       "url": "/docs/reactjs/collapsible",
@@ -1341,12 +1341,6 @@
       "originalMdx": "[framework]\\cursor-animation\\page.mdx"
     },
     {
-      "name": "reactjs/custom-code-block",
-      "path": "/docs-md/reactjs-custom-code-block.md",
-      "url": "/docs/reactjs/custom-code-block",
-      "originalMdx": "[framework]\\custom-code-block\\page.mdx"
-    },
-    {
       "name": "reactjs/dashboard",
       "path": "/docs-md/reactjs-dashboard.md",
       "url": "/docs/reactjs/dashboard",
@@ -1369,12 +1363,6 @@
       "path": "/docs-md/reactjs-data-maps.md",
       "url": "/docs/reactjs/data-maps",
       "originalMdx": "[framework]\\data-maps\\page.mdx"
-    },
-    {
-      "name": "reactjs/data-table",
-      "path": "/docs-md/reactjs-data-table.md",
-      "url": "/docs/reactjs/data-table",
-      "originalMdx": "[framework]\\data-table\\page.mdx"
     },
     {
       "name": "reactjs/date-picker",

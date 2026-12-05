@@ -255,7 +255,7 @@ export default function CustomerDirectory() {
 
 **How it is built.** Strictly controlled via `currentPage`, `totalPages`, and `onPageChange` so client-side and server-side datasets use the exact same API. Page numbers are buttons, not links, and the rows-per-page and page dropdowns are custom listboxes rather than native `<select>` elements.
 
-**When to use it.** Use `Pagination` below <DocLink to="table">Table</DocLink>, search results, and galleries. For built-in client-side pagination, <DocLink to="data-table">Data Table</DocLink> includes one out of the box.
+**When to use it.** Use `Pagination` below <DocLink to="table">Table</DocLink>, search results, and galleries. For client-side paging of in-memory rows, <DocLink to="table">Table</DocLink> includes a pager.
 
 ## For AI agents
 
@@ -267,7 +267,7 @@ export default function CustomerDirectory() {
 
 **When not to use**
 
-- Client-side tables that already use <DocLink to="data-table">Data Table</DocLink> built-in pagination
+- Client-side tables that already use <DocLink to="table">Table</DocLink> built-in pagination
 
 **Agent notes**
 
@@ -472,8 +472,8 @@ export default function CustomerDirectory() {
 
 ## Works with other components
 
-- Drop `Pagination` into `TableFooter` of <DocLink to="table">Table</DocLink> for server-paginated datasets.
-- Use <DocLink to="data-table">Data Table</DocLink> when you want client-side paging wired to rows, search and sorting for you.
+- Put `Pagination` below a <DocLink to="table">Table</DocLink> for server-paginated datasets, and leave the Table's own pager off with `pageSize={0}`.
+- Use <DocLink to="table">Table</DocLink> when you want client-side paging wired to rows, search and sorting for you.
 - Place it at the bottom of a <DocLink to="card">Card</DocLink> that holds a results list or a gallery.
 
 ## How does siblingCount decide which page numbers Pagination shows?

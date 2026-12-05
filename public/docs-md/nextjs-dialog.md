@@ -1,12 +1,12 @@
 ---
 title: "Shadcn Dialog"
-description: "Shadcn Dialog component. A modal window overlaid on the page (or another dialog) with scroll locking, Escape and backdrop dismissal, and nested portal stacking."
+description: "A centred dialog that grows out of the button that opened it, and becomes a draggable bottom sheet on phones. Free shadcn/ui Dialog component."
 url: https://avaraui.com/docs/nextjs/dialog
 ---
 
 # Shadcn Dialog
 
-A modal window overlaid on the page (or another dialog) with scroll locking, Escape and backdrop dismissal, and nested portal stacking.
+A centred dialog that grows out of the button that opened it, and becomes a draggable bottom sheet on phones.
 
 ## Installation
 
@@ -23,70 +23,20 @@ npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
 npx shadcn@latest add @avara-ui/dialog
 ```
 
-## Dialog
+## Delete workspace
 
-Compose `DialogTrigger` and `DialogContent` inside a `Dialog` root.
+A danger zone with a typed confirmation. The dialog stays up while the request runs.
 
-- `defaultOpen` starts it open while leaving the state uncontrolled.
+- `variant="danger"` on `DialogTrigger` and `DialogClose` makes the destructive button red.
+- `tone="danger"` on `DialogHeader` tints the icon well.
+- `onOpenChange` also fires on Escape and a veil click, so refuse it there while work is in flight.
 
 ```tsx
 "use client";
 
 import {
   Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/custom/blocks/DialogBlock";
-// CopyField ships with the copy-button item:
-// npx shadcn@latest add @avara-ui/copy-button
-import { CopyField } from "@/components/custom/blocks/CopyButtonBlock";
-import { UserPlus } from "lucide-react";
-
-export default function ShareDialog() {
-  return (
-    <Dialog>
-      <DialogTrigger>
-        <button className="flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground text-sm font-semibold rounded-md">
-          <UserPlus className="w-4 h-4" /> Share Profile
-        </button>
-      </DialogTrigger>
-
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>Share Profile</DialogTitle>
-          <DialogDescription>
-            Anyone who has this link will be able to view this.
-          </DialogDescription>
-        </DialogHeader>
-
-        {/* CopyField = read-only input + CopyButton. It confirms with an
-            animated "Copied!" and leaves the dialog open so you can see it. */}
-        <CopyField
-          className="my-4"
-          value="https://nexus.dev/u/johndoe"
-          buttonProps={{ label: "Copy Link", copiedLabel: "Copied!" }}
-        />
-
-        <DialogFooter>
-          <p className="text-xs text-muted-foreground">Your profile is currently public.</p>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
-  );
-}
-```
-
-## Form dialog
-
-- `className` on `DialogContent` fine-tunes the width when no `size` step fits — drop any form markup into the body.
-
-```tsx
-import {
-  Dialog,
+  DialogBody,
   DialogClose,
   DialogContent,
   DialogDescription,
@@ -95,116 +45,109 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/custom/blocks/DialogBlock";
-import { Settings } from "lucide-react";
+import { TriangleAlertIcon, Trash2Icon } from "@/components/custom/ui/animated-icons";
+import { useState } from "react";
 
-export default function EditProfileDialog() {
+const WORKSPACE = "orbit";
+
+const FIELD =
+  "h-11 w-full rounded-full bg-[#F7F7F6] px-4 text-sm text-foreground outline-none transition-shadow duration-500 placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring dark:bg-background/50";
+
+/** A danger zone, as it sits at the bottom of a settings page. */
+export default function DeleteWorkspace() {
+  const [open, setOpen] = useState(false);
+  const [typed, setTyped] = useState("");
+  const [deleting, setDeleting] = useState(false);
+
+  // Stand-in for your own request.
+  const deleteWorkspace = () => new Promise((resolve) => setTimeout(resolve, 1100));
+
+  const confirm = async () => {
+    setDeleting(true);
+    await deleteWorkspace();
+    setDeleting(false);
+    setOpen(false);
+  };
+
   return (
-    <Dialog>
-      <DialogTrigger>
-        <button className="flex items-center gap-2 px-4 py-2 border text-sm font-semibold rounded-md">
-          <Settings className="w-4 h-4" /> Edit Profile
-        </button>
-      </DialogTrigger>
-
-      {/* className adjusts the max width of the modal */}
-      <DialogContent className="sm:max-w-[425px]">
-        <DialogHeader>
-          <DialogTitle>Edit Profile</DialogTitle>
-          <DialogDescription>
-            Make changes to your profile here. Click save when you're done.
-          </DialogDescription>
-        </DialogHeader>
-
-        <div className="grid gap-4 py-4">
-          <div className="grid grid-cols-4 items-center gap-4">
-            <label htmlFor="name" className="text-right text-sm font-medium">Name</label>
-            <input id="name" defaultValue="John Doe" className="col-span-3 h-10 rounded-md border bg-transparent px-3 text-sm" />
-          </div>
-          <div className="grid grid-cols-4 items-center gap-4">
-            <label htmlFor="username" className="text-right text-sm font-medium">Username</label>
-            <input id="username" defaultValue="@johndoe" className="col-span-3 h-10 rounded-md border bg-transparent px-3 text-sm" />
-          </div>
+    <div className="flex min-h-[460px] w-full items-center justify-center p-4 sm:p-6 md:p-8">
+      <div className="flex w-full max-w-xl flex-col gap-4 rounded-full bg-card p-3 ring-1 ring-[#F7F7F6] shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] dark:ring-border/60 sm:flex-row sm:items-center sm:justify-between pl-6">
+        <div className="min-w-0">
+          <h3 className="text-sm font-semibold text-foreground">Delete this workspace</h3>
         </div>
 
-        {/* DialogClose dismisses the modal without wiring up state */}
-        <DialogFooter>
-          <div className="flex w-full sm:w-auto gap-2">
-            <DialogClose className="flex-1 sm:flex-none px-4 py-2 bg-card border border-border hover:bg-muted text-foreground text-sm font-medium rounded-md shadow-sm">
-              Cancel
-            </DialogClose>
-            <DialogClose className="flex-1 sm:flex-none px-4 py-2 bg-primary text-primary-foreground hover:bg-primary/90 text-sm font-medium rounded-md shadow-sm">
-              Save changes
-            </DialogClose>
-          </div>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
-  );
-}
-```
-
-## Size variations
-
-Five widths, from a compact confirm up to a full-page surface.
-
-- Set `size` to `sm` | `md` | `lg` | `xl` | `full`: roughly 24rem, 32rem, 42rem and 56rem, then the whole viewport.
-- `size="full"` also drops the rounding, border and height cap and centres the content, so the panel reaches every edge.
-
-```tsx
-import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/custom/blocks/DialogBlock";
-
-const SIZES = ["sm", "md", "lg", "xl", "full"] as const;
-
-export default function DialogSizes() {
-  return (
-    <div className="flex flex-wrap gap-2">
-      {SIZES.map((size) => (
-        <Dialog key={size}>
-          <DialogTrigger>
-            <button className="px-3 py-1.5 border text-sm font-mono rounded-md">
-              {size}
-            </button>
+        {/* Reset the field on the way out, so reopening never starts half confirmed. */}
+        <Dialog
+          open={open}
+          onOpenChange={(next) => {
+            if (deleting) return;
+            setOpen(next);
+            if (!next) setTyped("");
+          }}
+        >
+          <DialogTrigger variant="danger" className="shrink-0">
+            <Trash2Icon className="size-4" /> Delete workspace
           </DialogTrigger>
 
-          {/* sm 24rem · md 32rem (default) · lg 42rem · xl 56rem · full viewport, content centred */}
-          <DialogContent size={size}>
-            <DialogHeader>
-              <DialogTitle>Size {size}</DialogTitle>
+          <DialogContent size="sm" closeButton={false}>
+            <DialogHeader icon={<TriangleAlertIcon />} tone="danger">
+              <DialogTitle>Delete Orbit?</DialogTitle>
               <DialogDescription>
-                Reach for the smallest size the content actually fits in.
+                All 24 projects, 1,208 files and 9 members lose access immediately. This can’t be undone.
               </DialogDescription>
             </DialogHeader>
 
-            <DialogClose className="px-4 py-2 bg-primary text-primary-foreground text-sm font-medium rounded-md">
-              Close
-            </DialogClose>
+            <DialogBody className="grid gap-2">
+              <label htmlFor="confirm-name" className="text-sm text-foreground">
+                Type <span className="font-semibold">{WORKSPACE}</span> to confirm
+              </label>
+              <input
+                id="confirm-name"
+                data-autofocus
+                autoComplete="off"
+                value={typed}
+                disabled={deleting}
+                onChange={(e) => setTyped(e.target.value)}
+                placeholder={WORKSPACE}
+                className={FIELD}
+              />
+            </DialogBody>
+
+            <DialogFooter>
+              <DialogClose disabled={deleting}>Cancel</DialogClose>
+              <DialogClose
+                variant="danger"
+                disabled={deleting || typed !== WORKSPACE}
+                onClick={(e) => {
+                  e.preventDefault(); // stay open while the request runs
+                  confirm();
+                }}
+              >
+                {deleting ? "Deleting…" : "Delete workspace"}
+              </DialogClose>
+            </DialogFooter>
           </DialogContent>
         </Dialog>
-      ))}
+      </div>
     </div>
   );
 }
 ```
 
-## Destructive confirm
+## Share
 
-A confirmation shape: coloured title, clear consequence, two footer actions.
+Invite by email and see who has access. One highlight slides to the row under the pointer.
 
-- `hideCloseButton` is worth pairing with this so the choice has to be made explicitly.
+- `data-autofocus` on a field says where focus lands when the dialog opens.
+- `onClick` with `e.preventDefault()` on `DialogClose` keeps the dialog open, here to show "Link copied".
 
 ```tsx
 "use client";
 
 import {
   Dialog,
+  DialogBody,
+  DialogClose,
   DialogContent,
   DialogDescription,
   DialogFooter,
@@ -212,195 +155,179 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/custom/blocks/DialogBlock";
-import { Trash2 } from "lucide-react";
+import { CheckIcon, Link2Icon, SendIcon, UsersIcon } from "@/components/custom/ui/animated-icons";
+import { blurIn, useHoverPill } from "@/lib/animate";
+import { useEffect, useRef, useState } from "react";
 
-export default function DeleteAccountDialog() {
+type Person = { name: string; email: string; role: string; pending?: boolean };
+
+const PEOPLE: Person[] = [
+  { name: "Maya Chen", email: "maya@orbit.co", role: "Owner" },
+  { name: "Daniel Ortiz", email: "daniel@orbit.co", role: "Editor" },
+  { name: "Priya Nair", email: "priya@orbit.co", role: "Viewer" },
+];
+
+/** A stable colour per name, so a person keeps their face everywhere. */
+const hue = (name: string) => [...name].reduce((sum, ch) => sum * 31 + ch.charCodeAt(0), 7) % 360;
+
+const initials = (name: string) =>
+  name
+    .split(/[\s@.]+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0].toUpperCase())
+    .join("");
+
+function Face({ person }: { person: Person }) {
   return (
-    <Dialog>
-      <DialogTrigger>
-        <button className="flex items-center gap-2 px-4 py-2 bg-rose-50 text-rose-600 border border-rose-200 text-sm font-semibold rounded-md">
-          <Trash2 className="w-4 h-4" /> Delete Account
-        </button>
-      </DialogTrigger>
-
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle className="text-rose-600 flex items-center gap-2">
-            <Trash2 className="w-5 h-5" /> Are you absolutely sure?
-          </DialogTitle>
-          <DialogDescription>
-            This action cannot be undone. This will permanently delete your
-            account and remove your data from our servers.
-          </DialogDescription>
-        </DialogHeader>
-
-        <DialogFooter>
-          <div className="flex gap-2">
-            <button className="px-4 py-2 border text-sm font-medium rounded-md">Cancel</button>
-            <button className="px-4 py-2 bg-rose-600 text-white text-sm font-medium rounded-md">
-              Yes, delete account
-            </button>
-          </div>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+    <span
+      data-arrive=""
+      aria-hidden
+      style={person.pending ? undefined : { background: `oklch(0.62 0.15 ${hue(person.name)})` }}
+      className={
+        person.pending
+          ? "grid size-9 shrink-0 place-items-center rounded-full border border-dashed border-muted-foreground/50 text-xs font-medium text-muted-foreground"
+          : "grid size-9 shrink-0 place-items-center rounded-full text-xs font-medium text-white"
+      }
+    >
+      {initials(person.name)}
+    </span>
   );
 }
-```
 
-## Confirm before deleting
+export default function ShareDialog() {
+  const [people, setPeople] = useState(PEOPLE);
+  const [email, setEmail] = useState("");
+  const [copied, setCopied] = useState(false);
+  const { containerProps, pillRef } = useHoverPill<HTMLUListElement>();
+  const list = useRef<HTMLUListElement>(null);
+  const added = useRef(false);
 
-The working version of that shape — the row is only removed once the dialog resolves.
+  // A new invite blurs in like everything else that arrives.
+  useEffect(() => {
+    if (!added.current) return;
+    added.current = false;
+    const row = list.current?.querySelector<HTMLElement>("[data-new]");
+    if (row) blurIn(Array.from(row.querySelectorAll<HTMLElement>("[data-arrive]")), 55);
+  }, [people]);
 
-- Drive it with `open` set from the row awaiting confirmation, so one dialog serves the whole list instead of one per row.
-- `onOpenChange` is where you refuse the dismissal while the request is in flight. Escape and backdrop clicks arrive here too.
+  const invite = (e: React.FormEvent) => {
+    e.preventDefault();
+    const address = email.trim();
+    if (!address || people.some((p) => p.email === address)) return;
+    added.current = true;
+    setPeople((current) => [...current, { name: address.split("@")[0], email: address, role: "Invited", pending: true }]);
+    setEmail("");
+  };
 
-```tsx
-"use client";
-
-import { useState } from "react";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/custom/blocks/DialogBlock";
-import { Trash2 } from "lucide-react";
-
-type Project = { id: string; name: string; meta?: string };
-
-export default function ProjectList({
-  projects,
-  onDelete,
-}: {
-  projects: Project[];
-  onDelete: (id: string) => Promise<void>;
-}) {
-  // The row awaiting confirmation — null means the dialog is closed.
-  const [pending, setPending] = useState<Project | null>(null);
-  const [deleting, setDeleting] = useState(false);
-
-  const confirmDelete = async () => {
-    if (!pending) return;
-    setDeleting(true);
-    await onDelete(pending.id);
-    setDeleting(false);
-    setPending(null); // only now is the row really gone
+  const copyLink = async () => {
+    try {
+      await navigator.clipboard.writeText("https://orbit.co/p/redesign");
+    } catch {}
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1800);
   };
 
   return (
-    <>
-      {projects.map((project) => (
-        <button
-          key={project.id}
-          onClick={() => setPending(project)}
-          aria-label={"Delete " + project.name}
-        >
-          <Trash2 className="w-4 h-4" />
-        </button>
-      ))}
+    <div className="flex min-h-[620px] w-full items-center justify-center p-4 sm:p-6 md:p-8">
+      <Dialog>
+        <DialogTrigger>
+          <UsersIcon className="size-4" /> Share
+        </DialogTrigger>
 
-      {/* One dialog for the whole list, not one per row. */}
-      <Dialog
-        open={pending !== null}
-        onOpenChange={(open) => {
-          // Escape and backdrop clicks route through here too — ignore them
-          // while the request is still in flight.
-          if (!open && !deleting) setPending(null);
-        }}
-      >
-        <DialogContent size="sm" hideCloseButton>
+        <DialogContent>
           <DialogHeader>
-            <DialogTitle>Delete “{pending?.name}”?</DialogTitle>
-            <DialogDescription>
-              This removes the project and the {pending?.meta ? pending.meta.split(" ")[0] : "selected"} files inside it. You cannot undo this.
-            </DialogDescription>
+            <DialogTitle>Share Orbit redesign</DialogTitle>
+            <DialogDescription>Invite people by email, or copy the link for your team.</DialogDescription>
           </DialogHeader>
 
-          <DialogFooter>
-            <div className="flex gap-2">
+          <DialogBody>
+            <form
+              onSubmit={invite}
+              className="flex items-center gap-1 rounded-full bg-[#F7F7F6] p-1 focus-within:ring-2 focus-within:ring-ring dark:bg-background/50"
+            >
+              <input
+                data-autofocus
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Add people by email"
+                aria-label="Email address"
+                className="h-9 min-w-0 flex-1 bg-transparent pl-4 text-sm text-foreground outline-none placeholder:text-muted-foreground"
+              />
               <button
-                onClick={() => setPending(null)}
-                disabled={deleting}
-                className="px-4 py-2 border text-sm font-medium rounded-md disabled:opacity-60"
+                type="submit"
+                aria-label="Send invite"
+                className="grid size-9 shrink-0 cursor-pointer place-items-center rounded-full bg-primary text-primary-foreground transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:opacity-90 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
-                Cancel
+                <SendIcon className="size-4" />
               </button>
-              <button
-                onClick={confirmDelete}
-                disabled={deleting}
-                className="px-4 py-2 bg-rose-600 text-white text-sm font-medium rounded-md disabled:opacity-60"
-              >
-                {deleting ? "Deleting…" : "Delete project"}
-              </button>
-            </div>
+            </form>
+
+            <p className="px-2 pb-1.5 pt-4 text-xs text-muted-foreground">People with access · {people.length}</p>
+            <ul
+              {...containerProps}
+              ref={list}
+              className="relative max-h-56 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            >
+              <span
+                ref={pillRef}
+                aria-hidden
+                className="pointer-events-none absolute left-0 top-0 rounded-2xl bg-foreground/[0.06] opacity-0"
+              />
+              {people.map((person) => (
+                <li
+                  key={person.email}
+                  data-row=""
+                  data-pill=""
+                  data-new={person.pending ? "" : undefined}
+                  className="relative z-10 flex items-center gap-3 rounded-2xl px-2 py-1.5"
+                >
+                  <Face person={person} />
+                  <span data-arrive="" className="min-w-0 flex-1">
+                    <span className="block truncate text-sm font-medium text-foreground">{person.name}</span>
+                    <span className="block truncate text-xs text-muted-foreground">{person.email}</span>
+                  </span>
+                  <span data-arrive="" className="shrink-0 text-xs text-muted-foreground">
+                    {person.role}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </DialogBody>
+
+          <DialogFooter className="sm:justify-between">
+            <DialogClose
+              onClick={(e) => {
+                e.preventDefault(); // keep the dialog open so the confirmation is seen
+                copyLink();
+              }}
+            >
+              {copied ? <CheckIcon className="size-4" /> : <Link2Icon className="size-4" />}
+              {copied ? "Link copied" : "Copy link"}
+            </DialogClose>
+            <DialogClose variant="primary">Done</DialogClose>
           </DialogFooter>
         </DialogContent>
       </Dialog>
-    </>
+    </div>
   );
 }
 ```
 
-## Without close button
+## Settings
 
-- Set `hideCloseButton` on `DialogContent` to remove the built-in X, when the user must pick one of your own actions.
+Tabs inside a dialog. One pill slides to the active tab.
 
-```tsx
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/custom/blocks/DialogBlock";
-
-export default function TermsDialog() {
-  return (
-    <Dialog>
-      <DialogTrigger>
-        <button className="px-4 py-2 bg-primary text-primary-foreground text-sm font-semibold rounded-md">
-          Accept terms
-        </button>
-      </DialogTrigger>
-
-      {/* hideCloseButton removes the built-in "X" so the user must choose */}
-      <DialogContent hideCloseButton>
-        <DialogHeader>
-          <DialogTitle>Terms of Service</DialogTitle>
-          <DialogDescription>
-            There is no “X” here — the user has to pick one of the buttons below
-            (or press Escape).
-          </DialogDescription>
-        </DialogHeader>
-
-        <DialogFooter>
-          <div className="flex gap-2">
-            <button className="px-4 py-2 border text-sm font-medium rounded-md">Decline</button>
-            <button className="px-4 py-2 bg-primary text-primary-foreground text-sm font-medium rounded-md">Accept</button>
-          </div>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
-  );
-}
-```
-
-## Controlled
-
-- Pass `open` and `onOpenChange` to own the state, so you can keep the dialog up until async work finishes.
-- `onOpenChange` also fires on Escape and on a backdrop click — handle those or the dialog will not close.
+- `size="lg"` widens the panel for tabs and two-column content.
 
 ```tsx
 "use client";
 
-import { useState } from "react";
 import {
   Dialog,
+  DialogBody,
+  DialogClose,
   DialogContent,
   DialogDescription,
   DialogFooter,
@@ -408,61 +335,272 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/custom/blocks/DialogBlock";
+import { SettingsIcon } from "@/components/custom/ui/animated-icons";
+import { useHoverPill } from "@/lib/animate";
+import { useRef, useState } from "react";
 
-export default function ControlledDialog() {
-  const [open, setOpen] = useState(false);
-  const [saving, setSaving] = useState(false);
+const TABS = [
+  { id: "profile", label: "Profile" },
+  { id: "alerts", label: "Alerts" },
+  { id: "security", label: "Security" },
+] as const;
 
-  // Stand-in for your own request.
-  const saveToServer = () => new Promise((r) => setTimeout(r, 800));
+type TabId = (typeof TABS)[number]["id"];
 
-  const handleSave = async () => {
-    setSaving(true);
-    await saveToServer();
-    setSaving(false);
-    setOpen(false); // close programmatically once the work is done
+const SETTLE = "ease-[cubic-bezier(0.22,1,0.36,1)]";
+
+const FIELD =
+  "h-11 w-full rounded-full bg-[#F7F7F6] px-4 text-sm text-foreground outline-none transition-shadow duration-500 placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring dark:bg-background/50";
+
+/** The house tab switch: a well track and one card pill that glides to the active tab. */
+function TabSwitch({ value, onChange }: { value: TabId; onChange: (id: TabId) => void }) {
+  const { containerProps, pillRef } = useHoverPill<HTMLDivElement>();
+  const refs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const index = TABS.findIndex((tab) => tab.id === value);
+
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+    if (!step) return;
+    e.preventDefault();
+    const next = TABS[(index + step + TABS.length) % TABS.length].id;
+    onChange(next);
+    refs.current[next]?.focus();
   };
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger>
-        <button className="px-4 py-2 bg-primary text-primary-foreground text-sm font-semibold rounded-md">
-          Save settings
-        </button>
-      </DialogTrigger>
-
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>Save settings</DialogTitle>
-          <DialogDescription>
-            The dialog closes itself once the save finishes.
-          </DialogDescription>
-        </DialogHeader>
-
-        <DialogFooter>
-          <button onClick={handleSave} disabled={saving} className="px-4 py-2 bg-primary text-primary-foreground text-sm font-medium rounded-md disabled:opacity-60">
-            {saving ? "Saving…" : "Save changes"}
+    <div
+      {...containerProps}
+      role="tablist"
+      aria-label="Settings"
+      onKeyDown={onKeyDown}
+      className="relative grid grid-cols-3 rounded-full bg-[#F7F7F6] p-1 dark:bg-background/50"
+    >
+      <span
+        ref={pillRef}
+        aria-hidden
+        className="pointer-events-none absolute left-0 top-0 rounded-full bg-foreground/[0.06] opacity-0"
+      />
+      <span
+        aria-hidden
+        style={{ transform: `translateX(${index * 100}%)` }}
+        className={`pointer-events-none absolute bottom-1 left-1 top-1 w-[calc((100%-0.5rem)/3)] rounded-full bg-card shadow-[0_1px_2px_rgba(0,0,0,0.06),0_6px_14px_-6px_rgba(0,0,0,0.16)] transition-transform duration-700 motion-reduce:transition-none ${SETTLE}`}
+      />
+      {TABS.map((tab) => {
+        const active = tab.id === value;
+        return (
+          <button
+            key={tab.id}
+            ref={(node) => {
+              refs.current[tab.id] = node;
+            }}
+            id={`settings-tab-${tab.id}`}
+            role="tab"
+            type="button"
+            data-pill=""
+            aria-selected={active}
+            aria-controls="settings-panel"
+            tabIndex={active ? 0 : -1}
+            onClick={() => onChange(tab.id)}
+            className={`relative z-10 h-9 cursor-pointer rounded-full text-sm font-medium transition-colors duration-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${SETTLE} ${
+              active ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            {tab.label}
           </button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+        );
+      })}
+    </div>
+  );
+}
+
+/** A round switch: a track and one card-coloured knob that glides across. */
+function Switch({ label, defaultChecked = false }: { label: string; defaultChecked?: boolean }) {
+  const [on, setOn] = useState(defaultChecked);
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={on}
+      aria-label={label}
+      onClick={() => setOn((value) => !value)}
+      className={`relative h-6 w-11 shrink-0 cursor-pointer rounded-full transition-colors duration-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${SETTLE} ${
+        on ? "bg-primary" : "bg-foreground/15"
+      }`}
+    >
+      <span
+        className={`absolute left-0.5 top-0.5 size-5 rounded-full bg-card shadow-[0_1px_2px_rgba(0,0,0,0.18)] transition-transform duration-500 ${SETTLE} ${
+          on ? "translate-x-5" : ""
+        }`}
+      />
+    </button>
+  );
+}
+
+/** A title and note on the left, a control on the right. No lines, no box. */
+function Row({ label, note, children }: { label: string; note: string; children: React.ReactNode }) {
+  return (
+    <div
+      className={`flex items-center justify-between gap-4 rounded-2xl px-2 py-2 transition-colors duration-500 hover:bg-muted/50 ${SETTLE}`}
+    >
+      <div className="min-w-0">
+        <p className="text-sm font-medium text-foreground">{label}</p>
+        <p className="text-xs text-muted-foreground">{note}</p>
+      </div>
+      {children}
+    </div>
+  );
+}
+
+const Label = ({ children }: { children: React.ReactNode }) => (
+  <p className="px-2 pb-1 text-xs text-muted-foreground">{children}</p>
+);
+
+function Field({ label, className, ...props }: { label: string } & React.InputHTMLAttributes<HTMLInputElement>) {
+  return (
+    <label className={`grid gap-1.5 ${className ?? ""}`}>
+      <span className="px-2 text-xs text-muted-foreground">{label}</span>
+      <input autoComplete="off" className={FIELD} {...props} />
+    </label>
+  );
+}
+
+function Session({ device, place, current }: { device: string; place: string; current?: boolean }) {
+  return (
+    <div className="flex items-center justify-between gap-4 rounded-2xl px-2 py-2">
+      <div className="min-w-0">
+        <p className="text-sm font-medium text-foreground">{device}</p>
+        <p className="text-xs text-muted-foreground">{place}</p>
+      </div>
+      {current && (
+        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#F7F7F6] px-3 py-1 text-xs font-medium text-foreground dark:bg-background/50">
+          <span className="relative flex size-1.5">
+            <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-60 motion-reduce:animate-none" />
+            <span className="relative inline-flex size-1.5 rounded-full bg-emerald-500" />
+          </span>
+          This device
+        </span>
+      )}
+    </div>
+  );
+}
+
+export default function SettingsDialog() {
+  const [tab, setTab] = useState<TabId>("profile");
+
+  return (
+    <div className="flex min-h-[560px] w-full items-center justify-center p-4 sm:p-6 md:p-8">
+      <Dialog>
+        <DialogTrigger variant="soft">
+          <SettingsIcon className="size-4" /> Account settings
+        </DialogTrigger>
+
+        <DialogContent size="md">
+          <DialogHeader align="center">
+            <DialogTitle>Account settings</DialogTitle>
+            <DialogDescription>Manage your profile and how Orbit reaches you.</DialogDescription>
+          </DialogHeader>
+
+          <div className="shrink-0 px-6 pb-3 pt-1">
+            <TabSwitch value={tab} onChange={setTab} />
+          </div>
+
+          <DialogBody
+            swapKey={tab}
+            id="settings-panel"
+            role="tabpanel"
+            aria-labelledby={`settings-tab-${tab}`}
+            className="grid min-h-[300px] content-start gap-1 pt-2"
+          >
+            {tab === "profile" && (
+              <>
+                <div className="flex items-center gap-4 px-2 pb-3">
+                  <span
+                    aria-hidden
+                    className="grid size-14 shrink-0 place-items-center rounded-full text-base font-semibold text-white"
+                    style={{ background: "oklch(0.62 0.15 250)" }}
+                  >
+                    MC
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-sm font-semibold text-foreground">Maya Chen</p>
+                    <p className="text-xs text-muted-foreground">Owner of Orbit</p>
+                  </div>
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <Field label="First name" defaultValue="Maya" />
+                  <Field label="Last name" defaultValue="Chen" />
+                </div>
+                <Field label="Email" type="email" defaultValue="maya@orbit.co" className="mt-2" />
+              </>
+            )}
+
+            {tab === "alerts" && (
+              <>
+                <div>
+                  <Label>Activity</Label>
+                  <Row label="Mentions" note="When someone tags you in a thread">
+                    <Switch label="Mentions" defaultChecked />
+                  </Row>
+                  <Row label="Replies" note="When someone answers your comment">
+                    <Switch label="Replies" defaultChecked />
+                  </Row>
+                </div>
+                <div className="mt-3">
+                  <Label>Email</Label>
+                  <Row label="Weekly digest" note="A summary every Monday morning">
+                    <Switch label="Weekly digest" defaultChecked />
+                  </Row>
+                  <Row label="Product news" note="New features, a few times a year">
+                    <Switch label="Product news" />
+                  </Row>
+                </div>
+              </>
+            )}
+
+            {tab === "security" && (
+              <>
+                <div>
+                  <Label>Sign in</Label>
+                  <Row label="Two-step sign in" note="Ask for a code from an authenticator app">
+                    <Switch label="Two-step sign in" defaultChecked />
+                  </Row>
+                  <Row label="Sign-in alerts" note="Email me about new devices">
+                    <Switch label="Sign-in alerts" defaultChecked />
+                  </Row>
+                </div>
+                <div className="mt-3">
+                  <Label>Signed in on</Label>
+                  <Session device="MacBook Pro" place="Dhaka, Bangladesh" current />
+                  <Session device="iPhone 15" place="Dhaka, Bangladesh" />
+                  <Session device="Chrome on Windows" place="Singapore" />
+                </div>
+              </>
+            )}
+          </DialogBody>
+
+          <DialogFooter>
+            <DialogClose>Cancel</DialogClose>
+            <DialogClose variant="primary">Save changes</DialogClose>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </div>
   );
 }
 ```
 
 ## Dialog inside a dialog
 
-A small dialog opens on top of the one already on screen — and Escape or a backdrop click only reaches the topmost of the two.
+A customer picker opens on top of an invoice. Escape closes only the top one.
 
-- Nesting needs no new API — `Dialog` is just rendered inside another `DialogContent`, and the inner one portals above its parent.
-- `onOpenChange` on the inner dialog is how the choice travels back out: write it into the outer form's state, then close only the inner one.
+- `Dialog` is rendered inside another `DialogBody`. Nesting needs no extra API.
 
 ```tsx
 "use client";
 
-import { useState } from "react";
 import {
   Dialog,
+  DialogBody,
   DialogClose,
   DialogContent,
   DialogDescription,
@@ -471,145 +609,212 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/custom/blocks/DialogBlock";
+import { CheckIcon, FileTextIcon } from "@/components/custom/ui/animated-icons";
+import { useHoverPill } from "@/lib/animate";
+import { useState } from "react";
 
-const CUSTOMERS = [
-  { id: "c1", name: "Northwind Traders" },
-  { id: "c2", name: "Acme Robotics" },
+type Customer = { name: string; email: string };
+
+const CUSTOMERS: Customer[] = [
+  { name: "Northwind Traders", email: "ap@northwind.co" },
+  { name: "Acme Robotics", email: "billing@acme.dev" },
+  { name: "Blue Harbour Studio", email: "hello@blueharbour.io" },
 ];
 
-export default function NestedDialog() {
-  const [customer, setCustomer] = useState<(typeof CUSTOMERS)[number] | null>(null);
+const LINES = [
+  ["Design sprint, 2 weeks", "$4,800.00"],
+  ["Hosting and support", "$240.00"],
+  ["Brand guidelines", "$1,200.00"],
+];
+
+/** A stable colour per name, so a customer keeps their face everywhere. */
+const hue = (name: string) => [...name].reduce((sum, ch) => sum * 31 + ch.charCodeAt(0), 7) % 360;
+
+const Face = ({ name }: { name: string }) => (
+  <span
+    data-arrive=""
+    aria-hidden
+    style={{ background: `oklch(0.62 0.15 ${hue(name)})` }}
+    className="grid size-9 shrink-0 place-items-center rounded-full text-xs font-medium text-white"
+  >
+    {name.split(" ").slice(0, 2).map((word) => word[0]).join("")}
+  </span>
+);
+
+export default function InvoiceDialog() {
+  const [customer, setCustomer] = useState<Customer | null>(null);
   const [pickerOpen, setPickerOpen] = useState(false);
+  const { containerProps, pillRef } = useHoverPill<HTMLUListElement>();
 
   return (
-    <Dialog>
-      <DialogTrigger>
-        <button className="px-4 py-2 bg-primary text-primary-foreground text-sm font-semibold rounded-md">
-          New invoice
-        </button>
-      </DialogTrigger>
+    <div className="flex min-h-[620px] w-full items-center justify-center p-4 sm:p-6 md:p-8">
+      <Dialog>
+        <DialogTrigger>
+          <FileTextIcon className="size-4" /> New invoice
+        </DialogTrigger>
 
-      <DialogContent size="lg">
-        <DialogHeader>
-          <DialogTitle>New invoice</DialogTitle>
-          <DialogDescription>
-            Bill to {customer?.name ?? "nobody yet"}.
-          </DialogDescription>
-        </DialogHeader>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>New invoice</DialogTitle>
+            <DialogDescription>Invoice #1042, due in 14 days.</DialogDescription>
+          </DialogHeader>
 
-        {/* A second Dialog root, rendered inside the first one's content.
-            It portals on top of its parent, and Escape or a backdrop click
-            only reaches the dialog on top of the stack — so the invoice
-            underneath stays exactly where the user left it. */}
-        <Dialog open={pickerOpen} onOpenChange={setPickerOpen}>
-          <DialogTrigger>
-            <button className="px-3 py-2 border text-sm font-medium rounded-md">
-              Choose customer
-            </button>
-          </DialogTrigger>
+          <DialogBody className="grid gap-4">
+            <div className="flex items-center gap-3 rounded-[1.25rem] bg-[#F7F7F6] p-3 dark:bg-background/50">
+              {customer ? (
+                <>
+                  <Face name={customer.name} />
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-medium text-foreground">{customer.name}</p>
+                    <p className="truncate text-xs text-muted-foreground">{customer.email}</p>
+                  </div>
+                </>
+              ) : (
+                <p className="min-w-0 flex-1 px-1 text-sm text-muted-foreground">Who is this invoice for?</p>
+              )}
 
-          <DialogContent size="sm">
-            <DialogHeader>
-              <DialogTitle className="text-base">Select a customer</DialogTitle>
-            </DialogHeader>
+              {/* A second Dialog, rendered inside the first one's content. It opens on top,
+                  and Escape or the veil only closes the dialog that is on top. */}
+              <Dialog open={pickerOpen} onOpenChange={setPickerOpen}>
+                <DialogTrigger variant="plain" className="h-9 shrink-0 cursor-pointer rounded-full bg-card px-4 text-sm font-medium text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.06),0_6px_14px_-6px_rgba(0,0,0,0.16)] transition-opacity duration-500 hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+                  {customer ? "Change" : "Choose customer"}
+                </DialogTrigger>
 
-            {CUSTOMERS.map((option) => (
-              <button
-                key={option.id}
-                onClick={() => {
-                  setCustomer(option);
-                  setPickerOpen(false); // closes the picker only
-                }}
-                className="w-full px-2 py-2 text-left text-sm rounded-md hover:bg-primary/10"
-              >
-                {option.name}
-              </button>
-            ))}
+                <DialogContent size="sm">
+                  <DialogHeader>
+                    <DialogTitle>Select a customer</DialogTitle>
+                    <DialogDescription>Saved customers from your last 90 days.</DialogDescription>
+                  </DialogHeader>
+                  <DialogBody className="pb-4">
+                    <ul {...containerProps} className="relative">
+                      <span
+                        ref={pillRef}
+                        aria-hidden
+                        className="pointer-events-none absolute left-0 top-0 rounded-2xl bg-foreground/[0.06] opacity-0"
+                      />
+                      {CUSTOMERS.map((option) => (
+                        <li key={option.email} data-pill="" className="relative z-10 rounded-2xl">
+                          <button
+                            type="button"
+                            data-row=""
+                            onClick={() => {
+                              setCustomer(option);
+                              setPickerOpen(false); // closes the picker only
+                            }}
+                            className="flex w-full cursor-pointer items-center gap-3 rounded-2xl px-2 py-2 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                          >
+                            <Face name={option.name} />
+                            <span data-arrive="" className="min-w-0 flex-1">
+                              <span className="block truncate text-sm font-medium text-foreground">{option.name}</span>
+                              <span className="block truncate text-xs text-muted-foreground">{option.email}</span>
+                            </span>
+                            {customer?.email === option.email && <CheckIcon className="size-4 shrink-0 text-foreground" />}
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  </DialogBody>
+                </DialogContent>
+              </Dialog>
+            </div>
 
-            <DialogFooter>
-              <DialogClose className="px-4 py-2 border text-sm font-medium rounded-md">
-                Back to invoice
-              </DialogClose>
-            </DialogFooter>
-          </DialogContent>
-        </Dialog>
+            <div className="rounded-[1.25rem] bg-[#F7F7F6] p-4 dark:bg-background/50">
+              {LINES.map(([label, amount]) => (
+                <div key={label} className="flex items-center justify-between py-1.5 text-sm">
+                  <span className="text-muted-foreground">{label}</span>
+                  <span className="font-medium tabular-nums text-foreground">{amount}</span>
+                </div>
+              ))}
+              <div className="mt-2 flex items-center justify-between border-t border-foreground/10 pt-3 text-sm">
+                <span className="font-medium text-foreground">Total due</span>
+                <span className="text-base font-semibold tabular-nums text-foreground">$6,240.00</span>
+              </div>
+            </div>
+          </DialogBody>
 
-        <DialogFooter>
-          <DialogClose className="px-4 py-2 bg-primary text-primary-foreground text-sm font-medium rounded-md">
-            Create invoice
-          </DialogClose>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+          <DialogFooter>
+            <DialogClose>Save draft</DialogClose>
+            <DialogClose variant="primary" disabled={!customer}>
+              Send invoice
+            </DialogClose>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </div>
   );
 }
 ```
 
 ## About Shadcn Dialog
 
-**What it is.** A composable modal dialog system (`Dialog`, `DialogTrigger`, `DialogContent`, `DialogHeader`, `DialogTitle`, `DialogDescription`, `DialogFooter`, `DialogClose`) for blocking confirmations, forms, and nested workflows.
+**What it is.** A centred modal for decisions and focused tasks: confirming a delete, filling a short form, changing settings, watching a video. It floats over a soft, blurred veil, and under 640 px it becomes a bottom sheet with a handle.
 
-**How it is built.** Renders into a React Portal on `document.body`, marks the panel `role="dialog"` with `aria-modal="true"`, locks body scroll while open, and handles `Escape` and backdrop dismissal, even when a second `Dialog` is nested inside an open `DialogContent`. It does not trap or restore focus. The only npm dependency is `lucide-react`.
+**How it is built.** React and the Web Animations API, no animation library. A drop leaves the trigger and swells into the panel, its parts blur in top to bottom, and closing sinks it back into the button. It is a labelled modal dialog: focus moves in, Tab stays inside, Escape closes the top dialog and focus returns to the trigger. Page scroll is locked while it is open.
 
-**When to use it.** Reach for `Dialog` when the user must make a decision or complete a focused form without page distractions. For non-blocking contextual content, use [Popover](https://avaraui.com/docs/nextjs/popover), or use [Drawer](https://avaraui.com/docs/nextjs/drawer) for slide-in panels.
+**When to use it.** Use it when the user must decide or finish something before going on. Use [Drawer](https://avaraui.com/docs/nextjs/drawer) for a panel that slides in from the edge, and [Popover](https://avaraui.com/docs/nextjs/popover) for light, non-blocking content.
 
 ## For AI agents
 
 **When to use**
 
-- Blocking confirmations, destructive action prompts, and focused modal forms
-- Nested modal flows where a secondary dialog opens on top of an existing one
+- Confirmations, destructive prompts, short forms, sharing, settings and announcements that must hold the user's attention
 
 **When not to use**
 
-- Non-blocking hints or compact pickers — use [Popover](https://avaraui.com/docs/nextjs/popover)
-- Edge-anchored slide-over panels — use [Drawer](https://avaraui.com/docs/nextjs/drawer)
+- A side panel, menu or filter list: use [Drawer](https://avaraui.com/docs/nextjs/drawer)
+- Non-blocking hints or small pickers: use [Popover](https://avaraui.com/docs/nextjs/popover)
 
 **Agent notes**
 
-- Named exports from `@/components/custom/blocks/DialogBlock`: `Dialog`, `DialogTrigger`, `DialogContent`, `DialogHeader`, `DialogTitle`, `DialogDescription`, `DialogFooter`, `DialogClose`
-- Use `open` + `onOpenChange` for controlled async confirmation (refuse dismissal while a request is in flight); use `size="sm" | "md" | "lg" | "xl" | "full"` on `DialogContent`
+- Named exports: `Dialog`, `DialogTrigger`, `DialogContent`, `DialogHeader`, `DialogTitle`, `DialogDescription`, `DialogBody`, `DialogFooter`, `DialogClose`
+- One look, no variants. `size` is `sm`, `md` or `lg`; under 640 px it is always a bottom sheet
+- Uncontrolled by default (`DialogTrigger` opens it); pass `open` and `onOpenChange` to control it
+- Render `DialogTitle` and `DialogDescription` so the dialog is labelled
+- Put `DialogClose` in the footer; call `e.preventDefault()` in its `onClick` to keep the dialog open while you work
+- Honours `prefers-reduced-motion`
 
 ## Props Reference
 
 | Component | Prop | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `Dialog` | `open` | `boolean` | `undefined` | The controlled open state of the dialog. Use this to programmatically open or close the modal from parent state. |
-| `Dialog` | `defaultOpen` | `boolean` | `false` | The starting state of the dialog when running uncontrollably. |
-| `Dialog` | `onOpenChange` | `(open: boolean) => void` | `undefined` | Event handler called when the open state of the dialog changes via a user action (like pressing Escape or clicking the backdrop). |
-| `DialogContent` | `hideCloseButton` | `boolean` | `false` | If true, removes the built-in 'X' icon in the top right corner of the dialog content box. |
-| `DialogContent` | `size` | `"sm" \| "md" \| "lg" \| "xl" \| "full"` | `"md"` | Panel width: `sm` ~24rem, `md` ~32rem, `lg` ~42rem, `xl` ~56rem. `full` fills the viewport, drops the rounding, border and `max-height` cap the inset sizes use, and centres its content in an `md`-wide column in the middle of the screen (override with `className` for an edge-to-edge layout). |
-| All Components | `className` | `string` | `undefined` | Standard Tailwind CSS overrides for customized styling or spacing. On `DialogContent` it is merged after `size`, so a `max-w-*` class here wins — use it only when no step on the size scale fits. |
+| `Dialog` | `open / defaultOpen` | `boolean` | `false` | Controlled or initial state. |
+| `Dialog` | `onOpenChange` | `(open: boolean) => void` | - | Called on Escape, a veil click, the close button or a sheet drag. |
+| `DialogContent` | `size` | `"sm" \| "md" \| "lg"` | `"md"` | Width on a wide screen: about 24, 32 or 42rem. |
+| `DialogContent` | `closeButton` | `boolean` | `true` | The round close button in the corner. |
+| `DialogHeader` | `icon / tone` | `ReactNode / "default" \| "danger" \| "success"` | `"default"` | An animated icon in a round well, tinted by the tone. |
+| `DialogHeader` | `align` | `"start" \| "center"` | `"start"` | Centres the icon, title and description. |
+| `DialogTrigger / DialogClose` | `variant` | `"primary" \| "soft" \| "danger" \| "plain"` | `"primary"` / `"soft"` | `plain` adds no styling, for your own button. |
+| `DialogBody / DialogFooter` | `swapKey` | `Key` | - | Blurs the content in again when it changes. |
 
 ## Works with other components
 
-- Trigger dialogs from [Button](https://avaraui.com/docs/nextjs/button) or [Action Button](https://avaraui.com/docs/nextjs/action-buttons).
-- Embed [Copy Button](https://avaraui.com/docs/nextjs/copy-button) (`CopyField`) for share-link modals, or [Input](https://avaraui.com/docs/nextjs/input) and [Select](https://avaraui.com/docs/nextjs/select) for form dialogs.
-- Pair with [Sonner](https://avaraui.com/docs/nextjs/sonner) or [Toast](https://avaraui.com/docs/nextjs/toast) to confirm completed actions after the dialog closes.
+- Put tabs in [Tabs](https://avaraui.com/docs/nextjs/vertical-tabs) (`variant="pill"`) inside `DialogBody` for settings.
+- Use [Drawer](https://avaraui.com/docs/nextjs/drawer) for a panel from the edge and the dialog for a centred prompt.
+- Confirm a finished action with [Sonner](https://avaraui.com/docs/nextjs/sonner) after the dialog closes.
 
-## Can I nest a Dialog inside another Dialog?
+## How do I keep the Dialog open while a request runs?
 
-Render a second `Dialog` directly inside another `DialogContent`. The inner panel portals above its parent, and `Escape` or a backdrop click dismisses only the topmost dialog, because each open `DialogContent` takes a slot on a shared stack and only the last one reacts.
+Control it with `open` and `onOpenChange`, and ignore `onOpenChange(false)` while the request is in flight. To keep it open from a footer button, call `e.preventDefault()` in the `DialogClose` `onClick`, then close it yourself.
 
-## How do I prevent a Dialog from closing during an async action?
+## Can I open a Dialog inside a Dialog?
 
-Control the dialog with `open` and `onOpenChange`, and ignore `onOpenChange(false)` while your request is in flight. `Escape`, the backdrop and the X button all call it. Add `hideCloseButton` on `DialogContent` so users must choose one of your own footer actions.
+Yes. Render a second `Dialog` inside the first one's `DialogBody`. It opens on top, and Escape closes only the top one.
 
-## How do I change the Dialog width?
+## Is it a bottom sheet on mobile?
 
-Pass `size` to `DialogContent`: `"sm"` (24rem), `"md"` (32rem, the default), `"lg"` (42rem), `"xl"` (56rem) or `"full"`. Use `className` with a `max-w-*` utility only when no step fits; it is merged after `size`, so it wins.
+Yes, automatically. Under 640 px the panel sits at the bottom with a handle: pull it down past 110 px, or flick it, to close.
 
-## Does the Dialog trap focus or support asChild on DialogTrigger?
+## Does the Dialog trap focus and support the keyboard?
 
-Neither. `DialogContent` sets `role="dialog"` and `aria-modal="true"` but does not move, trap or restore focus, so put `autoFocus` on the first field you want focused. `DialogTrigger` accepts an `asChild` type but always renders its own `div` with `role="button"`; for a custom opener, control `open` yourself.
-
-## What keyboard and screen-reader support does the Dialog have?
-
-`Escape` closes the topmost dialog, and `DialogTrigger` opens on `Enter` or `Space` because it has `tabIndex={0}`. The built-in X button carries screen-reader text "Close". Body scroll is locked while a dialog is open. Entry animation uses Tailwind `animate-in` classes and is not gated on `prefers-reduced-motion`.
+Yes. Focus moves to the first field (or the one marked `data-autofocus`), Tab stays inside, Escape closes the top dialog and focus returns to the trigger.
 
 ## What is the difference between Dialog and Modal?
 
-[Modal](https://avaraui.com/docs/nextjs/modal) ships ready-made `variant` presets such as `confirmation`, `form` and `glass`. `Dialog` has no presets: you assemble `DialogTrigger`, `DialogContent`, `DialogHeader`, `DialogFooter` and the rest yourself, pick a `size`, and can stack dialogs. Choose `Dialog` when you want full control of the layout.
+[Modal](https://avaraui.com/docs/nextjs/modal) is a bare overlay you fill and drive yourself. `Dialog` is the finished look: veil, panel, header, footer and motion.
+
+## Does the Dialog respect reduced motion?
+
+Yes. With `prefers-reduced-motion` it appears and leaves at once and its parts show without the blur sequence.
 
 ---
 
