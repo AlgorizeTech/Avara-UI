@@ -1,11 +1,22 @@
 "use client";
 
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
+  AnimatePresence,
+  motion,
+  useInView,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+} from "motion/react";
+import {
+  ArrowDownLeft,
+  ArrowRight,
   ArrowUpRight,
   Menu,
   Moon,
+  Search,
   Sun,
   X,
 } from "lucide-react";
@@ -117,6 +128,19 @@ function FacebookGlyph({ className }: { className?: string }) {
       className={className}
     >
       <path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21h2.9z" />
+    </svg>
+  );
+}
+
+function YouTubeGlyph({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9A28.4 28.4 0 0 0 2 12a28.4 28.4 0 0 0 .4 4.8 2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9A28.4 28.4 0 0 0 22 12a28.4 28.4 0 0 0-.4-4.8zM10 15.1V8.9l5.2 3.1-5.2 3.1z" />
     </svg>
   );
 }
@@ -246,6 +270,1567 @@ function AnimoraPartnerMarquee({
         </motion.div>
       )}
     </section>
+  );
+}
+
+const ABOUT_AVATARS = [
+  {
+    src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,h_120,c_fill/v1790145139/pexels-photo-1036623-1790145143487.jpg",
+    alt: "Client portrait 1",
+  },
+  {
+    src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,h_120,c_fill/v1790145142/pexels-photo-2043590-1790145143488.jpg",
+    alt: "Client portrait 2",
+  },
+  {
+    src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,h_120,c_fill/v1790082180/pexels-photo-1520760-1790082180553.jpg",
+    alt: "Client portrait 3",
+  },
+];
+
+function StarGlyph({ filled, isDark }: { filled: boolean; isDark: boolean }) {
+  return (
+    <svg
+      viewBox="0 0 20 20"
+      aria-hidden="true"
+      className={cn(
+        "h-4 w-4 shrink-0",
+        filled
+          ? "text-[#FBBF24]"
+          : isDark
+            ? "text-zinc-700"
+            : "text-zinc-200",
+      )}
+      fill="currentColor"
+    >
+      <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 0 0 .95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.447a1 1 0 0 0-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.367-2.447a1 1 0 0 0-1.176 0l-3.367 2.447c-.784.57-1.838-.197-1.539-1.118l1.286-3.957a1 1 0 0 0-.364-1.118L2.063 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 0 0 .95-.69l1.286-3.957z" />
+    </svg>
+  );
+}
+
+function AnimoraAboutSection({
+  isDark,
+  prefersReducedMotion,
+}: {
+  isDark: boolean;
+  prefersReducedMotion: boolean | null;
+}) {
+  const sectionRef = useRef<HTMLElement>(null);
+  const rawScrollProgress = useMotionValue(0);
+  const smoothProgress = useSpring(rawScrollProgress, {
+    stiffness: 200,
+    damping: 30,
+    mass: 0.35,
+  });
+  const ratingX = useTransform(smoothProgress, [0, 1], [0, -160]);
+  const titleY = useTransform(smoothProgress, [0, 1], [0, -110]);
+  const rightX = useTransform(smoothProgress, [0, 1], [0, 160]);
+  const scrollFade = useTransform(smoothProgress, [0, 0.85, 1], [1, 0.5, 0.15]);
+
+  useEffect(() => {
+    if (prefersReducedMotion) return;
+    const aboutEl = sectionRef.current;
+    if (!aboutEl) return;
+
+    // Find nearest scrollable ancestor (supports both TemplatePage inline preview & fullscreen)
+    let scrollEl: HTMLElement | null = aboutEl.parentElement;
+    while (scrollEl) {
+      const style = window.getComputedStyle(scrollEl);
+      if (
+        style.overflowY === "auto" ||
+        style.overflowY === "scroll"
+      ) {
+        break;
+      }
+      scrollEl = scrollEl.parentElement;
+    }
+
+    const updateProgress = () => {
+      const servicesEl = aboutEl.nextElementSibling as HTMLElement | null;
+      if (!servicesEl) return;
+
+      const containerTop = scrollEl ? scrollEl.getBoundingClientRect().top : 0;
+      const aboutHeight = aboutEl.offsetHeight || 400;
+      const servicesTop = servicesEl.getBoundingClientRect().top - containerTop;
+      const raw = (aboutHeight - servicesTop) / aboutHeight;
+      rawScrollProgress.set(Math.max(0, Math.min(1, raw)));
+    };
+
+    updateProgress();
+    const target: HTMLElement | Window = scrollEl ?? window;
+    target.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress, { passive: true });
+
+    return () => {
+      target.removeEventListener("scroll", updateProgress);
+      window.removeEventListener("resize", updateProgress);
+    };
+  }, [prefersReducedMotion, rawScrollProgress]);
+
+  return (
+    <section
+      ref={sectionRef}
+      id="about"
+      aria-labelledby="animora-about-heading"
+      className={cn(
+        "sticky top-0 z-10 overflow-hidden px-4 py-12 @md:px-6 @md:py-16 @3xl:px-8 @4xl:px-10 @4xl:py-20 transition-colors duration-300",
+        isDark ? "bg-[#090B0C]" : "bg-white",
+      )}
+    >
+      {/* Top Row: Label Left + Display Headline Right */}
+      <div className="grid grid-cols-1 @3xl:grid-cols-12 gap-4 @3xl:gap-8 items-start">
+        <motion.div
+          style={
+            prefersReducedMotion ? undefined : { x: ratingX, opacity: scrollFade }
+          }
+          className="@3xl:col-span-4 pt-1.5 will-change-transform"
+        >
+          <span
+            className={cn(
+              "inline-block text-[11px] @2xl:text-[11.5px] font-medium tracking-[0.04em] uppercase",
+              isDark ? "text-zinc-400" : "text-zinc-500",
+            )}
+          >
+            (01) ABOUT US
+          </span>
+        </motion.div>
+
+        <motion.div
+          style={
+            prefersReducedMotion ? undefined : { y: titleY, opacity: scrollFade }
+          }
+          className="@3xl:col-span-8 will-change-transform"
+        >
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <h2
+              id="animora-about-heading"
+              className={cn(
+                "m-0 text-[30px] @md:text-[38px] @3xl:text-[42px] @4xl:text-[48px] @5xl:text-[52px]",
+                "leading-[1.06] tracking-[-0.035em] font-normal",
+                isDark ? "text-white" : "text-zinc-950",
+              )}
+            >
+              More Than Aesthetic —
+              <br />
+              We Design for Impact.
+            </h2>
+          </motion.div>
+        </motion.div>
+      </div>
+
+      {/* Bottom Row: Satisfaction Metric Left + 2 Square Images & Copy/CTA Right */}
+      <div className="mt-10 @md:mt-14 @4xl:mt-16 grid grid-cols-1 @3xl:grid-cols-12 gap-8 items-end">
+        {/* Bottom Left: 4.8 Rating & Avatars (glides left on scroll) */}
+        <motion.div
+          style={
+            prefersReducedMotion
+              ? undefined
+              : { x: ratingX, opacity: scrollFade }
+          }
+          className="@3xl:col-span-4 pb-1 will-change-transform"
+        >
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.5, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
+            className="flex flex-col justify-end"
+          >
+          <div
+            className={cn(
+              "text-[48px] @md:text-[54px] @4xl:text-[60px] font-normal leading-none tracking-[-0.04em] tabular-nums",
+              isDark ? "text-white" : "text-zinc-950",
+            )}
+          >
+            4.8
+          </div>
+
+          <div
+            className="mt-2.5 flex items-center gap-1"
+            aria-label="4.8 out of 5 stars"
+          >
+            <StarGlyph filled isDark={isDark} />
+            <StarGlyph filled isDark={isDark} />
+            <StarGlyph filled isDark={isDark} />
+            <StarGlyph filled isDark={isDark} />
+            <StarGlyph filled={false} isDark={isDark} />
+          </div>
+
+          <div
+            className={cn(
+              "mt-3 text-[10px] @2xl:text-[10.5px] font-medium tracking-[0.04em] uppercase",
+              isDark ? "text-zinc-400" : "text-zinc-500",
+            )}
+          >
+            CUSTOMER SATISFACTION
+          </div>
+
+          <div className="mt-2.5 flex items-center">
+            {ABOUT_AVATARS.map((avatar, index) => (
+              <img
+                key={avatar.src}
+                src={avatar.src}
+                alt={avatar.alt}
+                loading="lazy"
+                className={cn(
+                  "h-8 w-8 rounded-full object-cover ring-2",
+                  index > 0 && "-ml-2",
+                  isDark ? "ring-[#090B0C]" : "ring-white",
+                )}
+              />
+            ))}
+            <span
+              className={cn(
+                "-ml-2 flex h-8 w-8 items-center justify-center rounded-full ring-2 text-[10.5px] font-medium tabular-nums",
+                isDark
+                  ? "bg-white text-zinc-950 ring-[#090B0C]"
+                  : "bg-zinc-950 text-white ring-white",
+              )}
+            >
+              2+
+            </span>
+          </div>
+          </motion.div>
+        </motion.div>
+
+        {/* Bottom Right: Two Square Images + Description & Learn More CTA */}
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.5, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+          className="@3xl:col-span-8 grid grid-cols-1 @md:grid-cols-12 gap-5 @3xl:gap-6 items-start"
+        >
+          <div className="@md:col-span-7 grid grid-cols-2 gap-3 @2xl:gap-4">
+            <div
+              className={cn(
+                "aspect-square overflow-hidden rounded-[18px] @2xl:rounded-[20px]",
+                isDark ? "bg-zinc-900" : "bg-zinc-100",
+              )}
+            >
+              <img
+                src="https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796263448/1-1796263444852.jpg"
+                alt="Sculptural glass sphere aesthetic"
+                loading="lazy"
+                className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+              />
+            </div>
+
+            <div
+              className={cn(
+                "aspect-square overflow-hidden rounded-[18px] @2xl:rounded-[20px]",
+                isDark ? "bg-zinc-900" : "bg-zinc-100",
+              )}
+            >
+              <img
+                src="https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796263496/2-1796263494327.jpg"
+                alt="Translucent ice arch aesthetic"
+                loading="lazy"
+                className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+              />
+            </div>
+          </div>
+
+          <motion.div
+            style={
+              prefersReducedMotion
+                ? undefined
+                : { x: rightX, opacity: scrollFade }
+            }
+            className="@md:col-span-5 flex flex-col justify-start pt-0.5 will-change-transform"
+          >
+            <p
+              className={cn(
+                "m-0 text-[12.5px] @2xl:text-[13.5px] leading-[1.55]",
+                isDark ? "text-zinc-300" : "text-zinc-600",
+              )}
+            >
+              We&apos;re not just another agency—we&apos;re a design powerhouse
+              that cuts the excess and sharpens what truly matters.
+            </p>
+
+            <div className="mt-5">
+              <button
+                type="button"
+                className="group inline-flex items-center focus:outline-none"
+              >
+                <span
+                  className={cn(
+                    "inline-flex items-center justify-center rounded-full px-5 h-10 text-[12.5px] font-medium transition-colors",
+                    isDark
+                      ? "bg-white text-zinc-950 group-hover:bg-zinc-200"
+                      : "bg-zinc-950 text-white group-hover:bg-zinc-800",
+                  )}
+                >
+                  Learn More
+                </span>
+                <span
+                  className={cn(
+                    "-ml-1.5 inline-flex h-10 w-10 items-center justify-center rounded-full transition-all duration-300",
+                    isDark
+                      ? "bg-white text-zinc-950 group-hover:bg-zinc-200"
+                      : "bg-zinc-950 text-white group-hover:bg-zinc-800",
+                  )}
+                >
+                  <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </span>
+              </button>
+            </div>
+          </motion.div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
+function CrosshairReticleIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.4"
+      strokeLinecap="round"
+      aria-hidden="true"
+      className={cn("h-5 w-5", className)}
+    >
+      <circle cx="12" cy="12" r="7" />
+      <circle cx="12" cy="12" r="2" fill="currentColor" stroke="none" />
+      <path d="M12 2.5v3.2M12 18.3v3.2M2.5 12h3.2M18.3 12h3.2" />
+    </svg>
+  );
+}
+
+const ABOUT_SERVICE_IMAGE_1 =
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796263448/1-1796263444852.jpg";
+const ABOUT_SERVICE_IMAGE_2 =
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796263496/2-1796263494327.jpg";
+
+function SlidingCharacterText({
+  text,
+  baseDelay = 0.22,
+  prefersReducedMotion,
+}: {
+  text: string;
+  baseDelay?: number;
+  prefersReducedMotion: boolean | null;
+}) {
+  if (prefersReducedMotion) {
+    return <>{text}</>;
+  }
+
+  let runningCharIndex = 0;
+  const words = text.split(" ");
+
+  return (
+    <>
+      {words.map((word, wordIdx) => {
+        const startIdx = runningCharIndex;
+        runningCharIndex += word.length + 1;
+        return (
+          <span
+            key={`${wordIdx}-${word}`}
+            className="inline-block whitespace-nowrap"
+          >
+            {Array.from(word).map((char, charIdx) => (
+              <motion.span
+                key={charIdx}
+                initial={{ opacity: 0, x: 8 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{
+                  duration: 0.28,
+                  delay: baseDelay + (startIdx + charIdx) * 0.009,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="inline-block"
+              >
+                {char}
+              </motion.span>
+            ))}
+            {wordIdx < words.length - 1 ? "\u00A0" : ""}
+          </span>
+        );
+      })}
+    </>
+  );
+}
+
+interface AnimoraServiceItem {
+  id: string;
+  title: string;
+  description: string;
+  image: string;
+  tags: string[];
+}
+
+const ANIMORA_SERVICES: AnimoraServiceItem[] = [
+  {
+    id: "branding",
+    title: "Branding & Identity",
+    description:
+      "We build cohesive brand systems, memorable logos, and visual languages that set your business apart with lasting clarity.",
+    image: ABOUT_SERVICE_IMAGE_1,
+    tags: [
+      "Typography",
+      "Logo Design",
+      "Brand Guidelines",
+      "Visual Identity",
+      "Brand Strategy",
+    ],
+  },
+  {
+    id: "uiux",
+    title: "UI/UX Design",
+    description:
+      "A great product isn't just about looks—it's about how it works. We design intuitive, user-friendly experiences that keep people engaged and coming back for more.",
+    image: ABOUT_SERVICE_IMAGE_2,
+    tags: [
+      "Wireframing & Prototyping",
+      "Interface Design",
+      "User Research & Strategy",
+      "Design Systems",
+    ],
+  },
+  {
+    id: "illustration",
+    title: "Illustration",
+    description:
+      "Bespoke editorial artwork, expressive character design, and crisp iconography crafted to give your brand a signature voice.",
+    image: ABOUT_SERVICE_IMAGE_1,
+    tags: [
+      "Custom Illustrations",
+      "Character Design",
+      "Iconography",
+      "Marketing Visuals",
+      "Editorial Art",
+    ],
+  },
+  {
+    id: "animation",
+    title: "Animation",
+    description:
+      "Fluid UI motion, kinetic typography, and captivating 3D loops that bring static interfaces and stories to life.",
+    image: ABOUT_SERVICE_IMAGE_2,
+    tags: [
+      "Explainer Videos",
+      "UI Motion Design",
+      "Social Media Animations",
+      "Logo Animation",
+      "Micro-interactions",
+    ],
+  },
+];
+
+const OUR_WORK_FILTERS = [
+  "All",
+  "Interface Design",
+  "Social Media Animations",
+  "Brand Guidelines",
+  "Custom Illustrations",
+];
+
+function AnimoraServicesSection({
+  isDark,
+  prefersReducedMotion,
+}: {
+  isDark: boolean;
+  prefersReducedMotion: boolean | null;
+}) {
+  const [hoveredService, setHoveredService] = useState<string | null>(null);
+  const [workQuery, setWorkQuery] = useState("");
+  const [workFilter, setWorkFilter] = useState("All");
+
+  return (
+    <section
+      id="services"
+      aria-labelledby="animora-services-heading"
+      className={cn(
+        "relative z-20 w-full overflow-hidden rounded-[22px] @md:rounded-[28px] @4xl:rounded-[34px]",
+        "px-5 py-10 @md:px-8 @md:py-14 @4xl:px-12 @4xl:py-16 text-white",
+        isDark ? "bg-[#111316] border border-white/10" : "bg-[#060608]",
+      )}
+    >
+      {/* Top Header: (02) OUR SERVICES + Precision - Crafted Designs + Reticle Icons */}
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <span className="inline-block text-[11px] @2xl:text-[11.5px] font-medium tracking-[0.04em] uppercase text-zinc-400">
+            (02) OUR SERVICES
+          </span>
+          <motion.h2
+            id="animora-services-heading"
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-3 @md:mt-4 m-0 text-[28px] @md:text-[38px] @3xl:text-[44px] @4xl:text-[50px] leading-[1.08] tracking-[-0.035em] font-normal text-white"
+          >
+            Precision - Crafted Designs
+          </motion.h2>
+        </div>
+
+        <div
+          className="flex items-center gap-2 pt-1 text-zinc-400 shrink-0"
+          aria-hidden="true"
+        >
+          <CrosshairReticleIcon />
+          <CrosshairReticleIcon />
+        </div>
+      </div>
+
+      {/* Divider */}
+      <div className="mt-8 @md:mt-11 border-t border-white/10" />
+
+      {/* Service Rows */}
+      <div className="divide-y divide-white/10">
+        {ANIMORA_SERVICES.map((service, rowIdx) => {
+          const isHovered = hoveredService === service.id;
+          const repeatedTags = [...service.tags, ...service.tags];
+
+          return (
+            <div
+              key={service.id}
+              onMouseEnter={() => setHoveredService(service.id)}
+              onMouseLeave={() => setHoveredService(null)}
+              onClick={() =>
+                setHoveredService((prev) =>
+                  prev === service.id ? null : service.id,
+                )
+              }
+              className="group w-full py-8 @md:py-11 @4xl:py-14 flex flex-col gap-5 @md:gap-6 cursor-pointer transition-colors"
+            >
+              {/* Main Row: Left Center-Zoom Preview Image (on hover) + Title/Description + Right Arrow */}
+              <div className="flex items-start justify-between gap-4">
+                <div
+                  className={cn(
+                    "relative flex-1 min-w-0 transition-[min-height] duration-[680ms] ease-[cubic-bezier(0.22,1,0.36,1)]",
+                    isHovered && "@md:min-h-[175px] @4xl:min-h-[205px]",
+                  )}
+                >
+                  <AnimatePresence initial={false}>
+                    {isHovered && (
+                      <motion.div
+                        key={`${service.id}-preview`}
+                        initial={
+                          prefersReducedMotion
+                            ? { opacity: 1 }
+                            : { scale: 0.45, opacity: 0 }
+                        }
+                        animate={{ scale: 1, opacity: 1 }}
+                        exit={
+                          prefersReducedMotion
+                            ? { opacity: 0 }
+                            : { scale: 0.45, opacity: 0 }
+                        }
+                        transition={{
+                          duration: 0.68,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
+                        style={{ transformOrigin: "center center" }}
+                        className="mb-4 @md:mb-0 @md:absolute @md:left-0 @md:top-0 w-[210px] @md:w-[250px] @4xl:w-[290px] h-[145px] @md:h-[175px] @4xl:h-[205px] overflow-hidden rounded-[14px] @md:rounded-[18px] bg-zinc-900 pointer-events-none"
+                      >
+                        <img
+                          src={service.image}
+                          alt={service.title}
+                          className="h-full w-full object-cover"
+                        />
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+
+                  <div
+                    className={cn(
+                      "min-w-0 transition-[padding] duration-[680ms] ease-[cubic-bezier(0.22,1,0.36,1)]",
+                      isHovered ? "@md:pl-[278px] @4xl:pl-[318px]" : "pl-0",
+                    )}
+                  >
+                    <div className="max-w-[460px]">
+                      <span className="block text-[21px] @md:text-[28px] @4xl:text-[32px] font-normal tracking-[-0.025em] text-white/95 group-hover:text-white transition-colors">
+                        {service.title}
+                      </span>
+
+                      <AnimatePresence initial={false}>
+                        {isHovered && (
+                          <motion.p
+                            key={`${service.id}-desc`}
+                            initial={
+                              prefersReducedMotion
+                                ? { opacity: 1 }
+                                : { opacity: 0, height: 0, marginTop: 0, x: 8 }
+                            }
+                            animate={{
+                              opacity: 1,
+                              height: "auto",
+                              marginTop: 12,
+                              x: 0,
+                            }}
+                            exit={
+                              prefersReducedMotion
+                                ? { opacity: 0 }
+                                : { opacity: 0, height: 0, marginTop: 0, x: 8 }
+                            }
+                            transition={{
+                              duration: 0.68,
+                              ease: [0.22, 1, 0.36, 1],
+                            }}
+                            className="m-0 overflow-hidden text-[12px] @2xl:text-[13px] leading-[1.55] text-zinc-400"
+                          >
+                            <SlidingCharacterText
+                              text={service.description}
+                              baseDelay={0.22}
+                              prefersReducedMotion={prefersReducedMotion}
+                            />
+                          </motion.p>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  aria-label={`Explore ${service.title}`}
+                  className={cn(
+                    "inline-flex h-9 w-9 @md:h-10 @md:w-10 shrink-0 items-center justify-center rounded-full border transition-all duration-300",
+                    isHovered
+                      ? "border-white/30 bg-white/10 text-white"
+                      : "border-white/12 bg-white/[0.02] text-zinc-400 group-hover:border-white/30 group-hover:bg-white/10 group-hover:text-white",
+                  )}
+                >
+                  <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </button>
+              </div>
+
+              {/* Bottom Right: Continuous Right-to-Left Tag Marquee */}
+              <div className="flex justify-end">
+                <div
+                  className="relative w-full @md:w-[56%] @3xl:w-[46%] overflow-hidden"
+                  style={{
+                    maskImage:
+                      "linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%)",
+                    WebkitMaskImage:
+                      "linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%)",
+                  }}
+                >
+                  {prefersReducedMotion ? (
+                    <div className="flex flex-wrap justify-end gap-2">
+                      {service.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="inline-flex shrink-0 items-center rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1 text-[11px] font-normal text-zinc-300 whitespace-nowrap"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  ) : (
+                    <motion.div
+                      className="flex w-max will-change-transform"
+                      animate={{ x: ["0%", "-50%"] }}
+                      transition={{
+                        duration: 42 + rowIdx * 4,
+                        repeat: Infinity,
+                        ease: "linear",
+                      }}
+                    >
+                      <div className="flex shrink-0 items-center gap-2 pr-2">
+                        {repeatedTags.map((tag, idx) => (
+                          <span
+                            key={`${service.id}-a-${idx}`}
+                            className="inline-flex shrink-0 items-center rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1 text-[11px] font-normal text-zinc-300 whitespace-nowrap"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                      <div
+                        aria-hidden="true"
+                        className="flex shrink-0 items-center gap-2 pr-2"
+                      >
+                        {repeatedTags.map((tag, idx) => (
+                          <span
+                            key={`${service.id}-b-${idx}`}
+                            className="inline-flex shrink-0 items-center rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1 text-[11px] font-normal text-zinc-300 whitespace-nowrap"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    </motion.div>
+                  )}
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* (03) OUR WORK Header + Search & Filter */}
+      <div
+        id="project"
+        className="mt-14 @md:mt-20 @4xl:mt-24 pt-6 grid grid-cols-1 @3xl:grid-cols-12 gap-8 items-end"
+      >
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, x: -48 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+          className="@3xl:col-span-6"
+        >
+          <span className="inline-block text-[11px] @2xl:text-[11.5px] font-medium tracking-[0.04em] uppercase text-zinc-400">
+            (03) OUR WORK
+          </span>
+          <h2 className="mt-3 @md:mt-4 m-0 text-[30px] @md:text-[40px] @3xl:text-[46px] @4xl:text-[52px] leading-[1.06] tracking-[-0.035em] font-normal text-white">
+            Minimal, Modern &amp;
+            <br />
+            Unforgettable.
+          </h2>
+        </motion.div>
+
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.85, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+          className="@3xl:col-span-5 @3xl:col-start-8 flex flex-col gap-5 pb-1"
+        >
+          {/* Search Input Row */}
+          <form
+            onSubmit={(e) => e.preventDefault()}
+            className="border-b border-white/15 pb-3 flex items-center justify-between gap-3"
+          >
+            <div className="flex items-center gap-2.5 flex-1 min-w-0">
+              <Search className="h-4 w-4 text-zinc-400 shrink-0" />
+              <input
+                type="text"
+                value={workQuery}
+                onChange={(e) => setWorkQuery(e.target.value)}
+                placeholder="Search Our Work..."
+                aria-label="Search Our Work"
+                className="w-full bg-transparent text-[13px] text-white placeholder:text-zinc-500 focus:outline-none"
+              />
+            </div>
+
+            <button
+              type="submit"
+              className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-zinc-200 hover:text-white transition-colors shrink-0 cursor-pointer"
+            >
+              <span>Search</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </button>
+          </form>
+
+          {/* Filter Pills Row: Infinite Right-to-Left Marquee (no scrollbar) */}
+          <div className="flex items-center gap-3 min-w-0">
+            <span className="text-[11.5px] text-zinc-400 shrink-0">
+              Filter :
+            </span>
+            <div
+              className="relative flex-1 min-w-0 overflow-hidden"
+              style={{
+                maskImage:
+                  "linear-gradient(to right, transparent 0%, black 10%, black 84%, transparent 100%)",
+                WebkitMaskImage:
+                  "linear-gradient(to right, transparent 0%, black 10%, black 84%, transparent 100%)",
+              }}
+            >
+              {prefersReducedMotion ? (
+                <div className="flex flex-wrap items-center gap-2">
+                  {OUR_WORK_FILTERS.map((filter) => {
+                    const isSelected = workFilter === filter;
+                    return (
+                      <button
+                        key={filter}
+                        type="button"
+                        onClick={() => setWorkFilter(filter)}
+                        className={cn(
+                          "inline-flex shrink-0 items-center rounded-full border px-4 py-1.5 text-[11.5px] font-normal whitespace-nowrap transition-colors cursor-pointer",
+                          isSelected
+                            ? "border-white/25 bg-white/[0.12] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]"
+                            : "border-white/10 bg-white/[0.03] text-zinc-400 hover:text-zinc-200 hover:border-white/20",
+                        )}
+                      >
+                        {filter}
+                      </button>
+                    );
+                  })}
+                </div>
+              ) : (
+                <motion.div
+                  className="flex w-max will-change-transform"
+                  animate={{ x: ["0%", "-50%"] }}
+                  transition={{
+                    duration: 42,
+                    repeat: Infinity,
+                    ease: "linear",
+                  }}
+                >
+                  {[0, 1].map((dupIdx) => (
+                    <div
+                      key={dupIdx}
+                      aria-hidden={dupIdx === 1}
+                      className="flex shrink-0 items-center gap-2 pr-2"
+                    >
+                      {[...OUR_WORK_FILTERS, ...OUR_WORK_FILTERS].map(
+                        (filter, idx) => {
+                          const isSelected = workFilter === filter;
+                          return (
+                            <button
+                              key={`${dupIdx}-${filter}-${idx}`}
+                              type="button"
+                              onClick={() => setWorkFilter(filter)}
+                              className={cn(
+                                "inline-flex shrink-0 items-center rounded-full border px-4 py-1.5 text-[11.5px] font-normal whitespace-nowrap transition-colors cursor-pointer",
+                                isSelected
+                                  ? "border-white/25 bg-white/[0.12] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]"
+                                  : "border-white/10 bg-white/[0.03] text-zinc-400 hover:text-zinc-200 hover:border-white/20",
+                              )}
+                            >
+                              {filter}
+                            </button>
+                          );
+                        },
+                      )}
+                    </div>
+                  ))}
+                </motion.div>
+              )}
+            </div>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
+interface AnimoraTestimonialItem {
+  id: string;
+  author: string;
+  lines: string[];
+  image: string;
+}
+
+const ANIMORA_TESTIMONIALS: AnimoraTestimonialItem[] = [
+  {
+    id: "brenda",
+    author: "Brenda Carter",
+    lines: [
+      "This agency completely transformed our",
+      "brand with a design that is not only clean and",
+      "modern but also incredibly impactful. The",
+      "attention to detail and strategic approach",
+      "elevated our visual identity.",
+    ],
+    image:
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_480,h_480,c_fill,g_face/v1790145139/pexels-photo-1036623-1790145143487.jpg",
+  },
+  {
+    id: "clarence",
+    author: "Clarence Brooks",
+    lines: [
+      "Working with Animora felt effortless from",
+      "day one. Every layout, interaction, and",
+      "typographic choice had clear intent behind",
+      "it—our conversion rate doubled within",
+      "weeks of launch.",
+    ],
+    image:
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_480,h_480,c_fill,g_face/v1790145139/pexels-photo-1587009-1790145143488.jpg",
+  },
+  {
+    id: "marcus",
+    author: "Marcus Vance",
+    lines: [
+      "They cut through all the visual noise and",
+      "delivered a cohesive design system that",
+      "our engineering team loves building with.",
+      "A rare blend of taste, speed, and",
+      "craftsmanship.",
+    ],
+    image:
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_480,h_480,c_fill,g_face/v1790082180/pexels-photo-1520760-1790082180553.jpg",
+  },
+];
+
+// Non-sequential per-line delays so lines zoom in randomly (e.g., 1st -> 3rd -> 5th -> 2nd -> 4th)
+const TESTIMONIAL_LINE_DELAYS: number[][] = [
+  [0.0, 0.36, 0.12, 0.48, 0.24],
+  [0.2, 0.0, 0.42, 0.1, 0.32],
+  [0.1, 0.36, 0.0, 0.46, 0.22],
+];
+
+function QuoteMarkGlyph({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 28 22"
+      fill="currentColor"
+      aria-hidden="true"
+      className={cn("h-5 w-6 @md:h-6 @md:w-7 shrink-0", className)}
+    >
+      <path d="M2 0h8a2 2 0 0 1 2 2v6.5a2 2 0 0 1-2 2H4.2V13c0 2.5 1.4 4.1 4.1 4.1H10a1.8 1.8 0 0 1 0 3.6H8.1C3.2 20.7 0 17.4 0 12.6V2a2 2 0 0 1 2-2zm16 0h8a2 2 0 0 1 2 2v6.5a2 2 0 0 1-2 2h-5.8V13c0 2.5 1.4 4.1 4.1 4.1H26a1.8 1.8 0 0 1 0 3.6h-1.9c-4.9 0-8.1-3.3-8.1-8.1V2a2 2 0 0 1 2-2z" />
+    </svg>
+  );
+}
+
+function AnimoraTestimonialSection({
+  isDark,
+  prefersReducedMotion,
+}: {
+  isDark: boolean;
+  prefersReducedMotion: boolean | null;
+}) {
+  const sectionRef = useRef<HTMLElement>(null);
+  const isInView = useInView(sectionRef, { once: true, amount: 0.2 });
+  const [activeIndex, setActiveIndex] = useState(0);
+  const current = ANIMORA_TESTIMONIALS[activeIndex];
+  const nextIndex = (activeIndex + 1) % ANIMORA_TESTIMONIALS.length;
+  const next = ANIMORA_TESTIMONIALS[nextIndex];
+
+  const handlePrev = () => {
+    setActiveIndex(
+      (prev) =>
+        (prev - 1 + ANIMORA_TESTIMONIALS.length) % ANIMORA_TESTIMONIALS.length,
+    );
+  };
+
+  const handleNext = () => {
+    setActiveIndex((prev) => (prev + 1) % ANIMORA_TESTIMONIALS.length);
+  };
+
+  return (
+    <section
+      ref={sectionRef}
+      id="testimonial"
+      aria-label="Client testimonials"
+      className={cn(
+        "relative z-20 px-4 py-14 @md:px-6 @md:py-20 @3xl:px-8 @4xl:px-10 @4xl:py-24 transition-colors duration-300",
+        isDark ? "bg-[#090B0C]" : "bg-white",
+      )}
+    >
+      <div className="grid grid-cols-1 @3xl:grid-cols-12 gap-8 @3xl:gap-8 items-stretch">
+        {/* Left Column: Active Portrait + Label + Prev/Next Buttons */}
+        <div className="@3xl:col-span-3 flex flex-col justify-between">
+          <div>
+            <div
+              className={cn(
+                "relative w-[130px] @md:w-[155px] @4xl:w-[170px] aspect-square overflow-hidden rounded-[16px] @md:rounded-[18px]",
+                isDark ? "bg-zinc-900" : "bg-zinc-100",
+              )}
+            >
+              <AnimatePresence mode="popLayout">
+                <motion.img
+                  key={current.id}
+                  src={current.image}
+                  alt={current.author}
+                  initial={
+                    prefersReducedMotion ? false : { x: "100%", opacity: 0.4 }
+                  }
+                  animate={
+                    prefersReducedMotion || isInView
+                      ? { x: "0%", opacity: 1 }
+                      : { x: "100%", opacity: 0.4 }
+                  }
+                  exit={
+                    prefersReducedMotion
+                      ? { opacity: 0 }
+                      : { x: "-100%", opacity: 0.4 }
+                  }
+                  transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute inset-0 h-full w-full object-cover object-top"
+                />
+              </AnimatePresence>
+            </div>
+
+            <div
+              className={cn(
+                "mt-3.5 text-[10.5px] @2xl:text-[11px] font-medium tracking-[0.04em] uppercase",
+                isDark ? "text-zinc-400" : "text-zinc-500",
+              )}
+            >
+              (04) TESTIMONIAL
+            </div>
+          </div>
+
+          <div className="mt-8 @3xl:mt-16 flex items-center gap-2">
+            <button
+              type="button"
+              onClick={handlePrev}
+              aria-label="Previous testimonial"
+              className={cn(
+                "inline-flex h-10 w-10 items-center justify-center rounded-full border transition-colors",
+                isDark
+                  ? "border-white/15 text-zinc-300 hover:bg-white/10 hover:text-white"
+                  : "border-zinc-200 text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950",
+              )}
+            >
+              <ArrowDownLeft className="h-3.5 w-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={handleNext}
+              aria-label="Next testimonial"
+              className={cn(
+                "inline-flex h-10 w-10 items-center justify-center rounded-full border transition-colors",
+                isDark
+                  ? "border-white/15 text-zinc-300 hover:bg-white/10 hover:text-white"
+                  : "border-zinc-200 text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950",
+              )}
+            >
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        </div>
+
+        {/* Right Columns: Quote Mark + Editorial Quote + Author + Next Slide Card */}
+        <div className="@3xl:col-span-9 flex flex-col justify-between">
+          <div className="flex items-start gap-4 @md:gap-7 @4xl:gap-10">
+            <QuoteMarkGlyph
+              className={cn(
+                "mt-1.5",
+                isDark ? "text-white" : "text-zinc-950",
+              )}
+            />
+
+            <div className="flex-1 min-w-0 w-full">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={current.id}
+                  exit={
+                    prefersReducedMotion
+                      ? { opacity: 0 }
+                      : { opacity: 0, scale: 0.96 }
+                  }
+                  transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                  className="w-full"
+                >
+                  <blockquote
+                    className={cn(
+                      "m-0 w-full space-y-1.5 @md:space-y-2.5 text-[18px] @md:text-[24px] @3xl:text-[28px] @4xl:text-[32px]",
+                      "leading-[1.28] tracking-[-0.03em] font-normal",
+                      isDark ? "text-white" : "text-zinc-950",
+                    )}
+                  >
+                    {current.lines.map((line, lineIdx) => {
+                      const lineDelays =
+                        TESTIMONIAL_LINE_DELAYS[
+                          activeIndex % TESTIMONIAL_LINE_DELAYS.length
+                        ];
+                      const delay = lineDelays[lineIdx % lineDelays.length];
+
+                      return (
+                        <motion.span
+                          key={`${current.id}-line-${lineIdx}`}
+                          initial={
+                            prefersReducedMotion
+                              ? false
+                              : { opacity: 0, scale: 0.55 }
+                          }
+                          animate={
+                            prefersReducedMotion || isInView
+                              ? { opacity: 1, scale: 1 }
+                              : { opacity: 0, scale: 0.55 }
+                          }
+                          transition={{
+                            duration: 0.95,
+                            delay: prefersReducedMotion ? 0 : delay,
+                            ease: [0.22, 1, 0.36, 1],
+                          }}
+                          style={{ transformOrigin: "center center" }}
+                          className={cn(
+                            "block w-full rounded-lg px-3 py-0.5",
+                            isDark ? "bg-white/[0.05]" : "bg-zinc-100/90",
+                          )}
+                        >
+                          {line}
+                        </motion.span>
+                      );
+                    })}
+                  </blockquote>
+
+                  <div className="mt-7 w-fit min-w-[180px] overflow-hidden">
+                    <motion.div
+                      initial={
+                        prefersReducedMotion
+                          ? false
+                          : { x: 110, opacity: 0 }
+                      }
+                      animate={
+                        prefersReducedMotion || isInView
+                          ? { x: 0, opacity: 1 }
+                          : { x: 110, opacity: 0 }
+                      }
+                      transition={{
+                        duration: 0.72,
+                        delay: prefersReducedMotion ? 0 : 0.25,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                      className={cn(
+                        "text-[15px] @2xl:text-[17px] font-normal",
+                        isDark ? "text-zinc-400" : "text-zinc-600",
+                      )}
+                    >
+                      - {current.author}
+                    </motion.div>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </div>
+
+          {/* Bottom-Right: Next Slide Thumbnail Preview */}
+          <div className="mt-10 @md:mt-12 flex justify-end">
+            <button
+              type="button"
+              onClick={handleNext}
+              aria-label={`Next slide: ${next.author}`}
+              className="group flex items-end gap-3.5 text-right focus:outline-none"
+            >
+              <div className="pb-1 leading-tight">
+                <div
+                  className={cn(
+                    "inline-flex items-center justify-end gap-1 text-[11px] font-medium",
+                    isDark ? "text-zinc-400" : "text-zinc-500",
+                  )}
+                >
+                  <span>Next Slide</span>
+                  <ArrowRight className="h-3 w-3 transition-transform duration-300 group-hover:translate-x-0.5" />
+                </div>
+                <div className="mt-0.5 min-w-[140px] overflow-hidden">
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={next.id}
+                      initial={
+                        prefersReducedMotion ? false : { x: -110, opacity: 0 }
+                      }
+                      animate={
+                        prefersReducedMotion || isInView
+                          ? { x: 0, opacity: 1 }
+                          : { x: -110, opacity: 0 }
+                      }
+                      exit={
+                        prefersReducedMotion
+                          ? { opacity: 0 }
+                          : { x: 24, opacity: 0 }
+                      }
+                      transition={{
+                        duration: 0.72,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                      className={cn(
+                        "text-[12px] font-medium transition-colors",
+                        isDark
+                          ? "text-zinc-200 group-hover:text-white"
+                          : "text-zinc-800 group-hover:text-zinc-950",
+                      )}
+                    >
+                      {next.author}
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
+              </div>
+
+              <div
+                className={cn(
+                  "relative w-[125px] @md:w-[150px] @4xl:w-[168px] aspect-[16/11] overflow-hidden rounded-[14px] @md:rounded-[16px]",
+                  isDark ? "bg-zinc-900" : "bg-zinc-100",
+                )}
+              >
+                <AnimatePresence mode="popLayout">
+                  <motion.img
+                    key={next.id}
+                    src={next.image}
+                    alt={next.author}
+                    initial={
+                      prefersReducedMotion
+                        ? false
+                        : { x: "100%", opacity: 0.4 }
+                    }
+                    animate={
+                      prefersReducedMotion || isInView
+                        ? { x: "0%", opacity: 1 }
+                        : { x: "100%", opacity: 0.4 }
+                    }
+                    exit={
+                      prefersReducedMotion
+                        ? { opacity: 0 }
+                        : { x: "-100%", opacity: 0.4 }
+                    }
+                    transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+                    className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                  />
+                </AnimatePresence>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const FOOTER_LINK_COLUMNS = [
+  {
+    heading: "GENERAL",
+    links: ["Home", "About", "Services", "Project", "Testimonial"],
+  },
+  {
+    heading: "ABOUT",
+    links: ["Pricing", "Careers", "Discount"],
+  },
+  {
+    heading: "RESOURCES",
+    links: ["Free Content", "Glossary", "Tutorials"],
+  },
+];
+
+function AnimoraFooterSection({
+  isDark,
+  prefersReducedMotion,
+}: {
+  isDark: boolean;
+  prefersReducedMotion: boolean | null;
+}) {
+  const footerRef = useRef<HTMLElement>(null);
+  const isInView = useInView(footerRef, { once: true, amount: 0.15 });
+  const [email, setEmail] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email.trim()) return;
+    setSubmitted(true);
+    setEmail("");
+  };
+
+  const revealProps = (delay: number) =>
+    prefersReducedMotion
+      ? {}
+      : {
+          initial: { opacity: 0, y: 26 },
+          animate: isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 26 },
+          transition: {
+            duration: 0.92,
+            delay,
+            ease: [0.16, 1, 0.3, 1] as const,
+          },
+        };
+
+  return (
+    <footer
+      ref={footerRef}
+      aria-label="Site footer"
+      className={cn(
+        "relative z-20 w-full overflow-hidden rounded-[22px] @md:rounded-[28px] @4xl:rounded-[34px]",
+        "px-5 pt-10 pb-6 @md:px-8 @md:pt-14 @md:pb-8 @4xl:px-12 @4xl:pt-16 @4xl:pb-9 text-white",
+        isDark ? "bg-[#111316] border border-white/10" : "bg-[#060608]",
+      )}
+    >
+      {/* Top Row: Headline + Tilted Image Card + Email Input Left | 2x2 Contact Info Right */}
+      <div className="grid grid-cols-1 @3xl:grid-cols-12 gap-10 @3xl:gap-8 items-start">
+        {/* Left Side */}
+        <div className="@3xl:col-span-7">
+          <div className="relative flex items-start">
+            <motion.h2
+              initial={
+                prefersReducedMotion ? false : { x: -110, opacity: 0 }
+              }
+              animate={
+                prefersReducedMotion || isInView
+                  ? { x: 0, opacity: 1 }
+                  : { x: -110, opacity: 0 }
+              }
+              transition={{
+                duration: 1.45,
+                delay: prefersReducedMotion ? 0 : 0.1,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              className="relative z-10 m-0 text-[26px] @md:text-[31px] @3xl:text-[33px] @4xl:text-[37px] leading-[1.08] tracking-[-0.035em] font-normal text-white whitespace-nowrap"
+            >
+              Let&apos;s Create Something
+              <br />
+              Legendary.
+            </motion.h2>
+
+            {/* Stacked Tilted Image Accent */}
+            <div
+              aria-hidden="true"
+              className="relative z-20 hidden @sm:block shrink-0 mt-1 -ml-1.5 @md:-ml-2"
+            >
+              <motion.div
+                initial={
+                  prefersReducedMotion ? false : { scale: 0, opacity: 0 }
+                }
+                animate={
+                  prefersReducedMotion || isInView
+                    ? { scale: [0, 1.22, 0.89, 1], opacity: [0, 1, 1, 1] }
+                    : { scale: 0, opacity: 0 }
+                }
+                transition={{
+                  duration: 1.05,
+                  delay: prefersReducedMotion ? 0 : 0.08,
+                  times: [0, 0.35, 0.7, 1],
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="absolute inset-0 z-0"
+              >
+                <div className="h-full w-full -translate-x-4 translate-y-3 -rotate-[16deg] rounded-[14px] @md:rounded-[16px] bg-zinc-600/45 border border-white/10" />
+              </motion.div>
+
+              <motion.div
+                initial={
+                  prefersReducedMotion ? false : { scale: 0, opacity: 0 }
+                }
+                animate={
+                  prefersReducedMotion || isInView
+                    ? { scale: [0, 1.22, 0.89, 1], opacity: [0, 1, 1, 1] }
+                    : { scale: 0, opacity: 0 }
+                }
+                transition={{
+                  duration: 1.15,
+                  delay: prefersReducedMotion ? 0 : 0.3,
+                  times: [0, 0.35, 0.7, 1],
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="relative z-10"
+              >
+                <div className="relative h-[104px] w-[100px] @md:h-[124px] @md:w-[118px] rotate-[15deg] overflow-hidden rounded-[14px] @md:rounded-[16px] shadow-xl">
+                  <img
+                    src={ABOUT_SERVICE_IMAGE_2}
+                    alt=""
+                    loading="lazy"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+              </motion.div>
+            </div>
+          </div>
+
+          <motion.form
+            onSubmit={handleSubmit}
+            initial={prefersReducedMotion ? false : { x: -110, opacity: 0 }}
+            animate={
+              prefersReducedMotion || isInView
+                ? { x: 0, opacity: 1 }
+                : { x: -110, opacity: 0 }
+            }
+            transition={{
+              duration: 1.45,
+              delay: prefersReducedMotion ? 0 : 0.32,
+              ease: [0.16, 1, 0.3, 1],
+            }}
+            className="mt-8 @md:mt-10 max-w-[300px] border-b border-white/20 pb-2.5 flex items-center justify-between gap-3"
+          >
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                if (submitted) setSubmitted(false);
+              }}
+              placeholder={
+                submitted ? "Thanks! We'll be in touch." : "Send email to us"
+              }
+              aria-label="Send email to us"
+              className="w-full bg-transparent text-[12.5px] @md:text-[13px] text-white placeholder:text-zinc-500 focus:outline-none"
+            />
+            <button
+              type="submit"
+              aria-label="Submit email"
+              className="shrink-0 text-zinc-300 hover:text-white transition-colors"
+            >
+              <ArrowUpRight className="h-4 w-4" />
+            </button>
+          </motion.form>
+        </div>
+
+        {/* Right Side: 2x2 Contact Grid (aligned with RESOURCES right edge) */}
+        <div className="@3xl:col-span-5 grid grid-cols-2 gap-x-8 gap-y-8">
+          <div>
+            <motion.div
+              {...revealProps(0.08)}
+              className="text-[10px] font-medium tracking-[0.06em] uppercase text-zinc-500"
+            >
+              LOCATION
+            </motion.div>
+            <div className="mt-2 text-[12.5px] @md:text-[13.5px] leading-[1.45] text-zinc-200">
+              <motion.div {...revealProps(0.22)}>4517 Washington Ave.</motion.div>
+              <motion.div {...revealProps(0.36)}>Manchester, 39495</motion.div>
+            </div>
+          </div>
+
+          <div>
+            <motion.div
+              {...revealProps(0.08)}
+              className="text-[10px] font-medium tracking-[0.06em] uppercase text-zinc-500"
+            >
+              CALL US
+            </motion.div>
+            <motion.div
+              {...revealProps(0.22)}
+              className="mt-2 text-[12.5px] @md:text-[13.5px] leading-[1.45] text-zinc-200 tabular-nums"
+            >
+              + (201) 555-0124
+            </motion.div>
+          </div>
+
+          <div>
+            <motion.div
+              {...revealProps(0.48)}
+              className="text-[10px] font-medium tracking-[0.06em] uppercase text-zinc-500"
+            >
+              EMAIL
+            </motion.div>
+            <motion.div
+              {...revealProps(0.62)}
+              className="mt-2 text-[12.5px] @md:text-[13.5px] leading-[1.45] text-zinc-200"
+            >
+              hello@animora.com
+            </motion.div>
+          </div>
+
+          <div>
+            <motion.div
+              {...revealProps(0.48)}
+              className="text-[10px] font-medium tracking-[0.06em] uppercase text-zinc-500"
+            >
+              OPEN TIME
+            </motion.div>
+            <motion.div
+              {...revealProps(0.62)}
+              className="mt-2 text-[12.5px] @md:text-[13.5px] leading-[1.45] text-zinc-200 tabular-nums"
+            >
+              09.00am - 06.00pm
+            </motion.div>
+          </div>
+        </div>
+      </div>
+
+      {/* Divider */}
+      <div className="mt-10 @md:mt-14 border-t border-white/10" />
+
+      {/* Middle Row: 3 Navigation Columns + Social Icons */}
+      <div className="mt-8 @md:mt-10 grid grid-cols-2 @md:grid-cols-4 gap-8">
+        {FOOTER_LINK_COLUMNS.map((col) => (
+          <div key={col.heading}>
+            <motion.div
+              {...revealProps(0.16)}
+              className="text-[10px] font-medium tracking-[0.06em] uppercase text-zinc-500"
+            >
+              {col.heading}
+            </motion.div>
+            <ul className="mt-3.5 m-0 p-0 list-none space-y-2.5">
+              {col.links.map((link, linkIdx) => (
+                <motion.li key={link} {...revealProps(0.28 + linkIdx * 0.12)}>
+                  <a
+                    href={`#${link.toLowerCase().replace(/\s+/g, "-")}`}
+                    onClick={(e) => e.preventDefault()}
+                    className="text-[12.5px] @md:text-[13px] text-zinc-300 hover:text-white transition-colors"
+                  >
+                    {link}
+                  </a>
+                </motion.li>
+              ))}
+            </ul>
+          </div>
+        ))}
+
+        <div>
+          <motion.div
+            {...revealProps(0.16)}
+            className="text-[10px] font-medium tracking-[0.06em] uppercase text-zinc-500"
+          >
+            SOCIAL
+          </motion.div>
+          <motion.div
+            {...revealProps(0.28)}
+            className="mt-3.5 flex items-center gap-2.5"
+          >
+            <a
+              href="#instagram"
+              onClick={(e) => e.preventDefault()}
+              aria-label="Instagram"
+              className="h-9 w-9 rounded-full border border-white/15 bg-white/[0.02] flex items-center justify-center text-zinc-300 hover:bg-white hover:text-zinc-950 transition-colors"
+            >
+              <InstagramGlyph className="h-3.5 w-3.5" />
+            </a>
+            <a
+              href="#whatsapp"
+              onClick={(e) => e.preventDefault()}
+              aria-label="WhatsApp"
+              className="h-9 w-9 rounded-full border border-white/15 bg-white/[0.02] flex items-center justify-center text-zinc-300 hover:bg-white hover:text-zinc-950 transition-colors"
+            >
+              <WhatsAppGlyph className="h-3.5 w-3.5" />
+            </a>
+            <a
+              href="#facebook"
+              onClick={(e) => e.preventDefault()}
+              aria-label="Facebook"
+              className="h-9 w-9 rounded-full border border-white/15 bg-white/[0.02] flex items-center justify-center text-zinc-300 hover:bg-white hover:text-zinc-950 transition-colors"
+            >
+              <FacebookGlyph className="h-3.5 w-3.5" />
+            </a>
+            <a
+              href="#youtube"
+              onClick={(e) => e.preventDefault()}
+              aria-label="YouTube"
+              className="h-9 w-9 rounded-full border border-white/15 bg-white/[0.02] flex items-center justify-center text-zinc-300 hover:bg-white hover:text-zinc-950 transition-colors"
+            >
+              <YouTubeGlyph className="h-3.5 w-3.5" />
+            </a>
+          </motion.div>
+        </div>
+      </div>
+
+      {/* Giant Edge-to-Edge Marquee Wordmark */}
+      <div className="mt-3.5 @md:mt-7 -mx-5 @md:-mx-8 @4xl:-mx-12 overflow-x-hidden py-1 select-none">
+        {prefersReducedMotion ? (
+          <div className="px-5 text-[64px] @md:text-[104px] @3xl:text-[132px] @4xl:text-[152px] leading-[1.18] tracking-[-0.04em] font-normal text-white whitespace-nowrap">
+            Creative-Agency-Animora
+          </div>
+        ) : (
+          <motion.div
+            className="flex w-max will-change-transform"
+            animate={{ x: ["0%", "-50%"] }}
+            transition={{ duration: 90, repeat: Infinity, ease: "linear" }}
+          >
+            <span className="pr-10 text-[64px] @md:text-[104px] @3xl:text-[132px] @4xl:text-[152px] leading-[1.18] tracking-[-0.04em] font-normal text-white whitespace-nowrap">
+              Creative-Agency-Animora-Creative-Agency-Animora-
+            </span>
+            <span
+              aria-hidden="true"
+              className="pr-10 text-[64px] @md:text-[104px] @3xl:text-[132px] @4xl:text-[152px] leading-[1.18] tracking-[-0.04em] font-normal text-white whitespace-nowrap"
+            >
+              Creative-Agency-Animora-Creative-Agency-Animora-
+            </span>
+          </motion.div>
+        )}
+      </div>
+
+      {/* Bottom Legal Bar */}
+      <div className="mt-8 @md:mt-11 flex flex-col @md:flex-row items-center justify-between gap-3 text-[11px] text-zinc-400">
+        <div>© 2026 Animora, All rights reserved</div>
+        <div className="flex items-center gap-6">
+          <a
+            href="#terms"
+            onClick={(e) => e.preventDefault()}
+            className="hover:text-white transition-colors"
+          >
+            Terms &amp; Condition
+          </a>
+          <a
+            href="#privacy"
+            onClick={(e) => e.preventDefault()}
+            className="hover:text-white transition-colors"
+          >
+            Privacy Policy
+          </a>
+        </div>
+      </div>
+    </footer>
   );
 }
 
@@ -403,7 +1988,7 @@ function AnimoraHeroPreview({
   return (
     <div
       className={cn(
-        "not-prose @container relative w-full overflow-hidden transition-colors duration-300",
+        "not-prose @container relative w-full overflow-x-clip transition-colors duration-300",
         "p-2.5 @md:p-3.5 @4xl:p-4",
         isDark ? "bg-[#090B0C] text-zinc-100" : "bg-white text-zinc-950",
       )}
@@ -836,6 +2421,30 @@ function AnimoraHeroPreview({
 
       {/* Infinite Right-to-Left Partner Logo Marquee */}
       <AnimoraPartnerMarquee
+        isDark={isDark}
+        prefersReducedMotion={prefersReducedMotion}
+      />
+
+      {/* (01) ABOUT US Section */}
+      <AnimoraAboutSection
+        isDark={isDark}
+        prefersReducedMotion={prefersReducedMotion}
+      />
+
+      {/* (02) OUR SERVICES Section — slides over About on scroll */}
+      <AnimoraServicesSection
+        isDark={isDark}
+        prefersReducedMotion={prefersReducedMotion}
+      />
+
+      {/* (04) TESTIMONIAL Section */}
+      <AnimoraTestimonialSection
+        isDark={isDark}
+        prefersReducedMotion={prefersReducedMotion}
+      />
+
+      {/* Rounded Dark Footer */}
+      <AnimoraFooterSection
         isDark={isDark}
         prefersReducedMotion={prefersReducedMotion}
       />

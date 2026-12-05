@@ -1,9 +1,19 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
+import {
+  AnimatePresence,
+  motion,
+  useInView,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+  type MotionValue,
+} from "motion/react";
 import { ArrowRight, ArrowUpRight, Eye, Globe, Moon, Plus, Shirt, Sun } from "lucide-react";
 import { TemplatePage, type TemplatePreviewTab } from "@/components/site/TemplatePage";
+import { ArrowRightIcon, type ArrowRightIconHandle } from "@/components/ui/arrow-right-icon";
 import { dmSans, inter } from "@/assets/fonts";
 import { cn } from "@/lib/utils";
 
@@ -25,6 +35,25 @@ const MARVELLA_MODEL_IMAGES: string[] = [
   "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796104305/10-1796104304192.png",
   "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796104308/11-1796104304198.png",
   "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796104310/12-1796104304258.png",
+];
+
+const MARVELLA_BEST_PART_IMAGES: string[] = [
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796275997/1-1796275991051.jpg",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796275993/2-1796275990960.jpg",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796275994/3-1796275990970.jpg",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796275993/4-1796275990975.jpg",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796275995/5-1796275990982.jpg",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796275995/6-1796275990989.jpg",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796275995/7-1796275990995.jpg",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796275997/8-1796275991002.jpg",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796275997/9-1796275991008.jpg",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796275994/10-1796275991015.jpg",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796276639/16-1796276637684.jpg",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796275996/11-1796275991022.jpg",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796275996/12-1796275991027.jpg",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796275997/13-1796275991034.jpg",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796275998/14-1796275991040.jpg",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796275993/4-1796275990975.jpg",
 ];
 
 const MARVELLA_AVATARS = [
@@ -393,9 +422,6 @@ function MarvellaMomentsAndCategoriesSection({
   const isCategoriesInView = useInView(categoriesRef, { once: true, amount: 0.15 });
 
   const currentSlide = MARVELLA_MOMENTS_SLIDES[slideIdx];
-  const activeCategory =
-    MARVELLA_CATEGORY_ROWS.find((c) => c.id === activeCategoryId) ??
-    MARVELLA_CATEGORY_ROWS[1];
 
   const handleNextSlide = () => {
     setSlideIdx((prev) => (prev + 1) % MARVELLA_MOMENTS_SLIDES.length);
@@ -547,7 +573,7 @@ function MarvellaMomentsAndCategoriesSection({
                     className={cn(
                       "h-1.5 w-1.5 rounded-full transition-colors cursor-pointer",
                       idx === slideIdx
-                        ? "bg-[#F97316]"
+                        ? "bg-[var(--primary)]"
                         : isDark
                           ? "bg-zinc-700"
                           : "bg-zinc-300",
@@ -599,7 +625,7 @@ function MarvellaMomentsAndCategoriesSection({
                     delay: 0.25,
                     ease: [0.16, 1, 0.3, 1],
                   }}
-                  className="relative w-full"
+                  className="group relative w-full"
                 >
                   <div
                     style={{ clipPath: "url(#marvella-moments-center)" }}
@@ -620,6 +646,7 @@ function MarvellaMomentsAndCategoriesSection({
                     aria-label="Open moment details"
                     className={cn(
                       "absolute top-3 right-3 h-10 w-10 rounded-[12px] flex items-center justify-center shadow-[0_8px_20px_rgba(0,0,0,0.08)] cursor-pointer",
+                      "opacity-0 scale-75 pointer-events-none transition-all duration-300 group-hover:opacity-100 group-hover:scale-100 group-hover:pointer-events-auto focus-visible:opacity-100 focus-visible:scale-100 focus-visible:pointer-events-auto",
                       isDark
                         ? "bg-zinc-900 text-white border border-white/15"
                         : "bg-white text-zinc-950",
@@ -676,7 +703,7 @@ function MarvellaMomentsAndCategoriesSection({
                   }}
                   className="relative w-full"
                 >
-                  <OrangeStarburstGlyph className="absolute top-2.5 left-2.5 z-10 h-4 w-4 text-[#F97316]" />
+                  <OrangeStarburstGlyph className="absolute top-2.5 left-2.5 z-10 h-4 w-4 text-[var(--primary)]" />
                   <div
                     style={{ clipPath: "url(#marvella-moments-center)" }}
                     className={cn(
@@ -737,7 +764,7 @@ function MarvellaMomentsAndCategoriesSection({
                     className={cn(
                       "h-1.5 w-1.5 rounded-full transition-colors cursor-pointer",
                       idx === slideIdx
-                        ? "bg-[#F97316]"
+                        ? "bg-[var(--primary)]"
                         : isDark
                           ? "bg-zinc-700"
                           : "bg-zinc-300",
@@ -787,7 +814,7 @@ function MarvellaMomentsAndCategoriesSection({
                   delay: 0.25,
                   ease: [0.16, 1, 0.3, 1],
                 }}
-                className="relative w-full"
+                className="group relative w-full"
               >
                 <AnimatePresence mode="wait">
                   <motion.div
@@ -817,7 +844,8 @@ function MarvellaMomentsAndCategoriesSection({
                   onClick={handleNextSlide}
                   aria-label="Open moment details"
                   className={cn(
-                    "absolute top-3.5 right-3.5 h-12 w-12 rounded-[14px] flex items-center justify-center shadow-[0_8px_20px_rgba(0,0,0,0.08)] transition-transform hover:scale-105 cursor-pointer",
+                    "absolute top-3.5 right-3.5 h-12 w-12 rounded-[14px] flex items-center justify-center shadow-[0_8px_20px_rgba(0,0,0,0.08)] hover:scale-105 cursor-pointer",
+                    "opacity-0 scale-75 pointer-events-none transition-all duration-300 group-hover:opacity-100 group-hover:scale-100 group-hover:pointer-events-auto focus-visible:opacity-100 focus-visible:scale-100 focus-visible:pointer-events-auto",
                     isDark
                       ? "bg-zinc-900 text-white border border-white/15"
                       : "bg-white text-zinc-950",
@@ -877,7 +905,7 @@ function MarvellaMomentsAndCategoriesSection({
                   style={{ transformOrigin: "center center" }}
                   className="absolute top-0 left-2 z-10 inline-flex"
                 >
-                  <OrangeStarburstGlyph className="h-6 w-6 text-[#F97316]" />
+                  <OrangeStarburstGlyph className="h-6 w-6 text-[var(--primary)]" />
                 </motion.span>
                 <motion.div
                   initial={
@@ -1016,7 +1044,7 @@ function MarvellaMomentsAndCategoriesSection({
               style={{ transformOrigin: "center center" }}
               className="inline-flex"
             >
-              <OrangeStarburstGlyph className="h-4 w-4 text-[#F97316]" />
+              <OrangeStarburstGlyph className="h-4 w-4 text-[var(--primary)]" />
             </motion.span>
               <span className="@2xl:hidden text-[9px] font-medium tracking-[0.06em] uppercase text-zinc-400">
                 [CATEGORIES]
@@ -1140,13 +1168,31 @@ function MarvellaMomentsAndCategoriesSection({
                                   </span>
                                 ))}
                               </p>
-                              <button
+                              <motion.button
                                 type="button"
+                                initial={
+                                  prefersReducedMotion
+                                    ? false
+                                    : { opacity: 0, scale: 0.88 }
+                                }
+                                animate={{ opacity: 1, scale: 1 }}
+                                transition={{
+                                  duration: 0.65,
+                                  delay: prefersReducedMotion
+                                    ? 0
+                                    : 0.65 +
+                                      Math.max(
+                                        0,
+                                        cat.descriptionLines.length - 1,
+                                      ) *
+                                        0.24,
+                                  ease: [0.16, 1, 0.3, 1],
+                                }}
                                 className={cn(
-                                  "inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1 text-[9px] font-medium tracking-[0.05em] uppercase transition-colors cursor-pointer overflow-hidden",
+                                  "relative z-10 inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1 text-[9px] font-medium tracking-[0.05em] uppercase transition-colors cursor-pointer overflow-hidden",
                                   isDark
-                                    ? "border-white/25 text-white hover:bg-white hover:text-zinc-950"
-                                    : "border-zinc-300 text-zinc-800 hover:bg-zinc-950 hover:text-white",
+                                    ? "bg-[#090909] border-white/25 text-white hover:bg-white hover:text-zinc-950"
+                                    : "bg-white border-zinc-300 text-zinc-800 hover:bg-zinc-950 hover:text-white",
                                 )}
                               >
                                 <motion.span
@@ -1157,8 +1203,15 @@ function MarvellaMomentsAndCategoriesSection({
                                   }
                                   animate={{ x: 0, opacity: 1 }}
                                   transition={{
-                                    duration: 0.9,
-                                    delay: 0.25,
+                                    duration: 0.85,
+                                    delay: prefersReducedMotion
+                                      ? 0
+                                      : 0.77 +
+                                        Math.max(
+                                          0,
+                                          cat.descriptionLines.length - 1,
+                                        ) *
+                                          0.24,
                                     ease: [0.16, 1, 0.3, 1],
                                   }}
                                   className="inline-flex items-center gap-1.5"
@@ -1166,7 +1219,7 @@ function MarvellaMomentsAndCategoriesSection({
                                   <span>SEE PRODUCT</span>
                                   <ArrowRight className="h-3 w-3" />
                                 </motion.span>
-                              </button>
+                              </motion.button>
                             </div>
                           </motion.div>
                         )}
@@ -1201,41 +1254,11 @@ function MarvellaMomentsAndCategoriesSection({
                 ©24
               </div>
 
-              {/* 2 Segmented Image Pieces */}
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeCategory.id}
-                  initial={prefersReducedMotion ? false : { opacity: 0.75 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0.75 }}
-                  transition={{ duration: 0.3 }}
-                  className="relative h-full w-full"
-                >
-                  {/* Piece 1: Top-Left */}
-                  <div
-                    style={{ clipPath: "url(#marvella-split-tl)" }}
-                    className="absolute inset-0 overflow-hidden"
-                  >
-                    <img
-                      src={activeCategory.image}
-                      alt={activeCategory.name}
-                      className="h-full w-full object-cover object-top"
-                    />
-                  </div>
-                  {/* Piece 2: Right + Bottom L-Shape */}
-                  <div
-                    style={{ clipPath: "url(#marvella-split-br)" }}
-                    className="absolute inset-0 overflow-hidden"
-                  >
-                    <img
-                      src={activeCategory.image}
-                      alt=""
-                      aria-hidden="true"
-                      className="h-full w-full object-cover object-top"
-                    />
-                  </div>
-                </motion.div>
-              </AnimatePresence>
+              {/* 2 Segmented Image Pieces with Hero-style Frame Sequence */}
+              <MarvellaBestPartSequence
+                isInView={isCategoriesInView}
+                prefersReducedMotion={prefersReducedMotion}
+              />
 
               {/* Top-Right Dark Eye Circle */}
               <button
@@ -1255,18 +1278,127 @@ function MarvellaMomentsAndCategoriesSection({
               <button
                 type="button"
                 aria-label="Highlight category"
-                className="absolute bottom-4 left-4 z-20 h-7 w-7 rounded-full bg-[#F97316] text-white flex items-center justify-center shadow-sm transition-transform hover:scale-105 cursor-pointer"
+                className="absolute bottom-4 left-4 z-20 h-7 w-7 rounded-full bg-[var(--primary)] text-white flex items-center justify-center shadow-sm transition-transform hover:scale-105 cursor-pointer"
               >
                 <Plus className="h-3.5 w-3.5 stroke-[2.2]" />
               </button>
 
               {/* Bottom-Right Orange Starburst */}
-              <OrangeStarburstGlyph className="absolute bottom-2.5 right-2.5 z-20 h-4 w-4 text-[#F97316]" />
+              <OrangeStarburstGlyph className="absolute bottom-2.5 right-2.5 z-20 h-4 w-4 text-[var(--primary)]" />
             </div>
           </div>
         </div>
       </div>
     </section>
+  );
+}
+
+function MarvellaBestPartSequence({
+  isInView,
+  prefersReducedMotion,
+}: {
+  isInView: boolean;
+  prefersReducedMotion: boolean | null;
+}) {
+  const tlImgRefs = useRef<(HTMLImageElement | null)[]>([]);
+  const brImgRefs = useRef<(HTMLImageElement | null)[]>([]);
+  const hasPlayedRef = useRef(false);
+
+  useEffect(() => {
+    if (
+      !isInView ||
+      hasPlayedRef.current ||
+      prefersReducedMotion ||
+      MARVELLA_BEST_PART_IMAGES.length <= 1
+    ) {
+      return;
+    }
+
+    hasPlayedRef.current = true;
+    let rafId = 0;
+    let currentIdx = 0;
+    let lastSwap = 0;
+    const total = MARVELLA_BEST_PART_IMAGES.length;
+
+    const tick = (now: number) => {
+      if (now - lastSwap >= 360) {
+        lastSwap = now;
+        const next = (currentIdx + 1) % total;
+
+        const prevTl = tlImgRefs.current[currentIdx];
+        const nextTl = tlImgRefs.current[next];
+        const prevBr = brImgRefs.current[currentIdx];
+        const nextBr = brImgRefs.current[next];
+
+        if (
+          nextTl &&
+          nextTl.complete &&
+          nextTl.naturalWidth > 0 &&
+          nextBr &&
+          nextBr.complete &&
+          nextBr.naturalWidth > 0
+        ) {
+          if (prevTl) prevTl.style.opacity = "0";
+          nextTl.style.opacity = "1";
+          if (prevBr) prevBr.style.opacity = "0";
+          nextBr.style.opacity = "1";
+          currentIdx = next;
+        }
+      }
+
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [isInView, prefersReducedMotion]);
+
+  return (
+    <div className="relative h-full w-full">
+      {/* Piece 1: Top-Left */}
+      <div
+        style={{ clipPath: "url(#marvella-split-tl)" }}
+        className="absolute inset-0 overflow-hidden"
+      >
+        {MARVELLA_BEST_PART_IMAGES.map((src, idx) => (
+          <img
+            key={`tl-${idx}-${src}`}
+            ref={(el) => {
+              tlImgRefs.current[idx] = el;
+            }}
+            src={src}
+            alt={idx === 0 ? "Marvella best part lookbook" : ""}
+            aria-hidden={idx !== 0}
+            loading="eager"
+            decoding="sync"
+            style={{ opacity: idx === 0 ? 1 : 0 }}
+            className="absolute inset-0 h-full w-full object-cover object-top"
+          />
+        ))}
+      </div>
+
+      {/* Piece 2: Right + Bottom L-Shape */}
+      <div
+        style={{ clipPath: "url(#marvella-split-br)" }}
+        className="absolute inset-0 overflow-hidden"
+      >
+        {MARVELLA_BEST_PART_IMAGES.map((src, idx) => (
+          <img
+            key={`br-${idx}-${src}`}
+            ref={(el) => {
+              brImgRefs.current[idx] = el;
+            }}
+            src={src}
+            alt=""
+            aria-hidden="true"
+            loading="eager"
+            decoding="sync"
+            style={{ opacity: idx === 0 ? 1 : 0 }}
+            className="absolute inset-0 h-full w-full object-cover object-top"
+          />
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -1345,7 +1477,7 @@ function MarvellaTestimonialSection({
           {/* Left Column (~34%): Orange Star Badge, [Testimonial], Portrait Card, Arrow Button */}
           <div className="@3xl:col-span-4 flex flex-col items-start @3xl:pr-6">
             <div className="w-full flex justify-end mb-6 @3xl:pr-2">
-              <span className="h-7 w-7 rounded-full bg-[#F97316] text-white flex items-center justify-center shadow-sm">
+              <span className="h-7 w-7 rounded-full bg-[var(--primary)] text-white flex items-center justify-center shadow-sm">
                 <svg
                   viewBox="0 0 24 24"
                   fill="currentColor"
@@ -1393,7 +1525,7 @@ function MarvellaTestimonialSection({
                     alt={current.author}
                     className="h-[195px] @2xl:h-[210px] w-full object-cover object-top"
                   />
-                  <span className="absolute top-3.5 right-4 rounded-full bg-[#F97316] px-2.5 py-0.5 text-[8.5px] font-semibold tracking-[0.06em] uppercase text-white shadow-sm">
+                  <span className="absolute top-3.5 right-4 rounded-full bg-[var(--primary)] px-2.5 py-0.5 text-[8.5px] font-semibold tracking-[0.06em] uppercase text-white shadow-sm">
                     {current.author}
                   </span>
                 </motion.div>
@@ -1525,93 +1657,330 @@ function MarvellaTestimonialSection({
         </div>
 
         {/* Bottom Editorial Brand Statement */}
-        <div className="mt-14 @3xl:mt-16 flex flex-col items-center">
-          {/* Top Tag & 5-Star Rating Row */}
-          <div className="relative w-full max-w-[680px] flex items-center justify-center mb-3">
-            <span className="hidden @md:inline-block absolute left-10 text-[9.5px] font-medium text-zinc-500 dark:text-zinc-400">
-              [©2015]
-            </span>
-            <div
-              aria-label="5 out of 5 stars"
-              className="flex items-center gap-0.5 text-[#F97316]"
-            >
-              {Array.from({ length: 5 }).map((_, i) => (
-                <svg
-                  key={i}
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                  aria-hidden="true"
-                  className="h-3.5 w-3.5"
-                >
-                  <path d="M12 2.5l2.85 5.78 6.38.93-4.61 4.5 1.09 6.35L12 17.06l-5.71 3 1.09-6.35-4.61-4.5 6.38-.93L12 2.5z" />
-                </svg>
-              ))}
-            </div>
-          </div>
-
-          {/* Centerpiece Statement with Inline Avatars & Pill Photo */}
-          <p
-            className={cn(
-              "m-0 max-w-[680px] text-center text-[21px] @md:text-[27px] @3xl:text-[31px] font-normal leading-[1.28] tracking-[-0.03em]",
-              isDark ? "text-white" : "text-zinc-950",
-            )}
-          >
-            At Momento, we believe{" "}
-            <span className="inline-flex items-center -space-x-2 align-middle mx-1">
-              {MARVELLA_AVATARS.map((avatar) => (
-                <img
-                  key={avatar.name}
-                  src={avatar.src}
-                  alt={avatar.name}
-                  className={cn(
-                    "h-7 w-7 @2xl:h-8 @2xl:w-8 rounded-full object-cover ring-2",
-                    isDark ? "ring-[#0D0D0D]" : "ring-[#F3F3F1]",
-                  )}
-                />
-              ))}
-              <span
-                aria-hidden="true"
-                className={cn(
-                  "h-7 w-7 @2xl:h-8 @2xl:w-8 rounded-full bg-[#F97316] text-white inline-flex items-center justify-center ring-2",
-                  isDark ? "ring-[#0D0D0D]" : "ring-[#F3F3F1]",
-                )}
-              >
-                <Plus className="h-3.5 w-3.5 stroke-[2.4]" />
-              </span>
-            </span>{" "}
-            fashion is more than just{" "}
-            <span className="inline-block h-6 w-12 @2xl:h-7 @2xl:w-14 rounded-full overflow-hidden align-middle mx-1 bg-zinc-200 dark:bg-zinc-800">
-              <img
-                src="https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112597/14-1796112592617.jpg"
-                alt="Momento apparel detail"
-                className="h-full w-full object-cover object-center"
-              />
-            </span>{" "}
-            {"// clothing—it's an expression of who you are in every moment."}
-          </p>
-
-          {/* Bottom CTA & [Wear the Moment] Row */}
-          <div className="relative mt-6 w-full flex items-center justify-center">
-            <button
-              type="button"
-              className={cn(
-                "inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-[9.5px] font-medium tracking-[0.05em] uppercase transition-colors cursor-pointer",
-                isDark
-                  ? "border-white/25 text-white hover:bg-white hover:text-zinc-950"
-                  : "border-zinc-400/70 text-zinc-800 hover:bg-zinc-950 hover:text-white",
-              )}
-            >
-              <span>LEARN MORE</span>
-              <ArrowRight className="h-3 w-3" />
-            </button>
-
-            <span className="hidden @md:inline-block absolute right-4 @3xl:right-12 text-[10px] font-medium text-zinc-600 dark:text-zinc-400">
-              [Wear the Moment]
-            </span>
-          </div>
-        </div>
+        <MarvellaEditorialStatement
+          isDark={isDark}
+          prefersReducedMotion={prefersReducedMotion}
+        />
       </div>
     </section>
+  );
+}
+
+function ScrollRevealToken({
+  progress,
+  index,
+  total,
+  prefersReducedMotion,
+  children,
+  className,
+}: {
+  progress: MotionValue<number>;
+  index: number;
+  total: number;
+  prefersReducedMotion: boolean | null;
+  children: React.ReactNode;
+  className?: string;
+}) {
+  const start = (index / total) * 0.78;
+  const end = Math.min(1, start + 0.22);
+  const opacity = useTransform(progress, [start, end], [0.1, 1]);
+  const y = useTransform(progress, [start, end], [4, 0]);
+
+  if (prefersReducedMotion) {
+    return <span className={className}>{children}</span>;
+  }
+
+  return (
+    <motion.span
+      style={{ opacity, y }}
+      className={cn("inline-block", className)}
+    >
+      {children}
+    </motion.span>
+  );
+}
+
+const STATEMENT_BEFORE_AVATARS = ["At", "Momento,", "we", "believe"];
+const STATEMENT_MIDDLE = ["fashion", "is", "more", "than", "just"];
+const STATEMENT_AFTER_PILL = [
+  "//",
+  "clothing—it's",
+  "an",
+  "expression",
+  "of",
+  "who",
+  "you",
+  "are",
+  "in",
+  "every",
+  "moment.",
+];
+
+function MarvellaEditorialStatement({
+  isDark,
+  prefersReducedMotion,
+}: {
+  isDark: boolean;
+  prefersReducedMotion: boolean | null;
+}) {
+  const blockRef = useRef<HTMLDivElement>(null);
+  const isBlockInView = useInView(blockRef, { once: true, amount: 0.25 });
+  const rawProgress = useMotionValue(0);
+  const smoothProgress = useSpring(rawProgress, {
+    stiffness: 180,
+    damping: 28,
+    mass: 0.35,
+  });
+
+  useEffect(() => {
+    if (prefersReducedMotion) return;
+    const el = blockRef.current;
+    if (!el) return;
+
+    const findScrollParent = (node: HTMLElement | null): HTMLElement | Window => {
+      let current = node?.parentElement ?? null;
+      while (current) {
+        const style = window.getComputedStyle(current);
+        if (/(auto|scroll)/.test(style.overflowY)) {
+          return current;
+        }
+        current = current.parentElement;
+      }
+      return window;
+    };
+
+    const scrollParent = findScrollParent(el);
+
+    const updateProgress = () => {
+      const rect = el.getBoundingClientRect();
+      const viewportTop =
+        scrollParent === window
+          ? 0
+          : (scrollParent as HTMLElement).getBoundingClientRect().top;
+      const viewportHeight =
+        scrollParent === window
+          ? window.innerHeight
+          : (scrollParent as HTMLElement).clientHeight;
+
+      const startY = viewportHeight * 0.85;
+      const endY = viewportHeight * 0.32;
+      const relativeTop = rect.top - viewportTop;
+      const raw = (startY - relativeTop) / (startY - endY);
+      rawProgress.set(Math.max(0, Math.min(1, raw)));
+    };
+
+    updateProgress();
+    scrollParent.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress, { passive: true });
+
+    return () => {
+      scrollParent.removeEventListener("scroll", updateProgress);
+      window.removeEventListener("resize", updateProgress);
+    };
+  }, [prefersReducedMotion, rawProgress]);
+
+  const totalTokens =
+    STATEMENT_BEFORE_AVATARS.length +
+    1 +
+    STATEMENT_MIDDLE.length +
+    1 +
+    STATEMENT_AFTER_PILL.length;
+
+  let tokenIdx = 0;
+
+  return (
+    <div ref={blockRef} className="mt-14 @3xl:mt-16 flex flex-col items-center">
+      {/* Top Tag & 5-Star Rating Row */}
+      <div className="relative w-full max-w-[680px] flex items-center justify-center mb-3">
+        <motion.span
+          initial={
+            prefersReducedMotion ? false : { opacity: 0, x: -50, scale: 0.72 }
+          }
+          animate={
+            prefersReducedMotion || isBlockInView
+              ? { opacity: 1, x: 0, scale: 1 }
+              : { opacity: 0, x: -50, scale: 0.72 }
+          }
+          transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1] }}
+          style={{ transformOrigin: "left center" }}
+          className="hidden @md:inline-block absolute left-10 text-[9.5px] font-medium text-zinc-500 dark:text-zinc-400"
+        >
+          [©2015]
+        </motion.span>
+        <div
+          aria-label="5 out of 5 stars"
+          className="flex items-center gap-0.5 text-[var(--primary)]"
+        >
+          {Array.from({ length: 5 }).map((_, i) => (
+            <motion.svg
+              key={i}
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+              initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.5 }}
+              animate={
+                prefersReducedMotion || isBlockInView
+                  ? { opacity: 1, scale: 1 }
+                  : { opacity: 0, scale: 0.5 }
+              }
+              transition={{
+                duration: 0.7,
+                delay: prefersReducedMotion ? 0 : 0.08 + i * 0.07,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              style={{ transformOrigin: "center center" }}
+              className="h-3.5 w-3.5"
+            >
+              <path d="M12 2.5l2.85 5.78 6.38.93-4.61 4.5 1.09 6.35L12 17.06l-5.71 3 1.09-6.35-4.61-4.5 6.38-.93L12 2.5z" />
+            </motion.svg>
+          ))}
+        </div>
+      </div>
+
+      {/* Centerpiece Statement with Scroll-Drawn Words, Inline Avatars & Pill Photo */}
+      <p
+        className={cn(
+          "m-0 max-w-[680px] text-center text-[21px] @md:text-[27px] @3xl:text-[31px] font-normal leading-[1.28] tracking-[-0.03em]",
+          isDark ? "text-white" : "text-zinc-950",
+        )}
+      >
+        {STATEMENT_BEFORE_AVATARS.map((word) => {
+          const idx = tokenIdx++;
+          return (
+            <React.Fragment key={`b-${idx}`}>
+              <ScrollRevealToken
+                progress={smoothProgress}
+                index={idx}
+                total={totalTokens}
+                prefersReducedMotion={prefersReducedMotion}
+              >
+                {word}
+              </ScrollRevealToken>{" "}
+            </React.Fragment>
+          );
+        })}
+
+        <ScrollRevealToken
+          progress={smoothProgress}
+          index={tokenIdx++}
+          total={totalTokens}
+          prefersReducedMotion={prefersReducedMotion}
+          className="align-middle mx-1"
+        >
+          <span className="inline-flex items-center -space-x-2 align-middle">
+            {MARVELLA_AVATARS.map((avatar) => (
+              <img
+                key={avatar.name}
+                src={avatar.src}
+                alt={avatar.name}
+                className={cn(
+                  "h-7 w-7 @2xl:h-8 @2xl:w-8 rounded-full object-cover ring-2",
+                  isDark ? "ring-[#0D0D0D]" : "ring-[#F3F3F1]",
+                )}
+              />
+            ))}
+            <span
+              aria-hidden="true"
+              className={cn(
+                "h-7 w-7 @2xl:h-8 @2xl:w-8 rounded-full bg-[var(--primary)] text-white inline-flex items-center justify-center ring-2",
+                isDark ? "ring-[#0D0D0D]" : "ring-[#F3F3F1]",
+              )}
+            >
+              <Plus className="h-3.5 w-3.5 stroke-[2.4]" />
+            </span>
+          </span>
+        </ScrollRevealToken>{" "}
+
+        {STATEMENT_MIDDLE.map((word) => {
+          const idx = tokenIdx++;
+          return (
+            <React.Fragment key={`m-${idx}`}>
+              <ScrollRevealToken
+                progress={smoothProgress}
+                index={idx}
+                total={totalTokens}
+                prefersReducedMotion={prefersReducedMotion}
+              >
+                {word}
+              </ScrollRevealToken>{" "}
+            </React.Fragment>
+          );
+        })}
+
+        <ScrollRevealToken
+          progress={smoothProgress}
+          index={tokenIdx++}
+          total={totalTokens}
+          prefersReducedMotion={prefersReducedMotion}
+          className="align-middle mx-1"
+        >
+          <span className="inline-block h-6 w-12 @2xl:h-7 @2xl:w-14 rounded-full overflow-hidden align-middle bg-zinc-200 dark:bg-zinc-800">
+            <img
+              src="https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112597/14-1796112592617.jpg"
+              alt="Momento apparel detail"
+              className="h-full w-full object-cover object-center"
+            />
+          </span>
+        </ScrollRevealToken>{" "}
+
+        {STATEMENT_AFTER_PILL.map((word, wIdx) => {
+          const idx = tokenIdx++;
+          return (
+            <React.Fragment key={`a-${idx}`}>
+              <ScrollRevealToken
+                progress={smoothProgress}
+                index={idx}
+                total={totalTokens}
+                prefersReducedMotion={prefersReducedMotion}
+              >
+                {word}
+              </ScrollRevealToken>
+              {wIdx < STATEMENT_AFTER_PILL.length - 1 ? " " : ""}
+            </React.Fragment>
+          );
+        })}
+      </p>
+
+      {/* Bottom CTA & [Wear the Moment] Row */}
+      <div className="relative mt-6 w-full flex items-center justify-center">
+        <motion.button
+          type="button"
+          initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.65 }}
+          animate={
+            prefersReducedMotion || isBlockInView
+              ? { opacity: 1, scale: 1 }
+              : { opacity: 0, scale: 0.65 }
+          }
+          transition={{ duration: 0.9, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          style={{ transformOrigin: "center center" }}
+          className={cn(
+            "inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-[9.5px] font-medium tracking-[0.05em] uppercase transition-colors cursor-pointer",
+            isDark
+              ? "border-white/25 text-white hover:bg-white hover:text-zinc-950"
+              : "border-zinc-400/70 text-zinc-800 hover:bg-zinc-950 hover:text-white",
+          )}
+        >
+          <span>LEARN MORE</span>
+          <ArrowRight className="h-3 w-3" />
+        </motion.button>
+
+        <motion.span
+          initial={
+            prefersReducedMotion ? false : { opacity: 0, x: 50, scale: 0.72 }
+          }
+          animate={
+            prefersReducedMotion || isBlockInView
+              ? { opacity: 1, x: 0, scale: 1 }
+              : { opacity: 0, x: 50, scale: 0.72 }
+          }
+          transition={{ duration: 1.0, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+          style={{ transformOrigin: "right center" }}
+          className="hidden @md:inline-block absolute right-4 @3xl:right-12 text-[10px] font-medium text-zinc-600 dark:text-zinc-400"
+        >
+          [Wear the Moment]
+        </motion.span>
+      </div>
+    </div>
   );
 }
 
@@ -1668,10 +2037,70 @@ function MarvellaCollectionsSection({
 }) {
   const [activeId, setActiveId] = useState("timeless-classics");
   const collectionsRef = useRef<HTMLElement>(null);
-  const isCollectionsInView = useInView(collectionsRef, {
-    once: true,
-    amount: 0.2,
-  });
+  const arrowRefs = useRef<Record<string, ArrowRightIconHandle | null>>({});
+  const [isExpanded, setIsExpanded] = useState(false);
+
+  useEffect(() => {
+    const el = collectionsRef.current;
+    if (!el) return;
+
+    const findScrollParent = (node: HTMLElement | null): HTMLElement | Window => {
+      let current = node?.parentElement ?? null;
+      while (current) {
+        const style = window.getComputedStyle(current);
+        if (/(auto|scroll)/.test(style.overflowY)) {
+          return current;
+        }
+        current = current.parentElement;
+      }
+      return window;
+    };
+
+    const scrollParent = findScrollParent(el);
+
+    const updateScrollState = () => {
+      const rect = el.getBoundingClientRect();
+      const viewportTop =
+        scrollParent === window
+          ? 0
+          : (scrollParent as HTMLElement).getBoundingClientRect().top;
+      const viewportHeight =
+        scrollParent === window
+          ? window.innerHeight
+          : (scrollParent as HTMLElement).clientHeight;
+
+      const relativeTop = rect.top - viewportTop;
+      const triggerPoint = viewportHeight * 0.45;
+      setIsExpanded(relativeTop <= triggerPoint);
+    };
+
+    updateScrollState();
+    scrollParent.addEventListener("scroll", updateScrollState, { passive: true });
+    window.addEventListener("resize", updateScrollState, { passive: true });
+
+    return () => {
+      scrollParent.removeEventListener("scroll", updateScrollState);
+      window.removeEventListener("resize", updateScrollState);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (prefersReducedMotion) return;
+
+    const triggerAll = () => {
+      Object.values(arrowRefs.current).forEach((handle) => {
+        handle?.startAnimation();
+      });
+    };
+
+    const initialTimer = window.setTimeout(triggerAll, 300);
+    const interval = window.setInterval(triggerAll, 1800);
+
+    return () => {
+      window.clearTimeout(initialTimer);
+      window.clearInterval(interval);
+    };
+  }, [activeId, prefersReducedMotion]);
 
   return (
     <section
@@ -1721,7 +2150,7 @@ function MarvellaCollectionsSection({
                 style={{ transformOrigin: "center center" }}
                 className="inline-flex"
               >
-                <OrangeStarburstGlyph className="h-5 w-5 text-[#F97316]" />
+                <OrangeStarburstGlyph className="h-5 w-5 text-[var(--primary)]" />
               </motion.span>
                 <span className="text-[12px] font-medium tracking-tight text-zinc-700 dark:text-zinc-300">
                   [Wear the Moment]
@@ -1735,26 +2164,34 @@ function MarvellaCollectionsSection({
                 initial={
                   prefersReducedMotion
                     ? false
-                    : { opacity: 0, x: -48, scale: 0.92 }
+                    : { opacity: 0, scale: 0.68 }
                 }
                 animate={
-                  isCollectionsInView
-                    ? { opacity: 1, x: 0, scale: 1 }
-                    : { opacity: 0, x: -48, scale: 0.92 }
+                  prefersReducedMotion || isExpanded
+                    ? { opacity: 1, scale: 1 }
+                    : { opacity: 0, scale: 0.68 }
                 }
                 transition={{
                   duration: 1.35,
-                  delay: 0.15,
+                  delay: isExpanded ? 0.35 : 0,
                   ease: [0.16, 1, 0.3, 1],
                 }}
-                style={{ transformOrigin: "left center" }}
+                style={{ transformOrigin: "center center" }}
                 className="m-0 text-[11.5px] leading-[1.55] text-zinc-700 dark:text-zinc-300 max-w-[240px]"
               >
                 From timeless classics to bold statement pieces, our collections
                 are thoughtfully .
               </motion.p>
 
-              <div
+              <motion.div
+                animate={{
+                  y: prefersReducedMotion || isExpanded ? 0 : -74,
+                }}
+                transition={
+                  prefersReducedMotion
+                    ? { duration: 0 }
+                    : { duration: 1.35, ease: [0.16, 1, 0.3, 1] }
+                }
                 style={{
                   clipPath: "url(#marvella-shape-right)",
                 }}
@@ -1765,7 +2202,7 @@ function MarvellaCollectionsSection({
                   alt="Marvella studio collection portrait"
                   className="h-[230px] @md:h-[250px] w-full object-cover object-top transition-transform duration-500 hover:scale-[1.03]"
                 />
-              </div>
+              </motion.div>
             </div>
           </div>
 
@@ -1784,22 +2221,43 @@ function MarvellaCollectionsSection({
                   <button
                     type="button"
                     onClick={() => setActiveId(item.id)}
+                    onMouseEnter={() => arrowRefs.current[item.id]?.startAnimation()}
+                    onMouseLeave={() => arrowRefs.current[item.id]?.stopAnimation()}
                     aria-expanded={isActive}
                     className="w-full py-3.5 flex items-center justify-between gap-4 text-left cursor-pointer group"
                   >
                     <div className="flex items-center gap-3">
-                      {isActive && (
-                        <span
-                          className={cn(
-                            "h-8 w-8 rounded-full flex items-center justify-center shrink-0",
-                            isDark
-                              ? "bg-white text-zinc-950"
-                              : "bg-zinc-950 text-white",
-                          )}
-                        >
-                          <Globe className="h-4 w-4 stroke-[1.6]" />
-                        </span>
-                      )}
+                      <AnimatePresence>
+                        {isActive && (
+                          <motion.span
+                            key={`globe-bg-${item.id}`}
+                            initial={
+                              prefersReducedMotion
+                                ? false
+                                : { opacity: 0, scale: 0.35 }
+                            }
+                            animate={{ opacity: 1, scale: 1 }}
+                            exit={
+                              prefersReducedMotion
+                                ? { opacity: 0 }
+                                : { opacity: 0, scale: 0.35 }
+                            }
+                            transition={{
+                              duration: 0.95,
+                              ease: [0.16, 1, 0.3, 1],
+                            }}
+                            style={{ transformOrigin: "center center" }}
+                            className={cn(
+                              "h-8 w-8 rounded-full flex items-center justify-center shrink-0",
+                              isDark
+                                ? "bg-white text-zinc-950"
+                                : "bg-zinc-950 text-white",
+                            )}
+                          >
+                            <Globe className="h-4 w-4 stroke-[1.6]" />
+                          </motion.span>
+                        )}
+                      </AnimatePresence>
                       <div className="flex items-baseline gap-2">
                         <span
                           className={cn(
@@ -1824,7 +2282,12 @@ function MarvellaCollectionsSection({
                             : "border-zinc-300 text-zinc-700 group-hover:bg-zinc-100",
                         )}
                       >
-                        <ArrowRight className="h-3.5 w-3.5" />
+                        <ArrowRightIcon
+                          ref={(el) => {
+                            arrowRefs.current[item.id] = el;
+                          }}
+                          size={14}
+                        />
                       </span>
                     )}
                   </button>
@@ -1854,9 +2317,9 @@ function MarvellaCollectionsSection({
                                   initial={
                                     prefersReducedMotion
                                       ? false
-                                      : { y: 36, opacity: 0 }
+                                      : { x: -36, opacity: 0 }
                                   }
-                                  animate={{ y: 0, opacity: 1 }}
+                                  animate={{ x: 0, opacity: 1 }}
                                   transition={{
                                     duration: 1.45,
                                     delay: 0.12 + lineIdx * 0.24,
@@ -1872,10 +2335,10 @@ function MarvellaCollectionsSection({
                           <button
                             type="button"
                             className={cn(
-                              "inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-[10px] font-medium tracking-[0.05em] uppercase transition-colors cursor-pointer overflow-hidden",
+                              "relative z-10 inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-[10px] font-medium tracking-[0.05em] uppercase transition-colors cursor-pointer overflow-hidden",
                               isDark
-                                ? "border-white/30 text-white hover:bg-white hover:text-zinc-950"
-                                : "border-zinc-400/80 text-zinc-800 hover:bg-zinc-950 hover:text-white",
+                                ? "bg-[#090909] border-white/30 text-white hover:bg-white hover:text-zinc-950"
+                                : "bg-white border-zinc-400/80 text-zinc-800 hover:bg-zinc-950 hover:text-white",
                             )}
                           >
                             <motion.span
@@ -1910,15 +2373,41 @@ function MarvellaCollectionsSection({
   );
 }
 
-const MARVELLA_LOOKBOOK_ITEMS = [
+interface MarvellaLookbookItem {
+  id: string;
+  brand: string;
+  title: string;
+  year: string;
+  tag: string;
+  images: string[];
+  alt: string;
+}
+
+const MARVELLA_LOOKBOOK_ITEMS: MarvellaLookbookItem[] = [
   {
     id: "ikigai-jacket-momento",
     brand: "©ikigai -",
     title: "jacket momento",
     year: "2024",
     tag: "[Other]",
-    image:
-      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112598/13-1796112592619.jpg",
+    images: [
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796277050/5-1796277046495.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796277050/16-1796277046497.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796277050/15-1796277046498.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796277052/14-1796277046499.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796277052/8-1796277046501.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796277051/9-1796277046502.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796277051/10-1796277046505.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796277052/11-1796277046507.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796277052/12-1796277046508.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796277048/13-1796277046509.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796277049/7-1796277046510.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796277049/6-1796277046511.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796277050/4-1796277046512.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796277049/1-1796277046513.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796277050/2-1796277046514.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796277048/3-1796277046515.jpg",
+    ],
     alt: "Ikigai jacket momento look",
   },
   {
@@ -1927,8 +2416,22 @@ const MARVELLA_LOOKBOOK_ITEMS = [
     title: "cargo utility",
     year: "2024",
     tag: "[Other]",
-    image:
-      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112597/14-1796112592617.jpg",
+    images: [
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796277867/1-1796277865192.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796277867/2-1796277865193.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796277868/8-1796277865195.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796277871/7-1796277865197.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796277872/6-1796277865199.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796277871/5-1796277865200.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796277868/3-1796277865201.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796277869/4-1796277865202.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796277868/9-1796277865204.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796277869/10-1796277865205.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796277870/11-1796277865206.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796277870/12-1796277865207.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796277870/13-1796277865208.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796277869/14-1796277865209.jpg",
+    ],
     alt: "Marvella cargo utility look",
   },
   {
@@ -1937,19 +2440,19 @@ const MARVELLA_LOOKBOOK_ITEMS = [
     title: "relaxed tee",
     year: "2025",
     tag: "[Other]",
-    image:
-      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112598/13-1796112592619.jpg",
+    images: [
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796278563/10-1796278559596.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796278561/9-1796278559599.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796278561/8-1796278559601.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796278562/7-1796278559602.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796278562/6-1796278559603.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796278562/5-1796278559604.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796278562/4-1796278559605.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796278563/3-1796278559606.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796278563/2-1796278559607.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796278563/1-1796278559608.jpg",
+    ],
     alt: "Studio relaxed tee look",
-  },
-  {
-    id: "ikigai-utility-vest",
-    brand: "©ikigai -",
-    title: "utility vest",
-    year: "2025",
-    tag: "[Other]",
-    image:
-      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112597/14-1796112592617.jpg",
-    alt: "Ikigai utility vest look",
   },
   {
     id: "marvella-street-parka",
@@ -1957,8 +2460,19 @@ const MARVELLA_LOOKBOOK_ITEMS = [
     title: "street parka",
     year: "2024",
     tag: "[Other]",
-    image:
-      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112598/13-1796112592619.jpg",
+    images: [
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796280069/11-1796280065254.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796280069/10-1796280065255.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796280069/9-1796280065256.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796280071/8-1796280065257.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796280070/7-1796280065258.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796280067/6-1796280065261.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796280067/5-1796280065266.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796280068/4-1796280065267.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796280068/3-1796280065268.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796280069/2-1796280065269.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796280068/1-1796280065270.jpg",
+    ],
     alt: "Marvella street parka look",
   },
   {
@@ -1967,11 +2481,126 @@ const MARVELLA_LOOKBOOK_ITEMS = [
     title: "urban drape",
     year: "2025",
     tag: "[Other]",
-    image:
-      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112597/14-1796112592617.jpg",
+    images: [
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796280984/12-1796280982079.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796280987/11-1796280982080.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796280987/10-1796280982082.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796280986/9-1796280982083.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796280986/8-1796280982084.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796280984/7-1796280982085.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796280984/6-1796280982087.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796280985/5-1796280982088.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796280984/4-1796280982089.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796280985/3-1796280982090.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796280985/2-1796280982092.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796280986/1-1796280982093.jpg",
+    ],
     alt: "Studio urban drape look",
   },
+  {
+    id: "ikigai-utility-vest",
+    brand: "©ikigai -",
+    title: "utility vest",
+    year: "2025",
+    tag: "[Other]",
+    images: [
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796279195/3-1796279192538.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796279194/4-1796279192541.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796279195/5-1796279192543.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796279196/11-1796279192545.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796279196/10-1796279192547.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796279196/9-1796279192549.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796279197/8-1796279192550.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796279197/7-1796279192552.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796279197/6-1796279192553.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796279198/12-1796279192555.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796279199/13-1796279192559.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796279199/14-1796279192561.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796279199/15-1796279192563.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796279200/2-1796279192565.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796279199/1-1796279192567.jpg",
+    ],
+    alt: "Ikigai utility vest look",
+  },
 ];
+
+function MarvellaLookbookCardImage({
+  images,
+  alt,
+  isInView,
+  prefersReducedMotion,
+  className,
+}: {
+  images: string[];
+  alt: string;
+  isInView: boolean;
+  prefersReducedMotion: boolean | null;
+  className: string;
+}) {
+  const imgRefs = useRef<(HTMLImageElement | null)[]>([]);
+
+  useEffect(() => {
+    if (prefersReducedMotion || !isInView || images.length <= 1) return;
+
+    let rafId = 0;
+    let currentIdx = 0;
+    let lastSwap = 0;
+    const total = images.length;
+
+    const tick = (now: number) => {
+      if (now - lastSwap >= 360) {
+        lastSwap = now;
+        const next = (currentIdx + 1) % total;
+
+        const prevEl = imgRefs.current[currentIdx];
+        const nextEl = imgRefs.current[next];
+        if (nextEl && nextEl.complete && nextEl.naturalWidth > 0) {
+          if (prevEl) prevEl.style.opacity = "0";
+          nextEl.style.opacity = "1";
+          currentIdx = next;
+        }
+      }
+
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [images, isInView, prefersReducedMotion]);
+
+  if (images.length <= 1) {
+    return (
+      <img
+        src={images[0]}
+        alt={alt}
+        className={cn(
+          "w-full object-cover object-top transition-transform duration-500 hover:scale-[1.03]",
+          className,
+        )}
+      />
+    );
+  }
+
+  return (
+    <div className={cn("relative w-full overflow-hidden", className)}>
+      {images.map((src, idx) => (
+        <img
+          key={`${idx}-${src}`}
+          ref={(el) => {
+            imgRefs.current[idx] = el;
+          }}
+          src={src}
+          alt={idx === 0 ? alt : ""}
+          aria-hidden={idx !== 0}
+          loading="eager"
+          decoding="sync"
+          style={{ opacity: idx === 0 ? 1 : 0 }}
+          className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-500 hover:scale-[1.03]"
+        />
+      ))}
+    </div>
+  );
+}
 
 function MarvellaLookbookCarouselSection({
   isDark,
@@ -2134,7 +2763,7 @@ function MarvellaLookbookCarouselSection({
                   ease: [0.16, 1, 0.3, 1],
                 }}
                 style={{ transformOrigin: "center center" }}
-                className="h-7 w-7 rounded-full bg-[#F97316] text-white flex items-center justify-center shadow-sm hover:scale-105 transition-transform cursor-pointer"
+                className="h-7 w-7 rounded-full bg-[var(--primary)] text-white flex items-center justify-center shadow-sm hover:scale-105 transition-transform cursor-pointer"
               >
                 <Plus className="h-3.5 w-3.5 stroke-[2.2]" />
               </motion.button>
@@ -2219,7 +2848,7 @@ function MarvellaLookbookCarouselSection({
                         ease: [0.16, 1, 0.3, 1],
                       }}
                       style={{ transformOrigin: "center center" }}
-                      className="h-7 w-7 rounded-full bg-[#F97316] text-white flex items-center justify-center shadow-sm hover:scale-105 transition-transform cursor-pointer"
+                      className="h-7 w-7 rounded-full bg-[var(--primary)] text-white flex items-center justify-center shadow-sm hover:scale-105 transition-transform cursor-pointer"
                     >
                       <Plus className="h-3.5 w-3.5 stroke-[2.2]" />
                     </motion.button>
@@ -2283,17 +2912,18 @@ function MarvellaLookbookCarouselSection({
                         isDark ? "bg-zinc-900" : "bg-[#E9ECEE]",
                       )}
                     >
-                      <img
-                        src={item.image}
+                      <MarvellaLookbookCardImage
+                        images={item.images}
                         alt={item.alt}
-                        className={cn(
-                          "w-full object-cover object-top transition-transform duration-500 hover:scale-[1.03]",
+                        isInView={isSectionInView || hasInteracted}
+                        prefersReducedMotion={prefersReducedMotion}
+                        className={
                           visibleCount === 1
                             ? "h-[280px]"
                             : visibleCount === 2
                               ? "h-[240px]"
-                              : "h-[268px]",
-                        )}
+                              : "h-[268px]"
+                        }
                       />
                     </div>
                   </motion.div>
@@ -2913,9 +3543,11 @@ function MarvellaHeroPreview({
 
         const prevEl = imgRefs.current[currentIdx];
         const nextEl = imgRefs.current[next];
-        if (prevEl) prevEl.style.opacity = "0";
-        if (nextEl) nextEl.style.opacity = "1";
-        currentIdx = next;
+        if (nextEl && nextEl.complete && nextEl.naturalWidth > 0) {
+          if (prevEl) prevEl.style.opacity = "0";
+          nextEl.style.opacity = "1";
+          currentIdx = next;
+        }
 
         if (currentIdx >= lastIdx) {
           return;
@@ -3266,7 +3898,7 @@ function MarvellaHeroPreview({
                 type="button"
                 aria-label="Quick add"
                 className={cn(
-                  "relative z-10 h-7 w-7 rounded-full bg-[#F97316] text-white flex items-center justify-center ring-2 shadow-sm cursor-pointer",
+                  "relative z-10 h-7 w-7 rounded-full bg-[var(--primary)] text-white flex items-center justify-center ring-2 shadow-sm cursor-pointer",
                   isDark ? "ring-[#0D0D0D]" : "ring-[#F3F3F1]",
                 )}
               >
@@ -3358,7 +3990,7 @@ function MarvellaHeroPreview({
               style={{ transformOrigin: "center center" }}
               className="inline-flex"
             >
-              <OrangeStarburstGlyph className="h-4 w-4 text-[#F97316]" />
+              <OrangeStarburstGlyph className="h-4 w-4 text-[var(--primary)]" />
             </motion.span>
           </div>
         </div>
@@ -3408,7 +4040,7 @@ function MarvellaHeroPreview({
                 type="button"
                 aria-label="Quick add"
                 className={cn(
-                  "relative z-10 h-8 w-8 rounded-full bg-[#F97316] text-white flex items-center justify-center ring-2 shadow-sm hover:scale-105 transition-transform cursor-pointer",
+                  "relative z-10 h-8 w-8 rounded-full bg-[var(--primary)] text-white flex items-center justify-center ring-2 shadow-sm hover:scale-105 transition-transform cursor-pointer",
                   isDark ? "ring-[#0D0D0D]" : "ring-[#F3F3F1]",
                 )}
               >
@@ -3433,7 +4065,7 @@ function MarvellaHeroPreview({
                 style={{ transformOrigin: "center center" }}
                 className="inline-flex"
               >
-                <OrangeStarburstGlyph className="h-5 w-5 text-[#F97316]" />
+                <OrangeStarburstGlyph className="h-5 w-5 text-[var(--primary)]" />
               </motion.span>
             </div>
 
@@ -3618,6 +4250,7 @@ export function MarvellaTemplateView() {
       title="Marvella"
       description="An editorial fashion and streetwear hero template built on a 4-column dashed architectural grid with oversized background typography, layered studio portrait, orange micro-accents, and a chamfered [CHECK] CTA."
       demoDomain="https://marvella.avaraui.com"
+      defaultPrimaryColor="#F97316"
       defaultFont={{
         className: cn(inter.className, dmSans.className),
         fontFamily: inter.style.fontFamily,
