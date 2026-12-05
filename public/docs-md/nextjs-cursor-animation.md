@@ -165,6 +165,76 @@ export default function Example() {
 - `images`, `distance` and `label` only affect `image-trail`; `columns` only `pixel-trail`; `name` only `name-tag`.
 - Without `children` each variant renders its own demo content. The root is `min-h-[420px] sm:min-h-[520px]`; override it with `className`.
 
+**Ask before you pick.** This page has 7 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+
+All 7 options as live previews: https://avaraui.com/view/cursor-animation
+
+**When to use it.** Seven soft, blurred cursor effects for any region, all one component switched by `variant`. Find out whether the effect should leave a trail, label what is under the pointer or pull toward it, then offer the matching looks.
+
+**Gotchas:**
+
+- All looks are one item, `cursor-animation`; set `variant` on `CursorAnimation` to pick the look. The default is `image-trail`.
+- `label`, `cursor` and `magnetic` react to elements marked `data-cursor-label`, `data-cursor-grow` and `data-cursor-magnet`; without those marks the effect has nothing to act on.
+- Without `children` each variant renders its own demo content. The root is `min-h-[420px] sm:min-h-[520px]`; override it with `className`.
+
+### The 7 variants
+
+1. **Image trail** (`image-trail`): Images are left behind the pointer and fade away as it moves. The default look.
+   - Live: https://avaraui.com/view/cursor-animation/image-trail
+   - Best for: a portfolio, gallery or creative studio hero
+   - Avoid if: you have no images to trail
+   - Traits: image trail, default
+   - Install: `npx shadcn@latest add @avara-ui/cursor-animation`
+   - Docs: https://avaraui.com/docs/nextjs/cursor-animation#image-trail
+2. **Pixel trail** (`pixel-trail`): Hard squares in the theme colour strike under the pointer and fade out in a blur.
+   - Live: https://avaraui.com/view/cursor-animation/pixel-trail
+   - Best for: a playful or retro card or hero
+   - Avoid if: you want a smooth, soft pointer
+   - Traits: squares, theme colour, columns prop
+   - Install: `npx shadcn@latest add @avara-ui/cursor-animation`
+   - Set these props: `{"variant":"pixel-trail"}`
+   - Docs: https://avaraui.com/docs/nextjs/cursor-animation#pixel-trail
+3. **Glow trail** (`glow-trail`): A comet of soft dots chases the pointer and fades to nothing.
+   - Live: https://avaraui.com/view/cursor-animation/glow-trail
+   - Best for: a dark, atmospheric hero or product page
+   - Avoid if: you need to label or highlight elements
+   - Traits: soft dots, comet
+   - Install: `npx shadcn@latest add @avara-ui/cursor-animation`
+   - Set these props: `{"variant":"glow-trail"}`
+   - Docs: https://avaraui.com/docs/nextjs/cursor-animation#glow-trail
+4. **Label pill** (`label`): A soft pointer that opens into a pill over any element marked `data-cursor-label`.
+   - Live: https://avaraui.com/view/cursor-animation/label
+   - Best for: captions like View or Drag over cards and media
+   - Avoid if: nothing on the page needs a hover label
+   - Traits: pill, data-cursor-label
+   - Install: `npx shadcn@latest add @avara-ui/cursor-animation`
+   - Set these props: `{"variant":"label"}`
+   - Docs: https://avaraui.com/docs/nextjs/cursor-animation#label-pill
+5. **Frosted disc** (`cursor`): A spring-follow dot that scales up and blends over any element marked `data-cursor-grow`.
+   - Live: https://avaraui.com/view/cursor-animation/cursor
+   - Best for: a custom cursor that grows over links and buttons
+   - Avoid if: you want a trail instead of a single dot
+   - Traits: spring follow, blend, data-cursor-grow
+   - Install: `npx shadcn@latest add @avara-ui/cursor-animation`
+   - Set these props: `{"variant":"cursor"}`
+   - Docs: https://avaraui.com/docs/nextjs/cursor-animation#frosted-disc
+6. **Name tag** (`name-tag`): A pointer with a tag that trails a beat behind, like a shared editor. Set `name`.
+   - Live: https://avaraui.com/view/cursor-animation/name-tag
+   - Best for: collaboration or multiplayer-style pages
+   - Avoid if: there is no person or name to show
+   - Traits: tag, name prop, lagging
+   - Install: `npx shadcn@latest add @avara-ui/cursor-animation`
+   - Set these props: `{"variant":"name-tag"}`
+   - Docs: https://avaraui.com/docs/nextjs/cursor-animation#name-tag
+7. **Magnetic** (`magnetic`): A dot opens into a frame around any element marked `data-cursor-magnet`, which leans toward the pointer.
+   - Live: https://avaraui.com/view/cursor-animation/magnetic
+   - Best for: buttons and links that should feel pulled toward the pointer
+   - Avoid if: nothing on the page is a target to snap to
+   - Traits: frame, leans toward pointer, data-cursor-magnet
+   - Install: `npx shadcn@latest add @avara-ui/cursor-animation`
+   - Set these props: `{"variant":"magnetic"}`
+   - Docs: https://avaraui.com/docs/nextjs/cursor-animation#magnetic
+
 ## Props Reference
 
 | Prop | Type | Default | Description |
