@@ -88,6 +88,25 @@ export default function FilledInput() {
 }
 ```
 
+## Soft
+
+- Use `variant="soft"` for a soft gray well inside a white margin that darkens on focus, the same look as the Date Picker.
+
+```tsx
+import { InputBlock } from "@/components/custom/blocks/InputBlock";
+
+export default function SoftInput() {
+  return (
+    <InputBlock
+      variant="soft"
+      label="Email Address"
+      placeholder="Enter your email..."
+      helperText="We'll never share your data."
+    />
+  );
+}
+```
+
 ## Underlined
 
 - Use `variant="underlined"` to reduce the chrome to a single baseline rule.
@@ -207,7 +226,7 @@ export default function PillInputs() {
 
 ## About Shadcn Input
 
-**What it is.** `InputBlock` is a styled text-field component supporting `default`, `filled`, `underlined`, `glow`, `pill` and `password-strength` variants, plus built-in password visibility toggles and keyboard-navigable autocomplete suggestions.
+**What it is.** `InputBlock` is a styled text-field component supporting `default`, `filled`, `soft`, `underlined`, `glow`, `pill` and `password-strength` variants, plus built-in password visibility toggles and keyboard-navigable autocomplete suggestions.
 
 **How it is built.** Extends native `React.InputHTMLAttributes<HTMLInputElement>` with Tailwind CSS styling and focus and error rings that follow `--primary` or `color`. Suggestions use the ARIA `combobox` and `listbox` roles, and the strength bar has `role="meter"`. It forwards its ref to the `input` and needs only `lucide-react`.
 
@@ -303,7 +322,7 @@ This component extends `React.InputHTMLAttributes<HTMLInputElement>`, meaning yo
 | `onSuggestionSelect` | `(value: string) => void` | `undefined` | Fired after a suggestion is written into the field. The regular `onChange` fires as well. |
 | `maxSuggestions` | `number` | `8` | Maximum rows shown at once; further matches scroll. |
 | `inputSize` | `"sm" \| "md" \| "lg"` | `"md"` | Uniformly scales the height, padding, text size, and icon size of the input or dropzone. |
-| `variant` | `"default" \| "filled" \| "underlined" \| "glow" \| "pill" \| "password-strength"` | `"default"` | Determines the visual styling of the borders, background, and focus rings. |
+| `variant` | `"default" \| "filled" \| "soft" \| "underlined" \| "glow" \| "pill" \| "password-strength"` | `"default"` | Determines the visual styling of the borders, background, and focus rings. |
 | `color` | `"primary" \| "lavender" \| "indigo" \| "rose" \| "emerald" \| "zinc" \| string` | `"primary"` | Applies the global color theme to the focus ring, glow shadow, and drag-active states. The default follows your theme's `--primary`. Accepts hex codes. |
 | `label` | `string` | `undefined` | Renders a bold, accessible label directly above the input. |
 | `floatingLabel` | `boolean` | `false` | Floats the label onto the top border when focused or filled. Used by the `password-strength` variant. |

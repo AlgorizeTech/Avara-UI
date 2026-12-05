@@ -73,7 +73,7 @@ export default function LaunchDate() {
 
 ## Date and time
 
-- Set `showTime` to add hour, minute and AM / PM controls. The popover stays open until Done.
+- Set `showTime` to unfold a time rail beside the calendar once a day is picked (under it on a phone). The popover stays open until Done.
 
 ```tsx
 import { useState } from "react";
@@ -90,29 +90,6 @@ export default function LaunchDateTime() {
       disablePast
       label="Launch date and time"
       helperText="Pick a day, set the time, then press Done."
-    />
-  );
-}
-```
-
-## Future dates only
-
-- Use `disablePast` to grey out earlier days. `minDate` and `maxDate` set any window.
-
-```tsx
-import { useState } from "react";
-import { DatePickerBlock } from "@/components/custom/blocks/DatePickerBlock";
-
-export default function FutureOnly() {
-  const [date, setDate] = useState<Date | null>(null);
-
-  return (
-    <DatePickerBlock
-      value={date}
-      onChange={setDate}
-      disablePast
-      label="Delivery date"
-      helperText="Today and later only."
     />
   );
 }
@@ -135,29 +112,6 @@ export default function RequiredDate() {
       onChange={setDate}
       label="Launch date"
       error={!date ? "Please choose a launch date." : undefined}
-    />
-  );
-}
-```
-
-## Sunday start
-
-- `weekStartsOn` set to `0` starts the week on Sunday.
-
-```tsx
-import { useState } from "react";
-import { DatePickerBlock } from "@/components/custom/blocks/DatePickerBlock";
-
-export default function SundayStart() {
-  const [date, setDate] = useState<Date | null>(null);
-
-  return (
-    <DatePickerBlock
-      value={date}
-      onChange={setDate}
-      weekStartsOn={0}
-      label="Birthday"
-      placeholder="Select your birthday"
     />
   );
 }
@@ -204,7 +158,7 @@ export default function SundayStart() {
 | `minDate` | `Date` | `undefined` | Earliest selectable day. With `disablePast`, the later one wins. |
 | `maxDate` | `Date` | `undefined` | Latest selectable day. |
 | `weekStartsOn` | `0 \| 1` | `1` | First day of the week: `1` Monday, `0` Sunday. |
-| `showTime` | `boolean` | `false` | Adds hour, minute and AM / PM controls and a Done button. |
+| `showTime` | `boolean` | `false` | Unfolds a time rail (hour, minute, AM / PM) beside the calendar after a day is picked, with a Done button. |
 | `timeFormat` | `"12h" \| "24h"` | `"12h"` | 12-hour clock with AM / PM, or 24-hour. |
 | `minuteStep` | `number` | `5` | Minute granularity of the stepper. |
 | `inline` | `boolean` | `false` | Draws the calendar on the page instead of in a popover. |
@@ -218,7 +172,7 @@ export default function SundayStart() {
 
 ## How do I enable time selection alongside the calendar?
 
-Pass `showTime`. Hour and minute steppers and an AM / PM switch appear under the month, and the popover stays open until **Done**. The `Date` in `value` carries the time; `timeFormat="24h"` and `minuteStep` adjust the clock.
+Pass `showTime`. Once a day is picked, a time rail unfolds beside the calendar (under it on a phone) with hour and minute steppers and an AM / PM switch, and the popover stays open until **Done**. The `Date` in `value` carries the time; `timeFormat="24h"` and `minuteStep` adjust the clock.
 
 ## How do I block past dates or limit `DatePickerBlock` to a date window?
 
