@@ -26,7 +26,10 @@ export interface GlassBackdropProps extends React.HTMLAttributes<HTMLDivElement>
    * Any CSS colour. The defaults are violet, sky and peach. Ignored by `solid`.
    */
   aurora?: [string, string, string];
-  /** Optional custom background image URL for liquid-glass variant. */
+  /**
+   * Background image URL. `liquid-glass` refracts it; `glass` shows it full-bleed
+   * behind the panels instead of the aurora. Fades in once loaded.
+   */
   bgImage?: string;
   /** Classes for the inner grid — row heights, gaps, a max width. */
   gridClassName?: string;
@@ -34,6 +37,41 @@ export interface GlassBackdropProps extends React.HTMLAttributes<HTMLDivElement>
   wrapperClassName?: string;
   /** Dynamic rounding radius for the wrapper/backdrop. Can be a string ("1.5rem", "var(--radius-3xl)") or number (px). */
   radius?: string | number;
+}
+
+// Fades the photo in on load so it never pops. Cached images that finish before
+// hydration are caught by the `complete` check.
+function BackdropImage({
+  src,
+  className,
+  style,
+}: {
+  src: string;
+  className?: string;
+  style?: React.CSSProperties;
+}) {
+  const ref = React.useRef<HTMLImageElement>(null);
+  const [loaded, setLoaded] = React.useState(false);
+  React.useEffect(() => {
+    const img = ref.current;
+    if (img?.complete && img.naturalWidth > 0) setLoaded(true);
+  }, [src]);
+  return (
+    <img
+      ref={ref}
+      src={src}
+      alt=""
+      aria-hidden="true"
+      decoding="async"
+      onLoad={() => setLoaded(true)}
+      style={style}
+      className={cn(
+        "absolute inset-0 size-full object-cover select-none pointer-events-none rounded-[inherit] transition-opacity duration-700 ease-out motion-reduce:transition-none",
+        loaded ? "opacity-100" : "opacity-0",
+        className,
+      )}
+    />
+  );
 }
 
 export function GlassBackdrop({
@@ -58,19 +96,17 @@ export function GlassBackdrop({
         <div
           data-liquid-glass=""
           className={cn(
-            "relative isolate w-full h-auto min-h-0 lg:h-full lg:min-h-[560px] flex flex-col justify-center overflow-hidden rounded-[var(--radius-3xl,2rem)] border border-white/10 text-white p-4 sm:p-6",
+            "relative isolate w-full h-auto min-h-0 lg:h-full lg:min-h-[560px] flex flex-col justify-center overflow-hidden rounded-[var(--radius-3xl,2rem)] text-white p-4 sm:p-6",
             className,
           )}
           {...props}
         >
           {/* Full-bleed background image - spans 100% width and height of outer container, completely unwrapped */}
           <LiquidGlassSvgFilter id={filterId} bgImage={liquidBg} />
-          <img
+          <BackdropImage
             src={liquidBg}
-            alt=""
-            aria-hidden="true"
             style={radius ? { borderRadius: formatRadius(radius) } : undefined}
-            className="absolute inset-0 w-full h-full object-cover select-none pointer-events-none z-0 rounded-[inherit]"
+            className="z-0"
           />
 
           {/* LiquidGlassWrapper wraps ONLY the component grid area */}
@@ -109,7 +145,13 @@ export function GlassBackdrop({
       >
         {/* The blobs are what the glass blurs. They sit still — the only thing
           that moves on this page is the live marker on the dial. */}
-        {variant === "glass" && (
+        {variant === "glass" && bgImage && (
+          <>
+            <BackdropImage src={bgImage} className="-z-10" />
+            <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-black/10 dark:bg-black/45" />
+          </>
+        )}
+        {variant === "glass" && !bgImage && (
           <div
             aria-hidden
             className="pointer-events-none absolute inset-0 -z-10"
@@ -163,24 +205,26 @@ export interface GlassPanelProps extends React.HTMLAttributes<HTMLDivElement> {
   radius?: string | number;
 }
 
+// No strokes: each surface is lit by an inset top highlight and a long, soft,
+// negative-spread drop, so edges come from light and tone, not a border.
 const SURFACES: Record<SurfaceVariant, { base: string; hover: string }> = {
   glass: {
     base:
-      "border border-card/70 bg-card/55 shadow-[inset_0_1px_0_rgba(255,255,255,0.75),0_24px_48px_-28px_rgba(15,23,42,0.35)] backdrop-blur-2xl " +
-      "dark:border-foreground/10 dark:bg-foreground/[0.06] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_24px_48px_-28px_rgba(0,0,0,0.9)]",
-    hover: "hover:bg-card/70 dark:hover:bg-foreground/[0.09]",
+      "bg-card/40 backdrop-blur-md backdrop-saturate-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.8),inset_0_-1px_0_rgba(255,255,255,0.15),0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] " +
+      "dark:bg-foreground/[0.06] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_1px_2px_rgba(0,0,0,0.3),0_24px_48px_-28px_rgba(0,0,0,0.9)]",
+    hover:
+      "hover:bg-card/55 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_24px_48px_-24px_rgb(0_0_0/0.28)] dark:hover:bg-foreground/[0.09]",
   },
   solid: {
     base:
-      "border border-border bg-card shadow-[0_1px_2px_rgba(0,0,0,0.04),0_16px_40px_-20px_rgba(15,23,42,0.25)] " +
+      "bg-card shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] " +
       "dark:shadow-[0_1px_2px_rgba(0,0,0,0.4),0_16px_40px_-20px_rgba(0,0,0,0.9)]",
-    hover:
-      "hover:shadow-[0_1px_2px_rgba(0,0,0,0.04),0_24px_48px_-20px_rgba(15,23,42,0.3)]",
+    hover: "hover:shadow-[0_24px_48px_-24px_rgb(0_0_0/0.28)]",
   },
   "liquid-glass": {
     base:
-      "border border-white/35 bg-white/15 text-white shadow-[0_8px_32px_rgba(0,0,0,0.15),inset_0_1px_1px_rgba(255,255,255,0.5)]",
-    hover: "hover:bg-white/25 hover:border-white/50",
+      "bg-white/15 text-white backdrop-saturate-150 shadow-[0_8px_32px_rgba(0,0,0,0.15),inset_0_1px_1px_rgba(255,255,255,0.5),inset_0_0_0_1px_rgba(255,255,255,0.1)]",
+    hover: "hover:bg-white/25",
   },
 };
 
@@ -206,7 +250,7 @@ export function GlassPanel({
         SHAPES[shape],
         interactive &&
           cn(
-            "cursor-pointer transition-[transform,background-color,box-shadow] duration-200 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0",
+            "cursor-pointer transition-[transform,background-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 active:scale-[0.98] active:duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100",
             surface.hover,
           ),
         className,

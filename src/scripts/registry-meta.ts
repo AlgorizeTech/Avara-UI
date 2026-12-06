@@ -898,9 +898,9 @@ export const META: Record<string, ItemMeta> = {
   },
   "image-compare": {
     description:
-      "A before/after image slider with five handle styles and drag or click positioning. Use it for retouching, redesign and product comparison sections.",
+      "A before/after image slider whose divider swings like a rope (or glides straight), with an Original / Enhanced switch. Use it for retouching, redesign and product comparison sections.",
     categories: ["media"],
-    docs: "Named export: ImageCompare. `beforeImage` and `afterImage` take URLs, with `beforeLabel` / `afterLabel` for the badges and `initialPosition` as a 0-100 percentage. Variants: classic-slider | split-handle | glowing-divider | badge-overlay | minimal. Both images should share an aspect ratio or the reveal will misalign.",
+    docs: "Named export: ImageCompare. `variant` is elastic (rope divider that bows and swings back) or plain (straight). `beforeImage` (left) and `afterImage` (right) take URLs, with `beforeLabel` / `afterLabel` for the switch and alt text, and `initialPosition` as a 0-100 percentage of the frame showing the before image. Both images should share an aspect ratio. It fills the width of its parent.",
   },
   "tech-stack": {
     usageDependencies: ["icons"],

@@ -31,7 +31,7 @@ const featuredComponents: FeaturedItem[] = [
 	{ slug: "carousel", variant: "carousel-radial", title: "Carousel", countText: "Radial Carousel" },
 	{ slug: "card-stack", variant: "card-stack-fan", title: "Card Stack", countText: "Fan Loop" },
 	{ slug: "folder", variant: "folder", title: "Folder", countText: "Tactile File Folder" },
-	{ slug: "image-compare", variant: "image-compare-classic", title: "Image Compare", countText: "Classic Slider" },
+	{ slug: "image-compare", variant: "image-compare-elastic", title: "Image Compare", countText: "Elastic Slider" },
 	{ slug: "collapsible", variant: "collapsible-settings", title: "Collapsible", countText: "Settings Panel" },
 	{ slug: "flavour-carousel", variant: "flavour-carousel", title: "Flavour Carousel", countText: "Product Flavour Hero" },
 	{ slug: "brand-bridge", variant: "brand-bridge-hub", title: "Brand Bridge", countText: "Core Stack Hub" },

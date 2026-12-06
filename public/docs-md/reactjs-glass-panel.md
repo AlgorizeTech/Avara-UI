@@ -1,12 +1,12 @@
 ---
 title: "Shadcn Glass Panel"
-description: "Shadcn Glass Panel. A frosted-glass bento system (`GlassBackdrop`, `GlassPanel`, `useSurface`) with four shape hierarchies (`slab`, `tile`, `disc`."
+description: "Shadcn Glass Panel. A frosted-glass bento system (`GlassBackdrop`, `GlassPanel`, `useSurface`) with `liquid-glass` and soft `glass` surfaces over a photo."
 url: https://avaraui.com/docs/nextjs/glass-panel
 ---
 
 # Shadcn Glass Panel
 
-A frosted-glass bento system (`GlassBackdrop`, `GlassPanel`, `useSurface`) with four shape hierarchies (`slab`, `tile`, `disc`, `capsule`) and `glass`, `solid`, and `liquid-glass` modes.
+A frosted-glass bento system (`GlassBackdrop`, `GlassPanel`, `useSurface`) with `liquid-glass` and soft `glass` surfaces over a photo, panel shapes and a 12-column grid.
 
 ## Installation
 
@@ -23,108 +23,86 @@ npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
 npx shadcn@latest add @avara-ui/glass-panel
 ```
 
-## Four shapes
-
-The same recipe with four corner treatments. Radius is the only difference, so it reads as hierarchy.
-
-- `shape="slab" | "tile" | "disc" | "capsule"` on `GlassPanel` picks the corner treatment — 32px, 24px, a circle, a pill. `disc` also forces a square aspect so it stays round.
-- `GlassBackdrop` is the ground: three blurred blobs and a `grid-cols-1 md:grid-cols-6 lg:grid-cols-12` grid. Span panels with plain Tailwind (`lg:col-span-8`).
-
-```tsx
-import { GlassBackdrop, GlassPanel } from "@/components/custom/blocks/GlassPanelBlock";
-
-export default function Shapes() {
-  return (
-    <GlassBackdrop className="rounded-[36px]">
-      <GlassPanel shape="slab" className="h-28 lg:col-span-3">slab</GlassPanel>
-      <GlassPanel shape="tile" className="h-28 lg:col-span-3">tile</GlassPanel>
-      <GlassPanel shape="disc" className="w-28 lg:col-span-3">disc</GlassPanel>
-      <GlassPanel shape="capsule" className="h-12 lg:col-span-3">capsule</GlassPanel>
-    </GlassBackdrop>
-  );
-}
-```
-
-## Bento layout
-
-A slab, an interactive tile, three discs and a row of capsules on a custom aurora.
-
-- `aurora` on `GlassBackdrop` takes three CSS colours for the blobs the glass blurs — top-left, top-right, bottom. The panels adapt because they are translucent.
-- `interactive` on a `GlassPanel` adds a pointer cursor and a small lift on hover — for panels that open something.
-
-```tsx
-import { GlassBackdrop, GlassPanel } from "@/components/custom/blocks/GlassPanelBlock";
-
-export default function Bento() {
-  return (
-    <GlassBackdrop className="rounded-[36px]" aurora={["#f9a8d4", "#a5b4fc", "#fde68a"]}>
-      <GlassPanel shape="slab" className="p-8 lg:col-span-8">
-        <h2 className="text-2xl font-semibold tracking-tight">The hero surface</h2>
-        <p className="mt-2 text-sm text-foreground/60">One recipe, four shapes.</p>
-      </GlassPanel>
-
-      <GlassPanel shape="tile" interactive className="p-6 lg:col-span-4">
-        Lifts on hover and shows a pointer.
-      </GlassPanel>
-
-      <div className="grid grid-cols-3 gap-4 lg:col-span-6">
-        <GlassPanel shape="disc" className="grid place-items-center text-2xl font-semibold">128</GlassPanel>
-        <GlassPanel shape="disc" className="grid place-items-center text-2xl font-semibold">4</GlassPanel>
-        <GlassPanel shape="disc" className="grid place-items-center text-2xl font-semibold">2</GlassPanel>
-      </div>
-
-      <div className="flex flex-wrap gap-2 lg:col-span-6">
-        <GlassPanel shape="capsule" className="px-4 py-2 text-sm">Design systems</GlassPanel>
-        <GlassPanel shape="capsule" className="px-4 py-2 text-sm">Motion</GlassPanel>
-      </div>
-    </GlassBackdrop>
-  );
-}
-```
-
-## Solid
-
-The same layout with variant="solid": plain cards with a shadow, no aurora.
-
-- Set `variant="solid"` on `GlassBackdrop` and every panel inside reads it through context. A single `GlassPanel` can override with its own `variant`.
-
-```tsx
-import { GlassBackdrop, GlassPanel } from "@/components/custom/blocks/GlassPanelBlock";
-
-export default function Solid() {
-  // No glass, no aurora: white cards with a shadow on a flat ground.
-  return (
-    <GlassBackdrop variant="solid" className="rounded-[var(--radius-3xl,2rem)]">
-      <GlassPanel shape="slab" className="p-8 lg:col-span-8">
-        <h2 className="text-2xl font-semibold tracking-tight">The hero surface</h2>
-      </GlassPanel>
-      <GlassPanel shape="tile" interactive className="p-6 lg:col-span-4">
-        Lifts on hover.
-      </GlassPanel>
-    </GlassBackdrop>
-  );
-}
-```
-
 ## Liquid glass
 
-The same layout inside a liquid-glass refraction surface with pure white glass elements.
+A trip planner on a refractive liquid-glass surface over a photo.
 
-- Set `variant="liquid-glass"` on `GlassBackdrop` for realistic fluid refraction with custom background image support and pure white glass panels.
+- `variant="liquid-glass"` on `GlassBackdrop` refracts the background image behind white glass panels. Pass `bgImage` for your own.
 
 ```tsx
 import { GlassBackdrop, GlassPanel } from "@/components/custom/blocks/GlassPanelBlock";
 
-export default function LiquidGlass() {
+export default function TripPlanner() {
   return (
-    <GlassBackdrop variant="liquid-glass" className="rounded-[var(--radius-3xl,2rem)]">
-      <GlassPanel shape="slab" className="p-8 lg:col-span-8">
-        <h2 className="text-2xl font-semibold tracking-tight">Liquid glass surface</h2>
-        <p className="mt-2 text-sm text-white/80">Refractive fluid SVG filter with pure white glass elements.</p>
+    <GlassBackdrop
+      variant="liquid-glass"
+      wrapperClassName="lg:w-full lg:max-w-full"
+      gridClassName="p-6 sm:p-10 lg:p-12"
+      className="rounded-[var(--radius-3xl,2rem)]"
+    >
+      <GlassPanel shape="slab" className="flex flex-col justify-between gap-10 p-7 lg:col-span-8">
+        <div className="flex gap-2">
+          <GlassPanel shape="capsule" className="px-3 py-1 text-xs font-medium">12–14 Sep</GlassPanel>
+          <GlassPanel shape="capsule" className="px-3 py-1 text-xs font-medium">2 travellers</GlassPanel>
+        </div>
+        <div>
+          <p className="text-sm font-medium text-foreground/70">Weekend escape</p>
+          <h2 className="mt-1 text-4xl font-semibold tracking-tight">Three days in the mountains</h2>
+        </div>
       </GlassPanel>
 
-      <GlassPanel shape="tile" interactive className="p-6 lg:col-span-4">
-        Frosted glass tile on fluid background.
+      <GlassPanel shape="tile" className="p-6 lg:col-span-4">
+        <p className="text-sm font-medium text-foreground/70">Forecast</p>
+        <p className="mt-1 text-5xl font-semibold tracking-tight tabular-nums">18°</p>
+        <p className="text-sm text-foreground/70">Clear skies · low 6°</p>
+      </GlassPanel>
+
+      <GlassPanel shape="tile" interactive className="p-6 lg:col-span-12">
+        <p className="text-sm font-medium text-foreground/70">Stay</p>
+        <p className="mt-1 text-lg font-semibold">Alpine Lodge · $184 / night</p>
+      </GlassPanel>
+    </GlassBackdrop>
+  );
+}
+```
+
+## Soft glass
+
+The same planner as quiet frosted panels over a full-bleed photo, with no gradient behind them.
+
+- `bgImage` on `GlassBackdrop` replaces the aurora with a full-bleed photo that fades in once loaded. The frosted panels blur it.
+
+```tsx
+import { GlassBackdrop, GlassPanel } from "@/components/custom/blocks/GlassPanelBlock";
+
+export default function TripPlanner() {
+  // Default glass variant with a photo: the image fades in behind the frosted panels.
+  return (
+    <GlassBackdrop
+      bgImage="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80"
+      gridClassName="p-6 sm:p-10 lg:p-12"
+      className="rounded-[var(--radius-3xl,2rem)]"
+    >
+      <GlassPanel shape="slab" className="flex flex-col justify-between gap-10 p-7 lg:col-span-8">
+        <div className="flex gap-2">
+          <GlassPanel shape="capsule" className="px-3 py-1 text-xs font-medium">12–14 Sep</GlassPanel>
+          <GlassPanel shape="capsule" className="px-3 py-1 text-xs font-medium">2 travellers</GlassPanel>
+        </div>
+        <div>
+          <p className="text-sm font-medium text-foreground/70">Weekend escape</p>
+          <h2 className="mt-1 text-4xl font-semibold tracking-tight">Three days in the mountains</h2>
+        </div>
+      </GlassPanel>
+
+      <GlassPanel shape="tile" className="p-6 lg:col-span-4">
+        <p className="text-sm font-medium text-foreground/70">Forecast</p>
+        <p className="mt-1 text-5xl font-semibold tracking-tight tabular-nums">18°</p>
+        <p className="text-sm text-foreground/70">Clear skies · low 6°</p>
+      </GlassPanel>
+
+      <GlassPanel shape="tile" interactive className="p-6 lg:col-span-12">
+        <p className="text-sm font-medium text-foreground/70">Stay</p>
+        <p className="mt-1 text-lg font-semibold">Alpine Lodge · $184 / night</p>
       </GlassPanel>
     </GlassBackdrop>
   );
@@ -156,9 +134,9 @@ export default function LiquidGlass() {
 - `GlassPanel` is a plain `div`: `interactive` only adds a pointer cursor and hover lift, so add your own `onClick`, `role` and `tabIndex` for a real control
 - `aurora`, `bgImage`, `wrapperClassName` and `radius` on `GlassBackdrop` apply to specific variants only (see the prop notes)
 
-**Ask before you pick.** This page has 3 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+**Ask before you pick.** This page has 2 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
 
-All 3 options as live previews: https://avaraui.com/view/glass-panel
+All 2 options as live previews: https://avaraui.com/view/glass-panel
 
 **When to use it.** A frosted surface in four shapes plus the aurora backdrop it sits on, laid out on a 12-column bento grid. The backdrop's `variant` decides whether the panels are glass, plain solid cards or liquid glass.
 
@@ -168,27 +146,19 @@ All 3 options as live previews: https://avaraui.com/view/glass-panel
 
 **Gotchas:**
 
-- All three are looks of the one `glass-panel` item: install it once and set `variant` on `GlassBackdrop` from the index. Panels read it through context, and a single `GlassPanel` can override it.
+- These are looks of the one `glass-panel` item: install it once and set `variant` on `GlassBackdrop` from the index. Panels read it through context, and a single `GlassPanel` can override it.
 - The panel shape (`radius`: 32px, 24px, a circle, a pill) is chosen per panel and is not a separate design.
 
-### The 3 variants
+### The 2 variants
 
-1. **Glass** (`glass`): Translucent frosted panels over three blurred colour blobs: the default.
+1. **Soft glass** (`glass`): Quiet frosted panels over a full-bleed photo with no gradient: the default look is the same panels over the aurora.
    - Live: https://avaraui.com/view/glass-panel/glass
-   - Best for: a modern dashboard or profile with a soft aurora background
-   - Avoid if: you want plain cards without a coloured backdrop
-   - Traits: blur and hairline edges, aurora backdrop of three colours, default look
+   - Best for: a calm card layout over a photo that should stay visible
+   - Avoid if: you want the refractive liquid-glass look
+   - Traits: blur and soft inset highlight, photo via bgImage, no gradient, default look
    - Install: `npx shadcn@latest add @avara-ui/glass-panel`
-   - Docs: https://avaraui.com/docs/nextjs/glass-panel#bento-layout
-2. **Solid** (`solid`): Every panel becomes a plain card with an ordinary shadow; nothing inside them changes.
-   - Live: https://avaraui.com/view/glass-panel/solid
-   - Best for: a conventional card layout using the same bento grid
-   - Avoid if: you want the frosted effect
-   - Traits: plain cards, ordinary shadow
-   - Install: `npx shadcn@latest add @avara-ui/glass-panel`
-   - Set these props: `{"variant":"solid"}`
-   - Docs: https://avaraui.com/docs/nextjs/glass-panel#solid
-3. **Liquid glass** (`liquid-glass`): Realistic fluid refraction with support for a background image and pure white glass panels.
+   - Docs: https://avaraui.com/docs/nextjs/glass-panel#soft-glass
+2. **Liquid glass** (`liquid-glass`): Realistic fluid refraction with support for a background image and pure white glass panels.
    - Live: https://avaraui.com/view/glass-panel/liquid-glass
    - Best for: a showpiece layout over a rich background image
    - Avoid if: you want a restrained look or no image behind
@@ -204,10 +174,10 @@ All 3 options as live previews: https://avaraui.com/view/glass-panel
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `variant` | `"glass" \| "solid" \| "liquid-glass"` | `"glass"` | Frosted panels over an aurora, solid white cards with a shadow on a flat ground, or liquid-glass refraction with fluid background. Read by every `GlassPanel` inside. |
-| `bgImage` | `string` | — | Background image URL for the `liquid-glass` variant. Other variants ignore it. |
+| `bgImage` | `string` | — | Background image URL. `liquid-glass` refracts it; `glass` shows it full-bleed instead of the aurora and fades it in on load. `solid` ignores it. |
 | `wrapperClassName` | `string` | — | Classes for the inner `LiquidGlassWrapper` in the `liquid-glass` variant — controls ratio (defaults to 40% width centered on large screens). |
 | `radius` | `string \| number` | — | Rounding radius for the `liquid-glass` image and wrapper (e.g. `"1.5rem"`, `"var(--radius-3xl)"`). A number means pixels. |
-| `aurora` | `[string, string, string]` | violet, sky, peach | Colours of the three blobs behind the glass. Ignored by `solid` and `liquid-glass`. |
+| `aurora` | `[string, string, string]` | violet, sky, peach | Colours of the three blobs behind the glass. Ignored by `solid`, `liquid-glass`, and `glass` when `bgImage` is set. |
 | `gridClassName` | `string` | — | Classes for the inner grid — row heights (`lg:auto-rows-[13rem]`), gaps, a max width. |
 | `className` | `string` | — | Add `rounded-[36px]` inside a container, `min-h-dvh` when it is the page. |
 

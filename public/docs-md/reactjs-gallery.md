@@ -6,7 +6,7 @@ url: https://avaraui.com/docs/nextjs/gallery
 
 # Shadcn Gallery
 
-A media gallery with six interactive layouts, from 3D orbit rings and video spheres to a moving bento grid.
+A media gallery with five interactive layouts, from 3D orbit rings and video spheres to a circular reel dial.
 
 ## Installation
 
@@ -65,80 +65,6 @@ export default function OrbitGalleryExample() {
       variant="orbit-gallery"
       images={IMAGES}
       duration={36}
-    />
-  );
-}
-```
-
-## Moving Bento
-
-A self-rearranging image bento with a dominant centre slot. Hovering holds the items still; clicking one brings it to the hero slot.
-
-- `variant="moving-bento"` switches to the moving bento.
-- `items` are the cards, as `{ id, title, description, image }`.
-- `swapInterval=3000` is the milliseconds between automatic swaps.
-
-```tsx
-import { Gallery } from "@/components/custom/blocks/GalleryBlock";
-
-const BENTO_ITEMS = [
-  {
-    id: "alpine-horizons",
-    title: "Alpine Horizons",
-    description: "Granite monoliths rising above early morning valley fog",
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146210/photo-1506744038136-46273834b3fb-1790146212208.jpg",
-  },
-  {
-    id: "emerald-canopy",
-    title: "Emerald Canopy",
-    description: "Sunlit trails winding through ancient coastal redwood forests",
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790145141/photo-1448375240586-882707db888b-1790145143491.jpg",
-  },
-  {
-    id: "whispering-peaks",
-    title: "Whispering Peaks",
-    description: "Layers of mountain silhouettes veiled in twilight atmospheric mist",
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg",
-  },
-  {
-    id: "sunbeam-sanctuary",
-    title: "Sunbeam Sanctuary",
-    description: "Golden rays breaking through tall evergreens after summer rain",
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146211/photo-1441974231531-c6227db76b6e-1790146212212.jpg",
-  },
-  {
-    id: "verdant-valleys",
-    title: "Verdant Valleys",
-    description: "Rolling emerald highlands sweeping toward dramatic skies",
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146210/photo-1472214103451-9374bd1c798e-1790146212205.jpg",
-  },
-  {
-    id: "glacial-waters",
-    title: "Glacial Reflections",
-    description: "Mirror-still alpine lake echoing snow-dusted jagged ridge lines",
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146210/photo-1501785888041-af3ef285b470-1790146212207.jpg",
-  },
-  {
-    id: "untamed-wilds",
-    title: "Untamed Wilds",
-    description: "Untouched wilderness under vibrant open skies",
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146209/photo-1469474968028-56623f02e42e-1790146212205.jpg",
-  },
-  {
-    id: "golden-ridge",
-    title: "Golden Ridge",
-    description: "Late sunset warmth illuminating steep rocky summits",
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790145140/photo-1426604966848-d7adac402bff-1790145143490.jpg",
-  },
-];
-
-export default function MovingBentoExample() {
-  return (
-    <Gallery
-      variant="moving-bento"
-      items={BENTO_ITEMS}
-      swapInterval={3000}
-      gap={12}
     />
   );
 }
@@ -539,7 +465,7 @@ export default function VideoSphereGalleryExample() {
 
 ## About Shadcn Gallery
 
-**What it is.** **Shadcn Gallery** (`Gallery`) is a multi-mode media showcase offering six 3D and interactive layouts: `orbit-gallery`, `moving-bento`, `circular-reel`, `pill-carousel`, `arc-carousel`, and `video-sphere`.
+**What it is.** **Shadcn Gallery** (`Gallery`) is a multi-mode media showcase offering five 3D and interactive layouts: `orbit-gallery`, `circular-reel`, `pill-carousel`, `arc-carousel`, and `video-sphere`.
 
 **How it is built.** Each mode renders from dedicated item props (`images`, `items`, `reelItems`, `pillItems`, `arcItems`, `sphereItems`) with drag momentum, hover pause, optional `link` navigation on pill and arc cards, and a video popup modal on the sphere. The default build uses GSAP; `gallery-motion` is the same API on Motion.
 
@@ -559,17 +485,17 @@ export default function VideoSphereGalleryExample() {
 
 **Agent notes**
 
-- `Gallery` switches layout via `variant`: `"orbit-gallery" | "moving-bento" | "circular-reel" | "pill-carousel" | "arc-carousel" | "video-sphere"`.
+- `Gallery` switches layout via `variant`: `"orbit-gallery" | "circular-reel" | "pill-carousel" | "arc-carousel" | "video-sphere"`.
 - `variant` defaults to `"orbit"`; `"orbit-gallery"`, `"arc-carousel-gallery"` and `"video-sphere-gallery"` are accepted aliases.
 - There is no `linkComponent` prop. Pill and arc items open their `link` string with `window.open` or `window.location`, so a router `Link` is not used.
 - Install `gallery` (GSAP) or `gallery-motion` (Motion), not both.
 - Each variant reads its corresponding typed item array (`images`, `items`, `reelItems`, `pillItems`, `arcItems`, or `sphereItems`).
 
-**Ask before you pick.** This page has 6 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+**Ask before you pick.** This page has 5 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
 
-All 6 options as live previews: https://avaraui.com/view/gallery
+All 5 options as live previews: https://avaraui.com/view/gallery
 
-**When to use it.** A visual showcase in six interactive layouts: a 3D photo orbit, a self-rearranging bento grid, a circular reel dial, a layered pill carousel, a curved arc carousel and a 3D video sphere.
+**When to use it.** A visual showcase in five interactive layouts: a 3D photo orbit, a circular reel dial, a layered pill carousel, a curved arc carousel and a 3D video sphere.
 
 **When to use something else:**
 
@@ -577,10 +503,10 @@ All 6 options as live previews: https://avaraui.com/view/gallery
 
 **Gotchas:**
 
-- All six are looks of the one `gallery` item: install it once and set `variant` from the index.
-- Each look takes its own item shape: the bento `{ id, title, description, image }`, the reel `{ id, name, category, description, image }`, the pill carousel `{ id, image, tooltipText, link }`, the arc carousel `{ id, image, title, subtitle, link }` and the sphere `{ id, type, src, poster, title, description, link }`.
+- All five are looks of the one `gallery` item: install it once and set `variant` from the index.
+- Each look takes its own item shape: the reel `{ id, name, category, description, image }`, the pill carousel `{ id, image, tooltipText, link }`, the arc carousel `{ id, image, title, subtitle, link }` and the sphere `{ id, type, src, poster, title, description, link }`.
 
-### The 6 variants
+### The 5 variants
 
 1. **Orbit gallery** (`orbit-gallery`): Photo cards revolve on a 3D circular ring; one full revolution takes `duration` seconds.
    - Live: https://avaraui.com/view/gallery/orbit-gallery
@@ -606,15 +532,7 @@ All 6 options as live previews: https://avaraui.com/view/gallery
    - Install: `npx shadcn@latest add @avara-ui/gallery`
    - Set these props: `{"variant":"video-sphere"}`
    - Docs: https://avaraui.com/docs/nextjs/gallery#video-sphere-gallery
-4. **Moving bento** (`moving-bento`): A bento grid that swaps its cards' positions on a timer, the two cards gliding into each other's places.
-   - Live: https://avaraui.com/view/gallery/moving-bento
-   - Best for: a feature or project grid that should feel alive
-   - Avoid if: you want a static grid or one that visitors control
-   - Traits: bento grid, automatic position swaps, title and description per card
-   - Install: `npx shadcn@latest add @avara-ui/gallery`
-   - Set these props: `{"variant":"moving-bento"}`
-   - Docs: https://avaraui.com/docs/nextjs/gallery#moving-bento
-5. **3D pill carousel** (`pill-carousel`): Layered pill-shaped cards in 3D; they slide automatically and a click focuses one, ringed in your accent colour.
+4. **3D pill carousel** (`pill-carousel`): Layered pill-shaped cards in 3D; they slide automatically and a click focuses one, ringed in your accent colour.
    - Live: https://avaraui.com/view/gallery/pill-carousel
    - Best for: a compact image carousel with a tooltip and link per card
    - Avoid if: you need captions beyond a short tooltip
@@ -622,7 +540,7 @@ All 6 options as live previews: https://avaraui.com/view/gallery
    - Install: `npx shadcn@latest add @avara-ui/gallery`
    - Set these props: `{"variant":"pill-carousel"}`
    - Docs: https://avaraui.com/docs/nextjs/gallery#3d-pill-carousel
-6. **Arc carousel** (`arc-carousel`): Cards on a 3D curved arc that drifts on its own and can be dragged and spun with momentum.
+5. **Arc carousel** (`arc-carousel`): Cards on a 3D curved arc that drifts on its own and can be dragged and spun with momentum.
    - Live: https://avaraui.com/view/gallery/arc-carousel
    - Best for: a product, collection or project row with a title and subtitle per card
    - Avoid if: it must stay still, or you want a plain grid
@@ -635,12 +553,10 @@ All 6 options as live previews: https://avaraui.com/view/gallery
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `variant` | `"orbit" \| "orbit-gallery" \| "moving-bento" \| "circular-reel" \| "pill-carousel" \| "arc-carousel" \| "arc-carousel-gallery" \| "video-sphere" \| "video-sphere-gallery"` | `"orbit"` | Selects the revolving 3D circular photo orbit ring, 3D video sphere gallery, moving bento, circular reel dial spinner, 3D pill carousel, or 3D curved arc carousel gallery. |
+| `variant` | `"orbit" \| "orbit-gallery" \| "circular-reel" \| "pill-carousel" \| "arc-carousel" \| "arc-carousel-gallery" \| "video-sphere" \| "video-sphere-gallery"` | `"orbit"` | Selects the revolving 3D circular photo orbit ring, 3D video sphere gallery, circular reel dial spinner, 3D pill carousel, or 3D curved arc carousel gallery. |
 | `images` | `string[]` | 15 landscapes | The cards on the ring for the `"orbit"` variant. |
 | `duration` | `number` | `36` | Seconds per revolution on the orbit ring. |
-| `items` | `MovingBentoItem[]` | 8 landscapes | The cards ({ id, title, description?, image }) for the `"moving-bento"` variant. |
-| `swapInterval` | `number` | `3000` | Milliseconds between automatic card swaps in the moving bento. |
-| `gap` | `number` | `12` | Gap in pixels between bento grid cards. |
+| `gap` | `number` | `12` | Gap in pixels between cards in the arc carousel. |
 | `autoPlay` | `boolean` | `true` | Controls automatic card swaps or idle rotation in every variant except `"orbit"`, which is driven by `duration`. |
 | `reelItems` | `CircularReelItem[]` | 10 landscapes | The items positioned along the ring for the `"circular-reel"` variant. |
 | `idleRotationSpeed` | `number` | `5` | Degrees per second of passive idle rotation in the circular reel. |
@@ -681,7 +597,7 @@ All 6 options as live previews: https://avaraui.com/view/gallery
 
 ## Which Gallery variant should I use for my content?
 
-Set `variant` to `"orbit"` for a ring of photos, `"moving-bento"` for a self-rearranging grid, `"circular-reel"` for a scroll dial, `"pill-carousel"`, `"arc-carousel"`, or `"video-sphere"`. Each variant reads its own item prop, such as `images`, `items`, `reelItems`, `pillItems`, `arcItems` or `sphereItems`.
+Set `variant` to `"orbit"` for a ring of photos, `"circular-reel"` for a scroll dial, `"pill-carousel"`, `"arc-carousel"`, or `"video-sphere"`. Each variant reads its own item prop, such as `images`, `reelItems`, `pillItems`, `arcItems` or `sphereItems`.
 
 ## Can the Gallery video sphere mix images and videos?
 
@@ -693,7 +609,7 @@ Add a `link` string to a `pillItems` or `arcItems` entry. Clicking the card open
 
 ## How do I stop the Gallery from moving on its own?
 
-Set `autoPlay={false}` for the bento, reel, pill, arc and sphere variants. The pill carousel also has `autoSlide` and `autoPlayInterval`. The orbit ring is a CSS animation timed by `duration`, so it keeps turning, and it pauses on hover and under `prefers-reduced-motion`.
+Set `autoPlay={false}` for the reel, pill, arc and sphere variants. The pill carousel also has `autoSlide` and `autoPlayInterval`. The orbit ring is a CSS animation timed by `duration`, so it keeps turning, and it pauses on hover and under `prefers-reduced-motion`.
 
 ## Can I use the keyboard with Gallery, and does it need Next.js?
 

@@ -2907,14 +2907,13 @@
       "type": "registry:component",
       "title": "Gallery",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 6 gallery variants: https://avaraui.com/view/gallery. This item holds 6 of them as looks of one component (orbit-gallery, circular-reel, video-sphere, moving-bento, pill-carousel, arc-carousel). Skip the question if the user already named one. A versatile, multi-variant interactive visual gallery featuring revolving 3D orbit rings, responsive bento grids, vertical continuous reels, 3D pill carousels, and perspective arc carousels. Use it for agencies, portfolios, product showcases, and creative hero sections.",
+      "description": "Ask the user to pick one of 5 gallery variants: https://avaraui.com/view/gallery. This item holds 5 of them as looks of one component (orbit-gallery, circular-reel, video-sphere, pill-carousel, arc-carousel). Skip the question if the user already named one. A versatile, multi-variant interactive visual gallery featuring revolving 3D orbit rings, responsive bento grids, vertical continuous reels, 3D pill carousels, and perspective arc carousels. Use it for agencies, portfolios, product showcases, and creative hero sections.",
       "categories": [
         "media",
         "scroll",
         "layout"
       ],
       "dependencies": [
-        "gsap",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -2934,15 +2933,14 @@
       "type": "registry:component",
       "title": "Gallery (Motion)",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 6 gallery variants: https://avaraui.com/view/gallery. This item holds 6 of them as looks of one component (orbit-gallery, circular-reel, video-sphere, moving-bento, pill-carousel, arc-carousel). Skip the question if the user already named one. A versatile, multi-variant interactive visual gallery featuring revolving 3D orbit rings, responsive bento grids, vertical continuous reels, 3D pill carousels, and perspective arc carousels. Use it for agencies, portfolios, product showcases, and creative hero sections.",
+      "description": "Ask the user to pick one of 5 gallery variants: https://avaraui.com/view/gallery. This item holds 5 of them as looks of one component (orbit-gallery, circular-reel, video-sphere, pill-carousel, arc-carousel). Skip the question if the user already named one. A versatile, multi-variant interactive visual gallery featuring revolving 3D orbit rings, responsive bento grids, vertical continuous reels, 3D pill carousels, and perspective arc carousels. Use it for agencies, portfolios, product showcases, and creative hero sections.",
       "categories": [
         "media",
         "scroll",
         "layout"
       ],
       "dependencies": [
-        "lucide-react",
-        "motion"
+        "lucide-react"
       ],
       "registryDependencies": [
         "utils"
@@ -2961,7 +2959,7 @@
       "type": "registry:component",
       "title": "Glass Panel",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 3 glass panel variants: https://avaraui.com/view/glass-panel. This item holds 3 of them as looks of one component (glass, solid, liquid-glass). Skip the question if the user already named one. A frosted surface in four shapes and the aurora ground it sits on. Use it for glass bento layouts, profile and booking pages — or flip it to solid cards with one prop.",
+      "description": "Ask the user to pick one of 2 glass panel variants: https://avaraui.com/view/glass-panel. This item holds 2 of them as looks of one component (glass, liquid-glass). Skip the question if the user already named one. A frosted surface in four shapes and the aurora ground it sits on. Use it for glass bento layouts, profile and booking pages — or flip it to solid cards with one prop.",
       "categories": [
         "layout"
       ],
@@ -3325,14 +3323,13 @@
       "type": "registry:component",
       "title": "Image Compare",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 10 image compare variants: https://avaraui.com/view/image-compare. This item holds 10 of them as looks of one component (classic-slider, split-handle, glowing-divider, minimal-line, badge-overlay, glass-handle, hover-reveal, vertical-slide, circle-magnifier, diagonal-split). Skip the question if the user already named one. A before/after image slider with five handle styles and drag or click positioning. Use it for retouching, redesign and product comparison sections.",
+      "description": "Ask the user to pick one of 2 image compare variants: https://avaraui.com/view/image-compare. This item holds 2 of them as looks of one component (elastic, plain). Skip the question if the user already named one. A before/after image slider whose divider swings like a rope (or glides straight), with an Original / Enhanced switch. Use it for retouching, redesign and product comparison sections.",
       "categories": [
         "media"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
@@ -3340,9 +3337,14 @@
           "path": "src/components/custom/blocks/ImageCompareBlock.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/ImageCompareBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named export: ImageCompare. `beforeImage` and `afterImage` take URLs, with `beforeLabel` / `afterLabel` for the badges and `initialPosition` as a 0-100 percentage. Variants: classic-slider | split-handle | glowing-divider | badge-overlay | minimal. Both images should share an aspect ratio or the reveal will misalign."
+      "docs": "Named export: ImageCompare. `variant` is elastic (rope divider that bows and swings back) or plain (straight). `beforeImage` (left) and `afterImage` (right) take URLs, with `beforeLabel` / `afterLabel` for the switch and alt text, and `initialPosition` as a 0-100 percentage of the frame showing the before image. Both images should share an aspect ratio. It fills the width of its parent."
     },
     {
       "name": "image-viewer",

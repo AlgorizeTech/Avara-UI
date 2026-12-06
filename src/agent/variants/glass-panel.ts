@@ -1,7 +1,7 @@
 import type { PageVariants } from "./types";
 
 /**
- * Glass panel: 3 surfaces of one registry item (`glass-panel`), chosen with
+ * Glass panel: 2 documented surfaces of one registry item (`glass-panel`), chosen with
  * the `variant` prop on `GlassBackdrop`. The four panel shapes and the bento
  * layout are composition, not separate designs. Claims come from
  * src/app/docs/[framework]/glass-panel/page.mdx.
@@ -17,34 +17,21 @@ export const glassPanel: PageVariants = {
     },
   ],
   gotchas: [
-    "All three are looks of the one `glass-panel` item: install it once and set `variant` on `GlassBackdrop` from the index. Panels read it through context, and a single `GlassPanel` can override it.",
+    "These are looks of the one `glass-panel` item: install it once and set `variant` on `GlassBackdrop` from the index. Panels read it through context, and a single `GlassPanel` can override it.",
     "The panel shape (`radius`: 32px, 24px, a circle, a pill) is chosen per panel and is not a separate design.",
   ],
   variants: [
     {
       id: "glass",
-      label: "Glass",
-      summary: "Translucent frosted panels over three blurred colour blobs: the default.",
-      bestFor: ["a modern dashboard or profile with a soft aurora background"],
-      avoidIf: ["you want plain cards without a coloured backdrop"],
-      traits: ["blur and hairline edges", "aurora backdrop of three colours", "default look"],
+      label: "Soft glass",
+      summary: "Quiet frosted panels over a full-bleed photo with no gradient: the default look is the same panels over the aurora.",
+      bestFor: ["a calm card layout over a photo that should stay visible"],
+      avoidIf: ["you want the refractive liquid-glass look"],
+      traits: ["blur and soft inset highlight", "photo via bgImage, no gradient", "default look"],
       item: "glass-panel",
       demo: "glass-panel",
-      example: "Bento layout",
-      props: { example: "bento" },
-    },
-    {
-      id: "solid",
-      label: "Solid",
-      summary: "Every panel becomes a plain card with an ordinary shadow; nothing inside them changes.",
-      bestFor: ["a conventional card layout using the same bento grid"],
-      avoidIf: ["you want the frosted effect"],
-      traits: ["plain cards", "ordinary shadow"],
-      item: "glass-panel",
-      demo: "glass-panel",
-      example: "Solid",
-      props: { example: "bento", variant: "solid" },
-      setProps: { variant: "solid" },
+      example: "Soft glass",
+      props: { variant: "glass" },
     },
     {
       id: "liquid-glass",
@@ -56,7 +43,7 @@ export const glassPanel: PageVariants = {
       item: "glass-panel",
       demo: "glass-panel",
       example: "Liquid glass",
-      props: { example: "bento", variant: "liquid-glass" },
+      props: { variant: "liquid-glass" },
       setProps: { variant: "liquid-glass" },
     },
   ],

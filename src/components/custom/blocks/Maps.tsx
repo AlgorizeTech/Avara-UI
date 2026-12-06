@@ -579,6 +579,7 @@ export default function Maps({
 
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [isInView, setIsInView] = useState(false);
+  const [mapReady, setMapReady] = useState(false);
   const [selectedProperty, setSelectedProperty] = useState<PropertyListing>(
     PROPERTY_LISTINGS[1],
   );
@@ -591,6 +592,14 @@ export default function Maps({
     ? darkStyleUrl || OPENFREEMAP_STYLES.dark
     : lightStyleUrl || OPENFREEMAP_STYLES.light;
 
+  // Start downloading MapLibre and its worker as soon as the page hydrates, so
+  // by the time the map scrolls into view they are usually already cached.
+  useEffect(() => {
+    if (!mounted) return;
+    void import("maplibre-gl");
+    void getWorkerUrl();
+  }, [mounted]);
+
   // Keep only near-viewport maps mounted so pages with many maps never exceed
   // Chrome/Edge's active WebGL context limit (~8-16 contexts per tab).
   useEffect(() => {
@@ -601,7 +610,7 @@ export default function Maps({
         const entry = entries[0];
         if (entry) setIsInView(entry.isIntersecting);
       },
-      { rootMargin: "350px 0px" },
+      { rootMargin: "800px 0px" },
     );
     observer.observe(containerRef.current);
     return () => observer.disconnect();
@@ -667,6 +676,7 @@ export default function Maps({
   useEffect(() => {
     if (!mounted || !isInView || !mapCanvasRef.current) return;
     let cancelled = false;
+    setMapReady(false);
     let mapInstance: MapLibreNS.Map | null = null;
     let resizeObserver: ResizeObserver | null = null;
     const markers: MapLibreNS.Marker[] = [];
@@ -701,6 +711,7 @@ export default function Maps({
 
       map.on("load", () => {
         if (cancelled) return;
+        setMapReady(true);
 
         // 1. ROUTE PLANNER
         if (variant === "route-planner") {
@@ -1450,6 +1461,21 @@ export default function Maps({
 
       {/* MAPLIBRE CANVAS */}
       <div ref={mapCanvasRef} className="w-full h-full" />
+
+      {/* LOADING PLACEHOLDER: held until MapLibre fires "load" */}
+      <div
+        aria-hidden={mapReady}
+        role="status"
+        className={cn(
+          "pointer-events-none absolute inset-0 z-[1] flex items-center justify-center bg-muted transition-opacity duration-500",
+          mapReady ? "opacity-0" : "opacity-100",
+        )}
+      >
+        <div className="flex items-center gap-2 rounded-full bg-card/95 px-3.5 py-2 text-xs font-medium text-muted-foreground shadow-[0_1px_2px_rgb(0_0_0/0.04),0_12px_32px_-16px_rgb(0_0_0/0.18)]">
+          <span className="h-3.5 w-3.5 rounded-full border-2 border-muted-foreground/30 border-t-foreground motion-safe:animate-spin" />
+          Loading map…
+        </div>
+      </div>
     </div>
   );
 }
