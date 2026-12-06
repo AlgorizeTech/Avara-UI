@@ -5,9 +5,7 @@ import { toBlockColor } from "@/lib/accent";
 
 interface GalleryDemoProps {
   color?: string;
-  variant?: "orbit" | "orbit-gallery" | "moving-bento" | "circular-reel" | "pill-carousel" | "arc-carousel" | "arc-carousel-gallery" | "video-sphere" | "video-sphere-gallery";
-  swapInterval?: number;
-  gap?: number;
+  variant?: "orbit" | "orbit-gallery" | "circular-reel" | "pill-carousel" | "arc-carousel" | "arc-carousel-gallery" | "video-sphere" | "video-sphere-gallery";
   idleRotationSpeed?: number;
   scrollSensitivity?: number;
   ringThickness?: number;
@@ -31,8 +29,6 @@ interface GalleryDemoProps {
 export default function GalleryDemo({
   color: pickedColor = "primary",
   variant = "orbit",
-  swapInterval = 3000,
-  gap = 12,
   idleRotationSpeed = 5,
   scrollSensitivity = 0.06,
   ringThickness = 37,
@@ -56,7 +52,7 @@ export default function GalleryDemo({
 
   if (variant === "video-sphere" || variant === "video-sphere-gallery") {
     return (
-      <div className="w-full -my-2 overflow-hidden rounded-2xl bg-background">
+      <div className="w-full -my-2 overflow-hidden rounded-2xl">
         <Gallery
           variant="video-sphere"
           color={color}
@@ -74,7 +70,7 @@ export default function GalleryDemo({
 
   if (variant === "arc-carousel" || variant === "arc-carousel-gallery") {
     return (
-      <div className="w-full -my-2 overflow-hidden rounded-2xl bg-background">
+      <div className="w-full -my-2 overflow-hidden rounded-2xl">
         <Gallery
           variant="arc-carousel"
           color={color}
@@ -90,7 +86,7 @@ export default function GalleryDemo({
 
   if (variant === "pill-carousel") {
     return (
-      <div className="w-full -my-2 overflow-hidden rounded-2xl bg-background">
+      <div className="w-full -my-2 overflow-hidden rounded-2xl">
         <Gallery
           variant="pill-carousel"
           color={color}
@@ -121,22 +117,8 @@ export default function GalleryDemo({
     );
   }
 
-  if (variant === "moving-bento") {
-    return (
-      <div className="w-full -my-2 overflow-hidden rounded-2xl bg-background p-2 sm:p-4">
-        <Gallery
-          variant="moving-bento"
-          color={color}
-          swapInterval={swapInterval}
-          gap={gap}
-          className="w-full p-0 sm:p-0"
-        />
-      </div>
-    );
-  }
-
   return (
-    <div className="w-full my-4 sm:my-6 overflow-hidden rounded-2xl border border-border bg-background">
+    <div className="w-full my-4 sm:my-6 overflow-hidden rounded-2xl">
       <Gallery
         variant="orbit"
         color={color}

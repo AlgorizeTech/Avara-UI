@@ -126,7 +126,7 @@ const DESCRIPTIONS: Record<string, string> = {
   footer: "Nine responsive footer layouts for web apps, SaaS platforms, e-commerce stores and enterprise products.",
   gallery: "Six interactive gallery layouts: a 3D photo orbit ring, a 3D video sphere, a self-rearranging bento grid, a reel dial, a pill carousel and a curved arc.",
   "heart-signal": "A heart-rate readout in two designs: a vitals card with a live ECG trace and a compact strip that opens into it.",
-  "image-compare": "A before-and-after image comparison slider with 10 comparison modes, touch and mouse dragging, custom labels and colours from your theme.",
+  "image-compare": "A before-and-after image comparison slider with an elastic rope divider or a plain glide, an Original / Enhanced switch, touch, mouse and keyboard control.",
   "image-viewer": "Four responsive product image viewers for online stores, with lens zoom, a 3–10× floating loupe, arrow sliders and thumbnail strips.",
   "infrastructure-topology": "An animated infrastructure diagram simulating live data flowing between microservices and a central router, with SVG beam pipelines and live metrics.",
   "modern-scroll-stack": "A scroll-driven section where service cards slide up from the bottom of the viewport, offset and tilted, and stack into a sticky deck.",

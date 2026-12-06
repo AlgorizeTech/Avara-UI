@@ -1,14 +1,14 @@
 ---
 title: "Shadcn Image Compare"
-description: "Shadcn Image Compare. A before-and-after image comparison slider with 10 comparison modes, touch and mouse dragging, custom labels and colours from your theme."
+description: "Shadcn Image Compare. A before-and-after image comparison slider with an elastic rope divider or a plain glide, an Original / Enhanced switch, touch."
 url: https://avaraui.com/docs/nextjs/image-compare
 ---
 
 # Shadcn Image Compare
 
-A before-and-after image slider with ten handle and reveal styles, label badges, and mouse or touch control.
+A before-and-after slider whose divider swings like a rope, or glides straight.
 
-`ImageCompare` suits photo editing, design variations, AI enhancements and product upgrades.
+`ImageCompare` suits photo edits, redesigns, AI enhancements and product upgrades.
 
 ## Installation
 
@@ -25,288 +25,120 @@ npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
 npx shadcn@latest add @avara-ui/image-compare
 ```
 
-## Classic Slider
+## Elastic
 
-- `beforeImage` and `afterImage` are the two URLs; `beforeLabel` and `afterLabel` caption them.
-- `variant="classic-slider"` is the default — a horizontal handle with dual arrows and drag physics.
+- `variant="elastic"` is the default: the handle leads, the divider bows behind it and swings back when you let go.
 
 ```tsx
 import { ImageCompare } from "@/components/custom/blocks/ImageCompareBlock";
 
-export default function ClassicImageCompareDemo() {
-  return <ImageCompare variant="classic-slider" color="primary" className="w-full" />;
+export default function ElasticImageCompare() {
+  return <ImageCompare variant="elastic" />;
 }
 ```
 
-## Split Handle
+## Plain
 
-- Use `variant="split-handle"` for a pill badge handle carrying high-contrast action text.
-
-```tsx
-import { ImageCompare } from "@/components/custom/blocks/ImageCompareBlock";
-
-export default function SplitHandleDemo() {
-  return <ImageCompare variant="split-handle" color="primary" className="w-full" />;
-}
-```
-
-## Glowing Divider
-
-- Use `variant="glowing-divider"` for a continuous ambient glow along the split edge.
+- Use `variant="plain"` for a straight divider that glides to the pointer with no swing.
 
 ```tsx
 import { ImageCompare } from "@/components/custom/blocks/ImageCompareBlock";
 
-export default function GlowingDividerDemo() {
-  return <ImageCompare variant="glowing-divider" color="primary" className="w-full" />;
-}
-```
-
-## Badge Overlay Percentage
-
-- Use `variant="badge-overlay"` to float a pill showing the drag position as a percentage.
-
-```tsx
-import { ImageCompare } from "@/components/custom/blocks/ImageCompareBlock";
-
-export default function BadgeOverlayDemo() {
-  return <ImageCompare variant="badge-overlay" color="primary" className="w-full" />;
-}
-```
-
-## Minimalist Thin Line
-
-- Use `variant="minimal-line"` for an ultra-thin divider with a small centred dot handle.
-
-```tsx
-import { ImageCompare } from "@/components/custom/blocks/ImageCompareBlock";
-
-export default function MinimalLineDemo() {
-  return <ImageCompare variant="minimal-line" color="primary" className="w-full" />;
-}
-```
-
-## Hover Pointer Reveal
-
-- Use `variant="hover-reveal"` to follow the pointer directly — no click-and-drag needed.
-
-```tsx
-import { ImageCompare } from "@/components/custom/blocks/ImageCompareBlock";
-
-export default function HoverRevealDemo() {
-  return <ImageCompare variant="hover-reveal" color="primary" className="w-full" />;
-}
-```
-
-## Vertical Slide Compare
-
-- Use `variant="vertical-slide"` to split top-to-bottom instead, for height-focused comparisons.
-
-```tsx
-import { ImageCompare } from "@/components/custom/blocks/ImageCompareBlock";
-
-export default function VerticalSlideDemo() {
-  return <ImageCompare variant="vertical-slide" color="primary" className="w-full" />;
-}
-```
-
-## Circular Magnifier Lens
-
-- Use `variant="circle-magnifier"` for a circular scope that clips the after image to a lens.
-
-```tsx
-import { ImageCompare } from "@/components/custom/blocks/ImageCompareBlock";
-
-export default function CircleMagnifierDemo() {
-  return <ImageCompare variant="circle-magnifier" color="primary" className="w-full" />;
-}
-```
-
-## Glassmorphic Handle
-
-- Use `variant="glass-handle"` for a translucent backdrop-blur pill with layer icons.
-
-```tsx
-import { ImageCompare } from "@/components/custom/blocks/ImageCompareBlock";
-
-export default function GlassHandleDemo() {
-  return <ImageCompare variant="glass-handle" color="primary" className="w-full" />;
-}
-```
-
-## Diagonal Diamond Split
-
-- Use `variant="diagonal-split"` for a 45-degree split with a diamond crosshair handle.
-
-```tsx
-import { ImageCompare } from "@/components/custom/blocks/ImageCompareBlock";
-
-export default function DiagonalSplitDemo() {
-  return <ImageCompare variant="diagonal-split" color="primary" className="w-full" />;
+export default function PlainImageCompare() {
+  return <ImageCompare variant="plain" />;
 }
 ```
 
 ## About Shadcn Image Compare
 
-**What it is.** **Shadcn Image Compare** (`ImageCompare`) is a before-and-after image comparison component with 10 handle and reveal styles (`classic-slider`, `split-handle`, `glowing-divider`, `badge-overlay`, `minimal-line`, `hover-reveal`, `vertical-slide`, `circle-magnifier`, `glass-handle`, and `diagonal-split`).
+**What it is.** **Shadcn Image Compare** (`ImageCompare`) shows two images in one frame with a draggable divider and a Original / Enhanced switch underneath. It has two looks: `elastic` and `plain`.
 
-**How it is built.** `beforeImage` fills the frame and `afterImage` sits on top, clipped to the handle position, so dragging right (or down in `vertical-slide`) reveals more of the after image. `beforeLabel` and `afterLabel` are the corner badges and the images' `alt` text, and `color` defaults to your theme's `--primary`.
+**How it is built.** `afterImage` fills the frame and `beforeImage` sits on top, clipped to the divider, so dragging right shows more of the before image. In `elastic` the divider is a curve: the handle follows the pointer first, the ends trail behind and overshoot when you let go. The switch moves the divider all the way to either image, and its pill follows whichever image is mostly showing.
 
-**When to use it.** Use it for AI photo restoration demos, design system light/dark comparisons, retouching portfolios, and hardware/product upgrade showcases.
+**When to use it.** Use it for AI photo restoration, retouching portfolios, redesign reveals and product upgrade showcases.
 
 ## For AI agents
 
 **When to use**
 
-- AI photo restoration demos, design system light/dark comparisons
-- Retouching portfolios, hardware/product upgrade showcases
+- AI photo restoration demos, retouching portfolios
+- Redesign reveals, hardware or product upgrade showcases
 
 **When not to use**
 
 - Browsing many images in sequence: use [Carousel](https://avaraui.com/docs/reactjs/carousel)
-- Expanding video panels: use [Video Accordion](https://avaraui.com/docs/reactjs/video-accordion)
+- Zooming into one image: use [Image Viewer](https://avaraui.com/docs/reactjs/image-viewer)
 
 **Agent notes**
 
-- `ImageCompare` accepts `beforeImage`, `afterImage`, `beforeLabel`, `afterLabel`, and `variant`.
-- Available `variant` values: `"classic-slider" | "split-handle" | "glowing-divider" | "badge-overlay" | "minimal-line" | "hover-reveal" | "vertical-slide" | "circle-magnifier" | "glass-handle" | "diagonal-split"`.
-- Supports mouse drag, touch gestures, and pointer-following (`"hover-reveal"`, which listens on the whole window).
-- The frame is fixed at 480px tall (560px from `sm`); change it with `className`, for example `h-[360px] sm:h-[420px]` (set both, because the `sm:` class otherwise wins on wider screens).
-- No keyboard control or ARIA slider role, so pair it with text that states the difference.
-- `"diagonal-split"` is a straight vertical split with a diamond-shaped handle, not a diagonal cut.
+- `ImageCompare` accepts `variant` (`"elastic" | "plain"`), `beforeImage`, `afterImage`, `beforeLabel`, `afterLabel`, `initialPosition` and `className`.
+- The before image is on the left. Both images should share an aspect ratio, because both are cropped to the same frame.
+- Pointer, touch and keyboard work: the handle is a slider (arrow keys move 5%, Shift 20%, Home and End jump to the ends).
+- The frame is 4:3 on phones and 16:10 from `sm`. It fills its container, so set the width on the parent.
+- Under `prefers-reduced-motion` the divider moves without the swing.
 
-**Ask before you pick.** This page has 10 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+**Ask before you pick.** This page has 2 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
 
-All 10 options as live previews: https://avaraui.com/view/image-compare
+All 2 options as live previews: https://avaraui.com/view/image-compare
 
-**When to use it.** A before-and-after image comparison in ten styles, from a classic drag slider to a hover reveal, a vertical or diagonal split and a circular lens. All take a `beforeImage` and `afterImage` and support captions.
+**When to use it.** A before-and-after image comparison with a draggable divider and an Original / Enhanced switch. The divider either swings like a rope or glides straight.
 
 **Gotchas:**
 
-- All ten are looks of the one `image-compare` item: install it once and set `variant` from the index.
-- `hover-reveal` follows the pointer, so on touch screens plan for another way to see the comparison.
+- Both are looks of the one `image-compare` item: install it once and set `variant` from the index.
+- Both images are cropped to one frame, so they should share an aspect ratio.
 
-### The 10 variants
+### The 2 variants
 
-1. **Classic slider** (`classic-slider`): A horizontal handle with dual arrows and drag physics: the default.
-   - Live: https://avaraui.com/view/image-compare/classic-slider
-   - Best for: a clear before and after that anyone recognises
-   - Avoid if: you want a more distinctive handle
-   - Traits: dual-arrow handle, drag physics, default look
+1. **Elastic** (`elastic`): The divider is a rope: the handle leads, the ends trail and swing back on release.
+   - Live: https://avaraui.com/view/image-compare/elastic
+   - Best for: a playful, premium reveal that invites dragging
+   - Avoid if: you want the divider to stay perfectly straight
+   - Traits: rope divider, bounce on release, default look
    - Install: `npx shadcn@latest add @avara-ui/image-compare`
-   - Set these props: `{"variant":"classic-slider"}`
-   - Docs: https://avaraui.com/docs/nextjs/image-compare#classic-slider
-2. **Split handle** (`split-handle`): A pill-badge handle carrying high-contrast action text.
-   - Live: https://avaraui.com/view/image-compare/split-handle
-   - Best for: a comparison that should tell people what to do
-   - Avoid if: you want the handle to disappear into the image
-   - Traits: pill handle, text on the handle
+   - Set these props: `{"variant":"elastic"}`
+   - Docs: https://avaraui.com/docs/nextjs/image-compare#elastic
+2. **Plain** (`plain`): A straight divider that glides to the pointer with no swing.
+   - Live: https://avaraui.com/view/image-compare/plain
+   - Best for: precise comparisons such as retouching or UI before and after
+   - Avoid if: you want the divider to feel physical
+   - Traits: straight divider, soft glide
    - Install: `npx shadcn@latest add @avara-ui/image-compare`
-   - Set these props: `{"variant":"split-handle"}`
-   - Docs: https://avaraui.com/docs/nextjs/image-compare#split-handle
-3. **Glowing divider** (`glowing-divider`): A continuous ambient glow runs along the split edge.
-   - Live: https://avaraui.com/view/image-compare/glowing-divider
-   - Best for: dark or dramatic imagery, such as photo enhancement or AI results
-   - Avoid if: you want a neutral, understated divider
-   - Traits: glowing split edge
-   - Install: `npx shadcn@latest add @avara-ui/image-compare`
-   - Set these props: `{"variant":"glowing-divider"}`
-   - Docs: https://avaraui.com/docs/nextjs/image-compare#glowing-divider
-4. **Minimalist thin line** (`minimal-line`): An ultra-thin divider with a small centred dot as the handle.
-   - Live: https://avaraui.com/view/image-compare/minimal-line
-   - Best for: a clean, editorial look where the images are the focus
-   - Avoid if: a small handle would be hard to find or grab
-   - Traits: hairline divider, small dot handle
-   - Install: `npx shadcn@latest add @avara-ui/image-compare`
-   - Set these props: `{"variant":"minimal-line"}`
-   - Docs: https://avaraui.com/docs/nextjs/image-compare#minimalist-thin-line
-5. **Badge overlay percentage** (`badge-overlay`): A pill floats over the image showing the drag position as a percentage.
-   - Live: https://avaraui.com/view/image-compare/badge-overlay
-   - Best for: a comparison where the exact amount revealed matters
-   - Avoid if: you want nothing on top of the images
-   - Traits: percentage pill, live drag position
-   - Install: `npx shadcn@latest add @avara-ui/image-compare`
-   - Set these props: `{"variant":"badge-overlay"}`
-   - Docs: https://avaraui.com/docs/nextjs/image-compare#badge-overlay-percentage
-6. **Glassmorphic handle** (`glass-handle`): A translucent, backdrop-blurred pill handle with layer icons.
-   - Live: https://avaraui.com/view/image-compare/glass-handle
-   - Best for: a modern, glassy interface with rich imagery
-   - Avoid if: the page uses flat, solid styling
-   - Traits: backdrop-blur handle, layer icons
-   - Install: `npx shadcn@latest add @avara-ui/image-compare`
-   - Set these props: `{"variant":"glass-handle"}`
-   - Docs: https://avaraui.com/docs/nextjs/image-compare#glassmorphic-handle
-7. **Hover pointer reveal** (`hover-reveal`): The divider follows the pointer directly, with no click and drag needed.
-   - Live: https://avaraui.com/view/image-compare/hover-reveal
-   - Best for: a desktop-first page where hovering feels more natural than dragging
-   - Avoid if: many visitors are on touch screens
-   - Traits: follows the pointer, no dragging
-   - Install: `npx shadcn@latest add @avara-ui/image-compare`
-   - Set these props: `{"variant":"hover-reveal"}`
-   - Docs: https://avaraui.com/docs/nextjs/image-compare#hover-pointer-reveal
-8. **Vertical slide compare** (`vertical-slide`): The split runs top to bottom instead of left to right.
-   - Live: https://avaraui.com/view/image-compare/vertical-slide
-   - Best for: comparisons where height is what changes
-   - Avoid if: a left-to-right comparison reads more naturally for your images
-   - Traits: top-to-bottom split
-   - Install: `npx shadcn@latest add @avara-ui/image-compare`
-   - Set these props: `{"variant":"vertical-slide"}`
-   - Docs: https://avaraui.com/docs/nextjs/image-compare#vertical-slide-compare
-9. **Circular magnifier lens** (`circle-magnifier`): A circular scope clips the after image to a lens.
-   - Live: https://avaraui.com/view/image-compare/circle-magnifier
-   - Best for: showing detail in one spot, such as retouching or enhancement
-   - Avoid if: you want the whole image compared at once
-   - Traits: circular lens, after image shown inside the lens
-   - Install: `npx shadcn@latest add @avara-ui/image-compare`
-   - Set these props: `{"variant":"circle-magnifier"}`
-   - Docs: https://avaraui.com/docs/nextjs/image-compare#circular-magnifier-lens
-10. **Diagonal diamond split** (`diagonal-split`): A 45-degree split with a diamond crosshair as the handle.
-   - Live: https://avaraui.com/view/image-compare/diagonal-split
-   - Best for: a bold, graphic comparison
-   - Avoid if: you want a conventional straight divider
-   - Traits: 45-degree split, diamond crosshair handle
-   - Install: `npx shadcn@latest add @avara-ui/image-compare`
-   - Set these props: `{"variant":"diagonal-split"}`
-   - Docs: https://avaraui.com/docs/nextjs/image-compare#diagonal-diamond-split
+   - Set these props: `{"variant":"plain"}`
+   - Docs: https://avaraui.com/docs/nextjs/image-compare#plain
 
 ## Props Reference
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `variant` | `"classic-slider" \| "split-handle" \| "glowing-divider" \| "badge-overlay" \| "minimal-line" \| "hover-reveal" \| "vertical-slide" \| "circle-magnifier" \| "glass-handle" \| "diagonal-split"` | `"classic-slider"` | Selects the image comparison interaction mode and handle style. |
-| `beforeImage` | `string` | `built-in sample photo` | URL of the image that fills the frame underneath. It stays visible on the right (or bottom) of the handle. |
-| `afterImage` | `string` | `Unsplash Preset` | URL of the image drawn on top and revealed from the left (or top) edge up to the handle. |
-| `beforeLabel` | `string` | `"Original"` | Label badge text for the before state image. |
-| `afterLabel` | `string` | `"Enhanced"` | Label badge text for the after state image. |
-| `initialPosition` | `number` | `50` | Starting position of the handle, as a percentage of the width (0 - 100). In `vertical-slide` it is a percentage of the height. |
-| `color` | `ImageCompareColor \| string` | `"primary"` | Accent for the handle and the after badge: `"primary"` (your theme's `--primary`), `"indigo"`, `"rose"`, `"emerald"`, `"zinc"` or a hex string starting with `#`. Other values fall back to `primary`. |
-| `className` | `string` | `""` | Classes for the root container, which is full width and 480px tall (560px from `sm`) by default. |
+| `variant` | `"elastic" \| "plain"` | `"elastic"` | `elastic` bows and swings the divider; `plain` keeps it straight. |
+| `beforeImage` | `string` | `built-in sample photo` | URL of the image on the left of the divider. |
+| `afterImage` | `string` | `built-in sample photo` | URL of the image on the right of the divider. |
+| `beforeLabel` | `string` | `"Original"` | Switch label and alt text for the before image. |
+| `afterLabel` | `string` | `"Enhanced"` | Switch label and alt text for the after image. |
+| `initialPosition` | `number` | `50` | Where the divider rests, 0 to 100, as the share of the frame showing the before image. |
+| `className` | `string` | `""` | Classes for the root card, which fills the width of its parent. |
 
 ## Works with other components
 
 - Combine `ImageCompare` with [Carousel](https://avaraui.com/docs/reactjs/carousel) to page through several before-and-after pairs.
-- [Video Accordion](https://avaraui.com/docs/reactjs/video-accordion) is the option when the media is video panels rather than stills.
 - [Image Viewer](https://avaraui.com/docs/reactjs/image-viewer) adds zoom and thumbnails for a single product photo.
 
-## Can users compare images without clicking and dragging in ImageCompare?
+## What is the difference between the elastic and plain ImageCompare variants?
 
-Yes. Set `variant="hover-reveal"` and the divider follows the pointer with no press needed. It listens on the whole window, so the position keeps tracking while the cursor is outside the frame, clamped to its edges. `circle-magnifier` also follows the pointer, as a lens.
+`elastic` treats the divider as a rope held at the handle. The handle follows the pointer first, the top and bottom trail behind so the line bows, and on release the ends swing past and settle. `plain` keeps a straight divider that glides to the pointer.
 
 ## Which image shows first, and how do I set the starting position in ImageCompare?
 
-`beforeImage` fills the frame and `afterImage` is revealed from the left edge (the top in `vertical-slide`) up to the handle. Set `initialPosition` from 0 to 100 for where the handle starts. The default is 50, which shows half of each image.
+`beforeImage` is on the left and `afterImage` on the right. `initialPosition` is the percentage of the frame showing the before image. The default is 50, and on load the divider swings into place from one side.
 
-## Does the ImageCompare diagonal-split variant cut at an angle?
+## Can I use ImageCompare with the keyboard?
 
-No. `diagonal-split` divides the images with a straight vertical edge, like the classic slider, and only the handle differs: a 45-degree rotated diamond with a scan icon. For a split in the other direction, use `vertical-slide`, which divides top to bottom and is dragged up and down.
+Yes. Focus the handle and use the arrow keys (5% a step, Shift for 20%), Home and End. The Original and Enhanced switch below it is a radio group: click an option, or use the arrow keys, to send the divider to that image.
 
-## How does the ImageCompare circle-magnifier variant work?
+## How do I change the ImageCompare size?
 
-`circle-magnifier` shows `afterImage` only inside a 240px circular lens, a 120px radius, that follows the pointer in both axes. Everywhere outside the lens you see `beforeImage`. Press or touch the frame to jump the lens to that spot, then drag.
-
-## How do I change the ImageCompare size and colour?
-
-The frame is 480px tall, or 560px from `sm`, so pass `className` such as `h-[360px] sm:h-[420px]` to resize it; set both, because the `sm:` class otherwise wins on wider screens. `color` takes `primary`, `indigo`, `rose`, `emerald`, `zinc` or a `#` hex string and tints the handle and the after badge.
+The card fills its parent, so set the width on a wrapper such as `max-w-3xl`. The frame is 4:3 on phones and 16:10 from `sm`.
 
 ---
 

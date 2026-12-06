@@ -39,7 +39,13 @@ import {
   FlowConnection,
   FlowNode,
 } from "@/components/custom/blocks/FlowchartBlock";
-import { AlertCircle, CheckCircle2, Cpu, Terminal, Webhook } from "lucide-react";
+import {
+  CheckCircle2Icon,
+  CircleAlertIcon,
+  CpuIcon,
+  TerminalIcon,
+  WebhookIcon,
+} from "@/components/custom/ui/animated-icons";
 
 export default function AutomationMap() {
   return (
@@ -57,7 +63,7 @@ export default function AutomationMap() {
         id="webhook"
         title="Webhook Trigger"
         description="Inbound secure POST"
-        icon={Webhook}
+        icon={WebhookIcon}
         connectedPaths={["success-path", "fail-path"]}
         className="left-[40px] top-[166px]"
       />
@@ -65,7 +71,7 @@ export default function AutomationMap() {
         id="transform"
         title="Transform Payload"
         description="Normalizing JSON data"
-        icon={Cpu}
+        icon={CpuIcon}
         connectedPaths={["success-path"]}
         className="left-[340px] top-[80px]"
       />
@@ -73,7 +79,7 @@ export default function AutomationMap() {
         id="error"
         title="Validation Check"
         description="Checking metadata schema"
-        icon={Terminal}
+        icon={TerminalIcon}
         connectedPaths={["fail-path"]}
         className="left-[340px] top-[250px]"
       />
@@ -81,7 +87,7 @@ export default function AutomationMap() {
         id="success"
         title="Sync Database"
         description="Committed to cluster"
-        icon={CheckCircle2}
+        icon={CheckCircle2Icon}
         connectedPaths={["success-path"]}
         className="left-[640px] top-[80px]"
       />
@@ -89,7 +95,7 @@ export default function AutomationMap() {
         id="fail"
         title="Dead Letter Queue"
         description="Retrying delivery pool"
-        icon={AlertCircle}
+        icon={CircleAlertIcon}
         connectedPaths={["fail-path"]}
         className="left-[640px] top-[250px]"
       />
@@ -109,7 +115,11 @@ import {
   FlowConnection,
   FlowNode,
 } from "@/components/custom/blocks/FlowchartBlock";
-import { CheckCircle2, Cpu, Webhook } from "lucide-react";
+import {
+  CheckCircle2Icon,
+  CpuIcon,
+  WebhookIcon,
+} from "@/components/custom/ui/animated-icons";
 
 export default function LinearPipeline() {
   // The smallest useful chart: one route, three nodes on it.
@@ -124,7 +134,7 @@ export default function LinearPipeline() {
         id="trigger"
         title="Webhook Trigger"
         description="Inbound secure POST"
-        icon={Webhook}
+        icon={WebhookIcon}
         connectedPaths={["main-route"]}
         className="left-[40px] top-[166px]"
       />
@@ -132,7 +142,7 @@ export default function LinearPipeline() {
         id="compute"
         title="Compute Cluster"
         description="Normalizing JSON data"
-        icon={Cpu}
+        icon={CpuIcon}
         connectedPaths={["main-route"]}
         className="left-[340px] top-[166px]"
       />
@@ -140,7 +150,7 @@ export default function LinearPipeline() {
         id="commit"
         title="Sync Database"
         description="Committed to cluster"
-        icon={CheckCircle2}
+        icon={CheckCircle2Icon}
         connectedPaths={["main-route"]}
         className="left-[640px] top-[166px]"
       />
@@ -160,7 +170,13 @@ import {
   FlowConnection,
   FlowNode,
 } from "@/components/custom/blocks/FlowchartBlock";
-import { AlertCircle, CheckCircle2, Cpu, Terminal, Webhook } from "lucide-react";
+import {
+  CheckCircle2Icon,
+  CircleAlertIcon,
+  CpuIcon,
+  TerminalIcon,
+  WebhookIcon,
+} from "@/components/custom/ui/animated-icons";
 
 function PipelineNodes() {
   return (
@@ -178,7 +194,7 @@ function PipelineNodes() {
         id="webhook"
         title="Webhook Trigger"
         description="Inbound secure POST"
-        icon={Webhook}
+        icon={WebhookIcon}
         connectedPaths={["success-path", "fail-path"]}
         className="left-[40px] top-[166px]"
       />
@@ -186,7 +202,7 @@ function PipelineNodes() {
         id="transform"
         title="Transform Payload"
         description="Normalizing JSON data"
-        icon={Cpu}
+        icon={CpuIcon}
         connectedPaths={["success-path"]}
         className="left-[340px] top-[80px]"
       />
@@ -194,7 +210,7 @@ function PipelineNodes() {
         id="error"
         title="Validation Check"
         description="Checking metadata schema"
-        icon={Terminal}
+        icon={TerminalIcon}
         connectedPaths={["fail-path"]}
         className="left-[340px] top-[250px]"
       />
@@ -202,7 +218,7 @@ function PipelineNodes() {
         id="success"
         title="Sync Database"
         description="Committed to cluster"
-        icon={CheckCircle2}
+        icon={CheckCircle2Icon}
         connectedPaths={["success-path"]}
         className="left-[640px] top-[80px]"
       />
@@ -210,7 +226,7 @@ function PipelineNodes() {
         id="fail"
         title="Dead Letter Queue"
         description="Retrying delivery pool"
-        icon={AlertCircle}
+        icon={CircleAlertIcon}
         connectedPaths={["fail-path"]}
         className="left-[640px] top-[250px]"
       />
@@ -239,7 +255,13 @@ import {
   FlowConnection,
   FlowNode,
 } from "@/components/custom/blocks/FlowchartBlock";
-import { Bot, Cpu, Database, Layers, Terminal } from "lucide-react";
+import {
+  BotIcon,
+  CpuIcon,
+  DatabaseIcon,
+  LayersIcon,
+  TerminalIcon,
+} from "@/components/custom/ui/animated-icons";
 
 export default function AgentPipeline() {
   return (
@@ -271,7 +293,7 @@ export default function AgentPipeline() {
         id="prompt-agent"
         title="Autonomous Agent"
         description="Goal decomposition & reasoning"
-        icon={Bot}
+        icon={BotIcon}
         connectedPaths={["agent-exec-path"]}
         className="left-[30px] top-[76px]"
       />
@@ -279,7 +301,7 @@ export default function AgentPipeline() {
         id="vector-memory"
         title="Vector Memory"
         description="Hybrid semantic search"
-        icon={Database}
+        icon={DatabaseIcon}
         connectedPaths={["agent-eval-path"]}
         className="left-[30px] top-[256px]"
       />
@@ -289,7 +311,7 @@ export default function AgentPipeline() {
         id="orchestrator"
         title="Runtime Coordinator"
         description="Dynamic tool selection loop"
-        icon={Cpu}
+        icon={CpuIcon}
         connectedPaths={["agent-exec-path", "agent-eval-path"]}
         className="left-[330px] top-[166px]"
       />
@@ -299,7 +321,7 @@ export default function AgentPipeline() {
         id="code-sandbox"
         title="Code Sandbox"
         description="Isolated micro-container"
-        icon={Terminal}
+        icon={TerminalIcon}
         connectedPaths={["agent-exec-path"]}
         className="left-[630px] top-[76px]"
       />
@@ -307,7 +329,7 @@ export default function AgentPipeline() {
         id="artifacts"
         title="Artifact Stream"
         description="Verified real-time components"
-        icon={Layers}
+        icon={LayersIcon}
         connectedPaths={["agent-eval-path"]}
         className="left-[630px] top-[256px]"
       />
@@ -353,7 +375,7 @@ export default function AgentPipeline() {
 | `FlowNode` | `id` | `string` | Required | Unique identifier for the node. |
 | `FlowNode` | `title` | `string` | Required | Primary label on the node card. |
 | `FlowNode` | `description` | `string` | `undefined` | Secondary line under the title. |
-| `FlowNode` | `icon` | `React.ElementType` | `undefined` | Icon rendered in the node's leading slot — any lucide icon works. |
+| `FlowNode` | `icon` | `React.ElementType` | `undefined` | Icon rendered in the node's leading slot. Pass an animated icon from `ui-animated-icons`; any component that takes a `className` works. |
 | `FlowNode` | `connectedPaths` | `string[]` | `[]` | Route ids this node sits on. Clicking the node activates the first of them; a node on two routes acts as a branch point. |
 | `FlowConnection` | `id` | `string` | Required | Route this segment belongs to. Multiple segments may share one id. |
 | `FlowConnection` | `path` | `string` | Required | SVG path data — `M`/`L` for right angles, `C` for curves. |

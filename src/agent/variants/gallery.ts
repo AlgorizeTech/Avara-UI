@@ -7,7 +7,7 @@ import type { PageVariants } from "./types";
  */
 export const gallery: PageVariants = {
   slug: "gallery",
-  intro: "A visual showcase in six interactive layouts: a 3D photo orbit, a self-rearranging bento grid, a circular reel dial, a layered pill carousel, a curved arc carousel and a 3D video sphere.",
+  intro: "A visual showcase in five interactive layouts: a 3D photo orbit, a circular reel dial, a layered pill carousel, a curved arc carousel and a 3D video sphere.",
   whenNot: [
     {
       use: "Image Viewer",
@@ -16,8 +16,8 @@ export const gallery: PageVariants = {
     },
   ],
   gotchas: [
-    "All six are looks of the one `gallery` item: install it once and set `variant` from the index.",
-    "Each look takes its own item shape: the bento `{ id, title, description, image }`, the reel `{ id, name, category, description, image }`, the pill carousel `{ id, image, tooltipText, link }`, the arc carousel `{ id, image, title, subtitle, link }` and the sphere `{ id, type, src, poster, title, description, link }`.",
+    "All five are looks of the one `gallery` item: install it once and set `variant` from the index.",
+    "Each look takes its own item shape: the reel `{ id, name, category, description, image }`, the pill carousel `{ id, image, tooltipText, link }`, the arc carousel `{ id, image, title, subtitle, link }` and the sphere `{ id, type, src, poster, title, description, link }`.",
   ],
   variants: [
     {
@@ -61,20 +61,6 @@ export const gallery: PageVariants = {
       example: "Video Sphere Gallery",
       props: { variant: "video-sphere" },
       setProps: { variant: "video-sphere" },
-    },
-    {
-      id: "moving-bento",
-      label: "Moving bento",
-      group: "Grid and carousels",
-      summary: "A bento grid that swaps its cards' positions on a timer, the two cards gliding into each other's places.",
-      bestFor: ["a feature or project grid that should feel alive"],
-      avoidIf: ["you want a static grid or one that visitors control"],
-      traits: ["bento grid", "automatic position swaps", "title and description per card"],
-      item: "gallery",
-      demo: "gallery",
-      example: "Moving Bento",
-      props: { variant: "moving-bento" },
-      setProps: { variant: "moving-bento" },
     },
     {
       id: "pill-carousel",
