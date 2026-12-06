@@ -263,6 +263,9 @@ function OrbiqueHeroPreview({
 
       {/* About Orbique + 4-Card Bento Metrics Section */}
       <OrbiqueAboutSection />
+
+      {/* Featured Case Studies Infinite Right-to-Left Marquee Section */}
+      <OrbiqueCaseStudiesSection />
     </div>
   );
 }
@@ -840,6 +843,177 @@ function OrbiqueAboutSection() {
             </p>
           </div>
         </article>
+      </div>
+    </section>
+  );
+}
+
+const ORBIQUE_CASE_CATEGORIES = [
+  "Visual Systems",
+  "Digital Architecture",
+  "Interface Craft",
+  "Interactive Motion",
+  "Launch & Scale",
+];
+
+const ORBIQUE_CASE_STUDIES = [
+  {
+    id: "aether",
+    title: "Aether - Ambient Wrist Interface",
+    description:
+      "Designed a calm glanceable OS and tactile micro-interactions that turn daily biometric signals into clear actions.",
+    image:
+      "https://images.unsplash.com/photo-1486746290722-483e8f1e44d2?auto=format&fit=crop&w=1000&q=85",
+    alt: "Aether smart wearable wrist interface",
+  },
+  {
+    id: "sora",
+    title: "Sora - Tactile Brand Artifact",
+    description:
+      "Combined translucent physical packaging with precision typographic rules to unify every customer touchpoint.",
+    image: ORBIQUE_IMAGES.cardHand,
+    alt: "Sora minimal translucent brand card held in hand",
+  },
+  {
+    id: "kinetik",
+    title: "Kinetik - Visual Creator Hub",
+    description:
+      "Structured around high-contrast editorial layouts, fluid navigation, and rapid mobile curation for modern studios.",
+    image: ORBIQUE_IMAGES.cardPhone,
+    alt: "Kinetik mobile community app interface",
+  },
+  {
+    id: "monolith",
+    title: "Monolith - Quiet Luxury Print",
+    description:
+      "A stripped-back stationery and unboxing system built with disciplined spacing for global flagship debuts.",
+    image:
+      "https://plus.unsplash.com/premium_photo-1682702597442-7e72e14639f7?auto=format&fit=crop&w=1000&q=85",
+    alt: "Monolith minimal studio print card mockup",
+  },
+];
+
+function OrbiqueCaseStudiesSection() {
+  const [activeCategory, setActiveCategory] = useState("Interface Craft");
+
+  return (
+    <section
+      id="orbique-projects"
+      aria-label="Selected Client Work"
+      className="relative w-full overflow-hidden bg-[#070709] text-white"
+    >
+      {/* Top White-to-Dark Smooth Transition */}
+      <div
+        aria-hidden
+        className="h-24 @md:h-32 w-full bg-gradient-to-b from-white via-[#070709]/65 via-55% to-[#070709]"
+      />
+
+      {/* Subtle Bottom Ambient Specular Glow */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-56"
+        style={{
+          background:
+            "radial-gradient(55% 75% at 50% 100%, rgba(185, 140, 96, 0.14) 0%, rgba(92, 128, 175, 0.08) 45%, transparent 80%)",
+        }}
+      />
+
+      {/* Header Row */}
+      <div className="relative z-10 px-5 @sm:px-8 @md:px-10 @lg:px-14 pt-2 @md:pt-4">
+        <div className="grid grid-cols-1 @lg:grid-cols-12 gap-6 @lg:gap-10 items-start">
+          <div className="@lg:col-span-5">
+            <span className="text-[10.5px] @md:text-[11.5px] font-normal tracking-[0.01em] text-white/75">
+              Selected Client Work
+            </span>
+          </div>
+
+          <div className="@lg:col-span-7">
+            <p
+              className={cn(
+                "text-[22px] @sm:text-[26px] @md:text-[31px] @lg:text-[34px] font-medium leading-[1.22] tracking-[-0.025em]",
+                plusJakartaSans.className,
+              )}
+            >
+              {ORBIQUE_CASE_CATEGORIES.map((category, idx) => {
+                const isActive = category === activeCategory;
+                return (
+                  <React.Fragment key={category}>
+                    <button
+                      type="button"
+                      onClick={() => setActiveCategory(category)}
+                      className={cn(
+                        "inline text-left transition-colors duration-200",
+                        isActive
+                          ? "text-white"
+                          : "text-white/35 hover:text-white/65",
+                      )}
+                    >
+                      {category}
+                    </button>
+                    {idx < ORBIQUE_CASE_CATEGORIES.length - 1 && (
+                      <span className="text-white/30"> / </span>
+                    )}
+                  </React.Fragment>
+                );
+              })}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Infinite Right-to-Left Case Studies Marquee */}
+      <div className="relative z-10 mt-12 @md:mt-16 overflow-hidden">
+        <div className="orbique-marquee-track flex w-max items-stretch">
+          {[0, 1].map((copyIdx) => (
+            <div
+              key={copyIdx}
+              aria-hidden={copyIdx === 1}
+              className="flex shrink-0 items-stretch gap-6 @md:gap-7 pr-6 @md:pr-7"
+            >
+              {ORBIQUE_CASE_STUDIES.map((study) => (
+                <article
+                  key={`${copyIdx}-${study.id}`}
+                  className="group w-[280px] @sm:w-[340px] @md:w-[410px] @lg:w-[450px] shrink-0 border-l border-white/15 pl-6 @md:pl-7"
+                >
+                  <div className="aspect-[1.45/1] w-full overflow-hidden rounded-[1px] bg-[#e5e5e7]">
+                    <img
+                      src={study.image}
+                      alt={study.alt}
+                      className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                    />
+                  </div>
+
+                  <div className="mt-4">
+                    <h3
+                      className={cn(
+                        "text-[13px] @md:text-[14px] font-medium tracking-[-0.01em] text-white",
+                        plusJakartaSans.className,
+                      )}
+                    >
+                      {study.title}
+                    </h3>
+                    <p className="mt-1.5 max-w-[380px] text-[10.5px] @md:text-[11px] leading-[1.55] text-white/45">
+                      {study.description}
+                    </p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Centered CTA Button */}
+      <div className="relative z-10 mt-12 @md:mt-16 pb-14 @md:pb-20 flex justify-center px-5">
+        <a
+          href="#orbique-projects"
+          className="group inline-flex items-center gap-3 rounded-[3px] bg-white pl-4 pr-1.5 py-1.5 text-[11px] font-medium tracking-[-0.01em] text-[#09090b] shadow-sm transition-all hover:bg-white/90"
+        >
+          <span>Explore All Projects</span>
+          <span className="flex size-6 items-center justify-center rounded-[2px] bg-[#111114] text-white transition-transform duration-200 group-hover:translate-x-0.5">
+            <ArrowRight className="size-3" strokeWidth={2} />
+          </span>
+        </a>
       </div>
     </section>
   );
