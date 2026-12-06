@@ -18,23 +18,22 @@ import { dmSans, inter } from "@/assets/fonts";
 import { cn } from "@/lib/utils";
 
 const MARVELLA_MODEL_IMAGES: string[] = [
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796104296/1-1796104293397.png",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796104309/2-1796104304202.png",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796104308/3-1796104304210.png",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796104309/4-1796104304215.png",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796104308/5-1796104304221.png",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796104307/6-1796104304230.png",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796104306/7-1796104304237.png",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796104307/6-1796104304230.png",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796104308/5-1796104304221.png",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796104309/4-1796104304215.png",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796104308/3-1796104304210.png",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796104309/2-1796104304202.png",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796104308/8-1796104304244.png",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796104310/9-1796104304251.png",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796104305/10-1796104304192.png",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796104308/11-1796104304198.png",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796104310/12-1796104304258.png",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796542058/3-1796542052043.png",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796542061/2-1796542052047.png",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796542064/1-1796542052052.png",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796542069/4-1796542052037.png",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796542059/5-1796542052031.png",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796542058/6-1796542052026.png",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796542068/7-1796542052021.png",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796542056/8-1796542052014.png",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796542055/9-1796542052010.png",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796542054/10-1796542052004.png",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796542056/11-1796542051999.png",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796542054/12-1796542051994.png",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796542053/13-1796542051988.png",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796542060/14-1796542051982.png",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796542054/16-1796542051970.png",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796542057/15-1796542051977.png",
 ];
 
 const MARVELLA_BEST_PART_IMAGES: string[] = [
@@ -1409,7 +1408,7 @@ const MARVELLA_TESTIMONIALS = [
     quote:
       "Finally, a brand that understands modern elegance! The quality is amazing & I always get when I wear my Momento.",
     image:
-      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112597/14-1796112592617.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796543842/19-1796543842066.jpg",
   },
   {
     id: "aria-chen",
@@ -1417,7 +1416,15 @@ const MARVELLA_TESTIMONIALS = [
     quote:
       "Every silhouette feels intentional and effortless. From studio days to evening walks, Momento pieces elevate my entire wardrobe.",
     image:
-      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112598/13-1796112592619.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796543229/18-1796543228950.jpg",
+  },
+  {
+    id: "lucas-moreau",
+    author: "LUCAS MOREAU",
+    quote:
+      "The craftsmanship and tailored drape stand out immediately. Every Momento piece blends street utility with timeless polish.",
+    image:
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796543843/20-1796543842074.jpg",
   },
 ];
 
@@ -1467,7 +1474,7 @@ function MarvellaTestimonialSection({
         <svg width="0" height="0" aria-hidden="true" className="absolute">
           <defs>
             <clipPath id="marvella-testimonial-card" clipPathUnits="objectBoundingBox">
-              <path d="M 0.05,0 L 0.78,0 Q 1,0 1,0.22 L 1,0.58 Q 1,0.68 0.93,0.75 L 0.76,0.94 Q 0.70,1 0.60,1 L 0.05,1 Q 0,1 0,0.95 L 0,0.05 Q 0,0 0.05,0 Z" />
+              <path d="M 0.08,0 L 0.92,0 Q 1,0 1,0.08 L 1,0.56 Q 1,0.66 0.94,0.73 L 0.74,0.94 Q 0.68,1 0.58,1 L 0.04,1 Q 0,1 0,0.95 L 0,0.08 Q 0,0 0.08,0 Z" />
             </clipPath>
           </defs>
         </svg>
@@ -1498,7 +1505,7 @@ function MarvellaTestimonialSection({
               [Testimonial]
             </span>
 
-            <div className="relative w-full max-w-[260px]">
+            <div className="relative w-full max-w-[275px]">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={current.id}
@@ -1523,9 +1530,9 @@ function MarvellaTestimonialSection({
                   <img
                     src={current.image}
                     alt={current.author}
-                    className="h-[195px] @2xl:h-[210px] w-full object-cover object-top"
+                    className="h-[210px] @2xl:h-[225px] w-full object-cover object-[50%_20%]"
                   />
-                  <span className="absolute top-3.5 right-4 rounded-full bg-[var(--primary)] px-2.5 py-0.5 text-[8.5px] font-semibold tracking-[0.06em] uppercase text-white shadow-sm">
+                  <span className="absolute top-3.5 right-4 rounded-[6px] bg-[var(--primary)] px-2.5 py-1 text-[8.5px] font-semibold tracking-[0.06em] uppercase text-white shadow-sm">
                     {current.author}
                   </span>
                 </motion.div>
@@ -1985,8 +1992,8 @@ function MarvellaEditorialStatement({
 }
 
 const MARVELLA_COLLECTION_IMAGES = {
-  left: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112598/13-1796112592619.jpg",
-  right: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112597/14-1796112592617.jpg",
+  left: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796543229/17-1796543228955.jpg",
+  right: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796543229/18-1796543228950.jpg",
 };
 
 const MARVELLA_COLLECTION_ITEMS = [
@@ -3941,13 +3948,13 @@ function MarvellaHeroPreview({
           </div>
         </div>
 
-        {/* Central Editorial Model Reel (Bottom-anchored on all sizes) */}
+        {/* Central Editorial Model Reel (Bottom-anchored on all sizes, slightly enlarged & bottom-cropped) */}
         <div className="pointer-events-none relative mt-auto pt-3 @3xl:pt-0 @3xl:absolute @3xl:bottom-0 @3xl:left-1/2 @3xl:-translate-x-1/2 z-10 flex justify-center">
           <div
             className={cn(
               "relative overflow-hidden",
-              "h-[270px] @md:h-[330px] @3xl:h-[420px] @5xl:h-[465px]",
-              "w-[230px] @md:w-[280px] @3xl:w-[350px] @5xl:w-[390px]",
+              "h-[325px] @md:h-[395px] @3xl:h-[495px] @5xl:h-[545px]",
+              "w-[285px] @md:w-[355px] @3xl:w-[440px] @5xl:w-[490px]",
             )}
           >
             {MARVELLA_MODEL_IMAGES.map((src, idx) => (
@@ -3962,7 +3969,7 @@ function MarvellaHeroPreview({
                 loading="eager"
                 decoding="sync"
                 style={{ opacity: idx === 0 ? 1 : 0 }}
-                className="absolute inset-0 h-full w-full object-contain object-bottom"
+                className="absolute inset-0 h-full w-full object-contain object-bottom scale-[1.15] translate-y-[11%]"
               />
             ))}
           </div>
