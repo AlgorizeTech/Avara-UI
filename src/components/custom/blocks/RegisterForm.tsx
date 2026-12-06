@@ -3689,7 +3689,7 @@ export function RegisterBlock({
                 )}
 
                 <InputBlock
-                  variant="pill"
+                  variant="default"
                   color={color}
                   id="register-name"
                   name="name"
@@ -3701,7 +3701,7 @@ export function RegisterBlock({
                 />
 
                 <InputBlock
-                  variant="pill"
+                  variant="default"
                   color={color}
                   id="register-email-input"
                   name="email"
@@ -3713,7 +3713,7 @@ export function RegisterBlock({
                 />
 
                 <InputBlock
-                  variant="pill"
+                  variant="default"
                   color={color}
                   id="register-password-input"
                   name="password"

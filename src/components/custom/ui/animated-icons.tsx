@@ -506,6 +506,33 @@ export const ImageIcon = defineIcon("Image", "pop", [
   ["path", {"d":"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"}],
 ]);
 
+export const Maximize2Icon = defineIcon("Maximize2", "pop", [
+  ["path", {"d":"M15 3h6v6"}],
+  ["path", {"d":"m21 3-7 7"}],
+  ["path", {"d":"m3 21 7-7"}],
+  ["path", {"d":"M9 21H3v-6"}],
+]);
+
+export const LayoutGridIcon = defineIcon("LayoutGrid", "pop", [
+  ["rect", {"width":"7","height":"7","x":"3","y":"3","rx":"1"}],
+  ["rect", {"width":"7","height":"7","x":"14","y":"3","rx":"1"}],
+  ["rect", {"width":"7","height":"7","x":"14","y":"14","rx":"1"}],
+  ["rect", {"width":"7","height":"7","x":"3","y":"14","rx":"1"}],
+]);
+
+export const ZoomInIcon = defineIcon("ZoomIn", "tilt", [
+  ["circle", {"cx":"11","cy":"11","r":"8"}],
+  ["path", {"d":"m21 21-4.34-4.34"}],
+  ["path", {"d":"M11 8v6"}],
+  ["path", {"d":"M8 11h6"}],
+]);
+
+export const ZoomOutIcon = defineIcon("ZoomOut", "tilt", [
+  ["circle", {"cx":"11","cy":"11","r":"8"}],
+  ["path", {"d":"m21 21-4.34-4.34"}],
+  ["path", {"d":"M8 11h6"}],
+]);
+
 export const InfoIcon = defineIcon("Info", "shake", [
   ["circle", {"cx":"12","cy":"12","r":"10"}],
   ["path", {"d":"M12 16v-4"}],
@@ -937,6 +964,12 @@ export const ZapIcon = defineIcon("Zap", "flash", [
   ["path", {"d":"M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z"}],
 ]);
 
+export const WorkflowIcon = defineIcon("Workflow", "float", [
+  ["rect", {"width":"8","height":"8","x":"3","y":"3","rx":"2"}],
+  ["path", {"d":"M7 11v4a2 2 0 0 0 2 2h4"}],
+  ["rect", {"width":"8","height":"8","x":"13","y":"13","rx":"2"}],
+]);
+
 export const GripVerticalIcon = defineIcon("GripVertical", "pulse", [
   ["circle", {"cx":"9","cy":"12","r":"1"}],
   ["circle", {"cx":"9","cy":"5","r":"1"}],
@@ -966,6 +999,23 @@ export const ShoppingBagIcon = defineIcon("ShoppingBag", "tilt", [
 export const EyeIcon = defineIcon("Eye", "pulse", [
   ["path", {"d":"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"}],
   ["circle", {"cx":"12","cy":"12","r":"3"}],
+]);
+
+export const EyeOffIcon = defineIcon("EyeOff", "pulse", [
+  ["path", {"d":"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"}],
+  ["path", {"d":"M14.084 14.158a3 3 0 0 1-4.242-4.242"}],
+  ["path", {"d":"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"}],
+  ["path", {"d":"m2 2 20 20"}],
+]);
+
+export const UserIcon = defineIcon("User", "bounce", [
+  ["path", {"d":"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"}],
+  ["circle", {"cx":"12","cy":"7","r":"4"}],
+]);
+
+export const AtSignIcon = defineIcon("AtSign", "pop", [
+  ["circle", {"cx":"12","cy":"12","r":"4"}],
+  ["path", {"d":"M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"}],
 ]);
 
 export const UploadIcon = defineIcon("Upload", "nudgeUp", [

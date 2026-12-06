@@ -122,7 +122,7 @@ All 2 options as live previews: https://avaraui.com/view/image-compare
 ## Works with other components
 
 - Combine `ImageCompare` with [Carousel](https://avaraui.com/docs/nextjs/carousel) to page through several before-and-after pairs.
-- [Image Viewer](https://avaraui.com/docs/nextjs/image-viewer) adds zoom and thumbnails for a single product photo.
+- [Image Viewer](https://avaraui.com/docs/nextjs/image-viewer) adds zoom, thumbnails and a lightbox for a set of product photos.
 
 ## What is the difference between the elastic and plain ImageCompare variants?
 

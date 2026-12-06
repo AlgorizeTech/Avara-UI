@@ -600,10 +600,11 @@
     "plain": "Image Compare — Plain"
   },
   "image-viewer": {
-    "inner-lens-magnifier-zoom-viewer": "Image Viewer — Inner Lens Magnifier Zoom Viewer",
-    "hd-side-portal-lens-zoom-viewer": "Image Viewer — HD Side Portal Lens Zoom Viewer",
-    "floating-arrow-slider-dots-viewer": "Image Viewer — Floating Arrow Slider & Dots Viewer",
-    "interactive-thumbnail-strip-gallery-viewer": "Image Viewer — Interactive Thumbnail Strip Gallery Viewer"
+    "gallery": "Image Viewer — Gallery",
+    "lens-zoom": "Image Viewer — Lens zoom",
+    "carousel": "Image Viewer — Carousel",
+    "mosaic": "Image Viewer — Mosaic",
+    "zoom-viewer": "Image Viewer — Zoom viewer"
   },
   "image-wall": {
     "a-camera-over-the-wall": "Image Wall — A camera over the wall",
@@ -611,29 +612,27 @@
     "held-still": "Image Wall — Held still"
   },
   "infrastructure-topology": {
-    "orbital-mesh": "Infrastructure Topology — Orbital Mesh",
-    "pulse-pipeline": "Infrastructure Topology — Pulse Pipeline"
+    "service-map": "Infrastructure Topology — Service map",
+    "your-own-services": "Infrastructure Topology — Your own services"
   },
   "input": {
-    "password-strength": "Input — Password Strength",
-    "input": "Input",
-    "filled": "Input — Filled",
     "soft": "Input — Soft",
-    "underlined": "Input — Underlined",
-    "password": "Input — Password",
-    "autocomplete": "Input — Autocomplete",
-    "input-pill": "Input — Pill badge"
+    "floating": "Input — Floating label",
+    "password-strength": "Input — Password strength",
+    "search": "Input — Search",
+    "validation": "Input — Validation and count",
+    "autocomplete": "Input — Autocomplete"
   },
   "invoice": {
-    "default-dashboard-invoice": "Invoice — Default Dashboard Invoice",
-    "asymmetric-split": "Invoice — Asymmetric Split",
-    "modern-geometric": "Invoice — Modern Geometric",
-    "corporate-executive": "Invoice — Corporate Executive",
-    "neo-brutalist": "Invoice — Neo-Brutalist"
+    "default": "Invoice — Default",
+    "asymmetric-split": "Invoice — Asymmetric split",
+    "modern-geometric": "Invoice — Modern geometric"
   },
   "item": {
-    "item": "Item",
-    "card": "Item — Card"
+    "list": "Item — List",
+    "settings": "Item — Settings",
+    "cards": "Item — Cards",
+    "choices": "Item — Choices"
   },
   "kanban-board": {
     "board": "Kanban Board — Board"
@@ -642,23 +641,28 @@
     "board": "Kanban Board — Board"
   },
   "kbd": {
-    "kbd": "Kbd",
-    "combinations": "Kbd — Combinations",
-    "inline-in-text": "Kbd — Inline in text"
+    "shortcut": "Kbd — Shortcut",
+    "text-legends": "Kbd — Text legends",
+    "single-keys": "Kbd — Single keys",
+    "sizes": "Kbd — Sizes",
+    "live-keys": "Kbd — Live keys",
+    "inline-in-text": "Kbd — Inline in text",
+    "cheat-sheet": "Kbd — Cheat sheet"
   },
   "live-pulse-pill": {
     "live-pulse-pill": "Live Pulse Pill"
   },
   "loader": {
     "spinner": "Loader — Spinner",
-    "orbit-concentric-rings-pulse-variant-orbit": "Loader — Orbit (Concentric Rings & Pulse) — variant=\"orbit\"",
+    "orbit": "Loader — Orbit",
     "dots": "Loader — Dots",
     "pulse": "Loader — Pulse",
-    "bar": "Loader — Bar"
+    "bar": "Loader — Bar",
+    "shimmer": "Loader — Shimmer",
+    "steps": "Loader — Steps"
   },
   "magic-bento": {
-    "glow-spotlight-grid": "Magic Bento — Glow Spotlight Grid",
-    "highlight-card": "Magic Bento — Highlight card"
+    "workspace-overview": "Magic Bento — Workspace overview"
   },
   "marquee": {
     "marquee": "Marquee",
@@ -668,18 +672,14 @@
     "without-fade-or-pause": "Marquee — Without fade or pause"
   },
   "masonry-grid": {
-    "masonry-grid": "Masonry Grid",
-    "column-counts": "Masonry Grid — Column counts",
-    "custom-gap-spacing": "Masonry Grid — Custom gap spacing",
-    "slower-stagger": "Masonry Grid — Slower stagger",
-    "without-the-entrance": "Masonry Grid — Without the entrance"
+    "filterable-gallery": "Masonry Grid — Filterable gallery",
+    "compact-wall": "Masonry Grid — Compact wall",
+    "your-own-tiles": "Masonry Grid — Your own tiles"
   },
   "masonry-grid-motion": {
-    "masonry-grid": "Masonry Grid",
-    "column-counts": "Masonry Grid — Column counts",
-    "custom-gap-spacing": "Masonry Grid — Custom gap spacing",
-    "slower-stagger": "Masonry Grid — Slower stagger",
-    "without-the-entrance": "Masonry Grid — Without the entrance"
+    "filterable-gallery": "Masonry Grid — Filterable gallery",
+    "compact-wall": "Masonry Grid — Compact wall",
+    "your-own-tiles": "Masonry Grid — Your own tiles"
   },
   "memories-card": {
     "tracking-the-active-card": "Memories Card — Tracking the active card"
