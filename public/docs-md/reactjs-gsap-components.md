@@ -42,7 +42,6 @@ runs on GSAP. Prefer Motion? Many of these also have a
 **Media & Carousels**
 
 - [Carousel](https://avaraui.com/docs-md/nextjs-carousel.md): Ask the user to pick one of 11 carousel variants: https://avaraui.com/view/carousel. (Motion build available)
-- [Gallery](https://avaraui.com/docs-md/nextjs-gallery.md): A media gallery with six interactive layouts, from 3D orbit rings and video spheres to a moving bento grid. (Motion build available)
 
 **Apps & Messaging**
 

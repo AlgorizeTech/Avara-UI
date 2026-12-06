@@ -2907,14 +2907,13 @@
       "type": "registry:component",
       "title": "Gallery",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 6 gallery variants: https://avaraui.com/view/gallery. This item holds 6 of them as looks of one component (orbit-gallery, circular-reel, video-sphere, moving-bento, pill-carousel, arc-carousel). Skip the question if the user already named one. A versatile, multi-variant interactive visual gallery featuring revolving 3D orbit rings, responsive bento grids, vertical continuous reels, 3D pill carousels, and perspective arc carousels. Use it for agencies, portfolios, product showcases, and creative hero sections.",
+      "description": "Ask the user to pick one of 5 gallery variants: https://avaraui.com/view/gallery. This item holds 5 of them as looks of one component (orbit-gallery, circular-reel, video-sphere, pill-carousel, arc-carousel). Skip the question if the user already named one. A versatile, multi-variant interactive visual gallery featuring revolving 3D orbit rings, responsive bento grids, vertical continuous reels, 3D pill carousels, and perspective arc carousels. Use it for agencies, portfolios, product showcases, and creative hero sections.",
       "categories": [
         "media",
         "scroll",
         "layout"
       ],
       "dependencies": [
-        "gsap",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -2934,7 +2933,7 @@
       "type": "registry:component",
       "title": "Gallery (Motion)",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 6 gallery variants: https://avaraui.com/view/gallery. This item holds 6 of them as looks of one component (orbit-gallery, circular-reel, video-sphere, moving-bento, pill-carousel, arc-carousel). Skip the question if the user already named one. A versatile, multi-variant interactive visual gallery featuring revolving 3D orbit rings, responsive bento grids, vertical continuous reels, 3D pill carousels, and perspective arc carousels. Use it for agencies, portfolios, product showcases, and creative hero sections.",
+      "description": "Ask the user to pick one of 5 gallery variants: https://avaraui.com/view/gallery. This item holds 5 of them as looks of one component (orbit-gallery, circular-reel, video-sphere, pill-carousel, arc-carousel). Skip the question if the user already named one. A versatile, multi-variant interactive visual gallery featuring revolving 3D orbit rings, responsive bento grids, vertical continuous reels, 3D pill carousels, and perspective arc carousels. Use it for agencies, portfolios, product showcases, and creative hero sections.",
       "categories": [
         "media",
         "scroll",
@@ -2961,7 +2960,7 @@
       "type": "registry:component",
       "title": "Glass Panel",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 3 glass panel variants: https://avaraui.com/view/glass-panel. This item holds 3 of them as looks of one component (glass, solid, liquid-glass). Skip the question if the user already named one. A frosted surface in four shapes and the aurora ground it sits on. Use it for glass bento layouts, profile and booking pages — or flip it to solid cards with one prop.",
+      "description": "Ask the user to pick one of 2 glass panel variants: https://avaraui.com/view/glass-panel. This item holds 2 of them as looks of one component (glass, liquid-glass). Skip the question if the user already named one. A frosted surface in four shapes and the aurora ground it sits on. Use it for glass bento layouts, profile and booking pages — or flip it to solid cards with one prop.",
       "categories": [
         "layout"
       ],

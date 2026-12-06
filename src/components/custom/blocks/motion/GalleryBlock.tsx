@@ -1,18 +1,16 @@
 "use client";
 
-import React, { forwardRef, useCallback, useEffect, useMemo, useRef, useState, memo } from "react";
+import React, { forwardRef, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Aperture, ArrowUpRight, Camera, Compass, MapPin, Sparkles, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { animate, motion } from "motion/react";
 
 // ==========================================
-// ORBIT GALLERY, MOVING BENTO & CIRCULAR REEL
+// ORBIT GALLERY & CIRCULAR REEL
 // A dynamic visual showcase featuring:
 // 1. Orbit Ring: revolving 3D circular photo carousel with upright rotation and mouse trail.
-// 2. Moving Bento: self-rearranging image bento grid with a dominant center hero slot,
-//    whose cards glide into each other's places with Motion.
-// 3. Circular Reel: interactive scroll-driven dial with passive rotation,
+// 2. Circular Reel: interactive scroll-driven dial with passive rotation,
 //    tangential segmented ring slices, and auto-crossfading preview.
 // ==========================================
 
@@ -20,22 +18,6 @@ export interface OrbitHighlight {
   label: string;
   /** Colour of the dot before the label; the accent by default. */
   color?: string;
-}
-
-export interface MovingBentoItem {
-  id: string;
-  title: string;
-  description?: string;
-  image: string;
-}
-
-export interface MovingBentoProps extends React.HTMLAttributes<HTMLDivElement> {
-  items?: MovingBentoItem[];
-  swapInterval?: number;
-  gap?: number;
-  autoPlay?: boolean;
-  color?: string;
-  onCardClick?: (item: MovingBentoItem, index: number) => void;
 }
 
 export interface CircularReelItem {
@@ -157,9 +139,11 @@ export interface VideoSphereGalleryProps extends React.HTMLAttributes<HTMLDivEle
   onCardClick?: (item: VideoSphereItem, index: number) => void;
 }
 
+const ARC_EDGE_FADE = "linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%)";
+
 export interface GalleryProps extends React.HTMLAttributes<HTMLElement> {
-  /** Gallery variant: "orbit" | "orbit-gallery" (circular revolving ring), "moving-bento" (cards glide into each other's places), "circular-reel" (interactive scroll-driven spinner), "pill-carousel" (3D layered pill carousel), "arc-carousel" / "arc-carousel-gallery" (3D cylindrical arc carousel), or "video-sphere" / "video-sphere-gallery" (interactive 3D video sphere showcase). */
-  variant?: "orbit" | "orbit-gallery" | "moving-bento" | "circular-reel" | "pill-carousel" | "arc-carousel" | "arc-carousel-gallery" | "video-sphere" | "video-sphere-gallery";
+  /** Gallery variant: "orbit" | "orbit-gallery" (circular revolving ring), "circular-reel" (interactive scroll-driven spinner), "pill-carousel" (3D layered pill carousel), "arc-carousel" / "arc-carousel-gallery" (3D cylindrical arc carousel), or "video-sphere" / "video-sphere-gallery" (interactive 3D video sphere showcase). */
+  variant?: "orbit" | "orbit-gallery" | "circular-reel" | "pill-carousel" | "arc-carousel" | "arc-carousel-gallery" | "video-sphere" | "video-sphere-gallery";
   /** The photographs on the orbit ring, in orbit order. */
   images?: string[];
   /** Seconds for one full revolution of the orbit ring. */
@@ -167,14 +151,9 @@ export interface GalleryProps extends React.HTMLAttributes<HTMLElement> {
   /** Accent colour — a preset name (indigo, rose, emerald, zinc) or any CSS colour. */
   color?: string;
 
-  // Moving Bento specific props
-  /** Bento items for the "moving-bento" variant. */
-  items?: MovingBentoItem[];
-  /** Swap interval in ms for the bento variant. */
-  swapInterval?: number;
-  /** Grid gap in px for the bento variant. */
+  /** Grid gap in px for the arc-carousel variant. */
   gap?: number;
-  /** Auto-swapping state for the bento / reel / pill-carousel / arc-carousel variants. */
+  /** Auto-swapping state for the reel / pill-carousel / arc-carousel variants. */
   autoPlay?: boolean;
 
   // Circular Reel specific props
@@ -332,6 +311,24 @@ function accentStyle(color?: string): React.CSSProperties {
   } as React.CSSProperties;
 }
 
+// Accent for UI that sits on photos (always a dark scrim). The theme's primary is
+// near-black in light mode, so it can't be used directly there.
+function reelAccentStyle(color?: string): React.CSSProperties {
+  const resolved = !color || color === "primary" || color === "default" ? undefined : (PRESETS[color] ?? color);
+  const rgb = resolved ? parseColor(resolved) : null;
+  if (!rgb) {
+    return {
+      "--reel-accent": "light-dark(var(--background), var(--primary))",
+      "--reel-accent-fg": "light-dark(var(--foreground), var(--primary-foreground))",
+    } as React.CSSProperties;
+  }
+  const onDark = ensureContrast(rgb, DARK_SURFACE_LUM, 255);
+  return {
+    "--reel-accent": toCss(onDark),
+    "--reel-accent-fg": relLuminance(onDark) > 0.45 ? "#09090b" : "#ffffff",
+  } as React.CSSProperties;
+}
+
 // ------------------------------------------
 // Defaults
 // ------------------------------------------
@@ -353,67 +350,10 @@ const DEFAULT_IMAGES = [
   "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790158814/photo-1518495973542-4542c06a5843-1790158812213.jpg", // Sunlit trees
 ];
 
-export const DEFAULT_BENTO_ITEMS: MovingBentoItem[] = [
-  {
-    id: "alpine-horizons",
-    title: "Alpine Horizons",
-    description: "Granite monoliths rising above early morning valley fog",
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146210/photo-1506744038136-46273834b3fb-1790146212208.jpg",
-  },
-  {
-    id: "emerald-canopy",
-    title: "Emerald Canopy",
-    description: "Sunlit trails winding through ancient coastal redwood forests",
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790145141/photo-1448375240586-882707db888b-1790145143491.jpg",
-  },
-  {
-    id: "whispering-peaks",
-    title: "Whispering Peaks",
-    description: "Layers of mountain silhouettes veiled in twilight atmospheric mist",
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg",
-  },
-  {
-    id: "sunbeam-sanctuary",
-    title: "Sunbeam Sanctuary",
-    description: "Golden rays breaking through tall evergreens after summer rain",
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146211/photo-1441974231531-c6227db76b6e-1790146212212.jpg",
-  },
-  {
-    id: "verdant-valleys",
-    title: "Verdant Valleys",
-    description: "Rolling emerald highlands sweeping toward dramatic skies",
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146210/photo-1472214103451-9374bd1c798e-1790146212205.jpg",
-  },
-  {
-    id: "glacial-waters",
-    title: "Glacial Reflections",
-    description: "Mirror-still alpine lake echoing snow-dusted jagged ridge lines",
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146210/photo-1501785888041-af3ef285b470-1790146212207.jpg",
-  },
-  {
-    id: "untamed-wilds",
-    title: "Untamed Wilds",
-    description: "Untouched wilderness under vibrant open skies",
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146209/photo-1469474968028-56623f02e42e-1790146212205.jpg",
-  },
-  {
-    id: "golden-ridge",
-    title: "Golden Ridge",
-    description: "Late sunset warmth illuminating steep rocky summits",
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790145140/photo-1426604966848-d7adac402bff-1790145143490.jpg",
-  },
-];
-
 export const DEFAULT_HIGHLIGHTS: OrbitHighlight[] = [
   { label: "15 hand-picked scenes" },
   { label: "Full-circle rotation", color: "#10b981" },
   { label: "Holds still on hover", color: "#f59e0b" },
-];
-
-export const DEFAULT_BENTO_HIGHLIGHTS: OrbitHighlight[] = [
-  { label: "Cards glide between slots" },
-  { label: "Self-rearranging hero card", color: "#10b981" },
-  { label: "Click to focus", color: "#f59e0b" },
 ];
 
 export const DEFAULT_CIRCULAR_REEL_ITEMS: CircularReelItem[] = [
@@ -727,333 +667,6 @@ export const DEFAULT_VIDEO_SPHERE_ITEMS: VideoSphereItem[] = [
 ];
 
 
-// ==========================================
-// MOVING BENTO GRID DEFINITIONS
-// ==========================================
-interface SlotDef {
-  gridColumn: string;
-  gridRow: string;
-}
-
-const DESKTOP_SLOTS: SlotDef[] = [
-  { gridColumn: "2 / 4", gridRow: "2 / 4" }, // CENTER HERO (2x2)
-  { gridColumn: "1 / 2", gridRow: "1 / 2" }, // top-left
-  { gridColumn: "2 / 4", gridRow: "1 / 2" }, // top-center wide
-  { gridColumn: "4 / 5", gridRow: "1 / 2" }, // top-right
-  { gridColumn: "1 / 2", gridRow: "2 / 3" }, // mid-left
-  { gridColumn: "4 / 5", gridRow: "2 / 3" }, // mid-right
-  { gridColumn: "1 / 2", gridRow: "3 / 4" }, // bottom-left
-  { gridColumn: "4 / 5", gridRow: "3 / 4" }, // bottom-right
-];
-
-const TABLET_SLOTS: SlotDef[] = [
-  { gridColumn: "2 / 4", gridRow: "2 / 4" }, // Hero (2x2)
-  { gridColumn: "1 / 2", gridRow: "1 / 2" },
-  { gridColumn: "2 / 3", gridRow: "1 / 2" },
-  { gridColumn: "3 / 4", gridRow: "1 / 2" },
-  { gridColumn: "1 / 2", gridRow: "2 / 3" },
-  { gridColumn: "1 / 2", gridRow: "3 / 4" },
-];
-
-const MOBILE_SLOTS: SlotDef[] = [
-  { gridColumn: "1 / 3", gridRow: "2 / 3" }, // Hero middle row (2 cols x 1 row)
-  { gridColumn: "1 / 2", gridRow: "1 / 2" },
-  { gridColumn: "2 / 3", gridRow: "1 / 2" },
-  { gridColumn: "1 / 2", gridRow: "3 / 4" },
-  { gridColumn: "2 / 3", gridRow: "3 / 4" },
-];
-
-const SLOT_COUNTS = { mobile: 5, tablet: 6, desktop: 8 } as const;
-type Breakpoint = keyof typeof SLOT_COUNTS;
-
-const SLOTS: Record<Breakpoint, SlotDef[]> = {
-  mobile: MOBILE_SLOTS,
-  tablet: TABLET_SLOTS,
-  desktop: DESKTOP_SLOTS,
-};
-
-const GRID_COLS: Record<Breakpoint, number> = { mobile: 2, tablet: 3, desktop: 4 };
-const ASPECT_RATIOS: Record<Breakpoint, string> = {
-  mobile: "3 / 4",
-  tablet: "4 / 3",
-  desktop: "16 / 10",
-};
-
-const CENTER_SLOT = 0;
-const DATA_ATTR = "data-moving-slot";
-const DATA_SELECTOR = `[${DATA_ATTR}]`;
-
-/** How long the two cards take to trade places. */
-const SWAP_SECONDS = 1;
-/** The entrance runs about this long; a swap waits for it. */
-const ENTRANCE_MS = 1100;
-
-function pickPeripheral(count: number): number {
-  return 1 + Math.floor(Math.random() * (count - 1));
-}
-
-interface Box {
-  x: number;
-  y: number;
-  w: number;
-  h: number;
-}
-
-/** The two cards trading places: where each one starts, ends and which item it is. */
-interface Flight {
-  cards: { itemIdx: number; toSlot: number; from: Box; to: Box }[];
-}
-
-// ------------------------------------------
-// Bento Card Component
-// ------------------------------------------
-const BentoCard = memo(function BentoCard({
-  item,
-  isHero,
-  onClick,
-}: {
-  item: MovingBentoItem;
-  isHero?: boolean;
-  onClick?: () => void;
-}) {
-  return (
-    <div
-      onClick={onClick}
-      className={cn(
-        "group relative size-full overflow-hidden rounded-2xl select-none transition-[box-shadow,border-color,filter,transform] duration-300",
-        "border border-border/50 bg-card shadow-md hover:shadow-xl",
-        !isHero && "cursor-pointer hover:border-primary/50 hover:brightness-105 active:scale-[0.98]",
-        isHero && "ring-1 ring-primary/30 shadow-2xl"
-      )}
-    >
-      <div
-        className="absolute inset-0 bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-105"
-        style={{ backgroundImage: `url(${item.image})` }}
-      />
-      <div
-        className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"
-        aria-hidden="true"
-      />
-      <div className="relative size-full flex flex-col justify-end p-2.5 sm:p-4 md:p-5 z-10 pointer-events-none">
-        <h3 className="text-xs sm:text-sm md:text-base font-bold text-white leading-tight drop-shadow-sm">
-          {item.title}
-        </h3>
-        {item.description && (
-          <p className="text-[10px] sm:text-xs text-white/80 mt-0.5 sm:mt-1 leading-relaxed drop-shadow-sm line-clamp-1 sm:line-clamp-2">
-            {item.description}
-          </p>
-        )}
-      </div>
-    </div>
-  );
-});
-
-// ------------------------------------------
-// Moving Bento Standalone Component
-// ------------------------------------------
-// The grid itself never animates. A swap hands the two cards to a pair of
-// copies that glide, at their measured pixel size, from one slot to the
-// other; when they land the real cells show the new order and the copies go.
-// There is no layout animation to get half-finished.
-export function MovingBento({
-  items = DEFAULT_BENTO_ITEMS,
-  swapInterval = 3000,
-  gap = 12,
-  autoPlay = true,
-  color,
-  className,
-  style,
-  onCardClick,
-  ...props
-}: MovingBentoProps) {
-  const gridRef = useRef<HTMLDivElement>(null);
-  const [bp, setBp] = useState<Breakpoint>("desktop");
-  const isHovered = useRef(false);
-  const isOffScreen = useRef(false);
-  const hasEntered = useRef(false);
-  // True while a pair of cards is in flight, and until the entrance is over.
-  const flying = useRef(false);
-  const lockedUntil = useRef(0);
-
-  const [assignment, setAssignment] = useState<number[]>(() =>
-    Array.from({ length: Math.max(items.length, SLOT_COUNTS.desktop) }, (_, i) => i % items.length)
-  );
-  const [flight, setFlight] = useState<Flight | null>(null);
-
-  // The autoplay timer outlives renders, so it reads the latest layout from here.
-  const assignmentRef = useRef(assignment);
-  assignmentRef.current = assignment;
-
-  const slots = SLOTS[bp];
-  const slotCount = SLOT_COUNTS[bp];
-
-  useEffect(() => {
-    const mqMobile = window.matchMedia("(max-width: 639px)");
-    const mqTablet = window.matchMedia("(min-width: 640px) and (max-width: 1023px)");
-    const update = () => {
-      if (mqMobile.matches) setBp("mobile");
-      else if (mqTablet.matches) setBp("tablet");
-      else setBp("desktop");
-    };
-    update();
-    mqMobile.addEventListener("change", update);
-    mqTablet.addEventListener("change", update);
-    return () => {
-      mqMobile.removeEventListener("change", update);
-      mqTablet.removeEventListener("change", update);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!gridRef.current) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        isOffScreen.current = !entry.isIntersecting;
-      },
-      { threshold: 0.1 }
-    );
-    observer.observe(gridRef.current);
-    return () => observer.disconnect();
-  }, []);
-
-  const swapWithHero = (slotIdx: number) => {
-    const grid = gridRef.current;
-    if (!grid || slotIdx === CENTER_SLOT || flying.current || performance.now() < lockedUntil.current) {
-      return false;
-    }
-    const prev = assignmentRef.current;
-
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const origin = grid.getBoundingClientRect();
-      const boxOf = (slot: number): Box => {
-        const r = grid.querySelector(`[${DATA_ATTR}="${slot}"]`)!.getBoundingClientRect();
-        return { x: r.left - origin.left, y: r.top - origin.top, w: r.width, h: r.height };
-      };
-      const hero = boxOf(CENTER_SLOT);
-      const other = boxOf(slotIdx);
-      flying.current = true;
-      setFlight({
-        cards: [
-          { itemIdx: prev[CENTER_SLOT], toSlot: slotIdx, from: hero, to: other },
-          { itemIdx: prev[slotIdx], toSlot: CENTER_SLOT, from: other, to: hero },
-        ],
-      });
-    }
-
-    setAssignment(() => {
-      const next = [...prev];
-      [next[CENTER_SLOT], next[slotIdx]] = [next[slotIdx], next[CENTER_SLOT]];
-      return next;
-    });
-    return true;
-  };
-
-  useEffect(() => {
-    if (!autoPlay) return;
-    const id = setInterval(() => {
-      if (isHovered.current || isOffScreen.current) return;
-      swapWithHero(pickPeripheral(slotCount));
-    }, swapInterval);
-    return () => clearInterval(id);
-  }, [autoPlay, swapInterval, slotCount]);
-
-  useEffect(() => {
-    if (hasEntered.current || !gridRef.current) return;
-    hasEntered.current = true;
-    lockedUntil.current = performance.now() + ENTRANCE_MS;
-    const cards = Array.from(gridRef.current.querySelectorAll<HTMLElement>(DATA_SELECTOR));
-    const entrances = cards.map((card, i) =>
-      animate(
-        card,
-        { opacity: [0, 1], y: [24, 0], scale: [0.94, 1] },
-        { duration: 0.6, delay: i * 0.05, ease: [0.165, 0.84, 0.44, 1] }
-      )
-    );
-    // Leave no inline transform behind once the cards are in.
-    Promise.all(entrances).then(() => {
-      for (const card of cards) {
-        for (const prop of ["opacity", "transform", "translate", "scale"]) {
-          card.style.removeProperty(prop);
-        }
-      }
-    });
-  }, []);
-
-  // The real cells of the two travelling cards stay hidden until they land.
-  const inFlight = flight ? flight.cards.map((c) => c.toSlot) : [];
-
-  return (
-    <div
-      ref={gridRef}
-      onPointerEnter={() => {
-        isHovered.current = true;
-      }}
-      onPointerLeave={() => {
-        isHovered.current = false;
-      }}
-      role="region"
-      aria-label="Moving bento grid"
-      style={{
-        display: "grid",
-        gridTemplateColumns: `repeat(${GRID_COLS[bp]}, 1fr)`,
-        gridTemplateRows: "repeat(3, 1fr)",
-        gap: `${gap}px`,
-        aspectRatio: ASPECT_RATIOS[bp],
-        ...accentStyle(color),
-        ...style,
-      }}
-      className={cn("relative w-full select-none", className)}
-      {...props}
-    >
-      {assignment.slice(0, slotCount).map((itemIdx, slotIdx) => {
-        const item = items[itemIdx] ?? items[itemIdx % items.length];
-        const isHero = slotIdx === CENTER_SLOT;
-        return (
-          <div
-            key={slotIdx}
-            {...{ [DATA_ATTR]: slotIdx }}
-            style={{
-              gridColumn: slots[slotIdx].gridColumn,
-              gridRow: slots[slotIdx].gridRow,
-              visibility: inFlight.includes(slotIdx) ? "hidden" : undefined,
-            }}
-            className="size-full"
-          >
-            <BentoCard
-              item={item}
-              isHero={isHero}
-              onClick={() => {
-                if (!isHero && swapWithHero(slotIdx)) onCardClick?.(item, slotIdx);
-              }}
-            />
-          </div>
-        );
-      })}
-      {flight?.cards.map((c, i) => (
-        <motion.div
-          key={c.itemIdx}
-          aria-hidden="true"
-          initial={{ left: c.from.x, top: c.from.y, width: c.from.w, height: c.from.h }}
-          animate={{ left: c.to.x, top: c.to.y, width: c.to.w, height: c.to.h }}
-          transition={{ duration: SWAP_SECONDS, ease: [0.65, 0, 0.35, 1] }}
-          onAnimationComplete={
-            i === 0
-              ? () => {
-                  flying.current = false;
-                  setFlight(null);
-                }
-              : undefined
-          }
-          // The card growing into the hero slot passes over the one shrinking out of it.
-          style={{ position: "absolute", zIndex: c.toSlot === CENTER_SLOT ? 30 : 20, pointerEvents: "none" }}
-        >
-          <BentoCard item={items[c.itemIdx] ?? items[c.itemIdx % items.length]} isHero={c.toSlot === CENTER_SLOT} />
-        </motion.div>
-      ))}
-    </div>
-  );
-}
-
 // ------------------------------------------
 // Circular Reel Standalone Component
 // ------------------------------------------
@@ -1093,7 +706,7 @@ export const CircularReel = forwardRef<HTMLDivElement, CircularReelProps>(
       targetIndicatorRotation: 0,
       currentSpinnerRotation: 0,
       targetSpinnerRotation: 0,
-      direction: 1,
+      direction: 1, // idle spin direction is fixed; scrolling only nudges
       lastTime: typeof performance !== "undefined" ? performance.now() : 0,
       lastIndex: 0,
       rafId: 0,
@@ -1210,8 +823,6 @@ export const CircularReel = forwardRef<HTMLDivElement, CircularReelProps>(
         const rawDelta = e.deltaY;
         if (Math.abs(rawDelta) < 0.1) return;
 
-        const dir = rawDelta >= 0 ? 1 : -1;
-        rotRef.current.direction = dir;
 
         // Calculate scroll speed (px/ms) so faster scrolling spins significantly more
         const wheelSpeed = Math.abs(rawDelta) / elapsed;
@@ -1233,8 +844,6 @@ export const CircularReel = forwardRef<HTMLDivElement, CircularReelProps>(
         lastScrollTime = now;
 
         if (Math.abs(dy) < 1) return;
-        const dir = dy >= 0 ? 1 : -1;
-        rotRef.current.direction = dir;
 
         const pageScrollSpeed = Math.abs(dy) / elapsed;
         const speedMultiplier = 1 + Math.min(pageScrollSpeed * 1.5, 4.5);
@@ -1333,6 +942,11 @@ export const CircularReel = forwardRef<HTMLDivElement, CircularReelProps>(
     }, [items, d, centerX, centerY, outerRadius, innerRadius]);
 
     const activeItem = items[activeIndex] ?? items[0];
+    const accent = "var(--reel-accent, #ffffff)";
+    const accentFg = "var(--reel-accent-fg, #09090b)";
+    const tickCount = 90;
+    const tickR = outerRadius + 7;
+    const compact = innerRadius < 130;
 
     return (
       <div
@@ -1349,43 +963,35 @@ export const CircularReel = forwardRef<HTMLDivElement, CircularReelProps>(
           isDragging.current = false;
         }}
         style={{
-          ...accentStyle(color ?? accentColor),
+          ...reelAccentStyle(color ?? accentColor),
           ...(backgroundColor ? { backgroundColor } : {}),
           ...style,
         }}
         className={cn(
-          "relative flex h-[400px] sm:h-[600px] md:h-[660px] lg:h-[720px] w-full select-none cursor-grab active:cursor-grabbing items-center justify-center overflow-hidden rounded-2xl",
+          "relative isolate flex h-[400px] sm:h-[600px] md:h-[660px] lg:h-[720px] w-full select-none cursor-grab active:cursor-grabbing items-center justify-center overflow-hidden rounded-2xl bg-neutral-950",
           className,
         )}
         {...props}
       >
-        {/* Full-Bleed Active Image Background (Instant Switch, No Blank Screen on Fast Scroll) */}
+        {/* Full-bleed active photo, darkened so the dial and HUD always read */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
           {items.map((item, idx) => (
             <div
               key={item.id ?? item.name + idx}
-              className={cn(
-                "absolute inset-0",
-                idx === activeIndex
-                  ? "opacity-100"
-                  : "opacity-0 pointer-events-none",
-              )}
-              style={{
-                filter: grayscale ? "saturate(0)" : undefined,
-              }}
+              className={cn("absolute inset-0", idx === activeIndex ? "opacity-100" : "opacity-0")}
+              style={{ filter: grayscale ? "saturate(0)" : undefined }}
             >
-              <img
-                src={item.image}
-                alt={item.name}
-                className="size-full object-cover object-center"
-              />
+              <img src={item.image} alt="" className="size-full scale-105 object-cover object-center" />
             </div>
           ))}
+          <div className="absolute inset-0 bg-black/25" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_35%,rgba(0,0,0,0.55)_100%)]" />
         </div>
 
         {/* SVG Segmented Wheel */}
         <svg
           className="absolute inset-0 size-full pointer-events-auto"
+          style={{ filter: "drop-shadow(0 24px 48px rgba(0,0,0,0.5))" }}
           viewBox={`0 0 ${dimensions.width} ${dimensions.height}`}
           aria-label="Circular reel spinner"
         >
@@ -1395,7 +1001,22 @@ export const CircularReel = forwardRef<HTMLDivElement, CircularReelProps>(
                 <path d={seg.pathD} />
               </clipPath>
             ))}
+            <linearGradient id={`reel-sheen-${uid}`} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#fff" stopOpacity="0.28" />
+              <stop offset="0.5" stopColor="#fff" stopOpacity="0" />
+            </linearGradient>
           </defs>
+
+          {/* Glass bed under the ring */}
+          <circle
+            cx={centerX}
+            cy={centerY}
+            r={outerRadius + 1}
+            fill="rgba(0,0,0,0.28)"
+            stroke="rgba(255,255,255,0.16)"
+            strokeWidth="1"
+            className="pointer-events-none"
+          />
 
           {/* Rotating Spinner Group */}
           <g ref={spinnerGroupRef}>
@@ -1419,115 +1040,130 @@ export const CircularReel = forwardRef<HTMLDivElement, CircularReelProps>(
                     y={seg.midY - seg.imgH / 2}
                     preserveAspectRatio="xMidYMid slice"
                     transform={`rotate(${seg.imgRot} ${seg.midX} ${seg.midY})`}
-                    style={{
-                      filter: grayscale ? "saturate(0)" : undefined,
-                    }}
+                    style={{ filter: grayscale ? "saturate(0)" : undefined }}
                   />
-                  {/* Segment separation line */}
+                  {/* Dim the idle tiles so the selected one carries the light */}
+                  <path
+                    d={seg.pathD}
+                    fill="#000"
+                    fillOpacity={isSelected ? 0 : 0.42}
+                    style={{ transition: "fill-opacity 400ms ease" }}
+                  />
+                  <path
+                    d={seg.pathD}
+                    fill={`url(#reel-sheen-${uid})`}
+                    opacity={isSelected ? 0.6 : 0.25}
+                  />
                   <path
                     d={seg.pathD}
                     fill="none"
-                    stroke={isSelected ? "var(--hero-accent-text, #ffff2b)" : "rgba(255,255,255,0.18)"}
-                    strokeWidth={isSelected ? "2" : "0.75"}
+                    stroke={isSelected ? accent : "rgba(255,255,255,0.22)"}
+                    strokeWidth={isSelected ? 2 : 0.75}
+                    strokeLinejoin="round"
+                    style={{ transition: "stroke 300ms ease" }}
                   />
                 </g>
               );
             })}
           </g>
 
-          {/* Inner Lens Reticle Ring */}
+          {/* Outer & inner rim hairlines */}
+          <circle cx={centerX} cy={centerY} r={outerRadius} fill="none" stroke="rgba(255,255,255,0.4)" strokeWidth="1" className="pointer-events-none" />
+          <circle cx={centerX} cy={centerY} r={innerRadius} fill="none" stroke="rgba(255,255,255,0.4)" strokeWidth="1" className="pointer-events-none" />
           <circle
             cx={centerX}
             cy={centerY}
-            r={Math.max(40, innerRadius * 0.91)}
+            r={Math.max(40, innerRadius - 14)}
             fill="none"
-            stroke="rgba(255,255,255,0.22)"
+            stroke="rgba(255,255,255,0.16)"
             strokeWidth="1"
-            strokeDasharray="4 6"
+            strokeDasharray="1 7"
+            strokeLinecap="round"
             className="pointer-events-none"
           />
 
-          {/* Rotating Dial Indicator */}
+          {/* Rotating bezel: tick scale + pointer */}
           <g ref={indicatorGroupRef} className="pointer-events-none">
-            <line
-              x1={centerX}
-              y1={centerY - innerRadius * 0.85}
-              x2={centerX}
-              y2={centerY - outerRadius * 1.08}
-              stroke="var(--hero-accent-text, #ffff2b)"
-              strokeWidth="3"
-              strokeLinecap="round"
+            {Array.from({ length: tickCount }, (_, t) => {
+              const a = (t / tickCount) * Math.PI * 2;
+              const long = t % 5 === 0;
+              const r2 = tickR + (long ? 7 : 3.5);
+              return (
+                <line
+                  key={t}
+                  x1={centerX + Math.cos(a) * tickR}
+                  y1={centerY + Math.sin(a) * tickR}
+                  x2={centerX + Math.cos(a) * r2}
+                  y2={centerY + Math.sin(a) * r2}
+                  stroke="rgba(255,255,255,0.6)"
+                  strokeOpacity={long ? 0.75 : 0.35}
+                  strokeWidth={long ? 1.25 : 1}
+                  strokeLinecap="round"
+                />
+              );
+            })}
+            <path
+              d={`M ${centerX} ${centerY - outerRadius + 4} l -7 -15 h 14 Z`}
+              fill={accent}
+              stroke="rgba(0,0,0,0.35)"
+              strokeWidth="1"
+              strokeLinejoin="round"
+              style={{ filter: "drop-shadow(0 2px 6px rgba(0,0,0,0.6))" }}
             />
           </g>
         </svg>
 
-        {/* Center Active Showcase HUD (Responsive Icons + Text) */}
+        {/* Center HUD */}
         <div
-          className="pointer-events-none absolute left-1/2 top-1/2 z-20 flex w-full -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center text-center px-2 sm:px-3"
-          style={{
-            maxWidth: `${Math.min(300, Math.max(136, Math.round(innerRadius * 1.56)))}px`,
-          }}
+          className="pointer-events-none absolute left-1/2 top-1/2 z-20 flex w-full -translate-x-1/2 -translate-y-1/2 flex-col items-center text-center"
+          style={{ maxWidth: `${Math.min(300, Math.max(130, Math.round(innerRadius * 1.5)))}px` }}
         >
-          {/* Category & Index Pill */}
-          <div className="mb-1 sm:mb-2.5 inline-flex max-w-full items-center gap-1 sm:gap-1.5 rounded-full border border-white/25 bg-black/45 px-2 py-0.5 sm:px-3 sm:py-1 font-mono text-[8px] sm:text-[11px] uppercase tracking-wider sm:tracking-widest text-white shadow-lg backdrop-blur-md">
-            <Compass
-              className="size-2.5 sm:size-3.5 shrink-0"
-              style={{ color: "var(--hero-accent-text, #ffff2b)" }}
-            />
-            <span className="truncate max-w-[78px] xs:max-w-[100px] sm:max-w-[170px]">
-              {activeItem?.category || "Featured Scene"}
-            </span>
-            <span className="opacity-40">•</span>
-            <span className="tabular-nums opacity-85 shrink-0">
-              {String(activeIndex + 1).padStart(2, "0")}/{String(items.length).padStart(2, "0")}
-            </span>
-          </div>
-
-          {/* Main Active Title Badge with Icons */}
           <div
-            className="inline-flex max-w-full items-center justify-center gap-1 sm:gap-2 rounded-md px-2 py-1 sm:px-3.5 sm:py-1.5 font-mono text-[10px] sm:text-xs font-semibold uppercase tracking-wider shadow-xl whitespace-nowrap"
-            style={{
-              backgroundColor: "var(--hero-accent-text, #ffff2b)",
-              color: "#000000",
-              fontSize: innerRadius < 130 ? "10px" : `${fontSize}px`,
-            }}
-          >
-            <Sparkles className="size-3 sm:size-4 shrink-0" />
-            <span className="truncate">{activeItem?.name || "Widget"}</span>
-            <span className="inline-flex size-3.5 sm:size-5 shrink-0 items-center justify-center rounded-sm bg-black/15">
-              <ArrowUpRight className="size-2.5 sm:size-3.5" />
+            className="absolute -inset-x-6 -inset-y-8 -z-10 bg-[radial-gradient(closest-side,rgba(0,0,0,0.6),transparent)]"
+            aria-hidden
+          />
+
+          <div className="flex items-center gap-1.5 font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.22em] text-white/75">
+            <CompassIcon className="size-3 shrink-0" style={{ color: accent }} />
+            <span className="truncate max-w-[110px] sm:max-w-[170px]">{activeItem?.category || "Featured"}</span>
+          </div>
+
+          <div className="mt-2 flex max-w-full items-center justify-center gap-2 text-white">
+            <h3
+              className="truncate font-semibold leading-tight tracking-tight [text-shadow:0_2px_14px_rgba(0,0,0,0.55)]"
+              style={{ fontSize: compact ? 16 : Math.round(fontSize * 1.9) }}
+            >
+              {activeItem?.name || "Widget"}
+            </h3>
+            <span
+              className="inline-flex size-5 sm:size-6 shrink-0 items-center justify-center rounded-full shadow-md"
+              style={{ backgroundColor: accent, color: accentFg }}
+            >
+              <ArrowUpRightIcon className="size-3 sm:size-3.5" />
             </span>
           </div>
 
-          {/* Scene Description */}
+          <div className="my-2.5 h-px w-10" style={{ background: `linear-gradient(90deg, transparent, ${accent}, transparent)` }} />
+
           {activeItem?.description && innerRadius >= 85 && (
-            <p className="mt-1 sm:mt-2.5 line-clamp-1 sm:line-clamp-2 w-full rounded-md sm:rounded-lg border border-white/15 bg-black/40 px-2 py-1 sm:px-3 sm:py-1.5 text-[9px] sm:text-xs font-medium leading-tight sm:leading-relaxed text-white/95 shadow-md backdrop-blur-md">
+            <p className="line-clamp-2 w-full text-[10px] sm:text-xs leading-relaxed text-white/75 [text-shadow:0_1px_8px_rgba(0,0,0,0.6)]">
               {activeItem.description}
             </p>
           )}
 
-          {/* Telemetry & Camera Metadata Row */}
-          <div className="mt-1 sm:mt-2.5 flex flex-wrap items-center justify-center gap-1 sm:gap-1.5">
-            <span className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-black/45 px-1.5 py-0.5 sm:px-2.5 font-mono text-[8px] sm:text-[10px] uppercase tracking-wider text-white/90 backdrop-blur-md">
-              <Aperture
-                className="size-2.5 sm:size-3 shrink-0"
-                style={{ color: "var(--hero-accent-text, #ffff2b)" }}
-              />
-              f/1.8
+          <div className="mt-2.5 flex items-center justify-center gap-2 font-mono text-[9px] sm:text-[10px] uppercase tracking-widest tabular-nums text-white/70">
+            <span className="text-white">
+              {String(activeIndex + 1).padStart(2, "0")}
+              <span className="text-white/45"> / {String(items.length).padStart(2, "0")}</span>
             </span>
-            <span className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-black/45 px-1.5 py-0.5 sm:px-2.5 font-mono text-[8px] sm:text-[10px] uppercase tracking-wider text-white/90 backdrop-blur-md">
-              <Camera
-                className="size-2.5 sm:size-3 shrink-0"
-                style={{ color: "var(--hero-accent-text, #ffff2b)" }}
-              />
+            <span className="hidden sm:inline-flex items-center gap-1">
+              <span className="size-0.5 rounded-full bg-white/40" />
+              <ApertureIcon className="size-3" style={{ color: accent }} />f/1.8
+            </span>
+            <span className="hidden sm:inline-flex items-center gap-1">
+              <span className="size-0.5 rounded-full bg-white/40" />
+              <CameraIcon className="size-3" style={{ color: accent }} />
               {24 + (activeIndex % 4) * 12}mm
-            </span>
-            <span className="hidden sm:inline-flex items-center gap-1 rounded-full border border-white/20 bg-black/45 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-white/90 backdrop-blur-md">
-              <MapPin
-                className="size-3 shrink-0"
-                style={{ color: "var(--hero-accent-text, #ffff2b)" }}
-              />
-              {Math.round((activeIndex * 360) / Math.max(1, items.length))}°
             </span>
           </div>
         </div>
@@ -1535,6 +1171,7 @@ export const CircularReel = forwardRef<HTMLDivElement, CircularReelProps>(
     );
   },
 );
+
 
 CircularReel.displayName = "CircularReel";
 
@@ -1718,7 +1355,7 @@ export const ThreeDPillCarousel = forwardRef<HTMLDivElement, PillCarouselProps>(
           ref={ref}
           style={{ ...style, ...(backgroundColor ? { backgroundColor } : {}) }}
           className={cn(
-            "relative flex h-[540px] sm:h-[640px] md:h-[700px] w-full items-center justify-center rounded-2xl bg-background text-foreground text-base transition-colors duration-300",
+            "relative flex h-[540px] sm:h-[640px] md:h-[700px] w-full items-center justify-center rounded-2xl text-foreground text-base transition-colors duration-300",
             className,
           )}
           {...props}
@@ -1739,7 +1376,7 @@ export const ThreeDPillCarousel = forwardRef<HTMLDivElement, PillCarouselProps>(
           ...style,
         }}
         className={cn(
-          "relative h-[420px] xs:h-[480px] sm:h-[580px] md:h-[680px] lg:h-[740px] w-full select-none overflow-hidden rounded-2xl bg-background text-foreground transition-colors duration-300",
+          "relative h-[420px] xs:h-[480px] sm:h-[580px] md:h-[680px] lg:h-[740px] w-full select-none overflow-hidden rounded-2xl text-foreground transition-colors duration-300",
           className,
         )}
         {...props}
@@ -2226,7 +1863,7 @@ export const ArcCarouselGallery = forwardRef<HTMLDivElement, ArcCarouselProps>(
           ref={ref}
           style={{ ...style, ...(backgroundColor ? { backgroundColor } : {}) }}
           className={cn(
-            "relative flex h-[500px] sm:h-[580px] md:h-[640px] w-full items-center justify-center rounded-2xl bg-background text-foreground text-base transition-colors duration-300",
+            "relative flex h-[500px] sm:h-[580px] md:h-[640px] w-full items-center justify-center rounded-2xl text-foreground text-base transition-colors duration-300",
             className,
           )}
           {...props}
@@ -2253,10 +1890,13 @@ export const ArcCarouselGallery = forwardRef<HTMLDivElement, ArcCarouselProps>(
         style={{
           ...accentStyle(color),
           ...(backgroundColor ? { backgroundColor } : {}),
+          // Soft horizontal fade: the cards dissolve into the page instead of being cut off.
+          maskImage: ARC_EDGE_FADE,
+          WebkitMaskImage: ARC_EDGE_FADE,
           ...style,
         }}
         className={cn(
-          "relative h-[340px] xs:h-[380px] sm:h-[480px] md:h-[580px] lg:h-[680px] w-full select-none overflow-hidden rounded-2xl bg-background text-foreground transition-colors duration-300 touch-none",
+          "relative h-[340px] xs:h-[380px] sm:h-[480px] md:h-[580px] lg:h-[680px] w-full select-none overflow-hidden rounded-2xl text-foreground transition-colors duration-300 touch-none",
           isDragging ? "cursor-grabbing" : "cursor-grab",
           className,
         )}
@@ -2363,6 +2003,7 @@ export const VideoSphereGallery = forwardRef<HTMLDivElement, VideoSphereGalleryP
     ref,
   ) => {
     const containerRef = useRef<HTMLDivElement>(null);
+    const stageRef = useRef<HTMLDivElement>(null);
     const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
     const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
 
@@ -2375,287 +2016,225 @@ export const VideoSphereGallery = forwardRef<HTMLDivElement, VideoSphereGalleryP
     const selectedItemRef = useRef<VideoSphereItem | null>(null);
     selectedItemRef.current = selectedItem;
 
-    const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
-    const hoveredIndexRef = useRef<number | null>(null);
-    hoveredIndexRef.current = hoveredIndex;
+    // All motion state lives in refs: the frame loop is the only writer of card styles,
+    // so React re-renders can never fight it and no card can get stuck in a stale state.
+    const hoveredRef = useRef<number | null>(null);
+    const dragRef = useRef({ active: false, moved: false, startX: 0, startY: 0, lastX: 0, lastY: 0, lastT: 0, vx: 0, vy: 0 });
+    const rot = useRef({ py: 0, px: 0, speed: 1 }); // pending screen-space angles (yaw, pitch) + idle-spin factor
+    const visibleRef = useRef(true);
+    const reduceMotionRef = useRef(false);
 
-    const [isGrabbing, setIsGrabbing] = useState(false);
-    const isDragging = useRef(false);
-    const hasMoved = useRef(false);
-    const dragStartPos = useRef({ x: 0, y: 0 });
-    const lastMousePos = useRef({ x: 0, y: 0 });
-    const velocityX = useRef(0);
-    const velocityY = useRef(0);
-    const cardPressRef = useRef<{ item: VideoSphereItem; idx: number; x: number; y: number; time: number } | null>(null);
-    const capturedPointerId = useRef<number | null>(null);
-
-    const rotX = useRef(0);
-    const rotY = useRef(0);
-    const currentRotX = useRef(0);
-    const currentRotY = useRef(0);
-    const isVisibleRef = useRef(true);
-    const lastCheckTime = useRef(0);
-
-    // Responsive sizing using ResizeObserver & window resize fallback
-    const [responsiveRadius, setResponsiveRadius] = useState(radius);
-    const [responsiveWidth, setResponsiveWidth] = useState(itemWidth);
-    const [responsiveHeight, setResponsiveHeight] = useState(itemHeight);
-
+    // Responsive sizing: [radius factor, radius cap, card factor, width cap, height cap]
+    const [size, setSize] = useState({ r: radius, w: itemWidth, h: itemHeight });
     useEffect(() => {
       const el = containerRef.current;
       if (!el) return;
-
-      const updateSize = () => {
-        const w = el.clientWidth || (typeof window !== "undefined" ? window.innerWidth : 1200);
-        if (w < 380) {
-          // Extra small phone (320px - 379px)
-          setResponsiveRadius(Math.min(radius * 0.52, 145));
-          setResponsiveWidth(Math.min(itemWidth * 0.65, 72));
-          setResponsiveHeight(Math.min(itemHeight * 0.65, 98));
-        } else if (w < 500) {
-          // Small phone (380px - 499px)
-          setResponsiveRadius(Math.min(radius * 0.62, 172));
-          setResponsiveWidth(Math.min(itemWidth * 0.74, 82));
-          setResponsiveHeight(Math.min(itemHeight * 0.74, 112));
-        } else if (w < 768) {
-          // Large mobile / small tablet (500px - 767px)
-          setResponsiveRadius(Math.min(radius * 0.75, 210));
-          setResponsiveWidth(Math.min(itemWidth * 0.85, 94));
-          setResponsiveHeight(Math.min(itemHeight * 0.85, 128));
-        } else if (w < 1024) {
-          // Tablet (768px - 1023px)
-          setResponsiveRadius(Math.min(radius * 0.88, 245));
-          setResponsiveWidth(Math.min(itemWidth * 0.92, 102));
-          setResponsiveHeight(Math.min(itemHeight * 0.92, 138));
-        } else {
-          // Desktop (1024px+)
-          setResponsiveRadius(radius);
-          setResponsiveWidth(itemWidth);
-          setResponsiveHeight(itemHeight);
-        }
+      const update = () => {
+        const w = el.clientWidth || window.innerWidth;
+        const t =
+          w < 380 ? [0.52, 145, 0.65, 72, 98]
+          : w < 500 ? [0.62, 172, 0.74, 82, 112]
+          : w < 768 ? [0.75, 210, 0.85, 94, 128]
+          : w < 1024 ? [0.88, 245, 0.92, 102, 138]
+          : null;
+        setSize(
+          t
+            ? { r: Math.min(radius * t[0], t[1]), w: Math.min(itemWidth * t[2], t[3]), h: Math.min(itemHeight * t[2], t[4]) }
+            : { r: radius, w: itemWidth, h: itemHeight },
+        );
       };
-
-      updateSize();
-
-      if (typeof ResizeObserver !== "undefined") {
-        const ro = new ResizeObserver(() => updateSize());
-        ro.observe(el);
-        return () => ro.disconnect();
-      }
-
-      window.addEventListener("resize", updateSize);
-      return () => window.removeEventListener("resize", updateSize);
+      update();
+      const ro = new ResizeObserver(update);
+      ro.observe(el);
+      return () => ro.disconnect();
     }, [radius, itemWidth, itemHeight]);
 
-    // Proportionally scale 3D perspective to preserve field-of-view on all viewports
-    const responsivePerspective = useMemo(() => {
-      return Math.round(perspective * (responsiveRadius / radius));
-    }, [perspective, responsiveRadius, radius]);
-
-    // Populate display items up to itemCount
+    // Fill itemCount slots by cycling the source list
     const displayItems = useMemo(() => {
       const valid = (items || []).filter((i) => i && i.src);
       const source = valid.length > 0 ? valid : DEFAULT_VIDEO_SPHERE_ITEMS;
       const count = Math.max(itemCount, source.length);
-      const result: VideoSphereItem[] = [];
-      for (let i = 0; i < count; i++) {
-        result.push(source[i % source.length]);
-      }
-      return result;
+      return Array.from({ length: count }, (_, i) => source[i % source.length]);
     }, [items, itemCount]);
 
-    // Calculate spherical distribution coordinates (Fibonacci spiral sphere)
-    const positions = useMemo(() => {
-      const result: { x: number; y: number; z: number }[] = [];
-      const total = displayItems.length;
-      const goldenAngle = Math.PI * (3 - Math.sqrt(5));
-      for (let i = 0; i < total; i++) {
-        const yRatio = total > 1 ? 1 - (i / (total - 1)) * 2 : 0;
-        const radiusAtY = Math.sqrt(Math.max(0, 1 - yRatio * yRatio));
-        const theta = goldenAngle * i;
-        result.push({
-          x: Math.cos(theta) * radiusAtY * responsiveRadius,
-          y: yRatio * responsiveRadius,
-          z: Math.sin(theta) * radiusAtY * responsiveRadius,
-        });
-      }
-      return result;
-    }, [displayItems.length, responsiveRadius]);
+    // Fibonacci-spiral points on a unit sphere (scaled per frame by the radius)
+    const points = useMemo(() => {
+      const n = displayItems.length;
+      const golden = Math.PI * (3 - Math.sqrt(5));
+      return Array.from({ length: n }, (_, i) => {
+        const y = n > 1 ? 1 - (i / (n - 1)) * 2 : 0;
+        const ring = Math.sqrt(Math.max(0, 1 - y * y));
+        return { x: Math.cos(golden * i) * ring, y, z: Math.sin(golden * i) * ring };
+      });
+    }, [displayItems.length]);
 
-    // Viewport intersection observer to pause when offscreen
+    // Latest props/size for the frame loop, so the loop never restarts or reads stale values
+    const cfg = useRef({} as Record<string, number | boolean>);
+    cfg.current = {
+      r: size.r,
+      persp: Math.max(perspective * (size.r / radius), size.r * 2.2),
+      autoRotate,
+      autoRotateSpeed,
+      blurStrength,
+      hoverScale: enableHoverScale ? hoverScale : 1,
+      maxVideos: maxConcurrentVideos,
+    };
+
     useEffect(() => {
       const el = containerRef.current;
-      if (!el || typeof IntersectionObserver === "undefined") return;
-      const obs = new IntersectionObserver(
-        ([e]) => {
-          isVisibleRef.current = e.isIntersecting;
-        },
-        { threshold: 0.05 },
-      );
-      obs.observe(el);
-      return () => obs.disconnect();
+      if (!el) return;
+      const io = new IntersectionObserver(([e]) => { visibleRef.current = e.isIntersecting; }, { threshold: 0.05 });
+      io.observe(el);
+      const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const onMq = () => { reduceMotionRef.current = mq.matches; };
+      onMq();
+      mq.addEventListener("change", onMq);
+      return () => { io.disconnect(); mq.removeEventListener("change", onMq); };
     }, []);
 
-    // 60 FPS Animation & 3D projection loop
+    // Single animation loop: advance rotation, then project every card
     useEffect(() => {
-      let animId: number;
+      const hover = new Float32Array(points.length);
+      // Live unit-sphere positions, rotated incrementally about the SCREEN axes (trackball),
+      // so drag/auto-rotate direction stays correct even when the sphere is upside down.
+      const pts = new Float64Array(points.length * 3);
+      points.forEach((p, i) => { pts[i * 3] = p.x; pts[i * 3 + 1] = p.y; pts[i * 3 + 2] = p.z; });
+      const order = new Array<{ i: number; t: number }>(points.length);
+      let raf = 0;
+      let last = 0;
+      let lastVideoCheck = 0;
 
       const frame = (time: number) => {
-        // Auto-rotation when not interacting or modal open
-        if (autoRotate && !isDragging.current && hoveredIndexRef.current === null && !selectedItemRef.current) {
-          rotY.current += autoRotateSpeed;
+        const c = cfg.current as { r: number; persp: number; autoRotate: boolean; autoRotateSpeed: number; blurStrength: number; hoverScale: number; maxVideos: number };
+        const dt = last ? Math.min(48, time - last) / 16.667 : 1;
+        last = time;
+        const s = rot.current;
+        const d = dragRef.current;
+
+        const idle = c.autoRotate && !reduceMotionRef.current && !d.active && hoveredRef.current === null && !selectedItemRef.current;
+        s.speed += ((idle ? 1 : 0) - s.speed) * Math.min(1, 0.05 * dt);
+        s.py += c.autoRotateSpeed * s.speed * dt;
+
+        if (!d.active && (d.vx || d.vy)) {
+          s.py += d.vx * dt;
+          s.px += d.vy * dt;
+          const decay = Math.pow(0.94, dt);
+          d.vx = Math.abs(d.vx) < 1e-5 ? 0 : d.vx * decay;
+          d.vy = Math.abs(d.vy) < 1e-5 ? 0 : d.vy * decay;
         }
 
-        // Smooth spring-like lerp towards target rotation angles
-        currentRotX.current += (rotX.current - currentRotX.current) * 0.08;
-        currentRotY.current += (rotY.current - currentRotY.current) * 0.08;
+        // Consume a fraction of the pending rotation this frame (smooth follow)
+        const ease = 1 - Math.pow(0.88, dt);
+        const ay = s.py * ease, ax = s.px * ease;
+        s.py -= ay;
+        s.px -= ax;
+        const cY = Math.cos(ay), sY = Math.sin(ay), cX = Math.cos(ax), sX = Math.sin(ax);
+        const R = c.r;
+        const hoverEase = Math.min(1, 0.25 * dt);
 
-        const cosX = Math.cos(currentRotX.current);
-        const sinX = Math.sin(currentRotX.current);
-        const cosY = Math.cos(currentRotY.current);
-        const sinY = Math.sin(currentRotY.current);
+        for (let i = 0; i < points.length; i++) {
+          let x = pts[i * 3], y = pts[i * 3 + 1], z = pts[i * 3 + 2];
+          const xr = x * cY + z * sY;
+          const z1 = z * cY - x * sY;
+          const yr = y * cX + z1 * sX;
+          const zr = z1 * cX - y * sX;
+          const len = Math.hypot(xr, yr, zr) || 1;
+          x = xr / len; y = yr / len; z = zr / len;
+          pts[i * 3] = x; pts[i * 3 + 1] = y; pts[i * 3 + 2] = z;
 
-        const posLen = positions.length;
-        const depthList: { idx: number; z: number }[] = [];
-
-        for (let i = 0; i < posLen; i++) {
-          const p = positions[i];
           const el = cardRefs.current[i];
           if (!el) continue;
+          const px = x * R, py = y * R, pz = z * R;
 
-          // 3D camera projection matching Framer
-          const px = p.x * cosY + p.z * sinY;
-          const py = p.y * cosX + (p.z * cosY - p.x * sinY) * sinX;
-          const pz = (p.z * cosY - p.x * sinY) * cosX - p.y * sinX;
+          const t = Math.max(0, Math.min(1, (pz + R) / (2 * R))); // 0 = back, 1 = front
+          const front = t > 0.4;
+          if (i === hoveredRef.current && !front) hoveredRef.current = null;
+          hover[i] += ((i === hoveredRef.current ? 1 : 0) - hover[i]) * hoverEase;
+          const h = hover[i];
 
-          depthList.push({ idx: i, z: pz });
+          const k = c.persp / (c.persp - pz);
+          const scale = k * (0.6 + 0.4 * t) * (1 + (c.hoverScale - 1) * h);
+          const blur = (1 - t) * c.blurStrength * (1 - h);
 
-          const isHov = hoveredIndexRef.current === i;
-          const depth = Math.max(0, (responsiveRadius - pz) / (responsiveRadius * 2));
-          const baseScale = Math.max(0.45, Math.min(1.2, 0.5 + ((pz + responsiveRadius) / (responsiveRadius * 2)) * 0.7));
-          const scale = isHov ? (enableHoverScale ? baseScale * hoverScale : baseScale) : baseScale;
-          const opacity = isHov ? 1 : Math.max(0.1, Math.min(1, 0.1 + ((pz + responsiveRadius) / (responsiveRadius * 2)) * 0.9));
-          const zIndex = isHov ? 2000 : Math.round(pz + responsiveRadius);
-          const blur = isHov ? 0 : depth * blurStrength;
-          const gray = isHov ? 0 : depth * 100;
-
-          el.style.transform = `translate3d(calc(-50% + ${px.toFixed(1)}px), calc(-50% + ${py.toFixed(1)}px), ${pz.toFixed(1)}px) scale(${scale.toFixed(3)})`;
-          el.style.opacity = `${opacity.toFixed(2)}`;
-          el.style.zIndex = `${zIndex}`;
-          el.style.filter = `blur(${blur.toFixed(1)}px) grayscale(${gray.toFixed(0)}%)`;
-          el.style.pointerEvents = pz > -responsiveRadius * 0.35 ? "auto" : "none";
+          el.style.transform = `translate(${(px * k).toFixed(1)}px, ${(py * k).toFixed(1)}px) scale(${scale.toFixed(3)})`;
+          el.style.opacity = ((0.12 + 0.88 * t) * (1 - h) + h).toFixed(2);
+          el.style.zIndex = String(Math.round(t * 1000) + (h > 0.05 ? 1000 : 0));
+          el.style.filter = blur > 0.1 || t < 0.99 ? `blur(${blur.toFixed(1)}px) grayscale(${Math.round((1 - t) * 100 * (1 - h))}%)` : "none";
+          el.style.pointerEvents = front ? "auto" : "none";
+          order[i] = { i, t };
         }
 
-        // Playback optimization: throttle check every 150ms
-        if (time - lastCheckTime.current > 150) {
-          lastCheckTime.current = time;
-          if (isVisibleRef.current) {
-            depthList.sort((a, b) => b.z - a.z);
-            const playSet = new Set<number>();
-            const limit = Math.min(maxConcurrentVideos, depthList.length);
-            for (let j = 0; j < limit; j++) {
-              if (depthList[j].z > -responsiveRadius * 0.25) {
-                playSet.add(depthList[j].idx);
-              }
-            }
-            videoRefs.current.forEach((v, idx) => {
-              if (!v) return;
-              if (playSet.has(idx)) {
-                v.play().catch(() => {});
-              } else {
-                v.pause();
-              }
-            });
+        // Only the front-most cards play video; throttled
+        if (time - lastVideoCheck > 150) {
+          lastVideoCheck = time;
+          const play = new Set<number>();
+          if (visibleRef.current) {
+            order
+              .filter((o) => o && o.t > 0.4)
+              .sort((a, b) => b.t - a.t)
+              .slice(0, c.maxVideos)
+              .forEach((o) => play.add(o.i));
           }
+          videoRefs.current.forEach((v, i) => {
+            if (!v) return;
+            if (play.has(i)) v.play().catch(() => {});
+            else if (!v.paused) v.pause();
+          });
         }
 
-        animId = requestAnimationFrame(frame);
+        raf = requestAnimationFrame(frame);
       };
 
-      animId = requestAnimationFrame(frame);
-      return () => cancelAnimationFrame(animId);
-    }, [positions, responsiveRadius, autoRotate, autoRotateSpeed, blurStrength, enableHoverScale, hoverScale, maxConcurrentVideos]);
-
-    // Pointer events for drag navigation
-    const handlePointerDown = (e: React.PointerEvent) => {
-      isDragging.current = true;
-      hasMoved.current = false;
-      dragStartPos.current = { x: e.clientX, y: e.clientY };
-      lastMousePos.current = { x: e.clientX, y: e.clientY };
-      velocityX.current = 0;
-      velocityY.current = 0;
-      // Do NOT setPointerCapture on down! That captures pointer events and swallows clicks on child cards!
-    };
-
-    const handlePointerMove = (e: React.PointerEvent) => {
-      if (!isDragging.current) return;
-      const dx = e.clientX - lastMousePos.current.x;
-      const dy = e.clientY - lastMousePos.current.y;
-      const totalDist = Math.hypot(e.clientX - dragStartPos.current.x, e.clientY - dragStartPos.current.y);
-
-      // Only engage drag rotation if moved more than 7px
-      if (totalDist > 7) {
-        hasMoved.current = true;
-        setIsGrabbing(true);
-        if (capturedPointerId.current === null) {
-          try {
-            (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
-            capturedPointerId.current = e.pointerId;
-          } catch {}
-        }
-      }
-
-      if (hasMoved.current) {
-        velocityX.current = dx * 0.004;
-        velocityY.current = dy * 0.004;
-        rotY.current += dx * 0.004;
-        rotX.current += dy * 0.004;
-        rotX.current = Math.max(-1.35, Math.min(1.35, rotX.current));
-      }
-      lastMousePos.current = { x: e.clientX, y: e.clientY };
-    };
-
-    const handlePointerUp = (e: React.PointerEvent) => {
-      if (!isDragging.current) return;
-      isDragging.current = false;
-      setIsGrabbing(false);
-
-      if (capturedPointerId.current !== null) {
-        try {
-          (e.currentTarget as HTMLElement).releasePointerCapture(capturedPointerId.current);
-        } catch {}
-        capturedPointerId.current = null;
-      }
-
-      // Momentum carry only if user actually dragged
-      if (hasMoved.current) {
-        rotY.current += velocityX.current * 8;
-        rotX.current += velocityY.current * 8;
-        rotX.current = Math.max(-1.35, Math.min(1.35, rotX.current));
-      } else if (cardPressRef.current) {
-        // Direct tap/click fallback if pointer release was captured
-        const press = cardPressRef.current;
-        const dist = Math.hypot(e.clientX - press.x, e.clientY - press.y);
-        const elapsed = Date.now() - press.time;
-        if (dist < 15 && elapsed < 800) {
-          handleCardSelect(press.item, press.idx);
-        }
-      }
-
-      cardPressRef.current = null;
-      velocityX.current = 0;
-      velocityY.current = 0;
-    };
-
-    const handleWheel = (e: React.WheelEvent) => {
-      rotY.current += e.deltaX * 0.001;
-      rotX.current += e.deltaY * 0.001;
-      rotX.current = Math.max(-1.35, Math.min(1.35, rotX.current));
-    };
+      raf = requestAnimationFrame(frame);
+      return () => cancelAnimationFrame(raf);
+    }, [points]);
 
     const handleCardSelect = (item: VideoSphereItem, idx: number) => {
-      if (onCardClick) onCardClick(item, idx);
+      onCardClick?.(item, idx);
       if (enablePopup) setSelectedItem(item);
+    };
+
+    const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+      const d = dragRef.current;
+      Object.assign(d, { active: true, moved: false, startX: e.clientX, startY: e.clientY, lastX: e.clientX, lastY: e.clientY, lastT: performance.now(), vx: 0, vy: 0 });
+    };
+
+    const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+      const d = dragRef.current;
+      if (!d.active) return;
+      if (!d.moved) {
+        if (Math.hypot(e.clientX - d.startX, e.clientY - d.startY) < 6) return;
+        d.moved = true;
+        hoveredRef.current = null;
+        try { e.currentTarget.setPointerCapture(e.pointerId); } catch {}
+        if (stageRef.current) stageRef.current.style.cursor = "grabbing";
+      }
+      const dx = e.clientX - d.lastX;
+      const dy = e.clientY - d.lastY;
+      d.lastX = e.clientX;
+      d.lastY = e.clientY;
+      d.lastT = performance.now();
+      d.vx = dx * 0.004;
+      d.vy = dy * 0.004;
+      rot.current.py += dx * 0.005;
+      rot.current.px += dy * 0.005;
+    };
+
+    const endDrag = (e: React.PointerEvent<HTMLDivElement>) => {
+      const d = dragRef.current;
+      if (!d.active) return;
+      d.active = false;
+      if (e.currentTarget.hasPointerCapture?.(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId);
+      if (stageRef.current) stageRef.current.style.cursor = "grab";
+      if (!d.moved || performance.now() - d.lastT > 80) {
+        d.vx = 0;
+        d.vy = 0;
+      }
+    };
+
+    const onWheel = (e: React.WheelEvent<HTMLDivElement>) => {
+      rot.current.py += e.deltaX * 0.001;
+      rot.current.px += e.deltaY * 0.001;
     };
 
     // Keyboard navigation (Escape to close modal)
@@ -2675,115 +2254,59 @@ export const VideoSphereGallery = forwardRef<HTMLDivElement, VideoSphereGalleryP
           else if (ref) (ref as React.MutableRefObject<HTMLDivElement | null>).current = node;
         }}
         className={cn(
-          "relative flex h-[460px] sm:h-[560px] md:h-[640px] lg:h-[700px] w-full items-center justify-center overflow-hidden select-none bg-background text-foreground transition-colors duration-300",
+          "relative flex h-[460px] sm:h-[560px] md:h-[640px] lg:h-[700px] w-full items-center justify-center overflow-hidden select-none text-foreground transition-colors duration-300",
           className,
         )}
         style={{ ...accentStyle(color), ...style }}
         {...props}
       >
-        {/* Ambient radial glow matching Framer */}
+        {/* Interactive stage: cards are projected to flat 2D transforms and stacked by explicit z-index, so depth order is exact (no preserve-3d sorting artefacts) */}
         <div
-          style={{
-            position: "absolute",
-            width: "60%",
-            height: "60%",
-            top: "20%",
-            left: "20%",
-            borderRadius: "50%",
-            background: "var(--color-accent, rgba(99, 102, 241, 0.09))",
-            filter: "blur(120px)",
-            pointerEvents: "none",
-          }}
-        />
-
-        {/* Grain / noise texture overlay matching Framer */}
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            pointerEvents: "none",
-            opacity: 0.03,
-            backgroundImage: "url('https://grainy-gradients.vercel.app/noise.svg')",
-            mixBlendMode: "overlay",
-          }}
-        />
-
-        {/* 3D Sphere Interactive Stage */}
-        <div
-          onPointerDown={handlePointerDown}
-          onPointerMove={handlePointerMove}
-          onPointerUp={handlePointerUp}
-          onPointerCancel={handlePointerUp}
-          onWheel={handleWheel}
-          style={{
-            width: "100%",
-            height: "100%",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            perspective: `${responsivePerspective}px`,
-            perspectiveOrigin: "50% 50%",
-            transformStyle: "preserve-3d",
-            cursor: isGrabbing ? "grabbing" : "grab",
-            touchAction: "none",
-          }}
+          ref={stageRef}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={endDrag}
+          onPointerCancel={endDrag}
+          onPointerLeave={() => { if (!dragRef.current.active) hoveredRef.current = null; }}
+          onWheel={onWheel}
+          style={{ position: "absolute", inset: 0, cursor: "grab", touchAction: "none" }}
         >
-          <div
-            style={{
-              position: "relative",
-              pointerEvents: "none",
-              transformStyle: "preserve-3d",
-            }}
-          >
+          <div style={{ position: "absolute", top: "50%", left: "50%", width: 0, height: 0, pointerEvents: "none" }}>
             {displayItems.map((item, idx) => {
               const isVideo = item.type === "video" || (!item.type && !item.src.match(/\.(jpg|jpeg|png|webp|gif|svg)$/i));
-
               return (
                 <div
-                  key={(item.id || item.src) + idx}
+                  key={`${item.id || item.src}-${idx}`}
                   ref={(el) => {
                     cardRefs.current[idx] = el;
                   }}
-                  onMouseEnter={() => {
-                    setHoveredIndex(idx);
-                    if (unmuteOnHover && videoRefs.current[idx]) {
-                      videoRefs.current[idx]!.muted = false;
-                    }
+                  onPointerEnter={(e) => {
+                    if (e.pointerType === "touch" || dragRef.current.active) return;
+                    hoveredRef.current = idx;
+                    const v = videoRefs.current[idx];
+                    if (unmuteOnHover && v) v.muted = false;
                   }}
-                  onMouseLeave={() => {
-                    setHoveredIndex(null);
-                    if (unmuteOnHover && videoRefs.current[idx]) {
-                      videoRefs.current[idx]!.muted = true;
-                    }
-                  }}
-                  onPointerDown={(e) => {
-                    cardPressRef.current = {
-                      item,
-                      idx,
-                      x: e.clientX,
-                      y: e.clientY,
-                      time: Date.now(),
-                    };
+                  onPointerLeave={() => {
+                    if (hoveredRef.current === idx) hoveredRef.current = null;
+                    const v = videoRefs.current[idx];
+                    if (unmuteOnHover && v) v.muted = true;
                   }}
                   onClick={(e) => {
                     e.stopPropagation();
-                    if (!hasMoved.current) {
-                      handleCardSelect(item, idx);
-                    }
+                    if (!dragRef.current.moved) handleCardSelect(item, idx);
                   }}
                   style={{
                     position: "absolute",
-                    top: "50%",
-                    left: "50%",
-                    width: responsiveWidth,
-                    height: responsiveHeight,
-                    borderRadius: responsiveWidth < 85 ? "10px" : "12px",
+                    left: -size.w / 2,
+                    top: -size.h / 2,
+                    width: size.w,
+                    height: size.h,
+                    borderRadius: size.w < 85 ? 10 : 12,
                     overflow: "hidden",
                     backgroundColor: "#111",
                     border: `1.5px solid ${cardBorderColor || "var(--primary)"}`,
-                    boxShadow: "none",
                     cursor: "pointer",
-                    pointerEvents: "auto",
+                    opacity: 0,
                     willChange: "transform, opacity, filter",
                   }}
                 >
@@ -2795,41 +2318,20 @@ export const VideoSphereGallery = forwardRef<HTMLDivElement, VideoSphereGalleryP
                       src={item.src}
                       poster={item.poster}
                       muted={muted}
-                      autoPlay
                       loop={loop}
                       playsInline
                       preload="metadata"
-                      style={{
-                        width: "100%",
-                        height: "100%",
-                        objectFit: "cover",
-                        userSelect: "none",
-                        pointerEvents: "none",
-                      }}
+                      style={{ width: "100%", height: "100%", objectFit: "cover", userSelect: "none", pointerEvents: "none" }}
                     />
                   ) : (
                     <img
                       src={item.src}
                       alt={item.title || ""}
-                      style={{
-                        width: "100%",
-                        height: "100%",
-                        objectFit: "cover",
-                        userSelect: "none",
-                        pointerEvents: "none",
-                      }}
+                      draggable={false}
+                      style={{ width: "100%", height: "100%", objectFit: "cover", userSelect: "none", pointerEvents: "none" }}
                     />
                   )}
-
-                  {/* Subtle bottom gradient overlay */}
-                  <div
-                    style={{
-                      position: "absolute",
-                      inset: 0,
-                      background: "linear-gradient(to top, rgba(0,0,0,0.5), transparent)",
-                      pointerEvents: "none",
-                    }}
-                  />
+                  <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(0,0,0,0.5), transparent)", pointerEvents: "none" }} />
                 </div>
               );
             })}
@@ -2929,9 +2431,7 @@ export const Gallery = forwardRef<HTMLElement, GalleryProps>(
       onMouseMove,
       onMouseEnter,
       onMouseLeave,
-      // Bento specific
-      items = DEFAULT_BENTO_ITEMS,
-      swapInterval = 3000,
+      // Arc specific
       gap = 12,
       autoPlay = true,
       // Reel specific
@@ -2997,7 +2497,7 @@ export const Gallery = forwardRef<HTMLElement, GalleryProps>(
           onMouseLeave={onMouseLeave}
           style={{ ...accentStyle(color), ...style }}
           className={cn(
-            "relative flex w-full select-none items-center justify-center overflow-hidden bg-background text-foreground transition-colors duration-300",
+            "relative flex w-full select-none items-center justify-center overflow-hidden text-foreground transition-colors duration-300",
             className,
           )}
           {...props}
@@ -3043,7 +2543,7 @@ export const Gallery = forwardRef<HTMLElement, GalleryProps>(
           onMouseLeave={onMouseLeave}
           style={{ ...accentStyle(color), ...style }}
           className={cn(
-            "relative flex w-full select-none items-center justify-center overflow-hidden bg-background text-foreground transition-colors duration-300",
+            "relative flex w-full select-none items-center justify-center overflow-hidden text-foreground transition-colors duration-300",
             className,
           )}
           {...props}
@@ -3082,7 +2582,7 @@ export const Gallery = forwardRef<HTMLElement, GalleryProps>(
           onMouseLeave={onMouseLeave}
           style={{ ...accentStyle(color), ...style }}
           className={cn(
-            "relative flex w-full select-none items-center justify-center overflow-hidden bg-background text-foreground transition-colors duration-300",
+            "relative flex w-full select-none items-center justify-center overflow-hidden text-foreground transition-colors duration-300",
             className,
           )}
           {...props}
@@ -3141,36 +2641,6 @@ export const Gallery = forwardRef<HTMLElement, GalleryProps>(
     }
 
     // ----------------------------------------
-    // VARIANT: MOVING BENTO
-    // ----------------------------------------
-    if (variant === "moving-bento") {
-      return (
-        <section
-          ref={ref}
-          onMouseMove={onMouseMove}
-          onMouseEnter={onMouseEnter}
-          onMouseLeave={onMouseLeave}
-          style={{ ...accentStyle(color), ...style }}
-          className={cn(
-            "relative flex w-full select-none items-center justify-center overflow-hidden bg-background p-4 sm:p-6 text-foreground transition-colors duration-300",
-            className,
-          )}
-          {...props}
-        >
-          <div className="relative z-10 w-full">
-            <MovingBento
-              items={items}
-              swapInterval={swapInterval}
-              gap={gap}
-              autoPlay={autoPlay}
-              color={color}
-            />
-          </div>
-        </section>
-      );
-    }
-
-    // ----------------------------------------
     // VARIANT: ORBIT (DEFAULT)
     // ----------------------------------------
     return (
@@ -3181,7 +2651,7 @@ export const Gallery = forwardRef<HTMLElement, GalleryProps>(
         onMouseLeave={onMouseLeave}
         style={{ ...accentStyle(color), ...style }}
         className={cn(
-          "relative flex min-h-[600px] w-full select-none items-center overflow-hidden bg-background py-10 text-foreground transition-colors duration-300 sm:min-h-[660px] sm:py-14 lg:min-h-[720px] lg:py-20",
+          "relative flex min-h-[600px] w-full select-none items-center overflow-hidden py-10 text-foreground transition-colors duration-300 sm:min-h-[660px] sm:py-14 lg:min-h-[720px] lg:py-20",
           className,
         )}
         {...props}

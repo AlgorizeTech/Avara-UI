@@ -8,77 +8,73 @@ import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 
 # Shadcn Glass Panel
 
-A frosted-glass bento system (`GlassBackdrop`, `GlassPanel`, `useSurface`) with four shape hierarchies (`slab`, `tile`, `disc`, `capsule`) and `glass`, `solid`, and `liquid-glass` modes.
-
-export const usageShapes = `import { GlassBackdrop, GlassPanel } from "@/components/custom/blocks/GlassPanelBlock";
-
-export default function Shapes() {
-  return (
-    <GlassBackdrop className="rounded-[36px]">
-      <GlassPanel shape="slab" className="h-28 lg:col-span-3">slab</GlassPanel>
-      <GlassPanel shape="tile" className="h-28 lg:col-span-3">tile</GlassPanel>
-      <GlassPanel shape="disc" className="w-28 lg:col-span-3">disc</GlassPanel>
-      <GlassPanel shape="capsule" className="h-12 lg:col-span-3">capsule</GlassPanel>
-    </GlassBackdrop>
-  );
-}`;
-
-export const usageBento = `import { GlassBackdrop, GlassPanel } from "@/components/custom/blocks/GlassPanelBlock";
-
-export default function Bento() {
-  return (
-    <GlassBackdrop className="rounded-[36px]" aurora={["#f9a8d4", "#a5b4fc", "#fde68a"]}>
-      <GlassPanel shape="slab" className="p-8 lg:col-span-8">
-        <h2 className="text-2xl font-semibold tracking-tight">The hero surface</h2>
-        <p className="mt-2 text-sm text-foreground/60">One recipe, four shapes.</p>
-      </GlassPanel>
-
-      <GlassPanel shape="tile" interactive className="p-6 lg:col-span-4">
-        Lifts on hover and shows a pointer.
-      </GlassPanel>
-
-      <div className="grid grid-cols-3 gap-4 lg:col-span-6">
-        <GlassPanel shape="disc" className="grid place-items-center text-2xl font-semibold">128</GlassPanel>
-        <GlassPanel shape="disc" className="grid place-items-center text-2xl font-semibold">4</GlassPanel>
-        <GlassPanel shape="disc" className="grid place-items-center text-2xl font-semibold">2</GlassPanel>
-      </div>
-
-      <div className="flex flex-wrap gap-2 lg:col-span-6">
-        <GlassPanel shape="capsule" className="px-4 py-2 text-sm">Design systems</GlassPanel>
-        <GlassPanel shape="capsule" className="px-4 py-2 text-sm">Motion</GlassPanel>
-      </div>
-    </GlassBackdrop>
-  );
-}`;
-
-export const usageSolid = `import { GlassBackdrop, GlassPanel } from "@/components/custom/blocks/GlassPanelBlock";
-
-export default function Solid() {
-  // No glass, no aurora: white cards with a shadow on a flat ground.
-  return (
-    <GlassBackdrop variant="solid" className="rounded-[var(--radius-3xl,2rem)]">
-      <GlassPanel shape="slab" className="p-8 lg:col-span-8">
-        <h2 className="text-2xl font-semibold tracking-tight">The hero surface</h2>
-      </GlassPanel>
-      <GlassPanel shape="tile" interactive className="p-6 lg:col-span-4">
-        Lifts on hover.
-      </GlassPanel>
-    </GlassBackdrop>
-  );
-}`;
+A frosted-glass bento system (`GlassBackdrop`, `GlassPanel`, `useSurface`) with `liquid-glass` and soft `glass` surfaces over a photo, panel shapes and a 12-column grid.
 
 export const usageLiquidGlass = `import { GlassBackdrop, GlassPanel } from "@/components/custom/blocks/GlassPanelBlock";
 
-export default function LiquidGlass() {
+export default function TripPlanner() {
   return (
-    <GlassBackdrop variant="liquid-glass" className="rounded-[var(--radius-3xl,2rem)]">
-      <GlassPanel shape="slab" className="p-8 lg:col-span-8">
-        <h2 className="text-2xl font-semibold tracking-tight">Liquid glass surface</h2>
-        <p className="mt-2 text-sm text-white/80">Refractive fluid SVG filter with pure white glass elements.</p>
+    <GlassBackdrop
+      variant="liquid-glass"
+      wrapperClassName="lg:w-full lg:max-w-full"
+      gridClassName="p-6 sm:p-10 lg:p-12"
+      className="rounded-[var(--radius-3xl,2rem)]"
+    >
+      <GlassPanel shape="slab" className="flex flex-col justify-between gap-10 p-7 lg:col-span-8">
+        <div className="flex gap-2">
+          <GlassPanel shape="capsule" className="px-3 py-1 text-xs font-medium">12–14 Sep</GlassPanel>
+          <GlassPanel shape="capsule" className="px-3 py-1 text-xs font-medium">2 travellers</GlassPanel>
+        </div>
+        <div>
+          <p className="text-sm font-medium text-foreground/70">Weekend escape</p>
+          <h2 className="mt-1 text-4xl font-semibold tracking-tight">Three days in the mountains</h2>
+        </div>
       </GlassPanel>
 
-      <GlassPanel shape="tile" interactive className="p-6 lg:col-span-4">
-        Frosted glass tile on fluid background.
+      <GlassPanel shape="tile" className="p-6 lg:col-span-4">
+        <p className="text-sm font-medium text-foreground/70">Forecast</p>
+        <p className="mt-1 text-5xl font-semibold tracking-tight tabular-nums">18°</p>
+        <p className="text-sm text-foreground/70">Clear skies · low 6°</p>
+      </GlassPanel>
+
+      <GlassPanel shape="tile" interactive className="p-6 lg:col-span-12">
+        <p className="text-sm font-medium text-foreground/70">Stay</p>
+        <p className="mt-1 text-lg font-semibold">Alpine Lodge · $184 / night</p>
+      </GlassPanel>
+    </GlassBackdrop>
+  );
+}`;
+
+export const usageSoftGlass = `import { GlassBackdrop, GlassPanel } from "@/components/custom/blocks/GlassPanelBlock";
+
+export default function TripPlanner() {
+  // Default glass variant with a photo: the image fades in behind the frosted panels.
+  return (
+    <GlassBackdrop
+      bgImage="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80"
+      gridClassName="p-6 sm:p-10 lg:p-12"
+      className="rounded-[var(--radius-3xl,2rem)]"
+    >
+      <GlassPanel shape="slab" className="flex flex-col justify-between gap-10 p-7 lg:col-span-8">
+        <div className="flex gap-2">
+          <GlassPanel shape="capsule" className="px-3 py-1 text-xs font-medium">12–14 Sep</GlassPanel>
+          <GlassPanel shape="capsule" className="px-3 py-1 text-xs font-medium">2 travellers</GlassPanel>
+        </div>
+        <div>
+          <p className="text-sm font-medium text-foreground/70">Weekend escape</p>
+          <h2 className="mt-1 text-4xl font-semibold tracking-tight">Three days in the mountains</h2>
+        </div>
+      </GlassPanel>
+
+      <GlassPanel shape="tile" className="p-6 lg:col-span-4">
+        <p className="text-sm font-medium text-foreground/70">Forecast</p>
+        <p className="mt-1 text-5xl font-semibold tracking-tight tabular-nums">18°</p>
+        <p className="text-sm text-foreground/70">Clear skies · low 6°</p>
+      </GlassPanel>
+
+      <GlassPanel shape="tile" interactive className="p-6 lg:col-span-12">
+        <p className="text-sm font-medium text-foreground/70">Stay</p>
+        <p className="mt-1 text-lg font-semibold">Alpine Lodge · $184 / night</p>
       </GlassPanel>
     </GlassBackdrop>
   );
@@ -91,76 +87,34 @@ export default function LiquidGlass() {
   installation={<Installation name="glass-panel" usage="below" />}
   examples={[
     {
-      title: "Four shapes",
-      description: "The same recipe with four corner treatments. Radius is the only difference, so it reads as hierarchy.",
-      propNotes: [
-        {
-          prop: "shape",
-          value: '"slab" | "tile" | "disc" | "capsule"',
-          effect:
-            "on `GlassPanel` picks the corner treatment — 32px, 24px, a circle, a pill. `disc` also forces a square aspect so it stays round.",
-        },
-        {
-          prop: "GlassBackdrop",
-          effect:
-            "is the ground: three blurred blobs and a `grid-cols-1 md:grid-cols-6 lg:grid-cols-12` grid. Span panels with plain Tailwind (`lg:col-span-8`).",
-        },
-      ],
-      props: { example: "shapes" },
-      usage: usageShapes,
-      code: extractCode("src/components/custom/blocks/GlassPanelBlock.tsx"),
-      minHeight: 240,
-    },
-    {
-      title: "Bento layout",
-      description: "A slab, an interactive tile, three discs and a row of capsules on a custom aurora.",
-      propNotes: [
-        {
-          prop: "aurora",
-          effect:
-            "on `GlassBackdrop` takes three CSS colours for the blobs the glass blurs — top-left, top-right, bottom. The panels adapt because they are translucent.",
-        },
-        {
-          prop: "interactive",
-          effect:
-            "on a `GlassPanel` adds a pointer cursor and a small lift on hover — for panels that open something.",
-        },
-      ],
-      props: { example: "bento" },
-      usage: usageBento,
-      minHeight: 370,
-    },
-    {
-      title: "Solid",
-      description: "The same layout with variant=\"solid\": plain cards with a shadow, no aurora.",
-      propNotes: [
-        {
-          lead: "Set",
-          prop: "variant",
-          value: '"solid"',
-          effect:
-            "on `GlassBackdrop` and every panel inside reads it through context. A single `GlassPanel` can override with its own `variant`.",
-        },
-      ],
-      props: { example: "bento", variant: "solid" },
-      usage: usageSolid,
-      minHeight: 370,
-    },
-    {
       title: "Liquid glass",
-      description: "The same layout inside a liquid-glass refraction surface with pure white glass elements.",
+      description: "A trip planner on a refractive liquid-glass surface over a photo.",
       propNotes: [
         {
-          lead: "Set",
           prop: "variant",
           value: '"liquid-glass"',
           effect:
-            "on `GlassBackdrop` for realistic fluid refraction with custom background image support and pure white glass panels.",
+            "on `GlassBackdrop` refracts the background image behind white glass panels. Pass `bgImage` for your own.",
         },
       ],
-      props: { example: "bento", variant: "liquid-glass" },
+      props: { variant: "liquid-glass" },
       usage: usageLiquidGlass,
-      minHeight: 340,
+      code: extractCode("src/components/custom/blocks/GlassPanelBlock.tsx"),
+      minHeight: 640,
+    },
+    {
+      title: "Soft glass",
+      description: "The same planner as quiet frosted panels over a full-bleed photo, with no gradient behind them.",
+      propNotes: [
+        {
+          prop: "bgImage",
+          effect:
+            "on `GlassBackdrop` replaces the aurora with a full-bleed photo that fades in once loaded. The frosted panels blur it.",
+        },
+      ],
+      props: { variant: "glass" },
+      usage: usageSoftGlass,
+      minHeight: 640,
     },
   ]}
 />
@@ -219,7 +173,7 @@ export default function LiquidGlass() {
         <td><code>bgImage</code></td>
         <td><code>string</code></td>
         <td>—</td>
-        <td>Background image URL for the <code>liquid-glass</code> variant. Other variants ignore it.</td>
+        <td>Background image URL. <code>liquid-glass</code> refracts it; <code>glass</code> shows it full-bleed instead of the aurora and fades it in on load. <code>solid</code> ignores it.</td>
       </tr>
       <tr>
         <td><code>wrapperClassName</code></td>
@@ -237,7 +191,7 @@ export default function LiquidGlass() {
         <td><code>aurora</code></td>
         <td><code>[string, string, string]</code></td>
         <td>violet, sky, peach</td>
-        <td>Colours of the three blobs behind the glass. Ignored by <code>solid</code> and <code>liquid-glass</code>.</td>
+        <td>Colours of the three blobs behind the glass. Ignored by <code>solid</code>, <code>liquid-glass</code>, and <code>glass</code> when <code>bgImage</code> is set.</td>
       </tr>
       <tr>
         <td><code>gridClassName</code></td>

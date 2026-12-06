@@ -10,14 +10,19 @@ const useIsomorphicLayoutEffect =
 // ==========================================
 // MOTION
 // ==========================================
-// GSAP's back.out(1.2) and power2.out, exact as cubic-beziers.
-const NODE_IN_EASE = "cubic-bezier(.3333, 1.4, .6667, 1)";
+// Soft settle for the entrance, power2.out as a cubic-bezier for the line draw.
+const NODE_IN_EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
 const DRAW_EASE = "cubic-bezier(.3333, 1, .6667, 1)";
 
+// Nodes arrive left to right with the blur recipe; `backwards` fill means the
+// filter is gone once the animation ends, so nothing keeps a layer.
 const FLOWCHART_CSS = `
 @keyframes flowchart-node-in {
-  from { opacity: 0; transform: translateX(-10px) scale(0.9); }
-  to { opacity: 1; transform: none; }
+  from { opacity: 0; transform: translateY(14px); filter: blur(10px); }
+  to { opacity: 1; transform: none; filter: blur(0px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-flow-node] { animation: none !important; }
 }
 @keyframes flowchart-draw {
   from { stroke-dashoffset: var(--flowchart-len); }
@@ -97,14 +102,14 @@ export const Flowchart = forwardRef<HTMLDivElement, FlowchartProps>(
         <div
           ref={ref}
           className={cn(
-            "w-full bg-background border border-border/80 rounded-2xl select-none shadow-inner overflow-hidden",
+            "w-full rounded-[1.75rem] bg-card p-2 select-none overflow-hidden ring-1 ring-[#F7F7F6] dark:ring-border/60 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]",
             className,
           )}
           {...props}
         >
           <div
             ref={containerRef}
-            className="w-full relative overflow-hidden"
+            className="w-full relative overflow-hidden rounded-[1.25rem] bg-[#F7F7F6] dark:bg-background/50"
             style={{
               height: scale < 1 ? `${Math.ceil(400 * scale)}px` : "400px",
             }}
@@ -119,8 +124,8 @@ export const Flowchart = forwardRef<HTMLDivElement, FlowchartProps>(
                 transformOrigin: "top center",
               }}
             >
-              {/* Architectural Blueprint Grid */}
-              <div className="absolute inset-0 bg-[linear-gradient(to_right,#8080800d_1px,transparent_1px),linear-gradient(to_bottom,#8080800d_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none z-0" />
+              {/* Dot grid, faded toward the edges so the canvas has no hard frame */}
+              <div className="absolute inset-0 bg-[radial-gradient(circle,rgb(128_128_128/0.28)_1px,transparent_1.2px)] bg-[size:24px_24px] [mask-image:radial-gradient(ellipse_at_center,black_55%,transparent_100%)] pointer-events-none z-0" />
 
               {/* Content Container Layer */}
               <div className="relative z-10 w-full h-full">{children}</div>
@@ -161,72 +166,61 @@ export const FlowNode = forwardRef<HTMLDivElement, FlowNodeProps>(
 
     const isActiveNode = connectedPaths.includes(activePath || "");
 
-    const colorThemes: Record<
-      string,
-      { ring: string; glow: string; iconBg: string }
-    > = {
-      indigo: {
-        ring: "ring-indigo-500/80 dark:ring-indigo-400",
-        glow: "shadow-[0_0_30px_-5px_rgba(99,102,241,0.35)]",
-        iconBg: "bg-indigo-500 text-white border-indigo-400",
-      },
-      blue: {
-        ring: "ring-blue-500/80 dark:ring-blue-400",
-        glow: "shadow-[0_0_30px_-5px_rgba(59,130,246,0.35)]",
-        iconBg: "bg-blue-500 text-white border-blue-400",
-      },
-      rose: {
-        ring: "ring-rose-500/80 dark:ring-rose-400",
-        glow: "shadow-[0_0_30px_-5px_rgba(244,63,94,0.35)]",
-        iconBg: "bg-rose-500 text-white border-rose-400",
-      },
-      emerald: {
-        ring: "ring-emerald-500/80 dark:ring-emerald-400",
-        glow: "shadow-[0_0_30px_-5px_rgba(16,185,129,0.35)]",
-        iconBg: "bg-emerald-500 text-white border-emerald-400",
-      },
-      zinc: {
-        ring: "ring-primary/30",
-        glow: "shadow-[0_0_30px_-5px_rgba(0,0,0,0.2)] dark:shadow-[0_0_30px_-5px_rgba(255,255,255,0.15)]",
-        iconBg:
-          "bg-primary text-primary-foreground border-zinc-700",
-      },
+    const colorThemes: Record<string, { dot: string; iconBg: string }> = {
+      indigo: { dot: "bg-indigo-500", iconBg: "bg-indigo-500 text-white" },
+      blue: { dot: "bg-blue-500", iconBg: "bg-blue-500 text-white" },
+      rose: { dot: "bg-rose-500", iconBg: "bg-rose-500 text-white" },
+      emerald: { dot: "bg-emerald-500", iconBg: "bg-emerald-500 text-white" },
+      zinc: { dot: "bg-foreground", iconBg: "bg-foreground text-background" },
       // The default. Unlike the fixed palettes above it follows whatever
       // --primary the consumer's theme sets, so a flowchart matches the rest of
       // their app without being told which colour to use.
-      primary: {
-        ring: "ring-primary/80",
-        glow: "shadow-[0_0_30px_-5px_var(--primary)]",
-        iconBg: "bg-primary text-primary-foreground border-primary/30",
-      },
+      primary: { dot: "bg-primary", iconBg: "bg-primary text-primary-foreground" },
     };
 
-    const currentTheme = colorThemes[color] ?? colorThemes["primary"] ?? { ring: "", glow: "", iconBg: "" };
+    const currentTheme = colorThemes[color] ?? colorThemes["primary"] ?? { dot: "", iconBg: "" };
+
+    // Arrival runs left to right, then top to bottom, from where the node sits.
+    const [delay, setDelay] = useState(0);
+    useIsomorphicLayoutEffect(() => {
+      const el = nodeRef.current;
+      if (el) setDelay(el.offsetLeft / 900 * 0.35 + el.offsetTop / 400 * 0.1);
+    }, []);
+
+    const activate = () => {
+      const first = connectedPaths[0];
+      if (first) setActivePath(first);
+    };
 
     return (
       <div
         ref={nodeRef}
-        onClick={() => {
-          const first = connectedPaths[0];
-          if (first) setActivePath(first);
+        data-flow-node=""
+        role="button"
+        tabIndex={0}
+        aria-pressed={isActiveNode}
+        onClick={activate}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            activate();
+          }
         }}
         // Enforced strict absolute height & width to secure connection nodes
         className={cn(
-          "absolute w-[240px] h-[68px] p-3 rounded-xl transition-all duration-300 cursor-pointer flex items-center gap-3 backdrop-blur-xl select-none",
+          "absolute w-[240px] h-[68px] p-3 rounded-[1.25rem] bg-card cursor-pointer flex items-center gap-3 select-none outline-none",
+          "transition-[box-shadow,opacity,translate] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+          "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
           isActiveNode
-            ? cn(
-                "bg-card/95 scale-[1.02] ring-2 z-30",
-                currentTheme.ring,
-                currentTheme.glow,
-              )
-            : "bg-card/50 border border-border/80 hover:bg-card/80 hover:scale-[1.01] shadow-sm z-20",
+            ? "z-30 -translate-y-0.5 shadow-[0_24px_48px_-24px_rgb(0_0_0/0.28)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_24px_48px_-24px_rgba(0,0,0,0.9)]"
+            : cn(
+                "z-20 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.07),0_12px_32px_-16px_rgba(0,0,0,0.8)] hover:-translate-y-0.5",
+                activePath && "opacity-60 hover:opacity-100",
+              ),
           className,
         )}
-        // Mount entrance: fades and scales in from the left. `scale: none`
-        // keeps the active / hover scale classes inert, as they have always been.
         style={{
-          animation: `flowchart-node-in 0.5s ${NODE_IN_EASE} backwards`,
-          scale: "none",
+          animation: `flowchart-node-in 0.4s ${NODE_IN_EASE} ${delay}s backwards`,
           ...style,
         }}
         {...props}
@@ -235,25 +229,31 @@ export const FlowNode = forwardRef<HTMLDivElement, FlowNodeProps>(
         {Icon && (
           <div
             className={cn(
-              "w-10 h-10 rounded-lg flex-shrink-0 flex items-center justify-center border transition-all duration-300",
+              "size-10 rounded-full flex-shrink-0 flex items-center justify-center transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
               isActiveNode
                 ? currentTheme.iconBg
-                : "bg-muted border-border text-muted-foreground",
+                : "bg-[#F7F7F6] dark:bg-background/50 text-muted-foreground",
             )}
           >
-            <Icon className="w-[18px] h-[18px]" />
+            <Icon className="size-[18px]" />
           </div>
         )}
         <div className="min-w-0 flex-1">
-          <h4 className="text-[13.5px] font-semibold tracking-tight text-foreground truncate">
+          <h4 className="text-sm font-medium tracking-tight text-foreground truncate">
             {title}
           </h4>
           {description && (
-            <p className="text-[11.5px] font-medium text-muted-foreground truncate mt-0.5">
+            <p className="text-xs text-muted-foreground truncate mt-0.5">
               {description}
             </p>
           )}
         </div>
+        {isActiveNode && (
+          <span aria-hidden className="relative mr-1 flex size-2 shrink-0">
+            <span className={cn("absolute inset-0 rounded-full opacity-60 animate-ping motion-reduce:animate-none", currentTheme.dot)} />
+            <span className={cn("relative size-2 rounded-full", currentTheme.dot)} />
+          </span>
+        )}
       </div>
     );
   },
@@ -316,10 +316,14 @@ export const FlowConnection = forwardRef<SVGPathElement, FlowConnectionProps>(
     const restingDash = dashed === true ? "4 6" : dashed || null;
     // The moving overlay waits for the line to finish drawing itself.
     const [drawn, setDrawn] = useState(false);
+    // Where the route meets a node: a small port dot at each end.
+    const [ends, setEnds] = useState<[DOMPoint, DOMPoint] | null>(null);
 
     useLayoutEffect(() => {
       const el = staticLineRef.current;
       if (!el) return;
+      const total = el.getTotalLength();
+      setEnds([el.getPointAtLength(0), el.getPointAtLength(total)]);
       const reduced =
         typeof window !== "undefined" &&
         window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
@@ -392,12 +396,26 @@ export const FlowConnection = forwardRef<SVGPathElement, FlowConnectionProps>(
           fill="none"
           stroke="currentColor"
           strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
           className={cn(
-            "text-border transition-colors duration-500",
+            "text-foreground/15 transition-colors duration-500",
             className,
           )}
           {...props}
         />
+
+        {ends &&
+          ends.map((pt, i) => (
+            <circle
+              key={i}
+              cx={pt.x}
+              cy={pt.y}
+              r="3.5"
+              fill={isActive ? activeStroke : "currentColor"}
+              className={cn("text-foreground/25 transition-[fill] duration-500", isActive && "text-transparent")}
+            />
+          ))}
 
         {/* Active Streaming Overlay Line */}
         {isActive && drawn && (
