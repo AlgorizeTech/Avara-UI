@@ -9,15 +9,19 @@ import {
   useReducedMotion,
   useSpring,
   useTransform,
+  type MotionValue,
 } from "motion/react";
 import {
   ArrowDownLeft,
   ArrowRight,
   ArrowUpRight,
+  Calendar,
+  MapPin,
   Menu,
   Moon,
   Search,
   Sun,
+  User,
   X,
 } from "lucide-react";
 import { TemplatePage, type TemplatePreviewTab } from "@/components/site/TemplatePage";
@@ -373,7 +377,7 @@ function AnimoraAboutSection({
       id="about"
       aria-labelledby="animora-about-heading"
       className={cn(
-        "sticky top-0 z-10 overflow-hidden px-4 py-12 @md:px-6 @md:py-16 @3xl:px-8 @4xl:px-10 @4xl:py-20 transition-colors duration-300",
+        "@3xl:sticky @3xl:top-0 z-10 overflow-hidden px-4 py-12 @md:px-6 @md:py-16 @3xl:px-8 @4xl:px-10 @4xl:py-20 transition-colors duration-300",
         isDark ? "bg-[#090B0C]" : "bg-white",
       )}
     >
@@ -734,6 +738,46 @@ const OUR_WORK_FILTERS = [
   "Custom Illustrations",
 ];
 
+const ANIMORA_WORK_IMAGES = {
+  taskmaster:
+    "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796530948/1-1796530942404.jpg",
+  productivity:
+    "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796530945/2-1796530942402.jpg",
+  fashion:
+    "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796530945/3-1796530942401.jpg",
+  cashcraft:
+    "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796530945/4-1796530942399.jpg",
+  tesseract:
+    "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796530945/3-1796530942401.jpg",
+};
+
+function ScrollStaggerLine({
+  progress,
+  range,
+  fromX,
+  prefersReducedMotion,
+  className,
+  children,
+}: {
+  progress: MotionValue<number>;
+  range: [number, number];
+  fromX: number;
+  prefersReducedMotion: boolean | null;
+  className?: string;
+  children: React.ReactNode;
+}) {
+  const x = useTransform(progress, range, [fromX, 0]);
+  const opacity = useTransform(progress, range, [0, 1]);
+  return (
+    <motion.div
+      style={prefersReducedMotion ? undefined : { x, opacity }}
+      className={cn("will-change-transform", className)}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
 function AnimoraServicesSection({
   isDark,
   prefersReducedMotion,
@@ -744,6 +788,101 @@ function AnimoraServicesSection({
   const [hoveredService, setHoveredService] = useState<string | null>(null);
   const [workQuery, setWorkQuery] = useState("");
   const [workFilter, setWorkFilter] = useState("All");
+  const workShowcaseRef = useRef<HTMLDivElement>(null);
+  const rawWorkProgress = useMotionValue(0);
+  const smoothWorkProgress = useSpring(rawWorkProgress, {
+    stiffness: 65,
+    damping: 24,
+    mass: 1.0,
+  });
+
+  const leftCardX = useTransform(smoothWorkProgress, [0, 0.42, 0.76, 1], [1250, 210, 210, 0]);
+  const leftCardY = useTransform(smoothWorkProgress, [0, 0.42, 0.76, 1], [-780, -520, -180, 0]);
+  const rightCardX = useTransform(smoothWorkProgress, [0, 0.42, 0.76, 1], [680, -20, -20, 0]);
+  const rightCardY = useTransform(smoothWorkProgress, [0, 0.42, 0.76, 1], [-780, -520, -180, 0]);
+  const bottomCardX = useTransform(smoothWorkProgress, [0, 0.42, 0.76, 1], [960, -100, -100, 0]);
+  const bottomCardY = useTransform(smoothWorkProgress, [0, 0.42, 0.76, 1], [-780, -520, -180, 0]);
+  const topCardsOpacity = useTransform(smoothWorkProgress, [0, 0.08, 1], [0.95, 1, 1]);
+  const metaOpacity = useTransform(smoothWorkProgress, [0.86, 0.99], [0, 1]);
+  const metaX = useTransform(smoothWorkProgress, [0.86, 1], [-110, 0]);
+  const bottomMetaX = useTransform(smoothWorkProgress, [0.86, 1], [110, 0]);
+  const workHeaderLeftX = useTransform(smoothWorkProgress, [0.46, 0.8], [-120, 0]);
+  const workHeaderRightX = useTransform(smoothWorkProgress, [0.46, 0.8], [120, 0]);
+  const workHeaderOpacity = useTransform(smoothWorkProgress, [0.46, 0.76], [0, 1]);
+
+  const segment2Ref = useRef<HTMLDivElement>(null);
+  const rawSegment2Progress = useMotionValue(0);
+  const smoothSegment2Progress = useSpring(rawSegment2Progress, {
+    stiffness: 75,
+    damping: 25,
+    mass: 0.85,
+  });
+  const seg2LeftX = useTransform(smoothSegment2Progress, [0, 1], [-120, 0]);
+  const seg2RightX = useTransform(smoothSegment2Progress, [0, 1], [120, 0]);
+  const seg2Opacity = useTransform(smoothSegment2Progress, [0, 0.35, 1], [0, 0.7, 1]);
+
+  useEffect(() => {
+    if (prefersReducedMotion) {
+      rawWorkProgress.set(1);
+      rawSegment2Progress.set(1);
+      return;
+    }
+    const showcaseEl = workShowcaseRef.current;
+    if (!showcaseEl) return;
+
+    let scrollEl: HTMLElement | null = showcaseEl.parentElement;
+    while (scrollEl) {
+      const style = window.getComputedStyle(scrollEl);
+      if (
+        (style.overflowY === "auto" || style.overflowY === "scroll") &&
+        scrollEl.scrollHeight > scrollEl.clientHeight + 2
+      ) {
+        break;
+      }
+      scrollEl = scrollEl.parentElement;
+    }
+
+    const updateProgress = () => {
+      if (window.innerWidth < 768) {
+        rawWorkProgress.set(1);
+        rawSegment2Progress.set(1);
+        return;
+      }
+      const containerRect = scrollEl
+        ? scrollEl.getBoundingClientRect()
+        : { top: 0, height: window.innerHeight };
+      const elRect = showcaseEl.getBoundingClientRect();
+      const viewportHeight = containerRect.height || window.innerHeight;
+      const startTop = containerRect.top + viewportHeight * 1.85;
+      const endTop = containerRect.top + viewportHeight * 0.18;
+      const raw = (startTop - elRect.top) / (startTop - endTop);
+      rawWorkProgress.set(Math.max(0, Math.min(1, raw)));
+
+      const seg2El = segment2Ref.current;
+      if (seg2El) {
+        const seg2Rect = seg2El.getBoundingClientRect();
+        const seg2Start = containerRect.top + viewportHeight * 0.96;
+        const seg2End = containerRect.top + viewportHeight * 0.42;
+        const seg2Raw = (seg2Start - seg2Rect.top) / (seg2Start - seg2End);
+        rawSegment2Progress.set(Math.max(0, Math.min(1, seg2Raw)));
+      }
+    };
+
+    updateProgress();
+    if (scrollEl) {
+      scrollEl.addEventListener("scroll", updateProgress, { passive: true });
+    }
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress, { passive: true });
+
+    return () => {
+      if (scrollEl) {
+        scrollEl.removeEventListener("scroll", updateProgress);
+      }
+      window.removeEventListener("scroll", updateProgress);
+      window.removeEventListener("resize", updateProgress);
+    };
+  }, [prefersReducedMotion, rawWorkProgress, rawSegment2Progress]);
 
   return (
     <section
@@ -831,7 +970,7 @@ function AnimoraServicesSection({
                           ease: [0.22, 1, 0.36, 1],
                         }}
                         style={{ transformOrigin: "center center" }}
-                        className="mb-4 @md:mb-0 @md:absolute @md:left-0 @md:top-0 w-[210px] @md:w-[250px] @4xl:w-[290px] h-[145px] @md:h-[175px] @4xl:h-[205px] overflow-hidden rounded-[14px] @md:rounded-[18px] bg-zinc-900 pointer-events-none"
+                        className="mb-4 @md:mb-0 @md:absolute @md:left-0 @md:top-0 w-full @sm:w-[260px] @md:w-[250px] @4xl:w-[290px] h-[170px] @sm:h-[155px] @md:h-[175px] @4xl:h-[205px] overflow-hidden rounded-[14px] @md:rounded-[18px] bg-zinc-900 pointer-events-none"
                       >
                         <img
                           src={service.image}
@@ -969,63 +1108,84 @@ function AnimoraServicesSection({
         })}
       </div>
 
-      {/* (03) OUR WORK Header + Search & Filter */}
+      {/* (03) OUR WORK Header + Search & Filter (Staggered Line-by-Line) */}
       <div
         id="project"
         className="mt-14 @md:mt-20 @4xl:mt-24 pt-6 grid grid-cols-1 @3xl:grid-cols-12 gap-8 items-end"
       >
-        <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, x: -48 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-          className="@3xl:col-span-6"
-        >
-          <span className="inline-block text-[11px] @2xl:text-[11.5px] font-medium tracking-[0.04em] uppercase text-zinc-400">
-            (03) OUR WORK
-          </span>
-          <h2 className="mt-3 @md:mt-4 m-0 text-[30px] @md:text-[40px] @3xl:text-[46px] @4xl:text-[52px] leading-[1.06] tracking-[-0.035em] font-normal text-white">
-            Minimal, Modern &amp;
-            <br />
-            Unforgettable.
-          </h2>
-        </motion.div>
-
-        <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 28 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.85, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-          className="@3xl:col-span-5 @3xl:col-start-8 flex flex-col gap-5 pb-1"
-        >
-          {/* Search Input Row */}
-          <form
-            onSubmit={(e) => e.preventDefault()}
-            className="border-b border-white/15 pb-3 flex items-center justify-between gap-3"
+        <div className="@3xl:col-span-6">
+          <ScrollStaggerLine
+            progress={smoothWorkProgress}
+            range={[0.44, 0.72]}
+            fromX={-120}
+            prefersReducedMotion={prefersReducedMotion}
           >
-            <div className="flex items-center gap-2.5 flex-1 min-w-0">
-              <Search className="h-4 w-4 text-zinc-400 shrink-0" />
-              <input
-                type="text"
-                value={workQuery}
-                onChange={(e) => setWorkQuery(e.target.value)}
-                placeholder="Search Our Work..."
-                aria-label="Search Our Work"
-                className="w-full bg-transparent text-[13px] text-white placeholder:text-zinc-500 focus:outline-none"
-              />
-            </div>
-
-            <button
-              type="submit"
-              className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-zinc-200 hover:text-white transition-colors shrink-0 cursor-pointer"
+            <span className="inline-block text-[11px] @2xl:text-[11.5px] font-medium tracking-[0.04em] uppercase text-zinc-400">
+              (03) OUR WORK
+            </span>
+          </ScrollStaggerLine>
+          <h2 className="mt-3 @md:mt-4 m-0 text-[30px] @md:text-[40px] @3xl:text-[46px] @4xl:text-[52px] leading-[1.06] tracking-[-0.035em] font-normal text-white">
+            <ScrollStaggerLine
+              progress={smoothWorkProgress}
+              range={[0.5, 0.78]}
+              fromX={-120}
+              prefersReducedMotion={prefersReducedMotion}
             >
-              <span>Search</span>
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </button>
-          </form>
+              Minimal, Modern &amp;
+            </ScrollStaggerLine>
+            <ScrollStaggerLine
+              progress={smoothWorkProgress}
+              range={[0.56, 0.84]}
+              fromX={-120}
+              prefersReducedMotion={prefersReducedMotion}
+            >
+              Unforgettable.
+            </ScrollStaggerLine>
+          </h2>
+        </div>
+
+        <div className="@3xl:col-span-5 @3xl:col-start-8 flex flex-col gap-5 pb-1">
+          {/* Search Input Row */}
+          <ScrollStaggerLine
+            progress={smoothWorkProgress}
+            range={[0.48, 0.76]}
+            fromX={120}
+            prefersReducedMotion={prefersReducedMotion}
+          >
+            <form
+              onSubmit={(e) => e.preventDefault()}
+              className="border-b border-white/15 pb-3 flex items-center justify-between gap-3"
+            >
+              <div className="flex items-center gap-2.5 flex-1 min-w-0">
+                <Search className="h-4 w-4 text-zinc-400 shrink-0" />
+                <input
+                  type="text"
+                  value={workQuery}
+                  onChange={(e) => setWorkQuery(e.target.value)}
+                  placeholder="Search Our Work..."
+                  aria-label="Search Our Work"
+                  className="w-full bg-transparent text-[13px] text-white placeholder:text-zinc-500 focus:outline-none"
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-zinc-200 hover:text-white transition-colors shrink-0 cursor-pointer"
+              >
+                <span>Search</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </button>
+            </form>
+          </ScrollStaggerLine>
 
           {/* Filter Pills Row: Infinite Right-to-Left Marquee (no scrollbar) */}
-          <div className="flex items-center gap-3 min-w-0">
+          <ScrollStaggerLine
+            progress={smoothWorkProgress}
+            range={[0.56, 0.84]}
+            fromX={120}
+            prefersReducedMotion={prefersReducedMotion}
+          >
+            <div className="flex items-center gap-3 min-w-0">
             <span className="text-[11.5px] text-zinc-400 shrink-0">
               Filter :
             </span>
@@ -1100,8 +1260,410 @@ function AnimoraServicesSection({
                 </motion.div>
               )}
             </div>
+            </div>
+          </ScrollStaggerLine>
+        </div>
+      </div>
+
+      {/* (03) OUR WORK Showcase: 2 Images Emerge Over Animation Row & Split Apart on Scroll */}
+      <div ref={workShowcaseRef} className="relative z-20 mt-10 @md:mt-14 space-y-8 @md:space-y-10">
+        {/* Top Row: Image 1 (Left) + Antonio V. Metadata (Center) + Image 2 (Right) */}
+        <div className="grid grid-cols-1 @md:grid-cols-12 gap-6 @3xl:gap-7 items-stretch">
+          {/* Left Card: Taskmaster Laptop */}
+          <motion.div
+            style={
+              prefersReducedMotion
+                ? undefined
+                : { x: leftCardX, y: leftCardY, opacity: topCardsOpacity }
+            }
+            className="@md:col-span-4 relative z-20 will-change-transform"
+          >
+            <div className="group relative aspect-square min-h-[260px] @md:min-h-[300px] @4xl:min-h-[340px] w-full overflow-hidden rounded-[18px] @md:rounded-[20px] bg-zinc-950 border border-white/10">
+              <img
+                src={ANIMORA_WORK_IMAGES.taskmaster}
+                alt="Taskmaster Landing Page"
+                loading="lazy"
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+            </div>
+          </motion.div>
+
+          {/* Center Metadata Column: Antonio V. (Staggered Line-by-Line from Left) */}
+          <div className="@md:col-span-3 relative z-10 flex flex-col justify-between py-1">
+            <div className="grid grid-cols-2 gap-x-4 gap-y-5">
+              <ScrollStaggerLine
+                progress={smoothWorkProgress}
+                range={[0.82, 0.92]}
+                fromX={-110}
+                prefersReducedMotion={prefersReducedMotion}
+                className="col-span-2 grid grid-cols-2 gap-x-4"
+              >
+                <div>
+                  <div className="flex items-center gap-1.5 text-[10.5px] text-zinc-400">
+                    <User className="h-3 w-3 text-zinc-500" />
+                    <span>Client</span>
+                  </div>
+                  <div className="mt-1 text-[13px] @4xl:text-[14px] font-normal text-white">
+                    Antonio V.
+                  </div>
+                </div>
+
+                <div>
+                  <div className="flex items-center gap-1.5 text-[10.5px] text-zinc-400">
+                    <Calendar className="h-3 w-3 text-zinc-500" />
+                    <span>Year</span>
+                  </div>
+                  <div className="mt-1 text-[13px] @4xl:text-[14px] font-normal tabular-nums text-white">
+                    2024
+                  </div>
+                </div>
+              </ScrollStaggerLine>
+
+              <ScrollStaggerLine
+                progress={smoothWorkProgress}
+                range={[0.86, 0.96]}
+                fromX={-110}
+                prefersReducedMotion={prefersReducedMotion}
+                className="col-span-2"
+              >
+                <div className="flex items-center gap-1.5 text-[10.5px] text-zinc-400">
+                  <MapPin className="h-3 w-3 text-zinc-500" />
+                  <span>Location</span>
+                </div>
+                <div className="mt-1 text-[13px] @4xl:text-[14px] font-normal text-white">
+                  Madrid, Spanyol
+                </div>
+              </ScrollStaggerLine>
+            </div>
+
+            <ScrollStaggerLine
+              progress={smoothWorkProgress}
+              range={[0.9, 1]}
+              fromX={-110}
+              prefersReducedMotion={prefersReducedMotion}
+            >
+              <div className="mt-6 @md:mt-0 text-[14px] @4xl:text-[15.5px] font-normal tracking-[-0.015em] text-zinc-100">
+                Taskmaster Landing Page
+              </div>
+            </ScrollStaggerLine>
           </div>
-        </motion.div>
+
+          {/* Right Card: Mobile Productivity App */}
+          <motion.div
+            style={
+              prefersReducedMotion
+                ? undefined
+                : { x: rightCardX, y: rightCardY, opacity: topCardsOpacity }
+            }
+            className="@md:col-span-5 relative z-20 will-change-transform"
+          >
+            <div className="group relative aspect-square min-h-[260px] @md:min-h-[300px] @4xl:min-h-[340px] w-full overflow-hidden rounded-[18px] @md:rounded-[20px] bg-zinc-950 border border-white/10">
+              <img
+                src={ANIMORA_WORK_IMAGES.productivity}
+                alt="Start Your Day Mobile App"
+                loading="lazy"
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+            </div>
+          </motion.div>
+        </div>
+
+        {/* Bottom Row: Centered within Top Row Width (Alex P. Metadata + 3rd Fashion Card with Play Video) */}
+        <div className="grid grid-cols-1 @md:grid-cols-12 gap-6 @3xl:gap-7 items-stretch">
+          {/* Left Metadata (Staggered Line-by-Line from Behind 3rd Image) */}
+          <div className="@md:col-span-3 @md:col-start-3 relative z-10 flex flex-col justify-between py-1">
+            <div className="grid grid-cols-2 gap-x-4 gap-y-5">
+              <ScrollStaggerLine
+                progress={smoothWorkProgress}
+                range={[0.82, 0.92]}
+                fromX={110}
+                prefersReducedMotion={prefersReducedMotion}
+                className="col-span-2 grid grid-cols-2 gap-x-4"
+              >
+                <div>
+                  <div className="flex items-center gap-1.5 text-[10.5px] text-zinc-400">
+                    <User className="h-3 w-3 text-zinc-500" />
+                    <span>Client</span>
+                  </div>
+                  <div className="mt-1 text-[13px] @4xl:text-[14px] font-normal text-white">
+                    Alex P.
+                  </div>
+                </div>
+
+                <div>
+                  <div className="flex items-center gap-1.5 text-[10.5px] text-zinc-400">
+                    <Calendar className="h-3 w-3 text-zinc-500" />
+                    <span>Year</span>
+                  </div>
+                  <div className="mt-1 text-[13px] @4xl:text-[14px] font-normal tabular-nums text-white">
+                    2024
+                  </div>
+                </div>
+              </ScrollStaggerLine>
+
+              <ScrollStaggerLine
+                progress={smoothWorkProgress}
+                range={[0.86, 0.96]}
+                fromX={110}
+                prefersReducedMotion={prefersReducedMotion}
+                className="col-span-2"
+              >
+                <div className="flex items-center gap-1.5 text-[10.5px] text-zinc-400">
+                  <MapPin className="h-3 w-3 text-zinc-500" />
+                  <span>Location</span>
+                </div>
+                <div className="mt-1 text-[13px] @4xl:text-[14px] font-normal text-white">
+                  Sydney, Australia
+                </div>
+              </ScrollStaggerLine>
+            </div>
+
+            <ScrollStaggerLine
+              progress={smoothWorkProgress}
+              range={[0.9, 1]}
+              fromX={110}
+              prefersReducedMotion={prefersReducedMotion}
+            >
+              <div className="mt-6 @md:mt-0 text-[14px] @4xl:text-[15.5px] font-normal tracking-[-0.015em] text-zinc-100">
+                Urbantriv Landing Page
+              </div>
+            </ScrollStaggerLine>
+          </div>
+
+          {/* 3rd Image Card Centered Below Top 2 Cards, Shifts Right on Split */}
+          <motion.div
+            style={
+              prefersReducedMotion
+                ? undefined
+                : { x: bottomCardX, y: bottomCardY, opacity: topCardsOpacity }
+            }
+            className="@md:col-span-6 relative z-20 will-change-transform"
+          >
+            <div className="group relative aspect-square min-h-[280px] @md:min-h-[320px] @4xl:min-h-[360px] w-full overflow-hidden rounded-[18px] @md:rounded-[20px] bg-zinc-950 border border-white/10">
+              <img
+                src={ANIMORA_WORK_IMAGES.fashion}
+                alt="Uncover Your Signature Style"
+                loading="lazy"
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+
+              <button
+                type="button"
+                aria-label="Play Video"
+                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex h-[76px] w-[76px] @md:h-[88px] @md:w-[88px] items-center justify-center rounded-full bg-white text-[11px] @md:text-[11.5px] font-medium text-zinc-950 shadow-[0_14px_34px_rgba(0,0,0,0.45)] transition-transform duration-300 group-hover:scale-110 cursor-pointer"
+              >
+                Play Video
+              </button>
+            </div>
+          </motion.div>
+        </div>
+
+        {/* Next Segment: Tall CashCraft App Left + Tesseract & CashCraft Details Right */}
+        <div
+          ref={segment2Ref}
+          className="pt-2 @md:pt-4 grid grid-cols-1 @md:grid-cols-12 gap-6 @3xl:gap-7 items-stretch"
+        >
+          {/* Left Tall Portrait Card: CashCraft App (scroll-linked from left) */}
+          <motion.div
+            style={
+              prefersReducedMotion
+                ? undefined
+                : { x: seg2LeftX, opacity: seg2Opacity }
+            }
+            className="@md:col-span-5 will-change-transform"
+          >
+            <div className="relative aspect-[4/4.5] @md:aspect-auto @md:h-full @md:min-h-[430px] @4xl:min-h-[480px] w-full overflow-hidden rounded-[18px] @md:rounded-[22px] bg-zinc-950 border border-white/10">
+              <img
+                src={ANIMORA_WORK_IMAGES.cashcraft}
+                alt="CashCraft App"
+                loading="lazy"
+                className="h-full w-full object-cover"
+              />
+            </div>
+          </motion.div>
+
+          {/* Right Column: Top (Tesseract Image + Claire R.) & Bottom (Hirono C. + Editorial Copy) */}
+          <div className="@md:col-span-7 flex flex-col justify-between gap-8 @md:gap-10">
+            {/* Top-Right Sub-Row (scroll-linked from left) */}
+            <motion.div
+              style={
+                prefersReducedMotion
+                  ? undefined
+                  : { x: seg2LeftX, opacity: seg2Opacity }
+              }
+              className="grid grid-cols-1 @sm:grid-cols-12 gap-5 @3xl:gap-6 items-stretch will-change-transform"
+            >
+              <div className="@sm:col-span-6">
+                <div className="relative aspect-square min-h-[240px] @sm:min-h-[250px] @4xl:min-h-[280px] w-full overflow-hidden rounded-[18px] @md:rounded-[20px] bg-zinc-950 border border-white/10">
+                  <img
+                    src={ANIMORA_WORK_IMAGES.tesseract}
+                    alt="Tesseract Landing Page"
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full object-cover"
+                  />
+                </div>
+              </div>
+
+              <div className="@sm:col-span-6 flex flex-col justify-between py-1">
+                <div className="grid grid-cols-2 gap-x-4 gap-y-5">
+                  <ScrollStaggerLine
+                    progress={smoothSegment2Progress}
+                    range={[0.1, 0.65]}
+                    fromX={-100}
+                    prefersReducedMotion={prefersReducedMotion}
+                    className="col-span-2 grid grid-cols-2 gap-x-4"
+                  >
+                    <div>
+                      <div className="flex items-center gap-1.5 text-[10.5px] text-zinc-400">
+                        <User className="h-3 w-3 text-zinc-500" />
+                        <span>Client</span>
+                      </div>
+                      <div className="mt-1 text-[13px] @4xl:text-[14px] font-normal text-white">
+                        Claire R.
+                      </div>
+                    </div>
+
+                    <div>
+                      <div className="flex items-center gap-1.5 text-[10.5px] text-zinc-400">
+                        <Calendar className="h-3 w-3 text-zinc-500" />
+                        <span>Year</span>
+                      </div>
+                      <div className="mt-1 text-[13px] @4xl:text-[14px] font-normal tabular-nums text-white">
+                        2025
+                      </div>
+                    </div>
+                  </ScrollStaggerLine>
+
+                  <ScrollStaggerLine
+                    progress={smoothSegment2Progress}
+                    range={[0.2, 0.75]}
+                    fromX={-100}
+                    prefersReducedMotion={prefersReducedMotion}
+                    className="col-span-2"
+                  >
+                    <div className="flex items-center gap-1.5 text-[10.5px] text-zinc-400">
+                      <MapPin className="h-3 w-3 text-zinc-500" />
+                      <span>Location</span>
+                    </div>
+                    <div className="mt-1 text-[13px] @4xl:text-[14px] font-normal text-white">
+                      London, UK
+                    </div>
+                  </ScrollStaggerLine>
+                </div>
+
+                <ScrollStaggerLine
+                  progress={smoothSegment2Progress}
+                  range={[0.3, 0.85]}
+                  fromX={-100}
+                  prefersReducedMotion={prefersReducedMotion}
+                >
+                  <div className="mt-6 @sm:mt-0">
+                    <div className="text-[14px] @4xl:text-[15.5px] font-normal tracking-[-0.015em] text-zinc-100">
+                      Tesseract Landing Page
+                    </div>
+                    <div className="mt-1 text-[11px] text-zinc-500">
+                      Interface Design
+                    </div>
+                  </div>
+                </ScrollStaggerLine>
+              </div>
+            </motion.div>
+
+            {/* Bottom-Right Sub-Row */}
+            <div className="grid grid-cols-1 @sm:grid-cols-12 gap-5 @3xl:gap-6 items-end pt-2">
+              <div className="@sm:col-span-6 flex flex-col justify-between gap-8 @md:gap-12">
+                <div className="grid grid-cols-2 gap-x-4 gap-y-5">
+                  <ScrollStaggerLine
+                    progress={smoothSegment2Progress}
+                    range={[0.25, 0.78]}
+                    fromX={-100}
+                    prefersReducedMotion={prefersReducedMotion}
+                    className="col-span-2 grid grid-cols-2 gap-x-4"
+                  >
+                    <div>
+                      <div className="flex items-center gap-1.5 text-[10.5px] text-zinc-400">
+                        <User className="h-3 w-3 text-zinc-500" />
+                        <span>Client</span>
+                      </div>
+                      <div className="mt-1 text-[13px] @4xl:text-[14px] font-normal text-white">
+                        Hirono C.
+                      </div>
+                    </div>
+
+                    <div>
+                      <div className="flex items-center gap-1.5 text-[10.5px] text-zinc-400">
+                        <Calendar className="h-3 w-3 text-zinc-500" />
+                        <span>Year</span>
+                      </div>
+                      <div className="mt-1 text-[13px] @4xl:text-[14px] font-normal tabular-nums text-white">
+                        2025
+                      </div>
+                    </div>
+                  </ScrollStaggerLine>
+
+                  <ScrollStaggerLine
+                    progress={smoothSegment2Progress}
+                    range={[0.35, 0.88]}
+                    fromX={-100}
+                    prefersReducedMotion={prefersReducedMotion}
+                    className="col-span-2"
+                  >
+                    <div className="flex items-center gap-1.5 text-[10.5px] text-zinc-400">
+                      <MapPin className="h-3 w-3 text-zinc-500" />
+                      <span>Location</span>
+                    </div>
+                    <div className="mt-1 text-[13px] @4xl:text-[14px] font-normal text-white">
+                      Manchester, UK
+                    </div>
+                  </ScrollStaggerLine>
+                </div>
+
+                <ScrollStaggerLine
+                  progress={smoothSegment2Progress}
+                  range={[0.45, 0.96]}
+                  fromX={-100}
+                  prefersReducedMotion={prefersReducedMotion}
+                >
+                  <div>
+                    <div className="text-[14px] @4xl:text-[15.5px] font-normal tracking-[-0.015em] text-zinc-100">
+                      CashCraft App
+                    </div>
+                    <div className="mt-1 text-[11px] text-zinc-500">
+                      Interface Design
+                    </div>
+                  </div>
+                </ScrollStaggerLine>
+              </div>
+
+              <div className="@sm:col-span-6 pb-0.5 text-[12px] @md:text-[12.5px] leading-[1.6] text-zinc-400">
+                <ScrollStaggerLine
+                  progress={smoothSegment2Progress}
+                  range={[0.32, 0.82]}
+                  fromX={110}
+                  prefersReducedMotion={prefersReducedMotion}
+                >
+                  We craft designs that don&apos;t just look good they
+                </ScrollStaggerLine>
+                <ScrollStaggerLine
+                  progress={smoothSegment2Progress}
+                  range={[0.42, 0.91]}
+                  fromX={110}
+                  prefersReducedMotion={prefersReducedMotion}
+                >
+                  work. Elevate your brand, boost your sales, and
+                </ScrollStaggerLine>
+                <ScrollStaggerLine
+                  progress={smoothSegment2Progress}
+                  range={[0.52, 0.99]}
+                  fromX={110}
+                  prefersReducedMotion={prefersReducedMotion}
+                >
+                  leave a lasting impression.
+                </ScrollStaggerLine>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -1213,11 +1775,11 @@ function AnimoraTestimonialSection({
     >
       <div className="grid grid-cols-1 @3xl:grid-cols-12 gap-8 @3xl:gap-8 items-stretch">
         {/* Left Column: Active Portrait + Label + Prev/Next Buttons */}
-        <div className="@3xl:col-span-3 flex flex-col justify-between">
+        <div className="@3xl:col-span-3 flex flex-row @3xl:flex-col items-end @3xl:items-start justify-between gap-4">
           <div>
             <div
               className={cn(
-                "relative w-[130px] @md:w-[155px] @4xl:w-[170px] aspect-square overflow-hidden rounded-[16px] @md:rounded-[18px]",
+                "relative w-[104px] @sm:w-[125px] @md:w-[155px] @4xl:w-[170px] aspect-square overflow-hidden rounded-[16px] @md:rounded-[18px]",
                 isDark ? "bg-zinc-900" : "bg-zinc-100",
               )}
             >
@@ -1247,7 +1809,7 @@ function AnimoraTestimonialSection({
 
             <div
               className={cn(
-                "mt-3.5 text-[10.5px] @2xl:text-[11px] font-medium tracking-[0.04em] uppercase",
+                "mt-3 @md:mt-3.5 text-[10.5px] @2xl:text-[11px] font-medium tracking-[0.04em] uppercase",
                 isDark ? "text-zinc-400" : "text-zinc-500",
               )}
             >
@@ -1255,7 +1817,7 @@ function AnimoraTestimonialSection({
             </div>
           </div>
 
-          <div className="mt-8 @3xl:mt-16 flex items-center gap-2">
+          <div className="@3xl:mt-16 flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={handlePrev}
@@ -1287,10 +1849,10 @@ function AnimoraTestimonialSection({
 
         {/* Right Columns: Quote Mark + Editorial Quote + Author + Next Slide Card */}
         <div className="@3xl:col-span-9 flex flex-col justify-between">
-          <div className="flex items-start gap-4 @md:gap-7 @4xl:gap-10">
+          <div className="flex flex-col @md:flex-row items-start gap-3 @md:gap-7 @4xl:gap-10">
             <QuoteMarkGlyph
               className={cn(
-                "mt-1.5",
+                "@md:mt-1.5",
                 isDark ? "text-white" : "text-zinc-950",
               )}
             />
@@ -1309,7 +1871,7 @@ function AnimoraTestimonialSection({
                 >
                   <blockquote
                     className={cn(
-                      "m-0 w-full space-y-1.5 @md:space-y-2.5 text-[18px] @md:text-[24px] @3xl:text-[28px] @4xl:text-[32px]",
+                      "m-0 w-full space-y-1.5 @md:space-y-2.5 text-[15.5px] @sm:text-[17.5px] @md:text-[22px] @3xl:text-[28px] @4xl:text-[32px]",
                       "leading-[1.28] tracking-[-0.03em] font-normal",
                       isDark ? "text-white" : "text-zinc-950",
                     )}
@@ -1399,7 +1961,7 @@ function AnimoraTestimonialSection({
                   <span>Next Slide</span>
                   <ArrowRight className="h-3 w-3 transition-transform duration-300 group-hover:translate-x-0.5" />
                 </div>
-                <div className="mt-0.5 min-w-[140px] overflow-hidden">
+                <div className="mt-0.5 min-w-0 @sm:min-w-[140px] overflow-hidden">
                   <AnimatePresence mode="wait">
                     <motion.div
                       key={next.id}
@@ -1548,7 +2110,7 @@ function AnimoraFooterSection({
                 delay: prefersReducedMotion ? 0 : 0.1,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="relative z-10 m-0 text-[26px] @md:text-[31px] @3xl:text-[33px] @4xl:text-[37px] leading-[1.08] tracking-[-0.035em] font-normal text-white whitespace-nowrap"
+              className="relative z-10 m-0 text-[24px] @sm:text-[28px] @md:text-[31px] @3xl:text-[33px] @4xl:text-[37px] leading-[1.08] tracking-[-0.035em] font-normal text-white @md:whitespace-nowrap"
             >
               Let&apos;s Create Something
               <br />
@@ -1558,7 +2120,7 @@ function AnimoraFooterSection({
             {/* Stacked Tilted Image Accent */}
             <div
               aria-hidden="true"
-              className="relative z-20 hidden @sm:block shrink-0 mt-1 -ml-1.5 @md:-ml-2"
+              className="relative z-20 hidden @md:block shrink-0 mt-1 -ml-2"
             >
               <motion.div
                 initial={
@@ -1648,7 +2210,7 @@ function AnimoraFooterSection({
         </div>
 
         {/* Right Side: 2x2 Contact Grid (aligned with RESOURCES right edge) */}
-        <div className="@3xl:col-span-5 grid grid-cols-2 gap-x-8 gap-y-8">
+        <div className="@3xl:col-span-5 grid grid-cols-1 @sm:grid-cols-2 gap-x-6 @md:gap-x-8 gap-y-6 @md:gap-y-8">
           <div>
             <motion.div
               {...revealProps(0.08)}
@@ -1747,7 +2309,7 @@ function AnimoraFooterSection({
           </motion.div>
           <motion.div
             {...revealProps(0.28)}
-            className="mt-3.5 flex items-center gap-2.5"
+            className="mt-3.5 flex flex-wrap items-center gap-2 @md:gap-2.5"
           >
             <a
               href="#instagram"
@@ -1788,7 +2350,7 @@ function AnimoraFooterSection({
       {/* Giant Edge-to-Edge Marquee Wordmark */}
       <div className="mt-3.5 @md:mt-7 -mx-5 @md:-mx-8 @4xl:-mx-12 overflow-x-hidden py-1 select-none">
         {prefersReducedMotion ? (
-          <div className="px-5 text-[64px] @md:text-[104px] @3xl:text-[132px] @4xl:text-[152px] leading-[1.18] tracking-[-0.04em] font-normal text-white whitespace-nowrap">
+          <div className="px-5 text-[46px] @sm:text-[64px] @md:text-[96px] @3xl:text-[132px] @4xl:text-[152px] leading-[1.18] tracking-[-0.04em] font-normal text-white whitespace-nowrap">
             Creative-Agency-Animora
           </div>
         ) : (
@@ -1797,12 +2359,12 @@ function AnimoraFooterSection({
             animate={{ x: ["0%", "-50%"] }}
             transition={{ duration: 90, repeat: Infinity, ease: "linear" }}
           >
-            <span className="pr-10 text-[64px] @md:text-[104px] @3xl:text-[132px] @4xl:text-[152px] leading-[1.18] tracking-[-0.04em] font-normal text-white whitespace-nowrap">
+            <span className="pr-10 text-[46px] @sm:text-[64px] @md:text-[96px] @3xl:text-[132px] @4xl:text-[152px] leading-[1.18] tracking-[-0.04em] font-normal text-white whitespace-nowrap">
               Creative-Agency-Animora-Creative-Agency-Animora-
             </span>
             <span
               aria-hidden="true"
-              className="pr-10 text-[64px] @md:text-[104px] @3xl:text-[132px] @4xl:text-[152px] leading-[1.18] tracking-[-0.04em] font-normal text-white whitespace-nowrap"
+              className="pr-10 text-[46px] @sm:text-[64px] @md:text-[96px] @3xl:text-[132px] @4xl:text-[152px] leading-[1.18] tracking-[-0.04em] font-normal text-white whitespace-nowrap"
             >
               Creative-Agency-Animora-Creative-Agency-Animora-
             </span>
@@ -2365,7 +2927,7 @@ function AnimoraHeroPreview({
             <button
               type="button"
               aria-label="Scroll down"
-              className="@md:absolute @md:left-1/2 @md:-translate-x-1/2 inline-flex items-center gap-2 text-[11.5px] font-medium text-white/95 hover:text-white transition-colors drop-shadow-sm"
+              className="hidden @sm:inline-flex @md:absolute @md:left-1/2 @md:-translate-x-1/2 items-center gap-2 text-[11.5px] font-medium text-white/95 hover:text-white transition-colors drop-shadow-sm"
             >
               <span
                 aria-hidden="true"
