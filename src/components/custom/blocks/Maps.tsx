@@ -110,6 +110,21 @@ export interface MapsProps {
   darkStyleUrl?: string;
 }
 
+// Some static hosts serve .mjs as application/octet-stream, which browsers
+// refuse to run as a module worker. Re-wrap the worker as a Blob with a JS MIME
+// type so it loads regardless of server config. Cached and never revoked: the
+// worker URL is global to MapLibre and shared by every map on the page.
+let workerUrlPromise: Promise<string | null> | undefined;
+function getWorkerUrl(): Promise<string | null> {
+  workerUrlPromise ??= fetch(
+    new URL("maplibre-gl/dist/maplibre-gl-worker.mjs", import.meta.url),
+  )
+    .then((res) => (res.ok ? res.text() : Promise.reject(new Error(res.statusText))))
+    .then((src) => URL.createObjectURL(new Blob([src], { type: "text/javascript" })))
+    .catch(() => null);
+  return workerUrlPromise;
+}
+
 // ==========================================
 // OPENFREEMAP / OPENMAPTILES POSITRON STYLES
 // ==========================================
@@ -656,18 +671,13 @@ export default function Maps({
     let resizeObserver: ResizeObserver | null = null;
     const markers: MapLibreNS.Marker[] = [];
 
-    import("maplibre-gl").then((mod) => {
+    Promise.all([import("maplibre-gl"), getWorkerUrl()]).then(([mod, workerUrl]) => {
       if (cancelled || !mapCanvasRef.current) return;
       const maplibregl =
         (mod as unknown as { default?: typeof MapLibreNS }).default ?? mod;
 
-      if (typeof maplibregl.setWorkerUrl === "function") {
-        maplibregl.setWorkerUrl(
-          new URL(
-            "maplibre-gl/dist/maplibre-gl-worker.mjs",
-            import.meta.url,
-          ).toString(),
-        );
+      if (workerUrl && typeof maplibregl.setWorkerUrl === "function") {
+        maplibregl.setWorkerUrl(workerUrl);
       }
 
       const map = new maplibregl.Map({
