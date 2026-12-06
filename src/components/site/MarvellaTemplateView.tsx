@@ -134,7 +134,7 @@ interface MarvellaPartnerBrand {
 
 const MARVELLA_PARTNERS: MarvellaPartnerBrand[] = [
   {
-    name: "RotaShow",
+    name: "VeloGrid",
     render: () => (
       <span className="inline-flex items-center gap-2">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="h-5 w-5">
@@ -142,12 +142,12 @@ const MARVELLA_PARTNERS: MarvellaPartnerBrand[] = [
           <rect x="4" y="7" width="16" height="12" rx="4" />
           <path d="M10.5 11l4 2.2-4 2.2V11z" fill="currentColor" stroke="none" />
         </svg>
-        <span className="text-[14px] @2xl:text-[15px] font-semibold tracking-tight">RotaShow</span>
+        <span className="text-[14px] @2xl:text-[15px] font-semibold tracking-tight">VeloGrid</span>
       </span>
     ),
   },
   {
-    name: "waves",
+    name: "pulse",
     render: () => (
       <span className="inline-flex items-center gap-2">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true" className="h-5 w-5">
@@ -155,12 +155,12 @@ const MARVELLA_PARTNERS: MarvellaPartnerBrand[] = [
           <path d="M5.5 9.5c2 2 4.5-2 6.5 0s4.5-2 6.5 0" />
           <path d="M4.8 13.5c2.2 2 4.7-2 7 0s4.7-2 7 0" />
         </svg>
-        <span className="text-[14.5px] @2xl:text-[15.5px] font-medium tracking-tight">waves</span>
+        <span className="text-[14.5px] @2xl:text-[15.5px] font-medium tracking-tight">pulse</span>
       </span>
     ),
   },
   {
-    name: "travelers.",
+    name: "nomadclub.",
     render: () => (
       <span className="inline-flex items-center gap-2">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-5 w-5">
@@ -169,29 +169,29 @@ const MARVELLA_PARTNERS: MarvellaPartnerBrand[] = [
           <path d="M18.8 9.5c-2.5.4-4.7 2.2-5.4 5 2.6-.3 4.8-2.1 5.4-5z" />
           <path d="M7.5 16.2c2.8 2.2 6.2 2.2 9 0-.8 1.9-2.5 3.1-4.5 3.1s-3.7-1.2-4.5-3.1z" />
         </svg>
-        <span className="text-[14.5px] @2xl:text-[15.5px] font-semibold tracking-tight">travelers.</span>
+        <span className="text-[14.5px] @2xl:text-[15.5px] font-semibold tracking-tight">nomadclub.</span>
       </span>
     ),
   },
   {
-    name: "goldlines",
+    name: "silverarc",
     render: () => (
       <span className="inline-flex items-center gap-2">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true" className="h-5 w-5">
           <circle cx="12" cy="12" r="9" />
           <path d="M8.5 9v6M12 7v10M15.5 10v4" />
         </svg>
-        <span className="text-[14.5px] @2xl:text-[15.5px] font-medium tracking-tight">goldlines</span>
+        <span className="text-[14.5px] @2xl:text-[15.5px] font-medium tracking-tight">silverarc</span>
       </span>
     ),
   },
   {
-    name: "velocity 9",
+    name: "momentum 7",
     render: () => (
       <span className="inline-flex items-center gap-1.5">
-        <span className="text-[14.5px] @2xl:text-[15.5px] font-semibold tracking-tight">velocity</span>
+        <span className="text-[14.5px] @2xl:text-[15.5px] font-semibold tracking-tight">momentum</span>
         <span className="inline-flex h-5 w-5 items-center justify-center rounded-[5px] bg-current text-[11px] font-bold leading-none">
-          <span className="text-white dark:text-zinc-950">9</span>
+          <span className="text-white dark:text-zinc-950">7</span>
         </span>
       </span>
     ),
@@ -316,25 +316,25 @@ function MarvellaCountUp({
 const MARVELLA_MOMENTS_SLIDES = [
   {
     id: "going-distance",
-    centerTitle: "©international - going distance",
-    centerYear: "2024",
+    centerTitle: "©atelier - chasing horizon",
+    centerYear: "2025",
     centerImage:
-      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112598/13-1796112592619.jpg",
-    rightTitle: "©international - just do it",
-    rightYear: "2024",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796543842/19-1796543842066.jpg",
+    rightTitle: "©atelier - pure form",
+    rightYear: "2025",
     rightImage:
-      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112597/14-1796112592617.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796543843/20-1796543842074.jpg",
   },
   {
     id: "just-do-it",
-    centerTitle: "©international - just do it",
-    centerYear: "2024",
+    centerTitle: "©atelier - pure form",
+    centerYear: "2025",
     centerImage:
-      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112597/14-1796112592617.jpg",
-    rightTitle: "©international - going distance",
-    rightYear: "2024",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796543843/20-1796543842074.jpg",
+    rightTitle: "©atelier - chasing horizon",
+    rightYear: "2025",
     rightImage:
-      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112598/13-1796112592619.jpg",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796543842/19-1796543842066.jpg",
   },
 ];
 
@@ -342,12 +342,12 @@ const MARVELLA_CATEGORY_ROWS = [
   {
     id: "jacket",
     num: "[01]",
-    name: "Jacket",
-    count: "(361)",
+    name: "Coats",
+    count: "(312)",
     descriptionLines: [
-      "Structured outerwear and technical",
-      "windbreakers engineered for everyday",
-      "layering and movement.",
+      "Tailored overcoats and weatherproof",
+      "shells engineered for effortless",
+      "layering and posture.",
     ],
     image:
       "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112598/13-1796112592619.jpg",
@@ -355,12 +355,12 @@ const MARVELLA_CATEGORY_ROWS = [
   {
     id: "shirt",
     num: "[02]",
-    name: "Shirt",
-    count: "(174)",
+    name: "Tops",
+    count: "(198)",
     descriptionLines: [
-      "From everyday essentials to statement pieces, our",
-      "curated collection is designed to celebrate your style,",
-      "wherever life takes you.",
+      "From crisp studio shirts to heavy tees, our",
+      "capsule line is crafted to elevate your look,",
+      "wherever your day leads.",
     ],
     image:
       "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112597/14-1796112592617.jpg",
@@ -368,12 +368,12 @@ const MARVELLA_CATEGORY_ROWS = [
   {
     id: "jeans",
     num: "[03]",
-    name: "Jeans",
-    count: "(368)",
+    name: "Denim",
+    count: "(344)",
     descriptionLines: [
-      "Relaxed wide-leg denim and utility",
-      "cargos built with heavyweight cotton",
-      "for all-day durability.",
+      "Relaxed wide-cut trousers and utility",
+      "twills woven from heavyweight yarn",
+      "for lasting structure.",
     ],
     image:
       "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112598/13-1796112592619.jpg",
@@ -381,12 +381,12 @@ const MARVELLA_CATEGORY_ROWS = [
   {
     id: "outer",
     num: "[04]",
-    name: "Outer",
-    count: "(117)",
+    name: "Shells",
+    count: "(129)",
     descriptionLines: [
-      "Oversized shells, parkas, and seasonal",
-      "statement coats crafted with",
-      "weather-ready finishes.",
+      "Modular field layers, anoraks, and",
+      "transitional coats finished with",
+      "storm-ready trims.",
     ],
     image:
       "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112597/14-1796112592617.jpg",
@@ -394,12 +394,12 @@ const MARVELLA_CATEGORY_ROWS = [
   {
     id: "shoes",
     num: "[05]",
-    name: "Shoes",
-    count: "(78)",
+    name: "Boots",
+    count: "(84)",
     descriptionLines: [
-      "Minimalist low-top silhouettes and",
-      "rugged studio footwear designed to",
-      "ground any look.",
+      "Minimalist leather runners and",
+      "rugged city footwear sculpted to",
+      "anchor any outfit.",
     ],
     image:
       "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796112598/13-1796112592619.jpg",
@@ -501,7 +501,7 @@ function MarvellaMomentsAndCategoriesSection({
                   }}
                   className="block"
                 >
-                  It&apos;s - about
+                  Built - around
                 </motion.span>
               </span>
               <span className="block">
@@ -521,9 +521,9 @@ function MarvellaMomentsAndCategoriesSection({
                   }}
                   className="block tabular-nums"
                 >
-                  moments ©
+                  motion ©
                   <MarvellaCountUp
-                    target={24}
+                    target={25}
                     active={isHeadingInView}
                     prefersReducedMotion={prefersReducedMotion}
                   />
@@ -601,7 +601,7 @@ function MarvellaMomentsAndCategoriesSection({
                     : "border-zinc-300 text-zinc-800 hover:bg-zinc-950 hover:text-white",
                 )}
               >
-                <span>LEARN MORE</span>
+                <span>VIEW STORY</span>
                 <ArrowRight className="h-3 w-3" />
               </motion.button>
             </div>
@@ -792,7 +792,7 @@ function MarvellaMomentsAndCategoriesSection({
                     : "border-zinc-300 text-zinc-800 hover:bg-zinc-950 hover:text-white",
                 )}
               >
-                <span>LEARN MORE</span>
+                <span>VIEW STORY</span>
                 <ArrowRight className="h-3 w-3" />
               </motion.button>
             </div>
@@ -989,7 +989,7 @@ function MarvellaMomentsAndCategoriesSection({
             >
               (
               <MarvellaCountUp
-                target={45}
+                target={65}
                 suffix="%"
                 active={isHeadingInView}
                 prefersReducedMotion={prefersReducedMotion}
@@ -1002,7 +1002,7 @@ function MarvellaMomentsAndCategoriesSection({
                 isDark ? "text-zinc-400" : "text-zinc-600",
               )}
             >
-              {["To Celebrate", "Your Moments"].map((line, idx) => (
+              {["To Inspire", "Your Journey"].map((line, idx) => (
                 <span key={line} className="block">
                   <motion.span
                     initial={
@@ -1046,7 +1046,7 @@ function MarvellaMomentsAndCategoriesSection({
               <OrangeStarburstGlyph className="h-4 w-4 text-[var(--primary)]" />
             </motion.span>
               <span className="@2xl:hidden text-[9px] font-medium tracking-[0.06em] uppercase text-zinc-400">
-                [CATEGORIES]
+                [COLLECTION]
               </span>
             </div>
 
@@ -1054,7 +1054,7 @@ function MarvellaMomentsAndCategoriesSection({
               {/* Vertical Rotated Label (@2xl+) */}
               <div className="hidden @2xl:flex items-center justify-center w-6 shrink-0">
                 <span className="-rotate-90 whitespace-nowrap text-[8.5px] font-medium tracking-[0.06em] uppercase text-zinc-400">
-                  [CATEGORIES]
+                  [COLLECTION]
                 </span>
               </div>
 
@@ -1215,7 +1215,7 @@ function MarvellaMomentsAndCategoriesSection({
                                   }}
                                   className="inline-flex items-center gap-1.5"
                                 >
-                                  <span>SEE PRODUCT</span>
+                                  <span>VIEW PIECES</span>
                                   <ArrowRight className="h-3 w-3" />
                                 </motion.span>
                               </motion.button>
@@ -1239,10 +1239,10 @@ function MarvellaMomentsAndCategoriesSection({
                   isDark ? "text-zinc-400" : "text-zinc-700",
                 )}
               >
-                [EBST PART]
+                [CORE PIECE]
               </span>
 
-              {/* Giant Watermark ©24 Behind the Image */}
+              {/* Giant Watermark ©25 Behind the Image */}
               <div
                 aria-hidden="true"
                 className={cn(
@@ -1250,7 +1250,7 @@ function MarvellaMomentsAndCategoriesSection({
                   isDark ? "text-white/[0.05]" : "text-black/[0.06]",
                 )}
               >
-                ©24
+                ©25
               </div>
 
               {/* 2 Segmented Image Pieces with Hero-style Frame Sequence */}
@@ -1404,25 +1404,25 @@ function MarvellaBestPartSequence({
 const MARVELLA_TESTIMONIALS = [
   {
     id: "jon-snow",
-    author: "JON SNOW",
+    author: "LIAM KERR",
     quote:
-      "Finally, a brand that understands modern elegance! The quality is amazing & I always get when I wear my Momento.",
+      "Finally, a label that masters quiet tailoring! The fabric is superb & I always feel sharp when I wear my Solstice.",
     image:
       "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796543842/19-1796543842066.jpg",
   },
   {
     id: "aria-chen",
-    author: "ARIA CHEN",
+    author: "NORA CHEN",
     quote:
-      "Every silhouette feels intentional and effortless. From studio days to evening walks, Momento pieces elevate my entire wardrobe.",
+      "Every proportion feels deliberate and balanced. From morning errands to late dinners, Solstice layers define my daily rotation.",
     image:
       "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796543229/18-1796543228950.jpg",
   },
   {
     id: "lucas-moreau",
-    author: "LUCAS MOREAU",
+    author: "EVAN MOREAU",
     quote:
-      "The craftsmanship and tailored drape stand out immediately. Every Momento piece blends street utility with timeless polish.",
+      "The stitching and structured drape stand out instantly. Every Solstice garment pairs urban function with lasting poise.",
     image:
       "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796543843/20-1796543842074.jpg",
   },
@@ -1502,7 +1502,7 @@ function MarvellaTestimonialSection({
                 isDark ? "text-zinc-300" : "text-zinc-700",
               )}
             >
-              [Testimonial]
+              [Reviews]
             </span>
 
             <div className="relative w-full max-w-[275px]">
@@ -1632,10 +1632,10 @@ function MarvellaTestimonialSection({
                     isDark ? "text-white" : "text-zinc-950",
                   )}
                 >
-                  400+
+                  520+
                 </div>
                 <span className="mt-1.5 block text-[8.5px] font-medium tracking-[0.06em] uppercase text-zinc-500 dark:text-zinc-400">
-                  COLLECTIONS
+                  GARMENTS
                 </span>
               </div>
 
@@ -1653,10 +1653,10 @@ function MarvellaTestimonialSection({
                     isDark ? "text-white" : "text-zinc-950",
                   )}
                 >
-                  320K
+                  480K
                 </div>
                 <span className="mt-1.5 block text-[8.5px] font-medium tracking-[0.06em] uppercase text-zinc-500 dark:text-zinc-400">
-                  CUSTOMERS WORLDWIDE
+                  COLLECTORS GLOBALLY
                 </span>
               </div>
             </div>
@@ -1707,11 +1707,11 @@ function ScrollRevealToken({
   );
 }
 
-const STATEMENT_BEFORE_AVATARS = ["At", "Momento,", "we", "believe"];
-const STATEMENT_MIDDLE = ["fashion", "is", "more", "than", "just"];
+const STATEMENT_BEFORE_AVATARS = ["At", "Solstice,", "we", "know"];
+const STATEMENT_MIDDLE = ["dressing", "is", "more", "than", "mere"];
 const STATEMENT_AFTER_PILL = [
   "//",
-  "clothing—it's",
+  "fabric—it's",
   "an",
   "expression",
   "of",
@@ -1719,8 +1719,8 @@ const STATEMENT_AFTER_PILL = [
   "you",
   "are",
   "in",
-  "every",
-  "moment.",
+  "each",
+  "chapter.",
 ];
 
 function MarvellaEditorialStatement({
@@ -1812,7 +1812,7 @@ function MarvellaEditorialStatement({
           style={{ transformOrigin: "left center" }}
           className="hidden @md:inline-block absolute left-10 text-[9.5px] font-medium text-zinc-500 dark:text-zinc-400"
         >
-          [©2015]
+          [©2018]
         </motion.span>
         <div
           aria-label="5 out of 5 stars"
@@ -1967,7 +1967,7 @@ function MarvellaEditorialStatement({
               : "border-zinc-400/70 text-zinc-800 hover:bg-zinc-950 hover:text-white",
           )}
         >
-          <span>LEARN MORE</span>
+          <span>OUR STORY</span>
           <ArrowRight className="h-3 w-3" />
         </motion.button>
 
@@ -1984,7 +1984,7 @@ function MarvellaEditorialStatement({
           style={{ transformOrigin: "right center" }}
           className="hidden @md:inline-block absolute right-4 @3xl:right-12 text-[10px] font-medium text-zinc-600 dark:text-zinc-400"
         >
-          [Wear the Moment]
+          [Live the Craft]
         </motion.span>
       </div>
     </div>
@@ -1999,38 +1999,38 @@ const MARVELLA_COLLECTION_IMAGES = {
 const MARVELLA_COLLECTION_ITEMS = [
   {
     id: "everyday-essentials",
-    title: "©Everyday Essentials",
+    title: "©Daily Foundations",
     year: "2025",
     descriptionLines: [
-      "Refined daily silhouettes designed for effortless",
-      "layering, breathable comfort, and modern utility.",
+      "Refined core silhouettes tailored for clean",
+      "layering, breathable weight, and daily utility.",
     ],
   },
   {
     id: "statement-pieces",
-    title: "©Statement Pieces",
+    title: "©Sculpted Forms",
     year: "2025",
     descriptionLines: [
-      "Architectural cuts and bold proportions crafted",
-      "to anchor your standout seasonal looks.",
+      "Sharp tailoring and bold volumes crafted",
+      "to define your standout seasonal outfits.",
     ],
   },
   {
     id: "timeless-classics",
-    title: "©Timeless Classics",
+    title: "©Archive Staples",
     year: "2024",
     descriptionLines: [
-      "Your go-to wardrobe staples, crafted for",
-      "comfort and effortless style.",
+      "Your go-to studio essentials, built for",
+      "poise and lasting comfort.",
     ],
   },
   {
     id: "seasonal-collections",
-    title: "©Seasonal Collections",
+    title: "©Capsule Editions",
     year: "2024",
     descriptionLines: [
-      "Limited-run capsule drops blending technical",
-      "fabrics with relaxed editorial tailoring.",
+      "Small-batch seasonal releases blending crisp",
+      "weaves with relaxed modern tailoring.",
     ],
   },
 ];
@@ -2160,7 +2160,7 @@ function MarvellaCollectionsSection({
                 <OrangeStarburstGlyph className="h-5 w-5 text-[var(--primary)]" />
               </motion.span>
                 <span className="text-[12px] font-medium tracking-tight text-zinc-700 dark:text-zinc-300">
-                  [Wear the Moment]
+                  [Live the Craft]
                 </span>
               </div>
             </div>
@@ -2186,8 +2186,8 @@ function MarvellaCollectionsSection({
                 style={{ transformOrigin: "center center" }}
                 className="m-0 text-[11.5px] leading-[1.55] text-zinc-700 dark:text-zinc-300 max-w-[240px]"
               >
-                From timeless classics to bold statement pieces, our collections
-                are thoughtfully .
+                From quiet staples to sculpted outer layers, our editions
+                are carefully .
               </motion.p>
 
               <motion.div
@@ -2362,7 +2362,7 @@ function MarvellaCollectionsSection({
                               }}
                               className="inline-flex items-center gap-2"
                             >
-                              <span>GET STARTED</span>
+                              <span>SHOP NOW</span>
                               <ArrowRight className="h-3.5 w-3.5" />
                             </motion.span>
                           </button>
@@ -2393,10 +2393,10 @@ interface MarvellaLookbookItem {
 const MARVELLA_LOOKBOOK_ITEMS: MarvellaLookbookItem[] = [
   {
     id: "ikigai-jacket-momento",
-    brand: "©ikigai -",
-    title: "jacket momento",
-    year: "2024",
-    tag: "[Other]",
+    brand: "©atelier -",
+    title: "field jacket",
+    year: "2025",
+    tag: "[Featured]",
     images: [
       "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796277050/5-1796277046495.jpg",
       "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796277050/16-1796277046497.jpg",
@@ -2419,10 +2419,10 @@ const MARVELLA_LOOKBOOK_ITEMS: MarvellaLookbookItem[] = [
   },
   {
     id: "marvella-cargo-utility",
-    brand: "©marvella -",
-    title: "cargo utility",
-    year: "2024",
-    tag: "[Other]",
+    brand: "©solstice -",
+    title: "pleated cargo",
+    year: "2025",
+    tag: "[Featured]",
     images: [
       "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796277867/1-1796277865192.jpg",
       "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796277867/2-1796277865193.jpg",
@@ -2443,10 +2443,10 @@ const MARVELLA_LOOKBOOK_ITEMS: MarvellaLookbookItem[] = [
   },
   {
     id: "studio-relaxed-tee",
-    brand: "©studio -",
-    title: "relaxed tee",
+    brand: "©edition -",
+    title: "heavyweight tee",
     year: "2025",
-    tag: "[Other]",
+    tag: "[Featured]",
     images: [
       "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796278563/10-1796278559596.jpg",
       "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796278561/9-1796278559599.jpg",
@@ -2463,10 +2463,10 @@ const MARVELLA_LOOKBOOK_ITEMS: MarvellaLookbookItem[] = [
   },
   {
     id: "marvella-street-parka",
-    brand: "©marvella -",
-    title: "street parka",
-    year: "2024",
-    tag: "[Other]",
+    brand: "©solstice -",
+    title: "storm parka",
+    year: "2025",
+    tag: "[Featured]",
     images: [
       "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796280069/11-1796280065254.jpg",
       "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796280069/10-1796280065255.jpg",
@@ -2484,10 +2484,10 @@ const MARVELLA_LOOKBOOK_ITEMS: MarvellaLookbookItem[] = [
   },
   {
     id: "studio-urban-drape",
-    brand: "©studio -",
-    title: "urban drape",
+    brand: "©edition -",
+    title: "draped trench",
     year: "2025",
-    tag: "[Other]",
+    tag: "[Featured]",
     images: [
       "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796280984/12-1796280982079.jpg",
       "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796280987/11-1796280982080.jpg",
@@ -2506,10 +2506,10 @@ const MARVELLA_LOOKBOOK_ITEMS: MarvellaLookbookItem[] = [
   },
   {
     id: "ikigai-utility-vest",
-    brand: "©ikigai -",
-    title: "utility vest",
+    brand: "©atelier -",
+    title: "modular vest",
     year: "2025",
-    tag: "[Other]",
+    tag: "[Featured]",
     images: [
       "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796279195/3-1796279192538.jpg",
       "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796279194/4-1796279192541.jpg",
@@ -3104,7 +3104,7 @@ function MarvellaBrandRibbonMarquee({
               isDark ? "text-white" : "text-zinc-950",
             )}
           >
-            marvella.
+            solstice.
           </span>
           <motion.span
             animate={prefersReducedMotion ? undefined : { rotate: 360 }}
@@ -3214,16 +3214,16 @@ function MarvellaBrandRibbonMarquee({
 
 const MARVELLA_FOOTER_COLUMNS = [
   {
-    title: "MENU",
-    links: ["About", "Industries", "Product", "Categories"],
+    title: "INDEX",
+    links: ["Story", "Studios", "Catalog", "Editions"],
   },
   {
-    title: "SHOP",
-    links: ["Jacket", "Totebag", "Hat", "Blouse"],
+    title: "LINE",
+    links: ["Coats", "Carryall", "Caps", "Knits"],
   },
   {
-    title: "CART",
-    links: ["Blog", "Contact", "Terms", "Tutorials"],
+    title: "INFO",
+    links: ["Journal", "Support", "Legal", "Guides"],
   },
 ];
 
@@ -3238,7 +3238,7 @@ function MarvellaFooter({
   const isFooterInView = useInView(footerRef, { once: true, amount: 0.1 });
   const isDividerInView = useInView(dividerRef, { once: true, amount: 0.6 });
   const isMarqueeInView = useInView(marqueeRef, { once: true, amount: 0.5 });
-  const marqueePhrase = "marvella. - marvella. - marvella. - ";
+  const marqueePhrase = "solstice. - solstice. - solstice. - ";
 
   return (
     <footer
@@ -3302,12 +3302,12 @@ function MarvellaFooter({
                 }}
                 className="m-0"
               >
-                9 Pearse Street, Kinsale,
+                4 Mercer Street, Soho,
                 <br />
-                Cork, China
+                New York, USA
               </motion.p>
               <motion.a
-                href="mailto:info@marvella.com"
+                href="mailto:info@solstice.com"
                 onClick={(e) => e.preventDefault()}
                 initial={prefersReducedMotion ? false : { y: 28, opacity: 0 }}
                 animate={
@@ -3320,7 +3320,7 @@ function MarvellaFooter({
                 }}
                 className="block hover:text-white transition-colors"
               >
-                info@marvella.com
+                info@solstice.com
               </motion.a>
               <motion.div
                 initial={
@@ -3341,7 +3341,7 @@ function MarvellaFooter({
                 style={{ transformOrigin: "center center" }}
                 className="w-fit text-zinc-300"
               >
-                (+12) 808 130 1190
+                (+44) 712 390 4820
               </motion.div>
             </div>
           </div>
@@ -3413,7 +3413,7 @@ function MarvellaFooter({
             }}
             className="relative z-10 shrink-0 rounded-full bg-white text-zinc-950 px-4 py-1.5 text-[11px] font-medium hover:bg-zinc-200 transition-colors cursor-pointer"
           >
-            Get Started
+            Explore Now
           </motion.button>
         </div>
 
@@ -3436,8 +3436,8 @@ function MarvellaFooter({
             style={{ transformOrigin: "center center" }}
             className="m-0 max-w-[320px] @md:max-w-[350px] text-[10.5px] leading-[1.55] text-zinc-400"
           >
-            From branding to digital marketing, our expert team is here to
-            elevate your brand and connect you with your audience.
+            From tailoring to seasonal capsules, our design house is here to
+            refine your wardrobe and connect you with your craft.
           </motion.p>
 
           <div className="flex items-center gap-8 @2xl:gap-14 text-[10px] font-medium tracking-[0.06em] uppercase text-zinc-300">
@@ -3460,7 +3460,7 @@ function MarvellaFooter({
               style={{ transformOrigin: "center center" }}
               className="inline-block hover:text-white transition-colors"
             >
-              TERMS &amp; CONDITIONS
+              TERMS OF SERVICE
             </motion.a>
             <motion.a
               href="#privacy"
@@ -3481,7 +3481,7 @@ function MarvellaFooter({
               style={{ transformOrigin: "center center" }}
               className="inline-block hover:text-white transition-colors"
             >
-              PRIVACY POLICY
+              PRIVACY NOTICE
             </motion.a>
           </div>
         </div>
@@ -3621,7 +3621,7 @@ function MarvellaHeroPreview({
           {/* Desktop Left: Contact Info */}
           <div className="hidden @md:flex flex-col gap-1.5 pl-2 text-[10.5px] @2xl:text-[11px] leading-tight text-zinc-600 dark:text-zinc-400">
             <motion.a
-              href="mailto:info@marvella.com"
+              href="mailto:info@solstice.com"
               onClick={(e) => e.preventDefault()}
               initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.68 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -3629,7 +3629,7 @@ function MarvellaHeroPreview({
               style={{ transformOrigin: "center center" }}
               className="block w-fit hover:text-zinc-950 dark:hover:text-white transition-colors"
             >
-              info@marvella.com
+              info@solstice.com
             </motion.a>
             <motion.span
               initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.68 }}
@@ -3638,7 +3638,7 @@ function MarvellaHeroPreview({
               style={{ transformOrigin: "center center" }}
               className="block w-fit"
             >
-              (+12) 808 130 1190
+              (+44) 712 390 4820
             </motion.span>
           </div>
 
@@ -3655,7 +3655,7 @@ function MarvellaHeroPreview({
               isDark ? "text-white" : "text-zinc-950",
             )}
           >
-            marvella.
+            solstice.
           </motion.a>
 
           {/* Top Right: Social Icons + Follow us + Theme Toggle */}
@@ -3774,7 +3774,7 @@ function MarvellaHeroPreview({
                 }}
                 className="inline-block text-[11px] font-medium text-zinc-700 dark:text-zinc-300"
               >
-                Follow us
+                Join here
               </motion.span>
             </span>
           </div>
@@ -3790,13 +3790,13 @@ function MarvellaHeroPreview({
           )}
         >
           <a
-            href="mailto:info@marvella.com"
+            href="mailto:info@solstice.com"
             onClick={(e) => e.preventDefault()}
             className="hover:text-zinc-950 dark:hover:text-white transition-colors"
           >
-            info@marvella.com
+            info@solstice.com
           </a>
-          <span>(+12) 808 130 1190</span>
+          <span>(+44) 712 390 4820</span>
         </div>
       </header>
 
@@ -3812,7 +3812,7 @@ function MarvellaHeroPreview({
               style={{ transformOrigin: "center center" }}
               className="inline-block text-[10px] font-medium tracking-[0.04em] uppercase text-zinc-500 dark:text-zinc-400"
             >
-              [SCROLL DOWN]
+              [EXPLORE MORE]
             </motion.span>
           </div>
         </div>
@@ -3846,7 +3846,7 @@ function MarvellaHeroPreview({
                 style={{ transformOrigin: "right center" }}
                 className="inline-block mr-4 @md:mr-10 @3xl:mr-[60px]"
               >
-                where
+                craft
               </motion.span>
               <motion.span
                 initial={
@@ -3863,7 +3863,7 @@ function MarvellaHeroPreview({
                 style={{ transformOrigin: "left center" }}
                 className="inline-block"
               >
-                - a style
+                - a fresh
               </motion.span>
             </div>
             <motion.div
@@ -3881,7 +3881,7 @@ function MarvellaHeroPreview({
               style={{ transformOrigin: "left center" }}
               className="mt-1 inline-block"
             >
-              moment
+              vision
             </motion.div>
           </div>
         </div>
@@ -3913,8 +3913,8 @@ function MarvellaHeroPreview({
               </button>
             </div>
             <p className="m-0 text-[10.5px] leading-[1.45] text-zinc-700 dark:text-zinc-300">
-              From everyday essentials to statement pieces, curated to celebrate
-              your style.
+              From tailored silhouettes to signature layers, crafted to elevate
+              your look.
             </p>
           </div>
 
@@ -3927,7 +3927,7 @@ function MarvellaHeroPreview({
                 )}
               >
                 <MarvellaCountUp
-                  target={320}
+                  target={480}
                   suffix="K"
                   prefersReducedMotion={prefersReducedMotion}
                 />
@@ -3942,7 +3942,7 @@ function MarvellaHeroPreview({
                 }}
                 className="inline-block text-[8.5px] font-medium tracking-[0.06em] uppercase text-zinc-500 dark:text-zinc-400"
               >
-                INFLUENCED PEOPLE
+                COMMUNITY MEMBERS
               </motion.span>
             </div>
           </div>
@@ -3975,10 +3975,10 @@ function MarvellaHeroPreview({
           </div>
         </div>
 
-        {/* Mobile & md Bottom-Left // FASHION & [©2026] (< @3xl) */}
+        {/* Mobile & md Bottom-Left // APPAREL & [©2025] (< @3xl) */}
         <div className="@3xl:hidden absolute bottom-5 left-5 @md:left-8 z-20 flex flex-col gap-1.5">
           <span className="text-[9.5px] font-medium tracking-[0.06em] uppercase text-zinc-500 dark:text-zinc-400">
-            {"// FASHION"}
+            {"// APPAREL"}
           </span>
           <div className="flex items-center gap-2">
             <motion.span
@@ -3988,7 +3988,7 @@ function MarvellaHeroPreview({
               style={{ transformOrigin: "center center" }}
               className="inline-block text-[9.5px] font-medium text-zinc-500 dark:text-zinc-400"
             >
-              [©2026]
+              [©2025]
             </motion.span>
             <motion.span
               initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.68 }}
@@ -4023,7 +4023,7 @@ function MarvellaHeroPreview({
         >
           <ArrowUpRight className="h-4 w-4 @2xl:h-5 @2xl:w-5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           <span className="text-[8px] @2xl:text-[8.5px] font-medium tracking-[0.06em] uppercase opacity-75">
-            [CHECK]
+            [ENTER]
           </span>
         </motion.button>
 
@@ -4063,7 +4063,7 @@ function MarvellaHeroPreview({
                 style={{ transformOrigin: "center center" }}
                 className="inline-block text-[10px] font-medium tracking-wide text-zinc-500 dark:text-zinc-400"
               >
-                [©2026]
+                [©2025]
               </motion.span>
               <motion.span
                 initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.68 }}
@@ -4078,10 +4078,10 @@ function MarvellaHeroPreview({
 
             <p className="m-0 ml-12 max-w-[205px] text-[10.5px] leading-[1.5] text-zinc-700 dark:text-zinc-300">
               {[
-                "From everyday essentials to statement",
-                "pieces, our curated collection is",
-                "designed to celebrate your style,",
-                "wherever life takes you.",
+                "From tailored silhouettes to signature",
+                "layers, our seasonal capsule is",
+                "crafted to elevate your presence,",
+                "wherever your path leads.",
               ].map((line, idx) => (
                 <span key={line} className="block">
                   <motion.span
@@ -4121,7 +4121,7 @@ function MarvellaHeroPreview({
                 style={{ transformOrigin: "left center" }}
                 className="inline-block text-[10px] font-medium tracking-[0.06em] uppercase text-zinc-500 dark:text-zinc-400 self-end mb-2 pr-10"
               >
-                {"// FASHION"}
+                {"// APPAREL"}
               </motion.span>
               <motion.div
                 initial={
@@ -4142,7 +4142,7 @@ function MarvellaHeroPreview({
                 )}
               >
                 <MarvellaCountUp
-                  target={320}
+                  target={480}
                   suffix="K"
                   prefersReducedMotion={prefersReducedMotion}
                 />
@@ -4162,14 +4162,14 @@ function MarvellaHeroPreview({
                 style={{ transformOrigin: "left center" }}
                 className="inline-block text-[9px] font-medium tracking-[0.06em] uppercase text-zinc-500 dark:text-zinc-400 mt-1 text-left"
               >
-                INFLUENCED PEOPLE
+                COMMUNITY MEMBERS
               </motion.span>
             </div>
 
             <p className="m-0 text-[11px] leading-[1.45] text-zinc-700 dark:text-zinc-300 text-left max-w-[165px]">
               {[
-                "Step into effortless",
-                "elegance with Marvella",
+                "Move with quiet",
+                "poise in Solstice",
               ].map((line, idx) => (
                 <span key={line} className="block">
                   <motion.span
