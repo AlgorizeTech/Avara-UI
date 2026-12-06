@@ -2,7 +2,7 @@
 
 import React, { forwardRef, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Aperture, ArrowUpRight, Camera, Compass, MapPin, Sparkles, X } from "lucide-react";
+import { Aperture, ArrowUpRight, Camera, Compass, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 // ==========================================
@@ -1123,7 +1123,7 @@ export const CircularReel = forwardRef<HTMLDivElement, CircularReelProps>(
           />
 
           <div className="flex items-center gap-1.5 font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.22em] text-white/75">
-            <CompassIcon className="size-3 shrink-0" style={{ color: accent }} />
+            <Compass className="size-3 shrink-0" style={{ color: accent }} />
             <span className="truncate max-w-[110px] sm:max-w-[170px]">{activeItem?.category || "Featured"}</span>
           </div>
 
@@ -1138,7 +1138,7 @@ export const CircularReel = forwardRef<HTMLDivElement, CircularReelProps>(
               className="inline-flex size-5 sm:size-6 shrink-0 items-center justify-center rounded-full shadow-md"
               style={{ backgroundColor: accent, color: accentFg }}
             >
-              <ArrowUpRightIcon className="size-3 sm:size-3.5" />
+              <ArrowUpRight className="size-3 sm:size-3.5" />
             </span>
           </div>
 
@@ -1157,11 +1157,11 @@ export const CircularReel = forwardRef<HTMLDivElement, CircularReelProps>(
             </span>
             <span className="hidden sm:inline-flex items-center gap-1">
               <span className="size-0.5 rounded-full bg-white/40" />
-              <ApertureIcon className="size-3" style={{ color: accent }} />f/1.8
+              <Aperture className="size-3" style={{ color: accent }} />f/1.8
             </span>
             <span className="hidden sm:inline-flex items-center gap-1">
               <span className="size-0.5 rounded-full bg-white/40" />
-              <CameraIcon className="size-3" style={{ color: accent }} />
+              <Camera className="size-3" style={{ color: accent }} />
               {24 + (activeIndex % 4) * 12}mm
             </span>
           </div>

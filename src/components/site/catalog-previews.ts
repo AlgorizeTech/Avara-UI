@@ -157,10 +157,10 @@ export const PREVIEW_VARIANTS = {
     width: 900,
     props: { variant: "pill-carousel", autoSlide: true },
   },
-  "image-compare-classic": {
+  "image-compare-elastic": {
     component: registered("image-compare"),
     width: 720,
-    props: { variant: "classic-slider" },
+    props: { variant: "elastic" },
   },
 } satisfies Record<string, PreviewSpec>;
 

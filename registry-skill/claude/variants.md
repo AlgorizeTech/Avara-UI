@@ -94,7 +94,7 @@ Install the chosen variant's own `install` command from the index. Several looks
 - `vertical-tabs`: 8 variants. All live: https://avaraui.com/view/vertical-tabs
 - `accordion`: 6 variants. All live: https://avaraui.com/view/accordion
 - `gallery`: 5 variants. All live: https://avaraui.com/view/gallery
-- `image-compare`: 10 variants. All live: https://avaraui.com/view/image-compare
+- `image-compare`: 2 variants. All live: https://avaraui.com/view/image-compare
 - `toast`: 4 variants. All live: https://avaraui.com/view/toast
 - `theme-switcher`: 3 variants. All live: https://avaraui.com/view/theme-switcher
 - `chat`: 3 variants. All live: https://avaraui.com/view/chat

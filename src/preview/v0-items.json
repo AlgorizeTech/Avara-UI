@@ -596,16 +596,8 @@
     "hover-peek-section": "Hover Peek — Hover Peek Section"
   },
   "image-compare": {
-    "classic-slider": "Image Compare — Classic Slider",
-    "split-handle": "Image Compare — Split Handle",
-    "glowing-divider": "Image Compare — Glowing Divider",
-    "badge-overlay-percentage": "Image Compare — Badge Overlay Percentage",
-    "minimalist-thin-line": "Image Compare — Minimalist Thin Line",
-    "hover-pointer-reveal": "Image Compare — Hover Pointer Reveal",
-    "vertical-slide-compare": "Image Compare — Vertical Slide Compare",
-    "circular-magnifier-lens": "Image Compare — Circular Magnifier Lens",
-    "glassmorphic-handle": "Image Compare — Glassmorphic Handle",
-    "diagonal-diamond-split": "Image Compare — Diagonal Diamond Split"
+    "elastic": "Image Compare — Elastic",
+    "plain": "Image Compare — Plain"
   },
   "image-viewer": {
     "inner-lens-magnifier-zoom-viewer": "Image Viewer — Inner Lens Magnifier Zoom Viewer",

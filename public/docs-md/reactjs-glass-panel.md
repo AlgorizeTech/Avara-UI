@@ -1,12 +1,12 @@
 ---
 title: "Shadcn Glass Panel"
-description: "Shadcn Glass Panel. A frosted-glass bento system (`GlassBackdrop`, `GlassPanel`, `useSurface`) with `liquid-glass` and soft `glass` surfaces."
+description: "Shadcn Glass Panel. A frosted-glass bento system (`GlassBackdrop`, `GlassPanel`, `useSurface`) with `liquid-glass` and soft `glass` surfaces over a photo."
 url: https://avaraui.com/docs/nextjs/glass-panel
 ---
 
 # Shadcn Glass Panel
 
-A frosted-glass bento system (`GlassBackdrop`, `GlassPanel`, `useSurface`) with `liquid-glass` and soft `glass` surfaces, four panel shapes and a 12-column grid.
+A frosted-glass bento system (`GlassBackdrop`, `GlassPanel`, `useSurface`) with `liquid-glass` and soft `glass` surfaces over a photo, panel shapes and a 12-column grid.
 
 ## Installation
 
@@ -25,42 +25,41 @@ npx shadcn@latest add @avara-ui/glass-panel
 
 ## Liquid glass
 
-A revenue dashboard on a refractive liquid-glass surface over a photo.
+A trip planner on a refractive liquid-glass surface over a photo.
 
 - `variant="liquid-glass"` on `GlassBackdrop` refracts the background image behind white glass panels. Pass `bgImage` for your own.
 
 ```tsx
 import { GlassBackdrop, GlassPanel } from "@/components/custom/blocks/GlassPanelBlock";
 
-export default function RevenueOverview() {
+export default function TripPlanner() {
   return (
     <GlassBackdrop
       variant="liquid-glass"
       wrapperClassName="lg:w-full lg:max-w-full"
+      gridClassName="p-6 sm:p-10 lg:p-12"
       className="rounded-[var(--radius-3xl,2rem)]"
     >
-      <GlassPanel shape="slab" className="p-7 lg:col-span-8">
-        <div className="flex items-center justify-between">
-          <p className="text-sm font-medium text-foreground/60">Revenue · last 12 weeks</p>
-          <GlassPanel shape="capsule" className="px-3 py-1 text-xs font-medium">↑ 12.4%</GlassPanel>
+      <GlassPanel shape="slab" className="flex flex-col justify-between gap-10 p-7 lg:col-span-8">
+        <div className="flex gap-2">
+          <GlassPanel shape="capsule" className="px-3 py-1 text-xs font-medium">12–14 Sep</GlassPanel>
+          <GlassPanel shape="capsule" className="px-3 py-1 text-xs font-medium">2 travellers</GlassPanel>
         </div>
-        <p className="mt-3 text-5xl font-semibold tracking-tight tabular-nums">$48,290</p>
-        <p className="mt-1 text-sm text-foreground/60">vs $42,960 the previous period</p>
+        <div>
+          <p className="text-sm font-medium text-foreground/70">Weekend escape</p>
+          <h2 className="mt-1 text-4xl font-semibold tracking-tight">Three days in the mountains</h2>
+        </div>
       </GlassPanel>
 
-      <div className="grid place-items-center lg:col-span-4">
-        <GlassPanel shape="disc" className="grid w-48 place-items-center text-center">
-          <div>
-            <p className="text-3xl font-semibold tabular-nums">82%</p>
-            <p className="text-xs text-foreground/60">of $60k goal</p>
-          </div>
-        </GlassPanel>
-      </div>
+      <GlassPanel shape="tile" className="p-6 lg:col-span-4">
+        <p className="text-sm font-medium text-foreground/70">Forecast</p>
+        <p className="mt-1 text-5xl font-semibold tracking-tight tabular-nums">18°</p>
+        <p className="text-sm text-foreground/70">Clear skies · low 6°</p>
+      </GlassPanel>
 
       <GlassPanel shape="tile" interactive className="p-6 lg:col-span-12">
-        <p className="text-sm font-medium text-foreground/60">Next payout</p>
-        <p className="mt-1 text-3xl font-semibold tracking-tight tabular-nums">$12,480</p>
-        <p className="mt-1 text-sm text-foreground/60">Friday, 14 Mar · to Chase ••4821</p>
+        <p className="text-sm font-medium text-foreground/70">Stay</p>
+        <p className="mt-1 text-lg font-semibold">Alpine Lodge · $184 / night</p>
       </GlassPanel>
     </GlassBackdrop>
   );
@@ -69,42 +68,41 @@ export default function RevenueOverview() {
 
 ## Soft glass
 
-The same dashboard as quiet frosted panels over a neutral, colourless ground.
+The same planner as quiet frosted panels over a full-bleed photo, with no gradient behind them.
 
-- `aurora` on `GlassBackdrop` takes three CSS colours for the blobs the glass blurs. Neutral greys keep the ground colourless.
+- `bgImage` on `GlassBackdrop` replaces the aurora with a full-bleed photo that fades in once loaded. The frosted panels blur it.
 
 ```tsx
 import { GlassBackdrop, GlassPanel } from "@/components/custom/blocks/GlassPanelBlock";
 
-export default function RevenueOverview() {
-  // Neutral aurora: the glass still has something to blur, with no colour wash.
+export default function TripPlanner() {
+  // Default glass variant with a photo: the image fades in behind the frosted panels.
   return (
     <GlassBackdrop
-      aurora={["#d4d4d8", "#f4f4f5", "#a1a1aa"]}
+      bgImage="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80"
+      gridClassName="p-6 sm:p-10 lg:p-12"
       className="rounded-[var(--radius-3xl,2rem)]"
     >
-      <GlassPanel shape="slab" className="p-7 lg:col-span-8">
-        <div className="flex items-center justify-between">
-          <p className="text-sm font-medium text-foreground/60">Revenue · last 12 weeks</p>
-          <GlassPanel shape="capsule" className="px-3 py-1 text-xs font-medium">↑ 12.4%</GlassPanel>
+      <GlassPanel shape="slab" className="flex flex-col justify-between gap-10 p-7 lg:col-span-8">
+        <div className="flex gap-2">
+          <GlassPanel shape="capsule" className="px-3 py-1 text-xs font-medium">12–14 Sep</GlassPanel>
+          <GlassPanel shape="capsule" className="px-3 py-1 text-xs font-medium">2 travellers</GlassPanel>
         </div>
-        <p className="mt-3 text-5xl font-semibold tracking-tight tabular-nums">$48,290</p>
-        <p className="mt-1 text-sm text-foreground/60">vs $42,960 the previous period</p>
+        <div>
+          <p className="text-sm font-medium text-foreground/70">Weekend escape</p>
+          <h2 className="mt-1 text-4xl font-semibold tracking-tight">Three days in the mountains</h2>
+        </div>
       </GlassPanel>
 
-      <div className="grid place-items-center lg:col-span-4">
-        <GlassPanel shape="disc" className="grid w-48 place-items-center text-center">
-          <div>
-            <p className="text-3xl font-semibold tabular-nums">82%</p>
-            <p className="text-xs text-foreground/60">of $60k goal</p>
-          </div>
-        </GlassPanel>
-      </div>
+      <GlassPanel shape="tile" className="p-6 lg:col-span-4">
+        <p className="text-sm font-medium text-foreground/70">Forecast</p>
+        <p className="mt-1 text-5xl font-semibold tracking-tight tabular-nums">18°</p>
+        <p className="text-sm text-foreground/70">Clear skies · low 6°</p>
+      </GlassPanel>
 
       <GlassPanel shape="tile" interactive className="p-6 lg:col-span-12">
-        <p className="text-sm font-medium text-foreground/60">Next payout</p>
-        <p className="mt-1 text-3xl font-semibold tracking-tight tabular-nums">$12,480</p>
-        <p className="mt-1 text-sm text-foreground/60">Friday, 14 Mar · to Chase ••4821</p>
+        <p className="text-sm font-medium text-foreground/70">Stay</p>
+        <p className="mt-1 text-lg font-semibold">Alpine Lodge · $184 / night</p>
       </GlassPanel>
     </GlassBackdrop>
   );
@@ -153,11 +151,11 @@ All 2 options as live previews: https://avaraui.com/view/glass-panel
 
 ### The 2 variants
 
-1. **Soft glass** (`glass`): Quiet frosted panels over a neutral, colourless ground: the default.
+1. **Soft glass** (`glass`): Quiet frosted panels over a full-bleed photo with no gradient: the default look is the same panels over the aurora.
    - Live: https://avaraui.com/view/glass-panel/glass
-   - Best for: a restrained dashboard or profile that should not compete with its content
-   - Avoid if: you want a vivid coloured backdrop or a photo behind the glass
-   - Traits: blur and soft inset highlight, neutral aurora, no colour, default look
+   - Best for: a calm card layout over a photo that should stay visible
+   - Avoid if: you want the refractive liquid-glass look
+   - Traits: blur and soft inset highlight, photo via bgImage, no gradient, default look
    - Install: `npx shadcn@latest add @avara-ui/glass-panel`
    - Docs: https://avaraui.com/docs/nextjs/glass-panel#soft-glass
 2. **Liquid glass** (`liquid-glass`): Realistic fluid refraction with support for a background image and pure white glass panels.
@@ -176,10 +174,10 @@ All 2 options as live previews: https://avaraui.com/view/glass-panel
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `variant` | `"glass" \| "solid" \| "liquid-glass"` | `"glass"` | Frosted panels over an aurora, solid white cards with a shadow on a flat ground, or liquid-glass refraction with fluid background. Read by every `GlassPanel` inside. |
-| `bgImage` | `string` | — | Background image URL for the `liquid-glass` variant. Other variants ignore it. |
+| `bgImage` | `string` | — | Background image URL. `liquid-glass` refracts it; `glass` shows it full-bleed instead of the aurora and fades it in on load. `solid` ignores it. |
 | `wrapperClassName` | `string` | — | Classes for the inner `LiquidGlassWrapper` in the `liquid-glass` variant — controls ratio (defaults to 40% width centered on large screens). |
 | `radius` | `string \| number` | — | Rounding radius for the `liquid-glass` image and wrapper (e.g. `"1.5rem"`, `"var(--radius-3xl)"`). A number means pixels. |
-| `aurora` | `[string, string, string]` | violet, sky, peach | Colours of the three blobs behind the glass. Ignored by `solid` and `liquid-glass`. |
+| `aurora` | `[string, string, string]` | violet, sky, peach | Colours of the three blobs behind the glass. Ignored by `solid`, `liquid-glass`, and `glass` when `bgImage` is set. |
 | `gridClassName` | `string` | — | Classes for the inner grid — row heights (`lg:auto-rows-[13rem]`), gaps, a max width. |
 | `className` | `string` | — | Add `rounded-[36px]` inside a container, `min-h-dvh` when it is the page. |
 
