@@ -1,6 +1,13 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useTransform,
+  type MotionValue,
+} from "motion/react";
 import { ArrowRight, Menu, X } from "lucide-react";
 import {
   TemplatePage,
@@ -61,12 +68,14 @@ function OrbiqueHeroPreview({
   return (
     <div
       className={cn(
-        "@container relative w-full overflow-hidden bg-[#070709] text-white select-none",
+        "@container w-full overflow-hidden bg-white select-none",
         inter.className,
       )}
     >
-      {/* Background atmospheric curved metallic ribbon */}
-      <div aria-hidden className="pointer-events-none absolute inset-0">
+      {/* Hero Section */}
+      <section className="relative w-full overflow-hidden bg-[#070709] text-white">
+        {/* Background atmospheric curved metallic ribbon */}
+        <div aria-hidden className="pointer-events-none absolute inset-0">
         <img
           src={ORBIQUE_IMAGES.heroBg}
           alt=""
@@ -247,9 +256,13 @@ function OrbiqueHeroPreview({
           </div>
         </div>
       </div>
+      </section>
 
       {/* Trusted By Infinite Right-to-Left Marquee + Dark-to-White Fade */}
       <OrbiqueTrustedByMarquee />
+
+      {/* About Orbique + 4-Card Bento Metrics Section */}
+      <OrbiqueAboutSection />
     </div>
   );
 }
@@ -411,6 +424,423 @@ function OrbiqueTrustedByMarquee() {
         aria-hidden
         className="h-20 @md:h-28 w-full bg-gradient-to-b from-[#070709] via-[#070709]/45 via-45% to-white"
       />
+    </section>
+  );
+}
+
+const ORBIQUE_ABOUT_GALLERY = [
+  {
+    src: ORBIQUE_IMAGES.cardHand,
+    alt: "Minimalist studio identity card",
+  },
+  {
+    src: "https://plus.unsplash.com/premium_photo-1682702597442-7e72e14639f7?auto=format&fit=crop&w=600&q=85",
+    alt: "Studio print and brand collateral",
+  },
+  {
+    src: ORBIQUE_IMAGES.cardPhone,
+    alt: "Mobile product experience mockup",
+  },
+];
+
+const ORBIQUE_ABOUT_PORTRAITS = [
+  ...ORBIQUE_AVATARS,
+  {
+    src: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=240&h=280&fit=crop&crop=faces&q=80",
+    alt: "Client leader portrait 4",
+  },
+];
+
+const ORBIQUE_AWARD_BADGES = [
+  { top: "DESIGN", title: "HONOREE", sub: "2025" },
+  { top: "STUDIO", title: "AWARD", sub: "2026" },
+  { top: "CRAFT", title: "PICK", sub: "2026" },
+];
+
+function OrbiqueCountUp({
+  target,
+  suffix = "",
+  duration = 1400,
+}: {
+  target: number;
+  suffix?: string;
+  duration?: number;
+}) {
+  const prefersReducedMotion = useReducedMotion();
+  const [value, setValue] = useState(prefersReducedMotion ? target : 0);
+  const hasAnimatedRef = useRef(false);
+  const spanRef = useRef<HTMLSpanElement | null>(null);
+
+  useEffect(() => {
+    if (prefersReducedMotion) {
+      setValue(target);
+      return;
+    }
+
+    const el = spanRef.current;
+    if (!el) return;
+
+    let rafId = 0;
+
+    const startAnimation = () => {
+      if (hasAnimatedRef.current) return;
+      hasAnimatedRef.current = true;
+      const startTime = performance.now();
+
+      const tick = (now: number) => {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        setValue(Math.round(eased * target));
+        if (progress < 1) {
+          rafId = requestAnimationFrame(tick);
+        }
+      };
+
+      rafId = requestAnimationFrame(tick);
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          startAnimation();
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.25 },
+    );
+
+    observer.observe(el);
+
+    return () => {
+      observer.disconnect();
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, [duration, prefersReducedMotion, target]);
+
+  return (
+    <span ref={spanRef} className="tabular-nums">
+      {value}
+      {suffix}
+    </span>
+  );
+}
+
+const ORBIQUE_ABOUT_STATEMENT =
+  "We partner with ambitious creators, emerging startups, and digital leaders to build memorable brand systems through sharp thinking, expressive visuals, and seamless delivery.";
+
+function OrbiqueScrollRevealWord({
+  word,
+  range,
+  progress,
+  reducedMotion,
+}: {
+  word: string;
+  range: [number, number];
+  progress: MotionValue<number>;
+  reducedMotion: boolean;
+}) {
+  const color = useTransform(progress, range, ["#8e8e93", "#0b0b0e"]);
+
+  return (
+    <motion.span style={{ color: reducedMotion ? "#0b0b0e" : color }}>
+      {word}
+    </motion.span>
+  );
+}
+
+function OrbiqueScrollRevealHeading() {
+  const containerRef = useRef<HTMLHeadingElement | null>(null);
+  const prefersReducedMotion = Boolean(useReducedMotion());
+  const scrollProgress = useMotionValue(prefersReducedMotion ? 1 : 0);
+
+  useEffect(() => {
+    if (prefersReducedMotion) {
+      scrollProgress.set(1);
+      return;
+    }
+
+    const el = containerRef.current;
+    if (!el) return;
+
+    const updateProgress = () => {
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      const startY = vh * 0.88;
+      const totalDistance = vh * 0.45 + rect.height;
+      const raw = (startY - rect.top) / Math.max(totalDistance, 1);
+      scrollProgress.set(Math.min(1, Math.max(0, raw)));
+    };
+
+    updateProgress();
+
+    // Listen to window and any scrollable ancestor (e.g. fullscreen preview modal)
+    const scrollTargets: Array<Window | HTMLElement> = [window];
+    let parent = el.parentElement;
+    while (parent) {
+      const style = window.getComputedStyle(parent);
+      if (/(auto|scroll)/.test(style.overflowY)) {
+        scrollTargets.push(parent);
+      }
+      parent = parent.parentElement;
+    }
+
+    scrollTargets.forEach((target) =>
+      target.addEventListener("scroll", updateProgress, { passive: true }),
+    );
+    window.addEventListener("resize", updateProgress, { passive: true });
+
+    return () => {
+      scrollTargets.forEach((target) =>
+        target.removeEventListener("scroll", updateProgress),
+      );
+      window.removeEventListener("resize", updateProgress);
+    };
+  }, [prefersReducedMotion, scrollProgress]);
+
+  const words = ORBIQUE_ABOUT_STATEMENT.split(" ");
+
+  return (
+    <h2
+      ref={containerRef}
+      className={cn(
+        "indent-10 @md:indent-16 text-[22px] @sm:text-[26px] @md:text-[31px] @lg:text-[35px] font-medium leading-[1.2] tracking-[-0.025em]",
+        plusJakartaSans.className,
+      )}
+    >
+      {words.map((word, idx) => {
+        const start = idx / words.length;
+        const end = Math.min(1, (idx + 1) / words.length);
+        return (
+          <React.Fragment key={`${idx}-${word}`}>
+            <OrbiqueScrollRevealWord
+              word={word}
+              range={[start, end]}
+              progress={scrollProgress}
+              reducedMotion={prefersReducedMotion}
+            />
+            {idx < words.length - 1 ? " " : ""}
+          </React.Fragment>
+        );
+      })}
+    </h2>
+  );
+}
+
+function OrbiqueAboutSection() {
+  return (
+    <section
+      id="orbique-studio"
+      aria-label="About Orbique"
+      className="w-full bg-white text-[#0b0b0e] px-5 @sm:px-8 @md:px-10 @lg:px-14 pt-10 @md:pt-14 pb-16 @md:pb-24"
+    >
+      {/* Top Two-Column Editorial Intro */}
+      <div className="grid grid-cols-1 @lg:grid-cols-12 gap-8 @lg:gap-10">
+        <div className="@lg:col-span-4">
+          <span className="text-[11px] @md:text-[12px] font-normal tracking-[0.01em] text-[#71717a]">
+            About Orbique
+          </span>
+        </div>
+
+        <div className="@lg:col-span-8">
+          <OrbiqueScrollRevealHeading />
+
+          <div className="mt-8 @md:mt-10 grid grid-cols-1 @sm:grid-cols-2 gap-6 @md:gap-10 text-[10.5px] @md:text-[11.5px] leading-[1.6] text-[#71717a]">
+            <p>
+              Every engagement blends identity, interface design, motion, and
+              growth into a unified digital foundation—helping modern teams
+              stand out faster, connect with core users, and turn moments into
+              measurable momentum.
+            </p>
+            <p>
+              We align creative direction, interactive engineering,
+              storytelling, and insights into one agile studio workflow—giving
+              brands clarity to ship boldly, inspire loyal communities, and
+              sustain long-term impact.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom 4-Column Alternating Bento Stat Cards */}
+      <div className="mt-12 @md:mt-16 grid grid-cols-1 @sm:grid-cols-2 @lg:grid-cols-4 gap-3.5 @md:gap-4">
+        {/* Card 1: Light — 120+ */}
+        <article className="flex min-h-[260px] @md:min-h-[275px] flex-col justify-between overflow-hidden bg-[#f4f4f6] p-5 @md:p-6">
+          <div className="-mx-5 @md:-mx-6 grid grid-cols-3 gap-2 px-2">
+            {ORBIQUE_ABOUT_GALLERY.map((item) => (
+              <div
+                key={item.src}
+                className="aspect-[1.15/1] overflow-hidden bg-[#e5e5e7]"
+              >
+                <img
+                  src={item.src}
+                  alt={item.alt}
+                  className="h-full w-full object-cover object-center"
+                />
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-8">
+            <div
+              className={cn(
+                "text-[34px] @md:text-[38px] font-medium leading-none tracking-[-0.03em] text-[#0b0b0e]",
+                plusJakartaSans.className,
+              )}
+            >
+              <OrbiqueCountUp target={140} suffix="+" />
+            </div>
+            <p className="mt-3 text-[10.5px] @md:text-[11px] leading-[1.45] text-[#71717a]">
+              Launches shipped across
+              <br />
+              identity, web, and product.
+            </p>
+          </div>
+        </article>
+
+        {/* Card 2: Dark — 40+ */}
+        <article className="relative flex min-h-[260px] @md:min-h-[275px] flex-col justify-between overflow-hidden bg-[#08080a] p-5 @md:p-6 text-white">
+          <img
+            src={ORBIQUE_IMAGES.heroBg}
+            alt=""
+            aria-hidden
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-35"
+          />
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-[#08080a]/90"
+          />
+
+          {/* Top Staggered Brand Logos */}
+          <div className="relative z-10 -mx-4 space-y-3 pt-1 overflow-hidden">
+            <div className="flex items-center gap-5 text-white/75 scale-[0.72] origin-left">
+              {ORBIQUE_TRUSTED_BRANDS.slice(3, 6).map((brand) => (
+                <div key={`row1-${brand.id}`} className="shrink-0">
+                  {brand.render()}
+                </div>
+              ))}
+            </div>
+            <div className="flex items-center gap-5 pl-3 text-white/75 scale-[0.72] origin-left">
+              {ORBIQUE_TRUSTED_BRANDS.slice(2, 5).map((brand) => (
+                <div key={`row2-${brand.id}`} className="shrink-0">
+                  {brand.render()}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="relative z-10 mt-8">
+            <div
+              className={cn(
+                "text-[34px] @md:text-[38px] font-medium leading-none tracking-[-0.03em] text-white",
+                plusJakartaSans.className,
+              )}
+            >
+              <OrbiqueCountUp target={50} suffix="+" />
+            </div>
+            <p className="mt-3 text-[10.5px] @md:text-[11px] leading-[1.45] text-white/60">
+              Digital brands crafted
+              <br />
+              from concept to release.
+            </p>
+          </div>
+        </article>
+
+        {/* Card 3: Light — 98% */}
+        <article className="flex min-h-[260px] @md:min-h-[275px] flex-col justify-between overflow-hidden bg-[#f4f4f6] p-5 @md:p-6">
+          <div className="-mx-5 @md:-mx-6 grid grid-cols-4 gap-1.5 px-2">
+            {ORBIQUE_ABOUT_PORTRAITS.map((person) => (
+              <div
+                key={person.src}
+                className="aspect-[0.88/1] overflow-hidden bg-[#e4e4e7]"
+              >
+                <img
+                  src={person.src}
+                  alt={person.alt}
+                  className="h-full w-full object-cover object-top"
+                />
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-8">
+            <div
+              className={cn(
+                "text-[34px] @md:text-[38px] font-medium leading-none tracking-[-0.03em] text-[#0b0b0e]",
+                plusJakartaSans.className,
+              )}
+            >
+              <OrbiqueCountUp target={99} suffix="%" />
+            </div>
+            <p className="mt-3 text-[10.5px] @md:text-[11px] leading-[1.45] text-[#71717a]">
+              Partner retention across
+              <br />
+              multi-quarter retainers.
+            </p>
+          </div>
+        </article>
+
+        {/* Card 4: Dark — 15M+ */}
+        <article className="relative flex min-h-[260px] @md:min-h-[275px] flex-col justify-between overflow-hidden bg-[#08080a] p-5 @md:p-6 text-white">
+          <img
+            src={ORBIQUE_IMAGES.heroBg}
+            alt=""
+            aria-hidden
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-right opacity-35"
+          />
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-[#08080a]/90"
+          />
+
+          {/* Top Laurel Award Badges */}
+          <div className="relative z-10 -mx-3 flex items-center justify-between gap-1 pt-1">
+            {ORBIQUE_AWARD_BADGES.map((badge) => (
+              <div
+                key={badge.title}
+                className="relative flex h-16 w-[32%] flex-col items-center justify-center text-center text-white/80"
+              >
+                <svg
+                  viewBox="0 0 80 64"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.35"
+                  className="pointer-events-none absolute inset-0 h-full w-full opacity-55"
+                  aria-hidden
+                >
+                  <path d="M18 50C9 42 8 24 18 14M62 50C71 42 72 24 62 14" strokeLinecap="round" />
+                  <path d="M23 54C16 49 14 40 16 32M57 54C64 49 66 40 64 32" strokeLinecap="round" strokeDasharray="2 3" />
+                </svg>
+                <span className="text-[6px] tracking-[0.16em] text-white/60">
+                  {badge.top}
+                </span>
+                <span className="mt-0.5 text-[8px] font-semibold tracking-[0.06em] text-white">
+                  {badge.title}
+                </span>
+                <span className="mt-0.5 text-[6px] tracking-[0.12em] text-white/60">
+                  {badge.sub}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          <div className="relative z-10 mt-8">
+            <div
+              className={cn(
+                "text-[34px] @md:text-[38px] font-medium leading-none tracking-[-0.03em] text-white",
+                plusJakartaSans.className,
+              )}
+            >
+              <OrbiqueCountUp target={20} suffix="M+" />
+            </div>
+            <p className="mt-3 text-[10.5px] @md:text-[11px] leading-[1.45] text-white/60">
+              Organic views driven
+              <br />
+              across client campaigns.
+            </p>
+          </div>
+        </article>
+      </div>
     </section>
   );
 }
