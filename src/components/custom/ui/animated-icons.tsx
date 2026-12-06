@@ -880,6 +880,27 @@ export const VolumeXIcon = defineIcon("VolumeX", "pulse", [
   ["path", {"d":"m16.5 9.5 5 5"}],
 ]);
 
+export const WebhookIcon = defineIcon("Webhook", "wiggle", [
+  ["path", {"d":"M18 16.98h-5.99c-1.1 0-1.95.94-2.48 1.9A4 4 0 0 1 2 17c.01-.7.2-1.4.57-2"}],
+  ["path", {"d":"m6 17 3.13-5.78c.53-.97.1-2.18-.5-3.1a4 4 0 1 1 6.89-4.06"}],
+  ["path", {"d":"m12 6 3.13 5.73C15.66 12.7 16.9 13 18 13a4 4 0 0 1 0 8"}],
+]);
+
+export const ApertureIcon = defineIcon("Aperture", "spinSlow", [
+  ["circle", {"cx":"12","cy":"12","r":"10"}],
+  ["path", {"d":"m14.31 8 5.74 9.94"}],
+  ["path", {"d":"M9.69 8h11.48"}],
+  ["path", {"d":"m7.38 12 5.74-9.94"}],
+  ["path", {"d":"M9.69 16 3.95 6.06"}],
+  ["path", {"d":"M14.31 16H2.83"}],
+  ["path", {"d":"m16.62 12-5.74 9.94"}],
+]);
+
+export const CameraIcon = defineIcon("Camera", "pop", [
+  ["path", {"d":"M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"}],
+  ["circle", {"cx":"12","cy":"13","r":"3"}],
+]);
+
 export const WandSparklesIcon = defineIcon("WandSparkles", "pop", [
   ["path", {"d":"m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72"}],
   ["path", {"d":"m14 7 3 3"}],

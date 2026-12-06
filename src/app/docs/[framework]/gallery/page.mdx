@@ -8,7 +8,7 @@ import { extractMotionCode } from "@/lib/code";
 
 # Shadcn Gallery
 
-A media gallery with six interactive layouts, from 3D orbit rings and video spheres to a moving bento grid.
+A media gallery with five interactive layouts, from 3D orbit rings and video spheres to a circular reel dial.
 
 {/* The snippets below pass next/link so links route client-side in Next.js. The React tab is the same file without it: the component's default <a> needs no import. */}
 
@@ -49,73 +49,6 @@ export default function OrbitGalleryExample() {
       variant="orbit-gallery"
       images={IMAGES}
       duration={36}
-    />
-  );
-}
-`;
-
-export const bentoUsage = `"use client";
-
-import { Gallery } from "@/components/custom/blocks/GalleryBlock";
-
-const BENTO_ITEMS = [
-  {
-    id: "alpine-horizons",
-    title: "Alpine Horizons",
-    description: "Granite monoliths rising above early morning valley fog",
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146210/photo-1506744038136-46273834b3fb-1790146212208.jpg",
-  },
-  {
-    id: "emerald-canopy",
-    title: "Emerald Canopy",
-    description: "Sunlit trails winding through ancient coastal redwood forests",
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790145141/photo-1448375240586-882707db888b-1790145143491.jpg",
-  },
-  {
-    id: "whispering-peaks",
-    title: "Whispering Peaks",
-    description: "Layers of mountain silhouettes veiled in twilight atmospheric mist",
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg",
-  },
-  {
-    id: "sunbeam-sanctuary",
-    title: "Sunbeam Sanctuary",
-    description: "Golden rays breaking through tall evergreens after summer rain",
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146211/photo-1441974231531-c6227db76b6e-1790146212212.jpg",
-  },
-  {
-    id: "verdant-valleys",
-    title: "Verdant Valleys",
-    description: "Rolling emerald highlands sweeping toward dramatic skies",
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146210/photo-1472214103451-9374bd1c798e-1790146212205.jpg",
-  },
-  {
-    id: "glacial-waters",
-    title: "Glacial Reflections",
-    description: "Mirror-still alpine lake echoing snow-dusted jagged ridge lines",
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146210/photo-1501785888041-af3ef285b470-1790146212207.jpg",
-  },
-  {
-    id: "untamed-wilds",
-    title: "Untamed Wilds",
-    description: "Untouched wilderness under vibrant open skies",
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146209/photo-1469474968028-56623f02e42e-1790146212205.jpg",
-  },
-  {
-    id: "golden-ridge",
-    title: "Golden Ridge",
-    description: "Late sunset warmth illuminating steep rocky summits",
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790145140/photo-1426604966848-d7adac402bff-1790145143490.jpg",
-  },
-];
-
-export default function MovingBentoExample() {
-  return (
-    <Gallery
-      variant="moving-bento"
-      items={BENTO_ITEMS}
-      swapInterval={3000}
-      gap={12}
     />
   );
 }
@@ -518,29 +451,6 @@ export default function VideoSphereGalleryExample() {
       code: extractMotionCode("src/components/custom/blocks/GalleryBlock.tsx"),
     },
     {
-      title: "Moving Bento",
-      description: "A self-rearranging image bento with a dominant centre slot. Hovering holds the items still; clicking one brings it to the hero slot.",
-      propNotes: [
-        {
-          prop: "variant",
-          value: '"moving-bento"',
-          effect: "switches to the moving bento.",
-        },
-        {
-          prop: "items",
-          effect: "are the cards, as `{ id, title, description, image }`.",
-        },
-        {
-          prop: "swapInterval",
-          value: "3000",
-          effect: "is the milliseconds between automatic swaps.",
-        },
-      ],
-      props: { variant: "moving-bento" },
-      usage: nextAndReact(bentoUsage),
-      code: extractMotionCode("src/components/custom/blocks/GalleryBlock.tsx"),
-    },
-    {
       title: "Circular Reel",
       description: "A scroll-driven circular dial: each item sits on a segmented ring that turns with scroll and idles in a slow passive rotation.",
       propNotes: [
@@ -632,7 +542,7 @@ export default function VideoSphereGalleryExample() {
 
 ## About Shadcn Gallery
 
-**What it is.** **Shadcn Gallery** (`Gallery`) is a multi-mode media showcase offering six 3D and interactive layouts: `orbit-gallery`, `moving-bento`, `circular-reel`, `pill-carousel`, `arc-carousel`, and `video-sphere`.
+**What it is.** **Shadcn Gallery** (`Gallery`) is a multi-mode media showcase offering five 3D and interactive layouts: `orbit-gallery`, `circular-reel`, `pill-carousel`, `arc-carousel`, and `video-sphere`.
 
 **How it is built.** Each mode renders from dedicated item props (`images`, `items`, `reelItems`, `pillItems`, `arcItems`, `sphereItems`) with drag momentum, hover pause, optional `link` navigation on pill and arc cards, and a video popup modal on the sphere. The default build uses GSAP; `gallery-motion` is the same API on Motion.
 
@@ -654,7 +564,7 @@ export default function VideoSphereGalleryExample() {
 
 **Agent notes**
 
-- `Gallery` switches layout via `variant`: `"orbit-gallery" | "moving-bento" | "circular-reel" | "pill-carousel" | "arc-carousel" | "video-sphere"`.
+- `Gallery` switches layout via `variant`: `"orbit-gallery" | "circular-reel" | "pill-carousel" | "arc-carousel" | "video-sphere"`.
 - `variant` defaults to `"orbit"`; `"orbit-gallery"`, `"arc-carousel-gallery"` and `"video-sphere-gallery"` are accepted aliases.
 - There is no `linkComponent` prop. Pill and arc items open their `link` string with `window.open` or `window.location`, so a router `Link` is not used.
 - Install `gallery` (GSAP) or `gallery-motion` (Motion), not both.
@@ -677,9 +587,9 @@ export default function VideoSphereGalleryExample() {
     <tbody>
       <tr>
         <td><code>variant</code></td>
-        <td><code>"orbit" | "orbit-gallery" | "moving-bento" | "circular-reel" | "pill-carousel" | "arc-carousel" | "arc-carousel-gallery" | "video-sphere" | "video-sphere-gallery"</code></td>
+        <td><code>"orbit" | "orbit-gallery" | "circular-reel" | "pill-carousel" | "arc-carousel" | "arc-carousel-gallery" | "video-sphere" | "video-sphere-gallery"</code></td>
         <td><code>"orbit"</code></td>
-        <td>Selects the revolving 3D circular photo orbit ring, 3D video sphere gallery, moving bento, circular reel dial spinner, 3D pill carousel, or 3D curved arc carousel gallery.</td>
+        <td>Selects the revolving 3D circular photo orbit ring, 3D video sphere gallery, circular reel dial spinner, 3D pill carousel, or 3D curved arc carousel gallery.</td>
       </tr>
       <tr>
         <td><code>images</code></td>
@@ -694,22 +604,10 @@ export default function VideoSphereGalleryExample() {
         <td>Seconds per revolution on the orbit ring.</td>
       </tr>
       <tr>
-        <td><code>items</code></td>
-        <td><code>MovingBentoItem[]</code></td>
-        <td>8 landscapes</td>
-        <td>The cards ({`{ id, title, description?, image }`}) for the <code>"moving-bento"</code> variant.</td>
-      </tr>
-      <tr>
-        <td><code>swapInterval</code></td>
-        <td><code>number</code></td>
-        <td><code>3000</code></td>
-        <td>Milliseconds between automatic card swaps in the moving bento.</td>
-      </tr>
-      <tr>
         <td><code>gap</code></td>
         <td><code>number</code></td>
         <td><code>12</code></td>
-        <td>Gap in pixels between bento grid cards.</td>
+        <td>Gap in pixels between cards in the arc carousel.</td>
       </tr>
       <tr>
         <td><code>autoPlay</code></td>
@@ -904,7 +802,7 @@ export default function VideoSphereGalleryExample() {
 
 ## Which Gallery variant should I use for my content?
 
-Set `variant` to `"orbit"` for a ring of photos, `"moving-bento"` for a self-rearranging grid, `"circular-reel"` for a scroll dial, `"pill-carousel"`, `"arc-carousel"`, or `"video-sphere"`. Each variant reads its own item prop, such as `images`, `items`, `reelItems`, `pillItems`, `arcItems` or `sphereItems`.
+Set `variant` to `"orbit"` for a ring of photos, `"circular-reel"` for a scroll dial, `"pill-carousel"`, `"arc-carousel"`, or `"video-sphere"`. Each variant reads its own item prop, such as `images`, `reelItems`, `pillItems`, `arcItems` or `sphereItems`.
 
 ## Can the Gallery video sphere mix images and videos?
 
@@ -916,7 +814,7 @@ Add a `link` string to a `pillItems` or `arcItems` entry. Clicking the card open
 
 ## How do I stop the Gallery from moving on its own?
 
-Set `autoPlay={false}` for the bento, reel, pill, arc and sphere variants. The pill carousel also has `autoSlide` and `autoPlayInterval`. The orbit ring is a CSS animation timed by `duration`, so it keeps turning, and it pauses on hover and under `prefers-reduced-motion`.
+Set `autoPlay={false}` for the reel, pill, arc and sphere variants. The pill carousel also has `autoSlide` and `autoPlayInterval`. The orbit ring is a CSS animation timed by `duration`, so it keeps turning, and it pauses on hover and under `prefers-reduced-motion`.
 
 ## Can I use the keyboard with Gallery, and does it need Next.js?
 
