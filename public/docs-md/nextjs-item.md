@@ -1,12 +1,12 @@
 ---
 title: "Shadcn Item"
-description: "Shadcn Item. A structured content row and card layout (`ItemBlock`) with `title`, optional `media`."
+description: "Shadcn Item. Compose rows and tiles from `ItemMedia`, `ItemContent`, `ItemMeta` and `ItemActions`."
 url: https://avaraui.com/docs/nextjs/item
 ---
 
 # Shadcn Item
 
-A structured content row and card layout (`ItemBlock`) with `title`, optional `media`, `description` and `actions` slots in four variants: `default`, `compact`, `bordered` and `card`.
+Compose rows and tiles from `ItemMedia`, `ItemContent`, `ItemMeta` and `ItemActions`: member lists, settings, integrations and plan pickers with a gliding hover pill.
 
 ## Installation
 
@@ -23,152 +23,326 @@ npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
 npx shadcn@latest add @avara-ui/item
 ```
 
-## Item
+## List
 
-- Pass `title` plus an optional `description`, and a `media` slot on the leading edge.
+People rows with a face, a presence dot, a note and a round action, lifted on one soft tray.
+
+- Wrap rows in `ItemGroup` so interactive rows share one hover pill that glides to the row under the pointer.
 
 ```tsx
-import { ItemBlock } from "@/components/custom/blocks/ItemBlock";
-import { Settings } from "lucide-react";
+import {
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemDescription,
+  ItemGroup,
+  ItemGroupLabel,
+  ItemMedia,
+  ItemMeta,
+  ItemTitle,
+} from "@/components/custom/blocks/ItemBlock";
+import { MessageSquareIcon } from "@/components/custom/ui/animated-icons";
 
-export default function SettingsRow() {
+const people = [
+  { name: "Ana Watson", role: "Design lead", seen: "Now", status: "online", src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,h_120,c_fill/v1790145139/pexels-photo-1036623-1790145143487.jpg" },
+  { name: "Tom Hardy", role: "Engineering", seen: "12m", status: "away", src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,h_120,c_fill/v1790145142/pexels-photo-2043590-1790145143488.jpg" },
+  { name: "Mara Jade", role: "Operations", seen: "1h", status: "online", src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,h_120,c_fill/v1790145139/pexels-photo-1587009-1790145143488.jpg" },
+  { name: "Leo Silva", role: "Finance", seen: "Yesterday", status: undefined, src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,h_120,c_fill/v1790145139/pexels-photo-3775534-1790145143488.jpg" },
+] as const;
+
+export default function TeamList() {
   return (
-    <ItemBlock
-      variant="default"
-      title="System Configuration"
-      description="Manage your environment variables, build settings, and deployment hooks for this specific project instance."
-      media={
-        <div className="w-10 h-10 flex items-center justify-center bg-primary/10 text-primary rounded-full">
-          <Settings className="w-5 h-5" />
-        </div>
-      }
-    />
+    <ItemGroup>
+      <ItemGroupLabel>Team · 4</ItemGroupLabel>
+      {people.map((person) => (
+        <Item key={person.name} onClick={() => {}}>
+          <ItemMedia variant="avatar" src={person.src} name={person.name} status={person.status} />
+          <ItemContent>
+            <ItemTitle>{person.name}</ItemTitle>
+            <ItemDescription>{person.role}</ItemDescription>
+          </ItemContent>
+          <ItemMeta>{person.seen}</ItemMeta>
+          <ItemActions>
+            <button
+              type="button"
+              aria-label={`Message ${person.name}`}
+              className="grid size-8 place-items-center rounded-full bg-[#F7F7F6] text-foreground transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#EFEFED] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring dark:bg-background/50 dark:hover:bg-background/70"
+            >
+              <MessageSquareIcon className="size-4" />
+            </button>
+          </ItemActions>
+        </Item>
+      ))}
+    </ItemGroup>
   );
 }
 ```
 
-## Card
+## Settings
 
-- Set `variant="card"` to stack the slots vertically and pin `actions` to the bottom instead of the side.
+Icon rows that behave like links, with a trailing value and a chevron that nudges on hover.
+
+- Pass `onClick` or `href` and the whole row becomes one button or link, with no nested interactive elements.
 
 ```tsx
-import { ItemBlock } from "@/components/custom/blocks/ItemBlock";
-import { Settings } from "lucide-react";
+import {
+  Item,
+  ItemContent,
+  ItemDescription,
+  ItemGroup,
+  ItemMedia,
+  ItemMeta,
+  ItemTitle,
+} from "@/components/custom/blocks/ItemBlock";
+import { BellIcon, ChevronRightIcon, CreditCardIcon, LockIcon, UsersIcon } from "@/components/custom/ui/animated-icons";
 
-export default function FeatureCard() {
+const rows = [
+  { icon: BellIcon, title: "Notifications", description: "Push, email and weekly digests", meta: "On" },
+  { icon: LockIcon, title: "Security", description: "Passkeys and two-step sign-in", meta: "Strong" },
+  { icon: CreditCardIcon, title: "Billing", description: "Plan, invoices and payment method", meta: "Pro" },
+  { icon: UsersIcon, title: "Members", description: "Roles, invites and access", meta: "12" },
+];
+
+export default function SettingsList() {
   return (
-    // "card" stacks the slots vertically and pins actions to the bottom —
-    // drop it straight into a grid.
-    <ItemBlock
-      variant="card"
-      title="System Configuration"
-      description="Manage your environment variables, build settings, and deployment hooks for this specific project instance."
-      media={
-        <div className="w-14 h-14 flex items-center justify-center bg-primary/10 text-primary rounded-full">
-          <Settings className="w-7 h-7" />
-        </div>
-      }
-      actions={
-        <button className="ml-auto px-4 py-1.5 bg-primary text-primary-foreground text-sm font-medium rounded-lg">
-          Configure
-        </button>
-      }
-    />
+    <ItemGroup>
+      {rows.map(({ icon: Icon, title, description, meta }) => (
+        <Item key={title} onClick={() => {}}>
+          <ItemMedia>
+            <Icon />
+          </ItemMedia>
+          <ItemContent>
+            <ItemTitle>{title}</ItemTitle>
+            <ItemDescription>{description}</ItemDescription>
+          </ItemContent>
+          <ItemMeta className="flex items-center gap-1">
+            {meta}
+            <ChevronRightIcon className="size-4" />
+          </ItemMeta>
+        </Item>
+      ))}
+    </ItemGroup>
+  );
+}
+```
+
+## Cards
+
+Stacked tiles with a pinned action, ready for a responsive grid.
+
+- Set `orientation="vertical"` with `variant="card"` to stack media, text and actions into a lit tile.
+
+```tsx
+import {
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemDescription,
+  ItemMedia,
+  ItemTitle,
+} from "@/components/custom/blocks/ItemBlock";
+import { DatabaseIcon, GitBranchIcon, MailIcon, WebhookIcon } from "@/components/custom/ui/animated-icons";
+
+const apps = [
+  { icon: GitBranchIcon, title: "Git sync", description: "Open a pull request for every change you publish." },
+  { icon: WebhookIcon, title: "Webhooks", description: "Send events to any endpoint the moment they happen." },
+  { icon: DatabaseIcon, title: "Warehouse", description: "Stream usage into your own tables, hourly." },
+  { icon: MailIcon, title: "Email digest", description: "A calm summary of the week in your inbox." },
+];
+
+export default function IntegrationCards() {
+  return (
+    <div className="grid gap-3 sm:grid-cols-2">
+      {apps.map(({ icon: Icon, title, description }) => (
+        <Item key={title} variant="card" orientation="vertical">
+          <ItemMedia>
+            <Icon />
+          </ItemMedia>
+          <ItemContent>
+            <ItemTitle>{title}</ItemTitle>
+            <ItemDescription>{description}</ItemDescription>
+          </ItemContent>
+          <ItemActions>
+            <button
+              type="button"
+              className="h-9 flex-1 rounded-full bg-[#F7F7F6] px-4 text-sm font-medium text-foreground transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#EFEFED] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring dark:bg-background/50 dark:hover:bg-background/70"
+            >
+              Connect
+            </button>
+          </ItemActions>
+        </Item>
+      ))}
+    </div>
+  );
+}
+```
+
+## Choices
+
+Selectable well rows, such as a plan picker.
+
+- Use `variant="well"` with `selected` for soft gray rows where the current choice lifts to a white card.
+
+```tsx
+import { useState } from "react";
+import {
+  Item,
+  ItemContent,
+  ItemDescription,
+  ItemGroup,
+  ItemMedia,
+  ItemMeta,
+  ItemTitle,
+} from "@/components/custom/blocks/ItemBlock";
+import { CheckIcon, SproutIcon, UsersIcon, ZapIcon } from "@/components/custom/ui/animated-icons";
+
+const plans = [
+  { id: "free", icon: SproutIcon, title: "Starter", description: "For side projects and trying things out.", price: "$0" },
+  { id: "pro", icon: ZapIcon, title: "Pro", description: "Unlimited projects and priority support.", price: "$12" },
+  { id: "team", icon: UsersIcon, title: "Team", description: "Shared workspaces, roles and audit logs.", price: "$29" },
+];
+
+export default function PlanPicker() {
+  const [plan, setPlan] = useState("pro");
+
+  return (
+    <ItemGroup surface="none" className="gap-2">
+      {plans.map(({ id, icon: Icon, title, description, price }) => (
+        <Item key={id} variant="well" selected={plan === id} onClick={() => setPlan(id)}>
+          <ItemMedia className="bg-card group-data-[selected]/item:bg-[#F7F7F6] dark:group-data-[selected]/item:bg-background/50">
+            <Icon />
+          </ItemMedia>
+          <ItemContent>
+            <ItemTitle>{title}</ItemTitle>
+            <ItemDescription>{description}</ItemDescription>
+          </ItemContent>
+          <ItemMeta className="flex items-center gap-2 text-sm font-medium text-foreground">
+            {price}
+            <span className="grid size-4 place-items-center text-primary">
+              {plan === id && <CheckIcon animateOnMount className="size-4" />}
+            </span>
+          </ItemMeta>
+        </Item>
+      ))}
+    </ItemGroup>
   );
 }
 ```
 
 ## About Shadcn Item
 
-**What it is.** `ItemBlock` is a slot-based row and card primitive (`title`, `description`, `media`, `actions`). Four `variant` values cover it: `default` and `compact` are borderless rows, `bordered` is a row inside a bordered card, and `card` stacks the slots vertically.
+**What it is.** `Item` is a small set of parts for one row or tile of a list: `ItemMedia`, `ItemContent` (with `ItemTitle` and `ItemDescription`), `ItemMeta` and `ItemActions`, grouped by `ItemGroup`. The same parts make a people list, a settings page, an integration grid or a plan picker.
 
-**How it is built.** It is one function component that renders a `div`, or a `button` when you pass `onClick`. The slots lay out with flexbox and use theme tokens (`bg-card`, `text-muted-foreground`, `border-border`), so it needs no extra dependency beyond the `cn` helper.
+**How it is built.** Plain React and Tailwind with theme tokens, plus two helpers from `@/lib/animate` that install with it: `useHoverPill` for the gliding hover highlight and `useBlurReveal` for the blur entrance, both on the Web Animations API with no animation package. Rows are borderless and lit by tone and shadow. Motion is skipped under `prefers-reduced-motion`.
 
-**When to use it.** Use `ItemBlock` for settings rows, notification feeds, user listings and simple feature cards. For multi-section cards with headers and footers, use [Card](https://avaraui.com/docs/nextjs/card).
+**When to use it.** Use it for lists of things a person scans and acts on: members, notifications, settings, files, integrations, plans. Rows read at 11 to 13 px on phones and step up from the `sm` breakpoint. For a free-form card with its own header and footer, use [Card](https://avaraui.com/docs/nextjs/card).
 
 ## For AI agents
 
 **When to use**
 
-- Horizontal list or settings rows (`default`, `compact`, `bordered`) and vertical feature cards (`card`) with `media`, `title`, `description` and `actions` slots
+- Lists of rows or tiles with media, a title, a description, a note and actions: members, settings, notifications, integrations, plan choices
 
 **When not to use**
 
-- Full multi-slot cards with headers, footers, or ecommerce badges: use [Card](https://avaraui.com/docs/nextjs/card)
+- A card with a header, footer or ecommerce badges: use [Card](https://avaraui.com/docs/nextjs/card)
+- Rows of tabular data with sortable columns: use [Data Grid](https://avaraui.com/docs/nextjs/data-grid)
 
 **Agent notes**
 
-- Named export: `import { ItemBlock } from "@/components/custom/blocks/ItemBlock"`. The `ItemVariant` and `ItemBlockProps` types are exported too.
-- `title` is the only required prop; `media`, `description` and `actions` are optional slots. Other HTML attributes are passed to the root element.
-- Passing `onClick` turns the root into a `<button type="button">`. Do not put buttons or links in `actions` of a clickable item, because that nests interactive elements.
-- `title` is truncated to one line except in the `card` variant, so pass short titles for rows.
+- Named exports from `@/components/custom/blocks/ItemBlock`: `ItemGroup`, `ItemGroupLabel`, `Item`, `ItemMedia`, `ItemContent`, `ItemTitle`, `ItemDescription`, `ItemMeta`, `ItemActions`. The old `ItemBlock` with a `title` prop no longer exists.
+- Compose the parts as children. Ask the user which look they want: a tray list, a settings list, vertical cards or selectable wells.
+- `onClick` or `href` makes the whole row the target. Put buttons only inside `ItemActions`, never inside another button.
+- Import icons from `@/components/custom/ui/animated-icons`, not `lucide-react`.
 
-**Ask before you pick.** This page has 2 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+**Ask before you pick.** This page has 4 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
 
-All 2 options as live previews: https://avaraui.com/view/item
+All 4 options as live previews: https://avaraui.com/view/item
 
-**When to use it.** A layout component for structured content with a media slot, a title, a description and actions, for notification rows, settings items, user listings and small feature cards.
+**When to use it.** A set of parts for list rows and tiles: media, title, description, a note and actions, with a gliding hover pill and a soft blur entrance.
 
 **Gotchas:**
 
-- Both are looks of the one `item` item: install it once and set `variant` from the index.
-- Whether the media, description and actions appear is controlled by props (`showMedia`, `showDescription`, `showActions`), not by choosing a different design.
+- All four are compositions of the one `item` item: install it once and arrange the parts.
+- `onClick` or `href` makes the whole row the target. Keep buttons inside `ItemActions` only.
 
-### The 2 variants
+### The 4 variants
 
-1. **Row** (`default`): A row: the media on the leading edge, then the title and description, with actions at the side.
-   - Live: https://avaraui.com/view/item/default
-   - Best for: lists such as notifications, settings and user listings
-   - Avoid if: you want a stacked tile with the actions at the bottom
-   - Traits: horizontal row, default look
+1. **List** (`list`): People or activity rows on one soft white tray, with a face, a presence dot, a note and a round action.
+   - Live: https://avaraui.com/view/item/list
+   - Best for: member lists; activity and notification feeds
+   - Avoid if: you want stacked tiles in a grid
+   - Traits: tray surface, gliding hover pill, avatar with initials fallback
    - Install: `npx shadcn@latest add @avara-ui/item`
-   - Set these props: `{"variant":"default"}`
-   - Docs: https://avaraui.com/docs/nextjs/item#item
-2. **Card** (`card`): The slots stack vertically and the actions are pinned to the bottom instead of the side.
-   - Live: https://avaraui.com/view/item/card
-   - Best for: a small feature card or tile
+   - Set these props: `{"example":"team"}`
+   - Docs: https://avaraui.com/docs/nextjs/item#list
+2. **Settings** (`settings`): Icon rows that act as links, with a trailing value and a chevron.
+   - Live: https://avaraui.com/view/item/settings
+   - Best for: settings pages; menus that lead to sub-pages
+   - Avoid if: rows carry their own buttons and nothing else
+   - Traits: whole row clickable, icon wells, trailing value
+   - Install: `npx shadcn@latest add @avara-ui/item`
+   - Set these props: `{"example":"settings"}`
+   - Docs: https://avaraui.com/docs/nextjs/item#settings
+3. **Cards** (`cards`): Vertical lit tiles with the action pinned to the bottom, ready for a grid.
+   - Live: https://avaraui.com/view/item/cards
+   - Best for: integrations; feature tiles
    - Avoid if: you want a compact list row
-   - Traits: stacked slots, actions at the bottom
+   - Traits: orientation vertical, card surface, pinned action
    - Install: `npx shadcn@latest add @avara-ui/item`
-   - Set these props: `{"variant":"card"}`
-   - Docs: https://avaraui.com/docs/nextjs/item#card
+   - Set these props: `{"example":"integrations"}`
+   - Docs: https://avaraui.com/docs/nextjs/item#cards
+4. **Choices** (`choices`): Selectable soft gray rows that mark the current choice.
+   - Live: https://avaraui.com/view/item/choices
+   - Best for: plan pickers; single choice lists
+   - Avoid if: you need a native radio group
+   - Traits: well variant, selected state, check on select
+   - Install: `npx shadcn@latest add @avara-ui/item`
+   - Set these props: `{"example":"plans"}`
+   - Docs: https://avaraui.com/docs/nextjs/item#choices
 
 ## Props Reference
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `title` | `ReactNode` | `-` | The primary title text or element displayed in the item block (required). |
-| `description` | `ReactNode` | `undefined` | Secondary description text or content displayed below the title. |
-| `media` | `ReactNode` | `undefined` | Visual media element such as an icon, avatar, or thumbnail. |
-| `actions` | `ReactNode` | `undefined` | Action elements like buttons or icons placed on the trailing edge or bottom. |
-| `variant` | `"default" \| "compact" \| "card" \| "bordered"` | `"default"` | Applies structural layout and visual styling variant. |
-| `onClick` | `() => void` | `undefined` | Optional click event handler. Transforms the container into an interactive button. |
-| `className` | `string` | `undefined` | Additional CSS class names to apply custom styles. |
+| `Item variant` | `"plain" \| "well" \| "card"` | `"plain"` | Borderless row, soft gray well or lit surface. |
+| `Item orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | Vertical stacks media, text and actions into a tile. |
+| `Item size` | `"default" \| "sm"` | `"default"` | Tighter padding and a smaller face for dense lists. |
+| `Item selected` | `boolean` | `-` | Marks the current choice and sets `aria-pressed` or `aria-current`. |
+| `Item onClick / href` | `() => void / string` | `-` | Makes the whole row a button or a link. |
+| `Item linkComponent` | `ElementType` | `"a"` | Router link used for `href`. |
+| `Item disabled` | `boolean` | `false` | Fades the row and removes its click target. |
+| `Item reveal` | `boolean` | `true` | Blurs the parts in once when the row scrolls into view. |
+| `ItemGroup surface` | `"tray" \| "none"` | `"tray"` | A soft white tray, or bare rows. |
+| `ItemMedia variant` | `"icon" \| "avatar" \| "image"` | `"icon"` | Round well for an icon, a face, or a rounded thumbnail. |
+| `ItemMedia src / name` | `string` | `-` | Avatar photo and name. Initials on a stable colour show when there is no photo. |
+| `ItemMedia status` | `"online" \| "away"` | `-` | A presence dot on the corner. |
 
 ## Works with other components
 
-- Stack `ItemBlock` rows inside [Scroll Area](https://avaraui.com/docs/nextjs/scroll-area) or [Card](https://avaraui.com/docs/nextjs/card) settings panels.
-- Place [Button](https://avaraui.com/docs/nextjs/button), [Toggle](https://avaraui.com/docs/nextjs/toggle), or [Copy Button](https://avaraui.com/docs/nextjs/copy-button) inside the `actions` slot.
+- Put a [Toggle](https://avaraui.com/docs/nextjs/toggle) or a [Button](https://avaraui.com/docs/nextjs/button) in `ItemActions` for settings and invitations.
+- Use [Avatar Stack](https://avaraui.com/docs/nextjs/avatar-stack) for a cluster of faces and `ItemMedia variant="avatar"` for one face per row.
+- Place an `ItemGroup` inside a [Scroll Area](https://avaraui.com/docs/nextjs/scroll-area) when the list is long.
 
-## How does variant="card" change ItemBlock's layout?
+## How does a whole row become clickable without nesting buttons?
 
-`variant="card"` stacks `media`, the text and `actions` vertically inside a rounded, bordered card. The `actions` row spans the full width, sits at the bottom with a top border, and the title wraps instead of truncating. The description is clamped to three lines, so the card drops into a grid.
+`onClick` or `href` adds one stretched `<button>` or link behind the row's content, named by `ItemTitle` through `aria-labelledby`. Controls in `ItemActions` sit above it, so a row can be a target and still hold its own buttons.
 
-## What is the difference between the default, compact and bordered variants?
+## Why does the hover highlight slide between rows?
 
-All three are horizontal rows. `default` has `p-4` padding and no border, `compact` uses tighter `p-2.5` padding with smaller text and a one-line description, and `bordered` adds a border, `bg-card` background and shadow. Pick `compact` for dense lists and `bordered` for stand-alone rows.
+Interactive `plain` rows inside an `ItemGroup` mark themselves with `data-pill`, and `useHoverPill` moves one shared highlight to the row under the pointer or keyboard focus. `well` and `card` rows keep their own hover step, and touch input never shows the pill.
 
-## How do I make an ItemBlock clickable?
+## How do avatars fall back when a photo is missing?
 
-Pass an `onClick` handler. `ItemBlock` then renders a `<button type="button">` instead of a `div`, adds hover styling and a `focus-visible` ring, and the `card` variant lifts slightly on hover. Without `onClick` the root stays a plain `div`, so it adds no tab stop.
+`ItemMedia variant="avatar"` shows `src` when it loads. If `src` is missing or the image errors, it shows the initials of `name` on a colour chosen from the name, so one person keeps one colour everywhere.
 
-## Can I put a button inside the actions slot of a clickable ItemBlock?
+## Does Item animate on load?
 
-Avoid it. With `onClick` set, the whole item is a `<button>`, so a `Button` in `actions` nests one button in another, which is invalid HTML. The `actions` wrapper does stop click propagation, but for rows with controls, leave `onClick` off and attach handlers to the controls.
+Yes, once. Each row and its media, text, note and actions rise out of a blur one after another when the row first scrolls into view. Pass `reveal={false}` to turn it off, and `prefers-reduced-motion` shows the end state with no animation.
 
-## Does ItemBlock truncate long titles and descriptions?
+## Why does it import icons from animated-icons?
 
-Yes, except in `card`. The title uses `truncate` and stays on one line, while the `compact` description is clamped to one line. In the `card` variant the title wraps and the description clamps at three lines. Slot content is yours, so size media to fit.
+`@/components/custom/ui/animated-icons` has the same glyphs as Lucide, and each plays a short motion when its row is hovered or focused, because `Item` marks itself as the icon's host. A plain `lucide-react` icon works too but stays still.
 
 ---
 

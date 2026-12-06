@@ -1,25 +1,20 @@
 "use client";
 
 import React from "react";
-import { ImageViewer, ImageViewerVariant, ThumbnailPosition } from "@/components/custom/blocks/ImageViewerBlock";
+import { ImageViewer, type ImageViewerVariant } from "@/components/custom/blocks/ImageViewerBlock";
 
 export default function ImageViewerDemo({
-  variant = "inner-zoom",
-  thumbnailPosition = "left",
+  variant = "gallery",
   defaultImage,
-  zoomLevel,
 }: {
   variant?: ImageViewerVariant;
-  thumbnailPosition?: ThumbnailPosition;
   defaultImage?: number;
-  zoomLevel?: number;
 }) {
   return (
-    <ImageViewer
-      variant={variant}
-      thumbnailPosition={thumbnailPosition}
-      defaultImage={defaultImage}
-      zoomLevel={zoomLevel}
-    />
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-3xl p-4 sm:p-6 md:p-8">
+        <ImageViewer variant={variant} defaultImage={defaultImage} />
+      </div>
+    </div>
   );
 }

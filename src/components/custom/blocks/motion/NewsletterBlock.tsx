@@ -184,7 +184,7 @@ function Form({
             {/* The library input, with its own box made invisible so the pill is the field. */}
             <InputBlock
               type="email"
-              variant="filled"
+              variant="bare"
               inputSize="md"
               required
               value={email}
@@ -192,7 +192,7 @@ function Form({
               placeholder={placeholder}
               aria-label="Email address"
               autoComplete="email"
-              className="min-w-0 flex-1 gap-0 [&>div>div]:h-10 [&>div>div]:rounded-full [&>div>div]:border-0 [&>div>div]:bg-transparent [&>div>div]:px-4 [&>div>div]:shadow-none [&>div>div]:focus-within:bg-transparent [&>div>div]:focus-within:ring-0 [&_input]:text-foreground [&_input]:placeholder:text-muted-foreground"
+              className="min-w-0 flex-1 [&_input]:text-foreground [&_input]:placeholder:text-muted-foreground"
             />
             <Button
               type="submit"

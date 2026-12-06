@@ -234,7 +234,6 @@
     "src/components/custom/blocks/glass-panel-context.ts",
     "src/components/custom/blocks/gsap-motion.ts",
     "src/components/custom/blocks/in-view.ts",
-    "src/components/custom/blocks/input-theme.ts",
     "src/components/custom/blocks/internal/DatePickerPanel.tsx",
     "src/components/custom/blocks/internal/date-picker-kit.tsx",
     "src/components/custom/blocks/invoice-theme.ts",

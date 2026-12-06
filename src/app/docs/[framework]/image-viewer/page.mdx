@@ -4,80 +4,27 @@ export const metadata = docsPageMetadata("image-viewer");
 
 import { ExampleShowcaseV2 as ExampleShowcase } from "@/components/site/ExampleShowcaseV2";
 import { extractCode } from "@/lib/code";
+import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 
 # Shadcn Image Viewer
 
-A collection of 4 production-ready, interactive, fully responsive E-commerce Product Image Viewer components featuring inner lens magnifying zoom, 3–10x floating zoom loupe, floating arrow carousel sliders, and active thumbnail strips.
+A photo viewer in the five layouts product and gallery pages actually ship: a main photo with hover zoom and a thumbnail rail, a magnifying lens, a swipe-first carousel, a mosaic that opens a full-screen lightbox, and an inline zoom-and-pan viewer.
 
-`ImageViewer` isolates the image presentation layer for product showcases, galleries, and e-commerce catalogs with built-in fullscreen lightbox expansion and colorway synchronization.
-
-<AgentVariants slug="image-viewer" />
+`ImageViewer` takes a list of photos and a `variant`. Every layout opens the same lightbox, with wheel, pinch and double-click zoom, drag to pan, swipe and keyboard navigation.
 
 export const viewerData = `const images = [
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516400/red-shows-1790516403807.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516403/purple-shows-1790516403806.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516399/blue-shows-1790516403806.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516397/baby-pink-shows-1790516403806.jpg",
+  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516400/red-shows-1790516403807.jpg", alt: "Crimson red running shoe" },
+  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516403/purple-shows-1790516403806.jpg", alt: "Vibrant purple running shoe" },
+  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516399/blue-shows-1790516403806.jpg", alt: "Cobalt blue running shoe" },
+  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516397/baby-pink-shows-1790516403806.jpg", alt: "Baby pink running shoe" },
 ];`;
 
-export const usageInnerZoom = `import { ImageViewer } from "@/components/custom/blocks/ImageViewerBlock";
+export const usage = (variant) => `import { ImageViewer } from "@/components/custom/blocks/ImageViewerBlock";
 
 ${viewerData}
 
-export default function InnerZoomViewerDemo() {
-  return (
-    <ImageViewer
-      variant="inner-zoom"
-      images={images}
-      badge="20% OFF"
-    />
-  );
-}`;
-
-export const usageSideZoom = `import { ImageViewer } from "@/components/custom/blocks/ImageViewerBlock";
-
-${viewerData}
-
-export default function SideZoomViewerDemo() {
-  return (
-    <ImageViewer
-      variant="side-zoom"
-      defaultImage={3}
-      images={images}
-      badge="20% OFF"
-    />
-  );
-}`;
-
-export const usageSlider = `import { ImageViewer } from "@/components/custom/blocks/ImageViewerBlock";
-
-${viewerData}
-
-export default function SliderViewerDemo() {
-  return (
-    <ImageViewer
-      variant="slider"
-      defaultImage={1}
-      images={images}
-      badge="20% OFF"
-    />
-  );
-}`;
-
-export const usageThumbnails = `import { ImageViewer } from "@/components/custom/blocks/ImageViewerBlock";
-
-${viewerData}
-
-export default function ThumbnailViewerDemo() {
-  return (
-    <ImageViewer
-      variant="thumbnails"
-      thumbnailPosition="left" // Options: "left" | "right" | "bottom"
-      defaultImage={2}
-      images={images}
-      badge="20% OFF"
-    />
-  );
+export default function Example() {
+  return <ImageViewer variant="${variant}" images={images} />;
 }`;
 
 <ExampleShowcase minHeight={380} headingLevel={2}
@@ -86,61 +33,110 @@ export default function ThumbnailViewerDemo() {
   installation={<Installation name="image-viewer" usage="below" />}
   examples={[
     {
-      title: "Inner Lens Magnifier Zoom Viewer",
+      title: "Gallery",
+      description: "The product-page standard: a main photo that zooms under the cursor, with a thumbnail rail.",
       propNotes: [
-        { lead: "Use", prop: "variant", value: '"inner-zoom"', effect: "magnifies the product image directly within the hero frame upon cursor hover (260% optical scale)." }
+        { lead: "Use", prop: "variant", value: '"gallery"', effect: "for a main photo with hover zoom, arrows, a counter and a thumbnail rail whose ring slides to the active photo." }
       ],
-      props: { variant: "inner-zoom" },
-      usage: usageInnerZoom,
+      props: { variant: "gallery" },
+      ground: "stone",
+      usage: usage("gallery"),
       code: extractCode("src/components/custom/blocks/ImageViewerBlock.tsx"),
     },
     {
-      title: "HD Side Portal Lens Zoom Viewer",
+      title: "Lens zoom",
+      description: "A magnifying glass follows the cursor over a dimmed photo, showing the area under it at full size.",
       propNotes: [
-        { lead: "Use", prop: "variant", value: '"side-zoom"', effect: "floats a 3x zoom loupe just above the hovered or touched point, with a reticle marking exactly the area it shows — it flips below when there is no room above and always stays inside the screen." },
-        { lead: "Tune", prop: "zoomLevel", value: "{6}", effect: "raises the magnification; 3–10 is the usual e-commerce range." }
+        { lead: "Use", prop: "variant", value: '"lens"', effect: "for a glass that magnifies the photo in place while the rest dims. On touch, tapping opens the lightbox with pinch zoom." },
+        { lead: "Shape", prop: "lensShape", value: '"square"', effect: "for a rounded-square glass instead of the default circle." },
+        { lead: "Tune", prop: "zoomLevel", value: "{4}", effect: "to change the magnification, from 1.5 to 6." }
       ],
-      props: { variant: "side-zoom", defaultImage: 3 },
-      usage: usageSideZoom,
+      props: { variant: "lens" },
+      ground: "stone",
+      usage: usage("lens"),
     },
     {
-      title: "Floating Arrow Slider & Dots Viewer",
+      title: "Carousel",
+      description: "Swipe-first slides that snap into place, with dots, as on a mobile product page.",
       propNotes: [
-        { lead: "Use", prop: "variant", value: '"slider"', effect: "features floating left and right chevron navigation buttons with backdrop blur, bottom dot indicators, and expandable lightbox." }
+        { lead: "Use", prop: "variant", value: '"carousel"', effect: "for native scroll-snap swiping, with arrows on hover and dots that stretch to mark the current photo." }
       ],
-      props: { variant: "slider", defaultImage: 1 },
-      usage: usageSlider,
+      props: { variant: "carousel", defaultImage: 1 },
+      ground: "stone",
+      usage: usage("carousel"),
     },
     {
-      title: "Interactive Thumbnail Strip Gallery Viewer",
+      title: "Mosaic",
+      description: "One large photo and up to four small ones; Show all photos opens the lightbox.",
       propNotes: [
-        { lead: "Use", prop: "variant", value: '"thumbnails"', effect: "displays an active thumbnail preview gallery alongside the main hero image with expandable lightbox." },
-        { lead: "Placement", prop: "thumbnailPosition", value: '"left" | "right" | "bottom"', effect: 'controls the thumbnail strip position ("left" displayed in preview; also supports "right" and "bottom").' }
+        { lead: "Use", prop: "variant", value: '"mosaic"', effect: "to show several photos at once, as on a listing page. Any tile opens the lightbox at that photo." }
       ],
-      props: { variant: "thumbnails", thumbnailPosition: "left", defaultImage: 2 },
-      usage: usageThumbnails,
+      props: { variant: "mosaic" },
+      ground: "stone",
+      usage: usage("mosaic"),
+    },
+    {
+      title: "Zoom viewer",
+      description: "An inline stage you can zoom and pan without leaving the page, over a filmstrip.",
+      propNotes: [
+        { lead: "Use", prop: "variant", value: '"viewer"', effect: "for detail inspection: drag to pan, double-click or use the toolbar to zoom, Ctrl+wheel to zoom without hijacking page scroll." }
+      ],
+      props: { variant: "viewer", defaultImage: 2 },
+      ground: "stone",
+      usage: usage("viewer"),
     },
   ]}
 />
 
 ## Features
 
-Discover the key capabilities of the `ImageViewer` component:
-
 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6 not-prose">
-  <InfoCard title="4 Dedicated Viewer Architectures">
-    <p>Includes Inner Lens Zoom, Side Portal Zoom Projection, Floating Arrow Slider, and Active Thumbnail Strip Gallery.</p>
+  <InfoCard title="Five layouts, one lightbox">
+    <p>Gallery, magnifying lens, carousel, mosaic and an inline zoom viewer, all opening the same full-screen viewer with zoom, pan and a filmstrip.</p>
   </InfoCard>
-  <InfoCard title="Integrated Lightbox Modal">
-    <p>Theme-adaptive frosted glass overlay matching Light and Dark mode with keyboard controls, chevron navigation, and thumbnail strip.</p>
+  <InfoCard title="Zoom that works everywhere">
+    <p>Hover zoom with a mouse, pinch and double-tap on touch, wheel and keyboard (+, -, 0) in the lightbox.</p>
   </InfoCard>
-  <InfoCard title="High-Definition Optical Zoom">
-    <p>Experience smooth 2.6x inner frame magnification or a 3–10x floating zoom loupe on cursor hover and touch drag.</p>
+  <InfoCard title="Swipe first">
+    <p>The carousel uses native scroll-snap, and the lightbox swipes between photos on touch.</p>
   </InfoCard>
-  <InfoCard title="100% Mobile Responsive">
-    <p>Fluid aspect ratio framing and touch-friendly controls tested across mobile phones, tablets, and desktop displays.</p>
+  <InfoCard title="Accessible">
+    <p>Focus moves into the lightbox and back, Escape closes it, and every control has a label and a visible focus ring.</p>
   </InfoCard>
 </div>
+
+## About Shadcn Image Viewer
+
+**What it is.** A photo viewer for React with five layouts of one component: a hover-zoom gallery with a thumbnail rail, a magnifying lens, a swipe carousel, a mosaic and an inline zoom-and-pan stage. Pass `images` and a `variant`, and every layout opens the same full-screen lightbox.
+
+**How it is built.** It needs no animation library: motion is CSS transitions plus the shared `blurIn` helper, the carousel uses native scroll-snap, and the arrows and controls come from the `ui-animated-icons` item. It imports nothing from `next/*`, renders plain `<img>` tags, and reads your shadcn theme tokens. Transitions are skipped when `prefers-reduced-motion` is on.
+
+**When to use it.** Reach for it on product pages and galleries where shoppers need to inspect detail. Use `gallery` or `lens` for desktop-first pages, `carousel` where most visitors are on phones, `mosaic` for a dense photo grid and `viewer` when zoom and pan should be on the page itself.
+
+## For AI agents
+
+<AgentBrief name="image-viewer">
+
+**When to use**
+
+- Product pages and galleries where visitors need to inspect photo detail
+- Hover zoom, a magnifying lens, a swipe carousel, a mosaic or an inline zoom-and-pan stage, chosen with `variant`
+- A full-screen lightbox with wheel, pinch and double-click zoom, drag to pan and keyboard navigation
+
+**When not to use**
+
+- A decorative showcase of many images rather than one item's photos: use <DocLink to="gallery">Gallery</DocLink>
+- Slides that carry captions or calls to action, not only photos: use <DocLink to="carousel">Carousel</DocLink>
+
+**Agent notes**
+
+- Import named exports `{ ImageViewer, type ImageViewerImage }` from `@/components/custom/blocks/ImageViewerBlock`.
+- `images` takes URLs or `{ src, alt }` objects; give each photo an `alt`.
+- All five looks are one `image-viewer` item: install it once and set `variant`. Ask the user which look they want before choosing.
+- `zoomLevel` (1.5 to 6) and `lensShape` apply to `variant="lens"` only. Serve photos large enough to stay sharp at that level.
+- No GSAP or Motion dependency is needed; animation is CSS plus the shared `blurIn` helper.
+
+</AgentBrief>
 
 ## Props Reference
 
@@ -157,74 +153,85 @@ Discover the key capabilities of the `ImageViewer` component:
     <tbody>
       <tr>
         <td><code>variant</code></td>
-        <td><code>"inner-zoom" | "side-zoom" | "slider" | "thumbnails"</code></td>
-        <td><code>"inner-zoom"</code></td>
-        <td>Selects the image viewing architecture.</td>
+        <td><code>"gallery" | "lens" | "carousel" | "mosaic" | "viewer"</code></td>
+        <td><code>"gallery"</code></td>
+        <td>Layout of the viewer.</td>
       </tr>
       <tr>
-        <td><code>thumbnailPosition</code></td>
-        <td><code>"left" | "right" | "bottom"</code></td>
-        <td><code>"left"</code></td>
-        <td>Position of the thumbnail preview strip when using <code>variant="thumbnails"</code>. Supports vertical <code>"left"</code>, vertical <code>"right"</code>, and horizontal <code>"bottom"</code>.</td>
+        <td><code>images</code></td>
+        <td><code>(string | {"{ src: string; alt?: string }"})[]</code></td>
+        <td>four sample photos</td>
+        <td>The photos to show. Pass objects to give each an <code>alt</code>.</td>
       </tr>
       <tr>
         <td><code>defaultImage</code></td>
         <td><code>number</code></td>
-        <td><code>3</code> (side-zoom) / <code>1</code> (slider) / <code>2</code> (thumbnails) / <code>0</code> (others)</td>
-        <td>Initial active image index (0-indexed). Defaults to index 3 (4th image) for <code>side-zoom</code>, index 1 (2nd image) for <code>slider</code>, and index 2 (3rd image) for <code>thumbnails</code>.</td>
-      </tr>
-      <tr>
-        <td><code>images</code></td>
-        <td><code>string[]</code></td>
-        <td><code>DEFAULT_IMAGES</code></td>
-        <td>Array of product or gallery image URLs to display.</td>
-      </tr>
-      <tr>
-        <td><code>colors</code></td>
-        <td><code>ImageViewerColor[]</code></td>
-        <td><code>DEFAULT_COLORS</code></td>
-        <td>Optional colorways, one per image. Colorway <code>i</code>'s <code>bgClass</code> tints the frame and thumbnail behind image <code>i</code>.</td>
-      </tr>
-      <tr>
-        <td><code>badge</code></td>
-        <td><code>string</code></td>
-        <td><code>"20% OFF"</code></td>
-        <td>Text displayed inside the top-left floating promo chip badge.</td>
-      </tr>
-      <tr>
-        <td><code>showWishlist</code></td>
-        <td><code>boolean</code></td>
-        <td><code>true</code></td>
-        <td>Toggles the floating top-right heart wishlist button.</td>
+        <td><code>0</code></td>
+        <td>Index of the photo shown first.</td>
       </tr>
       <tr>
         <td><code>enableLightbox</code></td>
         <td><code>boolean</code></td>
         <td><code>true</code></td>
-        <td>Whether clicking the hero image triggers the fullscreen modal lightbox (active in <code>slider</code> and <code>thumbnails</code>).</td>
+        <td>Whether a photo opens the full-screen lightbox.</td>
       </tr>
       <tr>
         <td><code>zoomLevel</code></td>
         <td><code>number</code></td>
-        <td><code>3</code></td>
-        <td>Magnification of the <code>side-zoom</code> loupe over the image as it appears in the frame; 3–10 is the usual e-commerce range. The reticle shrinks to match. Serve images large enough to stay sharp at it — roughly the frame width × 1.4 × <code>zoomLevel</code>.</td>
+        <td><code>2.5</code></td>
+        <td>Magnification of the <code>lens</code> variant's glass, from 1.5 to 6. Serve photos large enough to stay sharp at it.</td>
+      </tr>
+      <tr>
+        <td><code>lensShape</code></td>
+        <td><code>"circle" | "square"</code></td>
+        <td><code>"circle"</code></td>
+        <td>Shape of the <code>lens</code> variant's magnifying glass.</td>
       </tr>
       <tr>
         <td><code>onImageChange</code></td>
         <td><code>(index: number) =&gt; void</code></td>
         <td><code>undefined</code></td>
-        <td>Callback triggered whenever the user switches the active image.</td>
+        <td>Called whenever the shown photo changes.</td>
       </tr>
       <tr>
         <td><code>className</code></td>
         <td><code>string</code></td>
         <td><code>undefined</code></td>
-        <td>Additional Tailwind CSS classes applied to the root container.</td>
+        <td>Classes for the root element, which is <code>max-w-2xl</code> and centred by default.</td>
       </tr>
     </tbody>
   </table>
 </div>
 
-import { DocsJsonLd } from "@/components/seo/DocsJsonLd";
+## Works with other components
+
+- Use <DocLink to="product-details">Product Details</DocLink> when the photos belong on a full product page with price, options and a buy button.
+- Use <DocLink to="gallery">Gallery</DocLink> for a decorative showcase of many images instead of one item's photos.
+- Use <DocLink to="carousel">Carousel</DocLink> when slides carry more than a photo, such as captions or calls to action.
+
+## How do I turn off the full-screen lightbox?
+
+Pass `enableLightbox={false}`. Photos stay on the page and no longer open the zoom viewer on click or tap.
+
+## How do I change the lens magnification?
+
+Set `zoomLevel` between `1.5` and `6` (default `2.5`) and `lensShape` to `"circle"` or `"square"`. Both apply to the `lens` variant only, and the photo must be large enough to stay sharp at the level you choose.
+
+## How do I know which photo is showing?
+
+`onImageChange` is called with the new index whenever the shown photo changes, and `defaultImage` sets the index shown first (0-indexed). Photos can be plain URLs or `{ src, alt }` objects; give each an `alt` so screen readers can describe it.
+
+## How does zoom work on touch and keyboard?
+
+In the lightbox, the wheel, pinch and double-click zoom, drag pans and the arrow keys move between photos. The zoom buttons and the `+`, `-` and `0` keys also work, so no gesture is required.
+
+## Is the image viewer accessible?
+
+Yes. The lightbox is a modal dialog that traps `Tab`, closes on `Escape` and returns focus to the photo that opened it. Every control has an `aria-label`, the active photo is marked with `aria-current`, and the transitions are disabled under `prefers-reduced-motion`.
+
+## Can I use it without Next.js?
+
+Yes. `ImageViewer` imports nothing from `next/*` and uses plain `<img>` elements, so it works in Vite and any other React setup. The lightbox mounts in a portal on `document.body`.
 
 <DocsJsonLd slug="image-viewer" />
+<FaqJsonLd slug="image-viewer" />

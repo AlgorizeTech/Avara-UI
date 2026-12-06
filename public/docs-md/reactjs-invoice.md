@@ -1,14 +1,12 @@
 ---
-title: "Shadcn Invoice Dashboard"
-description: "Shadcn Invoice Dashboard. A complete, fully functional, and editable Invoice dashboard component featuring 5 distinct design variants."
+title: "Shadcn Invoice"
+description: "An editable invoice sheet in three designs, with blur-in arrival, a sliding Preview / Edit switch, print and download. Free shadcn/ui Invoice component."
 url: https://avaraui.com/docs/nextjs/invoice
 ---
 
-# Shadcn Invoice Dashboard
+# Shadcn Invoice
 
-A complete, fully functional, and editable Invoice dashboard component featuring 5 distinct design variants: Default, Asymmetric Split, Modern Geometric, Corporate Executive, and Neo-Brutalist.
-
-The component is fully encapsulated — hand it an `invoiceData` object and it owns the rest. Click **Edit** in the sidebar or top toolbar of any preview to add items, change quantities and download the resulting JSON.
+An editable invoice sheet in three designs, with blur-in arrival, a sliding Preview / Edit switch, print and download.
 
 ## Installation
 
@@ -25,12 +23,12 @@ npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
 npx shadcn@latest add @avara-ui/invoice
 ```
 
-## Default Dashboard Invoice
+## Default
 
-Editing, totals, printing and JSON export are all handled internally.
+A soft tray with the amount due up front, wells for the parties and a bank transfer card with copy.
 
-- Pass one `invoiceData` object holding the dates, addresses, billing details, line items, totals and notes.
-- `color` themes the primary buttons, focus rings and heart icon.
+- Pass one `invoiceData` object with the dates, parties, line items and totals.
+- `color` themes the total bar and the logo chip.
 
 ```tsx
 import Invoice, { type InvoiceData } from "@/components/custom/blocks/Invoice";
@@ -39,42 +37,81 @@ const invoiceData: InvoiceData = {
   invoiceNumber: "#4987",
   dateIssued: "13 Mar 2026",
   dateDue: "23 Mar 2026",
+  status: "due",
+  companyName: "Avara UI",
+  tagline: "Crafting next-gen interfaces where code meets design.",
   invoiceTo: {
     name: "Jordan Stevenson",
     company: "Hall-Robbins PLC",
-    address: "7777 Mendez Plains",
-    phone: "(616) 865-4180",
-    email: "don85@johnson.com",
+    description: "Design systems and accessible React component architecture for the Hall-Robbins product suite.",
+    phone: "+1 (616) 865-4180",
+    email: "jordan@hall-robbins.com",
+    address: "7777 Mendez Plains, Brooklyn, CA 91905",
+  },
+  invoiceFrom: {
+    name: "Tommy Shelby",
+    company: "Operations Director",
   },
   billTo: {
-    totalDue: "$12,110.55",
     bankName: "American Bank",
-    country: "United States",
     iban: "ETD95476213874685",
     swift: "BR91905",
   },
+  paymentMethod: {
+    accountNo: "1234 5678 910",
+    accountName: "Avara UI Ltd.",
+    branchName: "Brooklyn Main",
+  },
   items: [
     {
-      item: "Premium Branding Package",
-      description: "Branding & Promotion",
-      hours: 48,
+      item: "Design system architecture",
+      description: "Tokenized component library and theme presets",
+      unitPrice: "$1,200.00",
       qty: 1,
-      total: "$32",
+      total: "$1,200.00",
     },
     {
-      item: "Web Design",
-      description: "Web designing package",
-      hours: 46,
+      item: "Dashboard blocks",
+      description: "Responsive layouts, charts and forms",
+      unitPrice: "$850.00",
+      qty: 2,
+      total: "$1,700.00",
+    },
+    {
+      item: "Motion and micro-interactions",
+      description: "Blur reveals, sliding pills and scroll timelines",
+      unitPrice: "$650.00",
       qty: 1,
-      total: "$24",
+      total: "$650.00",
+    },
+    {
+      item: "Accessibility audit",
+      description: "WCAG contrast, keyboard paths and dark mode QA",
+      unitPrice: "$400.00",
+      qty: 1,
+      total: "$400.00",
     },
   ],
-  subtotal: "$1800",
-  discount: "$28",
-  tax: "21%",
-  grandTotal: "$1690",
+  subtotal: "$3,950.00",
+  discount: "-$200.00",
+  tax: "$500.00",
+  grandTotal: "$4,250.00",
   salesPerson: "Tommy Shelby",
-  note: "Note: It was a pleasure working with you and your team. We hope you will keep us in mind for future freelance projects. Thank You!",
+  note: "Thank you for the opportunity. We would love to work with you again.",
+  terms: [
+    "Payment is due within 30 days of issue by bank transfer or card.",
+    "Delivered source files include a perpetual commercial licence.",
+  ],
+  signatory: {
+    name: "Tommy Shelby",
+    title: "Operations Director",
+  },
+  companyContact: {
+    phone: "+1 (123) 456 7891",
+    email: "billing@avaraui.com",
+    website: "avaraui.com",
+    address: "450 South Brand, Brooklyn, CA 91905",
+  },
 };
 
 export default function InvoicePage() {
@@ -82,75 +119,93 @@ export default function InvoicePage() {
 }
 ```
 
-## Variations
+## Asymmetric split
 
-## Installation
+A dark inset panel holds the client, payment and contact details beside a light document.
 
-Add the component by URL — no setup needed:
-
-```bash
-npx shadcn@latest add https://avaraui.com/r/invoice.json
-```
-
-Or register the @avara-ui registry once per project and add it by name:
-
-```bash
-npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
-npx shadcn@latest add @avara-ui/invoice
-```
-
-### Asymmetric Split
-
-High-impact editorial split layout with dark charcoal sidebar, themed logo block, angled header divider, and payment details.
+- Use `variant="split"` for the dark side panel and a wide document column.
 
 ```tsx
 import Invoice, { type InvoiceData } from "@/components/custom/blocks/Invoice";
 
 const invoiceData: InvoiceData = {
-  invoiceNumber: "#123456",
-  dateIssued: "April 05, 2026",
-  companyName: "AVARA_UI",
-  tagline: "DESIGN SYSTEM ARCHITECTURE",
+  invoiceNumber: "#4987",
+  dateIssued: "13 Mar 2026",
+  dateDue: "23 Mar 2026",
+  status: "due",
+  companyName: "Avara UI",
+  tagline: "Crafting next-gen interfaces where code meets design.",
   invoiceTo: {
-    name: "Jhone Doe.",
-    company: "Managing Director, Company ltd.",
-    phone: "+123 4567 8910",
-    email: "example@mail.com",
+    name: "Jordan Stevenson",
+    company: "Hall-Robbins PLC",
+    description: "Design systems and accessible React component architecture for the Hall-Robbins product suite.",
+    phone: "+1 (616) 865-4180",
+    email: "jordan@hall-robbins.com",
     address: "7777 Mendez Plains, Brooklyn, CA 91905",
   },
   invoiceFrom: {
-    name: "Jhone Smith.",
-    company: "Managing Director, Company ltd.",
-    phone: "+123 4567 8910",
-    email: "example@mail.com",
+    name: "Tommy Shelby",
+    company: "Operations Director",
   },
-  items: [
-    { item: "Business Card Design", unitPrice: "$50", qty: "2", total: "$100.00" },
-    { item: "Interface Design", unitPrice: "$50", qty: "2", total: "$100.00" },
-    { item: "Dashboard Template", unitPrice: "$50", qty: "2", total: "$100.00" },
-    { item: "User Experience Design", unitPrice: "$50", qty: "2", total: "$100.00" },
-    { item: "Mobile Application Design", unitPrice: "$50", qty: "2", total: "$100.00" },
-    { item: "Affiliate Marketing", unitPrice: "$50", qty: "2", total: "$100.00" },
-  ],
-  subtotal: "$1000.00",
-  tax: "$100.00",
-  discount: "$0.00",
-  grandTotal: "$1100.00",
+  billTo: {
+    bankName: "American Bank",
+    iban: "ETD95476213874685",
+    swift: "BR91905",
+  },
   paymentMethod: {
     accountNo: "1234 5678 910",
-    accountName: "Jhone Doe.",
-    branchName: "XYZ",
+    accountName: "Avara UI Ltd.",
+    branchName: "Brooklyn Main",
   },
-  companyContact: {
-    phone: "+123 4567 8910",
-    email: "example@mail.com",
-    website: "www.sitename.com",
-  },
+  items: [
+    {
+      item: "Design system architecture",
+      description: "Tokenized component library and theme presets",
+      unitPrice: "$1,200.00",
+      qty: 1,
+      total: "$1,200.00",
+    },
+    {
+      item: "Dashboard blocks",
+      description: "Responsive layouts, charts and forms",
+      unitPrice: "$850.00",
+      qty: 2,
+      total: "$1,700.00",
+    },
+    {
+      item: "Motion and micro-interactions",
+      description: "Blur reveals, sliding pills and scroll timelines",
+      unitPrice: "$650.00",
+      qty: 1,
+      total: "$650.00",
+    },
+    {
+      item: "Accessibility audit",
+      description: "WCAG contrast, keyboard paths and dark mode QA",
+      unitPrice: "$400.00",
+      qty: 1,
+      total: "$400.00",
+    },
+  ],
+  subtotal: "$3,950.00",
+  discount: "-$200.00",
+  tax: "$500.00",
+  grandTotal: "$4,250.00",
+  salesPerson: "Tommy Shelby",
+  note: "Thank you for the opportunity. We would love to work with you again.",
   terms: [
-    "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Quis ipsum suspendisse ultrices gravida.",
+    "Payment is due within 30 days of issue by bank transfer or card.",
+    "Delivered source files include a perpetual commercial licence.",
   ],
   signatory: {
-    name: "AUTHORISED SIGN",
+    name: "Tommy Shelby",
+    title: "Operations Director",
+  },
+  companyContact: {
+    phone: "+1 (123) 456 7891",
+    email: "billing@avaraui.com",
+    website: "avaraui.com",
+    address: "450 South Brand, Brooklyn, CA 91905",
   },
 };
 
@@ -159,71 +214,93 @@ export default function SplitInvoice() {
 }
 ```
 
-### Modern Geometric
+## Modern geometric
 
-Fashion & creative agency invoice featuring abstract geometric pattern tiles, solid navy recipient badge, zebra table rows, watermark arcs, and terms footer.
+Soft shape tiles, an oversized title, an accent recipient pill and zebra rows under a rounded header bar.
+
+- Use `variant="geometric"` for the shape tiles, the large title and the accent header bar.
 
 ```tsx
 import Invoice, { type InvoiceData } from "@/components/custom/blocks/Invoice";
 
 const invoiceData: InvoiceData = {
-  invoiceNumber: "INV-2026-4987",
-  dateIssued: "Thursday, 7 December 2026",
-  companyName: "AVARA_UI",
-  tagline: "Crafting Next-Gen Interfaces: Where Code Meets Design Elegance!",
+  invoiceNumber: "#4987",
+  dateIssued: "13 Mar 2026",
+  dateDue: "23 Mar 2026",
+  status: "due",
+  companyName: "Avara UI",
+  tagline: "Crafting next-gen interfaces where code meets design.",
   invoiceTo: {
     name: "Jordan Stevenson",
     company: "Hall-Robbins PLC",
-    description: "Full-stack digital design systems and accessible React / Next.js component architectures.",
+    description: "Design systems and accessible React component architecture for the Hall-Robbins product suite.",
     phone: "+1 (616) 865-4180",
+    email: "jordan@hall-robbins.com",
     address: "7777 Mendez Plains, Brooklyn, CA 91905",
-    email: "don85@johnson.com",
+  },
+  invoiceFrom: {
+    name: "Tommy Shelby",
+    company: "Operations Director",
+  },
+  billTo: {
+    bankName: "American Bank",
+    iban: "ETD95476213874685",
+    swift: "BR91905",
+  },
+  paymentMethod: {
+    accountNo: "1234 5678 910",
+    accountName: "Avara UI Ltd.",
+    branchName: "Brooklyn Main",
   },
   items: [
     {
-      item: "Design System Architecture",
-      description: "Full-scale tokenized component library & theme presets",
+      item: "Design system architecture",
+      description: "Tokenized component library and theme presets",
       unitPrice: "$1,200.00",
-      qty: "01",
+      qty: 1,
       total: "$1,200.00",
     },
     {
-      item: "Next.js Dashboard Blocks",
-      description: "Responsive layouts, data visualizations, and interactive forms",
+      item: "Dashboard blocks",
+      description: "Responsive layouts, charts and forms",
       unitPrice: "$850.00",
-      qty: "02",
+      qty: 2,
       total: "$1,700.00",
     },
     {
-      item: "Interactive Animations & Micro-Interactions",
-      description: "Smooth marquee drifts, scroll timelines, and spring motion",
+      item: "Motion and micro-interactions",
+      description: "Blur reveals, sliding pills and scroll timelines",
       unitPrice: "$650.00",
-      qty: "01",
+      qty: 1,
       total: "$650.00",
     },
     {
-      item: "Production Review & a11y Audit",
-      description: "WCAG contrast verification, dark mode testing & QA",
+      item: "Accessibility audit",
+      description: "WCAG contrast, keyboard paths and dark mode QA",
       unitPrice: "$400.00",
-      qty: "01",
+      qty: 1,
       total: "$400.00",
     },
   ],
   subtotal: "$3,950.00",
+  discount: "-$200.00",
+  tax: "$500.00",
   grandTotal: "$4,250.00",
+  salesPerson: "Tommy Shelby",
+  note: "Thank you for the opportunity. We would love to work with you again.",
   terms: [
-    "Payment is due within 30 days of issuance via corporate ACH, wire, or card settlement.",
-    "All delivered component source files include perpetual commercial licensing under Avara UI.",
+    "Payment is due within 30 days of issue by bank transfer or card.",
+    "Delivered source files include a perpetual commercial licence.",
   ],
   signatory: {
     name: "Tommy Shelby",
-    title: "OPERATIONS DIRECTOR",
+    title: "Operations Director",
   },
   companyContact: {
     phone: "+1 (123) 456 7891",
-    email: "support@avaraui.com",
-    social: "avaraui.com",
-    address: "450 South Brand Brooklyn, CA 91905, USA",
+    email: "billing@avaraui.com",
+    website: "avaraui.com",
+    address: "450 South Brand, Brooklyn, CA 91905",
   },
 };
 
@@ -232,187 +309,80 @@ export default function GeometricInvoice() {
 }
 ```
 
-### Corporate Executive
+## About Shadcn Invoice
 
-High-contrast solid header banner layout for formal B2B billing and corporate accounts.
+**What it is.** **Shadcn Invoice** (`Invoice`) is a self-contained invoice sheet with three layouts (`default`, `split` and `geometric`). It shows the figures you give it and does no billing maths. Print opens the browser's print dialog for the sheet alone, so the page around it never prints, and Download saves the sheet as a standalone HTML file.
 
-```tsx
-import Invoice, { type InvoiceData } from "@/components/custom/blocks/Invoice";
+**How it is built.** It is one default export that copies `invoiceData` into local state on mount. Every field is plain text in Preview and a soft input in Edit, bound by a dotted path. It animates with the dependency-free helpers in `@/lib/animate` (blur-in arrival, a sliding Preview / Edit pill and a hover pill) and the `ui-animated-icons` set, so there is no animation package to install. Colours come from theme tokens and `prefers-reduced-motion` shows the end state at once.
 
-const invoiceData: InvoiceData = {
-  invoiceNumber: "#4987",
-  dateIssued: "13 Mar 2026",
-  dateDue: "23 Mar 2026",
-  invoiceTo: {
-    name: "Jordan Stevenson",
-    company: "Hall-Robbins PLC",
-    address: "7777 Mendez Plains",
-    phone: "(616) 865-4180",
-    email: "don85@johnson.com",
-  },
-  billTo: {
-    totalDue: "$12,110.55",
-    bankName: "American Bank",
-    country: "United States",
-    iban: "ETD95476213874685",
-    swift: "BR91905",
-  },
-  items: [
-    {
-      item: "Premium Branding Package",
-      description: "Branding & Promotion",
-      hours: 48,
-      qty: 1,
-      total: "$32",
-    },
-    {
-      item: "Web Design",
-      description: "Web designing package",
-      hours: 46,
-      qty: 1,
-      total: "$24",
-    },
-  ],
-  subtotal: "$1800",
-  discount: "$28",
-  tax: "21%",
-  grandTotal: "$1690",
-  salesPerson: "Tommy Shelby",
-  note: "Note: It was a pleasure working with you and your team. We hope you will keep us in mind for future freelance projects. Thank You!",
-};
-
-export default function CorporateInvoice() {
-  return <Invoice variant="corporate" invoiceData={invoiceData} />;
-}
-```
-
-### Neo-Brutalist
-
-Bold 2px hard black borders, offset hard drop shadows, and high-contrast typography.
-
-```tsx
-import Invoice, { type InvoiceData } from "@/components/custom/blocks/Invoice";
-
-const invoiceData: InvoiceData = {
-  invoiceNumber: "#4987",
-  dateIssued: "13 Mar 2026",
-  dateDue: "23 Mar 2026",
-  invoiceTo: {
-    name: "Jordan Stevenson",
-    company: "Hall-Robbins PLC",
-    address: "7777 Mendez Plains",
-    phone: "(616) 865-4180",
-    email: "don85@johnson.com",
-  },
-  billTo: {
-    totalDue: "$12,110.55",
-    bankName: "American Bank",
-    country: "United States",
-    iban: "ETD95476213874685",
-    swift: "BR91905",
-  },
-  items: [
-    {
-      item: "Premium Branding Package",
-      description: "Branding & Promotion",
-      hours: 48,
-      qty: 1,
-      total: "$32",
-    },
-    {
-      item: "Web Design",
-      description: "Web designing package",
-      hours: 46,
-      qty: 1,
-      total: "$24",
-    },
-  ],
-  subtotal: "$1800",
-  discount: "$28",
-  tax: "21%",
-  grandTotal: "$1690",
-  salesPerson: "Tommy Shelby",
-  note: "Note: It was a pleasure working with you and your team. We hope you will keep us in mind for future freelance projects. Thank You!",
-};
-
-export default function BrutalistInvoice() {
-  return <Invoice variant="brutalist" invoiceData={invoiceData} />;
-}
-```
-
-## About Shadcn Invoice Dashboard
-
-**What it is.** **Shadcn Invoice Dashboard** (`Invoice`) is a self-contained, editable invoice component with five layouts (`default`, `split`, `geometric`, `corporate` and `brutalist`). It renders the numbers you give it and does no billing maths of its own.
-
-**How it is built.** It is one default export that copies `invoiceData` into local state on mount. Edit mode swaps each field for an input and adds or removes line items, and the controls print through `window.print()` or download the data as JSON. Only `lucide-react` is installed as an npm dependency.
-
-**When to use it.** Use it for SaaS billing portals, freelance invoicing tools and client statements where you already know the totals and want a presentable, printable sheet.
+**When to use it.** Use it for billing portals, freelance tools and client statements where the totals are already known. The sheet fills its container, so give it a column of about 56 rem (`max-w-4xl`) on a desktop page.
 
 ## For AI agents
 
 **When to use**
 
 - SaaS billing portals, freelance invoicing tools
-- Agency client statements, B2B finance dashboards
+- Agency client statements and B2B finance dashboards
 
-**When not to use**
+**When not to**
 
 - Raw tabular data with no billing totals: use [Table](https://avaraui.com/docs/reactjs/table)
 - A payment or ticket QR code: use [QR Code Generator](https://avaraui.com/docs/reactjs/qr-code-generator)
 
 **Agent notes**
 
-- `Invoice` is the default export of `@/components/custom/blocks/Invoice`; `InvoiceData` is a named type export. It takes `invoiceData`, `variant` (`"default" | "split" | "geometric" | "corporate" | "brutalist"`) and `color`.
-- `subtotal`, `tax`, `discount` and `grandTotal` are plain strings you supply. Editing a line item does not recalculate them.
-- `invoiceData` only seeds state on first render. Changing the prop later does not update the sheet, and there is no `onChange` callback; edits leave the component through the JSON download.
-- The `split` and `geometric` layouts show built-in sample text (such as a signatory name) when `signatory`, `terms` or `invoiceFrom` are missing, so fill those in.
+- `Invoice` is the default export of `@/components/custom/blocks/Invoice`; `InvoiceData` is a named type export. It takes `invoiceData`, `variant` (`"default" | "split" | "geometric"`) and `color`. Ask the user which of the three looks they want.
+- `subtotal`, `tax`, `discount` and `grandTotal` are strings you supply. Editing a line item does not recalculate them.
+- `invoiceData` only seeds state on first render. `onChange` receives the full `InvoiceData` after every edit, so you can save it.
+- Optional fields that are empty are hidden in Preview and appear as empty inputs in Edit, so fill in `invoiceFrom`, `billTo` (default layout) or `paymentMethod` (split layout) to show those blocks.
 - `color` is `"primary"`, `"indigo"`, `"rose"`, `"emerald"`, `"zinc"` or a hex string such as `"#0ea5e9"`.
 
 **Ask before you pick.** This page has 3 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
 
 All 3 options as live previews: https://avaraui.com/view/invoice
 
-**When to use it.** An editable invoice dashboard in three designs: a default dashboard, a corporate executive look and a neo-brutalist one. You hand it an `invoiceData` object and it owns the rest, including editing line items and downloading the JSON.
+**When to use it.** An editable invoice sheet in three designs: a clean default tray, an asymmetric split with a dark side panel and a modern geometric one. You hand it an `invoiceData` object and it owns the rest, including editing line items, printing and downloading the sheet.
 
 **Gotchas:**
 
 - All three are looks of the one `invoice` item: install it once and set `variant` from the index.
-- The dates, addresses, billing details, line items, totals and notes all come from the one `invoiceData` object.
+- The dates, parties, line items, totals and notes all come from the one `invoiceData` object, and totals are not recalculated.
 
 ### The 3 variants
 
-1. **Default dashboard** (`default`): The standard invoice dashboard, with your accent colour on the primary buttons and focus rings.
+1. **Default** (`default`): A soft white tray with the amount due up front, grey wells for the parties and a bank transfer card with a copy button.
    - Live: https://avaraui.com/view/invoice/default
-   - Best for: a SaaS or billing area that should match a general dashboard
-   - Avoid if: you want a stricter business look or a bold, graphic one
-   - Traits: dashboard layout, default look, editable with an Edit sidebar
+   - Best for: a billing area or client portal that should feel calm and modern
+   - Avoid if: you want a bold, graphic or heavily branded sheet
+   - Traits: amount due first, soft wells, copy IBAN
    - Install: `npx shadcn@latest add @avara-ui/invoice`
    - Set these props: `{"variant":"default"}`
-   - Docs: https://avaraui.com/docs/nextjs/invoice#default-dashboard-invoice
-2. **Corporate executive** (`corporate`): A formal, business-style invoice.
-   - Live: https://avaraui.com/view/invoice/corporate
-   - Best for: a B2B or finance product where the invoice should look formal
-   - Avoid if: your brand is playful or casual
-   - Traits: formal styling
+   - Docs: https://avaraui.com/docs/nextjs/invoice#default
+2. **Asymmetric split** (`split`): A dark inset side panel holds the client, payment and contact details beside a wide light document.
+   - Live: https://avaraui.com/view/invoice/split
+   - Best for: an agency or studio that wants a confident, editorial invoice
+   - Avoid if: you need a single plain column for narrow containers
+   - Traits: dark side panel, payment method block, wide document column
    - Install: `npx shadcn@latest add @avara-ui/invoice`
-   - Set these props: `{"variant":"corporate"}`
-   - Docs: https://avaraui.com/docs/nextjs/invoice#corporate-executive
-3. **Neo-brutalist** (`brutalist`): A bold neo-brutalist invoice.
-   - Live: https://avaraui.com/view/invoice/brutalist
-   - Best for: a brand with a loud, graphic, neo-brutalist identity
-   - Avoid if: you need a conservative or corporate look
-   - Traits: neo-brutalist styling
+   - Set these props: `{"variant":"split"}`
+   - Docs: https://avaraui.com/docs/nextjs/invoice#asymmetric-split
+3. **Modern geometric** (`geometric`): Soft shape tiles, an oversized title, an accent recipient pill and zebra rows under a rounded accent header.
+   - Live: https://avaraui.com/view/invoice/geometric
+   - Best for: a creative or brand-led business that wants personality in its invoices
+   - Avoid if: your brand is strictly formal
+   - Traits: shape tiles, large title, accent header bar
    - Install: `npx shadcn@latest add @avara-ui/invoice`
-   - Set these props: `{"variant":"brutalist"}`
-   - Docs: https://avaraui.com/docs/nextjs/invoice#neo-brutalist
+   - Set these props: `{"variant":"geometric"}`
+   - Docs: https://avaraui.com/docs/nextjs/invoice#modern-geometric
 
 ## Props Reference
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `invoiceData` | `InvoiceData` | Required | The core data object containing all fields (dates, addresses, billing details, array of items, totals, and notes). |
-| `variant` | `"default" \| "corporate" \| "brutalist" \| "geometric" \| "split"` | `"default"` | Applies overarching structural layouts, including borders, backdrop blurs, shadows, or geometric styling. |
-| `color` | `"primary" \| "indigo" \| "rose" \| "emerald" \| "zinc" \| (string & {})` | `"primary"` | A preset name, or a hex string such as "#0ea5e9". Colors buttons, focus rings and accent text. Unknown names fall back to "primary". |
+| `invoiceData` | `InvoiceData` | Required | Dates, parties, line items, totals, notes, terms and contact details. |
+| `onChange` | `(data: InvoiceData) => void` | None | Called with the whole invoice after each edit. Use it to save changes. |
+| `variant` | `"default" \| "split" \| "geometric"` | `"default"` | The layout of the sheet. |
+| `color` | `"primary" \| "indigo" \| "rose" \| "emerald" \| "zinc" \| (string & {})` | `"primary"` | A preset name or a hex string. Colours the total bar, logo chip and accents. Unknown names fall back to "primary". |
 
 ## Works with other components
 
@@ -422,7 +392,7 @@ All 3 options as live previews: https://avaraui.com/view/invoice
 
 ## How do I switch the Invoice layout with the variant prop?
 
-Pass `variant` as `"default"`, `"split"`, `"geometric"`, `"corporate"` or `"brutalist"`; it defaults to `"default"`. The `invoiceData` type stays the same, but each layout reads different fields. For example, `split` shows `invoiceFrom` and `paymentMethod`, while `default` shows `billTo`.
+Pass `variant` as `"default"`, `"split"` or `"geometric"`; it defaults to `"default"`. The `invoiceData` type stays the same, but each layout reads different fields. For example, `split` shows `paymentMethod` and `tagline`, while `default` shows `billTo` with a copy button for the IBAN.
 
 ## Can I use my own brand colour on the Invoice?
 
@@ -430,19 +400,23 @@ Yes. The `color` prop accepts `"primary"`, `"indigo"`, `"rose"`, `"emerald"` or 
 
 ## Does the Invoice calculate subtotal, tax and grand total?
 
-No. `subtotal`, `tax`, `discount` and `grandTotal` are strings that `Invoice` displays as given, and editing a line item does not update them. Calculate the totals before you pass `invoiceData`, or edit those fields by hand in edit mode.
+No. `subtotal`, `tax`, `discount` and `grandTotal` are strings that `Invoice` displays as given, and editing a line item does not update them. Calculate the totals before you pass `invoiceData`, or edit those fields by hand in Edit mode.
 
 ## How do I print an Invoice or save it as a PDF?
 
-Use the Print button in the toolbar or sidebar. It calls `window.print()`, so the browser print dialog opens and you can choose Save as PDF. The toolbar and sidebar carry `print:hidden`, so only the invoice sheet is printed.
+Use the printer button in the toolbar. It copies the sheet and the page's styles into a hidden frame and prints that frame, so the docs page or app around the invoice never reaches the paper. In the print dialog choose Save as PDF. The toolbar, Copy button and edit controls are left out, and the sheet always prints in light mode.
+
+## What does the Download button save?
+
+It saves the sheet as `Invoice_<invoiceNumber>.html`: one self-contained file with the page's styles inlined, in light mode and without the controls. Open it in any browser, or print it to PDF from there. Styles served from another origin can't be read by the browser, so load your stylesheet from the same origin.
 
 ## How do I save edits made in the Invoice to my backend?
 
-`Invoice` has no `onChange` or `onSave` prop. It copies `invoiceData` into internal state on mount, and edits leave only through the JSON download, named `Invoice_<invoiceNumber>.json`. To post edits to an API, add a callback to the copied source file.
+Pass `onChange`. It is called with the full `InvoiceData` after every edit and never on first render. `invoiceData` only seeds state, so keep your own copy of what `onChange` returns.
 
 ## Does the Invoice component work in Vite as well as Next.js?
 
-Yes. `Invoice.tsx` has no `next/*` imports, so it runs in Vite and any other React app. It needs `lucide-react` for icons and the `cn` helper from `@/lib/utils`, and the `invoice-theme.ts` colour helper installs alongside it. The file is marked `"use client"`.
+Yes. `Invoice.tsx` has no `next/*` imports, so it runs in Vite and any other React app. It needs the `cn` helper from `@/lib/utils`, and `invoice-theme.ts`, `@/lib/animate` and the animated icons install alongside it. The file is marked `"use client"`.
 
 ---
 

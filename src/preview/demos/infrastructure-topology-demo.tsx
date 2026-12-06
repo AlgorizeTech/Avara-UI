@@ -1,10 +1,11 @@
-import React from "react";
-import InfrastructureTopology, { InfrastructureTopologyProps } from "@/components/custom/infrastructure-topology";
+import InfrastructureTopology, { type InfrastructureTopologyProps } from "@/components/custom/infrastructure-topology";
 
 export default function InfrastructureTopologyDemo(props: InfrastructureTopologyProps) {
-    return (
-        <div className="w-full py-[10px] flex items-center justify-center">
-            <InfrastructureTopology {...props} />
-        </div>
-    );
+  return (
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-5xl p-4 sm:p-6 md:p-8">
+        <InfrastructureTopology {...props} />
+      </div>
+    </div>
+  );
 }

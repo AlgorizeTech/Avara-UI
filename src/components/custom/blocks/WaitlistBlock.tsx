@@ -333,7 +333,7 @@ function Form({
                   {/* The library input with its own box made invisible, so the pill is the field. */}
                   <InputBlock
                     type="email"
-                    variant="filled"
+                    variant="bare"
                     inputSize="md"
                     value={email}
                     onChange={onChange}
@@ -341,7 +341,7 @@ function Form({
                     aria-label="Email address"
                     aria-invalid={error ? true : undefined}
                     autoComplete="email"
-                    className="min-w-0 flex-1 gap-0 [&>div>div]:h-10 [&>div>div]:rounded-full [&>div>div]:border-0 [&>div>div]:bg-transparent [&>div>div]:px-2 [&>div>div]:shadow-none [&>div>div]:focus-within:bg-transparent [&>div>div]:focus-within:ring-0 dark:[&_input]:placeholder:text-foreground/45"
+                    className="min-w-0 flex-1 dark:[&_input]:placeholder:text-foreground/45"
                   />
                   <Button
                     type="submit"
