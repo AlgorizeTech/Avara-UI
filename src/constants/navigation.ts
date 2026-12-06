@@ -268,7 +268,7 @@ const rawNavigation: NavigationItem[] = [
       { label: "Kbd", slug: "kbd", badge: "Updated", updatedOn: "2026-12-06" },
       { label: "Loader", slug: "loader", badge: "Updated", updatedOn: "2026-12-06" },
       { label: "Live Pulse Pill", slug: "live-pulse-pill" },
-      { label: "Magic Bento", slug: "magic-bento" },
+      { label: "Magic Bento", slug: "magic-bento", badge: "Updated", updatedOn: "2026-12-06" },
       { label: "Mails", slug: "email" },
       { label: "Map", slug: "fleet-tracker" },
       { label: "Marquee", slug: "marquee" },

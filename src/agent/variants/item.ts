@@ -14,6 +14,7 @@ export const item: PageVariants = {
   variants: [
     {
       id: "list",
+      group: "Rows",
       label: "List",
       summary: "People or activity rows on one soft white tray, with a face, a presence dot, a note and a round action.",
       bestFor: ["member lists", "activity and notification feeds"],
@@ -27,6 +28,7 @@ export const item: PageVariants = {
     },
     {
       id: "settings",
+      group: "Rows",
       label: "Settings",
       summary: "Icon rows that act as links, with a trailing value and a chevron.",
       bestFor: ["settings pages", "menus that lead to sub-pages"],
@@ -40,6 +42,7 @@ export const item: PageVariants = {
     },
     {
       id: "cards",
+      group: "Tiles and pickers",
       label: "Cards",
       summary: "Vertical lit tiles with the action pinned to the bottom, ready for a grid.",
       bestFor: ["integrations", "feature tiles"],
@@ -53,6 +56,7 @@ export const item: PageVariants = {
     },
     {
       id: "choices",
+      group: "Tiles and pickers",
       label: "Choices",
       summary: "Selectable soft gray rows that mark the current choice.",
       bestFor: ["plan pickers", "single choice lists"],

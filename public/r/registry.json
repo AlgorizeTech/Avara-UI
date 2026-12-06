@@ -3404,7 +3404,7 @@
       "type": "registry:component",
       "title": "Infrastructure Topology",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 1 infrastructure topology variants: https://avaraui.com/view/infrastructure-topology. This is the Service map. Skip the question if the user already named one. A service map: sources and destinations joined to a central gateway by soft animated beams, with a metric switch and per-service status. Use it for architecture overviews, status pages and integration hubs.",
+      "description": "A service map: sources and destinations joined to a central gateway by soft animated beams, with a metric switch and per-service status. Use it for architecture overviews, status pages and integration hubs.",
       "categories": [
         "data-display",
         "layout"

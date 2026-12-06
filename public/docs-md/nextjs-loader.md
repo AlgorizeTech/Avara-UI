@@ -63,7 +63,7 @@ export default function DotsLoader() {
 
 ## Pulse
 
-- Use `variant="pulse"` for a soft gradient orb that breathes while three thin ripples spread out from it. No rotation, the calmest option.
+- Use `variant="pulse"` for five soft bars that rise and fall in a travelling wave, the familiar working-on-it motion.
 - `text` adds a caption that blurs in beneath any shape.
 
 ```tsx
@@ -190,11 +190,11 @@ All 7 options as live previews: https://avaraui.com/view/loader
    - Install: `npx shadcn@latest add @avara-ui/loader`
    - Set these props: `{"variant":"dots"}`
    - Docs: https://avaraui.com/docs/nextjs/loader#dots
-4. **Pulse** (`pulse`): A soft gradient orb breathing in a blurred aura, with three thin ripples spreading out: no rotation, no travel.
+4. **Pulse** (`pulse`): Five soft bars rising and falling in a travelling wave, with a blurred glow: reads as working at a glance.
    - Live: https://avaraui.com/view/loader/pulse
    - Best for: a calm, low-motion loading state
    - Avoid if: you need to show progress along a line
-   - Traits: breathing circle, no rotation, the calmest look
+   - Traits: five wave bars, no rotation, audio-style motion
    - Install: `npx shadcn@latest add @avara-ui/loader`
    - Set these props: `{"variant":"pulse"}`
    - Docs: https://avaraui.com/docs/nextjs/loader#pulse

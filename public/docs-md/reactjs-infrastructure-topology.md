@@ -97,27 +97,6 @@ export default function InfrastructureTopologyDemo() {
 - `icon` takes an animated icon from `@/components/custom/ui/animated-icons`, or any icon component.
 - The old `variant`, `centerColor`, `headerTitle`, `headerSubtitle`, `statusBadge`, `bandwidthBadge`, `centerTitle` and `centerSubtitle` props no longer exist.
 
-**Ask before you pick.** This page has 1 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
-
-All 1 options as live previews: https://avaraui.com/view/infrastructure-topology
-
-**When to use it.** A service map: sources and destinations joined to a central gateway by soft animated beams, with a metric switch and per-service status.
-
-**Gotchas:**
-
-- There is no `variant` prop. Change the services with `nodes`, the tabs with `metrics` and the centre with `hub`.
-
-### The 1 variants
-
-1. **Service map** (`service-map`): Sources on the left, destinations on the right, one gateway between them, with a Traffic, Latency and Errors switch.
-   - Live: https://avaraui.com/view/infrastructure-topology/service-map
-   - Best for: an architecture overview; a status page; an integration hub
-   - Avoid if: you need a diagram you position yourself
-   - Traits: animated beams, metric tabs, status per service, route highlight
-   - Install: `npx shadcn@latest add @avara-ui/infrastructure-topology`
-   - Set these props: `{}`
-   - Docs: https://avaraui.com/docs/nextjs/infrastructure-topology#service-map
-
 ## Props Reference
 
 | Prop | Type | Default | Description |

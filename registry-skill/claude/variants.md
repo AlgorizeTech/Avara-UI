@@ -133,7 +133,6 @@ Install the chosen variant's own `install` command from the index. Several looks
 - `ribbon-drift`: 2 variants. All live: https://avaraui.com/view/ribbon-drift
 - `alert`: 4 variants. All live: https://avaraui.com/view/alert
 - `carousel`: 11 variants. All live: https://avaraui.com/view/carousel
-- `infrastructure-topology`: 1 variants. All live: https://avaraui.com/view/infrastructure-topology
 - `brand-bridge`: 2 variants. All live: https://avaraui.com/view/brand-bridge
 - `cursor-animation`: 7 variants. All live: https://avaraui.com/view/cursor-animation
 - `profile-card`: 2 variants. All live: https://avaraui.com/view/profile-card
