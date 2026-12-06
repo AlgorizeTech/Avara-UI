@@ -156,7 +156,7 @@ interface PartnerBrand {
 
 const ANIMORA_PARTNERS: PartnerBrand[] = [
   {
-    name: "Boltshift",
+    name: "Lumina",
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-5 w-5">
         <path
@@ -168,7 +168,7 @@ const ANIMORA_PARTNERS: PartnerBrand[] = [
     ),
   },
   {
-    name: "Epicurious",
+    name: "Kinetix",
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-5 w-5">
         <rect x="7" y="4.5" width="12" height="3.2" rx="1.6" transform="skewX(-16)" />
@@ -178,7 +178,7 @@ const ANIMORA_PARTNERS: PartnerBrand[] = [
     ),
   },
   {
-    name: "Nietzsche",
+    name: "Veridian",
     icon: (
       <svg
         viewBox="0 0 24 24"
@@ -194,7 +194,7 @@ const ANIMORA_PARTNERS: PartnerBrand[] = [
     ),
   },
   {
-    name: "Quotient",
+    name: "Synapse",
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-5 w-5">
         <path
@@ -206,7 +206,7 @@ const ANIMORA_PARTNERS: PartnerBrand[] = [
     ),
   },
   {
-    name: "CloudWatch",
+    name: "Aetheris",
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-5 w-5">
         <circle cx="9.5" cy="13.5" r="4.5" fillOpacity="0.65" />
@@ -395,7 +395,7 @@ function AnimoraAboutSection({
               isDark ? "text-zinc-400" : "text-zinc-500",
             )}
           >
-            (01) ABOUT US
+            (01) OUR ETHOS
           </span>
         </motion.div>
 
@@ -419,9 +419,9 @@ function AnimoraAboutSection({
                 isDark ? "text-white" : "text-zinc-950",
               )}
             >
-              More Than Aesthetic —
+              Beyond Surface —
               <br />
-              We Design for Impact.
+              Built for Velocity.
             </h2>
           </motion.div>
         </motion.div>
@@ -429,7 +429,7 @@ function AnimoraAboutSection({
 
       {/* Bottom Row: Satisfaction Metric Left + 2 Square Images & Copy/CTA Right */}
       <div className="mt-10 @md:mt-14 @4xl:mt-16 grid grid-cols-1 @3xl:grid-cols-12 gap-8 items-end">
-        {/* Bottom Left: 4.8 Rating & Avatars (glides left on scroll) */}
+        {/* Bottom Left: 4.9 Rating & Avatars (glides left on scroll) */}
         <motion.div
           style={
             prefersReducedMotion
@@ -451,12 +451,12 @@ function AnimoraAboutSection({
               isDark ? "text-white" : "text-zinc-950",
             )}
           >
-            4.8
+            4.9
           </div>
 
           <div
             className="mt-2.5 flex items-center gap-1"
-            aria-label="4.8 out of 5 stars"
+            aria-label="4.9 out of 5 stars"
           >
             <StarGlyph filled isDark={isDark} />
             <StarGlyph filled isDark={isDark} />
@@ -471,7 +471,7 @@ function AnimoraAboutSection({
               isDark ? "text-zinc-400" : "text-zinc-500",
             )}
           >
-            CUSTOMER SATISFACTION
+            CLIENT RETENTION
           </div>
 
           <div className="mt-2.5 flex items-center">
@@ -496,7 +496,7 @@ function AnimoraAboutSection({
                   : "bg-zinc-950 text-white ring-white",
               )}
             >
-              2+
+              40+
             </span>
           </div>
           </motion.div>
@@ -550,12 +550,12 @@ function AnimoraAboutSection({
           >
             <p
               className={cn(
-                "m-0 text-[12.5px] @2xl:text-[13.5px] leading-[1.55]",
+                "m-0 text-[12.5px] @2xl:text-[13.5px] font-normal leading-[1.55]",
                 isDark ? "text-zinc-300" : "text-zinc-600",
               )}
             >
-              We&apos;re not just another agency—we&apos;re a design powerhouse
-              that cuts the excess and sharpens what truly matters.
+              Built around clarity and craft, our studio turns complex ideas
+              into memorable interfaces that earn trust effortlessly.
             </p>
 
             <div className="mt-5">
@@ -565,13 +565,13 @@ function AnimoraAboutSection({
               >
                 <span
                   className={cn(
-                    "inline-flex items-center justify-center rounded-full px-5 h-10 text-[12.5px] font-medium transition-colors",
+                    "inline-flex items-center justify-center rounded-full px-5 h-10 text-[12.5px] font-normal transition-colors",
                     isDark
                       ? "bg-white text-zinc-950 group-hover:bg-zinc-200"
                       : "bg-zinc-950 text-white group-hover:bg-zinc-800",
                   )}
                 >
-                  Learn More
+                  Explore Studio
                 </span>
                 <span
                   className={cn(
@@ -675,67 +675,67 @@ interface AnimoraServiceItem {
 const ANIMORA_SERVICES: AnimoraServiceItem[] = [
   {
     id: "branding",
-    title: "Branding & Identity",
+    title: "Brand Architecture",
     description:
-      "We build cohesive brand systems, memorable logos, and visual languages that set your business apart with lasting clarity.",
+      "We craft distinctive identity frameworks, geometric marks, and typographic systems that anchor your market presence.",
     image: ABOUT_SERVICE_IMAGE_1,
     tags: [
-      "Typography",
-      "Logo Design",
-      "Brand Guidelines",
-      "Visual Identity",
-      "Brand Strategy",
+      "Type Systems",
+      "Mark Design",
+      "Identity Kits",
+      "Art Direction",
+      "Brand Voice",
     ],
   },
   {
     id: "uiux",
-    title: "UI/UX Design",
+    title: "Product & Interface",
     description:
-      "A great product isn't just about looks—it's about how it works. We design intuitive, user-friendly experiences that keep people engaged and coming back for more.",
+      "Great software is defined by how effortlessly it flows. We engineer tactile, high-clarity interfaces built for daily engagement.",
     image: ABOUT_SERVICE_IMAGE_2,
     tags: [
-      "Wireframing & Prototyping",
-      "Interface Design",
-      "User Research & Strategy",
-      "Design Systems",
+      "Rapid Prototyping",
+      "Interface Systems",
+      "User Journeys",
+      "Design Tokens",
     ],
   },
   {
     id: "illustration",
-    title: "Illustration",
+    title: "3D & Visual Art",
     description:
-      "Bespoke editorial artwork, expressive character design, and crisp iconography crafted to give your brand a signature voice.",
+      "Bespoke dimensional renders, expressive visual storytelling, and custom icon suites tailored to give your product soul.",
     image: ABOUT_SERVICE_IMAGE_1,
     tags: [
-      "Custom Illustrations",
-      "Character Design",
-      "Iconography",
-      "Marketing Visuals",
-      "Editorial Art",
+      "3D Renders",
+      "Editorial Scenes",
+      "Custom Icons",
+      "Campaign Art",
+      "Visual Worlds",
     ],
   },
   {
     id: "animation",
-    title: "Animation",
+    title: "Kinetic Motion",
     description:
-      "Fluid UI motion, kinetic typography, and captivating 3D loops that bring static interfaces and stories to life.",
+      "Choreographed UI transitions, expressive typography, and seamless motion loops that turn static screens into living stories.",
     image: ABOUT_SERVICE_IMAGE_2,
     tags: [
-      "Explainer Videos",
-      "UI Motion Design",
-      "Social Media Animations",
-      "Logo Animation",
-      "Micro-interactions",
+      "Launch Films",
+      "Interactive Motion",
+      "Social Reels",
+      "Logo Reveals",
+      "Micro-UX",
     ],
   },
 ];
 
 const OUR_WORK_FILTERS = [
-  "All",
-  "Interface Design",
-  "Social Media Animations",
-  "Brand Guidelines",
-  "Custom Illustrations",
+  "Everything",
+  "Product & Interface",
+  "Kinetic Motion",
+  "Brand Architecture",
+  "3D & Visual Art",
 ];
 
 const ANIMORA_WORK_IMAGES = {
@@ -787,7 +787,7 @@ function AnimoraServicesSection({
 }) {
   const [hoveredService, setHoveredService] = useState<string | null>(null);
   const [workQuery, setWorkQuery] = useState("");
-  const [workFilter, setWorkFilter] = useState("All");
+  const [workFilter, setWorkFilter] = useState("Everything");
   const workShowcaseRef = useRef<HTMLDivElement>(null);
   const rawWorkProgress = useMotionValue(0);
   const smoothWorkProgress = useSpring(rawWorkProgress, {
@@ -898,7 +898,7 @@ function AnimoraServicesSection({
       <div className="flex items-start justify-between gap-4">
         <div>
           <span className="inline-block text-[11px] @2xl:text-[11.5px] font-medium tracking-[0.04em] uppercase text-zinc-400">
-            (02) OUR SERVICES
+            (02) CAPABILITIES
           </span>
           <motion.h2
             id="animora-services-heading"
@@ -908,7 +908,7 @@ function AnimoraServicesSection({
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
             className="mt-3 @md:mt-4 m-0 text-[28px] @md:text-[38px] @3xl:text-[44px] @4xl:text-[50px] leading-[1.08] tracking-[-0.035em] font-normal text-white"
           >
-            Precision - Crafted Designs
+            Systems - Built to Scale
           </motion.h2>
         </div>
 
@@ -988,7 +988,7 @@ function AnimoraServicesSection({
                     )}
                   >
                     <div className="max-w-[460px]">
-                      <span className="block text-[21px] @md:text-[28px] @4xl:text-[32px] font-normal tracking-[-0.025em] text-white/95 group-hover:text-white transition-colors">
+                      <span className="block text-[21px] @md:text-[28px] @4xl:text-[32px] font-light tracking-[-0.025em] text-zinc-300 group-hover:text-white transition-colors">
                         {service.title}
                       </span>
 
@@ -1121,7 +1121,7 @@ function AnimoraServicesSection({
             prefersReducedMotion={prefersReducedMotion}
           >
             <span className="inline-block text-[11px] @2xl:text-[11.5px] font-medium tracking-[0.04em] uppercase text-zinc-400">
-              (03) OUR WORK
+              (03) SELECTED WORK
             </span>
           </ScrollStaggerLine>
           <h2 className="mt-3 @md:mt-4 m-0 text-[30px] @md:text-[40px] @3xl:text-[46px] @4xl:text-[52px] leading-[1.06] tracking-[-0.035em] font-normal text-white">
@@ -1131,7 +1131,7 @@ function AnimoraServicesSection({
               fromX={-120}
               prefersReducedMotion={prefersReducedMotion}
             >
-              Minimal, Modern &amp;
+              Sharp, Fluid &amp;
             </ScrollStaggerLine>
             <ScrollStaggerLine
               progress={smoothWorkProgress}
@@ -1139,7 +1139,7 @@ function AnimoraServicesSection({
               fromX={-120}
               prefersReducedMotion={prefersReducedMotion}
             >
-              Unforgettable.
+              Memorable.
             </ScrollStaggerLine>
           </h2>
         </div>
@@ -1162,8 +1162,8 @@ function AnimoraServicesSection({
                   type="text"
                   value={workQuery}
                   onChange={(e) => setWorkQuery(e.target.value)}
-                  placeholder="Search Our Work..."
-                  aria-label="Search Our Work"
+                  placeholder="Filter case studies..."
+                  aria-label="Filter case studies"
                   className="w-full bg-transparent text-[13px] text-white placeholder:text-zinc-500 focus:outline-none"
                 />
               </div>
@@ -1172,7 +1172,7 @@ function AnimoraServicesSection({
                 type="submit"
                 className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-zinc-200 hover:text-white transition-colors shrink-0 cursor-pointer"
               >
-                <span>Search</span>
+                <span>Find</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </button>
             </form>
@@ -1187,7 +1187,7 @@ function AnimoraServicesSection({
           >
             <div className="flex items-center gap-3 min-w-0">
             <span className="text-[11.5px] text-zinc-400 shrink-0">
-              Filter :
+              Discipline :
             </span>
             <div
               className="relative flex-1 min-w-0 overflow-hidden"
@@ -1301,20 +1301,20 @@ function AnimoraServicesSection({
                 <div>
                   <div className="flex items-center gap-1.5 text-[10.5px] text-zinc-400">
                     <User className="h-3 w-3 text-zinc-500" />
-                    <span>Client</span>
+                    <span>Founder</span>
                   </div>
                   <div className="mt-1 text-[13px] @4xl:text-[14px] font-normal text-white">
-                    Antonio V.
+                    Julian Hayes
                   </div>
                 </div>
 
                 <div>
                   <div className="flex items-center gap-1.5 text-[10.5px] text-zinc-400">
                     <Calendar className="h-3 w-3 text-zinc-500" />
-                    <span>Year</span>
+                    <span>Launch</span>
                   </div>
                   <div className="mt-1 text-[13px] @4xl:text-[14px] font-normal tabular-nums text-white">
-                    2024
+                    2026
                   </div>
                 </div>
               </ScrollStaggerLine>
@@ -1328,10 +1328,10 @@ function AnimoraServicesSection({
               >
                 <div className="flex items-center gap-1.5 text-[10.5px] text-zinc-400">
                   <MapPin className="h-3 w-3 text-zinc-500" />
-                  <span>Location</span>
+                  <span>Origin</span>
                 </div>
                 <div className="mt-1 text-[13px] @4xl:text-[14px] font-normal text-white">
-                  Madrid, Spanyol
+                  Zurich, Switzerland
                 </div>
               </ScrollStaggerLine>
             </div>
@@ -1343,7 +1343,7 @@ function AnimoraServicesSection({
               prefersReducedMotion={prefersReducedMotion}
             >
               <div className="mt-6 @md:mt-0 text-[14px] @4xl:text-[15.5px] font-normal tracking-[-0.015em] text-zinc-100">
-                Taskmaster Landing Page
+                Nordic Cloud Suite
               </div>
             </ScrollStaggerLine>
           </div>
@@ -1383,20 +1383,20 @@ function AnimoraServicesSection({
                 <div>
                   <div className="flex items-center gap-1.5 text-[10.5px] text-zinc-400">
                     <User className="h-3 w-3 text-zinc-500" />
-                    <span>Client</span>
+                    <span>Founder</span>
                   </div>
                   <div className="mt-1 text-[13px] @4xl:text-[14px] font-normal text-white">
-                    Alex P.
+                    Clara Bennett
                   </div>
                 </div>
 
                 <div>
                   <div className="flex items-center gap-1.5 text-[10.5px] text-zinc-400">
                     <Calendar className="h-3 w-3 text-zinc-500" />
-                    <span>Year</span>
+                    <span>Launch</span>
                   </div>
                   <div className="mt-1 text-[13px] @4xl:text-[14px] font-normal tabular-nums text-white">
-                    2024
+                    2025
                   </div>
                 </div>
               </ScrollStaggerLine>
@@ -1410,10 +1410,10 @@ function AnimoraServicesSection({
               >
                 <div className="flex items-center gap-1.5 text-[10.5px] text-zinc-400">
                   <MapPin className="h-3 w-3 text-zinc-500" />
-                  <span>Location</span>
+                  <span>Origin</span>
                 </div>
                 <div className="mt-1 text-[13px] @4xl:text-[14px] font-normal text-white">
-                  Sydney, Australia
+                  Toronto, Canada
                 </div>
               </ScrollStaggerLine>
             </div>
@@ -1425,7 +1425,7 @@ function AnimoraServicesSection({
               prefersReducedMotion={prefersReducedMotion}
             >
               <div className="mt-6 @md:mt-0 text-[14px] @4xl:text-[15.5px] font-normal tracking-[-0.015em] text-zinc-100">
-                Urbantriv Landing Page
+                Atelier Commerce
               </div>
             </ScrollStaggerLine>
           </div>
@@ -1442,17 +1442,17 @@ function AnimoraServicesSection({
             <div className="group relative aspect-square min-h-[280px] @md:min-h-[320px] @4xl:min-h-[360px] w-full overflow-hidden rounded-[18px] @md:rounded-[20px] bg-zinc-950 border border-white/10">
               <img
                 src={ANIMORA_WORK_IMAGES.fashion}
-                alt="Uncover Your Signature Style"
+                alt="Kanso Editorial Store"
                 loading="lazy"
                 className="absolute inset-0 h-full w-full object-cover"
               />
 
               <button
                 type="button"
-                aria-label="Play Video"
+                aria-label="Watch Reel"
                 className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex h-[76px] w-[76px] @md:h-[88px] @md:w-[88px] items-center justify-center rounded-full bg-white text-[11px] @md:text-[11.5px] font-medium text-zinc-950 shadow-[0_14px_34px_rgba(0,0,0,0.45)] transition-transform duration-300 group-hover:scale-110 cursor-pointer"
               >
-                Play Video
+                Watch Reel
               </button>
             </div>
           </motion.div>
@@ -1516,20 +1516,20 @@ function AnimoraServicesSection({
                     <div>
                       <div className="flex items-center gap-1.5 text-[10.5px] text-zinc-400">
                         <User className="h-3 w-3 text-zinc-500" />
-                        <span>Client</span>
+                        <span>Founder</span>
                       </div>
                       <div className="mt-1 text-[13px] @4xl:text-[14px] font-normal text-white">
-                        Claire R.
+                        Lucas Moreau
                       </div>
                     </div>
 
                     <div>
                       <div className="flex items-center gap-1.5 text-[10.5px] text-zinc-400">
                         <Calendar className="h-3 w-3 text-zinc-500" />
-                        <span>Year</span>
+                        <span>Launch</span>
                       </div>
                       <div className="mt-1 text-[13px] @4xl:text-[14px] font-normal tabular-nums text-white">
-                        2025
+                        2026
                       </div>
                     </div>
                   </ScrollStaggerLine>
@@ -1543,10 +1543,10 @@ function AnimoraServicesSection({
                   >
                     <div className="flex items-center gap-1.5 text-[10.5px] text-zinc-400">
                       <MapPin className="h-3 w-3 text-zinc-500" />
-                      <span>Location</span>
+                      <span>Origin</span>
                     </div>
                     <div className="mt-1 text-[13px] @4xl:text-[14px] font-normal text-white">
-                      London, UK
+                      Paris, France
                     </div>
                   </ScrollStaggerLine>
                 </div>
@@ -1559,10 +1559,10 @@ function AnimoraServicesSection({
                 >
                   <div className="mt-6 @sm:mt-0">
                     <div className="text-[14px] @4xl:text-[15.5px] font-normal tracking-[-0.015em] text-zinc-100">
-                      Tesseract Landing Page
+                      Prism Data Studio
                     </div>
                     <div className="mt-1 text-[11px] text-zinc-500">
-                      Interface Design
+                      Product &amp; Interface
                     </div>
                   </div>
                 </ScrollStaggerLine>
@@ -1583,20 +1583,20 @@ function AnimoraServicesSection({
                     <div>
                       <div className="flex items-center gap-1.5 text-[10.5px] text-zinc-400">
                         <User className="h-3 w-3 text-zinc-500" />
-                        <span>Client</span>
+                        <span>Founder</span>
                       </div>
                       <div className="mt-1 text-[13px] @4xl:text-[14px] font-normal text-white">
-                        Hirono C.
+                        Sora Takahashi
                       </div>
                     </div>
 
                     <div>
                       <div className="flex items-center gap-1.5 text-[10.5px] text-zinc-400">
                         <Calendar className="h-3 w-3 text-zinc-500" />
-                        <span>Year</span>
+                        <span>Launch</span>
                       </div>
                       <div className="mt-1 text-[13px] @4xl:text-[14px] font-normal tabular-nums text-white">
-                        2025
+                        2026
                       </div>
                     </div>
                   </ScrollStaggerLine>
@@ -1610,10 +1610,10 @@ function AnimoraServicesSection({
                   >
                     <div className="flex items-center gap-1.5 text-[10.5px] text-zinc-400">
                       <MapPin className="h-3 w-3 text-zinc-500" />
-                      <span>Location</span>
+                      <span>Origin</span>
                     </div>
                     <div className="mt-1 text-[13px] @4xl:text-[14px] font-normal text-white">
-                      Manchester, UK
+                      Osaka, Japan
                     </div>
                   </ScrollStaggerLine>
                 </div>
@@ -1626,10 +1626,10 @@ function AnimoraServicesSection({
                 >
                   <div>
                     <div className="text-[14px] @4xl:text-[15.5px] font-normal tracking-[-0.015em] text-zinc-100">
-                      CashCraft App
+                      VaultPay Mobile
                     </div>
                     <div className="mt-1 text-[11px] text-zinc-500">
-                      Interface Design
+                      Product &amp; Interface
                     </div>
                   </div>
                 </ScrollStaggerLine>
@@ -1642,7 +1642,7 @@ function AnimoraServicesSection({
                   fromX={110}
                   prefersReducedMotion={prefersReducedMotion}
                 >
-                  We craft designs that don&apos;t just look good they
+                  We engineer interfaces that don&apos;t just impress—they
                 </ScrollStaggerLine>
                 <ScrollStaggerLine
                   progress={smoothSegment2Progress}
@@ -1650,7 +1650,7 @@ function AnimoraServicesSection({
                   fromX={110}
                   prefersReducedMotion={prefersReducedMotion}
                 >
-                  work. Elevate your brand, boost your sales, and
+                  perform. Sharpen your positioning, accelerate
                 </ScrollStaggerLine>
                 <ScrollStaggerLine
                   progress={smoothSegment2Progress}
@@ -1658,7 +1658,7 @@ function AnimoraServicesSection({
                   fromX={110}
                   prefersReducedMotion={prefersReducedMotion}
                 >
-                  leave a lasting impression.
+                  growth, and command attention.
                 </ScrollStaggerLine>
               </div>
             </div>
@@ -1672,47 +1672,32 @@ function AnimoraServicesSection({
 interface AnimoraTestimonialItem {
   id: string;
   author: string;
-  lines: string[];
+  quote: string;
   image: string;
 }
 
 const ANIMORA_TESTIMONIALS: AnimoraTestimonialItem[] = [
   {
     id: "brenda",
-    author: "Brenda Carter",
-    lines: [
-      "This agency completely transformed our",
-      "brand with a design that is not only clean and",
-      "modern but also incredibly impactful. The",
-      "attention to detail and strategic approach",
-      "elevated our visual identity.",
-    ],
+    author: "Camille Dubois",
+    quote:
+      "From the very first prototype, their team grasped our product vision better than anyone we had ever hired. The resulting experience feels effortless, crisp, and engineered to elevate our brand for years to come.",
     image:
       "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_480,h_480,c_fill,g_face/v1790145139/pexels-photo-1036623-1790145143487.jpg",
   },
   {
     id: "clarence",
-    author: "Clarence Brooks",
-    lines: [
-      "Working with Animora felt effortless from",
-      "day one. Every layout, interaction, and",
-      "typographic choice had clear intent behind",
-      "it—our conversion rate doubled within",
-      "weeks of launch.",
-    ],
+    author: "Ethan Gallagher",
+    quote:
+      "Every single layout decision carried clear strategic intent behind it. Our onboarding drop-off fell by more than half right after launch, and customers constantly praise how fluid and responsive the platform feels.",
     image:
       "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_480,h_480,c_fill,g_face/v1790145139/pexels-photo-1587009-1790145143488.jpg",
   },
   {
     id: "marcus",
-    author: "Marcus Vance",
-    lines: [
-      "They cut through all the visual noise and",
-      "delivered a cohesive design system that",
-      "our engineering team loves building with.",
-      "A rare blend of taste, speed, and",
-      "craftsmanship.",
-    ],
+    author: "Maya Lin",
+    quote:
+      "Partnering with them gave our entire brand a cohesive voice across both web and mobile. Their engineering handoff was spotless, and our product release velocity doubled almost overnight across every core team.",
     image:
       "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_480,h_480,c_fill,g_face/v1790082180/pexels-photo-1520760-1790082180553.jpg",
   },
@@ -1724,6 +1709,133 @@ const TESTIMONIAL_LINE_DELAYS: number[][] = [
   [0.2, 0.0, 0.42, 0.1, 0.32],
   [0.1, 0.36, 0.0, 0.46, 0.22],
 ];
+
+function AnimoraVisualLineQuote({
+  id,
+  quote,
+  activeIndex,
+  isDark,
+  isInView,
+  prefersReducedMotion,
+}: {
+  id: string;
+  quote: string;
+  activeIndex: number;
+  isDark: boolean;
+  isInView: boolean;
+  prefersReducedMotion: boolean | null;
+}) {
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const measureRef = useRef<HTMLParagraphElement>(null);
+  const [visualLines, setVisualLines] = useState<string[]>([quote]);
+
+  useLayoutEffect(() => {
+    const measureEl = measureRef.current;
+    if (!measureEl) return;
+
+    const computeLines = () => {
+      const spans = Array.from(
+        measureEl.querySelectorAll<HTMLSpanElement>("[data-word]"),
+      );
+      if (spans.length === 0) return;
+
+      const lines: string[] = [];
+      let currentTop: number | null = null;
+      let currentWords: string[] = [];
+
+      for (const span of spans) {
+        const top = span.getBoundingClientRect().top;
+        const word = span.dataset.word ?? "";
+        if (currentTop === null || Math.abs(top - currentTop) <= 6) {
+          if (currentTop === null) currentTop = top;
+          currentWords.push(word);
+        } else {
+          lines.push(currentWords.join(" "));
+          currentTop = top;
+          currentWords = [word];
+        }
+      }
+      if (currentWords.length > 0) {
+        lines.push(currentWords.join(" "));
+      }
+      setVisualLines(lines.length > 0 ? lines : [quote]);
+    };
+
+    computeLines();
+    let cancelled = false;
+    document.fonts?.ready.then(() => {
+      if (!cancelled) computeLines();
+    });
+
+    if (typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(computeLines);
+    ro.observe(measureEl);
+
+    return () => {
+      cancelled = true;
+      ro.disconnect();
+    };
+  }, [quote]);
+
+  const quoteClasses = cn(
+    "m-0 w-full text-[15.5px] @sm:text-[17.5px] @md:text-[22px] @3xl:text-[28px] @4xl:text-[32px]",
+    "leading-[1.34] tracking-[-0.03em] font-normal",
+    isDark ? "text-white" : "text-zinc-950",
+  );
+
+  const lineDelays =
+    TESTIMONIAL_LINE_DELAYS[activeIndex % TESTIMONIAL_LINE_DELAYS.length];
+
+  return (
+    <div ref={wrapperRef} className="relative w-full">
+      {/* Hidden continuous text measurer to detect natural visual line breaks */}
+      <p
+        ref={measureRef}
+        aria-hidden="true"
+        className={cn(
+          quoteClasses,
+          "pointer-events-none invisible absolute left-0 right-1 top-0",
+        )}
+      >
+        {quote.split(" ").map((word, idx) => (
+          <React.Fragment key={idx}>
+            <span data-word={word} className="inline-block whitespace-nowrap">
+              {word}
+            </span>{" "}
+          </React.Fragment>
+        ))}
+      </p>
+
+      <blockquote className={cn(quoteClasses, "space-y-1.5 @md:space-y-2.5")}>
+        {visualLines.map((line, lineIdx) => {
+          const delay = lineDelays[lineIdx % lineDelays.length];
+          return (
+            <motion.span
+              key={`${id}-line-${lineIdx}`}
+              initial={
+                prefersReducedMotion ? false : { opacity: 0, scale: 0.55 }
+              }
+              animate={
+                prefersReducedMotion || isInView
+                  ? { opacity: 1, scale: 1 }
+                  : { opacity: 0, scale: 0.55 }
+              }
+              transition={{
+                duration: 0.95,
+                delay: prefersReducedMotion ? 0 : delay,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              style={{ transformOrigin: "center center" }}
+              className="block w-full"
+            >
+              {line}
+            </motion.span>
+          );
+        })}
+      </blockquote>
+    </div>
+  );
+}
 
 function QuoteMarkGlyph({ className }: { className?: string }) {
   return (
@@ -1813,7 +1925,7 @@ function AnimoraTestimonialSection({
                 isDark ? "text-zinc-400" : "text-zinc-500",
               )}
             >
-              (04) TESTIMONIAL
+              (04) PARTNER FEEDBACK
             </div>
           </div>
 
@@ -1869,49 +1981,14 @@ function AnimoraTestimonialSection({
                   transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
                   className="w-full"
                 >
-                  <blockquote
-                    className={cn(
-                      "m-0 w-full space-y-1.5 @md:space-y-2.5 text-[15.5px] @sm:text-[17.5px] @md:text-[22px] @3xl:text-[28px] @4xl:text-[32px]",
-                      "leading-[1.28] tracking-[-0.03em] font-normal",
-                      isDark ? "text-white" : "text-zinc-950",
-                    )}
-                  >
-                    {current.lines.map((line, lineIdx) => {
-                      const lineDelays =
-                        TESTIMONIAL_LINE_DELAYS[
-                          activeIndex % TESTIMONIAL_LINE_DELAYS.length
-                        ];
-                      const delay = lineDelays[lineIdx % lineDelays.length];
-
-                      return (
-                        <motion.span
-                          key={`${current.id}-line-${lineIdx}`}
-                          initial={
-                            prefersReducedMotion
-                              ? false
-                              : { opacity: 0, scale: 0.55 }
-                          }
-                          animate={
-                            prefersReducedMotion || isInView
-                              ? { opacity: 1, scale: 1 }
-                              : { opacity: 0, scale: 0.55 }
-                          }
-                          transition={{
-                            duration: 0.95,
-                            delay: prefersReducedMotion ? 0 : delay,
-                            ease: [0.22, 1, 0.36, 1],
-                          }}
-                          style={{ transformOrigin: "center center" }}
-                          className={cn(
-                            "block w-full rounded-lg px-3 py-0.5",
-                            isDark ? "bg-white/[0.05]" : "bg-zinc-100/90",
-                          )}
-                        >
-                          {line}
-                        </motion.span>
-                      );
-                    })}
-                  </blockquote>
+                  <AnimoraVisualLineQuote
+                    id={current.id}
+                    quote={current.quote}
+                    activeIndex={activeIndex}
+                    isDark={isDark}
+                    isInView={isInView}
+                    prefersReducedMotion={prefersReducedMotion}
+                  />
 
                   <div className="mt-7 w-fit min-w-[180px] overflow-hidden">
                     <motion.div
@@ -1958,7 +2035,7 @@ function AnimoraTestimonialSection({
                     isDark ? "text-zinc-400" : "text-zinc-500",
                   )}
                 >
-                  <span>Next Slide</span>
+                  <span>Next Story</span>
                   <ArrowRight className="h-3 w-3 transition-transform duration-300 group-hover:translate-x-0.5" />
                 </div>
                 <div className="mt-0.5 min-w-0 @sm:min-w-[140px] overflow-hidden">
@@ -2036,16 +2113,16 @@ function AnimoraTestimonialSection({
 
 const FOOTER_LINK_COLUMNS = [
   {
-    heading: "GENERAL",
-    links: ["Home", "About", "Services", "Project", "Testimonial"],
+    heading: "NAVIGATE",
+    links: ["Studio", "Philosophy", "Capabilities", "Showcase", "Reviews"],
   },
   {
-    heading: "ABOUT",
-    links: ["Pricing", "Careers", "Discount"],
+    heading: "COMPANY",
+    links: ["Retainers", "Open Roles", "Journal"],
   },
   {
-    heading: "RESOURCES",
-    links: ["Free Content", "Glossary", "Tutorials"],
+    heading: "ARCHIVE",
+    links: ["Case Studies", "Design Tokens", "Playbook"],
   },
 ];
 
@@ -2112,9 +2189,9 @@ function AnimoraFooterSection({
               }}
               className="relative z-10 m-0 text-[24px] @sm:text-[28px] @md:text-[31px] @3xl:text-[33px] @4xl:text-[37px] leading-[1.08] tracking-[-0.035em] font-normal text-white @md:whitespace-nowrap"
             >
-              Let&apos;s Create Something
+              Ready to Build
               <br />
-              Legendary.
+              What&apos;s Next.
             </motion.h2>
 
             {/* Stacked Tilted Image Accent */}
@@ -2194,9 +2271,9 @@ function AnimoraFooterSection({
                 if (submitted) setSubmitted(false);
               }}
               placeholder={
-                submitted ? "Thanks! We'll be in touch." : "Send email to us"
+                submitted ? "Got it! We'll reach out soon." : "Drop your email"
               }
-              aria-label="Send email to us"
+              aria-label="Drop your email"
               className="w-full bg-transparent text-[12.5px] @md:text-[13px] text-white placeholder:text-zinc-500 focus:outline-none"
             />
             <button
@@ -2209,18 +2286,18 @@ function AnimoraFooterSection({
           </motion.form>
         </div>
 
-        {/* Right Side: 2x2 Contact Grid (aligned with RESOURCES right edge) */}
+        {/* Right Side: 2x2 Contact Grid (aligned with ARCHIVE right edge) */}
         <div className="@3xl:col-span-5 grid grid-cols-1 @sm:grid-cols-2 gap-x-6 @md:gap-x-8 gap-y-6 @md:gap-y-8">
           <div>
             <motion.div
               {...revealProps(0.08)}
               className="text-[10px] font-medium tracking-[0.06em] uppercase text-zinc-500"
             >
-              LOCATION
+              STUDIO
             </motion.div>
             <div className="mt-2 text-[12.5px] @md:text-[13.5px] leading-[1.45] text-zinc-200">
-              <motion.div {...revealProps(0.22)}>4517 Washington Ave.</motion.div>
-              <motion.div {...revealProps(0.36)}>Manchester, 39495</motion.div>
+              <motion.div {...revealProps(0.22)}>742 Evergreen Terrace</motion.div>
+              <motion.div {...revealProps(0.36)}>Brooklyn, NY 11201</motion.div>
             </div>
           </div>
 
@@ -2229,13 +2306,13 @@ function AnimoraFooterSection({
               {...revealProps(0.08)}
               className="text-[10px] font-medium tracking-[0.06em] uppercase text-zinc-500"
             >
-              CALL US
+              DIRECT LINE
             </motion.div>
             <motion.div
               {...revealProps(0.22)}
               className="mt-2 text-[12.5px] @md:text-[13.5px] leading-[1.45] text-zinc-200 tabular-nums"
             >
-              + (201) 555-0124
+              + (415) 890-4312
             </motion.div>
           </div>
 
@@ -2244,13 +2321,13 @@ function AnimoraFooterSection({
               {...revealProps(0.48)}
               className="text-[10px] font-medium tracking-[0.06em] uppercase text-zinc-500"
             >
-              EMAIL
+              INQUIRIES
             </motion.div>
             <motion.div
               {...revealProps(0.62)}
               className="mt-2 text-[12.5px] @md:text-[13.5px] leading-[1.45] text-zinc-200"
             >
-              hello@animora.com
+              hello@veltora.studio
             </motion.div>
           </div>
 
@@ -2259,13 +2336,13 @@ function AnimoraFooterSection({
               {...revealProps(0.48)}
               className="text-[10px] font-medium tracking-[0.06em] uppercase text-zinc-500"
             >
-              OPEN TIME
+              HOURS
             </motion.div>
             <motion.div
               {...revealProps(0.62)}
               className="mt-2 text-[12.5px] @md:text-[13.5px] leading-[1.45] text-zinc-200 tabular-nums"
             >
-              09.00am - 06.00pm
+              09:30am - 06:30pm
             </motion.div>
           </div>
         </div>
@@ -2305,7 +2382,7 @@ function AnimoraFooterSection({
             {...revealProps(0.16)}
             className="text-[10px] font-medium tracking-[0.06em] uppercase text-zinc-500"
           >
-            SOCIAL
+            CONNECT
           </motion.div>
           <motion.div
             {...revealProps(0.28)}
@@ -2351,7 +2428,7 @@ function AnimoraFooterSection({
       <div className="mt-3.5 @md:mt-7 -mx-5 @md:-mx-8 @4xl:-mx-12 overflow-x-hidden py-1 select-none">
         {prefersReducedMotion ? (
           <div className="px-5 text-[46px] @sm:text-[64px] @md:text-[96px] @3xl:text-[132px] @4xl:text-[152px] leading-[1.18] tracking-[-0.04em] font-normal text-white whitespace-nowrap">
-            Creative-Agency-Animora
+            Digital-Studio-Veltora
           </div>
         ) : (
           <motion.div
@@ -2360,13 +2437,13 @@ function AnimoraFooterSection({
             transition={{ duration: 90, repeat: Infinity, ease: "linear" }}
           >
             <span className="pr-10 text-[46px] @sm:text-[64px] @md:text-[96px] @3xl:text-[132px] @4xl:text-[152px] leading-[1.18] tracking-[-0.04em] font-normal text-white whitespace-nowrap">
-              Creative-Agency-Animora-Creative-Agency-Animora-
+              Digital-Studio-Veltora-Digital-Studio-Veltora-
             </span>
             <span
               aria-hidden="true"
               className="pr-10 text-[46px] @sm:text-[64px] @md:text-[96px] @3xl:text-[132px] @4xl:text-[152px] leading-[1.18] tracking-[-0.04em] font-normal text-white whitespace-nowrap"
             >
-              Creative-Agency-Animora-Creative-Agency-Animora-
+              Digital-Studio-Veltora-Digital-Studio-Veltora-
             </span>
           </motion.div>
         )}
@@ -2374,21 +2451,21 @@ function AnimoraFooterSection({
 
       {/* Bottom Legal Bar */}
       <div className="mt-8 @md:mt-11 flex flex-col @md:flex-row items-center justify-between gap-3 text-[11px] text-zinc-400">
-        <div>© 2026 Animora, All rights reserved</div>
+        <div>© 2026 Veltora Studio, All rights reserved</div>
         <div className="flex items-center gap-6">
           <a
             href="#terms"
             onClick={(e) => e.preventDefault()}
             className="hover:text-white transition-colors"
           >
-            Terms &amp; Condition
+            Terms of Use
           </a>
           <a
             href="#privacy"
             onClick={(e) => e.preventDefault()}
             className="hover:text-white transition-colors"
           >
-            Privacy Policy
+            Privacy Notice
           </a>
         </div>
       </div>
@@ -2478,7 +2555,7 @@ function AnimoraExpandableDescription({
                   onClick={() => setExpanded(false)}
                   className={toggleBtnClass}
                 >
-                  See less
+                  Collapse
                 </button>
               </>
             )}
@@ -2492,7 +2569,7 @@ function AnimoraExpandableDescription({
               onClick={() => setExpanded(true)}
               className={toggleBtnClass}
             >
-              See more
+              Expand
             </button>
           </>
         )}
@@ -2511,11 +2588,11 @@ function AnimoraHeroPreview({
   const isDark = theme === "dark";
   const prefersReducedMotion = useReducedMotion();
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [activeNav, setActiveNav] = useState("Home");
+  const [activeNav, setActiveNav] = useState("Studio");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [offerDismissed, setOfferDismissed] = useState(false);
 
-  const navItems = ["Home", "About", "Services", "Project", "Testimonial"];
+  const navItems = ["Studio", "Philosophy", "Capabilities", "Showcase", "Reviews"];
 
   useEffect(() => {
     const video = videoRef.current;
@@ -2550,7 +2627,7 @@ function AnimoraHeroPreview({
   return (
     <div
       className={cn(
-        "not-prose @container relative w-full overflow-x-clip transition-colors duration-300",
+        "not-prose antialiased @container relative w-full overflow-x-clip transition-colors duration-300",
         "p-2.5 @md:p-3.5 @4xl:p-4",
         isDark ? "bg-[#090B0C] text-zinc-100" : "bg-white text-zinc-950",
       )}
@@ -2589,7 +2666,7 @@ function AnimoraHeroPreview({
                   <div className="flex items-center gap-2">
                     <AnimoraLogoMark />
                     <span className="text-[16px] font-semibold tracking-tight">
-                      Animora
+                      Veltora
                     </span>
                   </div>
                   <button
@@ -2636,7 +2713,7 @@ function AnimoraHeroPreview({
                     : "bg-zinc-950 text-white",
                 )}
               >
-                <span>Say Hello</span>
+                <span>Let&apos;s Talk</span>
                 <WaveHandIcon />
               </button>
             </motion.aside>
@@ -2702,7 +2779,7 @@ function AnimoraHeroPreview({
                 isDark ? "text-white" : "text-zinc-950",
               )}
             >
-              Animora
+              Veltora
             </span>
           </a>
 
@@ -2761,7 +2838,7 @@ function AnimoraHeroPreview({
                 isDark ? "text-zinc-100" : "text-zinc-900",
               )}
             >
-              <span>Say Hello</span>
+              <span>Let&apos;s Talk</span>
               <WaveHandIcon />
             </a>
 
@@ -2797,9 +2874,9 @@ function AnimoraHeroPreview({
                 isDark ? "text-white" : "text-zinc-950",
               )}
             >
-              Where Simplicity
+              Crafting Digital
               <br />
-              Meets Genius.
+              Motion &amp; Form.
             </h1>
           </motion.div>
 
@@ -2811,7 +2888,7 @@ function AnimoraHeroPreview({
             className="w-full @3xl:w-[36%] @4xl:w-[38%] @5xl:w-[40%] max-w-[340px] @5xl:max-w-[435px] @3xl:mr-2 @4xl:mr-8 @5xl:mr-[100px]"
           >
             <AnimoraExpandableDescription
-              text="We craft bold, strategic, and unforgettable designs that don't just look good they work. Elevate your brand with clarity, creativity, and impact."
+              text="Every pixel, motion curve, and interaction is crafted to command attention and turn visitors into loyal advocates for your flagship product."
               isDark={isDark}
             />
 
@@ -2829,7 +2906,7 @@ function AnimoraHeroPreview({
                       : "bg-zinc-950 text-white group-hover:bg-zinc-800",
                   )}
                 >
-                  Get Started
+                  Book a Call
                 </span>
                 <span
                   className={cn(
@@ -2865,9 +2942,9 @@ function AnimoraHeroPreview({
                   )}
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <div className="text-[11.5px] leading-[1.3] font-medium text-white drop-shadow-sm">
-                      <div>This Special Offer</div>
-                      <div>Just for You!</div>
+                    <div className="text-[11.5px] leading-[1.3] font-normal text-white drop-shadow-sm">
+                      <div>Tailored Design</div>
+                      <div>For Your Brand</div>
                     </div>
                     <button
                       type="button"
@@ -2888,10 +2965,10 @@ function AnimoraHeroPreview({
                       />
                       <div className="min-w-0 leading-tight">
                         <div className="text-[10px] font-medium text-zinc-600 dark:text-zinc-300 truncate">
-                          Monthly Plan
+                          Studio Pass
                         </div>
                         <div className="text-[12.5px] font-bold text-zinc-950 dark:text-white tabular-nums">
-                          $1000
+                          $1250
                           <span className="text-[9.5px] font-normal text-zinc-400 ml-0.5">
                             /mo
                           </span>
@@ -2901,7 +2978,7 @@ function AnimoraHeroPreview({
 
                     <button
                       type="button"
-                      aria-label="Explore Monthly Plan"
+                      aria-label="Explore Studio Pass"
                       className="h-8 w-8 rounded-full bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 flex items-center justify-center shrink-0 hover:scale-105 transition-transform"
                     >
                       <ArrowUpRight className="h-3.5 w-3.5" />
@@ -2909,7 +2986,7 @@ function AnimoraHeroPreview({
                   </div>
 
                   <div className="mt-2 px-1 text-[9px] text-white/75">
-                    Limited spots available
+                    2 slots remaining
                   </div>
                 </motion.div>
               )}
@@ -2920,13 +2997,13 @@ function AnimoraHeroPreview({
           <div className="relative flex items-center justify-between px-5 pb-4 @md:px-8 @md:pb-6 @4xl:px-10 @4xl:pb-7">
             {/* Bottom Left: Copyright */}
             <div className="text-[11.5px] font-medium text-white/90 tracking-wide drop-shadow-sm">
-              ©2026
+              EST. 2026
             </div>
 
-            {/* Bottom Center: Animated Mouse Icon + Scroll Down (truly centered) */}
+            {/* Bottom Center: Animated Mouse Icon + Explore Work (truly centered) */}
             <button
               type="button"
-              aria-label="Scroll down"
+              aria-label="Explore Work"
               className="hidden @sm:inline-flex @md:absolute @md:left-1/2 @md:-translate-x-1/2 items-center gap-2 text-[11.5px] font-medium text-white/95 hover:text-white transition-colors drop-shadow-sm"
             >
               <span
@@ -2947,7 +3024,7 @@ function AnimoraHeroPreview({
                   className="h-[4px] w-[2px] rounded-full bg-white"
                 />
               </span>
-              <span>Scroll Down</span>
+              <span>Explore Work</span>
             </button>
 
             {/* Bottom Right: 3 Circular Social Buttons */}
