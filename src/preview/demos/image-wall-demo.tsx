@@ -97,7 +97,7 @@ export default function ImageWallDemo({
   const resolvedMs = typeof interval === "number" && interval > 0 ? interval : intervalTime;
 
   return (
-    <div className="w-full overflow-hidden rounded-2xl border border-border bg-background">
+    <div className="w-full overflow-hidden rounded-[1.75rem] bg-background shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]">
       <ImageWall
         items={ITEMS}
         interval={isIntervalEnabled ? resolvedMs : false}

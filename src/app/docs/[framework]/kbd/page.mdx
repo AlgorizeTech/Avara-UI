@@ -8,58 +8,91 @@ import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 
 # Shadcn Kbd
 
-A semantic `<kbd>` typography component (`Kbd`) with a bordered keycap style for keyboard shortcuts and command hints.
+Soft raised keycaps that know your platform, blur in key by key, and press down when the real keys do.
 
-export const usageDefault = `import { Kbd } from "@/components/custom/blocks/KbdBlock";
+export const usageShortcut = `import { Shortcut } from "@/components/custom/blocks/KbdBlock";
 
-export default function BasicKbd() {
-  return <Kbd>⌘</Kbd>;
+export default function SearchHint() {
+  return <Shortcut keys="mod+k" size="lg" />;
 }`;
 
-export const usageCombinations = `import { Kbd } from "@/components/custom/blocks/KbdBlock";
+export const usageKey = `import { Kbd } from "@/components/custom/blocks/KbdBlock";
 
-export default function ShortcutList() {
+export default function SingleKeys() {
   return (
-    <div className="flex flex-col items-center gap-3">
-      <p className="text-sm font-medium text-muted-foreground mb-2">Common Combinations</p>
-
-      <div className="flex items-center gap-2 text-foreground/80">
-        <span className="text-sm">Save file:</span>
-        <div className="flex items-center gap-1">
-          <Kbd>⌘</Kbd>
-          <Kbd>S</Kbd>
-        </div>
-      </div>
-
-      <div className="flex items-center gap-2 text-foreground/80">
-        <span className="text-sm">Force Reload:</span>
-        <div className="flex items-center gap-1">
-          <Kbd>⇧</Kbd>
-          <Kbd>⌘</Kbd>
-          <Kbd>R</Kbd>
-        </div>
-      </div>
-
-      <div className="flex items-center gap-2 text-foreground/80">
-        <span className="text-sm">Open Terminal:</span>
-        <div className="flex items-center gap-1">
-          <Kbd>Ctrl</Kbd>
-          <span className="text-xs text-muted-foreground">+</span>
-          <Kbd>~</Kbd>
-        </div>
-      </div>
+    <div className="flex items-center gap-3">
+      <Kbd icon="command" />
+      <Kbd icon="shift" />
+      <Kbd icon="tab" />
+      <Kbd icon="enter" />
+      <Kbd>K</Kbd>
+      <Kbd>Esc</Kbd>
     </div>
   );
 }`;
 
-export const usageInline = `import { Kbd } from "@/components/custom/blocks/KbdBlock";
+export const usageText = `import { Shortcut } from "@/components/custom/blocks/KbdBlock";
 
-export default function InlineShortcut() {
+export default function TextLegends() {
   return (
-    <p className="text-sm leading-7">
-      Press <Kbd>⌘</Kbd> <Kbd>K</Kbd> to open the command palette, or{" "}
-      <Kbd>Esc</Kbd> to dismiss it.
+    <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
+      <Shortcut keys="mod+k" legend="text" size="lg" />
+      <Shortcut keys="mod+shift+enter" legend="text" size="lg" />
+    </div>
+  );
+}`;
+
+export const usageSizes = `import { Shortcut } from "@/components/custom/blocks/KbdBlock";
+
+export default function Sizes() {
+  return (
+    <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
+      <Shortcut keys="mod+shift+p" size="sm" />
+      <Shortcut keys="mod+shift+p" size="md" />
+      <Shortcut keys="mod+shift+p" size="lg" />
+    </div>
+  );
+}`;
+
+export const usageLive = `import { Shortcut } from "@/components/custom/blocks/KbdBlock";
+
+export default function LiveKeys() {
+  return (
+    <div className="flex flex-col items-center gap-4">
+      <Shortcut keys="mod+shift+k" size="lg" listen />
+      <p className="text-center text-xs text-muted-foreground sm:text-sm">
+        Hold the keys on your keyboard.
+      </p>
+    </div>
+  );
+}`;
+
+export const usageInline = `import { Shortcut } from "@/components/custom/blocks/KbdBlock";
+
+export default function InlineHint() {
+  return (
+    <p className="text-center text-sm leading-8 text-foreground/80">
+      Press <Shortcut keys="mod+k" size="sm" /> to search, or{" "}
+      <Shortcut keys="esc" size="sm" /> to close.
     </p>
+  );
+}`;
+
+export const usageSheet = `import { ShortcutList } from "@/components/custom/blocks/KbdBlock";
+
+export default function EditorShortcuts() {
+  return (
+    <ShortcutList
+      title="Editor shortcuts"
+      items={[
+        { label: "Command palette", keys: "mod+k" },
+        { label: "Quick open", keys: "mod+p" },
+        { label: "Toggle sidebar", keys: "mod+b" },
+        { label: "Find in files", keys: "mod+shift+f" },
+        { label: "Close tab", keys: "mod+w" },
+        { label: "Dismiss", keys: "esc" },
+      ]}
+    />
   );
 }`;
 
@@ -72,54 +105,96 @@ export default function InlineShortcut() {
   installation={<Installation name="kbd" usage="below" />}
   examples={[
     {
-      title: "Kbd",
-      description: "A single key, rendered as a semantic `<kbd>` element.",
+      title: "Shortcut",
+      description: "A whole combination in one tag. `mod` shows ⌘ on a Mac and Ctrl everywhere else.",
       propNotes: [
         {
-          prop: "children",
-          effect:
-            "is the key glyph — the component adds no label text of its own.",
+          prop: "keys",
+          value: '"mod+k"',
+          effect: "is the combination, keys joined with `+`.",
         },
       ],
-      props: { example: "single" },
-      usage: usageDefault,
+      props: { example: "shortcut" },
+      ground: "stone",
+      usage: usageShortcut,
       code: extractCode("src/components/custom/blocks/KbdBlock.tsx"),
     },
     {
-      title: "Combinations",
+      title: "Text legends",
+      description: "The same keys spelled out. Pick whichever suits your product; icons are the default.",
       propNotes: [
         {
-          prop: "children",
-          effect:
-            "holds one key each — sequence several `Kbd` elements side by side to spell out a shortcut.",
+          prop: "legend",
+          value: '"text"',
+          effect: "writes Ctrl, Shift and Enter as words instead of drawing icons.",
         },
       ],
-      props: {},
-      usage: usageCombinations,
+      props: { example: "text" },
+      ground: "stone",
+      usage: usageText,
     },
     {
-      title: "Inline in text",
+      title: "Single keys",
+      description: "`Kbd` is the bare keycap. Give it an `icon`, or text as children.",
+      props: { example: "key" },
+      ground: "stone",
+      usage: usageKey,
+    },
+    {
+      title: "Sizes",
       propNotes: [
         {
           prop: "size",
-          value: '"sm"',
-          effect:
-            "keeps keys on the text baseline so they read naturally inside prose.",
+          value: '"sm" | "md" | "lg"',
+          effect: "scales the keycap, and its text steps down a notch on narrow screens.",
         },
       ],
+      props: { example: "sizes" },
+      ground: "stone",
+      usage: usageSizes,
+    },
+    {
+      title: "Live keys",
+      description: "The caps press down while you hold the real keys.",
+      propNotes: [
+        {
+          prop: "listen",
+          effect: "tracks the keyboard while mounted.",
+        },
+      ],
+      props: { example: "live" },
+      ground: "stone",
+      usage: usageLive,
+    },
+    {
+      title: "Inline in text",
       props: { example: "inline" },
+      ground: "stone",
       usage: usageInline,
+    },
+    {
+      title: "Cheat sheet",
+      description: "A tray of shortcuts with a sliding Mac / Windows switch.",
+      propNotes: [
+        {
+          prop: "items",
+          effect: "is the list of `{ label, keys }` rows.",
+        },
+      ],
+      props: { example: "sheet" },
+      ground: "stone",
+      usage: usageSheet,
     },
   ]}
 />
 
 ## About Shadcn Kbd
 
-**What it is.** `Kbd` renders a styled native `<kbd>` element for single keys (`⌘`, `K`, `Esc`), multi-key shortcut sequences and inline prose hints. It is a forwardRef component with three sizes, and the default is `sm`.
+**What it is.** Three parts for showing keyboard shortcuts: `Kbd` (one raised keycap), `Shortcut` (a whole combination such as `mod+shift+k`) and `ShortcutList` (a labelled cheat sheet). `Shortcut` swaps `mod` for ⌘ or Ctrl by platform, and `listen` presses the caps down while the real keys are held.
 
-**How it is built.** A bordered, monospace keycap using the theme tokens `border-border`, `bg-muted` and `text-muted-foreground`, with a 1px bottom shadow that flips colour in dark mode. It is `pointer-events-none select-none`, so it is a label and never a control. It adds no npm dependency.
+**How it is built.** Native `<kbd>` elements, with hand-drawn icons that draw themselves in and nudge when pressed, on the theme tokens `bg-card` and `text-foreground`, lit by a soft shadow instead of a border. Keys blur in one by one and again when the platform changes, using the Web Animations API, so there is no animation dependency. `ShortcutList` has a sliding pill for the Mac / Windows switch and a hover pill for its rows. Reduced motion shows the end state at once.
 
-**When to use it.** Use `Kbd` inside command palettes, tooltips, search triggers and documentation prose wherever keyboard shortcuts are shown.
+**When to use it.** Use it beside menu items, search triggers, tooltips, command palettes and help screens. Pick `size="sm"` inside prose and `lg` for a hero hint.
 
 ## For AI agents
 
@@ -127,18 +202,20 @@ export default function InlineShortcut() {
 
 **When to use**
 
-- Displaying keyboard shortcuts (`⌘ K`, `Ctrl + ~`, `Esc`) in command menus, tooltips, or inline prose
+- Showing a keyboard shortcut (`⌘ K`, `Esc`, `Ctrl Shift P`) in a menu, tooltip, search trigger or help screen
+- A cheat sheet of shortcuts with a Mac / Windows switch
 
 **When not to use**
 
-- Clickable buttons: use <DocLink to="button">Button</DocLink>
+- A control the user clicks: use <DocLink to="button">Button</DocLink>
+- A palette of searchable commands: use <DocLink to="command-palette">Command Palette</DocLink>
 
 **Agent notes**
 
-- Named export: `import { Kbd } from "@/components/custom/blocks/KbdBlock"`; there is no default export.
-- One `Kbd` renders one key. For a combination, render several side by side and add any "+" separator yourself.
-- `size` is `"sm"` (the default), `"md"` or `"lg"`, so inline prose usually needs no `size` prop at all.
-- `Kbd` does not detect the platform. Choose `⌘` or `Ctrl` yourself.
+- Named exports: `import { Kbd, Shortcut, ShortcutList } from "@/components/custom/blocks/KbdBlock"`. There is no default export.
+- Prefer `<Shortcut keys="mod+k" />` over several `Kbd`. Keys are joined with `+`, or pass an array to include a literal `+` key.
+- `legend` is `"icon"` (default) or `"text"`. Icons exist for command, shift, enter, tab, backspace, space, windows and the arrows. Control, Option/Alt, Esc and letters are always text.
+- Components only display shortcuts. Register the real key handler yourself.
 
 </AgentBrief>
 
@@ -156,47 +233,81 @@ export default function InlineShortcut() {
     </thead>
     <tbody>
       <tr>
-        <td>
-          <code>size</code>
-        </td>
-        <td>
-          <code>"sm" | "md" | "lg"</code>
-        </td>
-        <td>
-          <code>"sm"</code>
-        </td>
-        <td>Controls the height, padding, and font-size of the key element.</td>
+        <td><code>Kbd size</code></td>
+        <td><code>"sm" | "md" | "lg"</code></td>
+        <td><code>"md"</code></td>
+        <td>Keycap height, padding and font size.</td>
       </tr>
       <tr>
+        <td><code>Kbd pressed</code></td>
+        <td><code>boolean</code></td>
+        <td><code>false</code></td>
+        <td>Draws the key pushed down.</td>
+      </tr>
+      <tr>
+        <td><code>Shortcut keys</code></td>
+        <td><code>string | string[]</code></td>
+        <td>required</td>
         <td>
-          <code>className</code>
-        </td>
-        <td>
-          <code>string</code>
-        </td>
-        <td>
-          <code>undefined</code>
-        </td>
-        <td>
-          Standard Tailwind CSS overrides. Useful for adding specific margin or
-          overriding the shadow if needed.
+          The combination, such as <code>"mod+shift+k"</code>. Known names
+          (<code>mod</code>, <code>cmd</code>, <code>ctrl</code>, <code>shift</code>,{" "}
+          <code>alt</code>, <code>enter</code>, <code>esc</code>, <code>tab</code>,{" "}
+          <code>backspace</code>, <code>space</code>, arrows) get platform legends.
         </td>
       </tr>
       <tr>
-        <td>
-          <code>...props</code>
-        </td>
-        <td>
-          <code>HTMLAttributes&lt;HTMLElement&gt;</code>
-        </td>
-        <td>
-          <code>{}</code>
-        </td>
-        <td>
-          Accepts all standard HTML attributes for a native{" "}
-          <code>&lt;kbd&gt;</code> element, including <code>title</code> or{" "}
-          <code>aria-label</code> for accessibility.
-        </td>
+        <td><code>Kbd icon</code></td>
+        <td><code>KeyIconName</code></td>
+        <td><code>undefined</code></td>
+        <td>Draws a key icon instead of <code>children</code>.</td>
+      </tr>
+      <tr>
+        <td><code>Shortcut legend</code></td>
+        <td><code>"icon" | "text"</code></td>
+        <td><code>"icon"</code></td>
+        <td>Icons for Command, Shift, Enter, Tab, arrows and similar, or words (<code>Ctrl</code>, <code>Shift</code>).</td>
+      </tr>
+      <tr>
+        <td><code>Shortcut size</code></td>
+        <td><code>"sm" | "md" | "lg"</code></td>
+        <td><code>"md"</code></td>
+        <td>Size of every keycap.</td>
+      </tr>
+      <tr>
+        <td><code>Shortcut platform</code></td>
+        <td><code>"auto" | "mac" | "windows"</code></td>
+        <td><code>"auto"</code></td>
+        <td>Which legends to show. <code>"auto"</code> reads the OS after mount.</td>
+      </tr>
+      <tr>
+        <td><code>Shortcut listen</code></td>
+        <td><code>boolean</code></td>
+        <td><code>false</code></td>
+        <td>Presses keys down while the real keys are held.</td>
+      </tr>
+      <tr>
+        <td><code>Shortcut animate</code></td>
+        <td><code>boolean</code></td>
+        <td><code>true</code></td>
+        <td>Blurs the keys in on mount and on platform change.</td>
+      </tr>
+      <tr>
+        <td><code>ShortcutList items</code></td>
+        <td><code>{"{ label: string; keys: string | string[] }[]"}</code></td>
+        <td>required</td>
+        <td>The rows of the sheet.</td>
+      </tr>
+      <tr>
+        <td><code>ShortcutList title</code></td>
+        <td><code>string</code></td>
+        <td><code>"Keyboard shortcuts"</code></td>
+        <td>Heading of the tray.</td>
+      </tr>
+      <tr>
+        <td><code>ShortcutList platform</code></td>
+        <td><code>"mac" | "windows"</code></td>
+        <td>OS, then the visitor's pick</td>
+        <td>Controls the switch. Pair with <code>onPlatformChange</code>.</td>
       </tr>
     </tbody>
   </table>
@@ -204,28 +315,28 @@ export default function InlineShortcut() {
 
 ## Works with other components
 
-- Pair `Kbd` inside <DocLink to="command-palette">Command Palette</DocLink> item rows and search triggers.
-- Put `Kbd` in <DocLink to="tooltip">Tooltip</DocLink> labels to surface keyboard shortcuts on hover.
+- Put `Shortcut` in <DocLink to="command-palette">Command Palette</DocLink> item rows and search triggers.
+- Add it to <DocLink to="tooltip">Tooltip</DocLink> content to surface the shortcut on hover.
 
-## How do I show a shortcut like Cmd+K with Kbd?
+## How do I show Cmd+K on Mac and Ctrl+K on Windows?
 
-Render one `Kbd` per key, side by side: `<Kbd>⌘</Kbd> <Kbd>K</Kbd>`. Each component draws a single keycap, and it does not insert separators between keys. If you want a visible "+", as in `Ctrl + ~`, add a small `span` between the keys yourself.
+Write `<Shortcut keys="mod+k" />`. `mod` becomes ⌘ on Mac, iPhone and iPad and Ctrl elsewhere, decided after mount so server and client markup match. Until then the keys are hidden, then blur in.
 
-## What sizes does Kbd come in?
+## Why is the component still called Kbd?
 
-`size` takes `"sm"`, `"md"` or `"lg"`, and `"sm"` is the default. The sizes map to `h-5` with 10px text, `h-6` with `text-xs`, and `h-8` with `text-sm`. The default fits inside body text, so reach for `md` or `lg` only in larger UI such as a command bar.
+It renders native `<kbd>` elements, and Kbd is the name shadcn/ui, Mantine and HeroUI use, so people find it by that name. `Shortcut` is the part you will use most.
 
-## Can Kbd show Cmd on Mac and Ctrl on Windows?
+## Does Shortcut run my shortcut?
 
-Not by itself. `Kbd` prints whatever `children` you give it and has no platform detection. Read `navigator.platform` or a user-agent hint in your own code, ideally after mount to avoid a hydration mismatch, and pass `⌘` or `Ctrl` as the child.
+No. It only draws keys. Register the handler in your own code, then show the same combination with `Shortcut`.
 
-## Is Kbd clickable or selectable?
+## How does the live press effect work?
 
-No. The keycap carries `pointer-events-none select-none`, so it ignores clicks and its text cannot be highlighted. That keeps it a pure hint. For a shortcut that must be pressable, wrap it in a <DocLink to="button">Button</DocLink> and put the `Kbd` inside as a label.
+With `listen`, the component adds `keydown`, `keyup` and `blur` listeners on `window` while mounted. A key is drawn pressed while its real key or modifier is held, and everything releases when the window loses focus.
 
-## How do I restyle Kbd to match my theme?
+## How do I show a literal plus key?
 
-Colours come from theme tokens (`border-border`, `bg-muted`, `text-muted-foreground`), so a theme change restyles it automatically. For a one-off, pass `className`. It is merged with `tailwind-merge` after the defaults, so `bg-primary text-primary-foreground` replaces the muted fill and text. Other HTML attributes, such as `aria-label`, pass to the `<kbd>`.
+A string splits on `+`, so pass an array instead: `keys={["mod", "+"]}`.
 
 <DocsJsonLd slug="kbd" />
 <FaqJsonLd slug="kbd" />

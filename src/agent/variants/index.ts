@@ -65,7 +65,6 @@ import { ribbonDrift } from "./ribbon-drift";
 import { error } from "./error";
 import { alert } from "./alert";
 import { carousel } from "./carousel";
-import { infrastructureTopology } from "./infrastructure-topology";
 import { animatedTimeline } from "./animated-timeline";
 import { brandBridge } from "./brand-bridge";
 import { cursorAnimation } from "./cursor-animation";
@@ -147,7 +146,6 @@ export const pageVariants: PageVariants[] = [
   ribbonDrift,
   alert,
   carousel,
-  infrastructureTopology,
   brandBridge,
   cursorAnimation,
   profileCard,
@@ -224,6 +222,11 @@ export const NO_CHOICE_NEEDED: string[] = [
   // liquid-glass panel: the surface comes from the container, nothing inside the card changes
   // (audited 2026-11-25).
   "booking-card",
+  // One service-map look; the nodes, metric tabs and hub are props, not designs.
+  "infrastructure-topology",
+  // One wall: the filter row and the gap are props, and `MasonryGrid` alone is the same
+  // layout for your own tiles, not another design (audited 2026-12-06).
+  "masonry-grid",
 ];
 
 /**

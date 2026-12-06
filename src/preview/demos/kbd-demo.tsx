@@ -1,77 +1,100 @@
 "use client";
 
-import { Kbd } from "@/components/custom/blocks/KbdBlock";
+import { Kbd, Shortcut, ShortcutList } from "@/components/custom/blocks/KbdBlock";
 
 export default function KbdDemo({
-  size = "md",
-  example,
+  example = "shortcut",
 }: {
-  size?: "sm" | "md" | "lg";
-  /** Single-example modes; omitted renders the shortcut combination list. */
-  example?: "single" | "sizes" | "inline";
+  example?: "shortcut" | "text" | "sizes" | "live" | "inline" | "sheet" | "key";
 }) {
-  if (example === "single") {
+  if (example === "key") {
     return (
-      <div className="w-full flex items-center justify-center min-h-[300px] relative z-10">
-        <Kbd size={size}>⌘</Kbd>
+      <div className="w-full">
+        <div className="mx-auto flex w-full max-w-xl items-center justify-center gap-3 p-4 sm:p-6 md:p-8">
+          <Kbd icon="command" />
+          <Kbd icon="shift" />
+          <Kbd icon="tab" />
+          <Kbd icon="enter" />
+          <Kbd>K</Kbd>
+          <Kbd>Esc</Kbd>
+        </div>
       </div>
     );
   }
 
-  // Scalar prop — every size shares a single frame.
+  if (example === "text") {
+    return (
+      <div className="w-full">
+        <div className="mx-auto flex w-full max-w-xl flex-wrap items-center justify-center gap-x-8 gap-y-4 p-4 sm:p-6 md:p-8">
+          <Shortcut keys="mod+k" legend="text" size="lg" />
+          <Shortcut keys="mod+shift+enter" legend="text" size="lg" />
+        </div>
+      </div>
+    );
+  }
+
   if (example === "sizes") {
     return (
-      <div className="w-full flex items-center justify-center gap-4 min-h-[300px] relative z-10">
-        {(["sm", "md", "lg"] as const).map((s) => (
-          <Kbd key={s} size={s}>
-            ⌘
-          </Kbd>
-        ))}
+      <div className="w-full">
+        <div className="mx-auto flex w-full max-w-xl flex-wrap items-center justify-center gap-x-8 gap-y-4 p-4 sm:p-6 md:p-8">
+          <Shortcut keys="mod+shift+p" size="sm" />
+          <Shortcut keys="mod+shift+p" size="md" />
+          <Shortcut keys="mod+shift+p" size="lg" />
+        </div>
+      </div>
+    );
+  }
+
+  if (example === "live") {
+    return (
+      <div className="w-full">
+        <div className="mx-auto flex w-full max-w-xl flex-col items-center gap-4 p-4 sm:p-6 md:p-8">
+          <Shortcut keys="mod+shift+k" size="lg" listen />
+          <p className="text-center text-xs text-muted-foreground sm:text-sm">
+            Hold the keys on your keyboard.
+          </p>
+        </div>
       </div>
     );
   }
 
   if (example === "inline") {
     return (
-      <div className="w-full flex items-center justify-center min-h-[300px] px-6 relative z-10">
-        <p className="max-w-sm text-center text-sm leading-7 text-foreground/80">
-          Press <Kbd size={size}>⌘</Kbd> <Kbd size={size}>K</Kbd> to open the
-          command palette, or <Kbd size={size}>Esc</Kbd> to dismiss it.
-        </p>
+      <div className="w-full">
+        <div className="mx-auto w-full max-w-xl p-4 sm:p-6 md:p-8">
+          <p className="text-center text-sm leading-8 text-foreground/80">
+            Press <Shortcut keys="mod+k" size="sm" /> to search, or{" "}
+            <Shortcut keys="esc" size="sm" /> to close.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  if (example === "sheet") {
+    return (
+      <div className="w-full">
+        <div className="mx-auto w-full max-w-xl p-4 sm:p-6 md:p-8">
+          <ShortcutList
+            title="Editor shortcuts"
+            items={[
+              { label: "Command palette", keys: "mod+k" },
+              { label: "Quick open", keys: "mod+p" },
+              { label: "Toggle sidebar", keys: "mod+b" },
+              { label: "Find in files", keys: "mod+shift+f" },
+              { label: "Close tab", keys: "mod+w" },
+              { label: "Dismiss", keys: "esc" },
+            ]}
+          />
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="w-full flex flex-col items-center justify-center min-h-[300px] gap-8 relative z-10">
-      {/* Combinations Example */}
-      <div className="flex flex-col items-center gap-3">
-        <p className="text-sm font-medium text-muted-foreground mb-2">Common Combinations</p>
-        <div className="flex items-center gap-2 text-foreground/80">
-          <span className="text-sm">Save file:</span>
-          <div className="flex items-center gap-1">
-            <Kbd size={size}>⌘</Kbd>
-            <Kbd size={size}>S</Kbd>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-2 text-foreground/80">
-          <span className="text-sm">Force Reload:</span>
-          <div className="flex items-center gap-1">
-            <Kbd size={size}>⇧</Kbd>
-            <Kbd size={size}>⌘</Kbd>
-            <Kbd size={size}>R</Kbd>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-2 text-foreground/80">
-          <span className="text-sm">Open Terminal:</span>
-          <div className="flex items-center gap-1">
-            <Kbd size={size}>Ctrl</Kbd>
-            <span className="text-xs text-muted-foreground">+</span>
-            <Kbd size={size}>~</Kbd>
-          </div>
-        </div>
+    <div className="w-full">
+      <div className="mx-auto flex w-full max-w-xl items-center justify-center p-4 sm:p-6 md:p-8">
+        <Shortcut keys="mod+k" size="lg" />
       </div>
     </div>
   );

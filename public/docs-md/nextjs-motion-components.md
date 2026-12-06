@@ -23,7 +23,7 @@ different animation library.
 
 **Layout & Containers**
 
-- [Masonry Grid](https://avaraui.com/docs-md/nextjs-masonry-grid.md): A CSS multi-column masonry layout (`MasonryGrid`) with staggered blur-fade scroll entrances in both GSAP and Motion builds. (Motion build available)
+- [Masonry Grid](https://avaraui.com/docs-md/nextjs-masonry-grid.md): A filterable photo and note wall with a sliding category pill and blur-in tiles, plus the bare `MasonryGrid` layout for your own tiles. (Motion build available)
 
 **Cards & Stacks**
 

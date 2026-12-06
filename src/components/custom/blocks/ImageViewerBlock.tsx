@@ -1,731 +1,1048 @@
 "use client";
 
-import React, { useState, useEffect, useCallback, useRef } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { createPortal } from "react-dom";
+import { blurIn, prefersReducedMotion, usePrefersReducedMotion } from "@/lib/animate";
 import {
-  Heart,
-  ChevronLeft,
-  ChevronRight,
-  X,
-  ZoomIn,
-  Maximize2,
-} from "lucide-react";
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  LayoutGridIcon,
+  Maximize2Icon,
+  XIcon,
+  ZoomInIcon,
+  ZoomOutIcon,
+} from "@/components/custom/ui/animated-icons";
 import { cn } from "@/lib/utils";
 
-export type ImageViewerVariant =
-  | "inner-zoom"
-  | "side-zoom"
-  | "slider"
-  | "thumbnails";
+/**
+ * - `gallery`  main photo with hover zoom, a sliding-ring thumbnail rail and a lightbox
+ * - `lens`     a magnifying glass that follows the cursor over a dimmed photo (circle or square)
+ * - `carousel` swipe-first scroll-snap slides with dots (the mobile product-page pattern)
+ * - `mosaic`   one large photo and four small ones, "Show all photos" opens the lightbox
+ * - `viewer`   an inline zoom and pan stage (wheel, drag, pinch, double-click) over a filmstrip
+ */
+export type ImageViewerVariant = "gallery" | "lens" | "carousel" | "mosaic" | "viewer";
 
-export type ThumbnailPosition = "left" | "right" | "bottom";
-
-export interface ImageViewerColor {
-  name: string;
-  class: string;
-  bgClass?: string;
-  image?: string;
+export interface ImageViewerImage {
+  src: string;
+  /** Describes the photo for screen readers. */
+  alt?: string;
 }
 
 export interface ImageViewerProps extends React.HTMLAttributes<HTMLDivElement> {
-  /** Display architecture variant */
+  /** Layout of the viewer. Default: "gallery" */
   variant?: ImageViewerVariant;
-  /** Position of thumbnails when variant="thumbnails" ('left' | 'right' | 'bottom'). Default: 'left' */
-  thumbnailPosition?: ThumbnailPosition;
-  /** List of product/gallery image URLs */
-  images?: string[];
-  /** Optional colorways with matching images; colorway `i`'s `bgClass` tints the frame and thumbnail behind image `i` */
-  colors?: ImageViewerColor[];
-  /** Index of initial active image (0-indexed). Defaults to 3 for 'side-zoom', 1 for 'slider', 2 for 'thumbnails', 0 for others */
+  /** Photos to show, as URLs or `{ src, alt }`. */
+  images?: (string | ImageViewerImage)[];
+  /** Index of the photo shown first (0-indexed). Default: 0 */
   defaultImage?: number;
-  /** Badge text shown in the top corner (e.g. "20% OFF") */
-  badge?: string;
-  /** Whether to show the floating wishlist heart button */
-  showWishlist?: boolean;
-  /** Whether clicking the image opens fullscreen lightbox modal */
+  /** Whether a photo opens the full-screen zoom lightbox. Default: true */
   enableLightbox?: boolean;
-  /**
-   * Magnification of the side-zoom loupe over the image as shown in the frame.
-   * 3–10 is the usual e-commerce range; serve images large enough to stay
-   * sharp at it. Default: 3
-   */
+  /** Magnification of the `lens` variant's glass, 1.5 to 6. Serve photos large enough to stay sharp at it. Default: 2.5 */
   zoomLevel?: number;
-  /** Custom callback when active image changes */
+  /** Shape of the `lens` variant's glass. Default: "circle" */
+  lensShape?: "circle" | "square";
+  /** Called whenever the shown photo changes. */
   onImageChange?: (index: number) => void;
   className?: string;
 }
 
-const DEFAULT_IMAGES = [
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516400/red-shows-1790516403807.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516403/purple-shows-1790516403806.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516399/blue-shows-1790516403806.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516397/baby-pink-shows-1790516403806.jpg",
+const DEFAULT_IMAGES: ImageViewerImage[] = [
+  {
+    src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516400/red-shows-1790516403807.jpg",
+    alt: "Crimson red running shoe",
+  },
+  {
+    src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516403/purple-shows-1790516403806.jpg",
+    alt: "Vibrant purple running shoe",
+  },
+  {
+    src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516399/blue-shows-1790516403806.jpg",
+    alt: "Cobalt blue running shoe",
+  },
+  {
+    src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516397/baby-pink-shows-1790516403806.jpg",
+    alt: "Baby pink running shoe",
+  },
 ];
 
-const ITEM_BG_CLASSES = [
-  "bg-primary/10 border-primary/20",
-  "bg-primary/10 border-primary/20",
-  "bg-primary/10 border-primary/20",
-  "bg-primary/10 border-primary/20",
-];
+// Surfaces, wells and motion: see DESIGN.md.
+const TRAY =
+  "rounded-[1.75rem] bg-card p-2 ring-1 ring-[#F7F7F6] dark:ring-border/60 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]";
+const WELL = "bg-[#F7F7F6] dark:bg-background/50";
+const LIFT = "shadow-[0_1px_2px_rgba(0,0,0,0.06),0_6px_14px_-6px_rgba(0,0,0,0.16)]";
+const SOFT = "ease-[cubic-bezier(0.22,1,0.36,1)]";
+const FOCUS =
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+const ROUND_BUTTON = cn(
+  "grid size-10 shrink-0 place-items-center rounded-full bg-card text-foreground transition-[opacity,background-color,transform] duration-500 hover:bg-[#F7F7F6] active:scale-[0.98] dark:hover:bg-background/70",
+  LIFT,
+  SOFT,
+  FOCUS,
+);
+const CHIP = cn(
+  "rounded-full bg-card/85 text-xs font-medium tabular-nums text-foreground backdrop-blur-md",
+  LIFT,
+);
+const REVEAL = "cubic-bezier(0.22, 1, 0.36, 1)";
+const MAX_SCALE = 5;
 
-const LOUPE_MAX = 360;
-const SCREEN_MARGIN = 12;
-/** The frame shows its image at scale-140, so the loupe starts from that. */
-const FRAME_SCALE = 1.4;
+const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
 
-/** Loupe edge in px: as large as LOUPE_MAX allows without crowding the screen. */
-function loupeSize() {
-  return Math.min(
-    LOUPE_MAX,
-    window.innerWidth - SCREEN_MARGIN * 2,
-    window.innerHeight * 0.5,
+/** Plays the first-load sequence: every `[data-intro]` part blurs in, 55 ms apart. */
+function useIntro(ref: React.RefObject<HTMLElement | null>, key: unknown) {
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    blurIn(Array.from(el.querySelectorAll<HTMLElement>("[data-intro]")), 55, 0, 1.7);
+  }, [ref, key]);
+}
+
+/** Pulls focus from the old photo into the new one: opacity and blur only, never a move. */
+function useImageSwap(ref: React.RefObject<HTMLElement | null>, src: string) {
+  const prev = useRef(src);
+  useEffect(() => {
+    if (prev.current === src) return;
+    prev.current = src;
+    if (prefersReducedMotion()) return;
+    ref.current?.animate?.(
+      [
+        { opacity: 0, filter: "blur(8px)" },
+        { opacity: 1, filter: "blur(0px)" },
+      ],
+      { duration: 450, easing: REVEAL },
+    );
+  }, [ref, src]);
+}
+
+/* ------------------------------------------------------------------ */
+/* Stage: a zoomable, pannable photo                                   */
+/* ------------------------------------------------------------------ */
+
+type Transform = { s: number; x: number; y: number };
+const IDENTITY: Transform = { s: 1, x: 0, y: 0 };
+
+function fitTransform(el: HTMLElement | null, s: number, x: number, y: number): Transform {
+  if (!el) return { s, x, y };
+  const mx = ((s - 1) * el.clientWidth) / 2;
+  const my = ((s - 1) * el.clientHeight) / 2;
+  return { s, x: clamp(x, -mx, mx), y: clamp(y, -my, my) };
+}
+
+interface StageProps {
+  src: string;
+  alt: string;
+  /** Wheel zooms and a touch drag never scrolls the page. Off keeps the page scrollable (zoom with Ctrl+wheel or the buttons). */
+  immersive?: boolean;
+  /** A horizontal swipe while not zoomed (touch). */
+  onSwipe?: (direction: 1 | -1) => void;
+  className?: string;
+  children?: React.ReactNode;
+}
+
+function Stage({ src, alt, immersive = false, onSwipe, className, children }: StageProps) {
+  const surface = useRef<HTMLDivElement>(null);
+  const img = useRef<HTMLImageElement>(null);
+  const [t, setT] = useState<Transform>(IDENTITY);
+  const tRef = useRef(t);
+  tRef.current = t;
+  const [busy, setBusy] = useState(false);
+  const reduce = usePrefersReducedMotion();
+  const points = useRef(new Map<number, { x: number; y: number }>());
+  const gesture = useRef({ dist: 0, startX: 0, startY: 0 });
+
+  /** Zooms to `next`, keeping the point (px, py) from the centre under the pointer. */
+  const zoomAt = useCallback((next: number, px = 0, py = 0) => {
+    const cur = tRef.current;
+    const s = clamp(next, 1, MAX_SCALE);
+    if (s <= 1) return setT(IDENTITY);
+    const k = s / cur.s;
+    setT(fitTransform(surface.current, s, px - (px - cur.x) * k, py - (py - cur.y) * k));
+  }, []);
+
+  useEffect(() => {
+    const el = surface.current;
+    if (!el) return;
+    const onWheel = (e: WheelEvent) => {
+      if (!immersive && !e.ctrlKey && !e.metaKey) return;
+      e.preventDefault();
+      const r = el.getBoundingClientRect();
+      zoomAt(
+        tRef.current.s * Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0025)),
+        e.clientX - r.left - r.width / 2,
+        e.clientY - r.top - r.height / 2,
+      );
+    };
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => el.removeEventListener("wheel", onWheel);
+  }, [immersive, zoomAt]);
+
+  const prevSrc = useRef(src);
+  useEffect(() => {
+    if (prevSrc.current === src) return;
+    prevSrc.current = src;
+    setT(IDENTITY);
+  }, [src]);
+  useImageSwap(img, src);
+
+  const pinchDistance = () => {
+    const [a, b] = Array.from(points.current.values());
+    return Math.hypot(a.x - b.x, a.y - b.y);
+  };
+
+  const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    e.currentTarget.setPointerCapture(e.pointerId);
+    points.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    gesture.current.startX = e.clientX;
+    gesture.current.startY = e.clientY;
+    if (points.current.size === 2) gesture.current.dist = pinchDistance();
+  };
+
+  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const last = points.current.get(e.pointerId);
+    if (!last) return;
+    points.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const cur = tRef.current;
+    if (points.current.size === 2) {
+      const d = pinchDistance();
+      const r = e.currentTarget.getBoundingClientRect();
+      const [a, b] = Array.from(points.current.values());
+      if (gesture.current.dist > 0) {
+        zoomAt(
+          cur.s * (d / gesture.current.dist),
+          (a.x + b.x) / 2 - r.left - r.width / 2,
+          (a.y + b.y) / 2 - r.top - r.height / 2,
+        );
+      }
+      gesture.current.dist = d;
+      setBusy(true);
+    } else if (cur.s > 1) {
+      setT(fitTransform(surface.current, cur.s, cur.x + e.clientX - last.x, cur.y + e.clientY - last.y));
+      setBusy(true);
+    }
+  };
+
+  const onPointerEnd = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!points.current.delete(e.pointerId)) return;
+    if (points.current.size < 2) gesture.current.dist = 0;
+    if (points.current.size === 0) setBusy(false);
+    if (e.type === "pointerup" && e.pointerType !== "mouse" && onSwipe && tRef.current.s === 1) {
+      const dx = e.clientX - gesture.current.startX;
+      const dy = e.clientY - gesture.current.startY;
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) onSwipe(dx < 0 ? 1 : -1);
+    }
+  };
+
+  const onDoubleClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    zoomAt(tRef.current.s > 1 ? 1 : 2.5, e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2);
+  };
+
+  const onKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === "+" || e.key === "=") zoomAt(tRef.current.s * 1.5);
+    else if (e.key === "-") zoomAt(tRef.current.s / 1.5);
+    else if (e.key === "0") setT(IDENTITY);
+  };
+
+  const tool = cn(
+    "grid h-8 min-w-8 place-items-center rounded-full px-2 text-xs font-medium tabular-nums text-foreground transition-colors duration-500 hover:bg-[#F7F7F6] disabled:opacity-40 disabled:hover:bg-transparent dark:hover:bg-background/70",
+    SOFT,
+    FOCUS,
+  );
+
+  return (
+    <div className={cn("relative overflow-hidden", className)}>
+      <div
+        ref={surface}
+        role="group"
+        aria-roledescription="zoomable image"
+        aria-label={`${alt}. Press plus or minus to zoom, zero to reset.`}
+        tabIndex={0}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerEnd}
+        onPointerCancel={onPointerEnd}
+        onDoubleClick={onDoubleClick}
+        onKeyDown={onKeyDown}
+        style={{ touchAction: immersive || t.s > 1 ? "none" : "pan-y" }}
+        className={cn(
+          "absolute inset-0 select-none",
+          t.s > 1 ? (busy ? "cursor-grabbing" : "cursor-grab") : "cursor-default",
+          FOCUS,
+        )}
+      >
+        <img
+          ref={img}
+          src={src}
+          alt={alt}
+          draggable={false}
+          className="size-full object-contain will-change-transform"
+          style={{
+            transform: `translate(${t.x}px, ${t.y}px) scale(${t.s})`,
+            transition: busy || reduce ? "none" : `transform 500ms ${REVEAL}`,
+          }}
+        />
+      </div>
+      {children}
+      <div className="pointer-events-none absolute inset-x-0 bottom-3 flex justify-center">
+        <div className={cn(CHIP, "pointer-events-auto flex items-center gap-0.5 p-1")}>
+          <button
+            type="button"
+            className={tool}
+            disabled={t.s <= 1}
+            onClick={() => zoomAt(t.s / 1.5)}
+            aria-label="Zoom out"
+          >
+            <ZoomOutIcon className="size-4" />
+          </button>
+          <button
+            type="button"
+            className={tool}
+            disabled={t.s === 1}
+            onClick={() => setT(IDENTITY)}
+            aria-label="Reset zoom"
+          >
+            {Math.round(t.s * 100)}%
+          </button>
+          <button
+            type="button"
+            className={tool}
+            disabled={t.s >= MAX_SCALE}
+            onClick={() => zoomAt(Math.max(t.s, 1) * 1.5)}
+            aria-label="Zoom in"
+          >
+            <ZoomInIcon className="size-4" />
+          </button>
+        </div>
+      </div>
+    </div>
   );
 }
 
-/**
- * Places the side-zoom loupe just above the pointer, clear of the reticle.
- * It flips below when there is no room above and is clamped to the viewport
- * on every edge, so it never leaves the screen at any size.
- */
-function placeLoupe(cx: number, cy: number, size: number, reticle: number) {
-  const vw = window.innerWidth;
-  const vh = window.innerHeight;
-  const gap = reticle / 2 + 12;
-  const clamp = (v: number, max: number) =>
-    Math.min(Math.max(v, SCREEN_MARGIN), max - SCREEN_MARGIN - size);
+/* ------------------------------------------------------------------ */
+/* Filmstrip: thumbnails with one ring that slides to the active one   */
+/* ------------------------------------------------------------------ */
 
-  let top = cy - gap - size;
-  if (top < SCREEN_MARGIN) top = cy + gap;
-  return {
-    width: size,
-    height: size,
-    left: clamp(cx - size / 2, vw),
-    top: clamp(top, vh),
+interface FilmstripProps {
+  images: ImageViewerImage[];
+  index: number;
+  onSelect: (index: number) => void;
+}
+
+function Filmstrip({ images, index, onSelect }: FilmstripProps) {
+  const rail = useRef<HTMLDivElement>(null);
+  const buttons = useRef<(HTMLButtonElement | null)[]>([]);
+  const [box, setBox] = useState<{ left: number; width: number } | null>(null);
+
+  useLayoutEffect(() => {
+    const place = (scroll: boolean) => {
+      const b = buttons.current[index];
+      const r = rail.current;
+      if (!b || !r) return;
+      setBox({ left: b.offsetLeft, width: b.offsetWidth });
+      if (scroll && r.scrollWidth > r.clientWidth) {
+        r.scrollTo({
+          left: b.offsetLeft - (r.clientWidth - b.offsetWidth) / 2,
+          behavior: prefersReducedMotion() ? "auto" : "smooth",
+        });
+      }
+    };
+    place(true);
+    const onResize = () => place(false);
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, [index, images.length]);
+
+  return (
+    <div
+      ref={rail}
+      className="relative mx-auto flex w-fit max-w-full gap-2 p-1.5 [overflow-x:auto] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+    >
+      {box && (
+        <span
+          aria-hidden
+          className={cn(
+            "pointer-events-none absolute top-[3px] h-[70px] rounded-[1.1rem] ring-2 ring-foreground transition-[left,width] duration-700 motion-reduce:transition-none",
+            SOFT,
+          )}
+          style={{ left: box.left - 3, width: box.width + 6 }}
+        />
+      )}
+      {images.map((image, i) => (
+        <button
+          key={`${image.src}-${i}`}
+          ref={(el) => {
+            buttons.current[i] = el;
+          }}
+          type="button"
+          onClick={() => onSelect(i)}
+          aria-label={`Show image ${i + 1} of ${images.length}`}
+          aria-current={i === index ? "true" : undefined}
+          className={cn(
+            "relative size-16 shrink-0 overflow-hidden rounded-xl transition-opacity duration-500",
+            WELL,
+            SOFT,
+            FOCUS,
+            i === index ? "opacity-100" : "opacity-60 hover:opacity-100",
+          )}
+        >
+          <img src={image.src} alt="" draggable={false} className="size-full object-cover" />
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Lightbox                                                            */
+/* ------------------------------------------------------------------ */
+
+interface LightboxProps {
+  images: ImageViewerImage[];
+  index: number;
+  onIndex: (index: number) => void;
+  onClose: () => void;
+}
+
+function Lightbox({ images, index, onIndex, onClose }: LightboxProps) {
+  const root = useRef<HTMLDivElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
+  const closing = useRef(false);
+  const n = images.length;
+  const image = images[index];
+
+  const close = useCallback(() => {
+    if (closing.current) return;
+    closing.current = true;
+    const el = root.current;
+    if (!el?.animate || prefersReducedMotion()) return onClose();
+    el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: "ease-out", fill: "forwards" }).onfinish =
+      onClose;
+  }, [onClose]);
+
+  const go = useCallback((d: 1 | -1) => onIndex((index + d + n) % n), [index, n, onIndex]);
+
+  useEffect(() => {
+    const el = root.current;
+    const opener = document.activeElement as HTMLElement | null;
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeButton.current?.focus();
+    if (el && !prefersReducedMotion()) {
+      el.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: "ease-out" });
+      blurIn(Array.from(el.querySelectorAll<HTMLElement>("[data-intro]")), 55, 60, 1.7);
+    }
+    return () => {
+      document.body.style.overflow = overflow;
+      opener?.focus?.();
+    };
+  }, []);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") close();
+      else if (e.key === "ArrowRight") go(1);
+      else if (e.key === "ArrowLeft") go(-1);
+      else if (e.key === "Tab" && root.current) {
+        const items = Array.from(
+          root.current.querySelectorAll<HTMLElement>('button:not([disabled]), [tabindex="0"]'),
+        );
+        if (!items.length) return;
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [close, go]);
+
+  return createPortal(
+    <div
+      ref={root}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Image viewer"
+      onClick={(e) => {
+        const t = e.target as HTMLElement;
+        if (t === e.currentTarget || t.dataset.backdrop) close();
+      }}
+      className="fixed inset-0 z-50 flex flex-col bg-background/90 backdrop-blur-2xl"
+    >
+      <div data-intro className="flex items-center justify-between px-4 pt-4 sm:px-6 sm:pt-6">
+        <span className={cn(CHIP, "px-3 py-1.5")} aria-live="polite">
+          {index + 1} / {n}
+        </span>
+        <button ref={closeButton} type="button" onClick={close} className={ROUND_BUTTON} aria-label="Close">
+          <XIcon className="size-5" />
+        </button>
+      </div>
+
+      <div data-backdrop className="relative min-h-0 flex-1 p-4 sm:px-24 sm:py-6">
+        <div data-intro className="size-full">
+          <Stage
+            src={image.src}
+            alt={image.alt ?? `Image ${index + 1} of ${n}`}
+            immersive
+            onSwipe={n > 1 ? go : undefined}
+            className="size-full rounded-[1.25rem]"
+          />
+        </div>
+        {n > 1 && (
+          <>
+            <button
+              type="button"
+              onClick={() => go(-1)}
+              aria-label="Previous image"
+              className={cn(ROUND_BUTTON, "absolute left-4 top-1/2 hidden -translate-y-1/2 sm:grid")}
+            >
+              <ChevronLeftIcon className="size-5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => go(1)}
+              aria-label="Next image"
+              className={cn(ROUND_BUTTON, "absolute right-4 top-1/2 hidden -translate-y-1/2 sm:grid")}
+            >
+              <ChevronRightIcon className="size-5" />
+            </button>
+          </>
+        )}
+      </div>
+
+      <div data-intro className="flex flex-col items-center gap-1 px-4 pb-4 sm:pb-6">
+        {n > 1 && <Filmstrip images={images} index={index} onSelect={onIndex} />}
+        <p className="hidden text-xs text-muted-foreground sm:block">
+          Scroll or pinch to zoom · drag to pan · double-click to toggle · Esc to close
+        </p>
+      </div>
+    </div>,
+    document.body,
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Variants                                                            */
+/* ------------------------------------------------------------------ */
+
+interface VariantProps {
+  images: ImageViewerImage[];
+  index: number;
+  select: (index: number) => void;
+  open: (index?: number) => void;
+  enableLightbox: boolean;
+  zoomLevel: number;
+  lensShape: "circle" | "square";
+}
+
+const altOf = (image: ImageViewerImage, i: number, n: number) => image.alt ?? `Image ${i + 1} of ${n}`;
+
+function Counter({ index, total, className }: { index: number; total: number; className?: string }) {
+  return (
+    <span className={cn(CHIP, "px-3 py-1.5", className)}>
+      {index + 1} / {total}
+    </span>
+  );
+}
+
+function Gallery({ images, index, select, open, enableLightbox }: VariantProps) {
+  const n = images.length;
+  const img = useRef<HTMLImageElement>(null);
+  const image = images[index];
+  useImageSwap(img, image.src);
+
+  const zoom = (e: React.PointerEvent<HTMLDivElement>) => {
+    const el = img.current;
+    if (!el || e.pointerType !== "mouse") return;
+    const r = e.currentTarget.getBoundingClientRect();
+    el.style.transformOrigin = `${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`;
+    el.style.transform = "scale(2)";
   };
+  const rest = () => {
+    if (img.current) img.current.style.transform = "";
+  };
+
+  return (
+    <>
+      <div
+        data-intro
+        onPointerMove={zoom}
+        onPointerLeave={rest}
+        className={cn("group relative aspect-[5/4] overflow-hidden rounded-[1.25rem]", WELL)}
+      >
+        <img
+          ref={img}
+          src={image.src}
+          alt={altOf(image, index, n)}
+          draggable={false}
+          className={cn(
+            "pointer-events-none size-full object-cover transition-transform duration-500 motion-reduce:transition-none",
+            SOFT,
+          )}
+        />
+        {enableLightbox && (
+          <button
+            type="button"
+            onClick={() => open()}
+            tabIndex={-1}
+            aria-hidden
+            className="absolute inset-0 cursor-zoom-in"
+          />
+        )}
+        <Counter index={index} total={n} className="absolute bottom-3 left-3" />
+        {enableLightbox && (
+          <button
+            type="button"
+            onClick={() => open()}
+            aria-label="Full screen"
+            className={cn(ROUND_BUTTON, "absolute right-3 top-3")}
+          >
+            <Maximize2Icon className="size-4" />
+          </button>
+        )}
+        {n > 1 && (
+          <>
+            <button
+              type="button"
+              onClick={() => select((index - 1 + n) % n)}
+              aria-label="Previous image"
+              className={cn(
+                ROUND_BUTTON,
+                "absolute left-3 top-1/2 -translate-y-1/2 opacity-0 focus-visible:opacity-100 group-hover:opacity-100",
+              )}
+            >
+              <ChevronLeftIcon className="size-5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => select((index + 1) % n)}
+              aria-label="Next image"
+              className={cn(
+                ROUND_BUTTON,
+                "absolute right-3 top-1/2 -translate-y-1/2 opacity-0 focus-visible:opacity-100 group-hover:opacity-100",
+              )}
+            >
+              <ChevronRightIcon className="size-5" />
+            </button>
+          </>
+        )}
+      </div>
+      {n > 1 && (
+        <div data-intro>
+          <Filmstrip images={images} index={index} onSelect={select} />
+        </div>
+      )}
+    </>
+  );
 }
 
-/**
- * Offset of the zoomed image inside the loupe so the point under the pointer
- * sits at its centre. `pct` is the pointer's position across the frame and
- * `full` the zoomed image's edge; clamped so the loupe never shows past the
- * image's edge.
- */
-function loupeOffset(pct: number, full: number, size: number) {
-  const along = 0.5 + (pct / 100 - 0.5) / FRAME_SCALE;
-  return Math.min(0, Math.max(size - full, size / 2 - along * full));
+function Lens({ images, index, select, open, enableLightbox, zoomLevel, lensShape }: VariantProps) {
+  const n = images.length;
+  const image = images[index];
+  const z = clamp(zoomLevel, 1.5, 6);
+  const photo = useRef<HTMLImageElement>(null);
+  const glass = useRef<HTMLSpanElement>(null);
+  const zoomed = useRef<HTMLImageElement>(null);
+  const [active, setActive] = useState(false);
+  useImageSwap(photo, image.src);
+
+  // The glass follows the pointer and shows the photo magnified under it. It is
+  // written straight to style, so tracking the pointer never re-renders. The
+  // magnified copy is clamped so the glass never shows past the photo's edge.
+  const track = (e: React.PointerEvent<HTMLDivElement>) => {
+    const g = glass.current;
+    const img = zoomed.current;
+    if (e.pointerType !== "mouse" || !g || !img) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    const d = clamp(r.width * 0.38, 112, 240);
+    const x = e.clientX - r.left;
+    const y = e.clientY - r.top;
+    const zw = r.width * z;
+    const zh = r.height * z;
+    g.style.width = g.style.height = `${d}px`;
+    g.style.transform = `translate(${x - d / 2}px, ${y - d / 2}px)`;
+    img.style.width = `${zw}px`;
+    img.style.height = `${zh}px`;
+    img.style.transform = `translate(${clamp(d / 2 - x * z, d - zw, 0)}px, ${clamp(d / 2 - y * z, d - zh, 0)}px)`;
+    setActive(true);
+  };
+
+  return (
+    <>
+      <div
+        data-intro
+        onPointerMove={track}
+        onPointerLeave={() => setActive(false)}
+        className={cn(
+          "group relative aspect-[5/4] overflow-hidden rounded-[1.25rem]",
+          WELL,
+          active && "cursor-none",
+        )}
+      >
+        <img
+          ref={photo}
+          src={image.src}
+          alt={altOf(image, index, n)}
+          draggable={false}
+          className="pointer-events-none size-full object-cover"
+        />
+        <span
+          aria-hidden
+          className={cn(
+            "pointer-events-none absolute inset-0 bg-black/[0.04] transition-opacity duration-500 motion-reduce:transition-none",
+            SOFT,
+            active ? "opacity-100" : "opacity-0",
+          )}
+        />
+        <span
+          ref={glass}
+          aria-hidden
+          className={cn(
+            "pointer-events-none absolute left-0 top-0 overflow-hidden shadow-[0_18px_40px_-12px_rgb(0_0_0/0.5)] transition-opacity duration-300 motion-reduce:transition-none",
+            WELL,
+            SOFT,
+            lensShape === "square" ? "rounded-[1.25rem]" : "rounded-full",
+            active ? "opacity-100" : "opacity-0",
+          )}
+        >
+          <img
+            ref={zoomed}
+            src={image.src}
+            alt=""
+            draggable={false}
+            className="absolute left-0 top-0 max-w-none object-cover"
+          />
+        </span>
+        {enableLightbox && (
+          <button
+            type="button"
+            onClick={() => open()}
+            tabIndex={-1}
+            aria-hidden
+            className="absolute inset-0 cursor-[inherit]"
+          />
+        )}
+        <Counter index={index} total={n} className="absolute bottom-3 left-3" />
+        {enableLightbox && (
+          <button
+            type="button"
+            onClick={() => open()}
+            aria-label="Full screen"
+            className={cn(ROUND_BUTTON, "absolute right-3 top-3")}
+          >
+            <Maximize2Icon className="size-4" />
+          </button>
+        )}
+        {n > 1 && (
+          <>
+            <button
+              type="button"
+              onClick={() => select((index - 1 + n) % n)}
+              aria-label="Previous image"
+              className={cn(
+                ROUND_BUTTON,
+                "absolute left-3 top-1/2 -translate-y-1/2 opacity-0 focus-visible:opacity-100 group-hover:opacity-100",
+              )}
+            >
+              <ChevronLeftIcon className="size-5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => select((index + 1) % n)}
+              aria-label="Next image"
+              className={cn(
+                ROUND_BUTTON,
+                "absolute right-3 top-1/2 -translate-y-1/2 opacity-0 focus-visible:opacity-100 group-hover:opacity-100",
+              )}
+            >
+              <ChevronRightIcon className="size-5" />
+            </button>
+          </>
+        )}
+      </div>
+      {n > 1 && (
+        <div data-intro>
+          <Filmstrip images={images} index={index} onSelect={select} />
+        </div>
+      )}
+    </>
+  );
 }
 
-const DEFAULT_COLORS: ImageViewerColor[] = [
-  { name: "Crimson Red", class: "bg-[#BC2433]", bgClass: ITEM_BG_CLASSES[0], image: DEFAULT_IMAGES[0] },
-  { name: "Vibrant Purple", class: "bg-[#4A2C81]", bgClass: ITEM_BG_CLASSES[1], image: DEFAULT_IMAGES[1] },
-  { name: "Cobalt Blue", class: "bg-[#0A53B8]", bgClass: ITEM_BG_CLASSES[2], image: DEFAULT_IMAGES[2] },
-  { name: "Baby Pink", class: "bg-[#E4ADB2]", bgClass: ITEM_BG_CLASSES[3], image: DEFAULT_IMAGES[3] },
-];
+function Carousel({ images, index, select, open, enableLightbox }: VariantProps) {
+  const n = images.length;
+  const track = useRef<HTMLDivElement>(null);
+  const programmatic = useRef(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const first = useRef(true);
+
+  useLayoutEffect(() => {
+    const el = track.current;
+    if (!el) return;
+    const smooth = !first.current && !prefersReducedMotion();
+    first.current = false;
+    if (Math.round(el.scrollLeft / el.clientWidth) === index) return;
+    programmatic.current = true;
+    el.scrollTo({ left: index * el.clientWidth, behavior: smooth ? "smooth" : "auto" });
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => (programmatic.current = false), smooth ? 700 : 60);
+  }, [index]);
+
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  const onScroll = () => {
+    const el = track.current;
+    if (!el || programmatic.current || !el.clientWidth) return;
+    const i = clamp(Math.round(el.scrollLeft / el.clientWidth), 0, n - 1);
+    if (i !== index) select(i);
+  };
+
+  return (
+    <div data-intro className={cn("group relative overflow-hidden rounded-[1.25rem]", WELL)}>
+      <div
+        ref={track}
+        onScroll={onScroll}
+        className="flex aspect-[5/4] snap-x snap-mandatory [overflow-x:auto] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        {images.map((image, i) => (
+          <div key={`${image.src}-${i}`} className="size-full shrink-0 basis-full snap-center">
+            {enableLightbox ? (
+              <button
+                type="button"
+                onClick={() => open(i)}
+                aria-label={`Open image ${i + 1} of ${n} full screen`}
+                className={cn("block size-full cursor-zoom-in", FOCUS)}
+              >
+                <img src={image.src} alt={altOf(image, i, n)} draggable={false} className="size-full object-cover" />
+              </button>
+            ) : (
+              <img src={image.src} alt={altOf(image, i, n)} draggable={false} className="size-full object-cover" />
+            )}
+          </div>
+        ))}
+      </div>
+      <Counter index={index} total={n} className="pointer-events-none absolute left-3 top-3" />
+      {n > 1 && (
+        <>
+          <button
+            type="button"
+            onClick={() => select((index - 1 + n) % n)}
+            aria-label="Previous image"
+            className={cn(
+              ROUND_BUTTON,
+              "absolute left-3 top-1/2 hidden -translate-y-1/2 opacity-0 focus-visible:opacity-100 group-hover:opacity-100 sm:grid",
+            )}
+          >
+            <ChevronLeftIcon className="size-5" />
+          </button>
+          <button
+            type="button"
+            onClick={() => select((index + 1) % n)}
+            aria-label="Next image"
+            className={cn(
+              ROUND_BUTTON,
+              "absolute right-3 top-1/2 hidden -translate-y-1/2 opacity-0 focus-visible:opacity-100 group-hover:opacity-100 sm:grid",
+            )}
+          >
+            <ChevronRightIcon className="size-5" />
+          </button>
+          <div className={cn(CHIP, "absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center px-1.5")}>
+            {images.map((_, i) => (
+              <button
+                key={i}
+                type="button"
+                onClick={() => select(i)}
+                aria-label={`Go to image ${i + 1}`}
+                aria-current={i === index ? "true" : undefined}
+                className={cn("grid h-6 place-items-center rounded-full px-[3px]", FOCUS)}
+              >
+                <span
+                  className={cn(
+                    "block h-1.5 rounded-full transition-[width,background-color] duration-700 motion-reduce:transition-none",
+                    SOFT,
+                    i === index ? "w-5 bg-foreground" : "w-1.5 bg-foreground/30",
+                  )}
+                />
+              </button>
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+/** Tile spans for the small photos so the right half always fills the grid. */
+const MOSAIC_SPANS: Record<number, string[]> = {
+  1: ["col-span-2 row-span-2"],
+  2: ["col-span-2", "col-span-2"],
+  3: ["", "", "col-span-2"],
+  4: ["", "", "", ""],
+};
+
+function Mosaic({ images, open, enableLightbox }: VariantProps) {
+  const n = images.length;
+  const small = images.slice(1, 5);
+  const spans = MOSAIC_SPANS[small.length] ?? [];
+
+  const tile = (image: ImageViewerImage, i: number, span: string) => (
+    <button
+      key={`${image.src}-${i}`}
+      data-intro
+      type="button"
+      disabled={!enableLightbox}
+      onClick={() => open(i)}
+      aria-label={`Open image ${i + 1} of ${n} full screen`}
+      className={cn(
+        "group/tile relative min-h-0 overflow-hidden rounded-[1.25rem] enabled:cursor-zoom-in",
+        WELL,
+        FOCUS,
+        span,
+      )}
+    >
+      <img
+        src={image.src}
+        alt={altOf(image, i, n)}
+        draggable={false}
+        className={cn(
+          "size-full object-cover transition-transform duration-700 group-enabled/tile:group-hover/tile:scale-105 motion-reduce:transition-none",
+          SOFT,
+        )}
+      />
+    </button>
+  );
+
+  return (
+    <div className="relative">
+      <div className="grid aspect-[2/1] grid-cols-4 grid-rows-2 gap-2">
+        {tile(images[0], 0, small.length ? "col-span-2 row-span-2" : "col-span-4 row-span-2")}
+        {small.map((image, i) => tile(image, i + 1, spans[i]))}
+      </div>
+      {enableLightbox && n > 1 && (
+        <button
+          type="button"
+          onClick={() => open(0)}
+          className={cn(
+            "absolute bottom-3 right-3 flex h-10 items-center gap-2 rounded-full bg-card px-4 text-sm font-medium text-foreground transition-[background-color,transform] duration-500 hover:bg-[#F7F7F6] active:scale-[0.98] dark:hover:bg-background/70",
+            LIFT,
+            SOFT,
+            FOCUS,
+          )}
+        >
+          <LayoutGridIcon className="size-4" />
+          Show all {n} photos
+        </button>
+      )}
+    </div>
+  );
+}
+
+function Viewer({ images, index, select, open, enableLightbox }: VariantProps) {
+  const n = images.length;
+  const image = images[index];
+  return (
+    <>
+      <div data-intro>
+        <Stage
+          src={image.src}
+          alt={altOf(image, index, n)}
+          onSwipe={n > 1 ? (d) => select((index + d + n) % n) : undefined}
+          className={cn("aspect-[5/4] rounded-[1.25rem]", WELL)}
+        >
+          <Counter index={index} total={n} className="pointer-events-none absolute left-3 top-3" />
+          {enableLightbox && (
+            <button
+              type="button"
+              onClick={() => open()}
+              aria-label="Full screen"
+              className={cn(ROUND_BUTTON, "absolute right-3 top-3")}
+            >
+              <Maximize2Icon className="size-4" />
+            </button>
+          )}
+        </Stage>
+      </div>
+      {n > 1 && (
+        <div data-intro>
+          <Filmstrip images={images} index={index} onSelect={select} />
+        </div>
+      )}
+    </>
+  );
+}
+
+const VARIANTS = { gallery: Gallery, lens: Lens, carousel: Carousel, mosaic: Mosaic, viewer: Viewer } as const;
 
 export function ImageViewer({
-  variant = "inner-zoom",
-  thumbnailPosition = "left",
-  images = DEFAULT_IMAGES,
-  colors = DEFAULT_COLORS,
-  defaultImage,
-  badge = "20% OFF",
-  showWishlist = true,
+  variant = "gallery",
+  images: source = DEFAULT_IMAGES,
+  defaultImage = 0,
   enableLightbox = true,
-  zoomLevel = 3,
+  zoomLevel = 2.5,
+  lensShape = "circle",
   onImageChange,
   className,
   ...props
 }: ImageViewerProps) {
-  const getVariantDefaultImage = (v: ImageViewerVariant) => {
-    if (v === "side-zoom") return 3;
-    if (v === "slider") return 1;
-    if (v === "thumbnails") return 2;
-    return 0;
-  };
-  const initialIndex =
-    defaultImage !== undefined ? defaultImage : getVariantDefaultImage(variant);
-  const [selectedImage, setSelectedImage] = useState(initialIndex);
-  const [liked, setLiked] = useState(false);
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  // x/y: percent within the frame; cx/cy: pointer in viewport px and fw: frame
-  // width in px (side loupe).
-  const [zoomPos, setZoomPos] = useState<{
-    x: number;
-    y: number;
-    cx: number;
-    cy: number;
-    fw: number;
-    visible: boolean;
-  }>({ x: 0, y: 0, cx: 0, cy: 0, fw: 0, visible: false });
-
-  const activeImage = images[selectedImage % images.length] || images[0];
-  // The tint behind image `idx`: its colourway's `bgClass` when one is given.
-  const tintFor = (idx: number) =>
-    colors[idx]?.bgClass ?? ITEM_BG_CLASSES[idx % ITEM_BG_CLASSES.length];
-
-  const handleSelectImage = useCallback(
-    (index: number) => {
-      setSelectedImage(index);
-      onImageChange?.(index);
-    },
-    [onImageChange]
+  const images = useMemo(
+    () => source.map((item) => (typeof item === "string" ? { src: item } : item)),
+    [source],
   );
+  const n = images.length;
+  const [current, setCurrent] = useState(defaultImage);
+  const [isOpen, setIsOpen] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  const index = clamp(current, 0, Math.max(n - 1, 0));
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const { left, top, width, height } = e.currentTarget.getBoundingClientRect();
-    const x = Math.max(0, Math.min(100, ((e.clientX - left) / width) * 100));
-    const y = Math.max(0, Math.min(100, ((e.clientY - top) / height) * 100));
-    setZoomPos({ x, y, cx: e.clientX, cy: e.clientY, fw: width, visible: true });
-  };
+  const select = useCallback(
+    (i: number) => {
+      setCurrent(i);
+      onImageChange?.(i);
+    },
+    [onImageChange],
+  );
+  const open = useCallback(
+    (i?: number) => {
+      if (i !== undefined) select(i);
+      setIsOpen(true);
+    },
+    [select],
+  );
+  const close = useCallback(() => setIsOpen(false), []);
 
-  const handleMouseLeave = () => {
-    setZoomPos((prev) => ({ ...prev, visible: false }));
-  };
+  useIntro(root, variant);
 
-  // Set while a finger is down on the frame (read by the scroll hide below).
-  const touchingRef = useRef(false);
-
-  const handleTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
-    if (!e.touches[0]) return;
-    const { left, top, width, height } = e.currentTarget.getBoundingClientRect();
-    const touch = e.touches[0];
-    touchingRef.current = true;
-    const x = Math.max(0, Math.min(100, ((touch.clientX - left) / width) * 100));
-    const y = Math.max(0, Math.min(100, ((touch.clientY - top) / height) * 100));
-    setZoomPos({ x, y, cx: touch.clientX, cy: touch.clientY, fw: width, visible: true });
-  };
-
-  // The loupe is fixed to the viewport, so a wheel scroll would strand it away
-  // from a still mouse; hide it until the next move instead. Touch is exempt:
-  // a drag scrolls the page too, but every touchmove re-places the loupe.
-  useEffect(() => {
-    if (variant !== "side-zoom" || !zoomPos.visible) return;
-    const hide = () => {
-      if (!touchingRef.current) setZoomPos((prev) => ({ ...prev, visible: false }));
-    };
-    window.addEventListener("scroll", hide, { capture: true, passive: true });
-    window.addEventListener("resize", hide);
-    return () => {
-      window.removeEventListener("scroll", hide, { capture: true });
-      window.removeEventListener("resize", hide);
-    };
-  }, [variant, zoomPos.visible]);
-
-  const handleTouchEnd = () => {
-    touchingRef.current = false;
-    setZoomPos((prev) => ({ ...prev, visible: false }));
-  };
-
-  const nextImage = useCallback(() => {
-    setSelectedImage((prev) => (prev === images.length - 1 ? 0 : prev + 1));
-  }, [images.length]);
-
-  const prevImage = useCallback(() => {
-    setSelectedImage((prev) => (prev === 0 ? images.length - 1 : prev - 1));
-  }, [images.length]);
-
-  // Keyboard controls for modal
-  useEffect(() => {
-    if (!isModalOpen) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setIsModalOpen(false);
-      if (e.key === "ArrowRight") nextImage();
-      if (e.key === "ArrowLeft") prevImage();
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [isModalOpen, nextImage, prevImage]);
-
-  const isVerticalThumbnails = thumbnailPosition === "left" || thumbnailPosition === "right";
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [thumbSize, setThumbSize] = useState<number | null>(null);
-
-  useEffect(() => {
-    if (!isVerticalThumbnails || !containerRef.current) return;
-    const el = containerRef.current;
-    const updateSize = () => {
-      const w = el.clientWidth;
-      if (w > 0 && images.length > 0) {
-        const colGap = window.innerWidth >= 640 ? 16 : 12;
-        const itemGap = window.innerWidth >= 640 ? 10 : 8;
-        const totalItemGaps = (images.length - 1) * itemGap;
-        const size = Math.max(30, Math.floor((w - colGap - totalItemGaps) / (images.length + 1)));
-        setThumbSize(size);
-      }
-    };
-    updateSize();
-    const observer = new ResizeObserver(updateSize);
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [isVerticalThumbnails, images.length]);
-
-  const renderThumbnailList = () => {
-    const fallbackWidth = `calc((100% - 16px - ${Math.max(0, images.length - 1)} * 10px) / ${images.length + 1})`;
-
-    return (
-      <div
-        style={
-          isVerticalThumbnails
-            ? { width: thumbSize ? `${thumbSize}px` : fallbackWidth }
-            : undefined
-        }
-        className={cn(
-          isVerticalThumbnails
-            ? "flex flex-col gap-2 sm:gap-2.5 shrink-0 overflow-hidden"
-            : "grid grid-cols-4 gap-2.5 sm:gap-3 w-full"
-        )}
-      >
-        {images.map((img, idx) => (
-          <button
-            key={idx}
-            type="button"
-            onClick={() => handleSelectImage(idx)}
-            style={
-              isVerticalThumbnails && thumbSize
-                ? { width: `${thumbSize}px`, height: `${thumbSize}px` }
-                : undefined
-            }
-            className={cn(
-              "aspect-square w-full rounded-xl sm:rounded-2xl overflow-hidden border-2 transition-all p-0 flex items-center justify-center cursor-pointer shadow-sm shrink-0",
-              tintFor(idx),
-              selectedImage === idx
-                ? "border-primary ring-2 ring-primary/30 scale-105"
-                : "border-border opacity-70 hover:opacity-100 hover:border-primary/50"
-            )}
-            aria-label={`Thumbnail image ${idx + 1}`}
-          >
-            <img src={img} alt="Thumbnail Preview" className="w-full h-full object-cover scale-110 p-0" />
-          </button>
-        ))}
-      </div>
-    );
-  };
-
-  // Side-zoom loupe geometry. `full` is the zoomed image's edge: the frame's
-  // on-screen image (frame width × scale-140) times zoomLevel. The reticle
-  // marks the frame area that fills the loupe at that magnification.
-  const loupe =
-    variant === "side-zoom" && zoomPos.visible
-      ? (() => {
-          const size = loupeSize();
-          return {
-            size,
-            full: zoomPos.fw * FRAME_SCALE * zoomLevel,
-            reticle: size / zoomLevel,
-          };
-        })()
-      : null;
+  if (n === 0) return null;
+  const Variant = VARIANTS[variant] ?? Gallery;
 
   return (
-    <div
-      ref={containerRef}
-      className={cn(
-        "relative w-full max-w-2xl select-none mx-auto",
-        className
-      )}
-      {...props}
-    >
-      {/* ------------------------------------------------------------- */}
-      {/* 1. INNER ZOOM VIEWER                                          */}
-      {/* ------------------------------------------------------------- */}
-      {variant === "inner-zoom" && (
-        <div className="space-y-4">
-          <div
-            onMouseMove={handleMouseMove}
-            onMouseLeave={handleMouseLeave}
-            onTouchMove={handleTouchMove}
-            onTouchEnd={handleTouchEnd}
-            className={cn(
-              "aspect-square w-full rounded-3xl sm:rounded-[2.5rem] overflow-hidden border border-border relative flex items-center justify-center p-0 transition-colors group cursor-crosshair",
-              tintFor(selectedImage)
-            )}
-          >
-            <img
-              src={activeImage}
-              alt="Product View"
-              className={cn(
-                "w-full h-full object-cover scale-140 p-0 transition-all duration-300",
-                zoomPos.visible && "opacity-0"
-              )}
-            />
-
-            {/* Inner Magnifier Zoom Canvas */}
-            {zoomPos.visible && (
-              <div
-                className="absolute inset-0 w-full h-full pointer-events-none transition-all duration-150 rounded-3xl sm:rounded-[2.5rem]"
-                style={{
-                  backgroundImage: `url(${activeImage})`,
-                  backgroundPosition: `${zoomPos.x}% ${zoomPos.y}%`,
-                  backgroundSize: "260%",
-                  backgroundRepeat: "no-repeat",
-                }}
-              />
-            )}
-
-            {/* Top Badge */}
-            {badge && (
-              <span className="absolute top-4 left-4 sm:top-5 sm:left-5 px-3.5 py-1 rounded-full bg-primary text-primary-foreground text-xs font-extrabold uppercase tracking-wider z-20 pointer-events-auto shadow-md">
-                {badge}
-              </span>
-            )}
-
-            {/* Wishlist Button */}
-            {showWishlist && (
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setLiked(!liked);
-                }}
-                className="absolute top-4 right-4 sm:top-5 sm:right-5 p-3 rounded-full bg-background/90 backdrop-blur-md border border-border text-foreground hover:text-rose-500 transition-all z-20 cursor-pointer shadow-sm hover:scale-110 active:scale-95"
-                aria-label="Save to Wishlist"
-              >
-                <Heart className={cn("size-4 sm:size-5 transition-colors", liked && "fill-rose-500 text-rose-500")} />
-              </button>
-            )}
-          </div>
-        </div>
-      )}
-
-      {/* ------------------------------------------------------------- */}
-      {/* 2. SIDE LENS ZOOM VIEWER                                      */}
-      {/* ------------------------------------------------------------- */}
-      {variant === "side-zoom" && (
-        <div className="space-y-4">
-          <div className="relative w-full">
-            <div
-              onMouseMove={handleMouseMove}
-              onMouseLeave={handleMouseLeave}
-              onTouchMove={handleTouchMove}
-              onTouchEnd={handleTouchEnd}
-              className={cn(
-                "aspect-square w-full rounded-3xl sm:rounded-[2.5rem] overflow-hidden border border-border relative flex items-center justify-center p-0 transition-colors group cursor-crosshair",
-                tintFor(selectedImage)
-              )}
-            >
-              <img
-                src={activeImage}
-                alt="Product View"
-                className="w-full h-full object-cover scale-140 p-0 transition-all duration-300"
-              />
-
-              {/* Reticle Lens Box — sized to exactly the area the loupe shows */}
-              {loupe && (
-                <div
-                  className="absolute rounded-lg border-2 border-primary/70 bg-primary/10 pointer-events-none -translate-x-1/2 -translate-y-1/2 block shadow-lg"
-                  style={{
-                    left: `${zoomPos.x}%`,
-                    top: `${zoomPos.y}%`,
-                    width: loupe.reticle,
-                    height: loupe.reticle,
-                  }}
-                />
-              )}
-
-              {/* Badge */}
-              {badge && (
-                <span className="absolute top-4 left-4 sm:top-5 sm:left-5 px-3.5 py-1 rounded-full bg-primary text-primary-foreground text-xs font-extrabold uppercase tracking-wider z-20 pointer-events-auto shadow-md">
-                  {badge}
-                </span>
-              )}
-
-              {/* Wishlist */}
-              {showWishlist && (
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setLiked(!liked);
-                  }}
-                  className="absolute top-4 right-4 sm:top-5 sm:right-5 p-3 rounded-full bg-background/90 backdrop-blur-md border border-border text-foreground hover:text-rose-500 transition-all z-20 cursor-pointer shadow-sm hover:scale-110 active:scale-95"
-                  aria-label="Save to Wishlist"
-                >
-                  <Heart className={cn("size-4 sm:size-5 transition-colors", liked && "fill-rose-500 text-rose-500")} />
-                </button>
-              )}
-            </div>
-
-            {/* Floating Loupe — rendered into <body> with fixed positioning so
-                no clipping ancestor can crop it; placeLoupe keeps it above the
-                pointer and inside the viewport. */}
-            {loupe &&
-              createPortal(
-                <div
-                  className={cn(
-                    "fixed rounded-2xl sm:rounded-[2rem] overflow-hidden border-2 border-border z-[100] pointer-events-none shadow-2xl animate-in fade-in zoom-in-95 duration-150 motion-reduce:animate-none",
-                    tintFor(selectedImage)
-                  )}
-                  style={placeLoupe(zoomPos.cx, zoomPos.cy, loupe.size, loupe.reticle)}
-                >
-                  {/* A square object-cover <img> crops exactly like the frame,
-                      whatever the image's own aspect ratio. */}
-                  <img
-                    src={activeImage}
-                    alt=""
-                    className="absolute max-w-none object-cover"
-                    style={{
-                      width: loupe.full,
-                      height: loupe.full,
-                      left: loupeOffset(zoomPos.x, loupe.full, loupe.size),
-                      top: loupeOffset(zoomPos.y, loupe.full, loupe.size),
-                    }}
-                  />
-                  <div className="absolute bottom-3 left-3 px-2.5 py-1 rounded-full bg-background/90 backdrop-blur-md border border-border text-[10px] sm:text-xs font-bold text-foreground flex items-center gap-1.5 shadow-sm">
-                    <Maximize2 className="size-3 sm:size-3.5 text-primary" /> {zoomLevel}x Zoom
-                  </div>
-                </div>,
-                document.body
-              )}
-          </div>
-        </div>
-      )}
-
-      {/* ------------------------------------------------------------- */}
-      {/* 3. SLIDER / CAROUSEL VIEWER                                   */}
-      {/* ------------------------------------------------------------- */}
-      {variant === "slider" && (
-        <div className="space-y-4">
-          <div
-            onClick={() => enableLightbox && setIsModalOpen(true)}
-            className={cn(
-              "aspect-square w-full rounded-3xl sm:rounded-[2.5rem] overflow-hidden border border-border relative flex items-center justify-center p-0 transition-colors group",
-              enableLightbox ? "cursor-pointer" : "cursor-default",
-              tintFor(selectedImage)
-            )}
-          >
-            <img
-              src={activeImage}
-              alt="Slider Product View"
-              className="peer w-full h-full object-cover scale-140 p-0 transition-all duration-300 group-hover:scale-105"
-            />
-
-            {/* Click to Expand Overlay */}
-            {enableLightbox && (
-              <div className="absolute inset-0 bg-black/20 opacity-0 peer-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none z-10">
-                <span className="px-4 py-2 rounded-full bg-black/70 text-white backdrop-blur-md text-xs font-semibold flex items-center gap-2 shadow-lg">
-                  <ZoomIn className="size-4" /> Click to Expand
-                </span>
-              </div>
-            )}
-
-            {/* Badge */}
-            {badge && (
-              <span className="absolute top-4 left-4 sm:top-5 sm:left-5 px-3.5 py-1 rounded-full bg-primary text-primary-foreground text-xs font-extrabold uppercase tracking-wider z-20 pointer-events-auto shadow-md">
-                {badge}
-              </span>
-            )}
-
-            {/* Wishlist Button */}
-            {showWishlist && (
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setLiked(!liked);
-                }}
-                className="absolute top-4 right-4 sm:top-5 sm:right-5 p-3 rounded-full bg-background/90 backdrop-blur-md border border-border text-foreground hover:text-rose-500 transition-all z-20 cursor-pointer shadow-sm hover:scale-110 active:scale-95"
-                aria-label="Save to Wishlist"
-              >
-                <Heart className={cn("size-4 sm:size-5 transition-colors", liked && "fill-rose-500 text-rose-500")} />
-              </button>
-            )}
-
-            {/* Left Slider Arrow Button */}
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                prevImage();
-              }}
-              className="absolute left-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-background/90 border border-border text-foreground hover:scale-110 transition-all backdrop-blur-md z-20 cursor-pointer shadow-md active:scale-95"
-              aria-label="Previous Image"
-            >
-              <ChevronLeft className="size-5" />
-            </button>
-
-            {/* Right Slider Arrow Button */}
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                nextImage();
-              }}
-              className="absolute right-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-background/90 border border-border text-foreground hover:scale-110 transition-all backdrop-blur-md z-20 cursor-pointer shadow-md active:scale-95"
-              aria-label="Next Image"
-            >
-              <ChevronRight className="size-5" />
-            </button>
-
-            {/* Slide Indicator Dots */}
-            <div
-              className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-20 p-1.5 rounded-full bg-background/70 backdrop-blur-md border border-border/50"
-              onClick={(e) => e.stopPropagation()}
-            >
-              {images.map((_, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => handleSelectImage(idx)}
-                  className={cn(
-                    "h-2 rounded-full transition-all cursor-pointer",
-                    selectedImage === idx ? "w-6 bg-primary" : "w-2 bg-muted hover:bg-muted-foreground/50"
-                  )}
-                  aria-label={`Go to slide ${idx + 1}`}
-                />
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* ------------------------------------------------------------- */}
-      {/* 4. THUMBNAIL STRIP GALLERY VIEWER                            */}
-      {/* ------------------------------------------------------------- */}
-      {variant === "thumbnails" && (
-        <div
-          className={cn(
-            thumbnailPosition === "left" && "flex flex-row gap-3 sm:gap-4 items-start",
-            thumbnailPosition === "right" && "flex flex-row gap-3 sm:gap-4 items-start",
-            thumbnailPosition === "bottom" && "flex flex-col gap-3 sm:gap-4"
-          )}
-        >
-          {thumbnailPosition === "left" && renderThumbnailList()}
-
-          <div
-            onClick={() => enableLightbox && setIsModalOpen(true)}
-            className={cn(
-              "aspect-square rounded-2xl sm:rounded-3xl overflow-hidden border border-border relative flex items-center justify-center p-0 transition-colors group",
-              thumbnailPosition === "bottom" ? "w-full" : "flex-1 min-w-0",
-              enableLightbox ? "cursor-pointer" : "cursor-default",
-              tintFor(selectedImage)
-            )}
-          >
-            <img
-              src={activeImage}
-              alt="Thumbnail Product View"
-              className="peer w-full h-full object-cover scale-140 p-0 transition-all duration-300 group-hover:scale-105"
-            />
-
-            {/* Click to Expand Overlay */}
-            {enableLightbox && (
-              <div className="absolute inset-0 bg-black/20 opacity-0 peer-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none z-10">
-                <span className="px-4 py-2 rounded-full bg-black/70 text-white backdrop-blur-md text-xs font-semibold flex items-center gap-2 shadow-lg">
-                  <ZoomIn className="size-4" /> Click to Expand
-                </span>
-              </div>
-            )}
-
-            {/* Badge */}
-            {badge && (
-              <span className="absolute top-4 left-4 px-3.5 py-1 rounded-full bg-primary text-primary-foreground text-xs font-extrabold uppercase tracking-wider z-20 pointer-events-auto shadow-md">
-                {badge}
-              </span>
-            )}
-
-            {/* Wishlist Button */}
-            {showWishlist && (
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setLiked(!liked);
-                }}
-                className="absolute top-4 right-4 p-2.5 sm:p-3 rounded-full bg-background/90 backdrop-blur-md border border-border text-foreground hover:text-rose-500 transition-all z-20 cursor-pointer shadow-sm hover:scale-110 active:scale-95"
-                aria-label="Save to Wishlist"
-              >
-                <Heart className={cn("size-4 sm:size-5 transition-colors", liked && "fill-rose-500 text-rose-500")} />
-              </button>
-            )}
-          </div>
-
-          {thumbnailPosition === "right" && renderThumbnailList()}
-          {thumbnailPosition === "bottom" && renderThumbnailList()}
-        </div>
-      )}
-
-      {/* ------------------------------------------------------------- */}
-      {/* FULLSCREEN LIGHTBOX MODAL DIALOG                              */}
-      {/* ------------------------------------------------------------- */}
-      {isModalOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          onClick={() => setIsModalOpen(false)}
-          className="fixed inset-0 z-50 bg-background/60 backdrop-blur-md flex items-center justify-center p-4 sm:p-8 animate-in fade-in duration-200"
-        >
-          {/* Close Button */}
-          <button
-            type="button"
-            onClick={() => setIsModalOpen(false)}
-            className="absolute top-4 right-4 sm:top-6 sm:right-6 p-3 rounded-full bg-card/80 hover:bg-card border border-border text-foreground transition-all backdrop-blur-md z-50 cursor-pointer hover:scale-110 active:scale-95"
-            aria-label="Close Lightbox"
-          >
-            <X className="size-6" />
-          </button>
-
-          {/* Modal Container */}
-          <div
-            className="relative flex flex-col items-center justify-center p-0"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Relative Image Wrapper */}
-            <div className="relative flex items-center justify-center">
-              <div
-                className={cn(
-                  "p-0 rounded-3xl border border-border max-w-[80vw] sm:max-w-2xl max-h-[65vh] aspect-square sm:aspect-[4/3] flex items-center justify-center transition-colors overflow-hidden",
-                  tintFor(selectedImage)
-                )}
-              >
-                <img
-                  src={activeImage}
-                  alt="Full Screen Expanded View"
-                  className="w-full h-full object-cover scale-140 transition-all duration-300"
-                />
-              </div>
-
-              {/* Lightbox Slider Arrows */}
-              <button
-                type="button"
-                onClick={prevImage}
-                className="absolute right-[calc(100%+10px)] sm:right-[calc(100%+25px)] top-1/2 -translate-y-1/2 p-2 sm:p-3 rounded-full bg-card/90 hover:bg-card border border-border text-foreground backdrop-blur-md transition-all z-50 cursor-pointer hover:scale-110 shrink-0"
-                aria-label="Previous Image"
-              >
-                <ChevronLeft className="size-5 sm:size-6" />
-              </button>
-
-              <button
-                type="button"
-                onClick={nextImage}
-                className="absolute left-[calc(100%+10px)] sm:left-[calc(100%+25px)] top-1/2 -translate-y-1/2 p-2 sm:p-3 rounded-full bg-card/90 hover:bg-card border border-border text-foreground backdrop-blur-md transition-all z-50 cursor-pointer hover:scale-110 shrink-0"
-                aria-label="Next Image"
-              >
-                <ChevronRight className="size-5 sm:size-6" />
-              </button>
-
-              {/* Thumbnails inside Lightbox */}
-              <div className="absolute top-[calc(100%+15px)] sm:top-[calc(100%+30px)] left-1/2 -translate-x-1/2 flex gap-2 sm:gap-3 p-1.5 sm:p-2 rounded-2xl bg-card/90 backdrop-blur-md border border-border z-50">
-                {images.map((img, idx) => (
-                  <button
-                    key={idx}
-                    type="button"
-                    onClick={() => handleSelectImage(idx)}
-                    className={cn(
-                      "size-9 sm:size-12 rounded-lg sm:rounded-xl overflow-hidden border-2 transition-all cursor-pointer p-0 flex items-center justify-center",
-                      tintFor(idx),
-                      selectedImage === idx
-                        ? "border-primary ring-2 ring-primary/40 scale-105"
-                        : "border-border opacity-70 hover:opacity-100"
-                    )}
-                    aria-label={`View image ${idx + 1}`}
-                  >
-                    <img src={img} alt="Thumbnail Preview" className="w-full h-full object-cover scale-120 p-0" />
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
+    <div ref={root} className={cn("mx-auto w-full max-w-2xl", className)} {...props}>
+      <div className={cn("flex flex-col gap-1", TRAY)}>
+        <Variant
+          images={images}
+          index={index}
+          select={select}
+          open={open}
+          enableLightbox={enableLightbox}
+          zoomLevel={zoomLevel}
+          lensShape={lensShape}
+        />
+      </div>
+      {isOpen && enableLightbox && (
+        <Lightbox images={images} index={index} onIndex={select} onClose={close} />
       )}
     </div>
   );

@@ -1,159 +1,89 @@
 "use client";
 
 import Invoice, {
-  InvoiceColor,
-  InvoiceVariant,
+  type InvoiceColor,
+  type InvoiceData,
+  type InvoiceVariant,
 } from "@/components/custom/blocks/Invoice";
 
-const sampleData = {
+const invoiceData: InvoiceData = {
   invoiceNumber: "#4987",
   dateIssued: "13 Mar 2026",
   dateDue: "23 Mar 2026",
+  status: "due",
+  companyName: "Avara UI",
+  tagline: "Crafting next-gen interfaces where code meets design.",
   invoiceTo: {
     name: "Jordan Stevenson",
     company: "Hall-Robbins PLC",
-    address: "7777 Mendez Plains",
-    phone: "(616) 865-4180",
-    email: "don85@johnson.com",
+    description: "Design systems and accessible React component architecture for the Hall-Robbins product suite.",
+    phone: "+1 (616) 865-4180",
+    email: "jordan@hall-robbins.com",
+    address: "7777 Mendez Plains, Brooklyn, CA 91905",
+  },
+  invoiceFrom: {
+    name: "Tommy Shelby",
+    company: "Operations Director",
   },
   billTo: {
-    totalDue: "$12,110.55",
     bankName: "American Bank",
-    country: "United States",
     iban: "ETD95476213874685",
     swift: "BR91905",
   },
-  items: [
-    {
-      item: "Premium Branding Package",
-      description: "Branding & Promotion",
-      hours: 48,
-      qty: 1,
-      total: "$32",
-    },
-    {
-      item: "Web Design",
-      description: "Web designing package",
-      hours: 46,
-      qty: 1,
-      total: "$24",
-    },
-  ],
-  subtotal: "$1800",
-  discount: "$28",
-  tax: "21%",
-  grandTotal: "$1690",
-  salesPerson: "Tommy Shelby",
-  note: "Note: It was a pleasure working with you and your team. We hope you will keep us in mind for future freelance projects. Thank You!",
-};
-
-const geometricSampleData = {
-  invoiceNumber: "INV-2026-4987",
-  dateIssued: "Thursday, 7 December 2026",
-  companyName: "AVARA_UI",
-  tagline: "Crafting Next-Gen Interfaces: Where Code Meets Design Elegance!",
-  invoiceTo: {
-    name: "Jordan Stevenson",
-    company: "Hall-Robbins PLC",
-    description: "Full-stack digital design systems and accessible React / Next.js component architectures.",
-    phone: "+1 (616) 865-4180",
-    address: "7777 Mendez Plains, Brooklyn, CA 91905",
-    email: "don85@johnson.com",
+  paymentMethod: {
+    accountNo: "1234 5678 910",
+    accountName: "Avara UI Ltd.",
+    branchName: "Brooklyn Main",
   },
   items: [
     {
-      item: "Design System Architecture",
-      description: "Full-scale tokenized component library & theme presets",
+      item: "Design system architecture",
+      description: "Tokenized component library and theme presets",
       unitPrice: "$1,200.00",
-      qty: "01",
+      qty: 1,
       total: "$1,200.00",
     },
     {
-      item: "Next.js Dashboard Blocks",
-      description: "Responsive layouts, data visualizations, and interactive forms",
+      item: "Dashboard blocks",
+      description: "Responsive layouts, charts and forms",
       unitPrice: "$850.00",
-      qty: "02",
+      qty: 2,
       total: "$1,700.00",
     },
     {
-      item: "Interactive Animations & Micro-Interactions",
-      description: "Smooth marquee drifts, scroll timelines, and spring motion",
+      item: "Motion and micro-interactions",
+      description: "Blur reveals, sliding pills and scroll timelines",
       unitPrice: "$650.00",
-      qty: "01",
+      qty: 1,
       total: "$650.00",
     },
     {
-      item: "Production Review & a11y Audit",
-      description: "WCAG contrast verification, dark mode testing & QA",
+      item: "Accessibility audit",
+      description: "WCAG contrast, keyboard paths and dark mode QA",
       unitPrice: "$400.00",
-      qty: "01",
+      qty: 1,
       total: "$400.00",
     },
   ],
   subtotal: "$3,950.00",
+  discount: "-$200.00",
+  tax: "$500.00",
   grandTotal: "$4,250.00",
+  salesPerson: "Tommy Shelby",
+  note: "Thank you for the opportunity. We would love to work with you again.",
   terms: [
-    "Payment is due within 30 days of issuance via corporate ACH, wire, or card settlement.",
-    "All delivered component source files include perpetual commercial licensing under Avara UI.",
+    "Payment is due within 30 days of issue by bank transfer or card.",
+    "Delivered source files include a perpetual commercial licence.",
   ],
   signatory: {
     name: "Tommy Shelby",
-    title: "OPERATIONS DIRECTOR",
+    title: "Operations Director",
   },
   companyContact: {
     phone: "+1 (123) 456 7891",
-    email: "support@avaraui.com",
-    social: "avaraui.com",
-    address: "450 South Brand Brooklyn, CA 91905, USA",
-  },
-};
-
-const splitSampleData = {
-  invoiceNumber: "#123456",
-  dateIssued: "April 05, 2026",
-  companyName: "AVARA_UI",
-  tagline: "DESIGN SYSTEM ARCHITECTURE",
-  invoiceTo: {
-    name: "Jhone Doe.",
-    company: "Managing Director, Company ltd.",
-    phone: "+123 4567 8910",
-    email: "example@mail.com",
-    address: "7777 Mendez Plains, Brooklyn, CA 91905",
-  },
-  invoiceFrom: {
-    name: "Jhone Smith.",
-    company: "Managing Director, Company ltd.",
-    phone: "+123 4567 8910",
-    email: "example@mail.com",
-  },
-  items: [
-    { item: "Business Card Design", unitPrice: "$50", qty: "2", total: "$100.00" },
-    { item: "Interface Design", unitPrice: "$50", qty: "2", total: "$100.00" },
-    { item: "Dashboard Template", unitPrice: "$50", qty: "2", total: "$100.00" },
-    { item: "User Experience Design", unitPrice: "$50", qty: "2", total: "$100.00" },
-    { item: "Mobile Application Design", unitPrice: "$50", qty: "2", total: "$100.00" },
-    { item: "Affiliate Marketing", unitPrice: "$50", qty: "2", total: "$100.00" },
-  ],
-  subtotal: "$1000.00",
-  tax: "$100.00",
-  discount: "$0.00",
-  grandTotal: "$1100.00",
-  paymentMethod: {
-    accountNo: "1234 5678 910",
-    accountName: "Jhone Doe.",
-    branchName: "XYZ",
-  },
-  companyContact: {
-    phone: "+123 4567 8910",
-    email: "example@mail.com",
-    website: "www.sitename.com",
-  },
-  terms: [
-    "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Quis ipsum suspendisse ultrices gravida.",
-  ],
-  signatory: {
-    name: "AUTHORISED SIGN",
-    title: "",
+    email: "billing@avaraui.com",
+    website: "avaraui.com",
+    address: "450 South Brand, Brooklyn, CA 91905",
   },
 };
 
@@ -162,23 +92,14 @@ export default function InvoiceDemo({
   color = "primary",
 }: {
   variant?: InvoiceVariant;
-  color?: InvoiceColor | string;
+  color?: InvoiceColor;
 }) {
-  const activeData =
-    variant === "split"
-      ? splitSampleData
-      : variant === "geometric"
-        ? geometricSampleData
-        : sampleData;
-
   return (
-    <div className="w-full max-w-full overflow-hidden transition-all duration-500 relative p-0 bg-transparent">
-      <Invoice
-        key={`${variant}-${color}`} // Force re-render to clear edit state on theme change
-        variant={variant}
-        color={color}
-        invoiceData={activeData}
-      />
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-4xl p-4 sm:p-6 md:p-8">
+        {/* The key resets edit state and replays the arrival when the variant or colour changes. */}
+        <Invoice key={`${variant}-${color}`} variant={variant} color={color} invoiceData={invoiceData} />
+      </div>
     </div>
   );
 }

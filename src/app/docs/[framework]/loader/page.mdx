@@ -8,12 +8,18 @@ import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 
 # Shadcn Loader
 
-A dependency-free loading indicator (`LoaderBlock`) consolidating `spinner`, `orbit`, `dots`, `pulse`, and `bar` animations with theme color syncing.
+Soft, blurred loading indicators (`LoaderBlock`): spinner, orbit, dots, pulse, bar, a shimmering label and a step-by-step status tray.
 
 export const usageSpinner = `import { LoaderBlock } from "@/components/custom/blocks/LoaderBlock";
 
-export default function BasicLoader() {
+export default function SpinnerLoader() {
   return <LoaderBlock variant="spinner" />;
+}`;
+
+export const usageOrbit = `import { LoaderBlock } from "@/components/custom/blocks/LoaderBlock";
+
+export default function OrbitLoader() {
+  return <LoaderBlock variant="orbit" size="lg" direction="dual" secondaryColor="emerald" />;
 }`;
 
 export const usageDots = `import { LoaderBlock } from "@/components/custom/blocks/LoaderBlock";
@@ -25,24 +31,38 @@ export default function DotsLoader() {
 export const usagePulse = `import { LoaderBlock } from "@/components/custom/blocks/LoaderBlock";
 
 export default function PulseLoader() {
-  return <LoaderBlock variant="pulse" />;
+  return <LoaderBlock variant="pulse" size="lg" text="Syncing your workspace" />;
 }`;
 
 export const usageBar = `import { LoaderBlock } from "@/components/custom/blocks/LoaderBlock";
 
 export default function BarLoader() {
-  return <LoaderBlock variant="bar" />;
+  return <LoaderBlock variant="bar" size="md" text="Uploading" />;
 }`;
 
-export const usageOrbit = `import { LoaderBlock } from "@/components/custom/blocks/LoaderBlock";
+export const usageShimmer = `import { LoaderBlock } from "@/components/custom/blocks/LoaderBlock";
 
-export default function OrbitLoader() {
+export default function ShimmerLoader() {
+  return <LoaderBlock variant="shimmer" text="Thinking" />;
+}`;
+
+export const usageSteps = `import { useState } from "react";
+import { LoaderBlock } from "@/components/custom/blocks/LoaderBlock";
+
+export default function StepsLoader() {
+  // Drive "step" from your real progress, or leave it out to play the list on a loop.
+  const [step] = useState<number | undefined>(undefined);
+
   return (
     <LoaderBlock
-      variant="orbit"
-      size="md"
-      secondaryColor="#10b981"
-      direction="single"
+      variant="steps"
+      step={step}
+      steps={[
+        "Reading your files",
+        "Planning the changes",
+        "Writing the code",
+        "Running checks",
+      ]}
     />
   );
 }`;
@@ -59,13 +79,11 @@ export default function OrbitLoader() {
         {
           prop: "variant",
           value: '"spinner"',
-          effect:
-            "is the default — a rotating arc over a faint circle. The neutral choice when you have no reason to pick another.",
+          effect: "is the default: a ring whose arc breathes in length as it turns, with a soft blurred glow.",
         },
         {
           prop: "color",
-          effect:
-            "Tints the strokes, dots and borders. Takes a named key — `primary`, `indigo`, `rose`, `emerald`, `zinc`, `blue`, `amber` — or any `#hex`. Anything unrecognised falls back to `primary`, which follows your theme token.",
+          effect: "takes a theme key (`primary`, `indigo`, `rose`, `emerald`, `blue`, `amber`...) or any `#hex`. `primary` follows your theme.",
         },
       ],
       props: { variant: "spinner" },
@@ -73,29 +91,21 @@ export default function OrbitLoader() {
       code: extractCode("src/components/custom/blocks/LoaderBlock.tsx"),
     },
     {
-      title: 'Orbit (Concentric Rings & Pulse) — variant="orbit"',
+      title: "Orbit",
       propNotes: [
         {
           lead: "Use",
           prop: "variant",
           value: '"orbit"',
-          effect:
-            "for our signature concentric dual-ring spinner with synchronized arcs and a glowing pulsing core (also aliased to \"ring\").",
+          effect: "for two concentric arcs around a breathing core. `\"ring\"` is an alias.",
         },
         {
           prop: "direction",
-          value: '"single"',
-          effect:
-            "Controls spin direction. Defaults to `\"single\"` (both rings rotate in the same direction). Set to `\"dual\"` for opposite counter-rotation.",
-        },
-        {
-          prop: "secondaryColor",
-          value: '"#10b981"',
-          effect:
-            "Tints the inner ring. Defaults to emerald `#10b981` for the signature dual-tone aesthetic.",
+          value: '"dual"',
+          effect: "turns the inner ring the other way. `secondaryColor` tints it.",
         },
       ],
-      props: { variant: "orbit", direction: "single" },
+      props: { variant: "orbit", size: "lg", direction: "dual", secondaryColor: "emerald" },
       usage: usageOrbit,
     },
     {
@@ -105,8 +115,7 @@ export default function OrbitLoader() {
           lead: "Use",
           prop: "variant",
           value: '"dots"',
-          effect:
-            "for a staggered bouncing sequence — three dots, 0.15s apart. Stays legible at small sizes, so it reads well inline with text.",
+          effect: "for three dots that rise and sharpen in turn. Reads well small, inline with text or in a button.",
         },
       ],
       props: { variant: "dots" },
@@ -119,11 +128,14 @@ export default function OrbitLoader() {
           lead: "Use",
           prop: "variant",
           value: '"pulse"',
-          effect:
-            "for a soft breathing circle — a half-size centre dot with a full-size halo pinging behind it. The quietest of the five: no rotation, no travel.",
+          effect: "for five soft bars that rise and fall in a travelling wave, the familiar working-on-it motion.",
+        },
+        {
+          prop: "text",
+          effect: "adds a caption that blurs in beneath any shape.",
         },
       ],
-      props: { variant: "pulse" },
+      props: { variant: "pulse", size: "lg", text: "Syncing your workspace" },
       usage: usagePulse,
     },
     {
@@ -133,23 +145,56 @@ export default function OrbitLoader() {
           lead: "Use",
           prop: "variant",
           value: '"bar"',
-          effect:
-            "for an indeterminate progress line — a zinc track with a sweeping 50%-width fill on a 1.5s loop. The only non-square variant, and it renders at a fixed width, so `w-full` won't stretch it.",
+          effect: "for an indeterminate line. It fills its parent up to a cap set by `size`, so it fits narrow screens.",
         },
       ],
-      props: { variant: "bar" },
+      props: { variant: "bar", size: "md", text: "Uploading" },
       usage: usageBar,
+    },
+    {
+      title: "Shimmer",
+      propNotes: [
+        {
+          lead: "Use",
+          prop: "variant",
+          value: '"shimmer"',
+          effect: "for a label with a light sweeping through it, the pattern AI assistants use for \"Thinking\". `text` is the label.",
+        },
+      ],
+      props: { variant: "shimmer", text: "Thinking" },
+      usage: usageShimmer,
+    },
+    {
+      title: "Steps",
+      ground: "stone",
+      propNotes: [
+        {
+          lead: "Use",
+          prop: "variant",
+          value: '"steps"',
+          effect: "for a status tray. One pill slides to the active step, finished steps get a check.",
+        },
+        {
+          prop: "step",
+          effect: "is the active index. Leave it out and the list plays on a loop while on screen.",
+        },
+      ],
+      props: {
+        variant: "steps",
+        steps: ["Reading your files", "Planning the changes", "Writing the code", "Running checks"],
+      },
+      usage: usageSteps,
     },
   ]}
 />
 
 ## About Shadcn Loader
 
-**What it is.** `LoaderBlock` provides `spinner`, `orbit` (also spelled `ring`), `dots`, `pulse` and `bar` loading indicators in four sizes (`sm` to `xl`), with an optional `text` line beneath.
+**What it is.** `LoaderBlock` is one loading component with eight variants: `spinner`, `orbit` (alias `ring`), `dots`, `pulse`, `bar`, `shimmer` and `steps`, in four sizes (`sm` to `xl`) with an optional caption. It is the same thing other kits call a spinner or loading indicator.
 
-**How it is built.** Plain CSS and SVG animations with no npm dependency; the registry install adds only the `utils` helper and a small `loader-theme.ts` colour map. `color` takes a named key (`primary`, `indigo`, `rose`, `emerald`, `zinc`, `blue`, `amber` and a few more) or a `#hex` value. `primary` follows your theme token.
+**How it is built.** Plain CSS keyframes and SVG, with no animation library. It imports `useInView` from `@/lib/animate` and the check from `ui-animated-icons`, and the registry install adds both plus a small `loader-theme.ts` colour map. Every loader blurs in on mount. Under `prefers-reduced-motion` the loops stop and each variant shows its resting state.
 
-**When to use it.** Use `LoaderBlock` for indeterminate loading states (inline buttons, card overlays, full-width bars). For determinate percentage bars or rings, use <DocLink to="progress">Progress</DocLink>; for content placeholders, use <DocLink to="skeleton">Skeleton</DocLink>.
+**When to use it.** Use it for waits of unknown length: a button, a card, a panel, or an AI response. Use `steps` when you know the stages. For a known percentage use <DocLink to="progress">Progress</DocLink>; for content placeholders use <DocLink to="skeleton">Skeleton</DocLink>.
 
 ## For AI agents
 
@@ -157,19 +202,19 @@ export default function OrbitLoader() {
 
 **When to use**
 
-- Indeterminate loading indicators (`spinner`, `orbit`, `dots`, `pulse`, `bar`) across buttons, cards, and async panels
+- Indeterminate waits: buttons, cards, panels, AI "thinking" labels, staged jobs (`steps`)
 
-**When not to use**
+**When not to**
 
-- Determinate percentage or step progress: use <DocLink to="progress">Progress</DocLink>
-- Layout-matching content placeholders: use <DocLink to="skeleton">Skeleton</DocLink>
+- Known percentage or step progress: use <DocLink to="progress">Progress</DocLink>
+- Placeholders that match the layout: use <DocLink to="skeleton">Skeleton</DocLink>
 
 **Agent notes**
 
-- Named export: `import { LoaderBlock } from "@/components/custom/blocks/LoaderBlock"`. Only `className` and `style` reach the wrapper; other props such as `role` or `aria-label` are not forwarded.
-- `variant="orbit"` (or `"ring"`) supports `direction="single" | "dual"` and `secondaryColor`. Only `"dual"` counter-rotates the inner ring.
-- `color` accepts a key from a fixed colour map or a string starting with `#`. Anything else, including `rgb()` or `hsl()`, falls back to `primary`.
-- The `bar` variant has a fixed width per `size`, and the loader has no built-in screen reader announcement, so wrap it in an element with `role="status"` when it matters.
+- Named export: `import { LoaderBlock } from "@/components/custom/blocks/LoaderBlock"`. Ask the user which look they want; the variants list is above.
+- The root has `role="status"`. Without `text`, an `sr-only` label ("Loading", or `label`) is rendered.
+- `steps` takes `steps: string[]`. Control it with `step` (0-based; `steps.length` marks all done), or omit `step` and it loops.
+- `color` takes a theme key or a `#hex`. Anything else falls back to `primary`.
 
 </AgentBrief>
 
@@ -178,133 +223,74 @@ export default function OrbitLoader() {
 <div className="overflow-x-auto">
   <table>
     <thead>
-      <tr>
-        <th>Prop</th>
-        <th>Type</th>
-        <th>Default</th>
-        <th>Description</th>
-      </tr>
+      <tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr>
     </thead>
     <tbody>
       <tr>
-        <td>
-          <code>variant</code>
-        </td>
-        <td>
-          <code>"spinner" | "orbit" | "dots" | "pulse" | "ring" | "bar"</code>
-        </td>
-        <td>
-          <code>"spinner"</code>
-        </td>
-        <td>The loading animation. <code>"orbit"</code> and <code>"ring"</code> are the same concentric two-ring spinner with a pulsing core.</td>
+        <td><code>variant</code></td>
+        <td><code>"spinner" | "orbit" | "ring" | "dots" | "pulse" | "bar" | "shimmer" | "steps"</code></td>
+        <td><code>"spinner"</code></td>
+        <td>The look. <code>"ring"</code> is an alias of <code>"orbit"</code>.</td>
       </tr>
       <tr>
-        <td>
-          <code>direction</code>
-        </td>
-        <td>
-          <code>"single" | "dual"</code>
-        </td>
-        <td>
-          <code>"single"</code>
-        </td>
-        <td>
-          Rotation direction for the rings in the <code>"orbit"</code> and <code>"ring"</code> variants. <code>"single"</code> spins both rings the same way; <code>"dual"</code> spins the inner ring the opposite way.
-        </td>
+        <td><code>size</code></td>
+        <td><code>"sm" | "md" | "lg" | "xl"</code></td>
+        <td><code>"md"</code></td>
+        <td>Scales the glyph, the bar cap, the caption and the steps width. Text steps down one size on small screens.</td>
       </tr>
       <tr>
-        <td>
-          <code>secondaryColor</code>
-        </td>
-        <td>
-          <code>
-            "primary" | "indigo" | "rose" | "emerald" | "amber" | "blue" |
-            "zinc" | string
-          </code>
-        </td>
-        <td>
-          <code>"#10b981"</code>
-        </td>
-        <td>
-          Colour of the inner ring in the <code>"orbit"</code> and <code>"ring"</code> variants. Defaults to emerald (<code>#10b981</code>), or indigo (<code>#6366f1</code>) when <code>color</code> is <code>"emerald"</code>.
-        </td>
+        <td><code>color</code></td>
+        <td><code>"primary" | "indigo" | "rose" | "emerald" | "amber" | "blue" | "zinc" | string</code></td>
+        <td><code>"primary"</code></td>
+        <td>Accent for strokes, dots, the bar fill, the shimmer sweep and finished steps. Also lavender, violet, purple, cyan, teal, orange, red, pink, yellow, green, or a <code>#hex</code>. Unknown values fall back to <code>"primary"</code>.</td>
       </tr>
       <tr>
-        <td>
-          <code>size</code>
-        </td>
-        <td>
-          <code>"sm" | "md" | "lg" | "xl"</code>
-        </td>
-        <td>
-          <code>"md"</code>
-        </td>
-        <td>
-          Proportionally scales the container width, height, and the helper text
-          size.
-        </td>
+        <td><code>secondaryColor</code></td>
+        <td><code>string</code></td>
+        <td><code>"emerald"</code></td>
+        <td>Inner ring of <code>orbit</code>. Defaults to indigo when <code>color</code> is <code>"emerald"</code>.</td>
       </tr>
       <tr>
-        <td>
-          <code>color</code>
-        </td>
-        <td>
-          <code>
-            "primary" | "indigo" | "rose" | "emerald" | "amber" | "blue" |
-            "zinc" | string
-          </code>
-        </td>
-        <td>
-          <code>"primary"</code>
-        </td>
-        <td>
-          Colours the strokes, dots and bar fill. Accepts the names shown plus lavender, violet, purple, cyan, teal, orange, red, pink, yellow and green, or a hex code starting with #. Unrecognised values fall back to{" "}
-          <code>"primary"</code>, which follows your theme's{" "}
-          <code>--primary</code> token.
-        </td>
+        <td><code>direction</code></td>
+        <td><code>"single" | "dual"</code></td>
+        <td><code>"single"</code></td>
+        <td><code>"dual"</code> turns the inner ring of <code>orbit</code> the opposite way.</td>
       </tr>
       <tr>
-        <td>
-          <code>text</code>
-        </td>
-        <td>
-          <code>string</code>
-        </td>
-        <td>
-          <code>undefined</code>
-        </td>
-        <td>
-          Optional text to display beneath the loader. It automatically receives
-          a subtle pulsing animation.
-        </td>
+        <td><code>text</code></td>
+        <td><code>string</code></td>
+        <td><code>undefined</code></td>
+        <td>Caption under the loader. For <code>shimmer</code> it is the label itself (default <code>"Thinking"</code>).</td>
       </tr>
       <tr>
-        <td>
-          <code>py</code>
-        </td>
-        <td>
-          <code>string | number</code>
-        </td>
-        <td>
-          <code>"py-5"</code> (20px)
-        </td>
-        <td>
-          Top and bottom vertical padding so the loader never sticks flush against the screen edge upon install. Accepts Tailwind classes (e.g. <code>"py-2"</code>, <code>"py-8"</code>, <code>"py-0"</code>), numbers (e.g. <code>10</code>), or pixel strings (e.g. <code>"30px"</code>).
-        </td>
+        <td><code>steps</code></td>
+        <td><code>string[]</code></td>
+        <td>four sample steps</td>
+        <td>Rows of the <code>steps</code> variant.</td>
       </tr>
       <tr>
-        <td>
-          <code>className</code>
-        </td>
-        <td>
-          <code>string</code>
-        </td>
-        <td>
-          <code>undefined</code>
-        </td>
-        <td>
-          Optional CSS classes to apply to the outermost wrapper container (can also be used to override padding, e.g. <code>"py-2"</code>, <code>"py-10"</code>).
-        </td>
+        <td><code>step</code></td>
+        <td><code>number</code></td>
+        <td><code>undefined</code></td>
+        <td>Active step, 0-based. Equal to <code>steps.length</code> marks all done. Omit to loop.</td>
+      </tr>
+      <tr>
+        <td><code>label</code></td>
+        <td><code>string</code></td>
+        <td><code>"Loading"</code></td>
+        <td>Screen reader text when there is no <code>text</code>.</td>
+      </tr>
+      <tr>
+        <td><code>py</code></td>
+        <td><code>string | number</code></td>
+        <td><code>"py-5"</code></td>
+        <td>Vertical padding: a Tailwind class, a number of px, or a CSS length such as <code>"30px"</code>.</td>
+      </tr>
+      <tr>
+        <td><code>className</code></td>
+        <td><code>string</code></td>
+        <td><code>undefined</code></td>
+        <td>Classes for the outer wrapper.</td>
       </tr>
     </tbody>
   </table>
@@ -312,33 +298,34 @@ export default function OrbitLoader() {
 
 ## Works with other components
 
-- Pair `LoaderBlock` with <DocLink to="button">Button</DocLink>, <DocLink to="dialog">Dialog</DocLink>, or <DocLink to="table">Table</DocLink> loading overlays.
-- Use <DocLink to="skeleton">Skeleton</DocLink> instead when you want to preserve card/list layout geometry while data loads.
+- Put `dots` or a small `spinner` inside a <DocLink to="button">Button</DocLink> while an action runs.
+- Use <DocLink to="skeleton">Skeleton</DocLink> instead when you want to keep the layout while data loads.
 - Switch to <DocLink to="progress">Progress</DocLink> once you know how far along the task is.
+- Show `steps` inside a <DocLink to="dialog">Dialog</DocLink> for a long job such as a deploy or an import.
 
-## Which Loader variant should I use inline vs in hero cards?
+## Which Loader variant fits where?
 
-Use `spinner` or `dots` for inline text and small buttons, `pulse` for a quiet status indicator, `bar` for a strip along the top of a card, and `orbit` for a prominent, centred loading state. All of them are indeterminate, so none shows real progress.
+`dots` or `spinner` at `sm` for buttons and inline text, `shimmer` for a text status such as an AI reply, `pulse` for a quiet background sync, `bar` along a card or form for uploads, `orbit` for a centred hero state and `steps` when the work has named stages. None shows real progress.
 
-## How do I make the Loader orbit spin in opposite directions?
+## How do I drive the steps variant from real progress?
 
-Set `variant="orbit"` with `direction="dual"`. The outer ring keeps spinning clockwise while the inner ring runs the other way; the default `"single"` spins both the same way. Add `secondaryColor` to tint the inner ring, which is emerald unless `color` is `"emerald"`.
+Pass `step` as a 0-based index and update it as each stage finishes. The pill slides to the new row and the previous one gets a check. Set it to `steps.length` for all done. Without `step`, the tray plays through the list on a loop, and only while it is on screen.
+
+## How do I make the orbit rings spin opposite ways?
+
+Set `variant="orbit"` with `direction="dual"`. The outer ring keeps its direction and the inner ring reverses. `secondaryColor` tints the inner ring; it is emerald unless `color` is `"emerald"`.
 
 ## Can I use my own brand colour on LoaderBlock?
 
-Yes, with a hex value: `color="#e11d48"`. The loader uses any string starting with `#` as is, and looks other strings up in a fixed colour map. A name not in the map, or a format such as `rgb()` or `hsl()`, falls back to `primary`, which follows your theme's `--primary`.
+Yes: `color="#e11d48"`. A string starting with `#` is used as is, and other strings are looked up in a fixed map. `rgb()` or `hsl()` values are not recognised and fall back to `primary`, which follows your theme's `--primary`.
 
-## Why does the bar variant ignore w-full?
+## Does the bar variant stretch to full width?
 
-`className` is applied to the outer wrapper, while the track gets its own fixed width from `size`: `w-16`, `w-32`, `w-48` or `w-64`. So `w-full` on the wrapper does not stretch it. Pick the nearest `size`, or edit the `barSizeClasses` map in your copy of `LoaderBlock.tsx` for a different width.
+It fills its parent up to a cap set by `size` (`8rem`, `12rem`, `16rem`, `22rem`), then centres. Raise the cap by editing the `SIZES` map in your copy of `LoaderBlock.tsx`.
 
-## Is the Loader announced to screen readers?
+## Is the Loader announced to screen readers and does it respect reduced motion?
 
-Not by itself. It renders no `role`, `aria-label` or live region, and the animations do not check `prefers-reduced-motion`. The optional `text` is an ordinary `span`. Wrap `LoaderBlock` in an element with `role="status"`, and pass `text` so the state has a readable label.
-
-## How do I add text under the Loader or change its padding?
-
-Pass `text` for a caption that scales with `size` and pulses. Vertical padding defaults to `py-5` (20px), and `py` overrides it with a Tailwind class such as `"py-8"`, a number of pixels such as `10`, or a string such as `"30px"`. Use `py={0}` to remove the padding.
+The root has `role="status"` with `aria-live="polite"`. Without `text` it renders an `sr-only` label ("Loading", or `label`), and `steps` announces the active step. Under `prefers-reduced-motion` the keyframes do not run, so each variant shows its resting state.
 
 <DocsJsonLd slug="loader" />
 <FaqJsonLd slug="loader" />

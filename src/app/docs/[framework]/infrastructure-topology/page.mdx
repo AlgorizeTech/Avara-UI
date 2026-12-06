@@ -8,42 +8,34 @@ import { extractCode } from "@/lib/code";
 
 # Shadcn Infrastructure Topology
 
-An animated **Infrastructure Topology** diagram: service nodes joined to a central core by SVG pipelines with travelling packets or beams. Every label and metric is a prop; nothing is fetched.
+A service map: sources and destinations joined to a central gateway by soft beams, with a metric switch and per-service status.
 
-export const usageOrbit = `import InfrastructureTopology from "@/components/custom/infrastructure-topology";
+export const usageDefault = `import InfrastructureTopology from "@/components/custom/infrastructure-topology";
 
-export default function InfrastructureTopologyOrbitDemo() {
-  return (
-    <InfrastructureTopology
-      variant="orbit"
-      headerTitle="Orbital Neural Mesh"
-      headerSubtitle="CURVED PIPELINES · TRAVELLING PACKETS"
-      statusBadge="ALL SYSTEMS"
-      bandwidthBadge="25 GBPS"
-      centerTitle="ORBIT CORE"
-      centerSubtitle="MESH ROUTER · V5.0"
-      centerColor="indigo"
-      animated={true}
-      interactive={true}
-    />
-  );
+export default function InfrastructureTopologyDemo() {
+  return <InfrastructureTopology />;
 }`;
 
-export const usagePulse = `import InfrastructureTopology from "@/components/custom/infrastructure-topology";
+export const usageCustom = `import InfrastructureTopology from "@/components/custom/infrastructure-topology";
 
-export default function InfrastructureTopologyPulseDemo() {
+export default function InfrastructureTopologyDemo() {
   return (
     <InfrastructureTopology
-      variant="pulse"
-      headerTitle="Pulse Pipeline"
-      headerSubtitle="CLEAN SURFACE · RIPPLE CORE · BEAMS"
-      statusBadge="ALL SYSTEMS"
-      bandwidthBadge="40 GBPS"
-      centerTitle="PULSE CORE"
-      centerSubtitle="EDGE GATEWAY · V6.0"
-      centerColor="emerald"
-      animated={true}
-      interactive={true}
+      title="Inference stack"
+      description="Requests routed through the model gateway."
+      hub={{ name: "Model gateway", detail: "us-east-1 · 4 routes" }}
+      defaultMetric="cost"
+      metrics={[
+        { id: "requests", label: "Requests" },
+        { id: "latency", label: "Latency" },
+        { id: "cost", label: "Cost" },
+      ]}
+      nodes={[
+        { id: "chat", name: "Chat", detail: "Web and mobile", side: "in", values: { requests: "820 rps", latency: "310 ms", cost: "$41/h" } },
+        { id: "batch", name: "Batch jobs", detail: "Nightly", side: "in", values: { requests: "64 rps", latency: "1.2 s", cost: "$9/h" } },
+        { id: "primary", name: "Primary model", detail: "GPU pool A", side: "out", values: { requests: "790 rps", latency: "280 ms", cost: "$38/h" } },
+        { id: "fallback", name: "Fallback model", detail: "GPU pool B", side: "out", status: "down", values: { requests: "0 rps", latency: "n/a", cost: "$0/h" } },
+      ]}
     />
   );
 }`;
@@ -56,63 +48,62 @@ export default function InfrastructureTopologyPulseDemo() {
   installation={<Installation name="infrastructure-topology" usage="below" />}
   examples={[
     {
-      title: "Orbital Mesh",
-      description: "Modern glassmorphic topology with curved Bezier pipelines, travelling glowing packet orbs, counter-rotating orbital core rings, and click-to-inspect route highlighting.",
+      title: "Service map",
+      description: "Three sources, a gateway and three destinations. Switch the metric, hover a service to light its route, click to pin it.",
       propNotes: [
         {
           lead: "Pass",
-          prop: "variant",
-          value: '"orbit"',
-          effect:
-            "(default) for curved Bezier pipelines, travelling packet orbs, and counter-rotating orbital core rings.",
+          prop: "nodes",
+          value: "[…]",
+          effect: "to replace the sample services with your own.",
         },
       ],
-      props: {
-        variant: "orbit",
-        headerTitle: "Orbital Neural Mesh",
-        headerSubtitle: "CURVED PIPELINES · TRAVELLING PACKETS",
-        bandwidthBadge: "25 GBPS",
-        centerTitle: "ORBIT CORE",
-        centerSubtitle: "MESH ROUTER · V5.0",
-        centerColor: "indigo",
-      },
-      usage: usageOrbit,
+      props: {},
+      ground: "stone",
+      usage: usageDefault,
       code: extractCode("src/components/custom/infrastructure-topology.tsx"),
     },
     {
-      minHeight: 530,
-      title: "Pulse Pipeline",
-      description: "Clean grid-free ambient surface with 3-column pipeline layout, expanding core ripple waves, energy-beam pulses, and focus-isolating hover/click states.",
+      title: "Your own services",
+      description: "Your services, hub and metric tabs. A service with `status` of `down` gets a dashed route and no traffic.",
       propNotes: [
         {
-          lead: "Pass",
-          prop: "variant",
-          value: '"pulse"',
-          effect:
-            "for the 3-column pipeline layout, expanding core ripple waves, and energy-beam pulses.",
+          lead: "Set",
+          prop: "status",
+          value: '"down"',
+          effect: "on a node to dash its route and stop its packets. `degraded` slows them.",
         },
       ],
       props: {
-        variant: "pulse",
-        headerTitle: "Pulse Pipeline",
-        headerSubtitle: "CLEAN SURFACE · RIPPLE CORE · BEAMS",
-        bandwidthBadge: "40 GBPS",
-        centerTitle: "PULSE CORE",
-        centerSubtitle: "EDGE GATEWAY · V6.0",
-        centerColor: "emerald",
+        title: "Inference stack",
+        description: "Requests routed through the model gateway.",
+        hub: { name: "Model gateway", detail: "us-east-1 · 4 routes" },
+        defaultMetric: "cost",
+        metrics: [
+          { id: "requests", label: "Requests" },
+          { id: "latency", label: "Latency" },
+          { id: "cost", label: "Cost" },
+        ],
+        nodes: [
+          { id: "chat", name: "Chat", detail: "Web and mobile", side: "in", values: { requests: "820 rps", latency: "310 ms", cost: "$41/h" } },
+          { id: "batch", name: "Batch jobs", detail: "Nightly", side: "in", values: { requests: "64 rps", latency: "1.2 s", cost: "$9/h" } },
+          { id: "primary", name: "Primary model", detail: "GPU pool A", side: "out", values: { requests: "790 rps", latency: "280 ms", cost: "$38/h" } },
+          { id: "fallback", name: "Fallback model", detail: "GPU pool B", side: "out", status: "down", values: { requests: "0 rps", latency: "n/a", cost: "$0/h" } },
+        ],
       },
-      usage: usagePulse,
+      ground: "stone",
+      usage: usageCustom,
     },
   ]}
 />
 
 ## About Shadcn Infrastructure Topology
 
-**What it is.** **Shadcn Infrastructure Topology** (`InfrastructureTopology`) draws data flowing between up to five service nodes and a central mesh router or edge gateway, in two visual modes: `"orbit"` and `"pulse"`. The values are whatever you pass in; it does not connect to real services.
+**What it is.** **Shadcn Infrastructure Topology** (`InfrastructureTopology`) shows how traffic moves between services and a central gateway. Every name, status and figure is a prop; nothing is fetched.
 
-**How it is built.** `InfrastructureTopology` measures each node and draws an SVG curve to the core, re-measuring on resize. The orbit variant adds travelling packet orbs and counter-rotating rings, and the pulse variant adds beam pulses and ripple waves. Hover or click a node to highlight its route. It needs only `lucide-react`.
+**How it is built.** It measures each service and the hub, then draws one curve per route with soft packets travelling along it. On narrow screens the services become compact tiles and the routes run vertically. It needs no animation library.
 
-**When to use it.** Use it for cloud architecture diagrams, edge gateway telemetry panels, DevOps status pages, and AI infrastructure product showcases.
+**When to use it.** Use it for architecture overviews, status pages, integration hubs and AI infrastructure showcases.
 
 ## For AI agents
 
@@ -120,22 +111,21 @@ export default function InfrastructureTopologyPulseDemo() {
 
 **When to use**
 
-- Cloud architecture diagrams, edge gateway telemetry panels
-- DevOps status pages, AI infrastructure product showcases
+- Architecture overviews, service maps, status pages, integration hubs
+- A product page that shows what connects to what
 
 **When not to use**
 
-- A custom diagram you position yourself: use <DocLink to="flowchart">Flowchart</DocLink>
+- A diagram you position yourself: use <DocLink to="flowchart">Flowchart</DocLink>
 - An agent or crew hierarchy: use <DocLink to="agent-graph">Agent Graph</DocLink>
 
 **Agent notes**
 
-- Default export from `@/components/custom/infrastructure-topology`. It supports `variant` (`"orbit" | "pulse"`), `headerTitle`, `headerSubtitle`, `statusBadge`, `bandwidthBadge`, `centerTitle`, `centerSubtitle`, `nodes`, `metrics`, `animated`, `interactive` and `className`.
-- `centerTitle`, `centerSubtitle` and `metrics` are rendered only by the `"pulse"` variant; the orbit hub shows an icon.
-- `centerColor` is declared in the types but not read by the component, so it has no visual effect. The hub follows the theme's `--primary`.
-- Each `TopologyNode` needs `id`, `title`, `subtitle`, `badgeText`, `icon`, `color`, `strokeColor` and a `position` of `"top-left"`, `"bottom-left"`, `"top-right"`, `"middle-right"` or `"bottom-right"`.
-- Use `variant="orbit"` for glassmorphic Bezier pipelines with orbiting rings, or `variant="pulse"` for a 3-column ambient pipeline with core ripple waves.
-- Hovering or clicking nodes isolates and highlights active connected routes.
+- Default export from `@/components/custom/infrastructure-topology`. Props: `title`, `description`, `hub`, `nodes`, `metrics`, `defaultMetric`, `animated`, `interactive`, `className`.
+- A node is `{ id, name, detail?, icon?, side: "in" | "out", status?, values }`. `values` is keyed by each metric's `id`.
+- `side: "in"` services send traffic to the hub, `"out"` services receive it. Keep three or four per side.
+- `icon` takes an animated icon from `@/components/custom/ui/animated-icons`, or any icon component.
+- The old `variant`, `centerColor`, `headerTitle`, `headerSubtitle`, `statusBadge`, `bandwidthBadge`, `centerTitle` and `centerSubtitle` props no longer exist.
 
 </AgentBrief>
 
@@ -153,82 +143,58 @@ export default function InfrastructureTopologyPulseDemo() {
     </thead>
     <tbody>
       <tr>
-        <td><code>variant</code></td>
-        <td><code>"orbit" | "pulse"</code></td>
-        <td><code>"orbit"</code></td>
-        <td>Visual & animation layout style (curved orbital packet mesh or clean 3-column pulse pipeline).</td>
-      </tr>
-      <tr>
-        <td><code>headerTitle</code></td>
+        <td><code>title</code></td>
         <td><code>string</code></td>
-        <td><code>"Infrastructure Topology"</code></td>
-        <td>Main headline text in the header bar.</td>
+        <td><code>"Service map"</code></td>
+        <td>Heading of the card.</td>
       </tr>
       <tr>
-        <td><code>headerSubtitle</code></td>
+        <td><code>description</code></td>
         <td><code>string</code></td>
-        <td><code>"LIVE DATA FLOW · 6 SERVICES · 5 ROUTES"</code></td>
-        <td>Monospaced subtitle text in the header bar.</td>
+        <td><code>"Live traffic between your services and the gateway."</code></td>
+        <td>Line under the heading.</td>
       </tr>
       <tr>
-        <td><code>statusBadge</code></td>
-        <td><code>string</code></td>
-        <td><code>"ALL SYSTEMS"</code></td>
-        <td>System status pill badge text.</td>
-      </tr>
-      <tr>
-        <td><code>bandwidthBadge</code></td>
-        <td><code>string</code></td>
-        <td><code>"10 GBPS"</code></td>
-        <td>Bandwidth speed status badge text.</td>
-      </tr>
-      <tr>
-        <td><code>centerTitle</code></td>
-        <td><code>string</code></td>
-        <td><code>"NEURAL MESH"</code></td>
-        <td>Title of the central core router node. Shown by the <code>pulse</code> variant only.</td>
-      </tr>
-      <tr>
-        <td><code>centerSubtitle</code></td>
-        <td><code>string</code></td>
-        <td><code>"CORE ROUTER · V4.2"</code></td>
-        <td>Subtitle of the central core router node. Shown by the <code>pulse</code> variant only.</td>
-      </tr>
-      <tr>
-        <td><code>centerColor</code></td>
-        <td><code>"cyan" | "emerald" | "indigo" | "rose" | "purple"</code></td>
-        <td><code>"cyan"</code></td>
-        <td>Declared in the props type but not read by the component, so it currently has no effect. The core takes the theme's <code>--primary</code> colour.</td>
+        <td><code>hub</code></td>
+        <td><code>{"{ name, detail?, icon? }"}</code></td>
+        <td>API Gateway</td>
+        <td>The central service. Its detail line shows the hovered route.</td>
       </tr>
       <tr>
         <td><code>nodes</code></td>
         <td><code>TopologyNode[]</code></td>
-        <td><code>DEFAULT_NODES</code></td>
-        <td>Array of <code>{"{ id, title, subtitle, badgeText, badgeVariant?, icon, color, strokeColor, position }"}</code> objects. <code>position</code> is one of five slots: <code>top-left</code>, <code>bottom-left</code>, <code>top-right</code>, <code>middle-right</code>, <code>bottom-right</code>.</td>
+        <td>Six sample services</td>
+        <td><code>{"{ id, name, detail?, icon?, side, status?, values }"}</code>. <code>status</code> is <code>healthy</code>, <code>degraded</code> or <code>down</code>.</td>
       </tr>
       <tr>
         <td><code>metrics</code></td>
-        <td><code>MetricItem[]</code></td>
-        <td><code>DEFAULT_METRICS</code></td>
-        <td>Array of <code>{"{ id, label, value, icon, color? }"}</code> pills along the bottom. Shown by the <code>pulse</code> variant only.</td>
+        <td><code>TopologyMetric[]</code></td>
+        <td>Traffic, Latency, Errors</td>
+        <td><code>{"{ id, label }"}</code> tabs. Each node's <code>values</code> holds one figure per <code>id</code>.</td>
+      </tr>
+      <tr>
+        <td><code>defaultMetric</code></td>
+        <td><code>string</code></td>
+        <td>First metric</td>
+        <td>The tab selected on first render.</td>
       </tr>
       <tr>
         <td><code>animated</code></td>
         <td><code>boolean</code></td>
         <td><code>true</code></td>
-        <td>Toggles the travelling packets, beams, rotating rings and ripples.</td>
+        <td>Travelling packets and the hub glow. Off under reduced motion.</td>
       </tr>
       <tr>
         <td><code>interactive</code></td>
         <td><code>boolean</code></td>
         <td><code>true</code></td>
-        <td>Toggles route highlighting on hover, and selecting a route by clicking a node.</td>
+        <td>Hover, focus or click a service to light its route.</td>
       </tr>
       <tr>
         <td><code>className</code></td>
         <td><code>string</code></td>
         <td><code>undefined</code></td>
-        <td>Classes merged onto the root container.</td>
+        <td>Classes merged onto the card.</td>
       </tr>
     </tbody>
   </table>
@@ -243,27 +209,23 @@ export default function InfrastructureTopologyPulseDemo() {
 
 ## How do I use my own services in InfrastructureTopology?
 
-Pass `nodes`, an array of objects with `id`, `title`, `subtitle`, `badgeText`, `icon`, `color`, `strokeColor` and a `position` slot. There are five slots, `top-left`, `bottom-left`, `top-right`, `middle-right` and `bottom-right`, so two nodes in one slot overlap. Change the bottom pills with `metrics`.
-
-## Why don't centerTitle and metrics show in the InfrastructureTopology orbit variant?
-
-Only the `pulse` variant renders `centerTitle`, `centerSubtitle` and the `metrics` pills. The `orbit` variant draws a hub with an icon and rotating rings instead. Pick `variant="pulse"` when you want the core labelled and the telemetry row shown beneath the diagram.
+Pass `nodes`. Each needs an `id`, a `name`, a `side` (`"in"` or `"out"`) and `values`, one figure per metric `id`. Pass `metrics` to rename the tabs, and `hub` to name the central service.
 
 ## How do I highlight a route in InfrastructureTopology?
 
-Hover a service node, or click it to pin its route. The route's line thickens and brightens, and in the orbit variant its packets speed up and the header subtitle changes to the active route's title. Hover wins over a pinned node. Set `interactive={false}` to switch both off.
+Hover or focus a service to light its route and fade the rest. Click to pin it, and click again to release. Set `interactive={false}` to turn this off.
 
 ## Can I turn off the InfrastructureTopology animation?
 
-Set `animated={false}` to stop the travelling packets, beams, rotating rings and ripples while keeping the layout. The component has no `prefers-reduced-motion` check, so pass `animated` from your own media-query logic if users need less motion.
+Set `animated={false}` to stop the packets and glow. Under `prefers-reduced-motion` they stop on their own and the end state shows.
 
 ## Is InfrastructureTopology keyboard accessible?
 
-Partly. Each service node is a real `button` with an `aria-label` set to its `title`, so it takes focus and Enter or Space pins its route. Hover highlighting does not trigger on focus. The animated connectors are decorative SVG with no text alternative.
+Yes. Each service is a button that reports its status and figure, and Enter or Space pins its route. The metric tabs move with the arrow keys. The beams are decorative.
 
 ## How do I change the InfrastructureTopology colours?
 
-The core, rings, status badge and header accents follow your theme's `--primary`. Each node's own look comes from `color` (`blue`, `rose`, `purple`, `amber` or `emerald`) and `strokeColor` (the pipeline colour). `centerColor` is in the types but is not used yet.
+Routes and the hub follow your theme's `--primary`. Degraded services use amber and down services use `--destructive`.
 
 <DocsJsonLd slug="infrastructure-topology" />
 <FaqJsonLd slug="infrastructure-topology" />

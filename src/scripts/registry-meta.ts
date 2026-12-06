@@ -323,9 +323,9 @@ export const META: Record<string, ItemMeta> = {
   },
   kbd: {
     description:
-      "An inline keyboard-key badge for rendering shortcuts. Use it in menus, tooltips, and docs where a keystroke needs to look pressable.",
+      "Raised keycaps for keyboard shortcuts: a single key, a platform-aware combination that shows Cmd on Mac and Ctrl elsewhere, and a cheat sheet with a Mac / Windows switch. Use it in menus, tooltips, search triggers and help screens.",
     categories: ["typography"],
-    docs: "Compose several side by side for chords, e.g. <Kbd>Ctrl</Kbd> <Kbd>K</Kbd>.",
+    docs: "Named exports: Kbd (one key; size sm | md | lg, pressed), Shortcut (keys=\"mod+shift+k\" or an array; platform auto | mac | windows, listen presses the caps while real keys are held, animate) and ShortcutList (items of { label, keys }, title, platform, onPlatformChange). Display only: wire the real key handler yourself. Respects prefers-reduced-motion.",
   },
   pagination: {
     description:
@@ -345,7 +345,7 @@ export const META: Record<string, ItemMeta> = {
     description:
       "A text input with label, helper text, error state, icon slots and password reveal. Reach for it as the default field in any form.",
     categories: ["forms"],
-    docs: "Named exports: InputBlock, getThemeStyles (from input-theme.ts, which installs alongside). Accepts type (text | password | email | number | file), variant (default | filled | underlined | glow | pill), inputSize, and a color token (indigo | rose | emerald | zinc, or your own). Pass `error` to switch it into the invalid state; `helperText` renders below when there is no error.",
+    docs: "Named export: InputBlock. Accepts type (text | password | email | number | search | tel | url), variant (default | soft | floating | password-strength | bare), inputSize, and a `color` for the focus ring (a theme name or any CSS colour). Also takes label, helperText, error, leftIcon/rightIcon, clearable, showCount and suggestions (autocomplete). Pass `error` to switch it into the invalid state; `helperText` renders below when there is no error. Use `bare` only inside a surface you already have.",
   },
   select: {
     description:
@@ -560,9 +560,9 @@ export const META: Record<string, ItemMeta> = {
   },
   item: {
     description:
-      "A row primitive pairing media, title, description and actions in one aligned layout. Use it to build list rows, notification entries and search results.",
+      "Compose list rows and tiles from media, title, description, note and action parts, with a gliding hover pill and a soft blur entrance. Use it for member lists, settings, integrations and plan pickers.",
     categories: ["layout", "data-display"],
-    docs: "Named export: ItemBlock. `media` and `actions` take arbitrary nodes, so an avatar and a button drop straight in. Variants: default | compact | card | bordered. Passing `onClick` makes the whole row interactive.",
+    docs: "Named exports: ItemGroup, ItemGroupLabel, Item, ItemMedia, ItemContent, ItemTitle, ItemDescription, ItemMeta, ItemActions. Compose the parts as children of Item. `variant` is plain | well | card, `orientation` horizontal | vertical, `size` default | sm. `onClick` or `href` makes the whole row one button or link (a stretched control, so buttons inside `ItemActions` stay valid); `linkComponent` takes a router Link. ItemMedia `variant` is icon | avatar | image, with `src`, `name` and `status` for avatars. Inside an ItemGroup, interactive plain rows share one hover pill from `@/lib/animate`, which installs alongside; `reveal` blurs each row in once. Motion is skipped under prefers-reduced-motion.",
   },
   icons: {
     description:
@@ -856,9 +856,9 @@ export const META: Record<string, ItemMeta> = {
   },
   "image-viewer": {
     description:
-      "A collection of 4 responsive E-commerce Image Viewer components featuring inner lens magnifying zoom, HD side portal projection, carousel sliders, and interactive thumbnail strips.",
+      "A photo viewer in five layouts: a gallery with hover zoom and a sliding thumbnail rail, a magnifying lens, a swipe-first carousel, a mosaic, and an inline zoom-and-pan viewer. All open a full-screen lightbox with wheel, pinch and double-click zoom.",
     categories: ["media", "commerce", "data-display"],
-    docs: "Named export: ImageViewer. Accepts `variant` (4 variants: inner-zoom, side-zoom, slider, thumbnails), `thumbnailPosition` (left, right, bottom), `images`, `colors`, `badge`, `showWishlist`, `enableLightbox`, `className`. Includes built-in fullscreen lightbox modal with keyboard and arrow controls.",
+    docs: "Named export: ImageViewer. Accepts `variant` (5 variants: gallery, lens, carousel, mosaic, viewer), `images` (URLs or `{ src, alt }`), `defaultImage`, `enableLightbox`, `zoomLevel` and `lensShape` (circle or square) for the lens variant, `onImageChange`, `className`. The lightbox supports keyboard (Esc, arrows, + - 0), swipe, drag to pan and focus return.",
   },
   flowchart: {
     description:
@@ -868,9 +868,9 @@ export const META: Record<string, ItemMeta> = {
   },
   invoice: {
     description:
-      "A printable invoice with line items, tax and totals, in five presentation styles including asymmetric split and modern geometric fashion branding. Use it for billing summaries and receipt pages.",
+      "An editable, printable invoice sheet with line items, tax and totals in three designs: a clean default tray, an asymmetric split and a modern geometric one, with blur-in arrival, a sliding Preview / Edit switch, print and download. Use it for billing summaries and client statements.",
     categories: ["commerce", "data-display"],
-    docs: "Named exports: Invoice, getThemeStyles (from invoice-theme.ts, which installs alongside). `InvoiceData` carries invoiceNumber, parties, dates and an `items` array of { item, description?, hours|qty, unitPrice?, total }. Totals are computed for you. Variants: default | corporate | brutalist | geometric | split.",
+    docs: "Named exports: Invoice, getThemeStyles (from invoice-theme.ts, which installs alongside). `InvoiceData` carries invoiceNumber, parties, dates and an `items` array of { item, description?, hours|qty, unitPrice?, total }. Totals are strings you supply and are not recalculated. Variants: default | split | geometric.",
   },
   cart: {
     description:
@@ -963,9 +963,9 @@ export const META: Record<string, ItemMeta> = {
   },
   loader: {
     description:
-      "A loading indicator in six shapes — spinner, orbit, dots, pulse, ring and bar — with an optional caption. Use it for inline and full-panel pending states.",
+      "A soft, blurred loading indicator in eight looks: spinner, orbit, dots, pulse, bar, a shimmering label and a step-by-step status tray with a sliding pill. Use it for inline and full-panel pending states.",
     categories: ["feedback"],
-    docs: "Named exports: LoaderBlock, getThemeColor. `variant` picks the shape, `size` is sm | md | lg | xl, and `text` renders a caption beneath. Pure CSS animation with no runtime dependencies. For content-shaped placeholders, use `skeleton`.",
+    docs: "Named exports: LoaderBlock, getThemeColor. `variant` picks the look, `size` is sm | md | lg | xl, and `text` renders a caption beneath. `steps` takes a string[] and an optional `step` index. CSS keyframes only, with reduced motion honoured. For content-shaped placeholders, use `skeleton`.",
   },
   "live-pulse-pill": {
     description:
@@ -1210,21 +1210,21 @@ export const META: Record<string, ItemMeta> = {
   },
   "infrastructure-topology": {
     description:
-      "An interactive live data flow infrastructure topology graph with animated SVG beams, central neural mesh hub, service cards, and metrics.",
+      "A service map: sources and destinations joined to a central gateway by soft animated beams, with a metric switch and per-service status. Use it for architecture overviews, status pages and integration hubs.",
     categories: ["data-display", "layout"],
-    docs: "Named export: InfrastructureTopology. Accepts `headerTitle`, `headerSubtitle`, `statusBadge`, `bandwidthBadge`, `centerTitle`, `nodes`, `metrics`, `animated`, `interactive`.",
+    docs: "Named export: InfrastructureTopology. Accepts `title`, `description`, `hub` ({ name, detail, icon }), `nodes` ({ id, name, detail, icon, side: in | out, status: healthy | degraded | down, values }), `metrics` ({ id, label }), `defaultMetric`, `animated`, `interactive`. Each node's `values` is keyed by metric id. Hover, focus or click a service to light its route.",
   },
   "magic-bento": {
     description:
-      "A bento grid whose cards light up and follow the pointer on hover. Use it for feature grids on a landing page.",
+      "A bento grid of soft cards that blur in, wash with the pointer and filter with a sliding pill switch. Use it for feature grids on a landing page.",
     categories: ["layout", "marketing"],
-    docs: "Named exports: MagicBento, MagicBentoCard. Compose cards as children and set `highlight` on the ones that should stand out; span cards across columns with your own grid classes. Layout-agnostic — it supplies the effect, you supply the grid.",
+    docs: "Named exports: MagicBento, MagicBentoCard. Cards take `icon`, `title`, `description`, `category`, `highlight` and children for a visual; span cards with your own `col-span-*` / `row-span-*`. Pass `filters` ({ value, label }[], value `all` shows everything) to MagicBento for the pill switch. Ask the user whether they want it.",
   },
   "masonry-grid": {
     description:
-      "A CSS-column masonry layout with staggered entrance animation. Use it for image galleries and card walls of uneven height.",
+      "A filterable masonry gallery of photo and note tiles with a sliding category pill and blur-in entrance, plus the plain MasonryGrid layout for your own tiles.",
     categories: ["layout", "media"],
-    docs: "Named export: MasonryGrid. Generic over your item type — pass `items` and a `renderItem` callback. Column count and gaps come from `columnsClassName` and `gapClassName`, so responsive behaviour is plain Tailwind. CSS columns fill top-to-bottom per column, so visual order differs from DOM order.",
+    docs: "Named exports: MasonryGallery, MasonryGrid, MasonryFilter, MasonryTile and the MasonryItem type. MasonryGallery takes `items` ({ id, category?, title, subtitle?, image?, ratio?, body?, href? }); an image makes a photo tile, a body a note tile, and the filter is built from the categories. Use `filterable={false}` to hide it. MasonryGrid alone is generic over your items with `renderItem`; column count and gaps come from `columnsClassName` and `gapClassName`. CSS columns fill top-to-bottom per column, so visual order differs from DOM order.",
   },
   "ribbon-drift": {
     description:

@@ -1,12 +1,12 @@
 ---
 title: "Shadcn Loader"
-description: "Dependency-free loading indicators: a spinner, dots, a pulse and a bar. Free shadcn/ui Loader component for React, Next.js and Tailwind CSS."
+description: "Soft, blurred loading indicators: spinner, orbit, dots, pulse, bar, shimmer text and a step-by-step status tray. Free shadcn/ui Loader component."
 url: https://avaraui.com/docs/nextjs/loader
 ---
 
 # Shadcn Loader
 
-A dependency-free loading indicator (`LoaderBlock`) consolidating `spinner`, `orbit`, `dots`, `pulse`, and `bar` animations with theme color syncing.
+Soft, blurred loading indicators (`LoaderBlock`): spinner, orbit, dots, pulse, bar, a shimmering label and a step-by-step status tray.
 
 ## Installation
 
@@ -25,41 +25,33 @@ npx shadcn@latest add @avara-ui/loader
 
 ## Spinner
 
-- `variant="spinner"` is the default — a rotating arc over a faint circle. The neutral choice when you have no reason to pick another.
-- `color` Tints the strokes, dots and borders. Takes a named key — `primary`, `indigo`, `rose`, `emerald`, `zinc`, `blue`, `amber` — or any `#hex`. Anything unrecognised falls back to `primary`, which follows your theme token.
+- `variant="spinner"` is the default: a ring whose arc breathes in length as it turns, with a soft blurred glow.
+- `color` takes a theme key (`primary`, `indigo`, `rose`, `emerald`, `blue`, `amber`...) or any `#hex`. `primary` follows your theme.
 
 ```tsx
 import { LoaderBlock } from "@/components/custom/blocks/LoaderBlock";
 
-export default function BasicLoader() {
+export default function SpinnerLoader() {
   return <LoaderBlock variant="spinner" />;
 }
 ```
 
-## Orbit (Concentric Rings & Pulse) — variant="orbit"
+## Orbit
 
-- Use `variant="orbit"` for our signature concentric dual-ring spinner with synchronized arcs and a glowing pulsing core (also aliased to "ring").
-- `direction="single"` Controls spin direction. Defaults to `"single"` (both rings rotate in the same direction). Set to `"dual"` for opposite counter-rotation.
-- `secondaryColor="#10b981"` Tints the inner ring. Defaults to emerald `#10b981` for the signature dual-tone aesthetic.
+- Use `variant="orbit"` for two concentric arcs around a breathing core. `"ring"` is an alias.
+- `direction="dual"` turns the inner ring the other way. `secondaryColor` tints it.
 
 ```tsx
 import { LoaderBlock } from "@/components/custom/blocks/LoaderBlock";
 
 export default function OrbitLoader() {
-  return (
-    <LoaderBlock
-      variant="orbit"
-      size="md"
-      secondaryColor="#10b981"
-      direction="single"
-    />
-  );
+  return <LoaderBlock variant="orbit" size="lg" direction="dual" secondaryColor="emerald" />;
 }
 ```
 
 ## Dots
 
-- Use `variant="dots"` for a staggered bouncing sequence — three dots, 0.15s apart. Stays legible at small sizes, so it reads well inline with text.
+- Use `variant="dots"` for three dots that rise and sharpen in turn. Reads well small, inline with text or in a button.
 
 ```tsx
 import { LoaderBlock } from "@/components/custom/blocks/LoaderBlock";
@@ -71,66 +63,108 @@ export default function DotsLoader() {
 
 ## Pulse
 
-- Use `variant="pulse"` for a soft breathing circle — a half-size centre dot with a full-size halo pinging behind it. The quietest of the five: no rotation, no travel.
+- Use `variant="pulse"` for five soft bars that rise and fall in a travelling wave, the familiar working-on-it motion.
+- `text` adds a caption that blurs in beneath any shape.
 
 ```tsx
 import { LoaderBlock } from "@/components/custom/blocks/LoaderBlock";
 
 export default function PulseLoader() {
-  return <LoaderBlock variant="pulse" />;
+  return <LoaderBlock variant="pulse" size="lg" text="Syncing your workspace" />;
 }
 ```
 
 ## Bar
 
-- Use `variant="bar"` for an indeterminate progress line — a zinc track with a sweeping 50%-width fill on a 1.5s loop. The only non-square variant, and it renders at a fixed width, so `w-full` won't stretch it.
+- Use `variant="bar"` for an indeterminate line. It fills its parent up to a cap set by `size`, so it fits narrow screens.
 
 ```tsx
 import { LoaderBlock } from "@/components/custom/blocks/LoaderBlock";
 
 export default function BarLoader() {
-  return <LoaderBlock variant="bar" />;
+  return <LoaderBlock variant="bar" size="md" text="Uploading" />;
+}
+```
+
+## Shimmer
+
+- Use `variant="shimmer"` for a label with a light sweeping through it, the pattern AI assistants use for "Thinking". `text` is the label.
+
+```tsx
+import { LoaderBlock } from "@/components/custom/blocks/LoaderBlock";
+
+export default function ShimmerLoader() {
+  return <LoaderBlock variant="shimmer" text="Thinking" />;
+}
+```
+
+## Steps
+
+- Use `variant="steps"` for a status tray. One pill slides to the active step, finished steps get a check.
+- `step` is the active index. Leave it out and the list plays on a loop while on screen.
+
+```tsx
+import { useState } from "react";
+import { LoaderBlock } from "@/components/custom/blocks/LoaderBlock";
+
+export default function StepsLoader() {
+  // Drive "step" from your real progress, or leave it out to play the list on a loop.
+  const [step] = useState<number | undefined>(undefined);
+
+  return (
+    <LoaderBlock
+      variant="steps"
+      step={step}
+      steps={[
+        "Reading your files",
+        "Planning the changes",
+        "Writing the code",
+        "Running checks",
+      ]}
+    />
+  );
 }
 ```
 
 ## About Shadcn Loader
 
-**What it is.** `LoaderBlock` provides `spinner`, `orbit` (also spelled `ring`), `dots`, `pulse` and `bar` loading indicators in four sizes (`sm` to `xl`), with an optional `text` line beneath.
+**What it is.** `LoaderBlock` is one loading component with eight variants: `spinner`, `orbit` (alias `ring`), `dots`, `pulse`, `bar`, `shimmer` and `steps`, in four sizes (`sm` to `xl`) with an optional caption. It is the same thing other kits call a spinner or loading indicator.
 
-**How it is built.** Plain CSS and SVG animations with no npm dependency; the registry install adds only the `utils` helper and a small `loader-theme.ts` colour map. `color` takes a named key (`primary`, `indigo`, `rose`, `emerald`, `zinc`, `blue`, `amber` and a few more) or a `#hex` value. `primary` follows your theme token.
+**How it is built.** Plain CSS keyframes and SVG, with no animation library. It imports `useInView` from `@/lib/animate` and the check from `ui-animated-icons`, and the registry install adds both plus a small `loader-theme.ts` colour map. Every loader blurs in on mount. Under `prefers-reduced-motion` the loops stop and each variant shows its resting state.
 
-**When to use it.** Use `LoaderBlock` for indeterminate loading states (inline buttons, card overlays, full-width bars). For determinate percentage bars or rings, use [Progress](https://avaraui.com/docs/reactjs/progress); for content placeholders, use [Skeleton](https://avaraui.com/docs/reactjs/skeleton).
+**When to use it.** Use it for waits of unknown length: a button, a card, a panel, or an AI response. Use `steps` when you know the stages. For a known percentage use [Progress](https://avaraui.com/docs/reactjs/progress); for content placeholders use [Skeleton](https://avaraui.com/docs/reactjs/skeleton).
 
 ## For AI agents
 
 **When to use**
 
-- Indeterminate loading indicators (`spinner`, `orbit`, `dots`, `pulse`, `bar`) across buttons, cards, and async panels
+- Indeterminate waits: buttons, cards, panels, AI "thinking" labels, staged jobs (`steps`)
 
-**When not to use**
+**When not to**
 
-- Determinate percentage or step progress: use [Progress](https://avaraui.com/docs/reactjs/progress)
-- Layout-matching content placeholders: use [Skeleton](https://avaraui.com/docs/reactjs/skeleton)
+- Known percentage or step progress: use [Progress](https://avaraui.com/docs/reactjs/progress)
+- Placeholders that match the layout: use [Skeleton](https://avaraui.com/docs/reactjs/skeleton)
 
 **Agent notes**
 
-- Named export: `import { LoaderBlock } from "@/components/custom/blocks/LoaderBlock"`. Only `className` and `style` reach the wrapper; other props such as `role` or `aria-label` are not forwarded.
-- `variant="orbit"` (or `"ring"`) supports `direction="single" | "dual"` and `secondaryColor`. Only `"dual"` counter-rotates the inner ring.
-- `color` accepts a key from a fixed colour map or a string starting with `#`. Anything else, including `rgb()` or `hsl()`, falls back to `primary`.
-- The `bar` variant has a fixed width per `size`, and the loader has no built-in screen reader announcement, so wrap it in an element with `role="status"` when it matters.
+- Named export: `import { LoaderBlock } from "@/components/custom/blocks/LoaderBlock"`. Ask the user which look they want; the variants list is above.
+- The root has `role="status"`. Without `text`, an `sr-only` label ("Loading", or `label`) is rendered.
+- `steps` takes `steps: string[]`. Control it with `step` (0-based; `steps.length` marks all done), or omit `step` and it loops.
+- `color` takes a theme key or a `#hex`. Anything else falls back to `primary`.
 
-**Ask before you pick.** This page has 5 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+**Ask before you pick.** This page has 7 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
 
-All 5 options as live previews: https://avaraui.com/view/loader
+All 7 options as live previews: https://avaraui.com/view/loader
 
-**When to use it.** A dependency-free loading indicator in five designs: a spinner, a dual-ring orbit, bouncing dots, a pulse and an indeterminate bar.
+**When to use it.** A soft, blurred loading indicator in seven designs: a spinner, a dual-ring orbit, rising dots, a pulse, an indeterminate bar, a shimmering label and a step-by-step status tray.
 
 **Gotchas:**
 
-- All five are looks of the one `loader` item: install it once and set `variant` from the index.
-- `bar` renders at a fixed width, so `w-full` will not stretch it.
+- All seven are looks of the one `loader` item: install it once and set `variant` from the index.
+- `bar` fills its parent up to a cap set by `size`; it does not go wider than that.
+- `steps` is driven by `step` (0-based index) and loops on its own when `step` is omitted.
 
-### The 5 variants
+### The 7 variants
 
 1. **Spinner** (`spinner`): A rotating arc over a faint circle: the neutral default when you have no reason to pick another.
    - Live: https://avaraui.com/view/loader/spinner
@@ -140,81 +174,101 @@ All 5 options as live previews: https://avaraui.com/view/loader
    - Install: `npx shadcn@latest add @avara-ui/loader`
    - Set these props: `{"variant":"spinner"}`
    - Docs: https://avaraui.com/docs/nextjs/loader#spinner
-2. **Orbit** (`orbit`): Two concentric rings with synchronised arcs and a glowing pulsing core; also reachable as `ring`.
+2. **Orbit** (`orbit`): Two concentric arcs around a breathing core; also reachable as `ring`.
    - Live: https://avaraui.com/view/loader/orbit
    - Best for: a prominent async state that should feel like part of the brand
    - Avoid if: the loader sits inline with text, where two rings are busy
-   - Traits: dual ring, glowing core, `direction` single or dual, inner ring defaults to emerald
+   - Traits: dual ring, breathing core, `direction` single or dual, inner ring defaults to emerald
    - Install: `npx shadcn@latest add @avara-ui/loader`
    - Set these props: `{"variant":"orbit"}`
-   - Docs: https://avaraui.com/docs/nextjs/loader#orbit-concentric-rings-pulse-variant-orbit
-3. **Dots** (`dots`): Three dots bouncing in sequence, 0.15s apart; legible at small sizes.
+   - Docs: https://avaraui.com/docs/nextjs/loader#orbit
+3. **Dots** (`dots`): Three dots that rise and sharpen in turn; legible at small sizes.
    - Live: https://avaraui.com/view/loader/dots
    - Best for: a short wait inline with text or inside a button
    - Avoid if: you want a single centred loader for a whole page
-   - Traits: three bouncing dots, reads well small
+   - Traits: three rising dots, reads well small
    - Install: `npx shadcn@latest add @avara-ui/loader`
    - Set these props: `{"variant":"dots"}`
    - Docs: https://avaraui.com/docs/nextjs/loader#dots
-4. **Pulse** (`pulse`): A half-size centre dot with a full-size halo pinging behind it: no rotation, no travel.
+4. **Pulse** (`pulse`): Five soft bars rising and falling in a travelling wave, with a blurred glow: reads as working at a glance.
    - Live: https://avaraui.com/view/loader/pulse
    - Best for: a calm, low-motion loading state
    - Avoid if: you need to show progress along a line
-   - Traits: breathing circle, no rotation, quietest of the five
+   - Traits: five wave bars, no rotation, audio-style motion
    - Install: `npx shadcn@latest add @avara-ui/loader`
    - Set these props: `{"variant":"pulse"}`
    - Docs: https://avaraui.com/docs/nextjs/loader#pulse
-5. **Bar** (`bar`): An indeterminate progress line: a zinc track with a half-width fill sweeping across on a 1.5s loop.
+5. **Bar** (`bar`): An indeterminate progress line: a soft well track with a glowing fill sweeping across.
    - Live: https://avaraui.com/view/loader/bar
    - Best for: a full-page or section data fetch where a line along the top or bottom suits
-   - Avoid if: you need it to stretch to full width, since it has a fixed width
-   - Traits: indeterminate line, fixed width, the only non-square variant
+   - Avoid if: you need it wider than the size cap
+   - Traits: indeterminate line, fills the parent up to a cap, the only non-square glyph
    - Install: `npx shadcn@latest add @avara-ui/loader`
    - Set these props: `{"variant":"bar"}`
    - Docs: https://avaraui.com/docs/nextjs/loader#bar
+6. **Shimmer** (`shimmer`): A label with a light sweeping through it, as AI assistants show "Thinking".
+   - Live: https://avaraui.com/view/loader/shimmer
+   - Best for: an AI reply or search that is pending and needs a word, not a glyph
+   - Avoid if: there is no text to show
+   - Traits: text only, `text` is the label, sweep takes the `color`
+   - Install: `npx shadcn@latest add @avara-ui/loader`
+   - Set these props: `{"variant":"shimmer"}`
+   - Docs: https://avaraui.com/docs/nextjs/loader#shimmer
+7. **Steps** (`steps`): A tray of named stages: one pill slides to the active row and finished rows get a check.
+   - Live: https://avaraui.com/view/loader/steps
+   - Best for: a deploy, import or agent run with named stages
+   - Avoid if: you do not know the stages, or need a percentage
+   - Traits: `steps` string[], `step` index or auto loop, sliding well pill, white tray on a stone stage
+   - Install: `npx shadcn@latest add @avara-ui/loader`
+   - Set these props: `{"variant":"steps"}`
+   - Docs: https://avaraui.com/docs/nextjs/loader#steps
 
 ## Props Reference
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `variant` | `"spinner" \| "orbit" \| "dots" \| "pulse" \| "ring" \| "bar"` | `"spinner"` | The loading animation. `"orbit"` and `"ring"` are the same concentric two-ring spinner with a pulsing core. |
-| `direction` | `"single" \| "dual"` | `"single"` | Rotation direction for the rings in the `"orbit"` and `"ring"` variants. `"single"` spins both rings the same way; `"dual"` spins the inner ring the opposite way. |
-| `secondaryColor` | `"primary" \| "indigo" \| "rose" \| "emerald" \| "amber" \| "blue" \| "zinc" \| string` | `"#10b981"` | Colour of the inner ring in the `"orbit"` and `"ring"` variants. Defaults to emerald (`#10b981`), or indigo (`#6366f1`) when `color` is `"emerald"`. |
-| `size` | `"sm" \| "md" \| "lg" \| "xl"` | `"md"` | Proportionally scales the container width, height, and the helper text size. |
-| `color` | `"primary" \| "indigo" \| "rose" \| "emerald" \| "amber" \| "blue" \| "zinc" \| string` | `"primary"` | Colours the strokes, dots and bar fill. Accepts the names shown plus lavender, violet, purple, cyan, teal, orange, red, pink, yellow and green, or a hex code starting with #. Unrecognised values fall back to `"primary"`, which follows your theme's `--primary` token. |
-| `text` | `string` | `undefined` | Optional text to display beneath the loader. It automatically receives a subtle pulsing animation. |
-| `py` | `string \| number` | `"py-5"` (20px) | Top and bottom vertical padding so the loader never sticks flush against the screen edge upon install. Accepts Tailwind classes (e.g. `"py-2"`, `"py-8"`, `"py-0"`), numbers (e.g. `10`), or pixel strings (e.g. `"30px"`). |
-| `className` | `string` | `undefined` | Optional CSS classes to apply to the outermost wrapper container (can also be used to override padding, e.g. `"py-2"`, `"py-10"`). |
+| `variant` | `"spinner" \| "orbit" \| "ring" \| "dots" \| "pulse" \| "bar" \| "shimmer" \| "steps"` | `"spinner"` | The look. `"ring"` is an alias of `"orbit"`. |
+| `size` | `"sm" \| "md" \| "lg" \| "xl"` | `"md"` | Scales the glyph, the bar cap, the caption and the steps width. Text steps down one size on small screens. |
+| `color` | `"primary" \| "indigo" \| "rose" \| "emerald" \| "amber" \| "blue" \| "zinc" \| string` | `"primary"` | Accent for strokes, dots, the bar fill, the shimmer sweep and finished steps. Also lavender, violet, purple, cyan, teal, orange, red, pink, yellow, green, or a `#hex`. Unknown values fall back to `"primary"`. |
+| `secondaryColor` | `string` | `"emerald"` | Inner ring of `orbit`. Defaults to indigo when `color` is `"emerald"`. |
+| `direction` | `"single" \| "dual"` | `"single"` | `"dual"` turns the inner ring of `orbit` the opposite way. |
+| `text` | `string` | `undefined` | Caption under the loader. For `shimmer` it is the label itself (default `"Thinking"`). |
+| `steps` | `string[]` | four sample steps | Rows of the `steps` variant. |
+| `step` | `number` | `undefined` | Active step, 0-based. Equal to `steps.length` marks all done. Omit to loop. |
+| `label` | `string` | `"Loading"` | Screen reader text when there is no `text`. |
+| `py` | `string \| number` | `"py-5"` | Vertical padding: a Tailwind class, a number of px, or a CSS length such as `"30px"`. |
+| `className` | `string` | `undefined` | Classes for the outer wrapper. |
 
 ## Works with other components
 
-- Pair `LoaderBlock` with [Button](https://avaraui.com/docs/reactjs/button), [Dialog](https://avaraui.com/docs/reactjs/dialog), or [Table](https://avaraui.com/docs/reactjs/table) loading overlays.
-- Use [Skeleton](https://avaraui.com/docs/reactjs/skeleton) instead when you want to preserve card/list layout geometry while data loads.
+- Put `dots` or a small `spinner` inside a [Button](https://avaraui.com/docs/reactjs/button) while an action runs.
+- Use [Skeleton](https://avaraui.com/docs/reactjs/skeleton) instead when you want to keep the layout while data loads.
 - Switch to [Progress](https://avaraui.com/docs/reactjs/progress) once you know how far along the task is.
+- Show `steps` inside a [Dialog](https://avaraui.com/docs/reactjs/dialog) for a long job such as a deploy or an import.
 
-## Which Loader variant should I use inline vs in hero cards?
+## Which Loader variant fits where?
 
-Use `spinner` or `dots` for inline text and small buttons, `pulse` for a quiet status indicator, `bar` for a strip along the top of a card, and `orbit` for a prominent, centred loading state. All of them are indeterminate, so none shows real progress.
+`dots` or `spinner` at `sm` for buttons and inline text, `shimmer` for a text status such as an AI reply, `pulse` for a quiet background sync, `bar` along a card or form for uploads, `orbit` for a centred hero state and `steps` when the work has named stages. None shows real progress.
 
-## How do I make the Loader orbit spin in opposite directions?
+## How do I drive the steps variant from real progress?
 
-Set `variant="orbit"` with `direction="dual"`. The outer ring keeps spinning clockwise while the inner ring runs the other way; the default `"single"` spins both the same way. Add `secondaryColor` to tint the inner ring, which is emerald unless `color` is `"emerald"`.
+Pass `step` as a 0-based index and update it as each stage finishes. The pill slides to the new row and the previous one gets a check. Set it to `steps.length` for all done. Without `step`, the tray plays through the list on a loop, and only while it is on screen.
+
+## How do I make the orbit rings spin opposite ways?
+
+Set `variant="orbit"` with `direction="dual"`. The outer ring keeps its direction and the inner ring reverses. `secondaryColor` tints the inner ring; it is emerald unless `color` is `"emerald"`.
 
 ## Can I use my own brand colour on LoaderBlock?
 
-Yes, with a hex value: `color="#e11d48"`. The loader uses any string starting with `#` as is, and looks other strings up in a fixed colour map. A name not in the map, or a format such as `rgb()` or `hsl()`, falls back to `primary`, which follows your theme's `--primary`.
+Yes: `color="#e11d48"`. A string starting with `#` is used as is, and other strings are looked up in a fixed map. `rgb()` or `hsl()` values are not recognised and fall back to `primary`, which follows your theme's `--primary`.
 
-## Why does the bar variant ignore w-full?
+## Does the bar variant stretch to full width?
 
-`className` is applied to the outer wrapper, while the track gets its own fixed width from `size`: `w-16`, `w-32`, `w-48` or `w-64`. So `w-full` on the wrapper does not stretch it. Pick the nearest `size`, or edit the `barSizeClasses` map in your copy of `LoaderBlock.tsx` for a different width.
+It fills its parent up to a cap set by `size` (`8rem`, `12rem`, `16rem`, `22rem`), then centres. Raise the cap by editing the `SIZES` map in your copy of `LoaderBlock.tsx`.
 
-## Is the Loader announced to screen readers?
+## Is the Loader announced to screen readers and does it respect reduced motion?
 
-Not by itself. It renders no `role`, `aria-label` or live region, and the animations do not check `prefers-reduced-motion`. The optional `text` is an ordinary `span`. Wrap `LoaderBlock` in an element with `role="status"`, and pass `text` so the state has a readable label.
-
-## How do I add text under the Loader or change its padding?
-
-Pass `text` for a caption that scales with `size` and pulses. Vertical padding defaults to `py-5` (20px), and `py` overrides it with a Tailwind class such as `"py-8"`, a number of pixels such as `10`, or a string such as `"30px"`. Use `py={0}` to remove the padding.
+The root has `role="status"` with `aria-live="polite"`. Without `text` it renders an `sr-only` label ("Loading", or `label`), and `steps` announces the active step. Under `prefers-reduced-motion` the keyframes do not run, so each variant shows its resting state.
 
 ---
 

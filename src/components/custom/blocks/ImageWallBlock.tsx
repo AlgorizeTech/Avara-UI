@@ -342,7 +342,7 @@ const WallCard = React.memo(function WallCard({
   const filter = cardShadow && highlightFocus ? (activeFocus ? "none" : "grayscale(40%)") : "none";
   const transform = cardShadow && highlightFocus ? (activeFocus ? (activeCenter ? "scale(1.03)" : "scale(1.018)") : "none") : "none";
   const zIndex = highlightFocus ? (activeCenter ? 14 : activeFocus ? 10 : 1) : 1;
-  const boxShadow = cardShadow && highlightFocus && activeFocus ? "0 10px 30px -10px rgba(0,0,0,0.3)" : undefined;
+  const boxShadow = cardShadow && highlightFocus && activeFocus ? "0 24px 48px -24px rgb(0 0 0 / 0.28)" : undefined;
 
   return (
     <figure
@@ -351,11 +351,12 @@ const WallCard = React.memo(function WallCard({
       data-card-x={left}
       data-card-y={top}
       className={cn(
-        "absolute flex flex-col gap-1.5 overflow-hidden rounded-2xl border border-foreground/12 p-2 transition-[opacity,transform,filter,box-shadow] duration-500 ease-out select-none will-change-transform",
+        "absolute flex flex-col gap-1.5 overflow-hidden rounded-2xl p-[9px] select-none duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+        cardShadow ? "transition-[opacity,transform,filter,box-shadow]" : "transition-opacity",
         hasItemClick
           ? "pointer-events-auto cursor-pointer"
           : "pointer-events-none",
-        cardShadow ? "bg-card shadow-xl shadow-black/20 dark:shadow-black/55" : "bg-muted",
+        cardShadow ? "bg-card shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]" : "bg-muted",
       )}
       style={{
         left,
@@ -371,14 +372,14 @@ const WallCard = React.memo(function WallCard({
     >
       <figcaption
         className={cn(
-          "flex h-4 shrink-0 items-center px-1 font-mono text-[9px] leading-none select-none transition-colors duration-500",
+          "flex h-4 shrink-0 items-center px-1 font-mono text-[9px] leading-none select-none transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
           cardShadow && activeFocus ? "font-semibold text-foreground" : "text-muted-foreground",
         )}
       >
         {card.title}
       </figcaption>
       <div
-        className="relative min-h-0 overflow-hidden rounded-lg border border-foreground/10 bg-card select-none"
+        className="relative min-h-0 overflow-hidden rounded-lg bg-card select-none"
         style={{ height: FRAME_H }}
       >
         <img
@@ -1206,12 +1207,12 @@ const ImageWallInner = forwardRef<HTMLDivElement, ImageWallProps>(
       >
         <div
           ref={canvasRef}
-          className="absolute left-0 top-0 opacity-0 transition-opacity duration-700 will-change-transform"
+          className="absolute left-0 top-0 opacity-0 transition-opacity duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none will-change-transform"
           style={{ width, height, transformOrigin: "0 0" }}
         >
           {/* The flight dim: one layer fading, not every card. */}
           <div
-            className="absolute inset-0 transition-opacity duration-500 ease-out"
+            className="absolute inset-0 transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
             style={{ opacity: highlightFocus && flying ? FLIGHT_DIM : 1 }}
           >
             {cards}
