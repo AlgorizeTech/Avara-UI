@@ -1,12 +1,12 @@
 ---
 title: "Shadcn Infrastructure Topology"
-description: "Shadcn Infrastructure Topology. An animated infrastructure diagram simulating live data flowing between microservices and a central router."
+description: "A service map showing traffic flowing between services and a central gateway, with animated beams, status and a metric switch. Free shadcn/ui component."
 url: https://avaraui.com/docs/nextjs/infrastructure-topology
 ---
 
 # Shadcn Infrastructure Topology
 
-An animated **Infrastructure Topology** diagram: service nodes joined to a central core by SVG pipelines with travelling packets or beams. Every label and metric is a prop; nothing is fetched.
+A service map: sources and destinations joined to a central gateway by soft beams, with a metric switch and per-service status.
 
 ## Installation
 
@@ -23,55 +23,47 @@ npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
 npx shadcn@latest add @avara-ui/infrastructure-topology
 ```
 
-## Orbital Mesh
+## Service map
 
-Modern glassmorphic topology with curved Bezier pipelines, travelling glowing packet orbs, counter-rotating orbital core rings, and click-to-inspect route highlighting.
+Three sources, a gateway and three destinations. Switch the metric, hover a service to light its route, click to pin it.
 
-- Pass `variant="orbit"` (default) for curved Bezier pipelines, travelling packet orbs, and counter-rotating orbital core rings.
+- Pass `nodes=[…]` to replace the sample services with your own.
 
 ```tsx
 import InfrastructureTopology from "@/components/custom/infrastructure-topology";
 
-export default function InfrastructureTopologyOrbitDemo() {
-  return (
-    <InfrastructureTopology
-      variant="orbit"
-      headerTitle="Orbital Neural Mesh"
-      headerSubtitle="CURVED PIPELINES · TRAVELLING PACKETS"
-      statusBadge="ALL SYSTEMS"
-      bandwidthBadge="25 GBPS"
-      centerTitle="ORBIT CORE"
-      centerSubtitle="MESH ROUTER · V5.0"
-      centerColor="indigo"
-      animated={true}
-      interactive={true}
-    />
-  );
+export default function InfrastructureTopologyDemo() {
+  return <InfrastructureTopology />;
 }
 ```
 
-## Pulse Pipeline
+## Your own services
 
-Clean grid-free ambient surface with 3-column pipeline layout, expanding core ripple waves, energy-beam pulses, and focus-isolating hover/click states.
+Your services, hub and metric tabs. A service with `status` of `down` gets a dashed route and no traffic.
 
-- Pass `variant="pulse"` for the 3-column pipeline layout, expanding core ripple waves, and energy-beam pulses.
+- Set `status="down"` on a node to dash its route and stop its packets. `degraded` slows them.
 
 ```tsx
 import InfrastructureTopology from "@/components/custom/infrastructure-topology";
 
-export default function InfrastructureTopologyPulseDemo() {
+export default function InfrastructureTopologyDemo() {
   return (
     <InfrastructureTopology
-      variant="pulse"
-      headerTitle="Pulse Pipeline"
-      headerSubtitle="CLEAN SURFACE · RIPPLE CORE · BEAMS"
-      statusBadge="ALL SYSTEMS"
-      bandwidthBadge="40 GBPS"
-      centerTitle="PULSE CORE"
-      centerSubtitle="EDGE GATEWAY · V6.0"
-      centerColor="emerald"
-      animated={true}
-      interactive={true}
+      title="Inference stack"
+      description="Requests routed through the model gateway."
+      hub={{ name: "Model gateway", detail: "us-east-1 · 4 routes" }}
+      defaultMetric="cost"
+      metrics={[
+        { id: "requests", label: "Requests" },
+        { id: "latency", label: "Latency" },
+        { id: "cost", label: "Cost" },
+      ]}
+      nodes={[
+        { id: "chat", name: "Chat", detail: "Web and mobile", side: "in", values: { requests: "820 rps", latency: "310 ms", cost: "$41/h" } },
+        { id: "batch", name: "Batch jobs", detail: "Nightly", side: "in", values: { requests: "64 rps", latency: "1.2 s", cost: "$9/h" } },
+        { id: "primary", name: "Primary model", detail: "GPU pool A", side: "out", values: { requests: "790 rps", latency: "280 ms", cost: "$38/h" } },
+        { id: "fallback", name: "Fallback model", detail: "GPU pool B", side: "out", status: "down", values: { requests: "0 rps", latency: "n/a", cost: "$0/h" } },
+      ]}
     />
   );
 }
@@ -79,79 +71,66 @@ export default function InfrastructureTopologyPulseDemo() {
 
 ## About Shadcn Infrastructure Topology
 
-**What it is.** **Shadcn Infrastructure Topology** (`InfrastructureTopology`) draws data flowing between up to five service nodes and a central mesh router or edge gateway, in two visual modes: `"orbit"` and `"pulse"`. The values are whatever you pass in; it does not connect to real services.
+**What it is.** **Shadcn Infrastructure Topology** (`InfrastructureTopology`) shows how traffic moves between services and a central gateway. Every name, status and figure is a prop; nothing is fetched.
 
-**How it is built.** `InfrastructureTopology` measures each node and draws an SVG curve to the core, re-measuring on resize. The orbit variant adds travelling packet orbs and counter-rotating rings, and the pulse variant adds beam pulses and ripple waves. Hover or click a node to highlight its route. It needs only `lucide-react`.
+**How it is built.** It measures each service and the hub, then draws one curve per route with soft packets travelling along it. On narrow screens the services become compact tiles and the routes run vertically. It needs no animation library.
 
-**When to use it.** Use it for cloud architecture diagrams, edge gateway telemetry panels, DevOps status pages, and AI infrastructure product showcases.
+**When to use it.** Use it for architecture overviews, status pages, integration hubs and AI infrastructure showcases.
 
 ## For AI agents
 
 **When to use**
 
-- Cloud architecture diagrams, edge gateway telemetry panels
-- DevOps status pages, AI infrastructure product showcases
+- Architecture overviews, service maps, status pages, integration hubs
+- A product page that shows what connects to what
 
 **When not to use**
 
-- A custom diagram you position yourself: use [Flowchart](https://avaraui.com/docs/nextjs/flowchart)
+- A diagram you position yourself: use [Flowchart](https://avaraui.com/docs/nextjs/flowchart)
 - An agent or crew hierarchy: use [Agent Graph](https://avaraui.com/docs/nextjs/agent-graph)
 
 **Agent notes**
 
-- Default export from `@/components/custom/infrastructure-topology`. It supports `variant` (`"orbit" | "pulse"`), `headerTitle`, `headerSubtitle`, `statusBadge`, `bandwidthBadge`, `centerTitle`, `centerSubtitle`, `nodes`, `metrics`, `animated`, `interactive` and `className`.
-- `centerTitle`, `centerSubtitle` and `metrics` are rendered only by the `"pulse"` variant; the orbit hub shows an icon.
-- `centerColor` is declared in the types but not read by the component, so it has no visual effect. The hub follows the theme's `--primary`.
-- Each `TopologyNode` needs `id`, `title`, `subtitle`, `badgeText`, `icon`, `color`, `strokeColor` and a `position` of `"top-left"`, `"bottom-left"`, `"top-right"`, `"middle-right"` or `"bottom-right"`.
-- Use `variant="orbit"` for glassmorphic Bezier pipelines with orbiting rings, or `variant="pulse"` for a 3-column ambient pipeline with core ripple waves.
-- Hovering or clicking nodes isolates and highlights active connected routes.
+- Default export from `@/components/custom/infrastructure-topology`. Props: `title`, `description`, `hub`, `nodes`, `metrics`, `defaultMetric`, `animated`, `interactive`, `className`.
+- A node is `{ id, name, detail?, icon?, side: "in" | "out", status?, values }`. `values` is keyed by each metric's `id`.
+- `side: "in"` services send traffic to the hub, `"out"` services receive it. Keep three or four per side.
+- `icon` takes an animated icon from `@/components/custom/ui/animated-icons`, or any icon component.
+- The old `variant`, `centerColor`, `headerTitle`, `headerSubtitle`, `statusBadge`, `bandwidthBadge`, `centerTitle` and `centerSubtitle` props no longer exist.
 
-**Ask before you pick.** This page has 2 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+**Ask before you pick.** This page has 1 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
 
-All 2 options as live previews: https://avaraui.com/view/infrastructure-topology
+All 1 options as live previews: https://avaraui.com/view/infrastructure-topology
 
-**When to use it.** An animated infrastructure diagram: services around a central router core, with live data flowing along connected pipelines and telemetry badges.
+**When to use it.** A service map: sources and destinations joined to a central gateway by soft animated beams, with a metric switch and per-service status.
 
 **Gotchas:**
 
-- Both are looks of the one `infrastructure-topology` item: install it once and set `variant` (`orbit` or `pulse`) from the index.
+- There is no `variant` prop. Change the services with `nodes`, the tabs with `metrics` and the centre with `hub`.
 
-### The 2 variants
+### The 1 variants
 
-1. **Orbital mesh** (`orbit`): Glassmorphic mesh with curved Bezier pipelines, travelling packet orbs and counter-rotating core rings. The default.
-   - Live: https://avaraui.com/view/infrastructure-topology/orbit
-   - Best for: a showpiece network or microservices diagram
-   - Avoid if: you want a flat, grid-like pipeline layout
-   - Traits: curved pipelines, travelling packets, rotating core rings, default look
+1. **Service map** (`service-map`): Sources on the left, destinations on the right, one gateway between them, with a Traffic, Latency and Errors switch.
+   - Live: https://avaraui.com/view/infrastructure-topology/service-map
+   - Best for: an architecture overview; a status page; an integration hub
+   - Avoid if: you need a diagram you position yourself
+   - Traits: animated beams, metric tabs, status per service, route highlight
    - Install: `npx shadcn@latest add @avara-ui/infrastructure-topology`
-   - Set these props: `{"variant":"orbit"}`
-   - Docs: https://avaraui.com/docs/nextjs/infrastructure-topology#orbital-mesh
-2. **Pulse pipeline** (`pulse`): Clean ambient surface with a 3-column pipeline layout, expanding core ripples and energy-beam pulses.
-   - Live: https://avaraui.com/view/infrastructure-topology/pulse
-   - Best for: a tidy request-flow diagram that reads left to right
-   - Avoid if: you want curved orbital paths
-   - Traits: 3-column layout, core ripple waves, energy beams
-   - Install: `npx shadcn@latest add @avara-ui/infrastructure-topology`
-   - Set these props: `{"variant":"pulse"}`
-   - Docs: https://avaraui.com/docs/nextjs/infrastructure-topology#pulse-pipeline
+   - Set these props: `{}`
+   - Docs: https://avaraui.com/docs/nextjs/infrastructure-topology#service-map
 
 ## Props Reference
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `variant` | `"orbit" \| "pulse"` | `"orbit"` | Visual & animation layout style (curved orbital packet mesh or clean 3-column pulse pipeline). |
-| `headerTitle` | `string` | `"Infrastructure Topology"` | Main headline text in the header bar. |
-| `headerSubtitle` | `string` | `"LIVE DATA FLOW · 6 SERVICES · 5 ROUTES"` | Monospaced subtitle text in the header bar. |
-| `statusBadge` | `string` | `"ALL SYSTEMS"` | System status pill badge text. |
-| `bandwidthBadge` | `string` | `"10 GBPS"` | Bandwidth speed status badge text. |
-| `centerTitle` | `string` | `"NEURAL MESH"` | Title of the central core router node. Shown by the `pulse` variant only. |
-| `centerSubtitle` | `string` | `"CORE ROUTER · V4.2"` | Subtitle of the central core router node. Shown by the `pulse` variant only. |
-| `centerColor` | `"cyan" \| "emerald" \| "indigo" \| "rose" \| "purple"` | `"cyan"` | Declared in the props type but not read by the component, so it currently has no effect. The core takes the theme's `--primary` colour. |
-| `nodes` | `TopologyNode[]` | `DEFAULT_NODES` | Array of `{ id, title, subtitle, badgeText, badgeVariant?, icon, color, strokeColor, position }` objects. `position` is one of five slots: `top-left`, `bottom-left`, `top-right`, `middle-right`, `bottom-right`. |
-| `metrics` | `MetricItem[]` | `DEFAULT_METRICS` | Array of `{ id, label, value, icon, color? }` pills along the bottom. Shown by the `pulse` variant only. |
-| `animated` | `boolean` | `true` | Toggles the travelling packets, beams, rotating rings and ripples. |
-| `interactive` | `boolean` | `true` | Toggles route highlighting on hover, and selecting a route by clicking a node. |
-| `className` | `string` | `undefined` | Classes merged onto the root container. |
+| `title` | `string` | `"Service map"` | Heading of the card. |
+| `description` | `string` | `"Live traffic between your services and the gateway."` | Line under the heading. |
+| `hub` | `{ name, detail?, icon? }` | API Gateway | The central service. Its detail line shows the hovered route. |
+| `nodes` | `TopologyNode[]` | Six sample services | `{ id, name, detail?, icon?, side, status?, values }`. `status` is `healthy`, `degraded` or `down`. |
+| `metrics` | `TopologyMetric[]` | Traffic, Latency, Errors | `{ id, label }` tabs. Each node's `values` holds one figure per `id`. |
+| `defaultMetric` | `string` | First metric | The tab selected on first render. |
+| `animated` | `boolean` | `true` | Travelling packets and the hub glow. Off under reduced motion. |
+| `interactive` | `boolean` | `true` | Hover, focus or click a service to light its route. |
+| `className` | `string` | `undefined` | Classes merged onto the card. |
 
 ## Works with other components
 
@@ -162,27 +141,23 @@ All 2 options as live previews: https://avaraui.com/view/infrastructure-topology
 
 ## How do I use my own services in InfrastructureTopology?
 
-Pass `nodes`, an array of objects with `id`, `title`, `subtitle`, `badgeText`, `icon`, `color`, `strokeColor` and a `position` slot. There are five slots, `top-left`, `bottom-left`, `top-right`, `middle-right` and `bottom-right`, so two nodes in one slot overlap. Change the bottom pills with `metrics`.
-
-## Why don't centerTitle and metrics show in the InfrastructureTopology orbit variant?
-
-Only the `pulse` variant renders `centerTitle`, `centerSubtitle` and the `metrics` pills. The `orbit` variant draws a hub with an icon and rotating rings instead. Pick `variant="pulse"` when you want the core labelled and the telemetry row shown beneath the diagram.
+Pass `nodes`. Each needs an `id`, a `name`, a `side` (`"in"` or `"out"`) and `values`, one figure per metric `id`. Pass `metrics` to rename the tabs, and `hub` to name the central service.
 
 ## How do I highlight a route in InfrastructureTopology?
 
-Hover a service node, or click it to pin its route. The route's line thickens and brightens, and in the orbit variant its packets speed up and the header subtitle changes to the active route's title. Hover wins over a pinned node. Set `interactive={false}` to switch both off.
+Hover or focus a service to light its route and fade the rest. Click to pin it, and click again to release. Set `interactive={false}` to turn this off.
 
 ## Can I turn off the InfrastructureTopology animation?
 
-Set `animated={false}` to stop the travelling packets, beams, rotating rings and ripples while keeping the layout. The component has no `prefers-reduced-motion` check, so pass `animated` from your own media-query logic if users need less motion.
+Set `animated={false}` to stop the packets and glow. Under `prefers-reduced-motion` they stop on their own and the end state shows.
 
 ## Is InfrastructureTopology keyboard accessible?
 
-Partly. Each service node is a real `button` with an `aria-label` set to its `title`, so it takes focus and Enter or Space pins its route. Hover highlighting does not trigger on focus. The animated connectors are decorative SVG with no text alternative.
+Yes. Each service is a button that reports its status and figure, and Enter or Space pins its route. The metric tabs move with the arrow keys. The beams are decorative.
 
 ## How do I change the InfrastructureTopology colours?
 
-The core, rings, status badge and header accents follow your theme's `--primary`. Each node's own look comes from `color` (`blue`, `rose`, `purple`, `amber` or `emerald`) and `strokeColor` (the pipeline colour). `centerColor` is in the types but is not used yet.
+Routes and the hub follow your theme's `--primary`. Degraded services use amber and down services use `--destructive`.
 
 ---
 

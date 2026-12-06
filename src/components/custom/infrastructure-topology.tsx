@@ -1,775 +1,717 @@
 ﻿"use client";
 
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, {
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useId,
+  useState,
+} from "react";
 import { cn } from "@/lib/utils";
 import {
-    Zap,
-    UserCheck,
-    ShieldAlert,
-    Database,
-    Cloud,
-    CreditCard,
-    Activity,
-    Shield,
-    Wifi,
-} from "lucide-react";
+  blurIn,
+  prefersReducedMotion,
+  useHoverPill,
+  usePrefersReducedMotion,
+  useSwapBlur,
+} from "@/lib/animate";
+import {
+  CpuIcon,
+  CreditCardIcon,
+  DatabaseIcon,
+  GlobeIcon,
+  LayersIcon,
+  ServerIcon,
+  SmartphoneIcon,
+  ZapIcon,
+  type IconComponent,
+} from "@/components/custom/ui/animated-icons";
+
+export type ServiceStatus = "healthy" | "degraded" | "down";
+
+export interface TopologyMetric {
+  /** Key used in each node's `values`. */
+  id: string;
+  /** Tab label. */
+  label: string;
+}
 
 export interface TopologyNode {
-    id: string;
-    title: string;
-    subtitle: string;
-    badgeText: string;
-    badgeVariant?: "emerald" | "amber" | "blue" | "rose" | "purple";
-    icon: React.ReactNode;
-    color: string;
-    strokeColor: string;
-    position: "top-left" | "bottom-left" | "top-right" | "middle-right" | "bottom-right";
+  id: string;
+  name: string;
+  /** Shown under the hub's name while this service's route is lit. */
+  detail?: string;
+  /** An animated icon from `ui-animated-icons`, or any icon component. */
+  icon?: IconComponent;
+  /** `"in"` services send traffic to the hub, `"out"` services receive it. */
+  side: "in" | "out";
+  status?: ServiceStatus;
+  /** The figure shown for each metric tab, keyed by `TopologyMetric.id`. */
+  values: Record<string, string>;
 }
 
-export interface MetricItem {
-    id: string;
-    label: string;
-    value: string;
-    icon: React.ReactNode;
-    color?: string;
+export interface TopologyHub {
+  name: string;
+  detail?: string;
+  icon?: IconComponent;
 }
-
-export type InfrastructureTopologyVariant = "orbit" | "pulse";
 
 export interface InfrastructureTopologyProps {
-    /** Visual & animation variant */
-    variant?: InfrastructureTopologyVariant;
-    /** Header main title */
-    headerTitle?: string;
-    /** Monospaced header subtitle */
-    headerSubtitle?: string;
-    /** System status text */
-    statusBadge?: string;
-    /** Bandwidth status text */
-    bandwidthBadge?: string;
-    /** Center node title */
-    centerTitle?: string;
-    /** Center node subtitle */
-    centerSubtitle?: string;
-    /** Center node theme color: "cyan" | "emerald" | "indigo" | "rose" | "purple" */
-    centerColor?: "cyan" | "emerald" | "indigo" | "rose" | "purple";
-    /** Custom list of service nodes */
-    nodes?: TopologyNode[];
-    /** Custom list of bottom metric pills */
-    metrics?: MetricItem[];
-    /** Enable animated beam data flows */
-    animated?: boolean;
-    /** Enable interactive route highlighting on hover */
-    interactive?: boolean;
-    /** Container class name */
-    className?: string;
+  title?: string;
+  description?: string;
+  /** The central service every route passes through. */
+  hub?: TopologyHub;
+  nodes?: TopologyNode[];
+  /** The tabs that switch which figure each service shows. */
+  metrics?: TopologyMetric[];
+  /** Metric tab selected on first render. Defaults to the first metric. */
+  defaultMetric?: string;
+  /** Travelling packets and the hub glow. Entrance and tab motion are unaffected. */
+  animated?: boolean;
+  /** Hover, focus or click a service to light its route. */
+  interactive?: boolean;
+  className?: string;
 }
 
-const DEFAULT_NODES: TopologyNode[] = [
-    {
-        id: "auth",
-        title: "User Auth",
-        subtitle: "OAUTH 2.0",
-        badgeText: "SECURED",
-        badgeVariant: "blue",
-        icon: <UserCheck className="w-4 h-4 md:w-4.5 md:h-4.5 text-blue-500" />,
-        color: "blue",
-        strokeColor: "#3b82f6",
-        position: "top-left",
-    },
-    {
-        id: "waf",
-        title: "WAF Guard",
-        subtitle: "LAYER 7",
-        badgeText: "ONLINE",
-        badgeVariant: "rose",
-        icon: <ShieldAlert className="w-4 h-4 md:w-4.5 md:h-4.5 text-rose-500" />,
-        color: "rose",
-        strokeColor: "#f43f5e",
-        position: "bottom-left",
-    },
-    {
-        id: "db",
-        title: "Postgres",
-        subtitle: "PRIMARY DB",
-        badgeText: "ONLINE",
-        badgeVariant: "purple",
-        icon: <Database className="w-4 h-4 md:w-4.5 md:h-4.5 text-purple-500" />,
-        color: "purple",
-        strokeColor: "#a855f7",
-        position: "top-right",
-    },
-    {
-        id: "aws",
-        title: "AWS Cloud",
-        subtitle: "US-EAST-1",
-        badgeText: "ACTIVE",
-        badgeVariant: "amber",
-        icon: <Cloud className="w-4 h-4 md:w-4.5 md:h-4.5 text-amber-500" />,
-        color: "amber",
-        strokeColor: "#f59e0b",
-        position: "middle-right",
-    },
-    {
-        id: "billing",
-        title: "Billing API",
-        subtitle: "STRIPE V3",
-        badgeText: "ONLINE",
-        badgeVariant: "emerald",
-        icon: <CreditCard className="w-4 h-4 md:w-4.5 md:h-4.5 text-emerald-500" />,
-        color: "emerald",
-        strokeColor: "#10b981",
-        position: "bottom-right",
-    },
+const DEFAULT_METRICS: TopologyMetric[] = [
+  { id: "traffic", label: "Traffic" },
+  { id: "latency", label: "Latency" },
+  { id: "errors", label: "Errors" },
 ];
 
-const DEFAULT_METRICS: MetricItem[] = [
-    {
-        id: "throughput",
-        label: "THROUGHPUT",
-        value: "4.8 GB/s",
-        icon: <Activity className="w-3.5 h-3.5 text-blue-500" />,
-        color: "text-blue-600 dark:text-blue-400",
-    },
-    {
-        id: "latency",
-        label: "LATENCY P99",
-        value: "< 8 ms",
-        icon: <Zap className="w-3.5 h-3.5 text-emerald-500" />,
-        color: "text-emerald-600 dark:text-emerald-400",
-    },
-    {
-        id: "threats",
-        label: "THREATS",
-        value: "0 Active",
-        icon: <Shield className="w-3.5 h-3.5 text-muted-foreground" />,
-        color: "text-foreground",
-    },
-    {
-        id: "queries",
-        label: "QUERIES/S",
-        value: "12 400",
-        icon: <Database className="w-3.5 h-3.5 text-purple-500" />,
-        color: "text-purple-600 dark:text-purple-400",
-    },
-    {
-        id: "uptime",
-        label: "UPTIME",
-        value: "99.99%",
-        icon: <Wifi className="w-3.5 h-3.5 text-amber-500" />,
-        color: "text-amber-600 dark:text-amber-400",
-    },
+const DEFAULT_HUB: TopologyHub = { name: "API Gateway", detail: "eu-west-1 · 6 routes", icon: ServerIcon };
+
+const DEFAULT_NODES: TopologyNode[] = [
+  {
+    id: "web",
+    name: "Web app",
+    detail: "app.acme.com",
+    icon: GlobeIcon,
+    side: "in",
+    values: { traffic: "2.4k rps", latency: "42 ms", errors: "0.02%" },
+  },
+  {
+    id: "mobile",
+    name: "Mobile",
+    detail: "iOS and Android",
+    icon: SmartphoneIcon,
+    side: "in",
+    values: { traffic: "1.1k rps", latency: "58 ms", errors: "0.05%" },
+  },
+  {
+    id: "webhooks",
+    name: "Webhooks",
+    detail: "Stripe, GitHub",
+    icon: ZapIcon,
+    side: "in",
+    status: "degraded",
+    values: { traffic: "320 rps", latency: "910 ms", errors: "1.8%" },
+  },
+  {
+    id: "postgres",
+    name: "Postgres",
+    detail: "Primary, v16",
+    icon: DatabaseIcon,
+    side: "out",
+    values: { traffic: "3.1k qps", latency: "6 ms", errors: "0%" },
+  },
+  {
+    id: "cache",
+    name: "Cache",
+    detail: "Redis, 3 nodes",
+    icon: LayersIcon,
+    side: "out",
+    values: { traffic: "5.6k ops", latency: "1 ms", errors: "0%" },
+  },
+  {
+    id: "billing",
+    name: "Billing",
+    detail: "Stripe v3",
+    icon: CreditCardIcon,
+    side: "out",
+    values: { traffic: "84 rps", latency: "130 ms", errors: "0.1%" },
+  },
 ];
+
+const SOFT = "ease-[cubic-bezier(0.22,1,0.36,1)]";
+const SOFT_EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
+const FOCUS =
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:outline-solid";
+const WELL = "bg-[#F7F7F6] dark:bg-background/50";
+// Blur entrances run 70% faster than the base recipe (DESIGN.md).
+const SPEED = 1.7;
+
+const DOT: Record<ServiceStatus, string> = {
+  healthy: "bg-emerald-500",
+  degraded: "bg-amber-500",
+  down: "bg-destructive",
+};
+const TONE: Record<ServiceStatus, string> = {
+  healthy: "text-primary",
+  degraded: "text-amber-500",
+  down: "text-destructive",
+};
+const STATUS_WORD: Record<ServiceStatus, string> = {
+  healthy: "healthy",
+  degraded: "degraded",
+  down: "down",
+};
+
+type Beam = {
+  id: string;
+  /** Path from where traffic starts to where it ends. */
+  d: string;
+  /** The end of the beam that sits on the service. */
+  dot: { x: number; y: number };
+};
+
+type Geometry = { w: number; h: number; beams: Beam[] };
+
+/** Position of `el` inside `root`, from layout offsets, so running transforms don't skew it. */
+function boxIn(el: HTMLElement, root: HTMLElement) {
+  let x = 0;
+  let y = 0;
+  let node: HTMLElement | null = el;
+  while (node && node !== root) {
+    x += node.offsetLeft;
+    y += node.offsetTop;
+    node = node.offsetParent as HTMLElement | null;
+  }
+  return { x, y, w: el.offsetWidth, h: el.offsetHeight };
+}
+
+const r1 = (n: number) => Math.round(n * 10) / 10;
+
+function MetricSwitch({
+  value,
+  options,
+  onChange,
+}: {
+  value: string;
+  options: TopologyMetric[];
+  onChange: (id: string) => void;
+}) {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const { containerProps, pillRef: hoverPillRef } = useHoverPill<HTMLDivElement>();
+  const optionRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const [pill, setPill] = useState<{ left: number; width: number } | null>(null);
+
+  useLayoutEffect(() => {
+    const measure = () => {
+      const el = optionRefs.current[value];
+      if (!el) return;
+      const next = { left: el.offsetLeft, width: el.offsetWidth };
+      setPill((prev) => (prev && prev.left === next.left && prev.width === next.width ? prev : next));
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    const track = trackRef.current;
+    const observer = track && typeof ResizeObserver !== "undefined" ? new ResizeObserver(measure) : null;
+    if (track) observer?.observe(track);
+    return () => {
+      window.removeEventListener("resize", measure);
+      observer?.disconnect();
+    };
+  }, [value, options]);
+
+  const onKeyDown = (e: React.KeyboardEvent, index: number) => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    e.preventDefault();
+    const next = options[(index + (e.key === "ArrowRight" ? 1 : options.length - 1)) % options.length];
+    onChange(next.id);
+    optionRefs.current[next.id]?.focus();
+  };
+
+  return (
+    <div
+      {...containerProps}
+      ref={trackRef}
+      role="tablist"
+      aria-label="Metric"
+      className={cn(
+        "relative inline-flex max-w-full rounded-full p-1 text-xs font-medium sm:text-sm",
+        "[overflow-x:auto] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+        WELL,
+      )}
+    >
+      <span
+        ref={hoverPillRef}
+        aria-hidden
+        className="pointer-events-none absolute left-0 top-0 rounded-full bg-foreground/[0.06] opacity-0"
+      />
+      {pill && (
+        <span
+          aria-hidden
+          className={cn(
+            "pointer-events-none absolute inset-y-1 rounded-full bg-card shadow-[0_1px_2px_rgba(0,0,0,0.06),0_6px_14px_-6px_rgba(0,0,0,0.16)]",
+            "transition-[left,width] duration-700 motion-reduce:transition-none",
+            SOFT,
+          )}
+          style={{ left: pill.left, width: pill.width }}
+        />
+      )}
+      {options.map((option, index) => {
+        const active = option.id === value;
+        return (
+          <button
+            key={option.id}
+            ref={(el) => {
+              optionRefs.current[option.id] = el;
+            }}
+            type="button"
+            role="tab"
+            data-pill
+            aria-selected={active}
+            tabIndex={active ? 0 : -1}
+            onClick={() => onChange(option.id)}
+            onKeyDown={(e) => onKeyDown(e, index)}
+            className={cn(
+              "relative z-10 cursor-pointer whitespace-nowrap rounded-full px-3 py-1.5 transition-colors duration-500 sm:px-4",
+              SOFT,
+              FOCUS,
+              active ? "text-foreground" : "text-muted-foreground hover:text-foreground",
+            )}
+          >
+            {option.label}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
 
 export function InfrastructureTopology({
-    variant = "orbit",
-    headerTitle = "Infrastructure Topology",
-    headerSubtitle = "LIVE DATA FLOW · 6 SERVICES · 5 ROUTES",
-    statusBadge = "ALL SYSTEMS",
-    bandwidthBadge = "10 GBPS",
-    centerTitle = "NEURAL MESH",
-    centerSubtitle = "CORE ROUTER · V4.2",
-    nodes = DEFAULT_NODES,
-    metrics = DEFAULT_METRICS,
-    animated = true,
-    interactive = true,
-    className,
+  title = "Service map",
+  description = "Live traffic between your services and the gateway.",
+  hub = DEFAULT_HUB,
+  nodes = DEFAULT_NODES,
+  metrics = DEFAULT_METRICS,
+  defaultMetric,
+  animated = true,
+  interactive = true,
+  className,
 }: InfrastructureTopologyProps) {
-    const [hoveredNodeId, setHoveredNodeId] = useState<string | null>(null);
-    const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
-    const activeNodeId = hoveredNodeId ?? selectedNodeId;
+  const uid = useId().replace(/:/g, "");
+  const reduced = usePrefersReducedMotion();
+  const rootRef = useRef<HTMLElement>(null);
+  const diagramRef = useRef<HTMLDivElement>(null);
+  const hubRef = useRef<HTMLDivElement>(null);
+  const captionRef = useRef<HTMLDivElement>(null);
+  const nodeEls = useRef<Record<string, HTMLElement | null>>({});
+  const { containerProps, pillRef } = useHoverPill<HTMLDivElement>();
 
-    const canvasRef = useRef<HTMLDivElement | null>(null);
-    const hubRef = useRef<HTMLDivElement | null>(null);
-    const nodeRefs = useRef<Record<string, HTMLButtonElement | null>>({});
-    const [measuredPaths, setMeasuredPaths] = useState<Record<string, string>>({});
+  const [metric, setMetric] = useState(defaultMetric ?? metrics[0]?.id ?? "");
+  const [hover, setHover] = useState<string | null>(null);
+  const [pinned, setPinned] = useState<string | null>(null);
+  const [geo, setGeo] = useState<Geometry | null>(null);
+  const [stage, setStage] = useState<"idle" | "play">("idle");
 
-    const measurePaths = useCallback(() => {
-        const canvas = canvasRef.current;
-        const hub = hubRef.current;
-        if (!canvas || !hub) return;
+  const activeId = interactive ? (hover ?? pinned) : null;
+  const active = nodes.find((n) => n.id === activeId) ?? null;
+  const metricLabel = metrics.find((m) => m.id === metric)?.label ?? "";
+  const moving = animated && !reduced;
 
-        const cRect = canvas.getBoundingClientRect();
-        const hRect = hub.getBoundingClientRect();
-        if (cRect.width === 0 || cRect.height === 0) return;
+  const sources = nodes.filter((n) => n.side === "in");
+  const targets = nodes.filter((n) => n.side === "out");
+  const HubIcon = hub.icon ?? CpuIcon;
 
-        const hx = hRect.left - cRect.left + hRect.width / 2;
-        const hy = hRect.top - cRect.top + hRect.height / 2;
+  const down = nodes.filter((n) => n.status === "down").length;
+  const degraded = nodes.filter((n) => n.status === "degraded").length;
+  const overall: ServiceStatus = down ? "down" : degraded ? "degraded" : "healthy";
+  const summary = down
+    ? `${down} ${down === 1 ? "service" : "services"} down`
+    : degraded
+      ? `${degraded} ${degraded === 1 ? "service" : "services"} degraded`
+      : "All systems operational";
 
-        const next: Record<string, string> = {};
-        for (const node of nodes) {
-            const el = nodeRefs.current[node.id];
-            if (!el) continue;
-            const r = el.getBoundingClientRect();
-            const isLeft = node.position.includes("left");
-            const nx = isLeft ? r.right - cRect.left : r.left - cRect.left;
-            const ny = r.top - cRect.top + r.height / 2;
-
-            if (variant === "pulse") {
-                const dx = hx - nx;
-                next[node.id] = `M ${nx} ${ny} C ${nx + dx * 0.48} ${ny}, ${nx + dx * 0.52} ${hy}, ${hx} ${hy}`;
-            } else {
-                next[node.id] = `M ${nx} ${ny} Q ${(nx + hx) / 2} ${ny} ${hx} ${hy}`;
-            }
+  // Measure every service and the hub, then lay one curve between each pair.
+  useLayoutEffect(() => {
+    const root = diagramRef.current;
+    if (!root) return;
+    const measure = () => {
+      const hubEl = hubRef.current;
+      if (!hubEl) return;
+      const hb = boxIn(hubEl, root);
+      const hx = hb.x + hb.w / 2;
+      const hy = hb.y + hb.h / 2;
+      const beams: Beam[] = [];
+      for (const node of nodes) {
+        const el = nodeEls.current[node.id];
+        if (!el) continue;
+        const b = boxIn(el, root);
+        const incoming = node.side === "in";
+        const sideways = incoming ? b.x + b.w <= hb.x : b.x >= hb.x + hb.w;
+        let px: number;
+        let py: number;
+        if (sideways) {
+          px = incoming ? b.x + b.w : b.x;
+          py = b.y + b.h / 2;
+        } else {
+          px = b.x + b.w / 2;
+          py = incoming ? b.y + b.h : b.y;
         }
-        setMeasuredPaths(next);
-    }, [nodes, variant]);
-
-    useEffect(() => {
-        measurePaths();
-        const canvas = canvasRef.current;
-        if (!canvas || typeof ResizeObserver === "undefined") return;
-        const ro = new ResizeObserver(() => measurePaths());
-        ro.observe(canvas);
-        window.addEventListener("resize", measurePaths);
-        return () => {
-            ro.disconnect();
-            window.removeEventListener("resize", measurePaths);
-        };
-    }, [measurePaths]);
-
-    const getBadgeStyle = (variant?: string) => {
-        switch (variant) {
-            case "blue":
-                return "bg-blue-500/10 text-blue-700 dark:text-blue-300 border-blue-500/30";
-            case "rose":
-                return "bg-rose-500/10 text-rose-700 dark:text-rose-300 border-rose-500/30";
-            case "purple":
-                return "bg-purple-500/10 text-purple-700 dark:text-purple-300 border-purple-500/30";
-            case "amber":
-                return "bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/30";
-            case "emerald":
-            default:
-                return "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/30";
-        }
+        const [sx, sy, ex, ey] = incoming ? [px, py, hx, hy] : [hx, hy, px, py];
+        const d = sideways
+          ? `M${r1(sx)} ${r1(sy)}C${r1((sx + ex) / 2)} ${r1(sy)} ${r1((sx + ex) / 2)} ${r1(ey)} ${r1(ex)} ${r1(ey)}`
+          : `M${r1(sx)} ${r1(sy)}C${r1(sx)} ${r1((sy + ey) / 2)} ${r1(ex)} ${r1((sy + ey) / 2)} ${r1(ex)} ${r1(ey)}`;
+        beams.push({ id: node.id, d, dot: { x: r1(px), y: r1(py) } });
+      }
+      const next = { w: root.offsetWidth, h: root.offsetHeight, beams };
+      setGeo((prev) => (prev && JSON.stringify(prev) === JSON.stringify(next) ? prev : next));
     };
+    measure();
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(root);
+    return () => observer.disconnect();
+  }, [nodes]);
 
-    const getNodeBorderStyle = (color: string, isHovered: boolean) => {
-        if (isHovered) {
-            switch (color) {
-                case "blue":
-                    return "border-blue-500 ring-2 ring-blue-500/20";
-                case "rose":
-                    return "border-rose-500 ring-2 ring-rose-500/20";
-                case "purple":
-                    return "border-purple-500 ring-2 ring-purple-500/20";
-                case "amber":
-                    return "border-amber-500 ring-2 ring-amber-500/20";
-                case "emerald":
-                default:
-                    return "border-emerald-500 ring-2 ring-emerald-500/20";
-            }
-        }
-
-        switch (color) {
-            case "blue":
-                return "border-blue-500/30 hover:border-blue-500/60";
-            case "rose":
-                return "border-rose-500/30 hover:border-rose-500/60";
-            case "purple":
-                return "border-purple-500/30 hover:border-purple-500/60";
-            case "amber":
-                return "border-amber-500/30 hover:border-amber-500/60";
-            case "emerald":
-            default:
-                return "border-emerald-500/30 hover:border-emerald-500/60";
-        }
-    };
-
-    const orbitPaths: Record<TopologyNode["position"], { d: string; dur: string }> = {
-        "top-left": { d: "M 240 100 Q 370 110 500 250", dur: "2.6s" },
-        "bottom-left": { d: "M 240 400 Q 370 390 500 250", dur: "3.1s" },
-        "top-right": { d: "M 760 90 Q 630 110 500 250", dur: "2.4s" },
-        "middle-right": { d: "M 760 250 Q 635 250 500 250", dur: "2.1s" },
-        "bottom-right": { d: "M 760 410 Q 630 390 500 250", dur: "2.9s" },
-    };
-
-    if (variant !== "pulse") {
-        const activeNode = nodes.find((n) => n.id === activeNodeId);
-
-        return (
-            <div
-                className={cn(
-                    "w-full rounded-3xl bg-card/90 backdrop-blur-2xl p-4 sm:p-6 md:p-8 shadow-none relative overflow-hidden select-none",
-                    className
-                )}
-            >
-                <style
-                    dangerouslySetInnerHTML={{
-                        __html: `
-                        @keyframes orbit-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-                        @keyframes orbit-spin-rev { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
-                        @keyframes orbit-scan { 0% { transform: translateX(-100%); opacity: 0; } 20% { opacity: 1; } 80% { opacity: 1; } 100% { transform: translateX(200%); opacity: 0; } }
-                        `,
-                    }}
-                />
-
-                {/* Header — Centered stacked layout across all screen sizes for Orbital Mesh */}
-                <div className="relative z-10 flex flex-col items-center text-center justify-center gap-4 pb-5 sm:pb-6">
-                    <div className="flex flex-col items-center gap-3">
-                        <div className="p-2.5 rounded-2xl bg-primary/10 border border-primary/25 text-primary shrink-0">
-                            <Activity className="w-5 h-5" />
-                        </div>
-                        <div className="space-y-1">
-                            <h2 className="text-lg sm:text-xl md:text-2xl font-bold tracking-tight text-foreground">
-                                {headerTitle}
-                            </h2>
-                            <p className="text-[10px] sm:text-[11px] font-mono font-semibold tracking-widest text-muted-foreground min-h-[2.6em] sm:min-h-0 flex items-center justify-center">
-                                {activeNode
-                                    ? `ACTIVE ROUTE · ${activeNode.title.toUpperCase()} (${activeNode.subtitle})`
-                                    : headerSubtitle}
-                            </p>
-                        </div>
-                    </div>
-
-                    <div className="flex items-center justify-center gap-2">
-                        <div className="px-3 py-1 rounded-full text-[11px] sm:text-xs font-mono font-semibold bg-primary/10 text-primary border border-primary/25 flex items-center gap-1.5">
-                            <span className="w-2 h-2 rounded-full bg-primary animate-ping" />
-                            <span>{statusBadge}</span>
-                        </div>
-
-                        <div className="px-3 py-1 rounded-full text-[11px] sm:text-xs font-mono font-semibold bg-muted/70 text-foreground/80 border border-border/70 flex items-center gap-1.5 backdrop-blur-md">
-                            <Wifi className="w-3.5 h-3.5 text-primary" />
-                            <span>{bandwidthBadge}</span>
-                        </div>
-                    </div>
-
-                    {/* Animated Gliding Laser Divider (Style 1: Center-fade scan beam) */}
-                    <div aria-hidden className="absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-border/80 to-transparent overflow-hidden">
-                        <div
-                            className="h-full w-1/2 bg-gradient-to-r from-transparent via-primary to-transparent"
-                            style={animated ? { animation: "orbit-scan 3.2s ease-in-out infinite" } : undefined}
-                        />
-                    </div>
-                </div>
-
-                {/* ALL DEVICES: Curved Bezier Pipelines + Travelling Orbs (icon-only cards below lg, full cards on lg+) */}
-                <div ref={canvasRef} className="flex relative w-full min-h-[360px] sm:min-h-[440px] lg:min-h-[500px] items-center justify-center my-4">
-                    <svg
-                        className="absolute inset-0 w-full h-full pointer-events-none z-0"
-                    >
-                        {nodes.map((node) => {
-                            const cfg = orbitPaths[node.position];
-                            const d = measuredPaths[node.id];
-                            if (!d) return null;
-                            const isActive = activeNodeId === node.id;
-                            return (
-                                <g key={node.id}>
-                                    <path
-                                        d={d}
-                                        fill="none"
-                                        stroke={node.strokeColor}
-                                        strokeWidth={isActive ? 2.8 : 1.6}
-                                        strokeOpacity={isActive ? 0.9 : 0.25}
-                                        className="transition-all duration-300"
-                                    />
-                                    {animated && (
-                                        <>
-                                            <circle
-                                                r={isActive ? 9 : 6}
-                                                fill={node.strokeColor}
-                                                opacity={isActive ? 0.35 : 0.18}
-                                            >
-                                                <animateMotion
-                                                    dur={isActive ? "1.1s" : cfg.dur}
-                                                    repeatCount="indefinite"
-                                                    path={d}
-                                                />
-                                            </circle>
-                                            <circle
-                                                r={isActive ? 4 : 3}
-                                                fill={node.strokeColor}
-                                            >
-                                                <animateMotion
-                                                    dur={isActive ? "1.1s" : cfg.dur}
-                                                    repeatCount="indefinite"
-                                                    path={d}
-                                                />
-                                            </circle>
-                                        </>
-                                    )}
-                                </g>
-                            );
-                        })}
-                    </svg>
-
-                    {/* Counter-Rotating Orbital Core Hub */}
-                    <div className="relative z-20 flex flex-col items-center justify-center">
-                        <div ref={hubRef} className="relative flex items-center justify-center">
-                            <div
-                                className="absolute w-32 h-32 sm:w-40 sm:h-40 lg:w-48 lg:h-48 rounded-full border border-dashed border-primary/25 pointer-events-none"
-                                style={animated ? { animation: "orbit-spin 22s linear infinite" } : undefined}
-                            >
-                                <span className="absolute -top-1 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-primary shadow-[0_0_8px_var(--primary)]" />
-                            </div>
-                            <div
-                                className="absolute w-24 h-24 sm:w-32 sm:h-32 lg:w-38 lg:h-38 rounded-full border border-dotted border-primary/45 pointer-events-none"
-                                style={animated ? { animation: "orbit-spin-rev 14s linear infinite" } : undefined}
-                            >
-                                <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-primary/80" />
-                            </div>
-
-                            <div className="w-16 h-16 sm:w-20 sm:h-20 lg:w-28 lg:h-28 rounded-full bg-background/90 text-card-foreground border-2 border-primary/50 flex flex-col items-center justify-center p-2 sm:p-2.5 lg:p-3 relative backdrop-blur-xl shadow-[0_0_30px_color-mix(in_oklab,var(--primary)_16%,transparent)] transition-all duration-300">
-                                <div className="p-1.5 sm:p-2 rounded-xl lg:rounded-2xl border border-primary/30 bg-primary/10 text-primary transition-transform duration-300">
-                                    <Zap className="w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6" />
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* Floating Glassmorphic Service Nodes */}
-                    <div className="absolute inset-0 w-full h-full pointer-events-none">
-                        {nodes.map((node) => {
-                            const isActive = activeNodeId === node.id;
-
-                            let posClasses = "";
-                            switch (node.position) {
-                                case "top-left":
-                                    posClasses = "top-[20%] -translate-y-1/2 left-1 sm:left-4 lg:left-10";
-                                    break;
-                                case "bottom-left":
-                                    posClasses = "top-[80%] -translate-y-1/2 left-1 sm:left-4 lg:left-10";
-                                    break;
-                                case "top-right":
-                                    posClasses = "top-[18%] -translate-y-1/2 right-1 sm:right-4 lg:right-10";
-                                    break;
-                                case "middle-right":
-                                    posClasses = "top-1/2 -translate-y-1/2 right-1 sm:right-4 lg:right-10";
-                                    break;
-                                case "bottom-right":
-                                    posClasses = "top-[82%] -translate-y-1/2 right-1 sm:right-4 lg:right-10";
-                                    break;
-                            }
-
-                            return (
-                                <button
-                                    key={node.id}
-                                    ref={(el) => {
-                                        nodeRefs.current[node.id] = el;
-                                    }}
-                                    type="button"
-                                    title={`${node.title} — ${node.subtitle}`}
-                                    aria-label={node.title}
-                                    onMouseEnter={() => interactive && setHoveredNodeId(node.id)}
-                                    onMouseLeave={() => interactive && setHoveredNodeId(null)}
-                                    onClick={() =>
-                                        interactive &&
-                                        setSelectedNodeId((prev) => (prev === node.id ? null : node.id))
-                                    }
-                                    className={cn(
-                                        "absolute pointer-events-auto w-auto lg:w-52 rounded-2xl border bg-background/80 backdrop-blur-xl p-2 sm:p-2.5 lg:p-3.5 text-left transition-all duration-300 flex items-center gap-3 cursor-pointer hover:scale-[1.03]",
-                                        getNodeBorderStyle(node.color, isActive),
-                                        isActive && "shadow-[0_0_24px_color-mix(in_oklab,var(--primary)_18%,transparent)]",
-                                        posClasses
-                                    )}
-                                >
-                                    <div className="p-2 lg:p-2.5 rounded-xl bg-muted/70 border border-border/60 shrink-0">
-                                        {node.icon}
-                                    </div>
-
-                                    <div className="hidden lg:block min-w-0 flex-1 space-y-1">
-                                        <div className="flex items-center justify-between gap-1.5">
-                                            <h3 className="text-xs lg:text-sm font-semibold text-foreground leading-tight truncate">
-                                                {node.title}
-                                            </h3>
-                                        </div>
-                                        <p className="text-[9px] lg:text-[10px] font-mono font-medium text-muted-foreground truncate">
-                                            {node.subtitle}
-                                        </p>
-                                        <span
-                                            className={cn(
-                                                "inline-flex px-2 py-0.5 rounded-full text-[8px] lg:text-[9px] font-mono font-semibold tracking-wider border uppercase items-center gap-1",
-                                                getBadgeStyle(node.badgeVariant)
-                                            )}
-                                        >
-                                            <span className="w-1.5 h-1.5 rounded-full bg-current animate-pulse" />
-                                            <span>{node.badgeText}</span>
-                                        </span>
-                                    </div>
-                                </button>
-                            );
-                        })}
-                    </div>
-                </div>
-            </div>
-        );
+  // Nothing moves until the card is on screen.
+  useEffect(() => {
+    if (stage === "play") return;
+    const el = rootRef.current;
+    if (!el || typeof IntersectionObserver === "undefined" || prefersReducedMotion()) {
+      setStage("play");
+      return;
     }
-
-    const leftNodes = nodes.filter(
-        (n) => n.position === "top-left" || n.position === "bottom-left"
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setStage("play");
+        io.disconnect();
+      },
+      { threshold: 0.25 },
     );
-        const rightNodes = nodes.filter(
-            (n) =>
-                n.position === "top-right" ||
-                n.position === "middle-right" ||
-                n.position === "bottom-right"
-        );
-        const activeNode = nodes.find((n) => n.id === activeNodeId);
+    io.observe(el);
+    return () => io.disconnect();
+  }, [stage]);
 
-        return (
-            <div
-                className={cn(
-                    "w-full rounded-3xl bg-card/95 backdrop-blur-2xl p-4 sm:p-6 md:p-8 shadow-none relative overflow-hidden select-none",
-                    className
-                )}
-            >
-                <style
-                    dangerouslySetInnerHTML={{
-                        __html: `
-                        @keyframes pulse-beam {
-                            0% { stroke-dashoffset: 180; }
-                            100% { stroke-dashoffset: 0; }
-                        }
-                        @keyframes pulse-ripple {
-                            0% { transform: scale(0.88); opacity: 0.55; }
-                            100% { transform: scale(1.65); opacity: 0; }
-                        }
-                        @keyframes pulse-line-orb {
-                            0% { left: 0%; opacity: 0; }
-                            15% { opacity: 1; }
-                            85% { opacity: 1; }
-                            100% { left: 100%; opacity: 0; }
-                        }
-                        `,
-                    }}
+  // One story, told once: the header settles, the sources arrive and their wires
+  // draw into the hub, the hub lands and lights up, its wires draw out, the
+  // destinations arrive, and the packets start to travel. Each row plays left to
+  // right, and nothing sits at rest while its neighbours move.
+  useLayoutEffect(() => {
+    const root = rootRef.current;
+    if (stage !== "play" || !root || prefersReducedMotion()) return;
+    const stacked = !window.matchMedia("(min-width: 640px)").matches;
+    const animations: Animation[] = [];
+    const play = (el: Element | null, frames: Keyframe[], delay: number, duration: number, easing = SOFT_EASE) => {
+      if (!el || typeof el.animate !== "function") return;
+      animations.push(el.animate(frames, { delay, duration, easing, fill: "backwards" }));
+    };
+    const rise = (x: number, y: number): Keyframe[] => [
+      { opacity: 0, transform: `translate(${x}px, ${y}px)`, filter: "blur(10px)" },
+      { opacity: 1, transform: "translate(0, 0)", filter: "blur(0px)" },
+    ];
+    const all = (selector: string) => Array.from(root.querySelectorAll<HTMLElement>(selector));
+
+    all("[data-enter]").forEach((el, i) => play(el, rise(0, 14), i * 55, 500));
+
+    const arrive = (side: "in" | "out", start: number) => {
+      const away = side === "in" ? -1 : 1;
+      all(`[data-side="${side}"]`).forEach((row, r) => {
+        Array.from(row.querySelectorAll<HTMLElement>("[data-cell]")).forEach((cell, c) =>
+          play(cell, rise(stacked ? 0 : 22 * away, stacked ? 14 * away : 0), start + r * 90 + c * 55, 550),
+        );
+      });
+    };
+    const wires = (side: "in" | "out", start: number) => {
+      all(`[data-beam="${side}"]`).forEach((path, i) => {
+        const delay = start + i * 80;
+        play(path, [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], delay, 900);
+        const id = path.dataset.id;
+        all(`[data-dot="${id}"]`).forEach((dot) => play(dot, [{ opacity: 0 }, { opacity: 1 }], delay, 500));
+        all(`[data-packets="${id}"]`).forEach((g) => play(g, [{ opacity: 0 }, { opacity: 1 }], delay + 900, 600, "ease-out"));
+      });
+    };
+
+    arrive("in", 260);
+    wires("in", 700);
+    all("[data-hub]").forEach((el) => play(el, [
+      { opacity: 0, transform: "scale(0.9)", filter: "blur(10px)" },
+      { opacity: 1, transform: "scale(1)", filter: "blur(0px)" },
+    ], 1100, 700));
+    all("[data-cap]").forEach((el) => play(el, rise(0, 14), 1300, 500));
+    all("[data-ring]").forEach((el) => {
+      el.animate(
+        [{ opacity: 0.45, transform: "scale(1)" }, { opacity: 0, transform: "scale(1.9)" }],
+        { delay: 1250, duration: 1300, easing: SOFT_EASE, fill: "backwards" },
+      );
+    });
+    wires("out", 1350);
+    arrive("out", 1500);
+
+    return () => animations.forEach((a) => a.cancel());
+  }, [stage]);
+
+  useSwapBlur(diagramRef, metric, 0, SPEED);
+
+  const lastActive = useRef(activeId);
+  useEffect(() => {
+    if (lastActive.current === activeId) return;
+    lastActive.current = activeId;
+    if (captionRef.current) blurIn([captionRef.current], 0, 0, SPEED);
+  }, [activeId]);
+
+  const renderNode = (node: TopologyNode, order: number) => {
+    const status = node.status ?? "healthy";
+    const Icon = node.icon ?? ServerIcon;
+    const dimmed = activeId !== null && activeId !== node.id;
+    const value = node.values[metric] ?? "–";
+    const inner = (
+      <>
+        <span
+          data-cell
+          className="relative grid size-9 shrink-0 place-items-center rounded-xl bg-card text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_16px_-10px_rgba(0,0,0,0.18)] sm:size-12"
+        >
+          <Icon className="size-4 sm:size-5" />
+          <span
+            aria-hidden
+            className={cn("absolute -right-0.5 -top-0.5 size-2.5 rounded-full ring-2 ring-card", DOT[status])}
+          />
+        </span>
+        <span data-cell className="min-w-0 sm:flex-1">
+          <span className="block truncate text-xs font-medium text-foreground sm:text-base">{node.name}</span>
+          <span
+            data-swap
+            className="block truncate text-[0.6875rem] tabular-nums text-muted-foreground sm:text-sm"
+          >
+            {value}
+          </span>
+        </span>
+      </>
+    );
+    const shared = cn(
+      "relative flex w-full flex-col items-center gap-1.5 rounded-2xl px-1 py-2 text-center",
+      "sm:flex-row sm:gap-4 sm:px-3 sm:py-3 sm:text-left",
+      "transition-opacity duration-500",
+      SOFT,
+      dimmed && "opacity-60",
+    );
+    return (
+      <li key={node.id} data-side={node.side} data-order={order} className="min-w-0">
+        {interactive ? (
+          <button
+            ref={(el) => {
+              nodeEls.current[node.id] = el;
+            }}
+            type="button"
+            data-pill
+            aria-pressed={pinned === node.id}
+            aria-label={`${node.name}${node.detail ? `, ${node.detail}` : ""}, ${STATUS_WORD[status]}, ${metricLabel} ${value}`}
+            onPointerEnter={(e) => e.pointerType !== "touch" && setHover(node.id)}
+            onPointerLeave={() => setHover(null)}
+            onFocus={() => setHover(node.id)}
+            onBlur={() => setHover(null)}
+            onClick={() => setPinned((p) => (p === node.id ? null : node.id))}
+            className={cn(shared, "cursor-pointer", FOCUS)}
+          >
+            {inner}
+          </button>
+        ) : (
+          <div
+            ref={(el) => {
+              nodeEls.current[node.id] = el;
+            }}
+            className={shared}
+          >
+            {inner}
+          </div>
+        )}
+      </li>
+    );
+  };
+
+  const list = (items: TopologyNode[], label: string) => (
+    <ul
+      aria-label={label}
+      className="grid grid-cols-[repeat(auto-fit,minmax(5.25rem,1fr))] gap-1 sm:grid-cols-1 sm:gap-3"
+    >
+      {items.map((n, i) => renderNode(n, i))}
+    </ul>
+  );
+
+  const idsOrder = useMemo(() => nodes.map((n) => n.id), [nodes]);
+
+  return (
+    <section
+      ref={rootRef}
+      aria-label={title}
+      data-stage={stage}
+      className={cn(
+        "[&[data-stage=idle]_:is([data-enter],[data-cell],[data-hub],[data-cap])]:opacity-0",
+        "w-full rounded-[1.75rem] bg-card p-4 ring-1 ring-[#F7F7F6] dark:ring-border/60 sm:p-8",
+        "shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]",
+        className,
+      )}
+    >
+      <header className="flex flex-wrap items-start justify-between gap-x-4 gap-y-3">
+        <div data-enter className="min-w-0 flex-1 basis-52">
+          <h3 className="text-base font-medium text-foreground sm:text-xl">{title}</h3>
+          <p className="mt-0.5 text-xs text-muted-foreground sm:text-sm">{description}</p>
+        </div>
+        <div
+          data-enter
+          role="status"
+          className={cn("inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium text-foreground", WELL)}
+        >
+          <span className="relative flex size-2">
+            {overall === "healthy" && moving && (
+              <span
+                aria-hidden
+                className={cn("absolute inset-0 animate-ping rounded-full opacity-60 motion-reduce:animate-none", DOT[overall])}
+              />
+            )}
+            <span aria-hidden className={cn("relative size-2 rounded-full", DOT[overall])} />
+          </span>
+          {summary}
+        </div>
+      </header>
+
+      {metrics.length > 0 && (
+        <div data-enter className="mt-4 flex max-w-full">
+          <MetricSwitch value={metric} options={metrics} onChange={setMetric} />
+        </div>
+      )}
+
+      <div
+        {...(interactive ? containerProps : {})}
+        ref={diagramRef}
+        className={cn("relative mt-5 rounded-[1.5rem] p-3 sm:px-8 sm:py-12 lg:px-12 lg:py-16", WELL)}
+      >
+        {interactive && (
+          <span
+            ref={pillRef}
+            aria-hidden
+            className="pointer-events-none absolute left-0 top-0 rounded-2xl bg-foreground/[0.06] opacity-0"
+          />
+        )}
+
+        {geo && stage === "play" && (
+          <svg
+            aria-hidden
+            width={geo.w}
+            height={geo.h}
+            viewBox={`0 0 ${geo.w} ${geo.h}`}
+            className="pointer-events-none absolute left-0 top-0 overflow-visible"
+          >
+            <defs>
+              <filter id={`${uid}-soft`} x="-200%" y="-200%" width="500%" height="500%">
+                <feGaussianBlur stdDeviation="1.2" />
+              </filter>
+              <filter id={`${uid}-halo`} x="-400%" y="-400%" width="900%" height="900%">
+                <feGaussianBlur stdDeviation="4" />
+              </filter>
+            </defs>
+            {geo.beams.map((beam, i) => {
+              const node = nodes.find((n) => n.id === beam.id);
+              if (!node) return null;
+              const status = node.status ?? "healthy";
+              const lit = activeId === beam.id;
+              const faded = activeId !== null && !lit;
+              const base = status === "degraded" ? 5.4 : 3.4;
+              const dur = (lit ? base * 0.55 : base).toFixed(2);
+              const offset = (idsOrder.indexOf(beam.id) * 0.7) % base;
+              return (
+                <g
+                  key={beam.id}
+                  className={cn(TONE[status], "transition-opacity duration-500", faded ? "opacity-30" : "opacity-100")}
+                >
+                  <mask id={`${uid}-m${i}`} maskUnits="userSpaceOnUse" x={0} y={0} width={geo.w} height={geo.h}>
+                    <path
+                      data-beam={node.side}
+                      data-id={beam.id}
+                      d={beam.d}
+                      pathLength={1}
+                      fill="none"
+                      stroke="white"
+                      strokeWidth={8}
+                      strokeDasharray={1}
+                    />
+                  </mask>
+                  <g mask={`url(#${uid}-m${i})`}>
+                    <path
+                      d={beam.d}
+                      fill="none"
+                      stroke="currentColor"
+                      strokeLinecap="round"
+                      strokeDasharray={status === "down" ? "2 9" : "1 7"}
+                      strokeWidth={1.75}
+                      className="[stroke-opacity:0.35]"
+                    />
+                    <path
+                      d={beam.d}
+                      fill="none"
+                      stroke="currentColor"
+                      strokeLinecap="round"
+                      strokeWidth={2}
+                      className={cn(
+                        "transition-opacity duration-500",
+                        SOFT,
+                        lit && status !== "down" ? "opacity-70" : "opacity-0",
+                      )}
+                    />
+                  </g>
+                  <circle data-dot={beam.id} cx={beam.dot.x} cy={beam.dot.y} r={3.5} className="fill-card" stroke="currentColor" strokeWidth={1.5} strokeOpacity={0.55} />
+                  {moving && status !== "down" && (
+                    <g data-packets={beam.id}>
+                      {[0, 1].map((k) => {
+                        const begin = `${-(offset + (k * base) / 2).toFixed(2)}s`;
+                        return (
+                          <g key={k} fill="currentColor">
+                            <circle r={7} opacity={0.3} filter={`url(#${uid}-halo)`}>
+                              <animateMotion dur={`${dur}s`} begin={begin} repeatCount="indefinite" path={beam.d} calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines="0.45 0 0.55 1" />
+                              <animate attributeName="opacity" values="0;0.3;0.3;0" keyTimes="0;0.15;0.85;1" dur={`${dur}s`} begin={begin} repeatCount="indefinite" />
+                            </circle>
+                            <circle r={2.4} filter={`url(#${uid}-soft)`}>
+                              <animateMotion dur={`${dur}s`} begin={begin} repeatCount="indefinite" path={beam.d} calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines="0.45 0 0.55 1" />
+                              <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur={`${dur}s`} begin={begin} repeatCount="indefinite" />
+                            </circle>
+                          </g>
+                        );
+                      })}
+                    </g>
+                  )}
+                </g>
+              );
+            })}
+          </svg>
+        )}
+
+        <div className="relative z-10 grid grid-cols-1 items-center gap-y-12 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:gap-x-10 md:gap-x-16 lg:gap-x-28">
+          {list(sources, "Sources")}
+
+          <div className="flex flex-col items-center gap-2 text-center sm:w-40">
+            <div ref={hubRef} data-hub className="relative">
+              <span
+                aria-hidden
+                data-ring
+                className="pointer-events-none absolute inset-0 rounded-[1.5rem] bg-primary/30 opacity-0 blur-md"
+              />
+              {moving && (
+                <span
+                  aria-hidden
+                  className="absolute inset-0 animate-ping rounded-[1.5rem] bg-primary/25 blur-sm [animation-duration:3.2s] motion-reduce:animate-none"
                 />
-
-                {/* Header — Curved left border on all screens + Style 2 animated orb divider */}
-                <div className="relative z-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 sm:gap-4 pb-5 sm:pb-6">
-                    <div className="space-y-1.5 border-l-[3px] border-primary rounded-l-2xl pl-4 py-0.5">
-                        <h2 className="text-lg sm:text-xl md:text-2xl font-bold tracking-tight text-foreground">
-                            {headerTitle}
-                        </h2>
-                        <p className="text-[10px] sm:text-[11px] font-mono font-semibold tracking-widest text-muted-foreground min-h-[2.6em] sm:min-h-0 flex items-center">
-                            {activeNode
-                                ? `INSPECTING · ${activeNode.title.toUpperCase()} — ${activeNode.badgeText}`
-                                : headerSubtitle}
-                        </p>
-                    </div>
-
-                    <div className="flex items-center justify-between w-full sm:w-auto sm:justify-end gap-2">
-                        <div className="px-3 py-1 rounded-full text-[11px] sm:text-xs font-mono font-semibold bg-primary/10 text-primary border border-primary/25 flex items-center gap-1.5">
-                            <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-                            <span>{statusBadge}</span>
-                        </div>
-                        <div className="px-3 py-1 rounded-full text-[11px] sm:text-xs font-mono font-semibold bg-muted/60 text-muted-foreground border border-border/60 flex items-center gap-1.5">
-                            <Wifi className="w-3.5 h-3.5 text-primary" />
-                            <span>{bandwidthBadge}</span>
-                        </div>
-                    </div>
-
-                    {/* Animated Pulse-Node Divider (Style 2: Left-to-right gradient with gliding glowing orb) */}
-                    <div aria-hidden className="absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-primary/50 via-border/60 to-transparent">
-                        <span
-                            className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-primary shadow-[0_0_10px_var(--primary)]"
-                            style={animated ? { animation: "pulse-line-orb 3.6s ease-in-out infinite" } : undefined}
-                        />
-                    </div>
-                </div>
-
-                {/* ALL DEVICES: 3-Column Clean Pipeline + Ripple Core + Curved Bezier Energy Pulses */}
-                <div ref={canvasRef} className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-4 md:gap-6 relative w-full min-h-[340px] sm:min-h-[420px] md:min-h-[470px] my-4">
-                    {/* Smooth Cubic Bezier Energy Pulses */}
-                    <svg
-                        className="absolute inset-0 w-full h-full pointer-events-none z-0"
-                    >
-                        {nodes.map((node, i) => {
-                            const d = measuredPaths[node.id];
-                            if (!d) return null;
-                            const isActive = activeNodeId === node.id;
-                            const isDimmed = activeNodeId !== null && !isActive;
-                            return (
-                                <g key={node.id}>
-                                    <path
-                                        d={d}
-                                        fill="none"
-                                        stroke={node.strokeColor}
-                                        strokeWidth={isActive ? 2.5 : 1.5}
-                                        strokeOpacity={isDimmed ? 0.08 : isActive ? 0.55 : 0.2}
-                                        className="transition-all duration-300"
-                                    />
-                                    {animated && !isDimmed && (
-                                        <path
-                                            d={d}
-                                            fill="none"
-                                            stroke={node.strokeColor}
-                                            strokeWidth={isActive ? 3.5 : 2.5}
-                                            strokeLinecap="round"
-                                            strokeDasharray="24 156"
-                                            strokeOpacity={isActive ? 1 : 0.75}
-                                            style={{
-                                                animation: `pulse-beam ${isActive ? "1.2s" : `${2.2 + i * 0.25}s`} linear infinite`,
-                                            }}
-                                        />
-                                    )}
-                                </g>
-                            );
-                        })}
-                    </svg>
-
-                    {/* Left Column Services */}
-                    <div className="relative z-10 flex flex-col justify-center gap-12 sm:gap-14 md:gap-16 pl-1 sm:pl-2 lg:pl-6 md:max-w-[260px]">
-                        {leftNodes.map((node) => {
-                            const isActive = activeNodeId === node.id;
-                            const isDimmed = activeNodeId !== null && !isActive;
-                            return (
-                                <button
-                                    key={node.id}
-                                    ref={(el) => {
-                                        nodeRefs.current[node.id] = el;
-                                    }}
-                                    type="button"
-                                    title={`${node.title} — ${node.subtitle}`}
-                                    aria-label={node.title}
-                                    onMouseEnter={() => interactive && setHoveredNodeId(node.id)}
-                                    onMouseLeave={() => interactive && setHoveredNodeId(null)}
-                                    onClick={() =>
-                                        interactive &&
-                                        setSelectedNodeId((prev) => (prev === node.id ? null : node.id))
-                                    }
-                                    className={cn(
-                                        "w-fit md:w-full rounded-2xl border bg-background/85 backdrop-blur-xl p-2 sm:p-2.5 md:p-3.5 text-left transition-all duration-300 flex items-center gap-3 cursor-pointer hover:translate-x-1",
-                                        getNodeBorderStyle(node.color, isActive),
-                                        isDimmed && "opacity-45"
-                                    )}
-                                >
-                                    <div className="p-2 md:p-2.5 rounded-xl bg-muted/60 border border-border/50 shrink-0">
-                                        {node.icon}
-                                    </div>
-                                    <div className="hidden md:block min-w-0 flex-1 space-y-0.5">
-                                        <div className="flex items-center justify-between gap-2">
-                                            <h3 className="text-xs lg:text-sm font-semibold text-foreground truncate">
-                                                {node.title}
-                                            </h3>
-                                            <span
-                                                className={cn(
-                                                    "px-1.5 py-0.5 rounded-full text-[8px] font-mono font-semibold border uppercase shrink-0",
-                                                    getBadgeStyle(node.badgeVariant)
-                                                )}
-                                            >
-                                                {node.badgeText}
-                                            </span>
-                                        </div>
-                                        <p className="text-[9px] lg:text-[10px] font-mono font-medium text-muted-foreground truncate">
-                                            {node.subtitle}
-                                        </p>
-                                    </div>
-                                </button>
-                            );
-                        })}
-                    </div>
-
-                    {/* Center Pulse Core Hub */}
-                    <div className="relative z-20 flex flex-col items-center justify-center px-1 sm:px-3 md:px-4">
-                        <div ref={hubRef} className="relative flex items-center justify-center">
-                            {animated && (
-                                <>
-                                    <span
-                                        className="absolute w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full border border-primary/40 pointer-events-none"
-                                        style={{ animation: "pulse-ripple 3s ease-out infinite" }}
-                                    />
-                                    <span
-                                        className="absolute w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full border border-primary/40 pointer-events-none"
-                                        style={{ animation: "pulse-ripple 3s ease-out 1.5s infinite" }}
-                                    />
-                                </>
-                            )}
-                            <div className="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 lg:w-28 lg:h-28 rounded-2xl sm:rounded-3xl bg-background/95 border-2 border-primary/50 flex flex-col items-center justify-center p-2 md:p-3 backdrop-blur-xl transition-all duration-300">
-                                <div className="p-1.5 sm:p-2 md:p-2.5 rounded-xl md:rounded-2xl border border-primary/30 bg-primary/10 text-primary">
-                                    <Zap className="w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6" />
-                                </div>
-                            </div>
-                        </div>
-
-                        <div className="text-center mt-2 md:mt-3 space-y-0.5">
-                            <h4 className="text-[10px] sm:text-[11px] lg:text-xs font-bold tracking-wider uppercase text-primary">
-                                {centerTitle}
-                            </h4>
-                            <p className="text-[8px] sm:text-[9px] lg:text-[10px] font-mono font-semibold text-muted-foreground">
-                                {centerSubtitle}
-                            </p>
-                        </div>
-                    </div>
-
-                    {/* Right Column Services */}
-                    <div className="relative z-10 flex flex-col items-end justify-center gap-5 sm:gap-6 pr-1 sm:pr-2 lg:pr-6 md:max-w-[260px] justify-self-end w-full">
-                        {rightNodes.map((node) => {
-                            const isActive = activeNodeId === node.id;
-                            const isDimmed = activeNodeId !== null && !isActive;
-                            return (
-                                <button
-                                    key={node.id}
-                                    ref={(el) => {
-                                        nodeRefs.current[node.id] = el;
-                                    }}
-                                    type="button"
-                                    title={`${node.title} — ${node.subtitle}`}
-                                    aria-label={node.title}
-                                    onMouseEnter={() => interactive && setHoveredNodeId(node.id)}
-                                    onMouseLeave={() => interactive && setHoveredNodeId(null)}
-                                    onClick={() =>
-                                        interactive &&
-                                        setSelectedNodeId((prev) => (prev === node.id ? null : node.id))
-                                    }
-                                    className={cn(
-                                        "w-fit md:w-full rounded-2xl border bg-background/85 backdrop-blur-xl p-2 sm:p-2.5 md:p-3.5 text-left transition-all duration-300 flex items-center gap-3 cursor-pointer hover:-translate-x-1",
-                                        getNodeBorderStyle(node.color, isActive),
-                                        isDimmed && "opacity-45"
-                                    )}
-                                >
-                                    <div className="p-2 md:p-2.5 rounded-xl bg-muted/60 border border-border/50 shrink-0">
-                                        {node.icon}
-                                    </div>
-                                    <div className="hidden md:block min-w-0 flex-1 space-y-0.5">
-                                        <div className="flex items-center justify-between gap-2">
-                                            <h3 className="text-xs lg:text-sm font-semibold text-foreground truncate">
-                                                {node.title}
-                                            </h3>
-                                            <span
-                                                className={cn(
-                                                    "px-1.5 py-0.5 rounded-full text-[8px] font-mono font-semibold border uppercase shrink-0",
-                                                    getBadgeStyle(node.badgeVariant)
-                                                )}
-                                            >
-                                                {node.badgeText}
-                                            </span>
-                                        </div>
-                                        <p className="text-[9px] lg:text-[10px] font-mono font-medium text-muted-foreground truncate">
-                                            {node.subtitle}
-                                        </p>
-                                    </div>
-                                </button>
-                            );
-                        })}
-                    </div>
-                </div>
-
-                {/* Bottom Telemetry Metrics */}
-                <div className="relative z-10 pt-4 sm:pt-6 border-t border-border/40 grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center sm:justify-between gap-2 sm:gap-3">
-                    {metrics.map((metric, idx) => (
-                        <div
-                            key={metric.id}
-                            className={cn(
-                                "px-3 sm:px-4 py-1.5 sm:py-2 rounded-2xl border border-border/60 bg-background/70 backdrop-blur-md flex items-center gap-2 text-xs hover:border-border cursor-pointer transition-all hover:scale-[1.02]",
-                                idx === metrics.length - 1 && metrics.length % 2 === 1 && "col-span-2 sm:col-span-1"
-                            )}
-                        >
-                            <div className="p-1 rounded-md bg-muted/80 border border-border/50">
-                                {metric.icon}
-                            </div>
-                            <div className="flex flex-col">
-                                <span className="text-[8px] sm:text-[9px] font-mono font-semibold text-muted-foreground tracking-wider">
-                                    {metric.label}
-                                </span>
-                                <span className={cn("text-[11px] sm:text-xs font-mono font-semibold", metric.color)}>
-                                    {metric.value}
-                                </span>
-                            </div>
-                        </div>
-                    ))}
-                </div>
+              )}
+              <div className="relative grid size-16 place-items-center rounded-[1.5rem] bg-primary text-primary-foreground shadow-[0_24px_48px_-24px_rgb(0_0_0/0.28)] sm:size-24 lg:size-28">
+                <HubIcon className="size-7 sm:size-9 lg:size-10" />
+              </div>
             </div>
-        );
+            <div ref={captionRef} data-cap className="max-w-48 min-w-0">
+              <p className="truncate text-sm font-medium text-foreground sm:text-base">{hub.name}</p>
+              <p className="truncate text-xs text-muted-foreground sm:text-sm">
+                {active ? [active.name, active.detail].filter(Boolean).join(" · ") : hub.detail}
+              </p>
+            </div>
+          </div>
+
+          {list(targets, "Destinations")}
+        </div>
+      </div>
+    </section>
+  );
 }
 
 export default InfrastructureTopology;

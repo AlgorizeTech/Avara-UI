@@ -1,43 +1,29 @@
 import type { PageVariants } from "./types";
 
 /**
- * Infrastructure topology: 2 looks of one registry item
- * (`infrastructure-topology`), chosen with the `variant` prop. Claims come from
+ * Infrastructure topology: one look, no variants. Claims come from
  * src/app/docs/[framework]/infrastructure-topology/page.mdx.
  */
 export const infrastructureTopology: PageVariants = {
   slug: "infrastructure-topology",
   intro:
-    "An animated infrastructure diagram: services around a central router core, with live data flowing along connected pipelines and telemetry badges.",
+    "A service map: sources and destinations joined to a central gateway by soft animated beams, with a metric switch and per-service status.",
   gotchas: [
-    "Both are looks of the one `infrastructure-topology` item: install it once and set `variant` (`orbit` or `pulse`) from the index.",
+    "There is no `variant` prop. Change the services with `nodes`, the tabs with `metrics` and the centre with `hub`.",
   ],
   variants: [
     {
-      id: "orbit",
-      label: "Orbital mesh",
-      summary: "Glassmorphic mesh with curved Bezier pipelines, travelling packet orbs and counter-rotating core rings. The default.",
-      bestFor: ["a showpiece network or microservices diagram"],
-      avoidIf: ["you want a flat, grid-like pipeline layout"],
-      traits: ["curved pipelines", "travelling packets", "rotating core rings", "default look"],
+      id: "service-map",
+      label: "Service map",
+      summary: "Sources on the left, destinations on the right, one gateway between them, with a Traffic, Latency and Errors switch.",
+      bestFor: ["an architecture overview", "a status page", "an integration hub"],
+      avoidIf: ["you need a diagram you position yourself"],
+      traits: ["animated beams", "metric tabs", "status per service", "route highlight"],
       item: "infrastructure-topology",
       demo: "infrastructure-topology",
-      example: "Orbital Mesh",
-      props: { variant: "orbit" },
-      setProps: { variant: "orbit" },
-    },
-    {
-      id: "pulse",
-      label: "Pulse pipeline",
-      summary: "Clean ambient surface with a 3-column pipeline layout, expanding core ripples and energy-beam pulses.",
-      bestFor: ["a tidy request-flow diagram that reads left to right"],
-      avoidIf: ["you want curved orbital paths"],
-      traits: ["3-column layout", "core ripple waves", "energy beams"],
-      item: "infrastructure-topology",
-      demo: "infrastructure-topology",
-      example: "Pulse Pipeline",
-      props: { variant: "pulse" },
-      setProps: { variant: "pulse" },
+      example: "Service map",
+      props: {},
+      setProps: {},
     },
   ],
 };

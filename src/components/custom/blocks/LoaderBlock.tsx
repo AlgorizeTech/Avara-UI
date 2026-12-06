@@ -1,12 +1,13 @@
 "use client";
 
+import * as React from "react";
 import { cn } from "@/lib/utils";
+import { useInView } from "@/lib/animate";
+import { CheckIcon } from "@/components/custom/ui/animated-icons";
 import { getThemeColor } from "./loader-theme";
 
-// ==========================================
-// DYNAMIC THEME ENGINE
-// ==========================================
 export type LoaderColor =
+  | "primary"
   | "indigo"
   | "rose"
   | "emerald"
@@ -16,29 +17,85 @@ export type LoaderColor =
   | string;
 export type LoaderVariant =
   | "spinner"
+  | "orbit"
+  | "ring"
   | "dots"
   | "pulse"
-  | "ring"
   | "bar"
-  | "orbit";
+  | "shimmer"
+  | "steps";
 export type LoaderSize = "sm" | "md" | "lg" | "xl";
 export type LoaderDirection = "single" | "dual";
 
-// ==========================================
-// PROPS & MAIN COMPONENT
-// ==========================================
 export interface LoaderBlockProps {
+  /** The look. `ring` is an alias of `orbit`. */
   variant?: LoaderVariant;
   size?: LoaderSize;
+  /** A theme key (`primary`, `indigo`, ...) or any `#hex`. */
   color?: LoaderColor;
+  /** Inner ring colour of `orbit`. */
   secondaryColor?: LoaderColor;
+  /** `dual` spins the inner ring of `orbit` the other way. */
   direction?: LoaderDirection;
+  /** A caption under the loader. For `shimmer` it is the shimmering label. */
   text?: string;
-  /** Vertical padding for top and bottom (default: "py-5" / 20px). Accepts Tailwind class (e.g. "py-2", "py-8") or numeric/pixel value. */
+  /** The list for `steps`. */
+  steps?: string[];
+  /** Active step of `steps`, 0-based. A value equal to `steps.length` marks all done. Leave it out to play through the list on a loop. */
+  step?: number;
+  /** Screen reader label when there is no `text`. */
+  label?: string;
+  /** Vertical padding: a Tailwind class (`"py-8"`), a number of px, or a CSS length. */
   py?: string | number;
   className?: string;
   style?: React.CSSProperties;
 }
+
+/**
+ * All motion is plain CSS keyframes (no animation library). Animations sit
+ * inside `no-preference`, so under reduced motion each loader shows its resting
+ * state and the text still says that something is loading.
+ */
+const LOADER_CSS = `
+@keyframes ld-in { from { opacity: 0; transform: translateY(8px); filter: blur(10px); } }
+@keyframes ld-spin { to { transform: rotate(360deg); } }
+@keyframes ld-dash { 0%, 100% { stroke-dasharray: 14 86; } 50% { stroke-dasharray: 42 58; } }
+@keyframes ld-dot { 0%, 70%, 100% { opacity: 0.25; transform: translateY(0) scale(0.7); filter: blur(1.5px); } 35% { opacity: 1; transform: translateY(-30%) scale(1); filter: blur(0); } }
+@keyframes ld-wave { 0%, 100% { opacity: 0.35; transform: scaleY(0.28); filter: blur(1px); } 45% { opacity: 1; transform: scaleY(1); filter: blur(0); } }
+@keyframes ld-core { 0%, 100% { transform: scale(0.88); } 50% { transform: scale(1.08); } }
+@keyframes ld-bar { from { transform: translateX(-110%); } to { transform: translateX(260%); } }
+@keyframes ld-sheen { from { background-position: 120% 0; } to { background-position: -20% 0; } }
+
+.ld-g { transform-box: fill-box; transform-origin: center; }
+.ld-wave { transform: scaleY(0.6); }
+.ld-sheen { background-size: 260% 100%; background-position: 50% 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .ld-in { animation: ld-in 0.4s cubic-bezier(0.215, 0.61, 0.355, 1) backwards; animation-delay: var(--ld-delay, 0s); }
+  .ld-spin { animation: ld-spin var(--ld-t, 1.1s) linear infinite; }
+  .ld-rev { animation-direction: reverse; }
+  .ld-dash { animation: ld-dash 1.8s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+  .ld-dot { animation: ld-dot 1.4s cubic-bezier(0.45, 0, 0.55, 1) infinite; animation-delay: calc(var(--i, 0) * 0.17s); }
+  .ld-wave { animation: ld-wave 1.4s cubic-bezier(0.45, 0, 0.55, 1) infinite; animation-delay: calc(var(--i, 0) * 0.14s); }
+  .ld-core { animation: ld-core 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+  .ld-bar { animation: ld-bar 1.9s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+  .ld-sheen { animation: ld-sheen 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+}
+`;
+
+const SOFT = "ease-[cubic-bezier(0.22,1,0.36,1)]";
+const WELL = "bg-[#F7F7F6] dark:bg-background/50";
+const TRAY =
+  "rounded-[1.75rem] bg-card ring-1 ring-[#F7F7F6] dark:ring-border/60 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]";
+
+/** Per size: glyph box, bar track, caption and steps text, steps width. */
+const SIZES = {
+  sm: { glyph: "size-4", dot: "size-1", bar: "h-1 max-w-[8rem]", text: "text-xs", steps: "max-w-[15rem]" },
+  md: { glyph: "size-7", dot: "size-1.5", bar: "h-1.5 max-w-[12rem]", text: "text-xs sm:text-sm", steps: "max-w-xs" },
+  lg: { glyph: "size-10", dot: "size-2", bar: "h-2 max-w-[16rem]", text: "text-sm sm:text-base", steps: "max-w-sm" },
+  xl: { glyph: "size-14", dot: "size-2.5", bar: "h-2.5 max-w-[22rem]", text: "text-base sm:text-lg", steps: "max-w-md" },
+} as const;
+
+const DEFAULT_STEPS = ["Reading your files", "Planning the changes", "Writing the code", "Running checks"];
 
 export function LoaderBlock({
   variant = "spinner",
@@ -47,294 +104,288 @@ export function LoaderBlock({
   secondaryColor,
   direction = "single",
   text,
+  steps = DEFAULT_STEPS,
+  step,
+  label,
   py,
   className,
   style,
 }: LoaderBlockProps) {
-  const themeColor = getThemeColor(color);
-  const secondaryThemeColor = secondaryColor
-    ? getThemeColor(secondaryColor)
-    : color === "emerald"
-    ? "#6366f1"
-    : "#10b981";
+  const accent = getThemeColor(color);
+  const accent2 = getThemeColor(secondaryColor ?? (color === "emerald" ? "indigo" : "emerald"));
+  const s = SIZES[size];
 
-  const pyClass =
-    typeof py === "string" && !py.endsWith("px") && !py.endsWith("rem") && !py.endsWith("em")
-      ? py
-      : undefined;
-
-  const pyInlineStyle =
+  const padClass = typeof py === "string" && /^[a-z]/.test(py) ? py : "py-5";
+  const padStyle: React.CSSProperties | undefined =
     typeof py === "number"
-      ? { paddingTop: `${py}px`, paddingBottom: `${py}px` }
-      : typeof py === "string" && (py.endsWith("px") || py.endsWith("rem") || py.endsWith("em"))
       ? { paddingTop: py, paddingBottom: py }
-      : undefined;
+      : typeof py === "string" && !/^[a-z]/.test(py)
+        ? { paddingTop: py, paddingBottom: py }
+        : undefined;
 
-  const sizeClasses = {
-    sm: "w-4 h-4",
-    md: "w-8 h-8",
-    lg: "w-12 h-12",
-    xl: "w-16 h-16",
-  };
-
-  const orbitSizeClasses = {
-    sm: "w-5 h-5",
-    md: "w-10 h-10",
-    lg: "w-14 h-14",
-    xl: "w-20 h-20",
-  };
-
-  const barSizeClasses = {
-    sm: "w-16 h-1",
-    md: "w-32 h-1.5",
-    lg: "w-48 h-2",
-    xl: "w-64 h-3",
-  };
-
-  const textClasses = {
-    sm: "text-xs",
-    md: "text-sm",
-    lg: "text-base",
-    xl: "text-lg",
-  };
-
-  const currentSize =
-    variant === "bar"
-      ? barSizeClasses[size]
-      : variant === "orbit" || variant === "ring"
-      ? orbitSizeClasses[size]
-      : sizeClasses[size];
+  const isShimmer = variant === "shimmer";
+  const isSteps = variant === "steps";
+  const caption = isShimmer ? undefined : text;
 
   return (
     <div
-      style={{ ...pyInlineStyle, ...style }}
-      className={cn(
-        "flex flex-col items-center justify-center gap-3 py-5",
-        pyClass,
-        className,
-      )}
+      role="status"
+      aria-live="polite"
+      style={{ "--ld-c": accent, "--ld-c2": accent2, ...padStyle, ...style } as React.CSSProperties}
+      className={cn("flex w-full flex-col items-center justify-center gap-3", padClass, className)}
     >
-      {/* Premium Custom Keyframes */}
-      <style>{`
-        @keyframes wave {
-          0%, 60%, 100% { transform: translateY(0) scale(1); opacity: 0.6; }
-          30% { transform: translateY(-4px) scale(1.2); opacity: 1; }
-        }
-        @keyframes indeterminate {
-          0% { transform: translateX(-100%); }
-          100% { transform: translateX(200%); }
-        }
-        @keyframes spin-slow {
-          0% { transform: rotate(0deg); }
-          100% { transform: rotate(360deg); }
-        }
-        @keyframes spin-reverse {
-          0% { transform: rotate(360deg); }
-          100% { transform: rotate(0deg); }
-        }
-        @keyframes spin-fast {
-          0% { transform: rotate(0deg); }
-          100% { transform: rotate(360deg); }
-        }
-        .animate-wave { animation: wave 1.2s ease-in-out infinite; }
-        .animate-indet { animation: indeterminate 1.5s infinite linear; }
-        .animate-spin-slow { animation: spin-slow 3s linear infinite; }
-        .animate-spin-reverse { animation: spin-reverse 0.85s linear infinite; }
-        .animate-spin-fast { animation: spin-fast 0.85s linear infinite; }
-      `}</style>
+      <style>{LOADER_CSS}</style>
 
-      <div
-        className={cn(
-          "relative flex items-center justify-center",
-          (variant === "orbit" || variant === "ring") &&
-            "aspect-square rounded-full shrink-0",
-          currentSize,
-        )}
-      >
-        {variant === "spinner" && <Spinner color={themeColor} />}
-        {variant === "dots" && <Dots color={themeColor} />}
-        {variant === "pulse" && <Pulse color={themeColor} />}
-        {(variant === "orbit" || variant === "ring") && (
-          <OrbitRing
-            color={themeColor}
-            secondaryColor={secondaryThemeColor}
-            direction={direction}
-          />
-        )}
-        {variant === "bar" && <Bar color={themeColor} />}
-      </div>
+      {variant === "spinner" && <Spinner glyph={s.glyph} />}
+      {(variant === "orbit" || variant === "ring") && <Orbit glyph={s.glyph} dual={direction === "dual"} />}
+      {variant === "dots" && <Dots dot={s.dot} />}
+      {variant === "pulse" && <Pulse glyph={s.glyph} />}
+      {variant === "bar" && <Bar track={s.bar} />}
+      {isShimmer && <Shimmer text={text ?? "Thinking"} textClass={s.text} />}
+      {isSteps && <Steps steps={steps} step={step} width={s.steps} textClass={s.text} />}
 
-      {text && (
+      {caption && (
         <span
-          className={cn(
-            "font-medium text-muted-foreground animate-pulse",
-            textClasses[size],
-          )}
+          style={{ "--ld-delay": "0.12s" } as React.CSSProperties}
+          className={cn("ld-in max-w-full px-4 text-center font-medium text-muted-foreground", s.text)}
         >
-          {text}
+          {caption}
         </span>
       )}
+      {!isSteps && !caption && !isShimmer && <span className="sr-only">{label ?? "Loading"}</span>}
     </div>
   );
 }
 
-// ==========================================
-// VARIANTS
-// ==========================================
-function Spinner({ color }: { color: string }) {
+/** A soft ring: the arc breathes in length while it turns, with a blurred twin for the glow. */
+function Arc({ r, dash, className }: { r: number; dash?: boolean; className?: string }) {
   return (
-    <svg
-      className="animate-spin w-full h-full"
-      viewBox="0 0 24 24"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden className={cn("size-full", className)}>
+      <circle cx="12" cy="12" r={r} stroke="currentColor" strokeWidth="2.5" opacity="0.14" />
       <circle
-        className="opacity-25"
         cx="12"
         cy="12"
-        r="10"
-        stroke={color}
-        strokeWidth="4"
+        r={r}
+        pathLength={100}
+        stroke="currentColor"
+        strokeWidth="2.5"
         strokeLinecap="round"
-      />
-      <path
-        className="opacity-100"
-        fill={color}
-        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+        strokeDasharray="28 72"
+        className={cn("ld-g", dash && "ld-dash")}
       />
     </svg>
   );
 }
 
-function Dots({ color }: { color: string }) {
+function Spinner({ glyph }: { glyph: string }) {
   return (
-    <div className="flex items-center justify-center gap-1.5 w-full h-full">
-      <div
-        className="w-[25%] h-[25%] rounded-full animate-wave"
-        style={{ backgroundColor: color, animationDelay: "0s" }}
-      />
-      <div
-        className="w-[25%] h-[25%] rounded-full animate-wave"
-        style={{ backgroundColor: color, animationDelay: "0.15s" }}
-      />
-      <div
-        className="w-[25%] h-[25%] rounded-full animate-wave"
-        style={{ backgroundColor: color, animationDelay: "0.3s" }}
-      />
+    <div className={cn("ld-in relative shrink-0 text-[var(--ld-c)]", glyph)}>
+      <div className="ld-spin absolute inset-0 blur-[3px] opacity-60" style={{ "--ld-t": "1.1s" } as React.CSSProperties}>
+        <Arc r={9} dash />
+      </div>
+      <div className="ld-spin absolute inset-0" style={{ "--ld-t": "1.1s" } as React.CSSProperties}>
+        <Arc r={9} dash />
+      </div>
     </div>
   );
 }
 
-function Pulse({ color }: { color: string }) {
+function OrbitSvg({ dual }: { dual: boolean }) {
   return (
-    <div className="relative w-full h-full flex items-center justify-center">
-      <div
-        className="absolute w-full h-full rounded-full animate-ping opacity-75"
-        style={{ backgroundColor: color }}
-      />
-      <div
-        className="relative w-[50%] h-[50%] rounded-full"
-        style={{ backgroundColor: color }}
-      />
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden className="size-full overflow-visible">
+      <circle cx="12" cy="12" r="10" stroke="var(--ld-c)" strokeWidth="2" opacity="0.14" />
+      <circle cx="12" cy="12" r="6.5" stroke="var(--ld-c2)" strokeWidth="2" opacity="0.14" />
+      <g className="ld-g ld-spin" style={{ "--ld-t": "1.6s" } as React.CSSProperties}>
+        <circle cx="12" cy="12" r="10" pathLength={100} stroke="var(--ld-c)" strokeWidth="2" strokeLinecap="round" strokeDasharray="30 70" />
+      </g>
+      <g className={cn("ld-g ld-spin", dual && "ld-rev")} style={{ "--ld-t": "1.1s" } as React.CSSProperties}>
+        <circle cx="12" cy="12" r="6.5" pathLength={100} stroke="var(--ld-c2)" strokeWidth="2" strokeLinecap="round" strokeDasharray="26 74" />
+      </g>
+      <circle cx="12" cy="12" r="2.4" fill="var(--ld-c)" className="ld-g ld-core" />
+    </svg>
+  );
+}
+
+function Orbit({ glyph, dual }: { glyph: string; dual: boolean }) {
+  return (
+    <div className={cn("ld-in relative shrink-0", glyph)}>
+      <div className="absolute inset-0 blur-[4px] opacity-60">
+        <OrbitSvg dual={dual} />
+      </div>
+      <div className="absolute inset-0">
+        <OrbitSvg dual={dual} />
+      </div>
     </div>
   );
 }
 
-function OrbitRing({
-  color,
-  secondaryColor,
-  direction = "single",
+function Dots({ dot }: { dot: string }) {
+  return (
+    <div className="ld-in flex items-center gap-1.5" aria-hidden>
+      {[0, 1, 2].map((i) => (
+        <span
+          key={i}
+          style={{ "--i": i } as React.CSSProperties}
+          className={cn("ld-dot rounded-full bg-[var(--ld-c)]", dot)}
+        />
+      ))}
+    </div>
+  );
+}
+
+function Waves() {
+  return (
+    <div className="flex size-full items-center justify-between">
+      {[0, 1, 2, 3, 4].map((i) => (
+        <span
+          key={i}
+          style={{ "--i": i } as React.CSSProperties}
+          className="ld-wave h-full w-[11%] rounded-full bg-[var(--ld-c)]"
+        />
+      ))}
+    </div>
+  );
+}
+
+/** Five soft bars rising and falling in a travelling wave, with a blurred twin for the glow. */
+function Pulse({ glyph }: { glyph: string }) {
+  return (
+    <div className={cn("ld-in relative shrink-0", glyph)} aria-hidden>
+      <div className="absolute inset-0 opacity-50 blur-[5px]">
+        <Waves />
+      </div>
+      <div className="absolute inset-0">
+        <Waves />
+      </div>
+    </div>
+  );
+}
+
+function Bar({ track }: { track: string }) {
+  return (
+    <div className={cn("ld-in relative w-full overflow-hidden rounded-full", WELL, track)} aria-hidden>
+      <span className="ld-bar absolute inset-y-0 left-0 w-2/5 rounded-full bg-[var(--ld-c)]" />
+      <span className="ld-bar absolute inset-y-0 left-0 w-2/5 rounded-full bg-[var(--ld-c)] opacity-50 blur-[3px]" />
+    </div>
+  );
+}
+
+function Shimmer({ text, textClass }: { text: string; textClass: string }) {
+  return (
+    <span
+      className={cn("ld-in ld-sheen max-w-full px-4 text-center font-medium text-muted-foreground", textClass)}
+      style={{
+        backgroundImage:
+          "linear-gradient(100deg, var(--muted-foreground) 38%, var(--ld-c) 50%, var(--muted-foreground) 62%)",
+        WebkitBackgroundClip: "text",
+        backgroundClip: "text",
+        WebkitTextFillColor: "transparent",
+      }}
+    >
+      {text}
+    </span>
+  );
+}
+
+/** A tray of steps. One well-coloured pill slides to the active row; finished rows get a check. */
+function Steps({
+  steps,
+  step,
+  width,
+  textClass,
 }: {
-  color: string;
-  secondaryColor: string;
-  direction?: LoaderDirection;
+  steps: string[];
+  step?: number;
+  width: string;
+  textClass: string;
 }) {
-  const isDual = direction === "dual";
+  const rootRef = React.useRef<HTMLDivElement>(null);
+  const listRef = React.useRef<HTMLOListElement>(null);
+  const rows = React.useRef<(HTMLLIElement | null)[]>([]);
+  const inView = useInView(rootRef);
+  const [auto, setAuto] = React.useState(0);
+  const [pill, setPill] = React.useState<{ top: number; height: number } | null>(null);
+
+  const controlled = step !== undefined;
+  const active = controlled ? step : auto;
+
+  // Play through the list on a loop until the caller drives it, only while on screen.
+  React.useEffect(() => {
+    if (controlled || !inView) return;
+    const timer = window.setInterval(() => setAuto((i) => (i >= steps.length ? 0 : i + 1)), 2200);
+    return () => window.clearInterval(timer);
+  }, [controlled, inView, steps.length]);
+
+  React.useLayoutEffect(() => {
+    const measure = () => {
+      const row = rows.current[active];
+      setPill(row ? { top: row.offsetTop, height: row.offsetHeight } : null);
+    };
+    measure();
+    const list = listRef.current;
+    if (!list || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(list);
+    return () => observer.disconnect();
+  }, [active, steps]);
+
+  const current = steps[active];
 
   return (
-    <div className="relative w-full h-full aspect-square rounded-full flex items-center justify-center shrink-0">
-      {/* Outer Orbit: Full Faint Track & Rounded Active Arc */}
-      <svg
-        className="animate-spin absolute inset-0 w-full h-full aspect-square overflow-visible"
-        viewBox="0 0 48 48"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <circle
-          cx="24"
-          cy="24"
-          r="21"
-          stroke={color}
-          strokeWidth="3.2"
-          className="opacity-25"
+    <div ref={rootRef} className={cn("ld-in w-full p-2", TRAY, width)}>
+      <span className="sr-only">{current ?? "Done"}</span>
+      <ol ref={listRef} className="relative">
+        <span
+          aria-hidden
+          className={cn(
+            "pointer-events-none absolute inset-x-0 rounded-2xl transition-[top,height,opacity] duration-700 motion-reduce:transition-none",
+            SOFT,
+            WELL,
+          )}
+          style={{ top: pill?.top ?? 0, height: pill?.height ?? 0, opacity: pill ? 1 : 0 }}
         />
-        <circle
-          cx="24"
-          cy="24"
-          r="21"
-          stroke={color}
-          strokeWidth="3.2"
-          strokeDasharray="34 98"
-          strokeLinecap="round"
-        />
-      </svg>
-
-      {/* Inner Orbit: Full Faint Track & Rounded Arc (Single: same direction, Dual: counter-spin) */}
-      <svg
-        className={cn(
-          "absolute inset-0 w-full h-full aspect-square overflow-visible",
-          isDual ? "animate-spin-reverse" : "animate-spin-fast",
-        )}
-        viewBox="0 0 48 48"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <circle
-          cx="24"
-          cy="24"
-          r="13"
-          stroke={secondaryColor}
-          strokeWidth="2.6"
-          className="opacity-35"
-        />
-        <circle
-          cx="24"
-          cy="24"
-          r="13"
-          stroke={secondaryColor}
-          strokeWidth="2.6"
-          strokeDasharray="25 57"
-          strokeLinecap="round"
-        />
-      </svg>
-
-      {/* Core Center: Mathematically Perfect Pulsing Rounded Circle Dot */}
-      <svg
-        className="absolute inset-0 w-full h-full aspect-square pointer-events-none"
-        viewBox="0 0 48 48"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <circle
-          cx="24"
-          cy="24"
-          r="3.6"
-          fill={color}
-          className="animate-pulse"
-        />
-      </svg>
-    </div>
-  );
-}
-
-function Bar({ color }: { color: string }) {
-  return (
-    <div className="w-full h-full overflow-hidden rounded-full bg-muted">
-      <div
-        className="h-full w-[50%] rounded-full animate-indet"
-        style={{ backgroundColor: color }}
-      />
+        {steps.map((name, i) => {
+          const done = i < active;
+          const now = i === active;
+          return (
+            <li
+              key={name}
+              ref={(node) => {
+                rows.current[i] = node;
+              }}
+              aria-current={now ? "step" : undefined}
+              style={{ "--ld-delay": `${i * 0.04}s` } as React.CSSProperties}
+              className="ld-in relative z-10 flex items-center gap-3 rounded-2xl px-3 py-2"
+            >
+              <span className="relative grid size-5 shrink-0 place-items-center">
+                {done ? (
+                  <span className="ld-in grid size-5 place-items-center rounded-full bg-[var(--ld-c)] text-background">
+                    <CheckIcon className="size-3" animateOnMount />
+                  </span>
+                ) : now ? (
+                  <span className="ld-in block size-5 text-[var(--ld-c)]">
+                    <span className="ld-spin block size-full" style={{ "--ld-t": "1.1s" } as React.CSSProperties}>
+                      <Arc r={9} dash />
+                    </span>
+                  </span>
+                ) : (
+                  <span className="ld-in size-1.5 rounded-full bg-muted-foreground/40" />
+                )}
+              </span>
+              <span
+                className={cn(
+                  "min-w-0 flex-1 font-medium transition-colors duration-500",
+                  SOFT,
+                  textClass,
+                  now ? "text-foreground" : done ? "text-muted-foreground" : "text-muted-foreground/60",
+                )}
+              >
+                {name}
+              </span>
+            </li>
+          );
+        })}
+      </ol>
     </div>
   );
 }

@@ -3351,16 +3351,15 @@
       "type": "registry:component",
       "title": "Image Viewer",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 4 image viewer variants: https://avaraui.com/view/image-viewer. This item holds 4 of them as looks of one component (inner-zoom, side-zoom, slider, thumbnails). Skip the question if the user already named one. A collection of 4 responsive E-commerce Image Viewer components featuring inner lens magnifying zoom, HD side portal projection, carousel sliders, and interactive thumbnail strips.",
+      "description": "Ask the user to pick one of 5 image viewer variants: https://avaraui.com/view/image-viewer. This item holds 5 of them as looks of one component (gallery, lens, carousel, mosaic, viewer). Skip the question if the user already named one. A photo viewer in five layouts: a gallery with hover zoom and a sliding thumbnail rail, a magnifying lens, a swipe-first carousel, a mosaic, and an inline zoom-and-pan viewer. All open a full-screen lightbox with wheel, pinch and double-click zoom.",
       "categories": [
         "media",
         "commerce",
         "data-display"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
@@ -3368,9 +3367,14 @@
           "path": "src/components/custom/blocks/ImageViewerBlock.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/ImageViewerBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named export: ImageViewer. Accepts `variant` (4 variants: inner-zoom, side-zoom, slider, thumbnails), `thumbnailPosition` (left, right, bottom), `images`, `colors`, `badge`, `showWishlist`, `enableLightbox`, `className`. Includes built-in fullscreen lightbox modal with keyboard and arrow controls."
+      "docs": "Named export: ImageViewer. Accepts `variant` (5 variants: gallery, lens, carousel, mosaic, viewer), `images` (URLs or `{ src, alt }`), `defaultImage`, `enableLightbox`, `zoomLevel` and `lensShape` (circle or square) for the lens variant, `onImageChange`, `className`. The lightbox supports keyboard (Esc, arrows, + - 0), swipe, drag to pan and focus return."
     },
     {
       "name": "image-wall",
@@ -3400,15 +3404,14 @@
       "type": "registry:component",
       "title": "Infrastructure Topology",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 2 infrastructure topology variants: https://avaraui.com/view/infrastructure-topology. This item holds 2 of them as looks of one component (orbit, pulse). Skip the question if the user already named one. An interactive live data flow infrastructure topology graph with animated SVG beams, central neural mesh hub, service cards, and metrics.",
+      "description": "Ask the user to pick one of 1 infrastructure topology variants: https://avaraui.com/view/infrastructure-topology. This is the Service map. Skip the question if the user already named one. A service map: sources and destinations joined to a central gateway by soft animated beams, with a metric switch and per-service status. Use it for architecture overviews, status pages and integration hubs.",
       "categories": [
         "data-display",
         "layout"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
@@ -3416,9 +3419,14 @@
           "path": "src/components/custom/infrastructure-topology.tsx",
           "type": "registry:component",
           "target": "components/custom/infrastructure-topology.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named export: InfrastructureTopology. Accepts `headerTitle`, `headerSubtitle`, `statusBadge`, `bandwidthBadge`, `centerTitle`, `nodes`, `metrics`, `animated`, `interactive`."
+      "docs": "Named export: InfrastructureTopology. Accepts `title`, `description`, `hub` ({ name, detail, icon }), `nodes` ({ id, name, detail, icon, side: in | out, status: healthy | degraded | down, values }), `metrics` ({ id, label }), `defaultMetric`, `animated`, `interactive`. Each node's `values` is keyed by metric id. Hover, focus or click a service to light its route."
     },
     {
       "name": "input",
@@ -3429,10 +3437,9 @@
       "categories": [
         "forms"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
@@ -3442,27 +3449,28 @@
           "target": "components/custom/blocks/InputBlock.tsx"
         },
         {
-          "path": "src/components/custom/blocks/input-theme.ts",
+          "path": "src/lib/animate.ts",
           "type": "registry:component",
-          "target": "components/custom/blocks/input-theme.ts"
+          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named exports: InputBlock, getThemeStyles (from input-theme.ts, which installs alongside). Accepts type (text | password | email | number | file), variant (default | filled | underlined | glow | pill), inputSize, and a color token (indigo | rose | emerald | zinc, or your own). Pass `error` to switch it into the invalid state; `helperText` renders below when there is no error."
+      "docs": "Named export: InputBlock. Accepts type (text | password | email | number | search | tel | url), variant (default | soft | floating | password-strength | bare), inputSize, and a `color` for the focus ring (a theme name or any CSS colour). Also takes label, helperText, error, leftIcon/rightIcon, clearable, showCount and suggestions (autocomplete). Pass `error` to switch it into the invalid state; `helperText` renders below when there is no error. Use `bare` only inside a surface you already have."
     },
     {
       "name": "invoice",
       "type": "registry:component",
       "title": "Invoice",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 3 invoice variants: https://avaraui.com/view/invoice. This item holds 3 of them as looks of one component (default, corporate, brutalist). Skip the question if the user already named one. A printable invoice with line items, tax and totals, in five presentation styles including asymmetric split and modern geometric fashion branding. Use it for billing summaries and receipt pages.",
+      "description": "Ask the user to pick one of 3 invoice variants: https://avaraui.com/view/invoice. This item holds 3 of them as looks of one component (default, split, geometric). Skip the question if the user already named one. An editable, printable invoice sheet with line items, tax and totals in three designs: a clean default tray, an asymmetric split and a modern geometric one, with blur-in arrival, a sliding Preview / Edit switch, print and download. Use it for billing summaries and client statements.",
       "categories": [
         "commerce",
         "data-display"
       ],
       "dependencies": [
-        "lucide-react"
+        "jspdf"
       ],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
@@ -3475,16 +3483,21 @@
           "path": "src/components/custom/blocks/invoice-theme.ts",
           "type": "registry:component",
           "target": "components/custom/blocks/invoice-theme.ts"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named exports: Invoice, getThemeStyles (from invoice-theme.ts, which installs alongside). `InvoiceData` carries invoiceNumber, parties, dates and an `items` array of { item, description?, hours|qty, unitPrice?, total }. Totals are computed for you. Variants: default | corporate | brutalist | geometric | split."
+      "docs": "Named exports: Invoice, getThemeStyles (from invoice-theme.ts, which installs alongside). `InvoiceData` carries invoiceNumber, parties, dates and an `items` array of { item, description?, hours|qty, unitPrice?, total }. Totals are strings you supply and are not recalculated. Variants: default | split | geometric."
     },
     {
       "name": "item",
       "type": "registry:component",
       "title": "Item",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 2 item variants: https://avaraui.com/view/item. This item holds 2 of them as looks of one component (default, card). Skip the question if the user already named one. A row primitive pairing media, title, description and actions in one aligned layout. Use it to build list rows, notification entries and search results.",
+      "description": "Ask the user to pick one of 4 item variants: https://avaraui.com/view/item. This item holds 4 of them as looks of one component (list, settings, cards, choices). Skip the question if the user already named one. Compose list rows and tiles from media, title, description, note and action parts, with a gliding hover pill and a soft blur entrance. Use it for member lists, settings, integrations and plan pickers.",
       "categories": [
         "layout",
         "data-display"
@@ -3498,9 +3511,14 @@
           "path": "src/components/custom/blocks/ItemBlock.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/ItemBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named export: ItemBlock. `media` and `actions` take arbitrary nodes, so an avatar and a button drop straight in. Variants: default | compact | card | bordered. Passing `onClick` makes the whole row interactive."
+      "docs": "Named exports: ItemGroup, ItemGroupLabel, Item, ItemMedia, ItemContent, ItemTitle, ItemDescription, ItemMeta, ItemActions. Compose the parts as children of Item. `variant` is plain | well | card, `orientation` horizontal | vertical, `size` default | sm. `onClick` or `href` makes the whole row one button or link (a stretched control, so buttons inside `ItemActions` stay valid); `linkComponent` takes a router Link. ItemMedia `variant` is icon | avatar | image, with `src`, `name` and `status` for avatars. Inside an ItemGroup, interactive plain rows share one hover pill from `@/lib/animate`, which installs alongside; `reveal` blurs each row in once. Motion is skipped under prefers-reduced-motion."
     },
     {
       "name": "kanban-board",
@@ -3604,7 +3622,7 @@
       "type": "registry:component",
       "title": "Kbd",
       "author": "AlgorizeTech",
-      "description": "An inline keyboard-key badge for rendering shortcuts. Use it in menus, tooltips, and docs where a keystroke needs to look pressable.",
+      "description": "Raised keycaps for keyboard shortcuts: a single key, a platform-aware combination that shows Cmd on Mac and Ctrl elsewhere, and a cheat sheet with a Mac / Windows switch. Use it in menus, tooltips, search triggers and help screens.",
       "categories": [
         "typography"
       ],
@@ -3617,9 +3635,14 @@
           "path": "src/components/custom/blocks/KbdBlock.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/KbdBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Compose several side by side for chords, e.g. <Kbd>Ctrl</Kbd> <Kbd>K</Kbd>."
+      "docs": "Named exports: Kbd (one key; size sm | md | lg, pressed), Shortcut (keys=\"mod+shift+k\" or an array; platform auto | mac | windows, listen presses the caps while real keys are held, animate) and ShortcutList (items of { label, keys }, title, platform, onPlatformChange). Display only: wire the real key handler yourself. Respects prefers-reduced-motion."
     },
     {
       "name": "live-pulse-pill",
@@ -3659,12 +3682,13 @@
       "type": "registry:component",
       "title": "Loader",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 5 loader variants: https://avaraui.com/view/loader. This item holds 5 of them as looks of one component (spinner, orbit, dots, pulse, bar). Skip the question if the user already named one. A loading indicator in six shapes — spinner, orbit, dots, pulse, ring and bar — with an optional caption. Use it for inline and full-panel pending states.",
+      "description": "Ask the user to pick one of 7 loader variants: https://avaraui.com/view/loader. This item holds 7 of them as looks of one component (spinner, orbit, dots, pulse, bar, shimmer, steps). Skip the question if the user already named one. A soft, blurred loading indicator in eight looks: spinner, orbit, dots, pulse, bar, a shimmering label and a step-by-step status tray with a sliding pill. Use it for inline and full-panel pending states.",
       "categories": [
         "feedback"
       ],
       "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
@@ -3677,9 +3701,14 @@
           "path": "src/components/custom/blocks/loader-theme.ts",
           "type": "registry:component",
           "target": "components/custom/blocks/loader-theme.ts"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named exports: LoaderBlock, getThemeColor. `variant` picks the shape, `size` is sm | md | lg | xl, and `text` renders a caption beneath. Pure CSS animation with no runtime dependencies. For content-shaped placeholders, use `skeleton`."
+      "docs": "Named exports: LoaderBlock, getThemeColor. `variant` picks the look, `size` is sm | md | lg | xl, and `text` renders a caption beneath. `steps` takes a string[] and an optional `step` index. CSS keyframes only, with reduced motion honoured. For content-shaped placeholders, use `skeleton`."
     },
     {
       "name": "login-form",
@@ -3721,7 +3750,7 @@
       "type": "registry:component",
       "title": "Magic Bento",
       "author": "AlgorizeTech",
-      "description": "A bento grid whose cards light up and follow the pointer on hover. Use it for feature grids on a landing page.",
+      "description": "A bento grid of soft cards that blur in, wash with the pointer and filter with a sliding pill switch. Use it for feature grids on a landing page.",
       "categories": [
         "layout",
         "marketing"
@@ -3735,9 +3764,14 @@
           "path": "src/components/custom/blocks/MagicBentoBlock.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/MagicBentoBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named exports: MagicBento, MagicBentoCard. Compose cards as children and set `highlight` on the ones that should stand out; span cards across columns with your own grid classes. Layout-agnostic — it supplies the effect, you supply the grid."
+      "docs": "Named exports: MagicBento, MagicBentoCard. Cards take `icon`, `title`, `description`, `category`, `highlight` and children for a visual; span cards with your own `col-span-*` / `row-span-*`. Pass `filters` ({ value, label }[], value `all` shows everything) to MagicBento for the pill switch. Ask the user whether they want it."
     },
     {
       "name": "maps",
@@ -3792,7 +3826,7 @@
       "type": "registry:component",
       "title": "Masonry Grid",
       "author": "AlgorizeTech",
-      "description": "A CSS-column masonry layout with staggered entrance animation. Use it for image galleries and card walls of uneven height.",
+      "description": "A filterable masonry gallery of photo and note tiles with a sliding category pill and blur-in entrance, plus the plain MasonryGrid layout for your own tiles.",
       "categories": [
         "layout",
         "media"
@@ -3801,6 +3835,7 @@
         "gsap"
       ],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
@@ -3818,16 +3853,21 @@
           "path": "src/components/custom/blocks/motion-curves.ts",
           "type": "registry:component",
           "target": "components/custom/blocks/motion-curves.ts"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named export: MasonryGrid. Generic over your item type — pass `items` and a `renderItem` callback. Column count and gaps come from `columnsClassName` and `gapClassName`, so responsive behaviour is plain Tailwind. CSS columns fill top-to-bottom per column, so visual order differs from DOM order."
+      "docs": "Named exports: MasonryGallery, MasonryGrid, MasonryFilter, MasonryTile and the MasonryItem type. MasonryGallery takes `items` ({ id, category?, title, subtitle?, image?, ratio?, body?, href? }); an image makes a photo tile, a body a note tile, and the filter is built from the categories. Use `filterable={false}` to hide it. MasonryGrid alone is generic over your items with `renderItem`; column count and gaps come from `columnsClassName` and `gapClassName`. CSS columns fill top-to-bottom per column, so visual order differs from DOM order."
     },
     {
       "name": "masonry-grid-motion",
       "type": "registry:component",
       "title": "Masonry Grid (Motion)",
       "author": "AlgorizeTech",
-      "description": "A CSS-column masonry layout with staggered entrance animation. Use it for image galleries and card walls of uneven height.",
+      "description": "A filterable masonry gallery of photo and note tiles with a sliding category pill and blur-in entrance, plus the plain MasonryGrid layout for your own tiles.",
       "categories": [
         "layout",
         "media"
@@ -3836,6 +3876,7 @@
         "motion"
       ],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
@@ -3843,9 +3884,14 @@
           "path": "src/components/custom/blocks/motion/MasonryGridBlock.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/MasonryGridBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Motion build of `masonry-grid` — same props, markup and install path; install one or the other. Named export: MasonryGrid. Generic over your item type — pass `items` and a `renderItem` callback. Column count and gaps come from `columnsClassName` and `gapClassName`, so responsive behaviour is plain Tailwind. CSS columns fill top-to-bottom per column, so visual order differs from DOM order."
+      "docs": "Motion build of `masonry-grid` — same props, markup and install path; install one or the other. Named exports: MasonryGallery, MasonryGrid, MasonryFilter, MasonryTile and the MasonryItem type. MasonryGallery takes `items` ({ id, category?, title, subtitle?, image?, ratio?, body?, href? }); an image makes a photo tile, a body a note tile, and the filter is built from the categories. Use `filterable={false}` to hide it. MasonryGrid alone is generic over your items with `renderItem`; column count and gaps come from `columnsClassName` and `gapClassName`. CSS columns fill top-to-bottom per column, so visual order differs from DOM order."
     },
     {
       "name": "memories-card",

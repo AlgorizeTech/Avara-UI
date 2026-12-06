@@ -1245,7 +1245,7 @@ export function LoginBlock({
                 )}
 
                 <InputBlock
-                  variant="pill"
+                  variant="default"
                   color={color}
                   id="login-email"
                   name="email"
@@ -1257,7 +1257,7 @@ export function LoginBlock({
                 />
 
                 <InputBlock
-                  variant="pill"
+                  variant="default"
                   color={color}
                   id="login-password"
                   name="password"

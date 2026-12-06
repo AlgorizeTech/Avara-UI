@@ -8,223 +8,41 @@ import { extractCode } from "@/lib/code";
 
 # Shadcn Magic Bento
 
-A bento grid layout system featuring CSS masking, an optional spinning gradient border, and a real-time mouse-tracking spotlight effect.
-
-This component writes pointer coordinates straight into CSS variables
-without triggering heavy React state re-renders, ensuring the volumetric
-glows remain silky smooth — no animation library needed.
-
-Move your cursor over a card: `MagicBentoCard` tracks the pointer with CSS variables — not React state — so the 1px border track and inner glow stay smooth.
-
-export const usageDefault = `import {
-  MagicBento,
-  MagicBentoCard,
-} from "@/components/custom/blocks/MagicBentoBlock";
-import {
-  Activity,
-  Globe2,
-  LockKeyhole,
-  Network,
-  Users,
-  Workflow,
-} from "lucide-react";
-
-export default function FeatureGrid() {
-  return (
-    <MagicBento className="auto-rows-[220px]">
-      <MagicBentoCard className="col-span-1 lg:row-span-1 flex flex-col justify-between">
-        <div className="flex items-center gap-2 text-muted-foreground text-sm font-semibold">
-          <Activity className="w-4 h-4" />
-          Insights
-        </div>
-        <div className="mt-auto">
-          <h3 className="text-lg font-semibold text-foreground tracking-tight">
-            Analytics
-          </h3>
-          <p className="text-sm text-muted-foreground mt-1">
-            Track user behavior
-          </p>
-        </div>
-      </MagicBentoCard>
-
-      <MagicBentoCard className="col-span-1 lg:row-span-1 flex flex-col justify-between">
-        <div className="flex items-center gap-2 text-muted-foreground text-sm font-semibold">
-          <Globe2 className="w-4 h-4" />
-          Overview
-        </div>
-        <div className="mt-auto">
-          <h3 className="text-lg font-semibold text-foreground tracking-tight">
-            Dashboard
-          </h3>
-          <p className="text-sm text-muted-foreground mt-1">
-            Centralized data view
-          </p>
-        </div>
-      </MagicBentoCard>
-
-      {/* highlight keeps a conic gradient spinning behind the mask */}
-      <MagicBentoCard highlight className="col-span-1 row-span-2 md:col-span-2 flex flex-col justify-between">
-        <div className="flex items-center gap-2 text-muted-foreground text-sm font-semibold">
-          <Users className="w-4 h-4" />
-          Teamwork
-        </div>
-        <div className="mt-auto">
-          <h3 className="text-2xl font-semibold text-foreground tracking-tight">
-            Collaboration
-          </h3>
-          <p className="text-base text-muted-foreground mt-1">
-            Work together seamlessly across the globe
-          </p>
-        </div>
-      </MagicBentoCard>
-
-      <MagicBentoCard className="col-span-1 row-span-2 md:col-span-2 flex flex-col justify-between">
-        <div className="flex items-center gap-2 text-muted-foreground text-sm font-semibold">
-          <Workflow className="w-4 h-4" />
-          Efficiency
-        </div>
-        <div className="mt-auto">
-          <h3 className="text-2xl font-semibold text-foreground tracking-tight">
-            Automation
-          </h3>
-          <p className="text-base text-muted-foreground mt-1">
-            Streamline workflows and save thousands of hours
-          </p>
-        </div>
-      </MagicBentoCard>
-
-      <MagicBentoCard className="col-span-1 lg:row-span-1 flex flex-col justify-between">
-        <div className="flex items-center gap-2 text-muted-foreground text-sm font-semibold">
-          <Network className="w-4 h-4" />
-          Connectivity
-        </div>
-        <div className="mt-auto">
-          <h3 className="text-lg font-semibold text-foreground tracking-tight">
-            Integration
-          </h3>
-          <p className="text-sm text-muted-foreground mt-1">
-            Connect favorite tools
-          </p>
-        </div>
-      </MagicBentoCard>
-
-      <MagicBentoCard className="col-span-1 lg:row-span-1 flex flex-col justify-between">
-        <div className="flex items-center gap-2 text-muted-foreground text-sm font-semibold">
-          <LockKeyhole className="w-4 h-4" />
-          Protection
-        </div>
-        <div className="mt-auto">
-          <h3 className="text-lg font-semibold text-foreground tracking-tight">
-            Security
-          </h3>
-          <p className="text-sm text-muted-foreground mt-1">
-            Enterprise-grade protection
-          </p>
-        </div>
-      </MagicBentoCard>
-    </MagicBento>
-  );
-}`;
-
-export const usageHighlight = `import {
-  MagicBento,
-  MagicBentoCard,
-} from "@/components/custom/blocks/MagicBentoBlock";
-import { Activity, Sparkles } from "lucide-react";
-
-export default function HighlightedBento() {
-  return (
-    <MagicBento className="lg:grid-cols-2 auto-rows-[240px] max-w-3xl">
-      <MagicBentoCard className="flex flex-col justify-between">
-        <div className="flex items-center gap-2 text-muted-foreground text-sm font-semibold">
-          <Activity className="w-4 h-4" />
-          Default card
-        </div>
-        <p className="text-sm text-muted-foreground">
-          The border track and inner glow follow the cursor.
-        </p>
-      </MagicBentoCard>
-
-      <MagicBentoCard highlight className="flex flex-col justify-between">
-        <div className="flex items-center gap-2 text-muted-foreground text-sm font-semibold">
-          <Sparkles className="w-4 h-4" />
-          highlight
-        </div>
-        <p className="text-sm text-muted-foreground">
-          Adds a conic gradient that keeps spinning behind the mask,
-          cursor or not.
-        </p>
-      </MagicBentoCard>
-    </MagicBento>
-  );
-}`;
+A bento grid of soft white cards that blur in one after another, hold real dashboard content, and filter with a sliding pill switch.
 
 <ExampleShowcase headingLevel={2}
   name="magic-bento"
-  colorControl
   columns={1}
   installation={<Installation name="magic-bento" usage="below" />}
   examples={[
     {
-      title: "Glow Spotlight Grid",
-      description: "`MagicBento` lays out the grid; each card owns its own pointer-tracked border and glow.",
+      title: "Workspace overview",
+      description: "A real dashboard in bento form: cards blur in one after another, lists share one sliding hover pill, and the revenue period is a sliding-pill switch.",
       propNotes: [
         {
-          prop: "children",
-          effect:
-            "of `MagicBento` are the `MagicBentoCard`s — the grid does nothing else.",
-        },
-        {
-          prop: "className",
-          effect:
-            "on the grid is where `auto-rows-*` goes, which sets the baseline track height.",
-        },
-      ],
-      props: { example: "grid" },
-      usage: usageDefault,
-      code: extractCode("src/components/custom/blocks/MagicBentoBlock.tsx"),
-    },
-    {
-      minHeight: 240,
-      title: "Highlight card",
-      propNotes: [
-        {
-          lead: "Add",
           prop: "highlight",
-          effect:
-            "to spin a conic gradient behind the 1px mask continuously — use it on the one card the eye should land on first. Without it, the border only lights where the cursor is.",
+          effect: "enlarges the card's title.",
+        },
+        {
+          prop: "MagicBentoSwitch",
+          effect: "is the same pill switch, exported for controls inside a card, like the revenue period.",
         },
       ],
-      props: { example: "highlight" },
-      usage: usageHighlight,
+      ground: "stone",
+      minHeight: 900,
+      usage: extractCode("src/preview/demos/magic-bento-demo.tsx"),
+      code: extractCode("src/components/custom/blocks/MagicBentoBlock.tsx"),
     },
   ]}
 />
 
-## Theming the glow
-
-Every effect — the spinning `highlight` border, the pointer-tracked border and the inner glow — reads one colour. Out of the box it is your theme's `--primary`, so the component works with no extra setup. To re-tint a whole grid, set the two CSS variables on any ancestor:
-
-```tsx
-<div
-  style={{
-    "--magic-color": "#6366f1",
-    "--magic-glow": "color-mix(in srgb, #6366f1 15%, transparent)",
-  } as React.CSSProperties}
->
-  <MagicBento>…</MagicBento>
-</div>
-```
-
-`--magic-glow` is optional — when only `--magic-color` is set, the glow is derived from it at 15% opacity.
-
 ## About Shadcn Magic Bento
 
-**What it is.** **Shadcn Magic Bento** (`MagicBento` and `MagicBentoCard`) is an interactive bento grid with cursor-tracking spotlight borders and an optional continuously spinning highlight border on any card.
+**What it is.** **Shadcn Magic Bento** (`MagicBento` and `MagicBentoCard`) is a bento grid of soft white cards. Each card takes an `icon`, `title`, `description` and any content as children (a chart, a list, a stack of faces), and the grid can show a sliding-pill filter above it.
 
-**How it is built.** `MagicBento` is a plain responsive grid: one column, two from `md` and four from `lg`. Each `MagicBentoCard` listens for `mousemove` itself and writes the pointer position into CSS variables, so a mouse move never re-renders React. Tint the glow with `--magic-color` / `--magic-glow`, and size cards with Tailwind `col-span-*` and `row-span-*` classes. It needs no npm dependency.
+**How it is built.** Cards use the tray surface (`bg-card`, a soft shadow, no border) and blur in on first view, top to bottom, through `useBlurReveal` from `@/lib/animate`. Hovering lifts the shadow over 700 ms. The filter switch is one `bg-card` pill that slides to the active option, with a fainter hover pill from `useHoverPill`. Theme tokens only, no npm packages, and reduced motion shows the end state.
 
-**When to use it.** Use it for feature showcases, product highlight grids, AI capability overviews, and interactive landing page bento layouts.
+**When to use it.** Use it for feature overviews, product highlight grids and capability maps with four to eight items of uneven weight. The grid is one column on phones, two from `sm` and four from `lg`, and titles step down a size on small screens.
 
 ## For AI agents
 
@@ -242,10 +60,10 @@ Every effect — the spinning `highlight` border, the pointer-tracked border and
 
 **Agent notes**
 
-- Compose `MagicBento` as the grid container with `MagicBentoCard` children, sized with `col-span-*` and `row-span-*` classes in each card's `className`.
-- Customize spotlight hue with `--magic-color` and `--magic-glow` CSS variables; `--magic-glow` automatically derives at 15% opacity from `--magic-color` when omitted.
-- `MagicBentoCard` has one prop of its own, `highlight`, which turns on the spinning border. Everything else is standard `div` attributes, but a custom `onMouseMove` replaces the built-in spotlight handler.
-- Both components are `forwardRef` named exports from `@/components/custom/blocks/MagicBentoBlock`. The spotlight needs a mouse pointer, and nothing here reads `prefers-reduced-motion`.
+- Compose `MagicBento` with `MagicBentoCard` children, sized with `col-span-*` and `row-span-*` in each card's `className`.
+- Ask the user whether they want the filter switch. If so, pass `filters` and a `category` on each card; the value `all` shows every card.
+- Icons must come from `@/components/custom/ui/animated-icons` so they animate on card hover.
+- Both components are `forwardRef` exports from `@/components/custom/blocks/MagicBentoBlock`. Reduced motion shows the end state, 
 
 </AgentBrief>
 
@@ -278,8 +96,29 @@ Every effect — the spinning `highlight` border, the pointer-tracked border and
         </td>
         <td>
           The <code>MagicBentoCard</code> components to be rendered inside the
-          grid ecosystem.
+          grid.
         </td>
+      </tr>
+      <tr>
+        <td><code>MagicBento</code></td>
+        <td><code>filters</code></td>
+        <td><code>{"{ value, label }[]"}</code></td>
+        <td><code>undefined</code></td>
+        <td>Shows a sliding-pill switch above the grid. The value <code>all</code> shows every card.</td>
+      </tr>
+      <tr>
+        <td><code>MagicBento</code></td>
+        <td><code>defaultFilter</code></td>
+        <td><code>string</code></td>
+        <td>first filter</td>
+        <td>The filter that starts active.</td>
+      </tr>
+      <tr>
+        <td><code>MagicBento</code></td>
+        <td><code>onFilterChange</code></td>
+        <td><code>(value: string) =&gt; void</code></td>
+        <td><code>undefined</code></td>
+        <td>Called when the visitor picks a filter.</td>
       </tr>
       <tr>
         <td>
@@ -311,12 +150,39 @@ Every effect — the spinning `highlight` border, the pointer-tracked border and
           <code>ReactNode</code>
         </td>
         <td>
-          <strong>Required</strong>
+          <code>undefined</code>
         </td>
         <td>
-          The internal content, text, and visual assets of the individual bento
-          card.
+          A free-form visual between the icon and the title: a list, a chart, an image.
         </td>
+      </tr>
+      <tr>
+        <td><code>MagicBentoCard</code></td>
+        <td><code>icon</code></td>
+        <td><code>ReactNode</code></td>
+        <td><code>undefined</code></td>
+        <td>A round chip at the top of the card. Pass an animated icon.</td>
+      </tr>
+      <tr>
+        <td><code>MagicBentoCard</code></td>
+        <td><code>title</code></td>
+        <td><code>ReactNode</code></td>
+        <td><code>undefined</code></td>
+        <td>The card heading.</td>
+      </tr>
+      <tr>
+        <td><code>MagicBentoCard</code></td>
+        <td><code>description</code></td>
+        <td><code>ReactNode</code></td>
+        <td><code>undefined</code></td>
+        <td>Supporting text under the title.</td>
+      </tr>
+      <tr>
+        <td><code>MagicBentoCard</code></td>
+        <td><code>category</code></td>
+        <td><code>string</code></td>
+        <td><code>undefined</code></td>
+        <td>Matched against the grid's active filter. No category means always shown.</td>
       </tr>
       <tr>
         <td>
@@ -332,9 +198,7 @@ Every effect — the spinning `highlight` border, the pointer-tracked border and
           <code>false</code>
         </td>
         <td>
-          When set to <code>true</code>, activates a continuously spinning conic
-          gradient behind the 1px content mask, creating a glowing animated
-          border for featured cards.
+          Washes the card in two soft blurred layers of the accent colour and enlarges its title. Use it on the one card the eye should land on first.
         </td>
       </tr>
       <tr>
@@ -352,45 +216,43 @@ Every effect — the spinning `highlight` border, the pointer-tracked border and
         </td>
         <td>
           Used to control the grid spanning and dimensions of the specific card
-          (e.g., <code>col-span-1 md:col-span-2 lg:row-span-2</code>).
+          (e.g., <code>sm:col-span-2 lg:col-span-4</code>).
         </td>
       </tr>
       <tr>
-        <td>
-          <em>CSS variable</em>
-        </td>
-        <td>
-          <code>--magic-color</code>
-        </td>
-        <td>
-          <code>&lt;color&gt;</code>
-        </td>
-        <td>
-          <code>var(--primary)</code>
-        </td>
-        <td>
-          Colour of the spinning <code>highlight</code> border and the
-          pointer-tracked border. Set it on any ancestor to re-tint every card
-          below it.
-        </td>
+        <td><code>MagicBentoSwitch</code></td>
+        <td><code>filters</code></td>
+        <td><code>{"{ value, label }[]"}</code></td>
+        <td><strong>Required</strong></td>
+        <td>The options.</td>
       </tr>
       <tr>
-        <td>
-          <em>CSS variable</em>
-        </td>
-        <td>
-          <code>--magic-glow</code>
-        </td>
-        <td>
-          <code>&lt;color&gt;</code>
-        </td>
-        <td>
-          <code>--magic-color</code> at 15%
-        </td>
-        <td>
-          Colour of the soft inner glow that follows the cursor. Defaults to a
-          translucent version of <code>--magic-color</code>.
-        </td>
+        <td><code>MagicBentoSwitch</code></td>
+        <td><code>value</code></td>
+        <td><code>string</code></td>
+        <td><strong>Required</strong></td>
+        <td>The active option.</td>
+      </tr>
+      <tr>
+        <td><code>MagicBentoSwitch</code></td>
+        <td><code>onChange</code></td>
+        <td><code>(value: string) =&gt; void</code></td>
+        <td><strong>Required</strong></td>
+        <td>Called with the picked option.</td>
+      </tr>
+      <tr>
+        <td><code>MagicBentoSwitch</code></td>
+        <td><code>label</code></td>
+        <td><code>string</code></td>
+        <td><code>Filter cards</code></td>
+        <td>Accessible name of the tab list.</td>
+      </tr>
+      <tr>
+        <td><code>MagicBentoSwitch</code></td>
+        <td><code>reveal</code></td>
+        <td><code>boolean</code></td>
+        <td><code>true</code></td>
+        <td>Blur the switch in on first view. Turn off inside a card.</td>
       </tr>
     </tbody>
   </table>
@@ -400,29 +262,25 @@ Every effect — the spinning `highlight` border, the pointer-tracked border and
 
 Pair `MagicBento` with <DocLink to="masonry-grid">Masonry Grid</DocLink> for editorial image galleries, <DocLink to="glass-panel">Glass Panel</DocLink> for translucent card surfaces, and <DocLink to="card">Card</DocLink> for standard content blocks.
 
-## How do I customize the spotlight glow color?
+## How do I filter the cards?
 
-Set the `--magic-color` CSS variable on `MagicBento` or any ancestor element, and every `MagicBentoCard` below it picks it up. `--magic-glow` is optional: when you leave it out, the inner glow is `--magic-color` mixed to 15% opacity. With neither set, both follow your theme's `--primary`.
+Pass `filters` to `MagicBento` and a `category` to each card. Picking a filter blurs the non-matching cards out and the matching ones back in. A card with no `category` always shows, and the value `all` shows everything. Arrow keys, Home and End move between options.
 
 ## Can I control individual card sizes in the bento grid?
 
-Yes. Add Tailwind `col-span-*` and `row-span-*` classes to a card's `className` to span multiple grid tracks. The grid is one column on mobile, two from `md` and four from `lg`, and you can override `auto-rows-*` on `MagicBento` to change the base row height. Each card also has a `min-h-[200px]`.
-
-## How does Magic Bento track the cursor without re-rendering React?
-
-Each `MagicBentoCard` handles `onMouseMove`, reads its bounding box, and calls `style.setProperty` for `--mb-x` and `--mb-y` directly on the two glow layers. A `radial-gradient` reads those variables, so the browser repaints the gradient and React state never changes. No animation library is involved.
+Yes. Add `col-span-*` and `row-span-*` classes to a card's `className`. The grid is one column on phones, two from `sm` and four from `lg`; override `auto-rows-*` on `MagicBento` to change the base row height. Each card has a `min-h-[190px]`.
 
 ## What does the highlight prop do on a MagicBentoCard?
 
-`highlight` adds a conic gradient in `--magic-color` that spins behind the 1px content mask on a 4-second linear loop. It runs whether or not the cursor is over the card, and it brightens on hover. Without it, the border only lights up where the pointer is.
+`highlight` enlarges the card's title, so one card leads the grid. It adds no colour or background.
 
-## Does the Magic Bento spotlight work on touch screens?
+## Does Magic Bento respect reduced motion?
 
-Mostly not. The spotlight and glow layers stay at `opacity-0` until the card is hovered, and the position comes from `mousemove`, so a finger gives little or no effect. A `highlight` card still spins, because that animation does not depend on the pointer. The animation does not check `prefers-reduced-motion`.
+Yes. With `prefers-reduced-motion` set, the entrance, the filter transition and the pill slide are skipped and the end state shows at once.
 
 ## Does Magic Bento need an animation library or Next.js?
 
-No. It is plain CSS plus one `mousemove` handler, with `cn` from `@/lib/utils` as the only registry dependency and no npm packages. The file has no `next/*` imports, so it runs in Vite and any other React app. Both `MagicBento` and `MagicBentoCard` forward refs and accept standard `div` attributes.
+No. It uses the Web Animations API through `@/lib/animate` and `cn` from `@/lib/utils`, with no npm packages and no `next/*` imports, so it runs in Vite and any other React app. Icons come from the shared `ui-animated-icons` item.
 
 <DocsJsonLd slug="magic-bento" />
 <FaqJsonLd slug="magic-bento" />

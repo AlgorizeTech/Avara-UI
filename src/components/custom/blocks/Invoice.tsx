@@ -1,120 +1,37 @@
 "use client";
 
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode, type RefObject } from "react";
 import { cn } from "@/lib/utils";
+import { arriveIn, blurIn, prefersReducedMotion, useHoverPill, useSwapBlur } from "@/lib/animate";
 import {
-  Heart,
-  Plus,
-  Save,
-  Send,
-  Trash2,
-  CheckCircle2,
-  QrCode,
-  Building2,
-  Printer,
-  Download,
-  Edit3,
-  Phone,
-  MapPin,
-  Mail,
-  Globe,
-  CheckSquare,
-} from "lucide-react";
-import { useState } from "react";
+  CheckIcon,
+  CopyIcon,
+  DownloadIcon,
+  EyeIcon,
+  FileTextIcon,
+  GlobeIcon,
+  MailIcon,
+  MapPinIcon,
+  PencilIcon,
+  PhoneIcon,
+  PlusIcon,
+  PrinterIcon,
+  Trash2Icon,
+} from "@/components/custom/ui/animated-icons";
 import { getThemeStyles } from "./invoice-theme";
 
 // ==========================================
-// VARIANT & COLOR CONFIGURATION
+// TYPES
 // ==========================================
-export type InvoiceVariant =
-  | "default"
-  | "corporate"
-  | "brutalist"
-  | "geometric"
-  | "split";
+export type InvoiceVariant = "default" | "split" | "geometric";
 
-export type InvoiceColor =
-  | "indigo"
-  | "rose"
-  | "emerald"
-  | "zinc"
-  | (string & {});
+export type InvoiceColor = "primary" | "indigo" | "rose" | "emerald" | "zinc" | (string & {});
 
-const invoiceVariants: Record<InvoiceVariant, Record<string, string>> = {
-  default: {
-    wrapper: "bg-transparent",
-    invoicePanel: "bg-card border border-border shadow-sm rounded-2xl p-4 sm:p-8 md:p-10",
-    sidebarCard: "bg-card border border-border shadow-sm rounded-2xl",
-    tableHeader: "bg-muted border-b border-border",
-    tableRow: "divide-border hover:bg-muted/50",
-    inputBg: "bg-muted border border-border",
-    blockBg: "bg-muted border border-border",
-  },
-  corporate: {
-    wrapper: "bg-transparent",
-    invoicePanel:
-      "bg-card border-2 border-foreground/80 dark:border-foreground/20 shadow-2xl rounded-2xl overflow-hidden p-0",
-    sidebarCard:
-      "bg-card border border-border shadow-sm rounded-2xl",
-    tableHeader:
-      "bg-foreground text-background dark:bg-muted dark:text-foreground font-semibold uppercase text-xs tracking-wider",
-    tableRow:
-      "divide-border hover:bg-muted",
-    inputBg:
-      "bg-muted border border-input",
-    blockBg:
-      "bg-muted border border-border rounded-xl",
-  },
-  brutalist: {
-    wrapper: "bg-transparent",
-    invoicePanel:
-      "bg-card border-4 border-foreground shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] sm:shadow-[10px_10px_0px_0px_rgba(0,0,0,1)] dark:shadow-[6px_6px_0px_0px_rgba(255,255,255,1)] rounded-none p-4 sm:p-8 md:p-10 font-mono",
-    sidebarCard:
-      "bg-card border-4 border-foreground shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] dark:shadow-[6px_6px_0px_0px_rgba(255,255,255,1)] rounded-none",
-    tableHeader:
-      "bg-foreground text-background font-bold uppercase border-b-4 border-foreground",
-    tableRow:
-      "divide-y-4 divide-foreground hover:bg-yellow-200 dark:hover:bg-muted font-mono",
-    inputBg:
-      "bg-card border-2 border-foreground font-mono",
-    blockBg:
-      "bg-yellow-100 dark:bg-muted border-4 border-foreground p-4",
-  },
-  geometric: {
-    wrapper: "bg-transparent",
-    invoicePanel:
-      "bg-card border border-border rounded-[var(--radius)] overflow-hidden font-sans w-full",
-    sidebarCard:
-      "bg-card border border-border shadow-sm rounded-2xl",
-    tableHeader:
-      "uppercase text-[11px] sm:text-xs font-bold tracking-wider",
-    tableRow:
-      "border-b border-border/60",
-    inputBg:
-      "bg-muted/60 border border-border",
-    blockBg:
-      "bg-muted/40",
-  },
-  split: {
-    wrapper: "bg-transparent",
-    invoicePanel:
-      "bg-card border border-border rounded-[var(--radius)] overflow-hidden font-sans w-full",
-    sidebarCard:
-      "bg-card border border-border shadow-sm rounded-2xl",
-    tableHeader:
-      "uppercase text-[11px] sm:text-xs font-bold tracking-wider",
-    tableRow:
-      "border-b border-border/40",
-    inputBg:
-      "bg-muted/60 border border-border",
-    blockBg:
-      "bg-[#23272f] text-neutral-200",
-  },
-};
+export type InvoiceStatus = "paid" | "due" | "overdue" | "draft";
 
 export type InvoiceItem = {
   item: string;
   description?: string;
-  hours?: number | string;
   qty: number | string;
   unitPrice?: string;
   total: string;
@@ -124,6 +41,7 @@ export type InvoiceData = {
   invoiceNumber: string;
   dateIssued: string;
   dateDue?: string;
+  status?: InvoiceStatus;
   companyName?: string;
   tagline?: string;
   invoiceTo: {
@@ -140,20 +58,18 @@ export type InvoiceData = {
     address?: string;
     phone?: string;
     email?: string;
-    title?: string;
   };
+  /** Bank details, shown by the default layout. */
+  billTo?: {
+    bankName?: string;
+    iban?: string;
+    swift?: string;
+  };
+  /** Account details, shown by the split layout. */
   paymentMethod?: {
-    method?: string;
     accountNo?: string;
     accountName?: string;
     branchName?: string;
-  };
-  billTo?: {
-    totalDue?: string;
-    bankName?: string;
-    country?: string;
-    iban?: string;
-    swift?: string;
   };
   items: InvoiceItem[];
   subtotal: string;
@@ -163,1616 +79,966 @@ export type InvoiceData = {
   salesPerson?: string;
   note?: string;
   terms?: string[];
-  signatory?: {
-    name: string;
-    title?: string;
-  };
+  signatory?: { name: string; title?: string };
   companyContact?: {
     phone?: string;
     email?: string;
-    social?: string;
-    address?: string;
     website?: string;
+    address?: string;
   };
 };
 
-type EditableInputProps = {
-  value?: string | number;
-  onChange: React.ChangeEventHandler<HTMLInputElement>;
-  placeholder?: string;
-  className?: string;
-  align?: "left" | "right" | "center";
-  isEditing: boolean;
-  inputBg?: string;
-  focusRing?: string;
+// ==========================================
+// SHARED STYLE
+// ==========================================
+const SOFT = "ease-[cubic-bezier(0.22,1,0.36,1)]";
+const TRAY =
+  "rounded-[1.75rem] bg-card ring-1 ring-[#F7F7F6] dark:ring-border/60 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] print:shadow-none";
+const WELL = "bg-[#F7F7F6] dark:bg-background/50";
+const WELL_HOVER = "hover:bg-[#EFEFED] dark:hover:bg-background/70";
+const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+const HOVER_PILL = "pointer-events-none absolute left-0 top-0 rounded-full bg-foreground/[0.06] opacity-0";
+const INPUT_ON_SOLID = "bg-current/15 dark:bg-current/15 text-inherit";
+const LABEL = "text-xs text-muted-foreground";
+
+type Theme = ReturnType<typeof getThemeStyles>["theme"];
+
+/** The accent fill without its hover step, for surfaces that are not buttons. */
+const solid = (classes: string) => classes.replace(/\s?hover:\S+/g, "");
+
+// ==========================================
+// STATE
+// ==========================================
+type Json = Record<string, unknown>;
+
+const getIn = (obj: unknown, path: string[]): unknown =>
+  path.reduce<unknown>((o, key) => (o && typeof o === "object" ? (o as Json)[key] : undefined), obj);
+
+const setIn = (obj: unknown, [key, ...rest]: string[], value: string): unknown => {
+  const copy: Json = Array.isArray(obj) ? ([...obj] as unknown as Json) : { ...(obj as Json) };
+  copy[key] = rest.length ? setIn(copy[key], rest, value) : value;
+  return copy;
 };
 
-function EditableInput({
+
+// ==========================================
+// EXPORT: the sheet alone, laid out as on desktop
+// ==========================================
+
+/** The width the sheet is laid out at for print and PDF, wide enough for the desktop layouts. */
+const SHEET_WIDTH = 896;
+
+/** A standalone HTML document of the sheet: the page's styles and theme tokens inlined, controls removed, light mode. */
+function sheetDocument(root: HTMLElement, title: string) {
+  const css = Array.from(document.styleSheets)
+    .map((sheet) => {
+      try {
+        return Array.from(sheet.cssRules).map((rule) => rule.cssText).join("\n");
+      } catch {
+        return ""; // a cross-origin sheet can't be read
+      }
+    })
+    .join("\n");
+  const clone = root.cloneNode(true) as HTMLElement;
+  clone.querySelectorAll('[class*="print:hidden"]').forEach((node) => node.remove());
+  const safeTitle = title.replace(/[<&]/g, "");
+  const attr = (value: string) => value.replace(/"/g, "&quot;");
+  // The colour picker and theme presets live in inline styles on <html> and <body>; without them the sheet falls back to the default palette.
+  const htmlClass = document.documentElement.className.replace(/\bdark\b/g, "");
+  return `<!doctype html><html lang="en" class="${attr(htmlClass)}" style="${attr(document.documentElement.style.cssText)}"><head><meta charset="utf-8"><title>${safeTitle}</title><base href="${document.baseURI}"><style>${css}</style><style>*{-webkit-print-color-adjust:exact;print-color-adjust:exact}html,body{margin:0;background:#fff;min-height:0}.sheet{width:${SHEET_WIDTH}px;padding:0}</style></head><body class="${attr(document.body.className)}" style="${attr(document.body.style.cssText)}"><div class="sheet">${clone.outerHTML}</div></body></html>`;
+}
+
+/** Loads the sheet in a hidden frame exactly SHEET_WIDTH wide, so its media queries pick the desktop layout. */
+function mountSheet(root: HTMLElement, title: string, host: Document = document) {
+  return new Promise<{ frame: HTMLIFrameElement; height: number }>((resolve) => {
+    const frame = host.createElement("iframe");
+    frame.setAttribute("aria-hidden", "true");
+    frame.style.cssText = `position:fixed;left:-99999px;top:0;width:${SHEET_WIDTH}px;height:100px;border:0`;
+    frame.onload = () => {
+      const doc = frame.contentDocument;
+      const done = () => resolve({ frame, height: doc?.documentElement.scrollHeight ?? 0 });
+      // Fonts change the height, so measure once they are in.
+      if (doc?.fonts?.ready) doc.fonts.ready.then(done, done);
+      else done();
+    };
+    frame.srcdoc = sheetDocument(root, title);
+    host.body.appendChild(frame);
+  });
+}
+
+/** Prints only the sheet, scaled to fit the page, so the surrounding page never reaches the paper. */
+async function printSheet(root: HTMLElement, title: string) {
+  const { frame: sheet, height } = await mountSheet(root, title);
+  const html = sheet.srcdoc;
+  sheet.remove();
+
+  // A4 less 10mm margins, in CSS pixels. The sheet is laid out wider than that, so it is scaled down, never reflowed.
+  const pageW = 718;
+  const pageH = 1040;
+  const scale = Math.min(pageW / SHEET_WIDTH, pageH / height, 1);
+
+  const frame = document.createElement("iframe");
+  frame.setAttribute("aria-hidden", "true");
+  frame.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0";
+  const remove = () => frame.remove();
+  frame.onload = () => {
+    const win = frame.contentWindow;
+    const inner = frame.contentDocument?.querySelector("iframe");
+    if (!win || !inner) return remove();
+    inner.onload = () => {
+      win.onafterprint = remove;
+      win.focus();
+      win.print();
+      setTimeout(remove, 60_000);
+    };
+    inner.srcdoc = html;
+  };
+  frame.srcdoc = `<!doctype html><html><head><meta charset="utf-8"><title>${title.replace(/[<&]/g, "")}</title><style>@page{margin:10mm}html,body{margin:0}.box{width:${SHEET_WIDTH * scale}px;height:${height * scale}px;overflow:hidden}iframe{display:block;border:0;width:${SHEET_WIDTH}px;height:${height}px;transform:scale(${scale});transform-origin:0 0}</style></head><body><div class="box"><iframe></iframe></div></body></html>`;
+  document.body.appendChild(frame);
+}
+
+/** Renders the sheet to an image through the browser's own engine (SVG foreignObject), then lays it onto A4 pages. */
+async function downloadSheet(root: HTMLElement, title: string, fileName: string) {
+  const { frame, height } = await mountSheet(root, title);
+  const doc = frame.contentDocument;
+  if (!doc) return frame.remove();
+  const xhtml = new XMLSerializer().serializeToString(doc.documentElement);
+  frame.remove();
+
+  const scale = 2;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${SHEET_WIDTH}" height="${height}"><foreignObject width="100%" height="100%">${xhtml}</foreignObject></svg>`;
+  const img = new Image();
+  img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+  await img.decode();
+
+  const canvas = document.createElement("canvas");
+  canvas.width = SHEET_WIDTH * scale;
+  canvas.height = height * scale;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  ctx.fillStyle = "#fff";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+  const { default: jsPDF } = await import("jspdf");
+  const pdf = new jsPDF({ unit: "mm", format: "a4" });
+  const pageW = pdf.internal.pageSize.getWidth();
+  const pageH = pdf.internal.pageSize.getHeight();
+  const imgH = (height / SHEET_WIDTH) * pageW;
+  const data = canvas.toDataURL("image/jpeg", 0.95);
+  for (let y = 0, page = 0; y < imgH - 0.5; y += pageH, page++) {
+    if (page) pdf.addPage();
+    pdf.addImage(data, "JPEG", 0, -y, pageW, imgH);
+  }
+  pdf.save(fileName);
+}
+
+function useInvoice(
+  initial: InvoiceData,
+  root: RefObject<HTMLElement | null>,
+  onChange?: (data: InvoiceData) => void,
+) {
+  const [data, setData] = useState<InvoiceData>(initial);
+  const [isEditing, setIsEditing] = useState(false);
+  const seed = useRef(initial);
+  const report = useRef(onChange);
+  useEffect(() => {
+    report.current = onChange;
+  });
+  useEffect(() => {
+    if (data !== seed.current) report.current?.(data);
+  }, [data]);
+
+  const read = (path: string) => {
+    const value = getIn(data, path.split("."));
+    return value == null ? "" : String(value);
+  };
+
+  /** Props for a `Field` bound to a dotted path such as `invoiceTo.name` or `items.0.qty`. */
+  const f = (path: string) => ({
+    value: read(path),
+    isEditing,
+    onChange: (next: string) => setData((prev) => setIn(prev, path.split("."), next) as InvoiceData),
+  });
+
+  /** Whether a field has something to show: always while editing, otherwise only when filled in. */
+  const has = (...paths: string[]) => isEditing || paths.some((path) => read(path) !== "");
+
+  const addItem = () =>
+    setData((prev) => ({
+      ...prev,
+      items: [...prev.items, { item: "New item", description: "Describe it", qty: 1, unitPrice: "$0.00", total: "$0.00" }],
+    }));
+
+  const removeItem = (index: number, row: HTMLElement | null) => {
+    const commit = () => setData((prev) => ({ ...prev, items: prev.items.filter((_, i) => i !== index) }));
+    if (!row || prefersReducedMotion() || typeof row.animate !== "function") return commit();
+    const leaving = row.animate(
+      [{ opacity: 1 }, { opacity: 0, transform: "translateY(-4px)", filter: "blur(6px)" }],
+      { duration: 160, easing: "ease-out", fill: "forwards" },
+    );
+    const done = () => {
+      leaving.cancel();
+      commit();
+    };
+    leaving.finished.then(done, done);
+  };
+
+  const title = `Invoice ${data.invoiceNumber}`;
+  const print = () => root.current && printSheet(root.current, title);
+  const download = () =>
+    root.current && downloadSheet(root.current, title, `Invoice_${data.invoiceNumber.replace(/[^\w-]/g, "")}.pdf`);
+
+  return { data, isEditing, setIsEditing, f, has, addItem, removeItem, print, download };
+}
+
+type InvoiceState = ReturnType<typeof useInvoice>;
+type LayoutProps = { s: InvoiceState; theme: Theme };
+
+// ==========================================
+// BUILDING BLOCKS
+// ==========================================
+
+/** Plain text while previewing, a soft well input (or textarea) while editing. Empty optional fields render nothing. */
+function Field({
   value,
   onChange,
-  placeholder,
-  className = "",
-  align = "left",
   isEditing,
-  inputBg = "bg-muted border border-border",
-  focusRing = "focus:ring-primary/20",
-}: EditableInputProps) {
-  if (!isEditing) {
-    return <span className={`block ${className}`}>{value}</span>;
-  }
+  placeholder,
+  className,
+  inputClassName,
+  align = "left",
+  multiline = false,
+}: {
+  value: string;
+  onChange: (next: string) => void;
+  isEditing: boolean;
+  placeholder: string;
+  className?: string;
+  inputClassName?: string;
+  align?: "left" | "right";
+  multiline?: boolean;
+}) {
+  if (!isEditing) return value ? <span className={cn("block break-words", className)}>{value}</span> : null;
 
-  return (
-    <input
-      value={value ?? ""}
-      onChange={onChange}
-      placeholder={placeholder}
-      className={cn(
-        `w-full rounded-md px-3 py-1.5 outline-none focus:ring-2 transition-all text-${align}`,
-        inputBg,
-        focusRing,
-        className,
-      )}
-    />
+  const classes = cn(
+    "block w-full min-w-0 rounded-lg px-2.5 py-1 outline-none transition-shadow duration-500 focus:ring-1 focus:ring-inset focus:ring-ring/40",
+    SOFT,
+    WELL,
+    align === "right" && "text-right",
+    className,
+    inputClassName,
+  );
+  return multiline ? (
+    <textarea aria-label={placeholder} placeholder={placeholder} rows={3} value={value} onChange={(e) => onChange(e.target.value)} className={cn(classes, "resize-none")} />
+  ) : (
+    <input aria-label={placeholder} placeholder={placeholder} value={value} onChange={(e) => onChange(e.target.value)} className={classes} />
   );
 }
 
-function GeometricTilePattern({
-  className = "",
-  themeBg = "bg-primary",
-  themeLight = "bg-primary/30",
-}: {
-  className?: string;
-  themeBg?: string;
-  themeLight?: string;
-}) {
+const STATUS: Record<InvoiceStatus, { label: string; dot: string }> = {
+  paid: { label: "Paid", dot: "bg-emerald-500" },
+  due: { label: "Due", dot: "bg-amber-500" },
+  overdue: { label: "Overdue", dot: "bg-rose-500" },
+  draft: { label: "Draft", dot: "bg-muted-foreground" },
+};
+
+function StatusChip({ status = "due" }: { status?: InvoiceStatus }) {
+  const { label, dot } = STATUS[status];
+  return (
+    <span className={cn("inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium text-foreground", WELL)}>
+      <span aria-hidden className={cn("size-1.5 rounded-full", dot)} />
+      {label}
+    </span>
+  );
+}
+
+/** Preview / Edit: one pill glides to the active option (Calendar switch spec). */
+function ModeSwitch({ isEditing, onChange }: { isEditing: boolean; onChange: (editing: boolean) => void }) {
+  const { containerProps, pillRef } = useHoverPill<HTMLDivElement>();
+  const options = [
+    { editing: false, label: "Preview", Icon: EyeIcon },
+    { editing: true, label: "Edit", Icon: PencilIcon },
+  ];
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) return;
+    e.preventDefault();
+    const group = e.currentTarget;
+    onChange(!isEditing);
+    requestAnimationFrame(() => group.querySelector<HTMLElement>('[aria-checked="true"]')?.focus());
+  };
+
   return (
     <div
-      className={cn(
-        "grid grid-cols-3 grid-rows-2 gap-0.5 w-24 h-16 sm:w-28 sm:h-18 overflow-hidden select-none rounded-[2px]",
-        className
-      )}
-      aria-hidden="true"
+      {...containerProps}
+      role="radiogroup"
+      aria-label="Invoice mode"
+      onKeyDown={onKeyDown}
+      className={cn("relative grid grid-cols-2 rounded-full p-1", WELL)}
     >
-      {/* Tile 1: Quarter circle curve */}
-      <div className={cn("relative overflow-hidden", themeLight)}>
-        <div className={cn("absolute top-0 left-0 w-full h-full rounded-br-full", themeBg)} />
-        <div className="absolute top-1 left-1 size-2 rounded-full bg-background" />
-      </div>
-      {/* Tile 2: Half moon / circle */}
-      <div className={cn("relative flex items-center justify-center", themeBg)}>
-        <div className={cn("w-3.5 h-7 rounded-r-full", themeLight)} />
-      </div>
-      {/* Tile 3: Top-Right quarter arc */}
-      <div className={cn("relative overflow-hidden", themeLight)}>
-        <div className={cn("absolute bottom-0 right-0 w-full h-full rounded-tl-full", themeBg)} />
-        <div className="absolute bottom-1 right-1 size-2 rounded-full bg-background" />
-      </div>
-      {/* Tile 4: Half circle facing left */}
-      <div className={cn("relative flex items-center justify-start", themeBg)}>
-        <div className="w-3 h-full bg-background/80 rounded-r-full" />
-      </div>
-      {/* Tile 5: Quarter leaf */}
-      <div className={cn("relative overflow-hidden", themeLight)}>
-        <div className={cn("absolute inset-0 rounded-tr-[80%] rounded-bl-[80%]", themeBg)} />
-      </div>
-      {/* Tile 6: Half circle facing right */}
-      <div className={cn("relative flex items-center justify-center", themeLight)}>
-        <div className="w-3.5 h-7 bg-background rounded-l-full" />
+      <span ref={pillRef} aria-hidden className={HOVER_PILL} />
+      <span
+        aria-hidden
+        className={cn(
+          "pointer-events-none absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-full bg-card shadow-[0_1px_2px_rgba(0,0,0,0.06),0_6px_14px_-6px_rgba(0,0,0,0.16)] transition-transform duration-700 motion-reduce:transition-none",
+          SOFT,
+          isEditing && "translate-x-full",
+        )}
+      />
+      {options.map(({ editing, label, Icon }) => {
+        const active = editing === isEditing;
+        return (
+          <button
+            key={label}
+            type="button"
+            role="radio"
+            aria-checked={active}
+            tabIndex={active ? 0 : -1}
+            data-pill
+            onClick={() => onChange(editing)}
+            className={cn(
+              "relative z-10 inline-flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-full px-3 text-xs font-medium transition-colors duration-500 sm:text-sm",
+              FOCUS,
+              active ? "text-foreground" : "text-muted-foreground hover:text-foreground",
+            )}
+          >
+            <Icon className="size-4" />
+            {label}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+function Toolbar({ s }: { s: InvoiceState }) {
+  const { containerProps, pillRef } = useHoverPill<HTMLDivElement>();
+  const actions = [
+    { label: "Print or save as PDF", onClick: s.print, Icon: PrinterIcon },
+    { label: "Download invoice", onClick: s.download, Icon: DownloadIcon },
+  ];
+  return (
+    <div data-arrive className="flex items-center gap-2 print:hidden">
+      <ModeSwitch isEditing={s.isEditing} onChange={s.setIsEditing} />
+      <div {...containerProps} className={cn("relative flex rounded-full p-1", WELL)}>
+        <span ref={pillRef} aria-hidden className={HOVER_PILL} />
+        {actions.map(({ label, onClick, Icon }) => (
+          <button
+            key={label}
+            type="button"
+            data-pill
+            aria-label={label}
+            title={label}
+            onClick={onClick}
+            className={cn(
+              "relative z-10 grid size-8 cursor-pointer place-items-center rounded-full text-muted-foreground transition-colors duration-300 hover:text-foreground active:scale-[0.98]",
+              FOCUS,
+            )}
+          >
+            <Icon className="size-4" />
+          </button>
+        ))}
       </div>
     </div>
   );
 }
 
-function WatermarkArcs({
-  className = "",
-  strokeClassName = "",
-}: {
-  className?: string;
-  strokeClassName?: string;
-}) {
+function CopyChip({ text, label }: { text: string; label: string }) {
+  const [copied, setCopied] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const copy = () => {
+    navigator.clipboard?.writeText(text);
+    setCopied(true);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setCopied(false), 1800);
+  };
   return (
-    <svg
-      viewBox="0 0 160 160"
-      className={cn("pointer-events-none select-none overflow-visible", className)}
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
+    <button
+      type="button"
+      onClick={copy}
+      aria-label={copied ? "Copied" : label}
+      className={cn(
+        "inline-flex h-7 shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-card px-2.5 text-xs font-medium text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.06)] transition-transform duration-200 active:scale-[0.98] print:hidden",
+        FOCUS,
+      )}
     >
+      {copied ? <CheckIcon className="size-3.5" animateOnMount /> : <CopyIcon className="size-3.5" />}
+      {copied ? "Copied" : "Copy"}
+    </button>
+  );
+}
+
+function AddItemButton({ onClick }: { onClick: () => void }) {
+  const ref = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (ref.current) blurIn([ref.current]);
+  }, []);
+  return (
+    <button
+      ref={ref}
+      type="button"
+      onClick={onClick}
+      className={cn(
+        "mt-2 inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full px-4 text-sm font-medium text-foreground transition-colors duration-500 active:scale-[0.98] print:hidden",
+        SOFT,
+        WELL,
+        WELL_HOVER,
+        FOCUS,
+      )}
+    >
+      <PlusIcon className="size-4" />
+      Add line item
+    </button>
+  );
+}
+
+function RemoveButton({ onClick }: { onClick: (e: { currentTarget: HTMLElement }) => void }) {
+  return (
+    <button
+      type="button"
+      aria-label="Remove item"
+      onClick={onClick}
+      className={cn(
+        "grid size-7 cursor-pointer place-items-center rounded-full text-muted-foreground transition-colors duration-500 hover:text-destructive active:scale-[0.98]",
+        SOFT,
+        WELL_HOVER,
+        FOCUS,
+      )}
+    >
+      <Trash2Icon className="size-4" />
+    </button>
+  );
+}
+
+const COLS = "grid-cols-[minmax(0,1fr)_auto] sm:grid-cols-[minmax(0,1fr)_6rem_3.5rem_6.5rem]";
+const COLS_EDIT = "grid-cols-[minmax(0,1fr)_auto] sm:grid-cols-[minmax(0,1fr)_6rem_3.5rem_6.5rem_2rem]";
+
+/** Line items: a header, then one row per item. Rows arrive cell by cell, left to right. */
+function Items({
+  s,
+  headClassName,
+  rowClassName,
+}: {
+  s: InvoiceState;
+  headClassName?: string;
+  rowClassName?: string;
+}) {
+  const rows = useRef<HTMLDivElement>(null);
+  const count = s.data.items.length;
+  const last = useRef(count);
+
+  // A row added after mount plays its own cells in; the first render is the page arrival.
+  useEffect(() => {
+    const grew = count > last.current;
+    last.current = count;
+    const row = rows.current?.lastElementChild;
+    if (grew && row) blurIn(Array.from(row.querySelectorAll<HTMLElement>("[data-arrive]")), 55, 120);
+  }, [count]);
+
+  const cols = s.isEditing ? COLS_EDIT : COLS;
+  const remove = (index: number) => (e: { currentTarget: HTMLElement }) =>
+    s.removeItem(index, e.currentTarget.closest<HTMLElement>("[data-row]"));
+
+  return (
+    <div role="table" aria-label="Line items" data-swap>
+      <div role="row" data-row className={cn("grid items-center gap-x-3 px-3 py-2 text-xs sm:px-4", cols, headClassName ?? "text-muted-foreground")}>
+        <span role="columnheader" data-arrive>Description</span>
+        <span role="columnheader" data-arrive className="hidden text-right sm:block">Rate</span>
+        <span role="columnheader" data-arrive className="hidden text-right sm:block">Qty</span>
+        <span role="columnheader" data-arrive className="text-right">Amount</span>
+        {s.isEditing && <span aria-hidden className="hidden sm:block" />}
+      </div>
+
+      <div ref={rows} className="mt-1 flex flex-col gap-0.5">
+        {s.data.items.map((item, i) => {
+          const at = (key: string) => s.f(`items.${i}.${key}`);
+          const rate = item.unitPrice ?? "";
+          return (
+            <div
+              key={i}
+              role="row"
+              data-row
+              className={cn(
+                "grid items-start gap-x-3 gap-y-1 rounded-2xl px-3 py-3 transition-colors duration-500 hover:bg-muted/50 sm:px-4",
+                SOFT,
+                cols,
+                rowClassName,
+              )}
+            >
+              <div role="cell" data-arrive className="min-w-0 space-y-1.5">
+                <Field {...at("item")} placeholder="Item" className="text-sm font-medium text-foreground" />
+                <Field {...at("description")} placeholder="Description" className="text-xs text-muted-foreground" />
+              </div>
+              <div role="cell" data-arrive className="hidden text-right text-sm text-muted-foreground tabular-nums sm:block">
+                <Field {...at("unitPrice")} placeholder="Rate" align="right" />
+              </div>
+              <div role="cell" data-arrive className="hidden text-right text-sm text-muted-foreground tabular-nums sm:block">
+                <Field {...at("qty")} placeholder="Qty" align="right" />
+              </div>
+              <div role="cell" data-arrive className="text-right text-sm font-medium text-foreground tabular-nums">
+                <Field {...at("total")} placeholder="Amount" align="right" />
+              </div>
+              {s.isEditing && (
+                <div role="cell" data-arrive className="hidden justify-end sm:flex">
+                  <RemoveButton onClick={remove(i)} />
+                </div>
+              )}
+              {/* Small screens fold quantity and rate under the name. */}
+              <div data-arrive className="col-span-2 flex items-center gap-2 text-xs text-muted-foreground tabular-nums sm:hidden">
+                {s.isEditing ? (
+                  <>
+                    <div className="w-14"><Field {...at("qty")} placeholder="Qty" /></div>
+                    <span aria-hidden>×</span>
+                    <div className="w-24"><Field {...at("unitPrice")} placeholder="Rate" /></div>
+                    <span className="ml-auto"><RemoveButton onClick={remove(i)} /></span>
+                  </>
+                ) : (
+                  <span>{rate ? `${item.qty} × ${rate}` : `Qty ${item.qty}`}</span>
+                )}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+      {s.isEditing && <AddItemButton onClick={s.addItem} />}
+    </div>
+  );
+}
+
+function Totals({ s, theme }: LayoutProps) {
+  const row = (label: string, path: string) =>
+    s.has(path) && (
+      <div className="flex items-center justify-between gap-6 px-1 text-sm">
+        <span className="text-muted-foreground">{label}</span>
+        <div className="w-32 text-right font-medium text-foreground tabular-nums">
+          <Field {...s.f(path)} placeholder={label} align="right" />
+        </div>
+      </div>
+    );
+  return (
+    <div data-arrive className="space-y-2.5">
+      {row("Subtotal", "subtotal")}
+      {row("Discount", "discount")}
+      {row("Tax", "tax")}
+      <div className={cn("flex items-center justify-between gap-6 rounded-[1.25rem] px-4 py-3", solid(theme.bg))}>
+        <span className="text-sm font-medium">Total due</span>
+        <div className="w-36 text-right text-xl font-semibold tabular-nums sm:text-2xl">
+          <Field {...s.f("grandTotal")} placeholder="Total due" align="right" inputClassName={INPUT_ON_SOLID} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Terms({ s }: { s: InvoiceState }) {
+  const terms = s.data.terms ?? [];
+  if (!terms.length && !s.data.signatory) return null;
+  return (
+    <div className="grid gap-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
+      <div data-arrive className="space-y-1.5">
+        {terms.length > 0 && <p className="text-xs font-medium text-foreground">Terms</p>}
+        {terms.map((_, i) => (
+          <Field key={i} {...s.f(`terms.${i}`)} placeholder="Term" multiline className="max-w-prose text-xs leading-relaxed text-muted-foreground" />
+        ))}
+      </div>
+      {s.data.signatory && (
+        <div data-arrive className="min-w-40 space-y-0.5 sm:text-right">
+          <div aria-hidden className="mb-2 h-px w-full bg-foreground/15" />
+          <Field {...s.f("signatory.name")} placeholder="Signatory" className="text-sm font-medium text-foreground" align="right" />
+          <Field {...s.f("signatory.title")} placeholder="Title" className="text-xs text-muted-foreground" align="right" />
+        </div>
+      )}
+    </div>
+  );
+}
+
+function ContactLine({
+  s,
+  path,
+  Icon,
+  tone = "text-muted-foreground",
+  accent,
+  onSolid = false,
+}: {
+  s: InvoiceState;
+  path: string;
+  Icon: typeof PhoneIcon;
+  tone?: string;
+  accent?: string;
+  onSolid?: boolean;
+}) {
+  if (!s.has(path)) return null;
+  return (
+    <div className={cn("flex items-start gap-2.5 text-sm", tone)}>
+      <span className={cn("mt-0.5 grid size-5 shrink-0 place-items-center rounded-full", accent)}>
+        <Icon animated={false} className="size-3" />
+      </span>
+      <div className="min-w-0 flex-1">
+        <Field {...s.f(path)} placeholder="Contact" inputClassName={onSolid ? INPUT_ON_SOLID : undefined} />
+      </div>
+    </div>
+  );
+}
+
+function Meta({ s, rows }: { s: InvoiceState; rows: [string, string][] }) {
+  return (
+    <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1.5 text-sm">
+      {rows.map(([label, path]) =>
+        s.has(path) ? (
+          <div key={path} className="contents">
+            <dt className="text-muted-foreground">{label}</dt>
+            <dd className="text-right font-medium text-foreground tabular-nums">
+              <Field {...s.f(path)} placeholder={label} align="right" />
+            </dd>
+          </div>
+        ) : null,
+      )}
+    </dl>
+  );
+}
+
+// ==========================================
+// DEFAULT: clean tray with soft wells
+// ==========================================
+function DefaultLayout({ s, theme }: LayoutProps) {
+  const { data } = s;
+  return (
+    <div className={cn(TRAY, "p-3 sm:p-6 md:p-8")}>
+      <header className="flex flex-wrap items-center justify-between gap-3">
+        <div data-arrive className="flex min-w-0 items-center gap-3">
+          <span className={cn("grid size-10 shrink-0 place-items-center rounded-full", theme.lightBg)}>
+            <FileTextIcon animated={false} className="size-5" />
+          </span>
+          <div className="min-w-0">
+            <Field {...s.f("companyName")} placeholder="Company" className="text-sm font-medium text-foreground" />
+            <Field {...s.f("companyContact.address")} placeholder="Address" className="text-xs text-muted-foreground" />
+          </div>
+        </div>
+        <Toolbar s={s} />
+      </header>
+
+      <section data-arrive className="mt-6 space-y-2 sm:mt-8">
+        <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+          <span>Invoice</span>
+          <div className={cn("font-medium text-foreground", s.isEditing && "w-28")}><Field {...s.f("invoiceNumber")} placeholder="Number" /></div>
+          <StatusChip status={data.status} />
+        </div>
+        <div className="text-4xl font-semibold tracking-tight text-foreground tabular-nums sm:text-5xl">
+          <Field {...s.f("grandTotal")} placeholder="Total" inputClassName="text-2xl" />
+        </div>
+        {s.has("dateDue") && (
+          <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
+            <span>Due</span>
+            <div className="w-40"><Field {...s.f("dateDue")} placeholder="Due date" className="text-foreground" /></div>
+          </div>
+        )}
+      </section>
+
+      <section className="mt-6 grid gap-2 sm:mt-8 sm:grid-cols-3">
+        <div data-arrive className={cn("space-y-1 rounded-[1.25rem] p-4", WELL)}>
+          <p className={cn(LABEL, "mb-2")}>Billed to</p>
+          <Field {...s.f("invoiceTo.name")} placeholder="Client" className="text-sm font-medium text-foreground" />
+          <Field {...s.f("invoiceTo.company")} placeholder="Company" className="text-xs text-muted-foreground" />
+          <Field {...s.f("invoiceTo.email")} placeholder="Email" className="text-xs text-muted-foreground" />
+          <Field {...s.f("invoiceTo.address")} placeholder="Address" className="text-xs text-muted-foreground" />
+        </div>
+        <div data-arrive className={cn("space-y-1 rounded-[1.25rem] p-4", WELL)}>
+          <p className={cn(LABEL, "mb-2")}>From</p>
+          <Field {...s.f("invoiceFrom.name")} placeholder="Name" className="text-sm font-medium text-foreground" />
+          <Field {...s.f("invoiceFrom.company")} placeholder="Company" className="text-xs text-muted-foreground" />
+          <Field {...s.f("companyContact.email")} placeholder="Email" className="text-xs text-muted-foreground" />
+          <Field {...s.f("companyContact.phone")} placeholder="Phone" className="text-xs text-muted-foreground" />
+        </div>
+        <div data-arrive className={cn("rounded-[1.25rem] p-4", WELL)}>
+          <p className={cn(LABEL, "mb-2")}>Details</p>
+          <Meta s={s} rows={[["Issued", "dateIssued"], ["Due", "dateDue"], ["Sales rep", "salesPerson"]]} />
+        </div>
+      </section>
+
+      <section className="mt-6 sm:mt-8">
+        <p data-arrive className={cn(LABEL, "mb-1 px-1")}>Services · {data.items.length}</p>
+        <Items s={s} />
+      </section>
+
+      <footer className="mt-6 grid gap-6 sm:mt-8 md:grid-cols-[minmax(0,1fr)_19rem]">
+        <div className="space-y-4">
+          {s.has("billTo.bankName", "billTo.iban", "billTo.swift") && (
+            <div data-arrive className={cn("space-y-2 rounded-[1.25rem] p-4 text-sm", WELL)}>
+              <div className="flex items-center justify-between gap-3">
+                <p className={LABEL}>Pay by bank transfer</p>
+                {data.billTo?.iban && <CopyChip text={data.billTo.iban} label="Copy IBAN" />}
+              </div>
+              <Field {...s.f("billTo.bankName")} placeholder="Bank" className="font-medium text-foreground" />
+              <Field {...s.f("billTo.iban")} placeholder="IBAN" className="text-xs text-muted-foreground tabular-nums" />
+              <Field {...s.f("billTo.swift")} placeholder="SWIFT" className="text-xs text-muted-foreground tabular-nums" />
+            </div>
+          )}
+          {s.has("note") && (
+            <div data-arrive>
+              <Field {...s.f("note")} placeholder="Note" multiline className="max-w-prose text-xs leading-relaxed text-muted-foreground" />
+            </div>
+          )}
+        </div>
+        <Totals s={s} theme={theme} />
+      </footer>
+    </div>
+  );
+}
+
+// ==========================================
+// SPLIT: a dark inset panel beside a light document
+// ==========================================
+function SplitLayout({ s, theme }: LayoutProps) {
+  const onDark = "text-background/70";
+  const chip = "bg-background/15";
+  return (
+    <div className={cn(TRAY, "p-2")}>
+      <div className="grid gap-2 md:grid-cols-[minmax(0,4fr)_minmax(0,9fr)]">
+        <aside className="flex flex-col gap-7 rounded-[1.25rem] bg-foreground p-5 text-background sm:p-6">
+          <div data-arrive className="flex items-center gap-3">
+            <span className={cn("grid size-11 shrink-0 place-items-center rounded-full", theme.inverse)}>
+              <FileTextIcon animated={false} className="size-5" />
+            </span>
+            <div className="min-w-0">
+              <Field {...s.f("companyName")} placeholder="Company" inputClassName={INPUT_ON_SOLID} className="text-base font-medium" />
+              <Field {...s.f("tagline")} placeholder="Tagline" inputClassName={INPUT_ON_SOLID} className={cn("text-xs", onDark)} />
+            </div>
+          </div>
+
+          <div data-arrive className="space-y-2">
+            <p className="text-xs text-background/60">Billed to</p>
+            <Field {...s.f("invoiceTo.name")} placeholder="Client" inputClassName={INPUT_ON_SOLID} className="text-xl font-medium tracking-tight" />
+            <Field {...s.f("invoiceTo.company")} placeholder="Company" inputClassName={INPUT_ON_SOLID} className={cn("text-sm", onDark)} />
+            <div className="space-y-2 pt-1">
+              <ContactLine s={s} path="invoiceTo.phone" Icon={PhoneIcon} tone={onDark} accent={chip} onSolid />
+              <ContactLine s={s} path="invoiceTo.email" Icon={MailIcon} tone={onDark} accent={chip} onSolid />
+              <ContactLine s={s} path="invoiceTo.address" Icon={MapPinIcon} tone={onDark} accent={chip} onSolid />
+            </div>
+          </div>
+
+          {s.has("paymentMethod.accountNo", "paymentMethod.accountName", "paymentMethod.branchName") && (
+            <div data-arrive className="space-y-2">
+              <p className="text-xs text-background/60">Payment method</p>
+              <div className="space-y-1 text-sm">
+                <Field {...s.f("paymentMethod.accountNo")} placeholder="Account no." inputClassName={INPUT_ON_SOLID} className="font-medium tabular-nums" />
+                <Field {...s.f("paymentMethod.accountName")} placeholder="Account name" inputClassName={INPUT_ON_SOLID} className={onDark} />
+                <Field {...s.f("paymentMethod.branchName")} placeholder="Branch" inputClassName={INPUT_ON_SOLID} className={onDark} />
+              </div>
+            </div>
+          )}
+
+          <div data-arrive className="mt-auto space-y-2">
+            <ContactLine s={s} path="companyContact.phone" Icon={PhoneIcon} tone={onDark} accent={chip} onSolid />
+            <ContactLine s={s} path="companyContact.email" Icon={MailIcon} tone={onDark} accent={chip} onSolid />
+            <ContactLine s={s} path="companyContact.website" Icon={GlobeIcon} tone={onDark} accent={chip} onSolid />
+          </div>
+        </aside>
+
+        <div className="flex min-w-0 flex-col gap-6 p-3 sm:gap-7 sm:p-6">
+          <div className="flex justify-end"><Toolbar s={s} /></div>
+
+          <div data-arrive className="flex flex-wrap items-end justify-between gap-3">
+            <h2 className="text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">Invoice</h2>
+            <StatusChip status={s.data.status} />
+          </div>
+
+          <div data-arrive className={cn("grid gap-x-6 gap-y-3 rounded-[1.25rem] p-4 sm:grid-cols-2", WELL)}>
+            <Meta s={s} rows={[["Invoice no.", "invoiceNumber"], ["Date", "dateIssued"], ["Due", "dateDue"]]} />
+            {s.has("invoiceFrom.name", "invoiceFrom.company") && (
+              <div className="space-y-0.5">
+                <p className={LABEL}>From</p>
+                <Field {...s.f("invoiceFrom.name")} placeholder="Name" className="text-sm font-medium text-foreground" />
+                <Field {...s.f("invoiceFrom.company")} placeholder="Company" className="text-xs text-muted-foreground" />
+                <Field {...s.f("invoiceFrom.email")} placeholder="Email" className="text-xs text-muted-foreground" />
+              </div>
+            )}
+          </div>
+
+          <Items s={s} />
+
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_17rem]">
+            <div className="hidden lg:block" />
+            <Totals s={s} theme={theme} />
+          </div>
+          <Terms s={s} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ==========================================
+// GEOMETRIC: soft shape tiles, big title, accent bars
+// ==========================================
+function Tiles({ theme }: { theme: Theme }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const fill = solid(theme.bg);
+  const tiles = [
+    [fill, "rounded-tl-full"],
+    [theme.lightBg, "rounded-r-full"],
+    [fill, "rounded-br-full rounded-tl-lg"],
+    [theme.lightBg, "rounded-l-full"],
+    [fill, "rounded-tr-full rounded-bl-full"],
+    [theme.lightBg, "rounded-full"],
+  ];
+
+  // Shapes scale and blur in one by one, 55 ms apart.
+  useEffect(() => {
+    const host = ref.current;
+    if (!host || prefersReducedMotion()) return;
+    const animations = Array.from(host.children).map((tile, i) =>
+      (tile as HTMLElement).animate(
+        [
+          { opacity: 0, transform: "scale(0.5)", filter: "blur(6px)" },
+          { opacity: 1, transform: "scale(1)", filter: "blur(0px)" },
+        ],
+        { duration: 450, delay: i * 55, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "backwards" },
+      ),
+    );
+    return () => animations.forEach((a) => a.cancel());
+  }, []);
+
+  return (
+    <div ref={ref} aria-hidden className="grid h-[4.5rem] w-28 grid-cols-3 grid-rows-2 gap-1 select-none sm:h-20 sm:w-32">
+      {tiles.map(([color, shape], i) => (
+        <div key={i} className={cn(color, shape)} />
+      ))}
+    </div>
+  );
+}
+
+function Arcs() {
+  return (
+    <svg viewBox="0 0 160 160" aria-hidden fill="none" className="pointer-events-none absolute -bottom-16 -right-16 size-72 select-none text-foreground/[0.05]">
       {[28, 50, 72, 94, 116, 138, 160].map((r) => (
-        <circle
-          key={r}
-          cx="0"
-          cy="160"
-          r={r}
-          stroke="currentColor"
-          strokeWidth="1.5"
-          className={cn("transition-colors", strokeClassName)}
-        />
+        <circle key={r} cx="160" cy="160" r={r} stroke="currentColor" strokeWidth="1.5" />
       ))}
     </svg>
   );
 }
 
+function GeometricLayout({ s, theme }: LayoutProps) {
+  const fill = solid(theme.bg);
+  return (
+    <div className={cn(TRAY, "relative overflow-hidden p-4 sm:p-8 md:p-10")}>
+      <Arcs />
+      <div className="relative flex flex-col gap-6 sm:gap-8">
+        <div className="flex justify-end"><Toolbar s={s} /></div>
+
+        <header className="flex flex-wrap items-start justify-between gap-4">
+          <div className="space-y-3">
+            <Tiles theme={theme} />
+            <div data-arrive className="max-w-64">
+              <Field {...s.f("tagline")} placeholder="Tagline" className={cn("text-xs font-medium leading-relaxed", theme.text)} />
+            </div>
+          </div>
+          <div data-arrive className="flex items-center gap-2.5">
+            <Field {...s.f("companyName")} placeholder="Company" className="text-sm font-semibold tracking-tight text-foreground" />
+            <span className={cn("grid size-8 place-items-center rounded-full", fill)}>
+              <FileTextIcon animated={false} className="size-4" />
+            </span>
+          </div>
+        </header>
+
+        <div data-arrive className="space-y-2">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <h2 className="text-5xl font-semibold tracking-tight text-foreground sm:text-7xl">Invoice</h2>
+            <StatusChip status={s.data.status} />
+          </div>
+          <div aria-hidden className={cn("h-1 w-full rounded-full", fill)} />
+        </div>
+
+        <section className="grid gap-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-8">
+          <div className="min-w-0 space-y-3">
+            <p data-arrive className="text-sm font-medium text-foreground">Invoice to</p>
+            <div data-arrive className={cn("inline-block max-w-full rounded-full px-5 py-2", fill)}>
+              <Field {...s.f("invoiceTo.name")} placeholder="Client" inputClassName={INPUT_ON_SOLID} className="truncate text-lg font-semibold tracking-tight sm:text-xl" />
+            </div>
+            <div data-arrive className="max-w-lg text-sm leading-relaxed text-muted-foreground">
+              <Field {...s.f("invoiceTo.description")} placeholder="Description" multiline />
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {(
+                [
+                  ["invoiceTo.phone", PhoneIcon],
+                  ["invoiceTo.email", MailIcon],
+                  ["invoiceTo.address", MapPinIcon],
+                ] as const
+              ).map(([path, Icon]) =>
+                s.has(path) ? (
+                  <div key={path} data-arrive className={cn("flex min-w-0 max-w-full items-center gap-2 rounded-full py-1 pl-1 pr-3 text-xs font-medium text-foreground", WELL)}>
+                    <span className={cn("grid size-6 shrink-0 place-items-center rounded-full", theme.lightBg)}>
+                      <Icon animated={false} className="size-3" />
+                    </span>
+                    <Field {...s.f(path)} placeholder="Contact" />
+                  </div>
+                ) : null,
+              )}
+            </div>
+          </div>
+          <div data-arrive className={cn("h-fit min-w-52 rounded-[1.25rem] p-4", WELL)}>
+            <Meta s={s} rows={[["No.", "invoiceNumber"], ["Date", "dateIssued"], ["Due", "dateDue"]]} />
+          </div>
+        </section>
+
+        <Items
+          s={s}
+          headClassName={cn("rounded-full py-2.5 text-xs font-semibold", fill)}
+          rowClassName="even:bg-[#F7F7F6] dark:even:bg-background/50"
+        />
+
+        <div className="grid gap-6 sm:grid-cols-[minmax(0,1fr)_19rem]">
+          <div className="space-y-5">
+            <Terms s={s} />
+            <div data-arrive className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-x-6">
+              <ContactLine s={s} path="companyContact.phone" Icon={PhoneIcon} accent={theme.lightBg} />
+              <ContactLine s={s} path="companyContact.email" Icon={MailIcon} accent={theme.lightBg} />
+              <ContactLine s={s} path="companyContact.address" Icon={MapPinIcon} accent={theme.lightBg} />
+            </div>
+          </div>
+          <Totals s={s} theme={theme} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ==========================================
+// INVOICE
+// ==========================================
+const LAYOUTS: Record<InvoiceVariant, (props: LayoutProps) => ReactNode> = {
+  default: DefaultLayout,
+  split: SplitLayout,
+  geometric: GeometricLayout,
+};
+
 export default function Invoice({
   invoiceData,
   variant = "default",
   color = "primary",
+  onChange,
 }: {
   invoiceData: InvoiceData;
   variant?: InvoiceVariant;
   color?: InvoiceColor;
+  /** Called with the full invoice after every edit. */
+  onChange?: (data: InvoiceData) => void;
 }) {
-  const [data, setData] = useState<InvoiceData>(invoiceData);
-  const [isEditing, setIsEditing] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  const s = useInvoice(invoiceData, root, onChange);
+  const { theme, style } = getThemeStyles(color);
+  const Layout = LAYOUTS[variant] ?? DefaultLayout;
 
-  const { theme, style } = getThemeStyles(color as string);
-
-  const handleMainChange = (field: string, value: string) =>
-    setData((prev) => ({ ...prev, [field]: value }));
-  const handleNestedChange = (
-    section:
-      | "invoiceTo"
-      | "billTo"
-      | "invoiceFrom"
-      | "paymentMethod"
-      | "companyContact",
-    field: string,
-    value: string,
-  ) =>
-    setData((prev) => ({
-      ...prev,
-      [section]: {
-        ...((prev[section] as Record<string, unknown>) || {}),
-        [field]: value,
-      },
-    }));
-  const handleItemChange = (
-    index: number,
-    field: keyof InvoiceItem,
-    value: string,
-  ) => {
-    const newItems = [...data.items];
-    newItems[index] = { ...newItems[index], [field]: value };
-    setData({ ...data, items: newItems });
-  };
-
-  const addItem = () =>
-    setData({
-      ...data,
-      items: [
-        ...data.items,
-        { item: "New Item", description: "Item description", hours: 0, qty: 1, total: "$100" },
-      ],
-    });
-  const removeItem = (index: number) =>
-    setData({ ...data, items: data.items.filter((_, i) => i !== index) });
-
-  const handlePrint = () => window.print();
-
-  const handleDownload = () => {
-    const blob = new Blob([JSON.stringify(data, null, 2)], {
-      type: "application/json",
-    });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `Invoice_${data.invoiceNumber.replace("#", "")}.json`;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
+  // The whole sheet arrives top to bottom, each row left to right.
+  useEffect(() => {
+    if (root.current) arriveIn(root.current, 0);
+  }, [variant]);
+  useSwapBlur(root, s.isEditing);
 
   return (
-    <div style={style} className="w-full max-w-full font-sans transition-colors duration-300">
-      {/* ========================================================================= */}
-      {/* 1. CORPORATE EXECUTIVE VARIANT */}
-      {/* ========================================================================= */}
-      {variant === "corporate" && (
-        <div className="bg-card border-2 border-foreground/80 dark:border-foreground/20 shadow-2xl rounded-2xl overflow-hidden w-full">
-          {/* Action Toolbar */}
-          <div className="bg-foreground text-background dark:bg-muted dark:text-foreground p-3 sm:px-6 sm:py-2.5 border-b border-border flex items-center justify-end print:hidden">
-            <div className="flex items-center gap-1.5 sm:gap-2">
-              <button
-                onClick={() => setIsEditing(!isEditing)}
-                className={cn(
-                  "px-3 py-1.5 sm:px-3.5 sm:py-1.5 rounded-xl font-semibold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer shadow-sm",
-                  theme.bg
-                )}
-                title={isEditing ? "Save Statement" : "Edit Statement"}
-              >
-                {isEditing ? <Save className="w-3.5 h-3.5" /> : <Edit3 className="w-3.5 h-3.5" />}
-                <span>{isEditing ? "Save" : "Edit"}</span>
-              </button>
-              <button
-                onClick={handlePrint}
-                className="px-2.5 py-1.5 sm:px-3 sm:py-1.5 rounded-xl bg-background/10 hover:bg-background/20 text-background/85 border-background/15 dark:bg-card dark:hover:bg-background dark:text-foreground dark:border-border font-semibold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer border"
-                title="Print PDF"
-              >
-                <Printer className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">Print</span>
-              </button>
-              <button
-                onClick={handleDownload}
-                className="px-2.5 py-1.5 sm:px-3 sm:py-1.5 rounded-xl bg-background/10 hover:bg-background/20 text-background/85 border-background/15 dark:bg-card dark:hover:bg-background dark:text-foreground dark:border-border font-semibold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer border"
-                title="Export JSON"
-              >
-                <Download className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">JSON</span>
-              </button>
-            </div>
-          </div>
-
-          {/* Top Corporate Banner */}
-          <div className={cn("p-6 sm:p-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6", theme.bg)}>
-            <div className="flex items-center gap-3.5 sm:gap-4">
-              <div className={cn("w-11 h-11 sm:w-13 sm:h-13 rounded-2xl shadow-xl flex items-center justify-center shrink-0", theme.inverse)}>
-                <Building2 className="w-6 h-6" />
-              </div>
-              <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-2">
-                  <h1 className={cn("text-xl sm:text-2xl font-bold tracking-tight", theme.fg)}>AVARA_UI</h1>
-                  <CheckCircle2 className={cn("w-4 h-4 sm:hidden shrink-0", theme.fg)} />
-                </div>
-                <p className={cn("text-[11px] sm:text-xs mt-0.5 break-words", theme.fgMuted)}>450 South Brand Brooklyn, CA 91905</p>
-              </div>
-            </div>
-
-            <div className={cn("text-left sm:text-right w-full sm:w-auto pt-2 sm:pt-0 border-t sm:border-none", theme.fgBorder)}>
-              <span className={cn("hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold shadow-md mb-1.5", theme.inverse)}>
-                <CheckCircle2 className="w-3.5 h-3.5" /> VERIFIED STATEMENT
-              </span>
-              <EditableInput
-                isEditing={isEditing}
-                value={data.invoiceNumber}
-                onChange={(e) => handleMainChange("invoiceNumber", e.target.value)}
-                align="right"
-                inputBg={cn("border font-mono font-bold", theme.fgSoft, theme.fg)}
-                className={cn("text-2xl sm:text-3xl font-bold font-mono break-all tracking-tight", theme.fg)}
-              />
-            </div>
-          </div>
-
-          {/* Metadata Strip */}
-          <div className="p-4 sm:p-8 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 bg-muted border-b border-border">
-            <div className="p-4 rounded-xl bg-card border border-border shadow-sm space-y-1">
-              <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground block mb-2">Invoice To</span>
-              <EditableInput isEditing={isEditing} value={data.invoiceTo.name} onChange={(e) => handleNestedChange("invoiceTo", "name", e.target.value)} className="font-semibold text-foreground text-sm" />
-              <EditableInput isEditing={isEditing} value={data.invoiceTo.company} onChange={(e) => handleNestedChange("invoiceTo", "company", e.target.value)} className="text-xs text-muted-foreground" />
-              <EditableInput isEditing={isEditing} value={data.invoiceTo.email} onChange={(e) => handleNestedChange("invoiceTo", "email", e.target.value)} className="text-xs text-muted-foreground break-all" />
-            </div>
-            <div className="p-4 rounded-xl bg-card border border-border shadow-sm space-y-1">
-              <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground block mb-2">Schedule & Due</span>
-              <p className="text-xs text-muted-foreground flex items-center justify-between">Issued: <EditableInput isEditing={isEditing} value={data.dateIssued} onChange={(e) => handleMainChange("dateIssued", e.target.value)} className="font-semibold text-foreground" /></p>
-              <p className="text-xs text-muted-foreground flex items-center justify-between">Due Date: <EditableInput isEditing={isEditing} value={data.dateDue} onChange={(e) => handleMainChange("dateDue", e.target.value)} className="font-semibold text-foreground" /></p>
-              <p className="text-xs text-muted-foreground flex items-center justify-between">Rep: <EditableInput isEditing={isEditing} value={data.salesPerson} onChange={(e) => handleMainChange("salesPerson", e.target.value)} className="font-semibold text-foreground" /></p>
-            </div>
-            <div className="p-4 rounded-xl bg-card border border-border shadow-sm space-y-1">
-              <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground block mb-2">Settlement Account</span>
-              <EditableInput isEditing={isEditing} value={data.billTo?.bankName} onChange={(e) => handleNestedChange("billTo", "bankName", e.target.value)} className="text-xs text-muted-foreground font-semibold" />
-              <EditableInput isEditing={isEditing} value={data.billTo?.iban} onChange={(e) => handleNestedChange("billTo", "iban", e.target.value)} className="text-xs font-mono text-muted-foreground break-all" />
-              <EditableInput isEditing={isEditing} value={data.billTo?.swift} onChange={(e) => handleNestedChange("billTo", "swift", e.target.value)} className="text-xs font-mono text-muted-foreground break-all" />
-            </div>
-          </div>
-
-          {/* Items Section: Mobile Executive Cards (< sm) & Desktop Table View (>= sm) */}
-          <div className="p-4 sm:p-8">
-            {/* Mobile Executive Card View (< sm) */}
-            <div className="block sm:hidden space-y-3 mb-6">
-              {data.items.map((item, idx) => (
-                <div
-                  key={idx}
-                  className="p-4 rounded-2xl bg-muted/60 border border-border space-y-3 shadow-sm"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className={cn("text-[10px] font-mono font-semibold tracking-wider uppercase px-2.5 py-1 rounded-md shadow-sm", theme.bg)}>
-                      SERVICE #{idx + 1}
-                    </span>
-                    {isEditing && (
-                      <button
-                        onClick={() => removeItem(idx)}
-                        className="p-1.5 rounded-lg text-rose-500 hover:text-rose-600 border border-rose-200 dark:border-rose-900/60 bg-rose-50 dark:bg-rose-950/40 cursor-pointer"
-                        title="Remove service item"
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </button>
-                    )}
-                  </div>
-
-                  <div className="space-y-1">
-                    <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground block">Service Description</span>
-                    <EditableInput
-                      isEditing={isEditing}
-                      value={item.item}
-                      onChange={(e) => handleItemChange(idx, "item", e.target.value)}
-                      inputBg="bg-card text-foreground border border-border font-semibold text-xs"
-                      className="font-semibold text-foreground text-sm"
-                    />
-                    <EditableInput
-                      isEditing={isEditing}
-                      value={item.description}
-                      onChange={(e) => handleItemChange(idx, "description", e.target.value)}
-                      inputBg="bg-card text-foreground border border-border text-xs"
-                      className="text-xs text-muted-foreground"
-                    />
-                  </div>
-
-                  <div className="grid grid-cols-3 gap-2 pt-2 border-t border-border text-xs">
-                    <div className="bg-card p-2.5 rounded-xl border border-border">
-                      <span className="text-[9px] font-semibold text-muted-foreground block uppercase mb-0.5">Hours</span>
-                      <EditableInput
-                        isEditing={isEditing}
-                        value={item.hours}
-                        onChange={(e) => handleItemChange(idx, "hours", e.target.value)}
-                        inputBg="bg-muted text-foreground border border-border text-xs"
-                        className="font-semibold text-foreground text-xs"
-                      />
-                    </div>
-                    <div className="bg-card p-2.5 rounded-xl border border-border">
-                      <span className="text-[9px] font-semibold text-muted-foreground block uppercase mb-0.5">Qty</span>
-                      <EditableInput
-                        isEditing={isEditing}
-                        value={item.qty}
-                        onChange={(e) => handleItemChange(idx, "qty", e.target.value)}
-                        inputBg="bg-muted text-foreground border border-border text-xs"
-                        className="font-semibold text-foreground text-xs"
-                      />
-                    </div>
-                    <div className="bg-card p-2.5 rounded-xl border border-border">
-                      <span className="text-[9px] font-semibold text-muted-foreground block uppercase mb-0.5">Amount</span>
-                      <EditableInput
-                        isEditing={isEditing}
-                        value={item.total}
-                        onChange={(e) => handleItemChange(idx, "total", e.target.value)}
-                        align="right"
-                        inputBg="bg-muted text-foreground border border-border text-xs font-semibold"
-                        className="font-semibold text-foreground text-xs"
-                      />
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Desktop Table View (>= sm) */}
-            <div className="hidden sm:block rounded-xl border border-border mb-6 overflow-hidden">
-              <table className="w-full text-left text-xs sm:text-sm border-collapse">
-                <thead className="bg-foreground text-background dark:bg-muted dark:text-foreground text-xs uppercase tracking-wider font-semibold">
-                  <tr>
-                    <th className="p-3.5 w-10">#</th>
-                    <th className="p-3.5">Service Description</th>
-                    <th className="p-3.5 text-right w-20">Qty</th>
-                    <th className="p-3.5 text-right w-28">Amount</th>
-                    {isEditing && <th className="p-3.5 text-center w-12">Act</th>}
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-border">
-                  {data.items.map((item, idx) => (
-                    <tr key={idx} className="hover:bg-muted">
-                      <td className="p-3.5 font-mono text-xs text-muted-foreground">{idx + 1}</td>
-                      <td className="p-3.5 space-y-1">
-                        <EditableInput isEditing={isEditing} value={item.item} onChange={(e) => handleItemChange(idx, "item", e.target.value)} className="font-semibold text-foreground" />
-                        <EditableInput isEditing={isEditing} value={item.description} onChange={(e) => handleItemChange(idx, "description", e.target.value)} className="text-xs text-muted-foreground" />
-                      </td>
-                      <td className="p-3.5 text-right font-medium">
-                        <EditableInput isEditing={isEditing} value={item.qty} onChange={(e) => handleItemChange(idx, "qty", e.target.value)} align="right" />
-                      </td>
-                      <td className="p-3.5 text-right font-semibold text-foreground">
-                        <EditableInput isEditing={isEditing} value={item.total} onChange={(e) => handleItemChange(idx, "total", e.target.value)} align="right" />
-                      </td>
-                      {isEditing && (
-                        <td className="p-3.5 text-center">
-                          <button onClick={() => removeItem(idx)} className="text-rose-500 hover:text-rose-700 p-1 cursor-pointer"><Trash2 className="w-4 h-4" /></button>
-                        </td>
-                      )}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-
-            {isEditing && (
-              <button onClick={addItem} className={cn("flex items-center gap-2 text-xs font-semibold mb-6 px-3.5 py-2 rounded-xl border border-border bg-muted/60 hover:bg-muted transition-all cursor-pointer shadow-sm", theme.text)}>
-                <Plus className="w-4 h-4" /> Add Service Item
-              </button>
-            )}
-
-            {/* Footer Summary */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center pt-6 border-t border-border">
-              <div className="p-4 rounded-xl bg-muted border border-border flex items-center gap-4">
-                <QrCode className="w-10 h-10 text-foreground shrink-0" />
-                <div>
-                  <p className="font-semibold text-xs text-foreground">Mobile Bank Scan & Pay</p>
-                  <p className="text-[11px] text-muted-foreground">Scan with corporate banking app to settle instantly.</p>
-                </div>
-              </div>
-              <div className="space-y-2 text-left md:text-right">
-                <p className="text-xs text-muted-foreground flex justify-between md:justify-end gap-2">Subtotal: <EditableInput isEditing={isEditing} value={data.subtotal} onChange={(e) => handleMainChange("subtotal", e.target.value)} className="font-semibold text-foreground" /></p>
-                <p className="text-xs text-muted-foreground flex justify-between md:justify-end gap-2">Tax: <EditableInput isEditing={isEditing} value={data.tax} onChange={(e) => handleMainChange("tax", e.target.value)} className="font-semibold text-foreground" /></p>
-                <div className="pt-2 border-t border-border">
-                  <span className="text-xs text-muted-foreground uppercase font-mono block">Grand Total Due</span>
-                  <EditableInput isEditing={isEditing} value={data.grandTotal} onChange={(e) => handleMainChange("grandTotal", e.target.value)} align="right" className={cn("text-2xl sm:text-3xl font-bold", theme.text)} />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* ========================================================================= */}
-      {/* 2. NEO-BRUTALIST VARIANT */}
-      {/* ========================================================================= */}
-      {variant === "brutalist" && (
-        <div className="space-y-6 font-mono w-full">
-          {/* Action Bar */}
-          <div className={cn("p-4 border-4 border-foreground shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] sm:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 print:hidden", theme.bg)}>
-            <span className={cn("font-bold uppercase text-xs sm:text-sm", theme.fg)}>[ACTION_PANEL // NEO_BRUTAL]</span>
-            <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
-              <button onClick={() => setIsEditing(!isEditing)} className="flex-1 sm:flex-initial px-3.5 py-2 bg-foreground text-background font-bold text-xs uppercase border-2 border-foreground shadow-[2px_2px_0px_0px_rgba(255,255,255,1)] hover:bg-foreground/85 cursor-pointer">
-                {isEditing ? "SAVE_DATA" : "EDIT_INVOICE"}
-              </button>
-              <button onClick={handlePrint} className="flex-1 sm:flex-initial px-3.5 py-2 bg-background text-foreground font-bold text-xs uppercase border-2 border-foreground shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:bg-muted cursor-pointer">PRINT_PDF</button>
-              <button onClick={handleDownload} className="flex-1 sm:flex-initial px-3.5 py-2 bg-background text-foreground font-bold text-xs uppercase border-2 border-foreground shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:bg-muted cursor-pointer">GET_JSON</button>
-            </div>
-          </div>
-
-          <div className="bg-card border-4 border-foreground shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] sm:shadow-[10px_10px_0px_0px_rgba(0,0,0,1)] p-4 sm:p-8 md:p-10 space-y-6 sm:space-y-8">
-            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-6 border-b-4 border-foreground">
-              <div>
-                <span className={cn("border-2 border-foreground font-bold px-2.5 py-1 text-xs uppercase tracking-wider", theme.bg)}>STATEMENT // OFFICIAL</span>
-                <h1 className="text-2xl sm:text-3xl font-bold uppercase text-foreground mt-3">AVARA_UI</h1>
-              </div>
-              <div className="text-left sm:text-right">
-                <EditableInput isEditing={isEditing} value={data.invoiceNumber} onChange={(e) => handleMainChange("invoiceNumber", e.target.value)} align="right" className={cn("text-2xl sm:text-3xl font-bold break-all", theme.text)} />
-                <p className="text-xs text-muted-foreground">DATE: {data.dateIssued}</p>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
-              <div className="p-4 border-4 border-foreground shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] bg-card space-y-1">
-                <span className="font-bold uppercase text-xs block mb-1">BILL_TO:</span>
-                <EditableInput isEditing={isEditing} value={data.invoiceTo.name} onChange={(e) => handleNestedChange("invoiceTo", "name", e.target.value)} className="font-semibold text-base sm:text-lg" />
-                <EditableInput isEditing={isEditing} value={data.invoiceTo.company} onChange={(e) => handleNestedChange("invoiceTo", "company", e.target.value)} className="text-xs" />
-                <EditableInput isEditing={isEditing} value={data.invoiceTo.email} onChange={(e) => handleNestedChange("invoiceTo", "email", e.target.value)} className="text-xs break-all" />
-              </div>
-              <div className={cn("p-4 border-4 border-foreground shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] text-foreground space-y-1", theme.lightBg)}>
-                <span className="font-bold uppercase text-xs block mb-1">PAYMENT_TERMS:</span>
-                <p className="text-xs font-semibold">DUE: <EditableInput isEditing={isEditing} value={data.dateDue} onChange={(e) => handleMainChange("dateDue", e.target.value)} /></p>
-                <p className="text-xs">BANK: <EditableInput isEditing={isEditing} value={data.billTo?.bankName} onChange={(e) => handleNestedChange("billTo", "bankName", e.target.value)} /></p>
-                <p className="text-xs font-mono break-all">IBAN: <EditableInput isEditing={isEditing} value={data.billTo?.iban} onChange={(e) => handleNestedChange("billTo", "iban", e.target.value)} /></p>
-              </div>
-            </div>
-
-            {/* Brutalist Table */}
-            <div className="border-4 border-foreground overflow-hidden">
-              <table className="w-full text-left text-xs sm:text-sm">
-                <thead className="bg-foreground text-background font-bold uppercase text-xs">
-                  <tr>
-                    <th className="p-3 border-r-2 border-foreground">ITEM</th>
-                    <th className="p-3 text-right border-r-2 border-foreground w-16">QTY</th>
-                    <th className="p-3 text-right w-28">TOTAL</th>
-                    {isEditing && <th className="p-3 text-center w-12 border-l-2 border-foreground">ACT</th>}
-                  </tr>
-                </thead>
-                <tbody className="divide-y-2 divide-foreground">
-                  {data.items.map((item, idx) => (
-                    <tr key={idx} className="hover:bg-muted">
-                      <td className="p-3 border-r-2 border-foreground font-semibold">
-                        <EditableInput isEditing={isEditing} value={item.item} onChange={(e) => handleItemChange(idx, "item", e.target.value)} />
-                      </td>
-                      <td className="p-3 text-right border-r-2 border-foreground">
-                        <EditableInput isEditing={isEditing} value={item.qty} onChange={(e) => handleItemChange(idx, "qty", e.target.value)} align="right" />
-                      </td>
-                      <td className={cn("p-3 text-right font-bold", theme.text)}>
-                        <EditableInput isEditing={isEditing} value={item.total} onChange={(e) => handleItemChange(idx, "total", e.target.value)} align="right" />
-                      </td>
-                      {isEditing && (
-                        <td className="p-3 text-center border-l-2 border-foreground">
-                          <button onClick={() => removeItem(idx)} className="text-rose-600 font-semibold p-1"><Trash2 className="w-4 h-4" /></button>
-                        </td>
-                      )}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-
-            {isEditing && (
-              <button onClick={addItem} className="px-4 py-2 bg-foreground text-background font-bold text-xs uppercase border-2 border-foreground shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-                + ADD_ITEM
-              </button>
-            )}
-
-            <div className="flex justify-end pt-4">
-              <div className={cn("p-4 sm:p-6 border-4 border-foreground shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] sm:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] text-right space-y-1 w-full sm:w-auto", theme.bg)}>
-                <span className={cn("font-bold text-xs uppercase block", theme.fg)}>AMOUNT DUE NOW</span>
-                <EditableInput
-                  isEditing={isEditing}
-                  value={data.grandTotal}
-                  onChange={(e) => handleMainChange("grandTotal", e.target.value)}
-                  align="right"
-                  inputBg={cn("border-2 font-mono font-bold", theme.fgSoft, theme.fg)}
-                  className={cn("text-2xl sm:text-4xl font-bold tracking-tight", theme.fg)}
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* ========================================================================= */}
-      {/* 3. DEFAULT VARIANT */}
-      {/* ========================================================================= */}
-      {variant === "default" && (
-        <div className="flex flex-col lg:flex-row items-start gap-6 w-full">
-          <div className={cn("flex-1 min-w-0 w-full overflow-hidden", invoiceVariants[variant].invoicePanel)}>
-            {/* Header */}
-            <header className="flex flex-col sm:flex-row justify-between items-start mb-8 sm:mb-12 gap-6 sm:gap-8">
-              <div className="flex gap-3 sm:gap-4 items-start w-full sm:w-auto">
-                <div className={cn("p-2.5 sm:p-3 rounded-xl shrink-0", theme.lightBg)}>
-                  <Heart className={cn("w-6 h-6 sm:w-8 sm:h-8", theme.text)} fill="currentColor" fillOpacity={0.2} />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-2">
-                    <h1 className="text-xl sm:text-2xl font-semibold text-foreground tracking-tight">AVARA_UI</h1>
-                  </div>
-                  <p className="text-xs sm:text-sm text-muted-foreground mt-1 max-w-[220px] leading-relaxed break-words">
-                    Office 149, 450 South Brand Brooklyn San Diego County, CA 91905, USA
-                    <br />
-                    +1 (123) 456 7891
-                  </p>
-                </div>
-              </div>
-
-              <div className={cn("w-full sm:w-auto p-4 sm:p-5 rounded-xl", invoiceVariants[variant].blockBg)}>
-                <div className="flex items-center justify-between sm:justify-end gap-3 mb-3 sm:mb-4">
-                  <span className="text-base sm:text-xl font-medium text-muted-foreground uppercase tracking-widest">
-                    INVOICE
-                  </span>
-                  <EditableInput isEditing={isEditing} value={data.invoiceNumber} onChange={(e) => handleMainChange("invoiceNumber", e.target.value)} align="right" className="font-semibold text-xl sm:text-2xl text-foreground" />
-                </div>
-
-                <div className="grid grid-cols-[auto,1fr] gap-x-3 sm:gap-x-4 gap-y-2 text-xs sm:text-sm items-center sm:text-right text-left">
-                  <span className="text-muted-foreground font-medium">Date Issued:</span>
-                  <EditableInput isEditing={isEditing} inputBg={invoiceVariants[variant].inputBg} focusRing={theme.focusRing} value={data.dateIssued} onChange={(e) => handleMainChange("dateIssued", e.target.value)} align="right" className="text-foreground font-medium" />
-                  <span className="text-muted-foreground font-medium">Date Due:</span>
-                  <EditableInput isEditing={isEditing} inputBg={invoiceVariants[variant].inputBg} focusRing={theme.focusRing} value={data.dateDue} onChange={(e) => handleMainChange("dateDue", e.target.value)} align="right" className="text-foreground font-medium" />
-                </div>
-              </div>
-            </header>
-
-            {/* Billing Info */}
-            <section className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-10 mb-8 sm:mb-12">
-              <div>
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mb-3 block">Invoice To</span>
-                <div className="space-y-1.5 text-xs sm:text-sm break-words">
-                  <EditableInput isEditing={isEditing} inputBg={invoiceVariants[variant].inputBg} focusRing={theme.focusRing} value={data.invoiceTo.name} onChange={(e) => handleNestedChange("invoiceTo", "name", e.target.value)} placeholder="Name" className="font-semibold text-sm sm:text-base text-foreground mb-2" />
-                  <EditableInput isEditing={isEditing} inputBg={invoiceVariants[variant].inputBg} focusRing={theme.focusRing} value={data.invoiceTo.company} onChange={(e) => handleNestedChange("invoiceTo", "company", e.target.value)} placeholder="Company" className="text-muted-foreground" />
-                  <EditableInput isEditing={isEditing} inputBg={invoiceVariants[variant].inputBg} focusRing={theme.focusRing} value={data.invoiceTo.email} onChange={(e) => handleNestedChange("invoiceTo", "email", e.target.value)} placeholder="Email" className="text-muted-foreground break-all" />
-                </div>
-              </div>
-
-              <div>
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mb-3 block">Payment Details</span>
-                <div className={cn("p-3.5 sm:p-4 rounded-lg space-y-2.5 sm:space-y-3 text-xs sm:text-sm", invoiceVariants[variant].blockBg)}>
-                  <div className="flex justify-between items-center pb-2.5 sm:pb-3 border-b border-border">
-                    <span className="font-medium text-muted-foreground">Total Due:</span>
-                    <EditableInput isEditing={isEditing} inputBg={invoiceVariants[variant].inputBg} focusRing={theme.focusRing} value={data.billTo?.totalDue} onChange={(e) => handleNestedChange("billTo", "totalDue", e.target.value)} align="right" className={cn("font-semibold text-base sm:text-lg", theme.text)} />
-                  </div>
-                  <div className="grid grid-cols-[75px,1fr] gap-2 items-center">
-                    <span className="text-muted-foreground">Bank:</span>
-                    <EditableInput isEditing={isEditing} value={data.billTo?.bankName} onChange={(e) => handleNestedChange("billTo", "bankName", e.target.value)} className="text-foreground font-medium" />
-                    <span className="text-muted-foreground">IBAN:</span>
-                    <EditableInput isEditing={isEditing} value={data.billTo?.iban} onChange={(e) => handleNestedChange("billTo", "iban", e.target.value)} className="text-foreground font-mono text-xs break-all" />
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            {/* Table */}
-            <section className="mb-8 sm:mb-10 rounded-xl w-full overflow-hidden border border-border">
-              <table className="w-full text-left text-xs sm:text-sm text-foreground border-collapse">
-                <thead className={cn("text-muted-foreground uppercase tracking-wider text-[10px] font-semibold", invoiceVariants[variant].tableHeader)}>
-                  <tr>
-                    <th className="px-4 py-4">Item Details</th>
-                    <th className="px-4 py-4 text-right w-20">Qty</th>
-                    <th className="px-4 py-4 text-right w-28">Total</th>
-                    {isEditing && <th className="px-4 py-4 text-center w-12">Act</th>}
-                  </tr>
-                </thead>
-                <tbody className={invoiceVariants[variant].tableRow}>
-                  {data.items.map((item, idx) => (
-                    <tr key={idx} className={invoiceVariants[variant].tableRow}>
-                      <td className="px-4 py-4 align-top space-y-1">
-                        <EditableInput isEditing={isEditing} value={item.item} onChange={(e) => handleItemChange(idx, "item", e.target.value)} className="font-semibold text-foreground" />
-                        <EditableInput isEditing={isEditing} value={item.description} onChange={(e) => handleItemChange(idx, "description", e.target.value)} className="text-xs text-muted-foreground" />
-                      </td>
-                      <td className="px-4 py-4 align-top text-right font-medium">
-                        <EditableInput isEditing={isEditing} value={item.qty} onChange={(e) => handleItemChange(idx, "qty", e.target.value)} align="right" />
-                      </td>
-                      <td className="px-4 py-4 align-top text-right font-semibold">
-                        <EditableInput isEditing={isEditing} value={item.total} onChange={(e) => handleItemChange(idx, "total", e.target.value)} align="right" />
-                      </td>
-                      {isEditing && (
-                        <td className="px-4 py-4 text-center">
-                          <button onClick={() => removeItem(idx)} className="text-rose-500 hover:text-rose-700 p-1"><Trash2 className="w-4 h-4" /></button>
-                        </td>
-                      )}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-
-              {isEditing && (
-                <div className="p-3 border-t border-border">
-                  <button onClick={addItem} className={cn("flex items-center gap-2 text-xs font-semibold", theme.text)}>
-                    <Plus className="w-4 h-4" /> Add Item
-                  </button>
-                </div>
-              )}
-            </section>
-
-            {/* Footer */}
-            <footer className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 pt-4 border-t border-border">
-              {isEditing ? (
-                <textarea value={data.note} onChange={(e) => handleMainChange("note", e.target.value)} className="w-full max-w-xs text-xs p-2 border border-border rounded-lg" rows={2} />
-              ) : (
-                <p className="text-xs text-muted-foreground max-w-xs">{data.note}</p>
-              )}
-              <div className="text-left sm:text-right w-full sm:w-auto">
-                <span className="text-xs text-muted-foreground block uppercase font-mono">Grand Total</span>
-                <EditableInput isEditing={isEditing} value={data.grandTotal} onChange={(e) => handleMainChange("grandTotal", e.target.value)} align="right" className={cn("text-2xl font-semibold", theme.text)} />
-              </div>
-            </footer>
-          </div>
-
-          {/* Action Sidebar */}
-          <div className={cn("w-full lg:w-72 p-4 sm:p-6 rounded-2xl shrink-0 space-y-4 print:hidden transition-colors duration-300", invoiceVariants[variant].sidebarCard)}>
-            <button
-              onClick={() => setIsEditing(!isEditing)}
-              className={cn(
-                "w-full py-3 px-4 rounded-xl font-semibold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md",
-                isEditing ? "bg-emerald-600 hover:bg-emerald-700 text-white" : theme.bg,
-              )}
-            >
-              {isEditing ? <Save className="w-4 h-4" /> : <Send className="w-4 h-4" />}
-              {isEditing ? "Save Invoice" : "Edit Invoice"}
-            </button>
-
-            <button
-              onClick={handlePrint}
-              className="w-full py-3 px-4 rounded-xl font-semibold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer border border-border bg-background hover:bg-muted text-foreground"
-            >
-              <Printer className="w-4 h-4" /> Print Document
-            </button>
-
-            <button
-              onClick={handleDownload}
-              className="w-full py-3 px-4 rounded-xl font-semibold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer border border-border bg-background hover:bg-muted text-foreground"
-            >
-              <Download className="w-4 h-4" /> Download JSON
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* ========================================================================= */}
-      {/* 4. MODERN GEOMETRIC VARIANT (FASHION & CREATIVE BRANDING INVOICE) */}
-      {/* ========================================================================= */}
-      {variant === "geometric" && (
-        <div className="w-full bg-card border border-border rounded-[var(--radius)] overflow-hidden font-sans">
-          {/* Action Toolbar (hidden on print) */}
-          <div className="bg-muted text-foreground p-3 sm:px-6 sm:py-2.5 border-b border-border flex items-center justify-between print:hidden">
-            <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              Modern Geometric Invoice
-            </span>
-            <div className="flex items-center gap-1.5 sm:gap-2">
-              <button
-                onClick={() => setIsEditing(!isEditing)}
-                className={cn(
-                  "px-3 py-1.5 sm:px-3.5 sm:py-1.5 rounded-[var(--radius)] font-semibold text-xs flex items-center gap-1.5 transition-all cursor-pointer",
-                  theme.bg
-                )}
-                title={isEditing ? "Save Invoice" : "Edit Invoice"}
-              >
-                {isEditing ? <Save className="w-3.5 h-3.5" /> : <Edit3 className="w-3.5 h-3.5" />}
-                <span>{isEditing ? "Save" : "Edit"}</span>
-              </button>
-              <button
-                onClick={handlePrint}
-                className="px-2.5 py-1.5 sm:px-3 sm:py-1.5 rounded-[var(--radius)] bg-background hover:bg-muted text-foreground border border-border font-semibold text-xs flex items-center gap-1.5 transition-all cursor-pointer"
-                title="Print PDF"
-              >
-                <Printer className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">Print</span>
-              </button>
-              <button
-                onClick={handleDownload}
-                className="px-2.5 py-1.5 sm:px-3 sm:py-1.5 rounded-[var(--radius)] bg-background hover:bg-muted text-foreground border border-border font-semibold text-xs flex items-center gap-1.5 transition-all cursor-pointer"
-                title="Export JSON"
-              >
-                <Download className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">JSON</span>
-              </button>
-            </div>
-          </div>
-
-          <div className="p-3.5 sm:p-8 md:p-12 space-y-5 sm:space-y-8">
-            {/* Top Header */}
-            <header className="relative">
-              <div className="flex flex-col sm:flex-row justify-between items-start gap-3 sm:gap-6">
-                {/* Left: Tagline + Decorative Tile */}
-                <div className="space-y-2 sm:space-y-3">
-                  <GeometricTilePattern themeBg={theme.bg} themeLight={theme.lightBg} />
-                  <p className={cn("text-[10px] sm:text-xs font-semibold uppercase tracking-wide max-w-[260px] leading-relaxed", theme.text)}>
-                    {data.tagline || "Crafting Next-Gen Interfaces: Where Code Meets Design Elegance!"}
-                  </p>
-                </div>
-
-                {/* Right: Company Name & Logo */}
-                <div className="flex flex-col items-start sm:items-end gap-2 w-full sm:w-auto">
-                  <div className="flex items-center gap-2">
-                    <span className="font-extrabold uppercase tracking-wider text-xs sm:text-sm text-foreground">
-                      {data.companyName || "AVARA_UI"}
-                    </span>
-                    <div className={cn("size-6 rounded-[var(--radius)] flex items-center justify-center p-1", theme.bg)}>
-                      <svg viewBox="0 0 24 24" className={cn("size-3.5 fill-current", theme.fg)}>
-                        <path d="M12 2L2 19.5h5l5-9 5 9h5L12 2zm0 6l-2.5 4.5h5L12 8z" />
-                      </svg>
-                    </div>
-                  </div>
-                  <div className="hidden sm:block">
-                    <GeometricTilePattern themeBg={theme.bg} themeLight={theme.lightBg} />
-                  </div>
-                </div>
-              </div>
-
-              {/* Center / Big "Invoice" Title with underline */}
-              <div className="mt-4 sm:mt-8">
-                <div className="flex items-center justify-between gap-3 sm:gap-4">
-                  <h1 className="text-3xl sm:text-6xl md:text-7xl font-black tracking-tight text-foreground">
-                    Invoice
-                  </h1>
-                  <div className="sm:hidden">
-                    <GeometricTilePattern className="w-16 h-11" themeBg={theme.bg} themeLight={theme.lightBg} />
-                  </div>
-                </div>
-                <div className={cn("h-[2px] sm:h-[3px] mt-1 sm:mt-2 w-full", theme.bg)} />
-              </div>
-            </header>
-
-            {/* Recipient ("Invoice To") & Metadata */}
-            <section className="flex flex-col sm:flex-row justify-between items-start gap-4 sm:gap-8 pt-2">
-              {/* Left Column: Recipient info */}
-              <div className="flex-1 w-full sm:w-auto min-w-0 space-y-2.5 sm:space-y-3">
-                <div className="inline-block border-b-2 border-border pb-0.5">
-                  <span className="text-xs sm:text-sm font-bold tracking-wider text-foreground">
-                    Invoice To
-                  </span>
-                </div>
-
-                {/* Recipient Solid Theme Badge */}
-                <div>
-                  <div className={cn("px-3.5 py-1.5 sm:px-5 sm:py-2.5 rounded-[var(--radius)] inline-block max-w-full", theme.bg)}>
-                    <EditableInput
-                      isEditing={isEditing}
-                      value={data.invoiceTo.name}
-                      onChange={(e) => handleNestedChange("invoiceTo", "name", e.target.value)}
-                      placeholder="Client Name"
-                      inputBg={cn("border font-bold", theme.fgSoft, theme.fg)}
-                      className={cn("text-base sm:text-xl font-bold tracking-tight truncate", theme.fg)}
-                    />
-                  </div>
-                </div>
-
-                {/* Description */}
-                <p className="text-xs sm:text-sm text-muted-foreground max-w-lg leading-relaxed">
-                  {data.invoiceTo.description || "Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore."}
-                </p>
-
-                {/* Contact Pills */}
-                <div className="flex flex-wrap items-center gap-2.5 sm:gap-6 pt-1 text-xs sm:text-sm font-medium text-foreground">
-                  <div className="flex items-center gap-2 max-w-full">
-                    <span className={cn("size-5 rounded-full keep-rounded grid place-items-center shrink-0", theme.bg)}>
-                      <Phone className={cn("size-2.5", theme.fg)} />
-                    </span>
-                    <EditableInput
-                      isEditing={isEditing}
-                      value={data.invoiceTo.phone || "+123-456-7890"}
-                      onChange={(e) => handleNestedChange("invoiceTo", "phone", e.target.value)}
-                      className="text-xs sm:text-sm font-medium"
-                    />
-                  </div>
-                  <div className="flex items-center gap-2 max-w-full">
-                    <span className={cn("size-5 rounded-full keep-rounded grid place-items-center shrink-0", theme.bg)}>
-                      <MapPin className={cn("size-2.5", theme.fg)} />
-                    </span>
-                    <EditableInput
-                      isEditing={isEditing}
-                      value={data.invoiceTo.address || "123 Your Address St., City Name,"}
-                      onChange={(e) => handleNestedChange("invoiceTo", "address", e.target.value)}
-                      className="text-xs sm:text-sm font-medium"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              {/* Right Column: Invoice Number & Date */}
-              <div className="w-full sm:w-auto shrink-0 flex sm:flex-col justify-between sm:justify-start items-start sm:items-end gap-2.5 sm:gap-3 text-left sm:text-right border-t border-border/40 pt-3 sm:border-0 sm:pt-0">
-                <div>
-                  <span className="text-xs sm:text-sm font-bold text-foreground block">
-                    No. Invoice:
-                  </span>
-                  <EditableInput
-                    isEditing={isEditing}
-                    value={data.invoiceNumber}
-                    onChange={(e) => handleMainChange("invoiceNumber", e.target.value)}
-                    align="left"
-                    className="text-xs sm:text-sm text-muted-foreground font-medium text-left sm:text-right"
-                  />
-                </div>
-                <div className="text-right sm:text-right">
-                  <span className="text-xs sm:text-sm font-bold text-foreground block">
-                    Date:
-                  </span>
-                  <EditableInput
-                    isEditing={isEditing}
-                    value={data.dateIssued}
-                    onChange={(e) => handleMainChange("dateIssued", e.target.value)}
-                    align="right"
-                    className="text-xs sm:text-sm text-muted-foreground font-medium text-right"
-                  />
-                </div>
-              </div>
-            </section>
-
-            {/* Items Table */}
-            <section className="relative z-0 rounded-[var(--radius)] overflow-hidden bg-card">
-              <div className="w-full overflow-hidden">
-                <table className="w-full text-left text-xs sm:text-sm border-collapse">
-                  <thead className={cn("uppercase text-[10px] sm:text-xs font-bold tracking-wider", theme.bg)}>
-                    <tr>
-                      <th className={cn("py-2.5 sm:py-3 px-2 sm:px-4 text-left", theme.fg)}>ITEM DESCRIPTION</th>
-                      <th className={cn("py-2.5 sm:py-3 px-2 sm:px-4 text-right hidden sm:table-cell sm:w-28", theme.fg)}>
-                        UNIT PRICE
-                      </th>
-                      <th className={cn("py-2.5 sm:py-3 px-1.5 sm:px-4 text-center w-12 sm:w-24", theme.fg)}>
-                        <span className="hidden sm:inline">QUANTITY</span>
-                        <span className="sm:hidden">QTY</span>
-                      </th>
-                      <th className={cn("py-2.5 sm:py-3 px-2 sm:px-4 text-right w-20 sm:w-28", theme.fg)}>
-                        <span className="hidden sm:inline">AMOUNT</span>
-                        <span className="sm:hidden">TOTAL</span>
-                      </th>
-                      {isEditing && <th className={cn("py-2.5 sm:py-3 px-1 text-center w-7 sm:w-12", theme.fg)}>ACT</th>}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {data.items.map((item, idx) => {
-                      const isEven = idx % 2 === 1;
-                      const unitPrice = item.unitPrice ?? item.total;
-                      return (
-                        <tr
-                          key={idx}
-                          className={cn(
-                            "border-b border-border/50 transition-colors",
-                            isEven ? "bg-muted/40" : "bg-card"
-                          )}
-                        >
-                          <td className="py-2.5 sm:py-3 px-2 sm:px-4 min-w-0">
-                            <EditableInput
-                              isEditing={isEditing}
-                              value={item.item}
-                              onChange={(e) => handleItemChange(idx, "item", e.target.value)}
-                              className="font-bold text-xs sm:text-sm text-foreground break-words [overflow-wrap:anywhere]"
-                            />
-                            {/* Mobile Unit Price info */}
-                            <div className="sm:hidden text-[10px] text-muted-foreground font-mono mt-0.5 flex items-center gap-1">
-                              <span className="opacity-70">Price:</span>
-                              {isEditing ? (
-                                <EditableInput
-                                  isEditing={isEditing}
-                                  value={unitPrice}
-                                  onChange={(e) => handleItemChange(idx, "unitPrice", e.target.value)}
-                                  className="text-[10px] w-20 py-0.5 px-1 font-mono"
-                                />
-                              ) : (
-                                <span>{unitPrice}</span>
-                              )}
-                            </div>
-                            {item.description && (
-                              <EditableInput
-                                isEditing={isEditing}
-                                value={item.description}
-                                onChange={(e) => handleItemChange(idx, "description", e.target.value)}
-                                className="text-[10px] sm:text-[11px] text-muted-foreground break-words [overflow-wrap:anywhere] mt-0.5 line-clamp-2 sm:line-clamp-none"
-                              />
-                            )}
-                          </td>
-                          <td className="py-2.5 sm:py-3 px-2 sm:px-4 text-right font-medium text-muted-foreground whitespace-nowrap hidden sm:table-cell">
-                            <EditableInput
-                              isEditing={isEditing}
-                              value={unitPrice}
-                              onChange={(e) => handleItemChange(idx, "unitPrice", e.target.value)}
-                              align="right"
-                            />
-                          </td>
-                          <td className="py-2.5 sm:py-3 px-1.5 sm:px-4 text-center font-mono font-medium text-muted-foreground whitespace-nowrap">
-                            <EditableInput
-                              isEditing={isEditing}
-                              value={item.qty}
-                              onChange={(e) => handleItemChange(idx, "qty", e.target.value)}
-                              align="center"
-                            />
-                          </td>
-                          <td className="py-2.5 sm:py-3 px-2 sm:px-4 text-right font-bold text-foreground whitespace-nowrap">
-                            <EditableInput
-                              isEditing={isEditing}
-                              value={item.total}
-                              onChange={(e) => handleItemChange(idx, "total", e.target.value)}
-                              align="right"
-                            />
-                          </td>
-                          {isEditing && (
-                            <td className="py-2.5 sm:py-3 px-1 text-center w-7 sm:w-12">
-                              <button
-                                onClick={() => removeItem(idx)}
-                                className="text-rose-500 hover:text-rose-700 p-1 cursor-pointer"
-                              >
-                                <Trash2 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                              </button>
-                            </td>
-                          )}
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
-
-              {isEditing && (
-                <div className="p-3 bg-muted/40 border-t border-border flex justify-start">
-                  <button
-                    onClick={addItem}
-                    className={cn(
-                      "flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-[var(--radius)] transition-all cursor-pointer",
-                      theme.bg
-                    )}
-                  >
-                    <Plus className="w-3.5 h-3.5" /> Add Product Item
-                  </button>
-                </div>
-              )}
-            </section>
-
-            {/* Calculations & Watermark Area */}
-            <section className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6 pt-3 sm:pt-4 pb-2">
-              {/* Left: Watermark Arcs in Theme Color (z-10) */}
-              <div className="relative w-44 h-24 hidden sm:block pointer-events-none z-10">
-                <WatermarkArcs
-                  className="absolute -bottom-4 left-0 w-44 h-44 z-10 pointer-events-none"
-                  strokeClassName={theme.text}
-                />
-              </div>
-
-              {/* Right: Subtotal and Grand Total */}
-              <div className="w-full md:w-auto md:min-w-[280px] space-y-2 text-right">
-                <div className="flex justify-between md:justify-end gap-6 text-xs sm:text-sm">
-                  <span className="font-bold text-foreground uppercase tracking-wider">
-                    SUB TOTAL
-                  </span>
-                  <EditableInput
-                    isEditing={isEditing}
-                    value={data.subtotal}
-                    onChange={(e) => handleMainChange("subtotal", e.target.value)}
-                    align="right"
-                    className="font-bold text-foreground"
-                  />
-                </div>
-                <div className="h-px bg-border my-1" />
-                <div className="flex justify-between md:justify-end items-baseline gap-6">
-                  <span className="font-extrabold text-xs sm:text-sm text-foreground uppercase tracking-wider">
-                    TOTAL
-                  </span>
-                  <EditableInput
-                    isEditing={isEditing}
-                    value={data.grandTotal}
-                    onChange={(e) => handleMainChange("grandTotal", e.target.value)}
-                    align="right"
-                    className={cn("text-2xl sm:text-4xl md:text-5xl font-black tracking-tight", theme.text)}
-                  />
-                </div>
-              </div>
-            </section>
-
-            {/* Solid Theme Footer with Terms & Signatory */}
-            <footer className={cn("p-4 sm:p-7 md:p-8 rounded-[var(--radius)] relative z-10 overflow-hidden space-y-5 sm:space-y-6", theme.bg)}>
-              {/* Decorative Geometric Block in top-right of footer */}
-              <div className="absolute top-0 right-0 opacity-40 sm:opacity-75 pointer-events-none">
-                <GeometricTilePattern className="w-24 h-16 sm:w-28 sm:h-18" themeBg={theme.bg} themeLight={theme.lightBg} />
-              </div>
-
-              {/* Terms Section Header */}
-              <div>
-                <span className={cn("text-xs sm:text-sm font-bold tracking-wider uppercase inline-block border-b pb-0.5", theme.fg, theme.fgBorder)}>
-                  TERM & CONDITIONS
-                </span>
-              </div>
-
-              {/* Terms Boxes & Manager Signature */}
-              <div className="grid grid-cols-1 lg:grid-cols-[1fr,auto] gap-6 items-end relative z-10">
-                {/* Terms Boxes */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-                  {(data.terms || [
-                    "Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore.",
-                    "Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore.",
-                  ]).map((term, i) => (
-                    <div
-                      key={i}
-                      className={cn(
-                        "flex items-start gap-2.5 p-3 sm:p-3.5 rounded-[var(--radius)] border text-[10px] sm:text-[11px] leading-relaxed",
-                        theme.fgSoft,
-                        theme.fg
-                      )}
-                    >
-                      <CheckSquare className={cn("size-4 shrink-0 mt-0.5", theme.fg)} />
-                      <span className={theme.fg}>{term}</span>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Manager Signature */}
-                <div className="text-left sm:text-right lg:pl-6 pt-2 lg:pt-0">
-                  <div className={cn("font-bold text-base sm:text-lg", theme.fg)}>
-                    {data.signatory?.name || "Tommy Shelby"}
-                  </div>
-                  <div className={cn("text-[10px] sm:text-xs font-semibold tracking-widest uppercase", theme.fgMuted)}>
-                    {data.signatory?.title || "OPERATIONS DIRECTOR"}
-                  </div>
-                </div>
-              </div>
-
-              {/* Bottom Contact Strip */}
-              <div className={cn("border-t pt-4 flex flex-wrap items-center justify-between gap-3 text-[11px] sm:text-xs", theme.fgBorder, theme.fg)}>
-                <div className="flex items-center gap-1.5">
-                  <span className={cn("size-4 rounded-full keep-rounded border grid place-items-center text-[9px]", theme.fgBorder)}>
-                    <Phone className={cn("size-2.5", theme.fg)} />
-                  </span>
-                  <span className={theme.fg}>{data.companyContact?.phone || "+1 (123) 456 7891"}</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <span className={cn("size-4 rounded-full keep-rounded border grid place-items-center text-[9px]", theme.fgBorder)}>
-                    <Mail className={cn("size-2.5", theme.fg)} />
-                  </span>
-                  <span className={theme.fg}>{data.companyContact?.email || "support@avaraui.com"}</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <span className={cn("size-4 rounded-full keep-rounded border grid place-items-center text-[9px]", theme.fgBorder)}>
-                    <Globe className={cn("size-2.5", theme.fg)} />
-                  </span>
-                  <span className={theme.fg}>{data.companyContact?.social || "avaraui.com"}</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <span className={cn("size-4 rounded-full keep-rounded border grid place-items-center text-[9px]", theme.fgBorder)}>
-                    <MapPin className={cn("size-2.5", theme.fg)} />
-                  </span>
-                  <span className={theme.fg}>{data.companyContact?.address || "450 South Brand Brooklyn, CA 91905, USA"}</span>
-                </div>
-              </div>
-            </footer>
-          </div>
-        </div>
-      )}
-
-      {/* ========================================================================= */}
-      {/* 5. ASYMMETRIC SPLIT VARIANT */}
-      {/* ========================================================================= */}
-      {variant === "split" && (
-        <div className="w-full bg-card border border-border rounded-[var(--radius)] overflow-hidden font-sans relative">
-          {/* Action Toolbar (hidden on print) */}
-          <div className="bg-muted text-foreground p-3 sm:px-6 sm:py-2.5 border-b border-border flex items-center justify-between print:hidden">
-            <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              Asymmetric Split Invoice
-            </span>
-            <div className="flex items-center gap-1.5 sm:gap-2">
-              <button
-                onClick={() => setIsEditing(!isEditing)}
-                className={cn(
-                  "px-3 py-1.5 sm:px-3.5 sm:py-1.5 rounded-[var(--radius)] font-semibold text-xs flex items-center gap-1.5 transition-all cursor-pointer",
-                  theme.bg
-                )}
-                title={isEditing ? "Save Invoice" : "Edit Invoice"}
-              >
-                {isEditing ? <Save className="w-3.5 h-3.5" /> : <Edit3 className="w-3.5 h-3.5" />}
-                <span>{isEditing ? "Save" : "Edit"}</span>
-              </button>
-              <button
-                onClick={handlePrint}
-                className="px-2.5 py-1.5 sm:px-3 sm:py-1.5 rounded-[var(--radius)] bg-background hover:bg-muted text-foreground border border-border font-semibold text-xs flex items-center gap-1.5 transition-all cursor-pointer"
-                title="Print PDF"
-              >
-                <Printer className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">Print</span>
-              </button>
-              <button
-                onClick={handleDownload}
-                className="px-2.5 py-1.5 sm:px-3 sm:py-1.5 rounded-[var(--radius)] bg-background hover:bg-muted text-foreground border border-border font-semibold text-xs flex items-center gap-1.5 transition-all cursor-pointer"
-                title="Export JSON"
-              >
-                <Download className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">JSON</span>
-              </button>
-            </div>
-          </div>
-
-          {/* Invoice Document Body */}
-          <div className="relative">
-            {/* Top Section: Left Sidebar Column & Right Content */}
-            <div className="flex flex-col md:flex-row items-stretch">
-              {/* Top Left: Red Theme Logo Block + Dark Charcoal Invoice To */}
-              <div className="w-full md:w-[36%] lg:w-[35%] flex flex-col shrink-0">
-                {/* Solid Theme Logo Block */}
-                <div className={cn("p-5 sm:p-7 relative", theme.bg)}>
-                  <div className="flex items-center gap-3">
-                    <div className="size-9 rounded-[var(--radius)] flex items-center justify-center p-1.5 bg-black/15 dark:bg-white/15 shrink-0">
-                      <svg viewBox="0 0 24 24" className={cn("size-5 fill-current", theme.fg)}>
-                        <path d="M12 2L2 19.5h5l5-9 5 9h5L12 2zm0 6l-2.5 4.5h5L12 8z" />
-                      </svg>
-                    </div>
-                    <div className="min-w-0">
-                      <EditableInput
-                        isEditing={isEditing}
-                        value={data.companyName || "COMPANY"}
-                        onChange={(e) => handleMainChange("companyName", e.target.value)}
-                        className={cn("font-black tracking-wider text-base sm:text-lg uppercase truncate", theme.fg)}
-                      />
-                      <EditableInput
-                        isEditing={isEditing}
-                        value={data.tagline || "COMPANY TAGLINE HERE"}
-                        onChange={(e) => handleMainChange("tagline", e.target.value)}
-                        className={cn("text-[9px] sm:text-[10px] tracking-widest uppercase opacity-80 block truncate", theme.fg)}
-                      />
-                    </div>
-                  </div>
-                </div>
-
-                {/* Dark Charcoal Sidebar Top: Invoice To */}
-                <div className="flex-1 bg-[#23272f] text-neutral-200 p-5 sm:p-7 space-y-2 relative">
-                  <span className="text-[11px] uppercase tracking-wider text-neutral-400 font-semibold block">
-                    Invoice To:
-                  </span>
-                  <EditableInput
-                    isEditing={isEditing}
-                    inputBg="bg-neutral-800 text-white border-neutral-700"
-                    value={data.invoiceTo.name}
-                    onChange={(e) => handleNestedChange("invoiceTo", "name", e.target.value)}
-                    className="text-lg sm:text-xl font-serif font-bold text-white tracking-tight"
-                  />
-                  <EditableInput
-                    isEditing={isEditing}
-                    inputBg="bg-neutral-800 text-white border-neutral-700"
-                    value={data.invoiceTo.company || "Managing Director, Company ltd."}
-                    onChange={(e) => handleNestedChange("invoiceTo", "company", e.target.value)}
-                    className="text-xs text-neutral-400"
-                  />
-                  <div className="pt-2 space-y-1.5 text-xs text-neutral-400">
-                    <p className="flex items-center gap-1.5">
-                      <span className="shrink-0 text-neutral-500">Phone:</span>
-                      <EditableInput
-                        isEditing={isEditing}
-                        inputBg="bg-neutral-800 text-white border-neutral-700"
-                        value={data.invoiceTo.phone || "+123 4567 8910"}
-                        onChange={(e) => handleNestedChange("invoiceTo", "phone", e.target.value)}
-                        className="text-neutral-300"
-                      />
-                    </p>
-                    <p className="flex items-center gap-1.5">
-                      <span className="shrink-0 text-neutral-500">Email:</span>
-                      <EditableInput
-                        isEditing={isEditing}
-                        inputBg="bg-neutral-800 text-white border-neutral-700"
-                        value={data.invoiceTo.email || "example@mail.com"}
-                        onChange={(e) => handleNestedChange("invoiceTo", "email", e.target.value)}
-                        className="text-neutral-300 break-all"
-                      />
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Top Right: INVOICE title & "Invoice From:" */}
-              <div className="flex-1 bg-card p-5 sm:p-8 flex flex-col justify-between gap-6">
-                {/* Header block with red vertical line and title */}
-                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
-                  <div className={cn("border-l-4 pl-3.5 space-y-0.5", theme.border)}>
-                    <h1 className={cn("text-3xl sm:text-4xl font-extrabold tracking-wider", theme.text)}>
-                      INVOICE
-                    </h1>
-                    <div className="grid grid-cols-[auto,1fr] gap-x-2 text-[11px] sm:text-xs text-muted-foreground pt-1">
-                      <span className="font-semibold text-foreground">Invoice Number:</span>
-                      <EditableInput
-                        isEditing={isEditing}
-                        value={data.invoiceNumber}
-                        onChange={(e) => handleMainChange("invoiceNumber", e.target.value)}
-                        className="font-medium text-foreground"
-                      />
-                      <span className="font-semibold text-foreground">Invoice Date:</span>
-                      <EditableInput
-                        isEditing={isEditing}
-                        value={data.dateIssued}
-                        onChange={(e) => handleMainChange("dateIssued", e.target.value)}
-                        className="font-medium text-foreground"
-                      />
-                    </div>
-                  </div>
-                </div>
-
-                {/* Invoice From */}
-                <div className="space-y-1 sm:pl-3.5">
-                  <span className="text-[11px] uppercase tracking-wider text-muted-foreground font-semibold block">
-                    Invoice From:
-                  </span>
-                  <EditableInput
-                    isEditing={isEditing}
-                    value={data.invoiceFrom?.name || data.salesPerson || "Jhone Smith."}
-                    onChange={(e) => {
-                      if (data.invoiceFrom) {
-                        handleNestedChange("invoiceFrom", "name", e.target.value);
-                      } else {
-                        handleMainChange("salesPerson", e.target.value);
-                      }
-                    }}
-                    className="text-lg sm:text-xl font-serif font-bold text-foreground tracking-tight"
-                  />
-                  <EditableInput
-                    isEditing={isEditing}
-                    value={data.invoiceFrom?.company || "Managing Director, Company ltd."}
-                    onChange={(e) => handleNestedChange("invoiceFrom", "company", e.target.value)}
-                    className="text-xs text-muted-foreground"
-                  />
-                  <div className="pt-1.5 space-y-1 text-xs text-muted-foreground">
-                    <p className="flex items-center gap-1.5">
-                      <span className="shrink-0 text-muted-foreground/80">Phone:</span>
-                      <EditableInput
-                        isEditing={isEditing}
-                        value={data.invoiceFrom?.phone || data.companyContact?.phone || "+123 4567 8910"}
-                        onChange={(e) => handleNestedChange("invoiceFrom", "phone", e.target.value)}
-                      />
-                    </p>
-                    <p className="flex items-center gap-1.5">
-                      <span className="shrink-0 text-muted-foreground/80">Email:</span>
-                      <EditableInput
-                        isEditing={isEditing}
-                        value={data.invoiceFrom?.email || data.companyContact?.email || "example@mail.com"}
-                        onChange={(e) => handleNestedChange("invoiceFrom", "email", e.target.value)}
-                        className="break-all"
-                      />
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Middle Section: Table with Angled Split Header */}
-            <section className="relative w-full overflow-hidden my-3 sm:my-5">
-              <div className="w-full overflow-hidden">
-                <table className="w-full text-left text-xs sm:text-sm border-collapse">
-                  {/* Thead with Left Theme Slant and Right Charcoal */}
-                  <thead>
-                    <tr className="h-10 sm:h-12 relative">
-                      {/* NO. column (Theme BG) */}
-                      <th className={cn("py-2.5 sm:py-3 px-2 sm:px-4 text-center font-bold uppercase tracking-wider text-[10px] sm:text-xs w-10 sm:w-16", theme.bg, theme.fg)}>
-                        NO.
-                      </th>
-                      {/* DESCRIPTION column (Theme BG with forward slant at right edge) */}
-                      <th className={cn("py-2.5 sm:py-3 px-2 sm:px-4 font-bold uppercase tracking-wider text-[10px] sm:text-xs relative pr-6 sm:pr-8", theme.bg, theme.fg)}>
-                        DESCRIPTION
-                        {/* Angled forward slant connecting into dark background */}
-                        <div
-                          className={cn("absolute top-0 -right-6 bottom-0 w-6 z-10 pointer-events-none hidden sm:block", theme.bg)}
-                          style={{ clipPath: "polygon(0 0, 100% 0, 0 100%)" }}
-                        />
-                      </th>
-                      {/* PRICE column (Dark Charcoal) */}
-                      <th className="py-2.5 sm:py-3 px-2 sm:px-4 text-right font-bold uppercase tracking-wider text-[10px] sm:text-xs bg-[#23272f] text-white hidden sm:table-cell sm:w-28">
-                        PRICE
-                      </th>
-                      {/* QTY column (Dark Charcoal) */}
-                      <th className="py-2.5 sm:py-3 px-1.5 sm:px-4 text-center font-bold uppercase tracking-wider text-[10px] sm:text-xs bg-[#23272f] text-white w-12 sm:w-20">
-                        QTY.
-                      </th>
-                      {/* TOTAL column (Dark Charcoal) */}
-                      <th className="py-2.5 sm:py-3 px-2 sm:px-4 text-right font-bold uppercase tracking-wider text-[10px] sm:text-xs bg-[#23272f] text-white w-16 sm:w-32">
-                        TOTAL
-                      </th>
-                      {isEditing && (
-                        <th className="py-2.5 sm:py-3 px-1 text-center bg-[#23272f] text-white w-7 sm:w-12">
-                          ACT
-                        </th>
-                      )}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {data.items.map((item, idx) => {
-                      const isEven = idx % 2 === 1;
-                      const unitPrice = item.unitPrice ?? item.total;
-                      return (
-                        <tr
-                          key={idx}
-                          className={cn(
-                            "transition-colors border-b border-border/40",
-                            isEven ? "bg-muted/40" : "bg-card"
-                          )}
-                        >
-                          <td className="py-2.5 sm:py-3 px-2 sm:px-4 text-center font-mono font-medium text-muted-foreground text-xs">
-                            {String(idx + 1).padStart(2, "0")}
-                          </td>
-                          <td className="py-2.5 sm:py-3 px-2 sm:px-4 min-w-0">
-                            <EditableInput
-                              isEditing={isEditing}
-                              value={item.item}
-                              onChange={(e) => handleItemChange(idx, "item", e.target.value)}
-                              className="font-semibold text-xs sm:text-sm text-foreground break-words [overflow-wrap:anywhere]"
-                            />
-                            {/* Mobile Unit Price info */}
-                            <div className="sm:hidden text-[10px] text-muted-foreground font-mono mt-0.5 flex items-center gap-1">
-                              <span className="opacity-70">Price:</span>
-                              {isEditing ? (
-                                <EditableInput
-                                  isEditing={isEditing}
-                                  value={unitPrice}
-                                  onChange={(e) => handleItemChange(idx, "unitPrice", e.target.value)}
-                                  className="text-[10px] w-20 py-0.5 px-1 font-mono"
-                                />
-                              ) : (
-                                <span>{unitPrice}</span>
-                              )}
-                            </div>
-                            {item.description && (
-                              <EditableInput
-                                isEditing={isEditing}
-                                value={item.description}
-                                onChange={(e) => handleItemChange(idx, "description", e.target.value)}
-                                className="text-[10px] sm:text-[11px] text-muted-foreground mt-0.5 break-words [overflow-wrap:anywhere] line-clamp-2 sm:line-clamp-none"
-                              />
-                            )}
-                          </td>
-                          <td className="py-2.5 sm:py-3 px-2 sm:px-4 text-right font-medium text-muted-foreground whitespace-nowrap hidden sm:table-cell">
-                            <EditableInput
-                              isEditing={isEditing}
-                              value={unitPrice}
-                              onChange={(e) => handleItemChange(idx, "unitPrice", e.target.value)}
-                              align="right"
-                            />
-                          </td>
-                          <td className="py-2.5 sm:py-3 px-1.5 sm:px-4 text-center font-mono font-medium text-muted-foreground whitespace-nowrap">
-                            <EditableInput
-                              isEditing={isEditing}
-                              value={item.qty}
-                              onChange={(e) => handleItemChange(idx, "qty", e.target.value)}
-                              align="center"
-                            />
-                          </td>
-                          <td className="py-2.5 sm:py-3 px-2 sm:px-4 text-right font-semibold text-foreground whitespace-nowrap">
-                            <EditableInput
-                              isEditing={isEditing}
-                              value={item.total}
-                              onChange={(e) => handleItemChange(idx, "total", e.target.value)}
-                              align="right"
-                            />
-                          </td>
-                          {isEditing && (
-                            <td className="py-2.5 sm:py-3 px-1 text-center w-7 sm:w-12">
-                              <button
-                                onClick={() => removeItem(idx)}
-                                className="text-rose-500 hover:text-rose-700 p-1 cursor-pointer"
-                              >
-                                <Trash2 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                              </button>
-                            </td>
-                          )}
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
-
-              {isEditing && (
-                <div className="p-3 bg-muted/40 border-t border-border flex justify-start">
-                  <button
-                    onClick={addItem}
-                    className={cn(
-                      "flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-[var(--radius)] transition-all cursor-pointer",
-                      theme.bg
-                    )}
-                  >
-                    <Plus className="w-3.5 h-3.5" /> Add Service Item
-                  </button>
-                </div>
-              )}
-            </section>
-
-            {/* Bottom Section: Split Left & Right */}
-            <div className="flex flex-col md:flex-row items-stretch">
-              {/* Bottom Left: Dark Charcoal with Payment Method & Contact Information */}
-              <div className="w-full md:w-[36%] lg:w-[35%] bg-[#23272f] text-neutral-200 p-5 sm:p-7 space-y-6 shrink-0">
-                {/* Payment Method */}
-                <div className="space-y-2.5">
-                  <h3 className="text-xs sm:text-sm font-bold text-white tracking-wide">
-                    Payment Method:
-                  </h3>
-                  <div className="space-y-1.5 text-xs text-neutral-300">
-                    <div className="grid grid-cols-[90px,1fr] gap-1 items-center">
-                      <span className="text-neutral-400">Account No:</span>
-                      <EditableInput
-                        isEditing={isEditing}
-                        inputBg="bg-neutral-800 text-white border-neutral-700"
-                        value={data.paymentMethod?.accountNo || data.billTo?.iban || "1234 5678 910"}
-                        onChange={(e) => handleNestedChange("paymentMethod", "accountNo", e.target.value)}
-                        className="text-neutral-200 font-mono"
-                      />
-                    </div>
-                    <div className="grid grid-cols-[90px,1fr] gap-1 items-center">
-                      <span className="text-neutral-400">Account Name:</span>
-                      <EditableInput
-                        isEditing={isEditing}
-                        inputBg="bg-neutral-800 text-white border-neutral-700"
-                        value={data.paymentMethod?.accountName || data.invoiceTo.name || "Jhone Doe."}
-                        onChange={(e) => handleNestedChange("paymentMethod", "accountName", e.target.value)}
-                        className="text-neutral-200"
-                      />
-                    </div>
-                    <div className="grid grid-cols-[90px,1fr] gap-1 items-center">
-                      <span className="text-neutral-400">Branch Name:</span>
-                      <EditableInput
-                        isEditing={isEditing}
-                        inputBg="bg-neutral-800 text-white border-neutral-700"
-                        value={data.paymentMethod?.branchName || data.billTo?.bankName || "XYZ"}
-                        onChange={(e) => handleNestedChange("paymentMethod", "branchName", e.target.value)}
-                        className="text-neutral-200"
-                      />
-                    </div>
-                  </div>
-                </div>
-
-                {/* Contact Information */}
-                <div className="space-y-2.5 pt-2">
-                  <h3 className="text-xs sm:text-sm font-bold text-white tracking-wide">
-                    Contact Information
-                  </h3>
-                  <div className="space-y-1.5 text-xs text-neutral-300">
-                    <p className="flex items-center gap-1.5">
-                      <span className="shrink-0 text-neutral-400">Phone:</span>
-                      <EditableInput
-                        isEditing={isEditing}
-                        inputBg="bg-neutral-800 text-white border-neutral-700"
-                        value={data.companyContact?.phone || "+123 4567 8910"}
-                        onChange={(e) => handleNestedChange("companyContact", "phone", e.target.value)}
-                        className="text-neutral-200"
-                      />
-                    </p>
-                    <p className="flex items-center gap-1.5">
-                      <span className="shrink-0 text-neutral-400">Email:</span>
-                      <EditableInput
-                        isEditing={isEditing}
-                        inputBg="bg-neutral-800 text-white border-neutral-700"
-                        value={data.companyContact?.email || "example@mail.com"}
-                        onChange={(e) => handleNestedChange("companyContact", "email", e.target.value)}
-                        className="text-neutral-200 break-all"
-                      />
-                    </p>
-                    <p className="flex items-center gap-1.5">
-                      <span className="shrink-0 text-neutral-400">Website:</span>
-                      <EditableInput
-                        isEditing={isEditing}
-                        inputBg="bg-neutral-800 text-white border-neutral-700"
-                        value={data.companyContact?.website || data.companyContact?.social || "www.sitename.com"}
-                        onChange={(e) => handleNestedChange("companyContact", "website", e.target.value)}
-                        className="text-neutral-200"
-                      />
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Bottom Right: Calculations, Signature, and Terms */}
-              <div className="flex-1 bg-card p-5 sm:p-8 space-y-6 flex flex-col justify-between">
-                {/* Calculations Breakdown */}
-                <div className="space-y-2 text-right">
-                  <div className="flex justify-between md:justify-end gap-6 text-xs sm:text-sm text-foreground">
-                    <span className="font-bold uppercase tracking-wider text-muted-foreground">SUBTOTAL:</span>
-                    <EditableInput
-                      isEditing={isEditing}
-                      value={data.subtotal}
-                      onChange={(e) => handleMainChange("subtotal", e.target.value)}
-                      align="right"
-                      className="font-bold text-foreground min-w-[80px]"
-                    />
-                  </div>
-                  <div className="flex justify-between md:justify-end gap-6 text-xs sm:text-sm text-foreground">
-                    <span className="font-bold uppercase tracking-wider text-muted-foreground">TAX (10%):</span>
-                    <EditableInput
-                      isEditing={isEditing}
-                      value={data.tax || "$100.00"}
-                      onChange={(e) => handleMainChange("tax", e.target.value)}
-                      align="right"
-                      className="font-bold text-foreground min-w-[80px]"
-                    />
-                  </div>
-                  <div className="flex justify-between md:justify-end gap-6 text-xs sm:text-sm text-foreground">
-                    <span className="font-bold uppercase tracking-wider text-muted-foreground">DISCOUNT:</span>
-                    <EditableInput
-                      isEditing={isEditing}
-                      value={data.discount || "$0.00"}
-                      onChange={(e) => handleMainChange("discount", e.target.value)}
-                      align="right"
-                      className="font-bold text-foreground min-w-[80px]"
-                    />
-                  </div>
-                </div>
-
-                {/* Signature & Solid Theme TOTAL Badge Row */}
-                <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
-                  {/* Signature Area */}
-                  <div className="text-center w-full sm:w-auto">
-                    <div className="w-40 sm:w-44 border-t border-border mb-1.5 mx-auto sm:mx-0" />
-                    <span className="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-muted-foreground">
-                      {data.signatory?.name || "AUTHORISED SIGN"}
-                    </span>
-                  </div>
-
-                  {/* Total Theme Badge */}
-                  <div
-                    className={cn(
-                      "w-full sm:w-auto px-6 py-2.5 rounded-[var(--radius)] flex items-center justify-between sm:justify-center gap-6",
-                      theme.bg
-                    )}
-                  >
-                    <span className={cn("text-xs sm:text-sm font-bold uppercase tracking-wider", theme.fg)}>
-                      TOTAL:
-                    </span>
-                    <EditableInput
-                      isEditing={isEditing}
-                      inputBg={cn("border font-bold", theme.fgSoft, theme.fg)}
-                      value={data.grandTotal}
-                      onChange={(e) => handleMainChange("grandTotal", e.target.value)}
-                      align="right"
-                      className={cn("text-base sm:text-lg font-black tracking-tight", theme.fg)}
-                    />
-                  </div>
-                </div>
-
-                {/* Thank You and Terms & Conditions */}
-                <div className="space-y-2 pt-2 border-t border-border/40">
-                  <h4 className="text-xs sm:text-sm font-bold text-foreground">
-                    Thank You For Your Business
-                  </h4>
-                  <div className="space-y-1">
-                    <span className="text-[11px] font-semibold text-foreground block">
-                      Terms & Conditions:
-                    </span>
-                    <p className="text-[10px] sm:text-[11px] text-muted-foreground leading-relaxed max-w-xl">
-                      {Array.isArray(data.terms)
-                        ? data.terms.join(" ")
-                        : (data.terms || "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Quis ipsum suspendisse ultrices gravida.")}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Bottom Accent Strip with Angled Corner Triangle */}
-            <div className="relative">
-              <div className={cn("h-2.5 sm:h-3 w-full", theme.bg)} />
-              {/* Right Corner Slanted Wing/Triangle */}
-              <div
-                className={cn("absolute right-0 bottom-0 w-8 h-8 sm:w-10 sm:h-10 pointer-events-none", theme.bg)}
-                style={{ clipPath: "polygon(100% 0, 0 100%, 100% 100%)" }}
-              />
-            </div>
-          </div>
-        </div>
-      )}
+    <div ref={root} style={style} className="w-full max-w-full font-sans">
+      <Layout s={s} theme={theme} />
     </div>
   );
 }

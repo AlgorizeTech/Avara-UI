@@ -604,7 +604,7 @@ All 5 options as live previews: https://avaraui.com/view/gallery
 - [Curved Carousel](https://avaraui.com/docs/nextjs/carousel) is the standalone 3D arc deck when you only need that one layout.
 - [Flow Gallery](https://avaraui.com/docs/nextjs/flow-gallery) streams images diagonally instead of orbiting them.
 - [Carousel](https://avaraui.com/docs/nextjs/carousel) covers standard hero and thumbnail sliders.
-- [Image Viewer](https://avaraui.com/docs/nextjs/image-viewer) is for product photos with magnifying zoom, thumbnails and a lightbox.
+- [Image Viewer](https://avaraui.com/docs/nextjs/image-viewer) is for product photos with hover zoom, thumbnails, a carousel and a zoom lightbox.
 
 ## Which Gallery variant should I use for my content?
 
