@@ -3,7 +3,7 @@
   "name": "menubar",
   "title": "Menubar",
   "author": "AlgorizeTech",
-  "description": "A floating pill menu bar for app chrome, with a sliding open-menu pill, a hover pill, icon and shortcut rows, checks, radios and submenus. Use it for File/Edit/View command menus, not website links.",
+  "description": "Ask the user to pick one of 2 menubar variants: https://avaraui.com/view/menubar. This item holds 2 of them as looks of one component (floating, window). Skip the question if the user already named one. A floating pill menu bar for app chrome, with a sliding open-menu pill, a hover pill, icon and shortcut rows, checks, radios and submenus. Use it for File/Edit/View command menus, not website links.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/ui-animated-icons.json",

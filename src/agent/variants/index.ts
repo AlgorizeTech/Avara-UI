@@ -71,6 +71,8 @@ import { profileCard } from "./profile-card";
 import { radioButton } from "./radio-button";
 import { secureEnvelope } from "./secure-envelope";
 import { fallingTags } from "./falling-tags";
+import { memoriesCard } from "./memories-card";
+import { menubar } from "./menubar";
 import type { PageVariants } from "./types";
 
 export type { PageVariants, Variant } from "./types";
@@ -150,6 +152,8 @@ export const pageVariants: PageVariants[] = [
   radioButton,
   secureEnvelope,
   fallingTags,
+  memoriesCard,
+  menubar,
 ];
 
 /**

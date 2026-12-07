@@ -381,8 +381,7 @@
     "date-range-picker": "Date Range Picker",
     "presets": "Date Range Picker — Presets",
     "prices": "Date Range Picker — Prices",
-    "one-month": "Date Range Picker — One month",
-    "error": "Date Range Picker — Error"
+    "one-month": "Date Range Picker — One month"
   },
   "design-components-folder": {
     "design-components-folder": "Design Components Folder"
@@ -676,11 +675,10 @@
     "incident-map": "Incident Map"
   },
   "marquee": {
-    "marquee": "Marquee",
-    "reverse-direction": "Marquee — Reverse direction",
-    "vertical": "Marquee — Vertical",
-    "speed": "Marquee — Speed",
-    "without-fade-or-pause": "Marquee — Without fade or pause"
+    "logo-cloud": "Marquee — Logo cloud",
+    "tabbed-rows": "Marquee — Tabbed rows",
+    "testimonial-wall": "Marquee — Testimonial wall",
+    "photo-strip": "Marquee — Photo strip"
   },
   "masonry-grid": {
     "gallery": "Masonry Grid — Gallery",

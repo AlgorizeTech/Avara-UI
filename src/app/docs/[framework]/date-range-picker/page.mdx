@@ -116,24 +116,6 @@ export default function Vacation() {
   );
 }`;
 
-export const usageError = `"use client";
-
-import { useState } from "react";
-import { DateRangePicker, type DateRange } from "@/components/custom/date-range-picker";
-
-export default function RequiredRange() {
-  const [range, setRange] = useState<DateRange>({ from: null, to: null });
-
-  return (
-    <DateRangePicker
-      value={range}
-      onChange={setRange}
-      label="Stay dates"
-      error={!range.to ? "Please choose a check-in and a check-out day." : undefined}
-    />
-  );
-}`;
-
 <ExampleShowcase
   headingLevel={2}
   name="date-range-picker"
@@ -216,19 +198,6 @@ export default function RequiredRange() {
       props: { months: 1, disablePast: true, label: "Time off" },
       usage: usageOneMonth,
     },
-    {
-      title: "Error",
-      propNotes: [
-        {
-          lead: "Pass",
-          prop: "error",
-          effect: "to ring the field in red and replace the helper text.",
-        },
-      ],
-      ground: "stone",
-      props: { label: "Stay dates", error: "Please choose a check-in and a check-out day." },
-      usage: usageError,
-    },
   ]}
 />
 
@@ -279,7 +248,6 @@ export default function RequiredRange() {
       <tr><td><code>placeholder</code></td><td><code>string</code></td><td><code>"Select dates"</code></td><td>Field text while nothing is selected.</td></tr>
       <tr><td><code>label</code></td><td><code>string</code></td><td><code>undefined</code></td><td>Label above the field.</td></tr>
       <tr><td><code>helperText</code></td><td><code>string</code></td><td><code>undefined</code></td><td>Hint below the field.</td></tr>
-      <tr><td><code>error</code></td><td><code>string</code></td><td><code>undefined</code></td><td>Rings the field in red and replaces the helper text.</td></tr>
       <tr><td><code>disabled</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Fades the field and blocks interaction.</td></tr>
       <tr><td><code>disablePast</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Greys out every day before today.</td></tr>
       <tr><td><code>minDate</code></td><td><code>Date</code></td><td><code>undefined</code></td><td>Earliest selectable day. With <code>disablePast</code>, the later one wins.</td></tr>

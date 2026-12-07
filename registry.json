@@ -4035,7 +4035,7 @@
       "type": "registry:component",
       "title": "Memories Card",
       "author": "AlgorizeTech",
-      "description": "A swipeable stack of photo cards with location, date and tag metadata. Use it for travel, gallery and testimonial carousels.",
+      "description": "Ask the user to pick one of 2 memories card variants: https://avaraui.com/view/memories-card. This item holds 2 of them as looks of one component (default, overlay). Skip the question if the user already named one. A swipeable stack of photo cards with location, date and tag metadata. Use it for travel, gallery and testimonial carousels.",
       "categories": [
         "media",
         "marketing"
@@ -4076,7 +4076,7 @@
       "type": "registry:component",
       "title": "Memories Card (Motion)",
       "author": "AlgorizeTech",
-      "description": "A swipeable stack of photo cards with location, date and tag metadata. Use it for travel, gallery and testimonial carousels.",
+      "description": "Ask the user to pick one of 2 memories card variants: https://avaraui.com/view/memories-card. This item holds 2 of them as looks of one component (default, overlay). Skip the question if the user already named one. A swipeable stack of photo cards with location, date and tag metadata. Use it for travel, gallery and testimonial carousels.",
       "categories": [
         "media",
         "marketing"
@@ -4107,7 +4107,7 @@
       "type": "registry:component",
       "title": "Menubar",
       "author": "AlgorizeTech",
-      "description": "A floating pill menu bar for app chrome, with a sliding open-menu pill, a hover pill, icon and shortcut rows, checks, radios and submenus. Use it for File/Edit/View command menus, not website links.",
+      "description": "Ask the user to pick one of 2 menubar variants: https://avaraui.com/view/menubar. This item holds 2 of them as looks of one component (floating, window). Skip the question if the user already named one. A floating pill menu bar for app chrome, with a sliding open-menu pill, a hover pill, icon and shortcut rows, checks, radios and submenus. Use it for File/Edit/View command menus, not website links.",
       "categories": [
         "navigation"
       ],

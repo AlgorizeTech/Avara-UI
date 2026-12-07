@@ -32,7 +32,6 @@ export default function DateRangePickerDemo({
           value={range}
           onChange={setRange}
           getPrice={prices ? (date) => (date.getDay() === 0 || date.getDay() === 6 ? "$120" : "$100") : undefined}
-          error={props.error && !range.to ? props.error : undefined}
         />
       </div>
     </div>

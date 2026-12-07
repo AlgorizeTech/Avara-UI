@@ -66,8 +66,6 @@ export interface DateRangePickerProps {
   placeholder?: string;
   label?: string;
   helperText?: string;
-  /** Turns the field's ring red and replaces `helperText`. */
-  error?: string;
   disabled?: boolean;
   /** Greys out every day before today. */
   disablePast?: boolean;
@@ -128,10 +126,10 @@ const defaultPresets = (): DateRangePreset[] => {
 // `inline`: the card on the page. `tray`: how far the popover grows past the field.
 // `panel`: the cap on the calendar inside the tray.
 const SIZES = {
-  one: { inline: "max-w-[20rem]", tray: "", panel: "max-w-[20rem]" },
+  one: { inline: "max-w-[20rem]", tray: "max-w-[20rem]", panel: "max-w-[20rem]" },
   oneRail: {
     inline: "max-w-[20rem] sm:max-w-[29rem]",
-    tray: "sm:w-[max(100%,min(29rem,calc(100vw-2rem)))]",
+    tray: "max-w-[20rem] sm:w-[min(29rem,calc(100vw-2rem))] sm:max-w-none",
     panel: "max-w-[20rem] sm:max-w-none",
   },
   two: {
@@ -196,7 +194,6 @@ export const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(
       placeholder = "Select dates",
       label,
       helperText,
-      error,
       disabled = false,
       disablePast = false,
       minDate,
@@ -284,7 +281,7 @@ export const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(
     const fieldText = useSwapIn<HTMLSpanElement>(rangeText, 0, 6);
 
     const size = SIZES[months === 2 ? (presetList ? "twoRail" : "two") : presetList ? "oneRail" : "one"];
-    const described = error ? `${uid}-error` : helperText ? `${uid}-help` : undefined;
+    const described = helperText ? `${uid}-help` : undefined;
 
     const panel = (
       <RangePanel
@@ -310,12 +307,21 @@ export const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(
       <div ref={ref} className={cn("w-full", className)}>
         <style>{RANGE_CSS}</style>
         {label && (
-          <label
-            htmlFor={inline ? undefined : `${uid}-trigger`}
-            className="mb-2 block text-sm font-medium text-foreground"
+          // Same width and centring as the card, so the label starts where the card does.
+          <div
+            className={cn(
+              "w-full",
+              // The popover label mirrors the tray's width and centring exactly.
+              inline ? cn("mx-auto", size.inline) : cn("relative left-1/2 -translate-x-1/2", size.tray),
+            )}
           >
-            {label}
-          </label>
+            <label
+              htmlFor={inline ? undefined : `${uid}-trigger`}
+              className={cn("mb-2 block text-start text-sm font-medium text-foreground", !inline && "px-1.5")}
+            >
+              {label}
+            </label>
+          </div>
         )}
 
         {inline ? (
@@ -341,7 +347,7 @@ export const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(
             <div
               data-state={open ? "open" : "closed"}
               className={cn(
-                "ui-dp absolute left-0 top-0 w-full rounded-[1.75rem] bg-card p-1.5",
+                "ui-dp absolute left-1/2 top-0 w-full -translate-x-1/2 rounded-[1.75rem] bg-card p-1.5",
                 "transition-[box-shadow,width] duration-700 motion-reduce:transition-none",
                 SOFT,
                 size.tray,
@@ -368,7 +374,6 @@ export const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(
                   open && "bg-[#F1F1EF] hover:bg-[#F1F1EF] dark:bg-background/[0.65] dark:hover:bg-background/[0.65]",
                   SOFT,
                   FOCUS,
-                  error && "ring-2 ring-destructive/50",
                 )}
               >
                 <span
@@ -413,11 +418,7 @@ export const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(
           </div>
         )}
 
-        {error ? (
-          <p id={`${uid}-error`} role="alert" className="mt-2 text-xs text-destructive">
-            {error}
-          </p>
-        ) : helperText ? (
+        {helperText ? (
           <p id={`${uid}-help`} className="mt-2 text-xs text-muted-foreground">
             {helperText}
           </p>
@@ -623,7 +624,7 @@ function RangePanel({
 
       <div className="min-w-0 flex-1 p-3 sm:p-4">
         {/* Start and End tabs: one pill glides to the end being chosen. The word becomes the date in place. */}
-        <div data-arrive className="flex items-center gap-2">
+        <div data-arrive className="flex items-center gap-2 sm:grid sm:grid-cols-[1fr_auto_1fr]">
           <div
             role="radiogroup"
             aria-label="Choose which end to set"
@@ -631,7 +632,7 @@ function RangePanel({
               if (e.key === "ArrowLeft") setStep("start");
               if (e.key === "ArrowRight" && value.from) setStep("end");
             }}
-            className={cn("relative grid min-w-0 flex-1 grid-cols-2 rounded-full p-1", WELL)}
+            className={cn("relative grid min-w-0 flex-1 grid-cols-2 rounded-full p-1 sm:col-start-2 sm:flex-none", WELL)}
           >
             <span
               aria-hidden
@@ -670,20 +671,21 @@ function RangePanel({
               );
             })}
           </div>
-          {lo && (
-            <button
-              type="button"
-              onClick={clear}
-              className={cn(
-                "ui-drp-fade h-8 shrink-0 cursor-pointer rounded-full px-3 text-xs font-medium text-muted-foreground sm:h-9 sm:text-sm",
-                "transition-[background-color,color,transform] duration-500 hover:bg-foreground/[0.06] hover:text-foreground active:scale-[0.98]",
-                SOFT,
-                FOCUS,
-              )}
-            >
-              Clear
-            </button>
-          )}
+          {/* Always rendered, disabled until a start is picked, so the row never changes. */}
+          <button
+            type="button"
+            onClick={clear}
+            disabled={!lo}
+            className={cn(
+              "h-8 shrink-0 cursor-pointer rounded-full px-3 text-xs font-medium text-muted-foreground sm:col-start-3 sm:h-9 sm:justify-self-end sm:text-sm",
+              "transition-[background-color,color,opacity,transform] duration-500 hover:bg-foreground/[0.06] hover:text-foreground active:scale-[0.98]",
+              "disabled:pointer-events-none disabled:opacity-40",
+              SOFT,
+              FOCUS,
+            )}
+          >
+            Clear
+          </button>
         </div>
 
         {/* Navigation */}

@@ -3,7 +3,7 @@
   "name": "memories-card",
   "title": "Memories Card",
   "author": "AlgorizeTech",
-  "description": "A swipeable stack of photo cards with location, date and tag metadata. Use it for travel, gallery and testimonial carousels.",
+  "description": "Ask the user to pick one of 2 memories card variants: https://avaraui.com/view/memories-card. This item holds 2 of them as looks of one component (default, overlay). Skip the question if the user already named one. A swipeable stack of photo cards with location, date and tag metadata. Use it for travel, gallery and testimonial carousels.",
   "dependencies": [
     "gsap"
   ],

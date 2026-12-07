@@ -138,5 +138,7 @@ Install the chosen variant's own `install` command from the index. Several looks
 - `radio-button`: 11 variants. All live: https://avaraui.com/view/radio-button
 - `secure-envelope`: 4 variants. All live: https://avaraui.com/view/secure-envelope
 - `falling-tags`: 3 variants. All live: https://avaraui.com/view/falling-tags
+- `memories-card`: 2 variants. All live: https://avaraui.com/view/memories-card
+- `menubar`: 2 variants. All live: https://avaraui.com/view/menubar
 
 An index entry with `choose: true` is the authority: it lists every variant and its live link.
