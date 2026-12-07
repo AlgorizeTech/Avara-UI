@@ -1024,6 +1024,16 @@ export const UploadIcon = defineIcon("Upload", "nudgeUp", [
   ["path", {"d":"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"}],
 ]);
 
+export const Navigation2Icon = defineIcon("Navigation2", "float", [
+  ["polygon", {"points":"12 2 19 21 12 17 5 21 12 2"}],
+]);
+
+export const MapIcon = defineIcon("Map", "tilt", [
+  ["path", {"d":"M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"}],
+  ["path", {"d":"M15 5.764v15"}],
+  ["path", {"d":"M9 3.236v15"}],
+]);
+
 export const MapPinIcon = defineIcon("MapPin", "bounce", [
   ["path", {"d":"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"}],
   ["circle", {"cx":"12","cy":"10","r":"3"}],
@@ -1187,6 +1197,41 @@ export const TruckIcon = defineIcon("Truck", "nudgeRight", [
   ["circle", {"cx":"7","cy":"18","r":"2"}],
 ]);
 
+export const FlagIcon = defineIcon("Flag", "wiggle", [
+  ["path", {"d":"M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"}],
+]);
+
+export const StoreIcon = defineIcon("Store", "pop", [
+  ["path", {"d":"M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5"}],
+  ["path", {"d":"M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244"}],
+  ["path", {"d":"M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05"}],
+]);
+
+export const WarehouseIcon = defineIcon("Warehouse", "float", [
+  ["path", {"d":"M18 21V10a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1v11"}],
+  ["path", {"d":"M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 1.132-1.803l7.95-3.974a2 2 0 0 1 1.837 0l7.948 3.974A2 2 0 0 1 22 8z"}],
+  ["path", {"d":"M6 13h12"}],
+  ["path", {"d":"M6 17h12"}],
+]);
+
+export const BikeIcon = defineIcon("Bike", "nudgeRight", [
+  ["circle", {"cx":"18.5","cy":"17.5","r":"3.5"}],
+  ["circle", {"cx":"5.5","cy":"17.5","r":"3.5"}],
+  ["circle", {"cx":"15","cy":"5","r":"1"}],
+  ["path", {"d":"M12 17.5V14l-3-3 4-3 2 3h2"}],
+]);
+
+export const SirenIcon = defineIcon("Siren", "flash", [
+  ["path", {"d":"M7 18v-6a5 5 0 1 1 10 0v6"}],
+  ["path", {"d":"M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z"}],
+  ["path", {"d":"M21 12h1"}],
+  ["path", {"d":"M18.5 4.5 18 5"}],
+  ["path", {"d":"M2 12h1"}],
+  ["path", {"d":"M12 2v1"}],
+  ["path", {"d":"m4.929 4.929.707.707"}],
+  ["path", {"d":"M12 12v6"}],
+]);
+
 export const PackageIcon = defineIcon("Package", "tilt", [
   ["path", {"d":"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"}],
   ["path", {"d":"M12 22V12"}],
@@ -1210,4 +1255,15 @@ export const PrinterIcon = defineIcon("Printer", "float", [
   ["path", {"d":"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"}],
   ["path", {"d":"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"}],
   ["rect", {"x":"6","y":"14","width":"12","height":"8","rx":"1"}],
+]);
+
+export const ArchiveIcon = defineIcon("Archive", "nudgeDown", [
+  ["rect", {"width":"20","height":"5","x":"2","y":"3","rx":"1"}],
+  ["path", {"d":"M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"}],
+  ["path", {"d":"M10 12h4"}],
+]);
+
+export const ReplyIcon = defineIcon("Reply", "nudgeLeft", [
+  ["path", {"d":"M20 18v-2a4 4 0 0 0-4-4H4"}],
+  ["path", {"d":"m9 17-5-5 5-5"}],
 ]);

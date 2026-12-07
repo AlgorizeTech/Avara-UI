@@ -1,12 +1,12 @@
 ---
 title: "Shadcn Date Range Picker"
-description: "Shadcn Date Range Picker. An interactive `DateRangePicker` with single-month, dual-month, rate-priced."
+description: "A soft, animated start-to-end picker: two months side by side, a band that fills between the ends, and optional quick ranges. Free shadcn/ui component."
 url: https://avaraui.com/docs/nextjs/date-range-picker
 ---
 
 # Shadcn Date Range Picker
 
-An interactive `DateRangePicker` with single-month, dual-month, rate-priced, and start/end time-rail variants for booking and scheduling flows.
+A soft, animated start-to-end picker: two months side by side, a band that fills between the ends, and optional quick ranges.
 
 ## Installation
 
@@ -23,159 +23,145 @@ npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
 npx shadcn@latest add @avara-ui/date-range-picker
 ```
 
-## Single Month Date Range Picker
+## Inline
 
-Compact single month view for date range selection.
+Two months on the page. The band fills between the ends and the two end pills glide as you pick.
 
-```tsx
-import { DateRangePicker, type DateRange } from "@/components/custom/date-range-picker";
-import { useState } from "react";
-
-export default function SingleDateRangePickerDemo() {
-  const [range, setRange] = useState<DateRange>({
-    from: new Date(new Date().setDate(new Date().getDate() - 7)),
-    to: new Date(),
-  });
-
-  return (
-    <DateRangePicker
-      variant="single"
-      value={range}
-      onChange={setRange}
-      color="primary"
-    />
-  );
-}
-```
-
-## Single Month Priced Date Range Picker
-
-Single calendar layout displaying dynamic rate prices ($100, $120) below date numbers.
+- Set `inline` to draw the calendar on the page instead of in a popover.
 
 ```tsx
-import { DateRangePicker, type DateRange } from "@/components/custom/date-range-picker";
+"use client";
+
 import { useState } from "react";
-
-export default function PricedSingleDateRangePickerDemo() {
-  const [range, setRange] = useState<DateRange>({
-    from: new Date(new Date().setDate(8)),
-    to: new Date(new Date().setDate(18)),
-  });
-
-  return (
-    <DateRangePicker
-      variant="priced-single"
-      showPrices={true}
-      value={range}
-      onChange={setRange}
-      getPrice={(date) => (date.getDay() === 0 || date.getDay() === 6 ? "$120" : "$100")}
-      color="primary"
-    />
-  );
-}
-```
-
-## Dual Month Date Range Picker
-
-Side-by-side dual calendars (Left Month & Right Month) for continuous range selection.
-
-```tsx
 import { DateRangePicker, type DateRange } from "@/components/custom/date-range-picker";
-import { useState } from "react";
 
-export default function DualDateRangePickerDemo() {
-  const [range, setRange] = useState<DateRange>({
-    from: new Date(new Date().setDate(new Date().getDate() - 14)),
-    to: new Date(),
-  });
-
-  return (
-    <DateRangePicker
-      variant="dual"
-      value={range}
-      onChange={setRange}
-      color="primary"
-    />
-  );
-}
-```
-
-## Dual Month Priced Date Range Picker
-
-Side-by-side dual calendars displaying dynamic rate prices ($100, $120) below date numbers.
-
-```tsx
-import { DateRangePicker, type DateRange } from "@/components/custom/date-range-picker";
-import { useState } from "react";
-
-export default function PricedDualDateRangePickerDemo() {
-  const [range, setRange] = useState<DateRange>({
-    from: new Date(new Date().setDate(8)),
-    to: new Date(new Date().setDate(28)),
-  });
-
-  return (
-    <DateRangePicker
-      variant="priced-dual"
-      showPrices={true}
-      value={range}
-      onChange={setRange}
-      getPrice={(date) => (date.getDay() === 0 || date.getDay() === 6 ? "$120" : "$100")}
-      color="primary"
-    />
-  );
-}
-```
-
-## Disable past dates
-
-- Set `disablePast` to grey out every day before today so it can neither start nor end a range. `minDate` and `maxDate` bound the calendar to any window.
-
-```tsx
-import { DateRangePicker, type DateRange } from "@/components/custom/date-range-picker";
-import { useState } from "react";
-
-export default function UpcomingStay() {
+export default function StayCalendar() {
   const [range, setRange] = useState<DateRange>(() => {
     const from = new Date();
-    const to = new Date();
-    to.setDate(to.getDate() + 5);
+    from.setDate(from.getDate() + 2);
+    const to = new Date(from);
+    to.setDate(to.getDate() + 6);
     return { from, to };
   });
 
-  // Every day before today is greyed out and cannot start or end a range.
-  // minDate / maxDate bound the calendar to any window instead.
-  return <DateRangePicker variant="single" value={range} onChange={setRange} disablePast />;
+  return (
+    <DateRangePicker
+      value={range}
+      onChange={setRange}
+      inline
+      label="Choose your dates"
+    />
+  );
 }
 ```
 
-## Range with times
+## Date range picker
 
-Pick a start day and a time rail unfolds beside the calendar: Start first, then an End column once the end day is chosen.
+A pill field; the calendar grows out of it. The second click closes it.
 
-- Set `showTime` to add the Start / End time columns. With no `value` the card starts empty; both `from` and `to` then carry a time and the footer shows it. `timeFormat` switches to 24-hour and `minuteStep` sets the granularity.
+- Control it with `value` and `onChange`, a `{ from, to }` pair of `Date | null`. Leave `value` out and it keeps its own state.
 
 ```tsx
-import { DateRangePicker, type DateRange } from "@/components/custom/date-range-picker";
-import { useState } from "react";
+"use client";
 
-export default function BookingWindow() {
-  // Start empty: the card is just the calendar until a start day is picked.
+import { useState } from "react";
+import { DateRangePicker, type DateRange } from "@/components/custom/date-range-picker";
+
+export default function StayDates() {
   const [range, setRange] = useState<DateRange>({ from: null, to: null });
 
-  // showTime keeps the time columns folded away until the first pick, then
-  // unfolds them beside the calendar (under it when the card is narrow).
-  // Both dates carry a time, and on a same-day range the end can never be
-  // earlier than the start. Clear folds the columns away again.
   return (
     <DateRangePicker
-      variant="single"
       value={range}
       onChange={setRange}
-      showTime
-      minuteStep={15}
-      timeFormat="12h"
+      label="Stay dates"
+      helperText="Pick a check-in day, then a check-out day."
+    />
+  );
+}
+```
+
+## Presets
+
+Quick ranges beside the calendar, above it on a phone. One pill glides to the one that matches.
+
+- Set `presets` to `true` for Today to Last month, or pass your own `{ label, range }` list.
+
+```tsx
+"use client";
+
+import { useState } from "react";
+import { DateRangePicker, type DateRange } from "@/components/custom/date-range-picker";
+
+export default function ReportPeriod() {
+  const [range, setRange] = useState<DateRange>({ from: null, to: null });
+
+  return (
+    <DateRangePicker
+      value={range}
+      onChange={setRange}
+      presets
+      label="Report period"
+      helperText="Choose a quick range, or pick your own days."
+    />
+  );
+}
+```
+
+## Prices
+
+A small rate under every day, for stays and fares.
+
+- Pass `getPrice` a function from a `Date` to a string, a number or `null`.
+
+```tsx
+"use client";
+
+import { useState } from "react";
+import { DateRangePicker, type DateRange } from "@/components/custom/date-range-picker";
+
+export default function PricedStay() {
+  const [range, setRange] = useState<DateRange>(() => {
+    const from = new Date();
+    from.setDate(from.getDate() + 2);
+    const to = new Date(from);
+    to.setDate(to.getDate() + 6);
+    return { from, to };
+  });
+
+  return (
+    <DateRangePicker
+      value={range}
+      onChange={setRange}
+      inline
       disablePast
+      getPrice={(date) => (date.getDay() === 0 || date.getDay() === 6 ? "$120" : "$100")}
+      label="Choose your stay"
+    />
+  );
+}
+```
+
+## One month
+
+- Set `months` to `1` for a narrow column. Screens under 768 px always show one month.
+
+```tsx
+"use client";
+
+import { useState } from "react";
+import { DateRangePicker, type DateRange } from "@/components/custom/date-range-picker";
+
+export default function Vacation() {
+  const [range, setRange] = useState<DateRange>({ from: null, to: null });
+
+  return (
+    <DateRangePicker
+      value={range}
+      onChange={setRange}
+      months={1}
+      disablePast
+      label="Time off"
     />
   );
 }
@@ -183,139 +169,78 @@ export default function BookingWindow() {
 
 ## About Shadcn Date Range Picker
 
-**What it is.** `DateRangePicker` handles start-to-end date range selection across `single`, `dual`, `priced-single`, and `priced-dual` layouts, with optional `disablePast` bounds, `getPrice` per-day rate labels, and `showTime` start/end time rails.
+**What it is.** `DateRangePicker` selects a start and an end day. The field is a soft pill; the calendar blurs in below it with two months, a Start and End tabs that fill in place, and a band that fills between the two ends.
 
-**How it is built.** Built with native `Date` math and theme-aware color schemes (`primary`, `indigo`, `rose`, `emerald`, `zinc`).
+**How it is built.** Native `Date` and `Intl.DateTimeFormat`, so no date library. The two end pills and the preset highlight glide to their targets, a fainter pill follows the pointer, and a lighter band previews the range under the cursor. Colours come from theme tokens, and motion switches off under `prefers-reduced-motion`.
 
-**When to use it.** Use `DateRangePicker` for hotel/flight booking ranges, analytics date filters, and availability windows. For single dates, use [Date Picker](https://avaraui.com/docs/nextjs/date-picker).
-
-**Features.**
-
-- **Single & Dual Priced Calendars (`variant="priced-single" | "priced-dual"`)**: Renders dynamic rate prices (`$100`, `$120`) directly below each date number for hotel room or flight booking workflows in both single and dual month views.
-- **Dual Calendar Layout (`variant="dual"`)**: Displays two calendars side by side (Month N and Month N+1), stacked on narrow screens. Both belong to one range, so the start and end can fall in either month.
-- **Single Calendar Layout (`variant="single"`)**: Compact single-month view ideal for smaller screens or compact forms.
-- **Custom Price Formatter (`getPrice`)**: Accepts a callback that returns a string, number or `null` for each date, so rates can come from an API or static pricing rules.
-- **Range Selection Engine**: Click any start date and end date to highlight the span with smooth background effects.
-- **Color Themes**: Built-in `"primary"`, `"indigo"`, `"rose"`, `"emerald"`, and `"zinc"` color schemes.
+**When to use it.** Use it for stays, reports, time off and any filter that needs a start and an end. Two months show from 768 px up; below that it shows one with smaller type. For a single day, use [Date Picker](https://avaraui.com/docs/nextjs/date-picker).
 
 ## For AI agents
 
 **When to use**
 
-- Date-span selection (`{ from, to }`) in single or dual-month calendars
-- Priced booking calendars (`variant="priced-single" | "priced-dual"`, `getPrice`) or ranges with start/end times (`showTime`)
+- A start and end date in a form, filter or booking flow (`value: { from, to }`, `onChange`)
+- A range with quick presets (`presets`) or a price under each day (`getPrice`)
 
 **When not to use**
 
-- Single date selection — use [Date Picker](https://avaraui.com/docs/nextjs/date-picker)
-- Day-and-time appointment slots — use [Booking Card](https://avaraui.com/docs/nextjs/booking-card)
+- A single date or date and time: use [Date Picker](https://avaraui.com/docs/nextjs/date-picker)
+- A day-and-time appointment slot: use [Booking Card](https://avaraui.com/docs/nextjs/booking-card)
 
 **Agent notes**
 
-- Named exports: `DateRangePicker`, `type DateRange` from `@/components/custom/date-range-picker`
-- Controlled use takes `value` and `onChange` with a `DateRange` (`{ from, to }`, each a `Date` or `null`). `onChange` fires on every click, so the first click of a new range gives `to: null`.
-- Prices show when `showPrices` is set, the variant is `priced-single` or `priced-dual`, or `getPrice` is passed. Without `getPrice` the placeholders are `$100` on weekdays and `$120` on weekends, so always pass your own.
-- Pass `disablePast` to block past dates from starting or ending a range; `disabled` greys out the whole card.
-- `showTime` adds Start and End time columns built from the `time-picker` registry dependency.
-
-**Ask before you pick.** This page has 4 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
-
-All 4 options as live previews: https://avaraui.com/view/date-range-picker
-
-**When to use it.** A date range picker for hotel or flight booking, in four layouts: one or two months, each with or without a price under every day.
-
-**When to use something else:**
-
-- [Date Picker](https://avaraui.com/docs/nextjs/date-picker): for choosing a single date in a form field.
-
-**Gotchas:**
-
-- All four are looks of the one `date-range-picker` item: install it once and set `variant` from the index.
-- Past dates are blocked with `disablePast` (and `minDate` / `maxDate` bound the window) and start and end times come from `showTime`: both are props on any layout.
-
-### The 4 variants
-
-1. **Single month** (`single`): One month at a time for choosing a start and end date.
-   - Live: https://avaraui.com/view/date-range-picker/single
-   - Best for: a compact picker in a narrow space or on mobile
-   - Avoid if: people often pick ranges that span two months
-   - Traits: one month, no prices
-   - Install: `npx shadcn@latest add @avara-ui/date-range-picker`
-   - Set these props: `{"variant":"single"}`
-   - Docs: https://avaraui.com/docs/nextjs/date-range-picker#single-month-date-range-picker
-2. **Single month with prices** (`priced-single`): One month with a price shown for each day.
-   - Live: https://avaraui.com/view/date-range-picker/priced-single
-   - Best for: a compact booking widget where the nightly or daily rate matters
-   - Avoid if: you have no per-day price to show
-   - Traits: one month, price per day
-   - Install: `npx shadcn@latest add @avara-ui/date-range-picker`
-   - Set these props: `{"variant":"priced-single"}`
-   - Docs: https://avaraui.com/docs/nextjs/date-range-picker#single-month-priced-date-range-picker
-3. **Dual month** (`dual`): Two months side by side, so a range across a month boundary is visible at once.
-   - Live: https://avaraui.com/view/date-range-picker/dual
-   - Best for: a desktop booking flow where ranges often span two months
-   - Avoid if: the space is narrow
-   - Traits: two months, no prices
-   - Install: `npx shadcn@latest add @avara-ui/date-range-picker`
-   - Set these props: `{"variant":"dual"}`
-   - Docs: https://avaraui.com/docs/nextjs/date-range-picker#dual-month-date-range-picker
-4. **Dual month with prices** (`priced-dual`): Two months side by side with a price on each day.
-   - Live: https://avaraui.com/view/date-range-picker/priced-dual
-   - Best for: a hotel or flight search where comparing prices across two months helps
-   - Avoid if: you have no per-day price to show, or the space is narrow
-   - Traits: two months, price per day
-   - Install: `npx shadcn@latest add @avara-ui/date-range-picker`
-   - Set these props: `{"variant":"priced-dual"}`
-   - Docs: https://avaraui.com/docs/nextjs/date-range-picker#dual-month-priced-date-range-picker
+- Named exports: `DateRangePicker`, `type DateRange`, `type DateRangePreset` from `@/components/custom/date-range-picker`
+- Controlled with `value` and `onChange`, or uncontrolled when `value` is omitted. `onChange` fires on every click, so the first click of a range arrives with `to: null`; `onComplete` fires once both ends are set.
+- It has one look and no `variant` or `color` prop; the old `variant`, `color`, `showTime` and `defaultFrom` props are gone. Ask the user whether they want a popover field (default) or `inline`, and whether to add `presets` or `getPrice`.
 
 ## Props Reference
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `variant` | `"single" \| "dual" \| "priced-single" \| "priced-dual"` | `"single"` | Calendar layout variant. `"priced-single"` & `"priced-dual"` render price tags below date numbers. |
-| `showPrices` | `boolean` | `false` | Toggles visibility of price labels underneath dates. |
-| `getPrice` | `(date: Date) => string \| number \| null` | `undefined` | Custom pricing formatter function to return dynamic rates per date. |
-| `value` | `{ from: Date \| null; to: Date \| null }` | `undefined` | Controlled date range value object. |
-| `onChange` | `(range: DateRange) => void` | `undefined` | Callback fired when date range is selected or reset. |
-| `defaultFrom` | `Date \| null` | `Last 7 Days` | Initial start date for uncontrolled state. |
-| `defaultTo` | `Date \| null` | `Today` | Initial end date for uncontrolled state. |
-| `color` | `"primary" \| "indigo" \| "rose" \| "emerald" \| "zinc"` | `"primary"` | Theme color variant for highlights and buttons. |
-| `disablePast` | `boolean` | `false` | Greys out every day before today so it cannot start or end a range. With `showTime`, times already passed today are disabled too. |
-| `minDate` | `Date` | `undefined` | Earliest selectable day (inclusive). Combined with `disablePast`, the later bound wins. |
-| `maxDate` | `Date` | `undefined` | Latest selectable day (inclusive). |
-| `showTime` | `boolean` | `false` | Adds Start / End time columns. The card opens with the calendar alone and starts empty when uncontrolled; picking a start day unfolds the columns to the right of a single-month calendar when there is room for the wider card, under it otherwise (dual-month always stacks). Clear folds them away. Both `from` and `to` carry a time; on a same-day range the end can never precede the start. |
-| `timeFormat` | `"12h" \| "24h"` | `"12h"` | 12-hour clock with an AM / PM column, or a 24-hour one. |
-| `minuteStep` | `number` | `5` | Minute granularity of the time columns. |
+| `value` | `{ from: Date \| null; to: Date \| null }` | `undefined` | The selected range. Omit it and the picker keeps its own state. |
+| `onChange` | `(range: DateRange) => void` | `undefined` | Fires on every click and on Clear. |
+| `onComplete` | `(range: { from: Date; to: Date }) => void` | `undefined` | Fires once both ends are chosen, or a preset is applied. |
+| `months` | `1 \| 2` | `2` | Months side by side from 768 px up. Narrower screens show one. |
+| `presets` | `boolean \| DateRangePreset[]` | `false` | Quick ranges beside the calendar. `true` gives Today, Yesterday, Last 7 days, Last 30 days, This month and Last month. |
+| `getPrice` | `(date: Date) => string \| number \| null` | `undefined` | A small price or note under each day. |
+| `placeholder` | `string` | `"Select dates"` | Field text while nothing is selected. |
+| `label` | `string` | `undefined` | Label above the field. |
+| `helperText` | `string` | `undefined` | Hint below the field. |
+| `disabled` | `boolean` | `false` | Fades the field and blocks interaction. |
+| `disablePast` | `boolean` | `false` | Greys out every day before today. |
+| `minDate` | `Date` | `undefined` | Earliest selectable day. With `disablePast`, the later one wins. |
+| `maxDate` | `Date` | `undefined` | Latest selectable day. |
+| `weekStartsOn` | `0 \| 1` | `1` | First day of the week: `1` Monday, `0` Sunday. |
+| `locale` | `string` | `"en-US"` | Locale for month, weekday and date names. |
+| `inline` | `boolean` | `false` | Draws the calendar on the page instead of in a popover. |
+| `onOpenChange` | `(open: boolean) => void` | `undefined` | Fires when the popover opens or closes. |
+| `className` | `string` | `undefined` | Extra classes on the outer wrapper. |
 
 ## Works with other components
 
-- Pair `DateRangePicker` with [Table](https://avaraui.com/docs/nextjs/table) or [Chart](https://avaraui.com/docs/nextjs/chart) for analytics date-range filtering.
-- Combine priced variants with [Booking Card](https://avaraui.com/docs/nextjs/booking-card) or [Action Button](https://avaraui.com/docs/nextjs/action-buttons) (`PaymentButton`).
-- Use [Date Picker](https://avaraui.com/docs/nextjs/date-picker) instead when the user picks only one day.
+- Pair `DateRangePicker` with [Table](https://avaraui.com/docs/nextjs/table) in its `actions` to filter rows by period.
+- Use [Date Picker](https://avaraui.com/docs/nextjs/date-picker) when the user picks only one day.
+- Reach for [Booking Card](https://avaraui.com/docs/nextjs/booking-card) when the choice is a day and a time slot, not a span.
 
-## How do I show nightly prices under each calendar day in DateRangePicker?
+## How do I show a price under each day in `DateRangePicker`?
 
-Use `variant="priced-single"` or `"priced-dual"` and pass `getPrice={(date) => ...}`, returning a string, a number or `null` for that day. Without `getPrice` the picker shows placeholder rates, $100 on weekdays and $120 on weekends, so always supply your own.
+Pass `getPrice={(date) => ...}`, returning a string, a number or `null` for that day. Days that are disabled show no price.
 
-## How do I read the selected range from DateRangePicker?
+## How do I read the selected range?
 
-Pass `value` and `onChange`. `onChange` receives a `DateRange`, `{ from, to }` with each a `Date` or `null`, and fires on every click, so the first click of a range arrives with `to: null`. Uncontrolled, `defaultFrom` and `defaultTo` start it at seven days ago and today.
+Pass `value` and `onChange`. `onChange` receives `{ from, to }`, each a `Date` or `null`, and fires on every click, so the first click of a range gives `to: null`. Use `onComplete` to act once both ends exist.
 
-## How do I stop DateRangePicker from selecting past dates?
+## How do I block past dates or limit the range to a window?
 
-Set `disablePast`, or bound the calendar with `minDate` and `maxDate`, both inclusive. Disabled days are struck through and cannot be clicked. When `disablePast` and `minDate` are both set, the later bound wins. With `showTime`, times already passed today are disabled too.
+Set `disablePast`, or `minDate` and `maxDate` (both inclusive). Disabled days are struck through and cannot be picked. When `disablePast` and `minDate` are both set, the later bound wins. Presets that fall outside the window are disabled too.
 
-## How do I add start and end times to DateRangePicker?
+## Is `DateRangePicker` accessible to keyboard users?
 
-Set `showTime`. The card opens with the calendar alone, and picking a start day unfolds Start and End time columns beside it, or under it on a narrow card. Use `timeFormat="24h"` and `minuteStep` to adjust them. On a same-day range the end can never precede the start.
+The field is a `button` with `aria-expanded`. In the grid, arrow keys move by day and week, Home and End jump to the week's edges, Page Up and Page Down change month (with Shift, year), and Enter picks. The Start and End tabs are a `radiogroup`, Escape closes and returns focus to the field, and each day has a full-date `aria-label`.
 
-## Which colors does DateRangePicker support?
+## Does it need a date library and work in Vite?
 
-`color` accepts `"primary"`, `"indigo"`, `"rose"`, `"emerald"` and `"zinc"`. `"primary"` follows your theme tokens, so a Themes preset restyles it, while the others use fixed Tailwind palette colors that stay the same across themes. Any other string falls back to `"primary"`, so a typo never breaks the card.
-
-## Does DateRangePicker work in Vite and respect reduced motion?
-
-Yes to both. The file imports nothing from `next/*`, and it needs only `lucide-react` plus the `time-picker` item the installer adds. The time rail's unfold animation switches off when the user prefers reduced motion. Day cells are plain buttons, so Tab reaches them and disabled days are skipped.
+No library: it uses the native `Date` and `Intl.DateTimeFormat`, so `locale` changes every name. It imports nothing from `next/*`, so it installs the same way in Next.js and Vite.
 
 ---
 

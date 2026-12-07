@@ -12,7 +12,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 import { SITE_NAME } from "@/config/site";
-import { countComponents } from "@/lib/component-count";
+import { countComponents, formatComponentCount } from "@/lib/component-count";
 import { FORKED_SLUGS, type Framework } from "@/lib/framework";
 import { REGISTRY_ADD_ARGS, REGISTRY_NAMESPACE } from "@/lib/registry";
 
@@ -34,7 +34,7 @@ export const registryItems = (
 
 export const itemsByName = new Map(registryItems.map((item) => [item.name, item]));
 
-export const COMPONENT_COUNT = countComponents(registryItems);
+export const COMPONENT_COUNT = formatComponentCount(countComponents(registryItems));
 
 /** `https://…/r/button.json` and `button` both name the item `button`. */
 const depName = (dep: string) => dep.replace(/^.*\/r\//, "").replace(/\.json$/, "");
@@ -113,7 +113,7 @@ export const pageExists = (slug: string) =>
 
 /** The site values a page prints as `{NAME}`, resolved the way the page renders them. */
 const PAGE_CONSTANTS: Record<string, string> = {
-  COMPONENT_COUNT: String(COMPONENT_COUNT),
+  COMPONENT_COUNT,
   SITE_NAME,
   REGISTRY_NAMESPACE,
   REGISTRY_ADD_ARGS,

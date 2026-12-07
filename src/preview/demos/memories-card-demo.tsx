@@ -58,6 +58,7 @@ export default function MemoriesCardDemo({
   itemSet = "full",
   showIndex = false,
   color = "primary",
+  variant = "default",
 }: {
   /** "minimal" strips the optional tag/location/date/description fields. */
   itemSet?: "full" | "minimal";
@@ -65,6 +66,8 @@ export default function MemoriesCardDemo({
   showIndex?: boolean;
   /** Accent from the gallery's colour picker. */
   color?: string;
+  /** "overlay" sets the caption on the photo over a soft blur. */
+  variant?: "default" | "overlay";
 }) {
   const items =
     itemSet === "minimal"
@@ -74,28 +77,23 @@ export default function MemoriesCardDemo({
   const [activeIndex, setActiveIndex] = useState(0);
 
   return (
-    // MemoriesCard is already written against --primary (active ring, tag pill,
-    // date/location icons, reset button), so repointing the token recolours it.
-    <div
-      style={accentStyle(color)}
-      className="w-full flex flex-col items-center justify-center bg-muted/40 py-8 sm:py-12 px-4 md:px-8 relative overflow-hidden min-h-[600px] rounded-3xl border border-border transition-colors duration-300"
-    >
-      {/* Ambient Radial Backglow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-2/3 h-2/3 bg-primary/5 dark:bg-primary/10 blur-[130px] rounded-full pointer-events-none" />
-
-      <div className="w-full max-w-4xl mx-auto relative z-10">
+    <div className="w-full">
+      <div
+        style={accentStyle(color)}
+        className="mx-auto w-full max-w-xl p-4 sm:p-6 md:p-8"
+      >
         <MemoriesCard
-          key={itemSet}
+          key={`${itemSet}-${variant}`}
+          variant={variant}
           items={items}
           onCardChange={showIndex ? setActiveIndex : undefined}
         />
+        {showIndex && (
+          <p className="mt-2 text-center text-sm font-medium tabular-nums text-muted-foreground">
+            onCardChange → index {activeIndex + 1}
+          </p>
+        )}
       </div>
-
-      {showIndex && (
-        <p className="relative z-10 mt-6 text-sm font-semibold text-muted-foreground tabular-nums">
-          onCardChange → index {activeIndex+1}
-        </p>
-      )}
     </div>
   );
 }

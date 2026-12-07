@@ -31,12 +31,17 @@ const useIsoLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : use
 function useControllable<T>(value: T | undefined, initial: T, onChange?: (next: T) => void) {
   const [inner, setInner] = useState(initial);
   const controlled = value !== undefined;
+  // The latest callback lives in a ref, so `set` keeps one identity across renders.
+  // Effects that depend on it (focus on open) must not restart on every keystroke
+  // just because the parent passed a fresh inline `onOpenChange`.
+  const onChangeRef = useRef(onChange);
+  onChangeRef.current = onChange;
   const set = useCallback(
     (next: T) => {
       if (!controlled) setInner(next);
-      onChange?.(next);
+      onChangeRef.current?.(next);
     },
-    [controlled, onChange],
+    [controlled],
   );
   return [controlled ? value : inner, set] as const;
 }
@@ -277,9 +282,11 @@ export const DialogContent = ({
         animations.current = [
           veilIn,
           drop.animate([path.from, path.to], { duration: DROP_MS, easing: DROP_EASE }),
-          drop.animate([{ opacity: 1 }, { opacity: 1, offset: LANDED }, { opacity: 0 }], { duration: DROP_MS }),
+          // The drop and the panel swap in one frame. A cross-fade would leave both
+          // part-transparent, and the dark veil would flash through the card.
+          drop.animate([{ opacity: 1 }, { opacity: 1, offset: LANDED, easing: "step-start" }, { opacity: 0 }], { duration: DROP_MS }),
           // The real panel stays hidden until the drop has landed on its exact box.
-          panel.animate([{ opacity: 0 }, { opacity: 0, offset: LANDED }, { opacity: 1 }], { duration: DROP_MS }),
+          panel.animate([{ opacity: 0 }, { opacity: 0, offset: LANDED, easing: "step-start" }, { opacity: 1 }], { duration: DROP_MS }),
         ];
       } else {
         animations.current = [

@@ -7,329 +7,320 @@ export interface MockupProps extends React.HTMLAttributes<HTMLDivElement> {
   videoSrc?: string;
 }
 
-export const Iphone16ProMockup = React.forwardRef<HTMLDivElement, MockupProps>(
-  ({ children, src, videoSrc, className, ...props }, ref) => {
+/* ---------------------------------------------------------------- devices */
+
+type Cutout =
+  | { kind: "island"; w: number; h: number; top: number; sensor: boolean }
+  | { kind: "notch"; w: number; h: number }
+  | { kind: "punch"; size: number; top: number };
+
+type Button = { side: "l" | "r"; top: number; h: number };
+
+type DeviceSpec = {
+  /** Outer size as classes, so a `className` can still override it. */
+  size: string;
+  /** Corner radius of the body, in px. */
+  radius: number;
+  /** Thickness of the metal rim, in px. */
+  rim: number;
+  /** Thickness of the black bezel around the screen, in px. */
+  bezel: number;
+  /** Height of the black bars above and below the screen (iPhone 5 only). */
+  chrome?: number;
+  cutout?: Cutout;
+  buttons: Button[];
+};
+
+const phoneButtons = (extra: Button[] = []): Button[] => [
+  { side: "l", top: 120, h: 28 },
+  { side: "l", top: 170, h: 55 },
+  { side: "l", top: 240, h: 55 },
+  { side: "r", top: 190, h: 80 },
+  ...extra,
+];
+
+const DEVICES = {
+  iphone16: {
+    size: "w-[330px] h-[680px]",
+    radius: 56,
+    rim: 3,
+    bezel: 8,
+    cutout: { kind: "island", w: 88, h: 27, top: 10, sensor: true },
+    buttons: phoneButtons(),
+  },
+  iphone17: {
+    size: "w-[340px] h-[712px]",
+    radius: 60,
+    rim: 3,
+    bezel: 7,
+    cutout: { kind: "island", w: 100, h: 29, top: 9, sensor: true },
+    buttons: [
+      { side: "l", top: 128, h: 30 },
+      { side: "l", top: 188, h: 58 },
+      { side: "l", top: 260, h: 58 },
+      { side: "r", top: 200, h: 88 },
+      { side: "r", top: 320, h: 36 },
+    ],
+  },
+  iphone14: {
+    size: "w-[330px] h-[680px]",
+    radius: 56,
+    rim: 4,
+    bezel: 10,
+    cutout: { kind: "island", w: 110, h: 32, top: 8, sensor: false },
+    buttons: phoneButtons(),
+  },
+  iphone12: {
+    size: "w-[330px] h-[680px]",
+    radius: 56,
+    rim: 4,
+    bezel: 10,
+    cutout: { kind: "notch", w: 150, h: 30 },
+    buttons: phoneButtons(),
+  },
+  iphone5: {
+    size: "w-[280px] h-[580px]",
+    radius: 40,
+    rim: 4,
+    bezel: 4,
+    chrome: 75,
+    buttons: [
+      { side: "l", top: 80, h: 24 },
+      { side: "l", top: 130, h: 24 },
+      { side: "l", top: 170, h: 24 },
+    ],
+  },
+  iphone18: {
+    size: "w-[344px] h-[724px]",
+    radius: 62,
+    rim: 3,
+    bezel: 6,
+    cutout: { kind: "island", w: 92, h: 26, top: 9, sensor: false },
+    buttons: [
+      { side: "l", top: 128, h: 30 },
+      { side: "l", top: 188, h: 58 },
+      { side: "l", top: 260, h: 58 },
+      { side: "r", top: 200, h: 88 },
+      { side: "r", top: 320, h: 36 },
+    ],
+  },
+  galaxyS26: {
+    size: "w-[334px] h-[708px]",
+    radius: 24,
+    rim: 3,
+    bezel: 5,
+    cutout: { kind: "punch", size: 13, top: 9 },
+    buttons: [
+      { side: "r", top: 150, h: 40 },
+      { side: "r", top: 220, h: 80 },
+    ],
+  },
+  ipad: {
+    size: "w-[460px] h-[620px]",
+    radius: 36,
+    rim: 4,
+    bezel: 14,
+    cutout: { kind: "punch", size: 7, top: -9 },
+    buttons: [{ side: "r", top: 60, h: 36 }],
+  },
+  androidTablet: {
+    size: "w-[460px] h-[640px]",
+    radius: 28,
+    rim: 3,
+    bezel: 12,
+    cutout: { kind: "punch", size: 8, top: -9 },
+    buttons: [
+      { side: "r", top: 70, h: 40 },
+      { side: "r", top: 130, h: 70 },
+    ],
+  },
+  samsung: {
+    size: "w-[330px] h-[700px]",
+    radius: 28,
+    rim: 3,
+    bezel: 6,
+    cutout: { kind: "punch", size: 14, top: 8 },
+    buttons: [
+      { side: "r", top: 150, h: 40 },
+      { side: "r", top: 220, h: 80 },
+    ],
+  },
+  pixel8: {
+    size: "w-[320px] h-[670px]",
+    radius: 48,
+    rim: 4,
+    bezel: 8,
+    cutout: { kind: "punch", size: 16, top: 12 },
+    buttons: [
+      { side: "r", top: 180, h: 50 },
+      { side: "r", top: 260, h: 100 },
+    ],
+  },
+  pixel10: {
+    size: "w-[330px] h-[690px]",
+    radius: 40,
+    rim: 3,
+    bezel: 6,
+    cutout: { kind: "punch", size: 14, top: 10 },
+    buttons: [
+      { side: "r", top: 170, h: 50 },
+      { side: "r", top: 240, h: 100 },
+    ],
+  },
+} satisfies Record<string, DeviceSpec>;
+
+/* ------------------------------------------------------------------ parts */
+
+const LENS_SHADOW = "shadow-[inset_0_0_2px_rgba(255,255,255,0.1)]";
+
+/** A camera lens: a dark ring around a blue-tinted core. */
+function Lens({ size }: { size: number }) {
+  return (
+    <span
+      aria-hidden
+      className={cn("flex shrink-0 items-center justify-center rounded-full bg-zinc-950", LENS_SHADOW)}
+      style={{ width: size, height: size }}
+    >
+      <span className="size-1/2 rounded-full bg-blue-900/50" />
+    </span>
+  );
+}
+
+function CutoutView({ cutout, bezel }: { cutout: Cutout; bezel: number }) {
+  const base = "pointer-events-none absolute inset-x-0 z-20 mx-auto bg-black";
+  if (cutout.kind === "punch") {
+    return (
+      <div
+        aria-hidden
+        className={cn(base, "flex items-center justify-center rounded-full bg-zinc-950", LENS_SHADOW)}
+        style={{ top: bezel + cutout.top, width: cutout.size, height: cutout.size }}
+      >
+        <span className="size-1/3 rounded-full bg-blue-900/60" />
+      </div>
+    );
+  }
+  if (cutout.kind === "notch") {
+    return (
+      <div
+        aria-hidden
+        className={cn(base, "flex items-center justify-center gap-4 rounded-b-3xl")}
+        style={{ top: bezel, width: cutout.w, height: cutout.h }}
+      >
+        <span className="h-[6px] w-10 rounded-full bg-zinc-900" />
+        <Lens size={12} />
+      </div>
+    );
+  }
+  return (
+    <div
+      aria-hidden
+      className={cn(base, "flex items-center rounded-full px-3", cutout.sensor ? "justify-between" : "justify-end")}
+      style={{ top: bezel + cutout.top, width: cutout.w, height: cutout.h }}
+    >
+      {cutout.sensor && <Lens size={9} />}
+      <Lens size={13} />
+    </div>
+  );
+}
+
+function Media({ children, src, videoSrc }: Pick<MockupProps, "children" | "src" | "videoSrc">) {
+  if (videoSrc) {
+    return <video src={videoSrc} autoPlay loop muted playsInline className="h-full w-full object-cover" />;
+  }
+  if (src) {
+    return <img src={src} alt="Mockup" className="h-full w-full object-cover" />;
+  }
+  return <>{children}</>;
+}
+
+/**
+ * One phone. The body is lit by a soft shadow and a tonal step, never an
+ * outline; the black bezel and the screen sit inside it.
+ */
+const Phone = React.forwardRef<HTMLDivElement, MockupProps & { spec: DeviceSpec }>(
+  ({ spec, children, src, videoSrc, className, style, ...props }, ref) => {
+    const { radius, rim, bezel, chrome, cutout, buttons } = spec;
+    const bezelRadius = radius - rim;
+    const screenRadius = chrome ? 0 : bezelRadius - bezel;
+
     return (
       <div
         ref={ref}
         className={cn(
-          "relative mx-auto w-[330px] h-[680px] rounded-[3.5rem] border-[3px] border-zinc-700/80 dark:border-zinc-800 bg-black flex-shrink-0",
-          "ring-[4px] ring-zinc-300/40 dark:ring-zinc-800/60 shadow-2xl",
-          className
+          "relative mx-auto shrink-0 bg-gradient-to-b from-zinc-200 to-zinc-300 dark:from-zinc-700 dark:to-zinc-800",
+          "shadow-[0_24px_48px_-24px_rgb(0_0_0/0.28)]",
+          spec.size,
+          className,
         )}
+        style={{ borderRadius: radius, padding: rim, ...style }}
         {...props}
       >
-        {/* Uniform bezel and screen container */}
-        <div className="relative w-full h-full rounded-[3.3rem] border-[8px] border-black bg-black overflow-hidden z-10">
-          {/* Dynamic Island */}
-          <div className="absolute top-[10px] inset-x-0 mx-auto w-[88px] h-[27px] bg-black rounded-full z-20 flex justify-between items-center px-2.5 shadow-sm">
-            <div className="w-[8px] h-[8px] bg-zinc-950 rounded-full"></div>
-            <div className="w-[11px] h-[11px] bg-zinc-950 rounded-full flex items-center justify-center relative shadow-[inset_0_0_2px_rgba(255,255,255,0.1)]">
-              <div className="w-[5px] h-[5px] bg-blue-900/40 rounded-full relative">
-                <div className="absolute inset-0 m-auto w-[2px] h-[2px] bg-blue-300/60 rounded-full"></div>
-              </div>
+        {buttons.map((b, i) => (
+          <span
+            key={i}
+            aria-hidden
+            className={cn(
+              "absolute w-1 bg-zinc-300 dark:bg-zinc-700",
+              b.side === "l" ? "-left-[3px] rounded-l-[2px]" : "-right-[3px] rounded-r-[2px]",
+            )}
+            style={{ top: b.top, height: b.h }}
+          />
+        ))}
+
+        <div
+          className="relative z-10 flex h-full w-full flex-col overflow-hidden bg-black"
+          style={{ borderRadius: bezelRadius, padding: bezel }}
+        >
+          {chrome ? (
+            <div className="-mx-1 flex shrink-0 items-center justify-center gap-3 bg-black" style={{ height: chrome }}>
+              <Lens size={8} />
+              <span className="h-[6px] w-11 rounded-full bg-zinc-800" />
             </div>
+          ) : null}
+
+          {cutout ? <CutoutView cutout={cutout} bezel={bezel} /> : null}
+
+          <div
+            className="relative min-h-0 w-full flex-1 overflow-hidden bg-background"
+            style={{ borderRadius: screenRadius }}
+          >
+            <Media src={src} videoSrc={videoSrc}>
+              {children}
+            </Media>
           </div>
 
-          <div className="relative w-full h-full rounded-[2.8rem] overflow-hidden bg-background">
-            {videoSrc ? (
-              <video src={videoSrc} autoPlay loop muted playsInline className="w-full h-full object-cover" />
-            ) : src ? (
-              <img src={src} alt="Mockup" className="w-full h-full object-cover" />
-            ) : (
-              children
-            )}
-          </div>
-        </div>
-      </div>
-    );
-  }
-);
-Iphone16ProMockup.displayName = "Iphone16ProMockup";
-
-export const Iphone17ProMaxMockup = React.forwardRef<HTMLDivElement, MockupProps>(
-  ({ children, src, videoSrc, className, ...props }, ref) => {
-    return (
-      <div
-        ref={ref}
-        className={cn(
-          "relative mx-auto w-[340px] h-[712px] rounded-[3.75rem] border-[3px] border-border bg-black flex-shrink-0",
-          "ring-[6px] ring-muted shadow-2xl",
-          className
-        )}
-        {...props}
-      >
-        {/* Left rail: Action button, then volume up / down. */}
-        <div className="absolute -left-[13px] top-[128px] w-[5px] h-[30px] bg-muted rounded-l-md"></div>
-        <div className="absolute -left-[13px] top-[188px] w-[5px] h-[58px] bg-muted rounded-l-md"></div>
-        <div className="absolute -left-[13px] top-[260px] w-[5px] h-[58px] bg-muted rounded-l-md"></div>
-
-        {/* Right rail: side button, then the flush Camera Control. */}
-        <div className="absolute -right-[13px] top-[200px] w-[5px] h-[88px] bg-muted rounded-r-md"></div>
-        <div className="absolute -right-[12px] top-[320px] w-[4px] h-[36px] rounded-r-md bg-gradient-to-b from-foreground/20 to-foreground/30"></div>
-
-        {/* The 17 Pro Max runs a near-uniform bezel, so the screen border is
-            thinner here than on the 14 Pro Max below. */}
-        <div className="relative w-full h-full rounded-[3.55rem] border-[7px] border-black bg-black overflow-hidden z-10">
-          <div className="absolute top-[9px] inset-x-0 mx-auto w-[100px] h-[29px] bg-black rounded-full z-20 flex justify-between items-center px-3 shadow-inner">
-            <div className="w-[10px] h-[10px] bg-zinc-900 rounded-full shadow-[inset_0_0_2px_rgba(255,255,255,0.08)]"></div>
-            <div className="w-[13px] h-[13px] bg-zinc-900 rounded-full flex items-center justify-center relative shadow-[inset_0_0_2px_rgba(255,255,255,0.1)]">
-              <div className="w-[6px] h-[6px] bg-blue-900/40 rounded-full relative">
-                <div className="absolute inset-0 m-auto w-[2px] h-[2px] bg-blue-300/60 rounded-full"></div>
-              </div>
+          {chrome ? (
+            <div className="-mx-1 flex shrink-0 items-center justify-center bg-black" style={{ height: chrome }}>
+              <span className="flex size-11 items-center justify-center rounded-full bg-zinc-900 shadow-[inset_0_0_6px_rgba(255,255,255,0.08)]">
+                <span className="size-3.5 rounded-[4px] bg-zinc-800" />
+              </span>
             </div>
-          </div>
-
-          <div className="relative w-full h-full rounded-[3.1rem] overflow-hidden bg-background">
-            {videoSrc ? (
-              <video src={videoSrc} autoPlay loop muted playsInline className="w-full h-full object-cover" />
-            ) : src ? (
-              <img src={src} alt="Mockup" className="w-full h-full object-cover" />
-            ) : (
-              children
-            )}
-          </div>
+          ) : null}
         </div>
       </div>
     );
-  }
+  },
 );
-Iphone17ProMaxMockup.displayName = "Iphone17ProMaxMockup";
+Phone.displayName = "Phone";
 
-export const Iphone14ProMaxMockup = React.forwardRef<HTMLDivElement, MockupProps>(
-  ({ children, src, videoSrc, className, ...props }, ref) => {
-    return (
-      <div 
-        ref={ref}
-        className={cn(
-          "relative mx-auto w-[330px] h-[680px] rounded-[3.5rem] border-[4px] border-border bg-black flex-shrink-0",
-          "ring-[8px] ring-muted",
-          className
-        )}
-        {...props}
-      >
-        <div className="absolute -left-[14px] top-[120px] w-[6px] h-[28px] bg-muted rounded-l-md"></div>
-        <div className="absolute -left-[14px] top-[170px] w-[6px] h-[55px] bg-muted rounded-l-md"></div>
-        <div className="absolute -left-[14px] top-[240px] w-[6px] h-[55px] bg-muted rounded-l-md"></div>
-        <div className="absolute -right-[14px] top-[190px] w-[6px] h-[80px] bg-muted rounded-r-md"></div>
+function createMockup(name: string, spec: DeviceSpec) {
+  const Mockup = React.forwardRef<HTMLDivElement, MockupProps>((props, ref) => (
+    <Phone ref={ref} spec={spec} {...props} />
+  ));
+  Mockup.displayName = name;
+  return Mockup;
+}
 
-        <div className="relative w-full h-full rounded-[3.2rem] border-[10px] border-black bg-black overflow-hidden z-10">
-          <div className="absolute top-2 inset-x-0 mx-auto w-[110px] h-[32px] bg-black rounded-full z-20 flex justify-end items-center px-4 shadow-inner">
-            <div className="w-[14px] h-[14px] bg-zinc-900 rounded-full flex items-center justify-center relative shadow-[inset_0_0_2px_rgba(255,255,255,0.1)]">
-               <div className="w-[6px] h-[6px] bg-blue-900/40 rounded-full relative">
-                  <div className="absolute inset-0 m-auto w-[2px] h-[2px] bg-blue-300/60 rounded-full"></div>
-               </div>
-            </div>
-          </div>
+export const Iphone16ProMockup = createMockup("Iphone16ProMockup", DEVICES.iphone16);
+export const Iphone17ProMaxMockup = createMockup("Iphone17ProMaxMockup", DEVICES.iphone17);
+export const Iphone14ProMaxMockup = createMockup("Iphone14ProMaxMockup", DEVICES.iphone14);
+export const Iphone12ProMaxMockup = createMockup("Iphone12ProMaxMockup", DEVICES.iphone12);
+export const Iphone5Mockup = createMockup("Iphone5Mockup", DEVICES.iphone5);
+export const SamsungS24UltraMockup = createMockup("SamsungS24UltraMockup", DEVICES.samsung);
+export const GooglePixel8Mockup = createMockup("GooglePixel8Mockup", DEVICES.pixel8);
+export const GooglePixel10Mockup = createMockup("GooglePixel10Mockup", DEVICES.pixel10);
 
-          <div className="relative w-full h-full rounded-[2.6rem] overflow-hidden bg-background">
-            {videoSrc ? (
-              <video src={videoSrc} autoPlay loop muted playsInline className="w-full h-full object-cover" />
-            ) : src ? (
-              <img src={src} alt="Mockup" className="w-full h-full object-cover" />
-            ) : (
-              children
-            )}
-          </div>
-        </div>
-      </div>
-    );
-  }
-);
-Iphone14ProMaxMockup.displayName = "Iphone14ProMaxMockup";
-
-export const Iphone12ProMaxMockup = React.forwardRef<HTMLDivElement, MockupProps>(
-  ({ children, src, videoSrc, className, ...props }, ref) => {
-    return (
-      <div 
-        ref={ref}
-        className={cn(
-          "relative mx-auto w-[330px] h-[680px] rounded-[3.5rem] border-[4px] border-border bg-black flex-shrink-0",
-          "ring-[8px] ring-muted",
-          className
-        )}
-        {...props}
-      >
-        <div className="absolute -left-[14px] top-[120px] w-[6px] h-[28px] bg-muted rounded-l-md"></div>
-        <div className="absolute -left-[14px] top-[170px] w-[6px] h-[55px] bg-muted rounded-l-md"></div>
-        <div className="absolute -left-[14px] top-[240px] w-[6px] h-[55px] bg-muted rounded-l-md"></div>
-        <div className="absolute -right-[14px] top-[190px] w-[6px] h-[80px] bg-muted rounded-r-md"></div>
-
-        <div className="relative w-full h-full rounded-[3.2rem] border-[10px] border-black bg-black overflow-hidden z-10">
-          <div className="absolute top-0 inset-x-0 mx-auto w-[150px] h-[30px] bg-black rounded-b-3xl z-20 flex justify-center items-center gap-4">
-            <div className="w-[40px] h-[6px] bg-zinc-900 rounded-full"></div>
-            <div className="w-[12px] h-[12px] bg-blue-900/40 rounded-full relative shadow-[inset_0_0_2px_rgba(255,255,255,0.1)] flex items-center justify-center">
-               <div className="w-[4px] h-[4px] bg-blue-300/60 rounded-full"></div>
-            </div>
-          </div>
-
-          <div className="relative w-full h-full rounded-[2.6rem] overflow-hidden bg-background">
-            {videoSrc ? (
-              <video src={videoSrc} autoPlay loop muted playsInline className="w-full h-full object-cover" />
-            ) : src ? (
-              <img src={src} alt="Mockup" className="w-full h-full object-cover" />
-            ) : (
-              children
-            )}
-          </div>
-        </div>
-      </div>
-    );
-  }
-);
-Iphone12ProMaxMockup.displayName = "Iphone12ProMaxMockup";
-
-
-export const Iphone5Mockup = React.forwardRef<HTMLDivElement, MockupProps>(
-  ({ children, src, videoSrc, className, ...props }, ref) => {
-    return (
-      <div 
-        ref={ref}
-        className={cn(
-          "relative mx-auto w-[280px] h-[580px] rounded-[2.5rem] border-[4px] border-border bg-black flex-shrink-0",
-          "ring-[6px] ring-muted",
-          className
-        )}
-        {...props}
-      >
-        <div className="absolute -left-[10px] top-[80px] w-[4px] h-[24px] bg-muted rounded-l-md"></div>
-        <div className="absolute -left-[10px] top-[130px] w-[4px] h-[24px] bg-muted rounded-l-md"></div>
-        <div className="absolute -left-[10px] top-[170px] w-[4px] h-[24px] bg-muted rounded-l-md"></div>
-        <div className="absolute top-[10px] right-[50px] w-[40px] h-[4px] bg-muted rounded-t-md"></div>
-
-        <div className="relative w-full h-full rounded-[2.2rem] border-[4px] border-black bg-black overflow-hidden z-10 flex flex-col justify-between">
-          <div className="w-full h-[75px] bg-black flex justify-center items-center gap-3 relative shrink-0">
-             <div className="w-[8px] h-[8px] bg-zinc-900 rounded-full border border-zinc-800 shadow-[inset_0_0_2px_rgba(255,255,255,0.1)]"></div>
-             <div className="w-[45px] h-[6px] bg-zinc-800 rounded-full"></div>
-          </div>
-          
-          <div className="relative w-full h-full bg-background overflow-hidden">
-            {videoSrc ? (
-              <video src={videoSrc} autoPlay loop muted playsInline className="w-full h-full object-cover" />
-            ) : src ? (
-              <img src={src} alt="Mockup" className="w-full h-full object-cover" />
-            ) : (
-              children
-            )}
-          </div>
-          
-          <div className="w-full h-[75px] bg-black flex justify-center items-center shrink-0">
-            <div className="w-[44px] h-[44px] rounded-full border-[2px] border-zinc-800 flex justify-center items-center shadow-inner">
-              <div className="w-[14px] h-[14px] rounded-[4px] border-[1px] border-zinc-700"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  }
-);
-Iphone5Mockup.displayName = "Iphone5Mockup";
-
-
-export const SamsungS24UltraMockup = React.forwardRef<HTMLDivElement, MockupProps>(
-  ({ children, src, videoSrc, className, ...props }, ref) => {
-    return (
-      <div 
-        ref={ref}
-        className={cn(
-          "relative mx-auto w-[330px] h-[700px] rounded-2xl border-[3px] border-foreground/25 bg-black flex-shrink-0",
-          "ring-[4px] ring-muted",
-          className
-        )}
-        {...props}
-      >
-        <div className="absolute -right-[7px] top-[150px] w-[4px] h-[40px] bg-foreground/25 rounded-r-md"></div>
-        <div className="absolute -right-[7px] top-[220px] w-[4px] h-[80px] bg-foreground/25 rounded-r-md"></div>
-        
-        <div className="relative w-full h-full rounded-[0.85rem] border-[6px] border-black bg-black overflow-hidden z-10">
-          <div className="absolute top-[8px] inset-x-0 mx-auto w-[14px] h-[14px] bg-zinc-950 rounded-full z-20 shadow-[inset_0_0_2px_rgba(255,255,255,0.1)] flex items-center justify-center">
-            <div className="w-[5px] h-[5px] bg-blue-900/60 rounded-full"></div>
-          </div>
-          
-          <div className="relative w-full h-full rounded-[0.5rem] overflow-hidden bg-background">
-            {videoSrc ? (
-              <video src={videoSrc} autoPlay loop muted playsInline className="w-full h-full object-cover" />
-            ) : src ? (
-              <img src={src} alt="Mockup" className="w-full h-full object-cover" />
-            ) : (
-              children
-            )}
-          </div>
-        </div>
-      </div>
-    );
-  }
-);
-SamsungS24UltraMockup.displayName = "SamsungS24UltraMockup";
-
-export const GooglePixel8Mockup = React.forwardRef<HTMLDivElement, MockupProps>(
-  ({ children, src, videoSrc, className, ...props }, ref) => {
-    return (
-      <div 
-        ref={ref}
-        className={cn(
-          "relative mx-auto w-[320px] h-[670px] rounded-[3rem] border-[4px] border-foreground/20 bg-black flex-shrink-0",
-          "ring-[6px] ring-muted shadow-2xl",
-          className
-        )}
-        {...props}
-      >
-        <div className="absolute -right-[10px] top-[180px] w-[6px] h-[50px] bg-foreground/20 rounded-r-md"></div>
-        <div className="absolute -right-[10px] top-[260px] w-[6px] h-[100px] bg-foreground/20 rounded-r-md"></div>
-        
-        <div className="relative w-full h-full rounded-[2.75rem] border-[8px] border-black bg-black overflow-hidden z-10">
-          <div className="absolute top-[12px] inset-x-0 mx-auto w-[16px] h-[16px] bg-zinc-950 rounded-full z-20 shadow-[inset_0_0_2px_rgba(255,255,255,0.1)] flex items-center justify-center">
-            <div className="w-[6px] h-[6px] bg-blue-900/60 rounded-full"></div>
-          </div>
-          
-          <div className="relative w-full h-full rounded-[2.2rem] overflow-hidden bg-background">
-            {videoSrc ? (
-              <video src={videoSrc} autoPlay loop muted playsInline className="w-full h-full object-cover" />
-            ) : src ? (
-              <img src={src} alt="Mockup" className="w-full h-full object-cover" />
-            ) : (
-              children
-            )}
-          </div>
-        </div>
-      </div>
-    );
-  }
-);
-GooglePixel8Mockup.displayName = "GooglePixel8Mockup";
-
-export const GooglePixel10Mockup = React.forwardRef<HTMLDivElement, MockupProps>(
-  ({ children, src, videoSrc, className, ...props }, ref) => {
-    return (
-      <div 
-        ref={ref}
-        className={cn(
-          "relative mx-auto w-[330px] h-[690px] rounded-[2.5rem] border-[3px] border-foreground/20 bg-black flex-shrink-0",
-          "ring-[5px] ring-muted shadow-2xl",
-          className
-        )}
-        {...props}
-      >
-        <div className="absolute -right-[8px] top-[170px] w-[5px] h-[50px] bg-foreground/20 rounded-r-md"></div>
-        <div className="absolute -right-[8px] top-[240px] w-[5px] h-[100px] bg-foreground/20 rounded-r-md"></div>
-        
-        <div className="relative w-full h-full rounded-[2.3rem] border-[6px] border-black bg-black overflow-hidden z-10">
-          <div className="absolute top-[10px] inset-x-0 mx-auto w-[14px] h-[14px] bg-zinc-950 rounded-full z-20 shadow-[inset_0_0_2px_rgba(255,255,255,0.1)] flex items-center justify-center">
-            <div className="w-[5px] h-[5px] bg-blue-900/60 rounded-full"></div>
-          </div>
-          
-          <div className="relative w-full h-full rounded-[1.9rem] overflow-hidden bg-background">
-            {videoSrc ? (
-              <video src={videoSrc} autoPlay loop muted playsInline className="w-full h-full object-cover" />
-            ) : src ? (
-              <img src={src} alt="Mockup" className="w-full h-full object-cover" />
-            ) : (
-              children
-            )}
-          </div>
-        </div>
-      </div>
-    );
-  }
-);
-GooglePixel10Mockup.displayName = "GooglePixel10Mockup";
+export const Iphone18ProMaxMockup = createMockup("Iphone18ProMaxMockup", DEVICES.iphone18);
+export const SamsungS26UltraMockup = createMockup("SamsungS26UltraMockup", DEVICES.galaxyS26);
+export const IpadProMockup = createMockup("IpadProMockup", DEVICES.ipad);
+export const AndroidTabletMockup = createMockup("AndroidTabletMockup", DEVICES.androidTablet);

@@ -16,7 +16,7 @@ export default function MapsDemo({
 }) {
   return (
     <div className="w-full">
-      <div className="mx-auto w-full max-w-5xl p-4 sm:p-6 md:p-8">
+      <div className="mx-auto w-full max-w-7xl lg:p-4">
         <Maps key={`${variant}-${color}`} variant={variant} color={color} />
       </div>
     </div>

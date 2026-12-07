@@ -113,7 +113,8 @@ const COMPONENT_META: Record<
 	kbd: { countText: "Key Badges", illustrationType: "kbd" },
 	loader: { countText: "Spinners & Pulse", illustrationType: "loader" },
 	email: { countText: "Inbox Feed", illustrationType: "mails", titleOverride: "Mails" },
-	"fleet-tracker": { countText: "Fleet Tracker Map", illustrationType: "map", titleOverride: "Map" },
+	"map": { countText: "7 Map Types", illustrationType: "map" },
+	"fleet-tracker": { countText: "Vehicle List & Map", illustrationType: "map" },
 	"masonry-grid": { countText: "Staggered Layout", illustrationType: "masonry" },
 	menubar: { countText: "Top App Navigation", illustrationType: "menubar" },
 	"mobile-mockup": { countText: "Device Frame", illustrationType: "mobile-mockup", titleOverride: "Mobile Mockups" },
@@ -2295,15 +2296,15 @@ function MiniatureIllustration({
 				)}
 
 				{type === "menubar" && (
-					<div className="w-full p-1 rounded-lg bg-background border border-border shadow-xs my-auto text-[6px]">
-						<div className="flex items-center gap-2 border-b border-border/40 pb-0.5 px-0.5 font-semibold text-foreground">
-							<span className="text-primary font-bold">File</span>
-							<span className="text-muted-foreground">Edit</span>
-							<span className="text-muted-foreground">View</span>
+					<div className="w-full my-auto space-y-1 text-[6px]">
+						<div className="mx-auto flex w-fit items-center gap-0.5 rounded-full bg-card p-0.5 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_16px_-10px_rgba(0,0,0,0.22)]">
+							<span className="rounded-full bg-muted px-1.5 py-0.5 font-semibold text-foreground">File</span>
+							<span className="px-1.5 py-0.5 text-muted-foreground">Edit</span>
+							<span className="px-1.5 py-0.5 text-muted-foreground">View</span>
 						</div>
-						<div className="p-1 rounded bg-card border border-border mt-0.5 space-y-0.5 text-[5.5px]">
-							<div className="font-extrabold text-primary">New Tab ⌘N</div>
-							<div className="text-muted-foreground">Open File...</div>
+						<div className="mx-auto w-16 rounded-lg bg-card p-0.5 text-[5.5px] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_16px_-10px_rgba(0,0,0,0.22)]">
+							<div className="flex justify-between rounded-md bg-muted/70 px-1 py-0.5 font-medium text-foreground"><span>New</span><span className="text-muted-foreground">⌘N</span></div>
+							<div className="px-1 py-0.5 text-muted-foreground">Open…</div>
 						</div>
 					</div>
 				)}
