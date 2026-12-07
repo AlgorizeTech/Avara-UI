@@ -277,6 +277,9 @@ function OrbiqueHeroPreview({
 
       {/* Partnership Models / Pricing Tiers Section */}
       <OrbiqueEngagementSection />
+
+      {/* Dark Atmospheric Footer */}
+      <OrbiqueFooter />
     </div>
   );
 }
@@ -1756,6 +1759,178 @@ function OrbiqueEngagementSection() {
         })}
       </div>
     </section>
+  );
+}
+
+const ORBIQUE_FOOTER_COLUMNS = [
+  {
+    heading: "Explore",
+    links: [
+      { label: "Overview", href: "#orbique-studio" },
+      { label: "Ethos", href: "#orbique-studio" },
+      { label: "Practice", href: "#orbique-craft" },
+      { label: "Showcase", href: "#orbique-projects" },
+      { label: "Stories", href: "#orbique-journal" },
+    ],
+  },
+  {
+    heading: "Solutions",
+    links: [
+      { label: "Brand Architecture", href: "#orbique-craft" },
+      { label: "Launch Strategy", href: "#orbique-craft" },
+      { label: "Digital Products", href: "#orbique-craft" },
+      { label: "Interactive Craft", href: "#orbique-craft" },
+      { label: "Conversion Systems", href: "#orbique-craft" },
+    ],
+  },
+  {
+    heading: "Connect",
+    links: [
+      { label: "X / Twitter", href: "#orbique-footer" },
+      { label: "GitHub", href: "#orbique-footer" },
+      { label: "Dribbble", href: "#orbique-footer" },
+      { label: "Instagram", href: "#orbique-footer" },
+      { label: "LinkedIn", href: "#orbique-footer" },
+    ],
+  },
+];
+
+function OrbiqueFooter() {
+  return (
+    <footer
+      id="orbique-footer"
+      aria-label="Orbique Footer"
+      className="relative w-full overflow-hidden bg-[#070709] text-white"
+    >
+      {/* Top White-to-Dark Smooth Transition */}
+      <div
+        aria-hidden
+        className="h-24 @md:h-32 w-full bg-gradient-to-b from-white via-[#070709]/65 via-55% to-[#070709]"
+      />
+
+      {/* Bottom-Right Curved Metallic Ribbon Accent */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute right-0 bottom-0 h-[72%] w-[75%] overflow-hidden"
+        style={{
+          maskImage:
+            "radial-gradient(85% 85% at 85% 90%, black 15%, transparent 78%)",
+          WebkitMaskImage:
+            "radial-gradient(85% 85% at 85% 90%, black 15%, transparent 78%)",
+        }}
+      >
+        <img
+          src={ORBIQUE_IMAGES.heroBg}
+          alt=""
+          className="h-full w-full object-cover object-right-bottom opacity-45 scale-110"
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(60% 55% at 72% 70%, rgba(214, 152, 92, 0.2) 0%, rgba(110, 148, 196, 0.12) 48%, transparent 80%)",
+          }}
+        />
+      </div>
+
+      {/* Main Footer Content */}
+      <div className="relative z-10 px-5 @sm:px-8 @md:px-10 @lg:px-14 pt-6 @md:pt-10 pb-8 @md:pb-10">
+        {/* Top Row: 3 Nav Columns + Get in Touch */}
+        <div className="flex flex-col @lg:flex-row @lg:items-start justify-between gap-12 @lg:gap-10">
+          <div className="grid grid-cols-2 @sm:grid-cols-3 gap-x-10 @md:gap-x-16 gap-y-8">
+            {ORBIQUE_FOOTER_COLUMNS.map((col) => (
+              <div key={col.heading}>
+                <p className="mb-3 text-[9.5px] font-normal tracking-[0.01em] text-white/40">
+                  {col.heading}
+                </p>
+                <ul className="space-y-1.5 text-[10.5px] text-white/80">
+                  {col.links.map((link) => (
+                    <li key={link.label}>
+                      <a
+                        href={link.href}
+                        className="transition-colors hover:text-white"
+                      >
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+
+          <div className="@lg:text-left">
+            <p className="mb-2 text-[9.5px] font-normal tracking-[0.01em] text-white/40">
+              Start a Conversation
+            </p>
+            <a
+              href="mailto:contact@orbique.com"
+              className={cn(
+                "inline-block text-[22px] @sm:text-[26px] @md:text-[32px] @lg:text-[34px] font-medium tracking-[-0.03em] text-white underline underline-offset-[5px] decoration-1 transition-opacity hover:opacity-80",
+                plusJakartaSans.className,
+              )}
+            >
+              contact@orbique.com
+            </a>
+          </div>
+        </div>
+
+        {/* Middle Info Row: Hours / Address / Direct Contact */}
+        <div className="mt-16 @md:mt-24 grid grid-cols-1 @sm:grid-cols-3 gap-6 text-[10px] leading-[1.6] text-white/75">
+          <div>
+            <p>Sunday - Thursday</p>
+            <p>10:00AM - 19:00PM</p>
+          </div>
+
+          <div className="@sm:text-center">
+            <p>Shoreditch Creative Quarter,</p>
+            <p>88 Redchurch St, London</p>
+          </div>
+
+          <div className="@sm:text-right">
+            <p>
+              <a
+                href="mailto:team@orbique.com"
+                className="transition-colors hover:text-white"
+              >
+                team@orbique.com
+              </a>
+            </p>
+            <p>+44 (20) 7123-4580</p>
+          </div>
+        </div>
+
+        {/* Bottom Wordmark & Copyright */}
+        <div className="mt-14 @md:mt-20">
+          <div
+            className={cn(
+              "text-[34px] @sm:text-[42px] @md:text-[48px] font-semibold leading-none tracking-[-0.035em] text-white",
+              plusJakartaSans.className,
+            )}
+          >
+            Orbique
+          </div>
+
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-4 text-[9.5px] text-white/45">
+            <span>&copy; 2026 Orbique Studio. All rights reserved.</span>
+            <div className="flex items-center gap-6">
+              <a
+                href="#orbique-footer"
+                className="transition-colors hover:text-white/80"
+              >
+                Data Notice
+              </a>
+              <a
+                href="#orbique-footer"
+                className="transition-colors hover:text-white/80"
+              >
+                Service Terms
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
   );
 }
 
