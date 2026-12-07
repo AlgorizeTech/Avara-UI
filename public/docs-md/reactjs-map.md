@@ -34,7 +34,7 @@ import IncidentMap from "@/components/custom/blocks/IncidentMapBlock";
 
 export default function Example() {
   return (
-    <div className="mx-auto w-full max-w-4xl">
+    <div className="mx-auto w-full max-w-7xl">
       <IncidentMap />
     </div>
   );

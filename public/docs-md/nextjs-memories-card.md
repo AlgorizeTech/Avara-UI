@@ -189,6 +189,35 @@ export default function TravelDeck() {
 - `items` seeds the deck once on mount. Changing the prop later does not update the cards, so remount with a `key` when the list changes.
 - Cycling also works without a pointer: focus the deck and press the left or right arrow key, or use the previous, next and dot buttons. Under `prefers-reduced-motion` the cards jump to their slots and the text appears without the blur.
 
+**Ask before you pick.** This page has 2 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+
+All 2 options as live previews: https://avaraui.com/view/memories-card
+
+**When to use it.** A fanned photo deck with pointer tilt and drag-to-cycle, for galleries, trips and keepsakes, with the caption either under the photo or on it.
+
+**Gotchas:**
+
+- Both are looks of the one `memories-card` item: install it once and set `variant`.
+- Each item needs `id`, `title` and `image`; `tag`, `location`, `date` and `description` are optional.
+
+### The 2 variants
+
+1. **Caption below** (`default`): White trays with the title and chips under the photo.
+   - Live: https://avaraui.com/view/memories-card/default
+   - Best for: photos that should stay fully visible; captions with a longer description
+   - Avoid if: you want the photo edge to edge with text on it
+   - Traits: caption under photo, white tray
+   - Install: `npx shadcn@latest add @avara-ui/memories-card`
+   - Docs: https://avaraui.com/docs/nextjs/memories-card#tracking-the-active-card
+2. **Text on the image** (`overlay`): Photo runs edge to edge, with title and chips set on it over a soft blur.
+   - Live: https://avaraui.com/view/memories-card/overlay
+   - Best for: bold, photo-led galleries
+   - Avoid if: the photos are busy or low contrast at the bottom
+   - Traits: edge-to-edge photo, text overlay
+   - Install: `npx shadcn@latest add @avara-ui/memories-card`
+   - Set these props: `{"variant":"overlay"}`
+   - Docs: https://avaraui.com/docs/nextjs/memories-card#text-on-the-image
+
 ## Props Reference
 
 | Component / Interface | Prop | Type | Default | Description |

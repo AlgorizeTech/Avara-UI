@@ -237,6 +237,35 @@ export default function WindowMenu() {
 - Keep the hierarchy `Menubar` → `MenubarMenu` (unique `value`) → `MenubarTrigger` + `MenubarContent` → items. Handle a row with `onSelect`; call `event.preventDefault()` to keep the menu open.
 - Icons come from `@/components/custom/ui/animated-icons` and install with the item.
 
+**Ask before you pick.** This page has 2 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+
+All 2 options as live previews: https://avaraui.com/view/menubar
+
+**When to use it.** A menu bar with dropdown menus, either a floating white pill or a docked strip for the top of an app window.
+
+**Gotchas:**
+
+- Both are looks of the one `menubar` item: install it once and set `variant`.
+- `window` fills its container, so put it inside your own card.
+
+### The 2 variants
+
+1. **Floating menubar** (`floating`): A white pill that floats over the page.
+   - Live: https://avaraui.com/view/menubar/floating
+   - Best for: editors and tools where the bar sits over content
+   - Avoid if: the bar should dock to the top of an app card
+   - Traits: white pill, default look
+   - Install: `npx shadcn@latest add @avara-ui/menubar`
+   - Docs: https://avaraui.com/docs/nextjs/menubar#floating-menubar
+2. **Window menubar** (`window`): A full-width strip at the top of an app window, with the open menu as a raised chip.
+   - Live: https://avaraui.com/view/menubar/window
+   - Best for: desktop-style app mockups and dashboards
+   - Avoid if: you want a free-standing bar
+   - Traits: full-width strip, docked, gray track
+   - Install: `npx shadcn@latest add @avara-ui/menubar`
+   - Set these props: `{"variant":"window"}`
+   - Docs: https://avaraui.com/docs/nextjs/menubar#window-menubar
+
 ## Props Reference
 
 | Part | Prop | Type | Default | Description |
