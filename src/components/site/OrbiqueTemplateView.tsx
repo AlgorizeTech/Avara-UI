@@ -3049,47 +3049,155 @@ const ORBIQUE_PAGES: TemplatePreviewTab[] = [
 export function OrbiqueTemplateView() {
   return (
     <TemplatePage
-      category="Agency"
+      category="Creative Studio & Agency"
       tier="Free"
       isNew
       title="Orbique"
-      description="A dark atmospheric brand strategy and performance agency hero template with curved metallic light ribbons, stacked 3-column navigation, monochrome client proof, and dual case-study preview cards."
+      description="A dark atmospheric brand strategy and digital product agency template featuring curved metallic light ribbons, infinite partner marquees, scroll-reveal editorial typography, interactive studio capabilities, client stories, engagement tiers, and a matching atmospheric footer."
       demoDomain="https://orbique.avaraui.com"
       defaultPrimaryColor="#ffffff"
       defaultFont={{
-        className: plusJakartaSans.className,
-        fontFamily: plusJakartaSans.style.fontFamily,
+        className: cn(inter.className, plusJakartaSans.className),
+        fontFamily: inter.style.fontFamily,
         headingFontFamily: plusJakartaSans.style.fontFamily,
       }}
       pages={ORBIQUE_PAGES}
       whatYouGet={{
         description:
-          "The full source code of the Orbique agency hero template in the preview, built as a responsive Next.js component ready to customize and deploy.",
+          "The full source code of the Orbique agency template in the preview, built as a clean Next.js project you can customize and deploy.",
         techStack: [
-          { name: "Next.js", version: "15", iconKey: "nextjs" },
+          { name: "Next.js", version: "16", iconKey: "nextjs" },
           { name: "React", version: "19", iconKey: "react" },
           { name: "Tailwind CSS", version: "v4", iconKey: "tailwind" },
-          { name: "TypeScript", version: "5", iconKey: "typescript" },
+          { name: "TypeScript", iconKey: "typescript" },
+          { name: "Motion", iconKey: "motion" },
+          { name: "MDX", iconKey: "mdx" },
         ],
         features: [
-          "Atmospheric dark metallic ribbon backdrop with iridescent ambient glow",
-          "Stacked 3-column top navigation with mobile drawer and crisp Let's Talk CTA",
-          "Monochrome overlapping client avatars with social proof and location badge",
-          "Responsive container-query typography and dual side-by-side showcase cards",
+          "Atmospheric dark metallic ribbon hero with animated header, name-tooltip avatar stack, and slide-in preview cards",
+          "Infinite right-to-left Trusted By partner logo marquee with curved feathered dark-to-white transitions",
+          "Scroll-linked word-reveal About section with sequential bento metric cards and count-up animations",
+          "Interactive Studio Practice showcase with gliding white highlight bar and zoom-in dual thumbnails",
+          "Client Stories testimonial switcher, staggered Engagement Tiers pricing cards, and atmospheric footer",
         ],
       }}
       pagesOverview={{
-        subtitle: "Included section architecture in the Orbique hero template.",
+        subtitle:
+          "Complete multi-section architecture designed for brand strategy and digital product studios.",
         items: [
           {
-            id: "hero",
+            id: "home",
             number: "01",
-            path: "/",
-            title: "Agency Hero Section",
+            path: "/#orbique-studio",
+            title: "Hero & Navigation",
             description:
-              "Dark curved metallic backdrop, 3-column header navigation, monochrome social proof row, bold 3-line display headline, and dual visual preview cards.",
+              "Dark curved metallic backdrop with animated 3-column header, mobile drawer, name-tooltip avatar stack, 2-line display headline, and dual showcase cards.",
+          },
+          {
+            id: "home",
+            number: "02",
+            path: "/#trusted-by",
+            title: "Trusted By Marquee",
+            description:
+              "Seamless infinite right-to-left partner logo strip fading smoothly into the light editorial canvas below.",
+          },
+          {
+            id: "home",
+            number: "03",
+            path: "/#orbique-studio",
+            title: "About & Bento Metrics",
+            description:
+              "Scroll-linked word-by-word color reveal statement paired with 4 sequentially sliding bento cards and arrival-triggered counters.",
+          },
+          {
+            id: "home",
+            number: "04",
+            path: "/#orbique-projects",
+            title: "Selected Client Work",
+            description:
+              "Dark showcase with scroll-reveal heading, infinite case-study card marquee, and Explore All Projects CTA.",
+          },
+          {
+            id: "home",
+            number: "05",
+            path: "/#orbique-craft",
+            title: "Studio Practice",
+            description:
+              "Interactive 5-discipline list with spring-gliding highlight bar and zoom-in dual preview thumbnails.",
+          },
+          {
+            id: "home",
+            number: "06",
+            path: "/#orbique-journal",
+            title: "Client Stories",
+            description:
+              "Interactive 5-item testimonial switcher with name-tooltip avatar stack, line-staggered quotes, and portrait crossfade.",
+          },
+          {
+            id: "home",
+            number: "07",
+            path: "/#orbique-connect",
+            title: "Engagement Tiers & Footer",
+            description:
+              "Three scroll-linked retainer cards with live price count-up, followed by an atmospheric dark footer with curved metallic accents.",
           },
         ],
+      }}
+      pricingSection={{
+        subtitle:
+          "Both are one payment, with every update to this template included.",
+        options: [
+          {
+            label: "This template",
+            badge: "Single license",
+            price: "$80",
+            description:
+              "The Orbique template on its own, ready to customize and deploy.",
+            features: [
+              "Full Next.js 16 & React 19 source code",
+              "All 7 animated dark & light agency sections with ThemeColorPicker support",
+              "Commercial license for unlimited projects",
+              "Lifetime updates for this template",
+            ],
+            ctaLabel: "Buy for $80",
+          },
+          {
+            label: "All Access",
+            badge: "Best value",
+            price: "$120",
+            description:
+              "This template, every template to come, and every Pro block and component.",
+            features: [
+              "Everything in This template",
+              "Every future website template included",
+              "All Pro UI components & marketing blocks",
+              "Priority support & early-access drops",
+              "Unlimited commercial & client projects",
+            ],
+            ctaLabel: "Get All Access",
+            featured: true,
+          },
+        ],
+      }}
+      afterYouBuy={{
+        subtitle:
+          "You're taken to your downloads right after checkout. Come back any time with the email you bought with.",
+        steps: [
+          "Download the zip and unpack it.",
+          "Install and start it (Node.js 20.9 or newer).",
+          <span key="step-3">
+            Customize your brand in{" "}
+            <code className="rounded bg-foreground/[0.06] px-1.5 py-0.5 font-mono text-[12px] text-foreground">
+              lib/site.ts
+            </code>{" "}
+            and copy in{" "}
+            <code className="rounded bg-foreground/[0.06] px-1.5 py-0.5 font-mono text-[12px] text-foreground">
+              content/
+            </code>
+            .
+          </span>,
+        ],
+        terminalCommand: "npm install\nnpm run dev",
       }}
     />
   );
