@@ -2,7 +2,7 @@
 
 This directory contains auto-generated Markdown versions of all MDX documentation pages.
 
-**Total files:** 353
+**Total files:** 357
 
 ## Available Files
 
@@ -101,6 +101,8 @@ This directory contains auto-generated Markdown versions of all MDX documentatio
 - [nextjs/live-pulse-pill](/docs-md/nextjs-live-pulse-pill.md) - Source: `[framework]\live-pulse-pill\page.mdx`
 - [nextjs/loader](/docs-md/nextjs-loader.md) - Source: `[framework]\loader\page.mdx`
 - [nextjs/magic-bento](/docs-md/nextjs-magic-bento.md) - Source: `[framework]\magic-bento\page.mdx`
+- [nextjs/mailbox](/docs-md/nextjs-mailbox.md) - Source: `[framework]\mailbox\page.mdx`
+- [nextjs/map](/docs-md/nextjs-map.md) - Source: `[framework]\map\page.mdx`
 - [nextjs/marquee](/docs-md/nextjs-marquee.md) - Source: `[framework]\marquee\page.mdx`
 - [nextjs/masonry-grid](/docs-md/nextjs-masonry-grid.md) - Source: `[framework]\masonry-grid\page.mdx`
 - [nextjs/mcp](/docs-md/nextjs-mcp.md) - Source: `[framework]\mcp\page.mdx`
@@ -277,6 +279,8 @@ This directory contains auto-generated Markdown versions of all MDX documentatio
 - [reactjs/live-pulse-pill](/docs-md/reactjs-live-pulse-pill.md) - Source: `[framework]\live-pulse-pill\page.mdx`
 - [reactjs/loader](/docs-md/reactjs-loader.md) - Source: `[framework]\loader\page.mdx`
 - [reactjs/magic-bento](/docs-md/reactjs-magic-bento.md) - Source: `[framework]\magic-bento\page.mdx`
+- [reactjs/mailbox](/docs-md/reactjs-mailbox.md) - Source: `[framework]\mailbox\page.mdx`
+- [reactjs/map](/docs-md/reactjs-map.md) - Source: `[framework]\map\page.mdx`
 - [reactjs/marquee](/docs-md/reactjs-marquee.md) - Source: `[framework]\marquee\page.mdx`
 - [reactjs/masonry-grid](/docs-md/reactjs-masonry-grid.md) - Source: `[framework]\masonry-grid\page.mdx`
 - [reactjs/mcp](/docs-md/reactjs-mcp.md) - Source: `[framework]\mcp\page.mdx`

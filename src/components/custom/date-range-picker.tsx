@@ -1,1004 +1,1025 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
-
-/**
- * False while server-rendering and during hydration, true afterwards — without
- * the extra render an effect-flipped useState costs.
- */
-const subscribeToNothing = () => () => {};
-const useIsMounted = () =>
-  useSyncExternalStore(
-    subscribeToNothing,
-    () => true,
-    () => false,
-  );
-
+import {
+  forwardRef,
+  useCallback,
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type KeyboardEvent,
+} from "react";
 import { cn } from "@/lib/utils";
+import { useHoverPill } from "@/lib/animate";
 import {
-  CalendarDays,
-  ChevronLeft,
-  ChevronRight,
-  Clock,
-  RotateCcw,
-} from "lucide-react";
-import { TimePicker } from "./blocks/TimePickerBlock";
+  CalendarIcon,
+  ChevronDownIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+} from "@/components/custom/ui/animated-icons";
 import {
-  formatTime,
-  roundToStep,
-  setTime,
-  type TimeFormat,
-} from "./blocks/time-picker-utils";
-import { springLinear } from "./blocks/motion-curves";
+  ActivePill,
+  DATE_PICKER_CSS,
+  FIELD_HOVER,
+  FOCUS,
+  HOVER_PILL,
+  PILL_SHADOW,
+  SOFT,
+  TRAY_SHADOW,
+  WELL,
+  WELL_ACTIVE,
+  addDays,
+  addMonths,
+  dayKey,
+  enter,
+  isSameDay,
+  startOfDay,
+  useActivePill,
+  useSwapIn,
+} from "./blocks/internal/date-picker-kit";
 
-export type DateRangePickerColor =
-  | "primary"
-  | "indigo"
-  | "rose"
-  | "emerald"
-  | "zinc"
-  | string;
+// ==========================================
+// A date range picker: one field that opens a soft calendar tray. Pick a start
+// and an end; the range fills in as a band, the two ends are pills that glide.
+// Or choose a preset.
+// ==========================================
 
 export interface DateRange {
   from: Date | null;
   to: Date | null;
 }
 
+export interface DateRangePreset {
+  label: string;
+  /** Called when the list renders and when the preset is chosen, so "Today" stays today. */
+  range: () => DateRange;
+}
+
 export interface DateRangePickerProps {
-  className?: string;
-  variant?: "single" | "dual" | "priced-single" | "priced-dual" | "priced";
-  showPrices?: boolean;
+  /** The selected range. Omit it to let the picker keep its own state. */
   value?: DateRange;
   onChange?: (range: DateRange) => void;
-  defaultFrom?: Date | null;
-  defaultTo?: Date | null;
-  color?: DateRangePickerColor;
+  /** Called once a start and an end are both chosen (or a preset is applied). */
+  onComplete?: (range: { from: Date; to: Date }) => void;
+  placeholder?: string;
+  label?: string;
+  helperText?: string;
+  /** Turns the field's ring red and replaces `helperText`. */
+  error?: string;
   disabled?: boolean;
-  getPrice?: (date: Date) => string | number | null;
-  /** Greys out every day before today so it cannot be picked. */
+  /** Greys out every day before today. */
   disablePast?: boolean;
-  /** Earliest selectable day (inclusive). Combine with `disablePast` freely — the later bound wins. */
+  /** Earliest selectable day (inclusive). With `disablePast`, the later bound wins. */
   minDate?: Date;
   /** Latest selectable day (inclusive). */
   maxDate?: Date;
+  /** Months side by side on screens from 768 px up. Narrower screens always show one. Default 2. */
+  months?: 1 | 2;
   /**
-   * Adds Start / End time columns. The card opens with the calendar alone;
-   * picking a start day unfolds the columns beside it (under it when the card
-   * is narrow), and clearing the range folds them away again. Both dates then
-   * carry a time, and the end can never precede the start on the same day.
+   * Quick ranges beside the calendar (above it on a phone). `true` gives Today,
+   * Yesterday, Last 7 days, Last 30 days, This month and Last month; pass a list
+   * for your own, such as "Next weekend".
    */
-  showTime?: boolean;
-  /** 12-hour clock with AM / PM, or 24-hour. Default "12h". */
-  timeFormat?: TimeFormat;
-  /** Minute granularity of the time columns. Default 5. */
-  minuteStep?: number;
+  presets?: boolean | DateRangePreset[];
+  /** A small price or note under each day, such as "$120". Return null for none. */
+  getPrice?: (date: Date) => string | number | null;
+  /** First day of the week: 1 = Monday (default), 0 = Sunday. */
+  weekStartsOn?: 0 | 1;
+  /** BCP 47 locale for month, weekday and date names. Default "en-US". */
+  locale?: string;
+  /** Draws the calendar on the page instead of in a popover. */
+  inline?: boolean;
+  /** Called when the calendar opens or closes, e.g. to make room for it on the page. */
+  onOpenChange?: (open: boolean) => void;
+  className?: string;
 }
 
-const colorThemes: Record<string, Record<string, string>> = {
-  primary: {
-    border: "border-primary/40",
-    text: "text-primary",
-    bg: "bg-primary text-primary-foreground",
-    bgHover: "hover:bg-primary/90",
-    rangeBg: "bg-primary/15 text-foreground",
-    ring: "ring-primary/20",
-    badge: "bg-primary/10 text-primary border-primary/20",
+const EMPTY: DateRange = { from: null, to: null };
+
+// ---- Presets ----
+const defaultPresets = (): DateRangePreset[] => {
+  const day = (offset: number) => addDays(startOfDay(new Date()), offset);
+  const now = new Date();
+  return [
+    { label: "Today", range: () => ({ from: day(0), to: day(0) }) },
+    { label: "Yesterday", range: () => ({ from: day(-1), to: day(-1) }) },
+    { label: "Last 7 days", range: () => ({ from: day(-6), to: day(0) }) },
+    { label: "Last 30 days", range: () => ({ from: day(-29), to: day(0) }) },
+    {
+      label: "This month",
+      range: () => ({
+        from: new Date(now.getFullYear(), now.getMonth(), 1),
+        to: new Date(now.getFullYear(), now.getMonth() + 1, 0),
+      }),
+    },
+    {
+      label: "Last month",
+      range: () => ({
+        from: new Date(now.getFullYear(), now.getMonth() - 1, 1),
+        to: new Date(now.getFullYear(), now.getMonth(), 0),
+      }),
+    },
+  ];
+};
+
+// ---- Width lookup, spelled out so Tailwind sees every class ----
+// `inline`: the card on the page. `tray`: how far the popover grows past the field.
+// `panel`: the cap on the calendar inside the tray.
+const SIZES = {
+  one: { inline: "max-w-[20rem]", tray: "", panel: "max-w-[20rem]" },
+  oneRail: {
+    inline: "max-w-[20rem] sm:max-w-[29rem]",
+    tray: "sm:w-[max(100%,min(29rem,calc(100vw-2rem)))]",
+    panel: "max-w-[20rem] sm:max-w-none",
   },
-  indigo: {
-    border: "border-indigo-500/40",
-    text: "text-indigo-600 dark:text-indigo-400",
-    bg: "bg-indigo-600 text-white",
-    bgHover: "hover:bg-indigo-700",
-    rangeBg: "bg-indigo-500/15 text-indigo-950 dark:text-indigo-100",
-    ring: "ring-indigo-500/20",
-    badge: "bg-indigo-500/10 text-indigo-600 border-indigo-500/20",
+  two: {
+    inline: "max-w-[20rem] md:max-w-[39rem]",
+    tray: "md:w-[max(100%,min(39rem,calc(100vw-2rem)))]",
+    panel: "max-w-[20rem] md:max-w-none",
   },
-  rose: {
-    border: "border-rose-500/40",
-    text: "text-rose-600 dark:text-rose-400",
-    bg: "bg-rose-600 text-white",
-    bgHover: "hover:bg-rose-700",
-    rangeBg: "bg-rose-500/15 text-rose-950 dark:text-rose-100",
-    ring: "ring-rose-500/20",
-    badge: "bg-rose-500/10 text-rose-600 border-rose-500/20",
+  twoRail: {
+    inline: "max-w-[20rem] sm:max-w-[29rem] md:max-w-[49rem]",
+    tray: "sm:w-[max(100%,min(29rem,calc(100vw-2rem)))] md:w-[max(100%,min(49rem,calc(100vw-2rem)))]",
+    panel: "max-w-[20rem] sm:max-w-none",
   },
-  emerald: {
-    border: "border-emerald-500/40",
-    text: "text-emerald-600 dark:text-emerald-400",
-    bg: "bg-emerald-600 text-white",
-    bgHover: "hover:bg-emerald-700",
-    rangeBg: "bg-emerald-500/15 text-emerald-950 dark:text-emerald-100",
-    ring: "ring-emerald-500/20",
-    badge: "bg-emerald-500/10 text-emerald-600 border-emerald-500/20",
-  },
-  zinc: {
-    border: "border-zinc-500/40",
-    text: "text-zinc-900 dark:text-zinc-100",
-    bg: "bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900",
-    bgHover: "hover:bg-zinc-800 dark:hover:bg-zinc-200",
-    rangeBg: "bg-zinc-500/15 text-zinc-900 dark:text-zinc-100",
-    ring: "ring-zinc-500/20",
-    badge: "bg-zinc-500/10 text-zinc-800 dark:text-zinc-200 border-zinc-500/20",
-  },
-};
+} as const;
 
-const MONTH_NAMES = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
-
-const WEEKDAY_NAMES = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
-
-const subDays = (date: Date, days: number): Date => {
-  const result = new Date(date);
-  result.setDate(result.getDate() - days);
-  return result;
-};
-
-const addDays = (date: Date, days: number): Date => {
-  const result = new Date(date);
-  result.setDate(result.getDate() + days);
-  return result;
-};
-
-const isSameDay = (date1: Date | null, date2: Date | null): boolean => {
-  if (!date1 || !date2) return false;
-  return (
-    date1.getFullYear() === date2.getFullYear() &&
-    date1.getMonth() === date2.getMonth() &&
-    date1.getDate() === date2.getDate()
-  );
-};
-
-const isBetween = (
-  target: Date,
-  start: Date | null,
-  end: Date | null,
-): boolean => {
-  if (!start || !end) return false;
-  const t = new Date(
-    target.getFullYear(),
-    target.getMonth(),
-    target.getDate(),
-  ).getTime();
-  const s = new Date(
-    start.getFullYear(),
-    start.getMonth(),
-    start.getDate(),
-  ).getTime();
-  const e = new Date(
-    end.getFullYear(),
-    end.getMonth(),
-    end.getDate(),
-  ).getTime();
-  const min = Math.min(s, e);
-  const max = Math.max(s, e);
-  return t > min && t < max;
-};
-
-const formatDateString = (date: Date | null): string => {
-  if (!date) return "";
-  const month = MONTH_NAMES[date.getMonth()].slice(0, 3);
-  return `${month} ${date.getDate()}, ${date.getFullYear()}`;
-};
-
-const startOfDay = (d: Date) =>
-  new Date(d.getFullYear(), d.getMonth(), d.getDate());
-const endOfDay = (d: Date) =>
-  new Date(d.getFullYear(), d.getMonth(), d.getDate(), 23, 59, 59, 999);
-
-const generateMonthDays = (year: number, month: number) => {
-  const firstDayOfWeek = new Date(year, month, 1).getDay();
-  const daysInMonth = new Date(year, month + 1, 0).getDate();
-  const daysInPrevMonth = new Date(year, month, 0).getDate();
-
-  const days: { date: Date; isCurrentMonth: boolean }[] = [];
-
-  for (let i = firstDayOfWeek - 1; i >= 0; i--) {
-    days.push({
-      date: new Date(year, month - 1, daysInPrevMonth - i),
-      isCurrentMonth: false,
-    });
-  }
-
-  for (let d = 1; d <= daysInMonth; d++) {
-    days.push({
-      date: new Date(year, month, d),
-      isCurrentMonth: true,
-    });
-  }
-
-  const remainingCells = 42 - days.length;
-  for (let i = 1; i <= remainingCells; i++) {
-    days.push({
-      date: new Date(year, month + 1, i),
-      isCurrentMonth: false,
-    });
-  }
-
-  return days;
-};
-
-/** Card width with the calendar alone, and with the time rail unfolded beside it. */
-const CALENDAR_WIDTH = "24rem";
-const DUAL_WIDTH = "42rem";
-// Rail column (11rem) + its divider padding (1.25rem) + gap to the calendar (1.5rem):
-// added to the calendar width so the grid keeps its exact size while the rail opens.
-const CALENDAR_WITH_RAIL_WIDTH = "37.75rem";
-/** Below this much room the rail unfolds under the calendar instead of beside it. */
-const SIDE_RAIL_MIN_PX = 512;
-/** The side rail: its w-44 column (the pl-5 divider padding included) plus the ml-6 gap. */
-const SIDE_RAIL_WIDTH = "12.5rem";
-
-// ------------------------------------------
-// Motion — the same curves as DatePicker so both pickers unfold identically:
-// panels (and the card) unfold on a spring (stiffness 240, damping 30, mass
-// 0.9, drawn as a CSS `linear()` curve) and fold away on a short ease, which
-// also carries the time columns in and the picker / hint swap. Reduced
-// motion: instant.
-// ------------------------------------------
-const UNFOLD = springLinear({ stiffness: 240, damping: 30, mass: 0.9 });
-const SETTLE_EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
-const unfoldOn = (property: string) => `${property} ${UNFOLD.duration}ms ${UNFOLD.easing}`;
-const settleOn = (property: string) => `${property} 0.28s ${SETTLE_EASE}`;
-
-const STYLES = `
-@keyframes range-picker-col-side { from { opacity: 0; transform: translateX(-12px); } }
-@keyframes range-picker-col-under { from { opacity: 0; transform: translateY(8px); } }
-[data-fold-in] .range-picker-cols > * {
-  animation: 0.28s ${SETTLE_EASE} calc(0.12s + var(--range-picker-i) * 0.07s) backwards;
-}
-[data-fold-in] .range-picker-cols[data-side] > * { animation-name: range-picker-col-side; }
-[data-fold-in] .range-picker-cols:not([data-side]) > * { animation-name: range-picker-col-under; }
+/** Local CSS for this picker (the entrance of the range pills and the band), shipped inline. */
+const RANGE_CSS = `
+@keyframes ui-drp-pop{from{opacity:0;transform:scale(.6);filter:blur(4px)}to{opacity:1;transform:scale(1);filter:blur(0)}}
+@keyframes ui-drp-fade{from{opacity:0}to{opacity:1}}
+.ui-drp-pop{animation:ui-drp-pop 420ms cubic-bezier(.22,1,.36,1) backwards}
+.ui-drp-fade{animation:ui-drp-fade 500ms cubic-bezier(.22,1,.36,1) backwards}
+@media (prefers-reduced-motion:reduce){.ui-drp-pop,.ui-drp-fade{animation:none}}
 `;
 
-const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
-const subscribeReducedMotion = (onChange: () => void) => {
-  const mq = window.matchMedia(REDUCED_MOTION);
-  mq.addEventListener("change", onChange);
-  return () => mq.removeEventListener("change", onChange);
+// ---- Small helpers ----
+const startOfMonth = (d: Date) => new Date(d.getFullYear(), d.getMonth(), 1);
+const monthIndex = (d: Date) => d.getFullYear() * 12 + d.getMonth();
+const sameRange = (a: DateRange, b: DateRange) =>
+  (!a.from ? !b.from : !!b.from && isSameDay(a.from, b.from)) &&
+  (!a.to ? !b.to : !!b.to && isSameDay(a.to, b.to));
+
+const subscribeWide = (cb: () => void) => {
+  const query = window.matchMedia("(min-width: 768px)");
+  query.addEventListener("change", cb);
+  return () => query.removeEventListener("change", cb);
 };
-/** The visitor's reduced-motion setting; false while server-rendering. */
-function useReducedMotion() {
-  return useSyncExternalStore(
-    subscribeReducedMotion,
-    () => window.matchMedia(REDUCED_MOTION).matches,
+/** True from 768 px up. False while server-rendering, so the first paint is one month. */
+const useIsWide = () =>
+  useSyncExternalStore(
+    subscribeWide,
+    () => window.matchMedia("(min-width: 768px)").matches,
     () => false,
   );
-}
 
-type FoldPhase = "closed" | "entering" | "open" | "closing";
+const NAV_BUTTON = cn(
+  "grid size-8 shrink-0 cursor-pointer place-items-center rounded-full text-muted-foreground",
+  "transition-[color,background-color,transform] duration-500 hover:bg-foreground/[0.06] hover:text-foreground",
+  "active:scale-[0.98] sm:size-9",
+  SOFT,
+  FOCUS,
+);
 
-/**
- * A panel that unfolds when `show` turns on and folds away before it leaves:
- * open on the spring, closed on the ease, already open if shown from the
- * start, and still showing what it last showed while it folds. `axis="x"`
- * unfolds its width to `size`; `axis="y"` its height to whatever it holds.
- * Once it has unfolded with motion it carries `data-fold-in`, which is what
- * brings the time columns in after it.
- */
-function Fold({
-  show,
-  axis,
-  size,
-  instant,
-  className,
-  children,
-}: {
-  show: boolean;
-  axis: "x" | "y";
-  size?: number | string;
-  instant: boolean;
-  className?: string;
-  children: React.ReactNode;
-}) {
-  const [phase, setPhase] = useState<FoldPhase>(show ? "open" : "closed");
-  const [cameIn, setCameIn] = useState(false);
-  // What it last showed, kept so the panel still holds it while it folds.
-  const [shown, setShown] = useState(children);
-  if (show && shown !== children) setShown(children);
+// ==========================================
+// The field and the tray
+// ==========================================
 
-  // Follow `show` while rendering, so the new phase is what first commits.
-  if (show && phase === "closed") {
-    setPhase(instant ? "open" : "entering");
-    setCameIn(!instant);
-  } else if (show && phase === "closing") setPhase("open");
-  else if (!show && (phase === "open" || phase === "entering")) setPhase(instant ? "closed" : "closing");
-
-  // Entering: the panel mounts with the folded look; commit it, then
-  // transition to the open one before the first paint.
-  const enter = useCallback((el: HTMLDivElement | null) => {
-    if (!el) return;
-    void el.offsetWidth;
-    setPhase((p) => (p === "entering" ? "open" : p));
-  }, []);
-
-  // In case the fold never reports its end (a hidden tab, `display: none`).
-  useEffect(() => {
-    if (phase !== "closing") return;
-    const t = window.setTimeout(() => setPhase("closed"), 400);
-    return () => window.clearTimeout(t);
-  }, [phase]);
-
-  if (phase === "closed") return null;
-
-  const open = phase === "open";
-  const dimension = axis === "x" ? "width" : "grid-template-rows";
-  const on = phase === "closing" ? settleOn : unfoldOn;
-  return (
-    <div
-      ref={enter}
-      data-fold-in={cameIn || undefined}
-      className={className}
-      style={{
-        ...(axis === "x"
-          ? { width: open ? size : 0 }
-          : { display: "grid", gridTemplateRows: open ? "1fr" : "0fr" }),
-        opacity: open ? 1 : 0,
-        transition: instant ? "none" : `${on(dimension)}, ${on("opacity")}`,
-      }}
-      onTransitionEnd={(e) => {
-        if (phase === "closing" && e.target === e.currentTarget && e.propertyName === dimension) setPhase("closed");
-      }}
-    >
-      {axis === "x" ? shown : <div className="min-h-0">{shown}</div>}
-    </div>
-  );
-}
-
-type SwapPhase = "from" | "shown" | "leaving";
-
-/**
- * One thing that gives way to another, one at a time: the showing one fades
- * up and out, then the next fades up in — the leaving one keeps what it
- * showed. Starts shown, without motion.
- */
-function WaitSwap({
-  swapKey,
-  instant,
-  classNames,
-  children,
-}: {
-  swapKey: string;
-  instant: boolean;
-  classNames?: Record<string, string>;
-  children: React.ReactNode;
-}) {
-  const [shownKey, setShownKey] = useState(swapKey);
-  const [phase, setPhase] = useState<SwapPhase>("shown");
-  // What the showing one holds, kept so the leaving one still shows it.
-  const [shown, setShown] = useState(children);
-  if (shownKey === swapKey && shown !== children) setShown(children);
-  const wanted = useRef(swapKey);
-
-  useLayoutEffect(() => {
-    wanted.current = swapKey;
-  }, [swapKey]);
-
-  // Follow `swapKey` while rendering, so the new phase is what first commits.
-  if (swapKey === shownKey) {
-    if (phase === "leaving") setPhase("shown");
-  } else if (instant) {
-    setShownKey(swapKey);
-    setPhase("shown");
-  } else if (phase !== "leaving") setPhase("leaving");
-
-  // Coming in: commit the starting look, then transition to the resting one.
-  const comeIn = useCallback(
-    (el: HTMLDivElement | null) => {
-      if (!el || phase !== "from") return;
-      void el.offsetWidth;
-      setPhase("shown");
+export const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(
+  (
+    {
+      value,
+      onChange,
+      onComplete,
+      placeholder = "Select dates",
+      label,
+      helperText,
+      error,
+      disabled = false,
+      disablePast = false,
+      minDate,
+      maxDate,
+      months = 2,
+      presets = false,
+      getPrice,
+      weekStartsOn = 1,
+      locale = "en-US",
+      inline = false,
+      onOpenChange,
+      className,
     },
-    [phase],
-  );
+    ref,
+  ) => {
+    const uid = useId();
+    const triggerRef = useRef<HTMLButtonElement>(null);
+    const rootRef = useRef<HTMLDivElement>(null);
+    const [open, setOpen] = useState(false);
+    const [inner, setInner] = useState<DateRange>(EMPTY);
+    const wide = useIsWide();
 
-  // The leaving one has gone: bring in whatever is wanted now.
-  const settle = useCallback(() => {
-    setShownKey(wanted.current);
-    setPhase("from");
-  }, []);
+    const current = value ?? inner;
+    const commit = (range: DateRange) => {
+      if (value === undefined) setInner(range);
+      onChange?.(range);
+    };
 
-  // In case the transition never ends (a hidden tab, `display: none`).
-  useEffect(() => {
-    if (phase !== "leaving") return;
-    const t = window.setTimeout(settle, 400);
-    return () => window.clearTimeout(t);
-  }, [phase, settle]);
+    // The earliest bound is the later of `minDate` and today (with `disablePast`).
+    const min = (() => {
+      const bounds = [minDate && startOfDay(minDate), disablePast ? startOfDay(new Date()) : undefined].filter(
+        (d): d is Date => !!d,
+      );
+      return bounds.length ? new Date(Math.max(...bounds.map((d) => d.getTime()))) : undefined;
+    })();
+    const max = maxDate && startOfDay(maxDate);
 
-  const y = phase === "from" ? 6 : phase === "leaving" ? -6 : 0;
-  return (
-    <div
-      key={shownKey}
-      ref={comeIn}
-      className={classNames?.[shownKey]}
-      style={{
-        opacity: phase === "shown" ? 1 : 0,
-        transform: y ? `translateY(${y}px)` : "none",
-        transition: phase === "from" || instant ? "none" : `${settleOn("opacity")}, ${settleOn("transform")}`,
-      }}
-      onTransitionEnd={(e) => {
-        if (phase === "leaving" && e.target === e.currentTarget && e.propertyName === "opacity") settle();
-      }}
-    >
-      {shown}
-    </div>
-  );
-}
-
-/**
- * Width of the element, kept current through a ResizeObserver. Drives the
- * side-vs-stacked decision in JS (rather than a container query) so the
- * unfold can animate the right axis and the card can grow in step with it.
- */
-function useElementWidth(ref: React.RefObject<HTMLElement | null>) {
-  const [width, setWidth] = useState(0);
-  useLayoutEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    // offsetWidth is the layout width, unaffected by a transform: scale()
-    // ancestor; getBoundingClientRect().width would shrink with it.
-    const measure = () => setWidth(el.offsetWidth);
-    measure();
-    const ro = new ResizeObserver(measure);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [ref]);
-  return width;
-}
-
-export function DateRangePicker({
-  className,
-  variant = "single",
-  showPrices = false,
-  value,
-  onChange,
-  defaultFrom,
-  defaultTo,
-  color = "primary",
-  disabled = false,
-  getPrice,
-  disablePast = false,
-  minDate,
-  maxDate,
-  showTime = false,
-  timeFormat = "12h",
-  minuteStep = 5,
-}: DateRangePickerProps) {
-  const mounted = useIsMounted();
-
-  const isDual = variant === "dual" || variant === "priced-dual";
-  const isPriced =
-    showPrices ||
-    variant === "priced" ||
-    variant === "priced-single" ||
-    variant === "priced-dual" ||
-    getPrice !== undefined;
-
-  // With time columns the card starts empty and the rail unfolds on the first
-  // pick; without them the familiar last-week range is seeded.
-  const [internalFrom, setInternalFrom] = useState<Date | null>(
-    () => defaultFrom ?? (showTime ? null : subDays(new Date(), 7)),
-  );
-  const [internalTo, setInternalTo] = useState<Date | null>(
-    () => defaultTo ?? (showTime ? null : new Date()),
-  );
-
-  const fromDate = value !== undefined ? value.from : internalFrom;
-  const toDate = value !== undefined ? value.to : internalTo;
-
-  const [selectingFrom, setSelectingFrom] = useState<Date | null>(fromDate);
-  const [selectingTo, setSelectingTo] = useState<Date | null>(toDate);
-  const [hoverDate, setHoverDate] = useState<Date | null>(null);
-
-  const [viewDate, setViewDate] = useState<Date>(() => fromDate || new Date());
-
-  const theme = colorThemes[color] || colorThemes.primary;
-
-  const frameRef = useRef<HTMLDivElement>(null);
-  const frameWidth = useElementWidth(frameRef);
-  const reduceMotion = useReducedMotion();
-
-  // Dual month + times stays stacked — three columns would be far too wide.
-  // A single month gets the rail beside it when there is room for the open card.
-  const sideTimes = showTime && !isDual && frameWidth >= SIDE_RAIL_MIN_PX;
-  // The rail exists once a start day is chosen and folds away on Clear.
-  const railOpen = showTime && selectingFrom !== null;
-
-  const formatStamp = (date: Date | null) =>
-    !date
-      ? ""
-      : showTime
-        ? `${formatDateString(date)}, ${formatTime(date, timeFormat)}`
-        : formatDateString(date);
-
-  // Adopt a new controlled range as it arrives. Handled during render so
-  // the previous range is never painted first.
-  const [seededRange, setSeededRange] = useState({ fromDate, toDate });
-  if (seededRange.fromDate !== fromDate || seededRange.toDate !== toDate) {
-    setSeededRange({ fromDate, toDate });
-    setSelectingFrom(fromDate);
-    setSelectingTo(toDate);
-  }
-
-  // --- Bounds ---
-  // `disablePast` is sugar for minDate = today; whichever lower bound is later
-  // wins, so both can be passed together without surprises.
-  const today = new Date();
-  const lowerCandidates = [
-    disablePast ? startOfDay(today) : null,
-    minDate ? startOfDay(minDate) : null,
-  ].filter(Boolean) as Date[];
-  const lower = lowerCandidates.length
-    ? new Date(Math.max(...lowerCandidates.map((d) => d.getTime())))
-    : null;
-  const upper = maxDate ? endOfDay(maxDate) : null;
-  const isDayDisabled = (date: Date) =>
-    (lower !== null && endOfDay(date) < lower) ||
-    (upper !== null && startOfDay(date) > upper);
-
-  // Times are compared with each other only when both ends fall on one day,
-  // and with "now" only on today when the past is disabled.
-  const sameDay = (a: Date | null, b: Date | null) =>
-    !!a && !!b && isSameDay(a, b);
-  // The start moves freely (an end that would fall behind it is pushed
-  // forward by `handleFromTime`); only the end is fenced by the start.
-  const fromMinTime =
-    disablePast && selectingFrom && isSameDay(selectingFrom, today)
-      ? today
-      : null;
-  const toMinTime = sameDay(selectingFrom, selectingTo)
-    ? selectingFrom
-    : disablePast && selectingTo && isSameDay(selectingTo, today)
-      ? today
-      : null;
-
-  // A clicked day inherits the time already chosen for that end of the range
-  // (or "now" rounded to the step), so re-picking a day never resets the clock.
-  const withTime = (day: Date, previous: Date | null) => {
-    if (!showTime) return day;
-    const src = previous ?? roundToStep(today, minuteStep);
-    let next = setTime(day, src.getHours(), src.getMinutes());
-    if (disablePast && isSameDay(next, today) && next < today)
-      next = roundToStep(today, minuteStep);
-    return next;
-  };
-
-  const commitRange = (newFrom: Date | null, newTo: Date | null) => {
-    setSelectingFrom(newFrom);
-    setSelectingTo(newTo);
-    if (value === undefined) {
-      setInternalFrom(newFrom);
-      setInternalTo(newTo);
-    }
-    onChange?.({ from: newFrom, to: newTo });
-  };
-
-  const handleDateClick = (clickedDate: Date) => {
-    if (disabled || isDayDisabled(clickedDate)) return;
-
-    let newFrom: Date | null = null;
-    let newTo: Date | null = null;
-
-    if (!selectingFrom || (selectingFrom && selectingTo)) {
-      newFrom = withTime(clickedDate, selectingFrom);
-      newTo = null;
-    } else if (selectingFrom && !selectingTo) {
-      if (
-        startOfDay(clickedDate).getTime() < startOfDay(selectingFrom).getTime()
-      ) {
-        newFrom = withTime(clickedDate, selectingFrom);
-        newTo = selectingFrom;
-      } else {
-        newFrom = selectingFrom;
-        newTo = withTime(clickedDate, selectingTo);
-        // Same day, end earlier than start: pull the end up to the start.
-        if (isSameDay(newFrom, newTo) && newTo < newFrom)
-          newTo = new Date(newFrom);
-      }
-    }
-
-    commitRange(newFrom, newTo);
-  };
-
-  const handleFromTime = (next: Date) => {
-    let to = selectingTo;
-    if (to && isSameDay(next, to) && to < next) to = new Date(next);
-    commitRange(next, to);
-  };
-  const handleToTime = (next: Date) => commitRange(selectingFrom, next);
-
-  const resetRange = () => {
-    // With time columns, Clear returns to the empty card so the rail folds
-    // away; the plain calendar resets to today as before.
-    if (showTime) {
-      commitRange(null, null);
-      return;
-    }
-    // Reset keeps whatever times were chosen; with the past disabled, today's
-    // start is clamped to now by `withTime`.
-    const from = withTime(startOfDay(today), selectingFrom);
-    const to = isDual
-      ? withTime(addDays(startOfDay(today), 28), selectingTo)
-      : withTime(startOfDay(today), selectingTo);
-    commitRange(from, isSameDay(from, to) && to < from ? new Date(from) : to);
-    setViewDate(new Date(from));
-  };
-
-  // Month Math
-  const year1 = viewDate.getFullYear();
-  const month1 = viewDate.getMonth();
-  const days1 = generateMonthDays(year1, month1);
-
-  // Month 2 (Right calendar for dual variant)
-  const nextMonthDate = new Date(year1, month1 + 1, 1);
-  const year2 = nextMonthDate.getFullYear();
-  const month2 = nextMonthDate.getMonth();
-  const days2 = generateMonthDays(year2, month2);
-
-  const prevMonth = () => setViewDate(new Date(year1, month1 - 1, 1));
-  const nextMonth = () => setViewDate(new Date(year1, month1 + 1, 1));
-
-  const effectiveTo =
-    selectingTo || (selectingFrom && hoverDate ? hoverDate : null);
-  const effectiveFrom =
-    selectingFrom &&
-    effectiveTo &&
-    effectiveTo.getTime() < selectingFrom.getTime()
-      ? effectiveTo
-      : selectingFrom;
-  const effectiveEnd =
-    selectingFrom &&
-    effectiveTo &&
-    effectiveTo.getTime() < selectingFrom.getTime()
-      ? selectingFrom
-      : effectiveTo;
-
-  // The frame is the space the card may take. Its width never animates and is
-  // measured for the side-or-stacked call; it wraps the skeleton too so the
-  // observed node survives the switch to the real card.
-  const frameClass = cn(
-    "w-full mx-auto",
-    isDual ? "max-w-2xl" : showTime ? "max-w-[37.75rem]" : "max-w-sm",
-  );
-
-  if (!mounted) {
-    return (
-      <div ref={frameRef} className={frameClass}>
-        <div
-          className={cn(
-            "w-full rounded-2xl bg-card border border-border/80 p-5 animate-pulse mx-auto",
-            isDual ? "max-w-2xl h-96" : "max-w-sm h-80",
-            isPriced && "h-[420px]",
-            className,
-          )}
-        />
-      </div>
+    const presetList = useMemo(
+      () => (presets === true ? defaultPresets() : presets || null),
+      [presets],
     );
-  }
 
-  const renderSingleMonthGrid = (
-    y: number,
-    m: number,
-    days: { date: Date; isCurrentMonth: boolean }[],
-    showPrevNav: boolean,
-    showNextNav: boolean,
-  ) => (
-    <div className="flex-1 flex flex-col justify-between min-w-0">
-      {/* Month Header */}
-      <header className="flex items-center justify-between pb-3">
-        <h2 className="text-sm font-extrabold text-foreground tracking-tight">
-          {MONTH_NAMES[m]} {y}
-        </h2>
-        <div className="flex items-center gap-1">
-          {showPrevNav && (
-            <button
-              type="button"
-              onClick={prevMonth}
-              className="size-7 rounded-lg border border-border/80 hover:bg-muted flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
-            >
-              <ChevronLeft className="size-4" />
-            </button>
-          )}
-          {showNextNav && (
-            <button
-              type="button"
-              onClick={nextMonth}
-              className="size-7 rounded-lg border border-border/80 hover:bg-muted flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
-            >
-              <ChevronRight className="size-4" />
-            </button>
-          )}
-        </div>
-      </header>
+    const close = useCallback((returnFocus: boolean) => {
+      setOpen(false);
+      if (returnFocus) triggerRef.current?.focus({ preventScroll: true });
+    }, []);
 
-      {/* Weekdays Header */}
-      <section className="grid grid-cols-7 gap-1 text-center mb-2">
-        {WEEKDAY_NAMES.map((day) => (
-          <span key={day} className="text-xs font-semibold text-muted-foreground">
-            {day}
-          </span>
-        ))}
-      </section>
+    const toggle = () => {
+      if (disabled) return;
+      if (open) return close(false);
+      setOpen(true);
+    };
 
-      {/* Days Grid */}
-      <section className="grid grid-cols-7 gap-y-1.5 gap-x-0 text-center">
-        {days.map(({ date, isCurrentMonth }, idx) => {
-          const isStart = isSameDay(date, effectiveFrom);
-          const isEnd = isSameDay(date, effectiveEnd);
-          const isInRange = isBetween(date, effectiveFrom, effectiveEnd);
-          const isOff = isDayDisabled(date);
+    useEffect(() => {
+      onOpenChange?.(open);
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [open]);
 
-          const price = isCurrentMonth
-            ? getPrice
-              ? getPrice(date)
-              : isPriced
-                ? date.getDay() === 0 || date.getDay() === 6
-                  ? "$120"
-                  : "$100"
-                : null
-            : null;
+    // Escape and an outside press close the popover.
+    useEffect(() => {
+      if (!open) return;
+      const onKey = (e: globalThis.KeyboardEvent) => {
+        if (e.key === "Escape") close(true);
+      };
+      const onDown = (e: PointerEvent) => {
+        if (!rootRef.current?.contains(e.target as Node)) close(false);
+      };
+      document.addEventListener("keydown", onKey);
+      document.addEventListener("pointerdown", onDown);
+      return () => {
+        document.removeEventListener("keydown", onKey);
+        document.removeEventListener("pointerdown", onDown);
+      };
+    }, [open, close]);
 
-          return (
+    const rangeText = useMemo(() => {
+      const { from, to } = current;
+      if (!from) return null;
+      const f = new Intl.DateTimeFormat(locale, { month: "short", day: "numeric", year: "numeric" });
+      const short = new Intl.DateTimeFormat(locale, { month: "short", day: "numeric" });
+      if (!to) return `${short.format(from)} – End date`;
+      const withRange = f as Intl.DateTimeFormat & { formatRange?: (a: Date, b: Date) => string };
+      return withRange.formatRange ? withRange.formatRange(from, to) : `${f.format(from)} – ${f.format(to)}`;
+    }, [current, locale]);
+    const fieldText = useSwapIn<HTMLSpanElement>(rangeText, 0, 6);
+
+    const size = SIZES[months === 2 ? (presetList ? "twoRail" : "two") : presetList ? "oneRail" : "one"];
+    const described = error ? `${uid}-error` : helperText ? `${uid}-help` : undefined;
+
+    const panel = (
+      <RangePanel
+        value={current}
+        onChange={commit}
+        onComplete={(range) => {
+          onComplete?.(range);
+          if (!inline) window.setTimeout(() => close(true), 320);
+        }}
+        min={min}
+        max={max}
+        weekStartsOn={weekStartsOn}
+        locale={locale}
+        visible={months === 2 && wide ? 2 : 1}
+        presets={presetList}
+        getPrice={getPrice}
+        open={inline ? true : open}
+        focusOnOpen={!inline}
+      />
+    );
+
+    return (
+      <div ref={ref} className={cn("w-full", className)}>
+        <style>{RANGE_CSS}</style>
+        {label && (
+          <label
+            htmlFor={inline ? undefined : `${uid}-trigger`}
+            className="mb-2 block text-sm font-medium text-foreground"
+          >
+            {label}
+          </label>
+        )}
+
+        {inline ? (
+          <div
+            role="group"
+            aria-label={label ?? "Date range"}
+            aria-disabled={disabled}
+            className={cn(
+              "mx-auto w-full rounded-[1.75rem] bg-card ring-1 ring-[#F7F7F6] transition-[max-width] duration-700 dark:ring-border/60 motion-reduce:transition-none",
+              SOFT,
+              size.inline,
+              TRAY_SHADOW,
+              disabled && "pointer-events-none opacity-60",
+            )}
+          >
+            {panel}
+          </div>
+        ) : (
+          // The root keeps the closed field's height, so the tray that grows from its
+          // top floats over what follows: no layout shift.
+          <div ref={rootRef} className="relative z-10 h-14 w-full data-[state=open]:z-50" data-state={open ? "open" : "closed"}>
+            <style>{DATE_PICKER_CSS}</style>
             <div
-              key={idx}
-              onMouseEnter={() => {
-                if (!isOff) setHoverDate(date);
-              }}
+              data-state={open ? "open" : "closed"}
               className={cn(
-                "relative flex items-center justify-center my-0.5",
-                isPriced ? "h-12" : "h-8",
-                isInRange && theme.rangeBg,
-                isStart && effectiveEnd && "rounded-l-xl",
-                isEnd && effectiveFrom && "rounded-r-xl",
+                "ui-dp absolute left-0 top-0 w-full rounded-[1.75rem] bg-card p-1.5",
+                "transition-[box-shadow,width] duration-700 motion-reduce:transition-none",
+                SOFT,
+                size.tray,
+                "data-[state=open]:shadow-[0_24px_48px_-24px_rgb(0_0_0/0.28)] data-[state=open]:ring-1 data-[state=open]:ring-[#F7F7F6] dark:data-[state=open]:ring-border/60",
               )}
             >
               <button
+                ref={triggerRef}
+                id={`${uid}-trigger`}
                 type="button"
-                disabled={isOff}
-                aria-disabled={isOff}
-                onClick={() => handleDateClick(date)}
+                disabled={disabled}
+                aria-haspopup="dialog"
+                aria-expanded={open}
+                aria-controls={`${uid}-panel`}
+                aria-describedby={described}
+                onClick={toggle}
                 className={cn(
-                  "w-full rounded-xl transition-all duration-100 flex flex-col items-center justify-center z-10 px-1 py-1",
-                  isPriced ? "h-11" : "size-8 rounded-lg",
-                  !isCurrentMonth && "text-muted-foreground/30",
-                  isCurrentMonth &&
-                    !isStart &&
-                    !isEnd &&
-                    "hover:bg-muted text-foreground",
-                  (isStart || isEnd) &&
-                    cn(
-                      theme.bg,
-                      theme.bgHover,
-                      "font-extrabold scale-105 shadow-xs",
-                    ),
-                  isOff &&
-                    "text-muted-foreground/40 cursor-not-allowed hover:bg-transparent",
+                  "group flex h-11 w-full cursor-pointer items-center gap-2.5 rounded-full p-1 pr-3.5 text-left text-sm",
+                  "transition-[background-color,transform] duration-500 active:scale-[0.98]",
+                  "disabled:cursor-not-allowed disabled:opacity-55 disabled:active:scale-100",
+                  WELL,
+                  FIELD_HOVER,
+                  WELL_ACTIVE,
+                  open && "bg-[#F1F1EF] hover:bg-[#F1F1EF] dark:bg-background/[0.65] dark:hover:bg-background/[0.65]",
+                  SOFT,
+                  FOCUS,
+                  error && "ring-2 ring-destructive/50",
                 )}
               >
                 <span
                   className={cn(
-                    "text-xs font-semibold leading-tight",
-                    (isStart || isEnd) && "text-primary-foreground",
-                    isOff && "line-through font-normal",
+                    "grid size-9 shrink-0 place-items-center rounded-full bg-card text-foreground",
+                    PILL_SHADOW,
                   )}
                 >
-                  {date.getDate()}
+                  <CalendarIcon className="size-4" />
                 </span>
-                {price && (
+                <span
+                  ref={fieldText}
+                  className={cn(
+                    "min-w-0 flex-1 truncate",
+                    rangeText ? "font-medium text-foreground" : "text-muted-foreground",
+                  )}
+                >
+                  {rangeText ?? placeholder}
+                </span>
+                <ChevronDownIcon
+                  className={cn(
+                    "size-4 shrink-0 text-muted-foreground transition-transform duration-500",
+                    SOFT,
+                    open && "rotate-180",
+                  )}
+                />
+              </button>
+
+              <div
+                id={`${uid}-panel`}
+                role="dialog"
+                aria-label={label ?? "Choose a date range"}
+                inert={!open}
+                data-state={open ? "open" : "closed"}
+                className="ui-dp-panel"
+              >
+                <div className="ui-dp-inner">
+                  <div className={cn("mx-auto w-full", size.panel)}>{panel}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {error ? (
+          <p id={`${uid}-error`} role="alert" className="mt-2 text-xs text-destructive">
+            {error}
+          </p>
+        ) : helperText ? (
+          <p id={`${uid}-help`} className="mt-2 text-xs text-muted-foreground">
+            {helperText}
+          </p>
+        ) : null}
+      </div>
+    );
+  },
+);
+DateRangePicker.displayName = "DateRangePicker";
+
+// ==========================================
+// The calendar surface. It owns no open / close behaviour, so the same panel
+// sits inside the popover or inline on the page.
+// ==========================================
+
+interface RangePanelProps {
+  value: DateRange;
+  onChange: (range: DateRange) => void;
+  onComplete: (range: { from: Date; to: Date }) => void;
+  min?: Date;
+  max?: Date;
+  weekStartsOn: 0 | 1;
+  locale: string;
+  /** Months on screen: 1 or 2. */
+  visible: 1 | 2;
+  presets: DateRangePreset[] | null;
+  getPrice?: (date: Date) => string | number | null;
+  /** True while the panel is on screen; turning it on replays the arrival and resets the view. */
+  open: boolean;
+  /** Receives focus when the popover opens. */
+  focusOnOpen: boolean;
+}
+
+function RangePanel({
+  value,
+  onChange,
+  onComplete,
+  min,
+  max,
+  weekStartsOn,
+  locale,
+  visible,
+  presets,
+  getPrice,
+  open,
+  focusOnOpen,
+}: RangePanelProps) {
+  const today = useMemo(() => startOfDay(new Date()), []);
+  const [view, setView] = useState(() => startOfMonth(value.from ?? today));
+  const [focusDay, setFocusDay] = useState(() => startOfDay(value.from ?? today));
+  const [direction, setDirection] = useState(1);
+  const [step, setStep] = useState<"start" | "end">(value.from && !value.to ? "end" : "start");
+  const [hoverDay, setHoverDay] = useState<Date | null>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const wantFocus = useRef(false);
+
+  const enabled = (d: Date) => (!min || d >= min) && (!max || d <= max);
+  const inView = (d: Date) => monthIndex(d) >= monthIndex(view) && monthIndex(d) < monthIndex(view) + visible;
+
+  // Format helpers (Intl only, no date library).
+  const fmt = useMemo(
+    () => ({
+      title: new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" }),
+      titleShort: new Intl.DateTimeFormat(locale, { month: "short", year: "numeric" }),
+      full: new Intl.DateTimeFormat(locale, { dateStyle: "full" }),
+      chip: new Intl.DateTimeFormat(locale, { month: "short", day: "numeric", year: "numeric" }),
+      weekday: new Intl.DateTimeFormat(locale, { weekday: "narrow" }),
+      weekdayLong: new Intl.DateTimeFormat(locale, { weekday: "long" }),
+    }),
+    [locale],
+  );
+  const weekdays = useMemo(
+    () =>
+      Array.from({ length: 7 }, (_, i) => {
+        // 4 Jan 2026 is a Sunday.
+        const d = new Date(2026, 0, 4 + ((i + weekStartsOn) % 7));
+        return { short: fmt.weekday.format(d), long: fmt.weekdayLong.format(d) };
+      }),
+    [fmt, weekStartsOn],
+  );
+
+  const goToMonth = (next: Date, focus = false) => {
+    const target = startOfMonth(next);
+    setDirection(target > view ? 1 : -1);
+    setView(target);
+    wantFocus.current = focus;
+  };
+
+  // Reset to the selected start (or today) each time the panel opens.
+  useEffect(() => {
+    if (!open) return;
+    const start = startOfDay(value.from ?? today);
+    setView(startOfMonth(start));
+    setFocusDay(start);
+    setHoverDay(null);
+    setStep(value.from && !value.to ? "end" : "start");
+    wantFocus.current = focusOnOpen;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
+
+  // Follow the range when it is changed from outside (a preset, a controlled reset).
+  useEffect(() => {
+    if (!value.from) setStep("start");
+    else if (!inView(value.from)) {
+      goToMonth(value.from);
+      setFocusDay(startOfDay(value.from));
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [value.from]);
+
+  // Arrival: every part blurs in top to bottom each time the panel opens.
+  useEffect(() => {
+    if (!open || !panelRef.current) return;
+    panelRef.current
+      .querySelectorAll("[data-arrive]")
+      .forEach((el, i) => enter(el, { y: 12, delay: 100 + i * 40, duration: 420 }));
+  }, [open]);
+
+  // Move DOM focus to the focused day after keyboard navigation or opening.
+  useEffect(() => {
+    if (!wantFocus.current) return;
+    const frame = requestAnimationFrame(() => {
+      const el = panelRef.current?.querySelector<HTMLElement>(`[data-day="${dayKey(focusDay)}"]`);
+      if (!el) return;
+      wantFocus.current = false;
+      el.focus({ preventScroll: true });
+    });
+    return () => cancelAnimationFrame(frame);
+  });
+
+  const body = useSwapIn<HTMLDivElement>(`${view.getTime()}-${visible}`, direction * 16, 0);
+
+  // ---- Picking ----
+  const pick = (day: Date) => {
+    if (!enabled(day)) return;
+    setFocusDay(day);
+    if (step === "end" && value.from) {
+      if (day < value.from) return onChange({ from: day, to: null });
+      onChange({ from: value.from, to: day });
+      setStep("start");
+      setHoverDay(null);
+      onComplete({ from: value.from, to: day });
+    } else {
+      onChange({ from: day, to: null });
+      setStep("end");
+    }
+  };
+
+  const applyPreset = (preset: DateRangePreset) => {
+    const range = preset.range();
+    if (!range.from || !range.to) return;
+    onChange(range);
+    setStep("start");
+    onComplete({ from: range.from, to: range.to });
+  };
+
+  const clear = () => {
+    onChange(EMPTY);
+    setStep("start");
+    setHoverDay(null);
+  };
+
+  // ---- Keyboard ----
+  const onGridKey = (e: KeyboardEvent) => {
+    const offset = (focusDay.getDay() - weekStartsOn + 7) % 7;
+    const steps: Record<string, Date> = {
+      ArrowLeft: addDays(focusDay, -1),
+      ArrowRight: addDays(focusDay, 1),
+      ArrowUp: addDays(focusDay, -7),
+      ArrowDown: addDays(focusDay, 7),
+      PageUp: addMonths(focusDay, e.shiftKey ? -12 : -1),
+      PageDown: addMonths(focusDay, e.shiftKey ? 12 : 1),
+      Home: addDays(focusDay, -offset),
+      End: addDays(focusDay, 6 - offset),
+    };
+    const next = steps[e.key];
+    if (!next) return;
+    e.preventDefault();
+    setFocusDay(next);
+    if (inView(next)) wantFocus.current = true;
+    else goToMonth(monthIndex(next) < monthIndex(view) ? next : addMonths(next, -(visible - 1)), true);
+  };
+  // The one day in the tab order: the focused day when it is on screen, else the first of the view.
+  const tabKey = inView(focusDay) ? dayKey(focusDay) : dayKey(view);
+
+  // ---- Range being shown ----
+  const lo = value.from;
+  const preview = step === "end" && lo && !value.to && hoverDay && hoverDay > lo ? hoverDay : null;
+  const hi = value.to ?? preview;
+
+  const startText = useSwapIn<HTMLSpanElement>(lo?.getTime(), 0, 6);
+  const endText = useSwapIn<HTMLSpanElement>(value.to?.getTime(), 0, 6);
+
+  const monthsShown = Array.from({ length: visible }, (_, i) => addMonths(view, i));
+
+  return (
+    <div ref={panelRef} className="flex w-full flex-col sm:flex-row">
+      {presets && (
+        <div data-arrive className="min-w-0 p-3 pb-0 sm:w-36 sm:shrink-0 sm:p-4 sm:pr-0">
+          <PresetRail presets={presets} value={value} min={min} max={max} onApply={applyPreset} />
+        </div>
+      )}
+
+      <div className="min-w-0 flex-1 p-3 sm:p-4">
+        {/* Start and End tabs: one pill glides to the end being chosen. The word becomes the date in place. */}
+        <div data-arrive className="flex items-center gap-2">
+          <div
+            role="radiogroup"
+            aria-label="Choose which end to set"
+            onKeyDown={(e) => {
+              if (e.key === "ArrowLeft") setStep("start");
+              if (e.key === "ArrowRight" && value.from) setStep("end");
+            }}
+            className={cn("relative grid min-w-0 flex-1 grid-cols-2 rounded-full p-1", WELL)}
+          >
+            <span
+              aria-hidden
+              className={cn(
+                "pointer-events-none absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-full bg-card transition-transform duration-700 motion-reduce:transition-none",
+                PILL_SHADOW,
+                SOFT,
+                step === "end" && "translate-x-full",
+              )}
+            />
+            {(["start", "end"] as const).map((which) => {
+              const date = which === "start" ? lo : value.to;
+              const active = step === which;
+              return (
+                <button
+                  key={which}
+                  type="button"
+                  role="radio"
+                  aria-checked={active}
+                  aria-label={date ? `${which === "start" ? "Start" : "End"} date ${fmt.chip.format(date)}` : which === "start" ? "Start date" : "End date"}
+                  tabIndex={active ? 0 : -1}
+                  disabled={which === "end" && !value.from}
+                  onClick={() => setStep(which)}
+                  className={cn(
+                    "relative z-10 h-8 min-w-0 cursor-pointer truncate rounded-full px-3 text-xs font-medium tabular-nums sm:h-9 sm:text-sm",
+                    "transition-colors duration-500 disabled:cursor-default",
+                    active || date ? "text-foreground" : "text-muted-foreground",
+                    SOFT,
+                    FOCUS,
+                  )}
+                >
+                  <span ref={which === "start" ? startText : endText}>
+                    {date ? fmt.chip.format(date) : which === "start" ? "Start" : "End"}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+          {lo && (
+            <button
+              type="button"
+              onClick={clear}
+              className={cn(
+                "ui-drp-fade h-8 shrink-0 cursor-pointer rounded-full px-3 text-xs font-medium text-muted-foreground sm:h-9 sm:text-sm",
+                "transition-[background-color,color,transform] duration-500 hover:bg-foreground/[0.06] hover:text-foreground active:scale-[0.98]",
+                SOFT,
+                FOCUS,
+              )}
+            >
+              Clear
+            </button>
+          )}
+        </div>
+
+        {/* Navigation */}
+        <div data-arrive className="mt-3 flex items-center gap-1 sm:mt-4 sm:gap-6">
+          {monthsShown.map((m, i) => (
+            <div key={i} className="flex min-w-0 flex-1 items-center justify-between gap-1">
+              {i === 0 ? (
+                <button
+                  type="button"
+                  aria-label="Previous month"
+                  onClick={() => goToMonth(addMonths(view, -1))}
+                  className={NAV_BUTTON}
+                >
+                  <ChevronLeftIcon className="size-4" />
+                </button>
+              ) : (
+                <span className="size-8 shrink-0 sm:size-9" aria-hidden />
+              )}
+              <MonthTitle date={m} fmt={fmt} />
+              {i === visible - 1 ? (
+                <button
+                  type="button"
+                  aria-label="Next month"
+                  onClick={() => goToMonth(addMonths(view, 1))}
+                  className={NAV_BUTTON}
+                >
+                  <ChevronRightIcon className="size-4" />
+                </button>
+              ) : (
+                <span className="size-8 shrink-0 sm:size-9" aria-hidden />
+              )}
+            </div>
+          ))}
+        </div>
+
+        <div data-arrive className="mt-2 sm:mt-3">
+          <div ref={body}>
+            <div className="flex gap-1 sm:gap-6" onMouseLeave={() => setHoverDay(null)}>
+              {monthsShown.map((m) => (
+                <MonthGrid
+                  key={m.getTime()}
+                  month={m}
+                  weekdays={weekdays}
+                  fmt={fmt}
+                  today={today}
+                  from={lo}
+                  to={value.to}
+                  hi={hi}
+                  ghost={!value.to}
+                  tabKey={tabKey}
+                  enabled={enabled}
+                  getPrice={getPrice}
+                  weekStartsOn={weekStartsOn}
+                  onPick={pick}
+                  onFocusDay={setFocusDay}
+                  onHover={(d) => step === "end" && setHoverDay(d)}
+                  onKeyDown={onGridKey}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ==========================================
+// The month title
+// ==========================================
+
+function MonthTitle({
+  date,
+  fmt,
+}: {
+  date: Date;
+  fmt: { title: Intl.DateTimeFormat; titleShort: Intl.DateTimeFormat };
+}) {
+  const title = useSwapIn<HTMLSpanElement>(date.getTime(), 0, 6);
+  return (
+    <span
+      ref={title}
+      aria-live="polite"
+      className="min-w-0 truncate px-2 text-xs font-medium text-foreground sm:px-3 sm:text-sm"
+    >
+      <span className="sm:hidden">{fmt.titleShort.format(date)}</span>
+      <span className="hidden sm:inline">{fmt.title.format(date)}</span>
+    </span>
+  );
+}
+
+// ==========================================
+// One month: the weekday row and the day grid. The two ends of the range are
+// pills that glide inside it; the days between them are a soft band.
+// ==========================================
+
+interface MonthGridProps {
+  month: Date;
+  weekdays: { short: string; long: string }[];
+  fmt: { title: Intl.DateTimeFormat; full: Intl.DateTimeFormat };
+  today: Date;
+  from: Date | null;
+  to: Date | null;
+  /** The far end of the band: the chosen end, or the day under the pointer while choosing. */
+  hi: Date | null;
+  /** True while the end is still being chosen: the band is lighter. */
+  ghost: boolean;
+  tabKey: string;
+  enabled: (d: Date) => boolean;
+  getPrice?: (date: Date) => string | number | null;
+  weekStartsOn: 0 | 1;
+  onPick: (d: Date) => void;
+  onFocusDay: (d: Date) => void;
+  onHover: (d: Date) => void;
+  onKeyDown: (e: KeyboardEvent) => void;
+}
+
+function MonthGrid({
+  month,
+  weekdays,
+  fmt,
+  today,
+  from,
+  to,
+  hi,
+  ghost,
+  tabKey,
+  enabled,
+  getPrice,
+  weekStartsOn,
+  onPick,
+  onFocusDay,
+  onHover,
+  onKeyDown,
+}: MonthGridProps) {
+  const hover = useHoverPill<HTMLDivElement>();
+  const scope = `${month.getFullYear()}-${month.getMonth()}`;
+  const inMonth = (d: Date | null) => !!d && d.getFullYear() === month.getFullYear() && d.getMonth() === month.getMonth();
+  const startPill = useActivePill(inMonth(from) ? dayKey(from!) : null, scope);
+  const endPill = useActivePill(inMonth(to) && to && from && !isSameDay(to, from) ? dayKey(to) : null, scope);
+
+  const cells = useMemo(() => {
+    const first = new Date(month.getFullYear(), month.getMonth(), 1);
+    const lead = (first.getDay() - weekStartsOn + 7) % 7;
+    const length = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate();
+    // Always 42 cells, so the card keeps one height from month to month.
+    return Array.from({ length: 42 }, (_, i) => {
+      const n = i - lead + 1;
+      return n >= 1 && n <= length ? new Date(month.getFullYear(), month.getMonth(), n) : null;
+    });
+  }, [month, weekStartsOn]);
+  const lastDate = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate();
+  const hasBand = !!from && !!hi && hi > from;
+  const priced = !!getPrice;
+
+  return (
+    <div className="min-w-0 flex-1">
+      <div className="grid grid-cols-7" aria-hidden>
+        {weekdays.map((w, i) => (
+          <span
+            key={i}
+            title={w.long}
+            className="grid h-7 place-items-center text-[11px] font-medium text-muted-foreground sm:h-8 sm:text-xs"
+          >
+            {w.short}
+          </span>
+        ))}
+      </div>
+      <div
+        {...hover.containerProps}
+        role="group"
+        aria-label={fmt.title.format(month)}
+        onKeyDown={onKeyDown}
+        className="relative grid grid-cols-7"
+      >
+        <span ref={hover.pillRef} aria-hidden className={HOVER_PILL} />
+        <ActivePill box={startPill.box} className={cn("ui-drp-pop z-[1] bg-primary", PILL_SHADOW)} />
+        <ActivePill box={endPill.box} className={cn("ui-drp-pop z-[1] bg-primary", PILL_SHADOW)} />
+        {cells.map((day, i) => {
+          if (!day) return <span key={i} aria-hidden className={priced ? "h-11 sm:h-12" : "aspect-square"} />;
+          const key = dayKey(day);
+          const ok = enabled(day);
+          const col = i % 7;
+          const isFrom = !!from && isSameDay(day, from);
+          const isTo = !!to && isSameDay(day, to);
+          const selected = isFrom || isTo;
+          const isToday = isSameDay(day, today);
+          const between = hasBand && day > from! && day < hi!;
+          const isHi = hasBand && isSameDay(day, hi!);
+          const price = ok && getPrice ? getPrice(day) : null;
+
+          // The band behind the cell: a full strip between the ends, a half where an end sits.
+          let band = "";
+          if (between) {
+            band = cn(
+              "inset-x-[-2px]",
+              (col === 0 || day.getDate() === 1) && "rounded-l-full",
+              (col === 6 || day.getDate() === lastDate) && "rounded-r-full",
+            );
+          } else if (hasBand && isFrom) {
+            band = "left-0 right-[-2px] rounded-l-full";
+          } else if (isHi) {
+            band = "left-[-2px] right-0 rounded-r-full";
+          }
+
+          return (
+            <div
+              key={key}
+              ref={(el) => {
+                startPill.register(key)(el);
+                endPill.register(key)(el);
+              }}
+              className={cn("relative m-0.5", priced ? "h-10 sm:h-11" : "aspect-square")}
+            >
+              {band && (
+                <span
+                  aria-hidden
+                  className={cn(
+                    "ui-drp-fade pointer-events-none absolute inset-y-0",
+                    ghost ? "bg-primary/[0.07]" : "bg-primary/10",
+                    band,
+                  )}
+                />
+              )}
+              <button
+                type="button"
+                data-day={key}
+                data-pill={ok ? "" : undefined}
+                tabIndex={key === tabKey ? 0 : -1}
+                aria-label={price != null ? `${fmt.full.format(day)}, ${price}` : fmt.full.format(day)}
+                aria-pressed={selected}
+                aria-disabled={!ok}
+                aria-current={isToday ? "date" : undefined}
+                onClick={() => onPick(day)}
+                onFocus={() => {
+                  onFocusDay(day);
+                  onHover(day);
+                }}
+                onPointerEnter={(e) => e.pointerType === "mouse" && ok && onHover(day)}
+                className={cn(
+                  "relative z-10 flex size-full cursor-pointer flex-col items-center justify-center rounded-full text-xs tabular-nums sm:text-sm",
+                  "transition-[color,transform] duration-500 active:scale-[0.98]",
+                  SOFT,
+                  FOCUS,
+                  selected ? "font-semibold text-primary-foreground" : "font-medium text-foreground",
+                  !ok && "cursor-not-allowed text-muted-foreground opacity-45 line-through decoration-[0.5px]",
+                )}
+              >
+                <span className="leading-none">{day.getDate()}</span>
+                {price != null && (
                   <span
                     className={cn(
-                      "text-[10px] font-semibold leading-tight mt-0.5 tracking-tight",
-                      isStart || isEnd
-                        ? "text-primary-foreground/90 font-semibold"
-                        : "text-muted-foreground",
+                      "mt-0.5 text-[9px] font-normal leading-none transition-colors duration-500 sm:text-[10px]",
+                      selected ? "text-primary-foreground/80" : "text-muted-foreground",
                     )}
                   >
                     {price}
                   </span>
                 )}
+                {isToday && (
+                  <span
+                    aria-hidden
+                    className={cn(
+                      "absolute bottom-[14%] size-1 rounded-full transition-colors duration-500",
+                      selected ? "bg-primary-foreground" : "bg-primary",
+                    )}
+                  />
+                )}
               </button>
             </div>
           );
         })}
-      </section>
-    </div>
-  );
-
-  const timeEnds = [
-    {
-      key: "from",
-      label: "Start",
-      date: selectingFrom,
-      min: fromMinTime,
-      onChange: handleFromTime,
-    },
-    {
-      key: "to",
-      label: "End",
-      date: selectingTo,
-      min: toMinTime,
-      onChange: handleToTime,
-    },
-  ] as const;
-
-  /** One Start / End column: label, chosen time, and the picker or a hint. */
-  const renderTimeColumn = (end: (typeof timeEnds)[number]) => (
-    <div className="flex flex-col gap-2 min-w-0">
-      <div className="flex items-center justify-between">
-        <span className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-          <Clock className="size-3.5" /> {end.label}
-        </span>
-        <span
-          className={cn(
-            "text-xs font-semibold tabular-nums",
-            end.date ? theme.text : "text-muted-foreground",
-          )}
-        >
-          {end.date ? formatTime(end.date, timeFormat) : "--:--"}
-        </span>
       </div>
-      <WaitSwap
-        swapKey={end.date ? "picker" : "hint"}
-        instant={reduceMotion}
-        classNames={{
-          hint: "h-28 rounded-xl border border-dashed border-border/80 flex flex-col items-center justify-center gap-1.5 px-3 text-center",
-        }}
-      >
-        {end.date ? (
-          <TimePicker
-            value={end.date}
-            onChange={end.onChange}
-            format={timeFormat}
-            minuteStep={minuteStep}
-            minTime={end.min}
-            maxTime={null}
-            color={color}
-            disabled={disabled}
-            className="h-28"
-          />
-        ) : (
-          <>
-            <CalendarDays className="size-4 text-muted-foreground/70" />
-            <span className="text-[11px] font-medium leading-snug text-muted-foreground">
-              Pick an end day on the calendar
-            </span>
-          </>
-        )}
-      </WaitSwap>
     </div>
   );
+}
 
-  /** The two columns, stacked in the rail or side by side under the calendar. */
-  const timeColumns = (stacked: boolean) => (
-    // Each column comes in after the rail has started to unfold (see STYLES).
-    <div
-      data-side={stacked || undefined}
-      className={cn(
-        "range-picker-cols grid gap-4",
-        stacked ? "grid-cols-1" : "grid-cols-1 sm:grid-cols-2",
-      )}
-    >
-      {timeEnds.map((end, i) => (
-        <div key={end.key} style={{ "--range-picker-i": i } as React.CSSProperties}>
-          {renderTimeColumn(end)}
-        </div>
-      ))}
-    </div>
-  );
+// ==========================================
+// Presets: a column on wider screens, a scrolling row on a phone. One pill
+// glides to the preset that matches the range, a fainter one follows the pointer.
+// ==========================================
+
+function PresetRail({
+  presets,
+  value,
+  min,
+  max,
+  onApply,
+}: {
+  presets: DateRangePreset[];
+  value: DateRange;
+  min?: Date;
+  max?: Date;
+  onApply: (preset: DateRangePreset) => void;
+}) {
+  const hover = useHoverPill<HTMLDivElement>();
+  const ranges = presets.map((p) => p.range());
+  const activeIndex = ranges.findIndex((r) => sameRange(r, value));
+  const pill = useActivePill(activeIndex >= 0 ? String(activeIndex) : null, "presets");
 
   return (
-    <div ref={frameRef} className={frameClass}>
-      <article
-        style={{
-          maxWidth: isDual
-            ? DUAL_WIDTH
-            : sideTimes && railOpen
-              ? CALENDAR_WITH_RAIL_WIDTH
-              : CALENDAR_WIDTH,
-          transition: reduceMotion ? "none" : unfoldOn("max-width"),
-        }}
-        className={cn(
-          "w-full rounded-2xl bg-card border border-border/80 p-5 flex flex-col gap-4 text-foreground select-none overflow-hidden shadow-none mx-auto my-auto",
-          disabled && "opacity-60 pointer-events-none",
-          className,
-        )}
-      >
-        <style>{STYLES}</style>
-        {/* Calendar + time rail: the rail unfolds to the RIGHT of a single month
-          when there is room, and DOWN from under the calendar otherwise. */}
-        <div className={cn("w-full flex", sideTimes ? "flex-row" : "flex-col")}>
-          {/* Calendars Grid Area */}
-          <div
-            className={cn(
-              "w-full flex flex-col gap-6 min-w-0",
-              isDual && "sm:flex-row sm:gap-8",
-            )}
-          >
-            {/* Left Calendar (Month 1) */}
-            {renderSingleMonthGrid(year1, month1, days1, true, !isDual)}
-
-            {/* Right Calendar (Month 2 - Dual Variant Only) */}
-            {isDual && (
-              <div className="border-t border-border/60 pt-6 sm:border-t-0 sm:pt-0 sm:border-l sm:pl-8 flex-1">
-                {renderSingleMonthGrid(year2, month2, days2, false, true)}
-              </div>
-            )}
-          </div>
-
-          {/* Start / End time rail */}
-          <Fold
-            show={railOpen && sideTimes}
-            axis="x"
-            size={SIDE_RAIL_WIDTH}
-            instant={reduceMotion}
-            className="shrink-0 overflow-hidden"
-          >
-            {/* Fixed-width column so the lists are never squeezed mid-unfold. */}
-            <div className="w-44 ml-6 pl-5 border-l border-border/60 h-full">
-              {timeColumns(true)}
-            </div>
-          </Fold>
-          <Fold show={railOpen && !sideTimes} axis="y" instant={reduceMotion} className="overflow-hidden">
-            <div className="pt-4 mt-6 border-t border-border/60">
-              {timeColumns(false)}
-            </div>
-          </Fold>
-        </div>
-
-        {/* Bottom Footer Status Bar */}
-        <footer className="flex items-center justify-between pt-3 mt-1 border-t border-border/60">
-          <div className="text-[11px] font-medium text-muted-foreground truncate max-w-[280px]">
-            {selectingFrom &&
-            selectingTo &&
-            (showTime || !isSameDay(selectingFrom, selectingTo)) ? (
-              <span className="flex items-center gap-1.5">
-                <span className={cn("size-2 rounded-full", theme.bg)} />
-                <strong className="text-foreground">
-                  {formatStamp(selectingFrom)}
-                </strong>{" "}
-                –{" "}
-                <strong className="text-foreground">
-                  {formatStamp(selectingTo)}
-                </strong>
-              </span>
-            ) : selectingFrom ? (
-              <span className="flex items-center gap-1.5">
-                <span className={cn("size-2 rounded-full", theme.bg)} />
-                <strong className="text-foreground">
-                  {formatStamp(selectingFrom)}
-                </strong>
-                {showTime && <span>– choose an end day</span>}
-              </span>
-            ) : (
-              <span>
-                {showTime ? "Choose a start day" : "Select date range"}
-              </span>
-            )}
-          </div>
-
-          {(selectingFrom || selectingTo) && (
+    <div
+      aria-label="Quick ranges"
+      role="group"
+      className="[overflow-x:auto] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:[overflow-x:visible]"
+    >
+      <div {...hover.containerProps} className="relative flex gap-1 sm:flex-col">
+        <span ref={hover.pillRef} aria-hidden className={HOVER_PILL} />
+        <ActivePill box={pill.box} className={cn("bg-card", PILL_SHADOW)} />
+        {presets.map((preset, i) => {
+          const r = ranges[i];
+          const ok = !!r.from && !!r.to && (!min || r.from >= min) && (!max || r.to <= max);
+          const active = i === activeIndex;
+          return (
             <button
+              key={preset.label}
+              ref={pill.register(String(i))}
               type="button"
-              onClick={resetRange}
-              className="flex items-center gap-1 px-2.5 py-1 rounded-lg border border-border/80 text-[11px] font-semibold text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+              data-pill={ok ? "" : undefined}
+              aria-pressed={active}
+              aria-disabled={!ok}
+              onClick={() => ok && onApply(preset)}
+              className={cn(
+                "relative z-10 shrink-0 cursor-pointer whitespace-nowrap rounded-full px-3 py-1.5 text-left text-xs font-medium sm:text-sm",
+                "transition-[color,transform] duration-500 active:scale-[0.98]",
+                SOFT,
+                FOCUS,
+                active ? "text-foreground" : "text-muted-foreground hover:text-foreground",
+                !ok && "cursor-not-allowed opacity-45 hover:text-muted-foreground",
+              )}
             >
-              <RotateCcw className="size-3" />
-              {showTime ? "Clear" : "Reset"}
+              {preset.label}
             </button>
-          )}
-        </footer>
-      </article>
+          );
+        })}
+      </div>
     </div>
   );
 }

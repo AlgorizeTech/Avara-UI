@@ -1,14 +1,14 @@
 ---
 title: "Shadcn Mobile Mockups"
-description: "Eight phone mockups that show your images or autoplaying video in hardware frames, with one shared API. Free shadcn/ui component for React and Tailwind CSS."
+description: "Twelve device mockups, from the iPhone 18 Pro Max to an Android tablet, with ready-made app screens to put inside them. Free shadcn/ui Mobile Mockups component."
 url: https://avaraui.com/docs/nextjs/mobile-mockup
 ---
 
 # Shadcn Mobile Mockups
 
-Eight phone mockups that show your images or autoplaying video in hardware frames, with one shared API.
+Twelve device mockups, from the iPhone 18 Pro Max to an Android tablet, with ready-made app screens to put inside them.
 
-Each device is its own exported component that wraps whatever you put inside it — a screenshot, a video or a live React tree. Every frame is plain CSS with no bezel images, so it stays crisp at any zoom. The screens below run this site's own hero section as live children.
+Each device is its own exported component that wraps whatever you put inside it: a screenshot, a looping video, a live React tree or one of the shipped screens (`WalletScreen`, `HealthScreen`, `DashboardScreen`). Frames are plain CSS lit by a soft shadow, with no bezel images, so they stay crisp at any zoom.
 
 ## Installation
 
@@ -25,238 +25,206 @@ npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
 npx shadcn@latest add @avara-ui/mobile-mockup
 ```
 
-## iPhone 16 Pro
+## iPhone
 
-The modern flagship frame — sleek uniform bezel, flush seamless perimeter, and centered Dynamic Island. Running this site's hero section as live children.
+Six iPhones from the 18 Pro Max back to the iPhone 5. Pick a model from the dropdown; the app screen blurs in as it changes.
 
-- Pass `children` to embed a real, interactive screen; `src` and `videoSrc` swap in a screenshot or a looping video instead.
+- Pass `children` to embed a live screen; `src` and `videoSrc` swap in a screenshot or a looping video instead.
 
 ```tsx
-import { Iphone16ProMockup } from "@/components/custom/blocks/MobileMockupBlock";
+import { useEffect, useRef, useState } from "react";
+import {
+  Iphone12ProMaxMockup,
+  Iphone14ProMaxMockup,
+  Iphone16ProMockup,
+  Iphone17ProMaxMockup,
+  Iphone18ProMaxMockup,
+  Iphone5Mockup,
+} from "@/components/custom/blocks/MobileMockupBlock";
+import { MockupPicker } from "@/components/custom/ui/mockup-picker";
+import { WalletScreen } from "@/components/custom/ui/mockup-screens";
 
-/**
- * Your marketing hero, sized for a phone screen.
- *
- * Give an embedded screen a fixed type scale rather than Tailwind's responsive
- * prefixes: those key off the viewport, so a `sm:` class still fires inside a
- * 300px-wide frame on a desktop and blows the layout out.
- */
-function HeroScreen() {
+const MODELS = [
+  { id: "iphone-18-pro-max", name: "iPhone 18 Pro Max", note: "Slim Dynamic Island and Camera Control", Device: Iphone18ProMaxMockup, Screen: WalletScreen },
+  { id: "iphone-17-pro-max", name: "iPhone 17 Pro Max", note: "Near-uniform bezel and a compact island", Device: Iphone17ProMaxMockup, Screen: WalletScreen },
+  { id: "iphone-16-pro", name: "iPhone 16 Pro", note: "Uniform bezel and a flush perimeter", Device: Iphone16ProMockup, Screen: WalletScreen },
+  { id: "iphone-14-pro-max", name: "iPhone 14 Pro Max", note: "Wider island and a chunkier bezel", Device: Iphone14ProMaxMockup, Screen: WalletScreen },
+  { id: "iphone-12-pro-max", name: "iPhone 12 Pro Max", note: "Flat edges and a notch", Device: Iphone12ProMaxMockup, Screen: WalletScreen },
+  { id: "iphone-5", name: "iPhone 5", note: "Home button and a 16:9 screen", Device: Iphone5Mockup, Screen: WalletScreen },
+];
+
+export default function IphoneGallery() {
+  const [value, setValue] = useState(MODELS[0].id);
+  const model = MODELS.find((m) => m.id === value) ?? MODELS[0];
+  const deviceRef = useRef<HTMLDivElement>(null);
+
+  // The new device blurs in from 14px below.
+  useEffect(() => {
+    const el = deviceRef.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const animation = el.animate(
+      [
+        { opacity: 0, transform: "translateY(14px)", filter: "blur(10px)" },
+        { opacity: 1, transform: "translateY(0)", filter: "blur(0px)" },
+      ],
+      { duration: 500, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "backwards" },
+    );
+    return () => animation.cancel();
+  }, [value]);
+
   return (
-    <div className="w-full h-full flex flex-col items-center justify-center gap-2.5 px-4 text-center bg-background">
-      <span className="px-2.5 py-1 rounded-full bg-primary/10 border border-primary/30 text-[9px] font-semibold text-primary">
-        Next-Gen React Components
-      </span>
-      <h1 className="text-[19px] font-bold tracking-tight leading-tight text-foreground">
-        Build <span className="text-primary">Interactive</span> Interfaces
-      </h1>
-      <p className="text-[10px] leading-snug text-muted-foreground">
-        A meticulous library of React components and interactive blocks.
-      </p>
-      <button className="w-full max-w-[230px] h-9 rounded-xl bg-primary text-primary-foreground text-[10px] font-semibold">
-        Browse Components
-      </button>
+    <div className="relative w-full">
+      <MockupPicker
+        className="absolute right-4 top-4 sm:right-6 sm:top-6"
+        value={value}
+        onChange={setValue}
+        options={MODELS.map((m) => ({ value: m.id, label: m.name, note: m.note }))}
+      />
+      <div className="mx-auto w-full max-w-xl p-4 pt-24 sm:p-6 sm:pt-24 md:p-8 md:pt-24">
+        <div className="flex justify-center min-h-[740px]">
+          <div ref={deviceRef}>
+            <model.Device>
+              <model.Screen />
+            </model.Device>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
-
-export default function AppShowcase() {
-  return (
-    <Iphone16ProMockup>
-      <HeroScreen />
-    </Iphone16ProMockup>
-  );
-}
 ```
 
-## iPhone 17 Pro Max
+## Android
 
-The flagship frame — near-uniform bezel, a compact Dynamic Island and the flush Camera Control. Running this site's hero section as live children.
-
-- Pass `children` to embed a real, interactive screen; `src` and `videoSrc` swap in a screenshot or a looping video instead.
-
-```tsx
-import { Iphone17ProMaxMockup } from "@/components/custom/blocks/MobileMockupBlock";
-
-/**
- * Your marketing hero, sized for a phone screen.
- *
- * Give an embedded screen a fixed type scale rather than Tailwind's responsive
- * prefixes: those key off the viewport, so a `sm:` class still fires inside a
- * 300px-wide frame on a desktop and blows the layout out.
- */
-function HeroScreen() {
-  return (
-    <div className="w-full h-full flex flex-col items-center justify-center gap-2.5 px-4 text-center bg-background">
-      <span className="px-2.5 py-1 rounded-full bg-primary/10 border border-primary/30 text-[9px] font-semibold text-primary">
-        Next-Gen React Components
-      </span>
-      <h1 className="text-[19px] font-bold tracking-tight leading-tight text-foreground">
-        Build <span className="text-primary">Interactive</span> Interfaces
-      </h1>
-      <p className="text-[10px] leading-snug text-muted-foreground">
-        A meticulous library of React components and interactive blocks.
-      </p>
-      <button className="w-full max-w-[230px] h-9 rounded-xl bg-primary text-primary-foreground text-[10px] font-semibold">
-        Browse Components
-      </button>
-    </div>
-  );
-}
-
-export default function AppShowcase() {
-  return (
-    <Iphone17ProMaxMockup>
-      <HeroScreen />
-    </Iphone17ProMaxMockup>
-  );
-}
-```
-
-## iPhone 14 Pro Max
-
-A wider Dynamic Island and a chunkier bezel than the 17.
-
-- `videoSrc` suits this frame well — the bezel is slim enough not to distract from motion.
-
-```tsx
-import { Iphone14ProMaxMockup } from "@/components/custom/blocks/MobileMockupBlock";
-
-// Autoplaying video works just as well as a live React tree.
-export default function Iphone14Showcase() {
-  return (
-    <Iphone14ProMaxMockup>
-      <video autoPlay muted loop playsInline className="w-full h-full object-cover">
-        <source src="https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4" />
-      </video>
-    </Iphone14ProMaxMockup>
-  );
-}
-```
-
-## iPhone 12 Pro Max
-
-Flat edges and a notch, at a 19.5:9 aspect ratio.
-
-- `src` should match that ratio or the screenshot will letterbox inside the frame.
-
-```tsx
-import { Iphone12ProMaxMockup } from "@/components/custom/blocks/MobileMockupBlock";
-
-export default function Iphone12Showcase() {
-  return (
-    <Iphone12ProMaxMockup>
-      <img src="https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516348/dashboard_light-1790516355268.png" alt="" className="w-full h-full object-cover" />
-    </Iphone12ProMaxMockup>
-  );
-}
-```
-
-## iPhone 5
-
-The retro frame — thick bezels, a home button and a 16:9 screen.
-
-- `src` fills the screen with an image; `videoSrc` auto-plays a muted, looping video instead.
-
-```tsx
-import { Iphone5Mockup } from "@/components/custom/blocks/MobileMockupBlock";
-
-// The shortest screen in the set — keep embedded hero copy to a couple of lines.
-export default function Iphone5Showcase() {
-  return (
-    <Iphone5Mockup>
-      <img
-        src="https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516348/dashboard_light-1790516355268.png"
-        alt="Light Dashboard"
-        className="dark:hidden w-full h-full object-cover"
-      />
-      <img
-        src="https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516348/dashboard_dark-1790516355267.png"
-        alt="Dark Dashboard"
-        className="hidden dark:block w-full h-full object-cover"
-      />
-    </Iphone5Mockup>
-  );
-}
-```
-
-## Samsung S24 Ultra
-
-Squared-off corners and a centred punch-hole camera.
+Galaxy S26 Ultra, Galaxy S24 Ultra, Pixel 10 and Pixel 8, with squared or heavily rounded corners and a punch-hole camera.
 
 - `className` sizes the outer wrapper, which is how you scale the whole mockup.
 
 ```tsx
-import { SamsungS24UltraMockup } from "@/components/custom/blocks/MobileMockupBlock";
+import { useEffect, useRef, useState } from "react";
+import {
+  GooglePixel10Mockup,
+  GooglePixel8Mockup,
+  SamsungS24UltraMockup,
+  SamsungS26UltraMockup,
+} from "@/components/custom/blocks/MobileMockupBlock";
+import { MockupPicker } from "@/components/custom/ui/mockup-picker";
+import { HealthScreen } from "@/components/custom/ui/mockup-screens";
 
-export default function SamsungShowcase() {
+const MODELS = [
+  { id: "galaxy-s26-ultra", name: "Galaxy S26 Ultra", note: "Slim bezel and a punch-hole camera", Device: SamsungS26UltraMockup, Screen: HealthScreen },
+  { id: "galaxy-s24-ultra", name: "Galaxy S24 Ultra", note: "Squared-off corners", Device: SamsungS24UltraMockup, Screen: HealthScreen },
+  { id: "pixel-10", name: "Pixel 10", note: "Rounded corners and a centred camera", Device: GooglePixel10Mockup, Screen: HealthScreen },
+  { id: "pixel-8", name: "Pixel 8", note: "Heavily rounded corners, 20:9", Device: GooglePixel8Mockup, Screen: HealthScreen },
+];
+
+export default function AndroidGallery() {
+  const [value, setValue] = useState(MODELS[0].id);
+  const model = MODELS.find((m) => m.id === value) ?? MODELS[0];
+  const deviceRef = useRef<HTMLDivElement>(null);
+
+  // The new device blurs in from 14px below.
+  useEffect(() => {
+    const el = deviceRef.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const animation = el.animate(
+      [
+        { opacity: 0, transform: "translateY(14px)", filter: "blur(10px)" },
+        { opacity: 1, transform: "translateY(0)", filter: "blur(0px)" },
+      ],
+      { duration: 500, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "backwards" },
+    );
+    return () => animation.cancel();
+  }, [value]);
+
   return (
-    <SamsungS24UltraMockup>
-      <img src="https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516348/dashboard_light-1790516355268.png" alt="" className="w-full h-full object-cover" />
-    </SamsungS24UltraMockup>
-  );
-}
-```
-
-## Google Pixel 8
-
-Heavily rounded corners and a 20:9 screen.
-
-- `src` is cropped by those corner radii, so keep anything important away from the edges.
-
-```tsx
-import { GooglePixel8Mockup } from "@/components/custom/blocks/MobileMockupBlock";
-
-export default function Pixel8Showcase() {
-  return (
-    <GooglePixel8Mockup>
-      <img src="https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516348/dashboard_light-1790516355268.png" alt="" className="w-full h-full object-cover" />
-    </GooglePixel8Mockup>
-  );
-}
-```
-
-## Google Pixel 10
-
-- Pass `children` instead of `src` to embed a live, scrollable app rather than a screenshot.
-
-```tsx
-import { GooglePixel10Mockup } from "@/components/custom/blocks/MobileMockupBlock";
-
-// Any React tree works inside the frame — swap this for your own screen.
-function YourApp() {
-  return (
-    <div className="min-h-full bg-background p-5 space-y-3">
-      <h1 className="text-lg font-semibold text-foreground">Today</h1>
-      {["Stand-up at 9:30", "Design review", "Ship the release"].map((task) => (
-        <div
-          key={task}
-          className="rounded-xl border border-border p-3 text-sm text-muted-foreground"
-        >
-          {task}
+    <div className="relative w-full">
+      <MockupPicker
+        className="absolute right-4 top-4 sm:right-6 sm:top-6"
+        value={value}
+        onChange={setValue}
+        options={MODELS.map((m) => ({ value: m.id, label: m.name, note: m.note }))}
+      />
+      <div className="mx-auto w-full max-w-xl p-4 pt-24 sm:p-6 sm:pt-24 md:p-8 md:pt-24">
+        <div className="flex justify-center min-h-[740px]">
+          <div ref={deviceRef}>
+            <model.Device>
+              <model.Screen />
+            </model.Device>
+          </div>
         </div>
-      ))}
+      </div>
     </div>
   );
 }
+```
 
-// Interactive children scroll if you give the wrapper overflow-y-auto.
-export default function Pixel10Showcase() {
+## Tablet
+
+An iPad Pro and an Android tablet, with a dashboard screen built for the wider frame.
+
+- `src` fills the screen with an image; keep it close to the frame's aspect ratio so it is not cropped.
+
+```tsx
+import { useEffect, useRef, useState } from "react";
+import {
+  AndroidTabletMockup,
+  IpadProMockup,
+} from "@/components/custom/blocks/MobileMockupBlock";
+import { MockupPicker } from "@/components/custom/ui/mockup-picker";
+import { DashboardScreen } from "@/components/custom/ui/mockup-screens";
+
+const MODELS = [
+  { id: "ipad-pro", name: "iPad Pro", note: "Even bezel and a top camera", Device: IpadProMockup, Screen: DashboardScreen },
+  { id: "android-tablet", name: "Android tablet", note: "Rounded body and a punch-hole camera", Device: AndroidTabletMockup, Screen: DashboardScreen },
+];
+
+export default function TabletGallery() {
+  const [value, setValue] = useState(MODELS[0].id);
+  const model = MODELS.find((m) => m.id === value) ?? MODELS[0];
+  const deviceRef = useRef<HTMLDivElement>(null);
+
+  // The new device blurs in from 14px below.
+  useEffect(() => {
+    const el = deviceRef.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const animation = el.animate(
+      [
+        { opacity: 0, transform: "translateY(14px)", filter: "blur(10px)" },
+        { opacity: 1, transform: "translateY(0)", filter: "blur(0px)" },
+      ],
+      { duration: 500, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "backwards" },
+    );
+    return () => animation.cancel();
+  }, [value]);
+
   return (
-    <GooglePixel10Mockup>
-      <div className="w-full h-full overflow-y-auto">
-        <YourApp />
+    <div className="relative w-full">
+      <MockupPicker
+        className="absolute right-4 top-4 sm:right-6 sm:top-6"
+        value={value}
+        onChange={setValue}
+        options={MODELS.map((m) => ({ value: m.id, label: m.name, note: m.note }))}
+      />
+      <div className="mx-auto w-full max-w-xl p-4 pt-24 sm:p-6 sm:pt-24 md:p-8 md:pt-24">
+        <div className="flex justify-center min-h-[660px]">
+          <div ref={deviceRef}>
+            <model.Device>
+              <model.Screen />
+            </model.Device>
+          </div>
+        </div>
       </div>
-    </GooglePixel10Mockup>
+    </div>
   );
 }
 ```
 
 ## About Shadcn Mobile Mockups
 
-**What it is.** **Shadcn Mobile Mockups** is a suite of eight CSS-only smartphone frames (`Iphone16ProMockup`, `Iphone17ProMaxMockup`, `Iphone14ProMaxMockup`, `Iphone12ProMaxMockup`, `Iphone5Mockup`, `SamsungS24UltraMockup`, `GooglePixel8Mockup` and `GooglePixel10Mockup`) that render images, looping videos, or live React children.
+**What it is.** **Shadcn Mobile Mockups** is a suite of twelve CSS-only device frames (`Iphone16ProMockup`, `Iphone17ProMaxMockup`, `Iphone14ProMaxMockup`, `Iphone12ProMaxMockup`, `Iphone5Mockup`, `SamsungS24UltraMockup`, `GooglePixel8Mockup`, `GooglePixel10Mockup`, `Iphone18ProMaxMockup`, `SamsungS26UltraMockup`, `IpadProMockup` and `AndroidTabletMockup`) that render images, looping videos, or live React children, plus three ready-made screens.
 
-**How it is built.** Each frame is a `forwardRef` component built from styled `div` elements at a fixed pixel size, so there are no bezel images and no npm dependency. Frame borders and rings come from theme tokens such as `border-border` and `ring-muted`, and the screen background is `bg-background`. Screens fill with `object-cover`.
+**How it is built.** Each frame is a `forwardRef` component built from styled `div` elements at a fixed pixel size, driven by one spec table (size, corner radius, rim, bezel, buttons, camera cut-out), so there are no bezel images. The screens use the animated icon set and blur in top to bottom. The body is lit by a soft shadow and a tonal step rather than a stroke, and the screen background is `bg-background`. The screens skip their motion under `prefers-reduced-motion`.
 
 **When to use it.** Use it for mobile app landing pages, interactive UI demos, app store feature sections, and responsive preview cards.
 
@@ -274,7 +242,7 @@ export default function Pixel10Showcase() {
 
 **Agent notes**
 
-- All eight are named exports from `@/components/custom/blocks/MobileMockupBlock` and share one `MockupProps` type: `children`, `src`, `videoSrc`, `className`, plus any `div` attribute.
+- All twelve frames are named exports from `@/components/custom/blocks/MobileMockupBlock`; `WalletScreen`, `HealthScreen` and `DashboardScreen` come from `@/components/custom/ui/mockup-screens` and fill any frame. The frames share one `MockupProps` type: `children`, `src`, `videoSrc`, `className`, plus any `div` attribute.
 - Pass `src` for a static screenshot, `videoSrc` for a muted looping video, or `children` for a live interactive React tree. If more than one is set, `videoSrc` wins, then `src`, and `children` is ignored.
 - Images and videos use `object-cover`, so a screenshot with a different aspect ratio is cropped to fill the screen, not letterboxed.
 - Give embedded React `children` fixed type sizes and `overflow-y-auto` if scrollable, since Tailwind viewport breakpoints key off the browser window rather than the frame.
@@ -288,6 +256,8 @@ export default function Pixel10Showcase() {
 | `src` | `string` | Image URL that fills the screen with `object-cover`. Rendered with `alt="Mockup"`. Ignored when `videoSrc` is set. |
 | `videoSrc` | `string` | Video URL that auto-plays inside the screen, muted, looping and inline, with no controls. Takes priority over `src` and `children`. |
 | `className` | `string` | Additional CSS classes for the outer wrapper, which has a fixed pixel width and height. Other `div` attributes are passed to it too. |
+
+The three screens take only an optional `className`.
 
 ## Works with other components
 
@@ -317,7 +287,7 @@ The `src` prop always renders `alt="Mockup"`, and there is no `alt` prop. When t
 
 ## Does the mobile mockup work outside Next.js?
 
-Yes. The file has no `next/*` imports and no npm dependency beyond the `cn` helper from `@/lib/utils`. Each frame is a `forwardRef` `div`, so it works in Vite or any React app. Frame borders and rings use theme tokens such as `border-border` and `ring-muted`, so they follow your theme without extra props.
+Yes. The file has no `next/*` imports and no npm dependency beyond the `cn` helper from `@/lib/utils`. Each frame is a `forwardRef` `div`, so it works in Vite or any React app.
 
 ---
 

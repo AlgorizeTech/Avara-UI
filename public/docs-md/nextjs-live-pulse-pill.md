@@ -23,89 +23,9 @@ npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
 npx shadcn@latest add @avara-ui/live-pulse-pill
 ```
 
-## Default
-
-A white pill with a soundwave chip, overlapping faces and a +N disc. Click it and the roster grows out of the pill.
-
-- `participants=PARTICIPANTS` the people shown in the pill and the roster.
-
-```tsx
-"use client";
-
-import {
-  LivePulsePill,
-  type LiveParticipant,
-} from "@/components/custom/blocks/LivePulsePillBlock";
-
-const PARTICIPANTS: LiveParticipant[] = [
-  {
-    id: "p1",
-    name: "David",
-    avatar:
-      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_240,h_240,c_fill/v1790150480/photo-1507003211169-0a1dd7228f2d-1790150482276.jpg",
-  },
-  {
-    id: "p2",
-    name: "Kira",
-    avatar:
-      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_240,h_240,c_fill/v1790158813/photo-1494790108377-be9c29b29330-1790158812212.jpg",
-  },
-  {
-    id: "p3",
-    name: "Marina",
-    avatar:
-      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_240,h_240,c_fill/v1790150483/photo-1534528741775-53994a69daeb-1790150482280.jpg",
-  },
-  {
-    id: "p4",
-    name: "Razvan",
-    avatar:
-      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_240,h_240,c_fill/v1790145139/pexels-photo-3775534-1790145143488.jpg",
-  },
-  {
-    id: "p5",
-    name: "Ana",
-    avatar:
-      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_240,h_240,c_fill/v1790145139/pexels-photo-1036623-1790145143487.jpg",
-    isSpeaking: true,
-  },
-  {
-    id: "p6",
-    name: "Daniel",
-    avatar:
-      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_240,h_240,c_fill/v1790158814/photo-1539571696357-5a69c17a67c6-1790158812214.jpg",
-  },
-  {
-    id: "p7",
-    name: "Afshin",
-    avatar:
-      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_240,h_240,c_fill/v1790150482/photo-1530595467537-0b5996c41f2d-1790150482280.jpg",
-  },
-  {
-    id: "p8",
-    name: "Lina",
-    avatar:
-      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_240,h_240,c_fill/v1790150481/photo-1517841905240-472988babdf9-1790150482277.jpg",
-  },
-];
-
-export default function LivePulsePillDemo() {
-  return (
-    <LivePulsePill
-      variant="default"
-      participants={PARTICIPANTS}
-      title="Live Session"
-      actionLabel="Join Now"
-      count="+4"
-      onJoin={() => alert("Joined session!")}
-    />
-  );
-}
-```
-
 ## Pulse
 
-The same pill with a soft ring that breathes outward to say the session is live.
+Uses the theme colour for the chip and the +N disc, with a soft ring that breathes outward to say the session is live.
 
 - `variant="pulse"` adds the low-opacity ring.
 
@@ -185,9 +105,9 @@ export default function LivePulsePillDemo() {
 
 ## Solid
 
-Monochrome: white in light mode, dark in dark mode, with an inverted chip and a +N with chevron.
+The default. Monochrome: white in light mode, dark in dark mode, with an inverted chip and a +N with chevron. Click it and the roster grows out of the pill.
 
-- `variant="solid"` uses the foreground colour for the chip instead of the theme colour.
+- `participants=PARTICIPANTS` the people shown in the pill and the roster.
 
 ```tsx
 "use client";
@@ -285,14 +205,14 @@ export default function LivePulsePillDemo() {
 - Named exports from `@/components/custom/blocks/LivePulsePillBlock`: `LivePulsePill` and the `LiveParticipant` type (`id`, `name`, `avatar`, optional `isSpeaking`).
 - `isSpeaking` only sets which participant is highlighted first. The highlight then moves to the next participant every 3 seconds, and clicking an avatar in the modal selects it. Real speaker state is not wired in.
 - `onJoin` fires about 1.9 seconds after the Join click, once a built-in spinner and "Joined" state have played. The pill then adds a "You" avatar and shows `+5`.
-- `variant` is `default`, `pulse` (soft breathing ring) or `solid` (white in light mode, dark in dark mode). Ask the user which look they want.
+- `variant` is `solid` (default: white in light mode, dark in dark mode) or `pulse` (theme colour with a soft breathing ring). Ask the user which look they want.
 - Pass `open` with `onOpenChange` to control the modal, and `isJoined` to control the joined state.
 
 ## Props Reference
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `variant` | `"default" \| "pulse" \| "solid"` | `"default"` | `pulse` adds a soft breathing ring, `solid` is the monochrome pill with a chevron. |
+| `variant` | `"pulse" \| "solid"` | `"solid"` | `pulse` adds a soft breathing ring, `solid` is the monochrome pill with a chevron. |
 | `participants` | `LiveParticipant[]` | `DEFAULT_LIVE_PARTICIPANTS` | Array of participants to display. The first 4 appear in the pill's overlapping avatar stack, and all of them appear in the modal grid. |
 | `count` | `number \| string` | `"+" + (participants.length - 4)`, or `"+4"` with 4 or fewer | The trailing badge on the right side of the pill. A number is shown with a "+" prefix and a string as given. After the user joins it shows "+5" regardless. |
 | `title` | `string` | `"Live Session"` | The header title shown inside the pop-up modal dialog. |

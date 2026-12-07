@@ -48,7 +48,7 @@ const sampleFleetData: Vehicle[] = [
 ];
 
 export default function FleetDemo({
-  variant = "modern",
+  variant = "maplibre",
   color = "primary",
 }: {
   variant?: FleetVariant;

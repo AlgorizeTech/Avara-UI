@@ -1,19 +1,37 @@
 "use client";
 
+import {
+  MapIcon,
+  MapPinIcon,
+  MenuIcon,
+  MinusIcon,
+  Navigation2Icon,
+  PlusIcon,
+  SearchIcon,
+  TruckIcon,
+} from "@/components/custom/ui/animated-icons";
+import {
+  Dot,
+  MapCanvas,
+  MapControls,
+  MapMarker,
+  resolveAccent,
+  useMapCamera,
+} from "@/components/custom/ui/map-kit";
+import { useHoverPill } from "@/lib/animate";
 import { cn } from "@/lib/utils";
 import type * as LeafletNS from "leaflet";
 import "leaflet/dist/leaflet.css";
 import {
-  Map as MapIcon,
-  MapPin,
-  Menu,
-  Minus,
-  Navigation2,
-  Plus,
-  Search,
-  Truck,
-} from "lucide-react";
-import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type CSSProperties,
+  type KeyboardEvent,
+} from "react";
 import { useMap } from "react-leaflet";
 
 // `useMap` is a hook and is safe to import statically -- react-leaflet's module body does
@@ -29,7 +47,7 @@ type ReactLeaflet = typeof import("react-leaflet");
 // ==========================================
 // TYPES & INTERFACES
 // ==========================================
-export type FleetVariant = "default" | "minimal" | "modern";
+export type FleetVariant = "maplibre" | "default" | "minimal";
 export type FleetColor = "indigo" | "rose" | "emerald" | "zinc" | (string & {});
 
 export interface Vehicle {
@@ -53,106 +71,89 @@ export interface FleetTrackerProps {
 }
 
 // ==========================================
-// VARIANT & COLOR CONFIGURATION
+// SURFACES (design.md section 2: lit by shadow and tone, never outlined)
 // ==========================================
-const fleetVariants: Record<FleetVariant, Record<string, string>> = {
-  default: {
-    wrapper:
-      "flex flex-col md:flex-row bg-card border border-border/80 shadow-xl rounded-2xl overflow-hidden relative [&_.leaflet-control-attribution]:hidden",
-    sidebar:
-      "w-full md:w-[320px] lg:w-[380px] bg-muted border-r border-border/80 shrink-0 flex flex-col h-full z-20",
-    mapContainer: "flex-1 w-full h-full relative z-10 min-w-0 overflow-hidden",
-    itemActive: "bg-card border-l-[3px] shadow-sm",
-    itemInactive:
-      "hover:bg-muted border-l-[3px] border-transparent",
-    header: "border-border",
-    search: "shadow-sm bg-card border border-border",
-  },
+const WELL = "bg-[#F7F7F6] dark:bg-background/50";
+const SURFACE_SHADOW =
+  "shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]";
+const TRAY_SHADOW =
+  "shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]";
+const TRAY_RING = "ring-1 ring-[#F7F7F6] dark:ring-border/60";
+const ACCENT_RING =
+  "focus-within:ring-2 focus-within:ring-[color-mix(in_oklab,var(--fleet-accent)_25%,transparent)]";
+
+/**
+ * One tree, three skins. `engine` picks the map: `maplibre` is the same vector map
+ * the Map page uses, `leaflet` is raster tiles. `card` places the selected-vehicle
+ * card over the map.
+ */
+const SPLIT = {
+  wrapper: cn(
+    "flex flex-col md:flex-row bg-card rounded-[1.75rem] overflow-hidden",
+    TRAY_RING,
+    TRAY_SHADOW,
+  ),
+  sidebar: "w-full md:w-[340px] lg:w-[380px] shrink-0 flex-col h-full bg-card",
+  map: "flex-1 min-w-0 h-full md:h-auto md:my-3 md:mr-3 md:rounded-[1.25rem]",
+  card: "left-3 right-16 bottom-3 sm:right-auto sm:w-72",
+};
+
+const fleetVariants: Record<
+  FleetVariant,
+  {
+    engine: "maplibre" | "leaflet";
+    wrapper: string;
+    sidebar: string;
+    map: string;
+    card: string;
+  }
+> = {
+  maplibre: { engine: "maplibre", ...SPLIT },
+  default: { engine: "leaflet", ...SPLIT },
   minimal: {
-    wrapper:
-      "flex flex-col md:flex-row relative rounded-2xl overflow-hidden shadow-lg border border-border/80 [&_.leaflet-control-attribution]:hidden",
-    // Mobile: a plain full-width panel in normal flow (same as `default`).
-    // md+: the floating glass panel this variant is known for.
+    engine: "leaflet",
+    wrapper: cn(
+      "relative flex bg-card rounded-[1.75rem] overflow-hidden",
+      TRAY_RING,
+      TRAY_SHADOW,
+    ),
+    // Mobile: a plain full-width list. md+: a floating panel over the map.
     sidebar:
-      "w-full h-full rounded-none border-0 shadow-none md:absolute md:top-4 md:left-4 md:bottom-4 md:h-auto md:w-[300px] lg:w-[340px] md:rounded-xl md:border md:shadow-2xl bg-background/95 backdrop-blur-md border-border/80 z-20 shrink-0 flex flex-col overflow-hidden",
-    mapContainer: "flex-1 w-full h-full relative z-0 min-w-0 overflow-hidden rounded-2xl",
-    itemActive: "bg-muted rounded-lg mx-3 my-1",
-    itemInactive:
-      "hover:bg-muted rounded-lg mx-3 my-1 border border-transparent",
-    header: "border-border",
-    search: "shadow-sm bg-card border border-border",
-  },
-  // The same frosted recipe as GlassPanel in ProfilePageBlock: translucent
-  // card surface, hairline border, inset top highlight, over an aurora the
-  // wrapper draws. Kept inline so this block installs on its own.
-  modern: {
-    wrapper:
-      "flex flex-col md:flex-row relative isolate overflow-hidden rounded-[28px] p-3 gap-3 bg-muted border border-foreground/10 shadow-xl [&_.leaflet-control-attribution]:hidden",
-    sidebar:
-      "w-full md:w-[320px] lg:w-[360px] shrink-0 flex flex-col h-full z-20 overflow-hidden rounded-[24px] border border-foreground/10 bg-card/55 backdrop-blur-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.75),0_24px_48px_-28px_rgba(15,23,42,0.35)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_24px_48px_-28px_rgba(0,0,0,0.9)]",
-    mapContainer:
-      "flex-1 w-full h-full relative z-10 min-w-0 rounded-[24px] overflow-hidden bg-muted border border-foreground/10 shadow-[0_24px_48px_-28px_rgba(15,23,42,0.35)] dark:shadow-[0_24px_48px_-28px_rgba(0,0,0,0.9)]",
-    itemActive: "bg-card/80 rounded-2xl mx-3 my-1 shadow-sm",
-    itemInactive:
-      "hover:bg-card/50 rounded-2xl mx-3 my-1 border border-transparent transition-colors",
-    header: "border-foreground/10",
-    search: "border border-foreground/10 bg-card/50",
+      "w-full h-full flex-col bg-card md:absolute md:inset-y-3 md:left-3 md:h-auto md:w-[320px] md:rounded-[1.25rem] md:z-20 md:shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]",
+    map: "flex-1 min-w-0 h-full",
+    card: "left-3 right-16 bottom-3 md:left-[calc(320px+1.5rem)] md:right-auto md:w-72",
   },
 };
 
-/** Colours washed behind the modern variant's glass, top-left / top-right / bottom. */
-const AURORA = ["#a78bfa", "#7dd3fc", "#fdba74"];
-
-const colorThemes: Record<string, Record<string, string>> = {
-  primary: {
-    text: "text-primary",
-    bg: "bg-primary hover:bg-primary/90 text-primary-foreground",
-    border: "border-primary/30",
-    lightBg: "bg-primary/10",
-    focusRing:
-      "focus-within:ring-primary/20 focus-within:border-primary/50",
-    marker: "violet",
-    glow: "color-mix(in srgb, var(--primary) 75%, transparent)",
-  },
-  indigo: {
-    text: "text-indigo-600 dark:text-indigo-400",
-    bg: "bg-indigo-500 hover:bg-indigo-600 text-white",
-    border: "border-indigo-500",
-    lightBg: "bg-indigo-50 dark:bg-indigo-500/10",
-    focusRing:
-      "focus-within:ring-indigo-500/20 focus-within:border-indigo-500/50",
-    marker: "violet",
-    glow: "rgba(129, 140, 248, 0.75)",
-  },
-  rose: {
-    text: "text-rose-600 dark:text-rose-400",
-    bg: "bg-rose-500 hover:bg-rose-600 text-white",
-    border: "border-rose-500",
-    lightBg: "bg-rose-50 dark:bg-rose-500/10",
-    focusRing: "focus-within:ring-rose-500/20 focus-within:border-rose-500/50",
-    marker: "red",
-    glow: "rgba(244, 63, 94, 0.75)",
-  },
-  emerald: {
-    text: "text-emerald-600 dark:text-emerald-400",
-    bg: "bg-emerald-500 hover:bg-emerald-600 text-white",
-    border: "border-emerald-500",
-    lightBg: "bg-emerald-50 dark:bg-emerald-500/10",
-    focusRing:
-      "focus-within:ring-emerald-500/20 focus-within:border-emerald-500/50",
-    marker: "green",
-    glow: "rgba(16, 185, 129, 0.75)",
-  },
-  zinc: {
-    text: "text-zinc-900 dark:text-zinc-100",
-    bg: "bg-zinc-900 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-zinc-900",
-    border: "border-zinc-900 dark:border-white",
-    lightBg: "bg-zinc-100 dark:bg-zinc-800/50",
-    focusRing: "focus-within:ring-zinc-500/20 focus-within:border-zinc-500/50",
-    marker: "black",
-    glow: "rgba(250, 250, 250, 0.85)",
-  },
+// ==========================================
+// COLOUR
+// ==========================================
+// One accent drives the chip, the selected pin and the focus ring. `on` is the
+// text colour that reads on top of it.
+const ACCENTS: Record<string, { accent: string; on: string }> = {
+  primary: { accent: "var(--primary)", on: "var(--primary-foreground)" },
+  indigo: { accent: "#6366f1", on: "#ffffff" },
+  rose: { accent: "#f43f5e", on: "#ffffff" },
+  emerald: { accent: "#10b981", on: "#ffffff" },
+  zinc: { accent: "var(--foreground)", on: "var(--background)" },
 };
+
+type StatusKey = "active" | "idle" | "maintenance";
+const STATUS: Record<StatusKey, { label: string; dot: string; hex: string }> = {
+  active: { label: "Active", dot: "bg-emerald-500", hex: "#10b981" },
+  idle: { label: "Idle", dot: "bg-amber-500", hex: "#f59e0b" },
+  maintenance: { label: "Service", dot: "bg-rose-500", hex: "#f43f5e" },
+};
+const statusOf = (v: Vehicle): StatusKey =>
+  v.status === "idle" ? "idle" : v.status === "maintenance" ? "maintenance" : "active";
+
+const FILTERS = [
+  { key: "all", label: "All" },
+  { key: "active", label: "Active" },
+  { key: "idle", label: "Idle" },
+  { key: "maintenance", label: "Service" },
+] as const;
+type FilterKey = (typeof FILTERS)[number]["key"];
 
 // ==========================================
 // TILE SOURCES
@@ -160,115 +161,99 @@ const colorThemes: Record<string, Record<string, string>> = {
 // Uses OpenStreetMap tiles as the reliable, completely free default (no API key required).
 // Users can optionally provide `tileApiKey` (for CARTO basemaps) or custom `tileUrl` / `darkTileUrl`.
 const TILES = {
-  light:
-    "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
-  dark:
-    "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+  light: "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+  dark: "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
 } as const;
 
 const TILE_ATTRIBUTION =
   '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors';
 
 // ==========================================
-// DARK MAP GRADING
+// MAP STYLES
 // ==========================================
-// When running in dark mode with the default tile provider, a CSS color-inversion
-// and hue-rotation filter transforms standard light tiles into a dark-themed map
-// without requiring specialized dark-tile accounts or paid APIs.
-// Marker layers and popups sit above this tile layer and preserve their true colors.
+// Dark mode with the default tile provider inverts the light tiles with a CSS filter,
+// so no dark-tile account or paid API is needed. Pins are DOM, so they keep true colour.
 const MAP_STYLES = `
 .fleet-map-root .leaflet-container {
-  background: #e8eaed;
+  background: #ececea;
   font-family: inherit;
 }
 .fleet-map-root[data-fleet-theme="dark"] .leaflet-container {
   background: #12151b;
 }
-
+.fleet-map-root .fleet-tiles-base {
+  filter: saturate(0.7);
+}
 .fleet-map-root[data-fleet-theme="dark"] .fleet-tiles-osm-dark {
-  filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
+  filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%) saturate(0.7);
 }
 
-/* The pin art bakes in a black drop shadow that vanishes on a dark ground.
-   Fade the shadow layer and give every pin a light rim instead. */
-.fleet-map-root[data-fleet-theme="dark"] .leaflet-shadow-pane {
-  opacity: 0.35;
+/* Pins: a status dot with a cut-out ring in the surface colour. The selected one
+   grows, takes the accent and sends out a soft halo. Leaflet owns the marker's
+   transform, so everything animates on the children. */
+.fleet-map-root .fleet-pin-wrap { background: none; border: 0; }
+.fleet-map-root .fleet-pin {
+  position: relative;
+  display: block;
+  width: 28px;
+  height: 28px;
 }
-.fleet-map-root .leaflet-marker-icon {
-  filter: drop-shadow(0 2px 3px rgba(9, 9, 11, 0.3));
+.fleet-map-root .fleet-pin i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 9999px;
+  transform: translate(-50%, -50%);
 }
-.fleet-map-root[data-fleet-theme="dark"] .leaflet-marker-icon {
-  filter: drop-shadow(0 0 1px rgba(228, 228, 231, 0.6))
-    drop-shadow(0 3px 5px rgba(0, 0, 0, 0.7));
+.fleet-map-root .fleet-pin .core {
+  width: 14px;
+  height: 14px;
+  background: var(--pin);
+  box-shadow: 0 0 0 3px var(--card), 0 3px 8px -2px rgba(0, 0, 0, 0.35);
+}
+.fleet-map-root .fleet-pin[data-active="true"] .core {
+  width: 20px;
+  height: 20px;
+  background: var(--fleet-accent);
+}
+.fleet-map-root .fleet-pin .halo { display: none; }
+.fleet-map-root .fleet-pin[data-active="true"] .halo {
+  display: block;
+  width: 20px;
+  height: 20px;
+  animation: fleet-halo 2.4s ease-out infinite;
+}
+@keyframes fleet-halo {
+  0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--fleet-accent) 28%, transparent); }
+  100% { box-shadow: 0 0 0 20px color-mix(in oklab, var(--fleet-accent) 0%, transparent); }
 }
 
-/* Only filter and opacity are safe to animate on a marker -- leaflet owns the
-   element's transform and positions every pin through it. */
-.fleet-map-root .leaflet-marker-icon.fleet-pin-active,
-.fleet-map-root[data-fleet-theme="dark"] .leaflet-marker-icon.fleet-pin-active {
-  animation: fleet-pin-pulse 2.6s ease-in-out infinite;
+/* Entrances: blur and 8px rise, staggered by --i. The end state is the resting
+   style, so no filter is left behind. */
+@keyframes fleet-rise {
+  from { opacity: 0; transform: translateY(8px); filter: blur(8px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
 }
-@keyframes fleet-pin-pulse {
-  0%,
-  100% {
-    filter: drop-shadow(0 0 1px rgba(228, 228, 231, 0.7))
-      drop-shadow(0 0 5px var(--fleet-pin-glow))
-      drop-shadow(0 3px 5px rgba(0, 0, 0, 0.55));
-  }
-  50% {
-    filter: drop-shadow(0 0 1px rgba(228, 228, 231, 0.9))
-      drop-shadow(0 0 14px var(--fleet-pin-glow))
-      drop-shadow(0 3px 5px rgba(0, 0, 0, 0.55));
-  }
+.fleet-map-root .fleet-rise {
+  animation: fleet-rise 0.32s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 40ms + 60ms);
 }
 @media (prefers-reduced-motion: reduce) {
-  .fleet-map-root .leaflet-marker-icon.fleet-pin-active {
-    animation: none;
-    filter: drop-shadow(0 0 1px rgba(228, 228, 231, 0.8))
-      drop-shadow(0 0 10px var(--fleet-pin-glow))
-      drop-shadow(0 3px 5px rgba(0, 0, 0, 0.55));
-  }
-}
-
-/* Popups are hard-coded white, down to the tip; repaint them from the theme. */
-.fleet-map-root .leaflet-popup-content-wrapper {
-  background: var(--popover);
-  color: var(--popover-foreground);
-  border: 1px solid var(--border);
-}
-.fleet-map-root[data-fleet-theme="dark"] .leaflet-popup-content-wrapper {
-  box-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.85);
-}
-.fleet-map-root .leaflet-popup-tip {
-  background: var(--popover);
-  border: 1px solid var(--border);
-}
-.fleet-map-root[data-fleet-theme="dark"] .leaflet-popup-tip {
-  box-shadow: none;
-}
-.fleet-map-root .leaflet-popup-close-button,
-.fleet-map-root .leaflet-popup-close-button span {
-  color: var(--muted-foreground);
-}
-.fleet-map-root .leaflet-popup-close-button:hover {
-  color: var(--foreground);
+  .fleet-map-root .fleet-pin .halo,
+  .fleet-map-root .fleet-rise { animation: none; }
 }
 `;
 
 // --- LEAFLET DEFAULT ICON PATCH ---
 // This module is client-only: it imports leaflet's stylesheet at the top level,
-// which only a bundler can resolve. Load it with React.lazy (see `fleet-tracker`)
-// rather than importing it into a server-rendered tree.
-//
-// leaflet is imported statically rather than with require(): `require` does not
-// exist in an ESM bundle, so a Vite or Rollup consumer hit
-// "ReferenceError: require is not defined" the moment this component mounted.
+// which only a bundler can resolve. leaflet is imported at runtime (see the effect
+// in FleetTracker) rather than at module scope, so nothing touches `window` on the
+// server and a Vite or Rollup consumer never needs `require`.
 let iconDefaultsPatched = false;
 
 /**
  * Suppress leaflet's default icon URL resolution, which assumes the images sit next to
- * the stylesheet -- bundlers rewrite that path. Runs once, after leaflet has loaded in
- * the browser, so nothing touches `window` during server prerender.
+ * the stylesheet -- bundlers rewrite that path. Runs once, after leaflet has loaded.
  */
 function patchIconDefaults(L: typeof LeafletNS) {
   if (iconDefaultsPatched) return;
@@ -284,22 +269,17 @@ function patchIconDefaults(L: typeof LeafletNS) {
   });
 }
 
-const getIcon = (
+const getPin = (
   L: typeof LeafletNS,
-  colorName: string,
-  className: string,
-): LeafletNS.Icon => {
-  return new L.Icon({
-    iconUrl: `https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-${colorName}.png`,
-    shadowUrl:
-      "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png",
-    iconSize: [25, 41],
-    iconAnchor: [12, 41],
-    popupAnchor: [1, -34],
-    shadowSize: [41, 41],
-    className,
+  pinColor: string,
+  active: boolean,
+): LeafletNS.DivIcon =>
+  L.divIcon({
+    className: "fleet-pin-wrap",
+    iconSize: [28, 28],
+    iconAnchor: [14, 14],
+    html: `<span class="fleet-pin" data-active="${active}" style="--pin:${pinColor}"><i class="halo"></i><i class="core"></i></span>`,
   });
-};
 
 function MapController({
   activeVehicle,
@@ -337,33 +317,38 @@ function MapController({
 
 function ZoomControls() {
   const map = useMap();
+  const button =
+    "flex size-9 items-center justify-center rounded-full text-foreground transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-foreground/[0.06] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-[0.98] cursor-pointer";
   return (
-    <div className="leaflet-bottom leaflet-right z-[1000] m-4 flex flex-col gap-1.5 pointer-events-auto">
+    <div
+      className={cn(
+        "leaflet-bottom leaflet-right pointer-events-auto z-[1000] m-3 flex flex-col rounded-full bg-card p-0.5",
+        SURFACE_SHADOW,
+      )}
+    >
       <button
         type="button"
-        title="Zoom In"
         aria-label="Zoom in"
         onClick={(e) => {
           e.stopPropagation();
           map.zoomIn();
         }}
         onDoubleClick={(e) => e.stopPropagation()}
-        className="w-8 h-8 rounded-lg bg-card/90 hover:bg-card text-foreground border border-border/80 backdrop-blur-md flex items-center justify-center transition-colors shadow-md cursor-pointer"
+        className={button}
       >
-        <Plus className="w-4 h-4" />
+        <PlusIcon className="size-4" />
       </button>
       <button
         type="button"
-        title="Zoom Out"
         aria-label="Zoom out"
         onClick={(e) => {
           e.stopPropagation();
           map.zoomOut();
         }}
         onDoubleClick={(e) => e.stopPropagation()}
-        className="w-8 h-8 rounded-lg bg-card/90 hover:bg-card text-foreground border border-border/80 backdrop-blur-md flex items-center justify-center transition-colors shadow-md cursor-pointer"
+        className={button}
       >
-        <Minus className="w-4 h-4" />
+        <MinusIcon className="size-4" />
       </button>
     </div>
   );
@@ -385,6 +370,118 @@ function MapResizeHandler() {
     return () => observer.disconnect();
   }, [map]);
   return null;
+}
+
+/** The vehicles on the MapLibre map: a status dot each, the selected one grows and pings. */
+function FleetLayer({
+  vehicles,
+  activeId,
+  zoom,
+  onPick,
+  accent,
+}: {
+  vehicles: Vehicle[];
+  activeId?: string;
+  zoom: number;
+  onPick: (v: Vehicle) => void;
+  accent: string;
+}) {
+  const { flyTo } = useMapCamera();
+  const active = vehicles.find((v) => v.id === activeId);
+  useEffect(() => {
+    if (active) flyTo([active.lng, active.lat], zoom);
+    // Fly only when the selection changes, not when the list is re-sorted.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeId]);
+  return (
+    <>
+      {vehicles.map((v, i) => {
+        const isActive = v.id === activeId;
+        return (
+          <MapMarker key={v.id} lngLat={[v.lng, v.lat]} delay={200 + i * 55} zIndex={isActive ? 3 : 1}>
+            <button
+              type="button"
+              aria-label={`${v.id}, ${v.location}`}
+              aria-pressed={isActive}
+              onClick={() => onPick(v)}
+              className="grid size-8 place-items-center rounded-full outline-offset-2 focus-visible:outline-2 focus-visible:outline-ring"
+            >
+              <Dot
+                color={isActive ? accent : STATUS[statusOf(v)].hex}
+                size={isActive ? 20 : 14}
+                ping={isActive}
+              />
+            </button>
+          </MapMarker>
+        );
+      })}
+      <MapControls />
+    </>
+  );
+}
+
+/** One pill glides to the active filter (design.md, sliding pill indicator). */
+function StatusTabs({
+  value,
+  counts,
+  onChange,
+}: {
+  value: FilterKey;
+  counts: Record<FilterKey, number>;
+  onChange: (key: FilterKey) => void;
+}) {
+  const index = FILTERS.findIndex((f) => f.key === value);
+  const { containerProps, pillRef } = useHoverPill<HTMLDivElement>();
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+    if (!step) return;
+    e.preventDefault();
+    const next = FILTERS[(index + step + FILTERS.length) % FILTERS.length];
+    onChange(next.key);
+    (e.currentTarget.querySelector(`[data-key="${next.key}"]`) as HTMLElement | null)?.focus();
+  };
+  return (
+    <div
+      {...containerProps}
+      role="radiogroup"
+      aria-label="Filter by status"
+      onKeyDown={onKeyDown}
+      className={cn("relative grid grid-cols-4 rounded-full p-1", WELL)}
+    >
+      <span
+        ref={pillRef}
+        aria-hidden
+        className="pointer-events-none absolute left-0 top-0 rounded-full bg-foreground/[0.06] opacity-0"
+      />
+      <span
+        aria-hidden
+        style={{ transform: `translateX(${index * 100}%)` }}
+        className="pointer-events-none absolute inset-y-1 left-1 w-[calc((100%-0.5rem)/4)] rounded-full bg-card shadow-[0_1px_2px_rgba(0,0,0,0.06),0_6px_14px_-6px_rgba(0,0,0,0.16)] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+      />
+      {FILTERS.map((f) => {
+        const active = f.key === value;
+        return (
+          <button
+            key={f.key}
+            type="button"
+            role="radio"
+            aria-checked={active}
+            data-key={f.key}
+            data-pill
+            tabIndex={active ? 0 : -1}
+            onClick={() => onChange(f.key)}
+            className={cn(
+              "relative z-10 flex h-8 items-center justify-center gap-1 rounded-full text-xs font-medium transition-colors duration-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+              active ? "text-foreground" : "text-muted-foreground hover:text-foreground",
+            )}
+          >
+            {f.label}
+            <span className="tabular-nums text-muted-foreground">{counts[f.key]}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
 }
 
 // --- MAIN COMPONENT ---
@@ -414,7 +511,7 @@ const useIsMounted = () =>
 
 export default function FleetTracker({
   fleetData = [],
-  variant = "default",
+  variant = "maplibre",
   color = "primary",
   zoom = 15,
   tileApiKey,
@@ -438,49 +535,37 @@ export default function FleetTracker({
     (tileApiKey
       ? '&copy; <a href="https://carto.com/">CartoDB</a>'
       : TILE_ATTRIBUTION);
-  // Custom hex injection logic
-  const isCustomHex = color?.startsWith("#");
-  const customVars = isCustomHex
-    ? ({
-        "--fleet-custom": color,
-        "--fleet-custom-10": `${color}1a`,
-        "--fleet-custom-20": `${color}33`,
-        "--fleet-custom-50": `${color}80`,
-      } as React.CSSProperties)
-    : {};
 
-  const theme = isCustomHex
-    ? {
-        text: "text-[var(--fleet-custom)]",
-        bg: "bg-[var(--fleet-custom)] hover:brightness-110 text-white",
-        border: "border-[var(--fleet-custom)]",
-        lightBg: "bg-[var(--fleet-custom-10)]",
-        focusRing:
-          "focus-within:ring-[var(--fleet-custom-20)] focus-within:border-[var(--fleet-custom-50)]",
-        marker: "black", // Fallback marker for arbitrary colors
-      }
-    : colorThemes[color as string] || colorThemes["primary"];
+  const palette = color.startsWith("#")
+    ? { accent: color, on: "#ffffff" }
+    : (ACCENTS[color] ?? ACCENTS.primary);
+  const rootVars = {
+    "--fleet-accent": palette.accent,
+    "--fleet-on": palette.on,
+  } as CSSProperties;
 
   const styles = fleetVariants[variant];
-
-  // The pin halo is the only thing separating a marker from a dark basemap, so
-  // it tracks the active colour rather than sitting on a fixed neutral.
-  const rootVars = {
-    ...customVars,
-    "--fleet-pin-glow": isCustomHex ? `${color}bf` : theme.glow,
-  } as React.CSSProperties;
+  const isMapLibre = styles.engine === "maplibre";
+  const pinAccent = resolveAccent(palette.accent.startsWith("var(") ? "primary" : palette.accent);
 
   const mounted = useIsMounted();
   const isDarkMode =
-    useSyncExternalStore(subscribeToTheme, getIsDark, getIsDarkOnServer) ??
-    false;
+    useSyncExternalStore(subscribeToTheme, getIsDark, getIsDarkOnServer) ?? false;
   const [searchQuery, setSearchQuery] = useState("");
+  const [filter, setFilter] = useState<FilterKey>("all");
   const [activeVehicle, setActiveVehicle] = useState<Vehicle | null>(
     fleetData[0] || null,
   );
   // Below md the list and the map share the same box, so only one is shown at a
   // time. The list is the landing view; the header/floating buttons swap them.
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(true);
+  const { containerProps, pillRef, hide } = useHoverPill<HTMLDivElement>();
+  const rowRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const listRef = useRef<HTMLDivElement | null>(null);
+  // The selected row's well is one pill that glides between rows. It snaps into
+  // place on first paint, then slides.
+  const [activePill, setActivePill] = useState<{ top: number; height: number } | null>(null);
+  const [pillReady, setPillReady] = useState(false);
 
   // leaflet reaches for `window` as soon as its module body runs, so it is imported
   // here rather than at the top of the file. On the server this stays null and the
@@ -488,6 +573,7 @@ export default function FleetTracker({
   const [leaflet, setLeaflet] = useState<typeof LeafletNS | null>(null);
   const [rl, setRl] = useState<ReactLeaflet | null>(null);
   useEffect(() => {
+    if (isMapLibre) return;
     let cancelled = false;
     Promise.all([import("leaflet"), import("react-leaflet")]).then(([L, RL]) => {
       if (cancelled) return;
@@ -498,109 +584,97 @@ export default function FleetTracker({
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [isMapLibre]);
 
-  // Rebuilding an Icon swaps the underlying <img>, which restarts the active
-  // pin's animation -- so they are built once per colour, not once per render.
-  const icons = useMemo(() => {
+  // Rebuilding an icon swaps the marker's element, which restarts its halo, so
+  // the set is built once per library load, not once per render.
+  const pins = useMemo(() => {
     if (!leaflet) return null;
-    return {
-      active: getIcon(leaflet, theme.marker, "fleet-pin fleet-pin-active"),
-      inactive: getIcon(leaflet, "grey", "fleet-pin"),
-    };
-  }, [leaflet, theme.marker]);
+    const make = (active: boolean) =>
+      Object.fromEntries(
+        (Object.keys(STATUS) as StatusKey[]).map((k) => [
+          k,
+          getPin(leaflet, STATUS[k].hex, active),
+        ]),
+      ) as Record<StatusKey, LeafletNS.DivIcon>;
+    return { active: make(true), inactive: make(false) };
+  }, [leaflet]);
 
-  const filteredVehicles = fleetData.filter(
-    (v) =>
-      v.id.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      v.location.toLowerCase().includes(searchQuery.toLowerCase()),
-  );
-
-  const getStatusStyle = (status?: string) => {
-    switch (status) {
-      case "active":
-        return "text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-500/10";
-      case "idle":
-        return "text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-500/10";
-      case "maintenance":
-        return "text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-500/10";
-      default:
-        return "text-muted-foreground bg-muted";
-    }
+  const query = searchQuery.trim().toLowerCase();
+  const matchesQuery = (v: Vehicle) =>
+    v.id.toLowerCase().includes(query) || v.location.toLowerCase().includes(query);
+  const searched = fleetData.filter(matchesQuery);
+  const counts: Record<FilterKey, number> = {
+    all: searched.length,
+    active: searched.filter((v) => statusOf(v) === "active").length,
+    idle: searched.filter((v) => statusOf(v) === "idle").length,
+    maintenance: searched.filter((v) => statusOf(v) === "maintenance").length,
   };
+  const filteredVehicles =
+    filter === "all" ? searched : searched.filter((v) => statusOf(v) === filter);
+
+  // The list reshuffles under the pointer, so the hover pill steps aside.
+  useEffect(() => {
+    hide();
+  }, [query, filter, hide]);
+
+  const activeId = activeVehicle?.id;
+  const visibleIds = filteredVehicles.map((v) => v.id).join("|");
+  useLayoutEffect(() => {
+    const measure = () => {
+      const row = activeId ? rowRefs.current[activeId] : null;
+      setActivePill(row ? { top: row.offsetTop, height: row.offsetHeight } : null);
+    };
+    measure();
+    const list = listRef.current;
+    if (!list) return;
+    const win = list.ownerDocument.defaultView ?? window;
+    const Observer = (win as Window & typeof globalThis).ResizeObserver ?? ResizeObserver;
+    const observer = new Observer(measure);
+    observer.observe(list);
+    const frame = win.requestAnimationFrame(() => setPillReady(true));
+    return () => {
+      observer.disconnect();
+      win.cancelAnimationFrame(frame);
+    };
+  }, [activeId, visibleIds, mounted, isMobileSidebarOpen]);
 
   if (!mounted)
     return (
-      <div className="w-full h-[600px] md:h-[700px] bg-muted rounded-2xl animate-pulse border border-border" />
+      <div
+        className={cn(
+          "h-[600px] w-full animate-pulse rounded-[1.75rem] md:h-[700px]",
+          WELL,
+        )}
+      />
     );
+
+  const selected = activeVehicle ? STATUS[statusOf(activeVehicle)] : null;
 
   return (
     <div
       style={rootVars}
       data-fleet-theme={isDarkMode ? "dark" : "light"}
-      className={cn(
-        "fleet-map-root w-full h-[600px] md:h-[700px] font-sans transition-all duration-300",
-        styles.wrapper,
-      )}
+      className={cn("fleet-map-root h-[600px] w-full font-sans md:h-[700px]", styles.wrapper)}
     >
       <style>{MAP_STYLES}</style>
 
-      {variant === "modern" && (
-        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-          <span
-            style={{ background: AURORA[0] }}
-            className="absolute -left-32 -top-32 size-[32rem] rounded-full opacity-80 blur-3xl dark:opacity-35"
-          />
-          <span
-            style={{ background: AURORA[1] }}
-            className="absolute -right-24 top-16 size-[28rem] rounded-full opacity-80 blur-3xl dark:opacity-35"
-          />
-          <span
-            style={{ background: AURORA[2] }}
-            className="absolute -bottom-40 left-1/3 size-[32rem] rounded-full opacity-70 blur-3xl dark:opacity-30"
-          />
-        </div>
-      )}
-
-      {/* Mobile: jump back to the vehicle list while the map is showing */}
-      {!isMobileSidebarOpen && (
-        <button
-          type="button"
-          aria-label="Show vehicle list"
-          onClick={() => setIsMobileSidebarOpen(true)}
-          className={cn(
-            "md:hidden absolute top-4 left-4 z-[40] p-3 rounded-xl shadow-lg border border-border",
-            theme.bg,
-          )}
-        >
-          <Menu className="w-5 h-5" />
-        </button>
-      )}
-
       {/* --- SIDEBAR --- */}
       <aside
-        className={cn(
-          styles.sidebar,
-          isMobileSidebarOpen ? "flex" : "hidden md:flex",
-        )}
+        className={cn(styles.sidebar, isMobileSidebarOpen ? "flex" : "hidden md:flex")}
       >
-        <div className={cn("p-5 shrink-0 border-b", styles.header)}>
-          <div className="flex items-center justify-between mb-5">
-            <div className="flex items-center gap-3">
-              <div
-                className={cn(
-                  "w-10 h-10 rounded-xl flex items-center justify-center shadow-sm",
-                  theme.bg,
-                )}
-              >
-                <Navigation2 className={cn("w-5 h-5", theme.bg.includes("text-") ? theme.bg.split(" ").filter(c => c.startsWith("text-") || c.startsWith("dark:text-")).join(" ") : "text-primary-foreground")} />
+        <div className="shrink-0 space-y-4 p-4 pb-3">
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex min-w-0 items-center gap-3">
+              <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[var(--fleet-accent)] text-[var(--fleet-on)]">
+                <Navigation2Icon className="size-[18px]" />
               </div>
-              <div>
-                <h2 className="font-semibold text-lg text-foreground leading-tight">
-                  Fleet Command
+              <div className="min-w-0">
+                <h2 className="truncate text-base font-semibold leading-tight text-foreground">
+                  Fleet
                 </h2>
-                <p className="text-xs font-medium text-muted-foreground">
-                  {filteredVehicles.length} Vehicles Active
+                <p className="truncate text-xs text-muted-foreground">
+                  {fleetData.length} vehicles · {fleetData.filter((v) => statusOf(v) === "active").length} active
                 </p>
               </div>
             </div>
@@ -608,106 +682,119 @@ export default function FleetTracker({
             <button
               type="button"
               aria-label="Show map"
-              className="md:hidden text-muted-foreground hover:text-foreground"
               onClick={() => setIsMobileSidebarOpen(false)}
+              className={cn(
+                "flex size-9 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors duration-500 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring md:hidden",
+                WELL,
+              )}
             >
-              <MapIcon className="w-5 h-5" />
+              <MapIcon className="size-4" />
             </button>
           </div>
 
-          <div
+          <label
             className={cn(
-              "relative w-full rounded-xl flex items-center px-3 py-2.5 transition-all",
-              styles.search,
-              theme.focusRing,
+              "flex h-11 w-full items-center gap-2 rounded-full px-4 transition-shadow duration-500",
+              WELL,
+              ACCENT_RING,
             )}
           >
-            <Search className="w-4 h-4 text-muted-foreground shrink-0" />
+            <SearchIcon className="size-4 shrink-0 text-muted-foreground" />
             <input
               type="text"
-              placeholder="Search vehicles..."
+              aria-label="Search vehicles"
+              placeholder="Search vehicles"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="flex-1 bg-transparent border-none focus:outline-none text-sm ml-2 text-foreground placeholder:text-muted-foreground"
+              className="min-w-0 flex-1 bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground"
             />
-          </div>
+          </label>
+
+          <StatusTabs value={filter} counts={counts} onChange={setFilter} />
         </div>
 
-        <div className="flex-1 overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] py-3">
-          {filteredVehicles.map((vehicle) => {
+        <div
+          {...containerProps}
+          ref={(el) => {
+            listRef.current = el;
+          }}
+          className="relative flex flex-1 flex-col gap-1 overflow-y-auto p-3 pt-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          <span
+            ref={pillRef}
+            aria-hidden
+            className="pointer-events-none absolute left-0 top-0 rounded-[1.25rem] bg-foreground/[0.06] opacity-0"
+          />
+          <span
+            aria-hidden
+            style={{
+              transform: `translateY(${activePill?.top ?? 0}px)`,
+              height: activePill?.height ?? 0,
+            }}
+            className={cn(
+              "pointer-events-none absolute inset-x-3 top-0 rounded-[1.25rem]",
+              WELL,
+              activePill ? "opacity-100" : "opacity-0",
+              pillReady &&
+                "transition-[transform,height,opacity] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+            )}
+          />
+          {filteredVehicles.length === 0 && (
+            <p className="px-3 py-8 text-center text-xs text-muted-foreground">
+              No vehicles match.
+            </p>
+          )}
+          {filteredVehicles.map((vehicle, i) => {
             const isActive = activeVehicle?.id === vehicle.id;
+            const status = STATUS[statusOf(vehicle)];
             return (
-              <div
+              <button
                 key={vehicle.id}
+                ref={(el) => {
+                  rowRefs.current[vehicle.id] = el;
+                }}
+                type="button"
+                data-pill
+                aria-pressed={isActive}
+                style={{ "--i": i } as CSSProperties}
                 onClick={() => {
                   setActiveVehicle(vehicle);
                   // On mobile, reveal the map so the fly-to is actually visible.
                   if (window.innerWidth < 768) setIsMobileSidebarOpen(false);
                 }}
                 className={cn(
-                  "px-5 py-4 cursor-pointer transition-all flex items-start gap-4",
-                  isActive
-                    ? cn(
-                        styles.itemActive,
-                        variant === "default" ? theme.border : "",
-                        variant === "default" ? theme.lightBg : "",
-                      )
-                    : styles.itemInactive,
+                  "fleet-rise relative z-10 flex w-full items-center gap-3 rounded-[1.25rem] px-3 py-2.5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
                 )}
               >
-                <div
+                <span
                   className={cn(
-                    "p-2.5 rounded-lg shrink-0 transition-colors shadow-sm",
+                    "flex size-10 shrink-0 items-center justify-center rounded-full transition-colors duration-500",
                     isActive
-                      ? theme.bg
-                      : variant === "modern"
-                        ? "bg-card/60 border border-foreground/10"
-                        : "bg-card border border-border",
+                      ? "bg-[var(--fleet-accent)] text-[var(--fleet-on)]"
+                      : cn(WELL, "text-muted-foreground"),
                   )}
                 >
-                  <Truck
-                    className={cn(
-                      "w-5 h-5",
-                      isActive
-                        ? theme.bg.includes("text-") ? theme.bg.split(" ").filter(c => c.startsWith("text-") || c.startsWith("dark:text-")).join(" ") : "text-primary-foreground"
-                        : "text-muted-foreground",
-                    )}
-                  />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <div className="flex justify-between items-start mb-1">
-                    <h4
-                      className={cn(
-                        "font-semibold text-sm truncate",
-                        isActive
-                          ? variant === "default"
-                            ? theme.text
-                            : "text-foreground"
-                          : "text-foreground",
-                      )}
-                    >
-                      {vehicle.id}
-                    </h4>
-                    <span
-                      className={cn(
-                        "text-[10px] font-semibold px-2 py-0.5 rounded-md uppercase tracking-wider",
-                        getStatusStyle(vehicle.status),
-                      )}
-                    >
-                      {vehicle.status || "Active"}
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-1.5 text-muted-foreground mb-1.5">
-                    <MapPin className="w-3 h-3 shrink-0" />
-                    <p className="text-xs truncate">{vehicle.location}</p>
-                  </div>
+                  <TruckIcon className="size-[18px]" />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-sm font-medium text-foreground">
+                    {vehicle.id}
+                  </span>
+                  <span className="mt-0.5 flex items-center gap-1 text-xs text-muted-foreground">
+                    <MapPinIcon className="size-3 shrink-0" />
+                    <span className="truncate">{vehicle.location}</span>
+                  </span>
+                </span>
+                <span className="flex shrink-0 flex-col items-end gap-1">
+                  <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                    <span className={cn("size-1.5 rounded-full", status.dot)} />
+                    {status.label}
+                  </span>
                   {vehicle.speed && (
-                    <p className="text-[11px] font-medium text-muted-foreground">
-                      Speed: {vehicle.speed}
-                    </p>
+                    <span className="text-xs tabular-nums text-foreground">{vehicle.speed}</span>
                   )}
-                </div>
-              </div>
+                </span>
+              </button>
             );
           })}
         </div>
@@ -716,73 +803,135 @@ export default function FleetTracker({
       {/* --- LEAFLET MAP AREA --- */}
       <main
         className={cn(
-          styles.mapContainer,
+          "relative isolate z-0 overflow-hidden",
+          styles.map,
           isMobileSidebarOpen ? "hidden md:block" : "block",
         )}
       >
-        {leaflet && rl && icons && (
-          <rl.MapContainer
+        {/* Mobile: jump back to the vehicle list while the map is showing */}
+        <button
+          type="button"
+          aria-label="Show vehicle list"
+          onClick={() => setIsMobileSidebarOpen(true)}
+          className={cn(
+            "absolute left-3 top-3 z-[1000] flex size-10 items-center justify-center rounded-full bg-card text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring md:hidden",
+            SURFACE_SHADOW,
+          )}
+        >
+          <MenuIcon className="size-4" />
+        </button>
+
+        {activeVehicle && selected && (
+          <div
+            key={activeVehicle.id}
+            className={cn(
+              "fleet-rise absolute z-[1000] rounded-[1.25rem] bg-card p-4",
+              SURFACE_SHADOW,
+              styles.card,
+            )}
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <p className="truncate text-sm font-semibold text-foreground">
+                  {activeVehicle.id}
+                </p>
+                <p className="mt-0.5 flex items-center gap-1 text-xs text-muted-foreground">
+                  <MapPinIcon className="size-3 shrink-0" />
+                  <span className="truncate">{activeVehicle.location}</span>
+                </p>
+              </div>
+              <span
+                className={cn(
+                  "flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-xs text-foreground",
+                  WELL,
+                )}
+              >
+                <span className={cn("size-1.5 rounded-full", selected.dot)} />
+                {selected.label}
+              </span>
+            </div>
+            {activeVehicle.speed && (
+              <p className="mt-3 text-xs text-muted-foreground">
+                Speed <span className="ml-1 tabular-nums text-foreground">{activeVehicle.speed}</span>
+              </p>
+            )}
+          </div>
+        )}
+
+        {isMapLibre ? (
+          <MapCanvas
             center={
               activeVehicle
-                ? [activeVehicle.lat, activeVehicle.lng]
+                ? [activeVehicle.lng, activeVehicle.lat]
                 : fleetData[0]
-                  ? [fleetData[0].lat, fleetData[0].lng]
-                  : [40.7465, -74.0014]
+                  ? [fleetData[0].lng, fleetData[0].lat]
+                  : [-74.0014, 40.7465]
             }
-            zoom={zoom}
-            className="w-full h-full z-0"
-            zoomControl={false}
-            attributionControl={false}
+            zoom={zoom - 1}
+            accent={pinAccent}
+            className="h-full w-full"
           >
-            {isDarkMode ? (
-              <rl.TileLayer
-                key="dark"
-                className={cn(
-                  "fleet-tiles-base",
-                  !isCustomDark && "fleet-tiles-osm-dark",
-                )}
-                attribution={tileAttribution}
-                url={darkTileSource}
-                zIndex={1}
-              />
-            ) : (
-              <rl.TileLayer
-                key="light"
-                className="fleet-tiles-base"
-                attribution={tileAttribution}
-                url={lightTileSource}
-                zIndex={1}
-              />
-            )}
-            <MapController activeVehicle={activeVehicle} zoom={zoom} />
-            <MapResizeHandler />
-            <ZoomControls />
-            {fleetData.map((vehicle) => {
-              const isActive = activeVehicle?.id === vehicle.id;
-              return (
-                <rl.Marker
-                  key={vehicle.id}
-                  position={[vehicle.lat, vehicle.lng]}
-                  icon={isActive ? icons.active : icons.inactive}
-                  // Lift the selected pin so its halo is not clipped by a
-                  // neighbouring marker drawn after it.
-                  zIndexOffset={isActive ? 1000 : 0}
-                  eventHandlers={{ click: () => setActiveVehicle(vehicle) }}
-                >
-                  <rl.Popup className="font-sans">
-                    <div className="text-center">
-                      <h3 className="font-semibold text-sm text-foreground m-0 leading-tight">
-                        {vehicle.id}
-                      </h3>
-                      <p className="text-xs text-muted-foreground mt-1 m-0">
-                        {vehicle.location}
-                      </p>
-                    </div>
-                  </rl.Popup>
-                </rl.Marker>
-              );
-            })}
-          </rl.MapContainer>
+            <FleetLayer
+              vehicles={fleetData}
+              activeId={activeVehicle?.id}
+              zoom={zoom - 1}
+              onPick={setActiveVehicle}
+              accent={pinAccent}
+            />
+          </MapCanvas>
+        ) : (
+          <>
+        {leaflet && rl && pins && (
+            <rl.MapContainer
+              center={
+                activeVehicle
+                  ? [activeVehicle.lat, activeVehicle.lng]
+                  : fleetData[0]
+                    ? [fleetData[0].lat, fleetData[0].lng]
+                    : [40.7465, -74.0014]
+              }
+              zoom={zoom}
+              className="z-0 h-full w-full"
+              zoomControl={false}
+              attributionControl={false}
+            >
+              {isDarkMode ? (
+                <rl.TileLayer
+                  key="dark"
+                  className={cn("fleet-tiles-base", !isCustomDark && "fleet-tiles-osm-dark")}
+                  attribution={tileAttribution}
+                  url={darkTileSource}
+                  zIndex={1}
+                />
+              ) : (
+                <rl.TileLayer
+                  key="light"
+                  className="fleet-tiles-base"
+                  attribution={tileAttribution}
+                  url={lightTileSource}
+                  zIndex={1}
+                />
+              )}
+              <MapController activeVehicle={activeVehicle} zoom={zoom} />
+              <MapResizeHandler />
+              <ZoomControls />
+              {fleetData.map((vehicle) => {
+                const isActive = activeVehicle?.id === vehicle.id;
+                return (
+                  <rl.Marker
+                    key={vehicle.id}
+                    position={[vehicle.lat, vehicle.lng]}
+                    icon={(isActive ? pins.active : pins.inactive)[statusOf(vehicle)]}
+                    // Lift the selected pin so its halo is not clipped by a
+                    // neighbouring marker drawn after it.
+                    zIndexOffset={isActive ? 1000 : 0}
+                    eventHandlers={{ click: () => setActiveVehicle(vehicle) }}
+                  />
+                );
+              })}
+            </rl.MapContainer>
+          )}
+          </>
         )}
       </main>
     </div>

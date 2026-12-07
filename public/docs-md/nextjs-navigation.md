@@ -1,12 +1,12 @@
 ---
 title: "Shadcn Navigation Menu"
-description: "Shadcn Navigation Menu. A context-driven navigation bar (`NavigationMenu`, `NavigationMenuList`, `NavigationMenuItem`, `NavigationMenuTrigger`."
+description: "Shadcn Navigation Menu. A floating pill nav with one dropdown panel that morphs between menus, a sliding active pill and a hover pill that follows the pointer."
 url: https://avaraui.com/docs/nextjs/navigation
 ---
 
 # Shadcn Navigation Menu
 
-A context-driven navigation bar (`NavigationMenu`, `NavigationMenuList`, `NavigationMenuItem`, `NavigationMenuTrigger`, `NavigationMenuContent`, `NavigationMenuIndicator`) with an active sliding indicator.
+A floating pill nav with one dropdown panel that morphs between menus, a sliding active pill and a hover pill that follows the pointer.
 
 ## Installation
 
@@ -23,199 +23,279 @@ npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
 npx shadcn@latest add @avara-ui/navigation-menu
 ```
 
-## Minimal
+## With dropdown panels
 
-Pill chrome removed; the indicator becomes a thin underline.
+Hover or focus a trigger and one panel opens under the bar, then resizes and blurs between menus.
 
-- Set `variant="minimal"` to strip the pill background from the bar and its panels — the indicator becomes a thin underline.
+- Put `NavigationMenuContent` beside a trigger. All menus share one panel, so moving between them morphs it.
+- Set `defaultValue` to the current page's item value. The active pill rests there.
 
 ```tsx
 import {
   NavigationMenu,
   NavigationMenuContent,
-  NavigationMenuIndicator,
   NavigationMenuItem,
+  NavigationMenuLabel,
   NavigationMenuLink,
   NavigationMenuList,
   NavigationMenuTrigger,
 } from "@/components/custom/blocks/NavigationMenu";
-import { cn } from "@/lib/utils";
-import { Code, Layers, Palette, Shield, Smartphone, Zap } from "lucide-react";
-import type {
-  ComponentPropsWithoutRef,
-  ElementType,
-  ReactNode,
-} from "react";
+import {
+  BookOpenIcon,
+  ChartLineIcon,
+  CompassIcon,
+  LifeBuoyIcon,
+  RocketIcon,
+  ShieldCheckIcon,
+  SparklesIcon,
+  WebhookIcon,
+  WorkflowIcon,
+} from "@/components/custom/ui/animated-icons";
 
-export default function MinimalNav() {
-  // Pill chrome removed; the indicator becomes a thin underline.
+export default function SiteNav() {
   return (
-    <NavigationMenu variant="minimal">
-      <NavigationMenuList>
-        <NavigationMenuItem value="features">
-          <NavigationMenuTrigger>Features</NavigationMenuTrigger>
-          <NavigationMenuContent>
-            {/* ── MOBILE ULTRA-COMPACT GRID WIDTH ── */}
-            <ul className="grid gap-1 p-1 w-[calc(100vw-3.5rem)] max-w-[240px] sm:max-w-[440px] sm:w-[380px] md:w-[440px] lg:w-[500px] lg:grid-cols-[.75fr_1fr]">
-              <li className="hidden lg:block lg:row-span-3">
-                <NavigationMenuLink
-                  href="#"
-                  className="flex h-full w-full select-none flex-col justify-end rounded-xl bg-gradient-to-b from-[color-mix(in_oklab,var(--nav-accent)_5%,transparent)] to-[color-mix(in_oklab,var(--nav-accent)_16%,transparent)] p-3 sm:p-6 no-underline outline-none focus:shadow-md"
-                >
-                  <Zap className="h-4 w-4 sm:h-6 sm:w-6 text-foreground mb-2 sm:mb-4" />
-                  <div className="mb-1 sm:mb-2 mt-1 sm:mt-4 text-sm sm:text-lg font-semibold text-foreground">
-                    Lightning Fast
-                  </div>
-                  <p className="text-[11px] sm:text-sm leading-snug sm:leading-tight text-muted-foreground">
-                    Experience uncompromised performance with our edge-first
-                    architecture.
-                  </p>
-                </NavigationMenuLink>
-              </li>
-              <ListItem href="#" title="Security" icon={Shield}>
-                Advanced encryption protocols.
-              </ListItem>
-              <ListItem href="#" title="Developers" icon={Code}>
-                APIs & webhooks.
-              </ListItem>
-              <ListItem href="#" title="Customization" icon={Palette}>
-                Tailor experience.
-              </ListItem>
-            </ul>
-          </NavigationMenuContent>
-        </NavigationMenuItem>
+    <div className="mx-auto w-full max-w-2xl">
+      <NavigationMenu defaultValue="product">
+        <NavigationMenuList>
+          <NavigationMenuItem value="product">
+            <NavigationMenuTrigger>Product</NavigationMenuTrigger>
+            <NavigationMenuContent className="w-[17rem] sm:w-[34rem] sm:grid sm:grid-cols-[1fr_1.1fr] sm:gap-1">
+              <NavigationMenuLink
+                href="#"
+                className="hidden flex-col justify-between gap-10 bg-[#F7F7F6] hover:bg-[#EFEFED] dark:bg-background/50 dark:hover:bg-background/70 sm:row-span-4 sm:flex"
+              >
+                <span className="grid size-9 place-items-center rounded-xl bg-card shadow-[0_1px_2px_rgba(0,0,0,0.06)]">
+                  <SparklesIcon className="size-4" />
+                </span>
+                <span>
+                  <span className="block text-sm font-medium">What&apos;s new</span>
+                  <span className="mt-0.5 block text-xs leading-snug text-muted-foreground">
+                    Automations 2.0 ships today, with branching and retries built in.
+                  </span>
+                </span>
+              </NavigationMenuLink>
+              <NavigationMenuLink href="#" icon={ChartLineIcon} description="Track growth as it happens.">
+                Analytics
+              </NavigationMenuLink>
+              <NavigationMenuLink href="#" icon={WorkflowIcon} description="Build flows without code.">
+                Automations
+              </NavigationMenuLink>
+              <NavigationMenuLink href="#" icon={WebhookIcon} description="Connect the tools you use.">
+                Integrations
+              </NavigationMenuLink>
+              <NavigationMenuLink href="#" icon={ShieldCheckIcon} description="Audit logs and SSO.">
+                Security
+              </NavigationMenuLink>
+            </NavigationMenuContent>
+          </NavigationMenuItem>
 
-        <NavigationMenuItem value="resources">
-          <NavigationMenuTrigger>Resources</NavigationMenuTrigger>
-          <NavigationMenuContent>
-            {/* ── MOBILE ULTRA-COMPACT GRID WIDTH ── */}
-            <ul className="grid w-[calc(100vw-3.5rem)] max-w-[240px] sm:max-w-[420px] sm:w-[360px] md:w-[420px] gap-1 p-1 md:grid-cols-2">
-              <ListItem href="#" title="Documentation" icon={Layers}>
-                Quick setup guide.
-              </ListItem>
-              <ListItem href="#" title="Mobile Apps" icon={Smartphone}>
-                iOS & Android.
-              </ListItem>
-            </ul>
-          </NavigationMenuContent>
-        </NavigationMenuItem>
+          <NavigationMenuItem value="resources">
+            <NavigationMenuTrigger>Resources</NavigationMenuTrigger>
+            <NavigationMenuContent className="w-[17rem] sm:w-[20rem]">
+              <NavigationMenuLabel>Learn</NavigationMenuLabel>
+              <NavigationMenuLink href="#" icon={BookOpenIcon} description="Guides and API reference.">
+                Documentation
+              </NavigationMenuLink>
+              <NavigationMenuLink href="#" icon={CompassIcon} description="Start here, step by step.">
+                Tutorials
+              </NavigationMenuLink>
+              <NavigationMenuLabel>Support</NavigationMenuLabel>
+              <NavigationMenuLink href="#" icon={RocketIcon} description="See what shipped this week.">
+                Changelog
+              </NavigationMenuLink>
+              <NavigationMenuLink href="#" icon={LifeBuoyIcon} description="Talk to a real person.">
+                Help center
+              </NavigationMenuLink>
+            </NavigationMenuContent>
+          </NavigationMenuItem>
 
-        <NavigationMenuItem value="pricing">
-          {/* Standard link wrapped in trigger-like styles without the chevron */}
-          <a
-            href="#"
-            className="relative z-10 flex items-center justify-center gap-0.5 sm:gap-1.5 rounded-full px-2 sm:px-4 py-1 sm:py-2 text-[11px] sm:text-sm font-semibold text-muted-foreground hover:text-foreground transition-colors outline-none whitespace-nowrap"
-          >
-            Pricing
-          </a>
-        </NavigationMenuItem>
-
-        <NavigationMenuIndicator />
-      </NavigationMenuList>
-    </NavigationMenu>
+          <NavigationMenuItem value="pricing">
+            <NavigationMenuLink href="#">Pricing</NavigationMenuLink>
+          </NavigationMenuItem>
+          <NavigationMenuItem value="about">
+            <NavigationMenuLink href="#">About</NavigationMenuLink>
+          </NavigationMenuItem>
+        </NavigationMenuList>
+      </NavigationMenu>
+    </div>
   );
 }
+```
 
-function ListItem({
-  className,
-  title,
-  children,
-  icon: Icon,
-  ...props
-}: {
-  className?: string;
-  title: string;
-  children: ReactNode;
-  icon?: ElementType;
-} & ComponentPropsWithoutRef<typeof NavigationMenuLink>) {
+## Sub links
+
+Point at a row on the left and the gray well on the right swaps to that row's own sub links.
+
+- Wrap `NavigationMenuSplit` around a list of rows and a well. Each row's `value` picks the pane it shows.
+
+```tsx
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLabel,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuSplit,
+  NavigationMenuSplitList,
+  NavigationMenuSplitPane,
+  NavigationMenuSplitPanes,
+  NavigationMenuSplitTrigger,
+  NavigationMenuTrigger,
+} from "@/components/custom/blocks/NavigationMenu";
+import {
+  ChartLineIcon,
+  LifeBuoyIcon,
+  RocketIcon,
+  ShieldCheckIcon,
+  UsersIcon,
+  WebhookIcon,
+  WorkflowIcon,
+} from "@/components/custom/ui/animated-icons";
+
+export default function ProductNav() {
   return (
-    <li>
-      <NavigationMenuLink
-        className={cn(
-          "block select-none space-y-1 rounded-md p-2.5 sm:p-3 leading-none no-underline outline-none transition-colors hover:bg-muted focus:bg-muted",
-          className,
-        )}
-        {...props}
-      >
-        <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-foreground">
-          {Icon && <Icon className="w-4 h-4 text-muted-foreground shrink-0" />}
-          {title}
-        </div>
-        <p className="line-clamp-2 text-xs sm:text-sm leading-snug text-muted-foreground mt-1 sm:mt-1.5">
-          {children}
-        </p>
-      </NavigationMenuLink>
-    </li>
+    <div className="mx-auto w-full max-w-2xl">
+      <NavigationMenu defaultValue="product">
+        <NavigationMenuList>
+          <NavigationMenuItem value="product">
+            <NavigationMenuTrigger>Product</NavigationMenuTrigger>
+            <NavigationMenuContent className="w-[17rem] sm:w-[36rem]">
+              <NavigationMenuSplit defaultValue="analytics">
+                <NavigationMenuSplitList>
+                  <NavigationMenuSplitTrigger value="analytics" icon={ChartLineIcon}>Analytics</NavigationMenuSplitTrigger>
+                  <NavigationMenuSplitTrigger value="automations" icon={WorkflowIcon}>Automations</NavigationMenuSplitTrigger>
+                  <NavigationMenuSplitTrigger value="integrations" icon={WebhookIcon}>Integrations</NavigationMenuSplitTrigger>
+                  <NavigationMenuSplitTrigger value="security" icon={ShieldCheckIcon}>Security</NavigationMenuSplitTrigger>
+                </NavigationMenuSplitList>
+                <NavigationMenuSplitPanes>
+                  <NavigationMenuSplitPane value="analytics">
+                    <NavigationMenuLabel>Analytics</NavigationMenuLabel>
+                    <NavigationMenuLink href="#" description="Live metrics for every team.">Dashboards</NavigationMenuLink>
+                    <NavigationMenuLink href="#" description="See where people drop off.">Funnels</NavigationMenuLink>
+                    <NavigationMenuLink href="#" description="Share a weekly summary.">Reports</NavigationMenuLink>
+                  </NavigationMenuSplitPane>
+                  <NavigationMenuSplitPane value="automations">
+                    <NavigationMenuLabel>Automations</NavigationMenuLabel>
+                    <NavigationMenuLink href="#" description="Build flows without code.">Workflows</NavigationMenuLink>
+                    <NavigationMenuLink href="#" description="Start on any event.">Triggers</NavigationMenuLink>
+                    <NavigationMenuLink href="#" description="Run on a timer.">Schedules</NavigationMenuLink>
+                  </NavigationMenuSplitPane>
+                  <NavigationMenuSplitPane value="integrations">
+                    <NavigationMenuLabel>Integrations</NavigationMenuLabel>
+                    <NavigationMenuLink href="#" description="Over 120 connected tools.">Browse all</NavigationMenuLink>
+                    <NavigationMenuLink href="#" description="Build on our endpoints.">API</NavigationMenuLink>
+                    <NavigationMenuLink href="#" description="Push events to your app.">Webhooks</NavigationMenuLink>
+                  </NavigationMenuSplitPane>
+                  <NavigationMenuSplitPane value="security">
+                    <NavigationMenuLabel>Security</NavigationMenuLabel>
+                    <NavigationMenuLink href="#" description="Okta, Google and more.">Single sign-on</NavigationMenuLink>
+                    <NavigationMenuLink href="#" description="Every change, recorded.">Audit logs</NavigationMenuLink>
+                    <NavigationMenuLink href="#" description="SOC 2 and GDPR.">Compliance</NavigationMenuLink>
+                  </NavigationMenuSplitPane>
+                </NavigationMenuSplitPanes>
+              </NavigationMenuSplit>
+            </NavigationMenuContent>
+          </NavigationMenuItem>
+
+          <NavigationMenuItem value="company">
+            <NavigationMenuTrigger>Company</NavigationMenuTrigger>
+            <NavigationMenuContent className="w-[17rem] sm:w-[20rem]">
+              <NavigationMenuLink href="#" icon={UsersIcon} description="The people behind the product.">
+                About us
+              </NavigationMenuLink>
+              <NavigationMenuLink href="#" icon={RocketIcon} description="Join a small, fast team.">
+                Careers
+              </NavigationMenuLink>
+              <NavigationMenuLink href="#" icon={LifeBuoyIcon} description="Talk to a real person.">
+                Contact
+              </NavigationMenuLink>
+            </NavigationMenuContent>
+          </NavigationMenuItem>
+
+          <NavigationMenuItem value="pricing">
+            <NavigationMenuLink href="#">Pricing</NavigationMenuLink>
+          </NavigationMenuItem>
+        </NavigationMenuList>
+      </NavigationMenu>
+    </div>
   );
 }
 ```
 
 ## About Shadcn Navigation Menu
 
-**What it is.** `NavigationMenu` (`NavigationMenuList`, `NavigationMenuItem`, `NavigationMenuTrigger`, `NavigationMenuContent`, `NavigationMenuIndicator`) provides animated site navigation with hover/click dropdown panels and a sliding active indicator.
+**What it is.** `NavigationMenu` is a floating pill of links and dropdown triggers. An active pill slides to the current page, a fainter pill follows the pointer, and every dropdown shares one panel that grows, shrinks and blurs from menu to menu.
 
-**How it is built.** Context-driven hierarchy (`NavigationMenu` → `NavigationMenuList` → `NavigationMenuItem` → `NavigationMenuTrigger` / `NavigationMenuContent`). Each trigger measures itself when it becomes active, and `NavigationMenuIndicator` slides to that position with a CSS transition. Panels are centred under the `<nav>` element.
+**How it is built.** Plain React, Tailwind and the shared animated icons, with no animation library. The panel and pills move with CSS transitions on the Soft settle curve, and rows blur in with the Web Animations API. Everything reads the shadcn theme tokens, and `prefers-reduced-motion` shows the end state at once.
 
-**When to use it.** Use `NavigationMenu` for top-level site headers and mega-menus. For desktop application command bars, use [Menubar](https://avaraui.com/docs/nextjs/menubar).
+**When to use it.** Use it for a marketing site header or a section switcher. It is the centre piece only, so put your logo and call to action beside it, or take [Navbar](https://avaraui.com/docs/nextjs/navbar) for a complete header with a mobile drawer.
 
 ## For AI agents
 
 **When to use**
 
-- Top-level site navigation bars with animated dropdown viewports and sliding active indicators (`variant="default" | "minimal" | "glass"`)
+- A site header or section switcher with links and grouped dropdown panels
 
 **When not to use**
 
+- A full header with logo, actions and a mobile drawer — use [Navbar](https://avaraui.com/docs/nextjs/navbar)
 - Desktop File/Edit/View command bars — use [Menubar](https://avaraui.com/docs/nextjs/menubar)
-- Breadcrumb hierarchy trails — use [Breadcrumb](https://avaraui.com/docs/nextjs/breadcrumb)
+- Position in a hierarchy — use [Breadcrumb](https://avaraui.com/docs/nextjs/breadcrumb)
 
 **Agent notes**
 
-- Installs via `navigation-menu` (`@/components/custom/blocks/NavigationMenu`)
-- Keep the `NavigationMenu` → `NavigationMenuList` → `NavigationMenuItem` → `NavigationMenuTrigger` / `NavigationMenuContent` hierarchy intact. Every `NavigationMenuItem` needs a unique `value`, and using these parts outside `NavigationMenu` throws.
-- `NavigationMenuIndicator` only slides to a `NavigationMenuTrigger`. A plain link item (an `<a>` inside a `NavigationMenuItem`) gets no indicator.
-- `color` accepts `"primary"`, `"indigo"`, `"rose"`, `"emerald"`, `"zinc"` or a hex string starting with `#`. Any other name falls back to `"primary"`.
-- Mark the current page with `active` on `NavigationMenuLink`, which also sets `aria-current="page"`.
-- The only npm dependency is `lucide-react`; the item also installs a small `navigation-menu-theme` helper file beside it.
+- Installs via `navigation-menu` (`@/components/custom/blocks/NavigationMenu`). There is no `variant` or `color` prop, so there is nothing to ask the user about its look.
+- Keep the hierarchy `NavigationMenu` → `NavigationMenuList` → `NavigationMenuItem` → `NavigationMenuTrigger` + `NavigationMenuContent` (or a `NavigationMenuLink`). Every item needs a unique `value`.
+- It renders plain `<a>` links. Pass your router's navigation in `onClick`, or wrap the link yourself.
+- Give `NavigationMenuContent` an explicit width in `className` (`w-[17rem] sm:w-[34rem]`). The panel sizes itself from it and clamps to the screen.
+- For a menu with sub links, use `NavigationMenuSplit` inside `NavigationMenuContent`: `NavigationMenuSplitList` holds `NavigationMenuSplitTrigger` rows, `NavigationMenuSplitPanes` holds one `NavigationMenuSplitPane` per row, and each row's `value` must equal its pane's `value`.
+- Icons come from `@/components/custom/ui/animated-icons`, and it installs with the item.
 
 ## Props Reference
 
-| Component | Prop | Type | Default | Description |
+| Part | Prop | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `NavigationMenu` | `variant` | `"default" \| "minimal" \| "glass"` | `"default"` | Determines the core visual architecture and styling of the navigation bar and its dropdown menus. |
-| `NavigationMenu` | `color` | `"primary" \| "indigo" \| "rose" \| "emerald" \| "zinc" \| string` | `"primary"` | Applies the active color theme to the hover states, soft backgrounds, and the sliding indicator. Fully supports custom hex codes; unrecognised names fall back to `"primary"`. |
-| `NavigationMenuItem` | `value` | `string` | Required | A unique string identifier used by the internal context engine to link the `Trigger` to its specific `Content` dropdown. |
-| `NavigationMenuLink` | `active` | `boolean` | `false` | Manually forces the link into an active state, applying the soft background color of your currently selected theme. |
+| `NavigationMenu` | `value` | `string \| null` | `undefined` | The current page's item value. Pass it to control the active pill. |
+| `NavigationMenu` | `defaultValue` | `string \| null` | `null` | The starting current page when uncontrolled. |
+| `NavigationMenu` | `onValueChange` | `(value: string) => void` | - | Runs when a link is clicked. |
+| `NavigationMenuItem` | `value` | `string` | Required | Ties the item to the active pill and its panel. |
+| `NavigationMenuSplit` | `defaultValue` | `string` | Required | The row whose pane shows first. |
+| `NavigationMenuSplitTrigger`, `NavigationMenuSplitPane` | `value` | `string` | Required | Pairs a left row with the pane it shows. The row also takes `icon` and `description`. |
+| `NavigationMenuLink` | `active` | `boolean` | item matches `value` | Forces the current-page state and sets `aria-current="page"`. |
+| `NavigationMenuLink` | `icon` | `IconComponent` | - | Inside a panel, an icon in a soft well beside the title. |
+| `NavigationMenuLink` | `description` | `ReactNode` | - | Inside a panel, muted text under the title. |
 
 ## Works with other components
 
-- Pair `NavigationMenu` with [Navbar](https://avaraui.com/docs/nextjs/navbar) and [Theme Switcher](https://avaraui.com/docs/nextjs/theme-switcher) in site headers.
-- Use [Menubar](https://avaraui.com/docs/nextjs/menubar) for desktop File/Edit/View command bars instead of site navigation.
-- Add a [Breadcrumb](https://avaraui.com/docs/nextjs/breadcrumb) below the header to show where the current page sits.
-
-## How does variant="minimal" change NavigationMenu?
-
-`variant="minimal"` makes the pill container around `NavigationMenuList` transparent with no border or shadow. The dropdown panels keep their tinted background and shadow, and `NavigationMenuIndicator` still draws a soft highlight behind the active trigger rather than an underline.
-
-## How do I change the NavigationMenu accent color?
-
-Pass `color` to `NavigationMenu`. Use `"primary"`, `"indigo"`, `"rose"`, `"emerald"`, `"zinc"` or a hex string such as `"#0ea5e9"`. It tints the indicator, link hover and the default and minimal panels. Any other name falls back to `"primary"`, which follows your theme token.
+- Pair it with [Navbar](https://avaraui.com/docs/nextjs/navbar) when you need a full header, or place it inside your own header beside a logo and button.
+- Use [Vertical Tabs](https://avaraui.com/docs/nextjs/vertical-tabs) when the links switch panels on the same page instead of going to other pages.
+- Add a [Breadcrumb](https://avaraui.com/docs/nextjs/breadcrumb) below it to show where the page sits.
+- Use [Menubar](https://avaraui.com/docs/nextjs/menubar) for File/Edit/View style application menus.
 
 ## How do I mark the current page in NavigationMenu?
 
-Set `active` on the matching `NavigationMenuLink`. It adds a soft accent background with semibold text, sets `data-active`, and adds `aria-current="page"` so screen readers announce the current link. `NavigationMenu` does not read the router, so you pass `active` yourself.
+Set `defaultValue` (or `value` with `onValueChange`) to the `value` of the matching `NavigationMenuItem`. The active pill rests on it, and a link click moves it. To follow your router instead, pass `value={currentRoute}` and leave the clicks to the router.
+
+## How do I add sub links under a menu item?
+
+Put `NavigationMenuSplit` inside `NavigationMenuContent`. A pane can hold sub links or any content you like. Pointing at, focusing or tapping a `NavigationMenuSplitTrigger` row blurs in the pane with the same `value`, and a gray pill slides to the active row. `ArrowRight` moves into the pane and `ArrowLeft` back to the row. Below 640 px the well stacks under the rows.
+
+## Why does one panel move between menus?
+
+All `NavigationMenuContent` blocks render into the same panel. Each one reports its size, so the panel grows or shrinks to meet the menu you moved to, while the old menu blurs out and the new one blurs in from the side it sits on.
 
 ## Does NavigationMenu work with touch and the keyboard?
 
-Hover opens a panel only for mouse pointers; on touch devices a tap on `NavigationMenuTrigger` toggles it. Focusing a trigger also opens its panel. The component has no Escape handler and no `aria-expanded`, so add those yourself if your design needs them.
+Hover only opens a panel for a mouse. On touch a tap on a trigger toggles it, and a click on a hovered trigger pins it open. `ArrowDown` or `Tab` on an open trigger moves into the panel, the arrow keys move between rows, `Left` and `Right` move along the bar, and `Escape` closes and returns focus to the trigger.
 
-## Why does NavigationMenu throw a "must be used within" error?
+## How does it behave on small screens?
 
-`NavigationMenuList`, `NavigationMenuTrigger`, `NavigationMenuContent` and `NavigationMenuIndicator` read context from the root and throw when rendered outside `NavigationMenu`. `NavigationMenuTrigger` and `NavigationMenuContent` also throw outside a `NavigationMenuItem`, which supplies the `value` that links them. Wrap the parts in the full hierarchy to fix it.
+The bar uses smaller type under 640 px and scrolls sideways if the links do not fit. The panel is centred under its trigger and clamped to 8 px from each screen edge, so give `NavigationMenuContent` a width that fits a phone, as in the examples.
 
-## When should I pick NavigationMenu instead of Navbar?
+## Why was `variant` and `color` removed?
 
-Choose `NavigationMenu` when you only need the pill bar with hover dropdown panels and a sliding indicator, and you supply your own header layout. It has no mobile slide-out drawer. Choose [Navbar](https://avaraui.com/docs/nextjs/navbar) when you want a complete header with a built-in mobile drawer.
+The old `default`, `minimal` and `glass` skins and the `color` prop are gone. The look now follows your theme tokens, so a theme preset restyles it, and one design replaces three. `NavigationMenuIndicator` is gone too, because the list draws both pills itself.
 
 ---
 

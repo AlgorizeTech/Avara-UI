@@ -37,6 +37,7 @@ export const PREVIEW_NAME_OVERRIDES: Record<string, string> = {
   "auth-forms": "login-form",
   "file-upload": "upload",
   "fleet-tracker": "fleet",
+  map: "store-locator",
   navigation: "navigation-menu",
   "qr-code-generator": "qr-code",
   "split-scroll-stepper": "scroll-accordion",

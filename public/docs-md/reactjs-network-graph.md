@@ -1,14 +1,12 @@
 ---
 title: "Shadcn Network Graph"
-description: "A network graph of avatars: a layered orbital visual that spreads items evenly across concentric rings. Free shadcn/ui component for React and Tailwind CSS."
+description: "A linked node graph: a hub in the centre, people around it and soft lines between them. Free shadcn/ui Network Graph component for React and Tailwind CSS."
 url: https://avaraui.com/docs/nextjs/network-graph
 ---
 
 # Shadcn Network Graph
 
-A network graph of avatars: a layered orbital visual that spreads items evenly across concentric rings. It suits community showcases, team maps, social proof sections and relationship-driven hero layouts.
-
-Assign each node a `ring` index and the component spaces that ring evenly across a full 360°, in percentages that scale to any box. Hover an avatar for its tooltip, or hit the reload button to replay the staggered spring entrance.
+A linked node graph: a hub in the centre, people around it and soft lines between them. Hover a node to light up its connections and fade the rest, as a still map or as rings that turn.
 
 ## Installation
 
@@ -25,149 +23,206 @@ npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
 npx shadcn@latest add @avara-ui/network-graph
 ```
 
-## Interactive rings
+## Web
 
-Drag the sliders above to reshape the orbits live, then copy the numbers straight into your own `NetworkGraph`.
+A still map. Hover or focus a node to trace its links, click to pin it.
 
-- `ringCount` is how many orbits draw. A node whose `ring` exceeds this is **not rendered at all**.
-- Use `animateOrbit={false}` to stop the planetary motion. `animateIn` is separate, so the entrance still plays.
+- `hubId` puts one node in the centre. Leave it out for a map with no hub.
+- `links` are `{ source, target }` pairs of node ids. Unknown ids are ignored.
 
 ```tsx
 import {
   NetworkGraph,
   type NetworkNode,
+  type NetworkLink,
 } from "@/components/custom/blocks/NetworkGraphBlock";
 
-const users: NetworkNode[] = [
-  // Ring 1 (inner)
-  { id: "1", ring: 1, image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790148865/80-1790148865113.jpg", label: "Sarah J." },
-  { id: "2", ring: 1, image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790148864/80-1-1790148865111.jpg", label: "David B." },
-  // No image? `fallback` renders the initials tile instead.
-  { id: "3", ring: 1, fallback: "JW", label: "James W." },
-  { id: "4", ring: 1, image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790148865/80-3-1790148865112.jpg", label: "Lisa M." },
+const img = (path: string) => `https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_160,c_limit/${path}`;
 
-  // Ring 2 (outer)
-  { id: "5", ring: 2, image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790148865/80-4-1790148865113.jpg", label: "Emma R." },
-  { id: "6", ring: 2, image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_160,c_limit/v1790158813/photo-1494790108377-be9c29b29330-1790158812212.jpg", label: "Noah P." },
-  { id: "7", ring: 2, fallback: "MK", label: "Mike K." },
-  { id: "8", ring: 2, image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790148864/80-2-1790148865112.jpg", label: "Ava T.", size: "sm" },
-  { id: "9", ring: 2, image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_160,c_limit/v1790150480/photo-1507003211169-0a1dd7228f2d-1790150482276.jpg", label: "Ethan C." },
-  { id: "10", ring: 2, image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_160,c_limit/v1790150483/photo-1534528741775-53994a69daeb-1790150482280.jpg", label: "Olivia S.", size: "lg" },
-  { id: "11", ring: 2, image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_160,c_limit/v1790158814/photo-1500648767791-00dcc994a43e-1790158812212.jpg", label: "Liam H." },
-  { id: "12", ring: 2, fallback: "PL", label: "Priya L.", size: "sm" },
+const hub: NetworkNode = { id: "you", label: "You", role: "Founder", image: img("v1790150481/photo-1517841905240-472988babdf9-1790150482277.jpg") };
 
-  // Ring 3 (outer)
-  { id: "13", ring: 3, image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_160,c_limit/v1790158814/photo-1438761681033-6461ffad8d80-1790158812210.jpg", label: "Chloe D.", size: "sm" },
-  { id: "14", ring: 3, image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_160,c_limit/v1790158813/photo-1472099645785-5658abf4ff4e-1790158812210.jpg", label: "Marcus V.", size: "sm" },
-  { id: "15", ring: 3, image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_160,c_limit/v1790159965/photo-1519085360753-af0119f7cbe7-1790159970113.jpg", label: "Zoe N.", size: "md" },
-  { id: "16", ring: 3, fallback: "AJ", label: "Aaron J.", size: "sm" },
-  { id: "17", ring: 3, image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_160,c_limit/v1790150480/photo-1506794778202-cad84cf45f1d-1790150482275.jpg", label: "Nina F.", size: "sm" },
-  { id: "18", ring: 3, image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_160,c_limit/v1790150482/photo-1524504388940-b1c1722653e1-1790150482279.jpg", label: "Owen G.", size: "sm" },
-  { id: "19", ring: 3, fallback: "TR", label: "Tara R.", size: "sm" },
-  { id: "20", ring: 3, image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_160,c_limit/v1790158814/photo-1522075469751-3a6694fb2f61-1790158812213.jpg", label: "Felix Q.", size: "sm" },
+const members: NetworkNode[] = [
+  { id: "sarah", label: "Sarah Johnson", role: "Design lead", image: img("v1790148865/80-1790148865113.jpg") },
+  { id: "david", label: "David Brooks", role: "Brand designer", image: img("v1790148864/80-1-1790148865111.jpg") },
+  { id: "lisa", label: "Lisa Moreno", role: "Illustrator", image: img("v1790148865/80-3-1790148865112.jpg") },
+  { id: "james", label: "James Wu", role: "Staff engineer" },
+  { id: "emma", label: "Emma Reyes", role: "Frontend", image: img("v1790148865/80-4-1790148865113.jpg") },
+  { id: "noah", label: "Noah Patel", role: "Platform", image: img("v1790158813/photo-1494790108377-be9c29b29330-1790158812212.jpg") },
+  { id: "ava", label: "Ava Turner", role: "Support", image: img("v1790148864/80-2-1790148865112.jpg") },
+  { id: "ethan", label: "Ethan Cole", role: "Backend", image: img("v1790150480/photo-1507003211169-0a1dd7228f2d-1790150482276.jpg") },
+  { id: "olivia", label: "Olivia Stone", role: "Product manager", image: img("v1790150483/photo-1534528741775-53994a69daeb-1790150482280.jpg") },
+  { id: "liam", label: "Liam Hart", role: "Researcher", image: img("v1790158814/photo-1500648767791-00dcc994a43e-1790158812212.jpg") },
+  { id: "priya", label: "Priya Lal", role: "Analyst" },
+  { id: "chloe", label: "Chloe Dunn", role: "Motion designer", image: img("v1790158814/photo-1438761681033-6461ffad8d80-1790158812210.jpg") },
+  { id: "marcus", label: "Marcus Vega", role: "Growth", image: img("v1790158813/photo-1472099645785-5658abf4ff4e-1790158812210.jpg") },
+  { id: "zoe", label: "Zoe Nakamura", role: "Community", image: img("v1790159965/photo-1519085360753-af0119f7cbe7-1790159970113.jpg") },
+  { id: "aaron", label: "Aaron Jones", role: "QA" },
+  { id: "nina", label: "Nina Fox", role: "Content", image: img("v1790150480/photo-1506794778202-cad84cf45f1d-1790150482275.jpg") },
+  { id: "owen", label: "Owen Gray", role: "Sales", image: img("v1790150482/photo-1524504388940-b1c1722653e1-1790150482279.jpg") },
+  { id: "tara", label: "Tara Ross", role: "Finance" },
+  { id: "felix", label: "Felix Quinn", role: "Security", image: img("v1790158814/photo-1522075469751-3a6694fb2f61-1790158812213.jpg") },
+  { id: "mia", label: "Mia Clarke", role: "People", image: img("v1790082180/pexels-photo-1520760-1790082180553.jpg") },
+  { id: "kai", label: "Kai Sato", role: "Data", image: img("v1790145139/pexels-photo-1036623-1790145143487.jpg") },
+  { id: "rhea", label: "Rhea Dutta", role: "Legal", image: img("v1790145139/pexels-photo-1587009-1790145143488.jpg") },
+  { id: "leo", label: "Leo Marsh", role: "Partnerships", image: img("v1790145139/pexels-photo-3775534-1790145143488.jpg") },
+  { id: "isla", label: "Isla Burke", role: "Design ops", image: img("v1790145141/pexels-photo-6311475-1790145143489.jpg") },
+  { id: "jude", label: "Jude Okafor", role: "Infra", image: img("v1790145142/pexels-photo-2043590-1790145143488.jpg") },
 ];
 
-export default function OrbitGraph() {
-  // `ringCount` decides how many orbits render; `baseRadius` is the first
-  // ring's radius and `ringGap` the distance to each next one — both as a
-  // percentage of the square container, so the layout scales on any screen.
-  // `orbitSpeed` multiplies the rotation rate.
-  return (
-    <NetworkGraph
-      nodes={users}
-      ringCount={3}
-      baseRadius={18}
-      ringGap={16}
-      orbitSpeed={1}
-      centerNode={{ image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_160,c_limit/v1790150481/photo-1517841905240-472988babdf9-1790150482277.jpg", label: "You" }}
-    />
-  );
+const nodes: NetworkNode[] = [hub, ...members];
+
+// The founder reaches every fourth person; everyone else knows the next one along and a few across.
+const links: NetworkLink[] = members.flatMap((m, i) => [
+  ...(i % 4 === 0 ? [{ source: "you", target: m.id }] : []),
+  { source: m.id, target: members[(i + 1) % members.length].id },
+  ...(i % 2 === 0 ? [{ source: m.id, target: members[(i + 3) % members.length].id }] : []),
+  ...(i % 3 === 0 ? [{ source: m.id, target: members[(i + 9) % members.length].id }] : []),
+  ...(i % 4 === 1 ? [{ source: m.id, target: members[(i + 13) % members.length].id }] : []),
+]);
+
+
+export default function TeamMap() {
+  return <NetworkGraph nodes={nodes} links={links} hubId="you" />;
+}
+```
+
+## Orbit
+
+The rings turn on their own and stop while the pointer is over the graph. Lines appear only for the node you hover.
+
+- `layout="orbit"` turns the rings. Alternate rings run in opposite directions.
+- `orbitSpeed` multiplies the turning speed. Reduced motion keeps the rings still.
+
+```tsx
+import {
+  NetworkGraph,
+  type NetworkNode,
+  type NetworkLink,
+} from "@/components/custom/blocks/NetworkGraphBlock";
+
+const img = (path: string) => `https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_160,c_limit/${path}`;
+
+const hub: NetworkNode = { id: "you", label: "You", role: "Founder", image: img("v1790150481/photo-1517841905240-472988babdf9-1790150482277.jpg") };
+
+const members: NetworkNode[] = [
+  { id: "sarah", label: "Sarah Johnson", role: "Design lead", image: img("v1790148865/80-1790148865113.jpg") },
+  { id: "david", label: "David Brooks", role: "Brand designer", image: img("v1790148864/80-1-1790148865111.jpg") },
+  { id: "lisa", label: "Lisa Moreno", role: "Illustrator", image: img("v1790148865/80-3-1790148865112.jpg") },
+  { id: "james", label: "James Wu", role: "Staff engineer" },
+  { id: "emma", label: "Emma Reyes", role: "Frontend", image: img("v1790148865/80-4-1790148865113.jpg") },
+  { id: "noah", label: "Noah Patel", role: "Platform", image: img("v1790158813/photo-1494790108377-be9c29b29330-1790158812212.jpg") },
+  { id: "ava", label: "Ava Turner", role: "Support", image: img("v1790148864/80-2-1790148865112.jpg") },
+  { id: "ethan", label: "Ethan Cole", role: "Backend", image: img("v1790150480/photo-1507003211169-0a1dd7228f2d-1790150482276.jpg") },
+  { id: "olivia", label: "Olivia Stone", role: "Product manager", image: img("v1790150483/photo-1534528741775-53994a69daeb-1790150482280.jpg") },
+  { id: "liam", label: "Liam Hart", role: "Researcher", image: img("v1790158814/photo-1500648767791-00dcc994a43e-1790158812212.jpg") },
+  { id: "priya", label: "Priya Lal", role: "Analyst" },
+  { id: "chloe", label: "Chloe Dunn", role: "Motion designer", image: img("v1790158814/photo-1438761681033-6461ffad8d80-1790158812210.jpg") },
+  { id: "marcus", label: "Marcus Vega", role: "Growth", image: img("v1790158813/photo-1472099645785-5658abf4ff4e-1790158812210.jpg") },
+  { id: "zoe", label: "Zoe Nakamura", role: "Community", image: img("v1790159965/photo-1519085360753-af0119f7cbe7-1790159970113.jpg") },
+  { id: "aaron", label: "Aaron Jones", role: "QA" },
+  { id: "nina", label: "Nina Fox", role: "Content", image: img("v1790150480/photo-1506794778202-cad84cf45f1d-1790150482275.jpg") },
+  { id: "owen", label: "Owen Gray", role: "Sales", image: img("v1790150482/photo-1524504388940-b1c1722653e1-1790150482279.jpg") },
+  { id: "tara", label: "Tara Ross", role: "Finance" },
+  { id: "felix", label: "Felix Quinn", role: "Security", image: img("v1790158814/photo-1522075469751-3a6694fb2f61-1790158812213.jpg") },
+  { id: "mia", label: "Mia Clarke", role: "People", image: img("v1790082180/pexels-photo-1520760-1790082180553.jpg") },
+  { id: "kai", label: "Kai Sato", role: "Data", image: img("v1790145139/pexels-photo-1036623-1790145143487.jpg") },
+  { id: "rhea", label: "Rhea Dutta", role: "Legal", image: img("v1790145139/pexels-photo-1587009-1790145143488.jpg") },
+  { id: "leo", label: "Leo Marsh", role: "Partnerships", image: img("v1790145139/pexels-photo-3775534-1790145143488.jpg") },
+  { id: "isla", label: "Isla Burke", role: "Design ops", image: img("v1790145141/pexels-photo-6311475-1790145143489.jpg") },
+  { id: "jude", label: "Jude Okafor", role: "Infra", image: img("v1790145142/pexels-photo-2043590-1790145143488.jpg") },
+];
+
+const nodes: NetworkNode[] = [hub, ...members];
+
+// The founder reaches every fourth person; everyone else knows the next one along and a few across.
+const links: NetworkLink[] = members.flatMap((m, i) => [
+  ...(i % 4 === 0 ? [{ source: "you", target: m.id }] : []),
+  { source: m.id, target: members[(i + 1) % members.length].id },
+  ...(i % 2 === 0 ? [{ source: m.id, target: members[(i + 3) % members.length].id }] : []),
+  ...(i % 3 === 0 ? [{ source: m.id, target: members[(i + 9) % members.length].id }] : []),
+  ...(i % 4 === 1 ? [{ source: m.id, target: members[(i + 13) % members.length].id }] : []),
+]);
+
+
+export default function TeamOrbit() {
+  return <NetworkGraph nodes={nodes} links={links} hubId="you" layout="orbit" />;
 }
 ```
 
 ## About Shadcn Network Graph
 
-**What it is.** **Shadcn Network Graph** (`NetworkGraph`) is an orbital avatar graph that arranges nodes across concentric percentage-scaled rings with hover labels and a staggered spring entrance. Positions come from the ring index and node order, not from a force simulation.
+**What it is.** **Shadcn Network Graph** (`NetworkGraph`) draws people, tools or accounts as nodes with links between them. Hovering or focusing a node traces its connections and blurs everything else.
 
-**How it is built.** Each `NetworkNode` declares a `ring` index and either an `image` or `fallback` initials; `NetworkGraph` spaces each ring evenly around 360°, starting at the top, using `baseRadius`, `ringGap`, `ringCount`, and `orbitSpeed`, with independent `animateOrbit` and `animateIn` controls. The entrance is CSS keyframes and the orbit is a `requestAnimationFrame` loop that pauses while the graph is off screen.
+**How it is built.** `nodes` and `links` are plain data. The nodes you do not name as `hubId` are placed on one, two or three rings, more on the longer outer rings. `layout="web"` scatters them slightly on a wide stage and can pin any node with `x` and `y`; `layout="orbit"` turns the rings with a frame loop that eases to a stop on hover and pauses off screen. Links are an SVG layer under HTML buttons, so every node is focusable. Entrances are blur-and-scale keyframes, and the only dependency is the shared animate helpers. Reduced motion shows the end state.
 
-**When to use it.** Use it for community directories, team hubs, integration ecosystems, and social-proof hero sections.
+**When to use it.** Use it for team and community maps, integration hubs and relationship views of roughly 6 to 40 nodes. For a hierarchy use Agent Graph, and for a short member row use Avatar Stack.
 
 ## For AI agents
 
 **When to use**
 
-- Community directories, team hubs
-- Integration ecosystems, social-proof hero sections
+- A hub with connected people, tools or integrations
+- A relationship map that visitors explore by hovering
 
 **When not to use**
 
-- A tiered hierarchy with a central node: use [User Graph](https://avaraui.com/docs/reactjs/user-graph)
-- A simple overlapping row of avatars: use [Avatar Stack](https://avaraui.com/docs/reactjs/avatar-stack)
+- A parent and child tree: use [Agent Graph](https://avaraui.com/docs/reactjs/agent-graph)
+- A compact row of faces: use [Avatar Stack](https://avaraui.com/docs/reactjs/avatar-stack)
+- Hundreds of nodes or a draggable, force-directed canvas: use a graph library
 
 **Agent notes**
 
-- `NetworkGraph` takes `nodes` (`NetworkNode[]` with `id`, `ring`, `label`, and `image` or `fallback`), `ringCount`, `baseRadius`, `ringGap`, `orbitSpeed`, `animateOrbit`, and `animateIn`.
-- Nodes whose `ring` exceeds `ringCount` are omitted from rendering.
-- Keep outer rings denser than inner ones and set `size: "sm"` on nodes in distant rings for visual depth. An unknown `size` string falls back to `"md"`.
-- A node's `label` appears only on hover, not on keyboard focus. The `centerNode` label is different: it is always visible under the hub.
-- `orbitSpeed={0}` does not stop the orbit (it falls back to 1). Use `animateOrbit={false}`.
-- There is no `prefers-reduced-motion` handling, so turn off `animateOrbit` and `animateIn` yourself for users who ask for reduced motion.
+- Import `NetworkGraph` from `@/components/custom/blocks/NetworkGraphBlock`. Required: `nodes` (`{ id, label, role?, image?, fallback?, icon?, x?, y?, size? }`) and `links` (`{ source, target }`).
+- Every node needs a unique `id`. A node with no `image` or `icon` shows initials on a hue taken from its label.
+- Ask whether the user wants a still map (`layout="web"`, default) or turning rings (`layout="orbit"`), and the card (`variant="tray"`, default) or no surface (`variant="bare"`).
 
 ## Props Reference
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `nodes` | `NetworkNode[]` | Required | The avatars to place. Each node is grouped by its `ring` and spaced evenly around that orbit. |
-| `centerNode` | `&#123; image?, fallback?, label? &#125;` | `undefined` | Optional hub avatar rendered at the centre of every ring. Its `label` is always visible below it. |
-| `ringCount` | `number` | `3` | How many orbits to draw. Nodes whose `ring` exceeds this are not rendered. |
-| `baseRadius` | `number` | `15` | Radius of the first ring, as a percentage of the square container. |
-| `ringGap` | `number` | `15` | Percentage added to the radius for each subsequent ring. |
-| `animateIn` | `boolean` | `true` | Plays the staggered spring entrance on mount. |
-| `animateOrbit` | `boolean` | `true` | Continuously rotates each ring, alternating direction per ring while counter-rotating the avatars so they stay upright. |
-| `orbitSpeed` | `number` | `1` | Speed multiplier for the orbit — `2` is twice as fast. |
+| `nodes` | `NetworkNode[]` | Required | The nodes to draw. |
+| `links` | `NetworkLink[]` | Required | Pairs of node ids to connect. |
+| `hubId` | `string` | `undefined` | Node placed in the centre, drawn larger with a soft pulse. |
+| `layout` | `"web" \| "orbit"` | `"web"` | A still map, or rings that turn and stop on hover. |
+| `variant` | `"tray" \| "bare"` | `"tray"` | Lit card, or no surface. |
+| `flow` | `boolean` | `true` | Light travelling along the links. |
+| `orbitSpeed` | `number` | `1` | Turning speed multiplier for `orbit`. |
 
-### NetworkNode Object
+### NetworkNode
 
-| Property | Type | Default | Description |
-| --- | --- | --- | --- |
-| `id` | `string` | Required | Stable React key for the node. |
-| `ring` | `number` | Required | Which orbit the node belongs to — `1` is innermost. |
-| `image` | `string` | `undefined` | Avatar image URL. |
-| `fallback` | `string` | `undefined` | Initials shown when no `image` is given. |
-| `label` | `string` | `undefined` | Tooltip text revealed on hover. |
-| `size` | `"sm" \| "md" \| "lg"` | `"md"` | Avatar diameter — use smaller sizes on outer rings to suggest depth. |
+| Property | Type | Description |
+| --- | --- | --- |
+| `id`, `label` | `string` | Required. The label shows on hover. |
+| `role` | `string` | Second line on the label, shown from small screens up. |
+| `image`, `icon`, `fallback` | `string`, `ReactNode`, `string` | Face, in that order. Initials when none is given. |
+| `x`, `y` | `number` | `web` only. Position in percent; omit both to auto-place. |
+| `size` | `"sm" \| "md" \| "lg"` | Face size. Outer rings default to `"sm"` in a three-ring graph. |
 
 ## Works with other components
 
-- Pair `NetworkGraph` with [User Graph](https://avaraui.com/docs/reactjs/user-graph) for tiered AI agent hierarchies.
-- Use [Avatar Stack](https://avaraui.com/docs/reactjs/avatar-stack) for compact inline member rows.
-- Use [Radial Orbital Timeline](https://avaraui.com/docs/reactjs/radial-orbital-timeline) for interactive milestone rings.
-- Reach for [Agent Graph](https://avaraui.com/docs/reactjs/agent-graph) when the nodes form a lead-and-worker tree rather than sitting on rings.
+- [Agent Graph](https://avaraui.com/docs/reactjs/agent-graph) when the nodes form a lead-and-worker tree rather than a hub.
+- [Avatar Stack](https://avaraui.com/docs/reactjs/avatar-stack) for a compact member row next to the graph.
+- [User Graph](https://avaraui.com/docs/reactjs/user-graph) for a user with tools and sub-agents orbiting it.
 
-## Can I pause the orbital rotation while keeping the entrance animation?
+## How do I place nodes myself instead of using the rings?
 
-Yes. Pass `animateOrbit={false}` to keep nodes stationary on their rings while `animateIn` still plays the staggered spring entrance. The two props are independent, so `animateIn={false}` alone skips the entrance and leaves the rings turning. Both props default to `true`.
+In `layout="web"`, set `x` and `y` (percent of the stage, 0 to 100) on a node. A node with both set is never moved. In `orbit` they are ignored, because the rings decide.
 
-## What happens if a node has no `image` URL?
+## When does the orbit stop?
 
-Give the `NetworkNode` a `fallback` string such as initials, and `NetworkGraph` shows it uppercase in a round tile instead of an image. If a node has neither `image` nor `fallback`, the circle renders empty, so always supply one of the two.
+While the pointer is over the graph, while a node is focused or pinned, off screen, and always under `prefers-reduced-motion`. The speed eases to zero and back, so nothing jumps.
 
-## How do I choose which ring a NetworkGraph avatar sits on?
+## How do I use logos instead of faces?
 
-Set `ring` on each `NetworkNode`, where `1` is the innermost orbit. Nodes sharing a `ring` are spread at equal angles in array order, starting at the top. A node whose `ring` is above `ringCount` is not rendered, so raise `ringCount` when you add an outer ring.
+Pass an `icon` node (an inline SVG) on each `NetworkNode`. It inherits `currentColor` and fills half of the face.
 
-## How fast does each NetworkGraph ring orbit, and can I change it?
+## Is the graph keyboard accessible?
 
-Ring `n` completes a lap in `(35 + 10n) / orbitSpeed` seconds, so outer rings turn more slowly. Even-numbered rings run in the opposite direction. Changing `orbitSpeed` applies from the ring's current angle without a jump, and avatars are counter-rotated to stay upright.
+Every node is a button. Focusing one traces its links like hovering, Enter or Space pins it and Escape clears the pin.
 
-## Does NetworkGraph pause when off screen or respect reduced motion?
+## How many nodes can it hold?
 
-It pauses when off screen: each ring's animation frame loop starts and stops with an `IntersectionObserver`. It does not read `prefers-reduced-motion`, so pass `animateOrbit={false}` and `animateIn={false}` yourself when a user prefers less motion. Where `IntersectionObserver` is unavailable, the loop simply runs all the time.
-
-## Can I use NetworkGraph without Next.js?
-
-Yes. The block has no `next/*` imports and no npm dependencies. It installs the shadcn `utils` item plus a small `motion-curves.ts` helper for the spring easing. Avatars render as plain `<img>` tags, so remote image hosts need no framework configuration.
+It is tuned for about 6 to 40. One ring below 7 nodes, two up to 14 and three above that. For more, filter the data before passing it in.
 
 ---
 

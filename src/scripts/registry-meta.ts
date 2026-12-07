@@ -89,6 +89,13 @@ export const NAME_OVERRIDES: Record<string, string> = {
   "VoiceNoteBlock.tsx": "voice-note",
   "ArcProcessBlock.tsx": "arc-process",
   "HoverPeekBlock.tsx": "hover-peek",
+  "StoreLocatorBlock.tsx": "store-locator",
+  "PropertyMapBlock.tsx": "property-map",
+  "RouteMapBlock.tsx": "route-map",
+  "DispatchMapBlock.tsx": "dispatch-map",
+  "CoverageMapBlock.tsx": "coverage-map",
+  "HeatMapBlock.tsx": "heat-map",
+  "IncidentMapBlock.tsx": "incident-map",
 };
 
 export const META: Record<string, ItemMeta> = {
@@ -275,9 +282,9 @@ export const META: Record<string, ItemMeta> = {
   },
   "date-range-picker": {
     description:
-      "An interactive Date Range Picker featuring single month, dual-month, and rate-priced calendar layouts with customizable theme colors.",
+      "A soft, animated start-to-end date picker: a pill field that opens a two-month calendar with a filled range band, gliding end pills and optional quick ranges. Use it for stays, reports and time off.",
     categories: ["forms", "utilities"],
-    docs: "Named export: DateRangePicker. Supports variant=('single' | 'dual' | 'priced-single' | 'priced-dual'), getPrice, color, value={from, to}, onChange, disablePast / minDate / maxDate. `showTime` adds Start / End time columns: the card opens as a bare calendar (empty when uncontrolled) and a time rail unfolds beside it on the first pick — under it when narrow — and folds away on Clear; `timeFormat` (12h | 24h) and `minuteStep` tune the columns. Installs time-picker alongside.",
+    docs: "Named exports: DateRangePicker, DateRange, DateRangePreset. `value` is { from, to } (each Date | null) with `onChange`, or uncontrolled when omitted; `onComplete` fires once both ends are set. `months` (1 | 2) shows two side by side from 768 px up, `presets` (true or { label, range }[]) adds quick ranges, `getPrice` puts a note under each day. `inline` draws the calendar on the page; `disablePast`, `minDate`, `maxDate`, `weekStartsOn` and `locale` bound and localise it. One look, themed by tokens: there is no variant or color prop.",
   },
   "otp-input": {
     description:
@@ -485,15 +492,15 @@ export const META: Record<string, ItemMeta> = {
   },
   "navigation-menu": {
     description:
-      "A horizontal navigation bar with dropdown panels and a sliding active indicator. Use it for primary site navigation with grouped links.",
+      "A floating pill nav with a sliding active pill, a hover pill and one dropdown panel that morphs between menus. Use it for a site header or section switcher.",
     categories: ["navigation"],
-    docs: "Named exports: NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink, getThemeStyles (from navigation-menu-theme.ts, which installs alongside). Compose the parts; the root tracks active and hovered state and animates the indicator between triggers. Variants: default | minimal | glass.",
+    docs: "Named exports: NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink, NavigationMenuLabel, and the flyout parts NavigationMenuSplit, NavigationMenuSplitList, NavigationMenuSplitTrigger, NavigationMenuSplitPanes, NavigationMenuSplitPane (a row on the left swaps the well on the right; row and pane share a `value`). Compose the parts; every NavigationMenuItem needs a unique `value`, and NavigationMenu takes `value`/`defaultValue`/`onValueChange` for the current page. All menus share one panel, so give NavigationMenuContent a width in className. There is no variant or color prop: the look follows the theme tokens.",
   },
   menubar: {
     description:
-      "A desktop-style menu bar with click-to-open menus, separators and keyboard navigation. Use it for application chrome rather than website navigation.",
+      "A floating pill menu bar for app chrome, with a sliding open-menu pill, a hover pill, icon and shortcut rows, checks, radios and submenus. Use it for File/Edit/View command menus, not website links.",
     categories: ["navigation"],
-    docs: "Named exports: Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem, MenubarSeparator. Once a menu is open, hovering another trigger switches to it — the File/Edit/View behaviour of a native app.",
+    docs: "Named exports: Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem, MenubarCheckboxItem, MenubarRadioGroup, MenubarRadioItem, MenubarLabel, MenubarSeparator, MenubarSub, MenubarSubTrigger, MenubarSubContent. Every MenubarMenu needs a unique `value`; Menubar takes `value`/`defaultValue`/`onValueChange` for the open menu. Rows take `icon`, `shortcut`, `destructive` and `onSelect` (call event.preventDefault() to keep the menu open). Once a menu is open, hovering another title switches to it. There is no variant or color prop: the look follows the theme tokens.",
   },
   sidebar: {
     description:
@@ -658,9 +665,9 @@ export const META: Record<string, ItemMeta> = {
   },
   "network-graph": {
     description:
-      "Concentric rings of avatar nodes around a centre node, with a staggered entrance. Use it for community, integration and social-proof sections.",
+      "A linked node graph with a hub, flowing links and neighbour highlighting on hover, as a still map or as rings that turn and stop on hover. Use it for team maps, integration hubs and relationship views.",
     categories: ["data-display", "marketing"],
-    docs: "Named export: NetworkGraph. `nodes` take { id, ring, image?, fallback?, label?, size? } — `ring` assigns the orbit. Tune spacing with `ringCount`, `baseRadius` and `ringGap`; `animateIn` staggers the reveal. Positions are computed by ring, not by force simulation.",
+    docs: "Named export: NetworkGraph. Takes `nodes` ({ id, label, role?, image?, icon?, fallback?, x?, y?, size? }) and `links` ({ source, target }). `hubId` centres a node; `layout` is web or orbit; `variant` is tray or bare; `flow` and `orbitSpeed` tune the motion.",
   },
   "agent-graph": {
     description:
@@ -886,9 +893,9 @@ export const META: Record<string, ItemMeta> = {
   },
   "mobile-mockup": {
     description:
-      "Device frames for iPhone (5 through 17 Pro Max), Samsung and Pixel that wrap a screenshot, video or live children. Use them to present an app on a marketing page.",
+      "Device frames for iPhone (5 through 18 Pro Max), Samsung, Pixel, iPad and Android tablets that wrap a screenshot, video or live children. Use them to present an app on a marketing page.",
     categories: ["media", "marketing"],
-    docs: "Named exports: Iphone16ProMockup, Iphone17ProMaxMockup, Iphone14ProMaxMockup, Iphone12ProMaxMockup, Iphone5Mockup, SamsungS24UltraMockup, GooglePixel8Mockup, GooglePixel10Mockup. Each takes `src`, `videoSrc`, or arbitrary children rendered inside the screen. Pure CSS and SVG — no images to ship.",
+    docs: "Named exports: Iphone18ProMaxMockup, Iphone17ProMaxMockup, Iphone16ProMockup, Iphone14ProMaxMockup, Iphone12ProMaxMockup, Iphone5Mockup, SamsungS26UltraMockup, SamsungS24UltraMockup, GooglePixel8Mockup, GooglePixel10Mockup, IpadProMockup, AndroidTabletMockup. Each takes `src`, `videoSrc`, or arbitrary children rendered inside the screen. Pure CSS — no images to ship. For ready-made screen content, see ui-mockup-screens.",
   },
   "image-wall": {
     description:
@@ -1022,11 +1029,17 @@ export const META: Record<string, ItemMeta> = {
     categories: ["communication"],
     docs: "Named export: AIChatWorkspace, plus WorkspaceThread, WorkspaceMessage, WorkspaceModel, WorkspaceEffort, WorkspaceModes, WorkspaceConnector, WorkspaceCard, WorkspaceKnowledgeItem, WorkspaceSendPayload and WorkspaceUploadHandler types. A separate install from `ai-chat`, not a `variant` of it. It starts on the empty screen (title and prompt bar); the first message creates a thread and streams a reply. Wire `onSend` ({ content, attachments, model, effort, modes, connectors, knowledge, language }) to your endpoint and `generateReply` (payload) => string to your model; `uploadFile` (file, onProgress, signal) takes real uploads. Replies are simulated until you pass `generateReply`. The pill in the prompt bar is the model picker (`models`: pro and premium tiers play a flourish); the chip button is the effort slider; research, image and bulb are `modes` (`defaultModes`). `connectors` ({ id, label, logo }) fill the apps strip under the prompt bar and unlock on Pro (`defaultPlan`, `onUpgrade`). `user` ({ name, email, avatarUrl }) fills the account menu (View profile calls `onProfile`, Settings opens the built-in toggles, Sign out calls `onSignOut`). Discover, Library and Templates are real screens fed by `exploreCards`, `knowledgeBase` and `templates`. Colour: `color` is primary (theme tokens, the default) | indigo | rose | emerald | zinc | any hex.",
   },
+  mailbox: {
+    description:
+      "A calm, animated mail client: folders and labels, a message list with hover actions, a reader with a reply bar, search, keyboard shortcuts, undo and a compose dialog that grows out of its button.",
+    categories: ["communication"],
+    docs: "Named exports: Mailbox (also the default), plus MailboxMessage, MailboxLabel, MailboxAttachment, MailboxFolder, MailboxTone and MailboxProps types. Pass `initialMessages` (read once); `onChange` gets the full list after every change and `onSend` the message a compose or reply produced. No variants: it uses theme tokens and its layout follows its own container width (one pane, then list plus reader from 48rem, then the sidebar from 64rem). Compose is the Dialog block, which installs alongside it. Honours prefers-reduced-motion.",
+  },
   email: {
     description:
-      "A full email client layout with folders, labels, message list, reading pane and attachments. Use it as the shell for an inbox or ticketing view.",
+      "Deprecated: replaced by the mailbox item. A thin EmailApp wrapper that maps the old Email data onto Mailbox and ignores variant and color.",
     categories: ["communication"],
-    docs: "Named exports: EmailApp, plus Email, EmailLabel and Attachment types. The largest block in the registry — a complete application layout with demo data to replace, not a single element. Variants: default | minimal | glass.",
+    docs: "Deprecated. Named exports: EmailApp (default) and the old Email, EmailLabel and Attachment types. It renders Mailbox, so install `mailbox` for new work.",
   },
 
   // ---- Phase 4E: marketing & landing blocks ----
@@ -1300,16 +1313,58 @@ export const META: Record<string, ItemMeta> = {
   },
   "fleet-map": {
     description:
-      "A live fleet tracking view pairing a Leaflet map with a vehicle list and status filters. Use it for logistics and delivery dashboards.",
+      "A live fleet tracking view pairing a map with a searchable vehicle list and status filters, on the vector map used by the Map blocks or on Leaflet. Use it for logistics and delivery dashboards.",
     categories: ["maps", "data-display"],
-    docs: "Named exports: FleetTracker, Vehicle. `fleetData` take { id, location, lat, lng, status, speed? } with status active | idle | maintenance. **Import Leaflet's CSS yourself** — `import \"leaflet/dist/leaflet.css\"` — or the map renders as broken tiles. Leaflet touches `window`, so load it client-side only.",
+    docs: "Named exports: FleetTracker, Vehicle. `fleetData` take { id, location, lat, lng, status, speed? } with status active | idle | maintenance. `variant` is `maplibre` (default, vector map), `default` or `minimal` (Leaflet). **Import Leaflet's CSS yourself** — `import \"leaflet/dist/leaflet.css\"` — or the map renders as broken tiles. Leaflet touches `window`, so load it client-side only.",
   },
   "maps": {
     title: "Maps",
     description:
-      "Eight minimalist OpenFreeMap Positron MapLibre GL map variants covering route planning, property listings, live courier tracking, store locators, fleet dispatch, coverage zones, heatmaps, and incident clustering.",
+      "Deprecated: replaced by the store-locator, property-map, route-map, dispatch-map, coverage-map, heat-map and incident-map items. A thin wrapper that maps the old `variant` values onto them.",
     categories: ["maps", "data-display"],
-    docs: "Default export: Maps. Powered by `maplibre-gl` and OpenFreeMap / OpenMapTiles Positron styles (no API key required). Pass `variant` (route-planner | property-listings | live-tracking | store-locator | fleet-dispatch | coverage-zones | heatmap | incident-monitor) and optional `color`, `center` ([lng, lat]), `zoom`, `height`, `lightStyleUrl`, `darkStyleUrl`. **Import MapLibre's CSS yourself** — `import \"maplibre-gl/dist/maplibre-gl.css\"`.",
+    docs: "Default export: Maps. Deprecated. Pass `variant` (route-planner | property-listings | live-tracking | store-locator | fleet-dispatch | coverage-zones | heatmap | incident-monitor) and it renders the matching new component. Install the one you need directly instead.",
+  },
+  "store-locator": {
+    description:
+      "A store finder with a type filter, a searchable-feeling list and a MapLibre map that fly to each other. Use it for pickup points, branches, lockers and service centres.",
+    categories: ["maps", "data-display"],
+    docs: "Default export: StoreLocator (also DEFAULT_STORES and the Store type). `stores` take { id, name, category, address, distance?, hours?, open?, lngLat: [lng, lat] }; the filter tabs come from `category`. Uses OpenFreeMap tiles, so no API key. Props: `color`, `center`, `zoom`, `height` (md and up), `lightStyleUrl`, `darkStyleUrl`, `onSelect`. The locate button asks the browser for position and falls back to `center`.",
+  },
+  "property-map": {
+    description:
+      "A real-estate map with price-pill markers, a type filter and a saved-listing card. Use it for rentals, sales and any price-tagged map search.",
+    categories: ["maps", "data-display"],
+    docs: "Default export: PropertyMap (also DEFAULT_PROPERTIES and the Property type). `properties` take { id, price, title, neighborhood, specs, kind, lngLat: [lng, lat] }; `price` is shown as given. Props: `color`, `center`, `zoom`, `height`, `lightStyleUrl`, `darkStyleUrl`, `onSelect`. Saving a listing is local state; wire it up through `onSelect` if you need to persist.",
+  },
+  "route-map": {
+    description:
+      "A route on a map with stop markers, an ETA card and an optional live courier moving along the path. Use it for delivery tracking and trip previews.",
+    categories: ["maps", "data-display"],
+    docs: "Default export: RouteMap (also DEFAULT_ROUTE_STOPS, DEFAULT_ROUTE_PATH, RouteStop). `stops` take { id, label, detail?, lngLat }; `path` is the ordered [lng, lat] line from origin to destination. `live` animates a courier along it (about 40 s a loop, still under reduced motion); without it the planned route shows. `durationMin` drives the ETA text. The path is yours to supply: fetch it from a routing API.",
+  },
+  "dispatch-map": {
+    description:
+      "A dispatch view of vehicle units with status filters and a unit card. Use it for couriers, field crews and regional logistics.",
+    categories: ["maps", "data-display"],
+    docs: "Default export: DispatchMap (also DEFAULT_UNITS and the DispatchUnit, UnitStatus types). `units` take { id, label, driver, status: 'en-route' | 'delivering' | 'loading' | 'idle', etaMin?, lngLat }; `route` is an optional corridor line. Positions are as given: update `units` to move them. For a searchable vehicle list beside the map, use fleet-map.",
+  },
+  "coverage-map": {
+    description:
+      "Service-area polygons with capacity badges and a tile per zone. Use it for delivery zones, coverage areas and regional capacity.",
+    categories: ["maps", "data-display"],
+    docs: "Default export: CoverageMap (also DEFAULT_ZONES and the CoverageZone type). `zones` take { id, name, capacity (0 to 100), color (hex), polygon: [lng, lat][] } with the ring closed (first point repeated). Selecting a zone frames it. Props: `color`, `center`, `zoom`, `height`, `lightStyleUrl`, `darkStyleUrl`, `onSelect`.",
+  },
+  "heat-map": {
+    description:
+      "A density heat layer with tabs for time periods and a low-to-high legend. Use it for demand, pickups, footfall and activity hotspots.",
+    categories: ["maps", "data-display"],
+    docs: "Default export: HeatMap (also DEFAULT_HEAT_LAYERS and the HeatLayer, HeatPoint types). `layers` take { id, label, points: { lngLat, intensity: 0 to 1 }[] }; one tab per layer, and a single layer hides the tabs. `unit` names what is counted. The ramp starts from `color` and warms to amber and red; `color` must be a hex value.",
+  },
+  "incident-map": {
+    description:
+      "An incident map that merges nearby alerts into numbered bubbles, with severity filters. Use it for operations monitoring and alert dashboards.",
+    categories: ["maps", "data-display"],
+    docs: "Default export: IncidentMap (also DEFAULT_INCIDENTS and the Incident, IncidentSeverity types). `incidents` take { id, title, severity: 'critical' | 'warning' | 'info', time, lngLat }. Nearby points merge on screen (about 64 px) and split as you zoom; a bubble takes the colour of its worst incident. `time` is shown as given.",
   },
   "data-maps": {
     description:
@@ -1353,11 +1408,29 @@ export const META: Record<string, ItemMeta> = {
     categories: ["utilities"],
     docs: "Named exports: Avatar, AvatarImage, AvatarFallback. Derived from shadcn/ui (MIT, Copyright (c) 2023 shadcn).",
   },
+  "ui-map-kit": {
+    description:
+      "The shared MapLibre building blocks behind the map components: a lazy map canvas, React markers, line and heat layers, zoom controls and the sliding pill filter. Used by the library's maps.",
+    categories: ["maps", "utilities"],
+    docs: "Named exports: MapCanvas, MapMarker, MapLine, MapFit, MapControls, PillTabs, BlurIn, Dot, useGeoLayer, useMapCamera, useMapMoved, resolveAccent, withAlpha and the surface class constants. Parts must render inside MapCanvas, which mounts them once the basemap style has loaded. Needs `maplibre-gl`; tiles come from OpenFreeMap (no key).",
+  },
   "ui-animated-icons": {
     description:
       "The Lucide icon set with a short motion on each icon, played when its button, link or tab is hovered or focused. Used by the library's components in place of static icons.",
     categories: ["utilities"],
     docs: "Named exports: one component per icon (ChevronDownIcon, CheckIcon, BellIcon …), plus the IconProps and IconComponent types. They take the same props as a Lucide icon (size, strokeWidth, color, className) plus `animated` (default true) and `animateOnMount`. Motion runs on the Web Animations API, so it adds no npm package and works inside GSAP and Motion components alike; it stands still under prefers-reduced-motion. To add an icon, copy its node list from lucide-react into a defineIcon() call.",
+  },
+  "ui-mockup-picker": {
+    description:
+      "A model dropdown with two sliding pills: a faint one that follows the pointer and a lighter one resting on the chosen option. Used by the mobile-mockup gallery to switch devices.",
+    categories: ["utilities"],
+    docs: "Named export: MockupPicker (plus MockupPickerOption and MockupPickerProps). Pass `options` ({ value, label, note? }[]), `value` and `onChange`; `label` names the control for assistive tech. Arrow keys, Home, End, Enter and Escape work, an outside press closes, and the list blurs in. Uses `useHoverPill` from `@/lib/animate` and ui-animated-icons. No animation library.",
+  },
+  "ui-mockup-screens": {
+    description:
+      "Three app screens that fill a device mockup: a wallet (WalletScreen), a fitness view (HealthScreen) and a tablet dashboard (DashboardScreen). Each blurs its parts in top to bottom.",
+    categories: ["utilities"],
+    docs: "Named exports: WalletScreen, HealthScreen, DashboardScreen. Each fills its frame (h-full w-full), takes an optional `className`, uses a fixed type scale and the ui-animated-icons set, and skips its motion under prefers-reduced-motion. Pair with the mobile-mockup frames.",
   },
   "ui-badge": {
     description:

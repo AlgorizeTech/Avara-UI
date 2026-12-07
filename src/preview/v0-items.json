@@ -377,12 +377,12 @@
     "error": "Date Picker — Error"
   },
   "date-range-picker": {
-    "single-month-date-range-picker": "Date Range Picker — Single Month Date Range Picker",
-    "single-month-priced-date-range-picker": "Date Range Picker — Single Month Priced Date Range Picker",
-    "dual-month-date-range-picker": "Date Range Picker — Dual Month Date Range Picker",
-    "dual-month-priced-date-range-picker": "Date Range Picker — Dual Month Priced Date Range Picker",
-    "disable-past-dates": "Date Range Picker — Disable past dates",
-    "range-with-times": "Date Range Picker — Range with times"
+    "inline": "Date Range Picker — Inline",
+    "date-range-picker": "Date Range Picker",
+    "presets": "Date Range Picker — Presets",
+    "prices": "Date Range Picker — Prices",
+    "one-month": "Date Range Picker — One month",
+    "error": "Date Range Picker — Error"
   },
   "design-components-folder": {
     "design-components-folder": "Design Components Folder"
@@ -422,12 +422,6 @@
     "left-drawer-notifications": "Drawer — Left Drawer: Notifications",
     "right-drawer-shopping-cart": "Drawer — Right Drawer: Shopping cart",
     "left-drawer-product-filters": "Drawer — Left Drawer: Product filters"
-  },
-  "email": {
-    "email-dashboard": "Email — Email dashboard",
-    "minimal": "Email — Minimal",
-    "glass": "Email — Glass",
-    "liquid-glass": "Email — Liquid Glass"
   },
   "error": {
     "cyberpunk-terminal-section": "Error — Cyberpunk Terminal Section",
@@ -469,19 +463,9 @@
     "choose-your-matcha-tea": "Flavour Carousel — Choose your matcha tea"
   },
   "fleet": {
-    "fleet-tracker": "Shadcn Fleet Tracker Map — Fleet tracker",
-    "minimal": "Shadcn Fleet Tracker Map — Minimal",
-    "modern": "Shadcn Fleet Tracker Map — Modern"
-  },
-  "maps": {
-    "route-planner": "Maps — Route Planner",
-    "property-listings": "Maps — Property Listings",
-    "live-tracking": "Maps — Live Tracking",
-    "store-locator": "Maps — Store Locator",
-    "fleet-dispatch": "Maps — Fleet Dispatch",
-    "coverage-zones": "Maps — Coverage Zones",
-    "heatmap": "Maps — Heatmap",
-    "incident-monitor": "Maps — Incident Monitor"
+    "fleet-tracker": "Shadcn Fleet Tracker — Fleet Tracker",
+    "fleet-tracker-leaflet": "Shadcn Fleet Tracker — Fleet Tracker, Leaflet",
+    "fleet-tracker-minimal": "Shadcn Fleet Tracker — Fleet Tracker, minimal"
   },
   "floating-contact-button": {
     "chat": "Floating Contact Button — Chat",
@@ -665,6 +649,32 @@
   "magic-bento": {
     "workspace-overview": "Magic Bento — Workspace overview"
   },
+  "mailbox": {
+    "split": "Mailbox — Split",
+    "stacked": "Mailbox — Stacked"
+  },
+  "store-locator": {
+    "store-locator": "Store Locator"
+  },
+  "property-map": {
+    "property-map": "Property Map"
+  },
+  "route-map": {
+    "route-map": "Route Map",
+    "route-map-live-courier": "Route Map — Route Map, live courier"
+  },
+  "dispatch-map": {
+    "dispatch-map": "Dispatch Map"
+  },
+  "coverage-map": {
+    "coverage-map": "Coverage Map"
+  },
+  "heat-map": {
+    "heat-map": "Heat Map"
+  },
+  "incident-map": {
+    "incident-map": "Incident Map"
+  },
   "marquee": {
     "marquee": "Marquee",
     "reverse-direction": "Marquee — Reverse direction",
@@ -691,18 +701,13 @@
     "text-on-the-image": "Memories Card — Text on the image"
   },
   "menubar": {
-    "menubar": "Menubar",
-    "application-menubar": "Menubar — Application menubar"
+    "floating-menubar": "Menubar — Floating menubar",
+    "window-menubar": "Menubar — Window menubar"
   },
   "mobile-mockup": {
-    "iphone-16-pro": "Mobile Mockup — iPhone 16 Pro",
-    "iphone-17-pro-max": "Mobile Mockup — iPhone 17 Pro Max",
-    "iphone-14-pro-max": "Mobile Mockup — iPhone 14 Pro Max",
-    "iphone-12-pro-max": "Mobile Mockup — iPhone 12 Pro Max",
-    "iphone-5": "Mobile Mockup — iPhone 5",
-    "samsung-s24-ultra": "Mobile Mockup — Samsung S24 Ultra",
-    "google-pixel-8": "Mobile Mockup — Google Pixel 8",
-    "google-pixel-10": "Mobile Mockup — Google Pixel 10"
+    "iphone": "Mobile Mockup — iPhone",
+    "android": "Mobile Mockup — Android",
+    "tablet": "Mobile Mockup — Tablet"
   },
   "modal": {
     "standard": "Modal — Standard",
@@ -726,10 +731,12 @@
     "e-commerce-mega-nav": "Navbar — E-Commerce Mega Nav"
   },
   "navigation-menu": {
-    "minimal": "Navigation Menu — Minimal"
+    "with-dropdown-panels": "Navigation Menu — With dropdown panels",
+    "sub-links": "Navigation Menu — Sub links"
   },
   "network-graph": {
-    "interactive-rings": "Network Graph — Interactive rings"
+    "web": "Network Graph — Web",
+    "orbit": "Network Graph — Orbit"
   },
   "newsletter": {
     "portraits": "Newsletter — Portraits",

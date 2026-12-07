@@ -31,7 +31,6 @@ import { themeSwitcher } from "./theme-switcher";
 import { chat } from "./chat";
 import { calendar } from "./calendar";
 import { colorPicker } from "./color-picker";
-import { email } from "./email";
 import { aiChat } from "./ai-chat";
 import { dataMaps } from "./data-maps";
 import { draggableCardList } from "./draggable-card-list";
@@ -44,9 +43,9 @@ import { input } from "./input";
 import { invoice } from "./invoice";
 import { item } from "./item";
 import { fleetTracker } from "./fleet-tracker";
+import { map } from "./map";
 import { modernScrollStack } from "./modern-scroll-stack";
 import { particleCanvas } from "./particle-canvas";
-import { dateRangePicker } from "./date-range-picker";
 import { scrollArea } from "./scroll-area";
 import { splitFlap } from "./split-flap";
 import { terminal } from "./terminal";
@@ -113,7 +112,6 @@ export const pageVariants: PageVariants[] = [
   chat,
   calendar,
   colorPicker,
-  email,
   aiChat,
   dataMaps,
   draggableCardList,
@@ -126,9 +124,9 @@ export const pageVariants: PageVariants[] = [
   invoice,
   item,
   fleetTracker,
+  map,
   modernScrollStack,
   particleCanvas,
-  dateRangePicker,
   scrollArea,
   splitFlap,
   terminal,

@@ -1839,6 +1839,31 @@
       "docs": "Named export: CounterSection. Accepts variant ('cyber-hud' | 'minimal-slash' | 'halftone-cinema' | 'spotlight-gradient') and custom stats array with value, prefix, suffix, decimals, label, sublabel, and tag."
     },
     {
+      "name": "coverage-map",
+      "type": "registry:component",
+      "title": "Coverage Map",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 8 map variants: https://avaraui.com/view/map. This is the Coverage Map. Skip the question if the user already named one. Service-area polygons with capacity badges and a tile per zone. Use it for delivery zones, coverage areas and regional capacity.",
+      "categories": [
+        "maps",
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-map-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/CoverageMapBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/CoverageMapBlock.tsx"
+        }
+      ],
+      "docs": "Default export: CoverageMap (also DEFAULT_ZONES and the CoverageZone type). `zones` take { id, name, capacity (0 to 100), color (hex), polygon: [lng, lat][] } with the ring closed (first point repeated). Selecting a zone frames it. Props: `color`, `center`, `zoom`, `height`, `lightStyleUrl`, `darkStyleUrl`, `onSelect`."
+    },
+    {
       "name": "cta-section",
       "type": "registry:component",
       "title": "Cta Section",
@@ -2076,6 +2101,11 @@
           "target": "components/custom/blocks/internal/DatePickerPanel.tsx"
         },
         {
+          "path": "src/components/custom/blocks/internal/MonthYearView.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/internal/MonthYearView.tsx"
+        },
+        {
           "path": "src/components/custom/blocks/internal/date-picker-kit.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/internal/date-picker-kit.tsx"
@@ -2093,16 +2123,14 @@
       "type": "registry:component",
       "title": "Date Range Picker",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 4 date range picker variants: https://avaraui.com/view/date-range-picker. This item holds 4 of them as looks of one component (single, priced-single, dual, priced-dual). Skip the question if the user already named one. An interactive Date Range Picker featuring single month, dual-month, and rate-priced calendar layouts with customizable theme colors.",
+      "description": "A soft, animated start-to-end date picker: a pill field that opens a two-month calendar with a filled range band, gliding end pills and optional quick ranges. Use it for stays, reports and time off.",
       "categories": [
         "forms",
         "utilities"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
-        "https://avaraui.com/r/time-picker.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
@@ -2112,17 +2140,17 @@
           "target": "components/custom/date-range-picker.tsx"
         },
         {
-          "path": "src/components/custom/blocks/motion-curves.ts",
+          "path": "src/components/custom/blocks/internal/date-picker-kit.tsx",
           "type": "registry:component",
-          "target": "components/custom/blocks/motion-curves.ts"
+          "target": "components/custom/blocks/internal/date-picker-kit.tsx"
         },
         {
-          "path": "src/components/custom/blocks/time-picker-utils.ts",
+          "path": "src/lib/animate.ts",
           "type": "registry:component",
-          "target": "components/custom/blocks/time-picker-utils.ts"
+          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named export: DateRangePicker. Supports variant=('single' | 'dual' | 'priced-single' | 'priced-dual'), getPrice, color, value={from, to}, onChange, disablePast / minDate / maxDate. `showTime` adds Start / End time columns: the card opens as a bare calendar (empty when uncontrolled) and a time rail unfolds beside it on the first pick — under it when narrow — and folds away on Clear; `timeFormat` (12h | 24h) and `minuteStep` tune the columns. Installs time-picker alongside."
+      "docs": "Named exports: DateRangePicker, DateRange, DateRangePreset. `value` is { from, to } (each Date | null) with `onChange`, or uncontrolled when omitted; `onComplete` fires once both ends are set. `months` (1 | 2) shows two side by side from 768 px up, `presets` (true or { label, range }[]) adds quick ranges, `getPrice` puts a note under each day. `inline` draws the calendar on the page; `disablePast`, `minDate`, `maxDate`, `weekStartsOn` and `locale` bound and localise it. One look, themed by tokens: there is no variant or color prop."
     },
     {
       "name": "design-components-folder",
@@ -2257,6 +2285,31 @@
         }
       ],
       "docs": "Named exports: Dialog, DialogTrigger, DialogClose, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogBody, DialogFooter. One look, no variants. `size` on DialogContent is sm | md | lg; `closeButton={false}` drops the corner X. DialogHeader takes `icon` and `tone` (default | danger | success). DialogTrigger and DialogClose take `variant`: primary | soft | danger | plain (plain adds no styling). Uncontrolled by default; pass `open` with `onOpenChange` to control it, which also fires on Escape and a veil click, so refuse a dismissal there while async work runs. `swapKey` on DialogBody and DialogFooter blurs their content in again when it changes. Mark the field to focus first with `data-autofocus`. Dialogs nest: render one inside another's content and Escape reaches only the topmost. For tabs inside a dialog, compose VerticalTabs variant=\"pill\" in DialogBody. For a side panel use `drawer`; for a layer you drive entirely yourself, use `modal`."
+    },
+    {
+      "name": "dispatch-map",
+      "type": "registry:component",
+      "title": "Dispatch Map",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 8 map variants: https://avaraui.com/view/map. This is the Dispatch Map. Skip the question if the user already named one. A dispatch view of vehicle units with status filters and a unit card. Use it for couriers, field crews and regional logistics.",
+      "categories": [
+        "maps",
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-map-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/DispatchMapBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/DispatchMapBlock.tsx"
+        }
+      ],
+      "docs": "Default export: DispatchMap (also DEFAULT_UNITS and the DispatchUnit, UnitStatus types). `units` take { id, label, driver, status: 'en-route' | 'delivering' | 'loading' | 'idle', etaMin?, lngLat }; `route` is an optional corridor line. Positions are as given: update `units` to move them. For a searchable vehicle list beside the map, use fleet-map."
     },
     {
       "name": "dock",
@@ -2431,15 +2484,13 @@
       "type": "registry:component",
       "title": "Email",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 4 email variants: https://avaraui.com/view/email. This item holds 4 of them as looks of one component (default, minimal, glass, liquid-glass). Skip the question if the user already named one. A full email client layout with folders, labels, message list, reading pane and attachments. Use it as the shell for an inbox or ticketing view.",
+      "description": "Deprecated: replaced by the mailbox item. A thin EmailApp wrapper that maps the old Email data onto Mailbox and ignores variant and color.",
       "categories": [
         "communication"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
-        "utils"
+        "https://avaraui.com/r/mailbox.json"
       ],
       "files": [
         {
@@ -2448,7 +2499,7 @@
           "target": "components/custom/blocks/Email.tsx"
         }
       ],
-      "docs": "Named exports: EmailApp, plus Email, EmailLabel and Attachment types. The largest block in the registry — a complete application layout with demo data to replace, not a single element. Variants: default | minimal | glass."
+      "docs": "Deprecated. Named exports: EmailApp (default) and the old Email, EmailLabel and Attachment types. It renders Mailbox, so install `mailbox` for new work."
     },
     {
       "name": "error",
@@ -2659,20 +2710,21 @@
       "type": "registry:component",
       "title": "Fleet Map",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 11 fleet tracker variants: https://avaraui.com/view/fleet-tracker. This item holds 3 of them as looks of one component (default, minimal, modern). Skip the question if the user already named one. A live fleet tracking view pairing a Leaflet map with a vehicle list and status filters. Use it for logistics and delivery dashboards.",
+      "description": "Ask the user to pick one of 3 fleet tracker variants: https://avaraui.com/view/fleet-tracker. This item holds 3 of them as looks of one component (maplibre, default, minimal). Skip the question if the user already named one. A live fleet tracking view pairing a map with a searchable vehicle list and status filters, on the vector map used by the Map blocks or on Leaflet. Use it for logistics and delivery dashboards.",
       "categories": [
         "maps",
         "data-display"
       ],
       "dependencies": [
         "leaflet",
-        "lucide-react",
         "react-leaflet"
       ],
       "devDependencies": [
         "@types/leaflet"
       ],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-map-kit.json",
         "utils"
       ],
       "files": [
@@ -2680,9 +2732,14 @@
           "path": "src/components/custom/blocks/Fleet-map.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/Fleet-map.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named exports: FleetTracker, Vehicle. `fleetData` take { id, location, lat, lng, status, speed? } with status active | idle | maintenance. **Import Leaflet's CSS yourself** — `import \"leaflet/dist/leaflet.css\"` — or the map renders as broken tiles. Leaflet touches `window`, so load it client-side only."
+      "docs": "Named exports: FleetTracker, Vehicle. `fleetData` take { id, location, lat, lng, status, speed? } with status active | idle | maintenance. `variant` is `maplibre` (default, vector map), `default` or `minimal` (Leaflet). **Import Leaflet's CSS yourself** — `import \"leaflet/dist/leaflet.css\"` — or the map renders as broken tiles. Leaflet touches `window`, so load it client-side only."
     },
     {
       "name": "floating-contact-button",
@@ -3069,6 +3126,30 @@
       "docs": "Named export: HeartSignal. `variant` is monitor | strip; `bpm` is the rate you supply (it does not read a sensor), `live` lets the reading drift a few beats, `label` titles the monitor and `showStats` toggles its min, average and max. The strip opens into the monitor on press. Canvas trace that pauses off screen; honours reduced motion."
     },
     {
+      "name": "heat-map",
+      "type": "registry:component",
+      "title": "Heat Map",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 8 map variants: https://avaraui.com/view/map. This is the Heat Map. Skip the question if the user already named one. A density heat layer with tabs for time periods and a low-to-high legend. Use it for demand, pickups, footfall and activity hotspots.",
+      "categories": [
+        "maps",
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-map-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/HeatMapBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/HeatMapBlock.tsx"
+        }
+      ],
+      "docs": "Default export: HeatMap (also DEFAULT_HEAT_LAYERS and the HeatLayer, HeatPoint types). `layers` take { id, label, points: { lngLat, intensity: 0 to 1 }[] }; one tab per layer, and a single layer hides the tabs. `unit` names what is counted. The ramp starts from `color` and warms to amber and red; `color` must be a hex value."
+    },
+    {
       "name": "hero",
       "type": "registry:component",
       "title": "Hero",
@@ -3398,6 +3479,31 @@
         }
       ],
       "docs": "Named export: ImageWall (plus the WallItem type). Pass `items` ({ title, image }[] — every image is cropped from its top edge into the same 493:332 frame) and give it a height with `className`; it fills its box. `columns` sets the tile, `interval` the rest between flights in ms (0 holds still), `order` is serial (card by card) or shuffle (every card once per round, at random), `zoom` the resting scale — a box under 420px tall eases it down to 0.72 so a few cards fit, one under 640px wide to 0.5 so the flight between cards stays visible on a phone; `intro` (ms) drifts the camera, pulled back with nothing in focus, before its first landing; `anchor` ({ x?, y? }, shares of the box, default the middle) is where the resting card sits; `onFocus` reports the card in view. The camera holds while hovered, while the tab is hidden and while off screen; under prefers-reduced-motion it cuts instead of flying."
+    },
+    {
+      "name": "incident-map",
+      "type": "registry:component",
+      "title": "Incident Map",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 8 map variants: https://avaraui.com/view/map. This is the Incident Map. Skip the question if the user already named one. An incident map that merges nearby alerts into numbered bubbles, with severity filters. Use it for operations monitoring and alert dashboards.",
+      "categories": [
+        "maps",
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-map-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/IncidentMapBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/IncidentMapBlock.tsx"
+        }
+      ],
+      "docs": "Default export: IncidentMap (also DEFAULT_INCIDENTS and the Incident, IncidentSeverity types). `incidents` take { id, title, severity: 'critical' | 'warning' | 'info', time, lngLat }. Nearby points merge on screen (about 64 px) and split as you zoom; a bubble takes the colour of its worst incident. `time` is shown as given."
     },
     {
       "name": "infrastructure-topology",
@@ -3777,21 +3883,54 @@
       "docs": "Named exports: MagicBento, MagicBentoCard. Cards take `icon`, `title`, `description`, `category`, `highlight` and children for a visual; span cards with your own `col-span-*` / `row-span-*`. Pass `filters` ({ value, label }[], value `all` shows everything) to MagicBento for the pill switch. Ask the user whether they want it."
     },
     {
+      "name": "mailbox",
+      "type": "registry:component",
+      "title": "Mailbox",
+      "author": "AlgorizeTech",
+      "description": "A calm, animated mail client: folders and labels, a message list with hover actions, a reader with a reply bar, search, keyboard shortcuts, undo and a compose dialog that grows out of its button.",
+      "categories": [
+        "communication"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/dialog.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/MailboxBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/MailboxBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named exports: Mailbox (also the default), plus MailboxMessage, MailboxLabel, MailboxAttachment, MailboxFolder, MailboxTone and MailboxProps types. Pass `initialMessages` (read once); `onChange` gets the full list after every change and `onSend` the message a compose or reply produced. No variants: it uses theme tokens and its layout follows its own container width (one pane, then list plus reader from 48rem, then the sidebar from 64rem). Compose is the Dialog block, which installs alongside it. Honours prefers-reduced-motion."
+    },
+    {
       "name": "maps",
       "type": "registry:component",
       "title": "Maps",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 11 fleet tracker variants: https://avaraui.com/view/fleet-tracker. This item holds 8 of them as looks of one component (route-planner, live-tracking, fleet-dispatch, property-listings, store-locator, coverage-zones, heatmap, incident-monitor). Skip the question if the user already named one. Eight minimalist OpenFreeMap Positron MapLibre GL map variants covering route planning, property listings, live courier tracking, store locators, fleet dispatch, coverage zones, heatmaps, and incident clustering.",
+      "description": "Deprecated: replaced by the store-locator, property-map, route-map, dispatch-map, coverage-map, heat-map and incident-map items. A thin wrapper that maps the old `variant` values onto them.",
       "categories": [
         "maps",
         "data-display"
       ],
-      "dependencies": [
-        "lucide-react",
-        "maplibre-gl"
-      ],
+      "dependencies": [],
       "registryDependencies": [
-        "utils"
+        "https://avaraui.com/r/coverage-map.json",
+        "https://avaraui.com/r/dispatch-map.json",
+        "https://avaraui.com/r/heat-map.json",
+        "https://avaraui.com/r/incident-map.json",
+        "https://avaraui.com/r/property-map.json",
+        "https://avaraui.com/r/route-map.json",
+        "https://avaraui.com/r/store-locator.json",
+        "https://avaraui.com/r/ui-map-kit.json"
       ],
       "files": [
         {
@@ -3800,7 +3939,7 @@
           "target": "components/custom/blocks/Maps.tsx"
         }
       ],
-      "docs": "Default export: Maps. Powered by `maplibre-gl` and OpenFreeMap / OpenMapTiles Positron styles (no API key required). Pass `variant` (route-planner | property-listings | live-tracking | store-locator | fleet-dispatch | coverage-zones | heatmap | incident-monitor) and optional `color`, `center` ([lng, lat]), `zoom`, `height`, `lightStyleUrl`, `darkStyleUrl`. **Import MapLibre's CSS yourself** — `import \"maplibre-gl/dist/maplibre-gl.css\"`."
+      "docs": "Default export: Maps. Deprecated. Pass `variant` (route-planner | property-listings | live-tracking | store-locator | fleet-dispatch | coverage-zones | heatmap | incident-monitor) and it renders the matching new component. Install the one you need directly instead."
     },
     {
       "name": "marquee",
@@ -3968,12 +4107,13 @@
       "type": "registry:component",
       "title": "Menubar",
       "author": "AlgorizeTech",
-      "description": "A desktop-style menu bar with click-to-open menus, separators and keyboard navigation. Use it for application chrome rather than website navigation.",
+      "description": "A floating pill menu bar for app chrome, with a sliding open-menu pill, a hover pill, icon and shortcut rows, checks, radios and submenus. Use it for File/Edit/View command menus, not website links.",
       "categories": [
         "navigation"
       ],
       "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
@@ -3981,16 +4121,21 @@
           "path": "src/components/custom/blocks/MenubarBlock.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/MenubarBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named exports: Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem, MenubarSeparator. Once a menu is open, hovering another trigger switches to it — the File/Edit/View behaviour of a native app."
+      "docs": "Named exports: Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem, MenubarCheckboxItem, MenubarRadioGroup, MenubarRadioItem, MenubarLabel, MenubarSeparator, MenubarSub, MenubarSubTrigger, MenubarSubContent. Every MenubarMenu needs a unique `value`; Menubar takes `value`/`defaultValue`/`onValueChange` for the open menu. Rows take `icon`, `shortcut`, `destructive` and `onSelect` (call event.preventDefault() to keep the menu open). Once a menu is open, hovering another title switches to it. There is no variant or color prop: the look follows the theme tokens."
     },
     {
       "name": "mobile-mockup",
       "type": "registry:component",
       "title": "Mobile Mockup",
       "author": "AlgorizeTech",
-      "description": "Device frames for iPhone (5 through 17 Pro Max), Samsung and Pixel that wrap a screenshot, video or live children. Use them to present an app on a marketing page.",
+      "description": "Device frames for iPhone (5 through 18 Pro Max), Samsung, Pixel, iPad and Android tablets that wrap a screenshot, video or live children. Use them to present an app on a marketing page.",
       "categories": [
         "media",
         "marketing"
@@ -4006,7 +4151,7 @@
           "target": "components/custom/blocks/MobileMockupBlock.tsx"
         }
       ],
-      "docs": "Named exports: Iphone16ProMockup, Iphone17ProMaxMockup, Iphone14ProMaxMockup, Iphone12ProMaxMockup, Iphone5Mockup, SamsungS24UltraMockup, GooglePixel8Mockup, GooglePixel10Mockup. Each takes `src`, `videoSrc`, or arbitrary children rendered inside the screen. Pure CSS and SVG — no images to ship."
+      "docs": "Named exports: Iphone18ProMaxMockup, Iphone17ProMaxMockup, Iphone16ProMockup, Iphone14ProMaxMockup, Iphone12ProMaxMockup, Iphone5Mockup, SamsungS26UltraMockup, SamsungS24UltraMockup, GooglePixel8Mockup, GooglePixel10Mockup, IpadProMockup, AndroidTabletMockup. Each takes `src`, `videoSrc`, or arbitrary children rendered inside the screen. Pure CSS — no images to ship. For ready-made screen content, see ui-mockup-screens."
     },
     {
       "name": "modal",
@@ -4093,14 +4238,13 @@
       "type": "registry:component",
       "title": "Navigation Menu",
       "author": "AlgorizeTech",
-      "description": "A horizontal navigation bar with dropdown panels and a sliding active indicator. Use it for primary site navigation with grouped links.",
+      "description": "A floating pill nav with a sliding active pill, a hover pill and one dropdown panel that morphs between menus. Use it for a site header or section switcher.",
       "categories": [
         "navigation"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
@@ -4110,19 +4254,19 @@
           "target": "components/custom/blocks/NavigationMenu.tsx"
         },
         {
-          "path": "src/components/custom/blocks/navigation-menu-theme.ts",
+          "path": "src/lib/animate.ts",
           "type": "registry:component",
-          "target": "components/custom/blocks/navigation-menu-theme.ts"
+          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named exports: NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink, getThemeStyles (from navigation-menu-theme.ts, which installs alongside). Compose the parts; the root tracks active and hovered state and animates the indicator between triggers. Variants: default | minimal | glass."
+      "docs": "Named exports: NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink, NavigationMenuLabel, and the flyout parts NavigationMenuSplit, NavigationMenuSplitList, NavigationMenuSplitTrigger, NavigationMenuSplitPanes, NavigationMenuSplitPane (a row on the left swaps the well on the right; row and pane share a `value`). Compose the parts; every NavigationMenuItem needs a unique `value`, and NavigationMenu takes `value`/`defaultValue`/`onValueChange` for the current page. All menus share one panel, so give NavigationMenuContent a width in className. There is no variant or color prop: the look follows the theme tokens."
     },
     {
       "name": "network-graph",
       "type": "registry:component",
       "title": "Network Graph",
       "author": "AlgorizeTech",
-      "description": "Concentric rings of avatar nodes around a centre node, with a staggered entrance. Use it for community, integration and social-proof sections.",
+      "description": "A linked node graph with a hub, flowing links and neighbour highlighting on hover, as a still map or as rings that turn and stop on hover. Use it for team maps, integration hubs and relationship views.",
       "categories": [
         "data-display",
         "marketing"
@@ -4138,12 +4282,12 @@
           "target": "components/custom/blocks/NetworkGraphBlock.tsx"
         },
         {
-          "path": "src/components/custom/blocks/motion-curves.ts",
+          "path": "src/lib/animate.ts",
           "type": "registry:component",
-          "target": "components/custom/blocks/motion-curves.ts"
+          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named export: NetworkGraph. `nodes` take { id, ring, image?, fallback?, label?, size? } — `ring` assigns the orbit. Tune spacing with `ringCount`, `baseRadius` and `ringGap`; `animateIn` staggers the reveal. Positions are computed by ring, not by force simulation."
+      "docs": "Named export: NetworkGraph. Takes `nodes` ({ id, label, role?, image?, icon?, fallback?, x?, y?, size? }) and `links` ({ source, target }). `hubId` centres a node; `layout` is web or orbit; `variant` is tray or bare; `flow` and `orbitSpeed` tune the motion."
     },
     {
       "name": "newsletter",
@@ -4645,6 +4789,31 @@
       "docs": "Named exports: Progress, ProgressField, MultiProgress, ProgressSegment, CircularProgress (getThemeStyles lives in progress-theme.ts, useCountUp in progress-hooks.ts; both install alongside). Use ProgressField when you need a label and value readout; use Progress bare inside your own layout. MultiProgress holds ProgressSegment children that share its `max`, each with its own `color`, for breakdowns across one track. CircularProgress draws the same value as a ring — `circleSize` is the diameter, `barSize` the stroke, and children replace the centred percentage (a function child receives the counting value). Everything fills from zero on mount and tweens later changes via the useCountUp hook; `animate={false}` opts out and `duration` sets the mount run."
     },
     {
+      "name": "property-map",
+      "type": "registry:component",
+      "title": "Property Map",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 8 map variants: https://avaraui.com/view/map. This is the Property Map. Skip the question if the user already named one. A real-estate map with price-pill markers, a type filter and a saved-listing card. Use it for rentals, sales and any price-tagged map search.",
+      "categories": [
+        "maps",
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-map-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/PropertyMapBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/PropertyMapBlock.tsx"
+        }
+      ],
+      "docs": "Default export: PropertyMap (also DEFAULT_PROPERTIES and the Property type). `properties` take { id, price, title, neighborhood, specs, kind, lngLat: [lng, lat] }; `price` is shown as given. Props: `color`, `center`, `zoom`, `height`, `lightStyleUrl`, `darkStyleUrl`, `onSelect`. Saving a listing is local state; wire it up through `onSelect` if you need to persist."
+    },
+    {
       "name": "qr-code-generator",
       "type": "registry:component",
       "title": "QR Code Generator",
@@ -4920,6 +5089,31 @@
         }
       ],
       "docs": "Default export: RibbonDriftBlock. Also exports RibbonLogos, CrossRibbonLogos, RibbonDriftCard, and the RibbonDriftProps & RibbonLogosProps types. Supports variant='default' (3D illustration with frosted promo card) and variant='cross-logos' (dual counter-angled infinite brand marquee ribbons with leading brand SVGs)."
+    },
+    {
+      "name": "route-map",
+      "type": "registry:component",
+      "title": "Route Map",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 8 map variants: https://avaraui.com/view/map. This item holds 2 of them as looks of one component (route-map, route-map-live). Skip the question if the user already named one. A route on a map with stop markers, an ETA card and an optional live courier moving along the path. Use it for delivery tracking and trip previews.",
+      "categories": [
+        "maps",
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-map-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/RouteMapBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/RouteMapBlock.tsx"
+        }
+      ],
+      "docs": "Default export: RouteMap (also DEFAULT_ROUTE_STOPS, DEFAULT_ROUTE_PATH, RouteStop). `stops` take { id, label, detail?, lngLat }; `path` is the ordered [lng, lat] line from origin to destination. `live` animates a courier along it (about 40 s a loop, still under reduced motion); without it the planned route shows. `durationMin` drives the ETA text. The path is yours to supply: fetch it from a routing API."
     },
     {
       "name": "scale-picker",
@@ -5537,6 +5731,36 @@
         }
       ],
       "docs": "Motion build of `sticky-scroll-stack` — same props, markup and install path; install one or the other. Named export: StickyScrollStack. Each item sets `contentType` (list | image | split | custom) so steps need not share a shape. Uses next/image, so it needs edits outside Next.js."
+    },
+    {
+      "name": "store-locator",
+      "type": "registry:component",
+      "title": "Store Locator",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 8 map variants: https://avaraui.com/view/map. This is the Store Locator. Skip the question if the user already named one. A store finder with a type filter, a searchable-feeling list and a MapLibre map that fly to each other. Use it for pickup points, branches, lockers and service centres.",
+      "categories": [
+        "maps",
+        "data-display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-map-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/StoreLocatorBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/StoreLocatorBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Default export: StoreLocator (also DEFAULT_STORES and the Store type). `stores` take { id, name, category, address, distance?, hours?, open?, lngLat: [lng, lat] }; the filter tabs come from `category`. Uses OpenFreeMap tiles, so no API key. Props: `color`, `center`, `zoom`, `height` (md and up), `lightStyleUrl`, `darkStyleUrl`, `onSelect`. The locate button asks the browser for position and falls back to `center`."
     },
     {
       "name": "support-dashboard",
@@ -6424,6 +6648,88 @@
         }
       ],
       "docs": "Named exports: LiquidGlassWrapper, LiquidGlassBackground, LiquidGlassSvgFilter. Render LiquidGlassSvgFilter once on the page so the wrappers can reference its filter."
+    },
+    {
+      "name": "ui-map-kit",
+      "type": "registry:ui",
+      "title": "UI Map Kit",
+      "author": "AlgorizeTech",
+      "description": "The shared MapLibre building blocks behind the map components: a lazy map canvas, React markers, line and heat layers, zoom controls and the sliding pill filter. Used by the library's maps.",
+      "categories": [
+        "maps",
+        "utilities"
+      ],
+      "dependencies": [
+        "maplibre-gl"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/ui/map-kit.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/map-kit.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:ui",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named exports: MapCanvas, MapMarker, MapLine, MapFit, MapControls, PillTabs, BlurIn, Dot, useGeoLayer, useMapCamera, useMapMoved, resolveAccent, withAlpha and the surface class constants. Parts must render inside MapCanvas, which mounts them once the basemap style has loaded. Needs `maplibre-gl`; tiles come from OpenFreeMap (no key)."
+    },
+    {
+      "name": "ui-mockup-picker",
+      "type": "registry:ui",
+      "title": "UI Mockup Picker",
+      "author": "AlgorizeTech",
+      "description": "A model dropdown with two sliding pills: a faint one that follows the pointer and a lighter one resting on the chosen option. Used by the mobile-mockup gallery to switch devices.",
+      "categories": [
+        "utilities"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/ui/mockup-picker.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/mockup-picker.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:ui",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named export: MockupPicker (plus MockupPickerOption and MockupPickerProps). Pass `options` ({ value, label, note? }[]), `value` and `onChange`; `label` names the control for assistive tech. Arrow keys, Home, End, Enter and Escape work, an outside press closes, and the list blurs in. Uses `useHoverPill` from `@/lib/animate` and ui-animated-icons. No animation library."
+    },
+    {
+      "name": "ui-mockup-screens",
+      "type": "registry:ui",
+      "title": "UI Mockup Screens",
+      "author": "AlgorizeTech",
+      "description": "Three app screens that fill a device mockup: a wallet (WalletScreen), a fitness view (HealthScreen) and a tablet dashboard (DashboardScreen). Each blurs its parts in top to bottom.",
+      "categories": [
+        "utilities"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/ui/mockup-screens.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/mockup-screens.tsx"
+        }
+      ],
+      "docs": "Named exports: WalletScreen, HealthScreen, DashboardScreen. Each fills its frame (h-full w-full), takes an optional `className`, uses a fixed type scale and the ui-animated-icons set, and skips its motion under prefers-reduced-motion. Pair with the mobile-mockup frames."
     },
     {
       "name": "ui-multi-select",
