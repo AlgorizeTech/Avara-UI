@@ -672,12 +672,12 @@
     "without-fade-or-pause": "Marquee — Without fade or pause"
   },
   "masonry-grid": {
-    "filterable-gallery": "Masonry Grid — Filterable gallery",
+    "gallery": "Masonry Grid — Gallery",
     "compact-wall": "Masonry Grid — Compact wall",
     "your-own-tiles": "Masonry Grid — Your own tiles"
   },
   "masonry-grid-motion": {
-    "filterable-gallery": "Masonry Grid — Filterable gallery",
+    "gallery": "Masonry Grid — Gallery",
     "compact-wall": "Masonry Grid — Compact wall",
     "your-own-tiles": "Masonry Grid — Your own tiles"
   },

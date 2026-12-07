@@ -1,12 +1,12 @@
 "use client";
 
-import { prefersReducedMotion, useHoverPill } from "@/lib/animate";
+import { prefersReducedMotion } from "@/lib/animate";
 import { ArrowUpRightIcon } from "@/components/custom/ui/animated-icons";
 import { cn } from "@/lib/utils";
 import gsap from "gsap";
 // gsap/dist: the plain "gsap/Flip" path clashes with types/flip.d.ts on case-insensitive file systems.
 import { Flip } from "gsap/dist/Flip";
-import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import React, { useLayoutEffect, useRef, useState } from "react";
 import { bezierEase } from "./gsap-motion";
 import { LAYOUT_TRANSITION } from "./motion-curves";
 
@@ -216,7 +216,7 @@ const SURFACE =
 
 export interface MasonryItem {
   id: string | number;
-  /** Used by the filter. Items without one only show under "All". */
+  /** Shown as a small label on note tiles. */
   category?: string;
   title: string;
   /** Second line: an author, a place, a date. */
@@ -230,119 +230,6 @@ export interface MasonryItem {
   body?: string;
   /** Makes the whole tile a link. */
   href?: string;
-}
-
-export interface MasonryFilterProps {
-  options: { value: string; label: string }[];
-  value: string;
-  onChange: (value: string) => void;
-  label?: string;
-  className?: string;
-}
-
-/** One pill that glides to the active option, plus a fainter one that follows the pointer. */
-export function MasonryFilter({
-  options,
-  value,
-  onChange,
-  label = "Filter",
-  className,
-}: MasonryFilterProps) {
-  const refs = useRef<Record<string, HTMLButtonElement | null>>({});
-  const trackRef = useRef<HTMLDivElement>(null);
-  const { containerProps, pillRef, hide } = useHoverPill<HTMLDivElement>();
-  const [pill, setPill] = useState<{ left: number; width: number } | null>(null);
-  const keys = options.map((o) => o.value).join("|");
-
-  useLayoutEffect(() => {
-    const measure = () => {
-      const el = refs.current[value];
-      if (!el) return;
-      setPill((prev) =>
-        prev && prev.left === el.offsetLeft && prev.width === el.offsetWidth
-          ? prev
-          : { left: el.offsetLeft, width: el.offsetWidth },
-      );
-    };
-    measure();
-    window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
-  }, [value, keys]);
-
-  // Options reshuffled under the pointer.
-  useEffect(() => hide, [keys, hide]);
-
-  // Keep the active option in view when the track scrolls on small screens.
-  useEffect(() => {
-    const track = trackRef.current;
-    const el = refs.current[value];
-    if (!track || !el || track.scrollWidth <= track.clientWidth) return;
-    track.scrollTo({
-      left: el.offsetLeft - (track.clientWidth - el.offsetWidth) / 2,
-      behavior: prefersReducedMotion() ? "auto" : "smooth",
-    });
-  }, [value]);
-
-  const onKeyDown = (e: React.KeyboardEvent, index: number) => {
-    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-    e.preventDefault();
-    const step = e.key === "ArrowRight" ? 1 : options.length - 1;
-    const next = options[(index + step) % options.length];
-    onChange(next.value);
-    refs.current[next.value]?.focus();
-  };
-
-  return (
-    <div
-      {...containerProps}
-      ref={trackRef}
-      role="tablist"
-      aria-label={label}
-      className={cn(
-        "relative flex max-w-full rounded-full p-1 text-xs font-medium [overflow-x:auto] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:text-sm",
-        WELL,
-        className,
-      )}
-    >
-      <span
-        ref={pillRef}
-        aria-hidden
-        className="pointer-events-none absolute top-0 left-0 rounded-full bg-foreground/[0.06] opacity-0"
-      />
-      {pill && (
-        <span
-          aria-hidden
-          className={`pointer-events-none absolute inset-y-1 rounded-full bg-card shadow-[0_1px_2px_rgba(0,0,0,0.06),0_6px_14px_-6px_rgba(0,0,0,0.16)] transition-[left,width] duration-700 ${SOFT} motion-reduce:transition-none`}
-          style={{ left: pill.left, width: pill.width }}
-        />
-      )}
-      {options.map((option, index) => {
-        const active = option.value === value;
-        return (
-          <button
-            key={option.value}
-            ref={(el) => {
-              refs.current[option.value] = el;
-            }}
-            type="button"
-            role="tab"
-            data-pill
-            aria-selected={active}
-            tabIndex={active ? 0 : -1}
-            onClick={() => onChange(option.value)}
-            onKeyDown={(e) => onKeyDown(e, index)}
-            className={cn(
-              `relative z-10 shrink-0 cursor-pointer rounded-full px-3 py-1.5 whitespace-nowrap transition-colors duration-500 ${SOFT} active:scale-[0.98] sm:px-4`,
-              FOCUS,
-              active ? "text-foreground" : "text-muted-foreground hover:text-foreground",
-            )}
-          >
-            {option.label}
-          </button>
-        );
-      })}
-    </div>
-  );
 }
 
 export interface MasonryTileProps {
@@ -440,101 +327,30 @@ export function MasonryTile({
 }
 
 export interface MasonryGalleryProps
-  extends Omit<MasonryGridProps<MasonryItem>, "items" | "renderItem"> {
+  extends Omit<MasonryGridProps<MasonryItem>, "renderItem"> {
   items: MasonryItem[];
-  /** Order and labels of the filter. Defaults to every category found in `items`, in order. */
-  categories?: string[];
-  allLabel?: string;
-  defaultCategory?: string;
-  /** Hide the filter row entirely. */
-  filterable?: boolean;
   imageComponent?: React.ElementType;
   linkComponent?: React.ElementType;
   /** Replace the default tile. */
   renderItem?: (item: MasonryItem, index: number) => React.ReactNode;
 }
 
-const ALL = "__all__";
-
+/** A masonry wall of photo and note tiles. */
 export function MasonryGallery({
   items,
-  categories,
-  allLabel = "All",
-  defaultCategory,
-  filterable = true,
   imageComponent,
   linkComponent,
   renderItem,
-  className,
   ...gridProps
 }: MasonryGalleryProps) {
-  const found = categories ?? Array.from(new Set(items.map((i) => i.category).filter(Boolean) as string[]));
-  const options = [{ value: ALL, label: allLabel }, ...found.map((c) => ({ value: c, label: c }))];
-  const [active, setActive] = useState(defaultCategory ?? ALL);
-  // `shown` trails `active` so the old tiles can blur out before the new ones come in.
-  const [shown, setShown] = useState(active);
-  const [leaving, setLeaving] = useState(false);
-  const [lockedHeight, setLockedHeight] = useState<number | null>(null);
-  const stage = useRef<HTMLDivElement>(null);
-  const timers = useRef<number[]>([]);
-  useEffect(() => () => timers.current.forEach(clearTimeout), []);
-
-  const visible = shown === ALL ? items : items.filter((i) => i.category === shown);
-
-  const choose = (next: string) => {
-    if (next === active) return;
-    timers.current.forEach(clearTimeout);
-    setActive(next);
-    // Hold the height so the page does not jump while the grid swaps.
-    setLockedHeight(stage.current?.offsetHeight ?? null);
-    if (prefersReducedMotion()) {
-      setShown(next);
-      setLockedHeight(null);
-      return;
-    }
-    setLeaving(true);
-    timers.current = [
-      window.setTimeout(() => {
-        setShown(next);
-        setLeaving(false);
-        timers.current.push(window.setTimeout(() => setLockedHeight(null), 60));
-      }, 180),
-    ];
-  };
-
   return (
-    <div className={cn("w-full space-y-4 sm:space-y-6", className)}>
-      {filterable && (
-        <div className="flex items-center justify-between gap-3">
-          <MasonryFilter options={options} value={active} onChange={choose} label="Filter by category" />
-          <span className="hidden shrink-0 text-xs text-muted-foreground tabular-nums sm:block">
-            {visible.length} {visible.length === 1 ? "item" : "items"}
-          </span>
-        </div>
-      )}
-      <div
-        ref={stage}
-        role="tabpanel"
-        aria-live="polite"
-        style={{ minHeight: lockedHeight ?? 0 }}
-        className={cn(
-          `transition-[opacity,transform,filter,min-height] ${SOFT}`,
-          leaving
-            ? "-translate-y-1 opacity-0 blur-[6px] duration-200"
-            : "duration-500",
-          "motion-reduce:transition-none",
-        )}
-      >
-        <MasonryGrid
-          key={shown}
-          items={visible}
-          renderItem={
-            renderItem ??
-            ((item) => <MasonryTile item={item} imageComponent={imageComponent} linkComponent={linkComponent} />)
-          }
-          {...gridProps}
-        />
-      </div>
-    </div>
+    <MasonryGrid
+      items={items}
+      renderItem={
+        renderItem ??
+        ((item) => <MasonryTile item={item} imageComponent={imageComponent} linkComponent={linkComponent} />)
+      }
+      {...gridProps}
+    />
   );
 }

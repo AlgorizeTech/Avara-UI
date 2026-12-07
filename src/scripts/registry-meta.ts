@@ -1222,9 +1222,9 @@ export const META: Record<string, ItemMeta> = {
   },
   "masonry-grid": {
     description:
-      "A filterable masonry gallery of photo and note tiles with a sliding category pill and blur-in entrance, plus the plain MasonryGrid layout for your own tiles.",
+      "A masonry gallery of photo and note tiles with a blur-in entrance and hover captions, plus the plain MasonryGrid layout for your own tiles.",
     categories: ["layout", "media"],
-    docs: "Named exports: MasonryGallery, MasonryGrid, MasonryFilter, MasonryTile and the MasonryItem type. MasonryGallery takes `items` ({ id, category?, title, subtitle?, image?, ratio?, body?, href? }); an image makes a photo tile, a body a note tile, and the filter is built from the categories. Use `filterable={false}` to hide it. MasonryGrid alone is generic over your items with `renderItem`; column count and gaps come from `columnsClassName` and `gapClassName`. CSS columns fill top-to-bottom per column, so visual order differs from DOM order.",
+    docs: "Named exports: MasonryGallery, MasonryGrid, MasonryTile and the MasonryItem type. MasonryGallery takes `items` ({ id, category?, title, subtitle?, image?, ratio?, body?, href? }); an image makes a photo tile and a body a note tile. MasonryGrid alone is generic over your items with `renderItem`; column count and gaps come from `columnsClassName` and `gapClassName`. CSS columns fill top-to-bottom per column, so visual order differs from DOM order.",
   },
   "ribbon-drift": {
     description:
