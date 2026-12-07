@@ -183,10 +183,10 @@ function OrbiqueHeroPreview({
                   delay: prefersReducedMotion ? 0 : 0.12,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="group inline-flex items-center gap-3 rounded-[3px] bg-white pl-3.5 pr-1.5 py-1.5 text-[11px] font-medium tracking-[-0.01em] text-[#09090b] shadow-sm transition-colors hover:bg-white/90"
+                className="group inline-flex items-center gap-3 rounded-[3px] bg-[var(--primary,#ffffff)] pl-3.5 pr-1.5 py-1.5 text-[11px] font-medium tracking-[-0.01em] text-[#09090b] shadow-sm transition-all hover:opacity-90"
               >
                 <span>Let&apos;s Talk</span>
-                <span className="flex size-6 items-center justify-center rounded-[2px] bg-[#111114] text-white transition-transform duration-200 group-hover:translate-x-0.5">
+                <span className="flex size-6 items-center justify-center rounded-[2px] bg-[#111114] text-[var(--primary,#ffffff)] transition-transform duration-200 group-hover:translate-x-0.5">
                   <ArrowRight className="size-3" strokeWidth={2} />
                 </span>
               </motion.a>
@@ -1665,10 +1665,10 @@ function OrbiqueCaseStudiesSection() {
             duration: prefersReducedMotion ? 0 : 0.52,
             ease: [0.22, 1, 0.36, 1],
           }}
-          className="group inline-flex items-center gap-3 rounded-[3px] bg-white pl-4 pr-1.5 py-1.5 text-[11px] font-medium tracking-[-0.01em] text-[#09090b] shadow-sm transition-colors hover:bg-white/90"
+          className="group inline-flex items-center gap-3 rounded-[3px] bg-[var(--primary,#ffffff)] pl-4 pr-1.5 py-1.5 text-[11px] font-medium tracking-[-0.01em] text-[#09090b] shadow-sm transition-all hover:opacity-90"
         >
           <span>Explore All Projects</span>
-          <span className="flex size-6 items-center justify-center rounded-[2px] bg-[#111114] text-white transition-transform duration-200 group-hover:translate-x-0.5">
+          <span className="flex size-6 items-center justify-center rounded-[2px] bg-[#111114] text-[var(--primary,#ffffff)] transition-transform duration-200 group-hover:translate-x-0.5">
             <ArrowRight className="size-3" strokeWidth={2} />
           </span>
         </motion.a>
@@ -1860,7 +1860,7 @@ function OrbiqueCapabilitiesSection() {
                             mass: 0.85,
                           }
                     }
-                    className="pointer-events-none absolute inset-0 bg-white"
+                    className="pointer-events-none absolute inset-0 bg-[var(--primary,#ffffff)]"
                   />
                 )}
 
@@ -1981,10 +1981,10 @@ function OrbiqueCapabilitiesSection() {
             duration: prefersReducedMotion ? 0 : 0.52,
             ease: [0.22, 1, 0.36, 1],
           }}
-          className="group inline-flex items-center gap-3 rounded-[3px] bg-white pl-4 pr-1.5 py-1.5 text-[11px] font-medium tracking-[-0.01em] text-[#09090b] shadow-sm transition-colors hover:bg-white/90"
+          className="group inline-flex items-center gap-3 rounded-[3px] bg-[var(--primary,#ffffff)] pl-4 pr-1.5 py-1.5 text-[11px] font-medium tracking-[-0.01em] text-[#09090b] shadow-sm transition-all hover:opacity-90"
         >
           <span>Discover More</span>
-          <span className="flex size-6 items-center justify-center rounded-[2px] bg-[#111114] text-white transition-transform duration-200 group-hover:translate-x-0.5">
+          <span className="flex size-6 items-center justify-center rounded-[2px] bg-[#111114] text-[var(--primary,#ffffff)] transition-transform duration-200 group-hover:translate-x-0.5">
             <ArrowRight className="size-3" strokeWidth={2} />
           </span>
         </motion.a>
@@ -2608,8 +2608,8 @@ function OrbiqueEngagementSection() {
                         className={cn(
                           "flex size-3.5 shrink-0 items-center justify-center rounded-full",
                           isFeatured
-                            ? "bg-white text-[#09090b]"
-                            : "bg-[#111114] text-white",
+                            ? "bg-[var(--primary,#ffffff)] text-[#09090b]"
+                            : "bg-[#111114] text-[var(--primary,#ffffff)]",
                         )}
                       >
                         <Check className="size-2.5" strokeWidth={2.75} />
@@ -2660,12 +2660,14 @@ function OrbiqueEngagementSection() {
                 <a
                   href="#orbique-connect"
                   className={cn(
-                    "group flex w-full items-center justify-between rounded-[2px] bg-white pl-4 pr-1.5 py-1.5 text-[10.5px] @md:text-[11px] font-medium tracking-[-0.01em] text-[#09090b] transition-all hover:bg-white/90",
-                    !isFeatured && "border border-black/[0.06]",
+                    "group flex w-full items-center justify-between rounded-[2px] pl-4 pr-1.5 py-1.5 text-[10.5px] @md:text-[11px] font-medium tracking-[-0.01em] text-[#09090b] transition-all hover:opacity-90",
+                    isFeatured
+                      ? "bg-[var(--primary,#ffffff)]"
+                      : "border border-black/[0.06] bg-white",
                   )}
                 >
                   <span>{tier.ctaLabel}</span>
-                  <span className="flex size-6 items-center justify-center rounded-[2px] bg-[#111114] text-white transition-transform duration-200 group-hover:translate-x-0.5">
+                  <span className="flex size-6 items-center justify-center rounded-[2px] bg-[#111114] text-[var(--primary,#ffffff)] transition-transform duration-200 group-hover:translate-x-0.5">
                     <ArrowRight className="size-3" strokeWidth={2} />
                   </span>
                 </a>
@@ -2868,7 +2870,7 @@ function OrbiqueFooter() {
                 ease: [0.22, 1, 0.36, 1],
               }}
               className={cn(
-                "inline-block text-[22px] @sm:text-[26px] @4xl:text-[34px] font-medium tracking-[-0.03em] text-white underline underline-offset-[5px] decoration-1 transition-opacity hover:opacity-80",
+                "inline-block text-[22px] @sm:text-[26px] @4xl:text-[34px] font-medium tracking-[-0.03em] text-[var(--primary,#ffffff)] underline underline-offset-[5px] decoration-1 transition-opacity hover:opacity-80",
                 plusJakartaSans.className,
               )}
             >
@@ -2985,7 +2987,7 @@ function OrbiqueFooter() {
               ease: [0.22, 1, 0.36, 1],
             }}
             className={cn(
-              "text-[34px] @sm:text-[42px] @md:text-[48px] font-semibold leading-none tracking-[-0.035em] text-white",
+              "text-[34px] @sm:text-[42px] @md:text-[48px] font-semibold leading-none tracking-[-0.035em] text-[var(--primary,#ffffff)]",
               plusJakartaSans.className,
             )}
           >
