@@ -29,16 +29,19 @@ const ORBIQUE_IMAGES = {
 
 const ORBIQUE_AVATARS = [
   {
+    name: "Nadia Rahman",
     src: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=160&h=160&fit=crop&crop=faces&q=80",
-    alt: "Client leader portrait 1",
+    alt: "Nadia Rahman portrait",
   },
   {
+    name: "Ariful Hasan",
     src: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=160&h=160&fit=crop&crop=faces&q=80",
-    alt: "Client leader portrait 2",
+    alt: "Ariful Hasan portrait",
   },
   {
+    name: "Maya Lin",
     src: "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=160&h=160&fit=crop&crop=faces&q=80",
-    alt: "Client leader portrait 3",
+    alt: "Maya Lin portrait",
   },
 ];
 
@@ -69,6 +72,8 @@ function OrbiqueHeroPreview({
   onToggleTheme?: (e: React.MouseEvent<HTMLElement>) => void;
 }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [hoveredAvatarIdx, setHoveredAvatarIdx] = useState<number | null>(null);
+  const prefersReducedMotion = Boolean(useReducedMotion());
 
   return (
     <div
@@ -104,15 +109,25 @@ function OrbiqueHeroPreview({
         <div className={cn("flex flex-1 flex-col justify-between", ORBIQUE_INNER)}>
         {/* Top Navigation Bar */}
         <header className="flex items-start justify-between gap-4">
-          <a
+          <motion.a
             href="#orbique-studio"
+            initial={
+              prefersReducedMotion
+                ? { opacity: 1, x: 0 }
+                : { opacity: 0, x: -24 }
+            }
+            animate={{ opacity: 1, x: 0 }}
+            transition={{
+              duration: prefersReducedMotion ? 0 : 0.55,
+              ease: [0.22, 1, 0.36, 1],
+            }}
             className={cn(
-              "text-[15px] @md:text-[17px] font-semibold tracking-[-0.025em] text-white transition-opacity hover:opacity-85",
+              "inline-block text-[15px] @md:text-[17px] font-semibold tracking-[-0.025em] text-white transition-opacity hover:opacity-85",
               plusJakartaSans.className,
             )}
           >
             Orbique
-          </a>
+          </motion.a>
 
           <div className="flex items-start gap-6 @4xl:gap-12 @5xl:gap-14">
             {/* Desktop 3-column stacked nav */}
@@ -121,102 +136,288 @@ function OrbiqueHeroPreview({
               className="hidden @4xl:grid grid-cols-3 gap-x-8 @5xl:gap-x-12 text-[11px] leading-[1.65]"
             >
               {ORBIQUE_NAV_COLUMNS.map((col, colIdx) => (
-                <ul key={colIdx} className="space-y-0.5">
-                  {col.map((item) => (
-                    <li key={item.label}>
-                      <a
-                        href={item.href}
-                        className="text-white/75 transition-colors hover:text-white"
+                <ul key={colIdx} className="space-y-0.5 overflow-hidden">
+                  {col.map((item, itemIdx) => {
+                    const order = colIdx * 3 + itemIdx;
+                    return (
+                      <motion.li
+                        key={item.label}
+                        initial={
+                          prefersReducedMotion
+                            ? { opacity: 1, y: 0 }
+                            : { opacity: 0, y: 14 }
+                        }
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{
+                          duration: prefersReducedMotion ? 0 : 0.42,
+                          delay: prefersReducedMotion ? 0 : 0.08 + order * 0.045,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
                       >
-                        {item.label}
-                      </a>
-                    </li>
-                  ))}
+                        <a
+                          href={item.href}
+                          className="inline-block text-white/75 transition-colors hover:text-white"
+                        >
+                          {item.label}
+                        </a>
+                      </motion.li>
+                    );
+                  })}
                 </ul>
               ))}
             </nav>
 
             {/* Right CTA Button + Mobile Menu Trigger */}
             <div className="flex items-center gap-2.5">
-              <a
+              <motion.a
                 href="#orbique-connect"
-                className="group inline-flex items-center gap-3 rounded-[3px] bg-white pl-3.5 pr-1.5 py-1.5 text-[11px] font-medium tracking-[-0.01em] text-[#09090b] shadow-sm transition-all hover:bg-white/90"
+                initial={
+                  prefersReducedMotion
+                    ? { opacity: 1, x: 0 }
+                    : { opacity: 0, x: 24 }
+                }
+                animate={{ opacity: 1, x: 0 }}
+                transition={{
+                  duration: prefersReducedMotion ? 0 : 0.55,
+                  delay: prefersReducedMotion ? 0 : 0.12,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="group inline-flex items-center gap-3 rounded-[3px] bg-white pl-3.5 pr-1.5 py-1.5 text-[11px] font-medium tracking-[-0.01em] text-[#09090b] shadow-sm transition-colors hover:bg-white/90"
               >
                 <span>Let&apos;s Talk</span>
                 <span className="flex size-6 items-center justify-center rounded-[2px] bg-[#111114] text-white transition-transform duration-200 group-hover:translate-x-0.5">
                   <ArrowRight className="size-3" strokeWidth={2} />
                 </span>
-              </a>
+              </motion.a>
 
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen((prev) => !prev)}
                 aria-expanded={mobileMenuOpen}
                 aria-label="Toggle navigation menu"
-                className="flex size-9 items-center justify-center rounded-[3px] border border-white/15 bg-white/5 text-white transition-colors hover:bg-white/10 @4xl:hidden"
+                className="flex size-9 items-center justify-center rounded-[3px] border border-white/15 bg-white/5 text-white transition-colors hover:bg-white/10 @4xl:hidden cursor-pointer"
               >
-                {mobileMenuOpen ? (
-                  <X className="size-4" />
-                ) : (
-                  <Menu className="size-4" />
-                )}
+                <AnimatePresence mode="wait" initial={false}>
+                  {mobileMenuOpen ? (
+                    <motion.span
+                      key="close"
+                      initial={
+                        prefersReducedMotion
+                          ? { opacity: 1 }
+                          : { opacity: 0, rotate: -90, scale: 0.8 }
+                      }
+                      animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                      exit={
+                        prefersReducedMotion
+                          ? { opacity: 0 }
+                          : { opacity: 0, rotate: 90, scale: 0.8 }
+                      }
+                      transition={{
+                        duration: prefersReducedMotion ? 0 : 0.25,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                      className="flex items-center justify-center"
+                    >
+                      <X className="size-4" />
+                    </motion.span>
+                  ) : (
+                    <motion.span
+                      key="menu"
+                      initial={
+                        prefersReducedMotion
+                          ? { opacity: 1 }
+                          : { opacity: 0, rotate: 90, scale: 0.8 }
+                      }
+                      animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                      exit={
+                        prefersReducedMotion
+                          ? { opacity: 0 }
+                          : { opacity: 0, rotate: -90, scale: 0.8 }
+                      }
+                      transition={{
+                        duration: prefersReducedMotion ? 0 : 0.25,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                      className="flex items-center justify-center"
+                    >
+                      <Menu className="size-4" />
+                    </motion.span>
+                  )}
+                </AnimatePresence>
               </button>
             </div>
           </div>
         </header>
 
-        {/* Mobile Nav Drawer */}
-        {mobileMenuOpen && (
-          <nav
-            aria-label="Mobile navigation"
-            className="@4xl:hidden mt-4 grid grid-cols-3 gap-4 rounded-[4px] border border-white/10 bg-[#0d0d10]/95 p-4 text-[12px] backdrop-blur-md"
-          >
-            {ORBIQUE_NAV_COLUMNS.map((col, colIdx) => (
-              <ul key={colIdx} className="space-y-1.5">
-                {col.map((item) => (
-                  <li key={item.label}>
-                    <a
-                      href={item.href}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="text-white/75 transition-colors hover:text-white"
-                    >
-                      {item.label}
-                    </a>
-                  </li>
+        {/* Mobile / MD Smooth Animated Nav Drawer */}
+        <AnimatePresence initial={false}>
+          {mobileMenuOpen && (
+            <motion.nav
+              aria-label="Mobile navigation"
+              initial={
+                prefersReducedMotion
+                  ? { opacity: 1, height: "auto" }
+                  : { opacity: 0, height: 0, y: -6 }
+              }
+              animate={{ opacity: 1, height: "auto", y: 0 }}
+              exit={
+                prefersReducedMotion
+                  ? { opacity: 0, height: 0 }
+                  : { opacity: 0, height: 0, y: -6 }
+              }
+              transition={{
+                duration: prefersReducedMotion ? 0 : 0.45,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="@4xl:hidden overflow-hidden"
+            >
+              <div className="mt-4 grid grid-cols-3 gap-4 rounded-[4px] border border-white/10 bg-[#0d0d10]/95 p-4 text-[12px] backdrop-blur-md">
+                {ORBIQUE_NAV_COLUMNS.map((col, colIdx) => (
+                  <ul key={colIdx} className="space-y-1.5 overflow-hidden">
+                    {col.map((item, itemIdx) => {
+                      const order = colIdx * 3 + itemIdx;
+                      return (
+                        <motion.li
+                          key={item.label}
+                          initial={
+                            prefersReducedMotion
+                              ? { opacity: 1, x: 0 }
+                              : { opacity: 0, x: 18 }
+                          }
+                          animate={{ opacity: 1, x: 0 }}
+                          exit={
+                            prefersReducedMotion
+                              ? { opacity: 0, x: 0 }
+                              : { opacity: 0, x: 12 }
+                          }
+                          transition={{
+                            duration: prefersReducedMotion ? 0 : 0.36,
+                            delay: prefersReducedMotion ? 0 : 0.08 + order * 0.045,
+                            ease: [0.22, 1, 0.36, 1],
+                          }}
+                        >
+                          <a
+                            href={item.href}
+                            onClick={() => setMobileMenuOpen(false)}
+                            className="inline-block text-white/75 transition-colors hover:text-white"
+                          >
+                            {item.label}
+                          </a>
+                        </motion.li>
+                      );
+                    })}
+                  </ul>
                 ))}
-              </ul>
-            ))}
-          </nav>
-        )}
+              </div>
+            </motion.nav>
+          )}
+        </AnimatePresence>
 
         {/* Bottom Hero Cluster */}
         <div className="mt-20 @md:mt-24 @4xl:mt-36 space-y-6 @md:space-y-7">
           {/* Social Proof & Location Row */}
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <div className="flex items-center">
-                {ORBIQUE_AVATARS.map((avatar, idx) => (
-                  <img
-                    key={avatar.src}
-                    src={avatar.src}
-                    alt={avatar.alt}
-                    className={cn(
-                      "size-7 @md:size-8 rounded-full object-cover grayscale contrast-125 ring-[1.5px] ring-[#070709]",
-                      idx > 0 && "-ml-2",
-                    )}
-                  />
-                ))}
-              </div>
-              <p className="text-[10.5px] @md:text-[11px] leading-[1.35] text-white/70">
+            <div className="flex items-center gap-3 overflow-visible">
+              {/* Avatar Stack with Name-Only Tooltip (enters from Left) */}
+              <motion.div
+                initial={
+                  prefersReducedMotion
+                    ? { opacity: 1, x: 0 }
+                    : { opacity: 0, x: -24 }
+                }
+                animate={{ opacity: 1, x: 0 }}
+                transition={{
+                  duration: prefersReducedMotion ? 0 : 0.52,
+                  delay: prefersReducedMotion ? 0 : 0.14,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="flex items-center"
+              >
+                {ORBIQUE_AVATARS.map((avatar, idx) => {
+                  const isHovered = hoveredAvatarIdx === idx;
+                  return (
+                    <div
+                      key={avatar.src}
+                      onMouseEnter={() => setHoveredAvatarIdx(idx)}
+                      onMouseLeave={() => setHoveredAvatarIdx(null)}
+                      className={cn(
+                        "relative transition-transform duration-200",
+                        idx > 0 && "-ml-2",
+                        isHovered ? "z-20 -translate-y-0.5 scale-110" : "z-10",
+                      )}
+                    >
+                      <AnimatePresence>
+                        {isHovered && (
+                          <motion.div
+                            initial={
+                              prefersReducedMotion
+                                ? { opacity: 1, y: 0 }
+                                : { opacity: 0, y: 5, scale: 0.92 }
+                            }
+                            animate={{ opacity: 1, y: 0, scale: 1 }}
+                            exit={
+                              prefersReducedMotion
+                                ? { opacity: 0 }
+                                : { opacity: 0, y: 4, scale: 0.92 }
+                            }
+                            transition={{
+                              duration: prefersReducedMotion ? 0 : 0.18,
+                              ease: [0.22, 1, 0.36, 1],
+                            }}
+                            className="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-md border border-white/15 bg-[#121216] px-2.5 py-1 text-[10px] font-medium text-white shadow-lg"
+                          >
+                            {avatar.name}
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+
+                      <img
+                        src={avatar.src}
+                        alt={avatar.alt}
+                        className="size-7 @md:size-8 rounded-full object-cover grayscale contrast-125 ring-[1.5px] ring-[#070709] cursor-pointer"
+                      />
+                    </div>
+                  );
+                })}
+              </motion.div>
+
+              {/* Social Proof Text (enters from Right) */}
+              <motion.p
+                initial={
+                  prefersReducedMotion
+                    ? { opacity: 1, x: 0 }
+                    : { opacity: 0, x: 24 }
+                }
+                animate={{ opacity: 1, x: 0 }}
+                transition={{
+                  duration: prefersReducedMotion ? 0 : 0.52,
+                  delay: prefersReducedMotion ? 0 : 0.22,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="text-[10.5px] @md:text-[11px] leading-[1.35] text-white/70"
+              >
                 Backed by visionary founders
                 <br />
                 shaping modern digital craft.
-              </p>
+              </motion.p>
             </div>
 
-            <span className="text-[11px] @md:text-[11.5px] font-normal tracking-[0.02em] text-white/80">
+            <motion.span
+              initial={
+                prefersReducedMotion
+                  ? { opacity: 1, x: 0 }
+                  : { opacity: 0, x: 24 }
+              }
+              animate={{ opacity: 1, x: 0 }}
+              transition={{
+                duration: prefersReducedMotion ? 0 : 0.52,
+                delay: prefersReducedMotion ? 0 : 0.22,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="text-[11px] @md:text-[11.5px] font-normal tracking-[0.02em] text-white/80"
+            >
               LDN - 2026
-            </span>
+            </motion.span>
           </div>
 
           {/* Headline + Dual Visual Showcase Cards */}
@@ -225,39 +426,114 @@ function OrbiqueHeroPreview({
             <div className="max-w-[560px]">
               <h1
                 className={cn(
-                  "text-[30px] @sm:text-[36px] @4xl:text-[46px] font-medium leading-[1.08] tracking-[-0.03em] text-white",
+                  "overflow-hidden text-[30px] @sm:text-[36px] @4xl:text-[46px] font-medium leading-[1.08] tracking-[-0.03em] text-white",
                   plusJakartaSans.className,
                 )}
               >
-                Shaping Future Brands
-                <br />
-                Through Pure Design.
+                <motion.span
+                  initial={
+                    prefersReducedMotion
+                      ? { opacity: 1, x: 0 }
+                      : { opacity: 0, x: -28 }
+                  }
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{
+                    duration: prefersReducedMotion ? 0 : 0.58,
+                    delay: prefersReducedMotion ? 0 : 0.14,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="block"
+                >
+                  Shaping Future Brands
+                </motion.span>
+                <motion.span
+                  initial={
+                    prefersReducedMotion
+                      ? { opacity: 1, x: 0 }
+                      : { opacity: 0, x: -28 }
+                  }
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{
+                    duration: prefersReducedMotion ? 0 : 0.58,
+                    delay: prefersReducedMotion ? 0 : 0.28,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="block"
+                >
+                  Through Pure Design.
+                </motion.span>
               </h1>
 
-              <p className="mt-5 @md:mt-6 max-w-[395px] text-[11.5px] @md:text-[12.5px] leading-[1.6] text-white/50">
-                From visual identity and interactive products to motion systems
-                and digital launches, we craft cohesive experiences that turn
-                curiosity into lasting customer loyalty.
+              <p className="mt-5 @md:mt-6 max-w-[430px] overflow-hidden text-[11.5px] @md:text-[12.5px] leading-[1.6] text-white/50">
+                {[
+                  "From visual identity and interactive products to motion systems",
+                  "and digital launches, we craft cohesive experiences that turn",
+                  "curiosity into lasting customer loyalty.",
+                ].map((line, idx) => (
+                  <motion.span
+                    key={line}
+                    initial={
+                      prefersReducedMotion
+                        ? { opacity: 1, y: 0 }
+                        : { opacity: 0, y: 16 }
+                    }
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      duration: prefersReducedMotion ? 0 : 0.48,
+                      delay: prefersReducedMotion ? 0 : 0.34 + idx * 0.1,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className="block"
+                  >
+                    {line}
+                  </motion.span>
+                ))}
               </p>
             </div>
 
             {/* Right Two Square/Landscape Preview Cards */}
             <div className="grid w-full @sm:max-w-[420px] @4xl:w-[360px] @5xl:w-[400px] shrink-0 grid-cols-2 gap-3">
-              <div className="group relative aspect-[1.08/1] overflow-hidden rounded-[2px] bg-[#e9e9eb]">
+              <motion.div
+                initial={
+                  prefersReducedMotion
+                    ? { opacity: 1, x: 0 }
+                    : { opacity: 0, x: "45vw" }
+                }
+                animate={{ opacity: 1, x: 0 }}
+                transition={{
+                  duration: prefersReducedMotion ? 0 : 0.72,
+                  delay: prefersReducedMotion ? 0 : 0.18,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="group relative aspect-[1.08/1] overflow-hidden rounded-[2px] bg-[#e9e9eb]"
+              >
                 <img
                   src={ORBIQUE_IMAGES.cardHand}
                   alt="Minimalist brand identity card held in hand"
                   className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                 />
-              </div>
+              </motion.div>
 
-              <div className="group relative aspect-[1.08/1] overflow-hidden rounded-[2px] bg-[#d9dade]">
+              <motion.div
+                initial={
+                  prefersReducedMotion
+                    ? { opacity: 1, x: 0 }
+                    : { opacity: 0, x: "45vw" }
+                }
+                animate={{ opacity: 1, x: 0 }}
+                transition={{
+                  duration: prefersReducedMotion ? 0 : 0.72,
+                  delay: prefersReducedMotion ? 0 : 0.3,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="group relative aspect-[1.08/1] overflow-hidden rounded-[2px] bg-[#d9dade]"
+              >
                 <img
                   src={ORBIQUE_IMAGES.cardPhone}
                   alt="Closeup of mobile digital product interface"
                   className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                 />
-              </div>
+              </motion.div>
             </div>
           </div>
         </div>
@@ -417,6 +693,8 @@ function OrbiqueSectionTransition({
 }
 
 function OrbiqueTrustedByMarquee() {
+  const prefersReducedMotion = Boolean(useReducedMotion());
+
   return (
     <section
       aria-label="Trusted by partners"
@@ -431,12 +709,30 @@ function OrbiqueTrustedByMarquee() {
             transform: translate3d(-50%, 0, 0);
           }
         }
+        @keyframes orbique-marquee-ltr {
+          0% {
+            transform: translate3d(-50%, 0, 0);
+          }
+          100% {
+            transform: translate3d(0, 0, 0);
+          }
+        }
         .orbique-marquee-track {
           animation: orbique-marquee-rtl 65s linear infinite;
           will-change: transform;
         }
+        .orbique-marquee-track-card-rtl {
+          animation: orbique-marquee-rtl 36s linear infinite;
+          will-change: transform;
+        }
+        .orbique-marquee-track-card-ltr {
+          animation: orbique-marquee-ltr 38s linear infinite;
+          will-change: transform;
+        }
         @media (prefers-reduced-motion: reduce) {
-          .orbique-marquee-track {
+          .orbique-marquee-track,
+          .orbique-marquee-track-card-rtl,
+          .orbique-marquee-track-card-ltr {
             animation: none;
           }
         }
@@ -444,9 +740,22 @@ function OrbiqueTrustedByMarquee() {
 
       {/* Top Dark Zone with Centered Label & Infinite Logos */}
       <div className="relative z-10 pt-14 @md:pt-20 pb-4 @md:pb-6">
-        <p className="text-center text-[11px] @md:text-[12px] font-normal tracking-[0.01em] text-white/75">
+        <motion.p
+          initial={
+            prefersReducedMotion
+              ? { opacity: 1, y: 0 }
+              : { opacity: 0, y: -18 }
+          }
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{
+            duration: prefersReducedMotion ? 0 : 0.55,
+            ease: [0.22, 1, 0.36, 1],
+          }}
+          className="text-center text-[11px] @md:text-[12px] font-normal tracking-[0.01em] text-white/75"
+        >
           Trusted by
-        </p>
+        </motion.p>
 
         {/* Infinite Seamless Right-to-Left Marquee */}
         <div
@@ -520,12 +829,14 @@ function OrbiqueCountUp({
   suffix = "",
   formatThousands = false,
   duration = 1400,
+  trigger,
 }: {
   target: number;
   prefix?: string;
   suffix?: string;
   formatThousands?: boolean;
   duration?: number;
+  trigger?: boolean;
 }) {
   const prefersReducedMotion = Boolean(useReducedMotion());
   const [value, setValue] = useState(prefersReducedMotion ? target : 0);
@@ -537,9 +848,6 @@ function OrbiqueCountUp({
       setValue(target);
       return;
     }
-
-    const el = spanRef.current;
-    if (!el) return;
 
     let rafId = 0;
 
@@ -561,6 +869,21 @@ function OrbiqueCountUp({
       rafId = requestAnimationFrame(tick);
     };
 
+    if (trigger !== undefined) {
+      if (trigger) {
+        startAnimation();
+      } else {
+        hasAnimatedRef.current = false;
+        setValue(0);
+      }
+      return () => {
+        if (rafId) cancelAnimationFrame(rafId);
+      };
+    }
+
+    const el = spanRef.current;
+    if (!el) return;
+
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
@@ -577,7 +900,7 @@ function OrbiqueCountUp({
       observer.disconnect();
       if (rafId) cancelAnimationFrame(rafId);
     };
-  }, [duration, prefersReducedMotion, target]);
+  }, [duration, prefersReducedMotion, target, trigger]);
 
   const formatted = formatThousands ? value.toLocaleString("en-US") : value;
 
@@ -590,30 +913,57 @@ function OrbiqueCountUp({
   );
 }
 
-const ORBIQUE_ABOUT_STATEMENT =
-  "We partner with ambitious creators, emerging startups, and digital leaders to build memorable brand systems through sharp thinking, expressive visuals, and seamless delivery.";
-
 function OrbiqueScrollRevealWord({
   word,
   range,
   progress,
   reducedMotion,
+  fromColor = "#8e8e93",
+  toColor = "#0b0b0e",
 }: {
   word: string;
   range: [number, number];
   progress: MotionValue<number>;
   reducedMotion: boolean;
+  fromColor?: string;
+  toColor?: string;
 }) {
-  const color = useTransform(progress, range, ["#8e8e93", "#0b0b0e"]);
+  const color = useTransform(progress, range, [fromColor, toColor]);
 
   return (
-    <motion.span style={{ color: reducedMotion ? "#0b0b0e" : color }}>
+    <motion.span style={{ color: reducedMotion ? toColor : color }}>
       {word}
     </motion.span>
   );
 }
 
-function OrbiqueScrollRevealHeading() {
+const ORBIQUE_ABOUT_LINES = [
+  "We partner with ambitious creators,",
+  "emerging startups, and digital leaders to",
+  "build memorable brand systems through",
+  "sharp thinking, expressive visuals, and",
+  "seamless delivery.",
+];
+
+const ORBIQUE_CASE_STATEMENT_LINES = [
+  "Selected digital flagships,",
+  "brand identities, and interactive",
+  "systems built for lasting impact.",
+];
+
+function OrbiqueScrollRevealHeading({
+  lines = ORBIQUE_ABOUT_LINES,
+  fromColor = "#8e8e93",
+  toColor = "#0b0b0e",
+  indentFirstLine = true,
+  className,
+}: {
+  lines?: string[];
+  fromColor?: string;
+  toColor?: string;
+  indentFirstLine?: boolean;
+  className?: string;
+} = {}) {
   const containerRef = useRef<HTMLHeadingElement | null>(null);
   const prefersReducedMotion = Boolean(useReducedMotion());
   const scrollProgress = useMotionValue(prefersReducedMotion ? 1 : 0);
@@ -662,29 +1012,60 @@ function OrbiqueScrollRevealHeading() {
     };
   }, [prefersReducedMotion, scrollProgress]);
 
-  const words = ORBIQUE_ABOUT_STATEMENT.split(" ");
+  const allWords = lines.flatMap((line) => line.split(" "));
+  const totalWords = allWords.length;
+  let runningWordIdx = 0;
 
   return (
     <h2
       ref={containerRef}
       className={cn(
-        "indent-10 @md:indent-16 text-[22px] @sm:text-[26px] @md:text-[31px] @lg:text-[35px] font-medium leading-[1.2] tracking-[-0.025em]",
+        "overflow-hidden text-[22px] @sm:text-[26px] @md:text-[31px] @lg:text-[35px] font-medium leading-[1.2] tracking-[-0.025em]",
         plusJakartaSans.className,
+        className,
       )}
     >
-      {words.map((word, idx) => {
-        const start = idx / words.length;
-        const end = Math.min(1, (idx + 1) / words.length);
+      {lines.map((line, lineIdx) => {
+        const lineWords = line.split(" ");
         return (
-          <React.Fragment key={`${idx}-${word}`}>
-            <OrbiqueScrollRevealWord
-              word={word}
-              range={[start, end]}
-              progress={scrollProgress}
-              reducedMotion={prefersReducedMotion}
-            />
-            {idx < words.length - 1 ? " " : ""}
-          </React.Fragment>
+          <motion.span
+            key={line}
+            initial={
+              prefersReducedMotion
+                ? { opacity: 1, x: 0 }
+                : { opacity: 0, x: 28 }
+            }
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{
+              duration: prefersReducedMotion ? 0 : 0.52,
+              delay: prefersReducedMotion ? 0 : lineIdx * 0.09,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className={cn(
+              "block",
+              indentFirstLine && lineIdx === 0 && "indent-10 @md:indent-16",
+            )}
+          >
+            {lineWords.map((word, wIdx) => {
+              const wordIdx = runningWordIdx++;
+              const start = wordIdx / totalWords;
+              const end = Math.min(1, (wordIdx + 1) / totalWords);
+              return (
+                <React.Fragment key={`${wordIdx}-${word}`}>
+                  <OrbiqueScrollRevealWord
+                    word={word}
+                    range={[start, end]}
+                    progress={scrollProgress}
+                    reducedMotion={prefersReducedMotion}
+                    fromColor={fromColor}
+                    toColor={toColor}
+                  />
+                  {wIdx < lineWords.length - 1 ? " " : ""}
+                </React.Fragment>
+              );
+            })}
+          </motion.span>
         );
       })}
     </h2>
@@ -692,58 +1073,212 @@ function OrbiqueScrollRevealHeading() {
 }
 
 function OrbiqueAboutSection() {
+  const prefersReducedMotion = Boolean(useReducedMotion());
+  const cardsContainerRef = useRef<HTMLDivElement | null>(null);
+  const cardsScrollProgress = useMotionValue(prefersReducedMotion ? 1 : 0);
+  const [arrivedCards, setArrivedCards] = useState<[boolean, boolean, boolean, boolean]>(
+    prefersReducedMotion
+      ? [true, true, true, true]
+      : [false, false, false, false],
+  );
+
+  useEffect(() => {
+    if (prefersReducedMotion) {
+      cardsScrollProgress.set(1);
+      setArrivedCards([true, true, true, true]);
+      return;
+    }
+
+    const el = cardsContainerRef.current;
+    if (!el) return;
+
+    const updateProgress = () => {
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      const startY = vh * 0.96;
+      const endY = vh * 0.36;
+      const raw = (startY - rect.top) / Math.max(startY - endY, 1);
+      const clamped = Math.min(1, Math.max(0, raw));
+      cardsScrollProgress.set(clamped);
+
+      const nextArrived: [boolean, boolean, boolean, boolean] = [
+        clamped >= 0.34,
+        clamped >= 0.54,
+        clamped >= 0.74,
+        clamped >= 0.94,
+      ];
+      setArrivedCards((prev) =>
+        prev[0] === nextArrived[0] &&
+        prev[1] === nextArrived[1] &&
+        prev[2] === nextArrived[2] &&
+        prev[3] === nextArrived[3]
+          ? prev
+          : nextArrived,
+      );
+    };
+
+    updateProgress();
+
+    const scrollTargets: Array<Window | HTMLElement> = [window];
+    let parent = el.parentElement;
+    while (parent) {
+      const style = window.getComputedStyle(parent);
+      if (/(auto|scroll)/.test(style.overflowY)) {
+        scrollTargets.push(parent);
+      }
+      parent = parent.parentElement;
+    }
+
+    scrollTargets.forEach((target) =>
+      target.addEventListener("scroll", updateProgress, { passive: true }),
+    );
+    window.addEventListener("resize", updateProgress, { passive: true });
+
+    return () => {
+      scrollTargets.forEach((target) =>
+        target.removeEventListener("scroll", updateProgress),
+      );
+      window.removeEventListener("resize", updateProgress);
+    };
+  }, [cardsScrollProgress, prefersReducedMotion]);
+
+  const card1X = useTransform(cardsScrollProgress, [0, 0.36], ["-45vw", "0vw"]);
+  const card1Opacity = useTransform(cardsScrollProgress, [0, 0.12, 0.36], [0, 1, 1]);
+
+  const card2X = useTransform(cardsScrollProgress, [0.18, 0.56], ["-45vw", "0vw"]);
+  const card2Opacity = useTransform(cardsScrollProgress, [0.18, 0.3, 0.56], [0, 1, 1]);
+
+  const card3X = useTransform(cardsScrollProgress, [0.38, 0.76], ["-45vw", "0vw"]);
+  const card3Opacity = useTransform(cardsScrollProgress, [0.38, 0.5, 0.76], [0, 1, 1]);
+
+  const card4X = useTransform(cardsScrollProgress, [0.58, 0.96], ["-45vw", "0vw"]);
+  const card4Opacity = useTransform(cardsScrollProgress, [0.58, 0.7, 0.96], [0, 1, 1]);
+
   return (
     <section
       id="orbique-studio"
       aria-label="About Orbique"
-      className="w-full bg-white text-[#0b0b0e] px-5 @sm:px-8 @4xl:px-14 pt-10 @md:pt-14 pb-16 @md:pb-24"
+      className="w-full overflow-hidden bg-white text-[#0b0b0e] px-5 @sm:px-8 @4xl:px-14 pt-10 @md:pt-14 pb-16 @md:pb-24"
     >
       <div className={ORBIQUE_INNER}>
       {/* Top Two-Column Editorial Intro */}
       <div className="grid grid-cols-1 @4xl:grid-cols-12 gap-8 @4xl:gap-10">
         <div className="@4xl:col-span-4">
-          <span className="text-[11px] @md:text-[12px] font-normal tracking-[0.01em] text-[#71717a]">
+          <motion.span
+            initial={
+              prefersReducedMotion
+                ? { opacity: 1, x: 0 }
+                : { opacity: 0, x: -24 }
+            }
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{
+              duration: prefersReducedMotion ? 0 : 0.52,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className="inline-block text-[11px] @md:text-[12px] font-normal tracking-[0.01em] text-[#71717a]"
+          >
             About Orbique
-          </span>
+          </motion.span>
         </div>
 
         <div className="@4xl:col-span-8">
           <OrbiqueScrollRevealHeading />
 
           <div className="mt-8 @md:mt-10 grid grid-cols-1 @4xl:grid-cols-2 gap-6 @4xl:gap-10 text-[10.5px] @md:text-[11.5px] leading-[1.6] text-[#71717a]">
-            <p>
-              Every engagement blends identity, interface design, motion, and
-              growth into a unified digital foundationâ€”helping modern teams
-              stand out faster, connect with core users, and turn moments into
-              measurable momentum.
+            <p className="overflow-hidden">
+              {[
+                "Every engagement blends identity, interface design,",
+                "motion, and growth into a unified digital foundation—",
+                "helping modern teams stand out faster, connect with",
+                "core users, and turn moments into measurable momentum.",
+              ].map((line, idx) => (
+                <motion.span
+                  key={line}
+                  initial={
+                    prefersReducedMotion
+                      ? { opacity: 1, y: 0 }
+                      : { opacity: 0, y: 14 }
+                  }
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{
+                    duration: prefersReducedMotion ? 0 : 0.45,
+                    delay: prefersReducedMotion ? 0 : 0.08 + idx * 0.08,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="block"
+                >
+                  {line}
+                </motion.span>
+              ))}
             </p>
-            <p>
-              We align creative direction, interactive engineering,
-              storytelling, and insights into one agile studio workflowâ€”giving
-              brands clarity to ship boldly, inspire loyal communities, and
-              sustain long-term impact.
+            <p className="overflow-hidden">
+              {[
+                "We align creative direction, interactive engineering,",
+                "storytelling, and insights into one agile studio",
+                "workflow—giving brands clarity to ship boldly, inspire",
+                "loyal communities, and sustain long-term impact.",
+              ].map((line, idx) => (
+                <motion.span
+                  key={line}
+                  initial={
+                    prefersReducedMotion
+                      ? { opacity: 1, y: 0 }
+                      : { opacity: 0, y: 14 }
+                  }
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{
+                    duration: prefersReducedMotion ? 0 : 0.45,
+                    delay: prefersReducedMotion ? 0 : 0.4 + idx * 0.08,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="block"
+                >
+                  {line}
+                </motion.span>
+              ))}
             </p>
           </div>
         </div>
       </div>
 
-      {/* Bottom 4-Column Alternating Bento Stat Cards */}
-      <div className="mt-12 @md:mt-16 grid grid-cols-1 @4xl:grid-cols-4 gap-3.5 @md:gap-4">
-        {/* Card 1: Light â€” 120+ */}
-        <article className="flex min-h-[260px] @md:min-h-[275px] flex-col justify-between overflow-hidden bg-[#f4f4f6] p-5 @md:p-6">
-          <div className="-mx-5 @md:-mx-6 grid grid-cols-3 gap-2 px-2">
-            {ORBIQUE_ABOUT_GALLERY.map((item) => (
-              <div
-                key={item.src}
-                className="aspect-[1.15/1] overflow-hidden bg-[#e5e5e7]"
-              >
-                <img
-                  src={item.src}
-                  alt={item.alt}
-                  className="h-full w-full object-cover object-center"
-                />
-              </div>
-            ))}
+      {/* Bottom 4-Column Alternating Bento Stat Cards (Staggered Scroll-linked Left Slide) */}
+      <div
+        ref={cardsContainerRef}
+        className="mt-12 @md:mt-16 grid grid-cols-1 @4xl:grid-cols-4 gap-3.5 @md:gap-4"
+      >
+        {/* Card 1: Light — 140+ (Infinite RTL Gallery Marquee) */}
+        <motion.article
+          style={
+            prefersReducedMotion ? undefined : { x: card1X, opacity: card1Opacity }
+          }
+          className="flex min-h-[260px] @md:min-h-[275px] flex-col justify-between overflow-hidden bg-[#f4f4f6] p-5 @md:p-6"
+        >
+          <div className="-mx-5 @md:-mx-6 overflow-hidden">
+            <div className="orbique-marquee-track-card-rtl flex w-max items-center">
+              {[0, 1].map((copyIdx) => (
+                <div
+                  key={copyIdx}
+                  aria-hidden={copyIdx === 1}
+                  className="flex shrink-0 items-center gap-2 pr-2"
+                >
+                  {ORBIQUE_ABOUT_GALLERY.map((item) => (
+                    <div
+                      key={`${copyIdx}-${item.src}`}
+                      className="w-[88px] shrink-0 aspect-[1.15/1] overflow-hidden bg-[#e5e5e7]"
+                    >
+                      <img
+                        src={item.src}
+                        alt={copyIdx === 0 ? item.alt : ""}
+                        className="h-full w-full object-cover object-center"
+                      />
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
           </div>
 
           <div className="mt-8">
@@ -753,7 +1288,7 @@ function OrbiqueAboutSection() {
                 plusJakartaSans.className,
               )}
             >
-              <OrbiqueCountUp target={140} suffix="+" />
+              <OrbiqueCountUp target={140} suffix="+" trigger={arrivedCards[0]} />
             </div>
             <p className="mt-3 text-[10.5px] @md:text-[11px] leading-[1.45] text-[#71717a]">
               Launches shipped across
@@ -761,10 +1296,15 @@ function OrbiqueAboutSection() {
               identity, web, and product.
             </p>
           </div>
-        </article>
+        </motion.article>
 
         {/* Card 2: Dark â€” 40+ */}
-        <article className="relative flex min-h-[260px] @md:min-h-[275px] flex-col justify-between overflow-hidden bg-[#08080a] p-5 @md:p-6 text-white">
+        <motion.article
+          style={
+            prefersReducedMotion ? undefined : { x: card2X, opacity: card2Opacity }
+          }
+          className="relative flex min-h-[260px] @md:min-h-[275px] flex-col justify-between overflow-hidden bg-[#08080a] p-5 @md:p-6 text-white"
+        >
           <img
             src={ORBIQUE_IMAGES.heroBg}
             alt=""
@@ -776,19 +1316,41 @@ function OrbiqueAboutSection() {
             className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-[#08080a]/90"
           />
 
-          {/* Top Staggered Brand Logos */}
-          <div className="relative z-10 -mx-4 space-y-3 pt-1 overflow-hidden">
-            <div className="flex items-center gap-5 text-white/75 scale-[0.72] origin-left">
-              {ORBIQUE_TRUSTED_BRANDS.slice(3, 6).map((brand) => (
-                <div key={`row1-${brand.id}`} className="shrink-0">
-                  {brand.render()}
+          {/* Top Staggered Brand Logos (Infinite RTL + LTR Marquees) */}
+          <div className="relative z-10 -mx-5 @md:-mx-6 space-y-3 pt-1 overflow-hidden">
+            <div className="orbique-marquee-track-card-rtl flex w-max items-center">
+              {[0, 1].map((copyIdx) => (
+                <div
+                  key={`r1-${copyIdx}`}
+                  aria-hidden={copyIdx === 1}
+                  className="flex shrink-0 items-center gap-6 pr-6 text-white/75"
+                >
+                  {ORBIQUE_TRUSTED_BRANDS.slice(3, 6).map((brand) => (
+                    <div
+                      key={`row1-${copyIdx}-${brand.id}`}
+                      className="shrink-0 scale-[0.72] origin-left"
+                    >
+                      {brand.render()}
+                    </div>
+                  ))}
                 </div>
               ))}
             </div>
-            <div className="flex items-center gap-5 pl-3 text-white/75 scale-[0.72] origin-left">
-              {ORBIQUE_TRUSTED_BRANDS.slice(2, 5).map((brand) => (
-                <div key={`row2-${brand.id}`} className="shrink-0">
-                  {brand.render()}
+            <div className="orbique-marquee-track-card-ltr flex w-max items-center">
+              {[0, 1].map((copyIdx) => (
+                <div
+                  key={`r2-${copyIdx}`}
+                  aria-hidden={copyIdx === 1}
+                  className="flex shrink-0 items-center gap-6 pr-6 text-white/75"
+                >
+                  {ORBIQUE_TRUSTED_BRANDS.slice(0, 4).map((brand) => (
+                    <div
+                      key={`row2-${copyIdx}-${brand.id}`}
+                      className="shrink-0 scale-[0.72] origin-left"
+                    >
+                      {brand.render()}
+                    </div>
+                  ))}
                 </div>
               ))}
             </div>
@@ -801,7 +1363,7 @@ function OrbiqueAboutSection() {
                 plusJakartaSans.className,
               )}
             >
-              <OrbiqueCountUp target={50} suffix="+" />
+              <OrbiqueCountUp target={50} suffix="+" trigger={arrivedCards[1]} />
             </div>
             <p className="mt-3 text-[10.5px] @md:text-[11px] leading-[1.45] text-white/60">
               Digital brands crafted
@@ -809,23 +1371,38 @@ function OrbiqueAboutSection() {
               from concept to release.
             </p>
           </div>
-        </article>
+        </motion.article>
 
-        {/* Card 3: Light â€” 98% */}
-        <article className="flex min-h-[260px] @md:min-h-[275px] flex-col justify-between overflow-hidden bg-[#f4f4f6] p-5 @md:p-6">
-          <div className="-mx-5 @md:-mx-6 grid grid-cols-4 gap-1.5 px-2">
-            {ORBIQUE_ABOUT_PORTRAITS.map((person) => (
-              <div
-                key={person.src}
-                className="aspect-[0.88/1] overflow-hidden bg-[#e4e4e7]"
-              >
-                <img
-                  src={person.src}
-                  alt={person.alt}
-                  className="h-full w-full object-cover object-top"
-                />
-              </div>
-            ))}
+        {/* Card 3: Light — 99% (Infinite LTR Portraits Marquee) */}
+        <motion.article
+          style={
+            prefersReducedMotion ? undefined : { x: card3X, opacity: card3Opacity }
+          }
+          className="flex min-h-[260px] @md:min-h-[275px] flex-col justify-between overflow-hidden bg-[#f4f4f6] p-5 @md:p-6"
+        >
+          <div className="-mx-5 @md:-mx-6 overflow-hidden">
+            <div className="orbique-marquee-track-card-ltr flex w-max items-center">
+              {[0, 1].map((copyIdx) => (
+                <div
+                  key={copyIdx}
+                  aria-hidden={copyIdx === 1}
+                  className="flex shrink-0 items-center gap-1.5 pr-1.5"
+                >
+                  {ORBIQUE_ABOUT_PORTRAITS.map((person) => (
+                    <div
+                      key={`${copyIdx}-${person.src}`}
+                      className="w-[64px] shrink-0 aspect-[0.88/1] overflow-hidden bg-[#e4e4e7]"
+                    >
+                      <img
+                        src={person.src}
+                        alt={copyIdx === 0 ? person.alt : ""}
+                        className="h-full w-full object-cover object-top"
+                      />
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
           </div>
 
           <div className="mt-8">
@@ -835,7 +1412,7 @@ function OrbiqueAboutSection() {
                 plusJakartaSans.className,
               )}
             >
-              <OrbiqueCountUp target={99} suffix="%" />
+              <OrbiqueCountUp target={99} suffix="%" trigger={arrivedCards[2]} />
             </div>
             <p className="mt-3 text-[10.5px] @md:text-[11px] leading-[1.45] text-[#71717a]">
               Partner retention across
@@ -843,10 +1420,15 @@ function OrbiqueAboutSection() {
               multi-quarter retainers.
             </p>
           </div>
-        </article>
+        </motion.article>
 
         {/* Card 4: Dark â€” 15M+ */}
-        <article className="relative flex min-h-[260px] @md:min-h-[275px] flex-col justify-between overflow-hidden bg-[#08080a] p-5 @md:p-6 text-white">
+        <motion.article
+          style={
+            prefersReducedMotion ? undefined : { x: card4X, opacity: card4Opacity }
+          }
+          className="relative flex min-h-[260px] @md:min-h-[275px] flex-col justify-between overflow-hidden bg-[#08080a] p-5 @md:p-6 text-white"
+        >
           <img
             src={ORBIQUE_IMAGES.heroBg}
             alt=""
@@ -858,35 +1440,45 @@ function OrbiqueAboutSection() {
             className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-[#08080a]/90"
           />
 
-          {/* Top Laurel Award Badges */}
-          <div className="relative z-10 -mx-3 flex items-center justify-between gap-1 pt-1">
-            {ORBIQUE_AWARD_BADGES.map((badge) => (
-              <div
-                key={badge.title}
-                className="relative flex h-16 w-[32%] flex-col items-center justify-center text-center text-white/80"
-              >
-                <svg
-                  viewBox="0 0 80 64"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.35"
-                  className="pointer-events-none absolute inset-0 h-full w-full opacity-55"
-                  aria-hidden
+          {/* Top Laurel Award Badges (Infinite RTL Marquee) */}
+          <div className="relative z-10 -mx-5 @md:-mx-6 overflow-hidden pt-1">
+            <div className="orbique-marquee-track-card-rtl flex w-max items-center">
+              {[0, 1].map((copyIdx) => (
+                <div
+                  key={copyIdx}
+                  aria-hidden={copyIdx === 1}
+                  className="flex shrink-0 items-center gap-3 pr-3"
                 >
-                  <path d="M18 50C9 42 8 24 18 14M62 50C71 42 72 24 62 14" strokeLinecap="round" />
-                  <path d="M23 54C16 49 14 40 16 32M57 54C64 49 66 40 64 32" strokeLinecap="round" strokeDasharray="2 3" />
-                </svg>
-                <span className="text-[6px] tracking-[0.16em] text-white/60">
-                  {badge.top}
-                </span>
-                <span className="mt-0.5 text-[8px] font-semibold tracking-[0.06em] text-white">
-                  {badge.title}
-                </span>
-                <span className="mt-0.5 text-[6px] tracking-[0.12em] text-white/60">
-                  {badge.sub}
-                </span>
-              </div>
-            ))}
+                  {ORBIQUE_AWARD_BADGES.map((badge) => (
+                    <div
+                      key={`${copyIdx}-${badge.title}`}
+                      className="relative flex h-16 w-[86px] shrink-0 flex-col items-center justify-center text-center text-white/80"
+                    >
+                      <svg
+                        viewBox="0 0 80 64"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.35"
+                        className="pointer-events-none absolute inset-0 h-full w-full opacity-55"
+                        aria-hidden
+                      >
+                        <path d="M18 50C9 42 8 24 18 14M62 50C71 42 72 24 62 14" strokeLinecap="round" />
+                        <path d="M23 54C16 49 14 40 16 32M57 54C64 49 66 40 64 32" strokeLinecap="round" strokeDasharray="2 3" />
+                      </svg>
+                      <span className="text-[6px] tracking-[0.16em] text-white/60">
+                        {badge.top}
+                      </span>
+                      <span className="mt-0.5 text-[8px] font-semibold tracking-[0.06em] text-white">
+                        {badge.title}
+                      </span>
+                      <span className="mt-0.5 text-[6px] tracking-[0.12em] text-white/60">
+                        {badge.sub}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
           </div>
 
           <div className="relative z-10 mt-8">
@@ -896,7 +1488,7 @@ function OrbiqueAboutSection() {
                 plusJakartaSans.className,
               )}
             >
-              <OrbiqueCountUp target={20} suffix="M+" />
+              <OrbiqueCountUp target={20} suffix="M+" trigger={arrivedCards[3]} />
             </div>
             <p className="mt-3 text-[10.5px] @md:text-[11px] leading-[1.45] text-white/60">
               Organic views driven
@@ -904,20 +1496,12 @@ function OrbiqueAboutSection() {
               across client campaigns.
             </p>
           </div>
-        </article>
+        </motion.article>
       </div>
       </div>
     </section>
   );
 }
-
-const ORBIQUE_CASE_CATEGORIES = [
-  "Visual Systems",
-  "Digital Architecture",
-  "Interface Craft",
-  "Interactive Motion",
-  "Launch & Scale",
-];
 
 const ORBIQUE_CASE_STUDIES = [
   {
@@ -957,7 +1541,7 @@ const ORBIQUE_CASE_STUDIES = [
 ];
 
 function OrbiqueCaseStudiesSection() {
-  const [activeCategory, setActiveCategory] = useState("Interface Craft");
+  const prefersReducedMotion = Boolean(useReducedMotion());
 
   return (
     <section
@@ -982,41 +1566,32 @@ function OrbiqueCaseStudiesSection() {
       <div className="relative z-10 -mt-8 @md:-mt-10 px-5 @sm:px-8 @4xl:px-14">
         <div className={cn("grid grid-cols-1 @4xl:grid-cols-12 gap-6 @4xl:gap-10 items-start", ORBIQUE_INNER)}>
           <div className="@4xl:col-span-5">
-            <span className="text-[10.5px] @md:text-[11.5px] font-normal tracking-[0.01em] text-white/75">
+            <motion.span
+              initial={
+                prefersReducedMotion
+                  ? { opacity: 1, x: 0 }
+                  : { opacity: 0, x: -24 }
+              }
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.4 }}
+              transition={{
+                duration: prefersReducedMotion ? 0 : 0.52,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="inline-block text-[10.5px] @md:text-[11.5px] font-normal tracking-[0.01em] text-white/75"
+            >
               Selected Client Work
-            </span>
+            </motion.span>
           </div>
 
           <div className="@4xl:col-span-7">
-            <p
-              className={cn(
-                "text-[22px] @sm:text-[26px] @4xl:text-[34px] font-medium leading-[1.22] tracking-[-0.025em]",
-                plusJakartaSans.className,
-              )}
-            >
-              {ORBIQUE_CASE_CATEGORIES.map((category, idx) => {
-                const isActive = category === activeCategory;
-                return (
-                  <React.Fragment key={category}>
-                    <button
-                      type="button"
-                      onClick={() => setActiveCategory(category)}
-                      className={cn(
-                        "inline text-left transition-colors duration-200",
-                        isActive
-                          ? "text-white"
-                          : "text-white/35 hover:text-white/65",
-                      )}
-                    >
-                      {category}
-                    </button>
-                    {idx < ORBIQUE_CASE_CATEGORIES.length - 1 && (
-                      <span className="text-white/30"> / </span>
-                    )}
-                  </React.Fragment>
-                );
-              })}
-            </p>
+            <OrbiqueScrollRevealHeading
+              lines={ORBIQUE_CASE_STATEMENT_LINES}
+              fromColor="#5a5a62"
+              toColor="#ffffff"
+              indentFirstLine={false}
+              className="text-[22px] @sm:text-[26px] @4xl:text-[34px] leading-[1.22]"
+            />
           </div>
         </div>
       </div>
@@ -1065,15 +1640,26 @@ function OrbiqueCaseStudiesSection() {
 
       {/* Centered CTA Button */}
       <div className="relative z-10 mt-12 @md:mt-16 pb-14 @md:pb-20 flex justify-center px-5">
-        <a
+        <motion.a
           href="#orbique-projects"
-          className="group inline-flex items-center gap-3 rounded-[3px] bg-white pl-4 pr-1.5 py-1.5 text-[11px] font-medium tracking-[-0.01em] text-[#09090b] shadow-sm transition-all hover:bg-white/90"
+          initial={
+            prefersReducedMotion
+              ? { opacity: 1, y: 0 }
+              : { opacity: 0, y: 22 }
+          }
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{
+            duration: prefersReducedMotion ? 0 : 0.52,
+            ease: [0.22, 1, 0.36, 1],
+          }}
+          className="group inline-flex items-center gap-3 rounded-[3px] bg-white pl-4 pr-1.5 py-1.5 text-[11px] font-medium tracking-[-0.01em] text-[#09090b] shadow-sm transition-colors hover:bg-white/90"
         >
           <span>Explore All Projects</span>
           <span className="flex size-6 items-center justify-center rounded-[2px] bg-[#111114] text-white transition-transform duration-200 group-hover:translate-x-0.5">
             <ArrowRight className="size-3" strokeWidth={2} />
           </span>
-        </a>
+        </motion.a>
       </div>
     </section>
   );
@@ -1131,6 +1717,39 @@ const ORBIQUE_CAPABILITIES = [
 function OrbiqueCapabilitiesSection() {
   const [activeIndex, setActiveIndex] = useState(2);
   const prefersReducedMotion = Boolean(useReducedMotion());
+  const listRef = useRef<HTMLDivElement | null>(null);
+  const [listRevealed, setListRevealed] = useState(prefersReducedMotion);
+  const [activeReady, setActiveReady] = useState(prefersReducedMotion);
+
+  useEffect(() => {
+    if (prefersReducedMotion) {
+      setListRevealed(true);
+      setActiveReady(true);
+      return;
+    }
+
+    const el = listRef.current;
+    if (!el) return;
+
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setListRevealed(true);
+          timer = setTimeout(() => setActiveReady(true), 680);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.2 },
+    );
+
+    observer.observe(el);
+
+    return () => {
+      observer.disconnect();
+      if (timer) clearTimeout(timer);
+    };
+  }, [prefersReducedMotion]);
 
   return (
     <section
@@ -1152,36 +1771,63 @@ function OrbiqueCapabilitiesSection() {
       <div className="relative z-10 px-5 @sm:px-8 @4xl:px-14 pt-12 @md:pt-16">
         <div className={cn("grid grid-cols-1 @4xl:grid-cols-12 gap-6 @4xl:gap-10 items-start", ORBIQUE_INNER)}>
           <div className="@4xl:col-span-7">
-            <span className="text-[10.5px] @md:text-[11.5px] font-normal tracking-[0.01em] text-white/75">
+            <motion.span
+              initial={
+                prefersReducedMotion
+                  ? { opacity: 1, x: 0 }
+                  : { opacity: 0, x: -24 }
+              }
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.4 }}
+              transition={{
+                duration: prefersReducedMotion ? 0 : 0.52,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="inline-block text-[10.5px] @md:text-[11.5px] font-normal tracking-[0.01em] text-white/75"
+            >
               Studio Practice
-            </span>
+            </motion.span>
           </div>
 
           <div className="@4xl:col-span-5">
-            <h2
-              className={cn(
-                "text-[21px] @sm:text-[24px] @4xl:text-[27px] font-medium leading-[1.18] tracking-[-0.025em] text-white",
-                plusJakartaSans.className,
-              )}
-            >
-              Tailored Craftsmanship
-              <br />
-              Engineered to Elevate
-              <br />
-              Your Next Chapter.
-            </h2>
+            <OrbiqueScrollRevealHeading
+              lines={[
+                "Tailored Craftsmanship",
+                "Engineered to Elevate",
+                "Your Next Chapter.",
+              ]}
+              fromColor="#5a5a62"
+              toColor="#ffffff"
+              indentFirstLine={false}
+              className="text-[21px] @sm:text-[24px] @4xl:text-[27px] leading-[1.18]"
+            />
           </div>
         </div>
       </div>
 
       {/* Center Interactive Vertical Capabilities List */}
       <LayoutGroup id="orbique-capabilities">
-        <div className="relative z-10 mt-14 @md:mt-20">
+        <div ref={listRef} className="relative z-10 mt-14 @md:mt-20">
           {ORBIQUE_CAPABILITIES.map((item, idx) => {
-            const isActive = idx === activeIndex;
+            const isActive = activeReady && idx === activeIndex;
             return (
-              <div
+              <motion.div
                 key={item.index}
+                initial={
+                  prefersReducedMotion
+                    ? { opacity: 1, y: 0 }
+                    : { opacity: 0, y: 20 }
+                }
+                animate={
+                  listRevealed
+                    ? { opacity: 1, y: 0 }
+                    : { opacity: 0, y: 20 }
+                }
+                transition={{
+                  duration: prefersReducedMotion ? 0 : 0.48,
+                  delay: prefersReducedMotion ? 0 : idx * 0.08,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
                 onMouseEnter={() => setActiveIndex(idx)}
                 className={cn(
                   "relative flex items-center justify-center transition-colors duration-200",
@@ -1302,7 +1948,7 @@ function OrbiqueCapabilitiesSection() {
                     )}
                   </AnimatePresence>
                 </div>
-              </div>
+              </motion.div>
             );
           })}
         </div>
@@ -1310,15 +1956,26 @@ function OrbiqueCapabilitiesSection() {
 
       {/* Centered CTA Button */}
       <div className="relative z-10 mt-14 @md:mt-18 pb-10 @md:pb-14 flex justify-center px-5">
-        <a
+        <motion.a
           href="#orbique-connect"
-          className="group inline-flex items-center gap-3 rounded-[3px] bg-white pl-4 pr-1.5 py-1.5 text-[11px] font-medium tracking-[-0.01em] text-[#09090b] shadow-sm transition-all hover:bg-white/90"
+          initial={
+            prefersReducedMotion
+              ? { opacity: 1, y: 0 }
+              : { opacity: 0, y: 22 }
+          }
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{
+            duration: prefersReducedMotion ? 0 : 0.52,
+            ease: [0.22, 1, 0.36, 1],
+          }}
+          className="group inline-flex items-center gap-3 rounded-[3px] bg-white pl-4 pr-1.5 py-1.5 text-[11px] font-medium tracking-[-0.01em] text-[#09090b] shadow-sm transition-colors hover:bg-white/90"
         >
           <span>Discover More</span>
           <span className="flex size-6 items-center justify-center rounded-[2px] bg-[#111114] text-white transition-transform duration-200 group-hover:translate-x-0.5">
             <ArrowRight className="size-3" strokeWidth={2} />
           </span>
-        </a>
+        </motion.a>
       </div>
 
       {/* Tall Rounded Dark-to-White Arch Transition */}
@@ -1375,8 +2032,20 @@ const ORBIQUE_TESTIMONIALS = [
   },
 ];
 
+function splitOrbiqueQuoteLines(text: string, lineCount = 3): string[] {
+  const words = text.trim().split(/\s+/);
+  if (words.length <= lineCount) return words;
+  const perLine = Math.ceil(words.length / lineCount);
+  const lines: string[] = [];
+  for (let i = 0; i < words.length; i += perLine) {
+    lines.push(words.slice(i, i + perLine).join(" "));
+  }
+  return lines;
+}
+
 function OrbiqueTestimonialsSection() {
   const [activeIdx, setActiveIdx] = useState(0);
+  const [hoveredAvatarIdx, setHoveredAvatarIdx] = useState<number | null>(null);
   const prefersReducedMotion = Boolean(useReducedMotion());
   const current = ORBIQUE_TESTIMONIALS[activeIdx];
 
@@ -1401,22 +2070,32 @@ function OrbiqueTestimonialsSection() {
       {/* Top Header Row */}
       <div className="grid grid-cols-1 @4xl:grid-cols-12 gap-6 @4xl:gap-10 items-start">
         <div className="@4xl:col-span-7">
-          <span className="text-[10.5px] @md:text-[11.5px] font-normal tracking-[0.01em] text-[#71717a]">
+          <motion.span
+            initial={
+              prefersReducedMotion
+                ? { opacity: 1, x: 0 }
+                : { opacity: 0, x: -24 }
+            }
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{
+              duration: prefersReducedMotion ? 0 : 0.52,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className="inline-block text-[10.5px] @md:text-[11.5px] font-normal tracking-[0.01em] text-[#71717a]"
+          >
             Client Stories
-          </span>
+          </motion.span>
         </div>
 
         <div className="@4xl:col-span-5">
-          <h2
-            className={cn(
-              "text-[22px] @sm:text-[26px] @4xl:text-[30px] font-medium leading-[1.16] tracking-[-0.025em] text-[#0b0b0e]",
-              plusJakartaSans.className,
-            )}
-          >
-            Chosen for Clarity
-            <br />
-            Across Every Stage.
-          </h2>
+          <OrbiqueScrollRevealHeading
+            lines={["Chosen for Clarity", "Across Every Stage."]}
+            fromColor="#8e8e93"
+            toColor="#0b0b0e"
+            indentFirstLine={false}
+            className="text-[22px] @sm:text-[26px] @4xl:text-[30px] leading-[1.16]"
+          />
         </div>
       </div>
 
@@ -1450,53 +2129,136 @@ function OrbiqueTestimonialsSection() {
           </div>
 
           {/* Monochrome Avatar Stack + Caption */}
-          <div className="mt-10 @md:mt-14 flex items-center gap-3">
-            <div className="flex items-center">
-              {ORBIQUE_AVATARS.map((avatar, idx) => (
-                <img
-                  key={avatar.src}
-                  src={avatar.src}
-                  alt={avatar.alt}
-                  className={cn(
-                    "size-7 rounded-full object-cover grayscale contrast-125 ring-[1.5px] ring-white",
-                    idx > 0 && "-ml-2",
-                  )}
-                />
+          <div className="mt-10 @md:mt-14 flex items-center gap-3 overflow-visible">
+            <motion.div
+              initial={
+                prefersReducedMotion
+                  ? { opacity: 1, x: 0 }
+                  : { opacity: 0, x: -24 }
+              }
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.4 }}
+              transition={{
+                duration: prefersReducedMotion ? 0 : 0.52,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="flex items-center"
+            >
+              {ORBIQUE_AVATARS.map((avatar, idx) => {
+                const isHovered = hoveredAvatarIdx === idx;
+                return (
+                  <div
+                    key={avatar.src}
+                    onMouseEnter={() => setHoveredAvatarIdx(idx)}
+                    onMouseLeave={() => setHoveredAvatarIdx(null)}
+                    className={cn(
+                      "relative transition-transform duration-200",
+                      idx > 0 && "-ml-2",
+                      isHovered ? "z-20 -translate-y-0.5 scale-110" : "z-10",
+                    )}
+                  >
+                    <AnimatePresence>
+                      {isHovered && (
+                        <motion.div
+                          initial={
+                            prefersReducedMotion
+                              ? { opacity: 1, y: 0 }
+                              : { opacity: 0, y: 5, scale: 0.92 }
+                          }
+                          animate={{ opacity: 1, y: 0, scale: 1 }}
+                          exit={
+                            prefersReducedMotion
+                              ? { opacity: 0 }
+                              : { opacity: 0, y: 4, scale: 0.92 }
+                          }
+                          transition={{
+                            duration: prefersReducedMotion ? 0 : 0.18,
+                            ease: [0.22, 1, 0.36, 1],
+                          }}
+                          className="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-md border border-black/10 bg-[#0b0b0e] px-2.5 py-1 text-[10px] font-medium text-white shadow-lg"
+                        >
+                          {avatar.name}
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+
+                    <img
+                      src={avatar.src}
+                      alt={avatar.alt}
+                      className="size-7 rounded-full object-cover grayscale contrast-125 ring-[1.5px] ring-white cursor-pointer"
+                    />
+                  </div>
+                );
+              })}
+            </motion.div>
+
+            <div className="overflow-hidden text-[10px] leading-[1.35] text-[#71717a]">
+              {[
+                "Trusted by product leaders",
+                "building standout digital brands.",
+              ].map((line, idx) => (
+                <motion.span
+                  key={line}
+                  initial={
+                    prefersReducedMotion
+                      ? { opacity: 1, x: 0 }
+                      : { opacity: 0, x: 24 }
+                  }
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.4 }}
+                  transition={{
+                    duration: prefersReducedMotion ? 0 : 0.48,
+                    delay: prefersReducedMotion ? 0 : 0.08 + idx * 0.12,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="block"
+                >
+                  {line}
+                </motion.span>
               ))}
             </div>
-            <p className="text-[10px] leading-[1.35] text-[#71717a]">
-              Trusted by product leaders
-              <br />
-              building standout digital brands.
-            </p>
           </div>
 
-          {/* Quote Body */}
-          <div className="mt-4 @md:mt-5 min-h-[110px] @md:min-h-[126px]">
+          {/* Quote Body (line-by-line from Left like Hero headline) */}
+          <div className="mt-4 @md:mt-5 min-h-[110px] @md:min-h-[126px] overflow-hidden">
             <AnimatePresence mode="wait">
               <motion.blockquote
                 key={`quote-${current.id}`}
-                initial={
-                  prefersReducedMotion
-                    ? { opacity: 1 }
-                    : { opacity: 0, y: 6 }
-                }
-                animate={{ opacity: 1, y: 0 }}
                 exit={
                   prefersReducedMotion
-                    ? { opacity: 0 }
-                    : { opacity: 0, y: -6 }
+                    ? { opacity: 0, x: 0 }
+                    : { opacity: 0, x: 18 }
                 }
                 transition={{
-                  duration: prefersReducedMotion ? 0 : 0.25,
-                  ease: [0.22, 1, 0.36, 1],
+                  duration: prefersReducedMotion ? 0 : 0.22,
                 }}
                 className={cn(
                   "text-[19px] @sm:text-[22px] @md:text-[25px] font-medium leading-[1.32] tracking-[-0.02em] text-[#0b0b0e]",
                   plusJakartaSans.className,
                 )}
               >
-                &ldquo;{current.quote}&rdquo;
+                {splitOrbiqueQuoteLines(`\u201C${current.quote}\u201D`, 3).map(
+                  (line, lineIdx) => (
+                    <motion.span
+                      key={`${current.id}-line-${lineIdx}`}
+                      initial={
+                        prefersReducedMotion
+                          ? { opacity: 1, x: 0 }
+                          : { opacity: 0, x: -28 }
+                      }
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true, amount: 0.25 }}
+                      transition={{
+                        duration: prefersReducedMotion ? 0 : 0.5,
+                        delay: prefersReducedMotion ? 0 : 0.1 + lineIdx * 0.12,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                      className="block"
+                    >
+                      {line}
+                    </motion.span>
+                  ),
+                )}
               </motion.blockquote>
             </AnimatePresence>
           </div>
@@ -1631,45 +2393,117 @@ const ORBIQUE_ENGAGEMENT_TIERS: OrbiqueEngagementTier[] = [
 ];
 
 function OrbiqueEngagementSection() {
+  const prefersReducedMotion = Boolean(useReducedMotion());
+  const gridRef = useRef<HTMLDivElement | null>(null);
+  const tiersScrollProgress = useMotionValue(prefersReducedMotion ? 1 : 0);
+
+  useEffect(() => {
+    if (prefersReducedMotion) {
+      tiersScrollProgress.set(1);
+      return;
+    }
+
+    const el = gridRef.current;
+    if (!el) return;
+
+    const updateProgress = () => {
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      const startY = vh * 0.96;
+      const endY = vh * 0.42;
+      const raw = (startY - rect.top) / Math.max(startY - endY, 1);
+      tiersScrollProgress.set(Math.min(1, Math.max(0, raw)));
+    };
+
+    updateProgress();
+
+    const scrollTargets: Array<Window | HTMLElement> = [window];
+    let parent = el.parentElement;
+    while (parent) {
+      const style = window.getComputedStyle(parent);
+      if (/(auto|scroll)/.test(style.overflowY)) {
+        scrollTargets.push(parent);
+      }
+      parent = parent.parentElement;
+    }
+
+    scrollTargets.forEach((target) =>
+      target.addEventListener("scroll", updateProgress, { passive: true }),
+    );
+    window.addEventListener("resize", updateProgress, { passive: true });
+
+    return () => {
+      scrollTargets.forEach((target) =>
+        target.removeEventListener("scroll", updateProgress),
+      );
+      window.removeEventListener("resize", updateProgress);
+    };
+  }, [prefersReducedMotion, tiersScrollProgress]);
+
+  const sideCardsY = useTransform(tiersScrollProgress, [0, 1], [-110, 0]);
+  const centerCardY = useTransform(tiersScrollProgress, [0, 1], [110, 0]);
+  const cardsOpacity = useTransform(tiersScrollProgress, [0, 0.25, 1], [0, 1, 1]);
+
   return (
     <section
       id="orbique-connect"
       aria-label="Engagement Tiers"
-      className="w-full bg-white text-[#0b0b0e] px-5 @sm:px-8 @4xl:px-14 pt-12 @md:pt-16 pb-8 @md:pb-12"
+      className="w-full overflow-hidden bg-white text-[#0b0b0e] px-5 @sm:px-8 @4xl:px-14 pt-12 @md:pt-16 pb-8 @md:pb-12"
     >
       <div className={ORBIQUE_INNER}>
       {/* Top Header Row */}
       <div className="grid grid-cols-1 @4xl:grid-cols-12 gap-6 @4xl:gap-10 items-start">
         <div className="@4xl:col-span-7">
-          <span className="text-[10.5px] @md:text-[11.5px] font-normal tracking-[0.01em] text-[#71717a]">
+          <motion.span
+            initial={
+              prefersReducedMotion
+                ? { opacity: 1, x: 0 }
+                : { opacity: 0, x: -24 }
+            }
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{
+              duration: prefersReducedMotion ? 0 : 0.52,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className="inline-block text-[10.5px] @md:text-[11.5px] font-normal tracking-[0.01em] text-[#71717a]"
+          >
             Engagement Tiers
-          </span>
+          </motion.span>
         </div>
 
         <div className="@4xl:col-span-5">
-          <h2
-            className={cn(
-              "text-[22px] @sm:text-[26px] @4xl:text-[30px] font-medium leading-[1.16] tracking-[-0.025em] text-[#0b0b0e]",
-              plusJakartaSans.className,
-            )}
-          >
-            Modular Plans Built
-            <br />
-            For Every Chapter
-            <br />
-            of Scale.
-          </h2>
+          <OrbiqueScrollRevealHeading
+            lines={[
+              "Modular Plans Built",
+              "For Every Chapter",
+              "of Scale.",
+            ]}
+            fromColor="#8e8e93"
+            toColor="#0b0b0e"
+            indentFirstLine={false}
+            className="text-[22px] @sm:text-[26px] @4xl:text-[30px] leading-[1.16]"
+          />
         </div>
       </div>
 
-      {/* 3-Column Engagement Tiers */}
-      <div className="mt-12 @md:mt-16 grid grid-cols-1 @4xl:grid-cols-3 gap-4 @md:gap-5 items-stretch">
-        {ORBIQUE_ENGAGEMENT_TIERS.map((tier) => {
+      {/* 3-Column Engagement Tiers (Scroll-linked Top/Bottom Parallax) */}
+      <div
+        ref={gridRef}
+        className="mt-12 @md:mt-16 grid grid-cols-1 @4xl:grid-cols-3 gap-4 @md:gap-5 items-stretch"
+      >
+        {ORBIQUE_ENGAGEMENT_TIERS.map((tier, idx) => {
           const isFeatured = Boolean(tier.featured);
+          const cardY = idx === 1 ? centerCardY : sideCardsY;
 
           return (
-            <article
+            <motion.article
               key={tier.id}
+              style={
+                prefersReducedMotion
+                  ? undefined
+                  : { y: cardY, opacity: cardsOpacity }
+              }
               className={cn(
                 "relative flex flex-col justify-between overflow-hidden p-6 @md:p-7",
                 isFeatured
@@ -1793,7 +2627,7 @@ function OrbiqueEngagementSection() {
                   </span>
                 </a>
               </div>
-            </article>
+            </motion.article>
           );
         })}
       </div>
