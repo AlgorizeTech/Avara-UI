@@ -7,6 +7,7 @@ import {
   motion,
   useMotionValue,
   useReducedMotion,
+  useSpring,
   useTransform,
   type MotionValue,
 } from "motion/react";
@@ -22,26 +23,26 @@ const ORBIQUE_IMAGES = {
   heroBg:
     "https://images.unsplash.com/photo-1768979121229-392fce4957ab?auto=format&fit=crop&w=2400&q=85",
   cardHand:
-    "https://images.unsplash.com/photo-1691397758438-80ca34650935?auto=format&fit=crop&w=1000&q=85",
+    "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796645138/photo-1497366216548-37526070297c-1796645137230.avif",
   cardPhone:
-    "https://images.unsplash.com/photo-1763541398640-05768e2aa404?auto=format&fit=crop&w=1000&q=85",
+    "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796645138/photo-1581291518633-83b4ebd1d83e-1796645137240.avif",
 };
 
 const ORBIQUE_AVATARS = [
   {
-    name: "Nadia Rahman",
-    src: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=160&h=160&fit=crop&crop=faces&q=80",
-    alt: "Nadia Rahman portrait",
+    name: "Ana Watson",
+    src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_160,h_160,c_fill/v1790145139/pexels-photo-1036623-1790145143487.jpg",
+    alt: "Ana Watson portrait",
   },
   {
-    name: "Ariful Hasan",
-    src: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=160&h=160&fit=crop&crop=faces&q=80",
-    alt: "Ariful Hasan portrait",
+    name: "Tom Hardy",
+    src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_160,h_160,c_fill/v1790145142/pexels-photo-2043590-1790145143488.jpg",
+    alt: "Tom Hardy portrait",
   },
   {
-    name: "Maya Lin",
-    src: "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=160&h=160&fit=crop&crop=faces&q=80",
-    alt: "Maya Lin portrait",
+    name: "Mara Jade",
+    src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_160,h_160,c_fill/v1790145139/pexels-photo-1587009-1790145143488.jpg",
+    alt: "Mara Jade portrait",
   },
 ];
 
@@ -800,7 +801,7 @@ const ORBIQUE_ABOUT_GALLERY = [
     alt: "Minimalist studio identity card",
   },
   {
-    src: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=600&q=85",
+    src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796645138/photo-1517336714731-489689fd1ca8-1796645137235.avif",
     alt: "Minimalist studio laptop and workspace",
   },
   {
@@ -810,10 +811,21 @@ const ORBIQUE_ABOUT_GALLERY = [
 ];
 
 const ORBIQUE_ABOUT_PORTRAITS = [
-  ...ORBIQUE_AVATARS,
   {
-    src: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=240&h=280&fit=crop&crop=faces&q=80",
-    alt: "Client leader portrait 4",
+    src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_240,h_280,c_fill/v1790145139/pexels-photo-1036623-1790145143487.jpg",
+    alt: "Ana Watson portrait",
+  },
+  {
+    src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_240,h_280,c_fill/v1790145142/pexels-photo-2043590-1790145143488.jpg",
+    alt: "Tom Hardy portrait",
+  },
+  {
+    src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_240,h_280,c_fill/v1790145139/pexels-photo-1587009-1790145143488.jpg",
+    alt: "Mara Jade portrait",
+  },
+  {
+    src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_240,h_280,c_fill/v1790145139/pexels-photo-3775534-1790145143488.jpg",
+    alt: "Leo Silva portrait",
   },
 ];
 
@@ -1510,7 +1522,7 @@ const ORBIQUE_CASE_STUDIES = [
     description:
       "Designed a calm glanceable OS and tactile micro-interactions that turn daily biometric signals into clear actions.",
     image:
-      "https://images.unsplash.com/photo-1486746290722-483e8f1e44d2?auto=format&fit=crop&w=1000&q=85",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796645138/photo-1486746290722-483e8f1e44d2-1796645137224.avif",
     alt: "Aether smart wearable wrist interface",
   },
   {
@@ -1535,7 +1547,7 @@ const ORBIQUE_CASE_STUDIES = [
     description:
       "A stripped-back stationery and unboxing system built with disciplined spacing for global flagship debuts.",
     image:
-      "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1000&q=85",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796645138/photo-1517336714731-489689fd1ca8-1796645137235.avif",
     alt: "Monolith minimal studio print card mockup",
   },
 ];
@@ -1672,7 +1684,7 @@ const ORBIQUE_CAPABILITIES = [
     leftImage: ORBIQUE_IMAGES.cardHand,
     leftAlt: "Identity systems card mockup",
     rightImage:
-      "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1000&q=85",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796645138/photo-1517336714731-489689fd1ca8-1796645137235.avif",
     rightAlt: "Minimalist studio identity collateral",
   },
   {
@@ -1681,14 +1693,14 @@ const ORBIQUE_CAPABILITIES = [
     leftImage: ORBIQUE_IMAGES.cardPhone,
     leftAlt: "Mobile campaign showcase",
     rightImage:
-      "https://images.unsplash.com/photo-1486746290722-483e8f1e44d2?auto=format&fit=crop&w=1000&q=85",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796645138/photo-1486746290722-483e8f1e44d2-1796645137224.avif",
     rightAlt: "Wearable product telemetry",
   },
   {
     index: "03",
     title: "Web Flagships",
     leftImage:
-      "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1000&q=85",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796645138/photo-1517336714731-489689fd1ca8-1796645137235.avif",
     leftAlt: "Laptop flagship interface preview",
     rightImage:
       "https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?auto=format&fit=crop&w=1000&q=85",
@@ -1991,7 +2003,7 @@ const ORBIQUE_TESTIMONIALS = [
     quote:
       "Working with Orbique transformed how customers experience our platform. Their design system gave our entire team speed, consistency, and confidence.",
     image:
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=700&h=750&fit=crop&crop=faces&q=85",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_700,h_750,c_fill/v1790145142/pexels-photo-2043590-1790145143488.jpg",
     alt: "Portrait of Ariful Hasan",
   },
   {
@@ -2000,7 +2012,7 @@ const ORBIQUE_TESTIMONIALS = [
     quote:
       "From early discovery to launch day, every interaction felt sharp and purposeful. Our sign-up conversion rose noticeably within the first two weeks.",
     image:
-      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=700&h=750&fit=crop&crop=faces&q=85",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_700,h_750,c_fill/v1790145139/pexels-photo-1036623-1790145143487.jpg",
     alt: "Portrait of Nadia Rahman",
   },
   {
@@ -2009,7 +2021,7 @@ const ORBIQUE_TESTIMONIALS = [
     quote:
       "Orbique bridged brand storytelling and product UI without compromise. They turned a dense technical roadmap into a clean, memorable web flagship.",
     image:
-      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=700&h=750&fit=crop&crop=faces&q=85",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_700,h_750,c_fill/v1790145139/pexels-photo-3775534-1790145143488.jpg",
     alt: "Portrait of Tariq Mahmud",
   },
   {
@@ -2018,7 +2030,7 @@ const ORBIQUE_TESTIMONIALS = [
     quote:
       "Their attention to typography, pacing, and responsive craft set a new bar for our studio releases across web and mobile.",
     image:
-      "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=700&h=750&fit=crop&crop=faces&q=85",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_700,h_750,c_fill/v1790145139/pexels-photo-1587009-1790145143488.jpg",
     alt: "Portrait of Maya Lin",
   },
   {
@@ -2027,7 +2039,7 @@ const ORBIQUE_TESTIMONIALS = [
     quote:
       "We needed a partner who could think strategically and ship fast. Orbique delivered a modular foundation our team still scales effortlessly.",
     image:
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=700&h=750&fit=crop&crop=faces&q=85",
+      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_700,h_750,c_fill/v1790145141/pexels-photo-6311475-1790145143489.jpg",
     alt: "Portrait of Ethan Cole",
   },
 ];
@@ -2396,10 +2408,14 @@ function OrbiqueEngagementSection() {
   const prefersReducedMotion = Boolean(useReducedMotion());
   const gridRef = useRef<HTMLDivElement | null>(null);
   const tiersScrollProgress = useMotionValue(prefersReducedMotion ? 1 : 0);
+  const [arrivedTiers, setArrivedTiers] = useState<[boolean, boolean, boolean]>(
+    prefersReducedMotion ? [true, true, true] : [false, false, false],
+  );
 
   useEffect(() => {
     if (prefersReducedMotion) {
       tiersScrollProgress.set(1);
+      setArrivedTiers([true, true, true]);
       return;
     }
 
@@ -2409,10 +2425,24 @@ function OrbiqueEngagementSection() {
     const updateProgress = () => {
       const rect = el.getBoundingClientRect();
       const vh = window.innerHeight || 800;
-      const startY = vh * 0.96;
-      const endY = vh * 0.42;
+      const startY = vh * 1.12;
+      const endY = vh * 0.62;
       const raw = (startY - rect.top) / Math.max(startY - endY, 1);
-      tiersScrollProgress.set(Math.min(1, Math.max(0, raw)));
+      const clamped = Math.min(1, Math.max(0, raw));
+      tiersScrollProgress.set(clamped);
+
+      const nextArrived: [boolean, boolean, boolean] = [
+        clamped >= 0.42,
+        clamped >= 0.7,
+        clamped >= 0.94,
+      ];
+      setArrivedTiers((prev) =>
+        prev[0] === nextArrived[0] &&
+        prev[1] === nextArrived[1] &&
+        prev[2] === nextArrived[2]
+          ? prev
+          : nextArrived,
+      );
     };
 
     updateProgress();
@@ -2440,9 +2470,26 @@ function OrbiqueEngagementSection() {
     };
   }, [prefersReducedMotion, tiersScrollProgress]);
 
-  const sideCardsY = useTransform(tiersScrollProgress, [0, 1], [-110, 0]);
-  const centerCardY = useTransform(tiersScrollProgress, [0, 1], [110, 0]);
-  const cardsOpacity = useTransform(tiersScrollProgress, [0, 0.25, 1], [0, 1, 1]);
+  const smoothTiersProgress = useSpring(tiersScrollProgress, {
+    stiffness: 150,
+    damping: 26,
+    mass: 0.45,
+  });
+
+  const tier1X = useTransform(smoothTiersProgress, [0, 0.45], ["45vw", "0vw"]);
+  const tier1Opacity = useTransform(smoothTiersProgress, [0, 0.14, 0.45], [0, 1, 1]);
+
+  const tier2X = useTransform(smoothTiersProgress, [0.25, 0.72], ["45vw", "0vw"]);
+  const tier2Opacity = useTransform(smoothTiersProgress, [0.25, 0.38, 0.72], [0, 1, 1]);
+
+  const tier3X = useTransform(smoothTiersProgress, [0.5, 0.96], ["45vw", "0vw"]);
+  const tier3Opacity = useTransform(smoothTiersProgress, [0.5, 0.64, 0.96], [0, 1, 1]);
+
+  const tierStyles = [
+    { x: tier1X, opacity: tier1Opacity },
+    { x: tier2X, opacity: tier2Opacity },
+    { x: tier3X, opacity: tier3Opacity },
+  ];
 
   return (
     <section
@@ -2487,23 +2534,18 @@ function OrbiqueEngagementSection() {
         </div>
       </div>
 
-      {/* 3-Column Engagement Tiers (Scroll-linked Top/Bottom Parallax) */}
+      {/* 3-Column Engagement Tiers (Staggered Scroll-linked Right Slide) */}
       <div
         ref={gridRef}
         className="mt-12 @md:mt-16 grid grid-cols-1 @4xl:grid-cols-3 gap-4 @md:gap-5 items-stretch"
       >
         {ORBIQUE_ENGAGEMENT_TIERS.map((tier, idx) => {
           const isFeatured = Boolean(tier.featured);
-          const cardY = idx === 1 ? centerCardY : sideCardsY;
 
           return (
             <motion.article
               key={tier.id}
-              style={
-                prefersReducedMotion
-                  ? undefined
-                  : { y: cardY, opacity: cardsOpacity }
-              }
+              style={prefersReducedMotion ? undefined : tierStyles[idx]}
               className={cn(
                 "relative flex flex-col justify-between overflow-hidden p-6 @md:p-7",
                 isFeatured
@@ -2599,6 +2641,7 @@ function OrbiqueEngagementSection() {
                         target={tier.priceAmount}
                         prefix="$"
                         formatThousands
+                        trigger={arrivedTiers[idx]}
                       />
                     </span>
                     {tier.period && (
@@ -2670,6 +2713,34 @@ const ORBIQUE_FOOTER_COLUMNS = [
 ];
 
 function OrbiqueFooter() {
+  const prefersReducedMotion = Boolean(useReducedMotion());
+  const footerContentRef = useRef<HTMLDivElement | null>(null);
+  const [footerVisible, setFooterVisible] = useState(prefersReducedMotion);
+
+  useEffect(() => {
+    if (prefersReducedMotion) {
+      setFooterVisible(true);
+      return;
+    }
+
+    const el = footerContentRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setFooterVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.05 },
+    );
+
+    observer.observe(el);
+
+    return () => observer.disconnect();
+  }, [prefersReducedMotion]);
+
   return (
     <footer
       id="orbique-footer"
@@ -2705,85 +2776,240 @@ function OrbiqueFooter() {
       </div>
 
       {/* Main Footer Content */}
-      <div className="relative z-10 -mt-8 @md:-mt-10 px-5 @sm:px-8 @4xl:px-14 pb-8 @md:pb-10">
+      <div
+        ref={footerContentRef}
+        className="relative z-10 -mt-8 @md:-mt-10 px-5 @sm:px-8 @4xl:px-14 pb-8 @md:pb-10"
+      >
         <div className={ORBIQUE_INNER}>
         {/* Top Row: 3 Nav Columns + Get in Touch */}
         <div className="flex flex-col @4xl:flex-row @4xl:items-start justify-between gap-12 @4xl:gap-10">
           <div className="grid grid-cols-2 @sm:grid-cols-3 gap-x-10 @4xl:gap-x-16 gap-y-8">
-            {ORBIQUE_FOOTER_COLUMNS.map((col) => (
-              <div key={col.heading}>
-                <p className="mb-3 text-[9.5px] font-normal tracking-[0.01em] text-white/40">
+            {ORBIQUE_FOOTER_COLUMNS.map((col, colIdx) => (
+              <div key={col.heading} className="overflow-hidden">
+                <motion.p
+                  initial={
+                    prefersReducedMotion
+                      ? { opacity: 1, x: 0 }
+                      : { opacity: 0, x: -20 }
+                  }
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{
+                    duration: prefersReducedMotion ? 0 : 0.42,
+                    delay: prefersReducedMotion ? 0 : colIdx * 0.1,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="mb-3 text-[9.5px] font-normal tracking-[0.01em] text-white/40"
+                >
                   {col.heading}
-                </p>
+                </motion.p>
                 <ul className="space-y-1.5 text-[10.5px] text-white/80">
-                  {col.links.map((link) => (
-                    <li key={link.label}>
+                  {col.links.map((link, linkIdx) => (
+                    <motion.li
+                      key={link.label}
+                      initial={
+                        prefersReducedMotion
+                          ? { opacity: 1, x: 0 }
+                          : { opacity: 0, x: -22 }
+                      }
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true, amount: 0.25 }}
+                      transition={{
+                        duration: prefersReducedMotion ? 0 : 0.42,
+                        delay: prefersReducedMotion
+                          ? 0
+                          : 0.06 + colIdx * 0.1 + linkIdx * 0.045,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                    >
                       <a
                         href={link.href}
-                        className="transition-colors hover:text-white"
+                        className="inline-block transition-colors hover:text-white"
                       >
                         {link.label}
                       </a>
-                    </li>
+                    </motion.li>
                   ))}
                 </ul>
               </div>
             ))}
           </div>
 
-          <div className="@4xl:text-left">
-            <p className="mb-2 text-[9.5px] font-normal tracking-[0.01em] text-white/40">
+          <div className="overflow-hidden @4xl:text-left">
+            <motion.p
+              initial={
+                prefersReducedMotion
+                  ? { opacity: 1, x: 0 }
+                  : { opacity: 0, x: 26 }
+              }
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.35 }}
+              transition={{
+                duration: prefersReducedMotion ? 0 : 0.48,
+                delay: prefersReducedMotion ? 0 : 0.05,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="mb-2 text-[9.5px] font-normal tracking-[0.01em] text-white/40"
+            >
               Start a Conversation
-            </p>
-            <a
+            </motion.p>
+            <motion.a
               href="mailto:contact@orbique.com"
+              initial={
+                prefersReducedMotion
+                  ? { opacity: 1, x: 0 }
+                  : { opacity: 0, x: 26 }
+              }
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.35 }}
+              transition={{
+                duration: prefersReducedMotion ? 0 : 0.52,
+                delay: prefersReducedMotion ? 0 : 0.16,
+                ease: [0.22, 1, 0.36, 1],
+              }}
               className={cn(
                 "inline-block text-[22px] @sm:text-[26px] @4xl:text-[34px] font-medium tracking-[-0.03em] text-white underline underline-offset-[5px] decoration-1 transition-opacity hover:opacity-80",
                 plusJakartaSans.className,
               )}
             >
               contact@orbique.com
-            </a>
+            </motion.a>
           </div>
         </div>
 
         {/* Middle Info Row: Hours / Address / Direct Contact */}
         <div className="mt-16 @md:mt-24 grid grid-cols-1 @4xl:grid-cols-3 gap-6 text-[10px] leading-[1.6] text-white/75">
-          <div>
-            <p>Sunday - Thursday</p>
-            <p>10:00AM - 19:00PM</p>
+          <div className="overflow-hidden">
+            {["Sunday - Thursday", "10:00AM - 19:00PM"].map((line, idx) => (
+              <motion.p
+                key={line}
+                initial={
+                  prefersReducedMotion
+                    ? { opacity: 1, y: 0 }
+                    : { opacity: 0, y: 16 }
+                }
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.35 }}
+                transition={{
+                  duration: prefersReducedMotion ? 0 : 0.45,
+                  delay: prefersReducedMotion ? 0 : idx * 0.09,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+              >
+                {line}
+              </motion.p>
+            ))}
           </div>
 
-          <div className="@4xl:text-center">
-            <p>Shoreditch Creative Quarter,</p>
-            <p>88 Redchurch St, London</p>
+          <div className="overflow-hidden @4xl:text-center">
+            {["Shoreditch Creative Quarter,", "88 Redchurch St, London"].map(
+              (line, idx) => (
+                <motion.p
+                  key={line}
+                  initial={
+                    prefersReducedMotion
+                      ? { opacity: 1, y: 0 }
+                      : { opacity: 0, y: 16 }
+                  }
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.35 }}
+                  transition={{
+                    duration: prefersReducedMotion ? 0 : 0.45,
+                    delay: prefersReducedMotion ? 0 : 0.18 + idx * 0.09,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                >
+                  {line}
+                </motion.p>
+              ),
+            )}
           </div>
 
-          <div className="@4xl:text-right">
-            <p>
+          <div className="overflow-hidden @4xl:text-right">
+            <motion.p
+              initial={
+                prefersReducedMotion
+                  ? { opacity: 1, y: 0 }
+                  : { opacity: 0, y: 16 }
+              }
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.35 }}
+              transition={{
+                duration: prefersReducedMotion ? 0 : 0.45,
+                delay: prefersReducedMotion ? 0 : 0.36,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+            >
               <a
                 href="mailto:team@orbique.com"
                 className="transition-colors hover:text-white"
               >
                 team@orbique.com
               </a>
-            </p>
-            <p>+44 (20) 7123-4580</p>
+            </motion.p>
+            <motion.p
+              initial={
+                prefersReducedMotion
+                  ? { opacity: 1, y: 0 }
+                  : { opacity: 0, y: 16 }
+              }
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.35 }}
+              transition={{
+                duration: prefersReducedMotion ? 0 : 0.45,
+                delay: prefersReducedMotion ? 0 : 0.45,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+            >
+              +44 (20) 7123-4580
+            </motion.p>
           </div>
         </div>
 
         {/* Bottom Wordmark & Copyright */}
-        <div className="mt-14 @md:mt-20">
-          <div
+        <div className="mt-14 @md:mt-20 overflow-hidden">
+          <motion.div
+            initial={
+              prefersReducedMotion
+                ? { opacity: 1, y: 0 }
+                : { opacity: 0, y: 24 }
+            }
+            animate={
+              footerVisible
+                ? { opacity: 1, y: 0 }
+                : { opacity: 0, y: 24 }
+            }
+            transition={{
+              duration: prefersReducedMotion ? 0 : 0.54,
+              delay: prefersReducedMotion ? 0 : 0.25,
+              ease: [0.22, 1, 0.36, 1],
+            }}
             className={cn(
               "text-[34px] @sm:text-[42px] @md:text-[48px] font-semibold leading-none tracking-[-0.035em] text-white",
               plusJakartaSans.className,
             )}
           >
             Orbique
-          </div>
+          </motion.div>
 
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-4 text-[9.5px] text-white/45">
+          <motion.div
+            initial={
+              prefersReducedMotion
+                ? { opacity: 1, y: 0 }
+                : { opacity: 0, y: 16 }
+            }
+            animate={
+              footerVisible
+                ? { opacity: 1, y: 0 }
+                : { opacity: 0, y: 16 }
+            }
+            transition={{
+              duration: prefersReducedMotion ? 0 : 0.48,
+              delay: prefersReducedMotion ? 0 : 0.38,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className="mt-4 flex flex-wrap items-center justify-between gap-4 text-[9.5px] text-white/45"
+          >
             <span>&copy; 2026 Orbique Studio. All rights reserved.</span>
             <div className="flex items-center gap-6">
               <a
@@ -2799,7 +3025,7 @@ function OrbiqueFooter() {
                 Service Terms
               </a>
             </div>
-          </div>
+          </motion.div>
         </div>
         </div>
       </div>
