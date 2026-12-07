@@ -650,7 +650,6 @@
     "cheat-sheet": "Kbd — Cheat sheet"
   },
   "live-pulse-pill": {
-    "default": "Live Pulse Pill — Default",
     "pulse": "Live Pulse Pill — Pulse",
     "solid": "Live Pulse Pill — Solid"
   },
@@ -684,10 +683,12 @@
     "your-own-tiles": "Masonry Grid — Your own tiles"
   },
   "memories-card": {
-    "tracking-the-active-card": "Memories Card — Tracking the active card"
+    "tracking-the-active-card": "Memories Card — Tracking the active card",
+    "text-on-the-image": "Memories Card — Text on the image"
   },
   "memories-card-motion": {
-    "tracking-the-active-card": "Memories Card — Tracking the active card"
+    "tracking-the-active-card": "Memories Card — Tracking the active card",
+    "text-on-the-image": "Memories Card — Text on the image"
   },
   "menubar": {
     "menubar": "Menubar",

@@ -30,10 +30,10 @@ export interface LiveParticipant {
 export interface LivePulsePillProps
   extends React.HTMLAttributes<HTMLDivElement> {
   /**
-   * `default` is the quiet pill, `pulse` adds a soft ring that breathes outward,
-   * `solid` is the monochrome pill (white in light mode, dark in dark mode).
+   * `solid` (default) is the monochrome pill: white in light mode, dark in dark mode.
+   * `pulse` uses the theme colour and a soft ring that breathes outward.
    */
-  variant?: "default" | "pulse" | "solid";
+  variant?: "pulse" | "solid";
   /** Array of active participants. Shows first 4 in the pill stack. */
   participants?: LiveParticipant[];
   /** Total count to display, e.g. "+4". Defaults to participants.length - 4 (if > 4) or 4. */
@@ -164,7 +164,7 @@ const KEYFRAMES = `
 `;
 
 export function LivePulsePill({
-  variant = "default",
+  variant = "solid",
   participants = DEFAULT_LIVE_PARTICIPANTS,
   count,
   title = "Live Session",
@@ -289,7 +289,7 @@ export function LivePulsePill({
           }}
           className={cn(
             "relative z-10 flex h-full cursor-pointer items-center gap-3 rounded-full bg-card px-2 text-foreground",
-            "transition-[box-shadow,transform] duration-500 active:scale-[0.98]",
+            "transition-[box-shadow,scale,transform] duration-[900ms] hover:scale-[1.1] active:scale-[1.1] active:duration-200",
             "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
             SETTLE,
             SURFACE_SHADOW,

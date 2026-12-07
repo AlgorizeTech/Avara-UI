@@ -3,13 +3,13 @@
 import { LivePulsePill } from "@/components/custom/blocks/LivePulsePillBlock";
 
 export default function LivePulsePillDemo({
-  variant = "default",
+  variant = "solid",
   title = "Live Session",
   actionLabel = "Join Now",
   count,
   themeColor,
 }: {
-  variant?: "default" | "pulse" | "solid";
+  variant?: "pulse" | "solid";
   title?: string;
   actionLabel?: string;
   count?: number | string;
