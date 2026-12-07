@@ -2,6 +2,8 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import {
+  AnimatePresence,
+  LayoutGroup,
   motion,
   useMotionValue,
   useReducedMotion,
@@ -266,6 +268,9 @@ function OrbiqueHeroPreview({
 
       {/* Featured Case Studies Infinite Right-to-Left Marquee Section */}
       <OrbiqueCaseStudiesSection />
+
+      {/* Capabilities Interactive Showcase Section */}
+      <OrbiqueCapabilitiesSection />
     </div>
   );
 }
@@ -1015,6 +1020,257 @@ function OrbiqueCaseStudiesSection() {
           </span>
         </a>
       </div>
+    </section>
+  );
+}
+
+const ORBIQUE_CAPABILITIES = [
+  {
+    index: "01",
+    title: "Identity Systems",
+    leftImage: ORBIQUE_IMAGES.cardHand,
+    leftAlt: "Identity systems card mockup",
+    rightImage:
+      "https://plus.unsplash.com/premium_photo-1682702597442-7e72e14639f7?auto=format&fit=crop&w=1000&q=85",
+    rightAlt: "Minimalist studio identity collateral",
+  },
+  {
+    index: "02",
+    title: "Campaign Direction",
+    leftImage: ORBIQUE_IMAGES.cardPhone,
+    leftAlt: "Mobile campaign showcase",
+    rightImage:
+      "https://images.unsplash.com/photo-1486746290722-483e8f1e44d2?auto=format&fit=crop&w=1000&q=85",
+    rightAlt: "Wearable product telemetry",
+  },
+  {
+    index: "03",
+    title: "Web Flagships",
+    leftImage:
+      "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1000&q=85",
+    leftAlt: "Laptop flagship interface preview",
+    rightImage:
+      "https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?auto=format&fit=crop&w=1000&q=85",
+    rightAlt: "Modern desktop flagship showcase",
+  },
+  {
+    index: "04",
+    title: "Search Architecture",
+    leftImage: ORBIQUE_IMAGES.heroBg,
+    leftAlt: "Curved metallic 3D ribbon motion",
+    rightImage:
+      "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=85",
+    rightAlt: "Interactive engineering workspace",
+  },
+  {
+    index: "05",
+    title: "Growth Intelligence",
+    leftImage:
+      "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=85",
+    leftAlt: "Growth intelligence dashboard on laptop",
+    rightImage: ORBIQUE_IMAGES.cardPhone,
+    rightAlt: "Mobile metrics screen",
+  },
+];
+
+function OrbiqueCapabilitiesSection() {
+  const [activeIndex, setActiveIndex] = useState(2);
+  const prefersReducedMotion = Boolean(useReducedMotion());
+
+  return (
+    <section
+      id="orbique-craft"
+      aria-label="Studio Practice"
+      className="relative w-full overflow-hidden bg-[#070709] text-white"
+    >
+      {/* Subtle Ambient Corner Glows */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(48% 36% at 18% 12%, rgba(196, 150, 108, 0.14) 0%, transparent 72%), radial-gradient(44% 34% at 86% 78%, rgba(188, 146, 104, 0.14) 0%, rgba(92, 128, 175, 0.07) 48%, transparent 78%)",
+        }}
+      />
+
+      {/* Top Header Row */}
+      <div className="relative z-10 px-5 @sm:px-8 @md:px-10 @lg:px-14 pt-12 @md:pt-16">
+        <div className="grid grid-cols-1 @lg:grid-cols-12 gap-6 @lg:gap-10 items-start">
+          <div className="@lg:col-span-7">
+            <span className="text-[10.5px] @md:text-[11.5px] font-normal tracking-[0.01em] text-white/75">
+              Studio Practice
+            </span>
+          </div>
+
+          <div className="@lg:col-span-5">
+            <h2
+              className={cn(
+                "text-[21px] @sm:text-[24px] @md:text-[27px] font-medium leading-[1.18] tracking-[-0.025em] text-white",
+                plusJakartaSans.className,
+              )}
+            >
+              Tailored Craftsmanship
+              <br />
+              Engineered to Elevate
+              <br />
+              Your Next Chapter.
+            </h2>
+          </div>
+        </div>
+      </div>
+
+      {/* Center Interactive Vertical Capabilities List */}
+      <LayoutGroup id="orbique-capabilities">
+        <div className="relative z-10 mt-14 @md:mt-20">
+          {ORBIQUE_CAPABILITIES.map((item, idx) => {
+            const isActive = idx === activeIndex;
+            return (
+              <div
+                key={item.index}
+                onMouseEnter={() => setActiveIndex(idx)}
+                className={cn(
+                  "relative flex items-center justify-center transition-colors duration-200",
+                  isActive ? "text-[#09090b]" : "text-white/40",
+                )}
+              >
+                {/* Smooth Gliding White Highlight Bar */}
+                {isActive && (
+                  <motion.div
+                    layoutId="orbique-capability-highlight"
+                    transition={
+                      prefersReducedMotion
+                        ? { duration: 0 }
+                        : {
+                            type: "spring",
+                            stiffness: 340,
+                            damping: 34,
+                            mass: 0.85,
+                          }
+                    }
+                    className="pointer-events-none absolute inset-0 bg-white"
+                  />
+                )}
+
+                {/* Left Preview Thumbnail (Zoom-out -> Zoom-in) */}
+                <div className="pointer-events-none absolute left-4 @sm:left-7 @md:left-10 @lg:left-14 top-1/2 z-20 hidden @sm:block w-[92px] @md:w-[155px] @lg:w-[205px] -translate-y-1/2">
+                  <AnimatePresence mode="wait">
+                    {isActive && (
+                      <motion.div
+                        key={`left-${item.index}`}
+                        initial={
+                          prefersReducedMotion
+                            ? { opacity: 1, scale: 1 }
+                            : { opacity: 0, scale: 0.72 }
+                        }
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={
+                          prefersReducedMotion
+                            ? { opacity: 0, scale: 1 }
+                            : { opacity: 0, scale: 0.82 }
+                        }
+                        transition={{
+                          duration: prefersReducedMotion ? 0 : 0.36,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
+                        className="overflow-hidden rounded-[2px] bg-[#e5e5e7] shadow-xl"
+                      >
+                        <div className="aspect-[1.45/1] w-full">
+                          <img
+                            src={item.leftImage}
+                            alt={item.leftAlt}
+                            className="h-full w-full object-cover object-center"
+                          />
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+
+                {/* Center Interactive Title Button */}
+                <button
+                  type="button"
+                  onClick={() => setActiveIndex(idx)}
+                  className={cn(
+                    "relative z-10 flex items-start justify-center px-6 py-2.5 @md:py-3 text-center transition-colors duration-200 cursor-pointer",
+                    !isActive && "hover:text-white/75",
+                  )}
+                >
+                  <span
+                    className={cn(
+                      "mt-1 @md:mt-1.5 mr-1.5 text-[8px] @md:text-[9px] font-mono tracking-tight transition-colors duration-200",
+                      isActive ? "text-[#09090b]/55" : "text-white/30",
+                    )}
+                  >
+                    [{item.index}]
+                  </span>
+                  <span
+                    className={cn(
+                      "text-[22px] @sm:text-[28px] @md:text-[34px] @lg:text-[38px] font-medium leading-[1.15] tracking-[-0.03em]",
+                      plusJakartaSans.className,
+                    )}
+                  >
+                    {item.title}
+                  </span>
+                </button>
+
+                {/* Right Preview Thumbnail (Zoom-out -> Zoom-in) */}
+                <div className="pointer-events-none absolute right-4 @sm:right-7 @md:right-10 @lg:right-14 top-1/2 z-20 hidden @sm:block w-[92px] @md:w-[155px] @lg:w-[205px] -translate-y-1/2">
+                  <AnimatePresence mode="wait">
+                    {isActive && (
+                      <motion.div
+                        key={`right-${item.index}`}
+                        initial={
+                          prefersReducedMotion
+                            ? { opacity: 1, scale: 1 }
+                            : { opacity: 0, scale: 0.72 }
+                        }
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={
+                          prefersReducedMotion
+                            ? { opacity: 0, scale: 1 }
+                            : { opacity: 0, scale: 0.82 }
+                        }
+                        transition={{
+                          duration: prefersReducedMotion ? 0 : 0.36,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
+                        className="overflow-hidden rounded-[2px] bg-[#e5e5e7] shadow-xl"
+                      >
+                        <div className="aspect-[1.45/1] w-full">
+                          <img
+                            src={item.rightImage}
+                            alt={item.rightAlt}
+                            className="h-full w-full object-cover object-center"
+                          />
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </LayoutGroup>
+
+      {/* Centered CTA Button */}
+      <div className="relative z-10 mt-14 @md:mt-18 pb-10 @md:pb-14 flex justify-center px-5">
+        <a
+          href="#orbique-connect"
+          className="group inline-flex items-center gap-3 rounded-[3px] bg-white pl-4 pr-1.5 py-1.5 text-[11px] font-medium tracking-[-0.01em] text-[#09090b] shadow-sm transition-all hover:bg-white/90"
+        >
+          <span>Discover More</span>
+          <span className="flex size-6 items-center justify-center rounded-[2px] bg-[#111114] text-white transition-transform duration-200 group-hover:translate-x-0.5">
+            <ArrowRight className="size-3" strokeWidth={2} />
+          </span>
+        </a>
+      </div>
+
+      {/* Smooth Dark-to-White Fade */}
+      <div
+        aria-hidden
+        className="h-20 @md:h-28 w-full bg-gradient-to-b from-[#070709] via-[#070709]/45 via-45% to-white"
+      />
     </section>
   );
 }
