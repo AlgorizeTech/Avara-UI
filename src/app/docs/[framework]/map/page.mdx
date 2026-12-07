@@ -1,0 +1,353 @@
+import { docsPageMetadata } from "@/lib/docs-metadata";
+
+export const metadata = docsPageMetadata("map");
+
+import { ExampleShowcaseV2 as ExampleShowcase } from "@/components/site/ExampleShowcaseV2";
+import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
+import { extractCode } from "@/lib/code";
+
+# Shadcn Map
+
+Seven map blocks on MapLibre, each its own install: a store locator, property search, route tracker, dispatch overview, coverage zones, heat layer and incident map.
+
+Every preview is live: click a pin, row, zone or bubble. For a vehicle list beside a map, see <DocLink to="fleet-tracker">Fleet Tracker</DocLink>.
+
+export const usageStore0 = `import StoreLocator from "@/components/custom/blocks/StoreLocatorBlock";
+
+export default function Example() {
+  return (
+    <div className="mx-auto w-full max-w-7xl">
+      <StoreLocator />
+    </div>
+  );
+}`;
+export const usageProperty0 = `import PropertyMap from "@/components/custom/blocks/PropertyMapBlock";
+
+export default function Example() {
+  return (
+    <div className="mx-auto w-full max-w-7xl">
+      <PropertyMap />
+    </div>
+  );
+}`;
+export const usageRoute0 = `import RouteMap from "@/components/custom/blocks/RouteMapBlock";
+
+export default function Example() {
+  return (
+    <div className="mx-auto w-full max-w-7xl">
+      <RouteMap />
+    </div>
+  );
+}`;
+export const usageRoute1 = `import RouteMap from "@/components/custom/blocks/RouteMapBlock";
+
+export default function Example() {
+  return (
+    <div className="mx-auto w-full max-w-7xl">
+      <RouteMap live />
+    </div>
+  );
+}`;
+export const usageDispatch0 = `import DispatchMap from "@/components/custom/blocks/DispatchMapBlock";
+
+export default function Example() {
+  return (
+    <div className="mx-auto w-full max-w-7xl">
+      <DispatchMap />
+    </div>
+  );
+}`;
+export const usageCoverage0 = `import CoverageMap from "@/components/custom/blocks/CoverageMapBlock";
+
+export default function Example() {
+  return (
+    <div className="mx-auto w-full max-w-7xl">
+      <CoverageMap />
+    </div>
+  );
+}`;
+export const usageHeat0 = `import HeatMap from "@/components/custom/blocks/HeatMapBlock";
+
+export default function Example() {
+  return (
+    <div className="mx-auto w-full max-w-7xl">
+      <HeatMap />
+    </div>
+  );
+}`;
+export const usageIncident0 = `import IncidentMap from "@/components/custom/blocks/IncidentMapBlock";
+
+export default function Example() {
+  return (
+    <div className="mx-auto w-full max-w-7xl">
+      <IncidentMap />
+    </div>
+  );
+}`;
+
+<ExampleShowcase headingLevel={2} minHeight={560}
+  name="store-locator"
+  colorControl
+  columns={1}
+  installation={<Installation name="store-locator" usage="below" />}
+  examples={[
+    {
+      title: "Store Locator",
+      propNotes: [
+        {
+          prop: "stores",
+          effect: "as `{ id, name, category, address, distance?, hours?, open?, lngLat }[]`. The filter tabs are built from `category`.",
+        },
+      ],
+      props: {},
+      ground: "stone",
+      usage: usageStore0,
+      code: extractCode("src/components/custom/blocks/StoreLocatorBlock.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase headingLevel={2} minHeight={560}
+  name="property-map"
+  colorControl
+  columns={1}
+  installation={<Installation name="property-map" usage="below" />}
+  examples={[
+    {
+      title: "Property Map",
+      propNotes: [
+        {
+          prop: "properties",
+          effect: "as `{ id, price, title, neighborhood, specs, kind, lngLat }[]`. The type tabs come from `kind`.",
+        },
+      ],
+      props: {},
+      ground: "stone",
+      usage: usageProperty0,
+      code: extractCode("src/components/custom/blocks/PropertyMapBlock.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase headingLevel={2} minHeight={560}
+  name="route-map"
+  colorControl
+  columns={1}
+  installation={<Installation name="route-map" usage="below" />}
+  examples={[
+    {
+      title: "Route Map",
+      propNotes: [
+        {
+          prop: "stops",
+          effect: "as `{ id, label, detail?, lngLat }[]`; the first is the origin and the last the destination.",
+        },
+        {
+          prop: "path",
+          effect: "the ordered `[lng, lat]` line the route follows.",
+        },
+      ],
+      props: {},
+      ground: "stone",
+      usage: usageRoute0,
+      code: extractCode("src/components/custom/blocks/RouteMapBlock.tsx"),
+    },
+    {
+      title: "Route Map, live courier",
+      propNotes: [
+        {
+          prop: "live",
+          effect: "moves a courier along `path`, splits the line into done and remaining, and counts the ETA down. A loop takes about 40 seconds.",
+        },
+      ],
+      props: { "live": true },
+      ground: "stone",
+      usage: usageRoute1,
+      code: extractCode("src/components/custom/blocks/RouteMapBlock.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase headingLevel={2} minHeight={560}
+  name="dispatch-map"
+  colorControl
+  columns={1}
+  installation={<Installation name="dispatch-map" usage="below" />}
+  examples={[
+    {
+      title: "Dispatch Map",
+      propNotes: [
+        {
+          prop: "units",
+          effect: "as `{ id, label, driver, status, etaMin?, lngLat }[]` with `status` one of `en-route`, `delivering`, `loading` or `idle`.",
+        },
+      ],
+      props: {},
+      ground: "stone",
+      usage: usageDispatch0,
+      code: extractCode("src/components/custom/blocks/DispatchMapBlock.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase headingLevel={2} minHeight={760}
+  name="coverage-map"
+  colorControl
+  columns={1}
+  installation={<Installation name="coverage-map" usage="below" />}
+  examples={[
+    {
+      title: "Coverage Map",
+      propNotes: [
+        {
+          prop: "zones",
+          effect: "as `{ id, name, capacity, color, polygon }[]`; `capacity` is 0 to 100 and `polygon` a closed `[lng, lat]` ring.",
+        },
+      ],
+      props: {},
+      ground: "stone",
+      usage: usageCoverage0,
+      code: extractCode("src/components/custom/blocks/CoverageMapBlock.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase headingLevel={2} minHeight={560}
+  name="heat-map"
+  colorControl
+  columns={1}
+  installation={<Installation name="heat-map" usage="below" />}
+  examples={[
+    {
+      title: "Heat Map",
+      propNotes: [
+        {
+          prop: "layers",
+          effect: "as `{ id, label, points }[]`, with each point `{ lngLat, intensity }` and `intensity` from 0 to 1. One tab per layer.",
+        },
+      ],
+      props: {},
+      ground: "stone",
+      usage: usageHeat0,
+      code: extractCode("src/components/custom/blocks/HeatMapBlock.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase headingLevel={2} minHeight={560}
+  name="incident-map"
+  colorControl
+  columns={1}
+  installation={<Installation name="incident-map" usage="below" />}
+  examples={[
+    {
+      title: "Incident Map",
+      propNotes: [
+        {
+          prop: "incidents",
+          effect: "as `{ id, title, severity, time, lngLat }[]` with `severity` one of `critical`, `warning` or `info`.",
+        },
+      ],
+      props: {},
+      ground: "stone",
+      usage: usageIncident0,
+      code: extractCode("src/components/custom/blocks/IncidentMapBlock.tsx"),
+    },
+  ]}
+/>
+
+## About Shadcn Map
+
+**What it is.** Seven separate registry items, each a complete map for one job: `store-locator`, `property-map`, `route-map`, `dispatch-map`, `coverage-map`, `heat-map` and `incident-map`. Install only the one you need.
+
+**How it is built.** The MapLibre maps share `ui-map-kit` (canvas, markers, lines, camera hooks, pill tabs), which installs automatically. Markers are React elements that blur in; tiles are OpenFreeMap with no key and follow the `light`/`dark` class on `<html>`. Map layer colours must be hex. Under `prefers-reduced-motion` the camera jumps and the courier in `route-map` stays still.
+
+**When to use it.** Stores and pickups, listings, a delivery trip, couriers, service areas, demand density or alerts. Each map takes its own data type (`stores`, `properties`, `stops` and `path`, `units`, `zones`, `layers`, `incidents`) and an optional `color`.
+
+## For AI agents
+
+<AgentBrief name="map">
+
+**When to use**
+
+- Any map where the user names stores, listings, a route, vehicles, zones, density or alerts
+
+**When not to use**
+
+- Country-level aggregates: use <DocLink to="data-maps">Data Maps</DocLink>
+- A searchable vehicle list beside the map: use <DocLink to="fleet-tracker">Fleet Tracker</DocLink>
+- Sortable records with no map: use <DocLink to="table">Table</DocLink>
+
+**Agent notes**
+
+- The agent must ask which map the user wants, then install that one item. Do not install them all.
+- Imports: `StoreLocatorBlock`, `PropertyMapBlock`, `RouteMapBlock`, `DispatchMapBlock`, `CoverageMapBlock`, `HeatMapBlock`, `IncidentMapBlock` from `@/components/custom/blocks/`, each a default export with its data type.
+- Positions are `lngLat: [lng, lat]`. `maplibre-gl` is a dependency of every map here.
+- `heat-map` and `coverage-map` need hex colours.
+
+</AgentBrief>
+
+## Props Reference
+
+Shared by all seven maps, then the data prop of each.
+
+<div className="overflow-x-auto">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><code>color</code></td><td><code>"primary" | "indigo" | "rose" | "emerald" | "zinc" | hex</code></td><td><code>"primary"</code></td><td>Accent for markers, routes and highlights.</td></tr>
+      <tr><td><code>center</code></td><td><code>[number, number]</code></td><td>per map</td><td>Opening centre as <code>[lng, lat]</code>.</td></tr>
+      <tr><td><code>zoom</code></td><td><code>number</code></td><td>per map</td><td>Opening zoom level.</td></tr>
+      <tr><td><code>height</code></td><td><code>number | string</code></td><td><code>520</code></td><td>Map height from the <code>md</code> breakpoint up; below it the layout stacks.</td></tr>
+      <tr><td><code>lightStyleUrl / darkStyleUrl</code></td><td><code>string</code></td><td>OpenFreeMap</td><td>MapLibre style URLs for light and dark mode. No API key needed.</td></tr>
+      <tr><td><code>className</code></td><td><code>string</code></td><td>None</td><td>Extra classes on the outer tray.</td></tr>
+      <tr><td><code>stores</code></td><td><code>Store[]</code></td><td>sample data</td><td><code>store-locator</code>: <code>id, name, category, address, lngLat</code>; <code>distance, hours, open</code> optional.</td></tr>
+      <tr><td><code>properties</code></td><td><code>Property[]</code></td><td>sample data</td><td><code>property-map</code>: <code>id, price, title, neighborhood, specs, kind, lngLat</code>.</td></tr>
+      <tr><td><code>stops</code>, <code>path</code></td><td><code>RouteStop[]</code>, <code>[number, number][]</code></td><td>sample data</td><td><code>route-map</code>: origin first, destination last; <code>path</code> is the line drawn.</td></tr>
+      <tr><td><code>live</code>, <code>durationMin</code></td><td><code>boolean</code>, <code>number</code></td><td><code>false</code>, <code>14</code></td><td><code>route-map</code>: animate a courier along <code>path</code>; trip time for the ETA.</td></tr>
+      <tr><td><code>units</code>, <code>route</code></td><td><code>DispatchUnit[]</code>, <code>[number, number][]</code></td><td>sample data</td><td><code>dispatch-map</code>: <code>status</code> is <code>en-route</code>, <code>delivering</code>, <code>loading</code> or <code>idle</code>; <code>route</code> draws a faint corridor.</td></tr>
+      <tr><td><code>zones</code></td><td><code>CoverageZone[]</code></td><td>sample data</td><td><code>coverage-map</code>: <code>id, name, capacity</code> (0 to 100), <code>color</code> (hex), <code>polygon</code> (closed ring).</td></tr>
+      <tr><td><code>layers</code></td><td><code>HeatLayer[]</code></td><td>sample data</td><td><code>heat-map</code>: <code>id, label, points</code> with <code>points</code> as <code>{"{ lngLat, intensity }"}</code>, intensity 0 to 1. One tab per layer.</td></tr>
+      <tr><td><code>incidents</code></td><td><code>Incident[]</code></td><td>sample data</td><td><code>incident-map</code>: <code>id, title, severity, time, lngLat</code>; severity is <code>critical</code>, <code>warning</code> or <code>info</code>.</td></tr>
+      <tr><td><code>onSelect</code></td><td><code>(item) =&gt; void</code></td><td>None</td><td>Called when a store, listing, zone or incident is picked.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+## Works with other components
+
+- <DocLink to="fleet-tracker">Fleet Tracker</DocLink> for a vehicle list beside a Leaflet map.
+- <DocLink to="data-maps">Data Maps</DocLink> for country-level choropleths.
+- <DocLink to="table">Table</DocLink> for dispatch logs or store lists beside a map.
+- <DocLink to="live-pulse-pill">Live Pulse Pill</DocLink> for live telemetry badges.
+- <DocLink to="stepper">Stepper</DocLink> to pair route stops with an order-status flow.
+
+## Which map should I install?
+
+Match the data: points with hours use `store-locator`, priced points `property-map`, an ordered path `route-map`, moving units `dispatch-map`, polygons `coverage-map`, weighted points `heat-map`, clickable alerts `incident-map`. They install separately, so you only ship the one you use.
+
+## Do the maps need an API key?
+
+No. The maps use OpenFreeMap styles. Pass `lightStyleUrl` and `darkStyleUrl` to use your own provider.
+
+## Why must layer colours be hex?
+
+Colours go straight into MapLibre paint properties, which cannot read `oklch`. `color` accepts the named accents or a hex string; zone `color` in `coverage-map` must be hex.
+
+## Does `live` on Route Map use real positions?
+
+No. It moves a marker along `path` for display, about 40 seconds a loop, and stays still under `prefers-reduced-motion`. For a real courier, render a `MapMarker` from `ui-map-kit` at your own position.
+
+## Do the maps work with server rendering and Vite?
+
+Yes. `maplibre-gl` loads in an effect after mount, so there is no `next/dynamic` and no `next/*` import. The map area is blank until the library and tiles arrive.
+
+<DocsJsonLd slug="map" />
+<FaqJsonLd slug="map" />

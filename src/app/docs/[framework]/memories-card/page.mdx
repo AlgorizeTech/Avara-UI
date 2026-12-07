@@ -76,6 +76,17 @@ export default function TravelDeck() {
   );
 }`;
 
+export const usageOverlay = `"use client";
+
+import { MemoriesCard, type MemoryItem } from "@/components/custom/blocks/MemoriesCardBlock";
+
+${memoriesData}
+
+export default function TravelDeck() {
+  // The caption sits on the photo, over a soft blur that keeps the text legible.
+  return <MemoriesCard variant="overlay" items={memories} />;
+}`;
+
 <ExampleShowcase minHeight={490} headingLevel={2}
   name="memories-card"
   colorControl
@@ -96,8 +107,23 @@ export default function TravelDeck() {
             "fires with the new front index (number) on every swipe — wire it to a caption, counter or analytics call.",
         },
       ],
-      props: { showIndex: true },
+      props: { showIndex: false },
+      ground: "stone",
       usage: usageOnChange,
+      code: extractMotionCode("src/components/custom/blocks/MemoriesCardBlock.tsx"),
+    },
+    {
+      title: "Text on the image",
+      propNotes: [
+        {
+          prop: "variant",
+          effect:
+            "\"overlay\" runs the photo edge to edge and sets the title, chips and description on it, over a soft blur and gradient that fade out upward.",
+        },
+      ],
+      props: { variant: "overlay" },
+      ground: "stone",
+      usage: usageOverlay,
       code: extractMotionCode("src/components/custom/blocks/MemoriesCardBlock.tsx"),
     },
   ]}
@@ -105,9 +131,9 @@ export default function TravelDeck() {
 
 ## About Shadcn Memories Card
 
-**What it is.** `MemoriesCard` renders a fanned photo deck (`items: MemoryItem[]`) with 3D pointer tilt on the front card, drag-to-back cycling, optional metadata (`tag`, `location`, `date`, `description`), and `onCardChange(index)`. A "n / total" counter and a Reset button are built in.
+**What it is.** `MemoriesCard` renders a fanned photo deck (`items: MemoryItem[]`) with 3D pointer tilt on the front card, drag-to-back cycling, optional metadata (`tag`, `location`, `date`, `description`), and `onCardChange(index)`. The cards are white trays lit by a soft shadow. `variant="default"` puts the title and chips under the photo; `variant="overlay"` sets them on the photo over a soft blur layer. A "n / total" counter, previous and next buttons, a dot per memory (click to jump) and a Reset button are built in, and the arrow keys cycle the deck when it has focus.
 
-**How it is built.** It ships matching GSAP and Motion builds with the same props: spring-based tilt of up to 14 degrees, a fan of at most four visible cards, and a front card the user drags sideways. Dragging past 80px sends it to the back of the deck. Install `memories-card` or `memories-card-motion`; both also use `lucide-react`.
+**How it is built.** It ships matching GSAP and Motion builds with the same props: spring-based tilt of up to 14 degrees, a fan of at most four visible cards, and a front card the user drags sideways. Dragging past 80px sends it to the back of the deck. The text and chips of the front card blur in on first load and on every swap. Install `memories-card` or `memories-card-motion`; icons come from the shared animated icon set, which is installed with it.
 
 **When to use it.** Use `MemoriesCard` for travel/photo stories, curated highlights, and interactive galleries. For generic swipe-to-discard text cards, use <DocLink to="card-stack">Card Stack</DocLink>.
 
@@ -128,8 +154,9 @@ export default function TravelDeck() {
 
 - Named exports: `MemoriesCard` and the `MemoryItem` type from `@/components/custom/blocks/MemoriesCardBlock`. Required item fields are `id`, `title` and `image`; omit `tag`, `location`, `date` and `description` for image-only cards.
 - `onCardChange` receives the index of the new front card within your `items` array, and also fires with `0` when the built-in Reset button is pressed.
+- Pass `variant="overlay"` when the user wants the text on the photo; the default keeps it under the photo.
 - `items` seeds the deck once on mount. Changing the prop later does not update the cards, so remount with a `key` when the list changes.
-- The deck is pointer-driven: there is no keyboard shortcut for cycling, and motion does not read `prefers-reduced-motion`.
+- Cycling also works without a pointer: focus the deck and press the left or right arrow key, or use the previous, next and dot buttons. Under `prefers-reduced-motion` the cards jump to their slots and the text appears without the blur.
 
 </AgentBrief>
 
@@ -187,6 +214,23 @@ export default function TravelDeck() {
           <code>MemoriesCard</code>
         </td>
         <td>
+          <code>variant</code>
+        </td>
+        <td>
+          <code>"default" | "overlay"</code>
+        </td>
+        <td>
+          <code>"default"</code>
+        </td>
+        <td>
+          Where the caption sits: under the photo, or on it over a soft blur.
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <code>MemoriesCard</code>
+        </td>
+        <td>
           <code>className</code>
         </td>
         <td>
@@ -232,7 +276,7 @@ export default function TravelDeck() {
           <strong>Required</strong>
         </td>
         <td>
-          Primary headline text prominently displayed at the bottom of the card.
+          Headline shown under the photo on the front card.
         </td>
       </tr>
       <tr>
@@ -248,7 +292,7 @@ export default function TravelDeck() {
         <td>
           <strong>Required</strong>
         </td>
-        <td>The URL to the high-resolution background image for the card.</td>
+        <td>The URL of the photo shown at the top of the card.</td>
       </tr>
       <tr>
         <td>
@@ -264,7 +308,7 @@ export default function TravelDeck() {
           <code>undefined</code>
         </td>
         <td>
-          Optional badge label displayed in the top-left corner (e.g.,
+          Optional chip over the photo's top-left corner (e.g.,
           "Highlight", "Expedition").
         </td>
       </tr>
@@ -282,7 +326,7 @@ export default function TravelDeck() {
           <code>undefined</code>
         </td>
         <td>
-          Optional geographical string displayed with a map pin icon above the
+          Optional geographical string shown as a chip with a map pin above the
           headline.
         </td>
       </tr>

@@ -1,309 +1,439 @@
 "use client";
 
+import React, { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
-import React, { useEffect, useMemo, useRef } from "react";
-import { springLinear } from "./motion-curves";
+import { useInView, usePrefersReducedMotion } from "@/lib/animate";
+
+/* -------------------------------------------------------------------------- */
+/* Types                                                                      */
+/* -------------------------------------------------------------------------- */
 
 export type NetworkNode = {
   id: string;
-  ring: number; // 1 (inner), 2 (middle), 3 (outer), etc.
+  label: string;
+  /** Small second line: a role, a plan, a category. */
+  role?: string;
   image?: string;
+  /** Shown when there is no `image` and no `icon`. Defaults to the label's initials. */
   fallback?: string;
-  label?: string;
-  size?: "sm" | "md" | "lg" | (string & {});
+  /** A logo or glyph that replaces the avatar. Inherits `currentColor`. */
+  icon?: React.ReactNode;
+  /** `web` layout only: position as a percentage of the stage. Omit both to auto-place. */
+  x?: number;
+  y?: number;
+  size?: "sm" | "md" | "lg";
 };
 
-export interface NetworkGraphProps
-  extends React.HTMLAttributes<HTMLDivElement> {
+export type NetworkLink = { source: string; target: string };
+
+export interface NetworkGraphProps extends React.HTMLAttributes<HTMLDivElement> {
   nodes: NetworkNode[];
-  centerNode?: {
-    image?: string;
-    fallback?: string;
-    label?: string;
-  };
-  ringCount?: number;
-  baseRadius?: number; // Starting radius percentage for the first ring
-  ringGap?: number; // Percentage gap between rings
-  animateIn?: boolean;
-  animateOrbit?: boolean; // Toggles planetary orbital motion
-  orbitSpeed?: number; // Speed multiplier (1 = default, 2 = twice as fast)
+  links: NetworkLink[];
+  /** The node placed in the centre, drawn larger, with a soft pulse. */
+  hubId?: string;
+  /** `web` is a still, scattered map. `orbit` turns the rings and pauses while you hover. */
+  layout?: "web" | "orbit";
+  /** `tray` is a lit card; `bare` draws no surface so it sits on your own ground. */
+  variant?: keyof typeof surfaces;
+  /** Light travelling along the links. */
+  flow?: boolean;
+  /** `orbit` only: rotation speed multiplier. */
+  orbitSpeed?: number;
 }
 
-// The entrance springs as CSS `linear()` curves, generated from the same
-// stiffness/damping the springs had, so they settle exactly as before.
-const CENTER_SPRING = springLinear({ stiffness: 200, damping: 20 });
-const NODE_SPRING = springLinear({ stiffness: 260, damping: 20 });
+/* -------------------------------------------------------------------------- */
+/* Lookup tables                                                              */
+/* -------------------------------------------------------------------------- */
+
+const surfaces = {
+  tray: "rounded-[1.75rem] bg-card ring-1 ring-[#F7F7F6] dark:ring-border/60 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]",
+  bare: "",
+};
+
+const sizes = {
+  sm: "size-6 text-[8px] sm:size-9 sm:text-[11px]",
+  md: "size-8 text-[10px] sm:size-11 sm:text-xs",
+  lg: "size-10 text-xs sm:size-14 sm:text-sm",
+  hub: "size-12 text-sm sm:size-20 sm:text-lg",
+};
+
+const CURVE = "cubic-bezier(0.22,1,0.36,1)";
+const SOFT = "ease-[cubic-bezier(0.22,1,0.36,1)]";
+
+/** Width over height of the stage in the `web` layout; the `orbit` stage is square. */
+const WEB_ASPECT = 1.4;
 
 const keyframes = `
-@keyframes network-graph-ring-in { from { opacity: 0; scale: 0.8; } }
-@keyframes network-graph-pop-in { from { opacity: 0; scale: 0; } }
+@keyframes ng-in { from { opacity: 0; scale: .5; filter: blur(6px); } }
+@keyframes ng-draw { from { opacity: 0; } }
+@keyframes ng-flow { to { stroke-dashoffset: -220; } }
+@keyframes ng-float { 0%,100% { translate: 0 0; } 50% { translate: 0 -3px; } }
+@keyframes ng-halo {
+  0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--primary) 26%, transparent); }
+  100% { box-shadow: 0 0 0 18px color-mix(in oklab, var(--primary) 0%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-ng] *, [data-ng] { animation: none !important; }
+}
 `;
 
-const sizeMap = {
-  sm: "w-6 h-6 sm:w-9 sm:h-9",
-  md: "w-8 h-8 sm:w-11 sm:h-11",
-  lg: "w-10 h-10 sm:w-14 sm:h-14",
+/* -------------------------------------------------------------------------- */
+/* Helpers                                                                    */
+/* -------------------------------------------------------------------------- */
+
+const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
+
+const initialsOf = (label: string) =>
+  label
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0])
+    .join("")
+    .toUpperCase();
+
+/** A stable hue per name, so a face keeps its colour everywhere. */
+const hueOf = (label: string) => {
+  let h = 0;
+  for (let i = 0; i < label.length; i++) h = (h * 31 + label.charCodeAt(i)) % 360;
+  return h;
 };
+
+/** Where a node sits: on ring `ring` at angle `base` (radians), or pinned by the caller. */
+type Slot = { ring: number; base: number; r: number; dir: 1 | -1; omega: number; fixed?: [number, number] };
+
+/**
+ * The hub sits in the middle. Everyone else goes on one, two or three rings,
+ * spread evenly from the top, with more people on the longer outer rings.
+ */
+function buildSlots(nodes: NetworkNode[], hubId: string | undefined, layout: "web" | "orbit") {
+  const free = nodes.filter((n) => n.id !== hubId);
+  const count = free.length <= 6 ? 1 : free.length <= 14 ? 2 : 3;
+  const radii = ([[38], [27, 44], [22, 35, 47]] as const)[count - 1];
+  const total = radii.reduce((a, b) => a + b, 0);
+  const per = radii.map((r) => Math.round((free.length * r) / total));
+  per[per.length - 1] += free.length - per.reduce((a, b) => a + b, 0);
+
+  const slots = new Map<string, Slot>();
+  const sizeFor = new Map<string, "sm" | "md">();
+  let at = 0;
+  per.forEach((n, ring) => {
+    for (let i = 0; i < n; i++) {
+      const node = free[at++];
+      if (!node) return;
+      const wobble = layout === "web" ? ((((at * 7919) % 97) / 97) * 2 - 1) : 0;
+      slots.set(node.id, {
+        ring,
+        base: -Math.PI / 2 + (i / n) * Math.PI * 2 + (ring % 2 ? Math.PI / n : 0) + wobble * 0.12,
+        r: radii[ring] * (1 + wobble * 0.07),
+        dir: ring % 2 ? -1 : 1,
+        omega: (Math.PI * 2) / (46 + ring * 14),
+        fixed: node.x != null && node.y != null && layout === "web" ? [node.x, node.y] : undefined,
+      });
+      sizeFor.set(node.id, count === 3 && ring === 2 ? "sm" : "md");
+    }
+  });
+  return { slots, sizeFor, radii };
+}
+
+const pointAt = (slot: Slot | undefined, t: number, aspect: number): [number, number] => {
+  if (!slot) return [50, 50];
+  if (slot.fixed) return slot.fixed;
+  const a = slot.base + slot.dir * slot.omega * t;
+  return [50 + (slot.r / aspect) * Math.cos(a), 50 + slot.r * Math.sin(a)];
+};
+
+/** A straight line to the hub, a gentle bend between everyone else. */
+function pathFor(a: [number, number], b: [number, number], hub: boolean, bend: number) {
+  if (hub) return `M${a[0]} ${a[1]}L${b[0]} ${b[1]}`;
+  const mx = (a[0] + b[0]) / 2;
+  const my = (a[1] + b[1]) / 2;
+  const dx = b[0] - a[0];
+  const dy = b[1] - a[1];
+  return `M${a[0]} ${a[1]}Q${mx - dy * bend} ${my + dx * bend} ${b[0]} ${b[1]}`;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Avatar                                                                     */
+/* -------------------------------------------------------------------------- */
+
+function Face({ node, className }: { node: NetworkNode; className: string }) {
+  const base = "relative grid aspect-square shrink-0 place-items-center overflow-hidden rounded-full font-medium";
+  if (node.image)
+    return <img src={node.image} alt="" draggable={false} loading="lazy" className={cn(base, "object-cover", className)} />;
+  if (node.icon)
+    return (
+      <span className={cn(base, "bg-[#F7F7F6] text-foreground dark:bg-background/50 [&_svg]:size-1/2", className)}>
+        {node.icon}
+      </span>
+    );
+  return (
+    <span className={cn(base, "text-white", className)} style={{ background: `oklch(0.62 0.15 ${hueOf(node.label)})` }}>
+      {(node.fallback ?? initialsOf(node.label)).toUpperCase()}
+    </span>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/* Component                                                                  */
+/* -------------------------------------------------------------------------- */
 
 export const NetworkGraph = React.forwardRef<HTMLDivElement, NetworkGraphProps>(
   (
-    {
-      nodes,
-      centerNode,
-      ringCount = 3,
-      baseRadius = 15,
-      ringGap = 15,
-      animateIn = true,
-      animateOrbit = true,
-      orbitSpeed = 1,
-      className,
-      ...props
-    },
+    { nodes, links, hubId, layout = "web", variant = "tray", flow = true, orbitSpeed = 1, className, ...props },
     ref,
   ) => {
-    const rings = Array.from({ length: ringCount }, (_, i) => i + 1);
+    const uid = useId();
+    const stageRef = useRef<HTMLDivElement>(null);
+    const nodeEls = useRef(new Map<string, HTMLElement>());
+    const edgeEls = useRef<(SVGGElement | null)[]>([]);
+    const clock = useRef(0);
+    const inside = useRef(false);
+    const activeRef = useRef<string | null>(null);
 
-    // FIXED: Added [nodes] dependency array to useMemo to resolve ts(2554) and eslint warnings
-    const groupedNodes = useMemo(() => {
-      const groups: Record<number, NetworkNode[]> = {};
-      nodes.forEach((node) => {
-        if (!groups[node.ring]) groups[node.ring] = [];
-        groups[node.ring].push(node);
+    const inView = useInView(stageRef, { amount: 0.2, once: true });
+    const onScreen = useInView(stageRef, { amount: 0 });
+    const reduced = usePrefersReducedMotion();
+
+    const [hovered, setHovered] = useState<string | null>(null);
+    const [pinned, setPinned] = useState<string | null>(null);
+
+    const orbit = layout === "orbit";
+    const aspect = orbit ? 1 : WEB_ASPECT;
+    const { slots, sizeFor, radii } = useMemo(() => buildSlots(nodes, hubId, layout), [nodes, hubId, layout]);
+    const byId = useMemo(() => new Map(nodes.map((n) => [n.id, n])), [nodes]);
+    const edges = useMemo(
+      () => links.filter((l) => byId.has(l.source) && byId.has(l.target) && l.source !== l.target),
+      [links, byId],
+    );
+
+    const neighbours = useMemo(() => {
+      const map = new Map<string, Set<string>>();
+      const add = (a: string, b: string) => (map.get(a) ?? map.set(a, new Set()).get(a)!).add(b);
+      for (const { source, target } of edges) {
+        add(source, target);
+        add(target, source);
+      }
+      return map;
+    }, [edges]);
+
+    const active = hovered ?? pinned;
+    activeRef.current = active;
+    const near = active ? neighbours.get(active) : undefined;
+
+    const pin = (id: string | null) => setPinned(id);
+
+    useEffect(() => {
+      if (!pinned) return;
+      const onKey = (e: KeyboardEvent) => e.key === "Escape" && setPinned(null);
+      window.addEventListener("keydown", onKey);
+      return () => window.removeEventListener("keydown", onKey);
+    }, [pinned]);
+
+    /** Writes every node and link to its place at time `t`. Both layouts use it. */
+    const apply = (t: number) => {
+      const at = (id: string): [number, number] => (id === hubId ? [50, 50] : pointAt(slots.get(id), t, aspect));
+      nodeEls.current.forEach((el, id) => {
+        const [x, y] = at(id);
+        el.style.left = `${x}%`;
+        el.style.top = `${y}%`;
       });
-      return groups;
-    }, [nodes]);
+      edges.forEach((e, i) => {
+        const g = edgeEls.current[i];
+        if (!g) return;
+        const d = pathFor(at(e.source), at(e.target), e.source === hubId || e.target === hubId, i % 2 ? 0.14 : -0.14);
+        for (const child of Array.from(g.children)) child.setAttribute("d", d);
+      });
+    };
+
+    useIsoLayoutEffect(() => {
+      apply(clock.current);
+    }, [slots, edges, aspect, hubId, inView]);
+
+    // The orbit: advance the clock each frame, easing the speed to a stop while the pointer is over the stage.
+    const turning = orbit && !reduced && inView && onScreen;
+    useEffect(() => {
+      if (!turning) return;
+      let raf = 0;
+      let last = performance.now();
+      let speed = inside.current || activeRef.current ? 0 : 1;
+      const tick = (now: number) => {
+        const dt = Math.min((now - last) / 1000, 0.05);
+        last = now;
+        const target = inside.current || activeRef.current ? 0 : 1;
+        speed += (target - speed) * (1 - Math.exp(-dt * 4));
+        clock.current += dt * speed * orbitSpeed;
+        apply(clock.current);
+        raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+      return () => cancelAnimationFrame(raf);
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [turning, orbitSpeed, slots, edges, aspect]);
+
+    const play = inView && !reduced;
+    const order = new Map(nodes.map((n, i) => [n.id, n.id === hubId ? 0 : i + 1]));
+    const drift = !orbit && play;
 
     return (
       <div
         ref={ref}
-        className={cn(
-          "relative w-full aspect-square max-w-[800px] mx-auto flex items-center justify-center",
-          className,
-        )}
+        data-ng=""
+        className={cn("w-full p-3 sm:p-6", surfaces[variant], className)}
         {...props}
       >
         <style>{keyframes}</style>
 
-        {/* Render Rings */}
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-          {rings.map((ring) => {
-            const radius = baseRadius + (ring - 1) * ringGap;
+        <div
+          ref={stageRef}
+          className={cn(
+            "relative mx-auto w-full",
+            orbit ? "aspect-square max-w-2xl" : "aspect-[4/3] max-w-4xl sm:aspect-[7/5]",
+          )}
+          onPointerEnter={(e) => {
+            if (e.pointerType !== "touch") inside.current = true;
+          }}
+          onPointerLeave={() => {
+            inside.current = false;
+            setHovered(null);
+          }}
+        >
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 opacity-70 [background-image:radial-gradient(circle,color-mix(in_oklab,var(--foreground)_14%,transparent)_1px,transparent_1.2px)] [background-size:18px_18px] [mask-image:radial-gradient(ellipse_at_center,black_35%,transparent_75%)]"
+          />
+
+          {orbit && (
+            <div aria-hidden className="pointer-events-none absolute inset-0">
+              {radii.map((r) => (
+                <span
+                  key={r}
+                  className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full ring-1 ring-foreground/[0.05]"
+                  style={{ width: `${r * 2}%`, height: `${r * 2}%` }}
+                />
+              ))}
+            </div>
+          )}
+
+          <svg
+            aria-hidden
+            className="pointer-events-none absolute inset-0 size-full overflow-visible"
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+          >
+            {edges.map((e, i) => {
+              const lit = !!active && (e.source === active || e.target === active);
+              const dim = !!active && !lit;
+              const d = pathFor(
+                e.source === hubId ? [50, 50] : pointAt(slots.get(e.source), 0, aspect),
+                e.target === hubId ? [50, 50] : pointAt(slots.get(e.target), 0, aspect),
+                e.source === hubId || e.target === hubId,
+                i % 2 ? 0.14 : -0.14,
+              );
+              const flowing = flow && !reduced && inView && (!orbit || lit);
+              return (
+                <g
+                  key={`${e.source}-${e.target}-${i}`}
+                  ref={(el) => {
+                    edgeEls.current[i] = el;
+                  }}
+                  className={cn("transition-opacity duration-700", SOFT)}
+                  style={{ opacity: orbit ? (lit ? 1 : 0) : dim ? 0.1 : 1 }}
+                >
+                  <path
+                    d={d}
+                    fill="none"
+                    vectorEffect="non-scaling-stroke"
+                    strokeLinecap="round"
+                    className={cn("transition-[stroke,stroke-width] duration-700", lit ? "stroke-primary/45" : "stroke-foreground/15")}
+                    strokeWidth={lit ? 1.75 : 1.25}
+                    style={play ? { animation: `ng-draw 700ms ${CURVE} ${300 + i * 20}ms backwards` } : undefined}
+                  />
+                  {flowing && (
+                    <path
+                      d={d}
+                      fill="none"
+                      vectorEffect="non-scaling-stroke"
+                      strokeLinecap="round"
+                      strokeWidth={2}
+                      strokeDasharray="14 206"
+                      className={cn("transition-[stroke] duration-700", lit ? "stroke-primary/80" : "stroke-primary/35")}
+                      style={{ animation: `ng-flow ${lit ? 2.4 : 5.5 + (i % 5) * 0.6}s linear ${-(i * 0.9)}s infinite` }}
+                    />
+                  )}
+                </g>
+              );
+            })}
+          </svg>
+
+          {nodes.map((n) => {
+            const isHub = n.id === hubId;
+            const isNear = !!near?.has(n.id);
+            const dim = !!active && n.id !== active && !isNear;
+            const isActive = n.id === active;
+            const size = isHub ? sizes.hub : sizes[n.size ?? sizeFor.get(n.id) ?? "md"];
+            const k = order.get(n.id) ?? 1;
             return (
               <div
-                key={`ring-${ring}`}
-                className="absolute rounded-full border border-primary/[0.08]/[0.08]"
-                style={{
-                  width: `${radius * 2}%`,
-                  height: `${radius * 2}%`,
-                  animation: animateIn
-                    ? `network-graph-ring-in 0.8s cubic-bezier(0, 0, 0.58, 1) ${ring * 0.1}s backwards`
-                    : undefined,
+                key={n.id}
+                ref={(el) => {
+                  if (el) nodeEls.current.set(n.id, el);
+                  else nodeEls.current.delete(n.id);
                 }}
-              />
+                className={cn(
+                  "absolute left-1/2 top-1/2 w-max -translate-x-1/2 -translate-y-1/2 transition-[opacity,filter] duration-700",
+                  SOFT,
+                  isActive ? "z-30" : "z-10",
+                  dim && "opacity-35 blur-[1.5px]",
+                  !inView && "opacity-0",
+                )}
+                style={{
+                  animation: play ? `ng-in 550ms ${CURVE} ${isHub ? 0 : 120 + Math.min(k, 30) * 45}ms backwards` : undefined,
+                }}
+              >
+                <div
+                  className="relative"
+                  style={drift && !isHub ? { animation: `ng-float ${6 + (k % 4)}s ease-in-out ${-k * 0.7}s infinite` } : undefined}
+                >
+                  <button
+                    type="button"
+                    aria-pressed={pinned === n.id}
+                    aria-label={n.role ? `${n.label}, ${n.role}` : n.label}
+                    aria-describedby={isActive ? `${uid}-hint` : undefined}
+                    onPointerEnter={(e) => e.pointerType !== "touch" && setHovered(n.id)}
+                    onFocus={() => setHovered(n.id)}
+                    onBlur={() => setHovered((h) => (h === n.id ? null : h))}
+                    onClick={() => pin(pinned === n.id ? null : n.id)}
+                    className={cn(
+                      "relative block rounded-full outline-none transition-[scale,box-shadow] duration-500 active:scale-[0.98]",
+                      SOFT,
+                      "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+                      "ring-2 ring-card shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]",
+                      isActive && "scale-110 ring-primary/35 ring-offset-2 ring-offset-card",
+                      isHub && "[animation:ng-halo_2.8s_ease-out_infinite]",
+                    )}
+                  >
+                    <Face node={n} className={size} />
+                  </button>
+
+                  <span
+                    id={isActive ? `${uid}-hint` : undefined}
+                    className={cn(
+                      "pointer-events-none absolute left-1/2 top-full mt-1.5 -translate-x-1/2 whitespace-nowrap rounded-full bg-card px-2 py-0.5 text-[10px] font-medium text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.06),0_6px_14px_-6px_rgba(0,0,0,0.16)] transition-[opacity,filter,translate] duration-500 sm:px-2.5 sm:py-1 sm:text-xs",
+                      SOFT,
+                      isActive || (isHub && !active) ? "translate-y-0 opacity-100 blur-0" : "translate-y-1 opacity-0 blur-[4px]",
+                    )}
+                  >
+                    {n.label}
+                    {n.role && <span className="hidden font-normal text-muted-foreground sm:inline"> · {n.role}</span>}
+                  </span>
+                </div>
+              </div>
             );
           })}
         </div>
-
-        {/* Render Nodes per Ring with Orbiting Container */}
-        {rings.map((ringIndex) => (
-          <OrbitRing
-            key={`ring-orbit-${ringIndex}`}
-            ringIndex={ringIndex}
-            nodes={groupedNodes[ringIndex] || []}
-            radius={baseRadius + (ringIndex - 1) * ringGap}
-            animateIn={animateIn}
-            animateOrbit={animateOrbit}
-            orbitSpeed={orbitSpeed}
-          />
-        ))}
-
-        {/* Center Node */}
-        {centerNode && (
-          <div className="absolute z-20 w-0 h-0 flex items-center justify-center left-1/2 top-1/2">
-            <div
-              className="relative group cursor-pointer"
-              style={{
-                animation: animateIn
-                  ? `network-graph-pop-in ${CENTER_SPRING.duration}ms ${CENTER_SPRING.easing} backwards`
-                  : undefined,
-              }}
-            >
-              <div className="w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full border-[3px] sm:border-[5px] border-white dark:border-[#0a0a0a] shadow-xl overflow-hidden bg-card flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
-                {centerNode.image ? (
-                  <img
-                    src={centerNode.image}
-                    alt={centerNode.label || "Center"}
-                    className="w-full h-full object-cover"
-                  />
-                ) : (
-                  <span className="text-xs sm:text-sm font-semibold text-muted-foreground uppercase">
-                    {centerNode.fallback}
-                  </span>
-                )}
-              </div>
-              {centerNode.label && (
-                <div className="absolute top-[calc(100%+10px)] sm:top-[calc(100%+14px)] left-1/2 -translate-x-1/2 whitespace-nowrap px-3 py-1 sm:py-1.5 rounded-full bg-primary text-primary-foreground text-[10px] sm:text-xs font-semibold shadow-sm z-50">
-                  {centerNode.label}
-                </div>
-              )}
-            </div>
-          </div>
-        )}
       </div>
     );
   },
 );
 NetworkGraph.displayName = "NetworkGraph";
-
-/**
- * One orbit and the avatars riding it.
- *
- * Rotation is advanced by hand each frame instead of being handed to a
- * `repeat: Infinity` tween, because a tween reads its `duration` only when it
- * STARTS: with a constant `rotate` target the animation never restarts, so a
- * later `orbitSpeed` change was silently ignored unless the whole graph was
- * remounted. Stepping the value per frame makes the speed change apply on the
- * very next frame, from wherever the ring currently is — no jump, no remount.
- */
-function OrbitRing({
-  ringIndex,
-  nodes,
-  radius,
-  animateIn,
-  animateOrbit,
-  orbitSpeed,
-}: {
-  ringIndex: number;
-  nodes: NetworkNode[];
-  radius: number;
-  animateIn: boolean;
-  animateOrbit: boolean;
-  orbitSpeed: number;
-}) {
-  const ringRef = useRef<HTMLDivElement>(null);
-
-  // Outer rings take longer per lap, and even rings run backwards for depth.
-  const baseDuration = (35 + ringIndex * 10) / (orbitSpeed || 1);
-  const direction = ringIndex % 2 === 0 ? -1 : 1;
-  const degreesPerSecond = animateOrbit ? (360 / baseDuration) * direction : 0;
-
-  // Read through a ref so the frame callback always sees the latest speed
-  // without being torn down and rebuilt on every render.
-  const speedRef = useRef(degreesPerSecond);
-  useEffect(() => {
-    speedRef.current = degreesPerSecond;
-  });
-
-  // The ring's angle lives outside React so a speed change carries on from
-  // wherever the ring is.
-  const angleRef = useRef(0);
-  const orbiting = degreesPerSecond !== 0;
-
-  useEffect(() => {
-    const el = ringRef.current;
-    if (!el || !orbiting) return;
-
-    let frame = 0;
-    let last = 0;
-    const tick = (now: number) => {
-      // Same frame delta as a motion frame loop: 1/60s on the first frame,
-      // then the real gap clamped to 1–40ms so a stalled tab doesn't jump.
-      const delta = last ? Math.min(Math.max(now - last, 1), 40) : 1000 / 60;
-      last = now;
-      const speed = speedRef.current;
-      // Wrapped at a full turn so the value stays small over a long session.
-      const angle = (angleRef.current + (speed * delta) / 1000) % 360;
-      angleRef.current = angle;
-      el.style.transform = `rotate(${angle}deg)`;
-      // Every avatar on the ring shares one counter-rotation, which is what
-      // keeps faces upright while the ring itself turns.
-      el.style.setProperty("--network-graph-counter", `rotate(${-angle}deg)`);
-      frame = requestAnimationFrame(tick);
-    };
-    const start = () => {
-      if (frame) return;
-      last = 0;
-      frame = requestAnimationFrame(tick);
-    };
-    const stop = () => {
-      cancelAnimationFrame(frame);
-      frame = 0;
-    };
-
-    // Nobody sees a ring turning off screen, so the loop only runs on screen.
-    if (typeof IntersectionObserver === "undefined") {
-      start();
-      return stop;
-    }
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) start();
-      else stop();
-    });
-    observer.observe(el);
-    return () => {
-      observer.disconnect();
-      stop();
-    };
-  }, [orbiting]);
-
-  const angleStep = 360 / nodes.length;
-
-  return (
-    <div ref={ringRef} className="absolute inset-0 pointer-events-none">
-      {nodes.map((node, index) => {
-        const angle = angleStep * index - 90;
-        const radian = (angle * Math.PI) / 180;
-        const x = `calc(50% + ${radius * Math.cos(radian)}%)`;
-        const y = `calc(50% + ${radius * Math.sin(radian)}%)`;
-
-        return (
-          <div
-            key={node.id}
-            className="absolute z-10 w-0 h-0 flex items-center justify-center pointer-events-auto"
-            style={{ left: x, top: y }}
-          >
-            {/* 1. Entrance Scale & Opacity Wrapper */}
-            <div
-              style={{
-                animation: animateIn
-                  ? `network-graph-pop-in ${NODE_SPRING.duration}ms ${NODE_SPRING.easing} ${0.2 + ringIndex * 0.1 + index * 0.05}s backwards`
-                  : undefined,
-              }}
-            >
-              {/* 2. Counter-Rotation Wrapper (Keeps Avatars Upright!) */}
-              <div
-                className="relative group cursor-pointer"
-                style={{ transform: "var(--network-graph-counter, none)" }}
-              >
-                <div
-                  className={cn(
-                    "relative rounded-full flex items-center justify-center overflow-hidden border border-white dark:border-[#0a0a0a] shadow-[0_2px_10px_rgba(0,0,0,0.08)] dark:shadow-[0_2px_10px_rgba(0,0,0,0.4)] transition-transform duration-300 group-hover:scale-110 group-hover:z-50 bg-card",
-                    sizeMap[node.size as keyof typeof sizeMap] ?? sizeMap.md,
-                  )}
-                >
-                  {node.image ? (
-                    <img
-                      src={node.image}
-                      alt={node.label || "Avatar"}
-                      className="w-full h-full object-cover"
-                    />
-                  ) : (
-                    <span className="text-[10px] sm:text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-                      {node.fallback}
-                    </span>
-                  )}
-                </div>
-
-                {node.label && (
-                  <div className="absolute top-[calc(100%+8px)] left-1/2 -translate-x-1/2 whitespace-nowrap px-2.5 py-1 rounded-md bg-primary text-primary-foreground text-[10px] sm:text-[11px] font-semibold shadow-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50">
-                    {node.label}
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-        );
-      })}
-    </div>
-  );
-}

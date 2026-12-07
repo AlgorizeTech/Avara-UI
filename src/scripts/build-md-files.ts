@@ -36,9 +36,13 @@ import { hubMarkdown, type HubKind } from "../lib/agent-index";
 import { agentBlockForSlug, agentBlockMarkdown } from "../agent/variants/render";
 import { pageSeo } from "../lib/page-seo";
 import registry from "../../registry.json";
-import { countComponents } from "../lib/component-count";
+import { countComponents, formatComponentCount } from "../lib/component-count";
 
 function safeWriteFileSync(filePath: string, data: string, encoding: BufferEncoding = 'utf-8') {
+  // LF only (CRLF sources would otherwise leak into the output), and leave a
+  // file untouched when nothing changed so the working tree only shows real edits.
+  data = data.replace(/\r\n/g, "\n");
+  if (fs.existsSync(filePath) && fs.readFileSync(filePath, encoding) === data) return;
   for (let attempt = 0; attempt < 5; attempt++) {
     try {
       fs.writeFileSync(filePath, data, encoding);
@@ -52,7 +56,7 @@ function safeWriteFileSync(filePath: string, data: string, encoding: BufferEncod
 }
 
 /** The `{COMPONENT_COUNT}` a page prints, resolved from the same registry. */
-const COMPONENT_COUNT = String(countComponents(registry.items as { name: string }[]));
+const COMPONENT_COUNT = formatComponentCount(countComponents(registry.items as { name: string }[]));
 
 /**
  * The site values a page imports and prints — as `{SITE_NAME}` in prose,
@@ -762,7 +766,6 @@ async function buildMdFiles(): Promise<void> {
 
     // Write the index file
     const indexContent = {
-      generatedAt: new Date().toISOString(),
       totalFiles: mdIndex.length,
       files: mdIndex.sort((a, b) => a.name.localeCompare(b.name))
     };
@@ -778,7 +781,6 @@ async function buildMdFiles(): Promise<void> {
 
 This directory contains auto-generated Markdown versions of all MDX documentation pages.
 
-**Generated at:** ${new Date().toISOString()}
 **Total files:** ${mdIndex.length}
 
 ## Available Files

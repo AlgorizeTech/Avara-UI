@@ -100,7 +100,6 @@ Install the chosen variant's own `install` command from the index. Several looks
 - `chat`: 3 variants. All live: https://avaraui.com/view/chat
 - `calendar`: 2 variants. All live: https://avaraui.com/view/calendar
 - `color-picker`: 3 variants. All live: https://avaraui.com/view/color-picker
-- `email`: 4 variants. All live: https://avaraui.com/view/email
 - `ai-chat`: 5 variants. All live: https://avaraui.com/view/ai-chat
 - `data-maps`: 2 variants. All live: https://avaraui.com/view/data-maps
 - `draggable-card-list`: 2 variants. All live: https://avaraui.com/view/draggable-card-list
@@ -112,10 +111,10 @@ Install the chosen variant's own `install` command from the index. Several looks
 - `input`: 3 variants. All live: https://avaraui.com/view/input
 - `invoice`: 3 variants. All live: https://avaraui.com/view/invoice
 - `item`: 4 variants. All live: https://avaraui.com/view/item
-- `fleet-tracker`: 11 variants. All live: https://avaraui.com/view/fleet-tracker
+- `fleet-tracker`: 3 variants. All live: https://avaraui.com/view/fleet-tracker
+- `map`: 8 variants. All live: https://avaraui.com/view/map
 - `modern-scroll-stack`: 2 variants. All live: https://avaraui.com/view/modern-scroll-stack
 - `particle-canvas`: 2 variants. All live: https://avaraui.com/view/particle-canvas
-- `date-range-picker`: 4 variants. All live: https://avaraui.com/view/date-range-picker
 - `scroll-area`: 3 variants. All live: https://avaraui.com/view/scroll-area
 - `split-flap`: 2 variants. All live: https://avaraui.com/view/split-flap
 - `terminal`: 3 variants. All live: https://avaraui.com/view/terminal
@@ -139,5 +138,7 @@ Install the chosen variant's own `install` command from the index. Several looks
 - `radio-button`: 11 variants. All live: https://avaraui.com/view/radio-button
 - `secure-envelope`: 4 variants. All live: https://avaraui.com/view/secure-envelope
 - `falling-tags`: 3 variants. All live: https://avaraui.com/view/falling-tags
+- `memories-card`: 2 variants. All live: https://avaraui.com/view/memories-card
+- `menubar`: 2 variants. All live: https://avaraui.com/view/menubar
 
 An index entry with `choose: true` is the authority: it lists every variant and its live link.

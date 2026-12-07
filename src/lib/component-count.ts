@@ -30,6 +30,15 @@ export function countComponents(items: readonly RegistryItem[]): number {
   return items.filter((item) => !isMotionTwin(item.name) && item.type !== "registry:item" && item.type !== "registry:lib").length;
 }
 
+/**
+ * The count as copy should print it. When NEXT_PUBLIC_COMPONENT_COUNT_LABEL is
+ * set (e.g. `210+`) that label is printed verbatim, so the public number stays
+ * put while components are added; clear it to print the exact count.
+ */
+export function formatComponentCount(count: number): string {
+  return process.env.NEXT_PUBLIC_COMPONENT_COUNT_LABEL?.trim() || String(count);
+}
+
 /** Reads registry.json and returns the number of components it ships. */
 export function getComponentCount(
   registryPath = path.join(process.cwd(), "registry.json"),

@@ -15,10 +15,11 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import { getComponentCount } from "../lib/component-count";
+import "./load-env";
+import { formatComponentCount, getComponentCount } from "../lib/component-count";
 
 const ROOT = process.cwd();
-const count = getComponentCount();
+const count = formatComponentCount(getComponentCount());
 
 /** Writes `next` only if it differs, and reports what happened. */
 function update(relPath: string, rewrite: (current: string) => string) {

@@ -8,210 +8,206 @@ import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 
 # Shadcn Date Range Picker
 
-An interactive `DateRangePicker` with single-month, dual-month, rate-priced, and start/end time-rail variants for booking and scheduling flows.
+A soft, animated start-to-end picker: two months side by side, a band that fills between the ends, and optional quick ranges.
 
-export const usageSingle = `import { DateRangePicker, type DateRange } from "@/components/custom/date-range-picker";
+export const usageInline = `"use client";
+
 import { useState } from "react";
+import { DateRangePicker, type DateRange } from "@/components/custom/date-range-picker";
 
-export default function SingleDateRangePickerDemo() {
-  const [range, setRange] = useState<DateRange>({
-    from: new Date(new Date().setDate(new Date().getDate() - 7)),
-    to: new Date(),
-  });
-
-  return (
-    <DateRangePicker
-      variant="single"
-      value={range}
-      onChange={setRange}
-      color="primary"
-    />
-  );
-}`;
-
-export const usagePricedSingle = `import { DateRangePicker, type DateRange } from "@/components/custom/date-range-picker";
-import { useState } from "react";
-
-export default function PricedSingleDateRangePickerDemo() {
-  const [range, setRange] = useState<DateRange>({
-    from: new Date(new Date().setDate(8)),
-    to: new Date(new Date().setDate(18)),
-  });
-
-  return (
-    <DateRangePicker
-      variant="priced-single"
-      showPrices={true}
-      value={range}
-      onChange={setRange}
-      getPrice={(date) => (date.getDay() === 0 || date.getDay() === 6 ? "$120" : "$100")}
-      color="primary"
-    />
-  );
-}`;
-
-export const usageDual = `import { DateRangePicker, type DateRange } from "@/components/custom/date-range-picker";
-import { useState } from "react";
-
-export default function DualDateRangePickerDemo() {
-  const [range, setRange] = useState<DateRange>({
-    from: new Date(new Date().setDate(new Date().getDate() - 14)),
-    to: new Date(),
-  });
-
-  return (
-    <DateRangePicker
-      variant="dual"
-      value={range}
-      onChange={setRange}
-      color="primary"
-    />
-  );
-}`;
-
-export const usagePricedDual = `import { DateRangePicker, type DateRange } from "@/components/custom/date-range-picker";
-import { useState } from "react";
-
-export default function PricedDualDateRangePickerDemo() {
-  const [range, setRange] = useState<DateRange>({
-    from: new Date(new Date().setDate(8)),
-    to: new Date(new Date().setDate(28)),
-  });
-
-  return (
-    <DateRangePicker
-      variant="priced-dual"
-      showPrices={true}
-      value={range}
-      onChange={setRange}
-      getPrice={(date) => (date.getDay() === 0 || date.getDay() === 6 ? "$120" : "$100")}
-      color="primary"
-    />
-  );
-}`;
-
-export const usageDisablePast = `import { DateRangePicker, type DateRange } from "@/components/custom/date-range-picker";
-import { useState } from "react";
-
-export default function UpcomingStay() {
+export default function StayCalendar() {
   const [range, setRange] = useState<DateRange>(() => {
     const from = new Date();
-    const to = new Date();
-    to.setDate(to.getDate() + 5);
+    from.setDate(from.getDate() + 2);
+    const to = new Date(from);
+    to.setDate(to.getDate() + 6);
     return { from, to };
   });
 
-  // Every day before today is greyed out and cannot start or end a range.
-  // minDate / maxDate bound the calendar to any window instead.
-  return <DateRangePicker variant="single" value={range} onChange={setRange} disablePast />;
-}`;
-
-export const usageTime = `import { DateRangePicker, type DateRange } from "@/components/custom/date-range-picker";
-import { useState } from "react";
-
-export default function BookingWindow() {
-  // Start empty: the card is just the calendar until a start day is picked.
-  const [range, setRange] = useState<DateRange>({ from: null, to: null });
-
-  // showTime keeps the time columns folded away until the first pick, then
-  // unfolds them beside the calendar (under it when the card is narrow).
-  // Both dates carry a time, and on a same-day range the end can never be
-  // earlier than the start. Clear folds the columns away again.
   return (
     <DateRangePicker
-      variant="single"
       value={range}
       onChange={setRange}
-      showTime
-      minuteStep={15}
-      timeFormat="12h"
-      disablePast
+      inline
+      label="Choose your dates"
     />
   );
 }`;
 
-<ExampleShowcase minHeight={350}
+export const usageDefault = `"use client";
+
+import { useState } from "react";
+import { DateRangePicker, type DateRange } from "@/components/custom/date-range-picker";
+
+export default function StayDates() {
+  const [range, setRange] = useState<DateRange>({ from: null, to: null });
+
+  return (
+    <DateRangePicker
+      value={range}
+      onChange={setRange}
+      label="Stay dates"
+      helperText="Pick a check-in day, then a check-out day."
+    />
+  );
+}`;
+
+export const usagePresets = `"use client";
+
+import { useState } from "react";
+import { DateRangePicker, type DateRange } from "@/components/custom/date-range-picker";
+
+export default function ReportPeriod() {
+  const [range, setRange] = useState<DateRange>({ from: null, to: null });
+
+  return (
+    <DateRangePicker
+      value={range}
+      onChange={setRange}
+      presets
+      label="Report period"
+      helperText="Choose a quick range, or pick your own days."
+    />
+  );
+}`;
+
+export const usagePrices = `"use client";
+
+import { useState } from "react";
+import { DateRangePicker, type DateRange } from "@/components/custom/date-range-picker";
+
+export default function PricedStay() {
+  const [range, setRange] = useState<DateRange>(() => {
+    const from = new Date();
+    from.setDate(from.getDate() + 2);
+    const to = new Date(from);
+    to.setDate(to.getDate() + 6);
+    return { from, to };
+  });
+
+  return (
+    <DateRangePicker
+      value={range}
+      onChange={setRange}
+      inline
+      disablePast
+      getPrice={(date) => (date.getDay() === 0 || date.getDay() === 6 ? "$120" : "$100")}
+      label="Choose your stay"
+    />
+  );
+}`;
+
+export const usageOneMonth = `"use client";
+
+import { useState } from "react";
+import { DateRangePicker, type DateRange } from "@/components/custom/date-range-picker";
+
+export default function Vacation() {
+  const [range, setRange] = useState<DateRange>({ from: null, to: null });
+
+  return (
+    <DateRangePicker
+      value={range}
+      onChange={setRange}
+      months={1}
+      disablePast
+      label="Time off"
+    />
+  );
+}`;
+
+<ExampleShowcase
   headingLevel={2}
   name="date-range-picker"
   columns={1}
+  minHeight={600}
+  align="top"
   installation={<Installation name="date-range-picker" usage="below" />}
   examples={[
     {
-      title: "Single Month Date Range Picker",
-      description: "Compact single month view for date range selection.",
-      props: { variant: "single" },
-      usage: usageSingle,
-      code: extractCode("src/components/custom/date-range-picker.tsx"),
-    },
-    {
-      title: "Single Month Priced Date Range Picker",
-      description: "Single calendar layout displaying dynamic rate prices ($100, $120) below date numbers.",
-      props: { variant: "priced-single" },
-      usage: usagePricedSingle,
-      code: extractCode("src/components/custom/date-range-picker.tsx"),
-    },
-    {
-      title: "Dual Month Date Range Picker",
-      description: "Side-by-side dual calendars (Left Month & Right Month) for continuous range selection.",
-      props: { variant: "dual" },
-      usage: usageDual,
-      code: extractCode("src/components/custom/date-range-picker.tsx"),
-    },
-    {
-      title: "Dual Month Priced Date Range Picker",
-      description: "Side-by-side dual calendars displaying dynamic rate prices ($100, $120) below date numbers.",
-      props: { variant: "priced-dual" },
-      usage: usagePricedDual,
-      code: extractCode("src/components/custom/date-range-picker.tsx"),
-    },
-    {
-      title: "Disable past dates",
+      title: "Inline",
+      description: "Two months on the page. The band fills between the ends and the two end pills glide as you pick.",
       propNotes: [
         {
           lead: "Set",
-          prop: "disablePast",
-          effect:
-            "to grey out every day before today so it can neither start nor end a range. `minDate` and `maxDate` bound the calendar to any window.",
+          prop: "inline",
+          effect: "to draw the calendar on the page instead of in a popover.",
         },
       ],
-      usage: usageDisablePast,
-      props: { variant: "single", disablePast: true },
+      minHeight: 520,
+      align: "center",
+      ground: "stone",
+      props: { inline: true, label: "Choose your dates" },
+      usage: usageInline,
       code: extractCode("src/components/custom/date-range-picker.tsx"),
     },
     {
-      title: "Range with times",
-      description: "Pick a start day and a time rail unfolds beside the calendar: Start first, then an End column once the end day is chosen.",
+      title: "Date range picker",
+      description: "A pill field; the calendar grows out of it. The second click closes it.",
+      propNotes: [
+        {
+          lead: "Control it with",
+          prop: "value",
+          effect: "and `onChange`, a `{ from, to }` pair of `Date | null`. Leave `value` out and it keeps its own state.",
+        },
+      ],
+      ground: "stone",
+      props: { label: "Stay dates", helperText: "Pick a check-in day, then a check-out day." },
+      usage: usageDefault,
+    },
+    {
+      title: "Presets",
+      description: "Quick ranges beside the calendar, above it on a phone. One pill glides to the one that matches.",
       propNotes: [
         {
           lead: "Set",
-          prop: "showTime",
-          effect:
-            "to add the Start / End time columns. With no `value` the card starts empty; both `from` and `to` then carry a time and the footer shows it. `timeFormat` switches to 24-hour and `minuteStep` sets the granularity.",
+          prop: "presets",
+          effect: "to `true` for Today to Last month, or pass your own `{ label, range }` list.",
         },
       ],
-      usage: usageTime,
-      props: { variant: "single", showTime: true, disablePast: true },
-      code: extractCode("src/components/custom/date-range-picker.tsx"),
+      ground: "stone",
+      props: { presets: true, label: "Report period", helperText: "Choose a quick range, or pick your own days." },
+      usage: usagePresets,
+    },
+    {
+      title: "Prices",
+      description: "A small rate under every day, for stays and fares.",
+      propNotes: [
+        {
+          lead: "Pass",
+          prop: "getPrice",
+          effect: "a function from a `Date` to a string, a number or `null`.",
+        },
+      ],
+      minHeight: 560,
+      align: "center",
+      ground: "stone",
+      props: { inline: true, disablePast: true, prices: true, label: "Choose your stay" },
+      usage: usagePrices,
+    },
+    {
+      title: "One month",
+      propNotes: [
+        {
+          lead: "Set",
+          prop: "months",
+          effect: "to `1` for a narrow column. Screens under 768 px always show one month.",
+        },
+      ],
+      ground: "stone",
+      props: { months: 1, disablePast: true, label: "Time off" },
+      usage: usageOneMonth,
     },
   ]}
 />
 
 ## About Shadcn Date Range Picker
 
-**What it is.** `DateRangePicker` handles start-to-end date range selection across `single`, `dual`, `priced-single`, and `priced-dual` layouts, with optional `disablePast` bounds, `getPrice` per-day rate labels, and `showTime` start/end time rails.
+**What it is.** `DateRangePicker` selects a start and an end day. The field is a soft pill; the calendar blurs in below it with two months, a Start and End tabs that fill in place, and a band that fills between the two ends.
 
-**How it is built.** Built with native `Date` math and theme-aware color schemes (`primary`, `indigo`, `rose`, `emerald`, `zinc`).
+**How it is built.** Native `Date` and `Intl.DateTimeFormat`, so no date library. The two end pills and the preset highlight glide to their targets, a fainter pill follows the pointer, and a lighter band previews the range under the cursor. Colours come from theme tokens, and motion switches off under `prefers-reduced-motion`.
 
-**When to use it.** Use `DateRangePicker` for hotel/flight booking ranges, analytics date filters, and availability windows. For single dates, use <DocLink to="date-picker">Date Picker</DocLink>.
-
-**Features.**
-
-- **Single & Dual Priced Calendars (`variant="priced-single" | "priced-dual"`)**: Renders dynamic rate prices (`$100`, `$120`) directly below each date number for hotel room or flight booking workflows in both single and dual month views.
-- **Dual Calendar Layout (`variant="dual"`)**: Displays two calendars side by side (Month N and Month N+1), stacked on narrow screens. Both belong to one range, so the start and end can fall in either month.
-- **Single Calendar Layout (`variant="single"`)**: Compact single-month view ideal for smaller screens or compact forms.
-- **Custom Price Formatter (`getPrice`)**: Accepts a callback that returns a string, number or `null` for each date, so rates can come from an API or static pricing rules.
-- **Range Selection Engine**: Click any start date and end date to highlight the span with smooth background effects.
-- **Color Themes**: Built-in `"primary"`, `"indigo"`, `"rose"`, `"emerald"`, and `"zinc"` color schemes.
+**When to use it.** Use it for stays, reports, time off and any filter that needs a start and an end. Two months show from 768 px up; below that it shows one with smaller type. For a single day, use <DocLink to="date-picker">Date Picker</DocLink>.
 
 ## For AI agents
 
@@ -219,21 +215,19 @@ export default function BookingWindow() {
 
 **When to use**
 
-- Date-span selection (`{ from, to }`) in single or dual-month calendars
-- Priced booking calendars (`variant="priced-single" | "priced-dual"`, `getPrice`) or ranges with start/end times (`showTime`)
+- A start and end date in a form, filter or booking flow (`value: { from, to }`, `onChange`)
+- A range with quick presets (`presets`) or a price under each day (`getPrice`)
 
 **When not to use**
 
-- Single date selection — use <DocLink to="date-picker">Date Picker</DocLink>
-- Day-and-time appointment slots — use <DocLink to="booking-card">Booking Card</DocLink>
+- A single date or date and time: use <DocLink to="date-picker">Date Picker</DocLink>
+- A day-and-time appointment slot: use <DocLink to="booking-card">Booking Card</DocLink>
 
 **Agent notes**
 
-- Named exports: `DateRangePicker`, `type DateRange` from `@/components/custom/date-range-picker`
-- Controlled use takes `value` and `onChange` with a `DateRange` (`{ from, to }`, each a `Date` or `null`). `onChange` fires on every click, so the first click of a new range gives `to: null`.
-- Prices show when `showPrices` is set, the variant is `priced-single` or `priced-dual`, or `getPrice` is passed. Without `getPrice` the placeholders are `$100` on weekdays and `$120` on weekends, so always pass your own.
-- Pass `disablePast` to block past dates from starting or ending a range; `disabled` greys out the whole card.
-- `showTime` adds Start and End time columns built from the `time-picker` registry dependency.
+- Named exports: `DateRangePicker`, `type DateRange`, `type DateRangePreset` from `@/components/custom/date-range-picker`
+- Controlled with `value` and `onChange`, or uncontrolled when `value` is omitted. `onChange` fires on every click, so the first click of a range arrives with `to: null`; `onComplete` fires once both ends are set.
+- It has one look and no `variant` or `color` prop; the old `variant`, `color`, `showTime` and `defaultFrom` props are gone. Ask the user whether they want a popover field (default) or `inline`, and whether to add `presets` or `getPrice`.
 
 </AgentBrief>
 
@@ -242,131 +236,56 @@ export default function BookingWindow() {
 <div className="overflow-x-auto">
   <table>
     <thead>
-      <tr>
-        <th>Prop</th>
-        <th>Type</th>
-        <th>Default</th>
-        <th>Description</th>
-      </tr>
+      <tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr>
     </thead>
     <tbody>
-      <tr>
-        <td><code>variant</code></td>
-        <td><code>"single" | "dual" | "priced-single" | "priced-dual"</code></td>
-        <td><code>"single"</code></td>
-        <td>Calendar layout variant. <code>"priced-single"</code> & <code>"priced-dual"</code> render price tags below date numbers.</td>
-      </tr>
-      <tr>
-        <td><code>showPrices</code></td>
-        <td><code>boolean</code></td>
-        <td><code>false</code></td>
-        <td>Toggles visibility of price labels underneath dates.</td>
-      </tr>
-      <tr>
-        <td><code>getPrice</code></td>
-        <td><code>{`(date: Date) => string | number | null`}</code></td>
-        <td><code>undefined</code></td>
-        <td>Custom pricing formatter function to return dynamic rates per date.</td>
-      </tr>
-      <tr>
-        <td><code>value</code></td>
-        <td><code>{`{ from: Date | null; to: Date | null }`}</code></td>
-        <td><code>undefined</code></td>
-        <td>Controlled date range value object.</td>
-      </tr>
-      <tr>
-        <td><code>onChange</code></td>
-        <td><code>{`(range: DateRange) => void`}</code></td>
-        <td><code>undefined</code></td>
-        <td>Callback fired when date range is selected or reset.</td>
-      </tr>
-      <tr>
-        <td><code>defaultFrom</code></td>
-        <td><code>Date | null</code></td>
-        <td><code>Last 7 Days</code></td>
-        <td>Initial start date for uncontrolled state.</td>
-      </tr>
-      <tr>
-        <td><code>defaultTo</code></td>
-        <td><code>Date | null</code></td>
-        <td><code>Today</code></td>
-        <td>Initial end date for uncontrolled state.</td>
-      </tr>
-      <tr>
-        <td><code>color</code></td>
-        <td><code>"primary" | "indigo" | "rose" | "emerald" | "zinc"</code></td>
-        <td><code>"primary"</code></td>
-        <td>Theme color variant for highlights and buttons.</td>
-      </tr>
-      <tr>
-        <td><code>disablePast</code></td>
-        <td><code>boolean</code></td>
-        <td><code>false</code></td>
-        <td>Greys out every day before today so it cannot start or end a range. With <code>showTime</code>, times already passed today are disabled too.</td>
-      </tr>
-      <tr>
-        <td><code>minDate</code></td>
-        <td><code>Date</code></td>
-        <td><code>undefined</code></td>
-        <td>Earliest selectable day (inclusive). Combined with <code>disablePast</code>, the later bound wins.</td>
-      </tr>
-      <tr>
-        <td><code>maxDate</code></td>
-        <td><code>Date</code></td>
-        <td><code>undefined</code></td>
-        <td>Latest selectable day (inclusive).</td>
-      </tr>
-      <tr>
-        <td><code>showTime</code></td>
-        <td><code>boolean</code></td>
-        <td><code>false</code></td>
-        <td>Adds Start / End time columns. The card opens with the calendar alone and starts empty when uncontrolled; picking a start day unfolds the columns to the right of a single-month calendar when there is room for the wider card, under it otherwise (dual-month always stacks). Clear folds them away. Both <code>from</code> and <code>to</code> carry a time; on a same-day range the end can never precede the start.</td>
-      </tr>
-      <tr>
-        <td><code>timeFormat</code></td>
-        <td><code>"12h" | "24h"</code></td>
-        <td><code>"12h"</code></td>
-        <td>12-hour clock with an AM / PM column, or a 24-hour one.</td>
-      </tr>
-      <tr>
-        <td><code>minuteStep</code></td>
-        <td><code>number</code></td>
-        <td><code>5</code></td>
-        <td>Minute granularity of the time columns.</td>
-      </tr>
+      <tr><td><code>value</code></td><td><code>{`{ from: Date | null; to: Date | null }`}</code></td><td><code>undefined</code></td><td>The selected range. Omit it and the picker keeps its own state.</td></tr>
+      <tr><td><code>onChange</code></td><td><code>(range: DateRange) =&gt; void</code></td><td><code>undefined</code></td><td>Fires on every click and on Clear.</td></tr>
+      <tr><td><code>onComplete</code></td><td><code>{`(range: { from: Date; to: Date }) => void`}</code></td><td><code>undefined</code></td><td>Fires once both ends are chosen, or a preset is applied.</td></tr>
+      <tr><td><code>months</code></td><td><code>1 | 2</code></td><td><code>2</code></td><td>Months side by side from 768 px up. Narrower screens show one.</td></tr>
+      <tr><td><code>presets</code></td><td><code>boolean | DateRangePreset[]</code></td><td><code>false</code></td><td>Quick ranges beside the calendar. <code>true</code> gives Today, Yesterday, Last 7 days, Last 30 days, This month and Last month.</td></tr>
+      <tr><td><code>getPrice</code></td><td><code>{`(date: Date) => string | number | null`}</code></td><td><code>undefined</code></td><td>A small price or note under each day.</td></tr>
+      <tr><td><code>placeholder</code></td><td><code>string</code></td><td><code>"Select dates"</code></td><td>Field text while nothing is selected.</td></tr>
+      <tr><td><code>label</code></td><td><code>string</code></td><td><code>undefined</code></td><td>Label above the field.</td></tr>
+      <tr><td><code>helperText</code></td><td><code>string</code></td><td><code>undefined</code></td><td>Hint below the field.</td></tr>
+      <tr><td><code>disabled</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Fades the field and blocks interaction.</td></tr>
+      <tr><td><code>disablePast</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Greys out every day before today.</td></tr>
+      <tr><td><code>minDate</code></td><td><code>Date</code></td><td><code>undefined</code></td><td>Earliest selectable day. With <code>disablePast</code>, the later one wins.</td></tr>
+      <tr><td><code>maxDate</code></td><td><code>Date</code></td><td><code>undefined</code></td><td>Latest selectable day.</td></tr>
+      <tr><td><code>weekStartsOn</code></td><td><code>0 | 1</code></td><td><code>1</code></td><td>First day of the week: <code>1</code> Monday, <code>0</code> Sunday.</td></tr>
+      <tr><td><code>locale</code></td><td><code>string</code></td><td><code>"en-US"</code></td><td>Locale for month, weekday and date names.</td></tr>
+      <tr><td><code>inline</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Draws the calendar on the page instead of in a popover.</td></tr>
+      <tr><td><code>onOpenChange</code></td><td><code>(open: boolean) =&gt; void</code></td><td><code>undefined</code></td><td>Fires when the popover opens or closes.</td></tr>
+      <tr><td><code>className</code></td><td><code>string</code></td><td><code>undefined</code></td><td>Extra classes on the outer wrapper.</td></tr>
     </tbody>
   </table>
 </div>
 
 ## Works with other components
 
-- Pair `DateRangePicker` with <DocLink to="table">Table</DocLink> or <DocLink to="chart">Chart</DocLink> for analytics date-range filtering.
-- Combine priced variants with <DocLink to="booking-card">Booking Card</DocLink> or <DocLink to="action-buttons">Action Button</DocLink> (`PaymentButton`).
-- Use <DocLink to="date-picker">Date Picker</DocLink> instead when the user picks only one day.
+- Pair `DateRangePicker` with <DocLink to="table">Table</DocLink> in its `actions` to filter rows by period.
+- Use <DocLink to="date-picker">Date Picker</DocLink> when the user picks only one day.
+- Reach for <DocLink to="booking-card">Booking Card</DocLink> when the choice is a day and a time slot, not a span.
 
-## How do I show nightly prices under each calendar day in DateRangePicker?
+## How do I show a price under each day in `DateRangePicker`?
 
-Use `variant="priced-single"` or `"priced-dual"` and pass `getPrice={(date) => ...}`, returning a string, a number or `null` for that day. Without `getPrice` the picker shows placeholder rates, $100 on weekdays and $120 on weekends, so always supply your own.
+Pass `getPrice={(date) => ...}`, returning a string, a number or `null` for that day. Days that are disabled show no price.
 
-## How do I read the selected range from DateRangePicker?
+## How do I read the selected range?
 
-Pass `value` and `onChange`. `onChange` receives a `DateRange`, `{ from, to }` with each a `Date` or `null`, and fires on every click, so the first click of a range arrives with `to: null`. Uncontrolled, `defaultFrom` and `defaultTo` start it at seven days ago and today.
+Pass `value` and `onChange`. `onChange` receives `{ from, to }`, each a `Date` or `null`, and fires on every click, so the first click of a range gives `to: null`. Use `onComplete` to act once both ends exist.
 
-## How do I stop DateRangePicker from selecting past dates?
+## How do I block past dates or limit the range to a window?
 
-Set `disablePast`, or bound the calendar with `minDate` and `maxDate`, both inclusive. Disabled days are struck through and cannot be clicked. When `disablePast` and `minDate` are both set, the later bound wins. With `showTime`, times already passed today are disabled too.
+Set `disablePast`, or `minDate` and `maxDate` (both inclusive). Disabled days are struck through and cannot be picked. When `disablePast` and `minDate` are both set, the later bound wins. Presets that fall outside the window are disabled too.
 
-## How do I add start and end times to DateRangePicker?
+## Is `DateRangePicker` accessible to keyboard users?
 
-Set `showTime`. The card opens with the calendar alone, and picking a start day unfolds Start and End time columns beside it, or under it on a narrow card. Use `timeFormat="24h"` and `minuteStep` to adjust them. On a same-day range the end can never precede the start.
+The field is a `button` with `aria-expanded`. In the grid, arrow keys move by day and week, Home and End jump to the week's edges, Page Up and Page Down change month (with Shift, year), and Enter picks. The Start and End tabs are a `radiogroup`, Escape closes and returns focus to the field, and each day has a full-date `aria-label`.
 
-## Which colors does DateRangePicker support?
+## Does it need a date library and work in Vite?
 
-`color` accepts `"primary"`, `"indigo"`, `"rose"`, `"emerald"` and `"zinc"`. `"primary"` follows your theme tokens, so a Themes preset restyles it, while the others use fixed Tailwind palette colors that stay the same across themes. Any other string falls back to `"primary"`, so a typo never breaks the card.
-
-## Does DateRangePicker work in Vite and respect reduced motion?
-
-Yes to both. The file imports nothing from `next/*`, and it needs only `lucide-react` plus the `time-picker` item the installer adds. The time rail's unfold animation switches off when the user prefers reduced motion. Day cells are plain buttons, so Tab reaches them and disabled days are skipped.
+No library: it uses the native `Date` and `Intl.DateTimeFormat`, so `locale` changes every name. It imports nothing from `next/*`, so it installs the same way in Next.js and Vite.
 
 <DocsJsonLd slug="date-range-picker" />
 <FaqJsonLd slug="date-range-picker" />

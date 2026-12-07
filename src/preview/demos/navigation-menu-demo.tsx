@@ -1,136 +1,164 @@
 "use client";
 
 import {
-  NavColor,
   NavigationMenu,
   NavigationMenuContent,
-  NavigationMenuIndicator,
   NavigationMenuItem,
+  NavigationMenuLabel,
   NavigationMenuLink,
   NavigationMenuList,
+  NavigationMenuSplit,
+  NavigationMenuSplitList,
+  NavigationMenuSplitPane,
+  NavigationMenuSplitPanes,
+  NavigationMenuSplitTrigger,
   NavigationMenuTrigger,
-  NavVariant,
 } from "@/components/custom/blocks/NavigationMenu";
-import { cn } from "@/lib/utils";
-import { Code, Layers, Palette, Shield, Smartphone, Zap } from "lucide-react";
+import {
+  BookOpenIcon,
+  ChartLineIcon,
+  CompassIcon,
+  LifeBuoyIcon,
+  RocketIcon,
+  ShieldCheckIcon,
+  SparklesIcon,
+  UsersIcon,
+  WebhookIcon,
+  WorkflowIcon,
+} from "@/components/custom/ui/animated-icons";
 
-export default function NavigationMenuDemo({
-  variant = "default",
-  color = "primary",
-}: {
-  variant?: NavVariant;
-  color?: string;
-}) {
+export default function NavigationMenuDemo({ layout = "panels" }: { layout?: "panels" | "sub-links" }) {
   return (
-    <div
-      className={`relative overflow-visible w-full flex items-start justify-center min-h-[450px] ${
-        variant === "glass"
-          ? "bg-cover bg-center rounded-2xl p-3 sm:p-6 md:p-12"
-          : ""
-      }`}
-      style={
-        variant === "glass"
-          ? {
-              backgroundImage:
-                'url("https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg")',
-            }
-          : undefined
-      }
-    >
-      {variant === "glass" && (
-        <div className="absolute inset-0 bg-black/20 rounded-2xl pointer-events-none" />
-      )}
-      <NavigationMenu
-        key={`${variant}-${color}`}
-        variant={variant}
-        color={color as NavColor}
-      >
-        <NavigationMenuList>
-          <NavigationMenuItem value="features">
-            <NavigationMenuTrigger>Features</NavigationMenuTrigger>
-            <NavigationMenuContent>
-              {/* ── MOBILE ULTRA-COMPACT GRID WIDTH ── */}
-              <ul className="grid gap-1 p-1 w-[calc(100vw-3.5rem)] max-w-[240px] sm:max-w-[440px] sm:w-[380px] md:w-[440px] lg:w-[500px] lg:grid-cols-[.75fr_1fr]">
-                <li className="hidden lg:block lg:row-span-3">
+    <div className="w-full p-4 sm:p-6 md:p-8">
+      <div className="mx-auto w-full max-w-2xl">
+        {layout === "sub-links" ? (
+          <NavigationMenu defaultValue="product">
+            <NavigationMenuList>
+              <NavigationMenuItem value="product">
+                <NavigationMenuTrigger>Product</NavigationMenuTrigger>
+                <NavigationMenuContent className="w-[17rem] sm:w-[36rem]">
+                  <NavigationMenuSplit defaultValue="analytics">
+                    <NavigationMenuSplitList>
+                      <NavigationMenuSplitTrigger value="analytics" icon={ChartLineIcon}>Analytics</NavigationMenuSplitTrigger>
+                      <NavigationMenuSplitTrigger value="automations" icon={WorkflowIcon}>Automations</NavigationMenuSplitTrigger>
+                      <NavigationMenuSplitTrigger value="integrations" icon={WebhookIcon}>Integrations</NavigationMenuSplitTrigger>
+                      <NavigationMenuSplitTrigger value="security" icon={ShieldCheckIcon}>Security</NavigationMenuSplitTrigger>
+                    </NavigationMenuSplitList>
+                    <NavigationMenuSplitPanes>
+                      <NavigationMenuSplitPane value="analytics">
+                        <NavigationMenuLabel>Analytics</NavigationMenuLabel>
+                        <NavigationMenuLink href="#" description="Live metrics for every team.">Dashboards</NavigationMenuLink>
+                        <NavigationMenuLink href="#" description="See where people drop off.">Funnels</NavigationMenuLink>
+                        <NavigationMenuLink href="#" description="Share a weekly summary.">Reports</NavigationMenuLink>
+                      </NavigationMenuSplitPane>
+                      <NavigationMenuSplitPane value="automations">
+                        <NavigationMenuLabel>Automations</NavigationMenuLabel>
+                        <NavigationMenuLink href="#" description="Build flows without code.">Workflows</NavigationMenuLink>
+                        <NavigationMenuLink href="#" description="Start on any event.">Triggers</NavigationMenuLink>
+                        <NavigationMenuLink href="#" description="Run on a timer.">Schedules</NavigationMenuLink>
+                      </NavigationMenuSplitPane>
+                      <NavigationMenuSplitPane value="integrations">
+                        <NavigationMenuLabel>Integrations</NavigationMenuLabel>
+                        <NavigationMenuLink href="#" description="Over 120 connected tools.">Browse all</NavigationMenuLink>
+                        <NavigationMenuLink href="#" description="Build on our endpoints.">API</NavigationMenuLink>
+                        <NavigationMenuLink href="#" description="Push events to your app.">Webhooks</NavigationMenuLink>
+                      </NavigationMenuSplitPane>
+                      <NavigationMenuSplitPane value="security">
+                        <NavigationMenuLabel>Security</NavigationMenuLabel>
+                        <NavigationMenuLink href="#" description="Okta, Google and more.">Single sign-on</NavigationMenuLink>
+                        <NavigationMenuLink href="#" description="Every change, recorded.">Audit logs</NavigationMenuLink>
+                        <NavigationMenuLink href="#" description="SOC 2 and GDPR.">Compliance</NavigationMenuLink>
+                      </NavigationMenuSplitPane>
+                    </NavigationMenuSplitPanes>
+                  </NavigationMenuSplit>
+                </NavigationMenuContent>
+              </NavigationMenuItem>
+
+              <NavigationMenuItem value="company">
+                <NavigationMenuTrigger>Company</NavigationMenuTrigger>
+                <NavigationMenuContent className="w-[17rem] sm:w-[20rem]">
+                  <NavigationMenuLink href="#" icon={UsersIcon} description="The people behind the product.">
+                    About us
+                  </NavigationMenuLink>
+                  <NavigationMenuLink href="#" icon={RocketIcon} description="Join a small, fast team.">
+                    Careers
+                  </NavigationMenuLink>
+                  <NavigationMenuLink href="#" icon={LifeBuoyIcon} description="Talk to a real person.">
+                    Contact
+                  </NavigationMenuLink>
+                </NavigationMenuContent>
+              </NavigationMenuItem>
+
+              <NavigationMenuItem value="pricing">
+                <NavigationMenuLink href="#">Pricing</NavigationMenuLink>
+              </NavigationMenuItem>
+            </NavigationMenuList>
+          </NavigationMenu>
+        ) : (
+          <NavigationMenu defaultValue="product">
+            <NavigationMenuList>
+              <NavigationMenuItem value="product">
+                <NavigationMenuTrigger>Product</NavigationMenuTrigger>
+                <NavigationMenuContent className="w-[17rem] sm:w-[34rem] sm:grid sm:grid-cols-[1fr_1.1fr] sm:gap-1">
                   <NavigationMenuLink
                     href="#"
-                    className="flex h-full w-full select-none flex-col justify-end rounded-xl bg-gradient-to-b from-[color-mix(in_oklab,var(--nav-accent)_5%,transparent)] to-[color-mix(in_oklab,var(--nav-accent)_16%,transparent)] p-3 sm:p-6 no-underline outline-none focus:shadow-md"
+                    className="hidden flex-col justify-between gap-10 bg-[#F7F7F6] hover:bg-[#EFEFED] dark:bg-background/50 dark:hover:bg-background/70 sm:row-span-4 sm:flex"
                   >
-                    <Zap className="h-4 w-4 sm:h-6 sm:w-6 text-foreground mb-2 sm:mb-4" />
-                    <div className="mb-1 sm:mb-2 mt-1 sm:mt-4 text-sm sm:text-lg font-semibold text-foreground">
-                      Lightning Fast
-                    </div>
-                    <p className="text-[11px] sm:text-sm leading-snug sm:leading-tight text-muted-foreground">
-                      Experience uncompromised performance with our edge-first
-                      architecture.
-                    </p>
+                    <span className="grid size-9 place-items-center rounded-xl bg-card shadow-[0_1px_2px_rgba(0,0,0,0.06)]">
+                      <SparklesIcon className="size-4" />
+                    </span>
+                    <span>
+                      <span className="block text-sm font-medium">What&apos;s new</span>
+                      <span className="mt-0.5 block text-xs leading-snug text-muted-foreground">
+                        Automations 2.0 ships today, with branching and retries built in.
+                      </span>
+                    </span>
                   </NavigationMenuLink>
-                </li>
-                <ListItem href="#" title="Security" icon={Shield}>
-                  Advanced encryption protocols.
-                </ListItem>
-                <ListItem href="#" title="Developers" icon={Code}>
-                  APIs & webhooks.
-                </ListItem>
-                <ListItem href="#" title="Customization" icon={Palette}>
-                  Tailor experience.
-                </ListItem>
-              </ul>
-            </NavigationMenuContent>
-          </NavigationMenuItem>
+                  <NavigationMenuLink href="#" icon={ChartLineIcon} description="Track growth as it happens.">
+                    Analytics
+                  </NavigationMenuLink>
+                  <NavigationMenuLink href="#" icon={WorkflowIcon} description="Build flows without code.">
+                    Automations
+                  </NavigationMenuLink>
+                  <NavigationMenuLink href="#" icon={WebhookIcon} description="Connect the tools you use.">
+                    Integrations
+                  </NavigationMenuLink>
+                  <NavigationMenuLink href="#" icon={ShieldCheckIcon} description="Audit logs and SSO.">
+                    Security
+                  </NavigationMenuLink>
+                </NavigationMenuContent>
+              </NavigationMenuItem>
 
-          <NavigationMenuItem value="resources">
-            <NavigationMenuTrigger>Resources</NavigationMenuTrigger>
-            <NavigationMenuContent>
-              {/* ── MOBILE ULTRA-COMPACT GRID WIDTH ── */}
-              <ul className="grid w-[calc(100vw-3.5rem)] max-w-[240px] sm:max-w-[420px] sm:w-[360px] md:w-[420px] gap-1 p-1 md:grid-cols-2">
-                <ListItem href="#" title="Documentation" icon={Layers}>
-                  Quick setup guide.
-                </ListItem>
-                <ListItem href="#" title="Mobile Apps" icon={Smartphone}>
-                  iOS & Android.
-                </ListItem>
-              </ul>
-            </NavigationMenuContent>
-          </NavigationMenuItem>
+              <NavigationMenuItem value="resources">
+                <NavigationMenuTrigger>Resources</NavigationMenuTrigger>
+                <NavigationMenuContent className="w-[17rem] sm:w-[20rem]">
+                  <NavigationMenuLabel>Learn</NavigationMenuLabel>
+                  <NavigationMenuLink href="#" icon={BookOpenIcon} description="Guides and API reference.">
+                    Documentation
+                  </NavigationMenuLink>
+                  <NavigationMenuLink href="#" icon={CompassIcon} description="Start here, step by step.">
+                    Tutorials
+                  </NavigationMenuLink>
+                  <NavigationMenuLabel>Support</NavigationMenuLabel>
+                  <NavigationMenuLink href="#" icon={RocketIcon} description="See what shipped this week.">
+                    Changelog
+                  </NavigationMenuLink>
+                  <NavigationMenuLink href="#" icon={LifeBuoyIcon} description="Talk to a real person.">
+                    Help center
+                  </NavigationMenuLink>
+                </NavigationMenuContent>
+              </NavigationMenuItem>
 
-          <NavigationMenuItem value="pricing">
-            {/* Standard link wrapped in trigger-like styles without the chevron */}
-            <a
-              href="#"
-              className="relative z-10 flex items-center justify-center gap-0.5 sm:gap-1.5 rounded-full px-2 sm:px-4 py-1 sm:py-2 text-[11px] sm:text-sm font-semibold text-muted-foreground hover:text-foreground transition-colors outline-none whitespace-nowrap"
-            >
-              Pricing
-            </a>
-          </NavigationMenuItem>
-
-          <NavigationMenuIndicator />
-        </NavigationMenuList>
-      </NavigationMenu>
-    </div>
-  );
-}
-
-// Small helper for the preview
-function ListItem({ className, title, children, icon: Icon, active, ...props }: any) {
-  return (
-    <li>
-      <NavigationMenuLink
-        active={active}
-        className={cn(
-          "block select-none space-y-1 rounded-md p-2.5 sm:p-3 leading-none no-underline outline-none transition-colors hover:bg-muted focus:bg-muted",
-          className,
+              <NavigationMenuItem value="pricing">
+                <NavigationMenuLink href="#">Pricing</NavigationMenuLink>
+              </NavigationMenuItem>
+              <NavigationMenuItem value="about">
+                <NavigationMenuLink href="#">About</NavigationMenuLink>
+              </NavigationMenuItem>
+            </NavigationMenuList>
+          </NavigationMenu>
         )}
-        {...props}
-      >
-        <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-foreground">
-          {Icon && <Icon className="w-4 h-4 text-muted-foreground shrink-0" />}
-          {title}
-        </div>
-        <p className="line-clamp-2 text-xs sm:text-sm leading-snug text-muted-foreground mt-1 sm:mt-1.5">
-          {children}
-        </p>
-      </NavigationMenuLink>
-    </li>
+      </div>
+    </div>
   );
 }
