@@ -373,6 +373,44 @@ const ORBIQUE_TRUSTED_BRANDS: OrbiqueBrandLogo[] = [
   },
 ];
 
+function OrbiqueSectionTransition({
+  direction,
+  className,
+}: {
+  direction: "dark-to-white" | "white-to-dark";
+  className?: string;
+}) {
+  const isDarkToWhite = direction === "dark-to-white";
+
+  return (
+    <div
+      aria-hidden
+      className={cn(
+        "relative w-full overflow-hidden bg-white",
+        isDarkToWhite && "-scale-y-100",
+        className ?? "h-52 @md:h-64",
+      )}
+    >
+      <svg
+        viewBox="0 0 1000 260"
+        preserveAspectRatio="none"
+        className="absolute -left-12 -right-12 top-0 -bottom-24 h-[calc(100%+96px)] w-[calc(100%+96px)] blur-[38px] @md:blur-[48px]"
+        style={{
+          maskImage:
+            "linear-gradient(to bottom, transparent 0%, black 38%, black 100%)",
+          WebkitMaskImage:
+            "linear-gradient(to bottom, transparent 0%, black 38%, black 100%)",
+        }}
+      >
+        <path
+          d="M 0,125 Q 85,60 210,60 L 790,60 Q 915,60 1000,125 L 1000,260 L 0,260 Z"
+          fill="#070709"
+        />
+      </svg>
+    </div>
+  );
+}
+
 function OrbiqueTrustedByMarquee() {
   return (
     <section
@@ -436,11 +474,8 @@ function OrbiqueTrustedByMarquee() {
         </div>
       </div>
 
-      {/* Smooth Dark-to-White Fade */}
-      <div
-        aria-hidden
-        className="h-20 @md:h-28 w-full bg-gradient-to-b from-[#070709] via-[#070709]/45 via-45% to-white"
-      />
+      {/* Tall Rounded Dark-to-White Arch Transition */}
+      <OrbiqueSectionTransition direction="dark-to-white" />
     </section>
   );
 }
@@ -923,11 +958,8 @@ function OrbiqueCaseStudiesSection() {
       aria-label="Selected Client Work"
       className="relative w-full overflow-hidden bg-[#070709] text-white"
     >
-      {/* Top White-to-Dark Smooth Transition */}
-      <div
-        aria-hidden
-        className="h-24 @md:h-32 w-full bg-gradient-to-b from-white via-[#070709]/65 via-55% to-[#070709]"
-      />
+      {/* Tall Rounded White-to-Dark Arch Transition */}
+      <OrbiqueSectionTransition direction="white-to-dark" />
 
       {/* Subtle Bottom Ambient Specular Glow */}
       <div
@@ -940,7 +972,7 @@ function OrbiqueCaseStudiesSection() {
       />
 
       {/* Header Row */}
-      <div className="relative z-10 px-5 @sm:px-8 @md:px-10 @lg:px-14 pt-2 @md:pt-4">
+      <div className="relative z-10 -mt-8 @md:-mt-10 px-5 @sm:px-8 @md:px-10 @lg:px-14">
         <div className="grid grid-cols-1 @lg:grid-cols-12 gap-6 @lg:gap-10 items-start">
           <div className="@lg:col-span-5">
             <span className="text-[10.5px] @md:text-[11.5px] font-normal tracking-[0.01em] text-white/75">
@@ -1282,11 +1314,8 @@ function OrbiqueCapabilitiesSection() {
         </a>
       </div>
 
-      {/* Smooth Dark-to-White Fade */}
-      <div
-        aria-hidden
-        className="h-20 @md:h-28 w-full bg-gradient-to-b from-[#070709] via-[#070709]/45 via-45% to-white"
-      />
+      {/* Tall Rounded Dark-to-White Arch Transition */}
+      <OrbiqueSectionTransition direction="dark-to-white" />
     </section>
   );
 }
@@ -1597,7 +1626,7 @@ function OrbiqueEngagementSection() {
     <section
       id="orbique-connect"
       aria-label="Engagement Tiers"
-      className="w-full bg-white text-[#0b0b0e] px-5 @sm:px-8 @md:px-10 @lg:px-14 pt-12 @md:pt-16 pb-16 @md:pb-24"
+      className="w-full bg-white text-[#0b0b0e] px-5 @sm:px-8 @md:px-10 @lg:px-14 pt-12 @md:pt-16 pb-8 @md:pb-12"
     >
       {/* Top Header Row */}
       <div className="grid grid-cols-1 @lg:grid-cols-12 gap-6 @lg:gap-10 items-start">
@@ -1802,11 +1831,8 @@ function OrbiqueFooter() {
       aria-label="Orbique Footer"
       className="relative w-full overflow-hidden bg-[#070709] text-white"
     >
-      {/* Top White-to-Dark Smooth Transition */}
-      <div
-        aria-hidden
-        className="h-24 @md:h-32 w-full bg-gradient-to-b from-white via-[#070709]/65 via-55% to-[#070709]"
-      />
+      {/* Tall Rounded White-to-Dark Arch Transition */}
+      <OrbiqueSectionTransition direction="white-to-dark" />
 
       {/* Bottom-Right Curved Metallic Ribbon Accent */}
       <div
@@ -1834,7 +1860,7 @@ function OrbiqueFooter() {
       </div>
 
       {/* Main Footer Content */}
-      <div className="relative z-10 px-5 @sm:px-8 @md:px-10 @lg:px-14 pt-6 @md:pt-10 pb-8 @md:pb-10">
+      <div className="relative z-10 -mt-8 @md:-mt-10 px-5 @sm:px-8 @md:px-10 @lg:px-14 pb-8 @md:pb-10">
         {/* Top Row: 3 Nav Columns + Get in Touch */}
         <div className="flex flex-col @lg:flex-row @lg:items-start justify-between gap-12 @lg:gap-10">
           <div className="grid grid-cols-2 @sm:grid-cols-3 gap-x-10 @md:gap-x-16 gap-y-8">
