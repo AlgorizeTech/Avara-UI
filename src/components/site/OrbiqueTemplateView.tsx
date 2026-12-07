@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useEffect, useRef, useState } from "react";
 import {
@@ -10,7 +10,7 @@ import {
   useTransform,
   type MotionValue,
 } from "motion/react";
-import { ArrowLeft, ArrowRight, Menu, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Menu, X } from "lucide-react";
 import {
   TemplatePage,
   type TemplatePreviewTab,
@@ -274,6 +274,9 @@ function OrbiqueHeroPreview({
 
       {/* Client Testimonials Interactive Switcher Section */}
       <OrbiqueTestimonialsSection />
+
+      {/* Partnership Models / Pricing Tiers Section */}
+      <OrbiqueEngagementSection />
     </div>
   );
 }
@@ -470,14 +473,18 @@ const ORBIQUE_AWARD_BADGES = [
 
 function OrbiqueCountUp({
   target,
+  prefix = "",
   suffix = "",
+  formatThousands = false,
   duration = 1400,
 }: {
   target: number;
+  prefix?: string;
   suffix?: string;
+  formatThousands?: boolean;
   duration?: number;
 }) {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = Boolean(useReducedMotion());
   const [value, setValue] = useState(prefersReducedMotion ? target : 0);
   const hasAnimatedRef = useRef(false);
   const spanRef = useRef<HTMLSpanElement | null>(null);
@@ -529,9 +536,12 @@ function OrbiqueCountUp({
     };
   }, [duration, prefersReducedMotion, target]);
 
+  const formatted = formatThousands ? value.toLocaleString("en-US") : value;
+
   return (
     <span ref={spanRef} className="tabular-nums">
-      {value}
+      {prefix}
+      {formatted}
       {suffix}
     </span>
   );
@@ -659,13 +669,13 @@ function OrbiqueAboutSection() {
           <div className="mt-8 @md:mt-10 grid grid-cols-1 @sm:grid-cols-2 gap-6 @md:gap-10 text-[10.5px] @md:text-[11.5px] leading-[1.6] text-[#71717a]">
             <p>
               Every engagement blends identity, interface design, motion, and
-              growth into a unified digital foundation—helping modern teams
+              growth into a unified digital foundationâ€”helping modern teams
               stand out faster, connect with core users, and turn moments into
               measurable momentum.
             </p>
             <p>
               We align creative direction, interactive engineering,
-              storytelling, and insights into one agile studio workflow—giving
+              storytelling, and insights into one agile studio workflowâ€”giving
               brands clarity to ship boldly, inspire loyal communities, and
               sustain long-term impact.
             </p>
@@ -675,7 +685,7 @@ function OrbiqueAboutSection() {
 
       {/* Bottom 4-Column Alternating Bento Stat Cards */}
       <div className="mt-12 @md:mt-16 grid grid-cols-1 @sm:grid-cols-2 @lg:grid-cols-4 gap-3.5 @md:gap-4">
-        {/* Card 1: Light — 120+ */}
+        {/* Card 1: Light â€” 120+ */}
         <article className="flex min-h-[260px] @md:min-h-[275px] flex-col justify-between overflow-hidden bg-[#f4f4f6] p-5 @md:p-6">
           <div className="-mx-5 @md:-mx-6 grid grid-cols-3 gap-2 px-2">
             {ORBIQUE_ABOUT_GALLERY.map((item) => (
@@ -709,7 +719,7 @@ function OrbiqueAboutSection() {
           </div>
         </article>
 
-        {/* Card 2: Dark — 40+ */}
+        {/* Card 2: Dark â€” 40+ */}
         <article className="relative flex min-h-[260px] @md:min-h-[275px] flex-col justify-between overflow-hidden bg-[#08080a] p-5 @md:p-6 text-white">
           <img
             src={ORBIQUE_IMAGES.heroBg}
@@ -757,7 +767,7 @@ function OrbiqueAboutSection() {
           </div>
         </article>
 
-        {/* Card 3: Light — 98% */}
+        {/* Card 3: Light â€” 98% */}
         <article className="flex min-h-[260px] @md:min-h-[275px] flex-col justify-between overflow-hidden bg-[#f4f4f6] p-5 @md:p-6">
           <div className="-mx-5 @md:-mx-6 grid grid-cols-4 gap-1.5 px-2">
             {ORBIQUE_ABOUT_PORTRAITS.map((person) => (
@@ -791,7 +801,7 @@ function OrbiqueAboutSection() {
           </div>
         </article>
 
-        {/* Card 4: Dark — 15M+ */}
+        {/* Card 4: Dark â€” 15M+ */}
         <article className="relative flex min-h-[260px] @md:min-h-[275px] flex-col justify-between overflow-hidden bg-[#08080a] p-5 @md:p-6 text-white">
           <img
             src={ORBIQUE_IMAGES.heroBg}
@@ -1509,6 +1519,241 @@ function OrbiqueTestimonialsSection() {
             </AnimatePresence>
           </div>
         </div>
+      </div>
+    </section>
+  );
+}
+
+interface OrbiqueEngagementTier {
+  id: string;
+  title: string;
+  subtitle: string;
+  features: string[];
+  priceAmount?: number;
+  period?: string;
+  ctaLabel: string;
+  featured?: boolean;
+}
+
+const ORBIQUE_ENGAGEMENT_TIERS: OrbiqueEngagementTier[] = [
+  {
+    id: "blueprint",
+    title: "Clarity Blueprint",
+    subtitle:
+      "Ideal for founders validating direction before full design and engineering sprint.",
+    features: [
+      "Product & identity audit",
+      "Competitor landscape study",
+      "Voice & narrative framework",
+      "UX opportunity mapping",
+      "90-day execution schedule",
+      "Leadership summary deck",
+    ],
+    priceAmount: 2900,
+    period: "/Month",
+    ctaLabel: "Start Blueprint",
+  },
+  {
+    id: "studio",
+    title: "Dedicated Studio",
+    subtitle:
+      "Designed for scaling teams shipping continuous brand, web, and motion updates.",
+    features: [
+      "Everything in Clarity Blueprint",
+      "Weekly sprint cadence",
+      "Design systems & UI polish",
+      "Custom web & interaction build",
+      "Monthly funnel & speed audit",
+      "Direct founder channel",
+    ],
+    priceAmount: 5800,
+    period: "/Month",
+    ctaLabel: "Partner With Us",
+    featured: true,
+  },
+  {
+    id: "alliance",
+    title: "Custom Alliance",
+    subtitle:
+      "Tailored for multi-product organizations coordinating global launches and teams.",
+    features: [
+      "Everything in Dedicated Studio",
+      "Cross-product design governance",
+      "Embedded senior engineering pod",
+      "3D & flagship launch campaigns",
+      "Conversion experimentation lab",
+      "Live telemetry & KPI reporting",
+      "12-Month priority support",
+    ],
+    ctaLabel: "Request Proposal",
+  },
+];
+
+function OrbiqueEngagementSection() {
+  return (
+    <section
+      id="orbique-connect"
+      aria-label="Engagement Tiers"
+      className="w-full bg-white text-[#0b0b0e] px-5 @sm:px-8 @md:px-10 @lg:px-14 pt-12 @md:pt-16 pb-16 @md:pb-24"
+    >
+      {/* Top Header Row */}
+      <div className="grid grid-cols-1 @lg:grid-cols-12 gap-6 @lg:gap-10 items-start">
+        <div className="@lg:col-span-7">
+          <span className="text-[10.5px] @md:text-[11.5px] font-normal tracking-[0.01em] text-[#71717a]">
+            Engagement Tiers
+          </span>
+        </div>
+
+        <div className="@lg:col-span-5">
+          <h2
+            className={cn(
+              "text-[22px] @sm:text-[26px] @md:text-[30px] font-medium leading-[1.16] tracking-[-0.025em] text-[#0b0b0e]",
+              plusJakartaSans.className,
+            )}
+          >
+            Modular Plans Built
+            <br />
+            For Every Chapter
+            <br />
+            of Scale.
+          </h2>
+        </div>
+      </div>
+
+      {/* 3-Column Engagement Tiers */}
+      <div className="mt-12 @md:mt-16 grid grid-cols-1 @lg:grid-cols-3 gap-4 @md:gap-5 items-stretch">
+        {ORBIQUE_ENGAGEMENT_TIERS.map((tier) => {
+          const isFeatured = Boolean(tier.featured);
+
+          return (
+            <article
+              key={tier.id}
+              className={cn(
+                "relative flex flex-col justify-between overflow-hidden p-6 @md:p-7",
+                isFeatured
+                  ? "bg-[#08080a] text-white shadow-[0_24px_60px_-15px_rgba(0,0,0,0.35)]"
+                  : "bg-[#f4f4f6] text-[#0b0b0e]",
+              )}
+            >
+              {/* Curved metallic ribbon background for featured center card */}
+              {isFeatured && (
+                <>
+                  <img
+                    src={ORBIQUE_IMAGES.heroBg}
+                    alt=""
+                    aria-hidden
+                    className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-70 scale-110"
+                  />
+                  <div
+                    aria-hidden
+                    className="pointer-events-none absolute inset-0"
+                    style={{
+                      background:
+                        "radial-gradient(75% 55% at 75% 42%, rgba(214, 152, 92, 0.22) 0%, rgba(110, 148, 196, 0.14) 48%, transparent 80%)",
+                    }}
+                  />
+                  <div
+                    aria-hidden
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/45 via-black/30 to-[#08080a]/90"
+                  />
+                </>
+              )}
+
+              {/* Top Content */}
+              <div className="relative z-10">
+                <h3
+                  className={cn(
+                    "text-[20px] @md:text-[22px] font-medium tracking-[-0.025em]",
+                    plusJakartaSans.className,
+                    isFeatured ? "text-white" : "text-[#0b0b0e]",
+                  )}
+                >
+                  {tier.title}
+                </h3>
+
+                <p
+                  className={cn(
+                    "mt-2.5 text-[10.5px] @md:text-[11px] leading-[1.5]",
+                    isFeatured ? "text-white/65" : "text-[#71717a]",
+                  )}
+                >
+                  {tier.subtitle}
+                </p>
+
+                <ul className="mt-7 space-y-2.5">
+                  {tier.features.map((feature) => (
+                    <li
+                      key={feature}
+                      className="flex items-center gap-2.5 text-[10.5px] @md:text-[11px]"
+                    >
+                      <span
+                        className={cn(
+                          "flex size-3.5 shrink-0 items-center justify-center rounded-full",
+                          isFeatured
+                            ? "bg-white text-[#09090b]"
+                            : "bg-[#111114] text-white",
+                        )}
+                      >
+                        <Check className="size-2.5" strokeWidth={2.75} />
+                      </span>
+                      <span
+                        className={
+                          isFeatured ? "text-white/85" : "text-[#3f3f46]"
+                        }
+                      >
+                        {feature}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Bottom Price + Full-Width CTA */}
+              <div className="relative z-10 mt-9">
+                {typeof tier.priceAmount === "number" && (
+                  <div className="mb-4 flex items-baseline gap-1">
+                    <span
+                      className={cn(
+                        "text-[26px] @md:text-[28px] font-medium leading-none tracking-[-0.03em] tabular-nums",
+                        plusJakartaSans.className,
+                        isFeatured ? "text-white" : "text-[#0b0b0e]",
+                      )}
+                    >
+                      <OrbiqueCountUp
+                        target={tier.priceAmount}
+                        prefix="$"
+                        formatThousands
+                      />
+                    </span>
+                    {tier.period && (
+                      <span
+                        className={cn(
+                          "text-[10px]",
+                          isFeatured ? "text-white/55" : "text-[#71717a]",
+                        )}
+                      >
+                        {tier.period}
+                      </span>
+                    )}
+                  </div>
+                )}
+
+                <a
+                  href="#orbique-connect"
+                  className={cn(
+                    "group flex w-full items-center justify-between rounded-[2px] bg-white pl-4 pr-1.5 py-1.5 text-[10.5px] @md:text-[11px] font-medium tracking-[-0.01em] text-[#09090b] transition-all hover:bg-white/90",
+                    !isFeatured && "border border-black/[0.06]",
+                  )}
+                >
+                  <span>{tier.ctaLabel}</span>
+                  <span className="flex size-6 items-center justify-center rounded-[2px] bg-[#111114] text-white transition-transform duration-200 group-hover:translate-x-0.5">
+                    <ArrowRight className="size-3" strokeWidth={2} />
+                  </span>
+                </a>
+              </div>
+            </article>
+          );
+        })}
       </div>
     </section>
   );
