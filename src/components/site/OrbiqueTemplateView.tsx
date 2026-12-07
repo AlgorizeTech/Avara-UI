@@ -10,7 +10,7 @@ import {
   useTransform,
   type MotionValue,
 } from "motion/react";
-import { ArrowRight, Menu, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Menu, X } from "lucide-react";
 import {
   TemplatePage,
   type TemplatePreviewTab,
@@ -271,6 +271,9 @@ function OrbiqueHeroPreview({
 
       {/* Capabilities Interactive Showcase Section */}
       <OrbiqueCapabilitiesSection />
+
+      {/* Client Testimonials Interactive Switcher Section */}
+      <OrbiqueTestimonialsSection />
     </div>
   );
 }
@@ -442,8 +445,8 @@ const ORBIQUE_ABOUT_GALLERY = [
     alt: "Minimalist studio identity card",
   },
   {
-    src: "https://plus.unsplash.com/premium_photo-1682702597442-7e72e14639f7?auto=format&fit=crop&w=600&q=85",
-    alt: "Studio print and brand collateral",
+    src: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=600&q=85",
+    alt: "Minimalist studio laptop and workspace",
   },
   {
     src: ORBIQUE_IMAGES.cardPhone,
@@ -893,7 +896,7 @@ const ORBIQUE_CASE_STUDIES = [
     description:
       "A stripped-back stationery and unboxing system built with disciplined spacing for global flagship debuts.",
     image:
-      "https://plus.unsplash.com/premium_photo-1682702597442-7e72e14639f7?auto=format&fit=crop&w=1000&q=85",
+      "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1000&q=85",
     alt: "Monolith minimal studio print card mockup",
   },
 ];
@@ -1031,7 +1034,7 @@ const ORBIQUE_CAPABILITIES = [
     leftImage: ORBIQUE_IMAGES.cardHand,
     leftAlt: "Identity systems card mockup",
     rightImage:
-      "https://plus.unsplash.com/premium_photo-1682702597442-7e72e14639f7?auto=format&fit=crop&w=1000&q=85",
+      "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1000&q=85",
     rightAlt: "Minimalist studio identity collateral",
   },
   {
@@ -1271,6 +1274,242 @@ function OrbiqueCapabilitiesSection() {
         aria-hidden
         className="h-20 @md:h-28 w-full bg-gradient-to-b from-[#070709] via-[#070709]/45 via-45% to-white"
       />
+    </section>
+  );
+}
+
+const ORBIQUE_TESTIMONIALS = [
+  {
+    id: "01",
+    author: "Ariful Hasan",
+    quote:
+      "Working with Orbique transformed how customers experience our platform. Their design system gave our entire team speed, consistency, and confidence.",
+    image:
+      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=700&h=750&fit=crop&crop=faces&q=85",
+    alt: "Portrait of Ariful Hasan",
+  },
+  {
+    id: "02",
+    author: "Nadia Rahman",
+    quote:
+      "From early discovery to launch day, every interaction felt sharp and purposeful. Our sign-up conversion rose noticeably within the first two weeks.",
+    image:
+      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=700&h=750&fit=crop&crop=faces&q=85",
+    alt: "Portrait of Nadia Rahman",
+  },
+  {
+    id: "03",
+    author: "Tariq Mahmud",
+    quote:
+      "Orbique bridged brand storytelling and product UI without compromise. They turned a dense technical roadmap into a clean, memorable web flagship.",
+    image:
+      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=700&h=750&fit=crop&crop=faces&q=85",
+    alt: "Portrait of Tariq Mahmud",
+  },
+  {
+    id: "04",
+    author: "Maya Lin",
+    quote:
+      "Their attention to typography, pacing, and responsive craft set a new bar for our studio releases across web and mobile.",
+    image:
+      "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=700&h=750&fit=crop&crop=faces&q=85",
+    alt: "Portrait of Maya Lin",
+  },
+  {
+    id: "05",
+    author: "Ethan Cole",
+    quote:
+      "We needed a partner who could think strategically and ship fast. Orbique delivered a modular foundation our team still scales effortlessly.",
+    image:
+      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=700&h=750&fit=crop&crop=faces&q=85",
+    alt: "Portrait of Ethan Cole",
+  },
+];
+
+function OrbiqueTestimonialsSection() {
+  const [activeIdx, setActiveIdx] = useState(0);
+  const prefersReducedMotion = Boolean(useReducedMotion());
+  const current = ORBIQUE_TESTIMONIALS[activeIdx];
+
+  const handlePrev = () => {
+    setActiveIdx(
+      (prev) =>
+        (prev - 1 + ORBIQUE_TESTIMONIALS.length) % ORBIQUE_TESTIMONIALS.length,
+    );
+  };
+
+  const handleNext = () => {
+    setActiveIdx((prev) => (prev + 1) % ORBIQUE_TESTIMONIALS.length);
+  };
+
+  return (
+    <section
+      id="orbique-journal"
+      aria-label="Client Stories"
+      className="w-full bg-white text-[#0b0b0e] px-5 @sm:px-8 @md:px-10 @lg:px-14 pt-12 @md:pt-16 pb-16 @md:pb-24"
+    >
+      {/* Top Header Row */}
+      <div className="grid grid-cols-1 @lg:grid-cols-12 gap-6 @lg:gap-10 items-start">
+        <div className="@lg:col-span-7">
+          <span className="text-[10.5px] @md:text-[11.5px] font-normal tracking-[0.01em] text-[#71717a]">
+            Client Stories
+          </span>
+        </div>
+
+        <div className="@lg:col-span-5">
+          <h2
+            className={cn(
+              "text-[22px] @sm:text-[26px] @md:text-[30px] font-medium leading-[1.16] tracking-[-0.025em] text-[#0b0b0e]",
+              plusJakartaSans.className,
+            )}
+          >
+            Chosen for Clarity
+            <br />
+            Across Every Stage.
+          </h2>
+        </div>
+      </div>
+
+      {/* Main Testimonial Content Grid */}
+      <div className="mt-14 @md:mt-20 grid grid-cols-1 @lg:grid-cols-12 gap-10 @lg:gap-12 items-end">
+        {/* Left Quote Column */}
+        <div className="@lg:col-span-7 flex flex-col justify-between">
+          {/* Opening Quote Mark + Author Attribution */}
+          <div className="flex items-center justify-between gap-4">
+            <span
+              aria-hidden
+              className={cn(
+                "text-[26px] @md:text-[30px] font-semibold leading-none text-[#0b0b0e]",
+                plusJakartaSans.className,
+              )}
+            >
+              &ldquo;
+            </span>
+            <AnimatePresence mode="wait">
+              <motion.span
+                key={`author-${current.id}`}
+                initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0 }}
+                transition={{ duration: prefersReducedMotion ? 0 : 0.2 }}
+                className="text-[10.5px] @md:text-[11.5px] text-[#71717a]"
+              >
+                &mdash; {current.author}
+              </motion.span>
+            </AnimatePresence>
+          </div>
+
+          {/* Monochrome Avatar Stack + Caption */}
+          <div className="mt-10 @md:mt-14 flex items-center gap-3">
+            <div className="flex items-center">
+              {ORBIQUE_AVATARS.map((avatar, idx) => (
+                <img
+                  key={avatar.src}
+                  src={avatar.src}
+                  alt={avatar.alt}
+                  className={cn(
+                    "size-7 rounded-full object-cover grayscale contrast-125 ring-[1.5px] ring-white",
+                    idx > 0 && "-ml-2",
+                  )}
+                />
+              ))}
+            </div>
+            <p className="text-[10px] leading-[1.35] text-[#71717a]">
+              Trusted by product leaders
+              <br />
+              building standout digital brands.
+            </p>
+          </div>
+
+          {/* Quote Body */}
+          <div className="mt-4 @md:mt-5 min-h-[110px] @md:min-h-[126px]">
+            <AnimatePresence mode="wait">
+              <motion.blockquote
+                key={`quote-${current.id}`}
+                initial={
+                  prefersReducedMotion
+                    ? { opacity: 1 }
+                    : { opacity: 0, y: 6 }
+                }
+                animate={{ opacity: 1, y: 0 }}
+                exit={
+                  prefersReducedMotion
+                    ? { opacity: 0 }
+                    : { opacity: 0, y: -6 }
+                }
+                transition={{
+                  duration: prefersReducedMotion ? 0 : 0.25,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className={cn(
+                  "text-[19px] @sm:text-[22px] @md:text-[25px] font-medium leading-[1.32] tracking-[-0.02em] text-[#0b0b0e]",
+                  plusJakartaSans.className,
+                )}
+              >
+                &ldquo;{current.quote}&rdquo;
+              </motion.blockquote>
+            </AnimatePresence>
+          </div>
+
+          {/* Bottom Index Counter + Prev/Next Controls */}
+          <div className="mt-10 @md:mt-14 flex items-center justify-between">
+            <div className="text-[12px] font-medium tabular-nums tracking-[0.02em]">
+              <span className="text-[#0b0b0e]">{current.id}</span>
+              <span className="text-[#a1a1aa]">
+                /0{ORBIQUE_TESTIMONIALS.length}
+              </span>
+            </div>
+
+            <div className="flex items-center gap-4">
+              <button
+                type="button"
+                onClick={handlePrev}
+                aria-label="Previous testimonial"
+                className="flex size-7 items-center justify-center text-[#0b0b0e]/70 transition-all hover:text-[#0b0b0e] hover:-translate-x-0.5 cursor-pointer"
+              >
+                <ArrowLeft className="size-3.5" strokeWidth={1.75} />
+              </button>
+              <button
+                type="button"
+                onClick={handleNext}
+                aria-label="Next testimonial"
+                className="flex size-7 items-center justify-center text-[#0b0b0e]/70 transition-all hover:text-[#0b0b0e] hover:translate-x-0.5 cursor-pointer"
+              >
+                <ArrowRight className="size-3.5" strokeWidth={1.75} />
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Right Portrait Image */}
+        <div className="@lg:col-span-5 flex @lg:justify-end">
+          <div className="relative w-full max-w-[300px] @lg:max-w-[320px] aspect-[0.95/1] overflow-hidden bg-[#e4e4e7]">
+            <AnimatePresence mode="wait">
+              <motion.img
+                key={`img-${current.id}`}
+                src={current.image}
+                alt={current.alt}
+                initial={
+                  prefersReducedMotion
+                    ? { opacity: 1, scale: 1 }
+                    : { opacity: 0, scale: 0.96 }
+                }
+                animate={{ opacity: 1, scale: 1 }}
+                exit={
+                  prefersReducedMotion
+                    ? { opacity: 0, scale: 1 }
+                    : { opacity: 0, scale: 1.02 }
+                }
+                transition={{
+                  duration: prefersReducedMotion ? 0 : 0.3,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="h-full w-full object-cover object-top"
+              />
+            </AnimatePresence>
+          </div>
+        </div>
+      </div>
     </section>
   );
 }
