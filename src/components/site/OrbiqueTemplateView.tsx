@@ -59,6 +59,9 @@ const ORBIQUE_NAV_COLUMNS = [
   ],
 ];
 
+const ORBIQUE_INNER =
+  "mx-auto w-full @2xl:max-w-[460px] @4xl:max-w-none";
+
 function OrbiqueHeroPreview({
   theme: _theme,
 }: {
@@ -97,7 +100,8 @@ function OrbiqueHeroPreview({
       </div>
 
       {/* Main Content Container */}
-      <div className="relative z-10 mx-auto flex min-h-[580px] @md:min-h-[630px] @lg:min-h-[660px] w-full flex-col justify-between px-5 @sm:px-8 @md:px-10 @lg:px-14 pt-6 @md:pt-8 pb-8 @md:pb-12">
+      <div className="relative z-10 flex min-h-[580px] @md:min-h-[630px] @4xl:min-h-[660px] w-full flex-col px-5 @sm:px-8 @4xl:px-14 pt-6 @md:pt-8 pb-8 @md:pb-12">
+        <div className={cn("flex flex-1 flex-col justify-between", ORBIQUE_INNER)}>
         {/* Top Navigation Bar */}
         <header className="flex items-start justify-between gap-4">
           <a
@@ -110,11 +114,11 @@ function OrbiqueHeroPreview({
             Orbique
           </a>
 
-          <div className="flex items-start gap-6 @lg:gap-12 @xl:gap-14">
+          <div className="flex items-start gap-6 @4xl:gap-12 @5xl:gap-14">
             {/* Desktop 3-column stacked nav */}
             <nav
               aria-label="Primary"
-              className="hidden @md:grid grid-cols-3 gap-x-8 @lg:gap-x-12 text-[11px] leading-[1.65]"
+              className="hidden @4xl:grid grid-cols-3 gap-x-8 @5xl:gap-x-12 text-[11px] leading-[1.65]"
             >
               {ORBIQUE_NAV_COLUMNS.map((col, colIdx) => (
                 <ul key={colIdx} className="space-y-0.5">
@@ -149,7 +153,7 @@ function OrbiqueHeroPreview({
                 onClick={() => setMobileMenuOpen((prev) => !prev)}
                 aria-expanded={mobileMenuOpen}
                 aria-label="Toggle navigation menu"
-                className="flex size-9 items-center justify-center rounded-[3px] border border-white/15 bg-white/5 text-white transition-colors hover:bg-white/10 @md:hidden"
+                className="flex size-9 items-center justify-center rounded-[3px] border border-white/15 bg-white/5 text-white transition-colors hover:bg-white/10 @4xl:hidden"
               >
                 {mobileMenuOpen ? (
                   <X className="size-4" />
@@ -165,7 +169,7 @@ function OrbiqueHeroPreview({
         {mobileMenuOpen && (
           <nav
             aria-label="Mobile navigation"
-            className="@md:hidden mt-4 grid grid-cols-3 gap-4 rounded-[4px] border border-white/10 bg-[#0d0d10]/95 p-4 text-[12px] backdrop-blur-md"
+            className="@4xl:hidden mt-4 grid grid-cols-3 gap-4 rounded-[4px] border border-white/10 bg-[#0d0d10]/95 p-4 text-[12px] backdrop-blur-md"
           >
             {ORBIQUE_NAV_COLUMNS.map((col, colIdx) => (
               <ul key={colIdx} className="space-y-1.5">
@@ -186,7 +190,7 @@ function OrbiqueHeroPreview({
         )}
 
         {/* Bottom Hero Cluster */}
-        <div className="mt-20 @md:mt-28 @lg:mt-36 space-y-6 @md:space-y-7">
+        <div className="mt-20 @md:mt-24 @4xl:mt-36 space-y-6 @md:space-y-7">
           {/* Social Proof & Location Row */}
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3">
@@ -216,12 +220,12 @@ function OrbiqueHeroPreview({
           </div>
 
           {/* Headline + Dual Visual Showcase Cards */}
-          <div className="flex flex-col @lg:flex-row @lg:items-end justify-between gap-8 @lg:gap-10">
+          <div className="flex flex-col @4xl:flex-row @4xl:items-end justify-between gap-8 @4xl:gap-10">
             {/* Left Typography */}
             <div className="max-w-[560px]">
               <h1
                 className={cn(
-                  "text-[30px] @sm:text-[36px] @md:text-[42px] @lg:text-[46px] font-medium leading-[1.08] tracking-[-0.03em] text-white",
+                  "text-[30px] @sm:text-[36px] @4xl:text-[46px] font-medium leading-[1.08] tracking-[-0.03em] text-white",
                   plusJakartaSans.className,
                 )}
               >
@@ -238,7 +242,7 @@ function OrbiqueHeroPreview({
             </div>
 
             {/* Right Two Square/Landscape Preview Cards */}
-            <div className="grid w-full @sm:max-w-[420px] @lg:w-[360px] @xl:w-[400px] shrink-0 grid-cols-2 gap-3">
+            <div className="grid w-full @sm:max-w-[420px] @4xl:w-[360px] @5xl:w-[400px] shrink-0 grid-cols-2 gap-3">
               <div className="group relative aspect-[1.08/1] overflow-hidden rounded-[2px] bg-[#e9e9eb]">
                 <img
                   src={ORBIQUE_IMAGES.cardHand}
@@ -256,6 +260,7 @@ function OrbiqueHeroPreview({
               </div>
             </div>
           </div>
+        </div>
         </div>
       </div>
       </section>
@@ -691,20 +696,21 @@ function OrbiqueAboutSection() {
     <section
       id="orbique-studio"
       aria-label="About Orbique"
-      className="w-full bg-white text-[#0b0b0e] px-5 @sm:px-8 @md:px-10 @lg:px-14 pt-10 @md:pt-14 pb-16 @md:pb-24"
+      className="w-full bg-white text-[#0b0b0e] px-5 @sm:px-8 @4xl:px-14 pt-10 @md:pt-14 pb-16 @md:pb-24"
     >
+      <div className={ORBIQUE_INNER}>
       {/* Top Two-Column Editorial Intro */}
-      <div className="grid grid-cols-1 @lg:grid-cols-12 gap-8 @lg:gap-10">
-        <div className="@lg:col-span-4">
+      <div className="grid grid-cols-1 @4xl:grid-cols-12 gap-8 @4xl:gap-10">
+        <div className="@4xl:col-span-4">
           <span className="text-[11px] @md:text-[12px] font-normal tracking-[0.01em] text-[#71717a]">
             About Orbique
           </span>
         </div>
 
-        <div className="@lg:col-span-8">
+        <div className="@4xl:col-span-8">
           <OrbiqueScrollRevealHeading />
 
-          <div className="mt-8 @md:mt-10 grid grid-cols-1 @sm:grid-cols-2 gap-6 @md:gap-10 text-[10.5px] @md:text-[11.5px] leading-[1.6] text-[#71717a]">
+          <div className="mt-8 @md:mt-10 grid grid-cols-1 @4xl:grid-cols-2 gap-6 @4xl:gap-10 text-[10.5px] @md:text-[11.5px] leading-[1.6] text-[#71717a]">
             <p>
               Every engagement blends identity, interface design, motion, and
               growth into a unified digital foundationâ€”helping modern teams
@@ -722,7 +728,7 @@ function OrbiqueAboutSection() {
       </div>
 
       {/* Bottom 4-Column Alternating Bento Stat Cards */}
-      <div className="mt-12 @md:mt-16 grid grid-cols-1 @sm:grid-cols-2 @lg:grid-cols-4 gap-3.5 @md:gap-4">
+      <div className="mt-12 @md:mt-16 grid grid-cols-1 @4xl:grid-cols-4 gap-3.5 @md:gap-4">
         {/* Card 1: Light â€” 120+ */}
         <article className="flex min-h-[260px] @md:min-h-[275px] flex-col justify-between overflow-hidden bg-[#f4f4f6] p-5 @md:p-6">
           <div className="-mx-5 @md:-mx-6 grid grid-cols-3 gap-2 px-2">
@@ -900,6 +906,7 @@ function OrbiqueAboutSection() {
           </div>
         </article>
       </div>
+      </div>
     </section>
   );
 }
@@ -972,18 +979,18 @@ function OrbiqueCaseStudiesSection() {
       />
 
       {/* Header Row */}
-      <div className="relative z-10 -mt-8 @md:-mt-10 px-5 @sm:px-8 @md:px-10 @lg:px-14">
-        <div className="grid grid-cols-1 @lg:grid-cols-12 gap-6 @lg:gap-10 items-start">
-          <div className="@lg:col-span-5">
+      <div className="relative z-10 -mt-8 @md:-mt-10 px-5 @sm:px-8 @4xl:px-14">
+        <div className={cn("grid grid-cols-1 @4xl:grid-cols-12 gap-6 @4xl:gap-10 items-start", ORBIQUE_INNER)}>
+          <div className="@4xl:col-span-5">
             <span className="text-[10.5px] @md:text-[11.5px] font-normal tracking-[0.01em] text-white/75">
               Selected Client Work
             </span>
           </div>
 
-          <div className="@lg:col-span-7">
+          <div className="@4xl:col-span-7">
             <p
               className={cn(
-                "text-[22px] @sm:text-[26px] @md:text-[31px] @lg:text-[34px] font-medium leading-[1.22] tracking-[-0.025em]",
+                "text-[22px] @sm:text-[26px] @4xl:text-[34px] font-medium leading-[1.22] tracking-[-0.025em]",
                 plusJakartaSans.className,
               )}
             >
@@ -1142,18 +1149,18 @@ function OrbiqueCapabilitiesSection() {
       />
 
       {/* Top Header Row */}
-      <div className="relative z-10 px-5 @sm:px-8 @md:px-10 @lg:px-14 pt-12 @md:pt-16">
-        <div className="grid grid-cols-1 @lg:grid-cols-12 gap-6 @lg:gap-10 items-start">
-          <div className="@lg:col-span-7">
+      <div className="relative z-10 px-5 @sm:px-8 @4xl:px-14 pt-12 @md:pt-16">
+        <div className={cn("grid grid-cols-1 @4xl:grid-cols-12 gap-6 @4xl:gap-10 items-start", ORBIQUE_INNER)}>
+          <div className="@4xl:col-span-7">
             <span className="text-[10.5px] @md:text-[11.5px] font-normal tracking-[0.01em] text-white/75">
               Studio Practice
             </span>
           </div>
 
-          <div className="@lg:col-span-5">
+          <div className="@4xl:col-span-5">
             <h2
               className={cn(
-                "text-[21px] @sm:text-[24px] @md:text-[27px] font-medium leading-[1.18] tracking-[-0.025em] text-white",
+                "text-[21px] @sm:text-[24px] @4xl:text-[27px] font-medium leading-[1.18] tracking-[-0.025em] text-white",
                 plusJakartaSans.className,
               )}
             >
@@ -1200,7 +1207,7 @@ function OrbiqueCapabilitiesSection() {
                 )}
 
                 {/* Left Preview Thumbnail (Zoom-out -> Zoom-in) */}
-                <div className="pointer-events-none absolute left-4 @sm:left-7 @md:left-10 @lg:left-14 top-1/2 z-20 hidden @sm:block w-[92px] @md:w-[155px] @lg:w-[205px] -translate-y-1/2">
+                <div className="pointer-events-none absolute left-4 @4xl:left-14 top-1/2 z-20 hidden @4xl:block w-[175px] @5xl:w-[205px] -translate-y-1/2">
                   <AnimatePresence mode="wait">
                     {isActive && (
                       <motion.div
@@ -1262,7 +1269,7 @@ function OrbiqueCapabilitiesSection() {
                 </button>
 
                 {/* Right Preview Thumbnail (Zoom-out -> Zoom-in) */}
-                <div className="pointer-events-none absolute right-4 @sm:right-7 @md:right-10 @lg:right-14 top-1/2 z-20 hidden @sm:block w-[92px] @md:w-[155px] @lg:w-[205px] -translate-y-1/2">
+                <div className="pointer-events-none absolute right-4 @4xl:right-14 top-1/2 z-20 hidden @4xl:block w-[175px] @5xl:w-[205px] -translate-y-1/2">
                   <AnimatePresence mode="wait">
                     {isActive && (
                       <motion.div
@@ -1388,20 +1395,21 @@ function OrbiqueTestimonialsSection() {
     <section
       id="orbique-journal"
       aria-label="Client Stories"
-      className="w-full bg-white text-[#0b0b0e] px-5 @sm:px-8 @md:px-10 @lg:px-14 pt-12 @md:pt-16 pb-16 @md:pb-24"
+      className="w-full bg-white text-[#0b0b0e] px-5 @sm:px-8 @4xl:px-14 pt-12 @md:pt-16 pb-16 @md:pb-24"
     >
+      <div className={ORBIQUE_INNER}>
       {/* Top Header Row */}
-      <div className="grid grid-cols-1 @lg:grid-cols-12 gap-6 @lg:gap-10 items-start">
-        <div className="@lg:col-span-7">
+      <div className="grid grid-cols-1 @4xl:grid-cols-12 gap-6 @4xl:gap-10 items-start">
+        <div className="@4xl:col-span-7">
           <span className="text-[10.5px] @md:text-[11.5px] font-normal tracking-[0.01em] text-[#71717a]">
             Client Stories
           </span>
         </div>
 
-        <div className="@lg:col-span-5">
+        <div className="@4xl:col-span-5">
           <h2
             className={cn(
-              "text-[22px] @sm:text-[26px] @md:text-[30px] font-medium leading-[1.16] tracking-[-0.025em] text-[#0b0b0e]",
+              "text-[22px] @sm:text-[26px] @4xl:text-[30px] font-medium leading-[1.16] tracking-[-0.025em] text-[#0b0b0e]",
               plusJakartaSans.className,
             )}
           >
@@ -1413,9 +1421,9 @@ function OrbiqueTestimonialsSection() {
       </div>
 
       {/* Main Testimonial Content Grid */}
-      <div className="mt-14 @md:mt-20 grid grid-cols-1 @lg:grid-cols-12 gap-10 @lg:gap-12 items-end">
+      <div className="mt-14 @md:mt-20 grid grid-cols-1 @4xl:grid-cols-12 gap-10 @4xl:gap-12 items-end">
         {/* Left Quote Column */}
-        <div className="@lg:col-span-7 flex flex-col justify-between">
+        <div className="@4xl:col-span-7 flex flex-col justify-between">
           {/* Opening Quote Mark + Author Attribution */}
           <div className="flex items-center justify-between gap-4">
             <span
@@ -1524,8 +1532,8 @@ function OrbiqueTestimonialsSection() {
         </div>
 
         {/* Right Portrait Image */}
-        <div className="@lg:col-span-5 flex @lg:justify-end">
-          <div className="relative w-full max-w-[300px] @lg:max-w-[320px] aspect-[0.95/1] overflow-hidden bg-[#e4e4e7]">
+        <div className="@4xl:col-span-5 flex @4xl:justify-end">
+          <div className="relative w-full max-w-[300px] @4xl:max-w-[320px] aspect-[0.95/1] overflow-hidden bg-[#e4e4e7]">
             <AnimatePresence mode="wait">
               <motion.img
                 key={`img-${current.id}`}
@@ -1551,6 +1559,7 @@ function OrbiqueTestimonialsSection() {
             </AnimatePresence>
           </div>
         </div>
+      </div>
       </div>
     </section>
   );
@@ -1626,20 +1635,21 @@ function OrbiqueEngagementSection() {
     <section
       id="orbique-connect"
       aria-label="Engagement Tiers"
-      className="w-full bg-white text-[#0b0b0e] px-5 @sm:px-8 @md:px-10 @lg:px-14 pt-12 @md:pt-16 pb-8 @md:pb-12"
+      className="w-full bg-white text-[#0b0b0e] px-5 @sm:px-8 @4xl:px-14 pt-12 @md:pt-16 pb-8 @md:pb-12"
     >
+      <div className={ORBIQUE_INNER}>
       {/* Top Header Row */}
-      <div className="grid grid-cols-1 @lg:grid-cols-12 gap-6 @lg:gap-10 items-start">
-        <div className="@lg:col-span-7">
+      <div className="grid grid-cols-1 @4xl:grid-cols-12 gap-6 @4xl:gap-10 items-start">
+        <div className="@4xl:col-span-7">
           <span className="text-[10.5px] @md:text-[11.5px] font-normal tracking-[0.01em] text-[#71717a]">
             Engagement Tiers
           </span>
         </div>
 
-        <div className="@lg:col-span-5">
+        <div className="@4xl:col-span-5">
           <h2
             className={cn(
-              "text-[22px] @sm:text-[26px] @md:text-[30px] font-medium leading-[1.16] tracking-[-0.025em] text-[#0b0b0e]",
+              "text-[22px] @sm:text-[26px] @4xl:text-[30px] font-medium leading-[1.16] tracking-[-0.025em] text-[#0b0b0e]",
               plusJakartaSans.className,
             )}
           >
@@ -1653,7 +1663,7 @@ function OrbiqueEngagementSection() {
       </div>
 
       {/* 3-Column Engagement Tiers */}
-      <div className="mt-12 @md:mt-16 grid grid-cols-1 @lg:grid-cols-3 gap-4 @md:gap-5 items-stretch">
+      <div className="mt-12 @md:mt-16 grid grid-cols-1 @4xl:grid-cols-3 gap-4 @md:gap-5 items-stretch">
         {ORBIQUE_ENGAGEMENT_TIERS.map((tier) => {
           const isFeatured = Boolean(tier.featured);
 
@@ -1787,6 +1797,7 @@ function OrbiqueEngagementSection() {
           );
         })}
       </div>
+      </div>
     </section>
   );
 }
@@ -1860,10 +1871,11 @@ function OrbiqueFooter() {
       </div>
 
       {/* Main Footer Content */}
-      <div className="relative z-10 -mt-8 @md:-mt-10 px-5 @sm:px-8 @md:px-10 @lg:px-14 pb-8 @md:pb-10">
+      <div className="relative z-10 -mt-8 @md:-mt-10 px-5 @sm:px-8 @4xl:px-14 pb-8 @md:pb-10">
+        <div className={ORBIQUE_INNER}>
         {/* Top Row: 3 Nav Columns + Get in Touch */}
-        <div className="flex flex-col @lg:flex-row @lg:items-start justify-between gap-12 @lg:gap-10">
-          <div className="grid grid-cols-2 @sm:grid-cols-3 gap-x-10 @md:gap-x-16 gap-y-8">
+        <div className="flex flex-col @4xl:flex-row @4xl:items-start justify-between gap-12 @4xl:gap-10">
+          <div className="grid grid-cols-2 @sm:grid-cols-3 gap-x-10 @4xl:gap-x-16 gap-y-8">
             {ORBIQUE_FOOTER_COLUMNS.map((col) => (
               <div key={col.heading}>
                 <p className="mb-3 text-[9.5px] font-normal tracking-[0.01em] text-white/40">
@@ -1885,14 +1897,14 @@ function OrbiqueFooter() {
             ))}
           </div>
 
-          <div className="@lg:text-left">
+          <div className="@4xl:text-left">
             <p className="mb-2 text-[9.5px] font-normal tracking-[0.01em] text-white/40">
               Start a Conversation
             </p>
             <a
               href="mailto:contact@orbique.com"
               className={cn(
-                "inline-block text-[22px] @sm:text-[26px] @md:text-[32px] @lg:text-[34px] font-medium tracking-[-0.03em] text-white underline underline-offset-[5px] decoration-1 transition-opacity hover:opacity-80",
+                "inline-block text-[22px] @sm:text-[26px] @4xl:text-[34px] font-medium tracking-[-0.03em] text-white underline underline-offset-[5px] decoration-1 transition-opacity hover:opacity-80",
                 plusJakartaSans.className,
               )}
             >
@@ -1902,18 +1914,18 @@ function OrbiqueFooter() {
         </div>
 
         {/* Middle Info Row: Hours / Address / Direct Contact */}
-        <div className="mt-16 @md:mt-24 grid grid-cols-1 @sm:grid-cols-3 gap-6 text-[10px] leading-[1.6] text-white/75">
+        <div className="mt-16 @md:mt-24 grid grid-cols-1 @4xl:grid-cols-3 gap-6 text-[10px] leading-[1.6] text-white/75">
           <div>
             <p>Sunday - Thursday</p>
             <p>10:00AM - 19:00PM</p>
           </div>
 
-          <div className="@sm:text-center">
+          <div className="@4xl:text-center">
             <p>Shoreditch Creative Quarter,</p>
             <p>88 Redchurch St, London</p>
           </div>
 
-          <div className="@sm:text-right">
+          <div className="@4xl:text-right">
             <p>
               <a
                 href="mailto:team@orbique.com"
@@ -1954,6 +1966,7 @@ function OrbiqueFooter() {
               </a>
             </div>
           </div>
+        </div>
         </div>
       </div>
     </footer>
