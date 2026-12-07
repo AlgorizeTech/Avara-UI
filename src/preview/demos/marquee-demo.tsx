@@ -5,23 +5,29 @@ import {
   MarqueeLogo,
   MarqueeQuote,
 } from "@/components/custom/blocks/MarqueeBlock";
-import { VerticalTabs } from "@/components/custom/blocks/VerticalTabs";
 
-const svg = (d: React.ReactNode) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-    {d}
-  </svg>
-);
+const sponsors = [
+  { title: "AI Interview", image: "https://res.cloudinary.com/dw8lendk0/image/upload/v1775746179/upload/vvupd-removebg-preview-1775746179435.webp" },
+  { title: "ChatBot", image: "https://res.cloudinary.com/dw8lendk0/image/upload/v1775746025/upload/screenshot_5-removebg-preview-1775746024681.webp" },
+  { title: "TrackCer", image: "https://res.cloudinary.com/dw8lendk0/image/upload/v1775729872/upload/6_tracker-removebg-preview-1775729872125.webp" },
+  { title: "Neo Digital", image: "https://res.cloudinary.com/dw8lendk0/image/upload/v1775746354/upload/5_neo_digital-removebg-preview-1775746354264.webp" },
+  { title: "PreHospitalHalo", image: "https://res.cloudinary.com/dygyhxplr/image/upload/v1771304264/upload/logo-new.png" },
+  { title: "Manhattan Suites", image: "https://res.cloudinary.com/dygyhxplr/image/upload/v1763025820/upload/manhattan.png" },
+  { title: "Gamehunt", image: "https://res.cloudinary.com/dygyhxplr/image/upload/v1771175425/upload/1%2520transparent%2520bg.png" },
+  { title: "TELE DOCTOR", image: "https://res.cloudinary.com/dygyhxplr/image/upload/v1771074014/upload/teledoc.png" },
+  { title: "Fevafit", image: "https://res.cloudinary.com/dygyhxplr/image/upload/v1771074043/upload/fevafit.png" },
+  { title: "Lawtio", image: "https://res.cloudinary.com/dygyhxplr/image/upload/v1771074056/upload/lawtio.png" },
+];
 
-const brands = [
-  { name: "Lumen", mark: svg(<><circle cx="12" cy="12" r="4" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3" /></>) },
-  { name: "Northwind", mark: svg(<path d="M4 19 12 4l8 15-8-4z" />) },
-  { name: "Orbital", mark: svg(<><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(-30 12 12)" /><circle cx="12" cy="12" r="2" /></>) },
-  { name: "Fable", mark: svg(<path d="M5 6h14M5 12h9M5 18h12" />) },
-  { name: "Kite", mark: svg(<path d="M12 3l7 9-7 9-7-9z" />) },
-  { name: "Pulse", mark: svg(<path d="M3 12h4l3-7 4 14 3-7h4" />) },
-  { name: "Mosaic", mark: svg(<><rect x="4" y="4" width="7" height="7" rx="2" /><rect x="13" y="4" width="7" height="7" rx="2" /><rect x="4" y="13" width="7" height="7" rx="2" /><rect x="13" y="13" width="7" height="7" rx="2" /></>) },
-  { name: "Halo", mark: svg(<><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="4" /></>) },
+const tech = [
+  { name: "HTML", src: "https://avaraui.com/assets/tech-icons/HTML.png" },
+  { name: "CSS", src: "https://avaraui.com/assets/tech-icons/css.png" },
+  { name: "JavaScript", src: "https://avaraui.com/assets/tech-icons/JavaScript.png" },
+  { name: "TypeScript", src: "https://avaraui.com/assets/tech-icons/TypeScript.png" },
+  { name: "React", src: "https://avaraui.com/assets/tech-icons/react.png" },
+  { name: "Next.js", src: "https://avaraui.com/assets/tech-icons/nextjs.png" },
+  { name: "Tailwind", src: "https://avaraui.com/assets/tech-icons/tailwind.png" },
+  { name: "shadcn/ui", src: "https://avaraui.com/assets/tech-icons/shadcn-avatar.jpg" },
 ];
 
 const quotes = [
@@ -44,28 +50,31 @@ const images = [
 export default function MarqueeDemo({
   example = "logos",
 }: {
-  example?: "logos" | "tabs" | "quotes" | "images";
+  example?: "logos" | "tech" | "quotes" | "images";
 }) {
   return (
     <div className="w-full">
       <div className="w-full p-4 sm:p-6 md:p-8">
         {example === "logos" && (
-          <MarqueeBlock speed="slow" gap="0.75rem" fade pauseOnHover focusOnHover className="py-5">
-            {brands.map((b) => (
-              <MarqueeLogo key={b.name} name={b.name} mark={b.mark} />
+          <MarqueeBlock speed="slow" gap="3rem" fade pauseOnHover className="py-2">
+            {sponsors.map((s) => (
+              <img
+          key={s.title}
+          src={s.image}
+          alt={s.title}
+          data-marquee-item
+          className="h-7 w-auto max-w-32 shrink-0 object-contain opacity-50 brightness-0 transition-[filter,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:opacity-100 hover:brightness-100 hover:invert-0 dark:invert sm:h-9 sm:max-w-40"
+        />
             ))}
           </MarqueeBlock>
         )}
 
-        {example === "tabs" && (
-          <VerticalTabs
-            variant="pill"
-            tabs={[
-              { id: "all", label: "Everyone", content: <MarqueeBlock speed="slow" gap="0.75rem" fade pauseOnHover className="py-5">{brands.map((b) => <MarqueeLogo key={b.name} name={b.name} mark={b.mark} />)}</MarqueeBlock> },
-              { id: "design", label: "Design", content: <MarqueeBlock direction="right" speed="slow" gap="0.75rem" fade pauseOnHover className="py-5">{brands.slice(0, 4).map((b) => <MarqueeLogo key={b.name} name={b.name} mark={b.mark} />)}</MarqueeBlock> },
-              { id: "eng", label: "Engineering", content: <MarqueeBlock speed="slow" gap="0.75rem" fade pauseOnHover className="py-5">{brands.slice(4).map((b) => <MarqueeLogo key={b.name} name={b.name} mark={b.mark} />)}</MarqueeBlock> },
-            ]}
-          />
+        {example === "tech" && (
+          <MarqueeBlock direction="right" speed="slow" gap="0.75rem" fade pauseOnHover className="py-5">
+            {tech.map((t) => (
+              <MarqueeLogo key={t.name} name={t.name} mark={<img src={t.src} alt="" />} />
+            ))}
+          </MarqueeBlock>
         )}
 
         {example === "quotes" && (

@@ -58,11 +58,14 @@ export function MarqueeLogo({
     <div
       data-marquee-item
       className={cn(
-        "flex shrink-0 items-center gap-2 rounded-full bg-card py-2 pl-2.5 pr-4 text-sm font-medium text-muted-foreground shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-foreground sm:gap-2.5 sm:py-2.5 sm:pl-3 sm:pr-5 sm:text-base",
+        "flex shrink-0 items-center gap-2 rounded-full bg-card text-sm font-medium text-muted-foreground shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-foreground sm:gap-2.5 sm:text-base",
+        "py-2 pl-2.5 pr-4 sm:py-2.5 sm:pl-3 sm:pr-5",
         className,
       )}
     >
-      <span className="flex size-6 items-center justify-center text-foreground sm:size-7 [&>svg]:size-full">
+      <span
+        className="flex h-6 min-w-6 items-center justify-center text-foreground sm:h-7 [&>img]:h-full [&>img]:w-auto [&>img]:max-w-28 [&>img]:object-contain [&>svg]:size-full"
+      >
         {mark}
       </span>
       {name}
@@ -289,7 +292,9 @@ export const MarqueeBlock = forwardRef<HTMLDivElement, MarqueeProps>(
           [data-marquee-item] {
             transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s cubic-bezier(0.22, 1, 0.36, 1), color 0.5s cubic-bezier(0.22, 1, 0.36, 1);
           }
-          ${focusOnHover ? `.marquee-container-${uniqueId}:hover [data-marquee-item]:not(:hover) { opacity: 0.4; filter: blur(1.5px); }` : ""}
+          /* Filter goes through :where (zero specificity) so an item's own filter utility, a grayscale logo for instance, keeps working; --tw-blur lets Tailwind's filter stack add the blur to it. */
+          ${focusOnHover ? `.marquee-container-${uniqueId}:hover [data-marquee-item]:not(:hover) { opacity: 0.4; }
+          :where(.marquee-container-${uniqueId}:hover [data-marquee-item]:not(:hover)) { filter: blur(1.5px); --tw-blur: blur(1.5px); }` : ""}
         `}</style>
 
         {/* Track 1 */}

@@ -197,7 +197,7 @@ const rawNavigation: NavigationItem[] = [
       { label: "Date Range Picker", slug: "date-range-picker", badge: "Updated", updatedOn: "2026-12-07" },
       {
         label: "Designs Toolkit",
-        slug: "designs-toolkit",
+        slug: "designs-toolkit", badge: "Updated", updatedOn: "2026-12-07",
         keywords: [
           "toolkit",
           "pinned cards",
@@ -212,11 +212,11 @@ const rawNavigation: NavigationItem[] = [
       },
       { label: "Dialog", slug: "dialog", badge: "Updated", updatedOn: "2026-12-05" },
       { label: "Dock", slug: "dock", badge: "Updated", updatedOn: "2026-12-05" },
-      { label: "Draggable Card List", slug: "draggable-card-list" },
+      { label: "Draggable Card List", slug: "draggable-card-list", badge: "Updated", updatedOn: "2026-12-07" },
       { label: "Drawer", slug: "drawer", badge: "Updated", updatedOn: "2026-12-05" },
       {
         label: "Falling Tags",
-        slug: "falling-tags",
+        slug: "falling-tags", badge: "Updated", updatedOn: "2026-12-07",
         keywords: [
           "falling tags",
           "physics",
@@ -230,9 +230,9 @@ const rawNavigation: NavigationItem[] = [
           "drag",
         ],
       },
-      { label: "File Upload", slug: "file-upload" },
+      { label: "File Upload", slug: "file-upload", badge: "Updated", updatedOn: "2026-12-07" },
       { label: "Fleet Tracker", slug: "fleet-tracker", badge: "Updated", updatedOn: "2026-12-07" },
-      { label: "Floating ContactButton", slug: "floating-contact-button" },
+      { label: "Floating ContactButton", slug: "floating-contact-button", badge: "Updated", updatedOn: "2026-12-07" },
       { label: "Flow Gallery", slug: "flow-gallery" },
       { label: "Flowchart", slug: "flowchart", badge: "Updated", updatedOn: "2026-12-07" },
       { label: "Folder", slug: "folder" },
@@ -277,7 +277,7 @@ const rawNavigation: NavigationItem[] = [
         keywords: ["mailbox", "mail", "mails", "email", "emails", "e-mail", "inbox", "webmail", "gmail", "outlook", "messages", "message list", "compose", "reply", "folders", "labels", "starred", "archive", "trash", "email client", "mail client", "email dashboard", "support inbox"],
       },
       { label: "Map", slug: "map", badge: "New", addedOn: "2026-12-07", keywords: ["map", "maps", "store", "locator", "property", "route", "dispatch", "coverage", "heat", "incident", "maplibre"] },
-      { label: "Marquee", slug: "marquee" },
+      { label: "Marquee", slug: "marquee", badge: "Updated", updatedOn: "2026-12-07" },
       { label: "Masonry Grid", slug: "masonry-grid", badge: "Updated", updatedOn: "2026-12-06" },
       { label: "Memories Card", slug: "memories-card", badge: "Updated", updatedOn: "2026-12-07" },
       { label: "Menubar", slug: "menubar", badge: "Updated", updatedOn: "2026-12-07" },
