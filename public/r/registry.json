@@ -3655,12 +3655,10 @@
         "actions",
         "communication"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
-        "https://avaraui.com/r/button.json",
-        "https://avaraui.com/r/modal.json",
+        "https://avaraui.com/r/dialog.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
@@ -3673,6 +3671,11 @@
           "path": "src/lib/accent.ts",
           "type": "registry:component",
           "target": "lib/accent.ts"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
       "docs": "Named exports: LivePulsePill, SoundWaveBars, DEFAULT_LIVE_PARTICIPANTS. Features light/dark theme adaptability, active speaker indicators, participant counts, and centered popup modal dialog."

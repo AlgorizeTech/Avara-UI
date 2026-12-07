@@ -650,7 +650,9 @@
     "cheat-sheet": "Kbd — Cheat sheet"
   },
   "live-pulse-pill": {
-    "live-pulse-pill": "Live Pulse Pill"
+    "default": "Live Pulse Pill — Default",
+    "pulse": "Live Pulse Pill — Pulse",
+    "solid": "Live Pulse Pill — Solid"
   },
   "loader": {
     "spinner": "Loader — Spinner",

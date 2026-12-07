@@ -1,12 +1,12 @@
 ---
 title: "Shadcn Masonry Grid"
-description: "Shadcn Masonry Grid. A filterable photo and note wall with a sliding category pill and blur-in tiles, plus the bare `MasonryGrid` layout for your own tiles."
+description: "A photo and note wall with blur-in tiles and hover captions, plus the bare `MasonryGrid` layout for your own tiles. Shadcn/ui with GSAP and Motion builds."
 url: https://avaraui.com/docs/nextjs/masonry-grid
 ---
 
 # Shadcn Masonry Grid
 
-A filterable photo and note wall with a sliding category pill and blur-in tiles, plus the bare `MasonryGrid` layout for your own tiles.
+A photo and note wall with blur-in tiles and hover captions, plus the bare `MasonryGrid` layout for your own tiles.
 
 ## Installation
 
@@ -29,25 +29,25 @@ Or the Motion build (same props, same file — install one):
 npx shadcn@latest add https://avaraui.com/r/masonry-grid-motion.json
 ```
 
-## Filterable gallery
+## Gallery
 
 Photo tiles reserve their space from `ratio`, so nothing shifts while images load. Hover a photo for its caption.
 
-- `items` are `MasonryItem`s: an `image` makes a photo tile, a `body` makes a note tile. The filter is built from their `category` values.
+- `items` are `MasonryItem`s: an `image` makes a photo tile, a `body` makes a note tile. A `category` shows as a label on note tiles.
 
 ```tsx
 import { MasonryGallery, type MasonryItem } from "@/components/custom/blocks/MasonryGridBlock";
 
 const items: MasonryItem[] = [
-  { id: "1", category: "Water", title: "Alpine lake", subtitle: "Dolomites, Italy", ratio: 0.8, image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790145141/photo-1448375240586-882707db888b-1790145143491.jpg" },
+  { id: "1", category: "Water", title: "Alpine lake", subtitle: "Dolomites, Italy", ratio: 1, image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790145141/photo-1448375240586-882707db888b-1790145143491.jpg" },
   { id: "2", category: "Mountains", title: "First light on the ridge", subtitle: "Patagonia, Chile", ratio: 1.25, image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790145141/photo-1464822759023-fed622ff2c3b-1790145143491.jpg" },
   { id: "3", category: "Forest", title: "Why we walk in the mist", subtitle: "Field notes", body: "Fog flattens a forest into layers. Slow down and the distance starts to read like depth.", href: "#" },
   { id: "4", category: "Water", title: "Emerald stream", subtitle: "Banff, Canada", ratio: 1, image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146210/photo-1506744038136-46273834b3fb-1790146212208.jpg" },
-  { id: "5", category: "Forest", title: "Misty forest", subtitle: "Oregon, USA", ratio: 0.75, image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg" },
+  { id: "5", category: "Forest", title: "Misty forest", subtitle: "Oregon, USA", ratio: 0.95, image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg" },
   { id: "6", category: "Mountains", title: "River valley", subtitle: "Alberta, Canada", ratio: 1.5, image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790145140/photo-1426604966848-d7adac402bff-1790145143490.jpg" },
   { id: "7", category: "Water", title: "Reading a river", subtitle: "Field notes", body: "Where the surface goes glassy, the channel is deep. Where it ripples, the bed is close.", href: "#" },
   { id: "8", category: "Forest", title: "Autumn path", subtitle: "Vermont, USA", ratio: 1, image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146211/photo-1441974231531-c6227db76b6e-1790146212212.jpg" },
-  { id: "9", category: "Water", title: "Waterfall", subtitle: "Iceland", ratio: 0.8, image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146209/photo-1469474968028-56623f02e42e-1790146212205.jpg" },
+  { id: "9", category: "Water", title: "Waterfall", subtitle: "Iceland", ratio: 1, image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146209/photo-1469474968028-56623f02e42e-1790146212205.jpg" },
   { id: "10", category: "Mountains", title: "Packing for altitude", subtitle: "Field notes", body: "Layers, a spare battery and one more snack than you think you need.", href: "#" },
   { id: "11", category: "Water", title: "Beach at sunset", subtitle: "Algarve, Portugal", ratio: 1.25, image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146210/photo-1507525428034-b723cf961d3e-1790146212208.jpg" },
 ];
@@ -59,21 +59,19 @@ export default function Gallery() {
 
 ## Compact wall
 
-No filter, tighter gaps, four columns on wide screens.
-
-- Set `filterable={false}` to drop the filter row.
+Tighter gaps, four columns on wide screens and a quicker stagger.
 
 ```tsx
 import { MasonryGallery, type MasonryItem } from "@/components/custom/blocks/MasonryGridBlock";
 
 const items: MasonryItem[] = [
-  { id: "1", title: "Alpine lake", subtitle: "Dolomites, Italy", ratio: 0.8, image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790145141/photo-1448375240586-882707db888b-1790145143491.jpg" },
+  { id: "1", title: "Alpine lake", subtitle: "Dolomites, Italy", ratio: 1, image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790145141/photo-1448375240586-882707db888b-1790145143491.jpg" },
   { id: "2", title: "First light on the ridge", subtitle: "Patagonia, Chile", ratio: 1.25, image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790145141/photo-1464822759023-fed622ff2c3b-1790145143491.jpg" },
   { id: "3", title: "Emerald stream", subtitle: "Banff, Canada", ratio: 1, image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146210/photo-1506744038136-46273834b3fb-1790146212208.jpg" },
-  { id: "4", title: "Misty forest", subtitle: "Oregon, USA", ratio: 0.75, image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg" },
+  { id: "4", title: "Misty forest", subtitle: "Oregon, USA", ratio: 0.95, image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg" },
   { id: "5", title: "River valley", subtitle: "Alberta, Canada", ratio: 1.5, image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790145140/photo-1426604966848-d7adac402bff-1790145143490.jpg" },
   { id: "6", title: "Autumn path", subtitle: "Vermont, USA", ratio: 1, image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146211/photo-1441974231531-c6227db76b6e-1790146212212.jpg" },
-  { id: "7", title: "Waterfall", subtitle: "Iceland", ratio: 0.8, image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146209/photo-1469474968028-56623f02e42e-1790146212205.jpg" },
+  { id: "7", title: "Waterfall", subtitle: "Iceland", ratio: 1, image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146209/photo-1469474968028-56623f02e42e-1790146212205.jpg" },
   { id: "8", title: "Beach at sunset", subtitle: "Algarve, Portugal", ratio: 1.25, image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146210/photo-1507525428034-b723cf961d3e-1790146212208.jpg" },
 ];
 
@@ -81,7 +79,6 @@ export default function CompactWall() {
   return (
     <MasonryGallery
       items={items}
-      filterable={false}
       columnsClassName="columns-2 md:columns-3 lg:columns-4"
       gapClassName="gap-2 sm:gap-3"
       staggerDelay={0.03}
@@ -126,17 +123,17 @@ export default function Testimonials() {
 
 ## About Shadcn Masonry Grid
 
-**What it is.** `MasonryGallery` is a filterable wall of photo and note tiles. Under it, `MasonryGrid` is the plain layout that flows any tile you render, and `MasonryFilter` and `MasonryTile` are exported on their own.
+**What it is.** `MasonryGallery` is a wall of photo and note tiles. Under it, `MasonryGrid` is the plain layout that flows any tile you render, and `MasonryTile` is exported on its own.
 
-**How it is built.** Native CSS columns (`columns-*`, `break-inside-avoid`) do the balancing, so nothing is measured. Tiles are borderless `bg-card` surfaces lit by shadow, photos reserve their space from `ratio`, and the category filter is one pill that slides to the active option with a fainter one following the pointer. Switching category blurs the wall out, then the new tiles blur in one by one. Icons come from `ui-animated-icons` and motion honours `prefers-reduced-motion`. The GSAP build (`masonry-grid`) and Motion build (`masonry-grid-motion`) install to the same file.
+**How it is built.** Native CSS columns (`columns-*`, `break-inside-avoid`) do the balancing, so nothing is measured. Tiles are borderless `bg-card` surfaces lit by shadow, photos reserve their space from `ratio`, and captions blur in on hover. Tiles blur in one by one when the grid scrolls into view. Icons come from `ui-animated-icons` and motion honours `prefers-reduced-motion`. The GSAP build (`masonry-grid`) and Motion build (`masonry-grid-motion`) install to the same file.
 
-**When to use it.** Photo walls, portfolios, inspiration boards and mixed card feeds of uneven height. Keep three or four columns on wide screens and two on phones, since small photos with a caption read better than one huge column.
+**When to use it.** Photo walls, portfolios, inspiration boards and mixed card feeds of uneven height. Keep three or four columns on wide screens and two on phones.
 
 ## For AI agents
 
 **When to use**
 
-- Uneven-height photo, note or testimonial walls, with or without a category filter
+- Uneven-height photo, note or testimonial walls
 
 **When not to use**
 
@@ -144,8 +141,8 @@ export default function Testimonials() {
 
 **Agent notes**
 
-- Named exports from `@/components/custom/blocks/MasonryGridBlock`: `MasonryGallery`, `MasonryGrid`, `MasonryFilter`, `MasonryTile` and the `MasonryItem` type. Install `masonry-grid` (GSAP) or `masonry-grid-motion` (Motion), not both.
-- Give photo items a `ratio` (width / height) and every item a unique `id`. Ask the user whether they want the filter (`filterable`) before adding it.
+- Named exports from `@/components/custom/blocks/MasonryGridBlock`: `MasonryGallery`, `MasonryGrid`, `MasonryTile` and the `MasonryItem` type. Install `masonry-grid` (GSAP) or `masonry-grid-motion` (Motion), not both.
+- Give photo items a `ratio` (width / height) and every item a unique `id`.
 - `gapClassName` must be a plain `gap-N`. Tiles read down each column, not across.
 
 ## Props Reference
@@ -155,10 +152,6 @@ export default function Testimonials() {
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `items` | `MasonryItem[]` | Required | Tiles to show. A tile with `image` is a photo (give it `ratio`), one without is a note (`title`, `body`). Each needs a unique `id`. |
-| `categories` | `string[]` | `from items` | Order and names of the filter options, after the All option. |
-| `allLabel` | `string` | `"All"` | Label of the option that shows everything. |
-| `defaultCategory` | `string` | `All` | Category selected on first render. |
-| `filterable` | `boolean` | `true` | Set `false` to hide the filter row. |
 | `renderItem` | `(item, index) => ReactNode` | `MasonryTile` | Replace the default tile. |
 | `imageComponent / linkComponent` | `ElementType` | `"img" / "a"` | Swap in your framework's image or link, such as `next/image`. |
 
@@ -185,10 +178,6 @@ export default function Testimonials() {
 ## How do I set the number of columns in MasonryGrid?
 
 Pass Tailwind `columns-*` utilities, one per breakpoint, to `columnsClassName`, for example `"columns-2 lg:columns-4"`. It is a class string, not a number, so every breakpoint is yours to set. The default is `"columns-1 sm:columns-2 md:columns-3 lg:columns-4"`.
-
-## How does the category filter work in MasonryGallery?
-
-It builds one option per distinct `category` in `items`, after an All option (`allLabel`). Pick the order with `categories`, the starting option with `defaultCategory`, or hide the row with `filterable={false}`. Arrow keys move between options, and the tile area is a `role="tabpanel"`.
 
 ## Why do tiles read down each column instead of across?
 

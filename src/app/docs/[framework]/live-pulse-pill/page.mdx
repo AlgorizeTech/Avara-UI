@@ -8,7 +8,7 @@ import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 
 # Shadcn Live Pulse Pill
 
-An interactive live presence pill (`LivePulsePill`) with an animated soundwave badge, overlapping avatar stack and a participant roster modal.
+An interactive live presence pill (`LivePulsePill`) with an animated soundwave badge, overlapping avatar stack and a participant roster dialog that grows out of the pill.
 
 export const usageDefault = `"use client";
 
@@ -82,6 +82,9 @@ export default function LivePulsePillDemo() {
   );
 }`;
 
+export const usagePulse = usageDefault.replace('variant="default"', 'variant="pulse"');
+export const usageSolid = usageDefault.replace('variant="default"', 'variant="solid"');
+
 <ExampleShowcase
   minHeight={240}
   headingLevel={2}
@@ -92,33 +95,41 @@ export default function LivePulsePillDemo() {
   installation={<Installation name="live-pulse-pill" usage="below" />}
   examples={[
     {
-      title: "Live Pulse Pill",
-      description:
-        "Interactive presence pill with pulsating soundwave icon, overlapping avatar stack, and centered session participant modal.",
+      title: "Default",
+      description: "A white pill with a soundwave chip, overlapping faces and a +N disc. Click it and the roster grows out of the pill.",
       propNotes: [
-        {
-          prop: "variant",
-          value: '"default"',
-          effect: "renders the live pulse pill with expanding ambient soundwave waves and avatar stack.",
-        },
-        {
-          prop: "participants",
-          value: "PARTICIPANTS",
-          effect: "array of active session participants shown in the pill and modal grid.",
-        },
+        { prop: "participants", value: "PARTICIPANTS", effect: "the people shown in the pill and the roster." },
       ],
       props: { variant: "default" },
+      ground: "stone",
       usage: usageDefault,
+      code: extractCode("src/components/custom/blocks/LivePulsePillBlock.tsx"),
+    },
+    {
+      title: "Pulse",
+      description: "The same pill with a soft ring that breathes outward to say the session is live.",
+      propNotes: [{ prop: "variant", value: '"pulse"', effect: "adds the low-opacity ring." }],
+      props: { variant: "pulse" },
+      ground: "stone",
+      usage: usagePulse,
+      code: extractCode("src/components/custom/blocks/LivePulsePillBlock.tsx"),
+    },
+    {
+      title: "Solid",
+      description: "Monochrome: white in light mode, dark in dark mode, with an inverted chip and a +N with chevron.",
+      propNotes: [{ prop: "variant", value: '"solid"', effect: "uses the foreground colour for the chip instead of the theme colour." }],
+      props: { variant: "solid" },
+      ground: "stone",
+      usage: usageSolid,
       code: extractCode("src/components/custom/blocks/LivePulsePillBlock.tsx"),
     },
   ]}
 />
-
 ## About Shadcn Live Pulse Pill
 
-**What it is.** `LivePulsePill` is a badge for an active call, stream or huddle: a soundwave icon, up to four overlapping avatars and a `+N` counter. Clicking it opens a roster modal with a join button. The speaker highlight is a simulation, not live audio.
+**What it is.** `LivePulsePill` is a badge for an active call, stream or huddle: a soundwave icon, up to four overlapping avatars and a `+N` counter. Clicking it opens a roster dialog with a join button. The speaker highlight is a simulation, not live audio.
 
-**How it is built.** Driven by `participants: LiveParticipant[]`. The pill rings and badge use the `--primary` token, or the `themeColor` you pass. The roster opens in the <DocLink to="modal">Modal</DocLink> block, and its join button is the <DocLink to="button">Button</DocLink> block.
+**How it is built.** Driven by `participants: LiveParticipant[]`. The pill rings and badge use the `--primary` token, or the `themeColor` you pass. The roster is the <DocLink to="dialog">Dialog</DocLink> block with the pill as its trigger, so it opens by growing out of the pill and closes by shrinking back into it. Animation is Web Animations API and CSS keyframes, honouring `prefers-reduced-motion`.
 
 **When to use it.** Use `LivePulsePill` in collaboration headers, audio spaces or live stream navbars. For a static avatar group without a live session modal, use <DocLink to="avatar-stack">Avatar Stack</DocLink>.
 
@@ -139,7 +150,7 @@ export default function LivePulsePillDemo() {
 - Named exports from `@/components/custom/blocks/LivePulsePillBlock`: `LivePulsePill` and the `LiveParticipant` type (`id`, `name`, `avatar`, optional `isSpeaking`).
 - `isSpeaking` only sets which participant is highlighted first. The highlight then moves to the next participant every 3 seconds, and clicking an avatar in the modal selects it. Real speaker state is not wired in.
 - `onJoin` fires about 1.9 seconds after the Join click, once a built-in spinner and "Joined" state have played. The pill then adds a "You" avatar and shows `+5`.
-- `variant` is accepted but does not change the rendering.
+- `variant` is `default`, `pulse` (soft breathing ring) or `solid` (white in light mode, dark in dark mode). Ask the user which look they want.
 - Pass `open` with `onOpenChange` to control the modal, and `isJoined` to control the joined state.
 
 </AgentBrief>
@@ -162,13 +173,13 @@ export default function LivePulsePillDemo() {
           <code>variant</code>
         </td>
         <td>
-          <code>"default" | "pulse"</code>
+          <code>"default" | "pulse" | "solid"</code>
         </td>
         <td>
           <code>"default"</code>
         </td>
         <td>
-          Accepted but not read by the component: both values render the same pill.
+          <code>pulse</code> adds a soft breathing ring, <code>solid</code> is the monochrome pill with a chevron.
         </td>
       </tr>
       <tr>
@@ -319,7 +330,7 @@ export default function LivePulsePillDemo() {
 
 - Place `LivePulsePill` inside <DocLink to="navbar">Navbar</DocLink> or <DocLink to="dock">Dock</DocLink> headers for live collaboration status.
 - Use <DocLink to="avatar-stack">Avatar Stack</DocLink> when you only need overlapping avatars without a live huddle modal.
-- The roster is built on <DocLink to="modal">Modal</DocLink>, so the same Escape and backdrop-click closing applies.
+- The roster is built on <DocLink to="dialog">Dialog</DocLink>, so the same Escape and backdrop-click closing applies.
 
 ## How do I highlight the active speaker in LivePulsePill?
 
@@ -339,11 +350,11 @@ The pill shows the first four `participants` as overlapping avatars, then a roun
 
 ## Is LivePulsePill keyboard accessible?
 
-Yes. The pill is a focusable `role="button"` that opens on Enter or Space, with `aria-haspopup="dialog"` and `aria-expanded`. The roster uses the Modal block, which sets `role="dialog"` and `aria-modal` and closes on Escape. The ripple and soundwave decorations are `aria-hidden`, but the animation ignores `prefers-reduced-motion`.
+Yes. The pill is a native `<button>` that opens on Enter or Space, with `aria-haspopup="dialog"` and `aria-expanded`. The roster uses the Dialog block, which sets `role="dialog"` and `aria-modal` and closes on Escape. The ripple and soundwave decorations are `aria-hidden`, and the animations stop under `prefers-reduced-motion`.
 
 ## How do I recolor LivePulsePill, and does it need Next.js?
 
-Pass `themeColor` as a hex value or a preset name; it repoints `--primary` for the pill and modal. Without it, your theme's `--primary` is used. It has no `next/*` imports, and it installs `lucide-react` plus the Button and Modal blocks. Avatars render as plain `<img>` tags.
+Pass `themeColor` as a hex value or a preset name; it repoints `--primary` for the pill and modal. Without it, your theme's `--primary` is used. It has no `next/*` imports, and it installs the Dialog block and the animated icon set. Avatars render as plain `<img>` tags.
 
 <DocsJsonLd slug="live-pulse-pill" />
 <FaqJsonLd slug="live-pulse-pill" />
