@@ -15,11 +15,16 @@ import { SITE_NAME, SITE_URL } from "@/config/site";
 import { pageVariants } from "@/agent/variants";
 import { viewUrl } from "@/agent/variants/render";
 import { agentEntries, SKILL_NAME } from "@/lib/agent-index";
-import { COMPONENT_COUNT } from "@/lib/docs-source";
+import { countComponents } from "@/lib/component-count";
+import { registryItems } from "@/lib/docs-source";
 import { REGISTRY_ADD_ARGS, REGISTRY_BASE_URL, REGISTRY_NAMESPACE } from "@/lib/registry";
 
 const BASE = `${SITE_URL}/skills/${SKILL_NAME}`;
 const ns = REGISTRY_NAMESPACE;
+
+// Exact, never the NEXT_PUBLIC_COMPONENT_COUNT_LABEL: the skill is committed to
+// registry-skill/ and public/r/, which CI rebuilds without a .env and diffs.
+const COMPONENT_COUNT = countComponents(registryItems);
 
 const front = (name: string, description: string) =>
   ["---", `name: ${name}`, `description: ${description}`, "---", ""].join("\n");
