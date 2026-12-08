@@ -739,6 +739,16 @@
     "web": "Network Graph — Web",
     "orbit": "Network Graph — Orbit"
   },
+  "newsletter": {
+    "portraits": "Newsletter — Portraits",
+    "spotlight": "Newsletter — Spotlight",
+    "issues": "Newsletter — Issues"
+  },
+  "newsletter-motion": {
+    "portraits": "Newsletter — Portraits",
+    "spotlight": "Newsletter — Spotlight",
+    "issues": "Newsletter — Issues"
+  },
   "not-found": {
     "component-wall-mosaic-404": "Not Found — Component Wall Mosaic 404",
     "architectural-cad-blueprint-404-zero-shadow": "Not Found — Architectural CAD Blueprint 404 (Zero Shadow)",
