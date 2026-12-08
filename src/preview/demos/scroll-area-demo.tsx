@@ -1,470 +1,205 @@
 "use client";
 
+import { useRef, useState } from "react";
 import {
-  ScrollAreaBlock,
-  ScrollAreaVariant,
+  ScrollArea,
+  ScrollAreaTabs,
+  type ScrollAreaProps,
 } from "@/components/custom/blocks/ScrollAreaBlock";
+import { useSwapBlur } from "@/lib/animate";
 
-const getDynamicColorClasses = (color: string) => {
-  switch (color) {
-    case "indigo":
-      return {
-        badge: "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/20",
-        pill: "bg-indigo-600 text-white",
-      };
-    case "rose":
-      return {
-        badge: "bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20",
-        pill: "bg-rose-600 text-white",
-      };
-    case "emerald":
-      return {
-        badge: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20",
-        pill: "bg-emerald-600 text-white",
-      };
-    case "lavender":
-      return {
-        badge: "bg-[#9b8afb]/10 text-[#9b8afb] border-[#9b8afb]/20",
-        pill: "bg-[#9b8afb] text-white",
-      };
-    default:
-      return {
-        badge: "bg-primary/10 text-primary border-primary/20",
-        pill: "bg-primary text-primary-foreground",
-      };
-  }
+type Scene = "list" | "tabs" | "snap" | "grid";
+
+const logo = (slug: string, hex: string) => `https://cdn.simpleicons.org/${slug}/${hex}`;
+
+const apps = [
+  { name: "Stripe", note: "Payments and invoices", logo: logo("stripe", "635BFF"), on: true },
+  { name: "Figma", note: "Design files and tokens", logo: logo("figma", "F24E1E"), on: true },
+  { name: "Notion", note: "Docs and wikis", logo: logo("notion", "000000"), on: false },
+  { name: "Linear", note: "Issues and cycles", logo: logo("linear", "5E6AD2"), on: true },
+  { name: "Discord", note: "Team messaging", logo: logo("discord", "5865F2"), on: true },
+  { name: "GitHub", note: "Repos and pull requests", logo: logo("github", "181717"), on: true },
+  { name: "Vercel", note: "Deploys and previews", logo: logo("vercel", "000000"), on: false },
+  { name: "Shopify", note: "Storefront and orders", logo: logo("shopify", "7AB55C"), on: false },
+  { name: "Supabase", note: "Database and auth", logo: logo("supabase", "3FCF8E"), on: true },
+  { name: "Framer", note: "Sites and prototypes", logo: logo("framer", "0055FF"), on: false },
+];
+
+const tabs = [
+  { value: "stripe", label: "Stripe", logo: logo("stripe", "635BFF") },
+  { value: "figma", label: "Figma", logo: logo("figma", "F24E1E") },
+  { value: "linear", label: "Linear", logo: logo("linear", "5E6AD2") },
+  { value: "discord", label: "Discord", logo: logo("discord", "5865F2") },
+  { value: "github", label: "GitHub", logo: logo("github", "181717") },
+  { value: "supabase", label: "Supabase", logo: logo("supabase", "3FCF8E") },
+  { value: "vercel", label: "Vercel", logo: logo("vercel", "000000") },
+  { value: "framer", label: "Framer", logo: logo("framer", "0055FF") },
+];
+
+const about: Record<string, string> = {
+  stripe: "Charge cards, send invoices and reconcile payouts without leaving the dashboard.",
+  figma: "Pull colours, type and spacing tokens straight from your design files.",
+  linear: "Turn feedback into issues and keep cycles in step with what ships.",
+  discord: "Post deploys, alerts and approvals to the channels your team already reads.",
+  github: "Link pull requests to tasks and watch checks land in real time.",
+  supabase: "Query your database and manage auth users from one place.",
+  vercel: "Open a preview for every branch and promote it with one click.",
+  framer: "Publish marketing pages that stay in sync with your product.",
 };
 
-export default function ScrollAreaDemo({
-  variant = "default",
-  orientation = "vertical",
-  hideTrack = false,
-  autoHide = false,
-  color = "primary",
-}: {
-  variant?: ScrollAreaVariant;
-  orientation?: "vertical" | "horizontal" | "both";
-  hideTrack?: boolean;
-  autoHide?: boolean;
-  color?: string;
-}) {
-  const accent = getDynamicColorClasses(color);
-  const messages = [
-    {
-      id: 1,
-      name: "Elena Rostova",
-      time: "12:45 PM",
-      unread: 2,
-      avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790158813/photo-1494790108377-be9c29b29330-1790158812212.jpg",
-      status: "online",
-      message: "Hey! Just pushed the updated Next.js typography engine.",
-    },
-    {
-      id: 2,
-      name: "Alex Rivers",
-      time: "11:30 AM",
-      unread: 0,
-      avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790150480/photo-1507003211169-0a1dd7228f2d-1790150482276.jpg",
-      status: "online",
-      message: "The new scroll area components look super clean!",
-    },
-    {
-      id: 3,
-      name: "Sophia Chen",
-      time: "Yesterday",
-      unread: 1,
-      avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790150483/photo-1534528741775-53994a69daeb-1790150482280.jpg",
-      status: "offline",
-      message: "Can we review the Figma tokens for dark mode theme colors?",
-    },
-    {
-      id: 4,
-      name: "Marcus Vance",
-      time: "Yesterday",
-      unread: 0,
-      avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790158814/photo-1500648767791-00dcc994a43e-1790158812212.jpg",
-      status: "online",
-      message: "Merged PR #108. All responsive unit tests are passing.",
-    },
-    {
-      id: 5,
-      name: "Aria Thorne",
-      time: "Aug 15",
-      unread: 0,
-      avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790158814/photo-1438761681033-6461ffad8d80-1790158812210.jpg",
-      status: "offline",
-      message: "Great work on the 60fps cursor animation performance fix!",
-    },
-    {
-      id: 6,
-      name: "Lucas Meyer",
-      time: "Aug 14",
-      unread: 0,
-      avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790158813/photo-1472099645785-5658abf4ff4e-1790158812210.jpg",
-      status: "offline",
-      message: "Deployed the latest documentation suite to production.",
-    },
-    {
-      id: 7,
-      name: "Daniel Kim",
-      time: "Aug 13",
-      unread: 3,
-      avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790159965/photo-1519085360753-af0119f7cbe7-1790159970113.jpg",
-      status: "online",
-      message: "Updated GraphQL schema resolvers for real-time notifications.",
-    },
-    {
-      id: 8,
-      name: "Maya Lin",
-      time: "Aug 12",
-      unread: 0,
-      avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790150481/photo-1517841905240-472988babdf9-1790150482277.jpg",
-      status: "online",
-      message: "Added automated E2E test suites for all interactive blocks.",
-    },
-    {
-      id: 9,
-      name: "Liam O'Connor",
-      time: "Aug 11",
-      unread: 0,
-      avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790150480/photo-1506794778202-cad84cf45f1d-1790150482275.jpg",
-      status: "offline",
-      message: "Optimized bundle size by tree-shaking icon dependencies.",
-    },
-    {
-      id: 10,
-      name: "Nina Patel",
-      time: "Aug 10",
-      unread: 0,
-      avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790150482/photo-1524504388940-b1c1722653e1-1790150482279.jpg",
-      status: "online",
-      message: "Configured Vercel Analytics and Sentry error monitoring.",
-    },
-    {
-      id: 11,
-      name: "Ethan Wright",
-      time: "Aug 09",
-      unread: 0,
-      avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790158814/photo-1522075469751-3a6694fb2f61-1790158812213.jpg",
-      status: "offline",
-      message: "Refactored theme customizer with HSL CSS variables.",
-    },
-    {
-      id: 12,
-      name: "Olivia Zhang",
-      time: "Aug 08",
-      unread: 0,
-      avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790150478/photo-1544005313-94ddf0286df2-1790150482273.jpg",
-      status: "offline",
-      message: "Published release notes for v2.4.0 UI component library.",
-    },
-  ];
+const releases = [
+  { name: "Stripe", version: "v14.2", note: "Billing portal links", logo: logo("stripe", "635BFF") },
+  { name: "Figma", version: "v9.0", note: "Variables sync", logo: logo("figma", "F24E1E") },
+  { name: "Linear", version: "v3.8", note: "Cycle reports", logo: logo("linear", "5E6AD2") },
+  { name: "Discord", version: "v5.1", note: "Threaded alerts", logo: logo("discord", "5865F2") },
+  { name: "GitHub", version: "v2.7", note: "Check annotations", logo: logo("github", "181717") },
+  { name: "Supabase", version: "v1.9", note: "Row level previews", logo: logo("supabase", "3FCF8E") },
+];
 
+const columns = ["Free", "Starter", "Pro", "Team", "Business", "Enterprise"];
+const rows = [
+  { name: "Projects", cells: ["3", "10", "50", "200", "1,000", "Unlimited"] },
+  { name: "Members", cells: ["1", "3", "10", "25", "100", "Unlimited"] },
+  { name: "Storage", cells: ["1 GB", "10 GB", "100 GB", "500 GB", "2 TB", "Custom"] },
+  { name: "Integrations", cells: ["2", "5", "15", "40", "All", "All"] },
+  { name: "History", cells: ["7 days", "30 days", "90 days", "1 year", "3 years", "Custom"] },
+  { name: "Support", cells: ["Docs", "Email", "Email", "Priority", "Priority", "Dedicated"] },
+];
+
+function Tile({ src }: { src: string }) {
   return (
-    <div
-      className={`w-full max-w-full overflow-hidden flex items-center justify-center min-h-[520px] sm:min-h-[580px] p-2 sm:p-6 rounded-2xl relative ${variant === "glass" ? "bg-cover bg-center shadow-xl" : "relative z-10"}`}
-      style={
-        variant === "glass"
-          ? {
-              backgroundImage:
-                "url('https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg')",
-            }
-          : undefined
-      }
-    >
-      {/* Dark overlay for optimal frosted glass contrast */}
-      {variant === "glass" && (
-        <div className="absolute inset-0 bg-black/40 backdrop-blur-[2px] rounded-2xl" />
-      )}
-      <div className="w-full max-w-full min-w-0 overflow-hidden flex justify-center relative z-10">
-        <ScrollAreaBlock
-          key={`${variant}-${color}-${orientation}-${hideTrack}-${autoHide}`}
-          variant={variant}
-          color="primary"
-          orientation={orientation}
-          hideTrack={hideTrack}
-          autoHide={autoHide}
-          className={`rounded-2xl border ${variant === "glass" ? "bg-white/10 dark:bg-black/20 backdrop-blur-xl border-white/20 dark:border-white/10 shadow-2xl" : "bg-card text-card-foreground border-border shadow-sm"} ${orientation === "horizontal" ? "w-full max-w-[650px] p-3 sm:p-6" : orientation === "both" ? "h-[450px] sm:h-[500px] w-full max-w-full p-3 sm:p-6" : "h-[450px] sm:h-[500px] w-full max-w-md sm:max-w-lg pl-3.5 sm:pl-4 pt-3.5 sm:pt-4 pb-3.5 sm:pb-4 pr-1"}`}
-        >
-        {/* Conditional Content based on Orientation */}
-        {orientation === "vertical" && (
-          <div className="pr-2 flex flex-col gap-2">
-            <div className="flex items-center justify-between pb-2 mb-1 border-b border-border">
-              <h4
-                className={`text-sm font-semibold leading-none ${variant === "glass" ? "text-white" : "text-foreground"}`}
-              >
-                Direct Messages
-              </h4>
-              <span
-                className={`text-[11px] px-2.5 py-0.5 rounded-full font-semibold border ${
-                  variant === "glass"
-                    ? "bg-white/20 text-white border-white/30 backdrop-blur-md"
-                    : accent.badge
-                }`}
-              >
-                3 Unread
-              </span>
+    <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-white shadow-[0_1px_2px_rgba(0,0,0,0.06),0_6px_14px_-8px_rgba(0,0,0,0.18)]">
+      <img src={src} alt="" className="size-5 object-contain" />
+    </span>
+  );
+}
+
+function ListScene(props: ScrollAreaProps) {
+  return (
+    <div className="rounded-[1.75rem] bg-card p-2 ring-1 ring-[#F7F7F6] shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] dark:ring-border/60">
+      <div className="px-3 pb-2 pt-3">
+        <p className="text-sm font-medium text-foreground">Connected apps</p>
+        <p className="text-xs text-muted-foreground">{apps.filter((a) => a.on).length} of {apps.length} on</p>
+      </div>
+      <ScrollArea hoverPill className="h-[320px] rounded-[1.25rem]" contentClassName="px-1 pb-1" {...props}>
+        {apps.map((app) => (
+          <div
+            key={app.name}
+            data-reveal
+            data-pill
+            className="relative z-10 flex items-center gap-3 rounded-2xl px-2 py-2"
+          >
+            <Tile src={app.logo} />
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-sm font-medium text-foreground">{app.name}</p>
+              <p className="truncate text-xs text-muted-foreground">{app.note}</p>
             </div>
-
-            {messages.map((item) => (
-              <div
-                key={item.id}
-                className={`group p-3 rounded-xl border cursor-pointer transition-all duration-200 shadow-none flex items-start gap-3 ${
-                  variant === "glass"
-                    ? "bg-white/15 border-white/20 hover:border-white/50 text-white"
-                    : "bg-muted/60 border-border hover:border-foreground/20"
-                }`}
-              >
-                {/* Avatar with status dot */}
-                <div className="relative shrink-0">
-                  <img
-                    src={item.avatar}
-                    alt={item.name}
-                    className="w-9 h-9 rounded-full object-cover border border-border"
-                  />
-                  <span
-                    className={`absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full border-2 border-card ${
-                      item.status === "online" ? "bg-emerald-500" : "bg-muted-foreground"
-                    }`}
-                  />
-                </div>
-
-                {/* Message details */}
-                <div className="flex flex-col gap-0.5 flex-1 min-w-0">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-semibold truncate">
-                      {item.name}
-                    </span>
-                    <span className={`text-[10px] whitespace-nowrap ${variant === "glass" ? "text-white/70" : "text-muted-foreground/70"}`}>
-                      {item.time}
-                    </span>
-                  </div>
-                  <p className={`text-xs truncate leading-snug ${variant === "glass" ? "text-white/90" : "text-muted-foreground"}`}>
-                    {item.message}
-                  </p>
-                </div>
-
-                {/* Unread badge */}
-                {item.unread > 0 && (
-                  <span className={`shrink-0 w-4 h-4 rounded-full text-[10px] font-semibold flex items-center justify-center ${accent.pill}`}>
-                    {item.unread}
-                  </span>
-                )}
-              </div>
-            ))}
+            <span
+              className={
+                app.on
+                  ? "inline-flex items-center gap-1.5 rounded-full bg-[#F7F7F6] px-2.5 py-1 text-xs text-foreground dark:bg-background/50"
+                  : "inline-flex items-center gap-1.5 rounded-full bg-[#F7F7F6] px-2.5 py-1 text-xs text-muted-foreground opacity-60 dark:bg-background/50"
+              }
+            >
+              <span className={app.on ? "size-1.5 rounded-full bg-emerald-500" : "size-1.5 rounded-full bg-muted-foreground/50"} />
+              {app.on ? "On" : "Off"}
+            </span>
           </div>
-        )}
+        ))}
+      </ScrollArea>
+    </div>
+  );
+}
 
-        {orientation === "horizontal" && (
-          <div className="flex w-max space-x-4 sm:space-x-5 pb-2.5 pt-2 px-1">
-            {[
-              {
-                id: 1,
-                title: "Alpine Lake Reflection",
-                author: "Julian Vance",
-                category: "Mountain",
-                image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790146210/photo-1506744038136-46273834b3fb-1790146212208.jpg",
-                avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790150480/photo-1507003211169-0a1dd7228f2d-1790150482276.jpg",
-              },
-              {
-                id: 2,
-                title: "Misty Evergreen Forest",
-                author: "Elena Rostova",
-                category: "Forest",
-                image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790145141/photo-1448375240586-882707db888b-1790145143491.jpg",
-                avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790158813/photo-1494790108377-be9c29b29330-1790158812212.jpg",
-              },
-              {
-                id: 3,
-                title: "Northern Aurora Borealis",
-                author: "Sophia Chen",
-                category: "Aurora",
-                image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790150482/photo-1531366936337-7c912a4589a7-1790150482280.jpg",
-                avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790150483/photo-1534528741775-53994a69daeb-1790150482280.jpg",
-              },
-              {
-                id: 4,
-                title: "Tropical Ocean Sunset",
-                author: "David K.",
-                category: "Beach",
-                image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790146210/photo-1507525428034-b723cf961d3e-1790146212208.jpg",
-                avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790158814/photo-1500648767791-00dcc994a43e-1790158812212.jpg",
-              },
-              {
-                id: 5,
-                title: "Golden Autumn Wilderness",
-                author: "Aria Thorne",
-                category: "Autumn",
-                image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg",
-                avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790158814/photo-1438761681033-6461ffad8d80-1790158812210.jpg",
-              },
-              {
-                id: 6,
-                title: "Cascading Canyon Falls",
-                author: "Lucas Meyer",
-                category: "Waterfall",
-                image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790145141/photo-1434394354979-a235cd36269d-1790145143490.jpg",
-                avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790158813/photo-1472099645785-5658abf4ff4e-1790158812210.jpg",
-              },
-            ].map((art) => (
-              <div
-                key={art.id}
-                className={`group relative w-[200px] sm:w-[230px] shrink-0 rounded-2xl overflow-hidden border cursor-pointer transition-all duration-200 shadow-none ${
-                  variant === "glass"
-                    ? "bg-white/15 dark:bg-black/30 border-white/20 hover:border-white/60 text-white"
-                    : "bg-card border-border hover:border-foreground/30"
-                }`}
-              >
-                {/* Thumbnail Image */}
-                <div className="relative h-[160px] sm:h-[190px] w-full overflow-hidden bg-muted">
-                  <img
-                    src={art.image}
-                    alt={art.title}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-semibold tracking-wide uppercase bg-black/50 backdrop-blur-md text-white border border-white/20">
-                    {art.category}
-                  </span>
-                </div>
+function TabsScene() {
+  const [value, setValue] = useState("stripe");
+  const panel = useRef<HTMLDivElement>(null);
+  useSwapBlur(panel, value);
+  const current = tabs.find((t) => t.value === value)!;
+  return (
+    <div className="rounded-[1.75rem] bg-card p-3 ring-1 ring-[#F7F7F6] shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] dark:ring-border/60 sm:p-4">
+      <ScrollAreaTabs tabs={tabs} value={value} onValueChange={setValue} aria-label="Integrations" />
+      <div ref={panel} className="flex items-start gap-3 px-1 pb-1 pt-5">
+        <span data-swap><Tile src={current.logo} /></span>
+        <div className="min-w-0">
+          <p data-swap className="text-sm font-medium text-foreground">{current.label}</p>
+          <p data-swap className="mt-1 text-xs leading-relaxed text-muted-foreground sm:text-sm">{about[value]}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
 
-                {/* Card Content */}
-                <div className="p-3.5 sm:p-4 flex flex-col gap-2">
-                  <h4 className="text-sm font-semibold truncate leading-snug">
-                    {art.title}
-                  </h4>
-                  <div className="flex items-center gap-2 pt-1 border-t border-border">
-                    <img
-                      src={art.avatar}
-                      alt={art.author}
-                      className="w-5 h-5 rounded-full object-cover border border-border"
-                    />
-                    <span className={`text-xs truncate ${variant === "glass" ? "text-white/80" : "text-muted-foreground"}`}>
-                      {art.author}
-                    </span>
-                  </div>
-                </div>
-              </div>
+function SnapScene(props: ScrollAreaProps) {
+  return (
+    <div className="rounded-[1.75rem] bg-card p-2 ring-1 ring-[#F7F7F6] shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] dark:ring-border/60">
+      <p className="px-3 pb-2 pt-3 text-sm font-medium text-foreground">Latest releases</p>
+      <ScrollArea
+        orientation="horizontal"
+        snap
+        className="rounded-[1.25rem]"
+        contentClassName="flex gap-2 px-1 pb-5"
+        {...props}
+      >
+      {releases.map((r) => (
+        <article
+          key={r.name}
+          data-reveal
+          className="w-[12rem] shrink-0 snap-start rounded-[1.25rem] bg-[#F7F7F6] p-4 dark:bg-background/50 sm:w-[14rem]"
+        >
+          <Tile src={r.logo} />
+          <p className="mt-4 text-sm font-medium text-foreground">{r.name}</p>
+          <p className="text-xs text-muted-foreground">{r.note}</p>
+          <span className="mt-4 inline-flex rounded-full bg-card px-2.5 py-1 text-xs text-foreground">
+            {r.version}
+          </span>
+        </article>
+      ))}
+      </ScrollArea>
+    </div>
+  );
+}
+
+function GridScene(props: ScrollAreaProps) {
+  return (
+    <ScrollArea
+      orientation="both"
+      className="h-[300px] rounded-[1.75rem] bg-card ring-1 ring-[#F7F7F6] shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] dark:ring-border/60"
+      contentClassName="p-3"
+      {...props}
+    >
+      <table className="w-max min-w-full border-separate border-spacing-0 text-left text-xs sm:text-sm">
+        <thead>
+          <tr>
+            <th className="px-3 py-2 font-normal text-muted-foreground">Plan</th>
+            {columns.map((c) => (
+              <th key={c} className="px-4 py-2 font-medium text-foreground">{c}</th>
             ))}
-          </div>
-        )}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr key={row.name} data-reveal>
+              <td className="whitespace-nowrap rounded-l-2xl px-3 py-3 text-muted-foreground">{row.name}</td>
+              {row.cells.map((cell, i) => (
+                <td key={columns[i]} className="whitespace-nowrap px-4 py-3 text-foreground">{cell}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </ScrollArea>
+  );
+}
 
-        {orientation === "both" && (
-          <div className="flex w-max space-x-5 pb-5 pr-5">
-            {[
-              {
-                column: "Backlog",
-                badgeColor: accent.badge,
-                tasks: [
-                  { name: "Figma UI Token Export", tag: "Design", size: "3.1 MB" },
-                  { name: "GraphQL Schema Draft", tag: "API", size: "1.8 MB" },
-                  { name: "Unit Tests for ScrollArea", tag: "Testing", size: "2.4 MB" },
-                  { name: "Lighthouse Performance Audit", tag: "SEO", size: "4.0 MB" },
-                  { name: "Redis Cache Layer Setup", tag: "Backend", size: "2.9 MB" },
-                  { name: "i18n Multi-language Specs", tag: "Locale", size: "1.2 MB" },
-                  { name: "Storybook UI Documentation", tag: "Docs", size: "3.7 MB" },
-                ],
-              },
-              {
-                column: "In Progress",
-                badgeColor: accent.badge,
-                tasks: [
-                  { name: "OAuth 2.0 Auth Flow", tag: "Security", size: "4.2 MB" },
-                  { name: "Stripe Billing Portal", tag: "Payments", size: "2.8 MB" },
-                  { name: "Dark Mode Theme Tokens", tag: "Styling", size: "1.5 MB" },
-                  { name: "Websocket Event Hub", tag: "Backend", size: "5.1 MB" },
-                  { name: "Notification Push Service", tag: "Infra", size: "3.3 MB" },
-                  { name: "Search Index Optimization", tag: "Algolia", size: "6.4 MB" },
-                  { name: "Realtime Analytics Engine", tag: "Telemetry", size: "4.8 MB" },
-                ],
-              },
-              {
-                column: "Under Review",
-                badgeColor: accent.badge,
-                tasks: [
-                  { name: "Scroll Area Both Axes", tag: "UI Block", size: "3.4 MB" },
-                  { name: "Motion Physics", tag: "Animation", size: "6.0 MB" },
-                  { name: "PostgreSQL Migration", tag: "Database", size: "8.2 MB" },
-                  { name: "S3 Asset Optimizer", tag: "Storage", size: "1.9 MB" },
-                  { name: "JWT Token Rotation Spec", tag: "Auth", size: "2.2 MB" },
-                  { name: "Docker Container Health", tag: "DevOps", size: "5.5 MB" },
-                  { name: "Tailwind CSS Plugin Sync", tag: "Styling", size: "1.6 MB" },
-                ],
-              },
-              {
-                column: "QA Testing",
-                badgeColor: accent.badge,
-                tasks: [
-                  { name: "Mobile Safari Touch Test", tag: "Mobile", size: "2.3 MB" },
-                  { name: "Keyboard Nav Accessibility", tag: "a11y", size: "1.7 MB" },
-                  { name: "Cross Browser Flex Layout", tag: "CSS", size: "3.9 MB" },
-                  { name: "Image Lazy Load Verify", tag: "Perf", size: "2.0 MB" },
-                  { name: "E2E Playwright Automation", tag: "Testing", size: "7.1 MB" },
-                  { name: "API Error Fallback Check", tag: "Resilience", size: "1.4 MB" },
-                  { name: "Form Validation Edge Cases", tag: "Forms", size: "2.5 MB" },
-                ],
-              },
-              {
-                column: "Approved",
-                badgeColor: accent.badge,
-                tasks: [
-                  { name: "Typography System Engine", tag: "Core UI", size: "2.1 MB" },
-                  { name: "Cursor Animation Fix", tag: "Physics", size: "1.1 MB" },
-                  { name: "Custom Code Block Line Steps", tag: "Docs", size: "4.5 MB" },
-                  { name: "Data Grid Sorting Filter", tag: "Table", size: "7.3 MB" },
-                  { name: "Skeleton Profile Centering", tag: "Layout", size: "1.3 MB" },
-                  { name: "Resizable Sandbox Drag", tag: "UX", size: "3.0 MB" },
-                  { name: "Header Sticky Navigation", tag: "Site", size: "2.7 MB" },
-                ],
-              },
-              {
-                column: "Production",
-                badgeColor: accent.badge,
-                tasks: [
-                  { name: "Vercel Edge Deployment", tag: "DevOps", size: "12.4 MB" },
-                  { name: "CDN Cache Headers", tag: "Network", size: "0.8 MB" },
-                  { name: "Global Design Tokens v2", tag: "Design", size: "5.6 MB" },
-                  { name: "Production Analytics Hook", tag: "Telemetry", size: "3.2 MB" },
-                  { name: "Sentry Error Monitoring", tag: "Observability", size: "4.1 MB" },
-                  { name: "SSL TLS Certificate Auto", tag: "Security", size: "0.5 MB" },
-                  { name: "Zero Downtime Deploy Script", tag: "CI/CD", size: "6.8 MB" },
-                ],
-              },
-            ].map((col, cIdx) => (
-              <div key={cIdx} className="flex flex-col gap-3.5 w-[210px] shrink-0">
-                <div className="flex items-center justify-between px-1">
-                  <span className="text-xs font-semibold">{col.column}</span>
-                  <span className={`text-[10px] px-2 py-0.5 rounded-full font-semibold border ${col.badgeColor}`}>
-                    {col.tasks.length}
-                  </span>
-                </div>
-                {col.tasks.map((task, tIdx) => (
-                  <div
-                    key={tIdx}
-                    className={`p-3.5 rounded-xl border cursor-pointer transition-all duration-200 shadow-none flex flex-col gap-2 ${
-                      variant === "glass"
-                        ? "bg-white/15 border-white/20 hover:border-white/50 text-white"
-                        : "bg-muted/60 border-border hover:border-foreground/20 text-foreground"
-                    }`}
-                  >
-                    <div className="flex items-center justify-between">
-                      <span className={`text-[10px] font-semibold uppercase tracking-wider ${variant === "glass" ? "text-white/70" : "text-muted-foreground/70"}`}>
-                        {task.tag}
-                      </span>
-                      <span className={`text-[10px] ${variant === "glass" ? "text-white/70" : "text-muted-foreground/70"}`}>
-                        {task.size}
-                      </span>
-                    </div>
-                    <span className="text-xs font-semibold leading-snug">
-                      {task.name}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            ))}
-          </div>
-        )}
-      </ScrollAreaBlock>
+export default function ScrollAreaDemo({ scene = "list", ...props }: { scene?: Scene } & ScrollAreaProps) {
+  return (
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-lg p-4 sm:p-6 md:p-8">
+        {scene === "list" && <ListScene {...props} />}
+        {scene === "tabs" && <TabsScene />}
+        {scene === "snap" && <SnapScene {...props} />}
+        {scene === "grid" && <GridScene {...props} />}
       </div>
     </div>
   );

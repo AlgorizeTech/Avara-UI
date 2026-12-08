@@ -1,12 +1,12 @@
 ---
 title: "Shadcn Toggle"
-description: "A two-state button (`Toggle`) for pressed/unpressed UI controls with `aria-pressed` and `data-state` synchronization. Free shadcn/ui Toggle component."
+description: "A two-state pressed button (`Toggle`) in soft and solid looks, with logo support and a blurred check. Free shadcn/ui component for React and Tailwind CSS."
 url: https://avaraui.com/docs/nextjs/toggle
 ---
 
 # Shadcn Toggle
 
-A two-state button (`Toggle`) for pressed/unpressed UI controls with `aria-pressed` and `data-state` synchronization.
+A two-state pressed button (`Toggle`) in soft and solid looks, with logo support and a blurred check.
 
 ## Installation
 
@@ -23,87 +23,122 @@ npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
 npx shadcn@latest add @avara-ui/toggle
 ```
 
-## Sizes
+## Soft
 
-- Use `size` to change the hit area and icon scale.
+A quiet well that tints with the theme accent when pressed; a check blurs in beside the label.
+
+- Default `variant="soft"` tints the pressed toggle. `indicator` adds the check.
 
 ```tsx
 import { Toggle } from "@/components/custom/blocks/ToggleBlock";
-import { Bold } from "lucide-react";
+import { BrandMark } from "@/components/custom/ui/brand-marks";
 
-export default function ToggleSizes() {
+export default function StackToggles() {
   return (
-    <div className="flex items-center gap-4">
-      <Toggle size="sm" aria-label="Toggle bold">
-        <Bold className="w-4 h-4" />
-      </Toggle>
-      <Toggle size="md" aria-label="Toggle bold">
-        <Bold className="w-4 h-4" />
-      </Toggle>
-      <Toggle size="lg" aria-label="Toggle bold">
-        <Bold className="w-4 h-4" />
-      </Toggle>
+    <div className="flex min-h-[200px] items-center justify-center rounded-[1.75rem] bg-card p-4 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] ring-1 ring-[#F7F7F6] sm:p-8 dark:ring-border/60">
+      <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+        <Toggle indicator defaultPressed>
+          <BrandMark name="react" />
+          React
+        </Toggle>
+        <Toggle indicator>
+          <BrandMark name="nextjs" />
+          Next.js
+        </Toggle>
+        <Toggle indicator>
+          <BrandMark name="vue" />
+          Vue
+        </Toggle>
+      </div>
     </div>
   );
 }
 ```
 
-## With text
+## Solid
 
-- `children` can hold an icon and a label together when the toggle drives a named action.
+The accent fills the pressed toggle.
+
+- Use `variant="solid"` for a stronger on state.
 
 ```tsx
 import { Toggle } from "@/components/custom/blocks/ToggleBlock";
-import { Mic, MicOff } from "lucide-react";
-import { useState } from "react";
+import { BrandMark } from "@/components/custom/ui/brand-marks";
 
-export default function MuteToggle() {
-  const [muted, setMuted] = useState(false);
-
+export default function SolidToggles() {
   return (
-    <Toggle pressed={muted} onPressedChange={setMuted}>
-      {muted ? <MicOff className="w-4 h-4 mr-2" /> : <Mic className="w-4 h-4 mr-2" />}
-      {muted ? "Unmute" : "Mute"}
-    </Toggle>
+    <div className="flex min-h-[200px] items-center justify-center rounded-[1.75rem] bg-card p-4 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] ring-1 ring-[#F7F7F6] sm:p-8 dark:ring-border/60">
+      <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+        <Toggle variant="solid" indicator defaultPressed>
+          <BrandMark name="typescript" />
+          TypeScript
+        </Toggle>
+        <Toggle variant="solid" indicator>
+          <BrandMark name="tailwind" />
+          Tailwind
+        </Toggle>
+      </div>
+    </div>
   );
 }
 ```
 
-## Toolbar
+## Icon only
 
-- `pressed` is per-toggle — a toolbar is just independent toggles side by side, not a group component.
+Square toggles for a single logo or icon.
+
+- Set `iconOnly` and give each one an `aria-label`.
 
 ```tsx
 import { Toggle } from "@/components/custom/blocks/ToggleBlock";
-import { Bold, Italic, Underline } from "lucide-react";
-import { useState } from "react";
+import { BrandMark } from "@/components/custom/ui/brand-marks";
 
-export default function FormattingToolbar() {
-  const [format, setFormat] = useState({ bold: false, italic: true, underline: false });
-
+export default function LogoToggles() {
   return (
-    <div className="flex items-center p-1 rounded-lg border border-border">
-      <Toggle
-        pressed={format.bold}
-        onPressedChange={(v) => setFormat({ ...format, bold: v })}
-        aria-label="Toggle bold"
-      >
-        <Bold className="w-4 h-4" />
-      </Toggle>
-      <Toggle
-        pressed={format.italic}
-        onPressedChange={(v) => setFormat({ ...format, italic: v })}
-        aria-label="Toggle italic"
-      >
-        <Italic className="w-4 h-4" />
-      </Toggle>
-      <Toggle
-        pressed={format.underline}
-        onPressedChange={(v) => setFormat({ ...format, underline: v })}
-        aria-label="Toggle underline"
-      >
-        <Underline className="w-4 h-4" />
-      </Toggle>
+    <div className="flex min-h-[200px] items-center justify-center rounded-[1.75rem] bg-card p-4 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] ring-1 ring-[#F7F7F6] sm:p-8 dark:ring-border/60">
+      <div className="flex items-center justify-center gap-2 sm:gap-3">
+        <Toggle iconOnly aria-label="React" defaultPressed>
+          <BrandMark name="react" />
+        </Toggle>
+        <Toggle iconOnly aria-label="Vite">
+          <BrandMark name="vite" />
+        </Toggle>
+        <Toggle iconOnly aria-label="Tailwind">
+          <BrandMark name="tailwind" />
+        </Toggle>
+      </div>
+    </div>
+  );
+}
+```
+
+## Sizes
+
+Three heights; text shrinks on phones.
+
+- Use `size` to set height and padding.
+
+```tsx
+import { Toggle } from "@/components/custom/blocks/ToggleBlock";
+import { BrandMark } from "@/components/custom/ui/brand-marks";
+
+export default function ToggleSizes() {
+  return (
+    <div className="flex min-h-[200px] items-center justify-center rounded-[1.75rem] bg-card p-4 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] ring-1 ring-[#F7F7F6] sm:p-8 dark:ring-border/60">
+      <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+        <Toggle size="sm" indicator defaultPressed>
+          <BrandMark name="pro" />
+          Small
+        </Toggle>
+        <Toggle size="md" indicator defaultPressed>
+          <BrandMark name="pro" />
+          Medium
+        </Toggle>
+        <Toggle size="lg" indicator defaultPressed>
+          <BrandMark name="pro" />
+          Large
+        </Toggle>
+      </div>
     </div>
   );
 }
@@ -111,82 +146,93 @@ export default function FormattingToolbar() {
 
 ## Disabled
 
-- Set `disabled` to lock the toggle in whatever state it is currently in.
+A disabled toggle keeps its state, faded.
+
+- Set `disabled` to lock it.
 
 ```tsx
 import { Toggle } from "@/components/custom/blocks/ToggleBlock";
-import { Bold } from "lucide-react";
+import { BrandMark } from "@/components/custom/ui/brand-marks";
 
-export default function DisabledToggle() {
+export default function LockedToggles() {
   return (
-    <Toggle disabled pressed aria-label="Toggle bold">
-      <Bold className="w-4 h-4" />
-    </Toggle>
+    <div className="flex min-h-[200px] items-center justify-center rounded-[1.75rem] bg-card p-4 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] ring-1 ring-[#F7F7F6] sm:p-8 dark:ring-border/60">
+      <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+        <Toggle indicator disabled defaultPressed>
+          <BrandMark name="react" />
+          React
+        </Toggle>
+        <Toggle indicator disabled>
+          <BrandMark name="vue" />
+          Vue
+        </Toggle>
+      </div>
+    </div>
   );
 }
 ```
 
 ## About Shadcn Toggle
 
-**What it is.** A two-state `Toggle` button supporting `default` and `outline` variants, multiple sizes, icon-only or icon-plus-text children, and controlled (`pressed` / `onPressedChange`) or uncontrolled (`defaultPressed`) state.
+**What it is.** A two-state button with `aria-pressed`, in a soft tinted look and a solid accent look, with an optional animated check.
 
-**How it is built.** Manages `aria-pressed` and `data-state="on" | "off"` attributes automatically for accessible screen-reader announcements and clean state-driven styling.
+**How it is built.** One button and a lookup table of skins. State changes run as CSS transitions on the Soft settle curve (500 ms), with a blur on the check. It imports the check from `ui-animated-icons`, uses theme tokens only, and honours `prefers-reduced-motion`.
 
-**When to use it.** Use `Toggle` for standalone binary UI controls (mute, pin, star, bold). When multiple toggles share single- or multi-select group state, use [Toggle Group](https://avaraui.com/docs/reactjs/toggle-group).
+**When to use it.** Stack and feature pickers, mute and pin controls, and any independent on/off option. Logos work better than icons when the option is a product or brand.
 
 ## For AI agents
 
 **When to use**
 
-- Independent two-state toolbar or preference buttons (icon-only or icon + label)
-- Controlled (`pressed` + `onPressedChange`) or uncontrolled (`defaultPressed`) pressed state
+- Independent on/off options: features, filters, pins
+- Logo or brand pickers where each option is separate
 
 **When not to use**
 
-- Mutually exclusive or coordinated button groups — use [Toggle Group](https://avaraui.com/docs/reactjs/toggle-group)
-- One-shot action triggers — use [Button](https://avaraui.com/docs/reactjs/button)
+- Options that share one value: use [Toggle Group](https://avaraui.com/docs/reactjs/toggle-group)
+- A one-off action: use [Button](https://avaraui.com/docs/reactjs/button)
 
 **Agent notes**
 
-- Named export: `import { Toggle } from "@/components/custom/blocks/ToggleBlock"`
-- Always provide `aria-label` when rendering icon-only toggles
+- Import `{ Toggle }` from `@/components/custom/blocks/ToggleBlock`.
+- Icon-only toggles need `iconOnly` and an `aria-label`.
 
 ## Props Reference
 
-| Component | Prop | Type | Default | Description |
-| --- | --- | --- | --- | --- |
-| `Toggle` | `pressed` | `boolean` | `undefined` | The controlled pressed state of the toggle. If provided, the component relies entirely on this value. |
-| `Toggle` | `defaultPressed` | `boolean` | `false` | The starting state when the component is uncontrolled. |
-| `Toggle` | `onPressedChange` | `(pressed: boolean) => void` | `undefined` | Event handler called when the pressed state of the toggle changes. |
-| `Toggle` | `variant` | `"default" \| "outline" \| "ghost"` | `"default"` | The visual style variant. `ghost` is highly recommended when clustering multiple toggles together in a toolbar. |
-| `Toggle` | `size` | `"sm" \| "md" \| "lg"` | `"md"` | Adjusts the height, horizontal padding, and text-size of the toggle button. |
-| `Toggle` | `className` | `string` | `undefined` | Standard Tailwind CSS overrides. |
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `Toggle` `pressed / defaultPressed` | `boolean` | `false` | Controlled or starting state. |
+| `Toggle` `onPressedChange` | `(pressed: boolean) => void` | `undefined` | Called with the new state. |
+| `Toggle` `variant` | `"soft" \| "solid"` | `"soft"` | Pressed look: an accent tint, or a full accent fill. |
+| `Toggle` `size` | `"sm" \| "md" \| "lg"` | `"md"` | Height and padding. Text is smaller on phones. |
+| `Toggle` `indicator` | `boolean` | `false` | A check blurs in beside the label while pressed. |
+| `Toggle` `iconOnly` | `boolean` | `false` | Squares the toggle for one logo or icon. Add an `aria-label`. |
 
 ## Works with other components
 
 - Upgrade to [Toggle Group](https://avaraui.com/docs/reactjs/toggle-group) when toggles need coordinated single or multiple selection.
-- Pair icon-only `Toggle` controls with [Tooltip](https://avaraui.com/docs/reactjs/tooltip) for keyboard and hover labels.
-- Use [Button](https://avaraui.com/docs/reactjs/button) for one-off actions rather than persistent on/off state.
+- Pair icon-only `Toggle` controls with [Tooltip](https://avaraui.com/docs/reactjs/tooltip).
+- Use [Button](https://avaraui.com/docs/reactjs/button) for one-off actions.
 
 ## How do I make a toggle button with pressed state in React?
 
-Render `Toggle` and either let it manage itself with `defaultPressed`, which is `false` by default, or control it with `pressed` and `onPressedChange`. It keeps `aria-pressed` and `data-state` in sync, so assistive technology and your CSS can both read the state.
+Render `Toggle` and let it manage itself (`defaultPressed`) or control it with `pressed` and `onPressedChange`. It keeps `aria-pressed` and `data-state` in sync.
 
-## How do I control Toggle state externally?
+## What does the indicator do?
 
-Pass `pressed` and `onPressedChange` for controlled React state. When `pressed` is provided, `Toggle` relies entirely on that value. Pass `defaultPressed` instead if you want the component to manage its own state internally.
+With `indicator`, a check draws in and the toggle widens over 500 ms with a blur, so the on state is clear without relying on colour alone.
 
-## Should I use Toggle or ToggleGroup?
+## Which variants and sizes exist?
 
-Use `Toggle` for independent binary states, such as muting audio or pinning an item. Use [Toggle Group](https://avaraui.com/docs/reactjs/toggle-group) when several items share one coordinated single-choice or multiple-choice value, such as text alignment or a view switcher.
-
-## Which Toggle variants and sizes are available?
-
-`variant` is `"default"`, `"outline"` or `"ghost"`, and `size` is `"sm"`, `"md"` or `"lg"`. The `ghost` variant works best when you cluster several toggles in a toolbar. Children can be an icon alone or an icon plus text.
+`variant` is `soft` (default) or `solid`, and `size` is `sm`, `md` or `lg`. The old `default`, `outline` and `ghost` variants were removed.
 
 ## How do I label an icon-only Toggle?
 
-Wrap it with [Tooltip](https://avaraui.com/docs/reactjs/tooltip) for a hover and keyboard label. Because the toggle exposes `aria-pressed`, screen readers announce its on or off state, but an icon-only control still needs an accessible name such as an `aria-label`.
+Set `iconOnly` and add an `aria-label`. A logo passed as a direct-child SVG is faded and grey until the toggle is pressed.
+
+## Should I use Toggle or ToggleGroup?
+
+Use `Toggle` for independent on/off states. Use [Toggle Group](https://avaraui.com/docs/reactjs/toggle-group) when options share one value.
 
 ---
 

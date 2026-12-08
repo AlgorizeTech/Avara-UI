@@ -1,58 +1,45 @@
 import type { PageVariants } from "./types";
 
 /**
- * Scroll area: 3 scrollbar styles of one registry item (`scroll-area`),
- * chosen with the `variant` prop. Direction (`orientation`) and `autoHide` are
- * props, so the horizontal, both-axes and auto-hide examples are not listed.
- * Claims come from src/app/docs/[framework]/scroll-area/page.mdx.
+ * Scroll area: 2 scrollbar skins of one registry item (`scroll-area`), chosen
+ * with the `variant` prop. Direction (`orientation`), `autoHide`, `fade`,
+ * `hoverPill` and `snap` are props, so the list, rail and table examples are
+ * not listed. Claims come from src/app/docs/[framework]/scroll-area/page.mdx.
  */
 export const scrollArea: PageVariants = {
   slug: "scroll-area",
-  intro: "A scroll container with a custom, cross-browser scrollbar built in pure CSS, in three styles: the default, a slim minimal bar and a tinted glass bar.",
+  intro: "A scroll container with a soft overlay scrollbar and edge fades, in two skins: a bare thumb, or a groove with a lifted thumb.",
   gotchas: [
-    "All three are looks of the one `scroll-area` item: install it once and set `variant` from the index.",
-    "The container needs a height or width constraint, or there is nothing to scroll.",
-    "Direction is `orientation` (vertical, horizontal or both) and fading the bar out is `autoHide`: both are props on any style.",
+    "Both are looks of the one `scroll-area` item: install it once and set `variant`.",
+    "The container needs a height or width, or there is nothing to scroll.",
+    "Direction is `orientation`; the sliding hover pill is `hoverPill`; `ScrollAreaTabs` is a scrolling tab rail from the same file.",
   ],
   variants: [
     {
       id: "default",
       label: "Default",
-      summary: "The standard custom scrollbar, styled to match your theme.",
-      bestFor: ["a general scrollable panel, list or code area"],
-      avoidIf: ["the space is dense and a slimmer bar would suit better"],
-      traits: ["default look", "vertical, horizontal or both axes"],
+      summary: "A bare thumb that fades in with a blur while you hover or scroll.",
+      bestFor: ["lists and feeds inside a card or tray", "chat threads and menus"],
+      avoidIf: ["the bar must always be visible against a busy background"],
+      traits: ["thumb only", "auto-hides", "edge fades"],
       item: "scroll-area",
       demo: "scroll-area",
-      example: "Scroll area",
-      props: { variant: "default", orientation: "vertical" },
+      example: "Hover pill list",
+      props: { scene: "list" },
       setProps: { variant: "default" },
     },
     {
-      id: "minimal",
-      label: "Minimal",
-      summary: "The thumb is slimmed down for dense interfaces.",
-      bestFor: ["tables, menus and dense UI where the scrollbar should take little room"],
-      avoidIf: ["a thin bar would be hard to grab"],
-      traits: ["slim thumb"],
+      id: "well",
+      label: "Well",
+      summary: "A soft groove with a lifted thumb, matching the sliding pill look.",
+      bestFor: ["card rails and tables", "areas where the bar should read as a control"],
+      avoidIf: ["the area is narrow and the groove would crowd the content"],
+      traits: ["groove behind the thumb", "lifted pill thumb"],
       item: "scroll-area",
       demo: "scroll-area",
-      example: "Minimal",
-      props: { variant: "minimal", orientation: "vertical" },
-      setProps: { variant: "minimal" },
-    },
-    {
-      id: "glass",
-      label: "Glass",
-      summary: "The bar is tinted for use over frosted surfaces.",
-      bestFor: ["scroll areas inside glass panels or over imagery"],
-      avoidIf: ["the surface is plain and solid"],
-      traits: ["tinted bar for frosted backgrounds"],
-      item: "scroll-area",
-      demo: "scroll-area",
-      example: "Glass",
-      props: { variant: "glass", orientation: "vertical" },
-      setProps: { variant: "glass" },
+      example: "Snap rail",
+      props: { scene: "snap", variant: "well" },
+      setProps: { variant: "well" },
     },
   ],
 };

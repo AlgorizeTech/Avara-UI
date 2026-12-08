@@ -8,7 +8,7 @@ import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 
 # Shadcn Pagination
 
-A controlled pagination bar (`Pagination`) with automatic ellipsis calculation, `siblingCount`, opt-in `showPageJump` (input or select), and `showPageSize` controls.
+A soft, animated page navigator: numbers on a gray track with one pill that glides to the active page, blurred entrances, and optional rows-per-page and jump-to-page controls.
 
 export const usageDefault = `"use client";
 
@@ -16,82 +16,91 @@ import { useState } from "react";
 import { Pagination } from "@/components/custom/blocks/PaginationBlock";
 
 export default function BasicPagination() {
-  // You own the page state — the component only reports the new number.
-  const [currentPage, setCurrentPage] = useState(1);
+  // You own the page state. The component only reports the new number.
+  const [page, setPage] = useState(8);
 
   return (
     <Pagination
-      currentPage={currentPage}
-      totalPages={10}
-      onPageChange={setCurrentPage}
+      currentPage={page}
+      totalPages={20}
+      onPageChange={setPage}
     />
   );
 }`;
 
-export const usageSiblingCount = `"use client";
+export const usageSolid = `"use client";
 
 import { useState } from "react";
 import { Pagination } from "@/components/custom/blocks/PaginationBlock";
 
-export default function TightPagination() {
-  const [currentPage, setCurrentPage] = useState(50);
+export default function SolidPagination() {
+  // You own the page state. The component only reports the new number.
+  const [page, setPage] = useState(4);
 
-  // siblingCount is how many numbers sit either side of the active page.
-  // 1 keeps the control narrow on mobile; the default is 2.
   return (
     <Pagination
-      currentPage={currentPage}
-      totalPages={100}
-      onPageChange={setCurrentPage}
+      currentPage={page}
+      totalPages={12}
+      onPageChange={setPage}
+      variant="solid"
       siblingCount={1}
     />
   );
 }`;
 
-export const usageControls = `"use client";
+export const usageCompact = `"use client";
 
 import { useState } from "react";
 import { Pagination } from "@/components/custom/blocks/PaginationBlock";
 
-export default function ControlledPagination() {
-  const [currentPage, setCurrentPage] = useState(1);
-  const [pageSize, setPageSize] = useState(10);
-  const totalItems = 240;
-  const totalPages = Math.ceil(totalItems / pageSize);
+export default function CompactPagination() {
+  // You own the page state. The component only reports the new number.
+  const [page, setPage] = useState(3);
 
   return (
     <Pagination
-      currentPage={currentPage}
-      totalPages={totalPages}
-      onPageChange={setCurrentPage}
-      // "Go to page" number input — commits on Enter, blur, or the Go button.
-      showPageJump
-      // "Rows per page" dropdown. Reset to page 1 so the new range is valid.
-      showPageSize
-      pageSize={pageSize}
-      pageSizeOptions={[10, 20, 50, 100]}
-      onPageSizeChange={(size) => {
-        setPageSize(size);
-        setCurrentPage(1);
-      }}
+      currentPage={page}
+      totalPages={12}
+      onPageChange={setPage}
+      layout="compact"
     />
   );
 }`;
 
-export const usagePageSelect = `"use client";
+export const usageJump = `"use client";
 
 import { useState } from "react";
 import { Pagination } from "@/components/custom/blocks/PaginationBlock";
 
-export default function DropdownJump() {
-  const [currentPage, setCurrentPage] = useState(7);
+export default function JumpPagination() {
+  // You own the page state. The component only reports the new number.
+  const [page, setPage] = useState(1);
 
-  // Every page is listed in a custom dropdown; best when totalPages stays modest.
   return (
     <Pagination
-      currentPage={currentPage}
+      currentPage={page}
+      totalPages={40}
+      onPageChange={setPage}
+      siblingCount={1}
+      showPageJump
+    />
+  );
+}`;
+
+export const usageSelect = `"use client";
+
+import { useState } from "react";
+import { Pagination } from "@/components/custom/blocks/PaginationBlock";
+
+export default function PageSelect() {
+  // You own the page state. The component only reports the new number.
+  const [page, setPage] = useState(7);
+
+  return (
+    <Pagination
+      currentPage={page}
       totalPages={24}
-      onPageChange={setCurrentPage}
+      onPageChange={setPage}
       siblingCount={1}
       showPageJump
       pageJumpVariant="select"
@@ -99,51 +108,124 @@ export default function DropdownJump() {
   );
 }`;
 
-export const usageTable = `"use client";
+export const usageDirectory = `"use client";
 
-import { useState } from "react";
-import { Pagination } from "@/components/custom/blocks/PaginationBlock";
+import { useRef, useState } from "react";
+import {
+  Pagination,
+  PaginationSummary,
+} from "@/components/custom/blocks/PaginationBlock";
+import { useSwapBlur } from "@/lib/animate";
 
-export default function CustomerDirectory() {
-  const [currentPage, setCurrentPage] = useState(1);
-  const [pageSize, setPageSize] = useState(5);
-  const totalItems = 50;
-  const totalPages = Math.ceil(totalItems / pageSize);
+const STUDIOS = [
+  { name: "Northwind", kind: "Fintech", city: "Berlin" },
+  { name: "Lumen Labs", kind: "Climate", city: "Lisbon" },
+  { name: "Orbit & Co", kind: "Logistics", city: "Austin" },
+  { name: "Fable Works", kind: "Gaming", city: "Seoul" },
+  { name: "Tidepool", kind: "Health", city: "Oslo" },
+  { name: "Kindred", kind: "Social", city: "Toronto" },
+  { name: "Mosaic", kind: "Design", city: "Milan" },
+  { name: "Paperplane", kind: "Travel", city: "Dublin" },
+  { name: "Quarry", kind: "Data", city: "Denver" },
+  { name: "Saffron", kind: "Food", city: "Mumbai" },
+  { name: "Vesper", kind: "Music", city: "Nashville" },
+  { name: "Halcyon", kind: "Wellness", city: "Sydney" },
+  { name: "Ironwood", kind: "Hardware", city: "Munich" },
+  { name: "Juniper", kind: "Education", city: "Boston" },
+  { name: "Cobalt", kind: "Security", city: "Tel Aviv" },
+  { name: "Driftwood", kind: "Outdoors", city: "Vancouver" },
+  { name: "Ember", kind: "Energy", city: "Reykjavik" },
+  { name: "Foxglove", kind: "Biotech", city: "Cambridge" },
+  { name: "Glasshouse", kind: "Proptech", city: "Madrid" },
+  { name: "Harbor", kind: "Payments", city: "Singapore" },
+  { name: "Inkwell", kind: "Media", city: "Paris" },
+  { name: "Lattice", kind: "Dev tools", city: "Seattle" },
+  { name: "Meridian", kind: "Mapping", city: "Cape Town" },
+  { name: "Nimbus", kind: "Cloud", city: "Amsterdam" },
+];
 
-  const start = (currentPage - 1) * pageSize + 1;
-  const end = Math.min(currentPage * pageSize, totalItems);
+// A generated logo: a gradient tile and one of five simple marks.
+function LogoMark({ index }: { index: number }) {
+  const hue = (index * 47 + 20) % 360;
+  const shape = index % 5;
+  return (
+    <span
+      className="grid size-10 shrink-0 place-items-center rounded-[0.9rem]"
+      style={{
+        background: \`linear-gradient(135deg, oklch(0.74 0.14 \${hue}), oklch(0.55 0.17 \${(hue + 40) % 360}))\`,
+      }}
+    >
+      <svg viewBox="0 0 24 24" className="size-5 text-white" fill="currentColor" aria-hidden>
+        {shape === 0 && <circle cx="12" cy="12" r="6" />}
+        {shape === 1 && <path d="M12 4 20 19H4Z" />}
+        {shape === 2 && <path d="M12 3 21 12 12 21 3 12Z" />}
+        {shape === 3 && (
+          <>
+            <circle cx="9" cy="12" r="5" opacity="0.9" />
+            <circle cx="15" cy="12" r="5" opacity="0.6" />
+          </>
+        )}
+        {shape === 4 && <path d="M5 5h6v6H5ZM13 5h6v6h-6ZM13 13h6v6h-6Z" />}
+      </svg>
+    </span>
+  );
+}
+
+export default function StudioDirectory() {
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(4);
+  const listRef = useRef<HTMLUListElement>(null);
+  const totalPages = Math.ceil(STUDIOS.length / pageSize);
+  const start = (page - 1) * pageSize;
+
+  // The rows blur in each time the page changes.
+  useSwapBlur(listRef, page, 0, 1.7);
 
   return (
-    <div className="border rounded-xl p-6">
-      <div className="flex items-center justify-between mb-8 pb-4 border-b">
-        <div className="flex flex-col gap-1">
-          <h3 className="text-sm font-semibold">Customer Directory</h3>
-          <p className="text-xs text-muted-foreground">
-            Showing {start} to {end} of {totalItems} entries
-          </p>
-        </div>
-      </div>
+    <div className="rounded-[1.75rem] bg-card p-3 ring-1 ring-[#F7F7F6] shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] dark:ring-border/60 sm:p-4">
+      <ul ref={listRef} className="m-0 grid list-none gap-1 p-0">
+        {STUDIOS.slice(start, start + pageSize).map((studio, i) => (
+          <li
+            key={studio.name}
+            data-swap
+            className="flex items-center gap-3 rounded-[1.25rem] px-2 py-1.5 transition-colors duration-500 hover:bg-muted/50"
+          >
+            <LogoMark index={start + i} />
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-sm font-medium text-foreground">{studio.name}</p>
+              <p className="truncate text-xs text-muted-foreground">{studio.kind}</p>
+            </div>
+            <span className="hidden text-xs text-muted-foreground sm:block">{studio.city}</span>
+          </li>
+        ))}
+      </ul>
 
-      <Pagination
-        currentPage={currentPage}
-        totalPages={totalPages}
-        onPageChange={setCurrentPage}
-        showPageJump
-        showPageSize
-        pageSize={pageSize}
-        pageSizeOptions={[5, 10, 25]}
-        onPageSizeChange={(size) => {
-          setPageSize(size);
-          setCurrentPage(1);
-        }}
-      />
+      <div className="mt-3 flex flex-col items-center gap-3 px-1 sm:flex-row sm:justify-between">
+        <PaginationSummary page={page} pageSize={pageSize} totalItems={STUDIOS.length} noun="studios" />
+        <Pagination
+          className="sm:w-auto"
+          currentPage={page}
+          totalPages={totalPages}
+          onPageChange={setPage}
+          siblingCount={1}
+          showPageSize
+          pageSize={pageSize}
+          pageSizeOptions={[4, 6, 8]}
+          onPageSizeChange={(size) => {
+            setPageSize(size);
+            setPage(1);
+          }}
+        />
+      </div>
     </div>
   );
-}`;
+}
+`;
 
-<ExampleShowcase minHeight={220} headingLevel={2}
+export const paginationCode = extractCode("src/components/custom/blocks/PaginationBlock.tsx");
+
+<ExampleShowcase minHeight={320} headingLevel={2}
   name="pagination"
-  colorControl
   columns={1}
   installation={<Installation name="pagination" usage="below" />}
   examples={[
@@ -151,111 +233,65 @@ export default function CustomerDirectory() {
       title: "Pagination",
       description: "Hold `currentPage` yourself and update it from `onPageChange`.",
       propNotes: [
-        {
-          prop: "currentPage",
-          effect:
-            "and `totalPages` are both required — the component holds no state of its own.",
-        },
-        {
-          prop: "onPageChange",
-          effect:
-            "returns the target page number from a number click or the prev/next buttons.",
-        },
+        { prop: "currentPage", effect: "and `totalPages` are required. The component holds no state of its own." },
       ],
-      props: { example: "bare", totalPages: 10, currentPage: 1 },
+      props: { example: "bare", totalPages: 20, currentPage: 8 },
       usage: usageDefault,
-      code: extractCode("src/components/custom/blocks/PaginationBlock.tsx"),
+      code: paginationCode,
     },
     {
-      title: "Sibling count",
-      propNotes: [
-        {
-          prop: "siblingCount",
-          value: '{2}',
-          effect:
-            "is how many numbers flank the active page before an ellipsis. Raise it for wide desktop layouts.",
-        },
-      ],
-      props: { example: "bare", totalPages: 100, currentPage: 50, siblingCount: 1 },
-      usage: usageSiblingCount,
+      title: "Solid",
+      description: "The sliding pill takes the primary colour.",
+      propNotes: [{ prop: "variant", value: '"solid"', effect: "slides a `bg-primary` pill under the active page." }],
+      props: { example: "bare", variant: "solid", siblingCount: 1, totalPages: 12, currentPage: 4 },
+      usage: usageSolid,
+      code: paginationCode,
     },
     {
-      title: "Jump to page & rows per page",
-      description: "Both controls are opt-in booleans; the page-size dropdown reports through `onPageSizeChange`.",
-      propNotes: [
-        {
-          prop: "showPageJump",
-          effect:
-            "adds a number input — type a page and press Enter, tab away, or hit Go. Out-of-range values clamp to the edges.",
-        },
-        {
-          prop: "showPageSize",
-          effect:
-            "adds a rows-per-page dropdown. Pass `pageSize`, `pageSizeOptions` and `onPageSizeChange`, then re-derive `totalPages`.",
-        },
-      ],
-      props: {
-        example: "bare",
-        totalPages: 24,
-        currentPage: 1,
-        siblingCount: 1,
-        showPageJump: true,
-        showPageSize: true,
-        pageSize: 10,
-        pageSizeOptions: [10, 20, 50, 100],
-      },
-      usage: usageControls,
+      title: "Compact",
+      description: "Previous, \"Page 3 of 12\" and Next in one track, for tight spaces.",
+      propNotes: [{ prop: "layout", value: '"compact"', effect: "swaps the numbers for a live page label." }],
+      props: { example: "bare", layout: "compact", totalPages: 12, currentPage: 3 },
+      usage: usageCompact,
+      code: paginationCode,
     },
     {
-      title: "Dropdown page picker",
-      propNotes: [
-        {
-          prop: "pageJumpVariant",
-          value: '"select"',
-          effect:
-            "swaps the free-typed input for a dropdown that lists every page — handy for smaller page counts.",
-        },
-      ],
-      props: {
-        example: "bare",
-        totalPages: 24,
-        currentPage: 7,
-        siblingCount: 1,
-        showPageJump: true,
-        pageJumpVariant: "select",
-      },
-      usage: usagePageSelect,
+      title: "Jump to page",
+      description: "A typed page number, clamped to the range.",
+      propNotes: [{ prop: "showPageJump", effect: "adds a \"Go to\" field that commits on Enter or the arrow button." }],
+      props: { example: "bare", siblingCount: 1, showPageJump: true, totalPages: 40, currentPage: 1 },
+      usage: usageJump,
+      code: paginationCode,
     },
     {
-      title: "In a data table",
+      title: "Page select",
+      description: "Every page in a menu, best for a modest page count.",
+      propNotes: [{ prop: "pageJumpVariant", value: '"select"', effect: "lists every page instead of taking typed input." }],
+      props: { example: "bare", siblingCount: 1, showPageJump: true, pageJumpVariant: "select", totalPages: 24, currentPage: 7 },
+      usage: usageSelect,
+      code: paginationCode,
+    },
+    {
+      title: "Studio directory",
+      description: "A results list with a summary, rows per page and generated logo marks.",
       propNotes: [
-        {
-          prop: "totalPages",
-          effect:
-            "is yours to derive — `Math.ceil(rows.length / pageSize)` — and pairs naturally with a range readout.",
-        },
+        { prop: "showPageSize", effect: "adds a rows-per-page menu. Reset `currentPage` to 1 when it changes." },
       ],
-      props: {
-        example: "table",
-        totalPages: 10,
-        currentPage: 1,
-        showPageJump: true,
-        showPageSize: true,
-        pageSize: 5,
-        pageSizeOptions: [5, 10, 25],
-      },
-      usage: usageTable,
+      props: { example: "directory" },
+      ground: "stone",
+      usage: usageDirectory,
+      code: paginationCode,
     },
   ]}
 />
 
 ## About Shadcn Pagination
 
-**What it is.** `Pagination` renders page buttons with ellipsis collapsing (`siblingCount`), Previous and Next buttons that disable at the ends, an optional `showPageJump` control (numeric input or `pageJumpVariant="select"` dropdown), and a `showPageSize` rows-per-page dropdown. It draws the controls only; you slice the data.
+**What it is.** `Pagination` is a controlled page navigator. It turns `currentPage` and `totalPages` into a fixed-width run of page numbers with a gap on either side of the current page, and reports the page the user picks. `PaginationSummary`, `PaginationPageSize`, `PaginationPageJump` and `PaginationMenu` are exported parts you can place anywhere.
 
-**How it is built.** Strictly controlled via `currentPage`, `totalPages`, and `onPageChange` so client-side and server-side datasets use the exact same API. Page numbers are buttons, not links, and the rows-per-page and page dropdowns are custom listboxes rather than native `<select>` elements.
+**How it is built.** Plain React and Tailwind with theme tokens, no animation library: the sliding pill, the hover pill (`useHoverPill`) and the blur entrances run on CSS transitions and the Web Animations API from `@/lib/animate`. Icons come from the animated icon set. Under `prefers-reduced-motion` the end state shows at once.
 
-**When to use it.** Use `Pagination` below <DocLink to="table">Table</DocLink>, search results, and galleries. For client-side paging of in-memory rows, <DocLink to="table">Table</DocLink> includes a pager.
+**When to use it.** Tables, result lists, galleries and search pages where the user needs to know where they are. Keep the default for desktop lists, `layout="compact"` for mobile or dense toolbars. On screens under 640 px the cells shrink and the sibling count caps at one.
 
 ## For AI agents
 
@@ -263,18 +299,17 @@ export default function CustomerDirectory() {
 
 **When to use**
 
-- Controlled page navigation for tables, search results, or multi-page lists (`currentPage`, `totalPages`, `onPageChange`)
+- Page navigation for a table, search results or a gallery (`currentPage`, `totalPages`, `onPageChange`)
 
 **When not to use**
 
-- Client-side tables that already use <DocLink to="table">Table</DocLink> built-in pagination
+- A carousel with a few slides, use <DocLink to="carousel">Carousel</DocLink>
+- Client-side paging wired to rows, search and sorting, use <DocLink to="table">Table</DocLink>
 
 **Agent notes**
 
-- Named export: `import { Pagination } from "@/components/custom/blocks/PaginationBlock"`
-- Both `currentPage` (1-based) and `totalPages` are required; re-derive `totalPages` when `onPageSizeChange` updates `pageSize`, and reset `currentPage` to 1.
-- Below the `md` breakpoint the number list always uses one sibling and Previous/Next move to their own row, so `siblingCount` only affects wider screens.
-- Extra `nav` attributes (`className`, `style`, `id`) pass to the root. The atomic parts (`PaginationItem`, `PaginationPrevious`, `PaginationNext`, `PaginationEllipsis`, `PaginationPageSize`, `PaginationPageJump`) are also named exports.
+- Import: `import { Pagination } from "@/components/custom/blocks/PaginationBlock"`. Both `currentPage` (1-based) and `totalPages` are required.
+- When `onPageSizeChange` fires, recompute `totalPages` and reset `currentPage` to 1. The `color` prop of the earlier version was removed: the accent follows the theme tokens.
 
 </AgentBrief>
 
@@ -283,222 +318,56 @@ export default function CustomerDirectory() {
 <div className="overflow-x-auto">
   <table>
     <thead>
-      <tr>
-        <th>Prop</th>
-        <th>Type</th>
-        <th>Default</th>
-        <th>Description</th>
-      </tr>
+      <tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr>
     </thead>
     <tbody>
-      <tr>
-        <td>
-          <code>currentPage</code>
-        </td>
-        <td>
-          <code>number</code>
-        </td>
-        <td>
-          <strong>Required</strong>
-        </td>
-        <td>
-          The currently active page number. Drives the active state styling and
-          ellipsis calculation.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>totalPages</code>
-        </td>
-        <td>
-          <code>number</code>
-        </td>
-        <td>
-          <strong>Required</strong>
-        </td>
-        <td>The absolute total number of pages available in your dataset.</td>
-      </tr>
-      <tr>
-        <td>
-          <code>onPageChange</code>
-        </td>
-        <td>
-          <code>{`(page: number) => void`}</code>
-        </td>
-        <td>
-          <code>undefined</code>
-        </td>
-        <td>
-          Callback function fired when a user clicks a page number, or the
-          next/previous buttons. It returns the new target page number.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>siblingCount</code>
-        </td>
-        <td>
-          <code>number</code>
-        </td>
-        <td>
-          <code>2</code>
-        </td>
-        <td>
-          Determines how many page buttons to show on either side of the{" "}
-          <code>currentPage</code> before rendering an ellipsis. Increase this
-          for wider desktop screens.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>showEdges</code>
-        </td>
-        <td>
-          <code>boolean</code>
-        </td>
-        <td>
-          <code>true</code>
-        </td>
-        <td>
-          If true, renders the "Previous" and "Next" control buttons on the
-          extreme left and right of the pagination block.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>showPageJump</code>
-        </td>
-        <td>
-          <code>boolean</code>
-        </td>
-        <td>
-          <code>false</code>
-        </td>
-        <td>
-          Shows a "Go to page" control. Values outside{" "}
-          <code>1..totalPages</code> are clamped before{" "}
-          <code>onPageChange</code> fires.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>pageJumpVariant</code>
-        </td>
-        <td>
-          <code>"input" | "select"</code>
-        </td>
-        <td>
-          <code>"input"</code>
-        </td>
-        <td>
-          <code>"input"</code> is a number field with a Go button;{" "}
-          <code>"select"</code> is a dropdown listing every page.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>showPageSize</code>
-        </td>
-        <td>
-          <code>boolean</code>
-        </td>
-        <td>
-          <code>false</code>
-        </td>
-        <td>
-          Shows a "Rows per page" dropdown. Pair it with <code>pageSize</code>{" "}
-          and <code>onPageSizeChange</code>; without a handler picking a size does nothing.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>pageSize</code>
-        </td>
-        <td>
-          <code>number</code>
-        </td>
-        <td>
-          <code>10</code>
-        </td>
-        <td>
-          The currently selected rows-per-page value. If it isn't in{" "}
-          <code>pageSizeOptions</code> it is added to the list.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>pageSizeOptions</code>
-        </td>
-        <td>
-          <code>number[]</code>
-        </td>
-        <td>
-          <code>[10, 20, 50, 100]</code>
-        </td>
-        <td>The choices offered in the rows-per-page dropdown.</td>
-      </tr>
-      <tr>
-        <td>
-          <code>onPageSizeChange</code>
-        </td>
-        <td>
-          <code>{`(pageSize: number) => void`}</code>
-        </td>
-        <td>
-          <code>undefined</code>
-        </td>
-        <td>
-          Fired when the user picks a new rows-per-page value. Recompute{" "}
-          <code>totalPages</code> and usually reset <code>currentPage</code> to 1.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>color</code>
-        </td>
-        <td>
-          <code>string</code>
-        </td>
-        <td>
-          <code>undefined</code>
-        </td>
-        <td>
-          Themes the active page, focus rings, hover states, and dropdown selection highlights. Accepts the presets <code>"primary"</code>, <code>"indigo"</code>, <code>"rose"</code>, <code>"emerald"</code>, <code>"lavender"</code>, <code>"blue"</code> and <code>"zinc"</code>, or any CSS color string such as a hex or <code>rgb()</code> value. Unset uses the theme <code>--primary</code>.
-        </td>
-      </tr>
+      <tr><td><code>currentPage</code></td><td><code>{`number`}</code></td><td><code>{`required`}</code></td><td>The active page, starting at 1. Clamped to the range.</td></tr>
+      <tr><td><code>totalPages</code></td><td><code>{`number`}</code></td><td><code>{`required`}</code></td><td>How many pages there are.</td></tr>
+      <tr><td><code>onPageChange</code></td><td><code>{`(page: number) => void`}</code></td><td><code>{`undefined`}</code></td><td>Called with the target page from a number, Previous, Next or the jump controls.</td></tr>
+      <tr><td><code>siblingCount</code></td><td><code>{`number`}</code></td><td><code>{`2`}</code></td><td>Numbers either side of the current page. Screens under 640 px use at most 1.</td></tr>
+      <tr><td><code>showEdges</code></td><td><code>{`boolean`}</code></td><td><code>{`true`}</code></td><td>Shows the Previous and Next buttons.</td></tr>
+      <tr><td><code>variant</code></td><td><code>{`"default" | "solid"`}</code></td><td><code>{`"default"`}</code></td><td>Colour of the sliding pill: card white or primary.</td></tr>
+      <tr><td><code>size</code></td><td><code>{`"sm" | "md" | "lg"`}</code></td><td><code>{`"md"`}</code></td><td>Size of each cell. Small screens always use the smallest step.</td></tr>
+      <tr><td><code>layout</code></td><td><code>{`"pages" | "compact"`}</code></td><td><code>{`"pages"`}</code></td><td>Page numbers, or Previous, "Page 3 of 12" and Next.</td></tr>
+      <tr><td><code>showPageJump</code></td><td><code>{`boolean`}</code></td><td><code>{`false`}</code></td><td>Adds a "Go to" field.</td></tr>
+      <tr><td><code>pageJumpVariant</code></td><td><code>{`"input" | "select"`}</code></td><td><code>{`"input"`}</code></td><td>Typed number, or a menu of every page.</td></tr>
+      <tr><td><code>showPageSize</code></td><td><code>{`boolean`}</code></td><td><code>{`false`}</code></td><td>Adds a rows-per-page menu. Needs pageSize and onPageSizeChange.</td></tr>
+      <tr><td><code>pageSize</code></td><td><code>{`number`}</code></td><td><code>{`10`}</code></td><td>The selected rows per page.</td></tr>
+      <tr><td><code>pageSizeOptions</code></td><td><code>{`number[]`}</code></td><td><code>{`[10, 20, 50, 100]`}</code></td><td>Choices in the rows-per-page menu.</td></tr>
+      <tr><td><code>onPageSizeChange</code></td><td><code>{`(pageSize: number) => void`}</code></td><td><code>{`undefined`}</code></td><td>Called when a new size is picked.</td></tr>
     </tbody>
   </table>
 </div>
 
 ## Works with other components
 
-- Put `Pagination` below a <DocLink to="table">Table</DocLink> for server-paginated datasets, and leave the Table's own pager off with `pageSize={0}`.
-- Use <DocLink to="table">Table</DocLink> when you want client-side paging wired to rows, search and sorting for you.
-- Place it at the bottom of a <DocLink to="card">Card</DocLink> that holds a results list or a gallery.
+- Put `Pagination` under a <DocLink to="table">Table</DocLink> or <DocLink to="data-grid">Data Grid</DocLink> that you page on the server.
+- Use <DocLink to="table">Table</DocLink> when you want paging wired to rows, search and sorting for you.
+- Place it at the foot of a <DocLink to="card">Card</DocLink> holding a results list or a gallery.
 
 ## How does siblingCount decide which page numbers Pagination shows?
 
-`siblingCount` is how many numbers sit either side of `currentPage`. The first and last page always stay visible, with an ellipsis for each gap. When `totalPages` is at most `siblingCount + 5`, every page shows. Below the `md` breakpoint a fixed one-sibling layout is used instead.
+`siblingCount` is how many numbers sit either side of `currentPage`. The first and last page always show, with an ellipsis for each gap, and the count of cells stays at `2 * siblingCount + 5` so the track never changes width. When `totalPages` fits in that count, every page shows.
 
 ## How do I connect Pagination to the Next.js router or a URL?
 
-Read the page from your route, for example a `page` search param, pass it as `currentPage`, and call `router.push` or `setSearchParams` inside `onPageChange`. The numbers are `<button>` elements, not links, so crawlers will not follow them. The file has no `next/*` imports and only needs `lucide-react`.
+Read the page from your route (a `page` search param), pass it as `currentPage`, and call `router.push` or `setSearchParams` inside `onPageChange`. The numbers are buttons, not links, so crawlers will not follow them.
 
-## How do the jump-to-page controls work in Pagination?
+## How does the sliding pill work in Pagination?
 
-`showPageJump` adds a number input that commits on Enter, blur or the Go button. Values below 1 or above `totalPages` are clamped, and non-numbers reset to the current page. With `pageJumpVariant="select"` it becomes a dropdown listing every page, which suits small page counts.
+The active cell is measured with `offsetLeft` and `offsetWidth`, and one pill transitions `left` and `width` over 700 ms. A `ResizeObserver` re-measures it when the track resizes. A second, fainter pill follows the pointer and keyboard focus through `useHoverPill`.
 
-## How do I add a rows-per-page selector to Pagination?
+## How does the jump-to-page field behave?
 
-Set `showPageSize` and pass `pageSize`, `pageSizeOptions` and `onPageSizeChange`. The callback receives a number. Store it, recompute `totalPages` with `Math.ceil(totalItems / pageSize)` and reset `currentPage` to 1. A `pageSize` missing from `pageSizeOptions` is added to the list automatically.
+`showPageJump` adds a number field that commits on Enter or the arrow button. Values outside 1 to `totalPages` are clamped, and only digits are accepted. With `pageJumpVariant="select"` it becomes a menu of every page.
+
+## How do I add a rows-per-page menu to Pagination?
+
+Set `showPageSize` with `pageSize`, `pageSizeOptions` and `onPageSizeChange`. Store the number, recompute `totalPages` with `Math.ceil(totalItems / pageSize)` and reset `currentPage` to 1.
 
 ## Is Pagination keyboard and screen reader friendly?
 
-The root is a `nav` labelled "pagination", the active page has `aria-current="page"`, and Previous and Next carry labels. In the dropdowns the trigger is a focusable button and Escape closes the list, but options are chosen with a pointer click, so they have no arrow-key navigation.
-
-## How do I change the Pagination accent color?
-
-Pass `color` as a preset name (`"indigo"`, `"rose"`, `"emerald"`, `"lavender"`, `"blue"`, `"zinc"` or `"primary"`) or any CSS color string. It sets a `--theme-color` variable on the `nav` that tints the active page, focus rings and dropdown highlights. Without `color`, everything follows the theme `--primary` token.
+The root is a `nav` labelled "Pagination", the active page has `aria-current="page"`, and every button has a label. The menus open with ArrowDown, move with the arrow keys, Home and End, and close on Escape with focus returned to the trigger.
 
 <DocsJsonLd slug="pagination" />
 <FaqJsonLd slug="pagination" />

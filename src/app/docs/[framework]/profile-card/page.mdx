@@ -8,24 +8,26 @@ import { extractCode } from "@/lib/code";
 
 # Profile Card
 
-A creator profile card (`ProfileCard`) with pointer-reactive aurora cover, verified seal, and counting stats, paired with a morphing `AccountMenu` variant.
+A person as a card (`ProfileCard`) with a pointer-reactive aurora cover, a verified seal, expandable skills and counting stats, paired with a morphing `AccountMenu`.
 
 export const usageDefault = `import { ProfileCard } from "@/components/custom/blocks/ProfileCardBlock";
 
 export default function ProfileCardExample() {
   return (
-    <div className="w-full py-8 flex items-center justify-center">
-      <ProfileCard
-        variant="aurora"
-        name="Nadia Karim"
-        role="Product & motion engineer"
-        location="United States"
-        verified={true}
-        active={true}
-        onFollowChange={(following) => {
-          console.log("Following:", following);
-        }}
-      />
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-lg p-4 sm:p-6 md:p-8 flex justify-center">
+        <ProfileCard
+          variant="aurora"
+          name="Nadia Karim"
+          role="Product & motion engineer"
+          location="United States"
+          verified={true}
+          active={true}
+          onFollowChange={(following) => {
+            console.log("Following:", following);
+          }}
+        />
+      </div>
     </div>
   );
 }`;
@@ -56,27 +58,20 @@ export default function AccountMenuExample() {
   installation={<Installation name="profile-card" usage="below" />}
   examples={[
     {
-      title: "Aurora Profile Card",
+      title: "Aurora",
+      ground: "stone",
       description:
-        "Creator profile card with pointer-reactive aurora cover, expandable skills, counting stats, and Follow button.",
+        "A pastel cover that drifts and flows toward the pointer, a spotlight that trails it across the card, expandable skills, counting stats and a Follow button.",
       propNotes: [
         {
           prop: "variant",
           value: '"aurora"',
-          effect:
-            "renders the pastel aurora cover card style.",
+          effect: "draws the drifting pastel cover, tinted by `cover`.",
         },
         {
           prop: "verified",
           value: "true",
-          effect:
-            "toggles the scalloped blue verified seal beside the name.",
-        },
-        {
-          prop: "active",
-          value: "true",
-          effect:
-            "toggles the pulsing green online dot on the avatar.",
+          effect: "draws the scalloped blue seal beside the name.",
         },
       ],
       props: {
@@ -106,7 +101,7 @@ export default function AccountMenuExample() {
         },
       ],
       props: {
-        variant: "account-menu",
+        component: "account-menu",
         showModal: true,
         showStorage: false,
       },
@@ -118,9 +113,9 @@ export default function AccountMenuExample() {
 
 ## About Profile Card
 
-**What it is.** `ProfileCard` renders a creator/member card with a pointer-reactive aurora cover, online `active` dot, `verified` badge, expandable skills, and Follow CTA, while `AccountMenu` provides an expandable account pill with status picker, workspace switcher, storage meter, and two-step sign out.
+**What it is.** `ProfileCard` renders a creator or member card with a pointer-reactive aurora cover, an online `active` dot, a `verified` badge, expandable skills, counting stats and a Follow CTA, while `AccountMenu` provides an expandable account pill with status picker, workspace switcher, storage meter, and two-step sign out.
 
-**How it is built.** Two focused components (`ProfileCardBlock` and `AccountMenuBlock`) bundled in the `profile-card` registry item, animated with plain CSS and the Web Animations API (no animation library) and installed together with the library's `Button`.
+**How it is built.** Two focused components (`ProfileCardBlock` and `AccountMenuBlock`) bundled in the `profile-card` registry item, animated with plain CSS and the Web Animations API (no animation library). Surfaces use theme tokens, so every preset restyles the card, and icons come from the shared animated icon set that installs with it.
 
 **When to use it.** Use `ProfileCard` for creator bios, team directories, and hover/modal user cards; use `AccountMenu` in app headers and sidebars. For full-screen user profiles, see <DocLink to="profile-page">Profile Page</DocLink>.
 
@@ -141,7 +136,7 @@ export default function AccountMenuExample() {
 - Named exports: `ProfileCard` (`ProfileCardBlock.tsx`) and `AccountMenu` (`AccountMenuBlock.tsx`) via the `profile-card` registry item
 - Toggle `showModal` and `showStorage` on `AccountMenu` to control initial expansion and storage meter visibility
 - `AccountMenu` also takes `avatar`, `defaultWorkspace`, `onStatusChange`, `onWorkspaceChange`, `onUpgrade`, `onProfile`, `onSettings`, `onShortcuts`, `onNewWorkspace`, `onSignOut` and `className`; a `workspaces` item is `{ id, name, plan, color? }`
-- `ProfileCard` `variant` only sets a `data-variant` attribute; `stats` items are `{ label, value, decimals?, compact? }` and only the first three render
+- `ProfileCard` has one look (`variant="aurora"`); `cover` colours it. `stats` items are `{ label, value, decimals?, compact? }` and only the first three render. Pass `avatar={null}` for initials
 - Both components are `forwardRef` to their root `div` and keep follow, save and status state internally
 
 </AgentBrief>
@@ -163,9 +158,9 @@ export default function AccountMenuExample() {
     <tbody>
       <tr>
         <td><code>variant</code></td>
-        <td><code>"aurora" | "account-menu"</code></td>
         <td><code>"aurora"</code></td>
-        <td>Only sets a <code>data-variant</code> attribute on the card; it does not change what renders. Use <code>AccountMenu</code> for the account menu.</td>
+        <td><code>"aurora"</code></td>
+        <td>The visual style: a drifting pastel aurora cover that follows the pointer.</td>
       </tr>
       <tr>
         <td><code>name</code></td>
@@ -195,7 +190,7 @@ export default function AccountMenuExample() {
         <td><code>avatar</code></td>
         <td><code>string</code></td>
         <td>Cloudinary portrait</td>
-        <td>Avatar portrait image URL.</td>
+        <td>Avatar portrait image URL. Pass <code>null</code> to show the name's initials on a stable colour.</td>
       </tr>
       <tr>
         <td><code>verified</code></td>
@@ -231,7 +226,7 @@ export default function AccountMenuExample() {
         <td><code>cover</code></td>
         <td><code>[string, string, string]</code></td>
         <td><code>["#a5f3fc", "#c4b5fd", "#fbcfe8"]</code></td>
-        <td>Three pastel colours for the pointer-reactive aurora cover.</td>
+        <td>Three pastel colours for the aurora cover.</td>
       </tr>
       <tr>
         <td><code>defaultFollowing</code></td>
@@ -329,6 +324,7 @@ export default function AccountMenuExample() {
 ## Works with other components
 
 - Embed `AccountMenu` inside <DocLink to="navbar">Navbar</DocLink> or <DocLink to="sidebar">Sidebar</DocLink> headers, or pair `ProfileCard` with <DocLink to="social-links">Social Links</DocLink>.
+- Use <DocLink to="card">Card</DocLink> instead when you want to compose a custom person tile from `CardHeader`, `CardContent` and `CardFooter` parts.
 
 ## How do I show the storage usage meter inside AccountMenu?
 
@@ -342,9 +338,9 @@ Use `onFollowChange(following)`, `onMessage()` and `onSaveChange(saved)`. Follow
 
 Pass `stats` as `{ label, value, decimals?, compact? }` objects. Only the first three render, and `compact` shortens thousands to `12.4k`. `skills` shows the first three chips with a `+n` chip for the rest, and `cover` takes three colors for the aurora.
 
-## Does the ProfileCard variant prop change its design?
+## How do I show initials instead of a portrait?
 
-No. `variant` accepts `"aurora"` or `"account-menu"` but only writes a `data-variant` attribute on the card, so both values render the same aurora card. For the expandable account pill, use the separate `AccountMenu` export from `AccountMenuBlock`, which `ProfileCardBlock` also re-exports.
+Pass `avatar={null}`. The card then draws the first letters of `name` on a colour picked from the name, so the same person keeps the same hue everywhere.
 
 ## How do I start AccountMenu collapsed as a pill?
 
@@ -352,7 +348,7 @@ Set `showModal={false}`. The menu then renders as a pill that expands on click, 
 
 ## What does the profile-card install add, and does it need Next.js?
 
-It installs `ProfileCardBlock`, `AccountMenuBlock` and the library `Button`, plus the npm package `motion`. There are no `next/*` imports and the avatar is a plain `img`, so it works in Vite. Animations switch off for `prefers-reduced-motion` through `useReducedMotion`.
+It installs `ProfileCardBlock`, `AccountMenuBlock` and the shared animated icon set, plus the npm package `motion` for `AccountMenu`. `ProfileCard` itself uses no animation library. There are no `next/*` imports and the avatar is a plain `img`, so it works in Vite. Its animations switch off for `prefers-reduced-motion`.
 
 <DocsJsonLd slug="profile-card" />
 <FaqJsonLd slug="profile-card" />

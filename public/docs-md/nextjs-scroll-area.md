@@ -1,12 +1,12 @@
 ---
 title: "Shadcn Scroll Area"
-description: "Shadcn Scroll Area. A cross-browser styled scroll container (`ScrollAreaBlock`) supporting vertical, horizontal (with mouse-wheel panning)."
+description: "Shadcn Scroll Area. A scroll container with a soft overlay scrollbar, edge fades that melt into the surface, a hover pill that glides between rows."
 url: https://avaraui.com/docs/nextjs/scroll-area
 ---
 
 # Shadcn Scroll Area
 
-A cross-browser styled scroll container (`ScrollAreaBlock`) supporting vertical, horizontal (with mouse-wheel panning), and dual-axis scrollbars plus `minimal`, `glass`, and `autoHide` modes.
+A scroll container with a soft overlay scrollbar, edge fades that melt into the surface, a hover pill that glides between rows, and a tab rail with a sliding pill.
 
 ## Installation
 
@@ -23,1114 +23,354 @@ npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
 npx shadcn@latest add @avara-ui/scroll-area
 ```
 
-## Scroll area
+## Hover pill list
 
-The styled scrollbar is scoped to a generated class, so global scrollbars are untouched.
+A tray list with a slim thumb that fades in with a blur, soft fades on the edges that hold more, and one pill that glides to the row under the pointer.
 
-- `className` is where the height or width constraint goes — without one there is nothing to scroll.
+- `hoverPill` adds one highlight that slides to the item marked `data-pill`.
+- `className` carries the height; without one there is nothing to scroll.
 
 ```tsx
-import { ScrollAreaBlock } from "@/components/custom/blocks/ScrollAreaBlock";
+import { ScrollArea } from "@/components/custom/blocks/ScrollAreaBlock";
 
-// The accent the preview themes its badges and pills with.
-const accent = {
-  badge: "bg-primary/10 text-primary border-primary/20",
-  pill: "bg-primary text-primary-foreground",
-};
+const logo = (slug: string, hex: string) => `https://cdn.simpleicons.org/${slug}/${hex}`;
 
-const messages = [
-  {
-    id: 1,
-    name: "Elena Rostova",
-    time: "12:45 PM",
-    unread: 2,
-    avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790158813/photo-1494790108377-be9c29b29330-1790158812212.jpg",
-    status: "online",
-    message: "Hey! Just pushed the updated Next.js typography engine.",
-  },
-  {
-    id: 2,
-    name: "Alex Rivers",
-    time: "11:30 AM",
-    unread: 0,
-    avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790150480/photo-1507003211169-0a1dd7228f2d-1790150482276.jpg",
-    status: "online",
-    message: "The new scroll area components look super clean!",
-  },
-  {
-    id: 3,
-    name: "Sophia Chen",
-    time: "Yesterday",
-    unread: 1,
-    avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790150483/photo-1534528741775-53994a69daeb-1790150482280.jpg",
-    status: "offline",
-    message: "Can we review the Figma tokens for dark mode theme colors?",
-  },
-  {
-    id: 4,
-    name: "Marcus Vance",
-    time: "Yesterday",
-    unread: 0,
-    avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790158814/photo-1500648767791-00dcc994a43e-1790158812212.jpg",
-    status: "online",
-    message: "Merged PR #108. All responsive unit tests are passing.",
-  },
-  {
-    id: 5,
-    name: "Aria Thorne",
-    time: "Aug 15",
-    unread: 0,
-    avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790158814/photo-1438761681033-6461ffad8d80-1790158812210.jpg",
-    status: "offline",
-    message: "Great work on the 60fps cursor animation performance fix!",
-  },
-  {
-    id: 6,
-    name: "Lucas Meyer",
-    time: "Aug 14",
-    unread: 0,
-    avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790158813/photo-1472099645785-5658abf4ff4e-1790158812210.jpg",
-    status: "offline",
-    message: "Deployed the latest documentation suite to production.",
-  },
-  {
-    id: 7,
-    name: "Daniel Kim",
-    time: "Aug 13",
-    unread: 3,
-    avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790159965/photo-1519085360753-af0119f7cbe7-1790159970113.jpg",
-    status: "online",
-    message: "Updated GraphQL schema resolvers for real-time notifications.",
-  },
-  {
-    id: 8,
-    name: "Maya Lin",
-    time: "Aug 12",
-    unread: 0,
-    avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790150481/photo-1517841905240-472988babdf9-1790150482277.jpg",
-    status: "online",
-    message: "Added automated E2E test suites for all interactive blocks.",
-  },
-  {
-    id: 9,
-    name: "Liam O'Connor",
-    time: "Aug 11",
-    unread: 0,
-    avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790150480/photo-1506794778202-cad84cf45f1d-1790150482275.jpg",
-    status: "offline",
-    message: "Optimized bundle size by tree-shaking icon dependencies.",
-  },
-  {
-    id: 10,
-    name: "Nina Patel",
-    time: "Aug 10",
-    unread: 0,
-    avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790150482/photo-1524504388940-b1c1722653e1-1790150482279.jpg",
-    status: "online",
-    message: "Configured Vercel Analytics and Sentry error monitoring.",
-  },
-  {
-    id: 11,
-    name: "Ethan Wright",
-    time: "Aug 09",
-    unread: 0,
-    avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790158814/photo-1522075469751-3a6694fb2f61-1790158812213.jpg",
-    status: "offline",
-    message: "Refactored theme customizer with HSL CSS variables.",
-  },
-  {
-    id: 12,
-    name: "Olivia Zhang",
-    time: "Aug 08",
-    unread: 0,
-    avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790150478/photo-1544005313-94ddf0286df2-1790150482273.jpg",
-    status: "offline",
-    message: "Published release notes for v2.4.0 UI component library.",
-  },
-];
-
-function DirectMessages() {
+function Tile({ src }: { src: string }) {
   return (
-    <div className="pr-2 flex flex-col gap-2">
-      <div className="flex items-center justify-between pb-2 mb-1 border-b border-border">
-        <h4 className="text-sm font-semibold leading-none text-foreground">
-          Direct Messages
-        </h4>
-        <span className={"text-[11px] px-2.5 py-0.5 rounded-full font-semibold border " + accent.badge}>
-          3 Unread
-        </span>
-      </div>
-
-      {messages.map((item) => (
-        <div
-          key={item.id}
-          className="group p-3 rounded-xl border cursor-pointer transition-all duration-200 flex items-start gap-3 bg-muted/60 border-border hover:border-foreground/20"
-        >
-          <div className="relative shrink-0">
-            <img
-              src={item.avatar}
-              alt={item.name}
-              className="w-9 h-9 rounded-full object-cover border border-border"
-            />
-            <span
-              className={
-                "absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full border-2 border-card " +
-                (item.status === "online" ? "bg-emerald-500" : "bg-muted-foreground")
-              }
-            />
-          </div>
-
-          <div className="flex flex-col gap-0.5 flex-1 min-w-0">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-semibold truncate">{item.name}</span>
-              <span className="text-[10px] whitespace-nowrap text-muted-foreground/70">
-                {item.time}
-              </span>
-            </div>
-            <p className="text-xs truncate leading-snug text-muted-foreground">
-              {item.message}
-            </p>
-          </div>
-
-          {item.unread > 0 && (
-            <span className={"shrink-0 w-4 h-4 rounded-full text-[10px] font-semibold flex items-center justify-center " + accent.pill}>
-              {item.unread}
-            </span>
-          )}
-        </div>
-      ))}
-    </div>
+    <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-white shadow-[0_1px_2px_rgba(0,0,0,0.06),0_6px_14px_-8px_rgba(0,0,0,0.18)]">
+      <img src={src} alt="" className="size-5 object-contain" />
+    </span>
   );
 }
 
-export default function MessageList() {
+const apps = [
+  { name: "Stripe", note: "Payments and invoices", logo: logo("stripe", "635BFF"), on: true },
+  { name: "Figma", note: "Design files and tokens", logo: logo("figma", "F24E1E"), on: true },
+  { name: "Notion", note: "Docs and wikis", logo: logo("notion", "000000"), on: false },
+  { name: "Linear", note: "Issues and cycles", logo: logo("linear", "5E6AD2"), on: true },
+  { name: "Discord", note: "Team messaging", logo: logo("discord", "5865F2"), on: true },
+  { name: "GitHub", note: "Repos and pull requests", logo: logo("github", "181717"), on: true },
+  { name: "Vercel", note: "Deploys and previews", logo: logo("vercel", "000000"), on: false },
+  { name: "Shopify", note: "Storefront and orders", logo: logo("shopify", "7AB55C"), on: false },
+  { name: "Supabase", note: "Database and auth", logo: logo("supabase", "3FCF8E"), on: true },
+  { name: "Framer", note: "Sites and prototypes", logo: logo("framer", "0055FF"), on: false },
+];
+
+export default function ListExample() {
   return (
-    <ScrollAreaBlock
-      className="rounded-2xl border bg-card text-card-foreground border-border shadow-sm h-[500px] w-full max-w-md sm:max-w-lg pl-4 pt-4 pb-4 pr-1"
-    >
-      <DirectMessages />
-    </ScrollAreaBlock>
+    <div className="rounded-[1.75rem] bg-card p-2 ring-1 ring-[#F7F7F6] shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] dark:ring-border/60">
+      <div className="px-3 pb-2 pt-3">
+        <p className="text-sm font-medium text-foreground">Connected apps</p>
+        <p className="text-xs text-muted-foreground">{apps.filter((a) => a.on).length} of {apps.length} on</p>
+      </div>
+      <ScrollArea hoverPill className="h-[320px] rounded-[1.25rem]" contentClassName="px-1 pb-1">
+        {apps.map((app) => (
+          <div
+            key={app.name}
+            data-reveal
+            data-pill
+            className="relative z-10 flex items-center gap-3 rounded-2xl px-2 py-2"
+          >
+            <Tile src={app.logo} />
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-sm font-medium text-foreground">{app.name}</p>
+              <p className="truncate text-xs text-muted-foreground">{app.note}</p>
+            </div>
+            <span
+              className={
+                app.on
+                  ? "inline-flex items-center gap-1.5 rounded-full bg-[#F7F7F6] px-2.5 py-1 text-xs text-foreground dark:bg-background/50"
+                  : "inline-flex items-center gap-1.5 rounded-full bg-[#F7F7F6] px-2.5 py-1 text-xs text-muted-foreground opacity-60 dark:bg-background/50"
+              }
+            >
+              <span className={app.on ? "size-1.5 rounded-full bg-emerald-500" : "size-1.5 rounded-full bg-muted-foreground/50"} />
+              {app.on ? "On" : "Off"}
+            </span>
+          </div>
+        ))}
+      </ScrollArea>
+    </div>
   );
 }
 ```
 
-## Horizontal
+## Scrolling tabs
 
-- Set `orientation="horizontal"` to apply the matching overflow utilities and move the bar to the bottom edge. The inner row needs `w-max` to overflow.
-- `wheelToHorizontal={true}` is on by default here: a mouse wheel pans the row left and right. Once the row hits either end the wheel scrolls the page again.
+A tab rail that scrolls sideways when it runs out of room. One pill slides to the active tab and a fainter one follows the pointer.
+
+- `ScrollAreaTabs` wraps a horizontal `ScrollArea` and brings the active tab into view.
 
 ```tsx
-import { ScrollAreaBlock } from "@/components/custom/blocks/ScrollAreaBlock";
+import { useRef, useState } from "react";
+import { ScrollAreaTabs } from "@/components/custom/blocks/ScrollAreaBlock";
+import { useSwapBlur } from "@/lib/animate";
 
-const artwork = [
-  {
-    id: 1,
-    title: "Alpine Lake Reflection",
-    author: "Julian Vance",
-    category: "Mountain",
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790146210/photo-1506744038136-46273834b3fb-1790146212208.jpg",
-    avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790150480/photo-1507003211169-0a1dd7228f2d-1790150482276.jpg",
-  },
-  {
-    id: 2,
-    title: "Misty Evergreen Forest",
-    author: "Elena Rostova",
-    category: "Forest",
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790145141/photo-1448375240586-882707db888b-1790145143491.jpg",
-    avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790158813/photo-1494790108377-be9c29b29330-1790158812212.jpg",
-  },
-  {
-    id: 3,
-    title: "Northern Aurora Borealis",
-    author: "Sophia Chen",
-    category: "Aurora",
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790150482/photo-1531366936337-7c912a4589a7-1790150482280.jpg",
-    avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790150483/photo-1534528741775-53994a69daeb-1790150482280.jpg",
-  },
-  {
-    id: 4,
-    title: "Tropical Ocean Sunset",
-    author: "David K.",
-    category: "Beach",
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790146210/photo-1507525428034-b723cf961d3e-1790146212208.jpg",
-    avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790158814/photo-1500648767791-00dcc994a43e-1790158812212.jpg",
-  },
-  {
-    id: 5,
-    title: "Golden Autumn Wilderness",
-    author: "Aria Thorne",
-    category: "Autumn",
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg",
-    avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790158814/photo-1438761681033-6461ffad8d80-1790158812210.jpg",
-  },
-  {
-    id: 6,
-    title: "Cascading Canyon Falls",
-    author: "Lucas Meyer",
-    category: "Waterfall",
-    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790145141/photo-1434394354979-a235cd36269d-1790145143490.jpg",
-    avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790158813/photo-1472099645785-5658abf4ff4e-1790158812210.jpg",
-  },
-];
+const logo = (slug: string, hex: string) => `https://cdn.simpleicons.org/${slug}/${hex}`;
 
-function ArtworkRail() {
+function Tile({ src }: { src: string }) {
   return (
-    <div className="flex w-max space-x-4 sm:space-x-5 pb-2.5 pt-2 px-1">
-      {artwork.map((art) => (
-        <div
-          key={art.id}
-          className="group relative w-[200px] sm:w-[230px] shrink-0 rounded-2xl overflow-hidden border cursor-pointer transition-all duration-200 bg-card border-border hover:border-foreground/30"
-        >
-          <div className="relative h-[160px] sm:h-[190px] w-full overflow-hidden bg-muted">
-            <img
-              src={art.image}
-              alt={art.title}
-              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-            <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-semibold tracking-wide uppercase bg-black/50 backdrop-blur-md text-white border border-white/20">
-              {art.category}
-            </span>
-          </div>
-
-          <div className="p-3.5 sm:p-4 flex flex-col gap-2">
-            <h4 className="text-sm font-semibold truncate leading-snug">{art.title}</h4>
-            <div className="flex items-center gap-2 pt-1 border-t border-border">
-              <img
-                src={art.avatar}
-                alt={art.author}
-                className="w-5 h-5 rounded-full object-cover border border-border"
-              />
-              <span className="text-xs truncate text-muted-foreground">
-                {art.author}
-              </span>
-            </div>
-          </div>
-        </div>
-      ))}
-    </div>
+    <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-white shadow-[0_1px_2px_rgba(0,0,0,0.06),0_6px_14px_-8px_rgba(0,0,0,0.18)]">
+      <img src={src} alt="" className="size-5 object-contain" />
+    </span>
   );
 }
 
-export default function ArtworkScroller() {
-  // A horizontal area needs content wider than the box - w-max on the row.
+const tabs = [
+  { value: "stripe", label: "Stripe", logo: logo("stripe", "635BFF") },
+  { value: "figma", label: "Figma", logo: logo("figma", "F24E1E") },
+  { value: "linear", label: "Linear", logo: logo("linear", "5E6AD2") },
+  { value: "discord", label: "Discord", logo: logo("discord", "5865F2") },
+  { value: "github", label: "GitHub", logo: logo("github", "181717") },
+  { value: "supabase", label: "Supabase", logo: logo("supabase", "3FCF8E") },
+  { value: "vercel", label: "Vercel", logo: logo("vercel", "000000") },
+  { value: "framer", label: "Framer", logo: logo("framer", "0055FF") },
+];
+
+const about: Record<string, string> = {
+  stripe: "Charge cards, send invoices and reconcile payouts without leaving the dashboard.",
+  figma: "Pull colours, type and spacing tokens straight from your design files.",
+  linear: "Turn feedback into issues and keep cycles in step with what ships.",
+  discord: "Post deploys, alerts and approvals to the channels your team already reads.",
+  github: "Link pull requests to tasks and watch checks land in real time.",
+  supabase: "Query your database and manage auth users from one place.",
+  vercel: "Open a preview for every branch and promote it with one click.",
+  framer: "Publish marketing pages that stay in sync with your product.",
+};
+
+export default function TabsExample() {
+  const [value, setValue] = useState("stripe");
+  const panel = useRef<HTMLDivElement>(null);
+  useSwapBlur(panel, value);
+  const current = tabs.find((t) => t.value === value)!;
   return (
-    <ScrollAreaBlock
-      orientation="horizontal"
-      className="rounded-2xl border bg-card text-card-foreground border-border shadow-sm w-full max-w-[650px] p-6"
-    >
-      <ArtworkRail />
-    </ScrollAreaBlock>
+    <div className="rounded-[1.75rem] bg-card p-3 ring-1 ring-[#F7F7F6] shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] dark:ring-border/60 sm:p-4">
+      <ScrollAreaTabs tabs={tabs} value={value} onValueChange={setValue} aria-label="Integrations" />
+      <div ref={panel} className="flex items-start gap-3 px-1 pb-1 pt-5">
+        <span data-swap><Tile src={current.logo} /></span>
+        <div className="min-w-0">
+          <p data-swap className="text-sm font-medium text-foreground">{current.label}</p>
+          <p data-swap className="mt-1 text-xs leading-relaxed text-muted-foreground sm:text-sm">{about[value]}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+```
+
+## Snap rail
+
+A horizontal rail of cards that snaps to each card. A mouse wheel pans it sideways and hands the page back at either end.
+
+- Set `orientation="horizontal"` and `snap`, then give each item `snap-start`.
+- Use `variant="well"` for a groove with a lifted thumb, like the sliding pill.
+
+```tsx
+import { ScrollArea } from "@/components/custom/blocks/ScrollAreaBlock";
+
+const logo = (slug: string, hex: string) => `https://cdn.simpleicons.org/${slug}/${hex}`;
+
+function Tile({ src }: { src: string }) {
+  return (
+    <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-white shadow-[0_1px_2px_rgba(0,0,0,0.06),0_6px_14px_-8px_rgba(0,0,0,0.18)]">
+      <img src={src} alt="" className="size-5 object-contain" />
+    </span>
+  );
+}
+
+const releases = [
+  { name: "Stripe", version: "v14.2", note: "Billing portal links", logo: logo("stripe", "635BFF") },
+  { name: "Figma", version: "v9.0", note: "Variables sync", logo: logo("figma", "F24E1E") },
+  { name: "Linear", version: "v3.8", note: "Cycle reports", logo: logo("linear", "5E6AD2") },
+  { name: "Discord", version: "v5.1", note: "Threaded alerts", logo: logo("discord", "5865F2") },
+  { name: "GitHub", version: "v2.7", note: "Check annotations", logo: logo("github", "181717") },
+  { name: "Supabase", version: "v1.9", note: "Row level previews", logo: logo("supabase", "3FCF8E") },
+];
+
+export default function SnapExample() {
+  return (
+    <div className="rounded-[1.75rem] bg-card p-2 ring-1 ring-[#F7F7F6] shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] dark:ring-border/60">
+      <p className="px-3 pb-2 pt-3 text-sm font-medium text-foreground">Latest releases</p>
+      <ScrollArea
+        orientation="horizontal"
+        snap
+        className="rounded-[1.25rem]"
+        contentClassName="flex gap-2 px-1 pb-5"
+        variant="well"
+      >
+      {releases.map((r) => (
+        <article
+          key={r.name}
+          data-reveal
+          className="w-[12rem] shrink-0 snap-start rounded-[1.25rem] bg-[#F7F7F6] p-4 dark:bg-background/50 sm:w-[14rem]"
+        >
+          <Tile src={r.logo} />
+          <p className="mt-4 text-sm font-medium text-foreground">{r.name}</p>
+          <p className="text-xs text-muted-foreground">{r.note}</p>
+          <span className="mt-4 inline-flex rounded-full bg-card px-2.5 py-1 text-xs text-foreground">
+            {r.version}
+          </span>
+        </article>
+      ))}
+      </ScrollArea>
+    </div>
   );
 }
 ```
 
 ## Both axes
 
-- Set `orientation="both"` to render and style a scrollbar on each axis.
+A wide table that scrolls in both directions, with fades on every edge that still has content.
+
+- Set `orientation="both"` to scroll either way; the bars share the corner without overlapping.
 
 ```tsx
-import { ScrollAreaBlock } from "@/components/custom/blocks/ScrollAreaBlock";
+import { ScrollArea } from "@/components/custom/blocks/ScrollAreaBlock";
 
-// The accent the preview themes its badges and pills with.
-const accent = {
-  badge: "bg-primary/10 text-primary border-primary/20",
-  pill: "bg-primary text-primary-foreground",
-};
+const logo = (slug: string, hex: string) => `https://cdn.simpleicons.org/${slug}/${hex}`;
 
-const columns = [
-  {
-    column: "Backlog",
-    tasks: [
-      { name: "Figma UI Token Export", tag: "Design", size: "3.1 MB" },
-      { name: "GraphQL Schema Draft", tag: "API", size: "1.8 MB" },
-      { name: "Unit Tests for ScrollArea", tag: "Testing", size: "2.4 MB" },
-      { name: "Lighthouse Performance Audit", tag: "SEO", size: "4.0 MB" },
-      { name: "Redis Cache Layer Setup", tag: "Backend", size: "2.9 MB" },
-      { name: "i18n Multi-language Specs", tag: "Locale", size: "1.2 MB" },
-      { name: "Storybook UI Documentation", tag: "Docs", size: "3.7 MB" },
-    ],
-  },
-  {
-    column: "In Progress",
-    tasks: [
-      { name: "OAuth 2.0 Auth Flow", tag: "Security", size: "4.2 MB" },
-      { name: "Stripe Billing Portal", tag: "Payments", size: "2.8 MB" },
-      { name: "Dark Mode Theme Tokens", tag: "Styling", size: "1.5 MB" },
-      { name: "Websocket Event Hub", tag: "Backend", size: "5.1 MB" },
-      { name: "Notification Push Service", tag: "Infra", size: "3.3 MB" },
-      { name: "Search Index Optimization", tag: "Algolia", size: "6.4 MB" },
-      { name: "Realtime Analytics Engine", tag: "Telemetry", size: "4.8 MB" },
-    ],
-  },
-  {
-    column: "Under Review",
-    tasks: [
-      { name: "Scroll Area Both Axes", tag: "UI Block", size: "3.4 MB" },
-      { name: "Motion Physics", tag: "Animation", size: "6.0 MB" },
-      { name: "PostgreSQL Migration", tag: "Database", size: "8.2 MB" },
-      { name: "S3 Asset Optimizer", tag: "Storage", size: "1.9 MB" },
-      { name: "JWT Token Rotation Spec", tag: "Auth", size: "2.2 MB" },
-      { name: "Docker Container Health", tag: "DevOps", size: "5.5 MB" },
-      { name: "Tailwind CSS Plugin Sync", tag: "Styling", size: "1.6 MB" },
-    ],
-  },
-  {
-    column: "QA Testing",
-    tasks: [
-      { name: "Mobile Safari Touch Test", tag: "Mobile", size: "2.3 MB" },
-      { name: "Keyboard Nav Accessibility", tag: "a11y", size: "1.7 MB" },
-      { name: "Cross Browser Flex Layout", tag: "CSS", size: "3.9 MB" },
-      { name: "Image Lazy Load Verify", tag: "Perf", size: "2.0 MB" },
-      { name: "E2E Playwright Automation", tag: "Testing", size: "7.1 MB" },
-      { name: "API Error Fallback Check", tag: "Resilience", size: "1.4 MB" },
-      { name: "Form Validation Edge Cases", tag: "Forms", size: "2.5 MB" },
-    ],
-  },
-  {
-    column: "Approved",
-    tasks: [
-      { name: "Typography System Engine", tag: "Core UI", size: "2.1 MB" },
-      { name: "Cursor Animation Fix", tag: "Physics", size: "1.1 MB" },
-      { name: "Custom Code Block Line Steps", tag: "Docs", size: "4.5 MB" },
-      { name: "Data Grid Sorting Filter", tag: "Table", size: "7.3 MB" },
-      { name: "Skeleton Profile Centering", tag: "Layout", size: "1.3 MB" },
-      { name: "Resizable Sandbox Drag", tag: "UX", size: "3.0 MB" },
-      { name: "Header Sticky Navigation", tag: "Site", size: "2.7 MB" },
-    ],
-  },
-  {
-    column: "Production",
-    tasks: [
-      { name: "Vercel Edge Deployment", tag: "DevOps", size: "12.4 MB" },
-      { name: "CDN Cache Headers", tag: "Network", size: "0.8 MB" },
-      { name: "Global Design Tokens v2", tag: "Design", size: "5.6 MB" },
-      { name: "Production Analytics Hook", tag: "Telemetry", size: "3.2 MB" },
-      { name: "Sentry Error Monitoring", tag: "Observability", size: "4.1 MB" },
-      { name: "SSL TLS Certificate Auto", tag: "Security", size: "0.5 MB" },
-      { name: "Zero Downtime Deploy Script", tag: "CI/CD", size: "6.8 MB" },
-    ],
-  },
+const columns = ["Free", "Starter", "Pro", "Team", "Business", "Enterprise"];
+const rows = [
+  { name: "Projects", cells: ["3", "10", "50", "200", "1,000", "Unlimited"] },
+  { name: "Members", cells: ["1", "3", "10", "25", "100", "Unlimited"] },
+  { name: "Storage", cells: ["1 GB", "10 GB", "100 GB", "500 GB", "2 TB", "Custom"] },
+  { name: "Integrations", cells: ["2", "5", "15", "40", "All", "All"] },
+  { name: "History", cells: ["7 days", "30 days", "90 days", "1 year", "3 years", "Custom"] },
+  { name: "Support", cells: ["Docs", "Email", "Email", "Priority", "Priority", "Dedicated"] },
 ];
 
-function Board() {
+export default function GridExample() {
   return (
-    <div className="flex w-max space-x-5 pb-5 pr-5">
-      {columns.map((col) => (
-        <div key={col.column} className="flex flex-col gap-3.5 w-[210px] shrink-0">
-          <div className="flex items-center justify-between px-1">
-            <span className="text-xs font-semibold">{col.column}</span>
-            <span className={"text-[10px] px-2 py-0.5 rounded-full font-semibold border " + accent.badge}>
-              {col.tasks.length}
-            </span>
-          </div>
-
-          {col.tasks.map((task) => (
-            <div
-              key={task.name}
-              className="p-3.5 rounded-xl border cursor-pointer transition-all duration-200 flex flex-col gap-2 bg-muted/60 border-border hover:border-foreground/20 text-foreground"
-            >
-              <div className="flex items-center justify-between">
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/70">
-                  {task.tag}
-                </span>
-                <span className="text-[10px] text-muted-foreground/70">
-                  {task.size}
-                </span>
-              </div>
-              <span className="text-xs font-semibold leading-snug">{task.name}</span>
-            </div>
-          ))}
-        </div>
-      ))}
-    </div>
-  );
-}
-
-export default function BoardScroller() {
-  // Content taller AND wider than the box, so both bars appear.
-  return (
-    <ScrollAreaBlock
+    <ScrollArea
       orientation="both"
-      className="rounded-2xl border bg-card text-card-foreground border-border shadow-sm h-[500px] w-full p-6"
+      className="h-[300px] rounded-[1.75rem] bg-card ring-1 ring-[#F7F7F6] shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] dark:ring-border/60"
+      contentClassName="p-3"
+      variant="well"
     >
-      <Board />
-    </ScrollAreaBlock>
-  );
-}
-```
-
-## Minimal
-
-- Set `variant="minimal"` to slim the thumb down for dense UI.
-
-```tsx
-import { ScrollAreaBlock } from "@/components/custom/blocks/ScrollAreaBlock";
-
-// The accent the preview themes its badges and pills with.
-const accent = {
-  badge: "bg-primary/10 text-primary border-primary/20",
-  pill: "bg-primary text-primary-foreground",
-};
-
-const messages = [
-  {
-    id: 1,
-    name: "Elena Rostova",
-    time: "12:45 PM",
-    unread: 2,
-    avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790158813/photo-1494790108377-be9c29b29330-1790158812212.jpg",
-    status: "online",
-    message: "Hey! Just pushed the updated Next.js typography engine.",
-  },
-  {
-    id: 2,
-    name: "Alex Rivers",
-    time: "11:30 AM",
-    unread: 0,
-    avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790150480/photo-1507003211169-0a1dd7228f2d-1790150482276.jpg",
-    status: "online",
-    message: "The new scroll area components look super clean!",
-  },
-  {
-    id: 3,
-    name: "Sophia Chen",
-    time: "Yesterday",
-    unread: 1,
-    avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790150483/photo-1534528741775-53994a69daeb-1790150482280.jpg",
-    status: "offline",
-    message: "Can we review the Figma tokens for dark mode theme colors?",
-  },
-  {
-    id: 4,
-    name: "Marcus Vance",
-    time: "Yesterday",
-    unread: 0,
-    avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790158814/photo-1500648767791-00dcc994a43e-1790158812212.jpg",
-    status: "online",
-    message: "Merged PR #108. All responsive unit tests are passing.",
-  },
-  {
-    id: 5,
-    name: "Aria Thorne",
-    time: "Aug 15",
-    unread: 0,
-    avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790158814/photo-1438761681033-6461ffad8d80-1790158812210.jpg",
-    status: "offline",
-    message: "Great work on the 60fps cursor animation performance fix!",
-  },
-  {
-    id: 6,
-    name: "Lucas Meyer",
-    time: "Aug 14",
-    unread: 0,
-    avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790158813/photo-1472099645785-5658abf4ff4e-1790158812210.jpg",
-    status: "offline",
-    message: "Deployed the latest documentation suite to production.",
-  },
-  {
-    id: 7,
-    name: "Daniel Kim",
-    time: "Aug 13",
-    unread: 3,
-    avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790159965/photo-1519085360753-af0119f7cbe7-1790159970113.jpg",
-    status: "online",
-    message: "Updated GraphQL schema resolvers for real-time notifications.",
-  },
-  {
-    id: 8,
-    name: "Maya Lin",
-    time: "Aug 12",
-    unread: 0,
-    avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790150481/photo-1517841905240-472988babdf9-1790150482277.jpg",
-    status: "online",
-    message: "Added automated E2E test suites for all interactive blocks.",
-  },
-  {
-    id: 9,
-    name: "Liam O'Connor",
-    time: "Aug 11",
-    unread: 0,
-    avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790150480/photo-1506794778202-cad84cf45f1d-1790150482275.jpg",
-    status: "offline",
-    message: "Optimized bundle size by tree-shaking icon dependencies.",
-  },
-  {
-    id: 10,
-    name: "Nina Patel",
-    time: "Aug 10",
-    unread: 0,
-    avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790150482/photo-1524504388940-b1c1722653e1-1790150482279.jpg",
-    status: "online",
-    message: "Configured Vercel Analytics and Sentry error monitoring.",
-  },
-  {
-    id: 11,
-    name: "Ethan Wright",
-    time: "Aug 09",
-    unread: 0,
-    avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790158814/photo-1522075469751-3a6694fb2f61-1790158812213.jpg",
-    status: "offline",
-    message: "Refactored theme customizer with HSL CSS variables.",
-  },
-  {
-    id: 12,
-    name: "Olivia Zhang",
-    time: "Aug 08",
-    unread: 0,
-    avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790150478/photo-1544005313-94ddf0286df2-1790150482273.jpg",
-    status: "offline",
-    message: "Published release notes for v2.4.0 UI component library.",
-  },
-];
-
-function DirectMessages() {
-  return (
-    <div className="pr-2 flex flex-col gap-2">
-      <div className="flex items-center justify-between pb-2 mb-1 border-b border-border">
-        <h4 className="text-sm font-semibold leading-none text-foreground">
-          Direct Messages
-        </h4>
-        <span className={"text-[11px] px-2.5 py-0.5 rounded-full font-semibold border " + accent.badge}>
-          3 Unread
-        </span>
-      </div>
-
-      {messages.map((item) => (
-        <div
-          key={item.id}
-          className="group p-3 rounded-xl border cursor-pointer transition-all duration-200 flex items-start gap-3 bg-muted/60 border-border hover:border-foreground/20"
-        >
-          <div className="relative shrink-0">
-            <img
-              src={item.avatar}
-              alt={item.name}
-              className="w-9 h-9 rounded-full object-cover border border-border"
-            />
-            <span
-              className={
-                "absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full border-2 border-card " +
-                (item.status === "online" ? "bg-emerald-500" : "bg-muted-foreground")
-              }
-            />
-          </div>
-
-          <div className="flex flex-col gap-0.5 flex-1 min-w-0">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-semibold truncate">{item.name}</span>
-              <span className="text-[10px] whitespace-nowrap text-muted-foreground/70">
-                {item.time}
-              </span>
-            </div>
-            <p className="text-xs truncate leading-snug text-muted-foreground">
-              {item.message}
-            </p>
-          </div>
-
-          {item.unread > 0 && (
-            <span className={"shrink-0 w-4 h-4 rounded-full text-[10px] font-semibold flex items-center justify-center " + accent.pill}>
-              {item.unread}
-            </span>
-          )}
-        </div>
-      ))}
-    </div>
-  );
-}
-
-export default function MinimalScroller() {
-  // Thinner thumb, no track chrome.
-  return (
-    <ScrollAreaBlock
-      variant="minimal"
-      className="rounded-2xl border bg-card text-card-foreground border-border shadow-sm h-[500px] w-full max-w-md sm:max-w-lg pl-4 pt-4 pb-4 pr-1"
-    >
-      <DirectMessages />
-    </ScrollAreaBlock>
-  );
-}
-```
-
-## Glass
-
-- Set `variant="glass"` to tint the bar for use over frosted surfaces.
-
-```tsx
-import { ScrollAreaBlock } from "@/components/custom/blocks/ScrollAreaBlock";
-
-// The accent the preview themes its badges and pills with.
-const accent = {
-  badge: "bg-primary/10 text-primary border-primary/20",
-  pill: "bg-primary text-primary-foreground",
-};
-
-const messages = [
-  {
-    id: 1,
-    name: "Elena Rostova",
-    time: "12:45 PM",
-    unread: 2,
-    avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790158813/photo-1494790108377-be9c29b29330-1790158812212.jpg",
-    status: "online",
-    message: "Hey! Just pushed the updated Next.js typography engine.",
-  },
-  {
-    id: 2,
-    name: "Alex Rivers",
-    time: "11:30 AM",
-    unread: 0,
-    avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790150480/photo-1507003211169-0a1dd7228f2d-1790150482276.jpg",
-    status: "online",
-    message: "The new scroll area components look super clean!",
-  },
-  {
-    id: 3,
-    name: "Sophia Chen",
-    time: "Yesterday",
-    unread: 1,
-    avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790150483/photo-1534528741775-53994a69daeb-1790150482280.jpg",
-    status: "offline",
-    message: "Can we review the Figma tokens for dark mode theme colors?",
-  },
-  {
-    id: 4,
-    name: "Marcus Vance",
-    time: "Yesterday",
-    unread: 0,
-    avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790158814/photo-1500648767791-00dcc994a43e-1790158812212.jpg",
-    status: "online",
-    message: "Merged PR #108. All responsive unit tests are passing.",
-  },
-  {
-    id: 5,
-    name: "Aria Thorne",
-    time: "Aug 15",
-    unread: 0,
-    avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790158814/photo-1438761681033-6461ffad8d80-1790158812210.jpg",
-    status: "offline",
-    message: "Great work on the 60fps cursor animation performance fix!",
-  },
-  {
-    id: 6,
-    name: "Lucas Meyer",
-    time: "Aug 14",
-    unread: 0,
-    avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790158813/photo-1472099645785-5658abf4ff4e-1790158812210.jpg",
-    status: "offline",
-    message: "Deployed the latest documentation suite to production.",
-  },
-  {
-    id: 7,
-    name: "Daniel Kim",
-    time: "Aug 13",
-    unread: 3,
-    avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790159965/photo-1519085360753-af0119f7cbe7-1790159970113.jpg",
-    status: "online",
-    message: "Updated GraphQL schema resolvers for real-time notifications.",
-  },
-  {
-    id: 8,
-    name: "Maya Lin",
-    time: "Aug 12",
-    unread: 0,
-    avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790150481/photo-1517841905240-472988babdf9-1790150482277.jpg",
-    status: "online",
-    message: "Added automated E2E test suites for all interactive blocks.",
-  },
-  {
-    id: 9,
-    name: "Liam O'Connor",
-    time: "Aug 11",
-    unread: 0,
-    avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790150480/photo-1506794778202-cad84cf45f1d-1790150482275.jpg",
-    status: "offline",
-    message: "Optimized bundle size by tree-shaking icon dependencies.",
-  },
-  {
-    id: 10,
-    name: "Nina Patel",
-    time: "Aug 10",
-    unread: 0,
-    avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790150482/photo-1524504388940-b1c1722653e1-1790150482279.jpg",
-    status: "online",
-    message: "Configured Vercel Analytics and Sentry error monitoring.",
-  },
-  {
-    id: 11,
-    name: "Ethan Wright",
-    time: "Aug 09",
-    unread: 0,
-    avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790158814/photo-1522075469751-3a6694fb2f61-1790158812213.jpg",
-    status: "offline",
-    message: "Refactored theme customizer with HSL CSS variables.",
-  },
-  {
-    id: 12,
-    name: "Olivia Zhang",
-    time: "Aug 08",
-    unread: 0,
-    avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790150478/photo-1544005313-94ddf0286df2-1790150482273.jpg",
-    status: "offline",
-    message: "Published release notes for v2.4.0 UI component library.",
-  },
-];
-
-function DirectMessages() {
-  return (
-    <div className="pr-2 flex flex-col gap-2">
-      <div className="flex items-center justify-between pb-2 mb-1 border-b border-border">
-        <h4 className="text-sm font-semibold leading-none text-foreground">
-          Direct Messages
-        </h4>
-        <span className={"text-[11px] px-2.5 py-0.5 rounded-full font-semibold border " + accent.badge}>
-          3 Unread
-        </span>
-      </div>
-
-      {messages.map((item) => (
-        <div
-          key={item.id}
-          className="group p-3 rounded-xl border cursor-pointer transition-all duration-200 flex items-start gap-3 bg-muted/60 border-border hover:border-foreground/20"
-        >
-          <div className="relative shrink-0">
-            <img
-              src={item.avatar}
-              alt={item.name}
-              className="w-9 h-9 rounded-full object-cover border border-border"
-            />
-            <span
-              className={
-                "absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full border-2 border-card " +
-                (item.status === "online" ? "bg-emerald-500" : "bg-muted-foreground")
-              }
-            />
-          </div>
-
-          <div className="flex flex-col gap-0.5 flex-1 min-w-0">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-semibold truncate">{item.name}</span>
-              <span className="text-[10px] whitespace-nowrap text-muted-foreground/70">
-                {item.time}
-              </span>
-            </div>
-            <p className="text-xs truncate leading-snug text-muted-foreground">
-              {item.message}
-            </p>
-          </div>
-
-          {item.unread > 0 && (
-            <span className={"shrink-0 w-4 h-4 rounded-full text-[10px] font-semibold flex items-center justify-center " + accent.pill}>
-              {item.unread}
-            </span>
-          )}
-        </div>
-      ))}
-    </div>
-  );
-}
-
-export default function GlassScroller() {
-  // The glass variant is translucent by design - put it over an image or a gradient.
-  return (
-    <ScrollAreaBlock
-      variant="glass"
-      className="rounded-2xl border bg-white/10 dark:bg-black/20 backdrop-blur-xl border-white/20 dark:border-white/10 shadow-2xl h-[500px] w-full max-w-md sm:max-w-lg pl-4 pt-4 pb-4 pr-1"
-    >
-      <DirectMessages />
-    </ScrollAreaBlock>
-  );
-}
-```
-
-## Auto-hide
-
-- Set `autoHide` to fade the thumb out until the container is hovered or scrolled.
-- `hideTrack` removes the groove behind the thumb entirely.
-
-```tsx
-import { ScrollAreaBlock } from "@/components/custom/blocks/ScrollAreaBlock";
-
-// The accent the preview themes its badges and pills with.
-const accent = {
-  badge: "bg-primary/10 text-primary border-primary/20",
-  pill: "bg-primary text-primary-foreground",
-};
-
-const messages = [
-  {
-    id: 1,
-    name: "Elena Rostova",
-    time: "12:45 PM",
-    unread: 2,
-    avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790158813/photo-1494790108377-be9c29b29330-1790158812212.jpg",
-    status: "online",
-    message: "Hey! Just pushed the updated Next.js typography engine.",
-  },
-  {
-    id: 2,
-    name: "Alex Rivers",
-    time: "11:30 AM",
-    unread: 0,
-    avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790150480/photo-1507003211169-0a1dd7228f2d-1790150482276.jpg",
-    status: "online",
-    message: "The new scroll area components look super clean!",
-  },
-  {
-    id: 3,
-    name: "Sophia Chen",
-    time: "Yesterday",
-    unread: 1,
-    avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790150483/photo-1534528741775-53994a69daeb-1790150482280.jpg",
-    status: "offline",
-    message: "Can we review the Figma tokens for dark mode theme colors?",
-  },
-  {
-    id: 4,
-    name: "Marcus Vance",
-    time: "Yesterday",
-    unread: 0,
-    avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790158814/photo-1500648767791-00dcc994a43e-1790158812212.jpg",
-    status: "online",
-    message: "Merged PR #108. All responsive unit tests are passing.",
-  },
-  {
-    id: 5,
-    name: "Aria Thorne",
-    time: "Aug 15",
-    unread: 0,
-    avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790158814/photo-1438761681033-6461ffad8d80-1790158812210.jpg",
-    status: "offline",
-    message: "Great work on the 60fps cursor animation performance fix!",
-  },
-  {
-    id: 6,
-    name: "Lucas Meyer",
-    time: "Aug 14",
-    unread: 0,
-    avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790158813/photo-1472099645785-5658abf4ff4e-1790158812210.jpg",
-    status: "offline",
-    message: "Deployed the latest documentation suite to production.",
-  },
-  {
-    id: 7,
-    name: "Daniel Kim",
-    time: "Aug 13",
-    unread: 3,
-    avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790159965/photo-1519085360753-af0119f7cbe7-1790159970113.jpg",
-    status: "online",
-    message: "Updated GraphQL schema resolvers for real-time notifications.",
-  },
-  {
-    id: 8,
-    name: "Maya Lin",
-    time: "Aug 12",
-    unread: 0,
-    avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790150481/photo-1517841905240-472988babdf9-1790150482277.jpg",
-    status: "online",
-    message: "Added automated E2E test suites for all interactive blocks.",
-  },
-  {
-    id: 9,
-    name: "Liam O'Connor",
-    time: "Aug 11",
-    unread: 0,
-    avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790150480/photo-1506794778202-cad84cf45f1d-1790150482275.jpg",
-    status: "offline",
-    message: "Optimized bundle size by tree-shaking icon dependencies.",
-  },
-  {
-    id: 10,
-    name: "Nina Patel",
-    time: "Aug 10",
-    unread: 0,
-    avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790150482/photo-1524504388940-b1c1722653e1-1790150482279.jpg",
-    status: "online",
-    message: "Configured Vercel Analytics and Sentry error monitoring.",
-  },
-  {
-    id: 11,
-    name: "Ethan Wright",
-    time: "Aug 09",
-    unread: 0,
-    avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790158814/photo-1522075469751-3a6694fb2f61-1790158812213.jpg",
-    status: "offline",
-    message: "Refactored theme customizer with HSL CSS variables.",
-  },
-  {
-    id: 12,
-    name: "Olivia Zhang",
-    time: "Aug 08",
-    unread: 0,
-    avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_100,c_limit/v1790150478/photo-1544005313-94ddf0286df2-1790150482273.jpg",
-    status: "offline",
-    message: "Published release notes for v2.4.0 UI component library.",
-  },
-];
-
-function DirectMessages() {
-  return (
-    <div className="pr-2 flex flex-col gap-2">
-      <div className="flex items-center justify-between pb-2 mb-1 border-b border-border">
-        <h4 className="text-sm font-semibold leading-none text-foreground">
-          Direct Messages
-        </h4>
-        <span className={"text-[11px] px-2.5 py-0.5 rounded-full font-semibold border " + accent.badge}>
-          3 Unread
-        </span>
-      </div>
-
-      {messages.map((item) => (
-        <div
-          key={item.id}
-          className="group p-3 rounded-xl border cursor-pointer transition-all duration-200 flex items-start gap-3 bg-muted/60 border-border hover:border-foreground/20"
-        >
-          <div className="relative shrink-0">
-            <img
-              src={item.avatar}
-              alt={item.name}
-              className="w-9 h-9 rounded-full object-cover border border-border"
-            />
-            <span
-              className={
-                "absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full border-2 border-card " +
-                (item.status === "online" ? "bg-emerald-500" : "bg-muted-foreground")
-              }
-            />
-          </div>
-
-          <div className="flex flex-col gap-0.5 flex-1 min-w-0">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-semibold truncate">{item.name}</span>
-              <span className="text-[10px] whitespace-nowrap text-muted-foreground/70">
-                {item.time}
-              </span>
-            </div>
-            <p className="text-xs truncate leading-snug text-muted-foreground">
-              {item.message}
-            </p>
-          </div>
-
-          {item.unread > 0 && (
-            <span className={"shrink-0 w-4 h-4 rounded-full text-[10px] font-semibold flex items-center justify-center " + accent.pill}>
-              {item.unread}
-            </span>
-          )}
-        </div>
-      ))}
-    </div>
-  );
-}
-
-export default function AutoHideScroller() {
-  // autoHide fades the bar until you scroll or hover; hideTrack drops the groove.
-  return (
-    <ScrollAreaBlock
-      autoHide
-      hideTrack
-      className="rounded-2xl border bg-card text-card-foreground border-border shadow-sm h-[500px] w-full max-w-md sm:max-w-lg pl-4 pt-4 pb-4 pr-1"
-    >
-      <DirectMessages />
-    </ScrollAreaBlock>
+      <table className="w-max min-w-full border-separate border-spacing-0 text-left text-xs sm:text-sm">
+        <thead>
+          <tr>
+            <th className="px-3 py-2 font-normal text-muted-foreground">Plan</th>
+            {columns.map((c) => (
+              <th key={c} className="px-4 py-2 font-medium text-foreground">{c}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr key={row.name} data-reveal>
+              <td className="whitespace-nowrap rounded-l-2xl px-3 py-3 text-muted-foreground">{row.name}</td>
+              {row.cells.map((cell, i) => (
+                <td key={columns[i]} className="whitespace-nowrap px-4 py-3 text-foreground">{cell}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </ScrollArea>
   );
 }
 ```
 
 ## About Shadcn Scroll Area
 
-**What it is.** `ScrollAreaBlock` styles vertical, horizontal, and two-axis scrollbars consistently across WebKit and Firefox with `default`, `minimal`, and `glass` variants plus `autoHide` and `hideTrack`.
+**What it is.** `ScrollArea` is a scroll container with a slim overlay scrollbar, soft edge fades and an optional sliding hover pill. `ScrollAreaTabs` is a tab rail built on it, with one pill that glides to the active tab.
 
-**How it is built.** Scopes scrollbar styling to a generated class so global page scrollbars are unaffected, and supports `wheelToHorizontal` so vertical mouse-wheel input pans horizontal rows cleanly until hitting an edge.
+**How it is built.** Scrolling stays native, so touch, wheel, keyboard and find-in-page work, and the scrollbar is drawn on top: a draggable thumb that fades in with a blur while you scroll or hover. Styling uses theme tokens only, the pill comes from `useHoverPill`, the entrance from `useBlurReveal`, and transitions drop to zero under `prefers-reduced-motion`.
 
-**When to use it.** Use `ScrollAreaBlock` inside fixed-height lists, chat threads, code viewers, and horizontal card rails.
+**When to use it.** Use it for lists, feeds, tab rails, card rails and tables with a fixed height or width. Pass a height, and match `ground` to the surface behind so the fades blend.
 
 ## For AI agents
 
 **When to use**
 
-- Bounded vertical, horizontal, or two-axis scroll containers with consistent cross-browser scrollbars (`default`, `minimal`, `glass`, `autoHide`)
+- A bounded list, rail or table that should scroll with a soft, consistent scrollbar and edge fades.
+- A row of tabs that must scroll on small screens (`ScrollAreaTabs`).
 
-**When not to use**
+**When not to**
 
-- Virtualized huge datasets — pair with a virtualizer if rendering thousands of rows
+- Very large datasets: pair it with a virtualizer. Page-level scrolling: leave the browser scrollbar alone.
+- Tabs that show panels: use [Tabs](https://avaraui.com/docs/nextjs/vertical-tabs).
 
 **Agent notes**
 
-- Named export: `import { ScrollAreaBlock } from "@/components/custom/blocks/ScrollAreaBlock"`
-- Always pass a height/width constraint via `className` (and `w-max` on inner content for `orientation="horizontal"`)
+- Import: `import { ScrollArea, ScrollAreaTabs } from "@/components/custom/blocks/ScrollAreaBlock"`. The old `ScrollAreaBlock` name still works, but `color`, `hideTrack` and the `minimal` and `glass` variants are gone.
+- Always give the area a height (or width). For `hoverPill`, mark each item `data-pill` and `relative z-10`. For `snap`, give items `snap-start`. Mark items `data-reveal` for the entrance.
 
-**Ask before you pick.** This page has 3 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+**Ask before you pick.** This page has 2 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
 
-All 3 options as live previews: https://avaraui.com/view/scroll-area
+All 2 options as live previews: https://avaraui.com/view/scroll-area
 
-**When to use it.** A scroll container with a custom, cross-browser scrollbar built in pure CSS, in three styles: the default, a slim minimal bar and a tinted glass bar.
+**When to use it.** A scroll container with a soft overlay scrollbar and edge fades, in two skins: a bare thumb, or a groove with a lifted thumb.
 
 **Gotchas:**
 
-- All three are looks of the one `scroll-area` item: install it once and set `variant` from the index.
-- The container needs a height or width constraint, or there is nothing to scroll.
-- Direction is `orientation` (vertical, horizontal or both) and fading the bar out is `autoHide`: both are props on any style.
+- Both are looks of the one `scroll-area` item: install it once and set `variant`.
+- The container needs a height or width, or there is nothing to scroll.
+- Direction is `orientation`; the sliding hover pill is `hoverPill`; `ScrollAreaTabs` is a scrolling tab rail from the same file.
 
-### The 3 variants
+### The 2 variants
 
-1. **Default** (`default`): The standard custom scrollbar, styled to match your theme.
+1. **Default** (`default`): A bare thumb that fades in with a blur while you hover or scroll.
    - Live: https://avaraui.com/view/scroll-area/default
-   - Best for: a general scrollable panel, list or code area
-   - Avoid if: the space is dense and a slimmer bar would suit better
-   - Traits: default look, vertical, horizontal or both axes
+   - Best for: lists and feeds inside a card or tray; chat threads and menus
+   - Avoid if: the bar must always be visible against a busy background
+   - Traits: thumb only, auto-hides, edge fades
    - Install: `npx shadcn@latest add @avara-ui/scroll-area`
    - Set these props: `{"variant":"default"}`
-   - Docs: https://avaraui.com/docs/nextjs/scroll-area#scroll-area
-2. **Minimal** (`minimal`): The thumb is slimmed down for dense interfaces.
-   - Live: https://avaraui.com/view/scroll-area/minimal
-   - Best for: tables, menus and dense UI where the scrollbar should take little room
-   - Avoid if: a thin bar would be hard to grab
-   - Traits: slim thumb
+   - Docs: https://avaraui.com/docs/nextjs/scroll-area#hover-pill-list
+2. **Well** (`well`): A soft groove with a lifted thumb, matching the sliding pill look.
+   - Live: https://avaraui.com/view/scroll-area/well
+   - Best for: card rails and tables; areas where the bar should read as a control
+   - Avoid if: the area is narrow and the groove would crowd the content
+   - Traits: groove behind the thumb, lifted pill thumb
    - Install: `npx shadcn@latest add @avara-ui/scroll-area`
-   - Set these props: `{"variant":"minimal"}`
-   - Docs: https://avaraui.com/docs/nextjs/scroll-area#minimal
-3. **Glass** (`glass`): The bar is tinted for use over frosted surfaces.
-   - Live: https://avaraui.com/view/scroll-area/glass
-   - Best for: scroll areas inside glass panels or over imagery
-   - Avoid if: the surface is plain and solid
-   - Traits: tinted bar for frosted backgrounds
-   - Install: `npx shadcn@latest add @avara-ui/scroll-area`
-   - Set these props: `{"variant":"glass"}`
-   - Docs: https://avaraui.com/docs/nextjs/scroll-area#glass
+   - Set these props: `{"variant":"well"}`
+   - Docs: https://avaraui.com/docs/nextjs/scroll-area#snap-rail
 
 ## Props Reference
 
-| Component | Prop | Type | Default | Description |
-| --- | --- | --- | --- | --- |
-| `ScrollAreaBlock` | `variant` | `"default" \| "minimal" \| "glass"` | `"default"` | Determines the architectural style and thickness of the scroll track and thumb. |
-| `ScrollAreaBlock` | `color` | `"indigo" \| "rose" \| "emerald" \| "zinc" \| string` | `"primary"` | The color of the scrollbar thumb and hover states. Fully supports dynamic custom hex codes. |
-| `ScrollAreaBlock` | `orientation` | `"vertical" \| "horizontal" \| "both"` | `"vertical"` | Defines which axis should be scrollable. This automatically applies the correct CSS overflow utilities. |
-| `ScrollAreaBlock` | `hideTrack` | `boolean` | `false` | If true, forces the background scroll track to be completely transparent, showing only the thumb. |
-| `ScrollAreaBlock` | `autoHide` | `boolean` | `false` | If true, the scrollbar thumb fades to transparent when the container is not being actively hovered. |
-| `ScrollAreaBlock` | `wheelToHorizontal` | `boolean` | `true` | `orientation="horizontal"` only. A mouse wheel pans the content sideways; trackpad swipes and shift+wheel keep their native behaviour, and the wheel is handed back to the page at either end. |
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"default" \| "well"` | `"default"` | Scrollbar skin: a bare thumb, or a groove with a lifted thumb. |
+| `orientation` | `"vertical" \| "horizontal" \| "both"` | `"vertical"` | Which axes scroll. |
+| `ground` | `"card" \| "background"` | `"card"` | Colour the edge fades melt into. |
+| `autoHide` | `boolean` | `true` | Fade the bar out until the pointer is over the area or it scrolls. |
+| `scrollbar` | `boolean` | `true` | Draw the bar. Turn off for touch rails. |
+| `fade` | `boolean` | `true` | Fade the edges that still have content beyond them. |
+| `hoverPill` | `boolean` | `false` | One highlight slides to the hovered `data-pill` item. |
+| `pillClassName` | `string` |  | Classes for that highlight. |
+| `reveal` | `boolean` | `true` | Blur `data-reveal` children in once when the area scrolls into view. |
+| `wheelToHorizontal` | `boolean` | `true` | Horizontal only: the wheel pans sideways and hands back at the ends. |
+| `snap` | `boolean` | `false` | CSS scroll snapping; items carry `snap-start`. |
+| `contentClassName` | `string` |  | Classes for the wrapper around the children (padding, gap). |
+| `ref` | `Ref<HTMLDivElement>` |  | The scrolling viewport. |
+
+`ScrollAreaTabs` takes `tabs` (`{ value, label, logo? }[]`), `value`, `onValueChange`, `className` and `aria-label`.
 
 ## Works with other components
 
-- Embed `ScrollAreaBlock` inside [Resizable](https://avaraui.com/docs/nextjs/resizable), [Drawer](https://avaraui.com/docs/nextjs/drawer), and [Command Palette](https://avaraui.com/docs/nextjs/command-palette) lists.
+- Put a long [Item](https://avaraui.com/docs/nextjs/item) list inside it, or use it in [Resizable](https://avaraui.com/docs/nextjs/resizable) panes and [Command Palette](https://avaraui.com/docs/nextjs/command-palette) lists.
+- Choose [Tabs](https://avaraui.com/docs/nextjs/vertical-tabs) when the tabs control panels; use `ScrollAreaTabs` for a compact scrolling rail.
 
-## How do I add a custom scrollbar with Tailwind and React?
+## How do I make a scroll area with a custom scrollbar in React?
 
-Wrap the content in `ScrollAreaBlock` and give it a bounded height or width, then choose a `variant` of `"default"`, `"minimal"` or `"glass"`. It styles vertical, horizontal and two-axis scrollbars the same way in WebKit browsers and Firefox.
+Wrap the content in `ScrollArea` and give it a height, for example `className="h-80"`. The viewport scrolls natively and the thumb is drawn over it, so no browser-specific CSS is needed.
 
-## Why isn't my horizontal ScrollAreaBlock scrolling?
+## Why is my ScrollArea not scrolling?
 
-`orientation` defaults to `"vertical"`, so set `orientation="horizontal"` (or `"both"`) for sideways scrolling. The content inside must also be wider than the container, for example a flex row that does not wrap, or there is nothing to scroll.
+It needs a height (or a width for `orientation="horizontal"`). Horizontal content also needs to be wider than the area, which `ScrollArea` handles by sizing its content wrapper to `w-max`.
 
-## How do I make the mouse wheel scroll sideways?
+## How do I stop the scrollbar hiding?
 
-`wheelToHorizontal` is `true` by default and only applies when `orientation="horizontal"`. A vertical wheel then pans the row sideways until it reaches an edge. Trackpad swipes and shift+wheel keep their normal behaviour, and you can pass `false` to turn it off.
+Set `autoHide={false}`. By default the bar fades in with a blur while you hover or scroll and fades out about a second later.
 
-## How do I hide the scrollbar until the user hovers?
+## How do the edge fades match my background?
 
-Set `autoHide` so the thumb fades to transparent when the container is not hovered. Add `hideTrack` to make the background track fully transparent so only the thumb shows. Both props are `false` by default and work with any `variant`.
+They blend into `ground`: `"card"` for areas on `bg-card`, `"background"` for areas on the page. Turn them off with `fade={false}`.
 
-## Will ScrollAreaBlock change my page's global scrollbar?
+## How do I get the pill that follows the pointer?
 
-No. Its scrollbar styling is scoped to a generated class on that one container, so the page scrollbar and other scrollers are untouched. Use `color` (`"indigo"`, `"rose"`, `"emerald"`, `"zinc"` or a custom colour string) to tint the thumb and its hover state.
+Set `hoverPill`, then mark each row `data-pill` with `relative z-10`. Call it on tab rails and menus, not on grids of separate cards.
 
 ---
 

@@ -31,8 +31,8 @@ export type ApiColor =
   | (string & {});
 export type HttpMethod = "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
 
-// Theme colour fed to SelectBlock so the dropdown highlight, ring and chevron
-// keep the per-method colour coding of the old native <select>.
+// A dot beside each method in the picker keeps the colour coding of the old
+// native <select>.
 const methodThemeColors: Record<HttpMethod, string> = {
   GET: "#3b82f6",
   POST: "#22c55e",
@@ -43,7 +43,11 @@ const methodThemeColors: Record<HttpMethod, string> = {
 
 const METHOD_OPTIONS = (
   ["GET", "POST", "PUT", "PATCH", "DELETE"] as HttpMethod[]
-).map((m) => ({ label: m, value: m }));
+).map((m) => ({
+  label: m,
+  value: m,
+  leading: <span className="size-2 rounded-full" style={{ background: methodThemeColors[m] }} />,
+}));
 
 // ==========================================
 // INTERFACES
@@ -535,9 +539,8 @@ export const ApiPlaygroundBlock = forwardRef<
                 options={METHOD_OPTIONS}
                 value={method}
                 onChange={(v) => setMethod(v as HttpMethod)}
-                color={methodThemeColors[method]}
-                variant="filled"
-                inputSize="sm"
+                variant="well"
+                size="sm"
                 className="w-[104px] shrink-0"
               />
 

@@ -74,13 +74,13 @@ export default function WordmarkGlowDemo() {
     },
     {
       title: "Wordmark Glow Canvas",
-      description: "A giant bottom-anchored wordmark whose letters rise with a slow spring bounce on scroll, beside a pointer-tracking radial glow.",
+      description: "A giant bottom-anchored wordmark whose letters rise with a slow spring bounce on scroll, where the theme colour lights up inside the letters around the pointer and nowhere else.",
       propNotes: [
         {
           lead: "Use",
           prop: "variant",
           value: '"wordmark-glow"',
-          effect: "renders the compact wordmark banner with staggered scroll-triggered letters and a cursor glow.",
+          effect: "renders the compact wordmark banner in the theme colour, with staggered blur-in letters that light up inside the glyphs under the cursor.",
         },
         {
           prop: "content",
@@ -144,7 +144,7 @@ export default function WordmarkGlowDemo() {
         <td><code>variant</code></td>
         <td><code>"repel" | "wordmark-glow"</code></td>
         <td><code>"repel"</code></td>
-        <td>Visual mode. <code>"repel"</code> renders 2D particle physics scattering text dots. <code>"wordmark-glow"</code> renders an expansive scroll-driven wordmark with dynamic cursor-following radial glow.</td>
+        <td>Visual mode. <code>"repel"</code> renders 2D particle physics scattering text dots. <code>"wordmark-glow"</code> renders an expansive scroll-driven wordmark in the theme colour, with a glow that lives inside the letters and follows the pointer.</td>
       </tr>
       <tr>
         <td><code>content</code></td>
@@ -224,7 +224,7 @@ Yes. It reads the active theme's `--primary` CSS variable through `next-themes` 
 
 ## How do I change the ParticleCanvas particle color?
 
-Pass `color` with a preset name such as `"indigo"`, `"rose"` or `"emerald"`, or any CSS color string such as a hex value. Leaving it out, or passing `"primary"` or `"default"`, uses the theme's `--primary` color. In the `wordmark-glow` variant, `color` tints the cursor glow.
+Pass `color` with a preset name such as `"indigo"`, `"rose"` or `"emerald"`, or any CSS color string such as a hex value. Leaving it out, or passing `"primary"` or `"default"`, uses the theme's `--primary` color. In the `wordmark-glow` variant, `color` tints the letters and their glow.
 
 ## Why are my ParticleCanvas dots smaller or denser on mobile?
 

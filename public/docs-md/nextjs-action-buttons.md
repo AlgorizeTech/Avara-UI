@@ -173,6 +173,41 @@ export default function Demo() {
 }
 ```
 
+## Liquid Fill
+
+Success and delete buttons that show a spinner, then pour liquid into the button with a jar-like bounce and a drawn check. Installed on its own as the Liquid Fill Button.
+
+- Liquid Fill Button `LiquidFillButton=tone="success" | "destructive", action` holds a spinner until `action` settles, then pours green or deep red liquid and shows `doneText`.
+
+```tsx
+import { LiquidFillButton } from "@/components/custom/blocks/LiquidFillButton";
+
+export default function Demo() {
+  return (
+    <div className="flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6">
+      <LiquidFillButton
+        action={() => new Promise((r) => setTimeout(r, 1400))}
+        loadingText="Saving…"
+        doneText="Saved"
+        resetAfter={1800}
+      >
+        Save changes
+      </LiquidFillButton>
+
+      <LiquidFillButton
+        tone="destructive"
+        action={() => new Promise((r) => setTimeout(r, 1400))}
+        loadingText="Deleting…"
+        doneText="Project deleted"
+        resetAfter={1800}
+      >
+        Delete project
+      </LiquidFillButton>
+    </div>
+  );
+}
+```
+
 ## About Action Buttons
 
 **What it is.** Ten stateful buttons for the moments a plain button can't carry: confirming a risky action, saving, paying, joining a waitlist, adding to a cart. They are named exports of one file. Each runs the promise you pass as `action` and moves through idle, pending, done and failed states on its own.
@@ -344,6 +379,7 @@ Included in the install but not shown above.
 - Put [Dialog](https://avaraui.com/docs/nextjs/dialog) around a `HoldToConfirm` or `SlideToConfirm` when the confirmation needs a sentence of context.
 - Fire a [Sonner toast](https://avaraui.com/docs/nextjs/sonner) when an `action` resolves, such as "Deployed" or "Added to cart".
 - Use `AsyncButton` as the submit button of a [form](https://avaraui.com/docs/nextjs/form): its `action` is the async submit, with a spinner after 200 ms and a checkmark on success.
+- Use the Liquid Fill Button variant above for a save or delete that pours liquid into the button.
 - Add a [Tooltip](https://avaraui.com/docs/nextjs/tooltip) to explain a gesture the first time a reader meets it, such as hold to delete.
 
 ## How do I ask for confirmation before a destructive action?

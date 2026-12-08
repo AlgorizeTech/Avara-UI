@@ -123,7 +123,7 @@ export const META: Record<string, ItemMeta> = {
   "modern-scroll-stack": {
     title: "Modern Scroll Stack",
     description:
-      "A sticky scroll-driven service cards stack where cards slide up from below with horizontal fan offsets and smoothly tilt into resting angles as they lock into place.",
+      "A scroll-driven card stack in four layouts (deck, ledger, fan, pile) and two skins. Cards pin one after another, buried cards shrink and dim, and contents blur in as each card settles.",
     categories: ["scroll", "marketing", "data-display"],
     docs: "Named export: ModernScrollStack (also default export), DEFAULT_MODERN_SCROLL_STACK_ITEMS, ModernScrollStackItem, and ModernScrollStackProps.",
   },
@@ -264,9 +264,9 @@ export const META: Record<string, ItemMeta> = {
   },
   toggle: {
     description:
-      "A two-state switch with controlled and uncontrolled modes. Use it for settings that apply immediately, rather than a checkbox in a submitted form.",
+      "A two-state pressed button in soft and solid looks, with logo support and a blurred check. Use it for independent on/off options such as a stack or feature picker.",
     categories: ["forms"],
-    docs: "Named export: Toggle. Forwards a ref and accepts `checked` / `onCheckedChange` for controlled use, or `defaultChecked` for uncontrolled.",
+    docs: "Named export: Toggle. Forwards a ref and accepts `pressed` / `onPressedChange` for controlled use, or `defaultPressed` for uncontrolled. `variant` is soft | solid, `size` sm | md | lg, `indicator` adds an animated check and `iconOnly` squares it for one logo (add an aria-label). Imports the check from ui-animated-icons.",
   },
   "book-flip": {
     description:
@@ -288,9 +288,9 @@ export const META: Record<string, ItemMeta> = {
   },
   "otp-input": {
     description:
-      "A segmented one-time-passcode field with auto-advance, paste handling, and backspace navigation. Use it for email or SMS verification steps.",
+      "A one-time-code card with no confirm button: the last digit starts the check, a right code glides into a verified confirmation, a wrong one shakes and clears. Boxed or underlined. Use it for email or SMS verification steps.",
     categories: ["forms", "authentication"],
-    docs: "Pasting a full code into any cell distributes the digits across all cells.",
+    docs: "Named exports: OtpInput, OtpInputProps, OtpVariant, OtpChannel. `variant` is default | underline, `length` is 3 to 8, `channel` is email | phone, `destination` is masked on screen. `verify(code)` returns boolean | Promise<boolean>; without it every code passes (a demo), so always pass it. `onVerified`, `onResend`, `onContinue` and `onRememberDevice` are callbacks. One real input with autocomplete one-time-code sits under the boxes, so paste and SMS autofill work. CSS and Web Animations only, no animation library; pulls in ui-animated-icons and the useHoverPill hook.",
   },
   folder: {
     description:
@@ -355,10 +355,11 @@ export const META: Record<string, ItemMeta> = {
     docs: "Named export: InputBlock. Accepts type (text | password | email | number | search | tel | url), variant (default | soft | floating | password-strength | bare), inputSize, and a `color` for the focus ring (a theme name or any CSS colour). Also takes label, helperText, error, leftIcon/rightIcon, clearable, showCount and suggestions (autocomplete). Pass `error` to switch it into the invalid state; `helperText` renders below when there is no error. Use `bare` only inside a surface you already have.",
   },
   select: {
+    usageDependencies: ["ui-brand-marks", "liquid-fill-button"],
     description:
-      "A searchable select with single or multiple selection, option groups and per-option icons. Use it when a native <select> cannot carry enough structure.",
+      "A soft, animated select with logo rows, descriptions, search, groups and multi-select chips. Use it when a native <select> cannot carry enough structure.",
     categories: ["forms"],
-    docs: "Named exports: SelectBlock, getThemeStyles (from select-theme.ts, which installs alongside). `options` take { label, value, icon?, group? } — supplying `group` renders grouped headings. `value` accepts a string, or an array when multiple selection is enabled. Several other blocks depend on this one.",
+    docs: "Named export: SelectBlock. `options` take { label, value, description?, leading?, group?, disabled? }; `leading` is any node (a BrandMark, an image) drawn on a small tile, and `group` renders headings. `value` accepts a string, or an array with `multiple`; `defaultValue` makes it uncontrolled. `variant` is default | well (lifted card, or a gray well inside a card), `size` is sm | md | lg, plus label, helperText, error, searchable, disabled and name. Colours come from theme tokens: there is no `color` prop. Several other blocks depend on this one.",
   },
   form: {
     usageDependencies: ["input"],
@@ -389,7 +390,7 @@ export const META: Record<string, ItemMeta> = {
     description:
       "A set of toggle buttons behaving as either radio group or checkbox group. Use it for view switches and filter bars where all options should stay visible.",
     categories: ["forms", "actions"],
-    docs: "Named exports: ToggleGroup, ToggleGroupItem, getThemeStyles. Set `type` to single or multiple — `value` is a string for single, an array for multiple. Compose ToggleGroupItem children; the group passes theme and size down. `color` accepts primary (the theme token), indigo, rose, emerald, zinc or a hex. `variant=\"segmented\"` is a pill track whose highlight slides to the pressed item; a single segmented group keeps its choice when clicked again and moves it with the arrow keys.",
+    docs: "Named exports: ToggleGroup, ToggleGroupItem, getThemeStyles (from toggle-group-theme.ts, which installs alongside). `type` is single | multiple; `value` is a string for single, an array for multiple. `variant` is segmented (default, a well track with one gliding card pill) | solid (accent pill) | chips (separate tinted chips that wrap); `color` (primary, indigo, rose, emerald, zinc or a hex) styles solid and chips only. A single group keeps its choice when clicked again unless `deselectable`, and moves it with the arrow keys. Direct-child SVGs such as brand-marks logos stay grey until their item is pressed. Uses the useHoverPill helper from animate.ts.",
   },
   "ui-multi-select": {
     description:
@@ -434,11 +435,11 @@ export const META: Record<string, ItemMeta> = {
     docs: "Named export: FlowGallery. Interactive drag with grab cursor, continuous downward auto-flow, 3D isometric plane, and Next Themes adaptation.",
   },
   stepper: {
-    usageDependencies: ["select"],
+    usageDependencies: ["ui-brand-marks"],
     description:
-      "A horizontal step indicator with icons and GSAP transitions between steps. Use it to show progress through a known, ordered sequence.",
+      "A step tracker on a soft well with one sliding pill, brand-logo markers and blur-in panels, horizontal or vertical. Use it for onboarding, checkout and setup flows.",
     categories: ["navigation", "forms"],
-    docs: "Named exports: Stepper, StepperContent. `steps` take { id, title, description?, icon?, content? }. Controlled via `currentStep` and `onStepChange` — the component displays progress but does not own it. For the full state machine, use `wizard`.",
+    docs: "Named exports: Stepper, StepperContent. `steps` take { id, title, description?, logo?, content? } (logo is an image URL or node); `orientation` is horizontal | vertical; `showProgress` toggles the bar. Controlled via `currentStep` and `onStepChange` — the component displays progress but does not own it. For the full state machine, use `wizard`.",
   },
   "split-stepper": {
     description:
@@ -548,15 +549,15 @@ export const META: Record<string, ItemMeta> = {
   },
   resizable: {
     description:
-      "Draggable split panes in horizontal or vertical layout, with min and max size constraints. Use it for editor and preview layouts users can rebalance.",
+      "Soft split panels you drag, collapse and glide between, with a pill grip, nested groups and keyboard control. Use it for editor and preview layouts, inboxes and adjustable sidebars.",
     categories: ["layout"],
-    docs: "Named exports: ResizablePanelGroup, ResizablePanel, ResizableHandle. Sizes are percentages — `defaultSize`, `minSize` and `maxSize` per panel. Set `withHandle` to render a visible grip. Groups nest, so a horizontal split can contain a vertical one.",
+    docs: "Named exports: ResizablePanelGroup, ResizablePanel, ResizableHandle. Sizes are percentages: `defaultSize`, `minSize`, `maxSize` per panel; `collapsible` snaps a panel shut. The group takes `direction`, `variant` ('cards' | 'seamless'), `onLayout` and a ref with getLayout/setLayout/reset. `withHandle` on the handle raises a grip chip. Groups nest. The group needs a parent with a set height.",
   },
   "scroll-area": {
     description:
-      "A scroll container with styled, optionally auto-hiding scrollbars in either axis. Use it to keep scrollbar appearance consistent across browsers.",
+      "A scroll container with a soft overlay scrollbar, edge fades, a sliding hover pill and a scrolling tab rail. Use it for lists, card rails and tables with a fixed size.",
     categories: ["layout", "scroll"],
-    docs: "Named exports: ScrollAreaBlock, getThemeStyles (from scroll-area-theme.ts, which installs alongside). `orientation` is vertical | horizontal | both; `autoHide` fades the bar when idle and `hideTrack` drops the track entirely. Needs a bounded height to scroll — give it an explicit height or a flex parent.",
+    docs: "Named exports: ScrollArea, ScrollAreaTabs (ScrollAreaBlock is a deprecated alias). `variant` is default | well, `orientation` is vertical | horizontal | both; `autoHide`, `fade`, `hoverPill` (mark items `data-pill`) and `snap` are booleans. Needs a bounded height or width to scroll.",
   },
   "vertical-tabs": {
     title: "Tabs",
@@ -651,11 +652,17 @@ export const META: Record<string, ItemMeta> = {
     categories: ["data-display", "marketing"],
     docs: "Named exports: TimelineRulerBlock (also uses timeline-kit-theme.ts and timeline-scroll.ts, which install alongside). Items take { id, date, title, value?, description?, image?, icon?, content? }; `value` is the large figure and `description` its caption. Move with a click, the round button (it wraps), the mouse wheel (only while there is somewhere to go), arrow keys or a vertical drag. Zero runtime dependencies.",
   },
+  "radial-orbit": {
+    description:
+      "Logos on one or two slowly turning rings around a central hub. Use it for an integrations section, a partner ring or the circle in a roadmap; pass your own panel beside it.",
+    categories: ["data-display", "marketing"],
+    docs: "Default export: RadialOrbit, plus types OrbitNode and OrbitHub. `nodes` take { id, title, logo?, meta?, live? }; `logo` is an image URL or a node, and a missing one shows initials. Props: rings (1 | 2), hub, activeId / defaultActiveId / onActiveChange, relatedIds, mutedIds, autoRotate. Square and fluid: it fills its parent up to 30rem. No animation library; the rings use the Web Animations API.",
+  },
   "radial-orbital-timeline": {
     description:
-      "A dynamic orbital visualization component that displays nodes in a circular pattern around a central point. Each node represents a data point with title, status, and energy level.",
+      "A roadmap on an orbit: logo milestones circle a central hub, with a sliding-pill status filter, a detail card and a list that share one selection. Use it for product roadmaps, integration plans and release overviews.",
     categories: ["data-display", "marketing"],
-    docs: "Named export: RadialOrbitalTimeline. `nodes` take { id, title, date, status, energyLevel, description, icon?, connectedNodes? }. Click or hover nodes to reveal inspector popover card. Supports `autoRotate`, `rotationSpeed`, and custom accent colors.",
+    docs: "Default export: RadialOrbitalTimeline, plus types OrbitMilestone and OrbitStatus. `items` take { id, title, date, description, status: \"shipped\" | \"building\" | \"planned\", progress?, logo?, related? }; `logo` is an image URL or a node, and a missing one shows initials. Props: rings (1 | 2), autoRotate, hub, eyebrow, title, description, defaultActiveId, onActiveChange. No animation library; icons come from ui-animated-icons.",
   },
   "user-graph": {
     description:
@@ -687,6 +694,12 @@ export const META: Record<string, ItemMeta> = {
       "A booking panel for any card: one scrolling line of days and one of times, each with prev/next arrows, a button that reads back the choice, and a confirmation that draws itself in. Use it wherever a page ends in an appointment.",
     categories: ["forms", "dates"],
     docs: "Named export: BookingCard (plus the BookingSlot and Booking types). `BookingCard` is a compound component — put `BookingCard.Days`, `BookingCard.Times` (pass `slots`), `BookingCard.Submit` and `BookingCard.Confirmation` inside it in any layout; it holds the chosen day and slot and calls `onBook`. It draws no surface of its own: make it the padded inside of whatever panel it sits in so the confirmation reaches the edges. The selected day and slot, the submit and 'Add to calendar' buttons, the check mark and the focus rings use the `--primary` token.",
+  },
+  "liquid-fill-button": {
+    description:
+      "A button that runs a request: a spinner while it works, then liquid pours into it with a damped bounce and a message appears. Two tones, success and destructive. Use it for save, send and delete.",
+    categories: ["actions", "forms"],
+    docs: "Named export: LiquidFillButton (plus the LiquidFillButtonProps and LiquidFillStatus types). Pass `action` (return a promise to hold the loading state), `tone` (success | destructive), `loadingText`, `doneText`, `onDone` and `resetAfter`. Colours are theme tokens plus emerald and a darkened --destructive for the liquid. The liquid and the drawn check come from the ui/liquid-fill item, which installs alongside it.",
   },
   "bento-showcase": {
     description:
@@ -836,15 +849,21 @@ export const META: Record<string, ItemMeta> = {
   },
   "profile-card": {
     description:
-      "A compact creator profile card with a pointer-reactive pastel aurora cover, verified seal, expandable skill chips, counting stats, and an animated Follow button.",
+      "A compact person card with a pointer-reactive pastel aurora cover, verified seal, expandable skill chips, counting stats, and an animated Follow button.",
     categories: ["marketing", "data-display"],
-    docs: "Named exports: ProfileCard (also default-exported), plus ProfileCardProps and ProfileStat types. Reuses the library's Button component for Follow/Following.",
+    docs: "Named exports: ProfileCard (also default-exported), plus ProfileCardProps, ProfileCardVariant and ProfileStat types. `variant` is aurora (the only look); `avatar={null}` shows initials. AccountMenu is re-exported from the same file.",
   },
   "radio-button": {
     description:
-      "An accessible, animated radio button group with card-style options, press ripple feedback, keyboard arrow navigation, and six distinct layout variants.",
+      "A calm, animated radio group in three layouts (list, grid, inline) with logo marks and one selection shape that slides to the chosen option.",
     categories: ["actions", "layout"],
-    docs: "Named export: RadioButtonGroup (also default-exported), plus RadioButtonGroupProps, RadioButtonOption, and RadioButtonVariant types. Supports variant='default' | 'subscription-plans' | 'grid' | 'with-icons' | 'custom-indicator' | 'icon-cards'.",
+    docs: "Named export: RadioButtonGroup (also default-exported), plus RadioButtonGroupProps, RadioButtonOption and RadioButtonLayout types. `layout` is list | grid | inline; `columns` (2 | 3) is for grid. Options take value, label, description, meta, metaNote, badge, logo and disabled. `logo` is a built-in mark name from ui/brand-marks (visa, mastercard, paypal, bank, starter, pro, team, react, nextjs, vite, vue) or any element. Controlled when `value` is set. Arrow keys, Home and End move the selection. CSS and Web Animations only, no animation library; pulls in ui-animated-icons, ui-brand-marks and the useHoverPill hook.",
+  },
+  "ui-brand-marks": {
+    description:
+      "Small logo marks for payment methods, plans and frameworks, drawn as plain SVG in brand colours. Install it only for your own option rows.",
+    categories: ["utilities"],
+    docs: "Named exports: BrandMark and the BrandMarkName type. Render <BrandMark name=\"visa\" className=\"size-5\" />. The plan marks (starter, pro, team) are original artwork.",
   },
   "profile-page": {
     // The documented page puts a Verify Badge beside the name and Social Links
@@ -946,9 +965,9 @@ export const META: Record<string, ItemMeta> = {
   },
   popover: {
     description:
-      "A floating panel anchored to a trigger, with collision detection and side/align control. Use it for filter menus and inline detail cards.",
+      "A soft floating panel that blurs in from its trigger, with a sliding hover highlight, logo-ready rows and tabs. Use it for account menus, integration lists and small inboxes.",
     categories: ["overlays"],
-    docs: "Named exports: Popover, PopoverTrigger, PopoverContent. `side` and `align` set the preferred placement; `avoidCollisions` flips it near a viewport edge, with `collisionPadding` as the margin. Zero runtime dependencies — positioning is hand-rolled, not Floating UI. For hover labels use `tooltip`, for right-click use `context-menu`.",
+    docs: "Named exports: Popover, PopoverTrigger, PopoverContent, PopoverHeader, PopoverLabel, PopoverList, PopoverItem, PopoverTabs, PopoverSeparator, PopoverFooter, PopoverClose. No variants. The panel is positioned by CSS inside a box the size of the trigger (no portal), so it follows the trigger on scroll. Uncontrolled, or controlled with `open` and `onOpenChange`. `side` and `align` set the preferred placement; `avoidCollisions` flips it near a viewport edge. PopoverItem takes `leading` (logo, face or icon), `label`, `description`, `trailing`, `destructive` and `closeOnSelect`; items inside a PopoverList share one sliding hover highlight. Positioning is hand-rolled, not Floating UI. For hover labels use `tooltip`, for right-click use `context-menu`.",
   },
   alert: {
     description:
@@ -1374,22 +1393,41 @@ export const META: Record<string, ItemMeta> = {
   },
   "qr-code-generator": {
     description:
-      "A QR code renderer with size, colour and error-correction options. Use it for sharing links, tickets and pairing codes.",
+      "A QR code renderer with square, rounded and dot patterns, a centre logo and a blur-in reveal. Use it for sharing links, tickets and pairing codes.",
     categories: ["utilities"],
-    docs: "Named export: QrCodeGenerator. `value` is the encoded string; `level` is L | M | Q | H — higher survives more damage but packs less data. Keep `bgColor` and `fgColor` high-contrast or scanners will fail. Renders to canvas via qrcode.react.",
+    docs: "Named export: QrCodeGenerator. `value` is the encoded string; `level` is L | M | Q | H (default M) and is applied as given, so the scanned text equals `value`. `shape` is square | rounded | dots, `logo` is an image URL that is cut out of the centre (it lifts L and M to Q), `animate` plays the blur-in. Keep `bgColor` and `fgColor` high-contrast or scanners will fail. Renders SVG using uqr.",
+  },
+  "qr-code-studio": {
+    description:
+      "A QR code studio with link, text, Wi-Fi and contact tabs, pattern, colour and logo controls, and PNG, SVG and copy actions. Use it where users make their own codes.",
+    categories: ["utilities"],
+    docs: "Named export: QrCodeStudio. Props: `defaultType` (link | text | wifi | contact), `defaultUrl`, `className`. Wi-Fi codes use the WIFI: payload and contacts a vCard 3.0, which phone cameras open natively. The code takes the theme primary colour. The preview sits on a white plate on purpose so exports stay scannable in dark mode. Built on QrCodeGenerator.",
   },
   "qr-code-reader": {
     description:
-      "A camera-based QR scanner that decodes frames in the browser and reports matches. Use it for check-in and pairing flows.",
+      "A soft drop zone that reads a QR code from a dropped, browsed or pasted image, then shows the text with copy and open actions. Use it for import and check-in flows.",
     categories: ["utilities"],
-    docs: "Named export: QrCodeReader. `onRead` fires with the decoded string. Requires camera permission **and a secure context** — it works on HTTPS and localhost, and silently fails on plain HTTP. Decoding runs on the main thread via jsQR, so expect load on low-end devices. Handle permission denial in your own UI.",
+    docs: "Named export: QrCodeReader. `onRead` fires with the decoded string once per successful read. It reads still images only (no camera), entirely in the browser via jsQR, and shows copy and open actions (open only for http and https text). The component calls the latest `onRead`, so an inline handler is fine.",
   },
+
 
   // ---- Shared primitives (src/components/custom/ui) ----
   // accordion / avatar / badge / button / sheet / slider are derived from
   // shadcn/ui (MIT, Copyright (c) 2023 shadcn). See THIRD-PARTY-NOTICES.md.
   // The attribution is repeated in each item's `docs` so it reaches the
   // consumer at install time, not only in a file in our repo.
+  "ui-logo-plate": {
+    description:
+      "A round plate for a brand logo: an image URL or any node, or the title's initials on a stable colour. Install it for your own logo rows and orbits.",
+    categories: ["utilities"],
+    docs: "Named export: LogoPlate. Props: title, logo (string URL or node, optional), className for the size (size-10). Without a logo it shows initials on a hue derived from the title.",
+  },
+  "ui-liquid-fill": {
+    description:
+      "Liquid poured into a button as its done state: a level that surges and settles, two drifting waves that calm down, and a check that draws itself. Install it only for your own success buttons.",
+    categories: ["utilities"],
+    docs: "Named exports: LiquidFill, LiquidCheck. Place LiquidFill inside a relative, overflow-hidden parent and set the liquid colour with a text-* class; it runs once when it mounts, so mount it when the state becomes done.",
+  },
   "ui-liquid-glass": {
     description:
       "The liquid glass surface behind the glass variants: an SVG refraction filter, a background layer and a wrapper. Install it only if you want the effect on your own elements.",

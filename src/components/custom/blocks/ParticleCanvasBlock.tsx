@@ -1,20 +1,7 @@
 "use client";
 
-import React, { useEffect, useRef, useCallback, useState, useSyncExternalStore } from "react";
+import React, { useEffect, useRef, useCallback, useState } from "react";
 
-/**
- * False while server-rendering and during hydration, true afterwards — without
- * the extra render an effect-flipped useState costs.
- */
-const subscribeToNothing = () => () => {};
-const useIsMounted = () =>
-  useSyncExternalStore(
-    subscribeToNothing,
-    () => true,
-    () => false,
-  );
-
-import { useTheme } from "next-themes";
 import { cn } from "@/lib/utils";
 import { accentStyle, resolveAccent } from "@/lib/accent";
 import { springTiming, useInView, usePrefersReducedMotion } from "@/lib/animate";
@@ -23,9 +10,9 @@ const LETTER_SPRING = springTiming({ stiffness: 95, damping: 14, mass: 1.25 });
 
 /** A wordmark letter rising into place, each one 80ms after the one before. */
 function letterStyle(inView: boolean, index: number): React.CSSProperties {
-  if (!inView) return { opacity: 0, transform: "translateY(75%) scale(0.94)" };
+  if (!inView) return { opacity: 0, transform: "translateY(75%) scale(0.94)", filter: "blur(10px)" };
   const timing = `${LETTER_SPRING.duration}ms ${LETTER_SPRING.easing} ${index * 80}ms`;
-  return { opacity: 1, transition: `transform ${timing}, opacity ${timing}` };
+  return { opacity: 1, filter: "blur(0px)", transition: `transform ${timing}, opacity ${timing}, filter ${timing}` };
 }
 
 export interface ParticleCanvasProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -89,6 +76,40 @@ export interface WordmarkGlowProps extends React.HTMLAttributes<HTMLDivElement> 
   className?: string;
 }
 
+/** The wordmark's letters, sized in one place so the resting and lit layers line up exactly. */
+function WordmarkLetters({
+  content,
+  fontSize,
+  charRatio,
+  inView,
+  reduceMotion,
+  className,
+}: {
+  content: string;
+  fontSize: number | null;
+  charRatio: number;
+  inView: boolean;
+  reduceMotion: boolean;
+  className: string;
+}) {
+  return (
+    <p
+      style={{ fontSize: fontSize ? `${fontSize}px` : `clamp(1.75rem, calc(92cqi / ${charRatio}), 19rem)` }}
+      className={cn("flex w-full max-w-full select-none justify-center whitespace-nowrap font-semibold leading-[0.82] tracking-[-0.035em]", className)}
+    >
+      {[...content].map((letter, index) => (
+        <span
+          key={index}
+          style={reduceMotion ? undefined : letterStyle(inView, index)}
+          className="inline-block px-[0.02em] last:pr-[0.14em]"
+        >
+          {letter}
+        </span>
+      ))}
+    </p>
+  );
+}
+
 export function WordmarkGlowCanvas({
   content = "AlgorizeTech",
   color,
@@ -100,7 +121,7 @@ export function WordmarkGlowCanvas({
   const measureRef = useRef<HTMLSpanElement>(null);
   const [fontSize, setFontSize] = useState<number | null>(null);
   const reduceMotion = usePrefersReducedMotion();
-  const lettersRef = useRef<HTMLParagraphElement>(null);
+  const lettersRef = useRef<HTMLDivElement>(null);
   const lettersInView = useInView(lettersRef, { amount: 0.25 });
 
   const updateFontSize = useCallback(() => {
@@ -127,7 +148,7 @@ export function WordmarkGlowCanvas({
     return () => observer.disconnect();
   }, [updateFontSize, content]);
 
-  // Writes pointer position as --mx / --my for the radial glow
+  // Writes pointer position as --mx / --my for the lit-letter mask
   useEffect(() => {
     const node = wrapRef.current;
     if (!node || typeof window === "undefined" || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return undefined;
@@ -135,7 +156,8 @@ export function WordmarkGlowCanvas({
     let x = 0;
     let y = 0;
     const onMove = (event: PointerEvent) => {
-      const rect = node.getBoundingClientRect();
+      // Measured from the letters, because the lit-letter mask is positioned inside them.
+      const rect = (lettersRef.current ?? node).getBoundingClientRect();
       x = event.clientX - rect.left;
       y = event.clientY - rect.top;
       if (frame) return;
@@ -179,30 +201,26 @@ export function WordmarkGlowCanvas({
         ))}
       </span>
 
-      {/* Glow behind the letters; follows mouse pointer and glows with active theme / primary color */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(380px_circle_at_var(--mx,50%)_var(--my,65%),color-mix(in_oklab,var(--primary)_45%,transparent),transparent_70%)] opacity-60 transition-opacity duration-300 group-hover/word:opacity-100"
-      />
-
-      <p
-        ref={lettersRef}
-        aria-hidden="true"
-        style={{
-          fontSize: fontSize ? `${fontSize}px` : `clamp(1.75rem, calc(92cqi / ${charRatio}), 19rem)`,
-        }}
-        className="pointer-events-none mb-[-0.025em] flex w-full max-w-full select-none justify-center whitespace-nowrap font-semibold leading-[0.82] tracking-[-0.035em]"
-      >
-        {[...content].map((letter, index) => (
-          <span
-            key={index}
-            style={reduceMotion ? undefined : letterStyle(lettersInView, index)}
-            className="inline-block px-[0.02em] last:pr-[0.14em] bg-gradient-to-b from-foreground/25 to-foreground/[0.03] to-85% bg-clip-text text-transparent"
-          >
-            {letter}
-          </span>
-        ))}
-      </p>
+      <div ref={lettersRef} aria-hidden="true" className="pointer-events-none relative mb-[-0.025em] flex w-full max-w-full justify-center">
+        {/* Resting letters: the theme colour at low strength, fading out towards the bottom edge */}
+        <WordmarkLetters
+          content={content}
+          fontSize={fontSize}
+          charRatio={charRatio}
+          inView={lettersInView}
+          reduceMotion={reduceMotion}
+          className="text-primary/[0.22] [mask-image:linear-gradient(to_bottom,#000_20%,transparent_92%)]"
+        />
+        {/* Lit letters: the same word at full theme colour, revealed only around the pointer. The glow lives inside the glyphs, never on the ground behind them. */}
+        <WordmarkLetters
+          content={content}
+          fontSize={fontSize}
+          charRatio={charRatio}
+          inView={lettersInView}
+          reduceMotion={reduceMotion}
+          className="absolute inset-x-0 top-0 text-primary opacity-0 transition-opacity duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] [mask-image:radial-gradient(224px_circle_at_var(--mx,50%)_var(--my,70%),#000_0%,rgb(0_0_0/0.55)_38%,transparent_74%)] group-hover/word:opacity-100 motion-reduce:transition-none"
+        />
+      </div>
     </div>
   );
 }
@@ -222,74 +240,16 @@ function StandardParticleCanvas({
   style,
   ...props
 }: ParticleCanvasProps) {
-  const { resolvedTheme } = useTheme();
-  const mounted = useIsMounted();
-  const [themePrimaryColor, setThemePrimaryColor] = useState<string>("currentColor");
-
-  // Real-time semantic CSS theme color resolver (supports standard CSS vars and Shadcn HSL variables)
-  const getActivePrimaryColor = (): string => {
-    if (typeof window === "undefined") return resolvedTheme === "light" ? "#18181b" : "#3b82f6";
-    try {
-      // 1. Direct CSS variable evaluation
-      const dummy = document.createElement("div");
-      dummy.style.color = "var(--primary)";
-      dummy.style.position = "absolute";
-      dummy.style.visibility = "hidden";
-      dummy.style.pointerEvents = "none";
-      document.body.appendChild(dummy);
-      let computedColor = window.getComputedStyle(dummy).color;
-      document.body.removeChild(dummy);
-
-      if (computedColor && computedColor !== "rgba(0, 0, 0, 0)" && computedColor !== "transparent") {
-        return computedColor;
-      }
-
-      // 2. Shadcn HSL CSS variable format fallback (hsl(var(--primary)))
-      const dummyHsl = document.createElement("div");
-      dummyHsl.style.color = "hsl(var(--primary))";
-      dummyHsl.style.position = "absolute";
-      dummyHsl.style.visibility = "hidden";
-      dummyHsl.style.pointerEvents = "none";
-      document.body.appendChild(dummyHsl);
-      computedColor = window.getComputedStyle(dummyHsl).color;
-      document.body.removeChild(dummyHsl);
-
-      if (computedColor && computedColor !== "rgba(0, 0, 0, 0)" && computedColor !== "transparent") {
-        return computedColor;
-      }
-    } catch {
-      // Colour could not be resolved; fallback used below
-    }
-    return resolvedTheme === "light" ? "#18181b" : "#3b82f6";
-  };
-
-  // Dynamically observe and resolve exact active site theme --primary CSS color variable
-  useEffect(() => {
-    if (typeof window === "undefined" || !mounted) return;
-
-    const updateThemeColor = () => {
-      const activeColor = getActivePrimaryColor();
-      setThemePrimaryColor(activeColor);
-    };
-
-    updateThemeColor();
-
-    const observer = new MutationObserver(() => updateThemeColor());
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["class", "style", "data-theme"],
-    });
-
-    return () => observer.disconnect();
-  }, [mounted, resolvedTheme]);
-
-  // Resolve picked color from color picker or fallback to exact active header primary theme color
-  const resolvedPickerColor = resolveColorAccent(color);
-  const effectiveColor =
-    resolvedPickerColor ||
-    (themePrimaryColor !== "currentColor"
-      ? themePrimaryColor
-      : getActivePrimaryColor());
+  // The dots are drawn in a picked colour, or else in whatever --primary resolves to
+  // *here*. A probe inside the component is read (not <body> or <html>), so a theme
+  // preset, a dark-mode switch or an accent set on any ancestor all reach the dots.
+  const probeRef = useRef<HTMLSpanElement | null>(null);
+  const pickedColor = resolveColorAccent(color);
+  const colorRef = useRef("#18181b");
+  const readColor = useCallback(() => {
+    const probe = probeRef.current;
+    colorRef.current = pickedColor ?? (probe ? getComputedStyle(probe).color : colorRef.current);
+  }, [pickedColor]);
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -383,7 +343,7 @@ function StandardParticleCanvas({
           vx: 0,
           vy: 0,
           size: particleSize,
-          color: effectiveColor,
+          color: colorRef.current,
           scatterSeed: (Math.random() - 0.5) * 0.7,
           forceMult: 0.6 + Math.random() * 0.8,
         });
@@ -394,13 +354,6 @@ function StandardParticleCanvas({
     [sampleParticles, particleSize]
   );
 
-  // Update existing particles' color dynamically without resetting position/scatter
-  useEffect(() => {
-    particlesRef.current.forEach((p) => {
-      p.color = effectiveColor;
-    });
-  }, [effectiveColor]);
-
   useEffect(() => {
     const canvas = canvasRef.current;
     const container = containerRef.current;
@@ -409,6 +362,8 @@ function StandardParticleCanvas({
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
+    readColor();
+    let frame = 0;
     let width = (canvas.width = container.clientWidth);
     let height = (canvas.height = container.clientHeight);
 
@@ -427,6 +382,8 @@ function StandardParticleCanvas({
     initParticles(width, height);
 
     const render = () => {
+      // Re-read the theme colour a few times a second; it is one cheap style lookup.
+      if (++frame % 20 === 0) readColor();
       ctx.clearRect(0, 0, width, height);
 
       if (backgroundColor && backgroundColor !== "transparent") {
@@ -457,7 +414,7 @@ function StandardParticleCanvas({
 
       // Lock global alpha to 1.0 for 100% solid, identical color brightness across ALL dots
       ctx.globalAlpha = 1.0;
-      ctx.fillStyle = effectiveColor;
+      ctx.fillStyle = colorRef.current;
 
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
@@ -501,7 +458,7 @@ function StandardParticleCanvas({
       }
       resizeObserver.disconnect();
     };
-  }, [initParticles, backgroundColor, speed, interactive, effectiveColor, particleSize]);
+  }, [initParticles, backgroundColor, speed, interactive, readColor, particleSize]);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!containerRef.current || !interactive) return;
@@ -553,6 +510,7 @@ function StandardParticleCanvas({
       )}
       {...props}
     >
+      <span ref={probeRef} aria-hidden="true" style={{ color: "var(--primary)" }} className="pointer-events-none absolute size-0 opacity-0" />
       <canvas ref={canvasRef} className="block w-full h-full" />
     </div>
   );
@@ -560,7 +518,8 @@ function StandardParticleCanvas({
 
 export function ParticleCanvas(props: ParticleCanvasProps) {
   if (props.variant === "wordmark-glow") {
-    return <WordmarkGlowCanvas {...props} />;
+    const { content, color, className, style } = props;
+    return <WordmarkGlowCanvas content={content} color={color} className={className} style={style} />;
   }
   return <StandardParticleCanvas {...props} />;
 }

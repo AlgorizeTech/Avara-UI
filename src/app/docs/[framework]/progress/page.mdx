@@ -53,26 +53,6 @@ export default function UploadProgress({
   );
 }`;
 
-export const usageStatuses = `import { Progress, ProgressField } from "@/components/custom/blocks/ProgressBlock";
-
-export default function SyncStatus() {
-  return (
-    <div className="flex flex-col gap-6">
-      <ProgressField label="Syncing videos" value={71} status="warning" hint="Slow connection — still going.">
-        <Progress value={71} status="warning" />
-      </ProgressField>
-
-      <ProgressField label="Syncing documents" value={58} status="error" hint="Connection lost. Retry to resume.">
-        <Progress value={58} status="error" />
-      </ProgressField>
-
-      <ProgressField label="Syncing contacts" value={100} status="success" hint="Everything is up to date.">
-        <Progress value={100} status="success" />
-      </ProgressField>
-    </div>
-  );
-}`;
-
 export const usageIndeterminate = `import { Progress, ProgressField } from "@/components/custom/blocks/ProgressBlock";
 
 export default function ScanningLibrary() {
@@ -81,68 +61,6 @@ export default function ScanningLibrary() {
     <ProgressField label="Scanning library" showValue={false} hint="This can take a while for large libraries.">
       <Progress indeterminate />
     </ProgressField>
-  );
-}`;
-
-export const usageDefault = `import { Progress } from "@/components/custom/blocks/ProgressBlock";
-
-export default function ProgressDemo() {
-  // tooltip shows the percentage on hover; pass a function to format it.
-  return <Progress value={45} max={100} tooltip />;
-}`;
-
-export const usageSteps = `import { Progress, ProgressField } from "@/components/custom/blocks/ProgressBlock";
-
-export default function WizardProgress() {
-  const step = 2;
-  const totalSteps = 4;
-
-  return (
-    // showValue={false} hides the percentage when the label already says it.
-    <ProgressField
-      label={\`Step \${step} of \${totalSteps} — Billing details\`}
-      value={step}
-      max={totalSteps}
-      showValue={false}
-    >
-      <Progress value={step} max={totalSteps} variant="default" barSize="sm" />
-    </ProgressField>
-  );
-}`;
-
-export const usageCircular = `import { CircularProgress } from "@/components/custom/blocks/ProgressBlock";
-
-export default function UploadRing() {
-  return (
-    <CircularProgress
-      value={68}
-      max={100}
-      circleSize={140}
-      barSize="md"
-      variant="glow"
-      color="indigo"
-    />
-  );
-}`;
-
-export const usageCircularCustom = `import { CircularProgress } from "@/components/custom/blocks/ProgressBlock";
-
-export default function CreditsRing() {
-  const used = 68;
-
-  return (
-    // Children replace the centred percentage entirely. As a function they
-    // receive the value while it counts up, so the number animates with the arc.
-    <CircularProgress value={used} max={100} circleSize={160} barSize="lg">
-      {(shown) => (
-        <>
-          <span className="text-3xl font-semibold tabular-nums">{shown}</span>
-          <span className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
-            of 100 credits
-          </span>
-        </>
-      )}
-    </CircularProgress>
   );
 }`;
 
@@ -157,75 +75,74 @@ export default function CreditsRing() {
   installation={<Installation name="progress" usage="below" />}
   examples={[
     {
-      title: "Progress",
-      description: "The bare bar. Drag the slider above to move it; hover the bar for the readout.",
+      title: "Upload queue",
+      description: "A tray of brand-logo rows, each a `ProgressField` over a `Progress`. Rows blur in top to bottom; the four statuses are real states, not mock-ups.",
       propNotes: [
         {
-          prop: "value",
+          prop: "status",
           effect:
-            "and `max` are all it needs — the percentage is derived from the two.",
+            "turns the readout and hint green, amber or red and swaps in an animated glyph, so a failed file is obvious without reading it.",
         },
         {
-          prop: "tooltip",
+          prop: "barSize",
+          value: '"sm"',
           effect:
-            "shows the percentage in a bubble at the fill's edge on hover; pass a function to format it.",
-        },
-        {
-          prop: "animate",
-          effect:
-            "is on by default: the fill sweeps in from zero when the bar first appears and every later change tweens instead of jumping. `duration` sets the mount run in milliseconds.",
+            "keeps a bar slim enough to sit beside a logo tile on a narrow phone.",
         },
       ],
-      props: { example: "bare", variant: "default", value: 45, tooltip: true },
-      usage: usageDefault,
-      code: extractCode("src/components/custom/blocks/ProgressBlock.tsx"),
+      props: { example: "uploads" },
+      ground: "stone",
+      usage: extractCode("src/preview/demos/progress-examples/uploads.tsx"),
+    },
+    {
+      title: "Storage breakdown",
+      description: "A multi-colour `MultiProgress` under a sliding-pill period switch. Hover the legend and one highlight follows the pointer.",
+      propNotes: [
+        {
+          lead: "Compose",
+          prop: "MultiProgress",
+          effect:
+            "with one `ProgressSegment` per slice; each takes its own `color` and fills from zero when the tab's panel blurs in.",
+        },
+      ],
+      props: { example: "storage" },
+      ground: "stone",
+      usage: extractCode("src/preview/demos/progress-examples/storage.tsx"),
+      minHeight: 520,
+    },
+    {
+      title: "Rings with logos",
+      description: "`CircularProgress` with a logo in the centre. `stages` shifts a ring to amber as it nears its limit.",
+      propNotes: [
+        {
+          prop: "children",
+          effect:
+            "replaces the centred percentage, so a logo, icon or count can sit inside the ring.",
+        },
+      ],
+      props: { example: "goals" },
+      ground: "stone",
+      usage: extractCode("src/preview/demos/progress-examples/goals.tsx"),
+      minHeight: 260,
     },
     {
       title: "Circular progress",
-      description: "The same value, drawn as a ring.",
+      description: "The same value drawn as a ring: the default percentage readout, and a custom centre.",
       propNotes: [
         {
           prop: "circleSize",
-          value: "{140}",
           effect:
             "sets the outer diameter in pixels; `barSize` still controls the ring thickness.",
         },
         {
-          prop: "variant",
-          value: '"glow"',
-          effect:
-            "lights the filled arc with the theme color instead of leaving it flat.",
-        },
-      ],
-      props: { example: "circular", variant: "glow", barSize: "md", value: 45, tooltip: true },
-      usage: usageCircular,
-    },
-    {
-      title: "Circular with a custom center",
-      propNotes: [
-        {
-          lead: "Pass",
           prop: "children",
           effect:
-            "to replace the centred percentage with anything — a count, an icon, a caption. As a function, `(value, max) => node`, it receives the value while it counts up so the centre animates with the arc.",
+            "replaces the centred percentage with anything. As a function, `(value, max) => node`, it receives the value while it counts up so the centre animates with the arc.",
         },
       ],
-      props: { example: "circular-custom", variant: "default", barSize: "lg", value: 45, tooltip: true },
-      usage: usageCircularCustom,
-    },
-    {
-      title: "Statuses",
-      description: "The four states side by side.",
-      propNotes: [
-        {
-          prop: "status",
-          value: '"active"',
-          effect:
-            "is the default and draws the theme colour; the other three use the conventional semantic hues on every brand.",
-        },
-      ],
-      props: { example: "statuses", variant: "default" },
-      usage: usageStatuses,
+      props: { example: "circular" },
+      ground: "stone",
+      usage: extractCode("src/preview/demos/progress-examples/circular.tsx"),
       minHeight: 240,
     },
     {
@@ -240,20 +157,6 @@ export default function CreditsRing() {
       ],
       props: { example: "indeterminate", variant: "default" },
       usage: usageIndeterminate,
-    },
-    {
-      title: "Step indicator",
-      propNotes: [
-        {
-          lead: "Set",
-          prop: "showValue",
-          value: '{false}',
-          effect:
-            "and give `max` a small number for wizard-style step progress.",
-        },
-      ],
-      props: { example: "steps", variant: "default", barSize: "sm", value: 2, max: 4 },
-      usage: usageSteps,
     },
     {
       title: "Stage colours",

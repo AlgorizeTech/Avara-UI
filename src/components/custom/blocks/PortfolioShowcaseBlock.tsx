@@ -968,9 +968,7 @@ export const PortfolioShowcase = forwardRef<HTMLElement, PortfolioShowcaseProps>
             isOpen={Boolean(selectedItem)}
             onClose={() => setSelectedItem(null)}
             variant="custom"
-            overlayClassName="bg-black/60 backdrop-blur-xl transition-all duration-300"
-            contentClassName="max-w-5xl w-[94vw] sm:w-[88vw] md:w-[82vw] p-0 overflow-y-auto md:overflow-hidden bg-card border border-foreground/15 dark:border-white/10 rounded-2xl sm:rounded-3xl shadow-2xl max-h-[90vh] md:max-h-[85vh] flex flex-col relative"
-            closeButtonClassName="p-2 rounded-full bg-background/80 hover:bg-background text-foreground backdrop-blur-md border border-foreground/10 shadow-sm"
+            contentClassName="sm:max-w-5xl w-[94vw] sm:w-[88vw] md:w-[82vw] p-0 overflow-y-auto md:overflow-hidden bg-card border border-foreground/15 dark:border-white/10 rounded-2xl sm:rounded-3xl shadow-2xl max-h-[90vh] md:max-h-[85vh] flex flex-col relative"
             ariaLabel={activeProject ? `${activeProject.title} Showcase` : "Portfolio Project"}
           >
             {activeProject && (

@@ -8,7 +8,7 @@ import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 
 # Shadcn Card
 
-A composable card container (`Card`, `CardHeader`, `CardContent`, `CardFooter`, `ProductCard`, `ProjectCard`) for content tiles, ecommerce cards, profiles, and editorial grids.
+A composable card container (`Card`, `CardHeader`, `CardContent`, `CardFooter`, `ProductCard`, `ProjectCard`) for content tiles, ecommerce cards, and editorial grids.
 
 export const usageEcommerce = `"use client";
 
@@ -413,113 +413,6 @@ export default function BoardingPassCard() {
         <div className="mt-5 h-14 w-full bg-[repeating-linear-gradient(90deg,currentColor_0_2px,transparent_2px_4px,currentColor_4px_5px,transparent_5px_9px)] text-foreground/75" />
         <p className="mt-2 font-mono text-[11px] tracking-widest text-muted-foreground">MR214 12APR</p>
       </div>
-    </Card>
-  );
-}`;
-
-export const usageProfile = `"use client";
-
-import { useState } from "react";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/custom/blocks/CardBlock";
-import { cn } from "@/lib/utils";
-import { Check, MapPin, MessageCircle, UserPlus } from "lucide-react";
-
-export default function ProfileCards() {
-  const [following, setFollowing] = useState(false);
-
-  return (
-    <Card variant="bordered" className="w-full max-w-md overflow-hidden rounded-3xl">
-      <div className="h-24 bg-primary/10 bg-[radial-gradient(circle_at_1px_1px,var(--primary)_1px,transparent_0)] [background-size:12px_12px] opacity-40" />
-
-      <CardHeader className="gap-3 px-6 pb-0 pt-0">
-        <div className="-mt-11 flex items-end justify-between gap-3">
-          <div className="relative">
-            <span className="grid size-20 place-items-center rounded-full bg-primary/15 text-xl font-semibold text-primary ring-4 ring-card">
-              AK
-            </span>
-            <span className="absolute bottom-1 right-1 size-3.5 rounded-full bg-emerald-500 ring-2 ring-card" />
-          </div>
-          <span className="mb-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-700 dark:text-emerald-300">
-            Open to projects
-          </span>
-        </div>
-        <div className="space-y-1">
-          <CardTitle className="text-xl">Ayesha Karim</CardTitle>
-          <CardDescription className="flex items-center gap-1.5">
-            Design engineer at Northwind
-            <span className="text-muted-foreground/40">|</span>
-            <MapPin className="size-3.5" /> Dhaka
-          </CardDescription>
-        </div>
-      </CardHeader>
-
-      <CardContent className="space-y-5 px-6 pb-0 pt-4">
-        <p className="text-sm leading-relaxed text-muted-foreground">
-          Builds the component library three product teams ship on. Currently
-          rewriting the motion primitives.
-        </p>
-        <div className="flex flex-wrap gap-2">
-          {["Design systems", "React", "Motion", "Accessibility"].map(
-            (tag) => (
-              <span
-                key={tag}
-                className="rounded-full border border-border px-3 py-1 text-xs text-muted-foreground"
-              >
-                {tag}
-              </span>
-            ),
-          )}
-        </div>
-        <div className="grid grid-cols-3 divide-x divide-border rounded-2xl border border-border bg-muted/40 py-3 text-center">
-          {[
-            ["128", "Components"],
-            ["342", "Merged PRs"],
-            ["96", "Reviews"],
-          ].map(([value, label]) => (
-            <div key={label} className="px-2">
-              <p className="text-base font-semibold tabular-nums">{value}</p>
-              <p className="mt-0.5 text-xs text-muted-foreground">{label}</p>
-            </div>
-          ))}
-        </div>
-      </CardContent>
-
-      <CardFooter className="gap-3 px-6 pb-6 pt-5">
-        <button
-          type="button"
-          aria-pressed={following}
-          onClick={() => setFollowing((v) => !v)}
-          className={cn(
-            "inline-flex flex-1 items-center justify-center gap-2 rounded-full border px-4 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-            following
-              ? "border-border text-foreground hover:bg-muted"
-              : "border-primary bg-primary text-primary-foreground hover:border-primary/90 hover:bg-primary/90",
-          )}
-        >
-          {following ? (
-            <>
-              <Check className="size-4" /> Following
-            </>
-          ) : (
-            <>
-              <UserPlus className="size-4" /> Follow
-            </>
-          )}
-        </button>
-        <button
-          type="button"
-          className="inline-flex items-center justify-center gap-2 rounded-full border border-border px-4 py-2.5 text-sm font-medium transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-        >
-          <MessageCircle className="size-4" /> Message
-        </button>
-      </CardFooter>
     </Card>
   );
 }`;
@@ -1110,14 +1003,6 @@ export default function ProjectShowcaseCardDemo() {
       minHeight: 420,
     },
     {
-      title: "Profile card",
-      ground: "stone",
-      description: "A person as a card: a patterned banner, an avatar that overlaps it, a few numbers, and one primary action.",
-      props: { variant: "bordered", layout: "profile" },
-      usage: usageProfile,
-      minHeight: 290,
-    },
-    {
       title: "Platform grid",
       ground: "stone",
       description: "A full-width two-column card: a visual preview on the left, and on the right the specifications, tags, action buttons and a copyable install command.",
@@ -1186,7 +1071,7 @@ export default function ProjectShowcaseCardDemo() {
 
 ## About Shadcn Card
 
-**What it is.** A composable suite of card primitives (`Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter`) alongside specialized `ProductCard` and `ProjectCard` layouts for editorial, ecommerce, profile, and dashboard tiles.
+**What it is.** A composable suite of card primitives (`Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter`) alongside specialized `ProductCard` and `ProjectCard` layouts for editorial, ecommerce, and dashboard tiles.
 
 **How it is built.** `Card` is a plain `div` styled with theme tokens (`bg-card`, `text-card-foreground`). It is lit by a soft shadow and a tonal step rather than a border, in three `variant` surfaces, with an optional `interactive` hover lift. Each card and its `CardHeader`, `CardContent` and `CardFooter` blur in once as the card scrolls into view, and stand still under `prefers-reduced-motion`. `ProductCard` lives in `ProductCardBlock`, and `ProjectCard` is exported from `CardBlock`. Motion uses CSS transitions and the Web Animations API, nothing imports `next/*`, and the icons come from `ui-animated-icons`.
 
@@ -1198,7 +1083,7 @@ export default function ProjectShowcaseCardDemo() {
 
 **When to use**
 
-- Grouping headers, media, metrics, or actions into editorial, product, profile, or stat cards
+- Grouping headers, media, metrics, or actions into editorial, product, or stat cards
 - Interactive clickable cards (`interactive` prop) or ecommerce product tiles (`ProductCard`)
 
 **When not to use**
@@ -1598,7 +1483,7 @@ export default function ProjectShowcaseCardDemo() {
 - Place <DocLink to="button">Button</DocLink> or <DocLink to="action-buttons">Action Button</DocLink> inside `CardFooter` for primary card actions.
 - Combine `ProductCard` with <DocLink to="cart">Cart</DocLink> and <DocLink to="star-rating">Star Rating</DocLink> for storefront listings.
 - Display <DocLink to="avatar-stack">Avatar Stack</DocLink> or <DocLink to="verify-badge">Verify Badge</DocLink> inside author and profile cards.
-- Use <DocLink to="profile-card">Profile Card</DocLink> when you want a ready-made person tile instead of composing one from `Card` parts.
+- Use <DocLink to="profile-card">Profile Card</DocLink> for a person tile: it has an aurora and a dotted cover, skills, stats and a Follow button ready made.
 
 ## What is the difference between Card, ProductCard, and ProjectCard?
 

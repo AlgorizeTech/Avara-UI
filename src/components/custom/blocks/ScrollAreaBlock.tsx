@@ -1,220 +1,515 @@
 "use client";
 
+import React, {
+  forwardRef,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import { cn } from "@/lib/utils";
-import React, { forwardRef } from "react";
-import { getThemeStyles } from "./scroll-area-theme";
+import { useBlurReveal, useHoverPill } from "@/lib/animate";
 
 // ==========================================
-// VARIANT & COLOR CONFIGURATION
+// TYPES AND LOOKUP TABLES
 // ==========================================
-export type ScrollAreaVariant = "default" | "minimal" | "glass";
-export type ScrollAreaColor =
-  | "indigo"
-  | "rose"
-  | "emerald"
-  | "zinc"
-  | (string & {});
+export type ScrollAreaVariant = "default" | "well";
+export type ScrollAreaOrientation = "vertical" | "horizontal" | "both";
+/** The surface the area sits on: the edge fades melt into this colour. */
+export type ScrollAreaGround = "card" | "background";
 
-// ==========================================
-// SCROLL AREA COMPONENT
-// ==========================================
-export interface ScrollAreaBlockProps
-  extends React.HTMLAttributes<HTMLDivElement> {
-  color?: ScrollAreaColor;
-  variant?: ScrollAreaVariant;
-  orientation?: "vertical" | "horizontal" | "both";
-  hideTrack?: boolean;
-  autoHide?: boolean;
-  /**
-   * Horizontal areas only: a mouse wheel moves the content sideways, so
-   * scrolling up/down pans left/right. The wheel is handed back to the page
-   * once the area reaches either end. Default true.
-   */
-  wheelToHorizontal?: boolean;
+const SOFT = "ease-[cubic-bezier(0.22,1,0.36,1)]";
+
+/** Scrollbar skins: the groove behind the thumb and the thumb itself. */
+const bars: Record<ScrollAreaVariant, { track: string; thumb: string }> = {
+  default: {
+    track: "",
+    thumb: "bg-foreground/25 group-hover/bar:bg-foreground/40",
+  },
+  well: {
+    track: "bg-[#F7F7F6] dark:bg-background/50",
+    thumb:
+      "bg-card shadow-[0_1px_2px_rgba(0,0,0,0.06),0_6px_14px_-6px_rgba(0,0,0,0.16)]",
+  },
+};
+
+const fades: Record<ScrollAreaGround, string> = {
+  card: "from-card",
+  background: "from-background",
+};
+
+/** Edge fades: where each sits and which way it melts. */
+const edges = {
+  top: "inset-x-0 top-0 h-7 bg-gradient-to-b",
+  bottom: "inset-x-0 bottom-0 h-7 bg-gradient-to-t",
+  left: "inset-y-0 left-0 w-7 bg-gradient-to-r",
+  right: "inset-y-0 right-0 w-7 bg-gradient-to-l",
+};
+
+const INSET = 6;
+const MIN_THUMB = 28;
+
+type AxisState = {
+  /** Thumb length and offset along the track, in px. */
+  size: number;
+  offset: number;
+  /** True when the content overflows on this axis. */
+  overflow: boolean;
+  atStart: boolean;
+  atEnd: boolean;
+};
+
+const EMPTY: AxisState = { size: 0, offset: 0, overflow: false, atStart: true, atEnd: true };
+
+function measureAxis(scroll: number, view: number, total: number, corner: number): AxisState {
+  const range = total - view;
+  if (range <= 1) return EMPTY;
+  const track = Math.max(0, view - INSET * 2 - corner);
+  const size = Math.min(track, Math.max(MIN_THUMB, (view / total) * track));
+  const offset = INSET + (scroll / range) * (track - size);
+  return {
+    size,
+    offset,
+    overflow: true,
+    atStart: scroll <= 1,
+    atEnd: scroll >= range - 1,
+  };
 }
 
-export const ScrollAreaBlock = forwardRef<HTMLDivElement, ScrollAreaBlockProps>(
+// ==========================================
+// SCROLL AREA
+// ==========================================
+export interface ScrollAreaProps extends React.HTMLAttributes<HTMLDivElement> {
+  /** Skin of the scrollbar. `well` draws the groove and lifts the thumb like the house sliding pill. */
+  variant?: ScrollAreaVariant;
+  /** Which axes scroll. Default "vertical". */
+  orientation?: ScrollAreaOrientation;
+  /** Colour the edge fades melt into. Match the surface behind the area. */
+  ground?: ScrollAreaGround;
+  /** Fade the scrollbar out until the pointer is over the area or it scrolls. Default true. */
+  autoHide?: boolean;
+  /** Draw the scrollbar. Turn off for rails that scroll by touch, drag or tabs. Default true. */
+  scrollbar?: boolean;
+  /** Soft fades on the edges that still have content beyond them. Default true. */
+  fade?: boolean;
+  /** One highlight slides to the item under the pointer. Mark items `data-pill`. */
+  hoverPill?: boolean;
+  /** Item highlight classes, when `hoverPill` is on. */
+  pillClassName?: string;
+  /** Blur the `data-reveal` children in once, when the area first scrolls into view. Default true. */
+  reveal?: boolean;
+  /** Horizontal areas: a mouse wheel pans sideways, and is handed back to the page at either end. Default true. */
+  wheelToHorizontal?: boolean;
+  /** CSS scroll snapping. Give the items `snap-start` (or `snap-center`). */
+  snap?: boolean;
+  /** Classes for the element that wraps `children` inside the viewport (padding, gap, width). */
+  contentClassName?: string;
+}
+
+/**
+ * A scroll container with an overlay scrollbar: native scrolling underneath
+ * (touch, wheel, keyboard and find-in-page all work), a slim draggable thumb
+ * drawn on top, and soft fades on the edges that still hold more content.
+ * The ref is the scrolling viewport; `className` styles the outer shell and
+ * needs a height (or width) to constrain it.
+ */
+export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(
   (
     {
       children,
-      color = "primary",
       variant = "default",
       orientation = "vertical",
-      hideTrack = false,
-      autoHide = false,
+      ground = "card",
+      autoHide = true,
+      scrollbar = true,
+      fade = true,
+      hoverPill = false,
+      pillClassName,
+      reveal = true,
       wheelToHorizontal = true,
+      snap = false,
       className,
-      onScroll,
+      contentClassName,
       ...props
     },
     ref,
   ) => {
-    const { style } = getThemeStyles(color as string);
-    const [isScrolling, setIsScrolling] = React.useState(false);
-    const scrollTimeoutRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
-    const nodeRef = React.useRef<HTMLDivElement | null>(null);
+    const rootRef = useRef<HTMLDivElement>(null);
+    const viewportRef = useRef<HTMLDivElement | null>(null);
+    const contentRef = useRef<HTMLDivElement>(null);
+    const hideTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+    const drag = useRef<{ axis: "x" | "y"; start: number; scroll: number } | null>(null);
+    const [y, setY] = useState<AxisState>(EMPTY);
+    const [x, setX] = useState<AxisState>(EMPTY);
+    const [awake, setAwake] = useState(false);
+    const [dragging, setDragging] = useState(false);
+    const { containerProps, pillRef } = useHoverPill<HTMLDivElement>();
 
-    const assignRef = (node: HTMLDivElement | null) => {
-      nodeRef.current = node;
-      if (typeof ref === "function") ref(node);
-      else if (ref) ref.current = node;
-    };
+    const vertical = orientation !== "horizontal";
+    const horizontal = orientation !== "vertical";
 
-    // Wheel → sideways pan. Registered natively with passive:false because
-    // React's onWheel is passive and could not preventDefault the page scroll.
-    React.useEffect(() => {
-      const node = nodeRef.current;
-      if (!node || orientation !== "horizontal" || !wheelToHorizontal) return;
+    useBlurReveal(rootRef, reveal);
 
-      const onWheel = (e: WheelEvent) => {
-        // A trackpad swipe or shift+wheel already scrolls sideways natively.
-        if (e.shiftKey || Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return;
-        // deltaMode 1 = lines (Firefox); ~16px per line reads like Chrome.
-        const delta = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
-        const max = node.scrollWidth - node.clientWidth;
-        if (max <= 0) return;
-        const atStart = node.scrollLeft <= 0 && delta < 0;
-        const atEnd = node.scrollLeft >= max - 1 && delta > 0;
-        // At an edge, leave the wheel to the page so the user is never trapped.
-        if (atStart || atEnd) return;
-        e.preventDefault();
-        node.scrollLeft += delta;
-      };
+    const setViewport = useCallback(
+      (node: HTMLDivElement | null) => {
+        viewportRef.current = node;
+        if (typeof ref === "function") ref(node);
+        else if (ref) (ref as React.MutableRefObject<HTMLDivElement | null>).current = node;
+      },
+      [ref],
+    );
 
-      node.addEventListener("wheel", onWheel, { passive: false });
-      return () => node.removeEventListener("wheel", onWheel);
-    }, [orientation, wheelToHorizontal]);
-
-    const instanceId = React.useId().replace(/:/g, "");
-    const uniqueClass = `custom-scroll-${instanceId}`;
-
-    const handleScroll = (e: React.UIEvent<HTMLDivElement>) => {
-      if (autoHide) {
-        setIsScrolling(true);
-        if (scrollTimeoutRef.current) clearTimeout(scrollTimeoutRef.current);
-        scrollTimeoutRef.current = setTimeout(() => {
-          setIsScrolling(false);
-        }, 1000);
+    const measure = useCallback(() => {
+      const el = viewportRef.current;
+      if (!el) return;
+      const both = vertical && horizontal;
+      if (vertical) {
+        const next = measureAxis(el.scrollTop, el.clientHeight, el.scrollHeight, both ? 10 : 0);
+        setY((prev) => (same(prev, next) ? prev : next));
       }
-      onScroll?.(e);
-    };
+      if (horizontal) {
+        const next = measureAxis(el.scrollLeft, el.clientWidth, el.scrollWidth, both ? 10 : 0);
+        setX((prev) => (same(prev, next) ? prev : next));
+      }
+    }, [vertical, horizontal]);
 
-    React.useEffect(() => {
-      return () => {
-        if (scrollTimeoutRef.current) clearTimeout(scrollTimeoutRef.current);
-      };
+    useLayoutEffect(() => {
+      measure();
+      const el = viewportRef.current;
+      const content = contentRef.current;
+      if (!el || typeof ResizeObserver === "undefined") return;
+      const observer = new ResizeObserver(measure);
+      observer.observe(el);
+      if (content) observer.observe(content);
+      return () => observer.disconnect();
+    }, [measure]);
+
+    const wake = useCallback(() => {
+      setAwake(true);
+      if (hideTimer.current) clearTimeout(hideTimer.current);
+      hideTimer.current = setTimeout(() => setAwake(false), 900);
     }, []);
 
-    const variantStyles = {
-      default: {
-        width: "6px",
-        height: "6px",
-        radius: "9999px",
+    useEffect(
+      () => () => {
+        if (hideTimer.current) clearTimeout(hideTimer.current);
       },
-      minimal: {
-        width: "4px",
-        height: "4px",
-        radius: "9999px",
-      },
-      glass: {
-        width: "7px",
-        height: "7px",
-        radius: "9999px",
-      },
+      [],
+    );
+
+    // Wheel to sideways pan. Native + non-passive, because React's onWheel is
+    // passive and cannot stop the page from scrolling too.
+    useEffect(() => {
+      const el = viewportRef.current;
+      if (!el || orientation !== "horizontal" || !wheelToHorizontal) return;
+      const onWheel = (event: WheelEvent) => {
+        if (event.ctrlKey || event.shiftKey || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+        const max = el.scrollWidth - el.clientWidth;
+        if (max <= 1) return;
+        const next = el.scrollLeft + event.deltaY;
+        if (next < 0 && el.scrollLeft <= 0) return;
+        if (next > max && el.scrollLeft >= max) return;
+        event.preventDefault();
+        el.scrollLeft = next;
+      };
+      el.addEventListener("wheel", onWheel, { passive: false });
+      return () => el.removeEventListener("wheel", onWheel);
+    }, [orientation, wheelToHorizontal]);
+
+    const onScroll = (event: React.UIEvent<HTMLDivElement>) => {
+      measure();
+      wake();
+      props.onScroll?.(event as unknown as React.UIEvent<HTMLDivElement>);
     };
 
-    const v = variantStyles[variant] || variantStyles.default;
+    // Thumb drag and track click.
+    const onBarDown = (axis: "x" | "y") => (event: React.PointerEvent<HTMLDivElement>) => {
+      const el = viewportRef.current;
+      if (!el) return;
+      const state = axis === "y" ? y : x;
+      const view = axis === "y" ? el.clientHeight : el.clientWidth;
+      const total = axis === "y" ? el.scrollHeight : el.scrollWidth;
+      const track = view - INSET * 2 - (vertical && horizontal ? 10 : 0);
+      const rect = event.currentTarget.getBoundingClientRect();
+      const point = axis === "y" ? event.clientY - rect.top : event.clientX - rect.left;
+      const onThumb = point >= state.offset && point <= state.offset + state.size;
+      if (!onThumb) {
+        const ratio = (point - INSET - state.size / 2) / Math.max(1, track - state.size);
+        const target = Math.min(1, Math.max(0, ratio)) * (total - view);
+        el.scrollTo({ [axis === "y" ? "top" : "left"]: target, behavior: "smooth" });
+        return;
+      }
+      event.currentTarget.setPointerCapture(event.pointerId);
+      drag.current = { axis, start: axis === "y" ? event.clientY : event.clientX, scroll: axis === "y" ? el.scrollTop : el.scrollLeft };
+      setDragging(true);
+    };
 
-    const overflowClass = {
-      vertical: "overflow-y-auto overflow-x-hidden",
-      horizontal: "overflow-x-auto overflow-y-hidden",
-      both: "overflow-auto",
-    }[orientation];
+    const onBarMove = (event: React.PointerEvent<HTMLDivElement>) => {
+      const el = viewportRef.current;
+      const d = drag.current;
+      if (!el || !d) return;
+      const view = d.axis === "y" ? el.clientHeight : el.clientWidth;
+      const total = d.axis === "y" ? el.scrollHeight : el.scrollWidth;
+      const state = d.axis === "y" ? y : x;
+      const track = view - INSET * 2 - (vertical && horizontal ? 10 : 0);
+      const delta = (d.axis === "y" ? event.clientY : event.clientX) - d.start;
+      const next = d.scroll + (delta / Math.max(1, track - state.size)) * (total - view);
+      if (d.axis === "y") el.scrollTop = next;
+      else el.scrollLeft = next;
+    };
+
+    const onBarUp = () => {
+      drag.current = null;
+      setDragging(false);
+    };
+
+    const showBar = !autoHide || awake || dragging;
+    const skin = bars[variant];
+
+    const bar = (axis: "x" | "y", state: AxisState) => {
+      if (!scrollbar || !state.overflow) return null;
+      const isY = axis === "y";
+      return (
+        <div
+          aria-hidden
+          data-scrollbar={axis}
+          onPointerDown={onBarDown(axis)}
+          onPointerMove={onBarMove}
+          onPointerUp={onBarUp}
+          onPointerCancel={onBarUp}
+          className={cn(
+            "group/bar absolute z-20 touch-none select-none transition-[opacity,filter] duration-500 motion-reduce:transition-none",
+            SOFT,
+            isY ? "bottom-0 right-0 top-0 w-3" : "bottom-0 left-0 right-0 h-3",
+            showBar ? "opacity-100 [filter:none]" : "pointer-events-none opacity-0 [filter:blur(3px)]",
+          )}
+        >
+          {skin.track && (
+            <span
+              className={cn(
+                "absolute rounded-full",
+                skin.track,
+                isY ? "bottom-1.5 right-0.5 top-1.5 w-1.5 group-hover/bar:w-2" : "bottom-0.5 left-1.5 right-1.5 h-1.5 group-hover/bar:h-2",
+                "transition-[width,height] duration-500 motion-reduce:transition-none",
+                SOFT,
+              )}
+            />
+          )}
+          <span
+            className={cn(
+              "absolute rounded-full transition-[width,height,background-color] duration-500 motion-reduce:transition-none",
+              SOFT,
+              skin.thumb,
+              isY ? "right-0.5 w-1.5 group-hover/bar:w-2" : "bottom-0.5 h-1.5 group-hover/bar:h-2",
+            )}
+            style={
+              isY
+                ? { top: 0, height: state.size, transform: `translateY(${state.offset}px)` }
+                : { left: 0, width: state.size, transform: `translateX(${state.offset}px)` }
+            }
+          />
+        </div>
+      );
+    };
+
+    const edge = (side: keyof typeof edges, show: boolean) => (
+      <div
+        aria-hidden
+        className={cn(
+          "pointer-events-none absolute z-10 to-transparent transition-opacity duration-500 motion-reduce:transition-none",
+          SOFT,
+          edges[side],
+          fades[ground],
+          fade && show ? "opacity-100" : "opacity-0",
+        )}
+      />
+    );
 
     return (
       <div
-        ref={assignRef}
-        onScroll={handleScroll}
-        className={cn(
-          "relative",
-          overflowClass,
-          uniqueClass,
-          autoHide && "auto-hide-scroll",
-          isScrolling && "is-scrolling",
-          className,
-        )}
-        style={style}
+        ref={rootRef}
+        data-reveal-root
+        className={cn("relative overflow-hidden", className)}
+        onPointerEnter={(event) => {
+          if (event.pointerType === "mouse") wake();
+        }}
+        onPointerMove={(event) => {
+          if (event.pointerType === "mouse" && autoHide && !awake) wake();
+        }}
         {...props}
+        onScroll={undefined}
       >
-        <style>{`
-          /* Webkit Browsers (Chrome, Safari, Edge) */
-          .${uniqueClass}::-webkit-scrollbar {
-            width: ${v.width} !important;
-            height: ${v.height} !important;
-            display: block !important;
-          }
+        <div
+          ref={setViewport}
+          onScroll={onScroll}
+          tabIndex={y.overflow || x.overflow ? 0 : undefined}
+          className={cn(
+            "size-full rounded-[inherit] outline-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+            "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
+            orientation === "vertical" && "[overflow-y:auto] [overflow-x:hidden]",
+            orientation === "horizontal" && "[overflow-x:auto] [overflow-y:hidden]",
+            orientation === "both" && "[overflow:auto]",
+            snap && (orientation === "horizontal" ? "snap-x snap-mandatory scroll-px-4" : orientation === "vertical" ? "snap-y snap-mandatory scroll-py-4" : "snap-both snap-mandatory"),
+            "overscroll-contain",
+          )}
+        >
+          <div
+            ref={contentRef}
+            {...(hoverPill ? containerProps : {})}
+            className={cn("relative", horizontal ? "w-max min-w-full" : "w-full", contentClassName)}
+          >
+            {hoverPill && (
+              <span
+                ref={pillRef}
+                aria-hidden
+                className={cn(
+                  "pointer-events-none absolute left-0 top-0 rounded-2xl bg-foreground/[0.06] opacity-0",
+                  pillClassName,
+                )}
+              />
+            )}
+            {children}
+          </div>
+        </div>
 
-          /* Light Mode Track & Thumb */
-          .${uniqueClass}::-webkit-scrollbar-track {
-            background-color: ${hideTrack ? "transparent" : variant === "glass" ? "rgba(0, 0, 0, 0.06)" : "var(--scroll-track, rgba(0, 0, 0, 0.05))"} !important;
-            border-radius: ${v.radius};
-            display: block !important;
-            border: none !important;
-            box-shadow: none !important;
-          }
-          .${uniqueClass}::-webkit-scrollbar-thumb {
-            background-color: ${variant === "glass" ? "rgba(0, 0, 0, 0.35)" : "var(--scroll-thumb, rgba(0, 0, 0, 0.22))"} !important;
-            border-radius: ${v.radius};
-            min-height: 24px !important;
-            min-width: 24px !important;
-            display: block !important;
-          }
-          .${uniqueClass}::-webkit-scrollbar-thumb:hover {
-            background-color: ${variant === "glass" ? "rgba(0, 0, 0, 0.55)" : "var(--scroll-thumb-hover, rgba(0, 0, 0, 0.4))"} !important;
-          }
+        {vertical && edge("top", !y.atStart)}
+        {vertical && edge("bottom", !y.atEnd)}
+        {horizontal && edge("left", !x.atStart)}
+        {horizontal && edge("right", !x.atEnd)}
 
-          /* Dark Mode Track & Thumb */
-          .dark .${uniqueClass}::-webkit-scrollbar-track,
-          html.dark .${uniqueClass}::-webkit-scrollbar-track,
-          [data-theme="dark"] .${uniqueClass}::-webkit-scrollbar-track {
-            background-color: ${hideTrack ? "transparent" : variant === "glass" ? "rgba(255, 255, 255, 0.12)" : "var(--scroll-track, rgba(255, 255, 255, 0.08))"} !important;
-          }
-          .dark .${uniqueClass}::-webkit-scrollbar-thumb,
-          html.dark .${uniqueClass}::-webkit-scrollbar-thumb,
-          [data-theme="dark"] .${uniqueClass}::-webkit-scrollbar-thumb {
-            background-color: ${variant === "glass" ? "rgba(255, 255, 255, 0.45)" : "var(--scroll-thumb, rgba(255, 255, 255, 0.28))"} !important;
-          }
-          .dark .${uniqueClass}::-webkit-scrollbar-thumb:hover,
-          html.dark .${uniqueClass}::-webkit-scrollbar-thumb:hover,
-          [data-theme="dark"] .${uniqueClass}::-webkit-scrollbar-thumb:hover {
-            background-color: ${variant === "glass" ? "rgba(255, 255, 255, 0.7)" : "var(--scroll-thumb-hover, rgba(255, 255, 255, 0.5))"} !important;
-          }
-
-          /* Firefox standard */
-          .${uniqueClass} {
-            scrollbar-width: thin !important;
-            scrollbar-color: ${variant === "glass" ? "rgba(0, 0, 0, 0.35)" : "var(--scroll-thumb, rgba(0, 0, 0, 0.22))"} ${hideTrack ? "transparent" : "var(--scroll-track, rgba(0, 0, 0, 0.05))"} !important;
-          }
-          .dark .${uniqueClass},
-          html.dark .${uniqueClass},
-          [data-theme="dark"] .${uniqueClass} {
-            scrollbar-color: ${variant === "glass" ? "rgba(255, 255, 255, 0.45)" : "var(--scroll-thumb, rgba(255, 255, 255, 0.28))"} ${hideTrack ? "transparent" : "var(--scroll-track, rgba(255, 255, 255, 0.08))"} !important;
-          }
-
-          /* Auto-Hide Logic: Hide when idle, show on hover/focus/scroll */
-          .${uniqueClass}.auto-hide-scroll:not(:hover):not(:focus-within):not(.is-scrolling)::-webkit-scrollbar-thumb {
-            background-color: transparent !important;
-          }
-          .${uniqueClass}.auto-hide-scroll:not(:hover):not(:focus-within):not(.is-scrolling)::-webkit-scrollbar-track {
-            background-color: transparent !important;
-          }
-          .${uniqueClass}.auto-hide-scroll:not(:hover):not(:focus-within):not(.is-scrolling) {
-            scrollbar-color: transparent transparent !important;
-          }
-        `}</style>
-        {children}
+        {vertical && bar("y", y)}
+        {horizontal && bar("x", x)}
       </div>
     );
   },
 );
-ScrollAreaBlock.displayName = "ScrollAreaBlock";
+ScrollArea.displayName = "ScrollArea";
+
+function same(a: AxisState, b: AxisState) {
+  return (
+    a.overflow === b.overflow &&
+    a.atStart === b.atStart &&
+    a.atEnd === b.atEnd &&
+    Math.abs(a.size - b.size) < 0.5 &&
+    Math.abs(a.offset - b.offset) < 0.5
+  );
+}
+
+/** @deprecated Use `ScrollArea`. The old `color`, `hideTrack` and `variant` values are gone. */
+export const ScrollAreaBlock = ScrollArea;
+
+// ==========================================
+// SCROLL AREA TABS
+// ==========================================
+export interface ScrollAreaTab {
+  value: string;
+  label: string;
+  /** A logo or image URL shown before the label. */
+  logo?: string;
+}
+
+export interface ScrollAreaTabsProps {
+  tabs: ScrollAreaTab[];
+  value: string;
+  onValueChange: (value: string) => void;
+  className?: string;
+  "aria-label"?: string;
+}
+
+/**
+ * A row of tabs that scrolls sideways when it does not fit. One pill slides to
+ * the active tab, a fainter one follows the pointer, and the active tab is
+ * brought into view.
+ */
+export function ScrollAreaTabs({
+  tabs,
+  value,
+  onValueChange,
+  className,
+  "aria-label": label,
+}: ScrollAreaTabsProps) {
+  const viewport = useRef<HTMLDivElement>(null);
+  const refs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const [box, setBox] = useState<{ left: number; width: number } | null>(null);
+
+  useLayoutEffect(() => {
+    const place = () => {
+      const node = refs.current[value];
+      if (node) setBox({ left: node.offsetLeft, width: node.offsetWidth });
+    };
+    place();
+    window.addEventListener("resize", place);
+    return () => window.removeEventListener("resize", place);
+  }, [value, tabs]);
+
+  useEffect(() => {
+    const scroller = viewport.current;
+    const node = refs.current[value];
+    if (!scroller || !node) return;
+    const left = node.offsetLeft - (scroller.clientWidth - node.offsetWidth) / 2;
+    scroller.scrollTo({ left, behavior: "smooth" });
+  }, [value]);
+
+  const move = (event: React.KeyboardEvent, index: number) => {
+    const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+    if (!step) return;
+    event.preventDefault();
+    const next = tabs[(index + step + tabs.length) % tabs.length];
+    onValueChange(next.value);
+    refs.current[next.value]?.focus();
+  };
+
+  return (
+    <ScrollArea
+      ref={viewport}
+      orientation="horizontal"
+      scrollbar={false}
+      hoverPill
+      pillClassName="rounded-full"
+      ground="background"
+      contentClassName="p-1"
+      className={cn("rounded-full bg-[#F7F7F6] dark:bg-background/50", className)}
+    >
+      <div role="tablist" aria-label={label} className="flex w-max gap-0.5">
+        {box && (
+          <span
+            aria-hidden
+            className={cn(
+              "pointer-events-none absolute inset-y-1 rounded-full bg-card shadow-[0_1px_2px_rgba(0,0,0,0.06),0_6px_14px_-6px_rgba(0,0,0,0.16)]",
+              "transition-[left,width] duration-700 motion-reduce:transition-none",
+              SOFT,
+            )}
+            style={{ left: box.left, width: box.width }}
+          />
+        )}
+        {tabs.map((tab, index) => {
+          const active = tab.value === value;
+          return (
+            <button
+              key={tab.value}
+              ref={(node) => {
+                refs.current[tab.value] = node;
+              }}
+              type="button"
+              role="tab"
+              data-pill
+              aria-selected={active}
+              tabIndex={active ? 0 : -1}
+              onClick={() => onValueChange(tab.value)}
+              onKeyDown={(event) => move(event, index)}
+              className={cn(
+                "relative z-10 inline-flex h-9 shrink-0 items-center gap-2 rounded-full px-3.5 text-xs font-medium transition-colors duration-500 sm:text-sm",
+                "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+                active ? "text-foreground" : "text-muted-foreground hover:text-foreground",
+              )}
+            >
+              {tab.logo && <img src={tab.logo} alt="" className="size-4 shrink-0 object-contain" />}
+              {tab.label}
+            </button>
+          );
+        })}
+      </div>
+    </ScrollArea>
+  );
+}

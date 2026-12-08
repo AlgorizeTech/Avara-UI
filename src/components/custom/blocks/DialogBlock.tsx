@@ -77,13 +77,16 @@ export type DialogProps = {
   open?: boolean;
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
+  /** The element the dialog grows out of, when it is not a `DialogTrigger`. Pass a ref to your own button. */
+  triggerRef?: React.MutableRefObject<HTMLElement | null>;
   children: React.ReactNode;
 };
 
-export const Dialog = ({ open, defaultOpen = false, onOpenChange, children }: DialogProps) => {
+export const Dialog = ({ open, defaultOpen = false, onOpenChange, triggerRef: externalTriggerRef, children }: DialogProps) => {
   const [isOpen, setOpen] = useControllable(open, defaultOpen, onOpenChange);
   const id = useId();
-  const triggerRef = useRef<HTMLElement | null>(null);
+  const ownTriggerRef = useRef<HTMLElement | null>(null);
+  const triggerRef = externalTriggerRef ?? ownTriggerRef;
   return (
     <DialogContext.Provider
       value={{ open: isOpen, setOpen, titleId: `${id}-title`, descriptionId: `${id}-description`, triggerRef }}
@@ -179,6 +182,7 @@ const SIZES = {
   sm: "sm:max-w-sm",
   md: "sm:max-w-lg",
   lg: "sm:max-w-2xl",
+  xl: "sm:max-w-5xl",
 } as const;
 
 const DROP_MS = 600;
@@ -218,14 +222,17 @@ function dropPath(layer: HTMLElement, panel: HTMLElement, trigger: HTMLElement |
 }
 
 export type DialogContentProps = React.HTMLAttributes<HTMLDivElement> & {
-  /** Panel width on a wide screen: about 24rem, 32rem or 42rem. */
+  /** Panel width on a wide screen: about 24rem, 32rem, 42rem or 64rem. */
   size?: keyof typeof SIZES;
   /** The round close button in the corner. Turn it off when the user must pick one of your own buttons. */
   closeButton?: boolean;
+  /** Classes for the drop that grows out of the trigger. Match it to the panel when the panel is not `bg-card`. */
+  dropClassName?: string;
 };
 
 export const DialogContent = ({
   className,
+  dropClassName,
   children,
   size = "md",
   closeButton = true,
@@ -457,7 +464,7 @@ export const DialogContent = ({
       <span
         ref={dropRef}
         aria-hidden
-        className="pointer-events-none absolute z-10 bg-card opacity-0 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] ring-1 ring-[#F7F7F6] dark:ring-border/60"
+        className={cn("pointer-events-none absolute z-10 bg-card opacity-0 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] ring-1 ring-[#F7F7F6] dark:ring-border/60", dropClassName)}
       />
       <div className="pointer-events-none relative flex h-full items-end justify-center p-2 sm:items-center sm:p-6">
         <div

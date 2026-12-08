@@ -2,215 +2,119 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
+import {
+  BotIcon,
+  CloudIcon,
+  CompassIcon,
+  GaugeIcon,
+  RocketIcon,
+  SparklesIcon,
+  StarIcon,
+  ClockIcon,
+} from "@/components/custom/ui/animated-icons";
+
+// ==========================================
+// TYPES
+// ==========================================
+
+/** How the cards arrange themselves once they lock into the stack. */
+export type ModernScrollStackLayout = "fan" | "pile" | "deck" | "ledger";
 
 export interface ModernScrollStackItem {
   id: string;
   title: string;
   description: string;
-  /** Optional prominent metric/stat callout (used in the "stacked" variant, e.g. "48h", "99.9%"). */
+  /** Optional large figure shown above the title (e.g. "48h", "99.9%"). */
   stat?: string;
-  /** Optional category/step pill label (used in the "stacked" variant, e.g. "01 · VELOCITY"). */
+  /** Optional label pill at the top left of the card (e.g. "01 · VELOCITY"). */
   badge?: string;
-  /** Card background color (CSS color value, e.g. "#F6F3EE"). */
+  /** Card background (any CSS colour). Leave out to use the theme's card surface. */
   bgColor?: string;
-  /** Card text and icon color (CSS color value, e.g. "#3E2718"). */
+  /** Card text colour (any CSS colour). Leave out to use the theme's text. */
   textColor?: string;
-  /** Custom icon node rendered in the top-left corner. */
+  /** Icon node shown in the glowing round chip at the top right. */
   icon?: React.ReactNode;
-  /** Optional image URL rendered in the top-left corner if provided. */
+  /** Image URL shown in the round chip instead of `icon`. */
   image?: string;
-  /** Target resting tilt in degrees when the card locks into the stack. */
+  /** Resting tilt in degrees. Only the `fan` and `pile` layouts tilt. */
   rotation?: number;
 }
 
 export interface ModernScrollStackProps {
-  /** Layout variant: "fan" spreads cards horizontally; "stacked" piles cards directly on top of one another in the center. */
-  variant?: "fan" | "stacked";
-  /** Array of cards to stack on scroll. Defaults to the 4 Demo 1 service cards. */
+  /** Arrangement of the locked stack: spread sideways, piled, depth deck or title ledger. */
+  layout?: ModernScrollStackLayout;
+  /** `default` keeps each card's own colours (theme card if it has none); `vivid` also colours cards that have none. */
+  variant?: "default" | "vivid" | "fan" | "stacked";
+  /** Cards to stack on scroll. Defaults depend on `layout`. */
   items?: ModernScrollStackItem[];
-  /** Small uppercase eyebrow label above the section heading. */
-  eyebrow?: string;
   /** Main section heading. */
   heading?: string;
   /** Section description text below the heading. */
   subheading?: string;
   /** Show or hide the section header block. */
   showHeader?: boolean;
-  /** Horizontal offset step (in px) between consecutive stacked cards on desktop. */
+  /** `fan` only: horizontal step (px) between consecutive cards. */
   cardOffsetX?: number;
-  /** Vertical spacing (in px) between cards before they stack. */
+  /** `ledger` only: how much of each buried card (px) stays visible above the next (its label pill and icon). */
+  cardPeek?: number;
+  /** Vertical scroll distance (px) between cards before they stack. */
   cardGap?: number;
-  /** Sticky top position (in px) where cards lock into the stack. */
+  /** Sticky top position (px) where the first card locks. */
   stickyTop?: number;
-  /** Card width (in px) on desktop screens. */
+  /** Card width (px) on desktop. Defaults depend on `layout`. */
   cardWidth?: number;
-  /** Card height (in px) on desktop screens. */
+  /** Card height (px) on desktop. Defaults depend on `layout`. */
   cardHeight?: number;
-  /** Optional scroll container ref when embedded inside a scrollable box. */
+  /** Scroll container ref when the stack sits inside a scrollable box. */
   scrollerRef?: React.RefObject<HTMLElement | null>;
   /** Additional classes for the root section. */
   className?: string;
 }
 
 // ==========================================
-// CUSTOM VECTOR CARD ICONS
+// DEFAULT CARDS
 // ==========================================
-
-function AiAutomationIcon() {
-  return (
-    <svg
-      width="46"
-      height="46"
-      viewBox="0 0 46 46"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.75"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      {/* Central AI processor core */}
-      <rect x="14" y="14" width="18" height="18" rx="4" />
-      <path d="M23 19l1.4 2.6L27 23l-2.6 1.4L23 27l-1.4-2.6L19 23l2.6-1.4L23 19z" />
-      {/* Neural connector nodes */}
-      <line x1="18" y1="6" x2="18" y2="14" />
-      <circle cx="18" cy="5" r="2" />
-      <line x1="28" y1="6" x2="28" y2="14" />
-      <circle cx="28" cy="5" r="2" />
-      <line x1="18" y1="32" x2="18" y2="40" />
-      <circle cx="18" cy="41" r="2" />
-      <line x1="28" y1="32" x2="28" y2="40" />
-      <circle cx="28" cy="41" r="2" />
-      <line x1="6" y1="18" x2="14" y2="18" />
-      <circle cx="5" cy="18" r="2" />
-      <line x1="6" y1="28" x2="14" y2="28" />
-      <circle cx="5" cy="28" r="2" />
-      <line x1="32" y1="18" x2="40" y2="18" />
-      <circle cx="41" cy="18" r="2" />
-      <line x1="32" y1="28" x2="40" y2="28" />
-      <circle cx="41" cy="28" r="2" />
-    </svg>
-  );
-}
-
-function ProductStrategyIcon() {
-  return (
-    <svg
-      width="46"
-      height="46"
-      viewBox="0 0 46 46"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.75"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      {/* Outer compass ring */}
-      <circle cx="23" cy="23" r="17" />
-      {/* Cardinal tick marks */}
-      <line x1="23" y1="6" x2="23" y2="10" />
-      <line x1="23" y1="36" x2="23" y2="40" />
-      <line x1="6" y1="23" x2="10" y2="23" />
-      <line x1="36" y1="23" x2="40" y2="23" />
-      {/* Precision navigation needle */}
-      <polygon points="29,17 25,25 17,29 21,21" />
-      <circle cx="23" cy="23" r="1.5" fill="currentColor" />
-    </svg>
-  );
-}
-
-function CloudArchitectureIcon() {
-  return (
-    <svg
-      width="46"
-      height="46"
-      viewBox="0 0 46 46"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.75"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      {/* Top isometric layer */}
-      <polygon points="23,6 39,14.5 23,23 7,14.5" />
-      {/* Middle isometric layer */}
-      <polyline points="7,23 23,31.5 39,23" />
-      {/* Bottom isometric layer */}
-      <polyline points="7,31.5 23,40 39,31.5" />
-      {/* Center vertical spine */}
-      <line x1="23" y1="23" x2="23" y2="40" />
-    </svg>
-  );
-}
-
-function InteractiveMotionIcon() {
-  return (
-    <svg
-      width="46"
-      height="46"
-      viewBox="0 0 46 46"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.75"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      {/* Smooth bezier motion curve */}
-      <path d="M8 36C14 36 16 10 23 23C30 36 32 10 38 10" />
-      {/* Keyframe control handles */}
-      <line x1="8" y1="36" x2="18" y2="36" strokeDasharray="2.5 2.5" />
-      <line x1="38" y1="10" x2="28" y2="10" strokeDasharray="2.5 2.5" />
-      {/* Anchor nodes */}
-      <rect x="5" y="33" width="6" height="6" rx="1.5" />
-      <rect x="35" y="7" width="6" height="6" rx="1.5" />
-      <circle cx="23" cy="23" r="3.5" />
-    </svg>
-  );
-}
 
 export const DEFAULT_MODERN_SCROLL_STACK_ITEMS: ModernScrollStackItem[] = [
   {
     id: "ai-automation",
+    badge: "01 · AUTOMATION",
     title: "AI Automation",
     description:
-      "Autonomous workflows that eliminate repetitive tasks and scale operations effortlessly",
-    bgColor: "#F7C844",
-    textColor: "#2B1C06",
-    icon: <AiAutomationIcon />,
-    rotation: 0,
+      "Autonomous workflows that remove repetitive tasks and let operations scale without extra hands.",
+    icon: <BotIcon className="size-[18px]" />,
+    bgColor: "#1E1B4B",
+    textColor: "#EEF2FF",
   },
   {
     id: "product-strategy",
+    badge: "02 · STRATEGY",
     title: "Product Strategy",
     description:
-      "Data-backed roadmaps engineered to turn ambitious ideas into market-leading products",
-    bgColor: "#EB5E30",
-    textColor: "#FFFDF9",
-    icon: <ProductStrategyIcon />,
-    rotation: 3.5,
+      "Data-backed roadmaps that turn ambitious ideas into products the market pulls toward.",
+    icon: <CompassIcon className="size-[18px]" />,
+    bgColor: "#065F46",
+    textColor: "#ECFDF5",
   },
   {
     id: "cloud-architecture",
+    badge: "03 · CLOUD",
     title: "Cloud Architecture",
     description:
-      "Resilient, low-latency infrastructure built for global scale and zero-downtime deploys",
-    bgColor: "#98E3AD",
-    textColor: "#1A4325",
-    icon: <CloudArchitectureIcon />,
-    rotation: -4.5,
+      "Resilient, low-latency infrastructure built for global scale and zero-downtime deploys.",
+    icon: <CloudIcon className="size-[18px]" />,
+    bgColor: "#C2410C",
+    textColor: "#FFF7ED",
   },
   {
     id: "interactive-motion",
+    badge: "04 · MOTION",
     title: "Interactive Motion",
     description:
       "Physics-driven micro-interactions and fluid transitions that make interfaces feel alive.",
-    bgColor: "#4086D6",
-    textColor: "#FFFFFF",
-    icon: <InteractiveMotionIcon />,
-    rotation: 3.5,
+    icon: <SparklesIcon className="size-[18px]" />,
+    bgColor: "#581C87",
+    textColor: "#FAF5FF",
   },
 ];
 
@@ -221,10 +125,9 @@ export const DEFAULT_STACKED_SCROLL_STACK_ITEMS: ModernScrollStackItem[] = [
     stat: "10x",
     title: "Faster Execution",
     description: "Automated workflows from initial brief to production deploy",
+    icon: <RocketIcon className="size-[18px]" />,
     bgColor: "#1E1B4B",
     textColor: "#EEF2FF",
-    icon: <AiAutomationIcon />,
-    rotation: 0,
   },
   {
     id: "uptime",
@@ -232,10 +135,9 @@ export const DEFAULT_STACKED_SCROLL_STACK_ITEMS: ModernScrollStackItem[] = [
     stat: "99.9%",
     title: "Uptime SLA",
     description: "Multi-region edge clusters with zero-downtime failover",
+    icon: <GaugeIcon className="size-[18px]" />,
     bgColor: "#065F46",
     textColor: "#ECFDF5",
-    icon: <CloudArchitectureIcon />,
-    rotation: -6.5,
   },
   {
     id: "turnaround",
@@ -243,10 +145,9 @@ export const DEFAULT_STACKED_SCROLL_STACK_ITEMS: ModernScrollStackItem[] = [
     stat: "48h",
     title: "Turnaround Time",
     description: "From brief to first interactive concept and prototype",
+    icon: <ClockIcon className="size-[18px]" />,
     bgColor: "#C2410C",
     textColor: "#FFF7ED",
-    icon: <ProductStrategyIcon />,
-    rotation: -2.5,
   },
   {
     id: "satisfaction",
@@ -254,24 +155,81 @@ export const DEFAULT_STACKED_SCROLL_STACK_ITEMS: ModernScrollStackItem[] = [
     stat: "4.9★",
     title: "Partner Rating",
     description: "Trusted by high-velocity product teams worldwide",
+    icon: <StarIcon className="size-[18px]" />,
     bgColor: "#581C87",
     textColor: "#FAF5FF",
-    icon: <InteractiveMotionIcon />,
-    rotation: 6.5,
   },
 ];
 
-const DEFAULT_ROTATIONS = [0, 3.5, -4.5, 3.5];
-const STACKED_ROTATIONS = [0, -6.5, -2.5, 6.5];
+// ==========================================
+// LOOKUP TABLES
+// ==========================================
+
+const TRAY_SHADOW =
+  "shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]";
+
+/** Per-layout defaults: card size, resting tilts, and which items it shows by default. */
+const LAYOUTS: Record<
+  ModernScrollStackLayout,
+  { width: number; height: number; rotations: number[]; stats: boolean }
+> = {
+  fan: { width: 340, height: 360, rotations: [0, 3.5, -4.5, 3.5], stats: false },
+  pile: { width: 430, height: 308, rotations: [0, -6.5, -2.5, 6.5], stats: true },
+  deck: { width: 480, height: 320, rotations: [], stats: true },
+  ledger: { width: 500, height: 320, rotations: [], stats: false },
+};
+
+/** Card surface: the theme's card, or just the shadow when the card brings its own colour. */
+const SURFACES = {
+  theme: {
+    card: `bg-card text-foreground ring-1 ring-[#F7F7F6] dark:ring-border/60 ${TRAY_SHADOW}`,
+    veil: "bg-background",
+  },
+  colored: { card: TRAY_SHADOW, veil: "bg-black" },
+} as const;
+
+const VIVID_COLORS = [
+  { bg: "#1E1B4B", text: "#EEF2FF" },
+  { bg: "#065F46", text: "#ECFDF5" },
+  { bg: "#C2410C", text: "#FFF7ED" },
+  { bg: "#581C87", text: "#FAF5FF" },
+];
+
+/** Each layout's pose for one card, from its own progress `p` (0 to 1) and the stack `depth` above it. */
+const POSES: Record<
+  ModernScrollStackLayout,
+  (p: number, depth: number, finalX: number, rotation: number) => Pose
+> = {
+  fan: (p, d, finalX, rotation) => ({ x: p * finalX, y: 0, rotate: p * rotation, scale: 1, blur: 0, veil: Math.min(0.3, d * 0.1) }),
+  pile: (p, _d, _x, rotation) => ({ x: 0, y: 0, rotate: p * rotation, scale: 1, blur: 0, veil: 0 }),
+  deck: (_p, d) => ({ x: 0, y: -11 * d, rotate: 0, scale: 1 - 0.045 * d, blur: Math.min(d, 3) * 0.9, veil: Math.min(0.5, d * 0.14) }),
+  ledger: (_p, d) => ({ x: 0, y: 0, rotate: 0, scale: 1 - 0.02 * d, blur: 0, veil: Math.min(0.3, d * 0.08) }),
+};
+
+interface Pose {
+  x: number;
+  y: number;
+  rotate: number;
+  scale: number;
+  blur: number;
+  veil: number;
+}
+
+const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
+
+// ==========================================
+// COMPONENT
+// ==========================================
 
 export function ModernScrollStack({
-  variant = "fan",
+  layout: layoutProp,
+  variant = "default",
   items,
-  eyebrow,
   heading,
   subheading,
   showHeader = false,
   cardOffsetX = 78,
+  cardPeek = 64,
   cardGap = 48,
   stickyTop = 72,
   cardWidth,
@@ -279,35 +237,46 @@ export function ModernScrollStack({
   scrollerRef,
   className,
 }: ModernScrollStackProps) {
+  // `variant="fan" | "stacked"` was the old way to pick the arrangement (deprecated).
+  const layout: ModernScrollStackLayout =
+    layoutProp ?? (variant === "fan" ? "fan" : variant === "stacked" ? "pile" : "deck");
+  // `vivid` (and both old values) colours every card that has no colour of its own.
+  const skin = variant === "default" ? "default" : "vivid";
+  const config = LAYOUTS[layout];
+
   const resolvedItems =
-    items ??
-    (variant === "stacked"
-      ? DEFAULT_STACKED_SCROLL_STACK_ITEMS
-      : DEFAULT_MODERN_SCROLL_STACK_ITEMS);
-  const resolvedCardWidth = cardWidth ?? (variant === "stacked" ? 430 : 316);
-  const resolvedCardHeight = cardHeight ?? (variant === "stacked" ? 308 : 376);
+    items ?? (config.stats ? DEFAULT_STACKED_SCROLL_STACK_ITEMS : DEFAULT_MODERN_SCROLL_STACK_ITEMS);
+  const resolvedCardWidth = cardWidth ?? config.width;
+  const resolvedCardHeight = cardHeight ?? config.height;
 
   const sectionRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const innerCardRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const currentAnglesRef = useRef<number[]>([]);
-  const currentXRef = useRef<number[]>([]);
+  const veilRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const smoothRef = useRef<number[]>([]);
   const [containerWidth, setContainerWidth] = useState<number>(1024);
   const [viewportHeight, setViewportHeight] = useState<number>(640);
+  const [revealed, setRevealed] = useState(false);
 
   const count = resolvedItems.length;
 
   // The scroll effect only needs each item's rotation. Key it on that content so an inline
   // `items={[...]}` array (new identity every parent render) does not re-register listeners.
   const rotationsKey = resolvedItems.map((item) => String(item.rotation)).join(",");
+  const itemsKey = resolvedItems.map((item) => item.id).join("|");
   const itemRotations = useMemo(
     () => resolvedItems.map((item) => item.rotation),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [rotationsKey],
   );
 
-  // Measure available container width & viewport height so horizontal fan offset,
-  // card size, and exact scroll termination adapt smoothly on all screens.
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setRevealed(true));
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
+  // Measure available container width & viewport height so the fan offset, card
+  // size and the scroll end adapt on every screen.
   useEffect(() => {
     const el = sectionRef.current;
     if (!el) return;
@@ -335,38 +304,35 @@ export function ModernScrollStack({
   const isMobile = containerWidth < 480;
   const isSmallScreen = containerWidth < 640;
 
-  const effectiveCardWidth =
-    variant === "fan"
+  const widthCap =
+    layout === "fan"
       ? isMobile
-        ? Math.min(resolvedCardWidth, Math.max(176, Math.round(containerWidth * 0.6)))
+        ? Math.max(176, Math.round(containerWidth * 0.6))
         : isSmallScreen
-          ? Math.min(resolvedCardWidth, Math.max(210, Math.round(containerWidth * 0.58)))
-          : Math.min(resolvedCardWidth, Math.max(240, containerWidth - 64))
+          ? Math.max(210, Math.round(containerWidth * 0.58))
+          : Math.max(240, containerWidth - 64)
       : isMobile
-        ? Math.min(resolvedCardWidth, Math.max(216, containerWidth - 44))
+        ? Math.max(216, containerWidth - 44)
         : isSmallScreen
-          ? Math.min(resolvedCardWidth, Math.max(260, containerWidth - 56))
-          : Math.min(resolvedCardWidth, Math.max(240, containerWidth - 64));
+          ? Math.max(260, containerWidth - 56)
+          : Math.max(240, containerWidth - 64);
+  const effectiveCardWidth = Math.min(resolvedCardWidth, widthCap);
 
-  const effectiveCardHeight =
+  const scaledCardHeight =
     effectiveCardWidth < resolvedCardWidth
       ? Math.max(
-          variant === "stacked" ? 216 : 228,
+          isSmallScreen ? 250 : 236,
           Math.round(resolvedCardHeight * (effectiveCardWidth / resolvedCardWidth)),
         )
       : resolvedCardHeight;
 
   const horizontalMargin = isMobile ? 24 : 32;
-  const maxTotalSpread = Math.max(
-    0,
-    containerWidth - effectiveCardWidth - horizontalMargin,
-  );
+  const maxTotalSpread = Math.max(0, containerWidth - effectiveCardWidth - horizontalMargin);
   const effectiveOffsetX =
-    variant === "stacked"
-      ? 0
-      : count > 1
-        ? Math.min(cardOffsetX, Math.floor(maxTotalSpread / (count - 1)))
-        : 0;
+    layout === "fan" && count > 1
+      ? Math.min(cardOffsetX, Math.floor(maxTotalSpread / (count - 1)))
+      : 0;
+  const effectivePeek = layout === "ledger" ? (isMobile ? Math.min(cardPeek, 60) : cardPeek) : 0;
 
   const effectiveStickyTop = isMobile
     ? Math.min(stickyTop, 44)
@@ -374,13 +340,22 @@ export function ModernScrollStack({
       ? Math.min(stickyTop, 56)
       : stickyTop;
 
+  // A ledger's last card pins lowest, so the whole ledger has to fit in the viewport.
+  const effectiveCardHeight =
+    layout === "ledger"
+      ? Math.min(
+          scaledCardHeight,
+          Math.max(220, viewportHeight - effectiveStickyTop - (count - 1) * effectivePeek - 24),
+        )
+      : scaledCardHeight;
+
   const effectiveCardGap = isMobile
     ? Math.min(cardGap, 32)
     : isSmallScreen
       ? Math.min(cardGap, 40)
       : cardGap;
 
-  // Distance Card 0 travels from the bottom of the viewport up to `effectiveStickyTop`
+  // Distance the first card travels from the bottom of the viewport up to its pin.
   const card0TravelDistance = Math.min(
     effectiveCardHeight + effectiveCardGap,
     Math.max(
@@ -390,100 +365,97 @@ export function ModernScrollStack({
   );
   const topSpacerHeight = effectiveStickyTop + card0TravelDistance;
 
-  // Exact spacer inside the sticky content box so scrolling ends the exact
-  // moment the last card reaches `effectiveStickyTop`, preventing cards from scrolling up.
+  // Spacer inside the sticky track so scrolling ends the moment the last card pins.
   const endSpacerHeight = Math.max(
     0,
-    viewportHeight - effectiveStickyTop - effectiveCardHeight,
+    viewportHeight - (effectiveStickyTop + (count - 1) * effectivePeek) - effectiveCardHeight,
   );
 
-  // Smooth inertial scroll & damped rotation interpolation:
-  // 1. Smooths discrete mousewheel steps on `scrollerRef` into a fluid glide.
-  // 2. Smoothly interpolates each card's rotation angle via a damped RAF loop
-  //    so cards tilt organically as they lock into `stickyTop`.
+  // One damped progress value per card drives everything: its slide, tilt, content
+  // reveal and, through the cards above it, its depth. The wheel is smoothed too when
+  // the stack sits in its own scroller.
   useEffect(() => {
     const scroller = scrollerRef?.current ?? null;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const damping = reduced ? 1 : 0.16;
     let transformRafId = 0;
     let wheelRafId = 0;
     let isWheelAnimating = false;
     let targetScrollTop = scroller ? scroller.scrollTop : 0;
     let currentScrollTop = targetScrollTop;
 
-    if (currentAnglesRef.current.length !== count) {
-      currentAnglesRef.current = new Array(count).fill(0);
+    if (smoothRef.current.length !== count) {
+      smoothRef.current = new Array(count).fill(0);
     }
-    if (currentXRef.current.length !== count) {
-      currentXRef.current = new Array(count).fill(0);
-    }
+    const cells = innerCardRefs.current.map((el) =>
+      el ? Array.from(el.querySelectorAll<HTMLElement>("[data-cell]")) : [],
+    );
 
     const getCardProgress = (index: number, scrollerTop: number, startDistance: number) => {
       const wrapperEl = cardRefs.current[index];
       if (!wrapperEl) return 0;
       const rect = wrapperEl.getBoundingClientRect();
-      const distanceFromSticky = rect.top - scrollerTop - effectiveStickyTop;
+      const pinTop = effectiveStickyTop + index * effectivePeek;
+      const distanceFromSticky = rect.top - scrollerTop - pinTop;
       const raw =
-        startDistance > 0
-          ? 1 - Math.min(1, Math.max(0, distanceFromSticky / startDistance))
-          : 1;
-      return raw < 0.5
-        ? 4 * raw * raw * raw
-        : 1 - Math.pow(-2 * raw + 2, 3) / 2;
+        startDistance > 0 ? 1 - Math.min(1, Math.max(0, distanceFromSticky / startDistance)) : 1;
+      return raw < 0.5 ? 4 * raw * raw * raw : 1 - Math.pow(-2 * raw + 2, 3) / 2;
     };
 
     const computeAndApplyTransforms = () => {
-      const scrollerTop = scroller
-        ? scroller.getBoundingClientRect().top
-        : 0;
+      const scrollerTop = scroller ? scroller.getBoundingClientRect().top : 0;
       const startDistance = effectiveCardHeight + effectiveCardGap;
+      const smooth = smoothRef.current;
       let needsMoreFrames = false;
 
       for (let i = 0; i < count; i++) {
+        const target = getCardProgress(i, scrollerTop, i === 0 ? card0TravelDistance : startDistance);
+        const next = smooth[i] + (target - smooth[i]) * damping;
+        if (Math.abs(target - next) > 0.0005) {
+          smooth[i] = next;
+          needsMoreFrames = true;
+        } else {
+          smooth[i] = target;
+        }
+      }
+
+      // Depth of a card = how far the cards above it have risen over it.
+      let depth = 0;
+      for (let i = count - 1; i >= 0; i--) {
         const innerEl = innerCardRefs.current[i];
-        if (!innerEl) continue;
+        const p = smooth[i];
+        if (innerEl) {
+          const rotation = itemRotations[i] ??
+            LAYOUTS[layout].rotations[i % (LAYOUTS[layout].rotations.length || 1)] ??
+            0;
+          const finalX = (i - (count - 1) / 2) * effectiveOffsetX;
+          const pose = POSES[layout](p, depth, finalX, rotation);
 
-        const targetRotation =
-          itemRotations[i] ??
-          (variant === "stacked"
-            ? STACKED_ROTATIONS[i % STACKED_ROTATIONS.length]
-            : DEFAULT_ROTATIONS[i % DEFAULT_ROTATIONS.length]) ??
-          0;
+          innerEl.style.transform = `translate3d(${pose.x.toFixed(2)}px, ${pose.y.toFixed(2)}px, 0px) rotate(${pose.rotate.toFixed(3)}deg) scale(${pose.scale.toFixed(4)})`;
+          // A resting filter would keep a layer alive, so clear it at rest.
+          innerEl.style.filter = pose.blur > 0.05 && !reduced ? `blur(${pose.blur.toFixed(2)}px)` : "";
+          const veilEl = veilRefs.current[i];
+          if (veilEl) veilEl.style.opacity = pose.veil.toFixed(3);
 
-        const finalXOffset = (i - (count - 1) / 2) * effectiveOffsetX;
-
-        // Every card (including Card 0) starts at the bottom in the center (x = 0, rotate = 0)
-        // and glides into its target horizontal slot & tilt as it rises to `stickyTop`.
-        const travelDist = i === 0 ? card0TravelDistance : startDistance;
-        const eased = getCardProgress(i, scrollerTop, travelDist);
-
-        const desiredX = eased * finalXOffset;
-        const desiredAngle = eased * targetRotation;
-
-        const prevX = currentXRef.current[i] ?? 0;
-        const nextX = prevX + (desiredX - prevX) * 0.16;
-        if (Math.abs(desiredX - nextX) > 0.05) {
-          currentXRef.current[i] = nextX;
-          needsMoreFrames = true;
-        } else {
-          currentXRef.current[i] = desiredX;
+          // Cells arrive top to bottom, left to right, as the card rises into place.
+          cells[i].forEach((cell, k) => {
+            const t = reduced ? 1 : clamp01((p - 0.3 - 0.07 * k) / 0.4);
+            if (t >= 1) {
+              cell.style.opacity = "";
+              cell.style.transform = "";
+              cell.style.filter = "";
+            } else {
+              const e = 1 - Math.pow(1 - t, 3);
+              cell.style.opacity = e.toFixed(3);
+              cell.style.transform = `translate3d(0, ${((1 - e) * 14).toFixed(2)}px, 0)`;
+              cell.style.filter = `blur(${((1 - e) * 10).toFixed(2)}px)`;
+            }
+          });
         }
-
-        const prevAngle = currentAnglesRef.current[i] ?? 0;
-        const nextAngle = prevAngle + (desiredAngle - prevAngle) * 0.16;
-        if (Math.abs(desiredAngle - nextAngle) > 0.01) {
-          currentAnglesRef.current[i] = nextAngle;
-          needsMoreFrames = true;
-        } else {
-          currentAnglesRef.current[i] = desiredAngle;
-        }
-
-        innerEl.style.transform = `translate3d(${currentXRef.current[i].toFixed(2)}px, 0px, 0px) rotate(${currentAnglesRef.current[i].toFixed(3)}deg)`;
+        depth += p;
       }
 
-      if (needsMoreFrames) {
-        transformRafId = requestAnimationFrame(computeAndApplyTransforms);
-      } else {
-        transformRafId = 0;
-      }
+      transformRafId = needsMoreFrames ? requestAnimationFrame(computeAndApplyTransforms) : 0;
     };
 
     const scheduleTransformUpdate = () => {
@@ -510,7 +482,7 @@ export function ModernScrollStack({
     };
 
     const onWheel = (e: WheelEvent) => {
-      if (!scroller) return;
+      if (!scroller || reduced) return;
       const maxScroll = scroller.scrollHeight - scroller.clientHeight;
       if (maxScroll <= 0) return;
 
@@ -531,10 +503,7 @@ export function ModernScrollStack({
         targetScrollTop = currentScrollTop;
       }
 
-      targetScrollTop = Math.max(
-        0,
-        Math.min(maxScroll, targetScrollTop + delta * 0.8),
-      );
+      targetScrollTop = Math.max(0, Math.min(maxScroll, targetScrollTop + delta * 0.8));
 
       if (!isWheelAnimating) {
         isWheelAnimating = true;
@@ -574,34 +543,45 @@ export function ModernScrollStack({
     effectiveCardGap,
     effectiveCardHeight,
     effectiveOffsetX,
+    effectivePeek,
     effectiveStickyTop,
     itemRotations,
+    itemsKey,
+    layout,
     scrollerRef,
-    variant,
   ]);
+
+  // Header lines blur in from 14 px below, 55 ms apart. No filter class once revealed.
+  const headerCell = cn(
+    "transition-[opacity,transform,filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+    !revealed && "translate-y-3.5 opacity-0 blur-[10px]",
+  );
 
   return (
     <section
       ref={sectionRef}
-      className={cn(
-        "relative w-full pt-0 pb-0 px-3 sm:px-8 select-none",
-        className,
-      )}
+      className={cn("relative w-full px-3 pb-0 pt-0 sm:px-8", className)}
     >
-      {showHeader && (
-        <div className="max-w-2xl mx-auto text-center flex flex-col items-center gap-2 pt-8 sm:pt-12 mb-6 sm:mb-10">
-          {eyebrow && (
-            <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.12em] text-[#E85A34]">
-              {eyebrow}
-            </span>
-          )}
+      {showHeader && (heading || subheading) && (
+        <div className="mx-auto mb-6 flex max-w-2xl flex-col items-center gap-2 pt-8 text-center sm:mb-10 sm:pt-12">
           {heading && (
-            <h2 className="text-xl sm:text-[28px] font-bold tracking-[-0.02em] text-foreground leading-tight">
+            <h2
+              className={cn(
+                "text-balance text-xl font-semibold leading-tight tracking-[-0.02em] text-foreground sm:text-[28px]",
+                headerCell,
+              )}
+            >
               {heading}
             </h2>
           )}
           {subheading && (
-            <p className="text-[12.5px] sm:text-sm text-muted-foreground leading-relaxed max-w-xl mt-0.5">
+            <p
+              style={{ transitionDelay: revealed ? "55ms" : undefined }}
+              className={cn(
+                "max-w-xl text-pretty text-[13px] leading-relaxed text-muted-foreground sm:text-sm",
+                headerCell,
+              )}
+            >
               {subheading}
             </p>
           )}
@@ -609,25 +589,32 @@ export function ModernScrollStack({
       )}
 
       {/* Tall sticky stacking track */}
-      <div className="relative mx-auto flex flex-col items-center">
+      <div role="list" className="relative mx-auto flex flex-col items-center">
         <div
           aria-hidden="true"
-          className="w-full shrink-0 pointer-events-none"
+          className="pointer-events-none w-full shrink-0"
           style={{ height: `${topSpacerHeight}px` }}
         />
         {resolvedItems.map((item, index) => {
-          const bgColor = item.bgColor ?? "#F7C844";
-          const textColor = item.textColor ?? "#2B1C06";
+          const vivid = skin === "vivid";
+          const palette = VIVID_COLORS[index % VIVID_COLORS.length];
+          const bgColor = item.bgColor ?? (vivid ? palette.bg : undefined);
+          const textColor = item.textColor ?? (vivid ? palette.text : undefined);
+          // Tinted text means no theme token to lean on: mute with opacity and tint chips from the text.
+          const custom = Boolean(textColor);
+          const surface = SURFACES[custom ? "colored" : "theme"];
+          const muted = custom ? "opacity-85" : "text-muted-foreground";
 
           return (
             <div
               key={item.id}
+              role="listitem"
               ref={(el) => {
                 cardRefs.current[index] = el;
               }}
-              className="sticky flex justify-center w-full pointer-events-none"
+              className="pointer-events-none sticky flex w-full justify-center"
               style={{
-                top: `${effectiveStickyTop}px`,
+                top: `${effectiveStickyTop + index * effectivePeek}px`,
                 marginTop: index === 0 ? "0px" : `${effectiveCardGap}px`,
                 zIndex: index + 1,
               }}
@@ -637,117 +624,100 @@ export function ModernScrollStack({
                   innerCardRefs.current[index] = el;
                 }}
                 className={cn(
-                  "pointer-events-auto relative overflow-hidden flex flex-col justify-between will-change-transform origin-center",
-                  variant === "stacked"
-                    ? "rounded-[16px] sm:rounded-[20px] p-4 sm:p-8 border border-white/15"
-                    : "rounded-[14px] sm:rounded-[16px] p-4 sm:p-9",
+                  "pointer-events-auto relative flex origin-top flex-col justify-between overflow-hidden rounded-[1.75rem] p-4 will-change-transform sm:p-8",
+                  surface.card,
                 )}
                 style={{
                   width: `${effectiveCardWidth}px`,
                   height: `${effectiveCardHeight}px`,
                   backgroundColor: bgColor,
                   color: textColor,
-                  transform: "translate3d(0px, 0px, 0px) rotate(0deg)",
+                  transform: "translate3d(0px, 0px, 0px) rotate(0deg) scale(1)",
                 }}
               >
-                {variant === "stacked" ? (
-                  <>
-                    {/* Decorative soft corner glow */}
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute -top-20 -right-20 w-48 h-48 rounded-full opacity-20 blur-2xl"
-                      style={{ backgroundColor: textColor }}
-                    />
+                {/* Soft corner glow, tinted from the card's text colour. */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -right-20 -top-20 size-48 rounded-full bg-current opacity-20 blur-2xl"
+                />
 
-                    {/* Top bar: pill badge + icon circle */}
-                    <div className="relative z-10 flex items-center justify-between gap-2 sm:gap-3">
-                      <span
-                        className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full text-[9px] sm:text-[11px] font-bold uppercase tracking-[0.11em] sm:tracking-[0.14em]"
-                        style={{
-                          backgroundColor: "rgba(255,255,255,0.12)",
-                          border: "1px solid rgba(255,255,255,0.18)",
-                        }}
-                      >
-                        <span
-                          className="w-1.5 h-1.5 rounded-full shrink-0"
-                          style={{ backgroundColor: textColor }}
-                        />
-                        {item.badge ?? `0${index + 1} · HIGHLIGHT`}
-                      </span>
-
-                      <div
-                        className="w-7 h-7 sm:w-9 sm:h-9 rounded-full flex items-center justify-center shrink-0"
-                        style={{
-                          backgroundColor: "rgba(255,255,255,0.1)",
-                          border: "1px solid rgba(255,255,255,0.16)",
-                        }}
-                      >
-                        <div className="scale-[0.42] sm:scale-[0.52] flex items-center justify-center">
-                          {item.icon}
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Center hero stat + title */}
-                    <div className="relative z-10 flex flex-col items-center justify-center text-center my-auto py-1 sm:py-2">
-                      {item.stat && (
-                        <span className="text-[36px] sm:text-[62px] font-extrabold tracking-[-0.04em] leading-none">
-                          {item.stat}
-                        </span>
-                      )}
-                      <h3 className="text-[16px] sm:text-[22px] font-semibold tracking-[-0.02em] leading-tight mt-1 sm:mt-2">
-                        {item.title}
-                      </h3>
-                    </div>
-
-                    {/* Bottom footer row */}
-                    <div
-                      className="relative z-10 flex items-center justify-between gap-3 sm:gap-4 pt-2.5 sm:pt-3.5 text-center"
-                      style={{
-                        borderTop: "1px solid rgba(255,255,255,0.15)",
-                      }}
+                {/* Top bar: label pill and icon. This is the strip a ledger card keeps showing once buried. */}
+                <div className="relative flex items-center justify-between gap-3">
+                  {item.badge ? (
+                    <span
+                      data-cell
+                      className="inline-flex min-w-0 items-center gap-2 rounded-full bg-current/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] ring-1 ring-current/15 sm:text-[11px]"
                     >
-                      <p className="text-[11px] sm:text-[13.5px] leading-snug opacity-85 mx-auto font-normal line-clamp-2">
-                        {item.description}
-                      </p>
-                    </div>
-                  </>
-                ) : (
-                  <>
-                    {/* Top-left icon or image */}
-                    <div className="flex items-start justify-start">
-                      {item.image ? (
-                        <img
-                          src={item.image}
-                          alt={item.title}
-                          className="w-8 h-8 sm:w-12 sm:h-12 object-contain"
-                          loading="lazy"
-                        />
-                      ) : (
-                        <div className="w-8 h-8 sm:w-12 sm:h-12 flex items-center justify-start [&>svg]:w-full [&>svg]:h-full">
-                          {item.icon}
-                        </div>
-                      )}
-                    </div>
+                      <span className="size-1.5 shrink-0 rounded-full bg-current" />
+                      <span className="truncate">{item.badge}</span>
+                    </span>
+                  ) : (
+                    <span />
+                  )}
+                  <span
+                    data-cell
+                    className="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-full ring-1 ring-current/15 sm:size-10"
+                    style={{
+                      background:
+                        "linear-gradient(135deg, color-mix(in oklab, currentColor 30%, transparent), color-mix(in oklab, currentColor 6%, transparent))",
+                      boxShadow: "0 0 22px color-mix(in oklab, currentColor 28%, transparent)",
+                    }}
+                  >
+                    {item.image ? (
+                      <img src={item.image} alt="" className="size-full object-cover" loading="lazy" />
+                    ) : (
+                      item.icon
+                    )}
+                  </span>
+                </div>
 
-                    {/* Bottom-left title & description */}
-                    <div className="flex flex-col gap-1.5 sm:gap-2.5 text-left">
-                      <h3 className="text-[17px] sm:text-[25px] font-bold tracking-[-0.02em] leading-[1.15]">
-                        {item.title}
-                      </h3>
-                      <p className="text-[11.5px] sm:text-[13.5px] leading-[1.38] sm:leading-[1.45] opacity-90 max-w-[235px] font-normal">
-                        {item.description}
-                      </p>
-                    </div>
-                  </>
-                )}
+                {/* Centre: the figure, or the title when there is none. */}
+                <div className="relative my-auto flex flex-col items-center py-1 text-center sm:py-2">
+                  {item.stat && (
+                    <span
+                      data-cell
+                      className="text-[40px] font-extrabold leading-none tracking-[-0.04em] tabular-nums sm:text-[62px]"
+                    >
+                      {item.stat}
+                    </span>
+                  )}
+                  <h3
+                    data-cell
+                    className={cn(
+                      "text-balance font-semibold leading-tight tracking-[-0.02em]",
+                      item.stat ? "mt-1 text-base sm:mt-2 sm:text-[22px]" : "text-2xl sm:text-[32px]",
+                    )}
+                  >
+                    {item.title}
+                  </h3>
+                </div>
+
+                {/* Footer: one divider and the description. */}
+                <p
+                  data-cell
+                  className={cn(
+                    "relative line-clamp-2 border-t border-current/15 pt-3 text-center text-[12px] leading-snug sm:pt-3.5 sm:text-[13.5px]",
+                    muted,
+                  )}
+                >
+                  {item.description}
+                </p>
+
+                {/* Dims a card as the ones above it settle over it. */}
+                <div
+                  aria-hidden="true"
+                  ref={(el) => {
+                    veilRefs.current[index] = el;
+                  }}
+                  className={cn("pointer-events-none absolute inset-0 opacity-0", surface.veil)}
+                />
               </div>
             </div>
           );
         })}
         <div
           aria-hidden="true"
-          className="w-full shrink-0 pointer-events-none"
+          className="pointer-events-none w-full shrink-0"
           style={{ height: `${endSpacerHeight}px` }}
         />
       </div>
