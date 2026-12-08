@@ -22,6 +22,7 @@ export const modernScrollStack: PageVariants = {
   variants: [
     {
       id: "deck",
+      group: "Layouts",
       label: "Deck",
       summary: "Every card locks at one spot; the ones already there shrink, dim and blur a little as the next settles over them.",
       bestFor: ["the familiar stacking-cards look", "a short sequence of three to six cards"],
@@ -35,6 +36,7 @@ export const modernScrollStack: PageVariants = {
     },
     {
       id: "ledger",
+      group: "Layouts",
       label: "Ledger",
       summary: "Each card pins a little lower than the last, so the label pill and icon of every buried card stay visible.",
       bestFor: ["a list where the titles must stay readable", "steps or phases that build on each other"],
@@ -48,6 +50,7 @@ export const modernScrollStack: PageVariants = {
     },
     {
       id: "fan",
+      group: "Layouts",
       label: "Fan",
       summary: "Cards rise flat and glide into a sideways cascade with a soft tilt, so earlier cards stay partly visible.",
       bestFor: ["a services section where every card should stay partly visible"],
@@ -61,6 +64,7 @@ export const modernScrollStack: PageVariants = {
     },
     {
       id: "pile",
+      group: "Layouts",
       label: "Pile",
       summary: "All cards lock at the centre on top of one another, each tilted so the layers peek out around the edges.",
       bestFor: ["a playful, colourful deck of cards"],

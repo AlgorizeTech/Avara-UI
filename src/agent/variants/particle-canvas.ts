@@ -29,7 +29,7 @@ export const particleCanvas: PageVariants = {
     {
       id: "wordmark-glow",
       label: "Wordmark glow",
-      summary: "A compact bottom-aligned wordmark banner whose letters spring in on scroll, in the theme colour, with a glow that lives only inside the letters and follows the cursor.",
+      summary: "A bottom-aligned wordmark whose letters spring in on scroll, with a glow inside them that follows the cursor.",
       bestFor: ["a large wordmark along the bottom of a page or footer area"],
       avoidIf: ["you want the text itself to break apart under the pointer"],
       traits: ["bottom-aligned banner", "scroll-triggered spring letters", "theme-colour letters", "glow only inside the letters", "light follows the pointer"],

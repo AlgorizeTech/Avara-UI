@@ -122,7 +122,7 @@ All 2 options as live previews: https://avaraui.com/view/particle-canvas
    - Install: `npx shadcn@latest add @avara-ui/particle-canvas`
    - Set these props: `{"variant":"repel"}`
    - Docs: https://avaraui.com/docs/nextjs/particle-canvas#text-particle-repel
-2. **Wordmark glow** (`wordmark-glow`): A compact bottom-aligned wordmark banner whose letters spring in on scroll, in the theme colour, with a glow that lives only inside the letters and follows the cursor.
+2. **Wordmark glow** (`wordmark-glow`): A bottom-aligned wordmark whose letters spring in on scroll, with a glow inside them that follows the cursor.
    - Live: https://avaraui.com/view/particle-canvas/wordmark-glow
    - Best for: a large wordmark along the bottom of a page or footer area
    - Avoid if: you want the text itself to break apart under the pointer
