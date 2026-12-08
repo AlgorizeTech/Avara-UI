@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ui-liquid-fill",
+  "title": "UI Liquid Fill",
+  "author": "AlgorizeTech",
+  "description": "Liquid poured into a button as its done state: a level that surges and settles, two drifting waves that calm down, and a check that draws itself. Install it only for your own success buttons.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "src/components/custom/ui/liquid-fill.tsx",
+      "content": "\"use client\";\n\nimport { cn } from \"@/lib/utils\";\n\n/**\n * Liquid poured into a jar, as a button's \"done\" state.\n *\n * Three things make it read as liquid and not as a sliding box:\n *  1. The level does not travel at one speed. It surges up past full, drops\n *     back as the liquid slops, rises again and settles: a damped bounce.\n *  2. The surface is two waves, one in front and one behind, drifting in\n *     opposite directions at different speeds, so the crest never repeats.\n *  3. The waves are tall while the liquid is moving and flatten as it comes to\n *     rest, the way a real surface calms.\n *\n * The layer is 60% taller than its parent below the edge, so the level can surge past\n * full and still cover it. The parent must be `relative overflow-hidden`. The colour is the text colour\n * of this layer, so pass it as a `text-*` class.\n */\nconst LIQUID_FILL_CSS = `\n.lqf-rise { animation: lqf-rise 1.5s linear backwards; }\n@keyframes lqf-rise {\n  0%   { translate: 0 calc(62.5% + 16px); animation-timing-function: cubic-bezier(0.25, 0.7, 0.35, 1); }\n  42%  { translate: 0 -8.75%;             animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }\n  58%  { translate: 0 13.75%;             animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }\n  72%  { translate: 0 -3.75%;             animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }\n  84%  { translate: 0 5.6%;               animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }\n  93%  { translate: 0 -0.6%;              animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }\n  100% { translate: 0 0; }\n}\n.lqf-wave { scale: 1 0; transform-origin: 50% 100%; animation: lqf-calm 1.5s ease-out backwards, lqf-drift 0.75s linear 2 backwards; }\n.lqf-wave-back { animation: lqf-calm 1.5s ease-out backwards, lqf-drift-back 1.05s linear 2 backwards; }\n@keyframes lqf-drift { to { translate: -50% 0; } }\n@keyframes lqf-drift-back { from { translate: -50% 0; } to { translate: 0 0; } }\n@keyframes lqf-calm {\n  0%   { scale: 1 1.7; }\n  42%  { scale: 1 1.4; }\n  58%  { scale: 1 1.9; }\n  84%  { scale: 1 1; }\n  100% { scale: 1 0; }\n}\n.lqf-draw { stroke-dasharray: 1; animation: lqf-draw 0.4s ease-out 0.45s backwards; }\n@keyframes lqf-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }\n@media (prefers-reduced-motion: reduce) {\n  .lqf-rise, .lqf-wave, .lqf-draw { animation: none !important; }\n}\n`;\n\nconst WAVE = \"M0 6Q25 0 50 6T100 6T150 6T200 6V12H0Z\";\n\nexport function LiquidFill({ className }: { className?: string }) {\n  return (\n    <span aria-hidden className={cn(\"lqf-rise pointer-events-none absolute inset-x-0 top-0 -bottom-[60%] text-emerald-600 dark:text-emerald-500\", className)}>\n      <style>{LIQUID_FILL_CSS}</style>\n      <svg\n        viewBox=\"0 0 200 12\"\n        preserveAspectRatio=\"none\"\n        className=\"lqf-wave lqf-wave-back absolute bottom-[calc(100%-4px)] left-0 h-3 w-[200%] opacity-45\"\n      >\n        <path d={WAVE} fill=\"currentColor\" />\n      </svg>\n      <svg viewBox=\"0 0 200 12\" preserveAspectRatio=\"none\" className=\"lqf-wave absolute bottom-full left-0 h-3 w-[200%]\">\n        <path d={WAVE} fill=\"currentColor\" />\n      </svg>\n      <span className=\"absolute inset-0 bg-current\" />\n    </span>\n  );\n}\n\n/** A check that draws itself once the liquid is nearly up. */\nexport function LiquidCheck({ className }: { className?: string }) {\n  return (\n    <svg viewBox=\"0 0 24 24\" aria-hidden className={cn(\"relative size-5 shrink-0\", className)}>\n      <path\n        d=\"m5 12.5 4.5 4.5L19 7.5\"\n        fill=\"none\"\n        stroke=\"currentColor\"\n        strokeWidth=\"2.4\"\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n        pathLength={1}\n        className=\"lqf-draw\"\n      />\n    </svg>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "components/custom/ui/liquid-fill.tsx"
+    }
+  ],
+  "docs": "Named exports: LiquidFill, LiquidCheck. Place LiquidFill inside a relative, overflow-hidden parent and set the liquid colour with a text-* class; it runs once when it mounts, so mount it when the state becomes done.",
+  "categories": [
+    "utilities"
+  ],
+  "type": "registry:ui"
+}

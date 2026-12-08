@@ -1,94 +1,121 @@
 "use client";
 
 import { cn } from "@/lib/utils";
+import { CheckIcon } from "@/components/custom/ui/animated-icons";
 import React, { forwardRef, useState } from "react";
 
+/**
+ * `soft`  a quiet well that tints with the theme accent when pressed
+ * `solid` a well that fills with the accent when pressed
+ */
+export type ToggleVariant = "soft" | "solid";
+export type ToggleSize = "sm" | "md" | "lg";
+
 export interface ToggleProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "onChange"> {
   pressed?: boolean;
   defaultPressed?: boolean;
   onPressedChange?: (pressed: boolean) => void;
-  variant?: "default" | "outline" | "ghost";
-  size?: "sm" | "md" | "lg";
+  variant?: ToggleVariant;
+  size?: ToggleSize;
+  /** A check blurs in beside the label while pressed. Leave it off for icon-only toggles. */
+  indicator?: boolean;
+  /** Square the toggle for a single icon or logo. */
+  iconOnly?: boolean;
 }
 
-// Ensure this export keyword is here!
+const EASE = "ease-[cubic-bezier(0.22,1,0.36,1)]";
+
+// Raw --primary as ink is too light on some presets, so it is re-derived at a
+// fixed OKLCH lightness: deep in light mode, pale in dark.
+const INK =
+  "data-[state=on]:text-[oklch(from_var(--primary)_0.36_calc(c*0.9)_h)] dark:data-[state=on]:text-[oklch(from_var(--primary)_0.86_calc(c*0.7)_h)]";
+
+const skins: Record<ToggleVariant, string> = {
+  soft: cn(
+    "data-[state=on]:bg-primary/[0.12] data-[state=on]:hover:bg-primary/[0.17]",
+    INK,
+  ),
+  solid:
+    "data-[state=on]:bg-primary data-[state=on]:text-primary-foreground data-[state=on]:shadow-[0_8px_18px_-8px_rgba(0,0,0,0.35)] data-[state=on]:hover:bg-primary/90",
+};
+
+const sizes: Record<ToggleSize, { text: string; square: string }> = {
+  sm: { text: "h-8 px-3 text-xs", square: "size-8" },
+  md: { text: "h-9 px-3.5 text-xs sm:h-10 sm:px-4 sm:text-sm", square: "size-9 sm:size-10" },
+  lg: { text: "h-11 px-4 text-sm sm:h-12 sm:px-5", square: "size-11 sm:size-12" },
+};
+
 export const Toggle = forwardRef<HTMLButtonElement, ToggleProps>(
   (
     {
       className,
-      variant = "default",
+      variant = "soft",
       size = "md",
       pressed: controlledPressed,
       defaultPressed = false,
       onPressedChange,
+      indicator = false,
+      iconOnly = false,
+      onClick,
+      children,
       ...props
     },
     ref,
   ) => {
-    // Manage state internally if not controlled by the parent
     const isControlled = controlledPressed !== undefined;
-    const [uncontrolledPressed, setUncontrolledPressed] =
-      useState(defaultPressed);
-    const isPressed = isControlled ? controlledPressed : uncontrolledPressed;
+    const [uncontrolled, setUncontrolled] = useState(defaultPressed);
+    const pressed = isControlled ? controlledPressed : uncontrolled;
 
     const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
-      const newState = !isPressed;
-      if (!isControlled) {
-        setUncontrolledPressed(newState);
-      }
-      onPressedChange?.(newState);
-      props.onClick?.(e);
-    };
-
-    // The pressed state wears the theme colour softly: a low-opacity primary
-    // wash, with the icon/label in an ink of the same hue. Raw --primary as
-    // ink is too light on some presets (lavender on white is under 3:1), so
-    // it's re-derived at a fixed OKLCH lightness — deep in light mode, pale in
-    // dark — and follows whatever primary the theme sets.
-    const onInk =
-      "data-[state=on]:text-[oklch(from_var(--primary)_0.45_calc(c*0.9)_h)] dark:data-[state=on]:text-[oklch(from_var(--primary)_0.86_calc(c*0.7)_h)]";
-    const offHover = "data-[state=off]:hover:text-foreground";
-
-    const variants = {
-      default: cn(
-        "bg-transparent text-foreground/80 hover:bg-primary/[0.07] data-[state=on]:bg-primary/[0.13] data-[state=on]:hover:bg-primary/[0.18]",
-        offHover,
-        onInk,
-      ),
-      outline: cn(
-        "border border-border bg-transparent text-foreground/80 hover:bg-primary/[0.06] data-[state=on]:border-primary/35 data-[state=on]:bg-primary/[0.1] data-[state=on]:hover:bg-primary/[0.15]",
-        offHover,
-        onInk,
-      ),
-      ghost: cn(
-        "bg-transparent text-foreground/80 hover:bg-primary/[0.05] data-[state=on]:bg-primary/[0.08] data-[state=on]:hover:bg-primary/[0.12]",
-        offHover,
-        onInk,
-      ),
-    };
-
-    const sizes = {
-      sm: "h-8 px-2.5 text-xs",
-      md: "h-9 px-3 text-sm",
-      lg: "h-10 px-4 text-sm",
+      onClick?.(e);
+      if (e.defaultPrevented) return;
+      const next = !pressed;
+      if (!isControlled) setUncontrolled(next);
+      onPressedChange?.(next);
     };
 
     return (
       <button
         type="button"
         ref={ref}
-        aria-pressed={isPressed}
-        data-state={isPressed ? "on" : "off"}
+        aria-pressed={pressed}
+        data-state={pressed ? "on" : "off"}
         onClick={handleClick}
         className={cn(
-          "inline-flex items-center justify-center rounded-md font-medium transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-primary/35 disabled:pointer-events-none disabled:opacity-50",
-          variants[variant],
-          sizes[size],
+          "inline-flex shrink-0 select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-full font-medium outline-none sm:gap-2",
+          "bg-[#F7F7F6] text-muted-foreground hover:bg-[#EFEFED] hover:text-foreground dark:bg-background/50 dark:hover:bg-background/70",
+          "transition-[color,background-color,box-shadow,transform] duration-500 motion-reduce:transition-none active:scale-[0.98]",
+          EASE,
+          "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring/60",
+          "disabled:pointer-events-none disabled:opacity-55",
+          // Logos and icons sit quiet until the toggle is pressed.
+          "[&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:transition-[opacity,filter] [&>svg]:duration-500 [&>svg]:ease-[cubic-bezier(0.22,1,0.36,1)] data-[state=off]:[&>svg]:opacity-60 data-[state=off]:[&>svg]:grayscale sm:[&>svg]:size-[1.125rem]",
+          skins[variant],
+          iconOnly ? sizes[size].square : sizes[size].text,
+          iconOnly && "px-0",
           className,
         )}
         {...props}
-      />
+      >
+        {children}
+        {indicator && (
+          <span
+            aria-hidden
+            className={cn(
+              "grid transition-[grid-template-columns,opacity,filter,margin] duration-500 motion-reduce:transition-none",
+              EASE,
+              pressed
+                ? "ml-0 grid-cols-[1fr] opacity-100 [filter:blur(0px)]"
+                : "-ml-1.5 grid-cols-[0fr] opacity-0 [filter:blur(4px)] sm:-ml-2",
+            )}
+          >
+            <span className="overflow-hidden">
+              <CheckIcon key={pressed ? "on" : "off"} animateOnMount={pressed} className="size-3.5 sm:size-4" />
+            </span>
+          </span>
+        )}
+      </button>
     );
   },
 );

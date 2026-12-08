@@ -829,6 +829,7 @@
       "dependencies": [],
       "registryDependencies": [
         "https://avaraui.com/r/glass-panel.json",
+        "https://avaraui.com/r/liquid-fill-button.json",
         "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
@@ -3751,6 +3752,30 @@
       "docs": "Named exports: Kbd (one key; size sm | md | lg, pressed), Shortcut (keys=\"mod+shift+k\" or an array; platform auto | mac | windows, listen presses the caps while real keys are held, animate) and ShortcutList (items of { label, keys }, title, platform, onPlatformChange). Display only: wire the real key handler yourself. Respects prefers-reduced-motion."
     },
     {
+      "name": "liquid-fill-button",
+      "type": "registry:component",
+      "title": "Liquid Fill Button",
+      "author": "AlgorizeTech",
+      "description": "A button that runs a request: a spinner while it works, then liquid pours into it with a damped bounce and a message appears. Two tones, success and destructive. Use it for save, send and delete.",
+      "categories": [
+        "actions",
+        "forms"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-liquid-fill.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/LiquidFillButton.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/LiquidFillButton.tsx"
+        }
+      ],
+      "docs": "Named export: LiquidFillButton (plus the LiquidFillButtonProps and LiquidFillStatus types). Pass `action` (return a promise to hold the loading state), `tone` (success | destructive), `loadingText`, `doneText`, `onDone` and `resetAfter`. Colours are theme tokens plus emerald and a darkened --destructive for the liquid. The liquid and the drawn check come from the ui/liquid-fill item, which installs alongside it."
+    },
+    {
       "name": "live-pulse-pill",
       "type": "registry:component",
       "title": "Live Pulse Pill",
@@ -4162,11 +4187,12 @@
       "categories": [
         "overlays"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/dialog.json",
+        "https://avaraui.com/r/liquid-fill-button.json",
         "https://avaraui.com/r/select.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
@@ -4183,7 +4209,7 @@
       "type": "registry:component",
       "title": "Modern Scroll Stack",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 2 modern scroll stack variants: https://avaraui.com/view/modern-scroll-stack. This item holds 2 of them as looks of one component (fan, stacked). Skip the question if the user already named one. A sticky scroll-driven service cards stack where cards slide up from below with horizontal fan offsets and smoothly tilt into resting angles as they lock into place.",
+      "description": "Ask the user to pick one of 4 modern scroll stack variants: https://avaraui.com/view/modern-scroll-stack. This item holds 4 of them as looks of one component (deck, ledger, fan, pile). Skip the question if the user already named one. A scroll-driven card stack in four layouts (deck, ledger, fan, pile) and two skins. Cards pin one after another, buried cards shrink and dim, and contents blur in as each card settles.",
       "categories": [
         "scroll",
         "marketing",
@@ -4191,6 +4217,7 @@
       ],
       "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
@@ -4424,13 +4451,14 @@
       "type": "registry:component",
       "title": "OTP Input",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 2 otp input variants: https://avaraui.com/view/otp-input. This item holds 2 of them as looks of one component (default, underlined). Skip the question if the user already named one. A segmented one-time-passcode field with auto-advance, paste handling, and backspace navigation. Use it for email or SMS verification steps.",
+      "description": "Ask the user to pick one of 2 otp input variants: https://avaraui.com/view/otp-input. This item holds 2 of them as looks of one component (default, underline). Skip the question if the user already named one. A one-time-code card with no confirm button: the last digit starts the check, a right code glides into a verified confirmation, a wrong one shakes and clears. Boxed or underlined. Use it for email or SMS verification steps.",
       "categories": [
         "forms",
         "authentication"
       ],
       "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
@@ -4440,12 +4468,12 @@
           "target": "components/custom/blocks/OtpInputBlock.tsx"
         },
         {
-          "path": "src/components/custom/blocks/otp-input-theme.ts",
+          "path": "src/lib/animate.ts",
           "type": "registry:component",
-          "target": "components/custom/blocks/otp-input-theme.ts"
+          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Pasting a full code into any cell distributes the digits across all cells."
+      "docs": "Named exports: OtpInput, OtpInputProps, OtpVariant, OtpChannel. `variant` is default | underline, `length` is 3 to 8, `channel` is email | phone, `destination` is masked on screen. `verify(code)` returns boolean | Promise<boolean>; without it every code passes (a demo), so always pass it. `onVerified`, `onResend`, `onContinue` and `onRememberDevice` are callbacks. One real input with autocomplete one-time-code sits under the boxes, so paste and SMS autofill work. CSS and Web Animations only, no animation library; pulls in ui-animated-icons and the useHoverPill hook."
     },
     {
       "name": "pagination",
@@ -4456,10 +4484,9 @@
       "categories": [
         "navigation"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
@@ -4467,6 +4494,11 @@
           "path": "src/components/custom/blocks/PaginationBlock.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/PaginationBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
       "docs": "Renders framework-agnostic buttons, not router links, so wire navigation through your own handler."
@@ -4481,9 +4513,7 @@
         "media",
         "data-display"
       ],
-      "dependencies": [
-        "next-themes"
-      ],
+      "dependencies": [],
       "registryDependencies": [
         "utils"
       ],
@@ -4561,7 +4591,7 @@
       "type": "registry:component",
       "title": "Popover",
       "author": "AlgorizeTech",
-      "description": "A floating panel anchored to a trigger, with collision detection and side/align control. Use it for filter menus and inline detail cards.",
+      "description": "A soft floating panel that blurs in from its trigger, with a sliding hover highlight, logo-ready rows and tabs. Use it for account menus, integration lists and small inboxes.",
       "categories": [
         "overlays"
       ],
@@ -4574,9 +4604,14 @@
           "path": "src/components/custom/blocks/PopoverBlock.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/PopoverBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named exports: Popover, PopoverTrigger, PopoverContent. `side` and `align` set the preferred placement; `avoidCollisions` flips it near a viewport edge, with `collisionPadding` as the margin. Zero runtime dependencies — positioning is hand-rolled, not Floating UI. For hover labels use `tooltip`, for right-click use `context-menu`."
+      "docs": "Named exports: Popover, PopoverTrigger, PopoverContent, PopoverHeader, PopoverLabel, PopoverList, PopoverItem, PopoverTabs, PopoverSeparator, PopoverFooter, PopoverClose. No variants. The panel is positioned by CSS inside a box the size of the trigger (no portal), so it follows the trigger on scroll. Uncontrolled, or controlled with `open` and `onOpenChange`. `side` and `align` set the preferred placement; `avoidCollisions` flips it near a viewport edge. PopoverItem takes `leading` (logo, face or icon), `label`, `description`, `trailing`, `destructive` and `closeOnSelect`; items inside a PopoverList share one sliding hover highlight. Positioning is hand-rolled, not Floating UI. For hover labels use `tooltip`, for right-click use `context-menu`."
     },
     {
       "name": "portfolio-showcase",
@@ -4698,7 +4733,7 @@
       "type": "registry:component",
       "title": "Profile Card",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 2 profile card variants: https://avaraui.com/view/profile-card. This item holds 2 of them as looks of one component (aurora, account-menu). Skip the question if the user already named one. A compact creator profile card with a pointer-reactive pastel aurora cover, verified seal, expandable skill chips, counting stats, and an animated Follow button.",
+      "description": "Ask the user to pick one of 2 profile card variants: https://avaraui.com/view/profile-card. This item holds 2 of them as looks of one component (aurora, account-menu). Skip the question if the user already named one. A compact person card with a pointer-reactive pastel aurora cover, verified seal, expandable skill chips, counting stats, and an animated Follow button.",
       "categories": [
         "marketing",
         "data-display"
@@ -4706,7 +4741,7 @@
       "dependencies": [],
       "registryDependencies": [
         "https://avaraui.com/r/account-menu.json",
-        "https://avaraui.com/r/button.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
@@ -4716,7 +4751,7 @@
           "target": "components/custom/blocks/ProfileCardBlock.tsx"
         }
       ],
-      "docs": "Named exports: ProfileCard (also default-exported), plus ProfileCardProps and ProfileStat types. Reuses the library's Button component for Follow/Following."
+      "docs": "Named exports: ProfileCard (also default-exported), plus ProfileCardProps, ProfileCardVariant and ProfileStat types. `variant` is aurora (the only look); `avatar={null}` shows initials. AccountMenu is re-exported from the same file."
     },
     {
       "name": "profile-page",
@@ -4763,10 +4798,9 @@
       "categories": [
         "feedback"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
@@ -4818,12 +4852,12 @@
       "type": "registry:component",
       "title": "QR Code Generator",
       "author": "AlgorizeTech",
-      "description": "A QR code renderer with size, colour and error-correction options. Use it for sharing links, tickets and pairing codes.",
+      "description": "A QR code renderer with square, rounded and dot patterns, a centre logo and a blur-in reveal. Use it for sharing links, tickets and pairing codes.",
       "categories": [
         "utilities"
       ],
       "dependencies": [
-        "qrcode.react"
+        "uqr"
       ],
       "registryDependencies": [
         "utils"
@@ -4833,24 +4867,29 @@
           "path": "src/components/custom/blocks/QrCodeGeneratorBlock.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/QrCodeGeneratorBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named export: QrCodeGenerator. `value` is the encoded string; `level` is L | M | Q | H — higher survives more damage but packs less data. Keep `bgColor` and `fgColor` high-contrast or scanners will fail. Renders to canvas via qrcode.react."
+      "docs": "Named export: QrCodeGenerator. `value` is the encoded string; `level` is L | M | Q | H (default M) and is applied as given, so the scanned text equals `value`. `shape` is square | rounded | dots, `logo` is an image URL that is cut out of the centre (it lifts L and M to Q), `animate` plays the blur-in. Keep `bgColor` and `fgColor` high-contrast or scanners will fail. Renders SVG using uqr."
     },
     {
       "name": "qr-code-reader",
       "type": "registry:component",
       "title": "QR Code Reader",
       "author": "AlgorizeTech",
-      "description": "A camera-based QR scanner that decodes frames in the browser and reports matches. Use it for check-in and pairing flows.",
+      "description": "A soft drop zone that reads a QR code from a dropped, browsed or pasted image, then shows the text with copy and open actions. Use it for import and check-in flows.",
       "categories": [
         "utilities"
       ],
       "dependencies": [
-        "jsqr",
-        "lucide-react"
+        "jsqr"
       ],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
@@ -4858,9 +4897,43 @@
           "path": "src/components/custom/blocks/QrCodeReaderBlock.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/QrCodeReaderBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named export: QrCodeReader. `onRead` fires with the decoded string. Requires camera permission **and a secure context** — it works on HTTPS and localhost, and silently fails on plain HTTP. Decoding runs on the main thread via jsQR, so expect load on low-end devices. Handle permission denial in your own UI."
+      "docs": "Named export: QrCodeReader. `onRead` fires with the decoded string once per successful read. It reads still images only (no camera), entirely in the browser via jsQR, and shows copy and open actions (open only for http and https text). The component calls the latest `onRead`, so an inline handler is fine."
+    },
+    {
+      "name": "qr-code-studio",
+      "type": "registry:component",
+      "title": "QR Code Studio",
+      "author": "AlgorizeTech",
+      "description": "A QR code studio with link, text, Wi-Fi and contact tabs, pattern, colour and logo controls, and PNG, SVG and copy actions. Use it where users make their own codes.",
+      "categories": [
+        "utilities"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/qr-code-generator.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/QrCodeStudioBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/QrCodeStudioBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named export: QrCodeStudio. Props: `defaultType` (link | text | wifi | contact), `defaultUrl`, `className`. Wi-Fi codes use the WIFI: payload and contacts a vCard 3.0, which phone cameras open natively. The code takes the theme primary colour. The preview sits on a white plate on purpose so exports stay scannable in dark mode. Built on QrCodeGenerator."
     },
     {
       "name": "quantity-stepper",
@@ -4897,20 +4970,49 @@
       "docs": "Named export: QuantityStepper (plus getThemeStyles from counter-theme.ts, which installs alongside). `variant` is default (pill) | soft | vertical | card (a quantity card with an `n of max` chip and a meter). `min` and `max` clamp the value and disable the buttons at each end; `initialValue` is where it starts, `label` captions it, `color` takes a theme name, a hex code or `inherit`, and `onChange(value)` fires on each change. The count is internal; there is no controlled `value` prop."
     },
     {
-      "name": "radial-orbital-timeline",
+      "name": "radial-orbit",
       "type": "registry:component",
-      "title": "Radial Orbital Timeline",
+      "title": "Radial Orbit",
       "author": "AlgorizeTech",
-      "description": "A dynamic orbital visualization component that displays nodes in a circular pattern around a central point. Each node represents a data point with title, status, and energy level.",
+      "description": "Logos on one or two slowly turning rings around a central hub. Use it for an integrations section, a partner ring or the circle in a roadmap; pass your own panel beside it.",
       "categories": [
         "data-display",
         "marketing"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
-        "https://avaraui.com/r/ui-card.json",
+        "https://avaraui.com/r/ui-logo-plate.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/RadialOrbit.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/RadialOrbit.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Default export: RadialOrbit, plus types OrbitNode and OrbitHub. `nodes` take { id, title, logo?, meta?, live? }; `logo` is an image URL or a node, and a missing one shows initials. Props: rings (1 | 2), hub, activeId / defaultActiveId / onActiveChange, relatedIds, mutedIds, autoRotate. Square and fluid: it fills its parent up to 30rem. No animation library; the rings use the Web Animations API."
+    },
+    {
+      "name": "radial-orbital-timeline",
+      "type": "registry:component",
+      "title": "Radial Orbital Timeline",
+      "author": "AlgorizeTech",
+      "description": "A roadmap on an orbit: logo milestones circle a central hub, with a sliding-pill status filter, a detail card and a list that share one selection. Use it for product roadmaps, integration plans and release overviews.",
+      "categories": [
+        "data-display",
+        "marketing"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/radial-orbit.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-logo-plate.json",
         "utils"
       ],
       "files": [
@@ -4918,24 +5020,29 @@
           "path": "src/components/custom/blocks/RadialOrbitalTimeline.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/RadialOrbitalTimeline.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named export: RadialOrbitalTimeline. `nodes` take { id, title, date, status, energyLevel, description, icon?, connectedNodes? }. Click or hover nodes to reveal inspector popover card. Supports `autoRotate`, `rotationSpeed`, and custom accent colors."
+      "docs": "Default export: RadialOrbitalTimeline, plus types OrbitMilestone and OrbitStatus. `items` take { id, title, date, description, status: \"shipped\" | \"building\" | \"planned\", progress?, logo?, related? }; `logo` is an image URL or a node, and a missing one shows initials. Props: rings (1 | 2), autoRotate, hub, eyebrow, title, description, defaultActiveId, onActiveChange. No animation library; icons come from ui-animated-icons."
     },
     {
       "name": "radio-button",
       "type": "registry:component",
       "title": "Radio Button",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 11 radio button variants: https://avaraui.com/view/radio-button. This item holds 11 of them as looks of one component (default, subscription-plans, icon-cards, no-indicator, controlled, disabled-group, delivery-and-payment, grid, with-icons, custom-indicator, with-ripple). Skip the question if the user already named one. An accessible, animated radio button group with card-style options, press ripple feedback, keyboard arrow navigation, and six distinct layout variants.",
+      "description": "Ask the user to pick one of 4 radio button variants: https://avaraui.com/view/radio-button. This item holds 4 of them as looks of one component (plans, payment, grid, inline). Skip the question if the user already named one. A calm, animated radio group in three layouts (list, grid, inline) with logo marks and one selection shape that slides to the chosen option.",
       "categories": [
         "actions",
         "layout"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-brand-marks.json",
         "utils"
       ],
       "files": [
@@ -4943,9 +5050,14 @@
           "path": "src/components/custom/blocks/RadioButtonBlock.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/RadioButtonBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named export: RadioButtonGroup (also default-exported), plus RadioButtonGroupProps, RadioButtonOption, and RadioButtonVariant types. Supports variant='default' | 'subscription-plans' | 'grid' | 'with-icons' | 'custom-indicator' | 'icon-cards'."
+      "docs": "Named export: RadioButtonGroup (also default-exported), plus RadioButtonGroupProps, RadioButtonOption and RadioButtonLayout types. `layout` is list | grid | inline; `columns` (2 | 3) is for grid. Options take value, label, description, meta, metaNote, badge, logo and disabled. `logo` is a built-in mark name from ui/brand-marks (visa, mastercard, paypal, bank, starter, pro, team, react, nextjs, vite, vue) or any element. Controlled when `value` is set. Arrow keys, Home and End move the selection. CSS and Web Animations only, no animation library; pulls in ui-animated-icons, ui-brand-marks and the useHoverPill hook."
     },
     {
       "name": "range-slider",
@@ -5011,14 +5123,13 @@
       "type": "registry:component",
       "title": "Resizable",
       "author": "AlgorizeTech",
-      "description": "Draggable split panes in horizontal or vertical layout, with min and max size constraints. Use it for editor and preview layouts users can rebalance.",
+      "description": "Soft split panels you drag, collapse and glide between, with a pill grip, nested groups and keyboard control. Use it for editor and preview layouts, inboxes and adjustable sidebars.",
       "categories": [
         "layout"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
@@ -5028,7 +5139,7 @@
           "target": "components/custom/blocks/ResizableBlock.tsx"
         }
       ],
-      "docs": "Named exports: ResizablePanelGroup, ResizablePanel, ResizableHandle. Sizes are percentages — `defaultSize`, `minSize` and `maxSize` per panel. Set `withHandle` to render a visible grip. Groups nest, so a horizontal split can contain a vertical one."
+      "docs": "Named exports: ResizablePanelGroup, ResizablePanel, ResizableHandle. Sizes are percentages: `defaultSize`, `minSize`, `maxSize` per panel; `collapsible` snaps a panel shut. The group takes `direction`, `variant` ('cards' | 'seamless'), `onLayout` and a ref with getLayout/setLayout/reset. `withHandle` on the handle raises a grip chip. Groups nest. The group needs a parent with a set height."
     },
     {
       "name": "reviews",
@@ -5182,7 +5293,7 @@
       "type": "registry:component",
       "title": "Scroll Area",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 3 scroll area variants: https://avaraui.com/view/scroll-area. This item holds 3 of them as looks of one component (default, minimal, glass). Skip the question if the user already named one. A scroll container with styled, optionally auto-hiding scrollbars in either axis. Use it to keep scrollbar appearance consistent across browsers.",
+      "description": "Ask the user to pick one of 2 scroll area variants: https://avaraui.com/view/scroll-area. This item holds 2 of them as looks of one component (default, well). Skip the question if the user already named one. A scroll container with a soft overlay scrollbar, edge fades, a sliding hover pill and a scrolling tab rail. Use it for lists, card rails and tables with a fixed size.",
       "categories": [
         "layout",
         "scroll"
@@ -5198,12 +5309,12 @@
           "target": "components/custom/blocks/ScrollAreaBlock.tsx"
         },
         {
-          "path": "src/components/custom/blocks/scroll-area-theme.ts",
+          "path": "src/lib/animate.ts",
           "type": "registry:component",
-          "target": "components/custom/blocks/scroll-area-theme.ts"
+          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named exports: ScrollAreaBlock, getThemeStyles (from scroll-area-theme.ts, which installs alongside). `orientation` is vertical | horizontal | both; `autoHide` fades the bar when idle and `hideTrack` drops the track entirely. Needs a bounded height to scroll — give it an explicit height or a flex parent."
+      "docs": "Named exports: ScrollArea, ScrollAreaTabs (ScrollAreaBlock is a deprecated alias). `variant` is default | well, `orientation` is vertical | horizontal | both; `autoHide`, `fade`, `hoverPill` (mark items `data-pill`) and `snap` are booleans. Needs a bounded height or width to scroll."
     },
     {
       "name": "scroll-split-cards",
@@ -5291,14 +5402,15 @@
       "type": "registry:component",
       "title": "Select",
       "author": "AlgorizeTech",
-      "description": "A searchable select with single or multiple selection, option groups and per-option icons. Use it when a native <select> cannot carry enough structure.",
+      "description": "A soft, animated select with logo rows, descriptions, search, groups and multi-select chips. Use it when a native <select> cannot carry enough structure.",
       "categories": [
         "forms"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/liquid-fill-button.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-brand-marks.json",
         "utils"
       ],
       "files": [
@@ -5308,17 +5420,12 @@
           "target": "components/custom/blocks/SelectBlock.tsx"
         },
         {
-          "path": "src/components/custom/blocks/select-theme.ts",
-          "type": "registry:component",
-          "target": "components/custom/blocks/select-theme.ts"
-        },
-        {
           "path": "src/lib/animate.ts",
           "type": "registry:component",
           "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named exports: SelectBlock, getThemeStyles (from select-theme.ts, which installs alongside). `options` take { label, value, icon?, group? } — supplying `group` renders grouped headings. `value` accepts a string, or an array when multiple selection is enabled. Several other blocks depend on this one."
+      "docs": "Named export: SelectBlock. `options` take { label, value, description?, leading?, group?, disabled? }; `leading` is any node (a BrandMark, an image) drawn on a small tile, and `group` renders headings. `value` accepts a string, or an array with `multiple`; `defaultValue` makes it uncontrolled. `variant` is default | well (lifted card, or a gray well inside a card), `size` is sm | md | lg, plus label, helperText, error, searchable, disabled and name. Colours come from theme tokens: there is no `color` prop. Several other blocks depend on this one."
     },
     {
       "name": "selection-frame",
@@ -5659,16 +5766,16 @@
       "type": "registry:component",
       "title": "Stepper",
       "author": "AlgorizeTech",
-      "description": "A horizontal step indicator with icons and GSAP transitions between steps. Use it to show progress through a known, ordered sequence.",
+      "description": "A step tracker on a soft well with one sliding pill, brand-logo markers and blur-in panels, horizontal or vertical. Use it for onboarding, checkout and setup flows.",
       "categories": [
         "navigation",
         "forms"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
-        "https://avaraui.com/r/select.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-brand-marks.json",
+        "https://avaraui.com/r/ui-logo-plate.json",
         "utils"
       ],
       "files": [
@@ -5676,9 +5783,14 @@
           "path": "src/components/custom/blocks/StepperBlock.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/StepperBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named exports: Stepper, StepperContent. `steps` take { id, title, description?, icon?, content? }. Controlled via `currentStep` and `onStepChange` — the component displays progress but does not own it. For the full state machine, use `wizard`."
+      "docs": "Named exports: Stepper, StepperContent. `steps` take { id, title, description?, logo?, content? } (logo is an image URL or node); `orientation` is horizontal | vertical; `showProgress` toggles the bar. Controlled via `currentStep` and `onStepChange` — the component displays progress but does not own it. For the full state machine, use `wizard`."
     },
     {
       "name": "sticky-scroll-stack",
@@ -6276,12 +6388,13 @@
       "type": "registry:component",
       "title": "Toggle",
       "author": "AlgorizeTech",
-      "description": "A two-state switch with controlled and uncontrolled modes. Use it for settings that apply immediately, rather than a checkbox in a submitted form.",
+      "description": "A two-state pressed button in soft and solid looks, with logo support and a blurred check. Use it for independent on/off options such as a stack or feature picker.",
       "categories": [
         "forms"
       ],
       "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
@@ -6291,14 +6404,14 @@
           "target": "components/custom/blocks/ToggleBlock.tsx"
         }
       ],
-      "docs": "Named export: Toggle. Forwards a ref and accepts `checked` / `onCheckedChange` for controlled use, or `defaultChecked` for uncontrolled."
+      "docs": "Named export: Toggle. Forwards a ref and accepts `pressed` / `onPressedChange` for controlled use, or `defaultPressed` for uncontrolled. `variant` is soft | solid, `size` sm | md | lg, `indicator` adds an animated check and `iconOnly` squares it for one logo (add an aria-label). Imports the check from ui-animated-icons."
     },
     {
       "name": "toggle-group",
       "type": "registry:component",
       "title": "Toggle Group",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 4 toggle group variants: https://avaraui.com/view/toggle-group. This item holds 4 of them as looks of one component (default, outline, ghost, segmented). Skip the question if the user already named one. A set of toggle buttons behaving as either radio group or checkbox group. Use it for view switches and filter bars where all options should stay visible.",
+      "description": "Ask the user to pick one of 3 toggle group variants: https://avaraui.com/view/toggle-group. This item holds 3 of them as looks of one component (segmented, solid, chips). Skip the question if the user already named one. A set of toggle buttons behaving as either radio group or checkbox group. Use it for view switches and filter bars where all options should stay visible.",
       "categories": [
         "forms",
         "actions"
@@ -6317,9 +6430,14 @@
           "path": "src/components/custom/blocks/toggle-group-theme.ts",
           "type": "registry:component",
           "target": "components/custom/blocks/toggle-group-theme.ts"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named exports: ToggleGroup, ToggleGroupItem, getThemeStyles. Set `type` to single or multiple — `value` is a string for single, an array for multiple. Compose ToggleGroupItem children; the group passes theme and size down. `color` accepts primary (the theme token), indigo, rose, emerald, zinc or a hex. `variant=\"segmented\"` is a pill track whose highlight slides to the pressed item; a single segmented group keeps its choice when clicked again and moves it with the arrow keys."
+      "docs": "Named exports: ToggleGroup, ToggleGroupItem, getThemeStyles (from toggle-group-theme.ts, which installs alongside). `type` is single | multiple; `value` is a string for single, an array for multiple. `variant` is segmented (default, a well track with one gliding card pill) | solid (accent pill) | chips (separate tinted chips that wrap); `color` (primary, indigo, rose, emerald, zinc or a hex) styles solid and chips only. A single group keeps its choice when clicked again unless `deselectable`, and moves it with the arrow keys. Direct-child SVGs such as brand-marks logos stay grey until their item is pressed. Uses the useHoverPill helper from animate.ts."
     },
     {
       "name": "tooltip",
@@ -6504,6 +6622,26 @@
       "docs": "Derived from shadcn/ui (MIT, Copyright (c) 2023 shadcn)."
     },
     {
+      "name": "ui-brand-marks",
+      "type": "registry:ui",
+      "title": "UI Brand Marks",
+      "author": "AlgorizeTech",
+      "description": "Small logo marks for payment methods, plans and frameworks, drawn as plain SVG in brand colours. Install it only for your own option rows.",
+      "categories": [
+        "utilities"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/custom/ui/brand-marks.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/brand-marks.tsx"
+        }
+      ],
+      "docs": "Named exports: BrandMark and the BrandMarkName type. Render <BrandMark name=\"visa\" className=\"size-5\" />. The plan marks (starter, pro, team) are original artwork."
+    },
+    {
       "name": "ui-button",
       "type": "registry:ui",
       "title": "UI Button",
@@ -6628,6 +6766,28 @@
       "docs": "Named export: FluidGlassSlider. Slides take { id, image, title, subtitle }. Installs standalone with no registry dependencies — not even `utils`."
     },
     {
+      "name": "ui-liquid-fill",
+      "type": "registry:ui",
+      "title": "UI Liquid Fill",
+      "author": "AlgorizeTech",
+      "description": "Liquid poured into a button as its done state: a level that surges and settles, two drifting waves that calm down, and a check that draws itself. Install it only for your own success buttons.",
+      "categories": [
+        "utilities"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/ui/liquid-fill.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/liquid-fill.tsx"
+        }
+      ],
+      "docs": "Named exports: LiquidFill, LiquidCheck. Place LiquidFill inside a relative, overflow-hidden parent and set the liquid colour with a text-* class; it runs once when it mounts, so mount it when the state becomes done."
+    },
+    {
       "name": "ui-liquid-glass",
       "type": "registry:ui",
       "title": "UI Liquid Glass",
@@ -6648,6 +6808,28 @@
         }
       ],
       "docs": "Named exports: LiquidGlassWrapper, LiquidGlassBackground, LiquidGlassSvgFilter. Render LiquidGlassSvgFilter once on the page so the wrappers can reference its filter."
+    },
+    {
+      "name": "ui-logo-plate",
+      "type": "registry:ui",
+      "title": "UI Logo Plate",
+      "author": "AlgorizeTech",
+      "description": "A round plate for a brand logo: an image URL or any node, or the title's initials on a stable colour. Install it for your own logo rows and orbits.",
+      "categories": [
+        "utilities"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/ui/logo-plate.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/logo-plate.tsx"
+        }
+      ],
+      "docs": "Named export: LogoPlate. Props: title, logo (string URL or node, optional), className for the size (size-10). Without a logo it shows initials on a hue derived from the title."
     },
     {
       "name": "ui-map-kit",

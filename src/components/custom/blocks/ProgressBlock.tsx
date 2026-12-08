@@ -1,7 +1,11 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { AlertCircle, AlertTriangle, CheckCircle2 } from "lucide-react";
+import {
+  CircleAlertIcon,
+  CircleCheckIcon,
+  TriangleAlertIcon,
+} from "@/components/custom/ui/animated-icons";
 import React, { forwardRef } from "react";
 import { getThemeStyles } from "./progress-theme";
 import { useCountUp } from "./progress-hooks";
@@ -64,9 +68,9 @@ const STATUS_READOUT: Record<
   Exclude<ProgressStatus, "active">,
   { text: string; Icon: React.ElementType }
 > = {
-  success: { text: "text-emerald-600 dark:text-emerald-400", Icon: CheckCircle2 },
-  warning: { text: "text-amber-600 dark:text-amber-400", Icon: AlertTriangle },
-  error: { text: "text-red-600 dark:text-red-400", Icon: AlertCircle },
+  success: { text: "text-emerald-600 dark:text-emerald-400", Icon: CircleCheckIcon },
+  warning: { text: "text-amber-600 dark:text-amber-400", Icon: TriangleAlertIcon },
+  error: { text: "text-red-600 dark:text-red-400", Icon: CircleAlertIcon },
 };
 
 // ==========================================
@@ -101,9 +105,9 @@ function ProgressTooltip({
       role="tooltip"
       className={cn(
         "pointer-events-none absolute bottom-full mb-2 -translate-x-1/2 whitespace-nowrap",
-        "rounded-md bg-foreground px-2 py-1 text-[11px] font-semibold tabular-nums text-background shadow-md",
-        "opacity-0 translate-y-1 transition-[opacity,transform,left] duration-200 ease-out",
-        "group-hover/progress:opacity-100 group-hover/progress:translate-y-0",
+        "rounded-full bg-foreground px-2.5 py-1 text-[11px] font-medium tabular-nums text-background shadow-[0_24px_48px_-24px_rgb(0_0_0/0.28)]",
+        "opacity-0 translate-y-1 blur-[4px] transition-[opacity,transform,filter,left] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+        "group-hover/progress:opacity-100 group-hover/progress:translate-y-0 group-hover/progress:blur-0",
         // Caret, pointing down at the element.
         "after:absolute after:left-1/2 after:top-full after:-translate-x-1/2 after:border-4 after:border-transparent after:border-t-foreground",
         className,
@@ -121,7 +125,19 @@ const INDETERMINATE_KEYFRAMES = `
 @keyframes progress-block-indeterminate {
   0% { transform: translateX(-100%); }
   100% { transform: translateX(260%); }
+}
+@keyframes progress-block-blur-in {
+  from { opacity: 0; transform: translateY(8px); filter: blur(8px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+@keyframes progress-block-breathe {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
 }`;
+
+/** Blur-in entrance for readouts. `backwards` fill: the blur is not held at rest. */
+const BLUR_IN =
+  "motion-safe:animate-[progress-block-blur-in_0.45s_cubic-bezier(0.22,1,0.36,1)_backwards]";
 
 // ==========================================
 // SHARED TRACK GEOMETRY
@@ -155,11 +171,11 @@ const GLOW_BLEED = 14;
 
 /** The unfilled track, per variant. The fill is theme-coloured separately. */
 const trackStyles: Record<ProgressVariant, string> = {
-  default: "bg-muted border-none",
-  glass:
-    "bg-foreground/5 backdrop-blur-md border border-foreground/10 shadow-inner",
-  glow: "bg-muted border-none",
-  minimal: "bg-transparent border border-border",
+  default:
+    "bg-[#F7F7F6] dark:bg-background/50 shadow-[inset_0_1px_2px_rgba(0,0,0,0.06)]",
+  glass: "bg-foreground/5 backdrop-blur-md shadow-[inset_0_1px_2px_rgba(0,0,0,0.08)]",
+  glow: "bg-[#F7F7F6] dark:bg-background/50 shadow-[inset_0_1px_2px_rgba(0,0,0,0.06)]",
+  minimal: "bg-foreground/[0.06]",
 };
 
 // ==========================================
@@ -213,18 +229,20 @@ export const ProgressField = forwardRef<HTMLDivElement, ProgressFieldProps>(
         className={cn("flex flex-col gap-2 w-full", className)}
         {...props}
       >
+        <style>{INDETERMINATE_KEYFRAMES}</style>
         {(label || showValue) && (
           <div className="flex justify-between items-end gap-3 w-full">
             {label && (
-              <label className="text-sm font-semibold text-foreground">
+              <label className={cn("text-sm font-medium text-foreground", BLUR_IN)}>
                 {label}
               </label>
             )}
             {showValue && (
               <span
                 className={cn(
-                  "inline-flex items-center gap-1.5 text-sm font-semibold tabular-nums transition-colors",
-                  readout ? readout.text : "text-foreground",
+                  "inline-flex items-center gap-1.5 text-sm font-medium tabular-nums transition-colors duration-500 [animation-delay:80ms]",
+                  BLUR_IN,
+                  readout ? readout.text : "text-muted-foreground",
                 )}
               >
                 {readout && <readout.Icon aria-hidden className="w-4 h-4" />}
@@ -239,7 +257,8 @@ export const ProgressField = forwardRef<HTMLDivElement, ProgressFieldProps>(
         {hint && (
           <p
             className={cn(
-              "text-xs transition-colors",
+              "text-xs transition-colors duration-500 [animation-delay:160ms]",
+              BLUR_IN,
               readout ? readout.text : "text-muted-foreground",
             )}
           >
@@ -358,7 +377,7 @@ export const Progress = forwardRef<HTMLDivElement, ProgressProps>(
         style={style}
         {...props}
       >
-        {indeterminate && <style>{INDETERMINATE_KEYFRAMES}</style>}
+        <style>{INDETERMINATE_KEYFRAMES}</style>
         <div className="absolute inset-0 overflow-hidden rounded-full">
           <div
             className={cn(
@@ -368,11 +387,13 @@ export const Progress = forwardRef<HTMLDivElement, ProgressProps>(
               // and a transition on top would only lag behind it. The inset
               // highlight is a hairline of light along the top edge — depth
               // without a gradient wash.
-              "h-full rounded-full duration-500 ease-out",
+              "relative h-full rounded-full duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]",
+              // Soft leading edge: a blurred highlight that rides the tip of the fill.
+              "after:pointer-events-none after:absolute after:inset-y-0 after:right-0 after:w-5 after:rounded-full after:bg-gradient-to-r after:from-transparent after:to-white/40 after:blur-[3px] dark:after:to-white/25",
               animate
                 ? "transition-[background-color,box-shadow]"
                 : "transition-[width,background-color,box-shadow]",
-              "shadow-[inset_0_1px_0_rgba(255,255,255,0.25)]",
+              "shadow-[inset_0_1px_0_rgba(255,255,255,0.3)]",
               indicatorStyles[variant],
               indeterminate &&
                 "w-2/5 motion-safe:animate-[progress-block-indeterminate_1.4s_cubic-bezier(0.4,0,0.2,1)_infinite] motion-reduce:w-full",
@@ -616,10 +637,10 @@ export const CircularProgress = forwardRef<
     const center = canvas / 2;
 
     const trackStroke: Record<ProgressVariant, string> = {
-      default: "text-muted",
+      default: "text-foreground/[0.07]",
       glass: "text-foreground/10",
-      glow: "text-muted",
-      minimal: "text-border",
+      glow: "text-foreground/[0.07]",
+      minimal: "text-foreground/[0.06]",
     };
 
     const readout =
@@ -682,7 +703,7 @@ export const CircularProgress = forwardRef<
             strokeDasharray={circumference}
             strokeDashoffset={circumference * (1 - percentage / 100)}
             className={cn(
-              "duration-500 ease-out",
+              "duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]",
               animate ? "transition-colors" : "transition-[stroke-dashoffset,color]",
               theme.stroke,
               variant === "glow" && theme.ringGlow,
@@ -693,7 +714,8 @@ export const CircularProgress = forwardRef<
         {readout !== null && readout !== false && (
           <div
             className={cn(
-              "absolute inset-0 flex flex-col items-center justify-center text-center font-semibold leading-tight tabular-nums transition-colors",
+              "absolute inset-0 flex flex-col items-center justify-center text-center font-semibold leading-tight tabular-nums transition-colors duration-500",
+              BLUR_IN,
               readoutTone ? readoutTone.text : "text-foreground",
             )}
             style={{ fontSize: Math.max(12, Math.round(circleSize * 0.18)) }}

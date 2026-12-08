@@ -13,6 +13,10 @@ import {
 import { getThemeStyles } from "@/components/custom/blocks/animated-timeline-theme";
 import { Play, RotateCcw, XOctagon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import UploadQueue from "./progress-examples/uploads";
+import StorageBreakdown from "./progress-examples/storage";
+import IntegrationGoals from "./progress-examples/goals";
+import CircularRings from "./progress-examples/circular";
 
 /**
  * A simulated upload the reader can run, fail and reset, so the stage
@@ -202,16 +206,20 @@ export default function ProgressDemo({
   example?:
     | "field"
     | "stages"
-    | "statuses"
     | "indeterminate"
-    | "bare"
     | "formatted"
-    | "steps"
     | "multi"
     | "multi-colors"
     | "circular"
-    | "circular-custom";
+    | "uploads"
+    | "storage"
+    | "goals";
 }) {
+  if (example === "uploads") return <UploadQueue />;
+  if (example === "storage") return <StorageBreakdown />;
+  if (example === "goals") return <IntegrationGoals />;
+  if (example === "circular") return <CircularRings />;
+
   if (showAll) {
     const variants: ProgressVariant[] = ["default", "glass", "glow", "minimal"];
     const sizes: ProgressSize[] = ["sm", "md", "lg"];
@@ -255,40 +263,6 @@ export default function ProgressDemo({
     );
   }
 
-  if (example === "statuses") {
-    const rows: { status: ProgressStatus; label: string; value: number; hint: string }[] = [
-      { status: "active", label: "Syncing photos", value: 42, hint: "About 2 minutes left." },
-      { status: "warning", label: "Syncing videos", value: 71, hint: "Slow connection — still going." },
-      { status: "error", label: "Syncing documents", value: 58, hint: "Connection lost. Retry to resume." },
-      { status: "success", label: "Syncing contacts", value: 100, hint: "Everything is up to date." },
-    ];
-    return (
-      <div className="w-full flex flex-col items-center justify-center min-h-[220px] relative z-10 overflow-hidden">
-        <div className="w-full max-w-md mx-auto flex flex-col gap-6">
-          {rows.map((row) => (
-            <ProgressField
-              key={row.status}
-              label={row.label}
-              value={row.value}
-              max={max}
-              status={row.status}
-              hint={row.hint}
-            >
-              <Progress
-                value={row.value}
-                max={max}
-                variant={variant}
-                barSize={barSize}
-                color={color}
-                status={row.status}
-              />
-            </ProgressField>
-          ))}
-        </div>
-      </div>
-    );
-  }
-
   if (example === "indeterminate") {
     return (
       <div className="w-full flex flex-col items-center justify-center min-h-[220px] relative z-10 overflow-hidden">
@@ -296,23 +270,6 @@ export default function ProgressDemo({
           <ProgressField label="Scanning library" showValue={false} hint="This can take a while for large libraries.">
             <Progress indeterminate variant={variant} barSize={barSize} color={color} />
           </ProgressField>
-        </div>
-      </div>
-    );
-  }
-
-  if (example === "bare") {
-    return (
-      <div className="w-full flex flex-col items-center justify-center min-h-[220px] relative z-10 overflow-hidden">
-        <div className="w-full max-w-md mx-auto">
-          <Progress
-            value={value}
-            max={max}
-            variant={variant}
-            color={color}
-            barSize={barSize}
-            tooltip={tooltip}
-          />
         </div>
       </div>
     );
@@ -416,72 +373,6 @@ export default function ProgressDemo({
                 </span>
               ))}
             </div>
-          </ProgressField>
-        </div>
-      </div>
-    );
-  }
-
-  if (example === "circular") {
-    return (
-      <div className="w-full flex flex-col items-center justify-center min-h-[220px] relative z-10 overflow-hidden">
-        <CircularProgress
-          value={value}
-          max={max}
-          variant={variant}
-          color={color}
-          barSize={barSize}
-          circleSize={140}
-          showValue={showValue}
-          tooltip={tooltip}
-        />
-      </div>
-    );
-  }
-
-  if (example === "circular-custom") {
-    return (
-      <div className="w-full flex flex-col items-center justify-center min-h-[220px] relative z-10 overflow-hidden">
-        <CircularProgress
-          value={value}
-          max={max}
-          variant={variant}
-          color={color}
-          barSize={barSize}
-          circleSize={160}
-          showValue={showValue}
-          tooltip={tooltip}
-        >
-          {(shown) => (
-            <>
-              <span className="text-3xl font-semibold tabular-nums">{shown}</span>
-              <span className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
-                of {max} credits
-              </span>
-            </>
-          )}
-        </CircularProgress>
-      </div>
-    );
-  }
-
-  if (example === "steps") {
-    return (
-      <div className="w-full flex flex-col items-center justify-center min-h-[220px] relative z-10 overflow-hidden">
-        <div className="w-full max-w-md mx-auto">
-          <ProgressField
-            label="Step 2 of 4 — Billing details"
-            value={value}
-            max={max}
-            showValue={false}
-          >
-            <Progress
-              value={value}
-              max={max}
-              variant={variant}
-              color={color}
-              barSize={barSize}
-            />
           </ProgressField>
         </div>
       </div>

@@ -8,188 +8,325 @@ import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 
 # Shadcn Select
 
-A custom, animated dropdown component supporting single selection, multi-select tags, live search filtering, and categorized option groups.
+A soft, animated select with logo rows, search, groups and multi-select chips.
 
-export const selectOptions = `import { Box, Code, Database, Paintbrush } from "lucide-react";
+export const imports = `"use client";
 
-const options: SelectOption[] = [
-  { label: "Engineering", value: "eng", icon: Code },
-  { label: "Design", value: "design", icon: Paintbrush },
-  { label: "Marketing", value: "mkt" },
-  { label: "Operations", value: "ops", icon: Box },
-  { label: "Data Science", value: "data", icon: Database },
-];`;
-
-export const usageDefault = `"use client";
-
-import { SelectBlock, type SelectOption } from "@/components/custom/blocks/SelectBlock";
 import { useState } from "react";
+import { SelectBlock } from "@/components/custom/blocks/SelectBlock";
+import { BrandMark } from "@/components/custom/ui/brand-marks";`;
 
-${selectOptions}
+export const paymentOptions = `[
+        { label: "Visa", value: "visa", description: "•••• 4242 · Expires 08/27", leading: <BrandMark name="visa" /> },
+        { label: "Mastercard", value: "mastercard", description: "•••• 5100 · Expires 11/26", leading: <BrandMark name="mastercard" /> },
+        { label: "PayPal", value: "paypal", description: "alex@studio.co", leading: <BrandMark name="paypal" /> },
+        { label: "Bank transfer", value: "bank", description: "ACH · 2 to 3 business days", leading: <BrandMark name="bank" /> },
+      ]`;
 
-export default function BasicSelect() {
-  const [value, setValue] = useState("");
+export const usageDefault = `${imports}
+
+export default function PaymentSelect() {
+  const [method, setMethod] = useState("visa");
 
   return (
     <SelectBlock
-      options={options}
-      value={value}
-      onChange={setValue}
-      label="Department"
-      helperText="Choose the options you wish to add."
-      placeholder="Select an option..."
+      label="Payment method"
+      helperText="You can change this any time."
+      value={method}
+      onChange={setMethod}
+      options={${paymentOptions}}
     />
   );
 }`;
 
-export const usageUnderlined = `"use client";
+export const usageSearchable = `${imports}
 
-import { useState } from "react";
-import { SelectBlock, type SelectOption } from "@/components/custom/blocks/SelectBlock";
-
-${selectOptions}
-
-export default function UnderlinedSelect() {
-  const [value, setValue] = useState("");
-
-  return (
-    <SelectBlock
-      variant="underlined"
-      options={options}
-      value={value}
-      onChange={setValue}
-      label="Department"
-      helperText="Choose the options you wish to add."
-      placeholder="Select an option..."
-    />
-  );
-}`;
-
-export const usageSearchable = `"use client";
-
-import { useState } from "react";
-import { SelectBlock, type SelectOption } from "@/components/custom/blocks/SelectBlock";
-
-${selectOptions}
-
-export default function SearchableSelect() {
-  const [value, setValue] = useState("");
+export default function StackSelect() {
+  const [tool, setTool] = useState("");
 
   return (
     <SelectBlock
       searchable
-      options={options}
-      value={value}
-      onChange={setValue}
-      label="Department"
-      helperText="Choose the options you wish to add."
-      placeholder="Select an option..."
+      label="Framework"
+      placeholder="Search your stack"
+      value={tool}
+      onChange={setTool}
+      options={[
+        { label: "React", value: "react", group: "Frameworks", leading: <BrandMark name="react" /> },
+        { label: "Next.js", value: "nextjs", group: "Frameworks", leading: <BrandMark name="nextjs" /> },
+        { label: "Vue", value: "vue", group: "Frameworks", leading: <BrandMark name="vue" /> },
+        { label: "Vite", value: "vite", group: "Tooling", leading: <BrandMark name="vite" /> },
+        { label: "Tailwind CSS", value: "tailwind", group: "Tooling", leading: <BrandMark name="tailwind" /> },
+        { label: "TypeScript", value: "typescript", group: "Tooling", leading: <BrandMark name="typescript" /> },
+      ]}
     />
   );
 }`;
 
-export const usageMultiple = `"use client";
+export const usageMultiple = `${imports}
 
-import { SelectBlock, type SelectOption } from "@/components/custom/blocks/SelectBlock";
-import { useState } from "react";
-
-${selectOptions}
-
-export default function MultiSelect() {
-  const [values, setValues] = useState<string[]>([]);
+export default function ToolsSelect() {
+  const [tools, setTools] = useState<string[]>(["react", "nextjs", "vue", "vite", "tailwind"]);
 
   return (
     <SelectBlock
       multiple
-      options={options}
-      value={values}
-      onChange={setValues}
-      label="Department"
-      helperText="Choose the options you wish to add."
-      placeholder="Select an option..."
+      label="Your stack"
+      placeholder="Add tools"
+      value={tools}
+      onChange={setTools}
+      options={[
+        { label: "React", value: "react", leading: <BrandMark name="react" /> },
+        { label: "Next.js", value: "nextjs", leading: <BrandMark name="nextjs" /> },
+        { label: "Vue", value: "vue", leading: <BrandMark name="vue" /> },
+        { label: "Vite", value: "vite", leading: <BrandMark name="vite" /> },
+        { label: "Tailwind CSS", value: "tailwind", leading: <BrandMark name="tailwind" /> },
+        { label: "TypeScript", value: "typescript", leading: <BrandMark name="typescript" /> },
+      ]}
     />
   );
 }`;
 
+export const usageCard = `"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { LiquidFillButton } from "@/components/custom/blocks/LiquidFillButton";
+import { SelectBlock } from "@/components/custom/blocks/SelectBlock";
+import { BrandMark } from "@/components/custom/ui/brand-marks";
+import { CheckIcon } from "@/components/custom/ui/animated-icons";
+import { blurIn } from "@/lib/animate";
+import { cn } from "@/lib/utils";
+
+const plans = [
+  { label: "Starter", value: "starter", description: "For side projects · Free", leading: <BrandMark name="starter" /> },
+  { label: "Pro", value: "pro", description: "For growing teams · $12 per seat", leading: <BrandMark name="pro" /> },
+  { label: "Team", value: "team", description: "SSO and audit logs · $24 per seat", leading: <BrandMark name="team" /> },
+];
+
+function Upgraded({ plan, onBack }: { plan: string; onBack: () => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (ref.current) blurIn(Array.from(ref.current.querySelectorAll<HTMLElement>("[data-part]")), 70, 0, 1.7);
+  }, []);
+
+  return (
+    <div ref={ref} className="flex flex-col items-center py-4 text-center">
+      <span
+        data-part
+        className="relative mb-4 grid size-14 place-items-center rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
+      >
+        <span
+          aria-hidden
+          className="absolute inset-0 animate-ping rounded-full bg-emerald-500/20 [animation-iteration-count:2] motion-reduce:animate-none"
+        />
+        <CheckIcon animateOnMount className="relative size-7" />
+      </span>
+      <p data-part className="text-base font-semibold">You are on {plan}</p>
+      <p data-part className="mt-1 max-w-[16rem] text-sm text-muted-foreground">
+        Your workspace has been upgraded. A receipt is on its way to your inbox.
+      </p>
+      <button
+        data-part
+        type="button"
+        onClick={onBack}
+        className="mt-5 h-10 cursor-pointer rounded-full bg-[#F7F7F6] px-5 text-sm font-medium transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#EFEFED] active:scale-[0.98] dark:bg-background/50 dark:hover:bg-background/70"
+      >
+        Back
+      </button>
+    </div>
+  );
+}
+
+function PlanCard() {
+  const [plan, setPlan] = useState("");
+  const [done, setDone] = useState(false);
+
+  return (
+    <div className="rounded-[1.75rem] bg-card p-5 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] ring-1 ring-[#F7F7F6] dark:ring-border/60">
+      {done ? (
+        <Upgraded plan={plans.find((p) => p.value === plan)?.label ?? ""} onBack={() => { setDone(false); setPlan(""); }} />
+      ) : (
+        <>
+          <p className="mb-4 text-sm font-medium">Upgrade your workspace</p>
+          <SelectBlock
+            variant="well"
+            label="Plan"
+            placeholder="Choose a plan"
+            value={plan}
+            onChange={setPlan}
+            options={plans}
+          />
+          <div
+            inert={!plan}
+            className={cn(
+              "grid transition-[grid-template-rows,opacity,filter,margin] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+              plan ? "mt-4 grid-rows-[1fr] opacity-100" : "mt-0 grid-rows-[0fr] opacity-0 blur-[6px]",
+            )}
+          >
+            <div className="-m-1 min-h-0 overflow-hidden p-1">
+              <LiquidFillButton
+                className="w-full"
+                loadingText="Upgrading…"
+                doneText="Upgraded"
+                holdMs={700}
+                action={() => new Promise((resolve) => setTimeout(resolve, 1400))}
+                onDone={() => setDone(true)}
+              >
+                Proceed
+              </LiquidFillButton>
+            </div>
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+export default function PlanCardExample() {
+  return <PlanCard />;
+}`;
+
+export const usageStates = `"use client";
+
+import { useState } from "react";
+import { SelectBlock } from "@/components/custom/blocks/SelectBlock";
+import { BrandMark } from "@/components/custom/ui/brand-marks";
+
+const plans = [
+  { label: "Starter", value: "starter", description: "For side projects · Free", leading: <BrandMark name="starter" /> },
+  { label: "Pro", value: "pro", description: "For growing teams · $12 per seat", leading: <BrandMark name="pro" /> },
+  { label: "Team", value: "team", description: "SSO and audit logs · $24 per seat", leading: <BrandMark name="team" /> },
+];
+
+function SelectStates() {
+  const [method, setMethod] = useState("");
+  const [plan, setPlan] = useState("");
+
+  return (
+    <div className="flex flex-col gap-6">
+      <SelectBlock
+        label="Payment method"
+        value={method}
+        onChange={setMethod}
+        error={method ? undefined : "Choose a payment method to continue."}
+        options={[
+          { label: "Visa", value: "visa", leading: <BrandMark name="visa" /> },
+          { label: "PayPal", value: "paypal", leading: <BrandMark name="paypal" /> },
+        ]}
+      />
+      <SelectBlock
+        label="Plan"
+        placeholder={method ? "Choose a plan" : "Pick a payment method first"}
+        disabled={!method}
+        value={plan}
+        onChange={setPlan}
+        options={plans}
+      />
+    </div>
+  );
+}
+
+export default function SelectStatesExample() {
+  return <SelectStates />;
+}`;
+
+export const selectCode = extractCode("src/components/custom/blocks/SelectBlock.tsx");
+
 <ExampleShowcase
   headingLevel={2}
   name="select"
-  colorControl
-  colorLabel="Active Color"
   columns={1}
-  minHeight={330}
+  minHeight={480}
   installation={<Installation name="select" usage="below" />}
   examples={[
     {
       title: "Select",
-      description: "A labelled dropdown with helper text.",
+      description: "A lifted trigger with a logo and a muted line under each option.",
       propNotes: [
         {
-          lead: "Pass",
-          prop: "options",
-          effect:
-            "as `{ label, value }[]` — `icon` and `group` are optional per option.",
-        },
-        {
-          prop: "value",
-          effect:
-            "and `onChange` are yours to hold; use an array when `multiple` is on.",
+          lead: "Give each option a",
+          prop: "leading",
+          effect: "logo and a `description`; the trigger shows the chosen one.",
         },
       ],
-      props: { isGrouped: false },
+      props: { mode: "default" },
+      ground: "stone",
+      align: "top",
       usage: usageDefault,
-      code: extractCode("src/components/custom/blocks/SelectBlock.tsx"),
-    },
-    {
-      title: "Underlined",
-      propNotes: [
-        {
-          lead: "Use",
-          prop: "variant",
-          value: '"underlined"',
-          effect:
-            "to reduce the trigger to a single baseline rule.",
-        },
-      ],
-      props: { isGrouped: false, variant: "underlined" },
-      usage: usageUnderlined,
+      code: selectCode,
     },
     {
       title: "Searchable",
+      description: "A filter box and group headings for long lists.",
       propNotes: [
         {
           lead: "Set",
           prop: "searchable",
-          effect:
-            "to add a sticky filter bar at the top of the dropdown.",
+          effect: "and add a `group` to options to get headings.",
         },
       ],
-      props: { isGrouped: false, isSearchable: true },
+      props: { mode: "searchable" },
+      ground: "stone",
+      align: "top",
       usage: usageSearchable,
     },
     {
-      title: "Multi-select",
+      title: "Multiple",
+      description: "Chips stay on one line; the rest fold into a +N with a hover card.",
       propNotes: [
         {
           lead: "Set",
           prop: "multiple",
-          effect:
-            "and pass an array as `value` — selections render as removable tags in the trigger.",
+          effect: "and hold a `string[]`. Chips that do not fit fold into a `+N`.",
         },
       ],
-      props: { isGrouped: false, isMultiple: true },
+      props: { mode: "multiple" },
+      ground: "stone",
+      align: "top",
       usage: usageMultiple,
+    },
+    {
+      title: "In a card",
+      description: "A gray well for fields that sit inside a card or form.",
+      propNotes: [
+        {
+          lead: "Use",
+          prop: "variant",
+          value: '"well"',
+          effect: "inside a white card.",
+        },
+      ],
+      props: { mode: "card" },
+      ground: "stone",
+      align: "top",
+      usage: usageCard,
+    },
+    {
+      title: "Error and disabled",
+      description: "The error clears once a method is chosen, and the plan field unlocks.",
+      propNotes: [
+        {
+          lead: "Pass",
+          prop: "error",
+          effect: "while a value is missing, and `disabled` to hold a dependent field.",
+        },
+      ],
+      props: { mode: "states" },
+      ground: "stone",
+      align: "top",
+      usage: usageStates,
     },
   ]}
 />
 
 ## About Shadcn Select
 
-**What it is.** `SelectBlock` is a custom dropdown component matching `InputBlock` variants (`default`, `underlined`, etc.), with built-in support for icons, grouped options, sticky search filtering, and removable multi-select tags.
+**What it is.** `SelectBlock` is a custom select that replaces the native `<select>`: one trigger, one popover of rich rows (logo, label, description, check), with optional search, group headings and multi-select chips.
 
-**How it is built.** Driven by React state and positioned dropdown menus with keyboard navigation, outside-click dismissal, and theme-synced active accents.
+**How it is built.** Plain React and Tailwind on theme tokens, with the Web Animations API for motion and the shared `useHoverPill` hook for the sliding highlight. The panel blurs in and its rows arrive one after another; reduced motion shows the end state. The logos in the examples come from the `brand-marks` item.
 
-**When to use it.** Use `SelectBlock` when users pick one or more values from a structured `options` list. For free-text inputs with suggestions, use <DocLink to="input">Input</DocLink>; for a command-style picker, use <DocLink to="command-palette">Command Palette</DocLink>.
+**When to use it.** Use it when a user picks one or more values from a known list. A `size` of `sm` suits toolbars and dense forms. For free text with suggestions, use <DocLink to="input">Input</DocLink>.
 
 ## For AI agents
 
@@ -197,18 +334,18 @@ export default function MultiSelect() {
 
 **When to use**
 
-- Single or multi-select dropdowns with optional icons, option groups, and live search
-- Forms that need `SelectBlock` styling aligned with `InputBlock`
+- A form field that picks one or several values from a list, with logos, descriptions, groups or search.
+- A pill-style picker inside a card, dialog or toolbar.
 
 **When not to use**
 
-- Free-text input with autocomplete hints — use <DocLink to="input">Input</DocLink> (`suggestions`)
-- Full keyboard command menu — use <DocLink to="command-palette">Command Palette</DocLink>
+- Free-text entry with suggestions: use <DocLink to="input">Input</DocLink>.
+- A command-style menu: use <DocLink to="command-palette">Command Palette</DocLink>.
 
 **Agent notes**
 
-- Named export: `import { SelectBlock, type SelectOption } from "@/components/custom/blocks/SelectBlock"`
-- Controlled via `value` and `onChange`; pass `multiple` with a `string[]` value for removable tag chips
+- Named export: `import { SelectBlock, type SelectOption } from "@/components/custom/blocks/SelectBlock"`. `options` is `{ label, value, description?, leading?, group?, disabled? }[]`. Pass a `BrandMark` or any node as `leading`.
+- Controlled with `value` and `onChange`, or uncontrolled with `defaultValue`. Ask the user which skin they need: `default` on a page or `well` inside a card.
 
 </AgentBrief>
 
@@ -226,190 +363,70 @@ export default function MultiSelect() {
     </thead>
     <tbody>
       <tr>
-        <td>
-          <code>options</code>
-        </td>
-        <td>
-          <code>SelectOption[]</code>
-        </td>
-        <td>
-          <strong>Required</strong>
-        </td>
-        <td>
-          An array of objects:{" "}
-          <code>{`{ label: string, value: string, icon?: ReactNode, group?: string }`}</code>
-          .
-        </td>
+        <td><code>options</code></td>
+        <td><code>SelectOption[]</code></td>
+        <td><strong>Required</strong></td>
+        <td><code>{`{ label, value, description?, leading?, group?, disabled? }`}</code>. <code>leading</code> is any node, drawn on a small tile.</td>
       </tr>
       <tr>
-        <td>
-          <code>value</code>
-        </td>
-        <td>
-          <code>string | string[]</code>
-        </td>
-        <td>
-          <code>undefined</code>
-        </td>
-        <td>
-          The currently selected value(s). Use an array if <code>multiple</code>{" "}
-          is true.
-        </td>
+        <td><code>value</code> / <code>defaultValue</code></td>
+        <td><code>string | string[]</code></td>
+        <td><code>undefined</code></td>
+        <td>Controlled or initial value. An array when <code>multiple</code> is set.</td>
       </tr>
       <tr>
-        <td>
-          <code>onChange</code>
-        </td>
-        <td>
-          <code>(val: any) => void</code>
-        </td>
-        <td>
-          <code>undefined</code>
-        </td>
-        <td>
-          Callback function fired when a user selects or removes an option.
-        </td>
+        <td><code>onChange</code></td>
+        <td><code>(value) =&gt; void</code></td>
+        <td><code>undefined</code></td>
+        <td>Gets a <code>string</code>, or a <code>string[]</code> with <code>multiple</code>.</td>
       </tr>
       <tr>
-        <td>
-          <code>multiple</code>
-        </td>
-        <td>
-          <code>boolean</code>
-        </td>
-        <td>
-          <code>false</code>
-        </td>
-        <td>
-          If true, allows selecting multiple options and renders them as
-          removable tags in the input field.
-        </td>
+        <td><code>multiple</code></td>
+        <td><code>boolean</code></td>
+        <td><code>false</code></td>
+        <td>Picks several options and shows them as removable chips.</td>
       </tr>
       <tr>
-        <td>
-          <code>searchable</code>
-        </td>
-        <td>
-          <code>boolean</code>
-        </td>
-        <td>
-          <code>false</code>
-        </td>
-        <td>
-          If true, renders a sticky search bar inside the dropdown menu to
-          filter options by label.
-        </td>
+        <td><code>searchable</code></td>
+        <td><code>boolean</code></td>
+        <td><code>false</code></td>
+        <td>Adds a filter box. Enter picks the first match.</td>
       </tr>
       <tr>
-        <td>
-          <code>inputSize</code>
-        </td>
-        <td>
-          <code>"sm" | "md" | "lg"</code>
-        </td>
-        <td>
-          <code>"md"</code>
-        </td>
-        <td>
-          Uniformly scales the padding, text size, and icon size of the select
-          trigger and dropdown menu.
-        </td>
+        <td><code>variant</code></td>
+        <td><code>"default" | "well"</code></td>
+        <td><code>"default"</code></td>
+        <td>The skin of the trigger and panel.</td>
       </tr>
       <tr>
-        <td>
-          <code>variant</code>
-        </td>
-        <td>
-          <code>"default" | "filled" | "underlined" | "glow"</code>
-        </td>
-        <td>
-          <code>"default"</code>
-        </td>
-        <td>
-          Determines the visual styling of the borders, background, and focus
-          rings.
-        </td>
+        <td><code>size</code></td>
+        <td><code>"sm" | "md" | "lg"</code></td>
+        <td><code>"md"</code></td>
+        <td>Height, text and logo size.</td>
       </tr>
       <tr>
-        <td>
-          <code>color</code>
-        </td>
-        <td>
-          <code>"indigo" | "rose" | "emerald" | "zinc" | string</code>
-        </td>
-        <td>
-          <code>"indigo"</code>
-        </td>
-        <td>
-          Applies the global color theme to the focus ring, glow shadow, hover
-          states, checkmarks, and multi-select tags. Accepts hex codes.
-        </td>
+        <td><code>label</code>, <code>helperText</code>, <code>error</code></td>
+        <td><code>string</code></td>
+        <td><code>undefined</code></td>
+        <td>Text around the field. <code>error</code> replaces the helper text.</td>
       </tr>
       <tr>
-        <td>
-          <code>label</code>
-        </td>
-        <td>
-          <code>string</code>
-        </td>
-        <td>
-          <code>undefined</code>
-        </td>
-        <td>Renders a bold, accessible label directly above the select.</td>
+        <td><code>placeholder</code></td>
+        <td><code>string</code></td>
+        <td><code>"Select an option"</code></td>
+        <td>Shown while nothing is chosen.</td>
       </tr>
       <tr>
-        <td>
-          <code>helperText</code>
-        </td>
-        <td>
-          <code>string</code>
-        </td>
-        <td>
-          <code>undefined</code>
-        </td>
-        <td>Subtle instructional text rendered below the select.</td>
+        <td><code>disabled</code></td>
+        <td><code>boolean</code></td>
+        <td><code>false</code></td>
+        <td>Fades the field and blocks input.</td>
       </tr>
       <tr>
-        <td>
-          <code>error</code>
-        </td>
-        <td>
-          <code>string</code>
-        </td>
-        <td>
-          <code>undefined</code>
-        </td>
-        <td>
-          If provided, turns the select red, adds an alert icon, and replaces
-          the helper text with the error message.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>disabled</code>
-        </td>
-        <td>
-          <code>boolean</code>
-        </td>
-        <td>
-          <code>false</code>
-        </td>
-        <td>Disables interactions and applies a faded, read-only style.</td>
-      </tr>
-      <tr>
-        <td>
-          <code>icon</code>
-        </td>
-        <td>
-          <code>ReactNode</code>
-        </td>
-        <td>
-          <code>undefined</code>
-        </td>
-        <td>
-          An optional React component to render inside the left edge of the
-          trigger button.
-        </td>
+        <td><code>name</code></td>
+        <td><code>string</code></td>
+        <td><code>undefined</code></td>
+        <td>Renders hidden inputs so a native form posts the value.</td>
       </tr>
     </tbody>
   </table>
@@ -417,29 +434,29 @@ export default function MultiSelect() {
 
 ## Works with other components
 
-- Pair `SelectBlock` with <DocLink to="input">Input</DocLink> and <DocLink to="form">Form</DocLink> for consistent field heights and `underlined` variants.
-- Place inside <DocLink to="dialog">Dialog</DocLink> or <DocLink to="drawer">Drawer</DocLink> filter panels.
-- Use <DocLink to="apple-select">Apple Select</DocLink> when you want a macOS-inspired wheel/pill selector aesthetic.
+- Pair it with <DocLink to="input">Input</DocLink> and <DocLink to="form">Form</DocLink> so fields share heights; use `variant="well"` inside a form card.
+- Place it inside <DocLink to="dialog">Dialog</DocLink> filter panels.
+- Use <DocLink to="vertical-tabs">Tabs</DocLink> when the choices swap a panel instead of setting a value.
 
-## How do I build a multi-select dropdown with tags in React?
+## How do I add logos to the options?
 
-Set `multiple` on `SelectBlock`, pass an array to `value` and handle the array in `onChange`. Selected options render as removable tags inside the input. Without `multiple`, `value` is a single string and picking another option replaces it.
+Pass any node as `leading` on an option, such as `<BrandMark name="visa" />` from `@/components/custom/ui/brand-marks` or your own `<img>`. It is drawn on a small tile in the trigger, the rows and the chips.
 
-## How do I add a search box to the dropdown?
+## How do I select several values?
 
-Set `searchable` to `true`. A sticky search bar appears at the top of the menu and filters the `options` by their `label`. It is off by default, so short lists stay uncluttered. It works with both single and multiple selection.
+Set `multiple`, hold a `string[]` and handle it in `onChange`. Chosen options appear as chips on one line, each with a remove button. Chips that do not fit fold into a `+N` whose hover card lists them. The panel stays open until you close it.
 
-## How do I group options under headings?
+## How does keyboard use work?
 
-Give each item in `options` a `group` string next to its `label` and `value`. Options that share the same `group` are listed together. You can also pass an `icon` node on each option, such as a `lucide-react` icon.
+The trigger opens with Enter, Space or the arrow keys. Arrows, Home and End move between rows, typing jumps to a match, Enter or Space picks, and Escape closes and returns focus to the trigger.
 
-## How do I show a validation error on SelectBlock?
+## Which way does the menu open?
 
-Pass a string to `error`. The select turns red, adds an alert icon and replaces `helperText` with your message. Use `label` for the text above the field. `disabled` makes the control read-only with a faded style.
+It opens below the field and flips above when there is no room, measuring the nearest clipping ancestor such as a dialog, not only the viewport.
 
-## How is SelectBlock different from the Apple Select?
+## What replaced `color` and the old variants?
 
-`SelectBlock` is a form field that mirrors the `InputBlock` variants (`default`, `filled`, `underlined`, `glow`) and adds search, groups and multi-select. Use <DocLink to="apple-select">Apple Select</DocLink> when you want a macOS-inspired wheel or pill selector instead of a standard field.
+The select reads your theme tokens, so `color` is gone. `variant` is now `default` or `well`, and `inputSize` is `size`.
 
 <DocsJsonLd slug="select" />
 <FaqJsonLd slug="select" />

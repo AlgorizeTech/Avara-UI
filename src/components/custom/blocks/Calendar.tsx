@@ -22,7 +22,7 @@ import * as React from "react";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { DayButton, DayPicker, getDefaultClassNames } from "react-day-picker";
 
-import { accentTokens, resolveAccent } from "@/lib/accent";
+import { accentTokens } from "@/lib/accent";
 import { useHoverPill } from "@/lib/animate";
 import { cn } from "@/lib/utils";
 import { Button } from "../ui/button";
@@ -2372,7 +2372,6 @@ export default function CalendarDashboard({
   const titleId = React.useId();
 
   // Default leaves `--primary` alone, so the accents follow the theme.
-  const accent = resolveAccent(color);
   const customVars = accentTokens(color) as React.CSSProperties;
 
   const [currentDate, setCurrentDate] = useState(new Date());
@@ -3368,9 +3367,8 @@ export default function CalendarDashboard({
                         options={NOTE_TYPE_OPTIONS}
                         value={noteType}
                         onChange={setNoteType}
-                        color={accent ?? "zinc"}
-                        variant={isLiquidGlass ? "liquid-glass" : isGlass ? "glass" : "filled"}
-                        inputSize="sm"
+                        variant="well"
+                        size="sm"
                       />
                     </div>
                     <div>
@@ -3400,9 +3398,8 @@ export default function CalendarDashboard({
                       options={EVENT_TYPE_OPTIONS}
                       value={eventType}
                       onChange={setEventType}
-                      color={accent ?? "zinc"}
-                      variant={isLiquidGlass ? "liquid-glass" : isGlass ? "glass" : "filled"}
-                      inputSize="sm"
+                      variant="well"
+                      size="sm"
                     />
                   </div>
                   <div>
@@ -3412,9 +3409,8 @@ export default function CalendarDashboard({
                       options={EVENT_PLATFORM_OPTIONS}
                       value={eventPlatform}
                       onChange={setEventPlatform}
-                      color={accent ?? "zinc"}
-                      variant={isLiquidGlass ? "liquid-glass" : isGlass ? "glass" : "filled"}
-                      inputSize="sm"
+                      variant="well"
+                      size="sm"
                     />
                   </div>
                 </div>

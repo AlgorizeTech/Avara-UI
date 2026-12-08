@@ -1,430 +1,386 @@
 "use client";
 
 import * as React from "react";
-import { Check } from "lucide-react";
+import { prefersReducedMotion, useHoverPill } from "@/lib/animate";
 import { cn } from "@/lib/utils";
+import { CheckIcon } from "@/components/custom/ui/animated-icons";
+import { BrandMark, type BrandMarkName } from "@/components/custom/ui/brand-marks";
 
-export type RadioButtonVariant =
-  | "default"
-  | "delivery-and-payment"
-  | "subscription-plans"
-  | "controlled"
-  | "custom-indicator"
-  | "disabled-group"
-  | "grid"
-  | "icon-cards"
-  | "no-indicator"
-  | "with-icons"
-  | "with-ripple";
+export type RadioButtonLayout = "list" | "grid" | "inline";
 
 export interface RadioButtonOption {
   value: string;
   label: string;
+  /** A second line under the label. Not shown in the `inline` layout. */
   description?: string;
+  /** The value on the right, such as a price. Not shown in the `inline` layout. */
   meta?: string;
-  /** Optional unit/period shown beside `meta` in `icon-cards` (e.g. `"per month"`). */
-  metaSuffix?: string;
+  /** A small unit under `meta`, such as "per month". */
+  metaNote?: string;
+  /** A highlight chip beside the label, such as "Save 20%". */
   badge?: string;
-  icon?: React.ReactNode;
+  /** A built-in mark name (`"visa"`, `"react"`, …) or any element, such as your own logo. */
+  logo?: BrandMarkName | React.ReactNode;
   disabled?: boolean;
 }
 
 export interface RadioButtonGroupProps {
-  /** Visual layout/style variant. Default `"default"`. */
-  variant?: RadioButtonVariant;
-  /** Optional group label rendered above the options. */
+  /** `list` stacks rows in a tray, `grid` lays out tiles, `inline` is a compact switch. Default `list`. */
+  layout?: RadioButtonLayout;
+  /** Tiles per row on wider screens in the `grid` layout. Default 3. */
+  columns?: 2 | 3;
+  /** A heading above the options. Also names the group for assistive tech. */
   label?: string;
-  /** Optional helper text rendered beneath the label. */
+  /** Helper text under the heading. */
   description?: string;
-  /** Options to render. */
   options: RadioButtonOption[];
   /** Controlled selected value. */
   value?: string;
-  /** Initial selected value for uncontrolled usage. */
+  /** Initial value when uncontrolled. Falls back to the first enabled option. */
   defaultValue?: string;
-  /** Called when the selected option changes. */
   onValueChange?: (value: string) => void;
-  /** Disable all options in the group. */
+  /** Disables every option. */
   disabled?: boolean;
-  /** Show press ripple feedback on click. Default `true`. */
-  ripple?: boolean;
-  /** Show selection indicator (`"dot"` | `"check"` | `"none"`). Overrides variant default. */
-  indicator?: "dot" | "check" | "none";
-  /** Accessible name when no visible `label` is passed. */
+  /** Accessible name when there is no visible `label`. */
   ariaLabel?: string;
   className?: string;
 }
 
-interface Ripple {
-  id: number;
-  x: number;
-  y: number;
-  size: number;
+const SOFT = "ease-[cubic-bezier(0.22,1,0.36,1)]";
+
+/** One lookup per layout: the tray, the sliding shape, the hover shape and each option. */
+const LAYOUTS = {
+  list: {
+    track:
+      "flex flex-col gap-0.5 rounded-[1.75rem] bg-card p-1.5 ring-1 ring-[#F7F7F6] dark:ring-border/60 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]",
+    pill: "z-0 rounded-[1.25rem] bg-[#F7F7F6] dark:bg-background/50",
+    hover: "rounded-[1.25rem] bg-foreground/[0.06]",
+    option: "w-full gap-3 rounded-[1.25rem] px-2.5 py-2.5 sm:px-3.5 sm:py-3",
+  },
+  grid: {
+    track: "grid gap-2.5 sm:gap-3",
+    pill: "z-20 rounded-[1.25rem] bg-primary/[0.04] ring-2 ring-primary/35",
+    hover: "",
+    option:
+      "flex-col items-stretch gap-3 rounded-[1.25rem] bg-card p-3 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] hover:bg-muted/50 sm:p-4",
+  },
+  inline: {
+    track:
+      "inline-flex max-w-full rounded-full bg-[#F7F7F6] p-1 dark:bg-background/50 [overflow-x:auto] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+    pill: "z-0 rounded-full bg-card shadow-[0_1px_2px_rgba(0,0,0,0.06),0_6px_14px_-6px_rgba(0,0,0,0.16)]",
+    hover: "rounded-full bg-foreground/[0.06]",
+    option: "shrink-0 gap-2 rounded-full px-3 py-1.5 sm:px-3.5 sm:py-2",
+  },
+} satisfies Record<RadioButtonLayout, Record<string, string>>;
+
+const GRID_COLUMNS = {
+  2: "grid-cols-1 min-[420px]:grid-cols-2",
+  3: "grid-cols-2 sm:grid-cols-3",
+} as const;
+
+const useIsoLayoutEffect = typeof window !== "undefined" ? React.useLayoutEffect : React.useEffect;
+
+type Box = { x: number; y: number; w: number; h: number };
+
+/** Entrance keyframes by `data-arrive` kind. Every one clears its blur when it ends. */
+const ARRIVE: Record<string, [Keyframe, Keyframe]> = {
+  y: [
+    { opacity: 0, transform: "translateY(14px)", filter: "blur(10px)" },
+    { opacity: 1, transform: "translateY(0)", filter: "blur(0px)" },
+  ],
+  x: [
+    { opacity: 0, transform: "translateX(-14px)", filter: "blur(10px)" },
+    { opacity: 1, transform: "translateX(0)", filter: "blur(0px)" },
+  ],
+  pop: [
+    { opacity: 0, transform: "scale(0.5)", filter: "blur(6px)" },
+    { opacity: 1, transform: "scale(1)", filter: "blur(0px)" },
+  ],
+  fade: [{ opacity: 0 }, { opacity: 1 }],
+};
+
+function Logo({ logo, className }: { logo: RadioButtonOption["logo"]; className?: string }) {
+  if (typeof logo === "string") return <BrandMark name={logo as BrandMarkName} className={className} />;
+  return <>{logo}</>;
 }
 
-export const RadioButtonGroup = React.forwardRef<
-  HTMLDivElement,
-  RadioButtonGroupProps
->(function RadioButtonGroup(
-  {
-    variant = "default",
-    label,
-    description,
-    options,
-    value,
-    defaultValue,
-    onValueChange,
-    disabled = false,
-    ripple,
-    indicator,
-    ariaLabel,
-    className,
-  },
+function Indicator({ checked }: { checked: boolean }) {
+  return (
+    <span
+      aria-hidden
+      className={cn(
+        "grid size-5 shrink-0 place-items-center rounded-full transition-[background-color,box-shadow] duration-500",
+        SOFT,
+        checked
+          ? "bg-primary text-primary-foreground shadow-[0_2px_6px_-2px_color-mix(in_oklab,var(--primary)_55%,transparent)]"
+          : "bg-[#EFEFED] shadow-[inset_0_1px_2px_rgba(0,0,0,0.12)] dark:bg-background/70",
+      )}
+    >
+      <span
+        className={cn(
+          "grid place-items-center transition-[opacity,scale,filter] duration-500",
+          SOFT,
+          checked ? "scale-100 opacity-100 [filter:none]" : "scale-50 opacity-0 [filter:blur(3px)]",
+        )}
+      >
+        <CheckIcon key={checked ? "on" : "off"} animateOnMount={checked} strokeWidth={3} className="size-3" />
+      </span>
+    </span>
+  );
+}
+
+function Mark({ logo, chip }: { logo: RadioButtonOption["logo"]; chip: boolean }) {
+  if (!logo) return null;
+  if (!chip) return <Logo logo={logo} className="size-4 shrink-0" />;
+  return (
+    <span
+      data-arrive="x"
+      className="grid size-9 shrink-0 place-items-center rounded-xl bg-white shadow-[0_1px_2px_rgba(0,0,0,0.06),0_4px_10px_-6px_rgba(0,0,0,0.18)] sm:size-10"
+    >
+      <Logo logo={logo} className="size-5 sm:size-6" />
+    </span>
+  );
+}
+
+function Badge({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-medium text-primary sm:text-[11px]">
+      {children}
+    </span>
+  );
+}
+
+function OptionBody({ layout, option, checked }: { layout: RadioButtonLayout; option: RadioButtonOption; checked: boolean }) {
+  if (layout === "inline") {
+    return (
+      <>
+        <Mark logo={option.logo} chip={false} />
+        <span className="whitespace-nowrap text-[13px] font-medium sm:text-sm">{option.label}</span>
+      </>
+    );
+  }
+
+  const text = (
+    <span className="min-w-0 flex-1">
+      <span data-arrive="x" className="flex flex-wrap items-center gap-x-2 gap-y-1">
+        <span className="text-[13px] font-medium text-foreground sm:text-sm">{option.label}</span>
+        {option.badge ? <Badge>{option.badge}</Badge> : null}
+      </span>
+      {option.description ? (
+        <span data-arrive="x" className="mt-0.5 block text-[11px] leading-snug text-muted-foreground sm:text-xs">
+          {option.description}
+        </span>
+      ) : null}
+    </span>
+  );
+  const meta = option.meta ? (
+    <span data-arrive="x" className="shrink-0 text-right">
+      <span className="block text-[13px] font-medium tabular-nums text-foreground sm:text-sm">{option.meta}</span>
+      {option.metaNote ? <span className="block text-[11px] text-muted-foreground sm:text-xs">{option.metaNote}</span> : null}
+    </span>
+  ) : null;
+  const indicator = (
+    <span data-arrive="x" className="shrink-0">
+      <Indicator checked={checked} />
+    </span>
+  );
+
+  if (layout === "grid") {
+    return (
+      <>
+        <span className="flex items-start justify-between">
+          {option.logo ? <Mark logo={option.logo} chip /> : <span />}
+          {indicator}
+        </span>
+        <span className="flex flex-col gap-1">
+          {text}
+          {meta ? <span className="mt-1 text-left">{meta}</span> : null}
+        </span>
+      </>
+    );
+  }
+
+  return (
+    <>
+      <Mark logo={option.logo} chip />
+      {text}
+      {meta}
+      {indicator}
+    </>
+  );
+}
+
+export const RadioButtonGroup = React.forwardRef<HTMLDivElement, RadioButtonGroupProps>(function RadioButtonGroup(
+  { layout = "list", columns = 3, label, description, options, value, defaultValue, onValueChange, disabled = false, ariaLabel, className },
   ref,
 ) {
+  const L = LAYOUTS[layout];
+  const labelId = React.useId();
+  const firstEnabled = options.find((o) => !o.disabled)?.value;
   const isControlled = value !== undefined;
-  const [internal, setInternal] = React.useState<string>(
-    defaultValue ?? options.find((o) => !o.disabled)?.value ?? "",
-  );
+  const [internal, setInternal] = React.useState(defaultValue ?? firstEnabled ?? "");
   const selected = isControlled ? value : internal;
 
-  const [ripples, setRipples] = React.useState<Record<string, Ripple[]>>({});
-  const nextId = React.useRef(0);
-  const itemRefs = React.useRef<(HTMLButtonElement | null)[]>([]);
+  const rootRef = React.useRef<HTMLDivElement | null>(null);
+  const trackRef = React.useRef<HTMLDivElement | null>(null);
+  const itemRefs = React.useRef<Record<string, HTMLButtonElement | null>>({});
+  const hover = useHoverPill<HTMLDivElement>();
+  const [box, setBox] = React.useState<Box | null>(null);
+  const [settled, setSettled] = React.useState(false);
 
-  const hasRipple =
-    ripple ?? (variant === "subscription-plans" || variant === "with-ripple");
+  const setRoot = (node: HTMLDivElement | null) => {
+    rootRef.current = node;
+    if (typeof ref === "function") ref(node);
+    else if (ref) ref.current = node;
+  };
 
-  const select = (opt: RadioButtonOption, e?: React.MouseEvent<HTMLButtonElement>) => {
-    if (disabled || opt.disabled) return;
-    if (hasRipple && e && e.detail > 0) {
-      const rect = e.currentTarget.getBoundingClientRect();
-      const size = Math.max(rect.width, rect.height) * 1.4;
-      const x = e.clientX - rect.left - size / 2;
-      const y = e.clientY - rect.top - size / 2;
-      const id = ++nextId.current;
-      setRipples((prev) => ({
-        ...prev,
-        [opt.value]: [...(prev[opt.value] ?? []), { id, x, y, size }],
-      }));
-      window.setTimeout(() => {
-        setRipples((prev) => ({
-          ...prev,
-          [opt.value]: (prev[opt.value] ?? []).filter((r) => r.id !== id),
-        }));
-      }, 520);
-    }
+  const choose = (opt: RadioButtonOption) => {
+    if (disabled || opt.disabled || opt.value === selected) return;
     if (!isControlled) setInternal(opt.value);
     onValueChange?.(opt.value);
   };
 
-  const onKeyDown = (e: React.KeyboardEvent, idx: number) => {
-    const keys = ["ArrowDown", "ArrowRight", "ArrowUp", "ArrowLeft"];
-    if (!keys.includes(e.key)) return;
+  const onKeyDown = (e: React.KeyboardEvent, index: number) => {
+    const forward = e.key === "ArrowDown" || e.key === "ArrowRight";
+    const back = e.key === "ArrowUp" || e.key === "ArrowLeft";
+    if (!forward && !back && e.key !== "Home" && e.key !== "End") return;
     e.preventDefault();
-    const step = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : -1;
-    const len = options.length;
-    for (let offset = 1; offset <= len; offset++) {
-      const nextIdx = (idx + step * offset + len) % len;
-      const candidate = options[nextIdx];
-      if (candidate && !candidate.disabled && !disabled) {
-        if (!isControlled) setInternal(candidate.value);
-        onValueChange?.(candidate.value);
-        itemRefs.current[nextIdx]?.focus();
+    const step = forward ? 1 : -1;
+    const start = e.key === "Home" ? -1 : e.key === "End" ? options.length : index;
+    const dir = e.key === "Home" ? 1 : e.key === "End" ? -1 : step;
+    for (let i = 1; i <= options.length; i++) {
+      const next = options[(((start + dir * i) % options.length) + options.length) % options.length];
+      if (next && !next.disabled) {
+        choose(next);
+        itemRefs.current[next.value]?.focus();
         break;
       }
     }
   };
 
-  const resolvedIndicator: "dot" | "check" | "none" =
-    indicator ??
-    (variant === "with-icons" || variant === "no-indicator"
-      ? "none"
-      : variant === "subscription-plans" ||
-          variant === "custom-indicator" ||
-          variant === "icon-cards"
-        ? "check"
-        : "dot");
+  // The selection shape follows the chosen option's box, so it slides instead of swapping.
+  const measure = React.useCallback(() => {
+    const el = itemRefs.current[selected];
+    const next = el ? { x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight } : null;
+    // Keep the same object when nothing moved, so an inline `options` literal cannot loop.
+    setBox((prev) => (prev && next && prev.x === next.x && prev.y === next.y && prev.w === next.w && prev.h === next.h ? prev : next));
+  }, [selected]);
 
-  const isGrid3 =
-    variant === "grid" ||
-    variant === "custom-indicator" ||
-    variant === "with-ripple";
-  const isGrid2 = variant === "with-icons";
+  useIsoLayoutEffect(() => {
+    measure();
+    const frame = requestAnimationFrame(() => setSettled(true));
+    return () => cancelAnimationFrame(frame);
+  }, [measure, options, layout, columns]);
 
-  const containerWidth =
-    variant === "icon-cards"
-      ? "w-[min(540px,100%)]"
-      : isGrid3 || isGrid2
-        ? "w-[min(620px,100%)]"
-        : variant === "subscription-plans"
-          ? "w-[min(420px,100%)]"
-          : "w-[min(390px,100%)]";
+  React.useEffect(() => {
+    const track = trackRef.current;
+    if (!track || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(track);
+    Object.values(itemRefs.current).forEach((el) => el && observer.observe(el));
+    return () => observer.disconnect();
+  }, [measure, options, layout]);
+
+  // First load: the heading, then each row top to bottom, its cells left to right.
+  useIsoLayoutEffect(() => {
+    const root = rootRef.current;
+    if (!root || prefersReducedMotion() || typeof root.animate !== "function") return;
+    const running: Animation[] = [];
+    const play = (el: Element, delay: number) => {
+      const kind = (el as HTMLElement).dataset.arrive ?? "y";
+      const frames = ARRIVE[kind] ?? ARRIVE.y;
+      running.push(
+        el.animate(frames, {
+          duration: 450,
+          delay,
+          easing: "cubic-bezier(0.215, 0.61, 0.355, 1)",
+          fill: "backwards",
+        }),
+      );
+    };
+    root.querySelectorAll(":scope > [data-arrive]").forEach((el, i) => play(el, i * 55));
+    root.querySelectorAll("[data-row]").forEach((row, r) => {
+      const start = 120 + r * 60;
+      const own = (row as HTMLElement).dataset.arrive;
+      if (own) play(row, start);
+      row.querySelectorAll("[data-arrive]").forEach((cell, c) => play(cell, start + c * 55));
+    });
+    root.querySelectorAll("[data-pill-shape]").forEach((el) => play(el, 120));
+    return () => running.forEach((a) => a.cancel());
+  }, []);
+
+  const showHover = layout !== "grid";
+  const tabStop = options.some((o) => o.value === selected && !o.disabled) ? selected : firstEnabled;
 
   return (
-    <div ref={ref} className={cn("mx-auto", containerWidth, className)}>
-      <style>{`
-        @keyframes avara-radio-ripple {
-          from { transform: scale(0); opacity: 0.35; }
-          to { transform: scale(1); opacity: 0; }
-        }
-        @keyframes avara-radio-pop {
-          from { transform: scale(0); opacity: 0; }
-          to { transform: scale(1); opacity: 1; }
-        }
-        .avara-radio-ripple { animation: avara-radio-ripple 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-        .avara-radio-pop { animation: avara-radio-pop 0.22s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
-        @media (prefers-reduced-motion: reduce) {
-          .avara-radio-ripple { display: none; }
-          .avara-radio-pop { animation: none; }
-        }
-      `}</style>
-      {(label || description) && (
-        <div className="mb-3 space-y-0.5">
-          {label && (
-            <p className="text-sm font-semibold tracking-tight text-foreground">
+    <div ref={setRoot} className={cn("w-full", layout === "inline" && "w-fit max-w-full", className)}>
+      {label || description ? (
+        <div data-arrive="y" className="mb-3 px-1 sm:mb-4">
+          {label ? (
+            <p id={labelId} className="text-[13px] font-medium text-foreground sm:text-sm">
               {label}
             </p>
-          )}
-          {description && (
-            <p className="text-xs text-muted-foreground">{description}</p>
-          )}
+          ) : null}
+          {description ? <p className="mt-0.5 text-[11px] text-muted-foreground sm:text-xs">{description}</p> : null}
         </div>
-      )}
-
+      ) : null}
       <div
+        {...(showHover ? hover.containerProps : null)}
+        ref={trackRef}
         role="radiogroup"
-        aria-label={label ?? ariaLabel ?? "Options"}
+        aria-labelledby={label ? labelId : undefined}
+        aria-label={label ? undefined : (ariaLabel ?? "Options")}
         aria-disabled={disabled || undefined}
-        className={cn(
-          "grid gap-2.5",
-          isGrid3 && "grid-cols-1 sm:grid-cols-3",
-          isGrid2 && "grid-cols-1 sm:grid-cols-2",
-          !isGrid3 && !isGrid2 && "grid-cols-1",
-        )}
+        className={cn("relative", L.track, layout === "grid" && GRID_COLUMNS[columns], disabled && "opacity-60")}
       >
-        {options.map((opt, idx) => {
-          const isSelected = selected === opt.value;
-          const isDisabled = disabled || !!opt.disabled;
-          const isInverted = variant === "subscription-plans";
-          const isIconRow = variant === "with-icons";
-          const isIconBox = variant === "icon-cards";
-
+        {showHover ? (
+          <span ref={hover.pillRef} aria-hidden className={cn("pointer-events-none absolute left-0 top-0 opacity-0", L.hover)} />
+        ) : null}
+        <span
+          aria-hidden
+          data-pill-shape=""
+          style={{
+            transform: box ? `translate(${box.x}px, ${box.y}px)` : undefined,
+            width: box?.w,
+            height: box?.h,
+          }}
+          className={cn(
+            "pointer-events-none absolute left-0 top-0 transition-[transform,width,height,opacity] motion-reduce:transition-none",
+            SOFT,
+            settled ? "duration-700" : "duration-0",
+            box ? "opacity-100" : "opacity-0",
+            L.pill,
+          )}
+        />
+        {options.map((option, index) => {
+          const checked = option.value === selected;
+          const off = disabled || option.disabled;
           return (
             <button
-              key={opt.value}
-              ref={(el) => {
-                itemRefs.current[idx] = el;
+              key={option.value}
+              ref={(node) => {
+                itemRefs.current[option.value] = node;
               }}
               type="button"
               role="radio"
-              aria-checked={isSelected}
-              aria-disabled={isDisabled || undefined}
-              disabled={isDisabled}
-              data-selected={isSelected ? "true" : "false"}
-              tabIndex={isSelected || (idx === 0 && !selected) ? 0 : -1}
-              onClick={(e) => select(opt, e)}
-              onKeyDown={(e) => onKeyDown(e, idx)}
+              aria-checked={checked}
+              aria-disabled={off || undefined}
+              tabIndex={option.value === tabStop ? 0 : -1}
+              data-row=""
+              data-arrive={layout === "inline" ? "pop" : undefined}
+              data-pill={off || layout === "grid" ? undefined : ""}
+              onClick={() => choose(option)}
+              onKeyDown={(e) => onKeyDown(e, index)}
               className={cn(
-                "group relative flex w-full cursor-pointer overflow-hidden rounded-2xl border text-left outline-none transition-all duration-150 select-none",
-                "focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-                isDisabled && "pointer-events-none cursor-not-allowed opacity-50",
-                isIconRow
-                  ? "flex-row items-center gap-3.5 p-4"
-                  : isInverted
-                    ? "flex-row items-center gap-3.5 p-4"
-                    : isIconBox
-                      ? "flex-col items-start gap-2.5 p-4"
-                      : "flex-col justify-between p-4",
-                isInverted
-                  ? isSelected
-                    ? "border-transparent bg-foreground text-background shadow-sm"
-                    : "border-border bg-card text-foreground hover:border-foreground/25"
-                  : isIconBox
-                    ? isSelected
-                      ? "border-primary bg-muted/45 text-foreground ring-2 ring-primary/30 dark:bg-zinc-900"
-                      : "border-border bg-muted/45 text-foreground hover:border-foreground/25 dark:bg-zinc-900/70"
-                    : isSelected
-                      ? "border-primary bg-card text-foreground ring-1 ring-primary/40"
-                      : "border-border bg-card text-foreground hover:border-foreground/25",
+                "relative z-10 flex items-center text-left outline-none transition-[color,background-color,scale,opacity] duration-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring/60 active:scale-[0.98] motion-reduce:transition-none",
+                SOFT,
+                L.option,
+                layout === "inline" && (checked ? "text-foreground" : "text-muted-foreground hover:text-foreground"),
+                option.disabled && !disabled && "opacity-55",
+                off ? "cursor-not-allowed active:scale-100" : "cursor-pointer",
               )}
             >
-              {/* Press ripple (only when ripple is enabled) */}
-              {hasRipple &&
-                (ripples[opt.value] ?? []).map((r) => (
-                  <span
-                    key={r.id}
-                    aria-hidden
-                    style={{
-                      left: r.x,
-                      top: r.y,
-                      width: r.size,
-                      height: r.size,
-                    }}
-                    className={cn(
-                      "avara-radio-ripple pointer-events-none absolute rounded-full",
-                      isInverted && isSelected
-                        ? "bg-background/25"
-                        : "bg-primary/20",
-                    )}
-                  />
-                ))}
-
-              {/* Leading icon for with-icons (not icon-cards, which renders icon inline in header row) */}
-              {opt.icon && !isIconBox && (
-                <span
-                  className={cn(
-                    "relative z-10 grid shrink-0 place-items-center transition-colors size-9 rounded-lg",
-                    isSelected
-                      ? "bg-primary/10 text-primary"
-                      : "bg-muted/70 text-muted-foreground group-hover:text-foreground",
-                  )}
-                >
-                  {opt.icon}
-                </span>
-              )}
-
-              {/* Content */}
-              {isIconBox ? (
-                <div className="relative z-10 w-full pr-7">
-                  <div className="flex flex-wrap items-center gap-2.5">
-                    {opt.icon && (
-                      <span className="grid size-8 shrink-0 place-items-center rounded-lg border border-border/70 bg-background text-foreground shadow-xs">
-                        {opt.icon}
-                      </span>
-                    )}
-                    <span className="text-sm font-semibold tracking-tight">
-                      {opt.label}
-                    </span>
-                    {opt.badge && (
-                      <span className="inline-flex items-center rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-medium leading-none text-emerald-700 dark:text-emerald-300">
-                        {opt.badge}
-                      </span>
-                    )}
-                  </div>
-                  {opt.meta && (
-                    <div className="mt-2.5 flex items-baseline gap-1.5">
-                      <span className="text-2xl font-bold tracking-tight tabular-nums">
-                        {opt.meta}
-                      </span>
-                      {opt.metaSuffix && (
-                        <span className="text-sm text-muted-foreground">
-                          {opt.metaSuffix}
-                        </span>
-                      )}
-                    </div>
-                  )}
-                  {opt.description && (
-                    <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
-                      {opt.description}
-                    </p>
-                  )}
-                </div>
-              ) : (
-                <div
-                  className={cn(
-                    "relative z-10 min-w-0 flex-1",
-                    resolvedIndicator !== "none" &&
-                      !isIconRow &&
-                      !isInverted &&
-                      "pr-7",
-                  )}
-                >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-sm font-semibold tracking-tight">
-                      {opt.label}
-                    </span>
-                    {opt.badge && (
-                      <span
-                        className={cn(
-                          "inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-medium leading-none",
-                          isInverted && isSelected
-                            ? "bg-background/20 text-background"
-                            : "bg-primary/12 text-primary",
-                        )}
-                      >
-                        {opt.badge}
-                      </span>
-                    )}
-                  </div>
-
-                  {opt.meta && !isGrid3 && (
-                    <span
-                      className={cn(
-                        "text-xs font-medium tabular-nums",
-                        isInverted && isSelected
-                          ? "text-background/80"
-                          : "text-muted-foreground",
-                      )}
-                    >
-                      {opt.meta}
-                    </span>
-                  )}
-                </div>
-
-                {opt.description && (
-                  <p
-                    className={cn(
-                      "mt-1 text-xs leading-relaxed",
-                      isInverted && isSelected
-                        ? "text-background/75"
-                        : "text-muted-foreground",
-                    )}
-                  >
-                    {opt.description}
-                  </p>
-                )}
-
-                {opt.meta && isGrid3 && (
-                  <p
-                    className={cn(
-                      "mt-2 text-xs font-semibold tabular-nums",
-                      isSelected ? "text-primary" : "text-foreground/80",
-                    )}
-                  >
-                    {opt.meta}
-                  </p>
-                )}
-              </div>
-              )}
-
-              {/* Selection Indicator */}
-              {resolvedIndicator !== "none" && (!isIconBox || isSelected) && (
-                <span
-                  aria-hidden
-                  className={cn(
-                    "relative z-10 grid shrink-0 place-items-center transition-all duration-150",
-                    isInverted
-                      ? "ml-3 size-5 rounded-full border self-center"
-                      : isIconBox
-                        ? "absolute right-3.5 top-3.5 size-5 rounded-full border"
-                        : "absolute right-3.5 top-3.5 size-4 rounded-full border",
-                    isInverted
-                      ? isSelected
-                        ? "border-background bg-background text-foreground"
-                        : "border-border bg-transparent text-transparent"
-                      : isSelected
-                        ? "border-primary bg-primary text-primary-foreground"
-                        : "border-foreground/25 bg-transparent text-transparent group-hover:border-foreground/45",
-                  )}
-                >
-                  {isSelected &&
-                    (resolvedIndicator === "check" ? (
-                      <span
-                        key="check"
-                        className="avara-radio-pop grid place-items-center"
-                      >
-                        <Check className="size-3 stroke-[3]" />
-                      </span>
-                    ) : (
-                      <span
-                        key="dot"
-                        className="avara-radio-pop size-1.5 rounded-full bg-primary-foreground"
-                      />
-                    ))}
-                </span>
-              )}
+              <OptionBody layout={layout} option={option} checked={checked} />
             </button>
           );
         })}

@@ -20,14 +20,11 @@ import {
   CreditCardIcon as CreditCard,
   DownloadIcon as Download,
   ForwardIcon as Forward,
-  MapPinIcon as MapPin,
-  MessageCircleIcon as MessageCircle,
   MoreHorizontalIcon as MoreHorizontal,
   PlaneIcon as Plane,
   SettingsIcon as Settings,
   ShoppingBasketIcon as ShoppingBasket,
   UploadIcon as Upload,
-  UserPlusIcon as UserPlus,
 } from "@/components/custom/ui/animated-icons";
 
 /** Layouts whose outer surface is white and shadowed sit on the stone stage (DESIGN.md). */
@@ -39,7 +36,6 @@ const STAGE_MAX_WIDTH: Partial<Record<string, string>> = {
   "blog-grid": "",
   "article-cards": "max-w-6xl",
   "article-teaser": "max-w-6xl",
-  profile: "",
   ticket: "",
   "project-showcase": "",
 };
@@ -131,7 +127,6 @@ export default function CardDemo({
     | "stats"
     | "ecommerce"
     | "blog-grid"
-    | "profile"
     | "ticket"
     | "shop"
     | "project-showcase"
@@ -371,7 +366,6 @@ export default function CardDemo({
 
       {layout === "blog-grid" && <BlogGridCards interactive={interactive} />}
 
-      {layout === "profile" && <ProfileCards />}
 
       {layout === "ticket" && <BoardingPassCard />}
 
@@ -615,106 +609,6 @@ function BlogGridCards({ interactive }: { interactive: boolean }) {
           </CardFooter>
         </Card>
       ))}
-    </div>
-  );
-}
-
-/* ========================================================================== */
-/*  Profile — one full member card beside the rest of the team                 */
-/* ========================================================================== */
-
-function ProfileCards() {
-  const [following, setFollowing] = useState(false);
-
-  return (
-    <div className="w-full max-w-md">
-      <Card variant="bordered" className="overflow-hidden rounded-3xl">
-        <div className="h-24 bg-primary/10 bg-[radial-gradient(circle_at_1px_1px,var(--primary)_1px,transparent_0)] [background-size:12px_12px] opacity-40" />
-
-        <CardHeader className="gap-3 px-6 pb-0 pt-0">
-          <div className="-mt-11 flex items-end justify-between gap-3">
-            <div className="relative">
-              <span className="grid size-20 place-items-center rounded-full bg-primary/15 text-xl font-semibold text-primary ring-4 ring-card">
-                AK
-              </span>
-              <span className="absolute bottom-1 right-1 size-3.5 rounded-full bg-primary ring-2 ring-card" />
-            </div>
-            <span className="mb-1 rounded-full border border-primary/30 bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary">
-              Open to projects
-            </span>
-          </div>
-          <div className="space-y-1">
-            <CardTitle className="text-xl">Ayesha Karim</CardTitle>
-            <CardDescription className="flex items-center gap-1.5">
-              Design engineer at Northwind
-              <span className="text-muted-foreground/40">|</span>
-              <MapPin className="size-3.5" /> Dhaka
-            </CardDescription>
-          </div>
-        </CardHeader>
-
-        <CardContent className="space-y-5 px-6 pb-0 pt-4">
-          <p className="text-sm leading-relaxed text-muted-foreground">
-            Builds the component library three product teams ship on. Currently
-            rewriting the motion primitives.
-          </p>
-          <div className="flex flex-wrap gap-2">
-            {["Design systems", "React", "Motion", "Accessibility"].map(
-              (tag) => (
-                <span
-                  key={tag}
-                  className="rounded-full border border-primary/20 px-3 py-1 text-xs text-muted-foreground hover:border-primary/50 hover:text-primary transition-colors"
-                >
-                  {tag}
-                </span>
-              ),
-            )}
-          </div>
-          <div className="grid grid-cols-3 divide-x divide-primary/20 rounded-2xl border border-primary/20 bg-primary/[0.008] py-3 text-center">
-            {[
-              ["128", "Components"],
-              ["342", "Merged PRs"],
-              ["96", "Reviews"],
-            ].map(([value, label]) => (
-              <div key={label} className="px-2">
-                <p className="text-base font-semibold tabular-nums">{value}</p>
-                <p className="mt-0.5 text-xs text-muted-foreground">{label}</p>
-              </div>
-            ))}
-          </div>
-        </CardContent>
-
-        <CardFooter className="gap-3 px-6 pb-6 pt-5">
-          <button
-            type="button"
-            aria-pressed={following}
-            onClick={() => setFollowing((v) => !v)}
-            className={cn(
-              "inline-flex flex-1 items-center justify-center gap-2 rounded-full border px-4 py-2.5 text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 cursor-pointer",
-              following
-                ? "border-primary/20 text-foreground hover:bg-muted"
-                : "border-primary/30 bg-primary text-primary-foreground hover:opacity-90 shadow-sm",
-            )}
-          >
-            {following ? (
-              <>
-                <Check className="size-4" /> Following
-              </>
-            ) : (
-              <>
-                <UserPlus className="size-4" /> Follow
-              </>
-            )}
-          </button>
-          <button
-            type="button"
-            className="inline-flex items-center justify-center gap-2 rounded-full border border-primary/20 px-4 py-2.5 text-sm font-medium transition-colors hover:bg-muted hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer"
-          >
-            <MessageCircle className="size-4" /> Message
-          </button>
-        </CardFooter>
-      </Card>
-
     </div>
   );
 }

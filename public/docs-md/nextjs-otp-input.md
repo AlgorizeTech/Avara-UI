@@ -1,12 +1,12 @@
 ---
 title: "Shadcn OTP Input"
-description: "Shadcn OTP Input. A multi-box verification code input (`OtpInputBlock`) with paste distribution, arrow-key navigation, smart backspace focus."
+description: "A one-time-code card with no confirm button: type the last digit and it checks, then glides into a confirmation. Free shadcn/ui OTP Input component."
 url: https://avaraui.com/docs/nextjs/otp-input
 ---
 
 # Shadcn OTP Input
 
-A multi-box verification code input (`OtpInputBlock`) with paste distribution, arrow-key navigation, smart backspace focus, a labelled input per digit, and an `onComplete` callback.
+A one-time-code card with no confirm button: type the last digit and it checks, then glides into a confirmation. One real input sits under the boxes, so paste and SMS autofill work.
 
 ## Installation
 
@@ -23,243 +23,218 @@ npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
 npx shadcn@latest add @avara-ui/otp-input
 ```
 
-## OTP Input
+## Email
 
-Paste, arrow-key and backspace handling are built in.
+Type any six digits. The boxes ripple while it checks, then the card grows into the confirmation.
 
-- `value` and `onChange` work with the assembled string, not an array — the internal per-box state syncs to it.
-- `onComplete` fires once every box is filled, which saves you comparing lengths yourself.
+- `destination` is masked on screen (jo•••@lumen.app) and reused in the confirmation.
+- `onContinue` runs from the confirmation's button. There is no confirm step before it.
 
 ```tsx
 "use client";
 
-import { OtpInputBlock } from "@/components/custom/blocks/OtpInputBlock";
-import { CheckCircle2, KeyRound } from "lucide-react";
-import { useState } from "react";
+import { OtpInput } from "@/components/custom/blocks/OtpInputBlock";
 
-const LENGTH = 6;
-
-export default function BasicOtp() {
-  const [value, setValue] = useState("");
-  const [verified, setVerified] = useState(false);
-
-  // The card around the input is ordinary markup — only OtpInputBlock ships
-  // with the component.
+export default function VerifyEmail() {
   return (
-    <div className="flex flex-col items-center max-w-sm w-full text-center gap-8">
-      <div className="flex flex-col items-center gap-3">
-        <div className="w-12 h-12 rounded-full bg-muted flex items-center justify-center mb-2 text-foreground">
-          <KeyRound className="w-6 h-6" />
-        </div>
-        <h3 className="text-xl font-semibold text-foreground tracking-tight">
-          Two-Step Verification
-        </h3>
-        <p className="text-sm text-muted-foreground">
-          Please enter the {LENGTH}-digit code sent to your email address.
-          <br />
-          <span className="opacity-60 text-xs mt-1 block">
-            (Try pasting a code!)
-          </span>
-        </p>
-      </div>
-
-      <OtpInputBlock
-        length={LENGTH}
-        value={value}
-        onChange={setValue}
-        onComplete={(code) => {
-          console.log("Submitted:", code);
-          setVerified(true);
-        }}
-        disabled={verified}
-      />
-
-      <div className="h-10 flex items-center justify-center">
-        {verified ? (
-          <div className="flex items-center gap-2 text-sm font-semibold text-emerald-600 dark:text-emerald-400">
-            <CheckCircle2 className="w-4 h-4" />
-            Verified Successfully
-          </div>
-        ) : (
-          <button
-            disabled={value.length !== LENGTH}
-            className="px-6 py-2 rounded-xl text-sm font-semibold bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
-          >
-            Verify Code
-          </button>
-        )}
-      </div>
-    </div>
+    <OtpInput
+      destination="jordan@lumen.app"
+      onContinue={() => console.log("Signed in")}
+    />
   );
 }
 ```
 
-## Underlined
+## Underline
 
-- Use `variant="underlined"` to reduce each box to a baseline rule.
+- Set `variant="underline"` to reduce each box to a baseline rule that darkens as it fills.
 
 ```tsx
 "use client";
 
-import { OtpInputBlock } from "@/components/custom/blocks/OtpInputBlock";
-import { CheckCircle2, KeyRound } from "lucide-react";
-import { useState } from "react";
+import { OtpInput } from "@/components/custom/blocks/OtpInputBlock";
 
-const LENGTH = 6;
-
-export default function UnderlinedOtp() {
-  const [value, setValue] = useState("");
-  const [verified, setVerified] = useState(false);
-
-  // The card around the input is ordinary markup — only OtpInputBlock ships
-  // with the component.
+export default function VerifyEmailUnderline() {
   return (
-    <div className="flex flex-col items-center max-w-sm w-full text-center gap-8">
-      <div className="flex flex-col items-center gap-3">
-        <div className="w-12 h-12 rounded-full bg-muted flex items-center justify-center mb-2 text-foreground">
-          <KeyRound className="w-6 h-6" />
-        </div>
-        <h3 className="text-xl font-semibold text-foreground tracking-tight">
-          Two-Step Verification
-        </h3>
-        <p className="text-sm text-muted-foreground">
-          Please enter the {LENGTH}-digit code sent to your email address.
-          <br />
-          <span className="opacity-60 text-xs mt-1 block">
-            (Try pasting a code!)
-          </span>
-        </p>
-      </div>
+    <OtpInput
+      variant="underline"
+      destination="jordan@lumen.app"
+      onContinue={() => console.log("Signed in")}
+    />
+  );
+}
+```
 
-      <OtpInputBlock
-        variant="underlined"
-        length={LENGTH}
-        value={value}
-        onChange={setValue}
-        onComplete={(code) => {
-          console.log("Submitted:", code);
-          setVerified(true);
-        }}
-        disabled={verified}
-      />
+## Phone
 
-      <div className="h-10 flex items-center justify-center">
-        {verified ? (
-          <div className="flex items-center gap-2 text-sm font-semibold text-emerald-600 dark:text-emerald-400">
-            <CheckCircle2 className="w-4 h-4" />
-            Verified Successfully
-          </div>
-        ) : (
-          <button
-            disabled={value.length !== LENGTH}
-            className="px-6 py-2 rounded-xl text-sm font-semibold bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
-          >
-            Verify Code
-          </button>
-        )}
-      </div>
-    </div>
+- Use `channel="phone"` for a text message. The icon, copy and masking follow.
+
+```tsx
+"use client";
+
+import { OtpInput } from "@/components/custom/blocks/OtpInputBlock";
+
+export default function VerifyPhone() {
+  return (
+    <OtpInput
+      channel="phone"
+      destination="+1 415 555 0182"
+      length={4}
+      onContinue={() => console.log("Signed in")}
+    />
+  );
+}
+```
+
+## Wrong code
+
+Only 482913 passes. Any other code shakes red, then the digits drop away and the boxes refocus.
+
+- `verify` returns true or false, or a promise of it. Call your API here.
+
+```tsx
+"use client";
+
+import { OtpInput } from "@/components/custom/blocks/OtpInputBlock";
+
+export default function CheckTheCode() {
+  return (
+    <OtpInput
+      destination="jordan@lumen.app"
+      verify={(code) => code === "482913"}
+    />
+  );
+}
+```
+
+## Dots
+
+- Set `mask` to show dots instead of digits, and turn off split for one group.
+
+```tsx
+"use client";
+
+import { OtpInput } from "@/components/custom/blocks/OtpInputBlock";
+
+export default function PinEntry() {
+  return (
+    <OtpInput
+      channel="phone"
+      destination="+1 415 555 0182"
+      length={4}
+      split={false}
+      mask
+      resendAfter={10}
+    />
   );
 }
 ```
 
 ## About Shadcn OTP Input
 
-**What it is.** `OtpInputBlock` renders a configurable `length` row of single-character numeric boxes (`default`, `filled` or `underlined` variant) with paste support, `ArrowLeft`/`ArrowRight` navigation, and `Backspace` focus-back behavior.
+**What it is.** `OtpInput` is a whole verification step as one card: an icon tile, a title, the masked address, a row of code boxes, a status line, a resend countdown and, once the code passes, a confirmation with a trust-this-device switch and a Continue button. `variant` picks soft boxes or a baseline rule under each digit.
 
-**How it is built.** Exposes `value` and `onChange` as a single assembled string rather than a per-box array, plus an `onComplete(code)` callback fired automatically when all boxes are filled.
+**How it is built.** One invisible `<input autoComplete="one-time-code">` sits over the boxes, so typing, paste, backspace and SMS autofill all work and the status is announced politely. Motion is CSS keyframes plus the Web Animations API, with no animation library. The hover highlight in the confirmation uses `useHoverPill`, and icons come from `ui-animated-icons`. Colours come from theme tokens, and reduced motion shows every state without movement.
 
-**When to use it.** Use `OtpInputBlock` for 2FA, email/SMS verification codes, and PIN entry flows. For standard text or password inputs, use [Input](https://avaraui.com/docs/nextjs/input).
+**When to use it.** Email or SMS verification, sign-in codes and two-step checks where the code is the whole page or a dialog. Pick `length` from 3 to 8. The card is 380 px wide (420 px for `underline`) and shrinks to fit its parent.
 
 ## For AI agents
 
 **When to use**
 
-- 2FA, SMS, or email verification code inputs of any `length` (`default`, `filled` or `underlined`); the boxes shrink to fit, so 4 to 8 digits all stay on one row
+- A verification step that checks a code the moment the last digit is typed and then shows a confirmation, sent by `channel` email or phone
 
 **When not to use**
 
-- Standard text or password-strength fields — use [Input](https://avaraui.com/docs/nextjs/input)
+- A code that is not numeric: the input only accepts digits
+- Standard text or password fields: use [Input](https://avaraui.com/docs/nextjs/input)
 
 **Agent notes**
 
-- Named export: `import { OtpInputBlock } from "@/components/custom/blocks/OtpInputBlock"`
-- `value` and `onChange` operate on the joined string; use `onComplete` to trigger verification once all digits are entered.
-- Only digits are accepted (a typed space slips through the numeric check). There is no prop for letters, so alphanumeric codes need a different input.
-- Empty boxes are dropped when the string is assembled. If you clear a middle box in controlled mode, `onChange` returns a shorter string and the digits after it shift left on the next sync.
-- Spread extra attributes (`aria-label`, `id`, `data-*`) on the component: they land on the wrapper `div`, not on the inputs.
+- Named export: `import { OtpInput } from "@/components/custom/blocks/OtpInputBlock"`. This replaces the old `OtpInputBlock` row of boxes (`value`, `onChange`, `onComplete`, `color`, `filled` and `underlined` are gone).
+- `verify(code)` returns `boolean | Promise<boolean>`. Without it every code passes after a short wait, which is a demo, so always pass it in real use.
+- A wrong code shows an error, then clears itself. A right one fires `onVerified(code)` and shows the confirmation, which has no way back to the boxes. Remount the component (change its `key`) to ask again.
+- `variant` is `"default"` or `"underline"`: ask the user which look they want. `autoFocus` is off by default so it does not steal focus on a long page.
 
 **Ask before you pick.** This page has 2 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
 
 All 2 options as live previews: https://avaraui.com/view/otp-input
 
-**When to use it.** A multi-box input for one-time passwords and 2FA codes with paste support, arrow-key navigation and backspace handling, in two styles: boxed or underlined.
+**When to use it.** A one-time-code card with no confirm button: the last digit starts the check, then it glides into a confirmation. Two looks for the boxes: soft boxes or a baseline rule.
 
 **Gotchas:**
 
 - Both are looks of the one `otp-input` item: install it once and set `variant` from the index.
-- `value` and `onChange` work with the assembled string, not an array; `onComplete` fires once every box is filled.
+- Always pass `verify`: without it every code passes after a short wait, which is only a demo.
 
 ### The 2 variants
 
-1. **Boxed** (`default`): A row of separate boxes, six by default. The default look.
+1. **Boxed** (`default`): Soft rounded boxes, white once filled, with a ring on the next empty one. The default look.
    - Live: https://avaraui.com/view/otp-input/default
    - Best for: a verification step that should clearly read as a code entry
    - Avoid if: you want a lighter, line-only field
-   - Traits: separate boxes, default look, `length` prop
+   - Traits: soft boxes, default look, `length` prop
    - Install: `npx shadcn@latest add @avara-ui/otp-input`
-   - Docs: https://avaraui.com/docs/nextjs/otp-input#otp-input
-2. **Underlined** (`underlined`): Each box is reduced to a baseline rule.
-   - Live: https://avaraui.com/view/otp-input/underlined
+   - Docs: https://avaraui.com/docs/nextjs/otp-input#email
+2. **Underline** (`underline`): Each box is reduced to a baseline rule that darkens as it fills.
+   - Live: https://avaraui.com/view/otp-input/underline
    - Best for: a minimal, editorial verification screen
    - Avoid if: you want each digit in its own box
    - Traits: baseline rules
    - Install: `npx shadcn@latest add @avara-ui/otp-input`
-   - Set these props: `{"variant":"underlined"}`
-   - Docs: https://avaraui.com/docs/nextjs/otp-input#underlined
+   - Set these props: `{"variant":"underline"}`
+   - Docs: https://avaraui.com/docs/nextjs/otp-input#underline
 
 ## Props Reference
 
-| Component | Prop | Type | Default | Description |
-| --- | --- | --- | --- | --- |
-| `OtpInputBlock` | `length` | `number` | `6` | The number of individual input boxes to generate for the OTP code. |
-| `OtpInputBlock` | `value` | `string` | `""` | The assembled code. The internal per-box state syncs from it when it changes, and the component also works without it. |
-| `OtpInputBlock` | `onChange` | `(value: string) => void` | `undefined` | Fires when a digit is added, changed, removed or pasted, returning the newly assembled string. |
-| `OtpInputBlock` | `onComplete` | `(value: string) => void` | `undefined` | Fires with the code whenever a change leaves every box filled, so it fires again if a digit of a complete code is edited. |
-| `OtpInputBlock` | `variant` | `"default" \| "filled" \| "underlined"` | `"default"` | Determines the structural styling and border treatment of the individual input boxes. |
-| `OtpInputBlock` | `color` | `"indigo" \| "rose" \| "emerald" \| "zinc" \| string` | `"primary"` | The color applied to the focus ring, entered digits and underline. Accepts the four names or a hex string starting with `#`; any other value falls back to `"primary"`. |
-| `OtpInputBlock` | `mask` | `boolean` | `false` | If true, converts the underlying HTML inputs to `type="password"` to obscure the characters. |
-| `OtpInputBlock` | `disabled` | `boolean` | `false` | If true, disables every input box and drops their opacity to 50%. |
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"default" \| "underline"` | `"default"` | Soft rounded boxes, or a baseline rule under each digit. |
+| `length` | `number` | `6` | Digits, clamped to 3 to 8. Changing it starts over. |
+| `channel` | `"email" \| "phone"` | `"email"` | Changes the icon, the title and how the address is masked. |
+| `destination` | `string` | `"jordan@lumen.app"` | Where the code went. Shown masked unless `maskDestination` is off. The default is sample text for the preview, so pass your own. |
+| `maskDestination` | `boolean` | `true` | Hide most of the address, like `jo•••@lumen.app`. |
+| `split` | `boolean` | `true` | Two groups with a short bar between them. Needs 4 or more digits. |
+| `mask` | `boolean` | `false` | Dots instead of digits. |
+| `resendAfter` | `number` | `30` | Seconds before Send a new code appears. |
+| `verify` | `(code: string) => boolean \| Promise<boolean>` | passes after 0.9 s | Checks a complete code. A throw counts as wrong. |
+| `onVerified` | `(code: string) => void` | `undefined` | Called once a code passes. |
+| `onResend` | `() => void \| Promise<void>` | `undefined` | Called when a new code is asked for. The button spins until it resolves. |
+| `onContinue` | `() => void` | `undefined` | Called by the confirmation's button. |
+| `continueLabel` | `string` | `"Continue"` | Label of that button. |
+| `onRememberDevice` | `(remember: boolean) => void` | `undefined` | Called when the Trust this device switch changes. It starts on. |
+| `autoFocus` | `boolean` | `false` | Focus the boxes when the card scrolls into view. |
+| `className` | `string` | `undefined` | Extra classes on the card. |
 
 ## Works with other components
 
-- Embed `OtpInputBlock` inside [Auth Forms](https://avaraui.com/docs/nextjs/auth-forms) or [Dialog](https://avaraui.com/docs/nextjs/dialog) 2FA verification modals.
-- Pair `onComplete` with [Action Button](https://avaraui.com/docs/nextjs/action-buttons) or [Sonner](https://avaraui.com/docs/nextjs/sonner) for instant code verification feedback.
+- Put `OtpInput` inside a [Dialog](https://avaraui.com/docs/nextjs/dialog) for a two-step check that opens over the page.
+- Pair `onResend` with [Sonner](https://avaraui.com/docs/nextjs/sonner) if you want a toast on top of the New code sent line.
 - Use [Input](https://avaraui.com/docs/nextjs/input) for the email or password step that comes before the code.
 
-## How does pasting a code into OtpInputBlock work?
+## When does OtpInput check the code?
 
-Pasting into any box fills the row from the first box. The handler keeps the first `length` characters, drops non-digits, writes the rest in order over the existing boxes and focuses the next empty one. Because it trims before filtering, a pasted `123 456` loses a digit, so strip spaces and dashes first.
+As soon as the last box is filled, by typing, paste or autofill. There is no confirm button. The boxes ripple for at least 0.7 s while `verify` runs, so a fast answer still reads as a check. Input is ignored while it checks.
 
-## When does onComplete fire in OtpInputBlock?
+## What happens when verify returns false?
 
-`onComplete` runs inside the same step as `onChange`, whenever a typed digit, deletion or paste leaves all `length` boxes filled, and it receives the joined string. Editing one digit of a finished code fires it again. It does not fire when you set `value` from props.
+The boxes and digits turn red and shake, the message "That code isn't right. Try again." slides in, and after about a second the digits drop away from the right, the boxes empty and the input refocuses. A `verify` that throws is treated the same way.
 
-## Can OtpInputBlock accept letters, or hide the digits?
+## How does the card change size after a correct code?
 
-No letters: the change handler rejects anything that is not a number, so it only suits numeric codes. To hide digits as they are typed, pass `mask`, which renders each box as `type="password"`. Every box also sets `inputMode="numeric"` so mobile keyboards open on the number pad.
+Both views share one grid cell. A `ResizeObserver` reads the height of the one showing and the card eases to it over 0.45 s while the code view blurs away, so the confirmation grows in rather than jumping.
 
-## What variants and colors does OtpInputBlock offer?
+## Does OtpInput work with SMS autofill and paste?
 
-Three `variant` values exist: `"default"` (bordered), `"filled"` (muted background) and `"underlined"` (bottom rule). `color` takes `"indigo"`, `"rose"`, `"emerald"`, `"zinc"` or a hex string such as `"#f97316"`. Anything else, including a named CSS color, falls back to the theme `"primary"`.
+Yes. The one real input has `autoComplete="one-time-code"`, `inputMode="numeric"` and `maxLength={length}`, so the browser and phone keyboards offer the code. Non-digits are stripped, so a pasted `482-913` becomes `482913`.
 
-## Which keyboard shortcuts does OtpInputBlock support?
+## What variants does OtpInput offer?
 
-`ArrowLeft` and `ArrowRight` move between boxes and select the digit there. `Backspace` clears the current box, or when it is already empty clears the previous box and moves focus back to it. Each input has an `aria-label` such as "Digit 1 of 6" and `autoComplete="one-time-code"`.
+Two `variant` values: `"default"` (soft boxes that turn white with a ring as they fill) and `"underline"` (a baseline rule under each digit that darkens as it fills). Both share the same card, motion and props, and the green and red result states follow the variant.
 
-## Does OtpInputBlock work without Next.js?
+## Does OtpInput need an animation library?
 
-Yes. It has no `next/*` imports and no npm dependencies. The shadcn registry item installs `OtpInputBlock.tsx`, a small `otp-input-theme.ts` helper and the `utils` item. The layout uses Tailwind container queries (`@container/otp`), so use a Tailwind version that supports them.
+No. It uses CSS keyframes and the Web Animations API, plus `ui-animated-icons` and the shared `useHoverPill` hook from the registry. The keyframes ship inside the component, and under `prefers-reduced-motion` every state shows without movement.
 
 ---
 
