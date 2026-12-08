@@ -6,7 +6,7 @@ import {
   motion,
   useReducedMotion,
 } from "motion/react";
-import { ArrowUpRight, Globe, Menu, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Globe, Menu, X } from "lucide-react";
 import {
   TemplatePage,
   type TemplatePreviewTab,
@@ -23,7 +23,31 @@ const ARTORA_IMAGES = {
     "https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?auto=format&fit=crop&w=1200&q=85",
   showcaseSculpt:
     "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1000&q=85",
+  storyTeam1:
+    "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1600&q=85",
+  storyTeam2:
+    "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1600&q=85",
+  storyTeam3:
+    "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1600&q=85",
 };
+
+const ARTORA_STORY_SLIDES = [
+  {
+    badge: "Artora Team",
+    image: ARTORA_IMAGES.storyTeam1,
+    alt: "Artora creative team collaborating at studio table",
+  },
+  {
+    badge: "Design Direction",
+    image: ARTORA_IMAGES.storyTeam2,
+    alt: "Artora designers reviewing brand systems together",
+  },
+  {
+    badge: "Studio Culture",
+    image: ARTORA_IMAGES.storyTeam3,
+    alt: "Artora studio workshop and creative session",
+  },
+];
 
 const ARTORA_AVATARS = [
   {
@@ -46,8 +70,8 @@ const ARTORA_AVATARS = [
 const ARTORA_MENU_LINKS = [
   { label: "Studio", href: "#artora-hero", index: "01" },
   { label: "Selected Work", href: "#artora-showcase", index: "02" },
-  { label: "Philosophy", href: "#artora-philosophy", index: "03" },
-  { label: "Trusted Brands", href: "#artora-brands", index: "04" },
+  { label: "Trusted Brands", href: "#artora-brands", index: "03" },
+  { label: "Our Story", href: "#artora-story", index: "04" },
 ];
 
 function BrandCloudWatchLogo() {
@@ -177,6 +201,26 @@ function Crosshair({ className }: { className?: string }) {
   );
 }
 
+function VerticalBarcode() {
+  const bars = [
+    2, 1, 3, 1, 2, 2, 1, 3, 1, 1, 2, 3, 1, 2, 1, 1, 3, 2, 1, 2, 1, 3, 1, 2,
+  ];
+  return (
+    <div
+      aria-hidden="true"
+      className="flex flex-col items-center gap-[1.5px]"
+    >
+      {bars.map((h, idx) => (
+        <span
+          key={idx}
+          className="block w-2.5 bg-[#111113]/85"
+          style={{ height: `${h}px` }}
+        />
+      ))}
+    </div>
+  );
+}
+
 function ArtoraLandingPreview({
   theme: _theme,
 }: {
@@ -186,7 +230,16 @@ function ArtoraLandingPreview({
   const [menuOpen, setMenuOpen] = useState(false);
   const [hoveredAvatar, setHoveredAvatar] = useState<number | null>(null);
   const [contactOpen, setContactOpen] = useState(false);
+  const [storyIdx, setStoryIdx] = useState(0);
   const prefersReducedMotion = Boolean(useReducedMotion());
+
+  const currentStory = ARTORA_STORY_SLIDES[storyIdx];
+  const handlePrevStory = () =>
+    setStoryIdx(
+      (prev) => (prev - 1 + ARTORA_STORY_SLIDES.length) % ARTORA_STORY_SLIDES.length,
+    );
+  const handleNextStory = () =>
+    setStoryIdx((prev) => (prev + 1) % ARTORA_STORY_SLIDES.length);
 
   return (
     <div
@@ -552,8 +605,137 @@ function ArtoraLandingPreview({
         {/* Gradual Bottom Mist Fade */}
         <div
           aria-hidden="true"
-          className="pointer-events-none h-12 w-full @md:h-16 @4xl:h-20"
+          className="pointer-events-none h-10 w-full @md:h-12 @4xl:h-14"
         />
+      </section>
+
+      {/* Story Section (Light Editorial Canvas) */}
+      <section
+        id="artora-story"
+        className="relative z-10 bg-white px-4 pt-2 pb-12 text-[#111113] @md:px-8 @md:pt-3 @md:pb-16 @4xl:pt-4 @4xl:pb-20"
+      >
+        {/* Upper Row: [01] Label + Prev Arrow | Hanging-Indent Two-Tone Statement + Next Arrow */}
+        <div className="grid grid-cols-1 gap-4 @lg:grid-cols-12 @lg:gap-6 @2xl:gap-10">
+          {/* Left Meta Column */}
+          <div className="flex items-center justify-between @lg:col-span-3 @lg:flex-col @lg:items-start @lg:justify-start @lg:gap-7">
+            <span className="text-[9px] font-medium tracking-[0.06em] text-[#111113]/75 uppercase @sm:text-[10px]">
+              [01]&nbsp;&nbsp;A STORY WORTH TELLING.
+            </span>
+
+            <button
+              type="button"
+              onClick={handlePrevStory}
+              aria-label="Previous studio story"
+              className="hidden h-5 w-9 cursor-pointer items-center justify-center rounded-full border border-[#111113]/20 text-[#111113]/75 transition-colors hover:border-[#111113]/50 hover:bg-[#111113]/[0.04] hover:text-[#111113] @lg:inline-flex"
+            >
+              <ArrowLeft className="size-3" strokeWidth={1.6} />
+            </button>
+          </div>
+
+          {/* Right Headline Column */}
+          <div className="@lg:col-span-9">
+            <h2
+              className={cn(
+                "text-[clamp(1.1rem,5.2cqi,1.8rem)] font-medium tracking-[-0.04em] leading-[1.15] @lg:text-[clamp(1.4rem,3.1cqi,3.1rem)] @lg:leading-[1.08]",
+                plusJakartaSans.className,
+              )}
+            >
+              <span className="block whitespace-nowrap text-[#111113] @lg:pl-[8%]">
+                Artora Create for Brands that Value —
+              </span>
+              <span className="block text-[#6e6e73]">
+                Clarity Over Noise, Believing that Meaningful Design Begins with
+                Intention and Grows.
+              </span>
+            </h2>
+
+            <div className="mt-4 flex items-center justify-end gap-2 @md:mt-6">
+              <button
+                type="button"
+                onClick={handlePrevStory}
+                aria-label="Previous studio story"
+                className="inline-flex h-5 w-9 cursor-pointer items-center justify-center rounded-full border border-[#111113]/20 text-[#111113]/75 transition-colors hover:border-[#111113]/50 hover:bg-[#111113]/[0.04] hover:text-[#111113] @lg:hidden"
+              >
+                <ArrowLeft className="size-3" strokeWidth={1.6} />
+              </button>
+              <button
+                type="button"
+                onClick={handleNextStory}
+                aria-label="Next studio story"
+                className="inline-flex h-5 w-9 cursor-pointer items-center justify-center rounded-full border border-[#111113]/20 text-[#111113]/75 transition-colors hover:border-[#111113]/50 hover:bg-[#111113]/[0.04] hover:text-[#111113]"
+              >
+                <ArrowRight className="size-3" strokeWidth={1.6} />
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Lower Row: Philosophy + SEE MORE | Barcode + Studio Team Photo */}
+        <div className="mt-6 grid grid-cols-1 gap-8 @lg:mt-8 @lg:grid-cols-12 @lg:items-end @lg:gap-[20px]">
+          {/* Left Philosophy Column (Bottom-Aligned) */}
+          <div className="order-2 flex flex-col justify-end @lg:order-1 @lg:col-span-3">
+            {/* Three Asterisks */}
+            <div
+              aria-hidden="true"
+              className="mb-4 flex items-center gap-2 text-[14px] leading-none font-semibold"
+            >
+              <span className="text-[#111113]/85">*</span>
+              <span className="text-[#111113]/85">*</span>
+              <span className="text-primary">*</span>
+            </div>
+
+            <p className="w-full text-[11.5px] leading-[1.58] text-[#55555a] @lg:pr-2">
+              We are a creative agency obsessed with clarity, modern expression,
+              clean and aesthetics. Our philosophy is design should feel
+              effortless.
+            </p>
+
+            <a
+              href="#artora-hero"
+              className="group mt-5 inline-flex w-fit items-center gap-2 text-[10px] font-semibold tracking-[0.06em] text-[#111113] uppercase transition-colors hover:text-primary"
+            >
+              <ArrowRight
+                className="size-3 text-primary transition-transform duration-200 group-hover:translate-x-0.5"
+                strokeWidth={1.8}
+              />
+              <span>SEE MORE</span>
+            </a>
+          </div>
+
+          {/* Right Studio Photo Column */}
+          <div className="order-1 @lg:order-2 @lg:col-span-9">
+            <div className="relative">
+              {/* Vertical Barcode + 20-25° Stamp (positioned cleanly outside left edge of photo) */}
+              <div className="hidden shrink-0 flex-col items-center gap-2 pt-0.5 @lg:absolute @lg:top-0 @lg:-left-7 @lg:flex">
+                <VerticalBarcode />
+                <span className="[writing-mode:vertical-rl] rotate-180 font-mono text-[8px] tracking-[0.08em] text-[#111113]/65">
+                  20-25°
+                </span>
+              </div>
+
+              {/* Main Studio Image */}
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-neutral-100 @md:aspect-[1.68/1]">
+                <AnimatePresence mode="wait">
+                  <motion.img
+                    key={currentStory.badge}
+                    src={currentStory.image}
+                    alt={currentStory.alt}
+                    initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0.4 }}
+                    animate={{ opacity: 1 }}
+                    exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0.4 }}
+                    transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                    className="h-full w-full object-cover grayscale contrast-105"
+                  />
+                </AnimatePresence>
+
+                {/* Frosted Bottom-Right Pill Badge */}
+                <div className="absolute right-3 bottom-3 rounded-full bg-white/70 px-3 py-1 text-[10px] font-medium tracking-[0.02em] text-[#111113] backdrop-blur-md @md:right-4 @md:bottom-4">
+                  {currentStory.badge}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* Lightweight Interactive Collaboration Modal */}
