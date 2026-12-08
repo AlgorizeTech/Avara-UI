@@ -1,0 +1,692 @@
+"use client";
+
+import React, { useState } from "react";
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+} from "motion/react";
+import { ArrowUpRight, Globe, Menu, X } from "lucide-react";
+import {
+  TemplatePage,
+  type TemplatePreviewTab,
+} from "@/components/site/TemplatePage";
+import { inter, plusJakartaSans } from "@/assets/fonts";
+import { cn } from "@/lib/utils";
+
+const ARTORA_IMAGES = {
+  heroBg:
+    "https://images.unsplash.com/photo-1768979121229-392fce4957ab?auto=format&fit=crop&w=2400&q=85",
+  studio:
+    "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=85",
+  showcasePrint:
+    "https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?auto=format&fit=crop&w=1200&q=85",
+  showcaseSculpt:
+    "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1000&q=85",
+};
+
+const ARTORA_AVATARS = [
+  {
+    name: "Elena Rostova",
+    src: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=160&h=160&q=80",
+    alt: "Elena Rostova portrait",
+  },
+  {
+    name: "Marcus Vance",
+    src: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=160&h=160&q=80",
+    alt: "Marcus Vance portrait",
+  },
+  {
+    name: "Sora Takahashi",
+    src: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=160&h=160&q=80",
+    alt: "Sora Takahashi portrait",
+  },
+];
+
+const ARTORA_MENU_LINKS = [
+  { label: "Studio", href: "#artora-hero", index: "01" },
+  { label: "Selected Work", href: "#artora-showcase", index: "02" },
+  { label: "Philosophy", href: "#artora-philosophy", index: "03" },
+  { label: "Trusted Brands", href: "#artora-brands", index: "04" },
+];
+
+function BrandCloudWatchLogo() {
+  return (
+    <svg
+      viewBox="0 0 28 20"
+      fill="currentColor"
+      aria-hidden="true"
+      className="h-5 w-7 shrink-0 text-white @md:h-5 @md:w-7 @4xl:h-7 @4xl:w-9"
+    >
+      <circle cx="9" cy="11.5" r="5.5" />
+      <circle cx="16.5" cy="9.5" r="6.5" />
+      <circle cx="22.5" cy="12.5" r="4" />
+      <rect x="9" y="11" width="13.5" height="5.5" rx="2.75" />
+    </svg>
+  );
+}
+
+function BrandBoltshiftLogo() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+      className="size-5 shrink-0 text-white @4xl:size-7"
+    >
+      <circle cx="12" cy="12" r="10.5" fill="currentColor" />
+      <path
+        d="M13.2 5.8L7.8 13H12L10.8 18.2L16.2 11H12L13.2 5.8Z"
+        fill="#0A0A0B"
+      />
+    </svg>
+  );
+}
+
+function BrandEpicuriousLogo() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      className="size-5 shrink-0 text-white @4xl:size-7"
+    >
+      <path d="M5 7.2C7.4 5.4 10.6 5.4 13 6.6C15.2 7.7 17.6 7.4 19.2 6.2V8.9C17.4 10.2 14.8 10.4 12.4 9.2C10.2 8.1 7.6 8.1 5 9.8V7.2Z" />
+      <path d="M5 11.7C7.4 9.9 10.6 9.9 13 11.1C15.2 12.2 17.6 11.9 19.2 10.7V13.4C17.4 14.7 14.8 14.9 12.4 13.7C10.2 12.6 7.6 12.6 5 14.3V11.7Z" />
+      <path d="M5 16.2C7.4 14.4 10.6 14.4 13 15.6C15.2 16.7 17.6 16.4 19.2 15.2V17.9C17.4 19.2 14.8 19.4 12.4 18.2C10.2 17.1 7.6 17.1 5 18.8V16.2Z" />
+    </svg>
+  );
+}
+
+function BrandNietzscheLogo() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+      className="size-5 shrink-0 text-white @4xl:size-7"
+    >
+      <circle cx="12" cy="12" r="3.6" fill="currentColor" />
+      {Array.from({ length: 12 }).map((_, i) => {
+        const angle = (i * 30 * Math.PI) / 180;
+        const x1 = 12 + Math.cos(angle) * 5.4;
+        const y1 = 12 + Math.sin(angle) * 5.4;
+        const x2 = 12 + Math.cos(angle) * 9.8;
+        const y2 = 12 + Math.sin(angle) * 9.8;
+        return (
+          <line
+            key={i}
+            x1={x1}
+            y1={y1}
+            x2={x2}
+            y2={y2}
+            stroke="currentColor"
+            strokeWidth="1.75"
+            strokeLinecap="round"
+          />
+        );
+      })}
+    </svg>
+  );
+}
+
+function BrandQuotientLogo() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+      className="size-5 shrink-0 text-white @4xl:size-7"
+    >
+      <circle
+        cx="11.5"
+        cy="11.5"
+        r="7.2"
+        stroke="currentColor"
+        strokeWidth="4.2"
+      />
+      <path
+        d="M15.2 15.2L20 20"
+        stroke="currentColor"
+        strokeWidth="3.6"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+const ARTORA_BRANDS = [
+  { name: "CloudWatch", Logo: BrandCloudWatchLogo },
+  { name: "Boltshift", Logo: BrandBoltshiftLogo },
+  { name: "Epicurious", Logo: BrandEpicuriousLogo },
+  { name: "Nietzsche", Logo: BrandNietzscheLogo },
+  { name: "Quotient", Logo: BrandQuotientLogo },
+];
+
+function Crosshair({ className }: { className?: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={cn(
+        "pointer-events-none select-none font-mono text-[11px] leading-none text-white/40",
+        className,
+      )}
+    >
+      +
+    </span>
+  );
+}
+
+function ArtoraLandingPreview({
+  theme: _theme,
+}: {
+  theme: "light" | "dark";
+  onToggleTheme?: (e: React.MouseEvent<HTMLElement>) => void;
+}) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [hoveredAvatar, setHoveredAvatar] = useState<number | null>(null);
+  const [contactOpen, setContactOpen] = useState(false);
+  const prefersReducedMotion = Boolean(useReducedMotion());
+
+  return (
+    <div
+      className={cn(
+        "@container relative w-full overflow-hidden bg-[#050506] text-white select-none",
+        inter.className,
+      )}
+    >
+      {/* 3D glossy dark metallic ribbon shape on the right side of the hero */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+      >
+        <img
+          src={ARTORA_IMAGES.heroBg}
+          alt=""
+          className="h-[82%] w-full object-cover object-right-top grayscale contrast-125 opacity-65 scale-105"
+        />
+        {/* Left & bottom obsidian mask so the 3D fold emerges cleanly on the right */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(90deg, #050506 0%, rgba(5,5,6,0.92) 38%, rgba(5,5,6,0.45) 68%, rgba(5,5,6,0.12) 100%), linear-gradient(180deg, rgba(5,5,6,0.3) 0%, transparent 28%, transparent 58%, #050506 88%)",
+          }}
+        />
+      </div>
+
+      {/* Header */}
+      <header className="relative z-30 border-b border-white/10">
+        <div className="mx-auto flex h-12 w-full items-center justify-between px-4 @md:h-14 @md:px-8">
+          {/* Left: Hamburger */}
+          <button
+            type="button"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={menuOpen}
+            className="flex size-8 items-center justify-center rounded-sm text-white/85 transition-colors hover:bg-white/10 hover:text-white"
+          >
+            {menuOpen ? (
+              <X className="size-4" strokeWidth={1.6} />
+            ) : (
+              <Menu className="size-4" strokeWidth={1.6} />
+            )}
+          </button>
+
+          {/* Left crosshair */}
+          <Crosshair className="hidden @md:inline-block" />
+
+          {/* Center Wordmark */}
+          <a
+            href="#artora-hero"
+            className={cn(
+              "inline-flex items-start gap-0.5 text-[15px] font-extrabold tracking-[-0.04em] text-white uppercase @sm:text-[17px]",
+              plusJakartaSans.className,
+            )}
+          >
+            <span>ARTORA</span>
+            <span className="mt-0.5 text-[8px] font-semibold tracking-normal text-white/75">
+              ®
+            </span>
+          </a>
+
+          {/* Right crosshair */}
+          <Crosshair className="hidden @md:inline-block" />
+
+          {/* Right CTA Button */}
+          <button
+            type="button"
+            onClick={() => setContactOpen(true)}
+            className="group inline-flex h-7 items-center gap-1 bg-white px-2.5 text-[9px] font-semibold tracking-[0.06em] text-[#050506] uppercase transition-all hover:bg-white/90 active:scale-[0.98] @sm:h-8 @sm:gap-1.5 @sm:px-3 @sm:text-[10px]"
+          >
+            <span>TALK TO US</span>
+            <ArrowUpRight
+              className="size-3 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 @sm:size-3.5"
+              strokeWidth={1.8}
+            />
+          </button>
+        </div>
+
+        {/* Slide-down Navigation Drawer */}
+        <AnimatePresence>
+          {menuOpen && (
+            <motion.nav
+              initial={prefersReducedMotion ? { opacity: 1 } : { height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={prefersReducedMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}
+              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+              className="overflow-hidden border-t border-white/10 bg-[#08080a]/95 backdrop-blur-md"
+            >
+              <div className="grid grid-cols-1 gap-2.5 px-4 py-3.5 @xs:grid-cols-2 @md:grid-cols-4 @md:gap-3 @md:px-8 @md:py-4">
+                {ARTORA_MENU_LINKS.map((item) => (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    onClick={() => setMenuOpen(false)}
+                    className="group flex items-center justify-between border border-white/10 px-3 py-2.5 text-[11px] tracking-[0.06em] text-white/75 uppercase transition-colors hover:border-white/25 hover:bg-white/[0.04] hover:text-white"
+                  >
+                    <span>{item.label}</span>
+                    <span className="font-mono text-[10px] text-white/35 group-hover:text-white/70">
+                      {item.index}
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </motion.nav>
+          )}
+        </AnimatePresence>
+      </header>
+
+      {/* Hero Section */}
+      <section id="artora-hero" className="relative z-10">
+        {/* Upper Hero Grid */}
+        <div className="px-4 pt-6 pb-5 @md:px-8 @md:pt-9 @md:pb-7 @2xl:pt-12 @2xl:pb-8">
+          <div className="grid grid-cols-1 gap-6 @lg:grid-cols-12 @lg:gap-6 @2xl:gap-10">
+            {/* Left Column: Monochrome Studio Thumbnail + Metadata */}
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+              className="@lg:col-span-3"
+            >
+              <div className="w-full @2xl:max-w-[168px]">
+                <div className="aspect-[16/10] w-full overflow-hidden border border-white/10 bg-white/5 @lg:aspect-[1.08/1]">
+                  <img
+                    src={ARTORA_IMAGES.studio}
+                    alt="Artora design studio workspace"
+                    className="h-full w-full object-cover grayscale contrast-125"
+                  />
+                </div>
+                <div className="mt-2 flex items-center justify-between text-[9px] font-medium tracking-[0.06em] text-white/60 uppercase">
+                  <span>ARTORA STUDIO</span>
+                  <span>20-25°</span>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Right Column: Meta Badges + Display Headline + Year */}
+            <div className="flex flex-col justify-between @lg:col-span-9">
+              {/* Top Meta Row */}
+              <motion.div
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.06 }}
+                className="flex flex-wrap items-center justify-between gap-2.5 @md:gap-3"
+              >
+                {/* Left Badge: [ INCREDIBLE AGENCY ] */}
+                <div className="inline-flex items-center gap-2">
+                  <span
+                    aria-hidden="true"
+                    className="relative flex size-3 items-center justify-center rounded-full border border-primary/80"
+                  >
+                    <span className="size-1 rounded-full bg-primary" />
+                  </span>
+                  <span className="text-[9px] font-medium tracking-[0.08em] text-white/75 uppercase @sm:text-[10px]">
+                    [ INCREDIBLE AGENCY ]
+                  </span>
+                </div>
+
+                {/* Right Social Proof: Avatar Stack + [ 1K+ PEOPLE TRUST US ] */}
+                <div className="inline-flex items-center gap-2 @sm:gap-2.5">
+                  <div className="flex -space-x-2">
+                    {ARTORA_AVATARS.map((avatar, idx) => (
+                      <div
+                        key={avatar.name}
+                        onMouseEnter={() => setHoveredAvatar(idx)}
+                        onMouseLeave={() => setHoveredAvatar(null)}
+                        className="relative size-5 overflow-hidden rounded-full border border-[#050506] bg-neutral-800 ring-1 ring-white/15 transition-transform duration-200 hover:z-10 hover:scale-110 @sm:size-6"
+                      >
+                        <img
+                          src={avatar.src}
+                          alt={avatar.alt}
+                          className="h-full w-full object-cover"
+                        />
+                        {hoveredAvatar === idx && (
+                          <span className="sr-only">{avatar.name}</span>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                  <span className="text-[9px] font-medium tracking-[0.08em] text-white/75 uppercase @sm:text-[10px]">
+                    [ 1K+ PEOPLE TRUST US ]
+                  </span>
+                </div>
+              </motion.div>
+
+              {/* Main Display Headline */}
+              <motion.h1
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.6,
+                  delay: 0.12,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className={cn(
+                  "mt-6 text-[1.85rem] font-medium tracking-[-0.038em] leading-[1.06] text-white @sm:text-[2.25rem] @md:mt-8 @md:text-[2.35rem] @lg:text-[2.4rem] @3xl:text-[2.65rem] @4xl:mt-10 @4xl:text-[3.5rem] @5xl:text-[4.05rem] @5xl:leading-[1.04]",
+                  plusJakartaSans.className,
+                )}
+              >
+                Simple Lines, Bold Ideas,
+                <br />
+                Timeless Brands.
+              </motion.h1>
+
+              {/* Right-aligned Copyright Year */}
+              <div className="mt-4 flex justify-end @md:mt-5">
+                <span className="text-[11px] font-normal tracking-[0.04em] text-white/65 @sm:text-[12px]">
+                  ©2025
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Full-Width Hairline Divider */}
+        <div className="border-t border-white/10" />
+
+        {/* Lower Hero Grid: Philosophy + 3-Card Showcase */}
+        <div
+          id="artora-showcase"
+          className="px-4 pt-5 pb-6 @md:px-8 @md:pt-7 @md:pb-9 @2xl:pt-8 @2xl:pb-12"
+        >
+          <div className="grid grid-cols-1 gap-6 @lg:grid-cols-12 @lg:items-end @lg:gap-6 @2xl:gap-10">
+            {/* Left Column: Globe Icon + Editorial Statement */}
+            <motion.div
+              id="artora-philosophy"
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.18 }}
+              className="flex h-full flex-col justify-between gap-5 @lg:col-span-3 @lg:gap-10"
+            >
+              <div>
+                <div className="flex size-8 items-center justify-center rounded-full border border-white/15 bg-white/[0.02] text-white/75 @md:size-9">
+                  <Globe className="size-3.5 @md:size-4" strokeWidth={1.4} />
+                </div>
+              </div>
+
+              <p className="max-w-md text-[12px] leading-[1.58] text-white/60 @lg:max-w-[235px]">
+                We don&apos;t just design. We strip away the noise, leaving only
+                what matters timeless visuals, and brands that breathe.
+              </p>
+            </motion.div>
+
+            {/* Right Column: 3-Card Showcase with Corner Crosshairs */}
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.22 }}
+              className="@lg:col-span-9 @lg:flex @lg:justify-end"
+            >
+              <div className="relative w-full @2xl:max-w-[740px]">
+                {/* Corner Crosshairs */}
+                <Crosshair className="absolute -top-3.5 -left-3.5 hidden @md:block" />
+                <Crosshair className="absolute -top-3.5 -right-3.5 hidden @md:block" />
+                <Crosshair className="absolute -bottom-3.5 -left-3.5 hidden @md:block" />
+                <Crosshair className="absolute -bottom-3.5 -right-3.5 hidden @md:block" />
+
+                <div className="grid grid-cols-2 gap-2 @md:h-[135px] @md:grid-cols-[1.75fr_1fr_1fr] @md:gap-2.5 @3xl:h-[148px] @4xl:h-[175px] @5xl:h-[190px]">
+                  {/* Card 1: Editorial Print / Packaging */}
+                  <div className="relative col-span-2 h-[175px] overflow-hidden border border-white/10 bg-[#141416] @md:col-span-1 @md:h-full">
+                    <img
+                      src={ARTORA_IMAGES.showcasePrint}
+                      alt="Monochrome editorial print and brand packaging"
+                      className="h-full w-full object-cover grayscale contrast-115"
+                    />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
+                  </div>
+
+                  {/* Card 2: Sculptural 3D / Visual Identity */}
+                  <div className="relative aspect-square overflow-hidden border border-white/10 bg-[#18181b] @md:aspect-auto @md:h-full">
+                    <img
+                      src={ARTORA_IMAGES.showcaseSculpt}
+                      alt="Sculptural 3D minimal brand object"
+                      className="h-full w-full object-cover grayscale contrast-125"
+                    />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
+                  </div>
+
+                  {/* Card 3: Accent CTA Tile (LETS COLLABORATE) */}
+                  <button
+                    type="button"
+                    onClick={() => setContactOpen(true)}
+                    className="group relative flex aspect-square flex-col justify-between overflow-hidden bg-primary p-3.5 text-left text-white transition-all duration-300 hover:brightness-110 active:scale-[0.99] @md:aspect-auto @md:h-full @md:p-3 @4xl:p-4"
+                  >
+                    <div className="flex w-full justify-end">
+                      <ArrowUpRight
+                        className="size-7 text-white/95 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 @4xl:size-9"
+                        strokeWidth={1.35}
+                      />
+                    </div>
+                    <div className="text-[11px] font-normal leading-[1.2] tracking-[0.02em] text-white uppercase @4xl:text-[13px]">
+                      LETS
+                      <br />
+                      COLLABORATE
+                    </div>
+                  </button>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+
+        {/* Sub-Hero Meta Row */}
+        <div className="flex items-center justify-between px-4 pb-2.5 text-[9px] font-medium tracking-[0.06em] text-white/50 uppercase @md:px-8">
+          <span>150+ COMPANY TRUST US</span>
+          <a
+            href="#artora-brands"
+            className="inline-flex items-center gap-1.5 transition-colors hover:text-white/80"
+          >
+            <span className="inline-flex size-3 items-center justify-center rounded-full border border-white/40 text-[7px]">
+              ↓
+            </span>
+            <span>SCROLL DOWN</span>
+          </a>
+        </div>
+      </section>
+
+      {/* Brands Section: Slow Right-to-Left Infinite Marquee + Smooth Bottom Fade */}
+      <section
+        id="artora-brands"
+        className="relative z-10 overflow-hidden"
+        style={{
+          background:
+            "linear-gradient(180deg, #060607 0%, #1c1c1f 28%, #4b4b50 56%, #a6a6ab 80%, #f4f4f6 95%, #ffffff 100%)",
+        }}
+      >
+        {/* Scrolling Logo Strip */}
+        <div className="relative overflow-hidden border-y border-white/[0.16]">
+          <motion.div
+            className="flex w-max"
+            animate={
+              prefersReducedMotion
+                ? undefined
+                : { x: ["0%", "-50%"] }
+            }
+            transition={{
+              x: {
+                repeat: Infinity,
+                repeatType: "loop",
+                duration: 45,
+                ease: "linear",
+              },
+            }}
+          >
+            {[0, 1].map((track) => (
+              <div key={track} className="flex shrink-0">
+                {ARTORA_BRANDS.map(({ name, Logo }) => (
+                  <div
+                    key={`${track}-${name}`}
+                    className="group flex h-16 w-[165px] shrink-0 cursor-pointer items-center justify-center gap-2.5 border-r border-white/[0.16] px-4 transition-colors duration-300 hover:bg-white/[0.04] @md:h-20 @md:w-[192px] @md:gap-2.5 @md:px-4 @4xl:h-24 @4xl:w-[280px] @4xl:gap-3.5 @4xl:px-6"
+                  >
+                    <span className="opacity-90 transition-opacity duration-300 group-hover:opacity-100">
+                      <Logo />
+                    </span>
+                    <span
+                      className={cn(
+                        "text-[15px] font-semibold tracking-[-0.02em] text-white/95 transition-colors group-hover:text-white @md:text-[16px] @4xl:text-[19px]",
+                        plusJakartaSans.className,
+                      )}
+                    >
+                      {name}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </motion.div>
+        </div>
+
+        {/* Gradual Bottom Mist Fade */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none h-12 w-full @md:h-16 @4xl:h-20"
+        />
+      </section>
+
+      {/* Lightweight Interactive Collaboration Modal */}
+      <AnimatePresence>
+        {contactOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setContactOpen(false)}
+            className="absolute inset-0 z-40 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+          >
+            <motion.div
+              initial={prefersReducedMotion ? { opacity: 1 } : { scale: 0.96, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={prefersReducedMotion ? { opacity: 0 } : { scale: 0.96, opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-sm border border-white/15 bg-[#0b0b0d] p-5 text-white shadow-2xl"
+            >
+              <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                <span className="text-[11px] font-semibold tracking-[0.08em] text-white/75 uppercase">
+                  [ START A PROJECT ]
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setContactOpen(false)}
+                  aria-label="Close modal"
+                  className="text-white/60 transition-colors hover:text-white"
+                >
+                  <X className="size-4" />
+                </button>
+              </div>
+              <p className="mt-4 text-[13px] leading-relaxed text-white/70">
+                Tell us about your brand, product, or campaign. Artora pairs
+                minimalist systems with bold creative direction.
+              </p>
+              <div className="mt-5 flex items-center justify-between border border-white/10 bg-white/[0.03] px-3 py-2.5 text-[12px] text-white/85">
+                <span>hello@artora.studio</span>
+                <span className="font-mono text-[10px] text-primary uppercase">
+                  ©2025
+                </span>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+const ARTORA_PREVIEW_PAGES: TemplatePreviewTab[] = [
+  {
+    id: "home",
+    label: "Home",
+    path: "/",
+    render: (theme, onToggleTheme) => (
+      <ArtoraLandingPreview theme={theme} onToggleTheme={onToggleTheme} />
+    ),
+  },
+];
+
+export function ArtoraTemplateView() {
+  return (
+    <TemplatePage
+      category="Agency & Studio"
+      tier="Free"
+      isNew
+      title="Artora"
+      description="A stark monochrome creative agency template featuring a Swiss-grid header, editorial studio hero, 3-card showcase strip with a vibrant accent CTA, and a 5-column trusted brands bar."
+      demoDomain="artora.studio"
+      defaultPrimaryColor="#FF4D00"
+      defaultFont={{
+        className: plusJakartaSans.className,
+        fontFamily: "Plus Jakarta Sans",
+        headingFontFamily: "Plus Jakarta Sans",
+      }}
+      pages={ARTORA_PREVIEW_PAGES}
+      whatYouGet={{
+        description:
+          "Built with precision hairline grids, responsive container queries, and smooth Motion entrance choreography ready for any creative studio or brand agency.",
+        techStack: [
+          { name: "Next.js", version: "15", iconKey: "nextjs" },
+          { name: "React", version: "19", iconKey: "react" },
+          { name: "Tailwind CSS", version: "4", iconKey: "tailwind" },
+          { name: "TypeScript", version: "5", iconKey: "typescript" },
+          { name: "Motion", version: "12", iconKey: "motion" },
+        ],
+        features: [
+          "Minimalist Swiss-grid header with crosshair markers, brand wordmark, and slide-down navigation drawer",
+          "Editorial hero pairing a monochrome studio card, live avatar trust stack, and tight-tracked display typography",
+          "Three-card showcase strip featuring Unsplash photography and an interactive ThemeColorPicker-wired CTA tile",
+          "Five-column trusted brands bar with custom monochrome SVG partner marks and atmospheric bottom fade",
+        ],
+      }}
+      pagesOverview={{
+        subtitle:
+          "Focused, high-impact single-page architecture crafted for brand and design agencies.",
+        items: [
+          {
+            id: "home",
+            number: "01",
+            path: "/#artora-hero",
+            title: "Header & Editorial Hero",
+            description:
+              "Hairline navigation bar with menu drawer, studio thumbnail, agency badge, avatar trust stack, and bold display headline.",
+          },
+          {
+            id: "home",
+            number: "02",
+            path: "/#artora-showcase",
+            title: "3-Card Showcase Strip",
+            description:
+              "Crosshair-framed portfolio thumbnails paired with a vibrant LETS COLLABORATE CTA card and studio philosophy.",
+          },
+          {
+            id: "home",
+            number: "03",
+            path: "/#artora-brands",
+            title: "Trusted Brands Bar",
+            description:
+              "Five-column partner logo grid with crisp hairline dividers and subtle atmospheric bottom mist.",
+          },
+        ],
+      }}
+    />
+  );
+}
