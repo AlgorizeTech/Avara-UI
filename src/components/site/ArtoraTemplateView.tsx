@@ -16,7 +16,7 @@ import { cn } from "@/lib/utils";
 
 const ARTORA_IMAGES = {
   heroBg:
-    "https://images.unsplash.com/photo-1768979121229-392fce4957ab?auto=format&fit=crop&w=2400&q=85",
+    "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796698582/ab621027-92ec-48c5-966a-fb88f11d2114-1796698581552.png",
   studio:
     "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=85",
   showcasePrint:
@@ -195,7 +195,7 @@ function ArtoraLandingPreview({
         inter.className,
       )}
     >
-      {/* 3D glossy dark metallic ribbon shape on the right side of the hero */}
+      {/* Hero background image */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden"
@@ -203,15 +203,7 @@ function ArtoraLandingPreview({
         <img
           src={ARTORA_IMAGES.heroBg}
           alt=""
-          className="h-[82%] w-full object-cover object-right-top grayscale contrast-125 opacity-65 scale-105"
-        />
-        {/* Left & bottom obsidian mask so the 3D fold emerges cleanly on the right */}
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(90deg, #050506 0%, rgba(5,5,6,0.92) 38%, rgba(5,5,6,0.45) 68%, rgba(5,5,6,0.12) 100%), linear-gradient(180deg, rgba(5,5,6,0.3) 0%, transparent 28%, transparent 58%, #050506 88%)",
-          }}
+          className="h-full w-full object-cover object-center"
         />
       </div>
 
