@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { LiquidCheck, LiquidFill } from "@/components/custom/ui/liquid-fill";
+import { LiquidFillButton, type LiquidFillStatus } from "./LiquidFillButton";
 import { useHoverPill } from "@/lib/animate";
 import {
   ArrowRightIcon as ArrowRight,
@@ -51,7 +51,14 @@ interface BookingCardContextValue {
   setMonth: (m: Date) => void;
   setDay: (d: Date) => void;
   setSlot: (s: string) => void;
+  /** The request behind the Submit button. */
   submit: () => Promise<void>;
+  /** Follows the Submit button's own state, so the card knows when to swap to the confirmation. */
+  track: (status: LiquidFillStatus) => void;
+  /** Called once the button has shown its done message. */
+  finish: () => void;
+  /** Changes with every return to the form, so the Submit button starts fresh. */
+  round: number;
   change: () => void;
 }
 
@@ -198,6 +205,7 @@ export function BookingCard({ onBook, children, className }: BookingCardProps) {
   const [slot, setSlot] = useState<string | null>(null);
   const [status, setStatus] = useState<BookingCardStatus>("idle");
   const [returning, setReturning] = useState(false);
+  const [round, setRound] = useState(0);
   const rootRef = useRef<HTMLDivElement>(null);
   // The confirmation takes the form's place; it never makes the card shorter.
   const [formHeight, setFormHeight] = useState(0);
@@ -208,13 +216,6 @@ export function BookingCard({ onBook, children, className }: BookingCardProps) {
     ro.observe(el);
     setFormHeight(el.offsetHeight);
     return () => ro.disconnect();
-  }, [status]);
-
-  // The button holds its green "complete" state while the liquid settles, then the confirmation takes over.
-  useEffect(() => {
-    if (status !== "done") return;
-    const t = setTimeout(() => setStatus("booked"), 1900);
-    return () => clearTimeout(t);
   }, [status]);
 
   const setDay = (d: Date) => {
@@ -232,25 +233,21 @@ export function BookingCard({ onBook, children, className }: BookingCardProps) {
   };
 
   const submit = async () => {
-    if (!day || !slot || status !== "idle") return;
-    setStatus("booking");
-    try {
-      await onBook?.({ day, slot });
-      setStatus("done");
-    } catch {
-      setStatus("idle");
-    }
+    if (day && slot) await onBook?.({ day, slot });
   };
+  const track = (next: LiquidFillStatus) => setStatus(next === "loading" ? "booking" : next);
+  const finish = () => setStatus("booked");
 
   // Back to the form with the choice kept, so it can be adjusted.
   const change = () => {
+    setRound((n) => n + 1);
     setReturning(true);
     setStatus("idle");
     rootRef.current?.focus({ preventScroll: true });
   };
 
   return (
-    <BookingCardContext.Provider value={{ month, day, slot, status, setMonth, setDay, setSlot, submit, change }}>
+    <BookingCardContext.Provider value={{ month, day, slot, status, setMonth, setDay, setSlot, submit, track, finish, round, change }}>
       <style>{BOOKING_CARD_CSS}</style>
       <div
         ref={rootRef}
@@ -832,63 +829,33 @@ export interface BookingCardSubmitProps {
 }
 
 function BookingCardSubmit({ children = "Book now", className }: BookingCardSubmitProps) {
-  const { day, slot, status, submit } = useBookingCard("Submit");
+  const { day, slot, submit, track, finish, round } = useBookingCard("Submit");
   const isLiquid = useSurface() === "liquid-glass";
   const ready = day !== null && slot !== null;
-  const busy = status === "booking";
-  const done = status === "done";
   return (
-    <button
-      type="button"
-      disabled={!ready || busy || done}
-      aria-busy={busy}
-      onClick={submit}
+    <LiquidFillButton
+      key={round}
+      disabled={!ready}
+      action={submit}
+      onStatusChange={track}
+      onDone={finish}
+      loadingText="Booking"
+      doneText="Booking complete"
       className={cn(
-        "group relative inline-flex h-14 w-full overflow-hidden items-center justify-center gap-2 rounded-full px-6 text-base font-medium",
-        "transition-[background-color,color,scale] duration-300 active:scale-[0.98] disabled:cursor-not-allowed disabled:active:scale-100",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-        done
-          ? "bg-primary text-white"
-          : ready || busy
-            ? isLiquid
-              ? "bg-white text-black hover:bg-white/90"
-              : "bg-primary text-primary-foreground hover:bg-primary/90"
-            : isLiquid
-              ? "bg-white/10 text-white/50"
-              : "bg-foreground/[0.05] text-foreground/40",
+        "group h-14 w-full text-base disabled:cursor-not-allowed disabled:active:scale-100",
+        ready
+          ? isLiquid
+            ? "bg-white text-black hover:bg-white/90 hover:opacity-100 data-[status=done]:bg-white data-[status=done]:text-white"
+            : "hover:bg-primary/90 hover:opacity-100"
+          : isLiquid
+            ? "bg-white/10 text-white/50 hover:opacity-100"
+            : "bg-foreground/[0.05] text-foreground/40 hover:opacity-100",
         className,
       )}
     >
-      {done ? (
-        <>
-          <LiquidFill />
-          <LiquidCheck />
-          <span className="booking-card-in relative truncate" style={{ "--booking-card-delay": "0.15s" } as React.CSSProperties}>
-            Booking complete
-          </span>
-        </>
-      ) : busy ? (
-        <>
-          <span
-            className={cn(
-              "size-4 animate-spin rounded-full border-2 motion-reduce:animate-none",
-              isLiquid ? "border-black/30 border-t-black" : "border-primary-foreground/40 border-t-primary-foreground",
-            )}
-          />
-          Booking
-        </>
-      ) : (
-        <>
-          <span className="truncate">
-            {children}
-          </span>
-          <ArrowRight
-            aria-hidden
-            className="size-4 transition-transform duration-300 group-enabled:group-hover:translate-x-0.5"
-          />
-        </>
-      )}
-    </button>
+      <span className="truncate">{children}</span>
+      <ArrowRight aria-hidden className="size-4 transition-transform duration-300 group-enabled:group-hover:translate-x-0.5" />
+    </LiquidFillButton>
   );
 }
 
@@ -928,10 +895,6 @@ function BookingCardConfirmation({
   const isLiquid = useSurface() === "liquid-glass";
   const ref = useRef<HTMLDivElement>(null);
   const open = status === "booked" && day !== null && slot !== null;
-  const [calendar, setCalendar] = useState<"idle" | "adding" | "added">("idle");
-  useEffect(() => {
-    if (!open) setCalendar("idle");
-  }, [open]);
 
   // The submit button just disappeared; give focus somewhere that makes sense.
   useEffect(() => {
@@ -940,20 +903,6 @@ function BookingCardConfirmation({
 
   if (!open) return null;
   const booking = { day, slot };
-  const addToCalendar = async () => {
-    if (calendar !== "idle") return;
-    setCalendar("adding");
-    try {
-      // Held for a beat even when it is instant, so the loading state is seen.
-      await Promise.all([
-        onAddToCalendar?.(booking),
-        new Promise((resolve) => setTimeout(resolve, 700)),
-      ]);
-      setCalendar("added");
-    } catch {
-      setCalendar("idle");
-    }
-  };
   const delay = (s: number) => ({ "--booking-card-delay": `${s}s` }) as React.CSSProperties;
   const muted = isLiquid ? "text-white/65" : "text-muted-foreground";
   const tile = isLiquid ? "bg-white/10" : "bg-foreground/[0.05]";
@@ -1032,46 +981,18 @@ function BookingCardConfirmation({
           <RotateCcw aria-hidden className="size-4" />
           Change
         </button>
-        <button
-          type="button"
-          disabled={calendar !== "idle"}
-          aria-busy={calendar === "adding"}
-          onClick={addToCalendar}
+        <LiquidFillButton
+          action={() => onAddToCalendar?.(booking)}
+          loadingText="Adding"
+          doneText="Added to calendar"
           className={cn(
-            "relative inline-flex h-12 min-w-0 flex-1 items-center justify-center gap-2 overflow-hidden rounded-full px-5 text-sm font-medium transition-colors disabled:cursor-default",
-            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-            calendar === "added"
-              ? "bg-primary text-white"
-              : isLiquid
-                ? "bg-white text-black hover:bg-white/90"
-                : "bg-primary text-primary-foreground hover:bg-primary/90",
+            "h-12 min-w-0 flex-1 px-5",
+            isLiquid && "bg-white text-black hover:bg-white/90 hover:opacity-100 data-[status=done]:bg-white data-[status=done]:text-white",
           )}
         >
-          {calendar === "added" ? (
-            <>
-              <LiquidFill />
-              <LiquidCheck />
-              <span className="booking-card-in relative truncate" style={delay(0.15)}>
-                Added to calendar
-              </span>
-            </>
-          ) : calendar === "adding" ? (
-            <>
-              <span
-                className={cn(
-                  "size-4 animate-spin rounded-full border-2 motion-reduce:animate-none",
-                  isLiquid ? "border-black/30 border-t-black" : "border-primary-foreground/40 border-t-primary-foreground",
-                )}
-              />
-              Adding
-            </>
-          ) : (
-            <>
-              <CalendarPlus aria-hidden className="size-4 shrink-0" />
-              <span className="truncate">Add to calendar</span>
-            </>
-          )}
-        </button>
+          <CalendarPlus aria-hidden className="size-4 shrink-0" />
+          <span className="truncate">Add to calendar</span>
+        </LiquidFillButton>
       </div>
     </div>
   );

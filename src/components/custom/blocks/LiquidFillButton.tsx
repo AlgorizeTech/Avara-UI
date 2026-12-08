@@ -37,7 +37,7 @@ const TONES = {
   },
   destructive: {
     rest: "bg-destructive text-white hover:opacity-90",
-    fill: "text-[color-mix(in_oklab,var(--destructive),black_45%)]",
+    fill: "text-[color-mix(in_oklab,var(--destructive),black_24%)]",
     doneText: "Deleted",
   },
 } as const;
@@ -114,6 +114,7 @@ export const LiquidFillButton = React.forwardRef<HTMLButtonElement, LiquidFillBu
       <button
         ref={ref}
         type={type}
+        data-status={status}
         aria-busy={status === "loading"}
         aria-disabled={status !== "idle" || undefined}
         onClick={run}
@@ -140,7 +141,7 @@ export const LiquidFillButton = React.forwardRef<HTMLButtonElement, LiquidFillBu
           className={cn(LAYER, "relative", status === "done" ? "opacity-100 blur-0 translate-y-0 delay-[350ms]" : OFF)}
         >
           {status === "done" && <LiquidCheck />}
-          {message}
+          <span className={cn("transition-[opacity,filter,translate] duration-500 motion-reduce:transition-none", SETTLE, status === "done" ? "opacity-100 blur-0 translate-y-0 delay-[750ms]" : OFF)}>{message}</span>
         </span>
         <span role="status" className="sr-only">
           {status === "loading" ? loadingText : status === "done" ? message : ""}

@@ -17,7 +17,7 @@ export const modernScrollStack: PageVariants = {
   ],
   gotchas: [
     "All four are looks of the one `modern-scroll-stack` item: install it once and set `layout` from the index.",
-    "`variant` is the skin (`default` or `vivid`), not the arrangement. The old `variant=\"fan\"` and `variant=\"stacked\"` are deprecated.",
+    "`variant` only changes colour (`default` or `vivid`), not the arrangement. The old `variant=\"fan\"` and `variant=\"stacked\"` are deprecated.",
   ],
   variants: [
     {
@@ -36,10 +36,10 @@ export const modernScrollStack: PageVariants = {
     {
       id: "ledger",
       label: "Ledger",
-      summary: "Each card pins a little lower than the last, so the header of every buried card stays visible.",
+      summary: "Each card pins a little lower than the last, so the label pill and icon of every buried card stay visible.",
       bestFor: ["a list where the titles must stay readable", "steps or phases that build on each other"],
       avoidIf: ["you want a compact pile"],
-      traits: ["visible headers", "cardPeek sets the visible strip"],
+      traits: ["visible labels", "cardPeek sets the visible strip"],
       item: "modern-scroll-stack",
       demo: "modern-scroll-stack",
       example: "Ledger",
@@ -61,16 +61,16 @@ export const modernScrollStack: PageVariants = {
     },
     {
       id: "pile",
-      label: "Vivid pile",
-      summary: "All cards lock at the centre on top of one another in colour, each tilted so the layers peek out around the edges.",
+      label: "Pile",
+      summary: "All cards lock at the centre on top of one another, each tilted so the layers peek out around the edges.",
       bestFor: ["a playful, colourful deck of cards"],
-      avoidIf: ["you want a calm surface that follows the theme"],
-      traits: ["centred pile", "distinct tilt per card", "coloured skin"],
+      avoidIf: ["you want the cards to stay visible side by side"],
+      traits: ["centred pile", "distinct tilt per card", "coloured cards"],
       item: "modern-scroll-stack",
       demo: "modern-scroll-stack",
-      example: "Vivid pile",
-      props: { layout: "pile", variant: "vivid" },
-      setProps: { layout: "pile", variant: "vivid" },
+      example: "Pile",
+      props: { layout: "pile" },
+      setProps: { layout: "pile" },
     },
   ],
 };

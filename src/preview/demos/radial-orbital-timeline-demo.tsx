@@ -1,16 +1,19 @@
 "use client";
 
-import React from "react";
 import RadialOrbitalTimeline from "@/components/custom/blocks/RadialOrbitalTimeline";
 
 export default function RadialOrbitalTimelineDemo({
-  orbitCount = 2,
+  rings = 2,
+  autoRotate = true,
 }: {
-  orbitCount?: 1 | 2;
+  rings?: 1 | 2;
+  autoRotate?: boolean;
 }) {
   return (
-    <div className="w-full flex items-center justify-center">
-      <RadialOrbitalTimeline orbitCount={orbitCount} />
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-6xl p-4 sm:p-6 md:p-8">
+        <RadialOrbitalTimeline rings={rings} autoRotate={autoRotate} />
+      </div>
     </div>
   );
 }

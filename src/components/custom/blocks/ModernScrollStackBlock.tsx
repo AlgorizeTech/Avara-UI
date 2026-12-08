@@ -24,17 +24,17 @@ export interface ModernScrollStackItem {
   id: string;
   title: string;
   description: string;
-  /** Optional large figure shown above the description (e.g. "48h", "99.9%"). */
+  /** Optional large figure shown above the title (e.g. "48h", "99.9%"). */
   stat?: string;
-  /** Optional small label chip at the right of the card header (e.g. "Velocity"). */
+  /** Optional label pill at the top left of the card (e.g. "01 · VELOCITY"). */
   badge?: string;
   /** Card background (any CSS colour). Leave out to use the theme's card surface. */
   bgColor?: string;
   /** Card text colour (any CSS colour). Leave out to use the theme's text. */
   textColor?: string;
-  /** Icon node shown in the round chip at the start of the header. */
+  /** Icon node shown in the glowing round chip at the top right. */
   icon?: React.ReactNode;
-  /** Image URL shown in the chip instead of `icon`. */
+  /** Image URL shown in the round chip instead of `icon`. */
   image?: string;
   /** Resting tilt in degrees. Only the `fan` and `pile` layouts tilt. */
   rotation?: number;
@@ -43,7 +43,7 @@ export interface ModernScrollStackItem {
 export interface ModernScrollStackProps {
   /** Arrangement of the locked stack: spread sideways, piled, depth deck or title ledger. */
   layout?: ModernScrollStackLayout;
-  /** Surface skin: `default` uses the theme's card, `vivid` fills each card with a colour. */
+  /** `default` keeps each card's own colours (theme card if it has none); `vivid` also colours cards that have none. */
   variant?: "default" | "vivid" | "fan" | "stacked";
   /** Cards to stack on scroll. Defaults depend on `layout`. */
   items?: ModernScrollStackItem[];
@@ -55,7 +55,7 @@ export interface ModernScrollStackProps {
   showHeader?: boolean;
   /** `fan` only: horizontal step (px) between consecutive cards. */
   cardOffsetX?: number;
-  /** `ledger` only: how much of each buried card (px) stays visible above the next. */
+  /** `ledger` only: how much of each buried card (px) stays visible above the next (its label pill and icon). */
   cardPeek?: number;
   /** Vertical scroll distance (px) between cards before they stack. */
   cardGap?: number;
@@ -78,66 +78,86 @@ export interface ModernScrollStackProps {
 export const DEFAULT_MODERN_SCROLL_STACK_ITEMS: ModernScrollStackItem[] = [
   {
     id: "ai-automation",
+    badge: "01 · AUTOMATION",
     title: "AI Automation",
     description:
       "Autonomous workflows that remove repetitive tasks and let operations scale without extra hands.",
     icon: <BotIcon className="size-[18px]" />,
+    bgColor: "#1E1B4B",
+    textColor: "#EEF2FF",
   },
   {
     id: "product-strategy",
+    badge: "02 · STRATEGY",
     title: "Product Strategy",
     description:
       "Data-backed roadmaps that turn ambitious ideas into products the market pulls toward.",
     icon: <CompassIcon className="size-[18px]" />,
+    bgColor: "#065F46",
+    textColor: "#ECFDF5",
   },
   {
     id: "cloud-architecture",
+    badge: "03 · CLOUD",
     title: "Cloud Architecture",
     description:
       "Resilient, low-latency infrastructure built for global scale and zero-downtime deploys.",
     icon: <CloudIcon className="size-[18px]" />,
+    bgColor: "#C2410C",
+    textColor: "#FFF7ED",
   },
   {
     id: "interactive-motion",
+    badge: "04 · MOTION",
     title: "Interactive Motion",
     description:
       "Physics-driven micro-interactions and fluid transitions that make interfaces feel alive.",
     icon: <SparklesIcon className="size-[18px]" />,
+    bgColor: "#581C87",
+    textColor: "#FAF5FF",
   },
 ];
 
 export const DEFAULT_STACKED_SCROLL_STACK_ITEMS: ModernScrollStackItem[] = [
   {
     id: "velocity",
-    badge: "Velocity",
+    badge: "01 · VELOCITY",
     stat: "10x",
-    title: "Faster execution",
-    description: "Automated workflows from the first brief to a production deploy.",
+    title: "Faster Execution",
+    description: "Automated workflows from initial brief to production deploy",
     icon: <RocketIcon className="size-[18px]" />,
+    bgColor: "#1E1B4B",
+    textColor: "#EEF2FF",
   },
   {
     id: "uptime",
-    badge: "Reliability",
+    badge: "02 · RELIABILITY",
     stat: "99.9%",
     title: "Uptime SLA",
-    description: "Multi-region edge clusters with zero-downtime failover.",
+    description: "Multi-region edge clusters with zero-downtime failover",
     icon: <GaugeIcon className="size-[18px]" />,
+    bgColor: "#065F46",
+    textColor: "#ECFDF5",
   },
   {
     id: "turnaround",
-    badge: "Delivery",
+    badge: "03 · DELIVERY",
     stat: "48h",
-    title: "Turnaround time",
-    description: "From brief to a first interactive concept and prototype.",
+    title: "Turnaround Time",
+    description: "From brief to first interactive concept and prototype",
     icon: <ClockIcon className="size-[18px]" />,
+    bgColor: "#C2410C",
+    textColor: "#FFF7ED",
   },
   {
     id: "satisfaction",
-    badge: "Impact",
+    badge: "04 · IMPACT",
     stat: "4.9★",
-    title: "Partner rating",
-    description: "Trusted by high-velocity product teams worldwide.",
+    title: "Partner Rating",
+    description: "Trusted by high-velocity product teams worldwide",
     icon: <StarIcon className="size-[18px]" />,
+    bgColor: "#581C87",
+    textColor: "#FAF5FF",
   },
 ];
 
@@ -153,26 +173,26 @@ const LAYOUTS: Record<
   ModernScrollStackLayout,
   { width: number; height: number; rotations: number[]; stats: boolean }
 > = {
-  fan: { width: 340, height: 380, rotations: [0, 3.5, -4.5, 3.5], stats: false },
-  pile: { width: 460, height: 320, rotations: [0, -6.5, -2.5, 6.5], stats: true },
-  deck: { width: 600, height: 330, rotations: [], stats: true },
-  ledger: { width: 640, height: 330, rotations: [], stats: false },
+  fan: { width: 340, height: 360, rotations: [0, 3.5, -4.5, 3.5], stats: false },
+  pile: { width: 430, height: 308, rotations: [0, -6.5, -2.5, 6.5], stats: true },
+  deck: { width: 480, height: 320, rotations: [], stats: true },
+  ledger: { width: 500, height: 320, rotations: [], stats: false },
 };
 
-/** The two skins. Vivid colours are read per card index unless the item sets its own. */
-const SKINS = {
-  default: {
+/** Card surface: the theme's card, or just the shadow when the card brings its own colour. */
+const SURFACES = {
+  theme: {
     card: `bg-card text-foreground ring-1 ring-[#F7F7F6] dark:ring-border/60 ${TRAY_SHADOW}`,
     veil: "bg-background",
   },
-  vivid: { card: TRAY_SHADOW, veil: "bg-black" },
+  colored: { card: TRAY_SHADOW, veil: "bg-black" },
 } as const;
 
 const VIVID_COLORS = [
-  { bg: "#F7C844", text: "#2B1C06" },
-  { bg: "#EB5E30", text: "#FFFDF9" },
-  { bg: "#98E3AD", text: "#1A4325" },
-  { bg: "#4086D6", text: "#FFFFFF" },
+  { bg: "#1E1B4B", text: "#EEF2FF" },
+  { bg: "#065F46", text: "#ECFDF5" },
+  { bg: "#C2410C", text: "#FFF7ED" },
+  { bg: "#581C87", text: "#FAF5FF" },
 ];
 
 /** Each layout's pose for one card, from its own progress `p` (0 to 1) and the stack `depth` above it. */
@@ -220,7 +240,7 @@ export function ModernScrollStack({
   // `variant="fan" | "stacked"` was the old way to pick the arrangement (deprecated).
   const layout: ModernScrollStackLayout =
     layoutProp ?? (variant === "fan" ? "fan" : variant === "stacked" ? "pile" : "deck");
-  // Both old values were the coloured look.
+  // `vivid` (and both old values) colours every card that has no colour of its own.
   const skin = variant === "default" ? "default" : "vivid";
   const config = LAYOUTS[layout];
 
@@ -582,8 +602,8 @@ export function ModernScrollStack({
           const textColor = item.textColor ?? (vivid ? palette.text : undefined);
           // Tinted text means no theme token to lean on: mute with opacity and tint chips from the text.
           const custom = Boolean(textColor);
-          const chip = custom ? "bg-current/10" : "bg-[#F7F7F6] dark:bg-background/50";
-          const muted = custom ? "opacity-75" : "text-muted-foreground";
+          const surface = SURFACES[custom ? "colored" : "theme"];
+          const muted = custom ? "opacity-85" : "text-muted-foreground";
 
           return (
             <div
@@ -604,8 +624,8 @@ export function ModernScrollStack({
                   innerCardRefs.current[index] = el;
                 }}
                 className={cn(
-                  "pointer-events-auto relative flex origin-top flex-col justify-between overflow-hidden rounded-[1.75rem] p-5 will-change-transform sm:p-7",
-                  SKINS[skin].card,
+                  "pointer-events-auto relative flex origin-top flex-col justify-between overflow-hidden rounded-[1.75rem] p-4 will-change-transform sm:p-8",
+                  surface.card,
                 )}
                 style={{
                   width: `${effectiveCardWidth}px`,
@@ -615,14 +635,33 @@ export function ModernScrollStack({
                   transform: "translate3d(0px, 0px, 0px) rotate(0deg) scale(1)",
                 }}
               >
-                {/* Header: icon chip, title, badge. The part a ledger card keeps showing once buried. */}
-                <div className="relative flex items-center gap-3">
+                {/* Soft corner glow, tinted from the card's text colour. */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -right-20 -top-20 size-48 rounded-full bg-current opacity-20 blur-2xl"
+                />
+
+                {/* Top bar: label pill and icon. This is the strip a ledger card keeps showing once buried. */}
+                <div className="relative flex items-center justify-between gap-3">
+                  {item.badge ? (
+                    <span
+                      data-cell
+                      className="inline-flex min-w-0 items-center gap-2 rounded-full bg-current/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] ring-1 ring-current/15 sm:text-[11px]"
+                    >
+                      <span className="size-1.5 shrink-0 rounded-full bg-current" />
+                      <span className="truncate">{item.badge}</span>
+                    </span>
+                  ) : (
+                    <span />
+                  )}
                   <span
                     data-cell
-                    className={cn(
-                      "flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-full",
-                      chip,
-                    )}
+                    className="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-full ring-1 ring-current/15 sm:size-10"
+                    style={{
+                      background:
+                        "linear-gradient(135deg, color-mix(in oklab, currentColor 30%, transparent), color-mix(in oklab, currentColor 6%, transparent))",
+                      boxShadow: "0 0 22px color-mix(in oklab, currentColor 28%, transparent)",
+                    }}
                   >
                     {item.image ? (
                       <img src={item.image} alt="" className="size-full object-cover" loading="lazy" />
@@ -630,44 +669,39 @@ export function ModernScrollStack({
                       item.icon
                     )}
                   </span>
-                  <h3
-                    data-cell
-                    className="min-w-0 flex-1 truncate text-base font-medium tracking-[-0.01em] sm:text-lg"
-                  >
-                    {item.title}
-                  </h3>
-                  {item.badge && (
-                    <span
-                      data-cell
-                      className={cn(
-                        "shrink-0 rounded-full px-3 py-1 text-xs font-medium",
-                        chip,
-                      )}
-                    >
-                      {item.badge}
-                    </span>
-                  )}
                 </div>
 
-                <div className="relative flex flex-col gap-2 sm:gap-3">
+                {/* Centre: the figure, or the title when there is none. */}
+                <div className="relative my-auto flex flex-col items-center py-1 text-center sm:py-2">
                   {item.stat && (
                     <span
                       data-cell
-                      className="text-[40px] font-semibold leading-none tracking-[-0.03em] tabular-nums sm:text-6xl"
+                      className="text-[40px] font-extrabold leading-none tracking-[-0.04em] tabular-nums sm:text-[62px]"
                     >
                       {item.stat}
                     </span>
                   )}
-                  <p
+                  <h3
                     data-cell
                     className={cn(
-                      "max-w-[38ch] text-pretty text-[13px] leading-relaxed sm:text-sm",
-                      muted,
+                      "text-balance font-semibold leading-tight tracking-[-0.02em]",
+                      item.stat ? "mt-1 text-base sm:mt-2 sm:text-[22px]" : "text-2xl sm:text-[32px]",
                     )}
                   >
-                    {item.description}
-                  </p>
+                    {item.title}
+                  </h3>
                 </div>
+
+                {/* Footer: one divider and the description. */}
+                <p
+                  data-cell
+                  className={cn(
+                    "relative line-clamp-2 border-t border-current/15 pt-3 text-center text-[12px] leading-snug sm:pt-3.5 sm:text-[13.5px]",
+                    muted,
+                  )}
+                >
+                  {item.description}
+                </p>
 
                 {/* Dims a card as the ones above it settle over it. */}
                 <div
@@ -675,7 +709,7 @@ export function ModernScrollStack({
                   ref={(el) => {
                     veilRefs.current[index] = el;
                   }}
-                  className={cn("pointer-events-none absolute inset-0 opacity-0", SKINS[skin].veil)}
+                  className={cn("pointer-events-none absolute inset-0 opacity-0", surface.veil)}
                 />
               </div>
             </div>

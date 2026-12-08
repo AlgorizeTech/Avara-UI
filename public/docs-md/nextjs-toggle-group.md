@@ -1,12 +1,12 @@
 ---
 title: "Shadcn Toggle Group"
-description: "Shadcn Toggle Group. A set of segmented two-state buttons (`ToggleGroup`, `ToggleGroupItem`) supporting single or multiple selection in `default`, `outline`."
+description: "Shadcn Toggle Group. A set of toggle buttons for one choice or many (`ToggleGroup`, `ToggleGroupItem`), in `segmented`."
 url: https://avaraui.com/docs/nextjs/toggle-group
 ---
 
 # Shadcn Toggle Group
 
-A set of segmented two-state buttons (`ToggleGroup`, `ToggleGroupItem`) supporting single or multiple selection in `default`, `outline`, `ghost`, and `segmented` variants.
+A set of toggle buttons for one choice or many (`ToggleGroup`, `ToggleGroupItem`), in `segmented`, `solid` and `chips` looks with a gliding pill and logo support.
 
 ## Installation
 
@@ -23,365 +23,375 @@ npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
 npx shadcn@latest add @avara-ui/toggle-group
 ```
 
-## Toggle Group
-
-Single selection — exactly one item stays active at a time.
-
-- `type="single"` is the default and behaves like radio buttons.
-- `value` is a string here; pair it with `onValueChange`, or use `defaultValue` to stay uncontrolled.
-
-```tsx
-"use client";
-
-import {
-  ToggleGroup,
-  ToggleGroupItem,
-} from "@/components/custom/blocks/ToggleGroupBlock";
-import { AlignCenter, AlignLeft, AlignRight } from "lucide-react";
-import { useState } from "react";
-
-export default function AlignmentGroup() {
-  const [value, setValue] = useState("center");
-
-  return (
-    <ToggleGroup type="single" value={value} onValueChange={setValue}>
-      <ToggleGroupItem value="left" aria-label="Toggle align left">
-        <AlignLeft className="w-4 h-4" />
-      </ToggleGroupItem>
-      <ToggleGroupItem value="center" aria-label="Toggle align center">
-        <AlignCenter className="w-4 h-4" />
-      </ToggleGroupItem>
-      <ToggleGroupItem value="right" aria-label="Toggle align right">
-        <AlignRight className="w-4 h-4" />
-      </ToggleGroupItem>
-    </ToggleGroup>
-  );
-}
-```
-
-## Outline
-
-- Use `variant="outline"` to draw a border around the segment.
-
-```tsx
-"use client";
-
-import { useState } from "react";
-import {
-  ToggleGroup,
-  ToggleGroupItem,
-} from "@/components/custom/blocks/ToggleGroupBlock";
-import { AlignCenter, AlignLeft } from "lucide-react";
-
-export default function OutlineGroup() {
-  const [value, setValue] = useState("left");
-
-  return (
-    <ToggleGroup
-      variant="outline"
-      type="single"
-      value={value}
-      onValueChange={setValue}
-    >
-      <ToggleGroupItem value="left" aria-label="Toggle align left">
-        <AlignLeft className="w-4 h-4" />
-      </ToggleGroupItem>
-      <ToggleGroupItem value="center" aria-label="Toggle align center">
-        <AlignCenter className="w-4 h-4" />
-      </ToggleGroupItem>
-    </ToggleGroup>
-  );
-}
-```
-
-## Ghost
-
-- Use `variant="ghost"` for items that only paint when active — no pill container.
-
-```tsx
-"use client";
-
-import { useState } from "react";
-import {
-  ToggleGroup,
-  ToggleGroupItem,
-} from "@/components/custom/blocks/ToggleGroupBlock";
-import { AlignCenter, AlignLeft } from "lucide-react";
-
-export default function GhostGroup() {
-  const [value, setValue] = useState("left");
-
-  return (
-    <ToggleGroup
-      variant="ghost"
-      type="single"
-      value={value}
-      onValueChange={setValue}
-    >
-      <ToggleGroupItem value="left" aria-label="Toggle align left">
-        <AlignLeft className="w-4 h-4" />
-      </ToggleGroupItem>
-      <ToggleGroupItem value="center" aria-label="Toggle align center">
-        <AlignCenter className="w-4 h-4" />
-      </ToggleGroupItem>
-    </ToggleGroup>
-  );
-}
-```
-
 ## Segmented
 
-A view switch: one highlight slides to the chosen item, which stays chosen when clicked again. The arrow keys move the choice.
+The house switch: one card pill glides to the pressed item, and a fainter pill follows the pointer. Logos stay grey until chosen.
 
-- Use `variant="segmented"` for a pill track with a sliding highlight. It reads best with text labels and `type="single"`.
-
-```tsx
-"use client";
-
-import { useState } from "react";
-import {
-  ToggleGroup,
-  ToggleGroupItem,
-} from "@/components/custom/blocks/ToggleGroupBlock";
-
-export default function PeriodSwitch() {
-  const [period, setPeriod] = useState("month");
-
-  return (
-    <ToggleGroup
-      type="single"
-      variant="segmented"
-      value={period}
-      onValueChange={setPeriod}
-      aria-label="Reporting period"
-    >
-      <ToggleGroupItem value="day">Daily</ToggleGroupItem>
-      <ToggleGroupItem value="week">Weekly</ToggleGroupItem>
-      <ToggleGroupItem value="month">Monthly</ToggleGroupItem>
-    </ToggleGroup>
-  );
-}
-```
-
-## Sizes
-
-- Use `size` to change the item height and padding across the whole group.
+- Default `variant="segmented"` is a well track with one sliding pill. Arrow keys move and choose.
 
 ```tsx
 "use client";
 
+import { ToggleGroup, ToggleGroupItem } from "@/components/custom/blocks/ToggleGroupBlock";
+import { BrandMark } from "@/components/custom/ui/brand-marks";
 import { useState } from "react";
-import {
-  ToggleGroup,
-  ToggleGroupItem,
-} from "@/components/custom/blocks/ToggleGroupBlock";
-import { AlignCenter, AlignLeft } from "lucide-react";
 
-const items = (
-  <>
-    <ToggleGroupItem value="left" aria-label="Toggle align left">
-      <AlignLeft className="w-4 h-4" />
-    </ToggleGroupItem>
-    <ToggleGroupItem value="center" aria-label="Toggle align center">
-      <AlignCenter className="w-4 h-4" />
-    </ToggleGroupItem>
-  </>
-);
-
-export default function GroupSizes() {
-  const [value, setValue] = useState("left");
+export default function PlanSwitch() {
+  const [plan, setPlan] = useState("pro");
 
   return (
-    <div className="flex flex-col items-center gap-6">
-      <ToggleGroup size="sm" type="single" value={value} onValueChange={setValue}>
-        {items}
-      </ToggleGroup>
-      <ToggleGroup size="md" type="single" value={value} onValueChange={setValue}>
-        {items}
-      </ToggleGroup>
-      <ToggleGroup size="lg" type="single" value={value} onValueChange={setValue}>
-        {items}
+    <div className="flex min-h-[200px] items-center justify-center rounded-[1.75rem] bg-card p-4 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] ring-1 ring-[#F7F7F6] sm:p-8 dark:ring-border/60">
+      <ToggleGroup type="single" value={plan} onValueChange={setPlan} aria-label="Plan">
+        <ToggleGroupItem value="starter">
+          <BrandMark name="starter" />
+          Starter
+        </ToggleGroupItem>
+        <ToggleGroupItem value="pro">
+          <BrandMark name="pro" />
+          Pro
+        </ToggleGroupItem>
+        <ToggleGroupItem value="team">
+          <BrandMark name="team" />
+          Team
+        </ToggleGroupItem>
       </ToggleGroup>
     </div>
   );
 }
 ```
 
-## Multiple selection
+## Solid
 
-- Set `type="multiple"` for checkbox behaviour.
-- `value` becomes a **string array** in this mode — passing a bare string selects nothing.
+The same track with an accent-filled pill, for a primary choice such as billing period.
+
+- Use `variant="solid"` for an accent pill. It follows `color`.
 
 ```tsx
 "use client";
 
-import {
-  ToggleGroup,
-  ToggleGroupItem,
-} from "@/components/custom/blocks/ToggleGroupBlock";
-import { Bold, Italic, Underline } from "lucide-react";
+import { ToggleGroup, ToggleGroupItem } from "@/components/custom/blocks/ToggleGroupBlock";
 import { useState } from "react";
 
-export default function FormattingGroup() {
-  const [value, setValue] = useState(["bold"]);
+export default function BillingSwitch() {
+  const [billing, setBilling] = useState("yearly");
 
   return (
-    <ToggleGroup type="multiple" value={value} onValueChange={setValue}>
-      <ToggleGroupItem value="bold" aria-label="Toggle bold">
-        <Bold className="w-4 h-4" />
-      </ToggleGroupItem>
-      <ToggleGroupItem value="italic" aria-label="Toggle italic">
-        <Italic className="w-4 h-4" />
-      </ToggleGroupItem>
-      <ToggleGroupItem value="underline" aria-label="Toggle underline">
-        <Underline className="w-4 h-4" />
-      </ToggleGroupItem>
-    </ToggleGroup>
+    <div className="flex min-h-[200px] items-center justify-center rounded-[1.75rem] bg-card p-4 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] ring-1 ring-[#F7F7F6] sm:p-8 dark:ring-border/60">
+      <ToggleGroup
+        type="single"
+        variant="solid"
+        value={billing}
+        onValueChange={setBilling}
+        aria-label="Billing period"
+      >
+        <ToggleGroupItem value="monthly">Monthly</ToggleGroupItem>
+        <ToggleGroupItem value="yearly">Yearly · save 20%</ToggleGroupItem>
+      </ToggleGroup>
+    </div>
+  );
+}
+```
+
+## Chips
+
+Separate soft chips that wrap on small screens. Pressed chips take a tint.
+
+- Use `variant="chips"` with `type="multiple"` for pick-many sets.
+
+```tsx
+"use client";
+
+import { ToggleGroup, ToggleGroupItem } from "@/components/custom/blocks/ToggleGroupBlock";
+import { BrandMark } from "@/components/custom/ui/brand-marks";
+import { useState } from "react";
+
+export default function StackPicker() {
+  const [stack, setStack] = useState<string[]>(["react", "typescript"]);
+
+  return (
+    <div className="flex min-h-[200px] items-center justify-center rounded-[1.75rem] bg-card p-4 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] ring-1 ring-[#F7F7F6] sm:p-8 dark:ring-border/60">
+      <ToggleGroup
+        type="multiple"
+        variant="chips"
+        value={stack}
+        onValueChange={setStack}
+        aria-label="Tech stack"
+        className="justify-center"
+      >
+        <ToggleGroupItem value="react">
+          <BrandMark name="react" />
+          React
+        </ToggleGroupItem>
+        <ToggleGroupItem value="nextjs">
+          <BrandMark name="nextjs" />
+          Next.js
+        </ToggleGroupItem>
+        <ToggleGroupItem value="vite">
+          <BrandMark name="vite" />
+          Vite
+        </ToggleGroupItem>
+        <ToggleGroupItem value="vue">
+          <BrandMark name="vue" />
+          Vue
+        </ToggleGroupItem>
+        <ToggleGroupItem value="typescript">
+          <BrandMark name="typescript" />
+          TypeScript
+        </ToggleGroupItem>
+        <ToggleGroupItem value="tailwind">
+          <BrandMark name="tailwind" />
+          Tailwind
+        </ToggleGroupItem>
+      </ToggleGroup>
+    </div>
+  );
+}
+```
+
+## Payment
+
+Chips with a single choice, one logo each.
+
+- `type="single"` keeps one chip pressed; `value` is a string.
+
+```tsx
+"use client";
+
+import { ToggleGroup, ToggleGroupItem } from "@/components/custom/blocks/ToggleGroupBlock";
+import { BrandMark } from "@/components/custom/ui/brand-marks";
+import { useState } from "react";
+
+export default function PaymentMethod() {
+  const [card, setCard] = useState("visa");
+
+  return (
+    <div className="flex min-h-[200px] items-center justify-center rounded-[1.75rem] bg-card p-4 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] ring-1 ring-[#F7F7F6] sm:p-8 dark:ring-border/60">
+      <ToggleGroup
+        type="single"
+        variant="chips"
+        value={card}
+        onValueChange={setCard}
+        aria-label="Payment method"
+        className="justify-center"
+      >
+        <ToggleGroupItem value="visa">
+          <BrandMark name="visa" />
+          Visa
+        </ToggleGroupItem>
+        <ToggleGroupItem value="mastercard">
+          <BrandMark name="mastercard" />
+          Mastercard
+        </ToggleGroupItem>
+        <ToggleGroupItem value="paypal">
+          <BrandMark name="paypal" />
+          PayPal
+        </ToggleGroupItem>
+        <ToggleGroupItem value="bank">
+          <BrandMark name="bank" />
+          Bank
+        </ToggleGroupItem>
+      </ToggleGroup>
+    </div>
+  );
+}
+```
+
+## Sizes
+
+Three heights, with smaller text on phones.
+
+- Use `size` to set the track height.
+
+```tsx
+"use client";
+
+import { ToggleGroup, ToggleGroupItem } from "@/components/custom/blocks/ToggleGroupBlock";
+import { useState } from "react";
+
+export default function GroupSizes() {
+  const [level, setLevel] = useState("md");
+
+  return (
+    <div className="flex min-h-[200px] items-center justify-center rounded-[1.75rem] bg-card p-4 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] ring-1 ring-[#F7F7F6] sm:p-8 dark:ring-border/60">
+      <div className="flex flex-col items-center gap-4">
+        {(["sm", "md", "lg"] as const).map((s) => (
+          <ToggleGroup key={s} size={s} value={level} onValueChange={setLevel} aria-label={`Size ${s}`}>
+            <ToggleGroupItem value="sm">Small</ToggleGroupItem>
+            <ToggleGroupItem value="md">Medium</ToggleGroupItem>
+            <ToggleGroupItem value="lg">Large</ToggleGroupItem>
+          </ToggleGroup>
+        ))}
+      </div>
+    </div>
+  );
+}
+```
+
+## Multiple
+
+A segmented track where every pressed item lifts on its own.
+
+- Set `type="multiple"` and pass `value` as a string array.
+
+```tsx
+"use client";
+
+import { ToggleGroup, ToggleGroupItem } from "@/components/custom/blocks/ToggleGroupBlock";
+import { useState } from "react";
+
+export default function PlanFilters() {
+  const [tags, setTags] = useState<string[]>(["free"]);
+
+  return (
+    <div className="flex min-h-[200px] items-center justify-center rounded-[1.75rem] bg-card p-4 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] ring-1 ring-[#F7F7F6] sm:p-8 dark:ring-border/60">
+      <ToggleGroup type="multiple" value={tags} onValueChange={setTags} aria-label="Plan filters">
+        <ToggleGroupItem value="free">Free</ToggleGroupItem>
+        <ToggleGroupItem value="paid">Paid</ToggleGroupItem>
+        <ToggleGroupItem value="beta">Beta</ToggleGroupItem>
+      </ToggleGroup>
+    </div>
   );
 }
 ```
 
 ## Disabled
 
-- Set `disabled` on the group to lock every item at once, rather than disabling them one by one.
+Lock the whole group at once.
+
+- Set `disabled` on the group to lock every item.
 
 ```tsx
 "use client";
 
-import { useState } from "react";
-import {
-  ToggleGroup,
-  ToggleGroupItem,
-} from "@/components/custom/blocks/ToggleGroupBlock";
-import { AlignCenter, AlignLeft } from "lucide-react";
+import { ToggleGroup, ToggleGroupItem } from "@/components/custom/blocks/ToggleGroupBlock";
+import { BrandMark } from "@/components/custom/ui/brand-marks";
 
-export default function DisabledGroup() {
-  const [value, setValue] = useState("left");
-
+export default function LockedPlan() {
   return (
-    <ToggleGroup disabled type="single" value={value} onValueChange={setValue}>
-      <ToggleGroupItem value="left" aria-label="Toggle align left">
-        <AlignLeft className="w-4 h-4" />
-      </ToggleGroupItem>
-      <ToggleGroupItem value="center" aria-label="Toggle align center">
-        <AlignCenter className="w-4 h-4" />
-      </ToggleGroupItem>
-    </ToggleGroup>
+    <div className="flex min-h-[200px] items-center justify-center rounded-[1.75rem] bg-card p-4 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] ring-1 ring-[#F7F7F6] sm:p-8 dark:ring-border/60">
+      <ToggleGroup type="single" defaultValue="pro" disabled aria-label="Plan (locked)">
+        <ToggleGroupItem value="starter">
+          <BrandMark name="starter" />
+          Starter
+        </ToggleGroupItem>
+        <ToggleGroupItem value="pro">
+          <BrandMark name="pro" />
+          Pro
+        </ToggleGroupItem>
+        <ToggleGroupItem value="team">
+          <BrandMark name="team" />
+          Team
+        </ToggleGroupItem>
+      </ToggleGroup>
+    </div>
   );
 }
 ```
 
 ## About Shadcn Toggle Group
 
-**What it is.** A context-driven button group (`ToggleGroup` + `ToggleGroupItem`) supporting `type="single"` (string value) and `type="multiple"` (string array value) across `default`, `outline`, `ghost`, and sliding `segmented` variants.
+**What it is.** A set of toggle buttons for one choice or many, with three skins: a well track with a gliding pill, the same track with an accent pill, and separate chips.
 
-**How it is built.** Shares selection state, `variant`, `size`, and `disabled` from `ToggleGroup` context to every child `ToggleGroupItem`, with arrow-key navigation in `segmented` mode.
+**How it is built.** One DOM structure with a lookup table per skin. The pressed pill is measured from the item and slides with a Soft settle transition, blurring slightly in flight. A second, fainter pill follows the pointer through `useHoverPill`. No animation library, theme tokens only, and `prefers-reduced-motion` shows the end state.
 
-**When to use it.** Use `ToggleGroup` for rich-text formatting toolbars, view switchers, and segmented option bars. For standalone binary toggles, use [Toggle](https://avaraui.com/docs/nextjs/toggle).
+**When to use it.** Billing periods, plan pickers, view switches and filter bars where every option should stay visible. Logos in the items make pickers (payment, stack, plan) read at a glance. For switching between panels of content, use [Vertical Tabs](https://avaraui.com/docs/nextjs/vertical-tabs).
 
 ## For AI agents
 
 **When to use**
 
-- Single-choice segmented view switchers (`variant="segmented"`, `type="single"`)
-- Multi-choice formatting toolbars (`type="multiple"`)
+- View switches, billing periods and plan pickers with 2 to 6 options
+- Pick-many filter bars and logo pickers (`type="multiple"`, `variant="chips"`)
 
 **When not to use**
 
-- Standalone on/off buttons — use [Toggle](https://avaraui.com/docs/nextjs/toggle)
-- Full tab panels with associated content — use [Vertical Tabs](https://avaraui.com/docs/nextjs/vertical-tabs)
+- Panels of content under the control: use [Vertical Tabs](https://avaraui.com/docs/nextjs/vertical-tabs)
+- One independent on/off control: use [Toggle](https://avaraui.com/docs/nextjs/toggle)
 
 **Agent notes**
 
-- Named exports: `ToggleGroup`, `ToggleGroupItem` from `@/components/custom/blocks/ToggleGroupBlock`
-- `type="single"` expects a `string` `value`; `type="multiple"` expects a `string[]` `value` (passing a bare string selects nothing)
+- Import `{ ToggleGroup, ToggleGroupItem }` from `@/components/custom/blocks/ToggleGroupBlock`; logos come from `@/components/custom/ui/brand-marks`.
+- The old `default`, `outline` and `ghost` variants are gone. Use `segmented` (default), `solid` or `chips`; ask the user which look they want.
 
-**Ask before you pick.** This page has 4 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+**Ask before you pick.** This page has 3 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
 
-All 4 options as live previews: https://avaraui.com/view/toggle-group
+All 3 options as live previews: https://avaraui.com/view/toggle-group
 
-**When to use it.** A set of segmented two-state buttons for settings and rich-text toolbars, in four looks: the default, outlined, ghost and a sliding pill track.
+**When to use it.** A set of toggle buttons for one choice or many, in three looks: a well track with a gliding pill, the same track with an accent pill, and separate chips.
 
 **Gotchas:**
 
-- All four are looks of the one `toggle-group` item: install it once and set `variant` from the index.
+- All three are looks of the one `toggle-group` item: install it once and set `variant` from the index.
 - Single or multiple selection is the `type` prop (`multiple` takes a string array as `value`), and `size` and `disabled` are props on any look.
-- The sliding pill track reads best with text labels and `type="single"`.
+- `color` only styles `solid` and `chips`; `segmented` follows the house tab look.
 
-### The 4 variants
+### The 3 variants
 
-1. **Default** (`default`): The default segmented group, behaving like radio buttons in single mode.
-   - Live: https://avaraui.com/view/toggle-group/default
-   - Best for: a general settings or view switcher
-   - Avoid if: you want a border around the group or a sliding highlight
-   - Traits: default look, single or multiple selection
-   - Install: `npx shadcn@latest add @avara-ui/toggle-group`
-   - Docs: https://avaraui.com/docs/nextjs/toggle-group#toggle-group
-2. **Outline** (`outline`): A border is drawn around the segment.
-   - Live: https://avaraui.com/view/toggle-group/outline
-   - Best for: a toolbar where the group should be clearly bounded
-   - Avoid if: you want a lighter look
-   - Traits: bordered segment
-   - Install: `npx shadcn@latest add @avara-ui/toggle-group`
-   - Set these props: `{"variant":"outline"}`
-   - Docs: https://avaraui.com/docs/nextjs/toggle-group#outline
-3. **Ghost** (`ghost`): Items paint only when active, with no pill container.
-   - Live: https://avaraui.com/view/toggle-group/ghost
-   - Best for: a rich-text toolbar where the buttons should stay light
-   - Avoid if: you want the group to read as one control
-   - Traits: paints only when active, no container
-   - Install: `npx shadcn@latest add @avara-ui/toggle-group`
-   - Set these props: `{"variant":"ghost"}`
-   - Docs: https://avaraui.com/docs/nextjs/toggle-group#ghost
-4. **Segmented pill** (`segmented`): A pill track with a sliding highlight.
+1. **Segmented** (`segmented`): A well track with one card pill that glides to the pressed item and a fainter pill that follows the pointer.
    - Live: https://avaraui.com/view/toggle-group/segmented
-   - Best for: a text-labelled single choice such as a tab-like switcher
-   - Avoid if: you need multiple selection or icon-only items
-   - Traits: pill track, sliding highlight
+   - Best for: a view switch or plan picker with 2 to 5 options
+   - Avoid if: the options are many and need to wrap
+   - Traits: default look, sliding pill, logos stay grey until chosen
    - Install: `npx shadcn@latest add @avara-ui/toggle-group`
-   - Set these props: `{"variant":"segmented"}`
    - Docs: https://avaraui.com/docs/nextjs/toggle-group#segmented
+2. **Solid** (`solid`): The same track with an accent-filled pill.
+   - Live: https://avaraui.com/view/toggle-group/solid
+   - Best for: a primary choice such as billing period
+   - Avoid if: you want a neutral look
+   - Traits: accent pill, follows color
+   - Install: `npx shadcn@latest add @avara-ui/toggle-group`
+   - Set these props: `{"variant":"solid"}`
+   - Docs: https://avaraui.com/docs/nextjs/toggle-group#solid
+3. **Chips** (`chips`): Separate soft chips that wrap on small screens; pressed chips take a tint.
+   - Live: https://avaraui.com/view/toggle-group/chips
+   - Best for: pick-many filters; logo pickers for stack or payment
+   - Avoid if: you need one gliding highlight
+   - Traits: no track, wraps, tinted when pressed
+   - Install: `npx shadcn@latest add @avara-ui/toggle-group`
+   - Set these props: `{"variant":"chips"}`
+   - Docs: https://avaraui.com/docs/nextjs/toggle-group#chips
 
 ## Props Reference
 
-| Component | Prop | Type | Default | Description |
-| --- | --- | --- | --- | --- |
-| `ToggleGroup` | `type` | `"single" \| "multiple"` | `"single"` | Determines the selection behavior. `"single"` acts like radio buttons, while `"multiple"` acts like checkboxes. |
-| `ToggleGroup` | `value` | `string \| string[]` | `undefined` | The controlled value of the group. Pass a string for the `single` type, or an array of strings for the `multiple` type. |
-| `ToggleGroup` | `defaultValue` | `string \| string[]` | `undefined` | The initial value if you are using the component in an uncontrolled manner. |
-| `ToggleGroup` | `onValueChange` | `(value: string \| string[]) => void` | `undefined` | A callback fired whenever the active selection changes. |
-| `ToggleGroup` | `variant` | `"default" \| "outline" \| "ghost" \| "segmented"` | `"default"` | The architectural style of the group. The `default` variant wraps the items in a styled pill container; `segmented` is a pill track whose highlight slides to the pressed item, keeps a single choice pressed, and moves it with the arrow keys. |
-| `ToggleGroup` | `color` | `"primary" \| "indigo" \| "rose" \| "emerald" \| "zinc" \| string` | `"primary"` | The dynamic accent color applied to active items. `"primary"` follows your theme's `--primary` token; custom hex codes are fully supported. |
-| `ToggleGroup` | `size` | `"sm" \| "md" \| "lg"` | `"md"` | Uniformly controls the height, padding, and text size of all child toggle items. |
-| `ToggleGroup` | `disabled` | `boolean` | `false` | If true, completely disables all interaction for every item inside the group. |
-| `ToggleGroupItem` | `value` | `string` | Required | The unique identifier for this specific toggle button. This is the value passed to `onValueChange`. |
-| `ToggleGroupItem` | `disabled` | `boolean` | `false` | Disables this specific item, independently of the parent group's disabled state. |
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `ToggleGroup` `type` | `"single" \| "multiple"` | `"single"` | Radio behaviour or checkbox behaviour. Sets the type of `value`. |
+| `ToggleGroup` `value / defaultValue` | `string \| string[]` | `undefined` | Controlled or starting choice. A string for single, an array for multiple. |
+| `ToggleGroup` `onValueChange` | `(value) => void` | `undefined` | Called with the new string or array. |
+| `ToggleGroup` `variant` | `"segmented" \| "solid" \| "chips"` | `"segmented"` | Skin of the same group: sliding card pill, sliding accent pill, or separate chips. |
+| `ToggleGroup` `size` | `"sm" \| "md" \| "lg"` | `"md"` | Track height. Item text is smaller on phones. |
+| `ToggleGroup` `color` | `string` | `"primary"` | Accent for `solid` and `chips`: primary, indigo, rose, emerald, zinc or a hex. `segmented` ignores it. |
+| `ToggleGroup` `disabled` | `boolean` | `false` | Locks every item. |
+| `ToggleGroup` `deselectable` | `boolean` | `false` | Single only: a click on the pressed item clears the choice (`""`). |
+| `ToggleGroup` `intro` | `boolean` | `true` | Blurs the items in one by one on first mount. |
+| `ToggleGroupItem` `value` | `string` | `required` | Identifier. Also the key in `value`. |
+| `ToggleGroupItem` `disabled` | `boolean` | `false` | Locks one item. |
 
 ## Works with other components
 
-- Pair `ToggleGroup` with [Tooltip](https://avaraui.com/docs/nextjs/tooltip) for icon-only toolbar actions.
-- Use [Toggle](https://avaraui.com/docs/nextjs/toggle) when controls are independent rather than grouped.
-- Combine `variant="segmented"` with [Table](https://avaraui.com/docs/nextjs/table) or [Chart](https://avaraui.com/docs/nextjs/chart) view switchers.
+- Use [Toggle](https://avaraui.com/docs/nextjs/toggle) when a control is independent rather than part of a set.
+- Pick [Vertical Tabs](https://avaraui.com/docs/nextjs/vertical-tabs) when the choice swaps a panel of content.
+- Pair `chips` with [Popover](https://avaraui.com/docs/nextjs/popover) for compact filter menus.
 
 ## How do I build a single-select segmented control in React?
 
-Use `ToggleGroup` with `type="single"` and `variant="segmented"`, then add a `ToggleGroupItem` with a unique `value` for each option. Control it with `value` and `onValueChange`, or give it `defaultValue` to leave state to the component.
+Render `ToggleGroup` with `type="single"`, pass `value` and `onValueChange`, and add `ToggleGroupItem` children. One pill glides to the pressed item over 700 ms, and a clicked item stays chosen unless you set `deselectable`.
 
-## Why does type="multiple" require a string array?
+## Why does type="multiple" take a string array?
 
-With `type="multiple"`, `ToggleGroup` tracks several active keys at once, so `value` and `defaultValue` must be `string[]`. Passing a single string selects nothing. With `type="single"` the value is a plain string, and `"single"` is the default type.
+Each pressed item is one entry in `value`, and `onValueChange` receives the new array. In this mode every pressed item draws its own background instead of sharing one sliding pill.
 
-## How does variant="segmented" differ from default?
+## Which variant should I pick?
 
-`variant="segmented"` renders a pill track with a sliding active highlight, keeps one item selected when it is clicked again, and supports arrow-key navigation. It suits text-labelled view switches. The default variant wraps the items in a plain styled container.
+`segmented` is the house tab look and ignores `color`. `solid` fills the pill with the accent. `chips` drops the track and wraps onto new lines on narrow screens, so it suits logo pickers.
 
-## How do I disable one item or the whole group?
+## How do I add a logo to an item?
 
-Set `disabled` on `ToggleGroup` to block interaction for every item, or on a single `ToggleGroupItem` to disable only that item. The item setting is independent of the group setting, and both default to `false`.
+Put a `BrandMark` (or any SVG) as the first child of `ToggleGroupItem`. Direct-child SVGs are sized `size-4` and stay grey and faded until their item is pressed.
 
-## How do I change the colour or size of a ToggleGroup?
+## Does it work with the keyboard?
 
-Use `color` on the group, which accepts `"primary"`, `"indigo"`, `"rose"`, `"emerald"`, `"zinc"` or a custom string, and tints active items. `"primary"` follows your theme. `size` sets height, padding and text size for all items with `"sm"`, `"md"` or `"lg"`.
+Yes. A single group is a `radiogroup`: the arrow keys, Home and End move focus and choose, and only the chosen item is in the tab order. A multiple group is a `group` of `aria-pressed` buttons, and the arrows move focus only.
 
 ---
 

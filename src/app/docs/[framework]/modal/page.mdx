@@ -27,7 +27,7 @@ A controlled modal that grows out of the button that opened it, with `standard`,
           prop: "variant",
           value: '"standard"',
           effect:
-            "for an icon, badge, title and description, with your content in between and the buttons below.",
+            "for a title with a status chip, a description, with your content in between and the buttons below.",
         },
       ],
       props: { example: "update" },
@@ -262,7 +262,7 @@ A controlled modal that grows out of the button that opened it, with `standard`,
           <code>undefined</code>
         </td>
         <td>
-          A status chip above the title.
+          A status chip beside the title. A long title is cut with an ellipsis so the chip stays visible.
         </td>
       </tr>
       <tr>
@@ -279,7 +279,7 @@ A controlled modal that grows out of the button that opened it, with `standard`,
           <code>undefined</code>
         </td>
         <td>
-          Replaces the variant's icon. Use an animated icon from <code>ui/animated-icons</code>.
+          Replaces the warning icon of a <code>confirmation</code> modal. Other variants start with the title and show no icon.
         </td>
       </tr>
       <tr>

@@ -23,97 +23,291 @@ npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
 npx shadcn@latest add @avara-ui/progress
 ```
 
-## Progress
+## Upload queue
 
-The bare bar. Drag the slider above to move it; hover the bar for the readout.
+A tray of brand-logo rows, each a `ProgressField` over a `Progress`. Rows blur in top to bottom; the four statuses are real states, not mock-ups.
 
-- `value` and `max` are all it needs — the percentage is derived from the two.
-- `tooltip` shows the percentage in a bubble at the fill's edge on hover; pass a function to format it.
-- `animate` is on by default: the fill sweeps in from zero when the bar first appears and every later change tweens instead of jumping. `duration` sets the mount run in milliseconds.
+- `status` turns the readout and hint green, amber or red and swaps in an animated glyph, so a failed file is obvious without reading it.
+- `barSize="sm"` keeps a bar slim enough to sit beside a logo tile on a narrow phone.
 
 ```tsx
-import { Progress } from "@/components/custom/blocks/ProgressBlock";
+import { useEffect, useState } from "react";
+import {
+  Progress,
+  ProgressField,
+  ProgressStatus,
+} from "@/components/custom/blocks/ProgressBlock";
 
-export default function ProgressDemo() {
-  // tooltip shows the percentage on hover; pass a function to format it.
-  return <Progress value={45} max={100} tooltip />;
+const LOGO = (name: string) => `https://svgl.app/library/${name}.svg`;
+
+const FILES: {
+  name: string;
+  logo: string;
+  value: number;
+  status: ProgressStatus;
+  hint: string;
+}[] = [
+  { name: "Brand guidelines", logo: "drive", value: 72, status: "active", hint: "84 MB · about a minute left" },
+  { name: "Launch notes", logo: "notion", value: 100, status: "success", hint: "2.1 MB · uploaded" },
+  { name: "Customer export", logo: "slack", value: 58, status: "error", hint: "Connection lost · tap to retry" },
+  { name: "Inbox archive", logo: "gmail", value: 31, status: "warning", hint: "Slow network · still going" },
+];
+
+export default function UploadQueue() {
+  // Rows blur in one after another, top to bottom.
+  const [arrived, setArrived] = useState(false);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setArrived(true));
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
+  return (
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-xl p-4 sm:p-6 md:p-8">
+        <div className="rounded-[1.75rem] bg-card p-3 ring-1 ring-[#F7F7F6] shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] dark:ring-border/60 sm:p-4">
+          <div className="flex items-baseline justify-between px-2 pb-2 pt-1">
+            <h3 className="text-sm font-medium text-foreground">Uploading</h3>
+            <span className="text-xs text-muted-foreground">{FILES.length} files</span>
+          </div>
+          <ul className="flex flex-col">
+            {FILES.map((file, i) => (
+              <li
+                key={file.name}
+                style={{ transitionDelay: `${i * 60}ms` }}
+                className={`flex items-center gap-3 rounded-[1.25rem] p-2 transition-[opacity,transform,filter,background-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-muted/50 motion-reduce:transition-none sm:gap-4 ${
+                  arrived ? "" : "translate-y-3.5 opacity-0 blur-[10px]"
+                }`}
+              >
+                <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-[#F7F7F6] dark:bg-white/90 sm:size-11">
+                  <img src={LOGO(file.logo)} alt="" className="size-5 sm:size-6" />
+                </span>
+                <ProgressField
+                  className="min-w-0 flex-1"
+                  label={file.name}
+                  value={file.value}
+                  status={file.status}
+                  hint={file.hint}
+                >
+                  <Progress value={file.value} status={file.status} barSize="sm" />
+                </ProgressField>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  );
+}
+```
+
+## Storage breakdown
+
+A multi-colour `MultiProgress` under a sliding-pill period switch. Hover the legend and one highlight follows the pointer.
+
+- Compose `MultiProgress` with one `ProgressSegment` per slice; each takes its own `color` and fills from zero when the tab's panel blurs in.
+
+```tsx
+import {
+  MultiProgress,
+  ProgressSegment,
+} from "@/components/custom/blocks/ProgressBlock";
+import { VerticalTabs } from "@/components/custom/blocks/VerticalTabs";
+import { useHoverPill } from "@/lib/animate";
+
+const LOGO = (name: string) => `https://svgl.app/library/${name}.svg`;
+
+type Slice = { label: string; value: number; color: string; dot: string };
+
+// One segment colour per kind, with the matching legend dot.
+const SLICES: Record<string, Slice[]> = {
+  week: [
+    { label: "Photos", value: 34, color: "emerald", dot: "bg-emerald-600" },
+    { label: "Videos", value: 21, color: "rose", dot: "bg-rose-600" },
+    { label: "Documents", value: 18, color: "primary", dot: "bg-primary" },
+    { label: "System", value: 9, color: "zinc", dot: "bg-zinc-400" },
+  ],
+  month: [
+    { label: "Photos", value: 41, color: "emerald", dot: "bg-emerald-600" },
+    { label: "Videos", value: 28, color: "rose", dot: "bg-rose-600" },
+    { label: "Documents", value: 22, color: "primary", dot: "bg-primary" },
+    { label: "System", value: 9, color: "zinc", dot: "bg-zinc-400" },
+  ],
+  year: [
+    { label: "Photos", value: 52, color: "emerald", dot: "bg-emerald-600" },
+    { label: "Videos", value: 61, color: "rose", dot: "bg-rose-600" },
+    { label: "Documents", value: 34, color: "primary", dot: "bg-primary" },
+    { label: "System", value: 9, color: "zinc", dot: "bg-zinc-400" },
+  ],
+};
+
+const MAX = 250;
+
+function Breakdown({ slices }: { slices: Slice[] }) {
+  // One hover highlight that slides to the row under the pointer.
+  const { containerProps, pillRef } = useHoverPill<HTMLUListElement>();
+  const used = slices.reduce((sum, s) => sum + s.value, 0);
+
+  return (
+    <div className="rounded-[1.25rem] bg-[#F7F7F6]/60 p-3 dark:bg-background/30 sm:p-4">
+      <p className="px-1 pb-3 text-2xl font-medium tabular-nums text-foreground sm:text-3xl">
+        {used} GB
+        <span className="pl-2 text-xs font-normal text-muted-foreground sm:text-sm">
+          of {MAX} GB used
+        </span>
+      </p>
+      <MultiProgress max={MAX} barSize="lg" gap={3} className="bg-card/80 shadow-none dark:bg-card/40">
+        {slices.map((s) => (
+          <ProgressSegment
+            key={s.label}
+            value={s.value}
+            color={s.color}
+            label={`${s.label}: ${s.value} GB`}
+          />
+        ))}
+      </MultiProgress>
+      <ul {...containerProps} className="relative mt-4 flex flex-col">
+        <span
+          ref={pillRef}
+          aria-hidden
+          className="pointer-events-none absolute left-0 top-0 rounded-2xl bg-card/70 opacity-0"
+        />
+        {slices.map((s) => (
+          <li
+            key={s.label}
+            data-pill
+            className="relative z-10 flex items-center gap-3 rounded-2xl px-3 py-2 text-sm"
+          >
+            <span className={`size-2.5 rounded-full ${s.dot}`} />
+            <span className="text-foreground">{s.label}</span>
+            <span className="ml-auto tabular-nums text-muted-foreground">
+              {s.value} GB
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export default function StorageBreakdown() {
+  return (
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-xl p-4 sm:p-6 md:p-8">
+        <div className="rounded-[1.75rem] bg-card p-4 ring-1 ring-[#F7F7F6] shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] dark:ring-border/60 sm:p-5">
+          <div className="mb-4 flex items-center gap-3">
+            <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-[#F7F7F6] dark:bg-white/90">
+              <img src={LOGO("drive")} alt="" className="size-5" />
+            </span>
+            <div className="min-w-0">
+              <h3 className="text-sm font-medium text-foreground">Google Drive</h3>
+              <p className="text-xs text-muted-foreground">Storage by file type</p>
+            </div>
+          </div>
+          <VerticalTabs
+            variant="pill"
+            bare
+            className="gap-4"
+            contentClassName="rounded-none bg-transparent p-0 shadow-none ring-0 md:p-0 dark:ring-0"
+            orientation="horizontal"
+            defaultActiveId="week"
+            tabs={[
+              { id: "week", label: "Week", content: <Breakdown slices={SLICES.week} /> },
+              { id: "month", label: "Month", content: <Breakdown slices={SLICES.month} /> },
+              { id: "year", label: "Year", content: <Breakdown slices={SLICES.year} /> },
+            ]}
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+```
+
+## Rings with logos
+
+`CircularProgress` with a logo in the centre. `stages` shifts a ring to amber as it nears its limit.
+
+- `children` replaces the centred percentage, so a logo, icon or count can sit inside the ring.
+
+```tsx
+import { CircularProgress } from "@/components/custom/blocks/ProgressBlock";
+
+const LOGO = (name: string) => `https://svgl.app/library/${name}.svg`;
+
+const GOALS = [
+  { label: "Drive", note: "Storage", logo: "drive", value: 72 },
+  { label: "Slack", note: "Seats", logo: "slack", value: 48 },
+  { label: "Notion", note: "Pages", logo: "notion", value: 91 },
+];
+
+export default function IntegrationGoals() {
+  return (
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-xl p-4 sm:p-6 md:p-8">
+        <div className="grid grid-cols-3 gap-2 rounded-[1.75rem] bg-card p-3 ring-1 ring-[#F7F7F6] shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] dark:ring-border/60 sm:gap-3 sm:p-4">
+          {GOALS.map((goal) => (
+            <div
+              key={goal.label}
+              className="flex flex-col items-center gap-3 rounded-[1.25rem] bg-[#F7F7F6] px-2 py-4 dark:bg-background/50 sm:py-5"
+            >
+              <CircularProgress
+                value={goal.value}
+                barSize="sm"
+                circleSize={76}
+                showValue={false}
+                stages={[
+                  { from: 0, color: "primary" },
+                  { from: 90, color: "amber" },
+                ]}
+              >
+                <img src={LOGO(goal.logo)} alt="" className="size-7 sm:size-8" />
+              </CircularProgress>
+              <div className="text-center">
+                <p className="text-sm font-medium tabular-nums text-foreground">
+                  {goal.value}%
+                </p>
+                <p className="text-[11px] text-muted-foreground sm:text-xs">
+                  {goal.label} · {goal.note}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
 }
 ```
 
 ## Circular progress
 
-The same value, drawn as a ring.
+The same value drawn as a ring: the default percentage readout, and a custom centre.
 
-- `circleSize={140}` sets the outer diameter in pixels; `barSize` still controls the ring thickness.
-- `variant="glow"` lights the filled arc with the theme color instead of leaving it flat.
-
-```tsx
-import { CircularProgress } from "@/components/custom/blocks/ProgressBlock";
-
-export default function UploadRing() {
-  return (
-    <CircularProgress
-      value={68}
-      max={100}
-      circleSize={140}
-      barSize="md"
-      variant="glow"
-      color="indigo"
-    />
-  );
-}
-```
-
-## Circular with a custom center
-
-- Pass `children` to replace the centred percentage with anything — a count, an icon, a caption. As a function, `(value, max) => node`, it receives the value while it counts up so the centre animates with the arc.
+- `circleSize` sets the outer diameter in pixels; `barSize` still controls the ring thickness.
+- `children` replaces the centred percentage with anything. As a function, `(value, max) => node`, it receives the value while it counts up so the centre animates with the arc.
 
 ```tsx
 import { CircularProgress } from "@/components/custom/blocks/ProgressBlock";
 
-export default function CreditsRing() {
-  const used = 68;
-
+export default function CircularRings() {
   return (
-    // Children replace the centred percentage entirely. As a function they
-    // receive the value while it counts up, so the number animates with the arc.
-    <CircularProgress value={used} max={100} circleSize={160} barSize="lg">
-      {(shown) => (
-        <>
-          <span className="text-3xl font-semibold tabular-nums">{shown}</span>
-          <span className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
-            of 100 credits
-          </span>
-        </>
-      )}
-    </CircularProgress>
-  );
-}
-```
+    <div className="w-full">
+      <div className="mx-auto flex w-full max-w-xl flex-wrap items-center justify-center gap-8 p-4 sm:gap-12 sm:p-6 md:p-8">
+        {/* The default readout: the percentage, counted up in step with the arc. */}
+        <CircularProgress value={68} variant="glow" circleSize={132} tooltip />
 
-## Statuses
-
-The four states side by side.
-
-- `status="active"` is the default and draws the theme colour; the other three use the conventional semantic hues on every brand.
-
-```tsx
-import { Progress, ProgressField } from "@/components/custom/blocks/ProgressBlock";
-
-export default function SyncStatus() {
-  return (
-    <div className="flex flex-col gap-6">
-      <ProgressField label="Syncing videos" value={71} status="warning" hint="Slow connection — still going.">
-        <Progress value={71} status="warning" />
-      </ProgressField>
-
-      <ProgressField label="Syncing documents" value={58} status="error" hint="Connection lost. Retry to resume.">
-        <Progress value={58} status="error" />
-      </ProgressField>
-
-      <ProgressField label="Syncing contacts" value={100} status="success" hint="Everything is up to date.">
-        <Progress value={100} status="success" />
-      </ProgressField>
+        {/* Children replace the readout. A function child gets the counting value. */}
+        <CircularProgress value={68} barSize="lg" circleSize={148} tooltip>
+          {(shown) => (
+            <>
+              <span className="text-3xl font-semibold tabular-nums">{shown}</span>
+              <span className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+                of 100 credits
+              </span>
+            </>
+          )}
+        </CircularProgress>
+      </div>
     </div>
   );
 }
@@ -131,31 +325,6 @@ export default function ScanningLibrary() {
   return (
     <ProgressField label="Scanning library" showValue={false} hint="This can take a while for large libraries.">
       <Progress indeterminate />
-    </ProgressField>
-  );
-}
-```
-
-## Step indicator
-
-- Set `showValue={false}` and give `max` a small number for wizard-style step progress.
-
-```tsx
-import { Progress, ProgressField } from "@/components/custom/blocks/ProgressBlock";
-
-export default function WizardProgress() {
-  const step = 2;
-  const totalSteps = 4;
-
-  return (
-    // showValue={false} hides the percentage when the label already says it.
-    <ProgressField
-      label={`Step ${step} of ${totalSteps} — Billing details`}
-      value={step}
-      max={totalSteps}
-      showValue={false}
-    >
-      <Progress value={step} max={totalSteps} variant="default" barSize="sm" />
     </ProgressField>
   );
 }
@@ -259,7 +428,7 @@ All 2 options as live previews: https://avaraui.com/view/progress
    - Avoid if: you want a compact ring that fits a small tile
    - Traits: horizontal fill, hover percentage tooltip, optional label and readout
    - Install: `npx shadcn@latest add @avara-ui/progress`
-   - Docs: https://avaraui.com/docs/nextjs/progress#progress
+   - Docs: https://avaraui.com/docs/nextjs/progress#upload-queue
 2. **Circular ring** (`circular`): The value drawn as an animated ring with a centred percentage, replaceable with a count or an icon.
    - Live: https://avaraui.com/view/progress/circular
    - Best for: a goal or completion figure on a card or dashboard tile

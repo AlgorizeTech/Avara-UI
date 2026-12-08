@@ -46,7 +46,6 @@ export default function StorageModal() {
         onClose={() => setOpen(false)}
         triggerRef={trigger}
         variant="glass"
-        icon={<CloudIcon />}
         badge="Almost full"
         title="Your storage is nearly full"
         description="New uploads will pause at 16 GB. Free up space or upgrade to keep syncing."

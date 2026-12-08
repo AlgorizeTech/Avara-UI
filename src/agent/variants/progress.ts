@@ -23,8 +23,8 @@ export const progress: PageVariants = {
       traits: ["horizontal fill", "hover percentage tooltip", "optional label and readout"],
       item: "progress",
       demo: "progress",
-      example: "Progress",
-      props: { example: "bare", variant: "default", value: 45, tooltip: true },
+      example: "Upload queue",
+      props: { example: "uploads" },
     },
     {
       id: "circular",
@@ -36,7 +36,7 @@ export const progress: PageVariants = {
       item: "progress",
       demo: "progress",
       example: "Circular progress",
-      props: { example: "circular", variant: "glow", barSize: "md", value: 45, tooltip: true },
+      props: { example: "circular" },
     },
   ],
 };

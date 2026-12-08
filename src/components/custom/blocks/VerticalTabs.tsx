@@ -51,6 +51,13 @@ export interface VerticalTabsProps {
   orientation?: TabsOrientation;
   defaultActiveId?: string;
   className?: string;
+  /**
+   * Show only the panel content: no tab-title heading, no minimum height and
+   * no body-text sizing, so the panel can hold a compact component.
+   */
+  bare?: boolean;
+  /** Classes for the panel box. Merged last, so they override the variant's own padding, surface and shadow. */
+  contentClassName?: string;
 }
 
 /** Layout reads must land before paint, but useLayoutEffect warns on the server. */
@@ -77,6 +84,8 @@ export function VerticalTabs({
   orientation = "horizontal",
   defaultActiveId,
   className,
+  bare = false,
+  contentClassName,
 }: VerticalTabsProps) {
   const [activeId, setActiveId] = useState<string>(
     defaultActiveId || tabs[0]?.id || "",
@@ -494,13 +503,16 @@ export function VerticalTabs({
         aria-labelledby={tabId(activeTab.id)}
         tabIndex={0}
         className={cn(
-          "flex-1 overflow-hidden min-h-[300px]",
+          "flex-1 overflow-hidden",
+          !bare && "min-h-[300px]",
           "focus-visible:outline-2 focus-visible:outline-offset-2",
           theme.focus,
           styles.contentBox,
+          contentClassName,
         )}
       >
         <div ref={contentRef} className="w-full h-full flex flex-col">
+          {!bare && (
           <div className="flex items-center gap-3 mb-6">
             {activeTab.icon && (
               <activeTab.icon
@@ -512,8 +524,14 @@ export function VerticalTabs({
               {activeTab.label}
             </h2>
           </div>
+          )}
 
-          <div className="text-muted-foreground text-lg leading-relaxed flex-1">
+          <div
+            className={cn(
+              "flex-1",
+              !bare && "text-muted-foreground text-lg leading-relaxed",
+            )}
+          >
             {activeTab.content}
           </div>
         </div>

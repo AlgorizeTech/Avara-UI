@@ -115,7 +115,7 @@ Install the chosen variant's own `install` command from the index. Several looks
 - `map`: 8 variants. All live: https://avaraui.com/view/map
 - `modern-scroll-stack`: 4 variants. All live: https://avaraui.com/view/modern-scroll-stack
 - `particle-canvas`: 2 variants. All live: https://avaraui.com/view/particle-canvas
-- `scroll-area`: 3 variants. All live: https://avaraui.com/view/scroll-area
+- `scroll-area`: 2 variants. All live: https://avaraui.com/view/scroll-area
 - `split-flap`: 2 variants. All live: https://avaraui.com/view/split-flap
 - `terminal`: 3 variants. All live: https://avaraui.com/view/terminal
 - `counter`: 8 variants. All live: https://avaraui.com/view/counter
@@ -128,14 +128,14 @@ Install the chosen variant's own `install` command from the index. Several looks
 - `tech-stack`: 2 variants. All live: https://avaraui.com/view/tech-stack
 - `timeline`: 5 variants. All live: https://avaraui.com/view/timeline
 - `breadcrumb`: 2 variants. All live: https://avaraui.com/view/breadcrumb
-- `toggle-group`: 4 variants. All live: https://avaraui.com/view/toggle-group
+- `toggle-group`: 3 variants. All live: https://avaraui.com/view/toggle-group
 - `ribbon-drift`: 2 variants. All live: https://avaraui.com/view/ribbon-drift
 - `alert`: 4 variants. All live: https://avaraui.com/view/alert
 - `carousel`: 11 variants. All live: https://avaraui.com/view/carousel
 - `brand-bridge`: 2 variants. All live: https://avaraui.com/view/brand-bridge
 - `cursor-animation`: 7 variants. All live: https://avaraui.com/view/cursor-animation
 - `profile-card`: 2 variants. All live: https://avaraui.com/view/profile-card
-- `radio-button`: 11 variants. All live: https://avaraui.com/view/radio-button
+- `radio-button`: 4 variants. All live: https://avaraui.com/view/radio-button
 - `secure-envelope`: 4 variants. All live: https://avaraui.com/view/secure-envelope
 - `falling-tags`: 3 variants. All live: https://avaraui.com/view/falling-tags
 - `memories-card`: 2 variants. All live: https://avaraui.com/view/memories-card

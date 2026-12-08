@@ -1,11 +1,6 @@
 "use client";
 
-import {
-  CircleAlertIcon,
-  InfoIcon,
-  SparklesIcon,
-  TriangleAlertIcon,
-} from "@/components/custom/ui/animated-icons";
+import { Trash2Icon, TriangleAlertIcon } from "@/components/custom/ui/animated-icons";
 import { cn } from "@/lib/utils";
 import type * as React from "react";
 import { useState } from "react";
@@ -44,9 +39,9 @@ export type ModalProps = {
   title?: React.ReactNode;
   /** Text under the headline. */
   description?: React.ReactNode;
-  /** A status chip above the title (for example "v2.4.0 Live"). */
+  /** A status chip beside the title (for example "v2.4.0 Live"). */
   badge?: React.ReactNode;
-  /** Replaces the variant's own icon. Use an animated icon from `ui/animated-icons`. */
+  /** Replaces the warning icon of a `confirmation` modal. Other variants start with the title, so they show no icon. */
   icon?: React.ReactNode;
   /** Primary button label. */
   confirmText?: string;
@@ -82,9 +77,10 @@ export type ModalProps = {
 const PHOTO =
   "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg";
 
-const GLASS_PANEL = "bg-card/70 backdrop-blur-2xl backdrop-saturate-150 ring-white/60 dark:ring-white/15";
+const GLASS_PANEL =
+  "bg-card/50 backdrop-blur-lg backdrop-saturate-150 ring-white/60 dark:bg-card/40 dark:ring-white/15 [&_.text-muted-foreground]:text-foreground/70";
 const LIQUID_PANEL =
-  "bg-slate-700 text-white ring-white/30 shadow-[0_24px_60px_-20px_rgb(0_0_0/0.55)] dark:ring-white/15 [&_[data-dialog-close]]:bg-white/20 [&_[data-dialog-close]]:text-white [&_[data-dialog-close]:hover]:bg-white/30";
+  "bg-transparent text-white ring-white/30 shadow-[0_24px_60px_-20px_rgb(0_0_0/0.55)] dark:ring-white/15 [&_[data-dialog-close]]:bg-white/20 [&_[data-dialog-close]]:text-white [&_[data-dialog-close]:hover]:bg-white/30";
 const LIQUID_BUTTON = "bg-white/15 text-white hover:bg-white/25 dark:bg-white/15 dark:hover:bg-white/25";
 
 type Skin = {
@@ -109,7 +105,7 @@ const SKINS: Record<ModalVariant, Skin> = {
   "liquid-glass": {
     size: "md",
     panel: LIQUID_PANEL,
-    drop: "bg-slate-700 ring-white/30",
+    drop: "bg-white/10 backdrop-blur-xl backdrop-saturate-150 ring-white/30",
     align: "start",
     tone: "default",
     closeButton: true,
@@ -119,17 +115,10 @@ const SKINS: Record<ModalVariant, Skin> = {
   },
 };
 
-const DEFAULT_ICONS: Partial<Record<ModalVariant, React.ReactNode>> = {
-  standard: <InfoIcon />,
-  confirmation: <TriangleAlertIcon />,
-  glass: <CircleAlertIcon />,
-  "liquid-glass": <SparklesIcon />,
-};
-
-/** The photo and the refraction behind the `liquid-glass` panel. */
+/** The photo and the refraction behind the `liquid-glass` panel. The panel itself is clear, so the photo is all that fills it. */
 function LiquidLayers() {
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+    <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden rounded-[1.75rem]">
       <svg width="0" height="0" className="absolute">
         <filter id="modal-liquid-glass" x="0" y="0" width="100%" height="100%">
           <feTurbulence type="fractalNoise" baseFrequency="0.003 0.007" numOctaves="1" result="turbulence" />
@@ -141,7 +130,7 @@ function LiquidLayers() {
         style={{ backgroundImage: `url("${PHOTO}")`, filter: "url(#modal-liquid-glass)" }}
       />
       <div className="absolute inset-0 bg-black/35 backdrop-blur-[2px] dark:bg-black/50" />
-      <div className="absolute inset-0 rounded-[1.75rem] shadow-[inset_2px_2px_2px_0_rgb(255_255_255/0.4),inset_-2px_-2px_2px_0_rgb(255_255_255/0.25)]" />
+      <div className="absolute inset-0 shadow-[inset_2px_2px_2px_0_rgb(255_255_255/0.4),inset_-2px_-2px_2px_0_rgb(255_255_255/0.25)]" />
     </div>
   );
 }
@@ -174,7 +163,9 @@ export function Modal({
   const skin = SKINS[active];
   const liquid = active === "liquid-glass";
   const closeButton = hideCloseButton === undefined ? skin.closeButton : !hideCloseButton;
-  const header = title || description || badge || icon;
+  // Only a delete confirmation leads with an icon; every other modal starts with its title.
+  const lead = active === "confirmation" ? (icon ?? <TriangleAlertIcon />) : undefined;
+  const header = title || description || badge || lead;
   const hasFooter = Boolean(confirmText || cancelText || deleteText);
   // While a delete runs, and while its message shows, nothing can dismiss the modal.
   const [busy, setBusy] = useState(false);
@@ -186,7 +177,7 @@ export function Modal({
     handler();
   };
 
-  const grow = active === "confirmation" ? "flex-1" : "";
+  const grow = active === "confirmation" ? "sm:flex-1" : "";
 
   return (
     <Dialog open={isOpen} onOpenChange={(next) => !next && !busy && onClose()} triggerRef={triggerRef}>
@@ -207,23 +198,34 @@ export function Modal({
                 <DialogHeader
                   align={skin.align}
                   tone={skin.tone}
-                  icon={icon ?? DEFAULT_ICONS[active]}
-                  className={liquid ? "[&>span]:bg-white/15 [&>span]:text-white dark:[&>span]:bg-white/15" : undefined}
+                  icon={lead}
+                  className="[&>div]:w-full"
                 >
-                  {badge && (
-                    <span
-                      className={cn(
-                        "mb-2 inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium",
-                        liquid
-                          ? "bg-white/15 text-white"
-                          : "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
+                  {(title || badge) && (
+                    <div className={cn("flex w-full min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1.5", skin.align === "center" && "justify-center")}>
+                      {title && (
+                        <DialogTitle
+                          title={typeof title === "string" ? title : undefined}
+                          className={cn(skin.align === "center" ? "line-clamp-2 break-words" : "max-w-full truncate", skin.title)}
+                        >
+                          {title}
+                        </DialogTitle>
                       )}
-                    >
-                      <span className="size-1.5 rounded-full bg-current" />
-                      {badge}
-                    </span>
+                      {badge && (
+                        <span
+                          className={cn(
+                            "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-medium",
+                            liquid
+                              ? "bg-white/15 text-white"
+                              : "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
+                          )}
+                        >
+                          <span className="size-1.5 rounded-full bg-current" />
+                          {badge}
+                        </span>
+                      )}
+                    </div>
                   )}
-                  {title && <DialogTitle className={skin.title}>{title}</DialogTitle>}
                   {description && <DialogDescription className={skin.description}>{description}</DialogDescription>}
                 </DialogHeader>
               )}
@@ -243,6 +245,7 @@ export function Modal({
                       }}
                       loadingText="Deleting…"
                     >
+                      <Trash2Icon className="size-4" />
                       {deleteText}
                     </LiquidFillButton>
                   )}
@@ -255,7 +258,7 @@ export function Modal({
                     (active === "confirmation" ? (
                       <LiquidFillButton
                         tone="destructive"
-                        className="flex-1"
+                        className="sm:flex-1"
                         action={onConfirm}
                         onStatusChange={(status) => setBusy(status !== "idle")}
                         onDone={() => {
@@ -264,6 +267,7 @@ export function Modal({
                         }}
                         loadingText="Deleting…"
                       >
+                        <Trash2Icon className="size-4" />
                         {confirmText}
                       </LiquidFillButton>
                     ) : (

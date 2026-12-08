@@ -10,29 +10,28 @@ import {
 } from "@/components/custom/blocks/ProfileCardBlock";
 
 export default function ProfileCardDemo({
-  variant = "aurora",
-  verified = true,
-  active = true,
+  component = "profile-card",
   showModal = true,
   showStorage = false,
   ...props
-}: ProfileCardProps & Pick<AccountMenuProps, "showModal" | "showStorage">) {
-  if (variant === "account-menu") {
+}: ProfileCardProps &
+  Pick<AccountMenuProps, "showModal" | "showStorage"> & {
+    /** Which block the sandbox shows. Docs-only switch, not a component prop. */
+    component?: "profile-card" | "account-menu";
+  }) {
+  if (component === "account-menu") {
     return (
-      <div className="w-full min-h-[560px] p-4 sm:p-8 flex items-center justify-center">
+      <div className="w-full py-8 flex items-center justify-center">
         <AccountMenu showModal={showModal} showStorage={showStorage} />
       </div>
     );
   }
 
   return (
-    <div className="w-full min-h-[600px] p-4 sm:p-8 flex items-center justify-center">
-      <ProfileCard
-        variant={variant}
-        verified={verified}
-        active={active}
-        {...props}
-      />
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-lg p-4 sm:p-6 md:p-8 flex justify-center">
+        <ProfileCard {...props} />
+      </div>
     </div>
   );
 }

@@ -1,40 +1,174 @@
 "use client";
 
-import { useHoverPill } from "@/lib/animate";
+import {
+  CheckIcon,
+  ChevronDownIcon,
+  CircleAlertIcon,
+  SearchIcon,
+  XIcon,
+} from "@/components/custom/ui/animated-icons";
+import { arriveIn, prefersReducedMotion, useHoverPill, useSwapBlur } from "@/lib/animate";
 import { cn } from "@/lib/utils";
-import { AlertCircle, Check, ChevronDown, Search, X } from "lucide-react";
-import React, { forwardRef, useEffect, useMemo, useRef, useState } from "react";
-import { getThemeStyles } from "./select-theme";
+import React, {
+  forwardRef,
+  useCallback,
+  useEffect,
+  useId,
+  useImperativeHandle,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 
 // ==========================================
-// DYNAMIC THEME ENGINE
+// TYPES
 // ==========================================
-export type SelectColor = "indigo" | "rose" | "emerald" | "zinc" | string;
-export type SelectVariant = "default" | "filled" | "underlined" | "glow" | "glass" | "liquid-glass";
+export type SelectVariant = "default" | "well";
 export type SelectSize = "sm" | "md" | "lg";
 
-// ==========================================
-// SELECT COMPONENT
-// ==========================================
 export interface SelectOption {
   label: string;
   value: string;
-  icon?: React.ElementType;
-  group?: string; // Added for nested/grouped options
+  /** A muted second line under the label. */
+  description?: string;
+  /** A logo, avatar or icon, drawn on a small tile. Size comes from the select. */
+  leading?: React.ReactNode;
+  /** Options that share a group are listed together under its heading. */
+  group?: string;
+  disabled?: boolean;
 }
 
-// Walks up the tree to the first ancestor that clips its overflow (a modal
-// shell, a scroll pane, a card with overflow-hidden). That element — not the
-// viewport — is what actually crops the dropdown, so it defines the space the
-// menu has to work with. Returns null when nothing clips, meaning the viewport
-// is the only bound. Only overflow-y counts: the menu grows vertically, and a
-// box that clips just sideways (overflow-x: clip, e.g. a slide-in stage) leaves
-// it free to hang below — treating that as a clip flipped the menu up into it.
+/** Everything the two selection modes share. */
+interface SelectBlockBaseProps {
+  options: SelectOption[];
+  placeholder?: string;
+  /** `default` is a lifted card, `well` is a gray well for fields inside a card or form. */
+  variant?: SelectVariant;
+  size?: SelectSize;
+  label?: string;
+  helperText?: string;
+  error?: string;
+  disabled?: boolean;
+  className?: string;
+  /** Adds a filter box above the options. */
+  searchable?: boolean;
+  /** Form field name. Renders hidden inputs so a native form posts the value. */
+  name?: string;
+  id?: string;
+}
+
+/** The default: one option at a time, so the value is a plain string. */
+export interface SelectBlockSingleProps extends SelectBlockBaseProps {
+  multiple?: false;
+  value?: string;
+  defaultValue?: string;
+  onChange?: (value: string) => void;
+}
+
+/** `multiple`: value and callback both deal in arrays. */
+export interface SelectBlockMultipleProps extends SelectBlockBaseProps {
+  multiple: true;
+  value?: string[];
+  defaultValue?: string[];
+  onChange?: (value: string[]) => void;
+}
+
+export type SelectBlockProps = SelectBlockSingleProps | SelectBlockMultipleProps;
+
+type SelectBlockImplProps = SelectBlockBaseProps & {
+  multiple?: boolean;
+  value?: string | string[];
+  defaultValue?: string | string[];
+  onChange?: (value: string | string[]) => void;
+};
+
+// ==========================================
+// STYLE TABLES (colours live here, markup below stays the same for every skin)
+// ==========================================
+const SOFT = "ease-[cubic-bezier(0.22,1,0.36,1)]";
+const SURFACE = "shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]";
+const SURFACE_HOVER = "hover:shadow-[0_1px_2px_rgba(0,0,0,0.06),0_16px_36px_-14px_rgba(0,0,0,0.24)]";
+const RAISED = "shadow-[0_24px_48px_-24px_rgb(0_0_0/0.28)]";
+const WELL = "bg-[#F7F7F6] dark:bg-background/50";
+
+interface Skin {
+  field: string;
+  panel: string;
+  pill: string;
+  tile: string;
+  chip: string;
+  search: string;
+  ink: string;
+  mute: string;
+  ring: string;
+}
+
+const skins: Record<SelectVariant, Skin> = {
+  default: {
+    field: `bg-card ${SURFACE} ${SURFACE_HOVER}`,
+    panel: `bg-card ring-1 ring-[#F7F7F6] dark:ring-border/60 ${RAISED}`,
+    pill: "bg-foreground/[0.06]",
+    tile: "bg-[#F7F7F6] dark:bg-background/60",
+    chip: `${WELL}`,
+    search: `${WELL}`,
+    ink: "text-foreground",
+    mute: "text-muted-foreground",
+    ring: "focus-within:ring-ring/25",
+  },
+  well: {
+    field: `${WELL} hover:bg-[#EFEFED] dark:hover:bg-background/70`,
+    panel: `bg-card ring-1 ring-[#F7F7F6] dark:ring-border/60 ${RAISED}`,
+    pill: "bg-foreground/[0.06]",
+    tile: "bg-card shadow-[0_1px_2px_rgba(0,0,0,0.06)]",
+    chip: "bg-card shadow-[0_1px_2px_rgba(0,0,0,0.06)]",
+    search: `${WELL}`,
+    ink: "text-foreground",
+    mute: "text-muted-foreground",
+    ring: "focus-within:ring-ring/25",
+  },
+};
+
+interface Scale {
+  field: string;
+  text: string;
+  tile: string;
+  chipTile: string;
+  option: string;
+}
+
+const scales: Record<SelectSize, Scale> = {
+  sm: {
+    field: "min-h-9 gap-1.5 py-1 pl-3 pr-2 text-xs",
+    text: "text-xs",
+    tile: "size-5 rounded-md p-[3px]",
+    chipTile: "size-3.5 rounded p-px",
+    option: "gap-2.5 px-2.5 py-1.5 text-xs",
+  },
+  md: {
+    field: "min-h-11 gap-2 py-1.5 pl-4 pr-2.5 text-[13px] sm:text-sm",
+    text: "text-[13px] sm:text-sm",
+    tile: "size-6 rounded-lg p-[3px]",
+    chipTile: "size-4 rounded-md p-px",
+    option: "gap-3 px-3 py-2 text-[13px] sm:text-sm",
+  },
+  lg: {
+    field: "min-h-12 gap-2.5 py-2 pl-5 pr-3 text-sm sm:text-base",
+    text: "text-sm sm:text-base",
+    tile: "size-7 rounded-lg p-1",
+    chipTile: "size-5 rounded-md p-0.5",
+    option: "gap-3 px-3.5 py-2.5 text-sm sm:text-base",
+  },
+};
+
+// ==========================================
+// HELPERS
+// ==========================================
+/** First ancestor that clips vertical overflow: that, not the viewport, crops the menu. */
 const getClippingRect = (el: HTMLElement): DOMRect | null => {
   let node = el.parentElement;
   while (node && node !== document.body) {
-    const { overflowY } = window.getComputedStyle(node);
-    if (/(auto|scroll|hidden|clip)/.test(overflowY)) {
+    if (/(auto|scroll|hidden|clip)/.test(window.getComputedStyle(node).overflowY)) {
       return node.getBoundingClientRect();
     }
     node = node.parentElement;
@@ -42,572 +176,722 @@ const getClippingRect = (el: HTMLElement): DOMRect | null => {
   return null;
 };
 
-/** Everything the two selection modes share. */
-interface SelectBlockBaseProps {
-  options: SelectOption[];
-  placeholder?: string;
-  variant?: SelectVariant;
-  color?: SelectColor;
-  inputSize?: SelectSize;
-  label?: string;
-  helperText?: string;
-  error?: string;
-  icon?: React.ReactNode;
-  disabled?: boolean;
-  className?: string;
-  /** Adds a filter box above the options. */
-  searchable?: boolean;
-}
+const MENU_MAX = 288;
 
-/** The default: one option at a time, so the value is a plain string. */
-export interface SelectBlockSingleProps extends SelectBlockBaseProps {
-  multiple?: false;
-  value?: string;
-  onChange?: (value: string) => void;
-}
+type Row = { kind: "group"; label: string } | { kind: "option"; option: SelectOption };
 
-/** `multiple` — value and callback both deal in arrays. */
-export interface SelectBlockMultipleProps extends SelectBlockBaseProps {
-  multiple: true;
-  value?: string[];
-  onChange?: (value: string[]) => void;
-}
-
-/**
- * Discriminated on `multiple`, so a single select hands your callback a
- * `string` and a multi select hands it a `string[]` — neither needs a cast,
- * and passing a `setState` straight in just works.
- */
-export type SelectBlockProps = SelectBlockSingleProps | SelectBlockMultipleProps;
-
-/** The two modes collapsed, which is what the implementation works with. */
-type SelectBlockImplProps = SelectBlockBaseProps & {
-  multiple?: boolean;
-  value?: string | string[];
-  onChange?: (value: string | string[]) => void;
+/** Options in order, with a heading wherever a group starts (a group is gathered at its first option). */
+const toRows = (options: SelectOption[]): Row[] => {
+  const hasGroups = options.some((o) => o.group);
+  if (!hasGroups) return options.map((option) => ({ kind: "option", option }));
+  const groups = new Map<string, SelectOption[]>();
+  for (const option of options) {
+    const key = option.group ?? "";
+    groups.set(key, [...(groups.get(key) ?? []), option]);
+  }
+  const rows: Row[] = [];
+  groups.forEach((items, key) => {
+    if (key) rows.push({ kind: "group", label: key });
+    items.forEach((option) => rows.push({ kind: "option", option }));
+  });
+  return rows;
 };
 
+/** A logo tile. The logo fills it, whatever its own size. */
+function Tile({ className, children }: { className: string; children: React.ReactNode }) {
+  return (
+    <span
+      aria-hidden
+      className={cn(
+        "grid shrink-0 place-items-center overflow-hidden [&>img]:size-full [&>img]:object-contain [&>svg]:size-full",
+        className,
+      )}
+    >
+      {children}
+    </span>
+  );
+}
+
+/** A selected value in a multi-select: blurs and scales in once, like the avatar chips elsewhere. */
+function Chip({
+  option,
+  scale,
+  skin,
+  disabled,
+  onRemove,
+  ghost = false,
+}: {
+  option: SelectOption;
+  scale: Scale;
+  skin: Skin;
+  disabled: boolean;
+  onRemove?: () => void;
+  /** An unclickable copy used only to measure how wide the chip is. */
+  ghost?: boolean;
+}) {
+  const enter = useCallback((el: HTMLElement | null) => {
+    if (!el || prefersReducedMotion() || typeof el.animate !== "function") return;
+    el.animate(
+      [
+        { opacity: 0, transform: "scale(0.5)", filter: "blur(6px)" },
+        { opacity: 1, transform: "scale(1)", filter: "blur(0px)" },
+      ],
+      { duration: 320, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
+    );
+  }, []);
+  return (
+    <span
+      ref={ghost ? undefined : enter}
+      data-chip
+      className={cn(
+        "inline-flex max-w-[10rem] shrink-0 items-center gap-1.5 rounded-full py-0.5 pl-1.5 pr-0.5 text-xs font-medium sm:max-w-[12rem]",
+        skin.chip,
+      )}
+    >
+      {option.leading ? <Tile className={cn(scale.chipTile, skin.tile)}>{option.leading}</Tile> : null}
+      <span className="truncate">{option.label}</span>
+      <button
+        type="button"
+        disabled={disabled}
+        tabIndex={ghost ? -1 : undefined}
+        aria-label={`Remove ${option.label}`}
+        onClick={(e) => {
+          e.stopPropagation();
+          onRemove?.();
+        }}
+        className={cn(
+          "grid size-5 shrink-0 cursor-pointer place-items-center rounded-full transition-colors duration-500",
+          SOFT,
+          skin.mute,
+          "hover:bg-foreground/10 hover:text-current focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring",
+        )}
+      >
+        <XIcon className="size-3" />
+      </button>
+    </span>
+  );
+}
+
+/** The "+N" that stands in for chips that do not fit on the line. */
+function MoreChip({
+  count,
+  skin,
+  tipId,
+  ghost = false,
+  ...rest
+}: { count: number; skin: Skin; tipId?: string; ghost?: boolean } & React.ButtonHTMLAttributes<HTMLButtonElement>) {
+  return (
+    <button
+      type="button"
+      data-more
+      tabIndex={ghost ? -1 : undefined}
+      aria-label={`${count} more selected`}
+      aria-describedby={tipId}
+      {...rest}
+      className={cn(
+        "inline-flex h-6 shrink-0 cursor-pointer items-center rounded-full px-2.5 text-xs font-medium tabular-nums transition-colors duration-500",
+        SOFT,
+        skin.chip,
+        "hover:bg-foreground/10 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring",
+      )}
+    >
+      +{count}
+    </button>
+  );
+}
+
+/** The options hidden behind "+N", listed on a small card that blurs in under the field. */
+function MoreCard({
+  id,
+  show,
+  options,
+  scale,
+  skin,
+}: {
+  id: string;
+  show: boolean;
+  options: SelectOption[];
+  scale: Scale;
+  skin: Skin;
+}) {
+  return (
+    <div
+      id={id}
+      role="tooltip"
+      className={cn(
+        "pointer-events-none absolute right-2 top-full z-40 mt-2 w-max min-w-[11rem] max-w-[min(18rem,calc(100vw-3rem))] rounded-[1.25rem] p-1.5",
+        "transition-[opacity,filter,translate] duration-300 motion-reduce:transition-none",
+        SOFT,
+        skin.panel,
+        show ? "translate-y-0 opacity-100 blur-0" : "translate-y-2 opacity-0 blur-[6px]",
+      )}
+    >
+      <p className={cn("px-2.5 pb-1 pt-1.5 text-[11px] font-medium sm:text-xs", skin.mute)}>
+        {options.length} more selected
+      </p>
+      {options.map((o, i) => (
+        <div
+          key={o.value}
+          style={{ transitionDelay: show ? `${60 + i * 30}ms` : "0ms" }}
+          className={cn(
+            "flex items-center gap-2.5 rounded-[1rem] px-2.5 py-1.5 transition-[opacity,filter,translate] duration-300 motion-reduce:transition-none",
+            SOFT,
+            show ? "translate-y-0 opacity-100 blur-0" : "translate-y-1 opacity-0 blur-[4px]",
+          )}
+        >
+          {o.leading ? <Tile className={cn(scale.tile, skin.tile)}>{o.leading}</Tile> : null}
+          <span className="min-w-0">
+            <span className="block truncate text-[13px] font-medium sm:text-sm">{o.label}</span>
+            {o.description ? (
+              <span className={cn("block truncate text-[11px] sm:text-xs", skin.mute)}>{o.description}</span>
+            ) : null}
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// ==========================================
+// SELECT
+// ==========================================
 const SelectBlockImpl = forwardRef<HTMLDivElement, SelectBlockImplProps>(
   (
     {
       options = [],
       value,
+      defaultValue,
       onChange,
       placeholder = "Select an option",
       variant = "default",
-      color = "primary",
-      inputSize = "md",
+      size = "md",
       label,
       helperText,
       error,
-      icon,
       disabled = false,
       className,
       multiple = false,
       searchable = false,
+      name,
+      id,
     },
     ref,
   ) => {
-    const [isOpen, setIsOpen] = useState(false);
+    const uid = useId();
+    const fieldId = id ?? `${uid}-select`;
+    const listId = `${uid}-list`;
+    const skin = skins[variant] ?? skins.default;
+    const scale = scales[size] ?? scales.md;
+
+    const rootRef = useRef<HTMLDivElement>(null);
+    const triggerRef = useRef<HTMLButtonElement>(null);
+    const panelRef = useRef<HTMLDivElement>(null);
+    const listRef = useRef<HTMLDivElement>(null);
+    const searchRef = useRef<HTMLInputElement>(null);
+    const triggerTextRef = useRef<HTMLSpanElement>(null);
+    const restoreFocus = useRef(false);
+    const typeahead = useRef({ buffer: "", timer: 0 });
+    useImperativeHandle(ref, () => rootRef.current as HTMLDivElement);
+
+    const [open, setOpen] = useState(false);
+    const [present, setPresent] = useState(false);
     const [dropUp, setDropUp] = useState(false);
-    const [searchQuery, setSearchQuery] = useState("");
-    const selectRef = useRef<HTMLDivElement>(null);
-    const dropdownRef = useRef<HTMLDivElement>(null);
-    const searchInputRef = useRef<HTMLInputElement>(null);
-    const { theme, style } = getThemeStyles(color);
-    const { containerProps: optionHover, pillRef: optionPill, hide: hideOptionPill } =
-      useHoverPill<HTMLDivElement>();
+    const [query, setQuery] = useState("");
+    const [inner, setInner] = useState<string | string[]>(defaultValue ?? (multiple ? [] : ""));
+    const { containerProps, pillRef, hide: hidePill } = useHoverPill<HTMLDivElement>();
 
-    // selectRef drives the click-outside and drop-direction logic, so the
-    // forwarded ref is mirrored onto it rather than replacing it.
-    React.useImperativeHandle(ref, () => selectRef.current as HTMLDivElement);
+    const current = value ?? inner;
+    const selected = useMemo(
+      () => (Array.isArray(current) ? current : current ? [current] : []),
+      [current],
+    );
+    const selectedOptions = useMemo(
+      () =>
+        selected
+          .map((v) => options.find((o) => o.value === v))
+          .filter((o): o is SelectOption => Boolean(o)),
+      [selected, options],
+    );
+    const single = multiple ? undefined : selectedOptions[0];
 
-    const hasError = Boolean(error);
+    // Multiple keeps to one line: chips that do not fit collapse into "+N", whose
+    // hover card lists them. Every chip is measured on an invisible copy.
+    const chipsRef = useRef<HTMLDivElement>(null);
+    const ghostRef = useRef<HTMLDivElement>(null);
+    const [fit, setFit] = useState(Number.POSITIVE_INFINITY);
+    const [tip, setTip] = useState(false);
+    const shownChips = Math.min(fit, selectedOptions.length);
+    const hiddenOptions = selectedOptions.slice(shownChips);
 
-    // Filter options based on search
-    const filteredOptions = useMemo(() => {
-      if (!searchQuery) return options;
-      return options.filter((opt) =>
-        opt.label.toLowerCase().includes(searchQuery.toLowerCase()),
-      );
-    }, [options, searchQuery]);
-
-    // Group options if "group" property is provided
-    const groupedOptions = useMemo(() => {
-      return filteredOptions.reduce(
-        (acc, opt) => {
-          const group = opt.group || "ungrouped";
-          if (!acc[group]) acc[group] = [];
-          acc[group].push(opt);
-          return acc;
-        },
-        {} as Record<string, SelectOption[]>,
-      );
-    }, [filteredOptions]);
-
-    // Focus search input automatically when opened
-    useEffect(() => {
-      if (isOpen && searchable && searchInputRef.current) {
-        setTimeout(() => searchInputRef.current?.focus(), 50);
+    const measure = useCallback(() => {
+      const box = chipsRef.current;
+      const ghost = ghostRef.current;
+      if (!box || !ghost) return;
+      const widths = Array.from(ghost.querySelectorAll<HTMLElement>("[data-chip]")).map((c) => c.offsetWidth);
+      const more = ghost.querySelector<HTMLElement>("[data-more]")?.offsetWidth ?? 44;
+      const GAP = 6;
+      const room = box.clientWidth;
+      let k = widths.length;
+      while (k > 0) {
+        const used = widths.slice(0, k).reduce((a, w) => a + w, 0) + (k - 1) * GAP;
+        if (used + (k < widths.length ? GAP + more : 0) <= room) break;
+        k--;
       }
-      if (!isOpen) setSearchQuery("");
-    }, [isOpen, searchable]);
-
-    // The pill must not outlive the options it was on: a closed menu, or a
-    // filter that reshuffles them.
-    useEffect(() => {
-      hideOptionPill();
-    }, [isOpen, searchQuery, hideOptionPill]);
-
-    // Close dropdown on click outside
-    useEffect(() => {
-      const handleClickOutside = (event: MouseEvent) => {
-        if (
-          selectRef.current &&
-          !selectRef.current.contains(event.target as Node)
-        ) {
-          setIsOpen(false);
-        }
-      };
-      document.addEventListener("mousedown", handleClickOutside);
-      return () =>
-        document.removeEventListener("mousedown", handleClickOutside);
+      setFit(k);
     }, []);
 
-    // Decide which way the menu opens *before* it becomes visible, so it never
-    // renders in the wrong place for a frame. The menu is always mounted (it is
-    // only hidden via opacity), so its height is measurable while closed.
-    const handleToggle = () => {
-      if (!isOpen && selectRef.current) {
-        const trigger = selectRef.current.getBoundingClientRect();
-        const clip = getClippingRect(selectRef.current);
-        const menuHeight = dropdownRef.current?.offsetHeight ?? 240;
+    const rows = useMemo(() => {
+      const q = query.trim().toLowerCase();
+      const visible = q
+        ? options.filter((o) => `${o.label} ${o.description ?? ""}`.toLowerCase().includes(q))
+        : options;
+      return toRows(visible);
+    }, [options, query]);
+    const visibleCount = rows.filter((r) => r.kind === "option").length;
 
-        const bottomBound = Math.min(
-          window.innerHeight,
-          clip ? clip.bottom : Number.POSITIVE_INFINITY,
-        );
-        const topBound = Math.max(0, clip ? clip.top : 0);
+    useLayoutEffect(() => {
+      if (!multiple) return;
+      measure();
+      const box = chipsRef.current;
+      if (!box || typeof ResizeObserver === "undefined") return;
+      const ro = new ResizeObserver(measure);
+      ro.observe(box);
+      return () => ro.disconnect();
+    }, [multiple, measure, selectedOptions, size]);
 
-        const spaceBelow = bottomBound - trigger.bottom - 8;
-        const spaceAbove = trigger.top - topBound - 8;
+    useSwapBlur(triggerTextRef, single?.value ?? "", 0, 1.7);
 
-        // Only flip when below genuinely can't fit and above is roomier.
-        setDropUp(spaceBelow < menuHeight && spaceAbove > spaceBelow);
-      }
-      setIsOpen(!isOpen);
+    const commit = (next: string | string[]) => {
+      if (value === undefined) setInner(next);
+      onChange?.(next);
     };
 
-    const handleSelect = (optValue: string, e: React.MouseEvent) => {
-      e.stopPropagation();
+    const close = useCallback((returnFocus: boolean) => {
+      restoreFocus.current = returnFocus;
+      setOpen(false);
+    }, []);
+
+    const toggle = () => {
+      if (disabled) return;
+      if (open) return close(true);
+      const root = rootRef.current;
+      if (root) {
+        const field = root.getBoundingClientRect();
+        const clip = getClippingRect(root);
+        const rowHeight = options.some((o) => o.description) ? 52 : 40;
+        const wanted = Math.min(MENU_MAX, options.length * rowHeight + 12) + (searchable ? 56 : 0) + 8;
+        const below = Math.min(window.innerHeight, clip ? clip.bottom : Infinity) - field.bottom;
+        const above = field.top - Math.max(0, clip ? clip.top : 0);
+        setDropUp(below < wanted && above > below);
+      }
+      setQuery("");
+      setPresent(true);
+      setOpen(true);
+    };
+
+    const pick = (option: SelectOption) => {
+      if (option.disabled) return;
       if (multiple) {
-        const currentValues = Array.isArray(value) ? value : [];
-        const newValues = currentValues.includes(optValue)
-          ? currentValues.filter((v) => v !== optValue)
-          : [...currentValues, optValue];
-        if (onChange) onChange(newValues);
+        commit(selected.includes(option.value) ? selected.filter((v) => v !== option.value) : [...selected, option.value]);
       } else {
-        if (onChange) onChange(optValue);
-        setIsOpen(false);
+        commit(option.value);
+        close(true);
       }
     };
 
-    const handleRemoveTag = (optValue: string, e: React.MouseEvent) => {
-      e.stopPropagation();
-      if (multiple && Array.isArray(value)) {
-        if (onChange) onChange(value.filter((v) => v !== optValue));
-      }
-    };
-
-    // --- Size Classes ---
-    const sizeClasses = {
-      sm: {
-        wrapper: "min-h-9 px-3 py-1.5",
-        text: "text-xs",
-        icon: "w-3.5 h-3.5",
-        option: "px-3 py-2 text-xs",
-        tag: "px-1.5 py-0.5 text-[10px]",
-      },
-      md: {
-        wrapper: "min-h-11 px-4 py-2.5",
-        text: "text-sm",
-        icon: "w-4 h-4",
-        option: "px-4 py-2.5 text-sm",
-        tag: "px-2 py-1 text-xs",
-      },
-      lg: {
-        wrapper: "min-h-14 px-5 py-3.5",
-        text: "text-base",
-        icon: "w-5 h-5",
-        option: "px-5 py-3 text-base",
-        tag: "px-2.5 py-1 text-sm",
-      },
-    };
-    const s = sizeClasses[inputSize as SelectSize] || sizeClasses.md;
-
-    // --- Variant Styles ---
-    const getVariantStyles = () => {
-      const baseWrapper = cn(
-        "relative flex items-center justify-between w-full transition-all duration-300 cursor-pointer outline-none",
-        s.wrapper,
-      );
-
-      if (disabled)
-        return {
-          wrapper: cn(
-            baseWrapper,
-            "opacity-50 cursor-not-allowed border border-border bg-muted",
-          ),
-          active: "",
-        };
-      if (hasError)
-        return {
-          wrapper: cn(
-            baseWrapper,
-            "border border-red-500 bg-background",
-            variant === "underlined" && "border-0 border-b-2 rounded-none",
-            variant !== "underlined" && "rounded-xl",
-          ),
-          active: "ring-4 ring-red-500/10",
-        };
-
-      switch (variant) {
-        case "filled":
-          return {
-            wrapper: cn(
-              baseWrapper,
-              "bg-muted border border-transparent rounded-xl",
-            ),
-            active: cn("bg-background ring-4", theme.ring),
-          };
-        case "underlined":
-          return {
-            wrapper: cn(
-              baseWrapper,
-              "border-b-2 border-border bg-transparent rounded-none px-0",
-            ),
-            active: theme.ring.split(" ")[1],
-          };
-        case "glow":
-          return {
-            wrapper: cn(
-              baseWrapper,
-              "bg-background border border-border rounded-xl shadow-sm",
-            ),
-            active: theme.glow,
-          };
-        case "liquid-glass":
-          return {
-            wrapper: cn(
-              baseWrapper,
-              "min-h-[38px] px-3 py-2 text-sm border-white/25 text-white bg-white/10 hover:bg-white/15 focus:bg-white/20 focus:border-white/50 border rounded-xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.2)] transition-all",
-            ),
-            active: "ring-2 ring-white/30 border-white/50 bg-white/20",
-          };
-        case "glass":
-          return {
-            wrapper: cn(
-              baseWrapper,
-              "min-h-[38px] px-3 py-2 text-sm border-black/15 text-neutral-900 bg-black/5 hover:bg-black/10 focus:bg-white/40 focus:border-black/30 dark:border-white/25 dark:text-white dark:bg-white/10 dark:hover:bg-white/15 dark:focus:bg-white/20 dark:focus:border-white/50 border rounded-xl shadow-xs transition-all",
-            ),
-            active: "ring-2 ring-black/10 dark:ring-white/20 border-black/30 dark:border-white/40 bg-black/10 dark:bg-white/15",
-          };
-        case "default":
-        default:
-          return {
-            wrapper: cn(
-              baseWrapper,
-              "bg-background border border-border rounded-xl shadow-sm",
-            ),
-            active: cn("ring-4", theme.ring),
-          };
-      }
-    };
-
-    const styles = getVariantStyles();
-
-    // Renders the selected content (Tags for multi, text for single)
-    const renderSelectedContent = () => {
-      if (multiple && Array.isArray(value) && value.length > 0) {
-        return (
-          <div className="flex flex-wrap items-center gap-1.5 w-full pr-6 overflow-hidden">
-            {value.map((val) => {
-              const opt = options.find((o) => o.value === val);
-              if (!opt) return null;
-              return (
-                <span
-                  key={val}
-                  onClick={(e) => handleRemoveTag(val, e)}
-                  className={cn(
-                    "inline-flex items-center gap-1 font-semibold rounded-md border border-transparent hover:border-red-200 dark:hover:border-red-900 transition-colors",
-                    s.tag,
-                    theme.bgSoft,
-                  )}
-                >
-                  {opt.label}
-                  <X
-                    className={cn("shrink-0 hover:text-red-500", s.icon)}
-                    style={{ width: "0.8em", height: "0.8em" }}
-                  />
-                </span>
-              );
-            })}
-          </div>
+    // The panel blurs in, then its rows arrive top to bottom. Closing blurs out
+    // and unmounts. Reduced motion shows the end state at once.
+    useLayoutEffect(() => {
+      const panel = panelRef.current;
+      if (open) {
+        if (!panel || prefersReducedMotion() || typeof panel.animate !== "function") return;
+        const from = dropUp ? 8 : -8;
+        const a = panel.animate(
+          [
+            { opacity: 0, transform: `translateY(${from}px)`, filter: "blur(8px)" },
+            { opacity: 1, transform: "translateY(0)", filter: "blur(0px)" },
+          ],
+          { duration: 300, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
         );
+        arriveIn(panel, 80, "", 1.7);
+        return () => a.cancel();
       }
-
-      const singleOption = options.find((opt) => opt.value === value);
-      return (
-        <span
-          className={cn(
-            "truncate pr-6",
-            s.text,
-            !singleOption
-              ? variant === "liquid-glass"
-                ? "text-white/60"
-                : variant === "glass"
-                  ? "text-neutral-500 dark:text-white/60"
-                  : "text-muted-foreground"
-              : variant === "liquid-glass"
-                ? "text-white font-medium"
-                : variant === "glass"
-                  ? "text-neutral-900 font-medium dark:text-white"
-                  : "text-foreground",
-          )}
-        >
-          {singleOption ? singleOption.label : placeholder}
-        </span>
+      if (!present) return;
+      if (!panel || prefersReducedMotion() || typeof panel.animate !== "function") {
+        setPresent(false);
+        return;
+      }
+      const a = panel.animate(
+        [
+          { opacity: 1, filter: "blur(0px)" },
+          { opacity: 0, transform: `translateY(${dropUp ? 4 : -4}px)`, filter: "blur(6px)" },
+        ],
+        { duration: 160, easing: "ease-out", fill: "forwards" },
       );
+      a.onfinish = () => setPresent(false);
+      return () => {
+        a.onfinish = null;
+        a.cancel();
+      };
+    }, [open, present, dropUp]);
+
+    // Focus moves with the state: into the panel on open, back to the trigger on close.
+    useEffect(() => {
+      if (open) {
+        const id = requestAnimationFrame(() => {
+          if (searchable) return searchRef.current?.focus({ preventScroll: true });
+          const target =
+            listRef.current?.querySelector<HTMLElement>('[role="option"][aria-selected="true"]') ??
+            listRef.current?.querySelector<HTMLElement>('[role="option"]:not([aria-disabled="true"])');
+          target?.focus({ preventScroll: true });
+        });
+        return () => cancelAnimationFrame(id);
+      }
+      hidePill();
+      if (restoreFocus.current) {
+        restoreFocus.current = false;
+        triggerRef.current?.focus({ preventScroll: true });
+      }
+    }, [open, searchable, hidePill]);
+
+    // A filter reshuffles the rows under the pointer.
+    useEffect(() => hidePill(), [query, hidePill]);
+
+    // An outside press closes without taking focus back.
+    useEffect(() => {
+      if (!open) return;
+      const onDown = (e: PointerEvent) => {
+        if (rootRef.current && !rootRef.current.contains(e.target as Node)) close(false);
+      };
+      document.addEventListener("pointerdown", onDown);
+      return () => document.removeEventListener("pointerdown", onDown);
+    }, [open, close]);
+
+    const enabledOptions = () =>
+      Array.from(listRef.current?.querySelectorAll<HTMLElement>('[role="option"]:not([aria-disabled="true"])') ?? []);
+
+    const onPanelKeyDown = (e: React.KeyboardEvent) => {
+      if (e.key === "Tab") return close(false);
+      const items = enabledOptions();
+      const at = items.indexOf(document.activeElement as HTMLElement);
+      const go = (i: number) => {
+        e.preventDefault();
+        items[Math.max(0, Math.min(items.length - 1, i))]?.focus({ preventScroll: false });
+      };
+      if (e.key === "ArrowDown") return go(at + 1);
+      if (e.key === "ArrowUp") {
+        if (at <= 0 && searchable) {
+          e.preventDefault();
+          return searchRef.current?.focus();
+        }
+        return go(at - 1);
+      }
+      if (e.key === "Home" && at >= 0) return go(0);
+      if (e.key === "End" && at >= 0) return go(items.length - 1);
+      if (e.target === searchRef.current) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          const first = rows.find((r): r is Extract<Row, { kind: "option" }> => r.kind === "option" && !r.option.disabled);
+          if (first) pick(first.option);
+        }
+        return;
+      }
+      // Typing on an option: filter when searchable, else jump to a match.
+      if (e.key.length === 1 && !e.metaKey && !e.ctrlKey && !e.altKey && e.key !== " ") {
+        if (searchable) return searchRef.current?.focus();
+        const t = typeahead.current;
+        window.clearTimeout(t.timer);
+        t.buffer += e.key.toLowerCase();
+        t.timer = window.setTimeout(() => (t.buffer = ""), 600);
+        const hit = items.find((el) => el.dataset.label?.startsWith(t.buffer));
+        hit?.focus();
+      }
     };
+
+    const onTriggerKeyDown = (e: React.KeyboardEvent) => {
+      if (!open && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
+        e.preventDefault();
+        toggle();
+      }
+    };
+
+    const hasError = Boolean(error);
+    const describedBy = hasError || helperText ? `${fieldId}-note` : undefined;
 
     return (
       <div
-        ref={selectRef}
-        className={cn("flex flex-col gap-1.5 w-full relative", className)}
-        style={style}
+        ref={rootRef}
+        className={cn("relative w-full", className)}
+        onKeyDown={(e) => {
+          if (open && e.key === "Escape") {
+            e.preventDefault();
+            close(true);
+          }
+        }}
       >
-        {label && (
-          <label
-            className={cn(
-              "text-sm font-semibold",
-              hasError
-                ? "text-red-500"
-                : variant === "liquid-glass"
-                  ? "text-white/90"
-                  : variant === "glass"
-                    ? "text-white/90 dark:text-white/90"
-                    : "text-foreground",
-              disabled && "opacity-50",
-            )}
-          >
+        {label ? (
+          <label htmlFor={fieldId} className={cn("mb-1.5 block text-xs font-medium sm:text-[13px]", skin.ink)}>
             {label}
           </label>
-        )}
+        ) : null}
 
-        {/* Trigger Button */}
-        <button
-          type="button"
-          disabled={disabled}
-          onClick={handleToggle}
-          className={cn(
-            styles.wrapper,
-            isOpen && styles.active,
-            multiple && Array.isArray(value) && value.length > 0 && "py-1.5",
-          )}
-        >
-          <div className="flex items-center gap-2 overflow-hidden w-full">
-            {icon && (
-              <div
+        <div className="relative">
+          <div
+            onClick={(e) => e.target === e.currentTarget && toggle()}
+            className={cn(
+              "relative flex w-full flex-nowrap items-center rounded-full ring-2 ring-transparent transition-[background-color,box-shadow] duration-500",
+              SOFT,
+              "motion-reduce:transition-none",
+              scale.field,
+              skin.field,
+              skin.ink,
+              skin.ring,
+              hasError && "ring-destructive/30 focus-within:ring-destructive/30",
+              disabled && "pointer-events-none opacity-55",
+            )}
+          >
+            {multiple && selectedOptions.length > 0 ? (
+              <>
+                <div
+                  ref={chipsRef}
+                  onClick={(e) => e.target === e.currentTarget && toggle()}
+                  className="flex min-w-0 flex-1 items-center gap-1.5 self-stretch"
+                >
+                  {selectedOptions.slice(0, shownChips).map((o) => (
+                    <Chip
+                      key={o.value}
+                      option={o}
+                      scale={scale}
+                      skin={skin}
+                      disabled={disabled}
+                      onRemove={() => {
+                        commit(selected.filter((v) => v !== o.value));
+                        triggerRef.current?.focus({ preventScroll: true });
+                      }}
+                    />
+                  ))}
+                  {hiddenOptions.length > 0 ? (
+                    <MoreChip
+                      count={hiddenOptions.length}
+                      skin={skin}
+                      tipId={`${uid}-more`}
+                      onPointerEnter={(e) => e.pointerType !== "touch" && setTip(true)}
+                      onPointerLeave={() => setTip(false)}
+                      onFocus={() => setTip(true)}
+                      onBlur={() => setTip(false)}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setTip((t) => !t);
+                      }}
+                    />
+                  ) : null}
+                </div>
+                <div
+                  ref={ghostRef}
+                  aria-hidden
+                  className="pointer-events-none invisible absolute left-0 top-0 -z-10 flex w-max gap-1.5"
+                >
+                  {selectedOptions.map((o) => (
+                    <Chip key={o.value} ghost option={o} scale={scale} skin={skin} disabled />
+                  ))}
+                  <MoreChip ghost count={Math.max(selectedOptions.length, 10)} skin={skin} />
+                </div>
+              </>
+            ) : null}
+
+            <button
+              ref={triggerRef}
+              id={fieldId}
+              type="button"
+              role="combobox"
+              aria-haspopup="listbox"
+              aria-expanded={open}
+              aria-controls={present ? listId : undefined}
+              aria-invalid={hasError || undefined}
+              aria-describedby={describedBy}
+              disabled={disabled}
+              onClick={toggle}
+              onKeyDown={onTriggerKeyDown}
+              className={cn(
+                "group flex cursor-pointer items-center gap-2.5 self-stretch rounded-full text-left outline-none",
+                "focus-visible:outline-none",
+                multiple && selectedOptions.length > 0 ? "flex-none" : "min-w-[4.5rem] flex-1",
+              )}
+            >
+              {single?.leading ? <Tile className={cn(scale.tile, skin.tile)}>{single.leading}</Tile> : null}
+              <span ref={triggerTextRef} className={cn("min-w-0", !(multiple && selectedOptions.length > 0) && "flex-1")}>
+                {multiple ? (
+                  selectedOptions.length === 0 ? (
+                    <span className={cn("block truncate font-medium", skin.mute)}>{placeholder}</span>
+                  ) : (
+                    <span className="sr-only">{selectedOptions.length} selected</span>
+                  )
+                ) : single ? (
+                  <span data-swap className="block truncate font-medium">
+                    {single.label}
+                  </span>
+                ) : (
+                  <span className={cn("block truncate font-medium", skin.mute)}>{placeholder}</span>
+                )}
+              </span>
+              <span
+                aria-hidden
                 className={cn(
-                  "shrink-0 text-muted-foreground",
-                  isOpen && theme.text,
+                  "grid size-6 shrink-0 place-items-center rounded-full transition-transform duration-500",
+                  SOFT,
+                  skin.mute,
+                  open && "rotate-180",
                 )}
               >
-                {icon}
-              </div>
-            )}
-            {renderSelectedContent()}
+                <ChevronDownIcon className="size-4" />
+              </span>
+            </button>
           </div>
 
-          <div className="absolute right-4 flex items-center gap-2 shrink-0 bg-transparent">
-            {hasError && <AlertCircle className={cn(s.icon, "text-red-500")} />}
-            <ChevronDown
-              className={cn(
-                s.icon,
-                variant === "liquid-glass"
-                  ? "text-white/80"
-                  : variant === "glass"
-                    ? "text-neutral-700 dark:text-white/70"
-                    : "text-muted-foreground",
-                "transition-transform duration-300",
-                isOpen && "rotate-180",
-                isOpen && theme.text,
-              )}
+          {multiple && hiddenOptions.length > 0 ? (
+            <MoreCard
+              id={`${uid}-more`}
+              show={tip && !open}
+              options={hiddenOptions}
+              scale={scale}
+              skin={skin}
             />
-          </div>
-        </button>
+          ) : null}
 
-        {/* Dropdown Menu */}
-        <div
-          ref={dropdownRef}
-          className={cn(
-            "absolute left-0 right-0 z-50 overflow-hidden border rounded-2xl shadow-2xl transition-all duration-200 ease-out",
-            variant === "liquid-glass"
-              ? "bg-black/50 backdrop-blur-3xl border border-white/30 text-white shadow-[0_25px_60px_rgba(0,0,0,0.6),inset_0_1px_1px_rgba(255,255,255,0.4),inset_-1px_-1px_1px_rgba(255,255,255,0.15)]"
-              : variant === "glass"
-                ? "bg-white/50 dark:bg-black/60 backdrop-blur-3xl border border-white/50 dark:border-white/20 text-neutral-900 dark:text-white shadow-2xl"
-                : "bg-popover text-popover-foreground border-border",
-            dropUp
-              ? cn(
-                  "origin-bottom",
-                  variant === "underlined"
-                    ? "bottom-[100%]"
-                    : "bottom-[calc(100%+8px)]",
-                )
-              : cn(
-                  "origin-top",
-                  variant === "underlined"
-                    ? "top-[100%]"
-                    : "top-[calc(100%+8px)]",
-                ),
-            isOpen
-              ? "opacity-100 scale-y-100 translate-y-0 pointer-events-auto"
-              : cn(
-                  "opacity-0 scale-y-95 pointer-events-none",
-                  dropUp ? "translate-y-2" : "-translate-y-2",
-                ),
-          )}
-        >
-          {searchable && (
-            <div className="p-2 border-b border-border bg-muted/50">
-              <div className="relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                <input
-                  ref={searchInputRef}
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  onClick={(e) => e.stopPropagation()}
-                  placeholder="Search options..."
-                  className="w-full pl-9 pr-3 py-2 bg-card border border-border rounded-lg text-sm text-foreground outline-none focus:ring-2 focus:border-transparent transition-all"
-                  style={{ "--tw-ring-color": `var(--theme-color)` } as React.CSSProperties}
+          {present ? (
+            <div
+              ref={panelRef}
+              onKeyDown={onPanelKeyDown}
+              className={cn(
+                "absolute inset-x-0 z-50 overflow-hidden rounded-[1.5rem]",
+                dropUp ? "bottom-full mb-2" : "top-full mt-2",
+                open ? "" : "pointer-events-none",
+                skin.panel,
+              )}
+            >
+              {searchable ? (
+                <div data-arrive className="px-2 pb-1 pt-2">
+                  <div className={cn("flex h-10 items-center gap-2 rounded-full px-3.5 ring-2 ring-transparent focus-within:ring-ring/25", skin.search)}>
+                    <SearchIcon className={cn("size-4 shrink-0", skin.mute)} />
+                    <input
+                      ref={searchRef}
+                      value={query}
+                      onChange={(e) => setQuery(e.target.value)}
+                      placeholder="Search"
+                      aria-label="Search options"
+                      aria-controls={listId}
+                      autoComplete="off"
+                      spellCheck={false}
+                      className="min-w-0 flex-1 bg-transparent text-[13px] outline-none placeholder:text-current placeholder:opacity-50 sm:text-sm"
+                    />
+                  </div>
+                </div>
+              ) : null}
+
+              <div
+                ref={listRef}
+                id={listId}
+                role="listbox"
+                aria-multiselectable={multiple || undefined}
+                aria-labelledby={label ? undefined : fieldId}
+                aria-label={label}
+                {...containerProps}
+                className="relative max-h-[min(18rem,45vh)] p-1.5 [overflow-y:auto] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              >
+                <span
+                  ref={pillRef}
+                  aria-hidden
+                  className={cn("pointer-events-none absolute left-0 top-0 rounded-[1rem] opacity-0", skin.pill)}
                 />
+                {visibleCount === 0 ? (
+                  <p data-arrive className={cn("px-3 py-6 text-center text-xs", skin.mute)}>
+                    Nothing matches “{query}”
+                  </p>
+                ) : null}
+                {rows.map((row, i) => {
+                  if (row.kind === "group") {
+                    return (
+                      <div
+                        key={`g-${row.label}`}
+                        data-arrive
+                        role="presentation"
+                        className={cn("px-3 pb-1 text-[11px] font-medium sm:text-xs", i === 0 ? "pt-1.5" : "pt-3", skin.mute)}
+                      >
+                        {row.label}
+                      </div>
+                    );
+                  }
+                  const o = row.option;
+                  const isOn = selected.includes(o.value);
+                  return (
+                    <div
+                      key={o.value}
+                      data-pill
+                      data-row
+                      data-label={o.label.toLowerCase()}
+                      role="option"
+                      aria-selected={isOn}
+                      aria-disabled={o.disabled || undefined}
+                      tabIndex={-1}
+                      onClick={() => pick(o)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          pick(o);
+                        }
+                      }}
+                      className={cn(
+                        "relative z-10 flex cursor-pointer items-center rounded-[1rem] outline-none transition-colors duration-300",
+                        scale.option,
+                        isOn ? skin.ink : cn(skin.mute, "hover:text-current focus-visible:text-current"),
+                        o.disabled && "cursor-not-allowed opacity-50",
+                      )}
+                    >
+                      {o.leading ? (
+                        <span data-arrive className="flex">
+                          <Tile className={cn(scale.tile, skin.tile)}>{o.leading}</Tile>
+                        </span>
+                      ) : null}
+                      <span data-arrive className="min-w-0 flex-1">
+                        <span className="block truncate font-medium">{o.label}</span>
+                        {o.description ? (
+                          <span className={cn("block truncate text-[11px] font-normal sm:text-xs", skin.mute)}>
+                            {o.description}
+                          </span>
+                        ) : null}
+                      </span>
+                      <span data-arrive aria-hidden className="grid size-5 shrink-0 place-items-center">
+                        {isOn ? <CheckIcon animateOnMount className="size-4" /> : null}
+                      </span>
+                    </div>
+                  );
+                })}
               </div>
             </div>
-          )}
-
-          <div
-            {...optionHover}
-            className="relative max-h-60 overflow-y-auto p-1 flex flex-col gap-0.5 scrollbar-thin scrollbar-thumb-border"
-          >
-            <span
-              ref={optionPill}
-              aria-hidden
-              className={cn(
-                "pointer-events-none absolute left-0 top-0 rounded-lg opacity-0",
-                variant === "liquid-glass" ? "bg-white/20" : theme.pill,
-              )}
-            />
-            {Object.keys(groupedOptions).length === 0 ? (
-              <div className="px-4 py-3 text-sm text-muted-foreground text-center">
-                No results found
-              </div>
-            ) : (
-              Object.entries(groupedOptions).map(([group, opts]) => (
-                <div key={group} className="flex flex-col gap-0.5">
-                  {/* Group Header */}
-                  {group !== "ungrouped" && (
-                    <div className="px-3 py-2 mt-1 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-                      {group}
-                    </div>
-                  )}
-                  {/* Options */}
-                  {opts.map((opt) => {
-                    const isSelected =
-                      multiple && Array.isArray(value)
-                        ? value.includes(opt.value)
-                        : value === opt.value;
-                    const OptIcon = opt.icon;
-                    return (
-                      <button
-                        key={opt.value}
-                        type="button"
-                        data-pill
-                        onClick={(e) => handleSelect(opt.value, e)}
-                        className={cn(
-                          "relative z-10 w-full flex items-center justify-between rounded-lg transition-colors font-medium text-left cursor-pointer active:scale-[0.98]",
-                          s.option,
-                          isSelected
-                            ? variant === "liquid-glass"
-                              ? "bg-white/30 text-white font-bold border border-white/40 shadow-[0_0_10px_rgba(255,255,255,0.25),inset_0_1px_1px_rgba(255,255,255,0.4)]"
-                              : cn(theme.bgSoft, theme.text, "font-semibold shadow-xs")
-                            : cn(
-                                variant === "liquid-glass"
-                                  ? "text-white"
-                                  : variant === "glass"
-                                    ? "text-neutral-900 dark:text-white/90"
-                                    : "text-foreground",
-                                theme.hoverText,
-                              ),
-                        )}
-                      >
-                        <div className="flex items-center gap-2">
-                          {multiple && (
-                            <div
-                              className={cn(
-                                "w-4 h-4 rounded-[4px] border flex items-center justify-center transition-colors",
-                                isSelected
-                                  ? cn(theme.bg, "border-transparent")
-                                  : "border-input bg-card",
-                              )}
-                            >
-                              {/* No hardcoded colour: theme.bg already carries the
-                                  correct contrasting text colour for each theme
-                                  (text-white for indigo/rose/hex, but
-                                  text-primary-foreground for "primary", which
-                                  inverts in dark mode). */}
-                              {isSelected && (
-                                <Check className="w-3 h-3" strokeWidth={3} />
-                              )}
-                            </div>
-                          )}
-                          {OptIcon && <OptIcon className={s.icon} />}
-                          <span>{opt.label}</span>
-                        </div>
-                        {isSelected && !multiple && (
-                          <Check
-                            className={cn(s.icon, theme.text)}
-                            strokeWidth={3}
-                          />
-                        )}
-                      </button>
-                    );
-                  })}
-                </div>
-              ))
-            )}
-          </div>
+          ) : null}
         </div>
 
-        {error && (
-          <p className="text-xs font-semibold text-red-500 flex items-center gap-1 mt-0.5">
-            <AlertCircle className="w-3.5 h-3.5" /> {error}
+        {hasError ? (
+          <p id={`${fieldId}-note`} role="alert" className="mt-1.5 flex items-center gap-1.5 text-xs text-destructive">
+            <CircleAlertIcon animateOnMount className="size-3.5 shrink-0" />
+            {error}
           </p>
-        )}
-        {helperText && !error && (
-          <p className="text-xs font-medium text-muted-foreground mt-0.5">
+        ) : helperText ? (
+          <p id={`${fieldId}-note`} className={cn("mt-1.5 text-xs", skin.mute)}>
             {helperText}
           </p>
-        )}
+        ) : null}
+
+        {name
+          ? selected.map((v) => <input key={v} type="hidden" name={name} value={v} />)
+          : null}
       </div>
     );
   },
 );
 SelectBlockImpl.displayName = "SelectBlock";
 
-/**
- * The implementation is written against the collapsed props; this cast is
- * what hands callers the discriminated pair instead.
- */
+/** Exposes the discriminated pair: a single select hands `onChange` a `string`, a multiple one a `string[]`. */
 export const SelectBlock = SelectBlockImpl as React.ForwardRefExoticComponent<
   SelectBlockProps & React.RefAttributes<HTMLDivElement>
 >;

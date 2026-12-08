@@ -13,7 +13,8 @@
     "download-delete": "Action Buttons — Download & Delete",
     "join-waitlist": "Action Buttons — Join Waitlist",
     "deploy-cart": "Action Buttons — Deploy & Cart",
-    "save-changes-pay": "Action Buttons — Save Changes & Pay"
+    "save-changes-pay": "Action Buttons — Save Changes & Pay",
+    "liquid-fill": "Action Buttons — Liquid Fill"
   },
   "action-buttons-motion": {
     "slide-to-deploy": "Action Buttons — Slide to Deploy",
@@ -21,7 +22,8 @@
     "download-delete": "Action Buttons — Download & Delete",
     "join-waitlist": "Action Buttons — Join Waitlist",
     "deploy-cart": "Action Buttons — Deploy & Cart",
-    "save-changes-pay": "Action Buttons — Save Changes & Pay"
+    "save-changes-pay": "Action Buttons — Save Changes & Pay",
+    "liquid-fill": "Action Buttons — Liquid Fill"
   },
   "agent-graph": {
     "shaded-tree-default": "Agent Graph — Shaded Tree (Default)",
@@ -184,7 +186,6 @@
     "shop-tiles": "Card — Shop tiles",
     "folder-cards": "Card — Folder cards",
     "quote-tiles": "Card — Quote tiles",
-    "profile-card": "Card — Profile card",
     "platform-grid": "Card — Platform grid",
     "stat-grid": "Card — Stat grid",
     "standard-card": "Card — Standard Card",
@@ -632,10 +633,6 @@
     "inline-in-text": "Kbd — Inline in text",
     "cheat-sheet": "Kbd — Cheat sheet"
   },
-  "liquid-fill-button": {
-    "success": "Liquid Fill Button — Success",
-    "destructive": "Liquid Fill Button — Destructive"
-  },
   "live-pulse-pill": {
     "pulse": "Live Pulse Pill — Pulse",
     "solid": "Live Pulse Pill — Solid"
@@ -723,7 +720,7 @@
     "deck": "Modern Scroll Stack — Deck",
     "ledger": "Modern Scroll Stack — Ledger",
     "fan": "Modern Scroll Stack — Fan",
-    "vivid-pile": "Modern Scroll Stack — Vivid pile"
+    "pile": "Modern Scroll Stack — Pile"
   },
   "navbar": {
     "spotlight-pill-navbar": "Navbar — Spotlight Pill Navbar",
@@ -761,15 +758,19 @@
     "aurora-celestial-singularity-404-ultra-animated": "Not Found — Aurora Celestial Singularity 404 (Ultra Animated)"
   },
   "otp-input": {
-    "otp-input": "OTP Input",
-    "underlined": "OTP Input — Underlined"
+    "email": "OTP Input — Email",
+    "underline": "OTP Input — Underline",
+    "phone": "OTP Input — Phone",
+    "wrong-code": "OTP Input — Wrong code",
+    "dots": "OTP Input — Dots"
   },
   "pagination": {
     "pagination": "Pagination",
-    "sibling-count": "Pagination — Sibling count",
-    "jump-to-page-rows-per-page": "Pagination — Jump to page & rows per page",
-    "dropdown-page-picker": "Pagination — Dropdown page picker",
-    "in-a-data-table": "Pagination — In a data table"
+    "solid": "Pagination — Solid",
+    "compact": "Pagination — Compact",
+    "jump-to-page": "Pagination — Jump to page",
+    "page-select": "Pagination — Page select",
+    "studio-directory": "Pagination — Studio directory"
   },
   "particle-canvas": {
     "text-particle-repel": "Particle Canvas — Text Particle Repel",
@@ -783,7 +784,9 @@
   },
   "popover": {
     "account-menu": "Popover — Account menu",
-    "offset": "Popover — Offset"
+    "integrations": "Popover — Integrations",
+    "notifications-with-tabs": "Popover — Notifications with tabs",
+    "placement": "Popover — Placement"
   },
   "portfolio-showcase": {
     "masonry-portfolio-variant-masonry-portfolio": "Portfolio Showcase — Masonry Portfolio — variant=\"masonry-portfolio\""
@@ -809,7 +812,7 @@
     "bento-editorial-showcase-details": "Product Details — Bento Editorial Showcase Details"
   },
   "profile-card": {
-    "aurora-profile-card": "Profile Card — Aurora Profile Card",
+    "aurora": "Profile Card — Aurora",
     "account-menu": "Profile Card — Account Menu"
   },
   "profile-page": {
@@ -818,35 +821,32 @@
     "liquid-glass": "Profile Page — Liquid glass"
   },
   "progress": {
-    "progress": "Progress",
+    "upload-queue": "Progress — Upload queue",
+    "storage-breakdown": "Progress — Storage breakdown",
+    "rings-with-logos": "Progress — Rings with logos",
     "circular-progress": "Progress — Circular progress",
-    "circular-with-a-custom-center": "Progress — Circular with a custom center",
-    "statuses": "Progress — Statuses",
     "indeterminate": "Progress — Indeterminate",
-    "step-indicator": "Progress — Step indicator",
     "stage-colours": "Progress — Stage colours"
   },
   "qr-code": {
-    "qr-generator": "Shadcn QR Code — QR generator",
-    "sizes-levels": "Shadcn QR Code — Sizes & levels",
+    "qr-studio": "Shadcn QR Code — QR studio",
+    "patterns-levels": "Shadcn QR Code — Patterns & levels",
     "qr-reader": "Shadcn QR Code — QR reader"
   },
+  "radial-orbit": {
+    "two-rings": "Radial Orbit — Two rings",
+    "single-ring": "Radial Orbit — Single ring"
+  },
   "radial-orbital-timeline": {
-    "dual-orbit-timeline-default": "Radial Orbital Timeline — Dual Orbit Timeline (Default)",
-    "single-orbit-timeline": "Radial Orbital Timeline — Single Orbit Timeline"
+    "roadmap": "Radial Orbital Timeline — Roadmap"
   },
   "radio-button": {
-    "select-a-plan": "Radio Button — Select a Plan",
-    "delivery-and-payment": "Radio Button — Delivery And Payment",
-    "subscription-plans": "Radio Button — Subscription Plans",
+    "plans": "Radio Button — Plans",
+    "payment-methods": "Radio Button — Payment methods",
+    "grid": "Radio Button — Grid",
+    "inline": "Radio Button — Inline",
     "controlled": "Radio Button — Controlled",
-    "custom-indicator": "Radio Button — Custom Indicator",
-    "disabled-group": "Radio Button — Disabled Group",
-    "grid-layout": "Radio Button — Grid Layout",
-    "icon-cards": "Radio Button — Icon Cards",
-    "no-indicator": "Radio Button — No Indicator",
-    "with-icons": "Radio Button — With Icons",
-    "with-ripple": "Radio Button — With Ripple"
+    "disabled": "Radio Button — Disabled"
   },
   "range-slider": {
     "price-range": "Range Slider — Price range",
@@ -858,10 +858,9 @@
     "circular": "Range Slider — Circular"
   },
   "resizable": {
-    "resizable-layout": "Resizable — Resizable layout",
-    "horizontal-split": "Resizable — Horizontal split",
-    "vertical-split": "Resizable — Vertical split",
-    "size-constraints": "Resizable — Size constraints"
+    "inbox": "Resizable — Inbox",
+    "revenue-dashboard": "Resizable — Revenue dashboard",
+    "notes": "Resizable — Notes"
   },
   "reviews": {
     "interactive-testimonial-switcher": "Reviews — Interactive Testimonial Switcher",
@@ -875,12 +874,10 @@
     "ribbon-drift-hero-card": "Ribbon Drift — Ribbon Drift Hero Card"
   },
   "scroll-area": {
-    "scroll-area": "Scroll Area",
-    "horizontal": "Scroll Area — Horizontal",
-    "both-axes": "Scroll Area — Both axes",
-    "minimal": "Scroll Area — Minimal",
-    "glass": "Scroll Area — Glass",
-    "auto-hide": "Scroll Area — Auto-hide"
+    "hover-pill-list": "Scroll Area — Hover pill list",
+    "scrolling-tabs": "Scroll Area — Scrolling tabs",
+    "snap-rail": "Scroll Area — Snap rail",
+    "both-axes": "Scroll Area — Both axes"
   },
   "scroll-split-cards": {
     "default": "Scroll Split Cards — Default",
@@ -919,9 +916,10 @@
   },
   "select": {
     "select": "Select",
-    "underlined": "Select — Underlined",
     "searchable": "Select — Searchable",
-    "multi-select": "Select — Multi-select"
+    "multiple": "Select — Multiple",
+    "in-a-card": "Select — In a card",
+    "error-and-disabled": "Select — Error and disabled"
   },
   "selection-frame": {
     "selection-frame": "Selection Frame",
@@ -986,7 +984,9 @@
     "rating-summary": "Star Rating — Rating summary"
   },
   "stepper": {
-    "stepper": "Stepper"
+    "update-information": "Stepper — Update information",
+    "checkout": "Stepper — Checkout",
+    "order-tracking": "Stepper — Order tracking"
   },
   "support": {
     "ticket-workspace": "Shadcn Support Dashboard — Ticket workspace",
@@ -1077,18 +1077,19 @@
     "minimal": "Toast — Minimal"
   },
   "toggle": {
+    "soft": "Toggle — Soft",
+    "solid": "Toggle — Solid",
+    "icon-only": "Toggle — Icon only",
     "sizes": "Toggle — Sizes",
-    "with-text": "Toggle — With text",
-    "toolbar": "Toggle — Toolbar",
     "disabled": "Toggle — Disabled"
   },
   "toggle-group": {
-    "toggle-group": "Toggle Group",
-    "outline": "Toggle Group — Outline",
-    "ghost": "Toggle Group — Ghost",
     "segmented": "Toggle Group — Segmented",
+    "solid": "Toggle Group — Solid",
+    "chips": "Toggle Group — Chips",
+    "payment": "Toggle Group — Payment",
     "sizes": "Toggle Group — Sizes",
-    "multiple-selection": "Toggle Group — Multiple selection",
+    "multiple": "Toggle Group — Multiple",
     "disabled": "Toggle Group — Disabled"
   },
   "tooltip": {

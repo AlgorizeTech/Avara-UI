@@ -1,12 +1,12 @@
 ---
 title: "Radio Button"
-description: "Shadcn Radio Button. Accessible card-style radio button groups in six distinct layouts with press ripple feedback."
+description: "Shadcn Radio Button. A calm, animated radio button group in list, grid and inline layouts, with logo marks."
 url: https://avaraui.com/docs/nextjs/radio-button
 ---
 
 # Radio Button
 
-An accessible, animated radio button group (`RadioButtonGroup`) with card-style options, keyboard arrow navigation, and optional press ripple feedback.
+A calm, soft radio group (`RadioButtonGroup`) in three layouts, where one selection shape slides to the chosen option.
 
 ## Installation
 
@@ -23,26 +23,26 @@ npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
 npx shadcn@latest add @avara-ui/radio-button
 ```
 
-## Select a Plan
+## Plans
 
-Vertical card stack with top-right radio dot indicator, descriptions, and right-aligned pricing.
+A tray of rows with a mark, price and a round check. One soft well slides to the chosen row.
 
-- `variant="default"` renders vertical radio cards with a top-right dot indicator.
+- Use `layout="list"` for rows in one tray, with a well that slides to the selection.
 
 ```tsx
 import { RadioButtonGroup } from "@/components/custom/blocks/RadioButtonBlock";
 
 const PLANS = [
-  { value: "starter", label: "Starter", description: "Essential components for solo makers.", meta: "$5/mo" },
-  { value: "pro", label: "Pro", description: "Full registry access with priority updates.", meta: "$15/mo" },
-  { value: "enterprise", label: "Enterprise", description: "Dedicated support and team seats.", meta: "$45/mo" },
+  { value: "starter", label: "Starter", logo: "starter", description: "For side projects and quick experiments.", meta: "$0", metaNote: "forever" },
+  { value: "pro", label: "Pro", logo: "pro", badge: "Popular", description: "For teams shipping every week.", meta: "$24", metaNote: "per month" },
+  { value: "team", label: "Team", logo: "team", description: "Roles, audit log and priority support.", meta: "$59", metaNote: "per month" },
 ];
 
-export default function RadioButtonDefaultExample() {
+export default function RadioPlansExample() {
   return (
     <RadioButtonGroup
-      variant="default"
-      label="Select a plan"
+      label="Choose a plan"
+      description="You can change it at any time."
       options={PLANS}
       defaultValue="pro"
     />
@@ -50,271 +50,126 @@ export default function RadioButtonDefaultExample() {
 }
 ```
 
-## Delivery And Payment
+## Payment methods
 
-Combined checkout layout pairing a 3-column delivery grid with a 2-column payment icon grid.
+Card and wallet logos on white chips, with the description under each name.
 
 ```tsx
 import { RadioButtonGroup } from "@/components/custom/blocks/RadioButtonBlock";
-import { Building2, CreditCard, Wallet } from "lucide-react";
 
-const DELIVERY = [
-  { value: "standard", label: "Standard", description: "4–6 business days", meta: "$5.00" },
-  { value: "express", label: "Express", description: "2–3 business days", meta: "$16.00" },
-  { value: "super-fast", label: "Super Fast", description: "Next-day delivery", meta: "$25.00" },
+const PAYMENT = [
+  { value: "visa", label: "Visa ending 4242", logo: "visa", description: "Expires 08/28" },
+  { value: "mastercard", label: "Mastercard ending 8304", logo: "mastercard", description: "Expires 11/27" },
+  { value: "paypal", label: "PayPal", logo: "paypal", description: "Pay with your balance" },
+  { value: "bank", label: "Bank transfer", logo: "bank", description: "Arrives in 2 to 3 business days" },
 ];
 
-const PAYMENTS = [
-  { value: "visa-0123", label: "**** 0123", description: "Expires 08/2028", icon: <CreditCard className="size-4" /> },
-  { value: "mc-8304", label: "**** 8304", description: "Expires 11/2027", icon: <CreditCard className="size-4" /> },
-  { value: "paypal", label: "PayPal", description: "Instant checkout", icon: <Wallet className="size-4" /> },
-  { value: "bank", label: "Bank Transfer", description: "ACH / Wire", icon: <Building2 className="size-4" /> },
-];
-
-export default function DeliveryAndPaymentExample() {
-  return (
-    <div className="flex flex-col gap-6">
-      <RadioButtonGroup variant="grid" label="Delivery method" options={DELIVERY} defaultValue="express" />
-      <RadioButtonGroup variant="with-icons" label="Payment method" options={PAYMENTS} defaultValue="visa-0123" />
-    </div>
-  );
+export default function RadioPaymentExample() {
+  return <RadioButtonGroup label="Payment method" options={PAYMENT} defaultValue="visa" />;
 }
 ```
 
-## Subscription Plans
+## Grid
 
-Inverted high-contrast selected state with discount badge, centered check indicator, and press ripple.
+Separate tiles that keep their own surface. A soft ring slides from tile to tile.
+
+- Use `layout="grid"` for tiles in two or three columns, with a ring that slides to the selection.
 
 ```tsx
 import { RadioButtonGroup } from "@/components/custom/blocks/RadioButtonBlock";
 
-const SUBSCRIPTIONS = [
-  { value: "annual", label: "Annual", description: "Billed yearly for full access.", meta: "$99/yr" },
-  { value: "annual-toolkit", label: "Annual + Toolkit", badge: "Save up to 50%", description: "Includes Figma kit and updates.", meta: "$149/yr" },
+const STACK = [
+  { value: "react", label: "React", logo: "react", description: "Component-driven UI." },
+  { value: "nextjs", label: "Next.js", logo: "nextjs", description: "Server components and routing." },
+  { value: "vite", label: "Vite", logo: "vite", description: "An instant dev server." },
+  { value: "vue", label: "Vue", logo: "vue", description: "The progressive framework." },
 ];
 
-export default function RadioButtonSubscriptionExample() {
+export default function RadioGridExample() {
   return (
     <RadioButtonGroup
-      variant="subscription-plans"
-      label="Subscription plans"
-      options={SUBSCRIPTIONS}
-      defaultValue="annual-toolkit"
+      layout="grid"
+      columns={2}
+      label="Pick your stack"
+      options={STACK}
+      defaultValue="nextjs"
     />
   );
 }
 ```
 
+## Inline
+
+A compact switch on a well track with one pill that glides to the chosen logo.
+
+- Use `layout="inline"` for a compact switch with labels and small marks only.
+
+```tsx
+import { RadioButtonGroup } from "@/components/custom/blocks/RadioButtonBlock";
+
+const CARDS = [
+  { value: "visa", label: "Visa", logo: "visa" },
+  { value: "mastercard", label: "Mastercard", logo: "mastercard" },
+  { value: "paypal", label: "PayPal", logo: "paypal" },
+];
+
+export default function RadioInlineExample() {
+  return <RadioButtonGroup layout="inline" label="Pay with" options={CARDS} defaultValue="mastercard" />;
+}
+```
+
 ## Controlled
 
-Controlled radio group with live selected value readout below the cards.
+Pass value and onValueChange to own the selection, here with a live readout.
 
 ```tsx
 import { useState } from "react";
 import { RadioButtonGroup } from "@/components/custom/blocks/RadioButtonBlock";
 
 const PLANS = [
-  { value: "starter", label: "Starter", description: "Essential components for solo makers.", meta: "$5/mo" },
-  { value: "pro", label: "Pro", description: "Full registry access with priority updates.", meta: "$15/mo" },
-  { value: "enterprise", label: "Enterprise", description: "Dedicated support and team seats.", meta: "$45/mo" },
+  { value: "starter", label: "Starter", logo: "starter", description: "For side projects and quick experiments.", meta: "$0", metaNote: "forever" },
+  { value: "pro", label: "Pro", logo: "pro", badge: "Popular", description: "For teams shipping every week.", meta: "$24", metaNote: "per month" },
+  { value: "team", label: "Team", logo: "team", description: "Roles, audit log and priority support.", meta: "$59", metaNote: "per month" },
 ];
 
-export default function RadioButtonControlledExample() {
-  const [selected, setSelected] = useState("pro");
+export default function RadioControlledExample() {
+  const [picked, setPicked] = useState("pro");
 
   return (
     <div className="flex flex-col gap-3">
       <RadioButtonGroup
-        variant="default"
-        label="Select a plan"
+        label="Choose a plan"
         options={PLANS}
-        value={selected}
-        onValueChange={setSelected}
+        value={picked}
+        onValueChange={setPicked}
       />
-      <p className="text-xs text-muted-foreground">Selected: {selected}</p>
+      <p className="px-1 text-xs text-muted-foreground">Selected: {picked}</p>
     </div>
   );
 }
 ```
 
-## Custom Indicator
+## Disabled
 
-Three-column grid with an animated spring check-circle indicator in the top-right corner.
-
-```tsx
-import { RadioButtonGroup } from "@/components/custom/blocks/RadioButtonBlock";
-
-const LISTS = [
-  { value: "newsletter", label: "Newsletter", description: "621 users" },
-  { value: "existing", label: "Existing Customers", description: "1,200 users" },
-  { value: "trial", label: "Trial Users", description: "2,740 users" },
-];
-
-export default function RadioButtonCustomIndicatorExample() {
-  return (
-    <RadioButtonGroup
-      variant="custom-indicator"
-      label="Select a mailing list"
-      options={LISTS}
-      defaultValue="newsletter"
-    />
-  );
-}
-```
-
-## Disabled Group
-
-Read-only disabled state when option changes are temporarily unavailable.
+The whole group dims and ignores the pointer and arrow keys.
 
 ```tsx
 import { RadioButtonGroup } from "@/components/custom/blocks/RadioButtonBlock";
 
 const PLANS = [
-  { value: "starter", label: "Starter", description: "Essential components for solo makers.", meta: "$5/mo" },
-  { value: "pro", label: "Pro", description: "Full registry access with priority updates.", meta: "$15/mo" },
-  { value: "enterprise", label: "Enterprise", description: "Dedicated support and team seats.", meta: "$45/mo" },
+  { value: "starter", label: "Starter", logo: "starter", description: "For side projects and quick experiments.", meta: "$0", metaNote: "forever" },
+  { value: "pro", label: "Pro", logo: "pro", badge: "Popular", description: "For teams shipping every week.", meta: "$24", metaNote: "per month" },
+  { value: "team", label: "Team", logo: "team", description: "Roles, audit log and priority support.", meta: "$59", metaNote: "per month" },
 ];
 
-export default function RadioButtonDisabledExample() {
+export default function RadioDisabledExample() {
   return (
     <RadioButtonGroup
-      variant="disabled-group"
-      label="Select a plan"
-      description="Plan changes are temporarily unavailable."
+      label="Choose a plan"
+      description="Plan changes are paused while your invoice is processed."
       options={PLANS}
       defaultValue="pro"
-      disabled={true}
-    />
-  );
-}
-```
-
-## Grid Layout
-
-Three-column responsive grid for compact delivery or shipping options.
-
-```tsx
-import { RadioButtonGroup } from "@/components/custom/blocks/RadioButtonBlock";
-
-const DELIVERY = [
-  { value: "standard", label: "Standard", description: "4–6 business days", meta: "$5.00" },
-  { value: "express", label: "Express", description: "2–3 business days", meta: "$16.00" },
-  { value: "super-fast", label: "Super Fast", description: "Next-day delivery", meta: "$25.00" },
-];
-
-export default function RadioButtonGridExample() {
-  return (
-    <RadioButtonGroup
-      variant="grid"
-      label="Delivery method"
-      options={DELIVERY}
-      defaultValue="express"
-    />
-  );
-}
-```
-
-## Icon Cards
-
-Wide plan cards with leading icon boxes, highlight badges, pricing, and checkmark indicators.
-
-```tsx
-import { RadioButtonGroup } from "@/components/custom/blocks/RadioButtonBlock";
-import { Crown, Flame, Gem, Layers, Rocket } from "lucide-react";
-
-const WORKSPACES = [
-  { value: "starter", label: "Starter", badge: "Most popular", meta: "$12", metaSuffix: "per month", description: "For freelancers and solo makers shipping fast.", icon: <Layers className="size-4" /> },
-  { value: "growth", label: "Growth", meta: "$29", metaSuffix: "per month", description: "For small teams scaling their product.", icon: <Flame className="size-4" /> },
-  { value: "business", label: "Business", meta: "$59", metaSuffix: "per month", description: "For companies with advanced compliance needs.", icon: <Rocket className="size-4" /> },
-  { value: "scale", label: "Scale", meta: "$149", metaSuffix: "per month", description: "Dedicated infra, SLA, and custom integrations.", icon: <Gem className="size-4" /> },
-  { value: "enterprise", label: "Enterprise", meta: "$299", metaSuffix: "per month", description: "White-glove onboarding, custom contracts.", icon: <Crown className="size-4" /> },
-];
-
-export default function RadioButtonIconCardsExample() {
-  return (
-    <RadioButtonGroup
-      variant="icon-cards"
-      label="Choose your workspace plan"
-      options={WORKSPACES}
-      defaultValue="growth"
-    />
-  );
-}
-```
-
-## No Indicator
-
-Clean border and ring selection with no radio dot or checkmark indicator.
-
-```tsx
-import { RadioButtonGroup } from "@/components/custom/blocks/RadioButtonBlock";
-
-const PLANS = [
-  { value: "starter", label: "Starter", description: "Essential components for solo makers.", meta: "$5/mo" },
-  { value: "pro", label: "Pro", description: "Full registry access with priority updates.", meta: "$15/mo" },
-  { value: "enterprise", label: "Enterprise", description: "Dedicated support and team seats.", meta: "$45/mo" },
-];
-
-export default function RadioButtonNoIndicatorExample() {
-  return (
-    <RadioButtonGroup
-      variant="no-indicator"
-      label="Select a plan"
-      options={PLANS}
-      defaultValue="pro"
-    />
-  );
-}
-```
-
-## With Icons
-
-Two-column horizontal icon cards with no radio dot indicator.
-
-```tsx
-import { RadioButtonGroup } from "@/components/custom/blocks/RadioButtonBlock";
-import { Building2, CreditCard, Wallet } from "lucide-react";
-
-const PAYMENTS = [
-  { value: "visa-0123", label: "**** 0123", description: "Expires 08/2028", icon: <CreditCard className="size-4" /> },
-  { value: "mc-8304", label: "**** 8304", description: "Expires 11/2027", icon: <CreditCard className="size-4" /> },
-  { value: "paypal", label: "PayPal", description: "Instant checkout", icon: <Wallet className="size-4" /> },
-  { value: "bank", label: "Bank Transfer", description: "ACH / Wire", icon: <Building2 className="size-4" /> },
-];
-
-export default function RadioButtonIconsExample() {
-  return (
-    <RadioButtonGroup
-      variant="with-icons"
-      label="Payment method"
-      options={PAYMENTS}
-      defaultValue="visa-0123"
-    />
-  );
-}
-```
-
-## With Ripple
-
-Three-column deploy region grid with tactile press ripple feedback on click.
-
-```tsx
-import { RadioButtonGroup } from "@/components/custom/blocks/RadioButtonBlock";
-
-const REGIONS = [
-  { value: "us-east-1", label: "US East", description: "us-east-1" },
-  { value: "eu-west-1", label: "EU West", description: "eu-west-1" },
-  { value: "ap-south-1", label: "Asia Pacific", description: "ap-south-1" },
-];
-
-export default function RadioButtonRippleExample() {
-  return (
-    <RadioButtonGroup
-      variant="with-ripple"
-      label="Deploy region"
-      options={REGIONS}
-      defaultValue="us-east-1"
-      ripple={true}
+      disabled
     />
   );
 }
@@ -322,178 +177,123 @@ export default function RadioButtonRippleExample() {
 
 ## About Radio Button
 
-**What it is.** `RadioButtonGroup` is a card-based radio selector supporting vertical stacks, multi-column grids, leading icons, inverted subscription cards, custom check indicators, and tactile press ripples.
+**What it is.** `RadioButtonGroup` is a single-choice selector in three layouts: a tray of rows, a grid of tiles and a compact inline switch. Options carry a logo mark, label, description, price and badge, and the chosen one is marked by one shape that slides between options instead of each option lighting up on its own.
 
-**How it is built.** Implements accessible `role="radiogroup"` / `role="radio"` semantics with full arrow-key navigation, controlled or uncontrolled value management, and theme-synced active borders.
+**How it is built.** It renders `role="radiogroup"` with `role="radio"` buttons, arrow keys, Home and End, and one tab stop. The slide is measured from the options' boxes and eased in 700 ms. Entrances use the Web Animations API, so it needs no animation library. Colours are theme tokens, the check is an animated icon from `ui-animated-icons`, and the logos come from `ui/brand-marks`. Reduced motion shows the end state.
 
-**When to use it.** Use `RadioButtonGroup` when users choose one option from rich cards (plans, shipping methods, payment options, deploy regions). For compact inline toggle buttons, use [Toggle Group](https://avaraui.com/docs/reactjs/toggle-group).
+**When to use it.** Use it when someone picks one thing from two to five options and seeing them all helps: plans, payment methods, regions, frameworks. For a long list, use [Select](https://avaraui.com/docs/reactjs/select).
 
 ## For AI agents
 
 **When to use**
 
-- Single-choice card selectors for pricing plans, delivery/payment options, or deploy regions
-- Rich option items with `label`, `description`, `meta` pricing, icons, or press ripple feedback
+- A single choice from two to five visible options: plan, payment method, shipping, stack
+- A compact billing or payment switch (`layout="inline"`)
 
-**When not to use**
+**When not to**
 
-- Compact toolbar/segmented switches — use [Toggle Group](https://avaraui.com/docs/reactjs/toggle-group)
-- Long lists of options in a dropdown — use [Select](https://avaraui.com/docs/reactjs/select)
+- Many options, or options that need search: use [Select](https://avaraui.com/docs/reactjs/select)
+- Several choices at once or filter chips: use [Toggle Group](https://avaraui.com/docs/reactjs/toggle-group)
 
 **Agent notes**
 
-- Named export: `import { RadioButtonGroup } from "@/components/custom/blocks/RadioButtonBlock"`
-- `options` is required and each `value` must be unique. The group is controlled when `value` is not `undefined`; otherwise pass `defaultValue` (it falls back to the first enabled option).
-- Pass `label` or `ariaLabel` so the `radiogroup` has an accessible name; with neither it is named "Options".
-- `delivery-and-payment` and `controlled` are demo names with no styling of their own; they render like `default`.
-- Needs the `lucide-react` package, which the registry install adds. It uses no animation library.
+- Import `RadioButtonGroup` from `@/components/custom/blocks/RadioButtonBlock`. Ask the user which layout they want: `list`, `grid` or `inline`.
+- `options` need unique `value`s. `logo` is a built-in mark name or any element. The built-in marks are `visa`, `mastercard`, `paypal`, `bank`, `starter`, `pro`, `team`, `react`, `nextjs`, `vite` and `vue`.
+- The group is controlled when `value` is set. Pass `label` or `ariaLabel` so the group has a name.
 
-**Ask before you pick.** This page has 11 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+**Ask before you pick.** This page has 4 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
 
-All 11 options as live previews: https://avaraui.com/view/radio-button
+All 4 options as live previews: https://avaraui.com/view/radio-button
 
-**When to use it.** Accessible card-style radio button groups with eleven examples across vertical plan cards, inverted subscription cards, checkout grids, icon cards, and ripple feedback.
+**When to use it.** A single-choice radio group in three layouts, with logo marks and one selection shape that slides to the chosen option.
+
+**When to use something else:**
+
+- [Select](https://avaraui.com/docs/reactjs/select): there are many options or they need search.
+- [Toggle Group](https://avaraui.com/docs/reactjs/toggle-group): several options can be on at once, or it is a toolbar.
 
 **Gotchas:**
 
-- Every look is one `radio-button` item — pass `variant` to switch layout and indicator style.
-- Press ripples are off by default and enabled only on `subscription-plans` and `with-ripple` (or via `ripple={true}`).
+- One `radio-button` item. Pass `layout` (`list`, `grid` or `inline`) to switch the arrangement.
+- `logo` is a built-in mark name (visa, mastercard, paypal, bank, starter, pro, team, react, nextjs, vite, vue) or any element.
+- The `inline` layout shows the label and logo only; `description`, `meta` and `badge` are ignored there.
 
-### The 11 variants
+### The 4 variants
 
-1. **Select a Plan** (`default`): Vertical card stack with top-right radio dot indicator and pricing.
-   - Live: https://avaraui.com/view/radio-button/default
-   - Best for: pricing tier selection and vertical option lists
-   - Avoid if: you want a compact horizontal 3-column grid
-   - Traits: vertical stack, radio dot, pricing meta
+1. **Plans** (`plans`): Rows in one tray with a mark, price and check; a soft well slides to the choice.
+   - Live: https://avaraui.com/view/radio-button/plans
+   - Best for: pricing plans and billing tiers
+   - Avoid if: you need a compact horizontal switch
+   - Traits: tray, sliding well, logo marks, price
    - Install: `npx shadcn@latest add @avara-ui/radio-button`
-   - Set these props: `{"variant":"default"}`
-   - Docs: https://avaraui.com/docs/nextjs/radio-button#select-a-plan
-2. **Subscription Plans** (`subscription-plans`): Inverted high-contrast selected card with badge, centered check, and ripple.
-   - Live: https://avaraui.com/view/radio-button/subscription-plans
-   - Best for: billing cycle or featured subscription toggles
-   - Avoid if: you want subtle border selection instead of inverted fill
-   - Traits: inverted fill, discount badge, centered check, ripple
+   - Set these props: `{"layout":"list"}`
+   - Docs: https://avaraui.com/docs/nextjs/radio-button#plans
+2. **Payment methods** (`payment`): Card and wallet logos on white chips with descriptions.
+   - Live: https://avaraui.com/view/radio-button/payment
+   - Best for: checkout payment and saved-card pickers
+   - Avoid if: you have no payment logos to show
+   - Traits: tray, payment logos, descriptions
    - Install: `npx shadcn@latest add @avara-ui/radio-button`
-   - Set these props: `{"variant":"subscription-plans"}`
-   - Docs: https://avaraui.com/docs/nextjs/radio-button#subscription-plans
-3. **Icon Cards** (`icon-cards`): Wide plan cards with leading icon boxes, badges, pricing, and checkmarks.
-   - Live: https://avaraui.com/view/radio-button/icon-cards
-   - Best for: workspace plan pickers with icons and badges
-   - Avoid if: you only have short 1-line labels
-   - Traits: icon boxes, badges, check indicator
-   - Install: `npx shadcn@latest add @avara-ui/radio-button`
-   - Set these props: `{"variant":"icon-cards"}`
-   - Docs: https://avaraui.com/docs/nextjs/radio-button#icon-cards
-4. **No Indicator** (`no-indicator`): Vertical plan cards with border and ring selection and no radio indicator.
-   - Live: https://avaraui.com/view/radio-button/no-indicator
-   - Best for: minimal card selection without radio dots
-   - Avoid if: users expect an explicit radio circle
-   - Traits: no indicator, border ring, clean cards
-   - Install: `npx shadcn@latest add @avara-ui/radio-button`
-   - Set these props: `{"variant":"no-indicator"}`
-   - Docs: https://avaraui.com/docs/nextjs/radio-button#no-indicator
-5. **Controlled** (`controlled`): Controlled radio group with live selected value readout below the cards.
-   - Live: https://avaraui.com/view/radio-button/controlled
-   - Best for: controlled form state with external readout
-   - Avoid if: uncontrolled defaultValue is enough
-   - Traits: controlled state, live readout, radio dot
-   - Install: `npx shadcn@latest add @avara-ui/radio-button`
-   - Set these props: `{"variant":"controlled"}`
-   - Docs: https://avaraui.com/docs/nextjs/radio-button#controlled
-6. **Disabled Group** (`disabled-group`): Disabled radio group when option changes are temporarily unavailable.
-   - Live: https://avaraui.com/view/radio-button/disabled-group
-   - Best for: locked or read-only plan states
-   - Avoid if: options should be interactive
-   - Traits: disabled state, muted opacity, radio dot
-   - Install: `npx shadcn@latest add @avara-ui/radio-button`
-   - Set these props: `{"variant":"disabled-group"}`
-   - Docs: https://avaraui.com/docs/nextjs/radio-button#disabled-group
-7. **Delivery And Payment** (`delivery-and-payment`): Combined checkout layout pairing a 3-column delivery grid and 2-column payment icons.
-   - Live: https://avaraui.com/view/radio-button/delivery-and-payment
-   - Best for: multi-step checkout and shipping + payment forms
-   - Avoid if: you only need a single radio group
-   - Traits: checkout, delivery grid, payment icons
-   - Install: `npx shadcn@latest add @avara-ui/radio-button`
-   - Set these props: `{"variant":"delivery-and-payment"}`
-   - Docs: https://avaraui.com/docs/nextjs/radio-button#delivery-and-payment
-8. **Grid Layout** (`grid`): Three-column responsive grid for compact delivery or shipping options.
+   - Set these props: `{"layout":"list"}`
+   - Docs: https://avaraui.com/docs/nextjs/radio-button#payment-methods
+3. **Grid** (`grid`): Separate tiles with a logo on top and a ring that slides between them.
    - Live: https://avaraui.com/view/radio-button/grid
-   - Best for: shipping speeds or compact 3-column choices
-   - Avoid if: options have long multi-line descriptions
-   - Traits: 3-column grid, radio dot, compact cards
+   - Best for: frameworks, regions and templates
+   - Avoid if: options are long sentences
+   - Traits: tiles, sliding ring, 2 or 3 columns
    - Install: `npx shadcn@latest add @avara-ui/radio-button`
-   - Set these props: `{"variant":"grid"}`
-   - Docs: https://avaraui.com/docs/nextjs/radio-button#grid-layout
-9. **With Icons** (`with-icons`): Two-column horizontal icon cards with border/ring selection and no indicator.
-   - Live: https://avaraui.com/view/radio-button/with-icons
-   - Best for: payment methods and compact icon-led choices
-   - Avoid if: you need an explicit radio dot or checkmark
-   - Traits: 2-column grid, leading icons, no indicator
+   - Set these props: `{"layout":"grid","columns":2}`
+   - Docs: https://avaraui.com/docs/nextjs/radio-button#grid
+4. **Inline switch** (`inline`): A compact pill switch on a well track with a gliding pill.
+   - Live: https://avaraui.com/view/radio-button/inline
+   - Best for: billing period or payment switches in tight spaces
+   - Avoid if: options need descriptions or prices
+   - Traits: pill track, compact, scrolls on small screens
    - Install: `npx shadcn@latest add @avara-ui/radio-button`
-   - Set these props: `{"variant":"with-icons"}`
-   - Docs: https://avaraui.com/docs/nextjs/radio-button#with-icons
-10. **Custom Indicator** (`custom-indicator`): Three-column grid with an animated spring check-circle indicator.
-   - Live: https://avaraui.com/view/radio-button/custom-indicator
-   - Best for: audience or category grids with checkmark feedback
-   - Avoid if: you prefer a minimal radio dot
-   - Traits: 3-column grid, animated check, audience stats
-   - Install: `npx shadcn@latest add @avara-ui/radio-button`
-   - Set these props: `{"variant":"custom-indicator"}`
-   - Docs: https://avaraui.com/docs/nextjs/radio-button#custom-indicator
-11. **With Ripple** (`with-ripple`): Three-column deploy region grid with press ripple feedback on click.
-   - Live: https://avaraui.com/view/radio-button/with-ripple
-   - Best for: region pickers or tactile ripple selection
-   - Avoid if: you want zero click ripple
-   - Traits: 3-column grid, press ripple, region selector
-   - Install: `npx shadcn@latest add @avara-ui/radio-button`
-   - Set these props: `{"variant":"with-ripple"}`
-   - Docs: https://avaraui.com/docs/nextjs/radio-button#with-ripple
+   - Set these props: `{"layout":"inline"}`
+   - Docs: https://avaraui.com/docs/nextjs/radio-button#inline
 
 ## Props Reference
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `variant` | `"default" \| "delivery-and-payment" \| "subscription-plans" \| "controlled" \| "custom-indicator" \| "disabled-group" \| "grid" \| "icon-cards" \| "no-indicator" \| "with-icons" \| "with-ripple"` | `"default"` | Visual layout and indicator style of the radio button group. |
-| `options` | `RadioButtonOption[]` | — | Array of options (`value`, `label`, `description`, `meta`, `badge`, `icon`, `disabled`). |
-| `label` | `string` | `undefined` | Heading displayed above the radio group. |
-| `description` | `string` | `undefined` | Helper text displayed beneath the label. |
-| `value` | `string` | `undefined` | Controlled selected option value. |
-| `defaultValue` | `string` | First enabled option | Initial selected value for uncontrolled usage. |
-| `onValueChange` | `(value: string) => void` | `undefined` | Callback fired when the selected option changes. |
-| `disabled` | `boolean` | `false` | Disables all options in the group. |
-| `ripple` | `boolean` | `true` for `subscription-plans` &amp; `with-ripple` | Enables press ripple feedback on pointer click. |
-| `indicator` | `"dot" \| "check" \| "none"` | Variant default | Overrides the selection indicator style. |
-| `className` | `string` | `undefined` | Additional CSS classes for the outer wrapper. |
+| `options` | `RadioButtonOption[]` | — | Each option takes `value`, `label`, `description`, `meta`, `metaNote`, `badge`, `logo` and `disabled`. |
+| `layout` | `"list" \| "grid" \| "inline"` | `"list"` | Rows in a tray, tiles in a grid, or a compact switch. |
+| `columns` | `2 \| 3` | `3` | Tiles per row on wider screens in the `grid` layout. |
+| `label` | `string` | `undefined` | Heading above the options. It also names the group. |
+| `description` | `string` | `undefined` | Helper text under the heading. |
+| `value` | `string` | `undefined` | Controlled selected value. |
+| `defaultValue` | `string` | First enabled option | Initial value when uncontrolled. |
+| `onValueChange` | `(value: string) => void` | `undefined` | Called when the selection changes. |
+| `disabled` | `boolean` | `false` | Disables every option. |
+| `ariaLabel` | `string` | `"Options"` | Accessible name when there is no visible `label`. |
+| `className` | `string` | `undefined` | Extra classes for the outer wrapper. |
 
 ## Works with other components
 
-- Combine `RadioButtonGroup` inside [Form](https://avaraui.com/docs/reactjs/form), [Wizard](https://avaraui.com/docs/reactjs/wizard), or [Booking Card](https://avaraui.com/docs/reactjs/booking-card) flows.
-- Pair with [Action Button](https://avaraui.com/docs/reactjs/action-buttons) (`PaymentButton`) for checkout confirmation.
+- Put it inside [Form](https://avaraui.com/docs/reactjs/form) or [Wizard](https://avaraui.com/docs/reactjs/wizard) steps for structured choices.
+- Pair a plan group with [Action Buttons](https://avaraui.com/docs/reactjs/action-buttons) for the checkout confirm.
+- For a single choice from a long list, use [Select](https://avaraui.com/docs/reactjs/select) instead.
 
-## Does RadioButtonGroup support keyboard navigation?
+## What do the three layouts of RadioButtonGroup change?
 
-Yes. The arrow keys (Up, Down, Left, Right) move focus and selection to the next enabled option, wrap at the ends and skip options marked `disabled`. Only the selected card is in the tab order, so Tab enters and leaves the group in one stop.
+`layout` only changes the arrangement of the same options. `list` puts rows in one tray with a well that slides to the selection, `grid` draws separate tiles with a sliding ring, and `inline` is a compact pill switch that shows the label and logo only.
+
+## How do I use my own logo in RadioButtonGroup?
+
+Set `logo` on an option to any element, such as an `<img>` or an SVG, and it is drawn on a white chip in `list` and `grid`. A string is read as a built-in mark name from `ui/brand-marks`.
+
+## Which keys work in RadioButtonGroup?
+
+Arrow keys move and select, wrapping at the ends and skipping disabled options, and Home and End jump to the first and last. Only the selected option is in the tab order, so Tab enters and leaves in one stop.
 
 ## How do I make RadioButtonGroup controlled?
 
-Pass `value` together with `onValueChange`. The group counts as controlled whenever `value` is not `undefined`, and `onValueChange` receives the option's `value` string on every click or arrow-key move. Without `value`, it keeps its own state starting from `defaultValue`.
+Pass `value` with `onValueChange`. The group is controlled whenever `value` is not `undefined`, and `onValueChange` receives the option's `value` on each click or arrow key.
 
-## How do I change the selection indicator on RadioButtonGroup?
+## Does RadioButtonGroup need an animation library?
 
-Set `indicator` to `"dot"`, `"check"` or `"none"`. Without it the variant decides: `with-icons` and `no-indicator` show none, `subscription-plans`, `custom-indicator` and `icon-cards` show a check, and every other variant shows a dot in the top-right corner.
-
-## How do I turn the press ripple on or off in RadioButtonGroup?
-
-Pass `ripple={true}` or `ripple={false}`. It defaults to on only for `subscription-plans` and `with-ripple`. The ripple starts from the pointer position on a real click, so keyboard selection never triggers it, and it is skipped when the user prefers reduced motion.
-
-## Can I disable a single option in RadioButtonGroup?
-
-Yes. Set `disabled: true` on that entry in `options` and only it is dimmed, marked `aria-disabled` and skipped by arrow-key navigation. The group-level `disabled` prop does the same for every option at once and sets `aria-disabled` on the `radiogroup`.
-
-## Does RadioButtonGroup work in Vite or only Next.js?
-
-It works in both. The file imports nothing from `next/*`, only React, `lucide-react` and the `cn` helper. The `"use client"` line at the top is ignored outside Next.js, and the install adds the `lucide-react` npm package.
+No. The slide is a CSS transition on measured boxes and the entrance uses the Web Animations API. The only dependencies are `ui-animated-icons` for the check, `ui/brand-marks` for logos and the `useHoverPill` hook from `@/lib/animate`.
 
 ---
 

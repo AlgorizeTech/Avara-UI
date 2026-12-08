@@ -12,6 +12,7 @@ import {
   StarButton,
   WaitlistButton,
 } from "@/components/custom/blocks/ActionButtons";
+import { LiquidFillButton } from "@/components/custom/blocks/LiquidFillButton";
 import { getButtonThemeStyle } from "@/components/custom/blocks/button-theme";
 
 const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
@@ -59,6 +60,16 @@ const groups = {
     <>
       <AsyncButton action={() => wait(1200)}>Save changes</AsyncButton>
       <PaymentButton amount="$49.00" action={() => wait(1200)} resetAfter={2200} />
+    </>
+  ),
+  "liquid-fill": () => (
+    <>
+      <LiquidFillButton action={() => wait(1400)} loadingText="Saving…" doneText="Saved" resetAfter={1800}>
+        Save changes
+      </LiquidFillButton>
+      <LiquidFillButton tone="destructive" action={() => wait(1400)} loadingText="Deleting…" doneText="Project deleted" resetAfter={1800}>
+        Delete project
+      </LiquidFillButton>
     </>
   ),
 };

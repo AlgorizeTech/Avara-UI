@@ -1,14 +1,12 @@
 ---
-title: "Shadcn Radial Orbital Timeline"
-description: "A dynamic orbital visualization component that displays nodes in a circular pattern around a central point. Free shadcn/ui component for React and Tailwind CSS."
+title: "Shadcn Orbital Timeline"
+description: "A roadmap on an orbit: logo milestones circle a central hub, with a status filter, a detail card and a list that share one selection. Free shadcn/ui block."
 url: https://avaraui.com/docs/nextjs/radial-orbital-timeline
 ---
 
-# Shadcn Radial Orbital Timeline
+# Shadcn Orbital Timeline
 
-A dynamic orbital visualization component that displays nodes in a circular pattern around a central point. Each node represents a data point with title, status, and energy level.
-
-The `RadialOrbitalTimeline` places event nodes along a circular orbit surrounding a glowing central nucleus. Clicking any node expands a detail card showing completion status, dates, descriptions, energy level progress meters, and interactive connected node links.
+A roadmap on an orbit: logo milestones circle a central hub, with a status filter, a detail card and a list that share one selection.
 
 ## Installation
 
@@ -25,316 +23,180 @@ npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
 npx shadcn@latest add @avara-ui/radial-orbital-timeline
 ```
 
-## Dual Orbit Timeline (Default)
+## Roadmap
 
-Renders 2 concentric counter-rotating orbital lines for dense timeline items.
+Logo milestones on two rings, with a status filter, a detail card and a list that share one selection.
+
+- Pass `items` as an array of `{ id, title, date, description, status, progress, logo, related }`.
 
 ```tsx
-import RadialOrbitalTimeline, { type TimelineItem } from "@/components/custom/blocks/RadialOrbitalTimeline";
-import { Rocket, Shield, Code, Sparkles, CheckCircle2, BarChart3, Cpu, Clock, Zap, MessageSquare } from "lucide-react";
+import RadialOrbitalTimeline, { type OrbitMilestone } from "@/components/custom/blocks/RadialOrbitalTimeline";
 
-const outerOrbitItems: TimelineItem[] = [
+const milestones: OrbitMilestone[] = [
   {
-    id: 1,
-    title: "Planning",
-    date: "Q1 2024",
-    content: "Define product roadmap, architecture blueprints, and design system specs.",
-    category: "Phase 1",
-    icon: Rocket,
-    relatedIds: [2],
-    status: "completed",
-    energy: 100,
-    color: "bg-blue-500 text-white border-blue-400",
+    id: "billing",
+    title: "Billing",
+    date: "Mar 2026",
+    description: "Subscriptions, usage metering and hosted invoices, live on every plan.",
+    status: "shipped",
+    progress: 100,
+    logo: "https://svgl.app/library/stripe.svg",
+    related: ["slack"],
   },
   {
-    id: 2,
-    title: "Research",
-    date: "Q1 2024",
-    content: "User persona discovery, competitive analysis, and tech stack benchmarking.",
-    category: "Phase 1.5",
-    icon: Zap,
-    relatedIds: [3],
-    status: "completed",
-    energy: 90,
-    color: "bg-purple-500 text-white border-purple-400",
+    id: "slack",
+    title: "Slack alerts",
+    date: "Jun 2026",
+    description: "Release and incident alerts posted to the channels your team already reads.",
+    status: "shipped",
+    progress: 100,
+    logo: "https://svgl.app/library/slack.svg",
+    related: ["billing", "linear"],
   },
   {
-    id: 3,
-    title: "Security Audit",
-    date: "Q2 2024",
-    content: "Penetration testing, OAuth2 setup, and end-to-end data encryption verification.",
-    category: "Phase 2",
-    icon: Shield,
-    relatedIds: [4],
-    status: "completed",
-    energy: 85,
-    color: "bg-amber-500 text-white border-amber-400",
+    id: "linear",
+    title: "Issue sync",
+    date: "Sep 2026",
+    description: "Two-way sync with Linear, so a shipped change closes the issue behind it.",
+    status: "shipped",
+    progress: 100,
+    logo: "https://svgl.app/library/linear.svg",
+    related: ["slack", "notion"],
   },
   {
-    id: 4,
-    title: "Development",
-    date: "Q3 2024",
-    content: "Frontend component construction, state management, and API endpoints integration.",
-    category: "Phase 3",
-    icon: Code,
-    relatedIds: [5],
-    status: "in-progress",
-    energy: 70,
-    color: "bg-emerald-500 text-white border-emerald-400",
+    id: "notion",
+    title: "Docs sync",
+    date: "Nov 2026",
+    description: "Changelog pages generated from releases and kept in step inside Notion.",
+    status: "building",
+    progress: 72,
+    logo: "https://svgl.app/library/notion.svg",
+    related: ["linear", "figma"],
   },
   {
-    id: 5,
-    title: "AI Integrations",
-    date: "Q4 2024",
-    content: "Integrate LLM capabilities, predictive telemetry, and real-time smart suggestions.",
-    category: "Phase 3.5",
-    icon: Sparkles,
-    relatedIds: [1],
-    status: "in-progress",
-    energy: 60,
-    color: "bg-pink-500 text-white border-pink-400",
+    id: "figma",
+    title: "Design tokens",
+    date: "Dec 2026",
+    description: "Pull colour and spacing tokens from Figma and open a pull request on change.",
+    status: "building",
+    progress: 45,
+    logo: "https://svgl.app/library/figma.svg",
+    related: ["notion", "calendar"],
+  },
+  {
+    id: "calendar",
+    title: "Release calendar",
+    date: "Q1 2027",
+    description: "Every launch date on one calendar your whole company can subscribe to.",
+    status: "planned",
+    progress: 15,
+    logo: "https://svgl.app/library/google-calendar.svg",
+    related: ["figma", "gmail"],
+  },
+  {
+    id: "gmail",
+    title: "Email digests",
+    date: "Q1 2027",
+    description: "A weekly summary of what shipped, written for people outside the team.",
+    status: "planned",
+    progress: 5,
+    logo: "https://svgl.app/library/gmail.svg",
+    related: ["calendar", "drive"],
+  },
+  {
+    id: "drive",
+    title: "File attachments",
+    date: "Q2 2027",
+    description: "Attach Drive files to a milestone and keep their access in step with the team.",
+    status: "planned",
+    progress: 0,
+    logo: "https://svgl.app/library/drive.svg",
+    related: ["gmail"],
   },
 ];
 
-const innerOrbitItems: TimelineItem[] = [
-  {
-    id: 6,
-    title: "Analytics",
-    date: "Q3 2024",
-    content: "Real-time telemetry logging, event tracking instrumentation, and metrics dashboards.",
-    category: "Phase 4",
-    icon: BarChart3,
-    relatedIds: [7],
-    status: "in-progress",
-    energy: 50,
-    color: "bg-cyan-500 text-white border-cyan-400",
-  },
-  {
-    id: 7,
-    title: "QA Testing",
-    date: "Q4 2024",
-    content: "Automated unit tests, end-to-end user journey validation, and cross-browser testing.",
-    category: "Phase 4.5",
-    icon: CheckCircle2,
-    relatedIds: [8],
-    status: "in-progress",
-    energy: 40,
-    color: "bg-indigo-500 text-white border-indigo-400",
-  },
-  {
-    id: 8,
-    title: "Optimization",
-    date: "Q1 2025",
-    content: "Performance tuning, bundle size reduction, and asset caching strategy implementation.",
-    category: "Phase 5",
-    icon: Cpu,
-    relatedIds: [9],
-    status: "pending",
-    energy: 30,
-    color: "bg-orange-500 text-white border-orange-400",
-  },
-  {
-    id: 9,
-    title: "Global Release",
-    date: "Q2 2025",
-    content: "Final deployment and release to production environment with continuous monitoring.",
-    category: "Phase 5.5",
-    icon: Clock,
-    relatedIds: [10],
-    status: "pending",
-    energy: 20,
-    color: "bg-rose-500 text-white border-rose-400",
-  },
-  {
-    id: 10,
-    title: "User Feedback",
-    date: "Q3 2025",
-    content: "User review collection, post-launch analytics evaluation, and iterative backlog planning.",
-    category: "Phase 6",
-    icon: MessageSquare,
-    relatedIds: [6],
-    status: "pending",
-    energy: 10,
-    color: "bg-teal-500 text-white border-teal-400",
-  },
-];
-
-export default function ReusableTimelineExample() {
+export default function Roadmap() {
   return (
-    <div className="w-full flex items-center justify-center p-4">
-      <RadialOrbitalTimeline
-        orbitCount={2}
-        outerOrbitItems={outerOrbitItems}
-        innerOrbitItems={innerOrbitItems}
-      />
-    </div>
+    <RadialOrbitalTimeline
+      items={milestones}
+      eyebrow="Roadmap"
+      title="What we ship next"
+      description="Pick a milestone on the orbit, or from the list."
+      hub={{ label: "2027", caption: "Roadmap" }}
+      rings={2}
+      autoRotate
+    />
   );
 }
 ```
 
-## Single Orbit Variant
+## About Shadcn Orbital Timeline
 
-## Installation
+**What it is.** `RadialOrbitalTimeline` is a roadmap shown as an orbit: each milestone is a round logo on a slowly turning ring around a hub. A status filter, a detail card (status, date, progress, connected milestones) and a list sit beside the orbit and share one selection.
 
-Add the component by URL — no setup needed:
+**How it is built.** The orbit itself is the [Radial Orbit](https://avaraui.com/docs/reactjs/radial-orbit) component, installed with it as a dependency; this one adds the filter, detail card and list around it. It needs no animation library. The entrance, filter and selection changes use the shared blur recipe from `@/lib/animate`. The filter is one sliding pill, the list has a sliding hover pill and a sliding active pill, and the status icons come from `ui-animated-icons`. Everything reads your shadcn theme tokens, and reduced motion shows the end state with the rings still.
 
-```bash
-npx shadcn@latest add https://avaraui.com/r/radial-orbital-timeline.json
-```
-
-Or register the @avara-ui registry once per project and add it by name:
-
-```bash
-npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
-npx shadcn@latest add @avara-ui/radial-orbital-timeline
-```
-
-### Single Orbit Timeline
-
-Pass `orbitCount={1}` to render a clean single circular orbit ring.
-
-```tsx
-import RadialOrbitalTimeline, { type TimelineItem } from "@/components/custom/blocks/RadialOrbitalTimeline";
-import { Rocket, Shield, Code, Sparkles, Zap } from "lucide-react";
-
-const singleOrbitItems: TimelineItem[] = [
-  {
-    id: 1,
-    title: "Planning",
-    date: "Q1 2024",
-    content: "Define product roadmap, architecture blueprints, and design system specs.",
-    category: "Phase 1",
-    icon: Rocket,
-    relatedIds: [2],
-    status: "completed",
-    energy: 100,
-    color: "bg-blue-500 text-white border-blue-400",
-  },
-  {
-    id: 2,
-    title: "Research",
-    date: "Q1 2024",
-    content: "User persona discovery, competitive analysis, and tech stack benchmarking.",
-    category: "Phase 1.5",
-    icon: Zap,
-    relatedIds: [3],
-    status: "completed",
-    energy: 90,
-    color: "bg-purple-500 text-white border-purple-400",
-  },
-  {
-    id: 3,
-    title: "Security Audit",
-    date: "Q2 2024",
-    content: "Penetration testing, OAuth2 setup, and end-to-end data encryption verification.",
-    category: "Phase 2",
-    icon: Shield,
-    relatedIds: [4],
-    status: "completed",
-    energy: 85,
-    color: "bg-amber-500 text-white border-amber-400",
-  },
-  {
-    id: 4,
-    title: "Development",
-    date: "Q3 2024",
-    content: "Frontend component construction, state management, and API endpoints integration.",
-    category: "Phase 3",
-    icon: Code,
-    relatedIds: [5],
-    status: "in-progress",
-    energy: 70,
-    color: "bg-emerald-500 text-white border-emerald-400",
-  },
-  {
-    id: 5,
-    title: "AI Integrations",
-    date: "Q4 2024",
-    content: "Integrate LLM capabilities, predictive telemetry, and real-time smart suggestions.",
-    category: "Phase 3.5",
-    icon: Sparkles,
-    relatedIds: [1],
-    status: "in-progress",
-    energy: 60,
-    color: "bg-pink-500 text-white border-pink-400",
-  },
-];
-
-export default function SingleOrbitExample() {
-  return (
-    <div className="w-full flex items-center justify-center p-4">
-      <RadialOrbitalTimeline
-        orbitCount={1}
-        outerOrbitItems={singleOrbitItems}
-      />
-    </div>
-  );
-}
-```
-
-## About Shadcn Radial Orbital Timeline
-
-**What it is.** **Shadcn Radial Orbital Timeline** (`RadialOrbitalTimeline`) is an interactive circular orbit visualization that arranges milestone nodes around a glowing central nucleus.
-
-**How it is built.** A default export that spins its nodes with `requestAnimationFrame` and builds the detail card from the `Card` primitive. Clicking a node opens one card with status, date, description, an energy meter and chips for its `relatedIds`. `orbitCount` picks a single ring (`1`) or two counter-rotating rings (`2`).
-
-**When to use it.** Use it for system architecture overviews, product lifecycle wheels, AI workflow stages, and interactive roadmap explorers.
+**When to use it.** Use it for a product roadmap, an integrations launch plan or a release overview, with 4 to 10 milestones. The `logo` field takes an image URL or any node, and a milestone without one gets initials on a stable colour.
 
 ## For AI agents
 
 **When to use**
 
-- System architecture overviews, product lifecycle wheels
-- AI workflow stages, interactive roadmap explorers
+- A product roadmap or integrations plan where each milestone has a logo
+- A release overview that readers explore by status
 
 **When not to use**
 
-- A linear list of milestones: use [Timeline](https://avaraui.com/docs/reactjs/timeline)
-- An agent hierarchy: use [Agent Graph](https://avaraui.com/docs/reactjs/agent-graph)
+- Only the circle, with no filter, card or list: use [Radial Orbit](https://avaraui.com/docs/reactjs/radial-orbit)
+- A plain dated list of events: use [Timeline](https://avaraui.com/docs/reactjs/timeline)
+- Nodes and edges with real connections: use [Agent Graph](https://avaraui.com/docs/reactjs/agent-graph)
 
 **Agent notes**
 
-- Import the default export: `import RadialOrbitalTimeline, { type TimelineItem } from "@/components/custom/blocks/RadialOrbitalTimeline"`.
-- Props are `orbitCount` (`1 | 2`, default `2`), `outerOrbitItems`, `innerOrbitItems`, `timelineData` and `className`. With no data it renders built-in sample items.
-- With `orbitCount={1}` only `outerOrbitItems` (or else `timelineData`) is drawn and `innerOrbitItems` is ignored. With `2`, `outerOrbitItems` and `innerOrbitItems` win over `timelineData`.
-- Each `TimelineItem` needs `id` (a unique number), `title`, `date`, `content`, `icon` (a component such as a Lucide icon), `relatedIds` (`number[]`, may be empty), `status` (`"completed" | "in-progress" | "pending"`) and `energy` (0 to 100). `category`, `color` and `layer` are optional.
-- Clicking a node stops the rotation, turns that node to the top and opens its card. Clicking it again, or the empty background, resumes the rotation.
+- Import the default export and the type: `import RadialOrbitalTimeline, { type OrbitMilestone } from "@/components/custom/blocks/RadialOrbitalTimeline"`.
+- `items` take `{ id, title, date, description, status: "shipped" | "building" | "planned", progress?, logo?, related? }`. `id` is a unique string and `related` lists other ids.
+- Items alternate between the outer and inner ring in list order, so put the milestones to stress first. Use `rings={1}` below about six items.
+- The old `orbitCount`, `outerOrbitItems`, `innerOrbitItems`, `timelineData` props and the Lucide `icon` field are gone: use `rings`, `items` and `logo`.
 
 ## Props Reference
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `orbitCount` | `1 \| 2` | `2` | Controls whether the timeline renders `1` single orbital line or `2` concentric counter-rotating orbital lines. |
-| `outerOrbitItems` | `TimelineItem[]` | `undefined` | Items placed on the outer orbit, which rotates clockwise. With `orbitCount` `1` it is the only orbit drawn. |
-| `innerOrbitItems` | `TimelineItem[]` | `undefined` | Items placed on the inner orbit, which rotates counter-clockwise. Ignored when `orbitCount` is `1`. |
-| `timelineData` | `TimelineItem[]` | `DEFAULT_TIMELINE_DATA` | Fallback array used when no orbit-specific array is given. In dual mode, if any item sets `layer: "outer" \| "inner"` only those items are drawn, on that orbit; if none does, even indexes go outer and odd indexes inner. |
-| `className` | `string` | `undefined` | Classes merged onto the root container, which is `h-[650px] sm:h-[720px]` by default, so you can override its size. |
+| `items` | `OrbitMilestone[]` | Eight sample milestones | The milestones. Each takes `id`, `title`, `date`, `description`, `status`, and optionally `progress` (0 to 100), `logo` and `related`. |
+| `eyebrow`, `title`, `description` | `string` | Roadmap copy | The small label, heading and one-line intro above the orbit. |
+| `hub` | `{ logo?, label?, caption? }` | `{'{ label: "2027", caption: "Roadmap" }'}` | The centre of the orbit. A `logo` replaces the label. |
+| `rings` | `1 \| 2` | `2` | One ring, or two that alternate by list position and turn in opposite directions. |
+| `autoRotate` | `boolean` | `true` | Turns the rings. They stop while the pointer or focus is in the orbit and when it is off screen. |
+| `defaultActiveId` | `string` | First item | The milestone selected on load. |
+| `onActiveChange` | `(id: string) => void` | `undefined` | Called when the selection changes from the orbit, the list or a connected chip. |
+| `className` | `string` | `undefined` | Extra classes on the outer tray. |
 
 ## Works with other components
 
-- Use [Timeline](https://avaraui.com/docs/reactjs/timeline) or [Animated Timeline](https://avaraui.com/docs/reactjs/animated-timeline) when the milestones belong in a linear history instead of a ring.
-- Reach for [Agent Graph](https://avaraui.com/docs/reactjs/agent-graph) when you need a parent and child tree with drawn connectors rather than `relatedIds` chips.
-- The detail popover is built from [Card](https://avaraui.com/docs/reactjs/card), so installing the timeline pulls it in and your Card styling carries over.
+- [Radial Orbit](https://avaraui.com/docs/reactjs/radial-orbit) for just the circle of logos, to build your own panel around.
+- [Timeline](https://avaraui.com/docs/reactjs/timeline) for a plain dated list when the orbit is more than the content needs.
+- [Animated Timeline](https://avaraui.com/docs/reactjs/animated-timeline) for a scroll-driven vertical story.
+- [Avatar Stack](https://avaraui.com/docs/reactjs/avatar-stack) to show the owners of a milestone beside the orbit.
 
-## How do I split items between the two orbits in `RadialOrbitalTimeline`?
+## Why does a milestone show initials instead of a logo?
 
-Pass `outerOrbitItems` and `innerOrbitItems` with `orbitCount={2}`. Alternatively pass one `timelineData` array and set `layer` on every item. If no item sets `layer`, the component alternates them: even indexes land on the outer ring and odd indexes on the inner one. If only some do, items without it are not drawn.
+`logo` is optional. When it is missing, the plate shows the title's initials on a colour derived from the title, so it stays the same everywhere.
 
-## Which direction does each orbit rotate?
+## Can I put my own logo in the hub?
 
-The outer orbit turns clockwise and the inner orbit turns counter-clockwise, both at a steady 12 degrees per second. Opening a node stops the rotation and turns that node to the top. Collapsing it, or clicking the empty background, starts the rotation again.
+Yes. `hub.logo` takes an image URL or any node, and it replaces the label.
 
-## What happens when I click a connected node chip?
+## Do the rings keep turning while I read a milestone?
 
-The chip calls the same toggle as clicking the node, so the current card closes and the related node opens and turns to the top. A `relatedIds` entry needs a matching `id` among the rendered items, or the chip renders empty. That includes inner items, which are not drawn when `orbitCount={1}`.
+They stop while the pointer or keyboard focus is inside the orbit, and they pause when it scrolls off screen. With `prefers-reduced-motion` they never turn.
 
-## How do I change a node's colour or its glow size?
+## How are milestones split between the two rings?
 
-Set `color` on a `TimelineItem` to a full class string such as `"bg-blue-500 text-white border-blue-400"`. Without it, the badge cycles through ten built-in colours. The node's glow grows with `energy`, and the same value fills the meter in the open card.
+By list position: even positions go to the outer ring and odd ones to the inner ring. Pass `rings={1}` to put all of them on one.
 
-## Can I use `RadialOrbitalTimeline` with a keyboard or reduced motion?
+## Does the filter remove milestones?
 
-Not fully. Nodes are clickable `div` elements with no `tabIndex`, role or key handler, so selection is pointer and touch only, and the rotation does not check `prefers-reduced-motion`. If either matters, add your own list of the same items beside the ring.
+No. The status filter dims the other nodes and shows only matching rows in the list. The selection moves to the first match if the current one no longer fits.
 
 ---
 

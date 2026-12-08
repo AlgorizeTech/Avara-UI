@@ -3,7 +3,7 @@ import { docsPageMetadata } from "@/lib/docs-metadata";
 export const metadata = docsPageMetadata("action-buttons");
 
 import { ExampleShowcaseV2 as ExampleShowcase } from "@/components/site/ExampleShowcaseV2";
-import { extractMotionCode } from "@/lib/code";
+import { extractCode, extractMotionCode } from "@/lib/code";
 import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 
 # Action Button
@@ -103,6 +103,33 @@ export default function Demo() {
   );
 }`;
 
+export const usageLiquid = `import { LiquidFillButton } from "@/components/custom/blocks/LiquidFillButton";
+
+export default function Demo() {
+  return (
+    <div className="flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6">
+      <LiquidFillButton
+        action={() => new Promise((r) => setTimeout(r, 1400))}
+        loadingText="Saving…"
+        doneText="Saved"
+        resetAfter={1800}
+      >
+        Save changes
+      </LiquidFillButton>
+
+      <LiquidFillButton
+        tone="destructive"
+        action={() => new Promise((r) => setTimeout(r, 1400))}
+        loadingText="Deleting…"
+        doneText="Project deleted"
+        resetAfter={1800}
+      >
+        Delete project
+      </LiquidFillButton>
+    </div>
+  );
+}`;
+
 export const actionButtonsCode = extractMotionCode("src/components/custom/blocks/ActionButtons.tsx");
 
 <ExampleShowcase minHeight={260}
@@ -174,6 +201,16 @@ export const actionButtonsCode = extractMotionCode("src/components/custom/blocks
       props: { group: "save-pay" },
       usage: usageSave,
       code: actionButtonsCode,
+    },
+    {
+      title: "Liquid Fill",
+      description: "Success and delete buttons that show a spinner, then pour liquid into the button with a jar-like bounce and a drawn check. Installed on its own as the Liquid Fill Button.",
+      propNotes: [
+        { lead: "Liquid Fill Button", prop: "LiquidFillButton", value: 'tone="success" | "destructive", action', effect: "holds a spinner until `action` settles, then pours green or deep red liquid and shows `doneText`." },
+      ],
+      props: { group: "liquid-fill" },
+      usage: usageLiquid,
+      code: extractCode("src/components/custom/blocks/LiquidFillButton.tsx"),
     },
   ]}
 />
@@ -853,6 +890,7 @@ Included in the install but not shown above.
 - Put <DocLink to="dialog">Dialog</DocLink> around a `HoldToConfirm` or `SlideToConfirm` when the confirmation needs a sentence of context.
 - Fire a <DocLink to="sonner">Sonner toast</DocLink> when an `action` resolves, such as "Deployed" or "Added to cart".
 - Use `AsyncButton` as the submit button of a <DocLink to="form">form</DocLink>: its `action` is the async submit, with a spinner after 200 ms and a checkmark on success.
+- Use the Liquid Fill Button variant above for a save or delete that pours liquid into the button.
 - Add a <DocLink to="tooltip">Tooltip</DocLink> to explain a gesture the first time a reader meets it, such as hold to delete.
 
 ## How do I ask for confirmation before a destructive action?

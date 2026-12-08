@@ -21,7 +21,7 @@ export default function DeckStack() {
   const scrollerRef = useRef<HTMLDivElement>(null);
 
   return (
-    <div ref={scrollerRef} className="h-[560px] w-full overflow-y-auto overflow-x-hidden">
+    <div ref={scrollerRef} className="h-[560px] w-full overflow-y-auto overflow-x-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
       <ModernScrollStack scrollerRef={scrollerRef} layout="deck" />
     </div>
   );
@@ -38,7 +38,7 @@ export default function LedgerStack() {
   const scrollerRef = useRef<HTMLDivElement>(null);
 
   return (
-    <div ref={scrollerRef} className="h-[560px] w-full overflow-y-auto overflow-x-hidden">
+    <div ref={scrollerRef} className="h-[560px] w-full overflow-y-auto overflow-x-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
       <ModernScrollStack scrollerRef={scrollerRef} layout="ledger" />
     </div>
   );
@@ -55,7 +55,7 @@ export default function FanStack() {
   const scrollerRef = useRef<HTMLDivElement>(null);
 
   return (
-    <div ref={scrollerRef} className="h-[560px] w-full overflow-y-auto overflow-x-hidden">
+    <div ref={scrollerRef} className="h-[560px] w-full overflow-y-auto overflow-x-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
       <ModernScrollStack scrollerRef={scrollerRef} layout="fan" />
     </div>
   );
@@ -72,8 +72,8 @@ export default function PileStack() {
   const scrollerRef = useRef<HTMLDivElement>(null);
 
   return (
-    <div ref={scrollerRef} className="h-[560px] w-full overflow-y-auto overflow-x-hidden">
-      <ModernScrollStack scrollerRef={scrollerRef} layout="pile" variant="vivid" />
+    <div ref={scrollerRef} className="h-[560px] w-full overflow-y-auto overflow-x-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <ModernScrollStack scrollerRef={scrollerRef} layout="pile" />
     </div>
   );
 }`;
@@ -112,17 +112,17 @@ export default function PileStack() {
     {
       title: "Ledger",
       description:
-        "Each card pins a little lower than the last, so the header of every buried card stays visible, like the tabs of a folder.",
+        "Each card pins a little lower than the last, so the label pill and icon of every buried card stay visible, like the tabs of a folder.",
       ground: "stone",
       propNotes: [
         {
           lead: "Ledger layout",
           prop: "layout",
           value: '"ledger"',
-          effect: "pins card n at stickyTop plus n times cardPeek, so each header stays readable.",
+          effect: "pins card n at stickyTop plus n times cardPeek, so each label stays readable.",
         },
         {
-          lead: "Visible header",
+          lead: "Visible strip",
           prop: "cardPeek",
           value: "64",
           effect: "sets how many pixels of a buried card stay in view.",
@@ -158,9 +158,10 @@ export default function PileStack() {
       minHeight: 640,
     },
     {
-      title: "Vivid pile",
+      title: "Pile",
       description:
-        "The coloured skin on the centred pile: all cards lock in one spot and each tilts a different way so the layers peek out around the edges.",
+        "All cards lock in one spot and each tilts a different way, so the coloured layers peek out around the edges.",
+      ground: "stone",
       propNotes: [
         {
           lead: "Pile layout",
@@ -168,14 +169,8 @@ export default function PileStack() {
           value: '"pile"',
           effect: "locks every card at the centre with its own resting tilt.",
         },
-        {
-          lead: "Coloured skin",
-          prop: "variant",
-          value: '"vivid"',
-          effect: "fills each card with a colour instead of the theme's card surface.",
-        },
       ],
-      props: { layout: "pile", variant: "vivid" },
+      props: { layout: "pile" },
       usage: usagePile,
       code: extractCode("src/components/custom/blocks/ModernScrollStackBlock.tsx"),
       minHeight: 640,
@@ -185,9 +180,9 @@ export default function PileStack() {
 
 ## About Shadcn Modern Scroll Stack
 
-**What it is.** `ModernScrollStack` pins a list of cards one after another as the page scrolls. `layout` picks how they settle: `deck` (buried cards shrink and dim), `ledger` (each header stays visible), `fan` (sideways cascade with tilt) or `pile` (centred, each card tilted). `variant` picks the skin: `default` is the theme's card surface, `vivid` is a coloured card.
+**What it is.** `ModernScrollStack` pins a list of cards one after another as the page scrolls. `layout` picks how they settle: `deck` (buried cards shrink and dim), `ledger` (each label stays visible), `fan` (sideways cascade with tilt) or `pile` (centred, each card tilted). The default cards come in four deep colours; a card with no colour of its own uses the theme's card surface, and `variant="vivid"` colours those too.
 
-**How it is built.** One card layout (icon chip, title, optional badge, optional stat, description) serves every arrangement. Native CSS `position: sticky` pins the cards, and one `requestAnimationFrame` loop damps a progress value per card that drives its slide, tilt, depth and a blur-in of its contents. Icons come from the shared animated icon set, colours from theme tokens, and `prefers-reduced-motion` shows the settled state at once. No GSAP or Motion.
+**How it is built.** One card layout (label pill, glowing icon chip, centred stat and title, divider, description) serves every arrangement. Native CSS `position: sticky` pins the cards, and one `requestAnimationFrame` loop damps a progress value per card that drives its slide, tilt, depth and a blur-in of its contents. Icons come from the shared animated icon set, colours from theme tokens, and `prefers-reduced-motion` shows the settled state at once. No GSAP or Motion.
 
 **When to use it.** Use it for a services, features or results section that tells a short sequence of three to six cards. Pick `deck` for the most familiar look, `ledger` when the titles must stay readable, `fan` or `pile` for a looser, playful feel. For a stack scrubbed by GSAP, or copy pinned beside the cards, see <DocLink to="scroll-stack">Scroll Stack</DocLink>.
 
@@ -207,7 +202,7 @@ export default function PileStack() {
 **Agent notes**
 
 - Named export: `import { ModernScrollStack } from "@/components/custom/blocks/ModernScrollStackBlock"`
-- `layout` is `"deck"` (default), `"ledger"`, `"fan"` or `"pile"`. Ask the user which arrangement they want. `variant` is `"default"` (theme card) or `"vivid"` (coloured cards). The old `variant="fan"` and `variant="stacked"` still work but are deprecated.
+- `layout` is `"deck"` (default), `"ledger"`, `"fan"` or `"pile"`. Ask the user which arrangement they want. `variant` is `"default"` or `"vivid"`; `vivid` colours cards that have no `bgColor`. The old `variant="fan"` and `variant="stacked"` still work but are deprecated.
 - `cardOffsetX` only affects `fan`, and `cardPeek` only affects `ledger`.
 - Default `items` depend on `layout`: `fan` and `ledger` get four service cards, `deck` and `pile` get four stat cards. Pass `items` of `ModernScrollStackItem` (`id`, `title`, `description` required) to replace them, and pass `icon` from `@/components/custom/ui/animated-icons`.
 - Inside a fixed-height scrollable box, pass `scrollerRef` pointing at that element; without it the stack follows window scroll.
@@ -228,13 +223,13 @@ export default function PileStack() {
         <td><code>layout</code></td>
         <td><code>"deck" | "ledger" | "fan" | "pile"</code></td>
         <td><code>"deck"</code></td>
-        <td>How the cards settle once they lock: buried cards shrink and dim (<code>deck</code>), headers stay visible (<code>ledger</code>), sideways cascade (<code>fan</code>) or centred tilted pile (<code>pile</code>).</td>
+        <td>How the cards settle once they lock: buried cards shrink and dim (<code>deck</code>), labels stay visible (<code>ledger</code>), sideways cascade (<code>fan</code>) or centred tilted pile (<code>pile</code>).</td>
       </tr>
       <tr>
         <td><code>variant</code></td>
         <td><code>"default" | "vivid"</code></td>
         <td><code>"default"</code></td>
-        <td>Surface skin. <code>default</code> uses the theme's card, <code>vivid</code> fills each card with a colour. <code>"fan"</code> and <code>"stacked"</code> are deprecated aliases for the old coloured look.</td>
+        <td><code>default</code> keeps each card's own colours (theme card if it has none). <code>vivid</code> also colours cards that have none. <code>"fan"</code> and <code>"stacked"</code> are deprecated aliases for the old coloured look.</td>
       </tr>
       <tr>
         <td><code>items</code></td>
@@ -321,14 +316,14 @@ export default function PileStack() {
     </thead>
     <tbody>
       <tr><td><code>id</code></td><td><code>string</code></td><td>Required</td><td>Unique key for the card.</td></tr>
-      <tr><td><code>title</code></td><td><code>string</code></td><td>Required</td><td>Card title, shown in the header next to the icon. One line, truncated.</td></tr>
-      <tr><td><code>description</code></td><td><code>string</code></td><td>Required</td><td>Short text at the bottom of the card.</td></tr>
-      <tr><td><code>icon</code></td><td><code>React.ReactNode</code></td><td><code>undefined</code></td><td>Icon in the round chip at the start of the header. Use an icon from <code>animated-icons</code>.</td></tr>
+      <tr><td><code>title</code></td><td><code>string</code></td><td>Required</td><td>Card title, centred in the card (under the stat when there is one).</td></tr>
+      <tr><td><code>description</code></td><td><code>string</code></td><td>Required</td><td>Short text in the footer, under a divider. Two lines at most.</td></tr>
+      <tr><td><code>icon</code></td><td><code>React.ReactNode</code></td><td><code>undefined</code></td><td>Icon in the glowing round chip at the top right. Use an icon from <code>animated-icons</code>.</td></tr>
       <tr><td><code>image</code></td><td><code>string</code></td><td><code>undefined</code></td><td>Image URL shown in the chip instead of <code>icon</code>.</td></tr>
-      <tr><td><code>badge</code></td><td><code>string</code></td><td><code>undefined</code></td><td>Label chip at the right of the header. Not shown unless set.</td></tr>
-      <tr><td><code>stat</code></td><td><code>string</code></td><td><code>undefined</code></td><td>Large figure above the description.</td></tr>
-      <tr><td><code>bgColor</code></td><td><code>string</code></td><td>Theme card, or a colour per position with <code>vivid</code></td><td>Card background, any CSS colour.</td></tr>
-      <tr><td><code>textColor</code></td><td><code>string</code></td><td>Theme text, or a colour per position with <code>vivid</code></td><td>Card text colour. Secondary text and chips tint from it.</td></tr>
+      <tr><td><code>badge</code></td><td><code>string</code></td><td><code>undefined</code></td><td>Label pill at the top left, such as <code>01 · VELOCITY</code>. Not shown unless set.</td></tr>
+      <tr><td><code>stat</code></td><td><code>string</code></td><td><code>undefined</code></td><td>Large figure above the title.</td></tr>
+      <tr><td><code>bgColor</code></td><td><code>string</code></td><td>The four default colours; theme card for your own items, or a colour per position with <code>vivid</code></td><td>Card background, any CSS colour.</td></tr>
+      <tr><td><code>textColor</code></td><td><code>string</code></td><td>Matches <code>bgColor</code>; theme text for your own items, or a colour per position with <code>vivid</code></td><td>Card text colour. Secondary text and chips tint from it.</td></tr>
       <tr><td><code>rotation</code></td><td><code>number</code></td><td>By position: <code>0, 3.5, -4.5, 3.5</code> (fan) or <code>0, -6.5, -2.5, 6.5</code> (pile)</td><td>Resting tilt in degrees. Only <code>fan</code> and <code>pile</code> tilt.</td></tr>
     </tbody>
   </table>
@@ -342,7 +337,7 @@ export default function PileStack() {
 
 ## Which layout should I pick for ModernScrollStack?
 
-Use `deck` for the familiar look where earlier cards shrink and dim under the new one. Use `ledger` when the titles must stay readable as the stack grows. `fan` and `pile` tilt the cards, which suits a looser section. All four read the same `items`.
+Use `deck` for the familiar look where earlier cards shrink and dim under the new one. Use `ledger` when the labels must stay readable as the stack grows. `fan` and `pile` tilt the cards, which suits a looser section. All four read the same `items`.
 
 ## How do I add my own cards to ModernScrollStack?
 

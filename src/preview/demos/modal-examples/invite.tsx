@@ -1,7 +1,8 @@
 "use client";
 
 import { Modal } from "@/components/custom/blocks/ModalBlock";
-import { CheckIcon, UserPlusIcon } from "@/components/custom/ui/animated-icons";
+import { UserPlusIcon } from "@/components/custom/ui/animated-icons";
+import { useHoverPill } from "@/lib/animate";
 import { useRef, useState } from "react";
 
 const ROLES = [
@@ -18,6 +19,8 @@ export default function InviteModal() {
   const [open, setOpen] = useState(false);
   const [email, setEmail] = useState("");
   const [role, setRole] = useState<(typeof ROLES)[number]["id"]>("Editor");
+  const index = ROLES.findIndex((r) => r.id === role);
+  const { containerProps, pillRef } = useHoverPill<HTMLDivElement>();
   const [error, setError] = useState("");
   const [sent, setSent] = useState<string | null>(null);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -37,7 +40,6 @@ export default function InviteModal() {
     const step = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
     if (!step) return;
     e.preventDefault();
-    const index = ROLES.findIndex((r) => r.id === role);
     setRole(ROLES[(index + step + ROLES.length) % ROLES.length].id);
   };
 
@@ -65,7 +67,6 @@ export default function InviteModal() {
         }}
         triggerRef={trigger}
         variant="form"
-        icon={<UserPlusIcon />}
         title="Invite a teammate"
         description="They get an email with a link to join Orbit."
         cancelText="Cancel"
@@ -95,9 +96,25 @@ export default function InviteModal() {
           )}
         </label>
 
-        <div role="radiogroup" aria-label="Role" onKeyDown={onRoleKey} className="grid gap-1.5">
+        <div className="grid gap-1.5">
           <span className="px-2 text-xs text-muted-foreground">Role</span>
-          <div className="grid gap-2 sm:grid-cols-3">
+          <div
+            role="radiogroup"
+            aria-label="Role"
+            onKeyDown={onRoleKey}
+            {...containerProps}
+            className="relative grid w-full grid-cols-3 rounded-full bg-[#F7F7F6] p-1 dark:bg-background/50"
+          >
+            <span
+              ref={pillRef}
+              aria-hidden
+              className="pointer-events-none absolute left-0 top-0 rounded-full bg-foreground/[0.06] opacity-0"
+            />
+            <span
+              aria-hidden
+              style={{ transform: `translateX(${index * 100}%)` }}
+              className="pointer-events-none absolute inset-y-1 left-1 w-[calc((100%-0.5rem)/3)] rounded-full bg-card shadow-[0_1px_2px_rgba(0,0,0,0.06),0_6px_14px_-6px_rgba(0,0,0,0.16)] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+            />
             {ROLES.map((r) => {
               const active = r.id === role;
               return (
@@ -107,22 +124,18 @@ export default function InviteModal() {
                   role="radio"
                   aria-checked={active}
                   tabIndex={active ? 0 : -1}
+                  data-pill
                   onClick={() => setRole(r.id)}
-                  className={`relative cursor-pointer rounded-[1.25rem] px-3.5 py-3 text-left transition-[background-color,box-shadow,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-[0.98] ${
-                    active
-                      ? "bg-card shadow-[0_1px_2px_rgba(0,0,0,0.06),0_8px_18px_-8px_rgba(0,0,0,0.2)] ring-1 ring-primary/35"
-                      : "bg-[#F7F7F6] hover:bg-[#EFEFED] dark:bg-background/50 dark:hover:bg-background/70"
+                  className={`relative z-10 h-9 cursor-pointer rounded-full text-sm font-medium transition-colors duration-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
+                    active ? "text-foreground" : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
-                  <span className="flex items-center justify-between text-sm font-medium text-foreground">
-                    {r.id}
-                    {active && <CheckIcon animateOnMount className="size-3.5 text-primary" />}
-                  </span>
-                  <span className="mt-0.5 block text-xs text-muted-foreground">{r.note}</span>
+                  {r.id}
                 </button>
               );
             })}
           </div>
+          <p className="px-2 text-xs text-muted-foreground">{ROLES[index].note}</p>
         </div>
 
         <label className="grid gap-1.5">

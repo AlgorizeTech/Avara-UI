@@ -28,7 +28,7 @@ const LIQUID_FILL_CSS = `
   93%  { translate: 0 -0.6%;              animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
   100% { translate: 0 0; }
 }
-.lqf-wave { transform-origin: 50% 100%; animation: lqf-calm 1.5s ease-out backwards, lqf-drift 0.75s linear 2 backwards; }
+.lqf-wave { scale: 1 0; transform-origin: 50% 100%; animation: lqf-calm 1.5s ease-out backwards, lqf-drift 0.75s linear 2 backwards; }
 .lqf-wave-back { animation: lqf-calm 1.5s ease-out backwards, lqf-drift-back 1.05s linear 2 backwards; }
 @keyframes lqf-drift { to { translate: -50% 0; } }
 @keyframes lqf-drift-back { from { translate: -50% 0; } to { translate: 0 0; } }
@@ -37,9 +37,9 @@ const LIQUID_FILL_CSS = `
   42%  { scale: 1 1.4; }
   58%  { scale: 1 1.9; }
   84%  { scale: 1 1; }
-  100% { scale: 1 0.35; }
+  100% { scale: 1 0; }
 }
-.lqf-draw { stroke-dasharray: 1; animation: lqf-draw 0.4s ease-out 0.7s backwards; }
+.lqf-draw { stroke-dasharray: 1; animation: lqf-draw 0.4s ease-out 0.45s backwards; }
 @keyframes lqf-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) {
   .lqf-rise, .lqf-wave, .lqf-draw { animation: none !important; }

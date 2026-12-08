@@ -162,6 +162,7 @@ export const sandboxNames = [
   "property-map",
   "qr-code",
   "quantity-stepper",
+  "radial-orbit",
   "radial-orbital-timeline",
   "radio-button",
   "range-slider",
