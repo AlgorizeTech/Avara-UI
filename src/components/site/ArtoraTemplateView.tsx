@@ -526,6 +526,36 @@ const ARTORA_PRICING_PLANS = [
   },
 ];
 
+const ARTORA_FOOTER_COLUMNS = [
+  {
+    title: "GENERAL",
+    links: [
+      { label: "Home", href: "#artora-hero" },
+      { label: "About", href: "#artora-story" },
+      { label: "Services", href: "#artora-services" },
+      { label: "Portfolio", href: "#artora-work" },
+      { label: "Testimonial", href: "#artora-testimonials" },
+    ],
+  },
+  {
+    title: "SERVICES",
+    links: [
+      { label: "Basic Plan", href: "#artora-pricing" },
+      { label: "Pro Plan", href: "#artora-pricing" },
+      { label: "Custom Plan", href: "#artora-pricing" },
+    ],
+  },
+  {
+    title: "SOCIAL MEDIA",
+    links: [
+      { label: "Instagram", href: "#artora-footer" },
+      { label: "Whatsapp", href: "#artora-footer" },
+      { label: "Linkedin", href: "#artora-footer" },
+      { label: "Facebook", href: "#artora-footer" },
+    ],
+  },
+];
+
 function PriceCounter({
   amount,
   prefersReducedMotion,
@@ -645,6 +675,15 @@ function ArtoraLandingPreview({
   const [billingCycle, setBillingCycle] = useState<"monthly" | "yearly">(
     "monthly",
   );
+  const footerNavRef = useRef<HTMLDivElement>(null);
+  const footerNavInView = useInView(footerNavRef, { once: true, amount: 0.15 });
+  const footerCtaRef = useRef<HTMLDivElement>(null);
+  const footerCtaInView = useInView(footerCtaRef, { once: true, amount: 0.2 });
+  const footerBottomRef = useRef<HTMLDivElement>(null);
+  const footerBottomInView = useInView(footerBottomRef, {
+    once: true,
+    amount: 0.1,
+  });
   const prefersReducedMotion = Boolean(useReducedMotion());
 
   const currentService = ARTORA_SERVICES[activeServiceIdx];
@@ -1916,146 +1955,106 @@ function ArtoraLandingPreview({
           {/* Upper Footer: 3 Navigation Columns + Vision Email CTA */}
           <div className="grid grid-cols-1 gap-10 @lg:grid-cols-12 @lg:items-start @lg:gap-8">
             {/* Left 3 Columns */}
-            <div className="grid grid-cols-2 gap-8 @sm:grid-cols-3 @lg:col-span-6">
-              <div>
-                <p className="text-[9px] font-medium tracking-[0.06em] text-white/45 uppercase @sm:text-[10px]">
-                  GENERAL
-                </p>
-                <ul className="mt-4 space-y-2.5 text-[13px] @md:text-[14px]">
-                  <li>
-                    <a
-                      href="#artora-hero"
-                      className="text-white/85 transition-colors hover:text-primary"
-                    >
-                      Home
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href="#artora-story"
-                      className="text-white/85 transition-colors hover:text-primary"
-                    >
-                      About
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href="#artora-services"
-                      className="text-white/85 transition-colors hover:text-primary"
-                    >
-                      Services
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href="#artora-work"
-                      className="text-white/85 transition-colors hover:text-primary"
-                    >
-                      Portfolio
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href="#artora-testimonials"
-                      className="text-white/85 transition-colors hover:text-primary"
-                    >
-                      Testimonial
-                    </a>
-                  </li>
-                </ul>
-              </div>
-
-              <div>
-                <p className="text-[9px] font-medium tracking-[0.06em] text-white/45 uppercase @sm:text-[10px]">
-                  SERVICES
-                </p>
-                <ul className="mt-4 space-y-2.5 text-[13px] @md:text-[14px]">
-                  <li>
-                    <a
-                      href="#artora-pricing"
-                      className="text-white/85 transition-colors hover:text-primary"
-                    >
-                      Basic Plan
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href="#artora-pricing"
-                      className="text-white/85 transition-colors hover:text-primary"
-                    >
-                      Pro Plan
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href="#artora-pricing"
-                      className="text-white/85 transition-colors hover:text-primary"
-                    >
-                      Custom Plan
-                    </a>
-                  </li>
-                </ul>
-              </div>
-
-              <div>
-                <p className="text-[9px] font-medium tracking-[0.06em] text-white/45 uppercase @sm:text-[10px]">
-                  SOCIAL MEDIA
-                </p>
-                <ul className="mt-4 space-y-2.5 text-[13px] @md:text-[14px]">
-                  <li>
-                    <a
-                      href="#artora-footer"
-                      className="text-white/85 transition-colors hover:text-primary"
-                    >
-                      Instagram
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href="#artora-footer"
-                      className="text-white/85 transition-colors hover:text-primary"
-                    >
-                      Whatsapp
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href="#artora-footer"
-                      className="text-white/85 transition-colors hover:text-primary"
-                    >
-                      Linkedin
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href="#artora-footer"
-                      className="text-white/85 transition-colors hover:text-primary"
-                    >
-                      Facebook
-                    </a>
-                  </li>
-                </ul>
-              </div>
+            <div
+              ref={footerNavRef}
+              className="grid grid-cols-2 gap-8 @sm:grid-cols-3 @lg:col-span-6"
+            >
+              {ARTORA_FOOTER_COLUMNS.map((col, colIdx) => (
+                <div key={col.title}>
+                  <p className="text-[9px] font-medium tracking-[0.06em] text-white/45 uppercase @sm:text-[10px]">
+                    {col.title}
+                  </p>
+                  <ul className="mt-4 space-y-2.5 text-[13px] @md:text-[14px]">
+                    {col.links.map((link, linkIdx) => (
+                      <motion.li
+                        key={link.label}
+                        initial={
+                          prefersReducedMotion ? false : { y: 90, opacity: 0 }
+                        }
+                        animate={
+                          prefersReducedMotion || footerNavInView
+                            ? { y: 0, opacity: 1 }
+                            : { y: 90, opacity: 0 }
+                        }
+                        transition={{
+                          duration: 0.95,
+                          delay: colIdx * 0.08 + linkIdx * 0.07,
+                          ease: [0.08, 0.92, 0.14, 1],
+                        }}
+                      >
+                        <a
+                          href={link.href}
+                          className="text-white/85 transition-colors hover:text-primary"
+                        >
+                          {link.label}
+                        </a>
+                      </motion.li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </div>
 
             {/* Right Email CTA Column */}
-            <div className="@lg:col-span-6 @lg:flex @lg:flex-col @lg:items-end">
-              <p className="text-[9px] font-medium tracking-[0.06em] text-white/55 uppercase @sm:text-[10px]">
+            <div
+              ref={footerCtaRef}
+              className="@lg:col-span-6 @lg:flex @lg:flex-col @lg:items-end"
+            >
+              <motion.p
+                initial={prefersReducedMotion ? false : { x: 80, opacity: 0 }}
+                animate={
+                  prefersReducedMotion || footerCtaInView
+                    ? { x: 0, opacity: 1 }
+                    : { x: 80, opacity: 0 }
+                }
+                transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                className="text-[9px] font-medium tracking-[0.06em] text-white/55 uppercase @sm:text-[10px]"
+              >
                 LET&apos;S BRING YOUR VISION TO LIFE
-              </p>
-              <a
+              </motion.p>
+              <motion.a
                 href="mailto:hello@artorastudio.com"
                 onClick={(e) => {
                   e.preventDefault();
                   setContactOpen(true);
                 }}
+                initial={prefersReducedMotion ? false : { x: 100, opacity: 0 }}
+                animate={
+                  prefersReducedMotion || footerCtaInView
+                    ? { x: 0, opacity: 1 }
+                    : { x: 100, opacity: 0 }
+                }
+                transition={{
+                  duration: 0.6,
+                  delay: 0.1,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
                 className={cn(
-                  "mt-3 inline-block border-b border-white/75 pb-1.5 text-[1.45rem] font-medium tracking-[-0.035em] text-white transition-colors hover:border-primary hover:text-primary @sm:text-[1.85rem] @lg:text-[clamp(1.6rem,2.4cqi,2.25rem)]",
+                  "group relative mt-3 inline-block pb-1.5 text-[1.45rem] font-medium tracking-[-0.035em] text-white transition-colors hover:text-primary @sm:text-[1.85rem] @lg:text-[clamp(1.6rem,2.4cqi,2.25rem)]",
                   plusJakartaSans.className,
                 )}
               >
-                hello@artorastudio.com
-              </a>
+                <span>hello@artorastudio.com</span>
+                <motion.span
+                  aria-hidden="true"
+                  initial={prefersReducedMotion ? { scaleX: 1 } : { scaleX: 0 }}
+                  animate={
+                    prefersReducedMotion || footerCtaInView
+                      ? { scaleX: 1 }
+                      : { scaleX: 0 }
+                  }
+                  transition={
+                    prefersReducedMotion
+                      ? { duration: 0 }
+                      : {
+                          duration: 0.7,
+                          delay: 0.5,
+                          ease: [0.22, 1, 0.36, 1],
+                        }
+                  }
+                  className="absolute right-0 bottom-0 left-0 h-[1px] origin-left bg-white/75 transition-colors group-hover:bg-primary"
+                />
+              </motion.a>
             </div>
           </div>
 
@@ -2077,8 +2076,20 @@ function ArtoraLandingPreview({
         <div className="relative z-10 border-t border-white/10" />
 
         {/* Lower Footer Brand, Address, Hours, Scroll-Up & Copyright */}
-        <div className="relative z-10 mx-auto w-full max-w-[1440px] px-4 pt-8 pb-6 @md:px-8 @md:pt-10 @md:pb-8">
-          <div className="grid grid-cols-1 gap-6 @sm:grid-cols-2 @lg:grid-cols-12 @lg:items-center">
+        <div
+          ref={footerBottomRef}
+          className="relative z-10 mx-auto w-full max-w-[1440px] px-4 pt-8 pb-6 @md:px-8 @md:pt-10 @md:pb-8"
+        >
+          <motion.div
+            initial={prefersReducedMotion ? false : { y: 64, opacity: 0 }}
+            animate={
+              prefersReducedMotion || footerBottomInView
+                ? { y: 0, opacity: 1 }
+                : { y: 64, opacity: 0 }
+            }
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            className="grid grid-cols-1 gap-6 @sm:grid-cols-2 @lg:grid-cols-12 @lg:items-center"
+          >
             {/* Wordmark */}
             <div className="@lg:col-span-4">
               <a
@@ -2119,10 +2130,23 @@ function ArtoraLandingPreview({
                 <ArrowUp className="size-3.5" strokeWidth={1.7} />
               </a>
             </div>
-          </div>
+          </motion.div>
 
           {/* Bottom Copyright Row */}
-          <div className="mt-10 flex flex-wrap items-center justify-between gap-3 text-[9.5px] text-white/55">
+          <motion.div
+            initial={prefersReducedMotion ? false : { y: 48, opacity: 0 }}
+            animate={
+              prefersReducedMotion || footerBottomInView
+                ? { y: 0, opacity: 1 }
+                : { y: 48, opacity: 0 }
+            }
+            transition={{
+              duration: 0.65,
+              delay: 0.12,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className="mt-10 flex flex-wrap items-center justify-between gap-3 text-[9.5px] text-white/55"
+          >
             <span>© 2025 artorastudio, All rights reserved</span>
             <div className="flex items-center gap-6">
               <a
@@ -2138,7 +2162,7 @@ function ArtoraLandingPreview({
                 Privacy Policy
               </a>
             </div>
-          </div>
+          </motion.div>
         </div>
       </footer>
 
