@@ -1,49 +1,76 @@
 import type { PageVariants } from "./types";
 
 /**
- * Modern scroll stack: 2 arrangements of one registry item
- * (`modern-scroll-stack`), chosen with the `variant` prop. Claims come from
+ * Modern scroll stack: 4 layouts of one registry item (`modern-scroll-stack`),
+ * chosen with the `layout` prop. Claims come from
  * src/app/docs/[framework]/modern-scroll-stack/page.mdx.
  */
 export const modernScrollStack: PageVariants = {
   slug: "modern-scroll-stack",
-  intro: "A scroll-driven section where service cards rise from the bottom of the viewport and tilt into organic resting angles as they lock into a sticky stack, in two arrangements.",
+  intro: "A scroll-driven section where cards pin one after another as the visitor scrolls, in four layouts and two skins.",
   whenNot: [
     {
       use: "Scroll Stack",
       slug: "scroll-stack",
-      reason: "for the other scroll-stack designs, such as sticky stacks, fan stacks and scroll accordions",
+      reason: "for GSAP scrubbed stacks or copy pinned beside the cards",
     },
   ],
   gotchas: [
-    "Both are looks of the one `modern-scroll-stack` item: install it once and set `variant` from the index.",
+    "All four are looks of the one `modern-scroll-stack` item: install it once and set `layout` from the index.",
+    "`variant` is the skin (`default` or `vivid`), not the arrangement. The old `variant=\"fan\"` and `variant=\"stacked\"` are deprecated.",
   ],
   variants: [
     {
+      id: "deck",
+      label: "Deck",
+      summary: "Every card locks at one spot; the ones already there shrink, dim and blur a little as the next settles over them.",
+      bestFor: ["the familiar stacking-cards look", "a short sequence of three to six cards"],
+      avoidIf: ["every buried card's title must stay readable"],
+      traits: ["depth by scale and dim", "centred", "default layout"],
+      item: "modern-scroll-stack",
+      demo: "modern-scroll-stack",
+      example: "Deck",
+      props: { layout: "deck" },
+      setProps: { layout: "deck" },
+    },
+    {
+      id: "ledger",
+      label: "Ledger",
+      summary: "Each card pins a little lower than the last, so the header of every buried card stays visible.",
+      bestFor: ["a list where the titles must stay readable", "steps or phases that build on each other"],
+      avoidIf: ["you want a compact pile"],
+      traits: ["visible headers", "cardPeek sets the visible strip"],
+      item: "modern-scroll-stack",
+      demo: "modern-scroll-stack",
+      example: "Ledger",
+      props: { layout: "ledger" },
+      setProps: { layout: "ledger" },
+    },
+    {
       id: "fan",
-      label: "Horizontal fan",
-      summary: "Cards spread horizontally across the stage as each rises, so earlier cards stay visible beneath.",
+      label: "Fan",
+      summary: "Cards rise flat and glide into a sideways cascade with a soft tilt, so earlier cards stay partly visible.",
       bestFor: ["a services section where every card should stay partly visible"],
       avoidIf: ["you want the cards piled in one spot"],
       traits: ["horizontal spread", "78px offset per card by default", "tilted resting angles"],
       item: "modern-scroll-stack",
       demo: "modern-scroll-stack",
-      example: "Service cards (Horizontal Fan)",
-      props: { variant: "fan", cardOffsetX: 78, cardGap: 48 },
-      setProps: { variant: "fan" },
+      example: "Fan",
+      props: { layout: "fan" },
+      setProps: { layout: "fan" },
     },
     {
-      id: "stacked",
-      label: "Centred pile",
-      summary: "All cards lock at the centre on top of one another, each tilted so the layers peek out around the edges.",
-      bestFor: ["a compact pile that reads as a deck of cards"],
-      avoidIf: ["you want each card's content to stay visible as the next arrives"],
-      traits: ["centred pile", "distinct tilt per card"],
+      id: "pile",
+      label: "Vivid pile",
+      summary: "All cards lock at the centre on top of one another in colour, each tilted so the layers peek out around the edges.",
+      bestFor: ["a playful, colourful deck of cards"],
+      avoidIf: ["you want a calm surface that follows the theme"],
+      traits: ["centred pile", "distinct tilt per card", "coloured skin"],
       item: "modern-scroll-stack",
       demo: "modern-scroll-stack",
-      example: "Centered Stacked Pile",
-      props: { variant: "stacked", cardGap: 48 },
-      setProps: { variant: "stacked" },
+      example: "Vivid pile",
+      props: { layout: "pile", variant: "vivid" },
+      setProps: { layout: "pile", variant: "vivid" },
     },
   ],
 };

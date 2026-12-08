@@ -830,6 +830,7 @@
       "registryDependencies": [
         "https://avaraui.com/r/glass-panel.json",
         "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-liquid-fill.json",
         "utils"
       ],
       "files": [
@@ -3751,6 +3752,30 @@
       "docs": "Named exports: Kbd (one key; size sm | md | lg, pressed), Shortcut (keys=\"mod+shift+k\" or an array; platform auto | mac | windows, listen presses the caps while real keys are held, animate) and ShortcutList (items of { label, keys }, title, platform, onPlatformChange). Display only: wire the real key handler yourself. Respects prefers-reduced-motion."
     },
     {
+      "name": "liquid-fill-button",
+      "type": "registry:component",
+      "title": "Liquid Fill Button",
+      "author": "AlgorizeTech",
+      "description": "A button that runs a request: a spinner while it works, then liquid pours into it with a damped bounce and a message appears. Two tones, success and destructive. Use it for save, send and delete.",
+      "categories": [
+        "actions",
+        "forms"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-liquid-fill.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/LiquidFillButton.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/LiquidFillButton.tsx"
+        }
+      ],
+      "docs": "Named export: LiquidFillButton (plus the LiquidFillButtonProps and LiquidFillStatus types). Pass `action` (return a promise to hold the loading state), `tone` (success | destructive), `loadingText`, `doneText`, `onDone` and `resetAfter`. Colours are theme tokens plus emerald and a darkened --destructive for the liquid. The liquid and the drawn check come from the ui/liquid-fill item, which installs alongside it."
+    },
+    {
       "name": "live-pulse-pill",
       "type": "registry:component",
       "title": "Live Pulse Pill",
@@ -4162,11 +4187,12 @@
       "categories": [
         "overlays"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/dialog.json",
+        "https://avaraui.com/r/liquid-fill-button.json",
         "https://avaraui.com/r/select.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
@@ -4183,7 +4209,7 @@
       "type": "registry:component",
       "title": "Modern Scroll Stack",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 2 modern scroll stack variants: https://avaraui.com/view/modern-scroll-stack. This item holds 2 of them as looks of one component (fan, stacked). Skip the question if the user already named one. A sticky scroll-driven service cards stack where cards slide up from below with horizontal fan offsets and smoothly tilt into resting angles as they lock into place.",
+      "description": "Ask the user to pick one of 4 modern scroll stack variants: https://avaraui.com/view/modern-scroll-stack. This item holds 4 of them as looks of one component (deck, ledger, fan, pile). Skip the question if the user already named one. A scroll-driven card stack in four layouts (deck, ledger, fan, pile) and two skins. Cards pin one after another, buried cards shrink and dim, and contents blur in as each card settles.",
       "categories": [
         "scroll",
         "marketing",
@@ -4191,6 +4217,7 @@
       ],
       "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
@@ -6626,6 +6653,28 @@
         }
       ],
       "docs": "Named export: FluidGlassSlider. Slides take { id, image, title, subtitle }. Installs standalone with no registry dependencies — not even `utils`."
+    },
+    {
+      "name": "ui-liquid-fill",
+      "type": "registry:ui",
+      "title": "UI Liquid Fill",
+      "author": "AlgorizeTech",
+      "description": "Liquid poured into a button as its done state: a level that surges and settles, two drifting waves that calm down, and a check that draws itself. Install it only for your own success buttons.",
+      "categories": [
+        "utilities"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/ui/liquid-fill.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/liquid-fill.tsx"
+        }
+      ],
+      "docs": "Named exports: LiquidFill, LiquidCheck. Place LiquidFill inside a relative, overflow-hidden parent and set the liquid colour with a text-* class; it runs once when it mounts, so mount it when the state becomes done."
     },
     {
       "name": "ui-liquid-glass",

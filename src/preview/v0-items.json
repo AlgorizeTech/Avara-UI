@@ -632,6 +632,10 @@
     "inline-in-text": "Kbd — Inline in text",
     "cheat-sheet": "Kbd — Cheat sheet"
   },
+  "liquid-fill-button": {
+    "success": "Liquid Fill Button — Success",
+    "destructive": "Liquid Fill Button — Destructive"
+  },
   "live-pulse-pill": {
     "pulse": "Live Pulse Pill — Pulse",
     "solid": "Live Pulse Pill — Solid"
@@ -716,8 +720,10 @@
     "liquid-glass": "Modal — Liquid Glass"
   },
   "modern-scroll-stack": {
-    "service-cards-horizontal-fan": "Modern Scroll Stack — Service cards (Horizontal Fan)",
-    "centered-stacked-pile": "Modern Scroll Stack — Centered Stacked Pile"
+    "deck": "Modern Scroll Stack — Deck",
+    "ledger": "Modern Scroll Stack — Ledger",
+    "fan": "Modern Scroll Stack — Fan",
+    "vivid-pile": "Modern Scroll Stack — Vivid pile"
   },
   "navbar": {
     "spotlight-pill-navbar": "Navbar — Spotlight Pill Navbar",

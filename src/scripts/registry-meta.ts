@@ -123,7 +123,7 @@ export const META: Record<string, ItemMeta> = {
   "modern-scroll-stack": {
     title: "Modern Scroll Stack",
     description:
-      "A sticky scroll-driven service cards stack where cards slide up from below with horizontal fan offsets and smoothly tilt into resting angles as they lock into place.",
+      "A scroll-driven card stack in four layouts (deck, ledger, fan, pile) and two skins. Cards pin one after another, buried cards shrink and dim, and contents blur in as each card settles.",
     categories: ["scroll", "marketing", "data-display"],
     docs: "Named export: ModernScrollStack (also default export), DEFAULT_MODERN_SCROLL_STACK_ITEMS, ModernScrollStackItem, and ModernScrollStackProps.",
   },
@@ -687,6 +687,12 @@ export const META: Record<string, ItemMeta> = {
       "A booking panel for any card: one scrolling line of days and one of times, each with prev/next arrows, a button that reads back the choice, and a confirmation that draws itself in. Use it wherever a page ends in an appointment.",
     categories: ["forms", "dates"],
     docs: "Named export: BookingCard (plus the BookingSlot and Booking types). `BookingCard` is a compound component — put `BookingCard.Days`, `BookingCard.Times` (pass `slots`), `BookingCard.Submit` and `BookingCard.Confirmation` inside it in any layout; it holds the chosen day and slot and calls `onBook`. It draws no surface of its own: make it the padded inside of whatever panel it sits in so the confirmation reaches the edges. The selected day and slot, the submit and 'Add to calendar' buttons, the check mark and the focus rings use the `--primary` token.",
+  },
+  "liquid-fill-button": {
+    description:
+      "A button that runs a request: a spinner while it works, then liquid pours into it with a damped bounce and a message appears. Two tones, success and destructive. Use it for save, send and delete.",
+    categories: ["actions", "forms"],
+    docs: "Named export: LiquidFillButton (plus the LiquidFillButtonProps and LiquidFillStatus types). Pass `action` (return a promise to hold the loading state), `tone` (success | destructive), `loadingText`, `doneText`, `onDone` and `resetAfter`. Colours are theme tokens plus emerald and a darkened --destructive for the liquid. The liquid and the drawn check come from the ui/liquid-fill item, which installs alongside it.",
   },
   "bento-showcase": {
     description:
@@ -1390,6 +1396,12 @@ export const META: Record<string, ItemMeta> = {
   // shadcn/ui (MIT, Copyright (c) 2023 shadcn). See THIRD-PARTY-NOTICES.md.
   // The attribution is repeated in each item's `docs` so it reaches the
   // consumer at install time, not only in a file in our repo.
+  "ui-liquid-fill": {
+    description:
+      "Liquid poured into a button as its done state: a level that surges and settles, two drifting waves that calm down, and a check that draws itself. Install it only for your own success buttons.",
+    categories: ["utilities"],
+    docs: "Named exports: LiquidFill, LiquidCheck. Place LiquidFill inside a relative, overflow-hidden parent and set the liquid colour with a text-* class; it runs once when it mounts, so mount it when the state becomes done.",
+  },
   "ui-liquid-glass": {
     description:
       "The liquid glass surface behind the glass variants: an SVG refraction filter, a background layer and a wrapper. Install it only if you want the effect on your own elements.",

@@ -266,6 +266,7 @@ const rawNavigation: NavigationItem[] = [
       { label: "Item", slug: "item", badge: "Updated", updatedOn: "2026-12-06" },
       { label: "Kanban Board", slug: "kanban-board", badge: "New", addedOn: "2026-12-03" },
       { label: "Kbd", slug: "kbd", badge: "Updated", updatedOn: "2026-12-06" },
+      { label: "Liquid Fill Button", slug: "liquid-fill-button", badge: "New", updatedOn: "2026-12-08", keywords: ["button", "loading", "success", "delete", "action", "liquid", "fill"] },
       { label: "Live Pulse Pill", slug: "live-pulse-pill", badge: "Updated", updatedOn: "2026-12-07" },
       { label: "Loader", slug: "loader", badge: "Updated", updatedOn: "2026-12-06" },
       { label: "Magic Bento", slug: "magic-bento", badge: "Updated", updatedOn: "2026-12-06" },

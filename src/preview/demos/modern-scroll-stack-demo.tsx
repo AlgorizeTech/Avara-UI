@@ -10,11 +10,12 @@ export default function ModernScrollStackDemo(props: ModernScrollStackProps) {
   const scrollerRef = useRef<HTMLDivElement>(null);
 
   return (
-    <div
-      ref={scrollerRef}
-      className="h-[640px] w-full overflow-y-auto overflow-x-hidden bg-background"
-    >
-      <ModernScrollStack scrollerRef={scrollerRef} {...props} />
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-3xl p-4 sm:p-6 md:p-8">
+        <div ref={scrollerRef} className="h-[560px] w-full overflow-y-auto overflow-x-hidden">
+          <ModernScrollStack scrollerRef={scrollerRef} {...props} />
+        </div>
+      </div>
     </div>
   );
 }

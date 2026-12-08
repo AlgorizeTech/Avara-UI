@@ -129,6 +129,7 @@ export const sandboxRegistry: Record<string, LazyExoticComponent<ComponentType<a
   "kanban-board": lazyRetry(() => import("./demos/kanban-board-demo")),
   "kanban-board-motion": lazyRetry(() => import("./demos/kanban-board-motion-demo")),
   "kbd": lazyRetry(() => import("./demos/kbd-demo")),
+  "liquid-fill-button": lazyRetry(() => import("./demos/liquid-fill-button-demo")),
   "live-pulse-pill": lazyRetry(() => import("./demos/live-pulse-pill-demo")),
   "loader": lazyRetry(() => import("./demos/loader-demo")),
   "login-form": lazyRetry(() => import("./demos/login-form-demo")),

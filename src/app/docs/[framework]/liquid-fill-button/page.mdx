@@ -1,0 +1,188 @@
+import { docsPageMetadata } from "@/lib/docs-metadata";
+
+export const metadata = docsPageMetadata("liquid-fill-button");
+
+import { ExampleShowcaseV2 as ExampleShowcase } from "@/components/site/ExampleShowcaseV2";
+import { extractCode } from "@/lib/code";
+import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
+
+# Shadcn Liquid Fill Button
+
+A button that shows a spinner while a request runs, then pours liquid into itself and says how it went.
+
+<ExampleShowcase
+  minHeight={260}
+  headingLevel={2}
+  name="liquid-fill-button"
+  columns={1}
+  installation={<Installation name="liquid-fill-button" usage="below" />}
+  examples={[
+    {
+      title: "Success",
+      ground: "stone",
+      description: "Save, send or publish: green liquid rises with a bounce, then a check draws in.",
+      propNotes: [
+        {
+          lead: "Pass",
+          prop: "action",
+          value: "() => Promise",
+          effect: "and the button holds its spinner until the promise settles. Throw to return to rest.",
+        },
+      ],
+      props: { example: "success" },
+      usage: extractCode("src/preview/demos/liquid-fill-button-examples/success.tsx"),
+      code: extractCode("src/components/custom/blocks/LiquidFillButton.tsx"),
+    },
+    {
+      title: "Destructive",
+      ground: "stone",
+      description: "A delete that pours deep red and confirms with its own message.",
+      propNotes: [
+        {
+          lead: "Set",
+          prop: "tone",
+          value: '"destructive"',
+          effect: "for a red delete button that fills a darker red and defaults to a Deleted message.",
+        },
+      ],
+      props: { example: "destructive" },
+      usage: extractCode("src/preview/demos/liquid-fill-button-examples/destructive.tsx"),
+    },
+  ]}
+/>
+
+## About Shadcn Liquid Fill Button
+
+**What it is.** `LiquidFillButton` runs your request and shows its three moments in one pill: rest, loading and done. The done state is liquid poured into the button: it surges past full, slops back, rises and settles while two waves drift on its surface, then a check draws in beside your message.
+
+**How it is built.** It is plain React with CSS keyframes and theme tokens, no animation library. The liquid and the check come from the `ui/liquid-fill` item, which the Booking Card also uses for its confirmation. The three labels share one grid cell and blur into each other, so the button never changes width. Under `prefers-reduced-motion` the liquid shows its end state without moving.
+
+**When to use it.** Use it where a click starts work the person should wait for and then trust: save, send, publish, delete. `Modal` uses it for its delete actions, holding the dialog open until the request finishes.
+
+## For AI agents
+
+<AgentBrief name="liquid-fill-button">
+
+**When to use**
+
+- A save, send or delete button that should show loading and then a visible result
+- Delete confirmations that must not be dismissed until the request finishes
+
+**When not to**
+
+- A plain click with no wait: use <DocLink to="button">Button</DocLink>
+- Hold or slide to confirm gestures: use <DocLink to="action-buttons">Action Button</DocLink>
+
+**Agent notes**
+
+- Named export from `@/components/custom/blocks/LiquidFillButton`: `LiquidFillButton`. The label is `children`; `tone` is `success` (default) or `destructive`. Ask the user which tone they want.
+- `action` returns a promise. The loading state lasts at least `minLoadingMs` (700). A throw returns the button to rest, so show your own error.
+- After the message has shown for `holdMs` (1900) it calls `onDone`; close dialogs there. Pass `resetAfter` to return to rest, otherwise it stays on the message.
+
+</AgentBrief>
+
+## Props Reference
+
+<div className="overflow-x-auto">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>tone</code></td>
+        <td><code>{`"success" | "destructive"`}</code></td>
+        <td><code>"success"</code></td>
+        <td>Success pours green over a primary button. Destructive is a red button that pours a darker red.</td>
+      </tr>
+      <tr>
+        <td><code>children</code></td>
+        <td><code>React.ReactNode</code></td>
+        <td><em>required</em></td>
+        <td>The label at rest.</td>
+      </tr>
+      <tr>
+        <td><code>action</code></td>
+        <td><code>{`() => void | Promise<void>`}</code></td>
+        <td><code>undefined</code></td>
+        <td>Your request. The button stays loading until it settles; a throw returns it to rest.</td>
+      </tr>
+      <tr>
+        <td><code>loadingText</code></td>
+        <td><code>string</code></td>
+        <td><code>"Working…"</code></td>
+        <td>Label beside the spinner.</td>
+      </tr>
+      <tr>
+        <td><code>doneText</code></td>
+        <td><code>string</code></td>
+        <td><code>"Done"</code> / <code>"Deleted"</code></td>
+        <td>The message over the liquid. The default follows <code>tone</code>.</td>
+      </tr>
+      <tr>
+        <td><code>minLoadingMs</code></td>
+        <td><code>number</code></td>
+        <td><code>700</code></td>
+        <td>Shortest time to show loading, so a fast request still reads as work.</td>
+      </tr>
+      <tr>
+        <td><code>holdMs</code></td>
+        <td><code>number</code></td>
+        <td><code>1900</code></td>
+        <td>How long the message stays before <code>onDone</code> runs.</td>
+      </tr>
+      <tr>
+        <td><code>onDone</code></td>
+        <td><code>{`() => void`}</code></td>
+        <td><code>undefined</code></td>
+        <td>Runs after the message has shown. Close a dialog here.</td>
+      </tr>
+      <tr>
+        <td><code>resetAfter</code></td>
+        <td><code>number</code></td>
+        <td><code>undefined</code></td>
+        <td>Return to rest this many ms after <code>onDone</code>. Left out, it stays on the message.</td>
+      </tr>
+      <tr>
+        <td><code>onStatusChange</code></td>
+        <td><code>{`(status: "idle" | "loading" | "done") => void`}</code></td>
+        <td><code>undefined</code></td>
+        <td>Lets a parent know the button is busy, to keep a dialog from closing mid-request.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+## Works with other components
+
+- Used inside <DocLink to="modal">Modal</DocLink> for the `confirmation` confirm and the `fullscreen` delete, so the dialog waits for the request.
+- Share the same liquid with the <DocLink to="booking-card">Booking Card</DocLink> confirmation.
+- Use <DocLink to="action-buttons">Action Button</DocLink> for hold-to-delete and slide-to-confirm gestures instead.
+
+## How do I make it wait for my request?
+
+Return a promise from `action`. The spinner stays until it resolves, and for at least `minLoadingMs` even when the request is instant. If the promise rejects, the button returns to rest and you show the error yourself.
+
+## How do I stop a dialog closing while it deletes?
+
+Pass `onStatusChange` and ignore close requests while the status is not `idle`, then close in `onDone`. `Modal` already does this for its delete buttons.
+
+## Why does the liquid bounce before it settles?
+
+The level surges past full, drops back, rises and settles in a damped sequence, while two waves flatten as it calms. It is the way liquid behaves in a jar, written as one CSS keyframe list in `ui/liquid-fill`.
+
+## Does it respect reduced motion?
+
+Yes. With `prefers-reduced-motion: reduce` the liquid and the drawing check skip their animation and show the finished state, and the label swap still happens.
+
+## Which colours does the liquid use?
+
+`success` uses `emerald-600` (`emerald-500` in dark mode). `destructive` uses your `--destructive` token darkened with `color-mix`, so a theme preset restyles it.
+
+<DocsJsonLd slug="liquid-fill-button" />
+<FaqJsonLd slug="liquid-fill-button" />

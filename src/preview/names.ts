@@ -124,6 +124,7 @@ export const sandboxNames = [
   "kanban-board",
   "kanban-board-motion",
   "kbd",
+  "liquid-fill-button",
   "live-pulse-pill",
   "loader",
   "login-form",

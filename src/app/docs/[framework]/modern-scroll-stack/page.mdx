@@ -8,25 +8,73 @@ import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 
 # Shadcn Modern Scroll Stack
 
-A zero-dependency scroll-driven card stack (`ModernScrollStack`) using CSS `position: sticky` and `requestAnimationFrame` in `fan` and `stacked` variants.
+A scroll-driven card stack in four layouts (`deck`, `ledger`, `fan`, `pile`) and two skins, on CSS `position: sticky` with no animation library.
 
-export const usageServiceCards = `import { ModernScrollStack } from "@/components/custom/blocks/ModernScrollStackBlock";
+export const usageDeck = `"use client";
 
-export default function ServiceCardsExample() {
+import { useRef } from "react";
+import { ModernScrollStack } from "@/components/custom/blocks/ModernScrollStackBlock";
+
+export default function DeckStack() {
+  // The stack follows the scroll of the box you give it. On a full page,
+  // drop the box and the ref and it follows the window instead.
+  const scrollerRef = useRef<HTMLDivElement>(null);
+
   return (
-    <main className="min-h-screen bg-background">
-      <ModernScrollStack variant="fan" />
-    </main>
+    <div ref={scrollerRef} className="h-[560px] w-full overflow-y-auto overflow-x-hidden">
+      <ModernScrollStack scrollerRef={scrollerRef} layout="deck" />
+    </div>
   );
 }`;
 
-export const usageStackedCards = `import { ModernScrollStack } from "@/components/custom/blocks/ModernScrollStackBlock";
+export const usageLedger = `"use client";
 
-export default function StackedCardsExample() {
+import { useRef } from "react";
+import { ModernScrollStack } from "@/components/custom/blocks/ModernScrollStackBlock";
+
+export default function LedgerStack() {
+  // The stack follows the scroll of the box you give it. On a full page,
+  // drop the box and the ref and it follows the window instead.
+  const scrollerRef = useRef<HTMLDivElement>(null);
+
   return (
-    <main className="min-h-screen bg-background">
-      <ModernScrollStack variant="stacked" />
-    </main>
+    <div ref={scrollerRef} className="h-[560px] w-full overflow-y-auto overflow-x-hidden">
+      <ModernScrollStack scrollerRef={scrollerRef} layout="ledger" />
+    </div>
+  );
+}`;
+
+export const usageFan = `"use client";
+
+import { useRef } from "react";
+import { ModernScrollStack } from "@/components/custom/blocks/ModernScrollStackBlock";
+
+export default function FanStack() {
+  // The stack follows the scroll of the box you give it. On a full page,
+  // drop the box and the ref and it follows the window instead.
+  const scrollerRef = useRef<HTMLDivElement>(null);
+
+  return (
+    <div ref={scrollerRef} className="h-[560px] w-full overflow-y-auto overflow-x-hidden">
+      <ModernScrollStack scrollerRef={scrollerRef} layout="fan" />
+    </div>
+  );
+}`;
+
+export const usagePile = `"use client";
+
+import { useRef } from "react";
+import { ModernScrollStack } from "@/components/custom/blocks/ModernScrollStackBlock";
+
+export default function PileStack() {
+  // The stack follows the scroll of the box you give it. On a full page,
+  // drop the box and the ref and it follows the window instead.
+  const scrollerRef = useRef<HTMLDivElement>(null);
+
+  return (
+    <div ref={scrollerRef} className="h-[560px] w-full overflow-y-auto overflow-x-hidden">
+      <ModernScrollStack scrollerRef={scrollerRef} layout="pile" variant="vivid" />
+    </div>
   );
 }`;
 
@@ -37,92 +85,111 @@ export default function StackedCardsExample() {
   installation={<Installation name="modern-scroll-stack" usage="below" />}
   examples={[
     {
-      title: "Service cards (Horizontal Fan)",
+      title: "Deck",
       description:
-        "Each card slides up flat from the bottom-center and glides into its horizontal fan slot with a smooth tilt.",
+        "Every card locks at the same spot. The ones already there shrink, dim and blur a little as the next card settles over them, so the stack reads as depth.",
+      ground: "stone",
       propNotes: [
         {
-          lead: "Fan Variant",
-          prop: "variant",
-          value: '"fan"',
+          lead: "Deck layout",
+          prop: "layout",
+          value: '"deck"',
           effect:
-            "spreads cards horizontally across the stage as each card rises into the sticky stack.",
+            "pins every card at stickyTop and scales, lifts, dims and blurs the buried ones by how far the cards above have risen.",
         },
         {
-          lead: "Horizontal Cascade Step",
-          prop: "cardOffsetX",
-          value: "78",
-          effect:
-            "shifts each subsequent card by 78px so earlier cards remain visible underneath in a fanned horizontal row.",
-        },
-        {
-          lead: "Card Vertical Spacing",
+          lead: "Scroll distance",
           prop: "cardGap",
           value: "48",
-          effect:
-            "spaces consecutive cards by 48px in the vertical scroll track before they stack.",
-        },
-        {
-          lead: "Scroll-Linked Tilt Interpolation",
-          prop: "rotation",
-          effect:
-            "keeps each incoming card flat (0°) near the bottom of the viewport and smoothly eases into its target resting angle as it reaches stickyTop.",
+          effect: "sets the vertical scroll between one card and the next.",
         },
       ],
-      props: {
-        variant: "fan",
-        cardOffsetX: 78,
-        cardGap: 48,
-      },
-      usage: usageServiceCards,
+      props: { layout: "deck" },
+      usage: usageDeck,
       code: extractCode("src/components/custom/blocks/ModernScrollStackBlock.tsx"),
-      minHeight: 460,
+      minHeight: 640,
     },
     {
-      title: "Centered Stacked Pile",
+      title: "Ledger",
       description:
-        "Cards rise straight up the center and stack directly on top of one another with alternating angled tilts so every card's edges peek out behind the deck.",
+        "Each card pins a little lower than the last, so the header of every buried card stays visible, like the tabs of a folder.",
+      ground: "stone",
       propNotes: [
         {
-          lead: "Stacked Variant",
-          prop: "variant",
-          value: '"stacked"',
-          effect:
-            "locks all cards at x = 0px in the center directly on top of one another.",
+          lead: "Ledger layout",
+          prop: "layout",
+          value: '"ledger"',
+          effect: "pins card n at stickyTop plus n times cardPeek, so each header stays readable.",
         },
         {
-          lead: "Layered Deck Angles",
-          prop: "rotation",
-          value: "0° / -6.5° / -2.5° / +6.5°",
-          effect:
-            "tilts each overlapping card at a distinct angle so all four colorful layers peek out around the edges of the pile.",
-        },
-        {
-          lead: "Card Vertical Spacing",
-          prop: "cardGap",
-          value: "48",
-          effect:
-            "spaces consecutive cards by 48px in the vertical scroll track before they stack.",
+          lead: "Visible header",
+          prop: "cardPeek",
+          value: "64",
+          effect: "sets how many pixels of a buried card stay in view.",
         },
       ],
-      props: {
-        variant: "stacked",
-        cardGap: 48,
-      },
-      usage: usageStackedCards,
+      props: { layout: "ledger" },
+      usage: usageLedger,
       code: extractCode("src/components/custom/blocks/ModernScrollStackBlock.tsx"),
-      minHeight: 460,
+      minHeight: 640,
+    },
+    {
+      title: "Fan",
+      description:
+        "Cards rise flat from the bottom and glide into a sideways cascade with a soft tilt, so every earlier card stays partly visible.",
+      ground: "stone",
+      propNotes: [
+        {
+          lead: "Fan layout",
+          prop: "layout",
+          value: '"fan"',
+          effect: "spreads the cards sideways and eases each one into its tilt as it locks.",
+        },
+        {
+          lead: "Cascade step",
+          prop: "cardOffsetX",
+          value: "78",
+          effect: "shifts each card 78 px from the previous one, reduced on narrow screens.",
+        },
+      ],
+      props: { layout: "fan" },
+      usage: usageFan,
+      code: extractCode("src/components/custom/blocks/ModernScrollStackBlock.tsx"),
+      minHeight: 640,
+    },
+    {
+      title: "Vivid pile",
+      description:
+        "The coloured skin on the centred pile: all cards lock in one spot and each tilts a different way so the layers peek out around the edges.",
+      propNotes: [
+        {
+          lead: "Pile layout",
+          prop: "layout",
+          value: '"pile"',
+          effect: "locks every card at the centre with its own resting tilt.",
+        },
+        {
+          lead: "Coloured skin",
+          prop: "variant",
+          value: '"vivid"',
+          effect: "fills each card with a colour instead of the theme's card surface.",
+        },
+      ],
+      props: { layout: "pile", variant: "vivid" },
+      usage: usagePile,
+      code: extractCode("src/components/custom/blocks/ModernScrollStackBlock.tsx"),
+      minHeight: 640,
     },
   ]}
 />
 
 ## About Shadcn Modern Scroll Stack
 
-**What it is.** `ModernScrollStack` renders scroll-linked sticky cards in `variant="fan"` (horizontal cascade with `cardOffsetX`) or `variant="stacked"` (centered alternating-angle pile).
+**What it is.** `ModernScrollStack` pins a list of cards one after another as the page scrolls. `layout` picks how they settle: `deck` (buried cards shrink and dim), `ledger` (each header stays visible), `fan` (sideways cascade with tilt) or `pile` (centred, each card tilted). `variant` picks the skin: `default` is the theme's card surface, `vivid` is a coloured card.
 
-**How it is built.** Uses native CSS `position: sticky`, `requestAnimationFrame` transforms, and a `ResizeObserver` that clamps offsets on tablet/mobile viewports — zero external animation libraries.
+**How it is built.** One card layout (icon chip, title, optional badge, optional stat, description) serves every arrangement. Native CSS `position: sticky` pins the cards, and one `requestAnimationFrame` loop damps a progress value per card that drives its slide, tilt, depth and a blur-in of its contents. Icons come from the shared animated icon set, colours from theme tokens, and `prefers-reduced-motion` shows the settled state at once. No GSAP or Motion.
 
-**When to use it.** Use `ModernScrollStack` for lightweight, dependency-free sticky card stacks. For GSAP ScrollTrigger timelines with 5 specialized layouts, use <DocLink to="scroll-stack">Scroll Stack</DocLink>.
+**When to use it.** Use it for a services, features or results section that tells a short sequence of three to six cards. Pick `deck` for the most familiar look, `ledger` when the titles must stay readable, `fan` or `pile` for a looser, playful feel. For a stack scrubbed by GSAP, or copy pinned beside the cards, see <DocLink to="scroll-stack">Scroll Stack</DocLink>.
 
 ## For AI agents
 
@@ -130,19 +197,19 @@ export default function StackedCardsExample() {
 
 **When to use**
 
-- Zero-dependency sticky scroll stacks in horizontal fan (`variant="fan"`) or centered pile (`variant="stacked"`) layouts
+- A scroll-driven section where three to six cards pin and pile up as the visitor scrolls (services, features, results)
 
 **When not to use**
 
-- GSAP ScrollTrigger scrubbed stacks — use <DocLink to="scroll-stack">Scroll Stack</DocLink>
-- Panoramic 3D flipping cards — use <DocLink to="scroll-split-cards">Scroll Split Cards</DocLink>
+- GSAP ScrollTrigger scrubbed stacks, or copy pinned beside the cards: use <DocLink to="scroll-stack">Scroll Stack</DocLink>
+- A swipeable deck driven by drag or buttons: use <DocLink to="card-stack">Card Stack</DocLink>
 
 **Agent notes**
 
 - Named export: `import { ModernScrollStack } from "@/components/custom/blocks/ModernScrollStackBlock"`
-- `cardOffsetX` (default `78`) sets the horizontal fan spacing and only applies to `variant="fan"`; `variant="stacked"` forces it to 0. `cardGap` (default `48`) is the vertical scroll distance between cards.
-- The section header is off by default. Pass `showHeader` together with `eyebrow`, `heading` or `subheading`, which have no built-in text.
-- Each variant has its own default `items`. Pass `items` of `ModernScrollStackItem` (`id`, `title` and `description` required) to replace them. `stat` and `badge` render only in the stacked variant, and `image` only in the fan variant.
+- `layout` is `"deck"` (default), `"ledger"`, `"fan"` or `"pile"`. Ask the user which arrangement they want. `variant` is `"default"` (theme card) or `"vivid"` (coloured cards). The old `variant="fan"` and `variant="stacked"` still work but are deprecated.
+- `cardOffsetX` only affects `fan`, and `cardPeek` only affects `ledger`.
+- Default `items` depend on `layout`: `fan` and `ledger` get four service cards, `deck` and `pile` get four stat cards. Pass `items` of `ModernScrollStackItem` (`id`, `title`, `description` required) to replace them, and pass `icon` from `@/components/custom/ui/animated-icons`.
 - Inside a fixed-height scrollable box, pass `scrollerRef` pointing at that element; without it the stack follows window scroll.
 
 </AgentBrief>
@@ -154,91 +221,92 @@ export default function StackedCardsExample() {
 <div className="overflow-x-auto mb-8">
   <table>
     <thead>
-      <tr>
-        <th>Prop</th>
-        <th>Type</th>
-        <th>Default</th>
-        <th>Description</th>
-      </tr>
+      <tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr>
     </thead>
     <tbody>
       <tr>
+        <td><code>layout</code></td>
+        <td><code>"deck" | "ledger" | "fan" | "pile"</code></td>
+        <td><code>"deck"</code></td>
+        <td>How the cards settle once they lock: buried cards shrink and dim (<code>deck</code>), headers stay visible (<code>ledger</code>), sideways cascade (<code>fan</code>) or centred tilted pile (<code>pile</code>).</td>
+      </tr>
+      <tr>
         <td><code>variant</code></td>
-        <td><code>"fan" | "stacked"</code></td>
-        <td><code>"fan"</code></td>
-        <td>Selects the stacking layout: <code>"fan"</code> spreads cards horizontally across the stage, while <code>"stacked"</code> piles cards directly on top of one another in the center with alternating tilts.</td>
+        <td><code>"default" | "vivid"</code></td>
+        <td><code>"default"</code></td>
+        <td>Surface skin. <code>default</code> uses the theme's card, <code>vivid</code> fills each card with a colour. <code>"fan"</code> and <code>"stacked"</code> are deprecated aliases for the old coloured look.</td>
       </tr>
       <tr>
         <td><code>items</code></td>
         <td><code>ModernScrollStackItem[]</code></td>
-        <td><code>DEFAULT_MODERN_SCROLL_STACK_ITEMS</code> (fan) or <code>DEFAULT_STACKED_SCROLL_STACK_ITEMS</code> (stacked)</td>
-        <td>Array of card items to render in the scroll stack. The fan defaults are AI Automation, Product Strategy, Cloud Architecture and Interactive Motion; the stacked defaults are four stat cards (10x, 99.9%, 48h, 4.9★).</td>
-      </tr>
-      <tr>
-        <td><code>eyebrow</code></td>
-        <td><code>string</code></td>
-        <td><code>undefined</code></td>
-        <td>Small uppercase accent label displayed above the main heading.</td>
+        <td><code>DEFAULT_MODERN_SCROLL_STACK_ITEMS</code> (fan, ledger) or <code>DEFAULT_STACKED_SCROLL_STACK_ITEMS</code> (deck, pile)</td>
+        <td>Cards to render. Service cards: AI Automation, Product Strategy, Cloud Architecture, Interactive Motion. Stat cards: 10x, 99.9%, 48h, 4.9★.</td>
       </tr>
       <tr>
         <td><code>heading</code></td>
         <td><code>string</code></td>
         <td><code>undefined</code></td>
-        <td>Main section heading displayed above the card stack.</td>
+        <td>Section heading above the stack. Shown only with <code>showHeader</code>.</td>
       </tr>
       <tr>
         <td><code>subheading</code></td>
         <td><code>string</code></td>
         <td><code>undefined</code></td>
-        <td>Supporting description text displayed below the heading.</td>
+        <td>Supporting text below the heading. Shown only with <code>showHeader</code>.</td>
       </tr>
       <tr>
         <td><code>showHeader</code></td>
         <td><code>boolean</code></td>
         <td><code>false</code></td>
-        <td>Controls whether the section header block (eyebrow, heading, subheading) is rendered.</td>
+        <td>Renders the heading block.</td>
       </tr>
       <tr>
         <td><code>cardOffsetX</code></td>
         <td><code>number</code></td>
         <td><code>78</code></td>
-        <td>Horizontal step in pixels between consecutive cards in the stack on desktop screens. Automatically clamped on narrow screens.</td>
+        <td><code>fan</code> only: horizontal step in pixels between cards. Reduced on narrow screens.</td>
+      </tr>
+      <tr>
+        <td><code>cardPeek</code></td>
+        <td><code>number</code></td>
+        <td><code>64</code></td>
+        <td><code>ledger</code> only: pixels of each buried card that stay in view.</td>
       </tr>
       <tr>
         <td><code>cardGap</code></td>
         <td><code>number</code></td>
         <td><code>48</code></td>
-        <td>Vertical distance in pixels between cards in the scroll track before they stack.</td>
+        <td>Vertical scroll distance in pixels between cards before they stack.</td>
       </tr>
       <tr>
         <td><code>stickyTop</code></td>
         <td><code>number</code></td>
         <td><code>72</code></td>
-        <td>Top offset in pixels where each card locks into place while scrolling.</td>
+        <td>Top offset in pixels where the first card locks.</td>
       </tr>
       <tr>
         <td><code>cardWidth</code></td>
         <td><code>number</code></td>
-        <td><code>316</code> (fan) or <code>430</code> (stacked)</td>
-        <td>Width of each card in pixels on desktop viewports.</td>
+        <td><code>340</code> fan, <code>460</code> pile, <code>600</code> deck, <code>640</code> ledger</td>
+        <td>Card width in pixels on desktop. Shrinks to fit narrow containers.</td>
       </tr>
       <tr>
         <td><code>cardHeight</code></td>
         <td><code>number</code></td>
-        <td><code>376</code> (fan) or <code>308</code> (stacked)</td>
-        <td>Height of each card in pixels on desktop viewports.</td>
+        <td><code>380</code> fan, <code>320</code> pile, <code>330</code> deck and ledger</td>
+        <td>Card height in pixels on desktop.</td>
       </tr>
       <tr>
         <td><code>scrollerRef</code></td>
         <td><code>React.RefObject&lt;HTMLElement | null&gt;</code></td>
         <td><code>undefined</code></td>
-        <td>Optional ref to a custom scroll container when embedding the stack inside a fixed-height scrollable box. Omit on full-window pages.</td>
+        <td>Scroll container when the stack sits inside a fixed-height box. Omit on full-window pages.</td>
       </tr>
       <tr>
         <td><code>className</code></td>
         <td><code>string</code></td>
         <td><code>undefined</code></td>
-        <td>Additional CSS classes applied to the outer section element.</td>
+        <td>Extra classes on the outer section.</td>
       </tr>
     </tbody>
   </table>
@@ -249,95 +317,40 @@ export default function StackedCardsExample() {
 <div className="overflow-x-auto mb-8">
   <table>
     <thead>
-      <tr>
-        <th>Property</th>
-        <th>Type</th>
-        <th>Default</th>
-        <th>Description</th>
-      </tr>
+      <tr><th>Property</th><th>Type</th><th>Default</th><th>Description</th></tr>
     </thead>
     <tbody>
-      <tr>
-        <td><code>id</code></td>
-        <td><code>string</code></td>
-        <td>Required</td>
-        <td>Unique identifier for the card item.</td>
-      </tr>
-      <tr>
-        <td><code>title</code></td>
-        <td><code>string</code></td>
-        <td>Required</td>
-        <td>Card title. In the fan variant it sits at the bottom of the card; in the stacked variant it sits in the centre under the stat.</td>
-      </tr>
-      <tr>
-        <td><code>description</code></td>
-        <td><code>string</code></td>
-        <td>Required</td>
-        <td>Short service description displayed beneath the card title.</td>
-      </tr>
-      <tr>
-        <td><code>bgColor</code></td>
-        <td><code>string</code></td>
-        <td><code>"#F7C844"</code></td>
-        <td>Background color of the card (any valid CSS color value).</td>
-      </tr>
-      <tr>
-        <td><code>textColor</code></td>
-        <td><code>string</code></td>
-        <td><code>"#2B1C06"</code></td>
-        <td>Text color for the card content.</td>
-      </tr>
-      <tr>
-        <td><code>icon</code></td>
-        <td><code>React.ReactNode</code></td>
-        <td><code>undefined</code></td>
-        <td>Custom SVG or icon node displayed in the top-left corner of the card.</td>
-      </tr>
-      <tr>
-        <td><code>image</code></td>
-        <td><code>string</code></td>
-        <td><code>undefined</code></td>
-        <td>Optional image URL displayed in the top-left corner instead of <code>icon</code>. Used by <code>variant="fan"</code> only.</td>
-      </tr>
-      <tr>
-        <td><code>stat</code></td>
-        <td><code>string</code></td>
-        <td><code>undefined</code></td>
-        <td>Large callout figure shown in the centre of the card. Used by <code>variant="stacked"</code> only.</td>
-      </tr>
-      <tr>
-        <td><code>badge</code></td>
-        <td><code>string</code></td>
-        <td><code>"0N · HIGHLIGHT"</code></td>
-        <td>Pill label at the top of the card. Used by <code>variant="stacked"</code> only; the default is built from the card position.</td>
-      </tr>
-      <tr>
-        <td><code>rotation</code></td>
-        <td><code>number</code></td>
-        <td>By index: <code>0, 3.5, -4.5, 3.5</code> (fan) or <code>0, -6.5, -2.5, 6.5</code> (stacked)</td>
-        <td>Target resting tilt angle in degrees once the card locks into the sticky stack.</td>
-      </tr>
+      <tr><td><code>id</code></td><td><code>string</code></td><td>Required</td><td>Unique key for the card.</td></tr>
+      <tr><td><code>title</code></td><td><code>string</code></td><td>Required</td><td>Card title, shown in the header next to the icon. One line, truncated.</td></tr>
+      <tr><td><code>description</code></td><td><code>string</code></td><td>Required</td><td>Short text at the bottom of the card.</td></tr>
+      <tr><td><code>icon</code></td><td><code>React.ReactNode</code></td><td><code>undefined</code></td><td>Icon in the round chip at the start of the header. Use an icon from <code>animated-icons</code>.</td></tr>
+      <tr><td><code>image</code></td><td><code>string</code></td><td><code>undefined</code></td><td>Image URL shown in the chip instead of <code>icon</code>.</td></tr>
+      <tr><td><code>badge</code></td><td><code>string</code></td><td><code>undefined</code></td><td>Label chip at the right of the header. Not shown unless set.</td></tr>
+      <tr><td><code>stat</code></td><td><code>string</code></td><td><code>undefined</code></td><td>Large figure above the description.</td></tr>
+      <tr><td><code>bgColor</code></td><td><code>string</code></td><td>Theme card, or a colour per position with <code>vivid</code></td><td>Card background, any CSS colour.</td></tr>
+      <tr><td><code>textColor</code></td><td><code>string</code></td><td>Theme text, or a colour per position with <code>vivid</code></td><td>Card text colour. Secondary text and chips tint from it.</td></tr>
+      <tr><td><code>rotation</code></td><td><code>number</code></td><td>By position: <code>0, 3.5, -4.5, 3.5</code> (fan) or <code>0, -6.5, -2.5, 6.5</code> (pile)</td><td>Resting tilt in degrees. Only <code>fan</code> and <code>pile</code> tilt.</td></tr>
     </tbody>
   </table>
 </div>
 
 ## Works with other components
 
-- <DocLink to="scroll-stack">Scroll Stack</DocLink> covers the GSAP ScrollTrigger version with scrubbed 3D layouts.
+- <DocLink to="scroll-stack">Scroll Stack</DocLink> covers the GSAP ScrollTrigger layouts, including copy pinned beside the cards.
 - <DocLink to="scroll-split-cards">Scroll Split Cards</DocLink> is the scroll-driven panel that splits an image and flips into cards.
 - <DocLink to="card-stack">Card Stack</DocLink> is a swipeable deck driven by drag and buttons rather than page scroll.
 
-## How do I switch ModernScrollStack between the fan and stacked layouts?
+## Which layout should I pick for ModernScrollStack?
 
-Set `variant` to `"fan"` or `"stacked"`. The fan cascades cards sideways by `cardOffsetX` and the stacked variant piles them in the centre with alternating tilts. Each variant also loads its own default cards, so switching `variant` changes the content unless you pass `items`.
+Use `deck` for the familiar look where earlier cards shrink and dim under the new one. Use `ledger` when the titles must stay readable as the stack grows. `fan` and `pile` tilt the cards, which suits a looser section. All four read the same `items`.
 
 ## How do I add my own cards to ModernScrollStack?
 
-Pass `items` as an array of `ModernScrollStackItem`. Each needs an `id`, `title` and `description`. Add `bgColor`, `textColor`, `icon` or `rotation` to style it, plus `stat` and `badge` for the stacked variant. Omitting `rotation` falls back to a built-in angle per position.
+Pass `items` as an array of `ModernScrollStackItem`. Each needs an `id`, `title` and `description`. Add `icon`, `badge` and `stat` to fill the header and the figure, and `bgColor` and `textColor` to override the card colours. `rotation` only matters in `fan` and `pile`.
 
 ## Why is the heading on ModernScrollStack not showing?
 
-`showHeader` defaults to `false`, so the header block is not rendered. Set `showHeader` and pass `eyebrow`, `heading` and `subheading`. None of them have built-in text, and each one renders only when you supply a value.
+`showHeader` defaults to `false`. Set it and pass `heading`, `subheading` or both. Each line renders only when you supply it.
 
 ## How do I use ModernScrollStack inside a scrollable box instead of the page?
 
@@ -345,11 +358,15 @@ Pass a ref to that element as `scrollerRef`. The stack then measures the box's h
 
 ## Does ModernScrollStack adapt to narrow screens?
 
-Yes. It measures its own container width. Below 640px it caps `stickyTop` at 56 and `cardGap` at 40, and below 480px at 44 and 32. Card width shrinks to fit, and the fan's `cardOffsetX` is reduced so every card stays inside the container.
+Yes. It measures its own container. Below 640px it caps `stickyTop` at 56 and `cardGap` at 40, and below 480px at 44 and 32. Card width shrinks to fit, and the fan's `cardOffsetX` is reduced so every card stays inside the container.
+
+## Does ModernScrollStack respect reduced motion?
+
+Yes. With `prefers-reduced-motion: reduce` the wheel smoothing, the damping, the blur and the content reveal are switched off, and each card shows its settled state as soon as the scroll position reaches it.
 
 ## Does ModernScrollStack require GSAP or Motion?
 
-No. `ModernScrollStack` uses native CSS `position: sticky`, `ResizeObserver` and `requestAnimationFrame`, so no animation library is installed. The registry item pulls in only the shared `utils` helper, and the file has no `next/*` imports, so it works in Next.js and Vite.
+No. It uses native CSS `position: sticky`, `ResizeObserver` and `requestAnimationFrame`. The registry item pulls in the shared `utils` helper and the animated icon set, and the file has no `next/*` imports, so it works in Next.js and Vite.
 
 <DocsJsonLd slug="modern-scroll-stack" />
 <FaqJsonLd slug="modern-scroll-stack" />

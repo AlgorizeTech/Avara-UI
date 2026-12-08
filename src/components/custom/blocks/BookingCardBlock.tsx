@@ -1,6 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
+import { LiquidCheck, LiquidFill } from "@/components/custom/ui/liquid-fill";
 import { useHoverPill } from "@/lib/animate";
 import {
   ArrowRightIcon as ArrowRight,
@@ -164,54 +165,12 @@ const BOOKING_CARD_CSS = `
 }
 @keyframes booking-card-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 .booking-card-badge { animation: booking-card-zoom 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
-.booking-card-fill { animation: booking-card-fill 0.8s cubic-bezier(0.33, 1, 0.5, 1) backwards; }
-@keyframes booking-card-fill { from { translate: 0 calc(100% + 0.75rem); } }
-.booking-card-wave { animation: booking-card-wave 0.7s linear infinite; }
-@keyframes booking-card-wave { to { translate: -50% 0; } }
-.booking-card-submit-check { stroke-dasharray: 1; animation: booking-card-draw 0.35s ease-out 0.25s backwards; }
 .booking-card-check { stroke-dasharray: 1; animation: booking-card-draw 0.35s ease-out 0.4s backwards; }
 .booking-card-in { animation: booking-card-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) var(--booking-card-delay, 0s) backwards; }
 @media (prefers-reduced-motion: reduce) {
   .booking-card *, .booking-card { animation: none !important; transition-duration: 0s !important; transition-delay: 0s !important; }
 }
 `;
-
-/**
- * The badge's green rising from the bottom of a button with a rippling edge.
- * The button must be `relative overflow-hidden`.
- */
-function RisingFill() {
-  return (
-    <span aria-hidden className="booking-card-fill absolute inset-0 text-emerald-600 dark:text-emerald-500">
-      <svg
-        viewBox="0 0 200 12"
-        preserveAspectRatio="none"
-        className="booking-card-wave absolute bottom-full left-0 h-3 w-[200%]"
-      >
-        <path d="M0 6Q25 0 50 6T100 6T150 6T200 6V12H0Z" fill="currentColor" />
-      </svg>
-      <span className="absolute inset-0 bg-current" />
-    </span>
-  );
-}
-
-/** A check that draws itself, for the green button states. */
-function DrawnCheck() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden className="relative size-5 shrink-0">
-      <path
-        d="m5 12.5 4.5 4.5L19 7.5"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2.4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        pathLength={1}
-        className="booking-card-submit-check"
-      />
-    </svg>
-  );
-}
 
 export interface BookingCardProps {
   /**
@@ -251,10 +210,10 @@ export function BookingCard({ onBook, children, className }: BookingCardProps) {
     return () => ro.disconnect();
   }, [status]);
 
-  // The button holds its green "complete" state for a moment, then the confirmation takes over.
+  // The button holds its green "complete" state while the liquid settles, then the confirmation takes over.
   useEffect(() => {
     if (status !== "done") return;
-    const t = setTimeout(() => setStatus("booked"), 1300);
+    const t = setTimeout(() => setStatus("booked"), 1900);
     return () => clearTimeout(t);
   }, [status]);
 
@@ -902,8 +861,8 @@ function BookingCardSubmit({ children = "Book now", className }: BookingCardSubm
     >
       {done ? (
         <>
-          <RisingFill />
-          <DrawnCheck />
+          <LiquidFill />
+          <LiquidCheck />
           <span className="booking-card-in relative truncate" style={{ "--booking-card-delay": "0.15s" } as React.CSSProperties}>
             Booking complete
           </span>
@@ -1090,8 +1049,8 @@ function BookingCardConfirmation({
         >
           {calendar === "added" ? (
             <>
-              <RisingFill />
-              <DrawnCheck />
+              <LiquidFill />
+              <LiquidCheck />
               <span className="booking-card-in relative truncate" style={delay(0.15)}>
                 Added to calendar
               </span>
