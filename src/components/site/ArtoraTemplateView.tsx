@@ -11,6 +11,7 @@ import {
 import {
   ArrowLeft,
   ArrowRight,
+  ArrowUp,
   ArrowUpRight,
   Check,
   CornerDownRight,
@@ -1883,6 +1884,263 @@ function ArtoraLandingPreview({
           </div>
         </div>
       </section>
+
+      {/* Footer Section */}
+      <footer
+        id="artora-footer"
+        className="relative z-10 overflow-hidden bg-[#050506] text-white"
+      >
+        {/* Hero Background Image */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 overflow-hidden"
+        >
+          <img
+            src={ARTORA_IMAGES.heroBg}
+            alt=""
+            className="h-full w-full object-cover object-right-bottom opacity-60"
+          />
+        </div>
+
+        {/* Top White-to-Obsidian Mist Transition */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none relative z-10 h-28 w-full @md:h-36"
+          style={{
+            background:
+              "linear-gradient(180deg, #ffffff 0%, #dcdce0 18%, #6d6d74 44%, rgba(20,20,23,0.75) 74%, transparent 100%)",
+          }}
+        />
+
+        <div className="relative z-10 mx-auto w-full max-w-[1440px] px-4 pt-6 pb-8 @md:px-8 @md:pt-8 @md:pb-10">
+          {/* Upper Footer: 3 Navigation Columns + Vision Email CTA */}
+          <div className="grid grid-cols-1 gap-10 @lg:grid-cols-12 @lg:items-start @lg:gap-8">
+            {/* Left 3 Columns */}
+            <div className="grid grid-cols-2 gap-8 @sm:grid-cols-3 @lg:col-span-6">
+              <div>
+                <p className="text-[9px] font-medium tracking-[0.06em] text-white/45 uppercase @sm:text-[10px]">
+                  GENERAL
+                </p>
+                <ul className="mt-4 space-y-2.5 text-[13px] @md:text-[14px]">
+                  <li>
+                    <a
+                      href="#artora-hero"
+                      className="text-white/85 transition-colors hover:text-primary"
+                    >
+                      Home
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="#artora-story"
+                      className="text-white/85 transition-colors hover:text-primary"
+                    >
+                      About
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="#artora-services"
+                      className="text-white/85 transition-colors hover:text-primary"
+                    >
+                      Services
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="#artora-work"
+                      className="text-white/85 transition-colors hover:text-primary"
+                    >
+                      Portfolio
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="#artora-testimonials"
+                      className="text-white/85 transition-colors hover:text-primary"
+                    >
+                      Testimonial
+                    </a>
+                  </li>
+                </ul>
+              </div>
+
+              <div>
+                <p className="text-[9px] font-medium tracking-[0.06em] text-white/45 uppercase @sm:text-[10px]">
+                  SERVICES
+                </p>
+                <ul className="mt-4 space-y-2.5 text-[13px] @md:text-[14px]">
+                  <li>
+                    <a
+                      href="#artora-pricing"
+                      className="text-white/85 transition-colors hover:text-primary"
+                    >
+                      Basic Plan
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="#artora-pricing"
+                      className="text-white/85 transition-colors hover:text-primary"
+                    >
+                      Pro Plan
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="#artora-pricing"
+                      className="text-white/85 transition-colors hover:text-primary"
+                    >
+                      Custom Plan
+                    </a>
+                  </li>
+                </ul>
+              </div>
+
+              <div>
+                <p className="text-[9px] font-medium tracking-[0.06em] text-white/45 uppercase @sm:text-[10px]">
+                  SOCIAL MEDIA
+                </p>
+                <ul className="mt-4 space-y-2.5 text-[13px] @md:text-[14px]">
+                  <li>
+                    <a
+                      href="#artora-footer"
+                      className="text-white/85 transition-colors hover:text-primary"
+                    >
+                      Instagram
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="#artora-footer"
+                      className="text-white/85 transition-colors hover:text-primary"
+                    >
+                      Whatsapp
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="#artora-footer"
+                      className="text-white/85 transition-colors hover:text-primary"
+                    >
+                      Linkedin
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="#artora-footer"
+                      className="text-white/85 transition-colors hover:text-primary"
+                    >
+                      Facebook
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            {/* Right Email CTA Column */}
+            <div className="@lg:col-span-6 @lg:flex @lg:flex-col @lg:items-end">
+              <p className="text-[9px] font-medium tracking-[0.06em] text-white/55 uppercase @sm:text-[10px]">
+                LET&apos;S BRING YOUR VISION TO LIFE
+              </p>
+              <a
+                href="mailto:hello@artorastudio.com"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setContactOpen(true);
+                }}
+                className={cn(
+                  "mt-3 inline-block border-b border-white/75 pb-1.5 text-[1.45rem] font-medium tracking-[-0.035em] text-white transition-colors hover:border-primary hover:text-primary @sm:text-[1.85rem] @lg:text-[clamp(1.6rem,2.4cqi,2.25rem)]",
+                  plusJakartaSans.className,
+                )}
+              >
+                hello@artorastudio.com
+              </a>
+            </div>
+          </div>
+
+          {/* Mid-Footer Meta Row */}
+          <div className="mt-14 flex items-center justify-between @md:mt-20">
+            <span className="font-mono text-[9px] text-white/55">
+              {"// Creating Clarity Through Design."}
+            </span>
+            <div className="flex items-center gap-2.5">
+              <span className="font-mono text-[8px] tracking-[0.08em] text-white/60">
+                20-25°
+              </span>
+              <HorizontalBarcode />
+            </div>
+          </div>
+        </div>
+
+        {/* Hairline Divider */}
+        <div className="relative z-10 border-t border-white/10" />
+
+        {/* Lower Footer Brand, Address, Hours, Scroll-Up & Copyright */}
+        <div className="relative z-10 mx-auto w-full max-w-[1440px] px-4 pt-8 pb-6 @md:px-8 @md:pt-10 @md:pb-8">
+          <div className="grid grid-cols-1 gap-6 @sm:grid-cols-2 @lg:grid-cols-12 @lg:items-center">
+            {/* Wordmark */}
+            <div className="@lg:col-span-4">
+              <a
+                href="#artora-hero"
+                className={cn(
+                  "inline-flex items-start gap-0.5 text-[2rem] font-extrabold tracking-[-0.04em] leading-none text-white uppercase @md:text-[2.35rem]",
+                  plusJakartaSans.className,
+                )}
+              >
+                <span>ARTORA</span>
+                <span className="mt-0.5 text-[10px] font-semibold tracking-normal text-white/75">
+                  ®
+                </span>
+              </a>
+            </div>
+
+            {/* Address */}
+            <div className="text-[9.5px] leading-[1.6] tracking-[0.04em] text-white/70 uppercase @lg:col-span-3">
+              4575 MAISON NEWTON AVE.
+              <br />
+              MANCHESTER, 30150
+            </div>
+
+            {/* Working Hours */}
+            <div className="text-[9.5px] leading-[1.6] tracking-[0.04em] text-white/70 uppercase @lg:col-span-3">
+              MONDAY - FRIDAY
+              <br />
+              09.00 AM – 17.00 PM
+            </div>
+
+            {/* Scroll To Top Button */}
+            <div className="flex @sm:justify-end @lg:col-span-2">
+              <a
+                href="#artora-hero"
+                aria-label="Scroll back to top"
+                className="inline-flex size-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.08] text-white/85 transition-colors hover:border-primary hover:bg-primary hover:text-white"
+              >
+                <ArrowUp className="size-3.5" strokeWidth={1.7} />
+              </a>
+            </div>
+          </div>
+
+          {/* Bottom Copyright Row */}
+          <div className="mt-10 flex flex-wrap items-center justify-between gap-3 text-[9.5px] text-white/55">
+            <span>© 2025 artorastudio, All rights reserved</span>
+            <div className="flex items-center gap-6">
+              <a
+                href="#artora-footer"
+                className="transition-colors hover:text-white"
+              >
+                Terms &amp; Condition
+              </a>
+              <a
+                href="#artora-footer"
+                className="transition-colors hover:text-white"
+              >
+                Privacy Policy
+              </a>
+            </div>
+          </div>
+        </div>
+      </footer>
 
       {/* Lightweight Interactive Collaboration Modal */}
       <AnimatePresence>
