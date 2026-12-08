@@ -1,9 +1,11 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   AnimatePresence,
+  animate,
   motion,
+  useInView,
   useReducedMotion,
 } from "motion/react";
 import {
@@ -397,6 +399,77 @@ const ARTORA_WORK_RIGHT: ArtoraProjectItem[] = [
   },
 ];
 
+const ARTORA_TESTIMONIALS = [
+  {
+    quote:
+      "They captured our vision with surprising clarity. The process was simple, collaborative, and the result feels timeless.",
+    author: "Sarah C.",
+    year: "2025©",
+    image:
+      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&h=600&q=85",
+    alt: "Sarah C. portrait",
+  },
+  {
+    quote:
+      "Artora stripped away every unnecessary layer and left us with a brand system our team actually loves using every day.",
+    author: "Marcus L.",
+    year: "2025©",
+    image:
+      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&h=600&q=85",
+    alt: "Marcus L. portrait",
+  },
+  {
+    quote:
+      "Minimalist precision with real commercial impact. Every detail from typography to motion felt intentional and effortless.",
+    author: "Elena V.",
+    year: "2025©",
+    image:
+      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&h=600&q=85",
+    alt: "Elena V. portrait",
+  },
+];
+
+const ARTORA_MILESTONES = [
+  { target: 5, padZero: true, suffix: "+", label: "Years Experience" },
+  { target: 120, padZero: false, suffix: "+", label: "Projects Completed" },
+  { target: 50, padZero: false, suffix: "+", label: "Brands Transformed" },
+  { target: 92, padZero: false, suffix: "%", label: "Returning Clients" },
+];
+
+function MilestoneCounter({
+  target,
+  padZero,
+  prefersReducedMotion,
+}: {
+  target: number;
+  padZero: boolean;
+  prefersReducedMotion: boolean;
+}) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true, amount: 0.4 });
+  const [display, setDisplay] = useState(
+    prefersReducedMotion ? target : 0,
+  );
+
+  useEffect(() => {
+    if (prefersReducedMotion || !inView) return;
+    const controls = animate(0, target, {
+      duration: 1.4,
+      ease: [0.22, 1, 0.36, 1],
+      onUpdate: (latest) => setDisplay(Math.round(latest)),
+    });
+    return () => controls.stop();
+  }, [inView, target, prefersReducedMotion]);
+
+  const formatted = padZero ? String(display).padStart(2, "0") : String(display);
+
+  return (
+    <span ref={ref} className="tabular-nums">
+      {formatted}
+    </span>
+  );
+}
+
 function ArtoraProjectCard({
   project,
   onInquire,
@@ -484,9 +557,18 @@ function ArtoraLandingPreview({
   const [contactOpen, setContactOpen] = useState(false);
   const [storyIdx, setStoryIdx] = useState(0);
   const [activeServiceIdx, setActiveServiceIdx] = useState(0);
+  const [testimonialIdx, setTestimonialIdx] = useState(0);
   const prefersReducedMotion = Boolean(useReducedMotion());
 
   const currentService = ARTORA_SERVICES[activeServiceIdx];
+  const currentTestimonial = ARTORA_TESTIMONIALS[testimonialIdx];
+  const handlePrevTestimonial = () =>
+    setTestimonialIdx(
+      (prev) =>
+        (prev - 1 + ARTORA_TESTIMONIALS.length) % ARTORA_TESTIMONIALS.length,
+    );
+  const handleNextTestimonial = () =>
+    setTestimonialIdx((prev) => (prev + 1) % ARTORA_TESTIMONIALS.length);
 
   const currentStory = ARTORA_STORY_SLIDES[storyIdx];
   const handlePrevStory = () =>
@@ -1238,6 +1320,181 @@ function ArtoraLandingPreview({
               "linear-gradient(180deg, #070708 0%, #2b2b2f 35%, #8d8d93 68%, #efeff1 92%, #ffffff 100%)",
           }}
         />
+      </section>
+
+      {/* What Clients Say Section */}
+      <section
+        id="artora-testimonials"
+        className="relative z-10 bg-white text-[#111113]"
+      >
+        <div className="mx-auto w-full max-w-[1440px] px-4 pt-4 pb-12 @md:px-8 @md:pt-6 @md:pb-16 @4xl:pb-20">
+          <div className="grid grid-cols-1 gap-8 @lg:grid-cols-12 @lg:items-start @lg:gap-6">
+            {/* Left Column: [04] Label + Portrait Card */}
+            <div className="flex flex-col gap-6 @lg:col-span-4 @lg:gap-12">
+              <span className="text-[9px] font-medium tracking-[0.06em] text-[#111113]/75 uppercase @sm:text-[10px]">
+                [04]&nbsp;&nbsp;WHAT CLIENTS SAY
+              </span>
+
+              <div className="w-full max-w-[175px] @sm:max-w-[190px] @lg:ml-[24%]">
+                <div className="mb-3 flex items-center justify-between">
+                  <button
+                    type="button"
+                    onClick={handlePrevTestimonial}
+                    aria-label="Previous client testimonial"
+                    className="inline-flex h-5 w-9 cursor-pointer items-center justify-center rounded-full border border-[#111113]/20 text-[#111113]/75 transition-colors hover:border-[#111113]/50 hover:bg-[#111113]/[0.04] hover:text-[#111113]"
+                  >
+                    <ArrowLeft className="size-3" strokeWidth={1.6} />
+                  </button>
+                  <span
+                    aria-hidden="true"
+                    className="font-mono text-[10px] text-[#111113]/45"
+                  >
+                    +
+                  </span>
+                </div>
+
+                <div className="aspect-square w-full overflow-hidden bg-neutral-100">
+                  <AnimatePresence mode="wait">
+                    <motion.img
+                      key={currentTestimonial.author}
+                      src={currentTestimonial.image}
+                      alt={currentTestimonial.alt}
+                      initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0.4 }}
+                      animate={{ opacity: 1 }}
+                      exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0.4 }}
+                      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                      className="h-full w-full object-cover"
+                    />
+                  </AnimatePresence>
+                </div>
+
+                <div className="mt-2 flex items-center justify-between text-[8.5px] font-medium tracking-[0.06em] text-[#111113]/65 uppercase">
+                  <span>HAPPY CUSTOMER</span>
+                  <span>{currentTestimonial.year}</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Column: Quote + Author + Avatar Stack + Next Button */}
+            <div className="flex flex-col justify-between @lg:col-span-8">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={currentTestimonial.author}
+                  initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
+                  transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <blockquote
+                    className={cn(
+                      "text-[1.35rem] font-medium tracking-[-0.035em] leading-[1.16] text-[#111113] @sm:text-[1.65rem] @md:text-[1.85rem] @lg:text-[clamp(1.45rem,2.6cqi,2.5rem)] @lg:leading-[1.14]",
+                      plusJakartaSans.className,
+                    )}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="mr-4 inline-flex align-top text-primary @md:mr-7"
+                    >
+                      <svg
+                        viewBox="0 0 28 22"
+                        fill="currentColor"
+                        className="mt-1 h-5 w-6 @md:mt-1.5 @md:h-6 @md:w-7"
+                      >
+                        <path d="M11.6 0C5.4 2.2 1.2 7.5 1.2 14.3c0 4.3 2.5 7.4 6.1 7.4 3.1 0 5.4-2.3 5.4-5.4 0-3-2.2-5.1-5.1-5.1-.5 0-1 .1-1.4.2.6-3.7 3.1-6.9 6.8-8.6L11.6 0zm15.2 0c-6.2 2.2-10.4 7.5-10.4 14.3 0 4.3 2.5 7.4 6.1 7.4 3.1 0 5.4-2.3 5.4-5.4 0-3-2.2-5.1-5.1-5.1-.5 0-1 .1-1.4.2.6-3.7 3.1-6.9 6.8-8.6L26.8 0z" />
+                      </svg>
+                    </span>
+                    {currentTestimonial.quote}
+                  </blockquote>
+
+                  {/* Bottom Meta Row: Author | Avatar Proof | Next Arrow */}
+                  <div className="mt-8 flex flex-wrap items-end justify-between gap-6 @md:mt-12">
+                    <span className="text-[12px] font-medium text-[#55555a] @sm:text-[13px]">
+                      — {currentTestimonial.author}
+                    </span>
+
+                    <div className="flex flex-col items-start gap-2">
+                      <div className="flex items-center gap-2">
+                        <div className="flex -space-x-2">
+                          {ARTORA_AVATARS.map((avatar) => (
+                            <div
+                              key={avatar.name}
+                              className="size-6 overflow-hidden rounded-full border border-white bg-neutral-200 ring-1 ring-black/10"
+                            >
+                              <img
+                                src={avatar.src}
+                                alt={avatar.alt}
+                                className="h-full w-full object-cover"
+                              />
+                            </div>
+                          ))}
+                        </div>
+                        <span className="text-[10px] font-semibold text-[#111113]">
+                          +1K
+                        </span>
+                      </div>
+                      <p className="text-[10px] leading-[1.45] text-[#6e6e73]">
+                        They joined not just for design,
+                        <br />
+                        We&apos;re ready when you are.
+                      </p>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={handleNextTestimonial}
+                      aria-label="Next client testimonial"
+                      className="inline-flex h-5 w-9 cursor-pointer items-center justify-center rounded-full border border-[#111113]/20 text-[#111113]/75 transition-colors hover:border-[#111113]/50 hover:bg-[#111113]/[0.04] hover:text-[#111113]"
+                    >
+                      <ArrowRight className="size-3" strokeWidth={1.6} />
+                    </button>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </div>
+        </div>
+
+        {/* Hairline Divider */}
+        <div className="border-t border-[#111113]/10" />
+
+        {/* Agency Milestones Section */}
+        <div
+          id="artora-milestones"
+          className="mx-auto w-full max-w-[1440px] px-4 py-10 @md:px-8 @md:py-12 @4xl:py-14"
+        >
+          <div className="grid grid-cols-1 gap-8 @lg:grid-cols-12 @lg:items-start @lg:gap-6">
+            <div className="@lg:col-span-4">
+              <span className="text-[9px] font-medium tracking-[0.06em] text-[#111113]/75 uppercase @sm:text-[10px]">
+                [05]&nbsp;&nbsp;AGENCY MILESTONES
+              </span>
+            </div>
+
+            <div className="grid grid-cols-2 gap-8 @md:grid-cols-4 @md:gap-6 @lg:col-span-8">
+              {ARTORA_MILESTONES.map((stat) => (
+                <div key={stat.label}>
+                  <div
+                    className={cn(
+                      "text-[2rem] font-medium tracking-[-0.04em] leading-none text-[#111113] @sm:text-[2.35rem] @lg:text-[clamp(2rem,3cqi,2.9rem)]",
+                      plusJakartaSans.className,
+                    )}
+                  >
+                    <MilestoneCounter
+                      target={stat.target}
+                      padZero={stat.padZero}
+                      prefersReducedMotion={prefersReducedMotion}
+                    />
+                    <sup className="ml-0.5 text-[0.58em] font-semibold text-primary">
+                      {stat.suffix}
+                    </sup>
+                  </div>
+                  <p className="mt-2.5 text-[10px] text-[#6e6e73] @sm:text-[11px]">
+                    {stat.label}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* Lightweight Interactive Collaboration Modal */}
