@@ -6,7 +6,15 @@ import {
   motion,
   useReducedMotion,
 } from "motion/react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Globe, Menu, X } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  CornerDownRight,
+  Globe,
+  Menu,
+  X,
+} from "lucide-react";
 import {
   TemplatePage,
   type TemplatePreviewTab,
@@ -69,9 +77,9 @@ const ARTORA_AVATARS = [
 
 const ARTORA_MENU_LINKS = [
   { label: "Studio", href: "#artora-hero", index: "01" },
-  { label: "Selected Work", href: "#artora-showcase", index: "02" },
-  { label: "Trusted Brands", href: "#artora-brands", index: "03" },
-  { label: "Our Story", href: "#artora-story", index: "04" },
+  { label: "Selected Work", href: "#artora-work", index: "02" },
+  { label: "Our Story", href: "#artora-story", index: "03" },
+  { label: "Services", href: "#artora-services", index: "04" },
 ];
 
 function BrandCloudWatchLogo() {
@@ -276,7 +284,7 @@ const ARTORA_SERVICES = [
   },
 ];
 
-function VerticalBarcode() {
+function VerticalBarcode({ light = false }: { light?: boolean }) {
   const bars = [
     2, 1, 3, 1, 2, 2, 1, 3, 1, 1, 2, 3, 1, 2, 1, 1, 3, 2, 1, 2, 1, 3, 1, 2,
   ];
@@ -288,11 +296,180 @@ function VerticalBarcode() {
       {bars.map((h, idx) => (
         <span
           key={idx}
-          className="block w-2.5 bg-[#111113]/85"
+          className={cn(
+            "block w-2.5",
+            light ? "bg-white/80" : "bg-[#111113]/85",
+          )}
           style={{ height: `${h}px` }}
         />
       ))}
     </div>
+  );
+}
+
+function HorizontalBarcode() {
+  const bars = [
+    2, 1, 3, 1, 2, 2, 1, 3, 1, 1, 2, 3, 1, 2, 1, 1, 3, 2, 1, 2, 1, 3,
+  ];
+  return (
+    <div
+      aria-hidden="true"
+      className="flex items-center gap-[1.5px]"
+    >
+      {bars.map((w, idx) => (
+        <span
+          key={idx}
+          className="block h-2.5 bg-white/80"
+          style={{ width: `${w}px` }}
+        />
+      ))}
+    </div>
+  );
+}
+
+interface ArtoraProjectItem {
+  id: string;
+  title: string;
+  description: string;
+  tags: string[];
+  image: string;
+  alt: string;
+  aspectClass: string;
+}
+
+const ARTORA_WORK_LEFT: ArtoraProjectItem[] = [
+  {
+    id: "sonnet-poster",
+    title: "Sonnet Poster",
+    description:
+      "A visual exploration of form, tone, and rhythm. Crafted as a study in minimal balance.",
+    tags: ["Branding & Identity"],
+    image:
+      "https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=1000&q=85",
+    alt: "Sonnet Poster monochrome graphic study",
+    aspectClass: "aspect-[4/4.8]",
+  },
+  {
+    id: "ecommerce-app",
+    title: "E-Commerce App",
+    description:
+      "A fluid experience that transforms complex workflows into clean flow.",
+    tags: ["UI/UX", "Development"],
+    image:
+      "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1000&q=85",
+    alt: "E-Commerce App minimal product showcase",
+    aspectClass: "aspect-square",
+  },
+];
+
+const ARTORA_WORK_RIGHT: ArtoraProjectItem[] = [
+  {
+    id: "earbuds-app",
+    title: "Earbuds Device App",
+    description:
+      "Minimalist app interface designed for clarity, confidence and seamless control.",
+    tags: ["UI/UX", "Product Design"],
+    image:
+      "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1000&q=85",
+    alt: "Earbuds Device App dark mobile interface",
+    aspectClass: "aspect-[1.42/1]",
+  },
+  {
+    id: "fibespace-branding",
+    title: "Fibespace Branding",
+    description:
+      "Minimalist packaging design rooted in simplicity. Clean monochrome and subtle rhythm shape.",
+    tags: ["Branding & Identity"],
+    image:
+      "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=1000&q=85",
+    alt: "Fibespace Branding monochrome print stack",
+    aspectClass: "aspect-square",
+  },
+  {
+    id: "kinetica-logo",
+    title: "Kinetica Logo",
+    description: "A modern brand identity inspired by analog precision.",
+    tags: ["Branding & Identity"],
+    image:
+      "https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=1000&q=85",
+    alt: "Kinetica Logo analog hardware detail",
+    aspectClass: "aspect-[1.42/1]",
+  },
+];
+
+function ArtoraProjectCard({
+  project,
+  onInquire,
+  className,
+}: {
+  project: ArtoraProjectItem;
+  onInquire: () => void;
+  className?: string;
+}) {
+  return (
+    <article className={cn("w-full", className)}>
+      <div className="flex items-stretch gap-2.5">
+        {/* Image Frame */}
+        <div
+          className={cn(
+            "relative w-full overflow-hidden border border-white/10 bg-[#141416]",
+            project.aspectClass,
+          )}
+        >
+          <img
+            src={project.image}
+            alt={project.alt}
+            className="h-full w-full object-cover grayscale contrast-115"
+          />
+        </div>
+
+        {/* Right Barcode + 20-25° / 2025 Stamps */}
+        <div className="hidden shrink-0 flex-col items-center justify-between py-0.5 @sm:flex">
+          <div className="flex flex-col items-center gap-2">
+            <VerticalBarcode light />
+            <span className="[writing-mode:vertical-rl] font-mono text-[8px] tracking-[0.08em] text-white/55">
+              20-25°
+            </span>
+          </div>
+          <span className="[writing-mode:vertical-rl] font-mono text-[8px] tracking-[0.08em] text-white/45">
+            2025
+          </span>
+        </div>
+      </div>
+
+      {/* Project Title & Copy */}
+      <h3
+        className={cn(
+          "mt-2.5 text-[15px] font-medium tracking-[-0.025em] text-white @md:text-[13px] @3xl:text-[14.5px] @4xl:mt-3.5 @4xl:text-[18px]",
+          plusJakartaSans.className,
+        )}
+      >
+        {project.title}
+      </h3>
+      <p className="mt-1 max-w-[320px] text-[11px] leading-[1.52] text-white/55 @md:text-[9.5px] @3xl:text-[10px] @4xl:mt-1.5 @4xl:text-[11.5px] @4xl:leading-[1.55]">
+        {project.description}
+      </p>
+
+      {/* Tags + Action Arrow */}
+      <div className="mt-2.5 flex flex-wrap items-center gap-1.5 @4xl:mt-3.5 @4xl:gap-2">
+        {project.tags.map((tag) => (
+          <span
+            key={tag}
+            className="rounded-full border border-white/12 bg-white/[0.06] px-2.5 py-0.5 text-[9px] font-medium text-white/75 @md:px-2 @md:text-[8.5px] @4xl:px-3 @4xl:py-1 @4xl:text-[9.5px]"
+          >
+            {tag}
+          </span>
+        ))}
+        <button
+          type="button"
+          onClick={onInquire}
+          aria-label={`View ${project.title} details`}
+          className="inline-flex size-5 cursor-pointer items-center justify-center rounded-full border border-white/12 bg-white/[0.06] text-white/80 transition-colors hover:border-primary hover:bg-primary hover:text-white @4xl:size-6"
+        >
+          <ArrowUpRight className="size-2.5 @4xl:size-3" strokeWidth={1.7} />
+        </button>
+      </div>
+    </article>
   );
 }
 
@@ -340,7 +517,7 @@ function ArtoraLandingPreview({
 
       {/* Header */}
       <header className="relative z-30 border-b border-white/10">
-        <div className="mx-auto flex h-12 w-full items-center justify-between px-4 @md:h-14 @md:px-8">
+        <div className="mx-auto flex h-12 w-full max-w-[1440px] items-center justify-between px-4 @md:h-14 @md:px-8">
           {/* Left: Hamburger */}
           <button
             type="button"
@@ -400,7 +577,7 @@ function ArtoraLandingPreview({
               transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
               className="overflow-hidden border-t border-white/10 bg-[#08080a]/95 backdrop-blur-md"
             >
-              <div className="grid grid-cols-1 gap-2.5 px-4 py-3.5 @xs:grid-cols-2 @md:grid-cols-4 @md:gap-3 @md:px-8 @md:py-4">
+              <div className="mx-auto grid w-full max-w-[1440px] grid-cols-1 gap-2.5 px-4 py-3.5 @xs:grid-cols-2 @md:grid-cols-4 @md:gap-3 @md:px-8 @md:py-4">
                 {ARTORA_MENU_LINKS.map((item) => (
                   <a
                     key={item.label}
@@ -423,7 +600,7 @@ function ArtoraLandingPreview({
       {/* Hero Section */}
       <section id="artora-hero" className="relative z-10">
         {/* Upper Hero Grid */}
-        <div className="px-4 pt-6 pb-5 @md:px-8 @md:pt-9 @md:pb-7 @2xl:pt-12 @2xl:pb-8">
+        <div className="mx-auto w-full max-w-[1440px] px-4 pt-6 pb-5 @md:px-8 @md:pt-9 @md:pb-7 @2xl:pt-12 @2xl:pb-8">
           <div className="grid grid-cols-1 gap-6 @lg:grid-cols-12 @lg:gap-6 @2xl:gap-10">
             {/* Left Column: Monochrome Studio Thumbnail + Metadata */}
             <motion.div
@@ -531,7 +708,7 @@ function ArtoraLandingPreview({
         {/* Lower Hero Grid: Philosophy + 3-Card Showcase */}
         <div
           id="artora-showcase"
-          className="px-4 pt-5 pb-6 @md:px-8 @md:pt-7 @md:pb-9 @2xl:pt-8 @2xl:pb-12"
+          className="mx-auto w-full max-w-[1440px] px-4 pt-5 pb-6 @md:px-8 @md:pt-7 @md:pb-9 @2xl:pt-8 @2xl:pb-12"
         >
           <div className="grid grid-cols-1 gap-6 @lg:grid-cols-12 @lg:items-end @lg:gap-6 @2xl:gap-10">
             {/* Left Column: Globe Icon + Editorial Statement */}
@@ -614,7 +791,7 @@ function ArtoraLandingPreview({
         </div>
 
         {/* Sub-Hero Meta Row */}
-        <div className="flex items-center justify-between px-4 pb-2.5 text-[9px] font-medium tracking-[0.06em] text-white/50 uppercase @md:px-8">
+        <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between px-4 pb-2.5 text-[9px] font-medium tracking-[0.06em] text-white/50 uppercase @md:px-8">
           <span>150+ COMPANY TRUST US</span>
           <a
             href="#artora-brands"
@@ -692,6 +869,7 @@ function ArtoraLandingPreview({
         id="artora-story"
         className="relative z-10 bg-white px-4 pt-2 pb-12 text-[#111113] @md:px-8 @md:pt-3 @md:pb-16 @4xl:pt-4 @4xl:pb-20"
       >
+        <div className="mx-auto w-full max-w-[1440px]">
         {/* Upper Row: [01] Label + Prev Arrow | Hanging-Indent Two-Tone Statement + Next Arrow */}
         <div className="grid grid-cols-1 gap-4 @lg:grid-cols-12 @lg:gap-6 @2xl:gap-10">
           {/* Left Meta Column */}
@@ -814,6 +992,7 @@ function ArtoraLandingPreview({
             </div>
           </div>
         </div>
+        </div>
       </section>
 
       {/* Our Services Section */}
@@ -821,7 +1000,7 @@ function ArtoraLandingPreview({
         id="artora-services"
         className="relative z-10 bg-white pt-6 text-[#111113] @md:pt-10 @4xl:pt-12"
       >
-        <div className="px-4 @md:px-8">
+        <div className="mx-auto w-full max-w-[1440px] px-4 @md:px-8">
           {/* Top Header Row */}
           <div className="flex flex-col justify-between gap-4 @md:flex-row @md:items-start">
             <span className="text-[9px] font-medium tracking-[0.06em] text-[#111113]/75 uppercase @sm:text-[10px]">
@@ -945,6 +1124,118 @@ function ArtoraLandingPreview({
           style={{
             background:
               "linear-gradient(180deg, #ffffff 0%, #f1f1f3 55%, #dcdce0 100%)",
+          }}
+        />
+      </section>
+
+      {/* Selected Work Section (Dark Asymmetric Showcase) */}
+      <section
+        id="artora-work"
+        className="relative z-10 overflow-hidden bg-[#070708] text-white"
+      >
+        {/* Top Mist Gradient Overlay (wraps top header row just like reference) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-44 @md:h-56"
+          style={{
+            background:
+              "linear-gradient(180deg, #dcdce0 0%, #8f8f96 22%, #2b2b30 52%, #070708 100%)",
+          }}
+        />
+
+        <div className="relative z-10 mx-auto w-full max-w-[1440px] px-4 pt-8 pb-14 @md:px-8 @md:pt-12 @md:pb-20 @4xl:pt-14 @4xl:pb-24">
+          {/* Row 1: [03] BEST PORTFOLIO (Left) & 20-25° + Barcode (Right) */}
+          <div className="flex items-center justify-between">
+            <span className="text-[9px] font-medium tracking-[0.06em] text-white/85 uppercase @sm:text-[10px]">
+              [03]&nbsp;&nbsp;BEST PORTFOLIO
+            </span>
+            <div className="flex items-center gap-2 @4xl:gap-2.5">
+              <span className="font-mono text-[8px] tracking-[0.08em] text-white/80">
+                20-25°
+              </span>
+              <HorizontalBarcode />
+            </div>
+          </div>
+
+          {/* Row 2: Headline + Statement & SEE MORE */}
+          <div className="mt-5 grid grid-cols-1 gap-5 @md:mt-6 @md:grid-cols-12 @md:items-start @md:gap-6">
+            <div className="@md:col-span-6 @md:col-start-1">
+              <h2
+                className={cn(
+                  "text-[1.5rem] font-medium tracking-[-0.038em] leading-[1.08] text-white @sm:text-[1.75rem] @md:text-right @md:text-[1.4rem] @3xl:text-[1.75rem] @4xl:text-[clamp(1.75rem,3cqi,2.85rem)]",
+                  plusJakartaSans.className,
+                )}
+              >
+                Our Work Doesn&apos;t Fade
+                <br />
+                It Stays With You.
+              </h2>
+            </div>
+
+            <div className="@md:col-span-4 @md:col-start-8 @md:pt-1">
+              <div className="max-w-[260px] @md:max-w-[220px]">
+                <p className="text-[11px] leading-[1.52] text-white/65 @md:text-[9.5px] @3xl:text-[10px] @4xl:text-[11px]">
+                  Every project is more than visuals, it&apos;s a story shaped
+                  into form.
+                </p>
+                <a
+                  href="#artora-hero"
+                  className="group mt-3 inline-flex items-center gap-2 text-[10px] font-semibold tracking-[0.06em] text-white uppercase transition-colors hover:text-primary @md:mt-3.5 @md:text-[9px] @4xl:text-[10px]"
+                >
+                  <CornerDownRight
+                    className="size-3 text-primary transition-transform duration-200 group-hover:translate-x-0.5"
+                    strokeWidth={1.8}
+                  />
+                  <span>SEE MORE</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* Staggered Asymmetric Portfolio Grid (scaled proportionally on md/tablet to match large desktop) */}
+          <div className="mt-10 grid grid-cols-1 gap-10 @md:mt-12 @md:grid-cols-12 @md:items-start @md:gap-6 @4xl:mt-16 @4xl:gap-10">
+            {/* Left Column (Sonnet Poster spans down to ~50% of Fibespace; E-Commerce starts near bottom of Fibespace image) */}
+            <div className="flex flex-col gap-10 @md:col-span-6 @md:gap-[140px] @3xl:gap-[178px] @4xl:gap-[238px]">
+              <ArtoraProjectCard
+                project={ARTORA_WORK_LEFT[0]}
+                onInquire={() => setContactOpen(true)}
+                className="@md:w-[84%] @4xl:w-[84%]"
+              />
+              <ArtoraProjectCard
+                project={ARTORA_WORK_LEFT[1]}
+                onInquire={() => setContactOpen(true)}
+                className="@md:ml-[12%] @md:w-[66%] @3xl:ml-[14%] @4xl:ml-[16%] @4xl:w-[62%]"
+              />
+            </div>
+
+            {/* Right Column (Earbuds App + Fibespace Branding + Kinetica Logo with equal vertical gaps) */}
+            <div className="flex flex-col gap-10 @md:col-span-6 @md:mt-5 @md:gap-[65px] @3xl:mt-6 @3xl:gap-[82px] @4xl:mt-8 @4xl:gap-[117px]">
+              <ArtoraProjectCard
+                project={ARTORA_WORK_RIGHT[0]}
+                onInquire={() => setContactOpen(true)}
+                className="@md:ml-auto @md:w-[86%] @4xl:w-[84%]"
+              />
+              <ArtoraProjectCard
+                project={ARTORA_WORK_RIGHT[1]}
+                onInquire={() => setContactOpen(true)}
+                className="@md:mr-auto @md:w-[64%] @4xl:w-[60%]"
+              />
+              <ArtoraProjectCard
+                project={ARTORA_WORK_RIGHT[2]}
+                onInquire={() => setContactOpen(true)}
+                className="@md:ml-auto @md:w-[84%] @4xl:w-[82%]"
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Dark-to-White Mist Fade */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none h-16 w-full @md:h-24"
+          style={{
+            background:
+              "linear-gradient(180deg, #070708 0%, #2b2b2f 35%, #8d8d93 68%, #efeff1 92%, #ffffff 100%)",
           }}
         />
       </section>
