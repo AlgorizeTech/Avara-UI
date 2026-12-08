@@ -684,6 +684,16 @@ function ArtoraLandingPreview({
     once: true,
     amount: 0.1,
   });
+  const pricingHeaderRef = useRef<HTMLDivElement>(null);
+  const pricingHeaderInView = useInView(pricingHeaderRef, {
+    once: true,
+    amount: 0.2,
+  });
+  const pricingCardsRef = useRef<HTMLDivElement>(null);
+  const pricingCardsInView = useInView(pricingCardsRef, {
+    once: true,
+    amount: 0.15,
+  });
   const prefersReducedMotion = Boolean(useReducedMotion());
 
   const currentService = ARTORA_SERVICES[activeServiceIdx];
@@ -1628,14 +1638,32 @@ function ArtoraLandingPreview({
           className="mx-auto w-full max-w-[1440px] px-4 pt-10 pb-16 @md:px-8 @md:pt-14 @md:pb-20 @4xl:pt-16 @4xl:pb-24"
         >
           {/* Upper Header Grid */}
-          <div className="grid grid-cols-1 gap-8 @lg:grid-cols-12 @lg:items-start @lg:gap-6">
+          <div
+            ref={pricingHeaderRef}
+            className="grid grid-cols-1 gap-8 @lg:grid-cols-12 @lg:items-start @lg:gap-6"
+          >
             {/* Left Column: [06] PRICING PLAN + Avatar Proof */}
             <div className="flex flex-col justify-between gap-6 @lg:col-span-4 @lg:gap-12">
               <span className="text-[9px] font-medium tracking-[0.06em] text-[#111113]/75 uppercase @sm:text-[10px]">
                 [06]&nbsp;&nbsp;PRICING PLAN
               </span>
 
-              <div>
+              <motion.div
+                initial={
+                  prefersReducedMotion ? false : { opacity: 0, scale: 0.78 }
+                }
+                animate={
+                  prefersReducedMotion || pricingHeaderInView
+                    ? { opacity: 1, scale: 1 }
+                    : { opacity: 0, scale: 0.78 }
+                }
+                transition={{
+                  duration: 0.65,
+                  delay: 0.5,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="w-fit origin-center"
+              >
                 <div className="flex items-center gap-2.5">
                   <div className="flex -space-x-2">
                     {ARTORA_AVATARS.map((avatar) => (
@@ -1663,7 +1691,7 @@ function ArtoraLandingPreview({
                   <br />
                   your story deserves to be next.
                 </p>
-              </div>
+              </motion.div>
             </div>
 
             {/* Right Column: Headline + Billing Toggle */}
@@ -1674,80 +1702,117 @@ function ArtoraLandingPreview({
                   plusJakartaSans.className,
                 )}
               >
-                Design, Scaled to Your Needs,
-                <br />
-                Instantly Ready When You Are.
+                <span className="block">Design, Scaled to Your Needs,</span>
+                <span className="block overflow-hidden">
+                  <motion.span
+                    className="block"
+                    initial={
+                      prefersReducedMotion ? false : { y: "100%", opacity: 0 }
+                    }
+                    animate={
+                      prefersReducedMotion || pricingHeaderInView
+                        ? { y: "0%", opacity: 1 }
+                        : { y: "100%", opacity: 0 }
+                    }
+                    transition={{
+                      duration: 0.6,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                  >
+                    Instantly Ready When You Are.
+                  </motion.span>
+                </span>
               </h2>
 
-              <p className="mt-3 text-[11px] text-[#6e6e73] @sm:text-[12px]">
-                Choose a one-time project or an ongoing subscription.
-              </p>
+              <motion.div
+                initial={
+                  prefersReducedMotion ? false : { opacity: 0, scale: 0.78 }
+                }
+                animate={
+                  prefersReducedMotion || pricingHeaderInView
+                    ? { opacity: 1, scale: 1 }
+                    : { opacity: 0, scale: 0.78 }
+                }
+                transition={{
+                  duration: 0.65,
+                  delay: 0.58,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="w-fit origin-center"
+              >
+                <p className="mt-3 text-[11px] text-[#6e6e73] @sm:text-[12px]">
+                  Choose a one-time project or an ongoing subscription.
+                </p>
 
-              {/* Monthly / Yearly Toggle */}
-              <div className="mt-5 flex flex-wrap items-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => setBillingCycle("monthly")}
-                  className={cn(
-                    "cursor-pointer text-[11px] transition-colors",
-                    billingCycle === "monthly"
-                      ? "font-semibold text-[#111113]"
-                      : "font-medium text-[#6e6e73] hover:text-[#111113]",
-                  )}
-                >
-                  Monthly
-                </button>
-
-                <button
-                  type="button"
-                  role="switch"
-                  aria-checked={billingCycle === "yearly"}
-                  aria-label="Toggle annual billing"
-                  onClick={() =>
-                    setBillingCycle((prev) =>
-                      prev === "monthly" ? "yearly" : "monthly",
-                    )
-                  }
-                  className="relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full bg-primary p-1 transition-colors"
-                >
-                  <motion.span
-                    layout
-                    transition={
-                      prefersReducedMotion
-                        ? { duration: 0 }
-                        : { type: "spring", stiffness: 500, damping: 32 }
-                    }
+                {/* Monthly / Yearly Toggle */}
+                <div className="mt-5 flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setBillingCycle("monthly")}
                     className={cn(
-                      "block size-4 rounded-full bg-white shadow-sm",
-                      billingCycle === "yearly" ? "ml-auto" : "mr-auto",
+                      "cursor-pointer text-[11px] transition-colors",
+                      billingCycle === "monthly"
+                        ? "font-semibold text-[#111113]"
+                        : "font-medium text-[#6e6e73] hover:text-[#111113]",
                     )}
-                  />
-                </button>
+                  >
+                    Monthly
+                  </button>
 
-                <button
-                  type="button"
-                  onClick={() => setBillingCycle("yearly")}
-                  className={cn(
-                    "cursor-pointer text-[11px] transition-colors",
-                    billingCycle === "yearly"
-                      ? "font-semibold text-[#111113]"
-                      : "font-medium text-[#6e6e73] hover:text-[#111113]",
-                  )}
-                >
-                  Yearly
-                </button>
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={billingCycle === "yearly"}
+                    aria-label="Toggle annual billing"
+                    onClick={() =>
+                      setBillingCycle((prev) =>
+                        prev === "monthly" ? "yearly" : "monthly",
+                      )
+                    }
+                    className="relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full bg-primary p-1 transition-colors"
+                  >
+                    <motion.span
+                      layout
+                      transition={
+                        prefersReducedMotion
+                          ? { duration: 0 }
+                          : { type: "spring", stiffness: 500, damping: 32 }
+                      }
+                      className={cn(
+                        "block size-4 rounded-full bg-white shadow-sm",
+                        billingCycle === "yearly" ? "ml-auto" : "mr-auto",
+                      )}
+                    />
+                  </button>
 
-                <span className="inline-flex items-center gap-1 rounded-full bg-primary/12 px-2.5 py-1 text-[9.5px] font-medium text-primary">
-                  <Tag className="size-2.5" strokeWidth={2} />
-                  <span>Save 20%</span>
-                </span>
-              </div>
+                  <button
+                    type="button"
+                    onClick={() => setBillingCycle("yearly")}
+                    className={cn(
+                      "cursor-pointer text-[11px] transition-colors",
+                      billingCycle === "yearly"
+                        ? "font-semibold text-[#111113]"
+                        : "font-medium text-[#6e6e73] hover:text-[#111113]",
+                    )}
+                  >
+                    Yearly
+                  </button>
+
+                  <span className="inline-flex items-center gap-1 rounded-full bg-primary/12 px-2.5 py-1 text-[9.5px] font-medium text-primary">
+                    <Tag className="size-2.5" strokeWidth={2} />
+                    <span>Save 20%</span>
+                  </span>
+                </div>
+              </motion.div>
             </div>
           </div>
 
           {/* 3-Column Pricing Cards Grid */}
-          <div className="mt-10 grid grid-cols-1 gap-4 @md:grid-cols-3 @md:gap-5 @4xl:mt-12">
-            {ARTORA_PRICING_PLANS.map((plan) => {
+          <div
+            ref={pricingCardsRef}
+            className="mt-10 grid grid-cols-1 gap-4 @md:grid-cols-3 @md:gap-5 @4xl:mt-12"
+          >
+            {ARTORA_PRICING_PLANS.map((plan, idx) => {
               const isDark = plan.featured;
               const targetAmount =
                 billingCycle === "yearly"
@@ -1755,13 +1820,27 @@ function ArtoraLandingPreview({
                   : plan.monthlyAmount;
 
               return (
-                <div
+                <motion.div
                   key={plan.id}
+                  initial={
+                    prefersReducedMotion ? false : { y: 220, opacity: 0 }
+                  }
+                  animate={
+                    prefersReducedMotion || pricingCardsInView
+                      ? { y: 0, opacity: 1 }
+                      : { y: 220, opacity: 0 }
+                  }
+                  transition={{
+                    duration: 1.25,
+                    delay: idx * 0.28,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
+                  style={isDark ? undefined : { backgroundColor: "#F7F7F7" }}
                   className={cn(
                     "relative flex flex-col justify-between overflow-hidden p-5 @lg:p-6",
                     isDark
                       ? "bg-[#09090b] text-white shadow-xl"
-                      : "border border-[#111113]/[0.035] bg-[#F7F7F7] text-[#111113]",
+                      : "bg-[#F7F7F7] text-[#111113]",
                   )}
                 >
                   {/* Hero background image on featured PRO card */}
@@ -1794,7 +1873,7 @@ function ArtoraLandingPreview({
                             "rounded-full px-2.5 py-1 text-[9px] font-semibold tracking-[0.06em] uppercase",
                             isDark
                               ? "bg-white/10 text-white"
-                              : "border border-[#111113]/10 bg-white text-[#111113]",
+                              : "bg-[#EBEBEB] text-[#111113]",
                           )}
                         >
                           {plan.badge}
@@ -1862,7 +1941,7 @@ function ArtoraLandingPreview({
                     <div
                       className={cn(
                         "my-6 border-t",
-                        isDark ? "border-white/10" : "border-[#111113]/8",
+                        isDark ? "border-white/10" : "border-[#EBEBEB]",
                       )}
                     />
 
@@ -1917,7 +1996,7 @@ function ArtoraLandingPreview({
                     <span>{plan.ctaLabel}</span>
                     <ArrowUpRight className="size-3" strokeWidth={1.8} />
                   </button>
-                </div>
+                </motion.div>
               );
             })}
           </div>
