@@ -12,9 +12,12 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
+  Check,
   CornerDownRight,
   Globe,
   Menu,
+  Star,
+  Tag,
   X,
 } from "lucide-react";
 import {
@@ -309,7 +312,7 @@ function VerticalBarcode({ light = false }: { light?: boolean }) {
   );
 }
 
-function HorizontalBarcode() {
+function HorizontalBarcode({ dark = false }: { dark?: boolean }) {
   const bars = [
     2, 1, 3, 1, 2, 2, 1, 3, 1, 1, 2, 3, 1, 2, 1, 1, 3, 2, 1, 2, 1, 3,
   ];
@@ -321,7 +324,7 @@ function HorizontalBarcode() {
       {bars.map((w, idx) => (
         <span
           key={idx}
-          className="block h-2.5 bg-white/80"
+          className={cn("block h-2.5", dark ? "bg-[#111113]/80" : "bg-white/80")}
           style={{ width: `${w}px` }}
         />
       ))}
@@ -470,6 +473,86 @@ function MilestoneCounter({
   );
 }
 
+const ARTORA_PRICING_PLANS = [
+  {
+    id: "basic",
+    badge: "BASIC",
+    index: "// 01 - 03",
+    monthlyAmount: 990,
+    yearlyAmount: 792,
+    period: "/month",
+    description: "For teams needing ongoing creative power.",
+    features: [
+      "1 major deliverable/month",
+      "Priority email support",
+      "2 revision cycles",
+    ],
+    ctaLabel: "CHOOSE THIS PLAN",
+    featured: false,
+  },
+  {
+    id: "pro",
+    badge: "PRO",
+    popularBadge: "Most Popular",
+    index: "// 02 - 03",
+    monthlyAmount: 2400,
+    yearlyAmount: 1920,
+    period: "/month",
+    description: "For teams needing ongoing creative power.",
+    features: [
+      "2 major deliverables/month",
+      "Unlimited minor requests",
+      "Slack/Notion workspace",
+      "Weekly check-in",
+    ],
+    ctaLabel: "CHOOSE THIS PLAN",
+    featured: true,
+  },
+  {
+    id: "custom",
+    badge: "CUSTOM",
+    index: "// 03 - 03",
+    fixedTitle: "Project Based",
+    description: "For brands with unique needs.",
+    features: [
+      "Fully personalized scope",
+      "Dedicated creative direction",
+      "Multi-channel design support",
+      "Scalable to project or retainer",
+    ],
+    ctaLabel: "CONTACT US",
+    featured: false,
+  },
+];
+
+function PriceCounter({
+  amount,
+  prefersReducedMotion,
+}: {
+  amount: number;
+  prefersReducedMotion: boolean;
+}) {
+  const prevRef = useRef(amount);
+  const [display, setDisplay] = useState(amount);
+
+  useEffect(() => {
+    const start = prevRef.current;
+    prevRef.current = amount;
+    if (prefersReducedMotion || start === amount) {
+      setDisplay(amount);
+      return;
+    }
+    const controls = animate(start, amount, {
+      duration: 0.45,
+      ease: [0.22, 1, 0.36, 1],
+      onUpdate: (latest) => setDisplay(Math.round(latest)),
+    });
+    return () => controls.stop();
+  }, [amount, prefersReducedMotion]);
+
+  return <span className="tabular-nums">${display.toLocaleString("en-US")}</span>;
+}
+
 function ArtoraProjectCard({
   project,
   onInquire,
@@ -558,6 +641,9 @@ function ArtoraLandingPreview({
   const [storyIdx, setStoryIdx] = useState(0);
   const [activeServiceIdx, setActiveServiceIdx] = useState(0);
   const [testimonialIdx, setTestimonialIdx] = useState(0);
+  const [billingCycle, setBillingCycle] = useState<"monthly" | "yearly">(
+    "monthly",
+  );
   const prefersReducedMotion = Boolean(useReducedMotion());
 
   const currentService = ARTORA_SERVICES[activeServiceIdx];
@@ -1493,6 +1579,307 @@ function ArtoraLandingPreview({
                 </div>
               ))}
             </div>
+          </div>
+        </div>
+
+        {/* Pricing Plan Section */}
+        <div
+          id="artora-pricing"
+          className="mx-auto w-full max-w-[1440px] px-4 pt-10 pb-16 @md:px-8 @md:pt-14 @md:pb-20 @4xl:pt-16 @4xl:pb-24"
+        >
+          {/* Upper Header Grid */}
+          <div className="grid grid-cols-1 gap-8 @lg:grid-cols-12 @lg:items-start @lg:gap-6">
+            {/* Left Column: [06] PRICING PLAN + Avatar Proof */}
+            <div className="flex flex-col justify-between gap-6 @lg:col-span-4 @lg:gap-12">
+              <span className="text-[9px] font-medium tracking-[0.06em] text-[#111113]/75 uppercase @sm:text-[10px]">
+                [06]&nbsp;&nbsp;PRICING PLAN
+              </span>
+
+              <div>
+                <div className="flex items-center gap-2.5">
+                  <div className="flex -space-x-2">
+                    {ARTORA_AVATARS.map((avatar) => (
+                      <div
+                        key={avatar.name}
+                        className="size-6 overflow-hidden rounded-full border border-white bg-neutral-200 ring-1 ring-black/10"
+                      >
+                        <img
+                          src={avatar.src}
+                          alt={avatar.alt}
+                          className="h-full w-full object-cover"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                  <div className="inline-flex items-center gap-1 text-[10px] font-semibold text-[#111113]">
+                    <Star className="size-3 fill-primary text-primary" />
+                    <span>
+                      4.9<span className="font-normal text-[#6e6e73]">/5</span>
+                    </span>
+                  </div>
+                </div>
+                <p className="mt-2.5 text-[10.5px] leading-[1.5] text-[#6e6e73]">
+                  Trusted by teams worldwide
+                  <br />
+                  your story deserves to be next.
+                </p>
+              </div>
+            </div>
+
+            {/* Right Column: Headline + Billing Toggle */}
+            <div className="@lg:col-span-8">
+              <h2
+                className={cn(
+                  "text-[1.45rem] font-medium tracking-[-0.038em] leading-[1.09] text-[#111113] @sm:text-[1.75rem] @md:text-[1.95rem] @lg:text-[clamp(1.6rem,2.85cqi,2.75rem)]",
+                  plusJakartaSans.className,
+                )}
+              >
+                Design, Scaled to Your Needs,
+                <br />
+                Instantly Ready When You Are.
+              </h2>
+
+              <p className="mt-3 text-[11px] text-[#6e6e73] @sm:text-[12px]">
+                Choose a one-time project or an ongoing subscription.
+              </p>
+
+              {/* Monthly / Yearly Toggle */}
+              <div className="mt-5 flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => setBillingCycle("monthly")}
+                  className={cn(
+                    "cursor-pointer text-[11px] transition-colors",
+                    billingCycle === "monthly"
+                      ? "font-semibold text-[#111113]"
+                      : "font-medium text-[#6e6e73] hover:text-[#111113]",
+                  )}
+                >
+                  Monthly
+                </button>
+
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={billingCycle === "yearly"}
+                  aria-label="Toggle annual billing"
+                  onClick={() =>
+                    setBillingCycle((prev) =>
+                      prev === "monthly" ? "yearly" : "monthly",
+                    )
+                  }
+                  className="relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full bg-primary p-1 transition-colors"
+                >
+                  <motion.span
+                    layout
+                    transition={
+                      prefersReducedMotion
+                        ? { duration: 0 }
+                        : { type: "spring", stiffness: 500, damping: 32 }
+                    }
+                    className={cn(
+                      "block size-4 rounded-full bg-white shadow-sm",
+                      billingCycle === "yearly" ? "ml-auto" : "mr-auto",
+                    )}
+                  />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setBillingCycle("yearly")}
+                  className={cn(
+                    "cursor-pointer text-[11px] transition-colors",
+                    billingCycle === "yearly"
+                      ? "font-semibold text-[#111113]"
+                      : "font-medium text-[#6e6e73] hover:text-[#111113]",
+                  )}
+                >
+                  Yearly
+                </button>
+
+                <span className="inline-flex items-center gap-1 rounded-full bg-primary/12 px-2.5 py-1 text-[9.5px] font-medium text-primary">
+                  <Tag className="size-2.5" strokeWidth={2} />
+                  <span>Save 20%</span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* 3-Column Pricing Cards Grid */}
+          <div className="mt-10 grid grid-cols-1 gap-4 @md:grid-cols-3 @md:gap-5 @4xl:mt-12">
+            {ARTORA_PRICING_PLANS.map((plan) => {
+              const isDark = plan.featured;
+              const targetAmount =
+                billingCycle === "yearly"
+                  ? plan.yearlyAmount
+                  : plan.monthlyAmount;
+
+              return (
+                <div
+                  key={plan.id}
+                  className={cn(
+                    "relative flex flex-col justify-between overflow-hidden p-5 @lg:p-6",
+                    isDark
+                      ? "bg-[#09090b] text-white shadow-xl"
+                      : "border border-[#111113]/[0.035] bg-[#F7F7F7] text-[#111113]",
+                  )}
+                >
+                  {/* Hero background image on featured PRO card */}
+                  {isDark && (
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 overflow-hidden"
+                    >
+                      <img
+                        src={ARTORA_IMAGES.heroBg}
+                        alt=""
+                        className="h-full w-full object-cover object-center opacity-50"
+                      />
+                      <div
+                        className="absolute inset-0"
+                        style={{
+                          background:
+                            "linear-gradient(180deg, rgba(9,9,11,0.72) 0%, rgba(9,9,11,0.35) 55%, rgba(9,9,11,0.55) 100%)",
+                        }}
+                      />
+                    </div>
+                  )}
+
+                  <div className="relative z-10">
+                    {/* Top Row: Badge(s) + Index & Barcode */}
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <span
+                          className={cn(
+                            "rounded-full px-2.5 py-1 text-[9px] font-semibold tracking-[0.06em] uppercase",
+                            isDark
+                              ? "bg-white/10 text-white"
+                              : "border border-[#111113]/10 bg-white text-[#111113]",
+                          )}
+                        >
+                          {plan.badge}
+                        </span>
+                        {plan.popularBadge && (
+                          <span className="rounded-full border border-primary/25 bg-primary/15 px-2.5 py-1 text-[9px] font-medium text-primary">
+                            {plan.popularBadge}
+                          </span>
+                        )}
+                      </div>
+
+                      <div className="flex items-center gap-2">
+                        <span
+                          className={cn(
+                            "font-mono text-[8px] tracking-[0.06em]",
+                            isDark ? "text-white/55" : "text-[#6e6e73]",
+                          )}
+                        >
+                          {plan.index}
+                        </span>
+                        <HorizontalBarcode dark={!isDark} />
+                      </div>
+                    </div>
+
+                    {/* Price / Title */}
+                    <div className="mt-7 flex items-baseline gap-1.5">
+                      <span
+                        className={cn(
+                          "text-[1.75rem] font-medium tracking-[-0.035em] leading-none @lg:text-[2.15rem]",
+                          plusJakartaSans.className,
+                        )}
+                      >
+                        {plan.fixedTitle ? (
+                          plan.fixedTitle
+                        ) : (
+                          <PriceCounter
+                            amount={targetAmount ?? 0}
+                            prefersReducedMotion={prefersReducedMotion}
+                          />
+                        )}
+                      </span>
+                      {plan.period && (
+                        <span
+                          className={cn(
+                            "text-[10.5px]",
+                            isDark ? "text-white/55" : "text-[#6e6e73]",
+                          )}
+                        >
+                          {plan.period}
+                        </span>
+                      )}
+                    </div>
+
+                    {/* Description */}
+                    <p
+                      className={cn(
+                        "mt-2 text-[11px] leading-[1.45]",
+                        isDark ? "text-white/60" : "text-[#6e6e73]",
+                      )}
+                    >
+                      {plan.description}
+                    </p>
+
+                    {/* Divider */}
+                    <div
+                      className={cn(
+                        "my-6 border-t",
+                        isDark ? "border-white/10" : "border-[#111113]/8",
+                      )}
+                    />
+
+                    {/* What's Included */}
+                    <p
+                      className={cn(
+                        "text-[10px] font-medium",
+                        isDark ? "text-white/65" : "text-[#6e6e73]",
+                      )}
+                    >
+                      What&apos;s Included :
+                    </p>
+                    <ul className="mt-3.5 space-y-2.5">
+                      {plan.features.map((feat) => (
+                        <li
+                          key={feat}
+                          className="flex items-center gap-2.5 text-[11px]"
+                        >
+                          <span
+                            className={cn(
+                              "flex size-3.5 shrink-0 items-center justify-center rounded-full",
+                              isDark
+                                ? "bg-white text-[#09090b]"
+                                : "bg-[#111113] text-white",
+                            )}
+                          >
+                            <Check className="size-2.5" strokeWidth={2.5} />
+                          </span>
+                          <span
+                            className={
+                              isDark ? "text-white/85" : "text-[#3a3a3f]"
+                            }
+                          >
+                            {feat}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* Bottom CTA */}
+                  <button
+                    type="button"
+                    onClick={() => setContactOpen(true)}
+                    className={cn(
+                      "relative z-10 mt-8 inline-flex h-10 w-full cursor-pointer items-center justify-center gap-1.5 text-[10px] font-semibold tracking-[0.06em] uppercase transition-colors",
+                      isDark
+                        ? "bg-white text-[#09090b] hover:bg-primary hover:text-white"
+                        : "bg-[#0d0d0f] text-white hover:bg-primary",
+                    )}
+                  >
+                    <span>{plan.ctaLabel}</span>
+                    <ArrowUpRight className="size-3" strokeWidth={1.8} />
+                  </button>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
