@@ -201,6 +201,81 @@ function Crosshair({ className }: { className?: string }) {
   );
 }
 
+const ARTORA_SERVICES = [
+  {
+    id: "branding",
+    index: "01",
+    title: "Branding & Identity",
+    description:
+      "We design logos, identity systems, and brand guidelines that don't chase trends—they're built to last. every element is crafted to reflect your brand's true essence across all platforms.",
+    tags: ["Visual Identity", "Logo Systems", "Brand Guidelines"],
+    images: [
+      {
+        src: "https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=900&q=85",
+        alt: "Minimalist brand identity stationery and print",
+      },
+      {
+        src: "https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=900&q=85",
+        alt: "Clean packaging and tactile brand design",
+      },
+    ],
+  },
+  {
+    id: "uiux",
+    index: "02",
+    title: "UI/UX Design",
+    description:
+      "Intuitive interfaces and design systems engineered for clarity and conversion. We strip away friction so every interaction feels effortless and purposeful.",
+    tags: ["Design Systems", "Product UI", "Prototyping"],
+    images: [
+      {
+        src: "https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=900&q=85",
+        alt: "UI/UX wireframe and layout system",
+      },
+      {
+        src: "https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&w=900&q=85",
+        alt: "Modern digital interface design preview",
+      },
+    ],
+  },
+  {
+    id: "direction",
+    index: "03",
+    title: "Creative Direction",
+    description:
+      "Cohesive art direction spanning campaigns, editorial photography, and motion language—shaping unmistakable visual worlds for ambitious brands.",
+    tags: ["Art Direction", "Campaigns", "Visual Strategy"],
+    images: [
+      {
+        src: "https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=900&q=85",
+        alt: "Creative direction studio moodboard",
+      },
+      {
+        src: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=900&q=85",
+        alt: "Editorial composition and visual craft",
+      },
+    ],
+  },
+  {
+    id: "development",
+    index: "04",
+    title: "Development",
+    description:
+      "Production-grade web engineering with crisp motion, responsive precision, and fast static/edge performance built on modern React and Next.js.",
+    tags: ["Next.js & React", "Motion Craft", "Performance"],
+    images: [
+      {
+        src: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=85",
+        alt: "Clean frontend engineering and code architecture",
+      },
+      {
+        src: "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=900&q=85",
+        alt: "Interactive web development workspace",
+      },
+    ],
+  },
+];
+
 function VerticalBarcode() {
   const bars = [
     2, 1, 3, 1, 2, 2, 1, 3, 1, 1, 2, 3, 1, 2, 1, 1, 3, 2, 1, 2, 1, 3, 1, 2,
@@ -231,7 +306,10 @@ function ArtoraLandingPreview({
   const [hoveredAvatar, setHoveredAvatar] = useState<number | null>(null);
   const [contactOpen, setContactOpen] = useState(false);
   const [storyIdx, setStoryIdx] = useState(0);
+  const [activeServiceIdx, setActiveServiceIdx] = useState(0);
   const prefersReducedMotion = Boolean(useReducedMotion());
+
+  const currentService = ARTORA_SERVICES[activeServiceIdx];
 
   const currentStory = ARTORA_STORY_SLIDES[storyIdx];
   const handlePrevStory = () =>
@@ -691,7 +769,7 @@ function ArtoraLandingPreview({
             </p>
 
             <a
-              href="#artora-hero"
+              href="#artora-services"
               className="group mt-5 inline-flex w-fit items-center gap-2 text-[10px] font-semibold tracking-[0.06em] text-[#111113] uppercase transition-colors hover:text-primary"
             >
               <ArrowRight
@@ -736,6 +814,139 @@ function ArtoraLandingPreview({
             </div>
           </div>
         </div>
+      </section>
+
+      {/* Our Services Section */}
+      <section
+        id="artora-services"
+        className="relative z-10 bg-white pt-6 text-[#111113] @md:pt-10 @4xl:pt-12"
+      >
+        <div className="px-4 @md:px-8">
+          {/* Top Header Row */}
+          <div className="flex flex-col justify-between gap-4 @md:flex-row @md:items-start">
+            <span className="text-[9px] font-medium tracking-[0.06em] text-[#111113]/75 uppercase @sm:text-[10px]">
+              [02]&nbsp;&nbsp;OUR SERVICES
+            </span>
+            <p className="max-w-[300px] text-[11px] leading-[1.48] text-[#55555a] @md:text-right @sm:text-[11.5px]">
+              We craft brand identities and digital experiences with precision,
+              blending creativity and minimalism.
+            </p>
+          </div>
+
+          {/* Main 2-Column Services Layout */}
+          <div className="mt-8 grid grid-cols-1 gap-8 @lg:mt-10 @lg:grid-cols-12 @lg:items-start @lg:gap-8 @2xl:gap-12">
+            {/* Left Column: 4 Interactive Service Rows */}
+            <div className="divide-y divide-[#111113]/10 border-b border-[#111113]/10 @lg:col-span-5 @xl:col-span-6">
+              {ARTORA_SERVICES.map((service, idx) => {
+                const isActive = idx === activeServiceIdx;
+                return (
+                  <button
+                    key={service.id}
+                    type="button"
+                    onClick={() => setActiveServiceIdx(idx)}
+                    onMouseEnter={() => setActiveServiceIdx(idx)}
+                    className="group flex w-full cursor-pointer items-center gap-3 py-4 text-left transition-colors @md:gap-4 @md:py-5"
+                  >
+                    <ArrowRight
+                      className={cn(
+                        "size-3.5 shrink-0 transition-all duration-200",
+                        isActive
+                          ? "translate-x-0.5 text-primary"
+                          : "text-[#111113]/35 group-hover:text-[#111113]/65",
+                      )}
+                      strokeWidth={1.7}
+                    />
+                    <span
+                      className={cn(
+                        "text-[1.35rem] font-medium tracking-[-0.035em] leading-[1.1] transition-colors duration-200 @sm:text-[1.6rem] @lg:text-[clamp(1.35rem,2.5cqi,2.3rem)]",
+                        plusJakartaSans.className,
+                        isActive
+                          ? "text-[#111113]"
+                          : "text-[#8a8a90] group-hover:text-[#111113]/75",
+                      )}
+                    >
+                      {service.title}
+                      <sup
+                        className={cn(
+                          "ml-1.5 font-mono text-[9px] font-medium tracking-[0.04em] transition-colors duration-200",
+                          isActive
+                            ? "text-primary"
+                            : "text-[#8a8a90] group-hover:text-[#111113]/60",
+                        )}
+                      >
+                        [{service.index}]
+                      </sup>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Right Column: Dual Square Preview Images + Description + Tags */}
+            <div className="@lg:col-span-7 @xl:col-span-6">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={currentService.id}
+                  initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
+                  transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  {/* 2 Side-by-Side Square Images */}
+                  <div className="grid grid-cols-2 gap-3">
+                    {currentService.images.map((img, i) => (
+                      <div
+                        key={i}
+                        className="aspect-square overflow-hidden bg-neutral-100"
+                      >
+                        <img
+                          src={img.src}
+                          alt={img.alt}
+                          className="h-full w-full object-cover"
+                        />
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Description */}
+                  <p className="mt-4 text-[11px] leading-[1.58] text-[#55555a] @sm:text-[11.5px]">
+                    {currentService.description}
+                  </p>
+
+                  {/* Pill Tags + Action Arrow */}
+                  <div className="mt-4 flex flex-wrap items-center gap-2">
+                    {currentService.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-full bg-[#f4f4f6] px-3 py-1.5 text-[10px] font-medium text-[#55555a]"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                    <button
+                      type="button"
+                      onClick={() => setContactOpen(true)}
+                      aria-label={`Inquire about ${currentService.title}`}
+                      className="inline-flex size-7 cursor-pointer items-center justify-center rounded-full bg-[#f4f4f6] text-[#111113] transition-colors hover:bg-primary hover:text-white"
+                    >
+                      <ArrowUpRight className="size-3.5" strokeWidth={1.7} />
+                    </button>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </div>
+        </div>
+
+        {/* Soft Bottom Mist Fade */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none mt-10 h-14 w-full @md:mt-14 @md:h-16"
+          style={{
+            background:
+              "linear-gradient(180deg, #ffffff 0%, #f1f1f3 55%, #dcdce0 100%)",
+          }}
+        />
       </section>
 
       {/* Lightweight Interactive Collaboration Modal */}
