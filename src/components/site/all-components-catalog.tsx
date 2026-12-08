@@ -120,7 +120,7 @@ const COMPONENT_META: Record<
 	"mobile-mockup": { countText: "Device Frame", illustrationType: "mobile-mockup", titleOverride: "Mobile Mockups" },
 	modal: { countText: "Overlays & Popups", illustrationType: "modal" },
 	navigation: { countText: "Responsive Header", illustrationType: "navbar" },
-	"otp-input": { countText: "Verification Code", illustrationType: "otp-input" },
+	"otp-input": { countText: "Verification Flow", illustrationType: "otp-input" },
 	pagination: { countText: "Page Controls", illustrationType: "pagination" },
 	popover: { countText: "Context Popup", illustrationType: "popover" },
 	progress: { countText: "Loading Bars", illustrationType: "progress" },
@@ -172,7 +172,8 @@ const COMPONENT_META: Record<
 	"scroll-stack": { countText: "Stacking Cards", illustrationType: "scroll-stack" },
 	"tilted-card": { countText: "3D Parallax Tilt", illustrationType: "tilted-card" },
 	"animated-timeline": { countText: "Animated History", illustrationType: "timeline" },
-	"radial-orbital-timeline": { countText: "Orbital Interactive", illustrationType: "timeline" },
+	"radial-orbit": { countText: "Logo Orbit", illustrationType: "timeline" },
+	"radial-orbital-timeline": { countText: "Orbit roadmap", illustrationType: "timeline" },
 	"animated-typography": { countText: "Animated Text", illustrationType: "typography" },
 	"video-accordion": { countText: "Interactive Media", illustrationType: "video-accordion" },
 
@@ -878,13 +879,13 @@ function MiniatureIllustration({
 				)}
 
 				{type === "scroll-area" && (
-					<div className="w-full h-full p-1.5 rounded-lg bg-background border border-border flex justify-between my-auto relative">
-						<div className="space-y-1 text-[7px] text-foreground">
-							<div className="font-semibold text-primary">Scroll Area</div>
-							<div className="text-muted-foreground">Row item 1</div>
-							<div className="text-muted-foreground">Row item 2</div>
+					<div className="w-full h-full p-1.5 rounded-2xl bg-card shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] flex justify-between my-auto relative">
+						<div className="space-y-1 text-[7px] text-foreground w-full">
+							<div className="font-semibold">Scroll Area</div>
+							<div className="rounded-full bg-foreground/[0.06] px-1 py-0.5 text-muted-foreground">Row item 1</div>
+							<div className="px-1 py-0.5 text-muted-foreground">Row item 2</div>
 						</div>
-						<div className="w-1 h-4/5 bg-primary/60 rounded-full my-auto" />
+						<div className="w-1 h-3/5 bg-foreground/25 rounded-full my-auto" />
 					</div>
 				)}
 

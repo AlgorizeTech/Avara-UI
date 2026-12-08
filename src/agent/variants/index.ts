@@ -162,6 +162,8 @@ export const pageVariants: PageVariants[] = [
  * section 7). `check:variants` rejects a page that is here and also has a file.
  */
 export const NO_CHOICE_NEEDED: string[] = [
+  // `variant` only recolours the sliding pill (card or primary); one design (audited 2026-12-08).
+  "pagination",
   // One design (the board); the Motion build behaves identically, so it is an engine choice,
   // not a look (audited 2026-12-03).
   "kanban-board",

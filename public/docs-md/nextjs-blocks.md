@@ -12,6 +12,10 @@ built from Avara UI's own components, so installing one also installs its pieces
 
 ## All blocks
 
+**Data Display**
+
+- [Orbital Timeline](https://avaraui.com/docs-md/nextjs-radial-orbital-timeline.md): A roadmap on an orbit: logo milestones circle a central hub, with a status filter, a detail card and a list that share one selection.
+
 **Hero Sections**
 
 - [Component Wall](https://avaraui.com/docs-md/nextjs-component-wall.md): A landing hero for a component library: the copy in the middle — headline, install command, actions and a line of trust — between two walls of…

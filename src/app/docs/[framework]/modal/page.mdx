@@ -8,355 +8,109 @@ import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 
 # Shadcn Modal
 
-A controlled modal dialog (`Modal`) with pre-configured `standard`, `confirmation`, `form`, `fullscreen`, `glass`, and `liquid-glass` presets plus composable subcomponents.
+A controlled modal that grows out of the button that opened it, with `standard`, `confirmation`, `form`, `fullscreen`, `glass` and `liquid-glass` presets, and becomes a draggable bottom sheet on phones.
 
-export const usageStandard = `"use client";
-
-import { Modal } from "@/components/custom/blocks/ModalBlock";
-import { useState } from "react";
-
-export default function UpdateModal() {
-  const [isOpen, setIsOpen] = useState(false);
-
-  return (
-    <>
-      <button
-        onClick={() => setIsOpen(true)}
-        className="px-6 py-3 rounded-lg font-semibold shadow-md bg-primary hover:bg-primary/90 text-primary-foreground transition-transform active:scale-95"
-      >
-        Open Standard Modal
-      </button>
-
-      <Modal
-        isOpen={isOpen}
-        onClose={() => setIsOpen(false)}
-        variant="standard"
-        title="System Update Available"
-        badge="v2.4.0 Live"
-        description="A new software update is ready to be installed. This update includes new features, performance improvements, and critical security patches."
-        cancelText="Remind Me Later"
-        confirmText="Install Now"
-        onConfirm={() => setIsOpen(false)}
-      />
-    </>
-  );
-}`;
-
-export const usageForm = `"use client";
-
-import { Modal } from "@/components/custom/blocks/ModalBlock";
-import { SelectBlock } from "@/components/custom/blocks/SelectBlock";
-import { useState } from "react";
-
-export default function InviteModal() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [inviteRole, setInviteRole] = useState("Viewer");
-
-  return (
-    <>
-      <button
-        onClick={() => setIsOpen(true)}
-        className="px-6 py-3 rounded-lg font-semibold shadow-md bg-primary hover:bg-primary/90 text-primary-foreground transition-transform active:scale-95"
-      >
-        Open Form Modal
-      </button>
-
-      <Modal
-        isOpen={isOpen}
-        onClose={() => setIsOpen(false)}
-        variant="form"
-        title="Invite Team Member"
-        cancelText="Cancel"
-        confirmText="Send Invite"
-        onConfirm={() => setIsOpen(false)}
-      >
-        <div className="space-y-4">
-          <div className="space-y-1.5">
-            <label className="text-sm font-semibold text-foreground">
-              Email Address
-            </label>
-            <input
-              type="email"
-              placeholder="colleague@company.com"
-              className="w-full h-11 px-3 rounded-lg border bg-background/50 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 border-border transition-shadow focus:ring-primary"
-            />
-          </div>
-
-          <div className="space-y-1.5">
-            <label className="text-sm font-semibold text-foreground">
-              Role & Permissions
-            </label>
-            <SelectBlock
-              options={[
-                { label: "Viewer", value: "Viewer" },
-                { label: "Editor", value: "Editor" },
-                { label: "Administrator", value: "Administrator" },
-              ]}
-              value={inviteRole}
-              onChange={setInviteRole}
-              placeholder="Select a role"
-            />
-          </div>
-
-          <div className="space-y-1.5">
-            <label className="text-sm font-semibold text-foreground">
-              Personal Message (Optional)
-            </label>
-            <textarea
-              placeholder="Welcome to the team!"
-              rows={3}
-              className="w-full p-3 rounded-lg border bg-background/50 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 border-border transition-shadow resize-none focus:ring-primary"
-            />
-          </div>
-        </div>
-      </Modal>
-    </>
-  );
-}`;
-
-export const usageConfirmation = `"use client";
-
-import { Modal } from "@/components/custom/blocks/ModalBlock";
-import { useState } from "react";
-
-export default function ConfirmDeleteModal() {
-  const [isOpen, setIsOpen] = useState(false);
-
-  return (
-    <>
-      <button
-        onClick={() => setIsOpen(true)}
-        className="px-6 py-3 rounded-lg font-semibold shadow-md bg-primary hover:bg-primary/90 text-primary-foreground transition-transform active:scale-95"
-      >
-        Open Confirmation Modal
-      </button>
-
-      <Modal
-        isOpen={isOpen}
-        onClose={() => setIsOpen(false)}
-        variant="confirmation"
-        title="Delete permanently?"
-        description="Are you sure you want to delete this item? This action cannot be undone and all data will be lost."
-        cancelText="Cancel"
-        confirmText="Delete"
-        onConfirm={() => setIsOpen(false)}
-      />
-    </>
-  );
-}`;
-
-export const usageFullscreen = `"use client";
-
-import { Modal } from "@/components/custom/blocks/ModalBlock";
-import { useState } from "react";
-
-export default function SettingsModal() {
-  const [isOpen, setIsOpen] = useState(false);
-
-  return (
-    <>
-      <button
-        onClick={() => setIsOpen(true)}
-        className="px-6 py-3 rounded-lg font-semibold shadow-md bg-primary hover:bg-primary/90 text-primary-foreground transition-transform active:scale-95"
-      >
-        Open Fullscreen Modal
-      </button>
-
-      <Modal
-        isOpen={isOpen}
-        onClose={() => setIsOpen(false)}
-        variant="fullscreen"
-        title="Project Configuration"
-        description="Manage all global settings for your workspace."
-        deleteText="Delete Project"
-        cancelText="Discard Changes"
-        confirmText="Save Configuration"
-        onConfirm={() => setIsOpen(false)}
-        onDelete={() => setIsOpen(false)}
-      >
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 p-2">
-          <div className="space-y-6">
-            <h3 className="text-sm font-semibold uppercase tracking-widest text-muted-foreground">
-              General
-            </h3>
-            <div className="h-12 w-full bg-muted rounded-lg animate-pulse" />
-            <div className="h-24 w-full bg-muted rounded-lg animate-pulse" />
-            <div className="h-12 w-3/4 bg-muted rounded-lg animate-pulse" />
-          </div>
-          <div className="space-y-6">
-            <h3 className="text-sm font-semibold uppercase tracking-widest text-muted-foreground">
-              Security
-            </h3>
-            <div className="h-32 w-full bg-muted rounded-lg animate-pulse" />
-            <div className="h-12 w-full bg-muted rounded-lg animate-pulse" />
-          </div>
-        </div>
-      </Modal>
-    </>
-  );
-}`;
-
-export const usageGlass = `"use client";
-
-import { Modal } from "@/components/custom/blocks/ModalBlock";
-import { useState } from "react";
-
-export default function GlassModal() {
-  const [isOpen, setIsOpen] = useState(false);
-
-  return (
-    <>
-      <button
-        onClick={() => setIsOpen(true)}
-        className="px-6 py-3 rounded-lg font-semibold shadow-md bg-primary hover:bg-primary/90 text-primary-foreground transition-transform active:scale-95"
-      >
-        Open Glass Modal
-      </button>
-
-      <Modal
-        isOpen={isOpen}
-        onClose={() => setIsOpen(false)}
-        variant="glass"
-        title="System Update Available"
-        badge="v2.4.0 Live"
-        description="A new software update is ready to be installed. This update includes new features, performance improvements, and critical security patches."
-        cancelText="Remind Me Later"
-        confirmText="Install Now"
-        onConfirm={() => setIsOpen(false)}
-      />
-    </>
-  );
-}`;
-
-export const usageLiquidGlass = `"use client";
-
-import { Modal } from "@/components/custom/blocks/ModalBlock";
-import { Sparkles } from "lucide-react";
-import { useState } from "react";
-
-export default function LiquidGlassModal() {
-  const [isOpen, setIsOpen] = useState(false);
-
-  return (
-    <>
-      <button
-        onClick={() => setIsOpen(true)}
-        className="px-6 py-3 rounded-lg font-semibold shadow-md bg-primary hover:bg-primary/90 text-primary-foreground transition-transform active:scale-95"
-      >
-        Open Liquid Glass Modal
-      </button>
-
-      <Modal
-        isOpen={isOpen}
-        onClose={() => setIsOpen(false)}
-        variant="liquid-glass"
-        title="System Update Available"
-        badge="v2.4.0 Live"
-        icon={<Sparkles className="w-6 h-6 text-white drop-shadow-sm" />}
-        description="A new software update is ready to be installed. This update includes new features, performance improvements, and critical security patches."
-        cancelText="Remind Me Later"
-        confirmText="Install Now"
-        onConfirm={() => setIsOpen(false)}
-      />
-    </>
-  );
-}`;
-
-<ExampleShowcase minHeight={390} headingLevel={2}
+<ExampleShowcase
+  minHeight={560}
+  headingLevel={2}
   name="modal"
   columns={1}
   installation={<Installation name="modal" usage="below" />}
   examples={[
     {
       title: "Standard",
-      description: "Complete modal layout with title, badge, body description, and action buttons.",
+      ground: "stone",
+      description: "A release prompt with a status chip, a short change list and two buttons.",
       propNotes: [
         {
           lead: "Pass",
           prop: "variant",
           value: '"standard"',
           effect:
-            "to get the standard update & alert dialog with built-in primary and cancel action triggers.",
+            "for a title with a status chip, a description, with your content in between and the buttons below.",
         },
       ],
-      props: { layout: "standard" },
-      usage: usageStandard,
+      props: { example: "update" },
+      usage: extractCode("src/preview/demos/modal-examples/update.tsx"),
       code: extractCode("src/components/custom/blocks/ModalBlock.tsx"),
     },
     {
       title: "Form",
-      description: "Header and footer actions with custom form inputs as children.",
+      ground: "stone",
+      description: "Invite a teammate: validated email, a role picker and a note.",
       propNotes: [
         {
           lead: "Pass",
           prop: "variant",
           value: '"form"',
           effect:
-            "to automatically get header and footer action bars while passing form inputs directly as children.",
+            "to get the header and footer with your fields as children. Keep the modal open from onConfirm until the form is valid.",
         },
       ],
-      props: { layout: "form" },
-      usage: usageForm,
+      props: { example: "invite" },
+      usage: extractCode("src/preview/demos/modal-examples/invite.tsx"),
     },
     {
       title: "Confirmation",
-      description: "Compact centered delete confirmation dialog with danger badge.",
+      ground: "stone",
+      description: "Remove a person from a list. The modal grows out of the row's own button.",
       propNotes: [
         {
           lead: "Pass",
           prop: "variant",
           value: '"confirmation"',
           effect:
-            "for a centered destructive confirmation prompt with danger icon and confirm/cancel buttons.",
+            "for a centred destructive prompt with a danger icon and no X. Point triggerRef at whichever button was pressed.",
         },
       ],
-      props: { layout: "confirmation" },
-      usage: usageConfirmation,
+      props: { example: "remove" },
+      usage: extractCode("src/preview/demos/modal-examples/remove-member.tsx"),
     },
     {
       title: "Fullscreen",
-      description: "Wide layout with pinned header and multi-action responsive footer.",
+      ground: "stone",
+      description: "A wide settings sheet with two columns and a delete action on the left of the footer.",
       propNotes: [
         {
           lead: "Pass",
           prop: "variant",
           value: '"fullscreen"',
           effect:
-            "to get a wide configuration dialog with pinned header, scrollable body, and multi-action footer.",
+            "for the widest panel, with deleteText on the left of the footer.",
         },
       ],
-      props: { layout: "fullscreen" },
-      usage: usageFullscreen,
+      props: { example: "settings" },
+      usage: extractCode("src/preview/demos/modal-examples/settings.tsx"),
     },
     {
       title: "Glass",
-      description: "Translucent frosted-glass treatment with backdrop blur.",
+      description: "Frosted glass over a photo, with a storage meter that fills in once the panel lands.",
       propNotes: [
         {
           lead: "Pass",
           prop: "variant",
           value: '"glass"',
           effect:
-            "to get a translucent card with backdrop blur and glass border highlights.",
+            "for a translucent, blurred panel that lets the page show through.",
         },
       ],
-      props: { layout: "glass" },
-      usage: usageGlass,
+      props: { example: "storage" },
+      usage: extractCode("src/preview/demos/modal-examples/storage.tsx"),
     },
     {
       title: "Liquid Glass",
-      description: "Fluid glassmorphism featuring real SVG displacement mapping, multi-layer specular highlights, and fluid reflections.",
+      description: "An upgrade offer on refracted glass, with the photo bent behind the panel.",
       propNotes: [
         {
           lead: "Pass",
           prop: "variant",
           value: '"liquid-glass"',
           effect:
-            "for real liquid glass refraction using SVG displacement mapping, multi-layer specular highlights, and liquid glass buttons.",
+            "for real liquid glass refraction behind white text.",
         },
       ],
-      props: { layout: "liquid-glass" },
-      usage: usageLiquidGlass,
+      props: { example: "upgrade" },
+      usage: extractCode("src/preview/demos/modal-examples/upgrade.tsx"),
     },
   ]}
 />
@@ -365,9 +119,9 @@ export default function LiquidGlassModal() {
 
 **What it is.** `Modal` is a preset-driven modal dialog supporting `standard`, `confirmation`, `form`, `fullscreen`, `glass`, and `liquid-glass` layouts, plus a `custom` mode, alongside `ModalHeader`, `ModalBody`, and `ModalFooter` subcomponents for custom compositions.
 
-**How it is built.** It renders through a React portal with `role="dialog"` and `aria-modal="true"`, closes on `Escape`, the X button or a backdrop click, locks body scroll while open, and uses CSS enter and exit transitions. The open state is yours: `isOpen` and `onClose`. It does not trap or restore focus.
+**How it is built.** It is a preset layer over <DocLink to="dialog">Dialog</DocLink>, so it shares its motion: pass `triggerRef` and a drop of the panel leaves your button, swells into the modal and shrinks back on close; without one the panel blurs up from below. It closes on `Escape`, the X or a backdrop click, moves focus in and back to the trigger, and becomes a bottom sheet under 640 px. The open state is yours: `isOpen` and `onClose`. Icons are animated Lucide icons from `ui/animated-icons`.
 
-**When to use it.** Use `Modal` when you want ready-made layout presets (`confirmation`, `form`, `fullscreen`, `liquid-glass`). For lower-level composable dialog primitives without preset chrome, use <DocLink to="dialog">Dialog</DocLink>.
+**When to use it.** Use `Modal` when you want ready-made layout presets (`confirmation`, `form`, `fullscreen`, `liquid-glass`). For raw composable primitives with your own markup, use <DocLink to="dialog">Dialog</DocLink>.
 
 ## For AI agents
 
@@ -386,9 +140,10 @@ export default function LiquidGlassModal() {
 **Agent notes**
 
 - Named exports from `@/components/custom/blocks/ModalBlock`: `Modal`, `ModalHeader`, `ModalBody`, `ModalFooter`, plus the `ModalProps` and `ModalVariant` types. There is no trigger component; keep `isOpen` in your own state and call `setIsOpen(false)` from `onClose`.
+- Pass `triggerRef` (a ref to your own button) so the modal grows out of it. Without it the panel still opens, but with a blur-and-rise instead of the drop.
 - Pass `variant` + `title` + `description` + action labels for zero-boilerplate modals. With no `variant` and none of `title`, `description`, `confirmText` or `cancelText`, the modal is `custom` and renders only your children, so compose `ModalHeader`/`ModalBody`/`ModalFooter` yourself.
-- `confirmText` and `cancelText` buttons close the modal by default; pass `onConfirm`, `onCancel` or `onDelete` to run your own handler, and close it in that handler.
-- A non-string `title` needs `ariaLabel` (or a `ModalHeader`) to give the dialog an accessible name.
+- `confirmText`, `cancelText` and `deleteText` buttons close the modal by default. Pass `onConfirm`, `onCancel` or `onDelete` to run your own handler instead; the modal then stays open until your handler sets `isOpen` to `false`, which is how a form refuses to close on invalid input.
+- The `title` is rendered in the dialog's labelled heading, so a plain string needs nothing extra; pass `ariaLabel` only for a `custom` modal with no heading.
 
 </AgentBrief>
 
@@ -439,9 +194,7 @@ export default function LiquidGlassModal() {
           <em>required</em>
         </td>
         <td>
-          Called once the close transition has finished, whether it was started
-          by the built-in X, the <code>Escape</code> key or a backdrop click.
-          Set <code>isOpen</code> to <code>false</code> here.
+          Called when the user asks to close, by the built-in X, the <code>Escape</code> key, a backdrop click, or a button with no handler of its own. Set <code>isOpen</code> to <code>false</code> here; the exit animation then plays.
         </td>
       </tr>
       <tr>
@@ -509,7 +262,7 @@ export default function LiquidGlassModal() {
           <code>undefined</code>
         </td>
         <td>
-          Status badge or version text displayed in the header.
+          A status chip beside the title. A long title is cut with an ellipsis so the chip stays visible.
         </td>
       </tr>
       <tr>
@@ -526,7 +279,7 @@ export default function LiquidGlassModal() {
           <code>undefined</code>
         </td>
         <td>
-          Custom icon element to override the variant's default icon.
+          Replaces the warning icon of a <code>confirmation</code> modal. Other variants start with the title and show no icon.
         </td>
       </tr>
       <tr>
@@ -619,6 +372,23 @@ export default function LiquidGlassModal() {
           <code>Modal</code>
         </td>
         <td>
+          <code>triggerRef</code>
+        </td>
+        <td>
+          <code>{`React.MutableRefObject<HTMLElement | null>`}</code>
+        </td>
+        <td>
+          <code>undefined</code>
+        </td>
+        <td>
+          The button the modal grows out of and returns to. Set <code>ref.current</code> to the pressed button when several things can open the same modal.
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <code>Modal</code>
+        </td>
+        <td>
           <code>contentClassName</code>
         </td>
         <td>
@@ -628,24 +398,7 @@ export default function LiquidGlassModal() {
           <code>undefined</code>
         </td>
         <td>
-          Custom CSS classes for the modal panel. Merged with variant defaults.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>Modal</code>
-        </td>
-        <td>
-          <code>overlayClassName</code>
-        </td>
-        <td>
-          <code>string</code>
-        </td>
-        <td>
-          <code>undefined</code>
-        </td>
-        <td>
-          Custom CSS classes for the backdrop overlay.
+          Classes for the panel, merged with the variant's own. Use <code>sm:max-w-*</code> to change the width of a <code>custom</code> modal.
         </td>
       </tr>
       <tr>
@@ -662,7 +415,7 @@ export default function LiquidGlassModal() {
           <code>false</code>
         </td>
         <td>
-          Removes the top-right X button (automatically true for <code>confirmation</code> variant).
+          Removes the round X (on by default for <code>confirmation</code>).
         </td>
       </tr>
       <tr>
@@ -687,40 +440,6 @@ export default function LiquidGlassModal() {
           <code>Modal</code>
         </td>
         <td>
-          <code>primaryCloseButton</code>
-        </td>
-        <td>
-          <code>boolean</code>
-        </td>
-        <td>
-          <code>false</code>
-        </td>
-        <td>
-          Shows the X as a tinted primary chip instead of a bare icon.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>Modal</code>
-        </td>
-        <td>
-          <code>closeButtonClassName</code>
-        </td>
-        <td>
-          <code>string</code>
-        </td>
-        <td>
-          <code>undefined</code>
-        </td>
-        <td>
-          Custom CSS classes for the X button.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>Modal</code>
-        </td>
-        <td>
           <code>ariaLabel</code>
         </td>
         <td>
@@ -730,7 +449,7 @@ export default function LiquidGlassModal() {
           <code>undefined</code>
         </td>
         <td>
-          Labels the dialog directly. Use it when the title is not a string or not inside <code>ModalHeader</code>.
+          Labels a <code>custom</code> modal that has no heading.
         </td>
       </tr>
       <tr>
@@ -783,7 +502,7 @@ Use `Modal` when you want built-in layout presets (`confirmation`, `form`, `full
 
 ## How do I open and close a Modal?
 
-`Modal` is fully controlled. Keep a boolean in state, pass it as `isOpen`, and set it to `false` inside `onClose`. `onClose` fires after a 300ms exit transition, whether the user pressed the X, hit `Escape` or clicked the backdrop. Open it from any event by setting the state to `true`.
+`Modal` is fully controlled. Keep a boolean in state, pass it as `isOpen`, and set it to `false` inside `onClose`. `onClose` fires as soon as the user asks to close (the X, `Escape`, a backdrop click), and the exit animation plays once `isOpen` is `false`. Open it from any event by setting the state to `true`.
 
 ## How do I build a delete confirmation with Modal?
 
@@ -791,11 +510,15 @@ Set `variant="confirmation"` with a `title` and `description`. It shows a red ic
 
 ## Does Modal trap focus or announce itself to screen readers?
 
-Partly. The panel has `role="dialog"` and `aria-modal="true"`, named by a string `title`, `ariaLabel` or `ModalHeader`. It closes on `Escape`. It does not trap focus or return it to the trigger, so Tab can reach the page behind it. Add that yourself if you need strict keyboard containment.
+It inherits both from <DocLink to="dialog">Dialog</DocLink>. The panel has `role="dialog"` and `aria-modal="true"`, focus moves into it on open and returns to the trigger on close, `Escape` closes it, and the first element marked `data-autofocus` gets focus when you have one.
 
 ## Does the liquid-glass Modal variant load an external image?
 
-Yes. The `liquid-glass` variant uses a Cloudinary photo as the background behind its SVG displacement filter. `Modal` also renders a hidden 1px copy of that image whenever it is mounted. For a self-hosted setup, replace the URLs in `ModalBlock.tsx` with your own image. Other variants do not use it visibly.
+Yes. The `liquid-glass` variant draws a Cloudinary photo behind an SVG displacement filter inside the panel, and only while that variant is open. For a self-hosted setup, replace the `PHOTO` URL at the top of `ModalBlock.tsx`. Other variants load no image.
+
+## How does the modal grow out of my button?
+
+Hold a ref on the button, pass it as `triggerRef` and give the button a corner radius (`rounded-full` or a fixed one). On open, a drop of the panel's surface leaves that button and swells into the modal; on close it shrinks back. If several buttons can open one modal, set `triggerRef.current` to the pressed one before setting `isOpen` to `true`.
 
 <DocsJsonLd slug="modal" />
 <FaqJsonLd slug="modal" />

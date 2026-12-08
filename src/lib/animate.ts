@@ -1,6 +1,7 @@
 import {
   useCallback,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
   useSyncExternalStore,
@@ -309,6 +310,63 @@ export function useHoverPill<C extends HTMLElement = HTMLElement>() {
   };
 
   return { containerProps, pillRef, hide };
+}
+
+const ACTIVE_SLIDE =
+  "transform 700ms cubic-bezier(0.22, 1, 0.36, 1), width 700ms cubic-bezier(0.22, 1, 0.36, 1), height 700ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms ease";
+const useIsoLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
+
+/**
+ * One pill that glides to the selected item of a list, in 700 ms on the soft
+ * settle curve. Render `<span ref={pillRef} aria-hidden className="pointer-events-none absolute left-0 top-0 opacity-0 …" />`
+ * inside a `position: relative` parent (after the hover pill, so it sits on top)
+ * and mark the selected item `data-active={selected}`, with `relative z-10` on
+ * the items. The pill re-measures after every render and when the parent
+ * resizes, so a list that reshuffles or reflows keeps it on the right item.
+ */
+export function useActivePill() {
+  const pillRef = useRef<HTMLSpanElement>(null);
+  const placed = useRef(false);
+
+  const place = useCallback(() => {
+    const pill = pillRef.current;
+    const host = pill?.offsetParent as HTMLElement | null;
+    if (!pill || !host) return;
+    const item = pill.parentElement?.querySelector<HTMLElement>('[data-active="true"]');
+    if (!item) {
+      pill.style.opacity = "0";
+      placed.current = false;
+      return;
+    }
+    let x = item.offsetLeft;
+    let y = item.offsetTop;
+    if (item.offsetParent !== host) {
+      const a = item.getBoundingClientRect();
+      const b = host.getBoundingClientRect();
+      // Divide out any scale on an ancestor (a zoomed preview, a device frame).
+      const scale = host.offsetWidth ? b.width / host.offsetWidth : 1;
+      x = (a.left - b.left) / scale - host.clientLeft + host.scrollLeft;
+      y = (a.top - b.top) / scale - host.clientTop + host.scrollTop;
+    }
+    pill.style.transition = placed.current && !prefersReducedMotion() ? ACTIVE_SLIDE : "none";
+    pill.style.transform = `translate(${x}px, ${y}px)`;
+    pill.style.width = `${item.offsetWidth}px`;
+    pill.style.height = `${item.offsetHeight}px`;
+    pill.style.opacity = "1";
+    placed.current = true;
+  }, []);
+
+  useIsoLayoutEffect(place);
+
+  useEffect(() => {
+    const host = pillRef.current?.parentElement;
+    if (!host || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(place);
+    observer.observe(host);
+    return () => observer.disconnect();
+  }, [place]);
+
+  return pillRef;
 }
 
 /** The closest ancestor that scrolls vertically, or null when the page itself scrolls. */

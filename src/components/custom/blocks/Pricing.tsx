@@ -351,10 +351,9 @@ export function PricingCards({
               if (id) setActiveTab(id);
             }}
             aria-label="Billing period"
-            className="rounded-lg"
           >
             {data.tabs.map((tab) => (
-              <ToggleGroupItem key={tab.id} value={tab.id} className="font-semibold rounded-md">
+              <ToggleGroupItem key={tab.id} value={tab.id} className="font-semibold">
                 {tab.label}
               </ToggleGroupItem>
             ))}

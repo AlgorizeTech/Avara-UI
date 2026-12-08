@@ -1,540 +1,494 @@
 "use client";
 
-import {
-  Step,
-  Stepper,
-  StepperContent,
-} from "@/components/custom/blocks/StepperBlock";
-import { SelectBlock } from "@/components/custom/blocks/SelectBlock";
+import { Stepper, StepperContent, type Step } from "@/components/custom/blocks/StepperBlock";
+import { ArrowLeftIcon, ArrowRightIcon, CheckIcon } from "@/components/custom/ui/animated-icons";
+import { BrandMark } from "@/components/custom/ui/brand-marks";
 import { cn } from "@/lib/utils";
-import {
-  AlertCircle,
-  Building2,
-  Check,
-  CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
-  Loader2,
-  Lock,
-  Mail,
-  RefreshCw,
-  ShieldCheck,
-  User,
-  XCircle,
-} from "lucide-react";
 import { useState } from "react";
 
-const getThemeColorHex = (c: string) => {
-  if (!c || c === "primary" || c === "default") return "var(--primary)";
-  if (c.startsWith("#") || c.startsWith("var(") || c.startsWith("rgb") || c.startsWith("hsl")) return c;
-  const map: Record<string, string> = {
-    indigo: "#6366f1",
-    rose: "#f43f5e",
-    emerald: "#10b981",
-    lavender: "#9b8afb",
-  };
-  return map[c] || "var(--primary)";
-};
+type Example = "update" | "checkout" | "tracking";
 
-const PRIMARY_ROLE_OPTIONS = [
-  "Developer",
-  "Designer",
-  "Product Manager",
-  "Founder",
-].map((r) => ({ label: r, value: r }));
+const SOFT = "[transition-timing-function:cubic-bezier(0.22,1,0.36,1)]";
+const WELL = "bg-[#F7F7F6] dark:bg-background/50";
+const BTN = `inline-flex h-11 cursor-pointer items-center gap-2 rounded-full px-5 text-sm font-medium transition-[background-color,opacity,transform] duration-500 ${SOFT} active:scale-[0.98] disabled:pointer-events-none disabled:opacity-55`;
+const BTN_WELL = `${BTN} ${WELL} text-foreground hover:bg-[#EFEFED] dark:hover:bg-background/70`;
+const BTN_PRIMARY = `${BTN} bg-primary text-primary-foreground hover:opacity-90`;
 
-// Focus is a soft glow, not a hard ring: the border takes the accent and a
-// 4px halo of it at low strength spreads out and fades in with the border.
-// `--wizard-accent` is set on the demo root so the halo follows the picker.
-const FIELD_BASE =
-  "w-full h-11 bg-background border rounded-xl px-3.5 text-sm text-foreground placeholder:text-muted-foreground outline-none shadow-[0_1px_2px_rgb(0_0_0/0.04)] transition-[border-color,box-shadow] duration-200 ease-out";
-const FIELD_OK =
-  "border-input hover:border-foreground/20 focus:border-[color-mix(in_oklab,var(--wizard-accent)_65%,transparent)] focus:shadow-[0_0_0_4px_color-mix(in_oklab,var(--wizard-accent)_16%,transparent)]";
-const FIELD_ERROR =
-  "border-destructive focus:shadow-[0_0_0_4px_color-mix(in_oklab,var(--destructive)_16%,transparent)]";
-
-// Stable Input Component
-const InputField = ({ label, icon: Icon, error, ...props }: any) => (
-  <div className="flex flex-col gap-1.5 w-full">
-    <label className="text-xs font-semibold text-foreground uppercase tracking-wider">
-      {label} <span className="text-destructive">*</span>
+/** A labelled input on a well. Errors show under it and use the destructive token. */
+function Field({
+  label,
+  value,
+  onChange,
+  placeholder,
+  type = "text",
+  error,
+}: {
+  label: string;
+  value: string;
+  onChange: (next: string) => void;
+  placeholder: string;
+  type?: string;
+  error?: string;
+}) {
+  return (
+    <label data-arrive className="flex min-w-0 flex-col gap-1.5">
+      <span className="text-xs font-medium text-foreground">{label}</span>
+      <input
+        type={type}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder={placeholder}
+        aria-invalid={Boolean(error)}
+        className={cn(
+          "h-11 w-full rounded-full px-4 text-sm text-foreground outline-none placeholder:text-muted-foreground",
+          `${WELL} transition-shadow duration-500 ${SOFT} focus-visible:ring-2 focus-visible:ring-ring/30`,
+          error && "ring-2 ring-destructive/30",
+        )}
+      />
+      {error && (
+        <span role="alert" className="text-xs text-destructive">
+          {error}
+        </span>
+      )}
     </label>
-    <div className="relative flex items-center">
-      {Icon && (
-        <div className="absolute left-3.5 text-muted-foreground pointer-events-none">
-          <Icon className="w-4 h-4" />
+  );
+}
+
+/** A row of exclusive choices. */
+function Choice({ options, value, onChange }: { options: string[]; value: string; onChange: (next: string) => void }) {
+  return (
+    <div className="flex flex-wrap gap-2">
+      {options.map((option) => (
+        <button
+          key={option}
+          data-arrive
+          type="button"
+          aria-pressed={value === option}
+          onClick={() => onChange(option)}
+          className={cn(
+            `h-10 cursor-pointer rounded-full px-4 text-xs font-medium transition-[background-color,color,transform] duration-500 ${SOFT} active:scale-[0.98] sm:text-sm`,
+            "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+            value === option
+              ? "bg-primary text-primary-foreground"
+              : `${WELL} text-muted-foreground hover:bg-[#EFEFED] hover:text-foreground dark:hover:bg-background/70`,
+          )}
+        >
+          {option}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function Panel({ title, text, children }: { title: string; text: string; children?: React.ReactNode }) {
+  return (
+    <div className="px-1 pt-5 pb-1">
+      <h3 data-arrive className="text-base font-semibold text-foreground sm:text-lg">
+        {title}
+      </h3>
+      <p data-arrive className="mt-1 text-xs text-muted-foreground sm:text-sm">
+        {text}
+      </p>
+      <div className="mt-4 grid gap-3 sm:grid-cols-2">{children}</div>
+    </div>
+  );
+}
+
+/** A message from a person on the order: a rider, a packer. */
+function Note({ who, role, time, text }: { who: string; role: string; time: string; text: string }) {
+  const hue = [...who].reduce((sum, ch) => (sum * 31 + ch.charCodeAt(0)) % 360, 7);
+  return (
+    <div data-arrive className={cn("col-span-full flex items-start gap-3 rounded-[1.25rem] p-3 sm:p-4", WELL)}>
+      <span
+        aria-hidden
+        className="grid size-9 shrink-0 place-items-center rounded-full text-xs font-semibold text-white"
+        style={{ background: `oklch(0.62 0.15 ${hue})` }}
+      >
+        {who.split(" ").map((w) => w[0]).join("")}
+      </span>
+      <div className="min-w-0">
+        <p className="text-sm font-medium text-foreground">
+          {who} <span className="font-normal text-muted-foreground">· {role} · {time}</span>
+        </p>
+        <p className="mt-1 text-xs leading-relaxed text-muted-foreground sm:text-sm">{text}</p>
+      </div>
+    </div>
+  );
+}
+
+/** Label and value rows, with an optional total. */
+function Items({ rows, total }: { rows: [string, string][]; total?: string }) {
+  return (
+    <dl data-arrive className={cn("col-span-full grid gap-2 rounded-[1.25rem] p-3 text-xs sm:p-4 sm:text-sm", WELL)}>
+      {rows.map(([k, v]) => (
+        <div key={k} className="flex items-center justify-between gap-3">
+          <dt className="min-w-0 truncate text-muted-foreground">{k}</dt>
+          <dd className="shrink-0 font-medium text-foreground">{v}</dd>
+        </div>
+      ))}
+      {total && (
+        <div className="flex items-center justify-between gap-3 pt-1 font-semibold text-foreground">
+          <dt>Total</dt>
+          <dd>{total}</dd>
         </div>
       )}
-      <input
-        className={cn(FIELD_BASE, Icon && "pl-10", error ? FIELD_ERROR : FIELD_OK)}
-        {...props}
-      />
-    </div>
-    {error && (
-      <span className="flex items-center gap-1 text-xs font-semibold text-destructive mt-0.5">
-        <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" />
-        {error}
-      </span>
-    )}
-  </div>
-);
+    </dl>
+  );
+}
 
-export default function StepperDemo({
-  color: colorToken = "primary",
-  initialStep = 0,
+function Summary({ rows }: { rows: [string, string][] }) {
+  return (
+    <dl data-arrive className={cn("col-span-full grid grid-cols-2 gap-3 rounded-[1.25rem] p-4 text-xs", WELL)}>
+      {rows.map(([k, v]) => (
+        <div key={k} className="min-w-0">
+          <dt className="text-muted-foreground">{k}</dt>
+          <dd className="truncate text-sm font-medium text-foreground">{v || "Not set"}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+function Nav({
+  step,
+  last,
+  onBack,
+  onNext,
+  nextLabel,
+  busy,
 }: {
-  /** Accent token from the docs color picker, or a raw hex. */
-  color?: string;
-  /** Step the flow opens on. */
-  initialStep?: number;
+  step: number;
+  last: number;
+  onBack: () => void;
+  onNext: () => void;
+  nextLabel: string;
+  busy?: boolean;
 }) {
-  const color = getThemeColorHex(colorToken);
-  const isDefaultPrimary = colorToken === "primary" || colorToken === "default";
-  const [currentStep, setCurrentStep] = useState(initialStep);
+  return (
+    <div className="mt-2 flex items-center justify-between gap-2 px-1 pb-1">
+      <button type="button" onClick={onBack} disabled={step === 0 || busy} className={BTN_WELL}>
+        <ArrowLeftIcon className="size-4" />
+        Back
+      </button>
+      <button type="button" onClick={onNext} disabled={busy} className={BTN_PRIMARY}>
+        {busy ? "Saving…" : nextLabel}
+        {step === last ? <CheckIcon className="size-4" /> : <ArrowRightIcon className="size-4" />}
+      </button>
+    </div>
+  );
+}
 
-  // Unified Form State
-  const [formData, setFormData] = useState({
-    fullName: "",
+export default function StepperDemo({ example = "update" }: { example?: Example }) {
+  const [step, setStep] = useState(example === "tracking" ? 2 : 0);
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [busy, setBusy] = useState(false);
+  const [done, setDone] = useState(false);
+  const [f, setF] = useState({
+    name: "",
     email: "",
     company: "",
-    role: "Developer",
+    role: "Designer",
     password: "",
-    confirmPassword: "",
-    simulateError: false, // Toggle for testing error handling
+    confirm: "",
+    plan: "Pro",
+    address: "",
+    city: "",
+    card: "Visa",
+    phone: "",
+    title: "",
+    visibility: "My team",
+    site: "",
+    size: "2 to 10",
+    twofa: "Authenticator app",
+    postcode: "",
+    country: "",
+    vat: "",
+    holder: "",
+    number: "",
+    expiry: "",
+    cvc: "",
   });
+  const set = (key: keyof typeof f) => (next: string) => setF((p) => ({ ...p, [key]: next }));
 
-  // Validation & Submission State
-  const [errors, setErrors] = useState<Record<string, string>>({});
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState<
-    "idle" | "success" | "error"
-  >("idle");
-  const [errorMessage, setErrorMessage] = useState("");
-
-  const handleChange = (field: string, value: string | boolean) => {
-    setFormData((prev) => ({ ...prev, [field]: value }));
-    if (errors[field]) {
-      setErrors((prev) => ({ ...prev, [field]: "" }));
-    }
+  // Required fields per step. A blocked step says why instead of failing silently.
+  const rules: Record<Example, Record<number, [keyof typeof f, string][]>> = {
+    update: {
+      0: [["name", "Enter your name"], ["email", "Enter your email"]],
+      1: [["company", "Enter your company"]],
+      2: [["password", "Choose a password"]],
+    },
+    checkout: { 1: [["address", "Enter your address"], ["city", "Enter your city"]] },
+    tracking: {},
   };
-
-  // Step-by-Step Validation Logic
-  const validateStep = (stepIndex: number) => {
-    const newErrors: Record<string, string> = {};
-
-    if (stepIndex === 0) {
-      if (!formData.fullName.trim())
-        newErrors.fullName = "Full name is required";
-      if (!formData.email.trim()) {
-        newErrors.email = "Email address is required";
-      } else if (!/^\S+@\S+\.\S+$/.test(formData.email)) {
-        newErrors.email = "Please enter a valid email address";
-      }
-    }
-
-    if (stepIndex === 1) {
-      if (!formData.company.trim())
-        newErrors.company = "Company name is required";
-    }
-
-    if (stepIndex === 2) {
-      if (!formData.password) {
-        newErrors.password = "Password is required";
-      } else if (formData.password.length < 6) {
-        newErrors.password = "Password must be at least 6 characters";
-      }
-      if (formData.password !== formData.confirmPassword) {
-        newErrors.confirmPassword = "Passwords do not match";
-      }
-    }
-
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
-  };
-
-  const handleNext = () => {
-    if (validateStep(currentStep)) {
-      setCurrentStep((prev) => prev + 1);
-    }
-  };
-
-  const handlePrev = () => {
-    if (currentStep > 0) {
-      setSubmitStatus("idle");
-      setErrorMessage("");
-      setCurrentStep((prev) => prev - 1);
-    }
-  };
-
-  // Handle clicking step circles directly in header
-  const handleStepJump = (targetStep: number) => {
-    if (targetStep < currentStep) {
-      setSubmitStatus("idle");
-      setErrorMessage("");
-      setCurrentStep(targetStep);
-    } else if (targetStep > currentStep) {
-      // Validate all steps in between before allowing jump ahead
-      let canJump = true;
-      for (let i = currentStep; i < targetStep; i++) {
-        if (!validateStep(i)) {
-          canJump = false;
-          break;
-        }
-      }
-      if (canJump) setCurrentStep(targetStep);
-    }
-  };
-
-  // Simulated API Submission
-  const handleSubmit = async () => {
-    setIsSubmitting(true);
-    setSubmitStatus("idle");
-    setErrorMessage("");
-
-    // Simulate 1.5s network delay
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-
-    setIsSubmitting(false);
-
-    if (formData.simulateError) {
-      setSubmitStatus("error");
-      setErrorMessage(
-        "ERR_500: Database insertion failed. The email domain is restricted or timed out.",
-      );
-    } else {
-      setSubmitStatus("success");
-    }
-  };
-
-  const resetWizard = () => {
-    setFormData({
-      fullName: "",
-      email: "",
-      company: "",
-      role: "Developer",
-      password: "",
-      confirmPassword: "",
-      simulateError: false,
+  const validate = (at: number) => {
+    const next: Record<string, string> = {};
+    (rules[example][at] ?? []).forEach(([key, message]) => {
+      if (!f[key].trim()) next[key] = message;
     });
-    setErrors({});
-    setSubmitStatus("idle");
-    setErrorMessage("");
-    setCurrentStep(initialStep);
+    if (example === "update" && at === 2 && f.password && f.password !== f.confirm) next.confirm = "Passwords do not match";
+    setErrors(next);
+    return Object.keys(next).length === 0;
   };
 
-  // Define Step Content Views
-  const steps: Step[] = [
-    {
-      id: "profile",
-      title: "Profile",
-      description: "Personal details",
-      icon: User,
-      content: (
-        <div className="w-full p-6 sm:p-8 bg-card text-card-foreground rounded-2xl border border-foreground/[0.06] shadow-[0_1px_2px_rgb(0_0_0/0.04),0_8px_24px_-12px_rgb(0_0_0/0.12)] flex flex-col gap-5">
-          <div>
-            <h3 className="text-lg font-semibold text-foreground">
-              Personal Information
-            </h3>
-            <p className="text-xs text-muted-foreground">
-              Enter your contact details to begin setting up your account.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <InputField
-              label="Full Name"
-              icon={User}
-              placeholder="e.g. Alex Rivera"
-              value={formData.fullName}
-              onChange={(e: any) => handleChange("fullName", e.target.value)}
-              error={errors.fullName}
-            />
-            <InputField
-              label="Work Email"
-              icon={Mail}
-              type="email"
-              placeholder="alex@company.com"
-              value={formData.email}
-              onChange={(e: any) => handleChange("email", e.target.value)}
-              error={errors.email}
-            />
-          </div>
-        </div>
-      ),
-    },
-    {
-      id: "workspace",
-      title: "Workspace",
-      description: "Organization",
-      icon: Building2,
-      content: (
-        <div className="w-full p-6 sm:p-8 bg-card text-card-foreground rounded-2xl border border-foreground/[0.06] shadow-[0_1px_2px_rgb(0_0_0/0.04),0_8px_24px_-12px_rgb(0_0_0/0.12)] flex flex-col gap-5">
-          <div>
-            <h3 className="text-lg font-semibold text-foreground">
-              Workspace Setup
-            </h3>
-            <p className="text-xs text-muted-foreground">
-              Name your organization and select your primary role.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <InputField
-              label="Company Name"
-              icon={Building2}
-              placeholder="e.g. Acme Corp"
-              value={formData.company}
-              onChange={(e: any) => handleChange("company", e.target.value)}
-              error={errors.company}
-            />
-            <div className="flex flex-col gap-1.5 w-full">
-              <label className="text-xs font-semibold text-foreground uppercase tracking-wider">
-                Primary Role
-              </label>
-              <SelectBlock
-                options={PRIMARY_ROLE_OPTIONS}
-                value={formData.role}
-                onChange={(v) => handleChange("role", v)}
-                // Bordered like the text inputs; its open state is the same
-                // soft 4px accent ring.
-                variant="default"
-                color={isDefaultPrimary ? "primary" : color}
-                placeholder="Select your role"
-              />
+  const flows: Record<Example, Step[]> = {
+    update: [
+      {
+        id: "profile",
+        title: "Profile",
+        description: "Your details",
+        content: (
+          <Panel title="Update your information" text="This is how teammates see you across the workspace.">
+            <Field label="Full name" value={f.name} onChange={set("name")} placeholder="Alex Rivera" error={errors.name} />
+            <Field label="Work email" type="email" value={f.email} onChange={set("email")} placeholder="alex@company.com" error={errors.email} />
+            <Field label="Phone" type="tel" value={f.phone} onChange={set("phone")} placeholder="+49 30 1234 5678" />
+            <Field label="Job title" value={f.title} onChange={set("title")} placeholder="Product designer" />
+            <div className="col-span-full flex flex-col gap-1.5">
+              <span data-arrive className="text-xs font-medium text-foreground">Who can see your profile</span>
+              <Choice options={["Everyone", "My team", "Only me"]} value={f.visibility} onChange={set("visibility")} />
             </div>
-          </div>
-        </div>
-      ),
-    },
-    {
-      id: "security",
-      title: "Security",
-      description: "Credentials",
-      icon: ShieldCheck,
-      content: (
-        <div className="w-full p-6 sm:p-8 bg-card text-card-foreground rounded-2xl border border-foreground/[0.06] shadow-[0_1px_2px_rgb(0_0_0/0.04),0_8px_24px_-12px_rgb(0_0_0/0.12)] flex flex-col gap-5">
-          <div>
-            <h3 className="text-lg font-semibold text-foreground">
-              Security Credentials
-            </h3>
-            <p className="text-xs text-muted-foreground">
-              Create a secure password for your workspace access.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <InputField
-              label="Password"
-              icon={Lock}
-              type="password"
-              placeholder="Min 6 characters"
-              value={formData.password}
-              onChange={(e: any) => handleChange("password", e.target.value)}
-              error={errors.password}
+          </Panel>
+        ),
+      },
+      {
+        id: "workspace",
+        title: "Workspace",
+        description: "Company and role",
+        content: (
+          <Panel title="Workspace" text="Tell us where you work so we can tailor your dashboard.">
+            <Field label="Company" value={f.company} onChange={set("company")} placeholder="Acme Inc." error={errors.company} />
+            <Field label="Website" value={f.site} onChange={set("site")} placeholder="acme.com" />
+            <div className="col-span-full flex flex-col gap-1.5">
+              <span data-arrive className="text-xs font-medium text-foreground">Role</span>
+              <Choice options={["Designer", "Developer", "Founder", "Marketer"]} value={f.role} onChange={set("role")} />
+            </div>
+            <div className="col-span-full flex flex-col gap-1.5">
+              <span data-arrive className="text-xs font-medium text-foreground">Team size</span>
+              <Choice options={["Just me", "2 to 10", "11 to 50", "50+"]} value={f.size} onChange={set("size")} />
+            </div>
+          </Panel>
+        ),
+      },
+      {
+        id: "security",
+        title: "Security",
+        description: "Password",
+        content: (
+          <Panel title="Change your password" text="Use at least 8 characters, and avoid one you use elsewhere.">
+            <Field label="New password" type="password" value={f.password} onChange={set("password")} placeholder="••••••••" error={errors.password} />
+            <Field label="Confirm password" type="password" value={f.confirm} onChange={set("confirm")} placeholder="••••••••" error={errors.confirm} />
+            <div className="col-span-full flex flex-col gap-1.5">
+              <span data-arrive className="text-xs font-medium text-foreground">Two-step sign in</span>
+              <Choice options={["Off", "Authenticator app", "Text message"]} value={f.twofa} onChange={set("twofa")} />
+              <p data-arrive className="text-xs text-muted-foreground">We will ask for a code whenever you sign in on a new device.</p>
+            </div>
+          </Panel>
+        ),
+      },
+      {
+        id: "review",
+        title: "Review",
+        description: "Save changes",
+        content: (
+          <Panel title={done ? "Changes saved" : "Review and save"} text={done ? "Your information is up to date. We emailed you a confirmation." : "Check everything before you save."}>
+            <Summary
+              rows={[
+                ["Name", f.name],
+                ["Email", f.email],
+                ["Phone", f.phone],
+                ["Job title", f.title],
+                ["Company", f.company],
+                ["Role", f.role],
+                ["Team size", f.size],
+                ["Two-step sign in", f.twofa],
+              ]}
             />
-            <InputField
-              label="Confirm Password"
-              icon={Lock}
-              type="password"
-              placeholder="Re-type password"
-              value={formData.confirmPassword}
-              onChange={(e: any) =>
-                handleChange("confirmPassword", e.target.value)
+          </Panel>
+        ),
+      },
+    ],
+    checkout: [
+      {
+        id: "plan",
+        title: "Plan",
+        description: "Pick a plan",
+        logo: <BrandMark name="pro" className="size-5" />,
+        content: (
+          <Panel title="Choose your plan" text="Billed monthly. Change or cancel any time.">
+            <div className="col-span-full"><Choice options={["Starter", "Pro", "Team"]} value={f.plan} onChange={set("plan")} /></div>
+            <Items
+              rows={
+                f.plan === "Starter"
+                  ? [["Projects", "3"], ["Seats", "1"], ["Support", "Community"]]
+                  : f.plan === "Pro"
+                    ? [["Projects", "Unlimited"], ["Seats", "5"], ["Support", "Email, 24h"]]
+                    : [["Projects", "Unlimited"], ["Seats", "25"], ["Support", "Priority chat"]]
               }
-              error={errors.confirmPassword}
+              total={f.plan === "Starter" ? "$9 / mo" : f.plan === "Pro" ? "$29 / mo" : "$79 / mo"}
             />
-          </div>
+          </Panel>
+        ),
+      },
+      {
+        id: "billing",
+        title: "Billing",
+        description: "Address",
+        logo: <BrandMark name="bank" className="size-5" />,
+        content: (
+          <Panel title="Billing address" text="Used for your invoice and any local tax.">
+            <Field label="Address" value={f.address} onChange={set("address")} placeholder="21 Market Street" error={errors.address} />
+            <Field label="City" value={f.city} onChange={set("city")} placeholder="Berlin" error={errors.city} />
+            <Field label="Postcode" value={f.postcode} onChange={set("postcode")} placeholder="10115" />
+            <Field label="Country" value={f.country} onChange={set("country")} placeholder="Germany" />
+            <Field label="VAT number (optional)" value={f.vat} onChange={set("vat")} placeholder="DE123456789" />
+          </Panel>
+        ),
+      },
+      {
+        id: "payment",
+        title: "Payment",
+        description: "Pay by card",
+        logo: <BrandMark name="visa" className="size-6" />,
+        content: (
+          <Panel title="Payment method" text="Your card is charged after you confirm.">
+            <div className="col-span-full"><Choice options={["Visa", "Mastercard", "PayPal"]} value={f.card} onChange={set("card")} /></div>
+            <Field label="Name on card" value={f.holder} onChange={set("holder")} placeholder="Alex Rivera" />
+            <Field label="Card number" value={f.number} onChange={set("number")} placeholder="4242 4242 4242 4242" />
+            <Field label="Expiry" value={f.expiry} onChange={set("expiry")} placeholder="MM / YY" />
+            <Field label="CVC" value={f.cvc} onChange={set("cvc")} placeholder="123" />
+          </Panel>
+        ),
+      },
+      {
+        id: "confirm",
+        title: "Confirm",
+        description: "Place order",
+        logo: <BrandMark name="team" className="size-5" />,
+        content: (
+          <Panel title={done ? "Order placed" : "Confirm your order"} text={done ? "A receipt is on its way to your inbox." : "Nothing is charged until you confirm."}>
+            <Items
+              rows={[
+                [`${f.plan} plan, monthly`, f.plan === "Starter" ? "$9.00" : f.plan === "Pro" ? "$29.00" : "$79.00"],
+                ["Tax (19%)", f.plan === "Starter" ? "$1.71" : f.plan === "Pro" ? "$5.51" : "$15.01"],
+                ["Pay with", f.card],
+                ["Bill to", [f.address, f.city].filter(Boolean).join(", ") || "Not set"],
+              ]}
+              total={f.plan === "Starter" ? "$10.71" : f.plan === "Pro" ? "$34.51" : "$94.01"}
+            />
+          </Panel>
+        ),
+      },
+    ],
+    tracking: [
+      {
+        id: "placed",
+        title: "Placed",
+        description: "Mar 4, 09:12",
+        logo: <BrandMark name="starter" className="size-5" />,
+        content: (
+          <Panel title="Order #4821 placed" text="Paid with Visa ending 4242. A receipt was emailed to you.">
+            <Items rows={[["Linen overshirt, sand (M)", "$89.00"], ["Canvas tote", "$24.00"], ["Shipping", "Free"]]} total="$113.00" />
+          </Panel>
+        ),
+      },
+      {
+        id: "packed",
+        title: "Packed",
+        description: "Mar 4, 15:40",
+        logo: <BrandMark name="json" className="size-5" />,
+        content: (
+          <Panel title="Packed at the Berlin hub" text="Two items in one box, ready for pickup.">
+            <Note who="Lena K." role="Warehouse" time="Mar 4, 15:40" text="Gift wrapped the tote as you asked. The overshirt had a loose tag, so I swapped it for a fresh one." />
+          </Panel>
+        ),
+      },
+      {
+        id: "shipped",
+        title: "Shipped",
+        description: "Mar 5, 08:05",
+        logo: <BrandMark name="vite" className="size-5" />,
+        content: (
+          <Panel title="Out for delivery" text="Arriving today between 4 and 6 pm.">
+            <Note who="Marco D." role="Your rider" time="Mar 5, 08:05" text="Picked up your parcel. I will call when I am about 10 minutes away, so please keep your phone close." />
+            <Items rows={[["Courier", "Swift Parcel"], ["Tracking no.", "SP 7731 0482"], ["Stops before you", "3"]]} />
+          </Panel>
+        ),
+      },
+      {
+        id: "delivered",
+        title: "Delivered",
+        description: "Expected Mar 5",
+        logo: <BrandMark name="pro" className="size-5" />,
+        content: (
+          <Panel title="Delivered" text="Signed for by Sam at the front desk.">
+            <Note who="Marco D." role="Your rider" time="Mar 5, 16:52" text="Nobody answered the bell, so I left it with the front desk. Sam signed for it and put it behind the counter." />
+          </Panel>
+        ),
+      },
+    ],
+  };
+
+  const steps = flows[example];
+  const last = steps.length - 1;
+  const labels: Record<Example, string> = { update: "Save changes", checkout: "Place order", tracking: "Next update" };
+
+  const next = () => {
+    if (!validate(step)) return;
+    if (step < last) return setStep(step + 1);
+    if (example === "tracking") return setStep(2);
+    setBusy(true);
+    setTimeout(() => {
+      setBusy(false);
+      setDone(true);
+    }, 1100);
+  };
+
+  const body = (
+    <>
+      <StepperContent steps={steps} currentStep={step} className="min-h-[19rem]" />
+      {example === "tracking" ? (
+        <div className="mt-2 flex justify-end px-1 pb-1">
+          <button type="button" onClick={() => setStep((s) => (s + 1) % steps.length)} className={BTN_PRIMARY}>
+            {labels.tracking}
+            <ArrowRightIcon className="size-4" />
+          </button>
         </div>
-      ),
-    },
-    {
-      id: "review",
-      title: "Review",
-      description: "Confirm & Submit",
-      icon: CheckCircle2,
-      content: (
-        <div className="w-full p-6 sm:p-8 bg-card text-card-foreground rounded-2xl border border-foreground/[0.06] shadow-[0_1px_2px_rgb(0_0_0/0.04),0_8px_24px_-12px_rgb(0_0_0/0.12)] flex flex-col gap-6">
-          {submitStatus === "success" ? (
-            <div className="py-8 flex flex-col items-center justify-center text-center gap-4">
-              <div
-                className="w-16 h-16 rounded-full flex items-center justify-center mb-1 shadow-inner animate-bounce bg-primary/20 text-primary"
-              >
-                <CheckCircle2 className="w-8 h-8" />
-              </div>
-              <h3 className="text-2xl font-bold text-foreground tracking-tight">
-                Onboarding Complete!
-              </h3>
-              <p className="text-sm text-muted-foreground max-w-sm">
-                Your account for{" "}
-                <strong className="text-foreground">
-                  {formData.company}
-                </strong>{" "}
-                has been successfully configured and submitted.
-              </p>
-              <button
-                type="button"
-                onClick={resetWizard}
-                className="mt-2 flex items-center gap-2 px-6 py-2.5 rounded-xl bg-muted hover:bg-muted/80 text-foreground font-semibold text-xs uppercase tracking-wider transition-all"
-              >
-                <RefreshCw className="w-3.5 h-3.5" /> Reset Demo Wizard
-              </button>
+      ) : (
+        <Nav
+          step={step}
+          last={last}
+          busy={busy}
+          onBack={() => setStep(step - 1)}
+          onNext={next}
+          nextLabel={step === last ? (done ? "Done" : labels[example]) : "Continue"}
+        />
+      )}
+    </>
+  );
+
+  return (
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-7xl p-4 sm:p-6 md:p-8">
+        <div className="rounded-[1.75rem] bg-card p-3 ring-1 ring-[#F7F7F6] shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] dark:ring-border/60 sm:p-4">
+          {example === "tracking" ? (
+            <div className="grid gap-4 sm:grid-cols-[13rem_1fr]">
+              <Stepper steps={steps} currentStep={step} orientation="vertical" showProgress={false} />
+              <div>{body}</div>
             </div>
           ) : (
             <>
-              <div>
-                <h3 className="text-lg font-semibold text-foreground">
-                  Review Summary
-                </h3>
-                <p className="text-xs text-muted-foreground">
-                  Please verify your details before submitting the onboarding
-                  payload.
-                </p>
-              </div>
-
-              {/* Data Summary Grid */}
-              <div className="grid grid-cols-2 gap-4 bg-muted/50 p-4 rounded-xl border border-border text-xs">
-                <div>
-                  <span className="text-muted-foreground block font-semibold">
-                    Name:
-                  </span>
-                  <span className="font-semibold text-foreground text-sm">
-                    {formData.fullName || "—"}
-                  </span>
-                </div>
-                <div>
-                  <span className="text-muted-foreground block font-semibold">
-                    Email:
-                  </span>
-                  <span className="font-semibold text-foreground text-sm truncate block">
-                    {formData.email || "—"}
-                  </span>
-                </div>
-                <div>
-                  <span className="text-muted-foreground block font-semibold">
-                    Company:
-                  </span>
-                  <span className="font-semibold text-foreground text-sm">
-                    {formData.company || "—"}
-                  </span>
-                </div>
-                <div>
-                  <span className="text-muted-foreground block font-semibold">
-                    Role:
-                  </span>
-                  <span className="font-semibold text-foreground text-sm">
-                    {formData.role}
-                  </span>
-                </div>
-              </div>
-
-              {/* Error Message Banner */}
-              {submitStatus === "error" && (
-                <div className="p-4 bg-destructive/10 border border-destructive/30 rounded-xl flex items-start gap-3 text-destructive">
-                  <XCircle className="w-5 h-5 flex-shrink-0 mt-0.5" />
-                  <div className="text-xs">
-                    <strong className="font-semibold block mb-0.5">
-                      Submission Failed
-                    </strong>
-                    <span>{errorMessage}</span>
-                  </div>
-                </div>
-              )}
-
-              {/* Interactive Demo Toggle */}
-              <div className="pt-2 border-t border-border flex items-center justify-between">
-                <label className="flex items-center gap-2 cursor-pointer select-none text-xs font-semibold text-muted-foreground">
-                  <input
-                    type="checkbox"
-                    checked={formData.simulateError}
-                    onChange={(e) =>
-                      handleChange("simulateError", e.target.checked)
-                    }
-                    className="rounded border-input accent-[var(--wizard-accent)]"
-                  />
-                  Simulate Server Error on Submit
-                </label>
-                <span className="text-[10px] text-muted-foreground font-mono">
-                  DEBUG_MODE
-                </span>
-              </div>
+              {/* Going forward needs a valid step; going back never does. */}
+              <Stepper
+                key={example}
+                steps={steps}
+                currentStep={step}
+                onStepChange={(target) => {
+                  if (target < step || validate(step)) setStep(target);
+                }}
+              />
+              {body}
             </>
           )}
         </div>
-      ),
-    },
-  ];
-
-  return (
-    <div
-      className="w-full flex justify-center relative min-h-[600px]"
-      style={{ "--wizard-accent": color } as React.CSSProperties}
-    >
-      {/* Main Wizard Card Container. The shell wears a whisper of the accent
-          (relative OKLCH, like Folder's tint) so it separates from the white
-          preview surface, and the white step panels float on it. */}
-      <div className="w-full max-w-3xl flex flex-col gap-8 text-card-foreground rounded-3xl p-6 sm:p-10 relative z-10 border bg-[oklch(from_var(--wizard-accent)_0.975_calc(c*0.12)_h)] border-[oklch(from_var(--wizard-accent)_0.91_calc(c*0.2)_h)] dark:bg-[oklch(from_var(--wizard-accent)_0.21_calc(c*0.1)_h)] dark:border-foreground/10 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_20px_48px_-20px_rgb(0_0_0/0.18)]">
-        {/* 1. The GSAP Stepper Navigation (Click circles to jump if valid) */}
-        <Stepper
-          steps={steps}
-          currentStep={currentStep}
-          onStepChange={handleStepJump}
-          color={color}
-        />
-
-        {/* 2. The GSAP Animated Content Payload */}
-        <div className="min-h-[260px] flex items-center">
-          <StepperContent steps={steps} currentStep={currentStep} />
-        </div>
-
-        {/* 3. Integrated Navigation Footer */}
-        {submitStatus !== "success" && (
-          <div className="flex items-center justify-between pt-6 border-t border-border mt-2">
-            <button
-              type="button"
-              onClick={handlePrev}
-              disabled={currentStep === 0 || isSubmitting}
-              className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-foreground/10 bg-card text-foreground font-semibold text-sm shadow-[0_1px_2px_rgb(0_0_0/0.04)] disabled:opacity-40 disabled:cursor-not-allowed hover:bg-muted transition-all active:scale-95 cursor-pointer"
-            >
-              <ChevronLeft className="w-4 h-4" />
-              Back
-            </button>
-
-            {currentStep === steps.length - 1 ? (
-              <button
-                type="button"
-                onClick={handleSubmit}
-                disabled={isSubmitting}
-                className={cn(
-                  "flex items-center gap-2 px-7 py-2.5 rounded-xl text-primary-foreground font-semibold text-sm shadow-md transition-all hover:brightness-110 active:scale-95 disabled:opacity-70 cursor-pointer",
-                  isDefaultPrimary && "bg-primary"
-                )}
-                style={isDefaultPrimary ? undefined : { backgroundColor: color }}
-              >
-                {isSubmitting ? (
-                  <>
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                    <span>Submitting...</span>
-                  </>
-                ) : (
-                  <>
-                    <span>Submit Onboarding</span>
-                    <Check className="w-4 h-4 stroke-[3]" />
-                  </>
-                )}
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={handleNext}
-                className={cn(
-                  "flex items-center gap-1.5 px-6 py-2.5 rounded-xl text-primary-foreground font-semibold text-sm shadow-md transition-all hover:brightness-110 active:scale-95 cursor-pointer",
-                  isDefaultPrimary && "bg-primary"
-                )}
-                style={isDefaultPrimary ? undefined : { backgroundColor: color }}
-              >
-                <span>Next Step</span>
-                <ChevronRight className="w-4 h-4" />
-              </button>
-            )}
-          </div>
-        )}
       </div>
     </div>
   );

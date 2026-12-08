@@ -1,46 +1,129 @@
 "use client";
 
+import { arriveIn, prefersReducedMotion, useHoverPill } from "@/lib/animate";
 import { cn } from "@/lib/utils";
 import React, {
   createContext,
+  useCallback,
   useContext,
   useEffect,
+  useId,
   useLayoutEffect,
+  useMemo,
   useRef,
   useState,
+  type CSSProperties,
+  type RefObject,
 } from "react";
-import { createPortal } from "react-dom";
+
+/** Layout reads must land before paint, but useLayoutEffect warns on the server. */
+const useIsoLayoutEffect =
+  typeof window !== "undefined" ? useLayoutEffect : useEffect;
+
+// Soft settle, the house curve.
+const SETTLE = "cubic-bezier(0.22, 1, 0.36, 1)";
+
+type Side = "top" | "right" | "bottom" | "left";
+type Align = "start" | "center" | "end";
 
 // ==========================================
 // 1. CONTEXT
 // ==========================================
 interface PopoverContextType {
   open: boolean;
-  setOpen: React.Dispatch<React.SetStateAction<boolean>>;
-  /**
-   * The trigger node itself, held in state rather than a ref. A ref shared
-   * through context makes every read of this context a ref read during render;
-   * a plain node lets the content position and portal itself without one.
-   */
-  trigger: HTMLDivElement | null;
-  setTrigger: React.Dispatch<React.SetStateAction<HTMLDivElement | null>>;
+  setOpen: (next: boolean | ((prev: boolean) => boolean)) => void;
+  rootRef: RefObject<HTMLDivElement | null>;
+  triggerRef: RefObject<HTMLDivElement | null>;
+  triggerId: string;
+  contentId: string;
 }
 const PopoverContext = createContext<PopoverContextType | undefined>(undefined);
 
+function usePopoverContext(part: string) {
+  const context = useContext(PopoverContext);
+  if (!context) throw new Error(`${part} must be used within a Popover`);
+  return context;
+}
+
 // ==========================================
-// 2. ROOT COMPONENT
+// 2. ROOT
 // ==========================================
 export interface PopoverProps {
   children: React.ReactNode;
+  /** Controlled open state. Pair it with `onOpenChange`. */
+  open?: boolean;
+  /** Initial state when uncontrolled. */
+  defaultOpen?: boolean;
+  /** Fires on every change: trigger press, outside press, Escape, an item with `closeOnSelect`. */
+  onOpenChange?: (open: boolean) => void;
+  className?: string;
 }
 
-export function Popover({ children }: PopoverProps) {
-  const [open, setOpen] = useState(false);
-  const [trigger, setTrigger] = useState<HTMLDivElement | null>(null);
+/**
+ * The root is a box exactly the size of the trigger, and the panel lives inside
+ * it. Because the panel is positioned from that box by CSS, it follows the
+ * trigger through scrolling, resizing and layout changes with no scroll
+ * listeners and no document coordinates to go stale.
+ */
+export function Popover({
+  children,
+  open: openProp,
+  defaultOpen = false,
+  onOpenChange,
+  className,
+}: PopoverProps) {
+  const [inner, setInner] = useState(defaultOpen);
+  const controlled = openProp !== undefined;
+  const open = controlled ? openProp : inner;
+  const rootRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLDivElement>(null);
+  const id = useId();
+
+  const setOpen = useCallback(
+    (next: boolean | ((prev: boolean) => boolean)) => {
+      const value = typeof next === "function" ? next(open) : next;
+      if (value === open) return;
+      if (!controlled) setInner(value);
+      onOpenChange?.(value);
+    },
+    [open, controlled, onOpenChange],
+  );
+
+  // An outside press or Escape closes it. Listening on the root's own document
+  // keeps this working when the component renders inside an iframe.
+  useEffect(() => {
+    if (!open) return;
+    const doc = rootRef.current?.ownerDocument ?? document;
+    const onPress = (e: PointerEvent) => {
+      if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      triggerRef.current?.focus({ preventScroll: true });
+    };
+    doc.addEventListener("pointerdown", onPress);
+    doc.addEventListener("keydown", onKey);
+    return () => {
+      doc.removeEventListener("pointerdown", onPress);
+      doc.removeEventListener("keydown", onKey);
+    };
+  }, [open, setOpen]);
 
   return (
-    <PopoverContext.Provider value={{ open, setOpen, trigger, setTrigger }}>
-      {children}
+    <PopoverContext.Provider
+      value={{
+        open,
+        setOpen,
+        rootRef,
+        triggerRef,
+        triggerId: `${id}-trigger`,
+        contentId: `${id}-content`,
+      }}
+    >
+      <div ref={rootRef} className={cn("relative inline-flex", className)}>
+        {children}
+      </div>
     </PopoverContext.Provider>
   );
 }
@@ -56,32 +139,42 @@ export interface PopoverTriggerProps
 export function PopoverTrigger({
   children,
   className,
+  onClick,
+  onKeyDown,
+  asChild: _asChild,
   ...props
 }: PopoverTriggerProps) {
-  const context = useContext(PopoverContext);
-  if (!context) throw new Error("PopoverTrigger must be used within a Popover");
-
-  const { open, setOpen, setTrigger } = context;
-
-  const handleClick = (e: React.MouseEvent) => {
-    // Prevent event bubbling if placed inside another clickable element
-    e.stopPropagation();
-    setOpen((prev) => !prev);
-  };
-
+  void _asChild;
+  const { open, setOpen, triggerRef, triggerId, contentId } =
+    usePopoverContext("PopoverTrigger");
   return (
     <div
-      ref={setTrigger}
-      onClick={handleClick}
-      className={cn("inline-block", className)}
+      ref={triggerRef}
+      id={triggerId}
       role="button"
       tabIndex={0}
       aria-haspopup="dialog"
       aria-expanded={open}
+      aria-controls={open ? contentId : undefined}
+      data-state={open ? "open" : "closed"}
+      className={cn(
+        "inline-block cursor-pointer outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring/60",
+        className,
+      )}
+      onClick={(e) => {
+        onClick?.(e);
+        if (!e.defaultPrevented) setOpen((prev) => !prev);
+      }}
       onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") {
+        onKeyDown?.(e);
+        if (e.defaultPrevented) return;
+        if (
+          e.key === "Enter" ||
+          e.key === " " ||
+          (e.key === "ArrowDown" && !open)
+        ) {
           e.preventDefault();
-          setOpen((prev) => !prev);
+          setOpen((prev) => (e.key === "ArrowDown" ? true : !prev));
         }
       }}
       {...props}
@@ -92,49 +185,85 @@ export function PopoverTrigger({
 }
 
 // ==========================================
-// 4. CONTENT (Portal Renderer)
+// 4. CONTENT
 // ==========================================
 export interface PopoverContentProps
   extends React.HTMLAttributes<HTMLDivElement> {
-  side?: "top" | "right" | "bottom" | "left";
-  align?: "start" | "center" | "end";
+  side?: Side;
+  align?: Align;
+  /** Gap in pixels between the trigger and the panel. */
   sideOffset?: number;
   /**
-   * Flip to the opposite side and shift the panel back into view when the
-   * preferred placement would overflow the viewport. Set to false to pin the
-   * panel to `side`/`align` even when it gets cropped.
+   * Flip to the opposite side, slide back into view and cap the height when the
+   * preferred placement would overflow the screen. Set false to pin the panel.
    */
   avoidCollisions?: boolean;
-  /** Minimum gap (px) kept between the panel and the viewport edges. */
+  /** Minimum gap (px) kept between the panel and the screen edges. */
   collisionPadding?: number;
 }
 
-const OPPOSITE_SIDE = {
+const OPPOSITE: Record<Side, Side> = {
   top: "bottom",
   bottom: "top",
   left: "right",
   right: "left",
-} as const;
+};
 
-// `max` drops below `min` when the panel is larger than the viewport; pin to
-// `min` there so the panel starts at the top/left edge instead of jumping past it.
+// Where the panel starts, relative to rest. Top and bottom panels rise 8px, the
+// blur recipe's own offset; side panels slide in from the trigger's edge.
+const ENTER_FROM: Record<Side, { x: number; y: number }> = {
+  bottom: { x: 0, y: 8 },
+  top: { x: 0, y: 8 },
+  left: { x: 8, y: 0 },
+  right: { x: -8, y: 0 },
+};
+
 const clamp = (value: number, min: number, max: number) =>
   Math.max(min, Math.min(value, Math.max(min, max)));
 
-type Side = NonNullable<PopoverContentProps["side"]>;
+type Fit = { side: Side; x: number; y: number; maxHeight?: number };
 
-// Where the panel ended up, in document coordinates. `null` while unmeasured:
-// the panel is mounted invisibly, measured, then shown in the same frame.
-type Placement = { top: number; left: number; side: Side };
-
-// The entrance grows out of the trigger's edge: a panel below the button
-// scales from its own top edge and slides down a touch, and so on.
-const ENTER_FROM_SIDE: Record<Side, string> = {
-  bottom: "origin-top slide-in-from-top-2",
-  top: "origin-bottom slide-in-from-bottom-2",
-  left: "origin-right slide-in-from-right-2",
-  right: "origin-left slide-in-from-left-2",
-};
+/** Where the wrapper sits against the root box, by CSS alone. */
+function anchorStyle(
+  side: Side,
+  align: Align,
+  offset: number,
+  fit: Fit,
+): CSSProperties {
+  const style: CSSProperties = {};
+  let tx = "0px";
+  let ty = "0px";
+  if (side === "bottom") {
+    style.top = "100%";
+    style.marginTop = offset;
+  } else if (side === "top") {
+    style.bottom = "100%";
+    style.marginBottom = offset;
+  } else if (side === "right") {
+    style.left = "100%";
+    style.marginLeft = offset;
+  } else {
+    style.right = "100%";
+    style.marginRight = offset;
+  }
+  if (side === "top" || side === "bottom") {
+    if (align === "start") style.left = 0;
+    if (align === "end") style.right = 0;
+    if (align === "center") {
+      style.left = "50%";
+      tx = "-50%";
+    }
+  } else {
+    if (align === "start") style.top = 0;
+    if (align === "end") style.bottom = 0;
+    if (align === "center") {
+      style.top = "50%";
+      ty = "-50%";
+    }
+  }
+  style.transform = `translate(calc(${tx} + ${fit.x}px), calc(${ty} + ${fit.y}px))`;
+  return style;
+}
 
 export function PopoverContent({
   side = "bottom",
@@ -143,260 +272,596 @@ export function PopoverContent({
   avoidCollisions = true,
   collisionPadding = 8,
   className,
+  style,
   children,
+  onKeyDown,
   ...props
 }: PopoverContentProps) {
-  const context = useContext(PopoverContext);
-  if (!context) throw new Error("PopoverContent must be used within a Popover");
+  const { open, setOpen, triggerRef, triggerId, contentId } =
+    usePopoverContext("PopoverContent");
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const home = useMemo<Fit>(() => ({ side, x: 0, y: 0 }), [side]);
+  const [fit, setFit] = useState<Fit>(home);
+  const [ready, setReady] = useState(false);
 
-  const { open, setOpen, trigger: triggerEl } = context;
-  const [placement, setPlacement] = useState<Placement | null>(null);
-  const contentRef = useRef<HTMLDivElement>(null);
+  // The panel stays mounted while it blurs out, so `present` outlives `open`
+  // by one animation. Adjusted while rendering, when `open` changes.
+  const [present, setPresent] = useState(open);
+  if (open && !present) setPresent(true);
 
-  // Forget the last position on close. This component stays mounted while
-  // closed, so without this a reopen would paint one frame at the stale
-  // coordinates (from before a scroll, or from a different `side`) and then
-  // jump next to the trigger. Adjusted while rendering, when `open` changes,
-  // rather than in an effect.
-  const [prevOpen, setPrevOpen] = useState(open);
-  if (open !== prevOpen) {
-    setPrevOpen(open);
-    if (!open) setPlacement(null);
-  }
-
-  // Handle Position Updates. A layout effect runs before the browser paints,
-  // so the first visible frame is already in the right place — a plain effect
-  // would paint first and reposition afterwards, which reads as a jump.
-  useLayoutEffect(() => {
-    if (!open || !triggerEl || !contentRef.current) return;
-
-    // Resolve the document/window the trigger actually lives in, so the
-    // popover works when rendered inside an iframe (e.g. docs device preview).
-    const doc = triggerEl.ownerDocument;
-    const win = doc.defaultView ?? window;
-
-    const updatePosition = () => {
-      const contentEl = contentRef.current;
-      if (!triggerEl || !contentEl) return;
-
-      const viewportWidth = doc.documentElement.clientWidth || win.innerWidth;
-      const viewportHeight = doc.documentElement.clientHeight || win.innerHeight;
-      const padding = avoidCollisions ? collisionPadding : 0;
-      const trigger = triggerEl.getBoundingClientRect();
-
-      // The panel's uncapped size, read from the scroll box. Clearing the caps
-      // and re-measuring would resize the element on every scroll frame and
-      // re-trigger the ResizeObserver below.
-      const chromeY = contentEl.offsetHeight - contentEl.clientHeight;
-      const chromeX = contentEl.offsetWidth - contentEl.clientWidth;
-      const naturalHeight = contentEl.scrollHeight + chromeY;
-      const naturalWidth = contentEl.scrollWidth + chromeX;
-
-      // Room between each trigger edge and the viewport edge, already minus the
-      // gap the panel keeps off the trigger — so this is the space the panel can
-      // occupy WITHOUT covering the control that opened it.
-      const space = {
-        top: trigger.top - padding - sideOffset,
-        bottom: viewportHeight - trigger.bottom - padding - sideOffset,
-        left: trigger.left - padding - sideOffset,
-        right: viewportWidth - trigger.right - padding - sideOffset,
-      };
-
-      let resolvedSide = side;
-      if (avoidCollisions) {
-        const wantsVertical = side === "top" || side === "bottom";
-        const needed = wantsVertical ? naturalHeight : naturalWidth;
-        const flipped = OPPOSITE_SIDE[side];
-
-        // 1. Flip to the opposite edge when the preferred one is too tight and
-        //    the other is roomier.
-        if (space[side] < needed && space[flipped] > space[side])
-          resolvedSide = flipped;
-
-        // 2. A 288px panel rarely fits beside a trigger on a phone. When neither
-        //    horizontal side can hold it, drop to the vertical axis, where the
-        //    panel gets the full width instead of a useless slice of it.
-        if (!wantsVertical && space[resolvedSide] < naturalWidth)
-          resolvedSide = space.bottom >= space.top ? "bottom" : "top";
-
-        // 3. Cap the panel to the room on the side it ended up on, and scroll
-        //    the remainder. This is what keeps the trigger visible: without it a
-        //    panel taller than the space below has to be pushed back up over the
-        //    trigger to fit on screen, hiding the button that was just pressed.
-        const onVertical = resolvedSide === "top" || resolvedSide === "bottom";
-        const across = onVertical
-          ? viewportWidth - padding * 2
-          : viewportHeight - padding * 2;
-        const along = Math.max(0, space[resolvedSide]);
-        contentEl.style.maxWidth = `${Math.max(0, onVertical ? across : along)}px`;
-        contentEl.style.maxHeight = `${Math.max(0, onVertical ? along : across)}px`;
-        contentEl.style.overflowY =
-          contentEl.scrollHeight > contentEl.clientHeight ? "auto" : "";
-        contentEl.style.overflowX =
-          contentEl.scrollWidth > contentEl.clientWidth ? "auto" : "";
-      }
-
-      // Measured after the cap. offsetWidth/Height are the untransformed layout
-      // box; getBoundingClientRect would report the shrunken size while the
-      // zoom-in entrance animation runs, throwing the alignment off a few pixels.
-      const width = contentEl.offsetWidth;
-      const height = contentEl.offsetHeight;
-
-      let top = 0;
-      let left = 0;
-
-      // 2. Calculate Side
-      if (resolvedSide === "top") top = trigger.top - height - sideOffset;
-      if (resolvedSide === "bottom") top = trigger.bottom + sideOffset;
-      if (resolvedSide === "left") left = trigger.left - width - sideOffset;
-      if (resolvedSide === "right") left = trigger.right + sideOffset;
-
-      // 3. Calculate Align
-      if (resolvedSide === "top" || resolvedSide === "bottom") {
-        if (align === "center")
-          left = trigger.left + trigger.width / 2 - width / 2;
-        if (align === "start") left = trigger.left;
-        if (align === "end") left = trigger.right - width;
-      } else {
-        if (align === "center")
-          top = trigger.top + trigger.height / 2 - height / 2;
-        if (align === "start") top = trigger.top;
-        if (align === "end") top = trigger.bottom - height;
-      }
-
-      // 4. Shift whatever still hangs off an edge back into view — but only
-      //    ACROSS the side axis. Alignment is a preference, not a guarantee, so
-      //    an align="start"/"end" panel near an edge slides back. Shifting along
-      //    the side axis is what used to drag the panel over its own trigger;
-      //    the cap in step 3 owns that axis now.
-      if (avoidCollisions) {
-        if (resolvedSide === "top" || resolvedSide === "bottom") {
-          left = clamp(left, padding, viewportWidth - width - padding);
-        } else {
-          top = clamp(top, padding, viewportHeight - height - padding);
-        }
-      }
-
-      const nextTop = top + win.scrollY;
-      const nextLeft = left + win.scrollX;
-      setPlacement((prev) =>
-        prev &&
-        prev.top === nextTop &&
-        prev.left === nextLeft &&
-        prev.side === resolvedSide
+  const place = useCallback(() => {
+    const panel = panelRef.current;
+    const trigger = triggerRef.current;
+    if (!panel || !trigger) return;
+    if (!avoidCollisions) {
+      setFit((prev) =>
+        prev.side === side && prev.x === 0 && prev.y === 0 && !prev.maxHeight
           ? prev
-          : { top: nextTop, left: nextLeft, side: resolvedSide },
+          : home,
       );
+      return;
+    }
+    const doc = trigger.ownerDocument;
+    const win = doc.defaultView ?? window;
+    const vw = doc.documentElement.clientWidth || win.innerWidth;
+    const vh = doc.documentElement.clientHeight || win.innerHeight;
+    const pad = collisionPadding;
+    const t = trigger.getBoundingClientRect();
+    const w = panel.offsetWidth;
+    // The panel's uncapped height. The cap below only ever shrinks `maxHeight`.
+    const h = panel.scrollHeight + (panel.offsetHeight - panel.clientHeight);
+
+    const room: Record<Side, number> = {
+      top: t.top - pad - sideOffset,
+      bottom: vh - t.bottom - pad - sideOffset,
+      left: t.left - pad - sideOffset,
+      right: vw - t.right - pad - sideOffset,
     };
 
-    updatePosition();
-    win.addEventListener("scroll", updatePosition, true);
-    win.addEventListener("resize", updatePosition);
-    // The visual viewport shrinks when the mobile keyboard opens over an input
-    // inside the panel, and changes on pinch-zoom — neither fires window resize.
-    win.visualViewport?.addEventListener("resize", updatePosition);
-    win.visualViewport?.addEventListener("scroll", updatePosition);
+    let next: Side = side;
+    const vertical = side === "top" || side === "bottom";
+    if (room[side] < (vertical ? h : w) && room[OPPOSITE[side]] > room[side])
+      next = OPPOSITE[side];
+    // A beside-the-trigger panel rarely fits on a phone: use the full width above or below instead.
+    if (!vertical && room[next] < w)
+      next = room.bottom >= room.top ? "bottom" : "top";
 
-    // Reposition when the panel or trigger changes size (content loading, the
-    // max-height cap applied above, a responsive breakpoint crossing).
-    const sizeObserver = new (win.ResizeObserver ?? ResizeObserver)(
-      updatePosition,
+    const onVertical = next === "top" || next === "bottom";
+    let x = 0;
+    let y = 0;
+    if (onVertical) {
+      const left =
+        align === "start"
+          ? t.left
+          : align === "end"
+            ? t.right - w
+            : t.left + t.width / 2 - w / 2;
+      x = clamp(left, pad, vw - w - pad) - left;
+    } else {
+      const top =
+        align === "start"
+          ? t.top
+          : align === "end"
+            ? t.bottom - h
+            : t.top + t.height / 2 - h / 2;
+      y = clamp(top, pad, vh - h - pad) - top;
+    }
+    // Cap to the room on the side it landed on and scroll the rest, so the
+    // trigger is never covered.
+    const maxHeight = onVertical
+      ? Math.max(120, room[next])
+      : Math.max(120, vh - pad * 2);
+    const capped = h > maxHeight ? maxHeight : undefined;
+    setFit((prev) =>
+      prev.side === next &&
+      prev.x === x &&
+      prev.y === y &&
+      prev.maxHeight === capped
+        ? prev
+        : { side: next, x, y, maxHeight: capped },
     );
-    sizeObserver.observe(contentRef.current);
-    sizeObserver.observe(triggerEl);
-
-    return () => {
-      sizeObserver.disconnect();
-      win.removeEventListener("scroll", updatePosition, true);
-      win.removeEventListener("resize", updatePosition);
-      win.visualViewport?.removeEventListener("resize", updatePosition);
-      win.visualViewport?.removeEventListener("scroll", updatePosition);
-    };
   }, [
-    open,
-    side,
     align,
-    sideOffset,
     avoidCollisions,
     collisionPadding,
-    triggerEl,
+    home,
+    side,
+    sideOffset,
+    triggerRef,
   ]);
 
-  // Handle Click Outside & Escape Key
+  // Measure while still hidden, so the first visible frame is already in the
+  // right place. Placement is relative to the trigger, so it needs no scroll
+  // listener: it only re-runs when the screen size changes.
+  useIsoLayoutEffect(() => {
+    if (!open || !present) return;
+    place();
+    setReady(true);
+    const win =
+      (triggerRef.current?.ownerDocument ?? document).defaultView ?? window;
+    win.addEventListener("resize", place);
+    return () => win.removeEventListener("resize", place);
+  }, [open, present, place]);
+
+  // Entrance: the panel blurs in as one piece, then its parts arrive top to
+  // bottom, each row left to right. Focus moves into the panel with it.
+  useIsoLayoutEffect(() => {
+    const panel = panelRef.current;
+    if (!ready || !open || !panel) return;
+    panel.focus({ preventScroll: true });
+    if (prefersReducedMotion() || typeof panel.animate !== "function") return;
+    const from = ENTER_FROM[fit.side];
+    panel.animate(
+      [
+        {
+          opacity: 0,
+          transform: `translate(${from.x}px, ${from.y}px) scale(0.97)`,
+          filter: "blur(10px)",
+        },
+        {
+          opacity: 1,
+          transform: "translate(0, 0) scale(1)",
+          filter: "blur(0px)",
+        },
+      ],
+      { duration: 320, easing: SETTLE },
+    );
+    arriveIn(panel, 90, "", 1.7);
+    // Once per opening, not on every reposition.
+  }, [ready]);
+
+  // Exit: a short blur-out, then unmount. Focus goes back to the trigger when
+  // it was inside the panel.
   useEffect(() => {
-    if (!open) return;
-
-    const handleInteractOutside = (e: MouseEvent | TouchEvent) => {
-      if (
-        contentRef.current &&
-        !contentRef.current.contains(e.target as Node) &&
-        triggerEl &&
-        !triggerEl.contains(e.target as Node)
-      ) {
-        setOpen(false);
-      }
+    if (open || !present) return;
+    const panel = panelRef.current;
+    const trigger = triggerRef.current;
+    if (panel && trigger && panel.contains(panel.ownerDocument.activeElement)) {
+      trigger.focus({ preventScroll: true });
+    }
+    const done = () => {
+      setPresent(false);
+      setReady(false);
+      setFit(home);
     };
+    if (
+      !panel ||
+      prefersReducedMotion() ||
+      typeof panel.animate !== "function"
+    ) {
+      done();
+      return;
+    }
+    const from = ENTER_FROM[fit.side];
+    const leave = panel.animate(
+      [
+        {
+          opacity: 1,
+          transform: "translate(0, 0) scale(1)",
+          filter: "blur(0px)",
+        },
+        {
+          opacity: 0,
+          transform: `translate(${from.x / 2}px, ${from.y / 2}px) scale(0.98)`,
+          filter: "blur(6px)",
+        },
+      ],
+      { duration: 160, easing: "ease-in", fill: "forwards" },
+    );
+    leave.onfinish = done;
+    return () => leave.cancel();
+  }, [open, present]);
 
-    const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
-    };
+  if (!present) return null;
 
-    // Listen on the document the trigger actually lives in (supports iframe rendering).
-    const doc = contentRef.current?.ownerDocument ?? document;
+  const origin = `${OPPOSITE[fit.side]} ${align === "center" ? "center" : align === "start" ? "left" : "right"}`;
 
-    doc.addEventListener("mousedown", handleInteractOutside);
-    doc.addEventListener("touchstart", handleInteractOutside);
-    doc.addEventListener("keydown", handleEscape);
-
-    return () => {
-      doc.removeEventListener("mousedown", handleInteractOutside);
-      doc.removeEventListener("touchstart", handleInteractOutside);
-      doc.removeEventListener("keydown", handleEscape);
-    };
-  }, [open, setOpen, triggerEl]);
-
-  // triggerEl is null until the trigger commits, which also covers SSR: there
-  // is no document to portal into on the server.
-  if (!triggerEl || !open) return null;
-
-  // Portal into the trigger's own document (supports iframe rendering).
-  const portalTarget = triggerEl.ownerDocument.body;
-
-  return createPortal(
+  return (
     <div
-      ref={contentRef}
-      role="dialog"
-      className={cn(
-        // Below lg the panel competes with the screen for room: smaller type and
-        // padding buy back the height that would otherwise have to be scrolled.
-        // Width stays a single class so an overriding `className="w-48"` wins at
-        // every breakpoint instead of only below lg.
-        "absolute z-[9999] w-72 max-w-[calc(100vw-1rem)] p-3 lg:p-4 text-sm lg:text-base outline-none text-popover-foreground bg-popover border border-border rounded-xl shadow-lg",
-        // `duration-200` sets transition-duration as well as the animation
-        // length, and the browser's default transition-property is `all` — so
-        // without `transition-none` the panel would tween its top/left from
-        // wherever it last was, sliding across the screen instead of opening in
-        // place. Radix/shadcn avoid this the same way: the positioned wrapper
-        // never transitions; only the entrance keyframes animate.
-        "transition-none animate-in fade-in zoom-in-95 duration-200",
-        // Animate from whichever side the panel actually landed on; until it
-        // is measured, fall back to the requested side so the classes are stable.
-        ENTER_FROM_SIDE[placement?.side ?? side],
-        className,
-      )}
+      ref={wrapRef}
+      className="absolute z-50"
       style={{
-        top: placement?.top ?? 0,
-        left: placement?.left ?? 0,
-        // Mounted but not yet measured — keep it out of sight rather than
-        // flashing it at 0,0. Cleared in the same frame the layout effect runs.
-        visibility: placement ? undefined : "hidden",
+        ...anchorStyle(fit.side, align, sideOffset, fit),
+        visibility: ready ? undefined : "hidden",
       }}
-      // Stop clicks inside the popover from bubbling up to the document
-      onClick={(e) => e.stopPropagation()}
+    >
+      <div
+        ref={panelRef}
+        id={contentId}
+        role="dialog"
+        aria-labelledby={triggerId}
+        tabIndex={-1}
+        data-state={open ? "open" : "closed"}
+        data-side={fit.side}
+        onKeyDown={(e) => {
+          onKeyDown?.(e);
+          if (e.defaultPrevented) return;
+          if (e.key === "Escape") {
+            e.preventDefault();
+            e.stopPropagation();
+            setOpen(false);
+            triggerRef.current?.focus({ preventScroll: true });
+            return;
+          }
+          // Up, Down, Home and End walk the items of a list.
+          if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(e.key)) return;
+          const items = Array.from(
+            e.currentTarget.querySelectorAll<HTMLElement>(
+              "[data-popover-item]:not([disabled])",
+            ),
+          );
+          if (items.length === 0) return;
+          const at = items.indexOf(
+            e.currentTarget.ownerDocument.activeElement as HTMLElement,
+          );
+          let to = 0;
+          if (e.key === "ArrowDown") to = at < 0 ? 0 : (at + 1) % items.length;
+          else if (e.key === "ArrowUp")
+            to =
+              at < 0
+                ? items.length - 1
+                : (at - 1 + items.length) % items.length;
+          else if (e.key === "End") to = items.length - 1;
+          e.preventDefault();
+          items[to].focus({ preventScroll: true });
+        }}
+        className={cn(
+          // A lit tray: no border, a near-invisible ring in the well colour and the
+          // Tray shadow. Below sm the type and padding shrink to buy back height.
+          // Width is a single class so an overriding `className="w-48"` wins at
+          // every breakpoint.
+          "w-72 max-w-[calc(100vw-1rem)] p-1.5 text-[13px] outline-none sm:p-2 sm:text-sm",
+          "rounded-[1.75rem] bg-card text-card-foreground ring-1 ring-[#F7F7F6] dark:ring-border/60",
+          "shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]",
+          fit.maxHeight &&
+            "[overflow-y:auto] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+          !open && "pointer-events-none",
+          className,
+        )}
+        style={{ ...style, transformOrigin: origin, maxHeight: fit.maxHeight }}
+        {...props}
+      >
+        {children}
+      </div>
+    </div>
+  );
+}
+
+// ==========================================
+// 5. PARTS
+// ==========================================
+// Optional building blocks. Each marks its cells `data-arrive` / `data-row` so the
+// panel's entrance plays top to bottom and each row left to right.
+
+export interface PopoverHeaderProps
+  extends Omit<React.HTMLAttributes<HTMLDivElement>, "title"> {
+  title: React.ReactNode;
+  description?: React.ReactNode;
+  /** A logo or face shown before the title. */
+  leading?: React.ReactNode;
+  /** Something right-aligned, such as a status chip. */
+  trailing?: React.ReactNode;
+}
+
+export function PopoverHeader({
+  title,
+  description,
+  leading,
+  trailing,
+  className,
+  ...props
+}: PopoverHeaderProps) {
+  return (
+    <div
+      data-row=""
+      className={cn("flex items-center gap-3 px-3 pb-2 pt-2.5", className)}
       {...props}
     >
+      {leading && (
+        <span data-arrive="" className="shrink-0">
+          {leading}
+        </span>
+      )}
+      <span data-arrive="" className="min-w-0 flex-1">
+        <span className="block truncate text-sm font-semibold text-foreground sm:text-[15px]">
+          {title}
+        </span>
+        {description && (
+          <span className="block truncate text-[11px] text-muted-foreground sm:text-xs">
+            {description}
+          </span>
+        )}
+      </span>
+      {trailing && (
+        <span data-arrive="" className="shrink-0">
+          {trailing}
+        </span>
+      )}
+    </div>
+  );
+}
+
+/** A small group label above a list, optionally with a count. */
+export function PopoverLabel({
+  className,
+  ...props
+}: React.HTMLAttributes<HTMLDivElement>) {
+  return (
+    <div
+      data-arrive=""
+      className={cn(
+        "px-3 pb-1 pt-2 text-[11px] text-muted-foreground sm:text-xs",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+/**
+ * A group of items with one highlight that slides to the item under the pointer
+ * or keyboard focus. Put `PopoverItem`s directly inside it.
+ */
+export function PopoverList({
+  className,
+  children,
+  ...props
+}: React.HTMLAttributes<HTMLDivElement>) {
+  const { containerProps, pillRef } = useHoverPill<HTMLDivElement>();
+  return (
+    <div
+      role="group"
+      {...containerProps}
+      className={cn("relative flex flex-col gap-0.5", className)}
+      {...props}
+    >
+      <span
+        ref={pillRef}
+        aria-hidden
+        className="pointer-events-none absolute left-0 top-0 rounded-[1.25rem] bg-foreground/[0.06] opacity-0"
+      />
       {children}
-    </div>,
-    portalTarget,
+    </div>
+  );
+}
+
+export interface PopoverItemProps
+  extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "title"> {
+  /** A logo, face or animated icon shown before the label. */
+  leading?: React.ReactNode;
+  label: React.ReactNode;
+  description?: React.ReactNode;
+  /** Right-aligned: a shortcut, a count, a check or a chip. */
+  trailing?: React.ReactNode;
+  /** Red text for a destructive action. */
+  destructive?: boolean;
+  /** Close the popover after this item is chosen. Default true. */
+  closeOnSelect?: boolean;
+}
+
+export function PopoverItem({
+  leading,
+  label,
+  description,
+  trailing,
+  destructive,
+  closeOnSelect = true,
+  className,
+  onClick,
+  disabled,
+  ...props
+}: PopoverItemProps) {
+  const { setOpen } = usePopoverContext("PopoverItem");
+  return (
+    <button
+      type="button"
+      data-pill=""
+      data-row=""
+      data-popover-item=""
+      disabled={disabled}
+      onClick={(e) => {
+        onClick?.(e);
+        if (closeOnSelect && !e.defaultPrevented) setOpen(false);
+      }}
+      className={cn(
+        "relative z-10 flex w-full items-center gap-3 rounded-[1.25rem] px-3 py-2 text-left outline-none",
+        "transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-ring/30 active:scale-[0.98]",
+        "disabled:pointer-events-none disabled:opacity-55 motion-reduce:transition-none",
+        destructive
+          ? "text-destructive"
+          : "text-foreground/80 hover:text-foreground focus-visible:text-foreground",
+        className,
+      )}
+      {...props}
+    >
+      {leading && (
+        <span
+          data-arrive=""
+          className={cn(
+            "grid shrink-0 place-items-center",
+            description ? "size-8 sm:size-9" : "size-5",
+          )}
+        >
+          {leading}
+        </span>
+      )}
+      <span data-arrive="" className="min-w-0 flex-1">
+        <span className="block truncate text-[13px] font-medium sm:text-sm">
+          {label}
+        </span>
+        {description && (
+          <span className="block truncate text-[11px] font-normal text-muted-foreground sm:text-xs">
+            {description}
+          </span>
+        )}
+      </span>
+      {trailing && (
+        <span
+          data-arrive=""
+          className="shrink-0 text-[11px] text-muted-foreground sm:text-xs"
+        >
+          {trailing}
+        </span>
+      )}
+    </button>
+  );
+}
+
+/** A hairline between groups. Inset so it does not touch the panel edge. */
+export function PopoverSeparator({
+  className,
+  ...props
+}: React.HTMLAttributes<HTMLDivElement>) {
+  return (
+    <div
+      role="separator"
+      data-arrive=""
+      className={cn("mx-3 my-1.5 h-px bg-border", className)}
+      {...props}
+    />
+  );
+}
+
+/** A well at the foot of the panel, for a plan note or a secondary action. */
+export function PopoverFooter({
+  className,
+  ...props
+}: React.HTMLAttributes<HTMLDivElement>) {
+  return (
+    <div
+      data-arrive=""
+      className={cn(
+        "mt-1.5 rounded-[1.25rem] bg-[#F7F7F6] px-3 py-2.5 dark:bg-background/50",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+/** Wraps any control so pressing it closes the popover. */
+export function PopoverClose({
+  children,
+  onClick,
+  ...props
+}: React.HTMLAttributes<HTMLSpanElement>) {
+  const { setOpen } = usePopoverContext("PopoverClose");
+  return (
+    <span
+      {...props}
+      onClick={(e) => {
+        onClick?.(e);
+        setOpen(false);
+      }}
+    >
+      {children}
+    </span>
+  );
+}
+
+export interface PopoverTabsProps
+  extends Omit<React.HTMLAttributes<HTMLDivElement>, "onChange"> {
+  tabs: { id: string; label: React.ReactNode }[];
+  value: string;
+  onValueChange: (id: string) => void;
+}
+
+/**
+ * A panel-less switch for inside a popover: one pill slides to the active tab
+ * and a fainter one follows the pointer. You render the content under it, keyed
+ * on `value`.
+ */
+export function PopoverTabs({
+  tabs,
+  value,
+  onValueChange,
+  className,
+  ...props
+}: PopoverTabsProps) {
+  const refs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const [spot, setSpot] = useState<{ left: number; width: number } | null>(
+    null,
+  );
+  const [placed, setPlaced] = useState(false);
+  const { containerProps, pillRef } = useHoverPill<HTMLDivElement>();
+
+  useIsoLayoutEffect(() => {
+    const measure = () => {
+      const el = refs.current[value];
+      if (el) setSpot({ left: el.offsetLeft, width: el.offsetWidth });
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [value, tabs]);
+
+  // The first measurement fades in where it is; every later one slides.
+  useEffect(() => {
+    if (spot) setPlaced(true);
+  }, [spot]);
+
+  const move = (e: React.KeyboardEvent, index: number) => {
+    const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+    if (!step) return;
+    e.preventDefault();
+    const next = tabs[(index + step + tabs.length) % tabs.length];
+    onValueChange(next.id);
+    refs.current[next.id]?.focus();
+  };
+
+  return (
+    <div
+      role="tablist"
+      data-arrive=""
+      {...containerProps}
+      className={cn(
+        "relative inline-flex max-w-full items-center rounded-full bg-[#F7F7F6] p-1 dark:bg-background/50",
+        className,
+      )}
+      {...props}
+    >
+      <span
+        ref={pillRef}
+        aria-hidden
+        className="pointer-events-none absolute left-0 top-0 rounded-full bg-foreground/[0.06] opacity-0"
+      />
+      <span
+        aria-hidden
+        className="pointer-events-none absolute bottom-1 top-1 rounded-full bg-card shadow-[0_1px_2px_rgba(0,0,0,0.06),0_6px_14px_-6px_rgba(0,0,0,0.16)] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+        style={{
+          left: spot?.left ?? 0,
+          width: spot?.width ?? 0,
+          opacity: spot ? 1 : 0,
+          transition: placed ? "left 700ms, width 700ms" : "opacity 150ms",
+        }}
+      />
+      {tabs.map((tab, i) => {
+        const active = tab.id === value;
+        return (
+          <button
+            key={tab.id}
+            ref={(el) => {
+              refs.current[tab.id] = el;
+            }}
+            type="button"
+            role="tab"
+            data-pill=""
+            aria-selected={active}
+            tabIndex={active ? 0 : -1}
+            onClick={() => onValueChange(tab.id)}
+            onKeyDown={(e) => move(e, i)}
+            className={cn(
+              "relative z-10 rounded-full px-4 py-1.5 text-[13px] font-medium outline-none transition-colors duration-500 focus-visible:ring-2 focus-visible:ring-ring/30 sm:text-sm",
+              active
+                ? "text-foreground"
+                : "text-muted-foreground hover:text-foreground",
+            )}
+          >
+            {tab.label}
+          </button>
+        );
+      })}
+    </div>
   );
 }

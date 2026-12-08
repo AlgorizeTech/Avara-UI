@@ -3,7 +3,7 @@ import type { PageVariants } from "./types";
 export const profileCard: PageVariants = {
   slug: "profile-card",
   intro:
-    "Two profile card components: a creator profile card with a pastel aurora cover and Follow button, or a morphing account menu with status picker and workspace switcher.",
+    "A creator profile card with an aurora cover and a Follow button, or a morphing account menu with status picker and workspace switcher.",
   gotchas: [
     "Control the creator card's verified seal and online dot via `verified` and `active` props.",
     "Control the account menu's initial open state and storage meter via `showModal` and `showStorage` props.",
@@ -24,7 +24,7 @@ export const profileCard: PageVariants = {
       ],
       item: "profile-card",
       demo: "profile-card",
-      example: "Aurora Profile Card",
+      example: "Aurora",
       props: { variant: "aurora", verified: true, active: true },
       setProps: { variant: "aurora" },
     },
@@ -44,8 +44,8 @@ export const profileCard: PageVariants = {
       item: "profile-card",
       demo: "profile-card",
       example: "Account Menu",
-      props: { variant: "account-menu", showModal: true, showStorage: false },
-      setProps: { variant: "account-menu" },
+      props: { component: "account-menu", showModal: true, showStorage: false },
+      setProps: { component: "account-menu" },
     },
   ],
 };

@@ -951,8 +951,7 @@ export default function SupportDashboard({
                             priority: Array.isArray(v) ? (v[0] ?? "") : v,
                           })
                         }
-                        color={color}
-                        variant="liquid-glass"
+                        variant="default"
                         placeholder="Select priority"
                       />
                     </div>
@@ -1061,8 +1060,7 @@ export default function SupportDashboard({
                             priority: Array.isArray(v) ? (v[0] ?? "") : v,
                           })
                         }
-                        color={color}
-                        variant={variant === "glass" ? "glass" : "default"}
+                        variant="well"
                         placeholder="Select priority"
                       />
                     </div>

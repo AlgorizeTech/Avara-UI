@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ui-logo-plate",
+  "title": "UI Logo Plate",
+  "author": "AlgorizeTech",
+  "description": "A round plate for a brand logo: an image URL or any node, or the title's initials on a stable colour. Install it for your own logo rows and orbits.",
+  "dependencies": [],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "src/components/custom/ui/logo-plate.tsx",
+      "content": "import type { ReactNode } from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nconst hueOf = (text: string) =>\n  [...text].reduce((sum, ch) => (sum * 31 + ch.charCodeAt(0)) % 360, 7);\n\nconst initialsOf = (text: string) =>\n  text\n    .split(/\\s+/)\n    .filter(Boolean)\n    .slice(0, 2)\n    .map((word) => word[0]?.toUpperCase())\n    .join(\"\");\n\n/**\n * A round plate for a brand logo: an image URL or any node you pass, or the\n * title's initials on a colour that stays the same for the same title.\n * Size it with `className` (`size-10`).\n */\nexport function LogoPlate({\n  title,\n  logo,\n  className,\n}: {\n  title: string;\n  logo?: string | ReactNode;\n  className?: string;\n}) {\n  const base = \"grid shrink-0 place-items-center overflow-hidden rounded-full\";\n  if (logo === undefined || logo === null) {\n    return (\n      <span\n        aria-hidden\n        className={cn(base, \"text-[0.7rem] font-semibold text-white sm:text-xs\", className)}\n        style={{ background: `oklch(0.62 0.15 ${hueOf(title)})` }}\n      >\n        {initialsOf(title)}\n      </span>\n    );\n  }\n  return (\n    <span aria-hidden className={cn(base, \"bg-card dark:bg-[#F7F7F6]\", className)}>\n      {typeof logo === \"string\" ? (\n        <img src={logo} alt=\"\" draggable={false} loading=\"lazy\" className=\"size-1/2 object-contain\" />\n      ) : (\n        logo\n      )}\n    </span>\n  );\n}\n",
+      "type": "registry:ui",
+      "target": "components/custom/ui/logo-plate.tsx"
+    }
+  ],
+  "docs": "Named export: LogoPlate. Props: title, logo (string URL or node, optional), className for the size (size-10). Without a logo it shows initials on a hue derived from the title.",
+  "categories": [
+    "utilities"
+  ],
+  "type": "registry:ui"
+}

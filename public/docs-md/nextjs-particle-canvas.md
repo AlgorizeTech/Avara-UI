@@ -55,9 +55,9 @@ export default function ParticleCanvasDemo() {
 
 ## Wordmark Glow Canvas
 
-A giant bottom-anchored wordmark whose letters rise with a slow spring bounce on scroll, beside a pointer-tracking radial glow.
+A giant bottom-anchored wordmark whose letters rise with a slow spring bounce on scroll, where the theme colour lights up inside the letters around the pointer and nowhere else.
 
-- Use `variant="wordmark-glow"` renders the compact wordmark banner with staggered scroll-triggered letters and a cursor glow.
+- Use `variant="wordmark-glow"` renders the compact wordmark banner in the theme colour, with staggered blur-in letters that light up inside the glyphs under the cursor.
 - `content="AlgorizeTech"` is the wordmark text across the bottom of the container.
 
 ```tsx
@@ -126,11 +126,11 @@ All 2 options as live previews: https://avaraui.com/view/particle-canvas
    - Install: `npx shadcn@latest add @avara-ui/particle-canvas`
    - Set these props: `{"variant":"repel"}`
    - Docs: https://avaraui.com/docs/nextjs/particle-canvas#text-particle-repel
-2. **Wordmark glow** (`wordmark-glow`): A compact bottom-aligned wordmark banner whose letters spring in on scroll, with a radial glow that follows the cursor.
+2. **Wordmark glow** (`wordmark-glow`): A bottom-aligned wordmark whose letters spring in on scroll, with a glow inside them that follows the cursor.
    - Live: https://avaraui.com/view/particle-canvas/wordmark-glow
    - Best for: a large wordmark along the bottom of a page or footer area
    - Avoid if: you want the text itself to break apart under the pointer
-   - Traits: bottom-aligned banner, scroll-triggered spring letters, cursor-following glow
+   - Traits: bottom-aligned banner, scroll-triggered spring letters, theme-colour letters, glow only inside the letters, light follows the pointer
    - Install: `npx shadcn@latest add @avara-ui/particle-canvas`
    - Set these props: `{"variant":"wordmark-glow"}`
    - Docs: https://avaraui.com/docs/nextjs/particle-canvas#wordmark-glow-canvas
@@ -139,7 +139,7 @@ All 2 options as live previews: https://avaraui.com/view/particle-canvas
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `variant` | `"repel" \| "wordmark-glow"` | `"repel"` | Visual mode. `"repel"` renders 2D particle physics scattering text dots. `"wordmark-glow"` renders an expansive scroll-driven wordmark with dynamic cursor-following radial glow. |
+| `variant` | `"repel" \| "wordmark-glow"` | `"repel"` | Visual mode. `"repel"` renders 2D particle physics scattering text dots. `"wordmark-glow"` renders an expansive scroll-driven wordmark in the theme colour, with a glow that lives inside the letters and follows the pointer. |
 | `content` | `string` | `"AlgorizeTech"` | The text string to convert into animated particles. |
 | `particleSize` | `number` | `2.5` | Radius of each particle dot on Large displays (MD uses 2.0px, Small uses 1.5px). |
 | `particleGap` | `number` | `5` | Sampling stride gap between dots on Large displays (MD uses 4px, Small uses 3px). |
@@ -165,7 +165,7 @@ Yes. It reads the active theme's `--primary` CSS variable through `next-themes` 
 
 ## How do I change the ParticleCanvas particle color?
 
-Pass `color` with a preset name such as `"indigo"`, `"rose"` or `"emerald"`, or any CSS color string such as a hex value. Leaving it out, or passing `"primary"` or `"default"`, uses the theme's `--primary` color. In the `wordmark-glow` variant, `color` tints the cursor glow.
+Pass `color` with a preset name such as `"indigo"`, `"rose"` or `"emerald"`, or any CSS color string such as a hex value. Leaving it out, or passing `"primary"` or `"default"`, uses the theme's `--primary` color. In the `wordmark-glow` variant, `color` tints the letters and their glow.
 
 ## Why are my ParticleCanvas dots smaller or denser on mobile?
 

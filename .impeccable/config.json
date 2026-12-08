@@ -26,6 +26,15 @@
         "value": "geist mono",
         "createdAt": "2026-12-01T10:39:35.663Z",
         "reason": "Assistant triage: Geist Mono is the code/kbd monospace stack in globals.css (--font-mono), not a body or heading face; not edited this session"
+      },
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "src/components/custom/blocks/Pricing.tsx"
+        ],
+        "createdAt": "2026-12-08T08:43:54.923Z",
+        "reason": "Assistant triage: intentional corner-bracket decoration on the bordered Pricing card (each bracket has a matching rounded corner); not touched by the toggle redesign"
       }
     ]
   }
