@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { cn } from "@/lib/utils";
-import { prefersReducedMotion, useHoverPill } from "@/lib/animate";
+import { useHoverPill } from "@/lib/animate";
 import {
   ChevronDownIcon,
   ChevronLeftIcon,
@@ -28,6 +28,7 @@ import {
   useActivePill,
   useSwapIn,
 } from "./date-picker-kit";
+import { MonthYearView } from "./MonthYearView";
 
 // ==========================================
 // The calendar surface: a month grid, a month / year jump view
@@ -178,10 +179,8 @@ export function DatePickerPanel({
   const title = useSwapIn<HTMLSpanElement>(view.getTime(), 0, 6);
 
   const dayHover = useHoverPill<HTMLDivElement>();
-  const monthHover = useHoverPill<HTMLDivElement>();
   const selectedDay = value && isSameMonth(value, view) ? dayKey(value) : null;
   const dayPill = useActivePill(selectedDay, `${mode}-${view.getFullYear()}-${view.getMonth()}`);
-  const monthPill = useActivePill(mode === "months" ? String(view.getMonth()) : null, `months-${mode}`);
 
   const toggleMode = () => {
     // Hold the days page's height so the month and year view never changes the card's size.
@@ -348,55 +347,21 @@ export function DatePickerPanel({
               </div>
             </>
           ) : (
-            <div className="flex gap-2" style={{ height: stageH }}>
-              <YearColumn
-                year={view.getFullYear()}
-                min={min?.getFullYear() ?? YEAR_MIN}
-                max={max?.getFullYear() ?? YEAR_MAX}
-                onPick={pickYear}
-              />
-              <div
-                {...monthHover.containerProps}
-                role="group"
-                aria-label="Months"
-                className="relative grid h-full min-w-0 flex-1 grid-cols-3 grid-rows-4 place-items-center"
-              >
-                <span ref={monthHover.pillRef} aria-hidden className={HOVER_PILL} />
-                <ActivePill box={monthPill.box} className={cn("bg-primary", PILL_SHADOW)} />
-                {Array.from({ length: 12 }, (_, m) => {
-                  const first = new Date(view.getFullYear(), m, 1);
-                  const last = new Date(view.getFullYear(), m + 1, 0);
-                  const ok = (!min || last >= min) && (!max || first <= max);
-                  const active = view.getMonth() === m;
-                  return (
-                    <button
-                      key={m}
-                      ref={monthPill.register(String(m))}
-                      type="button"
-                      data-pill={ok ? "" : undefined}
-                      aria-disabled={!ok}
-                      aria-pressed={active}
-                      onClick={() => {
-                        if (!ok) return;
-                        setFocusDay(first);
-                        goToMonth(first);
-                        setMode("days");
-                      }}
-                      className={cn(
-                        "relative z-10 h-11 w-full cursor-pointer rounded-full text-xs font-medium sm:text-sm",
-                        "transition-[color,transform] duration-500 active:scale-[0.98]",
-                        SOFT,
-                        FOCUS,
-                        active ? "text-primary-foreground" : "text-foreground",
-                        !ok && "cursor-not-allowed text-muted-foreground opacity-45",
-                      )}
-                    >
-                      {fmt.month.format(first)}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+            <MonthYearView
+              year={view.getFullYear()}
+              month={view.getMonth()}
+              min={min}
+              max={max}
+              locale={locale}
+              height={stageH}
+              onPickYear={pickYear}
+              onPickMonth={(m) => {
+                const first = new Date(view.getFullYear(), m, 1);
+                setFocusDay(first);
+                goToMonth(first);
+                setMode("days");
+              }}
+            />
           )}
         </div>
       </div>
@@ -416,99 +381,6 @@ export function DatePickerPanel({
   );
 }
 
-// ==========================================
-// Year scroller: a long column that glides to the year you pick, with a sliding
-// pill on the active year and soft edges where it fades out.
-// ==========================================
-
-const YEAR_MIN = 1900;
-const YEAR_MAX = 2100;
-
-function YearColumn({
-  year,
-  min,
-  max,
-  onPick,
-}: {
-  year: number;
-  min: number;
-  max: number;
-  onPick: (year: number) => void;
-}) {
-  const listRef = useRef<HTMLDivElement>(null);
-  const placed = useRef(false);
-  const refocus = useRef(false);
-  const hover = useHoverPill<HTMLDivElement>();
-  const pill = useActivePill(String(year), "years");
-  const years = useMemo(
-    () => Array.from({ length: Math.max(0, max - min + 1) }, (_, i) => min + i),
-    [min, max],
-  );
-
-  // Centre the active year: at once when the list opens, smoothly after that.
-  useLayoutEffect(() => {
-    const list = listRef.current;
-    const item = list?.querySelector<HTMLElement>('[aria-current="true"]');
-    if (!list || !item) return;
-    const top = item.offsetTop - list.clientHeight / 2 + item.offsetHeight / 2;
-    list.scrollTo({ top, behavior: placed.current && !prefersReducedMotion() ? "smooth" : "auto" });
-    placed.current = true;
-    if (refocus.current) {
-      refocus.current = false;
-      item.focus({ preventScroll: true });
-    }
-  }, [year]);
-
-  const onKey = (e: KeyboardEvent) => {
-    const step = { ArrowUp: -1, ArrowDown: 1, PageUp: -10, PageDown: 10 }[e.key];
-    if (!step) return;
-    e.preventDefault();
-    const next = Math.min(max, Math.max(min, year + step));
-    if (next === year) return;
-    refocus.current = true;
-    onPick(next);
-  };
-
-  return (
-    <div
-      ref={listRef}
-      aria-label="Years"
-      onKeyDown={onKey}
-      className={cn(
-        "h-full w-[4.25rem] shrink-0 overscroll-contain [overflow-y:auto] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:w-20",
-        "[mask-image:linear-gradient(to_bottom,transparent,#000_14%,#000_86%,transparent)]",
-      )}
-    >
-      <div {...hover.containerProps} className="relative py-[40%]">
-        <span ref={hover.pillRef} aria-hidden className={HOVER_PILL} />
-        <ActivePill box={pill.box} className={cn("bg-foreground/[0.08]", PILL_SHADOW)} />
-        {years.map((y) => {
-          const active = y === year;
-          return (
-            <button
-              key={y}
-              ref={pill.register(String(y))}
-              type="button"
-              data-pill=""
-              aria-current={active ? "true" : undefined}
-              tabIndex={active ? 0 : -1}
-              onClick={() => onPick(y)}
-              className={cn(
-                "relative z-10 grid h-9 w-full cursor-pointer place-items-center rounded-full text-xs tabular-nums sm:text-sm",
-                "transition-[color,transform] duration-500 active:scale-[0.98]",
-                SOFT,
-                FOCUS,
-                active ? "font-semibold text-foreground" : "font-medium text-muted-foreground hover:text-foreground",
-              )}
-            >
-              {y}
-            </button>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
 
 // ==========================================
 // Time rail: once a day is picked it unfolds beside the calendar (below it on a

@@ -6,11 +6,9 @@ import { ExampleShowcaseV2 as ExampleShowcase } from "@/components/site/ExampleS
 import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 import { extractCode } from "@/lib/code";
 
-# Shadcn Fleet Tracker Map
+# Shadcn Fleet Tracker
 
-An interactive, responsive fleet management dashboard featuring a synchronized sidebar and live map integration using React Leaflet.
-
-Every preview is live: click a vehicle in the sidebar to fly the map to its coordinates, or click a map marker to highlight it in the sidebar.
+A vehicle list synchronised with a live map: pick a row and the map flies to it, pick a pin and the list follows.
 
 export const fleetData = `const fleet: Vehicle[] = [
   {
@@ -47,17 +45,26 @@ export const fleetData = `const fleet: Vehicle[] = [
   },
 ];`;
 
+export const usageMapLibre = `import FleetTracker, {
+  type Vehicle,
+} from "@/components/custom/blocks/Fleet-map";
+
+${fleetData}
+
+export default function Example() {
+  // The Map page's vector map, with a list that follows it.
+  return <FleetTracker variant="maplibre" fleetData={fleet} />;
+}`;
+
 export const usageDefault = `import FleetTracker, {
   type Vehicle,
 } from "@/components/custom/blocks/Fleet-map";
 
-// Leaflet touches \`window\` on import, so the map is deferred until after mount
-// — the component handles that itself, in every framework.
-
 ${fleetData}
 
-export default function FleetDashboard() {
-  return <FleetTracker fleetData={fleet} />;
+export default function Example() {
+  // Raster tiles through Leaflet, in the same split layout.
+  return <FleetTracker variant="default" fleetData={fleet} />;
 }`;
 
 export const usageMinimal = `import FleetTracker, {
@@ -66,279 +73,75 @@ export const usageMinimal = `import FleetTracker, {
 
 ${fleetData}
 
-export default function MinimalFleet() {
-  // A floating panel over a light map canvas.
+export default function Example() {
+  // A floating list over a full-bleed Leaflet map.
   return <FleetTracker variant="minimal" fleetData={fleet} />;
 }`;
 
-export const usageModern = `import FleetTracker, {
-  type Vehicle,
-} from "@/components/custom/blocks/Fleet-map";
-
-${fleetData}
-
-export default function ModernFleet() {
-  // Backdrop-blurred glass sidebar over a dark map.
-  return <FleetTracker variant="modern" fleetData={fleet} />;
-}`;
-
-export const usageMapsRoute = `import Maps from "@/components/custom/blocks/Maps";
-
-export default function RoutePlannerMap() {
-  return <Maps variant="route-planner" />;
-}`;
-
-export const usageMapsProperties = `import Maps from "@/components/custom/blocks/Maps";
-
-export default function PropertyListingsMap() {
-  return <Maps variant="property-listings" />;
-}`;
-
-export const usageMapsTracking = `import Maps from "@/components/custom/blocks/Maps";
-
-export default function LiveTrackingMap() {
-  return <Maps variant="live-tracking" />;
-}`;
-
-export const usageMapsStores = `import Maps from "@/components/custom/blocks/Maps";
-
-export default function StoreLocatorMap() {
-  return <Maps variant="store-locator" />;
-}`;
-
-export const usageMapsDispatch = `import Maps from "@/components/custom/blocks/Maps";
-
-export default function FleetDispatchMap() {
-  return <Maps variant="fleet-dispatch" />;
-}`;
-
-export const usageMapsZones = `import Maps from "@/components/custom/blocks/Maps";
-
-export default function CoverageZonesMap() {
-  return <Maps variant="coverage-zones" />;
-}`;
-
-export const usageMapsHeatmap = `import Maps from "@/components/custom/blocks/Maps";
-
-export default function HeatmapView() {
-  return <Maps variant="heatmap" />;
-}`;
-
-export const usageMapsIncidents = `import Maps from "@/components/custom/blocks/Maps";
-
-export default function IncidentMonitorMap() {
-  return <Maps variant="incident-monitor" />;
-}`;
-
-<ExampleShowcase minHeight={460} headingLevel={2}
+<ExampleShowcase headingLevel={2} minHeight={460}
   name="fleet"
   colorControl
   columns={1}
   installation={<Installation name="fleet-map" usage="below" />}
   examples={[
     {
-      title: "Fleet tracker",
+      title: "Fleet Tracker",
       propNotes: [
         {
           lead: "Pass",
           prop: "fleetData",
           effect:
-            "as `{ id, location, lat, lng }[]` — `status` (`active`, `idle`, `maintenance`) and `speed` are optional.",
+            "as `{ id, location, lat, lng }[]`; `status` (`active`, `idle`, `maintenance`) and `speed` are optional.",
         },
         {
           prop: "variant",
+          value: '"maplibre"',
+          effect: "is the default: the vector map from the Map page beside a list that selects and flies to a vehicle.",
+        },
+      ],
+      props: { variant: "maplibre" },
+      ground: "stone",
+      usage: usageMapLibre,
+      code: extractCode("src/components/custom/blocks/Fleet-map.tsx"),
+    },
+    {
+      title: "Fleet Tracker, Leaflet",
+      propNotes: [
+        {
+          lead: "Set",
+          prop: "variant",
           value: '"default"',
-          effect:
-            "is the split view: a fixed sidebar beside the map, synchronised in both directions.",
+          effect: "for the same split layout on raster tiles through Leaflet.",
         },
       ],
       props: { variant: "default" },
+      ground: "stone",
       usage: usageDefault,
-      code: extractCode("src/components/custom/blocks/Fleet-map.tsx"),
     },
-  ]}
-/>
-
-## Examples
-
-<ExampleShowcase minHeight={460}
-  name="fleet"
-  colorControl
-  columns={1}
-  installation={<Installation name="fleet-map" usage="below" />}
-  examples={[
     {
-      title: "Minimal",
+      title: "Fleet Tracker, minimal",
       propNotes: [
         {
           lead: "Set",
           prop: "variant",
           value: '"minimal"',
-          effect:
-            "to float the vehicle list as a panel over a light map.",
+          effect: "to float the vehicle list as a panel over a full-bleed Leaflet map.",
         },
       ],
       props: { variant: "minimal" },
+      ground: "stone",
       usage: usageMinimal,
     },
-    {
-      title: "Modern",
-      propNotes: [
-        {
-          lead: "Set",
-          prop: "variant",
-          value: '"modern"',
-          effect:
-            "for the Profile Page treatment: an aurora behind the whole tracker, the vehicle list as a frosted slab, and the map in a glass-edged panel.",
-        },
-      ],
-      props: { variant: "modern" },
-      usage: usageModern,
-    },
   ]}
 />
 
-## Maps (Positron Style)
+## About Shadcn Fleet Tracker
 
-Eight minimalist OpenFreeMap Positron MapLibre GL map variants with floating KPI/list overlays, custom dot and price-pill markers, route polylines, delivery zone polygons, WebGL heatmaps, and GeoJSON incident clustering.
+**What it is.** `FleetTracker` (the default export of `Fleet-map`, installed as `fleet-map`) is a searchable vehicle list beside a React-Leaflet map in `maplibre`, `default` and `minimal` looks. A status filter narrows the list and the selected vehicle gets a card on the map.
 
-<ExampleShowcase minHeight={480}
-  name="maps"
-  colorControl
-  columns={1}
-  installation={<Installation name="maps" usage="below" />}
-  examples={[
-    {
-      title: "Route Planner",
-      propNotes: [
-        {
-          lead: "Set",
-          prop: "variant",
-          value: '"route-planner"',
-          effect:
-            "for a dispatch route polyline, dot stop markers, open popup details, and a floating ETA card.",
-        },
-      ],
-      props: { variant: "route-planner" },
-      ground: "stone",
-      usage: usageMapsRoute,
-      code: extractCode("src/components/custom/blocks/Maps.tsx"),
-    },
-    {
-      title: "Property Listings",
-      propNotes: [
-        {
-          lead: "Set",
-          prop: "variant",
-          value: '"property-listings"',
-          effect:
-            "for interactive price-pill markers, a synchronized neighborhood card, and listing popups.",
-        },
-      ],
-      props: { variant: "property-listings" },
-      ground: "stone",
-      usage: usageMapsProperties,
-    },
-    {
-      title: "Live Tracking",
-      propNotes: [
-        {
-          lead: "Set",
-          prop: "variant",
-          value: '"live-tracking"',
-          effect:
-            "for an animated pulsing courier marker moving along a solid/dashed route with a live ETA progress bar.",
-        },
-      ],
-      props: { variant: "live-tracking" },
-      ground: "stone",
-      usage: usageMapsTracking,
-    },
-    {
-      title: "Store Locator",
-      propNotes: [
-        {
-          lead: "Set",
-          prop: "variant",
-          value: '"store-locator"',
-          effect:
-            "for color-coded pickup pins, a clickable location list, and a Locate Me map control.",
-        },
-      ],
-      props: { variant: "store-locator" },
-      ground: "stone",
-      usage: usageMapsStores,
-    },
-    {
-      title: "Fleet Dispatch",
-      propNotes: [
-        {
-          lead: "Set",
-          prop: "variant",
-          value: '"fleet-dispatch"',
-          effect:
-            "for active vehicle markers along a dispatch corridor with a floating SLA summary card.",
-        },
-      ],
-      props: { variant: "fleet-dispatch" },
-      ground: "stone",
-      usage: usageMapsDispatch,
-    },
-    {
-      title: "Coverage Zones",
-      propNotes: [
-        {
-          lead: "Set",
-          prop: "variant",
-          value: '"coverage-zones"',
-          effect:
-            "for polygon delivery zones with centered capacity badges and a color-coded legend.",
-        },
-      ],
-      props: { variant: "coverage-zones" },
-      ground: "stone",
-      usage: usageMapsZones,
-    },
-    {
-      title: "Heatmap",
-      propNotes: [
-        {
-          lead: "Set",
-          prop: "variant",
-          value: '"heatmap"',
-          effect:
-            "for a canvas-rendered thermal pickup density layer with a Low–High gradient legend.",
-        },
-      ],
-      props: { variant: "heatmap" },
-      ground: "stone",
-      usage: usageMapsHeatmap,
-    },
-    {
-      title: "Incident Monitor",
-      propNotes: [
-        {
-          lead: "Set",
-          prop: "variant",
-          value: '"incident-monitor"',
-          effect:
-            "for zoom-aware numbered cluster circles that expand into severity-coded incident pins.",
-        },
-      ],
-      props: { variant: "incident-monitor" },
-      ground: "stone",
-      usage: usageMapsIncidents,
-    },
-  ]}
-/>
+**How it is built.** Clicking a row flies the map to its `[lat, lng]`; clicking a pin selects the row. Pins are dots coloured by status, with a halo on the selected one, and a pill glides to the hovered and the selected row. `maplibre` shares the Map page's vector map and loads `maplibre-gl` after mount; `default` and `minimal` load Leaflet after mount. Neither needs `next/dynamic`. Surfaces use theme tokens; under `prefers-reduced-motion` the halo and entrances stop.
 
-## About Shadcn Fleet Tracker Map
-
-**What it is.** **Shadcn Fleet Tracker Map** combines `FleetTracker` (the default export of `Fleet-map`, installed as `fleet-map`: a two-way synchronized vehicle list and React-Leaflet map in `default`, `minimal`, and `modern` layouts) with `Maps` (eight OpenFreeMap Positron MapLibre GL map variants).
-
-**How it is built.** Clicking a vehicle row in `FleetTracker` smoothly flies the map to its `[lat, lng]` coordinates, and clicking a map marker selects the corresponding sidebar entry. `Maps` adds MapLibre GL overlays for routes, delivery zones, heatmaps, and clusters, drawn from built-in sample data. Leaflet and MapLibre are loaded in the browser after mount, so neither needs `next/dynamic`.
-
-**When to use it.** Use it for logistics dispatch consoles, delivery tracking portals, real-estate map search, and live incident monitoring dashboards.
+**When to use it.** Logistics dispatch consoles and delivery tracking portals where the list matters as much as the map. For stores, listings, routes, zones, heat or incidents, see <DocLink to="map">Map</DocLink>.
 
 ## For AI agents
 
@@ -347,20 +150,19 @@ Eight minimalist OpenFreeMap Positron MapLibre GL map variants with floating KPI
 **When to use**
 
 - Logistics dispatch consoles, delivery tracking portals
-- Real-estate map search, live incident monitoring dashboards
+- A vehicle list with status and search beside the map
 
 **When not to use**
 
+- Stores, listings, routes, zones, heat or incidents: use <DocLink to="map">Map</DocLink>
 - Country-level aggregates: use <DocLink to="data-maps">Data Maps</DocLink>
 - Sortable records with no map: use <DocLink to="table">Table</DocLink>
 
 **Agent notes**
 
-- Install `fleet-map` for `FleetTracker` (`import FleetTracker from "@/components/custom/blocks/Fleet-map"`; props `fleetData`, `variant`: `"default" | "minimal" | "modern"`, `color`, `zoom`, `tileUrl`, `darkTileUrl`, `tileApiKey`, `attribution`) or `maps` for the MapLibre GL variants.
-- `Maps` takes no data props. Its props are `variant`, `color`, `center` (`[lng, lat]`), `zoom`, `height` (default `480`), `className`, `lightStyleUrl` and `darkStyleUrl`; the stops, listings and zones are constants in the file.
-- `fleet-map` depends on `leaflet` and `react-leaflet`; `maps` depends on `maplibre-gl`.
-- Each `Vehicle` in `fleetData` needs `id`, `location`, `lat`, and `lng` (plus optional `status` and `speed`).
-- Selection between the sidebar list and map markers is synchronized bidirectionally.
+- Install `fleet-map` (`import FleetTracker from "@/components/custom/blocks/Fleet-map"`). The agent must ask which of the three looks the user wants.
+- It depends on `maplibre-gl` (through `ui-map-kit`), `leaflet` and `react-leaflet`. Each `Vehicle` needs `id`, `location`, `lat` and `lng`; `status` and `speed` are optional.
+- Selection between the list and the pins is synchronised in both directions.
 
 </AgentBrief>
 
@@ -377,158 +179,39 @@ Eight minimalist OpenFreeMap Positron MapLibre GL map variants with floating KPI
       </tr>
     </thead>
     <tbody>
-      <tr>
-        <td>
-          <code>fleetData</code>
-        </td>
-        <td>
-          <code>Vehicle[]</code>
-        </td>
-        <td>
-          <strong>Required</strong>
-        </td>
-        <td>
-          Array of objects containing vehicle info. Requires <code>id</code>,{" "}
-          <code>location</code> (string), and geographic coordinates (
-          <code>lat</code>, <code>lng</code>). Optionally accepts{" "}
-          <code>status</code> ("active" | "idle" | "maintenance") and{" "}
-          <code>speed</code> (a string such as <code>"45 mph"</code>).
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>variant</code>
-        </td>
-        <td>
-          <code>"default" | "minimal" | "modern"</code>
-        </td>
-        <td>
-          <code>"default"</code>
-        </td>
-        <td>
-          <code>default</code> is a split view, <code>minimal</code> floats
-          the list over the map, <code>modern</code> is the glass treatment
-          from Profile Page: an aurora behind, a frosted list, a glass-edged map.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>color</code>
-        </td>
-        <td>
-          <code>
-            "primary" | "indigo" | "rose" | "emerald" | "zinc" | (hex string)
-          </code>
-        </td>
-        <td>
-          <code>"primary"</code>
-        </td>
-        <td>
-          Applies global color themes to the active map markers, sidebar icons,
-          and focus rings.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>zoom</code>
-        </td>
-        <td>
-          <code>number</code>
-        </td>
-        <td>
-          <code>15</code>
-        </td>
-        <td>
-          Initial zoom level and active vehicle focus zoom level. Defaults to <code>15</code> for street/neighborhood detail.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>tileApiKey</code>
-        </td>
-        <td>
-          <code>string</code>
-        </td>
-        <td>
-          <code>undefined</code>
-        </td>
-        <td>
-          Optional CARTO API key if you choose to use CARTO Basemaps. By default, OpenStreetMap tiles are used with zero API key required.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>tileUrl</code>
-        </td>
-        <td>
-          <code>string</code>
-        </td>
-        <td>
-          <code>OpenStreetMap tile URL</code>
-        </td>
-        <td>
-          Custom basemap raster tile URL template for light mode (e.g., <code>https://&#123;s&#125;.tile.openstreetmap.org/&#123;z&#125;/&#123;x&#125;/&#123;y&#125;.png</code>).
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>darkTileUrl</code>
-        </td>
-        <td>
-          <code>string</code>
-        </td>
-        <td>
-          <code>undefined</code>
-        </td>
-        <td>
-          Custom raster tile URL template for dark mode. If omitted, standard OpenStreetMap tiles are dynamically dark-graded.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>attribution</code>
-        </td>
-        <td>
-          <code>string</code>
-        </td>
-        <td>
-          OpenStreetMap credit (CARTO credit when <code>tileApiKey</code> is set)
-        </td>
-        <td>
-          Attribution HTML passed to the tile layer.
-        </td>
-      </tr>
+      <tr><td><code>fleetData</code></td><td><code>Vehicle[]</code></td><td><strong>Required</strong></td><td><code>id</code>, <code>location</code>, <code>lat</code>, <code>lng</code>; optional <code>status</code> (<code>"active" | "idle" | "maintenance"</code>) and <code>speed</code> (a string such as <code>"45 mph"</code>).</td></tr>
+      <tr><td><code>variant</code></td><td><code>"maplibre" | "default" | "minimal"</code></td><td><code>"maplibre"</code></td><td>The vector map from the Map page, the same split layout on Leaflet tiles, or a floating list over a full-bleed Leaflet map.</td></tr>
+      <tr><td><code>color</code></td><td><code>"primary" | "indigo" | "rose" | "emerald" | "zinc" | hex</code></td><td><code>"primary"</code></td><td>Accent for the icon chip, the selected pin and focus rings.</td></tr>
+      <tr><td><code>zoom</code></td><td><code>number</code></td><td><code>15</code></td><td>Opening zoom and the zoom used when a vehicle is selected (one lower on the vector map, which counts zoom differently).</td></tr>
+      <tr><td><code>tileApiKey</code></td><td><code>string</code></td><td><code>undefined</code></td><td>Leaflet looks only. CARTO API key; without it OpenStreetMap tiles are used with no key.</td></tr>
+      <tr><td><code>tileUrl</code> / <code>darkTileUrl</code></td><td><code>string</code></td><td>OpenStreetMap</td><td>Leaflet looks only. Raster tile URL templates for light and dark mode. Without <code>darkTileUrl</code> the light tiles are inverted in dark mode.</td></tr>
+      <tr><td><code>attribution</code></td><td><code>string</code></td><td>OpenStreetMap credit</td><td>Attribution HTML passed to the tile layer.</td></tr>
     </tbody>
   </table>
 </div>
 
 ## Works with other components
 
-Pair `FleetTracker` with <DocLink to="data-maps">Data Maps</DocLink> for country-level choropleth analytics, <DocLink to="table">Table</DocLink> for dispatch logs, and <DocLink to="live-pulse-pill">Live Pulse Pill</DocLink> for active telemetry badges.
+- <DocLink to="map">Map</DocLink> for stores, listings, routes, zones, heat and incidents on MapLibre.
+- <DocLink to="data-maps">Data Maps</DocLink> for country-level choropleth analytics.
+- <DocLink to="table">Table</DocLink> for dispatch logs beside the tracker.
+- <DocLink to="live-pulse-pill">Live Pulse Pill</DocLink> for live telemetry badges.
 
-## What is the difference between `fleet-map` and `maps`?
+## How does sidebar-to-map synchronisation work?
 
-`fleet-map` installs `FleetTracker`: a vehicle list and a React-Leaflet map that you feed with `fleetData`. `maps` installs `Maps`: eight MapLibre GL variants (routes, delivery zones, heatmap, clustering and more) that run on sample data and take `variant`, `center`, `zoom` and style URLs. Install the one you need.
-
-## How does sidebar-to-map synchronization work?
-
-Clicking a vehicle in the sidebar flies the map to its `lat` and `lng` at the `zoom` level over about 1.5 seconds. Clicking a marker selects the same vehicle in the list. The search box filters the list by `id` or `location`. On narrow screens the list and map swap behind a toggle button.
+Clicking a vehicle flies the map to its `lat` and `lng` at the `zoom` level over about 1.5 seconds. Clicking a pin selects the same vehicle in the list. The search box filters by `id` or `location`, and the status tabs filter by `status`. On narrow screens the list and map swap behind a button.
 
 ## How do I pass my own vehicles to FleetTracker?
 
-Give `fleetData` an array of `Vehicle` objects: `id` (string), `location` (string), `lat` and `lng` (numbers), plus an optional `status` of `"active"`, `"idle"` or `"maintenance"` and a `speed` display string such as `"45 mph"`. Update the array from your telemetry source and the list and markers follow.
+Give `fleetData` an array of `Vehicle` objects: `id`, `location`, `lat` and `lng`, plus an optional `status` of `"active"`, `"idle"` or `"maintenance"` and a `speed` display string. Update the array from your telemetry source and the list and pins follow.
 
 ## Which map tiles does FleetTracker use, and can I change them?
 
-It uses OpenStreetMap raster tiles with no API key. Pass `tileUrl` and `darkTileUrl` to use another raster provider, or `tileApiKey` to switch to CARTO basemaps. Without `darkTileUrl`, dark mode inverts the light tiles with a CSS filter. The built-in layouts hide Leaflet's attribution control, so show your tile credit elsewhere.
-
-## Can I use my own data with the Maps variants?
-
-Not through props. `Maps` takes only `variant`, `color`, `center` as `[lng, lat]`, `zoom`, `height`, `className`, `lightStyleUrl` and `darkStyleUrl`. The stops, listings, zones and heat points are constants in the installed file, so edit those to show your own locations. Pass style URLs to replace the OpenFreeMap basemap.
+The `maplibre` look uses OpenFreeMap vector tiles with no key. `default` and `minimal` use OpenStreetMap raster tiles with no API key. Pass `tileUrl` and `darkTileUrl` for another raster provider, or `tileApiKey` for CARTO basemaps. The built-in layouts hide Leaflet's attribution control, so credit your tile provider elsewhere.
 
 ## Does the Fleet Tracker work with server rendering and Vite?
 
-Yes. `leaflet` and `react-leaflet` are imported in an effect after mount, not at module scope, so server rendering never touches the DOM and you need no `next/dynamic`. The file has no `next/*` imports. `Maps` mounts its WebGL map only near the viewport, which keeps pages with many maps under the browser's context limit.
+Yes. `maplibre-gl`, `leaflet` and `react-leaflet` are imported in an effect after mount, so server rendering never touches the DOM and no `next/dynamic` is needed. The file has no `next/*` imports.
 
 <DocsJsonLd slug="fleet-tracker" />
 <FaqJsonLd slug="fleet-tracker" />
