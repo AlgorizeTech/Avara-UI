@@ -23,152 +23,157 @@ npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
 npx shadcn@latest add @avara-ui/secure-envelope
 ```
 
-## Confidential Folder (Slide-Out Sleeve / Stay Hungry Variant)
+## Voucher
 
-A golden manila dossier folder with a stamped CONFIDENTIAL badge and a hot pink card that slides out of it.
+A reward voucher in a tinted sleeve. One click slides the card out and flips it to its terms; the next click puts it back.
 
-- `cardDesign="confidential-folder"` is the manila folder with its top tab, red stamp and hot pink slide-out card.
-- `interactionMode="step-flip"` splits the animation into three clicks: the card slides out, flips to the memorandum on its back, then returns inside.
+- `interactionMode="auto-flip"` runs the slide-out and the 180° flip on the first click, so the voucher is always read in one go.
 
 ```tsx
-import { SecureEnvelope, type SecureEnvelopeData } from "@/components/custom/blocks/SecureEnvelopeBlock";
+import { SecureEnvelope } from "@/components/custom/blocks/SecureEnvelopeBlock";
 
-const confidentialData: SecureEnvelopeData = {
-  idNumber: "ID · 0042",
-  tagline: "STAY\nHUNGRY",
-  subTagline: "STAY FOOLISH · CLASSIFIED",
-  stampBadge: "CONFIDENTIAL",
-  dossierNumber: "DOSSIER // SEC-0042",
-};
+export default function VoucherExample() {
+  return (
+    <SecureEnvelope
+      interactionMode="auto-flip"
+      data={{
+        sleeveTitle: "Designed to endure",
+        sleeveSubtitle: "Crafted for those who value timeless clarity.",
+        frontTitle: "Exclusive Access",
+        frontSubtitle: "Limited edition membership and premium reward voucher.",
+        highlightQuote: "Unlock 50% off on all annual pro plans.",
+      }}
+    />
+  );
+}
+```
+
+## Confidential folder
+
+A manila dossier folder stamped CONFIDENTIAL, with a hot pink card that slides out of it.
+
+- `cardDesign="confidential-folder"` is the manila folder with its tab and red stamp. `color` repaints the card, not the folder.
+
+```tsx
+import { SecureEnvelope } from "@/components/custom/blocks/SecureEnvelopeBlock";
 
 export default function ConfidentialFolderExample() {
   return (
-    <div className="w-full flex items-center justify-center py-12">
-      <SecureEnvelope
-        cardDesign="confidential-folder"
-        interactionMode="step-flip"
-        data={confidentialData}
-      />
-    </div>
+    <SecureEnvelope
+      cardDesign="confidential-folder"
+      data={{
+        idNumber: "ID · 0042",
+        tagline: "STAY\nHUNGRY",
+        subTagline: "STAY FOOLISH · CLASSIFIED",
+        stampBadge: "CONFIDENTIAL",
+        dossierNumber: "DOSSIER // SEC-0042",
+      }}
+    />
   );
 }
 ```
 
-## Biometric NFC SmartCard (Quantum Vault Variant)
+## Smart card
 
-A biometric identity smartcard in an encrypted key vault sleeve, with a chip, NFC glyph and clearance badge.
+A biometric identity card in a key-vault sleeve, with a chip, NFC glyph and clearance badge. The back carries the signature strip and key.
 
-- `cardDesign="smart-card"` is the Quantum Key Vault smartcard layout.
-- `interactionMode="step-flip"` splits the animation into three clicks: open to the front, flip to the magnetic stripe and credentials, then close.
+- `cardDesign="smart-card"` is the dark smart card. Three clicks: open, flip to the signature side, close.
 
 ```tsx
-import { SecureEnvelope, type SecureEnvelopeData } from "@/components/custom/blocks/SecureEnvelopeBlock";
+import { SecureEnvelope } from "@/components/custom/blocks/SecureEnvelopeBlock";
 
-const smartCardData: SecureEnvelopeData = {
-  holderName: "Dr. Kaelen Vance",
-  roleTitle: "CHIEF ARCHITECT",
-  authLevel: "LEVEL 09 // OMNI",
-};
-
-export default function CyberSmartCardExample() {
+export default function SmartCardExample() {
   return (
-    <div className="w-full flex items-center justify-center py-12">
-      <SecureEnvelope
-        cardDesign="smart-card"
-        interactionMode="step-flip"
-        data={smartCardData}
-      />
-    </div>
+    <SecureEnvelope
+      cardDesign="smart-card"
+      data={{
+        holderName: "Dr. Kaelen Vance",
+        roleTitle: "CHIEF ARCHITECT",
+        authLevel: "LEVEL 09 // OMNI",
+      }}
+    />
   );
 }
 ```
 
-## Auto Flip (Classic Voucher / Classified)
+## Train ticket
 
-The first click slides the card out and flips it in place to its back; the second flips it back and returns it inside.
+A rail ticket with passenger, route and seat wells and a tear-off barcode stub. The back is the operator's face.
 
-- `interactionMode="auto-flip"` runs the whole slide-out and 180° flip on the first click.
+- `cardDesign="train-ticket"` is the ticket layout, with the route split into origin and destination.
 
 ```tsx
-import { SecureEnvelope, type SecureEnvelopeData } from "@/components/custom/blocks/SecureEnvelopeBlock";
+import { SecureEnvelope } from "@/components/custom/blocks/SecureEnvelopeBlock";
 
-const voucherData: SecureEnvelopeData = {
-  frontTitle: "Exclusive Access",
-  frontSubtitle: "Limited edition membership and premium reward voucher.",
-  highlightQuote: "Unlock 50% off on all annual pro plans.",
-};
-
-export default function AutoFlipSecureEnvelopeExample() {
+export default function TrainTicketExample() {
   return (
-    <div className="w-full flex items-center justify-center py-12">
-      <SecureEnvelope
-        interactionMode="auto-flip"
-        data={voucherData}
-      />
-    </div>
+    <SecureEnvelope
+      cardDesign="train-ticket"
+      data={{
+        passengerName: "Barbara M. Sandoval",
+        routeText: "ZÜRICH HB - PARIS-EST",
+        seatNumber: "18A",
+        trainNumber: "6",
+      }}
+    />
   );
 }
 ```
 
-## Train Online Ticket (Hyperbolt Express Variant)
+## Boarding pass
 
-A high-speed rail ticket with passenger details, a vertical barcode and a tear-off stub, in a bullet-train sleeve.
+A boarding pass with large origin and destination codes, flight details and a stub. The back lists lounge, tier and baggage.
 
-- `cardDesign="train-ticket"` is the Hyperbolt Express ticket layout, for both the card and the outer sleeve.
-- `interactionMode="step-flip"` splits the animation into three clicks: open to the front ticket, flip to the route overview, then close.
+- `cardDesign="boarding-pass"` reads `flightRoute` and splits it into the two big airport codes.
 
 ```tsx
-import { SecureEnvelope, type SecureEnvelopeData } from "@/components/custom/blocks/SecureEnvelopeBlock";
+import { SecureEnvelope } from "@/components/custom/blocks/SecureEnvelopeBlock";
 
-const ticketData: SecureEnvelopeData = {
-  passengerName: "Barbara M. Sandoval",
-  routeText: "ZÜRICH HB - PARIS-EST",
-  seatNumber: "18A",
-  trainNumber: "6",
-};
-
-export default function TrainOnlineTicketExample() {
+export default function BoardingPassExample() {
   return (
-    <div className="w-full flex items-center justify-center py-12">
-      <SecureEnvelope
-        cardDesign="train-ticket"
-        interactionMode="step-flip"
-        data={ticketData}
-      />
-    </div>
+    <SecureEnvelope
+      cardDesign="boarding-pass"
+      data={{
+        passengerName: "Alexander V. Wright",
+        flightRoute: "JFK ➔ LHR",
+        flightNumber: "SA-892",
+        gate: "G-14",
+        seatNumber: "02K",
+      }}
+    />
   );
 }
 ```
 
 ## About Shadcn Secure Envelope
 
-**What it is.** `SecureEnvelope` renders an interactive sleeve with an SVG thumb scoop and a double-sided card (`confidential-folder`, `smart-card`, `train-ticket`, or classic voucher) that glides out, lands on the sleeve, and flips 180° in 3D.
+**What it is.** `SecureEnvelope` is a tinted sleeve with a double-sided card inside. Hover pulls the card out of the thumb scoop, a click slides it free and lands it on top, and it flips in 3D to its back. Five designs: voucher, confidential folder, smart card, train ticket and boarding pass.
 
-**How it is built.** Supports `step-flip` (3-click open → flip → close) and `auto-flip` (immediate slide + flip), full keyboard control (`Tab`, `Enter`/`Space`, `Escape`), and touch tap triggers.
+**How it is built.** One state machine drives the card with CSS transforms, so it needs no animation library. Sleeve and card are sized in `em` from the sleeve width, so the whole piece scales down together. Colours come from the theme tokens and the `color` prop, icons are the animated Lucide set, and `prefers-reduced-motion` skips the movement.
 
-**When to use it.** Use `SecureEnvelope` for digital rail/event tickets, VIP access passes, security dossiers, and interactive reward vouchers.
+**When to use it.** Use it to reveal one pass: a ticket, a VIP pass, a dossier or a voucher. It is a single hero object, about 320 px wide, not a list of cards.
 
 ## For AI agents
 
 **When to use**
 
-- Interactive sleeved passes, tickets, NFC smartcards, and classified dossiers with 3D front/back flip
+- One interactive pass that slides out of a sleeve and flips: a ticket, smart card, dossier or voucher
 
 **When not to use**
 
-- Multi-card fintech wallets — use [Wallet](https://avaraui.com/docs/reactjs/wallet)
-- File/photo folders — use [Folder](https://avaraui.com/docs/reactjs/folder)
+- A stack of payment cards: use [Wallet](https://avaraui.com/docs/reactjs/wallet)
+- Files or photos in a folder: use [Folder](https://avaraui.com/docs/reactjs/folder)
 
 **Agent notes**
 
-- Named exports: `SecureEnvelope`, `type SecureEnvelopeData` from `@/components/custom/blocks/SecureEnvelopeBlock`
-- Choose `cardDesign` (`"confidential-folder" | "smart-card" | "train-ticket"`) and `interactionMode` (`"step-flip" | "auto-flip"`)
+- Import `SecureEnvelope` and `type SecureEnvelopeData` from `@/components/custom/blocks/SecureEnvelopeBlock`
+- Set `cardDesign` to `"classified"` (default), `"confidential-folder"`, `"smart-card"`, `"train-ticket"` or `"boarding-pass"`, and pass the matching fields in `data`. Ask the user which design they want
 
-**Ask before you pick.** This page has 4 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+**Ask before you pick.** This page has 5 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
 
-All 4 options as live previews: https://avaraui.com/view/secure-envelope
+All 5 options as live previews: https://avaraui.com/view/secure-envelope
 
-**When to use it.** An interactive sleeve with a double-sided card that slides out, lands on the sleeve and flips in 3D. Four designs: a confidential dossier folder, a biometric smartcard, a classic voucher and a rail ticket.
+**When to use it.** An interactive sleeve with a double-sided card that slides out, lands on the sleeve and flips in 3D. Five designs: a classic voucher, a confidential dossier folder, a biometric smartcard, a rail ticket and a boarding pass.
 
 **When to use something else:**
 
@@ -177,11 +182,11 @@ All 4 options as live previews: https://avaraui.com/view/secure-envelope
 
 **Gotchas:**
 
-- All four are the one `secure-envelope` item: install it once and set `cardDesign` from the index.
-- `interactionMode` is how it moves, not a design: `step-flip` takes three clicks (slide out, flip, return) and `auto-flip` slides and flips on the first click.
+- All five are the one `secure-envelope` item: install it once and set `cardDesign` from the index.
+- `interactionMode` is how it moves, not a design: `step-flip` (the default) takes three clicks (slide out, flip, return) and `auto-flip` slides and flips on the first click.
 - Each design reads its own fields from `data` (for example `holderName` for the smartcard, `passengerName` for the ticket), so pass the fields for the design you picked.
 
-### The 4 variants
+### The 5 variants
 
 1. **Confidential folder** (`confidential-folder`): A manila dossier folder with a CONFIDENTIAL stamp and a hot pink card that slides out of it.
    - Live: https://avaraui.com/view/secure-envelope/confidential-folder
@@ -190,7 +195,7 @@ All 4 options as live previews: https://avaraui.com/view/secure-envelope
    - Traits: manila folder, stamp badge, step-flip, slide-out card
    - Install: `npx shadcn@latest add @avara-ui/secure-envelope`
    - Set these props: `{"cardDesign":"confidential-folder"}`
-   - Docs: https://avaraui.com/docs/nextjs/secure-envelope#confidential-folder-slide-out-sleeve-stay-hungry-variant
+   - Docs: https://avaraui.com/docs/nextjs/secure-envelope#confidential-folder
 2. **Biometric smartcard** (`smart-card`): An identity smartcard in an encrypted key-vault sleeve, with a chip, NFC glyph and clearance badge.
    - Live: https://avaraui.com/view/secure-envelope/smart-card
    - Best for: a VIP access pass or digital ID; a security or fintech product page
@@ -198,14 +203,14 @@ All 4 options as live previews: https://avaraui.com/view/secure-envelope
    - Traits: smartcard, chip and NFC glyph, clearance badge, step-flip
    - Install: `npx shadcn@latest add @avara-ui/secure-envelope`
    - Set these props: `{"cardDesign":"smart-card"}`
-   - Docs: https://avaraui.com/docs/nextjs/secure-envelope#biometric-nfc-smartcard-quantum-vault-variant
+   - Docs: https://avaraui.com/docs/nextjs/secure-envelope#smart-card
 3. **Classic voucher** (`classic-voucher`): A reward voucher in a sleeve: the first click slides it out and flips it, the second returns it.
    - Live: https://avaraui.com/view/secure-envelope/classic-voucher
    - Best for: a reward or discount voucher; a membership offer
    - Avoid if: you need passenger or seat details
    - Traits: voucher, auto-flip, default design
    - Install: `npx shadcn@latest add @avara-ui/secure-envelope`
-   - Docs: https://avaraui.com/docs/nextjs/secure-envelope#auto-flip-classic-voucher-classified
+   - Docs: https://avaraui.com/docs/nextjs/secure-envelope#voucher
 4. **Rail ticket** (`train-ticket`): A high-speed rail ticket with passenger details, a vertical barcode and a tear-off stub.
    - Live: https://avaraui.com/view/secure-envelope/train-ticket
    - Best for: travel, event or transport ticketing; a booking confirmation
@@ -213,56 +218,67 @@ All 4 options as live previews: https://avaraui.com/view/secure-envelope
    - Traits: ticket, barcode, tear-off stub, step-flip
    - Install: `npx shadcn@latest add @avara-ui/secure-envelope`
    - Set these props: `{"cardDesign":"train-ticket"}`
-   - Docs: https://avaraui.com/docs/nextjs/secure-envelope#train-online-ticket-hyperbolt-express-variant
+   - Docs: https://avaraui.com/docs/nextjs/secure-envelope#train-ticket
+5. **Boarding pass** (`boarding-pass`): A boarding pass with large origin and destination codes, flight details and a barcode stub.
+   - Live: https://avaraui.com/view/secure-envelope/boarding-pass
+   - Best for: airline or travel booking confirmations; a VIP lounge or priority-boarding pass
+   - Avoid if: there is no route, flight or passenger to show
+   - Traits: boarding pass, airport codes, barcode stub, step-flip
+   - Install: `npx shadcn@latest add @avara-ui/secure-envelope`
+   - Set these props: `{"cardDesign":"boarding-pass"}`
+   - Docs: https://avaraui.com/docs/nextjs/secure-envelope#boarding-pass
 
 ## Props Reference
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `data` | `SecureEnvelopeData \| SecureEnvelopeData[]` | `undefined` | Structured data object containing all ticket, pass, keycard, voucher, and card metric properties. Can also be passed as an array. |
-| `cardDesign` | `"confidential-folder" \| "smart-card" \| "train-ticket" \| "classified"` | `"classified"` | Selects the visual template: `"confidential-folder"` for the signature manila folder & hot-pink Stay Hungry card, `"smart-card"` for biometric NFC smartcards, `"train-ticket"` for European railway tickets, or `"classified"` for vintage dossiers. |
-| `interactionMode` | `"auto-flip" \| "step-flip"` | `"auto-flip"` | Controls opening behavior: `"auto-flip"` opens and flips automatically on 1st click; `"step-flip"` splits the interaction into 3 clicks (Click 1 opens, Click 2 flips, Click 3 closes). |
-| `passengerName` | `string` | `"Barbara M. Sandoval"` | Name of passenger printed on the train ticket. |
-| `routeText` | `string` | `"ZÜRICH HB - PARIS-EST"` | Train route printed across the blue banner and solid black badge. |
-| `seatNumber` | `string` | `"18A"` | Assigned train seat number. |
-| `trainNumber` | `string` | `"6"` | Assigned train carriage/train number. |
-| `date` | `string` | `"25/11/2024"` | Scheduled date of travel. |
-| `departureTime` | `string` | `"06.30"` | Departure timestamp. |
-| `trainCompany` | `string` | `"HYPERBOLT EXPRESS"` | Transit brand printed on the sleeve cover and ticket back. |
-| `slogan` | `string` | `"UNLEASH THE POWER OF SPEED WITH HYPERBOLT EXPRESS"` | High-speed transit slogan on the sleeve and ticket back. |
-| `barcodeNumber` | `string` | `"0 734664 235788"` | Code string for the vertical barcodes. |
-| `websiteUrl` | `string` | `"HYPERBOLTEXPRESS.COM"` | Website URL printed on the sleeve and reverse side. |
-| `color` | `string` | `undefined (var(--primary))` | Custom theme accent color override for the envelope sleeve and accents. Accepts preset names (`"emerald"`, `"indigo"`, `"rose"`, `"lavender"`, `"zinc"`) or any valid CSS hex/color. |
-| `folderColor` | `string` | `undefined` | Alias for `color`. Optional custom theme color override for the folder sleeve and accents. |
-| `initialPeek` | `number` | `38` | Horizontal pixel distance the card peeks out from the notch in resting idle state. |
-| `hoverPeek` | `number` | `88` | Horizontal pixel distance the card glides out on hover before being clicked. |
-| `cardVariant` | `"adaptive" \| "ivory"` | `"adaptive"` | Switches between dynamic dual-theme adaptivity (light in Light Mode, dark in Dark Mode) and classic physical ivory cardstock. |
-| `defaultOpen` | `boolean` | `false` | Whether the folder opens directly in its elevated resting state. |
-| `onOpenChange` | `(open: boolean) => void` | `undefined` | Callback fired whenever the card opens or returns inside the sleeve. |
+| `cardDesign` | `"classified" \| "confidential-folder" \| "smart-card" \| "train-ticket" \| "boarding-pass"` | `"classified"` | Which sleeve and card to draw. `"classified"` is the voucher. |
+| `interactionMode` | `"step-flip" \| "auto-flip"` | `"step-flip"` | `step-flip` takes three clicks (open, flip, close). `auto-flip` opens and flips on the first click. |
+| `data` | `SecureEnvelopeData \| SecureEnvelopeData[]` | `undefined` | The text on the sleeve and card. Fields you leave out use sample copy. An array uses its first item. The same fields also work as flat props. |
+| `color` | `string` | `undefined` (theme primary) | Accent for the sleeve, headers and filled card backs. A preset name (`"emerald"`, `"indigo"`, `"rose"`, `"lavender"`, `"zinc"`) or any CSS colour. `folderColor` is an alias. |
+| `initialPeek` | `number` | `38` | Pixels the card shows past the sleeve edge at rest. Capped at 14% of the sleeve width. |
+| `hoverPeek` | `number` | `88` | Pixels it slides out on hover. Capped at 30% of the sleeve width. |
+| `cardVariant` | `"adaptive" \| "ivory"` | `"adaptive"` | `adaptive` follows light and dark mode. `ivory` keeps warm cardstock in both. |
+| `centerIcon` | `ReactNode` | `undefined` | Replaces the emblem on the sleeve. |
+| `defaultOpen` | `boolean` | `false` | Starts with the card already out on the sleeve. |
+| `onOpenChange` | `(open: boolean) => void` | `undefined` | Called when the card starts to open or to go back in. |
+| `sleeveClassName`, `cardClassName` | `string` | `undefined` | Extra classes for the sleeve box and the card. |
+
+### Data fields by design
+
+| Design | Fields |
+| --- | --- |
+| All | `sleeveTitle`, `sleeveSubtitle` |
+| `classified` | `frontBadge`, `frontSerial`, `frontTitle`, `frontSubtitle`, `frontStamp`, `stampSuffix`, `barcodeText`, `clearanceLevel`, `cardCategory`, `cardDate`, `cardTitle`, `statement`, `highlightQuote`, `authorText`, `metrics` |
+| `confidential-folder` | `idNumber`, `tagline`, `subTagline`, `stampBadge`, `dossierNumber`, `cardTitle`, `cardSubtitle`, `statement`, `barcodeText`, `metrics` |
+| `smart-card` | `holderName`, `roleTitle`, `department`, `authLevel`, `accessId`, `expiryDate`, `chipSerial`, `securityKey`, `hashSignature` |
+| `train-ticket` | `ticketTitle`, `passengerName`, `routeText`, `date`, `departureTime`, `seatNumber`, `trainNumber`, `trainCompany`, `slogan`, `barcodeNumber`, `websiteUrl` |
+| `boarding-pass` | `ticketTitle`, `passengerName`, `flightRoute` (or `origin` and `destination`), `flightNumber`, `gate`, `boardingTime`, `seatNumber`, `cabinClass`, `airlineCompany`, `slogan`, `eticketNumber`, `websiteUrl` |
 
 ## Works with other components
 
-- Compare with [Wallet](https://avaraui.com/docs/reactjs/wallet) for multi-card fintech pockets or [Card](https://avaraui.com/docs/reactjs/card) for static boarding passes.
+- Use [Wallet](https://avaraui.com/docs/reactjs/wallet) instead when you need a pocket of several payment cards.
+- Pair it with [Card](https://avaraui.com/docs/reactjs/card) for the static version of the same ticket in a list or an email.
 
 ## How do I choose the card design in SecureEnvelope?
 
-Set `cardDesign` to `"confidential-folder"`, `"smart-card"` or `"train-ticket"`. Leaving it as the default `"classified"` gives the classic voucher. Each design reads its own fields from `data`, so pass the fields that match the design you picked.
+Set `cardDesign` to `"confidential-folder"`, `"smart-card"`, `"train-ticket"` or `"boarding-pass"`. Leaving it out gives the voucher (`"classified"`). Each design reads its own fields from `data`, so pass the fields in the table above for the design you picked.
 
 ## What is the difference between step-flip and auto-flip?
 
-`step-flip` splits the interaction into three clicks: slide out, flip 180° to the back, then return inside. `auto-flip` slides out and flips to the back on the first click and returns inside on the second. `auto-flip` is the default `interactionMode`.
+`step-flip` (the default) takes three clicks: slide out, flip to the back, then return inside. `auto-flip` slides out and flips on the first click and returns inside on the second.
 
-## How do I fill in the train ticket details?
+## How do I recolour the sleeve and card?
 
-Pass a `SecureEnvelopeData` object in `data` with fields such as `passengerName`, `routeText`, `seatNumber`, `trainNumber`, `date`, `departureTime`, `trainCompany`, `slogan` and `barcodeNumber`. Any field you omit falls back to the built-in sample value shown in the props table.
+Pass `color` with a preset name or any CSS colour. It tints the sleeve, fills the ticket headers and the filled card backs, and the on-colour text switches between light and dark for contrast. The folder stays manila and only its card takes the colour.
+
+## How do I change how far the card peeks out?
+
+Set `initialPeek` for the resting distance and `hoverPeek` for the hover distance, both in pixels. They are capped at 14% and 30% of the sleeve width, so a small sleeve never shows the whole card.
 
 ## Can SecureEnvelope be used with a keyboard or on touch screens?
 
-Yes. Tab focuses the envelope, and `Enter`, `Space` and `Escape` drive the open, flip and close steps. On touch screens a tap does the same as a click. No gesture library is needed for either input.
-
-## When should I use SecureEnvelope instead of Wallet or Card?
-
-Choose `SecureEnvelope` for a single pass that slides out of a sleeve and flips, such as a rail ticket, VIP pass, dossier or voucher. Use [Wallet](https://avaraui.com/docs/reactjs/wallet) for a pocket of several payment cards and [Card](https://avaraui.com/docs/reactjs/card) for static content.
+Yes. The sleeve is a `role="button"` that Tab can focus. `Enter` and `Space` open, flip and close, and `Escape` closes it. A tap does the same as a click, and the hover peek is ignored for touch input.
 
 ---
 

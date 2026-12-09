@@ -26,6 +26,10 @@ export interface SelectionFrameProps {
   padding?: number;
   /** Render inline (for text spans) instead of block. Default true. */
   inline?: boolean;
+  /** A name tag under the frame, like the layer name in a design tool. */
+  label?: React.ReactNode;
+  /** Show the frame. Turning it off blurs the frame out without moving the content. Default true. */
+  active?: boolean;
   className?: string;
 }
 
@@ -66,6 +70,8 @@ export function SelectionFrame({
   radius = 0,
   padding = 4,
   inline = true,
+  label,
+  active = true,
   className,
 }: SelectionFrameProps) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -116,7 +122,15 @@ export function SelectionFrame({
       </span>
 
       {fw > 0 && (
-        <>
+        <span
+          aria-hidden
+          className="pointer-events-none absolute left-0 top-0 block transition-[opacity,filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+          style={{
+            opacity: active ? 1 : 0,
+            filter: active ? "none" : "blur(6px)",
+            lineHeight: 1.4,
+          }}
+        >
           {/* frame */}
           <svg
             className="absolute pointer-events-none overflow-visible"
@@ -156,6 +170,7 @@ export function SelectionFrame({
               key={key}
               pop={animateHandles}
               delay={0.28 + i * 0.05}
+              active={active}
               style={{
                 left: cx - padding,
                 top: cy - padding,
@@ -166,11 +181,25 @@ export function SelectionFrame({
                 boxSizing: "border-box",
                 border: `${STROKE}px solid ${color}`,
                 borderRadius: handles === "circle" ? "9999px" : 1,
-                boxShadow: "0 1px 2px rgba(0,0,0,0.12)",
+                boxShadow: "0 1px 2px rgba(0,0,0,0.08), 0 4px 10px -4px rgba(0,0,0,0.22)",
               }}
             />
           ))}
-        </>
+
+          {label ? (
+            <span
+              className="absolute left-0 whitespace-nowrap rounded-full px-2.5 py-0.5 text-[11px] font-medium text-white shadow-[0_1px_2px_rgba(0,0,0,0.08),0_6px_14px_-6px_rgba(0,0,0,0.28)] transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+              style={{
+                top: fh - padding + 10,
+                left: -padding,
+                background: color,
+                transform: active ? "translateY(0)" : "translateY(-6px)",
+              }}
+            >
+              {label}
+            </span>
+          ) : null}
+        </span>
       )}
       <style>{KEYFRAMES}</style>
     </span>
@@ -184,11 +213,13 @@ export function SelectionFrame({
 function FrameHandle({
   pop,
   delay,
+  active,
   style,
 }: {
   pop: boolean;
   /** Seconds. */
   delay: number;
+  active: boolean;
   style: React.CSSProperties;
 }) {
   const [popIn] = useState(pop);
@@ -196,10 +227,14 @@ function FrameHandle({
     <span
       aria-hidden
       className={cn(
-        "absolute pointer-events-none bg-background",
+        "absolute pointer-events-none bg-card transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
         popIn && "selection-frame-handle",
       )}
-      style={{ animationDelay: popIn ? `${delay}s` : undefined, ...style }}
+      style={{
+        animationDelay: popIn ? `${delay}s` : undefined,
+        transform: active ? "scale(1)" : "scale(0.5)",
+        ...style,
+      }}
     />
   );
 }

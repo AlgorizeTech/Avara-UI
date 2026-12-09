@@ -23,33 +23,32 @@ npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
 npx shadcn@latest add @avara-ui/toggle
 ```
 
-## Soft
+## Save
 
-A quiet well that tints with the theme accent when pressed; a check blurs in beside the label.
+A save button on an article row. The label and the bookmark follow the state.
 
-- Default `variant="soft"` tints the pressed toggle. `indicator` adds the check.
+- Control `pressed` with `onPressedChange` to swap the label.
 
 ```tsx
 "use client";
 
 import { Toggle } from "@/components/custom/blocks/ToggleBlock";
-import { BrandMark } from "@/components/custom/ui/brand-marks";
+import { BookmarkIcon } from "@/components/custom/ui/animated-icons";
+import { useState } from "react";
 
-export default function StackToggles() {
+export default function SaveArticle() {
+  const [saved, setSaved] = useState(false);
+
   return (
     <div className="flex min-h-[200px] items-center justify-center rounded-[1.75rem] bg-card p-4 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] ring-1 ring-[#F7F7F6] sm:p-8 dark:ring-border/60">
-      <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
-        <Toggle indicator defaultPressed>
-          <BrandMark name="react" />
-          React
-        </Toggle>
-        <Toggle indicator>
-          <BrandMark name="nextjs" />
-          Next.js
-        </Toggle>
-        <Toggle indicator>
-          <BrandMark name="vue" />
-          Vue
+      <div className="flex w-full max-w-sm items-center justify-between gap-3">
+        <div className="min-w-0">
+          <p className="truncate text-sm font-medium text-foreground">Designing calm interfaces</p>
+          <p className="text-xs text-muted-foreground">6 min read</p>
+        </div>
+        <Toggle pressed={saved} onPressedChange={setSaved}>
+          <BookmarkIcon />
+          {saved ? "Saved" : "Save"}
         </Toggle>
       </div>
     </div>
@@ -57,29 +56,38 @@ export default function StackToggles() {
 }
 ```
 
-## Solid
+## Call controls
 
-The accent fills the pressed toggle.
+Mute, camera and share on a video call. Muted and camera-off take the solid look.
 
-- Use `variant="solid"` for a stronger on state.
+- Use `variant="solid"` for states that should stand out, such as muted.
 
 ```tsx
 "use client";
 
 import { Toggle } from "@/components/custom/blocks/ToggleBlock";
-import { BrandMark } from "@/components/custom/ui/brand-marks";
+import { MicIcon, MicOffIcon, ScreenShareIcon, VideoIcon, VideoOffIcon } from "@/components/custom/ui/animated-icons";
+import { useState } from "react";
 
-export default function SolidToggles() {
+export default function CallControls() {
+  const [muted, setMuted] = useState(false);
+  const [cameraOff, setCameraOff] = useState(false);
+  const [sharing, setSharing] = useState(false);
+
   return (
     <div className="flex min-h-[200px] items-center justify-center rounded-[1.75rem] bg-card p-4 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] ring-1 ring-[#F7F7F6] sm:p-8 dark:ring-border/60">
       <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
-        <Toggle variant="solid" indicator defaultPressed>
-          <BrandMark name="typescript" />
-          TypeScript
+        <Toggle variant="solid" pressed={muted} onPressedChange={setMuted}>
+          {muted ? <MicOffIcon /> : <MicIcon />}
+          {muted ? "Muted" : "Mute"}
         </Toggle>
-        <Toggle variant="solid" indicator>
-          <BrandMark name="tailwind" />
-          Tailwind
+        <Toggle variant="solid" pressed={cameraOff} onPressedChange={setCameraOff}>
+          {cameraOff ? <VideoOffIcon /> : <VideoIcon />}
+          {cameraOff ? "Camera off" : "Camera"}
+        </Toggle>
+        <Toggle pressed={sharing} onPressedChange={setSharing}>
+          <ScreenShareIcon />
+          {sharing ? "Sharing" : "Share"}
         </Toggle>
       </div>
     </div>
@@ -87,11 +95,81 @@ export default function SolidToggles() {
 }
 ```
 
-## Icon only
+## Formatting
 
-Square toggles for a single logo or icon.
+Square icon toggles for an editor toolbar.
 
-- Set `iconOnly` and give each one an `aria-label`.
+- Set `iconOnly` and give each toggle an `aria-label`.
+
+```tsx
+"use client";
+
+import { Toggle } from "@/components/custom/blocks/ToggleBlock";
+import { BoldIcon, ItalicIcon, UnderlineIcon } from "@/components/custom/ui/animated-icons";
+
+export default function FormattingToggles() {
+
+  return (
+    <div className="flex min-h-[200px] items-center justify-center rounded-[1.75rem] bg-card p-4 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] ring-1 ring-[#F7F7F6] sm:p-8 dark:ring-border/60">
+      <div className="flex items-center justify-center gap-2">
+        <Toggle iconOnly aria-label="Bold" defaultPressed>
+          <BoldIcon />
+        </Toggle>
+        <Toggle iconOnly aria-label="Italic">
+          <ItalicIcon />
+        </Toggle>
+        <Toggle iconOnly aria-label="Underline">
+          <UnderlineIcon />
+        </Toggle>
+      </div>
+    </div>
+  );
+}
+```
+
+## Notifications
+
+Settings where each channel is on or off. A check blurs in when pressed.
+
+- Add `indicator` so the on state does not rely on colour alone.
+
+```tsx
+"use client";
+
+import { Toggle } from "@/components/custom/blocks/ToggleBlock";
+import { BellIcon, MailIcon, SmartphoneIcon } from "@/components/custom/ui/animated-icons";
+
+export default function NotifyMeBy() {
+
+  return (
+    <div className="flex min-h-[200px] items-center justify-center rounded-[1.75rem] bg-card p-4 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] ring-1 ring-[#F7F7F6] sm:p-8 dark:ring-border/60">
+      <div className="flex w-full max-w-sm flex-col gap-3">
+        <p className="text-sm font-medium text-foreground">Notify me by</p>
+        <div className="flex flex-wrap gap-2">
+          <Toggle indicator defaultPressed>
+            <MailIcon />
+            Email
+          </Toggle>
+          <Toggle indicator defaultPressed>
+            <BellIcon />
+            Push
+          </Toggle>
+          <Toggle indicator>
+            <SmartphoneIcon />
+            SMS
+          </Toggle>
+        </div>
+      </div>
+    </div>
+  );
+}
+```
+
+## Integrations
+
+Logo toggles for connecting tools, in the solid look.
+
+- Pass `BrandMark` (or any SVG) as the first child. It stays grey until pressed.
 
 ```tsx
 "use client";
@@ -99,19 +177,26 @@ Square toggles for a single logo or icon.
 import { Toggle } from "@/components/custom/blocks/ToggleBlock";
 import { BrandMark } from "@/components/custom/ui/brand-marks";
 
-export default function LogoToggles() {
+export default function ConnectedTools() {
+
   return (
     <div className="flex min-h-[200px] items-center justify-center rounded-[1.75rem] bg-card p-4 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] ring-1 ring-[#F7F7F6] sm:p-8 dark:ring-border/60">
-      <div className="flex items-center justify-center gap-2 sm:gap-3">
-        <Toggle iconOnly aria-label="React" defaultPressed>
-          <BrandMark name="react" />
-        </Toggle>
-        <Toggle iconOnly aria-label="Vite">
-          <BrandMark name="vite" />
-        </Toggle>
-        <Toggle iconOnly aria-label="Tailwind">
-          <BrandMark name="tailwind" />
-        </Toggle>
+      <div className="flex w-full max-w-md flex-col gap-3">
+        <p className="text-sm font-medium text-foreground">Connected tools</p>
+        <div className="flex flex-wrap gap-2">
+          <Toggle variant="solid" indicator defaultPressed>
+            <BrandMark name="react" />
+            React
+          </Toggle>
+          <Toggle variant="solid" indicator defaultPressed>
+            <BrandMark name="typescript" />
+            TypeScript
+          </Toggle>
+          <Toggle variant="solid" indicator>
+            <BrandMark name="tailwind" />
+            Tailwind
+          </Toggle>
+        </div>
       </div>
     </div>
   );
@@ -128,22 +213,23 @@ Three heights; text shrinks on phones.
 "use client";
 
 import { Toggle } from "@/components/custom/blocks/ToggleBlock";
-import { BrandMark } from "@/components/custom/ui/brand-marks";
+import { BellIcon } from "@/components/custom/ui/animated-icons";
 
 export default function ToggleSizes() {
+
   return (
     <div className="flex min-h-[200px] items-center justify-center rounded-[1.75rem] bg-card p-4 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] ring-1 ring-[#F7F7F6] sm:p-8 dark:ring-border/60">
       <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
         <Toggle size="sm" indicator defaultPressed>
-          <BrandMark name="pro" />
+          <BellIcon />
           Small
         </Toggle>
         <Toggle size="md" indicator defaultPressed>
-          <BrandMark name="pro" />
+          <BellIcon />
           Medium
         </Toggle>
         <Toggle size="lg" indicator defaultPressed>
-          <BrandMark name="pro" />
+          <BellIcon />
           Large
         </Toggle>
       </div>
@@ -162,19 +248,20 @@ A disabled toggle keeps its state, faded.
 "use client";
 
 import { Toggle } from "@/components/custom/blocks/ToggleBlock";
-import { BrandMark } from "@/components/custom/ui/brand-marks";
+import { MailIcon, SmartphoneIcon } from "@/components/custom/ui/animated-icons";
 
 export default function LockedToggles() {
+
   return (
     <div className="flex min-h-[200px] items-center justify-center rounded-[1.75rem] bg-card p-4 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] ring-1 ring-[#F7F7F6] sm:p-8 dark:ring-border/60">
       <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
         <Toggle indicator disabled defaultPressed>
-          <BrandMark name="react" />
-          React
+          <MailIcon />
+          Email
         </Toggle>
         <Toggle indicator disabled>
-          <BrandMark name="vue" />
-          Vue
+          <SmartphoneIcon />
+          SMS
         </Toggle>
       </div>
     </div>

@@ -1339,3 +1339,87 @@ export const HistoryIcon = defineIcon("History", "spinBack", [
   ["path", {"d":"M3 3v5h5"}],
   ["path", {"d":"M12 7v5l4 2"}],
 ]);
+
+
+export const BoldIcon = defineIcon("Bold", "pop", [
+  ["path", {"d":"M6 12h9a4 4 0 010 8H7a1 1 0 01-1-1V5a1 1 0 011-1h7a4 4 0 010 8"}],
+]);
+
+export const ItalicIcon = defineIcon("Italic", "tilt", [
+  ["line", {"x1":"19","x2":"10","y1":"4","y2":"4"}],
+  ["line", {"x1":"14","x2":"5","y1":"20","y2":"20"}],
+  ["line", {"x1":"15","x2":"9","y1":"4","y2":"20"}],
+]);
+
+export const UnderlineIcon = defineIcon("Underline", "pop", [
+  ["path", {"d":"M6 4v6a6 6 0 0 0 12 0V4"}],
+  ["line", {"x1":"4","x2":"20","y1":"20","y2":"20"}],
+]);
+
+export const AlignLeftIcon = defineIcon("AlignLeft", "pulse", [
+  ["path", {"d":"M21 5H3"}],
+  ["path", {"d":"M15 12H3"}],
+  ["path", {"d":"M17 19H3"}],
+]);
+
+export const AlignCenterIcon = defineIcon("AlignCenter", "pulse", [
+  ["path", {"d":"M21 5H3"}],
+  ["path", {"d":"M17 12H7"}],
+  ["path", {"d":"M19 19H5"}],
+]);
+
+export const AlignRightIcon = defineIcon("AlignRight", "pulse", [
+  ["path", {"d":"M21 5H3"}],
+  ["path", {"d":"M21 12H9"}],
+  ["path", {"d":"M21 19H7"}],
+]);
+
+export const AlignJustifyIcon = defineIcon("AlignJustify", "pulse", [
+  ["path", {"d":"M3 5h18"}],
+  ["path", {"d":"M3 12h18"}],
+  ["path", {"d":"M3 19h18"}],
+]);
+
+export const MicOffIcon = defineIcon("MicOff", "pulse", [
+  ["path", {"d":"M12 19v3"}],
+  ["path", {"d":"M15 9.34V5a3 3 0 0 0-5.68-1.33"}],
+  ["path", {"d":"M16.95 16.95A7 7 0 0 1 5 12v-2"}],
+  ["path", {"d":"M18.89 13.23A7 7 0 0 0 19 12v-2"}],
+  ["path", {"d":"m2 2 20 20"}],
+  ["path", {"d":"M9 9v3a3 3 0 0 0 5.12 2.12"}],
+]);
+
+export const VideoOffIcon = defineIcon("VideoOff", "pulse", [
+  ["path", {"d":"M10.66 6H14a2 2 0 0 1 2 2v2.5l5.248-3.062A.5.5 0 0 1 22 7.87v8.196"}],
+  ["path", {"d":"M16 16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2"}],
+  ["path", {"d":"m2 2 20 20"}],
+]);
+
+export const ScreenShareIcon = defineIcon("ScreenShare", "float", [
+  ["path", {"d":"M13 3H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-3"}],
+  ["path", {"d":"M8 21h8"}],
+  ["path", {"d":"M12 17v4"}],
+  ["path", {"d":"m17 8 5-5"}],
+  ["path", {"d":"M17 3h5v5"}],
+]);
+
+export const TrainFrontIcon = defineIcon("TrainFront", "nudgeRight", [
+  ["path", {"d":"M8 3.1V7a4 4 0 0 0 8 0V3.1"}],
+  ["path", {"d":"m9 15-1-1"}],
+  ["path", {"d":"m15 15 1-1"}],
+  ["path", {"d":"M9 19c-2.8 0-5-2.2-5-5v-4a8 8 0 0 1 16 0v4c0 2.8-2.2 5-5 5Z"}],
+  ["path", {"d":"m8 19-2 3"}],
+  ["path", {"d":"m16 19 2 3"}],
+]);
+
+export const FingerprintIcon = defineIcon("Fingerprint", "pulse", [
+  ["path", {"d":"M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"}],
+  ["path", {"d":"M14 13.12c0 2.38 0 6.38-1 8.88"}],
+  ["path", {"d":"M17.29 21.02c.12-.6.43-2.3.5-3.02"}],
+  ["path", {"d":"M2 12a10 10 0 0 1 18-6"}],
+  ["path", {"d":"M2 16h.01"}],
+  ["path", {"d":"M21.8 16c.2-2 .131-5.354 0-6"}],
+  ["path", {"d":"M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"}],
+  ["path", {"d":"M8.65 22c.21-.66.45-1.32.57-2"}],
+  ["path", {"d":"M9 6.8a6 6 0 0 1 9 5.2v2"}],
+]);

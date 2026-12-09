@@ -6,11 +6,9 @@ url: https://avaraui.com/docs/nextjs/terminal
 
 # Terminal Snippet
 
-A dependency-free terminal window for showing code, inspired by Mac OS windows.
+A calm, animated terminal window for install commands, dev sessions and short code samples. Tabs slide, lines blur in, and commands can type themselves out.
 
-If you are building a documentation site, a developer portfolio, or writing technical blog posts, you need a sleek way to present code. This `TerminalBlock` handles the structural styling, Mac-like window controls, built-in "Copy to Clipboard" functionality, and dynamic language badging without relying on heavy third-party syntax highlighters.
-
-Pass a raw `code` string and the block handles the window chrome, language badge, overflow scrolling and copy button.
+Pass a `code` string, or a list of `tabs`, and the block handles the header, the prompt, the highlighting and the copy button.
 
 ## Installation
 
@@ -27,35 +25,136 @@ npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
 npx shadcn@latest add @avara-ui/terminal
 ```
 
-## Terminal
+## Install tabs
 
-Mac-style window controls, a language badge and a copy button, all from one string.
+One command per package manager behind a sliding pill. Copy takes only the command, never the output.
 
-- Pass `code` as the whole snippet — newlines in the string become terminal lines.
-- `copyable` is on by default and renders the copy button.
+- Pass `tabs` to switch between snippets; each tab can set its own `language` and `filename`.
+
+```tsx
+import { TerminalBlock, type TerminalTab } from "@/components/custom/blocks/TerminalBlock";
+
+const installOutput = `✓ Checking registry.
+✓ Installing dependencies.
+✓ Created 1 file:
+  - components/ui/button.tsx`;
+
+const tabs: TerminalTab[] = [
+  { label: "npm", code: `$ npx shadcn@latest add button\n${installOutput}` },
+  { label: "pnpm", code: `$ pnpm dlx shadcn@latest add button\n${installOutput}` },
+  { label: "yarn", code: `$ yarn dlx shadcn@latest add button\n${installOutput}` },
+  { label: "bun", code: `$ bunx --bun shadcn@latest add button\n${installOutput}` },
+];
+
+export default function InstallCommand() {
+  return <TerminalBlock tabs={tabs} language="bash" />;
+}
+```
+
+## Live session
+
+Commands type out, output blurs in, and the replay button runs it again.
+
+- Set `typing` and start commands with `$ `. Other lines are output; `✓` lines turn green.
 
 ```tsx
 import { TerminalBlock } from "@/components/custom/blocks/TerminalBlock";
 
-const installCommand = `npx create-next-app@latest my-app --typescript --tailwind
-cd my-app
-npm run dev`;
+const session = `$ git clone https://github.com/acme/storefront.git
+$ cd storefront && pnpm install
+✓ Packages: +412
+✓ Done in 3.4s
+$ pnpm dev
+▲ Next.js 15.3.0
+- Local: http://localhost:3000
+✓ Ready in 1.2s`;
 
-export default function Docs() {
+export default function DevSession() {
+  // Lines starting with "$ " are typed out; everything else is their output.
+  return <TerminalBlock code={session} filename="~/storefront" typing />;
+}
+```
+
+## File tabs
+
+A route handler and the curl call that hits it, with highlighted code and line numbers.
+
+- `filename` on a tab replaces the language chip in the header.
+
+```tsx
+import { TerminalBlock, type TerminalTab } from "@/components/custom/blocks/TerminalBlock";
+
+const routeSource = `import { NextResponse } from "next/server";
+
+export async function POST(request: Request) {
+  const { email } = await request.json();
+
+  if (!email) {
+    return NextResponse.json({ error: "Email is required" }, { status: 400 });
+  }
+
+  // Save the subscriber, then confirm.
+  return NextResponse.json({ ok: true }, { status: 201 });
+}`;
+
+const curlSource = `$ curl -X POST http://localhost:3000/api/subscribe \\
+    -H "Content-Type: application/json" \\
+    -d '{"email":"ada@example.com"}'
+{"ok":true}`;
+
+const tabs: TerminalTab[] = [
+  { label: "route.ts", code: routeSource, language: "ts", filename: "app/api/subscribe/route.ts" },
+  { label: "curl", code: curlSource, language: "bash", filename: "request" },
+];
+
+export default function ApiRoute() {
+  return <TerminalBlock tabs={tabs} />;
+}
+```
+
+## Glass
+
+- Set `variant="glass"` to blur whatever sits behind the window.
+
+```tsx
+import { TerminalBlock } from "@/components/custom/blocks/TerminalBlock";
+
+const session = `$ docker build -t acme/api:latest .
+✓ Built acme/api:latest
+$ docker run -d -p 8080:8080 acme/api:latest
+✓ Container 7f3c9a2 is running`;
+
+export default function GlassTerminal() {
   return (
-    <TerminalBlock
-      code={installCommand}
-      language="bash"
-      filename="terminal"
-    />
+    // Backdrop-blurred chrome: put it over a gradient.
+    <div className="flex items-center bg-gradient-to-br from-indigo-500/80 via-purple-500/80 to-pink-500/80 px-4 py-12 sm:px-10">
+      <TerminalBlock
+        code={session}
+        filename="deploy"
+        variant="glass"
+        className="mx-auto max-w-xl"
+      />
+    </div>
   );
 }
 ```
 
-## Any language
+## Minimal
 
-- `language="python"` sets the badge and highlighting. Defaults to `bash`; the block ships no heavyweight highlighter, so any string is safe.
-- `filename` is the label beside the badge.
+- Set `variant="minimal"` to drop the header and keep the command and a copy button.
+
+```tsx
+import { TerminalBlock } from "@/components/custom/blocks/TerminalBlock";
+
+export default function InlineCommand() {
+  // No header: just the command and a copy button.
+  return <TerminalBlock code="$ pnpm add zod @hookform/resolvers" variant="minimal" />;
+}
+```
+
+## Read-only code
+
+- `copyable={false}` removes the copy button; code languages get line numbers.
 
 ```tsx
 import { TerminalBlock } from "@/components/custom/blocks/TerminalBlock";
@@ -70,134 +169,45 @@ def fetch(url: str) -> dict:
 if __name__ == "__main__":
     print(fetch("https://api.example.com/status"))`;
 
-export default function PythonTerminal() {
-  // `language` drives the badge; the block never ships a heavyweight
-  // highlighter, so any language string is safe to pass.
-  return <TerminalBlock code={source} language="python" filename="main.py" />;
-}
-```
-
-## Glass
-
-- Set `variant="glass"` to blur whatever sits behind the window — ideal over imagery.
-
-```tsx
-import { TerminalBlock } from "@/components/custom/blocks/TerminalBlock";
-
-const source = `import { cn } from "@/lib/utils";
-
-export function Button({ className, ...props }) {
-  return (
-    <button
-      className={cn(
-        "h-10 rounded-lg bg-zinc-900 px-4 text-sm font-medium text-white",
-        className,
-      )}
-      {...props}
-    />
-  );
-}`;
-
-export default function GlassTerminal() {
-  return (
-    // Backdrop-blurred chrome — put it over a gradient.
-    <div className="p-12 bg-gradient-to-br from-indigo-500/80 via-purple-500/80 to-pink-500/80 rounded-2xl">
-      <TerminalBlock
-        code={source}
-        language="tsx"
-        filename="Button.tsx"
-        variant="glass"
-      />
-    </div>
-  );
-}
-```
-
-## Minimal
-
-- Set `variant="minimal"` to strip the chrome down to the code itself.
-
-```tsx
-import { TerminalBlock } from "@/components/custom/blocks/TerminalBlock";
-
-const source = `import { cn } from "@/lib/utils";
-
-export function Button({ className, ...props }) {
-  return (
-    <button
-      className={cn(
-        "h-10 rounded-lg bg-zinc-900 px-4 text-sm font-medium text-white",
-        className,
-      )}
-      {...props}
-    />
-  );
-}`;
-
-export default function MinimalTerminal() {
-  // Drops the window controls and the border for inline snippets.
-  return <TerminalBlock code={source} language="tsx" variant="minimal" />;
-}
-```
-
-## Without header controls
-
-- Omit `filename` and set `copyable={false}` for a bare, read-only block.
-
-```tsx
-import { TerminalBlock } from "@/components/custom/blocks/TerminalBlock";
-
-const source = `import { cn } from "@/lib/utils";
-
-export function Button({ className, ...props }) {
-  return (
-    <button
-      className={cn(
-        "h-10 rounded-lg bg-zinc-900 px-4 text-sm font-medium text-white",
-        className,
-      )}
-      {...props}
-    />
-  );
-}`;
-
-export default function BareTerminal() {
-  // No filename header, no copy button — just the code.
-  return <TerminalBlock code={source} language="tsx" copyable={false} />;
+export default function BareSnippet() {
+  // No filename and no copy button: a read-only block with line numbers.
+  return <TerminalBlock code={source} language="python" copyable={false} />;
 }
 ```
 
 ## About Terminal Snippet
 
-**What it is.** **Terminal Snippet** (`TerminalBlock`) is a dependency-free macOS-inspired terminal and code window with `"default"`, `"glass"`, and `"minimal"` variants, language badges, and a built-in copy button.
+**What it is.** **Terminal Snippet** (`TerminalBlock`) is a terminal and code window in three looks (`"default"`, `"glass"`, `"minimal"`), with sliding-pill tabs, a prompt-aware copy button and an optional typing animation.
 
-**How it is built.** Pass a raw `code` string plus optional `language`, `filename`, `variant`, and `copyable` props; `TerminalBlock` formats lines cleanly with overflow scrolling and accent-tinted chrome.
+**How it is built.** Dependency-free: a built-in tokenizer highlights shell and common code, motion runs on the Web Animations API, and every colour is a theme token except the accent, which `color` sets. Lines starting with `$ ` are commands and the rest is output. Reduced motion shows the finished state at once.
 
-**When to use it.** Use it for CLI installation commands, shell scripts, API usage examples, and developer landing page code previews.
+**When to use it.** Use it for install commands per package manager, dev-server sessions and API request and response pairs. It stays readable down to phone width: type shrinks and long lines scroll inside the window.
 
 ## For AI agents
 
 **When to use**
 
-- CLI installation commands, shell scripts
-- API usage examples, developer landing page code previews
+- Install commands with npm, pnpm, yarn and bun tabs
+- A shell session (commands plus output) on a landing page or in docs
+- A route file and the curl call that hits it, as two tabs
 
 **When not to use**
 
-- Syntax-highlighted multi-line code with a file name: use [Code Block](https://avaraui.com/docs/nextjs/code-block)
+- Syntax-highlighted source with many files: use [Code Block](https://avaraui.com/docs/nextjs/code-block)
 - An interactive request builder: use [API Playground](https://avaraui.com/docs/nextjs/api-playground)
 
 **Agent notes**
 
-- `TerminalBlock` accepts `code` (string), `language` (defaults to `"bash"`), `filename`, `variant` (`"default" | "glass" | "minimal"`), `copyable` (`true`), and `color`.
-- Use `variant="glass"` over imagery or `variant="minimal"` to strip window chrome.
-- Omit `filename` and set `copyable={false}` for a bare, read-only snippet.
+- Import `TerminalBlock` and, for tabs, the `TerminalTab` type from `@/components/custom/blocks/TerminalBlock`.
+- Start command lines with `$ `; copy then takes only the commands. A shell snippet with no `$` is treated as a list of commands.
+- Pass either `code` or `tabs` (`{ label, code, language?, filename? }[]`). Add `typing` for a self-playing session.
+- The block has three looks. Ask the user which one they want: `default`, `glass` (over imagery) or `minimal` (no header).
 
 **Ask before you pick.** This page has 3 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
 
 All 3 options as live previews: https://avaraui.com/view/terminal
 
-**When to use it.** A dependency-free terminal window for showing code, with Mac-style window controls and a copy button, in three looks: the default, frosted glass and a stripped-down minimal one.
+**When to use it.** A dependency-free terminal window for showing code, with sliding-pill tabs, a prompt-aware copy button and an optional typing animation, in three looks: the default, frosted glass and a stripped-down minimal one.
 
 **Gotchas:**
 
@@ -206,13 +216,13 @@ All 3 options as live previews: https://avaraui.com/view/terminal
 
 ### The 3 variants
 
-1. **Default** (`default`): The standard window with Mac-like controls, a language badge and a copy button.
+1. **Default** (`default`): The standard window: a soft tray with a header chip, tabs and a copy button.
    - Live: https://avaraui.com/view/terminal/default
    - Best for: docs, portfolios and blog posts that show commands or code
    - Avoid if: you want the code on its own, without window chrome
-   - Traits: window controls, copy button, default look
+   - Traits: header chip, tabs, copy button
    - Install: `npx shadcn@latest add @avara-ui/terminal`
-   - Docs: https://avaraui.com/docs/nextjs/terminal#terminal
+   - Docs: https://avaraui.com/docs/nextjs/terminal#install-tabs
 2. **Glass** (`glass`): The window blurs whatever sits behind it.
    - Live: https://avaraui.com/view/terminal/glass
    - Best for: a terminal over a photo or gradient
@@ -221,7 +231,7 @@ All 3 options as live previews: https://avaraui.com/view/terminal
    - Install: `npx shadcn@latest add @avara-ui/terminal`
    - Set these props: `{"variant":"glass"}`
    - Docs: https://avaraui.com/docs/nextjs/terminal#glass
-3. **Minimal** (`minimal`): The chrome is stripped down to the code itself.
+3. **Minimal** (`minimal`): No header: the command or code and a copy button.
    - Live: https://avaraui.com/view/terminal/minimal
    - Best for: a snippet that should sit quietly inside prose
    - Avoid if: you want it to read clearly as a terminal window
@@ -232,38 +242,42 @@ All 3 options as live previews: https://avaraui.com/view/terminal
 
 ## Props Reference
 
-| Component | Prop | Type | Default | Description |
-| --- | --- | --- | --- | --- |
-| `TerminalBlock` | `code` | `string` | `Required` | The snippet rendered inside the window. Newlines in the string become terminal lines. |
-| `TerminalBlock` | `language` | `string` | `"bash"` | Drives the syntax highlighting and the badge shown in the header. |
-| `TerminalBlock` | `filename` | `string` | `undefined` | Label beside the badge. Omit it and the header keeps only the window controls. |
-| `TerminalBlock` | `copyable` | `boolean` | `true` | Renders the copy button. Set it false for a read-only block. |
-| `TerminalBlock` | `variant` | `"default" \| "glass" \| "minimal"` | `"default"` | Surface treatment of the window chrome. |
-| `TerminalBlock` | `color` | `"primary" \| "indigo" \| "rose" \| "emerald" \| "zinc" \| string` | `"primary"` | Accent for the language badge and border. Unrecognised values fall back to `"primary"`. |
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `code` | `string` | `""` | The snippet. Ignored when `tabs` is set. |
+| `tabs` | `{ label; code; language?; filename? }[]` | `undefined` | Several snippets behind one sliding-pill tab bar. |
+| `language` | `string` | `"bash"` | Shell languages show prompts and output; any other string is highlighted as code with line numbers. |
+| `filename` | `string` | `undefined` | Label in the header chip. Falls back to the language. |
+| `typing` | `boolean` | `false` | Types out the commands, then shows their output. Adds a replay button. |
+| `copyable` | `boolean` | `true` | Shows the copy button. |
+| `variant` | `"default" \| "glass" \| "minimal"` | `"default"` | Surface of the window. |
+| `color` | `"primary" \| "indigo" \| "rose" \| "emerald" \| "zinc" \| string` | `"primary"` | Accent for the prompt, flags, keywords and caret. Any other string is used as a CSS colour. |
 
 ## Works with other components
 
-Pair `TerminalBlock` with [Code Block](https://avaraui.com/docs/nextjs/code-block) for multi-file tabbed source code, [Copy Button](https://avaraui.com/docs/nextjs/copy-button) for inline command copying, and [API Playground](https://avaraui.com/docs/nextjs/api-playground) for interactive endpoint testing.
+- [Code Block](https://avaraui.com/docs/nextjs/code-block) for multi-file source with full syntax highlighting.
+- [Copy Button](https://avaraui.com/docs/nextjs/copy-button) for a lighter inline command with a copy action.
+- [API Playground](https://avaraui.com/docs/nextjs/api-playground) to let readers run the request instead of reading it.
 
-## How do I show a code snippet in a macOS-style terminal window in React?
+## What does the copy button copy?
 
-Render `TerminalBlock` with a `code` string. Newlines in the string become terminal lines, and the header shows the window controls and a language badge. It has no syntax-highlighter dependency, so it adds little weight to documentation pages or portfolio sites.
+For a session it copies only the lines that start with `$ `, with the prompt removed, so pasting into a shell never runs your output. For code it copies the whole snippet.
 
-## Can I hide the filename and copy button?
+## How do I add npm, pnpm, yarn and bun tabs?
 
-Yes. Omit `filename` and the header keeps only the window controls and language badge. Pass `copyable={false}` to remove the copy button for a read-only block. `copyable` is `true` by default, which suits install commands people will paste into a shell.
+Pass `tabs` with one `{ label, code }` per package manager. The active tab slides under a single pill, and the lines blur in again on each switch.
 
-## How do I set the language badge?
+## How does the typing animation work?
 
-Pass a `language` string such as `"bash"`, which is also the default. It drives the highlighting and the badge shown in the header. `filename` adds a label beside the badge, for example `"package.json"` or `"terminal"`.
+Set `typing`. Each `$ ` command types out at about 38 characters a second, its output lines blur in after it, and a replay button appears in the header. It starts when the window scrolls into view, and `prefers-reduced-motion` shows the finished session at once.
 
-## How do I change the terminal window style and accent colour?
+## Which languages get highlighting?
 
-Set `variant` to `"default"`, `"glass"` or `"minimal"` for the window chrome. `color` accepts `"primary"`, `"indigo"`, `"rose"`, `"emerald"` or `"zinc"`, or a custom string, and tints the language badge and border. The default is `"primary"`.
+Shell languages (`bash`, `sh`, `zsh`, `powershell` and similar) get prompt, binary, flag and string colours. Any other language string gets a small keyword, string, number and comment tokenizer with line numbers. It is not Shiki, so use Code Block for full grammars.
 
-## When should I use Terminal instead of Code Block?
+## How do I change the look and accent colour?
 
-Use `TerminalBlock` for a single command or short snippet in a terminal frame. Use [Code Block](https://avaraui.com/docs/nextjs/code-block) when you need multi-file tabbed source code. For a bare inline command with a copy action, [Copy Button](https://avaraui.com/docs/nextjs/copy-button) is lighter.
+Set `variant` to `"default"`, `"glass"` or `"minimal"`, and `color` to a preset name or any CSS colour. The accent paints the prompt, flags, keywords and caret.
 
 ---
 

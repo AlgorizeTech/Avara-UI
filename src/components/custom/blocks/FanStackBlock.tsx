@@ -131,21 +131,30 @@ export const FanStack = forwardRef<HTMLDivElement, FanStackProps>(
         // (and the photos hanging off them) inside the stack's width.
         const pile = items[Math.floor((items.length - 1) / 2)];
         if (!pile) return;
+        const scroller = scrollerRef?.current ?? null;
+        const viewport = () => scroller?.clientHeight ?? window.innerHeight;
         // Every card starts on the pile, tilted, and is dealt to the place the
-        // cascade gives it.
-        gsap.from(items, {
+        // cascade gives it. The stack is pinned while that happens and holds for
+        // a beat once dealt, so the finished cascade is seen before it moves on.
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: list,
+            scroller: scroller ?? undefined,
+            // Centre the stack in view; one taller than the view pins at its top.
+            start: () => (list.offsetHeight < viewport() ? "center center" : "top top"),
+            end: () => `+=${Math.round(viewport())}`,
+            pin: true,
+            scrub: scrub > 0 ? scrub : true,
+            invalidateOnRefresh: true,
+          },
+        });
+        tl.from(items, {
           x: (_: number, card: HTMLElement) => pile.offsetLeft - card.offsetLeft,
           y: (_: number, card: HTMLElement) => pile.offsetTop - card.offsetTop,
           rotation: (i: number) => DEAL_TILT[i % DEAL_TILT.length],
           ease: "none",
-          scrollTrigger: {
-            trigger: list,
-            scroller: scrollerRef?.current ?? undefined,
-            start: "top 75%",
-            end: "center 45%",
-            scrub: scrub > 0 ? scrub : true,
-          },
-        });
+          duration: 1,
+        }).to({}, { duration: 0.9 }); // the hold
         // GSAP folds the card's CSS `rotate` into its own transform and keeps
         // that inline after reverting; hand both back to the stylesheet.
         return () => gsap.set(items, { clearProps: "transform,translate,rotate,scale" });

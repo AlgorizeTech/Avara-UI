@@ -95,7 +95,7 @@ Install the chosen variant's own `install` command from the index. Several looks
 - `accordion`: 6 variants. All live: https://avaraui.com/view/accordion
 - `gallery`: 5 variants. All live: https://avaraui.com/view/gallery
 - `image-compare`: 2 variants. All live: https://avaraui.com/view/image-compare
-- `toast`: 4 variants. All live: https://avaraui.com/view/toast
+- `toast`: 2 variants. All live: https://avaraui.com/view/toast
 - `theme-switcher`: 3 variants. All live: https://avaraui.com/view/theme-switcher
 - `chat`: 3 variants. All live: https://avaraui.com/view/chat
 - `calendar`: 2 variants. All live: https://avaraui.com/view/calendar
@@ -136,7 +136,7 @@ Install the chosen variant's own `install` command from the index. Several looks
 - `cursor-animation`: 7 variants. All live: https://avaraui.com/view/cursor-animation
 - `profile-card`: 2 variants. All live: https://avaraui.com/view/profile-card
 - `radio-button`: 4 variants. All live: https://avaraui.com/view/radio-button
-- `secure-envelope`: 4 variants. All live: https://avaraui.com/view/secure-envelope
+- `secure-envelope`: 5 variants. All live: https://avaraui.com/view/secure-envelope
 - `falling-tags`: 3 variants. All live: https://avaraui.com/view/falling-tags
 - `memories-card`: 2 variants. All live: https://avaraui.com/view/memories-card
 - `menubar`: 2 variants. All live: https://avaraui.com/view/menubar

@@ -212,12 +212,12 @@ const StackCard: React.FC<{
     >
       <div
         ref={faceRef}
-        className="flex-1 flex flex-col w-full origin-top rounded-2xl md:rounded-3xl bg-card border border-border/80 p-5 sm:p-6 md:p-7 shadow-xl shadow-zinc-200/50 dark:shadow-black/50 transition-colors duration-300 mt-5"
+        className="flex-1 flex flex-col w-full origin-top rounded-[1.75rem] bg-card ring-1 ring-[#F7F7F6] dark:ring-border/60 p-5 sm:p-6 md:p-7 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] transition-colors duration-500 mt-5"
       >
-        <div className="flex items-center justify-between gap-3 mb-4 pb-4 border-b border-border">
+        <div className="flex items-center justify-between gap-3 mb-5">
           <div className="flex items-center gap-3">
             {item.icon && (
-              <div className="p-2 rounded-xl bg-muted border border-border/60">
+              <div className="p-2 rounded-full bg-[#F7F7F6] dark:bg-background/50">
                 {item.icon}
               </div>
             )}
@@ -269,7 +269,7 @@ const StackCard: React.FC<{
               </p>
             )}
             {item.imageUrl && (
-              <div className="relative w-full h-44 sm:h-52 rounded-xl overflow-hidden border border-border/60 bg-muted">
+              <div className="relative w-full h-44 sm:h-52 rounded-[1.25rem] overflow-hidden bg-[#F7F7F6] dark:bg-background/50">
                 <img
                   src={item.imageUrl}
                   alt={item.imageAlt || item.title}
@@ -304,7 +304,7 @@ const StackCard: React.FC<{
               )}
             </div>
             {item.imageUrl && (
-              <div className="relative w-full h-40 sm:h-48 md:h-full min-h-[160px] rounded-xl overflow-hidden border border-border/60">
+              <div className="relative w-full h-40 sm:h-48 md:h-full min-h-[160px] rounded-[1.25rem] overflow-hidden">
                 <img
                   src={item.imageUrl}
                   alt={item.imageAlt || item.title}
@@ -329,11 +329,11 @@ const StackCard: React.FC<{
             then pins it to the bottom of a card stretched to the tallest. */}
         {item.buttonText && <div aria-hidden className="h-6 shrink-0" />}
         {item.buttonText && (
-          <div className="mt-auto pt-4 border-t border-border flex justify-end">
+          <div className="mt-auto pt-4 flex justify-end">
             <button
               onClick={item.onButtonClick}
               type="button"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-primary-foreground bg-[var(--theme-color,var(--primary))] hover:opacity-90 shadow-md transition-all duration-200 cursor-pointer active:scale-95"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-medium text-primary-foreground bg-[var(--theme-color,var(--primary))] hover:opacity-90 transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer active:scale-[0.98]"
             >
               <span>{item.buttonText}</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -380,7 +380,7 @@ export const StickyScrollStack = React.forwardRef<
       <div
         ref={containerRef}
         className={cn(
-          "relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20",
+          "relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12",
           className,
         )}
         {...props}
@@ -392,7 +392,7 @@ export const StickyScrollStack = React.forwardRef<
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           <div className="lg:col-span-5 lg:sticky lg:top-28 flex flex-col justify-center text-left z-10">
             {headerBadge && (
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[var(--theme-color,var(--primary))]/10 border border-[var(--theme-color,var(--primary))]/30 text-[var(--theme-color,var(--primary))] text-xs font-semibold uppercase tracking-wider w-fit mb-5">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[var(--theme-color,var(--primary))]/10 text-[var(--theme-color,var(--primary))] text-xs font-medium w-fit mb-5">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>{headerBadge}</span>
               </div>
@@ -407,7 +407,7 @@ export const StickyScrollStack = React.forwardRef<
             </p>
 
             {headerContentType === "image-button" && headerImageUrl && (
-              <div className="mb-6 relative w-full max-w-md h-48 sm:h-56 rounded-2xl overflow-hidden border border-border/80 shadow-md bg-muted">
+              <div className="mb-6 relative w-full max-w-md h-48 sm:h-56 rounded-[1.25rem] overflow-hidden shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] bg-muted">
                 <img
                   src={headerImageUrl}
                   alt={headerImageAlt || headerTitle}
@@ -428,7 +428,7 @@ export const StickyScrollStack = React.forwardRef<
                   <button
                     onClick={onHeaderButtonClick}
                     type="button"
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl font-semibold text-sm text-primary-foreground bg-[var(--theme-color,var(--primary))] hover:opacity-90 shadow-lg hover:shadow-xl transition-all duration-200 cursor-pointer active:scale-95"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full font-medium text-sm text-primary-foreground bg-[var(--theme-color,var(--primary))] hover:opacity-90 transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer active:scale-[0.98]"
                   >
                     <span>{headerButtonText}</span>
                     <ArrowRight className="w-4 h-4" />
@@ -466,7 +466,7 @@ export const StickyScrollStack = React.forwardRef<
               ))}
             {/* The auto row: holds the finished stack before it scrolls away. */}
             {items && items.length > 0 && (
-              <div aria-hidden className="h-[10vh] sm:h-[20vh]" />
+              <div aria-hidden className="h-6 sm:h-12" />
             )}
           </div>
         </div>

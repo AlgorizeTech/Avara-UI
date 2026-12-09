@@ -155,208 +155,551 @@ npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
 npx shadcn@latest add @avara-ui/scroll-stack
 ```
 
-### Card gap
+### Stack
 
-- `cardGap={64}` is the pixel offset between stacked cards, which is what keeps the titles underneath readable.
-- `color="#1e3a8a"` on a StackItem sets its unique background color (supports hex codes, CSS colors, or Tailwind classes).
+Each card pins a little lower than the last, so every title stays readable as the next one slides over.
+
+- `layout="stack"` is the default. Cards pin `cardGap` pixels apart and recede a little as the next one covers them.
+- `content` on a `StackItem` fills the soft well on the right half of the card. It is hidden below `md`.
 
 ```tsx
-import { ScrollStack, type StackItem } from "@/components/custom/blocks/ScrollStackBlock";
-import { Blocks, Layers, ShieldCheck, Zap } from "lucide-react";
+"use client";
+
+import {
+  ScrollStack,
+  type ScrollStackLayout,
+  type StackItem,
+} from "@/components/custom/blocks/ScrollStackBlock";
+import {
+  ArrowDownIcon,
+  CheckIcon,
+  DatabaseIcon,
+  GlobeIcon,
+  LayersIcon,
+  LayoutGridIcon,
+  LockIcon,
+  ServerIcon,
+  ShieldCheckIcon,
+  ZapIcon,
+} from "@/components/custom/ui/animated-icons";
+
+const surface =
+  "bg-card shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]";
+const chip =
+  "rounded-full bg-[#F7F7F6] dark:bg-background/50 px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground";
 
 const items: StackItem[] = [
   {
-    id: "1",
-    title: "Real-time Synchronization",
+    id: "sync",
+    title: "Real-time synchronization",
     description:
-      "Instantly sync state across clients without writing WebSocket logic. Our engine handles race conditions seamlessly.",
-    icon: Zap,
-    color: "#1e3a8a",
+      "State stays identical on every client. Conflicts are resolved on the server, so you never write WebSocket glue.",
+    icon: ZapIcon,
     content: (
-      <div className="w-full h-full flex flex-col justify-between p-6 bg-muted text-foreground rounded-2xl border border-border shadow-sm relative overflow-hidden group">
-        <div className="flex items-center justify-between border-b border-border pb-3">
-          <div className="flex items-center gap-2">
-            <div className="w-3 h-3 rounded-full bg-rose-500" />
-            <div className="w-3 h-3 rounded-full bg-amber-500" />
-            <div className="w-3 h-3 rounded-full bg-emerald-500" />
-            <span className="text-xs font-mono text-muted-foreground ml-2">sync-stream.ts</span>
-          </div>
-          <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[var(--theme-color,var(--primary))]/15 text-[var(--theme-color,var(--primary))] font-semibold border border-[var(--theme-color,var(--primary))]/30">
-            CONNECTED
-          </span>
+      <div className="flex w-full flex-col justify-center gap-3 p-5">
+        <div className={`${surface} rounded-[1.25rem] p-2`}>
+          <p className="px-3 pb-1 pt-2 text-xs text-muted-foreground">Connected · 3</p>
+          {[
+            { name: "Web app", where: "Berlin", ms: "12 ms" },
+            { name: "iOS app", where: "Austin", ms: "18 ms" },
+            { name: "Edge worker", where: "Tokyo", ms: "9 ms" },
+          ].map((row) => (
+            <div key={row.name} className="flex items-center gap-3 rounded-2xl px-3 py-2">
+              <span className="relative flex size-2">
+                <span className="absolute inset-0 animate-ping rounded-full bg-emerald-500/40 motion-reduce:animate-none" />
+                <span className="relative size-2 rounded-full bg-emerald-500" />
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="text-sm font-medium leading-tight">{row.name}</p>
+                <p className="text-xs text-muted-foreground">{row.where}</p>
+              </div>
+              <span className={chip}>{row.ms}</span>
+            </div>
+          ))}
         </div>
-
-        <div className="my-4 font-mono text-xs space-y-2">
-          <div className="flex items-center justify-between text-muted-foreground">
-            <span>&gt; Latency benchmark:</span>
-            <span className="text-emerald-600 dark:text-emerald-400 font-semibold">12ms (Ultra Fast)</span>
-          </div>
-          <div className="w-full bg-foreground/10 rounded-full h-2 overflow-hidden">
-            <div className="bg-[var(--theme-color,var(--primary))] h-full w-[88%] rounded-full animate-pulse" />
-          </div>
-          <div className="p-3 rounded-xl bg-card border border-border text-[11px] text-foreground/80 flex items-center justify-between shadow-xs">
-            <span>Payload: &#123; user_id: 894, status: &quot;active&quot; &#125;</span>
-            <span className="text-foreground/40">240B</span>
-          </div>
-        </div>
-
-        <div className="flex items-center justify-between text-xs text-muted-foreground border-t border-border pt-3">
-          <div className="flex items-center gap-2">
-            <div className="w-2 h-2 rounded-full bg-[var(--theme-color,var(--primary))] animate-ping" />
-            <span>Streaming 1.4k ops/sec</span>
-          </div>
-          <span className="text-[11px] font-semibold text-foreground/70">v2.4.0</span>
+        <div className={`${surface} flex items-center justify-between rounded-2xl px-4 py-3`}>
+          <span className="text-xs text-muted-foreground">Streaming</span>
+          <span className="text-sm font-medium tabular-nums">1.4k ops/sec</span>
         </div>
       </div>
     ),
   },
   {
-    id: "2",
-    title: "Layered Architecture",
+    id: "layers",
+    title: "Layered architecture",
     description:
-      "Build robust systems with separated concerns. Easily swap out databases or auth providers without rewriting your core.",
-    icon: Layers,
-    color: "#581c87",
+      "Separate concerns, then swap the database or the auth provider without rewriting the core.",
+    icon: LayersIcon,
     content: (
-      <div className="w-full h-full flex flex-col justify-center gap-3 p-6 bg-muted rounded-2xl border border-border text-foreground relative overflow-hidden">
-        <div className="p-3.5 rounded-xl bg-card border border-border flex items-center justify-between shadow-xs">
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-[var(--theme-color,var(--primary))]/10 border border-[var(--theme-color,var(--primary))]/30 flex items-center justify-center text-[var(--theme-color,var(--primary))] font-semibold text-xs">
-              API
+      <div className="flex w-full flex-col justify-center gap-2.5 p-5">
+        {[
+          { icon: GlobeIcon, name: "Presentation", note: "GraphQL and REST", tag: "200 OK", active: false },
+          { icon: ServerIcon, name: "Business logic", note: "Decoupled domain engine", tag: "Core", active: true },
+          { icon: DatabaseIcon, name: "Persistence", note: "Postgres and Redis", tag: "0.4 ms", active: false },
+        ].map((layer) => (
+          <div
+            key={layer.name}
+            className={`${surface} flex items-center gap-3 rounded-[1.25rem] px-4 py-3.5 ${layer.active ? "ring-2 ring-primary/25" : ""}`}
+          >
+            <span
+              className={`flex size-9 items-center justify-center rounded-full ${layer.active ? "bg-primary text-primary-foreground" : "bg-[#F7F7F6] dark:bg-background/50 text-muted-foreground"}`}
+            >
+              <layer.icon className="size-4" animated={false} />
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="text-sm font-medium leading-tight">{layer.name}</p>
+              <p className="text-xs text-muted-foreground">{layer.note}</p>
             </div>
-            <div>
-              <div className="text-xs font-semibold text-foreground">Presentation Layer</div>
-              <div className="text-[10px] text-muted-foreground">GraphQL & REST Endpoints</div>
-            </div>
+            <span className={chip}>{layer.tag}</span>
           </div>
-          <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 font-semibold">200 OK</span>
-        </div>
-
-        <div className="p-4 rounded-xl bg-[var(--theme-color,var(--primary))]/10 border border-[var(--theme-color,var(--primary))]/30 flex items-center justify-between shadow-md">
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-[var(--theme-color,var(--primary))] text-primary-foreground font-semibold flex items-center justify-center text-xs shadow-md">
-              CORE
-            </div>
-            <div>
-              <div className="text-xs font-semibold text-foreground">Business Logic Service</div>
-              <div className="text-[10px] text-[var(--theme-color,var(--primary))] font-medium">Decoupled Domain Engine</div>
-            </div>
-          </div>
-          <div className="w-2 h-2 rounded-full bg-[var(--theme-color,var(--primary))] animate-pulse" />
-        </div>
-
-        <div className="p-3.5 rounded-xl bg-card border border-border flex items-center justify-between shadow-xs">
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-600 dark:text-indigo-400 font-semibold text-xs">
-              DB
-            </div>
-            <div>
-              <div className="text-xs font-semibold text-foreground">Persistence & Cache</div>
-              <div className="text-[10px] text-muted-foreground">PostgreSQL + Redis Cluster</div>
-            </div>
-          </div>
-          <span className="text-[10px] font-mono text-muted-foreground">0.4ms</span>
-        </div>
+        ))}
       </div>
     ),
   },
   {
-    id: "3",
-    title: "Composable UI Blocks",
+    id: "blocks",
+    title: "Composable UI blocks",
     description:
-      "Don't reinvent the wheel. Utilize our library of pre-built, accessible UI blocks designed to drop into any codebase.",
-    icon: Blocks,
-    color: "#065f46",
+      "Accessible, themed blocks that drop into any codebase. Install one, own the source, change what you need.",
+    icon: LayoutGridIcon,
     content: (
-      <div className="w-full h-full p-6 bg-muted rounded-2xl border border-border text-foreground flex flex-col justify-between">
-        <div className="flex items-center justify-between mb-2">
-          <span className="text-xs font-semibold text-foreground/80 tracking-wide uppercase">Component Gallery</span>
-          <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-card border border-border text-[var(--theme-color,var(--primary))] font-semibold">42 Blocks</span>
-        </div>
-
+      <div className="flex w-full flex-col justify-center gap-3 p-5">
         <div className="grid grid-cols-2 gap-3">
-          <div className="p-3 rounded-xl bg-card border border-border flex flex-col gap-2">
-            <div className="flex items-center justify-between">
-              <div className="w-6 h-6 rounded-md bg-[var(--theme-color,var(--primary))]/10 flex items-center justify-center text-[var(--theme-color,var(--primary))] text-[10px] font-semibold">
-                Card
+          {["Card", "Tabs", "Dialog", "Table"].map((name) => (
+            <div key={name} className={`${surface} flex flex-col gap-3 rounded-[1.25rem] p-4`}>
+              <div className="flex items-center justify-between">
+                <span className="text-sm font-medium">{name}</span>
+                <span className="flex size-5 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+                  <CheckIcon className="size-3" animated={false} />
+                </span>
               </div>
-              <span className="text-[9px] text-emerald-600 dark:text-emerald-400 font-semibold">Ready</span>
-            </div>
-            <div className="w-3/4 h-2 bg-foreground/15 rounded-full" />
-            <div className="w-1/2 h-2 bg-foreground/10 rounded-full" />
-          </div>
-
-          <div className="p-3 rounded-xl bg-card border border-border flex flex-col gap-2">
-            <div className="flex items-center justify-between">
-              <div className="w-6 h-6 rounded-md bg-indigo-500/10 flex items-center justify-center text-indigo-600 dark:text-indigo-400 text-[10px] font-semibold">
-                Nav
-              </div>
-              <span className="text-[9px] text-emerald-600 dark:text-emerald-400 font-semibold">Ready</span>
-            </div>
-            <div className="w-3/4 h-2 bg-foreground/15 rounded-full" />
-            <div className="w-1/2 h-2 bg-foreground/10 rounded-full" />
-          </div>
-
-          <div className="col-span-2 p-3.5 rounded-xl bg-[var(--theme-color,var(--primary))]/10 border border-[var(--theme-color,var(--primary))]/30 flex items-center justify-between">
-            <div className="flex items-center gap-2.5">
-              <div className="w-7 h-7 rounded-lg bg-[var(--theme-color,var(--primary))] text-primary-foreground font-semibold flex items-center justify-center text-xs shadow-md">
-                ✨
-              </div>
-              <div>
-                <div className="text-xs font-semibold text-foreground">Scroll Stack</div>
-                <div className="text-[10px] text-[var(--theme-color,var(--primary))]">Interactive GSAP Widget</div>
+              <div className="space-y-1.5">
+                <div className="h-1.5 w-3/4 rounded-full bg-foreground/10" />
+                <div className="h-1.5 w-1/2 rounded-full bg-foreground/[0.06]" />
               </div>
             </div>
-            <div className="px-2.5 py-1 rounded-lg bg-[var(--theme-color,var(--primary))] text-primary-foreground font-semibold text-[10px] shadow-xs">
-              Insert
-            </div>
-          </div>
+          ))}
         </div>
-
-        <div className="flex items-center justify-between text-[11px] text-muted-foreground border-t border-border pt-2.5">
-          <span>Accessible (WCAG 2.1)</span>
-          <span className="text-[var(--theme-color,var(--primary))] font-semibold">100% Tailwind</span>
+        <div className="flex items-center justify-between rounded-2xl bg-primary px-4 py-3 text-primary-foreground">
+          <span className="text-sm font-medium">42 blocks installed</span>
+          <span className="text-xs opacity-80">100% Tailwind</span>
         </div>
       </div>
     ),
   },
   {
-    id: "4",
-    title: "Enterprise Security",
+    id: "security",
+    title: "Security built in",
     description:
-      "Bank-grade encryption, automated compliance tracking, and granular role-based access control built in out of the box.",
-    icon: ShieldCheck,
-    color: "#9f1239",
+      "Encryption, role-based access and an audit trail come on by default, not as a later add-on.",
+    icon: ShieldCheckIcon,
     content: (
-      <div className="w-full h-full p-6 bg-muted rounded-2xl border border-border text-foreground flex flex-col justify-between items-center text-center">
-        <div className="w-full flex items-center justify-between border-b border-border pb-3">
-          <span className="text-xs font-mono text-muted-foreground">SECURITY_CHECK // PASSED</span>
-          <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 font-semibold">
-            AES-256
-          </span>
-        </div>
-
-        <div className="my-3 flex flex-col items-center">
-          <div className="w-20 h-20 rounded-2xl bg-[var(--theme-color,var(--primary))]/10 border-2 border-[var(--theme-color,var(--primary))]/30 flex items-center justify-center shadow-lg relative">
-            <ShieldCheck className="w-10 h-10 text-[var(--theme-color,var(--primary))]" />
-            <div className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 border-2 border-muted" />
-          </div>
-          <h4 className="text-sm font-semibold mt-3 text-foreground">SOC2 & ISO-27001 Certified</h4>
-          <p className="text-[11px] text-muted-foreground mt-1 max-w-[220px]">Zero trust architecture with continuous runtime vulnerability scanning.</p>
-        </div>
-
-        <div className="w-full p-2.5 rounded-xl bg-card border border-border flex items-center justify-between text-xs font-mono shadow-xs">
-          <span className="text-muted-foreground">Encryption Status</span>
-          <span className="text-emerald-600 dark:text-emerald-400 font-semibold">ACTIVE</span>
+      <div className="flex w-full flex-col items-center justify-center gap-4 p-5">
+        <span className="flex size-16 items-center justify-center rounded-full bg-card text-primary shadow-[0_24px_48px_-24px_rgb(0_0_0/0.28)]">
+          <ShieldCheckIcon className="size-7" animated={false} />
+        </span>
+        <div className={`${surface} w-full rounded-[1.25rem] p-2`}>
+          {[
+            { label: "Encryption at rest", value: "AES-256" },
+            { label: "Role-based access", value: "Enforced" },
+            { label: "Audit log", value: "400 days" },
+          ].map((row) => (
+            <div key={row.label} className="flex items-center gap-3 rounded-2xl px-3 py-2">
+              <LockIcon className="size-4 text-muted-foreground" animated={false} />
+              <span className="flex-1 text-sm">{row.label}</span>
+              <span className={chip}>{row.value}</span>
+            </div>
+          ))}
         </div>
       </div>
     ),
   },
 ];
 
-export default function GappedStack() {
-  // Pixel distance between the stacked sticky cards.
-  return <ScrollStack items={items} cardGap={64} />;
+export default function ScrollStackExample({
+  layout = "stack",
+}: {
+  layout?: ScrollStackLayout;
+}) {
+  return (
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-5xl p-4 sm:p-6 md:p-8">
+        {/* The stack scrolls inside this box. On a full page, drop the box and the window drives it. */}
+        <div className="h-[640px] w-full overflow-y-auto overflow-x-hidden rounded-[1.75rem]">
+          <div className="flex h-[22vh] flex-col items-center justify-end gap-2 pb-6 text-sm text-muted-foreground">
+            <span>Scroll to stack the cards</span>
+            <ArrowDownIcon className="size-4" />
+          </div>
+          <ScrollStack items={items} layout={layout} cardGap={64} />
+        </div>
+      </div>
+    </div>
+  );
+}
+```
+
+### Deck
+
+Every card pins at the same spot. Buried cards shrink, lift, dim and blur, so the stack reads as depth.
+
+- `layout="deck"` pins every card at the top and scales, lifts and blurs the buried ones by how many cards sit above them.
+- `depthScale` sets how much smaller each buried card gets. `cardGap` only applies to `stack`.
+
+```tsx
+"use client";
+
+import {
+  ScrollStack,
+  type ScrollStackLayout,
+  type StackItem,
+} from "@/components/custom/blocks/ScrollStackBlock";
+import {
+  ArrowDownIcon,
+  CheckIcon,
+  DatabaseIcon,
+  GlobeIcon,
+  LayersIcon,
+  LayoutGridIcon,
+  LockIcon,
+  ServerIcon,
+  ShieldCheckIcon,
+  ZapIcon,
+} from "@/components/custom/ui/animated-icons";
+
+const surface =
+  "bg-card shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]";
+const chip =
+  "rounded-full bg-[#F7F7F6] dark:bg-background/50 px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground";
+
+const items: StackItem[] = [
+  {
+    id: "sync",
+    title: "Real-time synchronization",
+    description:
+      "State stays identical on every client. Conflicts are resolved on the server, so you never write WebSocket glue.",
+    icon: ZapIcon,
+    content: (
+      <div className="flex w-full flex-col justify-center gap-3 p-5">
+        <div className={`${surface} rounded-[1.25rem] p-2`}>
+          <p className="px-3 pb-1 pt-2 text-xs text-muted-foreground">Connected · 3</p>
+          {[
+            { name: "Web app", where: "Berlin", ms: "12 ms" },
+            { name: "iOS app", where: "Austin", ms: "18 ms" },
+            { name: "Edge worker", where: "Tokyo", ms: "9 ms" },
+          ].map((row) => (
+            <div key={row.name} className="flex items-center gap-3 rounded-2xl px-3 py-2">
+              <span className="relative flex size-2">
+                <span className="absolute inset-0 animate-ping rounded-full bg-emerald-500/40 motion-reduce:animate-none" />
+                <span className="relative size-2 rounded-full bg-emerald-500" />
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="text-sm font-medium leading-tight">{row.name}</p>
+                <p className="text-xs text-muted-foreground">{row.where}</p>
+              </div>
+              <span className={chip}>{row.ms}</span>
+            </div>
+          ))}
+        </div>
+        <div className={`${surface} flex items-center justify-between rounded-2xl px-4 py-3`}>
+          <span className="text-xs text-muted-foreground">Streaming</span>
+          <span className="text-sm font-medium tabular-nums">1.4k ops/sec</span>
+        </div>
+      </div>
+    ),
+  },
+  {
+    id: "layers",
+    title: "Layered architecture",
+    description:
+      "Separate concerns, then swap the database or the auth provider without rewriting the core.",
+    icon: LayersIcon,
+    content: (
+      <div className="flex w-full flex-col justify-center gap-2.5 p-5">
+        {[
+          { icon: GlobeIcon, name: "Presentation", note: "GraphQL and REST", tag: "200 OK", active: false },
+          { icon: ServerIcon, name: "Business logic", note: "Decoupled domain engine", tag: "Core", active: true },
+          { icon: DatabaseIcon, name: "Persistence", note: "Postgres and Redis", tag: "0.4 ms", active: false },
+        ].map((layer) => (
+          <div
+            key={layer.name}
+            className={`${surface} flex items-center gap-3 rounded-[1.25rem] px-4 py-3.5 ${layer.active ? "ring-2 ring-primary/25" : ""}`}
+          >
+            <span
+              className={`flex size-9 items-center justify-center rounded-full ${layer.active ? "bg-primary text-primary-foreground" : "bg-[#F7F7F6] dark:bg-background/50 text-muted-foreground"}`}
+            >
+              <layer.icon className="size-4" animated={false} />
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="text-sm font-medium leading-tight">{layer.name}</p>
+              <p className="text-xs text-muted-foreground">{layer.note}</p>
+            </div>
+            <span className={chip}>{layer.tag}</span>
+          </div>
+        ))}
+      </div>
+    ),
+  },
+  {
+    id: "blocks",
+    title: "Composable UI blocks",
+    description:
+      "Accessible, themed blocks that drop into any codebase. Install one, own the source, change what you need.",
+    icon: LayoutGridIcon,
+    content: (
+      <div className="flex w-full flex-col justify-center gap-3 p-5">
+        <div className="grid grid-cols-2 gap-3">
+          {["Card", "Tabs", "Dialog", "Table"].map((name) => (
+            <div key={name} className={`${surface} flex flex-col gap-3 rounded-[1.25rem] p-4`}>
+              <div className="flex items-center justify-between">
+                <span className="text-sm font-medium">{name}</span>
+                <span className="flex size-5 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+                  <CheckIcon className="size-3" animated={false} />
+                </span>
+              </div>
+              <div className="space-y-1.5">
+                <div className="h-1.5 w-3/4 rounded-full bg-foreground/10" />
+                <div className="h-1.5 w-1/2 rounded-full bg-foreground/[0.06]" />
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="flex items-center justify-between rounded-2xl bg-primary px-4 py-3 text-primary-foreground">
+          <span className="text-sm font-medium">42 blocks installed</span>
+          <span className="text-xs opacity-80">100% Tailwind</span>
+        </div>
+      </div>
+    ),
+  },
+  {
+    id: "security",
+    title: "Security built in",
+    description:
+      "Encryption, role-based access and an audit trail come on by default, not as a later add-on.",
+    icon: ShieldCheckIcon,
+    content: (
+      <div className="flex w-full flex-col items-center justify-center gap-4 p-5">
+        <span className="flex size-16 items-center justify-center rounded-full bg-card text-primary shadow-[0_24px_48px_-24px_rgb(0_0_0/0.28)]">
+          <ShieldCheckIcon className="size-7" animated={false} />
+        </span>
+        <div className={`${surface} w-full rounded-[1.25rem] p-2`}>
+          {[
+            { label: "Encryption at rest", value: "AES-256" },
+            { label: "Role-based access", value: "Enforced" },
+            { label: "Audit log", value: "400 days" },
+          ].map((row) => (
+            <div key={row.label} className="flex items-center gap-3 rounded-2xl px-3 py-2">
+              <LockIcon className="size-4 text-muted-foreground" animated={false} />
+              <span className="flex-1 text-sm">{row.label}</span>
+              <span className={chip}>{row.value}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    ),
+  },
+];
+
+export default function ScrollStackExample({
+  layout = "deck",
+}: {
+  layout?: ScrollStackLayout;
+}) {
+  return (
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-5xl p-4 sm:p-6 md:p-8">
+        {/* The stack scrolls inside this box. On a full page, drop the box and the window drives it. */}
+        <div className="h-[640px] w-full overflow-y-auto overflow-x-hidden rounded-[1.75rem]">
+          <div className="flex h-[22vh] flex-col items-center justify-end gap-2 pb-6 text-sm text-muted-foreground">
+            <span>Scroll to stack the cards</span>
+            <ArrowDownIcon className="size-4" />
+          </div>
+          <ScrollStack items={items} layout={layout} cardGap={64} />
+        </div>
+      </div>
+    </div>
+  );
+}
+```
+
+### Pile
+
+Like the deck, but each buried card also tilts a few degrees, like papers dropped on a desk.
+
+- `layout="pile"` tilts each card as the next one lands on it, alternating left and right.
+
+```tsx
+"use client";
+
+import {
+  ScrollStack,
+  type ScrollStackLayout,
+  type StackItem,
+} from "@/components/custom/blocks/ScrollStackBlock";
+import {
+  ArrowDownIcon,
+  CheckIcon,
+  DatabaseIcon,
+  GlobeIcon,
+  LayersIcon,
+  LayoutGridIcon,
+  LockIcon,
+  ServerIcon,
+  ShieldCheckIcon,
+  ZapIcon,
+} from "@/components/custom/ui/animated-icons";
+
+const surface =
+  "bg-card shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]";
+const chip =
+  "rounded-full bg-[#F7F7F6] dark:bg-background/50 px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground";
+
+const items: StackItem[] = [
+  {
+    id: "sync",
+    title: "Real-time synchronization",
+    description:
+      "State stays identical on every client. Conflicts are resolved on the server, so you never write WebSocket glue.",
+    icon: ZapIcon,
+    content: (
+      <div className="flex w-full flex-col justify-center gap-3 p-5">
+        <div className={`${surface} rounded-[1.25rem] p-2`}>
+          <p className="px-3 pb-1 pt-2 text-xs text-muted-foreground">Connected · 3</p>
+          {[
+            { name: "Web app", where: "Berlin", ms: "12 ms" },
+            { name: "iOS app", where: "Austin", ms: "18 ms" },
+            { name: "Edge worker", where: "Tokyo", ms: "9 ms" },
+          ].map((row) => (
+            <div key={row.name} className="flex items-center gap-3 rounded-2xl px-3 py-2">
+              <span className="relative flex size-2">
+                <span className="absolute inset-0 animate-ping rounded-full bg-emerald-500/40 motion-reduce:animate-none" />
+                <span className="relative size-2 rounded-full bg-emerald-500" />
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="text-sm font-medium leading-tight">{row.name}</p>
+                <p className="text-xs text-muted-foreground">{row.where}</p>
+              </div>
+              <span className={chip}>{row.ms}</span>
+            </div>
+          ))}
+        </div>
+        <div className={`${surface} flex items-center justify-between rounded-2xl px-4 py-3`}>
+          <span className="text-xs text-muted-foreground">Streaming</span>
+          <span className="text-sm font-medium tabular-nums">1.4k ops/sec</span>
+        </div>
+      </div>
+    ),
+  },
+  {
+    id: "layers",
+    title: "Layered architecture",
+    description:
+      "Separate concerns, then swap the database or the auth provider without rewriting the core.",
+    icon: LayersIcon,
+    content: (
+      <div className="flex w-full flex-col justify-center gap-2.5 p-5">
+        {[
+          { icon: GlobeIcon, name: "Presentation", note: "GraphQL and REST", tag: "200 OK", active: false },
+          { icon: ServerIcon, name: "Business logic", note: "Decoupled domain engine", tag: "Core", active: true },
+          { icon: DatabaseIcon, name: "Persistence", note: "Postgres and Redis", tag: "0.4 ms", active: false },
+        ].map((layer) => (
+          <div
+            key={layer.name}
+            className={`${surface} flex items-center gap-3 rounded-[1.25rem] px-4 py-3.5 ${layer.active ? "ring-2 ring-primary/25" : ""}`}
+          >
+            <span
+              className={`flex size-9 items-center justify-center rounded-full ${layer.active ? "bg-primary text-primary-foreground" : "bg-[#F7F7F6] dark:bg-background/50 text-muted-foreground"}`}
+            >
+              <layer.icon className="size-4" animated={false} />
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="text-sm font-medium leading-tight">{layer.name}</p>
+              <p className="text-xs text-muted-foreground">{layer.note}</p>
+            </div>
+            <span className={chip}>{layer.tag}</span>
+          </div>
+        ))}
+      </div>
+    ),
+  },
+  {
+    id: "blocks",
+    title: "Composable UI blocks",
+    description:
+      "Accessible, themed blocks that drop into any codebase. Install one, own the source, change what you need.",
+    icon: LayoutGridIcon,
+    content: (
+      <div className="flex w-full flex-col justify-center gap-3 p-5">
+        <div className="grid grid-cols-2 gap-3">
+          {["Card", "Tabs", "Dialog", "Table"].map((name) => (
+            <div key={name} className={`${surface} flex flex-col gap-3 rounded-[1.25rem] p-4`}>
+              <div className="flex items-center justify-between">
+                <span className="text-sm font-medium">{name}</span>
+                <span className="flex size-5 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+                  <CheckIcon className="size-3" animated={false} />
+                </span>
+              </div>
+              <div className="space-y-1.5">
+                <div className="h-1.5 w-3/4 rounded-full bg-foreground/10" />
+                <div className="h-1.5 w-1/2 rounded-full bg-foreground/[0.06]" />
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="flex items-center justify-between rounded-2xl bg-primary px-4 py-3 text-primary-foreground">
+          <span className="text-sm font-medium">42 blocks installed</span>
+          <span className="text-xs opacity-80">100% Tailwind</span>
+        </div>
+      </div>
+    ),
+  },
+  {
+    id: "security",
+    title: "Security built in",
+    description:
+      "Encryption, role-based access and an audit trail come on by default, not as a later add-on.",
+    icon: ShieldCheckIcon,
+    content: (
+      <div className="flex w-full flex-col items-center justify-center gap-4 p-5">
+        <span className="flex size-16 items-center justify-center rounded-full bg-card text-primary shadow-[0_24px_48px_-24px_rgb(0_0_0/0.28)]">
+          <ShieldCheckIcon className="size-7" animated={false} />
+        </span>
+        <div className={`${surface} w-full rounded-[1.25rem] p-2`}>
+          {[
+            { label: "Encryption at rest", value: "AES-256" },
+            { label: "Role-based access", value: "Enforced" },
+            { label: "Audit log", value: "400 days" },
+          ].map((row) => (
+            <div key={row.label} className="flex items-center gap-3 rounded-2xl px-3 py-2">
+              <LockIcon className="size-4 text-muted-foreground" animated={false} />
+              <span className="flex-1 text-sm">{row.label}</span>
+              <span className={chip}>{row.value}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    ),
+  },
+];
+
+export default function ScrollStackExample({
+  layout = "pile",
+}: {
+  layout?: ScrollStackLayout;
+}) {
+  return (
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-5xl p-4 sm:p-6 md:p-8">
+        {/* The stack scrolls inside this box. On a full page, drop the box and the window drives it. */}
+        <div className="h-[640px] w-full overflow-y-auto overflow-x-hidden rounded-[1.75rem]">
+          <div className="flex h-[22vh] flex-col items-center justify-end gap-2 pb-6 text-sm text-muted-foreground">
+            <span>Scroll to stack the cards</span>
+            <ArrowDownIcon className="size-4" />
+          </div>
+          <ScrollStack items={items} layout={layout} cardGap={64} />
+        </div>
+      </div>
+    </div>
+  );
 }
 ```
 
@@ -395,14 +738,14 @@ import {
   type ScrollStackItem,
 } from "@/components/custom/blocks/StickyScrollStackBlock";
 
-import { Palette, Smartphone, Sparkles } from "lucide-react";
+import { PaletteIcon, SmartphoneIcon, SparklesIcon } from "@/components/custom/ui/animated-icons";
 
 const items: ScrollStackItem[] = [
   {
     id: "ui-design",
     title: "UI Design",
     badge: "Visual Identity",
-    icon: <Palette className="w-5 h-5" />,
+    icon: <PaletteIcon className="size-5" />,
     contentType: "list",
     description:
       "Crafting intuitive, pixel-perfect interfaces designed to engage and convert real users.",
@@ -418,7 +761,7 @@ const items: ScrollStackItem[] = [
     id: "branding",
     title: "Branding & Identity",
     badge: "Brand Strategy",
-    icon: <Sparkles className="w-5 h-5" />,
+    icon: <SparklesIcon className="size-5" />,
     contentType: "split",
     description:
       "Building memorable, iconic brand identities that stand out in crowded markets.",
@@ -435,7 +778,7 @@ const items: ScrollStackItem[] = [
     id: "fullstack-dev",
     title: "Full-Stack Development",
     badge: "Engineering",
-    icon: <Smartphone className="w-5 h-5" />,
+    icon: <SmartphoneIcon className="size-5" />,
     contentType: "image",
     description:
       "High-performance, scalable web applications built with Next.js, React, and Tailwind CSS.",
@@ -447,7 +790,7 @@ const items: ScrollStackItem[] = [
     id: "backend",
     title: "Backend Architecture",
     badge: "Infrastructure",
-    icon: <Smartphone className="w-5 h-5" />,
+    icon: <SmartphoneIcon className="size-5" />,
     contentType: "image",
     description:
       "Resilient cloud architectures, serverless deployments, and real-time database indexing.",
@@ -504,14 +847,14 @@ import {
   type ScrollStackItem,
 } from "@/components/custom/blocks/StickyScrollStackBlock";
 
-import { Palette, Smartphone, Sparkles } from "lucide-react";
+import { PaletteIcon, SmartphoneIcon, SparklesIcon } from "@/components/custom/ui/animated-icons";
 
 const items: ScrollStackItem[] = [
   {
     id: "ui-design",
     title: "UI Design",
     badge: "Visual Identity",
-    icon: <Palette className="w-5 h-5" />,
+    icon: <PaletteIcon className="size-5" />,
     contentType: "list",
     description:
       "Crafting intuitive, pixel-perfect interfaces designed to engage and convert real users.",
@@ -527,7 +870,7 @@ const items: ScrollStackItem[] = [
     id: "branding",
     title: "Branding & Identity",
     badge: "Brand Strategy",
-    icon: <Sparkles className="w-5 h-5" />,
+    icon: <SparklesIcon className="size-5" />,
     contentType: "split",
     description:
       "Building memorable, iconic brand identities that stand out in crowded markets.",
@@ -544,7 +887,7 @@ const items: ScrollStackItem[] = [
     id: "fullstack-dev",
     title: "Full-Stack Development",
     badge: "Engineering",
-    icon: <Smartphone className="w-5 h-5" />,
+    icon: <SmartphoneIcon className="size-5" />,
     contentType: "image",
     description:
       "High-performance, scalable web applications built with Next.js, React, and Tailwind CSS.",
@@ -556,7 +899,7 @@ const items: ScrollStackItem[] = [
     id: "backend",
     title: "Backend Architecture",
     badge: "Infrastructure",
-    icon: <Smartphone className="w-5 h-5" />,
+    icon: <SmartphoneIcon className="size-5" />,
     contentType: "image",
     description:
       "Resilient cloud architectures, serverless deployments, and real-time database indexing.",
@@ -608,101 +951,108 @@ A two-column layout: the right column pins while the left scrolls its deck past 
 - `stickySide="right"` pins the right-hand column so cards stack on the right.
 
 ```tsx
+"use client";
+
 import {
-  SplitScrollStack,
   type ScrollStackItem,
+  SplitScrollStack,
 } from "@/components/custom/blocks/SplitScrollStackBlock";
-import { BarChart3, Cpu, LayoutTemplate, Smartphone, Sparkles } from "lucide-react";
+import {
+  ChartNoAxesColumnIcon,
+  CpuIcon,
+  LayoutGridIcon,
+  SmartphoneIcon,
+} from "@/components/custom/ui/animated-icons";
+import { useRef } from "react";
 
-// Card bodies — the four screens the preview renders.
-const MockLandingView = () => (
-  <div className="w-full h-full flex flex-col gap-3 justify-center">
-    <div className="flex items-center gap-2 mb-2">
-      <LayoutTemplate className="w-8 h-8 text-amber-500 dark:text-amber-400" />
-      <span className="text-lg font-semibold text-foreground tracking-tight">
-        High-Converting UI
+const surface =
+  "bg-card shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]";
+const well = "bg-[#F7F7F6] dark:bg-background/50";
+const chip = `rounded-full ${well} px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground`;
+
+// Card bodies: one well with a few lit surfaces inside it.
+const LandingView = () => (
+  <div className={`${well} flex h-full flex-col justify-center gap-3 rounded-[1.25rem] p-4`}>
+    <div className="flex items-center gap-2.5">
+      <span className={`${surface} flex size-9 items-center justify-center rounded-full text-primary`}>
+        <LayoutGridIcon className="size-4" animated={false} />
       </span>
+      <span className="text-base font-semibold tracking-tight">High-converting layouts</span>
     </div>
-    <div className="w-full h-24 rounded-xl bg-foreground/5 border border-border p-4 flex flex-col justify-between relative overflow-hidden shadow-inner">
-      <div className="w-2/3 h-3 bg-foreground/20 rounded-full" />
-      <div className="w-1/2 h-2.5 bg-foreground/10 rounded-full" />
-      <div className="flex gap-2 mt-auto">
-        <div className="h-6 w-20 rounded-md bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-[10px] font-semibold text-amber-600 dark:text-amber-300">
-          CTA Button
+    <div className={`${surface} flex flex-col gap-3 rounded-[1.25rem] p-4`}>
+      <div className="h-2.5 w-2/3 rounded-full bg-foreground/15" />
+      <div className="h-2 w-1/2 rounded-full bg-foreground/[0.08]" />
+      <div className="mt-1 flex gap-2">
+        <span className="rounded-full bg-primary px-3.5 py-1.5 text-xs font-medium text-primary-foreground">
+          Start free
+        </span>
+        <span className={`${chip} px-3.5 py-1.5 text-xs`}>See demo</span>
+      </div>
+    </div>
+  </div>
+);
+
+const SaaSView = () => (
+  <div className={`${well} flex h-full flex-col justify-center gap-3 rounded-[1.25rem] p-4`}>
+    <div className="flex items-center gap-2.5">
+      <span className={`${surface} flex size-9 items-center justify-center rounded-full text-primary`}>
+        <ChartNoAxesColumnIcon className="size-4" animated={false} />
+      </span>
+      <span className="text-base font-semibold tracking-tight">Dashboard architecture</span>
+    </div>
+    <div className="grid grid-cols-2 gap-3">
+      <div className={`${surface} flex flex-col gap-2 rounded-[1.25rem] p-4`}>
+        <span className="text-xs text-muted-foreground">MRR growth</span>
+        <span className="text-xl font-semibold tabular-nums tracking-tight">+148.2%</span>
+      </div>
+      <div className={`${surface} flex flex-col gap-2 rounded-[1.25rem] p-4`}>
+        <span className="text-xs text-muted-foreground">Active users</span>
+        <span className="text-xl font-semibold tabular-nums tracking-tight">24,892</span>
+      </div>
+    </div>
+  </div>
+);
+
+const AIView = () => (
+  <div className={`${well} flex h-full flex-col justify-center gap-3 rounded-[1.25rem] p-4`}>
+    <div className="flex items-center gap-2.5">
+      <span className={`${surface} flex size-9 items-center justify-center rounded-full text-primary`}>
+        <CpuIcon className="size-4" animated={false} />
+      </span>
+      <span className="text-base font-semibold tracking-tight">Retrieval pipeline</span>
+    </div>
+    <div className={`${surface} flex flex-col gap-1 rounded-[1.25rem] p-2`}>
+      {[
+        { label: "Documents chunked", value: "1,284" },
+        { label: "Embeddings synced", value: "1.2 ms" },
+        { label: "Streaming tokens", value: "Ready" },
+      ].map((row) => (
+        <div key={row.label} className="flex items-center gap-3 rounded-2xl px-3 py-2">
+          <span className="size-2 rounded-full bg-emerald-500" />
+          <span className="flex-1 text-sm">{row.label}</span>
+          <span className={chip}>{row.value}</span>
         </div>
-        <div className="h-6 w-16 rounded-md bg-foreground/10" />
-      </div>
+      ))}
     </div>
   </div>
 );
 
-const MockSaaSView = () => (
-  <div className="w-full h-full flex flex-col gap-3 justify-center">
-    <div className="flex items-center gap-2 mb-1">
-      <BarChart3 className="w-8 h-8 text-indigo-500 dark:text-indigo-400" />
-      <span className="text-lg font-semibold text-foreground tracking-tight">
-        SaaS Dashboard Architecture
+const MobileView = () => (
+  <div className={`${well} flex h-full items-center justify-between gap-4 rounded-[1.25rem] p-4`}>
+    <div className="flex flex-col gap-2">
+      <span className={`${surface} flex size-9 items-center justify-center rounded-full text-primary`}>
+        <SmartphoneIcon className="size-4" animated={false} />
       </span>
-    </div>
-    <div className="grid grid-cols-2 gap-3 w-full">
-      <div className="h-20 rounded-xl bg-indigo-500/10 border border-indigo-500/20 p-3 flex flex-col justify-between">
-        <span className="text-[10px] text-indigo-600 dark:text-indigo-300 font-mono uppercase">
-          MRR Growth
-        </span>
-        <span className="text-xl font-bold text-foreground">+148.2%</span>
-      </div>
-      <div className="h-20 rounded-xl bg-foreground/5 border border-border p-3 flex flex-col justify-between">
-        <span className="text-[10px] text-muted-foreground font-mono uppercase">
-          Active Users
-        </span>
-        <span className="text-xl font-bold text-foreground">24,892</span>
-      </div>
-    </div>
-  </div>
-);
-
-const MockAIView = () => (
-  <div className="w-full h-full flex flex-col gap-3 justify-center">
-    <div className="flex items-center gap-2 mb-1">
-      <Cpu className="w-8 h-8 text-emerald-500 dark:text-emerald-400" />
-      <span className="text-lg font-semibold text-foreground tracking-tight">
-        AI & LLM Integration
-      </span>
-    </div>
-    <div className="w-full rounded-xl bg-foreground/5 border border-emerald-500/30 p-3.5 font-mono text-xs text-emerald-600 dark:text-emerald-400/90 flex flex-col gap-1.5 shadow-sm">
-      <div className="flex items-center justify-between text-[10px] text-emerald-600/80 dark:text-emerald-500/60 border-b border-emerald-500/20 pb-1">
-        <span>TERMINAL // AI_ENGINE</span>
-        <span>STATUS: ACTIVE</span>
-      </div>
-      <p className="mt-1 text-[11px]">&gt; Initializing RAG pipeline...</p>
-      <p className="text-[11px]">&gt; Vector embeddings synced (1.2ms)</p>
-      <p className="text-emerald-700 dark:text-white font-semibold animate-pulse">
-        &gt; Ready for token streaming_
+      <span className="text-base font-semibold tracking-tight">Mobile first</span>
+      <p className="max-w-[180px] text-xs leading-relaxed text-muted-foreground">
+        Smooth 60 fps on iOS and Android from one codebase.
       </p>
     </div>
-  </div>
-);
-
-const MockMobileView = () => (
-  <div className="w-full h-full flex items-center justify-between gap-4">
-    <div className="flex flex-col justify-center gap-2">
-      <div className="flex items-center gap-2">
-        <Smartphone className="w-8 h-8 text-rose-500 dark:text-rose-400" />
-        <span className="text-lg font-semibold text-foreground tracking-tight">
-          Mobile First
-        </span>
-      </div>
-      <p className="text-xs text-muted-foreground max-w-[180px] leading-relaxed">
-        Silky 60fps native performance across iOS and Android ecosystems.
-      </p>
-    </div>
-    <div className="w-28 h-36 rounded-2xl bg-foreground/5 border-2 border-foreground/20 p-2 flex flex-col gap-2 shadow-lg flex-shrink-0 relative">
-      <div className="w-8 h-1.5 bg-foreground/20 rounded-full mx-auto" />
-      <div className="w-full h-12 rounded-lg bg-rose-500/10 dark:bg-rose-500/20 border border-rose-500/30 mt-1 flex items-center justify-center">
-        <Sparkles className="w-5 h-5 text-rose-500 dark:text-rose-400 animate-spin" />
-      </div>
-      <div className="w-3/4 h-2 bg-foreground/15 rounded-full mt-auto" />
-      <div className="w-1/2 h-2 bg-foreground/10 rounded-full" />
+    <div className={`${surface} flex h-36 w-24 shrink-0 flex-col gap-2 rounded-[1.25rem] p-2.5`}>
+      <div className="mx-auto h-1.5 w-8 rounded-full bg-foreground/15" />
+      <div className="h-12 rounded-xl bg-primary/10" />
+      <div className="mt-auto h-2 w-3/4 rounded-full bg-foreground/15" />
+      <div className="h-2 w-1/2 rounded-full bg-foreground/[0.08]" />
     </div>
   </div>
 );
@@ -711,55 +1061,71 @@ const items: ScrollStackItem[] = [
   {
     id: "landing",
     stepNumber: "01",
-    title: "Landing Page Design",
+    title: "Landing pages",
     description:
-      "Most landing pages fail quietly. Traffic comes in, nothing happens. We engineer high-converting layouts with scroll-triggered GSAP animations that capture attention.",
-    tags: ["Conversion Focused", "Figma To Code", "Mobile First"],
-    color: "bg-card border-border text-card-foreground",
-    cardContent: <MockLandingView />,
+      "Most landing pages fail quietly: traffic comes in and nothing happens. We build layouts that earn the click, with scroll motion that holds attention.",
+    tags: ["Conversion focused", "Figma to code", "Mobile first"],
+    cardContent: <LandingView />,
   },
   {
     id: "saas",
     stepNumber: "02",
-    title: "SaaS Product Development",
+    title: "SaaS products",
     description:
-      "Every successful SaaS product starts with a complex problem. We build modular, multi-tenant web applications designed to scale cleanly to millions of requests.",
-    tags: [
-      "Multi-Tenant Architecture",
-      "Stripe Integration",
-      "Real-Time Sync",
-    ],
-    color: "bg-card border-border text-card-foreground",
-    cardContent: <MockSaaSView />,
+      "Every good SaaS starts with a hard problem. We build modular, multi-tenant apps that scale cleanly to millions of requests.",
+    tags: ["Multi-tenant", "Stripe billing", "Real-time sync"],
+    cardContent: <SaaSView />,
   },
   {
     id: "ai",
     stepNumber: "03",
-    title: "AI Product Development",
+    title: "AI products",
     description:
-      "Building an AI product is not about just plugging in an API. We fine-tune custom LLM models, engineer vector RAG pipelines, and build streaming chat UIs.",
-    tags: [
-      "LLM API Integration",
-      "Vector RAG Setup",
-      "Custom Model Training",
-    ],
-    color: "bg-card border-border text-card-foreground",
-    cardContent: <MockAIView />,
+      "An AI product is more than an API key. We wire retrieval pipelines, evaluate models and build streaming chat that feels instant.",
+    tags: ["LLM integration", "Vector search", "Streaming UI"],
+    cardContent: <AIView />,
   },
   {
     id: "mobile",
     stepNumber: "04",
-    title: "Mobile App Development",
+    title: "Mobile apps",
     description:
-      "Building a mobile app shouldn't mean managing two separate codebases. We deploy unified architectures with silky native device performance.",
-    tags: ["iOS & Android", "Single Codebase Build", "App Store Submission"],
-    color: "bg-card border-border text-card-foreground",
-    cardContent: <MockMobileView />,
+      "Shipping mobile should not mean two codebases. One architecture, native-feeling performance, store submission included.",
+    tags: ["iOS and Android", "Single codebase", "Store submission"],
+    cardContent: <MobileView />,
   },
 ];
 
-export default function PinnedRightStack() {
-  return <SplitScrollStack items={items} stickySide="right" />;
+export default function SplitScrollStackExample({
+  stickySide = "right",
+  cardDepthScale = 0.06,
+  cardOffset = 20,
+}: {
+  stickySide?: "left" | "right";
+  cardDepthScale?: number;
+  cardOffset?: number;
+}) {
+  const viewportRef = useRef<HTMLDivElement>(null);
+
+  return (
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-6xl p-4 sm:p-6 md:p-8">
+        {/* The deck scrolls inside this box. On a full page, drop the box and `scrollerRef`. */}
+        <div
+          ref={viewportRef}
+          className="h-[680px] w-full overflow-y-auto overflow-x-hidden rounded-[1.75rem] px-1 sm:px-4"
+        >
+          <SplitScrollStack
+            items={items}
+            stickySide={stickySide}
+            cardDepthScale={cardDepthScale}
+            cardOffset={cardOffset}
+            scrollerRef={viewportRef}
+          />
+        </div>
+      </div>
+    </div>
+  );
 }
 ```
 
@@ -770,194 +1136,205 @@ export default function PinnedRightStack() {
 Add the component by URL — no setup needed:
 
 ```bash
-npx shadcn@latest add https://avaraui.com/r/horizontal-scroll-stack.json
+npx shadcn@latest add https://avaraui.com/r/split-scroll-stack.json
 ```
 
 Or register the @avara-ui registry once per project and add it by name:
 
 ```bash
 npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
-npx shadcn@latest add @avara-ui/horizontal-scroll-stack
+npx shadcn@latest add @avara-ui/split-scroll-stack
 ```
 
-### Horizontal Scroll Stack
+### Pinned left
 
-The section pins and vertical scroll is translated into horizontal travel.
-
-- `items` become the cards on the rail, in order.
+- Flip `stickySide="left"` and the deck moves to the left side.
+- `cardDepthScale` and `cardOffset` tune that deck's shrink and spacing.
 
 ```tsx
-import { HorizontalScrollStack } from "@/components/custom/blocks/HorizontalScrollStackBlock";
+"use client";
 
 import {
-  Compass,
-  Cpu,
-  FileText,
-  Layers,
-  Rocket,
-  ShieldCheck,
-  Sparkles,
-} from "lucide-react";
+  type ScrollStackItem,
+  SplitScrollStack,
+} from "@/components/custom/blocks/SplitScrollStackBlock";
+import {
+  ChartNoAxesColumnIcon,
+  CpuIcon,
+  LayoutGridIcon,
+  SmartphoneIcon,
+} from "@/components/custom/ui/animated-icons";
+import { useRef } from "react";
 
-const steps = [
+const surface =
+  "bg-card shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]";
+const well = "bg-[#F7F7F6] dark:bg-background/50";
+const chip = `rounded-full ${well} px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground`;
+
+// Card bodies: one well with a few lit surfaces inside it.
+const LandingView = () => (
+  <div className={`${well} flex h-full flex-col justify-center gap-3 rounded-[1.25rem] p-4`}>
+    <div className="flex items-center gap-2.5">
+      <span className={`${surface} flex size-9 items-center justify-center rounded-full text-primary`}>
+        <LayoutGridIcon className="size-4" animated={false} />
+      </span>
+      <span className="text-base font-semibold tracking-tight">High-converting layouts</span>
+    </div>
+    <div className={`${surface} flex flex-col gap-3 rounded-[1.25rem] p-4`}>
+      <div className="h-2.5 w-2/3 rounded-full bg-foreground/15" />
+      <div className="h-2 w-1/2 rounded-full bg-foreground/[0.08]" />
+      <div className="mt-1 flex gap-2">
+        <span className="rounded-full bg-primary px-3.5 py-1.5 text-xs font-medium text-primary-foreground">
+          Start free
+        </span>
+        <span className={`${chip} px-3.5 py-1.5 text-xs`}>See demo</span>
+      </div>
+    </div>
+  </div>
+);
+
+const SaaSView = () => (
+  <div className={`${well} flex h-full flex-col justify-center gap-3 rounded-[1.25rem] p-4`}>
+    <div className="flex items-center gap-2.5">
+      <span className={`${surface} flex size-9 items-center justify-center rounded-full text-primary`}>
+        <ChartNoAxesColumnIcon className="size-4" animated={false} />
+      </span>
+      <span className="text-base font-semibold tracking-tight">Dashboard architecture</span>
+    </div>
+    <div className="grid grid-cols-2 gap-3">
+      <div className={`${surface} flex flex-col gap-2 rounded-[1.25rem] p-4`}>
+        <span className="text-xs text-muted-foreground">MRR growth</span>
+        <span className="text-xl font-semibold tabular-nums tracking-tight">+148.2%</span>
+      </div>
+      <div className={`${surface} flex flex-col gap-2 rounded-[1.25rem] p-4`}>
+        <span className="text-xs text-muted-foreground">Active users</span>
+        <span className="text-xl font-semibold tabular-nums tracking-tight">24,892</span>
+      </div>
+    </div>
+  </div>
+);
+
+const AIView = () => (
+  <div className={`${well} flex h-full flex-col justify-center gap-3 rounded-[1.25rem] p-4`}>
+    <div className="flex items-center gap-2.5">
+      <span className={`${surface} flex size-9 items-center justify-center rounded-full text-primary`}>
+        <CpuIcon className="size-4" animated={false} />
+      </span>
+      <span className="text-base font-semibold tracking-tight">Retrieval pipeline</span>
+    </div>
+    <div className={`${surface} flex flex-col gap-1 rounded-[1.25rem] p-2`}>
+      {[
+        { label: "Documents chunked", value: "1,284" },
+        { label: "Embeddings synced", value: "1.2 ms" },
+        { label: "Streaming tokens", value: "Ready" },
+      ].map((row) => (
+        <div key={row.label} className="flex items-center gap-3 rounded-2xl px-3 py-2">
+          <span className="size-2 rounded-full bg-emerald-500" />
+          <span className="flex-1 text-sm">{row.label}</span>
+          <span className={chip}>{row.value}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+);
+
+const MobileView = () => (
+  <div className={`${well} flex h-full items-center justify-between gap-4 rounded-[1.25rem] p-4`}>
+    <div className="flex flex-col gap-2">
+      <span className={`${surface} flex size-9 items-center justify-center rounded-full text-primary`}>
+        <SmartphoneIcon className="size-4" animated={false} />
+      </span>
+      <span className="text-base font-semibold tracking-tight">Mobile first</span>
+      <p className="max-w-[180px] text-xs leading-relaxed text-muted-foreground">
+        Smooth 60 fps on iOS and Android from one codebase.
+      </p>
+    </div>
+    <div className={`${surface} flex h-36 w-24 shrink-0 flex-col gap-2 rounded-[1.25rem] p-2.5`}>
+      <div className="mx-auto h-1.5 w-8 rounded-full bg-foreground/15" />
+      <div className="h-12 rounded-xl bg-primary/10" />
+      <div className="mt-auto h-2 w-3/4 rounded-full bg-foreground/15" />
+      <div className="h-2 w-1/2 rounded-full bg-foreground/[0.08]" />
+    </div>
+  </div>
+);
+
+const items: ScrollStackItem[] = [
   {
-    id: "1",
-    title: "Understand",
+    id: "landing",
+    stepNumber: "01",
+    title: "Landing pages",
     description:
-      "Business goals and strategies, persona and painpoints, competitors.",
-    icon: <Compass className="w-6 h-6" />,
+      "Most landing pages fail quietly: traffic comes in and nothing happens. We build layouts that earn the click, with scroll motion that holds attention.",
+    tags: ["Conversion focused", "Figma to code", "Mobile first"],
+    cardContent: <LandingView />,
   },
   {
-    id: "2",
-    title: "Define",
+    id: "saas",
+    stepNumber: "02",
+    title: "SaaS products",
     description:
-      "Strategy, information architecture, user flows, moodboard, visual direction.",
-    icon: <FileText className="w-6 h-6" />,
+      "Every good SaaS starts with a hard problem. We build modular, multi-tenant apps that scale cleanly to millions of requests.",
+    tags: ["Multi-tenant", "Stripe billing", "Real-time sync"],
+    cardContent: <SaaSView />,
   },
   {
-    id: "3",
-    title: "Ideate",
-    description: "Brainstorming, solution propose, sketching, wireframing.",
-    icon: <Sparkles className="w-6 h-6" />,
+    id: "ai",
+    stepNumber: "03",
+    title: "AI products",
+    description:
+      "An AI product is more than an API key. We wire retrieval pipelines, evaluate models and build streaming chat that feels instant.",
+    tags: ["LLM integration", "Vector search", "Streaming UI"],
+    cardContent: <AIView />,
   },
   {
-    id: "4",
-    title: "Design",
-    description: "Style guide, design system, interface design",
-    icon: <Layers className="w-6 h-6" />,
-  },
-  {
-    id: "5",
-    title: "Test",
-    description: "User testing, feedback collection and implementation",
-    icon: <ShieldCheck className="w-6 h-6" />,
-  },
-  {
-    id: "6",
-    title: "Approval",
-    description: "Submission for client approval",
-    icon: <Cpu className="w-6 h-6" />,
-  },
-  {
-    id: "7",
-    title: "Delivery",
-    description: "Asset preparation, assets exports.",
-    icon: <Rocket className="w-6 h-6" />,
+    id: "mobile",
+    stepNumber: "04",
+    title: "Mobile apps",
+    description:
+      "Shipping mobile should not mean two codebases. One architecture, native-feeling performance, store submission included.",
+    tags: ["iOS and Android", "Single codebase", "Store submission"],
+    cardContent: <MobileView />,
   },
 ];
 
-export default function ProcessRail() {
-  return <HorizontalScrollStack items={steps} />;
+export default function SplitScrollStackExample({
+  stickySide = "left",
+  cardDepthScale = 0.1,
+  cardOffset = 32,
+}: {
+  stickySide?: "left" | "right";
+  cardDepthScale?: number;
+  cardOffset?: number;
+}) {
+  const viewportRef = useRef<HTMLDivElement>(null);
+
+  return (
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-6xl p-4 sm:p-6 md:p-8">
+        {/* The deck scrolls inside this box. On a full page, drop the box and `scrollerRef`. */}
+        <div
+          ref={viewportRef}
+          className="h-[680px] w-full overflow-y-auto overflow-x-hidden rounded-[1.75rem] px-1 sm:px-4"
+        >
+          <SplitScrollStack
+            items={items}
+            stickySide={stickySide}
+            cardDepthScale={cardDepthScale}
+            cardOffset={cardOffset}
+            scrollerRef={viewportRef}
+          />
+        </div>
+      </div>
+    </div>
+  );
 }
-```
-
-### More examples
-
-## Installation
-
-Add the component by URL — no setup needed:
-
-```bash
-npx shadcn@latest add https://avaraui.com/r/horizontal-scroll-stack.json
-```
-
-Or register the @avara-ui registry once per project and add it by name:
-
-```bash
-npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
-npx shadcn@latest add @avara-ui/horizontal-scroll-stack
-```
-
-### Shorter Rail
-
-- `items` slide continuously across the viewport without stacking.
-
-```tsx
-import { HorizontalRail } from "@/components/custom/blocks/HorizontalRailBlock";
-
-import {
-  Compass,
-  Cpu,
-  FileText,
-  Layers,
-  Rocket,
-  ShieldCheck,
-  Sparkles,
-} from "lucide-react";
-
-const steps = [
-  {
-    id: "1",
-    title: "Understand",
-    description:
-      "Business goals and strategies, persona and painpoints, competitors.",
-    icon: <Compass className="w-6 h-6" />,
-  },
-  {
-    id: "2",
-    title: "Define",
-    description:
-      "Strategy, information architecture, user flows, moodboard, visual direction.",
-    icon: <FileText className="w-6 h-6" />,
-  },
-  {
-    id: "3",
-    title: "Ideate",
-    description: "Brainstorming, solution propose, sketching, wireframing.",
-    icon: <Sparkles className="w-6 h-6" />,
-  },
-  {
-    id: "4",
-    title: "Design",
-    description: "Style guide, design system, interface design",
-    icon: <Layers className="w-6 h-6" />,
-  },
-  {
-    id: "5",
-    title: "Test",
-    description: "User testing, feedback collection and implementation",
-    icon: <ShieldCheck className="w-6 h-6" />,
-  },
-  {
-    id: "6",
-    title: "Approval",
-    description: "Submission for client approval",
-    icon: <Cpu className="w-6 h-6" />,
-  },
-  {
-    id: "7",
-    title: "Delivery",
-    description: "Asset preparation, assets exports.",
-    icon: <Rocket className="w-6 h-6" />,
-  },
-];
-
-export default function ProcessRailTrack() {
-  // Items slide continuously across the viewport without stacking
-  return <HorizontalRail items={steps} />;
-}
-```
-
-`HorizontalRail` is its own item, so it installs on its own:
-
-Add the component by URL — no setup needed:
-
-```bash
-npx shadcn@latest add https://avaraui.com/r/horizontal-rail.json
-```
-
-Or register the @avara-ui registry once per project and add it by name:
-
-```bash
-npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
-npx shadcn@latest add @avara-ui/horizontal-rail
 ```
 
 ## About Shadcn Scroll Stack
 
-**What it is.** **Shadcn Scroll Stack** is a family of five independently installable scroll-driven card layout blocks: `FanStack`, `ScrollStack`, `StickyScrollStack`, `SplitScrollStack`, and `HorizontalScrollStack` (plus `HorizontalRail`).
+**What it is.** **Shadcn Scroll Stack** is a family of four independently installable scroll-driven card stacks: `FanStack`, `ScrollStack` (with `stack`, `deck` and `pile` layouts), `StickyScrollStack` and `SplitScrollStack`.
 
-**How it is built.** Each block is tailored to its motion pattern — from container-query responsive tilted fan cascades to sticky overlap decks, two-column pinned split sections, and vertical-to-horizontal pinned rails — with automatic light and dark theme adaptation and `prefers-reduced-motion` support.
+**How it is built.** Each block is tailored to its motion pattern — from container-query responsive tilted fan cascades to cards that pin and recede, sticky overlap decks and two-column pinned split sections — with automatic light and dark theme adaptation and `prefers-reduced-motion` support.
 
 **When to use it.** Use it for landing page feature tours, multi-step onboarding sequences, capability showcases, and narrative case-study sections.
 
@@ -975,15 +1352,16 @@ npx shadcn@latest add @avara-ui/horizontal-rail
 
 **Agent notes**
 
-- Install only the specific block needed (`fan-stack`, `scroll-stack`, `sticky-scroll-stack`, `split-scroll-stack`, `horizontal-scroll-stack`, or `horizontal-rail`).
+- Install only the specific block needed (`fan-stack`, `scroll-stack`, `sticky-scroll-stack` or `split-scroll-stack`).
 - Use `FanStack` for a tilted scroll-scrubbed cascade that collapses into a sticky stack below 768px container width.
+- Use `ScrollStack` with `layout="stack" | "deck" | "pile"` for a plain stack of feature cards with a content well on the right.
 - Use `StickyScrollStack` with `headerMode` and `contentType` (`"list" | "image" | "split" | "custom"`) for headed vertical overlap sections, or `SplitScrollStack` with `stickySide="left" | "right"` for two-column layouts.
 
 **Ask before you pick.** This page has 6 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
 
 All 6 options as live previews: https://avaraui.com/view/scroll-stack
 
-**When to use it.** Scroll-driven card layouts built on GSAP ScrollTrigger: cards that stack, fan out, pin beside a column or travel sideways as the visitor scrolls. Six layouts, each a different structure.
+**When to use it.** Scroll-driven card layouts built on GSAP ScrollTrigger: cards that stack, fan out or pin beside a column as the visitor scrolls. Four stacks, each a different structure.
 
 **When to use something else:**
 
@@ -1003,41 +1381,41 @@ All 6 options as live previews: https://avaraui.com/view/scroll-stack
    - Traits: GSAP, numbered cards, tilted cascade, photo can hang off a card edge
    - Install: `npx shadcn@latest add @avara-ui/fan-stack`
    - Docs: https://avaraui.com/docs/nextjs/scroll-stack#fan-stack
-2. **Scroll stack** (`scroll-stack`): Cards stick to the viewport and the next slides up over them, offset by a pixel gap so titles stay readable.
+2. **Scroll stack: stack** (`scroll-stack`): Cards stick to the viewport and the next slides up over them, offset by a pixel gap so titles stay readable.
    - Live: https://avaraui.com/view/scroll-stack/scroll-stack
-   - Best for: step-by-step feature walkthroughs
+   - Best for: step-by-step feature walkthroughs with a product mock beside each card
    - Avoid if: each step needs a different kind of content (the sticky stack takes lists, images and splits)
-   - Traits: GSAP ScrollTrigger, 3D deck, adjustable card gap, per-card background colour
+   - Traits: scroll-scrubbed, adjustable card gap, content well on the right
    - Install: `npx shadcn@latest add @avara-ui/scroll-stack`
-   - Docs: https://avaraui.com/docs/nextjs/scroll-stack#card-gap
-3. **Sticky scroll stack** (`sticky-stack`): A headed section where each card sticks and the next overlaps it; a card body can be a list, image, split or custom.
+   - Docs: https://avaraui.com/docs/nextjs/scroll-stack#stack
+3. **Scroll stack: deck** (`scroll-stack-deck`): Every card pins at the same spot; buried cards shrink, lift, dim and blur so the stack reads as depth.
+   - Live: https://avaraui.com/view/scroll-stack/scroll-stack-deck
+   - Best for: a few strong cards where depth matters more than seeing every title
+   - Avoid if: earlier titles must stay visible (use the stack layout)
+   - Traits: scroll-scrubbed, blur and depth, same pin point
+   - Install: `npx shadcn@latest add @avara-ui/scroll-stack`
+   - Docs: https://avaraui.com/docs/nextjs/scroll-stack#deck
+4. **Scroll stack: pile** (`scroll-stack-pile`): Like the deck, but each buried card also tilts a few degrees, like papers dropped on a desk.
+   - Live: https://avaraui.com/view/scroll-stack/scroll-stack-pile
+   - Best for: a relaxed, tactile feel for case studies or notes
+   - Avoid if: the page needs a strict, aligned look
+   - Traits: scroll-scrubbed, alternating tilt, same pin point
+   - Install: `npx shadcn@latest add @avara-ui/scroll-stack`
+   - Docs: https://avaraui.com/docs/nextjs/scroll-stack#pile
+5. **Sticky scroll stack** (`sticky-stack`): A headed section where each card sticks and the next overlaps it; a card body can be a list, image, split or custom.
    - Live: https://avaraui.com/view/scroll-stack/sticky-stack
    - Best for: feature sections with varied content per step
    - Avoid if: every step looks the same (the plain scroll stack is simpler)
    - Traits: GSAP, headed section, list, image, split or custom bodies, tunable scale and offset
    - Install: `npx shadcn@latest add @avara-ui/sticky-scroll-stack`
    - Docs: https://avaraui.com/docs/nextjs/scroll-stack#sticky-stack
-4. **Split scroll stack** (`split-stack`): Two columns: one column pins while the cards stack and advance in the other; it pins left or right.
+6. **Split scroll stack** (`split-stack`): Two columns: one column pins while the cards stack and advance in the other; it pins left or right.
    - Live: https://avaraui.com/view/scroll-stack/split-stack
    - Best for: feature tours that pair narrative with visuals
    - Avoid if: you want a single full-width column
    - Traits: GSAP, two columns, pinned side (left or right)
    - Install: `npx shadcn@latest add @avara-ui/split-scroll-stack`
    - Docs: https://avaraui.com/docs/nextjs/scroll-stack#pinned-right
-5. **Horizontal scroll stack** (`horizontal-stack`): The section pins and vertical scrolling turns into horizontal travel across the cards, with a progress indicator.
-   - Live: https://avaraui.com/view/scroll-stack/horizontal-stack
-   - Best for: process timelines and step sequences
-   - Avoid if: you do not want the page held in place while the cards move
-   - Traits: GSAP, pinned section, vertical-to-horizontal scroll, progress indicator
-   - Install: `npx shadcn@latest add @avara-ui/horizontal-scroll-stack`
-   - Docs: https://avaraui.com/docs/nextjs/scroll-stack#horizontal-scroll-stack
-6. **Horizontal rail** (`horizontal-rail`): A horizontal rail of cards that slide across the viewport without stacking.
-   - Live: https://avaraui.com/view/scroll-stack/horizontal-rail
-   - Best for: showcasing products, media cards or other horizontal content
-   - Avoid if: you want cards that pile on top of each other
-   - Traits: horizontal, no stacking, navigation controls
-   - Install: `npx shadcn@latest add @avara-ui/horizontal-rail`
-   - Docs: https://avaraui.com/docs/nextjs/scroll-stack#horizontal-rail-track
 
 ## Props Reference
 
@@ -1052,6 +1430,7 @@ All 6 options as live previews: https://avaraui.com/view/scroll-stack
 | `FanStackPoint` | `icon` | `ReactNode` | Check mark | Replaces the check mark ahead of the point. |
 | `ScrollStack` | `items` | `StackItem[]` | Required | An array of feature card objects defining the sequential stack sequence. |
 | `StackItem` | `color` | `string` | `undefined` | Custom background color for this specific card. Accepts hex color codes (e.g. `#1e3a8a`), CSS colors (rgb, hsl), or Tailwind utility classes. |
+| `ScrollStack` | `layout` | `"stack" \| "deck" \| "pile"` | `"stack"` | How buried cards settle: pinned apart (`stack`), pinned together and blurred (`deck`), or pinned together and tilted (`pile`). |
 | `ScrollStack` | `depthScale` | `number` | `0.05` | Controls the scaling mathematics. A value of `0.05` means each background card shrinks by 5% as the next card stacks over it via GSAP. |
 | `ScrollStack` | `cardGap` | `number` | `24` | The vertical pixel distance applied to the sticky top offset of each subsequent card, creating a staggered folder/deck appearance at the top of the viewport. |
 | `ScrollStack` | `scroller` | `string \| Element \| null` | `window` | Optional scrolling viewport target passed directly to GSAP's `ScrollTrigger`. Essential when rendering the stack inside custom overflow containers, modals, or preview boxes instead of the native window root. |
@@ -1069,7 +1448,7 @@ Combine `ScrollStack` blocks with [Modern Scroll Stack](https://avaraui.com/docs
 
 ## Do I have to install all the Scroll Stack blocks?
 
-No. Each layout is its own registry item, for example `fan-stack`, `sticky-scroll-stack`, `split-scroll-stack` and `horizontal-scroll-stack`, so you install only the one you use. Each has its own block file and its own props, and you can mix different layouts on one page.
+No. Each layout is its own registry item, for example `fan-stack`, `scroll-stack`, `sticky-scroll-stack` and `split-scroll-stack`, so you install only the one you use. Each has its own block file and its own props, and you can mix different layouts on one page.
 
 ## How does FanStack behave on smaller screens?
 

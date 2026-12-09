@@ -6,7 +6,6 @@ import {
   motion,
   useMotionValue,
   useReducedMotion,
-  useScroll,
   useSpring,
   useTransform,
   type MotionValue,
@@ -17,6 +16,7 @@ import React, {
   forwardRef,
   isValidElement,
   useContext,
+  useEffect,
   useLayoutEffect,
   useRef,
   useState,
@@ -34,6 +34,8 @@ const CASCADE_MIN_WIDTH = 768;
 const REST_TILT = [-1.5, 1, -1];
 /** The extra tilt each card is dealt from, by position (repeats). */
 const DEAL_TILT = [-5, 4, -3, 2];
+/** Share of the pinned scroll spent dealing; the rest holds the finished cascade. */
+const DEAL_SHARE = 1 / 1.9;
 
 export type FanStackTone = "muted" | "light" | "accent";
 export type FanStackThumbSide = "right" | "left" | "top";
@@ -122,18 +124,19 @@ export const FanStack = forwardRef<HTMLDivElement, FanStackProps>(
     const cards = Children.toArray(children).filter(isValidElement);
     const count = cards.length;
 
-    const { scrollYProgress } = useScroll({
-      target: listRef,
-      container: scrollerRef,
-      offset: ["start 0.75", "center 0.45"],
-    });
+    const outerRef = useRef<HTMLDivElement>(null);
+    // Where the stack pins (px from the top of the scroller) and how far the
+    // scroll runs while it is pinned: the deal, then a short hold.
+    const [pin, setPin] = useState<{ top: number; distance: number } | null>(null);
+    const pinned = useMotionValue(0);
+    const dealt = useTransform(pinned, [0, DEAL_SHARE, 1], [0, 1, 1]);
     // GSAP's `scrub` lag, as a spring that trails the scrollbar.
-    const trailing = useSpring(scrollYProgress, {
+    const trailing = useSpring(dealt, {
       stiffness: 260 / Math.max(scrub, 0.1),
       damping: 40,
       restDelta: 0.0005,
     });
-    const progress = scrub > 0 ? trailing : scrollYProgress;
+    const progress = scrub > 0 ? trailing : dealt;
 
     // The layout switches on the container's width (a container query), so
     // the animation follows the same width rather than the viewport's. Each
@@ -148,8 +151,15 @@ export const FanStack = forwardRef<HTMLDivElement, FanStackProps>(
         const pile = items[Math.floor((items.length - 1) / 2)];
         if (!pile || list.clientWidth < CASCADE_MIN_WIDTH) {
           setOffsets(null);
+          setPin(null);
           return;
         }
+        // Centre the stack in view; one taller than the view pins at its top.
+        const viewport = scrollerRef?.current?.clientHeight ?? window.innerHeight;
+        setPin({
+          top: Math.max(0, Math.round((viewport - list.offsetHeight) / 2)),
+          distance: Math.round(viewport),
+        });
         setOffsets(
           items.map((card) => ({
             x: pile.offsetLeft - card.offsetLeft,
@@ -161,17 +171,43 @@ export const FanStack = forwardRef<HTMLDivElement, FanStackProps>(
       const observer = new ResizeObserver(measure);
       observer.observe(list);
       return () => observer.disconnect();
-    }, [count]);
+    }, [count, scrollerRef]);
+
+    // Progress through the pinned stretch: 0 before the stack pins, 1 when it lets go.
+    useEffect(() => {
+      const outer = outerRef.current;
+      if (!outer || !pin) {
+        pinned.set(0);
+        return;
+      }
+      const scroller = scrollerRef?.current ?? null;
+      const target: EventTarget = scroller ?? window;
+      const update = () => {
+        const top =
+          outer.getBoundingClientRect().top -
+          (scroller ? scroller.getBoundingClientRect().top : 0);
+        pinned.set(Math.min(1, Math.max(0, (pin.top - top) / pin.distance)));
+      };
+      update();
+      target.addEventListener("scroll", update, { passive: true });
+      window.addEventListener("resize", update);
+      return () => {
+        target.removeEventListener("scroll", update);
+        window.removeEventListener("resize", update);
+      };
+    }, [pin, pinned, scrollerRef]);
 
     const dealing = reduceMotion ? null : offsets;
 
     return (
       <div ref={ref} className={cn("@container w-full", className)} {...props}>
+       <div ref={outerRef}>
         <div
           ref={listRef}
-          className="grid gap-5 @3xl:block @3xl:pt-6 @3xl:pb-10"
+          className="grid gap-5 @3xl:block @3xl:pt-6 @3xl:pb-10 @3xl:sticky"
           style={
             {
+              top: pin?.top,
               "--fan-thumb": "min(190px, 18cqw)",
               "--fan-top": `${stickyTop}px`,
               // Narrow: every card as tall as the tallest, so each one fully
@@ -192,6 +228,9 @@ export const FanStack = forwardRef<HTMLDivElement, FanStackProps>(
               A sticky card is held only while its parent has room below it. */}
           <div aria-hidden="true" className="h-40 @3xl:hidden" />
         </div>
+        {/* The scroll the stack stays pinned for, once it is dealt. */}
+        {pin && <div aria-hidden="true" style={{ height: pin.distance }} />}
+       </div>
       </div>
     );
   },

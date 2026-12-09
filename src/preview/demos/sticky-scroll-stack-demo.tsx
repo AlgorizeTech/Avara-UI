@@ -4,33 +4,29 @@ import {
   ScrollStackItem,
   StickyScrollStack,
 } from "@/components/custom/blocks/StickyScrollStackBlock";
-import { Palette, Smartphone, Sparkles } from "lucide-react";
-
-const getThemeColorHex = (c: string) => {
-  if (c.startsWith("#")) return c;
-  const map: Record<string, string> = { primary: "var(--primary)", default: "var(--primary)", indigo: "#6366f1", rose: "#f43f5e", emerald: "#10b981", lavender: "#9b8afb" };
-  return map[c] || "var(--primary)";
-};
+import {
+  PaletteIcon,
+  SmartphoneIcon,
+  SparklesIcon,
+} from "@/components/custom/ui/animated-icons";
 
 export default function StickyScrollStackDemo({
   enableGlow = false,
   scaleStep = 0.04,
   stackOffsetStep = 16,
   headerMode = "text-button",
-  color = "primary",
 }: {
   enableGlow?: boolean;
   scaleStep?: number;
   stackOffsetStep?: number;
   headerMode?: "text-button" | "image-button" | "text-only";
-  color?: string;
 }) {
   const allItems: ScrollStackItem[] = [
     {
       id: "ui-design",
       title: "UI Design",
       badge: "Visual Identity",
-      icon: <Palette className="w-5 h-5" style={{ color: getThemeColorHex(color) }} />,
+      icon: <PaletteIcon className="size-5" />,
       contentType: "list",
       description:
         "Crafting intuitive, pixel-perfect interfaces designed to engage and convert real users.",
@@ -46,7 +42,7 @@ export default function StickyScrollStackDemo({
       id: "branding",
       title: "Branding & Identity",
       badge: "Brand Strategy",
-      icon: <Sparkles className="w-5 h-5 text-[var(--theme-color)]" />,
+      icon: <SparklesIcon className="size-5" />,
       contentType: "split",
       description:
         "Building memorable, iconic brand identities that stand out in crowded markets.",
@@ -64,7 +60,7 @@ export default function StickyScrollStackDemo({
       id: "fullstack-dev",
       title: "Full-Stack Development",
       badge: "Engineering",
-      icon: <Smartphone className="w-5 h-5 text-[var(--theme-color)]" />,
+      icon: <SmartphoneIcon className="size-5" />,
       contentType: "image",
       description:
         "High-performance, scalable web applications built with Next.js, React, and Tailwind CSS.",
@@ -77,7 +73,7 @@ export default function StickyScrollStackDemo({
       id: "fullstack-dev-2",
       title: "Backend Architecture",
       badge: "Infrastructure",
-      icon: <Smartphone className="w-5 h-5 text-[var(--theme-color)]" />,
+      icon: <SmartphoneIcon className="size-5" />,
       contentType: "image",
       description:
         "Resilient cloud architectures, serverless deployments, and real-time database indexing.",
@@ -89,9 +85,9 @@ export default function StickyScrollStackDemo({
   ];
 
   return (
-    <div className="w-full relative overflow-hidden rounded-2xl border border-border bg-muted/50">
-
-      <div className="relative z-10 max-h-[750px] overflow-y-auto scrollbar-thin scrollbar-thumb-zinc-300 dark:scrollbar-thumb-zinc-700">
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-4xl p-4 sm:p-6 md:p-8">
+      <div className="max-h-[600px] overflow-y-auto overflow-x-hidden rounded-[1.75rem] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <StickyScrollStack
           items={allItems}
           enableGlow={enableGlow}
@@ -108,6 +104,7 @@ export default function StickyScrollStackDemo({
           headerButtonText="Request free audit"
           className="py-10 sm:py-14"
         />
+      </div>
       </div>
     </div>
   );

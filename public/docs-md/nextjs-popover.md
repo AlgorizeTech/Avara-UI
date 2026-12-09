@@ -66,7 +66,7 @@ export default function AccountPopover() {
           />
         </PopoverTrigger>
 
-        <PopoverContent side="bottom" avoidCollisions={false} align="end" className="w-[17.5rem]">
+        <PopoverContent side="bottom" flip={false} align="end" className="w-[17.5rem]">
           <PopoverHeader
             leading={
               <img
@@ -212,7 +212,7 @@ export default function IntegrationsPopover() {
           </span>
         </PopoverTrigger>
 
-        <PopoverContent side="bottom" avoidCollisions={false} align="center" className="w-[19rem]">
+        <PopoverContent side="bottom" flip={false} align="center" className="w-[19rem]">
           <PopoverHeader
             title="Connect your tools"
             description={`${connected.length} of ${APPS.length} connected`}
@@ -375,7 +375,7 @@ export default function NotificationsPopover() {
           </span>
         </PopoverTrigger>
 
-        <PopoverContent side="bottom" avoidCollisions={false} align="end" className="w-[21rem]">
+        <PopoverContent side="bottom" flip={false} align="end" className="w-[21rem]">
           <PopoverHeader title="Notifications" description="3 new today" />
           <div className="px-2 pb-1">
             <PopoverTabs tabs={TABS} value={tab} onValueChange={setTab} />

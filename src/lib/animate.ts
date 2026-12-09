@@ -386,7 +386,10 @@ export function nearestScrollable(el: HTMLElement): HTMLElement | null {
 export function scrollWithin(scroller: HTMLElement | null, el: HTMLElement, offset = 24) {
   const behavior: ScrollBehavior = prefersReducedMotion() ? "auto" : "smooth";
   if (scroller) {
-    const top = el.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop - offset;
+    const box = scroller.getBoundingClientRect();
+    // A scaled ancestor shrinks rects but not scrollTop; undo it so the target lands true.
+    const scale = scroller.offsetHeight ? box.height / scroller.offsetHeight : 1;
+    const top = (el.getBoundingClientRect().top - box.top) / (scale || 1) + scroller.scrollTop - offset;
     scroller.scrollTo({ top: Math.max(0, top), behavior });
   } else {
     window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - offset, behavior });

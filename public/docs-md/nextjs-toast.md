@@ -6,7 +6,7 @@ url: https://avaraui.com/docs/nextjs/toast
 
 # Shadcn Toast
 
-A context-driven toast notification system using the Web Animations API for elastic entrance/exit motion, pause-on-hover timers, and stackable `default`, `glow`, `glass`, and `minimal` variants.
+Stacked, blur-soft toasts for React: wrap your app in `<ToastProvider>`, then call `toast()` from the `useToast` hook anywhere below it.
 
 ## Installation
 
@@ -25,43 +25,62 @@ npx shadcn@latest add @avara-ui/toast
 
 ## Toast
 
-Wrap the app in `ToastProvider`, then call `toast()` from the `useToast` hook.
+Wrap the app in `ToastProvider`, then call `toast()` from the `useToast` hook. New toasts stack on top and the stack stays open.
 
-- `position` on the provider is global — individual toasts cannot override it.
+- `expand` on the provider keeps every toast in full. `position` and `variant` are set once, on the provider.
 
 ```tsx
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { ToastProvider } from "@/components/custom/blocks/ToastBlock";
 import { useToast } from "@/components/custom/blocks/toast-context";
 
-function Triggers() {
+const PRIMARY =
+  "inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-full bg-primary px-4 text-[13px] font-medium text-primary-foreground transition-[background-color,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-primary/90 active:scale-[0.98] sm:px-5 sm:text-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+
+function SaveButton() {
   const { toast } = useToast();
+  const [saving, setSaving] = useState(false);
+
+  // Open already stacked: a few notifications that stay put.
+  useEffect(() => {
+    const keep = { duration: Infinity };
+    const seeds = [
+      () => toast({ type: "info", title: "Role updated", description: "Priya Nair is now an admin of Northwind.", meta: "8m", ...keep }),
+      () => toast({ type: "success", title: "Settings saved", description: "Your notification preferences were updated.", meta: "2m", ...keep }),
+    ];
+    const timers = seeds.map((fire, i) => setTimeout(fire, 150 + i * 240));
+    return () => timers.forEach(clearTimeout);
+  }, []);
 
   return (
-    <div className="flex flex-wrap items-center justify-center gap-4">
-      <button
-        onClick={() =>
+    <button
+      disabled={saving}
+      className={PRIMARY + " disabled:opacity-60"}
+      onClick={() => {
+        setSaving(true);
+        setTimeout(() => {
+          setSaving(false);
           toast({
-            title: "Message sent",
-            description: "We'll let you know as soon as they reply.",
-          })
-        }
-        className="px-6 py-2.5 bg-primary text-primary-foreground text-sm font-semibold rounded-xl transition-colors shadow-sm hover:opacity-90 cursor-pointer"
-      >
-        Show toast
-      </button>
-    </div>
+            type: "success",
+            title: "Changes saved",
+            description: "Your workspace settings are up to date.",
+            meta: "now",
+          });
+        }, 700);
+      }}
+    >
+      {saving ? "Saving…" : "Save changes"}
+    </button>
   );
 }
 
-// useToast() reads the provider context, so a trigger has to render INSIDE
-// <ToastProvider> — calling it outside throws. In a real app the provider
-// wraps your whole tree once, in layout.tsx.
-export default function SendMessage() {
+// <ToastProvider> wraps your app once, at the root.
+export default function App() {
   return (
-    <ToastProvider position="bottom-right">
-      <Triggers />
+    <ToastProvider expand>
+      <SaveButton />
     </ToastProvider>
   );
 }
@@ -69,213 +88,467 @@ export default function SendMessage() {
 
 ## Types
 
-- `type` picks the icon and accent — `success`, `error`, `warning`, `info` or `default`.
+Status toasts for the moments every product has: saved, failed, nearly full, heads-up.
+
+- `type` is `success`, `error`, `warning`, `info`, `loading` or `default` and picks the icon and colour.
 
 ```tsx
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { ToastProvider } from "@/components/custom/blocks/ToastBlock";
 import { useToast } from "@/components/custom/blocks/toast-context";
 
-const TRIGGER =
-  "px-6 py-2.5 text-sm font-semibold rounded-xl transition-colors shadow-sm";
+const WELL =
+  "inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#F7F7F6] px-4 text-[13px] font-medium text-foreground transition-[background-color,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#EFEFED] active:scale-[0.98] dark:bg-background/50 dark:hover:bg-background/70 sm:px-5 sm:text-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
-function Triggers() {
+const Dot = ({ className }: { className: string }) => (
+  <span aria-hidden className={"size-2 rounded-full " + className} />
+);
+
+function ToastTypes() {
   const { toast } = useToast();
 
-  const types = [
-    { type: "success", label: "Success", title: "Action completed", description: "Your file has been uploaded successfully.", className: "text-white bg-emerald-600 hover:bg-emerald-700" },
-    { type: "error", label: "Error", title: "Connection failed", description: "Could not connect to the database.", className: "text-white bg-red-600 hover:bg-red-700" },
-    { type: "warning", label: "Warning", title: "Storage almost full", description: "You've used 92% of your quota.", className: "text-white bg-amber-500 hover:bg-amber-600" },
-    { type: "info", label: "Update available", title: "Update available", description: "A new version is ready to install.", className: "text-white bg-blue-600 hover:bg-blue-700" },
-    { type: "default", label: "Default", title: "Message sent", description: undefined, className: "bg-primary text-primary-foreground hover:bg-primary/90" },
-  ] as const;
+  // Open already stacked: a few notifications that stay put.
+  useEffect(() => {
+    const keep = { duration: Infinity };
+    const seeds = [
+      () => toast({ type: "warning", title: "Storage almost full", description: "You have used 92% of your 10 GB plan.", ...keep }),
+      () => toast({ type: "error", title: "Payment failed", description: "Your card was declined. Try another payment method.", ...keep }),
+      () => toast({ type: "success", title: "Changes saved", description: "Your profile is up to date.", ...keep }),
+    ];
+    const timers = seeds.map((fire, i) => setTimeout(fire, 150 + i * 240));
+    return () => timers.forEach(clearTimeout);
+  }, []);
 
   return (
-    <div className="flex flex-wrap items-center justify-center gap-3">
-      {types.map((t) => (
-        <button
-          key={t.type}
-          onClick={() =>
-            toast({ title: t.title, description: t.description, type: t.type })
-          }
-          className={`${TRIGGER} ${t.className}`}
-        >
-          {t.label}
-        </button>
-      ))}
-    </div>
-  );
-}
-
-// useToast() reads the provider context, so a trigger has to render INSIDE
-// <ToastProvider> — calling it outside throws. In a real app the provider
-// wraps your whole tree once, in layout.tsx.
-export default function ToastTypes() {
-  return (
-    <ToastProvider position="bottom-right">
-      <Triggers />
-    </ToastProvider>
-  );
-}
-```
-
-## With action
-
-- Pass `action` to add a button. Clicking it dismisses the toast as well as running your handler.
-
-```tsx
-"use client";
-
-import { ToastProvider } from "@/components/custom/blocks/ToastBlock";
-import { useToast } from "@/components/custom/blocks/toast-context";
-
-function Triggers() {
-  const { toast } = useToast();
-
-  return (
-    <div className="flex flex-wrap items-center justify-center gap-4">
-      <button
-        onClick={() =>
-          toast({
-            title: "Update available",
-            description: "A new version of the app is ready to install.",
-            type: "info",
-            action: {
-              label: "Install Now",
-              onClick: () => console.log("Installing..."),
-            },
-          })
-        }
-        className="px-6 py-2.5 bg-primary text-primary-foreground text-sm font-semibold rounded-xl transition-colors shadow-sm hover:opacity-90 cursor-pointer"
-      >
-        Toast with action
+    <div className="flex flex-wrap items-center justify-center gap-2">
+      <button className={WELL} onClick={() => toast({ type: "success", title: "Changes saved", description: "Your profile is up to date." })}>
+        <Dot className="bg-emerald-500" />
+        Success
+      </button>
+      <button className={WELL} onClick={() => toast({ type: "error", title: "Payment failed", description: "Your card was declined. Try another payment method." })}>
+        <Dot className="bg-red-500" />
+        Error
+      </button>
+      <button className={WELL} onClick={() => toast({ type: "warning", title: "Storage almost full", description: "You have used 92% of your 10 GB plan." })}>
+        <Dot className="bg-amber-500" />
+        Warning
+      </button>
+      <button className={WELL} onClick={() => toast({ type: "info", title: "Scheduled maintenance", description: "Sunday 02:00 UTC, about 15 minutes." })}>
+        <Dot className="bg-blue-500" />
+        Info
       </button>
     </div>
   );
 }
 
-// useToast() reads the provider context, so a trigger has to render INSIDE
-// <ToastProvider> — calling it outside throws. In a real app the provider
-// wraps your whole tree once, in layout.tsx.
-export default function ToastWithAction() {
+export default function App() {
   return (
-    <ToastProvider position="bottom-right">
-      <Triggers />
+    <ToastProvider expand>
+      <ToastTypes />
     </ToastProvider>
   );
 }
 ```
 
-## Duration
+## Actions
 
-- `duration` is the auto-dismiss delay in milliseconds. `0` keeps the toast up until it is dismissed.
+Undo and dismiss buttons that slide a soft highlight between them as you hover.
+
+- Pass `action` and `cancel` as `{ label, onClick }`. Either click runs your handler and dismisses the toast.
 
 ```tsx
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { ToastProvider } from "@/components/custom/blocks/ToastBlock";
 import { useToast } from "@/components/custom/blocks/toast-context";
 
-const TRIGGER =
-  "px-6 py-2.5 text-sm font-semibold rounded-xl transition-colors shadow-sm";
+const PRIMARY =
+  "inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-full bg-primary px-4 text-[13px] font-medium text-primary-foreground transition-[background-color,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-primary/90 active:scale-[0.98] sm:px-5 sm:text-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
-function Triggers() {
+const WELL =
+  "inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#F7F7F6] px-4 text-[13px] font-medium text-foreground transition-[background-color,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#EFEFED] active:scale-[0.98] dark:bg-background/50 dark:hover:bg-background/70 sm:px-5 sm:text-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+
+function UndoToasts() {
   const { toast } = useToast();
 
+  // Open already stacked: a few notifications that stay put.
+  useEffect(() => {
+    const keep = { duration: Infinity };
+    const seeds = [
+      () => toast({ title: "Invite sent to sam@acme.com", description: "They have 7 days to accept.", cancel: { label: "Revoke" }, ...keep }),
+      () => toast({ title: "Conversation archived", description: "Moved out of your inbox.", action: { label: "Undo" }, cancel: { label: "Dismiss" }, ...keep }),
+    ];
+    const timers = seeds.map((fire, i) => setTimeout(fire, 150 + i * 240));
+    return () => timers.forEach(clearTimeout);
+  }, []);
+
   return (
-    <div className="flex flex-wrap items-center justify-center gap-4">
+    <div className="flex flex-wrap items-center justify-center gap-2">
       <button
+        className={PRIMARY}
         onClick={() =>
           toast({
-            title: "Upload in progress",
-            description: "This toast stays until you dismiss it.",
-            type: "info",
-            duration: 0,
+            title: "Conversation archived",
+            description: "Moved out of your inbox.",
+            action: { label: "Undo", onClick: () => toast({ type: "success", title: "Restored to your inbox" }) },
+            cancel: { label: "Dismiss" },
           })
         }
-        className="px-6 py-2.5 bg-primary text-primary-foreground text-sm font-semibold rounded-xl transition-colors shadow-sm hover:opacity-90 cursor-pointer"
       >
-        Persistent toast
+        Archive conversation
       </button>
       <button
+        className={WELL}
         onClick={() =>
           toast({
-            title: "Saved",
-            description: "This one disappears after 1.5 seconds.",
+            type: "error",
+            title: "report-q3.pdf moved to trash",
+            description: "It will be deleted permanently in 30 days.",
+            action: { label: "Undo", onClick: () => toast({ type: "success", title: "report-q3.pdf restored" }) },
+          })
+        }
+      >
+        Delete file
+      </button>
+    </div>
+  );
+}
+
+export default function App() {
+  return (
+    <ToastProvider expand>
+      <UndoToasts />
+    </ToastProvider>
+  );
+}
+```
+
+## Update in place
+
+One toast follows an upload from working to done, changing where it stands.
+
+- `id` is returned by `toast()`. Pass it back in a later call to replace that toast's content instead of adding another.
+
+```tsx
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { ToastProvider } from "@/components/custom/blocks/ToastBlock";
+import { useToast } from "@/components/custom/blocks/toast-context";
+
+const PRIMARY =
+  "inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-full bg-primary px-4 text-[13px] font-medium text-primary-foreground transition-[background-color,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-primary/90 active:scale-[0.98] sm:px-5 sm:text-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+
+function UploadButton() {
+  const { toast } = useToast();
+
+  // Open already stacked: a few notifications that stay put.
+  useEffect(() => {
+    const keep = { duration: Infinity };
+    const seeds = [
+      () => toast({ type: "success", title: "Report exported", description: "q3-revenue.csv is in your downloads.", ...keep }),
+    ];
+    const timers = seeds.map((fire, i) => setTimeout(fire, 150 + i * 240));
+    return () => timers.forEach(clearTimeout);
+  }, []);
+
+  return (
+    <button
+      className={PRIMARY}
+      onClick={() => {
+        // The same id swaps the toast's content where it stands.
+        const id = toast({ type: "loading", title: "Uploading design-system.fig", description: "48 MB · about 3 seconds left" });
+        setTimeout(() => {
+          toast({
+            id,
             type: "success",
-            duration: 1500,
-          })
-        }
-        className={`${TRIGGER} text-white bg-emerald-600 hover:bg-emerald-700`}
-      >
-        Quick toast
-      </button>
-    </div>
+            title: "design-system.fig uploaded",
+            description: "Shared with 6 people in Northwind.",
+            action: { label: "Copy link" },
+          });
+        }, 2400);
+      }}
+    >
+      Upload a file
+    </button>
   );
 }
 
-// useToast() reads the provider context, so a trigger has to render INSIDE
-// <ToastProvider> — calling it outside throws. In a real app the provider
-// wraps your whole tree once, in layout.tsx.
-export default function ToastDuration() {
+export default function App() {
   return (
-    <ToastProvider position="bottom-right">
-      <Triggers />
+    <ToastProvider expand>
+      <UploadButton />
     </ToastProvider>
   );
 }
 ```
 
-## Glow
+## Collapsed stack
 
-- Set `variant="glow"` to surround the card with a coloured halo — built for dark surfaces.
+The default pile: older toasts recede behind the newest and fan out when you hover, focus or tap.
+
+- Leave `expand` off to save space. The countdown pauses while the pile is open.
 
 ```tsx
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { ToastProvider } from "@/components/custom/blocks/ToastBlock";
 import { useToast } from "@/components/custom/blocks/toast-context";
 
-const TRIGGER =
-  "px-6 py-2.5 text-sm font-semibold rounded-xl transition-colors shadow-sm";
+const PRIMARY =
+  "inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-full bg-primary px-4 text-[13px] font-medium text-primary-foreground transition-[background-color,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-primary/90 active:scale-[0.98] sm:px-5 sm:text-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
-function Triggers() {
+function UploadQueue() {
   const { toast } = useToast();
+  const count = useRef(0);
 
-  const types = [
-    { type: "success", label: "Success", title: "Action completed", description: "Your file has been uploaded successfully.", className: "text-white bg-emerald-600 hover:bg-emerald-700" },
-    { type: "error", label: "Error", title: "Connection failed", description: "Could not connect to the database.", className: "text-white bg-red-600 hover:bg-red-700" },
-    { type: "warning", label: "Warning", title: "Storage almost full", description: "You've used 92% of your quota.", className: "text-white bg-amber-500 hover:bg-amber-600" },
-    { type: "info", label: "Update available", title: "Update available", description: "A new version is ready to install.", className: "text-white bg-blue-600 hover:bg-blue-700" },
-    { type: "default", label: "Default", title: "Message sent", description: undefined, className: "bg-primary text-primary-foreground hover:bg-primary/90" },
-  ] as const;
+  // Open already stacked: a few notifications that stay put.
+  useEffect(() => {
+    const keep = { duration: Infinity };
+    const seeds = [
+      () => toast({ type: "success", title: "File uploaded", description: "notes.md", ...keep }),
+      () => toast({ type: "success", title: "File uploaded", description: "invoice-114.pdf", ...keep }),
+      () => toast({ type: "success", title: "File uploaded", description: "report-q3.pdf", ...keep }),
+    ];
+    const timers = seeds.map((fire, i) => setTimeout(fire, 150 + i * 240));
+    return () => timers.forEach(clearTimeout);
+  }, []);
 
   return (
-    <div className="flex flex-wrap items-center justify-center gap-3">
-      {types.map((t) => (
+    <button
+      className={PRIMARY}
+      onClick={() => toast({ type: "success", title: "File uploaded", description: "design-system-" + ++count.current + ".fig" })}
+    >
+      Upload a file
+    </button>
+  );
+}
+
+export default function App() {
+  // Without "expand", the toasts pile up and fan out on hover, focus or tap.
+  return (
+    <ToastProvider>
+      <UploadQueue />
+    </ToastProvider>
+  );
+}
+```
+
+## Variants
+
+Three skins of the same toast. Glass is made for imagery, solid is inverted.
+
+- `variant` is `default`, `glass` or `solid`.
+
+```tsx
+"use client";
+
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { ToastProvider, type ToastVariant } from "@/components/custom/blocks/ToastBlock";
+import { useToast } from "@/components/custom/blocks/toast-context";
+import { useHoverPill } from "@/lib/animate";
+
+const VARIANTS: { value: ToastVariant; label: string }[] = [
+  { value: "default", label: "Default" },
+  { value: "glass", label: "Glass" },
+  { value: "solid", label: "Solid" },
+];
+
+/** One pill glides to the chosen option; a fainter one follows the pointer. */
+function PillPicker({
+  value,
+  onChange,
+}: {
+  value: ToastVariant;
+  onChange: (value: ToastVariant) => void;
+}) {
+  const cells = useRef<Record<string, HTMLButtonElement | null>>({});
+  const [pill, setPill] = useState<{ x: number; y: number; w: number; h: number } | null>(null);
+  const { containerProps, pillRef } = useHoverPill<HTMLDivElement>();
+  const { toast } = useToast();
+
+  // Open already stacked: a few notifications that stay put.
+  useEffect(() => {
+    const keep = { duration: Infinity };
+    const seeds = [
+      () => toast({ type: "info", title: "Deploy finished", description: "web-app@4f2a9c1 is live in production.", ...keep }),
+      () => toast({ type: "success", title: "Payment received", description: "$2,400.00 from Acme Inc.", ...keep }),
+    ];
+    const timers = seeds.map((fire, i) => setTimeout(fire, 150 + i * 240));
+    return () => timers.forEach(clearTimeout);
+  }, []);
+
+  useLayoutEffect(() => {
+    const measure = () => {
+      const el = cells.current[value];
+      if (el) setPill({ x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight });
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [value]);
+
+  return (
+    <div
+      {...containerProps}
+      role="radiogroup"
+      aria-label="Toast variant"
+      style={{ gridTemplateColumns: "repeat(3, minmax(0, 1fr))" }}
+      className="relative grid w-full max-w-md gap-1 rounded-[1.25rem] bg-[#F7F7F6] p-1.5 dark:bg-background/50"
+    >
+      <span ref={pillRef} aria-hidden className="pointer-events-none absolute left-0 top-0 rounded-2xl bg-foreground/[0.06] opacity-0" />
+      {pill && (
+        <span
+          aria-hidden
+          className="pointer-events-none absolute left-0 top-0 rounded-2xl bg-card shadow-[0_1px_2px_rgba(0,0,0,0.06),0_6px_14px_-6px_rgba(0,0,0,0.16)] transition-[transform,width,height] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+          style={{ width: pill.w, height: pill.h, transform: "translate(" + pill.x + "px, " + pill.y + "px)" }}
+        />
+      )}
+      {VARIANTS.map((option) => (
         <button
-          key={t.type}
-          onClick={() =>
-            toast({ title: t.title, description: t.description, type: t.type })
+          key={option.value}
+          ref={(el) => {
+            cells.current[option.value] = el;
+          }}
+          type="button"
+          role="radio"
+          data-pill
+          aria-checked={value === option.value}
+          tabIndex={value === option.value ? 0 : -1}
+          onClick={() => onChange(option.value)}
+          className={
+            "relative z-10 h-10 cursor-pointer rounded-2xl px-2 text-xs font-medium transition-colors duration-500 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none sm:text-sm " +
+            (value === option.value ? "text-foreground" : "text-muted-foreground hover:text-foreground")
           }
-          className={`${TRIGGER} ${t.className}`}
         >
-          {t.label}
+          {option.label}
         </button>
       ))}
     </div>
   );
 }
 
-// useToast() reads the provider context, so a trigger has to render INSIDE
-// <ToastProvider> — calling it outside throws. In a real app the provider
-// wraps your whole tree once, in layout.tsx.
-export default function GlowToasts() {
+export default function App() {
+  const [variant, setVariant] = useState<ToastVariant>("default");
+
   return (
-    // variant lives on the provider, so every toast it renders picks it up.
-    <ToastProvider variant="glow" position="bottom-right">
-      <Triggers />
+    <div className="rounded-[1.75rem] bg-gradient-to-br from-indigo-400/30 via-fuchsia-300/20 to-amber-200/30 p-6">
+      <ToastProvider expand variant={variant}>
+        <PillPicker value={variant} onChange={setVariant} />
+      </ToastProvider>
+    </div>
+  );
+}
+```
+
+## Position
+
+Anchor the stack to any of the six edges.
+
+- `position` runs from `top-left` to `bottom-right`. Toasts enter from the side they are anchored to.
+
+```tsx
+"use client";
+
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { ToastProvider, type ToastPosition } from "@/components/custom/blocks/ToastBlock";
+import { useToast } from "@/components/custom/blocks/toast-context";
+import { useHoverPill } from "@/lib/animate";
+
+const POSITIONS: { value: ToastPosition; label: string }[] = [
+  { value: "top-left", label: "Top left" },
+  { value: "top-center", label: "Top center" },
+  { value: "top-right", label: "Top right" },
+  { value: "bottom-left", label: "Bottom left" },
+  { value: "bottom-center", label: "Bottom center" },
+  { value: "bottom-right", label: "Bottom right" },
+];
+
+/** One pill glides to the chosen option; a fainter one follows the pointer. */
+function PillPicker({
+  value,
+  onChange,
+}: {
+  value: ToastPosition;
+  onChange: (value: ToastPosition) => void;
+}) {
+  const cells = useRef<Record<string, HTMLButtonElement | null>>({});
+  const [pill, setPill] = useState<{ x: number; y: number; w: number; h: number } | null>(null);
+  const { containerProps, pillRef } = useHoverPill<HTMLDivElement>();
+  const { toast, clear } = useToast();
+
+  useEffect(() => {
+    const timer = setTimeout(
+      () => toast({ title: "Notifications live here", description: "Pick a corner below.", duration: Infinity }),
+      150,
+    );
+    return () => clearTimeout(timer);
+  }, []);
+
+  useLayoutEffect(() => {
+    const measure = () => {
+      const el = cells.current[value];
+      if (el) setPill({ x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight });
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [value]);
+
+  return (
+    <div
+      {...containerProps}
+      role="radiogroup"
+      aria-label="Toast position"
+      style={{ gridTemplateColumns: "repeat(3, minmax(0, 1fr))" }}
+      className="relative grid w-full max-w-md gap-1 rounded-[1.25rem] bg-[#F7F7F6] p-1.5 dark:bg-background/50"
+    >
+      <span ref={pillRef} aria-hidden className="pointer-events-none absolute left-0 top-0 rounded-2xl bg-foreground/[0.06] opacity-0" />
+      {pill && (
+        <span
+          aria-hidden
+          className="pointer-events-none absolute left-0 top-0 rounded-2xl bg-card shadow-[0_1px_2px_rgba(0,0,0,0.06),0_6px_14px_-6px_rgba(0,0,0,0.16)] transition-[transform,width,height] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+          style={{ width: pill.w, height: pill.h, transform: "translate(" + pill.x + "px, " + pill.y + "px)" }}
+        />
+      )}
+      {POSITIONS.map((option) => (
+        <button
+          key={option.value}
+          ref={(el) => {
+            cells.current[option.value] = el;
+          }}
+          type="button"
+          role="radio"
+          data-pill
+          aria-checked={value === option.value}
+          tabIndex={value === option.value ? 0 : -1}
+          onClick={() => {
+            clear();
+            onChange(option.value);
+            setTimeout(() => toast({ title: "Notifications live here", description: "Anchored to " + option.value + ".", duration: Infinity }), 80);
+          }}
+          className={
+            "relative z-10 h-10 cursor-pointer rounded-2xl px-2 text-xs font-medium transition-colors duration-500 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none sm:text-sm " +
+            (value === option.value ? "text-foreground" : "text-muted-foreground hover:text-foreground")
+          }
+        >
+          {option.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export default function App() {
+  const [position, setPosition] = useState<ToastPosition>("bottom-right");
+
+  return (
+    <ToastProvider expand position={position}>
+      <PillPicker value={position} onChange={setPosition} />
     </ToastProvider>
   );
 }
@@ -283,162 +556,133 @@ export default function GlowToasts() {
 
 ## Glass
 
-- Set `variant="glass"` for a frosted card with the type accent bleeding in from the icon corner — solid badge icons, centred close button.
+The frosted skin over a gradient. It lets the page show through, so it suits imagery and bold backgrounds.
+
+- Set `variant` to `glass` on the provider. Give it something to frost.
 
 ```tsx
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { ToastProvider } from "@/components/custom/blocks/ToastBlock";
 import { useToast } from "@/components/custom/blocks/toast-context";
 
-const TRIGGER =
-  "px-6 py-2.5 text-sm font-semibold rounded-xl transition-colors shadow-sm";
+const WELL =
+  "inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#F7F7F6] px-4 text-[13px] font-medium text-foreground transition-[background-color,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#EFEFED] active:scale-[0.98] dark:bg-background/50 dark:hover:bg-background/70 sm:px-5 sm:text-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
-function Triggers() {
+const Dot = ({ className }: { className: string }) => (
+  <span aria-hidden className={"size-2 rounded-full " + className} />
+);
+
+function ToastTypes() {
   const { toast } = useToast();
 
-  const types = [
-    { type: "success", label: "Success", title: "Changes saved", description: "Your profile has been updated.", className: "text-white bg-emerald-600 hover:bg-emerald-700" },
-    { type: "error", label: "Error", title: "Connection failed", description: "Could not connect to the database.", className: "text-white bg-red-600 hover:bg-red-700" },
-    { type: "warning", label: "Warning", title: "Storage almost full", description: "You've used 92% of your quota.", className: "text-white bg-amber-500 hover:bg-amber-600" },
-    { type: "info", label: "Info", title: "Update available", description: "A new version is ready to install.", className: "text-white bg-blue-600 hover:bg-blue-700" },
-    { type: "default", label: "Default", title: "Message sent", description: undefined, className: "bg-primary text-primary-foreground hover:bg-primary/90" },
-  ] as const;
+  // Open already stacked: a few notifications that stay put.
+  useEffect(() => {
+    const keep = { duration: Infinity };
+    const seeds = [
+      () => toast({ type: "warning", title: "Storage almost full", description: "You have used 92% of your 10 GB plan.", ...keep }),
+      () => toast({ type: "error", title: "Payment failed", description: "Your card was declined. Try another payment method.", ...keep }),
+      () => toast({ type: "success", title: "Changes saved", description: "Your profile is up to date.", ...keep }),
+    ];
+    const timers = seeds.map((fire, i) => setTimeout(fire, 150 + i * 240));
+    return () => timers.forEach(clearTimeout);
+  }, []);
 
   return (
-    <div className="flex flex-wrap items-center justify-center gap-3">
-      {types.map((t) => (
-        <button
-          key={t.type}
-          onClick={() =>
-            toast({ title: t.title, description: t.description, type: t.type })
-          }
-          className={`${TRIGGER} ${t.className}`}
-        >
-          {t.label}
-        </button>
-      ))}
+    <div className="flex flex-wrap items-center justify-center gap-2">
+      <button className={WELL} onClick={() => toast({ type: "success", title: "Changes saved", description: "Your profile is up to date." })}>
+        <Dot className="bg-emerald-500" />
+        Success
+      </button>
+      <button className={WELL} onClick={() => toast({ type: "error", title: "Payment failed", description: "Your card was declined. Try another payment method." })}>
+        <Dot className="bg-red-500" />
+        Error
+      </button>
+      <button className={WELL} onClick={() => toast({ type: "warning", title: "Storage almost full", description: "You have used 92% of your 10 GB plan." })}>
+        <Dot className="bg-amber-500" />
+        Warning
+      </button>
+      <button className={WELL} onClick={() => toast({ type: "info", title: "Scheduled maintenance", description: "Sunday 02:00 UTC, about 15 minutes." })}>
+        <Dot className="bg-blue-500" />
+        Info
+      </button>
     </div>
   );
 }
 
-// useToast() reads the provider context, so a trigger has to render INSIDE
-// <ToastProvider> — calling it outside throws. In a real app the provider
-// wraps your whole tree once, in layout.tsx.
-export default function GlassToasts() {
+export default function App() {
   return (
-    // variant lives on the provider, so every toast it renders picks it up.
-    <ToastProvider variant="glass" position="bottom-right">
-      <Triggers />
-    </ToastProvider>
+    <div className="rounded-[1.75rem] bg-gradient-to-br from-indigo-400/30 via-fuchsia-300/20 to-amber-200/30 p-6">
+      <ToastProvider expand variant="glass">
+        <ToastTypes />
+      </ToastProvider>
+    </div>
   );
 }
 ```
 
-## Stacked
+## Solid
 
-Fire a few in a row, then hover the pile to fan it out.
+An inverted card, dark on light themes and light on dark, for confirmations that must be noticed.
 
-- Set `stack` on the provider to pile toasts behind the newest one instead of listing them. Hovering expands the pile and pauses every timer in it; `stack` works with any `variant`.
-
-```tsx
-"use client";
-
-import { ToastProvider } from "@/components/custom/blocks/ToastBlock";
-import { useToast } from "@/components/custom/blocks/toast-context";
-
-const TRIGGER =
-  "px-6 py-2.5 text-sm font-semibold rounded-xl transition-colors shadow-sm";
-
-function Triggers() {
-  const { toast } = useToast();
-
-  const types = [
-    { type: "success", label: "Success", title: "Changes saved", description: "Your profile has been updated.", className: "text-white bg-emerald-600 hover:bg-emerald-700" },
-    { type: "warning", label: "Warning", title: "Storage almost full", description: "You've used 92% of your quota.", className: "text-white bg-amber-500 hover:bg-amber-600" },
-    { type: "error", label: "Error", title: "Connection failed", description: "Could not connect to the database.", className: "text-white bg-red-600 hover:bg-red-700" },
-    { type: "info", label: "Info", title: "Update available", description: "A new version is ready to install.", className: "text-white bg-blue-600 hover:bg-blue-700" },
-  ] as const;
-
-  return (
-    <div className="flex flex-wrap items-center justify-center gap-3">
-      {types.map((t) => (
-        <button
-          key={t.type}
-          onClick={() =>
-            toast({ title: t.title, description: t.description, type: t.type })
-          }
-          className={`${TRIGGER} ${t.className}`}
-        >
-          {t.label}
-        </button>
-      ))}
-    </div>
-  );
-}
-
-// useToast() reads the provider context, so a trigger has to render INSIDE
-// <ToastProvider> — calling it outside throws. In a real app the provider
-// wraps your whole tree once, in layout.tsx.
-export default function StackedToasts() {
-  return (
-    // stack piles toasts behind the newest one; hover the pile to fan it out.
-    <ToastProvider variant="glass" stack position="bottom-right">
-      <Triggers />
-    </ToastProvider>
-  );
-}
-```
-
-## Minimal
-
-- Set `variant="minimal"` to strip the card down to a thin accent bar and text.
+- Set `variant` to `solid` on the provider.
 
 ```tsx
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { ToastProvider } from "@/components/custom/blocks/ToastBlock";
 import { useToast } from "@/components/custom/blocks/toast-context";
 
-const TRIGGER =
-  "px-6 py-2.5 text-sm font-semibold rounded-xl transition-colors shadow-sm";
+const WELL =
+  "inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#F7F7F6] px-4 text-[13px] font-medium text-foreground transition-[background-color,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#EFEFED] active:scale-[0.98] dark:bg-background/50 dark:hover:bg-background/70 sm:px-5 sm:text-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
-function Triggers() {
+const Dot = ({ className }: { className: string }) => (
+  <span aria-hidden className={"size-2 rounded-full " + className} />
+);
+
+function ToastTypes() {
   const { toast } = useToast();
 
-  const types = [
-    { type: "success", label: "Success", title: "Action completed", description: "Your file has been uploaded successfully.", className: "text-white bg-emerald-600 hover:bg-emerald-700" },
-    { type: "error", label: "Error", title: "Connection failed", description: "Could not connect to the database.", className: "text-white bg-red-600 hover:bg-red-700" },
-    { type: "warning", label: "Warning", title: "Storage almost full", description: "You've used 92% of your quota.", className: "text-white bg-amber-500 hover:bg-amber-600" },
-    { type: "info", label: "Update available", title: "Update available", description: "A new version is ready to install.", className: "text-white bg-blue-600 hover:bg-blue-700" },
-    { type: "default", label: "Default", title: "Message sent", description: undefined, className: "bg-primary text-primary-foreground hover:bg-primary/90" },
-  ] as const;
+  // Open already stacked: a few notifications that stay put.
+  useEffect(() => {
+    const keep = { duration: Infinity };
+    const seeds = [
+      () => toast({ type: "warning", title: "Storage almost full", description: "You have used 92% of your 10 GB plan.", ...keep }),
+      () => toast({ type: "error", title: "Payment failed", description: "Your card was declined. Try another payment method.", ...keep }),
+      () => toast({ type: "success", title: "Changes saved", description: "Your profile is up to date.", ...keep }),
+    ];
+    const timers = seeds.map((fire, i) => setTimeout(fire, 150 + i * 240));
+    return () => timers.forEach(clearTimeout);
+  }, []);
 
   return (
-    <div className="flex flex-wrap items-center justify-center gap-3">
-      {types.map((t) => (
-        <button
-          key={t.type}
-          onClick={() =>
-            toast({ title: t.title, description: t.description, type: t.type })
-          }
-          className={`${TRIGGER} ${t.className}`}
-        >
-          {t.label}
-        </button>
-      ))}
+    <div className="flex flex-wrap items-center justify-center gap-2">
+      <button className={WELL} onClick={() => toast({ type: "success", title: "Changes saved", description: "Your profile is up to date." })}>
+        <Dot className="bg-emerald-500" />
+        Success
+      </button>
+      <button className={WELL} onClick={() => toast({ type: "error", title: "Payment failed", description: "Your card was declined. Try another payment method." })}>
+        <Dot className="bg-red-500" />
+        Error
+      </button>
+      <button className={WELL} onClick={() => toast({ type: "warning", title: "Storage almost full", description: "You have used 92% of your 10 GB plan." })}>
+        <Dot className="bg-amber-500" />
+        Warning
+      </button>
+      <button className={WELL} onClick={() => toast({ type: "info", title: "Scheduled maintenance", description: "Sunday 02:00 UTC, about 15 minutes." })}>
+        <Dot className="bg-blue-500" />
+        Info
+      </button>
     </div>
   );
 }
 
-// useToast() reads the provider context, so a trigger has to render INSIDE
-// <ToastProvider> — calling it outside throws. In a real app the provider
-// wraps your whole tree once, in layout.tsx.
-export default function MinimalToasts() {
+export default function App() {
   return (
-    // variant lives on the provider, so every toast it renders picks it up.
-    <ToastProvider variant="minimal" position="bottom-right">
-      <Triggers />
+    <ToastProvider expand variant="solid">
+      <ToastTypes />
     </ToastProvider>
   );
 }
@@ -446,122 +690,104 @@ export default function MinimalToasts() {
 
 ## About Shadcn Toast
 
-**What it is.** A context-powered notification system (`ToastProvider` + `useToast`) supporting `success`, `error`, `warning`, `info`, and `default` types, action buttons, persistent durations, and four visual variants (`default`, `glow`, `glass`, `minimal`) with optional `stack` piling.
+**What it is.** `ToastProvider` plus the `useToast` hook: `toast()` takes an object with `title`, `description`, `type` (`success`, `error`, `warning`, `info`, `loading`, `default`), `action` and `cancel` buttons, an `icon` slot for avatars, a `meta` timestamp and an `id` for updating a toast in place. Three `variant` skins and six positions are set on the provider.
 
-**How it is built.** Uses React Context for the toast queue and the browser's built-in Web Animations API for spring-like entrance and exit transitions with zero external animation dependencies. Hovering pauses auto-dismiss timers.
+**How it is built.** The provider keeps the queue in React state and renders the shared `toast-stack` UI file, which also powers [Sonner](https://avaraui.com/docs/nextjs/sonner). It uses theme tokens, the animated icon set and the Web Animations API (no animation library). Every part of a toast blurs in one after another, a thin ring around the close button counts down the timer, hover and focus pause it, swiping sideways dismisses on touch, and reduced motion shows the end state.
 
-**When to use it.** Use `Toast` when you want provider-scoped visual variants (`glow`, `glass`, `minimal`) or custom action buttons. For a zero-provider `toast()` import that can be called outside React components, use [Sonner](https://avaraui.com/docs/nextjs/sonner).
+**When to use it.** Use Toast when notifications belong to a React tree: a settings form, a dashboard, an app shell. Scope a second provider to a panel with `contained`. To fire toasts from code outside React with no provider, use [Sonner](https://avaraui.com/docs/nextjs/sonner).
 
 ## For AI agents
 
 **When to use**
 
-- App-wide notifications styled with `default`, `glow`, `glass`, or `minimal` variants
-- Stacked notification piles (`stack` on `ToastProvider`) with hover-to-expand and timer pause
+- App-wide notifications called through `useToast()` inside client components
+- Stacked notifications with Undo or Reply buttons, avatars and loading-to-result updates, styled `default`, `glass` or `solid`
 
 **When not to use**
 
-- Calling `toast()` outside React components without a provider — use [Sonner](https://avaraui.com/docs/nextjs/sonner)
-- Persistent inline page messages — use [Alert](https://avaraui.com/docs/nextjs/alert)
+- Calling `toast()` outside React components without a provider, use [Sonner](https://avaraui.com/docs/nextjs/sonner)
+- Persistent inline page messages, use [Alert](https://avaraui.com/docs/nextjs/alert)
 
 **Agent notes**
 
-- Wrap the root layout in `<ToastProvider>` from `@/components/custom/blocks/ToastBlock` and call `const { toast } = useToast()` inside client components
-- `position` and `variant` are set globally on `ToastProvider`; pass `duration: 0` for a persistent toast
+- Wrap the root layout in `<ToastProvider>` from `@/components/custom/blocks/ToastBlock` and call `const { toast } = useToast()` from `@/components/custom/blocks/toast-context` inside client components. `variant`, `position`, `expand` and `limit` live on the provider, so ask the user which look they want.
+- `toast({ title, ... })` takes one object and returns the toast id; pass `duration: Infinity` to keep it until dismissed and `id` to update it in place.
+- `stack`, and the `glow` and `minimal` variants, were removed: the stack is always on (`expand` opens it) and the skins are `default`, `glass` and `solid`.
 
-**Ask before you pick.** This page has 4 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+**Ask before you pick.** This page has 3 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
 
-All 4 options as live previews: https://avaraui.com/view/toast
+All 3 options as live previews: https://avaraui.com/view/toast
 
-**When to use it.** A notification system that keeps its own state and animates with the browser's Web Animations API, in four card styles: the default, a glow, frosted glass and a minimal accent bar.
+**When to use it.** A provider-and-hook notification system with stacked, blur-soft cards, in three skins: a white card, frosted glass and an inverted solid card.
 
 **Gotchas:**
 
-- All four are looks of the one `toast` item: install it once and set `variant` from the index.
-- Stacking (`stack`) piles toasts behind the newest one and works with any style; it is a prop, not a design.
-- Types (`success`, `error`, `warning`, `info`, `default`), an action button and the duration are props on any style.
+- All three are looks of the one `toast` item: install it once and set `variant` on `ToastProvider`.
+- The stack is always on (`expand` keeps it open); it is a prop, not a design.
+- Types (`success`, `error`, `warning`, `info`, `loading`), `action` and `cancel` buttons, an `icon` slot and the duration are props on any skin.
 
-### The 4 variants
+### The 3 variants
 
-1. **Default** (`default`): The standard card with an icon and accent for each toast type.
+1. **Default** (`default`): A white card lit by a soft shadow, with a tinted status chip and a countdown ring on the close button.
    - Live: https://avaraui.com/view/toast/default
-   - Best for: notifications on a normal light or dark interface
-   - Avoid if: you want an effect such as a glow or frosted glass
-   - Traits: type icon and accent, default look
+   - Best for: notifications on a normal light or dark interface; dashboards, settings and admin screens
+   - Avoid if: the page behind the toast is a busy photo
+   - Traits: white card, soft shadow, status chip
    - Install: `npx shadcn@latest add @avara-ui/toast`
-   - Docs: https://avaraui.com/docs/nextjs/toast#types
-2. **Minimal** (`minimal`): The card is stripped down to a thin accent bar and text.
-   - Live: https://avaraui.com/view/toast/minimal
-   - Best for: a restrained interface where notifications should be unobtrusive
-   - Avoid if: you want the toast type to be obvious from an icon at a glance
-   - Traits: thin accent bar, text only
-   - Install: `npx shadcn@latest add @avara-ui/toast`
-   - Set these props: `{"variant":"minimal"}`
-   - Docs: https://avaraui.com/docs/nextjs/toast#minimal
-3. **Glow** (`glow`): The card is surrounded by a coloured halo, built for dark surfaces.
-   - Live: https://avaraui.com/view/toast/glow
-   - Best for: a dark interface where notifications should stand out
-   - Avoid if: your surface is light, since the glow is built for dark ones
-   - Traits: coloured halo, for dark surfaces
-   - Install: `npx shadcn@latest add @avara-ui/toast`
-   - Set these props: `{"variant":"glow"}`
-   - Docs: https://avaraui.com/docs/nextjs/toast#glow
-4. **Glass** (`glass`): A frosted card with the type accent bleeding in from the icon corner, solid badge icons and a centred close button.
+   - Set these props: `{"variant":"default"}`
+   - Docs: https://avaraui.com/docs/nextjs/toast#toast
+2. **Glass** (`glass`): A frosted translucent card that lets the page show through, for use over imagery or gradients.
    - Live: https://avaraui.com/view/toast/glass
-   - Best for: an interface over imagery or gradients
+   - Best for: an interface over photography, gradients or video
    - Avoid if: the background is plain and there is nothing to frost
-   - Traits: frosted card, accent bleed from the icon, solid badge icons
+   - Traits: frosted blur, translucent card
    - Install: `npx shadcn@latest add @avara-ui/toast`
    - Set these props: `{"variant":"glass"}`
    - Docs: https://avaraui.com/docs/nextjs/toast#glass
+3. **Solid** (`solid`): An inverted card, dark on light themes and light on dark, so the notification stands out.
+   - Live: https://avaraui.com/view/toast/solid
+   - Best for: a calm interface where a notification must be noticed; confirmations that should feel decisive
+   - Avoid if: you want the toast to blend into the page
+   - Traits: inverted colours, high contrast
+   - Install: `npx shadcn@latest add @avara-ui/toast`
+   - Set these props: `{"variant":"solid"}`
+   - Docs: https://avaraui.com/docs/nextjs/toast#solid
 
 ## Props Reference
 
-### `<ToastProvider>` Props
-
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `position` | `"top-right" \| "top-left" \| "top-center" \| "bottom-right" \| "bottom-left" \| "bottom-center"` | `"bottom-right"` | The global position where all toasts will stack on the screen. |
-| `variant` | `"default" \| "glow" \| "glass" \| "minimal"` | `"default"` | Determines the global visual styling of the toast cards. `glow` adds a coloured halo, `glass` a frosted, type-tinted card, `minimal` a thin accent bar. |
-| `stack` | `boolean` | `false` | Piles toasts on top of each other with the newest in front and older ones peeking out behind it. Hovering the pile fans it out into a list and pauses auto-dismiss until the pointer leaves. |
-
-### `toast(options)` Properties
-
-When calling the `toast()` function from the `useToast` hook, you can pass the following properties in the options object:
-
-| Property | Type | Default | Description |
-| --- | --- | --- | --- |
-| `title` | `string` | Required | The bold, primary text displayed at the top of the toast. |
-| `description` | `string` | `undefined` | The subtle, secondary text displayed below the title. |
-| `type` | `"success" \| "error" \| "warning" \| "info" \| "default"` | `"default"` | Determines which icon is rendered next to the text. |
-| `duration` | `number` | `5000` | Time in milliseconds before the toast automatically dismisses. Set to `0` to disable auto-dismiss. |
-| `action` | `{ label: string, onClick: () => void }` | `undefined` | If provided, renders a bold, clickable button at the bottom of the toast. Automatically dismisses the toast when clicked. |
+| Target | Prop / Argument | Type | Default | Description |
+| --- | --- | --- | --- | --- |
+| `{row[0]}` | `{row[1]}` | `{row[2]}` | `{row[3]}` | {row[4]} |
 
 ## Works with other components
 
-- Trigger toasts after async [Action Button](https://avaraui.com/docs/nextjs/action-buttons) or [Form](https://avaraui.com/docs/nextjs/form) submissions.
-- Pair with [Dialog](https://avaraui.com/docs/nextjs/dialog) to confirm background saves or deletions once the modal closes.
-- Use [Sonner](https://avaraui.com/docs/nextjs/sonner) if you prefer a standalone `toast()` import without wrapping your layout in `ToastProvider`.
+- Pair `toast()` with [Copy Button](https://avaraui.com/docs/nextjs/copy-button), [Table](https://avaraui.com/docs/nextjs/table) batch actions or [Dialog](https://avaraui.com/docs/nextjs/dialog) submissions.
+- Use [Alert](https://avaraui.com/docs/nextjs/alert) instead when a message should remain inline on the page.
+- Switch to [Sonner](https://avaraui.com/docs/nextjs/sonner) if you want an imperative `toast()` with no provider.
 
 ## How do I show a toast notification in React?
 
-Mount `ToastProvider` once near your app root, then call `useToast()` in any client component and run `toast({ title, description, type })`. `type` can be `"success"`, `"error"`, `"warning"`, `"info"` or `"default"`, and it selects the icon.
+Wrap your app in `<ToastProvider>` from `ToastBlock`, then call `const { toast } = useToast()` in any client component below it and run `toast({ type: "success", title: "Saved" })`. Add `description`, `action` or `meta` as needed.
 
 ## Why do I need ToastProvider?
 
-It manages the active toast queue and the global `position`, `variant` and `stack` behaviour. Mount it once near your app root, such as `app/layout.tsx`, so any client component can call `useToast()`. `position` defaults to `"bottom-right"`.
+The queue lives in React state under the provider, which also renders the stack once at the position you chose. `useToast()` throws outside a provider, so a missing wrapper fails loudly instead of silently dropping toasts. If you would rather call `toast()` from anywhere with no wrapper, use [Sonner](https://avaraui.com/docs/nextjs/sonner).
 
 ## How do I make a toast stay open until dismissed?
 
-Pass `duration: 0` in the `toast({ ... })` options. The default is `5000` milliseconds. Hovering over any auto-dismissing toast also pauses its timer, so a user reading the message is not interrupted halfway.
+Pass `duration: Infinity` (or `0`) in the toast. Loading toasts never auto-dismiss on their own. Otherwise the default is 4000 milliseconds, and hovering or focusing the stack pauses every countdown.
 
-## How do I add an action button such as Undo to a toast?
+## How do I add an Undo button to a toast?
 
-Pass `action: { label, onClick }` in the `toast({ ... })` options. A bold button appears at the bottom of the toast, and clicking it runs your handler and dismisses the toast. Combine it with `duration: 0` if the user must act before it goes away.
+Pass `action: { label: "Undo", onClick }`. Clicking it runs your `onClick` and dismisses the toast. Add `cancel: { label: "Dismiss" }` for a second button; the two share one soft highlight that slides to whichever you hover.
+
+## How do I turn a loading toast into a success message?
+
+`toast()` returns an id. Show `toast({ type: "loading", title: "Uploading…" })`, keep the id, then call `toast({ id, type: "success", title: "Uploaded" })`. The same toast changes where it stands, and its icon, title and buttons blur in again.
 
 ## How do I stack toasts and change their style?
 
-Set `stack` on `ToastProvider` to pile toasts with the newest in front and older ones peeking out behind; hovering fans the pile into a list. `variant` accepts `"default"`, `"glow"`, `"glass"` and `"minimal"`. Compare [Sonner](https://avaraui.com/docs/nextjs/sonner) for another toast option.
+Stacking is always on: the newest toast sits in front and older ones recede behind it, then fan out on hover, focus or tap. Set `expand` on the provider to keep them open, `limit` to cap how many are kept, and `variant` to `default`, `glass` or `solid`.
 
 ---
 

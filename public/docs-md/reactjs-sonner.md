@@ -1,12 +1,12 @@
 ---
 title: "Shadcn Sonner Toast"
-description: "A Sonner-inspired toast system: mount `<Toaster />` once, call `toast()` from anywhere, and hover the 3D stack to expand it. Free shadcn/ui component."
+description: "Stacked, blur-soft toasts you fire from anywhere: mount `<Toaster />` once, call `toast()` from any file, no provider. Free shadcn/ui Sonner Toast component."
 url: https://avaraui.com/docs/nextjs/sonner
 ---
 
 # Shadcn Sonner Toast
 
-A Sonner-inspired toast system: mount `<Toaster />` once, call `toast()` from anywhere, and hover the 3D stack to expand it.
+Stacked, blur-soft toasts you fire from anywhere: mount `<Toaster />` once, call `toast()` from any file, no provider.
 
 ## Installation
 
@@ -25,34 +25,54 @@ npx shadcn@latest add @avara-ui/sonner
 
 ## Sonner
 
-Mount `<Toaster />` once, then call `toast()` from anywhere — no provider needed.
+Mount `<Toaster />` once, then call `toast()` from anywhere. New toasts stack on top and the stack stays open.
 
-- `children` of `toast()` is the message; everything else about the toast is optional.
+- `expand` keeps every toast in full, newest on top. `meta` adds a small timestamp and `description` a second line.
 
 ```tsx
+import { useEffect, useRef, useState } from "react";
 import { Toaster } from "@/components/custom/blocks/SonnerBlock";
 import { toast } from "@/components/custom/blocks/sonner-store";
 
-// The trigger styling the preview uses.
-const BTN =
-  "px-4 py-2 rounded-lg font-medium transition-colors bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm cursor-pointer";
+const PRIMARY =
+  "inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-full bg-primary px-4 text-[13px] font-medium text-primary-foreground transition-[background-color,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-primary/90 active:scale-[0.98] sm:px-5 sm:text-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
-// <Toaster /> belongs once at the root of your app. It is mounted here only so
-// this example runs on its own.
-export default function SaveButton() {
+const notifications = [
+  () => toast.success("Payment received", { description: "$480.00 from Northwind Ltd.", meta: "now" }),
+  () => toast("Sam Rivera joined the workspace", { description: "Invited by you 2 days ago.", meta: "now" }),
+  () => toast.warning("Storage almost full", { description: "You have used 92% of your 10 GB plan." }),
+  () => toast.info("New version available", { description: "Reload to get v2.4 with faster search." }),
+];
+
+export default function Notifications() {
+  const next = useRef(0);
+
+  // Open already stacked: a few notifications that stay put.
+  useEffect(() => {
+    const keep = { duration: Infinity };
+    const seeds = [
+      () => toast.info("Deploy finished", { ...keep, description: "web-app@4f2a9c1 is live in production.", meta: "12m" }),
+      () =>
+        toast("Maya Chen mentioned you", {
+          ...keep,
+          icon: <img src="https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,h_120,c_fill/v1790145139/pexels-photo-1036623-1790145143487.jpg" alt="" className="size-full object-cover" />,
+          description: "“Can you review the pricing copy before noon?”",
+          meta: "5m",
+          action: { label: "Reply" },
+        }),
+      () => toast.success("Payment received", { ...keep, description: "$2,400.00 from Acme Inc. landed in your balance.", meta: "2m" }),
+    ];
+    const timers = seeds.map((fire, i) => setTimeout(fire, 150 + i * 240));
+    return () => timers.forEach(clearTimeout);
+  }, []);
+
   return (
     <>
-      <Toaster position="bottom-right" />
+      {/* Mount <Toaster /> once, at the root of your app. */}
+      <Toaster expand />
 
-      <button
-        className={BTN}
-        onClick={() =>
-          toast("Profile updated successfully", {
-            description: "Your changes have been saved to the database.",
-          })
-        }
-      >
-        Show toast
+      <button className={PRIMARY} onClick={() => notifications[next.current++ % notifications.length]()}>
+        New notification
       </button>
     </>
   );
@@ -61,213 +81,419 @@ export default function SaveButton() {
 
 ## Types
 
-- Use `toast.success` `toast.error` and `toast.info` for the semantic icon and colour. They take the same arguments as `toast()`.
+Status toasts for the moments every product has: saved, failed, nearly full, heads-up, working.
+
+- Use `toast.success` `error`, `warning`, `info` and `loading` for the matching icon and colour. They take the same arguments as `toast()`.
 
 ```tsx
+import { useEffect, useRef, useState } from "react";
 import { Toaster } from "@/components/custom/blocks/SonnerBlock";
 import { toast } from "@/components/custom/blocks/sonner-store";
 
-// The trigger styling the preview uses.
-const BTN =
-  "px-4 py-2 rounded-lg font-medium transition-colors bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm cursor-pointer";
+const WELL =
+  "inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#F7F7F6] px-4 text-[13px] font-medium text-foreground transition-[background-color,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#EFEFED] active:scale-[0.98] dark:bg-background/50 dark:hover:bg-background/70 sm:px-5 sm:text-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
-// <Toaster /> belongs once at the root of your app. It is mounted here only so
-// this example runs on its own.
+const Dot = ({ className }: { className: string }) => (
+  <span aria-hidden className={"size-2 rounded-full " + className} />
+);
+
 export default function ToastTypes() {
+  useEffect(() => {
+    const keep = { duration: Infinity };
+    const seeds = [
+      () => toast.warning("Storage almost full", { ...keep, description: "You have used 92% of your 10 GB plan." }),
+      () => toast.error("Payment failed", { ...keep, description: "Your card was declined. Try another payment method." }),
+      () => toast.success("Changes saved", { ...keep, description: "Your profile is up to date." }),
+    ];
+    const timers = seeds.map((fire, i) => setTimeout(fire, 150 + i * 240));
+    return () => timers.forEach(clearTimeout);
+  }, []);
+
   return (
     <>
-      <div className="flex flex-wrap gap-4">
-      <button
- className={BTN}
- onClick={() => toast("Profile updated successfully", { description: "Your changes have been saved to the database." })}>
-        Default
-      </button>
-      <button
- className={BTN}
- onClick={() => toast.success("Deployment Complete", { description: "Your site is now live on the production server." })}>
-        Success
-      </button>
-      <button
- className={BTN}
- onClick={() => toast.error("Connection Failed", { description: "Could not reach the database. Please try again later." })}>
-        Error
-      </button>
-      <button
- className={BTN}
- onClick={() => toast.info("New login detected", { description: "A new device just signed in to your account." })}>
-        Info
-      </button>
+      <Toaster expand />
+
+      <div className="flex flex-wrap items-center justify-center gap-2">
+        <button className={WELL} onClick={() => toast.success("Changes saved", { description: "Your profile is up to date." })}>
+          <Dot className="bg-emerald-500" />
+          Success
+        </button>
+        <button className={WELL} onClick={() => toast.error("Payment failed", { description: "Your card was declined. Try another payment method." })}>
+          <Dot className="bg-red-500" />
+          Error
+        </button>
+        <button className={WELL} onClick={() => toast.warning("Storage almost full", { description: "You have used 92% of your 10 GB plan." })}>
+          <Dot className="bg-amber-500" />
+          Warning
+        </button>
+        <button className={WELL} onClick={() => toast.info("Scheduled maintenance", { description: "Sunday 02:00 UTC, about 15 minutes." })}>
+          <Dot className="bg-blue-500" />
+          Info
+        </button>
+        <button className={WELL} onClick={() => toast.loading("Syncing workspace…", { duration: 3000 })}>
+          <Dot className="bg-muted-foreground" />
+          Loading
+        </button>
       </div>
-      <Toaster />
     </>
   );
 }
 ```
 
-## With action
+## Actions
 
-- Pass `action` as `{ label, onClick }` to add an inline button — the usual home for Undo.
+Undo and dismiss buttons that slide a soft highlight between them as you hover.
+
+- Pass `action` and `cancel` as `{ label, onClick }`. Either click runs your handler and dismisses the toast.
 
 ```tsx
+import { useEffect, useRef, useState } from "react";
 import { Toaster } from "@/components/custom/blocks/SonnerBlock";
 import { toast } from "@/components/custom/blocks/sonner-store";
 
-// The trigger styling the preview uses.
-const BTN =
-  "px-4 py-2 rounded-lg font-medium transition-colors bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm cursor-pointer";
+const PRIMARY =
+  "inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-full bg-primary px-4 text-[13px] font-medium text-primary-foreground transition-[background-color,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-primary/90 active:scale-[0.98] sm:px-5 sm:text-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
-// <Toaster /> belongs once at the root of your app. It is mounted here only so
-// this example runs on its own.
-export default function UndoToast() {
-  return (
-    <>
-      <button
-        className={BTN}
-        onClick={() =>
-          toast("Message deleted", {
-            action: {
-              label: "Undo",
-              onClick: () => alert("Undo clicked!"),
-            },
-          })
-        }
-      >
-        With Action
-      </button>
-      <Toaster />
-    </>
-  );
-}
-```
+const WELL =
+  "inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#F7F7F6] px-4 text-[13px] font-medium text-foreground transition-[background-color,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#EFEFED] active:scale-[0.98] dark:bg-background/50 dark:hover:bg-background/70 sm:px-5 sm:text-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
-## Stacking
-
-- `position` on the Toaster decides where they pile up; newer toasts sit on top and older ones recede until hovered.
-
-```tsx
-import { Toaster } from "@/components/custom/blocks/SonnerBlock";
-import { toast } from "@/components/custom/blocks/sonner-store";
-
-// The trigger styling the preview uses.
-const BTN =
-  "px-4 py-2 rounded-lg font-medium transition-colors bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm cursor-pointer";
-
-// <Toaster /> belongs once at the root of your app. It is mounted here only so
-// this example runs on its own.
-export default function StackDemo() {
-  // New toasts stack on top; older ones scale down and slide back in 3D.
-  // Hover the stack to expand it into a readable list.
-  const uploadAll = () => {
-    toast.success("File uploaded", { description: "report-q3.pdf" });
-    setTimeout(() => toast.success("File uploaded", { description: "invoice-114.pdf" }), 250);
-    setTimeout(() => toast.success("File uploaded", { description: "notes.md" }), 500);
-  };
+export default function UndoToasts() {
+  useEffect(() => {
+    const keep = { duration: Infinity };
+    const seeds = [
+      () => toast("Invite sent to sam@acme.com", { ...keep, description: "They have 7 days to accept.", cancel: { label: "Revoke" } }),
+      () => toast("Conversation archived", { ...keep, description: "Moved out of your inbox.", action: { label: "Undo" }, cancel: { label: "Dismiss" } }),
+    ];
+    const timers = seeds.map((fire, i) => setTimeout(fire, 150 + i * 240));
+    return () => timers.forEach(clearTimeout);
+  }, []);
 
   return (
     <>
-      <button className={BTN} onClick={uploadAll}>
-        Spawn three toasts
-      </button>
-      <Toaster />
+      <Toaster expand />
+
+      <div className="flex flex-wrap items-center justify-center gap-2">
+        <button
+          className={PRIMARY}
+          onClick={() =>
+            toast("Conversation archived", {
+              description: "Moved out of your inbox.",
+              action: { label: "Undo", onClick: () => toast.success("Restored to your inbox") },
+              cancel: { label: "Dismiss" },
+            })
+          }
+        >
+          Archive conversation
+        </button>
+        <button
+          className={WELL}
+          onClick={() =>
+            toast.error("report-q3.pdf moved to trash", {
+              description: "It will be deleted permanently in 30 days.",
+              action: { label: "Undo", onClick: () => toast.success("report-q3.pdf restored") },
+            })
+          }
+        >
+          Delete file
+        </button>
+      </div>
     </>
   );
 }
 ```
 
-## Always expanded
+## Promise
 
-- Set `expand` on the Toaster to keep the stack open instead of collapsing it to a pile.
+One toast follows a request from working to done or failed, changing in place.
+
+- `toast.promise` shows a loading toast, then turns it into the success or error message. It returns your promise, so you can still `await` it.
 
 ```tsx
+import { useEffect, useRef, useState } from "react";
 import { Toaster } from "@/components/custom/blocks/SonnerBlock";
 import { toast } from "@/components/custom/blocks/sonner-store";
 
-// The trigger styling the preview uses.
-const BTN =
-  "px-4 py-2 rounded-lg font-medium transition-colors bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm cursor-pointer";
+const PRIMARY =
+  "inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-full bg-primary px-4 text-[13px] font-medium text-primary-foreground transition-[background-color,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-primary/90 active:scale-[0.98] sm:px-5 sm:text-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
-export default function ExpandedStack() {
-  // expand keeps the stack permanently open instead of collapsing it in 3D.
-  // Mount <Toaster /> once, at the root of your app.
+const WELL =
+  "inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#F7F7F6] px-4 text-[13px] font-medium text-foreground transition-[background-color,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#EFEFED] active:scale-[0.98] dark:bg-background/50 dark:hover:bg-background/70 sm:px-5 sm:text-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+
+export default function ExportReport() {
+  useEffect(() => {
+    const timer = setTimeout(
+      () => toast.success("Report exported", { duration: Infinity, description: "q3-revenue.csv is in your downloads." }),
+      150,
+    );
+    return () => clearTimeout(timer);
+  }, []);
+
+  return (
+    <>
+      <Toaster expand />
+
+      <div className="flex flex-wrap items-center justify-center gap-2">
+        <button
+          className={PRIMARY}
+          onClick={() =>
+            toast.promise(new Promise<number>((resolve) => setTimeout(() => resolve(1284), 2200)), {
+              loading: "Exporting report…",
+              success: (rows) => "Exported " + rows.toLocaleString() + " rows",
+              error: "Export failed",
+            })
+          }
+        >
+          Export report
+        </button>
+        <button
+          className={WELL}
+          onClick={() =>
+            toast
+              .promise(new Promise<void>((_, reject) => setTimeout(() => reject(new Error("offline")), 1800)), {
+                loading: "Publishing changes…",
+                success: "Published",
+                error: "Could not publish. Check your connection.",
+              })
+              .catch(() => {})
+          }
+        >
+          Publish (fails)
+        </button>
+      </div>
+    </>
+  );
+}
+```
+
+## Rich notifications
+
+Messages from people: an avatar, a timestamp and two buttons.
+
+- `icon` takes any node (an avatar, a logo) and replaces the status icon.
+
+```tsx
+import { useEffect, useRef, useState } from "react";
+import { Toaster } from "@/components/custom/blocks/SonnerBlock";
+import { toast } from "@/components/custom/blocks/sonner-store";
+
+const PRIMARY =
+  "inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-full bg-primary px-4 text-[13px] font-medium text-primary-foreground transition-[background-color,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-primary/90 active:scale-[0.98] sm:px-5 sm:text-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+
+const person = <img src="https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,h_120,c_fill/v1790145139/pexels-photo-1036623-1790145143487.jpg" alt="" className="size-full object-cover" />;
+
+export default function CommentAlerts() {
+  useEffect(() => {
+    const keep = { duration: Infinity };
+    const seeds = [
+      () =>
+        toast("Jordan Lee shared a file", {
+          ...keep,
+          icon: person,
+          description: "Brand-guidelines-v4.pdf · 12 MB",
+          meta: "1h",
+          action: { label: "Open" },
+          cancel: { label: "Later" },
+        }),
+      () =>
+        toast("Maya Chen commented on Roadmap", {
+          ...keep,
+          icon: person,
+          description: "“Can we ship the billing fix before Friday?”",
+          meta: "now",
+          action: { label: "Reply" },
+          cancel: { label: "Mute" },
+        }),
+    ];
+    const timers = seeds.map((fire, i) => setTimeout(fire, 150 + i * 240));
+    return () => timers.forEach(clearTimeout);
+  }, []);
+
   return (
     <>
       <Toaster expand />
 
       <button
-        className={BTN}
-        onClick={() => {
-          toast.success("File uploaded", { description: "report-q3.pdf" });
-          setTimeout(() => toast.success("File uploaded", { description: "invoice-114.pdf" }), 250);
-          setTimeout(() => toast.success("File uploaded", { description: "notes.md" }), 500);
-        }}
+        className={PRIMARY}
+        onClick={() =>
+          toast("Maya Chen commented on Roadmap", {
+            icon: person,
+            description: "“Can we ship the billing fix before Friday?”",
+            meta: "now",
+            action: { label: "Reply" },
+            cancel: { label: "Mute" },
+          })
+        }
       >
-        Spawn three toasts
+        Simulate a comment
       </button>
     </>
   );
 }
 ```
 
-## Duration
+## Collapsed stack
 
-- `duration` is the auto-dismiss delay in milliseconds. Pass `Infinity` and the toast stays up until dismissed.
+The default pile: older toasts recede behind the newest and fan out when you hover, focus or tap.
+
+- Leave `expand` off to save space. The countdown pauses while the pile is open.
 
 ```tsx
+import { useEffect, useRef, useState } from "react";
 import { Toaster } from "@/components/custom/blocks/SonnerBlock";
 import { toast } from "@/components/custom/blocks/sonner-store";
 
-// The trigger styling the preview uses.
-const BTN =
-  "px-4 py-2 rounded-lg font-medium transition-colors bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm cursor-pointer";
+const PRIMARY =
+  "inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-full bg-primary px-4 text-[13px] font-medium text-primary-foreground transition-[background-color,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-primary/90 active:scale-[0.98] sm:px-5 sm:text-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
-// <Toaster /> belongs once at the root of your app. It is mounted here only so
-// this example runs on its own.
-export default function ToastDuration() {
+export default function UploadQueue() {
+  useEffect(() => {
+    const keep = { duration: Infinity };
+    const seeds = [
+      () => toast.success("File uploaded", { ...keep, description: "notes.md" }),
+      () => toast.success("File uploaded", { ...keep, description: "invoice-114.pdf" }),
+      () => toast.success("File uploaded", { ...keep, description: "report-q3.pdf" }),
+    ];
+    const timers = seeds.map((fire, i) => setTimeout(fire, 150 + i * 240));
+    return () => timers.forEach(clearTimeout);
+  }, []);
+
   return (
     <>
-      <div className="flex flex-wrap gap-4">
-      {/* Infinity disables auto-dismiss — the user closes it */}
-      <button
-        className={BTN}
-        onClick={() =>
-          toast("Syncing your workspace", {
-            description: "This toast stays until you dismiss it.",
-            duration: Infinity,
-          })
-        }
-      >
-        Persistent
-      </button>
-
-      <button
-        className={BTN}
-        onClick={() =>
-          toast.success("Saved", {
-            description: "Gone in 1.5 seconds.",
-            duration: 1500,
-          })
-        }
-      >
-        Quick
-      </button>
-      </div>
+      {/* Without "expand", the toasts pile up and fan out on hover, focus or tap. */}
       <Toaster />
+
+      <button className={PRIMARY} onClick={() => toast.success("File uploaded", { description: "design-system.fig" })}>
+        Upload a file
+      </button>
     </>
+  );
+}
+```
+
+## Variants
+
+Three skins of the same toast. Glass is made for imagery, solid is inverted.
+
+- `variant` is `default`, `glass` or `solid`.
+
+```tsx
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Toaster, type ToasterProps } from "@/components/custom/blocks/SonnerBlock";
+import { toast } from "@/components/custom/blocks/sonner-store";
+import { useHoverPill } from "@/lib/animate";
+
+type Variant = NonNullable<ToasterProps["variant"]>;
+
+const VARIANTS: { value: Variant; label: string }[] = [
+  { value: "default", label: "Default" },
+  { value: "glass", label: "Glass" },
+  { value: "solid", label: "Solid" },
+];
+
+/** One pill glides to the chosen option; a fainter one follows the pointer. */
+function PillPicker<T extends string>({
+  label,
+  value,
+  options,
+  onChange,
+}: {
+  label: string;
+  value: T;
+  options: { value: T; label: string }[];
+  onChange: (value: T) => void;
+}) {
+  const cells = useRef<Record<string, HTMLButtonElement | null>>({});
+  const [pill, setPill] = useState<{ x: number; y: number; w: number; h: number } | null>(null);
+  const { containerProps, pillRef } = useHoverPill<HTMLDivElement>();
+
+  useLayoutEffect(() => {
+    const measure = () => {
+      const el = cells.current[value];
+      if (el) setPill({ x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight });
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [value]);
+
+  return (
+    <div
+      {...containerProps}
+      role="radiogroup"
+      aria-label={label}
+      style={{ gridTemplateColumns: "repeat(3, minmax(0, 1fr))" }}
+      className="relative grid w-full max-w-md gap-1 rounded-[1.25rem] bg-[#F7F7F6] p-1.5 dark:bg-background/50"
+    >
+      <span ref={pillRef} aria-hidden className="pointer-events-none absolute left-0 top-0 rounded-2xl bg-foreground/[0.06] opacity-0" />
+      {pill && (
+        <span
+          aria-hidden
+          className="pointer-events-none absolute left-0 top-0 rounded-2xl bg-card shadow-[0_1px_2px_rgba(0,0,0,0.06),0_6px_14px_-6px_rgba(0,0,0,0.16)] transition-[transform,width,height] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+          style={{ width: pill.w, height: pill.h, transform: "translate(" + pill.x + "px, " + pill.y + "px)" }}
+        />
+      )}
+      {options.map((option) => (
+        <button
+          key={option.value}
+          ref={(el) => {
+            cells.current[option.value] = el;
+          }}
+          type="button"
+          role="radio"
+          data-pill
+          aria-checked={value === option.value}
+          tabIndex={value === option.value ? 0 : -1}
+          onClick={() => onChange(option.value)}
+          className={
+            "relative z-10 h-10 cursor-pointer rounded-2xl px-2 text-xs font-medium transition-colors duration-500 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none sm:text-sm " +
+            (value === option.value ? "text-foreground" : "text-muted-foreground hover:text-foreground")
+          }
+        >
+          {option.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export default function ToastLooks() {
+  const [variant, setVariant] = useState<Variant>("default");
+
+  useEffect(() => {
+    const keep = { duration: Infinity };
+    const seeds = [
+      () => toast.info("Deploy finished", { ...keep, description: "web-app@4f2a9c1 is live in production." }),
+      () => toast.success("Payment received", { ...keep, description: "$2,400.00 from Acme Inc." }),
+    ];
+    const timers = seeds.map((fire, i) => setTimeout(fire, 150 + i * 240));
+    return () => timers.forEach(clearTimeout);
+  }, []);
+
+  return (
+    <div className="rounded-[1.75rem] bg-gradient-to-br from-indigo-400/30 via-fuchsia-300/20 to-amber-200/30 p-6">
+      <Toaster expand variant={variant} />
+
+      <PillPicker label="Toast variant" value={variant} options={VARIANTS} onChange={setVariant} />
+    </div>
   );
 }
 ```
 
 ## Position
 
-- `position` anchors the stack to any of the six edges — `top-left` through `bottom-right`.
+Anchor the stack to any of the six edges.
+
+- `position` runs from `top-left` to `bottom-right`. Toasts enter from the side they are anchored to.
 
 ```tsx
-import { useState } from "react";
-import { cn } from "@/lib/utils";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Toaster, type ToasterProps } from "@/components/custom/blocks/SonnerBlock";
 import { toast } from "@/components/custom/blocks/sonner-store";
+import { useHoverPill } from "@/lib/animate";
 
-const POSITIONS: { value: NonNullable<ToasterProps["position"]>; label: string }[] = [
+type Position = NonNullable<ToasterProps["position"]>;
+
+const POSITIONS: { value: Position; label: string }[] = [
   { value: "top-left", label: "Top left" },
   { value: "top-center", label: "Top center" },
   { value: "top-right", label: "Top right" },
@@ -276,38 +502,97 @@ const POSITIONS: { value: NonNullable<ToasterProps["position"]>; label: string }
   { value: "bottom-right", label: "Bottom right" },
 ];
 
-export default function PositionDemo() {
-  const [position, setPosition] = useState<NonNullable<ToasterProps["position"]>>("bottom-right");
+/** One pill glides to the chosen option; a fainter one follows the pointer. */
+function PillPicker<T extends string>({
+  label,
+  value,
+  options,
+  onChange,
+}: {
+  label: string;
+  value: T;
+  options: { value: T; label: string }[];
+  onChange: (value: T) => void;
+}) {
+  const cells = useRef<Record<string, HTMLButtonElement | null>>({});
+  const [pill, setPill] = useState<{ x: number; y: number; w: number; h: number } | null>(null);
+  const { containerProps, pillRef } = useHoverPill<HTMLDivElement>();
+
+  useLayoutEffect(() => {
+    const measure = () => {
+      const el = cells.current[value];
+      if (el) setPill({ x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight });
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [value]);
+
+  return (
+    <div
+      {...containerProps}
+      role="radiogroup"
+      aria-label={label}
+      style={{ gridTemplateColumns: "repeat(3, minmax(0, 1fr))" }}
+      className="relative grid w-full max-w-md gap-1 rounded-[1.25rem] bg-[#F7F7F6] p-1.5 dark:bg-background/50"
+    >
+      <span ref={pillRef} aria-hidden className="pointer-events-none absolute left-0 top-0 rounded-2xl bg-foreground/[0.06] opacity-0" />
+      {pill && (
+        <span
+          aria-hidden
+          className="pointer-events-none absolute left-0 top-0 rounded-2xl bg-card shadow-[0_1px_2px_rgba(0,0,0,0.06),0_6px_14px_-6px_rgba(0,0,0,0.16)] transition-[transform,width,height] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+          style={{ width: pill.w, height: pill.h, transform: "translate(" + pill.x + "px, " + pill.y + "px)" }}
+        />
+      )}
+      {options.map((option) => (
+        <button
+          key={option.value}
+          ref={(el) => {
+            cells.current[option.value] = el;
+          }}
+          type="button"
+          role="radio"
+          data-pill
+          aria-checked={value === option.value}
+          tabIndex={value === option.value ? 0 : -1}
+          onClick={() => onChange(option.value)}
+          className={
+            "relative z-10 h-10 cursor-pointer rounded-2xl px-2 text-xs font-medium transition-colors duration-500 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none sm:text-sm " +
+            (value === option.value ? "text-foreground" : "text-muted-foreground hover:text-foreground")
+          }
+        >
+          {option.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export default function ToastCorner() {
+  const [position, setPosition] = useState<Position>("bottom-right");
+
+  useEffect(() => {
+    const timer = setTimeout(
+      () => toast("Notifications live here", { duration: Infinity, description: "Pick a corner below." }),
+      150,
+    );
+    return () => clearTimeout(timer);
+  }, []);
 
   return (
     <>
-      {/* In a real app you mount <Toaster /> once, at the root, with a fixed position */}
-      <Toaster position={position} />
+      <Toaster expand position={position} />
 
-      <div className="w-full max-w-md grid grid-cols-3 gap-2 sm:gap-3">
-        {POSITIONS.map((p) => (
-          <button
-            key={p.value}
-            onClick={() => {
-              // Clear first, then move the stack, so the new toast animates in
-              // at the new anchor instead of sliding across from the old one.
-              toast.clear();
-              setPosition(p.value);
-              setTimeout(() => {
-                toast(p.label, { description: `Stack anchored to "${p.value}".` });
-              }, 50);
-            }}
-            className={cn(
-              "px-2 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors",
-              position === p.value
-                ? "bg-primary/10 text-primary ring-1 ring-primary/30"
-                : "bg-muted text-foreground hover:bg-foreground/10",
-            )}
-          >
-            {p.label}
-          </button>
-        ))}
-      </div>
+      <PillPicker
+        label="Toast position"
+        value={position}
+        options={POSITIONS}
+        onChange={(value) => {
+          toast.clear();
+          setPosition(value);
+          setTimeout(() => toast("Notifications live here", { description: "Anchored to " + value + ".", duration: Infinity }), 80);
+        }}
+      />
     </>
   );
 }
@@ -315,47 +600,41 @@ export default function PositionDemo() {
 
 ## About Shadcn Sonner Toast
 
-**What it is.** `SonnerBlock` provides `<Toaster />` and an imperative `toast()` API (`toast.success`, `toast.error`, `toast.info`) with 3D-scaled stacking, hover-to-expand, inline `action` buttons, and six viewport positions.
+**What it is.** `SonnerBlock` gives you `<Toaster />` and an imperative `toast()` with `success`, `error`, `warning`, `info`, `loading` and `promise`, plus `action` and `cancel` buttons, an `icon` slot for avatars, a `meta` timestamp, three `variant` skins and six positions.
 
-**How it is built.** A module-level store (`sonner-store`) holds the toasts and `<Toaster />` subscribes to it, so `toast()` works from any component or helper without a provider. The only npm dependency is `lucide-react` for icons. Older toasts scale down behind the newest one and fan out on hover; the store keeps at most five.
+**How it is built.** A module-level store (`sonner-store`) holds the toasts and `<Toaster />` subscribes to it, so `toast()` works from any file with no provider. The card, the stack and the motion come from the shared `toast-stack` UI file, which also powers [Toast](https://avaraui.com/docs/reactjs/toast). It uses theme tokens, the animated icon set and the Web Animations API (no animation library). Every part of a toast blurs in one after another, a thin ring around the close button counts down the timer, swiping sideways dismisses on touch, and reduced motion shows the end state.
 
-**When to use it.** Use `Sonner` when you want a lightweight, imperative `toast()` function with 3D stacking. If you want `glow` or `glass` card variants scoped via React Context, use [Toast](https://avaraui.com/docs/reactjs/toast).
+**When to use it.** Use Sonner when you want to fire notifications from event handlers, data helpers or server-action callbacks without threading a provider. Hover, keyboard focus and tap fan the stack out and pause the timers; `expand` keeps it open. If you want provider-scoped toasts through a hook, use [Toast](https://avaraui.com/docs/reactjs/toast).
 
 ## For AI agents
 
 **When to use**
 
-- Imperative `toast()` / `toast.success()` / `toast.error()` notifications without a React Context provider
-- Stacked corner notifications with hover-to-expand and inline Undo/action buttons
+- Imperative `toast()`, `toast.promise()` and `toast.success()` notifications without a React Context provider
+- Stacked corner notifications with Undo or Reply buttons, avatars and loading-to-result updates
 
 **When not to use**
 
-- Provider-scoped `glow` or `glass` toast variants — use [Toast](https://avaraui.com/docs/reactjs/toast)
-- Persistent inline page banners — use [Alert](https://avaraui.com/docs/reactjs/alert)
+- Provider-scoped toasts called through a hook, use [Toast](https://avaraui.com/docs/reactjs/toast)
+- Persistent inline page banners, use [Alert](https://avaraui.com/docs/reactjs/alert)
 
 **Agent notes**
 
 - Import `Toaster` from `@/components/custom/blocks/SonnerBlock` and `toast` from `@/components/custom/blocks/sonner-store`; `toast` is not exported from `SonnerBlock`.
-- Mount `<Toaster position="bottom-right" />` once in your layout; pass `duration: Infinity` to keep a toast open until dismissed.
-- `toast()` returns the toast id; `toast.dismiss(id)` removes one and `toast.clear()` removes all.
+- Mount `<Toaster />` once in your layout. `variant` is `default`, `glass` or `solid`; ask the user which look they want. Pass `duration: Infinity` to keep a toast until dismissed.
+- `toast()` returns the toast id; pass that `id` back in the options to update the toast in place, `toast.dismiss(id)` removes one and `toast.clear()` removes all.
 
 ## Props Reference
 
 | Target | Prop / Argument | Type | Default | Description |
 | --- | --- | --- | --- | --- |
-| `<Toaster>` | `position` | `"bottom-right" \| "bottom-center" \| "bottom-left" \| "top-right" \| "top-center" \| "top-left"` | `"bottom-right"` | Controls where the stack anchors on the screen. |
-| `<Toaster>` | `expand` | `boolean` | `false` | If true, the stack is permanently expanded and will not collapse into the 3D view. |
-| `toast()` | `title` | `string` | Required | The main, bold text of the notification. Passed as the first argument to the function. |
-| `toast()` | `options.description` | `string` | `undefined` | Optional secondary text displayed beneath the title. |
-| `toast()` | `options.duration` | `number` | `4000` | How long (in milliseconds) before the toast auto-dismisses. Pass `Infinity` to disable auto-dismiss. |
-| `toast()` | `options.action` | `{ label: string, onClick: () => void }` | `undefined` | Provides an actionable button inside the toast. |
-| `toast()` | `options.type` | `"default" \| "success" \| "error" \| "info"` | `"default"` | Determines the color scheme and accompanying icon. Alternatively, use the shorthand methods: `toast.success()`, `toast.error()`, etc. |
+| `{row[0]}` | `{row[1]}` | `{row[2]}` | `{row[3]}` | {row[4]} |
 
 ## Works with other components
 
 - Pair `toast()` with [Copy Button](https://avaraui.com/docs/reactjs/copy-button), [Table](https://avaraui.com/docs/reactjs/table) batch actions, or [Dialog](https://avaraui.com/docs/reactjs/dialog) submissions.
 - Use [Alert](https://avaraui.com/docs/reactjs/alert) instead when a message should remain inline on the page.
-- Switch to [Toast](https://avaraui.com/docs/reactjs/toast) if you want `glow` or `glass` toast variants.
+- Switch to [Toast](https://avaraui.com/docs/reactjs/toast) if you want a `ToastProvider` and a `useToast` hook.
 
 ## Do I need a Provider for Sonner?
 
@@ -363,23 +642,27 @@ No. Mount `<Toaster />` once in your layout and import `toast` from `sonner-stor
 
 ## How do I keep the Sonner stack expanded or a toast persistent?
 
-Pass `expand` to `<Toaster expand />` and the stack stays fanned out instead of collapsing into the 3D pile on hover. For a single toast that never auto-dismisses, pass `duration: Infinity` in its options; otherwise the default is 4000 milliseconds.
+Pass `expand` to `<Toaster expand />` and the stack stays open instead of collapsing into a pile. Hover, keyboard focus and a tap on touch open the pile too, and they pause the timers. For a single toast that never auto-dismisses, pass `duration: Infinity` in its options; otherwise the default is 4000 milliseconds.
+
+## How do I show loading, then success or error, in one toast?
+
+Use `toast.promise(promise, { loading, success, error })`. It shows a loading toast, then replaces it in place with the success or error message when the promise settles, and returns your promise so you can still `await` it. For manual control, call `toast.loading("Saving…")`, keep the returned id, and call `toast("Saved", { id, type: "success" })` later.
 
 ## How do I add an Undo button to a Sonner toast?
 
-Pass `action: { label: "Undo", onClick }` in the options of `toast()`. The toast renders a button with that label, and clicking it runs your `onClick` and then dismisses the toast. A toast takes one action button, and it can sit beside an optional `description`.
+Pass `action: { label: "Undo", onClick }` in the options of `toast()`. Clicking it runs your `onClick` and then dismisses the toast. Add `cancel: { label: "Dismiss" }` for a second button. The two share one soft highlight that slides to whichever one you hover.
 
 ## How many toasts can Sonner show at once?
 
-The store keeps the five newest toasts and drops older ones. While the stack is collapsed only the front three are visible, scaled down slightly behind the newest. Hovering the stack, or setting `expand` on `<Toaster />`, lays all of them out as a readable list.
+The store keeps the five newest toasts by default and drops older ones; change that with `createToastStore({ limit })`. While the stack is collapsed only the front three are visible, scaled down slightly behind the newest.
 
-## How do I dismiss Sonner toasts from code?
+## Can I dismiss Sonner toasts by swiping or from code?
 
-`toast()` and its `success`, `error` and `info` shorthands return the toast id. Pass that id to `toast.dismiss(id)` to remove one toast, or call `toast.clear()` to empty the whole stack, as the Position example does before moving the `<Toaster />`.
+On touch, swipe a toast sideways by about 70 pixels to dismiss it. From code, `toast()` and its shorthands return the toast id: pass it to `toast.dismiss(id)` to remove one toast, or call `toast.clear()` to empty the stack.
 
 ## How is Sonner different from the Toast component?
 
-Sonner uses an imperative `toast()` function and a module-level store, so it needs no provider and offers `default`, `success`, `error` and `info` types. [Toast](https://avaraui.com/docs/reactjs/toast) uses a `ToastProvider` with `useToast`, and adds `glow`, `glass` and `minimal` variants plus a `warning` type.
+They look and animate the same, because both render the shared `toast-stack` file. Sonner is driven by an imperative `toast()` and a module-level store, so it needs no provider. [Toast](https://avaraui.com/docs/reactjs/toast) uses a `ToastProvider` and a `useToast` hook, so its queue lives in React state under that provider.
 
 ---
 

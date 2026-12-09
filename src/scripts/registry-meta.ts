@@ -145,7 +145,7 @@ export const META: Record<string, ItemMeta> = {
     description:
       "An interactive classified security envelope & travel pass sleeve component featuring a secret card that glides out horizontally on hover and elevates gracefully onto the cover on click with 3D flip physics.",
     categories: ["data-display", "marketing", "actions"],
-    docs: "Named export: SecureEnvelope (also ConfidentialFolder).",
+    docs: "Named exports: Envelope with EnvelopeSleeve, EnvelopeCard and content parts; ready-made VoucherEnvelope, FolderEnvelope, SmartCardEnvelope, TrainTicketEnvelope, BoardingPassEnvelope. SecureEnvelope (also ConfidentialFolder) is deprecated.",
   },
   "scroll-split-cards": {
     description:
@@ -240,9 +240,9 @@ export const META: Record<string, ItemMeta> = {
   },
   tooltip: {
     description:
-      "A portal-rendered tooltip with fade and zoom entrance, positioned on hover or focus. Use it for short labels that clarify an unlabeled control.",
+      "A soft, blurred tooltip as a white card or dark pill, with title, description, icon and key chips. Glides between neighbouring triggers. Use it for labels on icon-only controls and shortcut hints.",
     categories: ["overlays"],
-    docs: "Named exports: TooltipProvider, Tooltip, TooltipTrigger, TooltipContent. Requires the `animate-in`, `fade-in` and `zoom-in-95` utilities — on Tailwind v4 add `@import \"tw-animate-css\";` to your global stylesheet, on v3 use the `tailwindcss-animate` plugin. Content renders through a React portal at z-index 9999.",
+    docs: "Named exports: TooltipProvider, Tooltip, TooltipTrigger, TooltipContent, TooltipArrow. Wrap a group in TooltipProvider so a neighbour opens at once and glides from the last. Use `<TooltipTrigger asChild>` so your button is the anchor. TooltipContent: `side`, `align`, `sideOffset`, `variant` (default | inverted), `title`, `description`, `icon`, `shortcut` (string | string[]), `showArrow`, `animated`. Flips when there is no room; a tap shows it briefly on touch. Animation uses the Web Animations API, no extra utilities needed. Renders through a portal at z-index 9999.",
   },
   skeleton: {
     description:
@@ -392,6 +392,12 @@ export const META: Record<string, ItemMeta> = {
     categories: ["forms", "actions"],
     docs: "Named exports: ToggleGroup, ToggleGroupItem, getThemeStyles (from toggle-group-theme.ts, which installs alongside). `type` is single | multiple; `value` is a string for single, an array for multiple. `variant` is segmented (default, a well track with one gliding card pill) | solid (accent pill) | chips (separate tinted chips that wrap); `color` (primary, indigo, rose, emerald, zinc or a hex) styles solid and chips only. A single group keeps its choice when clicked again unless `deselectable`, and moves it with the arrow keys. Direct-child SVGs such as brand-marks logos stay grey until their item is pressed. Uses the useHoverPill helper from animate.ts.",
   },
+  "ui-toast-stack": {
+    description:
+      "The shared stacked toast card and viewport behind the toast and sonner items: blur-in cells, a countdown ring, swipe to dismiss and a sliding hover pill on the buttons.",
+    categories: ["feedback", "utilities"],
+    docs: "Named exports: ToastViewport, plus the ToastData, ToastType, ToastVariant, ToastPosition and ToastButton types. Not used on its own: it renders a newest-first `toasts` list with `onDismiss`, and `toast` (provider) and `sonner` (module store) both feed it. Props: position, variant (default | solid), expand, contained. Uses ui-animated-icons and the useHoverPill helper.",
+  },
   "ui-multi-select": {
     description:
       "A multi-select combobox with search, clearable chips, hierarchical options and optional portal rendering. Use it when users pick several values from a long list.",
@@ -466,10 +472,11 @@ export const META: Record<string, ItemMeta> = {
     docs: "Default export: RegisterForm. Also exports RegisterBlock, getThemeStyles (from register-form-theme.ts, which installs alongside) and the RegisterFormValues type. Fields and buttons are the library's input and button items, which install alongside it. `variant` is default | split | glass | minimal | scenic | liquid-glass | ribbon-drift. `onSubmit` receives the validated fields; without it the form simulates a round trip. `loginHref` points at the matching `login-form` page, and `minPasswordLength` sets the client-side minimum. Validation is client-side presentation only — enforce it again on your server.",
   },
   "verify-badge": {
+    usageDependencies: ["tooltip", "vertical-tabs"],
     description:
-      "A small verified checkmark badge with an optional draw-in animation. Use it beside names and handles to mark a confirmed account.",
+      "An animated verified seal with a self-drawing check, an optional label pill and tones for people, businesses and official accounts. Use it beside names and handles to mark a confirmed account.",
     categories: ["data-display"],
-    docs: "Named export: VerifyBadge. Sizes are sm | md | lg | xl, `color` takes any CSS colour, and `animate` plays the check-draw on mount.",
+    docs: "Named export: VerifyBadge. `size` is sm | md | lg | xl, `tone` is primary | gold | emerald | slate and `color` takes any CSS colour and wins. `label` turns the seal into a pill whose `variant` is soft | well | solid. `animate` (default true) plays the entrance on mount and replays the check on hover and focus; `animate={false}` is fully still, and reduced motion skips it. Icon-only badges are role=img named Verified.",
   },
 
   // ---- Phase 4B: navigation & structure ----
@@ -937,9 +944,9 @@ export const META: Record<string, ItemMeta> = {
   },
   "table-of-contents": {
     description:
-      "An interactive Table of Contents navigation block with sticky right-side positioning, real-time scroll-spy, animated Motion indicators, and section search filtering.",
+      "An \"On this page\" outline for long articles and docs: a pill that glides to the section being read, a reading progress bar, blurred row arrivals, and a bar that folds away on phones. Three looks: a shadowed tray, a quiet line and a well for a gray rail.",
     categories: ["navigation", "scroll"],
-    docs: "Named export: TableOfContentsBlock. Accepts `headings` array of ({ id, title, level }) objects, `showProgress`, `showSearch`, and `color` props. Wraps document content on the left while keeping the TOC sticky on the right.",
+    docs: "Named export: TableOfContentsBlock (plus types TOCHeading, TOCVariant). Renders the outline only, not the article. Pass `headings` ({ id, title, level 1-3 }, each id on a heading in the page) or `contentRef` to read h2-h4 from an element (ids are added when missing). `variant` is tray (card), line (track and marker) or well (no surface; lifts the active row as a white pill on a soft gray panel you provide). `collapsible` folds it into a bar below 768px (mobile, default), always, or never. Put it in a sticky column and set `offset` to the height of any sticky header. Also `showProgress`, `sidebarTitle`, `activeId` and `onSelectHeading`.",
   },
 
   // ---- Phase 4D: overlays, feedback & messaging ----
@@ -977,15 +984,15 @@ export const META: Record<string, ItemMeta> = {
   },
   toast: {
     description:
-      "A provider-based toast system with six screen positions, action buttons and auto-dismiss. Use it for transient confirmations triggered from anywhere in the tree.",
+      "A stacked, blur-soft toast system driven by a provider and a `useToast` hook: status types, Undo and Reply buttons, avatars, in-place loading updates, two skins and six positions. Use it for transient confirmations triggered from anywhere in the tree.",
     categories: ["feedback"],
-    docs: "Named exports: ToastProvider (ToastBlock.tsx) and useToast (toast-context.ts, which installs alongside). Wrap your app in ToastProvider, then call `toast()` from useToast. Types: success | error | info | warning | default; `variant` is default | glow | glass | minimal. Set `stack` on the provider to pile toasts behind the newest one (hover fans them out). Set `duration` to 0 to require manual dismissal; hovering pauses the timer. `sonner` does the same job with a module-level API and no provider.",
+    docs: "Named exports: ToastProvider (ToastBlock.tsx) and useToast (toast-context.ts, which installs alongside). Wrap your app in ToastProvider, then call `toast()` from useToast. `toast({ title, description, type, action, cancel, icon, meta, duration, id })` returns the id; pass it back as `id` to update a toast in place. Types: success | error | warning | info | loading | default; `variant` is default | solid. Toasts always stack, newest in front; `expand` on the provider keeps the stack open, otherwise hover, focus or tap fans it out. `duration: Infinity` or 0 requires manual dismissal; hovering pauses the timer. The card and stack come from the shared `toast-stack` UI file. `sonner` does the same job with a module-level API and no provider.",
   },
   sonner: {
     description:
-      "A stacked toast notifier driven by a module-level function rather than a React context. Use it when you want to fire notifications from outside the component tree.",
+      "A stacked, blur-soft toast notifier driven by a module-level `toast()` function rather than a React context: status types, promise toasts, Undo and Reply buttons, avatars, two skins and six positions. Use it when you want to fire notifications from outside the component tree.",
     categories: ["feedback"],
-    docs: "Named exports: Toaster, toast, toastState. Mount Toaster once, then call `toast()` from anywhere — including non-React code — since state lives in a module singleton. Set `expand` to fan the stack apart on hover. For a context-based API, use `toast`.",
+    docs: "Named exports: Toaster (SonnerBlock.tsx); toast, toastState, createToastStore (sonner-store.ts). Mount Toaster once, then call `toast()` from anywhere, including non-React code, since state lives in a module singleton. `toast.success|error|warning|info|loading` set the type, `toast.promise(p, { loading, success, error })` turns one toast into its result, and options take `description`, `action`, `cancel`, `icon`, `meta`, `duration` and `id`. `variant` is default | solid. Set `expand` to keep the stack open, otherwise hover, focus or tap fans it out. For a provider and hook API, use `toast`.",
   },
   loader: {
     description:
@@ -1019,9 +1026,9 @@ export const META: Record<string, ItemMeta> = {
   },
   terminal: {
     description:
-      "A terminal-styled code block with a title bar, window controls and copy button. Use it to present install and CLI commands the way a reader expects to see them.",
+      "A calm, animated terminal for install commands, dev sessions and short code samples, with sliding-pill tabs, blur-in lines, an optional typing animation and a prompt-aware copy button.",
     categories: ["code"],
-    docs: "Named exports: TerminalBlock, getThemeStyles (from terminal-theme.ts, which installs alongside). `code` is the only required prop; `language` defaults to bash and also understands sh, shell, terminal, html, xml, css and a generic JS/TS fallback. `filename` fills the title bar and `copyable` toggles the copy button. Variants: default | glass | minimal. Highlighting is a built-in regex tokenizer, not Shiki or Prism — good for snippets, not a full editor. For several files behind tabs, use `code-block`.",
+    docs: "Named exports: TerminalBlock, TerminalTab (type). Pass `code`, or `tabs` ({ label, code, language?, filename? }[]) for a sliding-pill tab bar. Lines starting with `$ ` are commands and the rest is output; copy takes only the commands. `typing` plays the session out with a replay button. `language` defaults to bash; shell languages show prompts, anything else is highlighted as code with line numbers by a built-in tokenizer, not Shiki. Variants: default | glass | minimal. `color` is a preset or any CSS colour. For multi-file source use `code-block`.",
   },
   chat: {
     description:
