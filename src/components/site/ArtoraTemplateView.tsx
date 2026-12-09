@@ -82,10 +82,10 @@ const ARTORA_AVATARS = [
 ];
 
 const ARTORA_MENU_LINKS = [
-  { label: "Studio", href: "#artora-hero", index: "01" },
-  { label: "Selected Work", href: "#artora-work", index: "02" },
-  { label: "Our Story", href: "#artora-story", index: "03" },
-  { label: "Services", href: "#artora-services", index: "04" },
+  { label: "Agency", href: "#artora-hero", index: "01" },
+  { label: "Crafted Work", href: "#artora-work", index: "02" },
+  { label: "Our Craft", href: "#artora-story", index: "03" },
+  { label: "Offerings", href: "#artora-services", index: "04" },
 ];
 
 function BrandCloudWatchLogo() {
@@ -194,11 +194,11 @@ function BrandQuotientLogo() {
 }
 
 const ARTORA_BRANDS = [
-  { name: "CloudWatch", Logo: BrandCloudWatchLogo },
-  { name: "Boltshift", Logo: BrandBoltshiftLogo },
-  { name: "Epicurious", Logo: BrandEpicuriousLogo },
-  { name: "Nietzsche", Logo: BrandNietzscheLogo },
-  { name: "Quotient", Logo: BrandQuotientLogo },
+  { name: "Northstar", Logo: BrandCloudWatchLogo },
+  { name: "Veloceon", Logo: BrandBoltshiftLogo },
+  { name: "Monolith", Logo: BrandEpicuriousLogo },
+  { name: "Kinetix", Logo: BrandNietzscheLogo },
+  { name: "Luminor", Logo: BrandQuotientLogo },
 ];
 
 function Crosshair({ className }: { className?: string }) {
@@ -219,32 +219,32 @@ const ARTORA_SERVICES = [
   {
     id: "branding",
     index: "01",
-    title: "Branding & Identity",
+    title: "Brand Architecture",
     description:
-      "We design logos, identity systems, and brand guidelines that don't chase trends—they're built to last. every element is crafted to reflect your brand's true essence across all platforms.",
-    tags: ["Visual Identity", "Logo Systems", "Brand Guidelines"],
+      "We shape marks, type systems, and style manuals that outlive hype—they're made to endure. every detail is tuned to express your company's core character across every medium.",
+    tags: ["Identity Craft", "Mark Systems", "Style Manuals"],
     images: [
       {
         src: "https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=900&q=85",
-        alt: "Minimalist brand identity stationery and print",
+        alt: "Minimalist brand architecture stationery and print",
       },
       {
         src: "https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=900&q=85",
-        alt: "Clean packaging and tactile brand design",
+        alt: "Clean packaging and tactile brand system",
       },
     ],
   },
   {
     id: "uiux",
     index: "02",
-    title: "UI/UX Design",
+    title: "Product Design",
     description:
-      "Intuitive interfaces and design systems engineered for clarity and conversion. We strip away friction so every interaction feels effortless and purposeful.",
-    tags: ["Design Systems", "Product UI", "Prototyping"],
+      "Responsive layouts and component kits built for speed and usability. We remove complexity so every user journey feels seamless and intentional.",
+    tags: ["UI Systems", "App Interfaces", "Wireframing"],
     images: [
       {
         src: "https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=900&q=85",
-        alt: "UI/UX wireframe and layout system",
+        alt: "Product design wireframe and layout system",
       },
       {
         src: "https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&w=900&q=85",
@@ -255,14 +255,14 @@ const ARTORA_SERVICES = [
   {
     id: "direction",
     index: "03",
-    title: "Creative Direction",
+    title: "Visual Direction",
     description:
-      "Cohesive art direction spanning campaigns, editorial photography, and motion language—shaping unmistakable visual worlds for ambitious brands.",
-    tags: ["Art Direction", "Campaigns", "Visual Strategy"],
+      "Unified creative vision across launches, studio photography, and kinetic language—crafting memorable brand atmospheres for growing teams.",
+    tags: ["Visual Lead", "Launch Assets", "Brand Narrative"],
     images: [
       {
         src: "https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=900&q=85",
-        alt: "Creative direction studio moodboard",
+        alt: "Visual direction studio moodboard",
       },
       {
         src: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=900&q=85",
@@ -273,10 +273,10 @@ const ARTORA_SERVICES = [
   {
     id: "development",
     index: "04",
-    title: "Development",
+    title: "Engineering",
     description:
-      "Production-grade web engineering with crisp motion, responsive precision, and fast static/edge performance built on modern React and Next.js.",
-    tags: ["Next.js & React", "Motion Craft", "Performance"],
+      "High-speed frontend builds with fluid motion, layout accuracy, and instant static/edge delivery powered by modern React and Next.js.",
+    tags: ["React & Next", "Fluid Motion", "Speed Audit"],
     images: [
       {
         src: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=85",
@@ -284,7 +284,7 @@ const ARTORA_SERVICES = [
       },
       {
         src: "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=900&q=85",
-        alt: "Interactive web development workspace",
+        alt: "Interactive web engineering workspace",
       },
     ],
   },
@@ -345,60 +345,60 @@ interface ArtoraProjectItem {
 
 const ARTORA_WORK_LEFT: ArtoraProjectItem[] = [
   {
-    id: "sonnet-poster",
-    title: "Sonnet Poster",
+    id: "monograph-print",
+    title: "Monograph Print",
     description:
-      "A visual exploration of form, tone, and rhythm. Crafted as a study in minimal balance.",
-    tags: ["Branding & Identity"],
+      "A tactile study in grid, contrast, and poise. Built as an exercise in quiet restraint.",
+    tags: ["Brand Architecture"],
     image:
       "https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=1000&q=85",
-    alt: "Sonnet Poster monochrome graphic study",
+    alt: "Monograph Print monochrome graphic study",
     aspectClass: "aspect-[4/4.8]",
   },
   {
-    id: "ecommerce-app",
-    title: "E-Commerce App",
+    id: "retail-platform",
+    title: "Retail Platform",
     description:
-      "A fluid experience that transforms complex workflows into clean flow.",
-    tags: ["UI/UX", "Development"],
+      "A seamless storefront that turns multi-step checkout into pure ease.",
+    tags: ["Product UI", "Engineering"],
     image:
       "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1000&q=85",
-    alt: "E-Commerce App minimal product showcase",
+    alt: "Retail Platform minimal product showcase",
     aspectClass: "aspect-square",
   },
 ];
 
 const ARTORA_WORK_RIGHT: ArtoraProjectItem[] = [
   {
-    id: "earbuds-app",
-    title: "Earbuds Device App",
+    id: "audio-companion",
+    title: "Audio Companion App",
     description:
-      "Minimalist app interface designed for clarity, confidence and seamless control.",
-    tags: ["UI/UX", "Product Design"],
+      "Streamlined mobile console built for focus, precision and instant pairing.",
+    tags: ["Product UI", "Hardware Sync"],
     image:
       "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1000&q=85",
-    alt: "Earbuds Device App dark mobile interface",
+    alt: "Audio Companion App dark mobile interface",
     aspectClass: "aspect-[1.42/1]",
   },
   {
-    id: "fibespace-branding",
-    title: "Fibespace Branding",
+    id: "norden-identity",
+    title: "Norden Identity",
     description:
-      "Minimalist packaging design rooted in simplicity. Clean monochrome and subtle rhythm shape.",
-    tags: ["Branding & Identity"],
+      "Restrained unboxing system grounded in geometry. Crisp neutral tones and balanced form.",
+    tags: ["Brand Architecture"],
     image:
       "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=1000&q=85",
-    alt: "Fibespace Branding monochrome print stack",
+    alt: "Norden Identity monochrome print stack",
     aspectClass: "aspect-square",
   },
   {
-    id: "kinetica-logo",
-    title: "Kinetica Logo",
-    description: "A modern brand identity inspired by analog precision.",
-    tags: ["Branding & Identity"],
+    id: "taktile-mark",
+    title: "Taktile Mark",
+    description: "A crisp visual signature rooted in tactile engineering.",
+    tags: ["Brand Architecture"],
     image:
       "https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=1000&q=85",
-    alt: "Kinetica Logo analog hardware detail",
+    alt: "Taktile Mark analog hardware detail",
     aspectClass: "aspect-[1.42/1]",
   },
 ];
@@ -406,38 +406,38 @@ const ARTORA_WORK_RIGHT: ArtoraProjectItem[] = [
 const ARTORA_TESTIMONIALS = [
   {
     quote:
-      "They captured our vision with surprising clarity. The process was simple, collaborative, and the result feels timeless.",
-    author: "Sarah C.",
-    year: "2025©",
+      "They translated our goals with remarkable focus. The workflow was smooth, transparent, and the outcome feels enduring.",
+    author: "Claire M.",
+    year: "2026©",
     image:
       "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&h=600&q=85",
-    alt: "Sarah C. portrait",
+    alt: "Claire M. portrait",
   },
   {
     quote:
-      "Artora stripped away every unnecessary layer and left us with a brand system our team actually loves using every day.",
-    author: "Marcus L.",
-    year: "2025©",
+      "Artora cleared out every redundant element and gave us a visual toolkit our crew genuinely enjoys using each week.",
+    author: "David K.",
+    year: "2026©",
     image:
       "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&h=600&q=85",
-    alt: "Marcus L. portrait",
+    alt: "David K. portrait",
   },
   {
     quote:
-      "Minimalist precision with real commercial impact. Every detail from typography to motion felt intentional and effortless.",
-    author: "Elena V.",
-    year: "2025©",
+      "Editorial discipline with measurable business lift. Every touchpoint from grid layout to motion felt deliberate and natural.",
+    author: "Nadia R.",
+    year: "2026©",
     image:
       "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&h=600&q=85",
-    alt: "Elena V. portrait",
+    alt: "Nadia R. portrait",
   },
 ];
 
 const ARTORA_MILESTONES = [
-  { target: 5, padZero: true, suffix: "+", label: "Years Experience" },
-  { target: 120, padZero: false, suffix: "+", label: "Projects Completed" },
-  { target: 50, padZero: false, suffix: "+", label: "Brands Transformed" },
-  { target: 92, padZero: false, suffix: "%", label: "Returning Clients" },
+  { target: 5, padZero: true, suffix: "+", label: "Years Active" },
+  { target: 120, padZero: false, suffix: "+", label: "Launches Shipped" },
+  { target: 50, padZero: false, suffix: "+", label: "Identities Built" },
+  { target: 92, padZero: false, suffix: "%", label: "Client Retention" },
 ];
 
 function MilestoneCounter({
@@ -477,81 +477,81 @@ function MilestoneCounter({
 const ARTORA_PRICING_PLANS = [
   {
     id: "basic",
-    badge: "BASIC",
+    badge: "STARTER",
     index: "// 01 - 03",
     monthlyAmount: 990,
     yearlyAmount: 792,
     period: "/month",
-    description: "For teams needing ongoing creative power.",
+    description: "For studios needing steady visual support.",
     features: [
-      "1 major deliverable/month",
-      "Priority email support",
-      "2 revision cycles",
+      "1 core deliverable/month",
+      "Direct inbox support",
+      "2 feedback rounds",
     ],
-    ctaLabel: "CHOOSE THIS PLAN",
+    ctaLabel: "SELECT THIS TIER",
     featured: false,
   },
   {
     id: "pro",
-    badge: "PRO",
-    popularBadge: "Most Popular",
+    badge: "STUDIO",
+    popularBadge: "Top Choice",
     index: "// 02 - 03",
     monthlyAmount: 2400,
     yearlyAmount: 1920,
     period: "/month",
-    description: "For teams needing ongoing creative power.",
+    description: "For brands scaling high-impact launches.",
     features: [
-      "2 major deliverables/month",
-      "Unlimited minor requests",
-      "Slack/Notion workspace",
-      "Weekly check-in",
+      "2 core deliverables/month",
+      "Unlimited quick tweaks",
+      "Shared Notion board",
+      "Weekly sync call",
     ],
-    ctaLabel: "CHOOSE THIS PLAN",
+    ctaLabel: "SELECT THIS TIER",
     featured: true,
   },
   {
     id: "custom",
-    badge: "CUSTOM",
+    badge: "BESPOKE",
     index: "// 03 - 03",
-    fixedTitle: "Project Based",
-    description: "For brands with unique needs.",
+    fixedTitle: "Scoped Sprint",
+    description: "For teams with custom goals.",
     features: [
-      "Fully personalized scope",
-      "Dedicated creative direction",
-      "Multi-channel design support",
-      "Scalable to project or retainer",
+      "Tailored project roadmap",
+      "Lead creative oversight",
+      "Cross-platform asset kit",
+      "Flexible sprint or retainer",
     ],
-    ctaLabel: "CONTACT US",
+    ctaLabel: "GET IN TOUCH",
     featured: false,
   },
 ];
 
 const ARTORA_FOOTER_COLUMNS = [
   {
-    title: "GENERAL",
+    title: "EXPLORE",
     links: [
-      { label: "Home", href: "#artora-hero" },
-      { label: "About", href: "#artora-story" },
-      { label: "Services", href: "#artora-services" },
-      { label: "Portfolio", href: "#artora-work" },
-      { label: "Testimonial", href: "#artora-testimonials" },
+      { label: "Overview", href: "#artora-hero" },
+      { label: "Story", href: "#artora-story" },
+      { label: "Capabilities", href: "#artora-services" },
+      { label: "Archive", href: "#artora-work" },
+      { label: "Reviews", href: "#artora-testimonials" },
     ],
   },
   {
-    title: "SERVICES",
+    title: "PACKAGES",
     links: [
-      { label: "Basic Plan", href: "#artora-pricing" },
-      { label: "Pro Plan", href: "#artora-pricing" },
-      { label: "Custom Plan", href: "#artora-pricing" },
+      { label: "Starter Tier", href: "#artora-pricing" },
+      { label: "Studio Tier", href: "#artora-pricing" },
+      { label: "Bespoke Tier", href: "#artora-pricing" },
     ],
   },
   {
-    title: "SOCIAL MEDIA",
+    title: "CONNECT",
     links: [
-      { label: "Instagram", href: "#artora-footer" },
-      { label: "Whatsapp", href: "#artora-footer" },
-      { label: "Linkedin", href: "#artora-footer" },
-      { label: "Facebook", href: "#artora-footer" },
+      { label: "Dribbble", href: "#artora-footer" },
+      { label: "X / Twitter", href: "#artora-footer" },
+      { label: "LinkedIn", href: "#artora-footer" },
+      { label: "Behance", href: "#artora-footer" },
     ],
   },
 ];
@@ -615,11 +615,11 @@ function ArtoraProjectCard({
           <div className="flex flex-col items-center gap-2">
             <VerticalBarcode light />
             <span className="[writing-mode:vertical-rl] font-mono text-[8px] tracking-[0.08em] text-white/55">
-              20-25°
+              24-26°
             </span>
           </div>
           <span className="[writing-mode:vertical-rl] font-mono text-[8px] tracking-[0.08em] text-white/45">
-            2025
+            2026
           </span>
         </div>
       </div>
@@ -734,8 +734,8 @@ function ArtoraLandingPreview({
       </div>
 
       {/* Header */}
-      <header className="relative z-30 border-b border-white/10">
-        <div className="mx-auto flex h-12 w-full max-w-[1440px] items-center justify-between px-4 @md:h-14 @md:px-8">
+      <header className="relative z-30 border-b border-white/10 px-4 @md:px-8">
+        <div className="mx-auto flex h-12 w-full max-w-[1440px] bg-red-500/25 items-center justify-between @md:h-14">
           {/* Left: Hamburger */}
           <button
             type="button"
@@ -777,7 +777,7 @@ function ArtoraLandingPreview({
             onClick={() => setContactOpen(true)}
             className="group inline-flex h-7 items-center gap-1 bg-white px-2.5 text-[9px] font-semibold tracking-[0.06em] text-[#050506] uppercase transition-all hover:bg-white/90 active:scale-[0.98] @sm:h-8 @sm:gap-1.5 @sm:px-3 @sm:text-[10px]"
           >
-            <span>TALK TO US</span>
+            <span>LET&apos;S TALK</span>
             <ArrowUpRight
               className="size-3 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 @sm:size-3.5"
               strokeWidth={1.8}
@@ -793,9 +793,9 @@ function ArtoraLandingPreview({
               animate={{ height: "auto", opacity: 1 }}
               exit={prefersReducedMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}
               transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-              className="overflow-hidden border-t border-white/10 bg-[#08080a]/95 backdrop-blur-md"
+              className="overflow-hidden border-t border-white/10 bg-[#08080a]/95 px-4 backdrop-blur-md @md:px-8"
             >
-              <div className="mx-auto grid w-full max-w-[1440px] grid-cols-1 gap-2.5 px-4 py-3.5 @xs:grid-cols-2 @md:grid-cols-4 @md:gap-3 @md:px-8 @md:py-4">
+              <div className="mx-auto grid w-full max-w-[1440px] bg-red-500/25 grid-cols-1 gap-2.5 py-3.5 @xs:grid-cols-2 @md:grid-cols-4 @md:gap-3 @md:py-4">
                 {ARTORA_MENU_LINKS.map((item) => (
                   <a
                     key={item.label}
@@ -818,7 +818,8 @@ function ArtoraLandingPreview({
       {/* Hero Section */}
       <section id="artora-hero" className="relative z-10">
         {/* Upper Hero Grid */}
-        <div className="mx-auto w-full max-w-[1440px] px-4 pt-6 pb-5 @md:px-8 @md:pt-9 @md:pb-7 @2xl:pt-12 @2xl:pb-8">
+        <div className="px-4 @md:px-8">
+          <div className="mx-auto w-full max-w-[1440px] bg-red-500/25 pt-6 pb-5 @md:pt-9 @md:pb-7 @2xl:pt-12 @2xl:pb-8">
           <div className="grid grid-cols-1 gap-6 @lg:grid-cols-12 @lg:gap-6 @2xl:gap-10">
             {/* Left Column: Monochrome Studio Thumbnail + Metadata */}
             <motion.div
@@ -836,8 +837,8 @@ function ArtoraLandingPreview({
                   />
                 </div>
                 <div className="mt-2 flex items-center justify-between text-[9px] font-medium tracking-[0.06em] text-white/60 uppercase">
-                  <span>ARTORA STUDIO</span>
-                  <span>20-25°</span>
+                  <span>ARTORA DESIGN</span>
+                  <span>24-26°</span>
                 </div>
               </div>
             </motion.div>
@@ -860,7 +861,7 @@ function ArtoraLandingPreview({
                     <span className="size-1 rounded-full bg-primary" />
                   </span>
                   <span className="text-[9px] font-medium tracking-[0.08em] text-white/75 uppercase @sm:text-[10px]">
-                    [ INCREDIBLE AGENCY ]
+                    [ VISIONARY STUDIO ]
                   </span>
                 </div>
 
@@ -886,7 +887,7 @@ function ArtoraLandingPreview({
                     ))}
                   </div>
                   <span className="text-[9px] font-medium tracking-[0.08em] text-white/75 uppercase @sm:text-[10px]">
-                    [ 1K+ PEOPLE TRUST US ]
+                    [ 2K+ CLIENTS BACK US ]
                   </span>
                 </div>
               </motion.div>
@@ -905,18 +906,19 @@ function ArtoraLandingPreview({
                   plusJakartaSans.className,
                 )}
               >
-                Simple Lines, Bold Ideas,
+                Clean Forms, Sharp Minds,
                 <br />
-                Timeless Brands.
+                Enduring Marks.
               </motion.h1>
 
               {/* Right-aligned Copyright Year */}
               <div className="mt-4 flex justify-end @md:mt-5">
                 <span className="text-[11px] font-normal tracking-[0.04em] text-white/65 @sm:text-[12px]">
-                  ©2025
+                  ©2026
                 </span>
               </div>
             </div>
+          </div>
           </div>
         </div>
 
@@ -924,10 +926,8 @@ function ArtoraLandingPreview({
         <div className="border-t border-white/10" />
 
         {/* Lower Hero Grid: Philosophy + 3-Card Showcase */}
-        <div
-          id="artora-showcase"
-          className="mx-auto w-full max-w-[1440px] px-4 pt-5 pb-6 @md:px-8 @md:pt-7 @md:pb-9 @2xl:pt-8 @2xl:pb-12"
-        >
+        <div id="artora-showcase" className="px-4 @md:px-8">
+          <div className="mx-auto w-full max-w-[1440px] bg-red-500/25 pt-5 pb-6 @md:pt-7 @md:pb-9 @2xl:pt-8 @2xl:pb-12">
           <div className="grid grid-cols-1 gap-6 @lg:grid-cols-12 @lg:items-end @lg:gap-6 @2xl:gap-10">
             {/* Left Column: Globe Icon + Editorial Statement */}
             <motion.div
@@ -944,8 +944,8 @@ function ArtoraLandingPreview({
               </div>
 
               <p className="max-w-md text-[12px] leading-[1.58] text-white/60 @lg:max-w-[235px]">
-                We don&apos;t just design. We strip away the noise, leaving only
-                what matters timeless visuals, and brands that breathe.
+                We shape more than visuals. We clear out the clutter, keeping only
+                what endures iconic craft, and stories that live.
               </p>
             </motion.div>
 
@@ -997,29 +997,32 @@ function ArtoraLandingPreview({
                       />
                     </div>
                     <div className="text-[11px] font-normal leading-[1.2] tracking-[0.02em] text-white uppercase @4xl:text-[13px]">
-                      LETS
+                      START
                       <br />
-                      COLLABORATE
+                      TOGETHER
                     </div>
                   </button>
                 </div>
               </div>
             </motion.div>
           </div>
+          </div>
         </div>
 
         {/* Sub-Hero Meta Row */}
-        <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between px-4 pb-2.5 text-[9px] font-medium tracking-[0.06em] text-white/50 uppercase @md:px-8">
-          <span>150+ COMPANY TRUST US</span>
-          <a
-            href="#artora-brands"
-            className="inline-flex items-center gap-1.5 transition-colors hover:text-white/80"
-          >
-            <span className="inline-flex size-3 items-center justify-center rounded-full border border-white/40 text-[7px]">
-              ↓
-            </span>
-            <span>SCROLL DOWN</span>
-          </a>
+        <div className="px-4 @md:px-8">
+          <div className="mx-auto flex w-full max-w-[1440px] bg-red-500/25 items-center justify-between pb-2.5 text-[9px] font-medium tracking-[0.06em] text-white/50 uppercase">
+            <span>200+ TEAMS RELY ON US</span>
+            <a
+              href="#artora-brands"
+              className="inline-flex items-center gap-1.5 transition-colors hover:text-white/80"
+            >
+              <span className="inline-flex size-3 items-center justify-center rounded-full border border-white/40 text-[7px]">
+                ↓
+              </span>
+              <span>EXPLORE NOW</span>
+            </a>
+          </div>
         </div>
       </section>
 
@@ -1087,13 +1090,13 @@ function ArtoraLandingPreview({
         id="artora-story"
         className="relative z-10 bg-white px-4 pt-2 pb-12 text-[#111113] @md:px-8 @md:pt-3 @md:pb-16 @4xl:pt-4 @4xl:pb-20"
       >
-        <div className="mx-auto w-full max-w-[1440px]">
+        <div className="mx-auto w-full max-w-[1440px] bg-red-500/25">
         {/* Upper Row: [01] Label + Prev Arrow | Hanging-Indent Two-Tone Statement + Next Arrow */}
         <div className="grid grid-cols-1 gap-4 @lg:grid-cols-12 @lg:gap-6 @2xl:gap-10">
           {/* Left Meta Column */}
           <div className="flex items-center justify-between @lg:col-span-3 @lg:flex-col @lg:items-start @lg:justify-start @lg:gap-7">
             <span className="text-[9px] font-medium tracking-[0.06em] text-[#111113]/75 uppercase @sm:text-[10px]">
-              [01]&nbsp;&nbsp;A STORY WORTH TELLING.
+              [01]&nbsp;&nbsp;A CRAFT WORTH SHARING.
             </span>
 
             <button
@@ -1115,11 +1118,11 @@ function ArtoraLandingPreview({
               )}
             >
               <span className="block whitespace-nowrap text-[#111113] @lg:pl-[8%]">
-                Artora Create for Brands that Value —
+                Artora Builds for Teams that Seek —
               </span>
               <span className="block text-[#6e6e73]">
-                Clarity Over Noise, Believing that Meaningful Design Begins with
-                Intention and Grows.
+                Purpose Over Clutter, Knowing that Lasting Craft Starts with
+                Clear Vision and Steadily Evolves.
               </span>
             </h2>
 
@@ -1159,9 +1162,8 @@ function ArtoraLandingPreview({
             </div>
 
             <p className="w-full text-[11.5px] leading-[1.58] text-[#55555a] @lg:pr-2">
-              We are a creative agency obsessed with clarity, modern expression,
-              clean and aesthetics. Our philosophy is design should feel
-              effortless.
+              We are a design studio driven by precision, fresh thinking, pure
+              and restraint. Our belief is great work should feel natural.
             </p>
 
             <a
@@ -1172,7 +1174,7 @@ function ArtoraLandingPreview({
                 className="size-3 text-primary transition-transform duration-200 group-hover:translate-x-0.5"
                 strokeWidth={1.8}
               />
-              <span>SEE MORE</span>
+              <span>VIEW ALL</span>
             </a>
           </div>
 
@@ -1183,7 +1185,7 @@ function ArtoraLandingPreview({
               <div className="hidden shrink-0 flex-col items-center gap-2 pt-0.5 @lg:absolute @lg:top-0 @lg:-left-7 @lg:flex">
                 <VerticalBarcode />
                 <span className="[writing-mode:vertical-rl] rotate-180 font-mono text-[8px] tracking-[0.08em] text-[#111113]/65">
-                  20-25°
+                  24-26°
                 </span>
               </div>
 
@@ -1218,15 +1220,16 @@ function ArtoraLandingPreview({
         id="artora-services"
         className="relative z-10 bg-white pt-6 text-[#111113] @md:pt-10 @4xl:pt-12"
       >
-        <div className="mx-auto w-full max-w-[1440px] px-4 @md:px-8">
+        <div className="px-4 @md:px-8">
+          <div className="mx-auto w-full max-w-[1440px] bg-red-500/25">
           {/* Top Header Row */}
           <div className="flex flex-col justify-between gap-4 @md:flex-row @md:items-start">
             <span className="text-[9px] font-medium tracking-[0.06em] text-[#111113]/75 uppercase @sm:text-[10px]">
-              [02]&nbsp;&nbsp;OUR SERVICES
+              [02]&nbsp;&nbsp;CAPABILITIES
             </span>
             <p className="max-w-[300px] text-[11px] leading-[1.48] text-[#55555a] @md:text-right @sm:text-[11.5px]">
-              We craft brand identities and digital experiences with precision,
-              blending creativity and minimalism.
+              We build visual systems and modern interfaces with intent, uniting
+              strategy and simplicity.
             </p>
           </div>
 
@@ -1333,6 +1336,7 @@ function ArtoraLandingPreview({
               </AnimatePresence>
             </div>
           </div>
+          </div>
         </div>
 
         {/* Soft Bottom Mist Fade */}
@@ -1361,21 +1365,22 @@ function ArtoraLandingPreview({
           }}
         />
 
-        <div className="relative z-10 mx-auto w-full max-w-[1440px] px-4 pt-8 pb-14 @md:px-8 @md:pt-12 @md:pb-20 @4xl:pt-14 @4xl:pb-24">
-          {/* Row 1: [03] BEST PORTFOLIO (Left) & 20-25° + Barcode (Right) */}
+        <div className="relative z-10 px-4 @md:px-8">
+          <div className="mx-auto w-full max-w-[1440px] bg-red-500/25 pt-8 pb-14 @md:pt-12 @md:pb-20 @4xl:pt-14 @4xl:pb-24">
+          {/* Row 1: [03] CURATED ARCHIVE (Left) & 24-26° + Barcode (Right) */}
           <div className="flex items-center justify-between">
             <span className="text-[9px] font-medium tracking-[0.06em] text-white/85 uppercase @sm:text-[10px]">
-              [03]&nbsp;&nbsp;BEST PORTFOLIO
+              [03]&nbsp;&nbsp;CURATED ARCHIVE
             </span>
             <div className="flex items-center gap-2 @4xl:gap-2.5">
               <span className="font-mono text-[8px] tracking-[0.08em] text-white/80">
-                20-25°
+                24-26°
               </span>
               <HorizontalBarcode />
             </div>
           </div>
 
-          {/* Row 2: Headline + Statement & SEE MORE */}
+          {/* Row 2: Headline + Statement & VIEW ALL */}
           <div className="mt-5 grid grid-cols-1 gap-5 @md:mt-6 @md:grid-cols-12 @md:items-start @md:gap-6">
             <div className="@md:col-span-6 @md:col-start-1">
               <h2
@@ -1384,17 +1389,17 @@ function ArtoraLandingPreview({
                   plusJakartaSans.className,
                 )}
               >
-                Our Work Doesn&apos;t Fade
+                Great Craft Never Ages
                 <br />
-                It Stays With You.
+                It Grows With You.
               </h2>
             </div>
 
             <div className="@md:col-span-4 @md:col-start-8 @md:pt-1">
               <div className="max-w-[260px] @md:max-w-[220px]">
                 <p className="text-[11px] leading-[1.52] text-white/65 @md:text-[9.5px] @3xl:text-[10px] @4xl:text-[11px]">
-                  Every project is more than visuals, it&apos;s a story shaped
-                  into form.
+                  Each engagement goes beyond pixels, it&apos;s an idea brought
+                  to life.
                 </p>
                 <a
                   href="#artora-hero"
@@ -1404,7 +1409,7 @@ function ArtoraLandingPreview({
                     className="size-3 text-primary transition-transform duration-200 group-hover:translate-x-0.5"
                     strokeWidth={1.8}
                   />
-                  <span>SEE MORE</span>
+                  <span>VIEW ALL</span>
                 </a>
               </div>
             </div>
@@ -1445,6 +1450,7 @@ function ArtoraLandingPreview({
               />
             </div>
           </div>
+          </div>
         </div>
 
         {/* Bottom Dark-to-White Mist Fade */}
@@ -1463,12 +1469,13 @@ function ArtoraLandingPreview({
         id="artora-testimonials"
         className="relative z-10 bg-white text-[#111113]"
       >
-        <div className="mx-auto w-full max-w-[1440px] px-4 pt-4 pb-12 @md:px-8 @md:pt-6 @md:pb-16 @4xl:pb-20">
+        <div className="px-4 @md:px-8">
+          <div className="mx-auto w-full max-w-[1440px] bg-red-500/25 pt-4 pb-12 @md:pt-6 @md:pb-16 @4xl:pb-20">
           <div className="grid grid-cols-1 gap-8 @lg:grid-cols-12 @lg:items-start @lg:gap-6">
             {/* Left Column: [04] Label + Portrait Card */}
             <div className="flex flex-col gap-6 @lg:col-span-4 @lg:gap-12">
               <span className="text-[9px] font-medium tracking-[0.06em] text-[#111113]/75 uppercase @sm:text-[10px]">
-                [04]&nbsp;&nbsp;WHAT CLIENTS SAY
+                [04]&nbsp;&nbsp;CLIENT VOICES
               </span>
 
               <div className="w-full max-w-[175px] @sm:max-w-[190px] @lg:ml-[24%]">
@@ -1505,7 +1512,7 @@ function ArtoraLandingPreview({
                 </div>
 
                 <div className="mt-2 flex items-center justify-between text-[8.5px] font-medium tracking-[0.06em] text-[#111113]/65 uppercase">
-                  <span>HAPPY CUSTOMER</span>
+                  <span>VERIFIED PARTNER</span>
                   <span>{currentTestimonial.year}</span>
                 </div>
               </div>
@@ -1569,9 +1576,9 @@ function ArtoraLandingPreview({
                         </span>
                       </div>
                       <p className="text-[10px] leading-[1.45] text-[#6e6e73]">
-                        They joined not just for design,
+                        They stayed not just for visuals,
                         <br />
-                        We&apos;re ready when you are.
+                        We&apos;re here whenever you&apos;re set.
                       </p>
                     </div>
 
@@ -1588,20 +1595,19 @@ function ArtoraLandingPreview({
               </AnimatePresence>
             </div>
           </div>
+          </div>
         </div>
 
         {/* Hairline Divider */}
         <div className="border-t border-[#111113]/10" />
 
         {/* Agency Milestones Section */}
-        <div
-          id="artora-milestones"
-          className="mx-auto w-full max-w-[1440px] px-4 py-10 @md:px-8 @md:py-12 @4xl:py-14"
-        >
+        <div id="artora-milestones" className="px-4 @md:px-8">
+          <div className="mx-auto w-full max-w-[1440px] bg-red-500/25 py-10 @md:py-12 @4xl:py-14">
           <div className="grid grid-cols-1 gap-8 @lg:grid-cols-12 @lg:items-start @lg:gap-6">
             <div className="@lg:col-span-4">
               <span className="text-[9px] font-medium tracking-[0.06em] text-[#111113]/75 uppercase @sm:text-[10px]">
-                [05]&nbsp;&nbsp;AGENCY MILESTONES
+                [05]&nbsp;&nbsp;STUDIO METRICS
               </span>
             </div>
 
@@ -1630,13 +1636,12 @@ function ArtoraLandingPreview({
               ))}
             </div>
           </div>
+          </div>
         </div>
 
         {/* Pricing Plan Section */}
-        <div
-          id="artora-pricing"
-          className="mx-auto w-full max-w-[1440px] px-4 pt-10 pb-16 @md:px-8 @md:pt-14 @md:pb-20 @4xl:pt-16 @4xl:pb-24"
-        >
+        <div id="artora-pricing" className="px-4 @md:px-8">
+          <div className="mx-auto w-full max-w-[1440px] bg-red-500/25 pt-10 pb-16 @md:pt-14 @md:pb-20 @4xl:pt-16 @4xl:pb-24">
           {/* Upper Header Grid */}
           <div
             ref={pricingHeaderRef}
@@ -1645,7 +1650,7 @@ function ArtoraLandingPreview({
             {/* Left Column: [06] PRICING PLAN + Avatar Proof */}
             <div className="flex flex-col justify-between gap-6 @lg:col-span-4 @lg:gap-12">
               <span className="text-[9px] font-medium tracking-[0.06em] text-[#111113]/75 uppercase @sm:text-[10px]">
-                [06]&nbsp;&nbsp;PRICING PLAN
+                [06]&nbsp;&nbsp;ENGAGEMENT TIERS
               </span>
 
               <motion.div
@@ -1687,9 +1692,9 @@ function ArtoraLandingPreview({
                   </div>
                 </div>
                 <p className="mt-2.5 text-[10.5px] leading-[1.5] text-[#6e6e73]">
-                  Trusted by teams worldwide
+                  Backed by founders globally
                   <br />
-                  your story deserves to be next.
+                  your brand deserves to shine.
                 </p>
               </motion.div>
             </div>
@@ -1702,7 +1707,7 @@ function ArtoraLandingPreview({
                   plusJakartaSans.className,
                 )}
               >
-                <span className="block">Design, Scaled to Your Needs,</span>
+                <span className="block">Craft, Tailored to Your Pace,</span>
                 <span className="block overflow-hidden">
                   <motion.span
                     className="block"
@@ -1719,7 +1724,7 @@ function ArtoraLandingPreview({
                       ease: [0.22, 1, 0.36, 1],
                     }}
                   >
-                    Instantly Ready When You Are.
+                    Always Ready When You Need.
                   </motion.span>
                 </span>
               </h2>
@@ -1741,7 +1746,7 @@ function ArtoraLandingPreview({
                 className="w-fit origin-center"
               >
                 <p className="mt-3 text-[11px] text-[#6e6e73] @sm:text-[12px]">
-                  Choose a one-time project or an ongoing subscription.
+                  Select a single-scope sprint or a monthly partnership.
                 </p>
 
                 {/* Monthly / Yearly Toggle */}
@@ -1795,7 +1800,7 @@ function ArtoraLandingPreview({
                         : "font-medium text-[#6e6e73] hover:text-[#111113]",
                     )}
                   >
-                    Yearly
+                    Annual
                   </button>
 
                   <span className="inline-flex items-center gap-1 rounded-full bg-primary/12 px-2.5 py-1 text-[9.5px] font-medium text-primary">
@@ -2000,6 +2005,7 @@ function ArtoraLandingPreview({
               );
             })}
           </div>
+          </div>
         </div>
       </section>
 
@@ -2030,7 +2036,8 @@ function ArtoraLandingPreview({
           }}
         />
 
-        <div className="relative z-10 mx-auto w-full max-w-[1440px] px-4 pt-6 pb-8 @md:px-8 @md:pt-8 @md:pb-10">
+        <div className="relative z-10 px-4 @md:px-8">
+          <div className="mx-auto w-full max-w-[1440px] bg-red-500/25 pt-6 pb-8 @md:pt-8 @md:pb-10">
           {/* Upper Footer: 3 Navigation Columns + Vision Email CTA */}
           <div className="grid grid-cols-1 gap-10 @lg:grid-cols-12 @lg:items-start @lg:gap-8">
             {/* Left 3 Columns */}
@@ -2089,10 +2096,10 @@ function ArtoraLandingPreview({
                 transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
                 className="text-[9px] font-medium tracking-[0.06em] text-white/55 uppercase @sm:text-[10px]"
               >
-                LET&apos;S BRING YOUR VISION TO LIFE
+                LET&apos;S SHAPE YOUR NEXT LAUNCH
               </motion.p>
               <motion.a
-                href="mailto:hello@artorastudio.com"
+                href="mailto:contact@artorastudio.co"
                 onClick={(e) => {
                   e.preventDefault();
                   setContactOpen(true);
@@ -2113,7 +2120,7 @@ function ArtoraLandingPreview({
                   plusJakartaSans.className,
                 )}
               >
-                <span>hello@artorastudio.com</span>
+                <span>contact@artorastudio.co</span>
                 <motion.span
                   aria-hidden="true"
                   initial={prefersReducedMotion ? { scaleX: 1 } : { scaleX: 0 }}
@@ -2140,14 +2147,15 @@ function ArtoraLandingPreview({
           {/* Mid-Footer Meta Row */}
           <div className="mt-14 flex items-center justify-between @md:mt-20">
             <span className="font-mono text-[9px] text-white/55">
-              {"// Creating Clarity Through Design."}
+              {"// Shaping Ideas Into Enduring Form."}
             </span>
             <div className="flex items-center gap-2.5">
               <span className="font-mono text-[8px] tracking-[0.08em] text-white/60">
-                20-25°
+                24-26°
               </span>
               <HorizontalBarcode />
             </div>
+          </div>
           </div>
         </div>
 
@@ -2155,10 +2163,8 @@ function ArtoraLandingPreview({
         <div className="relative z-10 border-t border-white/10" />
 
         {/* Lower Footer Brand, Address, Hours, Scroll-Up & Copyright */}
-        <div
-          ref={footerBottomRef}
-          className="relative z-10 mx-auto w-full max-w-[1440px] px-4 pt-8 pb-6 @md:px-8 @md:pt-10 @md:pb-8"
-        >
+        <div ref={footerBottomRef} className="relative z-10 px-4 @md:px-8">
+          <div className="mx-auto w-full max-w-[1440px] bg-red-500/25 pt-8 pb-6 @md:pt-10 @md:pb-8">
           <motion.div
             initial={prefersReducedMotion ? false : { y: 64, opacity: 0 }}
             animate={
@@ -2187,16 +2193,16 @@ function ArtoraLandingPreview({
 
             {/* Address */}
             <div className="text-[9.5px] leading-[1.6] tracking-[0.04em] text-white/70 uppercase @lg:col-span-3">
-              4575 MAISON NEWTON AVE.
+              812 MERCER STREET SUITE 4B
               <br />
-              MANCHESTER, 30150
+              AUSTIN, 78701
             </div>
 
             {/* Working Hours */}
             <div className="text-[9.5px] leading-[1.6] tracking-[0.04em] text-white/70 uppercase @lg:col-span-3">
               MONDAY - FRIDAY
               <br />
-              09.00 AM – 17.00 PM
+              09.00 AM – 18.00 PM
             </div>
 
             {/* Scroll To Top Button */}
@@ -2226,22 +2232,23 @@ function ArtoraLandingPreview({
             }}
             className="mt-10 flex flex-wrap items-center justify-between gap-3 text-[9.5px] text-white/55"
           >
-            <span>© 2025 artorastudio, All rights reserved</span>
+            <span>© 2026 artorastudio, All rights reserved</span>
             <div className="flex items-center gap-6">
               <a
                 href="#artora-footer"
                 className="transition-colors hover:text-white"
               >
-                Terms &amp; Condition
+                Terms of Service
               </a>
               <a
                 href="#artora-footer"
                 className="transition-colors hover:text-white"
               >
-                Privacy Policy
+                Privacy Notice
               </a>
             </div>
           </motion.div>
+          </div>
         </div>
       </footer>
 
@@ -2281,9 +2288,9 @@ function ArtoraLandingPreview({
                 minimalist systems with bold creative direction.
               </p>
               <div className="mt-5 flex items-center justify-between border border-white/10 bg-white/[0.03] px-3 py-2.5 text-[12px] text-white/85">
-                <span>hello@artora.studio</span>
+                <span>contact@artorastudio.co</span>
                 <span className="font-mono text-[10px] text-primary uppercase">
-                  ©2025
+                  ©2026
                 </span>
               </div>
             </motion.div>
