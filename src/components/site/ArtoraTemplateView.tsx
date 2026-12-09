@@ -15,7 +15,6 @@ import {
   ArrowUpRight,
   Check,
   CornerDownRight,
-  Globe,
   Menu,
   Star,
   Tag,
@@ -219,7 +218,7 @@ const ARTORA_SERVICES = [
   {
     id: "branding",
     index: "01",
-    title: "Brand Architecture",
+    title: "Identity Systems",
     description:
       "We shape marks, type systems, and style manuals that outlive hype—they're made to endure. every detail is tuned to express your company's core character across every medium.",
     tags: ["Identity Craft", "Mark Systems", "Style Manuals"],
@@ -237,7 +236,7 @@ const ARTORA_SERVICES = [
   {
     id: "uiux",
     index: "02",
-    title: "Product Design",
+    title: "Interface Craft",
     description:
       "Responsive layouts and component kits built for speed and usability. We remove complexity so every user journey feels seamless and intentional.",
     tags: ["UI Systems", "App Interfaces", "Wireframing"],
@@ -255,7 +254,7 @@ const ARTORA_SERVICES = [
   {
     id: "direction",
     index: "03",
-    title: "Visual Direction",
+    title: "Art & Direction",
     description:
       "Unified creative vision across launches, studio photography, and kinetic language—crafting memorable brand atmospheres for growing teams.",
     tags: ["Visual Lead", "Launch Assets", "Brand Narrative"],
@@ -273,7 +272,7 @@ const ARTORA_SERVICES = [
   {
     id: "development",
     index: "04",
-    title: "Engineering",
+    title: "Web Engineering",
     description:
       "High-speed frontend builds with fluid motion, layout accuracy, and instant static/edge delivery powered by modern React and Next.js.",
     tags: ["React & Next", "Fluid Motion", "Speed Audit"],
@@ -735,7 +734,7 @@ function ArtoraLandingPreview({
 
       {/* Header */}
       <header className="relative z-30 border-b border-white/10 px-4 @md:px-8">
-        <div className="mx-auto flex h-12 w-full max-w-[1440px] items-center justify-between @md:h-14">
+        <div className="mx-auto flex h-12 w-full max-w-[1440px] items-center justify-between px-[5px] @md:h-14">
           {/* Left: Hamburger */}
           <button
             type="button"
@@ -795,7 +794,7 @@ function ArtoraLandingPreview({
               transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
               className="overflow-hidden border-t border-white/10 bg-[#08080a]/95 px-4 backdrop-blur-md @md:px-8"
             >
-              <div className="mx-auto grid w-full max-w-[1440px] grid-cols-1 gap-2.5 py-3.5 @xs:grid-cols-2 @md:grid-cols-4 @md:gap-3 @md:py-4">
+              <div className="mx-auto grid w-full max-w-[1440px] grid-cols-1 gap-2.5 px-[5px] py-3.5 @xs:grid-cols-2 @md:grid-cols-4 @md:gap-3 @md:py-4">
                 {ARTORA_MENU_LINKS.map((item) => (
                   <a
                     key={item.label}
@@ -819,7 +818,7 @@ function ArtoraLandingPreview({
       <section id="artora-hero" className="relative z-10">
         {/* Upper Hero Grid */}
         <div className="px-4 @md:px-8">
-          <div className="mx-auto w-full max-w-[1440px] pt-6 pb-5 @md:pt-9 @md:pb-7 @2xl:pt-12 @2xl:pb-8">
+          <div className="mx-auto w-full max-w-[1440px] px-[5px] pt-6 pb-5 @md:pt-9 @md:pb-7 @2xl:pt-12 @2xl:pb-8">
           <div className="grid grid-cols-1 gap-6 @lg:grid-cols-12 @lg:gap-6 @2xl:gap-10">
             {/* Left Column: Monochrome Studio Thumbnail + Metadata */}
             <motion.div
@@ -927,7 +926,7 @@ function ArtoraLandingPreview({
 
         {/* Lower Hero Grid: Philosophy + 3-Card Showcase */}
         <div id="artora-showcase" className="px-4 @md:px-8">
-          <div className="mx-auto w-full max-w-[1440px] pt-5 pb-6 @md:pt-7 @md:pb-9 @2xl:pt-8 @2xl:pb-12">
+          <div className="mx-auto w-full max-w-[1440px] px-[5px] pt-5 pb-6 @md:pt-7 @md:pb-9 @2xl:pt-8 @2xl:pb-12">
           <div className="grid grid-cols-1 gap-6 @lg:grid-cols-12 @lg:items-end @lg:gap-6 @2xl:gap-10">
             {/* Left Column: Globe Icon + Editorial Statement */}
             <motion.div
@@ -935,15 +934,83 @@ function ArtoraLandingPreview({
               initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.18 }}
-              className="flex h-full flex-col justify-between gap-5 @lg:col-span-3 @lg:gap-10"
+              className="flex flex-col gap-[10px] @lg:col-span-3 @lg:self-start"
             >
               <div>
-                <div className="flex size-8 items-center justify-center rounded-full border border-white/15 bg-white/[0.02] text-white/75 @md:size-9">
-                  <Globe className="size-3.5 @md:size-4" strokeWidth={1.4} />
+                <div className="flex size-8 items-center justify-center rounded-full border border-white/20 bg-white/[0.02] text-white/85 @md:size-9">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="12" r="10" opacity={0.28} />
+                    <path
+                      d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"
+                      opacity={0.28}
+                    />
+                    <path d="M2 12h20" opacity={0.28} />
+                    {!prefersReducedMotion && (
+                      <>
+                        <motion.circle
+                          cx="12"
+                          cy="12"
+                          r="10"
+                          initial={{ pathLength: 0, opacity: 0.4 }}
+                          animate={{
+                            pathLength: [0, 1, 0],
+                            opacity: [0.4, 1, 0.25],
+                          }}
+                          transition={{
+                            duration: 2.4,
+                            repeat: Infinity,
+                            repeatDelay: 0.35,
+                            ease: "easeInOut",
+                          }}
+                        />
+                        <motion.path
+                          d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"
+                          initial={{ pathLength: 0, opacity: 0.4 }}
+                          animate={{
+                            pathLength: [0, 1, 0],
+                            opacity: [0.4, 1, 0.25],
+                          }}
+                          transition={{
+                            duration: 2.4,
+                            delay: 0.25,
+                            repeat: Infinity,
+                            repeatDelay: 0.35,
+                            ease: "easeInOut",
+                          }}
+                        />
+                        <motion.path
+                          d="M2 12h20"
+                          initial={{ pathLength: 0, opacity: 0.4 }}
+                          animate={{
+                            pathLength: [0, 1, 0],
+                            opacity: [0.4, 1, 0.25],
+                          }}
+                          transition={{
+                            duration: 2.4,
+                            delay: 0.45,
+                            repeat: Infinity,
+                            repeatDelay: 0.35,
+                            ease: "easeInOut",
+                          }}
+                        />
+                      </>
+                    )}
+                  </svg>
                 </div>
               </div>
 
-              <p className="max-w-md text-[12px] leading-[1.58] text-white/60 @lg:max-w-[235px]">
+              <p className="max-w-md text-[12px] leading-[1.58] text-white/85 @lg:max-w-[235px]">
                 We shape more than visuals. We clear out the clutter, keeping only
                 what endures iconic craft, and stories that live.
               </p>
@@ -1011,7 +1078,7 @@ function ArtoraLandingPreview({
 
         {/* Sub-Hero Meta Row */}
         <div className="px-4 @md:px-8">
-          <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between pb-2.5 text-[9px] font-medium tracking-[0.06em] text-white/50 uppercase">
+          <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between px-[5px] pb-2.5 text-[9px] font-medium tracking-[0.06em] text-white/50 uppercase">
             <span>200+ TEAMS RELY ON US</span>
             <a
               href="#artora-brands"
@@ -1084,7 +1151,7 @@ function ArtoraLandingPreview({
           className="pointer-events-none relative h-10 w-full @md:h-12 @4xl:h-14"
         >
           <div className="h-full w-full px-4 @md:px-8">
-            <div className="mx-auto h-full w-full max-w-[1440px] border-x border-[#808084]/[0.14]" />
+            <div className="mx-auto h-full w-full max-w-[1440px] border-x border-[#808084]/[0.04]" />
           </div>
         </div>
       </section>
@@ -1094,7 +1161,7 @@ function ArtoraLandingPreview({
         id="artora-story"
         className="relative z-10 bg-white px-4 text-[#111113] @md:px-8"
       >
-        <div className="mx-auto w-full max-w-[1440px] border-x border-[#808084]/[0.14] pt-2 pb-12 @md:pt-3 @md:pb-16 @4xl:pt-4 @4xl:pb-20">
+        <div className="mx-auto w-full max-w-[1440px] border-x border-[#808084]/[0.04] px-[5px] pt-2 pb-12 @md:pt-3 @md:pb-16 @4xl:pt-4 @4xl:pb-20">
         {/* Upper Row: [01] Label + Prev Arrow | Hanging-Indent Two-Tone Statement + Next Arrow */}
         <div className="grid grid-cols-1 gap-4 @lg:grid-cols-12 @lg:gap-6 @2xl:gap-10">
           {/* Left Meta Column */}
@@ -1222,10 +1289,10 @@ function ArtoraLandingPreview({
       {/* Our Services Section */}
       <section
         id="artora-services"
-        className="relative z-10 bg-white text-[#111113]"
+        className="relative bg-white text-[#111113]"
       >
-        <div className="px-4 @md:px-8">
-          <div className="mx-auto w-full max-w-[1440px] border-x border-[#808084]/[0.14] pt-6 pb-10 @md:pt-10 @md:pb-14 @4xl:pt-12">
+        <div className="relative z-30 px-4 @md:px-8">
+          <div className="mx-auto w-full max-w-[1440px] border-x border-[#808084]/[0.04] px-[5px] pt-6 pb-10 @md:pt-10 @md:pb-14 @4xl:pt-12">
           {/* Top Header Row */}
           <div className="flex flex-col justify-between gap-4 @md:flex-row @md:items-start">
             <span className="text-[9px] font-medium tracking-[0.06em] text-[#111113]/75 uppercase @sm:text-[10px]">
@@ -1238,9 +1305,9 @@ function ArtoraLandingPreview({
           </div>
 
           {/* Main 2-Column Services Layout */}
-          <div className="mt-8 grid grid-cols-1 gap-8 @lg:mt-10 @lg:grid-cols-12 @lg:items-start @lg:gap-8 @2xl:gap-12">
+          <div className="mt-10 grid grid-cols-1 gap-8 @lg:mt-12 @lg:grid-cols-12 @lg:items-start @lg:gap-8">
             {/* Left Column: 4 Interactive Service Rows */}
-            <div className="divide-y divide-[#111113]/10 border-b border-[#111113]/10 @lg:col-span-5 @xl:col-span-6">
+            <div className="divide-y divide-[#808084]/[0.08] border-b border-[#808084]/[0.08] @lg:col-span-5">
               {ARTORA_SERVICES.map((service, idx) => {
                 const isActive = idx === activeServiceIdx;
                 return (
@@ -1249,11 +1316,11 @@ function ArtoraLandingPreview({
                     type="button"
                     onClick={() => setActiveServiceIdx(idx)}
                     onMouseEnter={() => setActiveServiceIdx(idx)}
-                    className="group flex w-full cursor-pointer items-center gap-3 py-4 text-left transition-colors @md:gap-4 @md:py-5"
+                    className="group flex w-full cursor-pointer items-center gap-4 py-5 text-left transition-colors @md:gap-6 @md:py-7 @lg:py-8"
                   >
                     <CornerDownRight
                       className={cn(
-                        "size-3.5 shrink-0 transition-all duration-200",
+                        "size-4 shrink-0 transition-all duration-200",
                         isActive
                           ? "translate-x-0.5 text-primary"
                           : "text-[#111113]/35 group-hover:text-[#111113]/65",
@@ -1262,7 +1329,7 @@ function ArtoraLandingPreview({
                     />
                     <span
                       className={cn(
-                        "text-[1.35rem] font-medium tracking-[-0.035em] leading-[1.1] transition-colors duration-200 @sm:text-[1.6rem] @lg:text-[clamp(1.35rem,2.5cqi,2.3rem)]",
+                        "text-[1.65rem] font-medium tracking-[-0.04em] leading-[1.08] transition-colors duration-200 @sm:text-[2rem] @lg:text-[clamp(1.75rem,3.1cqi,3rem)]",
                         plusJakartaSans.className,
                         isActive
                           ? "text-[#111113]"
@@ -1272,7 +1339,7 @@ function ArtoraLandingPreview({
                       {service.title}
                       <sup
                         className={cn(
-                          "ml-1.5 font-mono text-[9px] font-medium tracking-[0.04em] transition-colors duration-200",
+                          "ml-2 font-mono text-[10px] font-medium tracking-[0.04em] transition-colors duration-200 @md:text-[11px]",
                           isActive
                             ? "text-primary"
                             : "text-[#8a8a90] group-hover:text-[#111113]/60",
@@ -1287,7 +1354,7 @@ function ArtoraLandingPreview({
             </div>
 
             {/* Right Column: Dual Square Preview Images + Description + Tags */}
-            <div className="@lg:col-span-7 @xl:col-span-6">
+            <div className="@lg:col-span-6 @lg:col-start-7 @lg:pt-8">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={currentService.id}
@@ -1297,7 +1364,7 @@ function ArtoraLandingPreview({
                   transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
                 >
                   {/* 2 Side-by-Side Square Images */}
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-2 gap-3.5 @md:gap-4">
                     {currentService.images.map((img, i) => (
                       <div
                         key={i}
@@ -1313,16 +1380,16 @@ function ArtoraLandingPreview({
                   </div>
 
                   {/* Description */}
-                  <p className="mt-4 text-[11px] leading-[1.58] text-[#55555a] @sm:text-[11.5px]">
+                  <p className="mt-5 max-w-[540px] text-[11.5px] leading-[1.6] text-[#55555a] @sm:text-[12px]">
                     {currentService.description}
                   </p>
 
-                  {/* Pill Tags + Action Arrow */}
+                  {/* Pill Tags + Action Arrow (Liquid Glass) */}
                   <div className="mt-4 flex flex-wrap items-center gap-2">
                     {currentService.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-full bg-[#f4f4f6] px-3 py-1.5 text-[10px] font-medium text-[#55555a]"
+                        className="rounded-full border border-[#111113]/[0.03] bg-[#F7F7F8]/80 px-3.5 py-1.5 text-[10.5px] font-medium text-[#111113] backdrop-blur-md"
                       >
                         {tag}
                       </span>
@@ -1331,7 +1398,7 @@ function ArtoraLandingPreview({
                       type="button"
                       onClick={() => setContactOpen(true)}
                       aria-label={`Inquire about ${currentService.title}`}
-                      className="inline-flex size-7 cursor-pointer items-center justify-center rounded-full bg-[#f4f4f6] text-[#111113] transition-colors hover:bg-primary hover:text-white"
+                      className="inline-flex size-8 cursor-pointer items-center justify-center rounded-full border border-[#111113]/[0.03] bg-[#F7F7F8]/80 text-[#111113] backdrop-blur-md transition-all hover:border-primary hover:bg-primary hover:text-white"
                     >
                       <ArrowUpRight className="size-3.5" strokeWidth={1.7} />
                     </button>
@@ -1342,46 +1409,41 @@ function ArtoraLandingPreview({
           </div>
           </div>
         </div>
-
-        {/* Soft Bottom Mist Fade */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none relative h-14 w-full @md:h-16"
-          style={{
-            background:
-              "linear-gradient(180deg, #ffffff 0%, #f1f1f3 55%, #dcdce0 100%)",
-          }}
-        >
-          <div className="h-full w-full px-4 @md:px-8">
-            <div className="mx-auto h-full w-full max-w-[1440px] border-x border-[#808084]/[0.14]" />
-          </div>
-        </div>
       </section>
 
       {/* Selected Work Section (Dark Asymmetric Showcase) */}
       <section
         id="artora-work"
-        className="relative z-10 overflow-hidden bg-[#070708] text-white"
+        className="relative z-10 overflow-x-clip bg-[#070708] text-white"
       >
         {/* Continuous Container Left & Right Guide Borders */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-20 px-4 @md:px-8"
         >
-          <div className="mx-auto h-full w-full max-w-[1440px] border-x border-[#808084]/[0.14]" />
+          <div className="mx-auto h-full w-full max-w-[1440px] border-x border-[#808084]/[0.04]" />
         </div>
-        {/* Top Mist Gradient Overlay (wraps top header row just like reference) */}
+        {/* Top Background Image */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-44 @md:h-56"
-          style={{
-            background:
-              "linear-gradient(180deg, #dcdce0 0%, #8f8f96 22%, #2b2b30 52%, #070708 100%)",
-          }}
-        />
+          className="pointer-events-none absolute inset-x-0 -top-16 z-0 h-96 w-full overflow-hidden @md:-top-24 @md:h-[460px] @4xl:-top-32 @4xl:h-[540px]"
+        >
+          <img
+            src="https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796798580/1-1796798579675.jpg"
+            alt=""
+            className="h-full w-full object-cover object-top select-none"
+          />
+          <div
+            className="absolute inset-x-0 bottom-0 h-20"
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(7,7,8,0) 0%, #070708 100%)",
+            }}
+          />
+        </div>
 
         <div className="relative z-10 px-4 @md:px-8">
-          <div className="mx-auto w-full max-w-[1440px] pt-8 pb-14 @md:pt-12 @md:pb-20 @4xl:pt-14 @4xl:pb-24">
+          <div className="mx-auto w-full max-w-[1440px] px-[5px] pt-24 pb-[200px] @md:pt-32 @md:pb-[260px] @4xl:pt-40 @4xl:pb-[300px]">
           {/* Row 1: [03] CURATED ARCHIVE (Left) & 24-26° + Barcode (Right) */}
           <div className="flex items-center justify-between">
             <span className="text-[9px] font-medium tracking-[0.06em] text-white/85 uppercase @sm:text-[10px]">
@@ -1468,13 +1530,13 @@ function ArtoraLandingPreview({
           </div>
         </div>
 
-        {/* Bottom Dark-to-White Mist Fade */}
+        {/* Bottom Dark-to-White Mist Fade (starts high behind lower cards and melts into white) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none h-16 w-full @md:h-24"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[257px] w-full @md:h-[327px] @4xl:h-[377px]"
           style={{
             background:
-              "linear-gradient(180deg, #070708 0%, #2b2b2f 35%, #8d8d93 68%, #efeff1 92%, #ffffff 100%)",
+              "linear-gradient(180deg, rgba(7,7,8,0) 0%, #0e0e10 12%, #1c1c20 24%, #323237 36%, #525258 48%, #78787f 60%, #a3a3aa 72%, #cfcfd4 84%, #ededef 93%, #ffffff 100%)",
           }}
         />
       </section>
@@ -1482,10 +1544,10 @@ function ArtoraLandingPreview({
       {/* What Clients Say Section */}
       <section
         id="artora-testimonials"
-        className="relative z-10 bg-white text-[#111113]"
+        className="relative bg-white text-[#111113]"
       >
         <div className="px-4 @md:px-8">
-          <div className="mx-auto w-full max-w-[1440px] border-x border-[#808084]/[0.14] pt-4 pb-6 @md:pt-6 @md:pb-8 @4xl:pb-9">
+          <div className="mx-auto w-full max-w-[1440px] border-x border-[#808084]/[0.04] px-[5px] pt-2 pb-6 @md:pt-3 @md:pb-8 @4xl:pb-9">
           <div className="grid grid-cols-1 gap-8 @lg:grid-cols-12 @lg:items-start @lg:gap-6">
             {/* Left Column: [04] Label + Portrait Card */}
             <div className="flex flex-col gap-6 @lg:col-span-4 @lg:gap-12">
@@ -1625,11 +1687,11 @@ function ArtoraLandingPreview({
         </div>
 
         {/* Hairline Divider */}
-        <div className="border-t border-[#111113]/10" />
+        <div className="border-t border-[#808084]/[0.08]" />
 
         {/* Agency Milestones Section */}
         <div id="artora-milestones" className="px-4 @md:px-8">
-          <div className="mx-auto w-full max-w-[1440px] border-x border-[#808084]/[0.14] py-10 @md:py-12 @4xl:py-14">
+          <div className="mx-auto w-full max-w-[1440px] border-x border-[#808084]/[0.04] px-[5px] py-10 @md:py-12 @4xl:py-14">
           <div className="grid grid-cols-1 gap-8 @lg:grid-cols-12 @lg:items-start @lg:gap-6">
             <div className="@lg:col-span-4">
               <span className="text-[9px] font-medium tracking-[0.06em] text-[#111113]/75 uppercase @sm:text-[10px]">
@@ -1666,8 +1728,8 @@ function ArtoraLandingPreview({
         </div>
 
         {/* Pricing Plan Section */}
-        <div id="artora-pricing" className="px-4 @md:px-8">
-          <div className="mx-auto w-full max-w-[1440px] border-x border-[#808084]/[0.14] pt-10 pb-16 @md:pt-14 @md:pb-20 @4xl:pt-16 @4xl:pb-24">
+        <div id="artora-pricing" className="relative z-20 px-4 @md:px-8">
+          <div className="mx-auto w-full max-w-[1440px] border-x border-[#808084]/[0.04] px-[5px] pt-10 pb-[214px] @md:pt-14 @md:pb-[230px] @4xl:pt-16 @4xl:pb-[246px]">
           {/* Upper Header Grid */}
           <div
             ref={pricingHeaderRef}
@@ -1901,10 +1963,10 @@ function ArtoraLandingPreview({
                       <div className="flex items-center gap-2">
                         <span
                           className={cn(
-                            "rounded-full px-2.5 py-1 text-[9px] font-semibold tracking-[0.06em] uppercase",
+                            "rounded-full px-3 py-1 text-[9px] font-semibold tracking-[0.06em] uppercase",
                             isDark
                               ? "bg-white/10 text-white"
-                              : "bg-[#EBEBEB] text-[#111113]",
+                              : "bg-gradient-to-b from-white to-[#EBEBEB] text-[#111113] shadow-[0_2px_8px_rgba(17,17,19,0.06),inset_0_1px_1px_rgba(255,255,255,1),inset_0_-1px_2px_rgba(17,17,19,0.06)] backdrop-blur-md",
                           )}
                         >
                           {plan.badge}
@@ -2038,39 +2100,50 @@ function ArtoraLandingPreview({
       {/* Footer Section */}
       <footer
         id="artora-footer"
-        className="relative z-10 overflow-hidden bg-[#050506] text-white"
+        className="relative z-10 overflow-x-clip bg-white text-white"
       >
         {/* Continuous Container Left & Right Guide Borders */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-20 px-4 @md:px-8"
         >
-          <div className="mx-auto h-full w-full max-w-[1440px] border-x border-[#808084]/[0.14]" />
+          <div className="mx-auto h-full w-full max-w-[1440px] border-x border-[#808084]/[0.04]" />
         </div>
-        {/* Hero Background Image */}
+
+        {/* Black Footer Background (starts at top of Overview / Dribbble) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 overflow-hidden"
+          className="pointer-events-none absolute inset-x-0 top-[54px] bottom-0 z-0 bg-[#050506] @md:top-[63px]"
+        />
+
+        {/* Footer Background Image */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-[54px] bottom-0 z-[5] overflow-hidden border-t-2 border-red-500 @md:top-[63px]"
         >
           <img
-            src={ARTORA_IMAGES.heroBg}
+            src="https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796801076/2-1796801074637.jpg"
             alt=""
             className="h-full w-full object-cover object-right-bottom opacity-60"
           />
         </div>
 
-        {/* Top White-to-Obsidian Mist Transition */}
+        {/* Top Mist Transition Image (bottom edge shifted 15px up from Reviews bottom, extending upward) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none relative z-10 h-28 w-full @md:h-36"
-          style={{
-            background:
-              "linear-gradient(180deg, #ffffff 0%, #dcdce0 18%, #6d6d74 44%, rgba(20,20,23,0.75) 74%, transparent 100%)",
-          }}
-        />
+          className="pointer-events-none absolute inset-x-0 top-[177px] z-[5] @md:top-[193px]"
+        >
+          <div className="absolute inset-x-0 bottom-0 h-80 w-full overflow-hidden @md:h-[420px] @4xl:h-[500px]">
+            <img
+              src="https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796798580/1-1796798579675.jpg"
+              alt=""
+              className="h-full w-full object-cover object-top select-none"
+            />
+          </div>
+        </div>
 
-        <div className="relative z-10 px-4 @md:px-8">
-          <div className="mx-auto w-full max-w-[1440px] pt-6 pb-8 @md:pt-8 @md:pb-10">
+        <div className="relative z-30 px-4 @md:px-8">
+          <div className="mx-auto w-full max-w-[1440px] px-[5px] pt-6 pb-8 @md:pt-8 @md:pb-10">
           {/* Upper Footer: 3 Navigation Columns + Vision Email CTA */}
           <div className="grid grid-cols-1 gap-10 @lg:grid-cols-12 @lg:items-start @lg:gap-8">
             {/* Left 3 Columns */}
@@ -2080,7 +2153,7 @@ function ArtoraLandingPreview({
             >
               {ARTORA_FOOTER_COLUMNS.map((col, colIdx) => (
                 <div key={col.title}>
-                  <p className="text-[9px] font-medium tracking-[0.06em] text-white/45 uppercase @sm:text-[10px]">
+                  <p className="text-[9px] font-medium tracking-[0.06em] text-white/55 uppercase @sm:text-[10px]">
                     {col.title}
                   </p>
                   <ul className="mt-4 space-y-2.5 text-[13px] @md:text-[14px]">
@@ -2119,7 +2192,8 @@ function ArtoraLandingPreview({
               ref={footerCtaRef}
               className="@lg:col-span-6 @lg:flex @lg:flex-col @lg:items-end"
             >
-              <motion.p
+              <div className="flex flex-col items-start">
+                <motion.p
                 initial={prefersReducedMotion ? false : { x: 80, opacity: 0 }}
                 animate={
                   prefersReducedMotion || footerCtaInView
@@ -2174,6 +2248,7 @@ function ArtoraLandingPreview({
                   className="absolute right-0 bottom-0 left-0 h-[1px] origin-left bg-white/75 transition-colors group-hover:bg-primary"
                 />
               </motion.a>
+              </div>
             </div>
           </div>
 
@@ -2197,7 +2272,7 @@ function ArtoraLandingPreview({
 
         {/* Lower Footer Brand, Address, Hours, Scroll-Up & Copyright */}
         <div ref={footerBottomRef} className="relative z-10 px-4 @md:px-8">
-          <div className="mx-auto w-full max-w-[1440px] pt-8 pb-6 @md:pt-10 @md:pb-8">
+          <div className="mx-auto w-full max-w-[1440px] px-[5px] pt-8 pb-6 @md:pt-10 @md:pb-8">
           <motion.div
             initial={prefersReducedMotion ? false : { y: 64, opacity: 0 }}
             animate={
