@@ -6,220 +6,98 @@ import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 
 export const metadata = docsPageMetadata("verify-badge", {
   title: "Verify Badge",
-  description: "A highly customizable verified badge component similar to Twitter/X or premium verified markers, with built-in animation support."
+  description: "An animated verified badge: a scalloped seal with a self-drawing check, an optional label pill, four sizes and tones for people, businesses and official accounts."
 });
 
 # Shadcn Verify Badge
 
-A crisp SVG verified badge (`VerifyBadge`) with customizable colors, four sizes (`sm`, `md`, `lg`, `xl`), hover shine, and optional pulse animation.
-
-export const usageDefault = `import { VerifyBadge } from "@/components/custom/blocks/VerifyBadgeBlock";
-
-export default function ProfileName() {
-  return (
-    <div className="flex items-center gap-2">
-      <span className="font-semibold text-foreground text-[15px] tracking-tight">
-        AvaraSystem
-      </span>
-      <VerifyBadge size="md" animate />
-    </div>
-  );
-}`;
-
-export const usageSizes = `import { VerifyBadge } from "@/components/custom/blocks/VerifyBadgeBlock";
-
-export default function BadgeSizes() {
-  return (
-    <div className="flex items-center gap-8">
-      <VerifyBadge size="sm" />
-      <VerifyBadge size="md" />
-      <VerifyBadge size="lg" />
-      <VerifyBadge size="xl" />
-    </div>
-  );
-}`;
-
-export const usageStatic = `import { VerifyBadge } from "@/components/custom/blocks/VerifyBadgeBlock";
-
-export default function StaticBadge() {
-  return (
-    <div className="flex items-center gap-2">
-      <span className="font-semibold text-foreground text-[15px] tracking-tight">
-        AvaraSystem
-      </span>
-      <VerifyBadge size="md" animate={false} />
-    </div>
-  );
-}`;
-
-export const usageInline = `import { VerifyBadge } from "@/components/custom/blocks/VerifyBadgeBlock";
-
-// The badge is the only piece that ships with the component — everything
-// around it is ordinary markup, shown here so the card matches the preview.
-const accent = "var(--primary)";
-
-function BotAvatar({ className }: { className?: string }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <rect x="3" y="11" width="18" height="10" rx="2" />
-      <circle cx="12" cy="5" r="2" />
-      <path d="M12 7v4" />
-      <line x1="8" y1="16" x2="8" y2="16" />
-      <line x1="16" y1="16" x2="16" y2="16" />
-    </svg>
-  );
-}
-
-export default function NotificationCard() {
-  return (
-    <div className="w-full max-w-md bg-card text-card-foreground rounded-2xl border border-border p-4 sm:p-5 flex flex-col sm:flex-row items-start gap-3 sm:gap-4 transition-colors hover:bg-muted/50 min-w-0">
-      <div className="hidden sm:flex flex-shrink-0 mt-0.5">
-        <div
-          className="w-11 h-11 rounded-2xl flex items-center justify-center text-primary-foreground"
-          style={{ backgroundColor: accent }}
-        >
-          <BotAvatar className="w-5 h-5" />
-        </div>
-      </div>
-
-      <div className="flex flex-col w-full min-w-0">
-        <div className="flex items-center gap-2 flex-wrap min-w-0 w-full">
-          <div
-            className="sm:hidden w-7 h-7 rounded-lg flex items-center justify-center text-primary-foreground shrink-0"
-            style={{ backgroundColor: accent }}
-          >
-            <BotAvatar className="w-3.5 h-3.5" />
-          </div>
-          <span className="font-semibold text-foreground text-sm sm:text-[15px] tracking-tight truncate">
-            AvaraSystem
-          </span>
-          <VerifyBadge color={accent} size="md" animate />
-          <span
-            className="text-[9px] font-semibold px-1.5 py-0.5 rounded-[4px] uppercase tracking-wider border shrink-0"
-            style={{
-              backgroundColor: \`color-mix(in srgb, \${accent} 15%, transparent)\`,
-              borderColor: \`color-mix(in srgb, \${accent} 30%, transparent)\`,
-              color: accent,
-            }}
-          >
-            Bot
-          </span>
-          <span className="text-xs sm:text-[13px] text-muted-foreground font-medium shrink-0">
-            Today at 2:34 PM
-          </span>
-        </div>
-
-        <p className="mt-2 sm:mt-1 text-foreground/90 text-xs sm:text-[15px] leading-relaxed break-words">
-          Deployment{" "}
-          <span
-            className="font-semibold hover:underline cursor-pointer"
-            style={{ color: accent }}
-          >
-            #421
-          </span>{" "}
-          to <strong>production</strong> completed successfully.
-        </p>
-
-        <div className="mt-3 w-full rounded-xl border border-border bg-muted/60 p-3 sm:p-3.5 flex items-start gap-2.5 sm:gap-3 relative overflow-hidden min-w-0">
-          <div
-            className="absolute left-0 top-0 bottom-0 w-1"
-            style={{ backgroundColor: accent }}
-          />
-          <div className="flex flex-col gap-1 ml-1 min-w-0 flex-1">
-            <span className="font-semibold text-xs sm:text-[14px] text-foreground tracking-tight">
-              Build Passed 🚀
-            </span>
-            <span className="text-xs sm:text-[13px] text-muted-foreground leading-snug break-words">
-              All 142 tests passed in 12s. The latest preview is now live on
-              Vercel.
-            </span>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}`;
+An animated verified seal that sits beside a name, or grows into a labelled pill.
 
 <ExampleShowcase
   minHeight={260}
   headingLevel={2}
   name="verify-badge"
-  colorControl
   columns={1}
   installation={<Installation name="verify-badge" usage="below" />}
   examples={[
     {
-      title: "Verify Badge",
-      description: "A verified marker sitting beside a display name.",
+      title: "Profile header",
+      description: "The seal beside a display name, the way most social and creator profiles show it.",
+      ground: "stone",
       propNotes: [
         {
-          prop: "color",
-          effect:
-            "is the badge fill — any hex or CSS colour. Defaults to the theme primary.",
+          prop: "size",
+          value: '"md"',
+          effect: "is the default and suits a name in body or title text.",
         },
       ],
-      props: { showAll: "badge" },
-      usage: usageDefault,
+      props: { example: "profile" },
+      usage: extractCode("src/preview/demos/verify-badge-examples/profile.tsx"),
       code: extractCode("src/components/custom/blocks/VerifyBadgeBlock.tsx"),
     },
     {
       title: "Sizes",
+      ground: "stone",
       propNotes: [
         {
-          lead: "Use",
+          lead: "Match",
           prop: "size",
-          effect:
-            "to scale the badge and its icon together — `sm`, `md`, `lg` or `xl`.",
+          effect: "to the text it follows: `sm` for comments, `md` for rows, `lg` and `xl` for titles.",
         },
       ],
-      props: { showAll: "sizes" },
-      usage: usageSizes,
+      props: { example: "sizes" },
+      usage: extractCode("src/preview/demos/verify-badge-examples/sizes.tsx"),
     },
     {
-      title: "Static",
+      title: "Labelled pill",
+      description: "A marketplace list where each seller says what was verified.",
+      ground: "stone",
       propNotes: [
         {
-          lead: "Set",
-          prop: "animate",
-          value: '{false}',
-          effect:
-            "to drop the pulse for dense lists. It is off by default, so a row of badges stays calm unless you opt in.",
+          prop: "label",
+          effect: "turns the seal into a pill. `variant` picks `soft`, `well` or `solid`.",
         },
       ],
-      props: { showAll: "badge", animate: false },
-      usage: usageStatic,
+      props: { example: "labels" },
+      usage: extractCode("src/preview/demos/verify-badge-examples/labels.tsx"),
     },
     {
-      title: "In context",
+      title: "Verification tiers",
+      description: "One tone per kind of account, switched with the house pill tabs.",
+      ground: "stone",
       propNotes: [
         {
-          prop: "size",
-          value: '"sm"',
-          effect:
-            "is usually right inline with a name — the badge should not outweigh the text it verifies.",
+          prop: "tone",
+          effect: "is `primary`, `gold`, `emerald` or `slate`. Pass `color` for anything else.",
         },
       ],
-      props: {},
-      usage: usageInline,
+      props: { example: "tiers" },
+      usage: extractCode("src/preview/demos/verify-badge-examples/tiers.tsx"),
+    },
+    {
+      title: "Explained on hover",
+      description: "Comments where the badge opens a short reason in a Tooltip.",
+      ground: "stone",
+      propNotes: [
+        {
+          lead: "Wrap the badge in a",
+          prop: "TooltipTrigger",
+          effect: "so keyboard focus shows the same explanation.",
+        },
+      ],
+      props: { example: "comments" },
+      usage: extractCode("src/preview/demos/verify-badge-examples/comments.tsx"),
     },
   ]}
 />
 
 ## About Shadcn Verify Badge
 
-**What it is.** `VerifyBadge` is an inline SVG verification checkmark badge supporting custom `color` values, four sizes (`sm`, `md`, `lg`, `xl`), a subtle hover shine, and an optional `animate` pulse.
+**What it is.** `VerifyBadge` is an inline scalloped seal with a check that draws itself. Give it a `label` and it becomes a pill in one of three skins. `tone` or `color` sets the accent, and four sizes keep it level with the text beside it.
 
-**How it is built.** Built with resolution-independent inline SVGs and theme-aware defaults so badges stay sharp on any display and calm in dense lists (`animate` defaults to `false`).
+**How it is built.** One span, inline SVG and the Web Animations API, so it adds no animation library. The seal blurs in, the check draws, one soft halo spreads and fades, and the label follows. Hover and focus replay the check with a passing sheen. It is silent under `prefers-reduced-motion`, and `animate={false}` turns every effect off.
 
-**When to use it.** Use `VerifyBadge` beside user names, creator profiles, organization headers, and verified account rows.
+**When to use it.** Beside names in profiles, comments, directories and seller lists. Keep `sm` or `md` inline with text and use the labelled pill where the reason for trust needs words.
 
 ## For AI agents
 
@@ -236,7 +114,9 @@ export default function NotificationCard() {
 **Agent notes**
 
 - Named export: `import { VerifyBadge } from "@/components/custom/blocks/VerifyBadgeBlock"`
-- Pass `aria-label` or `title` for screen-reader accessibility; `animate` defaults to `false`
+- Icon-only badges announce "Verified" (`role="img"`); override with `aria-label`. With a `label` the text is the name
+- `animate` defaults to `true` and plays once on mount; set `false` for long lists
+- Ask the user which look they want: seal only, or a labelled pill (`soft`, `well`, `solid`)
 
 </AgentBrief>
 
@@ -245,83 +125,50 @@ export default function NotificationCard() {
 <div className="overflow-x-auto mb-8">
   <table>
     <thead>
-      <tr>
-        <th>Component</th>
-        <th>Prop</th>
-        <th>Type</th>
-        <th>Default</th>
-        <th>Description</th>
-      </tr>
+      <tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr>
     </thead>
     <tbody>
       <tr>
-        <td>
-          <code>VerifyBadge</code>
-        </td>
-        <td>
-          <code>color</code>
-        </td>
-        <td>
-          <code>string (hex/css color)</code>
-        </td>
-        <td>
-          <code>"var(--primary)"</code>
-        </td>
-        <td>
-          The theme color of the badge.
-        </td>
+        <td><code>color</code></td>
+        <td><code>string</code></td>
+        <td><code>undefined</code></td>
+        <td>Any CSS colour. Overrides `tone`.</td>
       </tr>
       <tr>
-        <td>
-          <code>VerifyBadge</code>
-        </td>
-        <td>
-          <code>size</code>
-        </td>
-        <td>
-          <code>"sm" | "md" | "lg" | "xl"</code>
-        </td>
-        <td>
-          <code>"md"</code>
-        </td>
-        <td>
-          The physical dimensions and icon size of the badge.
-        </td>
+        <td><code>tone</code></td>
+        <td><code>"primary" | "gold" | "emerald" | "slate"</code></td>
+        <td><code>"primary"</code></td>
+        <td>Accent for the kind of account.</td>
       </tr>
       <tr>
-        <td>
-          <code>VerifyBadge</code>
-        </td>
-        <td>
-          <code>animate</code>
-        </td>
-        <td>
-          <code>boolean</code>
-        </td>
-        <td>
-          <code>false</code>
-        </td>
-        <td>
-          If true, adds a continuous subtle pulse animation to the background.
-        </td>
+        <td><code>size</code></td>
+        <td><code>"sm" | "md" | "lg" | "xl"</code></td>
+        <td><code>"md"</code></td>
+        <td>Scales the seal and the pill text.</td>
       </tr>
       <tr>
-        <td>
-          <code>VerifyBadge</code>
-        </td>
-        <td>
-          <code>...props</code>
-        </td>
-        <td>
-          <code>HTMLAttributes&lt;HTMLDivElement&gt;</code>
-        </td>
-        <td>
-          <code>undefined</code>
-        </td>
-        <td>
-          Accepts all native HTML div attributes (e.g., <code>className</code>,{" "}
-          <code>id</code>) which are seamlessly forwarded to the root wrapper.
-        </td>
+        <td><code>variant</code></td>
+        <td><code>"soft" | "well" | "solid"</code></td>
+        <td><code>"soft"</code></td>
+        <td>Skin of the pill. Needs `label`.</td>
+      </tr>
+      <tr>
+        <td><code>label</code></td>
+        <td><code>ReactNode</code></td>
+        <td><code>undefined</code></td>
+        <td>Text beside the seal. Makes it a pill.</td>
+      </tr>
+      <tr>
+        <td><code>animate</code></td>
+        <td><code>boolean</code></td>
+        <td><code>true</code></td>
+        <td>Entrance on mount, and the replay on hover and focus.</td>
+      </tr>
+      <tr>
+        <td><code>...props</code></td>
+        <td><code>HTMLAttributes&lt;HTMLSpanElement&gt;</code></td>
+        <td><code>undefined</code></td>
+        <td>Forwarded to the root span (`className`, `aria-label`, `ref`).</td>
       </tr>
     </tbody>
   </table>
@@ -329,28 +176,33 @@ export default function NotificationCard() {
 
 ## Works with other components
 
-- Display beside names in <DocLink to="profile-card">Profile Card</DocLink>, <DocLink to="avatar-stack">Avatar Stack</DocLink>, and <DocLink to="table">Table</DocLink>.
+- Display beside names in <DocLink to="profile-card">Profile Card</DocLink>, <DocLink to="avatar-stack">Avatar Stack</DocLink> and <DocLink to="table">Table</DocLink>.
 - Pair with <DocLink to="tooltip">Tooltip</DocLink> to explain verification criteria on hover.
+- Switch account tiers with <DocLink to="vertical-tabs">Tabs</DocLink> (`variant="pill"`).
 
-## How do I add a verified checkmark badge next to a username?
+## How do I add a verified checkmark next to a username?
 
-Render `VerifyBadge` beside the name. It is an inline SVG checkmark with a hover shine, so it stays sharp at any size. It accepts native div attributes such as `className` and `id`, and it follows your primary colour unless you set `color`.
+Render `<VerifyBadge />` beside the name. It is an inline seal that follows your primary colour and announces "Verified" to screen readers.
 
-## Which size should I use next to usernames?
+## Which size should I use?
 
-Use `size="sm"` or `size="md"` inline with body text or display names so the badge complements rather than outweighs the label. Reserve `lg` and `xl` for profile headers. `"md"` is the default.
+Match the text: `sm` next to small text and comments, `md` (default) in rows and feeds, `lg` and `xl` in card and profile titles.
 
-## How do I change the colour of the verified badge?
+## How do I show a label like "Verified seller"?
 
-Pass any CSS colour to `color`, such as a hex value or a variable. The default is `var(--primary)`, so the badge follows your theme and restyles when theme presets change. There is no separate dark-mode prop to manage.
+Pass `label`. The seal becomes a pill, and `variant` chooses `soft` (tinted), `well` (the house grey) or `solid` (filled with the accent).
 
-## How do I make the badge pulse?
+## How do I mark different kinds of account?
 
-Set `animate` to `true`. It adds a continuous, subtle pulse to the badge background and is `false` by default. The hover shine is always on. Use the pulse sparingly, for example on one featured profile, so it keeps drawing the eye.
+Use `tone`: `primary`, `gold`, `emerald` or `slate`. `color` accepts any CSS colour and wins over `tone`.
+
+## How do I stop the animation?
+
+Set `animate={false}` to remove the entrance, hover replay and sheen. With `prefers-reduced-motion` they are skipped automatically.
 
 ## How do I explain what verified means?
 
-Pair `VerifyBadge` with <DocLink to="tooltip">Tooltip</DocLink> to show a short explanation on hover and focus. It also fits next to names in <DocLink to="profile-card">Profile Card</DocLink>, <DocLink to="avatar-stack">Avatar Stack</DocLink> and <DocLink to="table">Table</DocLink> rows.
+Wrap the badge in a <DocLink to="tooltip">Tooltip</DocLink> trigger, as in the last example. Focus and hover then open the same text.
 
 <DocsJsonLd slug="verify-badge" />
 <FaqJsonLd slug="verify-badge" />

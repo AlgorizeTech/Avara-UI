@@ -6,6 +6,7 @@ import React, {
   useCallback,
   useContext,
   useEffect,
+  useId,
   useLayoutEffect,
   useMemo,
   useRef,
@@ -16,123 +17,234 @@ import { createPortal } from "react-dom";
 /**
  * Positioning has to happen before the browser paints, or the tooltip shows up
  * at its placeholder coordinates for one frame and then jumps into place.
- * useLayoutEffect warns when it runs on the server, and TooltipContent renders
- * nothing until the trigger has committed, so falling back to useEffect there
- * costs nothing.
  */
 const useIsomorphicLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 // ==========================================
-// 1. CONTEXT
+// 1. TYPES, SKINS AND MOTION CONSTANTS
+// ==========================================
+type Side = "top" | "right" | "bottom" | "left";
+type Align = "start" | "center" | "end";
+
+/** The skin of the one tooltip structure. */
+export type TooltipVariant = "default" | "inverted";
+
+const SURFACES: Record<TooltipVariant, string> = {
+  default:
+    "bg-card text-foreground ring-1 ring-[#F7F7F6] dark:ring-border/60 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]",
+  inverted:
+    "bg-foreground text-background shadow-[0_1px_2px_rgba(0,0,0,0.08),0_12px_32px_-16px_rgba(0,0,0,0.35)]",
+};
+
+/** Icon badge, secondary text and key chips, per skin. */
+const PARTS: Record<TooltipVariant, { icon: string; muted: string; key: string }> = {
+  default: {
+    icon: "bg-[#F7F7F6] dark:bg-background/50 text-foreground",
+    muted: "text-muted-foreground",
+    key: "bg-[#F7F7F6] dark:bg-background/50 text-muted-foreground",
+  },
+  inverted: {
+    icon: "bg-background/15 text-background",
+    muted: "text-background/65",
+    key: "bg-background/15 text-background/80",
+  },
+};
+
+const OPPOSITE: Record<Side, Side> = { top: "bottom", bottom: "top", left: "right", right: "left" };
+/** Where an entrance starts, nudged toward the trigger it grows out of. */
+const FROM: Record<Side, [number, number]> = { top: [0, 6], bottom: [0, -6], left: [6, 0], right: [-6, 0] };
+const ORIGIN: Record<Side, string> = { top: "50% 100%", bottom: "50% 0%", left: "100% 50%", right: "0% 50%" };
+
+const SOFT = "cubic-bezier(0.22, 1, 0.36, 1)";
+const VIEWPORT_PAD = 8;
+const ARROW_INSET = 14;
+const TOUCH_HOLD_MS = 2200;
+
+// ==========================================
+// 2. GROUP (the provider): shared delay and the glide between tooltips
+// ==========================================
+interface GroupState {
+  /** When the last tooltip closed, so a neighbour opens at once and glides. */
+  closedAt: number;
+  /** Where that tooltip sat (viewport pixels), the glide's starting point. */
+  at: { left: number; top: number } | null;
+}
+
+interface GroupContextType {
+  delayDuration: number;
+  skipDelayDuration: number;
+  state: GroupState;
+}
+
+const defaultGroup: GroupContextType = {
+  delayDuration: 200,
+  skipDelayDuration: 300,
+  state: { closedAt: 0, at: null },
+};
+const GroupContext = createContext<GroupContextType>(defaultGroup);
+
+const now = () => (typeof performance !== "undefined" ? performance.now() : Date.now());
+const isWarm = (g: GroupContextType) => g.state.at !== null && now() - g.state.closedAt < g.skipDelayDuration;
+
+export interface TooltipProviderProps {
+  children: React.ReactNode;
+  /** How long a first hover waits before opening, in ms. */
+  delayDuration?: number;
+  /** After a tooltip closes, a neighbour opened within this window shows at once and glides over from it. */
+  skipDelayDuration?: number;
+}
+
+export function TooltipProvider({
+  children,
+  delayDuration = 200,
+  skipDelayDuration = 300,
+}: TooltipProviderProps) {
+  const [state] = useState<GroupState>(() => ({ closedAt: 0, at: null }));
+  const value = useMemo(
+    () => ({ delayDuration, skipDelayDuration, state }),
+    [delayDuration, skipDelayDuration, state],
+  );
+  return <GroupContext.Provider value={value}>{children}</GroupContext.Provider>;
+}
+
+// ==========================================
+// 3. TOOLTIP ROOT (state)
 // ==========================================
 interface TooltipContextType {
   open: boolean;
-  setOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  setOpen: (open: boolean) => void;
   delayDuration: number;
-  /**
-   * The trigger node itself, held in state rather than a ref. A ref shared
-   * through context makes every read of this context a ref read during render;
-   * a plain node lets the content position and portal itself without one.
-   */
-  trigger: HTMLDivElement | null;
-  setTrigger: React.Dispatch<React.SetStateAction<HTMLDivElement | null>>;
+  /** The element the tooltip points at, held in state so content can position itself without reading a ref. */
+  trigger: HTMLElement | null;
+  setTrigger: (el: HTMLElement | null) => void;
+  contentId: string;
 }
 const TooltipContext = createContext<TooltipContextType | undefined>(undefined);
 
-// ==========================================
-// 2. PROVIDER (Optional: For wrapping the app)
-// ==========================================
-export function TooltipProvider({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
-}
-
-// ==========================================
-// 3. TOOLTIP ROOT (State Manager)
-// ==========================================
 export interface TooltipProps {
   children: React.ReactNode;
+  /** Milliseconds before it opens. Defaults to the provider's value (200). */
   delayDuration?: number;
 }
 
-export function Tooltip({ children, delayDuration = 200 }: TooltipProps) {
-  const [open, setOpen] = useState(false);
-  const [trigger, setTrigger] = useState<HTMLDivElement | null>(null);
+export function Tooltip({ children, delayDuration }: TooltipProps) {
+  const group = useContext(GroupContext);
+  const [open, setOpenState] = useState(false);
+  const [trigger, setTrigger] = useState<HTMLElement | null>(null);
+  const contentId = useId();
 
-  // The open/close delay is owned by the trigger, not shared through context:
-  // a timeout ref captured by a context handler would make every read of this
-  // context look like a ref read during render.
+  const setOpen = useCallback(
+    (next: boolean) => {
+      setOpenState((prev) => {
+        if (prev && !next) group.state.closedAt = now();
+        return next;
+      });
+    },
+    [group],
+  );
+
   const value = useMemo(
-    () => ({ open, setOpen, delayDuration, trigger, setTrigger }),
-    [open, delayDuration, trigger],
+    () => ({
+      open,
+      setOpen,
+      delayDuration: delayDuration ?? group.delayDuration,
+      trigger,
+      setTrigger,
+      contentId,
+    }),
+    [open, setOpen, delayDuration, group.delayDuration, trigger, contentId],
   );
 
-  return (
-    <TooltipContext.Provider value={value}>
-      {children}
-    </TooltipContext.Provider>
-  );
+  return <TooltipContext.Provider value={value}>{children}</TooltipContext.Provider>;
 }
 
 // ==========================================
 // 4. TRIGGER
 // ==========================================
-export interface TooltipTriggerProps
-  extends React.HTMLAttributes<HTMLDivElement> {
+export interface TooltipTriggerProps extends React.HTMLAttributes<HTMLDivElement> {
+  /** Point at the child element itself instead of a wrapper box (the wrapper stops generating a box). */
   asChild?: boolean;
 }
 
-export function TooltipTrigger({
-  children,
-  className,
-  ...props
-}: TooltipTriggerProps) {
-  const context = useContext(TooltipContext);
-  if (!context) throw new Error("TooltipTrigger must be used within a Tooltip");
+const FOCUSABLE = "a[href],button,input,select,textarea,summary,[tabindex]";
 
-  const { open, setOpen, delayDuration, setTrigger } = context;
-  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+export function TooltipTrigger({ children, className, asChild = false, ...props }: TooltipTriggerProps) {
+  const ctx = useContext(TooltipContext);
+  const group = useContext(GroupContext);
+  if (!ctx) throw new Error("TooltipTrigger must be used within a Tooltip");
 
-  const handleOpen = useCallback(() => {
-    if (timeoutRef.current) clearTimeout(timeoutRef.current);
-    timeoutRef.current = setTimeout(() => setOpen(true), delayDuration);
-  }, [setOpen, delayDuration]);
+  const { open, setOpen, delayDuration, setTrigger, contentId } = ctx;
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const handleClose = useCallback(() => {
-    if (timeoutRef.current) clearTimeout(timeoutRef.current);
+  const clear = () => {
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = null;
+  };
+  const show = (delay: number) => {
+    clear();
+    if (delay <= 0) setOpen(true);
+    else timer.current = setTimeout(() => setOpen(true), delay);
+  };
+  const hide = () => {
+    clear();
     setOpen(false);
-  }, [setOpen]);
+  };
+  useEffect(() => clear, []);
 
-  useEffect(
-    () => () => {
-      if (timeoutRef.current) clearTimeout(timeoutRef.current);
+  // The anchor is the wrapper, or its only child when `asChild`. A trigger that
+  // holds nothing focusable becomes a tab stop itself, so keyboard users reach it.
+  const tabIndexProp = props.tabIndex;
+  const refCallback = useCallback(
+    (el: HTMLDivElement | null) => {
+      if (el && !asChild && tabIndexProp === undefined && !el.querySelector(FOCUSABLE)) el.tabIndex = 0;
+      setTrigger(asChild ? ((el?.firstElementChild as HTMLElement | null) ?? el) : el);
     },
-    [],
+    [asChild, setTrigger, tabIndexProp],
   );
 
   return (
     <div
-      ref={setTrigger}
-      className={cn("inline-block", className)}
-      tabIndex={0}
-      aria-haspopup="dialog"
-      aria-expanded={open}
+      ref={refCallback}
+      className={cn(asChild ? "contents" : "inline-block", className)}
+      aria-describedby={open ? contentId : undefined}
       {...props}
-      onMouseEnter={(e) => {
-        handleOpen();
-        props.onMouseEnter?.(e);
+      onPointerEnter={(e) => {
+        props.onPointerEnter?.(e);
+        if (e.pointerType === "touch") {
+          // No hover on touch: a tap shows it briefly, then it steps away.
+          show(0);
+          timer.current = setTimeout(() => setOpen(false), TOUCH_HOLD_MS);
+        } else {
+          show(isWarm(group) ? 0 : delayDuration);
+        }
       }}
-      onMouseLeave={(e) => {
-        handleClose();
-        props.onMouseLeave?.(e);
+      onPointerLeave={(e) => {
+        props.onPointerLeave?.(e);
+        if (e.pointerType !== "touch") hide();
+      }}
+      onPointerDown={(e) => {
+        props.onPointerDown?.(e);
+        if (e.pointerType !== "touch") hide();
       }}
       onFocus={(e) => {
-        handleOpen();
         props.onFocus?.(e);
+        // Only keyboard focus opens it; a click that focuses a button must not.
+        let visible = true;
+        try {
+          visible = (e.target as HTMLElement).matches(":focus-visible");
+        } catch {
+          /* old engines: fall back to opening */
+        }
+        if (visible) show(0);
       }}
       onBlur={(e) => {
-        handleClose();
         props.onBlur?.(e);
+        hide();
+      }}
+      onKeyDown={(e) => {
+        props.onKeyDown?.(e);
+        if (e.key === "Escape") hide();
       }}
     >
       {children}
@@ -141,796 +253,322 @@ export function TooltipTrigger({
 }
 
 // ==========================================
-// 5. CONTENT (Portal Renderer)
+// 5. CONTENT (portal, placement, motion)
 // ==========================================
-export interface TooltipContentProps
-  extends Omit<React.HTMLAttributes<HTMLDivElement>, "title"> {
-  side?: "top" | "right" | "bottom" | "left";
-  align?: "start" | "center" | "end";
+export interface TooltipContentProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "title"> {
+  side?: Side;
+  align?: Align;
+  /** Gap in px between the trigger and the tooltip. */
   sideOffset?: number;
-  /** Whether to render a pointer arrow anchoring to the trigger. Defaults to false. */
+  /** `default` is a white card lit by shadow; `inverted` is the dark pill. */
+  variant?: TooltipVariant;
+  /** A small pointer toward the trigger. */
   showArrow?: boolean;
-  /** Custom classes for the pointer arrow element. */
   arrowClassName?: string;
-  /** Whether to enable a smooth pull-out animation sliding gently out from the trigger. Can also be set to "staggered" for sequential icon, title, and description entrance, "expand" for dynamic height/width expansion, or "pop" for a snappy spring popup emergence. */
+  /** Turn the blur entrance off. Legacy string values still count as on. */
   animated?: boolean | "pull-out" | "staggered" | "expand" | "pop";
-  /** Whether to animate child elements (icon -> title -> description) in a staggered cascade. Defaults to false. */
+  /** @deprecated Rich content always cascades in. */
   staggered?: boolean;
-  /** Whether to start with only title space and smoothly expand height (for top/bottom) or width (for left/right) to unveil the description. Defaults to false. */
+  /** @deprecated Removed; kept so older call sites still compile. */
   expand?: boolean;
-  /** Optional title header displayed in bold. */
+  /** A bold first line, with an optional icon badge beside it. */
   title?: React.ReactNode;
-  /** Optional description text. */
   description?: React.ReactNode;
-  /** Shorthand alias for description. */
+  /** Shorthand for `description`. */
   des?: React.ReactNode;
-  /** Optional leading icon displayed next to the content. */
   icon?: React.ReactNode;
-  /** Optional custom classes for the icon background container. */
   iconClassName?: string;
+  /** Keys as key chips, e.g. `"⌘K"` or `["⌘", "K"]`. */
+  shortcut?: string | string[];
 }
 
-interface TooltipContentContextType {
-  side: NonNullable<TooltipContentProps["side"]>;
-  align: NonNullable<TooltipContentProps["align"]>;
+interface ContentContextType {
+  side: Side;
+  variant: TooltipVariant;
 }
+const ContentContext = createContext<ContentContextType | null>(null);
 
-const TooltipContentContext = createContext<TooltipContentContextType | null>(null);
-
-const ARROW_POSITIONS: Record<
-  NonNullable<TooltipContentProps["side"]>,
-  Record<NonNullable<TooltipContentProps["align"]>, string>
-> = {
-  top: {
-    center: "-bottom-1 left-1/2 -translate-x-1/2",
-    start: "-bottom-1 left-3",
-    end: "-bottom-1 right-3",
-  },
-  bottom: {
-    center: "-top-1 left-1/2 -translate-x-1/2",
-    start: "-top-1 left-3",
-    end: "-top-1 right-3",
-  },
-  left: {
-    center: "-right-1 top-1/2 -translate-y-1/2",
-    start: "-right-1 top-3",
-    end: "-right-1 bottom-3",
-  },
-  right: {
-    center: "-left-1 top-1/2 -translate-y-1/2",
-    start: "-left-1 top-3",
-    end: "-left-1 bottom-3",
-  },
+const ARROW_SIDE: Record<Side, string> = {
+  top: "-bottom-[5px] -translate-x-1/2 [left:var(--tt-arrow)]",
+  bottom: "-top-[5px] -translate-x-1/2 [left:var(--tt-arrow)]",
+  left: "-right-[5px] -translate-y-1/2 [top:var(--tt-arrow)]",
+  right: "-left-[5px] -translate-y-1/2 [top:var(--tt-arrow)]",
 };
 
-const ARROW_BORDERS: Record<NonNullable<TooltipContentProps["side"]>, string> = {
-  top: "border-b border-r",
-  bottom: "border-t border-l",
-  left: "border-t border-r",
-  right: "border-b border-l",
-};
+export type TooltipArrowProps = React.HTMLAttributes<HTMLSpanElement>;
 
-export interface TooltipArrowProps
-  extends React.HTMLAttributes<HTMLSpanElement> {
-  className?: string;
-}
-
+/** The pointer. `TooltipContent` draws it for `showArrow`; it only inherits the surface colour. */
 export function TooltipArrow({ className, ...props }: TooltipArrowProps) {
-  const context = useContext(TooltipContentContext);
-  const side = context?.side ?? "top";
-  const align = context?.align ?? "center";
-
+  const content = useContext(ContentContext);
+  const side = content?.side ?? "top";
   return (
     <span
-      aria-hidden="true"
-      className={cn(
-        "absolute w-2 h-2 rotate-45 bg-inherit border-inherit pointer-events-none",
-        ARROW_POSITIONS[side][align],
-        ARROW_BORDERS[side],
-        className,
-      )}
+      aria-hidden
+      className={cn("pointer-events-none absolute size-2.5 rotate-45 rounded-[2px] bg-inherit", ARROW_SIDE[side], className)}
       {...props}
     />
   );
 }
 
-// Precise transform origin mapped to the pointer arrow anchor position.
-const ARROW_ORIGINS: Record<
-  NonNullable<TooltipContentProps["side"]>,
-  Record<NonNullable<TooltipContentProps["align"]>, string>
-> = {
-  top: {
-    center: "origin-bottom",
-    start: "origin-bottom-left",
-    end: "origin-bottom-right",
-  },
-  bottom: {
-    center: "origin-top",
-    start: "origin-top-left",
-    end: "origin-top-right",
-  },
-  left: {
-    center: "origin-right",
-    start: "origin-top-right",
-    end: "origin-bottom-right",
-  },
-  right: {
-    center: "origin-left",
-    start: "origin-top-left",
-    end: "origin-bottom-left",
-  },
-};
+const prefersReduced = (win: Window) => win.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
 
-// The entrance grows out of the trigger's edge: a tooltip above the trigger
-// scales from its own bottom edge and slides up a touch, and so on.
-const ENTER_FROM_SIDE: Record<NonNullable<TooltipContentProps["side"]>, string> = {
-  top: "origin-bottom slide-in-from-bottom-1",
-  bottom: "origin-top slide-in-from-top-1",
-  left: "origin-right slide-in-from-right-1",
-  right: "origin-left slide-in-from-left-1",
-};
+/** Resolve placement: flip to the opposite side when this one has no room, then clamp into the viewport. */
+function place(
+  t: DOMRect,
+  w: number,
+  h: number,
+  side: Side,
+  align: Align,
+  gap: number,
+  vw: number,
+  vh: number,
+) {
+  const room = (s: Side) =>
+    s === "top"
+      ? t.top - h - gap >= VIEWPORT_PAD
+      : s === "bottom"
+        ? t.bottom + h + gap <= vh - VIEWPORT_PAD
+        : s === "left"
+          ? t.left - w - gap >= VIEWPORT_PAD
+          : t.right + w + gap <= vw - VIEWPORT_PAD;
+  const final = !room(side) && room(OPPOSITE[side]) ? OPPOSITE[side] : side;
 
-// Slower, smoother emergence for the staggered cascade variant.
-const ENTER_STAGGERED: Record<NonNullable<TooltipContentProps["side"]>, string> = {
-  top: "origin-bottom slide-in-from-bottom-3 zoom-in-90 duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
-  bottom: "origin-top slide-in-from-top-3 zoom-in-90 duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
-  left: "origin-right slide-in-from-right-3 zoom-in-90 duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
-  right: "origin-left slide-in-from-left-3 zoom-in-90 duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
-};
+  let left: number;
+  let top: number;
+  if (final === "top" || final === "bottom") {
+    top = final === "top" ? t.top - h - gap : t.bottom + gap;
+    left = align === "start" ? t.left : align === "end" ? t.right - w : t.left + t.width / 2 - w / 2;
+  } else {
+    left = final === "left" ? t.left - w - gap : t.right + gap;
+    top = align === "start" ? t.top : align === "end" ? t.bottom - h : t.top + t.height / 2 - h / 2;
+  }
+  left = Math.max(VIEWPORT_PAD, Math.min(left, Math.max(VIEWPORT_PAD, vw - w - VIEWPORT_PAD)));
+  top = Math.max(VIEWPORT_PAD, Math.min(top, Math.max(VIEWPORT_PAD, vh - h - VIEWPORT_PAD)));
+
+  // The arrow keeps pointing at the trigger even when the box was nudged.
+  const horizontal = final === "top" || final === "bottom";
+  const centre = horizontal ? t.left + t.width / 2 - left : t.top + t.height / 2 - top;
+  const span = horizontal ? w : h;
+  const arrow = Math.max(ARROW_INSET, Math.min(centre, span - ARROW_INSET));
+  return { side: final, left, top, arrow };
+}
 
 export function TooltipContent({
   side = "top",
   align = "center",
-  sideOffset = 6,
+  sideOffset = 8,
+  variant = "default",
   showArrow = false,
   arrowClassName,
-  animated = false,
-  staggered = false,
-  expand = false,
+  animated = true,
+  staggered: _staggered,
+  expand: _expand,
   title,
   description,
   des,
   icon,
   iconClassName,
+  shortcut,
   className,
   style,
   children,
   ...props
 }: TooltipContentProps) {
-  const context = useContext(TooltipContext);
-  if (!context) throw new Error("TooltipContent must be used within a Tooltip");
+  void _staggered;
+  void _expand;
+  const ctx = useContext(TooltipContext);
+  const group = useContext(GroupContext);
+  if (!ctx) throw new Error("TooltipContent must be used within a Tooltip");
 
-  const effectiveOffset = sideOffset === 6 && showArrow ? 8 : sideOffset;
-  const { open, trigger: triggerEl } = context;
-  const [coords, setCoords] = useState({ top: -9999, left: -9999 });
-  // Stale coordinates from the previous open would otherwise paint first.
-  const [positioned, setPositioned] = useState(false);
-  const [expanded, setExpanded] = useState(false);
-  const contentRef = useRef<HTMLDivElement>(null);
+  const { open, trigger, contentId } = ctx;
+  const gap = showArrow ? Math.max(sideOffset, 10) : sideOffset;
+  const motion = animated !== false;
+  const body = description ?? des;
+  const keys = shortcut === undefined ? [] : Array.isArray(shortcut) ? shortcut : [shortcut];
+  const structured = Boolean(title || body || icon || keys.length);
 
-  const resolvedDes = description ?? des;
-  const isExpand = Boolean(expand || animated === "expand");
-  const isStaggered = Boolean(!isExpand && (staggered || animated === "staggered"));
-  const isPop = Boolean(!isExpand && !isStaggered && (animated === "pop" || (animated === true && showArrow)));
-  const isArrowEmerge = Boolean(!isExpand && !isStaggered && !isPop && (animated === true || animated === "pull-out"));
+  const ref = useRef<HTMLDivElement>(null);
+  const entered = useRef(false);
+  const exiting = useRef<Animation | null>(null);
+  const [mounted, setMounted] = useState(false);
+  const [flipped, setFlipped] = useState<Side | null>(null);
+  if (open && !mounted) setMounted(true);
+  const placed = flipped ?? side;
 
-  // Forget the measurement on close, so the next open cannot flash at last
-  // time’s coordinates before the layout effect re-measures.
-  const [wasOpen, setWasOpen] = useState(open);
-  if (wasOpen !== open) {
-    setWasOpen(open);
-    if (!open) {
-      setPositioned(false);
-      setExpanded(false);
-    }
-  }
-
-  // Expand variant: first emerges out of the arrow (animated=true style), then smoothly expands width & height
-  useEffect(() => {
-    if (!open || !isExpand) {
-      setExpanded(false);
-      return;
-    }
-    const timer = setTimeout(() => {
-      setExpanded(true);
-    }, 350);
-    return () => clearTimeout(timer);
-  }, [open, isExpand]);
-
+  // Position, then play the entrance. Runs once per open; tracking keeps the
+  // box on a trigger that moves (a spring, a scroll) and on resize.
   useIsomorphicLayoutEffect(() => {
-    if (!open || !triggerEl || !contentRef.current) return;
-
-    // Resolve the document/window the trigger actually lives in, so the
-    // tooltip works when rendered inside an iframe (e.g. docs device preview).
-    const doc = triggerEl.ownerDocument;
+    const el = ref.current;
+    if (!mounted || !trigger || !el) return;
+    const doc = trigger.ownerDocument;
     const win = doc.defaultView ?? window;
 
-    const updatePosition = () => {
-      const trigger = triggerEl.getBoundingClientRect();
-      // offsetWidth/Height are the untransformed layout box; a bounding rect
-      // would report the shrunken size while the zoom-in entrance runs.
-      const content = {
-        width: contentRef.current!.offsetWidth,
-        height: contentRef.current!.offsetHeight,
-      };
-      let top = 0;
-      let left = 0;
-
-      // 1. Calculate Side
-      if (side === "top") top = trigger.top - content.height - effectiveOffset;
-      if (side === "bottom") top = trigger.bottom + effectiveOffset;
-      if (side === "left") left = trigger.left - content.width - effectiveOffset;
-      if (side === "right") left = trigger.right + effectiveOffset;
-
-      // 2. Calculate Align
-      if (side === "top" || side === "bottom") {
-        if (align === "center")
-          left = trigger.left + trigger.width / 2 - content.width / 2;
-        if (align === "start") left = trigger.left;
-        if (align === "end") left = trigger.right - content.width;
-      } else {
-        if (align === "center")
-          top = trigger.top + trigger.height / 2 - content.height / 2;
-        if (align === "start") top = trigger.top;
-        if (align === "end") top = trigger.bottom - content.height;
-      }
-
-      // Clamp within viewport padding to prevent overflowing screen edges
-      const viewportPadding = 8;
-      const docWidth = doc.documentElement.clientWidth || win.innerWidth;
-      const extraLeftShift =
-        isExpand && side === "left"
-          ? 146
-          : isExpand && (side === "top" || side === "bottom")
-            ? 73
-            : 0;
-      const minLeft = viewportPadding + extraLeftShift;
-      const maxLeft = Math.max(
-        minLeft,
-        docWidth - content.width - (isExpand && (side === "top" || side === "bottom") ? 73 : 0) - viewportPadding,
+    const update = () => {
+      const r = place(
+        trigger.getBoundingClientRect(),
+        el.offsetWidth,
+        el.offsetHeight,
+        side,
+        align,
+        gap,
+        doc.documentElement.clientWidth || win.innerWidth,
+        doc.documentElement.clientHeight || win.innerHeight,
       );
-      left = Math.max(minLeft, Math.min(left, maxLeft));
-
-      setCoords({ top: top + win.scrollY, left: left + win.scrollX });
-      setPositioned(true);
+      el.style.left = `${r.left}px`;
+      el.style.top = `${r.top}px`;
+      el.style.setProperty("--tt-arrow", `${r.arrow}px`);
+      group.state.at = { left: r.left, top: r.top };
+      setFlipped(r.side === side ? null : r.side);
+      return r;
     };
 
-    updatePosition();
-    // Smoothly track moving triggers (e.g. avatar spring/lift transitions) while open
-    let rafId: number;
-    const startTime = typeof performance !== "undefined" ? performance.now() : 0;
-    const trackLoop = () => {
-      updatePosition();
-      if (typeof performance !== "undefined" && performance.now() - startTime < 600) {
-        rafId = requestAnimationFrame(trackLoop);
+    const warmFrom = isWarm(group) ? group.state.at : null;
+    const r = update();
+
+    if (open && !entered.current) {
+      entered.current = true;
+      el.style.opacity = "1";
+      el.style.transformOrigin = ORIGIN[r.side];
+      if (motion && !prefersReduced(win)) {
+        const [fx, fy] = FROM[r.side];
+        // A neighbour that opens right after another glides over from where it was.
+        const dx = warmFrom ? warmFrom.left - r.left : fx;
+        const dy = warmFrom ? warmFrom.top - r.top : fy;
+        el.animate(
+          [
+            { opacity: 0, transform: `translate(${dx}px, ${dy}px) scale(0.96)`, filter: "blur(6px)" },
+            { opacity: 1, transform: "translate(0, 0) scale(1)", filter: "blur(0px)" },
+          ],
+          { duration: warmFrom ? 420 : 280, easing: SOFT, fill: "backwards" },
+        );
+        el.querySelectorAll<HTMLElement>("[data-tt-item]").forEach((item, i) => {
+          item.animate(
+            [
+              { opacity: 0, transform: "translateY(4px)", filter: "blur(4px)" },
+              { opacity: 1, transform: "translateY(0)", filter: "blur(0px)" },
+            ],
+            { duration: 300, delay: 50 + i * 28, easing: SOFT, fill: "backwards" },
+          );
+        });
       }
-    };
-    rafId = requestAnimationFrame(trackLoop);
-
-    // Use capture phase for scroll to ensure it updates during nested scroll containers
-    win.addEventListener("scroll", updatePosition, true);
-    win.addEventListener("resize", updatePosition);
-    return () => {
-      cancelAnimationFrame(rafId);
-      win.removeEventListener("scroll", updatePosition, true);
-      win.removeEventListener("resize", updatePosition);
-    };
-  }, [open, side, align, effectiveOffset, triggerEl, isExpand]);
-
-  // triggerEl is null until the trigger commits, which also covers SSR: there
-  // is no document to portal into on the server.
-  if (!triggerEl || !open) return null;
-
-  // Portal into the trigger's own document (supports iframe rendering).
-  const portalTarget = triggerEl.ownerDocument.body;
-
-  const hasStructured = Boolean(title || resolvedDes || icon);
-
-  // Slim, snug dimensions for the expand variant:
-  // Starts as a compact badge (150px wide, 42px high) showing icon and title.
-  // Expands in width to 296px (+146px) across ALL directions (top, bottom, left, right),
-  // with a gentle, slim height increase (42px -> 56px, only +14px) to fit the description underneath.
-  const expandWidth = expanded ? "296px" : "150px";
-  const expandHeight = expanded ? "56px" : "42px";
-
-  let expandTransform = "none";
-  if (isExpand) {
-    const alignCenter = align === "center";
-    if (side === "top") {
-      // Offset width expansion symmetrically by 73px to keep centered on trigger
-      // Offset 14px height expansion to keep bottom edge and arrow pinned
-      const tx = alignCenter ? (expanded ? "-73px" : "0px") : "0px";
-      const ty = expanded ? "-14px" : "0px";
-      expandTransform = `translateX(${tx}) translateY(${ty})`;
-    } else if (side === "bottom") {
-      // Offset width expansion symmetrically by 73px to keep centered on trigger
-      // Natural downward height expansion keeps top edge and arrow pinned
-      const tx = alignCenter ? (expanded ? "-73px" : "0px") : "0px";
-      expandTransform = `translateX(${tx}) translateY(0px)`;
-    } else if (side === "left") {
-      // Offset full 146px width expansion to keep right edge and arrow pinned
-      // Offset 7px vertical shift to keep arrow centered
-      const tx = expanded ? "-146px" : "0px";
-      const ty = alignCenter ? (expanded ? "-7px" : "0px") : "0px";
-      expandTransform = `translateX(${tx}) translateY(${ty})`;
-    } else if (side === "right") {
-      // Natural rightward width expansion keeps left edge pinned
-      // Offset 7px vertical shift to keep arrow centered
-      const ty = alignCenter ? (expanded ? "-7px" : "0px") : "0px";
-      expandTransform = `translateX(0px) translateY(${ty})`;
     }
-  }
 
-  if (isExpand) {
-    return createPortal(
-      <TooltipContentContext.Provider value={{ side, align }}>
-        <div
-          style={{
-            position: "absolute",
-            top: coords.top,
-            left: coords.left,
-            visibility: positioned ? "visible" : "hidden",
-            zIndex: 9999,
-            pointerEvents: "none",
-            transformOrigin: ARROW_ORIGINS[side]?.[align] ?? "center",
-            animation: positioned
-              ? `tooltip-emerge-${side} 480ms cubic-bezier(0.16, 1, 0.3, 1) both`
-              : undefined,
-            willChange: "transform, opacity",
-          }}
-        >
-          <div
-            ref={contentRef}
-            role="tooltip"
-            className={cn(
-              "relative text-xs text-primary-foreground bg-primary shadow-md pointer-events-none box-border px-3.5 rounded-lg flex items-center overflow-visible",
-              className,
-            )}
-            style={{
-              width: expandWidth,
-              height: expandHeight,
-              transform: expandTransform,
-              transition:
-                "width 1200ms cubic-bezier(0.16, 1, 0.3, 1), height 1200ms cubic-bezier(0.16, 1, 0.3, 1), transform 1200ms cubic-bezier(0.16, 1, 0.3, 1)",
-              willChange: "width, height, transform",
-              ...style,
-            }}
-            {...props}
-          >
-            <style>{`
-              @keyframes tooltip-emerge-top {
-                0% {
-                  opacity: 0;
-                  transform: translateY(12px) scale(0.08);
-                }
-                25% {
-                  opacity: 1;
-                }
-                100% {
-                  opacity: 1;
-                  transform: translateY(0) scale(1);
-                }
-              }
-              @keyframes tooltip-emerge-bottom {
-                0% {
-                  opacity: 0;
-                  transform: translateY(-12px) scale(0.08);
-                }
-                25% {
-                  opacity: 1;
-                }
-                100% {
-                  opacity: 1;
-                  transform: translateY(0) scale(1);
-                }
-              }
-              @keyframes tooltip-emerge-left {
-                0% {
-                  opacity: 0;
-                  transform: translateX(12px) scale(0.08);
-                }
-                25% {
-                  opacity: 1;
-                }
-                100% {
-                  opacity: 1;
-                  transform: translateX(0) scale(1);
-                }
-              }
-              @keyframes tooltip-emerge-right {
-                0% {
-                  opacity: 0;
-                  transform: translateX(-12px) scale(0.08);
-                }
-                25% {
-                  opacity: 1;
-                }
-                100% {
-                  opacity: 1;
-                  transform: translateX(0) scale(1);
-                }
-              }
-              @media (prefers-reduced-motion: reduce) {
-                * {
-                  animation: none !important;
-                }
-              }
-            `}</style>
-            <div className="flex items-center gap-2.5 w-full h-full min-w-0">
-              {icon && (
-                <div
-                  className={cn(
-                    "size-7 rounded-lg bg-primary-foreground/15 flex items-center justify-center shrink-0 text-current [&_svg]:size-3.5 shadow-2xs",
-                    iconClassName,
-                  )}
-                >
-                  {icon}
-                </div>
-              )}
-              <div className="flex flex-col flex-1 min-w-0 justify-center">
-                {title && (
-                  <div className="font-semibold text-xs leading-none tracking-tight text-primary-foreground truncate whitespace-nowrap">
-                    {title}
-                  </div>
-                )}
-                {resolvedDes && (
-                  <div
-                    className="overflow-hidden min-h-0"
-                    style={{
-                      maxHeight: expanded ? "18px" : "0px",
-                      opacity: expanded ? 0.85 : 0,
-                      transform: expanded ? "translateY(0)" : "translateY(-3px)",
-                      transition:
-                        "max-height 1200ms cubic-bezier(0.16, 1, 0.3, 1), opacity 800ms cubic-bezier(0.16, 1, 0.3, 1) 220ms, transform 1200ms cubic-bezier(0.16, 1, 0.3, 1)",
-                      willChange: "max-height, opacity, transform",
-                    }}
-                  >
-                    <div className="text-[11px] leading-tight text-primary-foreground/85 pt-1 truncate whitespace-nowrap">
-                      {resolvedDes}
-                    </div>
-                  </div>
-                )}
-                {children}
-              </div>
-            </div>
-            {showArrow && <TooltipArrow className={arrowClassName} />}
-          </div>
-        </div>
-      </TooltipContentContext.Provider>,
-      portalTarget,
+    let raf = 0;
+    const t0 = now();
+    const loop = () => {
+      update();
+      if (now() - t0 < 600) raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+    win.addEventListener("scroll", update, true);
+    win.addEventListener("resize", update);
+    return () => {
+      cancelAnimationFrame(raf);
+      win.removeEventListener("scroll", update, true);
+      win.removeEventListener("resize", update);
+    };
+  }, [mounted, trigger, side, align, gap, motion, group]);
+
+  // Leaving: blur out quickly, then unmount. Reopening mid-exit cancels it.
+  useIsomorphicLayoutEffect(() => {
+    const el = ref.current;
+    if (!mounted || !el || !trigger) return;
+    if (open) {
+      if (exiting.current) {
+        exiting.current.cancel();
+        exiting.current = null;
+      }
+      return;
+    }
+    if (!entered.current) return;
+    const win = trigger.ownerDocument.defaultView ?? window;
+    const [fx, fy] = FROM[placed];
+    const anim = el.animate(
+      [
+        { opacity: 1, transform: "translate(0, 0)", filter: "blur(0px)" },
+        { opacity: 0, transform: `translate(${fx / 2}px, ${fy / 2}px)`, filter: "blur(6px)" },
+      ],
+      { duration: motion && !prefersReduced(win) ? 140 : 0, easing: "ease-out", fill: "forwards" },
     );
-  }
+    exiting.current = anim;
+    anim.onfinish = () => {
+      exiting.current = null;
+      entered.current = false;
+      setMounted(false);
+    };
+  }, [open, mounted, trigger, motion, placed]);
 
-  // Classic and Staggered variants
-  const entranceClass = isArrowEmerge
-    ? ""
-    : isStaggered
-      ? ENTER_STAGGERED[side]
-      : cn("zoom-in-95 duration-150", ENTER_FROM_SIDE[side]);
+  if (!mounted || !trigger) return null;
+
+  const parts = PARTS[variant];
+  const short = typeof children === "string" && children.length <= 36;
 
   return createPortal(
-    <TooltipContentContext.Provider value={{ side, align }}>
+    <ContentContext.Provider value={{ side: placed, variant }}>
       <div
-        ref={contentRef}
+        ref={ref}
+        id={contentId}
         role="tooltip"
         className={cn(
-          "absolute z-[9999] text-xs text-primary-foreground bg-primary shadow-md pointer-events-none box-border",
-          (isArrowEmerge || isPop) && (ARROW_ORIGINS[side]?.[align] ?? "origin-center"),
-          title
-            ? "px-3.5 py-2.5 rounded-lg max-w-xs"
-            : "px-3 py-1.5 rounded-md font-medium",
-          !isArrowEmerge && !isPop && "transition-none",
-          isArrowEmerge || isPop ? "" : entranceClass,
+          "pointer-events-none fixed z-[9999] box-border w-max max-w-[min(18rem,calc(100vw-1rem))] text-[11px] leading-snug sm:text-xs",
+          SURFACES[variant],
+          structured
+            ? "rounded-[1.25rem] py-2 pl-2 pr-3 sm:py-2.5 sm:pl-2.5 sm:pr-3.5"
+            : cn("px-2.5 py-1.5 font-medium sm:px-3", short || !children ? "rounded-full" : "rounded-2xl"),
           className,
         )}
-        style={
-          {
-            ...style,
-            top: coords.top,
-            left: coords.left,
-            visibility: positioned ? "visible" : "hidden",
-            ...(isPop
-              ? {
-                  animation: positioned
-                    ? `tooltip-pop-${side} 320ms cubic-bezier(0.16, 1, 0.3, 1) both`
-                    : undefined,
-                  willChange: "transform, opacity",
-                }
-              : isArrowEmerge
-                ? {
-                    animation: positioned
-                      ? `tooltip-emerge-${side} 600ms cubic-bezier(0.16, 1, 0.3, 1) both`
-                      : undefined,
-                    willChange: "transform, opacity",
-                  }
-                : undefined),
-          } as React.CSSProperties
-        }
+        style={{ left: 0, top: 0, opacity: 0, ...style }}
         {...props}
       >
-        {isPop && (
-          <style>{`
-            @keyframes tooltip-pop-top {
-              0% {
-                opacity: 0;
-                transform: translateY(8px) scale(0.65);
-              }
-              60% {
-                opacity: 1;
-                transform: translateY(-2px) scale(1.04);
-              }
-              100% {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-              }
-            }
-            @keyframes tooltip-pop-bottom {
-              0% {
-                opacity: 0;
-                transform: translateY(-8px) scale(0.65);
-              }
-              60% {
-                opacity: 1;
-                transform: translateY(2px) scale(1.04);
-              }
-              100% {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-              }
-            }
-            @keyframes tooltip-pop-left {
-              0% {
-                opacity: 0;
-                transform: translateX(8px) scale(0.65);
-              }
-              60% {
-                opacity: 1;
-                transform: translateX(-2px) scale(1.04);
-              }
-              100% {
-                opacity: 1;
-                transform: translateX(0) scale(1);
-              }
-            }
-            @keyframes tooltip-pop-right {
-              0% {
-                opacity: 0;
-                transform: translateX(-8px) scale(0.65);
-              }
-              60% {
-                opacity: 1;
-                transform: translateX(2px) scale(1.04);
-              }
-              100% {
-                opacity: 1;
-                transform: translateX(0) scale(1);
-              }
-            }
-            @media (prefers-reduced-motion: reduce) {
-              * {
-                animation: none !important;
-              }
-            }
-          `}</style>
-        )}
-        {isArrowEmerge && (
-          <style>{`
-            @keyframes tooltip-emerge-top {
-              0% {
-                opacity: 0;
-                transform: translateY(12px) scale(0.08);
-              }
-              25% {
-                opacity: 1;
-              }
-              100% {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-              }
-            }
-            @keyframes tooltip-emerge-bottom {
-              0% {
-                opacity: 0;
-                transform: translateY(-12px) scale(0.08);
-              }
-              25% {
-                opacity: 1;
-              }
-              100% {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-              }
-            }
-            @keyframes tooltip-emerge-left {
-              0% {
-                opacity: 0;
-                transform: translateX(12px) scale(0.08);
-              }
-              25% {
-                opacity: 1;
-              }
-              100% {
-                opacity: 1;
-                transform: translateX(0) scale(1);
-              }
-            }
-            @keyframes tooltip-emerge-right {
-              0% {
-                opacity: 0;
-                transform: translateX(-12px) scale(0.08);
-              }
-              25% {
-                opacity: 1;
-              }
-              100% {
-                opacity: 1;
-                transform: translateX(0) scale(1);
-              }
-            }
-            @media (prefers-reduced-motion: reduce) {
-              * {
-                animation: none !important;
-              }
-            }
-          `}</style>
-        )}
-        {isStaggered && (
-          <style>{`
-            @keyframes tooltip-icon-pop {
-              0% {
-                opacity: 0;
-                transform: scale(0.3) translateY(4px);
-              }
-              65% {
-                opacity: 1;
-                transform: scale(1.08) translateY(-1px);
-              }
-              100% {
-                opacity: 1;
-                transform: scale(1) translateY(0);
-              }
-            }
-            @keyframes tooltip-title-in {
-              0% {
-                opacity: 0;
-                transform: translateY(6px);
-              }
-              100% {
-                opacity: 1;
-                transform: translateY(0);
-              }
-            }
-            @keyframes tooltip-des-in {
-              0% {
-                opacity: 0;
-                transform: translateY(6px);
-              }
-              100% {
-                opacity: 1;
-                transform: translateY(0);
-              }
-            }
-            @media (prefers-reduced-motion: reduce) {
-              .tooltip-anim-icon,
-              .tooltip-anim-title,
-              .tooltip-anim-des {
-                animation: none !important;
-                opacity: 1 !important;
-                transform: none !important;
-              }
-            }
-          `}</style>
-        )}
-        {hasStructured ? (
-          isExpand ? (
-            <div className="flex items-center gap-2.5 w-full h-full min-w-0">
-              {icon && (
-                <div
-                  className={cn(
-                    "size-7 rounded-lg bg-primary-foreground/15 flex items-center justify-center shrink-0 text-current [&_svg]:size-3.5 shadow-2xs",
-                    iconClassName,
-                  )}
-                >
-                  {icon}
-                </div>
+        {structured ? (
+          <div className="flex items-center gap-2 sm:gap-2.5">
+            {icon && (
+              <span
+                data-tt-item
+                className={cn(
+                  "flex size-7 shrink-0 items-center justify-center rounded-xl sm:size-8 [&_svg]:size-3.5 sm:[&_svg]:size-4",
+                  parts.icon,
+                  iconClassName,
+                )}
+              >
+                {icon}
+              </span>
+            )}
+            <div className="flex min-w-0 flex-col gap-0.5">
+              {title && (
+                <span data-tt-item className="text-xs font-medium leading-tight sm:text-[13px]">
+                  {title}
+                </span>
               )}
-              <div className="flex flex-col flex-1 min-w-0 justify-center">
-                {title && (
-                  <div className="font-semibold text-xs leading-none tracking-tight text-primary-foreground truncate whitespace-nowrap">
-                    {title}
-                  </div>
-                )}
-                {resolvedDes && (
-                  <div
-                    className="overflow-hidden min-h-0"
-                    style={{
-                      maxHeight: expanded ? "18px" : "0px",
-                      opacity: expanded ? 0.85 : 0,
-                      transform: expanded ? "translateY(0)" : "translateY(-3px)",
-                      transition:
-                        "max-height 1200ms cubic-bezier(0.16, 1, 0.3, 1), opacity 800ms cubic-bezier(0.16, 1, 0.3, 1) 220ms, transform 1200ms cubic-bezier(0.16, 1, 0.3, 1)",
-                      willChange: "max-height, opacity, transform",
-                    }}
-                  >
-                    <div className="text-[11px] leading-tight text-primary-foreground/85 pt-1 truncate whitespace-nowrap">
-                      {resolvedDes}
-                    </div>
-                  </div>
-                )}
-                {children}
-              </div>
-            </div>
-          ) : (
-            <div className="flex items-center gap-2.5 max-w-xs">
-              {icon && (
-                <div
-                  className={cn(
-                    "size-8 rounded-lg bg-primary-foreground/15 flex items-center justify-center shrink-0 text-current [&_svg]:size-4 shadow-2xs",
-                    isStaggered && "tooltip-anim-icon",
-                    iconClassName,
-                  )}
-                  style={
-                    isStaggered
-                      ? {
-                          animation: "tooltip-icon-pop 380ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both",
-                          willChange: "transform, opacity",
-                        }
-                      : undefined
-                  }
-                >
-                  {icon}
-                </div>
+              {body && (
+                <span data-tt-item className={cn("text-[11px] leading-snug sm:text-xs", parts.muted)}>
+                  {body}
+                </span>
               )}
-              <div className="flex flex-col min-w-0 justify-center">
-                {title && (
-                  <div
-                    className={cn(
-                      "font-semibold text-xs leading-tight tracking-tight text-primary-foreground truncate whitespace-nowrap",
-                      isStaggered && "tooltip-anim-title",
-                    )}
-                    style={
-                      isStaggered
-                        ? {
-                            animation: "tooltip-title-in 360ms cubic-bezier(0.16, 1, 0.3, 1) 200ms both",
-                            willChange: "transform, opacity",
-                          }
-                        : undefined
-                    }
-                  >
-                    {title}
-                  </div>
-                )}
-                {resolvedDes && (
-                  <div
-                    className={cn(
-                      "text-xs leading-tight truncate whitespace-nowrap",
-                      title
-                        ? "opacity-85 text-[11px] mt-0.5"
-                        : "font-medium opacity-95",
-                      isStaggered && "tooltip-anim-des",
-                    )}
-                    style={
-                      isStaggered
-                        ? {
-                            animation: `tooltip-des-in 380ms cubic-bezier(0.16, 1, 0.3, 1) ${title ? 320 : 200}ms both`,
-                            willChange: "transform, opacity",
-                          }
-                        : undefined
-                    }
-                  >
-                    {resolvedDes}
-                  </div>
-                )}
-                {children}
-              </div>
+              {children}
             </div>
-          )
+            {keys.length > 0 && (
+              <span data-tt-item className="ml-1 flex shrink-0 items-center gap-1">
+                {keys.map((k) => (
+                  <kbd
+                    key={k}
+                    className={cn(
+                      "inline-flex h-5 min-w-5 items-center justify-center rounded-md px-1.5 font-sans text-[11px] font-medium leading-none",
+                      parts.key,
+                    )}
+                  >
+                    {k}
+                  </kbd>
+                ))}
+              </span>
+            )}
+          </div>
         ) : (
           children
         )}
         {showArrow && <TooltipArrow className={arrowClassName} />}
       </div>
-    </TooltipContentContext.Provider>,
-    portalTarget,
+    </ContentContext.Provider>,
+    trigger.ownerDocument.body,
   );
 }

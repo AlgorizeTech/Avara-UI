@@ -8,6 +8,7 @@ import {
   resolveAccent,
 } from "@/lib/accent";
 import { AvatarStack, type StackAvatar } from "./AvatarStackBlock";
+import { ArrowUpRightIcon } from "../ui/animated-icons";
 
 export type RibbonDriftColor =
   | "primary"
@@ -262,7 +263,7 @@ export function RibbonDriftBlock(props: RibbonDriftProps) {
       <style dangerouslySetInnerHTML={{ __html: ribbonKeyframes }} />
       <aside
         className={cn(
-          "group/drift relative isolate w-full max-w-full min-w-0 flex-1 min-h-[460px] sm:min-h-[520px] lg:min-h-[560px] overflow-hidden bg-[#f4f4f8] dark:bg-[#0d0d10] border border-black/5 dark:border-white/5 rounded-3xl",
+          "group/drift relative isolate w-full max-w-full min-w-0 flex-1 min-h-[460px] sm:min-h-[520px] lg:min-h-[560px] overflow-hidden bg-[#f4f4f8] dark:bg-[#0d0d10] rounded-[1.75rem] shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]",
           typeof rounded === "string" && !dynamicRadius ? rounded : "",
           className,
         )}
@@ -286,7 +287,7 @@ export function RibbonDriftBlock(props: RibbonDriftProps) {
         {ribbonsTop && ribbonsTop.length > 0 && (
           <RibbonTrack
             items={ribbonsTop}
-            className="top-[48%] sm:top-[50%] z-[1] -rotate-[7deg]"
+            className="top-[48%] sm:top-[50%] z-[1] -rotate-[7deg] rd-slide-r [--rd-delay:0.05s]"
             duration={marqueeDuration}
             pauseOnHover={pauseOnHover}
           />
@@ -294,12 +295,12 @@ export function RibbonDriftBlock(props: RibbonDriftProps) {
 
         {/* Central 3D Illustration / Character (Layer z-2) */}
         {image && (
-          <div className="absolute inset-[4%_6%_10%] z-[2] pointer-events-none flex items-end justify-center">
+          <div className="rd-rise [--rd-delay:0.12s] absolute inset-[4%_6%_10%] z-[2] pointer-events-none flex items-end justify-center">
             <img
               src={image}
               alt={imageAlt}
               decoding="async"
-              className="size-full object-contain object-bottom select-none"
+              className="rd-float size-full object-contain object-bottom select-none"
             />
           </div>
         )}
@@ -308,7 +309,7 @@ export function RibbonDriftBlock(props: RibbonDriftProps) {
         {ribbonsBottom && ribbonsBottom.length > 0 && (
           <RibbonTrack
             items={ribbonsBottom}
-            className="top-[62%] sm:top-[63%] z-[3] rotate-[5deg]"
+            className="top-[62%] sm:top-[63%] z-[3] rotate-[5deg] rd-slide-l [--rd-delay:0.19s]"
             reverse
             duration={marqueeDuration}
             pauseOnHover={pauseOnHover}
@@ -316,7 +317,7 @@ export function RibbonDriftBlock(props: RibbonDriftProps) {
         )}
 
         {/* Top-Right Logo Badge (Layer z-5) */}
-        <div className="absolute right-3.5 top-3.5 z-[5] flex items-center rounded-full border border-white/70 bg-white/70 px-3.5 py-1.5 sm:px-4 sm:py-2 backdrop-blur-xl dark:border-white/15 dark:bg-[#131316]/70">
+        <div className="rd-rise [--rd-delay:0.26s] absolute right-3.5 top-3.5 z-[5] flex items-center rounded-full bg-white/70 px-3.5 py-1.5 sm:px-4 sm:py-2 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] backdrop-blur-xl dark:bg-[#131316]/70">
           {badge ? (
             badge
           ) : (
@@ -366,7 +367,7 @@ function RibbonTrack({
   return (
     <div
       className={cn(
-        "pointer-events-none absolute -left-[15%] w-[130%] sm:-left-[20%] sm:w-[140%] max-w-none overflow-hidden whitespace-nowrap border-y border-white/70 bg-white/60 py-2 sm:py-2.5 text-xs sm:text-sm font-medium text-[#1b1b22] backdrop-blur-md dark:border-white/15 dark:bg-[#131316]/60 dark:text-[#ececf1] select-none",
+        "pointer-events-none absolute -left-[15%] w-[130%] sm:-left-[20%] sm:w-[140%] max-w-none overflow-hidden whitespace-nowrap bg-white/60 py-2 sm:py-2.5 text-xs sm:text-sm font-medium text-[#1b1b22] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] backdrop-blur-md dark:bg-[#131316]/60 dark:text-[#ececf1] select-none",
         className,
       )}
     >
@@ -383,9 +384,10 @@ function RibbonTrack({
             {row.map((text, i) => (
               <span key={i} className="inline-flex items-center" aria-hidden={half === 1 || i >= items.length}>
                 {text}
-                <span className="mx-[18px] bg-gradient-to-br from-[var(--drift-primary)] to-[var(--drift-secondary)] bg-clip-text text-transparent select-none">
-                  ✦
-                </span>
+                <span
+                  aria-hidden="true"
+                  className="mx-[18px] size-1.5 shrink-0 rotate-45 rounded-[2px] bg-gradient-to-br from-[var(--drift-primary)] to-[var(--drift-secondary)]"
+                />
               </span>
             ))}
           </span>
@@ -479,7 +481,7 @@ function RibbonLogo({
       onClick={(e) => {
         if (!href || href === "#") e.preventDefault();
       }}
-      className="inline-flex items-center gap-2 rounded-lg transition-opacity hover:opacity-90 select-none"
+      className="inline-flex items-center gap-2 rounded-lg transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:opacity-80 select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
     >
       {renderedLogo}
       {(brandName || brandAccent) && (
@@ -534,7 +536,7 @@ function PromoCard({
     <>
       {normalizedAvatars.length > 0 && (
         <div
-          className="shrink-0 relative z-10"
+          className="rd-cell [--rd-delay:0.4s] shrink-0 relative z-10"
           onClick={(e) => e.stopPropagation()}
         >
           <AvatarStack
@@ -549,7 +551,7 @@ function PromoCard({
           />
         </div>
       )}
-      <span className="flex min-w-0 flex-1 flex-col text-left">
+      <span className="rd-cell [--rd-delay:0.46s] flex min-w-0 flex-1 flex-col text-left">
         <span className="text-xs sm:text-sm font-semibold truncate leading-tight text-white">
           {promo.title}
         </span>
@@ -559,24 +561,15 @@ function PromoCard({
       </span>
       <span
         aria-hidden="true"
-        className="grid size-9 sm:size-10 shrink-0 place-items-center rounded-full border border-white/50 bg-white/10 transition-all duration-300 group-hover:rotate-45 group-hover:border-transparent group-hover:bg-[var(--drift-primary)] [&_svg]:size-3.5 sm:[&_svg]:size-4"
+        className="rd-cell [--rd-delay:0.52s] grid size-9 sm:size-10 shrink-0 place-items-center rounded-full bg-white/15 transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:bg-[var(--drift-primary)]"
       >
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={2}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d="M7 7h10v10M7 17 17 7" />
-        </svg>
+        <ArrowUpRightIcon className="size-3.5 sm:size-4" />
       </span>
     </>
   );
 
   const cardClasses =
-    "group absolute inset-x-2.5 sm:inset-x-3.5 bottom-2.5 sm:bottom-3.5 z-[4] flex items-center gap-2.5 sm:gap-3.5 border border-white/30 bg-[#15151c]/60 py-2.5 sm:py-3.5 pl-3 sm:pl-4 pr-2.5 sm:pr-3.5 text-white backdrop-blur-xl transition-all duration-300 hover:bg-[#15151c]/75 rounded-2xl";
+    "rd-rise [--rd-delay:0.33s] group absolute inset-x-2.5 sm:inset-x-3.5 bottom-2.5 sm:bottom-3.5 z-[4] flex items-center gap-2.5 sm:gap-3.5 bg-[#15151c]/60 py-2.5 sm:py-3.5 pl-3 sm:pl-4 pr-2.5 sm:pr-3.5 text-white shadow-[0_24px_48px_-24px_rgb(0_0_0/0.28)] backdrop-blur-xl transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#15151c]/75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring rounded-2xl";
 
   if (promo.href) {
     return (
@@ -617,25 +610,38 @@ const ribbonKeyframes = `
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
-@keyframes ribbon-line-draw {
-  0% {
-    stroke-dashoffset: 320;
-    opacity: 0;
-  }
-  15% {
-    opacity: 1;
-  }
-  45%, 65% {
-    stroke-dashoffset: 0;
-    opacity: 1;
-  }
-  85% {
-    opacity: 1;
-  }
-  100% {
-    stroke-dashoffset: -320;
-    opacity: 0;
-  }
+@keyframes rd-rise {
+  from { opacity: 0; translate: 0 14px; filter: blur(10px); }
+  to { opacity: 1; translate: 0 0; filter: blur(0px); }
+}
+@keyframes rd-cell {
+  from { opacity: 0; translate: -14px 0; filter: blur(10px); }
+  to { opacity: 1; translate: 0 0; filter: blur(0px); }
+}
+@keyframes rd-slide-r {
+  from { opacity: 0; translate: -7% 0; filter: blur(10px); }
+  to { opacity: 1; translate: 0 0; filter: blur(0px); }
+}
+@keyframes rd-slide-l {
+  from { opacity: 0; translate: 7% 0; filter: blur(10px); }
+  to { opacity: 1; translate: 0 0; filter: blur(0px); }
+}
+@keyframes rd-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -8px; }
+}
+@keyframes rd-draw {
+  from { stroke-dashoffset: 320; opacity: 0; }
+  to { stroke-dashoffset: 0; opacity: 1; }
+}
+.rd-rise { animation: rd-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) var(--rd-delay, 0s) backwards; }
+.rd-cell { animation: rd-cell 0.5s cubic-bezier(0.22, 1, 0.36, 1) var(--rd-delay, 0s) backwards; }
+.rd-slide-r { animation: rd-slide-r 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--rd-delay, 0s) backwards; }
+.rd-slide-l { animation: rd-slide-l 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--rd-delay, 0s) backwards; }
+.rd-float { animation: rd-float 9s ease-in-out 1s infinite; }
+.rd-draw { stroke-dasharray: 320; animation: rd-draw 1.1s cubic-bezier(0.22, 1, 0.36, 1) var(--rd-delay, 0s) backwards; }
+@media (prefers-reduced-motion: reduce) {
+  .rd-rise, .rd-cell, .rd-slide-r, .rd-slide-l, .rd-float, .rd-draw { animation: none; }
 }
 `;
 
@@ -662,7 +668,7 @@ export interface RibbonLogosProps extends Omit<React.HTMLAttributes<HTMLDivEleme
   bgColor?: string;
   /** Background classes for ribbon tracks (default: "bg-white/60 dark:bg-[#131316]/60 backdrop-blur-md") */
   ribbonBg?: string;
-  /** Border color classes for ribbon top/bottom edges (default: "border-white/70 dark:border-white/15") */
+  /** Optional border color classes for the ribbon top/bottom edges (default: none, the ribbons are lit by shadow) */
   borderColor?: string;
   /** Marquee speed in seconds (default: 48) */
   speed?: number;
@@ -820,7 +826,7 @@ export function RibbonLogos({
   color = "primary",
   bgColor,
   ribbonBg = "bg-white/60 dark:bg-[#131316]/60 backdrop-blur-md",
-  borderColor = "border-white/70 dark:border-white/15",
+  borderColor,
   speed = 48,
   angle = 5.5,
   pauseOnHover = true,
@@ -861,8 +867,8 @@ export function RibbonLogos({
       <style dangerouslySetInnerHTML={{ __html: ribbonKeyframes }} />
       <div
         className={cn(
-          "group/ribbon relative isolate w-full overflow-hidden py-14 sm:py-20 flex flex-col items-center justify-center select-none rounded-3xl",
-          !hasCustomBg && "bg-[#f4f4f8] dark:bg-[#0d0d10] border border-black/5 dark:border-white/5",
+          "group/ribbon relative isolate w-full overflow-hidden py-14 sm:py-20 flex flex-col items-center justify-center select-none rounded-[1.75rem] shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]",
+          !hasCustomBg && "bg-[#f4f4f8] dark:bg-[#0d0d10]",
           typeof rounded === "string" && !dynamicRadius ? rounded : "",
           className
         )}
@@ -891,7 +897,7 @@ export function RibbonLogos({
 
         {/* Section Heading with Animated Underline */}
         {title && (
-          <div className="relative z-30 mb-8 sm:mb-12 px-4 flex flex-col items-center text-center">
+          <div className="rd-rise [--rd-delay:0.05s] relative z-30 mb-8 sm:mb-12 px-4 flex flex-col items-center text-center">
             <h2 className="font-extrabold tracking-tight text-[#1b1b22] dark:text-[#ececf1] text-2xl sm:text-3xl md:text-4xl max-w-2xl leading-[1.18]">
               {title}
             </h2>
@@ -921,10 +927,7 @@ export function RibbonLogos({
                 stroke={`url(#${lineGradId})`}
                 strokeWidth="2.75"
                 strokeLinecap="round"
-                style={{
-                  strokeDasharray: 320,
-                  animation: "ribbon-line-draw 3.5s ease-in-out infinite",
-                }}
+                className="rd-draw [--rd-delay:0.4s]"
               />
             </svg>
           </div>
@@ -935,7 +938,8 @@ export function RibbonLogos({
           {/* Top-left to bottom-right Ribbon (Angle +angle) */}
           <div
             className={cn(
-              "pointer-events-none absolute w-[160%] -left-[30%] sm:w-[140%] sm:-left-[20%] z-10 border-y py-2.5 sm:py-3 flex items-center overflow-hidden",
+              "rd-slide-r [--rd-delay:0.15s] pointer-events-none absolute w-[160%] -left-[30%] sm:w-[140%] sm:-left-[20%] z-10 py-2.5 sm:py-3 flex items-center overflow-hidden shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]",
+              borderColor && "border-y",
               ribbonBg,
               borderColor
             )}
@@ -972,7 +976,8 @@ export function RibbonLogos({
           {/* Bottom-left to top-right Ribbon (Angle -angle, z-20 with frosted glass so it blurs ribbon 1 beneath) */}
           <div
             className={cn(
-              "pointer-events-none absolute w-[160%] -left-[30%] sm:w-[140%] sm:-left-[20%] z-20 border-y py-2.5 sm:py-3 flex items-center overflow-hidden",
+              "rd-slide-l [--rd-delay:0.25s] pointer-events-none absolute w-[160%] -left-[30%] sm:w-[140%] sm:-left-[20%] z-20 py-2.5 sm:py-3 flex items-center overflow-hidden shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]",
+              borderColor && "border-y",
               ribbonBg,
               borderColor
             )}

@@ -212,7 +212,7 @@ export const SplitScrollStack = React.forwardRef<
         {/* ========================================== */}
         <div
           className={cn(
-            "col-span-1 md:col-span-6 lg:col-span-7 flex flex-col gap-12 sm:gap-24 relative z-10 py-6 sm:py-12",
+            "col-span-1 md:col-span-6 lg:col-span-7 flex flex-col gap-6 sm:gap-10 relative z-10 py-4 sm:py-8",
             stickySide === "left" ? "md:order-2" : "md:order-1",
           )}
         >
@@ -227,34 +227,23 @@ export const SplitScrollStack = React.forwardRef<
                   sectionRefs.current[index] = el;
                 }}
                 className={cn(
-                  "group relative rounded-3xl p-6 sm:p-10 border transition-all duration-500 min-h-[50vh] sm:min-h-[60vh] flex flex-col justify-center",
+                  "group relative rounded-[1.75rem] p-6 sm:p-8 transition-[background-color,box-shadow,opacity,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] min-h-[18rem] sm:min-h-[22rem] flex flex-col justify-center",
                   isActive
-                    ? "bg-card shadow-2xl border-transparent scale-[1.01]"
-                    : "bg-muted/50 border-border/80 opacity-60 hover:opacity-90",
+                    ? "bg-card ring-1 ring-[#F7F7F6] dark:ring-border/60 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]"
+                    : "bg-[#F7F7F6] dark:bg-background/50 opacity-60 hover:opacity-90",
                 )}
-                style={{
-                  borderColor: isActive ? color : undefined,
-                }}
               >
-                {/* Active Side Glowing Bar */}
-                {isActive && (
-                  <div
-                    className="absolute top-6 bottom-6 left-0 w-1.5 rounded-r-full transition-colors duration-300"
-                    style={{ backgroundColor: color }}
-                  />
-                )}
-
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex items-center gap-3.5">
                     {/* Step Badge */}
                     <span
                       className={cn(
-                        "w-11 h-11 rounded-xl flex items-center justify-center font-mono font-semibold text-sm border transition-all duration-300 shadow-sm",
+                        "w-11 h-11 rounded-full flex items-center justify-center font-mono font-semibold text-sm transition-[background-color,color,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
                         isActive
-                          ? "text-primary-foreground border-transparent scale-110"
+                          ? "text-primary-foreground"
                           : isPassed
-                            ? "bg-muted text-foreground border-transparent"
-                            : "bg-muted text-muted-foreground border-border",
+                            ? "bg-[#F7F7F6] dark:bg-background/50 text-foreground"
+                            : "bg-[#F7F7F6] dark:bg-background/50 text-muted-foreground",
                       )}
                       style={{
                         backgroundColor: isActive ? color : undefined,
@@ -315,10 +304,10 @@ export const SplitScrollStack = React.forwardRef<
                       <span
                         key={tIdx}
                         className={cn(
-                          "px-3.5 py-1.5 rounded-xl text-xs font-semibold uppercase tracking-wider border transition-all duration-300",
+                          "px-3.5 py-1.5 rounded-full text-xs font-medium transition-[background-color,color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
                           isActive
-                            ? "border-transparent shadow-xs font-extrabold"
-                            : "bg-transparent border-border text-muted-foreground/70",
+                            ? ""
+                            : "bg-[#F7F7F6] dark:bg-background/50 text-muted-foreground",
                         )}
                         style={{
                           backgroundColor: isActive ? (color.startsWith('#') ? `${color}15` : `color-mix(in srgb, ${color} 15%, transparent)`) : undefined,
@@ -345,16 +334,16 @@ export const SplitScrollStack = React.forwardRef<
           )}
         >
           {/* Decoupled sticky box inside stretching column track */}
-          <div className="sticky top-20 sm:top-28 w-full h-[450px] sm:h-[520px] flex items-center justify-center perspective-[1200px] py-4">
+          <div className="sticky top-6 sm:top-10 w-full h-[400px] sm:h-[440px] flex items-center justify-center perspective-[1200px] py-4">
             <div className="relative w-full h-full max-w-lg">
               {items.map((item, index) => {
                 return (
                   <div
                     key={item.id}
                     className={cn(
-                      "absolute inset-0 w-full h-full rounded-2xl p-6 sm:p-8 border overflow-hidden shadow-xl dark:shadow-2xl flex flex-col justify-between origin-top transition-colors",
+                      "absolute inset-0 w-full h-full rounded-[1.75rem] p-6 sm:p-8 overflow-hidden shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] flex flex-col justify-between origin-top transition-colors",
                       item.color ||
-                        "bg-card text-foreground border-border",
+                        "bg-card text-foreground ring-1 ring-[#F7F7F6] dark:ring-border/60",
                     )}
                     style={deckCardStyle(
                       index,
@@ -365,13 +354,10 @@ export const SplitScrollStack = React.forwardRef<
                       140,
                     )}
                   >
-                    {/* Glassmorphic Top Highlight */}
-                    <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent pointer-events-none" />
-
                     {/* Card Header */}
                     <div className="flex items-center justify-between relative z-10 mb-4">
-                      <span className="px-3.5 py-1 rounded-full bg-muted text-[11px] font-mono font-semibold tracking-widest uppercase border border-border flex items-center gap-2 text-foreground">
-                        <Layers className="w-3.5 h-3.5" /> DECK //{" "}
+                      <span className="px-3.5 py-1 rounded-full bg-[#F7F7F6] dark:bg-background/50 text-xs font-medium flex items-center gap-2 text-foreground">
+                        <Layers className="w-3.5 h-3.5" /> Step{" "}
                         {item.stepNumber}
                       </span>
                       <div
@@ -386,12 +372,12 @@ export const SplitScrollStack = React.forwardRef<
                     </div>
 
                     {/* Card Footer */}
-                    <div className="relative z-10 pt-4 border-t border-border flex items-center justify-between text-xs text-muted-foreground font-medium">
+                    <div className="relative z-10 pt-4 flex items-center justify-between text-xs text-muted-foreground font-medium">
                       <span className="truncate pr-2 font-semibold text-foreground">
                         {item.title}
                       </span>
-                      <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground/70 flex-shrink-0">
-                        SCROLL DRIVEN
+                      <span className="text-xs text-muted-foreground flex-shrink-0">
+                        Keep scrolling
                       </span>
                     </div>
                   </div>

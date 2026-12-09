@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import {
   type FrameHandles,
   type FrameLine,
@@ -21,12 +22,10 @@ const getThemeColor = (c: string) => {
 };
 
 const HEADLINE = "text-[28px] font-semibold text-foreground";
-
-const Label = ({ children }: { children: React.ReactNode }) => (
-  <span className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground">
-    {children}
-  </span>
-);
+const TILE =
+  "grid h-16 w-40 place-items-center rounded-2xl bg-[#F7F7F6] text-sm font-medium text-foreground dark:bg-background/50";
+const BUTTON =
+  "h-11 rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground";
 
 export default function SelectionFrameDemo({
   color = "primary",
@@ -44,20 +43,18 @@ export default function SelectionFrameDemo({
   padding?: number;
   radius?: number;
   /** Which preview to render. */
-  example?: "default" | "handles" | "lines" | "animated" | "usage" | "block";
+  example?: "default" | "handles" | "lines" | "animated" | "usage" | "block" | "select";
 }) {
   const accent = getThemeColor(color);
+  const [selected, setSelected] = useState<string | null>("title");
 
   if (example === "handles") {
     return (
-      <div className="w-full flex flex-wrap items-center justify-center gap-x-16 gap-y-12 min-h-[300px] px-6 relative z-10">
+      <div className="relative z-10 flex min-h-[300px] w-full flex-wrap items-center justify-center gap-x-20 gap-y-16 px-6 pb-12 pt-8">
         {(["square", "circle"] as const).map((h) => (
-          <div key={h} className="flex flex-col items-center gap-5">
-            <SelectionFrame handles={h} padding={6} color={accent} line={line}>
-              <span className={HEADLINE}>Handles</span>
-            </SelectionFrame>
-            <Label>{h}</Label>
-          </div>
+          <SelectionFrame key={h} handles={h} padding={6} radius={24} color={accent} line={line} label={h}>
+            <button type="button" className={BUTTON}>Get started</button>
+          </SelectionFrame>
         ))}
       </div>
     );
@@ -68,17 +65,23 @@ export default function SelectionFrameDemo({
       { label: "solid", line: "solid" },
       { label: "dashed · [4, 4]", line: "dashed" },
       { label: "long · [10, 6]", line: "long" },
-      { label: 'dashed · dash={[1, 3]}', line: "dashed", dash: [1, 3] },
+      { label: "dashed · dash={[1, 3]}", line: "dashed", dash: [1, 3] },
     ];
     return (
-      <div className="w-full grid grid-cols-1 sm:grid-cols-2 place-items-center gap-x-12 gap-y-12 min-h-[300px] px-6 py-10 relative z-10">
+      <div className="relative z-10 grid min-h-[300px] w-full grid-cols-1 place-items-center gap-x-12 gap-y-16 px-6 pb-12 pt-8 sm:grid-cols-2">
         {lines.map((l) => (
-          <div key={l.label} className="flex flex-col items-center gap-5">
-            <SelectionFrame line={l.line} dash={l.dash} padding={6} color={accent} handles={handles}>
-              <span className={HEADLINE}>Lines</span>
-            </SelectionFrame>
-            <Label>{l.label}</Label>
-          </div>
+          <SelectionFrame
+            key={l.label}
+            line={l.line}
+            dash={l.dash}
+            padding={6}
+            radius={22}
+            color={accent}
+            handles={handles}
+            label={l.label}
+          >
+            <div className={TILE}>Layer</div>
+          </SelectionFrame>
         ))}
       </div>
     );
@@ -86,27 +89,29 @@ export default function SelectionFrameDemo({
 
   if (example === "animated") {
     return (
-      <div className="w-full flex flex-wrap items-center justify-center gap-x-16 gap-y-12 min-h-[300px] px-6 relative z-10">
-        <div className="flex flex-col items-center gap-5">
-          <SelectionFrame animated line="dashed" padding={6} color={accent}>
-            <span className={HEADLINE}>Marching</span>
-          </SelectionFrame>
-          <Label>animated · dashed</Label>
-        </div>
-        <div className="flex flex-col items-center gap-5">
-          <SelectionFrame animated line="long" color="#e11d48" handles="circle" padding={6}>
-            <span className={HEADLINE}>Ants</span>
-          </SelectionFrame>
-          <Label>animated · long · circle</Label>
-        </div>
+      <div className="relative z-10 flex min-h-[300px] w-full flex-wrap items-center justify-center gap-x-20 gap-y-16 px-6 pb-12 pt-8">
+        <SelectionFrame animated line="dashed" padding={6} radius={22} color={accent} label="animated · dashed">
+          <div className={TILE}>Marching</div>
+        </SelectionFrame>
+        <SelectionFrame
+          animated
+          line="long"
+          color="#e11d48"
+          handles="circle"
+          padding={6}
+          radius={22}
+          label="animated · long · circle"
+        >
+          <div className={TILE}>Ants</div>
+        </SelectionFrame>
       </div>
     );
   }
 
   if (example === "usage") {
     return (
-      <div className="w-full flex items-center justify-center min-h-[300px] px-6 relative z-10">
-        <span className="text-[42px] font-semibold leading-tight text-center text-foreground">
+      <div className="relative z-10 flex min-h-[300px] w-full items-center justify-center px-6">
+        <span className="text-center text-[42px] font-semibold leading-tight text-foreground">
           Draw attention to what{" "}
           <SelectionFrame animated line="dashed" padding={4} handles="circle" color={accent}>
             matters
@@ -118,31 +123,88 @@ export default function SelectionFrameDemo({
 
   if (example === "block") {
     return (
-      <div className="w-full flex items-center justify-center min-h-[300px] px-6 py-10 relative z-10">
-        <SelectionFrame
-          inline={false}
-          radius={radius}
-          padding={padding}
-          color={accent}
-          handles={handles}
-          line={line}
-          animated={animated}
-          className="w-full max-w-xs"
-        >
-          <div className="rounded-xl border border-border bg-card text-card-foreground p-5 space-y-3">
-            <div className="h-24 rounded-lg bg-gradient-to-br from-sky-400/70 to-indigo-500/70" />
-            <div className="space-y-1.5">
-              <p className="text-sm font-semibold text-foreground">Hero / Cover</p>
-              <p className="text-xs text-muted-foreground">1440 × 720 · Auto layout</p>
+      <div className="w-full">
+        <div className="mx-auto w-full max-w-xl p-4 pb-16 sm:p-6 sm:pb-16 md:p-8 md:pb-16">
+          <SelectionFrame
+            inline={false}
+            radius={radius}
+            padding={padding}
+            color={accent}
+            handles={handles}
+            line={line}
+            animated={animated}
+            label="Hero / Cover · 1440 × 720"
+            className="mx-auto w-full max-w-xs"
+          >
+            <div className="space-y-3 rounded-[1.75rem] bg-card p-4 text-card-foreground shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] ring-1 ring-[#F7F7F6] dark:ring-border/60">
+              <div className="h-28 rounded-[1.25rem] bg-gradient-to-br from-sky-400/70 to-indigo-500/70" />
+              <div className="space-y-1 px-1 pb-1">
+                <p className="text-sm font-medium text-foreground">Hero / Cover</p>
+                <p className="text-xs text-muted-foreground">Auto layout · Fill</p>
+              </div>
             </div>
+          </SelectionFrame>
+        </div>
+      </div>
+    );
+  }
+
+  if (example === "select") {
+    const layers = [
+      {
+        id: "avatar",
+        label: "Avatar · 56",
+        radius: 34,
+        node: (
+          <button
+            type="button"
+            aria-label="Avatar"
+            className="block size-14 rounded-full bg-gradient-to-br from-amber-300 to-rose-400"
+          />
+        ),
+      },
+      {
+        id: "title",
+        label: "Title · 20",
+        radius: 10,
+        node: <button type="button" className="block text-xl font-semibold text-foreground">Mira Okafor</button>,
+      },
+      {
+        id: "action",
+        label: "Button · Primary",
+        radius: 24,
+        node: <button type="button" className={BUTTON}>Follow</button>,
+      },
+    ];
+    return (
+      <div className="w-full">
+        <div className="mx-auto w-full max-w-xl p-4 sm:p-6 md:p-8">
+          <div
+            onClick={() => setSelected(null)}
+            className="mx-auto flex w-full max-w-xs flex-col items-center gap-14 rounded-[1.75rem] bg-card px-6 pb-14 pt-8 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] ring-1 ring-[#F7F7F6] dark:ring-border/60"
+          >
+            {layers.map((l) => (
+              <div key={l.id} onClick={(e) => { e.stopPropagation(); setSelected(l.id); }}>
+                <SelectionFrame
+                  active={selected === l.id}
+                  padding={6}
+                  radius={l.radius}
+                  color={accent}
+                  handles={handles}
+                  label={l.label}
+                >
+                  {l.node}
+                </SelectionFrame>
+              </div>
+            ))}
           </div>
-        </SelectionFrame>
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="w-full flex items-center justify-center min-h-[300px] px-6 relative z-10">
+    <div className="relative z-10 flex min-h-[300px] w-full items-center justify-center px-6 pb-8">
       <SelectionFrame
         padding={6}
         color={accent}
@@ -150,6 +212,7 @@ export default function SelectionFrameDemo({
         line={line}
         animated={animated}
         radius={radius}
+        label="Headline · 28"
       >
         <span className={HEADLINE}>Consistent by Default</span>
       </SelectionFrame>

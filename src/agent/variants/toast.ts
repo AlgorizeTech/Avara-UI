@@ -1,74 +1,47 @@
 import type { PageVariants } from "./types";
 
 /**
- * Toast: 4 card styles of one registry item (`toast`), chosen with the
- * `variant` prop. Types, actions, durations and stacking are props or
- * behaviours, so those examples are not listed. Claims come from
- * src/app/docs/[framework]/toast/page.mdx.
+ * Toast: 2 card skins of one registry item (`toast`), chosen with the
+ * `variant` prop on `ToastProvider`. Types, actions, avatars, in-place updates
+ * and stacking are props or behaviours, so those examples are not listed.
+ * Claims come from src/app/docs/[framework]/toast/page.mdx.
  */
 export const toast: PageVariants = {
   slug: "toast",
-  intro: "A notification system that keeps its own state and animates with the browser's Web Animations API, in four card styles: the default, a glow, frosted glass and a minimal accent bar.",
+  intro: "A provider-and-hook notification system with stacked, blur-soft cards, in two skins: a white card and an inverted solid card.",
   gotchas: [
-    "All four are looks of the one `toast` item: install it once and set `variant` from the index.",
-    "Stacking (`stack`) piles toasts behind the newest one and works with any style; it is a prop, not a design.",
-    "Types (`success`, `error`, `warning`, `info`, `default`), an action button and the duration are props on any style.",
+    "All three are looks of the one `toast` item: install it once and set `variant` on `ToastProvider`.",
+    "The stack is always on (`expand` keeps it open); it is a prop, not a design.",
+    "Types (`success`, `error`, `warning`, `info`, `loading`), `action` and `cancel` buttons, an `icon` slot and the duration are props on any skin.",
   ],
   variants: [
     {
       id: "default",
       label: "Default",
-      group: "Plain",
-      summary: "The standard card with an icon and accent for each toast type.",
-      bestFor: ["notifications on a normal light or dark interface"],
-      avoidIf: ["you want an effect such as a glow or frosted glass"],
-      traits: ["type icon and accent", "default look"],
+      group: "Surface",
+      summary: "A white card lit by a soft shadow, with a tinted status chip and a countdown ring on the close button.",
+      bestFor: ["notifications on a normal light or dark interface", "dashboards, settings and admin screens"],
+      avoidIf: ["you want the toast to stand out sharply from the page"],
+      traits: ["white card", "soft shadow", "status chip"],
       item: "toast",
       demo: "toast",
-      example: "Types",
-      props: { example: "types" },
+      example: "Toast",
+      props: { variant: "default", example: "basic" },
+      setProps: { variant: "default" },
     },
     {
-      id: "minimal",
-      label: "Minimal",
-      group: "Plain",
-      summary: "The card is stripped down to a thin accent bar and text.",
-      bestFor: ["a restrained interface where notifications should be unobtrusive"],
-      avoidIf: ["you want the toast type to be obvious from an icon at a glance"],
-      traits: ["thin accent bar", "text only"],
+      id: "solid",
+      label: "Solid",
+      group: "Surface",
+      summary: "An inverted card, dark on light themes and light on dark, so the notification stands out.",
+      bestFor: ["a calm interface where a notification must be noticed", "confirmations that should feel decisive"],
+      avoidIf: ["you want the toast to blend into the page"],
+      traits: ["inverted colours", "high contrast"],
       item: "toast",
       demo: "toast",
-      example: "Minimal",
-      props: { variant: "minimal", example: "types" },
-      setProps: { variant: "minimal" },
-    },
-    {
-      id: "glow",
-      label: "Glow",
-      group: "Effects",
-      summary: "The card is surrounded by a coloured halo, built for dark surfaces.",
-      bestFor: ["a dark interface where notifications should stand out"],
-      avoidIf: ["your surface is light, since the glow is built for dark ones"],
-      traits: ["coloured halo", "for dark surfaces"],
-      item: "toast",
-      demo: "toast",
-      example: "Glow",
-      props: { variant: "glow", example: "types" },
-      setProps: { variant: "glow" },
-    },
-    {
-      id: "glass",
-      label: "Glass",
-      group: "Effects",
-      summary: "A frosted card with the type accent bleeding in from the icon corner, solid badge icons and a centred close button.",
-      bestFor: ["an interface over imagery or gradients"],
-      avoidIf: ["the background is plain and there is nothing to frost"],
-      traits: ["frosted card", "accent bleed from the icon", "solid badge icons"],
-      item: "toast",
-      demo: "toast",
-      example: "Glass",
-      props: { variant: "glass", example: "types" },
-      setProps: { variant: "glass" },
+      example: "Solid",
+      props: { variant: "solid", example: "types" },
+      setProps: { variant: "solid" },
     },
   ],
 };

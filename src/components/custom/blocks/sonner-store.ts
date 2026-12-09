@@ -1,88 +1,104 @@
 "use client";
 
-export type ToastType = "default" | "success" | "error" | "info";
+import type { ToastData } from "@/components/custom/ui/toast-stack";
 
-export interface ToastAction {
-  label: string;
-  onClick: () => void;
+export type {
+  ToastButton,
+  ToastData as ToastProps,
+  ToastType,
+} from "@/components/custom/ui/toast-stack";
+
+/** Everything a toast can carry besides its title. Pass an existing `id` to update that toast in place. */
+export type ToastOptions = Partial<Omit<ToastData, "title">>;
+
+interface PromiseMessages<T> {
+  loading: string;
+  success: string | ((value: T) => string);
+  error: string | ((reason: unknown) => string);
 }
 
-export interface ToastProps {
-  id: string;
-  title: string;
-  description?: string;
-  type?: ToastType;
-  duration?: number;
-  action?: ToastAction;
-}
-
-export type ToastOptions = Omit<ToastProps, "id" | "title">;
+type Listener = (toasts: ToastData[]) => void;
 
 export class ToastObserver {
-  private toasts: ToastProps[] = [];
-  private listeners: Set<(toasts: ToastProps[]) => void> = new Set();
-  private timers = new Map<string, ReturnType<typeof setTimeout>>();
+  private toasts: ToastData[] = [];
+  private listeners = new Set<Listener>();
 
-  subscribe(listener: (toasts: ToastProps[]) => void) {
+  /** `limit` is how many toasts the channel keeps; the oldest leave first. */
+  constructor(private limit = 5) {}
+
+  subscribe(listener: Listener) {
     this.listeners.add(listener);
     return () => {
       this.listeners.delete(listener);
     };
   }
 
-  private notify() {
-    this.listeners.forEach((listener) => listener([...this.toasts]));
+  /** Newest first. */
+  getToasts() {
+    return [...this.toasts];
   }
 
-  add(title: string, options?: ToastOptions) {
-    const id = Math.random().toString(36).substring(2, 9);
-    const newToast: ToastProps = { id, title, duration: 4000, ...options };
+  private notify() {
+    const snapshot = this.getToasts();
+    this.listeners.forEach((listener) => listener(snapshot));
+  }
 
-    // Newest first, at most 5 in the stack. Toasts pushed out lose their timer.
-    const next = [newToast, ...this.toasts];
-    next.slice(5).forEach((dropped) => this.clearTimer(dropped.id));
-    this.toasts = next.slice(0, 5);
-    this.notify();
-
-    if (newToast.duration !== Infinity) {
-      this.timers.set(
-        id,
-        setTimeout(() => this.dismiss(id), newToast.duration),
-      );
+  add(title: string, options: ToastOptions = {}) {
+    const id = options.id ?? Math.random().toString(36).slice(2, 9);
+    const next: ToastData = { ...options, id, title };
+    const at = this.toasts.findIndex((t) => t.id === id);
+    if (at >= 0) {
+      // Same id: swap the content where it stands, so a loading toast becomes its result.
+      this.toasts = this.toasts.map((t, i) => (i === at ? { ...t, ...next } : t));
+    } else {
+      this.toasts = [next, ...this.toasts].slice(0, this.limit);
     }
+    this.notify();
     return id;
   }
 
   dismiss(id: string) {
-    this.clearTimer(id);
     this.toasts = this.toasts.filter((t) => t.id !== id);
     this.notify();
   }
 
   clear() {
-    this.timers.forEach((timer) => clearTimeout(timer));
-    this.timers.clear();
     this.toasts = [];
     this.notify();
-  }
-
-  private clearTimer(id: string) {
-    const timer = this.timers.get(id);
-    if (timer) clearTimeout(timer);
-    this.timers.delete(id);
   }
 }
 
 function createToast(observer: ToastObserver) {
+  const typed =
+    (type: NonNullable<ToastData["type"]>) => (title: string, options?: ToastOptions) =>
+      observer.add(title, { ...options, type });
+
   return Object.assign(
     (title: string, options?: ToastOptions) => observer.add(title, options),
     {
-      success: (title: string, options?: ToastOptions) =>
-        observer.add(title, { ...options, type: "success" as const }),
-      error: (title: string, options?: ToastOptions) =>
-        observer.add(title, { ...options, type: "error" as const }),
-      info: (title: string, options?: ToastOptions) =>
-        observer.add(title, { ...options, type: "info" as const }),
+      success: typed("success"),
+      error: typed("error"),
+      warning: typed("warning"),
+      info: typed("info"),
+      /** Stays until you update or dismiss it. */
+      loading: typed("loading"),
+      /** Shows a loading toast, then turns it into the success or error message. Resolves with the promise's own result. */
+      promise<T>(promise: Promise<T>, messages: PromiseMessages<T>, options?: ToastOptions) {
+        const id = observer.add(messages.loading, { ...options, type: "loading" });
+        promise.then(
+          (value) =>
+            observer.add(
+              typeof messages.success === "function" ? messages.success(value) : messages.success,
+              { ...options, id, type: "success" },
+            ),
+          (reason) =>
+            observer.add(
+              typeof messages.error === "function" ? messages.error(reason) : messages.error,
+              { ...options, id, type: "error" },
+            ),
+        );
+        return promise;
+      },
       dismiss: (id: string) => observer.dismiss(id),
       clear: () => observer.clear(),
     },
@@ -95,8 +111,8 @@ function createToast(observer: ToastObserver) {
  * each should show only its own toasts, then pass `toastState` to
  * `<Toaster store={...} />`.
  */
-export function createToastStore() {
-  const toastState = new ToastObserver();
+export function createToastStore(options: { limit?: number } = {}) {
+  const toastState = new ToastObserver(options.limit);
   return { toastState, toast: createToast(toastState) };
 }
 

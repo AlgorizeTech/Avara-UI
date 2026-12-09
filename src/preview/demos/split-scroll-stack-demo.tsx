@@ -1,113 +1,105 @@
 "use client";
 
 import {
-  ScrollStackItem,
+  type ScrollStackItem,
   SplitScrollStack,
 } from "@/components/custom/blocks/SplitScrollStackBlock";
 import {
-  BarChart3,
-  Cpu,
-  LayoutTemplate,
-  Smartphone,
-  Sparkles,
-} from "lucide-react";
-import { useRef, useState } from "react";
+  ChartNoAxesColumnIcon,
+  CpuIcon,
+  LayoutGridIcon,
+  SmartphoneIcon,
+} from "@/components/custom/ui/animated-icons";
+import { useRef } from "react";
 
-const getThemeColorHex = (c: string) => {
-  if (c.startsWith("#")) return c;
-  const map: Record<string, string> = { primary: "var(--primary)", default: "var(--primary)", indigo: "#6366f1", rose: "#f43f5e", emerald: "#10b981", lavender: "#9b8afb" };
-  return map[c] || "var(--primary)";
-};
+const surface =
+  "bg-card shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]";
+const well = "bg-[#F7F7F6] dark:bg-background/50";
+const chip = `rounded-full ${well} px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground`;
 
-// Abstract UI Mockups for the Stack Cards
-const MockLandingView = () => (
-  <div className="w-full h-full flex flex-col gap-3 justify-center">
-    <div className="flex items-center gap-2 mb-2">
-      <LayoutTemplate className="w-8 h-8 text-amber-500 dark:text-amber-400" />
-      <span className="text-lg font-semibold text-foreground tracking-tight">
-        High-Converting UI
+// Card bodies: one well with a few lit surfaces inside it.
+const LandingView = () => (
+  <div className={`${well} flex h-full flex-col justify-center gap-3 rounded-[1.25rem] p-4`}>
+    <div className="flex items-center gap-2.5">
+      <span className={`${surface} flex size-9 items-center justify-center rounded-full text-primary`}>
+        <LayoutGridIcon className="size-4" animated={false} />
       </span>
+      <span className="text-base font-semibold tracking-tight">High-converting layouts</span>
     </div>
-    <div className="w-full h-24 rounded-xl bg-foreground/5 border border-border p-4 flex flex-col justify-between relative overflow-hidden shadow-inner">
-      <div className="w-2/3 h-3 bg-foreground/20 rounded-full" />
-      <div className="w-1/2 h-2.5 bg-foreground/10 rounded-full" />
-      <div className="flex gap-2 mt-auto">
-        <div className="h-6 w-20 rounded-md bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-[10px] font-semibold text-amber-600 dark:text-amber-300">
-          CTA Button
+    <div className={`${surface} flex flex-col gap-3 rounded-[1.25rem] p-4`}>
+      <div className="h-2.5 w-2/3 rounded-full bg-foreground/15" />
+      <div className="h-2 w-1/2 rounded-full bg-foreground/[0.08]" />
+      <div className="mt-1 flex gap-2">
+        <span className="rounded-full bg-primary px-3.5 py-1.5 text-xs font-medium text-primary-foreground">
+          Start free
+        </span>
+        <span className={`${chip} px-3.5 py-1.5 text-xs`}>See demo</span>
+      </div>
+    </div>
+  </div>
+);
+
+const SaaSView = () => (
+  <div className={`${well} flex h-full flex-col justify-center gap-3 rounded-[1.25rem] p-4`}>
+    <div className="flex items-center gap-2.5">
+      <span className={`${surface} flex size-9 items-center justify-center rounded-full text-primary`}>
+        <ChartNoAxesColumnIcon className="size-4" animated={false} />
+      </span>
+      <span className="text-base font-semibold tracking-tight">Dashboard architecture</span>
+    </div>
+    <div className="grid grid-cols-2 gap-3">
+      <div className={`${surface} flex flex-col gap-2 rounded-[1.25rem] p-4`}>
+        <span className="text-xs text-muted-foreground">MRR growth</span>
+        <span className="text-xl font-semibold tabular-nums tracking-tight">+148.2%</span>
+      </div>
+      <div className={`${surface} flex flex-col gap-2 rounded-[1.25rem] p-4`}>
+        <span className="text-xs text-muted-foreground">Active users</span>
+        <span className="text-xl font-semibold tabular-nums tracking-tight">24,892</span>
+      </div>
+    </div>
+  </div>
+);
+
+const AIView = () => (
+  <div className={`${well} flex h-full flex-col justify-center gap-3 rounded-[1.25rem] p-4`}>
+    <div className="flex items-center gap-2.5">
+      <span className={`${surface} flex size-9 items-center justify-center rounded-full text-primary`}>
+        <CpuIcon className="size-4" animated={false} />
+      </span>
+      <span className="text-base font-semibold tracking-tight">Retrieval pipeline</span>
+    </div>
+    <div className={`${surface} flex flex-col gap-1 rounded-[1.25rem] p-2`}>
+      {[
+        { label: "Documents chunked", value: "1,284" },
+        { label: "Embeddings synced", value: "1.2 ms" },
+        { label: "Streaming tokens", value: "Ready" },
+      ].map((row) => (
+        <div key={row.label} className="flex items-center gap-3 rounded-2xl px-3 py-2">
+          <span className="size-2 rounded-full bg-emerald-500" />
+          <span className="flex-1 text-sm">{row.label}</span>
+          <span className={chip}>{row.value}</span>
         </div>
-        <div className="h-6 w-16 rounded-md bg-foreground/10" />
-      </div>
+      ))}
     </div>
   </div>
 );
 
-const MockSaaSView = () => (
-  <div className="w-full h-full flex flex-col gap-3 justify-center">
-    <div className="flex items-center gap-2 mb-1">
-      <BarChart3 className="w-8 h-8 text-indigo-500 dark:text-indigo-400" />
-      <span className="text-lg font-semibold text-foreground tracking-tight">
-        SaaS Dashboard Architecture
+const MobileView = () => (
+  <div className={`${well} flex h-full items-center justify-between gap-4 rounded-[1.25rem] p-4`}>
+    <div className="flex flex-col gap-2">
+      <span className={`${surface} flex size-9 items-center justify-center rounded-full text-primary`}>
+        <SmartphoneIcon className="size-4" animated={false} />
       </span>
-    </div>
-    <div className="grid grid-cols-2 gap-3 w-full">
-      <div className="h-20 rounded-xl bg-indigo-500/10 border border-indigo-500/20 p-3 flex flex-col justify-between">
-        <span className="text-[10px] text-indigo-600 dark:text-indigo-300 font-mono uppercase">
-          MRR Growth
-        </span>
-        <span className="text-xl font-bold text-foreground">+148.2%</span>
-      </div>
-      <div className="h-20 rounded-xl bg-foreground/5 border border-border p-3 flex flex-col justify-between">
-        <span className="text-[10px] text-muted-foreground font-mono uppercase">
-          Active Users
-        </span>
-        <span className="text-xl font-bold text-foreground">24,892</span>
-      </div>
-    </div>
-  </div>
-);
-
-const MockAIView = () => (
-  <div className="w-full h-full flex flex-col gap-3 justify-center">
-    <div className="flex items-center gap-2 mb-1">
-      <Cpu className="w-8 h-8 text-emerald-500 dark:text-emerald-400" />
-      <span className="text-lg font-semibold text-foreground tracking-tight">
-        AI & LLM Integration
-      </span>
-    </div>
-    <div className="w-full rounded-xl bg-foreground/5 border border-emerald-500/30 p-3.5 font-mono text-xs text-emerald-600 dark:text-emerald-400/90 flex flex-col gap-1.5 shadow-sm">
-      <div className="flex items-center justify-between text-[10px] text-emerald-600/80 dark:text-emerald-500/60 border-b border-emerald-500/20 pb-1">
-        <span>TERMINAL // AI_ENGINE</span>
-        <span>STATUS: ACTIVE</span>
-      </div>
-      <p className="mt-1 text-[11px]">&gt; Initializing RAG pipeline...</p>
-      <p className="text-[11px]">&gt; Vector embeddings synced (1.2ms)</p>
-      <p className="text-emerald-700 dark:text-white font-semibold animate-pulse">
-        &gt; Ready for token streaming_
+      <span className="text-base font-semibold tracking-tight">Mobile first</span>
+      <p className="max-w-[180px] text-xs leading-relaxed text-muted-foreground">
+        Smooth 60 fps on iOS and Android from one codebase.
       </p>
     </div>
-  </div>
-);
-
-const MockMobileView = () => (
-  <div className="w-full h-full flex items-center justify-between gap-4">
-    <div className="flex flex-col justify-center gap-2">
-      <div className="flex items-center gap-2">
-        <Smartphone className="w-8 h-8 text-rose-500 dark:text-rose-400" />
-        <span className="text-lg font-semibold text-foreground tracking-tight">
-          Mobile First
-        </span>
-      </div>
-      <p className="text-xs text-muted-foreground max-w-[180px] leading-relaxed">
-        Silky 60fps native performance across iOS and Android ecosystems.
-      </p>
-    </div>
-    <div className="w-28 h-36 rounded-2xl bg-foreground/5 border-2 border-foreground/20 p-2 flex flex-col gap-2 shadow-lg flex-shrink-0 relative">
-      <div className="w-8 h-1.5 bg-foreground/20 rounded-full mx-auto" />
-      <div className="w-full h-12 rounded-lg bg-rose-500/10 dark:bg-rose-500/20 border border-rose-500/30 mt-1 flex items-center justify-center">
-        <Sparkles className="w-5 h-5 text-rose-500 dark:text-rose-400 animate-spin" />
-      </div>
-      <div className="w-3/4 h-2 bg-foreground/15 rounded-full mt-auto" />
-      <div className="w-1/2 h-2 bg-foreground/10 rounded-full" />
+    <div className={`${surface} flex h-36 w-24 shrink-0 flex-col gap-2 rounded-[1.25rem] p-2.5`}>
+      <div className="mx-auto h-1.5 w-8 rounded-full bg-foreground/15" />
+      <div className="h-12 rounded-xl bg-primary/10" />
+      <div className="mt-auto h-2 w-3/4 rounded-full bg-foreground/15" />
+      <div className="h-2 w-1/2 rounded-full bg-foreground/[0.08]" />
     </div>
   </div>
 );
@@ -116,91 +108,68 @@ const items: ScrollStackItem[] = [
   {
     id: "landing",
     stepNumber: "01",
-    title: "Landing Page Design",
+    title: "Landing pages",
     description:
-      "Most landing pages fail quietly. Traffic comes in, nothing happens. We engineer high-converting layouts with scroll-triggered GSAP animations that capture attention.",
-    tags: ["Conversion Focused", "Figma To Code", "Mobile First"],
-    color: "bg-card border-border text-card-foreground",
-    cardContent: <MockLandingView />,
+      "Most landing pages fail quietly: traffic comes in and nothing happens. We build layouts that earn the click, with scroll motion that holds attention.",
+    tags: ["Conversion focused", "Figma to code", "Mobile first"],
+    cardContent: <LandingView />,
   },
   {
     id: "saas",
     stepNumber: "02",
-    title: "SaaS Product Development",
+    title: "SaaS products",
     description:
-      "Every successful SaaS product starts with a complex problem. We build modular, multi-tenant web applications designed to scale cleanly to millions of requests.",
-    tags: [
-      "Multi-Tenant Architecture",
-      "Stripe Integration",
-      "Real-Time Sync",
-    ],
-    color: "bg-card border-border text-card-foreground",
-    cardContent: <MockSaaSView />,
+      "Every good SaaS starts with a hard problem. We build modular, multi-tenant apps that scale cleanly to millions of requests.",
+    tags: ["Multi-tenant", "Stripe billing", "Real-time sync"],
+    cardContent: <SaaSView />,
   },
   {
     id: "ai",
     stepNumber: "03",
-    title: "AI Product Development",
+    title: "AI products",
     description:
-      "Building an AI product is not about just plugging in an API. We fine-tune custom LLM models, engineer vector RAG pipelines, and build streaming chat UIs.",
-    tags: [
-      "LLM API Integration",
-      "Vector RAG Setup",
-      "Custom Model Training",
-    ],
-    color: "bg-card border-border text-card-foreground",
-    cardContent: <MockAIView />,
+      "An AI product is more than an API key. We wire retrieval pipelines, evaluate models and build streaming chat that feels instant.",
+    tags: ["LLM integration", "Vector search", "Streaming UI"],
+    cardContent: <AIView />,
   },
   {
     id: "mobile",
     stepNumber: "04",
-    title: "Mobile App Development",
+    title: "Mobile apps",
     description:
-      "Building a mobile app shouldn't mean managing two separate codebases. We deploy unified architectures with silky native device performance.",
-    tags: ["iOS & Android", "Single Codebase Build", "App Store Submission"],
-    color: "bg-card border-border text-card-foreground",
-    cardContent: <MockMobileView />,
+      "Shipping mobile should not mean two codebases. One architecture, native-feeling performance, store submission included.",
+    tags: ["iOS and Android", "Single codebase", "Store submission"],
+    cardContent: <MobileView />,
   },
 ];
 
-export default function SplitScrollStackDemo({
+export default function SplitScrollStackExample({
   stickySide = "right",
   cardDepthScale = 0.06,
   cardOffset = 20,
-  color = "primary",
 }: {
   stickySide?: "left" | "right";
   cardDepthScale?: number;
   cardOffset?: number;
-  color?: string;
 }) {
   const viewportRef = useRef<HTMLDivElement>(null);
-  const [, setActiveStepIndex] = useState(0);
 
   return (
-    <div
-      className="w-full rounded-2xl border border-border bg-muted/50 relative overflow-hidden transition-colors"
-      style={{ "--theme-color": getThemeColorHex(color) } as React.CSSProperties}
-    >
-      {/* Scroll instruction banner */}
-      <div className="hidden md:block absolute top-4 left-1/2 -translate-x-1/2 z-30 bg-background/90 backdrop-blur-md text-foreground text-[11px] font-semibold uppercase tracking-widest px-4 py-1.5 rounded-full border border-border pointer-events-none shadow-lg">
-        ↓ Scroll inside preview box to trigger stack ↓
-      </div>
-
-      {/* Internal Scrollable Viewport */}
-      <div
-        ref={viewportRef}
-        className="w-full h-[680px] overflow-y-auto overflow-x-hidden custom-scrollbar px-6 sm:px-12 relative"
-      >
-        <SplitScrollStack
-          items={items}
-          stickySide={stickySide}
-          cardDepthScale={cardDepthScale}
-          cardOffset={cardOffset}
-          color={getThemeColorHex(color)}
-          scrollerRef={viewportRef}
-          onActiveIndexChange={setActiveStepIndex}
-        />
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-6xl p-4 sm:p-6 md:p-8">
+        {/* The deck scrolls inside this box. On a full page, drop the box and `scrollerRef`. */}
+        <div
+          ref={viewportRef}
+          className="h-[560px] w-full overflow-y-auto overflow-x-hidden rounded-[1.75rem] px-1 sm:px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          <SplitScrollStack
+            items={items}
+            stickySide={stickySide}
+            cardDepthScale={cardDepthScale}
+            cardOffset={cardOffset}
+            scrollerRef={viewportRef}
+          />
+        </div>
       </div>
     </div>
   );

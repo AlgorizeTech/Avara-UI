@@ -890,7 +890,9 @@
     "fan-stack": "Fan Stack"
   },
   "scroll-stack": {
-    "card-gap": "Scroll Stack — Card gap"
+    "stack": "Scroll Stack — Stack",
+    "deck": "Scroll Stack — Deck",
+    "pile": "Scroll Stack — Pile"
   },
   "sticky-scroll-stack": {
     "sticky-stack": "Sticky Scroll Stack — Sticky stack",
@@ -904,15 +906,13 @@
     "pinned-right": "Split Scroll Stack — Pinned right",
     "pinned-left": "Split Scroll Stack — Pinned left"
   },
-  "horizontal-scroll-stack": {
-    "horizontal-scroll-stack": "Horizontal Scroll Stack",
-    "horizontal-rail-track": "Horizontal Scroll Stack — Shorter Rail"
-  },
   "secure-envelope": {
-    "confidential-folder-slide-out-sleeve-stay-hungry-variant": "Secure Envelope — Confidential Folder (Slide-Out Sleeve / Stay Hungry Variant)",
-    "biometric-nfc-smartcard-quantum-vault-variant": "Secure Envelope — Biometric NFC SmartCard (Quantum Vault Variant)",
-    "auto-flip-classic-voucher-classified": "Secure Envelope — Auto Flip (Classic Voucher / Classified)",
-    "train-online-ticket-hyperbolt-express-variant": "Secure Envelope — Train Online Ticket (Hyperbolt Express Variant)"
+    "reward-voucher-that-slides-out-and-flips-to-its-terms": "Secure Envelope — Reward voucher that slides out and flips to its terms",
+    "confidential-dossier-folder-with-a-stamped-slide-out-memo-card": "Secure Envelope — Confidential dossier folder with a stamped slide-out memo card",
+    "biometric-smart-id-card-in-a-key-vault-sleeve": "Secure Envelope — Biometric smart ID card in a key-vault sleeve",
+    "rail-ticket-with-route-seat-details-and-a-barcode-stub": "Secure Envelope — Rail ticket with route, seat details and a barcode stub",
+    "airline-boarding-pass-with-route-codes-and-flight-details": "Secure Envelope — Airline boarding pass with route codes and flight details",
+    "event-invitation-built-from-the-envelope-parts": "Secure Envelope — Event invitation built from the envelope parts"
   },
   "select": {
     "select": "Select",
@@ -927,6 +927,7 @@
     "lines": "Selection Frame — Lines",
     "animated": "Selection Frame — Animated",
     "inline-in-text": "Selection Frame — Inline in text",
+    "select-layers": "Selection Frame — Select layers",
     "block-radius": "Selection Frame — Block & radius"
   },
   "sidebar": {
@@ -955,10 +956,10 @@
   "sonner": {
     "sonner": "Sonner",
     "types": "Sonner — Types",
-    "with-action": "Sonner — With action",
-    "stacking": "Sonner — Stacking",
-    "always-expanded": "Sonner — Always expanded",
-    "duration": "Sonner — Duration",
+    "actions": "Sonner — Actions",
+    "promise": "Sonner — Promise",
+    "rich-notifications": "Sonner — Rich notifications",
+    "collapsed-stack": "Sonner — Collapsed stack",
     "position": "Sonner — Position"
   },
   "split-flap": {
@@ -998,7 +999,9 @@
     "team-members": "Table — Team members"
   },
   "table-of-contents": {
-    "table-of-contents-left-side-navigation": "Table Of Contents — Table of Contents (Left Side Navigation)"
+    "reader-card-gray-rail-white-page": "Table Of Contents — Reader card (gray rail, white page)",
+    "docs-page-outline": "Table Of Contents — Docs page outline",
+    "line-blog-and-changelog": "Table Of Contents — Line (blog and changelog)"
   },
   "tech-stack": {
     "built-with": "Tech Stack — Built with",
@@ -1006,11 +1009,12 @@
     "one-group": "Tech Stack — One group"
   },
   "terminal": {
-    "terminal": "Terminal",
-    "any-language": "Terminal — Any language",
+    "install-tabs": "Terminal — Install tabs",
+    "live-session": "Terminal — Live session",
+    "file-tabs": "Terminal — File tabs",
     "glass": "Terminal — Glass",
     "minimal": "Terminal — Minimal",
-    "without-header-controls": "Terminal — Without header controls"
+    "read-only-code": "Terminal — Read-only code"
   },
   "text-animation": {
     "text-animation": "Text Animation",
@@ -1059,45 +1063,46 @@
     "lift-on-hover": "Tilted Card — Lift on hover"
   },
   "timeline": {
-    "timeline": "Timeline",
+    "order-tracking": "Timeline — Order tracking",
+    "inset-cards": "Timeline — Inset cards",
     "center-layout": "Timeline — Center layout",
     "right-layout": "Timeline — Right layout",
     "minimal": "Timeline — Minimal",
-    "glass": "Timeline — Glass",
-    "without-the-entrance": "Timeline — Without the entrance"
+    "glass": "Timeline — Glass"
   },
   "toast": {
     "toast": "Toast",
     "types": "Toast — Types",
-    "with-action": "Toast — With action",
-    "duration": "Toast — Duration",
-    "glow": "Toast — Glow",
-    "glass": "Toast — Glass",
-    "stacked": "Toast — Stacked",
-    "minimal": "Toast — Minimal"
+    "actions": "Toast — Actions",
+    "update-in-place": "Toast — Update in place",
+    "collapsed-stack": "Toast — Collapsed stack",
+    "position": "Toast — Position",
+    "solid": "Toast — Solid"
   },
   "toggle": {
-    "soft": "Toggle — Soft",
-    "solid": "Toggle — Solid",
-    "icon-only": "Toggle — Icon only",
+    "save": "Toggle — Save",
+    "call-controls": "Toggle — Call controls",
+    "formatting": "Toggle — Formatting",
+    "notifications": "Toggle — Notifications",
+    "integrations": "Toggle — Integrations",
     "sizes": "Toggle — Sizes",
     "disabled": "Toggle — Disabled"
   },
   "toggle-group": {
-    "segmented": "Toggle Group — Segmented",
-    "solid": "Toggle Group — Solid",
-    "chips": "Toggle Group — Chips",
-    "payment": "Toggle Group — Payment",
+    "alignment": "Toggle Group — Alignment",
+    "formatting": "Toggle Group — Formatting",
+    "reporting-period": "Toggle Group — Reporting period",
+    "billing": "Toggle Group — Billing",
+    "checkout": "Toggle Group — Checkout",
+    "stack-picker": "Toggle Group — Stack picker",
     "sizes": "Toggle Group — Sizes",
-    "multiple": "Toggle Group — Multiple",
     "disabled": "Toggle Group — Disabled"
   },
   "tooltip": {
-    "without-arrow": "Tooltip — Without Arrow",
-    "with-arrow": "Tooltip — With Arrow",
-    "with-arrow-animated": "Tooltip — With Arrow & Animated",
-    "with-staggered-content-animation": "Tooltip — With Staggered Content Animation",
-    "with-expanding-content": "Tooltip — With Expanding Content"
+    "editor-toolbar": "Tooltip — Editor toolbar",
+    "team-presence": "Tooltip — Team presence",
+    "app-rail": "Tooltip — App rail",
+    "field-help": "Tooltip — Field help"
   },
   "top-destinations": {
     "dual-row-parallax-travel": "Top Destinations — Dual-row parallax travel"
@@ -1109,10 +1114,11 @@
     "user-graph": "User Graph"
   },
   "verify-badge": {
-    "verify-badge": "Verify Badge",
+    "profile-header": "Verify Badge — Profile header",
     "sizes": "Verify Badge — Sizes",
-    "static": "Verify Badge — Static",
-    "in-context": "Verify Badge — In context"
+    "labelled-pill": "Verify Badge — Labelled pill",
+    "verification-tiers": "Verify Badge — Verification tiers",
+    "explained-on-hover": "Verify Badge — Explained on hover"
   },
   "vertical-tabs": {
     "horizontal-tabs": "Tabs — Horizontal tabs",

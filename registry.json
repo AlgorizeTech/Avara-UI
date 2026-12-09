@@ -3299,7 +3299,7 @@
       "type": "registry:component",
       "title": "Horizontal Rail",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 6 scroll stack variants: https://avaraui.com/view/scroll-stack. This is the Horizontal rail. Skip the question if the user already named one. A horizontal sliding rail layout with smooth drag inertia, snapping cards, and navigation controls. Use it for showcasing products, media cards, or horizontal content.",
+      "description": "A horizontal sliding rail layout with smooth drag inertia, snapping cards, and navigation controls. Use it for showcasing products, media cards, or horizontal content.",
       "categories": [
         "layout",
         "scroll",
@@ -3327,7 +3327,7 @@
       "type": "registry:component",
       "title": "Horizontal Scroll Stack",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 6 scroll stack variants: https://avaraui.com/view/scroll-stack. This is the Horizontal scroll stack. Skip the question if the user already named one. A section that converts vertical scrolling into horizontal card movement with a progress indicator. Use it for process timelines and step sequences.",
+      "description": "A section that converts vertical scrolling into horizontal card movement with a progress indicator. Use it for process timelines and step sequences.",
       "categories": [
         "scroll",
         "marketing"
@@ -5185,6 +5185,7 @@
       "dependencies": [],
       "registryDependencies": [
         "https://avaraui.com/r/avatar-stack.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
@@ -5350,7 +5351,7 @@
       "type": "registry:component",
       "title": "Scroll Stack",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 6 scroll stack variants: https://avaraui.com/view/scroll-stack. This is the Scroll stack. Skip the question if the user already named one. Cards that stack and scale as the page scrolls, revealing each in turn. Use it for step-by-step feature walkthroughs.",
+      "description": "Ask the user to pick one of 6 scroll stack variants: https://avaraui.com/view/scroll-stack. This item holds 3 of them as looks of one component (scroll-stack, scroll-stack-deck, scroll-stack-pile). Skip the question if the user already named one. Cards that stack and scale as the page scrolls, revealing each in turn. Use it for step-by-step feature walkthroughs.",
       "categories": [
         "scroll",
         "marketing"
@@ -5373,7 +5374,7 @@
       "type": "registry:component",
       "title": "Secure Envelope",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 4 secure envelope variants: https://avaraui.com/view/secure-envelope. This item holds 4 of them as looks of one component (confidential-folder, smart-card, classic-voucher, train-ticket). Skip the question if the user already named one. An interactive classified security envelope & travel pass sleeve component featuring a secret card that glides out horizontally on hover and elevates gracefully onto the cover on click with 3D flip physics.",
+      "description": "Ask the user to pick one of 5 secure envelope variants: https://avaraui.com/view/secure-envelope. This item holds 5 of them as looks of one component (confidential-folder, smart-card, classic-voucher, train-ticket, boarding-pass). Skip the question if the user already named one. An interactive classified security envelope & travel pass sleeve component featuring a secret card that glides out horizontally on hover and elevates gracefully onto the cover on click with 3D flip physics.",
       "categories": [
         "data-display",
         "marketing",
@@ -5381,6 +5382,7 @@
       ],
       "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
@@ -5393,9 +5395,14 @@
           "path": "src/lib/accent.ts",
           "type": "registry:component",
           "target": "lib/accent.ts"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named export: SecureEnvelope (also ConfidentialFolder)."
+      "docs": "Named exports: Envelope with EnvelopeSleeve, EnvelopeCard and content parts; ready-made VoucherEnvelope, FolderEnvelope, SmartCardEnvelope, TrainTicketEnvelope, BoardingPassEnvelope. SecureEnvelope (also ConfidentialFolder) is deprecated."
     },
     {
       "name": "select",
@@ -5570,14 +5577,13 @@
       "type": "registry:component",
       "title": "Sonner",
       "author": "AlgorizeTech",
-      "description": "A stacked toast notifier driven by a module-level function rather than a React context. Use it when you want to fire notifications from outside the component tree.",
+      "description": "A stacked, blur-soft toast notifier driven by a module-level `toast()` function rather than a React context: status types, promise toasts, Undo and Reply buttons, avatars, two skins and six positions. Use it when you want to fire notifications from outside the component tree.",
       "categories": [
         "feedback"
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://avaraui.com/r/ui-animated-icons.json",
-        "utils"
+        "https://avaraui.com/r/ui-toast-stack.json"
       ],
       "files": [
         {
@@ -5591,7 +5597,7 @@
           "target": "components/custom/blocks/sonner-store.ts"
         }
       ],
-      "docs": "Named exports: Toaster, toast, toastState. Mount Toaster once, then call `toast()` from anywhere — including non-React code — since state lives in a module singleton. Set `expand` to fan the stack apart on hover. For a context-based API, use `toast`."
+      "docs": "Named exports: Toaster (SonnerBlock.tsx); toast, toastState, createToastStore (sonner-store.ts). Mount Toaster once, then call `toast()` from anywhere, including non-React code, since state lives in a module singleton. `toast.success|error|warning|info|loading` set the type, `toast.promise(p, { loading, success, error })` turns one toast into its result, and options take `description`, `action`, `cancel`, `icon`, `meta`, `duration` and `id`. `variant` is default | solid. Set `expand` to keep the stack open, otherwise hover, focus or tap fans it out. For a provider and hook API, use `toast`."
     },
     {
       "name": "split-flap",
@@ -5967,16 +5973,14 @@
       "type": "registry:component",
       "title": "Table Of Contents",
       "author": "AlgorizeTech",
-      "description": "An interactive Table of Contents navigation block with sticky right-side positioning, real-time scroll-spy, animated Motion indicators, and section search filtering.",
+      "description": "Ask the user to pick one of 3 table of contents variants: https://avaraui.com/view/table-of-contents. This item holds 3 of them as looks of one component (tray, line, well). Skip the question if the user already named one. An \"On this page\" outline for long articles and docs: a pill that glides to the section being read, a reading progress bar, blurred row arrivals, and a bar that folds away on phones. Three looks: a shadowed tray, a quiet line and a well for a gray rail.",
       "categories": [
         "navigation",
         "scroll"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
-        "https://avaraui.com/r/ui-codeblocks.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
@@ -5986,12 +5990,12 @@
           "target": "components/custom/blocks/TableOfContentsBlock.tsx"
         },
         {
-          "path": "src/components/custom/blocks/motion-curves.ts",
+          "path": "src/lib/animate.ts",
           "type": "registry:component",
-          "target": "components/custom/blocks/motion-curves.ts"
+          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named export: TableOfContentsBlock. Accepts `headings` array of ({ id, title, level }) objects, `showProgress`, `showSearch`, and `color` props. Wraps document content on the left while keeping the TOC sticky on the right."
+      "docs": "Named export: TableOfContentsBlock (plus types TOCHeading, TOCVariant). Renders the outline only, not the article. Pass `headings` ({ id, title, level 1-3 }, each id on a heading in the page) or `contentRef` to read h2-h4 from an element (ids are added when missing). `variant` is tray (card), line (track and marker) or well (no surface; lifts the active row as a white pill on a soft gray panel you provide). `collapsible` folds it into a bar below 768px (mobile, default), always, or never. Put it in a sticky column and set `offset` to the height of any sticky header. Also `showProgress`, `sidebarTitle`, `activeId` and `onSelectHeading`."
     },
     {
       "name": "tech-stack",
@@ -6022,14 +6026,13 @@
       "type": "registry:component",
       "title": "Terminal",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 3 terminal variants: https://avaraui.com/view/terminal. This item holds 3 of them as looks of one component (default, glass, minimal). Skip the question if the user already named one. A terminal-styled code block with a title bar, window controls and copy button. Use it to present install and CLI commands the way a reader expects to see them.",
+      "description": "Ask the user to pick one of 3 terminal variants: https://avaraui.com/view/terminal. This item holds 3 of them as looks of one component (default, glass, minimal). Skip the question if the user already named one. A calm, animated terminal for install commands, dev sessions and short code samples, with sliding-pill tabs, blur-in lines, an optional typing animation and a prompt-aware copy button.",
       "categories": [
         "code"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
@@ -6039,12 +6042,12 @@
           "target": "components/custom/blocks/TerminalBlock.tsx"
         },
         {
-          "path": "src/components/custom/blocks/terminal-theme.ts",
+          "path": "src/lib/animate.ts",
           "type": "registry:component",
-          "target": "components/custom/blocks/terminal-theme.ts"
+          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named exports: TerminalBlock, getThemeStyles (from terminal-theme.ts, which installs alongside). `code` is the only required prop; `language` defaults to bash and also understands sh, shell, terminal, html, xml, css and a generic JS/TS fallback. `filename` fills the title bar and `copyable` toggles the copy button. Variants: default | glass | minimal. Highlighting is a built-in regex tokenizer, not Shiki or Prism — good for snippets, not a full editor. For several files behind tabs, use `code-block`."
+      "docs": "Named exports: TerminalBlock, TerminalTab (type). Pass `code`, or `tabs` ({ label, code, language?, filename? }[]) for a sliding-pill tab bar. Lines starting with `$ ` are commands and the rest is output; copy takes only the commands. `typing` plays the session out with a replay button. `language` defaults to bash; shell languages show prompts, anything else is highlighted as code with line numbers by a built-in tokenizer, not Shiki. Variants: default | glass | minimal. `color` is a preset or any CSS colour. For multi-file source use `code-block`."
     },
     {
       "name": "text-animation",
@@ -6170,10 +6173,9 @@
       "categories": [
         "data-display"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
@@ -6186,6 +6188,11 @@
           "path": "src/components/custom/blocks/timeline-theme.ts",
           "type": "registry:component",
           "target": "components/custom/blocks/timeline-theme.ts"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
       "docs": "Named exports: TimelineBlock, getThemeStyles (from timeline-theme.ts, which installs alongside). Items take { id, title, date, description?, icon?, status } where status is completed | current | upcoming and drives the colour. `layout` places entries left | center | right. For entrance animation variety without status semantics, use `animated-timeline`."
@@ -6359,15 +6366,13 @@
       "type": "registry:component",
       "title": "Toast",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 4 toast variants: https://avaraui.com/view/toast. This item holds 4 of them as looks of one component (default, minimal, glow, glass). Skip the question if the user already named one. A provider-based toast system with six screen positions, action buttons and auto-dismiss. Use it for transient confirmations triggered from anywhere in the tree.",
+      "description": "Ask the user to pick one of 2 toast variants: https://avaraui.com/view/toast. This item holds 2 of them as looks of one component (default, solid). Skip the question if the user already named one. A stacked, blur-soft toast system driven by a provider and a `useToast` hook: status types, Undo and Reply buttons, avatars, in-place loading updates, two skins and six positions. Use it for transient confirmations triggered from anywhere in the tree.",
       "categories": [
         "feedback"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
-        "utils"
+        "https://avaraui.com/r/ui-toast-stack.json"
       ],
       "files": [
         {
@@ -6381,7 +6386,7 @@
           "target": "components/custom/blocks/toast-context.ts"
         }
       ],
-      "docs": "Named exports: ToastProvider (ToastBlock.tsx) and useToast (toast-context.ts, which installs alongside). Wrap your app in ToastProvider, then call `toast()` from useToast. Types: success | error | info | warning | default; `variant` is default | glow | glass | minimal. Set `stack` on the provider to pile toasts behind the newest one (hover fans them out). Set `duration` to 0 to require manual dismissal; hovering pauses the timer. `sonner` does the same job with a module-level API and no provider."
+      "docs": "Named exports: ToastProvider (ToastBlock.tsx) and useToast (toast-context.ts, which installs alongside). Wrap your app in ToastProvider, then call `toast()` from useToast. `toast({ title, description, type, action, cancel, icon, meta, duration, id })` returns the id; pass it back as `id` to update a toast in place. Types: success | error | warning | info | loading | default; `variant` is default | solid. Toasts always stack, newest in front; `expand` on the provider keeps the stack open, otherwise hover, focus or tap fans it out. `duration: Infinity` or 0 requires manual dismissal; hovering pauses the timer. The card and stack come from the shared `toast-stack` UI file. `sonner` does the same job with a module-level API and no provider."
     },
     {
       "name": "toggle",
@@ -6444,7 +6449,7 @@
       "type": "registry:component",
       "title": "Tooltip",
       "author": "AlgorizeTech",
-      "description": "A portal-rendered tooltip with fade and zoom entrance, positioned on hover or focus. Use it for short labels that clarify an unlabeled control.",
+      "description": "A soft, blurred tooltip as a white card or dark pill, with title, description, icon and key chips. Glides between neighbouring triggers. Use it for labels on icon-only controls and shortcut hints.",
       "categories": [
         "overlays"
       ],
@@ -6459,7 +6464,7 @@
           "target": "components/custom/blocks/TooltipBlock.tsx"
         }
       ],
-      "docs": "Named exports: TooltipProvider, Tooltip, TooltipTrigger, TooltipContent. Requires the `animate-in`, `fade-in` and `zoom-in-95` utilities — on Tailwind v4 add `@import \"tw-animate-css\";` to your global stylesheet, on v3 use the `tailwindcss-animate` plugin. Content renders through a React portal at z-index 9999."
+      "docs": "Named exports: TooltipProvider, Tooltip, TooltipTrigger, TooltipContent, TooltipArrow. Wrap a group in TooltipProvider so a neighbour opens at once and glides from the last. Use `<TooltipTrigger asChild>` so your button is the anchor. TooltipContent: `side`, `align`, `sideOffset`, `variant` (default | inverted), `title`, `description`, `icon`, `shortcut` (string | string[]), `showArrow`, `animated`. Flips when there is no room; a tap shows it briefly on touch. Animation uses the Web Animations API, no extra utilities needed. Renders through a portal at z-index 9999."
     },
     {
       "name": "top-destinations",
@@ -6988,6 +6993,35 @@
       "docs": "Derived from shadcn/ui (MIT, Copyright (c) 2023 shadcn)."
     },
     {
+      "name": "ui-toast-stack",
+      "type": "registry:ui",
+      "title": "UI Toast Stack",
+      "author": "AlgorizeTech",
+      "description": "The shared stacked toast card and viewport behind the toast and sonner items: blur-in cells, a countdown ring, swipe to dismiss and a sliding hover pill on the buttons.",
+      "categories": [
+        "feedback",
+        "utilities"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/ui/toast-stack.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/toast-stack.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:ui",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named exports: ToastViewport, plus the ToastData, ToastType, ToastVariant, ToastPosition and ToastButton types. Not used on its own: it renders a newest-first `toasts` list with `onDismiss`, and `toast` (provider) and `sonner` (module store) both feed it. Props: position, variant (default | solid), expand, contained. Uses ui-animated-icons and the useHoverPill helper."
+    },
+    {
       "name": "upload",
       "type": "registry:component",
       "title": "Upload",
@@ -7052,24 +7086,29 @@
       "type": "registry:component",
       "title": "Verify Badge",
       "author": "AlgorizeTech",
-      "description": "A small verified checkmark badge with an optional draw-in animation. Use it beside names and handles to mark a confirmed account.",
+      "description": "An animated verified seal with a self-drawing check, an optional label pill and tones for people, businesses and official accounts. Use it beside names and handles to mark a confirmed account.",
       "categories": [
         "data-display"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
-        "utils"
+        "https://avaraui.com/r/tooltip.json",
+        "utils",
+        "https://avaraui.com/r/vertical-tabs.json"
       ],
       "files": [
         {
           "path": "src/components/custom/blocks/VerifyBadgeBlock.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/VerifyBadgeBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named export: VerifyBadge. Sizes are sm | md | lg | xl, `color` takes any CSS colour, and `animate` plays the check-draw on mount."
+      "docs": "Named export: VerifyBadge. `size` is sm | md | lg | xl, `tone` is primary | gold | emerald | slate and `color` takes any CSS colour and wins. `label` turns the seal into a pill whose `variant` is soft | well | solid. `animate` (default true) plays the entrance on mount and replays the check on hover and focus; `animate={false}` is fully still, and reduced motion skips it. Icon-only badges are role=img named Verified."
     },
     {
       "name": "vertical-tabs",

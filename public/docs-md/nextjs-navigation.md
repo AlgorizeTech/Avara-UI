@@ -279,7 +279,7 @@ Set `defaultValue` (or `value` with `onValueChange`) to the `value` of the match
 
 ## How do I add sub links under a menu item?
 
-Put `NavigationMenuSplit` inside `NavigationMenuContent`. A pane can hold sub links or any content you like. Pointing at, focusing or tapping a `NavigationMenuSplitTrigger` row blurs in the pane with the same `value`, and a gray pill slides to the active row. `ArrowRight` moves into the pane and `ArrowLeft` back to the row. Below 640 px the well stacks under the rows.
+Put `NavigationMenuSplit` inside `NavigationMenuContent`. A pane can hold sub links or any content you like. Pointing at, focusing or tapping a `NavigationMenuSplitTrigger` row blurs in the pane with the same `value`, and a gray pill slides to the active row. `ArrowRight` moves into the pane and `ArrowLeft` back to the row. Below 640 px there is no second column: each row unfolds in place, accordion style, with its sub links right under it, and a second tap folds it again.
 
 ## Why does one panel move between menus?
 
@@ -291,7 +291,7 @@ Hover only opens a panel for a mouse. On touch a tap on a trigger toggles it, an
 
 ## How does it behave on small screens?
 
-The bar uses smaller type under 640 px and scrolls sideways if the links do not fit. The panel is centred under its trigger and clamped to 8 px from each screen edge, so give `NavigationMenuContent` a width that fits a phone, as in the examples.
+The bar uses smaller type under 640 px and scrolls sideways if the links do not fit. Under 640 px the panel sits in the middle of the screen. Above that it is centred under its trigger and clamped to 8 px from each screen edge. Either way, give `NavigationMenuContent` a width that fits a phone, as in the examples.
 
 ## Why was `variant` and `color` removed?
 
