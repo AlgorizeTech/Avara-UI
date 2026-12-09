@@ -345,14 +345,14 @@ interface ArtoraProjectItem {
 
 const ARTORA_WORK_LEFT: ArtoraProjectItem[] = [
   {
-    id: "monograph-print",
-    title: "Monograph Print",
+    id: "forma-lighting",
+    title: "Forma Lighting",
     description:
-      "A tactile study in grid, contrast, and poise. Built as an exercise in quiet restraint.",
+      "A sculptural study in proportion, shadow, and quiet geometry. Crafted for modern spaces.",
     tags: ["Brand Architecture"],
     image:
-      "https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=1000&q=85",
-    alt: "Monograph Print monochrome graphic study",
+      "https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=1000&q=85",
+    alt: "Forma Lighting minimalist architectural pendant study",
     aspectClass: "aspect-[4/4.8]",
   },
   {
@@ -364,7 +364,7 @@ const ARTORA_WORK_LEFT: ArtoraProjectItem[] = [
     image:
       "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1000&q=85",
     alt: "Retail Platform minimal product showcase",
-    aspectClass: "aspect-square",
+    aspectClass: "aspect-[4/4.6]",
   },
 ];
 
@@ -389,16 +389,16 @@ const ARTORA_WORK_RIGHT: ArtoraProjectItem[] = [
     image:
       "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=1000&q=85",
     alt: "Norden Identity monochrome print stack",
-    aspectClass: "aspect-square",
+    aspectClass: "aspect-[1.12/1]",
   },
   {
-    id: "taktile-mark",
-    title: "Taktile Mark",
-    description: "A crisp visual signature rooted in tactile engineering.",
+    id: "optic-analog",
+    title: "Optic Analog",
+    description: "A crisp hardware identity rooted in tactile precision.",
     tags: ["Brand Architecture"],
     image:
-      "https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=1000&q=85",
-    alt: "Taktile Mark analog hardware detail",
+      "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=1000&q=85",
+    alt: "Optic Analog minimalist camera hardware",
     aspectClass: "aspect-[1.42/1]",
   },
 ];
@@ -406,30 +406,30 @@ const ARTORA_WORK_RIGHT: ArtoraProjectItem[] = [
 const ARTORA_TESTIMONIALS = [
   {
     quote:
-      "They translated our goals with remarkable focus. The workflow was smooth, transparent, and the outcome feels enduring.",
-    author: "Claire M.",
+      "They translated our core goals with remarkable focus. The workflow was smooth, transparent, and the final outcome feels enduring.",
+    author: "Claire Mercer",
     year: "2026©",
     image:
       "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&h=600&q=85",
-    alt: "Claire M. portrait",
+    alt: "Claire Mercer portrait",
   },
   {
     quote:
-      "Artora cleared out every redundant element and gave us a visual toolkit our crew genuinely enjoys using each week.",
-    author: "David K.",
+      "Artora cleared out every redundant element and gave us a visual toolkit our whole crew genuinely enjoys using each working week.",
+    author: "David Kowalski",
     year: "2026©",
     image:
       "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&h=600&q=85",
-    alt: "David K. portrait",
+    alt: "David Kowalski portrait",
   },
   {
     quote:
-      "Editorial discipline with measurable business lift. Every touchpoint from grid layout to motion felt deliberate and natural.",
-    author: "Nadia R.",
+      "Editorial discipline paired with measurable business lift. Every touchpoint from grid layout to motion felt truly deliberate and natural.",
+    author: "Nadia Rahman",
     year: "2026©",
     image:
       "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&h=600&q=85",
-    alt: "Nadia R. portrait",
+    alt: "Nadia Rahman portrait",
   },
 ];
 
@@ -735,7 +735,7 @@ function ArtoraLandingPreview({
 
       {/* Header */}
       <header className="relative z-30 border-b border-white/10 px-4 @md:px-8">
-        <div className="mx-auto flex h-12 w-full max-w-[1440px] bg-red-500/25 items-center justify-between @md:h-14">
+        <div className="mx-auto flex h-12 w-full max-w-[1440px] items-center justify-between @md:h-14">
           {/* Left: Hamburger */}
           <button
             type="button"
@@ -795,7 +795,7 @@ function ArtoraLandingPreview({
               transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
               className="overflow-hidden border-t border-white/10 bg-[#08080a]/95 px-4 backdrop-blur-md @md:px-8"
             >
-              <div className="mx-auto grid w-full max-w-[1440px] bg-red-500/25 grid-cols-1 gap-2.5 py-3.5 @xs:grid-cols-2 @md:grid-cols-4 @md:gap-3 @md:py-4">
+              <div className="mx-auto grid w-full max-w-[1440px] grid-cols-1 gap-2.5 py-3.5 @xs:grid-cols-2 @md:grid-cols-4 @md:gap-3 @md:py-4">
                 {ARTORA_MENU_LINKS.map((item) => (
                   <a
                     key={item.label}
@@ -819,7 +819,7 @@ function ArtoraLandingPreview({
       <section id="artora-hero" className="relative z-10">
         {/* Upper Hero Grid */}
         <div className="px-4 @md:px-8">
-          <div className="mx-auto w-full max-w-[1440px] bg-red-500/25 pt-6 pb-5 @md:pt-9 @md:pb-7 @2xl:pt-12 @2xl:pb-8">
+          <div className="mx-auto w-full max-w-[1440px] pt-6 pb-5 @md:pt-9 @md:pb-7 @2xl:pt-12 @2xl:pb-8">
           <div className="grid grid-cols-1 gap-6 @lg:grid-cols-12 @lg:gap-6 @2xl:gap-10">
             {/* Left Column: Monochrome Studio Thumbnail + Metadata */}
             <motion.div
@@ -927,7 +927,7 @@ function ArtoraLandingPreview({
 
         {/* Lower Hero Grid: Philosophy + 3-Card Showcase */}
         <div id="artora-showcase" className="px-4 @md:px-8">
-          <div className="mx-auto w-full max-w-[1440px] bg-red-500/25 pt-5 pb-6 @md:pt-7 @md:pb-9 @2xl:pt-8 @2xl:pb-12">
+          <div className="mx-auto w-full max-w-[1440px] pt-5 pb-6 @md:pt-7 @md:pb-9 @2xl:pt-8 @2xl:pb-12">
           <div className="grid grid-cols-1 gap-6 @lg:grid-cols-12 @lg:items-end @lg:gap-6 @2xl:gap-10">
             {/* Left Column: Globe Icon + Editorial Statement */}
             <motion.div
@@ -1011,7 +1011,7 @@ function ArtoraLandingPreview({
 
         {/* Sub-Hero Meta Row */}
         <div className="px-4 @md:px-8">
-          <div className="mx-auto flex w-full max-w-[1440px] bg-red-500/25 items-center justify-between pb-2.5 text-[9px] font-medium tracking-[0.06em] text-white/50 uppercase">
+          <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between pb-2.5 text-[9px] font-medium tracking-[0.06em] text-white/50 uppercase">
             <span>200+ TEAMS RELY ON US</span>
             <a
               href="#artora-brands"
@@ -1078,19 +1078,23 @@ function ArtoraLandingPreview({
           </motion.div>
         </div>
 
-        {/* Gradual Bottom Mist Fade */}
+        {/* Gradual Bottom Mist Fade (starts continuous container border-x from marquee bottom) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none h-10 w-full @md:h-12 @4xl:h-14"
-        />
+          className="pointer-events-none relative h-10 w-full @md:h-12 @4xl:h-14"
+        >
+          <div className="h-full w-full px-4 @md:px-8">
+            <div className="mx-auto h-full w-full max-w-[1440px] border-x border-[#808084]/[0.14]" />
+          </div>
+        </div>
       </section>
 
       {/* Story Section (Light Editorial Canvas) */}
       <section
         id="artora-story"
-        className="relative z-10 bg-white px-4 pt-2 pb-12 text-[#111113] @md:px-8 @md:pt-3 @md:pb-16 @4xl:pt-4 @4xl:pb-20"
+        className="relative z-10 bg-white px-4 text-[#111113] @md:px-8"
       >
-        <div className="mx-auto w-full max-w-[1440px] bg-red-500/25">
+        <div className="mx-auto w-full max-w-[1440px] border-x border-[#808084]/[0.14] pt-2 pb-12 @md:pt-3 @md:pb-16 @4xl:pt-4 @4xl:pb-20">
         {/* Upper Row: [01] Label + Prev Arrow | Hanging-Indent Two-Tone Statement + Next Arrow */}
         <div className="grid grid-cols-1 gap-4 @lg:grid-cols-12 @lg:gap-6 @2xl:gap-10">
           {/* Left Meta Column */}
@@ -1154,7 +1158,7 @@ function ArtoraLandingPreview({
             {/* Three Asterisks */}
             <div
               aria-hidden="true"
-              className="mb-4 flex items-center gap-2 text-[14px] leading-none font-semibold"
+              className="mb-4 flex items-center gap-1 text-[18px] leading-none font-semibold"
             >
               <span className="text-[#111113]/85">*</span>
               <span className="text-[#111113]/85">*</span>
@@ -1170,7 +1174,7 @@ function ArtoraLandingPreview({
               href="#artora-services"
               className="group mt-5 inline-flex w-fit items-center gap-2 text-[10px] font-semibold tracking-[0.06em] text-[#111113] uppercase transition-colors hover:text-primary"
             >
-              <ArrowRight
+              <CornerDownRight
                 className="size-3 text-primary transition-transform duration-200 group-hover:translate-x-0.5"
                 strokeWidth={1.8}
               />
@@ -1218,10 +1222,10 @@ function ArtoraLandingPreview({
       {/* Our Services Section */}
       <section
         id="artora-services"
-        className="relative z-10 bg-white pt-6 text-[#111113] @md:pt-10 @4xl:pt-12"
+        className="relative z-10 bg-white text-[#111113]"
       >
         <div className="px-4 @md:px-8">
-          <div className="mx-auto w-full max-w-[1440px] bg-red-500/25">
+          <div className="mx-auto w-full max-w-[1440px] border-x border-[#808084]/[0.14] pt-6 pb-10 @md:pt-10 @md:pb-14 @4xl:pt-12">
           {/* Top Header Row */}
           <div className="flex flex-col justify-between gap-4 @md:flex-row @md:items-start">
             <span className="text-[9px] font-medium tracking-[0.06em] text-[#111113]/75 uppercase @sm:text-[10px]">
@@ -1247,7 +1251,7 @@ function ArtoraLandingPreview({
                     onMouseEnter={() => setActiveServiceIdx(idx)}
                     className="group flex w-full cursor-pointer items-center gap-3 py-4 text-left transition-colors @md:gap-4 @md:py-5"
                   >
-                    <ArrowRight
+                    <CornerDownRight
                       className={cn(
                         "size-3.5 shrink-0 transition-all duration-200",
                         isActive
@@ -1342,12 +1346,16 @@ function ArtoraLandingPreview({
         {/* Soft Bottom Mist Fade */}
         <div
           aria-hidden="true"
-          className="pointer-events-none mt-10 h-14 w-full @md:mt-14 @md:h-16"
+          className="pointer-events-none relative h-14 w-full @md:h-16"
           style={{
             background:
               "linear-gradient(180deg, #ffffff 0%, #f1f1f3 55%, #dcdce0 100%)",
           }}
-        />
+        >
+          <div className="h-full w-full px-4 @md:px-8">
+            <div className="mx-auto h-full w-full max-w-[1440px] border-x border-[#808084]/[0.14]" />
+          </div>
+        </div>
       </section>
 
       {/* Selected Work Section (Dark Asymmetric Showcase) */}
@@ -1355,6 +1363,13 @@ function ArtoraLandingPreview({
         id="artora-work"
         className="relative z-10 overflow-hidden bg-[#070708] text-white"
       >
+        {/* Continuous Container Left & Right Guide Borders */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-20 px-4 @md:px-8"
+        >
+          <div className="mx-auto h-full w-full max-w-[1440px] border-x border-[#808084]/[0.14]" />
+        </div>
         {/* Top Mist Gradient Overlay (wraps top header row just like reference) */}
         <div
           aria-hidden="true"
@@ -1366,7 +1381,7 @@ function ArtoraLandingPreview({
         />
 
         <div className="relative z-10 px-4 @md:px-8">
-          <div className="mx-auto w-full max-w-[1440px] bg-red-500/25 pt-8 pb-14 @md:pt-12 @md:pb-20 @4xl:pt-14 @4xl:pb-24">
+          <div className="mx-auto w-full max-w-[1440px] pt-8 pb-14 @md:pt-12 @md:pb-20 @4xl:pt-14 @4xl:pb-24">
           {/* Row 1: [03] CURATED ARCHIVE (Left) & 24-26° + Barcode (Right) */}
           <div className="flex items-center justify-between">
             <span className="text-[9px] font-medium tracking-[0.06em] text-white/85 uppercase @sm:text-[10px]">
@@ -1422,31 +1437,31 @@ function ArtoraLandingPreview({
               <ArtoraProjectCard
                 project={ARTORA_WORK_LEFT[0]}
                 onInquire={() => setContactOpen(true)}
-                className="@md:w-[84%] @4xl:w-[84%]"
+                className="@md:w-[66%] @4xl:w-[66%]"
               />
               <ArtoraProjectCard
                 project={ARTORA_WORK_LEFT[1]}
                 onInquire={() => setContactOpen(true)}
-                className="@md:ml-[12%] @md:w-[66%] @3xl:ml-[14%] @4xl:ml-[16%] @4xl:w-[62%]"
+                className="@md:ml-[12%] @md:w-[54%] @3xl:ml-[14%] @3xl:w-[52%] @4xl:ml-[16%] @4xl:w-[50%]"
               />
             </div>
 
-            {/* Right Column (Earbuds App + Fibespace Branding + Kinetica Logo with equal vertical gaps) */}
+            {/* Right Column (Audio Companion App + Norden Identity + Optic Analog with equal vertical gaps) */}
             <div className="flex flex-col gap-10 @md:col-span-6 @md:mt-5 @md:gap-[65px] @3xl:mt-6 @3xl:gap-[82px] @4xl:mt-8 @4xl:gap-[117px]">
               <ArtoraProjectCard
                 project={ARTORA_WORK_RIGHT[0]}
                 onInquire={() => setContactOpen(true)}
-                className="@md:ml-auto @md:w-[86%] @4xl:w-[84%]"
+                className="@md:ml-4 @md:w-[66%] @4xl:ml-5 @4xl:w-[66%]"
               />
               <ArtoraProjectCard
                 project={ARTORA_WORK_RIGHT[1]}
                 onInquire={() => setContactOpen(true)}
-                className="@md:mr-auto @md:w-[64%] @4xl:w-[60%]"
+                className="@md:-ml-[15%] @md:w-[54%] @3xl:w-[52%] @4xl:-ml-[15%] @4xl:w-[50%]"
               />
               <ArtoraProjectCard
                 project={ARTORA_WORK_RIGHT[2]}
                 onInquire={() => setContactOpen(true)}
-                className="@md:ml-auto @md:w-[84%] @4xl:w-[82%]"
+                className="@md:ml-4 @md:w-[66%] @4xl:ml-5 @4xl:w-[66%]"
               />
             </div>
           </div>
@@ -1470,7 +1485,7 @@ function ArtoraLandingPreview({
         className="relative z-10 bg-white text-[#111113]"
       >
         <div className="px-4 @md:px-8">
-          <div className="mx-auto w-full max-w-[1440px] bg-red-500/25 pt-4 pb-12 @md:pt-6 @md:pb-16 @4xl:pb-20">
+          <div className="mx-auto w-full max-w-[1440px] border-x border-[#808084]/[0.14] pt-4 pb-6 @md:pt-6 @md:pb-8 @4xl:pb-9">
           <div className="grid grid-cols-1 gap-8 @lg:grid-cols-12 @lg:items-start @lg:gap-6">
             {/* Left Column: [04] Label + Portrait Card */}
             <div className="flex flex-col gap-6 @lg:col-span-4 @lg:gap-12">
@@ -1518,7 +1533,7 @@ function ArtoraLandingPreview({
               </div>
             </div>
 
-            {/* Right Column: Quote + Author + Avatar Stack + Next Button */}
+            {/* Right Column: Quote + Author | Stationary Avatar Stack + Next Button */}
             <div className="flex flex-col justify-between @lg:col-span-8">
               <AnimatePresence mode="wait">
                 <motion.div
@@ -1530,7 +1545,7 @@ function ArtoraLandingPreview({
                 >
                   <blockquote
                     className={cn(
-                      "text-[1.35rem] font-medium tracking-[-0.035em] leading-[1.16] text-[#111113] @sm:text-[1.65rem] @md:text-[1.85rem] @lg:text-[clamp(1.45rem,2.6cqi,2.5rem)] @lg:leading-[1.14]",
+                      "pr-10 text-[1.55rem] font-medium tracking-[-0.035em] leading-[1.12] text-[#111113] @sm:text-[1.9rem] @md:pr-12 @md:text-[2.2rem] @lg:text-[clamp(1.85rem,3.3cqi,3.2rem)] @lg:leading-[1.1]",
                       plusJakartaSans.className,
                     )}
                   >
@@ -1548,51 +1563,62 @@ function ArtoraLandingPreview({
                     </span>
                     {currentTestimonial.quote}
                   </blockquote>
-
-                  {/* Bottom Meta Row: Author | Avatar Proof | Next Arrow */}
-                  <div className="mt-8 flex flex-wrap items-end justify-between gap-6 @md:mt-12">
-                    <span className="text-[12px] font-medium text-[#55555a] @sm:text-[13px]">
-                      — {currentTestimonial.author}
-                    </span>
-
-                    <div className="flex flex-col items-start gap-2">
-                      <div className="flex items-center gap-2">
-                        <div className="flex -space-x-2">
-                          {ARTORA_AVATARS.map((avatar) => (
-                            <div
-                              key={avatar.name}
-                              className="size-6 overflow-hidden rounded-full border border-white bg-neutral-200 ring-1 ring-black/10"
-                            >
-                              <img
-                                src={avatar.src}
-                                alt={avatar.alt}
-                                className="h-full w-full object-cover"
-                              />
-                            </div>
-                          ))}
-                        </div>
-                        <span className="text-[10px] font-semibold text-[#111113]">
-                          +1K
-                        </span>
-                      </div>
-                      <p className="text-[10px] leading-[1.45] text-[#6e6e73]">
-                        They stayed not just for visuals,
-                        <br />
-                        We&apos;re here whenever you&apos;re set.
-                      </p>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={handleNextTestimonial}
-                      aria-label="Next client testimonial"
-                      className="inline-flex h-5 w-9 cursor-pointer items-center justify-center rounded-full border border-[#111113]/20 text-[#111113]/75 transition-colors hover:border-[#111113]/50 hover:bg-[#111113]/[0.04] hover:text-[#111113]"
-                    >
-                      <ArrowRight className="size-3" strokeWidth={1.6} />
-                    </button>
-                  </div>
                 </motion.div>
               </AnimatePresence>
+
+              {/* Bottom Meta Row: Animated Author | Stationary Avatar Proof | Stationary Next Arrow */}
+              <div className="mt-10 flex flex-wrap items-start justify-between gap-6 @md:mt-16">
+                <div className="min-w-[165px] @sm:min-w-[185px]">
+                  <AnimatePresence mode="wait">
+                    <motion.span
+                      key={currentTestimonial.author}
+                      initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0 }}
+                      transition={{ duration: 0.2 }}
+                      className="inline-block text-[15px] font-medium text-[#55555a] @sm:text-[17px]"
+                    >
+                      — {currentTestimonial.author}
+                    </motion.span>
+                  </AnimatePresence>
+                </div>
+
+                <div className="flex flex-col items-start gap-2">
+                  <div className="flex items-center gap-2">
+                    <div className="flex -space-x-2">
+                      {ARTORA_AVATARS.map((avatar) => (
+                        <div
+                          key={avatar.name}
+                          className="size-6 overflow-hidden rounded-full border border-white bg-neutral-200 ring-1 ring-black/10"
+                        >
+                          <img
+                            src={avatar.src}
+                            alt={avatar.alt}
+                            className="h-full w-full object-cover"
+                          />
+                        </div>
+                      ))}
+                    </div>
+                    <span className="text-[10px] font-semibold text-[#111113]">
+                      +1K
+                    </span>
+                  </div>
+                  <p className="text-[10px] leading-[1.45] text-[#6e6e73]">
+                    They stayed not just for visuals,
+                    <br />
+                    We&apos;re here whenever you&apos;re set.
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleNextTestimonial}
+                  aria-label="Next client testimonial"
+                  className="inline-flex h-5 w-9 cursor-pointer items-center justify-center self-end rounded-full border border-[#111113]/20 text-[#111113]/75 transition-colors hover:border-[#111113]/50 hover:bg-[#111113]/[0.04] hover:text-[#111113]"
+                >
+                  <ArrowRight className="size-3" strokeWidth={1.6} />
+                </button>
+              </div>
             </div>
           </div>
           </div>
@@ -1603,7 +1629,7 @@ function ArtoraLandingPreview({
 
         {/* Agency Milestones Section */}
         <div id="artora-milestones" className="px-4 @md:px-8">
-          <div className="mx-auto w-full max-w-[1440px] bg-red-500/25 py-10 @md:py-12 @4xl:py-14">
+          <div className="mx-auto w-full max-w-[1440px] border-x border-[#808084]/[0.14] py-10 @md:py-12 @4xl:py-14">
           <div className="grid grid-cols-1 gap-8 @lg:grid-cols-12 @lg:items-start @lg:gap-6">
             <div className="@lg:col-span-4">
               <span className="text-[9px] font-medium tracking-[0.06em] text-[#111113]/75 uppercase @sm:text-[10px]">
@@ -1641,7 +1667,7 @@ function ArtoraLandingPreview({
 
         {/* Pricing Plan Section */}
         <div id="artora-pricing" className="px-4 @md:px-8">
-          <div className="mx-auto w-full max-w-[1440px] bg-red-500/25 pt-10 pb-16 @md:pt-14 @md:pb-20 @4xl:pt-16 @4xl:pb-24">
+          <div className="mx-auto w-full max-w-[1440px] border-x border-[#808084]/[0.14] pt-10 pb-16 @md:pt-14 @md:pb-20 @4xl:pt-16 @4xl:pb-24">
           {/* Upper Header Grid */}
           <div
             ref={pricingHeaderRef}
@@ -1848,7 +1874,7 @@ function ArtoraLandingPreview({
                       : "bg-[#F7F7F7] text-[#111113]",
                   )}
                 >
-                  {/* Hero background image on featured PRO card */}
+                  {/* Hero background image (right-side glossy fold) on featured STUDIO card */}
                   {isDark && (
                     <div
                       aria-hidden="true"
@@ -1857,13 +1883,13 @@ function ArtoraLandingPreview({
                       <img
                         src={ARTORA_IMAGES.heroBg}
                         alt=""
-                        className="h-full w-full object-cover object-center opacity-50"
+                        className="h-full w-full object-cover object-right opacity-90"
                       />
                       <div
                         className="absolute inset-0"
                         style={{
                           background:
-                            "linear-gradient(180deg, rgba(9,9,11,0.72) 0%, rgba(9,9,11,0.35) 55%, rgba(9,9,11,0.55) 100%)",
+                            "linear-gradient(180deg, rgba(9,9,11,0.65) 0%, rgba(9,9,11,0.12) 60%, rgba(9,9,11,0.25) 100%)",
                         }}
                       />
                     </div>
@@ -2014,6 +2040,13 @@ function ArtoraLandingPreview({
         id="artora-footer"
         className="relative z-10 overflow-hidden bg-[#050506] text-white"
       >
+        {/* Continuous Container Left & Right Guide Borders */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-20 px-4 @md:px-8"
+        >
+          <div className="mx-auto h-full w-full max-w-[1440px] border-x border-[#808084]/[0.14]" />
+        </div>
         {/* Hero Background Image */}
         <div
           aria-hidden="true"
@@ -2037,7 +2070,7 @@ function ArtoraLandingPreview({
         />
 
         <div className="relative z-10 px-4 @md:px-8">
-          <div className="mx-auto w-full max-w-[1440px] bg-red-500/25 pt-6 pb-8 @md:pt-8 @md:pb-10">
+          <div className="mx-auto w-full max-w-[1440px] pt-6 pb-8 @md:pt-8 @md:pb-10">
           {/* Upper Footer: 3 Navigation Columns + Vision Email CTA */}
           <div className="grid grid-cols-1 gap-10 @lg:grid-cols-12 @lg:items-start @lg:gap-8">
             {/* Left 3 Columns */}
@@ -2164,7 +2197,7 @@ function ArtoraLandingPreview({
 
         {/* Lower Footer Brand, Address, Hours, Scroll-Up & Copyright */}
         <div ref={footerBottomRef} className="relative z-10 px-4 @md:px-8">
-          <div className="mx-auto w-full max-w-[1440px] bg-red-500/25 pt-8 pb-6 @md:pt-10 @md:pb-8">
+          <div className="mx-auto w-full max-w-[1440px] pt-8 pb-6 @md:pt-10 @md:pb-8">
           <motion.div
             initial={prefersReducedMotion ? false : { y: 64, opacity: 0 }}
             animate={
