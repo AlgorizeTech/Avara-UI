@@ -1,0 +1,32 @@
+import { docsPageMetadata } from "@/lib/docs-metadata";
+import { SITE_NAME } from "@/config/site";
+import { OrbiqueTemplateView } from "@/components/site/OrbiqueTemplateView";
+import { AnimatedSectionTitle } from "@/components/site/AnimatedSectionTitle";
+import { DocsJsonLd } from "@/components/seo/DocsJsonLd";
+
+export const metadata = docsPageMetadata("templates/orbique", {
+  title: `Orbique Brand & Strategy Agency Template - ${SITE_NAME}`,
+  description:
+    "A dark atmospheric brand strategy and performance agency hero template with curved metallic light ribbons, stacked 3-column navigation, monochrome client proof, and dual case-study preview cards.",
+});
+
+<OrbiqueTemplateView />
+
+<AnimatedSectionTitle icon="zap" id="built-for-production">Built For Production</AnimatedSectionTitle>
+
+<div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6 not-prose">
+  <InfoCard title="Atmospheric dark canvas">
+    <p>Curved metallic light ribbon backdrop blended seamlessly into deep obsidian with subtle warm-cool highlights.</p>
+  </InfoCard>
+  <InfoCard title="Stacked editorial navigation">
+    <p>Three-column minimal header links paired with a crisp rectangular CTA button and responsive mobile drawer.</p>
+  </InfoCard>
+  <InfoCard title="Social proof & location">
+    <p>Monochrome overlapping client portraits and an understated LDN - 2026 stamp anchored above the hero headline.</p>
+  </InfoCard>
+  <InfoCard title="Dual showcase cards">
+    <p>Side-by-side studio and mobile interface preview cards balanced cleanly against the 2-line display typography.</p>
+  </InfoCard>
+</div>
+
+<DocsJsonLd slug="templates/orbique" />
