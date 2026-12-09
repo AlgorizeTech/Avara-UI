@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 import createMDX from "@next/mdx";
-import { formatComponentCount, getComponentCount } from "./src/lib/component-count";
+import { formatComponentCount } from "./src/lib/component-count";
 
 // Bundle analyzer for performance monitoring
 const withBundleAnalyzer = require("@next/bundle-analyzer")({
@@ -17,7 +17,7 @@ const nextConfig: NextConfig = {
     NEXT_PUBLIC_BUILD_TIME: new Date().toISOString(),
     // Counted from registry.json, which `npm run build` regenerates before
     // `next build`. Read it as COMPONENT_COUNT from src/config/site.ts.
-    NEXT_PUBLIC_REGISTRY_COMPONENT_COUNT: formatComponentCount(getComponentCount()),
+    NEXT_PUBLIC_REGISTRY_COMPONENT_COUNT: formatComponentCount(),
   },
   trailingSlash: false,
   reactStrictMode: true,

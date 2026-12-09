@@ -36,7 +36,7 @@ import { hubMarkdown, type HubKind } from "../lib/agent-index";
 import { agentBlockForSlug, agentBlockMarkdown } from "../agent/variants/render";
 import { pageSeo } from "../lib/page-seo";
 import registry from "../../registry.json";
-import { countComponents, formatComponentCount } from "../lib/component-count";
+import { formatComponentCount } from "../lib/component-count";
 
 function safeWriteFileSync(filePath: string, data: string, encoding: BufferEncoding = 'utf-8') {
   // LF only (CRLF sources would otherwise leak into the output), and leave a
@@ -56,7 +56,7 @@ function safeWriteFileSync(filePath: string, data: string, encoding: BufferEncod
 }
 
 /** The `{COMPONENT_COUNT}` a page prints, resolved from the same registry. */
-const COMPONENT_COUNT = formatComponentCount(countComponents(registry.items as { name: string }[]));
+const COMPONENT_COUNT = formatComponentCount();
 
 /**
  * The site values a page imports and prints — as `{SITE_NAME}` in prose,

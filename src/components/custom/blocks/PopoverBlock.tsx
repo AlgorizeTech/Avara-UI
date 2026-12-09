@@ -198,6 +198,8 @@ export interface PopoverContentProps
    * preferred placement would overflow the screen. Set false to pin the panel.
    */
   avoidCollisions?: boolean;
+  /** Set false to keep the preferred side and only slide and cap the height to fit. */
+  flip?: boolean;
   /** Minimum gap (px) kept between the panel and the screen edges. */
   collisionPadding?: number;
 }
@@ -270,6 +272,7 @@ export function PopoverContent({
   align = "center",
   sideOffset = 8,
   avoidCollisions = true,
+  flip = true,
   collisionPadding = 8,
   className,
   style,
@@ -321,7 +324,7 @@ export function PopoverContent({
 
     let next: Side = side;
     const vertical = side === "top" || side === "bottom";
-    if (room[side] < (vertical ? h : w) && room[OPPOSITE[side]] > room[side])
+    if (flip && room[side] < (vertical ? h : w) && room[OPPOSITE[side]] > room[side])
       next = OPPOSITE[side];
     // A beside-the-trigger panel rarely fits on a phone: use the full width above or below instead.
     if (!vertical && room[next] < w)
@@ -365,6 +368,7 @@ export function PopoverContent({
     align,
     avoidCollisions,
     collisionPadding,
+    flip,
     home,
     side,
     sideOffset,

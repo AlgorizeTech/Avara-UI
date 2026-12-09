@@ -31,12 +31,19 @@ export function countComponents(items: readonly RegistryItem[]): number {
 }
 
 /**
- * The count as copy should print it. When NEXT_PUBLIC_COMPONENT_COUNT_LABEL is
- * set (e.g. `210+`) that label is printed verbatim, so the public number stays
- * put while components are added; clear it to print the exact count.
+ * The label printed when NEXT_PUBLIC_COMPONENT_COUNT_LABEL is empty. CI builds
+ * without a .env, so this is what the committed registry, skill and docs carry.
+ * Keep it equal to the value in .env, and raise it by hand now and then.
  */
-export function formatComponentCount(count: number): string {
-  return process.env.NEXT_PUBLIC_COMPONENT_COUNT_LABEL?.trim() || String(count);
+export const DEFAULT_COMPONENT_COUNT_LABEL = "230+";
+
+/**
+ * The count as copy should print it: NEXT_PUBLIC_COMPONENT_COUNT_LABEL when set
+ * (e.g. `230+`), else DEFAULT_COMPONENT_COUNT_LABEL. A rounded label keeps the
+ * public number steady while components are added; the exact count is not used.
+ */
+export function formatComponentCount(): string {
+  return process.env.NEXT_PUBLIC_COMPONENT_COUNT_LABEL?.trim() || DEFAULT_COMPONENT_COUNT_LABEL;
 }
 
 /** Reads registry.json and returns the number of components it ships. */
