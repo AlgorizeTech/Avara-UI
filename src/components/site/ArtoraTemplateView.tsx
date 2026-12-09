@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   AnimatePresence,
   animate,
@@ -24,7 +24,7 @@ import {
   TemplatePage,
   type TemplatePreviewTab,
 } from "@/components/site/TemplatePage";
-import { inter, plusJakartaSans } from "@/assets/fonts";
+import { generalSans } from "@/assets/fonts";
 import { cn } from "@/lib/utils";
 
 const ARTORA_IMAGES = {
@@ -443,13 +443,18 @@ function MilestoneCounter({
   target,
   padZero,
   prefersReducedMotion,
+  delay = 0,
+  inView: externalInView,
 }: {
   target: number;
   padZero: boolean;
   prefersReducedMotion: boolean;
+  delay?: number;
+  inView?: boolean;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.4 });
+  const localInView = useInView(ref, { once: true, amount: 0.4 });
+  const inView = externalInView ?? localInView;
   const [display, setDisplay] = useState(
     prefersReducedMotion ? target : 0,
   );
@@ -458,11 +463,12 @@ function MilestoneCounter({
     if (prefersReducedMotion || !inView) return;
     const controls = animate(0, target, {
       duration: 1.4,
+      delay,
       ease: [0.22, 1, 0.36, 1],
       onUpdate: (latest) => setDisplay(Math.round(latest)),
     });
     return () => controls.stop();
-  }, [inView, target, prefersReducedMotion]);
+  }, [inView, target, delay, prefersReducedMotion]);
 
   const formatted = padZero ? String(display).padStart(2, "0") : String(display);
 
@@ -627,7 +633,7 @@ function ArtoraProjectCard({
       <h3
         className={cn(
           "mt-2.5 text-[15px] font-medium tracking-[-0.025em] text-white @md:text-[13px] @3xl:text-[14.5px] @4xl:mt-3.5 @4xl:text-[18px]",
-          plusJakartaSans.className,
+          generalSans.className,
         )}
       >
         {project.title}
@@ -659,6 +665,179 @@ function ArtoraProjectCard({
   );
 }
 
+function ArtoraTestimonialQuote({
+  quote,
+  inView,
+  prefersReducedMotion,
+  onLineCountChange,
+}: {
+  quote: string;
+  inView: boolean;
+  prefersReducedMotion: boolean;
+  onLineCountChange?: (count: number) => void;
+}) {
+  const measureRef = useRef<HTMLQuoteElement>(null);
+  const [lines, setLines] = useState<
+    Array<{ hasQuoteIcon: boolean; text: string }>
+  >([]);
+  const words = React.useMemo(() => quote.split(" "), [quote]);
+
+  useLayoutEffect(() => {
+    const el = measureRef.current;
+    if (!el || prefersReducedMotion) return;
+
+    const measure = () => {
+      const containerRect = el.getBoundingClientRect();
+      if (containerRect.width === 0) return;
+
+      const wordEls = Array.from(
+        el.querySelectorAll<HTMLSpanElement>("[data-word-idx]"),
+      );
+      if (wordEls.length === 0) return;
+
+      const grouped: Array<{ top: number; words: string[] }> = [];
+
+      for (const wordEl of wordEls) {
+        const rect = wordEl.getBoundingClientRect();
+        const wordText = wordEl.textContent ?? "";
+        const last = grouped[grouped.length - 1];
+        const tolerance = Math.max(6, rect.height * 0.45);
+
+        if (last && Math.abs(rect.top - last.top) <= tolerance) {
+          last.words.push(wordText);
+        } else {
+          grouped.push({ top: rect.top, words: [wordText] });
+        }
+      }
+
+      const nextLines = grouped.map((g, idx) => ({
+        hasQuoteIcon: idx === 0,
+        text: g.words.join(" "),
+      }));
+
+      setLines(nextLines);
+      onLineCountChange?.(nextLines.length);
+    };
+
+    measure();
+
+    const ro = new ResizeObserver(() => measure());
+    ro.observe(el);
+
+    let cancelled = false;
+    if (typeof document !== "undefined" && document.fonts?.ready) {
+      document.fonts.ready.then(() => {
+        if (!cancelled) measure();
+      });
+    }
+
+    return () => {
+      cancelled = true;
+      ro.disconnect();
+    };
+  }, [quote, prefersReducedMotion, onLineCountChange]);
+
+  const quoteClasses = cn(
+    "pr-10 text-[1.55rem] font-medium tracking-[-0.035em] leading-[1.12] text-[#111113] @sm:text-[1.9rem] @md:pr-12 @md:text-[2.2rem] @lg:text-[clamp(1.85rem,3.3cqi,3.2rem)] @lg:leading-[1.1]",
+    generalSans.className,
+  );
+
+  const quoteIcon = (
+    <span
+      aria-hidden="true"
+      className="mr-4 inline-flex align-top text-primary @md:mr-7"
+    >
+      <svg
+        viewBox="0 0 28 22"
+        fill="currentColor"
+        className="mt-1 h-5 w-6 @md:mt-1.5 @md:h-6 @md:w-7"
+      >
+        <path d="M11.6 0C5.4 2.2 1.2 7.5 1.2 14.3c0 4.3 2.5 7.4 6.1 7.4 3.1 0 5.4-2.3 5.4-5.4 0-3-2.2-5.1-5.1-5.1-.5 0-1 .1-1.4.2.6-3.7 3.1-6.9 6.8-8.6L11.6 0zm15.2 0c-6.2 2.2-10.4 7.5-10.4 14.3 0 4.3 2.5 7.4 6.1 7.4 3.1 0 5.4-2.3 5.4-5.4 0-3-2.2-5.1-5.1-5.1-.5 0-1 .1-1.4.2.6-3.7 3.1-6.9 6.8-8.6L26.8 0z" />
+      </svg>
+    </span>
+  );
+
+  return (
+    <div className="relative">
+      {/* Hidden measurement copy preserves 100% natural responsive line wrapping */}
+      <blockquote
+        ref={measureRef}
+        aria-hidden="true"
+        className={cn(
+          quoteClasses,
+          "pointer-events-none invisible absolute inset-x-0 top-0 select-none",
+        )}
+      >
+        {quoteIcon}
+        {words.map((word, idx) => (
+          <React.Fragment key={idx}>
+            {idx > 0 && " "}
+            <span data-word-idx={idx}>{word}</span>
+          </React.Fragment>
+        ))}
+      </blockquote>
+
+      {/* Visible animated lines */}
+      <blockquote className={cn(quoteClasses, "relative")}>
+        {!prefersReducedMotion && lines.length > 0 && (
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute top-0 left-0 z-10 inline-flex bg-white pr-4 pb-1 text-primary @md:pr-7"
+          >
+            <svg
+              viewBox="0 0 28 22"
+              fill="currentColor"
+              className="mt-1 h-5 w-6 @md:mt-1.5 @md:h-6 @md:w-7"
+            >
+              <path d="M11.6 0C5.4 2.2 1.2 7.5 1.2 14.3c0 4.3 2.5 7.4 6.1 7.4 3.1 0 5.4-2.3 5.4-5.4 0-3-2.2-5.1-5.1-5.1-.5 0-1 .1-1.4.2.6-3.7 3.1-6.9 6.8-8.6L11.6 0zm15.2 0c-6.2 2.2-10.4 7.5-10.4 14.3 0 4.3 2.5 7.4 6.1 7.4 3.1 0 5.4-2.3 5.4-5.4 0-3-2.2-5.1-5.1-5.1-.5 0-1 .1-1.4.2.6-3.7 3.1-6.9 6.8-8.6L26.8 0z" />
+            </svg>
+          </span>
+        )}
+
+        {prefersReducedMotion || lines.length === 0 ? (
+          <span className={prefersReducedMotion ? undefined : "opacity-0"}>
+            {quoteIcon}
+            {quote}
+          </span>
+        ) : (
+          lines.map((line, idx) => (
+            <span key={`${quote}-${idx}`} className="block overflow-hidden">
+              <motion.span
+                initial={{ opacity: 0, x: -56 }}
+                animate={
+                  inView ? { opacity: 1, x: 0 } : { opacity: 0, x: -56 }
+                }
+                transition={{
+                  duration: 1.05,
+                  delay: idx * 0.35,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="block whitespace-nowrap"
+              >
+                {line.hasQuoteIcon && (
+                  <span
+                    aria-hidden="true"
+                    className="invisible mr-4 inline-flex align-top @md:mr-7"
+                  >
+                    <svg
+                      viewBox="0 0 28 22"
+                      fill="currentColor"
+                      className="mt-1 h-5 w-6 @md:mt-1.5 @md:h-6 @md:w-7"
+                    >
+                      <path d="M11.6 0C5.4 2.2 1.2 7.5 1.2 14.3c0 4.3 2.5 7.4 6.1 7.4 3.1 0 5.4-2.3 5.4-5.4 0-3-2.2-5.1-5.1-5.1-.5 0-1 .1-1.4.2.6-3.7 3.1-6.9 6.8-8.6L11.6 0zm15.2 0c-6.2 2.2-10.4 7.5-10.4 14.3 0 4.3 2.5 7.4 6.1 7.4 3.1 0 5.4-2.3 5.4-5.4 0-3-2.2-5.1-5.1-5.1-.5 0-1 .1-1.4.2.6-3.7 3.1-6.9 6.8-8.6L26.8 0z" />
+                    </svg>
+                  </span>
+                )}
+                {line.text}
+              </motion.span>
+            </span>
+          ))
+        )}
+      </blockquote>
+    </div>
+  );
+}
+
 function ArtoraLandingPreview({
   theme: _theme,
 }: {
@@ -671,6 +850,17 @@ function ArtoraLandingPreview({
   const [storyIdx, setStoryIdx] = useState(0);
   const [activeServiceIdx, setActiveServiceIdx] = useState(0);
   const [testimonialIdx, setTestimonialIdx] = useState(0);
+  const [quoteLineCount, setQuoteLineCount] = useState(4);
+  const testimonialRef = useRef<HTMLDivElement>(null);
+  const testimonialInView = useInView(testimonialRef, {
+    once: true,
+    amount: 0.25,
+  });
+  const milestonesRef = useRef<HTMLDivElement>(null);
+  const milestonesInView = useInView(milestonesRef, {
+    once: true,
+    amount: 0.25,
+  });
   const [billingCycle, setBillingCycle] = useState<"monthly" | "yearly">(
     "monthly",
   );
@@ -715,9 +905,17 @@ function ArtoraLandingPreview({
 
   return (
     <div
+      style={
+        {
+          "--font-sans": generalSans.style.fontFamily,
+          "--font-serif": generalSans.style.fontFamily,
+          "--font-mono": generalSans.style.fontFamily,
+          fontFamily: generalSans.style.fontFamily,
+        } as React.CSSProperties
+      }
       className={cn(
         "@container relative w-full overflow-hidden bg-[#050506] text-white select-none",
-        inter.className,
+        generalSans.className,
       )}
     >
       {/* Hero background image */}
@@ -758,7 +956,7 @@ function ArtoraLandingPreview({
             href="#artora-hero"
             className={cn(
               "inline-flex items-start gap-0.5 text-[15px] font-extrabold tracking-[-0.04em] text-white uppercase @sm:text-[17px]",
-              plusJakartaSans.className,
+              generalSans.className,
             )}
           >
             <span>ARTORA</span>
@@ -902,7 +1100,7 @@ function ArtoraLandingPreview({
                 }}
                 className={cn(
                   "mt-6 text-[1.85rem] font-medium tracking-[-0.038em] leading-[1.06] text-white @sm:text-[2.25rem] @md:mt-8 @md:text-[2.35rem] @lg:text-[2.4rem] @3xl:text-[2.65rem] @4xl:mt-10 @4xl:text-[3.5rem] @5xl:text-[4.05rem] @5xl:leading-[1.04]",
-                  plusJakartaSans.className,
+                  generalSans.className,
                 )}
               >
                 Clean Forms, Sharp Minds,
@@ -1133,7 +1331,7 @@ function ArtoraLandingPreview({
                     <span
                       className={cn(
                         "text-[15px] font-semibold tracking-[-0.02em] text-white/95 transition-colors group-hover:text-white @md:text-[16px] @4xl:text-[19px]",
-                        plusJakartaSans.className,
+                        generalSans.className,
                       )}
                     >
                       {name}
@@ -1185,7 +1383,7 @@ function ArtoraLandingPreview({
             <h2
               className={cn(
                 "text-[clamp(1.1rem,5.2cqi,1.8rem)] font-medium tracking-[-0.04em] leading-[1.15] @lg:text-[clamp(1.4rem,3.1cqi,3.1rem)] @lg:leading-[1.08]",
-                plusJakartaSans.className,
+                generalSans.className,
               )}
             >
               <span className="block whitespace-nowrap text-[#111113] @lg:pl-[8%]">
@@ -1330,7 +1528,7 @@ function ArtoraLandingPreview({
                     <span
                       className={cn(
                         "text-[1.65rem] font-medium tracking-[-0.04em] leading-[1.08] transition-colors duration-200 @sm:text-[2rem] @lg:text-[clamp(1.75rem,3.1cqi,3rem)]",
-                        plusJakartaSans.className,
+                        generalSans.className,
                         isActive
                           ? "text-[#111113]"
                           : "text-[#8a8a90] group-hover:text-[#111113]/75",
@@ -1463,7 +1661,7 @@ function ArtoraLandingPreview({
               <h2
                 className={cn(
                   "text-[1.5rem] font-medium tracking-[-0.038em] leading-[1.08] text-white @sm:text-[1.75rem] @md:text-right @md:text-[1.4rem] @3xl:text-[1.75rem] @4xl:text-[clamp(1.75rem,3cqi,2.85rem)]",
-                  plusJakartaSans.className,
+                  generalSans.className,
                 )}
               >
                 Great Craft Never Ages
@@ -1551,11 +1749,43 @@ function ArtoraLandingPreview({
           <div className="grid grid-cols-1 gap-8 @lg:grid-cols-12 @lg:items-start @lg:gap-6">
             {/* Left Column: [04] Label + Portrait Card */}
             <div className="flex flex-col gap-6 @lg:col-span-4 @lg:gap-12">
-              <span className="text-[9px] font-medium tracking-[0.06em] text-[#111113]/75 uppercase @sm:text-[10px]">
+              <motion.span
+                initial={
+                  prefersReducedMotion ? false : { opacity: 0, scale: 0.78 }
+                }
+                animate={
+                  prefersReducedMotion || testimonialInView
+                    ? { opacity: 1, scale: 1 }
+                    : { opacity: 0, scale: 0.78 }
+                }
+                transition={{
+                  duration: 0.65,
+                  delay: 0.15,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="inline-block w-fit origin-center text-[9px] font-medium tracking-[0.06em] text-[#111113]/75 uppercase @sm:text-[10px]"
+              >
                 [04]&nbsp;&nbsp;CLIENT VOICES
-              </span>
+              </motion.span>
 
-              <div className="w-full max-w-[175px] @sm:max-w-[190px] @lg:ml-[24%]">
+              <motion.div
+                initial={
+                  prefersReducedMotion
+                    ? false
+                    : { opacity: 0, x: -32, filter: "blur(10px)" }
+                }
+                animate={
+                  prefersReducedMotion || testimonialInView
+                    ? { opacity: 1, x: 0, filter: "blur(0px)" }
+                    : { opacity: 0, x: -32, filter: "blur(10px)" }
+                }
+                transition={{
+                  duration: 0.85,
+                  delay: 0.25,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="w-full max-w-[175px] @sm:max-w-[190px] @lg:ml-[24%]"
+              >
                 <div className="mb-3 flex items-center justify-between">
                   <button
                     type="button"
@@ -1592,52 +1822,61 @@ function ArtoraLandingPreview({
                   <span>VERIFIED PARTNER</span>
                   <span>{currentTestimonial.year}</span>
                 </div>
-              </div>
+              </motion.div>
             </div>
 
             {/* Right Column: Quote + Author | Stationary Avatar Stack + Next Button */}
-            <div className="flex flex-col justify-between @lg:col-span-8">
+            <div
+              ref={testimonialRef}
+              className="flex flex-col justify-between @lg:col-span-8"
+            >
               <AnimatePresence mode="wait">
                 <motion.div
                   key={currentTestimonial.author}
-                  initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
-                  transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                  initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0 }}
+                  transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <blockquote
-                    className={cn(
-                      "pr-10 text-[1.55rem] font-medium tracking-[-0.035em] leading-[1.12] text-[#111113] @sm:text-[1.9rem] @md:pr-12 @md:text-[2.2rem] @lg:text-[clamp(1.85rem,3.3cqi,3.2rem)] @lg:leading-[1.1]",
-                      plusJakartaSans.className,
-                    )}
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="mr-4 inline-flex align-top text-primary @md:mr-7"
-                    >
-                      <svg
-                        viewBox="0 0 28 22"
-                        fill="currentColor"
-                        className="mt-1 h-5 w-6 @md:mt-1.5 @md:h-6 @md:w-7"
-                      >
-                        <path d="M11.6 0C5.4 2.2 1.2 7.5 1.2 14.3c0 4.3 2.5 7.4 6.1 7.4 3.1 0 5.4-2.3 5.4-5.4 0-3-2.2-5.1-5.1-5.1-.5 0-1 .1-1.4.2.6-3.7 3.1-6.9 6.8-8.6L11.6 0zm15.2 0c-6.2 2.2-10.4 7.5-10.4 14.3 0 4.3 2.5 7.4 6.1 7.4 3.1 0 5.4-2.3 5.4-5.4 0-3-2.2-5.1-5.1-5.1-.5 0-1 .1-1.4.2.6-3.7 3.1-6.9 6.8-8.6L26.8 0z" />
-                      </svg>
-                    </span>
-                    {currentTestimonial.quote}
-                  </blockquote>
+                  <ArtoraTestimonialQuote
+                    quote={currentTestimonial.quote}
+                    inView={testimonialInView}
+                    prefersReducedMotion={prefersReducedMotion}
+                    onLineCountChange={setQuoteLineCount}
+                  />
                 </motion.div>
               </AnimatePresence>
 
               {/* Bottom Meta Row: Animated Author | Stationary Avatar Proof | Stationary Next Arrow */}
               <div className="mt-10 flex flex-wrap items-start justify-between gap-6 @md:mt-16">
-                <div className="min-w-[165px] @sm:min-w-[185px]">
+                <div className="min-w-[165px] overflow-hidden @sm:min-w-[185px]">
                   <AnimatePresence mode="wait">
                     <motion.span
                       key={currentTestimonial.author}
-                      initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0 }}
-                      transition={{ duration: 0.2 }}
+                      initial={
+                        prefersReducedMotion
+                          ? { opacity: 1, x: 0 }
+                          : { opacity: 0, x: -48 }
+                      }
+                      animate={
+                        prefersReducedMotion
+                          ? { opacity: 1, x: 0 }
+                          : testimonialInView
+                            ? { opacity: 1, x: 0 }
+                            : { opacity: 0, x: -48 }
+                      }
+                      exit={
+                        prefersReducedMotion
+                          ? { opacity: 0 }
+                          : { opacity: 0 }
+                      }
+                      transition={{
+                        duration: 0.95,
+                        delay: testimonialInView
+                          ? quoteLineCount * 0.35 + 0.15
+                          : 0,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
                       className="inline-block text-[15px] font-medium text-[#55555a] @sm:text-[17px]"
                     >
                       — {currentTestimonial.author}
@@ -1645,7 +1884,22 @@ function ArtoraLandingPreview({
                   </AnimatePresence>
                 </div>
 
-                <div className="flex flex-col items-start gap-2">
+                <motion.div
+                  initial={
+                    prefersReducedMotion ? false : { opacity: 0, scale: 0.78 }
+                  }
+                  animate={
+                    prefersReducedMotion || testimonialInView
+                      ? { opacity: 1, scale: 1 }
+                      : { opacity: 0, scale: 0.78 }
+                  }
+                  transition={{
+                    duration: 0.65,
+                    delay: 0.5,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="flex w-fit origin-center flex-col items-start gap-2"
+                >
                   <div className="flex items-center gap-2">
                     <div className="flex -space-x-2">
                       {ARTORA_AVATARS.map((avatar) => (
@@ -1670,7 +1924,7 @@ function ArtoraLandingPreview({
                     <br />
                     We&apos;re here whenever you&apos;re set.
                   </p>
-                </div>
+                </motion.div>
 
                 <button
                   type="button"
@@ -1690,28 +1944,65 @@ function ArtoraLandingPreview({
         <div className="border-t border-[#808084]/[0.08]" />
 
         {/* Agency Milestones Section */}
-        <div id="artora-milestones" className="px-4 @md:px-8">
+        <div
+          id="artora-milestones"
+          ref={milestonesRef}
+          className="px-4 @md:px-8"
+        >
           <div className="mx-auto w-full max-w-[1440px] border-x border-[#808084]/[0.04] px-[5px] py-10 @md:py-12 @4xl:py-14">
           <div className="grid grid-cols-1 gap-8 @lg:grid-cols-12 @lg:items-start @lg:gap-6">
             <div className="@lg:col-span-4">
-              <span className="text-[9px] font-medium tracking-[0.06em] text-[#111113]/75 uppercase @sm:text-[10px]">
+              <motion.span
+                initial={
+                  prefersReducedMotion ? false : { opacity: 0, scale: 0.78 }
+                }
+                animate={
+                  prefersReducedMotion || milestonesInView
+                    ? { opacity: 1, scale: 1 }
+                    : { opacity: 0, scale: 0.78 }
+                }
+                transition={{
+                  duration: 0.65,
+                  delay: 0.15,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="inline-block w-fit origin-center text-[9px] font-medium tracking-[0.06em] text-[#111113]/75 uppercase @sm:text-[10px]"
+              >
                 [05]&nbsp;&nbsp;STUDIO METRICS
-              </span>
+              </motion.span>
             </div>
 
             <div className="grid grid-cols-2 gap-8 @md:grid-cols-4 @md:gap-6 @lg:col-span-8">
-              {ARTORA_MILESTONES.map((stat) => (
-                <div key={stat.label}>
+              {ARTORA_MILESTONES.map((stat, idx) => (
+                <motion.div
+                  key={stat.label}
+                  initial={
+                    prefersReducedMotion ? false : { opacity: 0, scale: 0.78 }
+                  }
+                  animate={
+                    prefersReducedMotion || milestonesInView
+                      ? { opacity: 1, scale: 1 }
+                      : { opacity: 0, scale: 0.78 }
+                  }
+                  transition={{
+                    duration: 0.65,
+                    delay: 0.15 + idx * 0.08,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="origin-center"
+                >
                   <div
                     className={cn(
                       "text-[2rem] font-medium tracking-[-0.04em] leading-none text-[#111113] @sm:text-[2.35rem] @lg:text-[clamp(2rem,3cqi,2.9rem)]",
-                      plusJakartaSans.className,
+                      generalSans.className,
                     )}
                   >
                     <MilestoneCounter
                       target={stat.target}
                       padZero={stat.padZero}
                       prefersReducedMotion={prefersReducedMotion}
+                      inView={milestonesInView}
+                      delay={0.15 + idx * 0.08}
                     />
                     <sup className="ml-0.5 text-[0.58em] font-semibold text-primary">
                       {stat.suffix}
@@ -1720,7 +2011,7 @@ function ArtoraLandingPreview({
                   <p className="mt-2.5 text-[10px] text-[#6e6e73] @sm:text-[11px]">
                     {stat.label}
                   </p>
-                </div>
+                </motion.div>
               ))}
             </div>
           </div>
@@ -1737,9 +2028,24 @@ function ArtoraLandingPreview({
           >
             {/* Left Column: [06] PRICING PLAN + Avatar Proof */}
             <div className="flex flex-col justify-between gap-6 @lg:col-span-4 @lg:gap-12">
-              <span className="text-[9px] font-medium tracking-[0.06em] text-[#111113]/75 uppercase @sm:text-[10px]">
+              <motion.span
+                initial={
+                  prefersReducedMotion ? false : { opacity: 0, scale: 0.78 }
+                }
+                animate={
+                  prefersReducedMotion || pricingHeaderInView
+                    ? { opacity: 1, scale: 1 }
+                    : { opacity: 0, scale: 0.78 }
+                }
+                transition={{
+                  duration: 0.65,
+                  delay: 0.15,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="inline-block w-fit origin-center text-[9px] font-medium tracking-[0.06em] text-[#111113]/75 uppercase @sm:text-[10px]"
+              >
                 [06]&nbsp;&nbsp;ENGAGEMENT TIERS
-              </span>
+              </motion.span>
 
               <motion.div
                 initial={
@@ -1792,7 +2098,7 @@ function ArtoraLandingPreview({
               <h2
                 className={cn(
                   "text-[1.45rem] font-medium tracking-[-0.038em] leading-[1.09] text-[#111113] @sm:text-[1.75rem] @md:text-[1.95rem] @lg:text-[clamp(1.6rem,2.85cqi,2.75rem)]",
-                  plusJakartaSans.className,
+                  generalSans.className,
                 )}
               >
                 <span className="block">Craft, Tailored to Your Pace,</span>
@@ -1996,7 +2302,7 @@ function ArtoraLandingPreview({
                       <span
                         className={cn(
                           "text-[1.75rem] font-medium tracking-[-0.035em] leading-none @lg:text-[2.15rem]",
-                          plusJakartaSans.className,
+                          generalSans.className,
                         )}
                       >
                         {plan.fixedTitle ? (
@@ -2224,7 +2530,7 @@ function ArtoraLandingPreview({
                 }}
                 className={cn(
                   "group relative mt-3 inline-block pb-1.5 text-[1.45rem] font-medium tracking-[-0.035em] text-white transition-colors hover:text-primary @sm:text-[1.85rem] @lg:text-[clamp(1.6rem,2.4cqi,2.25rem)]",
-                  plusJakartaSans.className,
+                  generalSans.className,
                 )}
               >
                 <span>contact@artorastudio.co</span>
@@ -2289,7 +2595,7 @@ function ArtoraLandingPreview({
                 href="#artora-hero"
                 className={cn(
                   "inline-flex items-start gap-0.5 text-[2rem] font-extrabold tracking-[-0.04em] leading-none text-white uppercase @md:text-[2.35rem]",
-                  plusJakartaSans.className,
+                  generalSans.className,
                 )}
               >
                 <span>ARTORA</span>
@@ -2431,9 +2737,9 @@ export function ArtoraTemplateView() {
       demoDomain="artora.studio"
       defaultPrimaryColor="#FF4D00"
       defaultFont={{
-        className: plusJakartaSans.className,
-        fontFamily: "Plus Jakarta Sans",
-        headingFontFamily: "Plus Jakarta Sans",
+        className: generalSans.className,
+        fontFamily: generalSans.style.fontFamily,
+        headingFontFamily: generalSans.style.fontFamily,
       }}
       pages={ARTORA_PREVIEW_PAGES}
       whatYouGet={{
