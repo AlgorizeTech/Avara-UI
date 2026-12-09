@@ -12,7 +12,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 import { SITE_NAME } from "@/config/site";
-import { countComponents, formatComponentCount } from "@/lib/component-count";
+import { formatComponentCount } from "@/lib/component-count";
 import { FORKED_SLUGS, type Framework } from "@/lib/framework";
 import { REGISTRY_ADD_ARGS, REGISTRY_NAMESPACE } from "@/lib/registry";
 
@@ -34,7 +34,7 @@ export const registryItems = (
 
 export const itemsByName = new Map(registryItems.map((item) => [item.name, item]));
 
-export const COMPONENT_COUNT = formatComponentCount(countComponents(registryItems));
+export const COMPONENT_COUNT = formatComponentCount();
 
 /** `https://…/r/button.json` and `button` both name the item `button`. */
 const depName = (dep: string) => dep.replace(/^.*\/r\//, "").replace(/\.json$/, "");
