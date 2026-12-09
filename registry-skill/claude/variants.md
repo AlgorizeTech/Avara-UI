@@ -129,6 +129,7 @@ Install the chosen variant's own `install` command from the index. Several looks
 - `timeline`: 5 variants. All live: https://avaraui.com/view/timeline
 - `breadcrumb`: 2 variants. All live: https://avaraui.com/view/breadcrumb
 - `toggle-group`: 3 variants. All live: https://avaraui.com/view/toggle-group
+- `table-of-contents`: 3 variants. All live: https://avaraui.com/view/table-of-contents
 - `ribbon-drift`: 2 variants. All live: https://avaraui.com/view/ribbon-drift
 - `alert`: 4 variants. All live: https://avaraui.com/view/alert
 - `carousel`: 11 variants. All live: https://avaraui.com/view/carousel

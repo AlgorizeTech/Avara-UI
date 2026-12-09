@@ -8,7 +8,7 @@ url: https://avaraui.com/docs/nextjs/timeline
 
 A vertical timeline for order tracking, release notes and roadmaps, with status nodes, a line that fills as work completes, expandable detail and a status filter.
 
-Each entry sits on one calm rail. `completed` nodes fill with the accent and the line fills down to the next entry, `current` pulses softly, and `upcoming` fades back. Entries blur in top to bottom, a pill follows the pointer across them, and the optional filter switch glides one pill between All, Completed, Current and Upcoming.
+Four looks share one structure: a tray of rows (`default`), one white card per entry, the current one with its contents in a soft gray well (`inset`), no surface (`minimal`) and frosted glass (`glass`). Entries blur in top to bottom, a pill follows the pointer across them, and the optional filter switch glides one pill between All, Completed, Current and Upcoming.
 
 ## Examples
 
@@ -31,7 +31,7 @@ npx shadcn@latest add @avara-ui/timeline
 
 Pass `items`: each takes a `status`, an `icon`, an inline `action` and expandable `content`.
 
-- Set `items={orderEvents}` as the event array. Open the current entry to read its detail.
+- Set `items={orderEvents}` as the event array. The current entry starts open with `defaultOpen`.
 
 ```tsx
 import {
@@ -79,6 +79,7 @@ const orderEvents: TimelineItemType[] = [
     description: "Your package is on the way.",
     icon: TruckIcon,
     status: "current",
+    defaultOpen: true,
     content: (
       <div className="flex flex-col gap-1.5">
         <p className="font-medium">
@@ -105,11 +106,11 @@ export default function OrderTracker() {
 }
 ```
 
-## Filter by status
+## Inset cards
 
-A product roadmap that readers can narrow down.
+A product roadmap: one white card per entry, the current one holding its contents in a soft gray well.
 
-- Set `filterable` to add the switch above the list. It only offers the statuses your items use.
+- Set `variant="inset"` for cards. Add `filterable` for the status switch and `expand="single"` so opening one entry closes the other.
 
 ```tsx
 import {
@@ -156,6 +157,7 @@ const releaseEvents: TimelineItemType[] = [
     description: "Weekly digests written from your team's activity.",
     icon: SparklesIcon,
     status: "current",
+    defaultOpen: true,
     content: (
       <p className="font-medium">
         Rolling out to 20% of workspaces this week. Turn it on from Settings,
@@ -174,15 +176,16 @@ const releaseEvents: TimelineItemType[] = [
 ];
 
 export default function ProductRoadmap() {
-  return <TimelineBlock items={releaseEvents} filterable />;
+  // Cards in two colours: the current entry is a white card with its contents in a soft gray well. `expand="single"` works like an accordion.
+  return <TimelineBlock items={releaseEvents} variant="inset" filterable expand="single" />;
 }
 ```
 
 ## Center layout
 
-Release history that alternates either side of the rail.
+Release history: cards alternate either side of the rail with the dates opposite.
 
-- Set `layout="center"` to alternate entries. It folds to one column below 576px, as a **container** query that tracks the column the timeline sits in, not the window.
+- Set `layout="center"` to alternate entries. It folds to one rail below 672px, as a **container** query that tracks the column the timeline sits in, not the window.
 
 ```tsx
 import {
@@ -229,6 +232,7 @@ const releaseEvents: TimelineItemType[] = [
     description: "Weekly digests written from your team's activity.",
     icon: SparklesIcon,
     status: "current",
+    defaultOpen: true,
     content: (
       <p className="font-medium">
         Rolling out to 20% of workspaces this week. Turn it on from Settings,
@@ -247,7 +251,7 @@ const releaseEvents: TimelineItemType[] = [
 ];
 
 export default function ReleaseHistory() {
-  // Zig-zags once the timeline itself is 576px wide; below that it is one left rail.
+  // Cards alternate either side of the rail, dates sit opposite. Needs 672px of width; narrower is one rail.
   return <TimelineBlock items={releaseEvents} layout="center" />;
 }
 ```
@@ -265,63 +269,69 @@ import {
 } from "@/components/custom/blocks/TimelineBlock";
 import {
   CheckCircle2Icon,
-  RocketIcon,
-  ShieldCheckIcon,
-  SparklesIcon,
-  ZapIcon,
+  DownloadIcon,
+  MapPinIcon,
+  PackageIcon,
+  TruckIcon,
 } from "@/components/custom/ui/animated-icons";
 
-const releaseEvents: TimelineItemType[] = [
+const orderEvents: TimelineItemType[] = [
   {
     id: "1",
-    title: "Public beta opens",
-    date: "Jan 14",
-    description: "Anyone can sign up and invite their team.",
-    icon: RocketIcon,
+    title: "Order placed",
+    date: "Oct 12, 10:24 AM",
+    description: "We have received your order #ORD-4021.",
+    icon: PackageIcon,
     status: "completed",
+    action: (
+      <button
+        type="button"
+        className="inline-flex h-8 items-center gap-2 rounded-full bg-[#F7F7F6] px-3.5 text-xs font-medium text-foreground transition-colors duration-500 hover:bg-[#EFEFED] dark:bg-background/50 dark:hover:bg-background/70"
+      >
+        <DownloadIcon className="size-3.5" />
+        Receipt
+      </button>
+    ),
   },
   {
     id: "2",
-    title: "Realtime sync",
-    date: "Mar 3",
-    description: "Edits land on every device in under 100 ms.",
-    icon: ZapIcon,
+    title: "Payment processed",
+    date: "Oct 12, 10:25 AM",
+    description: "Payment successful via Visa ending 4242.",
+    icon: CheckCircle2Icon,
     status: "completed",
   },
   {
     id: "3",
-    title: "SOC 2 Type II",
-    date: "May 21",
-    description: "Audit complete, report available on request.",
-    icon: ShieldCheckIcon,
-    status: "completed",
-  },
-  {
-    id: "4",
-    title: "AI summaries",
-    date: "In progress",
-    description: "Weekly digests written from your team's activity.",
-    icon: SparklesIcon,
+    title: "Out for delivery",
+    date: "Oct 14, 08:30 AM",
+    description: "Your package is on the way.",
+    icon: TruckIcon,
     status: "current",
+    defaultOpen: true,
     content: (
-      <p className="font-medium">
-        Rolling out to 20% of workspaces this week. Turn it on from Settings,
-        then Labs.
-      </p>
+      <div className="flex flex-col gap-1.5">
+        <p className="font-medium">
+          The driver is 4 stops away. Expect it between 1:00 PM and 3:00 PM.
+        </p>
+        <p className="text-xs text-muted-foreground">
+          Tracking FX-992184-US · FedEx Express
+        </p>
+      </div>
     ),
   },
   {
-    id: "5",
-    title: "Public API v2",
-    date: "Q4",
-    description: "Webhooks, scoped keys and a typed SDK.",
-    icon: CheckCircle2Icon,
+    id: "4",
+    title: "Delivered",
+    date: "Pending",
+    description: "Left at the front porch, with a photo sent to you.",
+    icon: MapPinIcon,
     status: "upcoming",
   },
 ];
 
 export default function RightTimeline() {
-  return <TimelineBlock items={releaseEvents} layout="right" />;
+  return <TimelineBlock items={orderEvents} layout="right" />;
 }
 ```
 
@@ -377,6 +387,7 @@ const orderEvents: TimelineItemType[] = [
     description: "Your package is on the way.",
     icon: TruckIcon,
     status: "current",
+    defaultOpen: true,
     content: (
       <div className="flex flex-col gap-1.5">
         <p className="font-medium">
@@ -456,6 +467,7 @@ const orderEvents: TimelineItemType[] = [
     description: "Your package is on the way.",
     icon: TruckIcon,
     status: "current",
+    defaultOpen: true,
     content: (
       <div className="flex flex-col gap-1.5">
         <p className="font-medium">
@@ -480,97 +492,17 @@ const orderEvents: TimelineItemType[] = [
 export default function GlassTimeline() {
   return (
     <div
-      className="relative flex flex-col items-center justify-center rounded-2xl bg-cover bg-center p-6 sm:p-12 min-h-[500px]"
+      className="w-full rounded-2xl bg-cover bg-center p-4 sm:p-10"
       style={{
         backgroundImage:
           'url("https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg")',
       }}
     >
-      <div className="pointer-events-none absolute inset-0 rounded-2xl bg-black/20" />
-      <div className="relative w-full max-w-2xl p-4 sm:p-6 md:p-8">
+      <div className="mx-auto w-full max-w-2xl">
         <TimelineBlock items={orderEvents} variant="glass" />
       </div>
     </div>
   );
-}
-```
-
-## Without the entrance
-
-For content that is already on screen.
-
-- Set `animate={false}` to skip the blur-in and the line fill.
-
-```tsx
-import {
-  TimelineBlock,
-  type TimelineItemType,
-} from "@/components/custom/blocks/TimelineBlock";
-import {
-  CheckCircle2Icon,
-  DownloadIcon,
-  MapPinIcon,
-  PackageIcon,
-  TruckIcon,
-} from "@/components/custom/ui/animated-icons";
-
-const orderEvents: TimelineItemType[] = [
-  {
-    id: "1",
-    title: "Order placed",
-    date: "Oct 12, 10:24 AM",
-    description: "We have received your order #ORD-4021.",
-    icon: PackageIcon,
-    status: "completed",
-    action: (
-      <button
-        type="button"
-        className="inline-flex h-8 items-center gap-2 rounded-full bg-[#F7F7F6] px-3.5 text-xs font-medium text-foreground transition-colors duration-500 hover:bg-[#EFEFED] dark:bg-background/50 dark:hover:bg-background/70"
-      >
-        <DownloadIcon className="size-3.5" />
-        Receipt
-      </button>
-    ),
-  },
-  {
-    id: "2",
-    title: "Payment processed",
-    date: "Oct 12, 10:25 AM",
-    description: "Payment successful via Visa ending 4242.",
-    icon: CheckCircle2Icon,
-    status: "completed",
-  },
-  {
-    id: "3",
-    title: "Out for delivery",
-    date: "Oct 14, 08:30 AM",
-    description: "Your package is on the way.",
-    icon: TruckIcon,
-    status: "current",
-    content: (
-      <div className="flex flex-col gap-1.5">
-        <p className="font-medium">
-          The driver is 4 stops away. Expect it between 1:00 PM and 3:00 PM.
-        </p>
-        <p className="text-xs text-muted-foreground">
-          Tracking FX-992184-US · FedEx Express
-        </p>
-      </div>
-    ),
-  },
-  {
-    id: "4",
-    title: "Delivered",
-    date: "Pending",
-    description: "Left at the front porch, with a photo sent to you.",
-    icon: MapPinIcon,
-    status: "upcoming",
-  },
-];
-
-export default function StaticTimeline() {
-  // Renders in place, with no entrance.
-  return <TimelineBlock items={orderEvents} animate={false} />;
 }
 ```
 
@@ -600,10 +532,10 @@ The breakpoints are **container queries** (`@container/timeline`, `@container/tl
 
 **Agent notes**
 
-- `TimelineBlock` supports `layout` (`"left" | "center" | "right"`), `variant` (`"default" | "minimal" | "glass"`, the surface), `animate`, `filterable` and `color`. Ask the user which `variant` they want.
+- `TimelineBlock` supports `layout` (`"left" | "center" | "right"`), `variant` (`"default" | "inset" | "minimal" | "glass"`, the surface), `animate`, `filterable`, `expand` (`"multiple" | "single"`) and `color`. Ask the user which `variant` they want.
 - `icon` is a component, such as one from `@/components/custom/ui/animated-icons`, sized by the node.
 - Each item in `items` uses `status` (`"completed" | "current" | "upcoming"`) to style the node, pulse state, and connecting rail.
-- Requires Tailwind CSS v4 container queries so `layout="center"` folds to single-column below 576px of container width.
+- Requires Tailwind CSS v4 container queries so `layout="center"` folds to one rail below 672px of container width.
 
 **Ask before you pick.** This page has 5 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
 
@@ -626,7 +558,7 @@ All 5 options as live previews: https://avaraui.com/view/timeline
    - Traits: left rail, default look
    - Install: `npx shadcn@latest add @avara-ui/timeline`
    - Set these props: `{"layout":"left"}`
-   - Docs: https://avaraui.com/docs/nextjs/timeline
+   - Docs: https://avaraui.com/docs/nextjs/timeline#order-tracking
 2. **Center rail** (`center`): Cards alternate either side of a central rail.
    - Live: https://avaraui.com/view/timeline/center
    - Best for: a company history or roadmap with room to spread out
@@ -666,10 +598,11 @@ All 5 options as live previews: https://avaraui.com/view/timeline
 | --- | --- | --- | --- | --- |
 | `TimelineBlock` | `items` | `TimelineItemType[]` | Required | An array of configuration objects representing each event on the timeline. See the TimelineItemType reference below. |
 | `TimelineBlock` | `layout` | `"left" \| "center" \| "right"` | `"left"` | Determines the structural alignment of the timeline. Using `center` creates an alternating zig-zag layout on desktop and elegantly falls back to left-aligned on mobile. |
-| `TimelineBlock` | `variant` | `"default" \| "minimal" \| "glass"` | `"default"` | Determines the architectural style of the event cards, backgrounds, and the vertical tracking line. |
+| `TimelineBlock` | `variant` | `"default" \| "inset" \| "minimal" \| "glass"` | `"default"` | Determines the architectural style of the event cards, backgrounds, and the vertical tracking line. |
 | `TimelineBlock` | `color` | `"indigo" \| "rose" \| "emerald" \| "zinc" \| string` | `"primary"` | The dynamic accent color applied to completed/current tracking lines, glowing nodes, and hover states. Fully supports custom hex codes. |
 | `TimelineBlock` | `animate` | `boolean` | `true` | If true, the timeline nodes will execute a staggered fade-and-slide entry animation (Web Animations API, no library) when the component mounts. |
 | `TimelineBlock` | `filterable` | `boolean` | `false` | Shows an All, Completed, Current and Upcoming switch above the list. Only statuses your items use are offered. |
+| `TimelineBlock` | `expand` | `"multiple" \| "single"` | `"multiple"` | `single` closes the open entry when another opens, like an accordion. Items start open with `defaultOpen`. |
 
 ### TimelineItemType Object
 

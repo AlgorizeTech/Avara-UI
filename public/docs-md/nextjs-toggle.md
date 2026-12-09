@@ -40,7 +40,7 @@ export default function SaveArticle() {
   const [saved, setSaved] = useState(false);
 
   return (
-    <div className="flex min-h-[200px] items-center justify-center rounded-[1.75rem] bg-card p-4 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] ring-1 ring-[#F7F7F6] sm:p-8 dark:ring-border/60">
+    <div className="mx-auto flex w-fit max-w-full items-center justify-center rounded-[1.75rem] bg-card px-4 py-3.5 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] ring-1 ring-[#F7F7F6] sm:px-6 sm:py-5 dark:ring-border/60">
       <div className="flex w-full max-w-sm items-center justify-between gap-3">
         <div className="min-w-0">
           <p className="truncate text-sm font-medium text-foreground">Designing calm interfaces</p>
@@ -75,7 +75,7 @@ export default function CallControls() {
   const [sharing, setSharing] = useState(false);
 
   return (
-    <div className="flex min-h-[200px] items-center justify-center rounded-[1.75rem] bg-card p-4 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] ring-1 ring-[#F7F7F6] sm:p-8 dark:ring-border/60">
+    <div className="mx-auto flex w-fit max-w-full items-center justify-center rounded-[1.75rem] bg-card px-4 py-3.5 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] ring-1 ring-[#F7F7F6] sm:px-6 sm:py-5 dark:ring-border/60">
       <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
         <Toggle variant="solid" pressed={muted} onPressedChange={setMuted}>
           {muted ? <MicOffIcon /> : <MicIcon />}
@@ -110,7 +110,7 @@ import { BoldIcon, ItalicIcon, UnderlineIcon } from "@/components/custom/ui/anim
 export default function FormattingToggles() {
 
   return (
-    <div className="flex min-h-[200px] items-center justify-center rounded-[1.75rem] bg-card p-4 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] ring-1 ring-[#F7F7F6] sm:p-8 dark:ring-border/60">
+    <div className="mx-auto flex w-fit max-w-full items-center justify-center rounded-[1.75rem] bg-card px-4 py-3.5 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] ring-1 ring-[#F7F7F6] sm:px-6 sm:py-5 dark:ring-border/60">
       <div className="flex items-center justify-center gap-2">
         <Toggle iconOnly aria-label="Bold" defaultPressed>
           <BoldIcon />
@@ -142,7 +142,7 @@ import { BellIcon, MailIcon, SmartphoneIcon } from "@/components/custom/ui/anima
 export default function NotifyMeBy() {
 
   return (
-    <div className="flex min-h-[200px] items-center justify-center rounded-[1.75rem] bg-card p-4 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] ring-1 ring-[#F7F7F6] sm:p-8 dark:ring-border/60">
+    <div className="mx-auto flex w-fit max-w-full items-center justify-center rounded-[1.75rem] bg-card px-4 py-3.5 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] ring-1 ring-[#F7F7F6] sm:px-6 sm:py-5 dark:ring-border/60">
       <div className="flex w-full max-w-sm flex-col gap-3">
         <p className="text-sm font-medium text-foreground">Notify me by</p>
         <div className="flex flex-wrap gap-2">
@@ -180,7 +180,7 @@ import { BrandMark } from "@/components/custom/ui/brand-marks";
 export default function ConnectedTools() {
 
   return (
-    <div className="flex min-h-[200px] items-center justify-center rounded-[1.75rem] bg-card p-4 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] ring-1 ring-[#F7F7F6] sm:p-8 dark:ring-border/60">
+    <div className="mx-auto flex w-fit max-w-full items-center justify-center rounded-[1.75rem] bg-card px-4 py-3.5 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] ring-1 ring-[#F7F7F6] sm:px-6 sm:py-5 dark:ring-border/60">
       <div className="flex w-full max-w-md flex-col gap-3">
         <p className="text-sm font-medium text-foreground">Connected tools</p>
         <div className="flex flex-wrap gap-2">
@@ -218,7 +218,7 @@ import { BellIcon } from "@/components/custom/ui/animated-icons";
 export default function ToggleSizes() {
 
   return (
-    <div className="flex min-h-[200px] items-center justify-center rounded-[1.75rem] bg-card p-4 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] ring-1 ring-[#F7F7F6] sm:p-8 dark:ring-border/60">
+    <div className="mx-auto flex w-fit max-w-full items-center justify-center rounded-[1.75rem] bg-card px-4 py-3.5 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] ring-1 ring-[#F7F7F6] sm:px-6 sm:py-5 dark:ring-border/60">
       <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
         <Toggle size="sm" indicator defaultPressed>
           <BellIcon />
@@ -253,7 +253,7 @@ import { MailIcon, SmartphoneIcon } from "@/components/custom/ui/animated-icons"
 export default function LockedToggles() {
 
   return (
-    <div className="flex min-h-[200px] items-center justify-center rounded-[1.75rem] bg-card p-4 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] ring-1 ring-[#F7F7F6] sm:p-8 dark:ring-border/60">
+    <div className="mx-auto flex w-fit max-w-full items-center justify-center rounded-[1.75rem] bg-card px-4 py-3.5 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] ring-1 ring-[#F7F7F6] sm:px-6 sm:py-5 dark:ring-border/60">
       <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
         <Toggle indicator disabled defaultPressed>
           <MailIcon />

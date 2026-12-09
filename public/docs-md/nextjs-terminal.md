@@ -114,7 +114,7 @@ export default function ApiRoute() {
 
 ## Glass
 
-- Set `variant="glass"` to blur whatever sits behind the window.
+- Set `variant="glass"` to blur the photo or gradient behind the window.
 
 ```tsx
 import { TerminalBlock } from "@/components/custom/blocks/TerminalBlock";
@@ -126,8 +126,11 @@ $ docker run -d -p 8080:8080 acme/api:latest
 
 export default function GlassTerminal() {
   return (
-    // Backdrop-blurred chrome: put it over a gradient.
-    <div className="flex items-center bg-gradient-to-br from-indigo-500/80 via-purple-500/80 to-pink-500/80 px-4 py-12 sm:px-10">
+    // Backdrop-blurred chrome: put it over a photo.
+    <div
+      className="flex items-center bg-cover bg-center px-4 py-12 sm:px-10"
+      style={{ backgroundImage: "url(https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80)" }}
+    >
       <TerminalBlock
         code={session}
         filename="deploy"
@@ -141,7 +144,7 @@ export default function GlassTerminal() {
 
 ## Minimal
 
-- Set `variant="minimal"` to drop the header and keep the command and a copy button.
+- Set `variant="minimal"` to drop the header and keep a white card with the command and a soft gray copy button.
 
 ```tsx
 import { TerminalBlock } from "@/components/custom/blocks/TerminalBlock";
@@ -154,7 +157,7 @@ export default function InlineCommand() {
 
 ## Read-only code
 
-- `copyable={false}` removes the copy button; code languages get line numbers.
+- `copyable={false}` removes the copy button and keeps the header; code languages get line numbers.
 
 ```tsx
 import { TerminalBlock } from "@/components/custom/blocks/TerminalBlock";
@@ -170,8 +173,8 @@ if __name__ == "__main__":
     print(fetch("https://api.example.com/status"))`;
 
 export default function BareSnippet() {
-  // No filename and no copy button: a read-only block with line numbers.
-  return <TerminalBlock code={source} language="python" copyable={false} />;
+  // No copy button: a read-only block with line numbers.
+  return <TerminalBlock code={source} language="python" filename="status.py" copyable={false} />;
 }
 ```
 
@@ -179,7 +182,7 @@ export default function BareSnippet() {
 
 **What it is.** **Terminal Snippet** (`TerminalBlock`) is a terminal and code window in three looks (`"default"`, `"glass"`, `"minimal"`), with sliding-pill tabs, a prompt-aware copy button and an optional typing animation.
 
-**How it is built.** Dependency-free: a built-in tokenizer highlights shell and common code, motion runs on the Web Animations API, and every colour is a theme token except the accent, which `color` sets. Lines starting with `$ ` are commands and the rest is output. Reduced motion shows the finished state at once.
+**How it is built.** Mac-style red, yellow and green dots sit in the header. Dependency-free: a built-in tokenizer highlights shell and common code, motion runs on the Web Animations API, and every colour is a theme token except the accent, which `color` sets. Lines starting with `$ ` are commands and the rest is output. Reduced motion shows the finished state at once.
 
 **When to use it.** Use it for install commands per package manager, dev-server sessions and API request and response pairs. It stays readable down to phone width: type shrinks and long lines scroll inside the window.
 

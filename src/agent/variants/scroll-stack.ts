@@ -75,7 +75,7 @@ export const scrollStack: PageVariants = {
     },
     {
       id: "sticky-stack",
-      group: "Cards that stack",
+      group: "Pinned and sliding",
       label: "Sticky scroll stack",
       summary: "A headed section where each card sticks and the next overlaps it; a card body can be a list, image, split or custom.",
       bestFor: ["feature sections with varied content per step"],

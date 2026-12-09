@@ -25,8 +25,8 @@ export const timeline: PageVariants = {
       traits: ["left rail", "default look"],
       item: "timeline",
       demo: "timeline",
-      example: "Timeline",
-      props: { layout: "left", variant: "default" },
+      example: "Order tracking",
+      props: { layout: "left", variant: "default", data: "order" },
       setProps: { layout: "left" },
     },
     {

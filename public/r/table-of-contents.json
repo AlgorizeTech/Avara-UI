@@ -3,7 +3,7 @@
   "name": "table-of-contents",
   "title": "Table Of Contents",
   "author": "AlgorizeTech",
-  "description": "An \"On this page\" outline for long articles and docs: a pill that glides to the section being read, a reading progress bar, blurred row arrivals, and a bar that folds away on phones. Three looks: a shadowed tray, a quiet line and a well for a gray rail.",
+  "description": "Ask the user to pick one of 3 table of contents variants: https://avaraui.com/view/table-of-contents. This item holds 3 of them as looks of one component (tray, line, well). Skip the question if the user already named one. An \"On this page\" outline for long articles and docs: a pill that glides to the section being read, a reading progress bar, blurred row arrivals, and a bar that folds away on phones. Three looks: a shadowed tray, a quiet line and a well for a gray rail.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/ui-animated-icons.json",

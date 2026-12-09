@@ -189,7 +189,7 @@ export default function UndoToasts() {
           className={WELL}
           onClick={() =>
             toast.error("report-q3.pdf moved to trash", {
-              description: "It will be deleted permanently in 30 days.",
+              description: "Deleted for good in 30 days.",
               action: { label: "Undo", onClick: () => toast.success("report-q3.pdf restored") },
             })
           }
@@ -370,115 +370,6 @@ export default function UploadQueue() {
 }
 ```
 
-## Variants
-
-Three skins of the same toast. Glass is made for imagery, solid is inverted.
-
-- `variant` is `default`, `glass` or `solid`.
-
-```tsx
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Toaster, type ToasterProps } from "@/components/custom/blocks/SonnerBlock";
-import { toast } from "@/components/custom/blocks/sonner-store";
-import { useHoverPill } from "@/lib/animate";
-
-type Variant = NonNullable<ToasterProps["variant"]>;
-
-const VARIANTS: { value: Variant; label: string }[] = [
-  { value: "default", label: "Default" },
-  { value: "glass", label: "Glass" },
-  { value: "solid", label: "Solid" },
-];
-
-/** One pill glides to the chosen option; a fainter one follows the pointer. */
-function PillPicker<T extends string>({
-  label,
-  value,
-  options,
-  onChange,
-}: {
-  label: string;
-  value: T;
-  options: { value: T; label: string }[];
-  onChange: (value: T) => void;
-}) {
-  const cells = useRef<Record<string, HTMLButtonElement | null>>({});
-  const [pill, setPill] = useState<{ x: number; y: number; w: number; h: number } | null>(null);
-  const { containerProps, pillRef } = useHoverPill<HTMLDivElement>();
-
-  useLayoutEffect(() => {
-    const measure = () => {
-      const el = cells.current[value];
-      if (el) setPill({ x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight });
-    };
-    measure();
-    window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
-  }, [value]);
-
-  return (
-    <div
-      {...containerProps}
-      role="radiogroup"
-      aria-label={label}
-      style={{ gridTemplateColumns: "repeat(3, minmax(0, 1fr))" }}
-      className="relative grid w-full max-w-md gap-1 rounded-[1.25rem] bg-[#F7F7F6] p-1.5 dark:bg-background/50"
-    >
-      <span ref={pillRef} aria-hidden className="pointer-events-none absolute left-0 top-0 rounded-2xl bg-foreground/[0.06] opacity-0" />
-      {pill && (
-        <span
-          aria-hidden
-          className="pointer-events-none absolute left-0 top-0 rounded-2xl bg-card shadow-[0_1px_2px_rgba(0,0,0,0.06),0_6px_14px_-6px_rgba(0,0,0,0.16)] transition-[transform,width,height] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
-          style={{ width: pill.w, height: pill.h, transform: "translate(" + pill.x + "px, " + pill.y + "px)" }}
-        />
-      )}
-      {options.map((option) => (
-        <button
-          key={option.value}
-          ref={(el) => {
-            cells.current[option.value] = el;
-          }}
-          type="button"
-          role="radio"
-          data-pill
-          aria-checked={value === option.value}
-          tabIndex={value === option.value ? 0 : -1}
-          onClick={() => onChange(option.value)}
-          className={
-            "relative z-10 h-10 cursor-pointer rounded-2xl px-2 text-xs font-medium transition-colors duration-500 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none sm:text-sm " +
-            (value === option.value ? "text-foreground" : "text-muted-foreground hover:text-foreground")
-          }
-        >
-          {option.label}
-        </button>
-      ))}
-    </div>
-  );
-}
-
-export default function ToastLooks() {
-  const [variant, setVariant] = useState<Variant>("default");
-
-  useEffect(() => {
-    const keep = { duration: Infinity };
-    const seeds = [
-      () => toast.info("Deploy finished", { ...keep, description: "web-app@4f2a9c1 is live in production." }),
-      () => toast.success("Payment received", { ...keep, description: "$2,400.00 from Acme Inc." }),
-    ];
-    const timers = seeds.map((fire, i) => setTimeout(fire, 150 + i * 240));
-    return () => timers.forEach(clearTimeout);
-  }, []);
-
-  return (
-    <div className="rounded-[1.75rem] bg-gradient-to-br from-indigo-400/30 via-fuchsia-300/20 to-amber-200/30 p-6">
-      <Toaster expand variant={variant} />
-
-      <PillPicker label="Toast variant" value={variant} options={VARIANTS} onChange={setVariant} />
-    </div>
-  );
-}
-```
-
 ## Position
 
 Anchor the stack to any of the six edges.
@@ -507,11 +398,13 @@ function PillPicker<T extends string>({
   label,
   value,
   options,
+  columns,
   onChange,
 }: {
   label: string;
   value: T;
   options: { value: T; label: string }[];
+  columns: number;
   onChange: (value: T) => void;
 }) {
   const cells = useRef<Record<string, HTMLButtonElement | null>>({});
@@ -533,7 +426,7 @@ function PillPicker<T extends string>({
       {...containerProps}
       role="radiogroup"
       aria-label={label}
-      style={{ gridTemplateColumns: "repeat(3, minmax(0, 1fr))" }}
+      style={{ gridTemplateColumns: "repeat(" + columns + ", minmax(0, 1fr))" }}
       className="relative grid w-full max-w-md gap-1 rounded-[1.25rem] bg-[#F7F7F6] p-1.5 dark:bg-background/50"
     >
       <span ref={pillRef} aria-hidden className="pointer-events-none absolute left-0 top-0 rounded-2xl bg-foreground/[0.06] opacity-0" />
@@ -587,6 +480,7 @@ export default function ToastCorner() {
         label="Toast position"
         value={position}
         options={POSITIONS}
+        columns={3}
         onChange={(value) => {
           toast.clear();
           setPosition(value);
@@ -600,7 +494,7 @@ export default function ToastCorner() {
 
 ## About Shadcn Sonner Toast
 
-**What it is.** `SonnerBlock` gives you `<Toaster />` and an imperative `toast()` with `success`, `error`, `warning`, `info`, `loading` and `promise`, plus `action` and `cancel` buttons, an `icon` slot for avatars, a `meta` timestamp, three `variant` skins and six positions.
+**What it is.** `SonnerBlock` gives you `<Toaster />` and an imperative `toast()` with `success`, `error`, `warning`, `info`, `loading` and `promise`, plus `action` and `cancel` buttons, an `icon` slot for avatars, a `meta` timestamp, two `variant` skins and six positions.
 
 **How it is built.** A module-level store (`sonner-store`) holds the toasts and `<Toaster />` subscribes to it, so `toast()` works from any file with no provider. The card, the stack and the motion come from the shared `toast-stack` UI file, which also powers [Toast](https://avaraui.com/docs/reactjs/toast). It uses theme tokens, the animated icon set and the Web Animations API (no animation library). Every part of a toast blurs in one after another, a thin ring around the close button counts down the timer, swiping sideways dismisses on touch, and reduced motion shows the end state.
 
@@ -621,7 +515,7 @@ export default function ToastCorner() {
 **Agent notes**
 
 - Import `Toaster` from `@/components/custom/blocks/SonnerBlock` and `toast` from `@/components/custom/blocks/sonner-store`; `toast` is not exported from `SonnerBlock`.
-- Mount `<Toaster />` once in your layout. `variant` is `default`, `glass` or `solid`; ask the user which look they want. Pass `duration: Infinity` to keep a toast until dismissed.
+- Mount `<Toaster />` once in your layout. `variant` is `default` or `solid`; ask the user which look they want. Pass `duration: Infinity` to keep a toast until dismissed.
 - `toast()` returns the toast id; pass that `id` back in the options to update the toast in place, `toast.dismiss(id)` removes one and `toast.clear()` removes all.
 
 ## Props Reference

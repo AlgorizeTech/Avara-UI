@@ -37,7 +37,7 @@ npx shadcn@latest add https://avaraui.com/r/fan-stack-motion.json
 
 ### Fan stack
 
-Three numbered steps dealt from a pile into a cascade as you scroll.
+Three numbered steps dealt from a pile into a cascade as you scroll. The stack holds still once dealt, so you can read it before it moves on.
 
 - `scrollerRef` points the scroll trigger at the box it scrolls in. Leave it out on a normal page and the window drives the deal.
 - `tone` on a card picks its surface — `muted`, `light` or `accent`, all tinted from your primary colour. By default the cards step through them in order.
@@ -106,7 +106,7 @@ export default function HiringFlowStack() {
   const scrollerRef = useRef<HTMLDivElement>(null);
 
   return (
-    <div ref={scrollerRef} className="h-[680px] w-full overflow-y-auto overflow-x-hidden bg-background">
+    <div ref={scrollerRef} className="h-[680px] w-full overflow-y-auto overflow-x-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
       <section className="mx-auto max-w-6xl px-6 py-24 sm:px-10">
         <FanStack scrollerRef={scrollerRef}>
           {steps.map((step) => (
@@ -321,12 +321,12 @@ export default function ScrollStackExample({
     <div className="w-full">
       <div className="mx-auto w-full max-w-5xl p-4 sm:p-6 md:p-8">
         {/* The stack scrolls inside this box. On a full page, drop the box and the window drives it. */}
-        <div className="h-[640px] w-full overflow-y-auto overflow-x-hidden rounded-[1.75rem]">
-          <div className="flex h-[22vh] flex-col items-center justify-end gap-2 pb-6 text-sm text-muted-foreground">
+        <div className="h-[560px] w-full overflow-y-auto overflow-x-hidden rounded-[1.75rem] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="flex h-24 items-center justify-center gap-2 text-sm text-muted-foreground">
             <span>Scroll to stack the cards</span>
             <ArrowDownIcon className="size-4" />
           </div>
-          <ScrollStack items={items} layout={layout} cardGap={64} />
+          <ScrollStack items={items} layout={layout} cardGap={52} />
         </div>
       </div>
     </div>
@@ -502,12 +502,12 @@ export default function ScrollStackExample({
     <div className="w-full">
       <div className="mx-auto w-full max-w-5xl p-4 sm:p-6 md:p-8">
         {/* The stack scrolls inside this box. On a full page, drop the box and the window drives it. */}
-        <div className="h-[640px] w-full overflow-y-auto overflow-x-hidden rounded-[1.75rem]">
-          <div className="flex h-[22vh] flex-col items-center justify-end gap-2 pb-6 text-sm text-muted-foreground">
+        <div className="h-[560px] w-full overflow-y-auto overflow-x-hidden rounded-[1.75rem] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="flex h-24 items-center justify-center gap-2 text-sm text-muted-foreground">
             <span>Scroll to stack the cards</span>
             <ArrowDownIcon className="size-4" />
           </div>
-          <ScrollStack items={items} layout={layout} cardGap={64} />
+          <ScrollStack items={items} layout={layout} cardGap={52} />
         </div>
       </div>
     </div>
@@ -682,12 +682,12 @@ export default function ScrollStackExample({
     <div className="w-full">
       <div className="mx-auto w-full max-w-5xl p-4 sm:p-6 md:p-8">
         {/* The stack scrolls inside this box. On a full page, drop the box and the window drives it. */}
-        <div className="h-[640px] w-full overflow-y-auto overflow-x-hidden rounded-[1.75rem]">
-          <div className="flex h-[22vh] flex-col items-center justify-end gap-2 pb-6 text-sm text-muted-foreground">
+        <div className="h-[560px] w-full overflow-y-auto overflow-x-hidden rounded-[1.75rem] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="flex h-24 items-center justify-center gap-2 text-sm text-muted-foreground">
             <span>Scroll to stack the cards</span>
             <ArrowDownIcon className="size-4" />
           </div>
-          <ScrollStack items={items} layout={layout} cardGap={64} />
+          <ScrollStack items={items} layout={layout} cardGap={52} />
         </div>
       </div>
     </div>
@@ -1103,7 +1103,7 @@ export default function SplitScrollStackExample({
         {/* The deck scrolls inside this box. On a full page, drop the box and `scrollerRef`. */}
         <div
           ref={viewportRef}
-          className="h-[680px] w-full overflow-y-auto overflow-x-hidden rounded-[1.75rem] px-1 sm:px-4"
+          className="h-[560px] w-full overflow-y-auto overflow-x-hidden rounded-[1.75rem] px-1 sm:px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           <SplitScrollStack
             items={items}
@@ -1302,7 +1302,7 @@ export default function SplitScrollStackExample({
         {/* The deck scrolls inside this box. On a full page, drop the box and `scrollerRef`. */}
         <div
           ref={viewportRef}
-          className="h-[680px] w-full overflow-y-auto overflow-x-hidden rounded-[1.75rem] px-1 sm:px-4"
+          className="h-[560px] w-full overflow-y-auto overflow-x-hidden rounded-[1.75rem] px-1 sm:px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           <SplitScrollStack
             items={items}

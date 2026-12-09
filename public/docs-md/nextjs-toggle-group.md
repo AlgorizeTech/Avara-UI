@@ -47,7 +47,7 @@ export default function TextAlignment() {
   const [align, setAlign] = useState("left");
 
   return (
-    <div className="flex min-h-[200px] items-center justify-center rounded-[1.75rem] bg-card p-4 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] ring-1 ring-[#F7F7F6] sm:p-8 dark:ring-border/60">
+    <div className="mx-auto flex w-fit max-w-full items-center justify-center rounded-[1.75rem] bg-card px-4 py-3.5 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] ring-1 ring-[#F7F7F6] sm:px-6 sm:py-5 dark:ring-border/60">
       <div className="flex w-full max-w-xs flex-col items-center gap-4">
         <ToggleGroup type="single" value={align} onValueChange={setAlign} aria-label="Text alignment">
           <ToggleGroupItem value="left" aria-label="Align left">
@@ -89,7 +89,7 @@ export default function TextFormatting() {
   const [format, setFormat] = useState<string[]>(["bold"]);
 
   return (
-    <div className="flex min-h-[200px] items-center justify-center rounded-[1.75rem] bg-card p-4 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] ring-1 ring-[#F7F7F6] sm:p-8 dark:ring-border/60">
+    <div className="mx-auto flex w-fit max-w-full items-center justify-center rounded-[1.75rem] bg-card px-4 py-3.5 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] ring-1 ring-[#F7F7F6] sm:px-6 sm:py-5 dark:ring-border/60">
       <div className="flex w-full max-w-xs flex-col items-center gap-4">
         <ToggleGroup type="multiple" value={format} onValueChange={setFormat} aria-label="Text formatting">
           <ToggleGroupItem value="bold" aria-label="Bold">
@@ -147,7 +147,7 @@ export default function VisitorsCard() {
   useSwapBlur(panel, range);
 
   return (
-    <div className="flex min-h-[200px] items-center justify-center rounded-[1.75rem] bg-card p-4 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] ring-1 ring-[#F7F7F6] sm:p-8 dark:ring-border/60">
+    <div className="mx-auto flex w-fit max-w-full items-center justify-center rounded-[1.75rem] bg-card px-4 py-3.5 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] ring-1 ring-[#F7F7F6] sm:px-6 sm:py-5 dark:ring-border/60">
       <div className="flex w-full max-w-sm flex-col gap-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="text-sm font-medium text-foreground">Visitors</p>
@@ -203,7 +203,7 @@ export default function BillingSwitch() {
   useSwapBlur(panel, billing);
 
   return (
-    <div className="flex min-h-[200px] items-center justify-center rounded-[1.75rem] bg-card p-4 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] ring-1 ring-[#F7F7F6] sm:p-8 dark:ring-border/60">
+    <div className="mx-auto flex w-fit max-w-full items-center justify-center rounded-[1.75rem] bg-card px-4 py-3.5 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] ring-1 ring-[#F7F7F6] sm:px-6 sm:py-5 dark:ring-border/60">
       <div className="flex w-full max-w-xs flex-col items-center gap-5">
         <ToggleGroup
           variant="solid"
@@ -253,7 +253,7 @@ export default function PaymentMethod() {
   const [method, setMethod] = useState("visa");
 
   return (
-    <div className="flex min-h-[200px] items-center justify-center rounded-[1.75rem] bg-card p-4 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] ring-1 ring-[#F7F7F6] sm:p-8 dark:ring-border/60">
+    <div className="mx-auto flex w-fit max-w-full items-center justify-center rounded-[1.75rem] bg-card px-4 py-3.5 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] ring-1 ring-[#F7F7F6] sm:px-6 sm:py-5 dark:ring-border/60">
       <div className="flex w-full max-w-md flex-col gap-3">
         <p className="text-sm font-medium text-foreground">Pay with</p>
         <ToggleGroup variant="chips" value={method} onValueChange={setMethod} aria-label="Payment method">
@@ -298,7 +298,7 @@ export default function StackPicker() {
   const [stack, setStack] = useState<string[]>(["react", "typescript"]);
 
   return (
-    <div className="flex min-h-[200px] items-center justify-center rounded-[1.75rem] bg-card p-4 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] ring-1 ring-[#F7F7F6] sm:p-8 dark:ring-border/60">
+    <div className="mx-auto flex w-fit max-w-full items-center justify-center rounded-[1.75rem] bg-card px-4 py-3.5 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] ring-1 ring-[#F7F7F6] sm:px-6 sm:py-5 dark:ring-border/60">
       <div className="flex w-full max-w-md flex-col gap-3">
         <p className="text-sm font-medium text-foreground">What are you building with?</p>
         <ToggleGroup type="multiple" variant="chips" value={stack} onValueChange={setStack} aria-label="Tech stack">
@@ -348,7 +348,7 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/custom/blocks/ToggleG
 export default function GroupSizes() {
 
   return (
-    <div className="flex min-h-[200px] items-center justify-center rounded-[1.75rem] bg-card p-4 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] ring-1 ring-[#F7F7F6] sm:p-8 dark:ring-border/60">
+    <div className="mx-auto flex w-fit max-w-full items-center justify-center rounded-[1.75rem] bg-card px-4 py-3.5 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] ring-1 ring-[#F7F7F6] sm:px-6 sm:py-5 dark:ring-border/60">
       <div className="flex flex-col items-center gap-4">
         <ToggleGroup size="sm" defaultValue="week" aria-label="Small">
           <ToggleGroupItem value="day">Day</ToggleGroupItem>
@@ -386,7 +386,7 @@ import { BrandMark } from "@/components/custom/ui/brand-marks";
 export default function LockedPlan() {
 
   return (
-    <div className="flex min-h-[200px] items-center justify-center rounded-[1.75rem] bg-card p-4 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] ring-1 ring-[#F7F7F6] sm:p-8 dark:ring-border/60">
+    <div className="mx-auto flex w-fit max-w-full items-center justify-center rounded-[1.75rem] bg-card px-4 py-3.5 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] ring-1 ring-[#F7F7F6] sm:px-6 sm:py-5 dark:ring-border/60">
       <div className="flex w-full max-w-sm flex-col items-center gap-3">
         <ToggleGroup defaultValue="pro" disabled aria-label="Plan">
           <ToggleGroupItem value="starter">
@@ -454,7 +454,7 @@ All 3 options as live previews: https://avaraui.com/view/toggle-group
    - Avoid if: the options are many and need to wrap
    - Traits: default look, sliding pill, logos stay grey until chosen
    - Install: `npx shadcn@latest add @avara-ui/toggle-group`
-   - Docs: https://avaraui.com/docs/nextjs/toggle-group
+   - Docs: https://avaraui.com/docs/nextjs/toggle-group#alignment
 2. **Solid** (`solid`): The same track with an accent-filled pill.
    - Live: https://avaraui.com/view/toggle-group/solid
    - Best for: a primary choice such as billing period
@@ -462,7 +462,7 @@ All 3 options as live previews: https://avaraui.com/view/toggle-group
    - Traits: accent pill, follows color
    - Install: `npx shadcn@latest add @avara-ui/toggle-group`
    - Set these props: `{"variant":"solid"}`
-   - Docs: https://avaraui.com/docs/nextjs/toggle-group
+   - Docs: https://avaraui.com/docs/nextjs/toggle-group#billing
 3. **Chips** (`chips`): Separate soft chips that wrap on small screens; pressed chips take a tint.
    - Live: https://avaraui.com/view/toggle-group/chips
    - Best for: pick-many filters; logo pickers for stack or payment
@@ -470,7 +470,7 @@ All 3 options as live previews: https://avaraui.com/view/toggle-group
    - Traits: no track, wraps, tinted when pressed
    - Install: `npx shadcn@latest add @avara-ui/toggle-group`
    - Set these props: `{"variant":"chips"}`
-   - Docs: https://avaraui.com/docs/nextjs/toggle-group
+   - Docs: https://avaraui.com/docs/nextjs/toggle-group#checkout
 
 ## Props Reference
 

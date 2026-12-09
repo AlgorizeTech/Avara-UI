@@ -200,7 +200,7 @@ function UndoToasts() {
           toast({
             type: "error",
             title: "report-q3.pdf moved to trash",
-            description: "It will be deleted permanently in 30 days.",
+            description: "Deleted for good in 30 days.",
             action: { label: "Undo", onClick: () => toast({ type: "success", title: "report-q3.pdf restored" }) },
           })
         }
@@ -328,111 +328,6 @@ export default function App() {
 }
 ```
 
-## Variants
-
-Three skins of the same toast. Glass is made for imagery, solid is inverted.
-
-- `variant` is `default`, `glass` or `solid`.
-
-```tsx
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { ToastProvider, type ToastVariant } from "@/components/custom/blocks/ToastBlock";
-import { useToast } from "@/components/custom/blocks/toast-context";
-import { useHoverPill } from "@/lib/animate";
-
-const VARIANTS: { value: ToastVariant; label: string }[] = [
-  { value: "default", label: "Default" },
-  { value: "glass", label: "Glass" },
-  { value: "solid", label: "Solid" },
-];
-
-/** One pill glides to the chosen option; a fainter one follows the pointer. */
-function PillPicker({
-  value,
-  onChange,
-}: {
-  value: ToastVariant;
-  onChange: (value: ToastVariant) => void;
-}) {
-  const cells = useRef<Record<string, HTMLButtonElement | null>>({});
-  const [pill, setPill] = useState<{ x: number; y: number; w: number; h: number } | null>(null);
-  const { containerProps, pillRef } = useHoverPill<HTMLDivElement>();
-  const { toast } = useToast();
-
-  // Open already stacked: a few notifications that stay put.
-  useEffect(() => {
-    const keep = { duration: Infinity };
-    const seeds = [
-      () => toast({ type: "info", title: "Deploy finished", description: "web-app@4f2a9c1 is live in production.", ...keep }),
-      () => toast({ type: "success", title: "Payment received", description: "$2,400.00 from Acme Inc.", ...keep }),
-    ];
-    const timers = seeds.map((fire, i) => setTimeout(fire, 150 + i * 240));
-    return () => timers.forEach(clearTimeout);
-  }, []);
-
-  useLayoutEffect(() => {
-    const measure = () => {
-      const el = cells.current[value];
-      if (el) setPill({ x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight });
-    };
-    measure();
-    window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
-  }, [value]);
-
-  return (
-    <div
-      {...containerProps}
-      role="radiogroup"
-      aria-label="Toast variant"
-      style={{ gridTemplateColumns: "repeat(3, minmax(0, 1fr))" }}
-      className="relative grid w-full max-w-md gap-1 rounded-[1.25rem] bg-[#F7F7F6] p-1.5 dark:bg-background/50"
-    >
-      <span ref={pillRef} aria-hidden className="pointer-events-none absolute left-0 top-0 rounded-2xl bg-foreground/[0.06] opacity-0" />
-      {pill && (
-        <span
-          aria-hidden
-          className="pointer-events-none absolute left-0 top-0 rounded-2xl bg-card shadow-[0_1px_2px_rgba(0,0,0,0.06),0_6px_14px_-6px_rgba(0,0,0,0.16)] transition-[transform,width,height] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
-          style={{ width: pill.w, height: pill.h, transform: "translate(" + pill.x + "px, " + pill.y + "px)" }}
-        />
-      )}
-      {VARIANTS.map((option) => (
-        <button
-          key={option.value}
-          ref={(el) => {
-            cells.current[option.value] = el;
-          }}
-          type="button"
-          role="radio"
-          data-pill
-          aria-checked={value === option.value}
-          tabIndex={value === option.value ? 0 : -1}
-          onClick={() => onChange(option.value)}
-          className={
-            "relative z-10 h-10 cursor-pointer rounded-2xl px-2 text-xs font-medium transition-colors duration-500 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none sm:text-sm " +
-            (value === option.value ? "text-foreground" : "text-muted-foreground hover:text-foreground")
-          }
-        >
-          {option.label}
-        </button>
-      ))}
-    </div>
-  );
-}
-
-export default function App() {
-  const [variant, setVariant] = useState<ToastVariant>("default");
-
-  return (
-    <div className="rounded-[1.75rem] bg-gradient-to-br from-indigo-400/30 via-fuchsia-300/20 to-amber-200/30 p-6">
-      <ToastProvider expand variant={variant}>
-        <PillPicker value={variant} onChange={setVariant} />
-      </ToastProvider>
-    </div>
-  );
-}
-```
-
 ## Position
 
 Anchor the stack to any of the six edges.
@@ -540,72 +435,6 @@ export default function App() {
 }
 ```
 
-## Glass
-
-The frosted skin over a gradient. It lets the page show through, so it suits imagery and bold backgrounds.
-
-- Set `variant` to `glass` on the provider. Give it something to frost.
-
-```tsx
-import { useEffect, useRef, useState } from "react";
-import { ToastProvider } from "@/components/custom/blocks/ToastBlock";
-import { useToast } from "@/components/custom/blocks/toast-context";
-
-const WELL =
-  "inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#F7F7F6] px-4 text-[13px] font-medium text-foreground transition-[background-color,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#EFEFED] active:scale-[0.98] dark:bg-background/50 dark:hover:bg-background/70 sm:px-5 sm:text-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
-
-const Dot = ({ className }: { className: string }) => (
-  <span aria-hidden className={"size-2 rounded-full " + className} />
-);
-
-function ToastTypes() {
-  const { toast } = useToast();
-
-  // Open already stacked: a few notifications that stay put.
-  useEffect(() => {
-    const keep = { duration: Infinity };
-    const seeds = [
-      () => toast({ type: "warning", title: "Storage almost full", description: "You have used 92% of your 10 GB plan.", ...keep }),
-      () => toast({ type: "error", title: "Payment failed", description: "Your card was declined. Try another payment method.", ...keep }),
-      () => toast({ type: "success", title: "Changes saved", description: "Your profile is up to date.", ...keep }),
-    ];
-    const timers = seeds.map((fire, i) => setTimeout(fire, 150 + i * 240));
-    return () => timers.forEach(clearTimeout);
-  }, []);
-
-  return (
-    <div className="flex flex-wrap items-center justify-center gap-2">
-      <button className={WELL} onClick={() => toast({ type: "success", title: "Changes saved", description: "Your profile is up to date." })}>
-        <Dot className="bg-emerald-500" />
-        Success
-      </button>
-      <button className={WELL} onClick={() => toast({ type: "error", title: "Payment failed", description: "Your card was declined. Try another payment method." })}>
-        <Dot className="bg-red-500" />
-        Error
-      </button>
-      <button className={WELL} onClick={() => toast({ type: "warning", title: "Storage almost full", description: "You have used 92% of your 10 GB plan." })}>
-        <Dot className="bg-amber-500" />
-        Warning
-      </button>
-      <button className={WELL} onClick={() => toast({ type: "info", title: "Scheduled maintenance", description: "Sunday 02:00 UTC, about 15 minutes." })}>
-        <Dot className="bg-blue-500" />
-        Info
-      </button>
-    </div>
-  );
-}
-
-export default function App() {
-  return (
-    <div className="rounded-[1.75rem] bg-gradient-to-br from-indigo-400/30 via-fuchsia-300/20 to-amber-200/30 p-6">
-      <ToastProvider expand variant="glass">
-        <ToastTypes />
-      </ToastProvider>
-    </div>
-  );
-}
-```
-
 ## Solid
 
 An inverted card, dark on light themes and light on dark, for confirmations that must be noticed.
@@ -672,7 +501,7 @@ export default function App() {
 
 ## About Shadcn Toast
 
-**What it is.** `ToastProvider` plus the `useToast` hook: `toast()` takes an object with `title`, `description`, `type` (`success`, `error`, `warning`, `info`, `loading`, `default`), `action` and `cancel` buttons, an `icon` slot for avatars, a `meta` timestamp and an `id` for updating a toast in place. Three `variant` skins and six positions are set on the provider.
+**What it is.** `ToastProvider` plus the `useToast` hook: `toast()` takes an object with `title`, `description`, `type` (`success`, `error`, `warning`, `info`, `loading`, `default`), `action` and `cancel` buttons, an `icon` slot for avatars, a `meta` timestamp and an `id` for updating a toast in place. Two `variant` skins and six positions are set on the provider.
 
 **How it is built.** The provider keeps the queue in React state and renders the shared `toast-stack` UI file, which also powers [Sonner](https://avaraui.com/docs/reactjs/sonner). It uses theme tokens, the animated icon set and the Web Animations API (no animation library). Every part of a toast blurs in one after another, a thin ring around the close button counts down the timer, hover and focus pause it, swiping sideways dismisses on touch, and reduced motion shows the end state.
 
@@ -683,7 +512,7 @@ export default function App() {
 **When to use**
 
 - App-wide notifications called through `useToast()` inside client components
-- Stacked notifications with Undo or Reply buttons, avatars and loading-to-result updates, styled `default`, `glass` or `solid`
+- Stacked notifications with Undo or Reply buttons, avatars and loading-to-result updates, styled `default` or `solid`
 
 **When not to use**
 
@@ -694,13 +523,13 @@ export default function App() {
 
 - Wrap the root layout in `<ToastProvider>` from `@/components/custom/blocks/ToastBlock` and call `const { toast } = useToast()` from `@/components/custom/blocks/toast-context` inside client components. `variant`, `position`, `expand` and `limit` live on the provider, so ask the user which look they want.
 - `toast({ title, ... })` takes one object and returns the toast id; pass `duration: Infinity` to keep it until dismissed and `id` to update it in place.
-- `stack`, and the `glow` and `minimal` variants, were removed: the stack is always on (`expand` opens it) and the skins are `default`, `glass` and `solid`.
+- `stack`, and the `glow` and `minimal` variants, were removed: the stack is always on (`expand` opens it) and the skins are `default` and `solid`.
 
-**Ask before you pick.** This page has 3 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+**Ask before you pick.** This page has 2 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
 
-All 3 options as live previews: https://avaraui.com/view/toast
+All 2 options as live previews: https://avaraui.com/view/toast
 
-**When to use it.** A provider-and-hook notification system with stacked, blur-soft cards, in three skins: a white card, frosted glass and an inverted solid card.
+**When to use it.** A provider-and-hook notification system with stacked, blur-soft cards, in two skins: a white card and an inverted solid card.
 
 **Gotchas:**
 
@@ -708,25 +537,17 @@ All 3 options as live previews: https://avaraui.com/view/toast
 - The stack is always on (`expand` keeps it open); it is a prop, not a design.
 - Types (`success`, `error`, `warning`, `info`, `loading`), `action` and `cancel` buttons, an `icon` slot and the duration are props on any skin.
 
-### The 3 variants
+### The 2 variants
 
 1. **Default** (`default`): A white card lit by a soft shadow, with a tinted status chip and a countdown ring on the close button.
    - Live: https://avaraui.com/view/toast/default
    - Best for: notifications on a normal light or dark interface; dashboards, settings and admin screens
-   - Avoid if: the page behind the toast is a busy photo
+   - Avoid if: you want the toast to stand out sharply from the page
    - Traits: white card, soft shadow, status chip
    - Install: `npx shadcn@latest add @avara-ui/toast`
    - Set these props: `{"variant":"default"}`
    - Docs: https://avaraui.com/docs/nextjs/toast#toast
-2. **Glass** (`glass`): A frosted translucent card that lets the page show through, for use over imagery or gradients.
-   - Live: https://avaraui.com/view/toast/glass
-   - Best for: an interface over photography, gradients or video
-   - Avoid if: the background is plain and there is nothing to frost
-   - Traits: frosted blur, translucent card
-   - Install: `npx shadcn@latest add @avara-ui/toast`
-   - Set these props: `{"variant":"glass"}`
-   - Docs: https://avaraui.com/docs/nextjs/toast#glass
-3. **Solid** (`solid`): An inverted card, dark on light themes and light on dark, so the notification stands out.
+2. **Solid** (`solid`): An inverted card, dark on light themes and light on dark, so the notification stands out.
    - Live: https://avaraui.com/view/toast/solid
    - Best for: a calm interface where a notification must be noticed; confirmations that should feel decisive
    - Avoid if: you want the toast to blend into the page
@@ -769,7 +590,7 @@ Pass `action: { label: "Undo", onClick }`. Clicking it runs your `onClick` and d
 
 ## How do I stack toasts and change their style?
 
-Stacking is always on: the newest toast sits in front and older ones recede behind it, then fan out on hover, focus or tap. Set `expand` on the provider to keep them open, `limit` to cap how many are kept, and `variant` to `default`, `glass` or `solid`.
+Stacking is always on: the newest toast sits in front and older ones recede behind it, then fan out on hover, focus or tap. Set `expand` on the provider to keep them open, `limit` to cap how many are kept, and `variant` to `default` or `solid`.
 
 ---
 

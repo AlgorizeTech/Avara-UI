@@ -60,6 +60,7 @@ import { techStack } from "./tech-stack";
 import { timeline } from "./timeline";
 import { breadcrumb } from "./breadcrumb";
 import { toggleGroup } from "./toggle-group";
+import { tableOfContents } from "./table-of-contents";
 import { ribbonDrift } from "./ribbon-drift";
 import { error } from "./error";
 import { alert } from "./alert";
@@ -143,6 +144,7 @@ export const pageVariants: PageVariants[] = [
   timeline,
   breadcrumb,
   toggleGroup,
+  tableOfContents,
   ribbonDrift,
   alert,
   carousel,
