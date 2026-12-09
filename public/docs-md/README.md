@@ -2,7 +2,7 @@
 
 This directory contains auto-generated Markdown versions of all MDX documentation pages.
 
-**Total files:** 359
+**Total files:** 363
 
 ## Available Files
 
@@ -157,9 +157,11 @@ This directory contains auto-generated Markdown versions of all MDX documentatio
 - [nextjs/table-of-contents](/docs-md/nextjs-table-of-contents.md) - Source: `[framework]\table-of-contents\page.mdx`
 - [nextjs/tech-stack](/docs-md/nextjs-tech-stack.md) - Source: `[framework]\tech-stack\page.mdx`
 - [nextjs/templates/animora](/docs-md/nextjs-templates-animora.md) - Source: `[framework]\templates\animora\page.mdx`
+- [nextjs/templates/artora](/docs-md/nextjs-templates-artora.md) - Source: `[framework]\templates\artora\page.mdx`
 - [nextjs/templates/homio](/docs-md/nextjs-templates-homio.md) - Source: `[framework]\templates\homio\page.mdx`
 - [nextjs/templates/mailora](/docs-md/nextjs-templates-mailora.md) - Source: `[framework]\templates\mailora\page.mdx`
 - [nextjs/templates/marvella](/docs-md/nextjs-templates-marvella.md) - Source: `[framework]\templates\marvella\page.mdx`
+- [nextjs/templates/orbique](/docs-md/nextjs-templates-orbique.md) - Source: `[framework]\templates\orbique\page.mdx`
 - [nextjs/templates/veloce](/docs-md/nextjs-templates-veloce.md) - Source: `[framework]\templates\veloce\page.mdx`
 - [nextjs/terminal](/docs-md/nextjs-terminal.md) - Source: `[framework]\terminal\page.mdx`
 - [nextjs/text-animation](/docs-md/nextjs-text-animation.md) - Source: `[framework]\text-animation\page.mdx`
@@ -336,9 +338,11 @@ This directory contains auto-generated Markdown versions of all MDX documentatio
 - [reactjs/table-of-contents](/docs-md/reactjs-table-of-contents.md) - Source: `[framework]\table-of-contents\page.mdx`
 - [reactjs/tech-stack](/docs-md/reactjs-tech-stack.md) - Source: `[framework]\tech-stack\page.mdx`
 - [reactjs/templates/animora](/docs-md/reactjs-templates-animora.md) - Source: `[framework]\templates\animora\page.mdx`
+- [reactjs/templates/artora](/docs-md/reactjs-templates-artora.md) - Source: `[framework]\templates\artora\page.mdx`
 - [reactjs/templates/homio](/docs-md/reactjs-templates-homio.md) - Source: `[framework]\templates\homio\page.mdx`
 - [reactjs/templates/mailora](/docs-md/reactjs-templates-mailora.md) - Source: `[framework]\templates\mailora\page.mdx`
 - [reactjs/templates/marvella](/docs-md/reactjs-templates-marvella.md) - Source: `[framework]\templates\marvella\page.mdx`
+- [reactjs/templates/orbique](/docs-md/reactjs-templates-orbique.md) - Source: `[framework]\templates\orbique\page.mdx`
 - [reactjs/templates/veloce](/docs-md/reactjs-templates-veloce.md) - Source: `[framework]\templates\veloce\page.mdx`
 - [reactjs/terminal](/docs-md/reactjs-terminal.md) - Source: `[framework]\terminal\page.mdx`
 - [reactjs/text-animation](/docs-md/reactjs-text-animation.md) - Source: `[framework]\text-animation\page.mdx`

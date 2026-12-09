@@ -30,9 +30,6 @@ const nextConfig: NextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
 
   // SEO and Performance Optimizations
   compress: true,
@@ -42,7 +39,11 @@ const nextConfig: NextConfig = {
   images: {
     loader: "custom",
     loaderFile: "./image-loader.js",
-    domains: ["i.postimg.cc", "i.pinimg.com", "avatars.githubusercontent.com"],
+    remotePatterns: [
+      { protocol: "https", hostname: "i.postimg.cc" },
+      { protocol: "https", hostname: "i.pinimg.com" },
+      { protocol: "https", hostname: "avatars.githubusercontent.com" },
+    ],
   },
 
   // Static export doesn't support headers() or redirects()
@@ -56,11 +57,6 @@ const nextConfig: NextConfig = {
       "@radix-ui/react-icons",
     ],
     scrollRestoration: true,
-  },
-
-  // Webpack configuration
-  webpack: (config) => {
-    return config;
   },
 };
 
