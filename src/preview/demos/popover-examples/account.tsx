@@ -33,7 +33,7 @@ export default function AccountPopover() {
           />
         </PopoverTrigger>
 
-        <PopoverContent side="bottom" avoidCollisions={false} align="end" className="w-[17.5rem]">
+        <PopoverContent side="bottom" flip={false} align="end" className="w-[17.5rem]">
           <PopoverHeader
             leading={
               <img
