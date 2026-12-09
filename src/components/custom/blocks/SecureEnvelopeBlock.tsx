@@ -1,8 +1,19 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
-import { accentStyle, isDefaultAccent, resolveAccent } from "@/lib/accent";
+import { accentForeground, isDefaultAccent, resolveAccent } from "@/lib/accent";
+import { prefersReducedMotion } from "@/lib/animate";
+import {
+  ArrowRightIcon,
+  FingerprintIcon,
+  LockIcon,
+  PlaneIcon,
+  RotateCwIcon,
+  ShieldCheckIcon,
+  TrainFrontIcon,
+  WifiIcon,
+} from "@/components/custom/ui/animated-icons";
 
 // ============================================================================
 // CLASSIFIED SECURITY CREST SEAL SVG
@@ -457,2111 +468,1516 @@ export function AirplaneWatermark({ className }: { className?: string }) {
   );
 }
 
-export function VerticalBarcode({
-  code = "0 734664 235788",
+// ============================================================================
+// TYPES
+// ============================================================================
+export type EnvelopeInteractionMode = "auto-flip" | "step-flip";
+export type SecureEnvelopeInteractionMode = EnvelopeInteractionMode;
+
+export interface EnvelopeMetric {
+  label: string;
+  value: string;
+}
+export type CouponMetric = EnvelopeMetric;
+
+type Design =
+  | "classified"
+  | "confidential-folder"
+  | "smart-card"
+  | "train-ticket"
+  | "boarding-pass";
+
+/** How much accent tints the sleeve: the front flap and the back plate, in percent. */
+export interface EnvelopeSleeveTint {
+  flap: number;
+  plate: number;
+}
+
+export interface EnvelopeProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "color" | "children"> {
+  /** `EnvelopeSleeve` and `EnvelopeCard`, in any order. */
+  children: React.ReactNode;
+  /** Accent: a preset name (`emerald`, `indigo`, `rose`, `lavender`, `zinc`) or any CSS colour. Defaults to the theme primary. */
+  color?: string;
+  /** Colour of filled card faces (`tone="fill"`). Defaults to `color`. */
+  fill?: string;
+  /** How strongly the accent tints the sleeve. Defaults to `{ flap: 8, plate: 16 }`. */
+  sleeveTint?: EnvelopeSleeveTint;
+  /** `step-flip`: open, flip and close take one click each. `auto-flip`: open and flip on the first click. */
+  interactionMode?: EnvelopeInteractionMode;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  /** Pixels the card shows past the sleeve edge at rest. Capped at 14% of the sleeve width. */
+  initialPeek?: number;
+  /** Pixels it slides out on hover. Capped at 30% of the sleeve width. */
+  hoverPeek?: number;
+  /** `adaptive` follows the theme; `ivory` is warm cardstock in both modes. */
+  cardVariant?: "adaptive" | "ivory";
+  /** Accessible name; the caption ("Tap to open") is appended. */
+  label?: string;
+  sleeveClassName?: string;
+}
+
+// ============================================================================
+// LOOKUP TABLES: motion, colour, sample copy
+// ============================================================================
+const SOFT = "cubic-bezier(0.22, 1, 0.36, 1)";
+
+const SHADOW = {
+  surface: "shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]",
+  tray: "shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]",
+  raised: "shadow-[0_24px_48px_-24px_rgb(0_0_0/0.28)]",
+};
+
+const WELL = "bg-[#F7F7F6] dark:bg-background/50";
+
+/** Warm cardstock in both modes: the faces read these tokens. */
+const IVORY =
+  "[--card:#FBF8F1] [--foreground:#1c1917] [--muted-foreground:#78716c] [--background:#EFE9DA] [--border:#E4DCCB]";
+
+const FILL: React.CSSProperties = {
+  background:
+    "linear-gradient(155deg, var(--se-fill), color-mix(in oklab, var(--se-fill) 74%, black))",
+};
+
+const DARK_FILL: React.CSSProperties = {
+  background:
+    "linear-gradient(160deg, color-mix(in oklab, var(--se-accent) 26%, oklch(0.24 0 0)), oklch(0.15 0 0))",
+};
+
+/** Face surfaces: paper follows the theme, fill takes the accent, dark is the smart-card black. */
+const FACE_TONES = {
+  paper: { className: "bg-card text-foreground", style: undefined },
+  fill: { className: "text-white", style: FILL },
+  dark: { className: "text-white", style: DARK_FILL },
+} satisfies Record<string, { className: string; style?: React.CSSProperties }>;
+
+export type EnvelopeTone = keyof typeof FACE_TONES;
+
+/** The emblem on every sleeve: a seal in the sleeve ink. */
+const SEAL = "size-[11em] text-[var(--se-ink)] opacity-50";
+
+// Sample copy per design. The keys are the field props of that design's component.
+const DEFAULTS = {
+  classified: {
+    sleeveTitle: "Designed to endure",
+    sleeveSubtitle: "Crafted for those who value timeless clarity.",
+    frontBadge: "Special offer",
+    frontSerial: "VOUCHER // 2026-X",
+    frontTitle: "Exclusive Access",
+    frontSubtitle: "Limited edition membership and premium reward voucher.",
+    frontStamp: "VERIFIED",
+    stampSuffix: "// VIP PASS",
+    barcodeText: "COUPON // APEX-07-CORE",
+    clearanceLevel: "Reward status: active",
+    cardCategory: "Coupon voucher",
+    cardDate: "VALID // 2026",
+    cardTitle: "The Art of Craft",
+    cardSubtitle: "Foundational reward tier for premium members.",
+    statement:
+      "Redeem this exclusive voucher across any tier. Every detail is crafted with perfection to bring maximum value to your workflow.",
+    highlightQuote: "Unlock 50% off on all annual pro plans.",
+    authorText: "Pro membership",
+  },
+  "confidential-folder": {
+    sleeveTitle: "Confidential Folder",
+    sleeveSubtitle: "Restricted access · Authorized personnel only",
+    idNumber: "ID · 0042",
+    tagline: "STAY\nHUNGRY",
+    subTagline: "STAY FOOLISH · CLASSIFIED",
+    stampBadge: "CONFIDENTIAL",
+    dossierNumber: "DOSSIER // SEC-0042",
+    cardTitle: "The Crazy Ones",
+    cardSubtitle: "Crafted for individuals who challenge the status quo and think differently.",
+    statement:
+      "Here's to the crazy ones. The misfits. The rebels. The troublemakers. The round pegs in the square holes. The ones who see things differently.",
+    barcodeText: "0042-STAY-HUNGRY-ALPHA",
+  },
+  "smart-card": {
+    sleeveTitle: "Quantum Key Vault",
+    sleeveSubtitle: "Biometric smartcard & encrypted NFC protocol",
+    holderName: "Dr. Kaelen Vance",
+    roleTitle: "CHIEF ARCHITECT",
+    department: "QUANTUM PROTOCOL LABS",
+    authLevel: "LEVEL 09 // OMNI",
+    accessId: "SEC-8940-QUANTUM",
+    expiryDate: "10/2030",
+    chipSerial: "RFID // 13.56 MHz",
+    securityKey: "KEY-892-ALPHA",
+    hashSignature: "SHA-512 : 9f8a42e7b9104c8f2a6e...c27e80",
+  },
+  "train-ticket": {
+    sleeveTitle: "Hyperbolt Express",
+    sleeveSubtitle: "High-speed European rail transit pass.",
+    ticketTitle: "TRAIN ONLINE TICKET",
+    passengerName: "Barbara M. Sandoval",
+    routeText: "ZÜRICH HB - PARIS-EST",
+    date: "25/11/2024",
+    departureTime: "06.30",
+    seatNumber: "18A",
+    trainNumber: "6",
+    trainCompany: "HYPERBOLT EXPRESS",
+    slogan: "UNLEASH THE POWER OF SPEED WITH HYPERBOLT EXPRESS",
+    barcodeNumber: "0 734664 235788",
+    websiteUrl: "HYPERBOLTEXPRESS.COM",
+  },
+  "boarding-pass": {
+    sleeveTitle: "Boarding Pass Wallet",
+    sleeveSubtitle: "First class priority boarding · Gate G-14",
+    ticketTitle: "AIRLINE BOARDING PASS",
+    passengerName: "Alexander V. Wright",
+    flightRoute: "JFK ➔ LHR",
+    origin: "",
+    destination: "",
+    date: "25/11/2024",
+    boardingTime: "10:45 AM",
+    seatNumber: "02K",
+    flightNumber: "SA-892",
+    gate: "G-14",
+    cabinClass: "First class",
+    airlineCompany: "SKYLINE AIRWAYS",
+    slogan: "THE ART OF LUXURY SKY TRAVEL • WORLDWIDE ALLIANCE",
+    barcodeNumber: "0 734664 235788",
+    websiteUrl: "SKYLINEAIRWAYS.COM",
+    eticketNumber: "E-TICKET 0 734664 235788",
+  },
+} as const satisfies Record<Design, Record<string, string>>;
+
+const DEFAULT_METRICS: Record<Design, EnvelopeMetric[]> = {
+  classified: [
+    { label: "Discount", value: "50% off" },
+    { label: "Tier", value: "VIP Elite" },
+    { label: "Status", value: "Active" },
+  ],
+  "confidential-folder": [
+    { label: "Clearance", value: "OMEGA-4" },
+    { label: "Status", value: "Active" },
+    { label: "Encryption", value: "AES-256" },
+  ],
+  "smart-card": [
+    { label: "Encryption", value: "AES-256" },
+    { label: "Protocol", value: "FIDO2 / NFC" },
+    { label: "Access", value: "Global" },
+  ],
+  "train-ticket": [],
+  "boarding-pass": [
+    { label: "Lounge", value: "T4 access" },
+    { label: "Tier", value: "Platinum" },
+    { label: "Baggage", value: "3 pcs" },
+  ],
+};
+
+// ============================================================================
+// MOTION: one stage per resting or moving position of the card
+// ============================================================================
+export type EnvelopeStage = "inside" | "out-under" | "front" | "back" | "out-top" | "in-under";
+type Stage = EnvelopeStage;
+
+/** x is a share of the card's own width; the card is centred on the sleeve at 0. */
+const CARD_REST = "9.5%";
+const STAGES: Record<
+  Stage,
+  { out?: boolean; top?: boolean; flip?: boolean; ms: number; ease: string }
+> = {
+  inside: { ms: 600, ease: SOFT },
+  "out-under": { out: true, ms: 380, ease: "cubic-bezier(0.25, 1, 0.5, 1)" },
+  front: { top: true, ms: 520, ease: SOFT },
+  back: { top: true, flip: true, ms: 580, ease: "cubic-bezier(0.4, 0, 0.2, 1)" },
+  "out-top": { out: true, ms: 380, ease: "cubic-bezier(0.25, 1, 0.5, 1)" },
+  "in-under": { ms: 450, ease: SOFT },
+};
+
+type Step = [stage: Stage, wait: number];
+
+const OPEN_STEPS: Step[] = [
+  ["out-under", 380],
+  ["front", 520],
+];
+const FLIP_STEPS: Step[] = [["back", 580]];
+const CLOSE_FROM_BACK: Step[] = [
+  ["front", 540],
+  ["out-top", 380],
+  ["in-under", 450],
+  ["inside", 0],
+];
+const CLOSE_FROM_FRONT: Step[] = [
+  ["out-top", 380],
+  ["in-under", 450],
+  ["inside", 0],
+];
+
+const CAPTIONS = {
+  closed: "Tap to open",
+  opening: "Opening…",
+  flip: "Tap to flip",
+  close: "Tap to close",
+  closing: "Closing…",
+};
+
+// ============================================================================
+// ENVELOPE: state machine, keyboard, caption, accent variables, context
+// ============================================================================
+export interface EnvelopeState {
+  stage: Stage;
+  /** True while the card is out of the sleeve (including while it slides). */
+  open: boolean;
+  /** True while the pointer rests on the envelope (never for touch). */
+  hovered: boolean;
+  interactionMode: EnvelopeInteractionMode;
+  cardVariant: "adaptive" | "ivory";
+  /** Skips the movement when the visitor asked for reduced motion. */
+  reduceMotion: boolean;
+  /** One click: open, flip or close, depending on the stage and mode. */
+  toggle: () => void;
+}
+
+const EnvelopeContext = React.createContext<EnvelopeState | null>(null);
+
+/** The envelope's state, for parts you write yourself. Only works inside `<Envelope>`. */
+export function useEnvelope(): EnvelopeState {
+  const ctx = React.useContext(EnvelopeContext);
+  if (!ctx) throw new Error("Envelope parts must be rendered inside <Envelope>.");
+  return ctx;
+}
+
+const DEFAULT_TINT: EnvelopeSleeveTint = { flap: 8, plate: 16 };
+
+export function Envelope({
+  children,
+  color,
+  fill,
+  sleeveTint = DEFAULT_TINT,
+  interactionMode = "step-flip",
+  defaultOpen = false,
+  onOpenChange,
+  initialPeek = 38,
+  hoverPeek = 88,
+  cardVariant = "adaptive",
+  label = "Envelope",
   className,
-}: {
-  code?: string;
-  className?: string;
-}) {
-  const bars = [2, 1, 3, 1, 2, 4, 1, 2, 3, 1, 4, 2, 1, 3, 2, 1, 4, 2, 3, 1, 2, 4, 1, 3, 2, 1, 2, 3];
+  sleeveClassName,
+  style,
+  ...rest
+}: EnvelopeProps) {
+  const custom = isDefaultAccent(color) ? null : (resolveAccent(color) ?? color ?? null);
+  const accent = custom ?? "var(--primary)";
+  const accentFg = custom ? accentForeground(custom) : "var(--primary-foreground)";
+  const fillColor = fill ? (resolveAccent(fill) ?? fill) : (custom ?? "var(--primary)");
+
+  // ---- state machine -------------------------------------------------------
+  const [stage, setStage] = useState<Stage>(
+    defaultOpen ? (interactionMode === "step-flip" ? "front" : "back") : "inside",
+  );
+  const [hovered, setHovered] = useState(false);
+  const busy = useRef(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const open = stage !== "inside" && stage !== "in-under";
+  const [reduceMotion, setReduceMotion] = useState(false);
+  useEffect(() => setReduceMotion(prefersReducedMotion()), []);
+
+  useEffect(
+    () => () => {
+      if (timer.current) clearTimeout(timer.current);
+    },
+    [],
+  );
+
+  const play = (steps: Step[], index = 0) => {
+    const step = steps[index];
+    if (!step) {
+      busy.current = false;
+      return;
+    }
+    busy.current = true;
+    setStage(step[0]);
+    const wait = reduceMotion ? 0 : step[1];
+    timer.current = setTimeout(() => play(steps, index + 1), wait);
+  };
+
+  const toggle = () => {
+    if (busy.current) return;
+    if (stage === "inside") {
+      onOpenChange?.(true);
+      play(interactionMode === "auto-flip" ? [...OPEN_STEPS, ...FLIP_STEPS] : OPEN_STEPS);
+    } else if (stage === "front" && interactionMode === "step-flip") {
+      play(FLIP_STEPS);
+    } else if (stage === "front" || stage === "back") {
+      onOpenChange?.(false);
+      play(stage === "back" ? CLOSE_FROM_BACK : CLOSE_FROM_FRONT);
+    }
+  };
+
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      toggle();
+    } else if (e.key === "Escape" && (stage === "front" || stage === "back") && !busy.current) {
+      e.preventDefault();
+      onOpenChange?.(false);
+      play(stage === "back" ? CLOSE_FROM_BACK : CLOSE_FROM_FRONT);
+    }
+  };
+
+  // ---- first load: the sleeve and its caption blur in once -----------------
+  const stageRef = useRef<HTMLDivElement>(null);
+  const captionRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (prefersReducedMotion()) return;
+    [stageRef.current, captionRef.current].forEach((el, i) => {
+      el?.animate(
+        [
+          { opacity: 0, transform: "translateY(14px)", filter: "blur(10px)" },
+          { opacity: 1, transform: "translateY(0)", filter: "blur(0px)" },
+        ],
+        { duration: 520, delay: i * 140, easing: SOFT, fill: "backwards" },
+      );
+    });
+  }, []);
+
+  // ---- caption --------------------------------------------------------------
+  const caption =
+    stage === "inside"
+      ? CAPTIONS.closed
+      : stage === "front"
+        ? interactionMode === "step-flip"
+          ? CAPTIONS.flip
+          : CAPTIONS.opening
+        : stage === "back"
+          ? CAPTIONS.close
+          : stage === "out-under"
+            ? CAPTIONS.opening
+            : CAPTIONS.closing;
+  const captionIcon =
+    stage === "front" && interactionMode === "step-flip" ? (
+      <RotateCwIcon className="size-4" />
+    ) : (
+      <LockIcon className="size-4" />
+    );
+  const captionTextRef = useRef<HTMLSpanElement>(null);
+  const firstCaption = useRef(true);
+  useEffect(() => {
+    if (firstCaption.current) {
+      firstCaption.current = false;
+      return;
+    }
+    if (prefersReducedMotion()) return;
+    captionTextRef.current?.animate(
+      [
+        { opacity: 0, transform: "translateY(6px)", filter: "blur(4px)" },
+        { opacity: 1, transform: "translateY(0)", filter: "blur(0px)" },
+      ],
+      { duration: 360, easing: SOFT },
+    );
+  }, [caption]);
+
+  const sleeveShifted = stage === "out-under" || stage === "out-top";
+
   return (
-    <div className={cn("flex items-center gap-0.5 select-none shrink-0", className)}>
-      <div className="flex flex-col gap-[1px] min-[400px]:gap-[1.5px] sm:gap-[2.2px] h-10 min-[400px]:h-16 sm:h-32 justify-between">
-        {bars.map((w, i) => (
-          <div
-            key={i}
-            className="w-full bg-foreground rounded-full transition-colors duration-300"
-            style={{ height: `${w * 0.75}px` }}
-          />
-        ))}
+    <EnvelopeContext.Provider
+      value={{ stage, open, hovered, interactionMode, cardVariant, reduceMotion, toggle }}
+    >
+      <div
+        {...rest}
+        role="button"
+        tabIndex={0}
+        aria-expanded={open}
+        aria-label={`${label}. ${caption}`}
+        onKeyDown={onKeyDown}
+        onClick={toggle}
+        onPointerEnter={(e) => e.pointerType !== "touch" && setHovered(true)}
+        onPointerLeave={() => setHovered(false)}
+        className={cn(
+          "group relative mx-auto w-full max-w-[44rem] cursor-pointer select-none rounded-[1.75rem] py-3 outline-none [container-type:inline-size] focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-ring",
+          "[--se-well:#F7F7F6] dark:[--se-well:color-mix(in_oklab,var(--background)_60%,var(--card))]",
+          className,
+        )}
+        style={
+          {
+            "--se-accent": accent,
+            "--se-accent-fg": accentFg,
+            "--se-fill": fillColor,
+            "--se-plate": `color-mix(in oklab, var(--se-accent) ${sleeveTint.plate}%, var(--se-well))`,
+            "--se-flap": `color-mix(in oklab, var(--se-accent) ${sleeveTint.flap}%, var(--card))`,
+            "--se-ink": "color-mix(in oklab, var(--se-accent) 55%, var(--foreground))",
+            "--se-ink-muted":
+              "color-mix(in oklab, var(--se-ink) 82%, color-mix(in oklab, var(--se-accent) 8%, var(--card)))",
+            ...style,
+          } as React.CSSProperties
+        }
+      >
+        {/* STAGE: sleeve and card */}
+        <div
+          ref={stageRef}
+          className={cn("relative mx-auto", sleeveClassName)}
+          style={
+            {
+              "--se-w": "min(23rem, calc((100cqw - 1.5rem) / 1.84))",
+              "--se-peek": `min(${initialPeek}px, calc(var(--se-w) * 0.14))`,
+              "--se-hover": `min(${hoverPeek}px, calc(var(--se-w) * 0.3))`,
+              width: "var(--se-w)",
+              aspectRatio: "4 / 5",
+              fontSize: "max(11px, calc(var(--se-w) / 24))",
+              perspective: 1400,
+              transform: sleeveShifted ? "translateX(calc(-42% - 6px))" : "translateX(0)",
+              transition: `transform 400ms ${SOFT}`,
+            } as React.CSSProperties
+          }
+        >
+          {children}
+        </div>
+
+        {/* caption */}
+        <div ref={captionRef} className="mt-6 flex justify-center">
+          <span
+            aria-live="polite"
+            className={cn(
+              WELL,
+              "inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium text-muted-foreground transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:text-foreground",
+            )}
+          >
+            {captionIcon}
+            <span ref={captionTextRef}>{caption}</span>
+          </span>
+        </div>
       </div>
-      <span className="[writing-mode:vertical-lr] rotate-180 font-mono text-[4px] min-[400px]:text-[5.5px] sm:text-[8px] font-semibold text-foreground/80 tracking-wider transition-colors duration-300">
-        {code}
+    </EnvelopeContext.Provider>
+  );
+}
+
+// ============================================================================
+// SLEEVE: plate, flap with the thumb scoop, and the text and emblem on it
+// ============================================================================
+export interface EnvelopeSleeveProps {
+  /** A label on a tab above the sleeve, like a folder's. */
+  tab?: React.ReactNode;
+  /** `EnvelopeBadge`, `EnvelopeEmblem` and `EnvelopeTitle`, in any order. */
+  children?: React.ReactNode;
+}
+
+export function EnvelopeSleeve({ tab, children }: EnvelopeSleeveProps) {
+  return (
+    <>
+      {/* back plate */}
+      <div
+        aria-hidden
+        className={cn(
+          "pointer-events-none absolute inset-0 rounded-[1.75rem] bg-[var(--se-plate)] ring-1 ring-[#F7F7F6] dark:ring-border/60",
+          SHADOW.tray,
+        )}
+      />
+      {tab ? (
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -top-[1.5em] left-[1.8em] flex h-[2em] w-[6.5em] items-center justify-center rounded-t-[0.8em] bg-[var(--se-plate)] text-[0.68em] font-semibold uppercase tracking-[0.18em] text-[var(--se-ink)]"
+        >
+          {tab}
+        </div>
+      ) : null}
+
+      {/* front flap, with the thumb scoop */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 z-20 rounded-[1.75rem] bg-[var(--se-flap)] shadow-[inset_0_1px_0_rgb(255_255_255/0.45)]"
+        style={{
+          maskImage: "radial-gradient(circle 1.9em at 100% 50%, #0000 97%, #000)",
+          WebkitMaskImage: "radial-gradient(circle 1.9em at 100% 50%, #0000 97%, #000)",
+        }}
+      />
+      {/* Three fixed rows (badge, emblem, title): each part names its own row, so child order does not matter. */}
+      <div className="pointer-events-none absolute inset-0 z-[22] grid grid-cols-1 grid-rows-[2em_1fr_auto] p-[1.6em]">
+        {children}
+      </div>
+    </>
+  );
+}
+
+/** A pill at the top left of the sleeve. Renders nothing without children. */
+export function EnvelopeBadge({ children }: { children?: React.ReactNode }) {
+  if (!children) return null;
+  return (
+    <div className="h-[2em] [grid-row:1]">
+      <span className="inline-flex max-w-full items-center gap-[0.6em] rounded-full bg-card/80 px-[0.95em] py-[0.5em] text-[0.7em] font-semibold uppercase tracking-[0.12em] text-[var(--se-ink)]">
+        <span className="size-[0.6em] shrink-0 rounded-full bg-[var(--se-accent)]" />
+        <span className="truncate">{children}</span>
       </span>
     </div>
   );
 }
 
-// ============================================================================
-// TYPES & PROPS
-// ============================================================================
-export type ConfidentialFolderInteractionMode = "auto-flip" | "step-flip";
-export type ConfidentialFolderCardDesign =
-  | "classified"
-  | "confidential-folder"
-  | "slide-out-sleeve"
-  | "stay-hungry"
-  | "train-ticket"
-  | "smart-card"
-  | "keycard"
-  | "cyber-card"
-  | "boarding-pass"
-  | "vip-card"
-  | "black-card";
-
-export interface CouponMetric {
-  label: string;
-  value: string;
+/** Centred on the sleeve: a seal, a stamp or any icon. */
+export function EnvelopeEmblem({ children }: { children?: React.ReactNode }) {
+  return <div className="flex min-w-0 items-center justify-center [grid-row:2]">{children}</div>;
 }
 
-export interface CouponCardData {
-  // Sleeve info
-  sleeveTitle?: string;
-  sleeveSubtitle?: string;
-
-  // Confidential Folder / Stay Hungry Specific Fields
-  idNumber?: string;
-  tagline?: string;
-  subTagline?: string;
-  stampBadge?: string;
-  dossierNumber?: string;
-
-  // Keycard / VIP Black Metal Card Specific Fields
-  holderName?: string;
-  cardNumber?: string;
-  memberSince?: string;
-  tierName?: string;
-  conciergePhone?: string;
-  cvv?: string;
-  accessId?: string;
-  roleTitle?: string;
-  department?: string;
-  authLevel?: string;
-  expiryDate?: string;
-  chipSerial?: string;
-  securityKey?: string;
-  hashSignature?: string;
-
-  // Train / Boarding Pass Specific Fields
-  ticketTitle?: string;
-  passengerName?: string;
-  routeText?: string;
-  flightRoute?: string;
-  origin?: string;
-  destination?: string;
-  date?: string;
-  departureTime?: string;
-  boardingTime?: string;
-  seatNumber?: string;
-  trainNumber?: string;
-  flightNumber?: string;
-  gate?: string;
-  cabinClass?: string;
-  trainCompany?: string;
-  airlineCompany?: string;
-  slogan?: string;
-  barcodeNumber?: string;
-  websiteUrl?: string;
-  eticketNumber?: string;
-
-  // Face 1: Front Cover / Voucher Pass (General & Classified)
-  frontBadge?: string;
-  frontSerial?: string;
-  frontTitle?: string;
-  frontSubtitle?: string;
-  frontStamp?: string;
-  stampSuffix?: string;
-  barcodeText?: string;
-  clearanceLevel?: string;
-
-  // Face 2: Back Details / Manifesto (General & Classified)
-  cardCategory?: string;
-  cardDate?: string;
-  cardTitle?: string;
-  cardSubtitle?: string;
-  statement?: string;
-  highlightQuote?: string;
-  authorText?: string;
-
-  // Metrics (array or individual fields)
-  metrics?: CouponMetric[];
-  metric1Label?: string;
-  metric1Value?: string;
-  metric2Label?: string;
-  metric2Value?: string;
-  metric3Label?: string;
-  metric3Value?: string;
-
-  // Positioning
-  initialPeek?: number;
-  hoverPeek?: number;
-
-  // Fallbacks
-  cardBadge?: string;
-  cardVersion?: string;
-  pillar1Title?: string;
-  pillar1Desc?: string;
-  pillar2Title?: string;
-  pillar2Desc?: string;
-  quote?: string;
-  quoteAuthor?: string;
-  statusText?: string;
-  sessionLabel?: string;
-  sessionNumber?: string;
-  subquote?: string;
-}
-
-export type ConfidentialFolderData = CouponCardData;
-
-export interface ConfidentialFolderProps
-  extends React.HTMLAttributes<HTMLDivElement> {
-  /** Structured data object or array for all ticket, voucher, and card fields. */
-  data?: CouponCardData | CouponCardData[];
-  /** Custom theme accent color (preset name or hex string) */
-  color?: string;
-  folderColor?: string;
-  interactionMode?: ConfidentialFolderInteractionMode;
-  mode?: ConfidentialFolderInteractionMode;
-  variant?: ConfidentialFolderInteractionMode;
-  cardDesign?: ConfidentialFolderCardDesign;
-  cardType?: ConfidentialFolderCardDesign;
-  designVariant?: ConfidentialFolderCardDesign;
-  sleeveTitle?: string;
-  sleeveSubtitle?: string;
-  // Train Ticket Specific Props (Matching Exact User Reference)
-  passengerName?: string;
-  routeText?: string;
-  date?: string;
-  departureTime?: string;
-  seatNumber?: string;
-  trainNumber?: string;
-  trainCompany?: string;
-  slogan?: string;
-  barcodeNumber?: string;
-  websiteUrl?: string;
-  ticketTitle?: string;
-  // Boarding Pass Specific Props
-  flightNumber?: string;
-  gate?: string;
-  boardingTime?: string;
-  cabinClass?: string;
-  origin?: string;
-  destination?: string;
-  flightRoute?: string;
-  eticketNumber?: string;
-  airlineCompany?: string;
-  // Confidential Folder / Stay Hungry Specific Props
-  idNumber?: string;
-  tagline?: string;
-  subTagline?: string;
-  stampBadge?: string;
-  dossierNumber?: string;
-  // Keycard Specific Props
-  holderName?: string;
-  accessId?: string;
-  roleTitle?: string;
-  department?: string;
-  authLevel?: string;
-  expiryDate?: string;
-  chipSerial?: string;
-  securityKey?: string;
-  hashSignature?: string;
-  // Face 1: Front Cover / Voucher Pass (General & Classified)
-  frontBadge?: string;
-  frontSerial?: string;
-  frontTitle?: string;
-  frontSubtitle?: string;
-  frontStamp?: string;
-  stampSuffix?: string;
-  barcodeText?: string;
-  clearanceLevel?: string;
-  // Face 2: Back Details / Manifesto (General & Classified)
-  cardCategory?: string;
-  cardDate?: string;
-  cardTitle?: string;
-  cardSubtitle?: string;
-  statement?: string;
-  highlightQuote?: string;
-  authorText?: string;
-  metrics?: CouponMetric[];
-  metric1Label?: string;
-  metric1Value?: string;
-  metric2Label?: string;
-  metric2Value?: string;
-  metric3Label?: string;
-  metric3Value?: string;
-  // Positioning & Motion
-  initialPeek?: number;
-  hoverPeek?: number;
-  // Fallbacks
-  cardBadge?: string;
-  cardVersion?: string;
-  pillar1Title?: string;
-  pillar1Desc?: string;
-  pillar2Title?: string;
-  pillar2Desc?: string;
-  quote?: string;
-  quoteAuthor?: string;
-  statusText?: string;
-  sessionLabel?: string;
-  sessionNumber?: string;
-  subquote?: string;
-  // Visual Options
-  centerIcon?: React.ReactNode;
-  cardVariant?: "adaptive" | "ivory";
-  defaultOpen?: boolean;
-  onOpenChange?: (open: boolean) => void;
-  sleeveClassName?: string;
-  cardClassName?: string;
-}
-
-export function ConfidentialFolder({
-  data,
-  color,
-  folderColor,
-  interactionMode = "step-flip",
-  mode,
-  variant,
-  cardDesign = "classified",
-  cardType,
-  designVariant,
-  centerIcon,
-  sleeveTitle,
-  sleeveSubtitle,
-  // Confidential Folder / Stay Hungry Specific Defaults
-  idNumber,
-  tagline,
-  subTagline,
-  stampBadge,
-  dossierNumber,
-  // Keycard Specific Defaults
-  holderName = "Kaelen Vance",
-  accessId = "SEC-8940-QUANTUM",
-  roleTitle = "SECURITY ARCHITECT",
-  department = "QUANTUM PROTOCOL CORE",
-  authLevel = "LEVEL 09",
-  expiryDate = "10/2030",
-  chipSerial = "RFID // 13.56 MHz",
-  securityKey = "KEY // 892-ALPHA",
-  hashSignature = "SHA-512 : 9f8a42e7b9104c8f2a6e...c27e80",
-  // Train Ticket Reference Defaults (1:1 with Reference Image)
-  passengerName = "Barbara M. Sandoval",
-  routeText = "ZÜRICH HB - PARIS-EST",
-  date = "25/11/2024",
-  departureTime = "06.30",
-  seatNumber = "18A",
-  trainNumber = "6",
-  trainCompany = "HYPERBOLT EXPRESS",
-  slogan = "UNLEASH THE POWER OF SPEED WITH HYPERBOLT EXPRESS",
-  barcodeNumber = "0 734664 235788",
-  websiteUrl = "HYPERBOLTEXPRESS.COM",
-  ticketTitle = "TRAIN ONLINE TICKET",
-  // Boarding Pass Specific Defaults
-  flightNumber,
-  gate,
-  boardingTime,
-  cabinClass,
-  origin,
-  destination,
-  flightRoute,
-  eticketNumber,
-  airlineCompany,
-  // Classified Defaults
-  frontBadge,
-  frontSerial,
-  frontTitle,
-  frontSubtitle,
-  frontStamp,
-  stampSuffix,
-  barcodeText,
-  clearanceLevel,
-  cardCategory,
-  cardDate,
-  cardTitle,
-  cardSubtitle,
-  statement,
-  highlightQuote,
-  authorText,
-  metrics,
-  metric1Label,
-  metric1Value,
-  metric2Label,
-  metric2Value,
-  metric3Label,
-  metric3Value,
-  initialPeek = 38,
-  hoverPeek = 88,
-  cardBadge,
-  cardVersion,
-  pillar1Title,
-  pillar1Desc,
-  pillar2Title,
-  pillar2Desc,
-  quote,
-  quoteAuthor,
-  statusText,
-  sessionLabel,
-  sessionNumber,
-  subquote,
-  cardVariant = "adaptive",
-  defaultOpen = false,
-  onOpenChange,
-  className,
-  sleeveClassName,
-  cardClassName,
-  ...props
-}: ConfidentialFolderProps) {
-  const isDesignVal = (v?: string): v is ConfidentialFolderCardDesign =>
-    v === "classified" ||
-    v === "confidential-folder" ||
-    v === "slide-out-sleeve" ||
-    v === "stay-hungry" ||
-    v === "train-ticket" ||
-    v === "smart-card" ||
-    v === "keycard" ||
-    v === "cyber-card" ||
-    v === "boarding-pass" ||
-    v === "vip-card" ||
-    v === "black-card";
-
-  const activeMode: ConfidentialFolderInteractionMode =
-    mode ?? (!isDesignVal(variant) ? variant : undefined) ?? interactionMode ?? "auto-flip";
-
-  const activeDesign: ConfidentialFolderCardDesign =
-    (isDesignVal(variant) ? variant : undefined) ??
-    cardType ??
-    designVariant ??
-    cardDesign ??
-    "classified";
-
-  const isConfidentialFolder =
-    activeDesign === "confidential-folder" ||
-    activeDesign === "slide-out-sleeve" ||
-    activeDesign === "stay-hungry";
-  const isTrainTicket = activeDesign === "train-ticket";
-  const isBoardingPass = activeDesign === "boarding-pass";
-  const isKeycard =
-    activeDesign === "smart-card" ||
-    activeDesign === "keycard" ||
-    activeDesign === "cyber-card" ||
-    activeDesign === "vip-card" ||
-    activeDesign === "black-card";
-
-  const [isOpen, setIsOpen] = useState(defaultOpen);
-  const [isHovered, setIsHovered] = useState(false);
-
-  const [animStage, setAnimStage] = useState<
-    | "inside"
-    | "sliding-out"
-    | "sliding-in-top"
-    | "resting-top-front"
-    | "flipping-open"
-    | "resting-top"
-    | "flipping-close"
-    | "sliding-out-top"
-    | "sliding-in-back"
-  >(
-    defaultOpen
-      ? activeMode === "step-flip"
-        ? "resting-top-front"
-        : "resting-top"
-      : "inside"
-  );
-
-  const [cardZIndex, setCardZIndex] = useState(defaultOpen ? 30 : 10);
-  const isTransitioningRef = useRef(false);
-
-  const handleToggle = () => {
-    if (isTransitioningRef.current) return;
-    isTransitioningRef.current = true;
-
-    if (activeMode === "step-flip") {
-      if (animStage === "inside") {
-        setAnimStage("sliding-out");
-        setTimeout(() => {
-          setCardZIndex(30);
-          setTimeout(() => {
-            setAnimStage("sliding-in-top");
-            setTimeout(() => {
-              setAnimStage("resting-top-front");
-              setIsOpen(true);
-              onOpenChange?.(true);
-              isTransitioningRef.current = false;
-            }, 500);
-          }, 40);
-        }, 380);
-      } else if (animStage === "resting-top-front") {
-        setAnimStage("flipping-open");
-        setTimeout(() => {
-          setAnimStage("resting-top");
-          isTransitioningRef.current = false;
-        }, 580);
-      } else if (animStage === "resting-top") {
-        setAnimStage("flipping-close");
-        setTimeout(() => {
-          setAnimStage("sliding-out-top");
-          setTimeout(() => {
-            setCardZIndex(10);
-            setTimeout(() => {
-              setAnimStage("sliding-in-back");
-              setTimeout(() => {
-                setAnimStage("inside");
-                setIsOpen(false);
-                onOpenChange?.(false);
-                isTransitioningRef.current = false;
-              }, 450);
-            }, 40);
-          }, 380);
-        }, 540);
-      } else {
-        isTransitioningRef.current = false;
-      }
-    } else {
-      if (!isOpen || animStage === "inside") {
-        setAnimStage("sliding-out");
-        setTimeout(() => {
-          setCardZIndex(30);
-          setTimeout(() => {
-            setAnimStage("sliding-in-top");
-            setTimeout(() => {
-              setAnimStage("flipping-open");
-              setTimeout(() => {
-                setAnimStage("resting-top");
-                setIsOpen(true);
-                onOpenChange?.(true);
-                isTransitioningRef.current = false;
-              }, 580);
-            }, 500);
-          }, 40);
-        }, 380);
-      } else {
-        setAnimStage("flipping-close");
-        setTimeout(() => {
-          setAnimStage("sliding-out-top");
-          setTimeout(() => {
-            setCardZIndex(10);
-            setTimeout(() => {
-              setAnimStage("sliding-in-back");
-              setTimeout(() => {
-                setAnimStage("inside");
-                setIsOpen(false);
-                onOpenChange?.(false);
-                isTransitioningRef.current = false;
-              }, 450);
-            }, 40);
-          }, 380);
-        }, 540);
-      }
-    }
-  };
-
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      handleToggle();
-    } else if (e.key === "Escape" && isOpen) {
-      e.preventDefault();
-      handleToggle();
-    }
-  };
-
-  const isSleeveShifted = animStage === "sliding-out" || animStage === "sliding-out-top";
-
-  let cardTransform = "translate3d(var(--cf-initial-peek, 14px), 0px, 0px) rotateY(0deg)";
-  let cardTransition = "transform 0.4s cubic-bezier(0.22, 1, 0.36, 1)";
-
-  if (animStage === "inside") {
-    cardTransform = isHovered
-      ? "translate3d(var(--cf-hover-peek, 30px), 0px, 0px) rotateY(0deg)"
-      : "translate3d(var(--cf-initial-peek, 14px), 0px, 0px) rotateY(0deg)";
-    cardTransition = "transform 0.3s cubic-bezier(0.16, 1, 0.3, 1)";
-  } else if (animStage === "sliding-out") {
-    cardTransform = "translate3d(calc(100% + 12px), 0px, 0px) rotateY(0deg)";
-    cardTransition = "transform 0.38s cubic-bezier(0.25, 1, 0.5, 1)";
-  } else if (animStage === "sliding-in-top" || animStage === "resting-top-front") {
-    cardTransform = "translate3d(0px, 0px, 0px) rotate(-2.5deg) rotateY(0deg)";
-    cardTransition =
-      animStage === "sliding-in-top"
-        ? "transform 0.48s cubic-bezier(0.16, 1, 0.3, 1)"
-        : "transform 0.25s ease-out";
-  } else if (animStage === "flipping-open" || animStage === "resting-top") {
-    cardTransform = "translate3d(0px, 0px, 0px) rotate(-2.5deg) rotateY(180deg)";
-    cardTransition =
-      animStage === "flipping-open"
-        ? "transform 0.58s cubic-bezier(0.4, 0, 0.2, 1)"
-        : "transform 0.25s ease-out";
-  } else if (animStage === "flipping-close") {
-    cardTransform = "translate3d(0px, 0px, 0px) rotate(-2.5deg) rotateY(0deg)";
-    cardTransition = "transform 0.52s cubic-bezier(0.4, 0, 0.2, 1)";
-  } else if (animStage === "sliding-out-top") {
-    cardTransform = "translate3d(calc(100% + 12px), 0px, 0px) rotateY(0deg)";
-    cardTransition = "transform 0.38s cubic-bezier(0.25, 1, 0.5, 1)";
-  } else if (animStage === "sliding-in-back") {
-    cardTransform = isHovered
-      ? "translate3d(var(--cf-hover-peek, 30px), 0px, 0px) rotateY(0deg)"
-      : "translate3d(var(--cf-initial-peek, 14px), 0px, 0px) rotateY(0deg)";
-    cardTransition = "transform 0.44s cubic-bezier(0.16, 1, 0.3, 1)";
-  }
-
-  const isAdaptive = cardVariant === "adaptive";
-
-  const activeData = Array.isArray(data) ? data[0] : data;
-
-  // Smart Card / Biometric Access Card Specific Resolved Variables
-  const resolvedHolderName =
-    activeData?.holderName ??
-    holderName ??
-    "Dr. Kaelen Vance";
-  const resolvedRoleTitle =
-    activeData?.roleTitle ??
-    roleTitle ??
-    "CHIEF ARCHITECT";
-  const resolvedDepartment =
-    activeData?.department ??
-    department ??
-    "QUANTUM PROTOCOL LABS";
-  const resolvedAuthLevel =
-    activeData?.authLevel ??
-    authLevel ??
-    "LEVEL 09 // OMNI";
-  const resolvedAccessId =
-    activeData?.accessId ??
-    accessId ??
-    "SEC-8940-QUANTUM";
-  const resolvedExpiryDate =
-    activeData?.expiryDate ??
-    expiryDate ??
-    "10/2030";
-  const resolvedChipSerial =
-    activeData?.chipSerial ??
-    chipSerial ??
-    "RFID // 13.56 MHz";
-  const resolvedSecurityKey =
-    activeData?.securityKey ??
-    securityKey ??
-    "KEY-892-ALPHA";
-  const resolvedHashSignature =
-    activeData?.hashSignature ??
-    hashSignature ??
-    "SHA-512 : 9f8a42e7b9104c8f2a6e...c27e80";
-
-  // Confidential Folder / Stay Hungry Resolved Values
-  const resolvedIdNumber = activeData?.idNumber ?? idNumber ?? "ID · 0042";
-  const resolvedTagline = activeData?.tagline ?? tagline ?? "STAY\nHUNGRY";
-  const resolvedSubTagline = activeData?.subTagline ?? subTagline ?? "STAY FOOLISH · CLASSIFIED";
-  const resolvedStampBadge = activeData?.stampBadge ?? stampBadge ?? "CONFIDENTIAL";
-  const resolvedDossierNumber = activeData?.dossierNumber ?? dossierNumber ?? "DOSSIER // SEC-0042";
-
-  const resolvedPassengerName =
-    activeData?.passengerName ??
-    passengerName ??
-    (isBoardingPass ? "Alexander V. Wright" : "Barbara M. Sandoval");
-  const resolvedRouteText = activeData?.routeText ?? routeText;
-  const resolvedFlightRoute =
-    activeData?.flightRoute ??
-    activeData?.routeText ??
-    (isBoardingPass ? "JFK ➔ LHR" : routeText);
-  const resolvedDate = activeData?.date ?? date;
-  const resolvedDepartureTime = activeData?.departureTime ?? departureTime;
-  const resolvedBoardingTime =
-    activeData?.boardingTime ?? activeData?.departureTime ?? (isBoardingPass ? "10:45 AM" : departureTime);
-  const resolvedSeatNumber =
-    activeData?.seatNumber ?? seatNumber ?? (isBoardingPass ? "02K" : "18A");
-  const resolvedTrainNumber = activeData?.trainNumber ?? trainNumber;
-  const resolvedFlightNumber =
-    activeData?.flightNumber ?? activeData?.trainNumber ?? (isBoardingPass ? "SA-892" : "6");
-  const resolvedGate = activeData?.gate ?? (isBoardingPass ? "G-14" : "1");
-  const resolvedCabinClass = activeData?.cabinClass ?? "FIRST CLASS";
-  const resolvedTrainCompany = activeData?.trainCompany ?? trainCompany;
-  const resolvedAirlineCompany =
-    activeData?.airlineCompany ?? activeData?.trainCompany ?? "SKYLINE AIRWAYS";
-  const resolvedSlogan =
-    activeData?.slogan ??
-    slogan ??
-    (isBoardingPass
-      ? "THE ART OF LUXURY SKY TRAVEL • WORLDWIDE ALLIANCE"
-      : "UNLEASH THE POWER OF SPEED WITH HYPERBOLT EXPRESS");
-  const resolvedBarcodeNumber =
-    activeData?.barcodeNumber ?? barcodeNumber ?? "0 734664 235788";
-  const resolvedWebsiteUrl =
-    activeData?.websiteUrl ?? websiteUrl ?? (isBoardingPass ? "SKYLINEAIRWAYS.COM" : "HYPERBOLTEXPRESS.COM");
-  const resolvedTicketTitle =
-    activeData?.ticketTitle ??
-    ticketTitle ??
-    (isBoardingPass ? "AIRLINE BOARDING PASS" : "TRAIN ONLINE TICKET");
-
-  const resolvedInitialPeek = activeData?.initialPeek ?? initialPeek;
-  const resolvedHoverPeek = activeData?.hoverPeek ?? hoverPeek;
-
-  // Resolved Sleeve Text
-  const resolvedSleeveTitle =
-    activeData?.sleeveTitle ??
-    sleeveTitle ??
-    (isConfidentialFolder
-      ? "Confidential Folder"
-      : isKeycard
-      ? "Quantum Key Vault"
-      : isBoardingPass
-      ? "Boarding Pass Wallet"
-      : isTrainTicket
-      ? "Hyperbolt Express"
-      : "Designed to endure");
-  const resolvedSleeveSubtitle =
-    activeData?.sleeveSubtitle ??
-    sleeveSubtitle ??
-    (isConfidentialFolder
-      ? "Restricted Access · Authorized Personnel Only"
-      : isKeycard
-      ? "Biometric Smartcard & Encrypted NFC Protocol"
-      : isBoardingPass
-      ? "First Class Priority Boarding • Gate G-14"
-      : isTrainTicket
-      ? "High-speed European rail transit pass."
-      : "Crafted for those who value timeless clarity.");
-
-  // Classified Mode Labels
-  const fBadge =
-    activeData?.frontBadge ??
-    frontBadge ??
-    activeData?.cardBadge ??
-    cardBadge ??
-    activeData?.sessionLabel ??
-    sessionLabel ??
-    "SPECIAL OFFER";
-  const fSerial =
-    activeData?.frontSerial ??
-    frontSerial ??
-    activeData?.cardVersion ??
-    cardVersion ??
-    activeData?.sessionNumber ??
-    sessionNumber ??
-    "VOUCHER // 2026-X";
-  const fTitle =
-    activeData?.frontTitle ??
-    frontTitle ??
-    activeData?.cardTitle ??
-    cardTitle ??
-    "Exclusive Access";
-  const fSubtitle =
-    activeData?.frontSubtitle ??
-    frontSubtitle ??
-    activeData?.cardSubtitle ??
-    cardSubtitle ??
-    "Limited edition membership and premium reward voucher.";
-  const fStamp = activeData?.frontStamp ?? frontStamp ?? "VERIFIED";
-  const fStampSuffix = activeData?.stampSuffix ?? stampSuffix ?? "// VIP PASS";
-  const fBarcode =
-    activeData?.barcodeText ?? barcodeText ?? "COUPON // APEX-07-CORE";
-  const fStatus =
-    activeData?.clearanceLevel ??
-    clearanceLevel ??
-    activeData?.statusText ??
-    statusText ??
-    "REWARD STATUS: ACTIVE";
-
-  const bCategory =
-    activeData?.cardCategory ??
-    cardCategory ??
-    activeData?.cardBadge ??
-    cardBadge ??
-    activeData?.sessionLabel ??
-    sessionLabel ??
-    "COUPON VOUCHER";
-  const bDate =
-    activeData?.cardDate ??
-    cardDate ??
-    activeData?.cardVersion ??
-    cardVersion ??
-    activeData?.sessionNumber ??
-    sessionNumber ??
-    "VALID // 2026";
-  const bTitle =
-    activeData?.cardTitle ??
-    cardTitle ??
-    activeData?.frontTitle ??
-    frontTitle ??
-    "The Art of Craft";
-  const bSubtitle =
-    activeData?.cardSubtitle ??
-    cardSubtitle ??
-    activeData?.frontSubtitle ??
-    frontSubtitle ??
-    "Foundational reward tier for premium members.";
-  const bStatement =
-    activeData?.statement ??
-    statement ??
-    activeData?.quote ??
-    quote ??
-    "Redeem this exclusive voucher across any tier. Every detail is crafted with perfection to bring maximum value to your workflow.";
-  const bHighlight =
-    activeData?.highlightQuote ??
-    highlightQuote ??
-    activeData?.subquote ??
-    subquote ??
-    "Unlock 50% off on all annual pro plans.";
-  const bAuthor =
-    activeData?.authorText ??
-    authorText ??
-    activeData?.quoteAuthor ??
-    quoteAuthor ??
-    "PRO MEMBERSHIP";
-  const m1L =
-    activeData?.metrics?.[0]?.label ??
-    activeData?.metric1Label ??
-    metric1Label ??
-    pillar1Title ??
-    "DISCOUNT";
-  const m1V =
-    activeData?.metrics?.[0]?.value ??
-    activeData?.metric1Value ??
-    metric1Value ??
-    pillar1Desc ??
-    "50% OFF";
-  const m2L =
-    activeData?.metrics?.[1]?.label ??
-    activeData?.metric2Label ??
-    metric2Label ??
-    pillar2Title ??
-    "TIER";
-  const m2V =
-    activeData?.metrics?.[1]?.value ??
-    activeData?.metric2Value ??
-    metric2Value ??
-    pillar2Desc ??
-    "VIP Elite";
-  const m3L =
-    activeData?.metrics?.[2]?.label ??
-    activeData?.metric3Label ??
-    metric3Label ??
-    "STATUS";
-  const m3V =
-    activeData?.metrics?.[2]?.value ??
-    activeData?.metric3Value ??
-    metric3Value ??
-    "Active";
-
-  const effectiveColor = folderColor ?? color;
-  const isDefault = isDefaultAccent(effectiveColor);
-  const resolvedAccentHex = resolveAccent(effectiveColor);
-  const dynamicAccent = accentStyle(effectiveColor);
-
+/** The sleeve's title and subtitle, bottom left (clear of the thumb scoop). */
+export function EnvelopeTitle({
+  children,
+  subtitle,
+}: {
+  children: React.ReactNode;
+  subtitle?: React.ReactNode;
+}) {
   return (
-    <div
-      className={cn(
-        "relative flex items-center justify-center p-2 pt-4 sm:p-8 select-none cf-theme-scope overflow-visible",
-        className
-      )}
-      style={{
-        ...(!isConfidentialFolder ? dynamicAccent : {}),
-        ...(!isConfidentialFolder && resolvedAccentHex
-          ? ({
-              "--cf-override": resolvedAccentHex,
-              "--cf-override-plate": `color-mix(in oklab, ${resolvedAccentHex} 90%, black 10%)`,
-              "--cf-override-ink": `color-mix(in oklab, ${resolvedAccentHex} 25%, black 75%)`,
-              "--cf-override-ink-muted": `color-mix(in oklab, ${resolvedAccentHex} 40%, black 60%)`,
-              "--cf-override-stroke-flap": `color-mix(in oklab, ${resolvedAccentHex} 80%, black 20%)`,
-              "--cf-override-stroke-plate": `color-mix(in oklab, ${resolvedAccentHex} 70%, black 30%)`,
-            } as React.CSSProperties)
-          : !isConfidentialFolder && !isDefault && effectiveColor
-          ? ({
-              "--cf-override": effectiveColor,
-              "--cf-override-plate": `color-mix(in oklab, ${effectiveColor} 90%, black 10%)`,
-              "--cf-override-ink": `color-mix(in oklab, ${effectiveColor} 25%, black 75%)`,
-              "--cf-override-ink-muted": `color-mix(in oklab, ${effectiveColor} 40%, black 60%)`,
-              "--cf-override-stroke-flap": `color-mix(in oklab, ${effectiveColor} 80%, black 20%)`,
-              "--cf-override-stroke-plate": `color-mix(in oklab, ${effectiveColor} 70%, black 30%)`,
-            } as React.CSSProperties)
-          : {}),
-        ...props.style,
-      }}
-      {...props}
-    >
-      <style>{`
-        .cf-theme-scope {
-          --cf-sleeve-shift: -42%;
-          --cf-initial-peek: ${Math.round(resolvedInitialPeek * 0.35)}px;
-          --cf-hover-peek: ${Math.round(resolvedHoverPeek * 0.35)}px;
-          --cf-base: var(--cf-override, var(--primary, #0284c7));
-          --cf-flap: ${
-            isConfidentialFolder
-              ? "#fde047"
-              : isBoardingPass || isTrainTicket
-              ? "oklch(from var(--cf-base) 0.93 calc(c * 0.25) h)"
-              : "oklch(from var(--cf-base) 0.88 calc(c * 0.4) h)"
-          };
-          --cf-plate: ${
-            isConfidentialFolder
-              ? "#facc15"
-              : isBoardingPass || isTrainTicket
-              ? "oklch(from var(--cf-base) 0.82 calc(c * 0.35) h)"
-              : "oklch(from var(--cf-base) 0.80 calc(c * 0.5) h)"
-          };
-          --cf-ink: ${
-            isConfidentialFolder
-              ? "#78350f"
-              : isBoardingPass || isTrainTicket
-              ? "oklch(from var(--cf-base) 0.15 calc(c * 0.6) h)"
-              : "oklch(from var(--cf-base) 0.22 calc(c * 0.5) h)"
-          };
-          --cf-ink-muted: ${
-            isConfidentialFolder
-              ? "#92400e"
-              : isBoardingPass || isTrainTicket
-              ? "oklch(from var(--cf-base) 0.35 calc(c * 0.35) h)"
-              : "oklch(from var(--cf-base) 0.45 calc(c * 0.35) h)"
-          };
-          --cf-spiro: ${
-            isConfidentialFolder
-              ? "rgba(180, 83, 9, 0.4)"
-              : "oklch(from var(--cf-base) 0.38 calc(c * 0.5) h / 0.75)"
-          };
-          --cf-stroke-flap: ${
-            isConfidentialFolder
-              ? "#eab308"
-              : isBoardingPass || isTrainTicket
-              ? "oklch(from var(--cf-base) 0.68 calc(c * 0.3) h / 0.5)"
-              : "oklch(from var(--cf-base) 0.68 calc(c * 0.3) h / 0.5)"
-          };
-          --cf-stroke-plate: ${
-            isConfidentialFolder
-              ? "#ca8a04"
-              : isBoardingPass || isTrainTicket
-              ? "oklch(from var(--cf-base) 0.60 calc(c * 0.3) h / 0.4)"
-              : "oklch(from var(--cf-base) 0.60 calc(c * 0.3) h / 0.4)"
-          };
-          --cf-card-bg: var(--card, #ffffff);
-          --cf-card-border: var(--border, rgba(0, 0, 0, 0.12));
-          --cf-card-text: var(--foreground, #0f172a);
-          --cf-card-subtext: var(--muted-foreground, #64748b);
-          --cf-divider: var(--border, rgba(0, 0, 0, 0.12));
-        }
-        @media (min-width: 640px) {
-          .cf-theme-scope {
-            --cf-sleeve-shift: 0px;
-            --cf-initial-peek: ${resolvedInitialPeek}px;
-            --cf-hover-peek: ${resolvedHoverPeek}px;
-          }
-        }
-        :is(.dark, .dark *) .cf-theme-scope,
-        .cf-theme-scope:is(.dark, .dark *) {
-          --cf-flap: ${
-            isConfidentialFolder
-              ? "#fde047"
-              : isBoardingPass || isTrainTicket
-              ? "oklch(from var(--cf-base) 0.22 calc(c * 0.35) h)"
-              : "oklch(from var(--cf-base) 0.22 calc(c * 0.35) h)"
-          };
-          --cf-plate: ${
-            isConfidentialFolder
-              ? "#facc15"
-              : isBoardingPass || isTrainTicket
-              ? "oklch(from var(--cf-base) 0.15 calc(c * 0.25) h)"
-              : "oklch(from var(--cf-base) 0.15 calc(c * 0.25) h)"
-          };
-          --cf-ink: ${isConfidentialFolder ? "#78350f" : "#ffffff"};
-          --cf-ink-muted: ${
-            isConfidentialFolder
-              ? "#92400e"
-              : "oklch(from var(--cf-base) 0.82 calc(c * 0.12) h)"
-          };
-          --cf-spiro: ${
-            isConfidentialFolder
-              ? "rgba(180, 83, 9, 0.4)"
-              : "oklch(from var(--cf-base) 0.85 calc(c * 0.35) h / 0.85)"
-          };
-          --cf-stroke-flap: ${
-            isConfidentialFolder
-              ? "#eab308"
-              : "rgba(255, 255, 255, 0.16)"
-          };
-          --cf-stroke-plate: ${
-            isConfidentialFolder
-              ? "#ca8a04"
-              : "rgba(255, 255, 255, 0.08)"
-          };
-          --cf-card-bg: var(--card, oklch(from var(--cf-base) 0.16 calc(c * 0.15) h));
-          --cf-card-border: var(--border, rgba(255, 255, 255, 0.12));
-          --cf-card-text: #ffffff;
-          --cf-card-subtext: oklch(from var(--cf-base) 0.80 calc(c * 0.08) h);
-          --cf-divider: rgba(255, 255, 255, 0.12);
-        }
-      `}</style>
-
-      {/* Interactive Sleeve Wrapper with Global Border Radius */}
-      <div
-        role="button"
-        tabIndex={0}
-        aria-expanded={isOpen}
-        aria-label={`${resolvedSleeveTitle} coupon card. Click to ${isOpen ? "close" : "open"}`}
-        onKeyDown={handleKeyDown}
-        onClick={handleToggle}
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
-        style={{
-          perspective: 1200,
-          transform: isSleeveShifted ? "translateX(var(--cf-sleeve-shift, 0px))" : "translateX(0px)",
-          transition: "transform 0.4s cubic-bezier(0.16, 1, 0.3, 1)",
-          borderRadius: "var(--radius, 1.25rem)",
-        }}
-        className={cn(
-          "relative w-[160px] min-[400px]:w-[185px] sm:w-[360px] h-[215px] min-[400px]:h-[247px] sm:h-[480px] cursor-pointer outline-none select-none",
-          !isConfidentialFolder && "shadow-[0_0_15px_rgba(0,0,0,0.05)] dark:shadow-[0_0_20px_rgba(0,0,0,0.35)]",
-          "focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-4 focus-visible:ring-offset-background",
-          sleeveClassName
-        )}
-      >
-        {/* ============================================================== */}
-        {/* LAYER 1: BACK PLATE (Folder Sleeve Backing)                     */}
-        {/* ============================================================== */}
-        <div
-          className="absolute inset-0 pointer-events-none border transition-colors duration-300"
-          style={{
-            borderRadius: "var(--radius, 1.25rem)",
-            backgroundColor: "var(--cf-plate)",
-            borderColor: "var(--cf-stroke-plate)",
-          }}
-        />
-
-        {/* Manila Folder Tab for Confidential Folder Variant */}
-        {isConfidentialFolder && (
-          <div
-            className="absolute -top-3 sm:-top-5 left-3 sm:left-6 w-14 sm:w-24 h-3.5 sm:h-5.5 rounded-t-md sm:rounded-t-lg border-t border-x flex items-center justify-center font-mono text-[4px] min-[400px]:text-[5px] sm:text-[8.5px] font-bold uppercase tracking-wider transition-colors duration-300 z-10"
-            style={{
-              backgroundColor: "var(--cf-plate)",
-              borderColor: "var(--cf-stroke-plate)",
-              color: "var(--cf-ink)",
-            }}
-          >
-            DOSSIER
-          </div>
-        )}
-
-        {/* ============================================================== */}
-        {/* LAYER 2: THE CARD (Dual-Sided 3D Flipping Ticket)              */}
-        {/* ============================================================== */}
-        <div
-          style={{
-            zIndex: cardZIndex,
-            transform: cardTransform,
-            transition: cardTransition,
-            transformStyle: "preserve-3d",
-            borderRadius: "calc(var(--radius, 1.25rem) - 2px)",
-          }}
-          className={cn(
-            "absolute inset-x-1.5 min-[400px]:inset-x-2 sm:inset-x-3.5 top-1 min-[400px]:top-1.5 sm:top-5 bottom-1 min-[400px]:bottom-1.5 sm:bottom-5",
-            "pointer-events-auto",
-            cardClassName
-          )}
-        >
-          {/* ============================================================ */}
-          {/* FACE 1: FRONT FACE OF TICKET (Left side in user's image)     */}
-          {/* ============================================================ */}
-          <div
-            style={{
-              backfaceVisibility: "hidden",
-              WebkitBackfaceVisibility: "hidden",
-              borderRadius: "calc(var(--radius, 1.25rem) - 2px)",
-              color: isAdaptive ? "var(--cf-card-text)" : "#0f172a",
-            }}
-            className={cn(
-              "absolute inset-0 flex flex-col justify-between select-none transition-colors duration-300",
-              !isConfidentialFolder && "shadow-[0_0_14px_rgba(0,0,0,0.07)] dark:shadow-[0_0_16px_rgba(0,0,0,0.35)]",
-              isConfidentialFolder || isTrainTicket || isBoardingPass ? "p-0 bg-transparent border-0 overflow-hidden" : isKeycard ? "p-0 bg-card border border-border" : "p-2 min-[400px]:p-2.5 sm:p-5 border bg-card border-border"
-            )}
-          >
-            {isConfidentialFolder ? (
-              /* -------------------------------------------------------- */
-              /* CONFIDENTIAL FOLDER / STAY HUNGRY SLIDE-OUT CARD (FRONT) */
-              /* -------------------------------------------------------- */
-              <div className="relative w-full h-full flex flex-col justify-between text-white select-none overflow-hidden rounded-[calc(var(--radius,1.25rem)-2px)] bg-gradient-to-br from-[#ff007f] via-[#f43f5e] to-[#e11d48] p-2.5 min-[400px]:p-4 sm:p-7">
-                {/* Subtle Vector Classified Seal Watermark */}
-                <ClassifiedSeal
-                  size={200}
-                  strokeWidth={1.2}
-                  className="absolute right-0 bottom-0 w-[120px] h-[120px] sm:w-[240px] sm:h-[240px] text-white/10 pointer-events-none"
-                />
-
-                {/* Top Header: ID & Classified Status Badge */}
-                <div className="relative z-10 flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
-                    <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse shrink-0" />
-                    <span className="font-mono font-bold text-[5.5px] min-[400px]:text-[7.5px] sm:text-[12px] tracking-[0.12em] sm:tracking-[0.2em] uppercase text-white/90 whitespace-nowrap truncate">
-                      {resolvedIdNumber}
-                    </span>
-                  </div>
-                  <div className="px-2 sm:px-3 py-0.5 rounded-full bg-white/20 backdrop-blur-xs border border-white/30 text-white font-mono font-black text-[5px] min-[400px]:text-[6px] sm:text-[9.5px] uppercase tracking-widest whitespace-nowrap shrink-0">
-                    TOP SECRET
-                  </div>
-                </div>
-
-                {/* Mid Section: Mission Metadata */}
-                <div className="relative z-10 my-auto flex flex-col space-y-1 sm:space-y-2 py-1.5 sm:py-2">
-                  <div className="flex items-center gap-1.5 sm:gap-2">
-                    <span className="h-px w-5 sm:w-12 bg-white/40" />
-                    <span className="font-mono text-[4px] min-[400px]:text-[5.5px] sm:text-[9px] font-bold text-white/80 uppercase tracking-widest">
-                      SPECIAL INITIATIVE // CODENAME
-                    </span>
-                  </div>
-                  <p className="font-sans font-medium text-[6px] min-[400px]:text-[8px] sm:text-[13px] text-white/90 leading-tight max-w-[240px] line-clamp-2 sm:line-clamp-none">
-                    {bSubtitle || "Crafted for individuals who challenge the status quo and think differently."}
-                  </p>
-                </div>
-
-                {/* Bottom Section: Giant Iconic Bold STAY HUNGRY Typography */}
-                <div className="relative z-10 flex flex-col items-end text-right mt-auto pt-1 sm:pt-2">
-                  <span className="font-mono text-[4px] min-[400px]:text-[5.5px] sm:text-[9.5px] font-bold text-white/70 uppercase tracking-[0.2em] sm:tracking-[0.25em] mb-0.5 sm:mb-1">
-                    {resolvedSubTagline}
-                  </span>
-                  <h2 className="font-sans font-black text-[20px] min-[400px]:text-[28px] sm:text-[54px] tracking-tight leading-[0.88] uppercase text-white whitespace-pre-line">
-                    {resolvedTagline}
-                  </h2>
-                </div>
-              </div>
-            ) : isKeycard ? (
-              /* -------------------------------------------------------- */
-              /* MODERN BIOMETRIC NFC SMARTCARD (FRONT FACE)              */
-              /* -------------------------------------------------------- */
-              <div className="relative w-full h-full flex flex-col justify-between text-foreground select-none overflow-hidden rounded-[calc(var(--radius,1.25rem)-2px)] bg-card border border-border p-3 min-[400px]:p-4 sm:p-6 shadow-md transition-colors duration-300">
-                {/* Corner Tech Brackets */}
-                <div className="absolute top-2 left-2 w-2.5 h-2.5 border-t-2 border-l-2 border-primary/60 pointer-events-none" />
-                <div className="absolute top-2 right-2 w-2.5 h-2.5 border-t-2 border-r-2 border-primary/60 pointer-events-none" />
-                <div className="absolute bottom-2 left-2 w-2.5 h-2.5 border-b-2 border-l-2 border-primary/60 pointer-events-none" />
-                <div className="absolute bottom-2 right-2 w-2.5 h-2.5 border-b-2 border-r-2 border-primary/60 pointer-events-none" />
-
-                {/* Subtle Cyber Circuit Background */}
-                <CyberCircuitWatermark className="absolute inset-0 w-full h-full object-cover opacity-15 text-primary pointer-events-none" />
-
-                {/* Top Header: Contactless & Active Level */}
-                <div className="relative z-10 flex items-center justify-between">
-                  <div className="flex items-center gap-1.5 sm:gap-2">
-                    <NfcContactlessGlyph className="w-3.5 h-3.5 sm:w-5 sm:h-5 text-primary" />
-                    <span className="font-mono font-bold text-[5.5px] min-[400px]:text-[7px] sm:text-[11px] tracking-[0.18em] uppercase text-foreground">
-                      NFC SMART ID
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-1 px-1.5 sm:px-2.5 py-0.5 rounded-full bg-emerald-500/10 dark:bg-emerald-500/20 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 font-mono font-bold text-[4.5px] min-[400px]:text-[5.5px] sm:text-[8.5px] uppercase tracking-wider">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                    <span>{resolvedAuthLevel}</span>
-                  </div>
-                </div>
-
-                {/* Mid Section: EMV Microchip & Access ID */}
-                <div className="relative z-10 flex items-center justify-between my-auto py-1 sm:py-2">
-                  <SmartChipGlyph className="w-9 h-7 min-[400px]:w-11 min-[400px]:h-8 sm:w-16 sm:h-12 shadow-sm" />
-                  <div className="flex flex-col items-end text-right">
-                    <span className="font-mono text-[4px] min-[400px]:text-[5px] sm:text-[7.5px] text-muted-foreground uppercase tracking-widest">
-                      SEC PROTOCOL
-                    </span>
-                    <span className="font-mono font-bold text-[6.5px] min-[400px]:text-[8px] sm:text-[13px] text-primary tracking-wider">
-                      {resolvedAccessId}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Authorized Identity & Role */}
-                <div className="relative z-10 my-0.5 sm:my-1 flex flex-col space-y-0.5 sm:space-y-1">
-                  <span className="font-mono text-[4px] min-[400px]:text-[5px] sm:text-[7.5px] font-bold text-muted-foreground uppercase tracking-wider">
-                    AUTHORIZED IDENTITY
-                  </span>
-                  <h3 className="font-sans font-black text-[9px] min-[400px]:text-[11px] sm:text-[18px] text-foreground tracking-tight uppercase leading-none">
-                    {resolvedHolderName}
-                  </h3>
-                  <p className="font-mono text-[5px] min-[400px]:text-[6.5px] sm:text-[10px] font-semibold text-primary uppercase">
-                    {resolvedRoleTitle} • {resolvedDepartment}
-                  </p>
-                </div>
-
-                {/* Bottom Row: Chip Serial, Expiry & ISO Standard */}
-                <div className="relative z-10 flex items-end justify-between pt-1 sm:pt-2 border-t border-border">
-                  <div className="flex flex-col">
-                    <span className="font-mono text-[3.5px] min-[400px]:text-[4.5px] sm:text-[7px] font-bold text-muted-foreground uppercase">
-                      SECURITY CHIP
-                    </span>
-                    <span className="font-mono text-[4.5px] min-[400px]:text-[6px] sm:text-[9.5px] font-bold text-foreground">
-                      {resolvedChipSerial}
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-2 sm:gap-4 text-right">
-                    <div>
-                      <span className="block font-mono text-[3.5px] min-[400px]:text-[4.5px] sm:text-[7px] font-bold text-muted-foreground uppercase">
-                        VALID THRU
-                      </span>
-                      <span className="font-mono text-[5px] min-[400px]:text-[6.5px] sm:text-[10px] font-bold text-foreground">
-                        {resolvedExpiryDate}
-                      </span>
-                    </div>
-                    <div>
-                      <span className="block font-mono text-[3.5px] min-[400px]:text-[4.5px] sm:text-[7px] font-bold text-muted-foreground uppercase">
-                        STANDARD
-                      </span>
-                      <span className="font-mono text-[5px] min-[400px]:text-[6.5px] sm:text-[10px] font-bold text-primary">
-                        ISO-7816
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ) : isBoardingPass ? (
-              /* -------------------------------------------------------- */
-              /* AIRLINE BOARDING PASS (FRONT FACE)                       */
-              /* -------------------------------------------------------- */
-              <div className="relative w-full h-full flex flex-col justify-between text-foreground select-none overflow-hidden rounded-[calc(var(--radius,1.25rem)-2px)]">
-                {/* Vector Card Shell with Inward Curved Notch Cutouts */}
-                <svg
-                  viewBox="0 0 340 440"
-                  preserveAspectRatio="none"
-                  className="absolute inset-0 w-full h-full pointer-events-none z-0 overflow-visible text-border/80"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M 16 0 L 324 0 A 16 16 0 0 1 340 16 L 340 266 A 14 14 0 0 0 340 294 L 340 424 A 16 16 0 0 1 324 440 L 16 440 A 16 16 0 0 1 0 424 L 0 294 A 14 14 0 0 0 0 266 L 0 16 A 16 16 0 0 1 16 0 Z"
-                    className="fill-card transition-colors duration-300"
-                    stroke="currentColor"
-                    strokeWidth="1.2"
-                    vectorEffect="non-scaling-stroke"
-                  />
-                </svg>
-
-                {/* Card Content */}
-                <div className="relative z-10 w-full h-full flex flex-col justify-between">
-                  {/* Upper Section */}
-                  <div>
-                    {/* 1. Top Aviation Blue/Primary Pill Banner Tab */}
-                    <div className="w-full flex justify-center px-3 pt-1.5 sm:pt-3">
-                      <div className="w-full sm:w-[94%] py-1 sm:py-2 px-2 rounded-b-xl sm:rounded-b-2xl bg-primary text-primary-foreground text-center font-sans font-black tracking-widest text-[7px] min-[400px]:text-[8.5px] sm:text-[14px] uppercase shadow-xs transition-colors duration-300">
-                        ✈ {resolvedTicketTitle}
-                      </div>
-                    </div>
-
-                    {/* 2. Upper Passenger & Flight Details Grid */}
-                    <div className="px-3 min-[400px]:px-4 sm:px-6 py-1 sm:py-2 flex items-center justify-between">
-                      <div className="flex flex-col text-left space-y-1 sm:space-y-2">
-                        {/* Passenger Name & Class */}
-                        <div>
-                          <div className="flex items-center gap-1 sm:gap-2">
-                            <span className="block font-sans text-[4.5px] min-[400px]:text-[5.5px] sm:text-[9px] font-bold text-muted-foreground uppercase tracking-wide">
-                              PASSENGER NAME
-                            </span>
-                            <span className="font-mono text-[4px] min-[400px]:text-[5px] sm:text-[8px] font-bold text-primary uppercase px-1 rounded-xs bg-primary/10">
-                              {resolvedCabinClass}
-                            </span>
-                          </div>
-                          <span className="block font-sans text-[6px] min-[400px]:text-[7.5px] sm:text-[13px] font-semibold text-foreground leading-tight">
-                            {resolvedPassengerName}
-                          </span>
-                        </div>
-
-                        {/* Flight, Gate & Boarding Time */}
-                        <div className="flex items-center gap-2 sm:gap-6">
-                          <div>
-                            <span className="block font-sans text-[4.5px] min-[400px]:text-[5.5px] sm:text-[8.5px] font-bold text-muted-foreground uppercase">
-                              FLIGHT
-                            </span>
-                            <span className="block font-sans text-[5.5px] min-[400px]:text-[7px] sm:text-[11.5px] font-bold text-foreground">
-                              {resolvedFlightNumber}
-                            </span>
-                          </div>
-                          <div>
-                            <span className="block font-sans text-[4.5px] min-[400px]:text-[5.5px] sm:text-[8.5px] font-bold text-muted-foreground uppercase">
-                              GATE
-                            </span>
-                            <span className="block font-sans text-[5.5px] min-[400px]:text-[7px] sm:text-[11.5px] font-bold text-primary">
-                              {resolvedGate}
-                            </span>
-                          </div>
-                          <div>
-                            <span className="block font-sans text-[4.5px] min-[400px]:text-[5.5px] sm:text-[8.5px] font-bold text-muted-foreground uppercase">
-                              BOARDING
-                            </span>
-                            <span className="block font-sans text-[5.5px] min-[400px]:text-[7px] sm:text-[11.5px] font-medium text-foreground">
-                              {resolvedBoardingTime}
-                            </span>
-                          </div>
-                        </div>
-
-                        {/* Seat & Date */}
-                        <div className="flex items-center gap-3 sm:gap-8">
-                          <div>
-                            <span className="block font-sans text-[4.5px] min-[400px]:text-[5.5px] sm:text-[8.5px] font-bold text-muted-foreground uppercase">
-                              SEAT
-                            </span>
-                            <span className="block font-sans text-[8px] min-[400px]:text-[10px] sm:text-[17px] font-black text-foreground leading-none mt-0.5">
-                              {resolvedSeatNumber}
-                            </span>
-                          </div>
-                          <div>
-                            <span className="block font-sans text-[4.5px] min-[400px]:text-[5.5px] sm:text-[8.5px] font-bold text-muted-foreground uppercase">
-                              DATE
-                            </span>
-                            <span className="block font-sans text-[5.5px] min-[400px]:text-[7px] sm:text-[11.5px] font-medium text-foreground mt-0.5">
-                              {resolvedDate}
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Vertical Barcode on Right */}
-                      <div className="shrink-0 pl-1">
-                        <VerticalBarcode code={resolvedBarcodeNumber} />
-                      </div>
-                    </div>
-
-                    {/* 3. Middle Primary Route Banner with Airplane Watermark */}
-                    <div className="relative w-full bg-primary py-1 sm:py-2.5 px-3 flex items-center justify-center overflow-hidden transition-colors duration-300">
-                      <AirplaneWatermark className="absolute inset-0 w-full h-full object-cover text-primary-foreground opacity-30" />
-                      <span className="relative z-10 text-primary-foreground font-sans font-black tracking-wider text-[8px] min-[400px]:text-[10px] sm:text-[16px] uppercase truncate drop-shadow-xs">
-                        {resolvedFlightRoute}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Dotted Perforation Line */}
-                  <div className="relative w-full flex items-center justify-between px-3 sm:px-4 my-auto select-none">
-                    <div className="w-full border-t-2 border-dotted border-border/80" />
-                  </div>
-
-                  {/* 4. Bottom Tear-Off Stub (Lower Section) */}
-                  <div className="px-3 min-[400px]:px-4 sm:px-6 pb-2 pt-0.5 sm:pb-3.5 flex flex-col justify-between">
-                    {/* Mini Primary banner */}
-                    <div className="w-full bg-primary text-primary-foreground text-center font-sans font-bold tracking-wider text-[5px] min-[400px]:text-[6.5px] sm:text-[10.5px] py-0.5 sm:py-1 rounded-sm uppercase mb-1 transition-colors duration-300">
-                      ✦ {resolvedAirlineCompany} {"//"} PASSENGER STUB
-                    </div>
-
-                    <div className="flex items-center justify-between">
-                      <div className="flex flex-col space-y-0.5 sm:space-y-1">
-                        <div>
-                          <span className="block font-sans text-[4px] min-[400px]:text-[5px] sm:text-[7.5px] font-bold text-muted-foreground uppercase">
-                            PASSENGER NAME
-                          </span>
-                          <span className="block font-sans text-[5px] min-[400px]:text-[6.5px] sm:text-[10.5px] font-semibold text-foreground">
-                            {resolvedPassengerName}
-                          </span>
-                        </div>
-
-                        <div className="flex items-center gap-1.5 sm:gap-3 text-[4px] min-[400px]:text-[5px] sm:text-[8px] text-muted-foreground">
-                          <div>
-                            <span className="font-bold text-foreground">SEAT:</span> {resolvedSeatNumber}
-                          </div>
-                          <div>
-                            <span className="font-bold text-foreground">GATE:</span> {resolvedGate}
-                          </div>
-                          <div>
-                            <span className="font-bold text-foreground">FLIGHT:</span> {resolvedFlightNumber}
-                          </div>
-                        </div>
-
-                        {/* Solid Route Badge */}
-                        <div className="mt-0.5 sm:mt-1 bg-zinc-950 dark:bg-black text-white px-1 sm:px-2 py-0.5 rounded-sm font-sans font-bold text-[5px] min-[400px]:text-[6px] sm:text-[9.5px] tracking-wider uppercase inline-block">
-                          {resolvedFlightRoute}
-                        </div>
-                      </div>
-
-                      {/* Mini Vertical Barcode */}
-                      <div className="shrink-0 pl-1">
-                        <VerticalBarcode code={resolvedBarcodeNumber} className="scale-75 sm:scale-90 origin-right" />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ) : isTrainTicket ? (
-              /* -------------------------------------------------------- */
-              /* EXACT 1:1 REPLICA OF LEFT TICKET (FRONT FACE)            */
-              /* -------------------------------------------------------- */
-              <div className="relative w-full h-full flex flex-col justify-between text-foreground select-none overflow-hidden rounded-[calc(var(--radius,1.25rem)-2px)]">
-                {/* 100% Vector Card Shell with Inward Curved Notch Borders (All-Time Transparent Cutouts) */}
-                <svg
-                  viewBox="0 0 340 440"
-                  preserveAspectRatio="none"
-                  className="absolute inset-0 w-full h-full pointer-events-none z-0 text-border/80"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path
-                    d="M 16 0 L 324 0 A 16 16 0 0 1 340 16 L 340 266 A 14 14 0 0 0 340 294 L 340 424 A 16 16 0 0 1 324 440 L 16 440 A 16 16 0 0 1 0 424 L 0 294 A 14 14 0 0 0 0 266 L 0 16 A 16 16 0 0 1 16 0 Z"
-                    className="fill-card transition-colors duration-300"
-                    stroke="currentColor"
-                    strokeWidth="1.2"
-                    vectorEffect="non-scaling-stroke"
-                  />
-                </svg>
-
-                {/* Card Content (Layered over the SVG Shell) */}
-                <div className="relative z-10 w-full h-full flex flex-col justify-between overflow-hidden">
-                  {/* Upper Section */}
-                  <div>
-                    {/* 1. Top Blue/Primary Pill Banner Tab */}
-                    <div className="w-full flex justify-center px-2 min-[400px]:px-3 pt-1 min-[400px]:pt-1.5 sm:pt-3">
-                      <div className="w-full sm:w-[94%] py-0.5 min-[400px]:py-1 sm:py-2 px-1.5 sm:px-2 rounded-b-lg sm:rounded-b-2xl bg-primary text-primary-foreground text-center font-sans font-black tracking-wider text-[6.5px] min-[400px]:text-[8.5px] sm:text-[14px] uppercase shadow-xs transition-colors duration-300">
-                        {resolvedTicketTitle}
-                      </div>
-                    </div>
-
-                    {/* 2. Upper Passenger & Trip Info Grid */}
-                    <div className="px-2 min-[400px]:px-4 sm:px-6 py-0.5 min-[400px]:py-1 sm:py-2 flex items-center justify-between">
-                      <div className="flex flex-col text-left space-y-0.5 min-[400px]:space-y-1 sm:space-y-2">
-                        {/* Passenger Name */}
-                        <div>
-                          <span className="block font-sans text-[4px] min-[400px]:text-[5.5px] sm:text-[9px] font-bold text-muted-foreground uppercase tracking-wide">
-                            PASSENGER NAME
-                          </span>
-                          <span className="block font-sans text-[5.5px] min-[400px]:text-[7.5px] sm:text-[13px] font-semibold text-foreground leading-tight">
-                            {resolvedPassengerName}
-                          </span>
-                        </div>
-
-                        {/* Date & Departure */}
-                        <div className="flex items-center gap-1.5 min-[400px]:gap-2 sm:gap-6">
-                          <div>
-                            <span className="block font-sans text-[4px] min-[400px]:text-[5.5px] sm:text-[8.5px] font-bold text-muted-foreground uppercase">
-                              DATE
-                            </span>
-                            <span className="block font-sans text-[5px] min-[400px]:text-[7px] sm:text-[11.5px] font-medium text-foreground">
-                              {resolvedDate}
-                            </span>
-                          </div>
-                          <div>
-                            <span className="block font-sans text-[4px] min-[400px]:text-[5.5px] sm:text-[8.5px] font-bold text-muted-foreground uppercase">
-                              DEPARTURE
-                            </span>
-                            <span className="block font-sans text-[5px] min-[400px]:text-[7px] sm:text-[11.5px] font-medium text-foreground">
-                              {resolvedDepartureTime}
-                            </span>
-                          </div>
-                        </div>
-
-                        {/* Seat & Train */}
-                        <div className="flex items-center gap-2 min-[400px]:gap-3 sm:gap-8">
-                          <div>
-                            <span className="block font-sans text-[4px] min-[400px]:text-[5.5px] sm:text-[8.5px] font-bold text-muted-foreground uppercase">
-                              SEAT
-                            </span>
-                            <span className="block font-sans text-[7px] min-[400px]:text-[10px] sm:text-[17px] font-black text-foreground leading-none mt-0.5">
-                              {resolvedSeatNumber}
-                            </span>
-                          </div>
-                          <div>
-                            <span className="block font-sans text-[4px] min-[400px]:text-[5.5px] sm:text-[8.5px] font-bold text-muted-foreground uppercase">
-                              TRAIN
-                            </span>
-                            <span className="block font-sans text-[7px] min-[400px]:text-[10px] sm:text-[17px] font-black text-foreground leading-none mt-0.5">
-                              {resolvedTrainNumber}
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Vertical Barcode on Right */}
-                      <div className="shrink-0 pl-1">
-                        <VerticalBarcode code={resolvedBarcodeNumber} />
-                      </div>
-                    </div>
-
-                    {/* 3. Middle Primary Station Banner with Watermark */}
-                    <div className="relative w-full bg-primary py-0.5 min-[400px]:py-1 sm:py-2.5 px-2 sm:px-3 flex items-center justify-center overflow-hidden transition-colors duration-300">
-                      <TrainWatermark className="absolute inset-0 w-full h-full object-cover text-primary-foreground opacity-30" />
-                      <span className="relative z-10 text-primary-foreground font-sans font-black tracking-wider text-[7px] min-[400px]:text-[10px] sm:text-[16px] uppercase truncate drop-shadow-xs">
-                        {resolvedRouteText}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Dotted Perforation Line (Extends seamlessly from Left Notch to Right Notch) */}
-                  <div className="relative w-full flex items-center justify-between px-2 sm:px-4 my-auto select-none">
-                    <div className="w-full border-t-2 border-dotted border-border/80" />
-                  </div>
-
-                  {/* 4. Bottom Tear-Off Stub (Lower Section) */}
-                  <div className="px-2 min-[400px]:px-4 sm:px-6 pb-1 min-[400px]:pb-2 pt-0.5 sm:pb-3.5 flex flex-col justify-between">
-                    {/* Mini Primary banner */}
-                    <div className="w-full bg-primary text-primary-foreground text-center font-sans font-bold tracking-wider text-[4.5px] min-[400px]:text-[6.5px] sm:text-[10.5px] py-0.5 sm:py-1 rounded-xs sm:rounded-sm uppercase mb-0.5 sm:mb-1 transition-colors duration-300">
-                      {resolvedTicketTitle}
-                    </div>
-
-                    <div className="flex items-center justify-between">
-                      <div className="flex flex-col space-y-0.5 sm:space-y-1">
-                        <div>
-                          <span className="block font-sans text-[3.5px] min-[400px]:text-[5px] sm:text-[7.5px] font-bold text-muted-foreground uppercase">
-                            PASSENGER NAME
-                          </span>
-                          <span className="block font-sans text-[4.5px] min-[400px]:text-[6.5px] sm:text-[10.5px] font-semibold text-foreground">
-                            {resolvedPassengerName}
-                          </span>
-                        </div>
-
-                        <div className="flex items-center gap-1 min-[400px]:gap-1.5 sm:gap-3 text-[3.5px] min-[400px]:text-[5px] sm:text-[8px] text-muted-foreground">
-                          <div>
-                            <span className="font-bold text-foreground">SEAT:</span> {resolvedSeatNumber}
-                          </div>
-                          <div>
-                            <span className="font-bold text-foreground">TRAIN:</span> {resolvedTrainNumber}
-                          </div>
-                          <div>
-                            <span className="font-bold text-foreground">DATE:</span> {resolvedDate}
-                          </div>
-                        </div>
-
-                        {/* Solid Station Badge */}
-                        <div className="mt-0.5 sm:mt-1 bg-zinc-950 dark:bg-black text-white px-1 sm:px-2 py-0.5 rounded-xs sm:rounded-sm font-sans font-bold text-[4.5px] min-[400px]:text-[6px] sm:text-[9.5px] tracking-wider uppercase inline-block">
-                          {resolvedRouteText}
-                        </div>
-                      </div>
-
-                      {/* Mini Vertical Barcode */}
-                      <div className="shrink-0 pl-1">
-                        <VerticalBarcode code={resolvedBarcodeNumber} className="scale-60 min-[400px]:scale-75 sm:scale-90 origin-right" />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ) : (
-              /* -------------------------------------------------------- */
-              /* CLASSIFIED DOSSIER FACE 1 (Voucher Pass & Clearance)     */
-              /* -------------------------------------------------------- */
-              <>
-                <div>
-                  <div className="flex items-center justify-between font-mono text-[6px] min-[400px]:text-[7.5px] sm:text-[11px] font-semibold tracking-wider">
-                    <div className="flex items-center gap-1 sm:gap-1.5 text-primary">
-                      <span className="w-1 h-1 min-[400px]:w-1.5 min-[400px]:h-1.5 rounded-full bg-primary animate-pulse" />
-                      <span>{fBadge}</span>
-                    </div>
-                    <span className="opacity-75 font-mono">{fSerial}</span>
-                  </div>
-                  <div
-                    className="w-full h-px my-0.5 min-[400px]:my-1 sm:my-3 transition-colors duration-300"
-                    style={{ backgroundColor: isAdaptive ? "var(--cf-divider)" : "#e5dfd4" }}
-                  />
-                  <h3
-                    className="text-[10.5px] min-[400px]:text-[13px] sm:text-[22px] font-semibold tracking-tight font-sans leading-tight transition-colors duration-300"
-                    style={{ color: isAdaptive ? "var(--cf-card-text)" : "#1a1917" }}
-                  >
-                    {fTitle}
-                  </h3>
-                  <p
-                    className="text-[7px] min-[400px]:text-[8.5px] sm:text-[13px] leading-tight sm:leading-relaxed mt-0.5 sm:mt-1 transition-colors duration-300 line-clamp-2 sm:line-clamp-none"
-                    style={{ color: isAdaptive ? "var(--cf-card-subtext)" : "#475569" }}
-                  >
-                    {fSubtitle}
-                  </p>
-                </div>
-
-                <div className="my-auto py-0.5 min-[400px]:py-1 sm:py-2 flex flex-col items-center justify-center">
-                  <div
-                    className={cn(
-                      "px-1.5 min-[400px]:px-2 sm:px-3.5 py-0.5 min-[400px]:py-1 sm:py-1.5 rounded-md border-2 border-dashed font-mono font-bold text-[6.5px] min-[400px]:text-[8px] sm:text-[12px] tracking-[0.1em] sm:tracking-[0.2em] uppercase select-none transform -rotate-2 shadow-[0_0_6px_rgba(244,63,94,0.12)]",
-                      "border-rose-500/80 text-rose-600 dark:border-rose-400/80 dark:text-rose-400 bg-rose-500/5"
-                    )}
-                  >
-                    {fStamp} {fStampSuffix}
-                  </div>
-                  <div className="mt-1 min-[400px]:mt-1.5 sm:mt-4 flex flex-col items-center gap-1 opacity-70">
-                    <div className="h-2.5 min-[400px]:h-3.5 sm:h-6 flex items-center gap-[1.5px] sm:gap-[3px]">
-                      {[2, 4, 1, 3, 2, 5, 2, 1, 4, 3, 1, 5, 2, 3, 4, 2, 1, 3, 5, 2, 4, 1, 3].map((w, i) => (
-                        <div
-                          key={i}
-                          className="h-full bg-current rounded-full"
-                          style={{ width: `${w}px` }}
-                        />
-                      ))}
-                    </div>
-                    <span className="font-mono text-[5px] min-[400px]:text-[6.5px] sm:text-[9px] tracking-wider uppercase opacity-75">
-                      {fBarcode}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="mt-auto pt-0.5 min-[400px]:pt-1 sm:pt-2">
-                  <div
-                    className="w-full h-px mb-0.5 min-[400px]:mb-1 sm:mb-3 transition-colors duration-300"
-                    style={{ backgroundColor: isAdaptive ? "var(--cf-divider)" : "#e5dfd4" }}
-                  />
-                  <div className="flex items-center justify-between font-mono text-[5.5px] min-[400px]:text-[7px] sm:text-[9.5px] tracking-wider uppercase opacity-75">
-                    <span>{fStatus}</span>
-                    <ClassifiedSeal
-                      size={16}
-                      strokeWidth={1.2}
-                      className="w-[11px] h-[11px] min-[400px]:w-[14px] min-[400px]:h-[14px] sm:w-[22px] sm:h-[22px] opacity-80 text-primary"
-                    />
-                  </div>
-                </div>
-              </>
-            )}
-          </div>
-
-          {/* ============================================================ */}
-          {/* FACE 2: BACK FACE OF TICKET / PASS                           */}
-          {/* ============================================================ */}
-          <div
-            style={{
-              backfaceVisibility: "hidden",
-              WebkitBackfaceVisibility: "hidden",
-              transform: "rotateY(180deg)",
-              borderRadius: "calc(var(--radius, 1.25rem) - 2px)",
-              color: isAdaptive ? "var(--cf-card-text)" : "#0f172a",
-            }}
-            className={cn(
-              "absolute inset-0 flex flex-col justify-between select-none transition-colors duration-300",
-              !isConfidentialFolder && "shadow-[0_0_14px_rgba(0,0,0,0.07)] dark:shadow-[0_0_16px_rgba(0,0,0,0.35)]",
-              isConfidentialFolder || isTrainTicket || isBoardingPass ? "p-0 bg-transparent border-0 overflow-hidden" : isKeycard ? "p-0 bg-card border border-border" : "p-2 min-[400px]:p-2.5 sm:p-5 border bg-card border-border"
-            )}
-          >
-            {isConfidentialFolder ? (
-              /* -------------------------------------------------------- */
-              /* CONFIDENTIAL FOLDER / MEMORANDUM & MANIFESTO (BACK)     */
-              /* -------------------------------------------------------- */
-              <div className="relative w-full h-full flex flex-col justify-between text-white select-none overflow-hidden rounded-[calc(var(--radius,1.25rem)-2px)] bg-gradient-to-br from-[#ff007f] via-[#f43f5e] to-[#e11d48] border border-white/20 p-2.5 min-[400px]:p-4 sm:p-7 shadow-inner">
-                {/* Subtle Vector Classified Seal Watermark */}
-                <ClassifiedSeal
-                  size={200}
-                  className="absolute -right-12 -top-12 text-white opacity-[0.08] pointer-events-none"
-                />
-
-                {/* Top Header */}
-                <div className="relative z-10 flex items-center justify-between border-b border-white/20 pb-1 sm:pb-3">
-                  <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
-                    <span className="w-1.5 h-1.5 rounded-full bg-white animate-ping shrink-0" />
-                    <span className="font-mono font-bold text-[5.5px] min-[400px]:text-[7px] sm:text-[11px] tracking-[0.15em] sm:tracking-[0.2em] uppercase text-white/90 whitespace-nowrap">
-                      {resolvedDossierNumber}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Center Manifesto / Memorandum */}
-                <div className="relative z-10 my-auto py-0.5 sm:py-2 flex flex-col space-y-1 min-[400px]:space-y-1.5 sm:space-y-3">
-                  <div>
-                    <span className="font-mono text-[4px] min-[400px]:text-[5px] sm:text-[8px] font-bold text-white/75 uppercase tracking-widest block">
-                      EXECUTIVE MEMORANDUM
-                    </span>
-                    <h4 className="font-sans font-black text-[9.5px] min-[400px]:text-[12px] sm:text-[20px] text-white tracking-tight uppercase leading-tight mt-0.5 drop-shadow-sm">
-                      {bTitle || "The Crazy Ones"}
-                    </h4>
-                  </div>
-
-                  <p className="font-sans text-[5.5px] min-[400px]:text-[7.5px] sm:text-[12px] leading-tight sm:leading-relaxed text-white/85 line-clamp-2 min-[400px]:line-clamp-3 sm:line-clamp-none">
-                    {bStatement || "Here's to the crazy ones. The misfits. The rebels. The troublemakers. The round pegs in the square holes. The ones who see things differently."}
-                  </p>
-
-                  {/* 3 Metric Pillars */}
-                  <div className="grid grid-cols-3 gap-1 sm:gap-2 pt-0.5 sm:pt-1">
-                    <div className="bg-black/20 backdrop-blur-md border border-white/20 p-0.5 sm:p-1.5 rounded-sm text-center">
-                      <span className="block font-mono text-[3.5px] min-[400px]:text-[4.5px] sm:text-[7px] text-white/70 uppercase">CLEARANCE</span>
-                      <span className="block font-mono font-bold text-[5px] min-[400px]:text-[6.5px] sm:text-[10px] text-white">OMEGA-4</span>
-                    </div>
-                    <div className="bg-black/20 backdrop-blur-md border border-white/20 p-0.5 sm:p-1.5 rounded-sm text-center">
-                      <span className="block font-mono text-[3.5px] min-[400px]:text-[4.5px] sm:text-[7px] text-white/70 uppercase">STATUS</span>
-                      <span className="block font-mono font-bold text-[5px] min-[400px]:text-[6.5px] sm:text-[10px] text-[#4ade80] font-black">ACTIVE</span>
-                    </div>
-                    <div className="bg-black/20 backdrop-blur-md border border-white/20 p-0.5 sm:p-1.5 rounded-sm text-center">
-                      <span className="block font-mono text-[3.5px] min-[400px]:text-[4.5px] sm:text-[7px] text-white/70 uppercase">ENCRYPTION</span>
-                      <span className="block font-mono font-bold text-[5px] min-[400px]:text-[6.5px] sm:text-[10px] text-white">AES-256</span>
-                    </div>
-                  </div>
-
-                  {/* Barcode Strip */}
-                  <div className="pt-0.5 sm:pt-1 flex flex-col items-center">
-                    <div className="h-2 min-[400px]:h-3.5 sm:h-6 flex items-center gap-[1.5px] sm:gap-[2.5px] text-white opacity-95">
-                      {[2, 4, 1, 3, 2, 5, 2, 1, 4, 3, 1, 5, 2, 3, 4, 2, 1, 3, 5, 2, 4, 1, 3, 2, 4].map((w, i) => (
-                        <div key={i} className="h-full bg-current rounded-full" style={{ width: `${w}px` }} />
-                      ))}
-                    </div>
-                    <span className="font-mono text-[4px] min-[400px]:text-[5.5px] sm:text-[8px] text-white/80 tracking-[0.25em] uppercase mt-0.5 sm:mt-1">
-                      * 0042-STAY-HUNGRY-ALPHA *
-                    </span>
-                  </div>
-                </div>
-
-                {/* Bottom Footer */}
-                <div className="relative z-10 pt-1 sm:pt-2 border-t border-white/20 flex items-center justify-between text-[4.5px] min-[400px]:text-[5.5px] sm:text-[8.5px] text-white/80 font-mono">
-                  <span>✦ AUTHORIZED DOSSIER</span>
-                  <span className="text-white font-medium">STEVE J. // MANIFESTO</span>
-                </div>
-              </div>
-            ) : isKeycard ? (
-              /* -------------------------------------------------------- */
-              /* MODERN BIOMETRIC SMARTCARD REVERSE (MAGNETIC & TELEMETRY)*/
-              /* -------------------------------------------------------- */
-              <div className="relative w-full h-full flex flex-col justify-between text-foreground select-none overflow-hidden rounded-[calc(var(--radius,1.25rem)-2px)] bg-card border border-border p-0 shadow-md transition-colors duration-300">
-                {/* 1. Encrypted Magnetic Stripe */}
-                <div className="w-full bg-foreground py-2 sm:py-3.5 px-3 flex items-center justify-between text-background shadow-xs">
-                  <span className="font-mono text-[4px] min-[400px]:text-[5px] sm:text-[7.5px] font-black tracking-widest uppercase">
-                    ENCRYPTED NFC // FIDO2 MAGNETIC TRACK
-                  </span>
-                  <span className="font-mono text-[4px] min-[400px]:text-[5px] sm:text-[7.5px] font-black tracking-wider">
-                    CRC: 8940-X
-                  </span>
-                </div>
-
-                {/* 2. Signature Panel & Security Code */}
-                <div className="px-3 min-[400px]:px-4 sm:px-6 py-1 sm:py-2">
-                  <div className="flex items-center justify-between mb-0.5 sm:mb-1">
-                    <span className="font-mono text-[4px] min-[400px]:text-[5px] sm:text-[7.5px] font-bold text-muted-foreground uppercase tracking-wider">
-                      DIGITAL SIGNATURE
-                    </span>
-                    <span className="font-mono text-[4px] min-[400px]:text-[5px] sm:text-[7.5px] font-bold text-primary uppercase">
-                      SEC KEY: <strong className="text-foreground bg-muted px-1 py-0.5 rounded-xs">{resolvedSecurityKey}</strong>
-                    </span>
-                  </div>
-
-                  {/* Signature Box */}
-                  <div className="w-full bg-muted/60 border border-border px-2 sm:px-3 py-1 sm:py-2 rounded-xs flex items-center justify-between font-mono text-[6px] min-[400px]:text-[7.5px] sm:text-[11px] text-foreground">
-                    <span className="italic font-sans font-semibold">{resolvedHolderName}</span>
-                    <span className="text-[4px] min-[400px]:text-[5px] sm:text-[7.5px] text-primary uppercase font-bold">CRYPTO SIGNED</span>
-                  </div>
-
-                  {/* SHA-512 Telemetry Hash */}
-                  <p className="font-mono text-[3.5px] min-[400px]:text-[4.5px] sm:text-[7.5px] text-muted-foreground truncate mt-1">
-                    ✦ HASH: {resolvedHashSignature}
-                  </p>
-                </div>
-
-                {/* 3. Three Security Telemetry Pillars */}
-                <div className="px-3 min-[400px]:px-4 sm:px-6">
-                  <div className="grid grid-cols-3 gap-1 sm:gap-2 text-center">
-                    <div className="bg-muted/40 border border-border p-1 sm:p-1.5 rounded-sm">
-                      <span className="block font-mono text-[3.5px] min-[400px]:text-[4.5px] sm:text-[7px] text-muted-foreground uppercase">ENCRYPTION</span>
-                      <span className="block font-mono font-bold text-[5px] min-[400px]:text-[6px] sm:text-[9.5px] text-primary">AES-256</span>
-                    </div>
-                    <div className="bg-muted/40 border border-border p-1 sm:p-1.5 rounded-sm">
-                      <span className="block font-mono text-[3.5px] min-[400px]:text-[4.5px] sm:text-[7px] text-muted-foreground uppercase">PROTOCOL</span>
-                      <span className="block font-mono font-bold text-[5px] min-[400px]:text-[6px] sm:text-[9.5px] text-foreground">FIDO2 / NFC</span>
-                    </div>
-                    <div className="bg-muted/40 border border-border p-1 sm:p-1.5 rounded-sm">
-                      <span className="block font-mono text-[3.5px] min-[400px]:text-[4.5px] sm:text-[7px] text-muted-foreground uppercase">ACCESS</span>
-                      <span className="block font-mono font-bold text-[5px] min-[400px]:text-[6px] sm:text-[9.5px] text-emerald-500">GLOBAL</span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* 4. Bottom Footer */}
-                <div className="px-3 min-[400px]:px-4 sm:px-6 pb-2 sm:pb-3.5 pt-1 border-t border-border flex items-center justify-between text-[4.5px] min-[400px]:text-[5.5px] sm:text-[8.5px] text-muted-foreground font-mono">
-                  <span>QUANTUM VAULT CORE</span>
-                  <span className="font-bold text-primary">AUTH.QUANTUMVAULT.IO</span>
-                </div>
-              </div>
-            ) : isBoardingPass ? (
-              /* -------------------------------------------------------- */
-              /* AIRLINE VIP LOUNGE & PASS PRIVILEGES (BACK FACE)         */
-              /* -------------------------------------------------------- */
-              <div className="relative w-full h-full flex flex-col justify-between text-foreground select-none overflow-hidden rounded-[calc(var(--radius,1.25rem)-2px)]">
-                {/* Vector Card Shell */}
-                <svg
-                  viewBox="0 0 340 440"
-                  preserveAspectRatio="none"
-                  className="absolute inset-0 w-full h-full pointer-events-none z-0 overflow-visible text-border/80"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  {/* Top Half: Card background */}
-                  <path
-                    d="M 16 0 L 324 0 A 16 16 0 0 1 340 16 L 340 216 A 14 14 0 0 0 340 244 L 340 244 L 0 244 L 0 244 A 14 14 0 0 0 0 216 L 0 16 A 16 16 0 0 1 16 0 Z"
-                    className="fill-card transition-colors duration-300"
-                  />
-                  {/* Bottom Half: Primary Blue background */}
-                  <path
-                    d="M 0 244 L 340 244 L 340 424 A 16 16 0 0 1 324 440 L 16 440 A 16 16 0 0 1 0 424 Z"
-                    className="fill-primary transition-colors duration-300"
-                  />
-                  {/* Full Outer Perimeter Stroke */}
-                  <path
-                    d="M 16 0 L 324 0 A 16 16 0 0 1 340 16 L 340 216 A 14 14 0 0 0 340 244 L 340 424 A 16 16 0 0 1 324 440 L 16 440 A 16 16 0 0 1 0 424 L 0 244 A 14 14 0 0 0 0 216 L 0 16 A 16 16 0 0 1 16 0 Z"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.2"
-                    vectorEffect="non-scaling-stroke"
-                  />
-                </svg>
-
-                {/* Card Content */}
-                <div className="relative z-10 w-full h-full flex flex-col justify-between">
-                  {/* Upper Section: Flight Wings & Slogan */}
-                  <div className="p-3 min-[400px]:p-4 sm:p-7 flex flex-col items-center justify-center text-center my-auto">
-                    <FlightWingsLogo className="w-16 min-[400px]:w-20 sm:w-36 text-foreground transition-colors duration-300" />
-                    <h3 className="font-sans font-black text-[8px] min-[400px]:text-[10px] sm:text-[16px] tracking-wider text-foreground uppercase mt-1 sm:mt-2 transition-colors duration-300">
-                      {resolvedAirlineCompany}
-                    </h3>
-                    <p className="font-sans font-semibold text-[5px] min-[400px]:text-[6.5px] sm:text-[10.5px] tracking-wide text-muted-foreground uppercase max-w-[130px] min-[400px]:max-w-[160px] sm:max-w-[260px] mt-1 sm:mt-2 leading-tight transition-colors duration-300">
-                      {resolvedSlogan}
-                    </p>
-                  </div>
-
-                  {/* Dotted Perforation Line */}
-                  <div className="relative w-full flex items-center justify-between px-3 sm:px-4 my-0 select-none z-20">
-                    <div className="w-full border-t-2 border-dotted border-border/80" />
-                  </div>
-
-                  {/* Lower Section: VIP Lounge Perks & Metrics */}
-                  <div className="relative w-full p-2.5 min-[400px]:p-3 sm:p-6 flex flex-col items-center justify-center overflow-hidden">
-                    <AirplaneWatermark className="absolute inset-0 w-full h-full object-cover text-primary-foreground opacity-30" />
-
-                    {/* Black Lounge Banner */}
-                    <div className="relative z-10 w-full bg-zinc-950 dark:bg-black text-white py-1 sm:py-2 px-2 text-center rounded-sm shadow-md">
-                      <span className="font-sans font-bold text-[7px] min-[400px]:text-[8.5px] sm:text-[13px] uppercase tracking-wider">
-                        ✦ SKYCLUB VIP LOUNGE ACCESS ✦
-                      </span>
-                    </div>
-
-                    {/* 3 VIP Badges Grid */}
-                    <div className="relative z-10 grid grid-cols-3 gap-1 sm:gap-2 w-full mt-1.5 sm:mt-3 text-center">
-                      <div className="bg-black/25 backdrop-blur-xs py-0.5 sm:py-1 px-1 rounded-sm border border-primary-foreground/20">
-                        <span className="block font-mono text-[3.5px] min-[400px]:text-[4.5px] sm:text-[7.5px] font-bold text-primary-foreground/75 uppercase">LOUNGE</span>
-                        <span className="block font-sans text-[4.5px] min-[400px]:text-[6px] sm:text-[9.5px] font-black text-primary-foreground">T4 ACCESS</span>
-                      </div>
-                      <div className="bg-black/25 backdrop-blur-xs py-0.5 sm:py-1 px-1 rounded-sm border border-primary-foreground/20">
-                        <span className="block font-mono text-[3.5px] min-[400px]:text-[4.5px] sm:text-[7.5px] font-bold text-primary-foreground/75 uppercase">TIER</span>
-                        <span className="block font-sans text-[4.5px] min-[400px]:text-[6px] sm:text-[9.5px] font-black text-primary-foreground">PLATINUM</span>
-                      </div>
-                      <div className="bg-black/25 backdrop-blur-xs py-0.5 sm:py-1 px-1 rounded-sm border border-primary-foreground/20">
-                        <span className="block font-mono text-[3.5px] min-[400px]:text-[4.5px] sm:text-[7.5px] font-bold text-primary-foreground/75 uppercase">BAGGAGE</span>
-                        <span className="block font-sans text-[4.5px] min-[400px]:text-[6px] sm:text-[9.5px] font-black text-primary-foreground">3 × 32KG</span>
-                      </div>
-                    </div>
-
-                    {/* Website link */}
-                    <span className="relative z-10 font-sans text-[4px] min-[400px]:text-[5px] sm:text-[8px] text-primary-foreground/90 uppercase tracking-widest mt-1.5 sm:mt-2.5 font-semibold">
-                      {resolvedWebsiteUrl} {"//"} 24/7 CONCIERGE
-                    </span>
-                  </div>
-                </div>
-              </div>
-            ) : isTrainTicket ? (
-              /* -------------------------------------------------------- */
-              /* EXACT 1:1 REPLICA OF RIGHT TICKET (BACK FACE)            */
-              /* -------------------------------------------------------- */
-              <div className="relative w-full h-full flex flex-col justify-between text-foreground select-none overflow-hidden rounded-[calc(var(--radius,1.25rem)-2px)]">
-                {/* 100% Vector Card Shell with Inward Curved Notch Borders (All-Time Transparent Cutouts) */}
-                <svg
-                  viewBox="0 0 340 440"
-                  preserveAspectRatio="none"
-                  className="absolute inset-0 w-full h-full pointer-events-none z-0 text-border/80"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  {/* Top Half: Card background */}
-                  <path
-                    d="M 16 0 L 324 0 A 16 16 0 0 1 340 16 L 340 216 A 14 14 0 0 0 340 244 L 340 244 L 0 244 L 0 244 A 14 14 0 0 0 0 216 L 0 16 A 16 16 0 0 1 16 0 Z"
-                    className="fill-card transition-colors duration-300"
-                  />
-                  {/* Bottom Half: Primary Blue background */}
-                  <path
-                    d="M 0 244 L 340 244 L 340 424 A 16 16 0 0 1 324 440 L 16 440 A 16 16 0 0 1 0 424 Z"
-                    className="fill-primary transition-colors duration-300"
-                  />
-                  {/* Full Continuous Outer Perimeter Stroke with Inward Curved Notch Arcs */}
-                  <path
-                    d="M 16 0 L 324 0 A 16 16 0 0 1 340 16 L 340 216 A 14 14 0 0 0 340 244 L 340 424 A 16 16 0 0 1 324 440 L 16 440 A 16 16 0 0 1 0 424 L 0 244 A 14 14 0 0 0 0 216 L 0 16 A 16 16 0 0 1 16 0 Z"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.2"
-                    vectorEffect="non-scaling-stroke"
-                  />
-                </svg>
-
-                {/* Card Content (Layered over the SVG Shell) */}
-                <div className="relative z-10 w-full h-full flex flex-col justify-between overflow-hidden">
-                  {/* Upper White/Card Section: Train Logo & Slogan */}
-                  <div className="p-2 min-[400px]:p-4 sm:p-8 flex flex-col items-center justify-center text-center my-auto">
-                    <HyperboltTrainLogo className="w-12 min-[400px]:w-16 sm:w-36 text-foreground transition-colors duration-300" />
-                    <h3 className="font-sans font-black text-[7px] min-[400px]:text-[10px] sm:text-[16px] tracking-wider text-foreground uppercase mt-0.5 sm:mt-2 transition-colors duration-300">
-                      {resolvedTrainCompany}
-                    </h3>
-                    <p className="font-sans font-semibold text-[4.5px] min-[400px]:text-[6.5px] sm:text-[10.5px] tracking-wide text-muted-foreground uppercase max-w-[110px] min-[400px]:max-w-[150px] sm:max-w-[240px] mt-0.5 sm:mt-2 leading-tight transition-colors duration-300">
-                      {resolvedSlogan}
-                    </p>
-                  </div>
-
-                  {/* Dotted Perforation Line (Extends seamlessly from Left Notch to Right Notch) */}
-                  <div className="relative w-full flex items-center justify-between px-2 sm:px-4 my-0 select-none z-20">
-                    <div className="w-full border-t-2 border-dotted border-border/80" />
-                  </div>
-
-                  {/* Lower Primary Banner Section with Station Name */}
-                  <div className="relative w-full p-2 min-[400px]:p-3 sm:p-6 flex flex-col items-center justify-center overflow-hidden">
-                    <TrainWatermark className="absolute inset-0 w-full h-full object-cover text-primary-foreground opacity-30" />
-
-                    {/* Black Station Box */}
-                    <div className="relative z-10 w-full bg-zinc-950 dark:bg-black text-white py-0.5 min-[400px]:py-1 sm:py-2 px-1.5 sm:px-2 text-center rounded-xs sm:rounded-sm shadow-md">
-                      <span className="font-sans font-bold text-[6px] min-[400px]:text-[8.5px] sm:text-[14px] uppercase tracking-wider">
-                        {resolvedRouteText}
-                      </span>
-                    </div>
-
-                    {/* Website link */}
-                    <span className="relative z-10 font-sans text-[3.5px] min-[400px]:text-[5px] sm:text-[8px] text-primary-foreground/90 uppercase tracking-widest mt-0.5 sm:mt-2 font-semibold">
-                      {resolvedWebsiteUrl}
-                    </span>
-                  </div>
-                </div>
-              </div>
-            ) : (
-              /* -------------------------------------------------------- */
-              /* CLASSIFIED DOSSIER FACE 2 (Editorial Manifesto & Metrics)*/
-              /* -------------------------------------------------------- */
-              <>
-                <div>
-                  <div className="flex items-center justify-between font-mono text-[6px] min-[400px]:text-[7.5px] sm:text-[10.5px] font-semibold tracking-wider">
-                    <div className="flex items-center gap-1 sm:gap-1.5 text-primary">
-                      <span className="w-1 h-1 min-[400px]:w-1.5 min-[400px]:h-1.5 rounded-full bg-primary" />
-                      <span>{bCategory}</span>
-                    </div>
-                    <span className="opacity-60 font-mono text-[5.5px] min-[400px]:text-[7px] sm:text-[10px] tracking-wide">
-                      {bDate}
-                    </span>
-                  </div>
-                  <div className="mt-0.5 min-[400px]:mt-1 sm:mt-3">
-                    <h3
-                      className="text-[10.5px] min-[400px]:text-[13px] sm:text-[21px] font-semibold tracking-tight font-sans leading-tight transition-colors duration-300"
-                      style={{ color: isAdaptive ? "var(--cf-card-text)" : "#1a1917" }}
-                    >
-                      {bTitle}
-                    </h3>
-                    <p
-                      className="text-[6.5px] min-[400px]:text-[8px] sm:text-[12.5px] leading-tight sm:leading-normal mt-0.5 sm:mt-1 transition-colors duration-300"
-                      style={{ color: isAdaptive ? "var(--cf-card-subtext)" : "#57534e" }}
-                    >
-                      {bSubtitle}
-                    </p>
-                  </div>
-                  <div
-                    className="w-full h-px my-0.5 min-[400px]:my-1 sm:my-3 transition-colors duration-300"
-                    style={{ backgroundColor: isAdaptive ? "var(--cf-divider)" : "#e5dfd4" }}
-                  />
-                  <p
-                    className="text-[6px] min-[400px]:text-[7.5px] sm:text-[12.5px] leading-tight sm:leading-relaxed transition-colors duration-300 line-clamp-2 sm:line-clamp-none"
-                    style={{ color: isAdaptive ? "var(--cf-card-subtext)" : "#44403c" }}
-                  >
-                    {bStatement}
-                  </p>
-                  <div className="mt-0.5 min-[400px]:mt-1 sm:mt-3 px-1.5 min-[400px]:px-2 sm:px-3 py-0.5 min-[400px]:py-1 sm:py-2 rounded-lg border-l-2 border-primary bg-primary/[0.04] transition-colors duration-300">
-                    <p
-                      className="italic text-[6px] min-[400px]:text-[7.5px] sm:text-[12px] font-medium leading-tight sm:leading-snug line-clamp-2 sm:line-clamp-none"
-                      style={{ color: isAdaptive ? "var(--cf-card-text)" : "#1c1917" }}
-                    >
-                      &ldquo;{bHighlight}&rdquo;
-                    </p>
-                  </div>
-                  <div className="grid grid-cols-3 gap-0.5 min-[400px]:gap-1 sm:gap-2 mt-0.5 min-[400px]:mt-1 sm:mt-3.5">
-                    <div
-                      className="px-0.5 py-0.5 min-[400px]:px-1 min-[400px]:py-0.5 sm:px-2 sm:py-1.5 rounded-lg border text-center transition-colors duration-300"
-                      style={{
-                        backgroundColor: isAdaptive ? "rgba(255, 255, 255, 0.03)" : "#ece6dc",
-                        borderColor: isAdaptive ? "var(--cf-divider)" : "#e2dbce",
-                      }}
-                    >
-                      <span
-                        className="block font-mono text-[5px] min-[400px]:text-[6px] sm:text-[8.5px] tracking-wider uppercase opacity-60"
-                        style={{ color: isAdaptive ? "var(--cf-card-subtext)" : "#78716c" }}
-                      >
-                        {m1L}
-                      </span>
-                      <span className="block font-mono text-[6px] min-[400px]:text-[7.5px] sm:text-[10.5px] font-bold text-primary mt-0.5">
-                        {m1V}
-                      </span>
-                    </div>
-                    <div
-                      className="px-0.5 py-0.5 min-[400px]:px-1 min-[400px]:py-0.5 sm:px-2 sm:py-1.5 rounded-lg border text-center transition-colors duration-300"
-                      style={{
-                        backgroundColor: isAdaptive ? "rgba(255, 255, 255, 0.03)" : "#ece6dc",
-                        borderColor: isAdaptive ? "var(--cf-divider)" : "#e2dbce",
-                      }}
-                    >
-                      <span
-                        className="block font-mono text-[5px] min-[400px]:text-[6px] sm:text-[8.5px] tracking-wider uppercase opacity-60"
-                        style={{ color: isAdaptive ? "var(--cf-card-subtext)" : "#78716c" }}
-                      >
-                        {m2L}
-                      </span>
-                      <span className="block font-mono text-[6px] min-[400px]:text-[7.5px] sm:text-[10.5px] font-bold text-primary mt-0.5">
-                        {m2V}
-                      </span>
-                    </div>
-                    <div
-                      className="px-0.5 py-0.5 min-[400px]:px-1 min-[400px]:py-0.5 sm:px-2 sm:py-1.5 rounded-lg border text-center transition-colors duration-300"
-                      style={{
-                        backgroundColor: isAdaptive ? "rgba(255, 255, 255, 0.03)" : "#ece6dc",
-                        borderColor: isAdaptive ? "var(--cf-divider)" : "#e2dbce",
-                      }}
-                    >
-                      <span
-                        className="block font-mono text-[5px] min-[400px]:text-[6px] sm:text-[8.5px] tracking-wider uppercase opacity-60"
-                        style={{ color: isAdaptive ? "var(--cf-card-subtext)" : "#78716c" }}
-                      >
-                        {m3L}
-                      </span>
-                      <span className="block font-mono text-[6px] min-[400px]:text-[7.5px] sm:text-[10.5px] font-bold text-emerald-500 mt-0.5">
-                        {m3V}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="pt-0.5 min-[400px]:pt-1 sm:pt-2">
-                  <div
-                    className="w-full h-px mb-0.5 min-[400px]:mb-1 sm:mb-2.5 transition-colors duration-300"
-                    style={{ backgroundColor: isAdaptive ? "var(--cf-divider)" : "#e5dfd4" }}
-                  />
-                  <div className="flex items-center justify-between font-mono text-[5.5px] min-[400px]:text-[6.5px] sm:text-[9.5px] tracking-wider uppercase opacity-75">
-                    <span style={{ color: isAdaptive ? "var(--cf-card-subtext)" : "#78716c" }}>
-                      ✦ {bAuthor}
-                    </span>
-                    <ClassifiedSeal
-                      size={16}
-                      strokeWidth={1.2}
-                      className="w-[11px] h-[11px] min-[400px]:w-[14px] min-[400px]:h-[14px] sm:w-[22px] sm:h-[22px] opacity-80 text-primary"
-                    />
-                  </div>
-                </div>
-              </>
-            )}
-          </div>
-        </div>
-
-        {/* ============================================================== */}
-        {/* LAYER 3: FRONT SLEEVE FLAP (CARD BOX DESIGN)                   */}
-        {/* Custom styled envelope box matching the chosen design aesthetic*/}
-        {/* ============================================================== */}
-        {/* 3A. Flap Background Plate with Thumb Notch Scoop Mask */}
-        <div
-          className="absolute inset-0 pointer-events-none border transition-colors duration-300"
-          style={{
-            zIndex: 20,
-            borderRadius: "var(--radius, 1.25rem)",
-            backgroundColor: "var(--cf-flap)",
-            borderColor: "var(--cf-stroke-flap)",
-            maskImage:
-              "radial-gradient(circle 24px at 100% 50%, transparent 23px, black 24px)",
-            WebkitMaskImage:
-              "radial-gradient(circle 24px at 100% 50%, transparent 23px, black 24px)",
-          }}
-        />
-
-        {/* 3B. Flap Surface Content Layer (UNMASKED -> 100% CRISP VECTOR TYPOGRAPHY, ZERO BLUR) */}
-        <div
-          className="absolute inset-0 pointer-events-none flex flex-col justify-between p-2 min-[400px]:p-3 sm:p-8 select-none"
-          style={{ zIndex: 22 }}
-        >
-          {/* Top Floating Badge */}
-          <div className="flex items-center justify-between">
-            {isConfidentialFolder ? (
-              <div
-                className="px-2.5 py-0.5 sm:py-1 rounded-full font-mono text-[5px] min-[400px]:text-[6.5px] sm:text-[10px] font-bold uppercase tracking-wider backdrop-blur-xs border transition-colors duration-300 shadow-xs flex items-center gap-1.5"
-                style={{
-                  backgroundColor: "rgba(254, 240, 138, 0.95)",
-                  color: "#78350f",
-                  borderColor: "#eab308",
-                }}
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse" />
-                <span>{resolvedDossierNumber}</span>
-              </div>
-            ) : isKeycard ? (
-              <div
-                className="px-2.5 py-0.5 sm:py-1 rounded-full font-mono text-[5px] min-[400px]:text-[6.5px] sm:text-[10px] font-bold uppercase tracking-wider backdrop-blur-xs border transition-colors duration-300 shadow-xs flex items-center gap-1.5"
-                style={{
-                  backgroundColor: "var(--cf-card-bg)",
-                  color: "var(--cf-ink)",
-                  borderColor: "var(--cf-stroke-flap)",
-                }}
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                <span>NFC SMART CARD // SEC-09</span>
-              </div>
-            ) : isBoardingPass ? (
-              <div
-                className="px-2.5 py-0.5 sm:py-1 rounded-full font-sans text-[5px] min-[400px]:text-[6.5px] sm:text-[10px] font-bold uppercase tracking-wider backdrop-blur-xs border transition-colors duration-300 shadow-xs"
-                style={{
-                  backgroundColor: "var(--cf-card-bg)",
-                  color: "var(--cf-ink)",
-                  borderColor: "var(--cf-stroke-flap)",
-                }}
-              >
-                ✦ {resolvedAirlineCompany} {"//"} VIP LOUNGE
-              </div>
-            ) : isTrainTicket ? (
-              <div
-                className="px-2.5 py-0.5 sm:py-1 rounded-full font-sans text-[5px] min-[400px]:text-[6.5px] sm:text-[10px] font-bold uppercase tracking-wider backdrop-blur-xs border transition-colors duration-300 shadow-xs"
-                style={{
-                  backgroundColor: "var(--cf-card-bg)",
-                  color: "var(--cf-ink)",
-                  borderColor: "var(--cf-stroke-flap)",
-                }}
-              >
-                ✦ {trainCompany}
-              </div>
-            ) : (
-              <div />
-            )}
-          </div>
-
-          {/* Center Emblem Seal */}
-          <div className="flex items-center justify-center my-auto py-1 sm:py-2">
-            {centerIcon ? (
-              <div className="w-[80px] h-[80px] min-[400px]:w-[105px] min-[400px]:h-[105px] sm:w-[265px] sm:h-[265px] flex items-center justify-center transition-colors duration-300">
-                {centerIcon}
-              </div>
-            ) : isConfidentialFolder ? (
-              <div className="flex flex-col items-center justify-center my-auto py-2 sm:py-4 w-full">
-                {/* Angled Stamped Badge (No shadow, matching colors in light & dark mode) */}
-                <div className="transform -rotate-6 border-2 sm:border-3 border-rose-600 px-3 sm:px-6 py-1 sm:py-2.5 rounded-sm sm:rounded-md bg-rose-500/10 flex flex-col items-center select-none">
-                  <span className="font-sans font-black text-[12px] min-[400px]:text-[15px] sm:text-[28px] tracking-[0.2em] sm:tracking-[0.25em] text-rose-600 uppercase leading-none">
-                    {resolvedStampBadge}
-                  </span>
-                  <span className="font-mono text-[4.5px] min-[400px]:text-[5.5px] sm:text-[9px] font-bold tracking-[0.3em] text-rose-600/80 uppercase mt-0.5 sm:mt-1">
-                    RESTRICTED EYES ONLY
-                  </span>
-                </div>
-
-                {/* Folder Index Marking Lines (Matching the preview catalog illustration, identical in light & dark mode) */}
-                <div className="w-full max-w-[120px] min-[400px]:max-w-[150px] sm:max-w-[280px] mt-3 sm:mt-6 space-y-1 sm:space-y-2">
-                  <div className="h-1 sm:h-2 w-3/4 rounded-full bg-amber-900/25" />
-                  <div className="h-1 sm:h-2 w-1/2 rounded-full bg-amber-900/25" />
-                </div>
-              </div>
-            ) : isKeycard ? (
-              <CyberNexusSeal
-                size={265}
-                className="w-[80px] h-[80px] min-[400px]:w-[105px] min-[400px]:h-[105px] sm:w-[265px] sm:h-[265px] transition-colors duration-300 drop-shadow-xs"
-                style={{ color: "var(--cf-spiro)" }}
-              />
-            ) : isBoardingPass ? (
-              <AviationRadarSeal
-                size={265}
-                className="w-[80px] h-[80px] min-[400px]:w-[105px] min-[400px]:h-[105px] sm:w-[265px] sm:h-[265px] transition-colors duration-300 drop-shadow-xs"
-                style={{ color: "var(--cf-spiro)" }}
-              />
-            ) : isTrainTicket ? (
-              <HyperboltSleeveSeal
-                size={265}
-                className="w-[80px] h-[80px] min-[400px]:w-[105px] min-[400px]:h-[105px] sm:w-[265px] sm:h-[265px] transition-colors duration-300 drop-shadow-xs"
-                style={{ color: "var(--cf-spiro)" }}
-              />
-            ) : (
-              <ClassifiedSeal
-                size={265}
-                strokeWidth={1.3}
-                className="w-[80px] h-[80px] min-[400px]:w-[105px] min-[400px]:h-[105px] sm:w-[265px] sm:h-[265px] transition-colors duration-300"
-                style={{ color: "var(--cf-spiro)" }}
-              />
-            )}
-          </div>
-
-          {/* Bottom Title & Subtitle with Crystal Clear High Contrast Vector Typography */}
-          <div className="text-left w-full pr-1 sm:pr-4 overflow-hidden">
-            <h2
-              className={cn(
-                "text-[11px] min-[400px]:text-[13.5px] sm:text-[23px] font-bold tracking-tight leading-tight transition-colors duration-300 whitespace-nowrap truncate",
-                !isConfidentialFolder && "drop-shadow-xs"
-              )}
-              style={{ color: "var(--cf-ink)" }}
-            >
-              {resolvedSleeveTitle}
-            </h2>
-            <p
-              className="text-[6px] min-[400px]:text-[7.5px] sm:text-[13.5px] font-medium leading-tight mt-0.5 sm:mt-1 transition-colors duration-300 whitespace-nowrap truncate"
-              style={{ color: "var(--cf-ink-muted)" }}
-            >
-              {resolvedSleeveSubtitle}
-            </p>
-          </div>
-        </div>
-      </div>
+    <div className="min-w-0 pr-[2em] [grid-row:3]">
+      <h2 className="truncate text-[1.5em] font-semibold leading-tight tracking-tight text-[var(--se-ink)]">
+        {children}
+      </h2>
+      {subtitle ? (
+        <p className="mt-[0.3em] line-clamp-2 text-[0.84em] leading-snug text-[var(--se-ink-muted)]">
+          {subtitle}
+        </p>
+      ) : null}
     </div>
   );
 }
 
-// Aliases for modern naming
-export const SecureEnvelope = ConfidentialFolder;
-export type SecureEnvelopeProps = ConfidentialFolderProps;
-export type SecureEnvelopeInteractionMode = ConfidentialFolderInteractionMode;
-export type SecureEnvelopeCardDesign = ConfidentialFolderCardDesign;
+// ============================================================================
+// CARD: the moving container and its two faces
+// ============================================================================
+export function EnvelopeCard({
+  className,
+  children,
+}: {
+  className?: string;
+  children: React.ReactNode;
+}) {
+  const { stage, hovered, reduceMotion, cardVariant } = useEnvelope();
+  const spec = STAGES[stage];
+  const restX =
+    stage === "inside"
+      ? `calc(${CARD_REST} + ${hovered ? "var(--se-hover)" : "var(--se-peek)"})`
+      : stage === "in-under"
+        ? `calc(${CARD_REST} + var(--se-peek))`
+        : null;
+  const x = spec.out ? "calc(109.5% + 12px)" : (restX ?? "0px");
+  const tilt = spec.top ? "-2deg" : "0deg";
+  const zIndex = stage === "inside" || stage === "out-under" || stage === "in-under" ? 10 : 30;
+
+  return (
+    <div
+      className={cn("absolute", className, cardVariant === "ivory" && IVORY)}
+      style={{
+        left: "8%",
+        top: "4%",
+        width: "84%",
+        height: "92%",
+        zIndex,
+        transform: `translate3d(${x}, 0, 0) rotate(${tilt}) rotateY(${spec.flip ? 180 : 0}deg)`,
+        transition: `transform ${reduceMotion ? 0 : spec.ms}ms ${spec.ease}`,
+        transformStyle: "preserve-3d",
+      }}
+    >
+      {children}
+    </div>
+  );
+}
+
+function Face({
+  back,
+  tone = "paper",
+  className,
+  children,
+}: {
+  back?: boolean;
+  tone?: EnvelopeTone;
+  className?: string;
+  children: React.ReactNode;
+}) {
+  const { open } = useEnvelope();
+  const t = FACE_TONES[tone];
+  return (
+    <div
+      className={cn(
+        "absolute inset-0 flex flex-col overflow-hidden rounded-[1.25rem] p-[1.4em] dark:ring-1 dark:ring-white/[0.07] [backface-visibility:hidden] transition-shadow duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+        open ? SHADOW.raised : SHADOW.surface,
+        back && "[transform:rotateY(180deg)]",
+        t.className,
+        className,
+      )}
+      style={{ WebkitBackfaceVisibility: "hidden", ...t.style }}
+    >
+      {children}
+    </div>
+  );
+}
+
+export interface EnvelopeFaceProps {
+  /** `paper` follows the theme, `fill` takes the envelope's fill colour, `dark` is the smart-card black. */
+  tone?: EnvelopeTone;
+  className?: string;
+  children: React.ReactNode;
+}
+
+export function EnvelopeFront(props: EnvelopeFaceProps) {
+  return <Face {...props} />;
+}
+
+export function EnvelopeBack(props: EnvelopeFaceProps) {
+  return <Face back {...props} />;
+}
+
+// ============================================================================
+// CONTENT PARTS: use inside EnvelopeFront / EnvelopeBack
+// ============================================================================
+const BAR_WIDTHS = [2, 1, 3, 1, 2, 4, 1, 2, 3, 1, 4, 2, 1, 3, 2, 1, 4, 2, 3, 1, 2, 4, 1, 3, 2, 1, 2, 3];
+
+/** Bars in the current text colour, with an optional code line under them. */
+export function EnvelopeBarcode({ code, className }: { code?: string; className?: string }) {
+  return (
+    <div className={cn("flex flex-col gap-[0.5em]", className)}>
+      <div aria-hidden className="flex h-[1.6em] w-full items-stretch">
+        {BAR_WIDTHS.map((w, i) => (
+          <span key={i} className={i % 2 === 0 ? "bg-current" : ""} style={{ flex: w }} />
+        ))}
+      </div>
+      {code ? (
+        <span className="font-mono text-[0.7em] tracking-[0.2em] opacity-70">{code}</span>
+      ) : null}
+    </div>
+  );
+}
+
+/** A small uppercase caption. */
+export function EnvelopeLabel({
+  children,
+  className,
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <span
+      className={cn(
+        "block whitespace-nowrap text-[0.7em] font-medium uppercase tracking-[0.14em] opacity-60",
+        className,
+      )}
+    >
+      {children}
+    </span>
+  );
+}
+
+/** One label over one value. Give it a background through `className`. */
+export function EnvelopeStat({
+  label,
+  value,
+  className,
+}: {
+  label: string;
+  value: string;
+  className?: string;
+}) {
+  return (
+    <div className={cn("rounded-[0.9em] px-[0.8em] py-[0.6em]", className)}>
+      <EnvelopeLabel>{label}</EnvelopeLabel>
+      <span className="mt-[0.15em] block truncate text-[0.88em] font-semibold">{value}</span>
+    </div>
+  );
+}
+
+/** Label and value rows in one well. Reads better than three cramped tiles. */
+export function EnvelopeStatList({
+  items,
+  className,
+}: {
+  items: EnvelopeMetric[];
+  className?: string;
+}) {
+  return (
+    <dl className={cn("rounded-[1em] px-[1em] py-[0.4em]", className)}>
+      {items.map((m) => (
+        <div key={m.label} className="flex items-center justify-between gap-[1em] py-[0.3em]">
+          <dt className="text-[0.7em] font-medium uppercase tracking-[0.12em] opacity-60">{m.label}</dt>
+          <dd className="truncate text-[0.88em] font-semibold">{m.value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+/** A rubber stamp, tilted. Meant for the sleeve emblem. */
+export function EnvelopeStamp({
+  children,
+  note,
+}: {
+  children: React.ReactNode;
+  note?: React.ReactNode;
+}) {
+  return (
+    <div className="-rotate-6 rounded-[0.5em] bg-rose-500/10 px-[1.2em] py-[0.7em] text-center text-rose-600 ring-2 ring-inset ring-rose-600/70 dark:text-rose-400 dark:ring-rose-400/70">
+      <span className="block text-[1.7em] font-black uppercase leading-none tracking-[0.2em]">
+        {children}
+      </span>
+      {note ? (
+        <span className="mt-[0.5em] block text-[0.68em] font-bold uppercase tracking-[0.3em] opacity-80">
+          {note}
+        </span>
+      ) : null}
+    </div>
+  );
+}
+
+/** The accent header across the top of a ticket face. Bleeds over the face padding, so put it first. */
+export function EnvelopeBand({
+  icon,
+  children,
+  aside,
+}: {
+  icon?: React.ReactNode;
+  children: React.ReactNode;
+  aside?: string;
+}) {
+  return (
+    <div className="-mx-[1.4em] -mt-[1.4em] mb-[0.9em] flex items-center justify-between gap-[0.8em] bg-[var(--se-accent)] px-[1.4em] py-[0.95em] text-[var(--se-accent-fg)]">
+      <span className="flex min-w-0 items-center gap-[0.7em] text-[0.74em] font-semibold uppercase tracking-[0.14em]">
+        {icon}
+        <span className="truncate">{children}</span>
+      </span>
+      {aside ? (
+        <span className="shrink-0 rounded-full bg-white/20 px-[0.8em] py-[0.3em] text-[0.66em] font-semibold uppercase tracking-[0.1em]">
+          {aside}
+        </span>
+      ) : null}
+    </div>
+  );
+}
+
+const PERFORATION =
+  "h-px bg-[repeating-linear-gradient(90deg,currentColor_0_0.45em,transparent_0.45em_0.9em)] opacity-25";
+
+/** A tear line with a notch cut out of each edge. */
+export function EnvelopePerforation() {
+  return (
+    <div className="relative -mx-[1.4em] my-[0.7em]">
+      <div className={PERFORATION} />
+      <span className="absolute left-0 top-1/2 size-[1.2em] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--se-flap)]" />
+      <span className="absolute right-0 top-1/2 size-[1.2em] translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--se-flap)]" />
+    </div>
+  );
+}
+
+export function EnvelopeLiveDot({ className }: { className?: string }) {
+  return (
+    <span className={cn("relative flex size-[0.7em] shrink-0", className)}>
+      <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500/30 motion-reduce:animate-none" />
+      <span className="relative size-full rounded-full bg-emerald-500" />
+    </span>
+  );
+}
+
+function splitRoute(text: string): [string, string] {
+  const [from, ...rest] = text.split(/\s*(?:➔|→|->)\s*|\s+[-–—>]\s+/);
+  return [from ?? text, rest.join(" ") || ""];
+}
+
+// ============================================================================
+// READY-MADE DESIGNS: built only from the parts above
+// ============================================================================
+type Fields<D> = { [K in keyof D]?: string };
+
+type PresetProps<D> = Fields<D> &
+  Omit<EnvelopeProps, "children"> & {
+    /** Rows of label and value on the card back. */
+    metrics?: EnvelopeMetric[];
+    /** Replaces the emblem on the sleeve. */
+    centerIcon?: React.ReactNode;
+    cardClassName?: string;
+  };
+
+/** Fills every field of a design from its props or its sample copy; the rest goes on to <Envelope>. */
+function splitFields<D extends Record<string, string>, P extends object>(
+  defaults: D,
+  props: P,
+): [{ [K in keyof D]: string }, Omit<P, keyof D>] {
+  const fields: Record<string, string> = {};
+  const rest: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(props)) if (!(k in defaults)) rest[k] = v;
+  for (const key of Object.keys(defaults)) {
+    const v = (props as Record<string, unknown>)[key];
+    fields[key] = typeof v === "string" && v !== "" ? v : defaults[key];
+  }
+  return [fields as { [K in keyof D]: string }, rest as Omit<P, keyof D>];
+}
+
+/** Folder defaults: a manila-yellow sleeve and a pink card. */
+const FOLDER_ACCENT = "oklch(0.8 0.14 85)";
+const FOLDER_FILL = "oklch(0.63 0.24 12)";
+
+export type VoucherEnvelopeProps = PresetProps<(typeof DEFAULTS)["classified"]>;
+
+export function VoucherEnvelope({
+  metrics = DEFAULT_METRICS.classified,
+  centerIcon,
+  cardClassName,
+  ...props
+}: VoucherEnvelopeProps) {
+  const [f, envelope] = splitFields(DEFAULTS.classified, props);
+  return (
+    <Envelope label={f.sleeveTitle} {...envelope}>
+      <EnvelopeSleeve>
+        <EnvelopeEmblem>{centerIcon ?? <ClassifiedSeal className={SEAL} />}</EnvelopeEmblem>
+        <EnvelopeTitle subtitle={f.sleeveSubtitle}>{f.sleeveTitle}</EnvelopeTitle>
+      </EnvelopeSleeve>
+      <EnvelopeCard className={cardClassName}>
+        <EnvelopeFront>
+          <ClassifiedSeal
+            size={200}
+            strokeWidth={1.2}
+            className="absolute -bottom-[3em] -right-[3em] size-[16em] text-[var(--se-accent)] opacity-[0.08]"
+          />
+          <div className="relative flex h-full flex-col">
+            <div className="flex items-center justify-between gap-[0.8em]">
+              <span
+                className={cn(
+                  WELL,
+                  "inline-flex items-center gap-[0.5em] rounded-full px-[0.9em] py-[0.45em] text-[0.72em] font-medium uppercase tracking-[0.1em]",
+                )}
+              >
+                <span className="size-[0.55em] rounded-full bg-[var(--se-accent)]" />
+                {f.frontBadge}
+              </span>
+              <span className="truncate font-mono text-[0.68em] tracking-wider text-muted-foreground">
+                {f.frontSerial}
+              </span>
+            </div>
+            <div className="my-auto">
+              <h3 className="text-balance text-[2.15em] font-semibold leading-[1.05] tracking-tight">
+                {f.frontTitle}
+              </h3>
+              <p className="mt-[0.7em] max-w-[17em] text-[0.9em] leading-snug text-muted-foreground">
+                {f.frontSubtitle}
+              </p>
+            </div>
+            <div className="space-y-[1.1em]">
+              <span className="inline-flex items-center gap-[0.5em] rounded-full bg-[color-mix(in_oklab,var(--se-accent)_12%,transparent)] px-[0.9em] py-[0.45em] text-[0.72em] font-semibold uppercase tracking-[0.1em] text-[var(--se-ink)]">
+                <ShieldCheckIcon className="size-[1.2em]" />
+                {f.frontStamp} {f.stampSuffix}
+              </span>
+              <EnvelopeBarcode code={f.barcodeText} className="text-foreground" />
+              <div className="flex items-center gap-[0.7em] text-[0.72em] font-medium uppercase tracking-[0.12em] text-muted-foreground">
+                <EnvelopeLiveDot />
+                {f.clearanceLevel}
+              </div>
+            </div>
+          </div>
+        </EnvelopeFront>
+        <EnvelopeBack>
+          <div className="flex h-full flex-col gap-[0.9em]">
+            <span
+              className={cn(
+                WELL,
+                "w-fit whitespace-nowrap rounded-full px-[0.9em] py-[0.45em] text-[0.72em] font-medium uppercase tracking-[0.1em]",
+              )}
+            >
+              {f.cardCategory}
+            </span>
+            <div>
+              <span className="block font-mono text-[0.68em] tracking-wider text-muted-foreground">
+                {f.cardDate}
+              </span>
+              <h3 className="mt-[0.3em] text-balance text-[1.6em] font-semibold leading-tight tracking-tight">
+                {f.cardTitle}
+              </h3>
+            </div>
+            <p className="line-clamp-2 shrink-0 text-[0.82em] leading-relaxed text-muted-foreground">
+              {f.statement}
+            </p>
+            <div className={cn(WELL, "rounded-[1.1em] p-[1em]")}>
+              <p className="text-[0.92em] font-medium leading-snug">&ldquo;{f.highlightQuote}&rdquo;</p>
+              <EnvelopeLabel className="mt-[0.6em] flex items-center gap-[0.5em]">
+                <ShieldCheckIcon className="size-[1.2em] text-[var(--se-accent)]" />
+                {f.authorText}
+              </EnvelopeLabel>
+            </div>
+            <EnvelopeStatList items={metrics} className={cn(WELL, "mt-auto")} />
+          </div>
+        </EnvelopeBack>
+      </EnvelopeCard>
+    </Envelope>
+  );
+}
+
+export type FolderEnvelopeProps = PresetProps<(typeof DEFAULTS)["confidential-folder"]>;
+
+export function FolderEnvelope({
+  metrics = DEFAULT_METRICS["confidential-folder"],
+  centerIcon,
+  cardClassName,
+  color,
+  ...props
+}: FolderEnvelopeProps) {
+  const [f, envelope] = splitFields(DEFAULTS["confidential-folder"], props);
+  // Manila folder with a pink card, unless the caller picks one colour for both.
+  const picked = isDefaultAccent(color) ? undefined : color;
+  return (
+    <Envelope
+      label={f.sleeveTitle}
+      color={picked ?? FOLDER_ACCENT}
+      fill={picked ? undefined : FOLDER_FILL}
+      sleeveTint={{ flap: 34, plate: 52 }}
+      {...envelope}
+    >
+      <EnvelopeSleeve tab="Dossier">
+        <EnvelopeBadge>{f.dossierNumber}</EnvelopeBadge>
+        <EnvelopeEmblem>
+          {centerIcon ?? (
+            <div className="flex w-full flex-col items-center gap-[1em]">
+              <EnvelopeStamp note="Restricted eyes only">{f.stampBadge}</EnvelopeStamp>
+              <div className="w-[8em] space-y-[0.5em]" aria-hidden>
+                <div className="h-[0.5em] w-3/4 rounded-full bg-[var(--se-ink)] opacity-15" />
+                <div className="h-[0.5em] w-1/2 rounded-full bg-[var(--se-ink)] opacity-15" />
+              </div>
+            </div>
+          )}
+        </EnvelopeEmblem>
+        <EnvelopeTitle subtitle={f.sleeveSubtitle}>{f.sleeveTitle}</EnvelopeTitle>
+      </EnvelopeSleeve>
+      <EnvelopeCard className={cardClassName}>
+        <EnvelopeFront tone="fill">
+          <ClassifiedSeal
+            size={200}
+            strokeWidth={1.2}
+            className="absolute -bottom-[2em] -right-[2em] size-[15em] text-white opacity-[0.1]"
+          />
+          <div className="relative flex h-full flex-col">
+            <div className="flex items-center justify-between gap-[0.8em]">
+              <span className="flex min-w-0 items-center gap-[0.6em] font-mono text-[0.72em] font-semibold uppercase tracking-[0.16em]">
+                <span className="size-[0.6em] shrink-0 animate-pulse rounded-full bg-white motion-reduce:animate-none" />
+                <span className="truncate">{f.idNumber}</span>
+              </span>
+              <span className="shrink-0 rounded-full bg-white/20 px-[0.9em] py-[0.4em] text-[0.68em] font-semibold uppercase tracking-[0.14em]">
+                Top secret
+              </span>
+            </div>
+            <div className="my-auto">
+              <EnvelopeLabel className="opacity-75">Special initiative // codename</EnvelopeLabel>
+              <p className="mt-[0.6em] max-w-[16em] text-[0.9em] leading-snug text-white/90">
+                {f.cardSubtitle}
+              </p>
+            </div>
+            <div className="text-right">
+              <EnvelopeLabel className="opacity-75">{f.subTagline}</EnvelopeLabel>
+              <h3 className="mt-[0.5em] whitespace-pre-line text-[2.9em] font-bold uppercase leading-[0.9] tracking-tight">
+                {f.tagline}
+              </h3>
+            </div>
+          </div>
+        </EnvelopeFront>
+        <EnvelopeBack tone="fill">
+          <ClassifiedSeal
+            size={200}
+            className="absolute -right-[3em] -top-[3em] size-[14em] text-white opacity-[0.1]"
+          />
+          <div className="relative flex h-full flex-col gap-[1em]">
+            <span className="flex items-center gap-[0.6em] font-mono text-[0.72em] font-semibold uppercase tracking-[0.16em]">
+              <span className="size-[0.6em] animate-ping rounded-full bg-white/60 motion-reduce:animate-none" />
+              {f.dossierNumber}
+            </span>
+            <div>
+              <EnvelopeLabel className="opacity-75">Executive memorandum</EnvelopeLabel>
+              <h3 className="mt-[0.4em] text-[1.6em] font-bold uppercase leading-tight tracking-tight">
+                {f.cardTitle}
+              </h3>
+            </div>
+            <p className="line-clamp-3 text-[0.85em] leading-relaxed text-white/85">{f.statement}</p>
+            <EnvelopeStatList items={metrics} className="mt-auto bg-black/20" />
+            <EnvelopeBarcode code={f.barcodeText} className="text-white/90" />
+          </div>
+        </EnvelopeBack>
+      </EnvelopeCard>
+    </Envelope>
+  );
+}
+
+export type SmartCardEnvelopeProps = PresetProps<(typeof DEFAULTS)["smart-card"]>;
+
+export function SmartCardEnvelope({
+  metrics = DEFAULT_METRICS["smart-card"],
+  centerIcon,
+  cardClassName,
+  ...props
+}: SmartCardEnvelopeProps) {
+  const [f, envelope] = splitFields(DEFAULTS["smart-card"], props);
+  return (
+    <Envelope label={f.sleeveTitle} {...envelope}>
+      <EnvelopeSleeve>
+        <EnvelopeBadge>NFC smart card // SEC-09</EnvelopeBadge>
+        <EnvelopeEmblem>{centerIcon ?? <CyberNexusSeal className={SEAL} />}</EnvelopeEmblem>
+        <EnvelopeTitle subtitle={f.sleeveSubtitle}>{f.sleeveTitle}</EnvelopeTitle>
+      </EnvelopeSleeve>
+      <EnvelopeCard className={cardClassName}>
+        <EnvelopeFront tone="dark">
+          <CyberCircuitWatermark className="absolute inset-0 h-full w-full object-cover text-white opacity-[0.08]" />
+          <div className="relative flex h-full flex-col">
+            <div className="flex items-center justify-between gap-[0.8em]">
+              <span className="flex items-center gap-[0.6em] text-[0.72em] font-semibold uppercase tracking-[0.16em]">
+                <NfcContactlessGlyph className="size-[1.8em] shrink-0 text-white/80" />
+                <span className="whitespace-nowrap">NFC ID</span>
+              </span>
+              <span className="flex min-w-0 items-center gap-[0.6em] rounded-full bg-white/10 px-[0.9em] py-[0.4em] text-[0.66em] font-semibold uppercase tracking-[0.1em]">
+                <EnvelopeLiveDot />
+                <span className="truncate">{f.authLevel}</span>
+              </span>
+            </div>
+            <div className="my-auto flex items-center justify-between gap-[1em]">
+              <SmartChipGlyph className="h-[3.2em] w-[4.2em] shrink-0" />
+              <div className="min-w-0 text-right">
+                <EnvelopeLabel className="opacity-60">Sec protocol</EnvelopeLabel>
+                <span className="block truncate font-mono text-[0.85em] font-semibold tracking-wider">
+                  {f.accessId}
+                </span>
+              </div>
+            </div>
+            <div>
+              <EnvelopeLabel>Authorized identity</EnvelopeLabel>
+              <h3 className="mt-[0.3em] text-[1.5em] font-semibold leading-tight tracking-tight">
+                {f.holderName}
+              </h3>
+              <p className="mt-[0.3em] text-[0.74em] font-medium uppercase tracking-[0.08em] text-[color-mix(in_oklab,var(--se-accent)_45%,white)]">
+                {f.roleTitle} · {f.department}
+              </p>
+            </div>
+            <div className="mt-[1.1em] grid grid-cols-2 gap-[0.6em]">
+              <EnvelopeStat label="Chip" value={f.chipSerial} className="bg-white/10" />
+              <EnvelopeStat label="Valid thru" value={f.expiryDate} className="bg-white/10" />
+            </div>
+          </div>
+        </EnvelopeFront>
+        <EnvelopeBack tone="dark">
+          <div className="flex h-full flex-col gap-[1em]">
+            <div className="-mx-[1.4em] -mt-[0.2em] h-[3em] bg-black" aria-hidden />
+            <div className="rounded-[0.6em] bg-white/90 px-[0.9em] py-[0.7em] text-neutral-800">
+              <span className="block truncate text-[0.95em] font-medium italic">{f.holderName}</span>
+              <span className="mt-[0.2em] block text-[0.62em] font-bold uppercase tracking-[0.14em] text-neutral-500">
+                Crypto signed
+              </span>
+            </div>
+            <div className="space-y-[0.4em] font-mono text-[0.68em] text-white/75">
+              <p>
+                SEC KEY: <span className="font-semibold text-white">{f.securityKey}</span>
+              </p>
+              <p className="break-all leading-relaxed">HASH: {f.hashSignature}</p>
+            </div>
+            <EnvelopeStatList className="mt-auto bg-white/10" items={metrics} />
+            <div className="flex items-center justify-between text-[0.7em] font-semibold uppercase tracking-[0.16em] text-white/70">
+              <span>Quantum vault core</span>
+              <FingerprintIcon className="size-[1.6em]" />
+            </div>
+          </div>
+        </EnvelopeBack>
+      </EnvelopeCard>
+    </Envelope>
+  );
+}
+
+export type TrainTicketEnvelopeProps = PresetProps<(typeof DEFAULTS)["train-ticket"]>;
+
+export function TrainTicketEnvelope({
+  metrics = DEFAULT_METRICS["train-ticket"],
+  centerIcon,
+  cardClassName,
+  ...props
+}: TrainTicketEnvelopeProps) {
+  const [f, envelope] = splitFields(DEFAULTS["train-ticket"], props);
+  const [from, to] = splitRoute(f.routeText);
+  return (
+    <Envelope label={f.sleeveTitle} sleeveTint={{ flap: 10, plate: 18 }} {...envelope}>
+      <EnvelopeSleeve>
+        <EnvelopeBadge>{f.trainCompany}</EnvelopeBadge>
+        <EnvelopeEmblem>{centerIcon ?? <HyperboltSleeveSeal className={SEAL} />}</EnvelopeEmblem>
+        <EnvelopeTitle subtitle={f.sleeveSubtitle}>{f.sleeveTitle}</EnvelopeTitle>
+      </EnvelopeSleeve>
+      <EnvelopeCard className={cardClassName}>
+        <EnvelopeFront>
+          <EnvelopeBand icon={<TrainFrontIcon className="size-[1.6em]" />}>{f.ticketTitle}</EnvelopeBand>
+          <div className="flex min-h-0 flex-1 flex-col">
+            <div>
+              <EnvelopeLabel>Passenger</EnvelopeLabel>
+              <h3 className="mt-[0.2em] truncate text-[1.25em] font-semibold tracking-tight">
+                {f.passengerName}
+              </h3>
+            </div>
+            <div className={cn(WELL, "mt-[0.8em] rounded-[1em] px-[1em] py-[0.65em]")}>
+              <span className="block truncate text-[1em] font-semibold">{from}</span>
+              {to ? (
+                <span className="mt-[0.2em] flex items-center gap-[0.5em] text-[1em] font-semibold">
+                  <ArrowRightIcon className="size-[1.1em] rotate-90 text-[var(--se-accent)]" />
+                  <span className="truncate">{to}</span>
+                </span>
+              ) : null}
+            </div>
+            <div className="mt-[0.6em] grid grid-cols-2 gap-[0.5em]">
+              <EnvelopeStat label="Date" value={f.date} className={WELL} />
+              <EnvelopeStat label="Departs" value={f.departureTime} className={WELL} />
+              <EnvelopeStat label="Seat" value={f.seatNumber} className={WELL} />
+              <EnvelopeStat label="Train" value={f.trainNumber} className={WELL} />
+            </div>
+            <EnvelopePerforation />
+            <EnvelopeBarcode code={f.barcodeNumber} className="mt-auto text-foreground" />
+          </div>
+        </EnvelopeFront>
+        <EnvelopeBack tone="fill">
+          <HyperboltSleeveSeal
+            size={200}
+            className="absolute -bottom-[3em] -right-[3em] size-[16em] text-white opacity-[0.1]"
+          />
+          <div className="relative flex h-full flex-col gap-[1em]">
+            <span className="flex items-center gap-[0.7em] text-[0.74em] font-semibold uppercase tracking-[0.14em]">
+              <TrainFrontIcon className="size-[1.6em]" />
+              {f.trainCompany}
+            </span>
+            <h3 className="text-balance text-[1.6em] font-semibold leading-tight tracking-tight">
+              {f.slogan}
+            </h3>
+            <div className="mt-auto space-y-[0.9em]">
+              {metrics.length ? <EnvelopeStatList items={metrics} className="bg-black/20" /> : null}
+              <div className="rounded-[1em] bg-black/20 px-[1em] py-[0.8em]">
+                <EnvelopeLabel className="opacity-70">Route</EnvelopeLabel>
+                <span className="mt-[0.2em] block text-[0.95em] font-semibold">
+                  {from}
+                  {to ? ` → ${to}` : ""}
+                </span>
+              </div>
+              <EnvelopeBarcode code={f.websiteUrl} className="text-white/90" />
+            </div>
+          </div>
+        </EnvelopeBack>
+      </EnvelopeCard>
+    </Envelope>
+  );
+}
+
+export type BoardingPassEnvelopeProps = PresetProps<(typeof DEFAULTS)["boarding-pass"]>;
+
+export function BoardingPassEnvelope({
+  metrics = DEFAULT_METRICS["boarding-pass"],
+  centerIcon,
+  cardClassName,
+  ...props
+}: BoardingPassEnvelopeProps) {
+  const [f, envelope] = splitFields(DEFAULTS["boarding-pass"], props);
+  const [fromRaw, toRaw] = splitRoute(f.flightRoute);
+  const from = f.origin || fromRaw;
+  const to = f.destination || toRaw;
+  return (
+    <Envelope label={f.sleeveTitle} sleeveTint={{ flap: 10, plate: 18 }} {...envelope}>
+      <EnvelopeSleeve>
+        <EnvelopeBadge>{`${f.airlineCompany} // VIP lounge`}</EnvelopeBadge>
+        <EnvelopeEmblem>{centerIcon ?? <AviationRadarSeal className={SEAL} />}</EnvelopeEmblem>
+        <EnvelopeTitle subtitle={f.sleeveSubtitle}>{f.sleeveTitle}</EnvelopeTitle>
+      </EnvelopeSleeve>
+      <EnvelopeCard className={cardClassName}>
+        <EnvelopeFront>
+          <EnvelopeBand icon={<PlaneIcon className="size-[1.6em]" />}>{f.airlineCompany}</EnvelopeBand>
+          <div className="flex min-h-0 flex-1 flex-col">
+            <div>
+              <div className="flex items-center justify-between gap-[0.8em]">
+                <EnvelopeLabel>Passenger</EnvelopeLabel>
+                <EnvelopeLabel className="truncate text-[var(--se-accent)] opacity-100">
+                  {f.cabinClass}
+                </EnvelopeLabel>
+              </div>
+              <h3 className="mt-[0.2em] truncate text-[1.25em] font-semibold tracking-tight">
+                {f.passengerName}
+              </h3>
+            </div>
+            <div className="mt-[0.9em] flex items-center justify-between gap-[0.6em]">
+              <span className="text-[2.4em] font-semibold leading-none tracking-tight">{from}</span>
+              <span aria-hidden className="relative flex h-px flex-1 items-center bg-border">
+                <PlaneIcon className="absolute left-1/2 size-[1.5em] -translate-x-1/2 bg-card px-[0.1em] text-[var(--se-accent)]" />
+              </span>
+              <span className="text-[2.4em] font-semibold leading-none tracking-tight">{to}</span>
+            </div>
+            <div className="mt-[0.8em] grid grid-cols-2 gap-[0.5em]">
+              <EnvelopeStat label="Flight" value={f.flightNumber} className={WELL} />
+              <EnvelopeStat label="Gate" value={f.gate} className={WELL} />
+              <EnvelopeStat label="Boarding" value={f.boardingTime} className={WELL} />
+              <EnvelopeStat label="Seat" value={f.seatNumber} className={WELL} />
+            </div>
+            <EnvelopePerforation />
+            <EnvelopeBarcode
+              code={f.eticketNumber || f.barcodeNumber}
+              className="mt-auto text-foreground"
+            />
+          </div>
+        </EnvelopeFront>
+        <EnvelopeBack tone="fill">
+          <AviationRadarSeal
+            size={200}
+            className="absolute -right-[3em] -top-[3em] size-[15em] text-white opacity-[0.1]"
+          />
+          <div className="relative flex h-full flex-col gap-[1em]">
+            <span className="flex items-center gap-[0.7em] text-[0.74em] font-semibold uppercase tracking-[0.14em]">
+              <PlaneIcon className="size-[1.6em]" />
+              {f.airlineCompany}
+            </span>
+            <h3 className="text-balance text-[1.6em] font-semibold leading-tight tracking-tight">
+              {f.slogan}
+            </h3>
+            <EnvelopeStatList className="mt-auto bg-black/20" items={metrics} />
+            <span className="flex items-center gap-[0.6em] text-[0.7em] font-semibold uppercase tracking-[0.14em] text-white/80">
+              <WifiIcon className="size-[1.5em]" />
+              {f.websiteUrl}
+            </span>
+          </div>
+        </EnvelopeBack>
+      </EnvelopeCard>
+    </Envelope>
+  );
+}
+
+// ============================================================================
+// LEGACY: SecureEnvelope(cardDesign, data), kept for one release
+// ============================================================================
+export type SecureEnvelopeCardDesign =
+  | Design
+  /** @deprecated Old names, kept for one release. Use the canonical design. */
+  | "slide-out-sleeve"
+  | "stay-hungry"
+  | "keycard"
+  | "cyber-card"
+  | "vip-card"
+  | "black-card";
+
+export interface CouponCardData {
+  // Sleeve
+  sleeveTitle?: string;
+  sleeveSubtitle?: string;
+  // Confidential folder
+  idNumber?: string;
+  tagline?: string;
+  subTagline?: string;
+  stampBadge?: string;
+  dossierNumber?: string;
+  // Smart card
+  holderName?: string;
+  roleTitle?: string;
+  department?: string;
+  authLevel?: string;
+  accessId?: string;
+  expiryDate?: string;
+  chipSerial?: string;
+  securityKey?: string;
+  hashSignature?: string;
+  // Train ticket and boarding pass
+  ticketTitle?: string;
+  passengerName?: string;
+  routeText?: string;
+  flightRoute?: string;
+  origin?: string;
+  destination?: string;
+  date?: string;
+  departureTime?: string;
+  boardingTime?: string;
+  seatNumber?: string;
+  trainNumber?: string;
+  flightNumber?: string;
+  gate?: string;
+  cabinClass?: string;
+  trainCompany?: string;
+  airlineCompany?: string;
+  slogan?: string;
+  barcodeNumber?: string;
+  websiteUrl?: string;
+  eticketNumber?: string;
+  // Classified voucher, front
+  frontBadge?: string;
+  frontSerial?: string;
+  frontTitle?: string;
+  frontSubtitle?: string;
+  frontStamp?: string;
+  stampSuffix?: string;
+  barcodeText?: string;
+  clearanceLevel?: string;
+  // Classified voucher and folder, back
+  cardCategory?: string;
+  cardDate?: string;
+  cardTitle?: string;
+  cardSubtitle?: string;
+  statement?: string;
+  highlightQuote?: string;
+  authorText?: string;
+  metrics?: EnvelopeMetric[];
+  metric1Label?: string;
+  metric1Value?: string;
+  metric2Label?: string;
+  metric2Value?: string;
+  metric3Label?: string;
+  metric3Value?: string;
+  // Motion
+  initialPeek?: number;
+  hoverPeek?: number;
+  /** @deprecated Fallback names from the first version of the voucher. */
+  cardBadge?: string;
+  cardVersion?: string;
+  pillar1Title?: string;
+  pillar1Desc?: string;
+  pillar2Title?: string;
+  pillar2Desc?: string;
+  quote?: string;
+  quoteAuthor?: string;
+  statusText?: string;
+  sessionLabel?: string;
+  sessionNumber?: string;
+  subquote?: string;
+}
+
+/** @deprecated Use `VoucherEnvelope`, `FolderEnvelope`, `SmartCardEnvelope`, `TrainTicketEnvelope` or `BoardingPassEnvelope`. */
+export interface SecureEnvelopeProps
+  extends Omit<EnvelopeProps, "children">,
+    Omit<CouponCardData, "initialPeek" | "hoverPeek"> {
+  /** The card's fields. Flat props work too; `data` wins when both are set. */
+  data?: CouponCardData | CouponCardData[];
+  /** Alias for `color`. */
+  folderColor?: string;
+  cardDesign?: SecureEnvelopeCardDesign;
+  /** @deprecated Use `interactionMode`. */
+  mode?: EnvelopeInteractionMode;
+  /** @deprecated Use `interactionMode`. */
+  variant?: EnvelopeInteractionMode;
+  /** @deprecated Use `cardDesign`. */
+  cardType?: SecureEnvelopeCardDesign;
+  /** @deprecated Use `cardDesign`. */
+  designVariant?: SecureEnvelopeCardDesign;
+  /** Replaces the emblem on the sleeve. */
+  centerIcon?: React.ReactNode;
+  cardClassName?: string;
+}
+
 export type SecureEnvelopeData = CouponCardData;
+
+// Every key of CouponCardData, so flat props never reach the DOM.
+const DATA_KEYS = new Set(
+  `sleeveTitle sleeveSubtitle idNumber tagline subTagline stampBadge dossierNumber holderName roleTitle department authLevel accessId expiryDate chipSerial securityKey hashSignature ticketTitle passengerName routeText flightRoute origin destination date departureTime boardingTime seatNumber trainNumber flightNumber gate cabinClass trainCompany airlineCompany slogan barcodeNumber websiteUrl eticketNumber frontBadge frontSerial frontTitle frontSubtitle frontStamp stampSuffix barcodeText clearanceLevel cardCategory cardDate cardTitle cardSubtitle statement highlightQuote authorText metrics metric1Label metric1Value metric2Label metric2Value metric3Label metric3Value initialPeek hoverPeek cardBadge cardVersion pillar1Title pillar1Desc pillar2Title pillar2Desc quote quoteAuthor statusText sessionLabel sessionNumber subquote`.split(
+    " ",
+  ),
+);
+
+const DESIGN_ALIASES: Record<string, Design> = {
+  classified: "classified",
+  "confidential-folder": "confidential-folder",
+  "slide-out-sleeve": "confidential-folder",
+  "stay-hungry": "confidential-folder",
+  "smart-card": "smart-card",
+  keycard: "smart-card",
+  "cyber-card": "smart-card",
+  "vip-card": "smart-card",
+  "black-card": "smart-card",
+  "train-ticket": "train-ticket",
+  "boarding-pass": "boarding-pass",
+};
+
+/** Older field names that still fill a field when the new one is missing. */
+const FALLBACKS: Record<string, string[]> = {
+  frontBadge: ["cardBadge", "sessionLabel"],
+  frontSerial: ["cardVersion", "sessionNumber"],
+  frontTitle: ["cardTitle"],
+  frontSubtitle: ["cardSubtitle"],
+  clearanceLevel: ["statusText"],
+  cardCategory: ["cardBadge", "sessionLabel"],
+  cardDate: ["cardVersion", "sessionNumber"],
+  cardTitle: ["frontTitle"],
+  cardSubtitle: ["frontSubtitle"],
+  statement: ["quote"],
+  highlightQuote: ["subquote"],
+  authorText: ["quoteAuthor"],
+  flightRoute: ["routeText"],
+  boardingTime: ["departureTime"],
+  flightNumber: ["trainNumber"],
+  airlineCompany: ["trainCompany"],
+};
+
+const PRESETS: Record<Design, React.ComponentType<any>> = {
+  classified: VoucherEnvelope,
+  "confidential-folder": FolderEnvelope,
+  "smart-card": SmartCardEnvelope,
+  "train-ticket": TrainTicketEnvelope,
+  "boarding-pass": BoardingPassEnvelope,
+};
+
+/** Old field names mapped onto the flat fields of one design. */
+function legacyFields(design: Design, m: Record<string, unknown>) {
+  const fields: Record<string, string> = {};
+  for (const key of Object.keys(DEFAULTS[design])) {
+    for (const k of [key, ...(FALLBACKS[key] ?? [])]) {
+      const v = m[k];
+      if (typeof v === "string" && v !== "") {
+        fields[key] = v;
+        break;
+      }
+    }
+  }
+  const given = Array.isArray(m.metrics) ? (m.metrics as EnvelopeMetric[]) : [];
+  let metrics: EnvelopeMetric[] | undefined = given.length ? given : undefined;
+  if (design === "classified" || design === "confidential-folder") {
+    const old = [
+      [m.pillar1Title, m.pillar1Desc],
+      [m.pillar2Title, m.pillar2Desc],
+    ];
+    metrics = DEFAULT_METRICS[design].map((fallback, i) => ({
+      label:
+        given[i]?.label ??
+        (m[`metric${i + 1}Label`] as string | undefined) ??
+        (old[i]?.[0] as string | undefined) ??
+        fallback.label,
+      value:
+        given[i]?.value ??
+        (m[`metric${i + 1}Value`] as string | undefined) ??
+        (old[i]?.[1] as string | undefined) ??
+        fallback.value,
+    }));
+  }
+  return { fields, metrics };
+}
+
+/**
+ * @deprecated Use `VoucherEnvelope`, `FolderEnvelope`, `SmartCardEnvelope`,
+ * `TrainTicketEnvelope` or `BoardingPassEnvelope`, or build your own from
+ * `Envelope`. This wrapper maps `cardDesign` and `data` onto them and will be
+ * removed in a later release.
+ */
+export function SecureEnvelope({
+  data,
+  folderColor,
+  interactionMode,
+  mode,
+  variant,
+  cardDesign,
+  cardType,
+  designVariant,
+  color,
+  initialPeek,
+  hoverPeek,
+  ...rest
+}: SecureEnvelopeProps) {
+  const flat: Record<string, unknown> = {};
+  const passthrough: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(rest)) (DATA_KEYS.has(k) ? flat : passthrough)[k] = v;
+  const activeData = Array.isArray(data) ? data[0] : data;
+  const merged: Record<string, unknown> = { ...flat, ...activeData };
+
+  const design: Design = DESIGN_ALIASES[cardType ?? designVariant ?? cardDesign ?? ""] ?? "classified";
+  const { fields, metrics } = legacyFields(design, merged);
+  const Preset = PRESETS[design];
+  return (
+    <Preset
+      {...passthrough}
+      {...fields}
+      metrics={metrics}
+      color={folderColor ?? color}
+      interactionMode={
+        mode ?? (variant === "auto-flip" || variant === "step-flip" ? variant : undefined) ?? interactionMode
+      }
+      initialPeek={activeData?.initialPeek ?? initialPeek}
+      hoverPeek={activeData?.hoverPeek ?? hoverPeek}
+    />
+  );
+}
+
+// Older names, kept so existing imports keep working.
+export const ConfidentialFolder = SecureEnvelope;
+export type ConfidentialFolderProps = SecureEnvelopeProps;
+export type ConfidentialFolderData = CouponCardData;
+export type ConfidentialFolderInteractionMode = EnvelopeInteractionMode;
+export type ConfidentialFolderCardDesign = SecureEnvelopeCardDesign;
 
 export default SecureEnvelope;

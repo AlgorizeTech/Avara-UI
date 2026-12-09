@@ -1,45 +1,12 @@
 ---
 title: "Shadcn Designs Toolkit"
-description: "A pinned resource toolkit grid inspired by creative studio moodboards and curated design directories. Free shadcn/ui component for React and Tailwind CSS."
+description: "A pinned toolkit board with 3D pushpins, in a corkboard grid or a winding roadmap. Free shadcn/ui Designs Toolkit component for React, Next.js and Tailwind CSS."
 url: https://avaraui.com/docs/nextjs/designs-toolkit
 ---
 
 # Shadcn Designs Toolkit
 
-A pinned resource toolkit grid inspired by creative studio moodboards and curated design directories. Cards feature authentic glossy **3D pushpins**, custom brand icon badges, staggered column vertical rhythm, and connected corkboard path lines across a subtle blueprint grid.
-
-Each card highlights a curated tool with bold numbering, custom accent-themed borders and glows, brand insignia, and customizable interactions. Built with pure React, Tailwind CSS, and zero external dependencies.
-
-## For AI agents
-
-**Ask before you pick.** This page has 2 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
-
-All 2 options as live previews: https://avaraui.com/view/designs-toolkit
-
-**When to use it.** A pinned resource toolkit in the style of a studio moodboard: cards with glossy 3D pushpins, brand badges and bold numbering, in two layouts: a pinned corkboard grid or a winding roadmap.
-
-**Gotchas:**
-
-- Both are looks of the one `designs-toolkit` item: install it once and set `variant` from the index.
-- The grid look takes a `preset` (such as `creative` or `developer`) and `showDashedLine`; the dashed connecting lines can be turned off without choosing another design.
-
-### The 2 variants
-
-1. **Pinned corkboard grid** (`corkboard`): A staggered grid of pinned cards, with dashed paths joining them and an optional ruled grid behind.
-   - Live: https://avaraui.com/view/designs-toolkit/corkboard
-   - Best for: a curated list of tools, resources or features presented like a moodboard
-   - Avoid if: the items form a sequence that should read as a journey
-   - Traits: staggered columns, 3D pushpins, optional dashed connecting lines, default look
-   - Install: `npx shadcn@latest add @avara-ui/designs-toolkit`
-   - Docs: https://avaraui.com/docs/nextjs/designs-toolkit#pinned-toolkit-corkboard
-2. **Winding roadmap pathway** (`roadmap`): The cards follow an alternating winding S-curve path, with optional ruled lines across the board.
-   - Live: https://avaraui.com/view/designs-toolkit/roadmap
-   - Best for: steps, milestones or a process that should read as a path
-   - Avoid if: the items are an unordered collection
-   - Traits: alternating S-curve path, optional ruled lines
-   - Install: `npx shadcn@latest add @avara-ui/designs-toolkit`
-   - Set these props: `{"variant":"roadmap"}`
-   - Docs: https://avaraui.com/docs/nextjs/designs-toolkit#winding-roadmap-pathway
+A pinned toolkit board with 3D pushpins, in a corkboard grid or a winding roadmap.
 
 ## Installation
 
@@ -336,15 +303,62 @@ export default function DeveloperStackSection() {
 }
 ```
 
-## Features
+## About Shadcn Designs Toolkit
 
-Hyper-realistic SVG 3D pushpins with multi-stop radial highlights, depth bevels, and natural contact drop shadows.
+**What it is.** A pinned resource board for React: numbered cards with glossy 3D pushpins, brand icon badges and accent-tinted frames, in two layouts. `variant="grid"` is a staggered three-column corkboard, and `variant="roadmap"` is a winding S-curve pathway with an optional footer note. Pass your own `items`, and each card calls its own `onClick` instead of navigating.
 
-Switch effortlessly between the staggered 3-column corkboard `grid` and the winding alternating `roadmap` timeline pathway.
+**How it is built.** Pure React and Tailwind with no GSAP or Motion dependency. The pushpins, dashed paths and grid are inline SVG and CSS, the card emergence is a timed sequence that starts when the board scrolls into view, and the icons come from the `ui-animated-icons` item. Colours read your shadcn theme tokens, and `prefers-reduced-motion` shows the finished board at once.
 
-Each card carries its own accent palette as a soft tinted frame, lifted by layered shadows on hover, with animated icon badges.
+**When to use it.** Reach for it for curated tool lists, resource directories, feature highlights and moodboard-style sections, or use `roadmap` for steps and milestones that should read as a journey. Give the grid six cards to fill its three staggered columns, and let the board take a full-width container (`max-w-6xl` for the grid, `max-w-4xl` for the roadmap).
 
-Pass any custom items with your own icons, titles, and descriptions. Cards trigger customizable onClick handlers without navigating.
+## For AI agents
+
+**When to use**
+
+- Curated tool, resource or feature lists presented like a moodboard (`variant="grid"`)
+- Steps, milestones or a process that should read as a path (`variant="roadmap"`)
+- Cards that trigger an action through `onClick` rather than navigate
+
+**When not to**
+
+- A plain list of feature cards with no pinboard look: use [Card](https://avaraui.com/docs/reactjs/card)
+- A dated sequence of events: use [Timeline](https://avaraui.com/docs/reactjs/timeline)
+
+**Agent notes**
+
+- Import the default export `DesignsToolkit` from `@/components/custom/blocks/DesignsToolkitBlock`. Logos such as `DribbbleLogo` are named exports of the same file.
+- `items` expects `ToolkitItem[]` with `number`, `title`, `description`, `icon`, `accentColor`, `pinColor` and `onClick`. Omit `items` to render the built-in set for the chosen variant.
+- Ask the user which layout they want: the grid corkboard or the roadmap pathway.
+- Icons come from `@/components/custom/ui/animated-icons`, never from `lucide-react`.
+
+**Ask before you pick.** This page has 2 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+
+All 2 options as live previews: https://avaraui.com/view/designs-toolkit
+
+**When to use it.** A pinned resource toolkit in the style of a studio moodboard: cards with glossy 3D pushpins, brand badges and bold numbering, in two layouts: a pinned corkboard grid or a winding roadmap.
+
+**Gotchas:**
+
+- Both are looks of the one `designs-toolkit` item: install it once and set `variant` from the index.
+- The grid look takes a `preset` (such as `creative` or `developer`) and `showDashedLine`; the dashed connecting lines can be turned off without choosing another design.
+
+### The 2 variants
+
+1. **Pinned corkboard grid** (`corkboard`): A staggered grid of pinned cards, with dashed paths joining them and an optional ruled grid behind.
+   - Live: https://avaraui.com/view/designs-toolkit/corkboard
+   - Best for: a curated list of tools, resources or features presented like a moodboard
+   - Avoid if: the items form a sequence that should read as a journey
+   - Traits: staggered columns, 3D pushpins, optional dashed connecting lines, default look
+   - Install: `npx shadcn@latest add @avara-ui/designs-toolkit`
+   - Docs: https://avaraui.com/docs/nextjs/designs-toolkit#pinned-toolkit-corkboard
+2. **Winding roadmap pathway** (`roadmap`): The cards follow an alternating winding S-curve path, with optional ruled lines across the board.
+   - Live: https://avaraui.com/view/designs-toolkit/roadmap
+   - Best for: steps, milestones or a process that should read as a path
+   - Avoid if: the items are an unordered collection
+   - Traits: alternating S-curve path, optional ruled lines
+   - Install: `npx shadcn@latest add @avara-ui/designs-toolkit`
+   - Set these props: `{"variant":"roadmap"}`
+   - Docs: https://avaraui.com/docs/nextjs/designs-toolkit#winding-roadmap-pathway
 
 ## Props Reference
 
@@ -362,6 +376,32 @@ Pass any custom items with your own icons, titles, and descriptions. Cards trigg
 | `animated` | `boolean` | `true` | Enables the graceful sequential card emergence choreography. |
 | `autoStartOnView` | `boolean` | `true` | Triggers the animation when the component scrolls into viewport. |
 | `animationDuration` | `number` | `1150` | Duration in milliseconds for each card's emergence transition and proportional step timing. |
+
+## Works with other components
+
+- Use [Card](https://avaraui.com/docs/reactjs/card) when you need plain content cards without pushpins, paths or a board background.
+- Choose [Timeline](https://avaraui.com/docs/reactjs/timeline) for dated events, and `variant="roadmap"` here for undated steps.
+- Pair with [Animated Timeline](https://avaraui.com/docs/reactjs/animated-timeline) when a page needs both a milestone history and a resource board.
+
+## How do I switch between the corkboard and the roadmap?
+
+Set `variant` to `"grid"` (the default) or `"roadmap"`. Both are one install, so you do not add another component. `roadmap` also turns on `showLines` by default and accepts a `footerNote` for the closing badge.
+
+## Can I remove the dashed connecting lines?
+
+Yes. Pass `showDashedLine={false}`. The pushpins, cards and grid stay, and only the decorative paths between the cards are hidden.
+
+## What does a card do when it is clicked?
+
+It calls the `onClick` on that item and nothing else, so the component never navigates. Wire it to your router, a modal or an external link yourself.
+
+## Does it respect reduced motion?
+
+Yes. When `prefers-reduced-motion` is set, the board skips the card emergence and renders every card at rest. `animated={false}` does the same on demand, and `autoStartOnView` controls whether the sequence waits for the board to scroll into view.
+
+## Can I use it without Next.js?
+
+Yes. `DesignsToolkit` imports nothing from `next/*`, so it works in Vite and any other React setup.
 
 ---
 

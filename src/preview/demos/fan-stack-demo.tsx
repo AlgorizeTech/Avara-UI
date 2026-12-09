@@ -62,7 +62,7 @@ export default function HiringFlowStack() {
   const scrollerRef = useRef<HTMLDivElement>(null);
 
   return (
-    <div ref={scrollerRef} className="h-[680px] w-full overflow-y-auto overflow-x-hidden bg-background">
+    <div ref={scrollerRef} className="h-[680px] w-full overflow-y-auto overflow-x-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
       <section className="mx-auto max-w-6xl px-6 py-24 sm:px-10">
         <FanStack scrollerRef={scrollerRef}>
           {steps.map((step) => (

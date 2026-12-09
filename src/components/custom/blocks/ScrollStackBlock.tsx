@@ -18,10 +18,26 @@ export interface StackItem {
   icon?: React.ElementType;
 }
 
+/**
+ * How the cards settle once the next one slides over them.
+ * - `stack`: each card pins a little lower than the last, so every title stays readable.
+ * - `deck`: every card pins at the same spot; buried cards shrink, lift, dim and blur.
+ * - `pile`: like `deck`, but each buried card also tilts, like papers dropped on a desk.
+ */
+export type ScrollStackLayout = "stack" | "deck" | "pile";
+
+// A resting `filter` still costs a layer, so an undimmed card gets none.
+const dim = (amount: number) =>
+  amount > 0.002 ? `brightness(${1 - amount})` : "";
+
+// Resting tilt (degrees) of a buried card in the `pile` layout, by position.
+const PILE_TILT = [-2.4, 1.8, -1.4, 2.2];
+
 export interface ScrollStackProps extends React.HTMLAttributes<HTMLDivElement> {
   items: StackItem[];
-  depthScale?: number; // How much smaller background cards get (default: 0.05)
-  cardGap?: number; // Pixel distance between stacked sticky cards (default: 24)
+  layout?: ScrollStackLayout; // How buried cards settle (default: "stack")
+  depthScale?: number; // How much smaller each buried card gets (default: 0.05)
+  cardGap?: number; // `stack` only: pixel offset between pinned cards (default: 24)
   scroller?: string | Element | null; // Scroll viewport driving the effect
 }
 
@@ -41,6 +57,7 @@ const isCssColor = (c?: string): boolean => {
 // ==========================================
 export const ScrollStack = ({
   items,
+  layout = "stack",
   depthScale = 0.05,
   cardGap = 24,
   scroller,
@@ -90,21 +107,45 @@ export const ScrollStack = ({
       const start = viewportHeight * 0.85;
       const end = viewportHeight * 0.2;
 
-      cardRefs.current.forEach((card, index) => {
-        if (!card || index === items.length - 1) return; // Last card doesn't shrink
+      // How far the next card has covered each card, 0 to 1.
+      const covered = cardRefs.current.map((card, index) => {
         const nextCard = cardRefs.current[index + 1];
-        if (!nextCard) return;
-
-        const nextTop = nextCard.getBoundingClientRect().top - viewportTop;
-        const progress = Math.min(
-          1,
-          Math.max(0, (start - nextTop) / (start - end)),
-        );
-
-        const targetScale = 1 - (items.length - 1 - index) * depthScale;
-        card.style.transform = `scale(${1 + (targetScale - 1) * progress})`;
-        card.style.opacity = String(1 - 0.35 * progress);
+        if (!card || !nextCard) return 0;
+        // Measure the untransformed position (its pinned wrapper plus the
+        // card's layout offset), so its own lift and tilt never feed back.
+        const wrapper = nextCard.parentElement as HTMLElement;
+        const nextTop =
+          wrapper.getBoundingClientRect().top - viewportTop + nextCard.offsetTop;
+        return Math.min(1, Math.max(0, (start - nextTop) / (start - end)));
       });
+
+      // A card is buried by every card above it, so its depth is the sum of theirs.
+      let burial = 0;
+      for (let index = cardRefs.current.length - 1; index >= 0; index--) {
+        const card = cardRefs.current[index];
+        burial += covered[index];
+        if (!card || index === items.length - 1) continue; // Last card never recedes
+
+        if (layout === "stack") {
+          const targetScale = 1 - (items.length - 1 - index) * depthScale;
+          card.style.transform = `scale(${1 + (targetScale - 1) * covered[index]})`;
+          card.style.filter = dim(0.08 * covered[index]);
+          continue;
+        }
+
+        const depth = Math.min(burial, 3);
+        const tilt =
+          layout === "pile"
+            ? PILE_TILT[index % PILE_TILT.length] * covered[index]
+            : 0;
+        const lift = layout === "pile" ? 10 : 14;
+        card.style.transform = `translateY(${-burial * lift}px) scale(${1 - burial * depthScale}) rotate(${tilt}deg)`;
+        // Buried cards dim with brightness, never opacity: a translucent card
+        // would show the one beneath it through its own surface.
+        card.style.filter = `${dim(depth * 0.05)} ${
+          layout === "deck" && depth > 0.02 ? `blur(${depth * 1.2}px)` : ""
+        }`.trim();
+      }
     };
 
     update();
@@ -118,17 +159,16 @@ export const ScrollStack = ({
       cardRefs.current.forEach((card) => {
         if (card) {
           card.style.transform = "";
-          card.style.opacity = "";
+          card.style.filter = "";
         }
       });
     };
-  }, [items.length, depthScale, scroller]);
+  }, [items.length, layout, depthScale, scroller]);
 
   return (
     <div
       ref={containerRef}
-      className={cn("relative w-full", className)}
-      style={{ paddingBottom: "15vh" }}
+      className={cn("relative w-full pb-16", className)}
       {...props}
     >
       {items.map((item, index) => {
@@ -138,10 +178,10 @@ export const ScrollStack = ({
         return (
           <div
             key={item.id}
-            className="flex min-h-screen w-full items-center justify-center sticky"
+            className="sticky flex w-full justify-center pb-8"
             // Each card sticks a little lower than the one before, which is
             // what makes the stack fan out rather than pile up exactly.
-            style={{ top: index * cardGap }}
+            style={{ top: (layout === "stack" ? 16 : 48) + (layout === "stack" ? index * cardGap : 0) }}
           >
             <div
               ref={(el) => {
@@ -153,53 +193,49 @@ export const ScrollStack = ({
                   : undefined
               }
               className={cn(
-                "relative w-full max-w-4xl h-[60vh] sm:h-[65vh] rounded-2xl p-8 md:p-12 shadow-xl dark:shadow-2xl origin-top flex flex-col md:flex-row gap-8 overflow-hidden border transition-colors duration-300",
+                "relative w-full max-w-4xl h-[22rem] md:h-[26rem] rounded-[1.75rem] p-6 md:p-8 origin-top flex flex-col md:flex-row gap-6 md:gap-8 overflow-hidden transition-colors duration-500",
+                "shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]",
                 hasCssBg
-                  ? "border-white/10 text-white"
+                  ? "text-white"
                   : customColor
                     ? customColor
-                    : "bg-card border-border text-foreground hover:border-[var(--theme-color,var(--primary))]",
+                    : "bg-card text-foreground ring-1 ring-[#F7F7F6] dark:ring-border/60",
               )}
             >
-              {/* Subtle Glass Noise Overlay */}
-              <div className="absolute inset-0 bg-foreground/[0.02] pointer-events-none" />
-
               <div className="flex-1 flex flex-col justify-center relative z-10">
                 {item.icon && (
                   <div
                     className={cn(
-                      "w-14 h-14 rounded-2xl flex items-center justify-center mb-6 shadow-sm transition-colors",
+                      "size-11 rounded-full flex items-center justify-center mb-5",
                       customColor
-                        ? "bg-white/15 border border-white/20 text-white"
-                        : "bg-[var(--theme-color,var(--primary))]/10 border border-[var(--theme-color,var(--primary))]/20 text-[var(--theme-color,var(--primary))]"
+                        ? "bg-white/15 text-white"
+                        : "bg-[#F7F7F6] dark:bg-background/50 text-primary",
                     )}
                   >
-                    <item.icon className="w-7 h-7" />
+                    <item.icon className="size-5" />
                   </div>
                 )}
-                <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight mb-4 leading-tight">
+                <h2 className="text-2xl md:text-3xl font-semibold tracking-tight leading-[1.1] text-balance mb-3">
                   {item.title}
                 </h2>
                 <p
                   className={cn(
-                    "text-base sm:text-lg font-medium leading-relaxed max-w-lg transition-colors",
-                    customColor
-                      ? "text-white/85"
-                      : "text-muted-foreground",
+                    "text-sm sm:text-base leading-relaxed max-w-sm",
+                    customColor ? "text-white/85" : "text-muted-foreground",
                   )}
                 >
                   {item.description}
                 </p>
               </div>
 
-              {/* Right-Side Content Payload */}
+              {/* Right-side content payload, sitting in a soft well */}
               {item.content && (
                 <div
                   className={cn(
-                    "flex-1 relative z-10 rounded-2xl overflow-hidden hidden md:flex items-center justify-center transition-colors",
+                    "flex-1 relative z-10 rounded-[1.25rem] overflow-hidden hidden md:flex items-stretch",
                     customColor
-                      ? "bg-black/20 border border-white/10 shadow-lg"
-                      : "bg-muted/80 border border-border/80"
+                      ? "bg-black/15"
+                      : "bg-[#F7F7F6] dark:bg-background/50",
                   )}
                 >
                   {item.content}

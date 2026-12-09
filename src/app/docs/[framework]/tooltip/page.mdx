@@ -8,630 +8,280 @@ import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 
 # Shadcn Tooltip
 
-A portal-rendered hover/focus tooltip (`TooltipProvider`, `Tooltip`, `TooltipTrigger`, `TooltipContent`) with optional directional arrows, staggered icons, and expanding descriptions.
+A calm, blurred hover and focus hint: a white card or a dark pill with a title, a description and key chips, that glides from one trigger to the next.
 
-export const usageNoArrow = `import {
+export const usageToolbar = `import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/custom/blocks/TooltipBlock";
 import {
-  ArrowDown,
-  ArrowLeft,
-  ArrowRight,
-  ArrowUp,
-  Compass,
-  Layers,
-  Sparkles,
-  Zap,
-} from "lucide-react";
+  BoldIcon,
+  CodeIcon,
+  ItalicIcon,
+  LinkIcon,
+  UnderlineIcon,
+} from "@/components/custom/ui/animated-icons";
+import { useHoverPill } from "@/lib/animate";
 
-export default function NoArrowTooltip() {
+export default function Toolbar() {
+  const { containerProps, pillRef } = useHoverPill<HTMLDivElement>();
+  const tools = [
+    { label: "Bold", hint: "Make the selection heavier", keys: ["⌘", "B"], Icon: BoldIcon },
+    { label: "Italic", hint: "Slant the selection", keys: ["⌘", "I"], Icon: ItalicIcon },
+    { label: "Underline", hint: "Draw a line under it", keys: ["⌘", "U"], Icon: UnderlineIcon },
+    { label: "Link", hint: "Attach a URL to the text", keys: ["⌘", "K"], Icon: LinkIcon },
+    { label: "Code", hint: "Set it in monospace", keys: ["⌘", "E"], Icon: CodeIcon },
+  ];
+
   return (
     <TooltipProvider>
-      <div className="w-full max-w-xs sm:max-w-none flex flex-col sm:flex-row sm:items-center sm:justify-center gap-7 sm:gap-6">
-        {/* 1. Bottom Placement */}
-        <div className="self-center sm:self-auto order-1 sm:order-3">
-          <Tooltip>
-            <TooltipTrigger>
-              <button className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-border bg-card hover:bg-muted text-sm font-medium transition-colors">
-                <ArrowDown className="w-3.5 h-3.5 text-muted-foreground" />
-                <span>Bottom</span>
+      <div
+        {...containerProps}
+        className="relative flex items-center gap-0.5 rounded-full bg-card p-1.5 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]"
+      >
+        <span
+          ref={pillRef}
+          aria-hidden
+          className="pointer-events-none absolute left-0 top-0 rounded-full bg-foreground/[0.06] opacity-0"
+        />
+        {tools.map(({ label, hint, keys, Icon }) => (
+          <Tooltip key={label}>
+            <TooltipTrigger asChild>
+              <button
+                type="button"
+                data-pill
+                aria-label={label}
+                className="relative z-10 flex size-9 items-center justify-center rounded-full text-muted-foreground transition-colors duration-300 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:size-10"
+              >
+                <Icon className="size-4 sm:size-[18px]" />
               </button>
             </TooltipTrigger>
-            <TooltipContent
-              side="bottom"
-              icon={<Zap className="w-4 h-4" />}
-              title="Bottom Tooltip"
-              description="Renders cleanly below without clipping."
-            />
+            <TooltipContent side="bottom" title={label} description={hint} shortcut={keys} />
           </Tooltip>
-        </div>
-
-        {/* 2. Right Placement (Placed on left edge on mobile to open right) */}
-        <div className="self-start sm:self-auto order-2 sm:order-4">
-          <Tooltip>
-            <TooltipTrigger>
-              <button className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-border bg-card hover:bg-muted text-sm font-medium transition-colors">
-                <ArrowRight className="w-3.5 h-3.5 text-muted-foreground" />
-                <span>Right</span>
-              </button>
-            </TooltipTrigger>
-            <TooltipContent
-              side="right"
-              icon={<Layers className="w-4 h-4" />}
-              title="Right Tooltip"
-              description="Anchored smoothly to the right edge."
-            />
-          </Tooltip>
-        </div>
-
-        {/* 3. Top Placement */}
-        <div className="self-center sm:self-auto order-3 sm:order-2">
-          <Tooltip>
-            <TooltipTrigger>
-              <button className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-border bg-card hover:bg-muted text-sm font-medium transition-colors">
-                <ArrowUp className="w-3.5 h-3.5 text-muted-foreground" />
-                <span>Top</span>
-              </button>
-            </TooltipTrigger>
-            <TooltipContent
-              side="top"
-              icon={<Sparkles className="w-4 h-4" />}
-              title="Top Tooltip"
-              description="Positioned dynamically above the trigger."
-            />
-          </Tooltip>
-        </div>
-
-        {/* 4. Left Placement (Placed on right edge on mobile to open left) */}
-        <div className="self-end sm:self-auto order-4 sm:order-1">
-          <Tooltip>
-            <TooltipTrigger>
-              <button className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-border bg-card hover:bg-muted text-sm font-medium transition-colors">
-                <ArrowLeft className="w-3.5 h-3.5 text-muted-foreground" />
-                <span>Left</span>
-              </button>
-            </TooltipTrigger>
-            <TooltipContent
-              side="left"
-              icon={<Compass className="w-4 h-4" />}
-              title="Left Tooltip"
-              description="Attached to the left side with portal layout."
-            />
-          </Tooltip>
-        </div>
+        ))}
       </div>
     </TooltipProvider>
   );
 }`;
 
-export const usageArrow = `import {
+export const usageTeam = `import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/custom/blocks/TooltipBlock";
 import {
-  ArrowDown,
-  ArrowLeft,
-  ArrowRight,
-  ArrowUp,
-  Compass,
-  Layers,
-  Sparkles,
-  Zap,
-} from "lucide-react";
 
-export default function ArrowTooltip() {
+} from "@/components/custom/ui/animated-icons";
+
+export default function Team() {
+  const people = [
+    { name: "Amara Okafor", role: "Design lead", hue: 25, status: "Online now" },
+    { name: "Jonas Weber", role: "Frontend engineer", hue: 155, status: "In a meeting" },
+    { name: "Priya Nair", role: "Product manager", hue: 285, status: "Online now" },
+    { name: "Mateo Silva", role: "Backend engineer", hue: 215, status: "Away" },
+  ];
+
   return (
     <TooltipProvider>
-      <div className="w-full max-w-xs sm:max-w-none flex flex-col sm:flex-row sm:items-center sm:justify-center gap-7 sm:gap-6">
-        {/* 1. Bottom Placement */}
-        <div className="self-center sm:self-auto order-1 sm:order-3">
-          <Tooltip>
-            <TooltipTrigger>
-              <button className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-border bg-card hover:bg-muted text-sm font-medium transition-colors">
-                <ArrowDown className="w-3.5 h-3.5 text-muted-foreground" />
-                <span>Bottom</span>
-              </button>
-            </TooltipTrigger>
-            <TooltipContent
-              side="bottom"
-              showArrow
-              sideOffset={8}
-              icon={<Zap className="w-4 h-4" />}
-              title="Bottom Tooltip"
-              description="Renders cleanly below without clipping."
-            />
-          </Tooltip>
+      <div className="flex items-center rounded-full bg-card p-2 pr-4 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]">
+        <div className="flex items-center">
+          {people.map((p) => (
+            <Tooltip key={p.name}>
+              <TooltipTrigger className="-ml-2 first:ml-0">
+                <span
+                  className="flex size-9 items-center justify-center rounded-full text-xs font-medium text-white ring-2 ring-card"
+                  style={{ background: \`oklch(0.62 0.15 \${p.hue})\` }}
+                >
+                  {p.name
+                    .split(" ")
+                    .map((w) => w[0])
+                    .join("")}
+                </span>
+              </TooltipTrigger>
+              <TooltipContent side="top" showArrow title={p.name} description={\`\${p.role} · \${p.status}\`} />
+            </Tooltip>
+          ))}
         </div>
-
-        {/* 2. Right Placement */}
-        <div className="self-start sm:self-auto order-2 sm:order-4">
-          <Tooltip>
-            <TooltipTrigger>
-              <button className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-border bg-card hover:bg-muted text-sm font-medium transition-colors">
-                <ArrowRight className="w-3.5 h-3.5 text-muted-foreground" />
-                <span>Right</span>
-              </button>
-            </TooltipTrigger>
-            <TooltipContent
-              side="right"
-              showArrow
-              sideOffset={8}
-              icon={<Layers className="w-4 h-4" />}
-              title="Right Tooltip"
-              description="Anchored smoothly to the right edge."
-            />
-          </Tooltip>
-        </div>
-
-        {/* 3. Top Placement */}
-        <div className="self-center sm:self-auto order-3 sm:order-2">
-          <Tooltip>
-            <TooltipTrigger>
-              <button className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-border bg-card hover:bg-muted text-sm font-medium transition-colors">
-                <ArrowUp className="w-3.5 h-3.5 text-muted-foreground" />
-                <span>Top</span>
-              </button>
-            </TooltipTrigger>
-            <TooltipContent
-              side="top"
-              showArrow
-              sideOffset={8}
-              icon={<Sparkles className="w-4 h-4" />}
-              title="Top Tooltip"
-              description="Positioned dynamically above the trigger."
-            />
-          </Tooltip>
-        </div>
-
-        {/* 4. Left Placement */}
-        <div className="self-end sm:self-auto order-4 sm:order-1">
-          <Tooltip>
-            <TooltipTrigger>
-              <button className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-border bg-card hover:bg-muted text-sm font-medium transition-colors">
-                <ArrowLeft className="w-3.5 h-3.5 text-muted-foreground" />
-                <span>Left</span>
-              </button>
-            </TooltipTrigger>
-            <TooltipContent
-              side="left"
-              showArrow
-              sideOffset={8}
-              icon={<Compass className="w-4 h-4" />}
-              title="Left Tooltip"
-              description="Attached to the left side with portal layout."
-            />
-          </Tooltip>
-        </div>
+        <span className="ml-3 text-xs text-muted-foreground sm:text-sm">4 people editing</span>
       </div>
     </TooltipProvider>
   );
 }`;
 
-export const usageAnimated = `import {
+export const usageDock = `import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/custom/blocks/TooltipBlock";
 import {
-  ArrowDown,
-  ArrowLeft,
-  ArrowRight,
-  ArrowUp,
-  Compass,
-  Layers,
-  Sparkles,
-  Zap,
-} from "lucide-react";
+  CalendarIcon,
+  HomeIcon,
+  InboxIcon,
+  SettingsIcon,
+} from "@/components/custom/ui/animated-icons";
+import { useHoverPill } from "@/lib/animate";
 
-export default function AnimatedTooltip() {
+export default function Dock() {
+  const { containerProps, pillRef } = useHoverPill<HTMLDivElement>();
+  const items = [
+    { label: "Home", keys: ["G", "H"], Icon: HomeIcon },
+    { label: "Inbox", keys: ["G", "I"], Icon: InboxIcon },
+    { label: "Calendar", keys: ["G", "C"], Icon: CalendarIcon },
+    { label: "Settings", keys: ["G", "S"], Icon: SettingsIcon },
+  ];
+
   return (
     <TooltipProvider>
-      <div className="w-full max-w-xs sm:max-w-none flex flex-col sm:flex-row sm:items-center sm:justify-center gap-7 sm:gap-6">
-        {/* 1. Bottom Placement */}
-        <div className="self-center sm:self-auto order-1 sm:order-3">
-          <Tooltip>
-            <TooltipTrigger>
-              <button className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-border bg-card hover:bg-muted text-sm font-medium transition-colors">
-                <ArrowDown className="w-3.5 h-3.5 text-muted-foreground" />
-                <span>Bottom</span>
+      <div
+        {...containerProps}
+        className="relative flex flex-col gap-1 rounded-[1.75rem] bg-card p-2 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]"
+      >
+        <span
+          ref={pillRef}
+          aria-hidden
+          className="pointer-events-none absolute left-0 top-0 rounded-[1.25rem] bg-foreground/[0.06] opacity-0"
+        />
+        {items.map(({ label, keys, Icon }) => (
+          <Tooltip key={label}>
+            <TooltipTrigger asChild>
+              <button
+                type="button"
+                data-pill
+                aria-label={label}
+                className="relative z-10 flex size-10 items-center justify-center rounded-[1.25rem] text-muted-foreground transition-colors duration-300 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:size-11"
+              >
+                <Icon className="size-5" />
               </button>
             </TooltipTrigger>
-            <TooltipContent
-              side="bottom"
-              showArrow
-              animated
-              sideOffset={8}
-              icon={<Zap className="w-4 h-4" />}
-              title="Bottom Tooltip"
-              description="Renders cleanly below without clipping."
-            />
+            <TooltipContent side="right" variant="inverted" sideOffset={12} title={label} shortcut={keys} />
           </Tooltip>
-        </div>
-
-        {/* 2. Right Placement */}
-        <div className="self-start sm:self-auto order-2 sm:order-4">
-          <Tooltip>
-            <TooltipTrigger>
-              <button className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-border bg-card hover:bg-muted text-sm font-medium transition-colors">
-                <ArrowRight className="w-3.5 h-3.5 text-muted-foreground" />
-                <span>Right</span>
-              </button>
-            </TooltipTrigger>
-            <TooltipContent
-              side="right"
-              showArrow
-              animated
-              sideOffset={8}
-              icon={<Layers className="w-4 h-4" />}
-              title="Right Tooltip"
-              description="Anchored smoothly to the right edge."
-            />
-          </Tooltip>
-        </div>
-
-        {/* 3. Top Placement */}
-        <div className="self-center sm:self-auto order-3 sm:order-2">
-          <Tooltip>
-            <TooltipTrigger>
-              <button className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-border bg-card hover:bg-muted text-sm font-medium transition-colors">
-                <ArrowUp className="w-3.5 h-3.5 text-muted-foreground" />
-                <span>Top</span>
-              </button>
-            </TooltipTrigger>
-            <TooltipContent
-              side="top"
-              showArrow
-              animated
-              sideOffset={8}
-              icon={<Sparkles className="w-4 h-4" />}
-              title="Top Tooltip"
-              description="Positioned dynamically above the trigger."
-            />
-          </Tooltip>
-        </div>
-
-        {/* 4. Left Placement */}
-        <div className="self-end sm:self-auto order-4 sm:order-1">
-          <Tooltip>
-            <TooltipTrigger>
-              <button className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-border bg-card hover:bg-muted text-sm font-medium transition-colors">
-                <ArrowLeft className="w-3.5 h-3.5 text-muted-foreground" />
-                <span>Left</span>
-              </button>
-            </TooltipTrigger>
-            <TooltipContent
-              side="left"
-              showArrow
-              animated
-              sideOffset={8}
-              icon={<Compass className="w-4 h-4" />}
-              title="Left Tooltip"
-              description="Attached to the left side with portal layout."
-            />
-          </Tooltip>
-        </div>
+        ))}
       </div>
     </TooltipProvider>
   );
 }`;
 
-export const usageStaggered = `import {
+export const usageFieldHelp = `import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/custom/blocks/TooltipBlock";
 import {
-  ArrowDown,
-  ArrowLeft,
-  ArrowRight,
-  ArrowUp,
-  Compass,
-  Layers,
-  Sparkles,
-  Zap,
-} from "lucide-react";
+  CircleHelpIcon,
+} from "@/components/custom/ui/animated-icons";
 
-export default function StaggeredTooltip() {
+export default function FieldHelp() {
+  const fields = [
+    {
+      label: "API key",
+      value: "sk_live_4f9a…c21e",
+      title: "Keep this secret",
+      description: "It signs every server request. Rotate it from Settings if it ever leaks.",
+    },
+    {
+      label: "Webhook URL",
+      value: "https://acme.dev/hooks/billing",
+      title: "Where events are sent",
+      description: "We POST a signed JSON payload here within seconds of each event.",
+    },
+  ];
+
   return (
     <TooltipProvider>
-      <div className="w-full max-w-xs sm:max-w-none flex flex-col sm:flex-row sm:items-center sm:justify-center gap-7 sm:gap-6">
-        {/* 1. Bottom Placement */}
-        <div className="self-center sm:self-auto order-1 sm:order-3">
-          <Tooltip>
-            <TooltipTrigger>
-              <button className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-border bg-card hover:bg-muted text-sm font-medium transition-colors">
-                <ArrowDown className="w-3.5 h-3.5 text-muted-foreground" />
-                <span>Bottom</span>
-              </button>
-            </TooltipTrigger>
-            <TooltipContent
-              side="bottom"
-              showArrow
-              animated
-              staggered
-              sideOffset={8}
-              icon={<Zap className="w-4 h-4" />}
-              title="Bottom Tooltip"
-              description="Renders cleanly below without clipping."
-            />
-          </Tooltip>
-        </div>
-
-        {/* 2. Right Placement */}
-        <div className="self-start sm:self-auto order-2 sm:order-4">
-          <Tooltip>
-            <TooltipTrigger>
-              <button className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-border bg-card hover:bg-muted text-sm font-medium transition-colors">
-                <ArrowRight className="w-3.5 h-3.5 text-muted-foreground" />
-                <span>Right</span>
-              </button>
-            </TooltipTrigger>
-            <TooltipContent
-              side="right"
-              showArrow
-              animated
-              staggered
-              sideOffset={8}
-              icon={<Layers className="w-4 h-4" />}
-              title="Right Tooltip"
-              description="Anchored smoothly to the right edge."
-            />
-          </Tooltip>
-        </div>
-
-        {/* 3. Top Placement */}
-        <div className="self-center sm:self-auto order-3 sm:order-2">
-          <Tooltip>
-            <TooltipTrigger>
-              <button className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-border bg-card hover:bg-muted text-sm font-medium transition-colors">
-                <ArrowUp className="w-3.5 h-3.5 text-muted-foreground" />
-                <span>Top</span>
-              </button>
-            </TooltipTrigger>
-            <TooltipContent
-              side="top"
-              showArrow
-              animated
-              staggered
-              sideOffset={8}
-              icon={<Sparkles className="w-4 h-4" />}
-              title="Top Tooltip"
-              description="Positioned dynamically above the trigger."
-            />
-          </Tooltip>
-        </div>
-
-        {/* 4. Left Placement */}
-        <div className="self-end sm:self-auto order-4 sm:order-1">
-          <Tooltip>
-            <TooltipTrigger>
-              <button className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-border bg-card hover:bg-muted text-sm font-medium transition-colors">
-                <ArrowLeft className="w-3.5 h-3.5 text-muted-foreground" />
-                <span>Left</span>
-              </button>
-            </TooltipTrigger>
-            <TooltipContent
-              side="left"
-              showArrow
-              animated
-              staggered
-              sideOffset={8}
-              icon={<Compass className="w-4 h-4" />}
-              title="Left Tooltip"
-              description="Attached to the left side with portal layout."
-            />
-          </Tooltip>
-        </div>
+      <div className="w-full max-w-sm space-y-3 rounded-[1.75rem] bg-card p-4 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] sm:p-5">
+        {fields.map((f) => (
+          <div key={f.label} className="space-y-1.5">
+            <div className="flex items-center gap-1.5">
+              <label className="text-xs font-medium text-foreground sm:text-sm">{f.label}</label>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <button
+                    type="button"
+                    aria-label={\`About \${f.label}\`}
+                    className="flex size-5 items-center justify-center rounded-full text-muted-foreground transition-colors duration-300 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                  >
+                    <CircleHelpIcon className="size-3.5" />
+                  </button>
+                </TooltipTrigger>
+                <TooltipContent side="top" align="start" title={f.title} description={f.description} />
+              </Tooltip>
+            </div>
+            <div className="truncate rounded-full bg-[#F7F7F6] px-4 py-2.5 font-mono text-xs text-muted-foreground dark:bg-background/50">
+              {f.value}
+            </div>
+          </div>
+        ))}
       </div>
     </TooltipProvider>
   );
 }`;
 
-export const usageExpand = `import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/custom/blocks/TooltipBlock";
-import {
-  ArrowDown,
-  ArrowLeft,
-  ArrowRight,
-  ArrowUp,
-  Compass,
-  Layers,
-  Sparkles,
-  Zap,
-} from "lucide-react";
-
-export default function ExpandTooltip() {
-  return (
-    <TooltipProvider>
-      <div className="w-full max-w-xs sm:max-w-none flex flex-col sm:flex-row sm:items-center sm:justify-center gap-7 sm:gap-6">
-        {/* 1. Bottom Placement (Height expands downwards) */}
-        <div className="self-center sm:self-auto order-1 sm:order-3">
-          <Tooltip>
-            <TooltipTrigger>
-              <button className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-border bg-card hover:bg-muted text-sm font-medium transition-colors">
-                <ArrowDown className="w-3.5 h-3.5 text-muted-foreground" />
-                <span>Bottom</span>
-              </button>
-            </TooltipTrigger>
-            <TooltipContent
-              side="bottom"
-              showArrow
-              expand
-              sideOffset={8}
-              icon={<Zap className="w-4 h-4" />}
-              title="Bottom Tooltip"
-              description="Renders cleanly below without clipping."
-            />
-          </Tooltip>
-        </div>
-
-        {/* 2. Right Placement (Width expands rightwards) */}
-        <div className="self-start sm:self-auto order-2 sm:order-4">
-          <Tooltip>
-            <TooltipTrigger>
-              <button className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-border bg-card hover:bg-muted text-sm font-medium transition-colors">
-                <ArrowRight className="w-3.5 h-3.5 text-muted-foreground" />
-                <span>Right</span>
-              </button>
-            </TooltipTrigger>
-            <TooltipContent
-              side="right"
-              showArrow
-              expand
-              sideOffset={8}
-              icon={<Layers className="w-4 h-4" />}
-              title="Right Tooltip"
-              description="Anchored smoothly to the right edge."
-            />
-          </Tooltip>
-        </div>
-
-        {/* 3. Top Placement (Height expands upwards) */}
-        <div className="self-center sm:self-auto order-3 sm:order-2">
-          <Tooltip>
-            <TooltipTrigger>
-              <button className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-border bg-card hover:bg-muted text-sm font-medium transition-colors">
-                <ArrowUp className="w-3.5 h-3.5 text-muted-foreground" />
-                <span>Top</span>
-              </button>
-            </TooltipTrigger>
-            <TooltipContent
-              side="top"
-              showArrow
-              expand
-              sideOffset={8}
-              icon={<Sparkles className="w-4 h-4" />}
-              title="Top Tooltip"
-              description="Positioned dynamically above the trigger."
-            />
-          </Tooltip>
-        </div>
-
-        {/* 4. Left Placement (Width expands leftwards) */}
-        <div className="self-end sm:self-auto order-4 sm:order-1">
-          <Tooltip>
-            <TooltipTrigger>
-              <button className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-border bg-card hover:bg-muted text-sm font-medium transition-colors">
-                <ArrowLeft className="w-3.5 h-3.5 text-muted-foreground" />
-                <span>Left</span>
-              </button>
-            </TooltipTrigger>
-            <TooltipContent
-              side="left"
-              showArrow
-              expand
-              sideOffset={8}
-              icon={<Compass className="w-4 h-4" />}
-              title="Left Tooltip"
-              description="Attached to the left side with portal layout."
-            />
-          </Tooltip>
-        </div>
-      </div>
-    </TooltipProvider>
-  );
-}`;
-
-<ExampleShowcase minHeight={310} headingLevel={2}
+<ExampleShowcase
+  minHeight={260}
+  headingLevel={2}
   name="tooltip"
+  colorControl={false}
   columns={1}
   installation={<Installation name="tooltip" usage="below" />}
   examples={[
     {
-      title: "Without Arrow",
+      title: "Editor toolbar",
+      description: "Icon buttons with a label, a hint and their shortcut. One pill follows the pointer; the tooltip glides between buttons.",
       propNotes: [
-        {
-          prop: "side",
-          effect:
-            "renders the tooltip on `left`, `top`, `bottom`, or `right` without an indicator arrow.",
-        },
-        {
-          prop: "icon / title / des",
-          effect:
-            "renders a matching-height icon badge on the left, a single-line title, and single-line description.",
-        },
+        { lead: "Pass", prop: "shortcut", value: '["⌘", "B"]', effect: "to show key chips beside the title." },
+        { lead: "Wrap", prop: "TooltipProvider", effect: "around the group so the next tooltip opens at once and glides over from the last." },
       ],
-      props: { example: "no-arrow" },
-      usage: usageNoArrow,
+      props: { example: "toolbar" },
+      ground: "stone",
+      usage: usageToolbar,
       code: extractCode("src/components/custom/blocks/TooltipBlock.tsx"),
     },
     {
-      title: "With Arrow",
+      title: "Team presence",
+      description: "Faces with their name, role and status on hover.",
       propNotes: [
-        {
-          lead: "Use",
-          prop: "showArrow",
-          value: "true",
-          effect:
-            "on `TooltipContent` to anchor a directional pointer arrow.",
-        },
+        { lead: "Use", prop: "showArrow", effect: "for a pointer toward a small target such as a face." },
+        { prop: "title / description", effect: "give a bold name over a muted line." },
       ],
-      props: { example: "arrow" },
-      usage: usageArrow,
+      props: { example: "team" },
+      ground: "stone",
+      usage: usageTeam,
     },
     {
-      title: "With Arrow & Animated",
+      title: "App rail",
+      description: "A collapsed sidebar whose labels and go-to keys appear beside each icon.",
       propNotes: [
-        {
-          lead: "Use",
-          prop: "animated",
-          value: "true",
-          effect:
-            "for a smooth pull-out emergence animation sliding gently out from the trigger.",
-        },
+        { lead: "Use", prop: "variant", value: '"inverted"', effect: "for the dark pill, with side set to right for a rail on the left edge." },
       ],
-      props: { example: "animated" },
-      usage: usageAnimated,
+      props: { example: "dock" },
+      ground: "stone",
+      usage: usageDock,
     },
     {
-      title: "With Staggered Content Animation",
+      title: "Field help",
+      description: "An info icon beside a form label explains the field in two lines.",
       propNotes: [
-        {
-          lead: "Use",
-          prop: "staggered",
-          value: "true",
-          effect:
-            "along with `animated` for a sequential entrance where the icon appears first, followed by the title, and then the description.",
-        },
+        { lead: "Use", prop: "align", value: '"start"', effect: "to keep a long tip anchored to the small help icon." },
       ],
-      props: { example: "staggered" },
-      usage: usageStaggered,
-    },
-    {
-      title: "With Expanding Content",
-      propNotes: [
-        {
-          lead: "Use",
-          prop: "expand",
-          value: "true",
-          effect:
-            "to open as a compact title badge first, then smoothly expand its height (for top/bottom) or width (for left/right) to unveil the description.",
-        },
-      ],
-      props: { example: "expand" },
-      usage: usageExpand,
+      props: { example: "field-help" },
+      ground: "stone",
+      usage: usageFieldHelp,
     },
   ]}
 />
 
 ## About Shadcn Tooltip
 
-**What it is.** `TooltipProvider`, `Tooltip`, `TooltipTrigger`, and `TooltipContent` render hover/focus hints with optional `showArrow`, `animated` pull-out, `staggered` icon/title/description entrance, and `expand` reveal modes.
+**What it is.** `Tooltip`, `TooltipTrigger` and `TooltipContent` show a non-interactive hint on hover or keyboard focus. Content is a plain label, or a title with a description, an icon badge and key chips. `TooltipProvider` groups tooltips so the second one opens at once and glides from the first.
 
-**How it is built.** Portals into `document.body` via `createPortal` with dynamic positioning so `overflow-hidden` containers never clip the bubble.
+**How it is built.** The bubble portals into `document.body`, so `overflow` never clips it, and flips to the opposite side when it has no room. Entrances and exits use the Web Animations API (blur, a short rise from the trigger, then the content cascading in), with no animation library. Colours are theme tokens (`bg-card`, or `bg-foreground` for `variant="inverted"`) lit by a soft shadow, not a border. Reduced motion shows the end state at once.
 
-**When to use it.** Use `Tooltip` for non-interactive hover/focus labels and shortcut hints. When the popup needs clickable buttons, links, or forms inside it, use <DocLink to="popover">Popover</DocLink>.
+**When to use it.** Use it for labels on icon-only buttons, shortcut hints and one-line explanations. Text stays at 11px below the `sm` breakpoint and the box never exceeds the viewport. When the panel needs clicks, use <DocLink to="popover">Popover</DocLink>.
 
 ## For AI agents
 
@@ -639,16 +289,18 @@ export default function ExpandTooltip() {
 
 **When to use**
 
-- Hover and keyboard-focus hints on icon buttons, nav items, and status badges (`showArrow`, `animated`, `staggered`, `expand`)
+- Hover and keyboard-focus hints on icon buttons, rails, avatars and form help icons
 
-**When not to use**
+**When not to**
 
-- Interactive menus or forms inside the popup — use <DocLink to="popover">Popover</DocLink>
+- Anything the user must click inside the panel: use <DocLink to="popover">Popover</DocLink>
+- Essential information that must show on touch without a tap: put it in the page
 
 **Agent notes**
 
-- Named exports: `TooltipProvider`, `Tooltip`, `TooltipTrigger`, `TooltipContent` from `@/components/custom/blocks/TooltipBlock`
-- Supports structured `icon`, `title`, and `des` props on `TooltipContent` alongside `side="top" | "bottom" | "left" | "right"`
+- Named exports `TooltipProvider`, `Tooltip`, `TooltipTrigger`, `TooltipContent` from `@/components/custom/blocks/TooltipBlock`; wrap a group in `TooltipProvider` for the glide
+- Use `<TooltipTrigger asChild>` around a button so the button itself is the anchor and the only tab stop
+- `variant` is `default` (white card) or `inverted` (dark pill); ask the user which they want
 
 </AgentBrief>
 
@@ -657,320 +309,50 @@ export default function ExpandTooltip() {
 <div className="overflow-x-auto">
   <table>
     <thead>
-      <tr>
-        <th>Component</th>
-        <th>Prop</th>
-        <th>Type</th>
-        <th>Default</th>
-        <th>Description</th>
-      </tr>
+      <tr><th>Component</th><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr>
     </thead>
     <tbody>
-      <tr>
-        <td>
-          <code>Tooltip</code>
-        </td>
-        <td>
-          <code>delayDuration</code>
-        </td>
-        <td>
-          <code>number</code>
-        </td>
-        <td>
-          <code>200</code>
-        </td>
-        <td>
-          The time (in milliseconds) a user must hover over the trigger before
-          the tooltip opens.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>TooltipContent</code>
-        </td>
-        <td>
-          <code>side</code>
-        </td>
-        <td>
-          <code>"top" | "bottom" | "left" | "right"</code>
-        </td>
-        <td>
-          <code>"top"</code>
-        </td>
-        <td>
-          The preferred side of the trigger to render the tooltip content.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>TooltipContent</code>
-        </td>
-        <td>
-          <code>align</code>
-        </td>
-        <td>
-          <code>"start" | "center" | "end"</code>
-        </td>
-        <td>
-          <code>"center"</code>
-        </td>
-        <td>
-          The preferred alignment against the chosen side. For example,{" "}
-          <code>side="top" align="end"</code> anchors the bottom-right corner of
-          the tooltip to the top-right corner of the trigger.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>TooltipContent</code>
-        </td>
-        <td>
-          <code>sideOffset</code>
-        </td>
-        <td>
-          <code>number</code>
-        </td>
-        <td>
-          <code>6</code>
-        </td>
-        <td>
-          The distance (in pixels) from the edge of the trigger element to the
-          tooltip bubble.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>TooltipContent</code>
-        </td>
-        <td>
-          <code>showArrow</code>
-        </td>
-        <td>
-          <code>boolean</code>
-        </td>
-        <td>
-          <code>false</code>
-        </td>
-        <td>
-          Whether to render an adaptive pointer arrow anchoring the tooltip bubble to its trigger.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>TooltipContent</code>
-        </td>
-        <td>
-          <code>animated</code>
-        </td>
-        <td>
-          <code>boolean</code>
-        </td>
-        <td>
-          <code>false</code>
-        </td>
-        <td>
-          Whether to enable the smooth pull-out animation that slides gently out from the trigger.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>TooltipContent</code>
-        </td>
-        <td>
-          <code>staggered</code>
-        </td>
-        <td>
-          <code>boolean</code>
-        </td>
-        <td>
-          <code>false</code>
-        </td>
-        <td>
-          Whether to animate child elements (icon &rarr; title &rarr; description) in a smooth staggered cascade.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>TooltipContent</code>
-        </td>
-        <td>
-          <code>expand</code>
-        </td>
-        <td>
-          <code>boolean</code>
-        </td>
-        <td>
-          <code>false</code>
-        </td>
-        <td>
-          Whether to start with only title space and smoothly expand height (for top/bottom) or width (for left/right) to unveil the description.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>TooltipContent</code>
-        </td>
-        <td>
-          <code>arrowClassName</code>
-        </td>
-        <td>
-          <code>string</code>
-        </td>
-        <td>
-          <code>undefined</code>
-        </td>
-        <td>
-          Optional Tailwind CSS classes for custom styling on the pointer arrow.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>TooltipContent</code>
-        </td>
-        <td>
-          <code>icon</code>
-        </td>
-        <td>
-          <code>React.ReactNode</code>
-        </td>
-        <td>
-          <code>undefined</code>
-        </td>
-        <td>
-          Optional leading icon rendered on the left inside a background badge container that matches the content height.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>TooltipContent</code>
-        </td>
-        <td>
-          <code>iconClassName</code>
-        </td>
-        <td>
-          <code>string</code>
-        </td>
-        <td>
-          <code>undefined</code>
-        </td>
-        <td>
-          Optional Tailwind CSS classes for custom styling on the icon background badge container.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>TooltipContent</code>
-        </td>
-        <td>
-          <code>title</code>
-        </td>
-        <td>
-          <code>React.ReactNode</code>
-        </td>
-        <td>
-          <code>undefined</code>
-        </td>
-        <td>
-          Optional header title rendered in bold to the right of the icon (single line). If omitted, no title is rendered.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>TooltipContent</code>
-        </td>
-        <td>
-          <code>description</code>
-        </td>
-        <td>
-          <code>React.ReactNode</code>
-        </td>
-        <td>
-          <code>undefined</code>
-        </td>
-        <td>
-          Optional descriptive text rendered underneath the title (single line). If only description is passed, it cleanly renders just the description.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>TooltipContent</code>
-        </td>
-        <td>
-          <code>des</code>
-        </td>
-        <td>
-          <code>React.ReactNode</code>
-        </td>
-        <td>
-          <code>undefined</code>
-        </td>
-        <td>
-          Shorthand alias for <code>description</code>.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <code>TooltipArrow</code>
-        </td>
-        <td>
-          <code>className</code>
-        </td>
-        <td>
-          <code>string</code>
-        </td>
-        <td>
-          <code>undefined</code>
-        </td>
-        <td>
-          Standalone arrow sub-component that automatically reads side and align to anchor the bubble.
-        </td>
-      </tr>
-      <tr>
-        <td>
-          <strong>All Components</strong>
-        </td>
-        <td>
-          <code>className</code>
-        </td>
-        <td>
-          <code>string</code>
-        </td>
-        <td>
-          <code>undefined</code>
-        </td>
-        <td>
-          Standard Tailwind overrides. Useful for overriding background colors
-          or text sizing on the <code>TooltipContent</code>.
-        </td>
-      </tr>
+      <tr><td><code>TooltipProvider</code></td><td><code>delayDuration</code></td><td><code>number</code></td><td><code>200</code></td><td>Milliseconds a first hover waits before opening.</td></tr>
+      <tr><td><code>TooltipProvider</code></td><td><code>skipDelayDuration</code></td><td><code>number</code></td><td><code>300</code></td><td>After one tooltip closes, a neighbour opened within this time shows at once and glides over.</td></tr>
+      <tr><td><code>Tooltip</code></td><td><code>delayDuration</code></td><td><code>number</code></td><td>provider</td><td>Overrides the provider's delay for this tooltip.</td></tr>
+      <tr><td><code>TooltipTrigger</code></td><td><code>asChild</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Anchors to the child element instead of a wrapper.</td></tr>
+      <tr><td><code>TooltipContent</code></td><td><code>side</code></td><td><code>"top" | "right" | "bottom" | "left"</code></td><td><code>"top"</code></td><td>Preferred side. It flips when there is no room.</td></tr>
+      <tr><td><code>TooltipContent</code></td><td><code>align</code></td><td><code>"start" | "center" | "end"</code></td><td><code>"center"</code></td><td>Alignment along the trigger's edge.</td></tr>
+      <tr><td><code>TooltipContent</code></td><td><code>sideOffset</code></td><td><code>number</code></td><td><code>8</code></td><td>Gap in px from the trigger.</td></tr>
+      <tr><td><code>TooltipContent</code></td><td><code>variant</code></td><td><code>"default" | "inverted"</code></td><td><code>"default"</code></td><td>White card or dark pill.</td></tr>
+      <tr><td><code>TooltipContent</code></td><td><code>title / description / icon</code></td><td><code>ReactNode</code></td><td>none</td><td>A bold line, a muted line and an icon badge. <code>des</code> is an alias for <code>description</code>.</td></tr>
+      <tr><td><code>TooltipContent</code></td><td><code>shortcut</code></td><td><code>string | string[]</code></td><td>none</td><td>Key chips, such as <code>["⌘", "K"]</code>.</td></tr>
+      <tr><td><code>TooltipContent</code></td><td><code>showArrow</code></td><td><code>boolean</code></td><td><code>false</code></td><td>A pointer toward the trigger.</td></tr>
+      <tr><td><code>TooltipContent</code></td><td><code>animated</code></td><td><code>boolean</code></td><td><code>true</code></td><td>Set <code>false</code> to skip the blur entrance.</td></tr>
     </tbody>
   </table>
 </div>
 
 ## Works with other components
 
-- Pair `Tooltip` with icon-only <DocLink to="button">Button</DocLink>, <DocLink to="toggle">Toggle</DocLink>, and <DocLink to="kbd">Kbd</DocLink> shortcuts.
-- Upgrade to <DocLink to="popover">Popover</DocLink> if users need to click inside the floating panel.
+- Pair it with icon-only <DocLink to="button">Button</DocLink> and <DocLink to="toggle">Toggle</DocLink> controls.
+- Show shortcuts with the <DocLink to="kbd">Kbd</DocLink> block when you need raised keycaps outside a tooltip.
+- Use <DocLink to="popover">Popover</DocLink> when users must click inside the floating panel.
 
-## How do I add a tooltip to a button in React?
+## How do I add a tooltip to an icon button?
 
-Wrap the app area in `TooltipProvider`, then use `Tooltip` with a `TooltipTrigger` around your button and a `TooltipContent` for the text. The content renders through a portal, so parent `overflow` clipping does not cut it off. It opens on hover and on keyboard focus.
+Wrap the button in `<TooltipTrigger asChild>`, inside a `Tooltip`, and add a `TooltipContent` with a `title`. Give the button an `aria-label`, since the tooltip is a hint and not its name. It opens on hover and on keyboard focus (not on a mouse click).
 
-## How do I enable the arrow and staggered entrance animations?
+## How do tooltips glide between neighbouring buttons?
 
-Pass `showArrow` on `TooltipContent` for the directional pointer, `animated` for the pull-out slide, `staggered` for a sequential icon, title and description entrance, or `expand` to open as a compact title badge first. All four default to `false`.
+Put them under one `TooltipProvider`. When a tooltip closes and another trigger is entered within `skipDelayDuration` (300 ms), the new one skips the delay and slides in from where the last one sat.
+
+## How do I show a keyboard shortcut?
+
+Pass `shortcut={["⌘", "K"]}` on `TooltipContent`. Each entry becomes a small key chip beside the title. For raised, platform-aware keys elsewhere use the Kbd block.
+
+## Does it work on touch devices?
+
+Touch has no hover, so a tap shows the tooltip for about two seconds and then it steps away. Keep essential information on the page itself.
 
 ## How do I change where the tooltip appears?
 
-Set `side` on `TooltipContent` to `"top"`, `"bottom"`, `"left"` or `"right"`, and `align` to `"start"`, `"center"` or `"end"`. `sideOffset` is the gap in pixels from the trigger and defaults to `6`. The default side is `"top"`.
-
-## How do I delay how fast the tooltip opens?
-
-Set `delayDuration` on `Tooltip` in milliseconds. It defaults to `200`, which is how long the user must hover before it opens. Use a larger number for dense toolbars where accidental hovers should stay quiet. A smaller value opens it more eagerly.
-
-## Can I put an icon, title and description in a tooltip?
-
-Yes. `TooltipContent` accepts `icon`, `title` and `description`, with `des` as a shorthand alias for `description`. The icon sits in a badge on the left and the title is bold. Use <DocLink to="popover">Popover</DocLink> instead when users need to click inside the floating content.
+Set `side` and `align` on `TooltipContent`. If the preferred side has no room, it flips to the opposite one, and the box is kept inside the viewport with the arrow still pointing at the trigger.
 
 <DocsJsonLd slug="tooltip" />
 <FaqJsonLd slug="tooltip" />

@@ -1,224 +1,231 @@
 "use client";
 
-import { ToastPosition, ToastProvider, ToastVariant } from "@/components/custom/blocks/ToastBlock";
+import { ToastProvider, type ToastPosition, type ToastVariant } from "@/components/custom/blocks/ToastBlock";
 import { useToast } from "@/components/custom/blocks/toast-context";
+import { cn } from "@/lib/utils";
+import { useEffect, useRef, useState } from "react";
+import { Dot, PRIMARY, POSITIONS, PillPicker, WELL } from "./sonner-demo";
 
-type ExampleMode = "all" | "basic" | "types" | "action" | "persistent" | "stack";
+type Example = "basic" | "types" | "action" | "update" | "collapsed" | "position";
 
-const TRIGGER =
-  "px-6 py-2.5 text-sm font-semibold rounded-xl transition-colors shadow-sm";
+const KEEP = { duration: Infinity };
 
-const ToastButtons = ({ example = "all" }: { example?: ExampleMode }) => {
-  const { toast } = useToast();
+/** The buttons live below the provider, the way they would in an app. */
+function Buttons({
+  example,
+  position,
+  onPosition,
+}: {
+  example: Example;
+  position: ToastPosition;
+  onPosition: (value: ToastPosition) => void;
+}) {
+  const { toast, clear } = useToast();
+  const [saving, setSaving] = useState(false);
+  const count = useRef(0);
+
+  // Open already stacked: a few real-looking notifications that stay put.
+  useEffect(() => {
+    const seeds: Record<Example, (() => void)[]> = {
+      basic: [
+        () => toast({ type: "info", title: "Role updated", description: "Priya Nair is now an admin of Northwind.", meta: "8m", ...KEEP }),
+        () => toast({ type: "success", title: "Settings saved", description: "Your notification preferences were updated.", meta: "2m", ...KEEP }),
+      ],
+      types: [
+        () => toast({ type: "warning", title: "Storage almost full", description: "You have used 92% of your 10 GB plan.", ...KEEP }),
+        () => toast({ type: "error", title: "Payment failed", description: "Your card was declined. Try another payment method.", ...KEEP }),
+        () => toast({ type: "success", title: "Changes saved", description: "Your profile is up to date.", ...KEEP }),
+      ],
+      action: [
+        () => toast({ title: "Invite sent to sam@acme.com", description: "They have 7 days to accept.", cancel: { label: "Revoke" }, ...KEEP }),
+        () => toast({ title: "Conversation archived", description: "Moved out of your inbox.", action: { label: "Undo" }, cancel: { label: "Dismiss" }, ...KEEP }),
+      ],
+      update: [() => toast({ type: "success", title: "Report exported", description: "q3-revenue.csv is in your downloads.", ...KEEP })],
+      collapsed: [
+        () => toast({ type: "success", title: "File uploaded", description: "notes.md", ...KEEP }),
+        () => toast({ type: "success", title: "File uploaded", description: "invoice-114.pdf", ...KEEP }),
+        () => toast({ type: "success", title: "File uploaded", description: "report-q3.pdf", ...KEEP }),
+      ],
+      position: [() => toast({ title: "Notifications live here", description: "Pick a corner below.", ...KEEP })],
+    };
+    const timers = seeds[example].map((fire, i) => setTimeout(fire, 150 + i * 240));
+    return () => timers.forEach(clearTimeout);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [example]);
 
   if (example === "basic") {
     return (
-      <div className="flex flex-wrap items-center justify-center gap-4 relative z-10">
-        <button
-          onClick={() =>
+      <button
+        type="button"
+        disabled={saving}
+        className={cn(PRIMARY, "disabled:opacity-60")}
+        onClick={() => {
+          setSaving(true);
+          setTimeout(() => {
+            setSaving(false);
             toast({
-              title: "Message sent",
-              description: "We'll let you know as soon as they reply.",
-            })
-          }
-          className="px-6 py-2.5 bg-primary text-primary-foreground text-sm font-semibold rounded-xl transition-colors shadow-sm hover:opacity-90 cursor-pointer"
-        >
-          Show toast
-        </button>
-      </div>
+              type: "success",
+              title: "Changes saved",
+              description: "Your workspace settings are up to date.",
+              meta: "now",
+            });
+          }, 700);
+        }}
+      >
+        {saving ? "Saving…" : "Save changes"}
+      </button>
     );
   }
 
   if (example === "types") {
-    const types = [
-      { type: "success", label: "Success", title: "Action completed", description: "Your file has been uploaded successfully.", className: "text-white bg-emerald-600 hover:bg-emerald-700" },
-      { type: "error", label: "Error", title: "Connection failed", description: "Could not connect to the database.", className: "text-white bg-red-600 hover:bg-red-700" },
-      { type: "warning", label: "Warning", title: "Storage almost full", description: "You've used 92% of your quota.", className: "text-white bg-amber-500 hover:bg-amber-600" },
-      { type: "info", label: "Info", title: "Update available", description: "A new version is ready to install.", className: "text-white bg-blue-600 hover:bg-blue-700" },
-      { type: "default", label: "Default", title: "Message sent", description: undefined, className: "bg-primary text-primary-foreground hover:bg-primary/90" },
-    ] as const;
-
     return (
-      <div className="flex flex-wrap items-center justify-center gap-3 relative z-10">
-        {types.map((t) => (
-          <button
-            key={t.type}
-            onClick={() =>
-              toast({
-                title: t.title,
-                description: t.description,
-                type: t.type,
-              })
-            }
-            className={`${TRIGGER} ${t.className}`}
-          >
-            {t.label}
-          </button>
-        ))}
-      </div>
-    );
-  }
-
-  if (example === "stack") {
-    const types = [
-      { type: "success", label: "Success", title: "Changes saved", description: "Your profile has been updated.", className: "text-white bg-emerald-600 hover:bg-emerald-700" },
-      { type: "warning", label: "Warning", title: "Storage almost full", description: "You've used 92% of your quota.", className: "text-white bg-amber-500 hover:bg-amber-600" },
-      { type: "error", label: "Error", title: "Connection failed", description: "Could not connect to the database.", className: "text-white bg-red-600 hover:bg-red-700" },
-      { type: "info", label: "Info", title: "Update available", description: "A new version is ready to install.", className: "text-white bg-blue-600 hover:bg-blue-700" },
-    ] as const;
-
-    return (
-      <div className="flex flex-wrap items-center justify-center gap-3 relative z-10">
-        {types.map((t) => (
-          <button
-            key={t.type}
-            onClick={() =>
-              toast({
-                title: t.title,
-                description: t.description,
-                type: t.type,
-              })
-            }
-            className={`${TRIGGER} ${t.className}`}
-          >
-            {t.label}
-          </button>
-        ))}
-      </div>
+      <>
+        <button type="button" className={WELL} onClick={() => toast({ type: "success", title: "Changes saved", description: "Your profile is up to date." })}>
+          <Dot className="bg-emerald-500" />
+          Success
+        </button>
+        <button type="button" className={WELL} onClick={() => toast({ type: "error", title: "Payment failed", description: "Your card was declined. Try another payment method." })}>
+          <Dot className="bg-red-500" />
+          Error
+        </button>
+        <button type="button" className={WELL} onClick={() => toast({ type: "warning", title: "Storage almost full", description: "You have used 92% of your 10 GB plan." })}>
+          <Dot className="bg-amber-500" />
+          Warning
+        </button>
+        <button type="button" className={WELL} onClick={() => toast({ type: "info", title: "Scheduled maintenance", description: "Sunday 02:00 UTC, about 15 minutes." })}>
+          <Dot className="bg-blue-500" />
+          Info
+        </button>
+      </>
     );
   }
 
   if (example === "action") {
     return (
-      <div className="flex flex-wrap items-center justify-center gap-4 relative z-10">
+      <>
         <button
+          type="button"
+          className={PRIMARY}
           onClick={() =>
             toast({
-              title: "Update available",
-              description: "A new version of the app is ready to install.",
-              type: "info",
-              action: {
-                label: "Install Now",
-                onClick: () => console.log("Installing..."),
-              },
+              title: "Conversation archived",
+              description: "Moved out of your inbox.",
+              action: { label: "Undo", onClick: () => toast({ type: "success", title: "Restored to your inbox" }) },
+              cancel: { label: "Dismiss" },
             })
           }
-          className={`${TRIGGER} bg-primary text-primary-foreground hover:opacity-90 cursor-pointer`}
         >
-          Toast with action
+          Archive conversation
         </button>
-      </div>
+        <button
+          type="button"
+          className={WELL}
+          onClick={() =>
+            toast({
+              type: "error",
+              title: "report-q3.pdf moved to trash",
+              description: "Deleted for good in 30 days.",
+              action: { label: "Undo", onClick: () => toast({ type: "success", title: "report-q3.pdf restored" }) },
+            })
+          }
+        >
+          Delete file
+        </button>
+      </>
     );
   }
 
-  if (example === "persistent") {
+  if (example === "update") {
     return (
-      <div className="flex flex-wrap items-center justify-center gap-4 relative z-10">
-        <button
-          onClick={() =>
+      <button
+        type="button"
+        className={PRIMARY}
+        onClick={() => {
+          // The same id swaps the toast's content where it stands.
+          const id = toast({ type: "loading", title: "Uploading design-system.fig", description: "48 MB · about 3 seconds left" });
+          setTimeout(() => {
             toast({
-              title: "Upload in progress",
-              description: "This toast stays until you dismiss it.",
-              type: "info",
-              duration: 0,
-            })
-          }
-          className={`${TRIGGER} bg-primary text-primary-foreground hover:opacity-90 cursor-pointer`}
-        >
-          Persistent toast
-        </button>
-        <button
-          onClick={() =>
-            toast({
-              title: "Saved",
-              description: "This one disappears after 1.5 seconds.",
+              id,
               type: "success",
-              duration: 1500,
-            })
-          }
-          className={`${TRIGGER} text-white bg-emerald-600 hover:bg-emerald-700 cursor-pointer`}
-        >
-          Quick toast
-        </button>
-      </div>
+              title: "design-system.fig uploaded",
+              description: "Shared with 6 people in Northwind.",
+              action: { label: "Copy link" },
+            });
+          }, 2400);
+        }}
+      >
+        Upload a file
+      </button>
+    );
+  }
+
+  if (example === "collapsed") {
+    return (
+      <button
+        type="button"
+        className={PRIMARY}
+        onClick={() => toast({ type: "success", title: "File uploaded", description: `design-system-${++count.current}.fig` })}
+      >
+        Upload a file
+      </button>
     );
   }
 
   return (
-    <div className="flex flex-wrap items-center justify-center gap-4 relative z-10">
-      <button
-        onClick={() =>
-          toast({
-            title: "Action completed",
-            description: "Your file has been uploaded successfully.",
-            type: "success",
-          })
-        }
-        className="px-6 py-2.5 bg-emerald-600 text-white text-sm font-semibold rounded-xl hover:bg-emerald-700 transition-colors shadow-sm"
-      >
-        Success Toast
-      </button>
-      <button
-        onClick={() =>
-          toast({
-            title: "Connection failed",
-            description: "Could not connect to the database. Please try again.",
-            type: "error",
-          })
-        }
-        className="px-6 py-2.5 bg-red-600 text-white text-sm font-semibold rounded-xl hover:bg-red-700 transition-colors shadow-sm"
-      >
-        Error Toast
-      </button>
-      <button
-        onClick={() =>
-          toast({
-            title: "Update available",
-            description: "A new version of the app is ready to install.",
-            type: "info",
-            action: {
-              label: "Install Now",
-              onClick: () => console.log("Installing..."),
-            },
-          })
-        }
-        className="px-6 py-2.5 bg-blue-600 text-white text-sm font-semibold rounded-xl hover:bg-blue-700 transition-colors shadow-sm"
-      >
-        Info (with Action)
-      </button>
-      <button
-        onClick={() => toast({ title: "Message sent", type: "default" })}
-        className="px-6 py-2.5 bg-primary text-primary-foreground text-sm font-semibold rounded-xl transition-colors shadow-sm hover:opacity-90 cursor-pointer"
-      >
-        Default Simple
-      </button>
-    </div>
+    <PillPicker
+      label="Toast position"
+      value={position}
+      options={POSITIONS}
+      columns={3}
+      onChange={(value) => {
+        clear();
+        onPosition(value);
+        setTimeout(() => toast({ title: "Notifications live here", description: `Anchored to ${value}.`, ...KEEP }), 80);
+      }}
+    />
   );
-};
+}
 
 export default function ToastDemo({
+  example = "basic",
   variant = "default",
   position = "bottom-right",
-  stack = false,
-  example = "all",
+  expand = true,
 }: {
+  example?: Example;
   variant?: ToastVariant;
   position?: ToastPosition;
-  stack?: boolean;
-  /** Picks which trigger buttons the preview renders. "all" is the classic set. */
-  example?: ExampleMode;
+  expand?: boolean;
 }) {
+  const [activePosition, setActivePosition] = useState<ToastPosition>(position);
+
   return (
-    <div className="relative w-full flex flex-col items-center justify-center min-h-[500px]">
-      {/* We must wrap the preview area in the provider so the hooks work */}
-      <ToastProvider
-        key={`${variant}-${position}-${stack}`}
-        variant={variant}
-        position={position}
-        stack={stack}
-      >
-        <ToastButtons example={example} />
-      </ToastProvider>
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-3xl p-4 sm:p-6 md:p-8">
+        {/* The stage is the toasts' positioned ancestor, so they stay inside it. */}
+        <div
+          className={cn(
+            "relative flex min-h-[380px] w-full flex-col items-center gap-3",
+            example === "position" ? "justify-center" : "justify-start pt-2 sm:pt-4",
+          )}
+        >
+          <ToastProvider
+            contained
+            limit={3}
+            position={example === "position" ? activePosition : position}
+            variant={variant}
+            expand={example === "collapsed" ? false : expand}
+          >
+            <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-2 sm:gap-3">
+              <Buttons
+                example={example}
+                position={activePosition}
+                onPosition={setActivePosition}
+              />
+            </div>
+          </ToastProvider>
+        </div>
+      </div>
     </div>
   );
 }

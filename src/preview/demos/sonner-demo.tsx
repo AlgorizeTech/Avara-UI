@@ -2,32 +2,45 @@
 
 import { Toaster, type ToasterProps } from "@/components/custom/blocks/SonnerBlock";
 import { createToastStore } from "@/components/custom/blocks/sonner-store";
+import { useHoverPill } from "@/lib/animate";
 import { cn } from "@/lib/utils";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 type Position = NonNullable<ToasterProps["position"]>;
-type Example = "all" | "basic" | "types" | "action" | "stack" | "duration" | "position";
+type Example =
+  | "basic"
+  | "types"
+  | "action"
+  | "promise"
+  | "rich"
+  | "collapsed"
+  | "position";
 
 const SOFT = "ease-[cubic-bezier(0.22,1,0.36,1)]";
 
-/** Round primary action. */
-const PRIMARY = cn(
-  "inline-flex h-10 cursor-pointer items-center justify-center rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground",
+export const PRIMARY = cn(
+  "inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-full bg-primary px-4 text-[13px] font-medium text-primary-foreground sm:px-5 sm:text-sm",
   "transition-[background-color,transform] duration-500 hover:bg-primary/90 active:scale-[0.98]",
   "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
   SOFT,
 );
 
-/** Well-coloured secondary button with a status dot. */
-const WELL_BUTTON = cn(
-  "inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#F7F7F6] px-5 text-sm font-medium text-foreground",
+export const WELL = cn(
+  "inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#F7F7F6] px-4 text-[13px] font-medium text-foreground sm:px-5 sm:text-sm",
   "transition-[background-color,transform] duration-500 hover:bg-[#EFEFED] active:scale-[0.98]",
   "dark:bg-background/50 dark:hover:bg-background/70",
   "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
   SOFT,
 );
 
-const POSITIONS: { value: Position; label: string }[] = [
+export const Dot = ({ className }: { className: string }) => (
+  <span aria-hidden className={cn("size-2 rounded-full", className)} />
+);
+
+const AVATAR =
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,h_120,c_fill/v1790145139/pexels-photo-1036623-1790145143487.jpg";
+
+export const POSITIONS: { value: Position; label: string }[] = [
   { value: "top-left", label: "Top left" },
   { value: "top-center", label: "Top center" },
   { value: "top-right", label: "Top right" },
@@ -36,34 +49,25 @@ const POSITIONS: { value: Position; label: string }[] = [
   { value: "bottom-right", label: "Bottom right" },
 ];
 
-const colorMap: Record<string, string> = {
-  indigo: "#4f46e5",
-  rose: "#e11d48",
-  emerald: "#10b981",
-  lavender: "#9b8afb",
-  amber: "#f59e0b",
-  blue: "#3b82f6",
-};
-
-const getThemeColor = (color: string) => {
-  if (color.startsWith("#")) return color;
-  return colorMap[color] || "var(--primary)";
-};
-
-/**
- * The position picker: one pill slides to the chosen cell of the grid.
- */
-function PositionPicker({
+/** One pill glides to the chosen option; a fainter one follows the pointer. */
+export function PillPicker<T extends string>({
+  label,
   value,
+  options,
+  columns,
   onChange,
 }: {
-  value: Position;
-  onChange: (value: Position) => void;
+  label: string;
+  value: T;
+  options: { value: T; label: string }[];
+  columns: number;
+  onChange: (value: T) => void;
 }) {
   const cells = useRef<Record<string, HTMLButtonElement | null>>({});
   const [pill, setPill] = useState<{ x: number; y: number; w: number; h: number } | null>(null);
+  const { containerProps, pillRef } = useHoverPill<HTMLDivElement>();
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const measure = () => {
       const el = cells.current[value];
       if (el) setPill({ x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight });
@@ -75,10 +79,17 @@ function PositionPicker({
 
   return (
     <div
+      {...containerProps}
       role="radiogroup"
-      aria-label="Toast position"
-      className="relative grid w-full max-w-md grid-cols-3 gap-1 rounded-[1.25rem] bg-[#F7F7F6] p-1.5 dark:bg-background/50"
+      aria-label={label}
+      style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}
+      className="relative grid w-full max-w-md gap-1 rounded-[1.25rem] bg-[#F7F7F6] p-1.5 dark:bg-background/50"
     >
+      <span
+        ref={pillRef}
+        aria-hidden
+        className="pointer-events-none absolute left-0 top-0 rounded-2xl bg-foreground/[0.06] opacity-0"
+      />
       {pill && (
         <span
           aria-hidden
@@ -90,219 +101,253 @@ function PositionPicker({
           style={{ width: pill.w, height: pill.h, transform: `translate(${pill.x}px, ${pill.y}px)` }}
         />
       )}
-      {POSITIONS.map((p) => (
+      {options.map((option) => (
         <button
-          key={p.value}
+          key={option.value}
           ref={(el) => {
-            cells.current[p.value] = el;
+            cells.current[option.value] = el;
           }}
           type="button"
           role="radio"
-          aria-checked={value === p.value}
-          onClick={() => onChange(p.value)}
+          data-pill
+          aria-checked={value === option.value}
+          tabIndex={value === option.value ? 0 : -1}
+          onClick={() => onChange(option.value)}
           className={cn(
             "relative z-10 h-10 cursor-pointer rounded-2xl px-2 text-xs font-medium transition-colors duration-500 sm:text-sm",
             "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none",
-            value === p.value ? "text-foreground" : "text-muted-foreground hover:text-foreground",
+            value === option.value ? "text-foreground" : "text-muted-foreground hover:text-foreground",
           )}
         >
-          {p.label}
+          {option.label}
         </button>
       ))}
     </div>
   );
 }
 
-const Dot = ({ className }: { className: string }) => (
-  <span aria-hidden className={cn("size-2 rounded-full", className)} />
-);
-
 export default function SonnerDemo({
-  color = "primary",
+  example = "basic",
   position = "bottom-right",
-  expand = false,
-  example = "all",
+  variant = "default",
+  expand = true,
 }: {
-  color?: string;
-  position?: ToasterProps["position"];
-  expand?: boolean;
-  /** Picks which trigger buttons the preview renders. "all" is the classic set. */
   example?: Example;
+  position?: ToasterProps["position"];
+  variant?: ToasterProps["variant"];
+  expand?: boolean;
 }) {
   // Each preview owns its toast channel, so a toast fired here never shows up
   // in another example's Toaster on the same page.
-  const [{ toast, toastState }] = useState(createToastStore);
+  const [{ toast, toastState }] = useState(() => createToastStore({ limit: 3 }));
   const [activePosition, setActivePosition] = useState<Position>(position ?? "bottom-right");
+  const next = useRef(0);
 
-  const themeColor = getThemeColor(color);
-  const containerStyle =
-    color && color !== "primary" && color !== "default"
-      ? ({ "--primary": themeColor } as React.CSSProperties)
-      : undefined;
-
-  const showTypes = example === "all" || example === "types";
-  const showAction = example === "action" || example === "all";
-
-  const typeButtons = (
-    <>
-      <button
-        type="button"
-        className={PRIMARY}
-        onClick={() =>
-          toast("Profile updated successfully", {
-            description: "Your changes have been saved to the database.",
-          })
-        }
-      >
-        Default
-      </button>
-      <button
-        type="button"
-        className={WELL_BUTTON}
-        onClick={() =>
-          toast.success("Deployment complete", {
-            description: "Your site is now live on the production server.",
-          })
-        }
-      >
-        <Dot className="bg-emerald-500" />
-        Success
-      </button>
-      <button
-        type="button"
-        className={WELL_BUTTON}
-        onClick={() =>
-          toast.error("Connection failed", {
-            description: "Could not reach the database. Please try again later.",
-          })
-        }
-      >
-        <Dot className="bg-red-500" />
-        Error
-      </button>
-      {example === "types" && (
-        <button
-          type="button"
-          className={WELL_BUTTON}
-          onClick={() =>
-            toast.info("New login detected", {
-              description: "A new device just signed in to your account.",
-            })
-          }
-        >
-          <Dot className="bg-blue-500" />
-          Info
-        </button>
-      )}
-    </>
+  const person = (
+    <img src={AVATAR} alt="" className="size-full object-cover" />
   );
 
-  const actionButton = (
-    <button
-      type="button"
-      className={example === "action" ? PRIMARY : WELL_BUTTON}
-      onClick={() =>
-        toast("Message deleted", {
-          action: {
-            label: "Undo",
-            onClick: () => toast.success("Message restored"),
-          },
-        })
-      }
-    >
-      With action
-    </button>
-  );
+  // Open already stacked: a few real-looking notifications that stay put.
+  useEffect(() => {
+    const keep = { duration: Infinity };
+    const seeds: Record<Example, (() => void)[]> = {
+      basic: [
+        () => toast.info("Deploy finished", { ...keep, description: "web-app@4f2a9c1 is live in production.", meta: "12m" }),
+        () => toast("Maya Chen mentioned you", { ...keep, icon: person, description: "“Can you review the pricing copy before noon?”", meta: "5m", action: { label: "Reply" } }),
+        () => toast.success("Payment received", { ...keep, description: "$2,400.00 from Acme Inc. landed in your balance.", meta: "2m" }),
+      ],
+      types: [
+        () => toast.warning("Storage almost full", { ...keep, description: "You have used 92% of your 10 GB plan." }),
+        () => toast.error("Payment failed", { ...keep, description: "Your card was declined. Try another payment method." }),
+        () => toast.success("Changes saved", { ...keep, description: "Your profile is up to date." }),
+      ],
+      action: [
+        () => toast("Invite sent to sam@acme.com", { ...keep, description: "They have 7 days to accept.", cancel: { label: "Revoke" } }),
+        () => toast("Conversation archived", { ...keep, description: "Moved out of your inbox.", action: { label: "Undo" }, cancel: { label: "Dismiss" } }),
+      ],
+      promise: [() => toast.success("Report exported", { ...keep, description: "q3-revenue.csv is in your downloads." })],
+      rich: [
+        () => toast("Jordan Lee shared a file", { ...keep, icon: person, description: "Brand-guidelines-v4.pdf · 12 MB", meta: "1h", action: { label: "Open" }, cancel: { label: "Later" } }),
+        () => toast("Maya Chen commented on Roadmap", { ...keep, icon: person, description: "“Can we ship the billing fix before Friday?”", meta: "now", action: { label: "Reply" }, cancel: { label: "Mute" } }),
+      ],
+      collapsed: [
+        () => toast.success("File uploaded", { ...keep, description: "notes.md" }),
+        () => toast.success("File uploaded", { ...keep, description: "invoice-114.pdf" }),
+        () => toast.success("File uploaded", { ...keep, description: "report-q3.pdf" }),
+      ],
+      position: [() => toast("Notifications live here", { ...keep, description: "Pick a corner below." })],
+    };
+    const timers = seeds[example].map((fire, i) => setTimeout(fire, 150 + i * 240));
+    return () => timers.forEach(clearTimeout);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [example]);
+
+  const notifications = [
+    () => toast.success("Payment received", { description: "$480.00 from Northwind Ltd.", meta: "now" }),
+    () => toast("Sam Rivera joined the workspace", { description: "Invited by you 2 days ago.", meta: "now" }),
+    () => toast.warning("Storage almost full", { description: "You have used 92% of your 10 GB plan." }),
+    () => toast.info("New version available", { description: "Reload to get v2.4 with faster search." }),
+  ];
 
   return (
     <div className="w-full">
       <div className="mx-auto w-full max-w-3xl p-4 sm:p-6 md:p-8">
         {/* The stage is the toasts' positioned ancestor, so they stay inside it. */}
         <div
-          style={containerStyle}
-          className="relative flex min-h-[300px] w-full flex-wrap content-center items-center justify-center gap-x-3 gap-y-2 sm:gap-4"
+          className={cn(
+            "relative flex min-h-[380px] w-full flex-col items-center gap-3",
+            example === "position" ? "justify-center" : "justify-start pt-2 sm:pt-4",
+          )}
         >
           <Toaster
             store={toastState}
             contained
             position={example === "position" ? activePosition : position}
-            expand={expand}
+            variant={variant}
+            expand={example === "collapsed" ? false : expand}
           />
 
-          {example === "basic" && (
-            <button
-              type="button"
-              className={PRIMARY}
-              onClick={() =>
-                toast("Profile updated successfully", {
-                  description: "Your changes have been saved to the database.",
-                })
-              }
-            >
-              Show toast
-            </button>
-          )}
+          <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-2 sm:gap-3">
+            {example === "basic" && (
+              <button
+                type="button"
+                className={PRIMARY}
+                onClick={() => notifications[next.current++ % notifications.length]()}
+              >
+                New notification
+              </button>
+            )}
 
-          {showTypes && typeButtons}
-          {showAction && actionButton}
+            {example === "types" && (
+              <>
+                <button type="button" className={WELL} onClick={() => toast.success("Changes saved", { description: "Your profile is up to date." })}>
+                  <Dot className="bg-emerald-500" />
+                  Success
+                </button>
+                <button type="button" className={WELL} onClick={() => toast.error("Payment failed", { description: "Your card was declined. Try another payment method." })}>
+                  <Dot className="bg-red-500" />
+                  Error
+                </button>
+                <button type="button" className={WELL} onClick={() => toast.warning("Storage almost full", { description: "You have used 92% of your 10 GB plan." })}>
+                  <Dot className="bg-amber-500" />
+                  Warning
+                </button>
+                <button type="button" className={WELL} onClick={() => toast.info("Scheduled maintenance", { description: "Sunday 02:00 UTC, about 15 minutes." })}>
+                  <Dot className="bg-blue-500" />
+                  Info
+                </button>
+                <button type="button" className={WELL} onClick={() => toast.loading("Syncing workspace…", { duration: 3000 })}>
+                  <Dot className="bg-muted-foreground" />
+                  Loading
+                </button>
+              </>
+            )}
 
-          {example === "stack" && (
-            <button
-              type="button"
-              className={PRIMARY}
-              onClick={() => {
-                toast.success("File uploaded", { description: "report-q3.pdf" });
-                setTimeout(() => toast.success("File uploaded", { description: "invoice-114.pdf" }), 250);
-                setTimeout(() => toast.success("File uploaded", { description: "notes.md" }), 500);
-              }}
-            >
-              Spawn three toasts
-            </button>
-          )}
+            {example === "action" && (
+              <>
+                <button
+                  type="button"
+                  className={PRIMARY}
+                  onClick={() =>
+                    toast("Conversation archived", {
+                      description: "Moved out of your inbox.",
+                      action: { label: "Undo", onClick: () => toast.success("Restored to your inbox") },
+                      cancel: { label: "Dismiss" },
+                    })
+                  }
+                >
+                  Archive conversation
+                </button>
+                <button
+                  type="button"
+                  className={WELL}
+                  onClick={() =>
+                    toast.error("report-q3.pdf moved to trash", {
+                      description: "Deleted for good in 30 days.",
+                      action: { label: "Undo", onClick: () => toast.success("report-q3.pdf restored") },
+                    })
+                  }
+                >
+                  Delete file
+                </button>
+              </>
+            )}
 
-          {example === "position" && (
-            <PositionPicker
-              value={activePosition}
-              onChange={(next) => {
-                toast.clear();
-                setActivePosition(next);
-                const label = POSITIONS.find((p) => p.value === next)?.label ?? next;
-                setTimeout(() => {
-                  toast(label, { description: `Stack anchored to "${next}".` });
-                }, 60);
-              }}
-            />
-          )}
+            {example === "promise" && (
+              <>
+                <button
+                  type="button"
+                  className={PRIMARY}
+                  onClick={() =>
+                    toast.promise(new Promise<number>((resolve) => setTimeout(() => resolve(1284), 2200)), {
+                      loading: "Exporting report…",
+                      success: (rows) => `Exported ${rows.toLocaleString()} rows`,
+                      error: "Export failed",
+                    })
+                  }
+                >
+                  Export report
+                </button>
+                <button
+                  type="button"
+                  className={WELL}
+                  onClick={() =>
+                    toast
+                      .promise(new Promise<void>((_, reject) => setTimeout(() => reject(new Error("offline")), 1800)), {
+                        loading: "Publishing changes…",
+                        success: "Published",
+                        error: "Could not publish. Check your connection.",
+                      })
+                      .catch(() => {})
+                  }
+                >
+                  Publish (fails)
+                </button>
+              </>
+            )}
 
-          {example === "duration" && (
-            <>
+            {example === "rich" && (
               <button
                 type="button"
                 className={PRIMARY}
                 onClick={() =>
-                  toast("Syncing your workspace", {
-                    description: "This toast stays until you dismiss it.",
-                    duration: Infinity,
+                  toast("Maya Chen commented on Roadmap", {
+                    icon: person,
+                    description: "“Can we ship the billing fix before Friday?”",
+                    meta: "now",
+                    action: { label: "Reply" },
+                    cancel: { label: "Mute" },
                   })
                 }
               >
-                Persistent
+                Simulate a comment
               </button>
+            )}
+
+            {example === "collapsed" && (
               <button
                 type="button"
-                className={WELL_BUTTON}
-                onClick={() =>
-                  toast.success("Saved", {
-                    description: "Gone in 1.5 seconds.",
-                    duration: 1500,
-                  })
-                }
+                className={PRIMARY}
+                onClick={() => toast.success("File uploaded", { description: "design-system.fig" })}
               >
-                <Dot className="bg-emerald-500" />
-                Quick
+                Upload a file
               </button>
-            </>
-          )}
+            )}
+
+            {example === "position" && (
+              <PillPicker
+                label="Toast position"
+                value={activePosition}
+                options={POSITIONS}
+                columns={3}
+                onChange={(value) => {
+                  toast.clear();
+                  setActivePosition(value);
+                  setTimeout(() => toast("Notifications live here", { description: `Anchored to ${value}.`, duration: Infinity }), 80);
+                }}
+              />
+            )}
+          </div>
         </div>
       </div>
     </div>

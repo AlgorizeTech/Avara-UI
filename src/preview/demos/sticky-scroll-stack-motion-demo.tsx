@@ -89,9 +89,9 @@ export default function StickyScrollStackMotionDemo({
   ];
 
   return (
-    <div className="w-full relative overflow-hidden rounded-2xl border border-border bg-muted/50">
-
-      <div className="relative z-10 max-h-[750px] overflow-y-auto scrollbar-thin scrollbar-thumb-zinc-300 dark:scrollbar-thumb-zinc-700">
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-4xl p-4 sm:p-6 md:p-8">
+      <div className="max-h-[600px] overflow-y-auto overflow-x-hidden rounded-[1.75rem] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <StickyScrollStack
           items={allItems}
           enableGlow={enableGlow}
@@ -108,6 +108,7 @@ export default function StickyScrollStackMotionDemo({
           headerButtonText="Request free audit"
           className="py-10 sm:py-14"
         />
+      </div>
       </div>
     </div>
   );

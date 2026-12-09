@@ -8,7 +8,7 @@ url: https://avaraui.com/docs/nextjs/selection-frame
 
 That box Figma draws around a selected layer — four corner handles and a crisp accent stroke — wrapped around any text span or block.
 
-The frame measures its child live with a `ResizeObserver`, so it always fits whatever it wraps, even when the content changes size. Choose square or circle handles, a solid, dashed or long-dash stroke, override the dash pattern directly, and turn on `animated` for marching ants with handles that pop in. Everything respects `prefers-reduced-motion`.
+The frame measures its child live with a `ResizeObserver`, so it always fits whatever it wraps, even when the content changes size. Add a `label` name tag, toggle `active` to select and deselect, choose square or circle handles, a solid, dashed or long-dash stroke, override the dash pattern directly, and turn on `animated` for marching ants with handles that pop in. Everything respects `prefers-reduced-motion`.
 
 Explore the different variations of the Selection Frame — each example shows a live preview with the exact code to copy.
 
@@ -32,14 +32,15 @@ npx shadcn@latest add @avara-ui/selection-frame
 Wrap any span or block — the frame measures it and fits.
 
 - `padding` is the gap in pixels between the content and the frame. `6` here; the default is `4`.
+- `label` adds a name tag under the frame in the accent colour, like a layer name in a design tool.
 
 ```tsx
 import { SelectionFrame } from "@/components/custom/blocks/SelectionFrameBlock";
 
 export default function Headline() {
   return (
-    <SelectionFrame padding={6}>
-      <span className="text-[28px] font-semibold">Consistent by Default</span>
+    <SelectionFrame padding={6} label="Headline · 28">
+      <span className="text-[28px] font-semibold text-foreground">Consistent by Default</span>
     </SelectionFrame>
   );
 }
@@ -76,12 +77,12 @@ import { SelectionFrame } from "@/components/custom/blocks/SelectionFrameBlock";
 // any other layout element and take its full width.
 export default function FramedCard() {
   return (
-    <SelectionFrame inline={false} radius={8} padding={8} className="w-full max-w-xs">
-      <div className="rounded-xl border border-border bg-card text-card-foreground p-5 space-y-3">
-        <div className="h-24 rounded-lg bg-gradient-to-br from-sky-400/70 to-indigo-500/70" />
-        <div className="space-y-1.5">
-          <p className="text-sm font-semibold">Hero / Cover</p>
-          <p className="text-xs text-muted-foreground">1440 × 720 · Auto layout</p>
+    <SelectionFrame inline={false} radius={8} padding={8} label="Hero / Cover · 1440 × 720" className="mx-auto w-full max-w-xs">
+      <div className="space-y-3 rounded-[1.75rem] bg-card p-4 text-card-foreground shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] ring-1 ring-[#F7F7F6] dark:ring-border/60">
+        <div className="h-28 rounded-[1.25rem] bg-gradient-to-br from-sky-400/70 to-indigo-500/70" />
+        <div className="space-y-1 px-1 pb-1">
+          <p className="text-sm font-medium text-foreground">Hero / Cover</p>
+          <p className="text-xs text-muted-foreground">Auto layout · Fill</p>
         </div>
       </div>
     </SelectionFrame>
@@ -111,7 +112,7 @@ export default function FramedCard() {
 
 **Agent notes**
 
-- `SelectionFrame` wraps any inline or block child and supports `handles` (`"square" | "circle"`), `line` (`"solid" | "dashed" | "long"`), `dash`, `padding`, `radius`, `inline`, `animated`, and `color`.
+- `SelectionFrame` wraps any inline or block child and supports `handles` (`"square" | "circle"`), `line` (`"solid" | "dashed" | "long"`), `dash`, `padding`, `radius`, `inline`, `animated`, `color`, `label` and `active`.
 - Leave `padding` pixels of room around the wrapper and avoid `overflow-hidden` ancestors that could clip corner handles.
 - Decorative stroke and handles are `aria-hidden` and ignore pointer events.
 
@@ -130,6 +131,8 @@ export default function FramedCard() {
 | `radius` | `number` | `0` | Frame corner radius in pixels. |
 | `padding` | `number` | `4` | Gap in pixels between the content and the frame. |
 | `inline` | `boolean` | `true` | Inline (for text spans) vs block-level. |
+| `label` | `React.ReactNode` | — | Name tag drawn under the frame in the accent colour. |
+| `active` | `boolean` | `true` | Shows the frame. `false` blurs it out without moving the content. |
 | `className` | `string` | — | Extra classes for the outer wrapper — e.g. a width when `inline` is `false`. |
 
 ## Works with other components

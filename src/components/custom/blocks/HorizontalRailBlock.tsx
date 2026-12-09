@@ -47,14 +47,14 @@ function RailCard({
         width: isMobile ? "100%" : `${cardWidth}px`,
       }}
       className={cn(
-        "rounded-2xl p-6 sm:p-8 flex flex-col justify-between shrink-0 shadow-lg border transition-all duration-300 relative overflow-hidden group select-none",
+        "rounded-[1.75rem] p-6 sm:p-8 flex flex-col justify-between shrink-0 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] relative overflow-hidden group select-none",
         item.color ||
-          "bg-card border-border text-card-foreground"
+          "bg-card ring-1 ring-[#F7F7F6] dark:ring-border/60 text-card-foreground"
       )}
     >
       <div>
         <div className="flex items-center justify-between mb-4 sm:mb-6">
-          <div className="w-12 h-12 rounded-xl bg-[var(--theme-color,var(--primary))]/10 border border-[var(--theme-color,var(--primary))]/20 flex items-center justify-center text-[var(--theme-color,var(--primary))] font-semibold shadow-xs">
+          <div className="size-12 rounded-full bg-[#F7F7F6] dark:bg-background/50 flex items-center justify-center text-[var(--theme-color,var(--primary))] font-semibold">
             {item.icon}
           </div>
           <span className="text-4xl sm:text-5xl font-bold text-foreground/10 tracking-tighter select-none group-hover:text-[var(--theme-color,var(--primary))]/25 transition-colors duration-300">
