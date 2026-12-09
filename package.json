@@ -7,7 +7,7 @@
     "dev": "npm run generate:home-css && next dev --turbopack",
     "build": "npm run build:registry && tsx ./src/scripts/build-md-files.ts && npm run check:frameworks && npm run check:variants && npm run generate:home-css && next build",
     "build:full": "npm run check:types && npx tsc --noEmit && npm run lint && npm run build",
-    "postbuild": "tsx ./src/scripts/link-404-css.ts",
+    "postbuild": "tsx ./src/scripts/link-404-css.ts && tsx ./src/scripts/flatten-segment-files.ts",
     "build:analyze": "npm run generate:home-css && set ANALYZE=true && next build --webpack",
     "start": "serve out --config ../serve.json",
     "lint": "eslint .",
