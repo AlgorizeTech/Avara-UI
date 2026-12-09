@@ -80,7 +80,7 @@ export default function IntegrationsPopover() {
           </span>
         </PopoverTrigger>
 
-        <PopoverContent side="bottom" avoidCollisions={false} align="center" className="w-[19rem]">
+        <PopoverContent side="bottom" flip={false} align="center" className="w-[19rem]">
           <PopoverHeader
             title="Connect your tools"
             description={`${connected.length} of ${APPS.length} connected`}

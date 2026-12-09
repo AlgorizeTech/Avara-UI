@@ -8,11 +8,7 @@ import { extractCode } from "@/lib/code";
 
 # Shadcn Designs Toolkit
 
-A pinned resource toolkit grid inspired by creative studio moodboards and curated design directories. Cards feature authentic glossy **3D pushpins**, custom brand icon badges, staggered column vertical rhythm, and connected corkboard path lines across a subtle blueprint grid.
-
-Each card highlights a curated tool with bold numbering, custom accent-themed borders and glows, brand insignia, and customizable interactions. Built with pure React, Tailwind CSS, and zero external dependencies.
-
-<AgentVariants slug="designs-toolkit" />
+A pinned toolkit board with 3D pushpins, in a corkboard grid or a winding roadmap.
 
 export const usageCreative = `"use client";
 
@@ -394,22 +390,37 @@ export default function RoadmapPathwaySection() {
   ]}
 />
 
-## Features
+## About Shadcn Designs Toolkit
 
-<div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6 not-prose">
-  <InfoCard title="Authentic 3D Pushpins">
-    <p>Hyper-realistic SVG 3D pushpins with multi-stop radial highlights, depth bevels, and natural contact drop shadows.</p>
-  </InfoCard>
-  <InfoCard title="Multiple Layout Variants">
-    <p>Switch effortlessly between the staggered 3-column corkboard <code>grid</code> and the winding alternating <code>roadmap</code> timeline pathway.</p>
-  </InfoCard>
-  <InfoCard title="Brand Badges & Soft Tints">
-    <p>Each card carries its own accent palette as a soft tinted frame, lifted by layered shadows on hover, with animated icon badges.</p>
-  </InfoCard>
-  <InfoCard title="Pure Reusability & Zero Navigations">
-    <p>Pass any custom items with your own icons, titles, and descriptions. Cards trigger customizable onClick handlers without navigating.</p>
-  </InfoCard>
-</div>
+**What it is.** A pinned resource board for React: numbered cards with glossy 3D pushpins, brand icon badges and accent-tinted frames, in two layouts. `variant="grid"` is a staggered three-column corkboard, and `variant="roadmap"` is a winding S-curve pathway with an optional footer note. Pass your own `items`, and each card calls its own `onClick` instead of navigating.
+
+**How it is built.** Pure React and Tailwind with no GSAP or Motion dependency. The pushpins, dashed paths and grid are inline SVG and CSS, the card emergence is a timed sequence that starts when the board scrolls into view, and the icons come from the `ui-animated-icons` item. Colours read your shadcn theme tokens, and `prefers-reduced-motion` shows the finished board at once.
+
+**When to use it.** Reach for it for curated tool lists, resource directories, feature highlights and moodboard-style sections, or use `roadmap` for steps and milestones that should read as a journey. Give the grid six cards to fill its three staggered columns, and let the board take a full-width container (`max-w-6xl` for the grid, `max-w-4xl` for the roadmap).
+
+## For AI agents
+
+<AgentBrief name="designs-toolkit">
+
+**When to use**
+
+- Curated tool, resource or feature lists presented like a moodboard (`variant="grid"`)
+- Steps, milestones or a process that should read as a path (`variant="roadmap"`)
+- Cards that trigger an action through `onClick` rather than navigate
+
+**When not to**
+
+- A plain list of feature cards with no pinboard look: use <DocLink to="card">Card</DocLink>
+- A dated sequence of events: use <DocLink to="timeline">Timeline</DocLink>
+
+**Agent notes**
+
+- Import the default export `DesignsToolkit` from `@/components/custom/blocks/DesignsToolkitBlock`. Logos such as `DribbbleLogo` are named exports of the same file.
+- `items` expects `ToolkitItem[]` with `number`, `title`, `description`, `icon`, `accentColor`, `pinColor` and `onClick`. Omit `items` to render the built-in set for the chosen variant.
+- Ask the user which layout they want: the grid corkboard or the roadmap pathway.
+- Icons come from `@/components/custom/ui/animated-icons`, never from `lucide-react`.
+
+</AgentBrief>
 
 ## Props Reference
 
@@ -500,6 +511,33 @@ export default function RoadmapPathwaySection() {
   </table>
 </div>
 
-import { DocsJsonLd } from "@/components/seo/DocsJsonLd";
+## Works with other components
+
+- Use <DocLink to="card">Card</DocLink> when you need plain content cards without pushpins, paths or a board background.
+- Choose <DocLink to="timeline">Timeline</DocLink> for dated events, and `variant="roadmap"` here for undated steps.
+- Pair with <DocLink to="animated-timeline">Animated Timeline</DocLink> when a page needs both a milestone history and a resource board.
+
+## How do I switch between the corkboard and the roadmap?
+
+Set `variant` to `"grid"` (the default) or `"roadmap"`. Both are one install, so you do not add another component. `roadmap` also turns on `showLines` by default and accepts a `footerNote` for the closing badge.
+
+## Can I remove the dashed connecting lines?
+
+Yes. Pass `showDashedLine={false}`. The pushpins, cards and grid stay, and only the decorative paths between the cards are hidden.
+
+## What does a card do when it is clicked?
+
+It calls the `onClick` on that item and nothing else, so the component never navigates. Wire it to your router, a modal or an external link yourself.
+
+## Does it respect reduced motion?
+
+Yes. When `prefers-reduced-motion` is set, the board skips the card emergence and renders every card at rest. `animated={false}` does the same on demand, and `autoStartOnView` controls whether the sequence waits for the board to scroll into view.
+
+## Can I use it without Next.js?
+
+Yes. `DesignsToolkit` imports nothing from `next/*`, so it works in Vite and any other React setup.
+
+import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 
 <DocsJsonLd slug="designs-toolkit" />
+<FaqJsonLd slug="designs-toolkit" />

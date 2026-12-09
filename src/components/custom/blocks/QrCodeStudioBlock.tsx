@@ -200,13 +200,14 @@ function PillSwitch<T extends string>({
             onClick={() => onChange(o.value)}
             onKeyDown={(e) => onKeyDown(e, i)}
             className={cn(
-              "relative z-10 flex min-h-8 flex-1 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-colors duration-500 sm:text-sm",
+              "relative z-10 flex min-h-9 flex-1 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-colors duration-500 sm:text-sm",
               FOCUS_RING,
               active ? "text-foreground" : "text-muted-foreground hover:text-foreground"
             )}
           >
             {Icon && <Icon className="size-4" />}
-            {o.label}
+            {/* Icon-only on phones: the label stays for screen readers. */}
+            <span className={Icon ? "sr-only sm:not-sr-only" : undefined}>{o.label}</span>
           </button>
         );
       })}
@@ -402,7 +403,7 @@ export function QrCodeStudio({
           ref={panelRef}
           role="tabpanel"
           aria-label={TYPES.find((t) => t.value === type)?.label}
-          className="flex min-h-[13.5rem] flex-col gap-3"
+          className="flex flex-col gap-3 md:min-h-[13.5rem]"
           data-reveal
         >
           {type === "link" && (
