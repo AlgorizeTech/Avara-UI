@@ -838,6 +838,150 @@ function ArtoraTestimonialQuote({
   );
 }
 
+function ArtoraStoryHeadline({
+  inView,
+  prefersReducedMotion,
+}: {
+  inView: boolean;
+  prefersReducedMotion: boolean;
+}) {
+  const leadLine = "Artora Builds for Teams that Seek —";
+  const bodyText =
+    "Purpose Over Clutter, Knowing that Lasting Craft Starts with Clear Vision and Steadily Evolves.";
+  const words = React.useMemo(() => bodyText.split(" "), []);
+  const measureRef = useRef<HTMLHeadingElement>(null);
+  const [bodyLines, setBodyLines] = useState<string[]>([]);
+
+  useLayoutEffect(() => {
+    const el = measureRef.current;
+    if (!el || prefersReducedMotion) return;
+
+    const measure = () => {
+      const containerRect = el.getBoundingClientRect();
+      if (containerRect.width === 0) return;
+
+      const wordEls = Array.from(
+        el.querySelectorAll<HTMLSpanElement>("[data-story-word]"),
+      );
+      if (wordEls.length === 0) return;
+
+      const grouped: Array<{ top: number; words: string[] }> = [];
+      for (const wordEl of wordEls) {
+        const rect = wordEl.getBoundingClientRect();
+        const wordText = wordEl.textContent ?? "";
+        const last = grouped[grouped.length - 1];
+        const tolerance = Math.max(6, rect.height * 0.45);
+        if (last && Math.abs(rect.top - last.top) <= tolerance) {
+          last.words.push(wordText);
+        } else {
+          grouped.push({ top: rect.top, words: [wordText] });
+        }
+      }
+
+      setBodyLines(grouped.map((g) => g.words.join(" ")));
+    };
+
+    measure();
+    const ro = new ResizeObserver(() => measure());
+    ro.observe(el);
+
+    let cancelled = false;
+    if (typeof document !== "undefined" && document.fonts?.ready) {
+      document.fonts.ready.then(() => {
+        if (!cancelled) measure();
+      });
+    }
+
+    return () => {
+      cancelled = true;
+      ro.disconnect();
+    };
+  }, [prefersReducedMotion]);
+
+  const headingClasses = cn(
+    "text-[clamp(1.1rem,5.2cqi,1.8rem)] font-medium tracking-[-0.04em] leading-[1.15] @lg:text-[clamp(1.4rem,3.1cqi,3.1rem)] @lg:leading-[1.08]",
+    generalSans.className,
+  );
+
+  const lineTransition = (idx: number) => ({
+    duration: 0.85,
+    delay: idx * 0.12,
+    times: [0, 0.48, 1],
+    ease: ["linear" as const, "easeOut" as const],
+  });
+
+  return (
+    <div className="relative">
+      {/* Hidden measurement copy preserves natural responsive line wrapping */}
+      <h2
+        ref={measureRef}
+        aria-hidden="true"
+        className={cn(
+          headingClasses,
+          "pointer-events-none invisible absolute inset-x-0 top-0 select-none",
+        )}
+      >
+        <span className="block whitespace-nowrap text-[#111113] @lg:pl-[8%]">
+          {leadLine}
+        </span>
+        <span className="block text-[#6e6e73]">
+          {words.map((word, idx) => (
+            <React.Fragment key={idx}>
+              {idx > 0 && " "}
+              <span data-story-word={idx}>{word}</span>
+            </React.Fragment>
+          ))}
+        </span>
+      </h2>
+
+      {/* Visible animated lines */}
+      <h2 className={headingClasses}>
+        {prefersReducedMotion || bodyLines.length === 0 ? (
+          <span className={prefersReducedMotion ? undefined : "opacity-0"}>
+            <span className="block whitespace-nowrap text-[#111113] @lg:pl-[8%]">
+              {leadLine}
+            </span>
+            <span className="block text-[#6e6e73]">{bodyText}</span>
+          </span>
+        ) : (
+          <>
+            <span className="block overflow-hidden">
+              <motion.span
+                initial={{ opacity: 0, y: 120 }}
+                animate={
+                  inView
+                    ? { opacity: [0, 0.85, 1], y: [120, 36, 0] }
+                    : { opacity: 0, y: 120 }
+                }
+                transition={lineTransition(0)}
+                className="block whitespace-nowrap text-[#111113] @lg:pl-[8%]"
+              >
+                {leadLine}
+              </motion.span>
+            </span>
+            {bodyLines.map((line, idx) => (
+              <span key={idx} className="block overflow-hidden">
+                <motion.span
+                  initial={{ opacity: 0, y: 120 }}
+                  animate={
+                    inView
+                      ? { opacity: [0, 0.85, 1], y: [120, 36, 0] }
+                      : { opacity: 0, y: 120 }
+                  }
+                  transition={lineTransition(idx + 1)}
+                  className="block whitespace-nowrap text-[#6e6e73]"
+                >
+                  {line}
+                </motion.span>
+              </span>
+            ))}
+          </>
+        )}
+      </h2>
+    </div>
+  );
+}
+
 function ArtoraLandingPreview({
   theme: _theme,
 }: {
@@ -849,6 +993,7 @@ function ArtoraLandingPreview({
   const [contactOpen, setContactOpen] = useState(false);
   const [storyIdx, setStoryIdx] = useState(0);
   const [activeServiceIdx, setActiveServiceIdx] = useState(0);
+  const [prevServiceIdx, setPrevServiceIdx] = useState(0);
   const [testimonialIdx, setTestimonialIdx] = useState(0);
   const [quoteLineCount, setQuoteLineCount] = useState(4);
   const testimonialRef = useRef<HTMLDivElement>(null);
@@ -866,6 +1011,35 @@ function ArtoraLandingPreview({
     once: true,
     amount: 0.2,
   });
+  const servicesImagesRef = useRef<HTMLDivElement>(null);
+  const servicesImagesInView = useInView(servicesImagesRef, {
+    once: true,
+    amount: 0.2,
+  });
+  const servicesListRef = useRef<HTMLDivElement>(null);
+  const servicesListInView = useInView(servicesListRef, {
+    once: true,
+    amount: 0.2,
+  });
+  const storyHeadlineRef = useRef<HTMLDivElement>(null);
+  const storyHeadlineInView = useInView(storyHeadlineRef, {
+    once: true,
+    amount: 0.25,
+  });
+  const storyLowerRef = useRef<HTMLDivElement>(null);
+  const storyLowerInView = useInView(storyLowerRef, {
+    once: true,
+    amount: 0.15,
+  });
+  const [serviceFlipCounts, setServiceFlipCounts] = useState<number[]>(() =>
+    ARTORA_SERVICES.map(() => 0),
+  );
+  const arrivedServiceRowsRef = useRef(false);
+  const triggerServiceFlip = (idx: number) => {
+    setServiceFlipCounts((prev) =>
+      prev.map((count, i) => (i === idx ? count + 1 : count)),
+    );
+  };
   const [billingCycle, setBillingCycle] = useState<"monthly" | "yearly">(
     "monthly",
   );
@@ -890,7 +1064,23 @@ function ArtoraLandingPreview({
   });
   const prefersReducedMotion = Boolean(useReducedMotion());
 
+  useEffect(() => {
+    if (prefersReducedMotion || !servicesListInView || arrivedServiceRowsRef.current) {
+      return;
+    }
+    arrivedServiceRowsRef.current = true;
+    const timers = ARTORA_SERVICES.map((_, idx) =>
+      window.setTimeout(() => {
+        triggerServiceFlip(idx);
+      }, (idx * 0.28 + 0.32) * 1000),
+    );
+    return () => {
+      timers.forEach((id) => window.clearTimeout(id));
+    };
+  }, [servicesListInView, prefersReducedMotion]);
+
   const currentService = ARTORA_SERVICES[activeServiceIdx];
+  const prevService = ARTORA_SERVICES[prevServiceIdx];
   const currentTestimonial = ARTORA_TESTIMONIALS[testimonialIdx];
   const handlePrevTestimonial = () =>
     setTestimonialIdx(
@@ -1369,9 +1559,24 @@ function ArtoraLandingPreview({
         <div className="grid grid-cols-1 gap-4 @lg:grid-cols-12 @lg:gap-6 @2xl:gap-10">
           {/* Left Meta Column */}
           <div className="flex items-center justify-between @lg:col-span-3 @lg:flex-col @lg:items-start @lg:justify-start @lg:gap-7">
-            <span className="text-[9px] font-medium tracking-[0.06em] text-[#111113]/75 uppercase @sm:text-[10px]">
+            <motion.span
+              initial={
+                prefersReducedMotion ? false : { opacity: 0, scale: 0.78 }
+              }
+              animate={
+                prefersReducedMotion || storyHeadlineInView
+                  ? { opacity: 1, scale: 1 }
+                  : { opacity: 0, scale: 0.78 }
+              }
+              transition={{
+                duration: 0.65,
+                delay: 0.15,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="inline-block w-fit origin-center text-[9px] font-medium tracking-[0.06em] text-[#111113]/75 uppercase @sm:text-[10px]"
+            >
               [01]&nbsp;&nbsp;A CRAFT WORTH SHARING.
-            </span>
+            </motion.span>
 
             <button
               type="button"
@@ -1384,21 +1589,11 @@ function ArtoraLandingPreview({
           </div>
 
           {/* Right Headline Column */}
-          <div className="@lg:col-span-9">
-            <h2
-              className={cn(
-                "text-[clamp(1.1rem,5.2cqi,1.8rem)] font-medium tracking-[-0.04em] leading-[1.15] @lg:text-[clamp(1.4rem,3.1cqi,3.1rem)] @lg:leading-[1.08]",
-                generalSans.className,
-              )}
-            >
-              <span className="block whitespace-nowrap text-[#111113] @lg:pl-[8%]">
-                Artora Builds for Teams that Seek —
-              </span>
-              <span className="block text-[#6e6e73]">
-                Purpose Over Clutter, Knowing that Lasting Craft Starts with
-                Clear Vision and Steadily Evolves.
-              </span>
-            </h2>
+          <div ref={storyHeadlineRef} className="@lg:col-span-9">
+            <ArtoraStoryHeadline
+              inView={storyHeadlineInView}
+              prefersReducedMotion={prefersReducedMotion}
+            />
 
             <div className="mt-4 flex items-center justify-end gap-2 @md:mt-6">
               <button
@@ -1422,26 +1617,82 @@ function ArtoraLandingPreview({
         </div>
 
         {/* Lower Row: Philosophy + SEE MORE | Barcode + Studio Team Photo */}
-        <div className="mt-6 grid grid-cols-1 gap-8 @lg:mt-8 @lg:grid-cols-12 @lg:items-end @lg:gap-[20px]">
+        <div
+          ref={storyLowerRef}
+          className="mt-6 grid grid-cols-1 gap-8 @lg:mt-8 @lg:grid-cols-12 @lg:items-end @lg:gap-[20px]"
+        >
           {/* Left Philosophy Column (Bottom-Aligned) */}
           <div className="order-2 flex flex-col justify-end @lg:order-1 @lg:col-span-3">
-            {/* Three Asterisks */}
+            {/* Three Asterisks (staggered bottom-up) */}
             <div
               aria-hidden="true"
               className="mb-4 flex items-center gap-1 text-[18px] leading-none font-semibold"
             >
-              <span className="text-[#111113]/85">*</span>
-              <span className="text-[#111113]/85">*</span>
-              <span className="text-primary">*</span>
+              {[
+                { cls: "text-[#111113]/85", delay: 0 },
+                { cls: "text-[#111113]/85", delay: 0.07 },
+                { cls: "text-primary", delay: 0.14 },
+              ].map((star, idx) => (
+                <motion.span
+                  key={idx}
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+                  animate={
+                    prefersReducedMotion
+                      ? { opacity: 1, y: 0 }
+                      : storyLowerInView
+                        ? { opacity: [0, 0.85, 1], y: [14, 4, 0] }
+                        : { opacity: 0, y: 14 }
+                  }
+                  transition={{
+                    duration: 0.75,
+                    delay: star.delay,
+                    times: [0, 0.48, 1],
+                    ease: ["linear", "easeOut"],
+                  }}
+                  className={cn("inline-block", star.cls)}
+                >
+                  *
+                </motion.span>
+              ))}
             </div>
 
-            <p className="w-full text-[11.5px] leading-[1.58] text-[#55555a] @lg:pr-2">
+            <motion.p
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 120 }}
+              animate={
+                prefersReducedMotion
+                  ? { opacity: 1, y: 0 }
+                  : storyLowerInView
+                    ? { opacity: [0, 0.85, 1], y: [120, 36, 0] }
+                    : { opacity: 0, y: 120 }
+              }
+              transition={{
+                duration: 0.85,
+                delay: 0.2,
+                times: [0, 0.48, 1],
+                ease: ["linear", "easeOut"],
+              }}
+              className="w-full text-[11.5px] leading-[1.58] text-[#55555a] @lg:pr-2"
+            >
               We are a design studio driven by precision, fresh thinking, pure
               and restraint. Our belief is great work should feel natural.
-            </p>
+            </motion.p>
 
-            <a
+            <motion.a
               href="#artora-services"
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 120 }}
+              animate={
+                prefersReducedMotion
+                  ? { opacity: 1, y: 0 }
+                  : storyLowerInView
+                    ? { opacity: [0, 0.85, 1], y: [120, 36, 0] }
+                    : { opacity: 0, y: 120 }
+              }
+              transition={{
+                duration: 0.85,
+                delay: 0.42,
+                times: [0, 0.48, 1],
+                ease: ["linear", "easeOut"],
+              }}
               className="group mt-5 inline-flex w-fit items-center gap-2 text-[10px] font-semibold tracking-[0.06em] text-[#111113] uppercase transition-colors hover:text-primary"
             >
               <CornerDownRight
@@ -1449,11 +1700,26 @@ function ArtoraLandingPreview({
                 strokeWidth={1.8}
               />
               <span>VIEW ALL</span>
-            </a>
+            </motion.a>
           </div>
 
-          {/* Right Studio Photo Column */}
-          <div className="order-1 @lg:order-2 @lg:col-span-9">
+          {/* Right Studio Photo Column (deep bottom-up with 70%/30% speed curve) */}
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 120 }}
+            animate={
+              prefersReducedMotion
+                ? { opacity: 1, y: 0 }
+                : storyLowerInView
+                  ? { opacity: [0, 0.85, 1], y: [120, 36, 0] }
+                  : { opacity: 0, y: 120 }
+            }
+            transition={{
+              duration: 0.85,
+              times: [0, 0.48, 1],
+              ease: ["linear", "easeOut"],
+            }}
+            className="order-1 @lg:order-2 @lg:col-span-9"
+          >
             <div className="relative">
               {/* Vertical Barcode + 20-25° Stamp (positioned cleanly outside left edge of photo) */}
               <div className="hidden shrink-0 flex-col items-center gap-2 pt-0.5 @lg:absolute @lg:top-0 @lg:-left-7 @lg:flex">
@@ -1484,7 +1750,7 @@ function ArtoraLandingPreview({
                 </div>
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
         </div>
       </section>
@@ -1501,26 +1767,86 @@ function ArtoraLandingPreview({
             <span className="text-[9px] font-medium tracking-[0.06em] text-[#111113]/75 uppercase @sm:text-[10px]">
               [02]&nbsp;&nbsp;CAPABILITIES
             </span>
-            <p className="max-w-[300px] text-[11px] leading-[1.48] text-[#55555a] @md:text-right @sm:text-[11.5px]">
+            <motion.p
+              initial={
+                prefersReducedMotion ? false : { opacity: 0, scale: 0.78 }
+              }
+              whileInView={
+                prefersReducedMotion ? undefined : { opacity: 1, scale: 1 }
+              }
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{
+                duration: 0.65,
+                delay: 0.2,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="max-w-[300px] origin-center text-[11px] leading-[1.48] text-[#55555a] @md:text-right @sm:text-[11.5px]"
+            >
               We build visual systems and modern interfaces with intent, uniting
               strategy and simplicity.
-            </p>
+            </motion.p>
           </div>
 
           {/* Main 2-Column Services Layout */}
           <div className="mt-10 grid grid-cols-1 gap-8 @lg:mt-12 @lg:grid-cols-12 @lg:items-start @lg:gap-8">
             {/* Left Column: 4 Interactive Service Rows */}
-            <div className="divide-y divide-[#808084]/[0.08] border-b border-[#808084]/[0.08] @lg:col-span-5">
+            <div
+              ref={servicesListRef}
+              className="divide-y divide-[#808084]/[0.08] border-b border-[#808084]/[0.08] @lg:col-span-5"
+            >
               {ARTORA_SERVICES.map((service, idx) => {
                 const isActive = idx === activeServiceIdx;
+                const flipCount = serviceFlipCounts[idx] ?? 0;
+                const rowDelay = idx * 0.28;
+                const titleContent = (
+                  <>
+                    {service.title}
+                    <sup
+                      className={cn(
+                        "ml-2 font-mono text-[10px] font-medium tracking-[0.04em] transition-colors duration-200 @md:text-[11px]",
+                        isActive
+                          ? "text-primary"
+                          : "text-[#8a8a90] group-hover:text-[#111113]/60",
+                      )}
+                    >
+                      [{service.index}]
+                    </sup>
+                  </>
+                );
+
                 return (
-                  <button
+                  <motion.button
                     key={service.id}
                     type="button"
-                    onClick={() => setActiveServiceIdx(idx)}
-                    onMouseEnter={() => setActiveServiceIdx(idx)}
-                    className="group flex w-full cursor-pointer items-center gap-4 py-5 text-left transition-colors @md:gap-6 @md:py-7 @lg:py-8"
+                    onClick={() => {
+                      setActiveServiceIdx(idx);
+                      if (!prefersReducedMotion) triggerServiceFlip(idx);
+                    }}
+                    onMouseEnter={() => {
+                      if (activeServiceIdx !== idx) {
+                        setActiveServiceIdx(idx);
+                        if (!prefersReducedMotion) triggerServiceFlip(idx);
+                      }
+                    }}
+                    initial={
+                      prefersReducedMotion ? false : { opacity: 0, x: 48 }
+                    }
+                    animate={
+                      prefersReducedMotion || servicesListInView
+                        ? { opacity: 1, x: 0 }
+                        : { opacity: 0, x: 48 }
+                    }
+                    transition={{
+                      duration: 0.55,
+                      delay: rowDelay,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className="group relative flex w-full cursor-pointer items-center gap-4 py-5 text-left transition-colors @md:gap-6 @md:py-7 @lg:py-8"
                   >
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-px origin-left scale-x-0 bg-[#111113] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100"
+                    />
                     <CornerDownRight
                       className={cn(
                         "size-4 shrink-0 transition-all duration-200",
@@ -1532,79 +1858,174 @@ function ArtoraLandingPreview({
                     />
                     <span
                       className={cn(
-                        "text-[1.65rem] font-medium tracking-[-0.04em] leading-[1.08] transition-colors duration-200 @sm:text-[2rem] @lg:text-[clamp(1.75rem,3.1cqi,3rem)]",
+                        "relative inline-block overflow-hidden text-[1.65rem] font-medium tracking-[-0.04em] leading-[1.08] transition-colors duration-200 @sm:text-[2rem] @lg:text-[clamp(1.75rem,3.1cqi,3rem)]",
                         generalSans.className,
                         isActive
                           ? "text-[#111113]"
                           : "text-[#8a8a90] group-hover:text-[#111113]/75",
                       )}
                     >
-                      {service.title}
-                      <sup
-                        className={cn(
-                          "ml-2 font-mono text-[10px] font-medium tracking-[0.04em] transition-colors duration-200 @md:text-[11px]",
-                          isActive
-                            ? "text-primary"
-                            : "text-[#8a8a90] group-hover:text-[#111113]/60",
-                        )}
-                      >
-                        [{service.index}]
-                      </sup>
+                      <AnimatePresence initial={false} mode="popLayout">
+                        <motion.span
+                          key={flipCount}
+                          initial={
+                            prefersReducedMotion
+                              ? false
+                              : { y: "110%", opacity: 0 }
+                          }
+                          animate={{ y: "0%", opacity: 1 }}
+                          exit={
+                            prefersReducedMotion
+                              ? { opacity: 0 }
+                              : { y: "-110%", opacity: 0 }
+                          }
+                          transition={{
+                            duration: 0.85,
+                            ease: [0.22, 1, 0.36, 1],
+                          }}
+                          className="block"
+                        >
+                          {titleContent}
+                        </motion.span>
+                      </AnimatePresence>
                     </span>
-                  </button>
+                  </motion.button>
                 );
               })}
             </div>
 
             {/* Right Column: Dual Square Preview Images + Description + Tags */}
             <div className="@lg:col-span-6 @lg:col-start-7 @lg:pt-8">
+              {/* 2 Side-by-Side Square Images: 1st-time staggered left + zoom-in; slide change slides over previous */}
+              <div
+                ref={servicesImagesRef}
+                className="grid grid-cols-2 gap-3.5 @md:gap-4"
+              >
+                {currentService.images.map((img, i) => {
+                  const prevImg = prevService.images[i];
+                  const isTransitioning = prevServiceIdx !== activeServiceIdx;
+
+                  return (
+                    <motion.div
+                      key={i}
+                      initial={
+                        prefersReducedMotion
+                          ? false
+                          : { opacity: 0, x: -72, scale: 0.25 }
+                      }
+                      animate={
+                        prefersReducedMotion || servicesImagesInView
+                          ? { opacity: 1, x: 0, scale: 1 }
+                          : { opacity: 0, x: -72, scale: 0.25 }
+                      }
+                      transition={{
+                        duration: 1.3,
+                        delay: (currentService.images.length - 1 - i) * 0.75,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                      className="relative aspect-square origin-left overflow-hidden bg-neutral-100"
+                    >
+                      {isTransitioning && (
+                        <img
+                          src={prevImg.src}
+                          alt={prevImg.alt}
+                          className="absolute inset-0 z-0 h-full w-full object-cover"
+                        />
+                      )}
+                      <motion.img
+                        key={`${currentService.id}-${i}`}
+                        src={img.src}
+                        alt={img.alt}
+                        initial={
+                          prefersReducedMotion || !isTransitioning
+                            ? { x: "0%" }
+                            : { x: "-100%" }
+                        }
+                        animate={{ x: "0%" }}
+                        transition={{
+                          duration: prefersReducedMotion ? 0 : 0.6,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
+                        onAnimationComplete={() => {
+                          if (i === 0 && isTransitioning) {
+                            setPrevServiceIdx(activeServiceIdx);
+                          }
+                        }}
+                        className="absolute inset-0 z-10 h-full w-full object-cover"
+                      />
+                    </motion.div>
+                  );
+                })}
+              </div>
+
               <AnimatePresence mode="wait">
                 <motion.div
                   key={currentService.id}
-                  initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
-                  transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                  exit={
+                    prefersReducedMotion
+                      ? { opacity: 0 }
+                      : {
+                          opacity: 0,
+                          y: -8,
+                          filter: "blur(4px)",
+                          transition: { duration: 0.2, ease: [0.22, 1, 0.36, 1] },
+                        }
+                  }
                 >
-                  {/* 2 Side-by-Side Square Images */}
-                  <div className="grid grid-cols-2 gap-3.5 @md:gap-4">
-                    {currentService.images.map((img, i) => (
-                      <div
-                        key={i}
-                        className="aspect-square overflow-hidden bg-neutral-100"
-                      >
-                        <img
-                          src={img.src}
-                          alt={img.alt}
-                          className="h-full w-full object-cover"
-                        />
-                      </div>
-                    ))}
-                  </div>
-
                   {/* Description */}
-                  <p className="mt-5 max-w-[540px] text-[11.5px] leading-[1.6] text-[#55555a] @sm:text-[12px]">
+                  <motion.p
+                    initial={
+                      prefersReducedMotion
+                        ? { opacity: 1 }
+                        : { opacity: 0, y: 28, filter: "blur(8px)" }
+                    }
+                    animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                    transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+                    className="mt-5 max-w-[540px] text-[11.5px] leading-[1.6] text-[#55555a] @sm:text-[12px]"
+                  >
                     {currentService.description}
-                  </p>
+                  </motion.p>
 
                   {/* Pill Tags + Action Arrow (Liquid Glass) */}
                   <div className="mt-4 flex flex-wrap items-center gap-2">
-                    {currentService.tags.map((tag) => (
-                      <span
+                    {currentService.tags.map((tag, tagIdx) => (
+                      <motion.span
                         key={tag}
+                        initial={
+                          prefersReducedMotion
+                            ? { opacity: 1 }
+                            : { opacity: 0, y: 24, filter: "blur(8px)" }
+                        }
+                        animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                        transition={{
+                          duration: 0.65,
+                          delay: 0.12 + tagIdx * 0.1,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
                         className="rounded-full border border-[#111113]/[0.03] bg-[#F7F7F8]/80 px-3.5 py-1.5 text-[10.5px] font-medium text-[#111113] backdrop-blur-md"
                       >
                         {tag}
-                      </span>
+                      </motion.span>
                     ))}
-                    <button
+                    <motion.button
                       type="button"
                       onClick={() => setContactOpen(true)}
                       aria-label={`Inquire about ${currentService.title}`}
-                      className="inline-flex size-8 cursor-pointer items-center justify-center rounded-full border border-[#111113]/[0.03] bg-[#F7F7F8]/80 text-[#111113] backdrop-blur-md transition-all hover:border-primary hover:bg-primary hover:text-white"
+                      initial={
+                        prefersReducedMotion
+                          ? { opacity: 1 }
+                          : { opacity: 0, y: 24, filter: "blur(8px)" }
+                      }
+                      animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                      transition={{
+                        duration: 0.65,
+                        delay: 0.12 + currentService.tags.length * 0.1,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                      className="inline-flex size-8 cursor-pointer items-center justify-center rounded-full border border-[#111113]/[0.03] bg-[#F7F7F8]/80 text-[#111113] backdrop-blur-md transition-colors hover:border-primary hover:bg-primary hover:text-white"
                     >
                       <ArrowUpRight className="size-3.5" strokeWidth={1.7} />
-                    </button>
+                    </motion.button>
                   </div>
                 </motion.div>
               </AnimatePresence>
