@@ -911,7 +911,8 @@
     "confidential-dossier-folder-with-a-stamped-slide-out-memo-card": "Secure Envelope — Confidential dossier folder with a stamped slide-out memo card",
     "biometric-smart-id-card-in-a-key-vault-sleeve": "Secure Envelope — Biometric smart ID card in a key-vault sleeve",
     "rail-ticket-with-route-seat-details-and-a-barcode-stub": "Secure Envelope — Rail ticket with route, seat details and a barcode stub",
-    "airline-boarding-pass-with-route-codes-and-flight-details": "Secure Envelope — Airline boarding pass with route codes and flight details"
+    "airline-boarding-pass-with-route-codes-and-flight-details": "Secure Envelope — Airline boarding pass with route codes and flight details",
+    "event-invitation-built-from-the-envelope-parts": "Secure Envelope — Event invitation built from the envelope parts"
   },
   "select": {
     "select": "Select",
