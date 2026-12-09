@@ -861,6 +861,11 @@ function ArtoraLandingPreview({
     once: true,
     amount: 0.25,
   });
+  const workHeaderRef = useRef<HTMLDivElement>(null);
+  const workHeaderInView = useInView(workHeaderRef, {
+    once: true,
+    amount: 0.2,
+  });
   const [billingCycle, setBillingCycle] = useState<"monthly" | "yearly">(
     "monthly",
   );
@@ -1643,51 +1648,78 @@ function ArtoraLandingPreview({
         <div className="relative z-10 px-4 @md:px-8">
           <div className="mx-auto w-full max-w-[1440px] px-[5px] pt-24 pb-[200px] @md:pt-32 @md:pb-[260px] @4xl:pt-40 @4xl:pb-[300px]">
           {/* Row 1: [03] CURATED ARCHIVE (Left) & 24-26° + Barcode (Right) */}
-          <div className="flex items-center justify-between">
-            <span className="text-[9px] font-medium tracking-[0.06em] text-white/85 uppercase @sm:text-[10px]">
-              [03]&nbsp;&nbsp;CURATED ARCHIVE
-            </span>
-            <div className="flex items-center gap-2 @4xl:gap-2.5">
-              <span className="font-mono text-[8px] tracking-[0.08em] text-white/80">
-                24-26°
+          <div ref={workHeaderRef}>
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 72 }}
+              animate={
+                prefersReducedMotion || workHeaderInView
+                  ? { opacity: 1, y: 0 }
+                  : { opacity: 0, y: 72 }
+              }
+              transition={{
+                duration: 1.25,
+                ease: [0.1, 0.9, 0.2, 1],
+              }}
+              className="flex items-center justify-between"
+            >
+              <span className="text-[9px] font-medium tracking-[0.06em] text-white/85 uppercase @sm:text-[10px]">
+                [03]&nbsp;&nbsp;CURATED ARCHIVE
               </span>
-              <HorizontalBarcode />
-            </div>
-          </div>
-
-          {/* Row 2: Headline + Statement & VIEW ALL */}
-          <div className="mt-5 grid grid-cols-1 gap-5 @md:mt-6 @md:grid-cols-12 @md:items-start @md:gap-6">
-            <div className="@md:col-span-6 @md:col-start-1">
-              <h2
-                className={cn(
-                  "text-[1.5rem] font-medium tracking-[-0.038em] leading-[1.08] text-white @sm:text-[1.75rem] @md:text-right @md:text-[1.4rem] @3xl:text-[1.75rem] @4xl:text-[clamp(1.75rem,3cqi,2.85rem)]",
-                  generalSans.className,
-                )}
-              >
-                Great Craft Never Ages
-                <br />
-                It Grows With You.
-              </h2>
-            </div>
-
-            <div className="@md:col-span-4 @md:col-start-8 @md:pt-1">
-              <div className="max-w-[260px] @md:max-w-[220px]">
-                <p className="text-[11px] leading-[1.52] text-white/65 @md:text-[9.5px] @3xl:text-[10px] @4xl:text-[11px]">
-                  Each engagement goes beyond pixels, it&apos;s an idea brought
-                  to life.
-                </p>
-                <a
-                  href="#artora-hero"
-                  className="group mt-3 inline-flex items-center gap-2 text-[10px] font-semibold tracking-[0.06em] text-white uppercase transition-colors hover:text-primary @md:mt-3.5 @md:text-[9px] @4xl:text-[10px]"
-                >
-                  <CornerDownRight
-                    className="size-3 text-primary transition-transform duration-200 group-hover:translate-x-0.5"
-                    strokeWidth={1.8}
-                  />
-                  <span>VIEW ALL</span>
-                </a>
+              <div className="flex items-center gap-2 @4xl:gap-2.5">
+                <span className="font-mono text-[8px] tracking-[0.08em] text-white/80">
+                  24-26°
+                </span>
+                <HorizontalBarcode />
               </div>
-            </div>
+            </motion.div>
+
+            {/* Row 2: Headline + Statement & VIEW ALL */}
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 72 }}
+              animate={
+                prefersReducedMotion || workHeaderInView
+                  ? { opacity: 1, y: 0 }
+                  : { opacity: 0, y: 72 }
+              }
+              transition={{
+                duration: 1.25,
+                delay: 0.08,
+                ease: [0.1, 0.9, 0.2, 1],
+              }}
+              className="mt-5 grid grid-cols-1 gap-5 @md:mt-6 @md:grid-cols-12 @md:items-start @md:gap-6"
+            >
+              <div className="@md:col-span-6 @md:col-start-1">
+                <h2
+                  className={cn(
+                    "text-[1.5rem] font-medium tracking-[-0.038em] leading-[1.08] text-white @sm:text-[1.75rem] @md:text-right @md:text-[1.4rem] @3xl:text-[1.75rem] @4xl:text-[clamp(1.75rem,3cqi,2.85rem)]",
+                    generalSans.className,
+                  )}
+                >
+                  Great Craft Never Ages
+                  <br />
+                  It Grows With You.
+                </h2>
+              </div>
+
+              <div className="@md:col-span-4 @md:col-start-8 @md:pt-1">
+                <div className="max-w-[260px] @md:max-w-[220px]">
+                  <p className="text-[11px] leading-[1.52] text-white/65 @md:text-[9.5px] @3xl:text-[10px] @4xl:text-[11px]">
+                    Each engagement goes beyond pixels, it&apos;s an idea brought
+                    to life.
+                  </p>
+                  <a
+                    href="#artora-hero"
+                    className="group mt-3 inline-flex items-center gap-2 text-[10px] font-semibold tracking-[0.06em] text-white uppercase transition-colors hover:text-primary @md:mt-3.5 @md:text-[9px] @4xl:text-[10px]"
+                  >
+                    <CornerDownRight
+                      className="size-3 text-primary transition-transform duration-200 group-hover:translate-x-0.5"
+                      strokeWidth={1.8}
+                    />
+                    <span>VIEW ALL</span>
+                  </a>
+                </div>
+              </div>
+            </motion.div>
           </div>
 
           {/* Staggered Asymmetric Portfolio Grid (scaled proportionally on md/tablet to match large desktop) */}
