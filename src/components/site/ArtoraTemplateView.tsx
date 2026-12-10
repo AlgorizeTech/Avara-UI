@@ -1340,38 +1340,34 @@ function ArtoraLandingPreview({
                   />
                 </motion.div>
                 <div className="mt-2 flex items-center justify-between text-[9px] font-medium tracking-[0.06em] text-white/60 uppercase">
-                  <span className="inline-block overflow-hidden">
-                    <motion.span
-                      initial={
-                        prefersReducedMotion ? false : { opacity: 0, y: 16 }
-                      }
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{
-                        duration: 0.55,
-                        delay: 0.45,
-                        ease: [0.22, 1, 0.36, 1],
-                      }}
-                      className="inline-block"
-                    >
-                      ARTORA DESIGN
-                    </motion.span>
-                  </span>
-                  <span className="inline-block overflow-hidden">
-                    <motion.span
-                      initial={
-                        prefersReducedMotion ? false : { opacity: 0, y: 16 }
-                      }
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{
-                        duration: 0.55,
-                        delay: 0.65,
-                        ease: [0.22, 1, 0.36, 1],
-                      }}
-                      className="inline-block"
-                    >
-                      24-26°
-                    </motion.span>
-                  </span>
+                  <motion.span
+                    initial={
+                      prefersReducedMotion ? false : { opacity: 0, x: -220 }
+                    }
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{
+                      duration: 0.65,
+                      delay: 0.35,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className="inline-block"
+                  >
+                    ARTORA DESIGN
+                  </motion.span>
+                  <motion.span
+                    initial={
+                      prefersReducedMotion ? false : { opacity: 0, x: -260 }
+                    }
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{
+                      duration: 0.65,
+                      delay: 0.55,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className="inline-block"
+                  >
+                    24-26°
+                  </motion.span>
                 </div>
               </div>
             </div>
@@ -1446,9 +1442,20 @@ function ArtoraLandingPreview({
 
               {/* Right-aligned Copyright Year */}
               <div className="mt-4 flex justify-end @md:mt-5">
-                <span className="text-[11px] font-normal tracking-[0.04em] text-white/65 @sm:text-[12px]">
+                <motion.span
+                  initial={
+                    prefersReducedMotion ? false : { opacity: 0, x: 220 }
+                  }
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{
+                    duration: 0.75,
+                    delay: 0.3,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="inline-block text-[11px] font-normal tracking-[0.04em] text-white/65 @sm:text-[12px]"
+                >
                   ©2026
-                </span>
+                </motion.span>
               </div>
             </div>
           </div>
