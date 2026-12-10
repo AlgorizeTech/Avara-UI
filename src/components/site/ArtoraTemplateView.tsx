@@ -838,6 +838,112 @@ function ArtoraTestimonialQuote({
   );
 }
 
+function ArtoraHeroCopy({
+  prefersReducedMotion,
+}: {
+  prefersReducedMotion: boolean;
+}) {
+  const copy =
+    "We shape more than visuals. We clear out the clutter, keeping only what endures iconic craft, and stories that live.";
+  const words = React.useMemo(() => copy.split(" "), []);
+  const measureRef = useRef<HTMLParagraphElement>(null);
+  const [lines, setLines] = useState<string[]>([]);
+
+  useLayoutEffect(() => {
+    const el = measureRef.current;
+    if (!el || prefersReducedMotion) return;
+
+    const measure = () => {
+      const containerRect = el.getBoundingClientRect();
+      if (containerRect.width === 0) return;
+
+      const wordEls = Array.from(
+        el.querySelectorAll<HTMLSpanElement>("[data-hero-word]"),
+      );
+      if (wordEls.length === 0) return;
+
+      const grouped: Array<{ top: number; words: string[] }> = [];
+      for (const wordEl of wordEls) {
+        const rect = wordEl.getBoundingClientRect();
+        const wordText = wordEl.textContent ?? "";
+        const last = grouped[grouped.length - 1];
+        const tolerance = Math.max(5, rect.height * 0.45);
+        if (last && Math.abs(rect.top - last.top) <= tolerance) {
+          last.words.push(wordText);
+        } else {
+          grouped.push({ top: rect.top, words: [wordText] });
+        }
+      }
+
+      setLines(grouped.map((g) => g.words.join(" ")));
+    };
+
+    measure();
+    const ro = new ResizeObserver(() => measure());
+    ro.observe(el);
+
+    let cancelled = false;
+    if (typeof document !== "undefined" && document.fonts?.ready) {
+      document.fonts.ready.then(() => {
+        if (!cancelled) measure();
+      });
+    }
+
+    return () => {
+      cancelled = true;
+      ro.disconnect();
+    };
+  }, [prefersReducedMotion]);
+
+  const copyClasses =
+    "max-w-md text-[12px] leading-[1.58] text-white/85 @lg:max-w-[235px]";
+
+  return (
+    <div className="relative">
+      <p
+        ref={measureRef}
+        aria-hidden="true"
+        className={cn(
+          copyClasses,
+          "pointer-events-none invisible absolute inset-x-0 top-0 select-none",
+        )}
+      >
+        {words.map((word, idx) => (
+          <React.Fragment key={idx}>
+            {idx > 0 && " "}
+            <span data-hero-word={idx}>{word}</span>
+          </React.Fragment>
+        ))}
+      </p>
+
+      <p className={copyClasses}>
+        {prefersReducedMotion || lines.length === 0 ? (
+          <span className={prefersReducedMotion ? undefined : "opacity-0"}>
+            {copy}
+          </span>
+        ) : (
+          lines.map((line, idx) => (
+            <span key={idx} className="block overflow-hidden">
+              <motion.span
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.65,
+                  delay: 0.28 + idx * 0.14,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="block whitespace-nowrap"
+              >
+                {line}
+              </motion.span>
+            </span>
+          ))
+        )}
+      </p>
+    </div>
+  );
+}
+
 function ArtoraStoryHeadline({
   inView,
   prefersReducedMotion,
@@ -1031,6 +1137,11 @@ function ArtoraLandingPreview({
     once: true,
     amount: 0.15,
   });
+  const brandsRef = useRef<HTMLDivElement>(null);
+  const brandsInView = useInView(brandsRef, {
+    once: true,
+    amount: 0.2,
+  });
   const [serviceFlipCounts, setServiceFlipCounts] = useState<number[]>(() =>
     ARTORA_SERVICES.map(() => 0),
   );
@@ -1214,26 +1325,56 @@ function ArtoraLandingPreview({
           <div className="mx-auto w-full max-w-[1440px] px-[5px] pt-6 pb-5 @md:pt-9 @md:pb-7 @2xl:pt-12 @2xl:pb-8">
           <div className="grid grid-cols-1 gap-6 @lg:grid-cols-12 @lg:gap-6 @2xl:gap-10">
             {/* Left Column: Monochrome Studio Thumbnail + Metadata */}
-            <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-              className="@lg:col-span-3"
-            >
+            <div className="@lg:col-span-3">
               <div className="w-full @2xl:max-w-[168px]">
-                <div className="aspect-[16/10] w-full overflow-hidden border border-white/10 bg-white/5 @lg:aspect-[1.08/1]">
+                <motion.div
+                  initial={prefersReducedMotion ? false : { opacity: 0, x: -220 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+                  className="aspect-[16/10] w-full overflow-hidden border border-white/10 bg-white/5 @lg:aspect-[1.08/1]"
+                >
                   <img
                     src={ARTORA_IMAGES.studio}
                     alt="Artora design studio workspace"
                     className="h-full w-full object-cover grayscale contrast-125"
                   />
-                </div>
+                </motion.div>
                 <div className="mt-2 flex items-center justify-between text-[9px] font-medium tracking-[0.06em] text-white/60 uppercase">
-                  <span>ARTORA DESIGN</span>
-                  <span>24-26°</span>
+                  <span className="inline-block overflow-hidden">
+                    <motion.span
+                      initial={
+                        prefersReducedMotion ? false : { opacity: 0, y: 16 }
+                      }
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{
+                        duration: 0.55,
+                        delay: 0.45,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                      className="inline-block"
+                    >
+                      ARTORA DESIGN
+                    </motion.span>
+                  </span>
+                  <span className="inline-block overflow-hidden">
+                    <motion.span
+                      initial={
+                        prefersReducedMotion ? false : { opacity: 0, y: 16 }
+                      }
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{
+                        duration: 0.55,
+                        delay: 0.65,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                      className="inline-block"
+                    >
+                      24-26°
+                    </motion.span>
+                  </span>
                 </div>
               </div>
-            </motion.div>
+            </div>
 
             {/* Right Column: Meta Badges + Display Headline + Year */}
             <div className="flex flex-col justify-between @lg:col-span-9">
@@ -1403,19 +1544,11 @@ function ArtoraLandingPreview({
                 </div>
               </div>
 
-              <p className="max-w-md text-[12px] leading-[1.58] text-white/85 @lg:max-w-[235px]">
-                We shape more than visuals. We clear out the clutter, keeping only
-                what endures iconic craft, and stories that live.
-              </p>
+              <ArtoraHeroCopy prefersReducedMotion={prefersReducedMotion} />
             </motion.div>
 
             {/* Right Column: 3-Card Showcase with Corner Crosshairs */}
-            <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.22 }}
-              className="@lg:col-span-9 @lg:flex @lg:justify-end"
-            >
+            <div className="@lg:col-span-9 @lg:flex @lg:justify-end">
               <div className="relative w-full @2xl:max-w-[740px]">
                 {/* Corner Crosshairs */}
                 <Crosshair className="absolute -top-3.5 -left-3.5 hidden @md:block" />
@@ -1425,53 +1558,117 @@ function ArtoraLandingPreview({
 
                 <div className="grid grid-cols-2 gap-2 @md:h-[135px] @md:grid-cols-[1.75fr_1fr_1fr] @md:gap-2.5 @3xl:h-[148px] @4xl:h-[175px] @5xl:h-[190px]">
                   {/* Card 1: Editorial Print / Packaging */}
-                  <div className="relative col-span-2 h-[175px] overflow-hidden border border-white/10 bg-[#141416] @md:col-span-1 @md:h-full">
+                  <motion.div
+                    initial={prefersReducedMotion ? false : { opacity: 0, y: 48 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      duration: 0.75,
+                      delay: 0.22,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className="relative col-span-2 h-[175px] overflow-hidden border border-white/10 bg-[#141416] @md:col-span-1 @md:h-full"
+                  >
                     <img
                       src={ARTORA_IMAGES.showcasePrint}
                       alt="Monochrome editorial print and brand packaging"
                       className="h-full w-full object-cover grayscale contrast-115"
                     />
                     <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
-                  </div>
+                  </motion.div>
 
                   {/* Card 2: Sculptural 3D / Visual Identity */}
-                  <div className="relative aspect-square overflow-hidden border border-white/10 bg-[#18181b] @md:aspect-auto @md:h-full">
+                  <motion.div
+                    initial={prefersReducedMotion ? false : { opacity: 0, y: 48 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      duration: 0.75,
+                      delay: 0.38,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className="relative aspect-square overflow-hidden border border-white/10 bg-[#18181b] @md:aspect-auto @md:h-full"
+                  >
                     <img
                       src={ARTORA_IMAGES.showcaseSculpt}
                       alt="Sculptural 3D minimal brand object"
                       className="h-full w-full object-cover grayscale contrast-125"
                     />
                     <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
-                  </div>
+                  </motion.div>
 
                   {/* Card 3: Accent CTA Tile (LETS COLLABORATE) */}
-                  <button
+                  <motion.button
                     type="button"
                     onClick={() => setContactOpen(true)}
-                    className="group relative flex aspect-square flex-col justify-between overflow-hidden bg-primary p-3.5 text-left text-white transition-all duration-300 hover:brightness-110 active:scale-[0.99] @md:aspect-auto @md:h-full @md:p-3 @4xl:p-4"
+                    initial={prefersReducedMotion ? false : { opacity: 0, y: 48 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      duration: 0.75,
+                      delay: 0.54,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className="group relative flex aspect-square flex-col justify-between overflow-hidden bg-primary p-3.5 text-left text-white transition-[filter] duration-300 hover:brightness-110 @md:aspect-auto @md:h-full @md:p-3 @4xl:p-4"
                   >
-                    <div className="flex w-full justify-end">
-                      <ArrowUpRight
-                        className="size-7 text-white/95 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 @4xl:size-9"
-                        strokeWidth={1.35}
-                      />
+                    <div className="relative flex-1 w-full">
+                      <motion.div
+                        initial={
+                          prefersReducedMotion ? false : { x: -84, y: 68 }
+                        }
+                        animate={{ x: 0, y: 0 }}
+                        transition={{
+                          duration: 0.75,
+                          delay: 0.85,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
+                        className="absolute top-0 right-0"
+                      >
+                        <ArrowUpRight
+                          className="size-7 text-white/95 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 @4xl:size-9"
+                          strokeWidth={1.35}
+                        />
+                      </motion.div>
                     </div>
                     <div className="text-[11px] font-normal leading-[1.2] tracking-[0.02em] text-white uppercase @4xl:text-[13px]">
-                      START
-                      <br />
-                      TOGETHER
+                      {["START", "TOGETHER"].map((word, idx) => (
+                        <span key={word} className="block overflow-hidden">
+                          <motion.span
+                            initial={
+                              prefersReducedMotion
+                                ? false
+                                : { x: "-120%", opacity: 0 }
+                            }
+                            animate={{ x: "0%", opacity: 1 }}
+                            transition={{
+                              duration: 0.65,
+                              delay: 1.45 + idx * 0.17,
+                              ease: [0.22, 1, 0.36, 1],
+                            }}
+                            className="block"
+                          >
+                            {word}
+                          </motion.span>
+                        </span>
+                      ))}
                     </div>
-                  </button>
+                  </motion.button>
                 </div>
               </div>
-            </motion.div>
+            </div>
           </div>
           </div>
         </div>
 
         {/* Sub-Hero Meta Row */}
         <div className="px-4 @md:px-8">
-          <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between px-[5px] pb-2.5 text-[9px] font-medium tracking-[0.06em] text-white/50 uppercase">
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0 }}
+            animate={
+              prefersReducedMotion || brandsInView
+                ? { opacity: 1 }
+                : { opacity: 0 }
+            }
+            transition={{ duration: 1.25, ease: [0.22, 1, 0.36, 1] }}
+            className="mx-auto flex w-full max-w-[1440px] items-center justify-between px-[5px] pb-2.5 text-[9px] font-medium tracking-[0.06em] text-white/50 uppercase"
+          >
             <span>200+ TEAMS RELY ON US</span>
             <a
               href="#artora-brands"
@@ -1482,7 +1679,7 @@ function ArtoraLandingPreview({
               </span>
               <span>EXPLORE NOW</span>
             </a>
-          </div>
+          </motion.div>
         </div>
       </section>
 
@@ -1496,7 +1693,21 @@ function ArtoraLandingPreview({
         }}
       >
         {/* Scrolling Logo Strip */}
-        <div className="relative overflow-hidden border-y border-white/[0.16]">
+        <motion.div
+          ref={brandsRef}
+          initial={
+            prefersReducedMotion
+              ? false
+              : { borderColor: "rgba(255, 255, 255, 0)" }
+          }
+          animate={
+            prefersReducedMotion || brandsInView
+              ? { borderColor: "rgba(255, 255, 255, 0.06)" }
+              : { borderColor: "rgba(255, 255, 255, 0)" }
+          }
+          transition={{ duration: 1.25, ease: [0.22, 1, 0.36, 1] }}
+          className="relative overflow-hidden border-y border-white/[0.06]"
+        >
           <motion.div
             className="flex w-max"
             animate={
@@ -1515,28 +1726,62 @@ function ArtoraLandingPreview({
           >
             {[0, 1].map((track) => (
               <div key={track} className="flex shrink-0">
-                {ARTORA_BRANDS.map(({ name, Logo }) => (
+                {ARTORA_BRANDS.map(({ name, Logo }, idx) => (
                   <div
                     key={`${track}-${name}`}
-                    className="group flex h-16 w-[165px] shrink-0 cursor-pointer items-center justify-center gap-2.5 border-r border-white/[0.16] px-4 transition-colors duration-300 hover:bg-white/[0.04] @md:h-20 @md:w-[192px] @md:gap-2.5 @md:px-4 @4xl:h-24 @4xl:w-[280px] @4xl:gap-3.5 @4xl:px-6"
+                    className="group relative flex h-16 w-[165px] shrink-0 cursor-pointer items-center justify-center overflow-hidden px-4 transition-colors duration-300 hover:bg-white/[0.02] @md:h-20 @md:w-[192px] @md:px-4 @4xl:h-24 @4xl:w-[280px] @4xl:px-6"
                   >
-                    <span className="opacity-90 transition-opacity duration-300 group-hover:opacity-100">
-                      <Logo />
-                    </span>
-                    <span
-                      className={cn(
-                        "text-[15px] font-semibold tracking-[-0.02em] text-white/95 transition-colors group-hover:text-white @md:text-[16px] @4xl:text-[19px]",
-                        generalSans.className,
-                      )}
+                    <motion.span
+                      aria-hidden="true"
+                      initial={prefersReducedMotion ? false : { opacity: 0 }}
+                      animate={
+                        prefersReducedMotion || brandsInView
+                          ? { opacity: 1 }
+                          : { opacity: 0 }
+                      }
+                      transition={{
+                        duration: 1.25,
+                        delay: idx * 0.08,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                      className="pointer-events-none absolute inset-y-0 right-0 w-px bg-white/[0.06]"
+                    />
+                    <motion.div
+                      initial={
+                        prefersReducedMotion
+                          ? false
+                          : { opacity: 0, y: 36, scale: 1.35 }
+                      }
+                      animate={
+                        prefersReducedMotion || brandsInView
+                          ? { opacity: 1, y: 0, scale: 1 }
+                          : { opacity: 0, y: 36, scale: 1.35 }
+                      }
+                      transition={{
+                        duration: 0.95,
+                        delay: idx * 0.08,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                      className="flex origin-center items-center justify-center gap-2.5 @4xl:gap-3.5"
                     >
-                      {name}
-                    </span>
+                      <span className="opacity-90 transition-opacity duration-300 group-hover:opacity-100">
+                        <Logo />
+                      </span>
+                      <span
+                        className={cn(
+                          "text-[15px] font-semibold tracking-[-0.02em] text-white/95 transition-colors group-hover:text-white @md:text-[16px] @4xl:text-[19px]",
+                          generalSans.className,
+                        )}
+                      >
+                        {name}
+                      </span>
+                    </motion.div>
                   </div>
                 ))}
               </div>
             ))}
           </motion.div>
-        </div>
+        </motion.div>
 
         {/* Gradual Bottom Mist Fade (starts continuous container border-x from marquee bottom) */}
         <div
@@ -1570,7 +1815,7 @@ function ArtoraLandingPreview({
               }
               transition={{
                 duration: 0.65,
-                delay: 0.15,
+                delay: 0.45,
                 ease: [0.22, 1, 0.36, 1],
               }}
               className="inline-block w-fit origin-center text-[9px] font-medium tracking-[0.06em] text-[#111113]/75 uppercase @sm:text-[10px]"
@@ -1578,14 +1823,27 @@ function ArtoraLandingPreview({
               [01]&nbsp;&nbsp;A CRAFT WORTH SHARING.
             </motion.span>
 
-            <button
+            <motion.button
               type="button"
               onClick={handlePrevStory}
               aria-label="Previous studio story"
-              className="hidden h-5 w-9 cursor-pointer items-center justify-center rounded-full border border-[#111113]/20 text-[#111113]/75 transition-colors hover:border-[#111113]/50 hover:bg-[#111113]/[0.04] hover:text-[#111113] @lg:inline-flex"
+              initial={
+                prefersReducedMotion ? false : { opacity: 0, scale: 0.78 }
+              }
+              animate={
+                prefersReducedMotion || storyHeadlineInView
+                  ? { opacity: 1, scale: 1 }
+                  : { opacity: 0, scale: 0.78 }
+              }
+              transition={{
+                duration: 0.65,
+                delay: 0.45,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="hidden h-5 w-9 origin-center cursor-pointer items-center justify-center rounded-full border border-[#111113]/20 text-[#111113]/75 transition-colors hover:border-[#111113]/50 hover:bg-[#111113]/[0.04] hover:text-[#111113] @lg:inline-flex"
             >
               <ArrowLeft className="size-3" strokeWidth={1.6} />
-            </button>
+            </motion.button>
           </div>
 
           {/* Right Headline Column */}
@@ -1596,22 +1854,48 @@ function ArtoraLandingPreview({
             />
 
             <div className="mt-4 flex items-center justify-end gap-2 @md:mt-6">
-              <button
+              <motion.button
                 type="button"
                 onClick={handlePrevStory}
                 aria-label="Previous studio story"
-                className="inline-flex h-5 w-9 cursor-pointer items-center justify-center rounded-full border border-[#111113]/20 text-[#111113]/75 transition-colors hover:border-[#111113]/50 hover:bg-[#111113]/[0.04] hover:text-[#111113] @lg:hidden"
+                initial={
+                  prefersReducedMotion ? false : { opacity: 0, scale: 0.78 }
+                }
+                animate={
+                  prefersReducedMotion || storyHeadlineInView
+                    ? { opacity: 1, scale: 1 }
+                    : { opacity: 0, scale: 0.78 }
+                }
+                transition={{
+                  duration: 0.65,
+                  delay: 0.45,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="inline-flex h-5 w-9 origin-center cursor-pointer items-center justify-center rounded-full border border-[#111113]/20 text-[#111113]/75 transition-colors hover:border-[#111113]/50 hover:bg-[#111113]/[0.04] hover:text-[#111113] @lg:hidden"
               >
                 <ArrowLeft className="size-3" strokeWidth={1.6} />
-              </button>
-              <button
+              </motion.button>
+              <motion.button
                 type="button"
                 onClick={handleNextStory}
                 aria-label="Next studio story"
-                className="inline-flex h-5 w-9 cursor-pointer items-center justify-center rounded-full border border-[#111113]/20 text-[#111113]/75 transition-colors hover:border-[#111113]/50 hover:bg-[#111113]/[0.04] hover:text-[#111113]"
+                initial={
+                  prefersReducedMotion ? false : { opacity: 0, scale: 0.78 }
+                }
+                animate={
+                  prefersReducedMotion || storyHeadlineInView
+                    ? { opacity: 1, scale: 1 }
+                    : { opacity: 0, scale: 0.78 }
+                }
+                transition={{
+                  duration: 0.65,
+                  delay: 0.45,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="inline-flex h-5 w-9 origin-center cursor-pointer items-center justify-center rounded-full border border-[#111113]/20 text-[#111113]/75 transition-colors hover:border-[#111113]/50 hover:bg-[#111113]/[0.04] hover:text-[#111113]"
               >
                 <ArrowRight className="size-3" strokeWidth={1.6} />
-              </button>
+              </motion.button>
             </div>
           </div>
         </div>
