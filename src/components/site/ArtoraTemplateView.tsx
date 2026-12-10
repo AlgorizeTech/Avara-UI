@@ -1237,7 +1237,12 @@ function ArtoraLandingPreview({
       </div>
 
       {/* Header */}
-      <header className="relative z-30 border-b border-white/10 px-4 @md:px-8">
+      <header
+        className={cn(
+          "relative z-30 border-b px-4 transition-colors @md:px-8",
+          menuOpen ? "border-white/10" : "border-transparent",
+        )}
+      >
         <div className="mx-auto flex h-12 w-full max-w-[1440px] items-center justify-between px-[5px] @md:h-14">
           {/* Left: Hamburger */}
           <button
@@ -1258,8 +1263,15 @@ function ArtoraLandingPreview({
           <Crosshair className="hidden @md:inline-block" />
 
           {/* Center Wordmark */}
-          <a
+          <motion.a
             href="#artora-hero"
+            initial={prefersReducedMotion ? false : { opacity: 0, x: 36 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{
+              duration: 0.75,
+              delay: 0.12,
+              ease: [0.22, 1, 0.36, 1],
+            }}
             className={cn(
               "inline-flex items-start gap-0.5 text-[15px] font-extrabold tracking-[-0.04em] text-white uppercase @sm:text-[17px]",
               generalSans.className,
@@ -1269,23 +1281,34 @@ function ArtoraLandingPreview({
             <span className="mt-0.5 text-[8px] font-semibold tracking-normal text-white/75">
               ®
             </span>
-          </a>
+          </motion.a>
 
           {/* Right crosshair */}
           <Crosshair className="hidden @md:inline-block" />
 
           {/* Right CTA Button */}
-          <button
+          <motion.button
             type="button"
             onClick={() => setContactOpen(true)}
-            className="group inline-flex h-7 items-center gap-1 bg-white px-2.5 text-[9px] font-semibold tracking-[0.06em] text-[#050506] uppercase transition-all hover:bg-white/90 active:scale-[0.98] @sm:h-8 @sm:gap-1.5 @sm:px-3 @sm:text-[10px]"
+            initial={
+              prefersReducedMotion
+                ? false
+                : { opacity: 0.9, x: 12, clipPath: "inset(0 60% 0 0)" }
+            }
+            animate={{ opacity: 1, x: 0, clipPath: "inset(0 0% 0 0)" }}
+            transition={{
+              duration: 0.9,
+              delay: 0.16,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className="group inline-flex h-7 items-center gap-1 whitespace-nowrap bg-white px-2.5 text-[9px] font-semibold tracking-[0.06em] text-[#050506] uppercase transition-colors hover:bg-white/90 active:scale-[0.98] @sm:h-8 @sm:gap-1.5 @sm:px-3 @sm:text-[10px]"
           >
             <span>LET&apos;S TALK</span>
             <ArrowUpRight
               className="size-3 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 @sm:size-3.5"
               strokeWidth={1.8}
             />
-          </button>
+          </motion.button>
         </div>
 
         {/* Slide-down Navigation Drawer */}
