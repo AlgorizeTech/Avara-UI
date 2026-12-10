@@ -354,9 +354,89 @@ export default function UnderlineDrawShowcase() {
 }
 ```
 
+## Char Rise
+
+Each letter fades up a few pixels in turn, spread over half a second.
+
+- `variant="char-rise"` fades each letter up into place, one after another.
+
+```tsx
+import { AnimatedTypographyBlock } from "@/components/custom/blocks/AnimatedTypographyBlock";
+
+export default function CharRiseShowcase() {
+  return (
+    <div className="flex flex-col gap-6 items-center text-center">
+      <AnimatedTypographyBlock as="h3" variant="char-rise" align="center" text="Build beautiful interfaces." />
+      <AnimatedTypographyBlock as="h4" variant="char-rise" align="center" text="Build beautiful interfaces." />
+      <AnimatedTypographyBlock as="p" variant="char-rise" align="center" text="Build beautiful interfaces." />
+    </div>
+  );
+}
+```
+
+## Wave
+
+Each letter springs up from below, one after another.
+
+- `variant="wave"` springs each letter up in a quick ripple.
+
+```tsx
+import { AnimatedTypographyBlock } from "@/components/custom/blocks/AnimatedTypographyBlock";
+
+export default function WaveShowcase() {
+  return (
+    <div className="flex flex-col gap-6 items-center text-center">
+      <AnimatedTypographyBlock as="h3" variant="wave" align="center" text="Build beautiful interfaces." />
+      <AnimatedTypographyBlock as="h4" variant="wave" align="center" text="Build beautiful interfaces." />
+      <AnimatedTypographyBlock as="p" variant="wave" align="center" text="Build beautiful interfaces." />
+    </div>
+  );
+}
+```
+
+## Spin In
+
+Each letter spins in from nothing.
+
+- `variant="spin-in"` scales each letter up from 0 while it turns.
+
+```tsx
+import { AnimatedTypographyBlock } from "@/components/custom/blocks/AnimatedTypographyBlock";
+
+export default function SpinInShowcase() {
+  return (
+    <div className="flex flex-col gap-6 items-center text-center">
+      <AnimatedTypographyBlock as="h3" variant="spin-in" align="center" text="Build beautiful interfaces." />
+      <AnimatedTypographyBlock as="h4" variant="spin-in" align="center" text="Build beautiful interfaces." />
+      <AnimatedTypographyBlock as="p" variant="spin-in" align="center" text="Build beautiful interfaces." />
+    </div>
+  );
+}
+```
+
+## Blur In Up
+
+Each word rises out of a blur. Pass `renderWord` to change what a word renders as, keeping its entrance.
+
+- `variant="blur-in-up"` lifts each word in out of a blur.
+
+```tsx
+import { AnimatedTypographyBlock } from "@/components/custom/blocks/AnimatedTypographyBlock";
+
+export default function BlurInUpShowcase() {
+  return (
+    <div className="flex flex-col gap-6 items-center text-center">
+      <AnimatedTypographyBlock as="h3" variant="blur-in-up" align="center" text="Build beautiful interfaces." />
+      <AnimatedTypographyBlock as="h4" variant="blur-in-up" align="center" text="Build beautiful interfaces." />
+      <AnimatedTypographyBlock as="p" variant="blur-in-up" align="center" text="Build beautiful interfaces." />
+    </div>
+  );
+}
+```
+
 ## About Shadcn Animated Typography
 
-**What it is.** `AnimatedTypographyBlock` renders text with one of 14 `variant` animations: `matrix-scramble`, `color-reveal`, `wavy-float`, `3d-perspective-flip`, `elastic-spring`, `spotlight-reveal`, `split-stagger`, `underline-draw`, `letter-bounce`, `typewriter`, `word-flip`, `blur-swap`, `blur-rise` and `color-wipe`. `letter-bounce`, `typewriter`, `word-flip` and `blur-swap` cycle through a `words` list.
+**What it is.** `AnimatedTypographyBlock` renders text with one of 18 `variant` animations: `matrix-scramble`, `color-reveal`, `wavy-float`, `3d-perspective-flip`, `elastic-spring`, `spotlight-reveal`, `split-stagger`, `underline-draw`, `letter-bounce`, `typewriter`, `word-flip`, `blur-swap`, `blur-rise`, `color-wipe`, `char-rise`, `wave`, `spin-in` and `blur-in-up`. `letter-bounce`, `typewriter`, `word-flip` and `blur-swap` cycle through a `words` list.
 
 **How it is built.** It renders the real tag you choose with `as`, puts a plain-text copy in an `sr-only` span, and marks the animated copy `aria-hidden`. Motion comes from CSS keyframes and a few timers, with no animation library. `size` sets the visual size separately from the tag, and the base styles keep the text on one line.
 
@@ -371,7 +451,6 @@ export default function UnderlineDrawShowcase() {
 
 **When not to use**
 
-- Lightweight CSS-only text reveals with no animation library: use [Text Animation](https://avaraui.com/docs/reactjs/text-animation)
 - Text set along a rotating circle: use [Circular Text](https://avaraui.com/docs/reactjs/circular-text)
 
 **Agent notes**
@@ -388,7 +467,7 @@ export default function UnderlineDrawShowcase() {
 | --- | --- | --- | --- | --- |
 | `AnimatedTypographyBlock` | `text` | `string` | — | The text content to render, and what screen readers announce. Staggered variants split this string to animate word-by-word or character-by-character. |
 | `AnimatedTypographyBlock` | `as` | `"h1" \| "h2" \| "h3" \| "h4" \| "h5" \| "h6" \| "p" \| "span" \| "blockquote"` | `"p"` | The semantic HTML tag to render. |
-| `AnimatedTypographyBlock` | `variant` | `"matrix-scramble" \| "color-reveal" \| "wavy-float" \| "3d-perspective-flip" \| "elastic-spring" \| "spotlight-reveal" \| "split-stagger" \| "underline-draw" \| "letter-bounce" \| "typewriter" \| "word-flip" \| "blur-swap" \| "blur-rise" \| "color-wipe"` | `"matrix-scramble"` | The 14 animation patterns applied to the text. `letter-bounce`, `typewriter`, `word-flip` and `blur-swap` rotate through `words`. |
+| `AnimatedTypographyBlock` | `variant` | `"matrix-scramble" \| "color-reveal" \| "wavy-float" \| "3d-perspective-flip" \| "elastic-spring" \| "spotlight-reveal" \| "split-stagger" \| "underline-draw" \| "letter-bounce" \| "typewriter" \| "word-flip" \| "blur-swap" \| "blur-rise" \| "color-wipe" \| "char-rise" \| "wave" \| "spin-in" \| "blur-in-up"` | `"matrix-scramble"` | The 14 animation patterns applied to the text. `letter-bounce`, `typewriter`, `word-flip` and `blur-swap` rotate through `words`. |
 | `AnimatedTypographyBlock` | `words` | `ReactNode[]` | `[text]` | The words the rotating variants cycle through. Plain strings animate letter by letter; other nodes move whole. `text` is still what screen readers announce, so set it to the first word. |
 | `AnimatedTypographyBlock` | `interval` | `number` | `2400` | Milliseconds each word stays on the rotating variants. The typewriter holds a finished word this long instead, `1800` by default. |
 | `AnimatedTypographyBlock` | `prefixPosition` | `"fixed" \| "fluid"` | `"fluid"` for typewriter, `"fixed"` otherwise | Whether the text before the rotating words holds still. `fixed` reserves the longest word's width; `fluid` follows the word on show, so a centred line re-centres as the word types, deletes or swaps. |
@@ -396,6 +475,7 @@ export default function UnderlineDrawShowcase() {
 | `AnimatedTypographyBlock` | `children` | `ReactNode` | — | Rich content for `blur-rise` and `color-wipe` in place of `text`, such as a heading with an `<em>` in it. |
 | `AnimatedTypographyBlock` | `play` | `boolean` | `true` | `false` renders the text at rest; the animation starts when it turns `true`. For reveals that wait on scrolling into view. |
 | `AnimatedTypographyBlock` | `bare` | `boolean` | `false` | Drops the block's own weight, size, colour, alignment and padding, so `className` and the parent set the type — for composing it into a section heading. |
+| `AnimatedTypographyBlock` | `renderWord` | `(word: string, index: number) => ReactNode` | — | What a word renders as on `blur-in-up`, keeping its entrance: a coloured span, say, or a word that changes later. |
 | `AnimatedTypographyBlock` | `titlePrefix` / `titleSuffix` | `string` | — | Static text either side of the animated part, e.g. `titlePrefix="Build "` before a rotating word. |
 | `AnimatedTypographyBlock` | `align` | `"left" \| "center" \| "right" \| "justify"` | `"left"` | Controls the CSS text alignment of the underlying container. |
 | `AnimatedTypographyBlock` | `color` | `"primary" \| "indigo" \| "rose" \| "emerald" \| "zinc" \| "default" \| (hex string)` | `"default"` | Text colour; `"default"` is the theme foreground, black in light mode and white in dark. Not applied when `bare` is set unless you pass it. |
@@ -405,7 +485,6 @@ export default function UnderlineDrawShowcase() {
 
 ## Works with other components
 
-- [Text Animation](https://avaraui.com/docs/reactjs/text-animation) for scroll-reveal headlines driven by GSAP, when you want text to animate as it enters the viewport.
 - [Circular Text](https://avaraui.com/docs/reactjs/circular-text) for text set around a rotating ring, such as a badge.
 - [Hover Peek](https://avaraui.com/docs/reactjs/hover-peek) for interactive editorial statements, alongside a heading from `AnimatedTypographyBlock`.
 

@@ -192,7 +192,7 @@ export default function Example() {
 **When not to use**
 
 - Stores, listings, routes, zones, heat or incidents: use [Map](https://avaraui.com/docs/reactjs/map)
-- Country-level aggregates: use [Data Maps](https://avaraui.com/docs/reactjs/data-maps)
+- Country-level aggregates: use [Data Maps](https://avaraui.com/docs/reactjs/world-map)
 - Sortable records with no map: use [Table](https://avaraui.com/docs/reactjs/table)
 
 **Agent notes**
@@ -254,7 +254,7 @@ All 3 options as live previews: https://avaraui.com/view/fleet-tracker
 ## Works with other components
 
 - [Map](https://avaraui.com/docs/reactjs/map) for stores, listings, routes, zones, heat and incidents on MapLibre.
-- [Data Maps](https://avaraui.com/docs/reactjs/data-maps) for country-level choropleth analytics.
+- [Data Maps](https://avaraui.com/docs/reactjs/world-map) for country-level choropleth analytics.
 - [Table](https://avaraui.com/docs/reactjs/table) for dispatch logs beside the tracker.
 - [Live Pulse Pill](https://avaraui.com/docs/reactjs/live-pulse-pill) for live telemetry badges.
 

@@ -93,16 +93,16 @@ const DESCRIPTIONS: Record<string, string> = {
   navbar: "Responsive navbars and headers: a spotlight pill, centered, floating, minimal and glass navbars, and an e-commerce mega menu.",
   pricing: "Pricing sections: tiered, dot-matrix, scale, elegant, minimal and bordered plan cards, a quote builder, a comparison table and a usage slider.",
   sidebar: "A composable sidebar that handles the mobile flyout and the desktop collapse, with a collapsed icon-rail variant.",
-  skeleton: "Skeleton loading placeholders for cards, profiles, text, rectangles and circles, with a pulse or no animation, and custom compositions.",
+  skeleton: "Soft, content-shaped skeleton loading placeholders for posts, product grids, profiles, dashboards, tables and chats, with a shimmer, pulse or static look and a blur swap to loaded content.",
   "social-links": "Social media icon links for X, GitHub, LinkedIn, YouTube, Instagram, Facebook, Discord, Dribbble and email, each named for screen readers.",
   "support-dashboard": "A helpdesk and support dashboard with a ticket workspace and a table view, in default, glass and liquid-glass styles.",
   terminal: "A dependency-free terminal window in the macOS style for code in any language, in glass and minimal styles, with optional header controls.",
   "tilted-card": "A 3D tilt card with parallax, adjustable tilt strength, an optional glare and a lift on hover.",
   toast: "A toast notification system with typed variants, action buttons, custom durations and glow, glass, stacked and minimal styles.",
   "top-destinations": "A travel destination showcase whose two rows of cards move in opposite directions as you scroll, with GSAP ScrollTrigger and reduced-motion support.",
-  "vertical-tabs": "Tabs in horizontal and vertical layouts with underline, segmented, soft, elevated, minimal, bordered and glass styles, and keyboard navigation.",
+  "tabs": "Animated tabs with a sliding pill or underline indicator, a blurred panel swap, horizontal and vertical rails, pill, solid, soft, underline and glass styles, and keyboard navigation.",
   // Leads that run past the snippet length, restated shorter.
-  "data-maps": "A React-Leaflet choropleth map for geographic data and user distributions, with no external map tiles. Leaflet loads after mount, so it is SSR safe.",
+  "world-map": "A React-Leaflet choropleth map for geographic data and user distributions, with no external map tiles. Leaflet loads after mount, so it is SSR safe.",
   "ribbon-drift": "A hero showcase card with two floating marquee ribbons, an animated gradient backdrop, a 3D illustration and a frosted glass promo card.",
   "ai-chat": "An AI chat interface with conversation history, typing indicators, editable titles, a model picker, file and @mention tools and voice dictation.",
   "animated-list": "An animated list: items rise and blur in, then fade, glide and reflow as they are added, removed or filtered.",
@@ -143,7 +143,7 @@ const DESCRIPTIONS: Record<string, string> = {
   "split-scroll-stepper": "A scroll-driven section of numbered accordion cards: the active step expands as you scroll while a sticky mockup beside it cross-fades to match.",
   "tech-stack": "A \"Built with\" strip of tool logos in two rows, cycling through groups such as front end, services and tooling with a blur transition.",
   wallet: "A wallet component with three cards that rise from a pocket in a spring-staggered sequence on hover, a thumb scoop and a balance privacy toggle.",
-  wizard: "A Typeform-style multi-step form wizard with vertical slide transitions in plain CSS, keyboard navigation and a progress bar.",
+  wizard: "A multi-step wizard card with a gliding step rail, selectable option cards, blur transitions and an animated height, in plain CSS and the Web Animations API.",
 };
 
 /** The name to build keywords from, where the title's reads badly in them ("&"). */

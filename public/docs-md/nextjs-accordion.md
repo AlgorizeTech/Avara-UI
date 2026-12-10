@@ -312,7 +312,7 @@ export default function MultipleOpenFaq() {
 **When not to use**
 
 - A single standalone show/hide toggle: use [Collapsible](https://avaraui.com/docs/nextjs/collapsible)
-- Switching between full views or forms side-by-side: use [Vertical Tabs](https://avaraui.com/docs/nextjs/vertical-tabs)
+- Switching between full views or forms side-by-side: use [Tabs](https://avaraui.com/docs/nextjs/tabs)
 
 **Agent notes**
 
@@ -405,7 +405,7 @@ All 6 options as live previews: https://avaraui.com/view/accordion
 
 - Pair with [FAQ Section](https://avaraui.com/docs/nextjs/faq-section) when you want a full-page FAQ layout with headings and supporting copy.
 - Use [Collapsible](https://avaraui.com/docs/nextjs/collapsible) for a single independent disclosure toggle instead of a coordinated list.
-- Combine with [Card](https://avaraui.com/docs/nextjs/card) or [Vertical Tabs](https://avaraui.com/docs/nextjs/vertical-tabs) inside settings and onboarding screens.
+- Combine with [Card](https://avaraui.com/docs/nextjs/card) or [Tabs](https://avaraui.com/docs/nextjs/tabs) inside settings and onboarding screens.
 
 ## When should I use animation="stack"?
 

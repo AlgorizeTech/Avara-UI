@@ -170,7 +170,7 @@ One tone per kind of account, switched with the house pill tabs.
 
 ```tsx
 import { VerifyBadge } from "@/components/custom/blocks/VerifyBadgeBlock";
-import { VerticalTabs } from "@/components/custom/blocks/VerticalTabs";
+import { Tabs } from "@/components/custom/blocks/Tabs";
 
 function Tier({
   name,
@@ -205,10 +205,10 @@ function Tier({
 export default function VerificationTiers() {
   return (
     <div className="mx-auto w-full max-w-lg rounded-[1.75rem] bg-card p-3 ring-1 ring-[#F7F7F6] shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] dark:ring-border/60 sm:p-4">
-      <VerticalTabs
+      <Tabs
         variant="pill"
         bare
-        contentClassName="p-3 pt-5 shadow-none bg-transparent ring-0 border-transparent sm:p-4"
+        contentClassName="p-3 pt-5 sm:p-4"
         tabs={[
           {
             id: "individual",
@@ -368,7 +368,7 @@ export default function CommentThread() {
 
 - Display beside names in [Profile Card](https://avaraui.com/docs/reactjs/profile-card), [Avatar Stack](https://avaraui.com/docs/reactjs/avatar-stack) and [Table](https://avaraui.com/docs/reactjs/table).
 - Pair with [Tooltip](https://avaraui.com/docs/reactjs/tooltip) to explain verification criteria on hover.
-- Switch account tiers with [Tabs](https://avaraui.com/docs/reactjs/vertical-tabs) (`variant="pill"`).
+- Switch account tiers with [Tabs](https://avaraui.com/docs/reactjs/tabs) (`variant="pill"`).
 
 ## How do I add a verified checkmark next to a username?
 

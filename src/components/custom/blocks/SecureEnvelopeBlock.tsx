@@ -904,18 +904,22 @@ export function Envelope({
           } as React.CSSProperties
         }
       >
+        {/* Narrow screens: the sleeve fills the width and the card's slide-out is clipped at the edge. */}
+        <div className="overflow-x-clip">
         {/* STAGE: sleeve and card */}
         <div
           ref={stageRef}
-          className={cn("relative mx-auto", sleeveClassName)}
+          className={cn(
+            "relative mx-auto [--se-w:min(23rem,calc((100cqw-1.5rem)/1.84))] @max-[30rem]:[--se-w:min(23rem,calc(100cqw-5rem))]",
+            sleeveClassName,
+          )}
           style={
             {
-              "--se-w": "min(23rem, calc((100cqw - 1.5rem) / 1.84))",
               "--se-peek": `min(${initialPeek}px, calc(var(--se-w) * 0.14))`,
               "--se-hover": `min(${hoverPeek}px, calc(var(--se-w) * 0.3))`,
               width: "var(--se-w)",
               aspectRatio: "4 / 5",
-              fontSize: "max(11px, calc(var(--se-w) / 24))",
+              fontSize: "max(8px, calc(var(--se-w) / 24))",
               perspective: 1400,
               transform: sleeveShifted ? "translateX(calc(-42% - 6px))" : "translateX(0)",
               transition: `transform 400ms ${SOFT}`,
@@ -923,6 +927,7 @@ export function Envelope({
           }
         >
           {children}
+        </div>
         </div>
 
         {/* caption */}

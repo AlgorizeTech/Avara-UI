@@ -65,6 +65,8 @@ const OVERRIDES: Record<string, Partial<CatalogPreviewSpec>> = {
   "agent-graph": { width: 1100 },
   "ai-chat": { width: 760 },
   alert: { width: 560 },
+  // The 3D product card is the demo's first face; a narrow stage keeps it large in the card.
+  "tilted-card": { width: 420, props: { face: "depth-product" } },
   "animated-list": { width: 640 },
   "animated-timeline": {
     // The docs demo is a scroller a card cannot scroll; this renders the timeline itself.
@@ -147,7 +149,7 @@ export const PREVIEW_VARIANTS = {
   },
   "falling-tags-arena": { component: registered("falling-tags"), width: 720 },
   "data-maps-density-dots": {
-    component: registered("data-maps"),
+    component: registered("world-map"),
     width: 720,
     props: { variant: "dots", mapId: "map-dots" },
   },

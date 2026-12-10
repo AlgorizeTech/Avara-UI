@@ -1586,7 +1586,7 @@ export default function StepperDemo({ example = "tracking" }: { example?: Exampl
 
 - Put [Input](https://avaraui.com/docs/reactjs/input) fields inside a step's `content`.
 - Finish with [Sonner](https://avaraui.com/docs/reactjs/sonner) for a success toast.
-- For tabs that own their own panels, use [Tabs](https://avaraui.com/docs/reactjs/vertical-tabs) instead.
+- For tabs that own their own panels, use [Tabs](https://avaraui.com/docs/reactjs/tabs) instead.
 
 ## How do I build a multi-step form in React?
 

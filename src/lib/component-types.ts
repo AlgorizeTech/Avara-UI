@@ -51,7 +51,7 @@ export const COMPONENT_TYPES = {
 		description: "Menus, tabs, palettes and wayfinding.",
 		icon: Compass,
 		kind: "ui",
-		slugs: ["breadcrumb", "menubar", "navigation", "pagination", "command-palette", "context-menu", "dock", "vertical-tabs", "table-of-contents", "conversation-timeline"],
+		slugs: ["breadcrumb", "menubar", "navigation", "pagination", "command-palette", "context-menu", "dock", "tabs", "table-of-contents", "conversation-timeline"],
 	},
 	overlays: {
 		label: "Overlays & Feedback",
@@ -86,7 +86,7 @@ export const COMPONENT_TYPES = {
 		description: "Data visualisation, maps and node graphs.",
 		icon: ChartSpline,
 		kind: "ui",
-		slugs: ["chart", "data-maps", "map", "fleet-tracker", "user-graph", "network-graph", "agent-graph", "infrastructure-topology", "flowchart"],
+		slugs: ["chart", "world-map", "map", "fleet-tracker", "user-graph", "network-graph", "agent-graph", "infrastructure-topology", "flowchart"],
 	},
 	media: {
 		label: "Media & Carousels",
@@ -107,7 +107,7 @@ export const COMPONENT_TYPES = {
 		description: "Animated type, cursors, particles and decorative motion.",
 		icon: Sparkles,
 		kind: "ui",
-		slugs: ["animated-typography", "animated-list", "animated-number", "circular-text", "cursor-animation", "particle-canvas", "heart-signal", "selection-frame", "apple-select", "text-animation"],
+		slugs: ["animated-typography", "animated-list", "animated-number", "circular-text", "cursor-animation", "particle-canvas", "heart-signal", "selection-frame", "apple-select"],
 	},
 	"more-ui": {
 		label: "More Components",

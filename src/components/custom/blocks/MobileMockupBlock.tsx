@@ -1,4 +1,6 @@
-import React from "react";
+"use client";
+
+import React, { useEffect, useLayoutEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
 
 export interface MockupProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -324,3 +326,45 @@ export const Iphone18ProMaxMockup = createMockup("Iphone18ProMaxMockup", DEVICES
 export const SamsungS26UltraMockup = createMockup("SamsungS26UltraMockup", DEVICES.galaxyS26);
 export const IpadProMockup = createMockup("IpadProMockup", DEVICES.ipad);
 export const AndroidTabletMockup = createMockup("AndroidTabletMockup", DEVICES.androidTablet);
+
+/* -------------------------------------------------------------------- fit */
+
+const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
+
+/**
+ * Shrinks one frame to the width it is given, so a 460px tablet still fits a
+ * 360px screen. It never scales up, keeps the frame centred and reserves the
+ * scaled height, so nothing below it overlaps.
+ */
+export function MockupFit({ children, className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
+  const outerRef = useRef<HTMLDivElement>(null);
+  const innerRef = useRef<HTMLDivElement>(null);
+
+  useIsoLayoutEffect(() => {
+    const outer = outerRef.current;
+    const inner = innerRef.current;
+    if (!outer || !inner) return;
+    const fit = () => {
+      const scale = Math.min(1, outer.clientWidth / inner.offsetWidth);
+      inner.style.transform = `translateX(-50%) scale(${scale})`;
+      outer.style.height = `${inner.offsetHeight * scale}px`;
+    };
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(outer);
+    observer.observe(inner);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div ref={outerRef} className={cn("relative w-full", className)} {...props}>
+      <div
+        ref={innerRef}
+        className="absolute left-0 top-0 w-max origin-top"
+        style={{ left: "50%", transform: "translateX(-50%)" }}
+      >
+        {children}
+      </div>
+    </div>
+  );
+}

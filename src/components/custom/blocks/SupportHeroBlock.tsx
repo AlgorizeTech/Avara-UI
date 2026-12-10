@@ -5,7 +5,7 @@ import { ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import Button from "./Button";
 import { GlassBackdrop, GlassPanel, type GlassPanelProps } from "./GlassPanelBlock";
-import { TextAnimation } from "./TextAnimationBlock";
+import { AnimatedTypographyBlock } from "./AnimatedTypographyBlock";
 import { accentTokens } from "@/lib/accent";
 
 // ==========================================
@@ -407,8 +407,9 @@ export function SupportHero({
         gridClassName="mx-auto max-w-6xl gap-4 px-5 pb-10 pt-0 sm:px-8 sm:pb-12"
       >
       <header className="col-span-full flex flex-col items-center px-2 pb-8 pt-14 text-center sm:pb-10 sm:pt-16">
-        <TextAnimation
+        <AnimatedTypographyBlock
           as="h1"
+          bare
           variant="blur-in-up"
           text={heading}
           className="mx-auto max-w-[22ch] justify-center font-sans text-[clamp(1.75rem,7.5vw,2.3rem)] font-semibold leading-[1.06] tracking-[-0.035em] sm:max-w-[26ch] sm:text-[3.4rem]"

@@ -366,7 +366,7 @@ All 2 options as live previews: https://avaraui.com/view/select
 
 - Pair it with [Input](https://avaraui.com/docs/nextjs/input) and [Form](https://avaraui.com/docs/nextjs/form) so fields share heights; use `variant="well"` inside a form card.
 - Place it inside [Dialog](https://avaraui.com/docs/nextjs/dialog) filter panels.
-- Use [Tabs](https://avaraui.com/docs/nextjs/vertical-tabs) when the choices swap a panel instead of setting a value.
+- Use [Tabs](https://avaraui.com/docs/nextjs/tabs) when the choices swap a panel instead of setting a value.
 
 ## How do I add logos to the options?
 
