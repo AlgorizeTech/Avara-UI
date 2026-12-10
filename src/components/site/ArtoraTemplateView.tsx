@@ -9,6 +9,7 @@ import {
   useMotionTemplate,
   useMotionValue,
   useReducedMotion,
+  useSpring,
   useTransform,
 } from "motion/react";
 import {
@@ -1140,26 +1141,30 @@ function ArtoraLandingPreview({
     once: true,
     amount: 0.15,
   });
-  const storyTransitionRef = useRef<HTMLDivElement>(null);
-  const storySectionRef = useRef<HTMLElement>(null);
+  const storyStageRef = useRef<HTMLDivElement>(null);
+  const storyStickyRef = useRef<HTMLDivElement>(null);
   const storyExitProgress = useMotionValue(0);
-  const storyTopOpacity = useTransform(storyExitProgress, [0, 0.58], [1, 0]);
-  const storyTopBlur = useTransform(storyExitProgress, [0, 0.58], [0, 18]);
+  const smoothStoryProgress = useSpring(storyExitProgress, {
+    stiffness: 140,
+    damping: 28,
+    mass: 0.5,
+  });
+  const [servicesActive, setServicesActive] = useState(false);
+  const [servicesRevealed, setServicesRevealed] = useState(false);
+  const storyTopOpacity = useTransform(smoothStoryProgress, [0, 0.35], [1, 0]);
+  const storyTopBlur = useTransform(smoothStoryProgress, [0, 0.35], [0, 16]);
   const storyTopFilter = useMotionTemplate`blur(${storyTopBlur}px)`;
-  const storyTopScale = useTransform(storyExitProgress, [0, 0.58], [1, 0.96]);
-  const storyTopY = useTransform(storyExitProgress, [0, 0.58], [0, -16]);
-  const storyLeftOpacity = useTransform(storyExitProgress, [0.05, 0.68], [1, 0]);
-  const storyLeftX = useTransform(storyExitProgress, [0.05, 0.68], [0, -100]);
-  const storyLeftBlur = useTransform(storyExitProgress, [0.05, 0.68], [0, 12]);
+  const storyTopScale = useTransform(smoothStoryProgress, [0, 0.35], [1, 0.97]);
+  const storyLeftOpacity = useTransform(smoothStoryProgress, [0.02, 0.36], [1, 0]);
+  const storyLeftBlur = useTransform(smoothStoryProgress, [0.02, 0.36], [0, 14]);
   const storyLeftFilter = useMotionTemplate`blur(${storyLeftBlur}px)`;
-  const storyPhotoOpacity = useTransform(storyExitProgress, [0.1, 0.78], [1, 0]);
-  const storyPhotoBlur = useTransform(storyExitProgress, [0.1, 0.78], [0, 20]);
+  const storyPhotoOpacity = useTransform(smoothStoryProgress, [0.04, 0.38], [1, 0]);
+  const storyPhotoBlur = useTransform(smoothStoryProgress, [0.04, 0.38], [0, 18]);
   const storyPhotoFilter = useMotionTemplate`blur(${storyPhotoBlur}px)`;
-  const storyPhotoScale = useTransform(storyExitProgress, [0.1, 0.78], [1, 0.96]);
-  const servicesEnterOpacity = useTransform(storyExitProgress, [0.45, 0.9], [0, 1]);
-  const servicesEnterBlur = useTransform(storyExitProgress, [0.45, 0.9], [10, 0]);
+  const storyPhotoScale = useTransform(smoothStoryProgress, [0.04, 0.38], [1, 0.97]);
+  const servicesEnterOpacity = useTransform(smoothStoryProgress, [0.21, 0.52], [0, 1]);
+  const servicesEnterBlur = useTransform(smoothStoryProgress, [0.21, 0.52], [10, 0]);
   const servicesEnterFilter = useMotionTemplate`blur(${servicesEnterBlur}px)`;
-  const servicesEnterY = useTransform(storyExitProgress, [0.45, 0.9], [36, 0]);
   const brandsRef = useRef<HTMLDivElement>(null);
   const brandsInView = useInView(brandsRef, {
     once: true,
@@ -1199,7 +1204,7 @@ function ArtoraLandingPreview({
   const prefersReducedMotion = Boolean(useReducedMotion());
 
   useEffect(() => {
-    if (prefersReducedMotion || !servicesListInView || arrivedServiceRowsRef.current) {
+    if (prefersReducedMotion || !servicesRevealed || arrivedServiceRowsRef.current) {
       return;
     }
     arrivedServiceRowsRef.current = true;
@@ -1211,16 +1216,18 @@ function ArtoraLandingPreview({
     return () => {
       timers.forEach((id) => window.clearTimeout(id));
     };
-  }, [servicesListInView, prefersReducedMotion]);
+  }, [servicesRevealed, prefersReducedMotion]);
 
   useEffect(() => {
     if (prefersReducedMotion) {
       storyExitProgress.set(0);
+      setServicesActive(true);
+      setServicesRevealed(true);
       return;
     }
 
-    const wrapperEl = storyTransitionRef.current;
-    if (!wrapperEl) return;
+    const stageEl = storyStageRef.current;
+    if (!stageEl) return;
 
     const findScrollParent = (el: HTMLElement): HTMLElement | Window => {
       let current: HTMLElement | null = el.parentElement;
@@ -1238,21 +1245,30 @@ function ArtoraLandingPreview({
       return window;
     };
 
-    const scrollParent = findScrollParent(wrapperEl);
+    const scrollParent = findScrollParent(stageEl);
     let rafId = 0;
 
     const updateProgress = () => {
       rafId = 0;
-      const wrapperRect = wrapperEl.getBoundingClientRect();
-      const containerTop =
+      const stageRect = stageEl.getBoundingClientRect();
+      const stickyHeight = storyStickyRef.current?.offsetHeight ?? 680;
+      const runway = Math.max(stageEl.offsetHeight - stickyHeight, 480);
+      const containerRect =
+        scrollParent instanceof Window ? null : scrollParent.getBoundingClientRect();
+      const containerTop = containerRect ? containerRect.top : 0;
+      const containerHeight =
         scrollParent instanceof Window
-          ? 0
-          : scrollParent.getBoundingClientRect().top;
-      const storyHeight = storySectionRef.current?.offsetHeight ?? 620;
-      const exitDistance = Math.max(storyHeight * 0.65, 360);
-      const scrolledPast = containerTop - wrapperRect.top;
-      const clamped = Math.min(1, Math.max(0, scrolledPast / exitDistance));
+          ? window.innerHeight
+          : scrollParent.clientHeight;
+      const pinTop = containerTop + containerHeight * 0.1;
+      const scrolledPast = pinTop - stageRect.top;
+      const clamped = Math.min(1, Math.max(0, scrolledPast / runway));
       storyExitProgress.set(clamped);
+      const nextActive = clamped >= 0.24;
+      setServicesActive((prev) => (prev === nextActive ? prev : nextActive));
+      setServicesRevealed((prev) =>
+        clamped >= 0.21 ? true : clamped < 0.08 ? false : prev,
+      );
     };
 
     const onScroll = () => {
@@ -1308,10 +1324,11 @@ function ArtoraLandingPreview({
         } as React.CSSProperties
       }
       className={cn(
-        "@container relative w-full overflow-x-clip bg-[#050506] text-white select-none",
+        "relative w-full bg-[#050506] text-white select-none",
         generalSans.className,
       )}
     >
+      <div className="@container relative">
       {/* Hero background image */}
       <div
         aria-hidden="true"
@@ -1430,7 +1447,7 @@ function ArtoraLandingPreview({
       </header>
 
       {/* Hero Section */}
-      <section id="artora-hero" className="relative z-10">
+      <section id="artora-hero" className="relative z-10 overflow-x-clip">
         {/* Upper Hero Grid */}
         <div className="px-4 @md:px-8">
           <div className="mx-auto w-full max-w-[1440px] px-[5px] pt-6 pb-5 @md:pt-9 @md:pb-7 @2xl:pt-12 @2xl:pb-8">
@@ -1912,29 +1929,43 @@ function ArtoraLandingPreview({
         </div>
       </section>
 
-      {/* Story -> Services Scroll Handoff Wrapper */}
-      <div ref={storyTransitionRef} className="relative bg-white">
-        {/* Story Section (Light Editorial Canvas) */}
-        <section
-          ref={storySectionRef}
-          id="artora-story"
-          className="sticky top-0 z-10 bg-white px-4 text-[#111113] @md:px-8"
+      </div>
+
+      {/* Story + Services Sticky Overlap Stage */}
+      <div
+        ref={storyStageRef}
+        className={cn(
+          "relative bg-white",
+          prefersReducedMotion ? "pb-0" : "pb-[960px] md:pb-[1080px]",
+        )}
+      >
+        <div
+          ref={storyStickyRef}
+          className="sticky top-[10%] bg-white"
         >
-          <div className="mx-auto w-full max-w-[1440px] border-x border-[#808084]/[0.04] px-[5px] pt-2 pb-12 @md:pt-3 @md:pb-16 @4xl:pt-4 @4xl:pb-20">
-            {/* Upper Row: [01] Label + Prev Arrow | Hanging-Indent Two-Tone Statement + Next Arrow */}
-            <motion.div
-              style={
-                prefersReducedMotion
-                  ? undefined
-                  : {
-                      opacity: storyTopOpacity,
-                      filter: storyTopFilter,
-                      scale: storyTopScale,
-                      y: storyTopY,
-                    }
-              }
-              className="grid grid-cols-1 gap-4 will-change-transform @lg:grid-cols-12 @lg:gap-6 @2xl:gap-10"
-            >
+          <div className="@container grid grid-cols-1">
+      {/* Story Section (Light Editorial Canvas) */}
+      <section
+        id="artora-story"
+        className={cn(
+          "col-start-1 row-start-1 relative z-20 overflow-x-clip px-4 text-[#111113] @md:px-8",
+          servicesActive ? "pointer-events-none" : "pointer-events-auto",
+        )}
+      >
+        <div className="mx-auto w-full max-w-[1440px] border-x border-[#808084]/[0.04] px-[5px] pt-2 pb-12 @md:pt-3 @md:pb-16 @4xl:pt-4 @4xl:pb-20">
+        {/* Upper Row: [01] Label + Prev Arrow | Hanging-Indent Two-Tone Statement + Next Arrow */}
+        <motion.div
+          style={
+            prefersReducedMotion
+              ? undefined
+              : {
+                  opacity: storyTopOpacity,
+                  filter: storyTopFilter,
+                  scale: storyTopScale,
+                }
+          }
+          className="grid grid-cols-1 gap-4 will-change-transform @lg:grid-cols-12 @lg:gap-6 @2xl:gap-10"
+        >
           {/* Left Meta Column */}
           <div className="flex items-center justify-between @lg:col-span-3 @lg:flex-col @lg:items-start @lg:justify-start @lg:gap-7">
             <motion.span
@@ -2045,7 +2076,6 @@ function ArtoraLandingPreview({
                 ? undefined
                 : {
                     opacity: storyLeftOpacity,
-                    x: storyLeftX,
                     filter: storyLeftFilter,
                   }
             }
@@ -2195,10 +2225,7 @@ function ArtoraLandingPreview({
         </div>
       </section>
 
-      {/* Scroll Runway Spacer so Story dissolves before Services takes its place */}
-      <div aria-hidden="true" className="h-32 @md:h-44" />
-
-      {/* Our Services Section */}
+      {/* Our Services Section (overlaid above Story via higher z-index) */}
       <motion.section
         id="artora-services"
         style={
@@ -2207,10 +2234,12 @@ function ArtoraLandingPreview({
             : {
                 opacity: servicesEnterOpacity,
                 filter: servicesEnterFilter,
-                y: servicesEnterY,
               }
         }
-        className="relative z-20 will-change-transform text-[#111113]"
+        className={cn(
+          "col-start-1 row-start-1 relative z-30 overflow-x-clip bg-transparent will-change-transform text-[#111113]",
+          servicesActive ? "pointer-events-auto" : "pointer-events-none",
+        )}
       >
         <div className="relative z-30 px-4 @md:px-8">
           <div className="mx-auto w-full max-w-[1440px] border-x border-[#808084]/[0.04] px-[5px] pt-6 pb-10 @md:pt-10 @md:pb-14 @4xl:pt-12">
@@ -2223,10 +2252,11 @@ function ArtoraLandingPreview({
               initial={
                 prefersReducedMotion ? false : { opacity: 0, scale: 0.78 }
               }
-              whileInView={
-                prefersReducedMotion ? undefined : { opacity: 1, scale: 1 }
+              animate={
+                prefersReducedMotion || servicesRevealed
+                  ? { opacity: 1, scale: 1 }
+                  : { opacity: 0, scale: 0.78 }
               }
-              viewport={{ once: true, amount: 0.25 }}
               transition={{
                 duration: 0.65,
                 delay: 0.2,
@@ -2284,7 +2314,7 @@ function ArtoraLandingPreview({
                       prefersReducedMotion ? false : { opacity: 0, x: 48 }
                     }
                     animate={
-                      prefersReducedMotion || servicesListInView
+                      prefersReducedMotion || servicesRevealed
                         ? { opacity: 1, x: 0 }
                         : { opacity: 0, x: 48 }
                     }
@@ -2366,7 +2396,7 @@ function ArtoraLandingPreview({
                           : { opacity: 0, x: -72, scale: 0.25 }
                       }
                       animate={
-                        prefersReducedMotion || servicesImagesInView
+                        prefersReducedMotion || servicesRevealed
                           ? { opacity: 1, x: 0, scale: 1 }
                           : { opacity: 0, x: -72, scale: 0.25 }
                       }
@@ -2486,9 +2516,12 @@ function ArtoraLandingPreview({
           </div>
         </div>
       </motion.section>
+          </div>
+        </div>
       </div>
 
       {/* Selected Work Section (Dark Asymmetric Showcase) */}
+      <div className="@container">
       <section
         id="artora-work"
         className="relative z-10 overflow-x-clip bg-[#070708] text-white"
@@ -3571,6 +3604,7 @@ function ArtoraLandingPreview({
           </div>
         </div>
       </footer>
+      </div>
 
       {/* Lightweight Interactive Collaboration Modal */}
       <AnimatePresence>
