@@ -1550,23 +1550,70 @@ function ArtoraLandingPreview({
               </motion.div>
 
               {/* Main Display Headline */}
-              <motion.h1
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: 0.6,
-                  delay: 0.12,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
+              <h1
+                aria-label="Clean Forms, Sharp Minds, Enduring Marks."
                 className={cn(
                   "mt-6 text-[1.85rem] font-medium tracking-[-0.038em] leading-[1.06] text-white @sm:text-[2.25rem] @md:mt-8 @md:text-[2.35rem] @lg:text-[2.4rem] @3xl:text-[2.65rem] @4xl:mt-10 @4xl:text-[3.5rem] @5xl:text-[4.05rem] @5xl:leading-[1.04]",
                   generalSans.className,
                 )}
               >
-                Clean Forms, Sharp Minds,
-                <br />
-                Enduring Marks.
-              </motion.h1>
+                {["Clean Forms, Sharp Minds,", "Enduring Marks."].map(
+                  (line, lineIdx, lines) => {
+                    const lineOffset = lines
+                      .slice(0, lineIdx)
+                      .reduce((acc, item) => acc + item.length, 0);
+                    return (
+                      <React.Fragment key={line}>
+                        {lineIdx > 0 && <br />}
+                        <span aria-hidden="true">
+                          {line.split(" ").map((word, wordIdx, words) => {
+                            const wordOffset =
+                              lineOffset +
+                              words
+                                .slice(0, wordIdx)
+                                .reduce((acc, w) => acc + w.length + 1, 0);
+                            return (
+                              <React.Fragment key={`${lineIdx}-${wordIdx}`}>
+                                {wordIdx > 0 && " "}
+                                <span className="inline-block whitespace-nowrap">
+                                  {Array.from(word).map((char, charIdx) => {
+                                    const globalIdx = wordOffset + charIdx;
+                                    const wave = (globalIdx * 7 + wordIdx * 3) % 4;
+                                    const waveDuration = 0.95;
+                                    const waveStep = 0.24;
+                                    const charDelay = Number(
+                                      (0.1 + wave * waveStep).toFixed(2),
+                                    );
+                                    return (
+                                      <motion.span
+                                        key={`${globalIdx}-${char}`}
+                                        initial={
+                                          prefersReducedMotion
+                                            ? false
+                                            : { opacity: 0, scale: 0.15 }
+                                        }
+                                        animate={{ opacity: 1, scale: 1 }}
+                                        transition={{
+                                          duration: waveDuration,
+                                          delay: charDelay,
+                                          ease: [0.16, 1, 0.3, 1],
+                                        }}
+                                        className="inline-block origin-center will-change-transform"
+                                      >
+                                        {char}
+                                      </motion.span>
+                                    );
+                                  })}
+                                </span>
+                              </React.Fragment>
+                            );
+                          })}
+                        </span>
+                      </React.Fragment>
+                    );
+                  },
+                )}
+              </h1>
 
               {/* Right-aligned Copyright Year */}
               <div className="mt-4 flex justify-end @md:mt-5">
