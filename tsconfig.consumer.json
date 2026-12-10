@@ -222,6 +222,7 @@
     "src/components/custom/blocks/UploadBlock.tsx",
     "src/components/custom/blocks/UserFlowGraphBlock.tsx",
     "src/components/custom/blocks/UserGraphBlock.tsx",
+    "src/components/custom/blocks/UserOrgGraphBlock.tsx",
     "src/components/custom/blocks/VerifyBadgeBlock.tsx",
     "src/components/custom/blocks/VerticalTabs.tsx",
     "src/components/custom/blocks/VideoAccordionBlock.tsx",

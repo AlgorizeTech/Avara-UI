@@ -226,6 +226,7 @@ export const sandboxNames = [
   "upload",
   "user-flow-graph",
   "user-graph",
+  "user-org-graph",
   "verify-badge",
   "video-accordion",
   "video-player",

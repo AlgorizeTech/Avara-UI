@@ -1125,6 +1125,9 @@
   "user-flow-graph": {
     "user-flow-graph": "User Flow Graph"
   },
+  "user-org-graph": {
+    "user-org-graph": "User Org Graph"
+  },
   "verify-badge": {
     "profile-header": "Verify Badge — Profile header",
     "sizes": "Verify Badge — Sizes",

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   BookOpenIcon as BookOpen,
   ChartNoAxesColumnIcon as ChartNoAxesColumn,
@@ -198,8 +198,7 @@ function AppChip({ app, size }: { app: SubApp; size: string }) {
       <span
         className={cn(
           "pointer-events-none absolute left-1/2 top-full z-40 mt-1.5 -translate-x-1/2 whitespace-nowrap rounded-full bg-foreground px-2.5 py-1 text-[11px] font-medium text-background",
-          "translate-y-1 opacity-0 blur-sm transition-[opacity,transform,filter] duration-500 group-hover/app:translate-y-0 group-hover/app:opacity-100 group-hover/app:blur-0",
-          SOFT_EASE,
+          "translate-y-1 opacity-0 transition-[opacity,transform] duration-200 group-hover/app:translate-y-0 group-hover/app:opacity-100",
         )}
       >
         {app.name}
@@ -228,8 +227,6 @@ export function UserGraph({
   const [hoveredAgentId, setHoveredAgentId] = useState<string | null>(null);
   const [compact, setCompact] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
-  const listRef = useRef<HTMLDivElement>(null);
-  const [pill, setPill] = useState<{ top: number; height: number } | null>(null);
   const reduced = usePrefersReducedMotion();
 
   // The layout follows the width of the column it sits in, not the window.
@@ -242,20 +239,6 @@ export function UserGraph({
     observer.observe(root);
     return () => observer.disconnect();
   }, []);
-
-  // The pill behind the active timeline row slides to it. Rows are measured from layout offsets.
-  useLayoutEffect(() => {
-    const list = listRef.current;
-    if (!list || !compact) return;
-    const place = () => {
-      const row = list.querySelector<HTMLElement>("[aria-pressed='true']");
-      setPill(row ? { top: row.offsetTop, height: row.offsetHeight } : null);
-    };
-    place();
-    const ro = new ResizeObserver(place);
-    ro.observe(list);
-    return () => ro.disconnect();
-  }, [compact, selectedAgentId, subAgents]);
 
   // First load: the user, the orbit, the orchestrator, then each agent, one after another.
   useEffect(() => {
@@ -447,8 +430,6 @@ export function UserGraph({
                       onBlur={() => setHoveredAgentId(null)}
                       className={cn(
                         "absolute top-[206px] flex w-[19%] -translate-x-1/2 cursor-pointer flex-col items-center rounded-[1.25rem] outline-none transition-opacity duration-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring",
-                        "before:absolute before:-inset-x-1.5 before:-inset-y-2 before:-z-10 before:rounded-[1.5rem] before:bg-[var(--graph-accent)]/[0.07] before:opacity-0 before:transition-opacity before:duration-500",
-                        isHovered && "before:opacity-100",
                         SOFT_EASE,
                         isHovered ? "z-30" : "z-10",
                         isDimmed ? "opacity-50" : "opacity-100",
@@ -501,18 +482,8 @@ export function UserGraph({
                 </div>
               </div>
 
-              <div ref={listRef} className="relative flex flex-col gap-2">
+              <div className="relative flex flex-col gap-2">
                 <span aria-hidden className="absolute bottom-6 left-[1.625rem] top-0 w-px -translate-x-1/2 bg-foreground/10" />
-                {pill && (
-                  <span
-                    aria-hidden
-                    className={cn(
-                      "pointer-events-none absolute inset-x-0 top-0 rounded-[1.25rem] bg-[var(--graph-accent)]/[0.08] transition-[transform,height] duration-500 motion-reduce:transition-none",
-                      SOFT_EASE,
-                    )}
-                    style={{ transform: `translateY(${pill.top}px)`, height: pill.height }}
-                  />
-                )}
                 {subAgents.map((agent) => {
                   const isActive = selectedAgentId === agent.id;
                   return (

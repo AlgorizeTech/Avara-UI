@@ -6816,7 +6816,7 @@
       "type": "registry:ui",
       "title": "UI Graph Kit",
       "author": "AlgorizeTech",
-      "description": "Shared parts of the user graphs: a face with an initials fallback and a status dot, the accent colour variables, the Tray and well surfaces, and the connector with its travelling light. Installed with UserGraph and UserFlowGraph.",
+      "description": "Shared parts of the user graphs: a face with an initials fallback and a status dot, the accent colour variables, the Tray and well surfaces, and the connector with its travelling light. Installed with UserGraph, UserFlowGraph and UserOrgGraph.",
       "categories": [
         "utilities"
       ],
@@ -7178,6 +7178,36 @@
         }
       ],
       "docs": "Named exports: UserGraph, plus types OrbitTool, SubApp and SubAgent. Props: color, orbitTools, subAgents, orchestrator, defaultSelectedTool, defaultSelectedAgentId, autoPlay, autoPlayInterval. Below 640px of container width it becomes a vertical timeline. Presentational: the layout is drawn for up to about five agents and a ring of channels, not a graph engine. Icons come from ui-animated-icons."
+    },
+    {
+      "name": "user-org-graph",
+      "type": "registry:component",
+      "title": "User Org Graph",
+      "author": "AlgorizeTech",
+      "description": "A reporting tree of people cards joined by soft curves, where selecting someone lights the line up to the top and a chip folds each team away. Use it for org charts, team pages and 'who reports to whom' views.",
+      "categories": [
+        "data-display",
+        "marketing"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-graph-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/UserOrgGraphBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/UserOrgGraphBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named exports: UserOrgGraph, plus types OrgPerson and UserOrgGraphProps. `root` is one OrgPerson with its team nested in `children`; each takes { id, name, role, avatarUrl?, status?, badge? }. Props: color, root, defaultSelectedId, defaultCollapsedIds, onSelect. A missing photo shows initials. A tree wider than its column stacks each team under its manager, joined by curves, instead of scrolling. Icons come from ui-animated-icons."
     },
     {
       "name": "verify-badge",

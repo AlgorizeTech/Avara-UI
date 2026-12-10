@@ -4,8 +4,8 @@ import { useState, type CSSProperties } from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * Small pieces shared by the user graphs (UserGraph and
- * UserFlowGraph): the accent colour, a face with an initials fallback, and the
+ * Small pieces shared by the user graphs (UserGraph, UserFlowGraph,
+ * UserOrgGraph): the accent colour, a face with an initials fallback, and the
  * keyframes their connectors and halos run on.
  */
 

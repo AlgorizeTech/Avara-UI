@@ -1,43 +1,43 @@
 ---
 title: "Shadcn User Graph"
-description: "Two graphs around a user, each installed on its own: an orbit of channels with agents, and inputs flowing in with outputs flowing out. Free shadcn/ui component."
+description: "Shadcn User Graph. Three graphs around a user, each installed on its own: an orbit of channels with agents, inputs flowing in and outputs flowing out."
 url: https://avaraui.com/docs/nextjs/user-graph
 ---
 
 # Shadcn User Graph
 
-Two graphs around a user, each installed on its own: an orbit of channels with agents, and inputs flowing in with outputs flowing out.
+Three graphs around a user, each installed on its own: an orbit of channels with agents, inputs flowing in and outputs flowing out, and a reporting tree of people.
 
-**User Graph** puts a user in an orbit of channels with an orchestrator and specialist agents beneath. **User Flow Graph** shows what feeds a user on one side and what they feed on the other. They share a look (soft Tray surface, blurred entrances, a light that travels along each connector) and one small helper, `ui-graph-kit`, which installs with any of them.
+**User Graph** puts a user in an orbit of channels with an orchestrator and specialist agents beneath. **User Flow Graph** shows what feeds a user on one side and what they feed on the other. **User Org Graph** draws who reports to whom. They share a look (soft Tray surface, blurred entrances, a light that travels along each connector) and one small helper, `ui-graph-kit`, which installs with any of them.
 
 ## Installation
 
 Add the component by URL — no setup needed:
 
 ```bash
-npx shadcn@latest add https://avaraui.com/r/user-flow-graph.json
+npx shadcn@latest add https://avaraui.com/r/user-org-graph.json
 ```
 
 Or register the @avara-ui registry once per project and add it by name:
 
 ```bash
 npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
-npx shadcn@latest add @avara-ui/user-flow-graph
+npx shadcn@latest add @avara-ui/user-org-graph
 ```
 
-## User Flow Graph
+## User Org Graph
 
-Hover or focus a node to hold the light on it. Move away and the light walks on.
+Click a person to light the reporting line above them. Use the chip under a manager to fold the team.
 
-- `color` tints the active node and its lit connector.
+- `color` tints the reporting line to the selected person.
 
 ```tsx
-import { UserFlowGraph } from "@/components/custom/blocks/UserFlowGraphBlock";
+import { UserOrgGraph } from "@/components/custom/blocks/UserOrgGraphBlock";
 
 export default function Example() {
   return (
     <div className="mx-auto w-full max-w-4xl">
-      <UserFlowGraph />
+      <UserOrgGraph />
     </div>
   );
 }
@@ -45,11 +45,11 @@ export default function Example() {
 
 ## About Shadcn User Graph
 
-**What it is.** Two separate components on one page, so you install only the one you need: `UserGraph` (user, channels, orchestrator, agents) and `UserFlowGraph` (sources, user, targets).
+**What it is.** Three separate components on one page, so you install only the one you need: `UserGraph` (user, channels, orchestrator, agents), `UserFlowGraph` (sources, user, targets) and `UserOrgGraph` (a tree of `OrgPerson`).
 
-**How it is built.** The surface is the house Tray with soft gray wells instead of borders. Connectors are SVG curves, and the travelling light is a dashed stroke, so there is no animation library. `UserFlowGraph` measures its nodes from layout offsets, so any number of nodes works and the preview scale does not matter. Faces fall back to initials, icons come from `ui-animated-icons`, and `prefers-reduced-motion` stops the lights and the auto-play.
+**How it is built.** The surface is the house Tray with soft gray wells instead of borders. Connectors are SVG curves, and the travelling light is a dashed stroke, so there is no animation library. `UserFlowGraph` and `UserOrgGraph` measure their nodes from layout offsets, so any number of nodes works and the preview scale does not matter. Faces fall back to initials, icons come from `ui-animated-icons`, and `prefers-reduced-motion` stops the lights and the auto-play.
 
-**When to use it.** Use `UserGraph` to explain an AI assistant or delegation map, and `UserFlowGraph` for integrations and automation overviews.
+**When to use it.** Use `UserGraph` to explain an AI assistant or delegation map, `UserFlowGraph` for integrations and automation overviews, and `UserOrgGraph` for team pages and org charts.
 
 ## For AI agents
 
@@ -57,6 +57,7 @@ export default function Example() {
 
 - `UserGraph`: an AI assistant, channel and agent architecture picture
 - `UserFlowGraph`: inputs and outputs around one user, such as an integrations page
+- `UserOrgGraph`: a reporting tree where selecting a person matters
 
 **When not to**
 
@@ -65,9 +66,9 @@ export default function Example() {
 
 **Agent notes**
 
-- Two installs: `user-graph` and `user-flow-graph`. Each pulls in `ui-graph-kit` and `ui-animated-icons`. Ask the user which graph they want.
-- Imports: `UserGraph` from `@/components/custom/blocks/UserGraphBlock`, `UserFlowGraph` from `UserFlowGraphBlock`.
-- Data: `SubAgent.percentX` and `svgX` place a card and its connector (keep `svgX` equal to `percentX * 10`). A `FlowNode` is `{ id, name, icon, detail? }`.
+- Three installs: `user-graph`, `user-flow-graph` and `user-org-graph`. Each pulls in `ui-graph-kit` and `ui-animated-icons`. Ask the user which graph they want.
+- Imports: `UserGraph` from `@/components/custom/blocks/UserGraphBlock`, `UserFlowGraph` from `UserFlowGraphBlock`, `UserOrgGraph` from `UserOrgGraphBlock`.
+- Data: `SubAgent.percentX` and `svgX` place a card and its connector (keep `svgX` equal to `percentX * 10`). A `FlowNode` is `{ id, name, icon, detail? }`. An `OrgPerson` nests its team in `children`, and every `id` must be unique.
 
 ## Props Reference
 
@@ -97,6 +98,17 @@ export default function Example() {
 | autoPlayInterval | number | 2400 | Milliseconds between auto-play steps. |
 | className | string | undefined | Merged onto the outer container. Every other `div` prop is spread there too. |
 
+### UserOrgGraph
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| color | string | "primary" | Accent of the selected node, the lit connector and the halo. Takes `"indigo"`, `"rose"`, `"emerald"`, `"violet"`, `"sky"`, `"amber"`, `"zinc"`, any hex string, or `"primary"` to follow your theme. |
+| root | OrgPerson | sample team | The person at the top. Each person is `{ id, name, role, avatarUrl?, status?, badge?, children? }`, and `children` holds their team. |
+| defaultSelectedId | string | first report of the root | The person selected on first render. Their reporting line is lit from the top. |
+| defaultCollapsedIds | string[] | [] | Ids of people whose team starts folded away. |
+| onSelect | (person: OrgPerson) =&gt; void | undefined | Called with the person when a card is clicked. |
+| className | string | undefined | Merged onto the outer container. Every other `div` prop is spread there too. |
+
 ## Works with other components
 
 - [Network Graph](https://avaraui.com/docs/nextjs/network-graph) for a free-form node map where nodes link to each other.
@@ -113,11 +125,15 @@ It watches its own container width with a `ResizeObserver` and becomes a vertica
 
 ## Do I have to place the nodes or curves myself?
 
-No for `UserFlowGraph`: it measures the real layout and redraws the curves when it changes. Only `UserGraph` takes positions, `percentX` and `svgX`, for its agents.
+No for `UserFlowGraph` and `UserOrgGraph`: they measure the real layout and redraw the curves when it changes. Only `UserGraph` takes positions, `percentX` and `svgX`, for its agents.
+
+## How do I react when someone is selected in the org graph?
+
+Pass `onSelect` to `UserOrgGraph`. It receives the clicked `OrgPerson`. Use `defaultSelectedId` and `defaultCollapsedIds` to choose the starting state.
 
 ## Can I use a hex colour for the accent?
 
-Yes, on both. `color` accepts a named accent (`indigo`, `rose`, `emerald`, `violet`, `sky`, `amber`, `zinc`), any hex string, or `"primary"` to follow your theme tokens.
+Yes, on all three. `color` accepts a named accent (`indigo`, `rose`, `emerald`, `violet`, `sky`, `amber`, `zinc`), any hex string, or `"primary"` to follow your theme tokens.
 
 ## What if a face image is missing or fails to load?
 

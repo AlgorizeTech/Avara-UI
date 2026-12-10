@@ -700,6 +700,12 @@ export const META: Record<string, ItemMeta> = {
     categories: ["data-display", "marketing"],
     docs: "Named exports: UserFlowGraph, plus types FlowNode and FlowUser. `sources` and `targets` take { id, name, icon, detail? }; `icon` is any React component. Props: color, user, sources, targets, autoPlay, autoPlayInterval. Connectors are measured from the real layout, so any number of nodes works, and the graph stacks vertically below 560px of container width. Icons come from ui-animated-icons.",
   },
+  "user-org-graph": {
+    description:
+      "A reporting tree of people cards joined by soft curves, where selecting someone lights the line up to the top and a chip folds each team away. Use it for org charts, team pages and 'who reports to whom' views.",
+    categories: ["data-display", "marketing"],
+    docs: "Named exports: UserOrgGraph, plus types OrgPerson and UserOrgGraphProps. `root` is one OrgPerson with its team nested in `children`; each takes { id, name, role, avatarUrl?, status?, badge? }. Props: color, root, defaultSelectedId, defaultCollapsedIds, onSelect. A missing photo shows initials. A tree wider than its column stacks each team under its manager, joined by curves, instead of scrolling. Icons come from ui-animated-icons.",
+  },
   "network-graph": {
     description:
       "A linked node graph with a hub, flowing links and neighbour highlighting on hover, as a still map or as rings that turn and stop on hover. Use it for team maps, integration hubs and relationship views.",
@@ -1490,7 +1496,7 @@ export const META: Record<string, ItemMeta> = {
   },
   "ui-graph-kit": {
     description:
-      "Shared parts of the user graphs: a face with an initials fallback and a status dot, the accent colour variables, the Tray and well surfaces, and the connector with its travelling light. Installed with UserGraph and UserFlowGraph.",
+      "Shared parts of the user graphs: a face with an initials fallback and a status dot, the accent colour variables, the Tray and well surfaces, and the connector with its travelling light. Installed with UserGraph, UserFlowGraph and UserOrgGraph.",
     categories: ["utilities"],
     docs: "Named exports: GraphFace, GraphLink, accentVars, GRAPH_KEYFRAMES, TRAY, WELL, WELL_DEEP and the GraphStatus type. Render GRAPH_KEYFRAMES in a <style> tag once per graph; GraphLink draws a connector inside an <svg> and expects pathLength-based dashes from those keyframes.",
   },

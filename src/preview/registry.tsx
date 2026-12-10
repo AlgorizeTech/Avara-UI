@@ -231,6 +231,7 @@ export const sandboxRegistry: Record<string, LazyExoticComponent<ComponentType<a
   "upload": lazyRetry(() => import("./demos/upload-demo")),
   "user-flow-graph": lazyRetry(() => import("./demos/user-flow-graph-demo")),
   "user-graph": lazyRetry(() => import("./demos/user-graph-demo")),
+  "user-org-graph": lazyRetry(() => import("./demos/user-org-graph-demo")),
   "verify-badge": lazyRetry(() => import("./demos/verify-badge-demo")),
   "video-accordion": lazyRetry(() => import("./demos/video-accordion-demo")),
   "video-player": lazyRetry(() => import("./demos/video-player-demo")),
