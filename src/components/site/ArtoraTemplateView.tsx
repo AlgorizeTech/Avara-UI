@@ -146,10 +146,10 @@ function BrandNietzscheLogo() {
       <circle cx="12" cy="12" r="3.6" fill="currentColor" />
       {Array.from({ length: 12 }).map((_, i) => {
         const angle = (i * 30 * Math.PI) / 180;
-        const x1 = 12 + Math.cos(angle) * 5.4;
-        const y1 = 12 + Math.sin(angle) * 5.4;
-        const x2 = 12 + Math.cos(angle) * 9.8;
-        const y2 = 12 + Math.sin(angle) * 9.8;
+        const x1 = Number((12 + Math.cos(angle) * 5.4).toFixed(4));
+        const y1 = Number((12 + Math.sin(angle) * 5.4).toFixed(4));
+        const x2 = Number((12 + Math.cos(angle) * 9.8).toFixed(4));
+        const y2 = Number((12 + Math.sin(angle) * 9.8).toFixed(4));
         return (
           <line
             key={i}
