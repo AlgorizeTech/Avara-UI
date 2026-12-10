@@ -3,6 +3,7 @@
 import { cn } from "@/lib/utils";
 import React, { forwardRef, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { getThemeStyles } from "./animated-typography-theme";
+import { springLinear } from "./motion-curves";
 
 // ==========================================
 // THEME & CONFIGURATION
@@ -21,7 +22,11 @@ export type TypographyVariant =
   | "word-flip"
   | "blur-swap"
   | "blur-rise"
-  | "color-wipe";
+  | "color-wipe"
+  | "char-rise"
+  | "wave"
+  | "spin-in"
+  | "blur-in-up";
 
 export type TypographyTag =
   | "h1"
@@ -161,6 +166,30 @@ const SWAP_EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
 /** A long ease-out, as a CSS easing: the blur-rise lands softly. */
 const RISE_EASE =
   "linear(0, .1945, .3591, .4971, .6115, .7052, .7808, .8409, .8877, .9233, .9497, .9686, .9816, .9901, .9952, .998, .9994, .9999, 1, 1)";
+
+// ==========================================
+// TOKEN ENTRANCES
+// ==========================================
+// One-shot entrances for each letter (char-rise, wave, spin-in) or each word
+// (blur-in-up). The springs are solved once into CSS `linear()` easings, and a
+// spring drives every value of its token, opacity included, where the
+// overshoot simply clamps at 1.
+type EntranceVariant = "char-rise" | "wave" | "spin-in" | "blur-in-up";
+
+const spring = (stiffness: number, damping: number) =>
+  springLinear({ stiffness, damping }, 120);
+
+const ENTRANCES: Record<
+  EntranceVariant,
+  { duration: number; easing: string; stagger: number }
+> = {
+  // Its stagger spreads 500 ms across the text instead (see below).
+  "char-rise": { ...spring(100, 12), stagger: 0 },
+  wave: { ...spring(200, 10), stagger: 50 },
+  "spin-in": { ...spring(200, 12), stagger: 50 },
+  "blur-in-up": { duration: 600, easing: "cubic-bezier(0, 0, 0.58, 1)", stagger: 100 },
+};
+const isEntrance = (v: TypographyVariant): v is EntranceVariant => v in ENTRANCES;
 
 /** A rotating word: plain text animates letter by letter; any other node moves whole. */
 type Word = React.ReactNode;
@@ -593,6 +622,11 @@ export interface AnimatedTypographyProps
    * For composing it into a section's heading.
    */
   bare?: boolean;
+  /**
+   * What a word renders as on `blur-in-up`, keeping its entrance: return the
+   * word with some markup, e.g. a coloured span or a word that later changes.
+   */
+  renderWord?: (word: string, index: number) => React.ReactNode;
 }
 
 // ==========================================
@@ -621,6 +655,7 @@ export const AnimatedTypographyBlock = forwardRef<
       index,
       play = true,
       bare = false,
+      renderWord,
       className,
       style,
       ...props
@@ -666,6 +701,7 @@ export const AnimatedTypographyBlock = forwardRef<
     }
 
     const text = textProp ?? "";
+    const entrance = isEntrance(variant);
     const words = text.split(" ");
     const rotating: React.ReactNode[] = wordList?.length ? wordList : [textProp ?? children];
     const isRotating =
@@ -918,6 +954,40 @@ export const AnimatedTypographyBlock = forwardRef<
             </span>
           );
 
+        case "char-rise":
+        case "wave":
+        case "spin-in":
+        case "blur-in-up": {
+          const { duration, easing, stagger } = ENTRANCES[variant];
+          const step =
+            (variant === "char-rise" ? 500 / Math.max(text.length, 1) : stagger) * speed;
+          const enter = (n: number): React.CSSProperties => ({
+            animation: `typo-${variant} ${duration}ms ${easing} ${Math.round((delay + n * step) * 100) / 100}ms backwards`,
+          });
+          let n = 0;
+          // A real space between the word tokens: they sit in a flex line, where
+          // it takes up no room, but without it a crawler, a copy or a screen
+          // reader gets "Buildinteractiveinterfaces".
+          return words.map((word, i) => (
+            <React.Fragment key={i}>
+              {i > 0 && " "}
+              {variant === "blur-in-up" ? (
+                <span data-typo-token="" className="inline-block" style={enter(i)}>
+                  {renderWord ? renderWord(word, i) : word}
+                </span>
+              ) : (
+                <span className="inline-flex">
+                  {word.split("").map((char, c) => (
+                    <span key={c} data-typo-token="" className="inline-block" style={enter(n++)}>
+                      {char}
+                    </span>
+                  ))}
+                </span>
+              )}
+            </React.Fragment>
+          ));
+        }
+
         default:
           return still;
       }
@@ -976,6 +1046,10 @@ export const AnimatedTypographyBlock = forwardRef<
           @keyframes typo-flip-out { to { transform: translateY(-100%); opacity: 0; } }
           @keyframes typo-flip-in { from { transform: translateY(100%); opacity: 0; } }
           @keyframes typo-blur-rise { from { opacity: 0; transform: translateY(18px); filter: blur(8px); } }
+          @keyframes typo-char-rise { from { opacity: 0; transform: translateY(10px); } }
+          @keyframes typo-wave { from { opacity: 0; transform: translateY(15px); } }
+          @keyframes typo-spin-in { from { opacity: 0; transform: scale(0) rotate(-180deg); } }
+          @keyframes typo-blur-in-up { from { opacity: 0; transform: translateY(20px); filter: blur(8px); } }
           @keyframes typo-wipe-in {
             from { clip-path: inset(-0.2em 100% -0.2em -0.1em); }
             to { clip-path: inset(-0.2em -0.1em -0.2em -0.1em); }
@@ -1000,12 +1074,20 @@ export const AnimatedTypographyBlock = forwardRef<
           data-typo-root=""
           className={cn(
             !bare && baseStyles[Tag],
+            entrance && play && "flex flex-wrap gap-[0.25em]",
             align && alignStyles[align],
             sizeClass,
             colorClass,
             className,
           )}
-          style={{ ...colorStyle, ...customSizeStyle, ...style }}
+          style={{
+            ...colorStyle,
+            ...customSizeStyle,
+            ...(entrance && play
+              ? { animation: "typo-word-in 0.3s cubic-bezier(0.25, 0.1, 0.35, 1) backwards" }
+              : null),
+            ...style,
+          }}
           {...props}
         >
           <span className="sr-only">
@@ -1016,7 +1098,9 @@ export const AnimatedTypographyBlock = forwardRef<
           <span
             aria-hidden="true"
             className={
-              bare
+              entrance && play
+                ? "contents"
+                : bare
                 ? undefined
                 : "inline-block w-full max-w-full whitespace-nowrap overflow-visible py-2"
             }

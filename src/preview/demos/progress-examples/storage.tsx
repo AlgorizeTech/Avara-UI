@@ -4,7 +4,7 @@ import {
   MultiProgress,
   ProgressSegment,
 } from "@/components/custom/blocks/ProgressBlock";
-import { VerticalTabs } from "@/components/custom/blocks/VerticalTabs";
+import { Tabs } from "@/components/custom/blocks/Tabs";
 import { useHoverPill } from "@/lib/animate";
 
 const LOGO = (name: string) => `https://svgl.app/library/${name}.svg`;
@@ -96,11 +96,9 @@ export default function StorageBreakdown() {
               <p className="text-xs text-muted-foreground">Storage by file type</p>
             </div>
           </div>
-          <VerticalTabs
+          <Tabs
             variant="pill"
             bare
-            className="gap-4"
-            contentClassName="rounded-none bg-transparent p-0 shadow-none ring-0 md:p-0 dark:ring-0"
             orientation="horizontal"
             defaultActiveId="week"
             tabs={[

@@ -1266,7 +1266,7 @@ export default function Notes() {
 
 ## Works with other components
 
-- Put [Vertical Tabs](https://avaraui.com/docs/nextjs/vertical-tabs) in a panel for open files, as the Inbox example does.
+- Put [Tabs](https://avaraui.com/docs/nextjs/tabs) in a panel for open files, as the Inbox example does.
 - Use [Scroll Area](https://avaraui.com/docs/nextjs/scroll-area) inside a panel that holds long content.
 - Pick [Drawer](https://avaraui.com/docs/nextjs/drawer) instead when a side panel should overlay the page, not share it.
 

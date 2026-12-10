@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import { AvatarStack, type StackAvatar } from "./AvatarStackBlock";
 import { CircularText } from "./CircularTextBlock";
 import { Dialog, DialogContent, DialogTrigger } from "./DialogBlock";
-import { TextAnimation } from "./TextAnimationBlock";
+import { AnimatedTypographyBlock } from "./AnimatedTypographyBlock";
 import { TiltedCard } from "./TiltedCardBlock";
 import { accentTokens } from "@/lib/accent";
 
@@ -284,12 +284,13 @@ export function FashionHero({
           </div>
 
           <div className="col-span-2 text-center lg:order-2 lg:col-span-1">
-            <TextAnimation
+            <AnimatedTypographyBlock
               key={String(inView)}
               text={heading}
               variant="blur-in-up"
               as="h1"
-              delay={0.1}
+              bare
+              delay={100}
               className="mx-auto max-w-[16ch] justify-center font-sans text-[2.5rem] font-semibold leading-[1.02] tracking-[-0.035em] sm:text-[3.4rem] lg:text-[3.9rem]"
             />
           </div>

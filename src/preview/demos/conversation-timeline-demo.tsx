@@ -67,8 +67,18 @@ function PairedWithChat({ accent }: { accent: string }) {
   const isWide = useIsWide();
 
   // Selecting a mark scrolls its message into view and highlights it.
+  // Scrolls the chat box only: `scrollIntoView` would also scroll the page.
+  const scrollerRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    refs.current[activeId]?.scrollIntoView({ behavior: "smooth", block: "center" });
+    const box = scrollerRef.current;
+    const el = refs.current[activeId];
+    if (!box || !el) return;
+    const b = box.getBoundingClientRect();
+    const r = el.getBoundingClientRect();
+    box.scrollTo({
+      top: box.scrollTop + (r.top - b.top) - (b.height - r.height) / 2,
+      behavior: "smooth",
+    });
   }, [activeId]);
 
   return (
@@ -84,7 +94,7 @@ function PairedWithChat({ accent }: { accent: string }) {
       />
       {/* p-1.5 leaves room for the active bubble's 4px ring — a scroll
           container clips anything outside its padding box. */}
-      <div className="flex h-88 min-w-0 flex-1 flex-col gap-2 overflow-y-auto p-1.5 [scrollbar-width:thin]">
+      <div ref={scrollerRef} className="flex h-88 min-w-0 flex-1 flex-col gap-2 overflow-y-auto p-1.5 [scrollbar-width:thin]">
         {CONVERSATION.map((m) => (
           <div
             key={m.id}

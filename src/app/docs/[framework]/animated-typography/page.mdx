@@ -207,6 +207,54 @@ export default function ColorWipeShowcase() {
 }`;
 
 
+export const usageCharRise = `import { AnimatedTypographyBlock } from "@/components/custom/blocks/AnimatedTypographyBlock";
+
+export default function CharRiseShowcase() {
+  return (
+    <div className="flex flex-col gap-6 items-center text-center">
+      <AnimatedTypographyBlock as="h3" variant="char-rise" align="center" text="Build beautiful interfaces." />
+      <AnimatedTypographyBlock as="h4" variant="char-rise" align="center" text="Build beautiful interfaces." />
+      <AnimatedTypographyBlock as="p" variant="char-rise" align="center" text="Build beautiful interfaces." />
+    </div>
+  );
+}`;
+
+export const usageWave = `import { AnimatedTypographyBlock } from "@/components/custom/blocks/AnimatedTypographyBlock";
+
+export default function WaveShowcase() {
+  return (
+    <div className="flex flex-col gap-6 items-center text-center">
+      <AnimatedTypographyBlock as="h3" variant="wave" align="center" text="Build beautiful interfaces." />
+      <AnimatedTypographyBlock as="h4" variant="wave" align="center" text="Build beautiful interfaces." />
+      <AnimatedTypographyBlock as="p" variant="wave" align="center" text="Build beautiful interfaces." />
+    </div>
+  );
+}`;
+
+export const usageSpinIn = `import { AnimatedTypographyBlock } from "@/components/custom/blocks/AnimatedTypographyBlock";
+
+export default function SpinInShowcase() {
+  return (
+    <div className="flex flex-col gap-6 items-center text-center">
+      <AnimatedTypographyBlock as="h3" variant="spin-in" align="center" text="Build beautiful interfaces." />
+      <AnimatedTypographyBlock as="h4" variant="spin-in" align="center" text="Build beautiful interfaces." />
+      <AnimatedTypographyBlock as="p" variant="spin-in" align="center" text="Build beautiful interfaces." />
+    </div>
+  );
+}`;
+
+export const usageBlurInUp = `import { AnimatedTypographyBlock } from "@/components/custom/blocks/AnimatedTypographyBlock";
+
+export default function BlurInUpShowcase() {
+  return (
+    <div className="flex flex-col gap-6 items-center text-center">
+      <AnimatedTypographyBlock as="h3" variant="blur-in-up" align="center" text="Build beautiful interfaces." />
+      <AnimatedTypographyBlock as="h4" variant="blur-in-up" align="center" text="Build beautiful interfaces." />
+      <AnimatedTypographyBlock as="p" variant="blur-in-up" align="center" text="Build beautiful interfaces." />
+    </div>
+  );
+}`;
+
 <ExampleShowcase minHeight={260} headingLevel={2}
   name="animated-typography"
   colorControl
@@ -365,12 +413,48 @@ export default function ColorWipeShowcase() {
       props: { singleVariant: "underline-draw" },
       usage: usageUnderline,
     },
+    {
+      title: "Char Rise",
+      description: "Each letter fades up a few pixels in turn, spread over half a second.",
+      propNotes: [
+        { prop: "variant", value: '"char-rise"', effect: "fades each letter up into place, one after another." },
+      ],
+      props: { singleVariant: "char-rise" },
+      usage: usageCharRise,
+    },
+    {
+      title: "Wave",
+      description: "Each letter springs up from below, one after another.",
+      propNotes: [
+        { prop: "variant", value: '"wave"', effect: "springs each letter up in a quick ripple." },
+      ],
+      props: { singleVariant: "wave" },
+      usage: usageWave,
+    },
+    {
+      title: "Spin In",
+      description: "Each letter spins in from nothing.",
+      propNotes: [
+        { prop: "variant", value: '"spin-in"', effect: "scales each letter up from 0 while it turns." },
+      ],
+      props: { singleVariant: "spin-in" },
+      usage: usageSpinIn,
+    },
+    {
+      title: "Blur In Up",
+      description: "Each word rises out of a blur. Pass `renderWord` to change what a word renders as, keeping its entrance.",
+      propNotes: [
+        { prop: "variant", value: '"blur-in-up"', effect: "lifts each word in out of a blur." },
+      ],
+      props: { singleVariant: "blur-in-up" },
+      usage: usageBlurInUp,
+    },
   ]}
 />
 
 ## About Shadcn Animated Typography
 
-**What it is.** `AnimatedTypographyBlock` renders text with one of 14 `variant` animations: `matrix-scramble`, `color-reveal`, `wavy-float`, `3d-perspective-flip`, `elastic-spring`, `spotlight-reveal`, `split-stagger`, `underline-draw`, `letter-bounce`, `typewriter`, `word-flip`, `blur-swap`, `blur-rise` and `color-wipe`. `letter-bounce`, `typewriter`, `word-flip` and `blur-swap` cycle through a `words` list.
+**What it is.** `AnimatedTypographyBlock` renders text with one of 18 `variant` animations: `matrix-scramble`, `color-reveal`, `wavy-float`, `3d-perspective-flip`, `elastic-spring`, `spotlight-reveal`, `split-stagger`, `underline-draw`, `letter-bounce`, `typewriter`, `word-flip`, `blur-swap`, `blur-rise`, `color-wipe`, `char-rise`, `wave`, `spin-in` and `blur-in-up`. `letter-bounce`, `typewriter`, `word-flip` and `blur-swap` cycle through a `words` list.
 
 **How it is built.** It renders the real tag you choose with `as`, puts a plain-text copy in an `sr-only` span, and marks the animated copy `aria-hidden`. Motion comes from CSS keyframes and a few timers, with no animation library. `size` sets the visual size separately from the tag, and the base styles keep the text on one line.
 
@@ -387,7 +471,6 @@ export default function ColorWipeShowcase() {
 
 **When not to use**
 
-- Lightweight CSS-only text reveals with no animation library: use <DocLink to="text-animation">Text Animation</DocLink>
 - Text set along a rotating circle: use <DocLink to="circular-text">Circular Text</DocLink>
 
 **Agent notes**
@@ -462,7 +545,7 @@ export default function ColorWipeShowcase() {
             "3d-perspective-flip" | "elastic-spring" | "spotlight-reveal" |
             "split-stagger" | "underline-draw" | "letter-bounce" |
             "typewriter" | "word-flip" | "blur-swap" | "blur-rise" |
-            "color-wipe"
+            "color-wipe" | "char-rise" | "wave" | "spin-in" | "blur-in-up"
           </code>
         </td>
         <td>
@@ -594,6 +677,23 @@ export default function ColorWipeShowcase() {
           <code>AnimatedTypographyBlock</code>
         </td>
         <td>
+          <code>renderWord</code>
+        </td>
+        <td>
+          <code>(word: string, index: number) =&gt; ReactNode</code>
+        </td>
+        <td>
+          —
+        </td>
+        <td>
+          What a word renders as on <code>blur-in-up</code>, keeping its entrance: a coloured span, say, or a word that changes later.
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <code>AnimatedTypographyBlock</code>
+        </td>
+        <td>
           <code>titlePrefix</code> / <code>titleSuffix</code>
         </td>
         <td>
@@ -654,7 +754,6 @@ export default function ColorWipeShowcase() {
 
 ## Works with other components
 
-- <DocLink to="text-animation">Text Animation</DocLink> for scroll-reveal headlines driven by GSAP, when you want text to animate as it enters the viewport.
 - <DocLink to="circular-text">Circular Text</DocLink> for text set around a rotating ring, such as a badge.
 - <DocLink to="hover-peek">Hover Peek</DocLink> for interactive editorial statements, alongside a heading from `AnimatedTypographyBlock`.
 

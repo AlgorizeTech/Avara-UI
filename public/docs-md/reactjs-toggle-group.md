@@ -399,7 +399,7 @@ export default function LockedPlan() {
 
 **How it is built.** One DOM structure with a lookup table per skin. The pressed pill is measured from the item and slides with a Soft settle transition, blurring slightly in flight. A second, fainter pill follows the pointer through `useHoverPill`. No animation library, theme tokens only, and `prefers-reduced-motion` shows the end state.
 
-**When to use it.** Billing periods, plan pickers, view switches and filter bars where every option should stay visible. Logos in the items make pickers (payment, stack, plan) read at a glance. For switching between panels of content, use [Vertical Tabs](https://avaraui.com/docs/reactjs/vertical-tabs).
+**When to use it.** Billing periods, plan pickers, view switches and filter bars where every option should stay visible. Logos in the items make pickers (payment, stack, plan) read at a glance. For switching between panels of content, use [Tabs](https://avaraui.com/docs/reactjs/tabs).
 
 ## For AI agents
 
@@ -410,7 +410,7 @@ export default function LockedPlan() {
 
 **When not to use**
 
-- Panels of content under the control: use [Vertical Tabs](https://avaraui.com/docs/reactjs/vertical-tabs)
+- Panels of content under the control: use [Tabs](https://avaraui.com/docs/reactjs/tabs)
 - One independent on/off control: use [Toggle](https://avaraui.com/docs/reactjs/toggle)
 
 **Agent notes**
@@ -475,7 +475,7 @@ All 3 options as live previews: https://avaraui.com/view/toggle-group
 ## Works with other components
 
 - Use [Toggle](https://avaraui.com/docs/reactjs/toggle) when a control is independent rather than part of a set.
-- Pick [Vertical Tabs](https://avaraui.com/docs/reactjs/vertical-tabs) when the choice swaps a panel of content.
+- Pick [Tabs](https://avaraui.com/docs/reactjs/tabs) when the choice swaps a panel of content.
 - Pair `chips` with [Popover](https://avaraui.com/docs/reactjs/popover) for compact filter menus.
 
 ## How do I build a single-select segmented control in React?

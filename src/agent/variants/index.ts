@@ -22,7 +22,7 @@ import { scrollStack } from "./scroll-stack";
 import { supportDashboard } from "./support-dashboard";
 import { videoPlayer } from "./video-player";
 import { waitlist } from "./waitlist";
-import { verticalTabs } from "./vertical-tabs";
+import { tabs } from "./tabs";
 import { accordion } from "./accordion";
 import { gallery } from "./gallery";
 import { imageCompare } from "./image-compare";
@@ -106,7 +106,7 @@ export const pageVariants: PageVariants[] = [
   faqSection,
   bookAppointment,
   loader,
-  verticalTabs,
+  tabs,
   accordion,
   gallery,
   imageCompare,
@@ -202,10 +202,6 @@ export const NO_CHOICE_NEEDED: string[] = [
   // Its two examples are scroll-pacing profiles of one cinematic layout (default or slow
   // transition), a setting rather than two designs (audited 2026-11-10).
   "scroll-split-cards",
-  // Its variants are text effects (typewriter, blur-reveal, wave, pop-in, flip, spin-in, blur-in-up)
-  // shown together in one comparison, with no per-effect example to link to; the effect is a prop
-  // (audited 2026-11-10). Give each effect its own example if you want it offered.
-  "text-animation",
   // Its examples differ by hover behaviour (zoom or spread), tooltip type (none, plain, arrow),
   // size and an action slot, all props of one row of faces (audited 2026-11-10).
   "avatar-stack",

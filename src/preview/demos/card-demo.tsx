@@ -11,6 +11,7 @@ import {
   ProjectCard,
 } from "@/components/custom/blocks/CardBlock";
 import { ProductCard, ProductColorOption } from "@/components/custom/blocks/ProductCardBlock";
+import ProductTiltCard from "./card-examples/product-tilt";
 import { cn } from "@/lib/utils";
 import {
   ArrowRightIcon as ArrowRight,
@@ -126,6 +127,7 @@ export default function CardDemo({
     | "grid"
     | "stats"
     | "ecommerce"
+    | "product-tilt"
     | "blog-grid"
     | "ticket"
     | "shop"
@@ -143,6 +145,10 @@ export default function CardDemo({
   const [watchBg, setWatchBg] = useState(
     "bg-gradient-to-br from-indigo-500/15 via-purple-500/10 to-indigo-500/5 dark:from-indigo-500/20 dark:to-card border-indigo-500/30"
   );
+
+  // The 3D product card carries its own stage padding and must not be clipped,
+  // so it renders as its usage file does, with nothing around it.
+  if (layout === "product-tilt") return <ProductTiltCard />;
 
   const staged = layout in STAGE_MAX_WIDTH;
 

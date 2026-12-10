@@ -8,84 +8,26 @@ import { extractCode } from "@/lib/code";
 
 # Shadcn User Graph
 
-An interactive hierarchy graph linking a user to AI agents, orbiting tools and app integrations.
+Two graphs around a user, each installed on its own: an orbit of channels with agents, and inputs flowing in with outputs flowing out.
 
-Three tiers stack top to bottom: an orbit of channel nodes around the user, the orchestrator, and the specialist sub-agents with their app badges. Below 640px the SVG hierarchy swaps itself for a vertical timeline — the component measures its own container, so it adapts inside the preview, not just at the window edge.
+**User Graph** puts a user in an orbit of channels with an orchestrator and specialist agents beneath. **User Flow Graph** shows what feeds a user on one side and what they feed on the other. They share a look (soft Tray surface, blurred entrances, a light that travels along each connector) and one small helper, `ui-graph-kit`, which installs with any of them.
 
-export const usageDefault = `import { UserGraph, type OrbitTool, type SubAgent } from "@/components/custom/blocks/UserGraphBlock";
-import { Phone, MessageSquare, Send, Mail, Code2, Plug, Network, Share2, Globe, CreditCard, BarChart3, Database } from "lucide-react";
+export const usageDefault = `import { UserGraph } from "@/components/custom/blocks/UserGraphBlock";
 
-// Optional: Customize central orchestrator node
-const orchestrator = {
-  name: "John Doe",
-  role: "Senior Product Designer",
-  avatarUrl: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_300,c_limit/v1790150480/photo-1506794778202-cad84cf45f1d-1790150482275.jpg",
-};
-
-// Optional: Customize orbiting tools
-const orbitTools: OrbitTool[] = [
-  { id: "slack", name: "Slack", icon: Share2 },
-  { id: "whatsapp", name: "WhatsApp", icon: MessageSquare },
-  { id: "telegram", name: "Telegram", icon: Send },
-  { id: "email", name: "Email", icon: Mail },
-  { id: "code", name: "Code", icon: Code2 },
-  { id: "workflow", name: "Workflow", icon: Network },
-  { id: "mcp", name: "MCP", icon: Plug },
-  { id: "phone", name: "Phone", icon: Phone },
-];
-
-// Optional: Customize sub-agent team cards & app integrations
-const subAgents: SubAgent[] = [
-  {
-    id: "sales",
-    title: "Sales Lead",
-    role: "Enterprise Conversions",
-    avatarUrl: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_300,c_limit/v1790158814/photo-1500648767791-00dcc994a43e-1790158812212.jpg",
-    status: "online",
-    percentX: 20,
-    svgX: 200,
-    apps: [
-      { id: "hubspot", name: "HubSpot", icon: Globe, bgColor: "bg-teal-50 dark:bg-teal-950/80", textColor: "text-teal-600 dark:text-teal-400", borderColor: "border-teal-300 dark:border-teal-700" },
-      { id: "stripe", name: "Stripe", icon: CreditCard, bgColor: "bg-amber-50 dark:bg-amber-950/80", textColor: "text-amber-600 dark:text-amber-400", borderColor: "border-amber-300 dark:border-amber-700", customText: "S" },
-    ],
-  },
-  {
-    id: "marketing",
-    title: "Marketing Director",
-    role: "Global Campaigns",
-    avatarUrl: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_300,c_limit/v1790150483/photo-1534528741775-53994a69daeb-1790150482280.jpg",
-    status: "online",
-    percentX: 50,
-    svgX: 500,
-    apps: [
-      { id: "web", name: "Website", icon: Globe, bgColor: "bg-muted", textColor: "text-foreground", borderColor: "border-border" },
-      { id: "mailchimp", name: "Mailchimp", icon: Send, bgColor: "bg-purple-50 dark:bg-purple-950/80", textColor: "text-purple-600 dark:text-purple-400", borderColor: "border-purple-300 dark:border-purple-700" },
-    ],
-  },
-  {
-    id: "analyst",
-    title: "Data Engineer",
-    role: "BI & Pipeline Systems",
-    avatarUrl: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_300,c_limit/v1790158814/photo-1522075469751-3a6694fb2f61-1790158812213.jpg",
-    status: "online",
-    percentX: 80,
-    svgX: 800,
-    apps: [
-      { id: "drive", name: "Google Drive", icon: Database, bgColor: "bg-amber-50 dark:bg-amber-950/80", textColor: "text-amber-600 dark:text-amber-400", borderColor: "border-amber-300 dark:border-amber-700" },
-      { id: "sheets", name: "Sheets", icon: BarChart3, bgColor: "bg-emerald-50 dark:bg-emerald-950/80", textColor: "text-emerald-600 dark:text-emerald-400", borderColor: "border-emerald-300 dark:border-emerald-700" },
-    ],
-  },
-];
-
-export default function UserGraphDemo() {
+export default function Example() {
   return (
-    <div className="w-full p-4 sm:p-8 bg-background flex justify-center">
-      <UserGraph
-        orchestrator={orchestrator}
-        orbitTools={orbitTools}
-        subAgents={subAgents}
-        defaultSelectedTool="phone"
-      />
+    <div className="mx-auto w-full max-w-5xl">
+      <UserGraph />
+    </div>
+  );
+}`;
+
+export const usageFlow = `import { UserFlowGraph } from "@/components/custom/blocks/UserFlowGraphBlock";
+
+export default function Example() {
+  return (
+    <div className="mx-auto w-full max-w-4xl">
+      <UserFlowGraph />
     </div>
   );
 }`;
@@ -94,18 +36,15 @@ export default function UserGraphDemo() {
   name="user-graph"
   colorControl
   columns={1}
-  minHeight={570}
+  minHeight={640}
   installation={<Installation name="user-graph" usage="below" />}
   examples={[
     {
-      title: "User graph",
-      description: "Click any orbit node to move the highlight and its label tooltip.",
+      title: "User Graph",
+      description: "Click any channel to move the light to it, or hover an agent to follow its line.",
+      ground: "stone",
       propNotes: [
-        {
-          prop: "className",
-          effect:
-            "sizes the square container the orbits are laid out inside.",
-        },
+        { prop: "color", effect: "tints the selected channel, the lit connector and the halo around the user." },
       ],
       usage: usageDefault,
       code: extractCode("src/components/custom/blocks/UserGraphBlock.tsx"),
@@ -113,13 +52,33 @@ export default function UserGraphDemo() {
   ]}
 />
 
+<ExampleShowcase headingLevel={2}
+  name="user-flow-graph"
+  colorControl
+  columns={1}
+  minHeight={480}
+  installation={<Installation name="user-flow-graph" usage="below" />}
+  examples={[
+    {
+      title: "User Flow Graph",
+      description: "Hover or focus a node to hold the light on it. Move away and the light walks on.",
+      ground: "stone",
+      propNotes: [
+        { prop: "color", effect: "tints the active node and its lit connector." },
+      ],
+      usage: usageFlow,
+      code: extractCode("src/components/custom/blocks/UserFlowGraphBlock.tsx"),
+    },
+  ]}
+/>
+
 ## About Shadcn User Graph
 
-**What it is.** **Shadcn User Graph** (`UserGraph`) is an interactive multi-tiered hierarchy diagram linking a central user and orbiting channel tools down through an orchestrator to specialized sub-agent nodes.
+**What it is.** Two separate components on one page, so you install only the one you need: `UserGraph` (user, channels, orchestrator, agents) and `UserFlowGraph` (sources, user, targets).
 
-**How it is built.** Using SVG cubic bezier curves with animated pulse highlights and container-width measurement, `UserGraph` displays the full three-tier diagram on wider containers and automatically collapses into a vertical timeline below 640px.
+**How it is built.** The surface is the house Tray with soft gray wells instead of borders. Connectors are SVG curves, and the travelling light is a dashed stroke, so there is no animation library. `UserFlowGraph` measures its nodes from layout offsets, so any number of nodes works and the preview scale does not matter. Faces fall back to initials, icons come from `ui-animated-icons`, and `prefers-reduced-motion` stops the lights and the auto-play.
 
-**When to use it.** Use it for AI assistant architecture diagrams, omnichannel routing overviews, and team/agent delegation maps.
+**When to use it.** Use `UserGraph` to explain an AI assistant or delegation map, and `UserFlowGraph` for integrations and automation overviews.
 
 ## For AI agents
 
@@ -127,23 +86,25 @@ export default function UserGraphDemo() {
 
 **When to use**
 
-- AI assistant architecture diagrams, omnichannel routing overviews
-- Team/agent delegation maps
+- `UserGraph`: an AI assistant, channel and agent architecture picture
+- `UserFlowGraph`: inputs and outputs around one user, such as an integrations page
 
-**When not to use**
+**When not to**
 
-- An agent hierarchy with status pills and token meters: use <DocLink to="agent-graph">Agent Graph</DocLink>
-- Avatars orbiting in rings: use <DocLink to="network-graph">Network Graph</DocLink>
+- A free-form node map with neighbour highlighting: use <DocLink to="network-graph">Network Graph</DocLink>
+- A hierarchy with status pills and token meters: use <DocLink to="agent-graph">Agent Graph</DocLink>
 
 **Agent notes**
 
-- `UserGraph` renders an orbiting `OrbitTool` cluster around the user node, an orchestrator tier, and `SubAgent` team cards.
-- Clicking any orbit node moves the active highlight path and updates its label tooltip.
-- Adapts automatically to a vertical timeline when the container width drops below 640px.
+- Two installs: `user-graph` and `user-flow-graph`. Each pulls in `ui-graph-kit` and `ui-animated-icons`. Ask the user which graph they want.
+- Imports: `UserGraph` from `@/components/custom/blocks/UserGraphBlock`, `UserFlowGraph` from `UserFlowGraphBlock`.
+- Data: `SubAgent.percentX` and `svgX` place a card and its connector (keep `svgX` equal to `percentX * 10`). A `FlowNode` is `{ id, name, icon, detail? }`.
 
 </AgentBrief>
 
 ## Props Reference
+
+### UserGraph
 
 <div className="overflow-x-auto">
   <table className="w-full text-left text-sm">
@@ -160,31 +121,108 @@ export default function UserGraphDemo() {
         <td className="py-3 px-4 font-mono text-xs">color</td>
         <td className="py-3 px-4 font-mono text-xs text-primary">string</td>
         <td className="py-3 px-4 font-mono text-xs text-muted-foreground">"primary"</td>
-        <td className="py-3 px-4 text-foreground/55">Accent for the avatar ring, the selected orbit node and the ambient glow. Takes <code>"indigo"</code>, <code>"rose"</code>, <code>"emerald"</code>, <code>"zinc"</code>, any hex string, or <code>"primary"</code> to follow your theme.</td>
-      </tr>
-      <tr>
-        <td className="py-3 px-4 font-mono text-xs">defaultSelectedTool</td>
-        <td className="py-3 px-4 font-mono text-xs text-primary">string</td>
-        <td className="py-3 px-4 font-mono text-xs text-muted-foreground">"phone"</td>
-        <td className="py-3 px-4 text-foreground/55">The <code>id</code> of the orbit node highlighted on first render. Clicking another node takes over from there.</td>
+        <td className="py-3 px-4 text-foreground/55">Accent of the selected node, the lit connector and the halo. Takes <code>"indigo"</code>, <code>"rose"</code>, <code>"emerald"</code>, <code>"violet"</code>, <code>"sky"</code>, <code>"amber"</code>, <code>"zinc"</code>, any hex string, or <code>"primary"</code> to follow your theme.</td>
       </tr>
       <tr>
         <td className="py-3 px-4 font-mono text-xs">orbitTools</td>
         <td className="py-3 px-4 font-mono text-xs text-primary">OrbitTool[]</td>
         <td className="py-3 px-4 font-mono text-xs text-muted-foreground">11 sample channels</td>
-        <td className="py-3 px-4 text-foreground/55">The ring of channel nodes. Each is <code>{"{ id, name, icon }"}</code>, where <code>icon</code> is any React component. They are spaced evenly, so the ring re-balances for any array length.</td>
+        <td className="py-3 px-4 text-foreground/55">The ring of channels. Each is <code>{"{ id, name, icon }"}</code>, where <code>icon</code> is any React component. They are spaced evenly, so the ring re-balances for any length.</td>
       </tr>
       <tr>
         <td className="py-3 px-4 font-mono text-xs">subAgents</td>
         <td className="py-3 px-4 font-mono text-xs text-primary">SubAgent[]</td>
         <td className="py-3 px-4 font-mono text-xs text-muted-foreground">5 sample agents</td>
-        <td className="py-3 px-4 text-foreground/55">The bottom tier. Each entry carries <code>title</code>, <code>role</code>, <code>avatarUrl</code>, <code>status</code>, its <code>apps</code> badges, and two positions: <code>percentX</code> for the card and <code>svgX</code> for the connector curve in the 1000-wide viewBox.</td>
+        <td className="py-3 px-4 text-foreground/55">The bottom tier. Each carries <code>title</code>, <code>role</code>, <code>avatarUrl</code>, <code>status</code>, its <code>apps</code> chips, and two positions: <code>percentX</code> for the card and <code>svgX</code> for its connector in the 1000-wide viewBox.</td>
       </tr>
       <tr>
         <td className="py-3 px-4 font-mono text-xs">orchestrator</td>
         <td className="py-3 px-4 font-mono text-xs text-primary">{"{ name, role, avatarUrl }"}</td>
         <td className="py-3 px-4 font-mono text-xs text-muted-foreground">sample lead</td>
-        <td className="py-3 px-4 text-foreground/55">The middle-tier node linking the orbit to the sub-agents.</td>
+        <td className="py-3 px-4 text-foreground/55">The middle-tier person linking the orbit to the agents.</td>
+      </tr>
+      <tr>
+        <td className="py-3 px-4 font-mono text-xs">defaultSelectedTool</td>
+        <td className="py-3 px-4 font-mono text-xs text-primary">string</td>
+        <td className="py-3 px-4 font-mono text-xs text-muted-foreground">"phone"</td>
+        <td className="py-3 px-4 text-foreground/55">The <code>id</code> of the channel lit on first render.</td>
+      </tr>
+      <tr>
+        <td className="py-3 px-4 font-mono text-xs">defaultSelectedAgentId</td>
+        <td className="py-3 px-4 font-mono text-xs text-primary">string</td>
+        <td className="py-3 px-4 font-mono text-xs text-muted-foreground">first agent</td>
+        <td className="py-3 px-4 text-foreground/55">The agent highlighted in the compact timeline on first render.</td>
+      </tr>
+      <tr>
+        <td className="py-3 px-4 font-mono text-xs">autoPlay</td>
+        <td className="py-3 px-4 font-mono text-xs text-primary">boolean</td>
+        <td className="py-3 px-4 font-mono text-xs text-muted-foreground">true</td>
+        <td className="py-3 px-4 text-foreground/55">Moves the light to a random channel every <code>autoPlayInterval</code>. Off under reduced motion.</td>
+      </tr>
+      <tr>
+        <td className="py-3 px-4 font-mono text-xs">autoPlayInterval</td>
+        <td className="py-3 px-4 font-mono text-xs text-primary">number</td>
+        <td className="py-3 px-4 font-mono text-xs text-muted-foreground">2500</td>
+        <td className="py-3 px-4 text-foreground/55">Milliseconds between auto-play moves.</td>
+      </tr>
+      <tr>
+        <td className="py-3 px-4 font-mono text-xs">className</td>
+        <td className="py-3 px-4 font-mono text-xs text-primary">string</td>
+        <td className="py-3 px-4 font-mono text-xs text-muted-foreground">undefined</td>
+        <td className="py-3 px-4 text-foreground/55">Merged onto the outer container. Every other <code>div</code> prop is spread there too.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+### UserFlowGraph
+
+<div className="overflow-x-auto">
+  <table className="w-full text-left text-sm">
+    <thead>
+      <tr className="border-b border-foreground/[0.08] font-semibold">
+        <th className="py-3 px-4">Prop</th>
+        <th className="py-3 px-4">Type</th>
+        <th className="py-3 px-4">Default</th>
+        <th className="py-3 px-4">Description</th>
+      </tr>
+    </thead>
+    <tbody className="divide-y divide-foreground/[0.08]">
+      <tr>
+        <td className="py-3 px-4 font-mono text-xs">color</td>
+        <td className="py-3 px-4 font-mono text-xs text-primary">string</td>
+        <td className="py-3 px-4 font-mono text-xs text-muted-foreground">"primary"</td>
+        <td className="py-3 px-4 text-foreground/55">Accent of the selected node, the lit connector and the halo. Takes <code>"indigo"</code>, <code>"rose"</code>, <code>"emerald"</code>, <code>"violet"</code>, <code>"sky"</code>, <code>"amber"</code>, <code>"zinc"</code>, any hex string, or <code>"primary"</code> to follow your theme.</td>
+      </tr>
+      <tr>
+        <td className="py-3 px-4 font-mono text-xs">user</td>
+        <td className="py-3 px-4 font-mono text-xs text-primary">{"{ name, role, avatarUrl? }"}</td>
+        <td className="py-3 px-4 font-mono text-xs text-muted-foreground">sample user</td>
+        <td className="py-3 px-4 text-foreground/55">The face in the middle. A missing or broken <code>avatarUrl</code> shows initials.</td>
+      </tr>
+      <tr>
+        <td className="py-3 px-4 font-mono text-xs">sources</td>
+        <td className="py-3 px-4 font-mono text-xs text-primary">FlowNode[]</td>
+        <td className="py-3 px-4 font-mono text-xs text-muted-foreground">5 sample inputs</td>
+        <td className="py-3 px-4 text-foreground/55">What flows in. Each is <code>{"{ id, name, icon, detail? }"}</code>. Listed on the left, or along the top below 560px.</td>
+      </tr>
+      <tr>
+        <td className="py-3 px-4 font-mono text-xs">targets</td>
+        <td className="py-3 px-4 font-mono text-xs text-primary">FlowNode[]</td>
+        <td className="py-3 px-4 font-mono text-xs text-muted-foreground">4 sample outputs</td>
+        <td className="py-3 px-4 text-foreground/55">What flows out, on the right or along the bottom. Same shape as <code>sources</code>.</td>
+      </tr>
+      <tr>
+        <td className="py-3 px-4 font-mono text-xs">autoPlay</td>
+        <td className="py-3 px-4 font-mono text-xs text-primary">boolean</td>
+        <td className="py-3 px-4 font-mono text-xs text-muted-foreground">true</td>
+        <td className="py-3 px-4 text-foreground/55">Walks the light through every node while nobody is pointing at one. Off under reduced motion.</td>
+      </tr>
+      <tr>
+        <td className="py-3 px-4 font-mono text-xs">autoPlayInterval</td>
+        <td className="py-3 px-4 font-mono text-xs text-primary">number</td>
+        <td className="py-3 px-4 font-mono text-xs text-muted-foreground">2400</td>
+        <td className="py-3 px-4 text-foreground/55">Milliseconds between auto-play steps.</td>
       </tr>
       <tr>
         <td className="py-3 px-4 font-mono text-xs">className</td>
@@ -198,27 +236,29 @@ export default function UserGraphDemo() {
 
 ## Works with other components
 
-Pair `UserGraph` with <DocLink to="agent-graph">Agent Graph</DocLink> for multi-agent workflow trees, <DocLink to="network-graph">Network Graph</DocLink> for radial orbit rings, and <DocLink to="infrastructure-topology">Infrastructure Topology</DocLink> for service pipelines.
+- <DocLink to="network-graph">Network Graph</DocLink> for a free-form node map where nodes link to each other.
+- <DocLink to="agent-graph">Agent Graph</DocLink> for agent workflow trees with status and token meters.
+- <DocLink to="infrastructure-topology">Infrastructure Topology</DocLink> for service pipelines.
 
-## How do I build an AI agent hierarchy diagram in React?
+## How do I build an AI assistant diagram in React?
 
-Render `UserGraph` and pass `orbitTools`, an `orchestrator` object and `subAgents`. It draws three tiers connected by SVG curves: the user with orbiting channel nodes, the orchestrator, and the specialist sub-agents. With no props it shows built-in sample data.
+Render `UserGraph`. It draws the user with a ring of `orbitTools`, an `orchestrator` and `subAgents`, joined by SVG connectors. With no props it shows built-in sample data.
 
-## Can I customize the orbiting channel tools and sub-agents?
+## How does UserGraph adapt to a narrow column?
 
-Yes. `orbitTools` is an array of `{ id, name, icon }` where `icon` is any React component, and the ring re-balances for any length. Each entry of `subAgents` carries `title`, `role`, `avatarUrl`, `status`, its `apps` badges, and `percentX` and `svgX` positions.
+It watches its own container width with a `ResizeObserver` and becomes a vertical timeline below `640px`. `UserFlowGraph` stacks its sources over its targets below `560px`.
 
-## How does UserGraph adapt on mobile or narrow sidebars?
+## Do I have to place the nodes or curves myself?
 
-It measures its own container width and switches from the SVG hierarchy tree to a vertical timeline layout below `640px`. That means it responds to the width of the column it sits in, so a narrow sidebar triggers the compact layout even on a wide screen.
+No for `UserFlowGraph`: it measures the real layout and redraws the curves when it changes. Only `UserGraph` takes positions, `percentX` and `svgX`, for its agents.
 
-## How do I choose which channel node is highlighted?
+## Can I use a hex colour for the accent?
 
-Set `defaultSelectedTool` to the `id` of an entry in `orbitTools`. It defaults to `"phone"`. After the first render, clicking another orbit node takes over the highlight. `color` tints the avatar ring, the selected node and the ambient glow.
+Yes, on both. `color` accepts a named accent (`indigo`, `rose`, `emerald`, `violet`, `sky`, `amber`, `zinc`), any hex string, or `"primary"` to follow your theme tokens.
 
-## When should I use UserGraph instead of Agent Graph or Network Graph?
+## What if a face image is missing or fails to load?
 
-Use `UserGraph` for a user, orchestrator and specialist-agent hierarchy. Pick <DocLink to="agent-graph">Agent Graph</DocLink> for multi-agent workflow trees and <DocLink to="network-graph">Network Graph</DocLink> for radial orbit rings of many nodes. `UserGraph` is the only one of the three built around a central user with channel tools.
+The face shows the person's initials on a colour derived from their name, so the same person keeps the same colour everywhere.
 
 <DocsJsonLd slug="user-graph" />
 <FaqJsonLd slug="user-graph" />

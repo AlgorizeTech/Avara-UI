@@ -22,7 +22,7 @@ import {
   resolveAddArg,
 } from "../lib/registry";
 import { resolveMotion, resolveUsage, type ShowcaseSnippet } from "../lib/snippet";
-import { extractCode, extractMotionCode } from "../lib/code";
+import { extractCode, extractMotionCode, extractSnippet } from "../lib/code";
 import { pageHeading } from "../lib/docs-source";
 import {
   skillFileLinks,
@@ -197,6 +197,7 @@ function evaluatePage(statements: string[], expressions: string[]): unknown[] {
     links,
     extractCode,
     extractMotionCode,
+    extractSnippet,
     React: mdxReact,
   };
   const scope = new Proxy(values, {

@@ -838,7 +838,11 @@ function MonthGrid({
     });
   }, [month, weekStartsOn]);
   const lastDate = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate();
-  const hasBand = !!from && !!hi && hi > from;
+  // Compare whole days: a value that carries a time of day (new Date() + 6) must still
+  // end the band on its own day, not run past it.
+  const fromDay = from && startOfDay(from);
+  const hiDay = hi && startOfDay(hi);
+  const hasBand = !!fromDay && !!hiDay && hiDay > fromDay;
   const priced = !!getPrice;
 
   return (
@@ -873,8 +877,8 @@ function MonthGrid({
           const isTo = !!to && isSameDay(day, to);
           const selected = isFrom || isTo;
           const isToday = isSameDay(day, today);
-          const between = hasBand && day > from! && day < hi!;
-          const isHi = hasBand && isSameDay(day, hi!);
+          const between = hasBand && day > fromDay! && day < hiDay!;
+          const isHi = hasBand && isSameDay(day, hiDay!);
           const price = ok && getPrice ? getPrice(day) : null;
 
           // The band behind the cell: a full strip between the ends, a half where an end sits.

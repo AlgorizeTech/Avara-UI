@@ -2,7 +2,7 @@
 
 This directory contains auto-generated Markdown versions of all MDX documentation pages.
 
-**Total files:** 359
+**Total files:** 357
 
 ## Available Files
 
@@ -154,6 +154,7 @@ This directory contains auto-generated Markdown versions of all MDX documentatio
 - [nextjs/support-dashboard](/docs-md/nextjs-support-dashboard.md) - Source: `[framework]\support-dashboard\page.mdx`
 - [nextjs/table](/docs-md/nextjs-table.md) - Source: `[framework]\table\page.mdx`
 - [nextjs/table-of-contents](/docs-md/nextjs-table-of-contents.md) - Source: `[framework]\table-of-contents\page.mdx`
+- [nextjs/tabs](/docs-md/nextjs-tabs.md) - Source: `[framework]\tabs\page.mdx`
 - [nextjs/tech-stack](/docs-md/nextjs-tech-stack.md) - Source: `[framework]\tech-stack\page.mdx`
 - [nextjs/templates/animora](/docs-md/nextjs-templates-animora.md) - Source: `[framework]\templates\animora\page.mdx`
 - [nextjs/templates/homio](/docs-md/nextjs-templates-homio.md) - Source: `[framework]\templates\homio\page.mdx`
@@ -161,7 +162,6 @@ This directory contains auto-generated Markdown versions of all MDX documentatio
 - [nextjs/templates/marvella](/docs-md/nextjs-templates-marvella.md) - Source: `[framework]\templates\marvella\page.mdx`
 - [nextjs/templates/veloce](/docs-md/nextjs-templates-veloce.md) - Source: `[framework]\templates\veloce\page.mdx`
 - [nextjs/terminal](/docs-md/nextjs-terminal.md) - Source: `[framework]\terminal\page.mdx`
-- [nextjs/text-animation](/docs-md/nextjs-text-animation.md) - Source: `[framework]\text-animation\page.mdx`
 - [nextjs/theme-switcher](/docs-md/nextjs-theme-switcher.md) - Source: `[framework]\theme-switcher\page.mdx`
 - [nextjs/third-party](/docs-md/nextjs-third-party.md) - Source: `[framework]\third-party\page.mdx`
 - [nextjs/third-party/carousel](/docs-md/nextjs-third-party-carousel.md) - Source: `[framework]\third-party\carousel\page.mdx`
@@ -178,7 +178,6 @@ This directory contains auto-generated Markdown versions of all MDX documentatio
 - [nextjs/top-destinations](/docs-md/nextjs-top-destinations.md) - Source: `[framework]\top-destinations\page.mdx`
 - [nextjs/user-graph](/docs-md/nextjs-user-graph.md) - Source: `[framework]\user-graph\page.mdx`
 - [nextjs/verify-badge](/docs-md/nextjs-verify-badge.md) - Source: `[framework]\verify-badge\page.mdx`
-- [nextjs/vertical-tabs](/docs-md/nextjs-vertical-tabs.md) - Source: `[framework]\vertical-tabs\page.mdx`
 - [nextjs/video-accordion](/docs-md/nextjs-video-accordion.md) - Source: `[framework]\video-accordion\page.mdx`
 - [nextjs/video-player](/docs-md/nextjs-video-player.md) - Source: `[framework]\video-player\page.mdx`
 - [nextjs/voice-note](/docs-md/nextjs-voice-note.md) - Source: `[framework]\voice-note\page.mdx`
@@ -333,6 +332,7 @@ This directory contains auto-generated Markdown versions of all MDX documentatio
 - [reactjs/support-dashboard](/docs-md/reactjs-support-dashboard.md) - Source: `[framework]\support-dashboard\page.mdx`
 - [reactjs/table](/docs-md/reactjs-table.md) - Source: `[framework]\table\page.mdx`
 - [reactjs/table-of-contents](/docs-md/reactjs-table-of-contents.md) - Source: `[framework]\table-of-contents\page.mdx`
+- [reactjs/tabs](/docs-md/reactjs-tabs.md) - Source: `[framework]\tabs\page.mdx`
 - [reactjs/tech-stack](/docs-md/reactjs-tech-stack.md) - Source: `[framework]\tech-stack\page.mdx`
 - [reactjs/templates/animora](/docs-md/reactjs-templates-animora.md) - Source: `[framework]\templates\animora\page.mdx`
 - [reactjs/templates/homio](/docs-md/reactjs-templates-homio.md) - Source: `[framework]\templates\homio\page.mdx`
@@ -340,7 +340,6 @@ This directory contains auto-generated Markdown versions of all MDX documentatio
 - [reactjs/templates/marvella](/docs-md/reactjs-templates-marvella.md) - Source: `[framework]\templates\marvella\page.mdx`
 - [reactjs/templates/veloce](/docs-md/reactjs-templates-veloce.md) - Source: `[framework]\templates\veloce\page.mdx`
 - [reactjs/terminal](/docs-md/reactjs-terminal.md) - Source: `[framework]\terminal\page.mdx`
-- [reactjs/text-animation](/docs-md/reactjs-text-animation.md) - Source: `[framework]\text-animation\page.mdx`
 - [reactjs/theme-switcher](/docs-md/reactjs-theme-switcher.md) - Source: `[framework]\theme-switcher\page.mdx`
 - [reactjs/third-party](/docs-md/reactjs-third-party.md) - Source: `[framework]\third-party\page.mdx`
 - [reactjs/third-party/carousel](/docs-md/reactjs-third-party-carousel.md) - Source: `[framework]\third-party\carousel\page.mdx`
@@ -357,7 +356,6 @@ This directory contains auto-generated Markdown versions of all MDX documentatio
 - [reactjs/top-destinations](/docs-md/reactjs-top-destinations.md) - Source: `[framework]\top-destinations\page.mdx`
 - [reactjs/user-graph](/docs-md/reactjs-user-graph.md) - Source: `[framework]\user-graph\page.mdx`
 - [reactjs/verify-badge](/docs-md/reactjs-verify-badge.md) - Source: `[framework]\verify-badge\page.mdx`
-- [reactjs/vertical-tabs](/docs-md/reactjs-vertical-tabs.md) - Source: `[framework]\vertical-tabs\page.mdx`
 - [reactjs/video-accordion](/docs-md/reactjs-video-accordion.md) - Source: `[framework]\video-accordion\page.mdx`
 - [reactjs/video-player](/docs-md/reactjs-video-player.md) - Source: `[framework]\video-player\page.mdx`
 - [reactjs/voice-note](/docs-md/reactjs-voice-note.md) - Source: `[framework]\voice-note\page.mdx`

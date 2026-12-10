@@ -3,6 +3,7 @@
 import {
   AccordionPanel,
   VideoAccordion,
+  type VideoAccordionVariant,
 } from "@/components/custom/blocks/VideoAccordionBlock";
 
 const samplePanels: AccordionPanel[] = [
@@ -47,23 +48,27 @@ const samplePanels: AccordionPanel[] = [
 export default function VideoAccordionDemo({
   defaultActiveId,
   panelCount,
+  variant,
+  autoPlay,
 }: {
-  /** Starts with one panel already expanded instead of the resting state. */
+  /** Starts with one panel already expanded instead of the labelled resting rail. */
   defaultActiveId?: string;
   /** Trims the rail so you can see how few panels still read well. */
   panelCount?: number;
+  variant?: VideoAccordionVariant;
+  autoPlay?: boolean;
 }) {
   const panels = panelCount ? samplePanels.slice(0, panelCount) : samplePanels;
 
   return (
-    <div className="w-full h-full flex items-center justify-center relative">
-      <div className="w-full h-full relative z-10">
-        {/* By omitting defaultActiveId, it starts in the clean resting state */}
+    <div className="w-full">
+      <div className="mx-auto w-full p-4 sm:p-6 md:p-8">
         <VideoAccordion
-          key={`${defaultActiveId}-${panels.length}`}
+          key={`${defaultActiveId}-${panels.length}-${variant}-${autoPlay}`}
           panels={panels}
+          variant={variant}
+          autoPlay={autoPlay}
           defaultActiveId={defaultActiveId}
-          className="w-full h-full min-h-[500px]"
         />
       </div>
     </div>

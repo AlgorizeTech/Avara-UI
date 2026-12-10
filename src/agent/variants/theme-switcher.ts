@@ -1,16 +1,16 @@
 import type { PageVariants } from "./types";
 
 /**
- * Theme switcher: 3 layouts of one registry item (`theme-switcher`), chosen
+ * Theme switcher: 5 layouts of one registry item (`theme-switcher`), chosen
  * with the `variant` prop. Claims come from
  * src/app/docs/[framework]/theme-switcher/page.mdx.
  */
 export const themeSwitcher: PageVariants = {
   slug: "theme-switcher",
-  intro: "An animated dark-mode toggle built on `next-themes`, in three layouts: a compact icon, a segmented pill and a dropdown menu.",
+  intro: "An animated dark-mode toggle built on `next-themes`, in five layouts: a compact icon, a segmented pill, a dropdown menu, a day-night sky switch and appearance preview cards.",
   gotchas: [
     "All three are looks of the one `theme-switcher` item: install it once and set `variant` from the index.",
-    "Only `dropdown` offers the `system` option, so users can follow their OS setting.",
+    "`dropdown`, `pill` and `cards` offer the `system` option, so users can follow their OS setting; `icon` and `day-night` toggle light and dark only.",
   ],
   variants: [
     {
@@ -25,6 +25,32 @@ export const themeSwitcher: PageVariants = {
       example: "Icon",
       props: { variant: "icon" },
       setProps: { variant: "icon" },
+    },
+    {
+      id: "day-night",
+      label: "Day night",
+      summary: "A sky switch: the sun slides into a moon while the sky dims. Light and dark only.",
+      bestFor: ["a navbar or landing page that wants a playful, memorable toggle"],
+      avoidIf: ["users need the `system` option"],
+      traits: ["two states", "illustrated"],
+      item: "theme-switcher",
+      demo: "theme-switcher",
+      example: "Day night",
+      props: { variant: "day-night" },
+      setProps: { variant: "day-night" },
+    },
+    {
+      id: "cards",
+      label: "Cards",
+      summary: "Three preview tiles that show each theme as a miniature app, with a soft colour overlay that glides to the selection.",
+      bestFor: ["an appearance section of a settings page"],
+      avoidIf: ["space is tight, as in a navbar"],
+      traits: ["preview tiles", "includes `system`"],
+      item: "theme-switcher",
+      demo: "theme-switcher",
+      example: "Cards",
+      props: { variant: "cards" },
+      setProps: { variant: "cards" },
     },
     {
       id: "pill",

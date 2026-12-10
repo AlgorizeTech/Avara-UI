@@ -10,45 +10,49 @@ import { extractMotionCode } from "@/lib/code";
 
 A Solari-style split-flap display with 3D flips, split creases and synthesized click sounds.
 
-Ships with **2 distinct handcrafted variants**: vintage ivory electro-mechanical casing (matching retro Solari displays) and minimalist architectural frosted glass.
+Ships with **3 skins** of one board: soft, ivory and flip clock. Characters follow your theme's `--primary` colour, and `clock` turns the board into a live clock with seconds.
+
+export const usageSoft = `import SplitFlap from "@/components/custom/split-flap";
+
+export default function Board() {
+  return (
+    <SplitFlap
+      variant="soft"
+      messages={[
+        "CALM SOFT PREMIUM",
+        "LIT BY SHADOW",
+        "YOUR THEME COLOR"
+      ]}
+      interval={3000}
+    />
+  );
+}`;
 
 export const usageIvory = `import SplitFlap from "@/components/custom/split-flap";
 
-export default function IvorySplitFlapDemo() {
+export default function Board() {
   return (
     <SplitFlap
       variant="ivory"
-      text="SPLIT-FLAP"
       messages={[
         "SPLIT-FLAP",
         "RETRO MECHANICAL",
         "SOLARI BOARD",
         "VINTAGE CLOCK"
       ]}
-      autoPlay={true}
       interval={3000}
-      sound={false}
-      size="md"
     />
   );
 }`;
 
-export const usageMinimalist = `import SplitFlap from "@/components/custom/split-flap";
+export const usageClock = `import SplitFlap from "@/components/custom/split-flap";
 
-export default function MinimalistSplitFlapDemo() {
+export default function Board() {
   return (
     <SplitFlap
-      variant="minimalist"
-      messages={[
-        "DESIGN SYSTEM",
-        "TIMELESS CRAFT",
-        "SPLIT FLAP 3D",
-        "REUSABLE UI"
-      ]}
-      autoPlay={true}
-      interval={3000}
-      sound={false}
-      size="md"
+      variant="flip-clock"
+      size="lg"
+      clock
     />
   );
 }`;
@@ -59,70 +63,50 @@ export default function MinimalistSplitFlapDemo() {
   installation={<Installation name="split-flap" usage="below" />}
   examples={[
     {
-      title: "Split-Flap — Ivory (Classic Mechanical)",
-      id: "split-flap-ivory",
-      description:
-        "The iconic embossed cream electro-mechanical display with rust-coral slab-serif typography and tactile 3D perspective flap folds.",
+      title: "Soft",
+      id: "split-flap-soft",
+      description: "Borderless cards lit by shadow. Characters take your theme's primary colour.",
+      ground: "stone",
       propNotes: [
-        {
-          lead: "Set",
-          prop: "variant",
-          value: '"ivory"',
-          effect:
-            "renders an embossed molded bezel casing with warm off-white flap cards and rust-orange typography.",
-        },
-        {
-          prop: "sound",
-          value: "true | false",
-          effect:
-            "synthesizes realistic physical plastic flap clicks via Web Audio API without needing external audio files.",
-        },
+        { lead: "Set", prop: "variant", value: '"soft"', effect: "cards on your theme tokens, lit by shadow, no border." },
+        { prop: "color", value: 'primary | hex | preset', effect: "defaults to --primary; pass a hex or a preset name to override." },
       ],
       props: {
-        variant: "ivory",
-        text: "SPLIT-FLAP",
-        messages: [
-          "SPLIT-FLAP",
-          "RETRO MECHANICAL",
-          "SOLARI BOARD",
-          "VINTAGE CLOCK",
-        ],
-        autoPlay: true,
+        variant: "soft",
+        messages: ["CALM SOFT PREMIUM", "LIT BY SHADOW", "YOUR THEME COLOR"],
         interval: 3000,
-        sound: false,
-        size: "md",
       },
-      usage: usageIvory,
+      usage: usageSoft,
       code: extractMotionCode("src/components/custom/split-flap.tsx"),
     },
     {
-      title: "Split-Flap — Minimalist Architectural",
-      id: "split-flap-minimalist",
-      description:
-        "Ultra-clean frosted glass chassis with backdrop blur and slate-stone monospace typography that blends with light or dark mode.",
+      title: "Ivory",
+      id: "split-flap-ivory",
+      description: "Cream Solari board with the classic mechanical flip.",
       propNotes: [
-        {
-          lead: "Set",
-          prop: "variant",
-          value: '"minimalist"',
-          effect:
-            "creates an architectural frosted glass frame with clean backdrop blur.",
-        },
+        { lead: "Set", prop: "variant", value: '"ivory"', effect: "warm flap cards and a molded look." },
+        { prop: "sound", value: "true | false", effect: "synthesizes flap clicks with Web Audio." },
       ],
       props: {
-        variant: "minimalist",
-        messages: [
-          "DESIGN SYSTEM",
-          "TIMELESS CRAFT",
-          "SPLIT FLAP 3D",
-          "REUSABLE UI",
-        ],
-        autoPlay: true,
+        variant: "ivory",
+        messages: ["SPLIT-FLAP", "RETRO MECHANICAL", "SOLARI BOARD", "VINTAGE CLOCK"],
         interval: 3000,
-        sound: false,
-        size: "md",
       },
-      usage: usageMinimalist,
+      usage: usageIvory,
+    },
+    {
+      title: "Flip clock",
+      id: "split-flap-flip-clock",
+      description: "A live clock with seconds on large rounded dark cards. Only the digits that change turn.",
+      propNotes: [
+        { lead: "Set", prop: "clock", value: "true", effect: "shows the local time as HH:MM:SS and ticks every second." },
+      ],
+      props: {
+        variant: "flip-clock",
+        clock: true,
+        size: "lg",
+      },
+      usage: usageClock,
     },
   ]}
 />
@@ -131,7 +115,7 @@ export default function MinimalistSplitFlapDemo() {
 
 **What it is.** **Shadcn Split-Flap Display** (`SplitFlap`) is a retro-mechanical Solari board display component with 3D `rotateX` flap flips, split creases, hinge notches, and optional synthesized Web Audio click sound effects.
 
-**How it is built.** `SplitFlap` cycles through `text` or `messages` at a configurable `interval`, animates each character tile independently with 3D perspective folds, and offers `"ivory"` and `"minimalist"` chassis variants.
+**How it is built.** `SplitFlap` cycles through `text` or `messages` at a configurable `interval` and animates each character tile independently with 3D perspective folds. Three `variant` skins restyle the same tiles from one lookup table, `clock` shows the live local time, and the characters take the `--primary` token unless you pass `color`. The GSAP build uses `gsap`, the Motion twin uses `motion`; both honour theme tokens and ship the shared `split-flap-shared` helper.
 
 **When to use it.** Use it for hero arrival boards, live status tickers, event schedules, and tactile retro-modern landing page displays.
 
@@ -147,11 +131,14 @@ export default function MinimalistSplitFlapDemo() {
 **When not to use**
 
 - A smooth numeric counter or stepper: use <DocLink to="counter">Counter</DocLink>
-- Typewriter-style headline text: use <DocLink to="text-animation">Text Animation</DocLink>
+- Typewriter-style headline text: use <DocLink to="animated-typography">Animated Typography</DocLink>
 
 **Agent notes**
 
-- `SplitFlap` accepts `variant` (`"ivory" | "minimalist"`), `text`, `messages` (`string[]`), `autoPlay`, `interval`, `sound`, and `size`.
+- `SplitFlap` accepts `variant` (`"soft" | "ivory" | "flip-clock"`), `text`, `messages` (`string[]`), `clock`, `color`, `autoPlay`, `interval`, `sound`, and `size`.
+- There are 3 variants. Ask the user which look they want; `soft` (the default) follows the shadcn theme tokens.
+- `clock` ignores `text` and `messages` and shows `HH:MM:SS` in the visitor's local time.
+- Characters use `var(--primary)` by default. Pass `color` (a hex, a preset name or any CSS colour) only to override it.
 - Enable `sound={true}` to synthesize mechanical flap clicks using the Web Audio API with zero external audio assets.
 - Keep `messages` concise so character tiles fit cleanly across mobile and desktop viewports.
 
@@ -177,13 +164,27 @@ export default function MinimalistSplitFlapDemo() {
           <code>variant</code>
         </td>
         <td>
-          <code>"ivory" | "minimalist"</code>
+          <code>"soft" | "ivory" | "flip-clock"</code>
         </td>
         <td>
-          <code>"ivory"</code>
+          <code>"soft"</code>
         </td>
         <td>
-          Selects between 2 handcrafted visual themes: retro ivory (default) or minimalist architectural frosted glass.
+          Skin of the board: <code>soft</code> (default), <code>ivory</code> or <code>flip-clock</code>.
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <code>clock</code>
+        </td>
+        <td>
+          <code>boolean</code>
+        </td>
+        <td>
+          <code>false</code>
+        </td>
+        <td>
+          Shows the local time as <code>HH:MM:SS</code> and turns only the digits that change each second. Ignores <code>text</code> and <code>messages</code>.
         </td>
       </tr>
       <tr>
@@ -292,10 +293,10 @@ export default function MinimalistSplitFlapDemo() {
           <code>string</code>
         </td>
         <td>
-          <code>theme default</code>
+          <code>"primary"</code>
         </td>
         <td>
-          Text accent color applied to characters and numbers. Supports preset theme names (<code>"lavender"</code>, <code>"indigo"</code>, <code>"rose"</code>, <code>"emerald"</code>), custom hex codes, or <code>"default"</code> to reset to variant default.
+          Character colour. <code>"primary"</code> follows your theme's <code>--primary</code> token. Also takes a preset (<code>"lavender"</code>, <code>"indigo"</code>, <code>"rose"</code>, <code>"emerald"</code>) or any CSS colour.
         </td>
       </tr>
       <tr>
@@ -306,10 +307,10 @@ export default function MinimalistSplitFlapDemo() {
           <code>number</code>
         </td>
         <td>
-          <code>1</code>
+          <code>60</code>
         </td>
         <td>
-          Speed multiplier for the flip cascade animation (1 = normal, 1.5 = fast).
+          Milliseconds per half-flip. Lower is faster.
         </td>
       </tr>
     </tbody>
@@ -318,11 +319,15 @@ export default function MinimalistSplitFlapDemo() {
 
 ## Works with other components
 
-Pair `SplitFlap` with <DocLink to="counter">Counter</DocLink> for numeric countdowns, <DocLink to="text-animation">Text Animation</DocLink> for kinetic headlines, and <DocLink to="glass-panel">Glass Panel</DocLink> for frosted dashboard headers.
+Pair `SplitFlap` with <DocLink to="counter">Counter</DocLink> for numeric countdowns, <DocLink to="animated-typography">Animated Typography</DocLink> for kinetic headlines, and <DocLink to="glass-panel">Glass Panel</DocLink> for frosted dashboard headers.
 
 ## How do I build a Solari-style split-flap display in React?
 
-Render `SplitFlap` and pass `text` or a `messages` array. It animates each character with a 3D `rotateX` flip and cascades the flips across the board. Pick `variant="ivory"` for the retro mechanical casing or `variant="minimalist"` for frosted glass.
+Render `SplitFlap` and pass `text` or a `messages` array. It animates each character with a 3D `rotateX` flip and cascades the flips across the board. Pick `variant="soft"` for theme-token cards, `"ivory"` for the retro casing, or `"flip-clock"` for big rounded dark cards.
+
+## How do I show a live clock?
+
+Set `clock`, ideally with `variant="flip-clock"` and `size="lg"`. It shows the visitor's local time as `HH:MM:SS` and flips only the tiles whose digit changed. `text` and `messages` are ignored in this mode.
 
 ## How do I cycle through multiple phrases?
 
@@ -334,11 +339,15 @@ No. With `sound={true}` it synthesizes mechanical flap clicks through the browse
 
 ## How do I control the number of character slots and the flip speed?
 
-`columns` sets the number of flap slots. If you omit it, the board fits the longest message. `speed` multiplies the flip cascade, where `1` is normal and `1.5` is fast. `size` offers `"sm"`, `"md"` and `"lg"` flap cards.
+`columns` sets the number of flap slots. If you omit it, the board is exactly as wide as the longest message, with no spare tiles. `speed` is the milliseconds per half-flip (default `60`, lower is faster). `size` offers `"sm"`, `"md"` and `"lg"` flap cards.
+
+## How do I change the character colour?
+
+Characters follow your theme's `--primary` token by default, so the docs colour picker and every Themes preset restyle the board. Pass `color` with a hex, a preset name such as `"emerald"`, or `"var(--foreground)"` to override it.
 
 ## Does SplitFlap need an animation library?
 
-It uses `gsap`, which is listed as the item's npm dependency, so the shadcn CLI installs it with the component. The sound uses the Web Audio API with no library. There are no `next/*` imports, so it also runs in Vite projects.
+The GSAP build uses `gsap` and the `split-flap-motion` twin uses `motion`; the shadcn CLI installs whichever you pick. The sound uses the Web Audio API with no library. There are no `next/*` imports, so it also runs in Vite projects.
 
 <DocsJsonLd slug="split-flap" />
 <FaqJsonLd slug="split-flap" />

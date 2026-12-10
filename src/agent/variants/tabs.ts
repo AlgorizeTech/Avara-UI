@@ -1,0 +1,91 @@
+import type { PageVariants } from "./types";
+
+/**
+ * Tabs (slug `tabs`): 5 skins of one registry item (`tabs`), chosen with the
+ * `variant` prop. Each works in both orientations, which is a prop
+ * (`orientation`), so vertical rails are not listed again. Claims come from
+ * src/app/docs/[framework]/tabs/page.mdx.
+ */
+export const tabs: PageVariants = {
+  slug: "tabs",
+  intro: "Animated tabs with one indicator that glides between options: a raised pill, an accent pill, a tinted wash, an underline bar or frosted glass. The rail runs across the top, or beside the panel with `orientation=\"vertical\"`.",
+  gotchas: [
+    "All five are skins of the one `tabs` item: install it once and set `variant` from the index.",
+    "Every skin works horizontally and vertically: set `orientation=\"vertical\"` for a settings-style rail instead of asking for another design.",
+    "`pill` and `glass` ignore `color`; `solid`, `soft` and `underline` take it (a theme name or any hex).",
+    "`glass` needs something behind it to blur, such as a photo.",
+    "Pass `bare` when the panel holds a component that draws its own surface.",
+  ],
+  variants: [
+    {
+      id: "pill",
+      label: "Pill",
+      group: "Neutral",
+      summary: "The house tab: a soft gray well with one raised white pill that glides to the active tab.",
+      bestFor: ["project pages, settings and dashboards that should stay calm in any theme"],
+      avoidIf: ["you want the selected tab to carry an accent colour"],
+      traits: ["sliding pill", "soft well", "ignores color", "default look"],
+      item: "tabs",
+      demo: "tabs",
+      example: "Project page",
+      props: { scene: "project" },
+      setProps: { variant: "pill" },
+    },
+    {
+      id: "underline",
+      label: "Underline",
+      group: "Neutral",
+      summary: "No track and no panel surface: a thin bar glides under the active label.",
+      bestFor: ["analytics, reports and docs where the content should own the page"],
+      avoidIf: ["the tabs sit in a crowded toolbar and need a visible container"],
+      traits: ["sliding bar", "no panel surface", "editor style"],
+      item: "tabs",
+      demo: "tabs",
+      example: "Analytics",
+      props: { scene: "analytics" },
+      setProps: { variant: "underline" },
+    },
+    {
+      id: "solid",
+      label: "Solid",
+      group: "Accent",
+      summary: "The well track with an accent-filled pill that glides under the active label.",
+      bestFor: ["inbox filters and view switches where the selection should be loud"],
+      avoidIf: ["the page already has a strong primary button next to the tabs"],
+      traits: ["accent pill", "takes color", "readable on any hex"],
+      item: "tabs",
+      demo: "tabs",
+      example: "Inbox filters",
+      props: { scene: "inbox" },
+      setProps: { variant: "solid", color: "indigo" },
+    },
+    {
+      id: "soft",
+      label: "Soft",
+      group: "Accent",
+      summary: "No track: the active tab sits on a tinted wash with its label in the accent.",
+      bestFor: ["package-manager switches and quiet sidebars"],
+      avoidIf: ["you need the selection to read from across the room"],
+      traits: ["tinted wash", "takes color", "pairs with bare panels"],
+      item: "tabs",
+      demo: "tabs",
+      example: "Install commands",
+      props: { scene: "install" },
+      setProps: { variant: "soft", color: "emerald", bare: true },
+    },
+    {
+      id: "glass",
+      label: "Glass",
+      group: "On photos",
+      summary: "A frosted track and panel that blur whatever sits behind them.",
+      bestFor: ["travel, media and hero sections with a photo behind the tabs"],
+      avoidIf: ["the background is flat, so there is nothing to frost"],
+      traits: ["backdrop blur", "needs a photo", "ignores color"],
+      item: "tabs",
+      demo: "tabs",
+      example: "Travel search",
+      props: { scene: "explore" },
+      setProps: { variant: "glass" },
+    },
+  ],
+};

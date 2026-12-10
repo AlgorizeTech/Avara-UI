@@ -133,7 +133,7 @@ const COMPONENT_META: Record<
 	sonner: { countText: "Toast Stream", illustrationType: "sonner" },
 	stepper: { countText: "Wizard Flow", illustrationType: "stepper" },
 	table: { countText: "Data Layout", illustrationType: "table" },
-	"vertical-tabs": { countText: "Horizontal & Vertical", illustrationType: "tabs", titleOverride: "Tabs" },
+	"tabs": { countText: "Horizontal & Vertical", illustrationType: "tabs", titleOverride: "Tabs" },
 	"theme-switcher": { countText: "Light/Dark Toggle", illustrationType: "theme-switcher" },
 	timeline: { countText: "History Feed", illustrationType: "timeline" },
 	toast: { countText: "Popup Alert", illustrationType: "toast" },
@@ -154,7 +154,7 @@ const COMPONENT_META: Record<
 	"flow-gallery": { countText: "3D Cascading Stream", illustrationType: "flow-gallery" },
 	"glass-panel": { countText: "Frosted Aurora Surface", illustrationType: "glass-panel" },
 	"infrastructure-topology": { countText: "Live Service Mesh", illustrationType: "infrastructure-topology" },
-	"social-links": { countText: "Brand Mark Row", illustrationType: "social-links" },
+	"social-links": { countText: "Share Menu & Brand Links", illustrationType: "social-links" },
 	"table-of-contents": { countText: "Scroll-Spy Nav", illustrationType: "table-of-contents" },
 	"animated-list": { countText: "Staggered Entrance", illustrationType: "animated-list" },
 	"animated-number": { countText: "Count-up", illustrationType: "counter" },
@@ -3016,26 +3016,28 @@ function MiniatureIllustration({
 				)}
 
 				{type === "social-links" && (
-					<div className="w-full flex flex-col items-center justify-center gap-1.5 my-auto">
-						<div className="flex items-center gap-1">
+					<div className="w-full flex flex-col items-center justify-center my-auto">
+						{/* The share menu: a bubble of apps with a tail, over a toolbar */}
+						<div className="relative w-[84%] rounded-xl bg-background p-1 shadow-[0_1px_2px_rgba(0,0,0,0.05),0_8px_18px_-10px_rgba(0,0,0,0.25)]">
 							{[
-								{ g: "𝕏", c: "" },
-								{ g: "GH", c: "text-[5.5px]" },
-								{ g: "in", c: "text-sky-600" },
-								{ g: "▶", c: "text-rose-500" },
-								{ g: "◎", c: "text-fuchsia-500" },
-								{ g: "✉", c: "text-amber-500" },
-							].map((m) => (
-								<span
-									key={m.g}
-									className={`size-5 rounded-md bg-background border border-border shadow-xs flex items-center justify-center text-[8px] font-bold text-foreground ${m.c}`}>
-									{m.g}
-								</span>
+								{ c: "bg-sky-600", w: "w-9" },
+								{ c: "bg-rose-500", w: "w-7" },
+								{ c: "bg-emerald-500", w: "w-10" },
+							].map((r, i) => (
+								<div key={r.c} className={`flex items-center gap-1.5 rounded-full px-1.5 py-[3px] ${i === 1 ? "bg-foreground/[0.06]" : ""}`}>
+									<span className={`size-2.5 rounded-[3px] ${r.c}`} />
+									<span className={`h-[3px] rounded-full bg-foreground/40 ${r.w}`} />
+									<span className="ml-auto size-2.5 rounded-full bg-muted" />
+									<span className={`size-2.5 rounded-full ${i === 1 ? "bg-primary" : "bg-muted"}`} />
+								</div>
 							))}
+							<span className="absolute -bottom-[3px] left-1/2 size-1.5 -translate-x-1/2 rotate-45 bg-background" />
 						</div>
-						<span className="text-[6px] font-semibold text-muted-foreground">
-							Follow us everywhere
-						</span>
+						<div className="mt-1.5 flex items-center gap-1 rounded-full bg-background px-1.5 py-1 shadow-[0_1px_2px_rgba(0,0,0,0.05),0_6px_12px_-8px_rgba(0,0,0,0.25)]">
+							<span className="size-2.5 rounded-full bg-muted" />
+							<span className="rounded-full bg-muted px-1.5 text-[5px] font-semibold leading-[9px] text-foreground">Share</span>
+							<span className="size-2.5 rounded-full bg-muted" />
+						</div>
 					</div>
 				)}
 

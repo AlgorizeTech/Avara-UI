@@ -6,9 +6,9 @@
   "description": "An animated verified seal with a self-drawing check, an optional label pill and tones for people, businesses and official accounts. Use it beside names and handles to mark a confirmed account.",
   "dependencies": [],
   "registryDependencies": [
+    "https://avaraui.com/r/tabs.json",
     "https://avaraui.com/r/tooltip.json",
-    "utils",
-    "https://avaraui.com/r/vertical-tabs.json"
+    "utils"
   ],
   "files": [
     {

@@ -24,3 +24,29 @@ export const extractMotionCode = (filePath: string) => {
   }
   return { gsap: extractCode(filePath), motion: extractCode(twin) };
 };
+
+/**
+ * One example's usage snippet, cut from the demo that renders it, so the code
+ * tab and the preview cannot drift. The demo marks the example:
+ *
+ *   // #region post
+ *   function PostSkeleton() { ... }
+ *   // #endregion post
+ *
+ * The function becomes the page's default export, and only the imports it
+ * actually uses are kept.
+ */
+export const extractSnippet = (filePath: string, region: string) => {
+  const source = fs.readFileSync(filePath, "utf-8");
+  const found = source.match(new RegExp(`// #region ${region}\\r?\\n([\\s\\S]*?)// #endregion ${region}`));
+  if (!found) throw new Error(`extractSnippet: no region "${region}" in ${filePath}`);
+  const body = found[1].trim().replace(/^function /, "export default function ");
+  const used = (name: string) => new RegExp(`\\b${name}\\b`).test(body);
+  const imports = [...source.matchAll(/^import\s*\{([^}]*)\}\s*from\s*"([^"]+)";/gm)]
+    .map(([, names, from]) => {
+      const kept = names.split(",").map((n) => n.trim()).filter((n) => n && used(n.replace(/^type\s+/, "")));
+      return kept.length ? `import { ${kept.join(", ")} } from "${from}";` : "";
+    })
+    .filter(Boolean);
+  return `${imports.join("\n")}\n\n${body}\n`;
+};

@@ -158,7 +158,7 @@ The Response Object — exported as `ApiResponse` (required return type):
 
 - [Code Block](https://avaraui.com/docs/nextjs/code-block) for the SDK or request samples shown beside the playground.
 - [Terminal](https://avaraui.com/docs/nextjs/terminal) for a cURL equivalent of the request the reader just built.
-- [Tabs](https://avaraui.com/docs/nextjs/vertical-tabs) to switch between languages or endpoints above a playground.
+- [Tabs](https://avaraui.com/docs/nextjs/tabs) to switch between languages or endpoints above a playground.
 
 ## Does ApiPlaygroundBlock make live network requests?
 

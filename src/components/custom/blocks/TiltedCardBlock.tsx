@@ -53,8 +53,8 @@ export const TiltedCard = React.forwardRef<HTMLDivElement, TiltedCardProps>(
     React.useImperativeHandle(ref, () => cardRef.current as HTMLDivElement);
 
     // Read at paint time, so a changed prop applies from the next frame.
-    const latest = useRef({ tiltIntensity, scaleOnHover, initialScale });
-    latest.current = { tiltIntensity, scaleOnHover, initialScale };
+    const latest = useRef({ tiltIntensity, scaleOnHover, initialScale, showShadow });
+    latest.current = { tiltIntensity, scaleOnHover, initialScale, showShadow };
 
     const springs = useRef<{
       x: SpringFollower;
@@ -80,6 +80,13 @@ export const TiltedCard = React.forwardRef<HTMLDivElement, TiltedCardProps>(
         if (rotateX !== 0) parts.push(`rotateX(${rotateX}deg)`);
         if (rotateY !== 0) parts.push(`rotateY(${rotateY}deg)`);
         card.style.transform = parts.length ? parts.join(" ") : "none";
+        if (latest.current.showShadow) {
+          // Lit by shadow: it slides away from the raised edge and deepens as
+          // the card lifts toward the viewer.
+          const span = latest.current.scaleOnHover - latest.current.initialScale;
+          const lift = span > 0 ? Math.min(Math.max((scale - latest.current.initialScale) / span, 0), 1.2) : 0;
+          card.style.boxShadow = `0 1px 2px rgb(0 0 0 / 0.04), ${(-x * 14).toFixed(1)}px ${(18 + y * 8 + lift * 14).toFixed(1)}px ${(40 + lift * 16).toFixed(1)}px -24px rgb(0 0 0 / var(--tilt-shadow-a))`;
+        }
         if (glareRef.current) {
           glareRef.current.style.background = glareBackground(
             mapRange(x, 0, 100),
@@ -104,8 +111,13 @@ export const TiltedCard = React.forwardRef<HTMLDivElement, TiltedCardProps>(
       };
     }, [initialScale]);
 
+    // Reduced motion keeps the card still: no tilt, no lift.
+    const reduced = () =>
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-      if (!cardRef.current) return;
+      if (!cardRef.current || reduced()) return;
       const rect = cardRef.current.getBoundingClientRect();
       const x = (e.clientX - rect.left) / rect.width - 0.5;
       const y = (e.clientY - rect.top) / rect.height - 0.5;
@@ -120,7 +132,7 @@ export const TiltedCard = React.forwardRef<HTMLDivElement, TiltedCardProps>(
 
     // Hover scale follows a mouse or pen; a touch never counts as hovering.
     const handlePointerEnter = (e: React.PointerEvent<HTMLDivElement>) => {
-      if (e.pointerType === "touch") return;
+      if (e.pointerType === "touch" || reduced()) return;
       springs.current?.scale.set(latest.current.scaleOnHover);
     };
 
@@ -145,17 +157,17 @@ export const TiltedCard = React.forwardRef<HTMLDivElement, TiltedCardProps>(
             transform: initialScale !== 1 ? `scale(${initialScale})` : undefined,
           }}
           className={cn(
-            "relative w-full h-full rounded-2xl overflow-visible transition-shadow duration-300 group cursor-pointer",
-            showShadow &&
-              "shadow-[0_10px_30px_rgba(0,0,0,0.08)] dark:shadow-[0_10px_30px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_40px_rgba(0,0,0,0.14)] dark:hover:shadow-[0_20px_40px_rgba(0,0,0,0.7)]",
+            "relative w-full h-full rounded-2xl overflow-visible group cursor-pointer [--tilt-shadow-a:0.22] dark:[--tilt-shadow-a:0.6]",
             innerClassName,
           )}
         >
           <div
-            className="relative w-full h-full z-10"
+            className="relative w-full h-full z-10 rounded-[inherit]"
             style={
               {
                 transform: "translateZ(30px)",
+                // Lets a face lift its own layers with `translate-z-*`.
+                transformStyle: "preserve-3d",
                 "--glare-opacity": glareOpacity,
               } as React.CSSProperties
             }
@@ -166,7 +178,7 @@ export const TiltedCard = React.forwardRef<HTMLDivElement, TiltedCardProps>(
             <div
               ref={glareRef}
               className={cn(
-                "absolute inset-0 z-50 pointer-events-none opacity-0 group-hover:opacity-[var(--glare-opacity)] transition-opacity duration-300 rounded-2xl",
+                "absolute inset-0 z-50 pointer-events-none opacity-0 group-hover:opacity-[var(--glare-opacity)] transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] rounded-[inherit]",
                 glareClassName,
               )}
               style={{ background: glareBackground(50, 50) }}

@@ -71,7 +71,7 @@ export default function DeleteWorkspace() {
 
   return (
     <div className="flex min-h-[460px] w-full items-center justify-center p-4 sm:p-6 md:p-8">
-      <div className="flex w-full max-w-xl flex-col gap-4 rounded-full bg-card p-3 ring-1 ring-[#F7F7F6] shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] dark:ring-border/60 sm:flex-row sm:items-center sm:justify-between pl-6">
+      <div className="flex w-full max-w-xl items-center justify-between gap-4 rounded-full bg-card p-3 ring-1 ring-[#F7F7F6] shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] dark:ring-border/60 pl-6">
         <div className="min-w-0">
           <h3 className="text-sm font-semibold text-foreground">Delete this workspace</h3>
         </div>
@@ -90,7 +90,7 @@ export default function DeleteWorkspace() {
           </DialogTrigger>
 
           <DialogContent size="sm" closeButton={false}>
-            <DialogHeader icon={<TriangleAlertIcon />} tone="danger">
+            <DialogHeader align="center" icon={<TriangleAlertIcon />} tone="danger">
               <DialogTitle>Delete Orbit?</DialogTitle>
               <DialogDescription>
                 All 24 projects, 1,208 files and 9 members lose access immediately. This can’t be undone.
@@ -788,7 +788,7 @@ export default function InvoiceDialog() {
 
 ## Works with other components
 
-- Put tabs in [Tabs](https://avaraui.com/docs/nextjs/vertical-tabs) (`variant="pill"`) inside `DialogBody` for settings.
+- Put tabs in [Tabs](https://avaraui.com/docs/nextjs/tabs) (`variant="pill"`) inside `DialogBody` for settings.
 - Use [Drawer](https://avaraui.com/docs/nextjs/drawer) for a panel from the edge and the dialog for a centred prompt.
 - Confirm a finished action with [Sonner](https://avaraui.com/docs/nextjs/sonner) after the dialog closes.
 

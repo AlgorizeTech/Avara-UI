@@ -259,7 +259,7 @@ export default function IntegrationsPopover() {
 
 Tabs inside a popover. One pill slides to the active tab and the list blurs in on every switch.
 
-- `variant="pill"` on `VerticalTabs` is the house tab design, shared with the rest of the library.
+- `variant="pill"` on `Tabs` is the house tab design, shared with the rest of the library.
 
 ```tsx
 "use client";

@@ -27,122 +27,165 @@ npx shadcn@latest add @avara-ui/split-stepper
 
 Scroll the steps or click one; its `cardContent` comes forward on the deck.
 
-- Pass `steps` as `{ id, stepNumber, title, description, cardContent }[]` — `cardContent` is arbitrary JSX for the sticky card.
+- Pass `steps` as `{ id, stepNumber, title, description, cardContent }[]`, plus optional `tags` and `meta` (a short note like a duration). `cardContent` is arbitrary JSX for the sticky card.
 - `onStepChange` fires with the index whenever the active step changes, by scrolling or by clicking.
 
 ```tsx
 import { SplitStepper, type SplitStep } from "@/components/custom/blocks/SplitStepperBlock";
-import { BarChart3, Cpu, LayoutTemplate, Smartphone, Sparkles } from "lucide-react";
+import { BarChart3, Cpu, LayoutTemplate, Smartphone } from "lucide-react";
 
-// Card bodies — these are the four screens the preview renders.
+// Mini interface mockups for the deck cards. Wells are a lighter tone of the
+// card, never outlined.
 const MockLandingView = () => (
-  <div className="w-full h-full flex flex-col gap-3 justify-center">
-    <div className="flex items-center gap-2 mb-2">
-      <LayoutTemplate className="w-6 h-6 sm:w-8 sm:h-8 text-amber-400" />
-      <span className="text-base sm:text-lg font-semibold text-white tracking-tight">
-        High-Converting UI
+  <div className="flex h-full w-full flex-col justify-center gap-4">
+    <div className="flex items-center gap-2.5">
+      <span className="flex size-9 items-center justify-center rounded-full bg-amber-400/15">
+        <LayoutTemplate className="size-4 text-amber-300" />
+      </span>
+      <span className="text-lg font-semibold tracking-tight text-white">
+        High-converting layouts
       </span>
     </div>
-    <div className="w-full h-20 sm:h-24 rounded-xl bg-white/5 border border-white/10 p-3 sm:p-4 flex flex-col justify-between relative overflow-hidden shadow-inner">
-      <div className="w-2/3 h-2.5 sm:h-3 bg-white/20 rounded-full" />
-      <div className="w-1/2 h-2 sm:h-2.5 bg-white/10 rounded-full" />
-      <div className="flex gap-2 mt-auto">
-        <div className="h-5 w-16 sm:h-6 sm:w-20 rounded-md bg-amber-400/20 border border-amber-400/40 flex items-center justify-center text-[9px] sm:text-[10px] font-semibold text-amber-300">
-          CTA Button
-        </div>
-        <div className="h-5 w-12 sm:h-6 sm:w-16 rounded-md bg-white/10" />
+    <div className="flex flex-col gap-3 rounded-2xl bg-white/[0.06] p-4">
+      <div className="h-3 w-2/3 rounded-full bg-white/25" />
+      <div className="h-2 w-1/2 rounded-full bg-white/10" />
+      <div className="mt-2 flex items-center gap-2">
+        <span className="rounded-full bg-amber-400 px-3.5 py-1.5 text-[11px] font-semibold text-black">
+          Start free
+        </span>
+        <span className="rounded-full bg-white/10 px-3.5 py-1.5 text-[11px] font-medium text-white/70">
+          See demo
+        </span>
       </div>
+    </div>
+    <div className="grid grid-cols-3 gap-2">
+      {[
+        ["4.8%", "Conversion"],
+        ["0.9s", "Load time"],
+        ["98", "Lighthouse"],
+      ].map(([value, label]) => (
+        <div key={label} className="rounded-xl bg-white/[0.06] px-3 py-2.5">
+          <div className="text-base font-semibold text-white">{value}</div>
+          <div className="text-[10px] text-white/50">{label}</div>
+        </div>
+      ))}
     </div>
   </div>
 );
 
 const MockSaaSView = () => (
-  <div className="w-full h-full flex flex-col gap-3 justify-center">
-    <div className="flex items-center gap-2 mb-1">
-      <BarChart3 className="w-6 h-6 sm:w-8 sm:h-8 text-indigo-400" />
-      <span className="text-base sm:text-lg font-semibold text-white tracking-tight">
-        SaaS Dashboard Architecture
+  <div className="flex h-full w-full flex-col justify-center gap-4">
+    <div className="flex items-center gap-2.5">
+      <span className="flex size-9 items-center justify-center rounded-full bg-indigo-400/15">
+        <BarChart3 className="size-4 text-indigo-300" />
+      </span>
+      <span className="text-lg font-semibold tracking-tight text-white">
+        Dashboard architecture
       </span>
     </div>
-    <div className="grid grid-cols-2 gap-2 sm:gap-3 w-full">
-      <div className="h-16 sm:h-20 rounded-xl bg-indigo-500/10 border border-indigo-500/20 p-2.5 sm:p-3 flex flex-col justify-between">
-        <span className="text-[9px] sm:text-[10px] text-indigo-300 font-mono uppercase">
-          MRR Growth
+    <div className="grid grid-cols-2 gap-2.5">
+      <div className="flex flex-col gap-1 rounded-2xl bg-indigo-400/15 p-3.5">
+        <span className="font-mono text-[10px] uppercase text-indigo-200/80">
+          MRR growth
         </span>
-        <span className="text-lg sm:text-xl font-bold text-white">
-          +148.2%
-        </span>
+        <span className="text-2xl font-semibold text-white">+148%</span>
       </div>
-      <div className="h-16 sm:h-20 rounded-xl bg-white/5 border border-white/10 p-2.5 sm:p-3 flex flex-col justify-between">
-        <span className="text-[9px] sm:text-[10px] text-white/50 font-mono uppercase">
-          Active Users
+      <div className="flex flex-col gap-1 rounded-2xl bg-white/[0.06] p-3.5">
+        <span className="font-mono text-[10px] uppercase text-white/50">
+          Active users
         </span>
-        <span className="text-lg sm:text-xl font-bold text-white">
-          24,892
-        </span>
+        <span className="text-2xl font-semibold text-white">24.9k</span>
       </div>
+    </div>
+    <div className="flex h-16 items-end gap-1.5 rounded-2xl bg-white/[0.06] px-3.5 pb-3 pt-4">
+      {[28, 44, 36, 58, 50, 72, 64, 88, 80, 100].map((h, i) => (
+        <span
+          key={i}
+          style={{ height: `${h}%` }}
+          className={`flex-1 rounded-full ${i > 6 ? "bg-indigo-300" : "bg-white/20"}`}
+        />
+      ))}
     </div>
   </div>
 );
 
 const MockAIView = () => (
-  <div className="w-full h-full flex flex-col gap-3 justify-center">
-    <div className="flex items-center gap-2 mb-1">
-      <Cpu className="w-6 h-6 sm:w-8 sm:h-8 text-emerald-400" />
-      <span className="text-base sm:text-lg font-semibold text-white tracking-tight">
-        AI & LLM Integration
+  <div className="flex h-full w-full flex-col justify-center gap-4">
+    <div className="flex items-center gap-2.5">
+      <span className="flex size-9 items-center justify-center rounded-full bg-emerald-400/15">
+        <Cpu className="size-4 text-emerald-300" />
+      </span>
+      <span className="text-lg font-semibold tracking-tight text-white">
+        LLM and RAG pipelines
       </span>
     </div>
-    <div className="w-full rounded-xl bg-black/40 border border-emerald-500/30 p-2.5 sm:p-3.5 font-mono text-[10px] sm:text-xs text-emerald-400/90 flex flex-col gap-1.5 shadow-lg">
-      <div className="flex items-center justify-between text-[9px] sm:text-[10px] text-emerald-500/60 border-b border-emerald-500/20 pb-1">
-        <span>TERMINAL // AI_ENGINE</span>
-        <span>STATUS: ACTIVE</span>
+    <div className="flex flex-col gap-2 rounded-2xl bg-black/40 p-4 font-mono text-[11px] text-emerald-300/90">
+      <div className="flex items-center justify-between text-[10px] text-emerald-300/50">
+        <span>ai_engine</span>
+        <span className="flex items-center gap-1.5">
+          <span className="size-1.5 rounded-full bg-emerald-400" />
+          live
+        </span>
       </div>
-      <p className="mt-1 text-[10px] sm:text-[11px]">
-        &gt; Initializing RAG pipeline...
-      </p>
-      <p className="text-[10px] sm:text-[11px]">
-        &gt; Vector embeddings synced (1.2ms)
-      </p>
-      <p className="text-white font-semibold animate-pulse">
-        &gt; Ready for token streaming_
-      </p>
+      <p>&gt; Indexing 12,480 documents</p>
+      <p>&gt; Embeddings synced in 1.2 ms</p>
+      <p className="font-semibold text-white">&gt; Streaming tokens_</p>
+    </div>
+    <div className="flex flex-wrap gap-2">
+      {["gpt-4o", "pgvector", "streaming"].map((chip) => (
+        <span
+          key={chip}
+          className="rounded-full bg-white/[0.08] px-3 py-1 font-mono text-[10px] text-white/70"
+        >
+          {chip}
+        </span>
+      ))}
     </div>
   </div>
 );
 
 const MockMobileView = () => (
-  <div className="w-full h-full flex items-center justify-between gap-4">
-    <div className="flex flex-col justify-center gap-2">
-      <div className="flex items-center gap-2">
-        <Smartphone className="w-6 h-6 sm:w-8 sm:h-8 text-rose-400" />
-        <span className="text-base sm:text-lg font-semibold text-white tracking-tight">
-          Mobile First
-        </span>
-      </div>
-      <p className="text-[11px] sm:text-xs text-white/60 max-w-[140px] sm:max-w-[180px] leading-relaxed">
-        Silky 60fps native performance across iOS and Android ecosystems.
+  <div className="flex h-full w-full items-center justify-between gap-4">
+    <div className="flex flex-col gap-3">
+      <span className="flex size-9 items-center justify-center rounded-full bg-rose-400/15">
+        <Smartphone className="size-4 text-rose-300" />
+      </span>
+      <span className="text-lg font-semibold tracking-tight text-white">
+        One codebase, two stores
+      </span>
+      <p className="max-w-[190px] text-xs leading-relaxed text-white/60">
+        Native 60fps performance on iOS and Android, shipped from a single
+        React Native project.
       </p>
-    </div>
-    <div className="w-20 h-28 sm:w-28 sm:h-36 rounded-2xl bg-black/60 border-2 border-white/20 p-2 flex flex-col gap-2 shadow-2xl flex-shrink-0 relative">
-      <div className="w-6 sm:w-8 h-1 sm:h-1.5 bg-white/20 rounded-full mx-auto" />
-      <div className="w-full h-8 sm:h-12 rounded-lg bg-rose-500/20 border border-rose-500/30 mt-1 flex items-center justify-center">
-        <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-rose-400 animate-spin" />
+      <div className="flex gap-2">
+        {["iOS", "Android"].map((os) => (
+          <span
+            key={os}
+            className="rounded-full bg-white/[0.08] px-3 py-1 text-[10px] font-medium text-white/70"
+          >
+            {os}
+          </span>
+        ))}
       </div>
-      <div className="w-3/4 h-1.5 sm:h-2 bg-white/20 rounded-full mt-auto" />
-      <div className="w-1/2 h-1.5 sm:h-2 bg-white/10 rounded-full" />
+    </div>
+    <div className="flex h-44 w-28 shrink-0 flex-col gap-2 rounded-[1.5rem] bg-black/60 p-2.5 shadow-2xl">
+      <div className="mx-auto h-1 w-8 rounded-full bg-white/20" />
+      <div className="h-14 rounded-xl bg-rose-400/20" />
+      <div className="h-2 w-3/4 rounded-full bg-white/20" />
+      <div className="h-2 w-1/2 rounded-full bg-white/10" />
+      <div className="mt-auto h-7 rounded-full bg-rose-400" />
     </div>
   </div>
 );
-
 
 const steps: SplitStep[] = [
   {
     id: "landing",
     stepNumber: "01",
     title: "Landing Page Design",
+    meta: "1 to 2 weeks",
     description:
-      "Most landing pages fail quietly. Traffic comes in, nothing happens. We engineer high-converting layouts with engaging Motion & GSAP animations.",
+      "Most landing pages fail quietly. Traffic comes in, nothing happens. We engineer high-converting layouts with strategic hierarchy and motion that guides the eye to one action.",
     tags: ["Conversion Focused", "Figma To Code", "Mobile First"],
     color: "bg-[#0c0c10]",
     cardContent: <MockLandingView />,
@@ -151,8 +194,9 @@ const steps: SplitStep[] = [
     id: "saas",
     stepNumber: "02",
     title: "SaaS Product Development",
+    meta: "6 to 10 weeks",
     description:
-      "Every successful SaaS product starts with a complex problem. We build modular, multi-tenant web applications designed to scale to millions of requests.",
+      "Every successful SaaS product starts with a hard problem. We build modular, multi-tenant web applications that scale from your first thousand users to millions of requests.",
     tags: [
       "Multi-Tenant Architecture",
       "Stripe Integration",
@@ -165,13 +209,10 @@ const steps: SplitStep[] = [
     id: "ai",
     stepNumber: "03",
     title: "AI Product Development",
+    meta: "4 to 8 weeks",
     description:
-      "Building an AI product is not about just plugging in an API. We fine-tune custom LLM models, engineer vector RAG pipelines, and build streaming chat UIs.",
-    tags: [
-      "LLM API Integration",
-      "Vector RAG Setup",
-      "Custom Model Training",
-    ],
+      "Building an AI product is not about plugging in an API. We fine-tune models, engineer retrieval pipelines and build streaming chat interfaces that feel instant.",
+    tags: ["LLM API Integration", "Vector RAG Setup", "Custom Model Training"],
     color: "bg-[#06100c]",
     cardContent: <MockAIView />,
   },
@@ -179,8 +220,9 @@ const steps: SplitStep[] = [
     id: "mobile",
     stepNumber: "04",
     title: "Mobile App Development",
+    meta: "8 to 12 weeks",
     description:
-      "Building a mobile app shouldn't mean managing two separate codebases. We deploy unified React Native architectures with native device capabilities.",
+      "A mobile app should not mean two separate codebases. We ship unified React Native apps with native device capabilities and handle store submission end to end.",
     tags: ["iOS & Android", "Single Codebase Build", "App Store Submission"],
     color: "bg-[#12080a]",
     cardContent: <MockMobileView />,
@@ -189,8 +231,11 @@ const steps: SplitStep[] = [
 
 export default function ServicesSection() {
   return (
-    <div className="max-w-7xl mx-auto py-20 px-6">
-      <SplitStepper steps={steps} />
+    <div className="mx-auto w-full max-w-5xl p-4 sm:p-6 md:p-8">
+      {/* Padding leaves room for the card shadows, and the top and bottom fade out instead of cutting off. */}
+      <div className="h-[600px] overflow-y-auto px-6 py-12 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [-webkit-mask-image:linear-gradient(to_bottom,transparent,black_40px,black_calc(100%-40px),transparent)] [mask-image:linear-gradient(to_bottom,transparent,black_40px,black_calc(100%-40px),transparent)]">
+        <SplitStepper steps={steps} stickySide="right" cardDepthScale={0.06} cardOffset={20} />
+      </div>
     </div>
   );
 }
@@ -202,117 +247,160 @@ export default function ServicesSection() {
 
 ```tsx
 import { SplitStepper, type SplitStep } from "@/components/custom/blocks/SplitStepperBlock";
-import { BarChart3, Cpu, LayoutTemplate, Smartphone, Sparkles } from "lucide-react";
+import { BarChart3, Cpu, LayoutTemplate, Smartphone } from "lucide-react";
 
-// Card bodies — these are the four screens the preview renders.
+// Mini interface mockups for the deck cards. Wells are a lighter tone of the
+// card, never outlined.
 const MockLandingView = () => (
-  <div className="w-full h-full flex flex-col gap-3 justify-center">
-    <div className="flex items-center gap-2 mb-2">
-      <LayoutTemplate className="w-6 h-6 sm:w-8 sm:h-8 text-amber-400" />
-      <span className="text-base sm:text-lg font-semibold text-white tracking-tight">
-        High-Converting UI
+  <div className="flex h-full w-full flex-col justify-center gap-4">
+    <div className="flex items-center gap-2.5">
+      <span className="flex size-9 items-center justify-center rounded-full bg-amber-400/15">
+        <LayoutTemplate className="size-4 text-amber-300" />
+      </span>
+      <span className="text-lg font-semibold tracking-tight text-white">
+        High-converting layouts
       </span>
     </div>
-    <div className="w-full h-20 sm:h-24 rounded-xl bg-white/5 border border-white/10 p-3 sm:p-4 flex flex-col justify-between relative overflow-hidden shadow-inner">
-      <div className="w-2/3 h-2.5 sm:h-3 bg-white/20 rounded-full" />
-      <div className="w-1/2 h-2 sm:h-2.5 bg-white/10 rounded-full" />
-      <div className="flex gap-2 mt-auto">
-        <div className="h-5 w-16 sm:h-6 sm:w-20 rounded-md bg-amber-400/20 border border-amber-400/40 flex items-center justify-center text-[9px] sm:text-[10px] font-semibold text-amber-300">
-          CTA Button
-        </div>
-        <div className="h-5 w-12 sm:h-6 sm:w-16 rounded-md bg-white/10" />
+    <div className="flex flex-col gap-3 rounded-2xl bg-white/[0.06] p-4">
+      <div className="h-3 w-2/3 rounded-full bg-white/25" />
+      <div className="h-2 w-1/2 rounded-full bg-white/10" />
+      <div className="mt-2 flex items-center gap-2">
+        <span className="rounded-full bg-amber-400 px-3.5 py-1.5 text-[11px] font-semibold text-black">
+          Start free
+        </span>
+        <span className="rounded-full bg-white/10 px-3.5 py-1.5 text-[11px] font-medium text-white/70">
+          See demo
+        </span>
       </div>
+    </div>
+    <div className="grid grid-cols-3 gap-2">
+      {[
+        ["4.8%", "Conversion"],
+        ["0.9s", "Load time"],
+        ["98", "Lighthouse"],
+      ].map(([value, label]) => (
+        <div key={label} className="rounded-xl bg-white/[0.06] px-3 py-2.5">
+          <div className="text-base font-semibold text-white">{value}</div>
+          <div className="text-[10px] text-white/50">{label}</div>
+        </div>
+      ))}
     </div>
   </div>
 );
 
 const MockSaaSView = () => (
-  <div className="w-full h-full flex flex-col gap-3 justify-center">
-    <div className="flex items-center gap-2 mb-1">
-      <BarChart3 className="w-6 h-6 sm:w-8 sm:h-8 text-indigo-400" />
-      <span className="text-base sm:text-lg font-semibold text-white tracking-tight">
-        SaaS Dashboard Architecture
+  <div className="flex h-full w-full flex-col justify-center gap-4">
+    <div className="flex items-center gap-2.5">
+      <span className="flex size-9 items-center justify-center rounded-full bg-indigo-400/15">
+        <BarChart3 className="size-4 text-indigo-300" />
+      </span>
+      <span className="text-lg font-semibold tracking-tight text-white">
+        Dashboard architecture
       </span>
     </div>
-    <div className="grid grid-cols-2 gap-2 sm:gap-3 w-full">
-      <div className="h-16 sm:h-20 rounded-xl bg-indigo-500/10 border border-indigo-500/20 p-2.5 sm:p-3 flex flex-col justify-between">
-        <span className="text-[9px] sm:text-[10px] text-indigo-300 font-mono uppercase">
-          MRR Growth
+    <div className="grid grid-cols-2 gap-2.5">
+      <div className="flex flex-col gap-1 rounded-2xl bg-indigo-400/15 p-3.5">
+        <span className="font-mono text-[10px] uppercase text-indigo-200/80">
+          MRR growth
         </span>
-        <span className="text-lg sm:text-xl font-bold text-white">
-          +148.2%
-        </span>
+        <span className="text-2xl font-semibold text-white">+148%</span>
       </div>
-      <div className="h-16 sm:h-20 rounded-xl bg-white/5 border border-white/10 p-2.5 sm:p-3 flex flex-col justify-between">
-        <span className="text-[9px] sm:text-[10px] text-white/50 font-mono uppercase">
-          Active Users
+      <div className="flex flex-col gap-1 rounded-2xl bg-white/[0.06] p-3.5">
+        <span className="font-mono text-[10px] uppercase text-white/50">
+          Active users
         </span>
-        <span className="text-lg sm:text-xl font-bold text-white">
-          24,892
-        </span>
+        <span className="text-2xl font-semibold text-white">24.9k</span>
       </div>
+    </div>
+    <div className="flex h-16 items-end gap-1.5 rounded-2xl bg-white/[0.06] px-3.5 pb-3 pt-4">
+      {[28, 44, 36, 58, 50, 72, 64, 88, 80, 100].map((h, i) => (
+        <span
+          key={i}
+          style={{ height: `${h}%` }}
+          className={`flex-1 rounded-full ${i > 6 ? "bg-indigo-300" : "bg-white/20"}`}
+        />
+      ))}
     </div>
   </div>
 );
 
 const MockAIView = () => (
-  <div className="w-full h-full flex flex-col gap-3 justify-center">
-    <div className="flex items-center gap-2 mb-1">
-      <Cpu className="w-6 h-6 sm:w-8 sm:h-8 text-emerald-400" />
-      <span className="text-base sm:text-lg font-semibold text-white tracking-tight">
-        AI & LLM Integration
+  <div className="flex h-full w-full flex-col justify-center gap-4">
+    <div className="flex items-center gap-2.5">
+      <span className="flex size-9 items-center justify-center rounded-full bg-emerald-400/15">
+        <Cpu className="size-4 text-emerald-300" />
+      </span>
+      <span className="text-lg font-semibold tracking-tight text-white">
+        LLM and RAG pipelines
       </span>
     </div>
-    <div className="w-full rounded-xl bg-black/40 border border-emerald-500/30 p-2.5 sm:p-3.5 font-mono text-[10px] sm:text-xs text-emerald-400/90 flex flex-col gap-1.5 shadow-lg">
-      <div className="flex items-center justify-between text-[9px] sm:text-[10px] text-emerald-500/60 border-b border-emerald-500/20 pb-1">
-        <span>TERMINAL // AI_ENGINE</span>
-        <span>STATUS: ACTIVE</span>
+    <div className="flex flex-col gap-2 rounded-2xl bg-black/40 p-4 font-mono text-[11px] text-emerald-300/90">
+      <div className="flex items-center justify-between text-[10px] text-emerald-300/50">
+        <span>ai_engine</span>
+        <span className="flex items-center gap-1.5">
+          <span className="size-1.5 rounded-full bg-emerald-400" />
+          live
+        </span>
       </div>
-      <p className="mt-1 text-[10px] sm:text-[11px]">
-        &gt; Initializing RAG pipeline...
-      </p>
-      <p className="text-[10px] sm:text-[11px]">
-        &gt; Vector embeddings synced (1.2ms)
-      </p>
-      <p className="text-white font-semibold animate-pulse">
-        &gt; Ready for token streaming_
-      </p>
+      <p>&gt; Indexing 12,480 documents</p>
+      <p>&gt; Embeddings synced in 1.2 ms</p>
+      <p className="font-semibold text-white">&gt; Streaming tokens_</p>
+    </div>
+    <div className="flex flex-wrap gap-2">
+      {["gpt-4o", "pgvector", "streaming"].map((chip) => (
+        <span
+          key={chip}
+          className="rounded-full bg-white/[0.08] px-3 py-1 font-mono text-[10px] text-white/70"
+        >
+          {chip}
+        </span>
+      ))}
     </div>
   </div>
 );
 
 const MockMobileView = () => (
-  <div className="w-full h-full flex items-center justify-between gap-4">
-    <div className="flex flex-col justify-center gap-2">
-      <div className="flex items-center gap-2">
-        <Smartphone className="w-6 h-6 sm:w-8 sm:h-8 text-rose-400" />
-        <span className="text-base sm:text-lg font-semibold text-white tracking-tight">
-          Mobile First
-        </span>
-      </div>
-      <p className="text-[11px] sm:text-xs text-white/60 max-w-[140px] sm:max-w-[180px] leading-relaxed">
-        Silky 60fps native performance across iOS and Android ecosystems.
+  <div className="flex h-full w-full items-center justify-between gap-4">
+    <div className="flex flex-col gap-3">
+      <span className="flex size-9 items-center justify-center rounded-full bg-rose-400/15">
+        <Smartphone className="size-4 text-rose-300" />
+      </span>
+      <span className="text-lg font-semibold tracking-tight text-white">
+        One codebase, two stores
+      </span>
+      <p className="max-w-[190px] text-xs leading-relaxed text-white/60">
+        Native 60fps performance on iOS and Android, shipped from a single
+        React Native project.
       </p>
-    </div>
-    <div className="w-20 h-28 sm:w-28 sm:h-36 rounded-2xl bg-black/60 border-2 border-white/20 p-2 flex flex-col gap-2 shadow-2xl flex-shrink-0 relative">
-      <div className="w-6 sm:w-8 h-1 sm:h-1.5 bg-white/20 rounded-full mx-auto" />
-      <div className="w-full h-8 sm:h-12 rounded-lg bg-rose-500/20 border border-rose-500/30 mt-1 flex items-center justify-center">
-        <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-rose-400 animate-spin" />
+      <div className="flex gap-2">
+        {["iOS", "Android"].map((os) => (
+          <span
+            key={os}
+            className="rounded-full bg-white/[0.08] px-3 py-1 text-[10px] font-medium text-white/70"
+          >
+            {os}
+          </span>
+        ))}
       </div>
-      <div className="w-3/4 h-1.5 sm:h-2 bg-white/20 rounded-full mt-auto" />
-      <div className="w-1/2 h-1.5 sm:h-2 bg-white/10 rounded-full" />
+    </div>
+    <div className="flex h-44 w-28 shrink-0 flex-col gap-2 rounded-[1.5rem] bg-black/60 p-2.5 shadow-2xl">
+      <div className="mx-auto h-1 w-8 rounded-full bg-white/20" />
+      <div className="h-14 rounded-xl bg-rose-400/20" />
+      <div className="h-2 w-3/4 rounded-full bg-white/20" />
+      <div className="h-2 w-1/2 rounded-full bg-white/10" />
+      <div className="mt-auto h-7 rounded-full bg-rose-400" />
     </div>
   </div>
 );
-
 
 const steps: SplitStep[] = [
   {
     id: "landing",
     stepNumber: "01",
     title: "Landing Page Design",
+    meta: "1 to 2 weeks",
     description:
-      "Most landing pages fail quietly. Traffic comes in, nothing happens. We engineer high-converting layouts with engaging Motion & GSAP animations.",
+      "Most landing pages fail quietly. Traffic comes in, nothing happens. We engineer high-converting layouts with strategic hierarchy and motion that guides the eye to one action.",
     tags: ["Conversion Focused", "Figma To Code", "Mobile First"],
     color: "bg-[#0c0c10]",
     cardContent: <MockLandingView />,
@@ -321,8 +409,9 @@ const steps: SplitStep[] = [
     id: "saas",
     stepNumber: "02",
     title: "SaaS Product Development",
+    meta: "6 to 10 weeks",
     description:
-      "Every successful SaaS product starts with a complex problem. We build modular, multi-tenant web applications designed to scale to millions of requests.",
+      "Every successful SaaS product starts with a hard problem. We build modular, multi-tenant web applications that scale from your first thousand users to millions of requests.",
     tags: [
       "Multi-Tenant Architecture",
       "Stripe Integration",
@@ -335,13 +424,10 @@ const steps: SplitStep[] = [
     id: "ai",
     stepNumber: "03",
     title: "AI Product Development",
+    meta: "4 to 8 weeks",
     description:
-      "Building an AI product is not about just plugging in an API. We fine-tune custom LLM models, engineer vector RAG pipelines, and build streaming chat UIs.",
-    tags: [
-      "LLM API Integration",
-      "Vector RAG Setup",
-      "Custom Model Training",
-    ],
+      "Building an AI product is not about plugging in an API. We fine-tune models, engineer retrieval pipelines and build streaming chat interfaces that feel instant.",
+    tags: ["LLM API Integration", "Vector RAG Setup", "Custom Model Training"],
     color: "bg-[#06100c]",
     cardContent: <MockAIView />,
   },
@@ -349,8 +435,9 @@ const steps: SplitStep[] = [
     id: "mobile",
     stepNumber: "04",
     title: "Mobile App Development",
+    meta: "8 to 12 weeks",
     description:
-      "Building a mobile app shouldn't mean managing two separate codebases. We deploy unified React Native architectures with native device capabilities.",
+      "A mobile app should not mean two separate codebases. We ship unified React Native apps with native device capabilities and handle store submission end to end.",
     tags: ["iOS & Android", "Single Codebase Build", "App Store Submission"],
     color: "bg-[#12080a]",
     cardContent: <MockMobileView />,
@@ -358,8 +445,14 @@ const steps: SplitStep[] = [
 ];
 
 export default function ServicesSectionMirrored() {
-  // stickySide moves the sticky card deck to the other column.
-  return <SplitStepper steps={steps} stickySide="left" />;
+  return (
+    <div className="mx-auto w-full max-w-5xl p-4 sm:p-6 md:p-8">
+      {/* Padding leaves room for the card shadows, and the top and bottom fade out instead of cutting off. */}
+      <div className="h-[600px] overflow-y-auto px-6 py-12 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [-webkit-mask-image:linear-gradient(to_bottom,transparent,black_40px,black_calc(100%-40px),transparent)] [mask-image:linear-gradient(to_bottom,transparent,black_40px,black_calc(100%-40px),transparent)]">
+        <SplitStepper steps={steps} stickySide="left" cardDepthScale={0.06} cardOffset={20} />
+      </div>
+    </div>
+  );
 }
 ```
 

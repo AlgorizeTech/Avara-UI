@@ -25,7 +25,7 @@ npx shadcn@latest add @avara-ui/scroll-accordion-showcase
 
 ## Stacked rows
 
-Rows pile up at the top while the image stays fixed in the centre.
+Rows pile up at the top while the image stays pinned beside them and crossfades to match.
 
 - Pass `items` as `{ id, stepNumber, title, description, image }[]` — `tags` is optional and renders as pill badges when the row expands.
 

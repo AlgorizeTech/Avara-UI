@@ -16,12 +16,12 @@ Each name below is a docs page slug. Its summary, install command and Markdown a
 - **Charts, Maps & Graphs** (components): `agent-graph`, `chart`, `fleet-tracker`, `flowchart`, `infrastructure-topology`, `map`, `network-graph`, `user-graph`, `world-map`
 - **Apps & Messaging** (components): `ai-chat`, `cart`, `chat`, `chat-bubble`, `piano`
 - **Overlays & Feedback** (components): `alert`, `dialog`, `drawer`, `loader`, `modal`, `popover`, `progress`, `skeleton`, `sonner`, `toast`, `tooltip`
-- **Text & Effects** (components): `animated-list`, `animated-number`, `animated-typography`, `apple-select`, `circular-text`, `cursor-animation`, `heart-signal`, `particle-canvas`, `selection-frame`, `text-animation`
+- **Text & Effects** (components): `animated-list`, `animated-number`, `animated-typography`, `apple-select`, `circular-text`, `cursor-animation`, `heart-signal`, `particle-canvas`, `selection-frame`
 - **Data Display** (components): `animated-timeline`, `api-playground`, `avatar-stack`, `code-block`, `counter`, `data-grid`, `invoice`, `qr-code-generator`, `split-flap`, `table`, `tech-stack`, `terminal`, `timeline`, `radial-orbital-timeline`
 - **Media & Carousels** (components): `audio-player`, `carousel`, `flow-gallery`, `gallery`, `image-compare`, `image-wall`, `marquee`, `video-accordion`, `video-player`
 - **Cards & Stacks** (components): `book-flip`, `card`, `card-stack`, `design-components-folder`, `draggable-card-list`, `folder`, `kanban-board`, `memories-card`, `scroll-split-cards`, `scroll-stack`, `secure-envelope`, `tilted-card`, `wallet`
 - **Forms & Inputs** (components): `booking-card`, `calendar`, `cash-calendar`, `color-picker`, `date-picker`, `date-range-picker`, `file-upload`, `form`, `input`, `otp-input`, `select`, `split-scroll-stepper`, `split-stepper`, `star-rating`, `stepper`, `wizard`
-- **Navigation & Menus** (components): `breadcrumb`, `command-palette`, `context-menu`, `conversation-timeline`, `dock`, `menubar`, `navigation`, `pagination`, `table-of-contents`, `vertical-tabs`
+- **Navigation & Menus** (components): `breadcrumb`, `command-palette`, `context-menu`, `conversation-timeline`, `dock`, `menubar`, `navigation`, `pagination`, `table-of-contents`, `tabs`
 - **Buttons & Actions** (components): `button`, `copy-button`, `floating-contact-button`, `kbd`, `social-links`, `theme-switcher`, `toggle`, `toggle-group`, `verify-badge`
 - **Pages & App Screens** (components): `image-viewer`, `auth-forms`, `book-appointment`, `dashboard`, `product-details`, `profile-page`, `support-dashboard`
 - **More Sections** (website sections): `arc-process`, `error`, `not-found`, `hover-peek`, `top-destinations`

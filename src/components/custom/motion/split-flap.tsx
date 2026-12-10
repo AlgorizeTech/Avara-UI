@@ -1,7 +1,6 @@
 "use client";
 
 import React, {
-  useState,
   useEffect,
   useRef,
   useMemo,
@@ -10,330 +9,23 @@ import React, {
 } from "react";
 import { animate } from "motion/react";
 import { cn } from "@/lib/utils";
+import {
+  SPLIT_FLAP_CHARSET,
+  EDGE_THICKNESS,
+  type SplitFlapProps,
+  type ThemeConfig,
+  getSplitFlapTheme,
+  useIsDarkMode,
+  audioPlayer,
+  applyDynamicShadow,
+  padMessage,
+  clockText,
+  startClock,
+  resolveColor,
+} from "@/components/custom/ui/split-flap-shared";
 
-// ============================================================================
-// CONSTANTS & TYPES
-// ============================================================================
-export const SPLIT_FLAP_CHARSET = " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,:!?-";
-const EDGE_THICKNESS = 3;
-
-export interface SplitFlapProps {
-  /** Text to display or pipe-separated messages (e.g. "DESIGN | SPLIT-FLAP | FUTURE UI") */
-  text?: string;
-  /** Array of messages to cycle through */
-  messages?: string[];
-  /** Visual theme preset: "ivory" | "minimalist" | "dark" | "light" (default: "ivory") */
-  theme?: "ivory" | "minimalist" | "dark" | "light";
-  /** Also alias variant for backward compatibility */
-  variant?: "ivory" | "minimalist" | "dark" | "light";
-  /** Font size in pixels (default: 38) */
-  fontSize?: number;
-  /** Size preset: "sm" | "md" | "lg" (convenience shortcut for fontSize) */
-  size?: "sm" | "md" | "lg";
-  /** Number of character columns. If omitted, automatically fits the longest message */
-  columns?: number;
-  /** Flip speed in milliseconds per unit (default: 60) */
-  speed?: number;
-  /** Stagger delay in milliseconds across columns (default: 80) */
-  stagger?: number;
-  /** Also alias staggerDelay */
-  staggerDelay?: number;
-  /** Dwell time in milliseconds each message stays stationary (default: 3000) */
-  dwell?: number;
-  /** Also alias interval for dwell time */
-  interval?: number;
-  /** Text color (default: "#ff7657" or theme accent) */
-  accentColor?: string;
-  /** Active theme color bridged from theme picker or custom hex */
-  color?: string;
-  /** Whether to play realistic mechanical click sound (default: false) */
-  sound?: boolean;
-  /** Whether to auto-cycle through messages (default: true) */
-  autoPlay?: boolean;
-  /** Custom class names */
-  className?: string;
-}
-
-interface ThemeConfig {
-  plate: string;
-  plateBorder: string;
-  topFlap: string;
-  bottomFlap: string;
-  divider: string;
-  dividerGlow: string;
-  lightDarkness: number;
-  edgeColor: string;
-  edgeHighlight: string;
-  fontFamily: string;
-  defaultAccent: string;
-}
-
-const SPLIT_FLAP_THEMES: Record<
-  string,
-  { light: ThemeConfig; dark: ThemeConfig }
-> = {
-  // 1. IVORY (Retro Solari departure board)
-  ivory: {
-    light: {
-      plate:
-        "linear-gradient(180deg, #f8f7f4 0%, #f2efe9 48%, #eae5dc 50%, #ede9df 52%, #f4f1ea 100%)",
-      plateBorder: "1px solid #ded8cc",
-      topFlap: "linear-gradient(180deg, #f8f7f4 0%, #ede8de 100%)",
-      bottomFlap: "linear-gradient(180deg, #e5dfd4 0%, #f4f1ea 100%)",
-      divider: "rgba(180, 170, 155, 0.45)",
-      dividerGlow: "0 1px 0 rgba(255,255,255,0.8)",
-      lightDarkness: 0.22,
-      edgeColor: "#d5cec2",
-      edgeHighlight: "#ffffff",
-      fontFamily: "'Courier New', 'Consolas', 'Monaco', monospace",
-      defaultAccent: "#ea583a",
-    },
-    dark: {
-      plate:
-        "linear-gradient(180deg, #23201d 0%, #181614 48%, #100f0e 50%, #181614 52%, #1f1d1a 100%)",
-      plateBorder: "1px solid rgba(255,255,255,0.1)",
-      topFlap: "linear-gradient(180deg, #262320 0%, #1a1816 100%)",
-      bottomFlap: "linear-gradient(180deg, #131211 0%, #1e1c19 100%)",
-      divider: "rgba(0,0,0,0.85)",
-      dividerGlow: "0 1px 0 rgba(255,255,255,0.06)",
-      lightDarkness: 0.35,
-      edgeColor: "#0a0a0a",
-      edgeHighlight: "#36322e",
-      fontFamily: "'Courier New', 'Consolas', 'Monaco', monospace",
-      defaultAccent: "#ea583a",
-    },
-  },
-
-  // 2. MINIMALIST (Clean frosted / slate glass cards)
-  minimalist: {
-    light: {
-      plate:
-        "linear-gradient(180deg, #ffffff 0%, #f4f4f5 48%, #e4e4e7 50%, #f4f4f5 52%, #ffffff 100%)",
-      plateBorder: "1px solid rgba(228,228,231,0.9)",
-      topFlap: "linear-gradient(180deg, #ffffff 0%, #f4f4f5 100%)",
-      bottomFlap: "linear-gradient(180deg, #f4f4f5 0%, #ffffff 100%)",
-      divider: "rgba(0,0,0,0.12)",
-      dividerGlow: "0 1px 0 rgba(255,255,255,0.8)",
-      lightDarkness: 0.2,
-      edgeColor: "#e4e4e7",
-      edgeHighlight: "#ffffff",
-      fontFamily: "'Courier New', 'Consolas', 'Monaco', monospace",
-      defaultAccent: "#27272a",
-    },
-    dark: {
-      plate:
-        "linear-gradient(180deg, #222227 0%, #161619 48%, #0e0e10 50%, #161619 52%, #1e1e22 100%)",
-      plateBorder: "1px solid rgba(255,255,255,0.12)",
-      topFlap: "linear-gradient(180deg, #25252b 0%, #18181c 100%)",
-      bottomFlap: "linear-gradient(180deg, #111114 0%, #1d1d21 100%)",
-      divider: "rgba(0,0,0,0.8)",
-      dividerGlow: "0 1px 0 rgba(255,255,255,0.06)",
-      lightDarkness: 0.32,
-      edgeColor: "#09090b",
-      edgeHighlight: "#32323a",
-      fontFamily: "'Courier New', 'Consolas', 'Monaco', monospace",
-      defaultAccent: "#f4f4f5",
-    },
-  },
-
-  // 3. DARK (Departure board dark)
-  dark: {
-    light: {
-      plate:
-        "linear-gradient(180deg, #2a2a2a 0%, #1a1a1a 48%, #111 50%, #1a1a1a 52%, #222 100%)",
-      plateBorder: "1px solid rgba(255,255,255,0.08)",
-      topFlap: "linear-gradient(180deg, #2a2a2a 0%, #1e1e1e 100%)",
-      bottomFlap: "linear-gradient(180deg, #1a1a1a 0%, #222 100%)",
-      divider: "rgba(0,0,0,0.7)",
-      dividerGlow: "0 1px 0 rgba(255,255,255,0.04)",
-      lightDarkness: 0.35,
-      edgeColor: "#0a0a0a",
-      edgeHighlight: "#333333",
-      fontFamily: "'Courier New', 'Consolas', 'Monaco', monospace",
-      defaultAccent: "#ff7657",
-    },
-    dark: {
-      plate:
-        "linear-gradient(180deg, #2a2a2a 0%, #1a1a1a 48%, #111 50%, #1a1a1a 52%, #222 100%)",
-      plateBorder: "1px solid rgba(255,255,255,0.08)",
-      topFlap: "linear-gradient(180deg, #2a2a2a 0%, #1e1e1e 100%)",
-      bottomFlap: "linear-gradient(180deg, #1a1a1a 0%, #222 100%)",
-      divider: "rgba(0,0,0,0.7)",
-      dividerGlow: "0 1px 0 rgba(255,255,255,0.04)",
-      lightDarkness: 0.35,
-      edgeColor: "#0a0a0a",
-      edgeHighlight: "#333333",
-      fontFamily: "'Courier New', 'Consolas', 'Monaco', monospace",
-      defaultAccent: "#ff7657",
-    },
-  },
-
-  // 4. LIGHT (Departure board light)
-  light: {
-    light: {
-      plate:
-        "linear-gradient(180deg, #f5f5f5 0%, #e8e8e8 48%, #ddd 50%, #e8e8e8 52%, #f0f0f0 100%)",
-      plateBorder: "1px solid rgba(0,0,0,0.1)",
-      topFlap: "linear-gradient(180deg, #f5f5f5 0%, #eee 100%)",
-      bottomFlap: "linear-gradient(180deg, #e8e8e8 0%, #f0f0f0 100%)",
-      divider: "rgba(0,0,0,0.15)",
-      dividerGlow: "0 1px 0 rgba(255,255,255,0.6)",
-      lightDarkness: 0.2,
-      edgeColor: "#bbb",
-      edgeHighlight: "#ddd",
-      fontFamily: "'Courier New', 'Consolas', 'Monaco', monospace",
-      defaultAccent: "#ff7657",
-    },
-    dark: {
-      plate:
-        "linear-gradient(180deg, #f5f5f5 0%, #e8e8e8 48%, #ddd 50%, #e8e8e8 52%, #f0f0f0 100%)",
-      plateBorder: "1px solid rgba(0,0,0,0.1)",
-      topFlap: "linear-gradient(180deg, #f5f5f5 0%, #eee 100%)",
-      bottomFlap: "linear-gradient(180deg, #e8e8e8 0%, #f0f0f0 100%)",
-      divider: "rgba(0,0,0,0.15)",
-      dividerGlow: "0 1px 0 rgba(255,255,255,0.6)",
-      lightDarkness: 0.2,
-      edgeColor: "#bbb",
-      edgeHighlight: "#ddd",
-      fontFamily: "'Courier New', 'Consolas', 'Monaco', monospace",
-      defaultAccent: "#ff7657",
-    },
-  },
-};
-
-function getSplitFlapTheme(
-  themeKey: string = "ivory",
-  isDark: boolean = false
-): ThemeConfig {
-  const preset =
-    SPLIT_FLAP_THEMES[themeKey] || SPLIT_FLAP_THEMES.ivory;
-  return isDark ? preset.dark : preset.light;
-}
-
-/** Hook to automatically detect system / document dark mode */
-function useIsDarkMode(): boolean {
-  const [isDark, setIsDark] = useState<boolean>(false);
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-
-    const check = () => {
-      const hasDarkClass = document.documentElement.classList.contains("dark");
-      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-      setIsDark(
-        hasDarkClass ||
-          (prefersDark && !document.documentElement.classList.contains("light"))
-      );
-    };
-
-    check();
-
-    const observer = new MutationObserver(check);
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["class"],
-    });
-
-    const mql = window.matchMedia("(prefers-color-scheme: dark)");
-    mql.addEventListener("change", check);
-
-    return () => {
-      observer.disconnect();
-      mql.removeEventListener("change", check);
-    };
-  }, []);
-
-  return isDark;
-}
-
-// ============================================================================
-// AUDIO GENERATOR
-// ============================================================================
-class SplitFlapAudio {
-  private ctx: AudioContext | null = null;
-
-  private init() {
-    if (!this.ctx && typeof window !== "undefined") {
-      const AudioCtx =
-        window.AudioContext ||
-        (window as unknown as { webkitAudioContext: typeof AudioContext })
-          .webkitAudioContext;
-      if (AudioCtx) {
-        this.ctx = new AudioCtx();
-      }
-    }
-    if (this.ctx && this.ctx.state === "suspended") {
-      this.ctx.resume().catch(() => {});
-    }
-  }
-
-  playClick(pitchVariance = 1) {
-    try {
-      this.init();
-      if (!this.ctx) return;
-
-      const now = this.ctx.currentTime;
-      const osc = this.ctx.createOscillator();
-      const gain = this.ctx.createGain();
-      const filter = this.ctx.createBiquadFilter();
-
-      osc.type = "triangle";
-      osc.frequency.setValueAtTime(320 * pitchVariance, now);
-      osc.frequency.exponentialRampToValueAtTime(35, now + 0.04);
-
-      filter.type = "lowpass";
-      filter.frequency.setValueAtTime(1400, now);
-      filter.frequency.exponentialRampToValueAtTime(100, now + 0.04);
-
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.linearRampToValueAtTime(0.12, now + 0.004);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.04);
-
-      osc.connect(filter);
-      filter.connect(gain);
-      gain.connect(this.ctx.destination);
-
-      osc.start(now);
-      osc.stop(now + 0.04);
-    } catch {
-      // The click is a nicety: a blocked or unsupported AudioContext just stays silent.
-    }
-  }
-}
-
-const audioPlayer = new SplitFlapAudio();
-
-// Dynamic shadow calculation
-function applyDynamicShadow(
-  shadowEl: HTMLDivElement | null,
-  progress: number,
-  lightDarkness: number
-) {
-  const sin = Math.sin(progress * Math.PI);
-  if (shadowEl) {
-    shadowEl.style.opacity = `${sin * lightDarkness}`;
-  }
-}
-
-// Center/Pad message helper
-function padMessage(msg: string, targetLen: number): string {
-  if (msg.length >= targetLen) return msg.slice(0, targetLen);
-  const leftPad = Math.floor((targetLen - msg.length) / 2);
-  return msg.padStart(msg.length + leftPad, " ").padEnd(targetLen, " ");
-}
-
-// Theme & Color resolution helpers
-const SPLIT_FLAP_COLOR_PRESETS: Record<string, string> = {
-  lavender: "#9b8afb",
-  indigo: "#6366f1",
-  rose: "#f43f5e",
-  emerald: "#10b981",
-};
-
-function resolveColor(color?: string): string | null {
-  if (!color || color === "default" || color === "primary") return null;
-  return SPLIT_FLAP_COLOR_PRESETS[color] ?? color;
-}
+export { SPLIT_FLAP_CHARSET };
+export type { SplitFlapProps };
 
 // ============================================================================
 // FLAP UNIT COMPONENT (FutureUI Architecture)
@@ -623,9 +315,10 @@ const FlapUnit = forwardRef<FlapUnitHandle, FlapUnitProps>(
           style={{
             position: "absolute",
             inset: 0,
-            borderRadius: 5,
+            borderRadius: d.radius,
             background: d.plate,
             border: d.plateBorder,
+            boxShadow: d.plateShadow,
           }}
         />
 
@@ -639,7 +332,7 @@ const FlapUnit = forwardRef<FlapUnitHandle, FlapUnitProps>(
             width: "100%",
             height: halfHeight,
             overflow: "hidden",
-            borderRadius: "5px 5px 0 0",
+            borderRadius: `${d.radius}px ${d.radius}px 0 0`,
             zIndex: 1,
           }}
         >
@@ -657,7 +350,7 @@ const FlapUnit = forwardRef<FlapUnitHandle, FlapUnitProps>(
             width: "100%",
             height: halfHeight,
             overflow: "hidden",
-            borderRadius: "0 0 5px 5px",
+            borderRadius: `0 0 ${d.radius}px ${d.radius}px`,
             zIndex: 1,
           }}
         >
@@ -675,7 +368,7 @@ const FlapUnit = forwardRef<FlapUnitHandle, FlapUnitProps>(
             left: 0,
             width: "100%",
             height: halfHeight,
-            borderRadius: "5px 5px 0 0",
+            borderRadius: `${d.radius}px ${d.radius}px 0 0`,
             transformOrigin: "bottom center",
             transformStyle: "preserve-3d",
             willChange: "transform",
@@ -688,7 +381,7 @@ const FlapUnit = forwardRef<FlapUnitHandle, FlapUnitProps>(
               position: "absolute",
               inset: 0,
               overflow: "hidden",
-              borderRadius: "5px 5px 0 0",
+              borderRadius: `${d.radius}px ${d.radius}px 0 0`,
               background: d.topFlap,
               backfaceVisibility: "hidden",
             }}
@@ -703,7 +396,7 @@ const FlapUnit = forwardRef<FlapUnitHandle, FlapUnitProps>(
             style={{
               position: "absolute",
               inset: 0,
-              borderRadius: "5px 5px 0 0",
+              borderRadius: `${d.radius}px ${d.radius}px 0 0`,
               background: "#000",
               opacity: 0,
               pointerEvents: "none",
@@ -735,7 +428,7 @@ const FlapUnit = forwardRef<FlapUnitHandle, FlapUnitProps>(
             left: 0,
             width: "100%",
             height: halfHeight,
-            borderRadius: "0 0 5px 5px",
+            borderRadius: `0 0 ${d.radius}px ${d.radius}px`,
             transformOrigin: "top center",
             transformStyle: "preserve-3d",
             willChange: "transform",
@@ -748,7 +441,7 @@ const FlapUnit = forwardRef<FlapUnitHandle, FlapUnitProps>(
               position: "absolute",
               inset: 0,
               overflow: "hidden",
-              borderRadius: "0 0 5px 5px",
+              borderRadius: `0 0 ${d.radius}px ${d.radius}px`,
               background: d.bottomFlap,
               backfaceVisibility: "hidden",
             }}
@@ -763,7 +456,7 @@ const FlapUnit = forwardRef<FlapUnitHandle, FlapUnitProps>(
             style={{
               position: "absolute",
               inset: 0,
-              borderRadius: "0 0 5px 5px",
+              borderRadius: `0 0 ${d.radius}px ${d.radius}px`,
               background: "#000",
               opacity: 0,
               pointerEvents: "none",
@@ -811,6 +504,7 @@ FlapUnit.displayName = "FlapUnit";
 export const SplitFlap: React.FC<SplitFlapProps> = ({
   text = "SPLIT-FLAP | MECHANICAL 3D | TIMELESS CRAFT",
   messages,
+  clock = false,
   theme,
   variant,
   fontSize,
@@ -829,7 +523,7 @@ export const SplitFlap: React.FC<SplitFlapProps> = ({
 }) => {
   // Determine effective theme with automatic dark mode support
   const isDarkMode = useIsDarkMode();
-  const selectedThemeKey = theme || variant || "ivory";
+  const selectedThemeKey = theme || variant || "soft";
   const activeTheme = getSplitFlapTheme(selectedThemeKey, isDarkMode);
 
   // Font size calculation from preset or explicit prop
@@ -847,13 +541,13 @@ export const SplitFlap: React.FC<SplitFlapProps> = ({
   }, [fontSize, size]);
 
   const rawColor = color || accentColor;
-  const resolvedAccent = resolveColor(rawColor);
-  const effectiveAccent = resolvedAccent || activeTheme.defaultAccent;
+  const effectiveAccent = resolveColor(rawColor, activeTheme.liftPrimary);
   const effectiveStagger = stagger ?? staggerDelay ?? 80;
   const effectiveDwell = dwell ?? interval ?? 3000;
 
   // Normalize message list
   const messageList: string[] = useMemo(() => {
+    if (clock) return ["00:00:00"];
     if (messages && messages.length > 0) {
       return messages.map((m) => m.trim().toUpperCase()).filter(Boolean);
     }
@@ -864,16 +558,12 @@ export const SplitFlap: React.FC<SplitFlapProps> = ({
         .filter(Boolean);
     }
     return ["SPLIT-FLAP", "RETRO MECHANICAL", "SOLARI BOARD"];
-  }, [messages, text]);
+  }, [clock, messages, text]);
 
   // Compute number of columns needed
   const totalColumns = useMemo(() => {
     if (columns && columns > 0) return columns;
-    const maxLen = Math.max(
-      ...messageList.map((m) => m.trimEnd().length),
-      10
-    );
-    return maxLen;
+    return Math.max(...messageList.map((m) => m.trimEnd().length), 1);
   }, [columns, messageList]);
 
   const containerRef = useRef<HTMLDivElement>(null);
@@ -903,13 +593,22 @@ export const SplitFlap: React.FC<SplitFlapProps> = ({
     if (typeof window === "undefined") return;
 
     // Initialize units with first message
-    const initialMessage = getPaddedMessage(0);
-    announce(messageList[0]);
+    const shownNow = clockText();
+    const initialMessage = clock ? shownNow : getPaddedMessage(0);
+    if (!clock) announce(messageList[0]);
     for (let col = 0; col < unitsRef.current.length; col++) {
       const unit = unitsRef.current[col];
       if (!unit) continue;
       const ch = initialMessage[col] ?? " ";
       unit.set(ch);
+    }
+
+    if (clock) {
+      return startClock(
+        () => unitsRef.current,
+        () => speedRef.current,
+        shownNow
+      );
     }
 
     if (!autoPlay || messageList.length <= 1) return;
@@ -925,10 +624,6 @@ export const SplitFlap: React.FC<SplitFlapProps> = ({
       );
     };
 
-    // Check if 2nd variant: random / scattered flip order ("elomelo kore flip")
-    const isRandomStagger =
-      selectedThemeKey === "minimalist" || selectedThemeKey === "dark";
-
     const runWaveTransition = () => {
       const currentSpeed = speedRef.current;
       const currentStagger = staggerRef.current;
@@ -938,11 +633,9 @@ export const SplitFlap: React.FC<SplitFlapProps> = ({
       const flapDuration = Math.max(currentSpeed / 1000, 0.08) * 2;
       const stepDuration = totalSpan + flapDuration + 0.15;
 
-      // Generate delays: either scattered/random ("elomelo") or sequential cascade
+      // Delays: a left-to-right cascade
       const delays: number[] = unitsRef.current.map((_, i) =>
-        isRandomStagger
-          ? Math.random() * totalSpan
-          : (i / Math.max(1, unitsRef.current.length - 1)) * totalSpan
+        (i / Math.max(1, unitsRef.current.length - 1)) * totalSpan
       );
 
       // 1. Shutter Close: Flaps close toward center slit
@@ -959,12 +652,8 @@ export const SplitFlap: React.FC<SplitFlapProps> = ({
           (currentIndexRef.current + 1) % messageList.length;
         const nextMessage = getPaddedMessage(currentIndexRef.current);
         announce(messageList[currentIndexRef.current]);
-
-        // Regenerate random delays for open phase if random mode
         const openDelays: number[] = unitsRef.current.map((_, i) =>
-          isRandomStagger
-            ? Math.random() * totalSpan
-            : (i / Math.max(1, unitsRef.current.length - 1)) * totalSpan
+          (i / Math.max(1, unitsRef.current.length - 1)) * totalSpan
         );
 
         for (let i = 0; i < unitsRef.current.length; i++) {
@@ -989,7 +678,7 @@ export const SplitFlap: React.FC<SplitFlapProps> = ({
         unit?.kill();
       }
     };
-  }, [messageList, totalColumns, autoPlay, effectiveDwell, selectedThemeKey]);
+  }, [clock, messageList, totalColumns, autoPlay, effectiveDwell, selectedThemeKey]);
 
   return (
     <div
@@ -1016,8 +705,8 @@ export const SplitFlap: React.FC<SplitFlapProps> = ({
           maxWidth: "100%",
         }}
         role="status"
-        aria-label={`Split-flap display: ${messageList[0]}`}
-        aria-live="polite"
+        aria-label={clock ? "Split-flap clock" : `Split-flap display: ${messageList[0]}`}
+        aria-live={clock ? "off" : "polite"}
       >
         {Array.from({ length: totalColumns }, (_, colIdx) => (
           <FlapUnit
