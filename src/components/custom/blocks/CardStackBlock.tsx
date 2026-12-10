@@ -563,7 +563,7 @@ function StackCardItem({
         // The fan's front card is as big as a stack card (420px in a full-width fan) and
         // the side cards sit inside the fan's width, so none is ever cut off at rest.
         isFan ? "inset-y-0 left-[20%] w-[60%]" : "inset-x-0 bottom-0 top-0",
-        "p-6",
+        isFan ? "p-4 sm:p-6" : "p-6",
         CARD_SURFACE,
         isDraggable
           ? "cursor-grab active:cursor-grabbing touch-none select-none"
@@ -585,7 +585,7 @@ function StackCardItem({
               {item.icon && (
                 <div
                   data-reveal
-                  className="pointer-events-none flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-2xl"
+                  className="pointer-events-none flex size-6 shrink-0 sm:size-12 items-center justify-center overflow-hidden rounded-2xl"
                 >
                   {typeof item.icon === "string" ? (
                     <img src={item.icon} alt={item.title} className="size-full object-cover" />
@@ -596,7 +596,7 @@ function StackCardItem({
               )}
               <h3
                 data-reveal
-                className="pointer-events-none truncate text-lg font-semibold tracking-tight text-foreground"
+                className="pointer-events-none truncate text-sm font-semibold sm:text-lg tracking-tight text-foreground"
               >
                 {item.title}
               </h3>
@@ -614,7 +614,7 @@ function StackCardItem({
                     e.preventDefault();
                   }
                 }}
-                className={cn(ROUND_BUTTON, "relative z-20 size-9")}
+                className={cn(ROUND_BUTTON, "relative z-20 size-8 sm:size-9")}
               >
                 <ArrowUpRightIcon className="size-4" />
               </a>
@@ -635,12 +635,12 @@ function StackCardItem({
           {(item.category || item.date || item.meta) && (
             <div data-reveal className="pointer-events-none mt-4 flex items-center gap-2.5">
               {item.category && (
-                <span className="rounded-full bg-[#F7F7F6] px-2.5 py-1 text-xs font-medium text-foreground/80 dark:bg-background/50">
+                <span className="rounded-full bg-[#F7F7F6] px-2 py-0.5 text-[10px] font-medium sm:px-2.5 sm:py-1 sm:text-xs text-foreground/80 dark:bg-background/50">
                   {item.category}
                 </span>
               )}
               {(item.date || item.meta) && (
-                <span className="text-xs text-muted-foreground">{item.date ?? item.meta}</span>
+                <span className="text-[10px] text-muted-foreground sm:text-xs">{item.date ?? item.meta}</span>
               )}
             </div>
           )}
@@ -1073,8 +1073,8 @@ export const CardStack = React.forwardRef<HTMLDivElement, CardStackProps>(
         )}
 
         {/* Stack container with generous padding so stacked cards and shadows never clip */}
-        <div style={EDGE_MASK} className="relative w-full overflow-hidden px-10 pb-16 pt-7">
-          <div className="relative h-[210px] w-full">
+        <div style={EDGE_MASK} className={cn("relative w-full overflow-hidden pb-16 pt-7", isFan ? "px-6 sm:px-10" : "px-10")}>
+          <div className={cn("relative w-full", isFan ? "h-[176px] sm:h-[210px]" : "h-[210px]")}>
             {isCompleted && <DonePanel onReplay={handleReplay} />}
             <CardDeck
               visible={visibleItems}

@@ -40,6 +40,7 @@ import {
   Iphone17ProMaxMockup,
   Iphone18ProMaxMockup,
   Iphone5Mockup,
+  MockupFit,
 } from "@/components/custom/blocks/MobileMockupBlock";
 import { MockupPicker } from "@/components/custom/ui/mockup-picker";
 import { WalletScreen } from "@/components/custom/ui/mockup-screens";
@@ -81,11 +82,13 @@ export default function IphoneGallery() {
         options={MODELS.map((m) => ({ value: m.id, label: m.name, note: m.note }))}
       />
       <div className="mx-auto w-full max-w-xl p-4 pt-24 sm:p-6 sm:pt-24 md:p-8 md:pt-24">
-        <div className="flex justify-center min-h-[740px]">
-          <div ref={deviceRef}>
-            <model.Device>
-              <model.Screen />
-            </model.Device>
+        <div className="flex justify-center sm:min-h-[740px]">
+          <div ref={deviceRef} className="w-full">
+            <MockupFit>
+              <model.Device>
+                <model.Screen />
+              </model.Device>
+            </MockupFit>
           </div>
         </div>
       </div>
@@ -107,6 +110,7 @@ import {
   GooglePixel8Mockup,
   SamsungS24UltraMockup,
   SamsungS26UltraMockup,
+  MockupFit,
 } from "@/components/custom/blocks/MobileMockupBlock";
 import { MockupPicker } from "@/components/custom/ui/mockup-picker";
 import { HealthScreen } from "@/components/custom/ui/mockup-screens";
@@ -146,11 +150,13 @@ export default function AndroidGallery() {
         options={MODELS.map((m) => ({ value: m.id, label: m.name, note: m.note }))}
       />
       <div className="mx-auto w-full max-w-xl p-4 pt-24 sm:p-6 sm:pt-24 md:p-8 md:pt-24">
-        <div className="flex justify-center min-h-[740px]">
-          <div ref={deviceRef}>
-            <model.Device>
-              <model.Screen />
-            </model.Device>
+        <div className="flex justify-center sm:min-h-[740px]">
+          <div ref={deviceRef} className="w-full">
+            <MockupFit>
+              <model.Device>
+                <model.Screen />
+              </model.Device>
+            </MockupFit>
           </div>
         </div>
       </div>
@@ -170,6 +176,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   AndroidTabletMockup,
   IpadProMockup,
+  MockupFit,
 } from "@/components/custom/blocks/MobileMockupBlock";
 import { MockupPicker } from "@/components/custom/ui/mockup-picker";
 import { DashboardScreen } from "@/components/custom/ui/mockup-screens";
@@ -207,11 +214,13 @@ export default function TabletGallery() {
         options={MODELS.map((m) => ({ value: m.id, label: m.name, note: m.note }))}
       />
       <div className="mx-auto w-full max-w-xl p-4 pt-24 sm:p-6 sm:pt-24 md:p-8 md:pt-24">
-        <div className="flex justify-center min-h-[660px]">
-          <div ref={deviceRef}>
-            <model.Device>
-              <model.Screen />
-            </model.Device>
+        <div className="flex justify-center sm:min-h-[660px]">
+          <div ref={deviceRef} className="w-full">
+            <MockupFit>
+              <model.Device>
+                <model.Screen />
+              </model.Device>
+            </MockupFit>
           </div>
         </div>
       </div>
@@ -224,7 +233,7 @@ export default function TabletGallery() {
 
 **What it is.** **Shadcn Mobile Mockups** is a suite of twelve CSS-only device frames (`Iphone16ProMockup`, `Iphone17ProMaxMockup`, `Iphone14ProMaxMockup`, `Iphone12ProMaxMockup`, `Iphone5Mockup`, `SamsungS24UltraMockup`, `GooglePixel8Mockup`, `GooglePixel10Mockup`, `Iphone18ProMaxMockup`, `SamsungS26UltraMockup`, `IpadProMockup` and `AndroidTabletMockup`) that render images, looping videos, or live React children, plus three ready-made screens.
 
-**How it is built.** Each frame is a `forwardRef` component built from styled `div` elements at a fixed pixel size, driven by one spec table (size, corner radius, rim, bezel, buttons, camera cut-out), so there are no bezel images. The screens use the animated icon set and blur in top to bottom. The body is lit by a soft shadow and a tonal step rather than a stroke, and the screen background is `bg-background`. The screens skip their motion under `prefers-reduced-motion`.
+**How it is built.** Each frame is a `forwardRef` component built from styled `div` elements at a fixed pixel size, driven by one spec table (size, corner radius, rim, bezel, buttons, camera cut-out), so there are no bezel images. The screens use the animated icon set and blur in top to bottom. `MockupFit` scales a frame down to the width it is given, so a tablet still fits a phone screen. The body is lit by a soft shadow and a tonal step rather than a stroke, and the screen background is `bg-background`. The screens skip their motion under `prefers-reduced-motion`.
 
 **When to use it.** Use it for mobile app landing pages, interactive UI demos, app store feature sections, and responsive preview cards.
 
@@ -257,7 +266,7 @@ export default function TabletGallery() {
 | `videoSrc` | `string` | Video URL that auto-plays inside the screen, muted, looping and inline, with no controls. Takes priority over `src` and `children`. |
 | `className` | `string` | Additional CSS classes for the outer wrapper, which has a fixed pixel width and height. Other `div` attributes are passed to it too. |
 
-The three screens take only an optional `className`.
+The three screens take only an optional `className`. `MockupFit` wraps one frame and takes `children`, `className` and any `div` attribute; it only scales down, never up.
 
 ## Works with other components
 
@@ -279,7 +288,7 @@ Only one is shown. The frame renders `videoSrc` first, then `src`, and uses `chi
 
 ## How do I change the size of a mobile mockup?
 
-Each frame has a fixed pixel size, from 280 by 580 for `Iphone5Mockup` to 340 by 712 for `Iphone17ProMaxMockup`. A `className` such as `w-[260px]` reaches the outer wrapper, but the bezel, buttons and camera cut-outs are also pixel-sized. To shrink the whole device, add a transform class such as `scale-75`.
+Each frame has a fixed pixel size, from 280 by 580 for `Iphone5Mockup` to 340 by 712 for `Iphone17ProMaxMockup`. A `className` such as `w-[260px]` reaches the outer wrapper, but the bezel, buttons and camera cut-outs are also pixel-sized. To fit a device to a narrow container, wrap it in `<MockupFit>`, which scales it down to the available width; to shrink it by a fixed amount, add a transform class such as `scale-75`.
 
 ## How do I add alt text to a screenshot in a mobile mockup?
 

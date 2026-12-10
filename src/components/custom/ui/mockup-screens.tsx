@@ -322,7 +322,7 @@ export function DashboardScreen({ className }: { className?: string }) {
   const rail = [HomeIcon, ChartLineIcon, MessageSquareIcon, CalendarIcon, SettingsIcon];
   return (
     <div ref={ref} className={cn("flex h-full w-full gap-3 bg-background p-3", className)}>
-      <div data-arrive className={cn("flex w-11 shrink-0 flex-col items-center gap-1 rounded-full py-2", WELL)}>
+      <div data-arrive className={cn("flex w-11 shrink-0 flex-col items-center gap-1 self-start rounded-full py-2", WELL)}>
         {rail.map((Icon, i) => (
           <span
             key={i}

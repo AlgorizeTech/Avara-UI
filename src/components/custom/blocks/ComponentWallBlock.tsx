@@ -16,7 +16,7 @@ import { AvatarStack, type StackAvatar } from "./AvatarStackBlock";
 import { CopyButton } from "./CopyButtonBlock";
 import { StarRating } from "./StarRatingBlock";
 import { ImageWall, type ImageWallProps, type WallItem } from "./ImageWallBlock";
-import { TextAnimation } from "./TextAnimationBlock";
+import { AnimatedTypographyBlock } from "./AnimatedTypographyBlock";
 
 // ==========================================
 // COMPONENT WALL
@@ -534,8 +534,9 @@ export const ComponentWall = forwardRef<HTMLElement, ComponentWallProps>(
         )}
 
         {heading ? (
-          <TextAnimation
+          <AnimatedTypographyBlock
             as="h1"
+            bare
             variant="blur-in-up"
             text={heading}
             renderWord={renderWord}

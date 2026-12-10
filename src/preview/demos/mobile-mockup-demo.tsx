@@ -14,6 +14,7 @@ import {
   IpadProMockup,
   SamsungS24UltraMockup,
   SamsungS26UltraMockup,
+  MockupFit,
 } from "@/components/custom/blocks/MobileMockupBlock";
 import { MockupPicker } from "@/components/custom/ui/mockup-picker";
 import {
@@ -24,7 +25,7 @@ import {
 
 const GROUPS = {
   iphone: {
-    stage: "min-h-[740px]",
+    stage: "sm:min-h-[740px]",
     models: [
       { id: "iphone-18-pro-max", name: "iPhone 18 Pro Max", note: "Slim Dynamic Island and Camera Control", Device: Iphone18ProMaxMockup, Screen: WalletScreen },
       { id: "iphone-17-pro-max", name: "iPhone 17 Pro Max", note: "Near-uniform bezel and a compact island", Device: Iphone17ProMaxMockup, Screen: WalletScreen },
@@ -35,7 +36,7 @@ const GROUPS = {
     ],
   },
   android: {
-    stage: "min-h-[740px]",
+    stage: "sm:min-h-[740px]",
     models: [
       { id: "galaxy-s26-ultra", name: "Galaxy S26 Ultra", note: "Slim bezel and a punch-hole camera", Device: SamsungS26UltraMockup, Screen: HealthScreen },
       { id: "galaxy-s24-ultra", name: "Galaxy S24 Ultra", note: "Squared-off corners", Device: SamsungS24UltraMockup, Screen: HealthScreen },
@@ -44,7 +45,7 @@ const GROUPS = {
     ],
   },
   tablet: {
-    stage: "min-h-[660px]",
+    stage: "sm:min-h-[660px]",
     models: [
       { id: "ipad-pro", name: "iPad Pro", note: "Even bezel and a top camera", Device: IpadProMockup, Screen: DashboardScreen },
       { id: "android-tablet", name: "Android tablet", note: "Rounded body and a punch-hole camera", Device: AndroidTabletMockup, Screen: DashboardScreen },
@@ -86,10 +87,12 @@ export default function MobileMockupDemo({
       />
       <div className="mx-auto w-full max-w-xl p-4 pt-24 sm:p-6 sm:pt-24 md:p-8 md:pt-24">
         <div className={`flex justify-center ${stage}`}>
-          <div ref={deviceRef}>
-            <model.Device>
-              <model.Screen />
-            </model.Device>
+          <div ref={deviceRef} className="w-full">
+            <MockupFit>
+              <model.Device>
+                <model.Screen />
+              </model.Device>
+            </MockupFit>
           </div>
         </div>
       </div>

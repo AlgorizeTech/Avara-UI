@@ -139,8 +139,18 @@ export default function ChatWithMinimap() {
   // to marks only — the bubbles already carry the text.
   const isWide = useIsWide();
 
+  // Scroll the chat box only: scrollIntoView would also scroll the page.
+  const scrollerRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    refs.current[activeId]?.scrollIntoView({ behavior: "smooth", block: "center" });
+    const box = scrollerRef.current;
+    const el = refs.current[activeId];
+    if (!box || !el) return;
+    const b = box.getBoundingClientRect();
+    const r = el.getBoundingClientRect();
+    box.scrollTo({
+      top: box.scrollTop + (r.top - b.top) - (b.height - r.height) / 2,
+      behavior: "smooth",
+    });
   }, [activeId]);
 
   return (
@@ -154,7 +164,7 @@ export default function ChatWithMinimap() {
         className="shrink-0"
       />
       {/* p-1.5 leaves room for the active bubble's ring inside the scroller */}
-      <div className="flex h-72 min-w-0 flex-1 flex-col gap-2 overflow-y-auto p-1.5">
+      <div ref={scrollerRef} className="flex h-72 min-w-0 flex-1 flex-col gap-2 overflow-y-auto p-1.5">
         {messages.map((m) => (
           <div
             key={m.id}
@@ -438,7 +448,7 @@ When the device reports `(hover: none)`, the rail starts expanded and stays that
 
 ## How do I scroll a chat to a message when I click its mark?
 
-Keep `activeId` in your own state and pass `setActiveId` as `onSelect`. The rail only reports the clicked `id` and never scrolls anything itself, so call `scrollIntoView` on that message's element in an effect when `activeId` changes, as the paired chat example does.
+Keep `activeId` in your own state and pass `setActiveId` as `onSelect`. The rail only reports the clicked `id` and never scrolls anything itself, so scroll your chat container to that message's element in an effect when `activeId` changes, as the paired chat example does. Scroll the container with `scrollTo`, not `scrollIntoView`, which would also scroll the page.
 
 ## How do I show only the marks on small screens?
 

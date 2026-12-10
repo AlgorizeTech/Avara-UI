@@ -1258,7 +1258,7 @@ export default function Notes() {
 
 ## Works with other components
 
-- Put [Vertical Tabs](https://avaraui.com/docs/reactjs/vertical-tabs) in a panel for open files, as the Inbox example does.
+- Put [Tabs](https://avaraui.com/docs/reactjs/tabs) in a panel for open files, as the Inbox example does.
 - Use [Scroll Area](https://avaraui.com/docs/reactjs/scroll-area) inside a panel that holds long content.
 - Pick [Drawer](https://avaraui.com/docs/reactjs/drawer) instead when a side panel should overlay the page, not share it.
 

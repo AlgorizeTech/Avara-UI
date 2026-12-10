@@ -1438,7 +1438,8 @@ function SnapshotFooter({
                 links={socialLinks}
                 size="sm"
                 variant="ghost"
-                className="justify-start min-[810px]:justify-center [&_a:hover]:bg-primary/10 [&_a:hover]:text-primary [&_a]:transition-all [&_a]:duration-200 hover:[&_a]:scale-110"
+                tone="mono"
+                className="justify-start min-[810px]:justify-center [&_a:hover]:text-primary [&_a]:transition-all [&_a]:duration-200 hover:[&_a]:scale-110"
               />
 
               <div className="flex items-center gap-5">
@@ -4224,7 +4225,7 @@ export function Footer({
           </div>
 
           <div className="pt-2">
-            <SocialLinks links={socialLinks} className="justify-center sm:justify-start [&_a:hover]:bg-primary/10 [&_a:hover]:text-primary [&_a:hover]:border-primary/30" />
+            <SocialLinks links={socialLinks} tone="mono" className="justify-center sm:justify-start [&_a:hover]:text-primary" />
           </div>
 
           <div className="w-full border-t border-border/60 pt-6 sm:pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground text-center sm:text-left">
@@ -4253,7 +4254,7 @@ export function Footer({
                 <BrandLogo logo={logo} brandName={brandName} />
                 <p className="text-xs sm:text-sm text-muted-foreground max-w-md">{tagline}</p>
               </div>
-              <SocialLinks links={socialLinks} className="justify-center sm:justify-start [&_a:hover]:bg-primary/10 [&_a:hover]:text-primary [&_a:hover]:border-primary/30" />
+              <SocialLinks links={socialLinks} tone="mono" className="justify-center sm:justify-start [&_a:hover]:text-primary" />
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-6 border-t border-border/80 text-xs sm:text-sm">
@@ -4313,7 +4314,7 @@ export function Footer({
 
             <div className="border-t border-primary/20 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground text-center sm:text-left">
               <span>{copyright}</span>
-              <SocialLinks links={socialLinks} className="justify-center sm:justify-start [&_a:hover]:bg-primary/10 [&_a:hover]:text-primary [&_a:hover]:border-primary/30" />
+              <SocialLinks links={socialLinks} tone="mono" className="justify-center sm:justify-start [&_a:hover]:text-primary" />
             </div>
           </div>
         </div>
@@ -4328,7 +4329,7 @@ export function Footer({
                 <BrandLogo logo={logo} brandName={brandName} />
                 <p className="text-xs sm:text-sm text-muted-foreground max-w-md">{tagline}</p>
               </div>
-              <SocialLinks links={socialLinks} className="justify-center sm:justify-start [&_a:hover]:bg-primary/10 [&_a:hover]:text-primary [&_a:hover]:border-primary/30" />
+              <SocialLinks links={socialLinks} tone="mono" className="justify-center sm:justify-start [&_a:hover]:text-primary" />
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-8 pt-6 border-t border-primary/20 text-xs sm:text-sm">

@@ -1,25 +1,28 @@
 "use client";
 
-import React, { useState, useRef, useEffect } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
-  Mic,
-  Phone,
-  MessageSquare,
-  Send,
-  Mail,
-  Code2,
-  Plug,
-  User,
-  Globe,
-  BarChart3,
-  BookOpen,
-  Database,
-  CreditCard,
-  MessageCircle,
-  Network,
-  Share2,
-} from "lucide-react";
+  BookOpenIcon as BookOpen,
+  ChartNoAxesColumnIcon as ChartNoAxesColumn,
+  CodeIcon as Code,
+  CreditCardIcon as CreditCard,
+  DatabaseIcon as Database,
+  GlobeIcon as Globe,
+  MailIcon as Mail,
+  MessageCircleIcon as MessageCircle,
+  MessageSquareIcon as MessageSquare,
+  MicIcon as Mic,
+  PhoneIcon as Phone,
+  SendIcon as Send,
+  Share2Icon as Share2,
+  UserIcon as User,
+  WaypointsIcon as Waypoints,
+  WebhookIcon as Webhook,
+  WorkflowIcon as Workflow,
+} from "@/components/custom/ui/animated-icons";
+import { GraphFace, GraphLink, GRAPH_KEYFRAMES, TRAY, WELL, WELL_DEEP, accentVars } from "@/components/custom/ui/graph-kit";
 import { GitHubIcon } from "./Icons";
+import { blurIn, usePrefersReducedMotion } from "@/lib/animate";
 import { cn } from "@/lib/utils";
 
 // --- Types ---
@@ -33,8 +36,11 @@ export interface SubApp {
   id: string;
   name: string;
   icon: React.ElementType;
+  /** Tint of the chip, for example `bg-teal-50 dark:bg-teal-950/80`. */
   bgColor: string;
+  /** Colour of the glyph, for example `text-teal-600 dark:text-teal-400`. */
   textColor: string;
+  /** @deprecated Chips are no longer outlined. Ignored. */
   borderColor?: string;
   customText?: string;
 }
@@ -45,73 +51,29 @@ export interface SubAgent {
   role: string;
   avatarUrl: string;
   status: "online" | "idle" | "offline" | string;
+  /** Left position of the card, in percent of the width. */
   percentX: number;
+  /** Where its connector lands, in the 1000-wide viewBox. Keep it equal to `percentX * 10`. */
   svgX: number;
   apps: SubApp[];
 }
 
-// --- Color Mapping Helper ---
-function getColorDetails(colorKey: string) {
-  switch (colorKey) {
-    case "rose":
-      return {
-        hex: "#f43f5e",
-        bgClass: "bg-rose-600 dark:bg-rose-500 text-white",
-        textClass: "text-rose-600 dark:text-rose-400",
-        ringClass: "ring-rose-500 border-rose-500",
-        borderClass: "border-rose-500",
-        strokeHex: "#f43f5e",
-      };
-    case "emerald":
-      return {
-        hex: "#10b981",
-        bgClass: "bg-emerald-600 dark:bg-emerald-500 text-white",
-        textClass: "text-emerald-600 dark:text-emerald-400",
-        ringClass: "ring-emerald-500 border-emerald-500",
-        borderClass: "border-emerald-500",
-        strokeHex: "#10b981",
-      };
-    case "zinc":
-      return {
-        hex: "#71717a",
-        bgClass: "bg-primary text-primary-foreground",
-        textClass: "text-foreground",
-        ringClass: "ring-zinc-500 border-zinc-500",
-        borderClass: "border-zinc-500",
-        strokeHex: "#71717a",
-      };
-    case "indigo":
-      return {
-        hex: "#6366f1",
-        bgClass: "bg-indigo-600 dark:bg-indigo-500 text-white",
-        textClass: "text-indigo-600 dark:text-indigo-400",
-        ringClass: "ring-indigo-500 border-indigo-500",
-        borderClass: "border-indigo-500",
-        strokeHex: "#6366f1",
-      };
-    case "primary":
-    case "default":
-    default:
-      if (colorKey.startsWith("#")) {
-        return {
-          hex: colorKey,
-          bgClass: "bg-primary text-primary-foreground",
-          textClass: "text-primary",
-          ringClass: "ring-primary/30 border-primary/30",
-          borderClass: "border-primary/30",
-          strokeHex: colorKey,
-        };
-      }
-      return {
-        hex: "currentColor",
-        bgClass: "bg-primary text-primary-foreground",
-        textClass: "text-primary",
-        ringClass: "ring-primary/30 border-primary/30",
-        borderClass: "border-primary/30",
-        strokeHex: "var(--primary, #3b82f6)",
-      };
-  }
+export interface UserGraphProps extends React.HTMLAttributes<HTMLDivElement> {
+  color?: string;
+  orbitTools?: OrbitTool[];
+  subAgents?: SubAgent[];
+  orchestrator?: { name: string; role: string; avatarUrl: string };
+  defaultSelectedTool?: string;
+  defaultSelectedAgentId?: string;
+  autoPlay?: boolean;
+  autoPlayInterval?: number;
 }
+
+// --- Surfaces ---
+const RAISED = "shadow-[0_24px_48px_-24px_rgb(0_0_0/0.28)]";
+const SURFACE = "shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]";
+const SOFT_EASE = "ease-[cubic-bezier(0.22,1,0.36,1)]";
+const COMPACT_BELOW = 640;
 
 // --- Data Configuration ---
 const DEFAULT_ORBIT_TOOLS: OrbitTool[] = [
@@ -119,10 +81,10 @@ const DEFAULT_ORBIT_TOOLS: OrbitTool[] = [
   { id: "whatsapp", name: "WhatsApp", icon: MessageCircle },
   { id: "telegram", name: "Telegram", icon: Send },
   { id: "email", name: "Email", icon: Mail },
-  { id: "code", name: "Code", icon: Code2 },
-  { id: "workflow", name: "Workflow", icon: Network },
-  { id: "mcp", name: "MCP", icon: Plug },
-  { id: "tree", name: "Tree", icon: Share2 },
+  { id: "code", name: "Code", icon: Code },
+  { id: "workflow", name: "Workflow", icon: Workflow },
+  { id: "mcp", name: "MCP", icon: Webhook },
+  { id: "tree", name: "Tree", icon: Waypoints },
   { id: "chat", name: "Chat", icon: MessageSquare },
   { id: "voice", name: "Voice", icon: Mic },
   { id: "phone", name: "Phone", icon: Phone },
@@ -139,9 +101,9 @@ const DEFAULT_SUB_AGENTS: SubAgent[] = [
     percentX: 10,
     svgX: 100,
     apps: [
-      { id: "hubspot", name: "HubSpot", icon: Globe, bgColor: "bg-teal-50 dark:bg-teal-950/80", textColor: "text-teal-600 dark:text-teal-400", borderColor: "border-teal-300 dark:border-teal-700" },
-      { id: "salesforce", name: "Salesforce", icon: Globe, bgColor: "bg-sky-50 dark:bg-sky-950/80", textColor: "text-sky-600 dark:text-sky-400", borderColor: "border-sky-300 dark:border-sky-700" },
-      { id: "stripe", name: "Stripe", icon: CreditCard, bgColor: "bg-amber-50 dark:bg-amber-950/80", textColor: "text-amber-600 dark:text-amber-400", borderColor: "border-amber-300 dark:border-amber-700", customText: "S" },
+      { id: "hubspot", name: "HubSpot", icon: Globe, bgColor: "bg-teal-50 dark:bg-teal-950/80", textColor: "text-teal-600 dark:text-teal-400" },
+      { id: "salesforce", name: "Salesforce", icon: Globe, bgColor: "bg-sky-50 dark:bg-sky-950/80", textColor: "text-sky-600 dark:text-sky-400" },
+      { id: "stripe", name: "Stripe", icon: CreditCard, bgColor: "bg-amber-50 dark:bg-amber-950/80", textColor: "text-amber-600 dark:text-amber-400", customText: "S" },
     ],
   },
   {
@@ -154,9 +116,9 @@ const DEFAULT_SUB_AGENTS: SubAgent[] = [
     percentX: 30,
     svgX: 300,
     apps: [
-      { id: "web", name: "Website", icon: Globe, bgColor: "bg-muted", textColor: "text-foreground", borderColor: "border-border" },
-      { id: "analytics", name: "Analytics", icon: BarChart3, bgColor: "bg-blue-50 dark:bg-blue-950/80", textColor: "text-blue-600 dark:text-blue-400", borderColor: "border-blue-300 dark:border-blue-700" },
-      { id: "mailchimp", name: "Mailchimp", icon: Send, bgColor: "bg-purple-50 dark:bg-purple-950/80", textColor: "text-purple-600 dark:text-purple-400", borderColor: "border-purple-300 dark:border-purple-700" },
+      { id: "web", name: "Website", icon: Globe, bgColor: "bg-muted", textColor: "text-foreground" },
+      { id: "analytics", name: "Analytics", icon: ChartNoAxesColumn, bgColor: "bg-blue-50 dark:bg-blue-950/80", textColor: "text-blue-600 dark:text-blue-400" },
+      { id: "mailchimp", name: "Mailchimp", icon: Send, bgColor: "bg-purple-50 dark:bg-purple-950/80", textColor: "text-purple-600 dark:text-purple-400" },
     ],
   },
   {
@@ -169,9 +131,9 @@ const DEFAULT_SUB_AGENTS: SubAgent[] = [
     percentX: 50,
     svgX: 500,
     apps: [
-      { id: "notion", name: "Notion", icon: BookOpen, bgColor: "bg-muted", textColor: "text-foreground", borderColor: "border-border" },
-      { id: "zendesk", name: "Zendesk", icon: Database, bgColor: "bg-rose-50 dark:bg-rose-950/80", textColor: "text-rose-600 dark:text-rose-400", borderColor: "border-rose-300 dark:border-rose-700", customText: "Z" },
-      { id: "intercom", name: "Intercom", icon: MessageSquare, bgColor: "bg-pink-50 dark:bg-pink-950/80", textColor: "text-pink-600 dark:text-pink-400", borderColor: "border-pink-300 dark:border-pink-700" },
+      { id: "notion", name: "Notion", icon: BookOpen, bgColor: "bg-muted", textColor: "text-foreground" },
+      { id: "zendesk", name: "Zendesk", icon: Database, bgColor: "bg-rose-50 dark:bg-rose-950/80", textColor: "text-rose-600 dark:text-rose-400", customText: "Z" },
+      { id: "intercom", name: "Intercom", icon: MessageSquare, bgColor: "bg-pink-50 dark:bg-pink-950/80", textColor: "text-pink-600 dark:text-pink-400" },
     ],
   },
   {
@@ -184,9 +146,9 @@ const DEFAULT_SUB_AGENTS: SubAgent[] = [
     percentX: 70,
     svgX: 700,
     apps: [
-      { id: "quickbooks", name: "Books", icon: CreditCard, bgColor: "bg-violet-50 dark:bg-violet-950/80", textColor: "text-violet-600 dark:text-violet-400", borderColor: "border-violet-300 dark:border-violet-700", customText: "qb" },
-      { id: "xero", name: "Xero", icon: Globe, bgColor: "bg-orange-50 dark:bg-orange-950/80", textColor: "text-orange-600 dark:text-orange-400", borderColor: "border-orange-300 dark:border-orange-700", customText: "xero" },
-      { id: "paypal", name: "PayPal", icon: CreditCard, bgColor: "bg-blue-50 dark:bg-blue-950/80", textColor: "text-blue-600 dark:text-blue-400", borderColor: "border-blue-300 dark:border-blue-700" },
+      { id: "quickbooks", name: "Books", icon: CreditCard, bgColor: "bg-violet-50 dark:bg-violet-950/80", textColor: "text-violet-600 dark:text-violet-400", customText: "qb" },
+      { id: "xero", name: "Xero", icon: Globe, bgColor: "bg-orange-50 dark:bg-orange-950/80", textColor: "text-orange-600 dark:text-orange-400", customText: "xero" },
+      { id: "paypal", name: "PayPal", icon: CreditCard, bgColor: "bg-blue-50 dark:bg-blue-950/80", textColor: "text-blue-600 dark:text-blue-400" },
     ],
   },
   {
@@ -199,23 +161,12 @@ const DEFAULT_SUB_AGENTS: SubAgent[] = [
     percentX: 90,
     svgX: 900,
     apps: [
-      { id: "drive", name: "Drive", icon: Database, bgColor: "bg-amber-50 dark:bg-amber-950/80", textColor: "text-amber-600 dark:text-amber-400", borderColor: "border-amber-300 dark:border-amber-700" },
-      { id: "sheets", name: "Sheets", icon: BarChart3, bgColor: "bg-emerald-50 dark:bg-emerald-950/80", textColor: "text-emerald-600 dark:text-emerald-400", borderColor: "border-emerald-300 dark:border-emerald-700" },
-      { id: "github", name: "GitHub", icon: GitHubIcon, bgColor: "bg-muted", textColor: "text-foreground", borderColor: "border-border" },
+      { id: "drive", name: "Drive", icon: Database, bgColor: "bg-amber-50 dark:bg-amber-950/80", textColor: "text-amber-600 dark:text-amber-400" },
+      { id: "sheets", name: "Sheets", icon: ChartNoAxesColumn, bgColor: "bg-emerald-50 dark:bg-emerald-950/80", textColor: "text-emerald-600 dark:text-emerald-400" },
+      { id: "github", name: "GitHub", icon: GitHubIcon, bgColor: "bg-muted", textColor: "text-foreground" },
     ],
   },
 ];
-
-export interface UserGraphProps extends React.HTMLAttributes<HTMLDivElement> {
-  color?: string;
-  orbitTools?: OrbitTool[];
-  subAgents?: SubAgent[];
-  orchestrator?: { name: string; role: string; avatarUrl: string };
-  defaultSelectedTool?: string;
-  defaultSelectedAgentId?: string;
-  autoPlay?: boolean;
-  autoPlayInterval?: number;
-}
 
 const DEFAULT_ORCHESTRATOR = {
   name: "John Doe",
@@ -223,6 +174,38 @@ const DEFAULT_ORCHESTRATOR = {
   avatarUrl:
     "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_300,c_limit/v1790150480/photo-1506794778202-cad84cf45f1d-1790150482275.jpg",
 };
+
+// --- Private parts ---
+
+function AppChip({ app, size }: { app: SubApp; size: string }) {
+  return (
+    <span className="group/app relative flex" data-intro>
+      <span
+        className={cn(
+          "flex items-center justify-center rounded-full transition-transform duration-500 group-hover/app:-translate-y-0.5",
+          SOFT_EASE,
+          size,
+          app.bgColor,
+          app.textColor,
+        )}
+      >
+        {app.customText ? (
+          <span className="font-mono text-[10px] font-semibold uppercase tracking-tighter">{app.customText}</span>
+        ) : (
+          <app.icon className="size-3.5" />
+        )}
+      </span>
+      <span
+        className={cn(
+          "pointer-events-none absolute left-1/2 top-full z-40 mt-1.5 -translate-x-1/2 whitespace-nowrap rounded-full bg-foreground px-2.5 py-1 text-[11px] font-medium text-background",
+          "translate-y-1 opacity-0 transition-[opacity,transform] duration-200 group-hover/app:translate-y-0 group-hover/app:opacity-100",
+        )}
+      >
+        {app.name}
+      </span>
+    </span>
+  );
+}
 
 export function UserGraph({
   color = "primary",
@@ -234,545 +217,248 @@ export function UserGraph({
   autoPlay = true,
   autoPlayInterval = 2500,
   className,
+  style,
   ...props
 }: UserGraphProps) {
   const [selectedTool, setSelectedTool] = useState<string>(defaultSelectedTool);
   const [selectedAgentId, setSelectedAgentId] = useState<string>(
-    defaultSelectedAgentId || subAgents[0]?.id || "sales"
+    defaultSelectedAgentId || subAgents[0]?.id || "sales",
   );
   const [hoveredAgentId, setHoveredAgentId] = useState<string | null>(null);
+  const [compact, setCompact] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const reduced = usePrefersReducedMotion();
 
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [isSmallScreen, setIsSmallScreen] = useState<boolean>(false);
-
+  // The layout follows the width of the column it sits in, not the window.
   useEffect(() => {
-    const handleResize = () => {
-      const width = containerRef.current?.clientWidth || window.innerWidth;
-      setIsSmallScreen(width < 1024 || window.innerWidth < 1024);
-    };
-
-    handleResize();
-    window.addEventListener("resize", handleResize);
-
-    let observer: ResizeObserver | null = null;
-    if (containerRef.current) {
-      observer = new ResizeObserver(() => handleResize());
-      observer.observe(containerRef.current);
-    }
-
-    return () => {
-      window.removeEventListener("resize", handleResize);
-      if (observer) observer.disconnect();
-    };
+    const root = rootRef.current;
+    if (!root) return;
+    const measure = () => setCompact(root.clientWidth < COMPACT_BELOW);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(root);
+    return () => observer.disconnect();
   }, []);
 
-  // Auto-switch randomly between orbit tools
+  // First load: the user, the orbit, the orchestrator, then each agent, one after another.
   useEffect(() => {
-    if (!autoPlay || orbitTools.length <= 1) return;
+    const root = rootRef.current;
+    if (!root) return;
+    blurIn(Array.from(root.querySelectorAll<HTMLElement>("[data-intro]")), 32);
+  }, [compact]);
 
+  // Walk the highlight around the orbit.
+  useEffect(() => {
+    if (!autoPlay || reduced || orbitTools.length <= 1) return;
     const timer = setInterval(() => {
       setSelectedTool((prev) => {
-        const currIdx = orbitTools.findIndex((t) => t.id === prev);
-        let nextIdx: number;
+        const current = orbitTools.findIndex((t) => t.id === prev);
+        let next: number;
         do {
-          nextIdx = Math.floor(Math.random() * orbitTools.length);
-        } while (nextIdx === currIdx && orbitTools.length > 1);
-        return orbitTools[nextIdx]?.id || prev;
+          next = Math.floor(Math.random() * orbitTools.length);
+        } while (next === current);
+        return orbitTools[next]?.id ?? prev;
       });
     }, autoPlayInterval);
-
     return () => clearInterval(timer);
-  }, [autoPlay, autoPlayInterval, orbitTools]);
+  }, [autoPlay, autoPlayInterval, orbitTools, reduced]);
 
-  const accentColor = getColorDetails(color);
+  const radius = compact ? 115 : 140;
+  const stage = compact ? 270 : 320;
+  const selectedIndex = orbitTools.findIndex((t) => t.id === selectedTool);
+  const reach = (index: number) => {
+    const angle = ((index / orbitTools.length) * 360 - 90) * (Math.PI / 180);
+    return { x: radius * Math.cos(angle), y: radius * Math.sin(angle) };
+  };
+  const selectedPos = selectedIndex >= 0 ? reach(selectedIndex) : null;
+  const avatar = compact ? 48 : 64;
 
-  const selectedToolIndex = orbitTools.findIndex((t) => t.id === selectedTool);
-  const selectedRadius = isSmallScreen ? 115 : 140;
-  let selectedOrbitPos: { x: number; y: number } | null = null;
-  if (selectedToolIndex !== -1) {
-    const angleDegree = (selectedToolIndex / orbitTools.length) * 360 - 90;
-    const rad = (angleDegree * Math.PI) / 180;
-    selectedOrbitPos = {
-      x: selectedRadius * Math.cos(rad),
-      y: selectedRadius * Math.sin(rad),
-    };
+  // The connector runs from the edge of the avatar to the edge of the node.
+  let spoke: { x1: number; y1: number; x2: number; y2: number } | null = null;
+  if (selectedPos) {
+    const length = Math.hypot(selectedPos.x, selectedPos.y) || 1;
+    const ux = selectedPos.x / length;
+    const uy = selectedPos.y / length;
+    const from = avatar / 2 + 4;
+    const to = length - 22;
+    spoke = { x1: ux * from, y1: uy * from, x2: ux * to, y2: uy * to };
   }
 
   return (
     <div
-      ref={containerRef}
-      className={cn(
-        "w-full min-h-[640px] sm:min-h-[720px] p-2 sm:p-3 bg-transparent flex flex-col items-center overflow-hidden [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]",
-        className,
-      )}
+      ref={rootRef}
+      style={{ ...accentVars(color), ...style }}
+      className={cn("w-full", className)}
       {...props}
     >
-      <style>{`
-        @keyframes iconBgPulse {
-          0%, 80%, 100% {
-            background-color: transparent;
-            box-shadow: 0 0 0 0 rgba(59, 130, 246, 0);
-          }
-          90% {
-            background-color: rgba(59, 130, 246, 0.45);
-            box-shadow: 0 0 12px 3px rgba(59, 130, 246, 0.6);
-          }
-        }
-        @keyframes line-pulse {
-          0% { stroke-dashoffset: 24; }
-          100% { stroke-dashoffset: 0; }
-        }
-        .active-connector-path {
-          stroke-dasharray: 6 6;
-          animation: line-pulse 1.2s linear infinite;
-        }
-        @keyframes avatar-ripple {
-          0% {
-            transform: scale(0.9);
-            opacity: 0.6;
-          }
-          100% {
-            transform: scale(2.5);
-            opacity: 0;
-          }
-        }
-        .animate-avatar-ripple {
-          animation: avatar-ripple 3s cubic-bezier(0, 0.2, 0.8, 1) infinite;
-        }
-        .animate-avatar-ripple-delayed {
-          animation: avatar-ripple 3s cubic-bezier(0, 0.2, 0.8, 1) 1.5s infinite;
-        }
-      `}</style>
+      <style>{GRAPH_KEYFRAMES}</style>
 
-      {/* Theme Dynamic Canvas */}
-      <div className="relative w-full rounded-none bg-muted p-3 sm:p-6 overflow-hidden shadow-xs border border-border flex flex-col items-center justify-center transition-colors [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
-        {/* Ambient Dynamic Theme Glow */}
-        <div
-          className={cn(
-            "pointer-events-none absolute left-1/2 top-1/4 -z-0 h-64 sm:h-96 w-64 sm:w-96 -translate-x-1/2 rounded-full opacity-15 blur-[100px] sm:blur-[120px] transition-colors",
-            color === "default" || color === "primary" ? "bg-primary" : ""
-          )}
-          style={color !== "default" && color !== "primary" ? { backgroundColor: accentColor.hex } : undefined}
-        />
+      <div className={cn("relative w-full overflow-hidden p-4 sm:p-6", TRAY)}>
+        <div className="mx-auto flex w-full max-w-5xl flex-col items-center">
+          {/* TOP TIER: the user, with the channels in orbit */}
+          <div
+            className="relative my-2 flex items-center justify-center"
+            style={{ width: stage, height: stage }}
+          >
+            <div className={cn("absolute rounded-full", WELL)} style={{ width: radius * 2 + 44, height: radius * 2 + 44 }} />
+            <div className={cn("absolute rounded-full", WELL_DEEP)} style={{ width: radius * 1.25, height: radius * 1.25 }} />
 
-        <div className="relative w-full max-w-5xl mx-auto flex flex-col items-center z-10">
-          {/* TOP TIER: Concentric Circles & Dashed Orbit Ring */}
-          <div className="relative size-[270px] sm:size-[320px] flex items-center justify-center my-2 z-10 scale-95 sm:scale-100">
-            {/* SVG Active Orbit Ray Line connecting Center to Active Tool */}
             <svg
-              className="pointer-events-none absolute inset-0 size-full overflow-visible z-15"
-              viewBox="-160 -160 320 320"
+              aria-hidden
+              className="pointer-events-none absolute inset-0 size-full overflow-visible"
+              viewBox={`${-stage / 2} ${-stage / 2} ${stage} ${stage}`}
             >
-              {selectedOrbitPos && (
-                <line
-                  x1="0"
-                  y1="0"
-                  x2={selectedOrbitPos.x}
-                  y2={selectedOrbitPos.y}
-                  stroke={accentColor.strokeHex}
-                  strokeWidth="2"
-                  className="opacity-75 transition-all duration-300"
-                />
+              <circle
+                r={radius}
+                fill="none"
+                strokeWidth={1.5}
+                strokeLinecap="round"
+                strokeDasharray="0.1 7"
+                className="stroke-foreground/25"
+              />
+              {spoke && (
+                <g key={selectedTool}>
+                  <line {...spoke} pathLength={100} strokeLinecap="round" strokeWidth={2} stroke="var(--graph-accent)" strokeOpacity={0.3} className="graph-draw" />
+                  <line {...spoke} pathLength={100} strokeLinecap="round" strokeWidth={2} stroke="var(--graph-accent)" className="graph-flow" />
+                </g>
               )}
             </svg>
 
-            {/* Outer Dashed Orbit Circle */}
-            <div className="absolute size-[230px] sm:size-[280px] rounded-full border border-dashed border-foreground/20" />
-
-            {/* Concentric Outer Solid Circle */}
-            <div className="absolute size-[140px] sm:size-[170px] rounded-full border border-foreground/20 flex items-center justify-center" />
-
-            {/* Concentric Inner Ring */}
-            <div
+            {/* The user: two soft halos, then the face of the graph */}
+            <span className="graph-halo pointer-events-none absolute rounded-full" style={{ width: avatar, height: avatar }} />
+            <span className="graph-halo pointer-events-none absolute rounded-full" style={{ width: avatar, height: avatar, animationDelay: "1.6s" }} />
+            <span
+              data-intro
               className={cn(
-                "absolute size-[90px] sm:size-[110px] rounded-full border opacity-20",
-                color === "default" || color === "primary" ? "border-primary/30 bg-primary/10" : ""
+                "relative z-20 flex items-center justify-center rounded-full bg-[var(--graph-accent)] text-[var(--graph-on-accent)] ring-4 ring-card",
+                RAISED,
               )}
-              style={color !== "default" && color !== "primary" ? { borderColor: accentColor.hex, backgroundColor: `${accentColor.hex}10` } : undefined}
-            />
-
-            {/* Pulsing Color Waves emanating outward in 4 directions */}
-            <div
-              className={cn(
-                "absolute size-12 sm:size-16 rounded-full animate-avatar-ripple pointer-events-none z-10",
-                color === "default" || color === "primary" ? "bg-primary" : ""
-              )}
-              style={color !== "default" && color !== "primary" ? { backgroundColor: accentColor.hex } : undefined}
-            />
-            <div
-              className={cn(
-                "absolute size-12 sm:size-16 rounded-full animate-avatar-ripple-delayed pointer-events-none z-10",
-                color === "default" || color === "primary" ? "bg-primary" : ""
-              )}
-              style={color !== "default" && color !== "primary" ? { backgroundColor: accentColor.hex } : undefined}
-            />
-
-            {/* Center Theme-Dynamic User Avatar Circle */}
-            <div
-              className={cn(
-                "relative z-20 size-12 sm:size-16 rounded-full flex items-center justify-center shadow-md ring-2 sm:ring-4 transition-colors",
-                accentColor.bgClass,
-                accentColor.ringClass
-              )}
+              style={{ width: avatar, height: avatar }}
             >
-              <User className="size-5 sm:size-7 stroke-[2.5]" />
-            </div>
+              <User className={compact ? "size-5" : "size-7"} />
+            </span>
 
-            {/* 11 Orbiting Tool Nodes */}
             {orbitTools.map((tool, index) => {
-              const angleDegree = (index / orbitTools.length) * 360 - 90;
-              const rad = (angleDegree * Math.PI) / 180;
-              const radius = isSmallScreen ? 115 : 140;
-              const x = radius * Math.cos(rad);
-              const y = radius * Math.sin(rad);
-              const isSelected = selectedTool === tool.id;
-              const isTopHalf = y < -15;
-
+              const { x, y } = reach(index);
+              const isSelected = tool.id === selectedTool;
+              const labelAbove = y < -15;
               return (
                 <div
                   key={tool.id}
                   style={{ transform: `translate(${x}px, ${y}px)` }}
-                  className={cn("absolute flex flex-col items-center", isSelected ? "z-50" : "z-30")}
+                  className={cn("absolute flex items-center justify-center", isSelected ? "z-50" : "z-30")}
                 >
                   <button
                     type="button"
+                    data-intro
+                    aria-label={tool.name}
+                    aria-pressed={isSelected}
                     onClick={() => setSelectedTool(tool.id)}
                     className={cn(
-                      "size-7 sm:size-9 rounded-full border flex items-center justify-center transition-all duration-200 cursor-pointer shadow-sm group",
+                      "flex size-8 items-center justify-center rounded-full outline-none transition-[transform,background-color,color,box-shadow] duration-500 sm:size-9",
+                      SOFT_EASE,
+                      "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
                       isSelected
-                        ? cn("shadow-md ring-2 sm:ring-3 ring-offset-1 ring-offset-muted scale-110", accentColor.bgClass, accentColor.borderClass, accentColor.ringClass)
-                        : "bg-card border-border text-muted-foreground hover:border-foreground/30"
+                        ? cn(
+                            "scale-110 bg-[var(--graph-accent)] text-[var(--graph-on-accent)]",
+                            RAISED,
+                          )
+                        : cn("bg-card text-muted-foreground hover:-translate-y-0.5 hover:text-foreground active:scale-[0.98]", SURFACE),
                     )}
                   >
-                    <tool.icon className="size-3.5 sm:size-4" />
+                    <tool.icon className="size-4" />
                   </button>
-
                   {isSelected && (
-                    isTopHalf ? (
-                      <div className="absolute bottom-full mb-1.5 sm:mb-2 flex flex-col items-center pointer-events-none drop-shadow-md">
-                        <div className="px-2 py-0.5 rounded-md bg-primary text-primary-foreground text-[9px] font-semibold whitespace-nowrap shadow-md">
-                          {tool.name}
-                        </div>
-                        <div className="w-0 h-0 border-x-[5px] border-x-transparent border-t-[5px] border-t-primary -mt-[1px]" />
-                      </div>
-                    ) : (
-                      <div className="absolute top-full mt-1.5 sm:mt-2 flex flex-col items-center pointer-events-none drop-shadow-md">
-                        <div className="w-0 h-0 border-x-[5px] border-x-transparent border-b-[5px] border-b-primary -mb-[1px]" />
-                        <div className="px-2 py-0.5 rounded-md bg-primary text-primary-foreground text-[9px] font-semibold whitespace-nowrap shadow-md">
-                          {tool.name}
-                        </div>
-                      </div>
-                    )
+                    <span
+                      className={cn(
+                        "pointer-events-none absolute left-1/2 -translate-x-1/2",
+                        labelAbove ? "bottom-full mb-2.5" : "top-full mt-2.5",
+                      )}
+                    >
+                      <span className="graph-pop block whitespace-nowrap rounded-full bg-foreground px-2.5 py-1 text-[11px] font-medium text-background">
+                        {tool.name}
+                      </span>
+                    </span>
                   )}
                 </div>
               );
             })}
           </div>
 
-          {/* DYNAMIC VIEW SWITCH BASED ON CONTAINER OR SCREEN SIZE */}
-          {!isSmallScreen ? (
-            /* DESKTOP & LARGE SCREEN INTEGRATED SVG GRAPH DIAGRAM */
-            <div className="relative w-full h-[400px]">
-              {/* Embedded explicit keyframes for line flow animation */}
-              <style>{`
-                @keyframes linePulseFlow {
-                  0% {
-                    stroke-dashoffset: 1000;
-                  }
-                  100% {
-                    stroke-dashoffset: -1000;
-                  }
-                }
-              `}</style>
-
-              {/* SVG Precision Connector Lines Layer */}
+          {!compact ? (
+            /* WIDE: orchestrator, then the agents fanning out beneath it */
+            <div className="relative h-[380px] w-full">
               <svg
+                aria-hidden
                 className="pointer-events-none absolute inset-0 size-full overflow-visible"
-                viewBox="0 0 1000 400"
+                viewBox="0 0 1000 380"
                 preserveAspectRatio="none"
-                style={{ zIndex: 1 }}
               >
-                <defs>
-                  <linearGradient id="lineGradientPulse" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stopColor={accentColor.strokeHex} stopOpacity="0.1" />
-                    <stop offset="25%" stopColor={accentColor.strokeHex} stopOpacity="0.9" />
-                    <stop offset="50%" stopColor={accentColor.strokeHex} stopOpacity="1" />
-                    <stop offset="75%" stopColor={accentColor.strokeHex} stopOpacity="0.9" />
-                    <stop offset="100%" stopColor={accentColor.strokeHex} stopOpacity="0.1" />
-                  </linearGradient>
-                </defs>
-
-                {/* 1. Line from Top User Avatar to Orchestrator Avatar Top */}
-                <line
-                  x1="500"
-                  y1="-135"
-                  x2="500"
-                  y2="47"
-                  stroke={accentColor.strokeHex}
-                  strokeWidth="2"
-                  className="opacity-60"
-                />
-
-                {/* 2. Outer & Inner Arched Curves + Vertical Line with Traveling Dot Animation */}
-                {/* Outer Arc (1st -> 5th sub-agent) */}
-                <g>
-                  <path
-                    d="M 100 272 C 220 5, 780 5, 900 272"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.0"
-                    strokeLinecap="round"
-                    className="text-muted-foreground opacity-60 dark:opacity-75"
-                  />
-                  <path
-                    d="M 100 272 C 220 5, 780 5, 900 272"
-                    fill="none"
-                    stroke="url(#lineGradientPulse)"
-                    strokeWidth="2.0"
-                    strokeLinecap="round"
-                    strokeDasharray="70 800"
-                    style={{
-                      animation: "linePulseFlow 9s linear infinite",
-                    }}
-                  />
-                </g>
-
-                {/* Inner Arc (2nd -> 4th sub-agent) */}
-                <g>
-                  <path
-                    d="M 300 272 C 380 5, 620 5, 700 272"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.0"
-                    strokeLinecap="round"
-                    className="text-muted-foreground opacity-60 dark:opacity-75"
-                  />
-                  <path
-                    d="M 300 272 C 380 5, 620 5, 700 272"
-                    fill="none"
-                    stroke="url(#lineGradientPulse)"
-                    strokeWidth="2.0"
-                    strokeLinecap="round"
-                    strokeDasharray="50 600"
-                    style={{
-                      animation: "linePulseFlow 9s linear infinite",
-                      animationDelay: "2.1s",
-                    }}
-                  />
-                </g>
-
-                {/* Middle Vertical Line */}
-                <g>
-                  <path
-                    d="M 500 5 L 500 272"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.0"
-                    strokeLinecap="round"
-                    className="text-muted-foreground opacity-60 dark:opacity-75"
-                  />
-                  <path
-                    d="M 500 5 L 500 272"
-                    fill="none"
-                    stroke="url(#lineGradientPulse)"
-                    strokeWidth="2.0"
-                    strokeLinecap="round"
-                    strokeDasharray="30 250"
-                    style={{
-                      animation: "linePulseFlow 9s linear infinite",
-                      animationDelay: "4.2s",
-                    }}
-                  />
-                </g>
-
-                {/* 3 Radiating Sub-App Lines per agent with Pulse Animation */}
+                <GraphLink d="M 500 -135 L 500 40" delay={0} />
                 {subAgents.map((agent, idx) => (
-                  <g key={agent.id}>
-                    {/* Passive Base Lines */}
-                    <line
-                      x1={agent.svgX}
-                      y1={272}
-                      x2={agent.svgX - 60}
-                      y2={340}
-                      stroke="currentColor"
-                      strokeWidth="1.0"
-                      className="text-muted-foreground opacity-60 dark:opacity-75"
-                    />
-                    <line
-                      x1={agent.svgX}
-                      y1={272}
-                      x2={agent.svgX}
-                      y2={340}
-                      stroke="currentColor"
-                      strokeWidth="1.0"
-                      className="text-muted-foreground opacity-60 dark:opacity-75"
-                    />
-                    <line
-                      x1={agent.svgX}
-                      y1={272}
-                      x2={agent.svgX + 60}
-                      y2={340}
-                      stroke="currentColor"
-                      strokeWidth="1.0"
-                      className="text-muted-foreground opacity-60 dark:opacity-75"
-                    />
-
-                    {/* Animated Flowing Pulse Lines */}
-                    <line
-                      x1={agent.svgX}
-                      y1={272}
-                      x2={agent.svgX - 60}
-                      y2={340}
-                      stroke="url(#lineGradientPulse)"
-                      strokeWidth="1.6"
-                      strokeLinecap="round"
-                      strokeDasharray="20 150"
-                      style={{
-                        animation: "linePulseFlow 9s linear infinite",
-                        animationDelay: `${idx * 1.35}s`,
-                      }}
-                    />
-                    <line
-                      x1={agent.svgX}
-                      y1={272}
-                      x2={agent.svgX}
-                      y2={340}
-                      stroke="url(#lineGradientPulse)"
-                      strokeWidth="1.6"
-                      strokeLinecap="round"
-                      strokeDasharray="20 150"
-                      style={{
-                        animation: "linePulseFlow 9s linear infinite",
-                        animationDelay: `${idx * 1.35 + 0.6}s`,
-                      }}
-                    />
-                    <line
-                      x1={agent.svgX}
-                      y1={272}
-                      x2={agent.svgX + 60}
-                      y2={340}
-                      stroke="url(#lineGradientPulse)"
-                      strokeWidth="1.6"
-                      strokeLinecap="round"
-                      strokeDasharray="20 150"
-                      style={{
-                        animation: "linePulseFlow 9s linear infinite",
-                        animationDelay: `${idx * 1.35 + 1.2}s`,
-                      }}
-                    />
-                  </g>
+                  <GraphLink
+                    key={agent.id}
+                    d={`M 500 152 C 500 190, ${agent.svgX} 168, ${agent.svgX} 206`}
+                    lit={hoveredAgentId === agent.id}
+                    delay={idx * 0.55}
+                  />
                 ))}
               </svg>
 
-              {/* MIDDLE TIER: Main Orchestrator Avatar Node */}
-              <div className="absolute top-[35px] left-1/2 -translate-x-1/2 flex flex-col items-center z-20">
-                <div
-                  className={cn(
-                    "relative size-16 rounded-full ring-2 p-0.5 bg-card shadow-md transition-colors",
-                    accentColor.ringClass
-                  )}
-                >
-                  <img
-                    src={orchestrator.avatarUrl}
-                    alt={orchestrator.name}
-                    className="size-full rounded-full object-cover"
-                  />
-                  <span className="absolute bottom-0 right-0.5 size-3 rounded-full bg-emerald-500 ring-2 ring-muted" />
-                </div>
-                <div className="mt-1 text-center">
-                  <h4 className="text-xs font-semibold text-foreground tracking-wide whitespace-nowrap">{orchestrator.name}</h4>
-                  <p className="text-[10px] font-medium text-muted-foreground whitespace-nowrap">{orchestrator.role}</p>
+              <div className="absolute left-1/2 top-[35px] z-20 flex -translate-x-1/2 flex-col items-center">
+                <span data-intro className={cn("rounded-full", RAISED)}>
+                  <GraphFace name={orchestrator.name} src={orchestrator.avatarUrl} size="size-16" status="online" className="[&>span:first-child]:ring-4" />
+                </span>
+                <div className="mt-1.5 text-center" data-intro>
+                  <h4 className="whitespace-nowrap text-sm font-medium text-foreground">{orchestrator.name}</h4>
+                  <p className="whitespace-nowrap text-xs text-muted-foreground">{orchestrator.role}</p>
                 </div>
               </div>
 
-              {/* BOTTOM TIER: 5 Sub-Agents Grid */}
               <div className="absolute inset-0 z-10">
                 {subAgents.map((agent) => {
                   const isHovered = hoveredAgentId === agent.id;
-                  const isAnyHovered = hoveredAgentId !== null;
-                  const isDimmed = isAnyHovered && !isHovered;
-
+                  const isDimmed = hoveredAgentId !== null && !isHovered;
                   return (
                     <div
                       key={agent.id}
+                      tabIndex={0}
                       style={{ left: `${agent.percentX}%` }}
                       onMouseEnter={() => setHoveredAgentId(agent.id)}
                       onMouseLeave={() => setHoveredAgentId(null)}
+                      onFocus={() => setHoveredAgentId(agent.id)}
+                      onBlur={() => setHoveredAgentId(null)}
                       className={cn(
-                        "absolute -translate-x-1/2 flex flex-col items-center w-[19%] top-[205px] transition-all duration-300 ease-out cursor-pointer",
-                        isHovered ? "z-30 opacity-100" : isDimmed ? "opacity-35 z-10" : "opacity-100 z-10"
+                        "absolute top-[206px] flex w-[19%] -translate-x-1/2 cursor-pointer flex-col items-center rounded-[1.25rem] outline-none transition-opacity duration-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring",
+                        SOFT_EASE,
+                        isHovered ? "z-30" : "z-10",
+                        isDimmed ? "opacity-50" : "opacity-100",
                       )}
                     >
-                      {/* Sub-Agent Title Header ABOVE Avatar */}
-                      <span className={cn("text-[11px] sm:text-xs font-semibold text-center leading-tight mb-2.5 whitespace-nowrap transition-colors", isHovered ? accentColor.textClass : "text-foreground")}>
-                        {agent.title}
-                      </span>
-
-                      {/* Sub-Agent Avatar Circle (Only Avatar Zooms Slightly on Hover with Theme Border) */}
-                      <div
+                      <span
+                        data-intro
                         className={cn(
-                          "relative size-13 rounded-full p-0.5 bg-card shadow-sm mb-10 transition-all duration-300",
-                          isHovered
-                            ? cn("scale-105 shadow-md ring-2", accentColor.ringClass)
-                            : "ring-1 ring-foreground/20"
+                          "rounded-full transition-[transform,box-shadow] duration-500",
+                          SOFT_EASE,
+                          isHovered ? cn("-translate-y-0.5 scale-105", RAISED) : SURFACE,
                         )}
                       >
-                        <img
-                          src={agent.avatarUrl}
-                          alt={agent.title}
-                          className="size-full rounded-full object-cover"
-                        />
-                        <span
+                        <GraphFace name={agent.title} src={agent.avatarUrl} size="size-[52px]" status={agent.status} />
+                      </span>
+                      <div className="mt-2 text-center" data-intro>
+                        <p
                           className={cn(
-                            "absolute bottom-0 right-0 size-3 rounded-full ring-2 ring-muted",
-                            agent.status === "online"
-                              ? "bg-emerald-500"
-                              : agent.status === "idle"
-                              ? "bg-amber-500"
-                              : "bg-slate-400"
+                            "whitespace-nowrap text-xs font-medium transition-colors duration-500",
+                            isHovered ? "text-[var(--graph-accent)]" : "text-foreground",
                           )}
-                        />
+                        >
+                          {agent.title}
+                        </p>
+                        <p className="mt-0.5 hidden whitespace-nowrap text-[11px] text-muted-foreground lg:block">{agent.role}</p>
                       </div>
-
-                      {/* 3 Sub-App Badges BELOW Avatar with Theme-Colored Hover Tooltips */}
-                      <div className="flex items-center gap-7">
+                      <div className={cn("mt-2.5 flex items-center gap-1 rounded-full p-1", WELL)}>
                         {agent.apps.map((app) => (
-                          <div key={app.id} className="relative flex flex-col items-center group/app">
-                            <div
-                              className={cn(
-                                "size-7 sm:size-8 rounded-full flex items-center justify-center border shadow-xs transition-transform duration-200 group-hover/app:scale-105",
-                                app.bgColor,
-                                app.textColor,
-                                app.borderColor || "border-border"
-                              )}
-                            >
-                              {app.customText ? (
-                                <span className="text-[10px] font-semibold font-mono uppercase tracking-tighter">
-                                  {app.customText}
-                                </span>
-                              ) : (
-                                <app.icon className="size-3 sm:size-4" />
-                              )}
-                            </div>
-
-                            {/* Sub-App Tooltip shown when agent is hovered with Theme Color Background */}
-                            {isHovered && (
-                              <div className="absolute top-full mt-1.5 flex flex-col items-center pointer-events-none drop-shadow-md z-40 animate-in fade-in zoom-in-95 duration-150">
-                                <div
-                                  className={cn(
-                                    "w-0 h-0 border-x-[4px] border-x-transparent border-b-[4px] -mb-[1px]",
-                                    color === "rose" ? "border-b-rose-600 dark:border-b-rose-500" :
-                                    color === "emerald" ? "border-b-emerald-600 dark:border-b-emerald-500" :
-                                    color === "indigo" ? "border-b-indigo-600 dark:border-b-indigo-500" :
-                                    "border-b-primary"
-                                  )}
-                                />
-                                <div className={cn("px-2 py-0.5 rounded text-[9px] font-semibold whitespace-nowrap shadow-sm", accentColor.bgClass)}>
-                                  {app.name}
-                                </div>
-                              </div>
-                            )}
-                          </div>
+                          <AppChip key={app.id} app={app} size="size-7" />
                         ))}
                       </div>
                     </div>
@@ -781,125 +467,69 @@ export function UserGraph({
               </div>
             </div>
           ) : (
-            /* UNIFIED 100% IDENTICAL TIMELINE VIEW FOR MOBILE & MD (MEDIUM) SCREENS */
-            <div className="w-full mt-2 flex flex-col items-center gap-4 max-w-sm mx-auto">
-              {/* Orchestrator Item: Horizontally Centered Avatar & Card */}
-              <div className="w-full flex flex-col items-center gap-2 z-10">
-                {/* Horizontally Centered Avatar Image */}
-                <div className={cn("relative size-14 rounded-md p-0.5 bg-card shadow-md ring-2 mx-auto", accentColor.ringClass)}>
-                  <img
-                    src={orchestrator.avatarUrl}
-                    alt={orchestrator.name}
-                    className="size-full rounded-sm object-cover"
-                  />
-                  <span className="absolute -bottom-1 -right-1 size-3.5 rounded-xs bg-emerald-500 ring-2 ring-card" />
-                </div>
-
-                {/* Horizontally Centered Info Card */}
-                <div className="w-full flex items-center justify-between p-3.5 rounded-xl bg-card border-2 border-transparent shadow-xs">
-                  <div className="min-w-0 pr-2">
-                    <h4 className="text-xs sm:text-sm font-semibold text-foreground truncate">{orchestrator.name}</h4>
-                    <p className="text-[10px] sm:text-xs font-medium text-muted-foreground truncate">{orchestrator.role}</p>
+            /* COMPACT: the same people as a vertical timeline */
+            <div className="mx-auto mt-2 flex w-full max-w-sm flex-col gap-3">
+              <div className="relative">
+                <div className={cn("flex items-center gap-3 rounded-[1.25rem] p-2.5 pr-3", WELL)} data-intro>
+                  <GraphFace name={orchestrator.name} src={orchestrator.avatarUrl} size="size-11" status="online" />
+                  <div className="min-w-0 flex-1">
+                    <h4 className="truncate text-sm font-medium text-foreground">{orchestrator.name}</h4>
+                    <p className="truncate text-xs text-muted-foreground">{orchestrator.role}</p>
                   </div>
-                  <span className="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md text-[10px] sm:text-[11px] font-semibold bg-emerald-50 text-emerald-600 border border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-400 dark:border-emerald-800 flex-shrink-0 whitespace-nowrap">
-                    Active Lead
+                  <span className="shrink-0 whitespace-nowrap rounded-full bg-emerald-500/10 px-2.5 py-1 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
+                    Active lead
                   </span>
                 </div>
               </div>
 
-              {/* Sub-Agents Vertical Timeline Container */}
-              <div className="relative w-full flex flex-col gap-4 pl-1">
-                {/* Continuous Vertical Line passing straight through sub-agent avatars */}
-                <div className="absolute left-[24px] top-4 bottom-6 w-0.5 bg-foreground/20 z-0" />
-
-                {/* Sub-Agent Timeline Items */}
-                {subAgents.map((agent, idx) => {
+              <div className="relative flex flex-col gap-2">
+                <span aria-hidden className="absolute bottom-6 left-[1.625rem] top-0 w-px -translate-x-1/2 bg-foreground/10" />
+                {subAgents.map((agent) => {
                   const isActive = selectedAgentId === agent.id;
-
                   return (
-                    <div
+                    <button
                       key={agent.id}
+                      type="button"
+                      aria-pressed={isActive}
                       onClick={() => setSelectedAgentId(agent.id)}
-                      className="relative z-10 flex items-start gap-4 cursor-pointer group"
+                      className={cn(
+                        "relative flex items-center gap-3 rounded-[1.25rem] p-2.5 pr-3 text-left outline-none transition-[background-color] duration-500",
+                        SOFT_EASE,
+                        "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+                        isActive ? "bg-transparent" : cn(WELL, "hover:bg-[#EFEFED] dark:hover:bg-background/70"),
+                      )}
                     >
-                      {/* Left Avatar Column with Numbered Badge */}
-                      <div className="relative flex-shrink-0">
-                        {/* Numbered Badge */}
-                        <div className="absolute -top-1 -left-1 size-4 bg-primary text-primary-foreground font-semibold text-[9px] rounded-xs flex items-center justify-center z-20 shadow-xs">
-                          {idx + 1}
-                        </div>
-
-                        {/* Avatar Image Frame */}
-                        <div
+                      <span data-intro className="relative z-10">
+                        <GraphFace name={agent.title} src={agent.avatarUrl} size="size-11" status={agent.status} />
+                      </span>
+                      <span className="min-w-0 flex-1" data-intro>
+                        <span
                           className={cn(
-                            "relative size-12 rounded-md p-0.5 bg-card shadow-xs transition-all",
-                            isActive
-                              ? cn("ring-2 scale-105", accentColor.ringClass)
-                              : "ring-1 ring-foreground/20 group-hover:scale-105"
+                            "block truncate text-sm font-medium transition-colors duration-500",
+                            isActive ? "text-[var(--graph-accent)]" : "text-foreground",
                           )}
                         >
-                          <img
-                            src={agent.avatarUrl}
-                            alt={agent.title}
-                            className="size-full rounded-sm object-cover"
-                          />
+                          {agent.title}
+                        </span>
+                        <span className="block truncate text-xs text-muted-foreground">{agent.role}</span>
+                      </span>
+                      <span className="flex shrink-0 items-center gap-1">
+                        {agent.apps.map((app) => (
                           <span
-                            className={cn(
-                              "absolute -bottom-1 -right-1 size-2.5 rounded-xs ring-2 ring-card",
-                              agent.status === "online"
-                                ? "bg-emerald-500"
-                                : agent.status === "idle"
-                                ? "bg-amber-500"
-                                : "bg-slate-400"
+                            key={app.id}
+                            title={app.name}
+                            data-intro
+                            className={cn("flex size-6 items-center justify-center rounded-full", app.bgColor, app.textColor)}
+                          >
+                            {app.customText ? (
+                              <span className="font-mono text-[9px] font-semibold uppercase tracking-tighter">{app.customText}</span>
+                            ) : (
+                              <app.icon className="size-3" />
                             )}
-                          />
-                        </div>
-                      </div>
-
-                      {/* Right Sub-Agent Content Card (Constant border-2 to prevent jumping) */}
-                      <div
-                        className={cn(
-                          "flex-1 min-w-0 p-3.5 rounded-xl border-2 shadow-xs transition-colors duration-200 bg-card",
-                          isActive
-                            ? accentColor.borderClass
-                            : "border-transparent group-hover:border-foreground/20"
-                        )}
-                      >
-                        {/* Card Header Row */}
-                        <div className="flex items-center justify-between gap-1.5">
-                          <h5 className={cn("text-xs sm:text-sm font-semibold truncate", isActive ? accentColor.textClass : "text-foreground")}>
-                            {agent.title}
-                          </h5>
-                          <span className="text-[9px] sm:text-[10px] font-mono font-semibold uppercase text-muted-foreground tracking-wider flex-shrink-0 whitespace-nowrap">
-                            AGENT 0{idx + 1}
                           </span>
-                        </div>
-
-                        {/* Divider Line */}
-                        <div className="h-[1px] bg-border/60 my-2.5" />
-
-                        {/* Apps Footer Row */}
-                        <div className="flex items-center gap-2">
-                          <span className="text-[11px] sm:text-xs font-medium text-muted-foreground flex-shrink-0">Apps:</span>
-                          <div className="flex items-center gap-1.5 flex-wrap">
-                            {agent.apps.map((app) => (
-                              <div
-                                key={app.id}
-                                className={cn(
-                                  "size-6 sm:size-7 rounded-md flex items-center justify-center border text-[9px] sm:text-[10px] font-semibold shadow-2xs transition-transform group-hover:scale-105 flex-shrink-0",
-                                  app.bgColor,
-                                  app.textColor,
-                                  app.borderColor || "border-border"
-                                )}
-                                title={app.name}
-                              >
-                                {app.customText ? app.customText : <app.icon className="size-3 sm:size-3.5" />}
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-                      </div>
-                    </div>
+                        ))}
+                      </span>
+                    </button>
                   );
                 })}
               </div>

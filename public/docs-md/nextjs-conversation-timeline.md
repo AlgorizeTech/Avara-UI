@@ -138,7 +138,7 @@ When the device reports `(hover: none)`, the rail starts expanded and stays that
 
 ## How do I scroll a chat to a message when I click its mark?
 
-Keep `activeId` in your own state and pass `setActiveId` as `onSelect`. The rail only reports the clicked `id` and never scrolls anything itself, so call `scrollIntoView` on that message's element in an effect when `activeId` changes, as the paired chat example does.
+Keep `activeId` in your own state and pass `setActiveId` as `onSelect`. The rail only reports the clicked `id` and never scrolls anything itself, so scroll your chat container to that message's element in an effect when `activeId` changes, as the paired chat example does. Scroll the container with `scrollTo`, not `scrollIntoView`, which would also scroll the page.
 
 ## How do I show only the marks on small screens?
 

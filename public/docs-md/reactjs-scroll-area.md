@@ -289,7 +289,7 @@ export default function GridExample() {
 **When not to**
 
 - Very large datasets: pair it with a virtualizer. Page-level scrolling: leave the browser scrollbar alone.
-- Tabs that show panels: use [Tabs](https://avaraui.com/docs/reactjs/vertical-tabs).
+- Tabs that show panels: use [Tabs](https://avaraui.com/docs/reactjs/tabs).
 
 **Agent notes**
 
@@ -350,7 +350,7 @@ All 2 options as live previews: https://avaraui.com/view/scroll-area
 ## Works with other components
 
 - Put a long [Item](https://avaraui.com/docs/reactjs/item) list inside it, or use it in [Resizable](https://avaraui.com/docs/reactjs/resizable) panes and [Command Palette](https://avaraui.com/docs/reactjs/command-palette) lists.
-- Choose [Tabs](https://avaraui.com/docs/reactjs/vertical-tabs) when the tabs control panels; use `ScrollAreaTabs` for a compact scrolling rail.
+- Choose [Tabs](https://avaraui.com/docs/reactjs/tabs) when the tabs control panels; use `ScrollAreaTabs` for a compact scrolling rail.
 
 ## How do I make a scroll area with a custom scrollbar in React?
 

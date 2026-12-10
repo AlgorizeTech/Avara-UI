@@ -3,70 +3,15 @@ import { docsPageMetadata } from "@/lib/docs-metadata";
 export const metadata = docsPageMetadata("skeleton");
 
 import { ExampleShowcaseV2 as ExampleShowcase } from "@/components/site/ExampleShowcaseV2";
-import { extractCode } from "@/lib/code";
+import { extractCode, extractSnippet } from "@/lib/code";
 import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 
 # Shadcn Skeleton
 
-A pure-CSS loading placeholder (`SkeletonBlock`) with `shimmer`, `pulse`, and `none` animations plus composite `card`, `profile`, `text`, `rect`, and `circle` presets.
+Soft, content-shaped loading placeholders. One `Skeleton` shape, a few helpers, and a swap that pulls the real content into focus.
 
-export const usageCard = `import { SkeletonBlock } from "@/components/custom/blocks/SkeletonBlock";
-
-export default function CardSkeleton() {
-  return <SkeletonBlock variant="card" width="100%" height="auto" />;
-}`;
-
-export const usageProfile = `import { SkeletonBlock } from "@/components/custom/blocks/SkeletonBlock";
-
-export default function ProfileSkeleton() {
-  return <SkeletonBlock variant="profile" width="100%" height="auto" />;
-}`;
-
-export const usageText = `import { SkeletonBlock } from "@/components/custom/blocks/SkeletonBlock";
-
-export default function TextSkeleton() {
-  return <SkeletonBlock variant="text" width="100%" height="auto" />;
-}`;
-
-export const usageRect = `import { SkeletonBlock } from "@/components/custom/blocks/SkeletonBlock";
-
-export default function RectSkeleton() {
-  return <SkeletonBlock variant="rect" width="100%" height={192} className="max-w-md" />;
-}`;
-
-export const usageCircle = `import { SkeletonBlock } from "@/components/custom/blocks/SkeletonBlock";
-
-export default function CircleSkeleton() {
-  return <SkeletonBlock variant="circle" width={48} height={48} />;
-}`;
-
-export const usagePulse = `import { SkeletonBlock } from "@/components/custom/blocks/SkeletonBlock";
-
-export default function PulseSkeleton() {
-  return <SkeletonBlock variant="card" width="100%" height="auto" animation="pulse" />;
-}`;
-
-export const usageNone = `import { SkeletonBlock } from "@/components/custom/blocks/SkeletonBlock";
-
-export default function StaticSkeleton() {
-  return <SkeletonBlock variant="card" width="100%" height="auto" animation="none" />;
-}`;
-
-export const usageCustom = `import { SkeletonBlock } from "@/components/custom/blocks/SkeletonBlock";
-
-// Custom atomic composition with explicit width, height and radius props
-export default function CustomSkeleton() {
-  return (
-    <div className="flex gap-4 p-6 border border-border rounded-xl w-full max-w-sm">
-      <SkeletonBlock variant="custom" width={64} height={64} radius="1rem" />
-      <div className="flex flex-col gap-2 flex-1 pt-1">
-        <SkeletonBlock variant="custom" width="100%" height={16} radius="4px" />
-        <SkeletonBlock variant="custom" width="70%" height={16} radius="4px" />
-        <SkeletonBlock variant="custom" width="40%" height={12} radius="4px" className="mt-2" />
-      </div>
-    </div>
-  );
-}`;
+export const demo = "src/preview/demos/skeleton-demo.tsx";
+export const skeletonCode = extractCode("src/components/custom/blocks/SkeletonBlock.tsx");
 
 <ExampleShowcase minHeight={260} headingLevel={2}
   name="skeleton"
@@ -75,141 +20,103 @@ export default function CustomSkeleton() {
   installation={<Installation name="skeleton" usage="below" />}
   examples={[
     {
-      title: "Card",
-      description: "A composite placeholder that mirrors a media card layout.",
+      title: "Feed post",
+      description: "An avatar row, three lines of text, an image and an action row.",
       propNotes: [
-        {
-          prop: "variant",
-          value: '"card"',
-          effect:
-            "outputs a pre-arranged composite rather than a single shape.",
-        },
-        {
-          prop: "animation",
-          value: '"shimmer"',
-          effect:
-            "is the default — a gradient sliding across the placeholder.",
-        },
+        { lead: "Wrap", prop: "SkeletonGroup", effect: "around the shapes: it announces \"loading\" once and sets one animation for all of them." },
+        { prop: "className", effect: "on each `Skeleton` sets its size and radius. Mirror the real element." },
       ],
-      props: { variant: "card" },
-      usage: usageCard,
-      code: extractCode("src/components/custom/blocks/SkeletonBlock.tsx"),
+      props: { example: "post" },
+      ground: "stone",
+      usage: extractSnippet(demo, "post"),
+      code: skeletonCode,
     },
     {
-      title: "Profile",
-      propNotes: [
-        {
-          lead: "Use",
-          prop: "variant",
-          value: '"profile"',
-          effect:
-            "for an avatar with two text lines beside it.",
-        },
-      ],
-      props: { variant: "profile" },
-      usage: usageProfile,
+      title: "Product grid",
+      description: "Image tiles with a title, a note and a price row. The third card hides on small screens.",
+      props: { example: "products" },
+      ground: "stone",
+      usage: extractSnippet(demo, "products"),
     },
     {
-      title: "Text",
-      propNotes: [
-        {
-          lead: "Use",
-          prop: "variant",
-          value: '"text"',
-          effect:
-            "for stacked paragraph lines.",
-        },
-      ],
-      props: { variant: "text" },
-      usage: usageText,
+      title: "Profile card",
+      description: "A cover, an avatar that overlaps it, stat tiles and two buttons.",
+      props: { example: "profile" },
+      ground: "stone",
+      usage: extractSnippet(demo, "profile"),
     },
     {
-      title: "Rectangle",
-      propNotes: [
-        {
-          lead: "Use",
-          prop: "variant",
-          value: '"rect"',
-          effect:
-            "as a block placeholder for images and charts. It is the default.",
-        },
-      ],
-      props: { variant: "rect" },
-      usage: usageRect,
+      title: "Dashboard",
+      description: "Metric tiles over a chart. The bars take their heights from a plain array.",
+      props: { example: "dashboard" },
+      ground: "stone",
+      usage: extractSnippet(demo, "dashboard"),
     },
     {
-      title: "Circle",
-      propNotes: [
-        {
-          lead: "Use",
-          prop: "variant",
-          value: '"circle"',
-          effect:
-            "for avatars and round icon slots.",
-        },
-      ],
-      props: { variant: "circle" },
-      usage: usageCircle,
+      title: "Table rows",
+      description: "A header and five rows. The status badge drops out below 640 px.",
+      props: { example: "invoices" },
+      ground: "stone",
+      usage: extractSnippet(demo, "invoices"),
     },
     {
-      title: "Pulse animation",
-      propNotes: [
-        {
-          lead: "Use",
-          prop: "animation",
-          value: '"pulse"',
-          effect:
-            "for the classic fading placeholder instead of the sliding shimmer.",
-        },
-      ],
-      props: { variant: "card", animation: "pulse" },
-      usage: usagePulse,
+      title: "Conversation",
+      description: "Alternating bubbles with a flat corner on the sender's side.",
+      props: { example: "chat" },
+      ground: "stone",
+      usage: extractSnippet(demo, "chat"),
     },
     {
-      title: "No animation",
+      title: "Loading to loaded",
+      description: "`SkeletonSwap` blurs the placeholders out and the real rows in. The Tabs pill reloads it on every switch. Needs `tabs`.",
       propNotes: [
-        {
-          lead: "Use",
-          prop: "animation",
-          value: '"none"',
-          effect:
-            "for a static placeholder — the right choice under `prefers-reduced-motion`.",
-        },
+        { lead: "Pass", prop: "loading", effect: "from your fetch state, `skeleton` for the placeholders and the real content as children." },
+        { prop: "data-arrive", effect: "on a child makes it arrive on its own, one after another." },
       ],
-      props: { variant: "card", animation: "none" },
-      usage: usageNone,
+      props: { example: "team" },
+      ground: "stone",
+      usage: extractSnippet(demo, "team"),
     },
     {
-      title: "Custom composition",
+      title: "Activity list",
+      description: "The default: a soft light sweeps every placeholder in step, then rests.",
       propNotes: [
-        {
-          lead: "Use",
-          prop: "variant",
-          value: '"custom"',
-          effect:
-            "to build atomic pieces yourself.",
-        },
-        {
-          prop: "width",
-          effect:
-            "`height` and `radius` take a number or a CSS string, and are set inline so they override Tailwind classes.",
-        },
+        { lead: "Leave", prop: "animation", effect: "unset for the shimmer. All shapes share one clock, so they never drift apart." },
       ],
-      props: { variant: "custom" },
-      usage: usageCustom,
+      props: { example: "activity" },
+      ground: "stone",
+      usage: extractSnippet(demo, "activity"),
+    },
+    {
+      title: "Pulse",
+      description: "A slow breath instead of a sweep.",
+      propNotes: [
+        { lead: "Set", prop: "animation", value: '"pulse"', effect: "on the group, or on a single `Skeleton`." },
+      ],
+      props: { example: "activityPulse" },
+      ground: "stone",
+      usage: extractSnippet(demo, "activityPulse"),
+    },
+    {
+      title: "Static",
+      description: "No motion at all. Reduced-motion users get this automatically.",
+      propNotes: [
+        { lead: "Set", prop: "animation", value: '"none"', effect: "for a still placeholder." },
+      ],
+      props: { example: "activityStatic" },
+      ground: "stone",
+      usage: extractSnippet(demo, "activityStatic"),
     },
   ]}
 />
 
-
-
 ## About Shadcn Skeleton
 
-**What it is.** `SkeletonBlock` provides ready-made composite placeholders (`card`, `profile`, `text`, `rect`, `circle`) and atomic `custom` shapes (`width`, `height`, `radius`) with `shimmer`, `pulse`, or `none` animations.
+**What it is.** `Skeleton` is one soft placeholder shape. `SkeletonText` stacks paragraph lines, `SkeletonGroup` marks a region as loading, and `SkeletonSwap` replaces the placeholders with the real content when your data arrives.
 
-**How it is built.** Injects pure CSS `@keyframes` for the sliding shimmer (no `globals.css` changes needed) and applies `width`, `height`, and `radius` inline so exact dimensions override utility classes.
+**How it is built.** No animation library and no global CSS: the sweep and the pulse run on the Web Animations API, and every placeholder is pinned to the document clock so they move as one light. Colours are a tonal step of `foreground`, so any theme preset restyles them. `prefers-reduced-motion` shows still placeholders, and the swap shows the content at once.
 
-**When to use it.** Use `SkeletonBlock` while data is fetching to preserve layout geometry and prevent layout shifts. For compact spinners or indeterminate bars, use <DocLink to="loader">Loader</DocLink>.
+**When to use it.** Use it when you know the shape of what is coming: cards, rows, tables, charts. Match the real element's size and radius so nothing jumps when the content lands. For a single action or an unknown shape, use <DocLink to="loader">Loader</DocLink>.
 
 ## For AI agents
 
@@ -217,17 +124,19 @@ export default function CustomSkeleton() {
 
 **When to use**
 
-- Layout-preserving loading placeholders for cards, profiles, avatars, and text blocks (`shimmer`, `pulse`, `none`)
+- Layout-preserving placeholders for lists, cards, profiles, tables and charts while data loads
+- A smooth hand-off from placeholders to loaded content (`SkeletonSwap`)
 
 **When not to use**
 
-- Inline spinners or indeterminate bars — use <DocLink to="loader">Loader</DocLink>
-- Percentage progress indicators — use <DocLink to="progress">Progress</DocLink>
+- A spinner for one button or an unknown shape: use <DocLink to="loader">Loader</DocLink>
+- A known percentage: use <DocLink to="progress">Progress</DocLink>
 
 **Agent notes**
 
-- Named export: `import { SkeletonBlock } from "@/components/custom/blocks/SkeletonBlock"`
-- Use `animation="none"` for static placeholders under `prefers-reduced-motion`
+- Imports: `import { Skeleton, SkeletonText, SkeletonGroup, SkeletonSwap } from "@/components/custom/blocks/SkeletonBlock"`
+- Size each `Skeleton` with `className` (`h-3 w-2/3 rounded-full`). Copy the geometry of the real element.
+- `SkeletonBlock` still exists but is deprecated: compose the parts above instead.
 
 </AgentBrief>
 
@@ -236,105 +145,56 @@ export default function CustomSkeleton() {
 <div className="overflow-x-auto">
   <table>
     <thead>
-      <tr>
-        <th>Prop</th>
-        <th>Type</th>
-        <th>Default</th>
-        <th>Description</th>
-      </tr>
+      <tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr>
     </thead>
     <tbody>
       <tr>
-        <td>
-          <code>variant</code>
-        </td>
-        <td>
-          <code>
-            "rect" | "circle" | "text" | "profile" | "card" | "custom"
-          </code>
-        </td>
-        <td>
-          <code>"rect"</code>
-        </td>
-        <td>
-          Determines the structural shape. <code>profile</code> and{" "}
-          <code>card</code> output pre-arranged composite layouts.
-        </td>
+        <td><code>Skeleton · animation</code></td>
+        <td><code>"shimmer" | "pulse" | "none"</code></td>
+        <td>inherited</td>
+        <td>Overrides the group's animation for one shape. Size and radius come from <code>className</code>.</td>
       </tr>
       <tr>
-        <td>
-          <code>animation</code>
-        </td>
-        <td>
-          <code>"pulse" | "shimmer" | "none"</code>
-        </td>
-        <td>
-          <code>"shimmer"</code>
-        </td>
-        <td>
-          Determines the loading animation style. <code>shimmer</code> slides a
-          gradient, <code>pulse</code> fades opacity.
-        </td>
+        <td><code>SkeletonText · lines</code></td>
+        <td><code>number</code></td>
+        <td><code>3</code></td>
+        <td>Paragraph lines. The last one is shorter.</td>
       </tr>
       <tr>
-        <td>
-          <code>width</code>
-        </td>
-        <td>
-          <code>string | number</code>
-        </td>
-        <td>
-          <code>undefined</code>
-        </td>
-        <td>
-          Sets an exact inline width (e.g. <code>200</code> or{" "}
-          <code>"50%"</code>). Overrides Tailwind utility classes.
-        </td>
+        <td><code>SkeletonText · lastLineWidth</code></td>
+        <td><code>string</code></td>
+        <td><code>"62%"</code></td>
+        <td>Width of the final line.</td>
       </tr>
       <tr>
-        <td>
-          <code>height</code>
-        </td>
-        <td>
-          <code>string | number</code>
-        </td>
-        <td>
-          <code>undefined</code>
-        </td>
-        <td>
-          Sets an exact inline height (e.g. <code>48</code> or{" "}
-          <code>"100vh"</code>). Overrides Tailwind utility classes.
-        </td>
+        <td><code>SkeletonGroup · animation</code></td>
+        <td><code>"shimmer" | "pulse" | "none"</code></td>
+        <td><code>"shimmer"</code></td>
+        <td>One animation for every shape inside.</td>
       </tr>
       <tr>
-        <td>
-          <code>radius</code>
-        </td>
-        <td>
-          <code>string | number</code>
-        </td>
-        <td>
-          <code>undefined</code>
-        </td>
-        <td>
-          Sets an exact border-radius (e.g. <code>"1rem"</code> or{" "}
-          <code>8</code>). Useful for perfect circles or custom rounding.
-        </td>
+        <td><code>SkeletonGroup · label</code></td>
+        <td><code>string</code></td>
+        <td><code>"Loading"</code></td>
+        <td>Announced once to screen readers (<code>role="status"</code>, <code>aria-busy</code>).</td>
       </tr>
       <tr>
-        <td>
-          <code>className</code>
-        </td>
-        <td>
-          <code>string</code>
-        </td>
-        <td>
-          <code>undefined</code>
-        </td>
-        <td>
-          Allows you to pass custom Tailwind classes to manage layout
-          constraints like margins or max-widths.
-        </td>
+        <td><code>SkeletonSwap · loading</code></td>
+        <td><code>boolean</code></td>
+        <td>required</td>
+        <td>Show the skeleton while true.</td>
+      </tr>
+      <tr>
+        <td><code>SkeletonSwap · skeleton</code></td>
+        <td><code>ReactNode</code></td>
+        <td>required</td>
+        <td>The placeholders. Mirror the shape of the children.</td>
+      </tr>
+      <tr>
+        <td><code>SkeletonSwap · animation, label</code></td>
+        <td><code>same as SkeletonGroup</code></td>
+        <td>—</td>
+        <td>Passed to the group that wraps <code>skeleton</code>.</td>
       </tr>
     </tbody>
   </table>
@@ -342,28 +202,33 @@ export default function CustomSkeleton() {
 
 ## Works with other components
 
-- Mirror the geometry of <DocLink to="card">Card</DocLink>, <DocLink to="item">Item</DocLink>, and <DocLink to="table">Table</DocLink> rows while loading.
-- Pair with <DocLink to="loader">Loader</DocLink> for action button or overlay spinners.
+- Wrap the rows of a <DocLink to="tabs">Tabs</DocLink> panel in `SkeletonSwap` so each tab loads with placeholders, as in the last example.
+- Mirror <DocLink to="card">Card</DocLink>, <DocLink to="item">Item</DocLink> and <DocLink to="table">Table</DocLink> geometry while their data loads.
+- Use <DocLink to="loader">Loader</DocLink> instead for a spinner on one action.
 
 ## How do I add a loading skeleton in React with Tailwind?
 
-Render `SkeletonBlock` with a `variant` that matches what is loading: `"card"`, `"profile"`, `"text"`, `"rect"` or `"circle"`. Swap it for the real content when your data arrives. `card` and `profile` output ready-made composite layouts with several placeholder shapes.
+Build the placeholder from `Skeleton` shapes inside a `SkeletonGroup`, sized with `className` to match the real element. Render it while your fetch is pending, or hand both to `SkeletonSwap` and pass `loading`.
 
-## Do I need to add shimmer keyframes to globals.css?
+## Do I need keyframes or a global stylesheet?
 
-No. `SkeletonBlock` injects its own CSS `@keyframes` for the sliding shimmer, so nothing in your global stylesheet changes. It uses no animation library, which keeps it light on pages that show many placeholders at once.
+No. The motion uses the Web Animations API from inside the component, so nothing is added to `globals.css`, and no animation package is installed.
 
-## How do I switch between shimmer and pulse animations?
+## How do I change the animation?
 
-Set `animation` to `"shimmer"`, `"pulse"` or `"none"`. `shimmer` is the default and slides a gradient across the shape, `pulse` fades its opacity, and `none` leaves a static placeholder. Use `none` where you want no motion at all.
+Set `animation` to `"shimmer"` (default), `"pulse"` or `"none"` on a `SkeletonGroup` or `SkeletonSwap`. A single `Skeleton` can override it with its own `animation`.
 
-## How do I make a skeleton with a custom size or shape?
+## How does the swap to real content work?
 
-Use `variant="custom"` with `width`, `height` and `radius`. Each takes a number in pixels or a CSS string such as `"50%"` or `"100vh"`, and these inline values override Tailwind utility classes. A matching `width`, `height` and `radius` makes a perfect circle.
+`SkeletonSwap` blurs the placeholders out over 180 ms, then blurs the content in from 8 px below. Children marked `data-arrive` arrive one after another, and the first render never animates.
 
-## How do I make skeletons match my real layout?
+## How do I stop layout shift when data arrives?
 
-Give each `SkeletonBlock` the same dimensions as the content it stands in for, using `width`, `height` and `className` for margins or max-width. Matching the geometry of the final <DocLink to="card">Card</DocLink> or table row avoids layout shift when real data loads.
+Give every `Skeleton` the width, height and radius of the element it stands in for, and keep the group's outer size equal to the loaded block.
+
+## Is it accessible?
+
+`SkeletonGroup` renders `role="status"` with `aria-busy` and a screen-reader label, while the shapes are `aria-hidden`. Under `prefers-reduced-motion` the shapes stay still.
 
 <DocsJsonLd slug="skeleton" />
 <FaqJsonLd slug="skeleton" />

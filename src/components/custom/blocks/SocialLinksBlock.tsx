@@ -1,15 +1,19 @@
 "use client";
 
+import { blurIn, arriveIn, useHoverPill } from "@/lib/animate";
+import { ArrowUpRightIcon, CheckIcon, CopyIcon, MailIcon, Share2Icon, XIcon } from "@/components/custom/ui/animated-icons";
 import { cn } from "@/lib/utils";
-import { Mail } from "lucide-react";
-import React from "react";
+import React, { useCallback, useEffect, useId, useImperativeHandle, useRef, useState } from "react";
 
 // ==========================================
 // SOCIAL LINKS — a row of brand marks that link out
 // ==========================================
-// Footers, profile cards, "follow us" strips, author bylines: anywhere a page
-// points at its social accounts. Pass the networks you have; the row draws
-// one tile per link and nothing for the ones you leave out.
+// Parts, one set of brand marks (each in its brand colour unless you ask for `tone="mono"`):
+//   SocialLinks         a row of icons (footers, bylines, "follow us" strips)
+//   SocialLinkList      a card of rows with name, handle and an arrow ("Connect")
+//   SocialSharePopover  a bubble with a tail above any trigger: a list of apps or a row of icons
+//   SocialShareFan      a round button that fans its links out on an arc
+//   SocialCopyField     a read-only link field with a copy button
 
 /**
  * Brand marks as inline SVG.
@@ -18,7 +22,7 @@ import React from "react";
  * any current version. Inlining the paths keeps this component working
  * regardless of which icon set — or which version of it — you have installed.
  */
-type MarkProps = { className?: string };
+type MarkProps = { className?: string; /** Paint the mark in its own colours (Instagram gets its gradient). */ brand?: boolean };
 
 const X = ({ className }: MarkProps) => (
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden className={className}>
@@ -44,11 +48,25 @@ const YouTube = ({ className }: MarkProps) => (
   </svg>
 );
 
-const Instagram = ({ className }: MarkProps) => (
-  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden className={className}>
-    <path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913a5.9 5.9 0 0 0 1.384 2.126A5.9 5.9 0 0 0 4.14 23.37c.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558a5.9 5.9 0 0 0 2.126-1.384 5.9 5.9 0 0 0 1.384-2.126c.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913a5.9 5.9 0 0 0-1.384-2.126A5.9 5.9 0 0 0 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0m0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227a3.8 3.8 0 0 1-.899 1.382 3.74 3.74 0 0 1-1.38.896c-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07s-3.586-.015-4.859-.074c-1.171-.061-1.816-.256-2.236-.421a3.7 3.7 0 0 1-1.379-.899 3.64 3.64 0 0 1-.9-1.38c-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844s.016-3.586.061-4.861c.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06zm0 3.678a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324M12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8m7.846-10.405a1.441 1.441 0 0 1-2.88 0 1.44 1.44 0 0 1 2.88 0" />
-  </svg>
-);
+const Instagram = ({ className, brand }: MarkProps) => {
+  const id = useId();
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden className={className}>
+      {brand && (
+        <defs>
+          <linearGradient id={id} x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stopColor="#FEDA75" />
+            <stop offset="0.25" stopColor="#FA7E1E" />
+            <stop offset="0.5" stopColor="#D62976" />
+            <stop offset="0.75" stopColor="#962FBF" />
+            <stop offset="1" stopColor="#4F5BD5" />
+          </linearGradient>
+        </defs>
+      )}
+      <path fill={brand ? `url(#${id})` : "currentColor"} d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913a5.9 5.9 0 0 0 1.384 2.126A5.9 5.9 0 0 0 4.14 23.37c.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558a5.9 5.9 0 0 0 2.126-1.384 5.9 5.9 0 0 0 1.384-2.126c.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913a5.9 5.9 0 0 0-1.384-2.126A5.9 5.9 0 0 0 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0m0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227a3.8 3.8 0 0 1-.899 1.382 3.74 3.74 0 0 1-1.38.896c-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07s-3.586-.015-4.859-.074c-1.171-.061-1.816-.256-2.236-.421a3.7 3.7 0 0 1-1.379-.899 3.64 3.64 0 0 1-.9-1.38c-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844s.016-3.586.061-4.861c.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06zm0 3.678a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324M12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8m7.846-10.405a1.441 1.441 0 0 1-2.88 0 1.44 1.44 0 0 1 2.88 0" />
+    </svg>
+  );
+};
 
 const Facebook = ({ className }: MarkProps) => (
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden className={className}>
@@ -68,6 +86,24 @@ const Dribbble = ({ className }: MarkProps) => (
   </svg>
 );
 
+const Gmail = ({ className }: MarkProps) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden className={className}>
+    <path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z" />
+  </svg>
+);
+
+const WhatsApp = ({ className }: MarkProps) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden className={className}>
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z" />
+  </svg>
+);
+
+const Telegram = ({ className }: MarkProps) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden className={className}>
+    <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
+  </svg>
+);
+
 export type SocialNetwork =
   | "x"
   | "github"
@@ -77,7 +113,12 @@ export type SocialNetwork =
   | "facebook"
   | "discord"
   | "dribbble"
+  | "whatsapp"
+  | "telegram"
+  | "gmail"
   | "email";
+
+const Mail = ({ className }: MarkProps) => <MailIcon className={className} aria-hidden />;
 
 const NETWORKS: Record<SocialNetwork, { label: string; Mark: React.ComponentType<MarkProps> }> = {
   x: { label: "X", Mark: X },
@@ -88,7 +129,10 @@ const NETWORKS: Record<SocialNetwork, { label: string; Mark: React.ComponentType
   facebook: { label: "Facebook", Mark: Facebook },
   discord: { label: "Discord", Mark: Discord },
   dribbble: { label: "Dribbble", Mark: Dribbble },
-  email: { label: "Email", Mark: ({ className }) => <Mail className={className} aria-hidden /> },
+  whatsapp: { label: "WhatsApp", Mark: WhatsApp },
+  telegram: { label: "Telegram", Mark: Telegram },
+  gmail: { label: "Gmail", Mark: Gmail },
+  email: { label: "Email", Mark: Mail },
 };
 
 export interface SocialLink {
@@ -96,249 +140,264 @@ export interface SocialLink {
   href: string;
   /** Accessible name. Defaults to the network's name, e.g. "GitHub". */
   label?: string;
+  /** Shown under the name in `SocialLinkList`, e.g. `@avaraui`. */
+  handle?: string;
 }
 
-export type SocialLinksVariant = "tile" | "outline" | "ghost" | "expand-reveal" | "expand-replace";
+export type SocialLinksVariant = "pill" | "tile" | "ghost" | "solid";
+/** `brand` (the default) paints each mark in its own colour; `mono` draws every mark in the text colour. */
+export type SocialTone = "mono" | "brand";
 export type SocialLinksSize = "sm" | "md" | "lg";
-export type SocialLinksExpandDirection = "right" | "left" | "top" | "bottom";
 
-export interface SocialLinksProps extends React.HTMLAttributes<HTMLDivElement> {
-  links: SocialLink[];
-  /** `tile` sits on a soft fill, `outline` on a border, `ghost` on nothing, `expand-reveal` reveals icons beside button on hover, `expand-replace` hides button on hover and reveals icons starting from button position. */
-  variant?: SocialLinksVariant;
-  size?: SocialLinksSize;
-  /** Direction in which social icons reveal in `expand-reveal` and `expand-replace` modes. Defaults to `"right"`. */
-  expandDirection?: SocialLinksExpandDirection;
+interface LinkBehaviour {
   /**
    * The element used for links. Defaults to a plain `a`. In Next.js, pass
    * `next/link` to keep client-side navigation for internal hrefs.
    */
   linkComponent?: React.ElementType;
-  /** Open every link in a new tab. On by default — these point off-site. */
+  /** Open absolute `http(s)` links in a new tab. On by default: these point off-site. `mailto:`, `#` and relative hrefs are exempt. */
   external?: boolean;
 }
 
-const SIZES: Record<SocialLinksSize, { tile: string; mark: string }> = {
-  sm: { tile: "size-8 rounded-lg", mark: "size-3.5" },
-  md: { tile: "size-10 rounded-xl", mark: "size-4" },
-  lg: { tile: "size-12 rounded-2xl", mark: "size-5" },
+// ==========================================
+// Shared tables and helpers
+// ==========================================
+
+const SOFT = "ease-[cubic-bezier(0.22,1,0.36,1)]";
+const WELL = "bg-[#F7F7F6] dark:bg-background/50";
+const SURFACE_SHADOW = "shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]";
+const TRAY_SHADOW = "shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]";
+const PILL_SHADOW = "shadow-[0_1px_2px_rgba(0,0,0,0.06),0_6px_14px_-6px_rgba(0,0,0,0.16)]";
+const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+
+const SIZES: Record<SocialLinksSize, { item: string; mark: string }> = {
+  sm: { item: "size-8", mark: "size-3.5" },
+  md: { item: "size-9 sm:size-10", mark: "size-4" },
+  lg: { item: "size-10 sm:size-12", mark: "size-[1.125rem] sm:size-5" },
 };
 
-const VARIANTS: Record<Exclude<SocialLinksVariant, "expand-reveal" | "expand-replace">, string> = {
-  tile: "bg-muted/60 text-muted-foreground hover:bg-white/20 hover:text-white transition-all duration-200",
-  outline: "border border-border text-muted-foreground hover:border-white/40 hover:bg-white/20 hover:text-white transition-all duration-200",
-  ghost: "text-muted-foreground hover:bg-white/20 hover:text-white transition-all duration-200",
+/** Brand colour of each mark. X and GitHub are black, so they follow the text colour and stay visible in dark mode. */
+const BRAND: Record<SocialNetwork, string> = {
+  x: "text-foreground",
+  github: "text-foreground",
+  linkedin: "text-[#0A66C2]",
+  youtube: "text-[#FF0000]",
+  instagram: "text-foreground",
+  facebook: "text-[#1877F2]",
+  discord: "text-[#5865F2]",
+  dribbble: "text-[#EA4C89]",
+  whatsapp: "text-[#25D366]",
+  telegram: "text-[#26A5E4]",
+  gmail: "text-[#EA4335]",
+  email: "text-foreground",
 };
+
+/** The `solid` look: a round fill in the brand colour with a white mark. X and GitHub follow the theme so they stay visible in dark mode. */
+const BRAND_FILL: Record<SocialNetwork, string> = {
+  x: "bg-foreground text-background",
+  github: "bg-foreground text-background",
+  linkedin: "bg-[#0A66C2] text-white",
+  youtube: "bg-[#FF0000] text-white",
+  instagram: "bg-gradient-to-tr from-[#FEDA75] via-[#D62976] to-[#4F5BD5] text-white",
+  facebook: "bg-[#1877F2] text-white",
+  discord: "bg-[#5865F2] text-white",
+  dribbble: "bg-[#EA4C89] text-white",
+  whatsapp: "bg-[#25D366] text-white",
+  telegram: "bg-[#26A5E4] text-white",
+  gmail: "bg-[#EA4335] text-white",
+  email: `${WELL} text-foreground`,
+};
+
+/** Text colour of a mark: its brand colour, or the quiet default that darkens on hover. */
+const markColor = (network: SocialNetwork, tone: SocialTone) =>
+  tone === "brand" ? BRAND[network] : "text-muted-foreground hover:text-foreground";
+
+/** One lookup per skin: the track the row sits on, each item, and the sliding hover pill (if any). */
+const SURFACES: Record<SocialLinksVariant, { track: string; item: string; hover: string | null }> = {
+  pill: {
+    track: `inline-flex max-w-full flex-wrap items-center rounded-[1.5rem] p-1 ${WELL}`,
+    item: "rounded-full",
+    hover: `bg-card ${PILL_SHADOW}`,
+  },
+  tile: {
+    track: "flex flex-wrap items-center gap-2",
+    item: `rounded-xl bg-card ${SURFACE_SHADOW} hover:-translate-y-0.5 hover:shadow-[0_1px_2px_rgba(0,0,0,0.05),0_16px_32px_-14px_rgba(0,0,0,0.24)]`,
+    hover: null,
+  },
+  ghost: {
+    track: "flex flex-wrap items-center gap-1",
+    item: "rounded-full",
+    hover: "bg-foreground/[0.06]",
+  },
+  solid: {
+    track: "flex flex-wrap items-start gap-3",
+    item: "rounded-full",
+    hover: null,
+  },
+};
+
+/** Copies text and reports it for a moment, so a button can turn its icon into a check. */
+function useCopy(getText: () => string) {
+  const [copied, setCopied] = useState(false);
+  const timer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(getText());
+      setCopied(true);
+      window.clearTimeout(timer.current);
+      timer.current = window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      /* clipboard blocked: the button simply does nothing */
+    }
+  };
+  return { copied, copy };
+}
+
+/** While `open`, an outside press or Escape closes it (Escape also returns focus to the trigger). */
+function useDismiss(
+  open: boolean,
+  close: () => void,
+  rootRef: React.RefObject<HTMLElement | null>,
+  triggerRef: React.RefObject<HTMLElement | null>,
+) {
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: PointerEvent) => {
+      if (!rootRef.current?.contains(e.target as Node)) close();
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      close();
+      triggerRef.current?.focus();
+    };
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open, close, rootRef, triggerRef]);
+}
+
+/** One arriving cell: it blurs and scales in `i` steps after the surface starts to open, and leaves at once. */
+const reveal = (open: boolean, i: number, start = 160, step = 40) => ({
+  style: { transitionDelay: open ? `${start + i * step}ms` : "0ms" },
+  className: cn(
+    "transition-[opacity,filter,transform] duration-500 motion-reduce:transition-none",
+    SOFT,
+    open ? "scale-100 opacity-100 [filter:none]" : "scale-75 opacity-0 [filter:blur(6px)]",
+  ),
+});
+
+/** The two icons of a toggle, one blurring out as the other blurs in. */
+const SWAP = "absolute transition-[opacity,filter,transform] duration-500 motion-reduce:transition-none";
+const swapIn = (on: boolean) => (on ? "opacity-100 [filter:none]" : "scale-75 opacity-0 [filter:blur(4px)]");
+
+function linkProps({ network, href, label }: SocialLink, external: boolean) {
+  const name = label ?? NETWORKS[network].label;
+  return {
+    href,
+    "aria-label": name,
+    ...(external && /^https?:\/\//.test(href) ? { target: "_blank", rel: "noopener noreferrer" } : {}),
+  };
+}
+
+const keyOf = ({ network, href }: SocialLink) => `${network}-${href}`;
+
+// ==========================================
+// SocialLinks: a row of icons
+// ==========================================
+
+export interface SocialLinksProps extends React.HTMLAttributes<HTMLDivElement>, LinkBehaviour {
+  links: SocialLink[];
+  /** `pill` sits on one soft track with a pill that slides to the hovered icon, `tile` is a row of separate cards, `ghost` has no fill until hover, `solid` is a round fill in each brand colour with a white mark. */
+  variant?: SocialLinksVariant | "outline";
+  size?: SocialLinksSize;
+  tone?: SocialTone;
+  /** Write each network's name under its icon. Meant for `solid`. */
+  labels?: boolean;
+}
 
 export const SocialLinks = React.forwardRef<HTMLDivElement, SocialLinksProps>(
-  (
-    {
-      links,
-      variant = "tile",
-      size = "md",
-      expandDirection = "right",
-      linkComponent: Link = "a",
-      external = true,
-      className,
-      ...props
-    },
-    ref,
-  ) => {
+  ({ links, variant = "pill", size = "md", tone = "brand", labels = false, linkComponent: Link = "a", external = true, className, ...props }, ref) => {
+    const rootRef = useRef<HTMLDivElement>(null);
+    useImperativeHandle(ref, () => rootRef.current as HTMLDivElement);
+    const { containerProps, pillRef, hide } = useHoverPill<HTMLDivElement>();
+    // `outline` was a bordered look; borders are gone, the pill track replaces it.
+    const surface = SURFACES[variant === "outline" ? "pill" : variant];
     const s = SIZES[size];
 
-    if (variant === "expand-replace") {
-      const containerPositionStyles: Record<SocialLinksExpandDirection, string> = {
-        right: "left-0 top-1/2 -translate-y-1/2 flex-row max-w-0 group-hover:max-w-[500px]",
-        left: "right-0 top-1/2 -translate-y-1/2 flex-row-reverse max-w-0 group-hover:max-w-[500px]",
-        top: "bottom-0 left-1/2 -translate-x-1/2 flex-col-reverse max-h-0 group-hover:max-h-[500px]",
-        bottom: "top-0 left-1/2 -translate-x-1/2 flex-col max-h-0 group-hover:max-h-[500px]",
-      };
-
-      const itemInitialTranslate: Record<SocialLinksExpandDirection, string> = {
-        right: "scale-0 opacity-0",
-        left: "scale-0 opacity-0",
-        top: "scale-0 opacity-0",
-        bottom: "scale-0 opacity-0",
-      };
-
-      return (
-        <div
-          ref={ref}
-          className={cn("group relative inline-flex items-center justify-center", className)}
-          {...props}
-        >
-          {/* Main Trigger Share Button (Hides on hover with smooth fade & scale down) */}
-          <button
-            type="button"
-            aria-label="Share"
-            className={cn(
-              "relative z-10 inline-flex items-center justify-center font-medium transition-all duration-300 shadow-sm cursor-pointer select-none shrink-0",
-              "group-hover:opacity-0 group-hover:scale-50 group-hover:pointer-events-none",
-              s.tile,
-              "bg-muted/80 text-foreground border border-border/60 hover:shadow-md"
-            )}
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className={s.mark}
-            >
-              <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
-              <polyline points="16 6 12 2 8 6" />
-              <line x1="12" y1="2" x2="12" y2="15" />
-            </svg>
-          </button>
-
-          {/* Staggered Expandable Icons Container starting directly from Share button position (Fade & scale pop-in) */}
-          <div
-            className={cn(
-              "absolute flex items-center gap-2.5 opacity-0 pointer-events-none overflow-hidden transition-all duration-500 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:opacity-100 group-hover:pointer-events-auto z-20",
-              containerPositionStyles[expandDirection]
-            )}
-          >
-            {links.map(({ network, href, label }, index) => {
-              const { label: name, Mark } = NETWORKS[network];
-              const isMail = href.startsWith("mailto:");
-              return (
-                <Link
-                  key={`${network}-${href}`}
-                  href={href}
-                  aria-label={label ?? name}
-                  title={label ?? name}
-                  {...(external && !isMail ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  style={{
-                    transitionDelay: `${index * 60}ms`,
-                  }}
-                  className={cn(
-                    "inline-flex shrink-0 items-center justify-center transition-all duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)]",
-                    itemInitialTranslate[expandDirection],
-                    "group-hover:scale-100 opacity-0 group-hover:opacity-100",
-                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-                    s.tile,
-                    "bg-muted/90 text-muted-foreground hover:bg-primary hover:text-primary-foreground hover:scale-110 shadow-md border border-border/40"
-                  )}
-                >
-                  <Mark className={s.mark} />
-                </Link>
-              );
-            })}
-          </div>
-        </div>
-      );
-    }
-
-    if (variant === "expand-reveal") {
-      const containerPositionStyles: Record<SocialLinksExpandDirection, string> = {
-        right: "left-full top-1/2 -translate-y-1/2 ml-3 flex-row max-w-0 group-hover:max-w-[500px]",
-        left: "right-full top-1/2 -translate-y-1/2 mr-3 flex-row-reverse max-w-0 group-hover:max-w-[500px]",
-        top: "bottom-full left-1/2 -translate-x-1/2 mb-3 flex-col-reverse max-h-0 group-hover:max-h-[500px]",
-        bottom: "top-full left-1/2 -translate-x-1/2 mt-3 flex-col max-h-0 group-hover:max-h-[500px]",
-      };
-
-      const itemInitialTranslate: Record<SocialLinksExpandDirection, string> = {
-        right: "-translate-x-6",
-        left: "translate-x-6",
-        top: "translate-y-6",
-        bottom: "-translate-y-6",
-      };
-
-      return (
-        <div
-          ref={ref}
-          className={cn("group relative inline-flex items-center justify-center", className)}
-          {...props}
-        >
-          {/* Icon-Only Share Button Trigger (Position Fixed) */}
-          <button
-            type="button"
-            aria-label="Share"
-            className={cn(
-              "relative z-10 inline-flex items-center justify-center font-medium transition-all duration-300 group-hover:bg-primary group-hover:text-primary-foreground shadow-sm cursor-pointer select-none shrink-0",
-              s.tile,
-              "bg-muted/80 text-foreground border border-border/60 hover:shadow-md"
-            )}
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className={s.mark}
-            >
-              <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
-              <polyline points="16 6 12 2 8 6" />
-              <line x1="12" y1="2" x2="12" y2="15" />
-            </svg>
-          </button>
-
-          {/* Staggered Expandable Icons Container */}
-          <div
-            className={cn(
-              "absolute flex items-center gap-2.5 opacity-0 pointer-events-none overflow-hidden transition-all duration-700 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-100 group-hover:pointer-events-auto",
-              containerPositionStyles[expandDirection]
-            )}
-          >
-            {links.map(({ network, href, label }, index) => {
-              const { label: name, Mark } = NETWORKS[network];
-              const isMail = href.startsWith("mailto:");
-              return (
-                <Link
-                  key={`${network}-${href}`}
-                  href={href}
-                  aria-label={label ?? name}
-                  title={label ?? name}
-                  {...(external && !isMail ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  style={{
-                    transitionDelay: `${index * 90}ms`,
-                  }}
-                  className={cn(
-                    "inline-flex shrink-0 items-center justify-center transition-all duration-500 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)]",
-                    itemInitialTranslate[expandDirection],
-                    "group-hover:translate-x-0 group-hover:translate-y-0 scale-50 group-hover:scale-100 opacity-0 group-hover:opacity-100",
-                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-                    s.tile,
-                    "bg-muted/90 text-muted-foreground hover:bg-primary hover:text-primary-foreground hover:scale-110 shadow-md border border-border/40"
-                  )}
-                >
-                  <Mark className={s.mark} />
-                </Link>
-              );
-            })}
-          </div>
-        </div>
-      );
-    }
+    // First load: the icons blur in one after another, once.
+    useEffect(() => {
+      const root = rootRef.current;
+      if (root) blurIn(Array.from(root.querySelectorAll<HTMLElement>("[data-pill]")), 55, 0, 1.7);
+    }, []);
+    useEffect(() => hide(), [links.length, hide]);
 
     return (
       <div
-        ref={ref}
-        className={cn("flex flex-wrap items-center gap-2.5", className)}
+        ref={rootRef}
+        {...(surface.hover ? containerProps : {})}
+        className={cn("relative", surface.track, className)}
         {...props}
       >
-        {links.map(({ network, href, label }) => {
-          const { label: name, Mark } = NETWORKS[network];
-          const isMail = href.startsWith("mailto:");
+        {surface.hover && (
+          <span
+            ref={pillRef}
+            aria-hidden
+            className={cn("pointer-events-none absolute left-0 top-0 opacity-0", surface.item, surface.hover)}
+          />
+        )}
+        {links.map((link) => {
+          const { label: name, Mark } = NETWORKS[link.network];
+          if (variant === "solid") {
+            return (
+              <Link
+                key={keyOf(link)}
+                data-pill=""
+                {...linkProps(link, external)}
+                className={cn(
+                  "group relative z-10 inline-flex shrink-0 flex-col items-center gap-2 rounded-2xl transition-transform duration-500 active:scale-[0.98]",
+                  SOFT,
+                  FOCUS,
+                  labels && "w-16",
+                )}
+              >
+                <span
+                  className={cn(
+                    "inline-flex items-center justify-center transition-transform duration-500 group-hover:-translate-y-0.5",
+                    SOFT,
+                    s.item,
+                    surface.item,
+                    tone === "brand" ? BRAND_FILL[link.network] : `${WELL} text-foreground`,
+                  )}
+                >
+                  <Mark className={s.mark} />
+                </span>
+                {labels && (
+                  <span className={cn("max-w-full truncate text-xs text-muted-foreground transition-colors duration-500 group-hover:text-foreground", SOFT)}>
+                    {link.label ?? name}
+                  </span>
+                )}
+              </Link>
+            );
+          }
           return (
             <Link
-              key={`${network}-${href}`}
-              href={href}
-              aria-label={label ?? name}
-              title={label ?? name}
-              {...(external && !isMail ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              key={keyOf(link)}
+              data-pill=""
+              {...linkProps(link, external)}
               className={cn(
-                "inline-flex shrink-0 items-center justify-center transition-all hover:scale-105",
-                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-                s.tile,
-                VARIANTS[variant],
+                "group relative z-10 inline-flex shrink-0 items-center justify-center transition-[color,transform,box-shadow] duration-500 active:scale-[0.98]",
+                SOFT,
+                markColor(link.network, tone),
+                FOCUS,
+                s.item,
+                surface.item,
               )}
             >
-              <Mark className={s.mark} />
+              <Mark brand={tone === "brand"} className={cn(s.mark, "transition-transform duration-500 group-hover:scale-110", SOFT)} />
             </Link>
           );
         })}
@@ -346,7 +405,463 @@ export const SocialLinks = React.forwardRef<HTMLDivElement, SocialLinksProps>(
     );
   },
 );
-
 SocialLinks.displayName = "SocialLinks";
+
+// ==========================================
+// SocialLinkList: a card of rows with a handle
+// ==========================================
+
+export interface SocialLinkListProps extends React.HTMLAttributes<HTMLDivElement>, LinkBehaviour {
+  links: SocialLink[];
+  /** A small group label above the rows, e.g. "Find us". */
+  title?: string;
+  tone?: SocialTone;
+}
+
+export const SocialLinkList = React.forwardRef<HTMLDivElement, SocialLinkListProps>(
+  ({ links, title, tone = "brand", linkComponent: Link = "a", external = true, className, ...props }, ref) => {
+    const rootRef = useRef<HTMLDivElement>(null);
+    useImperativeHandle(ref, () => rootRef.current as HTMLDivElement);
+    const { containerProps, pillRef, hide } = useHoverPill<HTMLDivElement>();
+
+    // First load: label, then each row's chip, name and arrow, top to bottom.
+    useEffect(() => {
+      if (rootRef.current) arriveIn(rootRef.current, 0, "", 1.7);
+    }, []);
+    useEffect(() => hide(), [links.length, hide]);
+
+    return (
+      <div
+        ref={rootRef}
+        {...containerProps}
+        className={cn(
+          "relative w-full rounded-[1.75rem] bg-card p-2 ring-1 ring-[#F7F7F6] dark:ring-border/60",
+          TRAY_SHADOW,
+          className,
+        )}
+        {...props}
+      >
+        <span
+          ref={pillRef}
+          aria-hidden
+          className="pointer-events-none absolute left-0 top-0 rounded-[1.25rem] bg-foreground/[0.05] opacity-0"
+        />
+        {title && (
+          <p data-arrive="" className="px-3 pb-1 pt-2 text-xs text-muted-foreground">
+            {title}
+          </p>
+        )}
+        {links.map((link) => {
+          const { label: name, Mark } = NETWORKS[link.network];
+          return (
+            <Link
+              key={keyOf(link)}
+              data-pill=""
+              data-row=""
+              {...linkProps(link, external)}
+              className={cn(
+                "group relative z-10 flex items-center gap-3 rounded-[1.25rem] px-2 py-1.5 text-foreground",
+                FOCUS,
+              )}
+            >
+              <span
+                data-arrive=""
+                className={cn(
+                  "flex size-9 shrink-0 items-center justify-center rounded-full",
+                  WELL,
+                  tone === "brand" ? BRAND[link.network] : "text-foreground",
+                )}
+              >
+                <Mark brand={tone === "brand"} className="size-4" />
+              </span>
+              <span data-arrive="" className="min-w-0 flex-1">
+                <span className="block truncate text-sm font-medium">{link.label ?? name}</span>
+                {link.handle && <span className="block truncate text-xs text-muted-foreground">{link.handle}</span>}
+              </span>
+              <span
+                data-arrive=""
+                className={cn(
+                  "text-muted-foreground transition-colors duration-500 group-hover:text-foreground",
+                  SOFT,
+                )}
+              >
+                <ArrowUpRightIcon className="size-4" aria-hidden />
+              </span>
+            </Link>
+          );
+        })}
+      </div>
+    );
+  },
+);
+SocialLinkList.displayName = "SocialLinkList";
+
+// ==========================================
+// SocialSharePopover: a bubble with a tail above a trigger
+// ==========================================
+
+export interface SocialSharePopoverTrigger {
+  open: boolean;
+  /** Spread these on your own button: the ref, the toggle and the ARIA state. */
+  triggerProps: {
+    ref: React.RefObject<HTMLButtonElement | null>;
+    onClick: () => void;
+    "aria-expanded": boolean;
+    "aria-haspopup": "true";
+  };
+}
+
+export interface SocialSharePopoverProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "children">, LinkBehaviour {
+  links: SocialLink[];
+  /** `list` is a card of rows (mark, name, copy, open); `row` is a capsule of icons. */
+  layout?: "list" | "row";
+  /** Where the bubble sits over the trigger. The tail always points at the trigger's middle. */
+  align?: "start" | "center" | "end";
+  tone?: SocialTone;
+  /** Add copy buttons: one per row in `list`, one at the end of the capsule in `row`. */
+  copyLink?: boolean;
+  /** What the copy buttons copy. Defaults to the current page address. */
+  url?: string;
+  /** A quiet line at the foot of the `list`, such as "Anyone with this link". */
+  note?: string;
+  /** Open itself shortly after it mounts, so the opening animation plays as a visitor arrives. It still closes on Escape, an outside press or the trigger. */
+  defaultOpen?: boolean;
+  /** Accessible name of the built-in round button. */
+  label?: string;
+  /** Your own trigger: a render function that receives `open` and the props for its button. Leave it out for the built-in round share button. */
+  children?: (state: SocialSharePopoverTrigger) => React.ReactNode;
+}
+
+// `start` and `end` put the tail 14px in, which is the middle of the 40px built-in button.
+const ALIGN = {
+  start: { bubble: "left-0", tail: "left-3.5" },
+  center: { bubble: "left-1/2 -translate-x-1/2", tail: "left-1/2 -translate-x-1/2" },
+  end: { bubble: "right-0", tail: "right-3.5" },
+} as const;
+
+export const SocialSharePopover = React.forwardRef<HTMLDivElement, SocialSharePopoverProps>(
+  (
+    { links, layout = "list", align = "center", tone = "brand", copyLink = true, url, note, defaultOpen = false, label = "Share", linkComponent: Link = "a", external = true, className, children, ...props },
+    ref,
+  ) => {
+    const rootRef = useRef<HTMLDivElement>(null);
+    useImperativeHandle(ref, () => rootRef.current as HTMLDivElement);
+    const triggerRef = useRef<HTMLButtonElement>(null);
+    const [open, setOpen] = useState(false);
+    const { copied, copy } = useCopy(() => url ?? window.location.href);
+    const { containerProps, pillRef, hide } = useHoverPill<HTMLDivElement>();
+    const close = useCallback(() => setOpen(false), []);
+    const a = ALIGN[align];
+
+    // Start closed and open a beat later, so the transition plays instead of the end state just appearing.
+    useEffect(() => {
+      if (!defaultOpen) return;
+      const t = window.setTimeout(() => setOpen(true), 600);
+      return () => window.clearTimeout(t);
+    }, [defaultOpen]);
+    const list = layout === "list";
+
+    useDismiss(open, close, rootRef, triggerRef);
+    useEffect(() => {
+      if (!open) hide();
+    }, [open, hide]);
+
+    return (
+      <div ref={rootRef} className={cn("relative inline-flex", className)} {...props}>
+        {(() => {
+          const triggerProps = { ref: triggerRef, onClick: () => setOpen((v) => !v), "aria-expanded": open, "aria-haspopup": "true" as const };
+          if (children) return children({ open, triggerProps });
+          return (
+            <button
+              type="button"
+              aria-label={label}
+              {...triggerProps}
+              className={cn(
+                "group relative inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-card text-foreground transition-transform duration-500 active:scale-[0.98] motion-reduce:transition-none",
+                SURFACE_SHADOW,
+                SOFT,
+                FOCUS,
+              )}
+            >
+              <Share2Icon aria-hidden className={cn("size-4", SWAP, SOFT, open ? "scale-75 opacity-0 [filter:blur(4px)]" : "opacity-100 [filter:none]")} />
+              <XIcon aria-hidden className={cn("size-4", SWAP, SOFT, swapIn(open))} />
+            </button>
+          );
+        })()}
+
+        {/* The bubble fades and blurs as one piece, so its shadow never pops on its own. */}
+        <div
+          inert={!open}
+          className={cn(
+            "absolute bottom-full z-20 mb-3 origin-bottom transition-[opacity,filter,transform] duration-500 motion-reduce:transition-none",
+            SOFT,
+            a.bubble,
+            open ? "translate-y-0 scale-100 opacity-100 [filter:none]" : "pointer-events-none translate-y-2 scale-95 opacity-0 [filter:blur(6px)]",
+          )}
+        >
+          <div
+            {...containerProps}
+            className={cn(
+              "relative bg-card ring-1 ring-[#F7F7F6] dark:ring-border/60",
+              TRAY_SHADOW,
+              list ? "w-[min(19rem,calc(100vw-3rem))] rounded-[1.75rem] p-2" : "flex w-max max-w-[calc(100vw-2rem)] items-center gap-1 rounded-full p-2",
+            )}
+          >
+            <span
+              ref={pillRef}
+              aria-hidden
+              className="pointer-events-none absolute left-0 top-0 rounded-full bg-foreground/[0.06] opacity-0"
+            />
+            {links.map((link, i) => {
+              const { label: name, Mark } = NETWORKS[link.network];
+              const r = reveal(open, i, 120, 45);
+              if (!list) {
+                return (
+                  <span key={keyOf(link)} data-pill="" style={r.style} className={cn("relative z-10 inline-flex", r.className)}>
+                    <Link
+                      {...linkProps(link, external)}
+                      className={cn("group inline-flex size-11 items-center justify-center rounded-full transition-colors duration-300", markColor(link.network, tone), FOCUS)}
+                    >
+                      <Mark brand={tone === "brand"} className={cn("size-6 transition-transform duration-500 group-hover:scale-110", SOFT)} />
+                    </Link>
+                  </span>
+                );
+              }
+              return (
+                <div
+                  key={keyOf(link)}
+                  data-pill=""
+                  style={r.style}
+                  className={cn("group relative z-10 flex items-center gap-3 rounded-full py-1.5 pl-3 pr-2", r.className)}
+                >
+                  <Link
+                    {...linkProps(link, external)}
+                    className={cn(
+                      "flex min-w-0 flex-1 items-center gap-3 rounded-full text-sm font-medium text-foreground after:absolute after:inset-0 after:rounded-full",
+                      FOCUS,
+                    )}
+                  >
+                    <Mark brand={tone === "brand"} className={cn("size-5 shrink-0", tone === "brand" ? BRAND[link.network] : "text-foreground")} />
+                    <span className="truncate">{link.label ?? name}</span>
+                  </Link>
+                  {copyLink && (
+                    <button
+                      type="button"
+                      onClick={copy}
+                      aria-label={copied ? "Link copied" : `Copy link for ${link.label ?? name}`}
+                      className={cn(
+                        "relative z-10 inline-flex size-7 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors duration-500 group-hover:bg-card group-hover:text-foreground",
+                        WELL,
+                        SOFT,
+                        FOCUS,
+                      )}
+                    >
+                      <CopyIcon aria-hidden className={cn("size-3.5", SWAP, SOFT, copied ? "scale-75 opacity-0 [filter:blur(4px)]" : "opacity-100 [filter:none]")} />
+                      <CheckIcon aria-hidden className={cn("size-3.5", SWAP, SOFT, "text-emerald-500", swapIn(copied))} />
+                    </button>
+                  )}
+                  <span
+                    aria-hidden
+                    className={cn(
+                      "pointer-events-none inline-flex size-7 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors duration-500 group-hover:bg-primary group-hover:text-primary-foreground",
+                      WELL,
+                      SOFT,
+                    )}
+                  >
+                    <ArrowUpRightIcon className="size-3.5" aria-hidden />
+                  </span>
+                </div>
+              );
+            })}
+            {list && (note || copyLink) && (
+              <div style={reveal(open, links.length, 120, 45).style} className={cn("flex items-center justify-between gap-3 px-3 pb-1 pt-3", reveal(open, links.length, 120, 45).className)}>
+                <span className="truncate text-xs text-muted-foreground">{note}</span>
+                {copyLink && (
+                  <button
+                    type="button"
+                    onClick={copy}
+                    className={cn(
+                      "inline-flex h-7 shrink-0 items-center rounded-full px-3 text-xs text-muted-foreground transition-colors duration-500 hover:text-foreground active:scale-[0.98]",
+                      WELL,
+                      "hover:bg-[#EFEFED] dark:hover:bg-background/70",
+                      SOFT,
+                      FOCUS,
+                    )}
+                  >
+                    {copied ? "Copied" : "Copy link"}
+                  </button>
+                )}
+              </div>
+            )}
+            {!list && copyLink && (
+              <span data-pill="" style={reveal(open, links.length, 120, 45).style} className={cn("relative z-10 inline-flex", reveal(open, links.length, 120, 45).className)}>
+                <button
+                  type="button"
+                  onClick={copy}
+                  aria-label={copied ? "Link copied" : "Copy link"}
+                  className={cn("relative inline-flex size-11 items-center justify-center rounded-full text-muted-foreground transition-colors duration-300 hover:text-foreground", FOCUS)}
+                >
+                  <CopyIcon aria-hidden className={cn("size-5", SWAP, SOFT, copied ? "scale-75 opacity-0 [filter:blur(4px)]" : "opacity-100 [filter:none]")} />
+                  <CheckIcon aria-hidden className={cn("size-5", SWAP, SOFT, "text-emerald-500", swapIn(copied))} />
+                </button>
+              </span>
+            )}
+          </div>
+          <span aria-hidden className={cn("absolute -bottom-1.5 size-3 rotate-45 rounded-[3px] bg-card", a.tail)} />
+        </div>
+        <span className="sr-only" role="status">
+          {copied ? "Link copied" : ""}
+        </span>
+      </div>
+    );
+  },
+);
+SocialSharePopover.displayName = "SocialSharePopover";
+
+// ==========================================
+// SocialShareFan: a round button that fans its links out on an arc
+// ==========================================
+
+export type SocialFanDirection = "up-left" | "up-right" | "down-left" | "down-right";
+
+export interface SocialShareFanProps extends React.HTMLAttributes<HTMLDivElement>, LinkBehaviour {
+  links: SocialLink[];
+  /** Which corner the arc opens towards. Leave room on that side. */
+  fanDirection?: SocialFanDirection;
+  /** Distance from the button's centre to each link's centre, in px. */
+  radius?: number;
+  tone?: SocialTone;
+  /** Accessible name of the button. */
+  label?: string;
+}
+
+/** The quarter circle each direction spans, in degrees clockwise from the right-hand side. */
+const FAN_ARC: Record<SocialFanDirection, [number, number]> = {
+  "up-left": [180, 270],
+  "up-right": [270, 360],
+  "down-left": [90, 180],
+  "down-right": [0, 90],
+};
+
+export const SocialShareFan = React.forwardRef<HTMLDivElement, SocialShareFanProps>(
+  ({ links, fanDirection = "up-left", radius = 92, tone = "brand", label = "Share", linkComponent: Link = "a", external = true, className, ...props }, ref) => {
+    const rootRef = useRef<HTMLDivElement>(null);
+    useImperativeHandle(ref, () => rootRef.current as HTMLDivElement);
+    const triggerRef = useRef<HTMLButtonElement>(null);
+    const [open, setOpen] = useState(false);
+    const close = useCallback(() => setOpen(false), []);
+    const [from, to] = FAN_ARC[fanDirection];
+    useDismiss(open, close, rootRef, triggerRef);
+
+    return (
+      <div ref={rootRef} className={cn("relative inline-flex size-16", className)} {...props}>
+        {links.map((link, i) => {
+          const { Mark } = NETWORKS[link.network];
+          const angle = ((links.length === 1 ? (from + to) / 2 : from + ((to - from) * i) / (links.length - 1)) * Math.PI) / 180;
+          const x = Math.round(Math.cos(angle) * radius);
+          const y = Math.round(Math.sin(angle) * radius);
+          return (
+            <span
+              key={keyOf(link)}
+              inert={!open}
+              style={{
+                transform: open ? `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))` : "translate(-50%, -50%) scale(0.4)",
+                transitionDelay: open ? `${80 + i * 55}ms` : `${(links.length - 1 - i) * 30}ms`,
+              }}
+              className={cn(
+                "absolute left-1/2 top-1/2 inline-flex transition-[transform,opacity,filter] duration-700 motion-reduce:transition-none",
+                SOFT,
+                open ? "opacity-100 [filter:none]" : "pointer-events-none opacity-0 [filter:blur(6px)]",
+              )}
+            >
+              <Link
+                {...linkProps(link, external)}
+                className={cn(
+                  "group inline-flex size-12 items-center justify-center rounded-full bg-card transition-transform duration-500 hover:-translate-y-0.5 active:scale-[0.98]",
+                  SURFACE_SHADOW,
+                  SOFT,
+                  markColor(link.network, tone),
+                  FOCUS,
+                )}
+              >
+                <Mark brand={tone === "brand"} className={cn("size-5 transition-transform duration-500 group-hover:scale-110", SOFT)} />
+              </Link>
+            </span>
+          );
+        })}
+        <button
+          ref={triggerRef}
+          type="button"
+          aria-label={label}
+          aria-expanded={open}
+          onClick={() => setOpen((v) => !v)}
+          className={cn(
+            "group relative z-10 inline-flex size-16 items-center justify-center rounded-full bg-primary text-primary-foreground transition-transform duration-500 active:scale-[0.98] motion-reduce:transition-none",
+            SURFACE_SHADOW,
+            SOFT,
+            FOCUS,
+          )}
+        >
+          <Share2Icon aria-hidden className={cn("size-6", SWAP, SOFT, open ? "scale-75 opacity-0 [filter:blur(4px)]" : "opacity-100 [filter:none]")} />
+          <XIcon aria-hidden className={cn("size-7", SWAP, SOFT, swapIn(open))} />
+        </button>
+      </div>
+    );
+  },
+);
+SocialShareFan.displayName = "SocialShareFan";
+
+// ==========================================
+// SocialCopyField: a read-only link with a copy button
+// ==========================================
+
+export interface SocialCopyFieldProps extends React.HTMLAttributes<HTMLDivElement> {
+  /** The link to show and copy. */
+  url: string;
+  /** Accessible name of the field. */
+  label?: string;
+}
+
+export const SocialCopyField = React.forwardRef<HTMLDivElement, SocialCopyFieldProps>(
+  ({ url, label = "Link", className, ...props }, ref) => {
+    const { copied, copy } = useCopy(() => url);
+    return (
+      <div
+        ref={ref}
+        className={cn(
+          "flex items-center gap-2 rounded-full p-1.5 pl-5 transition-shadow duration-500 focus-within:ring-2 focus-within:ring-ring/30",
+          WELL,
+          SOFT,
+          className,
+        )}
+        {...props}
+      >
+        <input
+          readOnly
+          value={url}
+          aria-label={label}
+          onFocus={(e) => e.currentTarget.select()}
+          className="min-w-0 flex-1 truncate bg-transparent text-sm text-foreground outline-none"
+        />
+        <button
+          type="button"
+          onClick={copy}
+          className={cn(
+            "relative inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-primary px-4 text-sm font-medium text-primary-foreground transition-[opacity,transform] duration-500 hover:opacity-90 active:scale-[0.98]",
+            SOFT,
+            FOCUS,
+          )}
+        >
+          {copied ? <CheckIcon aria-hidden className="size-4" /> : <CopyIcon aria-hidden className="size-4" />}
+          {copied ? "Copied" : "Copy"}
+        </button>
+        <span className="sr-only" role="status">
+          {copied ? "Link copied" : ""}
+        </span>
+      </div>
+    );
+  },
+);
+SocialCopyField.displayName = "SocialCopyField";
 
 export default SocialLinks;

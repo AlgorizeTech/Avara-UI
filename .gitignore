@@ -53,3 +53,7 @@ DESIGN.md
 instructions.md
 SEO.md
 CHECK-WARNINGS.md
+pnpm-lock.yaml
+.gitignore
+package-lock.json
+pnpm-lock.yaml

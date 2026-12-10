@@ -11,7 +11,7 @@ export const tableOfContents: PageVariants = {
   whenNot: [
     {
       use: "Tabs",
-      slug: "vertical-tabs",
+      slug: "tabs",
       reason: "for switching between panels of content",
     },
     {

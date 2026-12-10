@@ -438,7 +438,7 @@ export default function LockedPlan() {
 
 **How it is built.** One DOM structure with a lookup table per skin. The pressed pill is measured from the item and slides with a Soft settle transition, blurring slightly in flight. A second, fainter pill follows the pointer through `useHoverPill`. No animation library, theme tokens only, and `prefers-reduced-motion` shows the end state.
 
-**When to use it.** Billing periods, plan pickers, view switches and filter bars where every option should stay visible. Logos in the items make pickers (payment, stack, plan) read at a glance. For switching between panels of content, use <DocLink to="vertical-tabs">Vertical Tabs</DocLink>.
+**When to use it.** Billing periods, plan pickers, view switches and filter bars where every option should stay visible. Logos in the items make pickers (payment, stack, plan) read at a glance. For switching between panels of content, use <DocLink to="tabs">Tabs</DocLink>.
 
 ## For AI agents
 
@@ -451,7 +451,7 @@ export default function LockedPlan() {
 
 **When not to use**
 
-- Panels of content under the control: use <DocLink to="vertical-tabs">Vertical Tabs</DocLink>
+- Panels of content under the control: use <DocLink to="tabs">Tabs</DocLink>
 - One independent on/off control: use <DocLink to="toggle">Toggle</DocLink>
 
 **Agent notes**
@@ -542,7 +542,7 @@ export default function LockedPlan() {
 ## Works with other components
 
 - Use <DocLink to="toggle">Toggle</DocLink> when a control is independent rather than part of a set.
-- Pick <DocLink to="vertical-tabs">Vertical Tabs</DocLink> when the choice swaps a panel of content.
+- Pick <DocLink to="tabs">Tabs</DocLink> when the choice swaps a panel of content.
 - Pair `chips` with <DocLink to="popover">Popover</DocLink> for compact filter menus.
 
 ## How do I build a single-select segmented control in React?

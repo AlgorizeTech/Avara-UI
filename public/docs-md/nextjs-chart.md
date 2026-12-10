@@ -444,7 +444,7 @@ export default function MetricsOverviewDemo() {
 **When not to use**
 
 - Editable, spreadsheet-style data: use [Data Grid](https://avaraui.com/docs/nextjs/data-grid)
-- Data plotted on a world map: use [Data Maps](https://avaraui.com/docs/nextjs/data-maps)
+- Data plotted on a world map: use [Data Maps](https://avaraui.com/docs/nextjs/world-map)
 
 **Agent notes**
 
@@ -480,7 +480,7 @@ export default function MetricsOverviewDemo() {
 
 ## Works with other components
 
-- Combine `ChartBlock` with [Data Grid](https://avaraui.com/docs/nextjs/data-grid) for editable metrics tables, [Data Maps](https://avaraui.com/docs/nextjs/data-maps) for geographic breakdowns, and [Card](https://avaraui.com/docs/nextjs/card) for dashboard KPI panels.
+- Combine `ChartBlock` with [Data Grid](https://avaraui.com/docs/nextjs/data-grid) for editable metrics tables, [Data Maps](https://avaraui.com/docs/nextjs/world-map) for geographic breakdowns, and [Card](https://avaraui.com/docs/nextjs/card) for dashboard KPI panels.
 - Place it inside a [Dashboard](https://avaraui.com/docs/nextjs/dashboard) layout alongside tables and filters.
 
 ## Does ChartBlock depend on Recharts or Chart.js?

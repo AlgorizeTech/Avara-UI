@@ -147,7 +147,7 @@ export default function MultilineSelection() {
 
 ## Works with other components
 
-- [Animated Typography](https://avaraui.com/docs/reactjs/animated-typography) or [Text Animation](https://avaraui.com/docs/reactjs/text-animation) to animate the headline around a highlighted phrase in hero and feature callouts.
+- [Animated Typography](https://avaraui.com/docs/reactjs/animated-typography) to animate the headline around a highlighted phrase in hero and feature callouts.
 - [Select](https://avaraui.com/docs/reactjs/select) when readers need to choose a value, since `AppleSelect` only displays a highlight.
 
 ## Is AppleSelect interactive or draggable?

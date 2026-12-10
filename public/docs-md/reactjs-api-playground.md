@@ -158,7 +158,7 @@ The Response Object — exported as `ApiResponse` (required return type):
 
 - [Code Block](https://avaraui.com/docs/reactjs/code-block) for the SDK or request samples shown beside the playground.
 - [Terminal](https://avaraui.com/docs/reactjs/terminal) for a cURL equivalent of the request the reader just built.
-- [Tabs](https://avaraui.com/docs/reactjs/vertical-tabs) to switch between languages or endpoints above a playground.
+- [Tabs](https://avaraui.com/docs/reactjs/tabs) to switch between languages or endpoints above a playground.
 
 ## Does ApiPlaygroundBlock make live network requests?
 
