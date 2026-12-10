@@ -18,9 +18,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
 
-      - run: npm ci
+      # package-lock.json is git-ignored and pnpm-lock.yaml is not the source of
+      # truth for CI, so resolve from package.json.
+      - run: npm install --no-audit --no-fund
 
       - name: Type check
         run: npx tsc --noEmit
