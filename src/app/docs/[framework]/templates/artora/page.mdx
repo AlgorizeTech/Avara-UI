@@ -1,0 +1,32 @@
+import { docsPageMetadata } from "@/lib/docs-metadata";
+import { SITE_NAME } from "@/config/site";
+import { ArtoraTemplateView } from "@/components/site/ArtoraTemplateView";
+import { AnimatedSectionTitle } from "@/components/site/AnimatedSectionTitle";
+import { DocsJsonLd } from "@/components/seo/DocsJsonLd";
+
+export const metadata = docsPageMetadata("templates/artora", {
+  title: `Artora Creative Agency Template - ${SITE_NAME}`,
+  description:
+    "A stark monochrome creative agency template with a Swiss-grid header, editorial studio hero, 3-card showcase strip, and 5-column trusted brands bar.",
+});
+
+<ArtoraTemplateView />
+
+<AnimatedSectionTitle icon="zap" id="built-for-production">Built For Production</AnimatedSectionTitle>
+
+<div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6 not-prose">
+  <InfoCard title="Swiss-grid hairline architecture">
+    <p>Precision 1px dividers, crosshair registration marks, and tight-tracked display typography over an obsidian canvas.</p>
+  </InfoCard>
+  <InfoCard title="Editorial studio hero">
+    <p>Monochrome studio card, overlapping client avatar stack, and balanced two-line headline with subtle volumetric light streaks.</p>
+  </InfoCard>
+  <InfoCard title="Theme-wired accent CTA">
+    <p>Three-card showcase strip combining Unsplash photography with a vibrant LETS COLLABORATE tile wired to ThemeColorPicker.</p>
+  </InfoCard>
+  <InfoCard title="Trusted brands bar">
+    <p>Five-column partner logo grid with custom monochrome SVG marks and a soft atmospheric bottom fade.</p>
+  </InfoCard>
+</div>
+
+<DocsJsonLd slug="templates/artora" />

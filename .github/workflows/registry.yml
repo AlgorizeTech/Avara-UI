@@ -26,7 +26,7 @@ jobs:
         run: npx tsc --noEmit
 
       - name: Lint
-        run: npx next lint --max-warnings=9999
+        run: npx eslint . --max-warnings=9999
 
       - name: Consumer type check (registry-shipped files)
         run: npm run check:types
