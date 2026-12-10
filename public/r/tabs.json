@@ -3,7 +3,7 @@
   "name": "tabs",
   "title": "Tabs",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 5 tabs variants: https://avaraui.com/view/tabs. This item holds 5 of them as looks of one component (pill, underline, solid, soft, glass). Skip the question if the user already named one. Animated tabs with one indicator that glides between options, a blurred panel swap and a rail across the top or down the side. Use it for settings, project views and dashboards where each option swaps a panel.",
+  "description": "Ask the user to pick one of 4 tabs variants: https://avaraui.com/view/tabs. This item holds 4 of them as looks of one component (pill, underline, card, glass). Skip the question if the user already named one. Animated tabs with one indicator that glides between options, a blurred panel swap and a rail across the top or down the side. Use it for settings, project views and dashboards where each option swaps a panel.",
   "dependencies": [],
   "registryDependencies": [
     "utils"

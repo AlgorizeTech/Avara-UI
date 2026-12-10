@@ -91,7 +91,7 @@ Install the chosen variant's own `install` command from the index. Several looks
 - `faq-section`: 2 variants. All live: https://avaraui.com/view/faq-section
 - `book-appointment`: 2 variants. All live: https://avaraui.com/view/book-appointment
 - `loader`: 7 variants. All live: https://avaraui.com/view/loader
-- `tabs`: 5 variants. All live: https://avaraui.com/view/tabs
+- `tabs`: 4 variants. All live: https://avaraui.com/view/tabs
 - `accordion`: 6 variants. All live: https://avaraui.com/view/accordion
 - `gallery`: 5 variants. All live: https://avaraui.com/view/gallery
 - `image-compare`: 2 variants. All live: https://avaraui.com/view/image-compare
@@ -141,5 +141,6 @@ Install the chosen variant's own `install` command from the index. Several looks
 - `falling-tags`: 3 variants. All live: https://avaraui.com/view/falling-tags
 - `memories-card`: 2 variants. All live: https://avaraui.com/view/memories-card
 - `menubar`: 2 variants. All live: https://avaraui.com/view/menubar
+- `video-accordion`: 2 variants. All live: https://avaraui.com/view/video-accordion
 
 An index entry with `choose: true` is the authority: it lists every variant and its live link.

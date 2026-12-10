@@ -3,7 +3,7 @@
   "name": "video-accordion",
   "title": "Video Accordion",
   "author": "AlgorizeTech",
-  "description": "Labelled video rails that expand on hover, tap or arrow keys to play, with an optional autoplay reel and a soft tray skin. Use it for product feature showcases and portfolio reels.",
+  "description": "Ask the user to pick one of 2 video accordion variants: https://avaraui.com/view/video-accordion. This item holds 2 of them as looks of one component (default, tray). Skip the question if the user already named one. Labelled video rails that expand on hover, tap or arrow keys to play, with an optional autoplay reel and a soft tray skin. Use it for product feature showcases and portfolio reels.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/ui-animated-icons.json",

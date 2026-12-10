@@ -6010,7 +6010,7 @@
       "type": "registry:component",
       "title": "Tabs",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 5 tabs variants: https://avaraui.com/view/tabs. This item holds 5 of them as looks of one component (pill, underline, solid, soft, glass). Skip the question if the user already named one. Animated tabs with one indicator that glides between options, a blurred panel swap and a rail across the top or down the side. Use it for settings, project views and dashboards where each option swaps a panel.",
+      "description": "Ask the user to pick one of 4 tabs variants: https://avaraui.com/view/tabs. This item holds 4 of them as looks of one component (pill, underline, card, glass). Skip the question if the user already named one. Animated tabs with one indicator that glides between options, a blurred panel swap and a rail across the top or down the side. Use it for settings, project views and dashboards where each option swaps a panel.",
       "categories": [
         "navigation",
         "layout"
@@ -7266,7 +7266,7 @@
       "type": "registry:component",
       "title": "Video Accordion",
       "author": "AlgorizeTech",
-      "description": "Labelled video rails that expand on hover, tap or arrow keys to play, with an optional autoplay reel and a soft tray skin. Use it for product feature showcases and portfolio reels.",
+      "description": "Ask the user to pick one of 2 video accordion variants: https://avaraui.com/view/video-accordion. This item holds 2 of them as looks of one component (default, tray). Skip the question if the user already named one. Labelled video rails that expand on hover, tap or arrow keys to play, with an optional autoplay reel and a soft tray skin. Use it for product feature showcases and portfolio reels.",
       "categories": [
         "media",
         "marketing"

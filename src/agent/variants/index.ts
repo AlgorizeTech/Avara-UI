@@ -74,6 +74,7 @@ import { secureEnvelope } from "./secure-envelope";
 import { fallingTags } from "./falling-tags";
 import { memoriesCard } from "./memories-card";
 import { menubar } from "./menubar";
+import { videoAccordion } from "./video-accordion";
 import type { PageVariants } from "./types";
 
 export type { PageVariants, Variant } from "./types";
@@ -156,6 +157,7 @@ export const pageVariants: PageVariants[] = [
   fallingTags,
   memoriesCard,
   menubar,
+  videoAccordion,
 ];
 
 /**
@@ -164,6 +166,9 @@ export const pageVariants: PageVariants[] = [
  * section 7). `check:variants` rejects a page that is here and also has a file.
  */
 export const NO_CHOICE_NEEDED: string[] = [
+  // Three different diagrams (an assistant hub, a flow and an org chart), each with its own item and
+  // one example: they do different jobs, not alternative designs of one (audited 2026-12-10).
+  "user-graph",
   // `variant` only recolours the sliding pill (card or primary); one design (audited 2026-12-08).
   "pagination",
   // One design (the board); the Motion build behaves identically, so it is an engine choice,
