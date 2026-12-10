@@ -34,34 +34,19 @@ type FeatureLayer = import("leaflet").Polygon & {
   feature?: { id?: string | number; properties?: Record<string, string> };
 };
 
-function ResizeHandler({ wrapperRef, initialZoom, zoomable }: { wrapperRef: React.RefObject<HTMLDivElement | null>; initialZoom: number; zoomable?: boolean }) {
+/** Below this wrapper width the map starts zoomed further out. */
+const COMPACT_WIDTH = 640;
+/** Zoom that fits the whole world into about `COMPACT_WIDTH` px (256 * 2^1.3 is about 630 px). */
+const COMPACT_ZOOM = 1.3;
+
+function ResizeHandler({ zoom, zoomable }: { zoom: number; zoomable?: boolean }) {
   const map = useMap();
 
   useEffect(() => {
     if (zoomable) return;
-    if (!wrapperRef.current) return;
-
-    const handleResize = () => {
-      const el = wrapperRef.current;
-      if (!el) return;
-      const width = el.clientWidth;
-      let targetZoom: number;
-      if (width < 450) {
-        targetZoom = 0;
-      } else if (width < 640) {
-        targetZoom = 1;
-      } else {
-        targetZoom = initialZoom;
-      }
-      map.invalidateSize();
-      map.setZoom(targetZoom);
-    };
-
-    handleResize();
-    const observer = new ResizeObserver(handleResize);
-    observer.observe(wrapperRef.current);
-    return () => observer.disconnect();
-  }, [map, wrapperRef, initialZoom, zoomable]);
+    map.invalidateSize();
+    map.setZoom(zoom);
+  }, [map, zoom, zoomable]);
   return null;
 }
 
@@ -304,6 +289,12 @@ export const DataMaps = React.forwardRef<HTMLDivElement, DataMapsProps>(
     const [rl, setRl] = useState<ReactLeaflet | null>(null);
     const [metricId, setMetricId] = useState<string | undefined>(defaultMetric);
     const [selectedId, setSelectedId] = useState<string | null>(null);
+    // True when the wrapper is narrower than COMPACT_WIDTH: the map starts
+    // zoomed further out. A map that is not `zoomable` always keeps the full
+    // width of the world at its zoom and scrolls sideways inside the wrapper.
+    const [compact, setCompact] = useState(false);
+    const scrollerRef = useRef<HTMLDivElement>(null);
+    const viewZoom = !zoomable && compact ? COMPACT_ZOOM : zoom;
     // Dots placed on the drawn country layers. Null until those layers exist
     // (or whenever they are detached), and then the dots sit on the static
     // centroids instead.
@@ -394,8 +385,9 @@ export const DataMaps = React.forwardRef<HTMLDivElement, DataMapsProps>(
       const map = mapRef.current;
       if (!map) return;
 
-      // Always allow dragging/panning across screen on all variants
-      map.dragging?.enable();
+      // Dragging pans a zoomable map; otherwise the swipe belongs to the sideways scroll.
+      if (zoomable) map.dragging?.enable();
+      else map.dragging?.disable();
 
       if (zoomable) {
         map.touchZoom?.enable();
@@ -413,8 +405,8 @@ export const DataMaps = React.forwardRef<HTMLDivElement, DataMapsProps>(
       }
 
       // Reset view position to default center & initial zoom level whenever variant changes or tab switches
-      map.setView(center, zoom, { animate: false });
-    }, [variant, zoomable, scrollWheelZoom, center, zoom, isMounted, geoData]);
+      map.setView(center, viewZoom, { animate: false });
+    }, [variant, zoomable, scrollWheelZoom, center, viewZoom, isMounted, geoData]);
 
     useEffect(() => {
       // Update existing layers dynamically to prevent unmounting React-Leaflet
@@ -537,6 +529,25 @@ export const DataMaps = React.forwardRef<HTMLDivElement, DataMapsProps>(
         }
       };
     }, []);
+
+    useEffect(() => {
+      const wrapper = wrapperRef.current;
+      if (!wrapper) return;
+      const win = wrapper.ownerDocument.defaultView ?? window;
+      const Observer = (win as Window & typeof globalThis).ResizeObserver ?? ResizeObserver;
+      const update = () => setCompact(wrapper.clientWidth < COMPACT_WIDTH);
+      update();
+      const observer = new Observer(update);
+      observer.observe(wrapper);
+      return () => observer.disconnect();
+    }, [isMounted, geoData]);
+
+    // Start a scrolling map on its middle, where the default view sits.
+    useEffect(() => {
+      const scroller = scrollerRef.current;
+      if (zoomable || !scroller) return;
+      scroller.scrollLeft = (scroller.scrollWidth - scroller.clientWidth) / 2;
+    }, [zoomable, viewZoom, isMounted, geoData]);
 
     // Leaflet sizes its canvas once at creation — refit whenever the wrapper
     // resizes (responsive preview, layout changes) so the full map stays visible.
@@ -674,13 +685,22 @@ export const DataMaps = React.forwardRef<HTMLDivElement, DataMapsProps>(
             .map-stroke, .map-wrapper .leaflet-bar a { transition: none; }
           }
         `}} />
-        <div ref={mapWrapperRef} className="map-stage absolute inset-0 z-0">
+        <div
+          ref={scrollerRef}
+          className="absolute inset-0 z-0 [overflow-x:auto] [overflow-y:hidden] [scrollbar-color:transparent_transparent] [&::-webkit-scrollbar]:h-2 [&::-webkit-scrollbar-thumb]:bg-transparent [&::-webkit-scrollbar-track]:bg-transparent"
+        >
+        <div
+          ref={mapWrapperRef}
+          className="map-stage relative h-full w-full"
+          style={zoomable ? undefined : { minWidth: Math.ceil(256 * 2 ** viewZoom) }}
+        >
           {rl && (
             <rl.MapContainer
               key={mapId ?? `${instanceId}-${variant}-${center.join(",")}-${zoom}`}
               ref={mapRef}
             center={center}
-            zoom={zoom}
+            zoom={viewZoom}
+            zoomSnap={0.1}
             minZoom={minZoom}
             maxZoom={maxZoom}
             style={{ height: "100%", width: "100%", background: "transparent" }}
@@ -691,7 +711,7 @@ export const DataMaps = React.forwardRef<HTMLDivElement, DataMapsProps>(
             zoomControl={false}
             attributionControl={false}
           >
-            <ResizeHandler wrapperRef={wrapperRef} initialZoom={zoom} zoomable={zoomable} />
+            <ResizeHandler zoom={viewZoom} zoomable={zoomable} />
             {zoomable && <rl.ZoomControl position="bottomright" />}
             <rl.GeoJSON
               ref={geoJsonRef}
@@ -800,6 +820,7 @@ export const DataMaps = React.forwardRef<HTMLDivElement, DataMapsProps>(
             })}
           </rl.MapContainer>
           )}
+        </div>
         </div>
 
         {showSwitch && (

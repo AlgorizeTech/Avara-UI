@@ -97,7 +97,7 @@ const COMPONENT_META: Record<
 	counter: { countText: "Animated Numbers", illustrationType: "counter" },
 	"code-block": { countText: "Code Highlighter", illustrationType: "code-block" },
 	"data-grid": { countText: "Editable Grid", illustrationType: "data-grid" },
-	"data-maps": { countText: "Vector Map Analytics", illustrationType: "data-maps" },
+	"world-map": { countText: "Vector Map Analytics", illustrationType: "world-map" },
 	"date-picker": { countText: "Calendar Input", illustrationType: "date-picker" },
 	dialog: { countText: "Modal Dialog", illustrationType: "dialog" },
 	drawer: { countText: "Slideover Sheet", illustrationType: "drawer" },
@@ -2523,7 +2523,7 @@ function MiniatureIllustration({
 					</div>
 				)}
 
-				{type === "data-maps" && (
+				{type === "world-map" && (
 					<div className="w-full h-full rounded-lg bg-muted/20 border border-border relative flex items-center justify-center my-auto overflow-hidden">
 						<svg
 							className="absolute inset-0 w-full h-full pointer-events-none fill-muted-foreground/30"

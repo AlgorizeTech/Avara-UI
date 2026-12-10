@@ -147,7 +147,7 @@ export const PREVIEW_VARIANTS = {
   },
   "falling-tags-arena": { component: registered("falling-tags"), width: 720 },
   "data-maps-density-dots": {
-    component: registered("data-maps"),
+    component: registered("world-map"),
     width: 720,
     props: { variant: "dots", mapId: "map-dots" },
   },

@@ -445,7 +445,7 @@ const rawNavigation: NavigationItem[] = [
         ],
       },
       { label: "Wizard", slug: "wizard" },
-      { label: "World Map", slug: "data-maps", badge: "Updated", updatedOn: "2026-12-05" },
+      { label: "World Map", slug: "world-map", badge: "Updated", updatedOn: "2026-12-10" },
     ],
   },
   {

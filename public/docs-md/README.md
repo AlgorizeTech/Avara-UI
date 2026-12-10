@@ -56,7 +56,6 @@ This directory contains auto-generated Markdown versions of all MDX documentatio
 - [nextjs/dashboard](/docs-md/nextjs-dashboard.md) - Source: `[framework]\dashboard\page.mdx`
 - [nextjs/data-flow](/docs-md/nextjs-data-flow.md) - Source: `[framework]\data-flow\page.mdx`
 - [nextjs/data-grid](/docs-md/nextjs-data-grid.md) - Source: `[framework]\data-grid\page.mdx`
-- [nextjs/data-maps](/docs-md/nextjs-data-maps.md) - Source: `[framework]\data-maps\page.mdx`
 - [nextjs/date-picker](/docs-md/nextjs-date-picker.md) - Source: `[framework]\date-picker\page.mdx`
 - [nextjs/date-range-picker](/docs-md/nextjs-date-range-picker.md) - Source: `[framework]\date-range-picker\page.mdx`
 - [nextjs/design-components-folder](/docs-md/nextjs-design-components-folder.md) - Source: `[framework]\design-components-folder\page.mdx`
@@ -186,6 +185,7 @@ This directory contains auto-generated Markdown versions of all MDX documentatio
 - [nextjs/waitlist](/docs-md/nextjs-waitlist.md) - Source: `[framework]\waitlist\page.mdx`
 - [nextjs/wallet](/docs-md/nextjs-wallet.md) - Source: `[framework]\wallet\page.mdx`
 - [nextjs/wizard](/docs-md/nextjs-wizard.md) - Source: `[framework]\wizard\page.mdx`
+- [nextjs/world-map](/docs-md/nextjs-world-map.md) - Source: `[framework]\world-map\page.mdx`
 - [reactjs/accordion](/docs-md/reactjs-accordion.md) - Source: `[framework]\accordion\page.mdx`
 - [reactjs/action-buttons](/docs-md/reactjs-action-buttons.md) - Source: `[framework]\action-buttons\page.mdx`
 - [reactjs/agent-graph](/docs-md/reactjs-agent-graph.md) - Source: `[framework]\agent-graph\page.mdx`
@@ -235,7 +235,6 @@ This directory contains auto-generated Markdown versions of all MDX documentatio
 - [reactjs/dashboard](/docs-md/reactjs-dashboard.md) - Source: `[framework]\dashboard\page.mdx`
 - [reactjs/data-flow](/docs-md/reactjs-data-flow.md) - Source: `[framework]\data-flow\page.mdx`
 - [reactjs/data-grid](/docs-md/reactjs-data-grid.md) - Source: `[framework]\data-grid\page.mdx`
-- [reactjs/data-maps](/docs-md/reactjs-data-maps.md) - Source: `[framework]\data-maps\page.mdx`
 - [reactjs/date-picker](/docs-md/reactjs-date-picker.md) - Source: `[framework]\date-picker\page.mdx`
 - [reactjs/date-range-picker](/docs-md/reactjs-date-range-picker.md) - Source: `[framework]\date-range-picker\page.mdx`
 - [reactjs/design-components-folder](/docs-md/reactjs-design-components-folder.md) - Source: `[framework]\design-components-folder\page.mdx`
@@ -365,6 +364,7 @@ This directory contains auto-generated Markdown versions of all MDX documentatio
 - [reactjs/waitlist](/docs-md/reactjs-waitlist.md) - Source: `[framework]\waitlist\page.mdx`
 - [reactjs/wallet](/docs-md/reactjs-wallet.md) - Source: `[framework]\wallet\page.mdx`
 - [reactjs/wizard](/docs-md/reactjs-wizard.md) - Source: `[framework]\wizard\page.mdx`
+- [reactjs/world-map](/docs-md/reactjs-world-map.md) - Source: `[framework]\world-map\page.mdx`
 
 ## Usage
 

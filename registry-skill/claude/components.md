@@ -13,7 +13,7 @@ Each name below is a docs page slug. Its summary, install command and Markdown a
 
 - **Layout & Containers** (components): `accordion`, `collapsible`, `glass-panel`, `item`, `magic-bento`, `masonry-grid`, `mobile-mockup`, `resizable`, `scroll-area`
 - **More Components** (components): `action-buttons`, `brand-bridge`, `designs-toolkit`, `falling-tags`, `guest-morph`, `live-pulse-pill`, `mailbox`, `modern-scroll-stack`, `profile-card`, `radial-orbit`, `radio-button`, `range-slider`, `ribbon-drift`, `voice-note`
-- **Charts, Maps & Graphs** (components): `agent-graph`, `chart`, `fleet-tracker`, `flowchart`, `infrastructure-topology`, `map`, `network-graph`, `user-graph`, `data-maps`
+- **Charts, Maps & Graphs** (components): `agent-graph`, `chart`, `fleet-tracker`, `flowchart`, `infrastructure-topology`, `map`, `network-graph`, `user-graph`, `world-map`
 - **Apps & Messaging** (components): `ai-chat`, `cart`, `chat`, `chat-bubble`, `piano`
 - **Overlays & Feedback** (components): `alert`, `dialog`, `drawer`, `loader`, `modal`, `popover`, `progress`, `skeleton`, `sonner`, `toast`, `tooltip`
 - **Text & Effects** (components): `animated-list`, `animated-number`, `animated-typography`, `apple-select`, `circular-text`, `cursor-animation`, `heart-signal`, `particle-canvas`, `selection-frame`, `text-animation`

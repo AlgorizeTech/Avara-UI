@@ -66,7 +66,6 @@ export const sandboxRegistry: Record<string, LazyExoticComponent<ComponentType<a
   "dashboard": lazyRetry(() => import("./demos/dashboard-demo")),
   "data-flow": lazyRetry(() => import("./demos/data-flow-demo")),
   "data-grid": lazyRetry(() => import("./demos/data-grid-demo")),
-  "data-maps": lazyRetry(() => import("./demos/data-maps-demo")),
   "date-picker": lazyRetry(() => import("./demos/date-picker-demo")),
   "date-range-picker": lazyRetry(() => import("./demos/date-range-picker-demo")),
   "design-components-folder": lazyRetry(() => import("./demos/design-components-folder-demo")),
@@ -240,4 +239,5 @@ export const sandboxRegistry: Record<string, LazyExoticComponent<ComponentType<a
   "waitlist": lazyRetry(() => import("./demos/waitlist-demo")),
   "wallet": lazyRetry(() => import("./demos/wallet-demo")),
   "wizard": lazyRetry(() => import("./demos/wizard-demo")),
+  "world-map": lazyRetry(() => import("./demos/world-map-demo")),
 };

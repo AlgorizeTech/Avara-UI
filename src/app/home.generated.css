@@ -444,7 +444,6 @@
 @source "../preview/demos/dashboard-demo.tsx";
 @source "../preview/demos/data-flow-demo.tsx";
 @source "../preview/demos/data-grid-demo.tsx";
-@source "../preview/demos/data-maps-demo.tsx";
 @source "../preview/demos/date-picker-demo.tsx";
 @source "../preview/demos/date-range-picker-demo.tsx";
 @source "../preview/demos/design-components-folder-demo.tsx";
@@ -665,6 +664,7 @@
 @source "../preview/demos/waitlist-demo.tsx";
 @source "../preview/demos/wallet-demo.tsx";
 @source "../preview/demos/wizard-demo.tsx";
+@source "../preview/demos/world-map-demo.tsx";
 @source "../preview/lazyRetry.ts";
 @source "../preview/names.ts";
 @source "../preview/registry.tsx";

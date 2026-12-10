@@ -1,7 +1,7 @@
 ---
 title: "Shadcn World Map"
 description: "Shadcn World Map component. A React-Leaflet choropleth map for geographic data and user distributions, with no external map tiles."
-url: https://avaraui.com/docs/nextjs/data-maps
+url: https://avaraui.com/docs/nextjs/world-map
 ---
 
 # Shadcn World Map
@@ -15,14 +15,14 @@ Countries are shaded on a soft ramp by value, with a legend, an Active / New met
 Add the component by URL — no setup needed:
 
 ```bash
-npx shadcn@latest add https://avaraui.com/r/data-maps.json
+npx shadcn@latest add https://avaraui.com/r/world-map.json
 ```
 
 Or register the @avara-ui registry once per project and add it by name:
 
 ```bash
 npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
-npx shadcn@latest add @avara-ui/data-maps
+npx shadcn@latest add @avara-ui/world-map
 ```
 
 ## Filled regions
@@ -179,7 +179,7 @@ export default function ZoomableMap() {
 
 **What it is.** **Shadcn World Map** (`DataMaps`, exported from `DataMapsBlock.tsx`) is a React-Leaflet choropleth and density-dot world map that renders country polygons from GeoJSON without raster map tiles.
 
-**How it is built.** `DataMaps` loads Leaflet with a dynamic `import()` after client mount and fetches the country GeoJSON at runtime, but the file also imports `useMap` from `react-leaflet` at the top, which touches `window` when it loads. In Next.js render it from a client-only boundary; a Vite SPA needs nothing extra. It matches ISO-3 country codes from `dataPoints`, and supports `"fill"` polygon shading, `"dots"` pulsing centroid markers, and optional `zoomable` controls.
+**How it is built.** `DataMaps` loads Leaflet with a dynamic `import()` after client mount and fetches the country GeoJSON at runtime, but the file also imports `useMap` from `react-leaflet` at the top, which touches `window` when it loads. In Next.js render it from a client-only boundary; a Vite SPA needs nothing extra. It matches ISO-3 country codes from `dataPoints`, and supports `"fill"` polygon shading, `"dots"` pulsing centroid markers, and optional `zoomable` controls. Unless `zoomable`, the map keeps the full width of the world at its zoom and scrolls sideways inside its frame, under a transparent scrollbar, on every screen size (on a screen under 640 px it also starts zoomed out).
 
 **When to use it.** Use it for global user distribution dashboards, regional revenue maps, latency/traffic heatmaps, and market expansion overviews.
 
@@ -192,8 +192,8 @@ export default function ZoomableMap() {
 
 **When not to use**
 
-- Data that is not geographic: use [Chart](https://avaraui.com/docs/reactjs/chart)
-- Live vehicle positions on a map: use [Fleet Tracker](https://avaraui.com/docs/reactjs/fleet-tracker)
+- Data that is not geographic: use [Chart](https://avaraui.com/docs/nextjs/chart)
+- Live vehicle positions on a map: use [Fleet Tracker](https://avaraui.com/docs/nextjs/fleet-tracker)
 
 **Agent notes**
 
@@ -205,34 +205,34 @@ export default function ZoomableMap() {
 
 **Ask before you pick.** This page has 2 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
 
-All 2 options as live previews: https://avaraui.com/view/data-maps
+All 2 options as live previews: https://avaraui.com/view/world-map
 
 **When to use it.** A React-Leaflet world map for geographic data, with hover tooltips, flag badges and trend indicators, drawn without external map tiles and following your light or dark theme. Two looks: filled country regions or pulsing density dots.
 
 **Gotchas:**
 
-- Both are looks of the one `data-maps` item: install it once and set `variant` from the index.
+- Both are looks of the one `world-map` item: install it once and set `variant` from the index.
 - Zoom controls and drag-to-pan are the `zoomable` prop (off by default); leave wheel zoom off inside a scrolling page so the map does not steal the scroll.
 - Each data entry's `id` is the ISO-3 country code the map matches on.
 
 ### The 2 variants
 
 1. **Filled regions** (`fill`): Each matched country is filled in the accent colour and the rest is dimmed. The default.
-   - Live: https://avaraui.com/view/data-maps/fill
+   - Live: https://avaraui.com/view/world-map/fill
    - Best for: showing which countries have users, sales or coverage
    - Avoid if: the regions of interest are small or crowded
    - Traits: country fills, default look
-   - Install: `npx shadcn@latest add @avara-ui/data-maps`
+   - Install: `npx shadcn@latest add @avara-ui/world-map`
    - Set these props: `{"variant":"fill"}`
-   - Docs: https://avaraui.com/docs/nextjs/data-maps#filled-regions
+   - Docs: https://avaraui.com/docs/nextjs/world-map#filled-regions
 2. **Density dots** (`dots`): Pulsing markers at each country's centre: the same data read as points rather than areas.
-   - Live: https://avaraui.com/view/data-maps/dots
+   - Live: https://avaraui.com/view/world-map/dots
    - Best for: small or crowded regions, where area fills would be hard to see
    - Avoid if: you want whole countries highlighted
    - Traits: pulsing centroid markers
-   - Install: `npx shadcn@latest add @avara-ui/data-maps`
+   - Install: `npx shadcn@latest add @avara-ui/world-map`
    - Set these props: `{"variant":"dots"}`
-   - Docs: https://avaraui.com/docs/nextjs/data-maps#density-dots
+   - Docs: https://avaraui.com/docs/nextjs/world-map#density-dots
 
 ## Props Reference
 
@@ -266,9 +266,9 @@ All 2 options as live previews: https://avaraui.com/view/data-maps
 
 ## Works with other components
 
-- Pair `DataMaps` with [Chart](https://avaraui.com/docs/reactjs/chart) for country-level breakdowns.
-- Use [Fleet Tracker Map](https://avaraui.com/docs/reactjs/fleet-tracker) for live vehicle and street-level maps.
-- Add [Table](https://avaraui.com/docs/reactjs/table) beside it for ranked regional leaderboards.
+- Pair `DataMaps` with [Chart](https://avaraui.com/docs/nextjs/chart) for country-level breakdowns.
+- Use [Fleet Tracker Map](https://avaraui.com/docs/nextjs/fleet-tracker) for live vehicle and street-level maps.
+- Add [Table](https://avaraui.com/docs/nextjs/table) beside it for ranked regional leaderboards.
 
 ## Does DataMaps work with Next.js server rendering?
 
@@ -296,4 +296,4 @@ It stops filling country polygons and places a pulsing marker at the center of e
 
 ---
 
-Live previews and every example: https://avaraui.com/docs/nextjs/data-maps
+Live previews and every example: https://avaraui.com/docs/nextjs/world-map

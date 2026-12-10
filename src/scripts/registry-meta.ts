@@ -69,6 +69,7 @@ export const NAME_OVERRIDES: Record<string, string> = {
   "Alerts.tsx": "alert",
   "CodeBlock.tsx": "code-block",
   "DataGrid.tsx": "data-grid",
+  "DataMapsBlock.tsx": "world-map",
   "Ai-chat.tsx": "ai-chat",
   "AiChatWorkspace.tsx": "ai-chat-workspace",
   "Fleet-map.tsx": "fleet-map",
@@ -921,7 +922,7 @@ export const META: Record<string, ItemMeta> = {
     description:
       "Device frames for iPhone (5 through 18 Pro Max), Samsung, Pixel, iPad and Android tablets that wrap a screenshot, video or live children. Use them to present an app on a marketing page.",
     categories: ["media", "marketing"],
-    docs: "Named exports: Iphone18ProMaxMockup, Iphone17ProMaxMockup, Iphone16ProMockup, Iphone14ProMaxMockup, Iphone12ProMaxMockup, Iphone5Mockup, SamsungS26UltraMockup, SamsungS24UltraMockup, GooglePixel8Mockup, GooglePixel10Mockup, IpadProMockup, AndroidTabletMockup. Each takes `src`, `videoSrc`, or arbitrary children rendered inside the screen. Pure CSS — no images to ship. For ready-made screen content, see ui-mockup-screens.",
+    docs: "Named exports: Iphone18ProMaxMockup, Iphone17ProMaxMockup, Iphone16ProMockup, Iphone14ProMaxMockup, Iphone12ProMaxMockup, Iphone5Mockup, SamsungS26UltraMockup, SamsungS24UltraMockup, GooglePixel8Mockup, GooglePixel10Mockup, IpadProMockup, AndroidTabletMockup. Each takes `src`, `videoSrc`, or arbitrary children rendered inside the screen. Also exports MockupFit, which wraps one frame and scales it down to its container's width (never up) so a tablet fits a phone screen. Pure CSS — no images to ship. For ready-made screen content, see ui-mockup-screens.",
   },
   "image-wall": {
     description:
@@ -1392,7 +1393,7 @@ export const META: Record<string, ItemMeta> = {
     categories: ["maps", "data-display"],
     docs: "Default export: IncidentMap (also DEFAULT_INCIDENTS and the Incident, IncidentSeverity types). `incidents` take { id, title, severity: 'critical' | 'warning' | 'info', time, lngLat }. Nearby points merge on screen (about 64 px) and split as you zoom; a bubble takes the colour of its worst incident. `time` is shown as given.",
   },
-  "data-maps": {
+  "world-map": {
     description:
       "A choropleth world map colouring countries by metric, with fill and dot variants. Use it for geographic analytics and regional breakdowns.",
     categories: ["maps", "data-display"],

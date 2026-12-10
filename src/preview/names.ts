@@ -61,7 +61,6 @@ export const sandboxNames = [
   "dashboard",
   "data-flow",
   "data-grid",
-  "data-maps",
   "date-picker",
   "date-range-picker",
   "design-components-folder",
@@ -235,6 +234,7 @@ export const sandboxNames = [
   "waitlist",
   "wallet",
   "wizard",
+  "world-map",
 ] as const;
 
 export type SandboxName = (typeof sandboxNames)[number];

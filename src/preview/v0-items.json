@@ -366,11 +366,6 @@
     "read-only": "Data Grid — Read only",
     "compact-numbers": "Data Grid — Compact numbers"
   },
-  "data-maps": {
-    "filled-regions": "Data Maps — Filled regions",
-    "density-dots": "Data Maps — Density dots",
-    "zoomable": "Data Maps — Zoomable"
-  },
   "date-picker": {
     "inline": "Date Picker — Inline",
     "date-picker": "Date Picker",
@@ -1169,5 +1164,10 @@
     "wizard": "Wizard",
     "starting-step": "Wizard — Starting step",
     "without-the-progress-bar": "Wizard — Without the progress bar"
+  },
+  "world-map": {
+    "filled-regions": "World Map — Filled regions",
+    "density-dots": "World Map — Density dots",
+    "zoomable": "World Map — Zoomable"
   }
 }

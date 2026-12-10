@@ -165,7 +165,7 @@ Priority items to verify:
 | Item | Why |
 |---|---|
 | `fleet-map` | `leaflet` + CSS imported separately |
-| `data-maps` | `react-leaflet` and `leaflet`, the latter only dynamically imported |
+| `world-map` | `react-leaflet` and `leaflet`, the latter only dynamically imported |
 | `qr-code-reader` | `jsqr`, camera permission, secure context |
 | `calendar` | `react-day-picker` + two registry deps |
 | `carousel-3d` | `motion` auto-install |

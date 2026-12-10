@@ -1,6 +1,6 @@
 import { docsPageMetadata } from "@/lib/docs-metadata";
 
-export const metadata = docsPageMetadata("data-maps");
+export const metadata = docsPageMetadata("world-map");
 
 import { ExampleShowcaseV2 as ExampleShowcase } from "@/components/site/ExampleShowcaseV2";
 import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
@@ -121,11 +121,11 @@ export default function ColoredMap() {
 }`;
 
 <ExampleShowcase minHeight={330} headingLevel={2}
-  name="data-maps"
+  name="world-map"
   colorControl
   colorLabel="Accent Color"
   columns={1}
-  installation={<Installation name="data-maps" usage="below" />}
+  installation={<Installation name="world-map" usage="below" />}
   examples={[
     {
       title: "Filled regions",
@@ -197,13 +197,13 @@ export default function ColoredMap() {
 
 **What it is.** **Shadcn World Map** (`DataMaps`, exported from `DataMapsBlock.tsx`) is a React-Leaflet choropleth and density-dot world map that renders country polygons from GeoJSON without raster map tiles.
 
-**How it is built.** `DataMaps` loads Leaflet with a dynamic `import()` after client mount and fetches the country GeoJSON at runtime, but the file also imports `useMap` from `react-leaflet` at the top, which touches `window` when it loads. In Next.js render it from a client-only boundary; a Vite SPA needs nothing extra. It matches ISO-3 country codes from `dataPoints`, and supports `"fill"` polygon shading, `"dots"` pulsing centroid markers, and optional `zoomable` controls.
+**How it is built.** `DataMaps` loads Leaflet with a dynamic `import()` after client mount and fetches the country GeoJSON at runtime, but the file also imports `useMap` from `react-leaflet` at the top, which touches `window` when it loads. In Next.js render it from a client-only boundary; a Vite SPA needs nothing extra. It matches ISO-3 country codes from `dataPoints`, and supports `"fill"` polygon shading, `"dots"` pulsing centroid markers, and optional `zoomable` controls. Unless `zoomable`, the map keeps the full width of the world at its zoom and scrolls sideways inside its frame, under a transparent scrollbar, on every screen size (on a screen under 640 px it also starts zoomed out).
 
 **When to use it.** Use it for global user distribution dashboards, regional revenue maps, latency/traffic heatmaps, and market expansion overviews.
 
 ## For AI agents
 
-<AgentBrief name="data-maps">
+<AgentBrief name="world-map">
 
 **When to use**
 
@@ -631,5 +631,5 @@ Set `zoomable` to add the zoom buttons, double-click, pinch and keyboard zoom, a
 
 It stops filling country polygons and places a pulsing marker at the center of each matched country instead, using `color` or `highlightColor`. A badge in the bottom-right corner shows how many countries are selected. The hover card still comes from the country polygon underneath, so tooltips behave as in `fill`.
 
-<DocsJsonLd slug="data-maps" />
-<FaqJsonLd slug="data-maps" />
+<DocsJsonLd slug="world-map" />
+<FaqJsonLd slug="world-map" />

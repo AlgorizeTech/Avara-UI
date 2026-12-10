@@ -2040,42 +2040,6 @@
       "docs": "Named export: DataGrid (generic over the row shape). `columns` take { field, header, width?, type?, options?, currency?, readOnly?, sortable? }; `type` is text | person | number | currency | date | status, and a status column's `options` ({ value, label?, tone? }) also build the filter tabs. Pass `data` and `onChange`; edits are saved on Enter, Tab or click-away. Arrow keys move, Enter/F2 or typing edits, Escape cancels, Delete clears, Cmd/Ctrl+C copies and paste fills the cell. Keep `data` a stable reference. Needs `@/lib/animate` and `ui-animated-icons`, which install alongside. No animation library."
     },
     {
-      "name": "data-maps",
-      "type": "registry:component",
-      "title": "Data Maps",
-      "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 2 data maps variants: https://avaraui.com/view/data-maps. This item holds 2 of them as looks of one component (fill, dots). Skip the question if the user already named one. A choropleth world map colouring countries by metric, with fill and dot variants. Use it for geographic analytics and regional breakdowns.",
-      "categories": [
-        "maps",
-        "data-display"
-      ],
-      "dependencies": [
-        "geojson",
-        "leaflet",
-        "react-leaflet"
-      ],
-      "devDependencies": [
-        "@types/leaflet"
-      ],
-      "registryDependencies": [
-        "https://avaraui.com/r/ui-animated-icons.json",
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "src/components/custom/blocks/DataMapsBlock.tsx",
-          "type": "registry:component",
-          "target": "components/custom/blocks/DataMapsBlock.tsx"
-        },
-        {
-          "path": "src/lib/animate.ts",
-          "type": "registry:component",
-          "target": "lib/animate.ts"
-        }
-      ],
-      "docs": "Named exports: DataMaps, DataPoint. `dataPoints` take { id, name, active, new, color?, flag? } keyed by country id; `variant` is fill | dots, with `center` and `zoom` for the initial view. **Import Leaflet's CSS yourself** and supply your own GeoJSON. Uses next/image, so it needs edits outside Next.js."
-    },
-    {
       "name": "date-picker",
       "type": "registry:component",
       "title": "Date Picker",
@@ -4176,7 +4140,7 @@
           "target": "components/custom/blocks/MobileMockupBlock.tsx"
         }
       ],
-      "docs": "Named exports: Iphone18ProMaxMockup, Iphone17ProMaxMockup, Iphone16ProMockup, Iphone14ProMaxMockup, Iphone12ProMaxMockup, Iphone5Mockup, SamsungS26UltraMockup, SamsungS24UltraMockup, GooglePixel8Mockup, GooglePixel10Mockup, IpadProMockup, AndroidTabletMockup. Each takes `src`, `videoSrc`, or arbitrary children rendered inside the screen. Pure CSS — no images to ship. For ready-made screen content, see ui-mockup-screens."
+      "docs": "Named exports: Iphone18ProMaxMockup, Iphone17ProMaxMockup, Iphone16ProMockup, Iphone14ProMaxMockup, Iphone12ProMaxMockup, Iphone5Mockup, SamsungS26UltraMockup, SamsungS24UltraMockup, GooglePixel8Mockup, GooglePixel10Mockup, IpadProMockup, AndroidTabletMockup. Each takes `src`, `videoSrc`, or arbitrary children rendered inside the screen. Also exports MockupFit, which wraps one frame and scales it down to its container's width (never up) so a tablet fits a phone screen. Pure CSS — no images to ship. For ready-made screen content, see ui-mockup-screens."
     },
     {
       "name": "modal",
@@ -7369,6 +7333,42 @@
         }
       ],
       "docs": "Named exports: Wizard, WizardProgress, WizardContainer, WizardStep, WizardTitle, WizardDescription, useWizard. Wizard owns the step state; children read `currentStep`, `nextStep` and `prevStep` from the useWizard hook. `onComplete` fires on the final step. Unlike `stepper`, this manages navigation for you."
+    },
+    {
+      "name": "world-map",
+      "type": "registry:component",
+      "title": "World Map",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 2 world map variants: https://avaraui.com/view/world-map. This item holds 2 of them as looks of one component (fill, dots). Skip the question if the user already named one. A choropleth world map colouring countries by metric, with fill and dot variants. Use it for geographic analytics and regional breakdowns.",
+      "categories": [
+        "maps",
+        "data-display"
+      ],
+      "dependencies": [
+        "geojson",
+        "leaflet",
+        "react-leaflet"
+      ],
+      "devDependencies": [
+        "@types/leaflet"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/DataMapsBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/DataMapsBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named exports: DataMaps, DataPoint. `dataPoints` take { id, name, active, new, color?, flag? } keyed by country id; `variant` is fill | dots, with `center` and `zoom` for the initial view. **Import Leaflet's CSS yourself** and supply your own GeoJSON. Uses next/image, so it needs edits outside Next.js."
     }
   ]
 }

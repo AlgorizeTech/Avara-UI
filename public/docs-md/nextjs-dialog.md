@@ -85,8 +85,8 @@ export default function DeleteWorkspace() {
             if (!next) setTyped("");
           }}
         >
-          <DialogTrigger variant="danger" className="shrink-0">
-            <Trash2Icon className="size-4" /> Delete workspace
+          <DialogTrigger variant="danger" className="shrink-0" aria-label="Delete workspace">
+            <Trash2Icon className="size-4" /> <span className="hidden sm:inline">Delete workspace</span>
           </DialogTrigger>
 
           <DialogContent size="sm" closeButton={false}>
@@ -509,7 +509,7 @@ export default function SettingsDialog() {
             id="settings-panel"
             role="tabpanel"
             aria-labelledby={`settings-tab-${tab}`}
-            className="grid min-h-[300px] content-start gap-1 pt-2"
+            className="grid content-start gap-1 pt-2 [scrollbar-width:thin] sm:min-h-[300px] [&::-webkit-scrollbar]:block [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-foreground/20"
           >
             {tab === "profile" && (
               <>
@@ -526,7 +526,7 @@ export default function SettingsDialog() {
                     <p className="text-xs text-muted-foreground">Owner of Orbit</p>
                   </div>
                 </div>
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid gap-3 sm:grid-cols-2">
                   <Field label="First name" defaultValue="Maya" />
                   <Field label="Last name" defaultValue="Chen" />
                 </div>

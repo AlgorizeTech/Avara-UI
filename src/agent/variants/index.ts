@@ -32,7 +32,7 @@ import { chat } from "./chat";
 import { calendar } from "./calendar";
 import { colorPicker } from "./color-picker";
 import { aiChat } from "./ai-chat";
-import { dataMaps } from "./data-maps";
+import { dataMaps } from "./world-map";
 import { draggableCardList } from "./draggable-card-list";
 import { rangeSlider } from "./range-slider";
 import { floatingContactButton } from "./floating-contact-button";
