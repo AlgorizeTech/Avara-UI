@@ -383,7 +383,7 @@ const rawNavigation: NavigationItem[] = [
       { label: "Split Stepper", slug: "split-stepper", badge: "Updated", updatedOn: "2026-12-10" },
       {
         label: "Split-Flap Display",
-        slug: "split-flap",
+        slug: "split-flap", badge: "Updated", updatedOn: "2026-12-10",
         keywords: [
           "split-flap",
           "split flap",
