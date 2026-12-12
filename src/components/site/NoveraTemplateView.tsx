@@ -234,6 +234,37 @@ function NoveraCountUp({
   );
 }
 
+function NoveraSocialIcon({ id }: { id: "instagram" | "youtube" | "discord" | "tiktok" }) {
+  if (id === "instagram") {
+    return (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" className="size-4">
+        <rect x="3" y="3" width="18" height="18" rx="5" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+      </svg>
+    );
+  }
+  if (id === "youtube") {
+    return (
+      <svg viewBox="0 0 24 24" fill="currentColor" className="size-4">
+        <path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9C2 8.9 2 12 2 12s0 3.1.4 4.8a2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8ZM10 15.2V8.8L15.6 12 10 15.2Z" />
+      </svg>
+    );
+  }
+  if (id === "discord") {
+    return (
+      <svg viewBox="0 0 24 24" fill="currentColor" className="size-4">
+        <path d="M19.5 5.4A16 16 0 0 0 15.6 4a11 11 0 0 0-.5 1 14.8 14.8 0 0 0-6.2 0 11 11 0 0 0-.5-1 16 16 0 0 0-3.9 1.4C2 9.1 1.3 12.7 1.7 16.3a16.2 16.2 0 0 0 4.8 2.4c.4-.5.7-1.1 1-1.7-.6-.2-1.1-.5-1.6-.8.1-.1.3-.2.4-.3 3.1 1.4 6.5 1.4 9.6 0 .1.1.3.2.4.3-.5.3-1 .6-1.6.8.3.6.6 1.2 1 1.7a16.2 16.2 0 0 0 4.8-2.4c.5-4.1-.8-7.7-2.6-10.9ZM8.7 14.1c-.9 0-1.7-.8-1.7-1.9 0-1 .7-1.9 1.7-1.9s1.7.8 1.7 1.9c0 1.1-.8 1.9-1.7 1.9Zm6.6 0c-.9 0-1.7-.8-1.7-1.9 0-1 .7-1.9 1.7-1.9s1.7.8 1.7 1.9c0 1.1-.8 1.9-1.7 1.9Z" />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className="size-4">
+      <path d="M19.6 8.1a4.7 4.7 0 0 1-3.3-1.4v6.6a5.4 5.4 0 1 1-4.6-5.3v2.7a2.8 2.8 0 1 0 1.9 2.6V2h2.7a4.7 4.7 0 0 0 3.3 3.4v2.7Z" />
+    </svg>
+  );
+}
+
 function NoveraSparkleMark({ className }: { className?: string }) {
   return (
     <svg
@@ -307,6 +338,8 @@ function NoveraLandingPreview({
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeStackIdx, setActiveStackIdx] = useState(1);
   const [activeBentoWordIdx, setActiveBentoWordIdx] = useState(1);
+  const [activeSocialIdx, setActiveSocialIdx] = useState(2);
+  const [activeFooterWordIdx, setActiveFooterWordIdx] = useState(1);
   const [activeCreationTab, setActiveCreationTab] = useState<{
     rowIdx: number;
     tagIdx: number;
@@ -1380,6 +1413,217 @@ function NoveraLandingPreview({
           </div>
         </div>
       </section>
+
+      {/* Footer Section */}
+      <footer
+        id="novera-footer"
+        className="relative z-10 px-4 pt-12 pb-10 @md:px-8 @md:pt-16 @md:pb-12 @4xl:px-10"
+      >
+        <div className="mx-auto w-full max-w-[1440px]">
+          {/* Top Footer Showcase: Giant NOVERA Wordmark + 2 Editorial Paragraphs */}
+          <div className="grid grid-cols-1 gap-8 pb-10 @lg:grid-cols-12 @lg:items-end @md:pb-12">
+            <div className="@lg:col-span-7">
+              <p className="mb-3 text-[13px] font-medium tracking-[-0.02em] text-white/95 @md:text-[15px]">
+                Crafted by Curiosity. Powered by AI.
+              </p>
+              <div
+                aria-label="NOVERA"
+                className={cn(
+                  "flex w-full items-center justify-between text-[clamp(2.6rem,8.4cqi,7rem)] leading-[0.84] font-normal tracking-[0.01em] uppercase select-none",
+                  audiowide.className,
+                )}
+              >
+                <span className="text-[#F5F5F7]">N</span>
+                <span className="text-white/[0.13]">O</span>
+                <span className="text-white/[0.13]">V</span>
+                <span className="text-white/[0.13]">E</span>
+                <span className="text-[#F5F5F7]">R</span>
+                <span className="text-[#F5F5F7]">A</span>
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-4 @lg:col-span-5 @lg:pl-12">
+              <p className="max-w-[330px] text-[10px] leading-[1.48] tracking-[-0.01em] text-white/65 @md:text-[10.5px]">
+                Using prompts can spark creativity and innovation. Explore how
+                AI can help you create amazing projects and improve your
+                workflow.
+              </p>
+              <p className="max-w-[330px] text-[10px] leading-[1.48] tracking-[-0.01em] text-white/65 @md:text-[10.5px]">
+                Whether you&apos;re looking to streamline processes or create
+                something entirely new, the potential of AI is at your
+                fingertips, ready to help you realize your vision.
+              </p>
+            </div>
+          </div>
+
+          {/* Middle Hairline Nav Bar */}
+          <div className="flex flex-wrap items-center justify-between gap-4 border-y border-white/[0.14] py-4">
+            <a
+              href="#novera-hero"
+              className={cn(
+                "text-[13px] tracking-[0.04em] text-white uppercase @md:text-[14px]",
+                audiowide.className,
+              )}
+            >
+              NOVERA
+            </a>
+
+            <nav
+              aria-label="Footer navigation"
+              className="flex flex-wrap items-center gap-5 @md:gap-8"
+            >
+              {NOVERA_NAV_LINKS.map((item) => (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  className="text-[10.5px] font-normal tracking-[-0.01em] text-white/80 transition-colors hover:text-white @md:text-[11px]"
+                >
+                  {item.label}
+                </a>
+              ))}
+            </nav>
+          </div>
+
+          {/* Main Footer Body */}
+          <div className="grid grid-cols-1 gap-12 py-10 @lg:grid-cols-12 @md:py-12">
+            {/* Left Column: Statement + Legal + Pill Cluster */}
+            <div className="flex flex-col justify-between gap-14 @lg:col-span-6 @md:gap-20">
+              <div>
+                <h2 className="text-[1.4rem] leading-[1.04] font-bold tracking-[-0.03em] text-[#F5F5F7] uppercase @md:text-[1.75rem] @4xl:text-[2rem]">
+                  GENERATED FOR THE
+                  <br />
+                  NEXT WAVE OF
+                  <br />
+                  CREATORS
+                </h2>
+                <div className="mt-3 flex items-center gap-2.5 text-[9.5px] tracking-[-0.01em] text-white/55 @md:text-[10px]">
+                  <a
+                    href="#novera-footer"
+                    className="transition-colors hover:text-white"
+                  >
+                    Term And Condition
+                  </a>
+                  <span aria-hidden="true" className="text-white/30">
+                    |
+                  </span>
+                  <a
+                    href="#novera-footer"
+                    className="transition-colors hover:text-white"
+                  >
+                    Privacy and Policy
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-2">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {NOVERA_TOP_PILLS.map((pill) => (
+                    <span
+                      key={pill.label}
+                      className="rounded-full border border-white/25 bg-white/[0.03] px-3 py-1 text-[9.5px] font-normal tracking-[-0.01em] text-white/85 @4xl:text-[10.5px]"
+                    >
+                      {pill.label}
+                    </span>
+                  ))}
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {NOVERA_BOTTOM_PILLS.map((pill) => (
+                    <span
+                      key={pill.label}
+                      className={cn(
+                        "rounded-full px-3 py-1 text-[9.5px] tracking-[-0.01em] @4xl:text-[10.5px]",
+                        pill.active
+                          ? "bg-[#F5F5F7] font-medium text-[#131315]"
+                          : "border border-white/25 bg-white/[0.03] font-normal text-white/85",
+                      )}
+                    >
+                      {pill.label}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Right Column: Social Icon Circles + Vertical Keyword Stack */}
+            <div className="flex flex-col items-start gap-10 @lg:col-span-6 @lg:pl-16 @md:gap-12">
+              <div className="flex items-center gap-2">
+                {(["instagram", "youtube", "discord", "tiktok"] as const).map(
+                  (socialId, idx) => {
+                    const isActive = idx === activeSocialIdx;
+                    return (
+                      <button
+                        key={socialId}
+                        type="button"
+                        aria-label={socialId}
+                        onMouseEnter={() => setActiveSocialIdx(idx)}
+                        onClick={() => setActiveSocialIdx(idx)}
+                        className={cn(
+                          "inline-flex size-10 cursor-pointer items-center justify-center rounded-full border transition-colors duration-200 @md:size-11",
+                          isActive
+                            ? "border-[#F5F5F7] bg-[#F5F5F7] text-[#131315]"
+                            : "border-white/10 bg-white/[0.06] text-white/85 hover:border-white/25 hover:bg-white/[0.12]",
+                        )}
+                      >
+                        <NoveraSocialIcon id={socialId} />
+                      </button>
+                    );
+                  },
+                )}
+              </div>
+
+              <div className="flex flex-col items-start">
+                {NOVERA_WORD_STACK.map((word, idx) => {
+                  const isActive = idx === activeFooterWordIdx;
+                  return (
+                    <button
+                      key={`footer-${word}-${idx}`}
+                      type="button"
+                      onMouseEnter={() => setActiveFooterWordIdx(idx)}
+                      onClick={() => setActiveFooterWordIdx(idx)}
+                      className={cn(
+                        "cursor-pointer text-left text-[1.25rem] leading-[1.16] tracking-[-0.03em] transition-colors duration-200 @md:text-[1.5rem] @4xl:text-[1.75rem]",
+                        isActive
+                          ? "font-medium text-white"
+                          : "font-normal text-white/35 hover:text-white/70",
+                      )}
+                    >
+                      {word}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
+          {/* Bottom Copyright & Social Links Row */}
+          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.14] pt-5 text-[10px] tracking-[-0.01em]">
+            <p className="text-white/55">
+              Blending imagination and intelligence. Together, we craft the
+              future.
+            </p>
+            <div className="flex items-center gap-5 text-white/75">
+              <a
+                href="#novera-footer"
+                className="transition-colors hover:text-white"
+              >
+                Instagram
+              </a>
+              <a
+                href="#novera-footer"
+                className="transition-colors hover:text-white"
+              >
+                Facebook
+              </a>
+              <a
+                href="#novera-footer"
+                className="transition-colors hover:text-white"
+              >
+                Twitter
+              </a>
+            </div>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }
@@ -1471,6 +1715,14 @@ export function NoveraTemplateView() {
             title: "Metrics & CTA Stage",
             description:
               "Animated count-up metrics (45K+ and 120M+), pill cluster, Start Exploring CTA, and warm sunlit feature card.",
+          },
+          {
+            id: "home",
+            number: "06",
+            path: "/#novera-footer",
+            title: "Footer & Brand Navigation",
+            description:
+              "Display NOVERA wordmark, hairline navigation strip, creator manifesto, social icon circles, and interactive keyword stack.",
           },
         ],
       }}
