@@ -329,12 +329,12 @@ function NoveraPillCluster({
                 <motion.span
                   aria-hidden="true"
                   initial={
-                    prefersReducedMotion ? false : { scaleX: 0.2, opacity: 0 }
+                    prefersReducedMotion ? false : { scaleX: 0.25, opacity: 0 }
                   }
                   animate={
                     isRevealed
                       ? { scaleX: 1, opacity: 1 }
-                      : { scaleX: 0.2, opacity: 0 }
+                      : { scaleX: 0.25, opacity: 0 }
                   }
                   transition={{
                     duration: 1.05,
@@ -350,26 +350,45 @@ function NoveraPillCluster({
                 />
                 <motion.span
                   initial={
-                    prefersReducedMotion ? false : { scale: 1.42, opacity: 0 }
+                    prefersReducedMotion
+                      ? false
+                      : { clipPath: "inset(0% 37.5% 0% 37.5% round 9999px)" }
                   }
                   animate={
                     isRevealed
-                      ? { scale: 1, opacity: 1 }
-                      : { scale: 1.42, opacity: 0 }
+                      ? { clipPath: "inset(0% 0% 0% 0% round 9999px)" }
+                      : { clipPath: "inset(0% 37.5% 0% 37.5% round 9999px)" }
                   }
                   transition={{
                     duration: 1.05,
-                    delay: delay + 0.08,
+                    delay,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className={cn(
-                    "relative z-10 inline-block origin-center",
-                    pill.active
-                      ? "font-medium text-[#131315]"
-                      : "font-normal text-white/85",
-                  )}
+                  className="relative z-10 inline-flex items-center justify-center overflow-hidden rounded-full"
                 >
-                  {pill.label}
+                  <motion.span
+                    initial={
+                      prefersReducedMotion ? false : { scale: 2.2, opacity: 0 }
+                    }
+                    animate={
+                      isRevealed
+                        ? { scale: 1, opacity: 1 }
+                        : { scale: 2.2, opacity: 0 }
+                    }
+                    transition={{
+                      duration: 1.15,
+                      delay: delay + 0.06,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className={cn(
+                      "inline-block origin-center",
+                      pill.active
+                        ? "font-medium text-[#131315]"
+                        : "font-normal text-white/85",
+                    )}
+                  >
+                    {pill.label}
+                  </motion.span>
                 </motion.span>
               </span>
             );
