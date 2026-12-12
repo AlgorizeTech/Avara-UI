@@ -2,11 +2,7 @@
 
 This directory contains auto-generated Markdown versions of all MDX documentation pages.
 
-<<<<<<< HEAD
-**Total files:** 357
-=======
-**Total files:** 363
->>>>>>> 9ee214d0bac6eb0f5caa707e781a4584a958cf2c
+**Total files:** 361
 
 ## Available Files
 

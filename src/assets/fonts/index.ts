@@ -1,4 +1,12 @@
-import { DM_Sans, Geist, Geist_Mono, Inter, Plus_Jakarta_Sans, Poppins } from "next/font/google";
+import {
+  Audiowide,
+  DM_Sans,
+  Geist,
+  Geist_Mono,
+  Inter,
+  Plus_Jakarta_Sans,
+  Poppins,
+} from "next/font/google";
 import localFont from "next/font/local";
 
 /**
@@ -60,6 +68,13 @@ export const inter = Inter({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
   variable: "--font-inter",
+  display: "swap",
+});
+
+export const audiowide = Audiowide({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-audiowide",
   display: "swap",
 });
 

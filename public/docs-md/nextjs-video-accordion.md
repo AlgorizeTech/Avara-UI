@@ -268,6 +268,36 @@ export default function ShortReel() {
 - Omit `defaultActiveId` for a resting rail with every panel labelled; with `autoPlay` the first panel opens automatically.
 - Videos are muted and start on interaction or autoplay; sound only after the user presses the mute toggle.
 
+**Ask before you pick.** This page has 2 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+
+All 2 options as live previews: https://avaraui.com/view/video-accordion
+
+**When to use it.** A row of video rails where the hovered or focused one opens with its caption: bare on the page, or in a soft white tray with a frosted caption card.
+
+**Gotchas:**
+
+- Both are looks of the one `video-accordion` item: install it once and set `variant` (`default` or `tray`).
+- `autoPlay` (a stories-style reel with a progress bar) is a prop, not a separate look.
+- Every panel needs a `posterUrl`.
+
+### The 2 variants
+
+1. **Rails** (`default`): Bare video rails on the page: the active one expands with its caption over the footage.
+   - Live: https://avaraui.com/view/video-accordion/default
+   - Best for: a full-bleed gallery or hero strip over a dark or photographic section
+   - Avoid if: you want the reel framed in a card-like shell
+   - Traits: bare rails, default look
+   - Install: `npx shadcn@latest add @avara-ui/video-accordion`
+   - Docs: https://avaraui.com/docs/nextjs/video-accordion#opened-on-load
+2. **Tray** (`tray`): The rails sit in a soft white shell, and the caption lifts onto a frosted card.
+   - Live: https://avaraui.com/view/video-accordion/tray
+   - Best for: light pages and product tours that want a contained, polished reel
+   - Avoid if: the page is dark and the white shell would clash
+   - Traits: white shell, frosted caption card
+   - Install: `npx shadcn@latest add @avara-ui/video-accordion`
+   - Set these props: `{"variant":"tray"}`
+   - Docs: https://avaraui.com/docs/nextjs/video-accordion#tray
+
 ## Props Reference
 
 | Component / Interface | Prop | Type | Default | Description |
