@@ -985,15 +985,15 @@ function NoveraLandingPreview({
                     <motion.div
                       key={item.id}
                       initial={
-                        prefersReducedMotion ? false : { opacity: 0, y: 16 }
+                        prefersReducedMotion ? false : { opacity: 0, y: 40 }
                       }
                       whileInView={
                         prefersReducedMotion ? undefined : { opacity: 1, y: 0 }
                       }
-                      viewport={{ once: true, amount: 0.25 }}
+                      viewport={{ once: true, amount: 0.2 }}
                       transition={{
-                        duration: 0.45,
-                        delay: idx * 0.05,
+                        duration: 0.65,
+                        delay: idx * 0.1,
                         ease: [0.22, 1, 0.36, 1],
                       }}
                       className="group grid w-full grid-cols-1 items-center gap-3 py-5 text-left transition-colors @md:grid-cols-[minmax(220px,43%)_1fr_auto] @md:gap-4 @md:py-6 @4xl:py-7"
@@ -1018,12 +1018,28 @@ function NoveraLandingPreview({
                           const isTabActive =
                             isRowActive && tagIdx === activeCreationTab.tagIdx;
                           return (
-                            <button
+                            <motion.button
                               key={tag.label}
                               type="button"
                               onClick={() =>
                                 setActiveCreationTab({ rowIdx: idx, tagIdx })
                               }
+                              initial={
+                                prefersReducedMotion
+                                  ? false
+                                  : { opacity: 0, x: 40 }
+                              }
+                              whileInView={
+                                prefersReducedMotion
+                                  ? undefined
+                                  : { opacity: 1, x: 0 }
+                              }
+                              viewport={{ once: true, amount: 0.2 }}
+                              transition={{
+                                duration: 0.6,
+                                delay: idx * 0.1 + 0.08 + tagIdx * 0.1,
+                                ease: [0.22, 1, 0.36, 1],
+                              }}
                               className={cn(
                                 "relative cursor-pointer rounded-full border px-3.5 py-1 text-[9px] font-medium tracking-[0.04em] uppercase transition-colors duration-200 @4xl:px-4 @4xl:py-1.5 @4xl:text-[9.5px]",
                                 isTabActive
@@ -1047,7 +1063,7 @@ function NoveraLandingPreview({
                                 />
                               )}
                               <span className="relative z-10">{tag.label}</span>
-                            </button>
+                            </motion.button>
                           );
                         })}
                       </div>
