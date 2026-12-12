@@ -15,7 +15,7 @@
       "path": "app/page.tsx",
       "type": "registry:page",
       "target": "app/page.tsx",
-      "content": "import { CopyField } from \"@/components/custom/blocks/CopyButtonBlock\";\nimport { Link2Icon as Link2 } from \"@/components/custom/ui/animated-icons\";\n\n// inset tucks an icon-only ghost button inside the field's right edge.\nexport default function InviteLink() {\n  return (\n    <CopyField\n      label=\"Invite link\"\n      value=\"https://nexus.dev/invite/7f3a9c\"\n      inset\n      prefix={<Link2 />}\n    />\n  );\n}"
+      "content": "import { CopyField } from \"@/components/custom/blocks/CopyButtonBlock\";\nimport { Link2Icon as Link2 } from \"@/components/custom/ui/animated-icons\";\n\n// inset tucks an icon-only ghost button inside the field's right edge.\nexport default function InviteLink() {\n  return (\n    <div className=\"w-full flex items-center justify-center min-h-[300px] px-6 relative z-10\">\n      <CopyField\n        className=\"max-w-md\"\n        label=\"Invite link\"\n        value=\"https://nexus.dev/invite/7f3a9c\"\n        inset\n        prefix={<Link2 />}\n        color=\"mono\"\n        size=\"md\"\n      />\n    </div>\n  );\n}"
     },
     {
       "path": "components/custom/blocks/CopyButtonBlock.tsx",

@@ -15,7 +15,7 @@
       "path": "app/page.tsx",
       "type": "registry:page",
       "target": "app/page.tsx",
-      "content": "import RadialOrbit, { type OrbitNode } from \"@/components/custom/blocks/RadialOrbit\";\n\n${usageData}\n\nexport default function TwoRings() {\n  return (\n    <div className=\"mx-auto w-full max-w-xl\">\n      <RadialOrbit\n        nodes={nodes}\n        rings={2}\n        hub={{ label: \"Hub\", caption: \"8 apps\" }}\n        autoRotate\n      />\n    </div>\n  );\n}"
+      "content": "import RadialOrbit, { type OrbitNode } from \"@/components/custom/blocks/RadialOrbit\";\n\nconst nodes: OrbitNode[] = [\n  { id: \"stripe\", title: \"Stripe\", logo: \"https://svgl.app/library/stripe.svg\" },\n  { id: \"slack\", title: \"Slack\", logo: \"https://svgl.app/library/slack.svg\" },\n  { id: \"linear\", title: \"Linear\", logo: \"https://svgl.app/library/linear.svg\" },\n  { id: \"notion\", title: \"Notion\", logo: \"https://svgl.app/library/notion.svg\", live: true },\n  { id: \"figma\", title: \"Figma\", logo: \"https://svgl.app/library/figma.svg\" },\n  { id: \"calendar\", title: \"Calendar\", logo: \"https://svgl.app/library/google-calendar.svg\" },\n  { id: \"gmail\", title: \"Gmail\", logo: \"https://svgl.app/library/gmail.svg\" },\n  { id: \"drive\", title: \"Drive\", logo: \"https://svgl.app/library/drive.svg\" },\n];\n\nexport default function TwoRings() {\n  return (\n    <div className=\"mx-auto w-full max-w-xl\">\n      <RadialOrbit\n        nodes={nodes}\n        rings={2}\n        hub={{ label: \"Hub\", caption: \"8 apps\" }}\n        autoRotate\n      />\n    </div>\n  );\n}"
     },
     {
       "path": "components/custom/blocks/RadialOrbit.tsx",

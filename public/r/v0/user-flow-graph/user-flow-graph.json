@@ -15,7 +15,7 @@
       "path": "app/page.tsx",
       "type": "registry:page",
       "target": "app/page.tsx",
-      "content": "import { UserFlowGraph } from \"@/components/custom/blocks/UserFlowGraphBlock\";\n\nexport default function Example() {\n  return (\n    <div className=\"mx-auto w-full max-w-4xl\">\n      <UserFlowGraph />\n    </div>\n  );\n}"
+      "content": "import { UserFlowGraph } from \"@/components/custom/blocks/UserFlowGraphBlock\";\n\nexport default function Example() {\n  return (\n    <div className=\"w-full\">\n      <div className=\"mx-auto w-full max-w-4xl p-4 sm:p-6 md:p-8\">\n        <UserFlowGraph color=\"primary\" />\n      </div>\n    </div>\n  );\n}"
     },
     {
       "path": "components/custom/blocks/UserFlowGraphBlock.tsx",

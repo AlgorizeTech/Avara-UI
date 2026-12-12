@@ -15,7 +15,7 @@
       "path": "app/page.tsx",
       "type": "registry:page",
       "target": "app/page.tsx",
-      "content": "import { Shortcut } from \"@/components/custom/blocks/KbdBlock\";\n\nexport default function TextLegends() {\n  return (\n    <div className=\"flex flex-wrap items-center gap-x-8 gap-y-4\">\n      <Shortcut keys=\"mod+k\" legend=\"text\" size=\"lg\" />\n      <Shortcut keys=\"mod+shift+enter\" legend=\"text\" size=\"lg\" />\n    </div>\n  );\n}"
+      "content": "import { Shortcut } from \"@/components/custom/blocks/KbdBlock\";\n\nexport default function TextLegends() {\n  return (\n    <div className=\"w-full\">\n      <div className=\"mx-auto flex w-full max-w-xl flex-wrap items-center justify-center gap-x-8 gap-y-4 p-4 sm:p-6 md:p-8\">\n        <Shortcut keys=\"mod+k\" legend=\"text\" size=\"lg\" />\n        <Shortcut keys=\"mod+shift+enter\" legend=\"text\" size=\"lg\" />\n      </div>\n    </div>\n  );\n}"
     },
     {
       "path": "components/custom/blocks/KbdBlock.tsx",

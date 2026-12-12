@@ -52,12 +52,14 @@ const revenue: ChartDataPoint[] = [
 
 export default function RevenueChart() {
   return (
-    <div className="rounded-[1.75rem] bg-card p-6 text-card-foreground ring-1 ring-[#F7F7F6] dark:ring-border/60 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] w-full max-w-4xl mx-auto">
-      <div className="mb-6">
-        <h3 className="text-base font-semibold tracking-tight">Annual revenue overview</h3>
-        <p className="mt-0.5 text-sm text-muted-foreground">Fiscal year 2023 performance metrics.</p>
+    <div className="mx-auto w-full max-w-4xl">
+      <div className="rounded-[1.75rem] bg-card p-6 text-card-foreground ring-1 ring-[#F7F7F6] dark:ring-border/60 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]">
+        <div className="mb-6">
+          <h3 className="text-base font-semibold tracking-tight">Annual revenue overview</h3>
+          <p className="mt-0.5 text-sm text-muted-foreground">Fiscal year 2023 performance metrics.</p>
+        </div>
+        <ChartBlock data={revenue} type="bar" valuePrefix="$" height={300} />
       </div>
-      <ChartBlock data={revenue} type="bar" valuePrefix="$" height={300} />
     </div>
   );
 }
@@ -90,12 +92,14 @@ const revenue: ChartDataPoint[] = [
 export default function RevenueLine() {
   // A smooth curve that never overshoots its data. showArea={false} drops the fill.
   return (
-    <div className="rounded-[1.75rem] bg-card p-6 text-card-foreground ring-1 ring-[#F7F7F6] dark:ring-border/60 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] w-full max-w-4xl mx-auto">
-      <div className="mb-6">
-        <h3 className="text-base font-semibold tracking-tight">Annual revenue overview</h3>
-        <p className="mt-0.5 text-sm text-muted-foreground">Fiscal year 2023 performance metrics.</p>
+    <div className="mx-auto w-full max-w-4xl">
+      <div className="rounded-[1.75rem] bg-card p-6 text-card-foreground ring-1 ring-[#F7F7F6] dark:ring-border/60 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]">
+        <div className="mb-6">
+          <h3 className="text-base font-semibold tracking-tight">Annual revenue overview</h3>
+          <p className="mt-0.5 text-sm text-muted-foreground">Fiscal year 2023 performance metrics.</p>
+        </div>
+        <ChartBlock data={revenue} type="line" valuePrefix="$" height={300} />
       </div>
-      <ChartBlock data={revenue} type="line" valuePrefix="$" height={300} />
     </div>
   );
 }
@@ -127,12 +131,14 @@ export default function RevenuePie() {
   // Pie and donut are drawn square, so they never stretch into ovals, and
   // shade each slice from one theme colour.
   return (
-    <div className="rounded-[1.75rem] bg-card p-6 text-card-foreground ring-1 ring-[#F7F7F6] dark:ring-border/60 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] w-full max-w-xl mx-auto">
-      <div className="mb-6">
-        <h3 className="text-base font-semibold tracking-tight">Annual revenue overview</h3>
-        <p className="mt-0.5 text-sm text-muted-foreground">Fiscal year 2023 performance metrics.</p>
+    <div className="mx-auto w-full max-w-xl">
+      <div className="rounded-[1.75rem] bg-card p-6 text-card-foreground ring-1 ring-[#F7F7F6] dark:ring-border/60 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]">
+        <div className="mb-6">
+          <h3 className="text-base font-semibold tracking-tight">Annual revenue overview</h3>
+          <p className="mt-0.5 text-sm text-muted-foreground">Fiscal year 2023 performance metrics.</p>
+        </div>
+        <ChartBlock data={revenue.slice(0, 5)} type="pie" valuePrefix="$" height={300} />
       </div>
-      <ChartBlock data={revenue.slice(0, 5)} type="pie" valuePrefix="$" height={300} />
     </div>
   );
 }
@@ -162,12 +168,14 @@ const revenue: ChartDataPoint[] = [
 
 export default function RevenueDonut() {
   return (
-    <div className="rounded-[1.75rem] bg-card p-6 text-card-foreground ring-1 ring-[#F7F7F6] dark:ring-border/60 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] w-full max-w-xl mx-auto">
-      <div className="mb-6">
-        <h3 className="text-base font-semibold tracking-tight">Annual revenue overview</h3>
-        <p className="mt-0.5 text-sm text-muted-foreground">Fiscal year 2023 performance metrics.</p>
+    <div className="mx-auto w-full max-w-xl">
+      <div className="rounded-[1.75rem] bg-card p-6 text-card-foreground ring-1 ring-[#F7F7F6] dark:ring-border/60 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]">
+        <div className="mb-6">
+          <h3 className="text-base font-semibold tracking-tight">Annual revenue overview</h3>
+          <p className="mt-0.5 text-sm text-muted-foreground">Fiscal year 2023 performance metrics.</p>
+        </div>
+        <ChartBlock data={revenue.slice(0, 5)} type="donut" valuePrefix="$" height={300} />
       </div>
-      <ChartBlock data={revenue.slice(0, 5)} type="donut" valuePrefix="$" height={300} />
     </div>
   );
 }
@@ -192,16 +200,18 @@ const spending = [
 
 export default function Spending() {
   return (
-    <div className="rounded-[1.75rem] bg-card p-6 text-card-foreground ring-1 ring-[#F7F7F6] dark:ring-border/60 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] w-full max-w-2xl mx-auto">
-      <ChartBlock
-        type="donut-legend"
-        data={spending}
-        title="Spending"
-        caption="October"
-        valuePrefix="£"
-        centerLabel="spent"
-        showTotal
-      />
+    <div className="mx-auto w-full max-w-2xl">
+      <div className="rounded-[1.75rem] bg-card p-6 text-card-foreground ring-1 ring-[#F7F7F6] dark:ring-border/60 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]">
+        <ChartBlock
+          type="donut-legend"
+          data={spending}
+          title="Spending"
+          caption="October"
+          valuePrefix="£"
+          centerLabel="spent"
+          showTotal
+        />
+      </div>
     </div>
   );
 }
@@ -226,9 +236,11 @@ const week = [
 
 export default function WeekSplit() {
   return (
-    <div className="rounded-[1.75rem] bg-card p-6 text-card-foreground ring-1 ring-[#F7F7F6] dark:ring-border/60 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] w-full max-w-lg mx-auto">
-      <h3 className="text-base font-semibold tracking-tight">Where the week goes</h3>
-      <ChartBlock type="stacked-bar" data={week} valueSuffix="%" className="mt-5" />
+    <div className="mx-auto w-full max-w-lg">
+      <div className="rounded-[1.75rem] bg-card p-6 text-card-foreground ring-1 ring-[#F7F7F6] dark:ring-border/60 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]">
+        <h3 className="text-base font-semibold tracking-tight">Where the week goes</h3>
+        <ChartBlock type="stacked-bar" data={week} valueSuffix="%" className="mt-5" />
+      </div>
     </div>
   );
 }
@@ -243,14 +255,24 @@ Series stacked as areas. Hover for every series and the total, and click a legen
 ```tsx
 import { ChartBlock, type ChartSeries } from "@/components/custom/blocks/ChartBlock";
 
-const weeks = ["Aug 11", "Aug 25", "Sep 8", "Sep 22", "Oct 6", "Oct 20", "Nov 3"];
+// Ninety days of orders per channel, a little noisy so the curves read as real.
+const MONTHS = ["Aug", "Sep", "Oct", "Nov"];
+const MONTH_DAYS = [31, 30, 31, 30];
+const days = Array.from({ length: 90 }, (_, i) => {
+  let day = i + 11;
+  let month = 0;
+  while (day > MONTH_DAYS[month]!) day -= MONTH_DAYS[month++]!;
+  return `${MONTHS[month]} ${day}`;
+});
+const wave = (i: number, base: number, rise: number, noise: number, phase: number) =>
+  Math.round(base + rise * (i / 89) + noise * Math.sin(i * 0.9 + phase) + noise * 0.6 * Math.sin(i * 2.3 + phase * 2));
 
 // One array of values per channel, one value per label. The first series sits on top.
 const channels: ChartSeries[] = [
-  { label: "Online store", values: [640, 700, 760, 790, 830, 880, 930] },
-  { label: "Instacart", values: [260, 280, 300, 310, 330, 340, 360] },
-  { label: "Uber Eats", values: [120, 130, 140, 150, 150, 160, 170] },
-  { label: "In store", values: [310, 340, 330, 380, 400, 410, 430] },
+  { label: "Online store", values: days.map((_, i) => wave(i, 230, 90, 22, 0)) },
+  { label: "Instacart", values: days.map((_, i) => wave(i, 110, 30, 14, 1)) },
+  { label: "Uber Eats", values: days.map((_, i) => wave(i, 70, 12, 9, 2)) },
+  { label: "In store", values: days.map((_, i) => wave(i, 330, 70, 30, 3)) },
 ];
 
 export default function OrdersByChannel() {
@@ -258,7 +280,7 @@ export default function OrdersByChannel() {
     <div className="w-full max-w-2xl mx-auto">
       <ChartBlock
         type="multi-area"
-        labels={weeks}
+        labels={days}
         series={channels}
         title="Orders by channel"
         caption="Last 90 days"

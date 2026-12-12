@@ -16,7 +16,7 @@
       "path": "app/page.tsx",
       "type": "registry:page",
       "target": "app/page.tsx",
-      "content": "import { PlyrPlayer } from \"@/components/custom/blocks/VideoPlayerPlyrBlock\";\n\nexport default function PlyrYouTubeHero() {\n  return (\n    <PlyrPlayer\n      provider=\"youtube\"\n      src=\"LXb3EKWsInQ\"\n      accentColor=\"#22d3ee\"\n      controls={[\"play-large\", \"play\", \"progress\", \"current-time\", \"mute\", \"volume\", \"fullscreen\"]}\n      title=\"Wilderness Unbound\"\n      subtitle=\"The same control bar in front of a YouTube embed, so both look identical.\"\n    />\n  );\n}"
+      "content": "import { PlyrPlayer } from \"@/components/custom/blocks/VideoPlayerPlyrBlock\";\n\nexport default function PlyrYouTubeHero() {\n  return (\n    <PlyrPlayer\n      provider=\"youtube\"\n      mediaType=\"video\"\n      aspectRatio=\"16/9\"\n      enableGlow={true}\n      showOverlay={true}\n      accentColor=\"var(--theme-color, var(--primary))\"\n      src=\"LXb3EKWsInQ\"\n      title=\"Wilderness Unbound\"\n      subtitle=\"The same control bar, in front of YouTube\"\n    />\n  );\n}"
     },
     {
       "path": "components/custom/blocks/VideoPlayerPlyrBlock.tsx",

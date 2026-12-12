@@ -967,9 +967,9 @@ export const META: Record<string, ItemMeta> = {
   "tech-stack": {
     usageDependencies: ["icons"],
     description:
-      "The tools a product is built with: a label, then one group of marks at a time in two rows — an odd group as three over four — each mark blurring out and the next group blurring in. Use it as the \"Built with\" line in a hero or footer.",
+      "The tools a product is built with: a tray with a tab per category and a soft well of tiles, a pill that glides to the active tab, another that follows the pointer, and tiles that blur in one after another. Use it for an \"Our stack\" or integrations section, or as a logo strip in a hero or footer.",
     categories: ["marketing", "data-display"],
-    docs: "Named exports: TechStack, TechStackGroup and TechStackTool. Compose it: <TechStack label interval variant> holds <TechStackGroup> children, each holding <TechStackTool name icon /> (icon is any node — an inline SVG or an <img>). One group shows at a time and gives way to the next every `interval` ms (default 3600; 0 holds the first), only while on screen; with prefers-reduced-motion the swap is a cut. `variant` is labelled (label on the left, names beside marks from xl up) or compact (label centred between hairlines, marks only, names as tooltips and screen-reader text). `label` takes any node. Four to eight tools per group read well. Colours are theme tokens.",
+    docs: "Named exports: TechStack, TechStackGroup and TechStackTool. Compose it: <TechStack label description variant interval> holds <TechStackGroup title> children, each holding <TechStackTool name icon note? href? /> (icon is any node — an inline SVG or an <img>; give black logos dark:invert). When every group has a title the tabs appear. `variant` is tray (white card), plain (no card) or marks (logos only under a centred label, no tabs). `interval` (ms, default 0) makes groups take turns by themselves, only while on screen and not hovered; with prefers-reduced-motion the swap is a cut. Tiles reflow with container queries (1, 2, 3, 4 columns). Four to eight tools per group read well. Colours are theme tokens.",
   },
   "table-of-contents": {
     description:

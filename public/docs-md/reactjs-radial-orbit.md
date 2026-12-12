@@ -32,7 +32,16 @@ Nodes alternate between an outer and an inner ring that turn in opposite directi
 ```tsx
 import RadialOrbit, { type OrbitNode } from "@/components/custom/blocks/RadialOrbit";
 
-${usageData}
+const nodes: OrbitNode[] = [
+  { id: "stripe", title: "Stripe", logo: "https://svgl.app/library/stripe.svg" },
+  { id: "slack", title: "Slack", logo: "https://svgl.app/library/slack.svg" },
+  { id: "linear", title: "Linear", logo: "https://svgl.app/library/linear.svg" },
+  { id: "notion", title: "Notion", logo: "https://svgl.app/library/notion.svg", live: true },
+  { id: "figma", title: "Figma", logo: "https://svgl.app/library/figma.svg" },
+  { id: "calendar", title: "Calendar", logo: "https://svgl.app/library/google-calendar.svg" },
+  { id: "gmail", title: "Gmail", logo: "https://svgl.app/library/gmail.svg" },
+  { id: "drive", title: "Drive", logo: "https://svgl.app/library/drive.svg" },
+];
 
 export default function TwoRings() {
   return (
@@ -57,7 +66,16 @@ One ring for a short list of up to about six logos.
 ```tsx
 import RadialOrbit, { type OrbitNode } from "@/components/custom/blocks/RadialOrbit";
 
-${usageData}
+const nodes: OrbitNode[] = [
+  { id: "stripe", title: "Stripe", logo: "https://svgl.app/library/stripe.svg" },
+  { id: "slack", title: "Slack", logo: "https://svgl.app/library/slack.svg" },
+  { id: "linear", title: "Linear", logo: "https://svgl.app/library/linear.svg" },
+  { id: "notion", title: "Notion", logo: "https://svgl.app/library/notion.svg", live: true },
+  { id: "figma", title: "Figma", logo: "https://svgl.app/library/figma.svg" },
+  { id: "calendar", title: "Calendar", logo: "https://svgl.app/library/google-calendar.svg" },
+  { id: "gmail", title: "Gmail", logo: "https://svgl.app/library/gmail.svg" },
+  { id: "drive", title: "Drive", logo: "https://svgl.app/library/drive.svg" },
+];
 
 export default function SingleRing() {
   return (

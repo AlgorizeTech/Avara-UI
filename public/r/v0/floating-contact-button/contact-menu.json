@@ -15,7 +15,7 @@
       "path": "app/page.tsx",
       "type": "registry:page",
       "target": "app/page.tsx",
-      "content": "import { FloatingContactButtonBlock } from \"@/components/custom/blocks/FloatingContactButtonBlock\";\n\nexport default function ContactMenu() {\n  return (\n    <FloatingContactButtonBlock\n      variant=\"menu\"\n      channels={[\n        { id: \"mail\", label: \"Email support\", description: \"hello@acme.com\", icon: \"mail\", href: \"mailto:hello@acme.com\" },\n        { id: \"call\", label: \"Call sales\", description: \"Mon to Fri, 9 to 6\", icon: \"phone\", href: \"tel:+15550100\" },\n        { id: \"demo\", label: \"Book a demo\", description: \"A 20 minute walkthrough\", icon: \"calendar\", href: \"/demo\" },\n      ]}\n    />\n  );\n}"
+      "content": "import { FloatingContactButtonBlock } from \"@/components/custom/blocks/FloatingContactButtonBlock\";\n\nexport default function ContactMenu() {\n  // Pass channels={[{ id, label, description, icon, href }]} to replace the default list.\n  return (\n    <div className=\"relative min-h-[660px] w-full overflow-hidden\">\n      <FloatingContactButtonBlock\n        variant=\"menu\"\n        position=\"bottom-right\"\n        containerMode=\"absolute\"\n        defaultOpen\n      />\n    </div>\n  );\n}"
     },
     {
       "path": "components/custom/blocks/FloatingContactButtonBlock.tsx",

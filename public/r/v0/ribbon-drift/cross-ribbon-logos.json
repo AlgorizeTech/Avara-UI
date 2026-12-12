@@ -16,7 +16,7 @@
       "path": "app/page.tsx",
       "type": "registry:page",
       "target": "app/page.tsx",
-      "content": "import { RibbonLogos } from \"@/components/custom/blocks/RibbonDriftBlock\";\n\nexport default function CrossRibbonLogosExample() {\n  return (\n    <div className=\"w-full max-w-4xl mx-auto rounded-3xl overflow-hidden\">\n      <RibbonLogos\n        title=\"Trusted by leading brands worldwide\"\n        color=\"primary\"\n        speed={48}\n        pauseOnHover={true}\n        // Optional custom background color override:\n        // bgColor=\"#F8C83C\"\n      />\n    </div>\n  );\n}"
+      "content": "import { RibbonLogos } from \"@/components/custom/blocks/RibbonDriftBlock\";\n\nexport default function CrossRibbonLogosExample() {\n  return (\n    <div className=\"w-full min-h-[460px] p-2 sm:p-6 flex items-center justify-center\">\n      <div className=\"w-full max-w-4xl\">\n        <RibbonLogos\n          title=\"Trusted by leading brands worldwide\"\n          color=\"primary\"\n          speed={48}\n          pauseOnHover={true}\n          className=\"w-full rounded-2xl sm:rounded-3xl\"\n          // Optional custom background color override:\n          // bgColor=\"#F8C83C\"\n        />\n      </div>\n    </div>\n  );\n}"
     },
     {
       "path": "components/custom/blocks/RibbonDriftBlock.tsx",

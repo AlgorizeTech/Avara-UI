@@ -15,7 +15,7 @@
       "path": "app/page.tsx",
       "type": "registry:page",
       "target": "app/page.tsx",
-      "content": "import { SelectionFrame } from \"@/components/custom/blocks/SelectionFrameBlock\";\n\n// inline is the default, so the frame sits in the text flow like any span.\nexport default function EmphasisInProse() {\n  return (\n    <span className=\"text-[42px] font-semibold text-foreground\">\n      Draw attention to what{\" \"}\n      <SelectionFrame animated line=\"dashed\" padding={4} handles=\"circle\">\n        matters\n      </SelectionFrame>\n    </span>\n  );\n}"
+      "content": "import { SelectionFrame } from \"@/components/custom/blocks/SelectionFrameBlock\";\n\nexport default function Example() {\n  return (\n    <div className=\"relative z-10 flex min-h-[300px] w-full items-center justify-center px-6\">\n      <span className=\"text-center text-[42px] font-semibold leading-tight text-foreground\">\n        Draw attention to what{\" \"}\n        <SelectionFrame animated line=\"dashed\" padding={4} handles=\"circle\" color=\"var(--primary)\">\n          matters\n        </SelectionFrame>\n      </span>\n    </div>\n  );\n}"
     },
     {
       "path": "components/custom/blocks/SelectionFrameBlock.tsx",

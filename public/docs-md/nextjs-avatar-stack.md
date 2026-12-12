@@ -46,13 +46,15 @@ const PEOPLE = [
 
 export default function AvatarGroupDemo() {
   return (
-    <AvatarStack
-      avatars={PEOPLE}
-      variant="shift"
-      size="xl"
-      max={4}
-      showTooltip={true}
-    />
+    <div className="flex min-h-[220px] w-full items-center justify-center px-6">
+      <AvatarStack
+        avatars={PEOPLE}
+        variant="shift"
+        size="xl"
+        max={4}
+        showTooltip={true}
+      />
+    </div>
   );
 }
 ```
@@ -77,13 +79,15 @@ const PEOPLE = [
 
 export default function BasicAvatarStack() {
   return (
-    <AvatarStack
-      avatars={PEOPLE}
-      variant="zoom"
-      type="default"
-      size="md"
-      max={4}
-    />
+    <div className="flex min-h-[220px] w-full items-center justify-center px-6">
+      <AvatarStack
+        avatars={PEOPLE}
+        variant="zoom"
+        type="default"
+        size="md"
+        max={4}
+      />
+    </div>
   );
 }
 ```
@@ -108,12 +112,14 @@ const PEOPLE = [
 
 export default function TooltipArrowAvatarStack() {
   return (
-    <AvatarStack
-      avatars={PEOPLE}
-      variant="zoom"
-      size="md"
-      max={4}
-    />
+    <div className="flex min-h-[220px] w-full items-center justify-center px-6">
+      <AvatarStack
+        avatars={PEOPLE}
+        variant="zoom"
+        size="md"
+        max={4}
+      />
+    </div>
   );
 }
 ```
@@ -138,12 +144,14 @@ const PEOPLE = [
 
 export default function SpreadWithTooltipArrow() {
   return (
-    <AvatarStack
-      avatars={PEOPLE}
-      variant="spread"
-      size="md"
-      max={4}
-    />
+    <div className="flex min-h-[220px] w-full items-center justify-center px-6">
+      <AvatarStack
+        avatars={PEOPLE}
+        variant="spread"
+        size="md"
+        max={4}
+      />
+    </div>
   );
 }
 ```
@@ -171,7 +179,7 @@ const PEOPLE = [
 
 export default function JoinedThisMonth() {
   return (
-    <div className="flex w-fit mx-auto items-center justify-center gap-3 py-20 px-6">
+    <div className="flex min-h-[220px] w-full items-center justify-center gap-3 px-6">
       <AvatarStack
         avatars={PEOPLE}
         variant="zoom"
@@ -212,7 +220,7 @@ const PEOPLE = [
 
 export default function SizesDemo() {
   return (
-    <div className="flex w-fit mx-auto flex-col items-center justify-center gap-6 py-20 px-6">
+    <div className="flex min-h-[220px] w-full flex-col items-center justify-center gap-6 px-6">
       {/* Small with tooltip */}
       <AvatarStack avatars={PEOPLE} variant="zoom" type="tooltip" size="sm" max={4} className="m-0 p-0" />
 

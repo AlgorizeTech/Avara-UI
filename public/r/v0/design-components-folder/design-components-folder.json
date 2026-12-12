@@ -16,7 +16,7 @@
       "path": "app/page.tsx",
       "type": "registry:page",
       "target": "app/page.tsx",
-      "content": "import { DesignComponentsFolder } from \"@/components/custom/blocks/DesignComponentsFolder\";\n\nexport default function Showcase() {\n  return <DesignComponentsFolder />;\n}"
+      "content": "import { DesignComponentsFolder } from \"@/components/custom/blocks/DesignComponentsFolder\";\n\nexport default function Showcase() {\n  return (\n    <div className=\"w-full\">\n      <div className=\"mx-auto w-full max-w-xl p-4 sm:p-6 md:p-8\">\n        <DesignComponentsFolder color=\"primary\" disableLinks={true} />\n      </div>\n    </div>\n  );\n}"
     },
     {
       "path": "components/custom/blocks/DesignComponentsFolder.tsx",

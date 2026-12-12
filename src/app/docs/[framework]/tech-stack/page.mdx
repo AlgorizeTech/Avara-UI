@@ -8,92 +8,117 @@ import { extractCode } from "@/lib/code";
 
 # Shadcn Tech Stack
 
-A "Built with" strip of tool logos that cycles through groups with a blur transition.
+A tabbed "Built with" and integrations card: one pill glides between groups, the tools blur in as tiles.
 
-It is composed, not configured: a `TechStack` holds `TechStackGroup`s, and each group holds `TechStackTool`s, so your list of tools never has to take a particular shape. <DocLink to="component-wall">Component Wall</DocLink> takes one in its `stack` slot.
+It is composed, not configured: a `TechStack` holds `TechStackGroup`s (each one a tab), and each group holds `TechStackTool`s, so your list of tools never has to take a particular shape. <DocLink to="component-wall">Component Wall</DocLink> takes one in its `stack` slot.
 
-export const usageDefault = `import { TechStack, TechStackGroup, TechStackTool } from "@/components/custom/blocks/TechStackBlock";
-import {
-  DiscordIcon, MotionIcon, GitHubIcon, GsapIcon, LucideIcon, NextjsIcon,
-  ReactIcon, SlackIcon, StripeIcon, TailwindIcon, TypeScriptIcon,
-} from "@/components/custom/blocks/Icons";
+export const techStackCode = extractCode("src/components/custom/blocks/TechStackBlock.tsx");
 
-export default function BuiltWith() {
+export const usageTray = `import { TechStack, TechStackGroup, TechStackTool } from "@/components/custom/blocks/TechStackBlock";
+import { GsapIcon, MotionIcon, NextjsIcon, ReactIcon, StripeIcon, TailwindIcon, TypeScriptIcon } from "@/components/custom/blocks/Icons";
+
+const logo = (slug: string, className?: string) => (
+  <img src={"https://cdn.simpleicons.org/" + slug} alt="" loading="lazy" className={className} />
+);
+
+export default function OurStack() {
   return (
-    <div className="flex min-h-[260px] w-full items-center justify-center px-6">
-      <TechStack label="Built with" variant="labelled" interval={3600} className="max-w-2xl">
-        <TechStackGroup>
-          <TechStackTool name="React" icon={<ReactIcon />} />
-          <TechStackTool name="Next.js" icon={<NextjsIcon fill="currentColor" />} />
-          <TechStackTool name="TypeScript" icon={<TypeScriptIcon />} />
-          <TechStackTool name="Tailwind CSS" icon={<TailwindIcon />} />
-          <TechStackTool name="Motion" icon={<MotionIcon />} />
-          <TechStackTool name="GSAP" icon={<GsapIcon />} />
-          <TechStackTool name="Lucide" icon={<LucideIcon />} />
-        </TechStackGroup>
-        <TechStackGroup>
-          <TechStackTool name="Stripe" icon={<StripeIcon />} />
-          <TechStackTool name="GitHub" icon={<GitHubIcon />} />
-          <TechStackTool name="Slack" icon={<SlackIcon />} />
-          <TechStackTool name="Discord" icon={<DiscordIcon />} />
-        </TechStackGroup>
-      </TechStack>
-    </div>
+    <TechStack label="Our stack" description="What we build and ship Acme with.">
+      <TechStackGroup title="Frontend">
+        <TechStackTool name="React" note="UI library" icon={<ReactIcon />} />
+        <TechStackTool name="Next.js" note="App Router" icon={<NextjsIcon fill="currentColor" />} />
+        <TechStackTool name="TypeScript" note="Type safety" icon={<TypeScriptIcon />} />
+        <TechStackTool name="Tailwind CSS" note="Styling" icon={<TailwindIcon />} />
+        <TechStackTool name="Motion" note="Animation" icon={<MotionIcon />} />
+        <TechStackTool name="GSAP" note="Scroll effects" icon={<GsapIcon />} />
+      </TechStackGroup>
+      <TechStackGroup title="Backend">
+        <TechStackTool name="Node.js" note="Runtime" icon={logo("nodedotjs")} />
+        <TechStackTool name="PostgreSQL" note="Database" icon={logo("postgresql")} />
+        <TechStackTool name="Prisma" note="ORM" icon={logo("prisma", "dark:invert")} />
+        <TechStackTool name="Redis" note="Cache and queues" icon={logo("redis")} />
+        <TechStackTool name="Stripe" note="Payments" icon={<StripeIcon />} />
+        <TechStackTool name="Resend" note="Email" icon={logo("resend", "dark:invert")} />
+      </TechStackGroup>
+      <TechStackGroup title="Infrastructure">
+        <TechStackTool name="Vercel" note="Hosting" icon={logo("vercel", "dark:invert")} />
+        <TechStackTool name="Cloudflare" note="CDN and DNS" icon={logo("cloudflare")} />
+        <TechStackTool name="Docker" note="Containers" icon={logo("docker")} />
+        <TechStackTool name="GitHub Actions" note="CI and CD" icon={logo("githubactions")} />
+        <TechStackTool name="Sentry" note="Error tracking" icon={logo("sentry")} />
+        <TechStackTool name="PostHog" note="Product analytics" icon={logo("posthog")} />
+      </TechStackGroup>
+    </TechStack>
   );
 }`;
 
-export const usageCompact = `import { TechStack, TechStackGroup, TechStackTool } from "@/components/custom/blocks/TechStackBlock";
-import {
-  DiscordIcon, MotionIcon, GitHubIcon, GsapIcon, LucideIcon, NextjsIcon,
-  ReactIcon, SlackIcon, StripeIcon, TailwindIcon, TypeScriptIcon,
-} from "@/components/custom/blocks/Icons";
+export const usagePlain = `import { TechStack, TechStackGroup, TechStackTool } from "@/components/custom/blocks/TechStackBlock";
+import { DiscordIcon, GitHubIcon, SlackIcon } from "@/components/custom/blocks/Icons";
+
+const logo = (slug: string, className?: string) => (
+  <img src={"https://cdn.simpleicons.org/" + slug} alt="" loading="lazy" className={className} />
+);
+
+export default function Integrations() {
+  return (
+    <TechStack variant="plain" label="Integrations" description="Connect Acme to the tools your team already uses.">
+      <TechStackGroup title="Developer">
+        <TechStackTool name="GitHub" note="Sync pull requests" href="https://github.com" icon={<GitHubIcon />} />
+        <TechStackTool name="Linear" note="Link issues" href="https://linear.app" icon={logo("linear")} />
+        <TechStackTool name="Sentry" note="Attach errors" href="https://sentry.io" icon={logo("sentry")} />
+        <TechStackTool name="Vercel" note="Preview deploys" href="https://vercel.com" icon={logo("vercel", "dark:invert")} />
+      </TechStackGroup>
+      <TechStackGroup title="Team">
+        <TechStackTool name="Slack" note="Channel alerts" href="https://slack.com" icon={<SlackIcon />} />
+        <TechStackTool name="Discord" note="Community feed" href="https://discord.com" icon={<DiscordIcon />} />
+        <TechStackTool name="Notion" note="Publish docs" href="https://notion.so" icon={logo("notion", "dark:invert")} />
+        <TechStackTool name="Figma" note="Design handoff" href="https://figma.com" icon={logo("figma")} />
+      </TechStackGroup>
+    </TechStack>
+  );
+}`;
+
+export const usageMarks = `import { TechStack, TechStackGroup, TechStackTool } from "@/components/custom/blocks/TechStackBlock";
+import { DiscordIcon, GitHubIcon, GsapIcon, MotionIcon, NextjsIcon, ReactIcon, SlackIcon, StripeIcon, TailwindIcon, TypeScriptIcon } from "@/components/custom/blocks/Icons";
+
+const logo = (slug: string, className?: string) => (
+  <img src={"https://cdn.simpleicons.org/" + slug} alt="" loading="lazy" className={className} />
+);
 
 export default function BuiltWith() {
-  // Any node works as the icon, an <img> too.
   return (
-    <div className="flex min-h-[260px] w-full items-center justify-center px-6">
-      <TechStack label="Built with" variant="compact" interval={3600} className="max-w-md">
-          <TechStackGroup>
-            <TechStackTool name="React" icon={<ReactIcon />} />
-            <TechStackTool name="Next.js" icon={<NextjsIcon fill="currentColor" />} />
-            <TechStackTool name="TypeScript" icon={<TypeScriptIcon />} />
-            <TechStackTool name="Tailwind CSS" icon={<TailwindIcon />} />
-            <TechStackTool name="Motion" icon={<MotionIcon />} />
-            <TechStackTool name="GSAP" icon={<GsapIcon />} />
-            <TechStackTool name="Lucide" icon={<LucideIcon />} />
-        </TechStackGroup>
-          <TechStackGroup>
-            <TechStackTool name="Stripe" icon={<StripeIcon />} />
-            <TechStackTool name="GitHub" icon={<GitHubIcon />} />
-            <TechStackTool name="Slack" icon={<SlackIcon />} />
-            <TechStackTool name="Discord" icon={<DiscordIcon />} />
-        </TechStackGroup>
-      </TechStack>
-    </div>
+    <TechStack variant="marks" label="Built with" interval={3600}>
+      <TechStackGroup>
+        <TechStackTool name="React" icon={<ReactIcon />} />
+        <TechStackTool name="Next.js" icon={<NextjsIcon fill="currentColor" />} />
+        <TechStackTool name="TypeScript" icon={<TypeScriptIcon />} />
+        <TechStackTool name="Tailwind CSS" icon={<TailwindIcon />} />
+        <TechStackTool name="Motion" icon={<MotionIcon />} />
+        <TechStackTool name="GSAP" icon={<GsapIcon />} />
+        <TechStackTool name="Stripe" icon={<StripeIcon />} />
+      </TechStackGroup>
+      <TechStackGroup>
+        <TechStackTool name="GitHub" icon={<GitHubIcon />} />
+        <TechStackTool name="Slack" icon={<SlackIcon />} />
+        <TechStackTool name="Discord" icon={<DiscordIcon />} />
+        <TechStackTool name="Vercel" icon={logo("vercel", "dark:invert")} />
+      </TechStackGroup>
+    </TechStack>
   );
 }`;
 
 export const usageSingle = `import { TechStack, TechStackGroup, TechStackTool } from "@/components/custom/blocks/TechStackBlock";
-import {
-  DiscordIcon, MotionIcon, GitHubIcon, GsapIcon, LucideIcon, NextjsIcon,
-  ReactIcon, SlackIcon, StripeIcon, TailwindIcon, TypeScriptIcon,
-} from "@/components/custom/blocks/Icons";
+import { NextjsIcon, StripeIcon, TailwindIcon } from "@/components/custom/blocks/Icons";
 
-export default function BuiltWith() {
+export default function PoweredBy() {
   return (
-    <div className="flex min-h-[260px] w-full items-center justify-center px-6">
-      <TechStack label="Built with" variant="labelled" interval={3600} className="max-w-2xl">
-          <TechStackGroup>
-            <TechStackTool name="React" icon={<ReactIcon />} />
-            <TechStackTool name="Next.js" icon={<NextjsIcon fill="currentColor" />} />
-            <TechStackTool name="TypeScript" icon={<TypeScriptIcon />} />
-            <TechStackTool name="Tailwind CSS" icon={<TailwindIcon />} />
-            <TechStackTool name="Motion" icon={<MotionIcon />} />
-            <TechStackTool name="GSAP" icon={<GsapIcon />} />
-            <TechStackTool name="Lucide" icon={<LucideIcon />} />
-        </TechStackGroup>
-      </TechStack>
-    </div>
+    <TechStack label="Powered by" description="The pieces behind this page.">
+      <TechStackGroup>
+        <TechStackTool name="Next.js" note="Framework" icon={<NextjsIcon fill="currentColor" />} />
+        <TechStackTool name="Tailwind CSS" note="Styling" icon={<TailwindIcon />} />
+        <TechStackTool name="Stripe" note="Payments" icon={<StripeIcon />} />
+      </TechStackGroup>
+    </TechStack>
   );
 }`;
 
@@ -104,60 +129,53 @@ export default function BuiltWith() {
   installation={<Installation name="tech-stack" usage="below" />}
   examples={[
     {
-      title: "Built with",
-      description: "Two groups taking turns: seven front-end tools, three over four, then four services. Wait a few seconds for the swap. Names sit beside the marks on wide screens.",
+      title: "Tabbed tray",
+      description: "The default for a landing page or an About section: a white tray with a tab per category, and a soft gray well of tiles underneath. Hover the tiles, then change tab.",
       propNotes: [
-        {
-          prop: "TechStackGroup",
-          effect:
-            "is one batch of tools, shown on its own. Four to eight read well: an odd count puts the smaller row on top, starting half a slot in, so it sits between the marks below; an even count lines up.",
-        },
-        {
-          prop: "interval",
-          value: "3600",
-          effect:
-            "is how many milliseconds each group stays. The strip turns only while it is on screen; `0` holds the first group. Under prefers-reduced-motion the swap is a cut.",
-        },
-        {
-          prop: "variant",
-          value: '"labelled"',
-          effect: "is the default: the label on the left and each name beside its mark from `xl` up; below that the marks show alone, a touch larger.",
-        },
+        { prop: "title", effect: "on each `TechStackGroup` is its tab. When every group has one, the pill switch appears and glides to the active tab; arrow keys, Home and End move it." },
+        { prop: "note", effect: "is the small line under a tool's name. Skip it for a tighter tile." },
+        { prop: "icon", effect: "is any node: a brand SVG from the Icons block or an `<img>`. Add `dark:invert` to a black logo so it stays visible in dark mode." },
       ],
-      props: { example: "default", variant: "labelled" },
-      usage: usageDefault,
-      code: extractCode("src/components/custom/blocks/TechStackBlock.tsx"),
+      props: { example: "tray" },
+      ground: "stone",
+      usage: usageTray,
+      code: techStackCode,
       minHeight: 200,
     },
     {
-      title: "Compact",
-      description: "Marks only, the label centred between two hairlines — for a narrow column, like the centred Component Wall.",
+      title: "Integrations",
+      description: "The same strip with no card, for a page of your own: every tile is a link, and an arrow slides in on hover.",
       propNotes: [
-        {
-          prop: "variant",
-          value: '"compact"',
-          effect: "drops the names from view; each is the mark's tooltip and is still read to screen readers.",
-        },
-        {
-          prop: "icon",
-          effect: "is any node. An `<img>` is sized like an SVG, so map your own data straight into `TechStackTool` — no reshaping.",
-        },
+        { prop: "variant", value: '"plain"', effect: "drops the card and keeps the tabs, the well and the tiles." },
+        { prop: "href", effect: "turns a tile into a link; an absolute URL opens in a new tab." },
       ],
-      props: { example: "default", variant: "compact" },
-      usage: usageCompact,
+      props: { example: "plain" },
+      usage: usagePlain,
+      code: techStackCode,
+      minHeight: 200,
+    },
+    {
+      title: "Logo strip",
+      description: "Only the marks under a centred label, turning to the next group by itself while it is on screen. The strip for a hero or a footer.",
+      propNotes: [
+        { prop: "variant", value: '"marks"', effect: "shows logos only; each name is the tooltip and is still read to screen readers." },
+        { prop: "interval", value: "3600", effect: "is how many milliseconds each group stays. It runs only on screen, pauses under the pointer, and is a cut under prefers-reduced-motion." },
+      ],
+      props: { example: "marks" },
+      usage: usageMarks,
+      code: techStackCode,
       minHeight: 200,
     },
     {
       title: "One group",
-      description: "A single group holds still — a plain logo strip.",
+      description: "A single group has nothing to switch to: no tabs, no timer, just the tiles.",
       propNotes: [
-        {
-          prop: "TechStackGroup",
-          effect: "used once means there is nothing to turn to, so no timer runs.",
-        },
+        { prop: "TechStackGroup", effect: "used once gives a plain \"powered by\" card." },
       ],
-      props: { example: "single", variant: "labelled" },
+      props: { example: "single" },
+      ground: "stone",
       usage: usageSingle,
+      code: techStackCode,
       minHeight: 200,
     },
   ]}
@@ -165,11 +183,11 @@ export default function BuiltWith() {
 
 ## About Shadcn Tech Stack
 
-**What it is.** **Shadcn Tech Stack** (`TechStack`, `TechStackGroup`, and `TechStackTool`) is a composable "Built with" logo strip that cycles between tool groups with a blur-out/blur-in stagger and supports `"labelled"` and `"compact"` layouts.
+**What it is.** **Shadcn Tech Stack** (`TechStack`, `TechStackGroup` and `TechStackTool`) is a composable strip of the tools a product is built with or connects to. In its `tray` and `plain` looks each group is a tab and each tool a tile with an icon, a name and a note; `marks` is a quiet logo strip that turns by itself.
 
-**How it is built.** Groups only rotate while visible in the viewport (and use an instant cut under `prefers-reduced-motion`). Odd tool counts stagger into two rows, and a single `TechStackGroup` stays static with no timer.
+**How it is built.** Plain React and Tailwind with the shared `useActivePill` and `useHoverPill` hooks: one pill glides to the active tab and another follows the pointer across the tiles. Changing group blurs the old tiles out and the new ones in, and the well animates its height. Tiles reflow with container queries (one, two, three or four columns), so it fits a narrow column or a wide section. The cycle runs only while on screen, pauses under the pointer, and is a cut under `prefers-reduced-motion`. Colours are theme tokens.
 
-**When to use it.** Use it for landing page technology strips, footer credits, portfolio stack badges, and integration showcases.
+**When to use it.** Use it for an About or Product page ("Our stack"), an integrations section, a footer credit or a hero logo strip. Four to eight tools per group read well.
 
 ## For AI agents
 
@@ -177,19 +195,19 @@ export default function BuiltWith() {
 
 **When to use**
 
-- Landing page technology strips, footer credits
-- Portfolio stack badges, integration showcases
+- A stack or integrations section grouped by category (Frontend, Backend, Infrastructure)
+- A "Built with" logo strip in a hero or footer (`variant="marks"`)
 
-**When not to use**
+**When not to**
 
 - Overlapping people avatars: use <DocLink to="avatar-stack">Avatar Stack</DocLink>
 - Links to social profiles: use <DocLink to="social-links">Social Links</DocLink>
 
 **Agent notes**
 
-- Compose `TechStack` with `TechStackGroup` children containing `TechStackTool` items (`name` and `icon` node).
-- Use `variant="labelled"` (default) for side-by-side labels on wide screens or `variant="compact"` for marks-only tooltips in narrow columns.
-- Set `interval` (default `3600`ms, or `0` to pause rotation) and omit extra groups for a static logo strip.
+- Compose `TechStack` with `TechStackGroup` children holding `TechStackTool` items (`name`, `icon` node, optional `note` and `href`). Give every group a `title` to get tabs. Ask the user which look they want (`tray`, `plain` or `marks`).
+- Logos: use the Icons block or an `<img>` such as `https://cdn.simpleicons.org/<slug>`; add `dark:invert` to black logos.
+- `interval` defaults to `0` (no turning); set it for untitled groups that should take turns.
 
 </AgentBrief>
 
@@ -218,19 +236,25 @@ export default function BuiltWith() {
         <td><code>label</code></td>
         <td><code>ReactNode</code></td>
         <td>—</td>
-        <td>The line over the marks.</td>
+        <td>The heading of the strip.</td>
+      </tr>
+      <tr>
+        <td><code>description</code></td>
+        <td><code>ReactNode</code></td>
+        <td>—</td>
+        <td>A quieter line under the label (<code>tray</code> and <code>plain</code>).</td>
+      </tr>
+      <tr>
+        <td><code>variant</code></td>
+        <td><code>"tray" | "plain" | "marks"</code></td>
+        <td><code>"tray"</code></td>
+        <td>A card with tabs and tiles, the same on your own ground, or logos only under a centred label.</td>
       </tr>
       <tr>
         <td><code>interval</code></td>
         <td><code>number</code></td>
-        <td><code>3600</code></td>
-        <td>Milliseconds each group stays, while on screen; <code>0</code> holds the first.</td>
-      </tr>
-      <tr>
-        <td><code>variant</code></td>
-        <td><code>"labelled" | "compact"</code></td>
-        <td><code>"labelled"</code></td>
-        <td>Label on the left and names beside the marks from <code>xl</code> up, or the label between hairlines and marks only.</td>
+        <td><code>0</code></td>
+        <td>Milliseconds each group stays, while on screen and not hovered. <code>0</code> never turns by itself.</td>
       </tr>
     </tbody>
   </table>
@@ -239,6 +263,27 @@ export default function BuiltWith() {
 ### TechStackGroup
 
 A `<ul>`; takes `TechStackTool` children and any list attribute.
+
+<div className="overflow-x-auto my-4">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>title</code></td>
+        <td><code>string</code></td>
+        <td>—</td>
+        <td>The group's tab. The tabs appear when every group has one; <code>marks</code> never shows tabs.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 
 ### TechStackTool
 
@@ -257,13 +302,25 @@ A `<ul>`; takes `TechStackTool` children and any list attribute.
         <td><code>name</code></td>
         <td><code>string</code></td>
         <td><strong>Required</strong></td>
-        <td>Shown beside the mark (labelled) or as its tooltip (compact); always read to screen readers.</td>
+        <td>Shown on the tile; the tooltip of a mark, and always read to screen readers.</td>
       </tr>
       <tr>
         <td><code>icon</code></td>
         <td><code>ReactNode</code></td>
         <td><strong>Required</strong></td>
-        <td>The mark — an inline SVG or an <code>&lt;img&gt;</code>, sized for you.</td>
+        <td>The mark: an inline SVG or an <code>&lt;img&gt;</code>, sized for you.</td>
+      </tr>
+      <tr>
+        <td><code>note</code></td>
+        <td><code>string</code></td>
+        <td>—</td>
+        <td>A small line under the name (<code>tray</code> and <code>plain</code>).</td>
+      </tr>
+      <tr>
+        <td><code>href</code></td>
+        <td><code>string</code></td>
+        <td>—</td>
+        <td>Makes the tile a link; an absolute URL opens in a new tab.</td>
       </tr>
     </tbody>
   </table>
@@ -271,27 +328,30 @@ A `<ul>`; takes `TechStackTool` children and any list attribute.
 
 ## Works with other components
 
-Combine `TechStack` with <DocLink to="avatar-stack">Avatar Stack</DocLink> for team credits, <DocLink to="social-links">Social Links</DocLink> for footer social bars, and <DocLink to="tooltip">Tooltip</DocLink> for custom icon hover details.
+- <DocLink to="component-wall">Component Wall</DocLink> takes a `marks` strip in its `stack` slot.
+- <DocLink to="tabs">Tabs</DocLink> uses the same sliding pill when you need panels of your own under the switch.
+- <DocLink to="avatar-stack">Avatar Stack</DocLink> pairs for team credits beside the stack.
+- <DocLink to="tooltip">Tooltip</DocLink> adds richer hover detail to a `marks` logo.
 
-## How do I build a "Built with" logo strip in React?
+## How do I build a tabbed tech stack section in React?
 
-Compose a `TechStack` that holds `TechStackGroup` elements, with a `TechStackTool` for each logo. Each tool takes a `name` and an `icon`, which can be an inline SVG or an `img`. Because it is composed rather than configured, your tool list can have any shape.
+Compose a `TechStack` holding one `TechStackGroup` per category, each with a `title`, and a `TechStackTool` per tool. When every group has a title the tabs appear and the active pill glides between them, so your list of tools can have any shape.
 
 ## Does TechStack animate when it is off screen?
 
-No. Groups only rotate while the strip is visible on screen, so the interval timer does not run in the background. This keeps the cycle from wasting work for a footer or section the visitor has not scrolled to yet.
+No. The intro waits until the strip is first scrolled into view, and the `interval` timer runs only while it is visible and not under the pointer, so a footer the visitor has not reached does no work.
 
-## How do I display a static logo strip with no rotation?
+## How do I show a static logo strip with no rotation?
 
-Set `interval` to `0` so the first group stays on screen. The default is `3600` milliseconds per group. A single group with all your tools also gives a static strip, because there is no second group to cycle to.
+Use one `TechStackGroup`, or leave `interval` at its default of `0` so no group turns by itself. In `marks` set `interval` (for example `3600`) only when you want the groups to take turns.
 
-## What is the difference between the labelled and compact variants?
+## Which logos can I use, and what about dark mode?
 
-`labelled`, the default, puts the label on the left with tool names beside the marks from the `xl` breakpoint up. `compact` places the label between hairlines and shows marks only, with each `name` as a tooltip. Names are always available to screen readers.
+Any node works as `icon`: an SVG from the Icons block or an `img`, such as `https://cdn.simpleicons.org/postgresql`. Black logos disappear on a dark card, so give the image `dark:invert`.
 
-## How do I show several groups of tools?
+## How does the grid fit a narrow column?
 
-Add more `TechStackGroup` children, each with its own tools. The groups are shown one at a time, in order, using a blur-out and blur-in stagger. Set the `label` prop for the line above the marks, and `interval` for how long each group stays.
+The tiles use container queries, not screen width: one column in a very narrow container, two from 24rem, three from 36rem and four from 48rem. Names and notes truncate instead of wrapping, and the text steps down a size on phones.
 
 <DocsJsonLd slug="tech-stack" />
 <FaqJsonLd slug="tech-stack" />

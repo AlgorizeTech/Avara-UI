@@ -16,7 +16,7 @@
       "path": "app/page.tsx",
       "type": "registry:page",
       "target": "app/page.tsx",
-      "content": "import { Footer } from \"@/components/custom/blocks/FooterBlock\";\n\nexport default function EditorialFooterDemo() {\n  return (\n    <Footer\n      variant=\"editorial-card\"\n      brandName=\"HS\"\n      editorialCta={{\n        headline: \"LET'S BUILD SOMETHING MEANINGFUL TOGETHER.\",\n        buttonText: \"START A PROJECT\",\n        buttonHref: \"#\",\n      }}\n    />\n  );\n}"
+      "content": "import { Footer } from \"@/components/custom/blocks/FooterBlock\";\n\nexport default function EditorialFooterDemo() {\n  return (\n    <div className=\"w-full flex items-center justify-center transition-colors\">\n      <Footer variant=\"editorial-card\" />\n    </div>\n  );\n}"
     },
     {
       "path": "components/custom/blocks/FooterBlock.tsx",

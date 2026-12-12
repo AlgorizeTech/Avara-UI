@@ -17,7 +17,7 @@
       "path": "app/page.tsx",
       "type": "registry:page",
       "target": "app/page.tsx",
-      "content": "import { HeroBlock } from \"@/components/custom/blocks/HeroBlock\";\n\nexport default function Page() {\n  return (\n    <HeroBlock\n      variant=\"facility\"\n      titlePrefix=\"Precision facility services. Certified. For environments that can't fail.\"\n      subtitle=\"Certified, data-driven facility services across mission-critical environments.\"\n      primaryActionLabel=\"Request a facility audit\"\n      primaryActionHref=\"#\"\n    />\n  );\n}"
+      "content": "import { HeroBlock } from \"@/components/custom/blocks/HeroBlock\";\n\nexport default function Page() {\n  return (\n    <div className=\"w-full flex flex-col justify-center items-center rounded-2xl border border-border overflow-hidden bg-background\">\n      <HeroBlock\n        variant=\"facility\"\n        primaryActionHref=\"#\"\n        className=\"w-full\"\n      />\n    </div>\n  );\n}"
     },
     {
       "path": "components/custom/blocks/HeroBlock.tsx",

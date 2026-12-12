@@ -15,7 +15,7 @@
       "path": "app/page.tsx",
       "type": "registry:page",
       "target": "app/page.tsx",
-      "content": "import { CopyButton } from \"@/components/custom/blocks/CopyButtonBlock\";\n\nexport default function CustomLabels() {\n  return (\n    <div className=\"flex flex-wrap items-center gap-4\">\n      {/* timeout controls how long the confirmation lingers */}\n      <CopyButton\n        value=\"SUMMER-2026\"\n        label=\"Copy promo code\"\n        copiedLabel=\"Code copied\"\n        timeout={1000}\n      />\n      <CopyButton\n        value=\"sk_live_51N2…\"\n        label=\"Reveal & copy key\"\n        copiedLabel=\"Key on clipboard\"\n        timeout={4000}\n        variant=\"outline\"\n        onCopy={(value, ok) => ok && console.log(\"copied\", value)}\n      />\n    </div>\n  );\n}"
+      "content": "import { CopyButton } from \"@/components/custom/blocks/CopyButtonBlock\";\n\nexport default function CustomLabels() {\n  return (\n    <div className=\"w-full flex flex-wrap items-center justify-center gap-4 min-h-[300px] px-6 relative z-10\">\n      {/* timeout controls how long the confirmation lingers */}\n      <CopyButton\n        value=\"SUMMER-2026\"\n        label=\"Copy promo code\"\n        copiedLabel=\"Code copied\"\n        timeout={1000}\n        variant=\"solid\"\n        color=\"mono\"\n        size=\"md\"\n      />\n      <CopyButton\n        value=\"sk_live_51N2…\"\n        label=\"Reveal & copy key\"\n        copiedLabel=\"Key on clipboard\"\n        timeout={4000}\n        variant=\"outline\"\n        color=\"mono\"\n        size=\"md\"\n        onCopy={(value, ok) => ok && console.log(\"copied\", value)}\n      />\n    </div>\n  );\n}"
     },
     {
       "path": "components/custom/blocks/CopyButtonBlock.tsx",

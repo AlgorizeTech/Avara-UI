@@ -15,7 +15,7 @@
       "path": "app/page.tsx",
       "type": "registry:page",
       "target": "app/page.tsx",
-      "content": "import { ImageCompare } from \"@/components/custom/blocks/ImageCompareBlock\";\n\nexport default function PlainImageCompare() {\n  return <ImageCompare variant=\"plain\" />;\n}"
+      "content": "import { ImageCompare } from \"@/components/custom/blocks/ImageCompareBlock\";\n\nexport default function PlainImageCompare() {\n  return (\n    <div className=\"w-full\">\n      <div className=\"mx-auto w-full max-w-3xl p-4 sm:p-6 md:p-8\">\n        <ImageCompare variant=\"plain\" />\n      </div>\n    </div>\n  );\n}"
     },
     {
       "path": "components/custom/blocks/ImageCompareBlock.tsx",

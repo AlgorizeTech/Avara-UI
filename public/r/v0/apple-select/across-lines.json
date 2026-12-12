@@ -15,7 +15,7 @@
       "path": "app/page.tsx",
       "type": "registry:page",
       "target": "app/page.tsx",
-      "content": "import { AppleSelect } from \"@/components/custom/blocks/AppleSelectBlock\";\n\n// A range that wraps across lines — every line fragment keeps its own\n// rounded corners thanks to box-decoration-break: clone.\nexport default function MultilineSelection() {\n  return (\n    <AppleSelect\n      text=\"Design is not just what it looks like and feels like. Design is how it works. Simplicity is the ultimate sophistication, and it takes a lot of hard work to make something simple.\"\n      selection={[78, 177]}\n      className=\"max-w-lg text-2xl font-medium tracking-tight\"\n    />\n  );\n}"
+      "content": "import { AppleSelect } from \"@/components/custom/blocks/AppleSelectBlock\";\n\n// A range that wraps across lines — every line fragment keeps its own\n// rounded corners thanks to box-decoration-break: clone.\nexport default function MultilineSelection() {\n  return (\n    <AppleSelect\n      text=\"Design is not just what it looks like and feels like. Design is how it works. Simplicity is the ultimate sophistication, and it takes a lot of hard work to make something simple.\"\n      selection={[78, 177]}\n      className=\"max-w-lg text-xl sm:text-2xl font-medium tracking-tight leading-relaxed text-foreground\"\n    />\n  );\n}"
     },
     {
       "path": "components/custom/blocks/AppleSelectBlock.tsx",

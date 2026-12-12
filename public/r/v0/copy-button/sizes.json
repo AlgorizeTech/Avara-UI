@@ -15,7 +15,7 @@
       "path": "app/page.tsx",
       "type": "registry:page",
       "target": "app/page.tsx",
-      "content": "import { CopyButton } from \"@/components/custom/blocks/CopyButtonBlock\";\n\nexport default function CopySizes() {\n  return (\n    <div className=\"flex flex-wrap items-end gap-4\">\n      <CopyButton value=\"sm\" size=\"sm\" />\n      <CopyButton value=\"md\" size=\"md\" />\n      <CopyButton value=\"lg\" size=\"lg\" />\n    </div>\n  );\n}"
+      "content": "import { CopyButton } from \"@/components/custom/blocks/CopyButtonBlock\";\n\nexport default function CopySizes() {\n  return (\n    <div className=\"w-full flex flex-wrap items-end justify-center gap-4 px-6 relative z-10\">\n        <div className=\"flex flex-col items-center gap-3\">\n          <CopyButton value='size=\"sm\"' size=\"sm\" variant=\"solid\" color=\"mono\" />\n          <span className=\"text-[11px] font-mono uppercase tracking-wider text-muted-foreground\">sm</span>\n        </div>\n        <div className=\"flex flex-col items-center gap-3\">\n          <CopyButton value='size=\"md\"' size=\"md\" variant=\"solid\" color=\"mono\" />\n          <span className=\"text-[11px] font-mono uppercase tracking-wider text-muted-foreground\">md</span>\n        </div>\n        <div className=\"flex flex-col items-center gap-3\">\n          <CopyButton value='size=\"lg\"' size=\"lg\" variant=\"solid\" color=\"mono\" />\n          <span className=\"text-[11px] font-mono uppercase tracking-wider text-muted-foreground\">lg</span>\n        </div>\n    </div>\n  );\n}"
     },
     {
       "path": "components/custom/blocks/CopyButtonBlock.tsx",

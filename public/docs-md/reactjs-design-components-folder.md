@@ -31,7 +31,13 @@ The cards fan out of the folder once it scrolls into view, then retract one at a
 import { DesignFolderCards } from "@/components/custom/blocks/DesignFolderCards";
 
 export default function Showcase() {
-  return <DesignFolderCards />;
+  return (
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-xl p-4 sm:p-6 md:p-8">
+        <DesignFolderCards color="primary" />
+      </div>
+    </div>
+  );
 }
 ```
 

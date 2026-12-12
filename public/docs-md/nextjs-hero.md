@@ -185,7 +185,6 @@ Copy on the left, the honeycomb on the right. Wait four seconds or use the arrow
 ```tsx
 "use client";
 
-import Link from "next/link";
 import { HoneycombHero } from "@/components/custom/blocks/HoneycombHeroBlock";
 
 // tone is the colour behind everything while that photograph is featured; keep it deep.
@@ -203,21 +202,24 @@ const IMAGES = [
 
 export default function Hero() {
   return (
-    <HoneycombHero
-      title="Wander the"
-      titleAccent="Fjords"
-      subtitle="Waterfalls that drop straight into the sea, red cabins at the water's edge and skies that glow green after dark — small-group journeys through the far north."
-      primaryActionLabel={"Plan\nyour trip"}
-      primaryActionHref="#"
-      images={IMAGES}
-      socialLinks={[
-        { label: "Instagram", href: "#" },
-        { label: "YouTube", href: "#" },
-        { label: "TikTok", href: "#" },
-      ]}
-      interval={4000}
-      linkComponent={Link}
-    />
+    <div className="w-full overflow-hidden rounded-2xl">
+      <HoneycombHero
+        title="Wander the"
+        titleAccent="Fjords"
+        subtitle="Waterfalls that drop straight into the sea, red cabins at the water's edge and skies that glow green after dark — small-group journeys through the far north."
+        primaryActionLabel={"Plan\nyour trip"}
+        primaryActionHref="#"
+        images={IMAGES}
+        socialLinks={[
+          { label: "Instagram", href: "#" },
+          { label: "YouTube", href: "#" },
+          { label: "TikTok", href: "#" },
+          { label: "Pinterest", href: "#" },
+        ]}
+        interval={4000}
+        className="w-full"
+        />
+    </div>
   );
 }
 ```
@@ -279,31 +281,61 @@ Eyebrow and headline across the top, the glass panel and the queue of cards alon
 ```tsx
 "use client";
 
-import Link from "next/link";
-import { HeroCarousel } from "@/components/custom/blocks/HeroCarouselBlock";
+import { HeroCarousel, type HeroSlide } from "@/components/custom/blocks/HeroCarouselBlock";
 
-const SLIDES = [
+const SLIDES: HeroSlide[] = [
   {
     image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1600,c_limit/v1790146210/photo-1506905925346-21bda4d32df4-1790146212208.jpg",
     alt: "Snowy summits catching dawn light over low cloud",
     title: "Dawn on the crater's edge",
-    description: "An early start gets you to the edge as colour floods the valley.",
-    heading: <>Watch the dawn<br />from the summit</>,
+    description: "An early start gets you to the edge as colour floods the valley. Hot coffee waits up top.",
+    heading: (
+      <>
+        Watch the dawn
+        <br />
+        from the summit
+      </>
+    ),
   },
   {
     image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1600,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg",
-    alt: "Mist drifting across dark ridgelines",
+    alt: "Mist drifting across dark ridgelines and forest",
     title: "A misty hike along the crest",
-    description: "A six-kilometre trail along the backbone of the range. No climbing.",
-    heading: <>Hike the crest<br />before the crowds arrive</>,
+    description: "A six-kilometre trail along the backbone of the range. Firm footing, no climbing.",
+    heading: (
+      <>
+        Hike the crest
+        <br />
+        before the crowds arrive
+      </>
+    ),
   },
   {
     image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1600,c_limit/v1790145142/photo-1500530855697-b586d89ba3ee-1790145143493.jpg",
-    alt: "A highway winding between red canyon walls",
+    alt: "A highway winding between red canyon walls toward distant peaks",
     title: "Canyon off-road run",
-    description: "Ride an open-top jeep down the gorge until the pavement gives way.",
-    heading: <>Follow the gorge<br />until the asphalt runs out</>,
+    description: "Ride an open-top jeep down the gorge until the pavement gives way to dirt track.",
+    heading: (
+      <>
+        Follow the gorge
+        <br />
+        until the asphalt runs out
+      </>
+    ),
     position: "center 60%",
+  },
+  {
+    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1600,c_limit/v1790146211/photo-1519681393784-d120267933ba-1790146212210.jpg",
+    alt: "Snow-capped peaks beneath a sky full of stars",
+    title: "Night sky from camp",
+    description: "After dark the whole trip goes still. Warm blankets, a camp stove and no glow for miles.",
+    heading: (
+      <>
+        Wait for nightfall,
+        <br />
+        you won't regret it
+      </>
+    ),
   },
 ];
 
@@ -343,15 +375,19 @@ const AVATARS = [
 export default function Hero() {
   return (
     <HeroCarousel
-      className="lg:h-svh"
       eyebrow="Small-group treks in the mountains"
-      heading={<>Watch the dawn<br />from the summit</>}
+      heading={
+        <>
+          Watch the dawn
+          <br />
+          from the summit
+        </>
+      }
       slides={SLIDES}
-      intro="Three days in the mountains with a local guide who knows every path."
+      intro="Three days in the mountains with a local guide who knows every path: dawn at the crater, a hike along the crest and a night sky with no glow for miles."
       avatars={AVATARS}
       avatarsLabel="50+ travellers this season"
-      cta={{ label: "Reserve a spot", href: "#" }}
-      linkComponent={Link}
+      cta={{ label: "Reserve a spot", href: "#book" }}
       interval={5000}
     />
   );
@@ -424,41 +460,58 @@ Five columns stepping down to the middle at desktop, three on tablets, two on ph
 ```tsx
 "use client";
 
-import Link from "next/link";
-import { FashionHero } from "@/components/custom/blocks/FashionHeroBlock";
+import { FashionHero, type Look } from "@/components/custom/blocks/FashionHeroBlock";
 
 // A person on a plain studio background, multiplied onto a colour that echoes the outfit.
-const LOOKS = [
-  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_700,c_limit/v1790150481/pexels-photo-16944801-1790150482273.jpg", alt: "Model in a pink blouse and lime-green pants against yellow", tone: "#f0a72f", blend: false },
-  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_500,c_limit/v1790082180/pexels-photo-1520760-1790082180553.jpg", alt: "Smiling model in a black top", tone: "#f7d774" },
-  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_700,c_limit/v1790145139/pexels-photo-1036623-1790145143487.jpg", alt: "Model in a blush dress", tone: "#f4b7c5", blend: false },
-  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_700,c_limit/v1790150484/pexels-photo-1462637-1790150482282.jpg", alt: "Model in a blue pinstripe shirt", tone: "#8cc4ee" },
-  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_700,c_limit/v1790150480/pexels-photo-9558236-1790150482273.jpg", alt: "Model in a coral shirtdress", tone: "#f9a875" },
-  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_700,c_limit/v1790150480/pexels-photo-6311613-1790150482272.jpg", alt: "Model in a grey hooded top, hood raised", tone: "#bfe4c6" },
-  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_500,c_limit/v1790145139/pexels-photo-3775534-1790145143488.jpg", alt: "Man wearing a dark leather jacket", tone: "#2e9c82" },
+const LOOKS: Look[] = [
+  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_700,c_limit/v1790150481/pexels-photo-16944801-1790150482273.jpg", alt: "Model in a pink blouse and lime-green pants against yellow", tone: "#f0a72f", blend: false, position: "50% 25%" },
+  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_500,c_limit/v1790082180/pexels-photo-1520760-1790082180553.jpg", alt: "Smiling model in a black top", tone: "#f7d774", position: "50% 30%" },
+  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_700,c_limit/v1790145139/pexels-photo-1036623-1790145143487.jpg", alt: "Model in a blush dress, chin resting on her hand", tone: "#f4b7c5", blend: false, position: "50% 15%" },
+  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_700,c_limit/v1790150484/pexels-photo-1462637-1790150482282.jpg", alt: "Model in a blue pinstripe shirt, mid-gesture", tone: "#8cc4ee", position: "50% 20%" },
+  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_700,c_limit/v1790150480/pexels-photo-9558236-1790150482273.jpg", alt: "Model in a coral shirtdress, hands tucked in pockets", tone: "#f9a875", position: "50% 20%" },
+  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_700,c_limit/v1790150480/pexels-photo-6311613-1790150482272.jpg", alt: "Model in a grey hooded top, hood raised", tone: "#bfe4c6", position: "50% 15%" },
+  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_500,c_limit/v1790145139/pexels-photo-3775534-1790145143488.jpg", alt: "Man wearing a dark leather jacket", tone: "#2e9c82", position: "50% 25%" },
 ];
 
 const AVATARS = [
-  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,c_limit/v1790145139/pexels-photo-1036623-1790145143487.jpg", name: "Elena Vance", role: "Member" },
-  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,c_limit/v1790145142/pexels-photo-2043590-1790145143488.jpg", name: "Marcus Chen", role: "Shopper" },
-  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,c_limit/v1790145139/pexels-photo-1587009-1790145143488.jpg", name: "Sarah Jenkins", role: "Stylist" },
+  {
+    src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,c_limit/v1790145139/pexels-photo-1036623-1790145143487.jpg",
+    alt: "Elena Vance",
+    name: "Elena Vance",
+    role: "Member",
+    designation: "Member",
+  },
+  {
+    src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,c_limit/v1790145142/pexels-photo-2043590-1790145143488.jpg",
+    alt: "Marcus Chen",
+    name: "Marcus Chen",
+    role: "Shopper",
+    designation: "Shopper",
+  },
+  {
+    src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,c_limit/v1790145139/pexels-photo-1587009-1790145143488.jpg",
+    alt: "Sarah Jenkins",
+    name: "Sarah Jenkins",
+    role: "Stylist",
+    designation: "Stylist",
+  },
 ];
 
 export default function Hero() {
   return (
     <FashionHero
       heading="Refresh Your Look With Daring Designs"
-      video={{ badge: "Get to know us in this short film", url: "https://www.youtube.com/embed/…" }}
+      video={{ badge: "Get to know us in this short film", url: "https://www.youtube.com/embed/ysz5S6PUM-U", title: "About Moda Lane" }}
       avatars={AVATARS}
-      avatarsHref="#"
+      avatarsHref="#community"
       looks={LOOKS}
-      cta={{ label: "Shop new arrivals", href: "#" }}
+      cta={{ label: "Shop new arrivals", href: "#collections" }}
       quote={{
         text: "Moda Lane pieces feel modern and confident, just the refresh my closet was missing. Great fabrics, great feel!",
         author: "Nadia K.",
       }}
-      teaser={{ index: "01", label: "Journal", title: "Update Your Wardrobe With New-Season Picks", href: "#" }}
-      linkComponent={Link}
+      teaser={{ index: "01", label: "Journal", title: "Update Your Wardrobe With New-Season Picks", href: "#stories" }}
+      className="max-w-6xl rounded-[28px] border border-border"
     />
   );
 }
@@ -528,10 +581,10 @@ import { SupportHero } from "@/components/custom/blocks/SupportHeroBlock";
 import { DiscordIcon, GoogleCalendarIcon, SlackIcon } from "@/components/custom/blocks/Icons";
 
 const AVATARS = [
-  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,c_limit/v1790158812/pexels-photo-2379004-1790158812208.jpg", alt: "Ana" },
-  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,c_limit/v1790158810/pexels-photo-220453-1790158812206.jpg", alt: "Tom" },
-  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,c_limit/v1790158812/pexels-photo-2381069-1790158812209.jpg", alt: "Mei" },
-  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,c_limit/v1790158812/pexels-photo-1130626-1790158812207.jpg", alt: "Raj" },
+  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,c_limit/v1790158812/pexels-photo-2379004-1790158812208.jpg", alt: "" },
+  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,c_limit/v1790158810/pexels-photo-220453-1790158812206.jpg", alt: "" },
+  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,c_limit/v1790158812/pexels-photo-2381069-1790158812209.jpg", alt: "" },
+  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,c_limit/v1790158812/pexels-photo-1130626-1790158812207.jpg", alt: "" },
 ];
 
 export default function Hero() {
@@ -539,7 +592,8 @@ export default function Hero() {
     <SupportHero
       heading="AI-Driven Support To Boost Your Business Growth"
       subtitle="A platform that helps customer service leaders provide efficient, high-quality support at scale with an AI agent, improving speed and quality across all channels, 24/7."
-      cta={{ label: "Book a demo", href: "#" }}
+      cta={{ label: "Book a demo", onClick: () => {} }}
+      className="max-w-6xl overflow-hidden rounded-[28px]"
     >
       <SupportHero.Integrations
         icons={[<DiscordIcon key="d" />, <SlackIcon key="s" />, <GoogleCalendarIcon key="c" />]}
@@ -548,24 +602,24 @@ export default function Hero() {
       />
 
       {/* Spans both rows at desktop. */}
-      <SupportHero.Photo src={"https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_700,c_limit/v1790145139/pexels-photo-7709208-1790145143489.jpg"} alt="…" label="Transcript" position="58% center" className="lg:row-span-2 lg:h-auto" />
+      <SupportHero.Photo src={"https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790145139/pexels-photo-7709208-1790145143489.jpg"} alt="A support agent on a call at her laptop" label="Transcript" position="58% center" className="lg:row-span-2 lg:h-auto" />
 
       <SupportHero.Stat
         value={83}
         suffix="%"
         caption="Up to 83% of conversations autonomously resolved"
         image="https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1170,c_limit/v1790159967/photo-1745674684463-62f62cb88d4c-1790159970117.jpg"
-        imageAlt="A laptop showing an AI assistant"
+        imageAlt="A laptop on a desk showing an AI assistant asking what it can help with"
         imagePosition="70% center"
       />
-      <SupportHero.Photo src={"https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_700,c_limit/v1790159968/pexels-photo-3184639-1790159970118.jpg"} alt="…" position="center 40%" />
+      <SupportHero.Photo src={"https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790159968/pexels-photo-3184639-1790159970118.jpg"} alt="A team working through charts on a laptop" position="center 40%" />
       <SupportHero.Stat
         value={5.5}
         decimals={1}
         suffix="B"
         caption="More efficient than human representatives"
         image="https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1170,c_limit/v1790159967/photo-1746883741141-04859907ef5f-1790159970117.jpg"
-        imageAlt="A phone with an AI chat open"
+        imageAlt="A phone propped against a laptop, an AI chat open on its screen"
         imagePosition="65% center"
       />
 
@@ -679,13 +733,13 @@ Badge, headline and pills across the top, five columns of photographs, and a quo
 import { CollageHero } from "@/components/custom/blocks/CollageHeroBlock";
 
 const PHOTOS = [
-  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_700,c_limit/v1790148862/pexels-photo-3661193-1790148865106.jpg", alt: "Wooden toy dinosaurs atop a pile of books" },
-  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_700,c_limit/v1790148867/pexels-photo-3661387-1790148865107.jpg", alt: "A toddler building with timber blocks" },
-  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_700,c_limit/v1790148863/pexels-photo-8612967-1790148865108.jpg", alt: "Kids painting around a small table" },
-  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_700,c_limit/v1790148863/pexels-photo-8535214-1790148865108.jpg", alt: "An educator guiding a girl's brushwork", position: "40% top" },
-  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_700,c_limit/v1790148863/pexels-photo-3661286-1790148865107.jpg", alt: "A little boy clutching a toy wooden dinosaur" },
-  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_700,c_limit/v1790148866/pexels-photo-8613317-1790148865109.jpg", alt: "Kids on the lawn with their playthings" },
-  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_700,c_limit/v1790148862/pexels-photo-8535227-1790148865108.jpg", alt: "A grinning girl next to a paper lion", position: "center 35%" },
+  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790148862/pexels-photo-3661193-1790148865106.jpg", alt: "Wooden toy dinosaurs posed atop a pile of books" },
+  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790148867/pexels-photo-3661387-1790148865107.jpg", alt: "A toddler building with timber blocks on the rug", position: "center 40%" },
+  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790148863/pexels-photo-8612967-1790148865108.jpg", alt: "Kids painting side by side around a small table" },
+  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790148863/pexels-photo-8535214-1790148865108.jpg", alt: "An educator guiding a young girl's brushwork", position: "40% top" },
+  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790148863/pexels-photo-3661286-1790148865107.jpg", alt: "A little boy clutching a toy wooden dinosaur" },
+  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790148866/pexels-photo-8613317-1790148865109.jpg", alt: "Kids gathered on the lawn with their playthings" },
+  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790148862/pexels-photo-8535227-1790148865108.jpg", alt: "A grinning girl next to a paper lion pinned to the wall", position: "center 35%" },
 ];
 
 export default function Hero() {
@@ -698,13 +752,13 @@ export default function Hero() {
       photos={PHOTOS}
       quote="Our preschool is a cosy, friendly place where every child feels secure, curious and eager to discover something new each day."
       scrollLabel="Keep scrolling"
-      scrollTo="#programme"
       video={{
         eyebrow: "See the film",
         text: "Follow a typical day at our cheerful little preschool",
         url: "https://www.youtube.com/embed/LXb3EKWsInQ?autoplay=1",
         title: "Inside PlayMeadow",
       }}
+      className="max-w-6xl rounded-[28px] border border-border"
     />
   );
 }
@@ -777,50 +831,25 @@ Copy and actions on the left, a revolving 3D ring of photos on the right that pa
 ```tsx
 "use client";
 
-import Link from "next/link";
 import { HeroBlock } from "@/components/custom/blocks/HeroBlock";
-
-// Landscapes from Unsplash, free to use.
-const IMAGES = [
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790146210/photo-1506744038136-46273834b3fb-1790146212208.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790145141/photo-1448375240586-882707db888b-1790145143491.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790146211/photo-1441974231531-c6227db76b6e-1790146212212.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790146210/photo-1472214103451-9374bd1c798e-1790146212205.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790146210/photo-1501785888041-af3ef285b470-1790146212207.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790146209/photo-1469474968028-56623f02e42e-1790146212205.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790145140/photo-1426604966848-d7adac402bff-1790145143490.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790148863/photo-1447752875215-b2761acb3c5d-1790148865109.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790146210/photo-1507525428034-b723cf961d3e-1790146212208.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790158813/photo-1433086966358-54859d0ed716-1790158812209.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790145141/photo-1464822759023-fed622ff2c3b-1790145143491.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790145142/photo-1500530855697-b586d89ba3ee-1790145143493.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790148863/photo-1473448912268-2022ce9509d8-1790148865110.jpg",
-  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790158814/photo-1518495973542-4542c06a5843-1790158812213.jpg",
-];
 
 export default function OrbitHeroExample() {
   return (
-    <HeroBlock
-      variant="orbit"
-      badgeText="Identity & animation studio"
-      badgeHref="#"
-      title="Movement is what"
-      titleAccent="people notice first."
-      subtitle="We design brand identities and the animation that brings them to life — from early sketches to the live release."
-      primaryActionLabel="Work with us"
-      primaryActionHref="#"
-      secondaryActionLabel="View projects"
-      secondaryActionHref="#"
-      images={IMAGES}
-      highlights={[
-        { label: "15 hand-picked scenes" },
-        { label: "Full-circle rotation", color: "#10b981" },
-        { label: "Holds still on hover", color: "#f59e0b" },
-      ]}
-      duration={36}
-      linkComponent={Link}
-    />
+    <div className="w-full my-4 sm:my-6 overflow-hidden rounded-2xl border border-border bg-background">
+      <HeroBlock
+        variant="orbit"
+        badgeText="Identity & animation studio"
+        badgeHref="#"
+        title="Movement is what"
+        titleAccent="people notice first."
+        subtitle="We design brand identities and the animation that brings them to life — from early sketches to the live release."
+        primaryActionLabel="Work with us"
+        primaryActionHref="#"
+        secondaryActionLabel="View projects"
+        secondaryActionHref="#"
+        className="w-full py-12 sm:py-16 lg:py-20"
+      />
+    </div>
   );
 }
 ```
@@ -855,23 +884,25 @@ Copy, avatars and actions on the left; on the right two columns of bento cards c
 ```tsx
 "use client";
 
-import Link from "next/link";
 import { BentoCascadeHero } from "@/components/custom/blocks/BentoCascadeHeroBlock";
 
 export default function Hero() {
   return (
-    <BentoCascadeHero
-      title="Explore wild nature & plan"
-      titleAccent="your next escape"
-      subtitle="Discover handpicked alpine sanctuaries, secluded glacial lakes, and ancient redwood trails tailored for unforgettable outdoor journeys."
-      primaryActionLabel="Start exploring"
-      primaryActionHref="#explore"
-      secondaryActionLabel="View journeys"
-      secondaryActionHref="#destinations"
-      speed={30}
-      pauseOnHover={true}
-      linkComponent={Link}
-    />
+    <div
+      className="w-full my-4 sm:my-6 overflow-hidden rounded-[var(--radius-2xl,1rem)] border border-border bg-background"
+    >
+      <BentoCascadeHero
+        title="Explore wild nature & plan"
+        titleAccent="your next escape"
+        subtitle="Discover handpicked alpine sanctuaries, secluded glacial lakes, and ancient redwood trails tailored for unforgettable outdoor journeys."
+        primaryActionLabel="Start exploring"
+        primaryActionHref="#explore"
+        secondaryActionLabel="View journeys"
+        secondaryActionHref="#destinations"
+        speed={30}
+        className="w-full py-8 sm:py-12 lg:py-16"
+      />
+    </div>
   );
 }
 ```
@@ -906,12 +937,11 @@ A serif headline over a staggered five-card arch. On scroll the centre card grow
 ```tsx
 "use client";
 
-import Link from "next/link";
 import { BreatheHero } from "@/components/custom/blocks/BreatheHeroBlock";
 
 export default function Hero() {
   return (
-    <div className="h-screen w-full">
+    <div className="w-full h-screen overflow-hidden bg-background">
       <BreatheHero
         title="Crafted for depth,"
         titleAccent="built for motion."
@@ -923,10 +953,10 @@ export default function Hero() {
         buttonHref="#get-started"
         secondaryButtonLabel="View Showroom"
         secondaryButtonHref="#showroom"
+        internalScroll={true}
         scrollMode="grow"
         hoverMode="zoom"
         captions="hover"
-        linkComponent={Link}
       />
     </div>
   );
@@ -962,24 +992,25 @@ A pointer-following sun orb, and a click-to-capture Polaroid stack in the corner
 ```tsx
 "use client";
 
-import Link from "next/link";
 import { SolarSnapshotHero } from "@/components/custom/blocks/SolarSnapshotHeroBlock";
 
 export default function Hero() {
   return (
-    <SolarSnapshotHero
-      title="Where natural light meets"
-      titleAccent="expressive digital craft."
-      description="Guide the radiant sun across the canvas with your cursor and click anywhere to capture an instant live snapshot of the stage."
-      primaryActionLabel="Initiate Project"
-      primaryActionHref="#explore"
-      primaryButtonVariant="pricing-typographic"
-      secondaryActionLabel="Explore Studio"
-      secondaryActionHref="#lightbox"
-      secondaryButtonVariant="pricing-typographic-muted"
-      snapshotDurationMs={10000}
-      linkComponent={Link}
-    />
+    <div className="w-full h-screen overflow-hidden bg-background">
+      <SolarSnapshotHero
+        title="Where natural light meets"
+        titleAccent="expressive digital craft."
+        description="Guide the radiant sun across the canvas with your cursor and click anywhere to capture an instant live snapshot of the stage."
+        primaryActionLabel="Initiate Project"
+        primaryActionHref="#explore"
+        primaryButtonVariant="pricing-typographic"
+        secondaryActionLabel="Explore Studio"
+        secondaryActionHref="#lightbox"
+        secondaryButtonVariant="pricing-typographic-muted"
+        snapshotDurationMs={10000}
+        className="h-full min-h-0"
+      />
+    </div>
   );
 }
 ```

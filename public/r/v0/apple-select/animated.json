@@ -15,7 +15,7 @@
       "path": "app/page.tsx",
       "type": "registry:page",
       "target": "app/page.tsx",
-      "content": "import { AppleSelect } from \"@/components/custom/blocks/AppleSelectBlock\";\n\nexport default function AnimatedSelection() {\n  return (\n    <AppleSelect\n      text=\"Introduced with iOS 3 in June 2009 was the ability to select, copy and paste text using selection handles displayed on either end of the highlighted range.\"\n      selection={[43, 60]}\n      animate\n      className=\"max-w-lg text-2xl font-medium tracking-tight\"\n    />\n  );\n}"
+      "content": "import { AppleSelect } from \"@/components/custom/blocks/AppleSelectBlock\";\n\nexport default function AnimatedSelection() {\n  return (\n    <AppleSelect\n      text=\"Introduced with iOS 3 in June 2009 was the ability to select, copy and paste text using selection handles displayed on either end of the highlighted range.\"\n      selection={[43, 60]}\n      animate\n      className=\"max-w-lg text-xl sm:text-2xl font-medium tracking-tight leading-relaxed text-foreground\"\n    />\n  );\n}"
     },
     {
       "path": "components/custom/blocks/AppleSelectBlock.tsx",

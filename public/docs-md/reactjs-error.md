@@ -86,17 +86,7 @@ npx shadcn@latest add @avara-ui/error
 
 ```tsx
 import { useEffect } from "react";
-import {
-  ErrorSection,
-  type ErrorVariant,
-} from "@/components/custom/blocks/ErrorBlock";
-
-const variant: ErrorVariant = "terminal";
-
-const sampleStacktrace: string = `Error: Critical Kernel Exception (0x9481FA)
-  at runWorkerPipeline (/app/core/worker.ts:142:19)
-  at async processBatchQueue (/app/queue/dispatcher.ts:89:12)
-  at async ClusterManager.dispatchTask (/app/cluster/manager.ts:312:7)`;
+import ErrorSection from "@/components/custom/blocks/ErrorBlock";
 
 export default function ErrorPage({
   error,
@@ -111,7 +101,7 @@ export default function ErrorPage({
 
   return (
     <ErrorSection
-      variant={variant}
+      variant="terminal"
       errorCode="500"
       title="SYSTEM RUNTIME EXCEPTION"
       description={
@@ -119,10 +109,10 @@ export default function ErrorPage({
         "Critical process halted due to an unhandled kernel exception. Memory buffers preserved for telemetry diagnostics."
       }
       errorId={error?.digest || "ERR_0x9481FA"}
-      errorDetails={sampleStacktrace}
       onRetry={() => (reset ? reset() : window.location.reload())}
       onHome={() => (window.location.href = "/")}
       onSupport={() => window.open("/support", "_blank")}
+      className="w-full min-h-[560px] sm:min-h-[640px]"
     />
   );
 }
@@ -155,31 +145,7 @@ An ultra-modern, interactive glassmorphic error canvas featuring concentric coun
 
 ```tsx
 import { useEffect } from "react";
-import {
-  ErrorSection,
-  type ErrorVariant,
-  type ServiceStatusItem,
-} from "@/components/custom/blocks/ErrorBlock";
-
-const variant: ErrorVariant = "modern-animated";
-
-const services: ServiceStatusItem[] = [
-  {
-    name: "API Gateway",
-    status: "operational",
-    latency: "24ms",
-  },
-  {
-    name: "Auth Cluster",
-    status: "degraded",
-    latency: "182ms",
-  },
-  {
-    name: "PostgreSQL Primary",
-    status: "outage",
-    latency: "ERR",
-  },
-];
+import ErrorSection from "@/components/custom/blocks/ErrorBlock";
 
 export default function ModernErrorPage({
   error,
@@ -194,7 +160,7 @@ export default function ModernErrorPage({
 
   return (
     <ErrorSection
-      variant={variant}
+      variant="modern-animated"
       errorCode="500"
       title="UNEXPECTED SYSTEM ANOMALY"
       description={
@@ -202,10 +168,10 @@ export default function ModernErrorPage({
         "An unhandled runtime disruption interrupted the telemetry pipeline. Critical memory states were safely captured for telemetry diagnostics."
       }
       errorId={error?.digest || "ERR_0x9481FA"}
-      services={services}
       onRetry={() => (reset ? reset() : window.location.reload())}
       onHome={() => (window.location.href = "/")}
       onSupport={() => window.open("/support", "_blank")}
+      className="w-full min-h-[560px] sm:min-h-[640px]"
     />
   );
 }
@@ -221,36 +187,7 @@ An architectural, interactive service topology flow featuring animated SVG signa
 
 ```tsx
 import { useEffect } from "react";
-import {
-  ErrorSection,
-  type ErrorVariant,
-  type ServiceStatusItem,
-} from "@/components/custom/blocks/ErrorBlock";
-
-const variant: ErrorVariant = "service-pipeline";
-
-const pipelineNodes: ServiceStatusItem[] = [
-  {
-    name: "Edge CDN",
-    status: "operational",
-    latency: "12ms",
-  },
-  {
-    name: "GraphQL Gateway",
-    status: "operational",
-    latency: "38ms",
-  },
-  {
-    name: "Data Ingestion Pipeline",
-    status: "outage",
-    latency: "TIMEOUT",
-  },
-  {
-    name: "Distributed Store",
-    status: "degraded",
-    latency: "240ms",
-  },
-];
+import ErrorSection from "@/components/custom/blocks/ErrorBlock";
 
 export default function PipelineErrorPage({
   error,
@@ -265,7 +202,7 @@ export default function PipelineErrorPage({
 
   return (
     <ErrorSection
-      variant={variant}
+      variant="service-pipeline"
       errorCode="500"
       title="SERVICE PIPELINE INTERRUPTED"
       description={
@@ -273,10 +210,10 @@ export default function PipelineErrorPage({
         "A critical downstream node failed during request execution. The pipeline halted safely to isolate fault propagation."
       }
       errorId={error?.digest || "ERR_0x9481FA"}
-      services={pipelineNodes}
       onRetry={() => (reset ? reset() : window.location.reload())}
       onHome={() => (window.location.href = "/")}
       onSupport={() => window.open("/support", "_blank")}
+      className="w-full min-h-[560px] sm:min-h-[640px]"
     />
   );
 }
@@ -292,18 +229,7 @@ A high-tech command center HUD featuring multi-layer chromatic aberration glitch
 
 ```tsx
 import { useEffect } from "react";
-import {
-  ErrorSection,
-  type ErrorVariant,
-} from "@/components/custom/blocks/ErrorBlock";
-
-const variant: ErrorVariant = "quantum-glitch";
-
-const crashDump: string = `[CRASH_DUMP:0x9481FA]
-SEGMENT: 0x7FFF004B (READ_VIOLATION)
-INSTRUCTION: MOV QWORD PTR [RAX+0x18], RDX
-FAULTING_MODULE: kernel-allocator.sys (build 24.1.0)
-STATUS: CORRUPTED_PAGE_TABLE_ENTRY`;
+import ErrorSection from "@/components/custom/blocks/ErrorBlock";
 
 export default function GlitchErrorPage({
   error,
@@ -318,7 +244,7 @@ export default function GlitchErrorPage({
 
   return (
     <ErrorSection
-      variant={variant}
+      variant="quantum-glitch"
       errorCode="500"
       title="KERNEL EXECUTION ANOMALY"
       description={
@@ -326,10 +252,10 @@ export default function GlitchErrorPage({
         "High-priority execution thread encountered an unrecoverable kernel panic. Isolation protocols engaged to preserve system integrity."
       }
       errorId={error?.digest || "ERR_0x9481FA"}
-      errorDetails={crashDump}
       onRetry={() => (reset ? reset() : window.location.reload())}
       onHome={() => (window.location.href = "/")}
       onSupport={() => window.open("/support", "_blank")}
+      className="w-full min-h-[560px] sm:min-h-[640px]"
     />
   );
 }
@@ -345,37 +271,7 @@ An ultra-clean, elegant glassmorphic error canvas featuring a floating diamond g
 
 ```tsx
 import { useEffect } from "react";
-import {
-  ErrorSection,
-  type ErrorVariant,
-  type ServiceStatusItem,
-} from "@/components/custom/blocks/ErrorBlock";
-
-const variant: ErrorVariant = "prismatic-glass";
-
-const prismServices: ServiceStatusItem[] = [
-  {
-    name: "Refraction Core",
-    status: "operational",
-    latency: "18ms",
-  },
-  {
-    name: "Memory Shards",
-    status: "degraded",
-    latency: "142ms",
-  },
-  {
-    name: "Aurora Pipeline",
-    status: "outage",
-    latency: "ERR",
-  },
-];
-
-const diagnosticTrace: string = `[PRISM_RUNTIME_FAULT]
-Thread: #04 (MeshRefractionRenderer)
-State: PipelineFrozen (SealedMemoryBuffer)
-Checksum: 0x9481FA_CRC32_VERIFIED
-Remediation: Automated recovery protocol queued`;
+import ErrorSection from "@/components/custom/blocks/ErrorBlock";
 
 export default function PrismaticErrorPage({
   error,
@@ -390,7 +286,7 @@ export default function PrismaticErrorPage({
 
   return (
     <ErrorSection
-      variant={variant}
+      variant="prismatic-glass"
       errorCode="500"
       title="UNRESOLVED SYSTEM STATE"
       description={
@@ -398,11 +294,10 @@ export default function PrismaticErrorPage({
         "A transient disruption fractured the runtime pipeline. Cryptographic memory buffers remain sealed and preserved for triage."
       }
       errorId={error?.digest || "ERR_0x9481FA"}
-      errorDetails={diagnosticTrace}
-      services={prismServices}
       onRetry={() => (reset ? reset() : window.location.reload())}
       onHome={() => (window.location.href = "/")}
       onSupport={() => window.open("/support", "_blank")}
+      className="w-full min-h-[560px] sm:min-h-[640px]"
     />
   );
 }

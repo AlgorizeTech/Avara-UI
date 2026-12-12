@@ -92,10 +92,12 @@ export default function TravelDeck() {
 
   // Fires every time a card is sent to the back of the deck.
   return (
-    <>
-      <MemoriesCard items={memories} onCardChange={setActive} />
-      <p>Showing {memories[active].title}</p>
-    </>
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-xl p-4 sm:p-6 md:p-8">
+        <MemoriesCard items={memories} onCardChange={setActive} />
+        <p>Showing {memories[active].title}</p>
+      </div>
+    </div>
   );
 }
 ```
@@ -158,7 +160,13 @@ const memories: MemoryItem[] = [
 
 export default function TravelDeck() {
   // The caption sits on the photo, over a soft blur that keeps the text legible.
-  return <MemoriesCard variant="overlay" items={memories} />;
+  return (
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-xl p-4 sm:p-6 md:p-8">
+        <MemoriesCard variant="overlay" items={memories} />
+      </div>
+    </div>
+  );
 }
 ```
 
