@@ -26,11 +26,11 @@ const NOVERA_IMAGES = {
 };
 
 const NOVERA_NAV_LINKS = [
-  { label: "AI Creations", href: "#novera-creations" },
-  { label: "Generative Art", href: "#novera-creations" },
-  { label: "Design Lab", href: "#novera-hero" },
-  { label: "About", href: "#novera-hero" },
-  { label: "Community", href: "#novera-hero" },
+  { label: "Neural Works", href: "#novera-creations" },
+  { label: "Visual Systems", href: "#novera-creations" },
+  { label: "Studio Lab", href: "#novera-hero" },
+  { label: "Ethos", href: "#novera-hero" },
+  { label: "Directory", href: "#novera-hero" },
 ];
 
 interface NoveraCreationTab {
@@ -48,16 +48,16 @@ interface NoveraCreationItem {
 const NOVERA_CREATIONS: NoveraCreationItem[] = [
   {
     id: "prototypes",
-    title: "Product Prototypes",
+    title: "Object Prototypes",
     tags: [
       {
-        label: "GENERATIVE DESIGN",
+        label: "PARAMETRIC DESIGN",
         image:
           "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=1000&q=85",
         alt: "Generative design product prototype on neutral studio backdrop",
       },
       {
-        label: "CONCEPTUAL",
+        label: "PROTOTYPED",
         image:
           "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1000&q=85",
         alt: "Minimalist conceptual industrial object study",
@@ -66,16 +66,16 @@ const NOVERA_CREATIONS: NoveraCreationItem[] = [
   },
   {
     id: "artworks",
-    title: "AI-Generated Artworks",
+    title: "Algorithmic Artworks",
     tags: [
       {
-        label: "ABSTRACT",
+        label: "ETHEREAL",
         image:
           "https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=1000&q=85",
         alt: "Minimalist industrial desk object on light studio surface",
       },
       {
-        label: "DIGITAL ART",
+        label: "MEDIA CRAFT",
         image:
           "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1000&q=85",
         alt: "Vibrant generative 3D digital artwork",
@@ -84,16 +84,16 @@ const NOVERA_CREATIONS: NoveraCreationItem[] = [
   },
   {
     id: "interfaces",
-    title: "Futuristic Interfaces",
+    title: "Predictive Interfaces",
     tags: [
       {
-        label: "UI CONCEPTS",
+        label: "OS PATTERNS",
         image:
           "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1000&q=85",
         alt: "Futuristic hardware and interface concept",
       },
       {
-        label: "MINIMALIST",
+        label: "MONOLITHIC",
         image:
           "https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=900&q=85",
         alt: "Minimalist dark digital interface pattern",
@@ -102,16 +102,16 @@ const NOVERA_CREATIONS: NoveraCreationItem[] = [
   },
   {
     id: "devices",
-    title: "Imagined Devices",
+    title: "Tactile Devices",
     tags: [
       {
-        label: "INDUSTRIAL DESIGN",
+        label: "PRECISION OBJECTS",
         image:
           "https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?auto=format&fit=crop&w=1000&q=85",
         alt: "Compact industrial smart device prototype",
       },
       {
-        label: "FUNCTIONAL",
+        label: "MODULARITY",
         image:
           "https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=900&q=85",
         alt: "Functional acoustic hardware prototype",
@@ -120,16 +120,16 @@ const NOVERA_CREATIONS: NoveraCreationItem[] = [
   },
   {
     id: "textures",
-    title: "Synthetic Textures",
+    title: "Procedural Surfaces",
     tags: [
       {
-        label: "MATERIAL",
+        label: "SURFACES",
         image:
           "https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=900&q=85",
         alt: "Synthetic sculptural material texture study",
       },
       {
-        label: "REALISTIC",
+        label: "TACTILITY",
         image:
           "https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=900&q=85",
         alt: "Realistic architectural surface texture",
@@ -154,12 +154,12 @@ const NOVERA_BENTO_FACES = [
 ];
 
 const NOVERA_BENTO_WORDS = [
-  "Generative AI",
-  "Digital Art",
-  "Synthetic Reality",
-  "Machine Learning",
-  "Conceptual Design",
-  "Neural Networks",
+  "Neural Studio",
+  "Motion Art",
+  "Spatial Computing",
+  "Adaptive Systems",
+  "Prototype Systems",
+  "Pattern Engines",
 ];
 
 const NOVERA_BENTO_IMAGES = {
@@ -279,25 +279,25 @@ function NoveraSparkleMark({ className }: { className?: string }) {
 }
 
 const NOVERA_TOP_PILLS = [
-  { label: "Future Creation", active: false },
-  { label: "Generative Art", active: false },
-  { label: "AI Culture", active: false },
+  { label: "Spatial Studies", active: false },
+  { label: "Motion Systems", active: false },
+  { label: "Form Craft", active: false },
 ];
 
 const NOVERA_BOTTOM_PILLS = [
-  { label: "Creativity", active: false },
-  { label: "Machine Learning", active: true },
-  { label: "Synthetic Design", active: true },
+  { label: "Expression", active: false },
+  { label: "Adaptive Systems", active: true },
+  { label: "Digital Material", active: true },
 ];
 
 const NOVERA_WORD_STACK = [
-  "Imagine",
-  "Generate",
-  "Iterate",
-  "Imagine",
-  "Creator",
-  "Create",
-  "Powered by AI",
+  "Explore",
+  "Simulate",
+  "Compose",
+  "Reflect",
+  "Builder",
+  "Render",
+  "Built with AI",
 ];
 
 function NoveraCopyrightMark({ className }: { className?: string }) {
@@ -450,9 +450,9 @@ function NoveraLandingPreview({
                 transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                 className="flex flex-col gap-0.5 text-[11px] leading-[1.45] font-medium tracking-[-0.01em] text-white/90 @4xl:text-[12px]"
               >
-                <span>Generate</span>
-                <span>Iterate</span>
-                <span>Elevate</span>
+                <span>Envision</span>
+                <span>Compose</span>
+                <span>Amplify</span>
               </motion.div>
 
               <motion.div
@@ -482,7 +482,7 @@ function NoveraLandingPreview({
                 }}
                 className="text-[13.5px] font-medium tracking-[-0.025em] text-white/95 @md:text-[15px] @4xl:text-[16.5px]"
               >
-                Your Next Big Idea Starts Here
+                Your Next Bold Form Begins Now
               </motion.p>
             </div>
 
@@ -641,8 +641,8 @@ function NoveraLandingPreview({
                 />
               </div>
               <p className="max-w-[220px] text-[10.5px] leading-[1.48] tracking-[-0.01em] text-white/65 @4xl:text-[11px]">
-                Design and technology aren&apos;t just tools—they&apos;re the
-                architects of tomorrow. Shape the future with AI.
+                Vision and software aren&apos;t just tools—they&apos;re the
+                blueprint of tomorrow. Shape new worlds with AI.
               </p>
             </motion.div>
 
@@ -697,7 +697,7 @@ function NoveraLandingPreview({
                 href="#novera-creations"
                 className="group inline-flex items-center gap-4 rounded-full bg-[#F5F5F7] px-5 py-2.5 text-[11.5px] font-medium tracking-[-0.01em] text-[#131315] transition-all duration-200 hover:bg-white @4xl:px-6 @4xl:py-3 @4xl:text-[12.5px]"
               >
-                <span>Start Exploring</span>
+                <span>Begin Discovery</span>
                 <ArrowUpRight
                   className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   strokeWidth={1.9}
@@ -858,7 +858,7 @@ function NoveraLandingPreview({
               >
                 NOVERA
                 <br />
-                FACES
+                FORMS
               </h2>
             </motion.div>
 
@@ -945,7 +945,7 @@ function NoveraLandingPreview({
               />
 
               <span className="relative z-10 text-[9.5px] font-medium tracking-[0.04em] text-white/90 uppercase @4xl:text-[10.5px]">
-                AI PORTRAIT SERIES
+                AI PORTRAIT STUDY
               </span>
 
               <h3
@@ -954,9 +954,9 @@ function NoveraLandingPreview({
                   audiowide.className,
                 )}
               >
-                AI MODEL
+                AI STYLE
                 <br />
-                TRAINER
+                CURATOR
               </h3>
             </motion.div>
 
@@ -1020,7 +1020,7 @@ function NoveraLandingPreview({
               className="group flex aspect-[1/0.92] flex-col justify-between rounded-[20px] bg-[#f4f3f1] p-5 text-[#131315] @md:p-6 @4xl:p-7"
             >
               <span className="text-[9.5px] font-medium tracking-[0.04em] text-[#131315]/85 uppercase @4xl:text-[10.5px]">
-                PRODUCT CONCEPTS
+                SYSTEM CONCEPTS
               </span>
 
               <div className="flex items-end justify-between gap-4">
@@ -1030,9 +1030,9 @@ function NoveraLandingPreview({
                     audiowide.className,
                   )}
                 >
-                  MORPHING
+                  SHIFTING
                   <br />
-                  OBJECTS
+                  VOLUMES
                 </h3>
                 <ArrowUpRight
                   className="size-4 shrink-0 text-[#131315] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
@@ -1151,11 +1151,11 @@ function NoveraLandingPreview({
                 )}
               >
                 <span className="flex flex-wrap items-center gap-4 @md:gap-7">
-                  <span>FOR THE</span>
+                  <span>FOR ALL</span>
                   <NoveraCopyrightMark className="size-8 shrink-0 @md:size-10" />
                 </span>
-                <span className="block">VISIONARIES</span>
-                <span className="block">FUELING THE</span>
+                <span className="block">ORIGINATORS</span>
+                <span className="block">SHAPING OUR</span>
               </h2>
 
               {/* Overlapping Floating Center Card */}
@@ -1191,13 +1191,12 @@ function NoveraLandingPreview({
                     audiowide.className,
                   )}
                 >
-                  WAVE.
+                  NEXT.
                 </span>
 
                 <p className="max-w-[240px] pb-2 text-[10px] leading-[1.48] tracking-[-0.01em] text-white/65 @md:pb-3 @4xl:text-[11px]">
-                  Creation isn&apos;t just about making—it&apos;s about
-                  transforming possibilities. Join the evolution of AI-powered
-                  creativity.
+                  Craft isn&apos;t just about output—it&apos;s about expanding
+                  imagination. Enter the next chapter of AI-assisted creation.
                 </p>
 
                 <motion.div
@@ -1277,7 +1276,7 @@ function NoveraLandingPreview({
             <div className="grid grid-cols-1 gap-5 @lg:grid-cols-12 @lg:items-start @lg:gap-6">
               <div className="@lg:col-span-4">
                 <span className="text-[11px] tracking-[-0.01em] text-white/75 @md:text-[12px]">
-                  (Creations Launched)
+                  (Concepts Launched)
                 </span>
               </div>
 
@@ -1288,25 +1287,25 @@ function NoveraLandingPreview({
                     audiowide.className,
                   )}
                 >
-                  <NoveraCountUp target={45} suffix="K+" />
+                  <NoveraCountUp target={64} suffix="K+" />
                 </div>
               </div>
 
               <div className="@lg:col-span-4">
                 <p className="max-w-[235px] text-[10px] leading-[1.48] tracking-[-0.01em] text-white/65 @md:text-[10.5px]">
-                  Creativity amplified. Ideas redefined. Welcome to a new era of
-                  AI-generated possibilities.
+                  Imagination scaled. Concepts refined. Step into a fresh
+                  chapter of AI-assisted invention.
                 </p>
               </div>
             </div>
           </div>
 
-          {/* Row 2: (Iterations Explored) | 120M+ | Pill Tags */}
+          {/* Row 2: (Variations Explored) | 140M+ | Pill Tags */}
           <div className="border-t border-white/[0.14] py-8 @md:py-10">
             <div className="grid grid-cols-1 gap-5 @lg:grid-cols-12 @lg:items-start @lg:gap-6">
               <div className="@lg:col-span-4">
                 <span className="text-[11px] tracking-[-0.01em] text-white/75 @md:text-[12px]">
-                  (Iterations Explored)
+                  (Variations Explored)
                 </span>
               </div>
 
@@ -1317,7 +1316,7 @@ function NoveraLandingPreview({
                     audiowide.className,
                   )}
                 >
-                  <NoveraCountUp target={120} suffix="M+" delay={0.1} />
+                  <NoveraCountUp target={140} suffix="M+" delay={0.1} />
                 </div>
               </div>
 
@@ -1363,17 +1362,17 @@ function NoveraLandingPreview({
               className="flex flex-col items-start @lg:col-span-4"
             >
               <h3 className="text-[13.5px] font-medium tracking-[-0.02em] text-white/95 @md:text-[15px]">
-                Ready to Generate Your Next Big Idea
+                Ready to Assemble Your Next Bold Work
               </h3>
               <p className="mt-5 max-w-[235px] text-[10px] leading-[1.48] tracking-[-0.01em] text-white/65 @md:mt-6 @md:text-[10.5px]">
-                Join a growing community of creators redefining what&apos;s
-                possible with AI.
+                Meet a thriving collective of makers reshaping what&apos;s
+                achievable with AI.
               </p>
               <a
                 href="#novera-creations"
                 className="group mt-6 inline-flex items-center gap-4 rounded-full bg-[#F5F5F7] px-5 py-2.5 text-[11.5px] font-medium tracking-[-0.01em] text-[#131315] transition-all duration-200 hover:bg-white @md:mt-7 @4xl:px-6 @4xl:py-3 @4xl:text-[12.5px]"
               >
-                <span>Start Exploring</span>
+                <span>Begin Discovery</span>
                 <ArrowUpRight
                   className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   strokeWidth={1.9}
@@ -1424,7 +1423,7 @@ function NoveraLandingPreview({
           <div className="grid grid-cols-1 gap-8 pb-10 @lg:grid-cols-12 @lg:items-end @md:pb-12">
             <div className="@lg:col-span-7">
               <p className="mb-3 text-[13px] font-medium tracking-[-0.02em] text-white/95 @md:text-[15px]">
-                Crafted by Curiosity. Powered by AI.
+                Guided by Curiosity. Built with AI.
               </p>
               <div
                 aria-label="NOVERA"
@@ -1444,14 +1443,14 @@ function NoveraLandingPreview({
 
             <div className="flex flex-col gap-4 @lg:col-span-5 @lg:pl-12">
               <p className="max-w-[330px] text-[10px] leading-[1.48] tracking-[-0.01em] text-white/65 @md:text-[10.5px]">
-                Using prompts can spark creativity and innovation. Explore how
-                AI can help you create amazing projects and improve your
-                workflow.
+                Thoughtful direction can unlock clarity and momentum. Discover
+                how AI can help you build remarkable systems and sharpen your
+                craft.
               </p>
               <p className="max-w-[330px] text-[10px] leading-[1.48] tracking-[-0.01em] text-white/65 @md:text-[10.5px]">
-                Whether you&apos;re looking to streamline processes or create
-                something entirely new, the potential of AI is at your
-                fingertips, ready to help you realize your vision.
+                Whether you&apos;re aiming to accelerate workflows or invent
+                something completely original, the power of AI sits at your
+                fingertips, ready to help you shape your vision.
               </p>
             </div>
           </div>
@@ -1490,18 +1489,18 @@ function NoveraLandingPreview({
             <div className="flex flex-col justify-between gap-14 @lg:col-span-6 @md:gap-20">
               <div>
                 <h2 className="text-[1.4rem] leading-[1.04] font-bold tracking-[-0.03em] text-[#F5F5F7] uppercase @md:text-[1.75rem] @4xl:text-[2rem]">
-                  GENERATED FOR THE
+                  ENGINEERED FOR THE
                   <br />
-                  NEXT WAVE OF
+                  NEW ERA OF
                   <br />
-                  CREATORS
+                  BUILDERS
                 </h2>
                 <div className="mt-3 flex items-center gap-2.5 text-[9.5px] tracking-[-0.01em] text-white/55 @md:text-[10px]">
                   <a
                     href="#novera-footer"
                     className="transition-colors hover:text-white"
                   >
-                    Term And Condition
+                    Terms &amp; Conditions
                   </a>
                   <span aria-hidden="true" className="text-white/30">
                     |
@@ -1510,7 +1509,7 @@ function NoveraLandingPreview({
                     href="#novera-footer"
                     className="transition-colors hover:text-white"
                   >
-                    Privacy and Policy
+                    Privacy &amp; Policies
                   </a>
                 </div>
               </div>
@@ -1598,8 +1597,8 @@ function NoveraLandingPreview({
           {/* Bottom Copyright & Social Links Row */}
           <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.14] pt-5 text-[10px] tracking-[-0.01em]">
             <p className="text-white/55">
-              Blending imagination and intelligence. Together, we craft the
-              future.
+              Uniting human intuition and intelligence. Together, we build
+              tomorrow.
             </p>
             <div className="flex items-center gap-5 text-white/75">
               <a
@@ -1612,13 +1611,13 @@ function NoveraLandingPreview({
                 href="#novera-footer"
                 className="transition-colors hover:text-white"
               >
-                Facebook
+                Dribbble
               </a>
               <a
                 href="#novera-footer"
                 className="transition-colors hover:text-white"
               >
-                Twitter
+                LinkedIn
               </a>
             </div>
           </div>
