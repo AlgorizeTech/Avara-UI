@@ -6,7 +6,10 @@ import {
   animate,
   motion,
   useInView,
+  useMotionValue,
   useReducedMotion,
+  useSpring,
+  useTransform,
 } from "motion/react";
 import { ArrowUpRight, Plus, X } from "lucide-react";
 import {
@@ -489,6 +492,22 @@ function NoveraCopyrightMark({ className }: { className?: string }) {
   );
 }
 
+function findNoveraScrollParent(el: HTMLElement): HTMLElement | Window {
+  let current: HTMLElement | null = el.parentElement;
+  while (current) {
+    const style = window.getComputedStyle(current);
+    if (
+      style.overflowY === "auto" ||
+      style.overflowY === "scroll" ||
+      style.overflowY === "overlay"
+    ) {
+      return current;
+    }
+    current = current.parentElement;
+  }
+  return window;
+}
+
 function NoveraLandingPreview({
   theme,
   onToggleTheme,
@@ -509,6 +528,83 @@ function NoveraLandingPreview({
   const currentCreationTab =
     NOVERA_CREATIONS[activeCreationTab.rowIdx].tags[activeCreationTab.tagIdx];
   const currentCreationKey = `${NOVERA_CREATIONS[activeCreationTab.rowIdx].id}-${activeCreationTab.tagIdx}`;
+
+  const heroRef = useRef<HTMLElement>(null);
+  const heroCardRef = useRef<HTMLDivElement>(null);
+  const heroWordmarkRef = useRef<HTMLDivElement>(null);
+  const heroOutlineRef = useRef<HTMLDivElement>(null);
+  const heroScrollProgress = useMotionValue(0);
+  const smoothHeroScroll = useSpring(heroScrollProgress, {
+    stiffness: 150,
+    damping: 26,
+    mass: 0.45,
+  });
+  const heroCardScrollY = useTransform(smoothHeroScroll, [0, 1], [0, -105]);
+  const midLetterOpacity = useTransform(smoothHeroScroll, [0.15, 0.85], [1, 0.13]);
+  const outlineOpacity = useTransform(smoothHeroScroll, [0, 0.72], [1, 0]);
+
+  useEffect(() => {
+    if (prefersReducedMotion) {
+      heroScrollProgress.set(1);
+      return;
+    }
+
+    const heroEl = heroRef.current;
+    if (!heroEl) return;
+
+    const scrollParent = findNoveraScrollParent(heroEl);
+    let rafId = 0;
+
+    const updateClip = () => {
+      const wEl = heroWordmarkRef.current;
+      const cEl = heroCardRef.current;
+      const oEl = heroOutlineRef.current;
+      if (!wEl || !cEl || !oEl) return;
+
+      const wRect = wEl.getBoundingClientRect();
+      const cRect = cEl.getBoundingClientRect();
+      if (wRect.width === 0 || wRect.height === 0) return;
+
+      const top = Math.max(0, cRect.top - wRect.top);
+      const left = Math.max(0, cRect.left - wRect.left);
+      const right = Math.max(0, wRect.right - cRect.right);
+      const bottom = Math.max(0, wRect.bottom - cRect.bottom);
+      oEl.style.clipPath = `inset(${top}px ${right}px ${bottom}px ${left}px round 22px)`;
+    };
+
+    const updateScroll = () => {
+      rafId = 0;
+      const scrollTop =
+        scrollParent instanceof Window ? window.scrollY : scrollParent.scrollTop;
+      const clamped = Math.min(1, Math.max(0, scrollTop / 240));
+      heroScrollProgress.set(clamped);
+      updateClip();
+    };
+
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateScroll);
+      }
+    };
+
+    updateScroll();
+    const unsubSpring = smoothHeroScroll.on("change", updateClip);
+    scrollParent.addEventListener("scroll", onScroll, { passive: true });
+    if (scrollParent !== window) {
+      window.addEventListener("scroll", onScroll, { passive: true });
+    }
+    window.addEventListener("resize", onScroll, { passive: true });
+
+    return () => {
+      unsubSpring();
+      scrollParent.removeEventListener("scroll", onScroll);
+      if (scrollParent !== window) {
+        window.removeEventListener("scroll", onScroll);
+      }
+      window.removeEventListener("resize", onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, [prefersReducedMotion, heroScrollProgress, smoothHeroScroll]);
 
   void theme;
   void onToggleTheme;
@@ -596,6 +692,7 @@ function NoveraLandingPreview({
 
       {/* Hero Section */}
       <section
+        ref={heroRef}
         id="novera-hero"
         className="relative z-10 px-4 pt-6 pb-10 @md:px-8 @md:pt-8 @md:pb-14 @4xl:px-10 @4xl:pt-10 @4xl:pb-16"
       >
@@ -660,30 +757,36 @@ function NoveraLandingPreview({
             <div className="flex flex-col items-start @lg:col-span-5 @lg:items-start @lg:pl-2">
               <NoveraPillCluster animateOnMount size="hero" />
 
-              {/* Center Portrait Card (overlaps down onto giant NOVERA wordmark) */}
+              {/* Center Portrait Card (overlaps down onto giant NOVERA wordmark, rises on scroll) */}
               <motion.div
-                initial={
-                  prefersReducedMotion
-                    ? false
-                    : { opacity: 0, y: 24, scale: 0.96 }
-                }
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                transition={{
-                  duration: 0.7,
-                  delay: 0.14,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                className="relative z-20 mt-6 aspect-[1.04/1] w-full max-w-[330px] overflow-hidden rounded-[22px] bg-[#1e1e22] shadow-[0_24px_60px_rgba(0,0,0,0.45)] @md:mt-7 @4xl:max-w-[365px] @lg:-mb-20 @4xl:-mb-24"
+                ref={heroCardRef}
+                style={prefersReducedMotion ? undefined : { y: heroCardScrollY }}
+                className="relative z-20 mt-6 w-full max-w-[330px] will-change-transform @md:mt-7 @4xl:max-w-[365px] @lg:-mb-28 @4xl:-mb-36"
               >
-                <img
-                  src={NOVERA_IMAGES.heroPortrait}
-                  alt="Editorial motion portrait wearing tinted glasses"
-                  className="h-full w-full object-cover contrast-110 saturate-90"
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#131315]/40 via-transparent to-orange-500/10"
-                />
+                <motion.div
+                  initial={
+                    prefersReducedMotion
+                      ? false
+                      : { opacity: 0, y: 24, scale: 0.96 }
+                  }
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{
+                    duration: 0.7,
+                    delay: 0.14,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="relative aspect-[1.04/1] w-full overflow-hidden rounded-[22px] bg-[#1e1e22] shadow-[0_24px_60px_rgba(0,0,0,0.45)]"
+                >
+                  <img
+                    src={NOVERA_IMAGES.heroPortrait}
+                    alt="Editorial motion portrait wearing tinted glasses"
+                    className="h-full w-full object-cover contrast-110 saturate-90"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#131315]/40 via-transparent to-orange-500/10"
+                  />
+                </motion.div>
               </motion.div>
             </div>
 
@@ -697,33 +800,83 @@ function NoveraLandingPreview({
             />
           </div>
 
-          {/* Giant Display Wordmark (N bright, OVE muted behind portrait, RA bright) */}
-          <div
-            aria-label="NOVERA"
-            className="relative z-10 mt-6 w-full overflow-hidden select-none @lg:mt-2"
-          >
-            <motion.h1
-              initial={
-                prefersReducedMotion ? false : { y: "105%", opacity: 0.35 }
-              }
-              animate={{ y: "0%", opacity: 1 }}
-              transition={{
-                duration: 1.0,
-                delay: 0.18,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className={cn(
-                "flex w-full items-center justify-between text-center text-[clamp(3.3rem,17.2cqi,15.5rem)] leading-[0.84] font-normal tracking-[0.01em] uppercase",
-                audiowide.className,
-              )}
-            >
-              <span className="text-[#F5F5F7]">N</span>
-              <span className="text-white/[0.13]">O</span>
-              <span className="text-white/[0.13]">V</span>
-              <span className="text-white/[0.13]">E</span>
-              <span className="text-[#F5F5F7]">R</span>
-              <span className="text-[#F5F5F7]">A</span>
-            </motion.h1>
+          {/* Giant Display Wordmark (solid white at rest, outlined where overlapped, muted OVE on scroll) */}
+          <div ref={heroWordmarkRef} className="relative mt-6 w-full select-none @lg:mt-2">
+            {/* Base Solid / Muted Layer (behind portrait card) */}
+            <div aria-label="NOVERA" className="relative z-10 w-full overflow-hidden">
+              <motion.h1
+                initial={
+                  prefersReducedMotion ? false : { y: "105%", opacity: 0.35 }
+                }
+                animate={{ y: "0%", opacity: 1 }}
+                transition={{
+                  duration: 1.0,
+                  delay: 0.18,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className={cn(
+                  "flex w-full items-center justify-between text-center text-[clamp(3.3rem,17.2cqi,15.5rem)] leading-[0.84] font-normal tracking-[0.01em] uppercase",
+                  audiowide.className,
+                )}
+              >
+                <span className="text-[#F5F5F7]">N</span>
+                <motion.span
+                  style={prefersReducedMotion ? undefined : { opacity: midLetterOpacity }}
+                  className="text-[#F5F5F7]"
+                >
+                  O
+                </motion.span>
+                <motion.span
+                  style={prefersReducedMotion ? undefined : { opacity: midLetterOpacity }}
+                  className="text-[#F5F5F7]"
+                >
+                  V
+                </motion.span>
+                <motion.span
+                  style={prefersReducedMotion ? undefined : { opacity: midLetterOpacity }}
+                  className="text-[#F5F5F7]"
+                >
+                  E
+                </motion.span>
+                <span className="text-[#F5F5F7]">R</span>
+                <span className="text-[#F5F5F7]">A</span>
+              </motion.h1>
+            </div>
+
+            {/* Outlined Overlay Layer (clipped strictly to portrait card bounds) */}
+            {!prefersReducedMotion && (
+              <motion.div
+                ref={heroOutlineRef}
+                aria-hidden="true"
+                style={{ opacity: outlineOpacity }}
+                className="pointer-events-none absolute inset-0 z-30 hidden overflow-hidden @lg:block"
+              >
+                <motion.div
+                  initial={{ y: "105%" }}
+                  animate={{ y: "0%" }}
+                  transition={{
+                    duration: 1.0,
+                    delay: 0.18,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  style={{
+                    WebkitTextStroke: "1.5px rgba(245, 245, 247, 0.92)",
+                    color: "transparent",
+                  }}
+                  className={cn(
+                    "flex w-full items-center justify-between text-center text-[clamp(3.3rem,17.2cqi,15.5rem)] leading-[0.84] font-normal tracking-[0.01em] uppercase",
+                    audiowide.className,
+                  )}
+                >
+                  <span>N</span>
+                  <span>O</span>
+                  <span>V</span>
+                  <span>E</span>
+                  <span>R</span>
+                  <span>A</span>
+                </motion.div>
+              </motion.div>
+            )}
           </div>
 
           {/* Bottom Row: Avatar + Quote | Vibrant Tulip Tile | Start Exploring CTA */}
