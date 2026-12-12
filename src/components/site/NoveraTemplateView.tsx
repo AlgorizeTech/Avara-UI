@@ -290,6 +290,96 @@ const NOVERA_BOTTOM_PILLS = [
   { label: "Digital Material", active: true },
 ];
 
+function NoveraPillCluster({
+  singleRow = false,
+  animateOnMount = false,
+  size = "sm",
+  className,
+}: {
+  singleRow?: boolean;
+  animateOnMount?: boolean;
+  size?: "sm" | "hero";
+  className?: string;
+}) {
+  const prefersReducedMotion = Boolean(useReducedMotion());
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true, amount: 0.3 });
+  const isRevealed = prefersReducedMotion || animateOnMount || inView;
+
+  const rows = singleRow
+    ? [NOVERA_TOP_PILLS]
+    : [NOVERA_TOP_PILLS, NOVERA_BOTTOM_PILLS];
+
+  return (
+    <div ref={ref} className={cn("flex flex-col gap-2", className)}>
+      {rows.map((row, rowIdx) => (
+        <div key={rowIdx} className="flex flex-wrap items-center gap-1.5">
+          {row.map((pill, pillIdx) => {
+            const delay = (rowIdx * 3 + pillIdx) * 0.1;
+            return (
+              <span
+                key={pill.label}
+                className={cn(
+                  "relative inline-flex items-center justify-center overflow-hidden rounded-full px-3 py-1 tracking-[-0.01em]",
+                  size === "hero"
+                    ? "text-[10px] @4xl:text-[11px]"
+                    : "text-[9.5px] @4xl:text-[10.5px]",
+                )}
+              >
+                <motion.span
+                  aria-hidden="true"
+                  initial={
+                    prefersReducedMotion ? false : { scaleX: 0.2, opacity: 0 }
+                  }
+                  animate={
+                    isRevealed
+                      ? { scaleX: 1, opacity: 1 }
+                      : { scaleX: 0.2, opacity: 0 }
+                  }
+                  transition={{
+                    duration: 1.05,
+                    delay,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className={cn(
+                    "pointer-events-none absolute inset-0 origin-center rounded-full",
+                    pill.active
+                      ? "bg-[#F5F5F7]"
+                      : "border border-white/25 bg-white/[0.03]",
+                  )}
+                />
+                <motion.span
+                  initial={
+                    prefersReducedMotion ? false : { scale: 1.42, opacity: 0 }
+                  }
+                  animate={
+                    isRevealed
+                      ? { scale: 1, opacity: 1 }
+                      : { scale: 1.42, opacity: 0 }
+                  }
+                  transition={{
+                    duration: 1.05,
+                    delay: delay + 0.08,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className={cn(
+                    "relative z-10 inline-block origin-center",
+                    pill.active
+                      ? "font-medium text-[#131315]"
+                      : "font-normal text-white/85",
+                  )}
+                >
+                  {pill.label}
+                </motion.span>
+              </span>
+            );
+          })}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 const NOVERA_WORD_STACK = [
   "Explore",
   "Simulate",
@@ -488,44 +578,7 @@ function NoveraLandingPreview({
 
             {/* Center Column: Pill Clusters + Overlapping Portrait Card */}
             <div className="flex flex-col items-start @lg:col-span-5 @lg:items-start @lg:pl-2">
-              <motion.div
-                initial={
-                  prefersReducedMotion ? false : { opacity: 0, y: 12 }
-                }
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: 0.5,
-                  delay: 0.08,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                className="flex flex-col gap-2"
-              >
-                <div className="flex flex-wrap items-center gap-1.5">
-                  {NOVERA_TOP_PILLS.map((pill) => (
-                    <span
-                      key={pill.label}
-                      className="rounded-full border border-white/25 bg-white/[0.03] px-3 py-1 text-[10px] font-normal tracking-[-0.01em] text-white/85 @4xl:text-[11px]"
-                    >
-                      {pill.label}
-                    </span>
-                  ))}
-                </div>
-                <div className="flex flex-wrap items-center gap-1.5">
-                  {NOVERA_BOTTOM_PILLS.map((pill) => (
-                    <span
-                      key={pill.label}
-                      className={cn(
-                        "rounded-full px-3 py-1 text-[10px] tracking-[-0.01em] @4xl:text-[11px]",
-                        pill.active
-                          ? "bg-[#F5F5F7] font-medium text-[#131315]"
-                          : "border border-white/25 bg-white/[0.03] font-normal text-white/85",
-                      )}
-                    >
-                      {pill.label}
-                    </span>
-                  ))}
-                </div>
-              </motion.div>
+              <NoveraPillCluster animateOnMount size="hero" />
 
               {/* Center Portrait Card (overlaps down onto giant NOVERA wordmark) */}
               <motion.div
@@ -876,33 +929,7 @@ function NoveraLandingPreview({
               }}
               className="flex flex-col justify-between gap-6 py-1 @lg:aspect-[1/0.92]"
             >
-              <div className="flex flex-col gap-2">
-                <div className="flex flex-wrap items-center gap-1.5">
-                  {NOVERA_TOP_PILLS.map((pill) => (
-                    <span
-                      key={pill.label}
-                      className="rounded-full border border-white/25 bg-white/[0.03] px-3 py-1 text-[9.5px] font-normal tracking-[-0.01em] text-white/85 @4xl:text-[10.5px]"
-                    >
-                      {pill.label}
-                    </span>
-                  ))}
-                </div>
-                <div className="flex flex-wrap items-center gap-1.5">
-                  {NOVERA_BOTTOM_PILLS.map((pill) => (
-                    <span
-                      key={pill.label}
-                      className={cn(
-                        "rounded-full px-3 py-1 text-[9.5px] tracking-[-0.01em] @4xl:text-[10.5px]",
-                        pill.active
-                          ? "bg-[#F5F5F7] font-medium text-[#131315]"
-                          : "border border-white/25 bg-white/[0.03] font-normal text-white/85",
-                      )}
-                    >
-                      {pill.label}
-                    </span>
-                  ))}
-                </div>
-              </div>
+              <NoveraPillCluster />
 
               <div className="grid grid-cols-3 gap-2.5 @md:gap-3">
                 {NOVERA_BENTO_FACES.map((face) => (
@@ -1104,30 +1131,7 @@ function NoveraLandingPreview({
                 />
               </motion.div>
 
-              <motion.div
-                initial={
-                  prefersReducedMotion ? false : { opacity: 0, y: 10 }
-                }
-                whileInView={
-                  prefersReducedMotion ? undefined : { opacity: 1, y: 0 }
-                }
-                viewport={{ once: true, amount: 0.25 }}
-                transition={{
-                  duration: 0.5,
-                  delay: 0.08,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                className="flex flex-wrap items-center gap-1.5 @md:pr-[16%]"
-              >
-                {NOVERA_TOP_PILLS.map((pill) => (
-                  <span
-                    key={pill.label}
-                    className="rounded-full border border-white/25 bg-white/[0.03] px-3.5 py-1 text-[9.5px] font-normal tracking-[-0.01em] text-white/85 @4xl:text-[10.5px]"
-                  >
-                    {pill.label}
-                  </span>
-                ))}
-              </motion.div>
+              <NoveraPillCluster singleRow className="@md:pr-[16%]" />
             </div>
 
             {/* Giant 4-Line Manifesto Typography with Overlapping Object Card */}
@@ -1320,32 +1324,8 @@ function NoveraLandingPreview({
                 </div>
               </div>
 
-              <div className="flex flex-col gap-2 @lg:col-span-4">
-                <div className="flex flex-wrap items-center gap-1.5">
-                  {NOVERA_TOP_PILLS.map((pill) => (
-                    <span
-                      key={pill.label}
-                      className="rounded-full border border-white/25 bg-white/[0.03] px-3 py-1 text-[9.5px] font-normal tracking-[-0.01em] text-white/85 @4xl:text-[10.5px]"
-                    >
-                      {pill.label}
-                    </span>
-                  ))}
-                </div>
-                <div className="flex flex-wrap items-center gap-1.5">
-                  {NOVERA_BOTTOM_PILLS.map((pill) => (
-                    <span
-                      key={pill.label}
-                      className={cn(
-                        "rounded-full px-3 py-1 text-[9.5px] tracking-[-0.01em] @4xl:text-[10.5px]",
-                        pill.active
-                          ? "bg-[#F5F5F7] font-medium text-[#131315]"
-                          : "border border-white/25 bg-white/[0.03] font-normal text-white/85",
-                      )}
-                    >
-                      {pill.label}
-                    </span>
-                  ))}
-                </div>
+              <div className="@lg:col-span-4">
+                <NoveraPillCluster />
               </div>
             </div>
           </div>
@@ -1514,33 +1494,7 @@ function NoveraLandingPreview({
                 </div>
               </div>
 
-              <div className="flex flex-col gap-2">
-                <div className="flex flex-wrap items-center gap-1.5">
-                  {NOVERA_TOP_PILLS.map((pill) => (
-                    <span
-                      key={pill.label}
-                      className="rounded-full border border-white/25 bg-white/[0.03] px-3 py-1 text-[9.5px] font-normal tracking-[-0.01em] text-white/85 @4xl:text-[10.5px]"
-                    >
-                      {pill.label}
-                    </span>
-                  ))}
-                </div>
-                <div className="flex flex-wrap items-center gap-1.5">
-                  {NOVERA_BOTTOM_PILLS.map((pill) => (
-                    <span
-                      key={pill.label}
-                      className={cn(
-                        "rounded-full px-3 py-1 text-[9.5px] tracking-[-0.01em] @4xl:text-[10.5px]",
-                        pill.active
-                          ? "bg-[#F5F5F7] font-medium text-[#131315]"
-                          : "border border-white/25 bg-white/[0.03] font-normal text-white/85",
-                      )}
-                    >
-                      {pill.label}
-                    </span>
-                  ))}
-                </div>
-              </div>
+              <NoveraPillCluster />
             </div>
 
             {/* Right Column: Social Icon Circles + Vertical Keyword Stack */}
