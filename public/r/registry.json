@@ -558,9 +558,14 @@
           "path": "src/components/custom/blocks/animated-typography-theme.ts",
           "type": "registry:component",
           "target": "components/custom/blocks/animated-typography-theme.ts"
+        },
+        {
+          "path": "src/components/custom/blocks/motion-curves.ts",
+          "type": "registry:component",
+          "target": "components/custom/blocks/motion-curves.ts"
         }
       ],
-      "docs": "Named exports: AnimatedTypographyBlock, getThemeStyles (from animated-typography-theme.ts, which installs alongside). `as` picks the tag (h1-h6, p, span, blockquote) so semantics stay correct whatever the effect. The rotating variants (letter-bounce, typewriter, word-flip, blur-swap) cycle `words` between `titlePrefix` and `titleSuffix`, one every `interval` ms (or `index`, when something else keeps time); `text` stays what screen readers announce. `prefixPosition` is fixed (the text before the words holds still) or fluid (it re-centres as the word changes). `bare` hands the type to `className` for composing into a section heading, and `play={false}` holds a reveal until it is wanted. No runtime dependencies — CSS and timers only. For per-character motion, use `text-animation`."
+      "docs": "Named exports: AnimatedTypographyBlock, getThemeStyles (from animated-typography-theme.ts, which installs alongside). `as` picks the tag (h1-h6, p, span, blockquote) so semantics stay correct whatever the effect. The rotating variants (letter-bounce, typewriter, word-flip, blur-swap) cycle `words` between `titlePrefix` and `titleSuffix`, one every `interval` ms (or `index`, when something else keeps time); `text` stays what screen readers announce. `prefixPosition` is fixed (the text before the words holds still) or fluid (it re-centres as the word changes). `bare` hands the type to `className` for composing into a section heading, and `play={false}` holds a reveal until it is wanted. No runtime dependencies — CSS and timers only. `char-rise`, `wave` and `spin-in` animate per letter, `blur-in-up` per word (`renderWord(word, index)` swaps what a word renders as)."
     },
     {
       "name": "api-playground",
@@ -1652,13 +1657,13 @@
         "lucide-react"
       ],
       "registryDependencies": [
+        "https://avaraui.com/r/animated-typography.json",
         "https://avaraui.com/r/avatar-stack.json",
         "https://avaraui.com/r/copy-button.json",
         "https://avaraui.com/r/icons.json",
         "https://avaraui.com/r/image-wall.json",
         "https://avaraui.com/r/star-rating.json",
         "https://avaraui.com/r/tech-stack.json",
-        "https://avaraui.com/r/text-animation.json",
         "utils"
       ],
       "files": [
@@ -1668,7 +1673,7 @@
           "target": "components/custom/blocks/ComponentWallBlock.tsx"
         }
       ],
-      "docs": "Named export: ComponentWall (plus the ComponentWallItem type). Composed from the image-wall, text-animation, copy-button, avatar-stack and star-rating items, which install alongside it, and takes a tech-stack in its `stack` slot. Pass `badge` ({ label, href? }), `heading` (a string, revealed word by word; write `{word}` where `headingWords` take turns every `wordInterval` ms, and name one word in `accent` for the primary colour), `description` (a string or inline JSX — it renders inside a <p>), `install` ({ command } — write `{item}` where the focused card's `slug` goes, e.g. `npx shadcn@latest add @avara-ui/{item}`), `primaryAction`/`secondaryAction` ({ label, href, icon? }), `trust` ({ text, avatars?, rating? }), `items` ({ title, image, slug? }[] — every screenshot sits in the same 493:332 frame; slug defaults to the title in kebab-case) and `stack` (a node — a <TechStack> of <TechStackGroup>s of <TechStackTool name icon />: the tools over the lower wall on desktop and under the band on phones; in the centred layout it closes the copy column, where the compact variant fits). `columns`, `interval` (ms the camera rests; 0 holds still), `order` (serial | shuffle), `zoom`, `intro` (ms the camera drifts with nothing in focus while the copy arrives; default 1800) and `onFocus` pass straight to the wall; `layout` is split (copy left, wall right), center (copy between two walls — the left camera resting high, the right low, taking turns, the second wall dealing the same items from halfway through; the tools sit under the copy; zoom defaults to 0.9; below lg a single band of every card sits between the copy and the tools), or center-background (`persistentBackground`); `showMobileWall` (boolean, default true: set to false to completely hide wall animations on small screens <lg across all layouts); `linkComponent` takes next/link. The headline uses your theme's font-serif, the command font-mono; colours are theme tokens."
+      "docs": "Named export: ComponentWall (plus the ComponentWallItem type). Composed from the image-wall, animated-typography, copy-button, avatar-stack and star-rating items, which install alongside it, and takes a tech-stack in its `stack` slot. Pass `badge` ({ label, href? }), `heading` (a string, revealed word by word; write `{word}` where `headingWords` take turns every `wordInterval` ms, and name one word in `accent` for the primary colour), `description` (a string or inline JSX — it renders inside a <p>), `install` ({ command } — write `{item}` where the focused card's `slug` goes, e.g. `npx shadcn@latest add @avara-ui/{item}`), `primaryAction`/`secondaryAction` ({ label, href, icon? }), `trust` ({ text, avatars?, rating? }), `items` ({ title, image, slug? }[] — every screenshot sits in the same 493:332 frame; slug defaults to the title in kebab-case) and `stack` (a node — a <TechStack> of <TechStackGroup>s of <TechStackTool name icon />: the tools over the lower wall on desktop and under the band on phones; in the centred layout it closes the copy column, where the compact variant fits). `columns`, `interval` (ms the camera rests; 0 holds still), `order` (serial | shuffle), `zoom`, `intro` (ms the camera drifts with nothing in focus while the copy arrives; default 1800) and `onFocus` pass straight to the wall; `layout` is split (copy left, wall right), center (copy between two walls — the left camera resting high, the right low, taking turns, the second wall dealing the same items from halfway through; the tools sit under the copy; zoom defaults to 0.9; below lg a single band of every card sits between the copy and the tools), or center-background (`persistentBackground`); `showMobileWall` (boolean, default true: set to false to completely hide wall animations on small screens <lg across all layouts); `linkComponent` takes next/link. The headline uses your theme's font-serif, the command font-mono; colours are theme tokens."
     },
     {
       "name": "confidential-folder",
@@ -2040,42 +2045,6 @@
       "docs": "Named export: DataGrid (generic over the row shape). `columns` take { field, header, width?, type?, options?, currency?, readOnly?, sortable? }; `type` is text | person | number | currency | date | status, and a status column's `options` ({ value, label?, tone? }) also build the filter tabs. Pass `data` and `onChange`; edits are saved on Enter, Tab or click-away. Arrow keys move, Enter/F2 or typing edits, Escape cancels, Delete clears, Cmd/Ctrl+C copies and paste fills the cell. Keep `data` a stable reference. Needs `@/lib/animate` and `ui-animated-icons`, which install alongside. No animation library."
     },
     {
-      "name": "data-maps",
-      "type": "registry:component",
-      "title": "Data Maps",
-      "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 2 data maps variants: https://avaraui.com/view/data-maps. This item holds 2 of them as looks of one component (fill, dots). Skip the question if the user already named one. A choropleth world map colouring countries by metric, with fill and dot variants. Use it for geographic analytics and regional breakdowns.",
-      "categories": [
-        "maps",
-        "data-display"
-      ],
-      "dependencies": [
-        "geojson",
-        "leaflet",
-        "react-leaflet"
-      ],
-      "devDependencies": [
-        "@types/leaflet"
-      ],
-      "registryDependencies": [
-        "https://avaraui.com/r/ui-animated-icons.json",
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "src/components/custom/blocks/DataMapsBlock.tsx",
-          "type": "registry:component",
-          "target": "components/custom/blocks/DataMapsBlock.tsx"
-        },
-        {
-          "path": "src/lib/animate.ts",
-          "type": "registry:component",
-          "target": "lib/animate.ts"
-        }
-      ],
-      "docs": "Named exports: DataMaps, DataPoint. `dataPoints` take { id, name, active, new, color?, flag? } keyed by country id; `variant` is fill | dots, with `center` and `zoom` for the initial view. **Import Leaflet's CSS yourself** and supply your own GeoJSON. Uses next/image, so it needs edits outside Next.js."
-    },
-    {
       "name": "date-picker",
       "type": "registry:component",
       "title": "Date Picker",
@@ -2269,9 +2238,9 @@
       ],
       "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/tabs.json",
         "https://avaraui.com/r/ui-animated-icons.json",
-        "utils",
-        "https://avaraui.com/r/vertical-tabs.json"
+        "utils"
       ],
       "files": [
         {
@@ -2285,7 +2254,7 @@
           "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named exports: Dialog, DialogTrigger, DialogClose, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogBody, DialogFooter. One look, no variants. `size` on DialogContent is sm | md | lg; `closeButton={false}` drops the corner X. DialogHeader takes `icon` and `tone` (default | danger | success). DialogTrigger and DialogClose take `variant`: primary | soft | danger | plain (plain adds no styling). Uncontrolled by default; pass `open` with `onOpenChange` to control it, which also fires on Escape and a veil click, so refuse a dismissal there while async work runs. `swapKey` on DialogBody and DialogFooter blurs their content in again when it changes. Mark the field to focus first with `data-autofocus`. Dialogs nest: render one inside another's content and Escape reaches only the topmost. For tabs inside a dialog, compose VerticalTabs variant=\"pill\" in DialogBody. For a side panel use `drawer`; for a layer you drive entirely yourself, use `modal`."
+      "docs": "Named exports: Dialog, DialogTrigger, DialogClose, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogBody, DialogFooter. One look, no variants. `size` on DialogContent is sm | md | lg; `closeButton={false}` drops the corner X. DialogHeader takes `icon` and `tone` (default | danger | success). DialogTrigger and DialogClose take `variant`: primary | soft | danger | plain (plain adds no styling). Uncontrolled by default; pass `open` with `onOpenChange` to control it, which also fires on Escape and a veil click, so refuse a dismissal there while async work runs. `swapKey` on DialogBody and DialogFooter blurs their content in again when it changes. Mark the field to focus first with `data-autofocus`. Dialogs nest: render one inside another's content and Escape reaches only the topmost. For tabs inside a dialog, compose Tabs variant=\"pill\" in DialogBody. For a side panel use `drawer`; for a layer you drive entirely yourself, use `modal`."
     },
     {
       "name": "dispatch-map",
@@ -2653,10 +2622,10 @@
         "lucide-react"
       ],
       "registryDependencies": [
+        "https://avaraui.com/r/animated-typography.json",
         "https://avaraui.com/r/avatar-stack.json",
         "https://avaraui.com/r/circular-text.json",
         "https://avaraui.com/r/dialog.json",
-        "https://avaraui.com/r/text-animation.json",
         "https://avaraui.com/r/tilted-card.json",
         "utils"
       ],
@@ -2672,7 +2641,7 @@
           "target": "lib/accent.ts"
         }
       ],
-      "docs": "Named export: FashionHero (plus FashionHero.Look). Composed from the circular-text, avatar-stack, text-animation, tilted-card and dialog items, which install alongside it. Pass `heading`, up to seven `looks` ({ src, alt, tone, blend?, position? }), `video` ({ badge, url }), `avatars` + `avatarsHref`, `cta`, `quote`, `teaser` and `linkComponent`; `accent` sets --primary, `reveal` is in-view or immediate."
+      "docs": "Named export: FashionHero (plus FashionHero.Look). Composed from the circular-text, avatar-stack, animated-typography, tilted-card and dialog items, which install alongside it. Pass `heading`, up to seven `looks` ({ src, alt, tone, blend?, position? }), `video` ({ badge, url }), `avatars` + `avatarsHref`, `cta`, `quote`, `teaser` and `linkComponent`; `accent` sets --primary, `reveal` is in-view or immediate."
     },
     {
       "name": "flavour-carousel",
@@ -3776,6 +3745,30 @@
       "docs": "Named export: LiquidFillButton (plus the LiquidFillButtonProps and LiquidFillStatus types). Pass `action` (return a promise to hold the loading state), `tone` (success | destructive), `loadingText`, `doneText`, `onDone` and `resetAfter`. Colours are theme tokens plus emerald and a darkened --destructive for the liquid. The liquid and the drawn check come from the ui/liquid-fill item, which installs alongside it."
     },
     {
+      "name": "liquid-tabs",
+      "type": "registry:component",
+      "title": "Liquid Tabs",
+      "author": "AlgorizeTech",
+      "description": "Liquid variant of Tabs: the active tab is a rounded bump that merges into the panel and stretches like liquid as it travels, with content that slides in from the direction of travel. Use it for settings, profiles and any panel that should feel hand-made.",
+      "categories": [
+        "navigation",
+        "layout"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/tabs.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/LiquidTabs.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/LiquidTabs.tsx"
+        }
+      ],
+      "docs": "Named export: LiquidTabs. `tabs` reuse the Tabs `TabItem` shape ({ id, label, icon?, badge?, disabled?, content }). `variant` is folder (labelled rail, default) | orb (centred round icon tabs; `label` becomes the aria-label). `stretch` (0 to 1, default 0.6) sets how loosely the trailing edge follows the leading one. Uncontrolled by default (`defaultActiveId`); pass `activeId` with `onActiveChange` to control it. The panel height tweens to its content. Full tablist semantics: arrow keys, Home/End, disabled tabs skipped. No animation library: the two edges are springs run on requestAnimationFrame, and prefers-reduced-motion jumps the bump."
+    },
+    {
       "name": "live-pulse-pill",
       "type": "registry:component",
       "title": "Live Pulse Pill",
@@ -4176,7 +4169,7 @@
           "target": "components/custom/blocks/MobileMockupBlock.tsx"
         }
       ],
-      "docs": "Named exports: Iphone18ProMaxMockup, Iphone17ProMaxMockup, Iphone16ProMockup, Iphone14ProMaxMockup, Iphone12ProMaxMockup, Iphone5Mockup, SamsungS26UltraMockup, SamsungS24UltraMockup, GooglePixel8Mockup, GooglePixel10Mockup, IpadProMockup, AndroidTabletMockup. Each takes `src`, `videoSrc`, or arbitrary children rendered inside the screen. Pure CSS — no images to ship. For ready-made screen content, see ui-mockup-screens."
+      "docs": "Named exports: Iphone18ProMaxMockup, Iphone17ProMaxMockup, Iphone16ProMockup, Iphone14ProMaxMockup, Iphone12ProMaxMockup, Iphone5Mockup, SamsungS26UltraMockup, SamsungS24UltraMockup, GooglePixel8Mockup, GooglePixel10Mockup, IpadProMockup, AndroidTabletMockup. Each takes `src`, `videoSrc`, or arbitrary children rendered inside the screen. Also exports MockupFit, which wraps one frame and scales it down to its container's width (never up) so a tablet fits a phone screen. Pure CSS — no images to ship. For ready-made screen content, see ui-mockup-screens."
     },
     {
       "name": "modal",
@@ -5497,7 +5490,7 @@
       "type": "registry:component",
       "title": "Skeleton",
       "author": "AlgorizeTech",
-      "description": "A loading placeholder with a pulse or shimmer sweep. Use it to hold layout space while content is still being fetched.",
+      "description": "Soft, content-shaped loading placeholders with a calm blurred sweep, plus a swap that blurs the real content in. Use it to hold layout while cards, rows, tables and charts load.",
       "categories": [
         "feedback"
       ],
@@ -5512,22 +5505,22 @@
           "target": "components/custom/blocks/SkeletonBlock.tsx"
         }
       ],
-      "docs": "Shimmer keyframes ship inline in a scoped <style> block — no global CSS or Tailwind config changes required."
+      "docs": "Named exports: Skeleton, SkeletonText, SkeletonGroup, SkeletonSwap (SkeletonBlock is deprecated). Size each Skeleton with className. SkeletonGroup sets `animation` (shimmer | pulse | none) and a screen-reader `label`. SkeletonSwap takes `loading`, `skeleton` and children, and blurs between them; children marked data-arrive arrive one by one. Motion runs on the Web Animations API, so no global CSS is needed."
     },
     {
       "name": "social-links",
       "type": "registry:component",
       "title": "Social Links",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 4 social links variants: https://avaraui.com/view/social-links. This item holds 4 of them as looks of one component (row, outline, expand-replace, expand-reveal). Skip the question if the user already named one. A row of brand marks that link out — X, GitHub, LinkedIn, YouTube, Instagram, Facebook, Discord, Dribbble, email. Use it in footers, profile cards and author bylines.",
+      "description": "Ask the user to pick one of 7 social links variants: https://avaraui.com/view/social-links. This item holds 7 of them as looks of one component (menu, brand, icons, list, bubble, fan, dialog). Skip the question if the user already named one. Brand-colour social links — X, GitHub, LinkedIn, YouTube, Instagram, Facebook, Discord, Dribbble, WhatsApp, Telegram, Gmail, email — as an icon row, a connect list, and share buttons that open as a menu, bubble, fan or dialog. Use it in footers, profiles and any post, photo, document or video that can be shared.",
       "categories": [
         "navigation",
         "marketing"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/dialog.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
@@ -5535,9 +5528,14 @@
           "path": "src/components/custom/blocks/SocialLinksBlock.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/SocialLinksBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named export: SocialLinks (plus the SocialLink and SocialNetwork types). `links` is { network, href, label? }[]; `variant` is tile | outline | ghost, `size` is sm | md | lg. Links open in a new tab unless `external` is false; mailto links never do. Brand marks are inline SVG, so no icon package is needed."
+      "docs": "Named exports: SocialLinks, SocialLinkList, SocialSharePopover, SocialShareFan, SocialCopyField (plus the SocialLink and SocialNetwork types). `links` is { network, href, label?, handle? }[]; `tone` is brand (default, each mark in its colour) | mono. SocialLinks: `variant` is pill | tile | ghost | solid, `size` is sm | md | lg, `labels` names each icon. SocialLinkList: rows with `handle`. SocialSharePopover: `layout` list | row, `align`, `note`, and an optional render-function trigger. SocialShareFan: `fanDirection`, `radius`. SocialCopyField: `url`. Links open in a new tab unless `external` is false; mailto links never do. Brand marks are inline SVG, so no icon package is needed."
     },
     {
       "name": "solar-snapshot-hero",
@@ -5604,7 +5602,7 @@
       "type": "registry:component",
       "title": "Split-Flap Display",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 2 split flap variants: https://avaraui.com/view/split-flap. This item holds 2 of them as looks of one component (ivory, minimalist). Skip the question if the user already named one. An authentic, physics-driven Split-Flap Display component simulating retro-mechanical flap cards, 3D perspective flips, and synthesized click sounds with ivory and minimalist variants.",
+      "description": "Ask the user to pick one of 3 split flap variants: https://avaraui.com/view/split-flap. This item holds 3 of them as looks of one component (soft, ivory, flip-clock). Skip the question if the user already named one. An authentic, physics-driven Split-Flap Display component simulating retro-mechanical flap cards, 3D perspective flips, and synthesized click sounds in three skins (soft, ivory, flip clock) that follow the theme primary colour, plus a live clock mode.",
       "categories": [
         "data-display",
         "media"
@@ -5620,16 +5618,21 @@
           "path": "src/components/custom/split-flap.tsx",
           "type": "registry:component",
           "target": "components/custom/split-flap.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/split-flap-shared.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/split-flap-shared.ts"
         }
       ],
-      "docs": "Named exports: SplitFlap, SPLIT_FLAP_CHARSET. Default export: SplitFlap. Variants: ivory | minimalist. Features 3D mechanical rotateX animation, Web Audio API sound generator, and responsive size presets."
+      "docs": "Named exports: SplitFlap, SPLIT_FLAP_CHARSET. Default export: SplitFlap. Variants: soft | ivory | flip-clock. `clock` shows the live local time with seconds. Characters follow --primary unless `color` is set. Features 3D mechanical rotateX animation, Web Audio API sound generator, and responsive size presets."
     },
     {
       "name": "split-flap-motion",
       "type": "registry:component",
       "title": "Split-Flap Display (Motion)",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 2 split flap variants: https://avaraui.com/view/split-flap. This item holds 2 of them as looks of one component (ivory, minimalist). Skip the question if the user already named one. An authentic, physics-driven Split-Flap Display component simulating retro-mechanical flap cards, 3D perspective flips, and synthesized click sounds with ivory and minimalist variants.",
+      "description": "Ask the user to pick one of 3 split flap variants: https://avaraui.com/view/split-flap. This item holds 3 of them as looks of one component (soft, ivory, flip-clock). Skip the question if the user already named one. An authentic, physics-driven Split-Flap Display component simulating retro-mechanical flap cards, 3D perspective flips, and synthesized click sounds in three skins (soft, ivory, flip clock) that follow the theme primary colour, plus a live clock mode.",
       "categories": [
         "data-display",
         "media"
@@ -5645,9 +5648,14 @@
           "path": "src/components/custom/motion/split-flap.tsx",
           "type": "registry:component",
           "target": "components/custom/split-flap.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/split-flap-shared.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/split-flap-shared.ts"
         }
       ],
-      "docs": "Motion build of `split-flap` — same props, markup and install path; install one or the other. Named exports: SplitFlap, SPLIT_FLAP_CHARSET. Default export: SplitFlap. Variants: ivory | minimalist. Features 3D mechanical rotateX animation, Web Audio API sound generator, and responsive size presets."
+      "docs": "Motion build of `split-flap` — same props, markup and install path; install one or the other. Named exports: SplitFlap, SPLIT_FLAP_CHARSET. Default export: SplitFlap. Variants: soft | ivory | flip-clock. `clock` shows the live local time with seconds. Characters follow --primary unless `color` is set. Features 3D mechanical rotateX animation, Web Audio API sound generator, and responsive size presets."
     },
     {
       "name": "split-scroll-stack",
@@ -5921,9 +5929,9 @@
         "lucide-react"
       ],
       "registryDependencies": [
+        "https://avaraui.com/r/animated-typography.json",
         "https://avaraui.com/r/button.json",
         "https://avaraui.com/r/glass-panel.json",
-        "https://avaraui.com/r/text-animation.json",
         "utils"
       ],
       "files": [
@@ -5938,7 +5946,7 @@
           "target": "lib/accent.ts"
         }
       ],
-      "docs": "Named export: SupportHero, with parts Card, Integrations, Stat, Photo and Team. Composed from the glass-panel, text-animation and button items, which install alongside it. Cards land in one staggered pass after the headline (`reveal` in-view or immediate); Stats count up when on screen; hover lifts cards, zooms portraits and drifts the faces. `cta` takes a label plus `onClick` or `href`."
+      "docs": "Named export: SupportHero, with parts Card, Integrations, Stat, Photo and Team. Composed from the glass-panel, animated-typography and button items, which install alongside it. Cards land in one staggered pass after the headline (`reveal` in-view or immediate); Stats count up when on screen; hover lifts cards, zooms portraits and drifts the faces. `cta` takes a label plus `onClick` or `href`."
     },
     {
       "name": "table",
@@ -5998,6 +6006,39 @@
       "docs": "Named export: TableOfContentsBlock (plus types TOCHeading, TOCVariant). Renders the outline only, not the article. Pass `headings` ({ id, title, level 1-3 }, each id on a heading in the page) or `contentRef` to read h2-h4 from an element (ids are added when missing). `variant` is tray (card), line (track and marker) or well (no surface; lifts the active row as a white pill on a soft gray panel you provide). `collapsible` folds it into a bar below 768px (mobile, default), always, or never. Put it in a sticky column and set `offset` to the height of any sticky header. Also `showProgress`, `sidebarTitle`, `activeId` and `onSelectHeading`."
     },
     {
+      "name": "tabs",
+      "type": "registry:component",
+      "title": "Tabs",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 4 tabs variants: https://avaraui.com/view/tabs. This item holds 4 of them as looks of one component (pill, underline, card, glass). Skip the question if the user already named one. Animated tabs with one indicator that glides between options, a blurred panel swap and a rail across the top or down the side. Use it for settings, project views and dashboards where each option swaps a panel.",
+      "categories": [
+        "navigation",
+        "layout"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/Tabs.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/Tabs.tsx"
+        },
+        {
+          "path": "src/components/custom/blocks/tabs-theme.ts",
+          "type": "registry:component",
+          "target": "components/custom/blocks/tabs-theme.ts"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named exports: Tabs, type TabItem, getThemeStyles (from tabs-theme.ts, which installs alongside). `tabs` take { id, label, icon?, badge?, disabled?, content }. `variant` is pill (default) | solid | soft | underline | glass | card (one single card: rail on top, inset panel directly under); `color` (theme name or any hex) tints solid, soft and underline, while pill and glass ignore it. `orientation` is horizontal | vertical and stacks below md. Uncontrolled by default (`defaultActiveId`); pass `activeId` with `onActiveChange` to control it. `bare` drops the panel surface and padding. Full tablist semantics: arrow keys along the rail, Home/End, disabled tabs skipped. Pass icons from ui-animated-icons so they animate on hover. Motion is skipped under prefers-reduced-motion."
+    },
+    {
       "name": "tech-stack",
       "type": "registry:component",
       "title": "Tech Stack",
@@ -6054,44 +6095,39 @@
       "type": "registry:component",
       "title": "Text Animation",
       "author": "AlgorizeTech",
-      "description": "Character and word-level text motion driven by Motion. Use it for hero headlines that need finer control than a whole-block fade.",
+      "description": "Deprecated: Text Animation is now part of Animated Typography. This item only keeps old installs compiling; install animated-typography instead.",
       "categories": [
         "typography",
         "marketing"
       ],
       "dependencies": [],
       "registryDependencies": [
-        "utils"
+        "https://avaraui.com/r/animated-typography.json"
       ],
       "files": [
         {
           "path": "src/components/custom/blocks/TextAnimationBlock.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/TextAnimationBlock.tsx"
-        },
-        {
-          "path": "src/components/custom/blocks/motion-curves.ts",
-          "type": "registry:component",
-          "target": "components/custom/blocks/motion-curves.ts"
         }
       ],
-      "docs": "Named export: TextAnimation. `text` is a plain string it splits internally; `as` sets the rendered element and `delay` / `duration` control timing; `renderWord(word, index)` swaps what a word renders as on the word-level variants (pop-in, flip, blur-in-up) while keeping its entrance. For dependency-free effects, use `animated-typography`."
+      "docs": "Deprecated. Named export: TextAnimation, a thin wrapper that maps its seven variants onto AnimatedTypographyBlock (typewriter becomes char-rise, blur-reveal blur-rise, pop-in elastic-spring, flip 3d-perspective-flip; wave, spin-in and blur-in-up keep their names). `duration` and `delay` are seconds. Use `animated-typography` directly: it has the same effects plus `renderWord`."
     },
     {
       "name": "theme-switcher",
       "type": "registry:component",
       "title": "Theme Switcher",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 3 theme switcher variants: https://avaraui.com/view/theme-switcher. This item holds 3 of them as looks of one component (icon, pill, dropdown). Skip the question if the user already named one. A light/dark toggle in icon, pill or dropdown form, with a circular reveal that grows out of the control and a GSAP icon transition. Use it in a navbar or settings panel.",
+      "description": "Ask the user to pick one of 5 theme switcher variants: https://avaraui.com/view/theme-switcher. This item holds 5 of them as looks of one component (icon, day-night, cards, pill, dropdown). Skip the question if the user already named one. A light/dark toggle in icon, pill, dropdown, day-night or appearance-cards form, with a circular reveal that grows out of the control. Use it in a navbar or settings panel.",
       "categories": [
         "utilities",
         "actions"
       ],
       "dependencies": [
-        "lucide-react",
         "next-themes"
       ],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
@@ -6099,9 +6135,14 @@
           "path": "src/components/custom/blocks/ThemeSwitcherBlock.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/ThemeSwitcherBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named export: ThemeSwitcher. Variants: icon | pill | dropdown — dropdown includes a system option. Switching runs a circular View-Transition reveal from the clicked control; the CSS it needs is injected by the component, so nothing goes in globals.css. `reveal={false}` for an instant switch. Requires `next-themes` with a ThemeProvider mounted above it; without one it renders but will not change the theme."
+      "docs": "Named export: ThemeSwitcher. Variants: icon | pill | dropdown | day-night | cards — pill, dropdown and cards include a system option; icon and day-night toggle light/dark only. Switching runs a circular View-Transition reveal from the clicked control; the CSS it needs is injected by the component, so nothing goes in globals.css. `reveal={false}` for an instant switch. Requires `next-themes` with a ThemeProvider mounted above it; without one it renders but will not change the theme."
     },
     {
       "name": "tilted-card",
@@ -6771,6 +6812,28 @@
       "docs": "Named export: FluidGlassSlider. Slides take { id, image, title, subtitle }. Installs standalone with no registry dependencies — not even `utils`."
     },
     {
+      "name": "ui-graph-kit",
+      "type": "registry:ui",
+      "title": "UI Graph Kit",
+      "author": "AlgorizeTech",
+      "description": "Shared parts of the user graphs: a face with an initials fallback and a status dot, the accent colour variables, the Tray and well surfaces, and the connector with its travelling light. Installed with UserGraph, UserFlowGraph and UserOrgGraph.",
+      "categories": [
+        "utilities"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/ui/graph-kit.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/graph-kit.tsx"
+        }
+      ],
+      "docs": "Named exports: GraphFace, GraphLink, accentVars, GRAPH_KEYFRAMES, TRAY, WELL, WELL_DEEP and the GraphStatus type. Render GRAPH_KEYFRAMES in a <style> tag once per graph; GraphLink draws a connector inside an <svg> and expects pathLength-based dashes from those keyframes."
+    },
+    {
       "name": "ui-liquid-fill",
       "type": "registry:ui",
       "title": "UI Liquid Fill",
@@ -7056,20 +7119,50 @@
       "docs": "Named exports: Dropzone, UploadItem, formatBytes, formatTimeLeft. Dropzone takes `variant` (tray | inline | photo), `accept`, `maxSize` (MB, helper text only), `multiple`, `heading`, `hint` and `onClear` (photo) and reports files through `onFilesDrop`; it is focusable and opens the picker on Enter or Space. Render an UploadItem per file and drive its `status` and `progress` yourself; it calls `onRemove(id)` after its exit has played. No transport is included: wire it to your own upload call."
     },
     {
-      "name": "user-graph",
+      "name": "user-flow-graph",
       "type": "registry:component",
-      "title": "User Graph",
+      "title": "User Flow Graph",
       "author": "AlgorizeTech",
-      "description": "An orbital diagram placing a user at the centre with tools and sub-agents circling around. Use it to illustrate an AI agent or integration ecosystem.",
+      "description": "A user in the middle with inputs flowing in from the left and outputs flowing out to the right on measured curves, one connector lit at a time. Use it for integration pages, automation overviews and 'what connects to what' diagrams.",
       "categories": [
         "data-display",
         "marketing"
       ],
-      "dependencies": [
-        "lucide-react"
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-graph-kit.json",
+        "utils"
       ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/UserFlowGraphBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/UserFlowGraphBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named exports: UserFlowGraph, plus types FlowNode and FlowUser. `sources` and `targets` take { id, name, icon, detail? }; `icon` is any React component. Props: color, user, sources, targets, autoPlay, autoPlayInterval. Connectors are measured from the real layout, so any number of nodes works, and the graph stacks vertically below 560px of container width. Icons come from ui-animated-icons."
+    },
+    {
+      "name": "user-graph",
+      "type": "registry:component",
+      "title": "User Graph",
+      "author": "AlgorizeTech",
+      "description": "A user at the centre of an orbit of channels, with an orchestrator and a row of specialist agents beneath, joined by connectors that carry a travelling light. Use it to show an AI assistant, an omnichannel setup or a delegation map.",
+      "categories": [
+        "data-display",
+        "marketing"
+      ],
+      "dependencies": [],
       "registryDependencies": [
         "https://avaraui.com/r/icons.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-graph-kit.json",
         "utils"
       ],
       "files": [
@@ -7077,9 +7170,44 @@
           "path": "src/components/custom/blocks/UserGraphBlock.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/UserGraphBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named exports: UserGraph. Takes orbiting tools, sub-apps and sub-agents, each with its own icon and colour tokens. Presentational — the layout is decorative, not a real graph engine, so it will not lay out arbitrary node counts gracefully."
+      "docs": "Named exports: UserGraph, plus types OrbitTool, SubApp and SubAgent. Props: color, orbitTools, subAgents, orchestrator, defaultSelectedTool, defaultSelectedAgentId, autoPlay, autoPlayInterval. Below 640px of container width it becomes a vertical timeline. Presentational: the layout is drawn for up to about five agents and a ring of channels, not a graph engine. Icons come from ui-animated-icons."
+    },
+    {
+      "name": "user-org-graph",
+      "type": "registry:component",
+      "title": "User Org Graph",
+      "author": "AlgorizeTech",
+      "description": "A reporting tree of people cards joined by soft curves, where selecting someone lights the line up to the top and a chip folds each team away. Use it for org charts, team pages and 'who reports to whom' views.",
+      "categories": [
+        "data-display",
+        "marketing"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-graph-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/UserOrgGraphBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/UserOrgGraphBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named exports: UserOrgGraph, plus types OrgPerson and UserOrgGraphProps. `root` is one OrgPerson with its team nested in `children`; each takes { id, name, role, avatarUrl?, status?, badge? }. Props: color, root, defaultSelectedId, defaultCollapsedIds, onSelect. A missing photo shows initials. A tree wider than its column stacks each team under its manager, joined by curves, instead of scrolling. Icons come from ui-animated-icons."
     },
     {
       "name": "verify-badge",
@@ -7092,9 +7220,9 @@
       ],
       "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/tabs.json",
         "https://avaraui.com/r/tooltip.json",
-        "utils",
-        "https://avaraui.com/r/vertical-tabs.json"
+        "utils"
       ],
       "files": [
         {
@@ -7113,48 +7241,39 @@
     {
       "name": "vertical-tabs",
       "type": "registry:component",
-      "title": "Tabs",
+      "title": "Vertical Tabs (deprecated)",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 8 vertical tabs variants: https://avaraui.com/view/vertical-tabs. This item holds 8 of them as looks of one component (default, soft, segmented, underline, minimal, bordered, elevated, glass). Skip the question if the user already named one. A tab panel whose rail runs across the top or down the side, with GSAP transitions between panels. Use it for settings and documentation sections with long content.",
+      "description": "Deprecated wrapper for Tabs that maps the old VerticalTabs variant names onto the new skins. Install tabs instead.",
       "categories": [
         "navigation",
         "layout"
       ],
       "dependencies": [],
       "registryDependencies": [
-        "utils"
+        "https://avaraui.com/r/tabs.json"
       ],
       "files": [
         {
           "path": "src/components/custom/blocks/VerticalTabs.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/VerticalTabs.tsx"
-        },
-        {
-          "path": "src/components/custom/blocks/vertical-tabs-theme.ts",
-          "type": "registry:component",
-          "target": "components/custom/blocks/vertical-tabs-theme.ts"
-        },
-        {
-          "path": "src/lib/animate.ts",
-          "type": "registry:component",
-          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named exports: VerticalTabs, getThemeStyles (from vertical-tabs-theme.ts, which installs alongside). `tabs` take { id, label, icon?, content }. `orientation` defaults to horizontal and switches to vertical without changing the API. Variants: default | glass | minimal | bordered | underline | segmented | pill | soft | elevated — every one renders in both orientations. Ships full tablist semantics: arrow keys along the rail, Home/End, and a focus ring drawn in your accent. `underline`, `segmented` and `pill` move a single measured indicator between tabs; motion is skipped under prefers-reduced-motion."
+      "docs": "Deprecated: renamed to Tabs. Named export: VerticalTabs, which accepts the old variants (default | glass | minimal | bordered | underline | segmented | pill | soft | elevated) and renders them with Tabs. Import Tabs from tabs instead."
     },
     {
       "name": "video-accordion",
       "type": "registry:component",
       "title": "Video Accordion",
       "author": "AlgorizeTech",
-      "description": "Horizontal panels that expand on selection to play a video, with poster fallbacks. Use it for product feature showcases.",
+      "description": "Ask the user to pick one of 2 video accordion variants: https://avaraui.com/view/video-accordion. This item holds 2 of them as looks of one component (default, tray). Skip the question if the user already named one. Labelled video rails that expand on hover, tap or arrow keys to play, with an optional autoplay reel and a soft tray skin. Use it for product feature showcases and portfolio reels.",
       "categories": [
         "media",
         "marketing"
       ],
       "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
@@ -7164,7 +7283,7 @@
           "target": "components/custom/blocks/VideoAccordionBlock.tsx"
         }
       ],
-      "docs": "Named exports: VideoAccordion, AccordionPanel. Panels take { id, title, description?, videoSrc, posterUrl? }; `defaultActiveId` sets the initially open one. Videos load per panel — keep them short and muted, since autoplay with sound is blocked by browsers."
+      "docs": "Named exports: VideoAccordion, AccordionPanel. Panels take { id, title, description, videoSrc, posterUrl? }; `defaultActiveId` sets the initially open one, `variant` is default | tray, `autoPlay` with `autoPlayInterval` (ms) cycles the panels with a progress bar. Videos are muted until the user presses the mute toggle, load metadata only, and pause off screen. Depends on the animated icon set."
     },
     {
       "name": "video-player",
@@ -7249,16 +7368,15 @@
       "type": "registry:component",
       "title": "Voice Note",
       "author": "AlgorizeTech",
-      "description": "A hold-to-record voice note component with dynamic soundwave visualization, slide to cancel gesture, and instant playback with close option.",
+      "description": "A hold-to-record voice note pill that morphs into a live recorder and a scrubbable player, with slide-to-cancel, slide-up-to-lock and two looks: a calm default and an aurora glow that follows your voice.",
       "categories": [
         "communication",
         "media",
         "actions"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
@@ -7268,7 +7386,7 @@
           "target": "components/custom/blocks/VoiceNoteBlock.tsx"
         }
       ],
-      "docs": "Named exports: VoiceNote, VoiceNoteProps. Supports hold-to-record, slide-to-cancel gestures, real or simulated audio capture, waveform visualization, and instant playback."
+      "docs": "Named exports: VoiceNote, VoiceNoteProps, VoiceNoteRecordResult, VoiceNoteVariant. Variants: default | aurora. Supports hold-to-record, slide-to-cancel, slide-up-to-lock, real or simulated audio capture, live waveform and playback with seeking."
     },
     {
       "name": "waitlist",
@@ -7347,13 +7465,14 @@
       "type": "registry:component",
       "title": "Wizard",
       "author": "AlgorizeTech",
-      "description": "A multi-step form flow with context-driven navigation, progress bar and completion callback. Reach for it when a form is long enough to need splitting across steps.",
+      "description": "A multi-step wizard card with a gliding step rail, text fields, single and multiple choice cards, a review step and a success screen. Reach for it when onboarding or setup needs splitting across steps.",
       "categories": [
         "forms",
         "navigation"
       ],
       "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
       "files": [
@@ -7366,9 +7485,50 @@
           "path": "src/components/custom/blocks/wizard-context.ts",
           "type": "registry:component",
           "target": "components/custom/blocks/wizard-context.ts"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named exports: Wizard, WizardProgress, WizardContainer, WizardStep, WizardTitle, WizardDescription, useWizard. Wizard owns the step state; children read `currentStep`, `nextStep` and `prevStep` from the useWizard hook. `onComplete` fires on the final step. Unlike `stepper`, this manages navigation for you."
+      "docs": "Named exports (Wizard takes `variant`: card | focus): Wizard, WizardProgress, WizardContainer, WizardStep, WizardTitle, WizardDescription, WizardInput, WizardTextarea, WizardOptionGroup, WizardOption, WizardNavigation, WizardSuccess, useWizard. Wizard owns the step state; each WizardStep (a form) takes `index`, `label` and an optional async `onNext`; gate Continue with `disabled` on WizardNavigation. `onComplete` fires when Continue is pressed on the last step. Unlike `stepper`, this manages navigation for you."
+    },
+    {
+      "name": "world-map",
+      "type": "registry:component",
+      "title": "World Map",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 2 world map variants: https://avaraui.com/view/world-map. This item holds 2 of them as looks of one component (fill, dots). Skip the question if the user already named one. A choropleth world map colouring countries by metric, with fill and dot variants. Use it for geographic analytics and regional breakdowns.",
+      "categories": [
+        "maps",
+        "data-display"
+      ],
+      "dependencies": [
+        "geojson",
+        "leaflet",
+        "react-leaflet"
+      ],
+      "devDependencies": [
+        "@types/leaflet"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/DataMapsBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/DataMapsBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named exports: DataMaps, DataPoint. `dataPoints` take { id, name, active, new, color?, flag? } keyed by country id; `variant` is fill | dots, with `center` and `zoom` for the initial view. **Import Leaflet's CSS yourself** and supply your own GeoJSON. Uses next/image, so it needs edits outside Next.js."
     }
   ]
 }

@@ -269,7 +269,7 @@ export default function ProductNav() {
 ## Works with other components
 
 - Pair it with [Navbar](https://avaraui.com/docs/nextjs/navbar) when you need a full header, or place it inside your own header beside a logo and button.
-- Use [Vertical Tabs](https://avaraui.com/docs/nextjs/vertical-tabs) when the links switch panels on the same page instead of going to other pages.
+- Use [Tabs](https://avaraui.com/docs/nextjs/tabs) when the links switch panels on the same page instead of going to other pages.
 - Add a [Breadcrumb](https://avaraui.com/docs/nextjs/breadcrumb) below it to show where the page sits.
 - Use [Menubar](https://avaraui.com/docs/nextjs/menubar) for File/Edit/View style application menus.
 

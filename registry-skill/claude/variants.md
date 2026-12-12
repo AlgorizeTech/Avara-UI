@@ -91,17 +91,17 @@ Install the chosen variant's own `install` command from the index. Several looks
 - `faq-section`: 2 variants. All live: https://avaraui.com/view/faq-section
 - `book-appointment`: 2 variants. All live: https://avaraui.com/view/book-appointment
 - `loader`: 7 variants. All live: https://avaraui.com/view/loader
-- `vertical-tabs`: 8 variants. All live: https://avaraui.com/view/vertical-tabs
+- `tabs`: 4 variants. All live: https://avaraui.com/view/tabs
 - `accordion`: 6 variants. All live: https://avaraui.com/view/accordion
 - `gallery`: 5 variants. All live: https://avaraui.com/view/gallery
 - `image-compare`: 2 variants. All live: https://avaraui.com/view/image-compare
 - `toast`: 2 variants. All live: https://avaraui.com/view/toast
-- `theme-switcher`: 3 variants. All live: https://avaraui.com/view/theme-switcher
+- `theme-switcher`: 5 variants. All live: https://avaraui.com/view/theme-switcher
 - `chat`: 3 variants. All live: https://avaraui.com/view/chat
 - `calendar`: 2 variants. All live: https://avaraui.com/view/calendar
 - `color-picker`: 3 variants. All live: https://avaraui.com/view/color-picker
 - `ai-chat`: 5 variants. All live: https://avaraui.com/view/ai-chat
-- `data-maps`: 2 variants. All live: https://avaraui.com/view/data-maps
+- `world-map`: 2 variants. All live: https://avaraui.com/view/world-map
 - `draggable-card-list`: 2 variants. All live: https://avaraui.com/view/draggable-card-list
 - `range-slider`: 6 variants. All live: https://avaraui.com/view/range-slider
 - `floating-contact-button`: 2 variants. All live: https://avaraui.com/view/floating-contact-button
@@ -116,7 +116,7 @@ Install the chosen variant's own `install` command from the index. Several looks
 - `modern-scroll-stack`: 4 variants. All live: https://avaraui.com/view/modern-scroll-stack
 - `particle-canvas`: 2 variants. All live: https://avaraui.com/view/particle-canvas
 - `scroll-area`: 2 variants. All live: https://avaraui.com/view/scroll-area
-- `split-flap`: 2 variants. All live: https://avaraui.com/view/split-flap
+- `split-flap`: 3 variants. All live: https://avaraui.com/view/split-flap
 - `terminal`: 3 variants. All live: https://avaraui.com/view/terminal
 - `counter`: 8 variants. All live: https://avaraui.com/view/counter
 - `designs-toolkit`: 2 variants. All live: https://avaraui.com/view/designs-toolkit
@@ -124,7 +124,7 @@ Install the chosen variant's own `install` command from the index. Several looks
 - `otp-input`: 2 variants. All live: https://avaraui.com/view/otp-input
 - `progress`: 2 variants. All live: https://avaraui.com/view/progress
 - `select`: 2 variants. All live: https://avaraui.com/view/select
-- `social-links`: 4 variants. All live: https://avaraui.com/view/social-links
+- `social-links`: 7 variants. All live: https://avaraui.com/view/social-links
 - `tech-stack`: 2 variants. All live: https://avaraui.com/view/tech-stack
 - `timeline`: 5 variants. All live: https://avaraui.com/view/timeline
 - `breadcrumb`: 2 variants. All live: https://avaraui.com/view/breadcrumb
@@ -141,5 +141,6 @@ Install the chosen variant's own `install` command from the index. Several looks
 - `falling-tags`: 3 variants. All live: https://avaraui.com/view/falling-tags
 - `memories-card`: 2 variants. All live: https://avaraui.com/view/memories-card
 - `menubar`: 2 variants. All live: https://avaraui.com/view/menubar
+- `video-accordion`: 2 variants. All live: https://avaraui.com/view/video-accordion
 
 An index entry with `choose: true` is the authority: it lists every variant and its live link.

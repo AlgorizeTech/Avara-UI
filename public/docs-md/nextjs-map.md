@@ -57,7 +57,7 @@ export default function Example() {
 
 **When not to use**
 
-- Country-level aggregates: use [Data Maps](https://avaraui.com/docs/nextjs/data-maps)
+- Country-level aggregates: use [Data Maps](https://avaraui.com/docs/nextjs/world-map)
 - A searchable vehicle list beside the map: use [Fleet Tracker](https://avaraui.com/docs/nextjs/fleet-tracker)
 - Sortable records with no map: use [Table](https://avaraui.com/docs/nextjs/table)
 
@@ -171,7 +171,7 @@ Shared by all seven maps, then the data prop of each.
 ## Works with other components
 
 - [Fleet Tracker](https://avaraui.com/docs/nextjs/fleet-tracker) for a vehicle list beside a Leaflet map.
-- [Data Maps](https://avaraui.com/docs/nextjs/data-maps) for country-level choropleths.
+- [Data Maps](https://avaraui.com/docs/nextjs/world-map) for country-level choropleths.
 - [Table](https://avaraui.com/docs/nextjs/table) for dispatch logs or store lists beside a map.
 - [Live Pulse Pill](https://avaraui.com/docs/nextjs/live-pulse-pill) for live telemetry badges.
 - [Stepper](https://avaraui.com/docs/nextjs/stepper) to pair route stops with an order-status flow.

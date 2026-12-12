@@ -389,7 +389,7 @@ Every card is a button with a visible focus ring; arrow keys walk the queue, a s
 
 A fashion hero: a bold two-line headline between a turning video badge and a stack of faces, five staggered columns of looks — each a person on a flat colour that tilts under the pointer — and a call to action on the middle look.
 
-`FashionHero` is built from library pieces: the badge is [Circular Text](https://avaraui.com/docs/reactjs/circular-text), the faces are [Avatar Stack](https://avaraui.com/docs/reactjs/avatar-stack), the headline is [Text Animation](https://avaraui.com/docs/reactjs/text-animation), every look is a [Tilted Card](https://avaraui.com/docs/reactjs/tilted-card), and the badge opens a [Dialog](https://avaraui.com/docs/reactjs/dialog).
+`FashionHero` is built from library pieces: the badge is [Circular Text](https://avaraui.com/docs/reactjs/circular-text), the faces are [Avatar Stack](https://avaraui.com/docs/reactjs/avatar-stack), the headline is [Animated Typography](https://avaraui.com/docs/reactjs/animated-typography), every look is a [Tilted Card](https://avaraui.com/docs/reactjs/tilted-card), and the badge opens a [Dialog](https://avaraui.com/docs/reactjs/dialog).
 
 ## Installation
 
@@ -485,7 +485,7 @@ The call to action, the plus beside the faces and the teaser are anchors — pas
 
 A product hero on a soft grey ground: a headline that rises in word by word, one call to action, then a bento of frosted cards — integrations, counting figures, portraits and a team card. The cards land in one staggered pass; after that only the pointer moves anything.
 
-`SupportHero` is built from library pieces: the cards are [Glass Panel](https://avaraui.com/docs/reactjs/glass-panel), the headline is [Text Animation](https://avaraui.com/docs/reactjs/text-animation), the figures are [Counter](https://avaraui.com/docs/reactjs/counter) and the call to action is [Button](https://avaraui.com/docs/reactjs/button). Every card is a named part — `Integrations`, `Stat`, `Photo`, `Team` — plus a plain `Card` for anything else.
+`SupportHero` is built from library pieces: the cards are [Glass Panel](https://avaraui.com/docs/reactjs/glass-panel), the headline is [Animated Typography](https://avaraui.com/docs/reactjs/animated-typography), the figures are [Counter](https://avaraui.com/docs/reactjs/counter) and the call to action is [Button](https://avaraui.com/docs/reactjs/button). Every card is a named part — `Integrations`, `Stat`, `Photo`, `Team` — plus a plain `Card` for anything else.
 
 ## Installation
 

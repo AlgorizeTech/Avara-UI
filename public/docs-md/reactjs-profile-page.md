@@ -197,6 +197,7 @@ export default function ProfilePageDemo() {
             <SocialLinks
               size="sm"
               variant="ghost"
+              tone="mono"
               className="mt-3 -ml-2 gap-0.5"
               links={[
                 { network: "x", href: "https://x.com", label: "Farah on X" },
@@ -497,6 +498,7 @@ export default function ProfilePageDemo() {
             <SocialLinks
               size="sm"
               variant="ghost"
+              tone="mono"
               className="mt-3 -ml-2 gap-0.5"
               links={[
                 { network: "x", href: "https://x.com", label: "Farah on X" },
@@ -797,6 +799,7 @@ export default function ProfilePageDemo() {
             <SocialLinks
               size="sm"
               variant="ghost"
+              tone="mono"
               className="mt-3 -ml-2 gap-0.5"
               links={[
                 { network: "x", href: "https://x.com", label: "Farah on X" },

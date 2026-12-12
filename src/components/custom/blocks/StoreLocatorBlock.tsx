@@ -7,9 +7,11 @@ import {
   ClockIcon,
   CompassIcon,
   MapPinIcon,
+  MenuIcon,
   PackageIcon,
   SettingsIcon,
   StoreIcon,
+  XIcon,
 } from "@/components/custom/ui/animated-icons";
 import {
   BlurIn,
@@ -20,6 +22,7 @@ import {
   MapCanvas,
   MapControls,
   MapMarker,
+  onAccentCss,
   mapHeightStyle,
   PillTabs,
   resolveAccent,
@@ -52,7 +55,7 @@ export interface StoreLocatorProps {
   /** [lng, lat] the map opens on and the locate button falls back to. */
   center?: LngLat;
   zoom?: number;
-  /** Height from the md breakpoint up; below it the map and list stack. */
+  /** Height from the md breakpoint up; below it the map is a fixed height and the list slides in as a drawer. */
   height?: number | string;
   className?: string;
   lightStyleUrl?: string;
@@ -166,8 +169,8 @@ function StoreLayer({
               target="_blank"
               rel="noreferrer"
               aria-label={`Directions to ${selected.name}`}
-              style={{ background: accent }}
-              className="grid size-9 shrink-0 place-items-center rounded-full text-white outline-offset-2 transition-transform duration-200 focus-visible:outline-2 focus-visible:outline-ring active:scale-[0.98]"
+              style={{ background: accent, color: onAccentCss(accent) }}
+              className="grid size-9 shrink-0 place-items-center rounded-full outline-offset-2 transition-transform duration-200 focus-visible:outline-2 focus-visible:outline-ring active:scale-[0.98]"
             >
               <ArrowUpRightIcon className="size-4" />
             </a>
@@ -202,6 +205,7 @@ export default function StoreLocator({
   const accentDom = accentCss(color);
   const [category, setCategory] = useState("all");
   const [selectedId, setSelectedId] = useState<string | undefined>(stores[0]?.id);
+  const [drawer, setDrawer] = useState(false);
   const { containerProps, pillRef, hide } = useHoverPill<HTMLDivElement>();
 
   const categories = useMemo(
@@ -223,6 +227,7 @@ export default function StoreLocator({
 
   const pick = (store: Store) => {
     setSelectedId(store.id);
+    setDrawer(false);
     onSelect?.(store);
   };
 
@@ -232,20 +237,49 @@ export default function StoreLocator({
       className={cn(TRAY_SURFACE, "p-1.5", className)}
       style={mapHeightStyle(height)}
     >
-      <div className="flex flex-col gap-1.5 md:h-[var(--map-h)] md:flex-row">
-        <aside className="flex min-h-0 flex-col gap-3 p-3 md:w-80 md:shrink-0">
-          <BlurIn>
-            <h3 className="text-base font-medium text-foreground">Find a store</h3>
-            <p className="text-xs text-muted-foreground">
-              {visible.length} {visible.length === 1 ? "location" : "locations"} near you
-            </p>
+      <div className="relative flex h-[30rem] gap-1.5 md:h-[var(--map-h)]">
+        <button
+          type="button"
+          tabIndex={-1}
+          aria-label="Close store list"
+          onClick={() => setDrawer(false)}
+          className={cn(
+            "absolute inset-0 z-20 rounded-[1.25rem] bg-black/30 backdrop-blur-[3px] transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none md:hidden",
+            !drawer && "pointer-events-none opacity-0",
+          )}
+        />
+        <aside
+          id="store-list"
+          className={cn(
+            "flex min-h-0 flex-col gap-3 p-3 md:w-80 md:shrink-0",
+            "max-md:absolute max-md:inset-y-0 max-md:left-0 max-md:z-30 max-md:w-[min(20rem,85%)] max-md:rounded-[1.25rem] max-md:transition-[transform,opacity,filter,visibility] max-md:duration-500 max-md:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+            FLOAT_SURFACE,
+            "md:border-0 md:bg-transparent md:shadow-none md:backdrop-blur-none",
+            !drawer && "max-md:invisible max-md:-translate-x-6 max-md:opacity-0 max-md:blur-md",
+          )}
+        >
+          <BlurIn className="flex items-start justify-between gap-3">
+            <div>
+              <h3 className="text-base font-medium text-foreground">Find a store</h3>
+              <p className="text-xs text-muted-foreground">
+                {visible.length} {visible.length === 1 ? "location" : "locations"} near you
+              </p>
+            </div>
+            <button
+              type="button"
+              aria-label="Close store list"
+              onClick={() => setDrawer(false)}
+              className={cn("grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground outline-offset-2 transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring md:hidden", WELL)}
+            >
+              <XIcon className="size-4" />
+            </button>
           </BlurIn>
           <BlurIn delay={55}>
             <PillTabs options={options} value={category} onChange={setCategory} label="Store type" />
           </BlurIn>
           <div
             {...containerProps}
-            className="relative -mx-1 max-h-60 min-h-0 flex-1 overflow-y-auto px-1 md:max-h-none"
+            className="relative -mx-1 min-h-0 flex-1 overflow-y-auto px-1"
           >
             <span
               ref={pillRef}
@@ -268,10 +302,10 @@ export default function StoreLocator({
                       )}
                     >
                       <span
-                        style={active ? { background: accentDom } : undefined}
+                        style={active ? { background: accentDom, color: onAccentCss(accentDom) } : undefined}
                         className={cn(
                           "grid size-9 shrink-0 place-items-center rounded-full",
-                          active ? "text-white" : cn(WELL, "text-muted-foreground"),
+                          !active && cn(WELL, "text-muted-foreground"),
                         )}
                       >
                         <MapPinIcon className="size-4" />
@@ -297,8 +331,18 @@ export default function StoreLocator({
           accent={accent}
           lightStyleUrl={lightStyleUrl}
           darkStyleUrl={darkStyleUrl}
-          className="h-96 rounded-[1.25rem] md:h-auto md:flex-1"
+          className="h-full min-w-0 flex-1 rounded-[1.25rem]"
         >
+          <button
+            type="button"
+            aria-expanded={drawer}
+            aria-controls="store-list"
+            onClick={() => setDrawer(true)}
+            className={cn("absolute top-3 left-3 z-10 flex items-center gap-2 px-3 py-2 text-xs font-medium text-foreground outline-offset-2 focus-visible:outline-2 focus-visible:outline-ring md:hidden", FLOAT_SURFACE)}
+          >
+            <MenuIcon className="size-4" />
+            Stores ({visible.length})
+          </button>
           <StoreLayer stores={visible} selected={selected} accent={accentDom} fallback={center} onPick={pick} />
         </MapCanvas>
       </div>

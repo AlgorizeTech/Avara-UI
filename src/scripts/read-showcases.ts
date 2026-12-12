@@ -95,6 +95,8 @@ function namedImports(code: string): Map<string, Set<string>> {
 const REAL_MODULES: Record<string, string> = {
   "@/lib/registry": path.join(ROOT, "src/lib/registry.ts"),
   "@/config/site": path.join(ROOT, "src/config/site.ts"),
+  // extractCode, extractSnippet: pages read their usage straight from the demo files.
+  "@/lib/code": path.join(ROOT, "src/lib/code.ts"),
 };
 
 /**
@@ -109,11 +111,11 @@ const stubPlugin = (imports: Map<string, Set<string>>): Plugin => ({
       if (args.kind === "entry-point") return undefined;
       if (args.path in REAL_MODULES) return { path: REAL_MODULES[args.path], namespace: "real" };
       // A real module's own relative imports (registry.ts → ../config/site).
-      if (args.namespace === "real") {
+      if (args.namespace === "real" && args.path.startsWith(".")) {
         return { path: `${path.resolve(args.resolveDir, args.path)}.ts`, namespace: "real" };
       }
       if (/^react(-dom)?(\/|$)/.test(args.path)) return { path: args.path, external: true };
-      if (args.path === "node:fs") return { path: args.path, external: true };
+      if (args.path === "node:fs" || args.path === "fs" || args.path === "path") return { path: args.path, external: true };
       // A usage read from the demo file (`usage: extractCode("src/preview/demos/…")`)
       // is the only snippet that page has, so `extractCode` really reads it.
       if (args.path === "@/lib/code") return { path: args.path, namespace: "code" };

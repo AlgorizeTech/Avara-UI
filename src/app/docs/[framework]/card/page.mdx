@@ -974,6 +974,19 @@ export default function ProjectShowcaseCardDemo() {
       code: extractCode("src/components/custom/blocks/ProductCardBlock.tsx"),
     },
     {
+      title: "3D product card",
+      ground: "stone",
+      description: "An online-store product card that tilts toward the pointer. The product photo sits on its own depth layers above the card, with colour and size pickers, a price with its discount and an add-to-bag action.",
+      propNotes: [
+        {
+          prop: "TiltedCard",
+          effect: "wraps the face and tilts it. Anything inside can be lifted off the card with `translateZ`.",
+        },
+      ],
+      props: { layout: "product-tilt" },
+      usage: extractCode("src/preview/demos/card-examples/product-tilt.tsx"),
+    },
+    {
       title: "Shop tiles",
       description: "Pastel product tiles with a tag, a two-line title, the product on the right and a frosted price bar. The photo's backdrop and the tile share a colour, so the edge between them disappears.",
       propNotes: [

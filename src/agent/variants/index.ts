@@ -22,7 +22,7 @@ import { scrollStack } from "./scroll-stack";
 import { supportDashboard } from "./support-dashboard";
 import { videoPlayer } from "./video-player";
 import { waitlist } from "./waitlist";
-import { verticalTabs } from "./vertical-tabs";
+import { tabs } from "./tabs";
 import { accordion } from "./accordion";
 import { gallery } from "./gallery";
 import { imageCompare } from "./image-compare";
@@ -32,7 +32,7 @@ import { chat } from "./chat";
 import { calendar } from "./calendar";
 import { colorPicker } from "./color-picker";
 import { aiChat } from "./ai-chat";
-import { dataMaps } from "./data-maps";
+import { dataMaps } from "./world-map";
 import { draggableCardList } from "./draggable-card-list";
 import { rangeSlider } from "./range-slider";
 import { floatingContactButton } from "./floating-contact-button";
@@ -74,6 +74,7 @@ import { secureEnvelope } from "./secure-envelope";
 import { fallingTags } from "./falling-tags";
 import { memoriesCard } from "./memories-card";
 import { menubar } from "./menubar";
+import { videoAccordion } from "./video-accordion";
 import type { PageVariants } from "./types";
 
 export type { PageVariants, Variant } from "./types";
@@ -106,7 +107,7 @@ export const pageVariants: PageVariants[] = [
   faqSection,
   bookAppointment,
   loader,
-  verticalTabs,
+  tabs,
   accordion,
   gallery,
   imageCompare,
@@ -156,6 +157,7 @@ export const pageVariants: PageVariants[] = [
   fallingTags,
   memoriesCard,
   menubar,
+  videoAccordion,
 ];
 
 /**
@@ -164,6 +166,9 @@ export const pageVariants: PageVariants[] = [
  * section 7). `check:variants` rejects a page that is here and also has a file.
  */
 export const NO_CHOICE_NEEDED: string[] = [
+  // Three different diagrams (an assistant hub, a flow and an org chart), each with its own item and
+  // one example: they do different jobs, not alternative designs of one (audited 2026-12-10).
+  "user-graph",
   // `variant` only recolours the sliding pill (card or primary); one design (audited 2026-12-08).
   "pagination",
   // One design (the board); the Motion build behaves identically, so it is an engine choice,
@@ -202,10 +207,6 @@ export const NO_CHOICE_NEEDED: string[] = [
   // Its two examples are scroll-pacing profiles of one cinematic layout (default or slow
   // transition), a setting rather than two designs (audited 2026-11-10).
   "scroll-split-cards",
-  // Its variants are text effects (typewriter, blur-reveal, wave, pop-in, flip, spin-in, blur-in-up)
-  // shown together in one comparison, with no per-effect example to link to; the effect is a prop
-  // (audited 2026-11-10). Give each effect its own example if you want it offered.
-  "text-animation",
   // Its examples differ by hover behaviour (zoom or spread), tooltip type (none, plain, arrow),
   // size and an action slot, all props of one row of faces (audited 2026-11-10).
   "avatar-stack",

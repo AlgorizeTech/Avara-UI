@@ -8,7 +8,7 @@ url: https://avaraui.com/docs/nextjs/component-wall
 
 A landing hero for a component library: the copy in the middle — headline, install command, actions and a line of trust — between two walls of screenshots that never end. Each wall has a camera that glides from card to card, and the install line always names the card a camera has just landed on, so the hero shows something the reader can paste into a terminal.
 
-The walls are [Image Walls](https://avaraui.com/docs/nextjs/image-wall), the headline a [Text Animation](https://avaraui.com/docs/nextjs/text-animation), the copy control a [Copy Button](https://avaraui.com/docs/nextjs/copy-button), the faces an [Avatar Stack](https://avaraui.com/docs/nextjs/avatar-stack), the stars [Star Rating](https://avaraui.com/docs/nextjs/star-rating) and the tools a [Tech Stack](https://avaraui.com/docs/nextjs/tech-stack), passed in as `stack`.
+The walls are [Image Walls](https://avaraui.com/docs/nextjs/image-wall), the headline an [Animated Typography](https://avaraui.com/docs/nextjs/animated-typography), the copy control a [Copy Button](https://avaraui.com/docs/nextjs/copy-button), the faces an [Avatar Stack](https://avaraui.com/docs/nextjs/avatar-stack), the stars [Star Rating](https://avaraui.com/docs/nextjs/star-rating) and the tools a [Tech Stack](https://avaraui.com/docs/nextjs/tech-stack), passed in as `stack`.
 
 ## For AI agents
 

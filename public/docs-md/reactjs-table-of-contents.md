@@ -587,7 +587,7 @@ export default function Example() {
 
 **When not to use**
 
-- Switching between panels of content — use [Tabs](https://avaraui.com/docs/reactjs/vertical-tabs)
+- Switching between panels of content — use [Tabs](https://avaraui.com/docs/reactjs/tabs)
 - Site or app navigation — use [Sidebar](https://avaraui.com/docs/reactjs/sidebar) or [Navigation Menu](https://avaraui.com/docs/reactjs/navigation)
 - Jumping between chat turns — use [Conversation Timeline](https://avaraui.com/docs/reactjs/conversation-timeline)
 
@@ -604,7 +604,7 @@ All 3 options as live previews: https://avaraui.com/view/table-of-contents
 
 **When to use something else:**
 
-- [Tabs](https://avaraui.com/docs/reactjs/vertical-tabs): for switching between panels of content.
+- [Tabs](https://avaraui.com/docs/reactjs/tabs): for switching between panels of content.
 - [Sidebar](https://avaraui.com/docs/reactjs/sidebar): for site or app navigation.
 
 **Gotchas:**
@@ -656,7 +656,7 @@ All 3 options as live previews: https://avaraui.com/view/table-of-contents
 ## Works with other components
 
 - Put it beside a [Breadcrumb](https://avaraui.com/docs/reactjs/breadcrumb) header on long documentation layouts, so the page shows where it is and where you are in it.
-- Use [Tabs](https://avaraui.com/docs/reactjs/vertical-tabs) instead when each section is its own panel rather than one long page.
+- Use [Tabs](https://avaraui.com/docs/reactjs/tabs) instead when each section is its own panel rather than one long page.
 - Use [Conversation Timeline](https://avaraui.com/docs/reactjs/conversation-timeline) when the rail should jump between chat turns.
 
 ## How do I add a table of contents with scroll spy in React?

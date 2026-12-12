@@ -91,7 +91,11 @@
     "wavy-float-sine-wave": "Animated Typography — Wavy Float Sine Wave",
     "3d-perspective-flip": "Animated Typography — 3D Perspective Flip",
     "elastic-spring-overshoot": "Animated Typography — Elastic Spring Overshoot",
-    "underline-stroke-draw": "Animated Typography — Underline Stroke Draw"
+    "underline-stroke-draw": "Animated Typography — Underline Stroke Draw",
+    "char-rise": "Animated Typography — Char Rise",
+    "wave": "Animated Typography — Wave",
+    "spin-in": "Animated Typography — Spin In",
+    "blur-in-up": "Animated Typography — Blur In Up"
   },
   "api-playground": {
     "api-playground": "API Playground"
@@ -183,6 +187,7 @@
     "blog-cards": "Card — Blog cards",
     "author-cards": "Card — Author cards",
     "e-commerce-product-cards": "Card — E-commerce Product Cards",
+    "3d-product-card": "Card — 3D product card",
     "shop-tiles": "Card — Shop tiles",
     "folder-cards": "Card — Folder cards",
     "quote-tiles": "Card — Quote tiles",
@@ -365,11 +370,6 @@
     "data-grid": "Data Grid",
     "read-only": "Data Grid — Read only",
     "compact-numbers": "Data Grid — Compact numbers"
-  },
-  "data-maps": {
-    "filled-regions": "Data Maps — Filled regions",
-    "density-dots": "Data Maps — Density dots",
-    "zoomable": "Data Maps — Zoomable"
   },
   "date-picker": {
     "inline": "Date Picker — Inline",
@@ -937,21 +937,25 @@
     "collapsed-rail": "Sidebar — Collapsed rail"
   },
   "skeleton": {
-    "card": "Skeleton — Card",
-    "profile": "Skeleton — Profile",
-    "text": "Skeleton — Text",
-    "rectangle": "Skeleton — Rectangle",
-    "circle": "Skeleton — Circle",
-    "pulse-animation": "Skeleton — Pulse animation",
-    "no-animation": "Skeleton — No animation",
-    "custom-composition": "Skeleton — Custom composition"
+    "feed-post": "Skeleton — Feed post",
+    "product-grid": "Skeleton — Product grid",
+    "profile-card": "Skeleton — Profile card",
+    "dashboard": "Skeleton — Dashboard",
+    "table-rows": "Skeleton — Table rows",
+    "conversation": "Skeleton — Conversation",
+    "loading-to-loaded": "Skeleton — Loading to loaded",
+    "activity-list": "Skeleton — Activity list",
+    "pulse": "Skeleton — Pulse",
+    "static": "Skeleton — Static"
   },
   "social-links": {
-    "follow-row": "Social Links — Follow row",
-    "expand-and-replace-share-button-trigger-hides-on-hover": "Social Links — Expand and replace share button (Trigger hides on hover)",
-    "expandable-4-directional-share-buttons": "Social Links — Expandable 4-directional share buttons",
-    "every-network-outlined": "Social Links — Every network, outlined",
-    "author-byline": "Social Links — Author byline"
+    "share-menu": "Social Links — Share menu",
+    "brand-colours": "Social Links — Brand colours",
+    "icons": "Social Links — Icons",
+    "share-bubble": "Social Links — Share bubble",
+    "share-fan": "Social Links — Share fan",
+    "share-dialog": "Social Links — Share dialog",
+    "link-in-bio-profile": "Social Links — Link-in-bio profile"
   },
   "sonner": {
     "sonner": "Sonner",
@@ -963,12 +967,14 @@
     "position": "Sonner — Position"
   },
   "split-flap": {
-    "split-flap-ivory": "Split-Flap Display — Split-Flap — Ivory (Classic Mechanical)",
-    "split-flap-minimalist": "Split-Flap Display — Split-Flap — Minimalist Architectural"
+    "split-flap-soft": "Split-Flap Display — Soft",
+    "split-flap-ivory": "Split-Flap Display — Ivory",
+    "split-flap-flip-clock": "Split-Flap Display — Flip clock"
   },
   "split-flap-motion": {
-    "split-flap-ivory": "Split-Flap Display — Split-Flap — Ivory (Classic Mechanical)",
-    "split-flap-minimalist": "Split-Flap Display — Split-Flap — Minimalist Architectural"
+    "split-flap-soft": "Split-Flap Display — Soft",
+    "split-flap-ivory": "Split-Flap Display — Ivory",
+    "split-flap-flip-clock": "Split-Flap Display — Flip clock"
   },
   "scroll-accordion": {
     "stacked-rows": "Scroll Accordion Showcase — Stacked rows",
@@ -1003,6 +1009,15 @@
     "docs-page-outline": "Table Of Contents — Docs page outline",
     "line-blog-and-changelog": "Table Of Contents — Line (blog and changelog)"
   },
+  "tabs": {
+    "single-card": "Tabs — Single card",
+    "liquid-folder": "Tabs — Liquid folder",
+    "liquid-orbs": "Tabs — Liquid orbs",
+    "pill": "Tabs — Pill",
+    "underline": "Tabs — Underline",
+    "vertical-card": "Tabs — Vertical card",
+    "glass-over-a-photo": "Tabs — Glass over a photo"
+  },
   "tech-stack": {
     "built-with": "Tech Stack — Built with",
     "compact": "Tech Stack — Compact",
@@ -1016,14 +1031,10 @@
     "minimal": "Terminal — Minimal",
     "read-only-code": "Terminal — Read-only code"
   },
-  "text-animation": {
-    "text-animation": "Text Animation",
-    "variants": "Text Animation — Variants",
-    "timing": "Text Animation — Timing",
-    "custom-element-color": "Text Animation — Custom element & color"
-  },
   "theme-switcher": {
     "icon": "Theme Switcher — Icon",
+    "day-night": "Theme Switcher — Day night",
+    "cards": "Theme Switcher — Cards",
     "pill": "Theme Switcher — Pill",
     "dropdown": "Theme Switcher — Dropdown"
   },
@@ -1055,12 +1066,10 @@
     "themed-grid-with-a-badge-cell": "Data Tables — Themed grid with a Badge cell"
   },
   "tilted-card": {
-    "interactive-tilted-card": "Tilted Card — Interactive Tilted Card",
-    "stronger-tilt": "Tilted Card — Stronger tilt",
-    "subtle-tilt": "Tilted Card — Subtle tilt",
-    "stronger-glare": "Tilted Card — Stronger glare",
-    "without-glare": "Tilted Card — Without glare",
-    "lift-on-hover": "Tilted Card — Lift on hover"
+    "depth-product-card": "Tilted Card — Depth product card",
+    "access-key": "Tilted Card — Access key",
+    "glass-bank-card": "Tilted Card — Glass bank card",
+    "event-ticket": "Tilted Card — Event ticket"
   },
   "timeline": {
     "order-tracking": "Timeline — Order tracking",
@@ -1113,6 +1122,12 @@
   "user-graph": {
     "user-graph": "User Graph"
   },
+  "user-flow-graph": {
+    "user-flow-graph": "User Flow Graph"
+  },
+  "user-org-graph": {
+    "user-org-graph": "User Org Graph"
+  },
   "verify-badge": {
     "profile-header": "Verify Badge — Profile header",
     "sizes": "Verify Badge — Sizes",
@@ -1120,26 +1135,10 @@
     "verification-tiers": "Verify Badge — Verification tiers",
     "explained-on-hover": "Verify Badge — Explained on hover"
   },
-  "vertical-tabs": {
-    "horizontal-tabs": "Tabs — Horizontal tabs",
-    "vertical-tabs": "Tabs — Vertical tabs",
-    "underline": "Tabs — Underline",
-    "segmented": "Tabs — Segmented",
-    "pill": "Tabs — Pill",
-    "soft": "Tabs — Soft",
-    "elevated": "Tabs — Elevated",
-    "minimal": "Tabs — Minimal",
-    "bordered": "Tabs — Bordered",
-    "glass": "Tabs — Glass",
-    "vertical-underline": "Tabs — Vertical underline",
-    "vertical-soft": "Tabs — Vertical soft",
-    "vertical-elevated": "Tabs — Vertical elevated",
-    "vertical-segmented": "Tabs — Vertical segmented",
-    "vertical-bordered": "Tabs — Vertical bordered",
-    "vertical-glass": "Tabs — Vertical glass"
-  },
   "video-accordion": {
     "opened-on-load": "Video Accordion — Opened on load",
+    "tray": "Video Accordion — Tray",
+    "autoplay-reel": "Video Accordion — Autoplay reel",
     "fewer-panels": "Video Accordion — Fewer panels"
   },
   "video-player": {
@@ -1166,8 +1165,14 @@
     "interactive-cardholder-wallet": "Wallet — Interactive Cardholder Wallet"
   },
   "wizard": {
-    "wizard": "Wizard",
-    "starting-step": "Wizard — Starting step",
-    "without-the-progress-bar": "Wizard — Without the progress bar"
+    "focus": "Wizard — Focus",
+    "workspace-onboarding": "Wizard — Workspace onboarding",
+    "without-the-rail": "Wizard — Without the rail",
+    "feedback-survey": "Wizard — Feedback survey"
+  },
+  "world-map": {
+    "filled-regions": "World Map — Filled regions",
+    "density-dots": "World Map — Density dots",
+    "zoomable": "World Map — Zoomable"
   }
 }

@@ -47,6 +47,10 @@ export const resolveAccent = (color: MapAccent = "primary") =>
 export const accentCss = (color: MapAccent = "primary") =>
   color === "primary" ? "var(--primary)" : resolveAccent(color);
 
+/** Text colour that stays legible on an accent: `--primary` flips to white in dark themes. */
+export const onAccentCss = (color: string) =>
+  color === "var(--primary)" ? "var(--primary-foreground)" : "#fff";
+
 /** "#rrggbb" + alpha, for MapLibre paints (it cannot parse color-mix). Other formats pass through. */
 export function withAlpha(color: string, alpha: number) {
   const m = /^#([0-9a-f]{6})$/i.exec(color);
@@ -589,7 +593,7 @@ export function MapBadge({
   ariaLabel?: string;
   className?: string;
 }) {
-  const style = { "--c": color, "--avara-ping": color } as CSSProperties;
+  const style = { "--c": color, "--fg": onAccentCss(color), "--avara-ping": color } as CSSProperties;
   const ease = "duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]";
   const body = (
     <>
@@ -605,7 +609,7 @@ export function MapBadge({
         className={cn(
           "relative z-10 mb-1.5 flex items-center gap-1.5 rounded-full p-1 text-[11px] font-semibold tabular-nums whitespace-nowrap shadow-[0_1px_2px_rgba(0,0,0,0.08),0_6px_14px_-6px_rgba(0,0,0,0.3)] transition-colors",
           ease,
-          active ? "bg-[var(--c)] text-white" : "bg-card text-foreground",
+          active ? "bg-[var(--c)] text-[var(--fg)]" : "bg-card text-foreground",
           "sm:text-xs",
         )}
       >
@@ -614,7 +618,7 @@ export function MapBadge({
             "grid size-7 shrink-0 place-items-center rounded-full transition-colors",
             ease,
             active
-              ? "bg-white/20 text-white"
+              ? "bg-[color-mix(in_oklab,var(--fg)_20%,transparent)] text-[var(--fg)]"
               : "bg-[color-mix(in_oklab,var(--c)_16%,transparent)] text-[var(--c)]",
             ping && "avara-map-ping",
           )}

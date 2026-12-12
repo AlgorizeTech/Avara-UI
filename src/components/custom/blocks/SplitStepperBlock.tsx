@@ -2,6 +2,7 @@
 
 import {
   ArrowRightIcon as ArrowRight,
+  CheckCircle2Icon as CheckCircle2,
   CheckIcon as Check,
 } from "@/components/custom/ui/animated-icons";
 import { accentStyle } from "@/lib/accent";
@@ -32,6 +33,11 @@ const SOFT = "ease-[cubic-bezier(0.22,1,0.36,1)]";
 
 /** The one fixed value in the palette: the soft gray card surface. */
 const WELL = "bg-[#F7F7F6] dark:bg-background/50";
+
+const SURFACE_SHADOW =
+  "shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]";
+const RAISED_SHADOW =
+  "shadow-[0_1px_2px_rgba(0,0,0,0.04),0_24px_48px_-24px_rgb(0_0_0/0.28)]";
 
 /**
  * Where a card sits in the deck: stacked behind the active card, at the
@@ -91,6 +97,8 @@ export interface SplitStep {
   title: string;
   description: string;
   tags?: string[];
+  /** Short note beside the title, such as a duration ("2 to 3 weeks"). */
+  meta?: string;
   cardContent: React.ReactNode;
   /** Classes for the deck card (background and text). Borders are not needed: the card is lit by shadow. */
   color?: string;
@@ -176,6 +184,22 @@ export const SplitStepper = React.forwardRef<HTMLDivElement, SplitStepperProps>(
           });
         }
         setStep(next);
+
+        // Continuous position (0 to last step) for the progress bar, written
+        // straight to the DOM so scrolling never re-renders.
+        let progress = 0;
+        if (atEnd && !atStart) progress = rows.length - 1;
+        else if (!atStart) {
+          const focal = top + height * 0.4;
+          const here = rows[next];
+          const after = rows[next + 1];
+          if (here && after) {
+            const from = here.getBoundingClientRect().top;
+            const span = after.getBoundingClientRect().top - from;
+            progress = next + Math.min(1, Math.max(0, (focal - from) / span));
+          } else progress = next;
+        }
+        root.style.setProperty("--split-p", progress.toFixed(3));
       };
 
       const schedule = () => {
@@ -246,8 +270,11 @@ export const SplitStepper = React.forwardRef<HTMLDivElement, SplitStepperProps>(
                   rowRefs.current[index] = el;
                 }}
                 className={cn(
-                  "rounded-[1.75rem] bg-card p-2",
-                  "shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]",
+                  "relative rounded-[1.75rem] bg-card p-2 transition-[opacity,box-shadow,translate] duration-700 motion-reduce:transition-none",
+                  SOFT,
+                  isActive
+                    ? cn("-translate-y-0.5 opacity-100", RAISED_SHADOW)
+                    : cn("opacity-60 hover:opacity-90", SURFACE_SHADOW),
                 )}
               >
                 <span
@@ -293,6 +320,12 @@ export const SplitStepper = React.forwardRef<HTMLDivElement, SplitStepperProps>(
                     {step.title}
                   </span>
 
+                  {step.meta && (
+                    <span className="hidden shrink-0 rounded-full bg-[#F7F7F6] px-2.5 py-1 font-mono text-[11px] text-muted-foreground dark:bg-background/50 sm:inline">
+                      {step.meta}
+                    </span>
+                  )}
+
                   <span
                     aria-hidden
                     className={cn(
@@ -318,8 +351,9 @@ export const SplitStepper = React.forwardRef<HTMLDivElement, SplitStepperProps>(
                         {step.tags.map((tag) => (
                           <span
                             key={tag}
-                            className="rounded-full bg-primary/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-primary"
+                            className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-primary"
                           >
+                            <CheckCircle2 className="size-3.5" animated={false} />
                             {tag}
                           </span>
                         ))}
@@ -337,13 +371,13 @@ export const SplitStepper = React.forwardRef<HTMLDivElement, SplitStepperProps>(
           data-reveal=""
           aria-hidden
           className={cn(
-            "sticky top-8 z-20 hidden h-[420px] w-full md:block lg:h-[460px]",
+            "sticky top-6 z-20 hidden w-full md:block",
             stickySide === "left"
               ? "md:order-1 md:col-span-6 lg:col-span-5"
               : "md:order-2 md:col-span-6 lg:col-span-5",
           )}
         >
-          <div className="relative mx-auto h-full w-full max-w-lg">
+          <div className="relative mx-auto h-[380px] w-full max-w-lg lg:h-[420px]">
             {steps.map((step, index) => (
               <div
                 key={step.id}
@@ -379,6 +413,44 @@ export const SplitStepper = React.forwardRef<HTMLDivElement, SplitStepperProps>(
                 </div>
               </div>
             ))}
+          </div>
+
+          {/* Position: a counter and title that crossfade, over a bar that
+              fills continuously with the scroll. */}
+          <div className="mx-auto mt-7 w-full max-w-lg px-1">
+            <div className="flex items-center justify-between gap-4 text-xs">
+              <span className="font-mono tabular-nums text-foreground">
+                {String(activeStep + 1).padStart(2, "0")}
+                <span className="text-muted-foreground">
+                  {" / "}
+                  {String(steps.length).padStart(2, "0")}
+                </span>
+              </span>
+              <span className="grid min-w-0 text-right text-muted-foreground">
+                {steps.map((step, index) => (
+                  <span
+                    key={step.id}
+                    className={cn(
+                      "col-start-1 row-start-1 truncate transition-[opacity,filter,translate] motion-reduce:transition-none",
+                      SOFT,
+                      activeStep === index
+                        ? "translate-y-0 opacity-100 blur-none duration-700 delay-100"
+                        : "translate-y-1.5 opacity-0 blur-sm duration-300",
+                    )}
+                  >
+                    {step.title}
+                  </span>
+                ))}
+              </span>
+            </div>
+            <div className={cn("mt-2.5 h-1.5 overflow-hidden rounded-full", WELL)}>
+              <span
+                className="block h-full w-full origin-left rounded-full bg-primary"
+                style={{
+                  transform: `scaleX(calc(var(--split-p, 0) / ${Math.max(steps.length - 1, 1)}))`,
+                }}
+              />
+            </div>
           </div>
         </div>
       </div>

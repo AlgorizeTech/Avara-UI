@@ -18,7 +18,7 @@ import { cn } from "@/lib/utils";
 import type { StackAvatar } from "@/components/custom/blocks/AvatarStackBlock";
 import { CopyButton } from "@/components/custom/blocks/CopyButtonBlock";
 import { StarRating } from "@/components/custom/blocks/StarRatingBlock";
-import { TextAnimation } from "@/components/custom/blocks/TextAnimationBlock";
+import { AnimatedTypographyBlock } from "@/components/custom/blocks/AnimatedTypographyBlock";
 import type { WallItem } from "@/components/custom/blocks/ImageWallBlock";
 
 // AvatarStack is only used by the optional `trust` row, which the home page
@@ -343,8 +343,8 @@ const STYLES = `
    JavaScript. Only the rotating word in the h1 keeps animating, and only after load. */
 .cw-rise-group .cw-rise,
 .cw-tools-in { opacity: 1; animation: none; }
-.cw-rise-group h1[data-text-animation],
-.cw-rise-group h1 [data-text-animation-token] { animation: none; }
+.cw-rise-group h1[data-typo-root],
+.cw-rise-group h1 [data-typo-token] { animation: none; }
 /* SPEED INDEX: the wall is placed by CSS, not by script. The wrapper is a size
    container, so the canvas's translate is expressed in its own cqw / cqh and is
    right on the first paint (and on every resize) without waiting for hydration.
@@ -652,8 +652,9 @@ export const HomepageHero = forwardRef<HTMLElement, HomepageHeroProps>(
           </div>
         )}
 
-        <TextAnimation
+        <AnimatedTypographyBlock
           as="h1"
+          bare
           variant="blur-in-up"
           text={heading}
           renderWord={renderWord}

@@ -13,6 +13,7 @@ import {
   MapLine,
   MapMarker,
   mapHeightStyle,
+  onAccentCss,
   resolveAccent,
   TRAY_SURFACE,
   type LngLat,
@@ -168,8 +169,8 @@ export default function RouteMap({
         {live && (
           <MapMarker lngLat={split.point} delay={500} zIndex={2}>
             <span
-              className="avara-map-ping grid size-9 place-items-center rounded-full text-white shadow-[0_6px_14px_-6px_rgba(0,0,0,0.4)]"
-              style={{ background: accentDom, "--avara-ping": accentDom } as React.CSSProperties}
+              className="avara-map-ping grid size-9 place-items-center rounded-full shadow-[0_6px_14px_-6px_rgba(0,0,0,0.4)]"
+              style={{ background: accentDom, color: onAccentCss(accentDom), "--avara-ping": accentDom } as React.CSSProperties}
               role="img"
               aria-label="Courier position"
             >

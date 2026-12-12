@@ -26,7 +26,7 @@ Utilities
 
 [Card Flexible container for content](https://avaraui.com/docs/nextjs/card)
 
-[Tabs Accessible tab interface](https://avaraui.com/docs/nextjs/vertical-tabs)
+[Tabs Accessible tab interface](https://avaraui.com/docs/nextjs/tabs)
 
 ### useToast
 

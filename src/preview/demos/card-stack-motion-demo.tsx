@@ -140,7 +140,7 @@ function Stage({ children, wide }: { children: React.ReactNode; wide?: boolean }
   return (
     <div className="w-full">
       <div
-        className={`mx-auto flex w-full justify-center p-4 sm:p-6 md:p-8 ${wide ? "max-w-4xl" : "max-w-xl"}`}
+        className={`mx-auto flex w-full justify-center lg:p-6 ${wide ? "max-w-4xl" : "max-w-xl"}`}
       >
         {children}
       </div>

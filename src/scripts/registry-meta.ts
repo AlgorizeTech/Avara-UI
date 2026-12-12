@@ -69,6 +69,7 @@ export const NAME_OVERRIDES: Record<string, string> = {
   "Alerts.tsx": "alert",
   "CodeBlock.tsx": "code-block",
   "DataGrid.tsx": "data-grid",
+  "DataMapsBlock.tsx": "world-map",
   "Ai-chat.tsx": "ai-chat",
   "AiChatWorkspace.tsx": "ai-chat-workspace",
   "Fleet-map.tsx": "fleet-map",
@@ -116,9 +117,9 @@ export const META: Record<string, ItemMeta> = {
   "voice-note": {
     title: "Voice Note",
     description:
-      "A hold-to-record voice note component with dynamic soundwave visualization, slide to cancel gesture, and instant playback with close option.",
+      "A hold-to-record voice note pill that morphs into a live recorder and a scrubbable player, with slide-to-cancel, slide-up-to-lock and two looks: a calm default and an aurora glow that follows your voice.",
     categories: ["communication", "media", "actions"],
-    docs: "Named exports: VoiceNote, VoiceNoteProps. Supports hold-to-record, slide-to-cancel gestures, real or simulated audio capture, waveform visualization, and instant playback.",
+    docs: "Named exports: VoiceNote, VoiceNoteProps, VoiceNoteRecordResult, VoiceNoteVariant. Variants: default | aurora. Supports hold-to-record, slide-to-cancel, slide-up-to-lock, real or simulated audio capture, live waveform and playback with seeking.",
   },
   "modern-scroll-stack": {
     title: "Modern Scroll Stack",
@@ -246,15 +247,16 @@ export const META: Record<string, ItemMeta> = {
   },
   skeleton: {
     description:
-      "A loading placeholder with a pulse or shimmer sweep. Use it to hold layout space while content is still being fetched.",
+      "Soft, content-shaped loading placeholders with a calm blurred sweep, plus a swap that blurs the real content in. Use it to hold layout while cards, rows, tables and charts load.",
     categories: ["feedback"],
-    docs: "Shimmer keyframes ship inline in a scoped <style> block — no global CSS or Tailwind config changes required.",
+    docs: "Named exports: Skeleton, SkeletonText, SkeletonGroup, SkeletonSwap (SkeletonBlock is deprecated). Size each Skeleton with className. SkeletonGroup sets `animation` (shimmer | pulse | none) and a screen-reader `label`. SkeletonSwap takes `loading`, `skeleton` and children, and blurs between them; children marked data-arrive arrive one by one. Motion runs on the Web Animations API, so no global CSS is needed.",
   },
   "social-links": {
     description:
-      "A row of brand marks that link out — X, GitHub, LinkedIn, YouTube, Instagram, Facebook, Discord, Dribbble, email. Use it in footers, profile cards and author bylines.",
+      "Brand-colour social links — X, GitHub, LinkedIn, YouTube, Instagram, Facebook, Discord, Dribbble, WhatsApp, Telegram, Gmail, email — as an icon row, a connect list, and share buttons that open as a menu, bubble, fan or dialog. Use it in footers, profiles and any post, photo, document or video that can be shared.",
     categories: ["navigation", "marketing"],
-    docs: "Named export: SocialLinks (plus the SocialLink and SocialNetwork types). `links` is { network, href, label? }[]; `variant` is tile | outline | ghost, `size` is sm | md | lg. Links open in a new tab unless `external` is false; mailto links never do. Brand marks are inline SVG, so no icon package is needed.",
+    usageDependencies: ["dialog"],
+    docs: "Named exports: SocialLinks, SocialLinkList, SocialSharePopover, SocialShareFan, SocialCopyField (plus the SocialLink and SocialNetwork types). `links` is { network, href, label?, handle? }[]; `tone` is brand (default, each mark in its colour) | mono. SocialLinks: `variant` is pill | tile | ghost | solid, `size` is sm | md | lg, `labels` names each icon. SocialLinkList: rows with `handle`. SocialSharePopover: `layout` list | row, `align`, `note`, and an optional render-function trigger. SocialShareFan: `fanDirection`, `radius`. SocialCopyField: `url`. Links open in a new tab unless `external` is false; mailto links never do. Brand marks are inline SVG, so no icon package is needed.",
   },
   progress: {
     description:
@@ -455,9 +457,9 @@ export const META: Record<string, ItemMeta> = {
   },
   wizard: {
     description:
-      "A multi-step form flow with context-driven navigation, progress bar and completion callback. Reach for it when a form is long enough to need splitting across steps.",
+      "A multi-step wizard card with a gliding step rail, text fields, single and multiple choice cards, a review step and a success screen. Reach for it when onboarding or setup needs splitting across steps.",
     categories: ["forms", "navigation"],
-    docs: "Named exports: Wizard, WizardProgress, WizardContainer, WizardStep, WizardTitle, WizardDescription, useWizard. Wizard owns the step state; children read `currentStep`, `nextStep` and `prevStep` from the useWizard hook. `onComplete` fires on the final step. Unlike `stepper`, this manages navigation for you.",
+    docs: "Named exports (Wizard takes `variant`: card | focus): Wizard, WizardProgress, WizardContainer, WizardStep, WizardTitle, WizardDescription, WizardInput, WizardTextarea, WizardOptionGroup, WizardOption, WizardNavigation, WizardSuccess, useWizard. Wizard owns the step state; each WizardStep (a form) takes `index`, `label` and an optional async `onNext`; gate Continue with `disabled` on WizardNavigation. `onComplete` fires when Continue is pressed on the last step. Unlike `stepper`, this manages navigation for you.",
   },
   "login-form": {
     description:
@@ -472,7 +474,7 @@ export const META: Record<string, ItemMeta> = {
     docs: "Default export: RegisterForm. Also exports RegisterBlock, getThemeStyles (from register-form-theme.ts, which installs alongside) and the RegisterFormValues type. Fields and buttons are the library's input and button items, which install alongside it. `variant` is default | split | glass | minimal | scenic | liquid-glass | ribbon-drift. `onSubmit` receives the validated fields; without it the form simulates a round trip. `loginHref` points at the matching `login-form` page, and `minPasswordLength` sets the client-side minimum. Validation is client-side presentation only — enforce it again on your server.",
   },
   "verify-badge": {
-    usageDependencies: ["tooltip", "vertical-tabs"],
+    usageDependencies: ["tooltip", "tabs"],
     description:
       "An animated verified seal with a self-drawing check, an optional label pill and tones for people, businesses and official accounts. Use it beside names and handles to mark a confirmed account.",
     categories: ["data-display"],
@@ -566,13 +568,28 @@ export const META: Record<string, ItemMeta> = {
     categories: ["layout", "scroll"],
     docs: "Named exports: ScrollArea, ScrollAreaTabs (ScrollAreaBlock is a deprecated alias). `variant` is default | well, `orientation` is vertical | horizontal | both; `autoHide`, `fade`, `hoverPill` (mark items `data-pill`) and `snap` are booleans. Needs a bounded height or width to scroll.",
   },
-  "vertical-tabs": {
+  tabs: {
     title: "Tabs",
     description:
-      "A tab panel whose rail runs across the top or down the side, with GSAP transitions between panels. Use it for settings and documentation sections with long content.",
+      "Animated tabs with one indicator that glides between options, a blurred panel swap and a rail across the top or down the side. Use it for settings, project views and dashboards where each option swaps a panel.",
     categories: ["navigation", "layout"],
-    docs: "Named exports: VerticalTabs, getThemeStyles (from vertical-tabs-theme.ts, which installs alongside). `tabs` take { id, label, icon?, content }. `orientation` defaults to horizontal and switches to vertical without changing the API. Variants: default | glass | minimal | bordered | underline | segmented | pill | soft | elevated — every one renders in both orientations. Ships full tablist semantics: arrow keys along the rail, Home/End, and a focus ring drawn in your accent. `underline`, `segmented` and `pill` move a single measured indicator between tabs; motion is skipped under prefers-reduced-motion.",
+    docs: "Named exports: Tabs, type TabItem, getThemeStyles (from tabs-theme.ts, which installs alongside). `tabs` take { id, label, icon?, badge?, disabled?, content }. `variant` is pill (default) | solid | soft | underline | glass | card (one single card: rail on top, inset panel directly under); `color` (theme name or any hex) tints solid, soft and underline, while pill and glass ignore it. `orientation` is horizontal | vertical and stacks below md. Uncontrolled by default (`defaultActiveId`); pass `activeId` with `onActiveChange` to control it. `bare` drops the panel surface and padding. Full tablist semantics: arrow keys along the rail, Home/End, disabled tabs skipped. Pass icons from ui-animated-icons so they animate on hover. Motion is skipped under prefers-reduced-motion.",
   },
+  "liquid-tabs": {
+    title: "Liquid Tabs",
+    description:
+      "Liquid variant of Tabs: the active tab is a rounded bump that merges into the panel and stretches like liquid as it travels, with content that slides in from the direction of travel. Use it for settings, profiles and any panel that should feel hand-made.",
+    categories: ["navigation", "layout"],
+    docs: "Named export: LiquidTabs. `tabs` reuse the Tabs `TabItem` shape ({ id, label, icon?, badge?, disabled?, content }). `variant` is folder (labelled rail, default) | orb (centred round icon tabs; `label` becomes the aria-label). `stretch` (0 to 1, default 0.6) sets how loosely the trailing edge follows the leading one. Uncontrolled by default (`defaultActiveId`); pass `activeId` with `onActiveChange` to control it. The panel height tweens to its content. Full tablist semantics: arrow keys, Home/End, disabled tabs skipped. No animation library: the two edges are springs run on requestAnimationFrame, and prefers-reduced-motion jumps the bump.",
+  },
+  "vertical-tabs": {
+    title: "Vertical Tabs (deprecated)",
+    description:
+      "Deprecated wrapper for Tabs that maps the old VerticalTabs variant names onto the new skins. Install tabs instead.",
+    categories: ["navigation", "layout"],
+    docs: "Deprecated: renamed to Tabs. Named export: VerticalTabs, which accepts the old variants (default | glass | minimal | bordered | underline | segmented | pill | soft | elevated) and renders them with Tabs. Import Tabs from tabs instead.",
+  },
+
   item: {
     description:
       "Compose list rows and tiles from media, title, description, note and action parts, with a gliding hover pill and a soft blur entrance. Use it for member lists, settings, integrations and plan pickers.",
@@ -673,9 +690,21 @@ export const META: Record<string, ItemMeta> = {
   },
   "user-graph": {
     description:
-      "An orbital diagram placing a user at the centre with tools and sub-agents circling around. Use it to illustrate an AI agent or integration ecosystem.",
+      "A user at the centre of an orbit of channels, with an orchestrator and a row of specialist agents beneath, joined by connectors that carry a travelling light. Use it to show an AI assistant, an omnichannel setup or a delegation map.",
     categories: ["data-display", "marketing"],
-    docs: "Named exports: UserGraph. Takes orbiting tools, sub-apps and sub-agents, each with its own icon and colour tokens. Presentational — the layout is decorative, not a real graph engine, so it will not lay out arbitrary node counts gracefully.",
+    docs: "Named exports: UserGraph, plus types OrbitTool, SubApp and SubAgent. Props: color, orbitTools, subAgents, orchestrator, defaultSelectedTool, defaultSelectedAgentId, autoPlay, autoPlayInterval. Below 640px of container width it becomes a vertical timeline. Presentational: the layout is drawn for up to about five agents and a ring of channels, not a graph engine. Icons come from ui-animated-icons.",
+  },
+  "user-flow-graph": {
+    description:
+      "A user in the middle with inputs flowing in from the left and outputs flowing out to the right on measured curves, one connector lit at a time. Use it for integration pages, automation overviews and 'what connects to what' diagrams.",
+    categories: ["data-display", "marketing"],
+    docs: "Named exports: UserFlowGraph, plus types FlowNode and FlowUser. `sources` and `targets` take { id, name, icon, detail? }; `icon` is any React component. Props: color, user, sources, targets, autoPlay, autoPlayInterval. Connectors are measured from the real layout, so any number of nodes works, and the graph stacks vertically below 560px of container width. Icons come from ui-animated-icons.",
+  },
+  "user-org-graph": {
+    description:
+      "A reporting tree of people cards joined by soft curves, where selecting someone lights the line up to the top and a chip folds each team away. Use it for org charts, team pages and 'who reports to whom' views.",
+    categories: ["data-display", "marketing"],
+    docs: "Named exports: UserOrgGraph, plus types OrgPerson and UserOrgGraphProps. `root` is one OrgPerson with its team nested in `children`; each takes { id, name, role, avatarUrl?, status?, badge? }. Props: color, root, defaultSelectedId, defaultCollapsedIds, onSelect. A missing photo shows initials. A tree wider than its column stacks each team under its manager, joined by curves, instead of scrolling. Icons come from ui-animated-icons.",
   },
   "network-graph": {
     description:
@@ -738,7 +767,7 @@ export const META: Record<string, ItemMeta> = {
     description:
       "A product hero on a soft grey ground: a headline that rises in word by word, one line and one call to action, then a bento of frosted cards — integrations, two figures that count up, two portraits and a team card with faces scattered over it. Use it as the opening section of a SaaS or AI product site.",
     categories: ["marketing", "layout"],
-    docs: "Named export: SupportHero, with parts Card, Integrations, Stat, Photo and Team. Composed from the glass-panel, text-animation and button items, which install alongside it. Cards land in one staggered pass after the headline (`reveal` in-view or immediate); Stats count up when on screen; hover lifts cards, zooms portraits and drifts the faces. `cta` takes a label plus `onClick` or `href`.",
+    docs: "Named export: SupportHero, with parts Card, Integrations, Stat, Photo and Team. Composed from the glass-panel, animated-typography and button items, which install alongside it. Cards land in one staggered pass after the headline (`reveal` in-view or immediate); Stats count up when on screen; hover lifts cards, zooms portraits and drifts the faces. `cta` takes a label plus `onClick` or `href`.",
   },
   "circular-text": {
     description:
@@ -756,14 +785,14 @@ export const META: Record<string, ItemMeta> = {
     description:
       "A fashion hero: a bold headline between a turning video badge and a stack of faces, five staggered columns of looks on flat colour that tilt under the pointer, a call to action on the middle look, and a footer with a quote and the next story. Use it for a clothing store, a lookbook or an editorial landing page.",
     categories: ["marketing", "layout"],
-    docs: "Named export: FashionHero (plus FashionHero.Look). Composed from the circular-text, avatar-stack, text-animation, tilted-card and dialog items, which install alongside it. Pass `heading`, up to seven `looks` ({ src, alt, tone, blend?, position? }), `video` ({ badge, url }), `avatars` + `avatarsHref`, `cta`, `quote`, `teaser` and `linkComponent`; `accent` sets --primary, `reveal` is in-view or immediate.",
+    docs: "Named export: FashionHero (plus FashionHero.Look). Composed from the circular-text, avatar-stack, animated-typography, tilted-card and dialog items, which install alongside it. Pass `heading`, up to seven `looks` ({ src, alt, tone, blend?, position? }), `video` ({ badge, url }), `avatars` + `avatarsHref`, `cta`, `quote`, `teaser` and `linkComponent`; `accent` sets --primary, `reveal` is in-view or immediate.",
   },
   "component-wall": {
     description:
       "A landing hero for a component library: a headline that blurs in word by word and keeps one word turning, a lead, an install command that names whichever card a camera has just landed on, two actions, a line of trust and the tools it is built with in batches — centred between two walls of screenshots that never end, one camera resting high and the other low, or on the left of a single wall.",
     categories: ["marketing", "layout"],
     usageDependencies: ["tech-stack", "icons"],
-    docs: "Named export: ComponentWall (plus the ComponentWallItem type). Composed from the image-wall, text-animation, copy-button, avatar-stack and star-rating items, which install alongside it, and takes a tech-stack in its `stack` slot. Pass `badge` ({ label, href? }), `heading` (a string, revealed word by word; write `{word}` where `headingWords` take turns every `wordInterval` ms, and name one word in `accent` for the primary colour), `description` (a string or inline JSX — it renders inside a <p>), `install` ({ command } — write `{item}` where the focused card's `slug` goes, e.g. `npx shadcn@latest add " + REGISTRY_NAMESPACE + "/{item}`), `primaryAction`/`secondaryAction` ({ label, href, icon? }), `trust` ({ text, avatars?, rating? }), `items` ({ title, image, slug? }[] — every screenshot sits in the same 493:332 frame; slug defaults to the title in kebab-case) and `stack` (a node — a <TechStack> of <TechStackGroup>s of <TechStackTool name icon />: the tools over the lower wall on desktop and under the band on phones; in the centred layout it closes the copy column, where the compact variant fits). `columns`, `interval` (ms the camera rests; 0 holds still), `order` (serial | shuffle), `zoom`, `intro` (ms the camera drifts with nothing in focus while the copy arrives; default 1800) and `onFocus` pass straight to the wall; `layout` is split (copy left, wall right), center (copy between two walls — the left camera resting high, the right low, taking turns, the second wall dealing the same items from halfway through; the tools sit under the copy; zoom defaults to 0.9; below lg a single band of every card sits between the copy and the tools), or center-background (`persistentBackground`); `showMobileWall` (boolean, default true: set to false to completely hide wall animations on small screens <lg across all layouts); `linkComponent` takes next/link. The headline uses your theme's font-serif, the command font-mono; colours are theme tokens.",
+    docs: "Named export: ComponentWall (plus the ComponentWallItem type). Composed from the image-wall, animated-typography, copy-button, avatar-stack and star-rating items, which install alongside it, and takes a tech-stack in its `stack` slot. Pass `badge` ({ label, href? }), `heading` (a string, revealed word by word; write `{word}` where `headingWords` take turns every `wordInterval` ms, and name one word in `accent` for the primary colour), `description` (a string or inline JSX — it renders inside a <p>), `install` ({ command } — write `{item}` where the focused card's `slug` goes, e.g. `npx shadcn@latest add " + REGISTRY_NAMESPACE + "/{item}`), `primaryAction`/`secondaryAction` ({ label, href, icon? }), `trust` ({ text, avatars?, rating? }), `items` ({ title, image, slug? }[] — every screenshot sits in the same 493:332 frame; slug defaults to the title in kebab-case) and `stack` (a node — a <TechStack> of <TechStackGroup>s of <TechStackTool name icon />: the tools over the lower wall on desktop and under the band on phones; in the centred layout it closes the copy column, where the compact variant fits). `columns`, `interval` (ms the camera rests; 0 holds still), `order` (serial | shuffle), `zoom`, `intro` (ms the camera drifts with nothing in focus while the copy arrives; default 1800) and `onFocus` pass straight to the wall; `layout` is split (copy left, wall right), center (copy between two walls — the left camera resting high, the right low, taking turns, the second wall dealing the same items from halfway through; the tools sit under the copy; zoom defaults to 0.9; below lg a single band of every card sits between the copy and the tools), or center-background (`persistentBackground`); `showMobileWall` (boolean, default true: set to false to completely hide wall animations on small screens <lg across all layouts); `linkComponent` takes next/link. The headline uses your theme's font-serif, the command font-mono; colours are theme tokens.",
   },
   "portfolio-showcase": {
     description:
@@ -921,7 +950,7 @@ export const META: Record<string, ItemMeta> = {
     description:
       "Device frames for iPhone (5 through 18 Pro Max), Samsung, Pixel, iPad and Android tablets that wrap a screenshot, video or live children. Use them to present an app on a marketing page.",
     categories: ["media", "marketing"],
-    docs: "Named exports: Iphone18ProMaxMockup, Iphone17ProMaxMockup, Iphone16ProMockup, Iphone14ProMaxMockup, Iphone12ProMaxMockup, Iphone5Mockup, SamsungS26UltraMockup, SamsungS24UltraMockup, GooglePixel8Mockup, GooglePixel10Mockup, IpadProMockup, AndroidTabletMockup. Each takes `src`, `videoSrc`, or arbitrary children rendered inside the screen. Pure CSS — no images to ship. For ready-made screen content, see ui-mockup-screens.",
+    docs: "Named exports: Iphone18ProMaxMockup, Iphone17ProMaxMockup, Iphone16ProMockup, Iphone14ProMaxMockup, Iphone12ProMaxMockup, Iphone5Mockup, SamsungS26UltraMockup, SamsungS24UltraMockup, GooglePixel8Mockup, GooglePixel10Mockup, IpadProMockup, AndroidTabletMockup. Each takes `src`, `videoSrc`, or arbitrary children rendered inside the screen. Also exports MockupFit, which wraps one frame and scales it down to its container's width (never up) so a tablet fits a phone screen. Pure CSS — no images to ship. For ready-made screen content, see ui-mockup-screens.",
   },
   "image-wall": {
     description:
@@ -951,11 +980,11 @@ export const META: Record<string, ItemMeta> = {
 
   // ---- Phase 4D: overlays, feedback & messaging ----
   dialog: {
-    usageDependencies: ["vertical-tabs"],
+    usageDependencies: ["tabs"],
     description:
       "A centred dialog that grows out of its trigger button over a blurred veil, and becomes a draggable bottom sheet on phones. Its parts arrive top to bottom. Use it for confirmations, short forms, settings with tabs.",
     categories: ["overlays"],
-    docs: "Named exports: Dialog, DialogTrigger, DialogClose, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogBody, DialogFooter. One look, no variants. `size` on DialogContent is sm | md | lg; `closeButton={false}` drops the corner X. DialogHeader takes `icon` and `tone` (default | danger | success). DialogTrigger and DialogClose take `variant`: primary | soft | danger | plain (plain adds no styling). Uncontrolled by default; pass `open` with `onOpenChange` to control it, which also fires on Escape and a veil click, so refuse a dismissal there while async work runs. `swapKey` on DialogBody and DialogFooter blurs their content in again when it changes. Mark the field to focus first with `data-autofocus`. Dialogs nest: render one inside another's content and Escape reaches only the topmost. For tabs inside a dialog, compose VerticalTabs variant=\"pill\" in DialogBody. For a side panel use `drawer`; for a layer you drive entirely yourself, use `modal`.",
+    docs: "Named exports: Dialog, DialogTrigger, DialogClose, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogBody, DialogFooter. One look, no variants. `size` on DialogContent is sm | md | lg; `closeButton={false}` drops the corner X. DialogHeader takes `icon` and `tone` (default | danger | success). DialogTrigger and DialogClose take `variant`: primary | soft | danger | plain (plain adds no styling). Uncontrolled by default; pass `open` with `onOpenChange` to control it, which also fires on Escape and a veil click, so refuse a dismissal there while async work runs. `swapKey` on DialogBody and DialogFooter blurs their content in again when it changes. Mark the field to focus first with `data-autofocus`. Dialogs nest: render one inside another's content and Escape reaches only the topmost. For tabs inside a dialog, compose Tabs variant=\"pill\" in DialogBody. For a side panel use `drawer`; for a layer you drive entirely yourself, use `modal`.",
   },
   modal: {
     description:
@@ -1116,9 +1145,9 @@ export const META: Record<string, ItemMeta> = {
   },
   "theme-switcher": {
     description:
-      "A light/dark toggle in icon, pill or dropdown form, with a circular reveal that grows out of the control and a GSAP icon transition. Use it in a navbar or settings panel.",
+      "A light/dark toggle in icon, pill, dropdown, day-night or appearance-cards form, with a circular reveal that grows out of the control. Use it in a navbar or settings panel.",
     categories: ["utilities", "actions"],
-    docs: "Named export: ThemeSwitcher. Variants: icon | pill | dropdown — dropdown includes a system option. Switching runs a circular View-Transition reveal from the clicked control; the CSS it needs is injected by the component, so nothing goes in globals.css. `reveal={false}` for an instant switch. Requires `next-themes` with a ThemeProvider mounted above it; without one it renders but will not change the theme.",
+    docs: "Named export: ThemeSwitcher. Variants: icon | pill | dropdown | day-night | cards — pill, dropdown and cards include a system option; icon and day-night toggle light/dark only. Switching runs a circular View-Transition reveal from the clicked control; the CSS it needs is injected by the component, so nothing goes in globals.css. `reveal={false}` for an instant switch. Requires `next-themes` with a ThemeProvider mounted above it; without one it renders but will not change the theme.",
   },
   "design-components-folder": {
     description:
@@ -1161,13 +1190,13 @@ export const META: Record<string, ItemMeta> = {
     description:
       "Headings and paragraphs that animate in with scramble, typewriter, rotating-word, blur and reveal effects. Use it for section titles that should draw the eye once.",
     categories: ["typography", "marketing"],
-    docs: "Named exports: AnimatedTypographyBlock, getThemeStyles (from animated-typography-theme.ts, which installs alongside). `as` picks the tag (h1-h6, p, span, blockquote) so semantics stay correct whatever the effect. The rotating variants (letter-bounce, typewriter, word-flip, blur-swap) cycle `words` between `titlePrefix` and `titleSuffix`, one every `interval` ms (or `index`, when something else keeps time); `text` stays what screen readers announce. `prefixPosition` is fixed (the text before the words holds still) or fluid (it re-centres as the word changes). `bare` hands the type to `className` for composing into a section heading, and `play={false}` holds a reveal until it is wanted. No runtime dependencies — CSS and timers only. For per-character motion, use `text-animation`.",
+    docs: "Named exports: AnimatedTypographyBlock, getThemeStyles (from animated-typography-theme.ts, which installs alongside). `as` picks the tag (h1-h6, p, span, blockquote) so semantics stay correct whatever the effect. The rotating variants (letter-bounce, typewriter, word-flip, blur-swap) cycle `words` between `titlePrefix` and `titleSuffix`, one every `interval` ms (or `index`, when something else keeps time); `text` stays what screen readers announce. `prefixPosition` is fixed (the text before the words holds still) or fluid (it re-centres as the word changes). `bare` hands the type to `className` for composing into a section heading, and `play={false}` holds a reveal until it is wanted. No runtime dependencies — CSS and timers only. `char-rise`, `wave` and `spin-in` animate per letter, `blur-in-up` per word (`renderWord(word, index)` swaps what a word renders as).",
   },
   "text-animation": {
     description:
-      "Character and word-level text motion driven by Motion. Use it for hero headlines that need finer control than a whole-block fade.",
+      "Deprecated: Text Animation is now part of Animated Typography. This item only keeps old installs compiling; install animated-typography instead.",
     categories: ["typography", "marketing"],
-    docs: "Named export: TextAnimation. `text` is a plain string it splits internally; `as` sets the rendered element and `delay` / `duration` control timing; `renderWord(word, index)` swaps what a word renders as on the word-level variants (pop-in, flip, blur-in-up) while keeping its entrance. For dependency-free effects, use `animated-typography`.",
+    docs: "Deprecated. Named export: TextAnimation, a thin wrapper that maps its seven variants onto AnimatedTypographyBlock (typewriter becomes char-rise, blur-reveal blur-rise, pop-in elastic-spring, flip 3d-perspective-flip; wave, spin-in and blur-in-up keep their names). `duration` and `delay` are seconds. Use `animated-typography` directly: it has the same effects plus `renderWord`.",
   },
   "scale-picker": {
     description:
@@ -1321,9 +1350,9 @@ export const META: Record<string, ItemMeta> = {
   },
   "video-accordion": {
     description:
-      "Horizontal panels that expand on selection to play a video, with poster fallbacks. Use it for product feature showcases.",
+      "Labelled video rails that expand on hover, tap or arrow keys to play, with an optional autoplay reel and a soft tray skin. Use it for product feature showcases and portfolio reels.",
     categories: ["media", "marketing"],
-    docs: "Named exports: VideoAccordion, AccordionPanel. Panels take { id, title, description?, videoSrc, posterUrl? }; `defaultActiveId` sets the initially open one. Videos load per panel — keep them short and muted, since autoplay with sound is blocked by browsers.",
+    docs: "Named exports: VideoAccordion, AccordionPanel. Panels take { id, title, description, videoSrc, posterUrl? }; `defaultActiveId` sets the initially open one, `variant` is default | tray, `autoPlay` with `autoPlayInterval` (ms) cycles the panels with a progress bar. Videos are muted until the user presses the mute toggle, load metadata only, and pause off screen. Depends on the animated icon set.",
   },
   "cursor-animation": {
     description:
@@ -1392,7 +1421,7 @@ export const META: Record<string, ItemMeta> = {
     categories: ["maps", "data-display"],
     docs: "Default export: IncidentMap (also DEFAULT_INCIDENTS and the Incident, IncidentSeverity types). `incidents` take { id, title, severity: 'critical' | 'warning' | 'info', time, lngLat }. Nearby points merge on screen (about 64 px) and split as you zoom; a bubble takes the colour of its worst incident. `time` is shown as given.",
   },
-  "data-maps": {
+  "world-map": {
     description:
       "A choropleth world map colouring countries by metric, with fill and dot variants. Use it for geographic analytics and regional breakdowns.",
     categories: ["maps", "data-display"],
@@ -1465,6 +1494,12 @@ export const META: Record<string, ItemMeta> = {
     categories: ["utilities"],
     docs: "Named exports: one component per icon (ChevronDownIcon, CheckIcon, BellIcon …), plus the IconProps and IconComponent types. They take the same props as a Lucide icon (size, strokeWidth, color, className) plus `animated` (default true) and `animateOnMount`. Motion runs on the Web Animations API, so it adds no npm package and works inside GSAP and Motion components alike; it stands still under prefers-reduced-motion. To add an icon, copy its node list from lucide-react into a defineIcon() call.",
   },
+  "ui-graph-kit": {
+    description:
+      "Shared parts of the user graphs: a face with an initials fallback and a status dot, the accent colour variables, the Tray and well surfaces, and the connector with its travelling light. Installed with UserGraph, UserFlowGraph and UserOrgGraph.",
+    categories: ["utilities"],
+    docs: "Named exports: GraphFace, GraphLink, accentVars, GRAPH_KEYFRAMES, TRAY, WELL, WELL_DEEP and the GraphStatus type. Render GRAPH_KEYFRAMES in a <style> tag once per graph; GraphLink draws a connector inside an <svg> and expects pathLength-based dashes from those keyframes.",
+  },
   "ui-mockup-picker": {
     description:
       "A model dropdown with two sliding pills: a faint one that follows the pointer and a lighter one resting on the chosen option. Used by the mobile-mockup gallery to switch devices.",
@@ -1521,9 +1556,9 @@ export const META: Record<string, ItemMeta> = {
   "split-flap": {
     title: "Split-Flap Display",
     description:
-      "An authentic, physics-driven Split-Flap Display component simulating retro-mechanical flap cards, 3D perspective flips, and synthesized click sounds with ivory and minimalist variants.",
+      "An authentic, physics-driven Split-Flap Display component simulating retro-mechanical flap cards, 3D perspective flips, and synthesized click sounds in three skins (soft, ivory, flip clock) that follow the theme primary colour, plus a live clock mode.",
     categories: ["data-display", "media"],
-    docs: "Named exports: SplitFlap, SPLIT_FLAP_CHARSET. Default export: SplitFlap. Variants: ivory | minimalist. Features 3D mechanical rotateX animation, Web Audio API sound generator, and responsive size presets.",
+    docs: "Named exports: SplitFlap, SPLIT_FLAP_CHARSET. Default export: SplitFlap. Variants: soft | ivory | flip-clock. `clock` shows the live local time with seconds. Characters follow --primary unless `color` is set. Features 3D mechanical rotateX animation, Web Audio API sound generator, and responsive size presets.",
   },
   "top-destinations": {
     title: "Top Destinations",

@@ -3,6 +3,7 @@
 import {
   ArrowRightIcon as ArrowRight,
   CheckCircle2Icon as CheckCircle2,
+  CheckIcon as Check,
   SparklesIcon as Sparkles,
 } from "@/components/custom/ui/animated-icons";
 import { nearestScrollable, scrollWithin, useBlurReveal } from "@/lib/animate";
@@ -43,8 +44,6 @@ export interface ScrollAccordionShowcaseProps
   rowEffect?: ShowcaseRowEffect;
 }
 
-const EASE_IN_OUT = "cubic-bezier(0.42, 0, 0.58, 1)";
-const EASE_OUT = "cubic-bezier(0, 0, 0.58, 1)";
 const BODY_EASE = "cubic-bezier(0.16, 1, 0.3, 1)";
 
 /** Soft settle, the house curve for hover and colour changes. */
@@ -155,85 +154,19 @@ function ChipSwitch({
   );
 }
 
-// Stable fallback for an empty `items` list, so `useWaitSwap` sees the same
-// object on every render.
-const NO_ITEM = {} as AccordionShowcaseItem;
-
 const keyframes = `
-@keyframes scroll-accordion-image-in { from { opacity: 0; scale: 1.04; } }
-@keyframes scroll-accordion-title-in { from { opacity: 0; translate: 0 5px; } }
 @keyframes scroll-accordion-row-fade { 0% { opacity: 0; } 22% { opacity: 1; } 78% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes scroll-accordion-rise { from { opacity: 0; translate: 0 10px; filter: blur(6px); } }
 @supports (animation-timeline: view()) {
   .scroll-accordion-fade { animation: scroll-accordion-row-fade linear both; animation-timeline: view(); }
 }
+@media (prefers-reduced-motion: reduce) { .scroll-accordion-rise { animation: none !important; } }
 `;
 
-type SwapFrom = { opacity: string; scale: string; translate: string };
-
-/**
- * One element swapped in "wait" order: when `itemKey` changes, the element on
- * screen plays `exit` from wherever it is, and only once that ends is the
- * latest item rendered (it enters with its own CSS animation). If the key
- * comes back mid-exit, `back` settles the element from where it got to.
- * `ref` must be attached to the swapped element.
- */
-function useWaitSwap<T, E extends HTMLElement>(
-  ref: React.RefObject<E | null>,
-  item: T,
-  itemKey: string,
-  exit: (el: E, from: SwapFrom) => Animation[],
-  back: (el: E, from: SwapFrom) => void,
-) {
-  const [shownKey, setShownKey] = useState(itemKey);
-  const leaving = shownKey !== itemKey;
-
-  // The leaving element keeps showing the item it had; otherwise it follows
-  // the current one. Held in state (synced during render while not leaving)
-  // so render never reads a ref.
-  const [lastShown, setLastShown] = useState(item);
-  if (!leaving && lastShown !== item) setLastShown(item);
-  const latestKey = useRef(itemKey);
-  const handlers = useRef({ exit, back });
-  useEffect(() => {
-    latestKey.current = itemKey;
-    handlers.current = { exit, back };
-  });
-
-  useEffect(() => {
-    if (!leaving) return;
-    const el = ref.current;
-    if (!el) {
-      setShownKey(latestKey.current);
-      return;
-    }
-    let done = false;
-    const animations = handlers.current.exit(el, readSwapFrom(el));
-    Promise.all(animations.map((a) => a.finished))
-      .then(() => {
-        done = true;
-        setShownKey(latestKey.current);
-      })
-      .catch(() => {});
-    return () => {
-      if (done) return;
-      // The key came back before the exit finished: settle back from here.
-      const from = readSwapFrom(el);
-      animations.forEach((a) => a.cancel());
-      handlers.current.back(el, from);
-    };
-  }, [leaving, ref]);
-
-  return { shown: leaving ? lastShown : item, shownKey };
-}
-
-function readSwapFrom(el: Element): SwapFrom {
-  const style = getComputedStyle(el);
-  return {
-    opacity: style.opacity,
-    scale: style.scale === "none" ? "1" : style.scale,
-    translate: style.translate === "none" ? "0px 0px" : style.translate,
-  };
-}
+/** An element of a row body that blurs up into place, `index` steps after the body opens. */
+const rise = (index: number): React.CSSProperties => ({
+  animation: `scroll-accordion-rise 0.5s ${BODY_EASE} ${0.12 + index * 0.055}s backwards`,
+});
 
 /**
  * Keeps an accordion body mounted while it closes: `open` drives the
@@ -610,53 +543,6 @@ export const ScrollAccordionShowcase = React.forwardRef<
       }, 700);
     };
 
-    const activeItem = items[activeIndex] || items[0] || NO_ITEM;
-
-    // The mockup image and its caption each swap in "wait" order: the old one
-    // leaves completely before the new one comes in.
-    const imageRef = useRef<HTMLDivElement>(null);
-    const image = useWaitSwap<typeof activeItem, HTMLDivElement>(
-      imageRef,
-      activeItem,
-      activeItem.id || "default",
-      (el, from) => [
-        el.animate(
-          { opacity: [from.opacity, "0"], scale: [from.scale, "0.96"] },
-          { duration: 400, easing: EASE_IN_OUT, fill: "forwards" },
-        ),
-      ],
-      (el, from) => {
-        el.animate(
-          { opacity: [from.opacity, "1"], scale: [from.scale, "1"] },
-          { duration: 400, easing: EASE_IN_OUT },
-        );
-      },
-    );
-    const captionRef = useRef<HTMLParagraphElement>(null);
-    const caption = useWaitSwap<typeof activeItem, HTMLParagraphElement>(
-      captionRef,
-      activeItem,
-      activeItem.title || "default-title",
-      (el, from) => [
-        el.animate(
-          {
-            opacity: [from.opacity, "0"],
-            translate: [from.translate, "0 -5px"],
-          },
-          { duration: 200, easing: EASE_OUT, fill: "forwards" },
-        ),
-      ],
-      (el, from) => {
-        el.animate(
-          {
-            opacity: [from.opacity, "1"],
-            translate: [from.translate, "0px 0px"],
-          },
-          { duration: 200, easing: EASE_OUT },
-        );
-      },
-    );
-
     const activeBgGlow = hexToRgba(accentColor, 0.12);
     const activeBadgeBg = hexToRgba(accentColor, 0.1);
 
@@ -697,16 +583,6 @@ export const ScrollAccordionShowcase = React.forwardRef<
           {displayMode !== "image-only" && (
             <div
               ref={rowsRef}
-              // Room above, beside the image, so the first row starts level
-              // with it.
-              style={
-                displayMode === "both"
-                  ? {
-                      paddingTop:
-                        "max(0px, calc(var(--stage-h, 0px) / 2 - 3rem))",
-                    }
-                  : undefined
-              }
               className={cn(
                 "w-full flex flex-col gap-4 sm:gap-6",
                 displayMode === "both" ? "lg:col-span-6" : "w-full",
@@ -777,11 +653,16 @@ export const ScrollAccordionShowcase = React.forwardRef<
                               !isActive && cn(WELL, "text-muted-foreground"),
                             )}
                           >
-                            {item.stepNumber}
+                            {displayMode === "both" && activeIndex > index ? (
+                              <Check className="size-4" animateOnMount />
+                            ) : (
+                              item.stepNumber
+                            )}
                           </span>
                           <span
                             className={cn(
-                              "text-base font-medium leading-snug tracking-[-0.01em] transition-colors duration-500 motion-reduce:transition-none sm:text-2xl sm:leading-tight",
+                              "min-w-0 text-base font-medium leading-snug tracking-[-0.01em] transition-colors duration-500 motion-reduce:transition-none sm:text-2xl sm:leading-tight",
+                              rowEffect === "stack" && "lg:truncate",
                               SOFT,
                               isActive
                                 ? "text-foreground"
@@ -843,19 +724,23 @@ export const ScrollAccordionShowcase = React.forwardRef<
                               />
                             </div>
                           )}
-                          <p className="text-[13px] leading-relaxed text-muted-foreground sm:text-base">
+                          <p
+                            style={rise(0)}
+                            className="scroll-accordion-rise text-[13px] leading-relaxed text-muted-foreground sm:text-base"
+                          >
                             {item.description}
                           </p>
                           {item.tags && item.tags.length > 0 && (
                             <div className="flex flex-wrap gap-1.5 pt-1 sm:gap-2">
-                              {item.tags.map((tag) => (
+                              {item.tags.map((tag, tagIndex) => (
                                 <span
                                   key={tag}
                                   style={{
                                     backgroundColor: activeBadgeBg,
                                     color: accentColor,
+                                    ...rise(tagIndex + 1),
                                   }}
-                                  className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-wider sm:text-[11px]"
+                                  className="scroll-accordion-rise inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-wider sm:text-[11px]"
                                 >
                                   <CheckCircle2
                                     className="size-3.5"
@@ -881,9 +766,7 @@ export const ScrollAccordionShowcase = React.forwardRef<
                 className="hidden lg:block"
                 style={{
                   height:
-                    displayMode === "both"
-                      ? "max(0px, calc(var(--stage-h, 0px) / 2 - 3rem))"
-                      : "calc(var(--stage-h, 0px) / 2)",
+                    "calc(var(--stage-h, 0px) / 2)",
                 }}
               />
             </div>
@@ -901,10 +784,7 @@ export const ScrollAccordionShowcase = React.forwardRef<
               )}
             >
               <div
-                className={cn(
-                  displayMode === "both" &&
-                    "lg:sticky lg:top-0 lg:flex lg:h-(--stage-h) lg:items-center",
-                )}
+                className={cn(displayMode === "both" && "lg:sticky lg:top-4")}
               >
                 <div
                   className={cn(
@@ -915,51 +795,104 @@ export const ScrollAccordionShowcase = React.forwardRef<
                       : "aspect-video md:aspect-[16/9]",
                   )}
                 >
+                  {/* Every image stays mounted and the active one pulls into
+                      focus, so a change is one soft crossfade with no gap. */}
+                  {items.map((item, index) => (
+                    <div
+                      key={item.id}
+                      aria-hidden={activeIndex !== index}
+                      className={cn(
+                        "absolute inset-0 transition-[opacity,filter,scale] duration-700 motion-reduce:transition-none",
+                        SOFT,
+                        activeIndex === index
+                          ? "opacity-100 blur-none scale-100"
+                          : "opacity-0 blur-sm scale-[1.04]",
+                      )}
+                    >
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        className="h-full w-full object-cover object-top"
+                      />
+                      <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent dark:from-black/90" />
+                    </div>
+                  ))}
+
+                  {/* Position: a counter and one bar per step. */}
                   <div
-                    key={image.shownKey}
-                    ref={imageRef}
-                    className="absolute inset-0 w-full h-full"
-                    style={{
-                      animation: `scroll-accordion-image-in 0.4s ${EASE_IN_OUT} backwards`,
-                    }}
+                    className={cn(
+                      "pointer-events-none absolute left-4 top-4 z-10 flex items-center gap-3 rounded-full bg-card/85 py-1.5 pl-3.5 pr-3 backdrop-blur-md sm:left-6 sm:top-6",
+                      SURFACE_SHADOW,
+                    )}
                   >
-                    <img
-                      src={image.shown.image}
-                      alt={image.shown.title}
-                      className="w-full h-full object-cover object-top"
-                    />
-                    <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent dark:from-black/90" />
+                    <span className="font-mono text-[11px] font-semibold tabular-nums text-foreground">
+                      {String(activeIndex + 1).padStart(2, "0")}
+                      <span className="text-muted-foreground">
+                        {" / "}
+                        {String(items.length).padStart(2, "0")}
+                      </span>
+                    </span>
+                    <span className="flex items-center gap-1">
+                      {items.map((item, index) => (
+                        <span
+                          key={item.id}
+                          style={
+                            activeIndex === index
+                              ? { backgroundColor: accentColor }
+                              : undefined
+                          }
+                          className={cn(
+                            "h-1 rounded-full transition-[width,background-color] duration-700 motion-reduce:transition-none",
+                            SOFT,
+                            activeIndex === index
+                              ? "w-6"
+                              : "w-1.5 bg-foreground/20",
+                          )}
+                        />
+                      ))}
+                    </span>
                   </div>
-                  <div className="absolute bottom-4 sm:bottom-6 left-4 sm:left-6 right-4 sm:right-6 z-10 flex items-end justify-between pointer-events-none">
+
+                  <div className="pointer-events-none absolute inset-x-4 bottom-4 z-10 sm:inset-x-6 sm:bottom-6">
                     <div
                       className={cn(
-                        "flex max-w-sm flex-col gap-1 rounded-[1.25rem] bg-card/90 p-3.5 backdrop-blur-md sm:gap-1.5 sm:p-5",
+                        "grid max-w-md rounded-[1.25rem] bg-card/90 p-3.5 backdrop-blur-md sm:p-5",
                         SURFACE_SHADOW,
                       )}
                     >
-                      <div className="inline-flex items-center gap-2">
-                        <Sparkles
-                          style={{ color: accentColor }}
-                          className="size-3.5 animate-pulse motion-reduce:animate-none"
-                          animated={false}
-                        />
-                        <span
-                          style={{ color: accentColor }}
-                          className="text-[10px] sm:text-[11px] font-mono font-semibold uppercase tracking-widest"
+                      {items.map((item, index) => (
+                        <div
+                          key={item.id}
+                          aria-hidden={activeIndex !== index}
+                          className={cn(
+                            "col-start-1 row-start-1 flex flex-col gap-1 transition-[opacity,filter,translate] motion-reduce:transition-none sm:gap-1.5",
+                            SOFT,
+                            activeIndex === index
+                              ? "translate-y-0 opacity-100 blur-none duration-700 delay-150"
+                              : "translate-y-2 opacity-0 blur-sm duration-300",
+                          )}
                         >
-                          {activeItem.badgeText || "Selected Service"}
-                        </span>
-                      </div>
-                      <p
-                        key={caption.shownKey}
-                        ref={captionRef}
-                        className="text-sm sm:text-lg font-semibold text-foreground tracking-tight leading-snug truncate"
-                        style={{
-                          animation: `scroll-accordion-title-in 0.2s ${EASE_OUT} backwards`,
-                        }}
-                      >
-                        {caption.shown.title}
-                      </p>
+                          <div className="inline-flex items-center gap-2">
+                            <Sparkles
+                              style={{ color: accentColor }}
+                              className="size-3.5"
+                              animated={false}
+                            />
+                            <span
+                              style={{ color: accentColor }}
+                              className="font-mono text-[10px] font-semibold uppercase tracking-widest sm:text-[11px]"
+                            >
+                              {item.badgeText || "Selected Service"}
+                            </span>
+                          </div>
+                          <p className="truncate text-sm font-semibold leading-snug tracking-tight text-foreground sm:text-lg">
+                            {item.title}
+                          </p>
+                          <p className="hidden text-[13px] leading-relaxed text-muted-foreground sm:line-clamp-2 sm:block">
+                            {item.description}
+                          </p>
+                        </div>
+                      ))}
                     </div>
                   </div>
                 </div>

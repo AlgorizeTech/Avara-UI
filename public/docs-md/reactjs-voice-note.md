@@ -1,14 +1,12 @@
 ---
 title: "Shadcn Voice Note"
-description: "Shadcn Voice Note. A hold-to-record voice note component with dynamic audio waveform bars, slide-to-cancel gesture, and instant playback with a discard option."
+description: "Shadcn Voice Note. A hold-to-record voice note pill that morphs into a recorder and a player, with a live waveform, slide-to-cancel."
 url: https://avaraui.com/docs/nextjs/voice-note
 ---
 
 # Shadcn Voice Note
 
-A hold-to-record voice note component with dynamic audio waveform bars, slide-to-cancel gesture, and instant playback with a discard option.
-
-Press and hold the pill to record audio in real time. Sliding left cancels the recording, and releasing gives you an instant audio player with waveform seeking and a close/discard option.
+A hold-to-record voice note pill that morphs into a recorder and a player, with a live waveform, slide-to-cancel, slide-up-to-lock and scrubbable playback.
 
 ## Installation
 
@@ -27,35 +25,30 @@ npx shadcn@latest add @avara-ui/voice-note
 
 ## Voice Note
 
-Press and hold to record with live animated waveforms, slide left to cancel, and release to preview audio playback with close option.
+Hold to record: the pill grows and blurs into a live recorder. Slide left to cancel or up to lock, release to get a player you can play and scrub. Default on top, aurora below.
 
-- `holdLabel="Hold to record"` label displayed inside the pill during the idle state.
-- `slideCancelLabel="< Slide to cancel"` cancel hint shown underneath the pill during active recording.
+- `variant="default" | "aurora"` aurora is an inverted pill with a glow that follows your voice.
 
 ```tsx
 import { VoiceNote } from "@/components/custom/blocks/VoiceNoteBlock";
 
-export default function VoiceNoteInteractiveDemo() {
+export default function VoiceNoteDemo() {
   return (
-    <VoiceNote
-      holdLabel="Hold to record"
-      slideCancelLabel="< Slide to cancel"
-      onRecordComplete={(res) => {
-        console.log("Voice note recorded:", res);
-      }}
-      onCancel={() => {
-        console.log("Recording cancelled or discarded");
-      }}
-    />
+    <div className="w-full">
+      <div className="mx-auto flex w-full max-w-xl flex-col items-center gap-24 px-4 pb-14 pt-20 sm:px-6 md:px-8">
+        <VoiceNote variant="default" initialState="idle" />
+        <VoiceNote variant="aurora" initialState="idle" />
+      </div>
+    </div>
   );
 }
 ```
 
 ## About Shadcn Voice Note
 
-**What it is.** **Shadcn Voice Note** (`VoiceNote`) is a hold-to-record audio capture pill with real-time animated waveform bars, a slide-left-to-cancel gesture, and instant inline playback with waveform seeking and discard.
+**What it is.** **Shadcn Voice Note** (`VoiceNote`) is a hold-to-record audio capture pill with a live waveform that follows the microphone level, slide-left-to-cancel, slide-up-to-lock for hands-free recording, and inline playback with waveform scrubbing and discard. `variant` picks `default` or `aurora`.
 
-**How it is built.** Holding the pill starts recording and tracks pointer horizontal drag distance for cancellation; releasing transitions into a compact player and invokes `onRecordComplete` or `onCancel`.
+**How it is built.** One pill morphs its width between four faces (idle, holding, locked, recorded), blurring each face in and out. Recording uses `MediaRecorder` with an `AnalyserNode` for levels; without a microphone it falls back to a simulated waveform and a simulated player, so every state still works. It uses the dependency-free animated icon set and honours `prefers-reduced-motion`. Enter or Space starts a hands-free recording for keyboard users.
 
 **When to use it.** Use it for chat composers, voice feedback widgets, audio journaling apps, and customer support message inputs.
 
@@ -73,24 +66,26 @@ export default function VoiceNoteInteractiveDemo() {
 
 **Agent notes**
 
-- `VoiceNote` accepts `holdLabel`, `slideCancelLabel`, `themeColor`, `onRecordComplete`, and `onCancel`.
-- Supports press-and-hold recording, slide-left cancellation, and release-to-preview waveform playback.
-- Customize copy labels for localization directly via `holdLabel` and `slideCancelLabel`.
+- `VoiceNote` accepts `variant`, `holdLabel`, `slideCancelLabel`, `lockable`, `themeColor`, `onRecordComplete`, and `onCancel`.
+- Ask the user which look they want: `default` (calm white pill) or `aurora` (inverted pill with a mic-reactive glow).
+- Leave about 5rem above and 3rem below the pill: the lock chip and the cancel hint sit outside it.
 
 ## Props Reference
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| `variant` | `"default" \| "aurora"` | `"default"` | Skin of the pill. `aurora` is inverted with a glow that follows the mic level. |
+| `lockable` | `boolean` | `true` | Slide up while holding to lock into hands-free recording with stop and trash buttons. |
 | `holdLabel` | `string` | `"Hold to record"` | Label displayed inside the pill during the idle state. |
-| `slideCancelLabel` | `string` | `"< Slide to cancel"` | Subtext displayed underneath the pill during active recording. |
+| `slideCancelLabel` | `string` | `"Slide to cancel"` | Subtext displayed underneath the pill during active recording. |
 | `themeColor` | `string` | `undefined` | Custom theme accent color applied to the play button, active soundwave bars, and pulse indicators. |
 | `maxDuration` | `number` | `60` | Maximum recording duration in seconds before auto-completing. |
-| `minDuration` | `number` | `0.5` | Minimum duration in seconds required to accept the recording. A short tap below this threshold cancels the record immediately. |
+| `minDuration` | `number` | `0.4` | Minimum duration in seconds required to accept the recording. A short tap below this threshold cancels the record immediately. |
 | `enableMic` | `boolean` | `true` | Captures real audio via navigator.mediaDevices when microphone permission is granted. |
 | `initialState` | `"idle" \| "recording" \| "recorded"` | `"idle"` | Initial visual state for previews and testing. |
 | `onRecordStart` | `() => void` | `undefined` | Callback invoked when the user starts holding to record. |
 | `onRecordComplete` | `(result: VoiceNoteRecordResult) => void` | `undefined` | Callback invoked when recording successfully finishes. |
-| `onCancel` | `() => void` | `undefined` | Callback invoked when recording is cancelled or closed via the 'X' button. |
+| `onCancel` | `() => void` | `undefined` | Callback invoked when recording is cancelled (slide, short tap, trash) or a finished note is discarded. |
 
 ## Works with other components
 
@@ -102,15 +97,19 @@ Render `VoiceNote` and handle `onRecordComplete`. Users press and hold the pill 
 
 ## How do users cancel a recording before releasing?
 
-While holding the pill, sliding the pointer or finger to the left cancels the recording and fires `onCancel`. A tap shorter than `minDuration`, which is `0.5` seconds by default, also cancels immediately, so accidental presses do not create empty notes.
+While holding the pill, sliding the pointer or finger to the left cancels the recording and fires `onCancel`. A tap shorter than `minDuration`, which is `0.4` seconds by default, also cancels immediately, so accidental presses do not create empty notes.
 
 ## Can I customize the prompt text inside the pill?
 
-Yes. Pass custom strings to `holdLabel` and `slideCancelLabel` to adapt the prompts to your product or locale. The defaults are "Hold to record" while idle and a "Slide to cancel" hint while recording.
+Yes. Pass custom strings to `holdLabel` and `slideCancelLabel` to adapt the prompts to your product or locale. The defaults are "Hold to record" while idle and a "Slide to cancel" hint while holding.
 
 ## How do I limit how long a voice note can be?
 
 Set `maxDuration` in seconds. It defaults to `60`, and recording auto-completes when the limit is reached. `minDuration` is the shortest recording accepted. Use `onRecordStart`, `onRecordComplete` and `onCancel` to hook the lifecycle into your upload logic.
+
+## Can I record hands-free?
+
+Yes. Slide up while holding (`lockable`, on by default) and the pill locks with a stop button and a trash button. Keyboard users press Enter or Space on the pill to start a locked recording, and Escape cancels.
 
 ## Does VoiceNote ask for microphone permission?
 

@@ -83,8 +83,8 @@ export default function ScrollAccordionDemo({
   return (
     <div className="w-full">
       <div className="mx-auto w-full max-w-6xl p-4 sm:p-6 md:p-8">
-        {/* The scroll area: scrolling it moves through the rows, and it never hands the wheel to the page. */}
-        <div className="h-[620px] overflow-y-auto overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {/* The scroll area: scrolling it moves through the rows. Once it reaches either end, the wheel carries on to the page. */}
+        <div className="h-[620px] overflow-y-auto px-4 py-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [-webkit-mask-image:linear-gradient(to_bottom,transparent,black_32px,black_calc(100%-32px),transparent)] [mask-image:linear-gradient(to_bottom,transparent,black_32px,black_calc(100%-32px),transparent)]">
           <ScrollAccordionShowcase
             items={showcaseItems}
             displayMode={displayMode}
