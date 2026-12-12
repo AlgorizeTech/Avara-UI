@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowUpRight, X } from "lucide-react";
+import { ArrowUpRight, Plus, X } from "lucide-react";
 import {
   TemplatePage,
   type TemplatePreviewTab,
@@ -14,9 +14,9 @@ const NOVERA_IMAGES = {
   heroPortrait:
     "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=85",
   founderAvatar:
-    "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=300&q=85",
+    "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&h=600&q=85",
   tulipAccent:
-    "https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=600&q=85",
+    "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1000&q=85",
 };
 
 const NOVERA_NAV_LINKS = [
@@ -47,13 +47,13 @@ const NOVERA_CREATIONS: NoveraCreationItem[] = [
       {
         label: "GENERATIVE DESIGN",
         image:
-          "https://images.unsplash.com/photo-1585386959984-a4155224a1ad?auto=format&fit=crop&w=700&q=85",
+          "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=1000&q=85",
         alt: "Generative design product prototype on neutral studio backdrop",
       },
       {
         label: "CONCEPTUAL",
         image:
-          "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=85",
+          "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1000&q=85",
         alt: "Minimalist conceptual industrial object study",
       },
     ],
@@ -65,13 +65,13 @@ const NOVERA_CREATIONS: NoveraCreationItem[] = [
       {
         label: "ABSTRACT",
         image:
-          "https://images.unsplash.com/photo-1507646227500-4d389b0012be?auto=format&fit=crop&w=700&q=85",
+          "https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=1000&q=85",
         alt: "Minimalist industrial desk object on light studio surface",
       },
       {
         label: "DIGITAL ART",
         image:
-          "https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=700&q=85",
+          "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1000&q=85",
         alt: "Vibrant generative 3D digital artwork",
       },
     ],
@@ -83,13 +83,13 @@ const NOVERA_CREATIONS: NoveraCreationItem[] = [
       {
         label: "UI CONCEPTS",
         image:
-          "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=700&q=85",
+          "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1000&q=85",
         alt: "Futuristic hardware and interface concept",
       },
       {
         label: "MINIMALIST",
         image:
-          "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=700&q=85",
+          "https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=900&q=85",
         alt: "Minimalist dark digital interface pattern",
       },
     ],
@@ -101,13 +101,13 @@ const NOVERA_CREATIONS: NoveraCreationItem[] = [
       {
         label: "INDUSTRIAL DESIGN",
         image:
-          "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=700&q=85",
+          "https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?auto=format&fit=crop&w=1000&q=85",
         alt: "Compact industrial smart device prototype",
       },
       {
         label: "FUNCTIONAL",
         image:
-          "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=85",
+          "https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=900&q=85",
         alt: "Functional acoustic hardware prototype",
       },
     ],
@@ -119,13 +119,13 @@ const NOVERA_CREATIONS: NoveraCreationItem[] = [
       {
         label: "MATERIAL",
         image:
-          "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=700&q=85",
+          "https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=900&q=85",
         alt: "Synthetic sculptural material texture study",
       },
       {
         label: "REALISTIC",
         image:
-          "https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?auto=format&fit=crop&w=700&q=85",
+          "https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=900&q=85",
         alt: "Realistic architectural surface texture",
       },
     ],
@@ -134,15 +134,15 @@ const NOVERA_CREATIONS: NoveraCreationItem[] = [
 
 const NOVERA_BENTO_FACES = [
   {
-    src: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=85",
+    src: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&h=600&q=85",
     alt: "AI portrait study 1",
   },
   {
-    src: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=400&q=85",
+    src: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&h=600&q=85",
     alt: "AI portrait study 2",
   },
   {
-    src: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=400&q=85",
+    src: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&h=600&q=85",
     alt: "AI portrait study 3",
   },
 ];
@@ -158,12 +158,49 @@ const NOVERA_BENTO_WORDS = [
 
 const NOVERA_BENTO_IMAGES = {
   modelTrainer:
-    "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=900&q=85",
+    "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&h=600&q=85",
   bottomLeftThumb:
-    "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=400&q=85",
+    "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&h=600&q=85",
   bottomRightThumb:
-    "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=85",
+    "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&h=600&q=85",
 };
+
+const NOVERA_VISION_IMAGES = {
+  topSunlit:
+    "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=85",
+  centerObject:
+    "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=1000&q=85",
+  bottomOrange:
+    "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1000&q=85",
+};
+
+const NOVERA_VISION_AVATARS = [
+  {
+    src: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=160&h=160&q=80",
+    alt: "Visionary creator 1",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=160&h=160&q=80",
+    alt: "Visionary creator 2",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=160&h=160&q=80",
+    alt: "Visionary creator 3",
+  },
+];
+
+function NoveraSparkleMark({ className }: { className?: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      className={cn("size-5 text-white/90 @md:size-6", className)}
+    >
+      <path d="M12 0C12.35 8.2 15.8 11.65 24 12C15.8 12.35 12.35 15.8 12 24C11.65 15.8 8.2 12.35 0 12C8.2 11.65 11.65 8.2 12 0Z" />
+    </svg>
+  );
+}
 
 const NOVERA_TOP_PILLS = [
   { label: "Future Creation", active: false },
@@ -953,6 +990,203 @@ function NoveraLandingPreview({
           <div className="mt-12 border-b border-white/[0.12] @md:mt-16" />
         </div>
       </section>
+
+      {/* Visionaries Manifesto Section */}
+      <section
+        id="novera-vision"
+        className="relative z-10 overflow-x-clip px-4 pt-12 pb-16 @md:px-8 @md:pt-16 @md:pb-24 @4xl:px-10 @4xl:pt-20 @4xl:pb-28"
+      >
+        <div className="relative mx-auto w-full max-w-[1440px] py-8 @md:py-12">
+          {/* 4 Corner Sparkle Marks */}
+          <NoveraSparkleMark className="pointer-events-none absolute top-0 left-0" />
+          <NoveraSparkleMark className="pointer-events-none absolute top-0 right-0" />
+          <NoveraSparkleMark className="pointer-events-none absolute bottom-0 left-0" />
+          <NoveraSparkleMark className="pointer-events-none absolute right-0 bottom-0" />
+
+          <div className="mx-auto w-full max-w-[1080px]">
+            {/* Top Floating Photo + Pill Tags */}
+            <div className="flex flex-col gap-6 @md:flex-row @md:items-center @md:justify-between">
+              <motion.div
+                initial={
+                  prefersReducedMotion
+                    ? false
+                    : { opacity: 0, scale: 0.92, y: 12 }
+                }
+                whileInView={
+                  prefersReducedMotion ? undefined : { opacity: 1, scale: 1, y: 0 }
+                }
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                className="ml-8 size-[78px] overflow-hidden rounded-[18px] bg-[#2a1a12] @md:ml-[10%] @md:size-[88px] @4xl:size-[96px]"
+              >
+                <img
+                  src={NOVERA_VISION_IMAGES.topSunlit}
+                  alt="Warm sunlit architectural interior"
+                  className="h-full w-full object-cover"
+                />
+              </motion.div>
+
+              <motion.div
+                initial={
+                  prefersReducedMotion ? false : { opacity: 0, y: 10 }
+                }
+                whileInView={
+                  prefersReducedMotion ? undefined : { opacity: 1, y: 0 }
+                }
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{
+                  duration: 0.5,
+                  delay: 0.08,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="flex flex-wrap items-center gap-1.5 @md:pr-[16%]"
+              >
+                {NOVERA_TOP_PILLS.map((pill) => (
+                  <span
+                    key={pill.label}
+                    className="rounded-full border border-white/25 bg-white/[0.03] px-3.5 py-1 text-[9.5px] font-normal tracking-[-0.01em] text-white/85 @4xl:text-[10.5px]"
+                  >
+                    {pill.label}
+                  </span>
+                ))}
+              </motion.div>
+            </div>
+
+            {/* Giant 4-Line Manifesto Typography with Overlapping Object Card */}
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+              whileInView={
+                prefersReducedMotion ? undefined : { opacity: 1, y: 0 }
+              }
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{
+                duration: 0.65,
+                delay: 0.1,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="relative mt-6 @md:mt-8"
+            >
+              <h2
+                className={cn(
+                  "text-[clamp(2.2rem,8.4cqi,6.4rem)] leading-[1.03] font-normal tracking-[-0.01em] text-[#F5F5F7] uppercase select-none",
+                  audiowide.className,
+                )}
+              >
+                <span className="flex flex-wrap items-center gap-4 @md:gap-7">
+                  <span>FOR THE</span>
+                  <NoveraCopyrightMark className="size-8 shrink-0 @md:size-10" />
+                </span>
+                <span className="block">VISIONARIES</span>
+                <span className="block">FUELING THE</span>
+              </h2>
+
+              {/* Overlapping Floating Center Card */}
+              <motion.div
+                initial={
+                  prefersReducedMotion
+                    ? false
+                    : { opacity: 0, scale: 0.9, y: 16 }
+                }
+                whileInView={
+                  prefersReducedMotion ? undefined : { opacity: 1, scale: 1, y: 0 }
+                }
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{
+                  duration: 0.6,
+                  delay: 0.18,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="pointer-events-none relative z-20 my-4 size-[118px] overflow-hidden rounded-[20px] bg-[#d8d3c9] shadow-[0_22px_50px_rgba(0,0,0,0.5)] @md:absolute @md:top-[36%] @md:left-[26%] @md:my-0 @md:size-[136px] @4xl:size-[156px]"
+              >
+                <img
+                  src={NOVERA_VISION_IMAGES.centerObject}
+                  alt="Tactile woven object in warm natural light"
+                  className="h-full w-full object-cover"
+                />
+              </motion.div>
+
+              {/* Line 4: WAVE. + Inline Editorial Copy + Bottom-Right Orange Card */}
+              <div className="relative flex flex-col gap-5 @md:flex-row @md:items-end @md:gap-8">
+                <span
+                  className={cn(
+                    "text-[clamp(2.2rem,8.4cqi,6.4rem)] leading-[1.03] font-normal tracking-[-0.01em] text-[#F5F5F7] uppercase select-none",
+                    audiowide.className,
+                  )}
+                >
+                  WAVE.
+                </span>
+
+                <p className="max-w-[240px] pb-2 text-[10px] leading-[1.48] tracking-[-0.01em] text-white/65 @md:pb-3 @4xl:text-[11px]">
+                  Creation isn&apos;t just about making—it&apos;s about
+                  transforming possibilities. Join the evolution of AI-powered
+                  creativity.
+                </p>
+
+                <motion.div
+                  initial={
+                    prefersReducedMotion
+                      ? false
+                      : { opacity: 0, scale: 0.9, y: 16 }
+                  }
+                  whileInView={
+                    prefersReducedMotion
+                      ? undefined
+                      : { opacity: 1, scale: 1, y: 0 }
+                  }
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{
+                    duration: 0.6,
+                    delay: 0.24,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="size-[92px] shrink-0 overflow-hidden rounded-[20px] bg-[#d9480f] @md:ml-auto @md:-mb-12 @md:size-[104px] @4xl:size-[116px]"
+                >
+                  <img
+                    src={NOVERA_VISION_IMAGES.bottomOrange}
+                    alt="Sculptural glowing amber vessel"
+                    className="h-full w-full object-cover"
+                  />
+                </motion.div>
+              </div>
+            </motion.div>
+
+            {/* Bottom-Center Avatar Row + Plus Button */}
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+              whileInView={
+                prefersReducedMotion ? undefined : { opacity: 1, y: 0 }
+              }
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{
+                duration: 0.5,
+                delay: 0.26,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="mt-12 flex items-center justify-center gap-2 @md:mt-16"
+            >
+              {NOVERA_VISION_AVATARS.map((avatar) => (
+                <div
+                  key={avatar.alt}
+                  className="size-10 overflow-hidden rounded-full border border-white/15 bg-[#202024] @md:size-11"
+                >
+                  <img
+                    src={avatar.src}
+                    alt={avatar.alt}
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+              ))}
+              <a
+                href="#novera-hero"
+                aria-label="Join the Novera community"
+                className="inline-flex size-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.08] text-white/80 transition-colors hover:bg-white/[0.16] hover:text-white @md:size-11"
+              >
+                <Plus className="size-4" strokeWidth={1.75} />
+              </a>
+            </motion.div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
@@ -1028,6 +1262,14 @@ export function NoveraTemplateView() {
             title: "Bento Showcase Grid",
             description:
               "2x3 asymmetric bento grid combining NOVERA FACES, AI MODEL TRAINER, MORPHING OBJECTS cards, pill cluster, and interactive keyword list.",
+          },
+          {
+            id: "home",
+            number: "04",
+            path: "/#novera-vision",
+            title: "Visionaries Manifesto",
+            description:
+              "Four-corner sparkle stage with giant Audiowide manifesto statement, overlapping tactile object cards, and community avatar row.",
           },
         ],
       }}
