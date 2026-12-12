@@ -409,6 +409,59 @@ const NOVERA_WORD_STACK = [
   "Built with AI",
 ];
 
+function NoveraWordStack({
+  activeIdx,
+  onSelect,
+  animateOnMount = false,
+  textClassName,
+  className,
+}: {
+  activeIdx: number;
+  onSelect: (idx: number) => void;
+  animateOnMount?: boolean;
+  textClassName?: string;
+  className?: string;
+}) {
+  const prefersReducedMotion = Boolean(useReducedMotion());
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true, amount: 0.25 });
+  const isRevealed = prefersReducedMotion || animateOnMount || inView;
+
+  return (
+    <div ref={ref} className={cn("flex flex-col items-start", className)}>
+      {NOVERA_WORD_STACK.map((word, idx) => {
+        const isActive = idx === activeIdx;
+        return (
+          <motion.button
+            key={`${word}-${idx}`}
+            type="button"
+            onMouseEnter={() => onSelect(idx)}
+            onClick={() => onSelect(idx)}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 28 }}
+            animate={
+              isRevealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 28 }
+            }
+            transition={{
+              duration: 0.65,
+              delay: 0.08 + idx * 0.08,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className={cn(
+              "cursor-pointer text-left leading-[1.16] tracking-[-0.03em] transition-colors duration-200",
+              textClassName,
+              isActive
+                ? "font-medium text-white"
+                : "font-normal text-white/35 hover:text-white/70",
+            )}
+          >
+            {word}
+          </motion.button>
+        );
+      })}
+    </div>
+  );
+}
+
 function NoveraCopyrightMark({ className }: { className?: string }) {
   return (
     <svg
@@ -551,18 +604,24 @@ function NoveraLandingPreview({
           <div className="relative z-20 grid grid-cols-1 gap-8 @lg:grid-cols-12 @lg:items-start @lg:gap-4">
             {/* Left Column */}
             <div className="flex flex-col justify-between gap-8 @lg:col-span-3 @lg:min-h-[300px] @4xl:min-h-[350px]">
-              <motion.div
-                initial={
-                  prefersReducedMotion ? false : { opacity: 0, y: 12 }
-                }
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                className="flex flex-col gap-0.5 text-[11px] leading-[1.45] font-medium tracking-[-0.01em] text-white/90 @4xl:text-[12px]"
-              >
-                <span>Envision</span>
-                <span>Compose</span>
-                <span>Amplify</span>
-              </motion.div>
+              <div className="flex flex-col gap-0.5 text-[11px] leading-[1.45] font-medium tracking-[-0.01em] text-white/90 @4xl:text-[12px]">
+                {["Envision", "Compose", "Amplify"].map((word, idx) => (
+                  <motion.span
+                    key={word}
+                    initial={
+                      prefersReducedMotion ? false : { opacity: 0, y: 28 }
+                    }
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      duration: 0.65,
+                      delay: 0.08 + idx * 0.08,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                  >
+                    {word}
+                  </motion.span>
+                ))}
+              </div>
 
               <motion.div
                 initial={
@@ -581,11 +640,13 @@ function NoveraLandingPreview({
 
               <motion.p
                 initial={
-                  prefersReducedMotion ? false : { opacity: 0, y: 14 }
+                  prefersReducedMotion
+                    ? false
+                    : { clipPath: "inset(0% 100% 0% 0%)", opacity: 0.4 }
                 }
-                animate={{ opacity: 1, y: 0 }}
+                animate={{ clipPath: "inset(0% 0% 0% 0%)", opacity: 1 }}
                 transition={{
-                  duration: 0.55,
+                  duration: 1.2,
                   delay: 0.16,
                   ease: [0.22, 1, 0.36, 1],
                 }}
@@ -627,38 +688,13 @@ function NoveraLandingPreview({
             </div>
 
             {/* Right Column: Interactive Typographic Stack */}
-            <motion.div
-              initial={
-                prefersReducedMotion ? false : { opacity: 0, x: 16 }
-              }
-              animate={{ opacity: 1, x: 0 }}
-              transition={{
-                duration: 0.6,
-                delay: 0.14,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="flex flex-col items-start @lg:col-span-4 @lg:pl-10 @4xl:pl-16"
-            >
-              {NOVERA_WORD_STACK.map((word, idx) => {
-                const isActive = idx === activeStackIdx;
-                return (
-                  <button
-                    key={`${word}-${idx}`}
-                    type="button"
-                    onMouseEnter={() => setActiveStackIdx(idx)}
-                    onClick={() => setActiveStackIdx(idx)}
-                    className={cn(
-                      "cursor-pointer text-left text-[1.3rem] leading-[1.16] tracking-[-0.03em] transition-colors duration-200 @md:text-[1.55rem] @4xl:text-[1.85rem]",
-                      isActive
-                        ? "font-medium text-white"
-                        : "font-normal text-white/35 hover:text-white/70",
-                    )}
-                  >
-                    {word}
-                  </button>
-                );
-              })}
-            </motion.div>
+            <NoveraWordStack
+              activeIdx={activeStackIdx}
+              onSelect={setActiveStackIdx}
+              animateOnMount
+              className="@lg:col-span-4 @lg:pl-10 @4xl:pl-16"
+              textClassName="text-[1.3rem] @md:text-[1.55rem] @4xl:text-[1.85rem]"
+            />
           </div>
 
           {/* Giant Display Wordmark (N bright, OVE muted behind portrait, RA bright) */}
@@ -1543,27 +1579,11 @@ function NoveraLandingPreview({
                 )}
               </div>
 
-              <div className="flex flex-col items-start">
-                {NOVERA_WORD_STACK.map((word, idx) => {
-                  const isActive = idx === activeFooterWordIdx;
-                  return (
-                    <button
-                      key={`footer-${word}-${idx}`}
-                      type="button"
-                      onMouseEnter={() => setActiveFooterWordIdx(idx)}
-                      onClick={() => setActiveFooterWordIdx(idx)}
-                      className={cn(
-                        "cursor-pointer text-left text-[1.25rem] leading-[1.16] tracking-[-0.03em] transition-colors duration-200 @md:text-[1.5rem] @4xl:text-[1.75rem]",
-                        isActive
-                          ? "font-medium text-white"
-                          : "font-normal text-white/35 hover:text-white/70",
-                      )}
-                    >
-                      {word}
-                    </button>
-                  );
-                })}
-              </div>
+              <NoveraWordStack
+                activeIdx={activeFooterWordIdx}
+                onSelect={setActiveFooterWordIdx}
+                textClassName="text-[1.25rem] @md:text-[1.5rem] @4xl:text-[1.75rem]"
+              />
             </div>
           </div>
 
