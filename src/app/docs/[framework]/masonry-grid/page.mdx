@@ -26,7 +26,7 @@ A photo and note wall with blur-in tiles and hover captions, plus the bare `Maso
         },
       ],
       props: { variant: "gallery" },
-      usage: extractCode("src/preview/demos/masonry-grid-examples/gallery.tsx"),
+      usage: { gsap: extractCode("src/preview/demos/masonry-grid-examples/gallery.tsx"), motion: extractCode("src/preview/demos/masonry-grid-motion-examples/gallery.tsx") },
       code: extractMotionCode("src/components/custom/blocks/MasonryGridBlock.tsx"),
     },
     {
@@ -34,14 +34,14 @@ A photo and note wall with blur-in tiles and hover captions, plus the bare `Maso
       ground: "stone",
       description: "Tighter gaps, four columns on wide screens and a quicker stagger.",
       props: { variant: "compact" },
-      usage: extractCode("src/preview/demos/masonry-grid-examples/compact-wall.tsx"),
+      usage: { gsap: extractCode("src/preview/demos/masonry-grid-examples/compact-wall.tsx"), motion: extractCode("src/preview/demos/masonry-grid-motion-examples/compact-wall.tsx") },
     },
     {
       title: "Your own tiles",
       ground: "stone",
       description: "`MasonryGrid` alone flows whatever `renderItem` returns, with the same entrance and reflow.",
       props: { variant: "tiles" },
-      usage: extractCode("src/preview/demos/masonry-grid-examples/custom-tiles.tsx"),
+      usage: { gsap: extractCode("src/preview/demos/masonry-grid-examples/custom-tiles.tsx"), motion: extractCode("src/preview/demos/masonry-grid-motion-examples/custom-tiles.tsx") },
     },
   ]}
 />

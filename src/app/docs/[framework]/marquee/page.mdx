@@ -57,17 +57,21 @@ ${marqueeSponsors}
 
 export default function LogoCloud() {
   return (
-    <MarqueeBlock speed="slow" gap="3rem" fade pauseOnHover className="py-2">
-      {sponsors.map((s) => (
-        <img
-          key={s.title}
-          src={s.image}
-          alt={s.title}
-          data-marquee-item
-          className="h-7 w-auto max-w-32 shrink-0 object-contain opacity-50 brightness-0 transition-[filter,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:opacity-100 hover:brightness-100 hover:invert-0 dark:invert sm:h-9 sm:max-w-40"
-        />
-      ))}
-    </MarqueeBlock>
+    <div className="w-full">
+      <div className="w-full p-4 sm:p-6 md:p-8">
+        <MarqueeBlock speed="slow" gap="3rem" fade pauseOnHover className="py-2">
+          {sponsors.map((s) => (
+            <img
+              key={s.title}
+              src={s.image}
+              alt={s.title}
+              data-marquee-item
+              className="h-7 w-auto max-w-32 shrink-0 object-contain opacity-50 brightness-0 transition-[filter,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:opacity-100 hover:brightness-100 hover:invert-0 dark:invert sm:h-9 sm:max-w-40"
+            />
+          ))}
+        </MarqueeBlock>
+      </div>
+    </div>
   );
 }`;
 
@@ -77,11 +81,15 @@ ${marqueeTech}
 
 export default function TechStack() {
   return (
-    <MarqueeBlock direction="right" speed="slow" gap="0.75rem" fade pauseOnHover className="py-5">
-      {tech.map((t) => (
-        <MarqueeLogo key={t.name} name={t.name} mark={<img src={t.src} alt="" />} />
-      ))}
-    </MarqueeBlock>
+    <div className="w-full">
+      <div className="w-full p-4 sm:p-6 md:p-8">
+        <MarqueeBlock direction="right" speed="slow" gap="0.75rem" fade pauseOnHover className="py-5">
+          {tech.map((t) => (
+            <MarqueeLogo key={t.name} name={t.name} mark={<img src={t.src} alt="" />} />
+          ))}
+        </MarqueeBlock>
+      </div>
+    </div>
   );
 }`;
 
@@ -91,17 +99,21 @@ ${marqueeQuotes}
 
 export default function TestimonialWall() {
   return (
-    <div className="mx-auto grid max-w-3xl grid-cols-1 gap-4 sm:grid-cols-2">
-      <MarqueeBlock direction="up" speed={60} gap="1rem" fade pauseOnHover className="h-[24rem] px-2 sm:h-[28rem]">
-        {quotes.slice(0, 3).map((q) => (
-          <MarqueeQuote key={q.name} {...q} className="w-full sm:w-full" />
-        ))}
-      </MarqueeBlock>
-      <MarqueeBlock direction="down" speed={60} gap="1rem" fade pauseOnHover className="hidden h-[28rem] px-2 sm:flex">
-        {quotes.slice(3).map((q) => (
-          <MarqueeQuote key={q.name} {...q} className="w-full sm:w-full" />
-        ))}
-      </MarqueeBlock>
+    <div className="w-full">
+      <div className="w-full p-4 sm:p-6 md:p-8">
+        <div className="mx-auto grid max-w-3xl grid-cols-1 gap-4 sm:grid-cols-2">
+          <MarqueeBlock direction="up" speed={60} gap="1rem" fade pauseOnHover className="h-[24rem] px-2 sm:h-[28rem]">
+            {quotes.slice(0, 3).map((q) => (
+              <MarqueeQuote key={q.name} {...q} className="w-full sm:w-full" />
+            ))}
+          </MarqueeBlock>
+          <MarqueeBlock direction="down" speed={60} gap="1rem" fade pauseOnHover className="hidden h-[28rem] px-2 sm:flex">
+            {quotes.slice(3).map((q) => (
+              <MarqueeQuote key={q.name} {...q} className="w-full sm:w-full" />
+            ))}
+          </MarqueeBlock>
+        </div>
+      </div>
     </div>
   );
 }`;
@@ -112,17 +124,21 @@ ${marqueeImages}
 
 export default function PhotoStrip() {
   return (
-    <MarqueeBlock speed="slow" gap="1rem" fade pauseOnHover focusOnHover className="py-5">
-      {images.map((src) => (
-        <div
-          key={src}
-          data-marquee-item
-          className="h-32 w-48 shrink-0 overflow-hidden rounded-[1.25rem] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] sm:h-40 sm:w-56"
-        >
-          <img src={src} alt="Landscape" className="size-full object-cover" />
-        </div>
-      ))}
-    </MarqueeBlock>
+    <div className="w-full">
+      <div className="w-full p-4 sm:p-6 md:p-8">
+        <MarqueeBlock speed="slow" gap="1rem" fade pauseOnHover focusOnHover className="py-5">
+          {images.map((src) => (
+            <div
+              key={src}
+              data-marquee-item
+              className="h-32 w-48 shrink-0 overflow-hidden rounded-[1.25rem] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] sm:h-40 sm:w-56"
+            >
+              <img src={src} alt="Landscape" className="size-full object-cover" />
+            </div>
+          ))}
+        </MarqueeBlock>
+      </div>
+    </div>
   );
 }`;
 

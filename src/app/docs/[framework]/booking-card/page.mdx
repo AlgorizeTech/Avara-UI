@@ -13,25 +13,49 @@ A surface-neutral compound appointment widget (`BookingCard`, `BookingCard.Days`
 export const usageCard = `"use client";
 
 import { BookingCard } from "@/components/custom/blocks/BookingCardBlock";
+import { cn } from "@/lib/utils";
 
-const SLOTS = [{ label: "9:00 AM" }, { label: "10:00 AM" }, { label: "11:00 AM", taken: true }, { label: "1:00 PM" }, { label: "2:00 PM" }, { label: "3:00 PM" }];
+const SLOTS = [
+  { label: "09:00" },
+  { label: "10:00" },
+  { label: "11:00", taken: true },
+  { label: "13:00" },
+  { label: "14:00" },
+  { label: "15:00" },
+  { label: "16:00", taken: true },
+  { label: "18:00" },
+  { label: "19:00" },
+];
+
+function Card({ className }: { className?: string }) {
+  return (
+    <BookingCard
+      className={cn("p-6 sm:p-7", className)}
+      onBook={() => new Promise((resolve) => setTimeout(resolve, 900))}
+    >
+      <div className="flex items-center justify-between gap-3">
+        <h2 className="text-lg font-semibold tracking-tight">Book Appointment</h2>
+        <BookingCard.Month />
+      </div>
+      <p className="mt-3 text-sm text-muted-foreground">
+        Choose a day and time that works for you.
+      </p>
+      <BookingCard.Days className="-mx-1 mt-5" unavailable={(d) => d.getDay() === 0} />
+      <BookingCard.Times slots={SLOTS} />
+      <BookingCard.Submit className="mt-6">Book appointment</BookingCard.Submit>
+      <BookingCard.Confirmation
+        title="Appointment confirmed"
+        description="Your appointment is booked, and a confirmation is on its way to your inbox. Please arrive 10 minutes early."
+      />
+    </BookingCard>
+  );
+}
 
 export default function Booking() {
   return (
-    <div className="w-full max-w-md rounded-[2rem] bg-[#F7F7F6] p-3 dark:bg-background/50">
-      <div className="rounded-[1.75rem] bg-card text-card-foreground shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]">
-        <BookingCard
-          className="flex h-full flex-col gap-5 p-6"
-          onBook={async ({ day, slot }) => {
-            await fetch("/api/book", { method: "POST", body: JSON.stringify({ day, slot }) });
-          }}
-        >
-          <h2 className="text-lg font-semibold tracking-tight">Book an appointment</h2>
-          <BookingCard.Days unavailable={(d) => d.getDay() === 0} />
-          <BookingCard.Times slots={SLOTS} />
-          <BookingCard.Submit className="mt-auto" />
-          <BookingCard.Confirmation withName="Dr. Nair" place="Riverside Heart & Medical Group" />
-        </BookingCard>
+    <div className="mx-auto w-full max-w-xl">
+      <div className="rounded-[1.75rem] bg-card text-card-foreground ring-1 ring-[#F7F7F6] dark:ring-border/60 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]">
+        <Card />
       </div>
     </div>
   );
@@ -42,24 +66,48 @@ export const usageLiquidGlass = `"use client";
 
 import { BookingCard } from "@/components/custom/blocks/BookingCardBlock";
 import { GlassBackdrop } from "@/components/custom/blocks/GlassPanelBlock";
+import { cn } from "@/lib/utils";
 
-const SLOTS = [{ label: "9:00 AM" }, { label: "10:00 AM" }, { label: "11:00 AM", taken: true }, { label: "1:00 PM" }, { label: "2:00 PM" }, { label: "3:00 PM" }];
+const SLOTS = [
+  { label: "09:00" },
+  { label: "10:00" },
+  { label: "11:00", taken: true },
+  { label: "13:00" },
+  { label: "14:00" },
+  { label: "15:00" },
+  { label: "16:00", taken: true },
+  { label: "18:00" },
+  { label: "19:00" },
+];
+
+function Card({ className }: { className?: string }) {
+  return (
+    <BookingCard
+      className={cn("p-6 sm:p-7", className)}
+      onBook={() => new Promise((resolve) => setTimeout(resolve, 900))}
+    >
+      <div className="flex items-center justify-between gap-3">
+        <h2 className="text-lg font-semibold tracking-tight">Book Appointment</h2>
+        <BookingCard.Month />
+      </div>
+      <p className="mt-3 text-sm text-muted-foreground">
+        Choose a day and time that works for you.
+      </p>
+      <BookingCard.Days className="-mx-1 mt-5" unavailable={(d) => d.getDay() === 0} />
+      <BookingCard.Times slots={SLOTS} />
+      <BookingCard.Submit className="mt-6">Book appointment</BookingCard.Submit>
+      <BookingCard.Confirmation
+        title="Appointment confirmed"
+        description="Your appointment is booked, and a confirmation is on its way to your inbox. Please arrive 10 minutes early."
+      />
+    </BookingCard>
+  );
+}
 
 export default function Booking() {
   return (
-    <GlassBackdrop variant="liquid-glass" className="w-full max-w-full h-full min-h-full rounded-[36px]">
-      <BookingCard
-        className="col-span-full flex h-full flex-col gap-5 p-6"
-        onBook={async ({ day, slot }) => {
-          await fetch("/api/book", { method: "POST", body: JSON.stringify({ day, slot }) });
-        }}
-      >
-        <h2 className="text-lg font-semibold tracking-tight">Book an appointment</h2>
-        <BookingCard.Days unavailable={(d) => d.getDay() === 0} />
-        <BookingCard.Times slots={SLOTS} />
-        <BookingCard.Submit className="mt-auto" />
-        <BookingCard.Confirmation withName="Dr. Nair" place="Riverside Heart & Medical Group" />
-      </BookingCard>
+    <GlassBackdrop variant="liquid-glass" className="w-full max-w-full h-auto min-h-0 lg:h-full lg:min-h-[560px] rounded-[var(--radius-3xl,2rem)]">
+      <Card className="col-span-full" />
     </GlassBackdrop>
   );
 }

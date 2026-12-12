@@ -23,11 +23,15 @@ import { FAQSection } from "@/components/custom/blocks/FAQSectionBlock";
 
 export default function FAQExample() {
   return (
-    <FAQSection
-      eyebrow="Common Queries"
-      title="Frequently Asked Questions"
-      description="Everything you need to know about using Docs UI, component integration, licensing, and custom styling."
-    />
+    <div className="w-full">
+      <FAQSection
+        eyebrow="Common Queries"
+        title="Frequently Asked Questions"
+        description="Everything you need to know about using Docs UI, component integration, licensing, and custom styling."
+        showGlows
+        className="py-10 md:py-16 border-0"
+      />
+    </div>
   );
 }
 `;
@@ -40,8 +44,11 @@ export default function TwoColumnFAQExample() {
   return (
     <FAQSection
       variant="two-column"
+      eyebrow="Common Queries"
       title="Questions people ask before they install."
       description="Short answers on licensing, theming and where the components run. If yours isn't here, we read every message."
+      showGlows
+      className="border-0 shadow-none bg-transparent px-2 sm:px-6"
     />
   );
 }

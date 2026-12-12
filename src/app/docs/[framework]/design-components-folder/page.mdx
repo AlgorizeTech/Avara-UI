@@ -13,7 +13,13 @@ An animated folder (`DesignComponentsFolder`) that fans out eight component prev
 export const usageFolder = `import { DesignComponentsFolder } from "@/components/custom/blocks/DesignComponentsFolder";
 
 export default function Showcase() {
-  return <DesignComponentsFolder />;
+  return (
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-xl p-4 sm:p-6 md:p-8">
+        <DesignComponentsFolder color="primary" disableLinks={true} />
+      </div>
+    </div>
+  );
 }`;
 
 <ExampleShowcase headingLevel={2}
@@ -44,7 +50,13 @@ export default function Showcase() {
 export const usageCards = `import { DesignFolderCards } from "@/components/custom/blocks/DesignFolderCards";
 
 export default function Showcase() {
-  return <DesignFolderCards />;
+  return (
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-xl p-4 sm:p-6 md:p-8">
+        <DesignFolderCards color="primary" />
+      </div>
+    </div>
+  );
 }`;
 
 <ExampleShowcase minHeight={380}

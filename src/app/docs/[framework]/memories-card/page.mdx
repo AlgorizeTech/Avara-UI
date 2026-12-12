@@ -10,6 +10,8 @@ import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 
 An interactive 3D-tilting photo card stack (`MemoriesCard`) with a fanned background deck, drag-to-cycle gestures, and `onCardChange` index tracking.
 
+export const toMotion = (code) => code.replace("/blocks/MemoriesCardBlock", "/blocks/motion/MemoriesCardBlock");
+
 export const memoriesData = `const memories: MemoryItem[] = [
   {
     id: "m1",
@@ -69,10 +71,12 @@ export default function TravelDeck() {
 
   // Fires every time a card is sent to the back of the deck.
   return (
-    <>
-      <MemoriesCard items={memories} onCardChange={setActive} />
-      <p>Showing {memories[active].title}</p>
-    </>
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-xl p-4 sm:p-6 md:p-8">
+        <MemoriesCard items={memories} onCardChange={setActive} />
+        <p>Showing {memories[active].title}</p>
+      </div>
+    </div>
   );
 }`;
 
@@ -84,7 +88,13 @@ ${memoriesData}
 
 export default function TravelDeck() {
   // The caption sits on the photo, over a soft blur that keeps the text legible.
-  return <MemoriesCard variant="overlay" items={memories} />;
+  return (
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-xl p-4 sm:p-6 md:p-8">
+        <MemoriesCard variant="overlay" items={memories} />
+      </div>
+    </div>
+  );
 }`;
 
 <ExampleShowcase minHeight={490} headingLevel={2}
@@ -109,7 +119,7 @@ export default function TravelDeck() {
       ],
       props: { showIndex: false },
       ground: "stone",
-      usage: usageOnChange,
+      usage: { gsap: usageOnChange, motion: toMotion(usageOnChange) },
       code: extractMotionCode("src/components/custom/blocks/MemoriesCardBlock.tsx"),
     },
     {
@@ -123,7 +133,7 @@ export default function TravelDeck() {
       ],
       props: { variant: "overlay" },
       ground: "stone",
-      usage: usageOverlay,
+      usage: { gsap: usageOverlay, motion: toMotion(usageOverlay) },
       code: extractMotionCode("src/components/custom/blocks/MemoriesCardBlock.tsx"),
     },
   ]}

@@ -10,23 +10,122 @@ import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 
 A file upload suite: a drag-and-drop dropzone in three designs, an upload queue with progress and retry, and a folder drop target.
 
-export const usageTray = `import { Dropzone } from "@/components/custom/blocks/UploadBlock";
+export const uploadHook = `const fake = (name: string, type: string, bytes: number) =>
+  new File([new ArrayBuffer(bytes)], name, { type });
+
+/** The queue opens with work already in flight, so it is alive at once. */
+const seed = (): FileUploadState[] => [
+  { id: "s1", file: fake("quarterly-report.pdf", "application/pdf", 2_400_000), progress: 42, status: "uploading", timeLeft: 9 },
+  { id: "s2", file: fake("launch-teaser.mp4", "video/mp4", 48_000_000), progress: 66, status: "uploading", timeLeft: 21 },
+  { id: "s3", file: fake("brand-guidelines.pdf", "application/pdf", 5_100_000), progress: 100, status: "success", timeLeft: 0 },
+];
+
+/**
+ * Pretend uploads: one clock moves every running row, and about a third fail at 88%.
+ * Replace the clock with your own requests and update each row's progress and status.
+ */
+function useFakeUploads(initial: () => FileUploadState[]) {
+  const [files, setFiles] = useState<FileUploadState[]>(initial);
+  const doomed = useRef<Set<string>>(new Set());
+
+  // One clock moves every upload that is running.
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      setFiles((list) =>
+        list.map((f) => {
+          if (f.status !== "uploading") return f;
+          const next = f.progress + Math.random() * 6 + 2;
+          if (doomed.current.has(f.id) && next >= 88) {
+            doomed.current.delete(f.id);
+            return { ...f, progress: 88, status: "error", errorMessage: "Connection lost", timeLeft: undefined };
+          }
+          if (next >= 100) return { ...f, progress: 100, status: "success", timeLeft: 0 };
+          return { ...f, progress: next, timeLeft: Math.max(1, Math.ceil((100 - next) / 7)) };
+        }),
+      );
+    }, 450);
+    return () => window.clearInterval(id);
+  }, []);
+
+  const add = useCallback((dropped: File[]) => {
+    const rows = dropped.map<FileUploadState>((file) => {
+      const id = Math.random().toString(36).slice(2);
+      if (Math.random() > 0.65) doomed.current.add(id);
+      return {
+        id,
+        file,
+        progress: 0,
+        status: "uploading",
+        previewUrl: file.type.startsWith("image/") ? URL.createObjectURL(file) : undefined,
+      };
+    });
+    setFiles((list) => [...rows, ...list]);
+  }, []);
+
+  const retry = useCallback((id: string) => {
+    setFiles((list) => list.map((f) => (f.id === id ? { ...f, status: "uploading", errorMessage: undefined } : f)));
+  }, []);
+
+  const remove = useCallback((id: string) => {
+    setFiles((list) => list.filter((f) => f.id !== id));
+  }, []);
+
+  return { files, add, retry, remove };
+}`;
+
+export const uploadImports = (names) => `"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  ${names}
+} from "@/components/custom/blocks/UploadBlock";
+`;
+
+export const usageTray = `${uploadImports("Dropzone,\n  type FileUploadState,")}
+${uploadHook}
 
 export default function UploadCard() {
+  const { files, add, retry, remove } = useFakeUploads(() => []);
+
   return (
-    <Dropzone
-      accept="image/*,application/pdf"
-      maxSize={50}
-      onFilesDrop={(files) => console.log(files)}
-    />
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-lg p-4 sm:p-6 md:p-8">
+        <Dropzone
+          variant="tray"
+          onFilesDrop={add}
+          items={files}
+          onItemRetry={retry}
+          onItemRemove={remove}
+          accept="image/*,application/pdf,video/mp4"
+          maxSize={50}
+        />
+      </div>
+    </div>
   );
 }`;
 
-export const usageInline = `import { Dropzone } from "@/components/custom/blocks/UploadBlock";
+export const usageInline = `${uploadImports("Dropzone,\n  type FileUploadState,")}
+${uploadHook}
 
 export default function AttachRow() {
   // A single row for forms and settings pages.
-  return <Dropzone variant="inline" onFilesDrop={(files) => console.log(files)} />;
+  const { files, add, retry, remove } = useFakeUploads(() => []);
+
+  return (
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-lg p-4 sm:p-6 md:p-8">
+        <Dropzone
+          variant="inline"
+          onFilesDrop={add}
+          items={files}
+          onItemRetry={retry}
+          onItemRemove={remove}
+          accept="image/*,application/pdf,video/mp4"
+          maxSize={50}
+        />
+      </div>
+    </div>
+  );
 }`;
 
 export const usagePhoto = `import { Dropzone } from "@/components/custom/blocks/UploadBlock";
@@ -44,43 +143,23 @@ export default function CoverImage() {
   );
 }`;
 
-export const usageQueue = `"use client";
-
-import { useState } from "react";
-import {
-  Dropzone,
-  UploadItem,
-  type FileUploadState,
-} from "@/components/custom/blocks/UploadBlock";
+export const usageQueue = `${uploadImports("Dropzone,\n  UploadItem,\n  type FileUploadState,")}
+${uploadHook}
 
 export default function UploadQueue() {
-  const [files, setFiles] = useState<FileUploadState[]>([]);
-
-  const add = (dropped: File[]) => {
-    const rows = dropped.map((file) => ({
-      id: crypto.randomUUID(),
-      file,
-      progress: 0,
-      status: "uploading" as const,
-    }));
-    setFiles((list) => [...rows, ...list]);
-    // Start your own request per row, then update its progress and status:
-    // setFiles((list) => list.map((f) => (f.id === id ? { ...f, progress: 60 } : f)));
-  };
+  const { files, add, retry, remove } = useFakeUploads(seed);
 
   return (
-    <div className="flex flex-col gap-4">
-      <Dropzone variant="inline" onFilesDrop={add} />
-      <div className="flex flex-col">
-        {files.map((item) => (
-          <UploadItem
-            key={item.id}
-            item={item}
-            onRetry={(id) => console.log("retry", id)}
-            // Fires after the row has played its exit.
-            onRemove={(id) => setFiles((list) => list.filter((f) => f.id !== id))}
-          />
-        ))}
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-lg p-4 sm:p-6 md:p-8">
+        <div className="flex w-full flex-col gap-4">
+          <Dropzone variant="inline" showFiles={false} onFilesDrop={add} accept="image/*,application/pdf,video/mp4" maxSize={50} />
+          <div className="flex flex-col">
+            {files.map((item) => (
+              <UploadItem key={item.id} item={item} onRetry={retry} onRemove={remove} />
+            ))}
+          </div>
+        </div>
       </div>
     </div>
   );

@@ -98,18 +98,22 @@ export const usageMobileApp = `import { CTASection } from "@/components/custom/b
 
 export default function MobileAppExample() {
   return (
-    <CTASection
-      variant="mobile-app"
-      badge="Mobile App Available"
-      heading={"Aura Clearmind..\\nYour partner in wellness."}
-      subheading="Find and book your favorite yoga classes, guided meditation, and daily mindful wellness sessions from anywhere with our all-in-one mobile app, designed to bring balance, clarity, and peace to your life."
-      appleStoreHref="#"
-      googlePlayHref="#"
-      userName="Alicia Regis"
-      featuredWorkoutTitle="Wellness Workshops"
-      workoutDuration="10 Min"
-      workoutCalories="300 Kcal"
-    />
+    <div className="w-full max-w-full flex items-center justify-center transition-colors duration-300 relative rounded-2xl">
+      <div className="relative z-10 w-full max-w-full min-w-0 flex justify-center">
+        <CTASection
+          variant="mobile-app"
+          badge="Mobile App Available"
+          heading={"Aura Clearmind..\\nYour partner in wellness."}
+          subheading="Find and book your favorite yoga classes, guided meditation, and daily mindful wellness sessions from anywhere with our all-in-one mobile app, designed to bring balance, clarity, and peace to your life."
+          appleStoreHref="#"
+          googlePlayHref="#"
+          userName="Alicia Regis"
+          featuredWorkoutTitle="Wellness Workshops"
+          workoutDuration="10 Min"
+          workoutCalories="300 Kcal"
+        />
+      </div>
+    </div>
   );
 };`;
 

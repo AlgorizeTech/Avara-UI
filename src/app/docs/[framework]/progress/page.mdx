@@ -16,39 +16,146 @@ import {
   CircularProgress,
   Progress,
   ProgressField,
+  type ProgressStatus,
 } from "@/components/custom/blocks/ProgressBlock";
+import { Play, RotateCcw, XOctagon } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 
-// Each stage takes over from its \`from\` percent until the next.
+// A simulated upload you can run, fail and reset. Each stage takes over from
+// its \`from\` percent until the next: neutral while it starts, the theme
+// colour once under way, green when done. \`status\` wins over stages, so a
+// failure is red no matter how far it got.
 const STAGES = [
-  { from: 0, color: "zinc" },      // starting up
-  { from: 10, color: "indigo" },   // under way
+  { from: 0, color: "zinc" }, // starting up
+  { from: 10, color: "primary" }, // under way
   { from: 100, color: "emerald" }, // done
 ];
 
-export default function UploadProgress({
-  value,
-  failed,
-}: {
-  value: number;
-  failed: boolean;
-}) {
-  // status wins over stages, so a failure is red no matter how far it got.
-  const status = failed ? "error" : value >= 100 ? "success" : "active";
+export default function UploadProgress() {
+  const [value, setValue] = useState(0);
+  const [status, setStatus] = useState<ProgressStatus>("active");
+  const [running, setRunning] = useState(false);
+  // Bumped on run/reset to remount the indicators, so a fresh run starts at
+  // zero instead of tweening down from wherever the last one ended.
+  const [run, setRun] = useState(0);
+  const failAtRef = useRef<number | null>(null);
 
-  // The ring and the bar share the value, stages and status, so they agree.
+  useEffect(() => {
+    if (!running) return;
+    const timer = setInterval(() => {
+      setValue((v) => {
+        const next = Math.min(100, v + 1);
+        if (failAtRef.current !== null && next >= failAtRef.current) {
+          setStatus("error");
+          setRunning(false);
+          return failAtRef.current;
+        }
+        if (next >= 100) {
+          setStatus("success");
+          setRunning(false);
+        }
+        return next;
+      });
+    }, 45);
+    return () => clearInterval(timer);
+  }, [running]);
+
+  const start = () => {
+    failAtRef.current = null;
+    setValue(0);
+    setStatus("active");
+    setRunning(true);
+    setRun((r) => r + 1);
+  };
+  const fail = () => {
+    failAtRef.current = Math.max(value + 1, 60);
+    if (!running) {
+      setStatus("active");
+      setRunning(true);
+    }
+  };
+  const reset = () => {
+    failAtRef.current = null;
+    setRunning(false);
+    setValue(0);
+    setStatus("active");
+    setRun((r) => r + 1);
+  };
+
+  const hint =
+    status === "error"
+      ? "Connection lost — the file was not uploaded."
+      : status === "success"
+        ? "Uploaded and verified."
+        : running
+          ? value < 10
+            ? "Preparing…"
+            : "Uploading…"
+          : "Press Run to start.";
+
   return (
-    <div className="flex items-center gap-6">
-      <CircularProgress value={value} status={status} stages={STAGES} circleSize={88} />
+    <div className="w-full flex flex-col items-center justify-center min-h-[360px] py-8 relative z-10 overflow-hidden">
+      <div className="w-full max-w-2xl mx-auto flex flex-col gap-8">
+        {/* The ring and the bar share the value, stages and status, so they always agree. */}
+        <div key={run} className="flex flex-col sm:flex-row items-center gap-8 sm:gap-10">
+          <CircularProgress
+            value={value}
+            max={100}
+            variant="default"
+            barSize="lg"
+            color="primary"
+            status={status}
+            stages={STAGES}
+            circleSize={160}
+            tooltip
+          />
+          <ProgressField
+            className="min-w-0 flex-1 w-full [&_label]:text-base [&_label+span]:text-base"
+            label="brand-guidelines.pdf"
+            value={value}
+            max={100}
+            status={status}
+            hint={hint}
+          >
+            <Progress
+              value={value}
+              max={100}
+              variant="default"
+              barSize="lg"
+              color="primary"
+              status={status}
+              stages={STAGES}
+              tooltip
+            />
+          </ProgressField>
+        </div>
 
-      <ProgressField
-        className="flex-1"
-        label="brand-guidelines.pdf"
-        value={value}
-        status={status}
-        hint={failed ? "Connection lost — the file was not uploaded." : undefined}
-      >
-        <Progress value={value} status={status} stages={STAGES} />
-      </ProgressField>
+        <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
+          <button
+            type="button"
+            onClick={start}
+            disabled={running}
+            className="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary/90 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+          >
+            <Play className="w-4 h-4" /> Run
+          </button>
+          <button
+            type="button"
+            onClick={fail}
+            disabled={status !== "active"}
+            className="inline-flex items-center gap-2 h-10 px-4 rounded-xl border border-border text-sm font-semibold text-foreground hover:bg-muted disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+          >
+            <XOctagon className="w-4 h-4" /> Fail at 60%
+          </button>
+          <button
+            type="button"
+            onClick={reset}
+            className="inline-flex items-center gap-2 h-10 px-4 rounded-xl text-sm font-semibold text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
+          >
+            <RotateCcw className="w-4 h-4" /> Reset
+          </button>
+        </div>
+      </div>
     </div>
   );
 }`;

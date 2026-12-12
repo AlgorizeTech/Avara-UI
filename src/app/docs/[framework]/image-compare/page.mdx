@@ -15,13 +15,25 @@ A before-and-after slider whose divider swings like a rope, or glides straight.
 export const usageElastic = `import { ImageCompare } from "@/components/custom/blocks/ImageCompareBlock";
 
 export default function ElasticImageCompare() {
-  return <ImageCompare variant="elastic" />;
+  return (
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-3xl p-4 sm:p-6 md:p-8">
+        <ImageCompare variant="elastic" />
+      </div>
+    </div>
+  );
 }`;
 
 export const usagePlain = `import { ImageCompare } from "@/components/custom/blocks/ImageCompareBlock";
 
 export default function PlainImageCompare() {
-  return <ImageCompare variant="plain" />;
+  return (
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-3xl p-4 sm:p-6 md:p-8">
+        <ImageCompare variant="plain" />
+      </div>
+    </div>
+  );
 }`;
 
 export const imageCompareCode = extractCode("src/components/custom/blocks/ImageCompareBlock.tsx");
