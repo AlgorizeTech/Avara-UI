@@ -20,11 +20,116 @@ const NOVERA_IMAGES = {
 };
 
 const NOVERA_NAV_LINKS = [
-  { label: "AI Creations", href: "#novera-hero" },
-  { label: "Generative Art", href: "#novera-hero" },
+  { label: "AI Creations", href: "#novera-creations" },
+  { label: "Generative Art", href: "#novera-creations" },
   { label: "Design Lab", href: "#novera-hero" },
   { label: "About", href: "#novera-hero" },
   { label: "Community", href: "#novera-hero" },
+];
+
+interface NoveraCreationTab {
+  label: string;
+  image: string;
+  alt: string;
+}
+
+interface NoveraCreationItem {
+  id: string;
+  title: string;
+  tags: [NoveraCreationTab, NoveraCreationTab];
+}
+
+const NOVERA_CREATIONS: NoveraCreationItem[] = [
+  {
+    id: "prototypes",
+    title: "Product Prototypes",
+    tags: [
+      {
+        label: "GENERATIVE DESIGN",
+        image:
+          "https://images.unsplash.com/photo-1585386959984-a4155224a1ad?auto=format&fit=crop&w=700&q=85",
+        alt: "Generative design product prototype on neutral studio backdrop",
+      },
+      {
+        label: "CONCEPTUAL",
+        image:
+          "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=85",
+        alt: "Minimalist conceptual industrial object study",
+      },
+    ],
+  },
+  {
+    id: "artworks",
+    title: "AI-Generated Artworks",
+    tags: [
+      {
+        label: "ABSTRACT",
+        image:
+          "https://images.unsplash.com/photo-1507646227500-4d389b0012be?auto=format&fit=crop&w=700&q=85",
+        alt: "Minimalist industrial desk object on light studio surface",
+      },
+      {
+        label: "DIGITAL ART",
+        image:
+          "https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=700&q=85",
+        alt: "Vibrant generative 3D digital artwork",
+      },
+    ],
+  },
+  {
+    id: "interfaces",
+    title: "Futuristic Interfaces",
+    tags: [
+      {
+        label: "UI CONCEPTS",
+        image:
+          "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=700&q=85",
+        alt: "Futuristic hardware and interface concept",
+      },
+      {
+        label: "MINIMALIST",
+        image:
+          "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=700&q=85",
+        alt: "Minimalist dark digital interface pattern",
+      },
+    ],
+  },
+  {
+    id: "devices",
+    title: "Imagined Devices",
+    tags: [
+      {
+        label: "INDUSTRIAL DESIGN",
+        image:
+          "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=700&q=85",
+        alt: "Compact industrial smart device prototype",
+      },
+      {
+        label: "FUNCTIONAL",
+        image:
+          "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=85",
+        alt: "Functional acoustic hardware prototype",
+      },
+    ],
+  },
+  {
+    id: "textures",
+    title: "Synthetic Textures",
+    tags: [
+      {
+        label: "MATERIAL",
+        image:
+          "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=700&q=85",
+        alt: "Synthetic sculptural material texture study",
+      },
+      {
+        label: "REALISTIC",
+        image:
+          "https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?auto=format&fit=crop&w=700&q=85",
+        alt: "Realistic architectural surface texture",
+      },
+    ],
+  },
 ];
 
 const NOVERA_TOP_PILLS = [
@@ -86,6 +191,13 @@ function NoveraLandingPreview({
   const prefersReducedMotion = Boolean(useReducedMotion());
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeStackIdx, setActiveStackIdx] = useState(1);
+  const [activeCreationTab, setActiveCreationTab] = useState<{
+    rowIdx: number;
+    tagIdx: number;
+  }>({ rowIdx: 1, tagIdx: 0 });
+  const currentCreationTab =
+    NOVERA_CREATIONS[activeCreationTab.rowIdx].tags[activeCreationTab.tagIdx];
+  const currentCreationKey = `${NOVERA_CREATIONS[activeCreationTab.rowIdx].id}-${activeCreationTab.tagIdx}`;
 
   void theme;
   void onToggleTheme;
@@ -433,7 +545,7 @@ function NoveraLandingPreview({
               className="flex justify-start @lg:col-span-4 @lg:justify-end"
             >
               <a
-                href="#novera-hero"
+                href="#novera-creations"
                 className="group inline-flex items-center gap-4 rounded-full bg-[#F5F5F7] px-5 py-2.5 text-[11.5px] font-medium tracking-[-0.01em] text-[#131315] transition-all duration-200 hover:bg-white @4xl:px-6 @4xl:py-3 @4xl:text-[12.5px]"
               >
                 <span>Start Exploring</span>
@@ -443,6 +555,131 @@ function NoveraLandingPreview({
                 />
               </a>
             </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* AI Creations Interactive Showcase Section */}
+      <section
+        id="novera-creations"
+        className="relative z-10 px-4 pt-12 pb-16 @md:px-8 @md:pt-16 @md:pb-24 @4xl:px-10 @4xl:pt-20 @4xl:pb-28"
+      >
+        <div className="mx-auto w-full max-w-[1440px]">
+          <div className="grid grid-cols-1 gap-10 @lg:grid-cols-12 @lg:items-end @lg:gap-8">
+            {/* Left Column: 5 Interactive Divider Rows */}
+            <div className="@lg:col-span-9">
+              <div className="divide-y divide-white/[0.12] border-b border-white/[0.12]">
+                {NOVERA_CREATIONS.map((item, idx) => {
+                  const isRowActive = idx === activeCreationTab.rowIdx;
+                  return (
+                    <motion.div
+                      key={item.id}
+                      initial={
+                        prefersReducedMotion ? false : { opacity: 0, y: 16 }
+                      }
+                      whileInView={
+                        prefersReducedMotion ? undefined : { opacity: 1, y: 0 }
+                      }
+                      viewport={{ once: true, amount: 0.25 }}
+                      transition={{
+                        duration: 0.45,
+                        delay: idx * 0.05,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                      className="group grid w-full grid-cols-1 items-center gap-3 py-5 text-left transition-colors @md:grid-cols-[minmax(220px,43%)_1fr_auto] @md:gap-4 @md:py-6 @4xl:py-7"
+                    >
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setActiveCreationTab({ rowIdx: idx, tagIdx: 0 })
+                        }
+                        className={cn(
+                          "cursor-pointer text-left text-[1.25rem] leading-[1.15] font-medium tracking-[-0.03em] transition-colors duration-200 @md:text-[1.5rem] @4xl:text-[1.8rem]",
+                          isRowActive
+                            ? "text-white"
+                            : "text-white/90 hover:text-white",
+                        )}
+                      >
+                        {item.title}
+                      </button>
+
+                      <div className="flex flex-wrap items-center gap-2">
+                        {item.tags.map((tag, tagIdx) => {
+                          const isTabActive =
+                            isRowActive && tagIdx === activeCreationTab.tagIdx;
+                          return (
+                            <button
+                              key={tag.label}
+                              type="button"
+                              onClick={() =>
+                                setActiveCreationTab({ rowIdx: idx, tagIdx })
+                              }
+                              className={cn(
+                                "relative cursor-pointer rounded-full border px-3.5 py-1 text-[9px] font-medium tracking-[0.04em] uppercase transition-colors duration-200 @4xl:px-4 @4xl:py-1.5 @4xl:text-[9.5px]",
+                                isTabActive
+                                  ? "border-[#F5F5F7] text-[#131315]"
+                                  : "border-white/25 bg-transparent text-white/75 hover:border-white/45 hover:text-white",
+                              )}
+                            >
+                              {isTabActive && (
+                                <motion.span
+                                  layoutId="novera-creation-active-pill"
+                                  transition={
+                                    prefersReducedMotion
+                                      ? { duration: 0 }
+                                      : {
+                                          type: "spring",
+                                          stiffness: 380,
+                                          damping: 32,
+                                        }
+                                  }
+                                  className="absolute inset-0 rounded-full bg-[#F5F5F7]"
+                                />
+                              )}
+                              <span className="relative z-10">{tag.label}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+
+                      <span
+                        aria-hidden="true"
+                        className={cn(
+                          "hidden size-[5px] shrink-0 transition-transform duration-200 @md:block",
+                          isRowActive
+                            ? "scale-110 bg-white"
+                            : "bg-white/90 group-hover:scale-110 group-hover:bg-white",
+                        )}
+                      />
+                    </motion.div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Right Column: Studio Object Preview Frame */}
+            <div className="flex justify-start @lg:col-span-3 @lg:justify-end">
+              <div className="relative aspect-[4/4.6] w-[190px] overflow-hidden bg-[#d8dade] @md:w-[215px] @4xl:w-[235px]">
+                <AnimatePresence mode="wait">
+                  <motion.img
+                    key={currentCreationKey}
+                    src={currentCreationTab.image}
+                    alt={currentCreationTab.alt}
+                    initial={
+                      prefersReducedMotion
+                        ? { opacity: 1 }
+                        : { opacity: 0, scale: 1.03 }
+                    }
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={
+                      prefersReducedMotion ? { opacity: 0 } : { opacity: 0 }
+                    }
+                    transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                    className="h-full w-full object-cover"
+                  />
+                </AnimatePresence>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -505,6 +742,14 @@ export function NoveraTemplateView() {
             title: "Header & Editorial AI Hero",
             description:
               "Audiowide wordmark, pill cluster, overlapping motion portrait, interactive word stack, and Start Exploring CTA.",
+          },
+          {
+            id: "home",
+            number: "02",
+            path: "/#novera-creations",
+            title: "AI Creations Showcase",
+            description:
+              "Five interactive capability rows with aligned uppercase pill tags, square bullet markers, and a synchronized studio preview frame.",
           },
         ],
       }}
