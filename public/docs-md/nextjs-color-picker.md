@@ -36,7 +36,7 @@ import { useState } from "react";
 export default function BrandColor() {
   const [color, setColor] = useState("#8b5cf6");
 
-  return <ColorPicker label="Brand color" value={color} onChange={setColor} />;
+  return <ColorPicker value={color} onChange={setColor} />;
 }
 ```
 
@@ -53,7 +53,7 @@ import { useState } from "react";
 export default function TagColor() {
   const [color, setColor] = useState("#3b82f6");
 
-  return <ColorPicker variant="palette" label="Tag color" value={color} onChange={setColor} />;
+  return <ColorPicker variant="palette" value={color} onChange={setColor} />;
 }
 ```
 
@@ -71,10 +71,7 @@ export default function Backdrop() {
   const [css, setCss] = useState("linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%)");
 
   return (
-    <>
-      <div className="h-24 rounded-2xl" style={{ background: css }} />
-      <ColorPicker variant="gradient" label="Backdrop" value={css} onChange={setCss} />
-    </>
+    <ColorPicker variant="gradient" value={css} onChange={setCss} />
   );
 }
 ```

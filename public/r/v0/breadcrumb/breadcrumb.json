@@ -15,7 +15,7 @@
       "path": "app/page.tsx",
       "type": "registry:page",
       "target": "app/page.tsx",
-      "content": "import { BreadcrumbBlock, type BreadcrumbItem } from \"@/components/custom/blocks/BreadcrumbBlock\";\nimport { HomeIcon as Home, SettingsIcon as Settings } from \"@/components/custom/ui/animated-icons\";\n\nconst items: BreadcrumbItem[] = [\n  // icon takes the icon component itself, not a string\n  { label: \"Home\", href: \"/\", icon: Home },\n  { label: \"Settings\", href: \"/settings\", icon: Settings },\n  { label: \"Profile\", href: \"/settings/profile\" },\n];\n\nexport default function BreadcrumbWithIcons() {\n  return <BreadcrumbBlock items={items} />;\n}"
+      "content": "import { BreadcrumbBlock, type BreadcrumbItem } from \"@/components/custom/blocks/BreadcrumbBlock\";\nimport { HomeIcon as Home, SettingsIcon as Settings } from \"@/components/custom/ui/animated-icons\";\n\nconst items: BreadcrumbItem[] = [\n  // icon takes the icon component itself, not a string\n  { label: \"Home\", href: \"#\", icon: Home },\n  { label: \"Settings\", href: \"#\", icon: Settings },\n  { label: \"Profile\", href: \"#\" },\n];\n\nexport default function BreadcrumbWithIcons() {\n  return <BreadcrumbBlock items={items} />;\n}"
     },
     {
       "path": "components/custom/blocks/BreadcrumbBlock.tsx",

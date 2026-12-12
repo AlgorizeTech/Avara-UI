@@ -93,11 +93,20 @@ const items: AccordionShowcaseItem[] = [
 
 export default function ServicesShowcase() {
   return (
-    <ScrollAccordionShowcase
-      items={items}
-      displayMode="both"
-      localStorageKey="primaryColor"
-    />
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-6xl p-4 sm:p-6 md:p-8">
+        {/* The scroll area: scrolling it moves through the rows. Once it reaches either end, the wheel carries on to the page. */}
+        <div className="h-[620px] overflow-y-auto px-4 py-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [-webkit-mask-image:linear-gradient(to_bottom,transparent,black_32px,black_calc(100%-32px),transparent)] [mask-image:linear-gradient(to_bottom,transparent,black_32px,black_calc(100%-32px),transparent)]">
+          <ScrollAccordionShowcase
+            items={items}
+            displayMode="both"
+            defaultIndex={0}
+            rowEffect="stack"
+            localStorageKey="primaryColor"
+          />
+        </div>
+      </div>
+    </div>
   );
 }
 ```
@@ -170,7 +179,22 @@ const items: AccordionShowcaseItem[] = [
 
 export default function FadingShowcase() {
   // Rows dissolve as they near the top or bottom of the scroll area.
-  return <ScrollAccordionShowcase items={items} rowEffect="fade" />;
+  return (
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-6xl p-4 sm:p-6 md:p-8">
+        {/* The scroll area: scrolling it moves through the rows. Once it reaches either end, the wheel carries on to the page. */}
+        <div className="h-[620px] overflow-y-auto px-4 py-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [-webkit-mask-image:linear-gradient(to_bottom,transparent,black_32px,black_calc(100%-32px),transparent)] [mask-image:linear-gradient(to_bottom,transparent,black_32px,black_calc(100%-32px),transparent)]">
+          <ScrollAccordionShowcase
+            items={items}
+            displayMode="both"
+            defaultIndex={0}
+            rowEffect="fade"
+            localStorageKey="primaryColor"
+          />
+        </div>
+      </div>
+    </div>
+  );
 }
 ```
 
@@ -243,7 +267,22 @@ const items: AccordionShowcaseItem[] = [
 export default function TextOnlyShowcase() {
   // "text-only" drops the sticky image column and lets the accordion
   // run full width — useful for an FAQ or a process list.
-  return <ScrollAccordionShowcase items={items} displayMode="text-only" />;
+  return (
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-6xl p-4 sm:p-6 md:p-8">
+        {/* The scroll area: scrolling it moves through the rows. Once it reaches either end, the wheel carries on to the page. */}
+        <div className="h-[620px] overflow-y-auto px-4 py-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [-webkit-mask-image:linear-gradient(to_bottom,transparent,black_32px,black_calc(100%-32px),transparent)] [mask-image:linear-gradient(to_bottom,transparent,black_32px,black_calc(100%-32px),transparent)]">
+          <ScrollAccordionShowcase
+            items={items}
+            displayMode="text-only"
+            defaultIndex={0}
+            rowEffect="stack"
+            localStorageKey="primaryColor"
+          />
+        </div>
+      </div>
+    </div>
+  );
 }
 ```
 

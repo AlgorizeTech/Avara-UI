@@ -153,7 +153,13 @@ const MESSAGES: MailboxMessage[] = [
 ];
 
 export default function Mail() {
-  return <Mailbox initialMessages={MESSAGES} defaultSelectedId={3} />;
+  return (
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-6xl p-4 sm:p-6 md:p-8">
+        <Mailbox initialMessages={MESSAGES} defaultSelectedId={3} />
+      </div>
+    </div>
+  );
 }
 ```
 
@@ -286,7 +292,13 @@ const MESSAGES: MailboxMessage[] = [
 ];
 
 export default function Mail() {
-  return <Mailbox initialMessages={MESSAGES} layout="stacked" />;
+  return (
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-6xl p-4 sm:p-6 md:p-8">
+        <Mailbox initialMessages={MESSAGES} layout="stacked" />
+      </div>
+    </div>
+  );
 }
 ```
 

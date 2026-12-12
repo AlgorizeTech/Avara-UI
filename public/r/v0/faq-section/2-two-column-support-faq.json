@@ -16,7 +16,7 @@
       "path": "app/page.tsx",
       "type": "registry:page",
       "target": "app/page.tsx",
-      "content": "\"use client\";\n\nimport { FAQSection } from \"@/components/custom/blocks/FAQSectionBlock\";\n\nexport default function TwoColumnFAQExample() {\n  return (\n    <FAQSection\n      variant=\"two-column\"\n      title=\"Questions people ask before they install.\"\n      description=\"Short answers on licensing, theming and where the components run. If yours isn't here, we read every message.\"\n    />\n  );\n}\n"
+      "content": "\"use client\";\n\nimport { FAQSection } from \"@/components/custom/blocks/FAQSectionBlock\";\n\nexport default function TwoColumnFAQExample() {\n  return (\n    <FAQSection\n      variant=\"two-column\"\n      eyebrow=\"Common Queries\"\n      title=\"Questions people ask before they install.\"\n      description=\"Short answers on licensing, theming and where the components run. If yours isn't here, we read every message.\"\n      showGlows\n      className=\"border-0 shadow-none bg-transparent px-2 sm:px-6\"\n    />\n  );\n}\n"
     },
     {
       "path": "components/custom/blocks/FAQSectionBlock.tsx",

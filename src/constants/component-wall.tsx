@@ -122,7 +122,7 @@ const WALL_STACK: Tool[][] = [
 /** The "Built with" strip for the hero's `stack` slot. */
 export function WallStack(props: Omit<TechStackProps, "children">) {
   return (
-    <TechStack label="Built with" {...props}>
+    <TechStack label="Built with" variant="marks" interval={3600} {...props}>
       {WALL_STACK.map((group, i) => (
         <TechStackGroup key={i}>
           {group.map((t) => (

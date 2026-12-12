@@ -38,8 +38,27 @@ Swipe or drag cards left or right to discard them. Cards behind smoothly step fo
 - `visibleCards=3` keeps at most 3 cards visible in the stack at all times (front card + 2 cards behind).
 
 ```tsx
-import { CompassIcon, FileTextIcon, PaletteIcon, TerminalIcon } from "@/components/custom/ui/animated-icons";
+import {
+  CheckSquareIcon,
+  FileTextIcon,
+  HeadphonesIcon,
+  PaletteIcon,
+  RadioIcon,
+  ShieldCheckIcon,
+  TerminalIcon,
+} from "@/components/custom/ui/animated-icons";
 import { CardStack, type CardStackItem } from "@/components/custom/blocks/CardStackBlock";
+
+function MakerHuntLogo() {
+  return (
+    <div className="relative size-12 rounded-2xl bg-[#091642] overflow-hidden flex items-center justify-center shadow-xs">
+      <svg viewBox="0 0 40 40" className="size-8 relative z-10" fill="none">
+        <circle cx="20" cy="20" r="11" stroke="white" strokeWidth="2.8" strokeDasharray="3.2 2.2" strokeLinecap="round" />
+        <circle cx="20" cy="20" r="6" fill="#091642" />
+      </svg>
+    </div>
+  );
+}
 
 const ARRIVALS: CardStackItem[] = [
   {
@@ -49,11 +68,7 @@ const ARRIVALS: CardStackItem[] = [
     category: "Productivity",
     date: "1d ago",
     href: "https://makerhunt.example.com",
-    icon: (
-      <div className="size-full flex items-center justify-center bg-[#091642] text-white rounded-2xl">
-        <CompassIcon className="size-6" />
-      </div>
-    ),
+    icon: <MakerHuntLogo />,
   },
   {
     id: "design-forge",
@@ -63,7 +78,7 @@ const ARRIVALS: CardStackItem[] = [
     date: "2d ago",
     href: "https://designforge.example.com",
     icon: (
-      <div className="size-full flex items-center justify-center bg-purple-600 text-white rounded-2xl">
+      <div className="size-12 rounded-2xl bg-purple-600 text-white flex items-center justify-center shadow-xs">
         <PaletteIcon className="size-6" />
       </div>
     ),
@@ -76,7 +91,7 @@ const ARRIVALS: CardStackItem[] = [
     date: "3d ago",
     href: "https://devpulse.example.com",
     icon: (
-      <div className="size-full flex items-center justify-center bg-emerald-600 text-white rounded-2xl">
+      <div className="size-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow-xs">
         <TerminalIcon className="size-6" />
       </div>
     ),
@@ -89,23 +104,76 @@ const ARRIVALS: CardStackItem[] = [
     date: "4d ago",
     href: "https://draftcraft.example.com",
     icon: (
-      <div className="size-full flex items-center justify-center bg-amber-600 text-white rounded-2xl">
+      <div className="size-12 rounded-2xl bg-amber-600 text-white flex items-center justify-center shadow-xs">
         <FileTextIcon className="size-6" />
+      </div>
+    ),
+  },
+  {
+    id: "echo-feed",
+    title: "EchoFeed",
+    description: "Minimalist social reader with smart RSS deduplication and topic filters.",
+    category: "News",
+    date: "5d ago",
+    href: "https://echofeed.example.com",
+    icon: (
+      <div className="size-12 rounded-2xl bg-blue-600 text-white flex items-center justify-center shadow-xs">
+        <RadioIcon className="size-6" />
+      </div>
+    ),
+  },
+  {
+    id: "task-zen",
+    title: "TaskZen",
+    description: "Fluid Kanban boards and time-boxing timers engineered for deep work.",
+    category: "Productivity",
+    date: "6d ago",
+    href: "https://taskzen.example.com",
+    icon: (
+      <div className="size-12 rounded-2xl bg-violet-600 text-white flex items-center justify-center shadow-xs">
+        <CheckSquareIcon className="size-6" />
+      </div>
+    ),
+  },
+  {
+    id: "hyper-audio",
+    title: "HyperAudio",
+    description: "Studio-grade neural speech synthesis and automatic podcast noise removal.",
+    category: "Audio",
+    date: "1w ago",
+    href: "https://hyperaudio.example.com",
+    icon: (
+      <div className="size-12 rounded-2xl bg-rose-600 text-white flex items-center justify-center shadow-xs">
+        <HeadphonesIcon className="size-6" />
+      </div>
+    ),
+  },
+  {
+    id: "nova-vault",
+    title: "NovaVault",
+    description: "Zero-knowledge encrypted secret storage and API key manager.",
+    category: "Security",
+    date: "1w ago",
+    href: "https://novavault.example.com",
+    icon: (
+      <div className="size-12 rounded-2xl bg-zinc-800 text-white flex items-center justify-center shadow-xs">
+        <ShieldCheckIcon className="size-6" />
       </div>
     ),
   },
 ];
 
-export default function SwipeToDiscardDemo() {
+export default function Page() {
   return (
-    <CardStack
-      items={ARRIVALS}
-      swipeToDismiss={true}
-      showHeader={false}
-      onDismiss={(item: CardStackItem, direction: "left" | "right") => {
-        console.log(`Dismissed ${item.title} to the ${direction}`);
-      }}
-    />
+    <div className="mx-auto flex w-full max-w-xl justify-center">
+      <CardStack
+        items={ARRIVALS}
+        defaultIndex={0}
+        swipeToDismiss={true}
+        showHeader={false}
+        loop={false}
+      />
+    </div>
   );
 }
 ```
@@ -118,8 +186,27 @@ Continuous cyclical navigation where swiping cards seamlessly wraps around to th
 - `showHeader=false` hides the header bar for a clean, uninterrupted swipe deck loop.
 
 ```tsx
-import { CompassIcon, FileTextIcon, PaletteIcon, TerminalIcon } from "@/components/custom/ui/animated-icons";
+import {
+  CheckSquareIcon,
+  FileTextIcon,
+  HeadphonesIcon,
+  PaletteIcon,
+  RadioIcon,
+  ShieldCheckIcon,
+  TerminalIcon,
+} from "@/components/custom/ui/animated-icons";
 import { CardStack, type CardStackItem } from "@/components/custom/blocks/CardStackBlock";
+
+function MakerHuntLogo() {
+  return (
+    <div className="relative size-12 rounded-2xl bg-[#091642] overflow-hidden flex items-center justify-center shadow-xs">
+      <svg viewBox="0 0 40 40" className="size-8 relative z-10" fill="none">
+        <circle cx="20" cy="20" r="11" stroke="white" strokeWidth="2.8" strokeDasharray="3.2 2.2" strokeLinecap="round" />
+        <circle cx="20" cy="20" r="6" fill="#091642" />
+      </svg>
+    </div>
+  );
+}
 
 const ARRIVALS: CardStackItem[] = [
   {
@@ -129,11 +216,7 @@ const ARRIVALS: CardStackItem[] = [
     category: "Productivity",
     date: "1d ago",
     href: "https://makerhunt.example.com",
-    icon: (
-      <div className="size-full flex items-center justify-center bg-[#091642] text-white rounded-2xl">
-        <CompassIcon className="size-6" />
-      </div>
-    ),
+    icon: <MakerHuntLogo />,
   },
   {
     id: "design-forge",
@@ -143,7 +226,7 @@ const ARRIVALS: CardStackItem[] = [
     date: "2d ago",
     href: "https://designforge.example.com",
     icon: (
-      <div className="size-full flex items-center justify-center bg-purple-600 text-white rounded-2xl">
+      <div className="size-12 rounded-2xl bg-purple-600 text-white flex items-center justify-center shadow-xs">
         <PaletteIcon className="size-6" />
       </div>
     ),
@@ -156,7 +239,7 @@ const ARRIVALS: CardStackItem[] = [
     date: "3d ago",
     href: "https://devpulse.example.com",
     icon: (
-      <div className="size-full flex items-center justify-center bg-emerald-600 text-white rounded-2xl">
+      <div className="size-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow-xs">
         <TerminalIcon className="size-6" />
       </div>
     ),
@@ -169,21 +252,77 @@ const ARRIVALS: CardStackItem[] = [
     date: "4d ago",
     href: "https://draftcraft.example.com",
     icon: (
-      <div className="size-full flex items-center justify-center bg-amber-600 text-white rounded-2xl">
+      <div className="size-12 rounded-2xl bg-amber-600 text-white flex items-center justify-center shadow-xs">
         <FileTextIcon className="size-6" />
+      </div>
+    ),
+  },
+  {
+    id: "echo-feed",
+    title: "EchoFeed",
+    description: "Minimalist social reader with smart RSS deduplication and topic filters.",
+    category: "News",
+    date: "5d ago",
+    href: "https://echofeed.example.com",
+    icon: (
+      <div className="size-12 rounded-2xl bg-blue-600 text-white flex items-center justify-center shadow-xs">
+        <RadioIcon className="size-6" />
+      </div>
+    ),
+  },
+  {
+    id: "task-zen",
+    title: "TaskZen",
+    description: "Fluid Kanban boards and time-boxing timers engineered for deep work.",
+    category: "Productivity",
+    date: "6d ago",
+    href: "https://taskzen.example.com",
+    icon: (
+      <div className="size-12 rounded-2xl bg-violet-600 text-white flex items-center justify-center shadow-xs">
+        <CheckSquareIcon className="size-6" />
+      </div>
+    ),
+  },
+  {
+    id: "hyper-audio",
+    title: "HyperAudio",
+    description: "Studio-grade neural speech synthesis and automatic podcast noise removal.",
+    category: "Audio",
+    date: "1w ago",
+    href: "https://hyperaudio.example.com",
+    icon: (
+      <div className="size-12 rounded-2xl bg-rose-600 text-white flex items-center justify-center shadow-xs">
+        <HeadphonesIcon className="size-6" />
+      </div>
+    ),
+  },
+  {
+    id: "nova-vault",
+    title: "NovaVault",
+    description: "Zero-knowledge encrypted secret storage and API key manager.",
+    category: "Security",
+    date: "1w ago",
+    href: "https://novavault.example.com",
+    icon: (
+      <div className="size-12 rounded-2xl bg-zinc-800 text-white flex items-center justify-center shadow-xs">
+        <ShieldCheckIcon className="size-6" />
       </div>
     ),
   },
 ];
 
-export default function InfiniteLoopDemo() {
+export default function Page() {
   return (
-    <CardStack
-      items={ARRIVALS}
-      loop={true}
-      swipeToDismiss={true}
-      showHeader={false}
-    />
+    <div className="mx-auto flex w-full max-w-xl justify-center">
+      <CardStack
+        items={ARRIVALS.slice(0, 5)}
+        slideDirection="right"
+        loop={true}
+        swipeToDismiss={true}
+        showNavigation={false}
+        showHeader={false}
+      />
+    </div>
   );
 }
 ```
@@ -196,57 +335,27 @@ Arrow button controls to slide cards forwards and backwards with disabled bounds
 - `slideDirection=right` controls which direction the top card slides away when clicking next.
 
 ```tsx
-import { CompassIcon, PaletteIcon, TerminalIcon } from "@/components/custom/ui/animated-icons";
+import {
+  CheckSquareIcon,
+  FileTextIcon,
+  HeadphonesIcon,
+  PaletteIcon,
+  RadioIcon,
+  ShieldCheckIcon,
+  TerminalIcon,
+} from "@/components/custom/ui/animated-icons";
 import { CardStack, type CardStackItem } from "@/components/custom/blocks/CardStackBlock";
 
-const ARRIVALS: CardStackItem[] = [
-  {
-    id: "maker-hunt",
-    title: "MakerHunt",
-    description: "Daily product launches for indie makers.",
-    category: "Productivity",
-    date: "1d ago",
-    icon: <CompassIcon className="size-6" />,
-  },
-  {
-    id: "design-forge",
-    title: "DesignForge",
-    description: "AI-powered vector generation and canvas tools.",
-    category: "Design",
-    date: "2d ago",
-    icon: <PaletteIcon className="size-6" />,
-  },
-  {
-    id: "dev-pulse",
-    title: "DevPulse",
-    description: "Real-time deployment monitors and error alerts.",
-    category: "Developer Tools",
-    date: "3d ago",
-    icon: <TerminalIcon className="size-6" />,
-  },
-];
-
-export default function ButtonStackDemo() {
+function MakerHuntLogo() {
   return (
-    <CardStack
-      items={ARRIVALS}
-      swipeToDismiss={false}
-      showNavigation={true}
-      slideDirection="right"
-    />
+    <div className="relative size-12 rounded-2xl bg-[#091642] overflow-hidden flex items-center justify-center shadow-xs">
+      <svg viewBox="0 0 40 40" className="size-8 relative z-10" fill="none">
+        <circle cx="20" cy="20" r="11" stroke="white" strokeWidth="2.8" strokeDasharray="3.2 2.2" strokeLinecap="round" />
+        <circle cx="20" cy="20" r="6" fill="#091642" />
+      </svg>
+    </div>
   );
 }
-```
-
-## Left Slide Direction
-
-Slide the top card out toward the left when progressing forward with button controls.
-
-- `slideDirection=left` animates the card exit towards the left side.
-
-```tsx
-import { CompassIcon, FileTextIcon, PaletteIcon, TerminalIcon } from "@/components/custom/ui/animated-icons";
-import { CardStack, type CardStackItem } from "@/components/custom/blocks/CardStackBlock";
 
 const ARRIVALS: CardStackItem[] = [
   {
@@ -256,11 +365,7 @@ const ARRIVALS: CardStackItem[] = [
     category: "Productivity",
     date: "1d ago",
     href: "https://makerhunt.example.com",
-    icon: (
-      <div className="size-full flex items-center justify-center bg-[#091642] text-white rounded-2xl">
-        <CompassIcon className="size-6" />
-      </div>
-    ),
+    icon: <MakerHuntLogo />,
   },
   {
     id: "design-forge",
@@ -270,7 +375,7 @@ const ARRIVALS: CardStackItem[] = [
     date: "2d ago",
     href: "https://designforge.example.com",
     icon: (
-      <div className="size-full flex items-center justify-center bg-purple-600 text-white rounded-2xl">
+      <div className="size-12 rounded-2xl bg-purple-600 text-white flex items-center justify-center shadow-xs">
         <PaletteIcon className="size-6" />
       </div>
     ),
@@ -283,7 +388,7 @@ const ARRIVALS: CardStackItem[] = [
     date: "3d ago",
     href: "https://devpulse.example.com",
     icon: (
-      <div className="size-full flex items-center justify-center bg-emerald-600 text-white rounded-2xl">
+      <div className="size-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow-xs">
         <TerminalIcon className="size-6" />
       </div>
     ),
@@ -296,22 +401,226 @@ const ARRIVALS: CardStackItem[] = [
     date: "4d ago",
     href: "https://draftcraft.example.com",
     icon: (
-      <div className="size-full flex items-center justify-center bg-amber-600 text-white rounded-2xl">
+      <div className="size-12 rounded-2xl bg-amber-600 text-white flex items-center justify-center shadow-xs">
         <FileTextIcon className="size-6" />
+      </div>
+    ),
+  },
+  {
+    id: "echo-feed",
+    title: "EchoFeed",
+    description: "Minimalist social reader with smart RSS deduplication and topic filters.",
+    category: "News",
+    date: "5d ago",
+    href: "https://echofeed.example.com",
+    icon: (
+      <div className="size-12 rounded-2xl bg-blue-600 text-white flex items-center justify-center shadow-xs">
+        <RadioIcon className="size-6" />
+      </div>
+    ),
+  },
+  {
+    id: "task-zen",
+    title: "TaskZen",
+    description: "Fluid Kanban boards and time-boxing timers engineered for deep work.",
+    category: "Productivity",
+    date: "6d ago",
+    href: "https://taskzen.example.com",
+    icon: (
+      <div className="size-12 rounded-2xl bg-violet-600 text-white flex items-center justify-center shadow-xs">
+        <CheckSquareIcon className="size-6" />
+      </div>
+    ),
+  },
+  {
+    id: "hyper-audio",
+    title: "HyperAudio",
+    description: "Studio-grade neural speech synthesis and automatic podcast noise removal.",
+    category: "Audio",
+    date: "1w ago",
+    href: "https://hyperaudio.example.com",
+    icon: (
+      <div className="size-12 rounded-2xl bg-rose-600 text-white flex items-center justify-center shadow-xs">
+        <HeadphonesIcon className="size-6" />
+      </div>
+    ),
+  },
+  {
+    id: "nova-vault",
+    title: "NovaVault",
+    description: "Zero-knowledge encrypted secret storage and API key manager.",
+    category: "Security",
+    date: "1w ago",
+    href: "https://novavault.example.com",
+    icon: (
+      <div className="size-12 rounded-2xl bg-zinc-800 text-white flex items-center justify-center shadow-xs">
+        <ShieldCheckIcon className="size-6" />
       </div>
     ),
   },
 ];
 
-export default function LeftSlideDemo() {
+export default function Page() {
   return (
-    <CardStack
-      items={ARRIVALS}
-      slideDirection="left"
-      swipeToDismiss={false}
-      showNavigation={true}
-      showHeader={true}
-    />
+    <div className="mx-auto flex w-full max-w-xl justify-center">
+      <CardStack
+        items={ARRIVALS}
+        swipeToDismiss={false}
+        showNavigation={true}
+        showHeader={true}
+        defaultIndex={0}
+        slideDirection="right"
+        loop={false}
+      />
+    </div>
+  );
+}
+```
+
+## Left Slide Direction
+
+Slide the top card out toward the left when progressing forward with button controls.
+
+- `slideDirection=left` animates the card exit towards the left side.
+
+```tsx
+import {
+  CheckSquareIcon,
+  FileTextIcon,
+  HeadphonesIcon,
+  PaletteIcon,
+  RadioIcon,
+  ShieldCheckIcon,
+  TerminalIcon,
+} from "@/components/custom/ui/animated-icons";
+import { CardStack, type CardStackItem } from "@/components/custom/blocks/CardStackBlock";
+
+function MakerHuntLogo() {
+  return (
+    <div className="relative size-12 rounded-2xl bg-[#091642] overflow-hidden flex items-center justify-center shadow-xs">
+      <svg viewBox="0 0 40 40" className="size-8 relative z-10" fill="none">
+        <circle cx="20" cy="20" r="11" stroke="white" strokeWidth="2.8" strokeDasharray="3.2 2.2" strokeLinecap="round" />
+        <circle cx="20" cy="20" r="6" fill="#091642" />
+      </svg>
+    </div>
+  );
+}
+
+const ARRIVALS: CardStackItem[] = [
+  {
+    id: "maker-hunt",
+    title: "MakerHunt",
+    description: "Daily product launches for indie makers.",
+    category: "Productivity",
+    date: "1d ago",
+    href: "https://makerhunt.example.com",
+    icon: <MakerHuntLogo />,
+  },
+  {
+    id: "design-forge",
+    title: "DesignForge",
+    description: "AI-powered vector generation and canvas tools for modern UI designers.",
+    category: "Design",
+    date: "2d ago",
+    href: "https://designforge.example.com",
+    icon: (
+      <div className="size-12 rounded-2xl bg-purple-600 text-white flex items-center justify-center shadow-xs">
+        <PaletteIcon className="size-6" />
+      </div>
+    ),
+  },
+  {
+    id: "dev-pulse",
+    title: "DevPulse",
+    description: "Real-time deployment monitors and automated error triage alerts.",
+    category: "Developer Tools",
+    date: "3d ago",
+    href: "https://devpulse.example.com",
+    icon: (
+      <div className="size-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow-xs">
+        <TerminalIcon className="size-6" />
+      </div>
+    ),
+  },
+  {
+    id: "draft-craft",
+    title: "DraftCraft",
+    description: "Collaborative markdown workspace with branch versioning and instant preview.",
+    category: "Writing",
+    date: "4d ago",
+    href: "https://draftcraft.example.com",
+    icon: (
+      <div className="size-12 rounded-2xl bg-amber-600 text-white flex items-center justify-center shadow-xs">
+        <FileTextIcon className="size-6" />
+      </div>
+    ),
+  },
+  {
+    id: "echo-feed",
+    title: "EchoFeed",
+    description: "Minimalist social reader with smart RSS deduplication and topic filters.",
+    category: "News",
+    date: "5d ago",
+    href: "https://echofeed.example.com",
+    icon: (
+      <div className="size-12 rounded-2xl bg-blue-600 text-white flex items-center justify-center shadow-xs">
+        <RadioIcon className="size-6" />
+      </div>
+    ),
+  },
+  {
+    id: "task-zen",
+    title: "TaskZen",
+    description: "Fluid Kanban boards and time-boxing timers engineered for deep work.",
+    category: "Productivity",
+    date: "6d ago",
+    href: "https://taskzen.example.com",
+    icon: (
+      <div className="size-12 rounded-2xl bg-violet-600 text-white flex items-center justify-center shadow-xs">
+        <CheckSquareIcon className="size-6" />
+      </div>
+    ),
+  },
+  {
+    id: "hyper-audio",
+    title: "HyperAudio",
+    description: "Studio-grade neural speech synthesis and automatic podcast noise removal.",
+    category: "Audio",
+    date: "1w ago",
+    href: "https://hyperaudio.example.com",
+    icon: (
+      <div className="size-12 rounded-2xl bg-rose-600 text-white flex items-center justify-center shadow-xs">
+        <HeadphonesIcon className="size-6" />
+      </div>
+    ),
+  },
+  {
+    id: "nova-vault",
+    title: "NovaVault",
+    description: "Zero-knowledge encrypted secret storage and API key manager.",
+    category: "Security",
+    date: "1w ago",
+    href: "https://novavault.example.com",
+    icon: (
+      <div className="size-12 rounded-2xl bg-zinc-800 text-white flex items-center justify-center shadow-xs">
+        <ShieldCheckIcon className="size-6" />
+      </div>
+    ),
+  },
+];
+
+export default function Page() {
+  return (
+    <div className="mx-auto flex w-full max-w-xl justify-center">
+      <CardStack
+        items={ARRIVALS}
+        slideDirection="left"
+        swipeToDismiss={false}
+        showNavigation={true}
+        showHeader={true}
+        loop={false}
+      />
+    </div>
   );
 }
 ```
@@ -324,17 +633,142 @@ Three cards at once, the front one large between two tilted ones. It loops forev
 - `autoPlay=true` advances every 3.2 s, and pauses on hover and focus.
 
 ```tsx
+import {
+  CheckSquareIcon,
+  FileTextIcon,
+  HeadphonesIcon,
+  PaletteIcon,
+  RadioIcon,
+  ShieldCheckIcon,
+  TerminalIcon,
+} from "@/components/custom/ui/animated-icons";
 import { CardStack, type CardStackItem } from "@/components/custom/blocks/CardStackBlock";
 
-const APPS: CardStackItem[] = [
-  { id: "design-forge", title: "DesignForge", description: "AI-powered vector tools for UI designers.", category: "Design", date: "2d ago" },
-  { id: "dev-pulse", title: "DevPulse", description: "Real-time deployment monitors and alerts.", category: "Developer Tools", date: "3d ago" },
-  { id: "draft-craft", title: "DraftCraft", description: "Collaborative markdown workspace.", category: "Writing", date: "4d ago" },
-  { id: "echo-feed", title: "EchoFeed", description: "Minimalist reader with smart RSS filters.", category: "News", date: "5d ago" },
+function MakerHuntLogo() {
+  return (
+    <div className="relative size-12 rounded-2xl bg-[#091642] overflow-hidden flex items-center justify-center shadow-xs">
+      <svg viewBox="0 0 40 40" className="size-8 relative z-10" fill="none">
+        <circle cx="20" cy="20" r="11" stroke="white" strokeWidth="2.8" strokeDasharray="3.2 2.2" strokeLinecap="round" />
+        <circle cx="20" cy="20" r="6" fill="#091642" />
+      </svg>
+    </div>
+  );
+}
+
+const ARRIVALS: CardStackItem[] = [
+  {
+    id: "maker-hunt",
+    title: "MakerHunt",
+    description: "Daily product launches for indie makers.",
+    category: "Productivity",
+    date: "1d ago",
+    href: "https://makerhunt.example.com",
+    icon: <MakerHuntLogo />,
+  },
+  {
+    id: "design-forge",
+    title: "DesignForge",
+    description: "AI-powered vector generation and canvas tools for modern UI designers.",
+    category: "Design",
+    date: "2d ago",
+    href: "https://designforge.example.com",
+    icon: (
+      <div className="size-12 rounded-2xl bg-purple-600 text-white flex items-center justify-center shadow-xs">
+        <PaletteIcon className="size-6" />
+      </div>
+    ),
+  },
+  {
+    id: "dev-pulse",
+    title: "DevPulse",
+    description: "Real-time deployment monitors and automated error triage alerts.",
+    category: "Developer Tools",
+    date: "3d ago",
+    href: "https://devpulse.example.com",
+    icon: (
+      <div className="size-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow-xs">
+        <TerminalIcon className="size-6" />
+      </div>
+    ),
+  },
+  {
+    id: "draft-craft",
+    title: "DraftCraft",
+    description: "Collaborative markdown workspace with branch versioning and instant preview.",
+    category: "Writing",
+    date: "4d ago",
+    href: "https://draftcraft.example.com",
+    icon: (
+      <div className="size-12 rounded-2xl bg-amber-600 text-white flex items-center justify-center shadow-xs">
+        <FileTextIcon className="size-6" />
+      </div>
+    ),
+  },
+  {
+    id: "echo-feed",
+    title: "EchoFeed",
+    description: "Minimalist social reader with smart RSS deduplication and topic filters.",
+    category: "News",
+    date: "5d ago",
+    href: "https://echofeed.example.com",
+    icon: (
+      <div className="size-12 rounded-2xl bg-blue-600 text-white flex items-center justify-center shadow-xs">
+        <RadioIcon className="size-6" />
+      </div>
+    ),
+  },
+  {
+    id: "task-zen",
+    title: "TaskZen",
+    description: "Fluid Kanban boards and time-boxing timers engineered for deep work.",
+    category: "Productivity",
+    date: "6d ago",
+    href: "https://taskzen.example.com",
+    icon: (
+      <div className="size-12 rounded-2xl bg-violet-600 text-white flex items-center justify-center shadow-xs">
+        <CheckSquareIcon className="size-6" />
+      </div>
+    ),
+  },
+  {
+    id: "hyper-audio",
+    title: "HyperAudio",
+    description: "Studio-grade neural speech synthesis and automatic podcast noise removal.",
+    category: "Audio",
+    date: "1w ago",
+    href: "https://hyperaudio.example.com",
+    icon: (
+      <div className="size-12 rounded-2xl bg-rose-600 text-white flex items-center justify-center shadow-xs">
+        <HeadphonesIcon className="size-6" />
+      </div>
+    ),
+  },
+  {
+    id: "nova-vault",
+    title: "NovaVault",
+    description: "Zero-knowledge encrypted secret storage and API key manager.",
+    category: "Security",
+    date: "1w ago",
+    href: "https://novavault.example.com",
+    icon: (
+      <div className="size-12 rounded-2xl bg-zinc-800 text-white flex items-center justify-center shadow-xs">
+        <ShieldCheckIcon className="size-6" />
+      </div>
+    ),
+  },
 ];
 
-export default function FanDemo() {
-  return <CardStack items={APPS} layout="fan" />;
+export default function Page() {
+  return (
+    <div className="mx-auto flex w-full max-w-4xl justify-center">
+      <CardStack
+        items={ARRIVALS}
+        layout="fan"
+        showHeader={true}
+        showNavigation={true}
+      />
+    </div>
+  );
 }
 ```
 

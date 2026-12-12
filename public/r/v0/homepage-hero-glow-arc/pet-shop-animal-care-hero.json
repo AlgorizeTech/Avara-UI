@@ -17,7 +17,7 @@
       "path": "app/page.tsx",
       "type": "registry:page",
       "target": "app/page.tsx",
-      "content": "import { HeroBlock } from \"@/components/custom/blocks/HeroBlock\";\n\nexport default function Page() {\n  return (\n    <HeroBlock\n      variant=\"pet-shop\"\n      badgeText=\"Certified Organic & Vet Approved\"\n      titlePrefix=\"All Pet Essentials\"\n      titleSuffix=\"Delivered To Your Door\"\n      subtitle=\"Discover nutritionist-crafted organic meals, orthopedic beds, durable interactive toys, and instant 24/7 vet consultations.\"\n      categories={[\"Dry Food\", \"Toys\", \"Grooming\", \"Wellness\", \"Subscription\"]}\n      primaryActionLabel=\"Shop Dog Supplies\"\n      primaryActionHref=\"#\"\n      secondaryActionLabel=\"Shop Cat Care\"\n      secondaryActionHref=\"#\"\n      petImage=\"https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790150479/photo-1543466835-00a7907e9de1-1790150482273.jpg\"\n      secondaryPetImage=\"https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790150481/photo-1514888286974-6c03e2ca1dba-1790150482276.jpg\"\n    />\n  );\n}"
+      "content": "import { HeroBlock } from \"@/components/custom/blocks/HeroBlock\";\n\nexport default function Page() {\n  return (\n    <div className=\"w-full flex flex-col justify-center items-center rounded-2xl border border-border overflow-hidden bg-background\">\n      <HeroBlock\n        variant=\"pet-shop\"\n        className=\"w-full\"\n      />\n    </div>\n  );\n}"
     },
     {
       "path": "components/custom/blocks/HeroBlock.tsx",

@@ -15,7 +15,7 @@
       "path": "app/page.tsx",
       "type": "registry:page",
       "target": "app/page.tsx",
-      "content": "import { DesignFolderCards } from \"@/components/custom/blocks/DesignFolderCards\";\n\nexport default function Showcase() {\n  return <DesignFolderCards />;\n}"
+      "content": "import { DesignFolderCards } from \"@/components/custom/blocks/DesignFolderCards\";\n\nexport default function Showcase() {\n  return (\n    <div className=\"w-full\">\n      <div className=\"mx-auto w-full max-w-xl p-4 sm:p-6 md:p-8\">\n        <DesignFolderCards color=\"primary\" />\n      </div>\n    </div>\n  );\n}"
     },
     {
       "path": "components/custom/blocks/DesignFolderCards.tsx",

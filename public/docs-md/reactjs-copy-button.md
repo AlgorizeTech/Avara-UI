@@ -34,7 +34,11 @@ Click it — the icon animates to a check and the label blurs in to `Copied!` fo
 import { CopyButton } from "@/components/custom/blocks/CopyButtonBlock";
 
 export default function CopyLink() {
-  return <CopyButton value="https://nexus.dev/u/johndoe" label="Copy Link" />;
+  return (
+    <div className="w-full flex items-center justify-center min-h-[300px] px-6 relative z-10">
+      <CopyButton value="https://nexus.dev/u/johndoe" label="Copy Link" variant="solid" color="mono" size="md" />
+    </div>
+  );
 }
 ```
 
@@ -47,11 +51,27 @@ import { CopyButton } from "@/components/custom/blocks/CopyButtonBlock";
 
 export default function CopyVariants() {
   return (
-    <div className="flex flex-wrap items-center gap-4">
-      <CopyButton value="solid" variant="solid" />
-      <CopyButton value="soft" variant="soft" />
-      <CopyButton value="outline" variant="outline" />
-      <CopyButton value="ghost" variant="ghost" />
+    <div className="w-full flex flex-wrap items-center justify-center gap-4 min-h-[300px] px-6 relative z-10">
+        <div className="flex flex-col items-center gap-3">
+          <CopyButton value='variant="solid"' variant="solid" color="mono" />
+          <span className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground">solid</span>
+        </div>
+        <div className="flex flex-col items-center gap-3">
+          <CopyButton value='variant="soft"' variant="soft" color="mono" />
+          <span className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground">soft</span>
+        </div>
+        <div className="flex flex-col items-center gap-3">
+          <CopyButton value='variant="chip"' variant="chip" color="mono" />
+          <span className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground">chip</span>
+        </div>
+        <div className="flex flex-col items-center gap-3">
+          <CopyButton value='variant="outline"' variant="outline" color="mono" />
+          <span className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground">outline</span>
+        </div>
+        <div className="flex flex-col items-center gap-3">
+          <CopyButton value='variant="ghost"' variant="ghost" color="mono" />
+          <span className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground">ghost</span>
+        </div>
     </div>
   );
 }
@@ -66,10 +86,19 @@ import { CopyButton } from "@/components/custom/blocks/CopyButtonBlock";
 
 export default function CopySizes() {
   return (
-    <div className="flex flex-wrap items-end gap-4">
-      <CopyButton value="sm" size="sm" />
-      <CopyButton value="md" size="md" />
-      <CopyButton value="lg" size="lg" />
+    <div className="w-full flex flex-wrap items-end justify-center gap-4 px-6 relative z-10">
+        <div className="flex flex-col items-center gap-3">
+          <CopyButton value='size="sm"' size="sm" variant="solid" color="mono" />
+          <span className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground">sm</span>
+        </div>
+        <div className="flex flex-col items-center gap-3">
+          <CopyButton value='size="md"' size="md" variant="solid" color="mono" />
+          <span className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground">md</span>
+        </div>
+        <div className="flex flex-col items-center gap-3">
+          <CopyButton value='size="lg"' size="lg" variant="solid" color="mono" />
+          <span className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground">lg</span>
+        </div>
     </div>
   );
 }
@@ -86,11 +115,12 @@ import { CopyButton } from "@/components/custom/blocks/CopyButtonBlock";
 // is still announced, and flips to "Copied" after a successful write.
 export default function IconOnly() {
   return (
-    <div className="flex items-center gap-4">
-      <CopyButton value="https://nexus.dev/u/johndoe" iconOnly variant="solid" />
-      <CopyButton value="https://nexus.dev/u/johndoe" iconOnly variant="soft" />
-      <CopyButton value="https://nexus.dev/u/johndoe" iconOnly variant="outline" />
-      <CopyButton value="https://nexus.dev/u/johndoe" iconOnly variant="ghost" />
+    <div className="w-full flex flex-wrap items-center justify-center gap-4 min-h-[300px] px-6 relative z-10">
+        <CopyButton value="https://nexus.dev/u/johndoe" iconOnly variant="solid" color="mono" />
+        <CopyButton value="https://nexus.dev/u/johndoe" iconOnly variant="soft" color="mono" />
+        <CopyButton value="https://nexus.dev/u/johndoe" iconOnly variant="chip" color="mono" />
+        <CopyButton value="https://nexus.dev/u/johndoe" iconOnly variant="outline" color="mono" />
+        <CopyButton value="https://nexus.dev/u/johndoe" iconOnly variant="ghost" color="mono" />
     </div>
   );
 }
@@ -109,11 +139,16 @@ import { CopyField } from "@/components/custom/blocks/CopyButtonBlock";
 // the whole value; buttonProps forwards anything CopyButton accepts.
 export default function ProfileLink() {
   return (
-    <CopyField
-      label="Profile link"
-      value="https://nexus.dev/u/johndoe"
-      buttonProps={{ label: "Copy Link", copiedLabel: "Copied!" }}
-    />
+    <div className="w-full flex items-center justify-center min-h-[300px] px-6 relative z-10">
+      <CopyField
+        className="max-w-md"
+        label="Profile link"
+        value="https://nexus.dev/u/johndoe"
+        color="mono"
+        size="md"
+        buttonProps={{ label: "Copy Link", copiedLabel: "Copied!", variant: "solid" }}
+      />
+    </div>
   );
 }
 ```
@@ -129,12 +164,17 @@ import { Link2Icon as Link2 } from "@/components/custom/ui/animated-icons";
 // inset tucks an icon-only ghost button inside the field's right edge.
 export default function InviteLink() {
   return (
-    <CopyField
-      label="Invite link"
-      value="https://nexus.dev/invite/7f3a9c"
-      inset
-      prefix={<Link2 />}
-    />
+    <div className="w-full flex items-center justify-center min-h-[300px] px-6 relative z-10">
+      <CopyField
+        className="max-w-md"
+        label="Invite link"
+        value="https://nexus.dev/invite/7f3a9c"
+        inset
+        prefix={<Link2 />}
+        color="mono"
+        size="md"
+      />
+    </div>
   );
 }
 ```
@@ -150,7 +190,11 @@ A command in a tray with a chip button. The prompt takes the accent while the co
 import { CopySnippet } from "@/components/custom/blocks/CopyButtonBlock";
 
 export default function InstallCommand() {
-  return <CopySnippet value="npx shadcn@latest add @avara-ui/copy-button" />;
+  return (
+    <div className="w-full flex items-center justify-center min-h-[300px] px-6 relative z-10">
+      <CopySnippet className="max-w-lg" value="npx shadcn@latest add @avara-ui/copy-button" color="mono" />
+    </div>
+  );
 }
 ```
 
@@ -163,13 +207,16 @@ import { CopyButton } from "@/components/custom/blocks/CopyButtonBlock";
 
 export default function CustomLabels() {
   return (
-    <div className="flex flex-wrap items-center gap-4">
+    <div className="w-full flex flex-wrap items-center justify-center gap-4 min-h-[300px] px-6 relative z-10">
       {/* timeout controls how long the confirmation lingers */}
       <CopyButton
         value="SUMMER-2026"
         label="Copy promo code"
         copiedLabel="Code copied"
         timeout={1000}
+        variant="solid"
+        color="mono"
+        size="md"
       />
       <CopyButton
         value="sk_live_51N2…"
@@ -177,6 +224,8 @@ export default function CustomLabels() {
         copiedLabel="Key on clipboard"
         timeout={4000}
         variant="outline"
+        color="mono"
+        size="md"
         onCopy={(value, ok) => ok && console.log("copied", value)}
       />
     </div>

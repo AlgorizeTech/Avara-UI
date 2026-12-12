@@ -16,7 +16,7 @@
       "path": "app/page.tsx",
       "type": "registry:page",
       "target": "app/page.tsx",
-      "content": "import { PlyrPlayer } from \"@/components/custom/blocks/VideoPlayerPlyrBlock\";\n\nexport default function PlyrHero() {\n  return (\n    <PlyrPlayer\n      provider=\"html5\"\n      src=\"https://cdn.plyr.io/static/demo/View_From_A_Blue_Moon_Trailer-576p.mp4\"\n      srcType=\"video/mp4\"\n      posterUrl=\"https://cdn.plyr.io/static/demo/View_From_A_Blue_Moon_Trailer-HD.jpg\"\n      accentColor=\"#6366f1\"\n      title=\"View From A Blue Moon\"\n      subtitle=\"A native file behind Plyr's accessible, fully keyboard-driven control bar.\"\n    />\n  );\n}"
+      "content": "import { PlyrPlayer } from \"@/components/custom/blocks/VideoPlayerPlyrBlock\";\n\nexport default function PlyrHero() {\n  return (\n    <PlyrPlayer\n      provider=\"html5\"\n      mediaType=\"video\"\n      aspectRatio=\"16/9\"\n      enableGlow={true}\n      showOverlay={true}\n      accentColor=\"var(--theme-color, var(--primary))\"\n      src=\"https://cdn.plyr.io/static/demo/View_From_A_Blue_Moon_Trailer-576p.mp4\"\n      srcType=\"video/mp4\"\n      posterUrl=\"https://cdn.plyr.io/static/demo/View_From_A_Blue_Moon_Trailer-HD.jpg\"\n      title=\"View From A Blue Moon\"\n      subtitle=\"A native mp4 behind Plyr's control bar\"\n    />\n  );\n}"
     },
     {
       "path": "components/custom/blocks/VideoPlayerPlyrBlock.tsx",

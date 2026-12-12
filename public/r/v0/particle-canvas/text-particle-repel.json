@@ -15,7 +15,7 @@
       "path": "app/page.tsx",
       "type": "registry:page",
       "target": "app/page.tsx",
-      "content": "\"use client\";\n\nimport { ParticleCanvas } from \"@/components/custom/blocks/ParticleCanvasBlock\";\n\nexport default function ParticleCanvasDemo() {\n  return (\n    <div className=\"relative w-full h-[650px] min-h-max bg-background rounded-xl overflow-hidden flex items-center justify-center border border-border\">\n      <ParticleCanvas\n        variant=\"repel\"\n        content=\"AlgorizeTech\"\n        particleSize={2.5}\n        particleGap={5}\n        speed={1}\n        className=\"w-full h-full min-h-[650px]\"\n      />\n    </div>\n  );\n}"
+      "content": "\"use client\";\n\nimport { ParticleCanvas } from \"@/components/custom/blocks/ParticleCanvasBlock\";\n\nexport default function ParticleCanvasDemo() {\n  return (\n    <div className=\"relative w-full h-[650px] min-h-max bg-background rounded-xl overflow-hidden flex items-center justify-center border border-border transition-colors\">\n      <ParticleCanvas\n        variant=\"repel\"\n        content=\"AlgorizeTech\"\n        particleSize={2.5}\n        particleGap={5}\n        speed={1}\n        className=\"w-full h-full min-h-[650px]\"\n      />\n    </div>\n  );\n}"
     },
     {
       "path": "components/custom/blocks/ParticleCanvasBlock.tsx",

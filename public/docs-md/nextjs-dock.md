@@ -38,7 +38,7 @@ npx shadcn@latest add https://avaraui.com/r/dock-motion.json
 "use client";
 
 import { Dock } from "@/components/custom/blocks/DockBlock";
-import { Code2, Compass, FolderGit2, Home, Mail, Settings, Sparkles, Terminal } from "lucide-react";
+import { CodeIcon, CompassIcon, GitBranchIcon, HomeIcon, MailIcon, SettingsIcon, SparklesIcon, TerminalIcon } from "@/components/custom/ui/animated-icons";
 import { useState } from "react";
 
 export default function BottomNav() {
@@ -46,24 +46,28 @@ export default function BottomNav() {
 
   const items = [
     // icon is a node — give it w-full h-full so it scales with the dock
-    { id: "home", label: "Dashboard", icon: <Home className="w-full h-full" />, isActive: active === "home", onClick: () => setActive("home") },
-    { id: "compass", label: "Explore", icon: <Compass className="w-full h-full" />, isActive: active === "compass", onClick: () => setActive("compass") },
-    { id: "mail", label: "Messages", icon: <Mail className="w-full h-full" />, badge: 3, isActive: active === "mail", onClick: () => setActive("mail") },
-    { id: "terminal", label: "Terminal", icon: <Terminal className="w-full h-full" />, isActive: active === "terminal", onClick: () => setActive("terminal") },
-    { id: "projects", label: "Repositories", icon: <FolderGit2 className="w-full h-full" />, isActive: active === "projects", onClick: () => setActive("projects") },
-    { id: "ai", label: "AI Assistant", icon: <Sparkles className="w-full h-full text-amber-500" />, isActive: active === "ai", onClick: () => setActive("ai") },
-    { id: "code", label: "Code", icon: <Code2 className="w-full h-full" />, isActive: active === "code", onClick: () => setActive("code") },
-    { id: "settings", label: "Settings", icon: <Settings className="w-full h-full" />, isActive: active === "settings", onClick: () => setActive("settings") },
+    { id: "home", label: "Dashboard", icon: <HomeIcon className="w-full h-full" />, isActive: active === "home", onClick: () => setActive("home") },
+    { id: "compass", label: "Explore", icon: <CompassIcon className="w-full h-full" />, isActive: active === "compass", onClick: () => setActive("compass") },
+    { id: "mail", label: "Messages", icon: <MailIcon className="w-full h-full" />, badge: 3, isActive: active === "mail", onClick: () => setActive("mail") },
+    { id: "terminal", label: "Terminal", icon: <TerminalIcon className="w-full h-full" />, isActive: active === "terminal", onClick: () => setActive("terminal") },
+    { id: "projects", label: "Repositories", icon: <GitBranchIcon className="w-full h-full" />, isActive: active === "projects", onClick: () => setActive("projects") },
+    { id: "ai", label: "AI Assistant", icon: <SparklesIcon className="w-full h-full" />, isActive: active === "ai", onClick: () => setActive("ai") },
+    { id: "code", label: "Code", icon: <CodeIcon className="w-full h-full" />, isActive: active === "code", onClick: () => setActive("code") },
+    { id: "settings", label: "Settings", icon: <SettingsIcon className="w-full h-full" />, isActive: active === "settings", onClick: () => setActive("settings") },
   ];
 
   return (
-    <div className="relative flex min-h-[180px] w-full flex-col items-center justify-end sm:min-h-[246px]">
-      <div className="absolute left-0 top-0 text-xs text-muted-foreground">
-        Active app:{" "}
-        <span className="font-medium text-foreground">{active}</span>
-      </div>
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-2xl p-4 sm:p-6 md:p-8">
+        <div className="relative flex min-h-[180px] w-full flex-col items-center justify-end sm:min-h-[246px]">
+          <div className="absolute left-0 top-0 text-xs text-muted-foreground">
+            Active app:{" "}
+            <span className="font-medium text-foreground">{active}</span>
+          </div>
 
-      <Dock items={items} />
+          <Dock items={items} containerHeight={80} baseSize={46} magnification={84} distance={135} gap={12} />
+        </div>
+      </div>
     </div>
   );
 }
@@ -78,7 +82,7 @@ export default function BottomNav() {
 "use client";
 
 import { Dock } from "@/components/custom/blocks/DockBlock";
-import { Home, Mail, Settings, Terminal } from "lucide-react";
+import { HomeIcon, MailIcon, SettingsIcon, TerminalIcon } from "@/components/custom/ui/animated-icons";
 import { useState } from "react";
 
 export default function CompactNav() {
@@ -86,20 +90,24 @@ export default function CompactNav() {
 
   const items = [
     // isActive draws the indicator dot; badge prints a counter pill
-    { id: "home", label: "Dashboard", icon: <Home className="w-full h-full" />, isActive: active === "home", onClick: () => setActive("home") },
-    { id: "mail", label: "Messages", icon: <Mail className="w-full h-full" />, badge: 3, isActive: active === "mail", onClick: () => setActive("mail") },
-    { id: "terminal", label: "Terminal", icon: <Terminal className="w-full h-full" />, isActive: active === "terminal", onClick: () => setActive("terminal") },
-    { id: "settings", label: "Settings", icon: <Settings className="w-full h-full" />, isActive: active === "settings", onClick: () => setActive("settings") },
+    { id: "home", label: "Dashboard", icon: <HomeIcon className="w-full h-full" />, isActive: active === "home", onClick: () => setActive("home") },
+    { id: "mail", label: "Messages", icon: <MailIcon className="w-full h-full" />, badge: 3, isActive: active === "mail", onClick: () => setActive("mail") },
+    { id: "terminal", label: "Terminal", icon: <TerminalIcon className="w-full h-full" />, isActive: active === "terminal", onClick: () => setActive("terminal") },
+    { id: "settings", label: "Settings", icon: <SettingsIcon className="w-full h-full" />, isActive: active === "settings", onClick: () => setActive("settings") },
   ];
 
   return (
-    <div className="relative flex min-h-[180px] w-full flex-col items-center justify-end sm:min-h-[246px]">
-      <div className="absolute left-0 top-0 text-xs text-muted-foreground">
-        Active app:{" "}
-        <span className="font-medium text-foreground">{active}</span>
-      </div>
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-2xl p-4 sm:p-6 md:p-8">
+        <div className="relative flex min-h-[180px] w-full flex-col items-center justify-end sm:min-h-[246px]">
+          <div className="absolute left-0 top-0 text-xs text-muted-foreground">
+            Active app:{" "}
+            <span className="font-medium text-foreground">{active}</span>
+          </div>
 
-      <Dock items={items} />
+          <Dock items={items} containerHeight={80} baseSize={46} magnification={84} distance={135} gap={12} />
+        </div>
+      </div>
     </div>
   );
 }

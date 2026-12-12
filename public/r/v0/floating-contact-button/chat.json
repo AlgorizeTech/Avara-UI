@@ -15,7 +15,7 @@
       "path": "app/page.tsx",
       "type": "registry:page",
       "target": "app/page.tsx",
-      "content": "\"use client\";\n\nimport { FloatingContactButtonBlock } from \"@/components/custom/blocks/FloatingContactButtonBlock\";\n\nexport default function SupportWidget() {\n  return (\n    <FloatingContactButtonBlock\n      title=\"Chat with us\"\n      suggestions={[\"Pricing\", \"Book a demo\", \"Talk to support\"]}\n      onSendMessage={(message) => console.log(\"Send to your inbox:\", message)}\n    />\n  );\n}"
+      "content": "\"use client\";\n\nimport { FloatingContactButtonBlock } from \"@/components/custom/blocks/FloatingContactButtonBlock\";\n\nexport default function SupportWidget() {\n  return (\n    <div className=\"relative min-h-[660px] w-full overflow-hidden\">\n      <FloatingContactButtonBlock\n        variant=\"chat\"\n        position=\"bottom-right\"\n        containerMode=\"absolute\"\n        defaultOpen\n        onSendMessage={(message) => console.log(\"Send to your inbox:\", message)}\n      />\n    </div>\n  );\n}"
     },
     {
       "path": "components/custom/blocks/FloatingContactButtonBlock.tsx",

@@ -37,7 +37,7 @@ import { ToastProvider } from "@/components/custom/blocks/ToastBlock";
 import { useToast } from "@/components/custom/blocks/toast-context";
 
 const PRIMARY =
-  "inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-full bg-primary px-4 text-[13px] font-medium text-primary-foreground transition-[background-color,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-primary/90 active:scale-[0.98] sm:px-5 sm:text-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+  "inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-full bg-primary px-4 text-[13px] font-medium text-primary-foreground sm:px-5 sm:text-sm transition-[background-color,transform] duration-500 hover:bg-primary/90 active:scale-[0.98] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ease-[cubic-bezier(0.22,1,0.36,1)]";
 
 function SaveButton() {
   const { toast } = useToast();
@@ -56,6 +56,7 @@ function SaveButton() {
 
   return (
     <button
+      type="button"
       disabled={saving}
       className={PRIMARY + " disabled:opacity-60"}
       onClick={() => {
@@ -79,9 +80,13 @@ function SaveButton() {
 // <ToastProvider> wraps your app once, at the root.
 export default function App() {
   return (
-    <ToastProvider expand>
-      <SaveButton />
-    </ToastProvider>
+    <div className="relative flex min-h-[380px] w-full flex-col items-center gap-3 justify-start pt-2 sm:pt-4">
+      <ToastProvider contained limit={3} expand>
+        <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-2 sm:gap-3">
+          <SaveButton />
+        </div>
+      </ToastProvider>
+    </div>
   );
 }
 ```
@@ -100,7 +105,7 @@ import { ToastProvider } from "@/components/custom/blocks/ToastBlock";
 import { useToast } from "@/components/custom/blocks/toast-context";
 
 const WELL =
-  "inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#F7F7F6] px-4 text-[13px] font-medium text-foreground transition-[background-color,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#EFEFED] active:scale-[0.98] dark:bg-background/50 dark:hover:bg-background/70 sm:px-5 sm:text-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+  "inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#F7F7F6] px-4 text-[13px] font-medium text-foreground sm:px-5 sm:text-sm transition-[background-color,transform] duration-500 hover:bg-[#EFEFED] active:scale-[0.98] dark:bg-background/50 dark:hover:bg-background/70 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ease-[cubic-bezier(0.22,1,0.36,1)]";
 
 const Dot = ({ className }: { className: string }) => (
   <span aria-hidden className={"size-2 rounded-full " + className} />
@@ -122,32 +127,36 @@ function ToastTypes() {
   }, []);
 
   return (
-    <div className="flex flex-wrap items-center justify-center gap-2">
-      <button className={WELL} onClick={() => toast({ type: "success", title: "Changes saved", description: "Your profile is up to date." })}>
+    <>
+      <button type="button" className={WELL} onClick={() => toast({ type: "success", title: "Changes saved", description: "Your profile is up to date." })}>
         <Dot className="bg-emerald-500" />
         Success
       </button>
-      <button className={WELL} onClick={() => toast({ type: "error", title: "Payment failed", description: "Your card was declined. Try another payment method." })}>
+      <button type="button" className={WELL} onClick={() => toast({ type: "error", title: "Payment failed", description: "Your card was declined. Try another payment method." })}>
         <Dot className="bg-red-500" />
         Error
       </button>
-      <button className={WELL} onClick={() => toast({ type: "warning", title: "Storage almost full", description: "You have used 92% of your 10 GB plan." })}>
+      <button type="button" className={WELL} onClick={() => toast({ type: "warning", title: "Storage almost full", description: "You have used 92% of your 10 GB plan." })}>
         <Dot className="bg-amber-500" />
         Warning
       </button>
-      <button className={WELL} onClick={() => toast({ type: "info", title: "Scheduled maintenance", description: "Sunday 02:00 UTC, about 15 minutes." })}>
+      <button type="button" className={WELL} onClick={() => toast({ type: "info", title: "Scheduled maintenance", description: "Sunday 02:00 UTC, about 15 minutes." })}>
         <Dot className="bg-blue-500" />
         Info
       </button>
-    </div>
+    </>
   );
 }
 
 export default function App() {
   return (
-    <ToastProvider expand>
-      <ToastTypes />
-    </ToastProvider>
+    <div className="relative flex min-h-[380px] w-full flex-col items-center gap-3 justify-start pt-2 sm:pt-4">
+      <ToastProvider contained limit={3} expand>
+        <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-2 sm:gap-3">
+          <ToastTypes />
+        </div>
+      </ToastProvider>
+    </div>
   );
 }
 ```
@@ -166,10 +175,10 @@ import { ToastProvider } from "@/components/custom/blocks/ToastBlock";
 import { useToast } from "@/components/custom/blocks/toast-context";
 
 const PRIMARY =
-  "inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-full bg-primary px-4 text-[13px] font-medium text-primary-foreground transition-[background-color,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-primary/90 active:scale-[0.98] sm:px-5 sm:text-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+  "inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-full bg-primary px-4 text-[13px] font-medium text-primary-foreground sm:px-5 sm:text-sm transition-[background-color,transform] duration-500 hover:bg-primary/90 active:scale-[0.98] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ease-[cubic-bezier(0.22,1,0.36,1)]";
 
 const WELL =
-  "inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#F7F7F6] px-4 text-[13px] font-medium text-foreground transition-[background-color,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#EFEFED] active:scale-[0.98] dark:bg-background/50 dark:hover:bg-background/70 sm:px-5 sm:text-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+  "inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#F7F7F6] px-4 text-[13px] font-medium text-foreground sm:px-5 sm:text-sm transition-[background-color,transform] duration-500 hover:bg-[#EFEFED] active:scale-[0.98] dark:bg-background/50 dark:hover:bg-background/70 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ease-[cubic-bezier(0.22,1,0.36,1)]";
 
 function UndoToasts() {
   const { toast } = useToast();
@@ -186,8 +195,9 @@ function UndoToasts() {
   }, []);
 
   return (
-    <div className="flex flex-wrap items-center justify-center gap-2">
+    <>
       <button
+        type="button"
         className={PRIMARY}
         onClick={() =>
           toast({
@@ -201,6 +211,7 @@ function UndoToasts() {
         Archive conversation
       </button>
       <button
+        type="button"
         className={WELL}
         onClick={() =>
           toast({
@@ -213,15 +224,19 @@ function UndoToasts() {
       >
         Delete file
       </button>
-    </div>
+    </>
   );
 }
 
 export default function App() {
   return (
-    <ToastProvider expand>
-      <UndoToasts />
-    </ToastProvider>
+    <div className="relative flex min-h-[380px] w-full flex-col items-center gap-3 justify-start pt-2 sm:pt-4">
+      <ToastProvider contained limit={3} expand>
+        <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-2 sm:gap-3">
+          <UndoToasts />
+        </div>
+      </ToastProvider>
+    </div>
   );
 }
 ```
@@ -240,7 +255,7 @@ import { ToastProvider } from "@/components/custom/blocks/ToastBlock";
 import { useToast } from "@/components/custom/blocks/toast-context";
 
 const PRIMARY =
-  "inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-full bg-primary px-4 text-[13px] font-medium text-primary-foreground transition-[background-color,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-primary/90 active:scale-[0.98] sm:px-5 sm:text-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+  "inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-full bg-primary px-4 text-[13px] font-medium text-primary-foreground sm:px-5 sm:text-sm transition-[background-color,transform] duration-500 hover:bg-primary/90 active:scale-[0.98] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ease-[cubic-bezier(0.22,1,0.36,1)]";
 
 function UploadButton() {
   const { toast } = useToast();
@@ -257,6 +272,7 @@ function UploadButton() {
 
   return (
     <button
+      type="button"
       className={PRIMARY}
       onClick={() => {
         // The same id swaps the toast's content where it stands.
@@ -279,9 +295,13 @@ function UploadButton() {
 
 export default function App() {
   return (
-    <ToastProvider expand>
-      <UploadButton />
-    </ToastProvider>
+    <div className="relative flex min-h-[380px] w-full flex-col items-center gap-3 justify-start pt-2 sm:pt-4">
+      <ToastProvider contained limit={3} expand>
+        <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-2 sm:gap-3">
+          <UploadButton />
+        </div>
+      </ToastProvider>
+    </div>
   );
 }
 ```
@@ -300,7 +320,7 @@ import { ToastProvider } from "@/components/custom/blocks/ToastBlock";
 import { useToast } from "@/components/custom/blocks/toast-context";
 
 const PRIMARY =
-  "inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-full bg-primary px-4 text-[13px] font-medium text-primary-foreground transition-[background-color,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-primary/90 active:scale-[0.98] sm:px-5 sm:text-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+  "inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-full bg-primary px-4 text-[13px] font-medium text-primary-foreground sm:px-5 sm:text-sm transition-[background-color,transform] duration-500 hover:bg-primary/90 active:scale-[0.98] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ease-[cubic-bezier(0.22,1,0.36,1)]";
 
 function UploadQueue() {
   const { toast } = useToast();
@@ -320,6 +340,7 @@ function UploadQueue() {
 
   return (
     <button
+      type="button"
       className={PRIMARY}
       onClick={() => toast({ type: "success", title: "File uploaded", description: "design-system-" + ++count.current + ".fig" })}
     >
@@ -329,11 +350,14 @@ function UploadQueue() {
 }
 
 export default function App() {
-  // Without "expand", the toasts pile up and fan out on hover, focus or tap.
   return (
-    <ToastProvider>
-      <UploadQueue />
-    </ToastProvider>
+    <div className="relative flex min-h-[380px] w-full flex-col items-center gap-3 justify-start pt-2 sm:pt-4">
+      <ToastProvider contained limit={3}>
+        <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-2 sm:gap-3">
+          <UploadQueue />
+        </div>
+      </ToastProvider>
+    </div>
   );
 }
 ```
@@ -425,7 +449,7 @@ function PillPicker({
             setTimeout(() => toast({ title: "Notifications live here", description: "Anchored to " + option.value + ".", duration: Infinity }), 80);
           }}
           className={
-            "relative z-10 h-10 cursor-pointer rounded-2xl px-2 text-xs font-medium transition-colors duration-500 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none sm:text-sm " +
+            "relative z-10 h-10 cursor-pointer rounded-2xl px-2 text-xs font-medium transition-colors duration-500 sm:text-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none " +
             (value === option.value ? "text-foreground" : "text-muted-foreground hover:text-foreground")
           }
         >
@@ -440,9 +464,13 @@ export default function App() {
   const [position, setPosition] = useState<ToastPosition>("bottom-right");
 
   return (
-    <ToastProvider expand position={position}>
-      <PillPicker value={position} onChange={setPosition} />
-    </ToastProvider>
+    <div className="relative flex min-h-[380px] w-full flex-col items-center gap-3 justify-center">
+      <ToastProvider contained limit={3} expand position={position}>
+        <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-2 sm:gap-3">
+          <PillPicker value={position} onChange={setPosition} />
+        </div>
+      </ToastProvider>
+    </div>
   );
 }
 ```
@@ -461,7 +489,7 @@ import { ToastProvider } from "@/components/custom/blocks/ToastBlock";
 import { useToast } from "@/components/custom/blocks/toast-context";
 
 const WELL =
-  "inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#F7F7F6] px-4 text-[13px] font-medium text-foreground transition-[background-color,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#EFEFED] active:scale-[0.98] dark:bg-background/50 dark:hover:bg-background/70 sm:px-5 sm:text-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+  "inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#F7F7F6] px-4 text-[13px] font-medium text-foreground sm:px-5 sm:text-sm transition-[background-color,transform] duration-500 hover:bg-[#EFEFED] active:scale-[0.98] dark:bg-background/50 dark:hover:bg-background/70 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ease-[cubic-bezier(0.22,1,0.36,1)]";
 
 const Dot = ({ className }: { className: string }) => (
   <span aria-hidden className={"size-2 rounded-full " + className} />
@@ -483,32 +511,36 @@ function ToastTypes() {
   }, []);
 
   return (
-    <div className="flex flex-wrap items-center justify-center gap-2">
-      <button className={WELL} onClick={() => toast({ type: "success", title: "Changes saved", description: "Your profile is up to date." })}>
+    <>
+      <button type="button" className={WELL} onClick={() => toast({ type: "success", title: "Changes saved", description: "Your profile is up to date." })}>
         <Dot className="bg-emerald-500" />
         Success
       </button>
-      <button className={WELL} onClick={() => toast({ type: "error", title: "Payment failed", description: "Your card was declined. Try another payment method." })}>
+      <button type="button" className={WELL} onClick={() => toast({ type: "error", title: "Payment failed", description: "Your card was declined. Try another payment method." })}>
         <Dot className="bg-red-500" />
         Error
       </button>
-      <button className={WELL} onClick={() => toast({ type: "warning", title: "Storage almost full", description: "You have used 92% of your 10 GB plan." })}>
+      <button type="button" className={WELL} onClick={() => toast({ type: "warning", title: "Storage almost full", description: "You have used 92% of your 10 GB plan." })}>
         <Dot className="bg-amber-500" />
         Warning
       </button>
-      <button className={WELL} onClick={() => toast({ type: "info", title: "Scheduled maintenance", description: "Sunday 02:00 UTC, about 15 minutes." })}>
+      <button type="button" className={WELL} onClick={() => toast({ type: "info", title: "Scheduled maintenance", description: "Sunday 02:00 UTC, about 15 minutes." })}>
         <Dot className="bg-blue-500" />
         Info
       </button>
-    </div>
+    </>
   );
 }
 
 export default function App() {
   return (
-    <ToastProvider expand variant="solid">
-      <ToastTypes />
-    </ToastProvider>
+    <div className="relative flex min-h-[380px] w-full flex-col items-center gap-3 justify-start pt-2 sm:pt-4">
+      <ToastProvider contained limit={3} expand variant="solid">
+        <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-2 sm:gap-3">
+          <ToastTypes />
+        </div>
+      </ToastProvider>
+    </div>
   );
 }
 ```

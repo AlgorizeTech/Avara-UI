@@ -35,9 +35,9 @@ import { HomeIcon as Home, SettingsIcon as Settings } from "@/components/custom/
 
 const items: BreadcrumbItem[] = [
   // icon takes the icon component itself, not a string
-  { label: "Home", href: "/", icon: Home },
-  { label: "Settings", href: "/settings", icon: Settings },
-  { label: "Profile", href: "/settings/profile" },
+  { label: "Home", href: "#", icon: Home },
+  { label: "Settings", href: "#", icon: Settings },
+  { label: "Profile", href: "#" },
 ];
 
 export default function BreadcrumbWithIcons() {
@@ -54,11 +54,11 @@ import { BreadcrumbBlock, type BreadcrumbItem } from "@/components/custom/blocks
 import { FileTextIcon as FileText, FolderIcon as Folder, HomeIcon as Home } from "@/components/custom/ui/animated-icons";
 
 const deepPath: BreadcrumbItem[] = [
-  { label: "Home", href: "/", icon: Home },
-  { label: "Dashboard", href: "/dashboard" },
-  { label: "Projects", href: "/projects", icon: Folder },
-  { label: "Nexus UI Kit", href: "/projects/nexus" },
-  { label: "Components", href: "/projects/nexus/components" },
+  { label: "Home", href: "#", icon: Home },
+  { label: "Dashboard", href: "#" },
+  { label: "Projects", href: "#", icon: Folder },
+  { label: "Nexus UI Kit", href: "#" },
+  { label: "Components", href: "#" },
   { label: "Breadcrumb.tsx", href: "#", icon: FileText },
 ];
 

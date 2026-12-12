@@ -15,7 +15,7 @@
       "path": "app/page.tsx",
       "type": "registry:page",
       "target": "app/page.tsx",
-      "content": "import { UserOrgGraph } from \"@/components/custom/blocks/UserOrgGraphBlock\";\n\nexport default function Example() {\n  return (\n    <div className=\"mx-auto w-full max-w-4xl\">\n      <UserOrgGraph />\n    </div>\n  );\n}"
+      "content": "import { UserOrgGraph } from \"@/components/custom/blocks/UserOrgGraphBlock\";\n\nexport default function Example() {\n  return (\n    <div className=\"w-full\">\n      <div className=\"mx-auto w-full max-w-4xl p-4 sm:p-6 md:p-8\">\n        <UserOrgGraph color=\"primary\" />\n      </div>\n    </div>\n  );\n}"
     },
     {
       "path": "components/custom/blocks/UserOrgGraphBlock.tsx",

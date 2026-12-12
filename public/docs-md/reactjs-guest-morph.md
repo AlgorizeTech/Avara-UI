@@ -35,9 +35,9 @@ npx shadcn@latest add https://avaraui.com/r/guest-morph-motion.json
 import { GuestMorph, type Guest } from "@/components/custom/blocks/GuestMorphBlock";
 
 const photo = (path: string) =>
-  `https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,h_120,c_fill/${path}`;
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,h_120,c_fill/" + path;
 
-export const GUESTS: Guest[] = [
+const GUESTS: Guest[] = [
   {
     id: "1",
     name: "Ana Watson",
@@ -79,11 +79,13 @@ export const GUESTS: Guest[] = [
 
 export default function LaunchParty() {
   return (
-    <GuestMorph
-      title="Launch party"
-      guests={GUESTS}
-      onInvite={(email) => console.log("Invited", email)}
-    />
+    <div className="mx-auto flex w-full justify-center p-8 md:min-h-[520px] md:items-start md:pt-16">
+      <GuestMorph
+        title="Launch party"
+        guests={GUESTS}
+        onInvite={(email) => console.log("Invited", email)}
+      />
+    </div>
   );
 }
 ```

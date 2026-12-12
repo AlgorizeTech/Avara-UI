@@ -32,14 +32,9 @@ One button that flips between light and dark, with a spin micro-interaction on t
 ```tsx
 import { ThemeSwitcher } from "@/components/custom/blocks/ThemeSwitcherBlock";
 
-export default function DashboardHeader() {
-  return (
-    <header className="flex justify-between items-center p-4 border-b">
-      <h1>My App</h1>
-      {/* Compact enough for a navbar */}
-      <ThemeSwitcher variant="icon" />
-    </header>
-  );
+export default function IconSwitcher() {
+  // Compact enough for a navbar.
+  return <ThemeSwitcher variant="icon" />;
 }
 ```
 

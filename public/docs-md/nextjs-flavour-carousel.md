@@ -84,6 +84,7 @@ export default function Flavours() {
       backgroundImage={asset("green-background-matcha")}
       foregroundImage={asset("matcha-powder")}
       interval={5000}
+      className="w-full rounded-[28px]"
       onAdd={(flavour) => addToCart(flavour.name)}
     />
   );

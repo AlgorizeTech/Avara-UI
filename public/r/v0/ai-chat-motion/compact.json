@@ -16,7 +16,7 @@
       "path": "app/page.tsx",
       "type": "registry:page",
       "target": "app/page.tsx",
-      "content": "import AIChat from \"@/components/custom/blocks/Ai-chat\";\n\nexport default function CompactAssistant() {\n  return (\n    <div className=\"w-full h-[600px]\">\n      {/* No sidebar and nothing said yet: just the title and the prompt bar, like a hero.\n          The first message swaps it for the conversation view. */}\n      <AIChat\n        variant=\"compact\"\n        heroTitle=\"What can I help you with?\"\n        heroSubtitle=\"Ask a question, attach a file, or pick a source with +\"\n      />\n    </div>\n  );\n}"
+      "content": "import AIChat from \"@/components/custom/blocks/Ai-chat\";\n\nexport default function CompactAssistant() {\n  return (\n    <div className=\"w-full\">\n      <div className=\"mx-auto w-full\">\n        {/* No sidebar and nothing said yet: just the title and the prompt bar, like a hero.\n            The first message swaps it for the conversation view. */}\n        <AIChat\n          variant=\"compact\"\n          defaultModelId=\"lumen-flash\"\n          chatHistory={[]}\n          initialMessages={[]}\n        />\n      </div>\n    </div>\n  );\n}"
     },
     {
       "path": "components/custom/blocks/Ai-chat.tsx",

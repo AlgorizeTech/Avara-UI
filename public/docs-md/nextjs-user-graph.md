@@ -36,8 +36,10 @@ import { UserOrgGraph } from "@/components/custom/blocks/UserOrgGraphBlock";
 
 export default function Example() {
   return (
-    <div className="mx-auto w-full max-w-4xl">
-      <UserOrgGraph />
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-4xl p-4 sm:p-6 md:p-8">
+        <UserOrgGraph color="primary" />
+      </div>
     </div>
   );
 }

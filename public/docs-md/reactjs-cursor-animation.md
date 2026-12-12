@@ -33,8 +33,10 @@ import { CursorAnimation } from "@/components/custom/blocks/CursorAnimationBlock
 
 export default function Example() {
   return (
-    <div className="mx-auto w-full max-w-3xl">
-      <CursorAnimation />
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-6xl p-4 sm:p-6 md:p-8">
+        <CursorAnimation />
+      </div>
     </div>
   );
 }
@@ -49,8 +51,10 @@ import { CursorAnimation } from "@/components/custom/blocks/CursorAnimationBlock
 
 export default function Example() {
   return (
-    <div className="mx-auto w-full max-w-3xl">
-      <CursorAnimation variant="label" />
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-6xl p-4 sm:p-6 md:p-8">
+        <CursorAnimation variant="label" />
+      </div>
     </div>
   );
 }
@@ -65,8 +69,10 @@ import { CursorAnimation } from "@/components/custom/blocks/CursorAnimationBlock
 
 export default function Example() {
   return (
-    <div className="mx-auto w-full max-w-3xl">
-      <CursorAnimation variant="cursor" />
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-6xl p-4 sm:p-6 md:p-8">
+        <CursorAnimation variant="cursor" />
+      </div>
     </div>
   );
 }
@@ -82,8 +88,10 @@ import { CursorAnimation } from "@/components/custom/blocks/CursorAnimationBlock
 
 export default function Example() {
   return (
-    <div className="mx-auto w-full max-w-3xl">
-      <CursorAnimation variant="pixel-trail" columns={20} />
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-6xl p-4 sm:p-6 md:p-8">
+        <CursorAnimation variant="pixel-trail" columns={20} />
+      </div>
     </div>
   );
 }
@@ -99,8 +107,10 @@ import { CursorAnimation } from "@/components/custom/blocks/CursorAnimationBlock
 
 export default function Example() {
   return (
-    <div className="mx-auto w-full max-w-3xl">
-      <CursorAnimation variant="name-tag" name="Maya" />
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-6xl p-4 sm:p-6 md:p-8">
+        <CursorAnimation variant="name-tag" name="Maya" />
+      </div>
     </div>
   );
 }
@@ -115,8 +125,10 @@ import { CursorAnimation } from "@/components/custom/blocks/CursorAnimationBlock
 
 export default function Example() {
   return (
-    <div className="mx-auto w-full max-w-3xl">
-      <CursorAnimation variant="magnetic" />
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-6xl p-4 sm:p-6 md:p-8">
+        <CursorAnimation variant="magnetic" />
+      </div>
     </div>
   );
 }
@@ -131,8 +143,10 @@ import { CursorAnimation } from "@/components/custom/blocks/CursorAnimationBlock
 
 export default function Example() {
   return (
-    <div className="mx-auto w-full max-w-3xl">
-      <CursorAnimation variant="glow-trail" />
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-6xl p-4 sm:p-6 md:p-8">
+        <CursorAnimation variant="glow-trail" />
+      </div>
     </div>
   );
 }

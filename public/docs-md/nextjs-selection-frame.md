@@ -37,11 +37,23 @@ Wrap any span or block — the frame measures it and fits.
 ```tsx
 import { SelectionFrame } from "@/components/custom/blocks/SelectionFrameBlock";
 
-export default function Headline() {
+const HEADLINE = "text-[28px] font-semibold text-foreground";
+
+export default function Example() {
   return (
-    <SelectionFrame padding={6} label="Headline · 28">
-      <span className="text-[28px] font-semibold text-foreground">Consistent by Default</span>
-    </SelectionFrame>
+    <div className="relative z-10 flex min-h-[300px] w-full items-center justify-center px-6 pb-8">
+      <SelectionFrame
+        padding={6}
+        color="var(--primary)"
+        handles="square"
+        line="solid"
+        animated={false}
+        radius={0}
+        label="Headline · 28"
+      >
+        <span className={HEADLINE}>Consistent by Default</span>
+      </SelectionFrame>
+    </div>
   );
 }
 ```
@@ -73,19 +85,31 @@ Drag the sliders — the frame re-measures and redraws live.
 ```tsx
 import { SelectionFrame } from "@/components/custom/blocks/SelectionFrameBlock";
 
-// inline={false} makes the frame block-level so it can wrap a card, image or
-// any other layout element and take its full width.
-export default function FramedCard() {
+export default function Example() {
   return (
-    <SelectionFrame inline={false} radius={8} padding={8} label="Hero / Cover · 1440 × 720" className="mx-auto w-full max-w-xs">
-      <div className="space-y-3 rounded-[1.75rem] bg-card p-4 text-card-foreground shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] ring-1 ring-[#F7F7F6] dark:ring-border/60">
-        <div className="h-28 rounded-[1.25rem] bg-gradient-to-br from-sky-400/70 to-indigo-500/70" />
-        <div className="space-y-1 px-1 pb-1">
-          <p className="text-sm font-medium text-foreground">Hero / Cover</p>
-          <p className="text-xs text-muted-foreground">Auto layout · Fill</p>
-        </div>
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-xl p-4 pb-16 sm:p-6 sm:pb-16 md:p-8 md:pb-16">
+        <SelectionFrame
+          inline={false}
+          radius={0}
+          padding={4}
+          color="var(--primary)"
+          handles="square"
+          line="solid"
+          animated={false}
+          label="Hero / Cover · 1440 × 720"
+          className="mx-auto w-full max-w-xs"
+        >
+          <div className="space-y-3 rounded-[1.75rem] bg-card p-4 text-card-foreground shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] ring-1 ring-[#F7F7F6] dark:ring-border/60">
+            <div className="h-28 rounded-[1.25rem] bg-gradient-to-br from-sky-400/70 to-indigo-500/70" />
+            <div className="space-y-1 px-1 pb-1">
+              <p className="text-sm font-medium text-foreground">Hero / Cover</p>
+              <p className="text-xs text-muted-foreground">Auto layout · Fill</p>
+            </div>
+          </div>
+        </SelectionFrame>
       </div>
-    </SelectionFrame>
+    </div>
   );
 }
 ```

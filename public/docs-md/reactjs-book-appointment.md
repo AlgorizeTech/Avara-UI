@@ -129,7 +129,7 @@ export default function BookAppointmentPage() {
       onBook={async ({ day, slot }) => {
         await fetch("/api/book", { method: "POST", body: JSON.stringify({ day, slot }) });
       }}
-      className="min-h-dvh"
+      className="max-w-6xl rounded-[36px]"
     />
   );
 }
@@ -207,7 +207,7 @@ export default function BookAppointmentPage() {
       onBook={async ({ day, slot }) => {
         await fetch("/api/book", { method: "POST", body: JSON.stringify({ day, slot }) });
       }}
-      className="min-h-dvh"
+      className="max-w-6xl rounded-[36px]"
     />
   );
 }

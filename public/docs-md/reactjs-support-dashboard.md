@@ -90,7 +90,10 @@ import SupportDashboard, {
 } from "@/components/custom/blocks/Support-dashboard";
 
 const data: SupportData = {
-  header: { title: "Sales Tickets", subtitle: "All Open" },
+  header: {
+    title: "Sales Tickets",
+    subtitle: "All Open",
+  },
   filters: [
     { id: "status", label: "Open", count: 99, icon: "Inbox" },
     { id: "sort", label: "Newest", count: null, icon: "Clock" },
@@ -110,7 +113,7 @@ const data: SupportData = {
     dropdownOptions: {
       status: ["Open", "Pending", "Resolved", "Closed"],
       group: ["Sales", "Support", "Billing"],
-      assignedTo: ["Mark Probert", "Unassigned"],
+      assignedTo: ["Mark Probert", "Unassigned", "Sarah Jenkins"],
       priority: ["Low", "Medium", "High", "Urgent"],
       type: ["Bug", "Feature Request", "Question", "Billing"],
     },
@@ -153,13 +156,82 @@ const data: SupportData = {
           time: "3 days ago",
           showAvatar: true,
         },
+        {
+          id: 2,
+          type: "received",
+          sender: "Darren Adams",
+          initials: "DA",
+          color: "bg-blue-600",
+          message:
+            "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad",
+          time: "3 days ago",
+          showAvatar: false,
+        },
+        {
+          id: 3,
+          type: "sent",
+          sender: "Mark Probert",
+          initials: "MP",
+          color: "bg-indigo-500",
+          message: "We are reviewing the graphic designer needs.",
+          time: "2 days ago",
+          showAvatar: false,
+        },
+      ],
+    },
+    {
+      id: "#6494",
+      title: "Billing issue with Pro plan upgrade",
+      author: "Sarah Jenkins",
+      company: "TechFlow Inc.",
+      initials: "SJ",
+      color: "bg-emerald-600",
+      status: "resolved",
+      time: "1h ago",
+      contact: {
+        name: "Sarah Jenkins",
+        email: "sarah.j@techflow.inc",
+        phone: "+1 555-0198",
+        identifier: "sarah_tech",
+      },
+      sla: {
+        firstResponse: "by Mon, 15 Aug 2023, 09:00 AM",
+        resolution: "by Tue, 16 Aug 2023, 05:00 PM",
+      },
+      properties: {
+        status: "Resolved",
+        group: "Billing",
+        assignedTo: "Unassigned",
+        priority: "Urgent",
+        type: "Billing",
+      },
+      chatHistory: [
+        {
+          id: 1,
+          type: "received",
+          sender: "Sarah Jenkins",
+          initials: "SJ",
+          color: "bg-emerald-600",
+          message: "I was double charged for the Pro plan upgrade.",
+          time: "1h ago",
+          showAvatar: true,
+        },
       ],
     },
   ],
 };
 
 export default function Helpdesk() {
-  return <SupportDashboard data={data} />;
+  return (
+    <div className="w-full flex items-center justify-center">
+      <SupportDashboard
+        variant="default"
+        color="primary"
+        layout="chat"
+        data={data}
+      />
+    </div>
+  );
 }
 ```
 
@@ -190,7 +262,10 @@ import SupportDashboard, {
 } from "@/components/custom/blocks/Support-dashboard";
 
 const data: SupportData = {
-  header: { title: "Sales Tickets", subtitle: "All Open" },
+  header: {
+    title: "Sales Tickets",
+    subtitle: "All Open",
+  },
   filters: [
     { id: "status", label: "Open", count: 99, icon: "Inbox" },
     { id: "sort", label: "Newest", count: null, icon: "Clock" },
@@ -210,7 +285,7 @@ const data: SupportData = {
     dropdownOptions: {
       status: ["Open", "Pending", "Resolved", "Closed"],
       group: ["Sales", "Support", "Billing"],
-      assignedTo: ["Mark Probert", "Unassigned"],
+      assignedTo: ["Mark Probert", "Unassigned", "Sarah Jenkins"],
       priority: ["Low", "Medium", "High", "Urgent"],
       type: ["Bug", "Feature Request", "Question", "Billing"],
     },
@@ -253,15 +328,82 @@ const data: SupportData = {
           time: "3 days ago",
           showAvatar: true,
         },
+        {
+          id: 2,
+          type: "received",
+          sender: "Darren Adams",
+          initials: "DA",
+          color: "bg-blue-600",
+          message:
+            "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad",
+          time: "3 days ago",
+          showAvatar: false,
+        },
+        {
+          id: 3,
+          type: "sent",
+          sender: "Mark Probert",
+          initials: "MP",
+          color: "bg-indigo-500",
+          message: "We are reviewing the graphic designer needs.",
+          time: "2 days ago",
+          showAvatar: false,
+        },
+      ],
+    },
+    {
+      id: "#6494",
+      title: "Billing issue with Pro plan upgrade",
+      author: "Sarah Jenkins",
+      company: "TechFlow Inc.",
+      initials: "SJ",
+      color: "bg-emerald-600",
+      status: "resolved",
+      time: "1h ago",
+      contact: {
+        name: "Sarah Jenkins",
+        email: "sarah.j@techflow.inc",
+        phone: "+1 555-0198",
+        identifier: "sarah_tech",
+      },
+      sla: {
+        firstResponse: "by Mon, 15 Aug 2023, 09:00 AM",
+        resolution: "by Tue, 16 Aug 2023, 05:00 PM",
+      },
+      properties: {
+        status: "Resolved",
+        group: "Billing",
+        assignedTo: "Unassigned",
+        priority: "Urgent",
+        type: "Billing",
+      },
+      chatHistory: [
+        {
+          id: 1,
+          type: "received",
+          sender: "Sarah Jenkins",
+          initials: "SJ",
+          color: "bg-emerald-600",
+          message: "I was double charged for the Pro plan upgrade.",
+          time: "1h ago",
+          showAvatar: true,
+        },
       ],
     },
   ],
 };
 
 export default function TicketTable() {
-  // Same `data`, macro view: the metric cards (Total / Open / High Priority)
-  // are derived from `data.tickets`, not passed in.
-  return <SupportDashboard layout="table" data={data} />;
+  return (
+    <div className="w-full flex items-center justify-center">
+      <SupportDashboard
+        variant="default"
+        color="primary"
+        layout="table"
+        data={data}
+      />
+    </div>
+  );
 }
 ```
 
@@ -276,7 +418,10 @@ import SupportDashboard, {
 } from "@/components/custom/blocks/Support-dashboard";
 
 const data: SupportData = {
-  header: { title: "Sales Tickets", subtitle: "All Open" },
+  header: {
+    title: "Sales Tickets",
+    subtitle: "All Open",
+  },
   filters: [
     { id: "status", label: "Open", count: 99, icon: "Inbox" },
     { id: "sort", label: "Newest", count: null, icon: "Clock" },
@@ -296,7 +441,7 @@ const data: SupportData = {
     dropdownOptions: {
       status: ["Open", "Pending", "Resolved", "Closed"],
       group: ["Sales", "Support", "Billing"],
-      assignedTo: ["Mark Probert", "Unassigned"],
+      assignedTo: ["Mark Probert", "Unassigned", "Sarah Jenkins"],
       priority: ["Low", "Medium", "High", "Urgent"],
       type: ["Bug", "Feature Request", "Question", "Billing"],
     },
@@ -339,6 +484,66 @@ const data: SupportData = {
           time: "3 days ago",
           showAvatar: true,
         },
+        {
+          id: 2,
+          type: "received",
+          sender: "Darren Adams",
+          initials: "DA",
+          color: "bg-blue-600",
+          message:
+            "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad",
+          time: "3 days ago",
+          showAvatar: false,
+        },
+        {
+          id: 3,
+          type: "sent",
+          sender: "Mark Probert",
+          initials: "MP",
+          color: "bg-indigo-500",
+          message: "We are reviewing the graphic designer needs.",
+          time: "2 days ago",
+          showAvatar: false,
+        },
+      ],
+    },
+    {
+      id: "#6494",
+      title: "Billing issue with Pro plan upgrade",
+      author: "Sarah Jenkins",
+      company: "TechFlow Inc.",
+      initials: "SJ",
+      color: "bg-emerald-600",
+      status: "resolved",
+      time: "1h ago",
+      contact: {
+        name: "Sarah Jenkins",
+        email: "sarah.j@techflow.inc",
+        phone: "+1 555-0198",
+        identifier: "sarah_tech",
+      },
+      sla: {
+        firstResponse: "by Mon, 15 Aug 2023, 09:00 AM",
+        resolution: "by Tue, 16 Aug 2023, 05:00 PM",
+      },
+      properties: {
+        status: "Resolved",
+        group: "Billing",
+        assignedTo: "Unassigned",
+        priority: "Urgent",
+        type: "Billing",
+      },
+      chatHistory: [
+        {
+          id: 1,
+          type: "received",
+          sender: "Sarah Jenkins",
+          initials: "SJ",
+          color: "bg-emerald-600",
+          message: "I was double charged for the Pro plan upgrade.",
+          time: "1h ago",
+          showAvatar: true,
+        },
       ],
     },
   ],
@@ -346,13 +551,14 @@ const data: SupportData = {
 
 export default function GlassDashboard() {
   return (
-    // `glass` provides a self-contained full-bleed backdrop with a floating frosted card.
-    <SupportDashboard
-      variant="glass"
-      color="rose"
-      data={data}
-      bgImage="https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1600,c_limit/v1790146210/photo-1506744038136-46273834b3fb-1790146212208.jpg"
-    />
+    <div className="w-full flex items-center justify-center">
+      <SupportDashboard
+        variant="glass"
+        color="primary"
+        layout="chat"
+        data={data}
+      />
+    </div>
   );
 }
 ```
@@ -367,7 +573,10 @@ import SupportDashboard, {
 } from "@/components/custom/blocks/Support-dashboard";
 
 const data: SupportData = {
-  header: { title: "Sales Tickets", subtitle: "All Open" },
+  header: {
+    title: "Sales Tickets",
+    subtitle: "All Open",
+  },
   filters: [
     { id: "status", label: "Open", count: 99, icon: "Inbox" },
     { id: "sort", label: "Newest", count: null, icon: "Clock" },
@@ -387,7 +596,7 @@ const data: SupportData = {
     dropdownOptions: {
       status: ["Open", "Pending", "Resolved", "Closed"],
       group: ["Sales", "Support", "Billing"],
-      assignedTo: ["Mark Probert", "Unassigned"],
+      assignedTo: ["Mark Probert", "Unassigned", "Sarah Jenkins"],
       priority: ["Low", "Medium", "High", "Urgent"],
       type: ["Bug", "Feature Request", "Question", "Billing"],
     },
@@ -430,6 +639,66 @@ const data: SupportData = {
           time: "3 days ago",
           showAvatar: true,
         },
+        {
+          id: 2,
+          type: "received",
+          sender: "Darren Adams",
+          initials: "DA",
+          color: "bg-blue-600",
+          message:
+            "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad",
+          time: "3 days ago",
+          showAvatar: false,
+        },
+        {
+          id: 3,
+          type: "sent",
+          sender: "Mark Probert",
+          initials: "MP",
+          color: "bg-indigo-500",
+          message: "We are reviewing the graphic designer needs.",
+          time: "2 days ago",
+          showAvatar: false,
+        },
+      ],
+    },
+    {
+      id: "#6494",
+      title: "Billing issue with Pro plan upgrade",
+      author: "Sarah Jenkins",
+      company: "TechFlow Inc.",
+      initials: "SJ",
+      color: "bg-emerald-600",
+      status: "resolved",
+      time: "1h ago",
+      contact: {
+        name: "Sarah Jenkins",
+        email: "sarah.j@techflow.inc",
+        phone: "+1 555-0198",
+        identifier: "sarah_tech",
+      },
+      sla: {
+        firstResponse: "by Mon, 15 Aug 2023, 09:00 AM",
+        resolution: "by Tue, 16 Aug 2023, 05:00 PM",
+      },
+      properties: {
+        status: "Resolved",
+        group: "Billing",
+        assignedTo: "Unassigned",
+        priority: "Urgent",
+        type: "Billing",
+      },
+      chatHistory: [
+        {
+          id: 1,
+          type: "received",
+          sender: "Sarah Jenkins",
+          initials: "SJ",
+          color: "bg-emerald-600",
+          message: "I was double charged for the Pro plan upgrade.",
+          time: "1h ago",
+          showAvatar: true,
+        },
       ],
     },
   ],
@@ -437,13 +706,14 @@ const data: SupportData = {
 
 export default function LiquidGlassDashboard() {
   return (
-    // `liquid-glass` features animated SVG displacement turbulence, specular edge highlights, and high-contrast frosted styling.
-    <SupportDashboard
-      variant="liquid-glass"
-      color="indigo"
-      data={data}
-      bgImage="https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1600,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg"
-    />
+    <div className="w-full flex items-center justify-center">
+      <SupportDashboard
+        variant="liquid-glass"
+        color="primary"
+        layout="chat"
+        data={data}
+      />
+    </div>
   );
 }
 ```

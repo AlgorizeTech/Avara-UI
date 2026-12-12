@@ -48,9 +48,11 @@ import { Shortcut } from "@/components/custom/blocks/KbdBlock";
 
 export default function TextLegends() {
   return (
-    <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
-      <Shortcut keys="mod+k" legend="text" size="lg" />
-      <Shortcut keys="mod+shift+enter" legend="text" size="lg" />
+    <div className="w-full">
+      <div className="mx-auto flex w-full max-w-xl flex-wrap items-center justify-center gap-x-8 gap-y-4 p-4 sm:p-6 md:p-8">
+        <Shortcut keys="mod+k" legend="text" size="lg" />
+        <Shortcut keys="mod+shift+enter" legend="text" size="lg" />
+      </div>
     </div>
   );
 }
@@ -86,10 +88,12 @@ import { Shortcut } from "@/components/custom/blocks/KbdBlock";
 
 export default function Sizes() {
   return (
-    <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
-      <Shortcut keys="mod+shift+p" size="sm" />
-      <Shortcut keys="mod+shift+p" size="md" />
-      <Shortcut keys="mod+shift+p" size="lg" />
+    <div className="w-full">
+      <div className="mx-auto flex w-full max-w-xl flex-wrap items-center justify-center gap-x-8 gap-y-4 p-4 sm:p-6 md:p-8">
+        <Shortcut keys="mod+shift+p" size="sm" />
+        <Shortcut keys="mod+shift+p" size="md" />
+        <Shortcut keys="mod+shift+p" size="lg" />
+      </div>
     </div>
   );
 }

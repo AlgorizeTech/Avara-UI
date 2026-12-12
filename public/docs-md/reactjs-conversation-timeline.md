@@ -62,10 +62,12 @@ export default function DenseRail() {
       checkpoints={checkpoints}
       activeId={activeId}
       onSelect={setActiveId}
-      rowHeight={28}
-      collapsedRowHeight={8}
-      visibleCount={8}
-      labelWidth={200}
+      side="right"
+      accent="var(--primary)"
+      rowHeight={24}
+      collapsedRowHeight={10}
+      visibleCount={10}
+      labelWidth={240}
     />
   );
 }
