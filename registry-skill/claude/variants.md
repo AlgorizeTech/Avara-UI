@@ -125,7 +125,7 @@ Install the chosen variant's own `install` command from the index. Several looks
 - `progress`: 2 variants. All live: https://avaraui.com/view/progress
 - `select`: 2 variants. All live: https://avaraui.com/view/select
 - `social-links`: 7 variants. All live: https://avaraui.com/view/social-links
-- `tech-stack`: 2 variants. All live: https://avaraui.com/view/tech-stack
+- `tech-stack`: 3 variants. All live: https://avaraui.com/view/tech-stack
 - `timeline`: 5 variants. All live: https://avaraui.com/view/timeline
 - `breadcrumb`: 2 variants. All live: https://avaraui.com/view/breadcrumb
 - `toggle-group`: 3 variants. All live: https://avaraui.com/view/toggle-group

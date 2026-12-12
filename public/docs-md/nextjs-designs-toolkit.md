@@ -34,47 +34,51 @@ Tilted pastel cards pinned along an alternating zigzag timeline with notebook ru
 ```tsx
 "use client";
 
-import DesignsToolkit from "@/components/custom/blocks/DesignsToolkitBlock";
+import DesignsToolkit, { type ToolkitItem } from "@/components/custom/blocks/DesignsToolkitBlock";
 import {
-  MessageSquareQuoteIcon,
-  ShieldCheckIcon,
-  MailIcon,
   BookOpenIcon,
+  MailIcon,
+  MessageSquareQuoteIcon,
   RotateCcwIcon,
+  ShieldCheckIcon,
 } from "@/components/custom/ui/animated-icons";
 
-const roadmapSteps = [
+const roadmapSteps: ToolkitItem[] = [
   {
+    id: "testimonials",
     number: "01",
     title: "Testimonials",
     description:
-      "The only way to attract new clients, is to show your experience with the previous ones. Include: real photo, position at company, links to profiles.",
+      "The only way to attract new clients, is to show your experience with the previous ones. Include: real photo, position at company, links their profiles",
     icon: <MessageSquareQuoteIcon className="size-5" />,
     accentColor: "orange",
     pinColor: "#ea580c",
     onClick: () => {},
   },
   {
+    id: "trust-badges",
     number: "02",
     title: "Trust Badges",
     description:
-      "Show all the achievements you have. Awards, certificates, payment protections, and security seals that eliminate buyer doubt.",
+      "Show all the achievements you have. Awards, certificates, payment protections, etc.",
     icon: <ShieldCheckIcon className="size-5" />,
     accentColor: "blue",
-    pinColor: "#2563eb",
+    pinColor: "#3b82f6",
     onClick: () => {},
   },
   {
+    id: "add-contacts",
     number: "03",
     title: "Add Contacts",
     description:
-      "People need to understand that if something happens, they can reach out to you. Leave links to social media, email, and phone.",
+      "People need to understand that if something will happen, they can always reach out to you. Leave links to your social media, your email and the phone",
     icon: <MailIcon className="size-5" />,
     accentColor: "purple",
     pinColor: "#8b5cf6",
     onClick: () => {},
   },
   {
+    id: "case-studies",
     number: "04",
     title: "Case Studies",
     description:
@@ -85,30 +89,32 @@ const roadmapSteps = [
     onClick: () => {},
   },
   {
+    id: "refund-policy",
     number: "05",
     title: "Clear Refund Policy",
     description:
-      "Offer a transparent money-back guarantee or easy return process to build instant customer trust.",
+      "Offer a transparent money-back guarantee or easy return process",
     icon: <RotateCcwIcon className="size-5" />,
     accentColor: "blue",
-    pinColor: "#2563eb",
+    pinColor: "#3b82f6",
     onClick: () => {},
   },
 ];
 
 export default function RoadmapPathwaySection() {
   return (
-    <div className="w-full max-w-4xl mx-auto py-12">
-      <DesignsToolkit
-        variant="roadmap"
-        items={roadmapSteps}
-        showDashedLine={true}
-        showLines={true}
-        interactive={true}
-        footerNote={{
-          highlightText: "all in one",
-        }}
-      />
+    <div className="w-full">
+      <div className="mx-auto w-full p-4 sm:p-6 md:p-8 max-w-5xl">
+        <DesignsToolkit
+          variant="roadmap"
+          items={roadmapSteps}
+          showDashedLine={true}
+          showGrid={true}
+          showLines={true}
+          interactive={true}
+          animated={true}
+        />
+      </div>
     </div>
   );
 }
@@ -126,20 +132,22 @@ Staggered 3-column pinned resource cards with 3D pushpins, custom icons, and con
 ```tsx
 "use client";
 
-import DesignsToolkit, { DribbbleLogo } from "@/components/custom/blocks/DesignsToolkitBlock";
+import DesignsToolkit, { DribbbleLogo, type ToolkitItem } from "@/components/custom/blocks/DesignsToolkitBlock";
 import {
-  PaletteIcon,
-  SparklesIcon,
-  LayersIcon,
-  ShapesIcon,
   ImageIcon,
+  LayersIcon,
+  PaletteIcon,
+  ShapesIcon,
+  SparklesIcon,
 } from "@/components/custom/ui/animated-icons";
 
-const creativeTools = [
+const creativeTools: ToolkitItem[] = [
   {
+    id: "freepik",
     number: "01",
     title: "Freepik",
-    description: "Curated vectors, stock photos, and graphic templates for visual creatives.",
+    description:
+      "Freepik offers free and premium vectors, photos, PSDs, and mockups for graphic designers.",
     icon: <PaletteIcon className="size-5" />,
     logoBg: "bg-blue-600 text-white",
     accentColor: "blue",
@@ -147,9 +155,11 @@ const creativeTools = [
     onClick: () => {},
   },
   {
+    id: "pinterest",
     number: "02",
     title: "Pinterest",
-    description: "Visual discovery engine for finding moodboards, ideas, and creative styling.",
+    description:
+      "Pinterest is a visual platform for discovering, saving, and sharing creative ideas.",
     icon: <SparklesIcon className="size-5" />,
     logoBg: "bg-red-600 text-white",
     accentColor: "red",
@@ -157,9 +167,11 @@ const creativeTools = [
     onClick: () => {},
   },
   {
+    id: "envato",
     number: "03",
     title: "Envato",
-    description: "Marketplace for premium design assets like templates, graphics, videos, and more.",
+    description:
+      "Envato is a marketplace for premium design assets like templates, graphics, videos, and more.",
     icon: <LayersIcon className="size-5" />,
     logoBg: "bg-[#7cb342] text-zinc-950",
     accentColor: "green",
@@ -167,9 +179,11 @@ const creativeTools = [
     onClick: () => {},
   },
   {
+    id: "dribbble",
     number: "04",
     title: "Dribbble",
-    description: "Platform for showcasing, discovering, and connecting with creative design work.",
+    description:
+      "Dribbble is a platform for showcasing, discovering, and connecting with creative design work.",
     icon: <DribbbleLogo />,
     logoBg: "bg-pink-500 text-white",
     accentColor: "pink",
@@ -177,9 +191,11 @@ const creativeTools = [
     onClick: () => {},
   },
   {
+    id: "flaticon",
     number: "05",
     title: "Flaticon",
-    description: "Millions of free and premium vector icons, stickers, and UI interface graphics.",
+    description:
+      "Flaticon offers millions of free and premium vector icons, stickers, and UI interface graphics.",
     icon: <ShapesIcon className="size-5" />,
     logoBg: "bg-emerald-500 text-white",
     accentColor: "mint",
@@ -187,9 +203,11 @@ const creativeTools = [
     onClick: () => {},
   },
   {
+    id: "mockup-world",
     number: "06",
     title: "Mockup World",
-    description: "Free, high-quality PSD mockups for showcasing designs in realistic settings.",
+    description:
+      "Mockup World offers free, high-quality PSD mockups for showcasing designs in realistic settings.",
     icon: <ImageIcon className="size-5" />,
     logoBg: "bg-gradient-to-tr from-cyan-500 to-sky-400 text-white",
     accentColor: "cyan",
@@ -200,13 +218,18 @@ const creativeTools = [
 
 export default function CreativeResourcesSection() {
   return (
-    <div className="w-full max-w-6xl mx-auto py-12">
-      <DesignsToolkit
-        items={creativeTools}
-        showDashedLine={true}
-        showGrid={true}
-        interactive={true}
-      />
+    <div className="w-full">
+      <div className="mx-auto w-full p-4 sm:p-6 md:p-8 max-w-6xl">
+        <DesignsToolkit
+          variant="grid"
+          items={creativeTools}
+          showDashedLine={true}
+          showGrid={true}
+          showLines={false}
+          interactive={true}
+          animated={true}
+        />
+      </div>
     </div>
   );
 }
@@ -222,21 +245,23 @@ Minimal pinned card layout configured with custom developer stack tools and icon
 ```tsx
 "use client";
 
-import DesignsToolkit from "@/components/custom/blocks/DesignsToolkitBlock";
+import DesignsToolkit, { type ToolkitItem } from "@/components/custom/blocks/DesignsToolkitBlock";
 import {
-  GlobeIcon,
   CodeIcon,
-  WindIcon,
   DatabaseIcon,
   GitBranchIcon,
+  GlobeIcon,
+  WindIcon,
   ZapIcon,
 } from "@/components/custom/ui/animated-icons";
 
-const developerTools = [
+const developerTools: ToolkitItem[] = [
   {
+    id: "nextjs",
     number: "01",
     title: "Next.js",
-    description: "The React framework for high-performance production web applications.",
+    description:
+      "The React framework for high-performance production web applications.",
     icon: <GlobeIcon className="size-5" />,
     logoBg: "bg-zinc-900 text-white dark:bg-zinc-800",
     accentColor: "blue",
@@ -244,9 +269,11 @@ const developerTools = [
     onClick: () => {},
   },
   {
+    id: "typescript",
     number: "02",
     title: "TypeScript",
-    description: "Strongly typed programming language that builds on JavaScript syntax.",
+    description:
+      "Strongly typed programming language that builds on JavaScript syntax.",
     icon: <CodeIcon className="size-5" />,
     logoBg: "bg-blue-600 text-white",
     accentColor: "red",
@@ -254,9 +281,11 @@ const developerTools = [
     onClick: () => {},
   },
   {
+    id: "tailwind",
     number: "03",
     title: "Tailwind CSS",
-    description: "Utility-first CSS framework for rapid and maintainable modern UI design.",
+    description:
+      "Utility-first CSS framework for rapid and maintainable UI design.",
     icon: <WindIcon className="size-5" />,
     logoBg: "bg-sky-500 text-white",
     accentColor: "green",
@@ -264,9 +293,11 @@ const developerTools = [
     onClick: () => {},
   },
   {
+    id: "supabase",
     number: "04",
     title: "Supabase",
-    description: "Open source Firebase alternative with PostgreSQL database and realtime sync.",
+    description:
+      "Open source Firebase alternative with PostgreSQL database and realtime sync.",
     icon: <DatabaseIcon className="size-5" />,
     logoBg: "bg-emerald-600 text-white",
     accentColor: "pink",
@@ -274,9 +305,11 @@ const developerTools = [
     onClick: () => {},
   },
   {
+    id: "github",
     number: "05",
     title: "GitHub",
-    description: "Cloud-based hosting service for version control, CI/CD, and collaboration.",
+    description:
+      "Cloud-based hosting service for version control, CI/CD, and collaboration.",
     icon: <GitBranchIcon className="size-5" />,
     logoBg: "bg-zinc-950 text-white",
     accentColor: "mint",
@@ -284,9 +317,11 @@ const developerTools = [
     onClick: () => {},
   },
   {
+    id: "vercel",
     number: "06",
     title: "Vercel",
-    description: "Frontend cloud platform for seamless continuous deployment and serverless.",
+    description:
+      "Frontend cloud platform for seamless continuous deployment and serverless.",
     icon: <ZapIcon className="size-5" />,
     logoBg: "bg-zinc-900 text-white",
     accentColor: "cyan",
@@ -297,13 +332,18 @@ const developerTools = [
 
 export default function DeveloperStackSection() {
   return (
-    <div className="w-full max-w-6xl mx-auto py-12">
-      <DesignsToolkit
-        items={developerTools}
-        showDashedLine={false}
-        showGrid={true}
-        interactive={true}
-      />
+    <div className="w-full">
+      <div className="mx-auto w-full p-4 sm:p-6 md:p-8 max-w-6xl">
+        <DesignsToolkit
+          variant="grid"
+          items={developerTools}
+          showDashedLine={false}
+          showGrid={true}
+          showLines={false}
+          interactive={true}
+          animated={true}
+        />
+      </div>
     </div>
   );
 }

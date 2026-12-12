@@ -41,10 +41,12 @@ import { AnimatedTypographyBlock } from "@/components/custom/blocks/AnimatedTypo
 
 export default function SpotlightRevealShowcase() {
   return (
-    <div className="flex flex-col gap-6 items-center text-center">
-      <AnimatedTypographyBlock as="h3" variant="spotlight-reveal" align="center" text="Build beautiful interfaces." />
-      <AnimatedTypographyBlock as="h4" variant="spotlight-reveal" align="center" text="Build beautiful interfaces." />
-      <AnimatedTypographyBlock as="p" variant="spotlight-reveal" align="center" text="Build beautiful interfaces." />
+    <div className="w-full min-h-[350px] relative z-10 overflow-hidden p-3 sm:p-6 md:p-10 flex flex-col justify-center items-center">
+      <div className="w-full max-w-3xl flex flex-col gap-6 items-center text-center">
+        <AnimatedTypographyBlock as="h3" variant="spotlight-reveal" align="center" text="The quick brown fox jumps over the lazy dog." />
+        <AnimatedTypographyBlock as="h4" variant="spotlight-reveal" align="center" text="The quick brown fox jumps over the lazy dog." />
+        <AnimatedTypographyBlock as="p" variant="spotlight-reveal" align="center" text="The quick brown fox jumps over the lazy dog." />
+      </div>
     </div>
   );
 }
@@ -64,10 +66,12 @@ const words = ["interfaces", "components", "products"];
 
 export default function BlurSwapShowcase() {
   return (
-    <div className="flex flex-col gap-6 items-center text-center">
-      <AnimatedTypographyBlock as="h3" variant="blur-swap" align="center" titlePrefix="Build beautiful " text="interfaces" words={words} />
-      <AnimatedTypographyBlock as="h4" variant="blur-swap" align="center" titlePrefix="Build beautiful " text="interfaces" words={words} />
-      <AnimatedTypographyBlock as="p" variant="blur-swap" align="center" titlePrefix="Build beautiful " text="interfaces" words={words} />
+    <div className="w-full min-h-[350px] relative z-10 overflow-hidden p-3 sm:p-6 md:p-10 flex flex-col justify-center items-center">
+      <div className="w-full max-w-3xl flex flex-col gap-6 items-center text-center">
+        <AnimatedTypographyBlock as="h3" variant="blur-swap" align="center" titlePrefix="Build beautiful " text="interfaces" words={words} />
+        <AnimatedTypographyBlock as="h4" variant="blur-swap" align="center" titlePrefix="Build beautiful " text="interfaces" words={words} />
+        <AnimatedTypographyBlock as="p" variant="blur-swap" align="center" titlePrefix="Build beautiful " text="interfaces" words={words} />
+      </div>
     </div>
   );
 }
@@ -85,10 +89,12 @@ import { AnimatedTypographyBlock } from "@/components/custom/blocks/AnimatedTypo
 
 export default function ColorRevealShowcase() {
   return (
-    <div className="flex flex-col gap-6 items-center text-center">
-      <AnimatedTypographyBlock as="h3" variant="color-reveal" align="center" text="Build beautiful interfaces." />
-      <AnimatedTypographyBlock as="h4" variant="color-reveal" align="center" text="Build beautiful interfaces." />
-      <AnimatedTypographyBlock as="p" variant="color-reveal" align="center" text="Build beautiful interfaces." />
+    <div className="w-full min-h-[350px] relative z-10 overflow-hidden p-3 sm:p-6 md:p-10 flex flex-col justify-center items-center">
+      <div className="w-full max-w-3xl flex flex-col gap-6 items-center text-center">
+        <AnimatedTypographyBlock as="h3" variant="color-reveal" align="center" text="The quick brown fox jumps over the lazy dog." />
+        <AnimatedTypographyBlock as="h4" variant="color-reveal" align="center" text="The quick brown fox jumps over the lazy dog." />
+        <AnimatedTypographyBlock as="p" variant="color-reveal" align="center" text="The quick brown fox jumps over the lazy dog." />
+      </div>
     </div>
   );
 }
@@ -106,10 +112,12 @@ import { AnimatedTypographyBlock } from "@/components/custom/blocks/AnimatedTypo
 
 export default function SplitStaggerShowcase() {
   return (
-    <div className="flex flex-col gap-6 items-center text-center">
-      <AnimatedTypographyBlock as="h3" variant="split-stagger" align="center" text="Build beautiful interfaces." />
-      <AnimatedTypographyBlock as="h4" variant="split-stagger" align="center" text="Build beautiful interfaces." />
-      <AnimatedTypographyBlock as="p" variant="split-stagger" align="center" text="Build beautiful interfaces." />
+    <div className="w-full min-h-[350px] relative z-10 overflow-hidden p-3 sm:p-6 md:p-10 flex flex-col justify-center items-center">
+      <div className="w-full max-w-3xl flex flex-col gap-6 items-center text-center">
+        <AnimatedTypographyBlock as="h3" variant="split-stagger" align="center" text="The quick brown fox jumps over the lazy dog." />
+        <AnimatedTypographyBlock as="h4" variant="split-stagger" align="center" text="The quick brown fox jumps over the lazy dog." />
+        <AnimatedTypographyBlock as="p" variant="split-stagger" align="center" text="The quick brown fox jumps over the lazy dog." />
+      </div>
     </div>
   );
 }
@@ -127,10 +135,12 @@ import { AnimatedTypographyBlock } from "@/components/custom/blocks/AnimatedTypo
 
 export default function MatrixScrambleShowcase() {
   return (
-    <div className="flex flex-col gap-6 items-center text-center">
-      <AnimatedTypographyBlock as="h3" variant="matrix-scramble" align="center" text="Build beautiful interfaces." />
-      <AnimatedTypographyBlock as="h4" variant="matrix-scramble" align="center" text="Build beautiful interfaces." />
-      <AnimatedTypographyBlock as="p" variant="matrix-scramble" align="center" text="Build beautiful interfaces." />
+    <div className="w-full min-h-[350px] relative z-10 overflow-hidden p-3 sm:p-6 md:p-10 flex flex-col justify-center items-center">
+      <div className="w-full max-w-3xl flex flex-col gap-6 items-center text-center">
+        <AnimatedTypographyBlock as="h3" variant="matrix-scramble" align="center" text="The quick brown fox jumps over the lazy dog." />
+        <AnimatedTypographyBlock as="h4" variant="matrix-scramble" align="center" text="The quick brown fox jumps over the lazy dog." />
+        <AnimatedTypographyBlock as="p" variant="matrix-scramble" align="center" text="The quick brown fox jumps over the lazy dog." />
+      </div>
     </div>
   );
 }
@@ -150,10 +160,12 @@ const words = ["interfaces", "components", "products"];
 
 export default function TypewriterShowcase() {
   return (
-    <div className="flex flex-col gap-6 items-center text-center">
-      <AnimatedTypographyBlock as="h3" variant="typewriter" align="center" titlePrefix="Build beautiful " text="interfaces" words={words} />
-      <AnimatedTypographyBlock as="h4" variant="typewriter" align="center" titlePrefix="Build beautiful " text="interfaces" words={words} />
-      <AnimatedTypographyBlock as="p" variant="typewriter" align="center" titlePrefix="Build beautiful " text="interfaces" words={words} />
+    <div className="w-full min-h-[350px] relative z-10 overflow-hidden p-3 sm:p-6 md:p-10 flex flex-col justify-center items-center">
+      <div className="w-full max-w-3xl flex flex-col gap-6 items-center text-center">
+        <AnimatedTypographyBlock as="h3" variant="typewriter" align="center" titlePrefix="Build beautiful " text="interfaces" words={words} />
+        <AnimatedTypographyBlock as="h4" variant="typewriter" align="center" titlePrefix="Build beautiful " text="interfaces" words={words} />
+        <AnimatedTypographyBlock as="p" variant="typewriter" align="center" titlePrefix="Build beautiful " text="interfaces" words={words} />
+      </div>
     </div>
   );
 }
@@ -173,10 +185,12 @@ const words = ["interfaces", "components", "products"];
 
 export default function TypewriterFixedShowcase() {
   return (
-    <div className="flex flex-col gap-6 items-center text-center">
-      <AnimatedTypographyBlock as="h3" variant="typewriter" prefixPosition="fixed" align="center" titlePrefix="Build beautiful " text="interfaces" words={words} />
-      <AnimatedTypographyBlock as="h4" variant="typewriter" prefixPosition="fixed" align="center" titlePrefix="Build beautiful " text="interfaces" words={words} />
-      <AnimatedTypographyBlock as="p" variant="typewriter" prefixPosition="fixed" align="center" titlePrefix="Build beautiful " text="interfaces" words={words} />
+    <div className="w-full min-h-[350px] relative z-10 overflow-hidden p-3 sm:p-6 md:p-10 flex flex-col justify-center items-center">
+      <div className="w-full max-w-3xl flex flex-col gap-6 items-center text-center">
+        <AnimatedTypographyBlock as="h3" variant="typewriter" prefixPosition="fixed" align="center" titlePrefix="Build beautiful " text="interfaces" words={words} />
+        <AnimatedTypographyBlock as="h4" variant="typewriter" prefixPosition="fixed" align="center" titlePrefix="Build beautiful " text="interfaces" words={words} />
+        <AnimatedTypographyBlock as="p" variant="typewriter" prefixPosition="fixed" align="center" titlePrefix="Build beautiful " text="interfaces" words={words} />
+      </div>
     </div>
   );
 }
@@ -196,10 +210,12 @@ const words = ["interfaces", "components", "products"];
 
 export default function LetterBounceShowcase() {
   return (
-    <div className="flex flex-col gap-6 items-center text-center">
-      <AnimatedTypographyBlock as="h3" variant="letter-bounce" align="center" titlePrefix="Build beautiful " text="interfaces" words={words} />
-      <AnimatedTypographyBlock as="h4" variant="letter-bounce" align="center" titlePrefix="Build beautiful " text="interfaces" words={words} />
-      <AnimatedTypographyBlock as="p" variant="letter-bounce" align="center" titlePrefix="Build beautiful " text="interfaces" words={words} />
+    <div className="w-full min-h-[350px] relative z-10 overflow-hidden p-3 sm:p-6 md:p-10 flex flex-col justify-center items-center">
+      <div className="w-full max-w-3xl flex flex-col gap-6 items-center text-center">
+        <AnimatedTypographyBlock as="h3" variant="letter-bounce" align="center" titlePrefix="Build beautiful " text="interfaces" words={words} />
+        <AnimatedTypographyBlock as="h4" variant="letter-bounce" align="center" titlePrefix="Build beautiful " text="interfaces" words={words} />
+        <AnimatedTypographyBlock as="p" variant="letter-bounce" align="center" titlePrefix="Build beautiful " text="interfaces" words={words} />
+      </div>
     </div>
   );
 }
@@ -219,10 +235,12 @@ const words = ["interfaces", "components", "products"];
 
 export default function WordFlipShowcase() {
   return (
-    <div className="flex flex-col gap-6 items-center text-center">
-      <AnimatedTypographyBlock as="h3" variant="word-flip" align="center" titlePrefix="Build beautiful " text="interfaces" words={words} />
-      <AnimatedTypographyBlock as="h4" variant="word-flip" align="center" titlePrefix="Build beautiful " text="interfaces" words={words} />
-      <AnimatedTypographyBlock as="p" variant="word-flip" align="center" titlePrefix="Build beautiful " text="interfaces" words={words} />
+    <div className="w-full min-h-[350px] relative z-10 overflow-hidden p-3 sm:p-6 md:p-10 flex flex-col justify-center items-center">
+      <div className="w-full max-w-3xl flex flex-col gap-6 items-center text-center">
+        <AnimatedTypographyBlock as="h3" variant="word-flip" align="center" titlePrefix="Build beautiful " text="interfaces" words={words} />
+        <AnimatedTypographyBlock as="h4" variant="word-flip" align="center" titlePrefix="Build beautiful " text="interfaces" words={words} />
+        <AnimatedTypographyBlock as="p" variant="word-flip" align="center" titlePrefix="Build beautiful " text="interfaces" words={words} />
+      </div>
     </div>
   );
 }
@@ -240,10 +258,12 @@ import { AnimatedTypographyBlock } from "@/components/custom/blocks/AnimatedTypo
 
 export default function BlurRiseShowcase() {
   return (
-    <div className="flex flex-col gap-6 items-center text-center">
-      <AnimatedTypographyBlock as="h3" variant="blur-rise" align="center" text="Build beautiful interfaces." />
-      <AnimatedTypographyBlock as="h4" variant="blur-rise" align="center" text="Build beautiful interfaces." />
-      <AnimatedTypographyBlock as="p" variant="blur-rise" align="center" text="Build beautiful interfaces." />
+    <div className="w-full min-h-[350px] relative z-10 overflow-hidden p-3 sm:p-6 md:p-10 flex flex-col justify-center items-center">
+      <div className="w-full max-w-3xl flex flex-col gap-6 items-center text-center">
+        <AnimatedTypographyBlock as="h3" variant="blur-rise" align="center" text="The quick brown fox jumps over the lazy dog." />
+        <AnimatedTypographyBlock as="h4" variant="blur-rise" align="center" text="The quick brown fox jumps over the lazy dog." />
+        <AnimatedTypographyBlock as="p" variant="blur-rise" align="center" text="The quick brown fox jumps over the lazy dog." />
+      </div>
     </div>
   );
 }
@@ -261,10 +281,12 @@ import { AnimatedTypographyBlock } from "@/components/custom/blocks/AnimatedTypo
 
 export default function ColorWipeShowcase() {
   return (
-    <div className="flex flex-col gap-6 items-center text-center">
-      <AnimatedTypographyBlock as="h3" variant="color-wipe" align="center" text="Build beautiful interfaces." />
-      <AnimatedTypographyBlock as="h4" variant="color-wipe" align="center" text="Build beautiful interfaces." />
-      <AnimatedTypographyBlock as="p" variant="color-wipe" align="center" text="Build beautiful interfaces." />
+    <div className="w-full min-h-[350px] relative z-10 overflow-hidden p-3 sm:p-6 md:p-10 flex flex-col justify-center items-center">
+      <div className="w-full max-w-3xl flex flex-col gap-6 items-center text-center">
+        <AnimatedTypographyBlock as="h3" variant="color-wipe" align="center" text="The quick brown fox jumps over the lazy dog." />
+        <AnimatedTypographyBlock as="h4" variant="color-wipe" align="center" text="The quick brown fox jumps over the lazy dog." />
+        <AnimatedTypographyBlock as="p" variant="color-wipe" align="center" text="The quick brown fox jumps over the lazy dog." />
+      </div>
     </div>
   );
 }
@@ -282,10 +304,12 @@ import { AnimatedTypographyBlock } from "@/components/custom/blocks/AnimatedTypo
 
 export default function WavyFloatShowcase() {
   return (
-    <div className="flex flex-col gap-6 items-center text-center">
-      <AnimatedTypographyBlock as="h3" variant="wavy-float" align="center" text="Build beautiful interfaces." />
-      <AnimatedTypographyBlock as="h4" variant="wavy-float" align="center" text="Build beautiful interfaces." />
-      <AnimatedTypographyBlock as="p" variant="wavy-float" align="center" text="Build beautiful interfaces." />
+    <div className="w-full min-h-[350px] relative z-10 overflow-hidden p-3 sm:p-6 md:p-10 flex flex-col justify-center items-center">
+      <div className="w-full max-w-3xl flex flex-col gap-6 items-center text-center">
+        <AnimatedTypographyBlock as="h3" variant="wavy-float" align="center" text="The quick brown fox jumps over the lazy dog." />
+        <AnimatedTypographyBlock as="h4" variant="wavy-float" align="center" text="The quick brown fox jumps over the lazy dog." />
+        <AnimatedTypographyBlock as="p" variant="wavy-float" align="center" text="The quick brown fox jumps over the lazy dog." />
+      </div>
     </div>
   );
 }
@@ -303,10 +327,12 @@ import { AnimatedTypographyBlock } from "@/components/custom/blocks/AnimatedTypo
 
 export default function PerspectiveFlipShowcase() {
   return (
-    <div className="flex flex-col gap-6 items-center text-center">
-      <AnimatedTypographyBlock as="h3" variant="3d-perspective-flip" align="center" text="Build beautiful interfaces." />
-      <AnimatedTypographyBlock as="h4" variant="3d-perspective-flip" align="center" text="Build beautiful interfaces." />
-      <AnimatedTypographyBlock as="p" variant="3d-perspective-flip" align="center" text="Build beautiful interfaces." />
+    <div className="w-full min-h-[350px] relative z-10 overflow-hidden p-3 sm:p-6 md:p-10 flex flex-col justify-center items-center">
+      <div className="w-full max-w-3xl flex flex-col gap-6 items-center text-center">
+        <AnimatedTypographyBlock as="h3" variant="3d-perspective-flip" align="center" text="The quick brown fox jumps over the lazy dog." />
+        <AnimatedTypographyBlock as="h4" variant="3d-perspective-flip" align="center" text="The quick brown fox jumps over the lazy dog." />
+        <AnimatedTypographyBlock as="p" variant="3d-perspective-flip" align="center" text="The quick brown fox jumps over the lazy dog." />
+      </div>
     </div>
   );
 }
@@ -324,10 +350,12 @@ import { AnimatedTypographyBlock } from "@/components/custom/blocks/AnimatedTypo
 
 export default function ElasticSpringShowcase() {
   return (
-    <div className="flex flex-col gap-6 items-center text-center">
-      <AnimatedTypographyBlock as="h3" variant="elastic-spring" align="center" text="Build beautiful interfaces." />
-      <AnimatedTypographyBlock as="h4" variant="elastic-spring" align="center" text="Build beautiful interfaces." />
-      <AnimatedTypographyBlock as="p" variant="elastic-spring" align="center" text="Build beautiful interfaces." />
+    <div className="w-full min-h-[350px] relative z-10 overflow-hidden p-3 sm:p-6 md:p-10 flex flex-col justify-center items-center">
+      <div className="w-full max-w-3xl flex flex-col gap-6 items-center text-center">
+        <AnimatedTypographyBlock as="h3" variant="elastic-spring" align="center" text="The quick brown fox jumps over the lazy dog." />
+        <AnimatedTypographyBlock as="h4" variant="elastic-spring" align="center" text="The quick brown fox jumps over the lazy dog." />
+        <AnimatedTypographyBlock as="p" variant="elastic-spring" align="center" text="The quick brown fox jumps over the lazy dog." />
+      </div>
     </div>
   );
 }
@@ -345,10 +373,12 @@ import { AnimatedTypographyBlock } from "@/components/custom/blocks/AnimatedTypo
 
 export default function UnderlineDrawShowcase() {
   return (
-    <div className="flex flex-col gap-6 items-center text-center">
-      <AnimatedTypographyBlock as="h3" variant="underline-draw" align="center" text="Build beautiful interfaces." />
-      <AnimatedTypographyBlock as="h4" variant="underline-draw" align="center" text="Build beautiful interfaces." />
-      <AnimatedTypographyBlock as="p" variant="underline-draw" align="center" text="Build beautiful interfaces." />
+    <div className="w-full min-h-[350px] relative z-10 overflow-hidden p-3 sm:p-6 md:p-10 flex flex-col justify-center items-center">
+      <div className="w-full max-w-3xl flex flex-col gap-6 items-center text-center">
+        <AnimatedTypographyBlock as="h3" variant="underline-draw" align="center" text="The quick brown fox jumps over the lazy dog." />
+        <AnimatedTypographyBlock as="h4" variant="underline-draw" align="center" text="The quick brown fox jumps over the lazy dog." />
+        <AnimatedTypographyBlock as="p" variant="underline-draw" align="center" text="The quick brown fox jumps over the lazy dog." />
+      </div>
     </div>
   );
 }
@@ -365,10 +395,12 @@ import { AnimatedTypographyBlock } from "@/components/custom/blocks/AnimatedTypo
 
 export default function CharRiseShowcase() {
   return (
-    <div className="flex flex-col gap-6 items-center text-center">
-      <AnimatedTypographyBlock as="h3" variant="char-rise" align="center" text="Build beautiful interfaces." />
-      <AnimatedTypographyBlock as="h4" variant="char-rise" align="center" text="Build beautiful interfaces." />
-      <AnimatedTypographyBlock as="p" variant="char-rise" align="center" text="Build beautiful interfaces." />
+    <div className="w-full min-h-[350px] relative z-10 overflow-hidden p-3 sm:p-6 md:p-10 flex flex-col justify-center items-center">
+      <div className="w-full max-w-3xl flex flex-col gap-6 items-center text-center">
+        <AnimatedTypographyBlock as="h3" variant="char-rise" align="center" text="The quick brown fox jumps over the lazy dog." />
+        <AnimatedTypographyBlock as="h4" variant="char-rise" align="center" text="The quick brown fox jumps over the lazy dog." />
+        <AnimatedTypographyBlock as="p" variant="char-rise" align="center" text="The quick brown fox jumps over the lazy dog." />
+      </div>
     </div>
   );
 }
@@ -385,10 +417,12 @@ import { AnimatedTypographyBlock } from "@/components/custom/blocks/AnimatedTypo
 
 export default function WaveShowcase() {
   return (
-    <div className="flex flex-col gap-6 items-center text-center">
-      <AnimatedTypographyBlock as="h3" variant="wave" align="center" text="Build beautiful interfaces." />
-      <AnimatedTypographyBlock as="h4" variant="wave" align="center" text="Build beautiful interfaces." />
-      <AnimatedTypographyBlock as="p" variant="wave" align="center" text="Build beautiful interfaces." />
+    <div className="w-full min-h-[350px] relative z-10 overflow-hidden p-3 sm:p-6 md:p-10 flex flex-col justify-center items-center">
+      <div className="w-full max-w-3xl flex flex-col gap-6 items-center text-center">
+        <AnimatedTypographyBlock as="h3" variant="wave" align="center" text="The quick brown fox jumps over the lazy dog." />
+        <AnimatedTypographyBlock as="h4" variant="wave" align="center" text="The quick brown fox jumps over the lazy dog." />
+        <AnimatedTypographyBlock as="p" variant="wave" align="center" text="The quick brown fox jumps over the lazy dog." />
+      </div>
     </div>
   );
 }
@@ -405,10 +439,12 @@ import { AnimatedTypographyBlock } from "@/components/custom/blocks/AnimatedTypo
 
 export default function SpinInShowcase() {
   return (
-    <div className="flex flex-col gap-6 items-center text-center">
-      <AnimatedTypographyBlock as="h3" variant="spin-in" align="center" text="Build beautiful interfaces." />
-      <AnimatedTypographyBlock as="h4" variant="spin-in" align="center" text="Build beautiful interfaces." />
-      <AnimatedTypographyBlock as="p" variant="spin-in" align="center" text="Build beautiful interfaces." />
+    <div className="w-full min-h-[350px] relative z-10 overflow-hidden p-3 sm:p-6 md:p-10 flex flex-col justify-center items-center">
+      <div className="w-full max-w-3xl flex flex-col gap-6 items-center text-center">
+        <AnimatedTypographyBlock as="h3" variant="spin-in" align="center" text="The quick brown fox jumps over the lazy dog." />
+        <AnimatedTypographyBlock as="h4" variant="spin-in" align="center" text="The quick brown fox jumps over the lazy dog." />
+        <AnimatedTypographyBlock as="p" variant="spin-in" align="center" text="The quick brown fox jumps over the lazy dog." />
+      </div>
     </div>
   );
 }
@@ -425,10 +461,12 @@ import { AnimatedTypographyBlock } from "@/components/custom/blocks/AnimatedTypo
 
 export default function BlurInUpShowcase() {
   return (
-    <div className="flex flex-col gap-6 items-center text-center">
-      <AnimatedTypographyBlock as="h3" variant="blur-in-up" align="center" text="Build beautiful interfaces." />
-      <AnimatedTypographyBlock as="h4" variant="blur-in-up" align="center" text="Build beautiful interfaces." />
-      <AnimatedTypographyBlock as="p" variant="blur-in-up" align="center" text="Build beautiful interfaces." />
+    <div className="w-full min-h-[350px] relative z-10 overflow-hidden p-3 sm:p-6 md:p-10 flex flex-col justify-center items-center">
+      <div className="w-full max-w-3xl flex flex-col gap-6 items-center text-center">
+        <AnimatedTypographyBlock as="h3" variant="blur-in-up" align="center" text="The quick brown fox jumps over the lazy dog." />
+        <AnimatedTypographyBlock as="h4" variant="blur-in-up" align="center" text="The quick brown fox jumps over the lazy dog." />
+        <AnimatedTypographyBlock as="p" variant="blur-in-up" align="center" text="The quick brown fox jumps over the lazy dog." />
+      </div>
     </div>
   );
 }

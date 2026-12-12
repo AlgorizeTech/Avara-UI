@@ -42,7 +42,13 @@ const images = [
 ];
 
 export default function Example() {
-  return <ImageViewer variant="gallery" images={images} />;
+  return (
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-3xl p-4 sm:p-6 md:p-8">
+        <ImageViewer variant="gallery" images={images} />
+      </div>
+    </div>
+  );
 }
 ```
 
@@ -65,7 +71,13 @@ const images = [
 ];
 
 export default function Example() {
-  return <ImageViewer variant="lens" images={images} />;
+  return (
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-3xl p-4 sm:p-6 md:p-8">
+        <ImageViewer variant="lens" images={images} />
+      </div>
+    </div>
+  );
 }
 ```
 
@@ -86,7 +98,13 @@ const images = [
 ];
 
 export default function Example() {
-  return <ImageViewer variant="carousel" images={images} />;
+  return (
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-3xl p-4 sm:p-6 md:p-8">
+        <ImageViewer variant="carousel" images={images} defaultImage={1} />
+      </div>
+    </div>
+  );
 }
 ```
 
@@ -107,7 +125,13 @@ const images = [
 ];
 
 export default function Example() {
-  return <ImageViewer variant="mosaic" images={images} />;
+  return (
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-3xl p-4 sm:p-6 md:p-8">
+        <ImageViewer variant="mosaic" images={images} />
+      </div>
+    </div>
+  );
 }
 ```
 
@@ -128,7 +152,13 @@ const images = [
 ];
 
 export default function Example() {
-  return <ImageViewer variant="viewer" images={images} />;
+  return (
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-3xl p-4 sm:p-6 md:p-8">
+        <ImageViewer variant="viewer" images={images} defaultImage={2} />
+      </div>
+    </div>
+  );
 }
 ```
 

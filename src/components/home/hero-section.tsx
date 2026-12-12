@@ -110,7 +110,7 @@ export function HeroSection() {
 					external: true,
 				}}
 				items={WALL_ITEMS}
-				stack={<WallStack variant="compact" label={STACK_LABEL} />}
+				stack={<WallStack label={STACK_LABEL} />}
 				interval={4500}
 				linkComponent={Link}
 				className={HERO_TYPE}

@@ -33,7 +33,13 @@ npx shadcn@latest add @avara-ui/image-compare
 import { ImageCompare } from "@/components/custom/blocks/ImageCompareBlock";
 
 export default function ElasticImageCompare() {
-  return <ImageCompare variant="elastic" />;
+  return (
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-3xl p-4 sm:p-6 md:p-8">
+        <ImageCompare variant="elastic" />
+      </div>
+    </div>
+  );
 }
 ```
 
@@ -45,7 +51,13 @@ export default function ElasticImageCompare() {
 import { ImageCompare } from "@/components/custom/blocks/ImageCompareBlock";
 
 export default function PlainImageCompare() {
-  return <ImageCompare variant="plain" />;
+  return (
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-3xl p-4 sm:p-6 md:p-8">
+        <ImageCompare variant="plain" />
+      </div>
+    </div>
+  );
 }
 ```
 

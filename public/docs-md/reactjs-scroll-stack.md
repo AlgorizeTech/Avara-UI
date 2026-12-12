@@ -779,7 +779,7 @@ const items: ScrollStackItem[] = [
     buttonText: "Tech Stack Specs",
   },
   {
-    id: "backend",
+    id: "fullstack-dev-2",
     title: "Backend Architecture",
     badge: "Infrastructure",
     icon: <SmartphoneIcon className="size-5" />,
@@ -794,13 +794,23 @@ const items: ScrollStackItem[] = [
 
 export default function ServicesSection() {
   return (
-    <StickyScrollStack
-      items={items}
-      headerTitle="Our Core Capabilities"
-      headerSubtitle="We emphasize user-centric design, ensuring that every project we undertake prioritizes the needs and goals of your real audience."
-      headerContentType="text-button"
-      headerButtonText="Request free audit"
-    />
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-4xl p-4 sm:p-6 md:p-8">
+        <div className="max-h-[600px] overflow-y-auto overflow-x-hidden rounded-[1.75rem] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <StickyScrollStack
+            items={items}
+            enableGlow={false}
+            scaleStep={0.04}
+            stackOffsetStep={16}
+            headerContentType="text-button"
+            headerTitle="Our Core Capabilities"
+            headerSubtitle="We emphasize user-centric design, ensuring that every project we undertake prioritizes the needs and goals of your real audience."
+            headerButtonText="Request free audit"
+            className="py-10 sm:py-14"
+          />
+        </div>
+      </div>
+    </div>
   );
 }
 ```
@@ -888,7 +898,7 @@ const items: ScrollStackItem[] = [
     buttonText: "Tech Stack Specs",
   },
   {
-    id: "backend",
+    id: "fullstack-dev-2",
     title: "Backend Architecture",
     badge: "Infrastructure",
     icon: <SmartphoneIcon className="size-5" />,
@@ -905,16 +915,24 @@ export default function TunedStickyStack() {
   // `scaleStep` shrinks each covered card; `stackOffsetStep` is the pixel
   // offset that keeps the earlier headers peeking out.
   return (
-    <StickyScrollStack
-      items={items}
-      scaleStep={0.08}
-      stackOffsetStep={28}
-      headerContentType="image-button"
-      headerImageUrl="https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790145140/photo-1426604966848-d7adac402bff-1790145143490.jpg"
-      headerTitle="Our Core Capabilities"
-      headerSubtitle="We emphasize user-centric design, ensuring that every project we undertake prioritizes the needs and goals of your real audience."
-      headerButtonText="Request free audit"
-    />
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-4xl p-4 sm:p-6 md:p-8">
+        <div className="max-h-[600px] overflow-y-auto overflow-x-hidden rounded-[1.75rem] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <StickyScrollStack
+            items={items}
+            enableGlow={false}
+            scaleStep={0.08}
+            stackOffsetStep={28}
+            headerContentType="image-button"
+            headerImageUrl="https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790145140/photo-1426604966848-d7adac402bff-1790145143490.jpg"
+            headerTitle="Our Core Capabilities"
+            headerSubtitle="We emphasize user-centric design, ensuring that every project we undertake prioritizes the needs and goals of your real audience."
+            headerButtonText="Request free audit"
+            className="py-10 sm:py-14"
+          />
+        </div>
+      </div>
+    </div>
   );
 }
 ```

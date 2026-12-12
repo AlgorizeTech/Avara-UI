@@ -16,7 +16,7 @@
       "path": "app/page.tsx",
       "type": "registry:page",
       "target": "app/page.tsx",
-      "content": "import { ThemeSwitcher } from \"@/components/custom/blocks/ThemeSwitcherBlock\";\n\nexport default function DashboardHeader() {\n  return (\n    <header className=\"flex justify-between items-center p-4 border-b\">\n      <h1>My App</h1>\n      {/* Compact enough for a navbar */}\n      <ThemeSwitcher variant=\"icon\" />\n    </header>\n  );\n}"
+      "content": "import { ThemeSwitcher } from \"@/components/custom/blocks/ThemeSwitcherBlock\";\n\nexport default function IconSwitcher() {\n  // Compact enough for a navbar.\n  return <ThemeSwitcher variant=\"icon\" />;\n}"
     },
     {
       "path": "components/custom/blocks/ThemeSwitcherBlock.tsx",

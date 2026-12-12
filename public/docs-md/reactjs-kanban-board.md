@@ -46,19 +46,35 @@ const columns = [
 ];
 
 const items: KanbanCardItem[] = [
-  { id: "1", title: "System performance audit", description: "Split the bundle and bring LCP under 0.8 s.", date: "Aug 30", badge: "Performance", column: "todo" },
-  { id: "2", title: "Security vulnerability patch", description: "Upgrade dependencies and rotate API tokens.", date: "Aug 31", badge: "Security", column: "doing" },
-  { id: "3", title: "Component library release", description: "Publish 2.4 with dark mode tokens.", date: "Sep 2", badge: "Library", column: "done", linkText: "View release notes", linkUrl: "/releases/2-4" },
+  { id: "1", title: "System performance audit", description: "Split the bundle, bring LCP under 0.8 s and drop unused assets.", date: "Aug 30", badge: "Performance", hue: 70, column: "todo" },
+  { id: "2", title: "Security vulnerability patch", description: "Upgrade dependencies, sanitise input and rotate API tokens.", date: "Aug 31", badge: "Security", hue: 160, column: "todo" },
+  { id: "3", title: "Component library release", description: "Publish 2.4 with dark mode tokens and accessible roles.", date: "Sep 2", badge: "Library", hue: 295, column: "doing" },
+  {
+    id: "4",
+    title: "Database schema migration",
+    description: "Run the zero-downtime index build and partition the events table.",
+    date: "Sep 4",
+    badge: "Database",
+    hue: 250,
+    linkText: "View migration plan",
+    linkUrl: "#",
+    column: "done",
+  },
 ];
 
 export default function Sprint() {
   return (
-    <KanbanBoard
-      items={items}
-      columns={columns}
-      title="Sprint board"
-      onReorder={(next) => console.log(next.map((i) => [i.id, i.column]))}
-    />
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-4xl p-4 sm:p-6 md:p-8">
+        <KanbanBoard
+          items={items}
+          columns={columns}
+          title="Sprint board"
+          subtitle="Drag a card to another column, or use the arrow keys on its grip."
+          onReorder={(next) => console.log(next.map((i) => [i.id, i.column]))}
+        />
+      </div>
+    </div>
   );
 }
 ```

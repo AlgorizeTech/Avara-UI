@@ -15,7 +15,7 @@
       "path": "app/page.tsx",
       "type": "registry:page",
       "target": "app/page.tsx",
-      "content": "import { TerminalBlock } from \"@/components/custom/blocks/TerminalBlock\";\n\nconst session = `$ docker build -t acme/api:latest .\n✓ Built acme/api:latest\n$ docker run -d -p 8080:8080 acme/api:latest\n✓ Container 7f3c9a2 is running`;\n\nexport default function GlassTerminal() {\n  return (\n    // Backdrop-blurred chrome: put it over a photo.\n    <div\n      className=\"flex items-center bg-cover bg-center px-4 py-12 sm:px-10\"\n      style={{ backgroundImage: \"url(https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80)\" }}\n    >\n      <TerminalBlock\n        code={session}\n        filename=\"deploy\"\n        variant=\"glass\"\n        className=\"mx-auto max-w-xl\"\n      />\n    </div>\n  );\n}"
+      "content": "import { TerminalBlock } from \"@/components/custom/blocks/TerminalBlock\";\n\nconst session = `$ docker build -t acme/api:latest .\n✓ Built acme/api:latest\n$ docker run -d -p 8080:8080 acme/api:latest\n✓ Container 7f3c9a2 is running`;\n\nexport default function GlassTerminal() {\n  return (\n    // Backdrop-blurred chrome: put it over a photo.\n    <div\n      className=\"-mx-4 -my-6 flex min-h-[420px] w-[calc(100%+2rem)] items-center bg-cover bg-center px-4 py-6 sm:px-10\"\n      style={{ backgroundImage: \"url(https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80)\" }}\n    >\n      <TerminalBlock\n        code={session}\n        filename=\"deploy\"\n        variant=\"glass\"\n        className=\"mx-auto max-w-xl\"\n      />\n    </div>\n  );\n}"
     },
     {
       "path": "components/custom/blocks/TerminalBlock.tsx",

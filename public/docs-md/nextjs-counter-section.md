@@ -126,6 +126,7 @@ export default function CyberHudCounter() {
     <CounterSection
       variant="cyber-hud"
       stats={stats}
+      className="w-full"
     />
   );
 }
@@ -181,6 +182,7 @@ export default function MinimalSlashCounter() {
     <CounterSection
       variant="minimal-slash"
       stats={stats}
+      className="w-full"
     />
   );
 }
@@ -230,6 +232,7 @@ export default function HalftoneCinemaCounter() {
     <CounterSection
       variant="halftone-cinema"
       stats={stats}
+      className="w-full"
     />
   );
 }
@@ -285,6 +288,7 @@ export default function SpotlightGradientCounter() {
     <CounterSection
       variant="spotlight-gradient"
       stats={stats}
+      className="w-full"
     />
   );
 }

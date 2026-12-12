@@ -17,7 +17,7 @@
       "path": "app/page.tsx",
       "type": "registry:page",
       "target": "app/page.tsx",
-      "content": "import { HeroBlock } from \"@/components/custom/blocks/HeroBlock\";\n\nexport default function Page() {\n  return (\n    <HeroBlock\n      variant=\"typing\"\n      badgeText=\"Next-Gen React Components\"\n      badgeHref=\"#\"\n      titlePrefix=\"Build Interactive \"\n      typingWords={[\n        \"Interfaces\",\n        \"Components\",\n        \"Experiences\",\n        \"Animations\",\n      ]}\n      titleSuffix=\"\"\n      subtitle=\"A meticulous library of React components & interactive blocks, engineered for seamless performance with Tailwind CSS, TypeScript, GSAP, and Motion.\"\n      cliCommand=\"npx shadcn@latest add @avara-ui/button\"\n      primaryActionLabel=\"Browse Components\"\n      primaryActionHref=\"#\"\n      secondaryActionLabel=\"Star on GitHub\"\n      secondaryActionHref=\"#\"\n    />\n  );\n}"
+      "content": "import { HeroBlock } from \"@/components/custom/blocks/HeroBlock\";\n\nexport default function Page() {\n  return (\n    <div className=\"w-full flex flex-col justify-center items-center rounded-2xl border border-border overflow-hidden bg-background\">\n      <HeroBlock\n        variant=\"typing\"\n        badgeHref=\"#\"\n        primaryActionHref=\"#\"\n        secondaryActionHref=\"#\"\n        className=\"w-full py-8 sm:py-12\"\n      />\n    </div>\n  );\n}"
     },
     {
       "path": "components/custom/blocks/HeroBlock.tsx",

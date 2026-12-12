@@ -912,21 +912,21 @@ npx shadcn@latest add @avara-ui/liquid-tabs
 - Pass `tabs` as `{ id, label, icon?, badge?, disabled?, content }[]`. `icon` is a component (use one from `ui-animated-icons`); `content` is any React node.
 - Six skins: ask the user which one they want, then set `variant`. Set `orientation="vertical"` for a side rail, `bare` when the panel holds its own surface.
 
-**Ask before you pick.** This page has 5 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+**Ask before you pick.** This page has 4 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
 
-All 5 options as live previews: https://avaraui.com/view/tabs
+All 4 options as live previews: https://avaraui.com/view/tabs
 
-**When to use it.** Animated tabs with one indicator that glides between options: a raised pill, an accent pill, a tinted wash, an underline bar or frosted glass. The rail runs across the top, or beside the panel with `orientation="vertical"`.
+**When to use it.** Animated tabs with one indicator that glides between options: a raised pill, an underline bar, a single card or frosted glass. The rail runs across the top, or beside the panel with `orientation="vertical"`.
 
 **Gotchas:**
 
-- All five are skins of the one `tabs` item: install it once and set `variant` from the index.
+- These are skins of the one `tabs` item: install it once and set `variant` from the index.
 - Every skin works horizontally and vertically: set `orientation="vertical"` for a settings-style rail instead of asking for another design.
-- `pill` and `glass` ignore `color`; `solid`, `soft` and `underline` take it (a theme name or any hex).
+- `pill`, `card` and `glass` ignore `color`; `underline` takes it, and so do `solid` and `soft`, which the page does not show (a theme name or any hex).
 - `glass` needs something behind it to blur, such as a photo.
 - Pass `bare` when the panel holds a component that draws its own surface.
 
-### The 5 variants
+### The 4 variants
 
 1. **Pill** (`pill`): The house tab: a soft gray well with one raised white pill that glides to the active tab.
    - Live: https://avaraui.com/view/tabs/pill
@@ -935,7 +935,7 @@ All 5 options as live previews: https://avaraui.com/view/tabs
    - Traits: sliding pill, soft well, ignores color, default look
    - Install: `npx shadcn@latest add @avara-ui/tabs`
    - Set these props: `{"variant":"pill"}`
-   - Docs: https://avaraui.com/docs/nextjs/tabs
+   - Docs: https://avaraui.com/docs/nextjs/tabs#pill
 2. **Underline** (`underline`): No track and no panel surface: a thin bar glides under the active label.
    - Live: https://avaraui.com/view/tabs/underline
    - Best for: analytics, reports and docs where the content should own the page
@@ -943,31 +943,23 @@ All 5 options as live previews: https://avaraui.com/view/tabs
    - Traits: sliding bar, no panel surface, editor style
    - Install: `npx shadcn@latest add @avara-ui/tabs`
    - Set these props: `{"variant":"underline"}`
-   - Docs: https://avaraui.com/docs/nextjs/tabs
-3. **Solid** (`solid`): The well track with an accent-filled pill that glides under the active label.
-   - Live: https://avaraui.com/view/tabs/solid
-   - Best for: inbox filters and view switches where the selection should be loud
-   - Avoid if: the page already has a strong primary button next to the tabs
-   - Traits: accent pill, takes color, readable on any hex
+   - Docs: https://avaraui.com/docs/nextjs/tabs#underline
+3. **Card** (`card`): One self-contained card: the tabs sit on top and the panel is an inset well directly under them.
+   - Live: https://avaraui.com/view/tabs/card
+   - Best for: settings and detail panels that should read as a single object
+   - Avoid if: the content should own the page with no surrounding surface
+   - Traits: single card, inset panel, ignores color
    - Install: `npx shadcn@latest add @avara-ui/tabs`
-   - Set these props: `{"variant":"solid","color":"indigo"}`
-   - Docs: https://avaraui.com/docs/nextjs/tabs
-4. **Soft** (`soft`): No track: the active tab sits on a tinted wash with its label in the accent.
-   - Live: https://avaraui.com/view/tabs/soft
-   - Best for: package-manager switches and quiet sidebars
-   - Avoid if: you need the selection to read from across the room
-   - Traits: tinted wash, takes color, pairs with bare panels
-   - Install: `npx shadcn@latest add @avara-ui/tabs`
-   - Set these props: `{"variant":"soft","color":"emerald","bare":true}`
-   - Docs: https://avaraui.com/docs/nextjs/tabs
-5. **Glass** (`glass`): A frosted track and panel that blur whatever sits behind them.
+   - Set these props: `{"variant":"card"}`
+   - Docs: https://avaraui.com/docs/nextjs/tabs#single-card
+4. **Glass** (`glass`): A frosted track and panel that blur whatever sits behind them.
    - Live: https://avaraui.com/view/tabs/glass
    - Best for: travel, media and hero sections with a photo behind the tabs
    - Avoid if: the background is flat, so there is nothing to frost
    - Traits: backdrop blur, needs a photo, ignores color
    - Install: `npx shadcn@latest add @avara-ui/tabs`
    - Set these props: `{"variant":"glass"}`
-   - Docs: https://avaraui.com/docs/nextjs/tabs
+   - Docs: https://avaraui.com/docs/nextjs/tabs#glass-over-a-photo
 
 ## Props Reference
 

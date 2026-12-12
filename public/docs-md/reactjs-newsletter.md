@@ -94,11 +94,20 @@ const FACES = [
   "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_160,c_limit/v1790158812/pexels-photo-3785079-1790158812209.jpg",
 ];
 
+const PORTRAITS = [
+  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_240,c_limit/v1790158812/pexels-photo-2379004-1790158812208.jpg", alt: "A subscriber" },
+  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_240,c_limit/v1790158812/pexels-photo-2381069-1790158812209.jpg", alt: "A subscriber" },
+  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_240,c_limit/v1790158812/pexels-photo-1130626-1790158812207.jpg", alt: "A subscriber" },
+  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_240,c_limit/v1790158812/pexels-photo-3785079-1790158812209.jpg", alt: "A subscriber" },
+];
+
 export default function Signup() {
   return (
     <Newsletter
       variant="portraits"
-      portraits={FACES.slice(0, 4).map((src) => ({ src, alt: "A subscriber" }))}
+      portraits={PORTRAITS}
+      reveal="immediate"
+      className="max-w-5xl rounded-[28px]"
     >
       <Newsletter.Heading>24,000 makers read this every week</Newsletter.Heading>
       <Newsletter.Intro>
@@ -148,12 +157,6 @@ A glow in the accent colour follows the pointer, and a ticker of who just joined
 ```tsx
 import { Newsletter } from "@/components/custom/blocks/NewsletterBlock";
 
-const JOINED = [
-  { name: "Iris", avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_160,c_limit/v1790158812/pexels-photo-2379004-1790158812208.jpg", when: "just now" },
-  { name: "Ben", avatar: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_160,c_limit/v1790158810/pexels-photo-220453-1790158812206.jpg", when: "2 min ago" },
-  { name: "Omar", when: "15 min ago" },
-];
-
 // Faces from Pexels, free to use.
 const FACES = [
   "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_160,c_limit/v1790158812/pexels-photo-2379004-1790158812208.jpg",
@@ -161,6 +164,15 @@ const FACES = [
   "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_160,c_limit/v1790158812/pexels-photo-2381069-1790158812209.jpg",
   "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_160,c_limit/v1790158812/pexels-photo-1130626-1790158812207.jpg",
   "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_160,c_limit/v1790158812/pexels-photo-3785079-1790158812209.jpg",
+];
+
+const JOINED = [
+  { name: "Iris", avatar: FACES[0], when: "just now" },
+  { name: "Ben", avatar: FACES[1], when: "2 min ago" },
+  { name: "Yuki", avatar: FACES[2], when: "5 min ago" },
+  { name: "Dev", avatar: FACES[3], when: "8 min ago" },
+  { name: "Sol", avatar: FACES[4], when: "12 min ago" },
+  { name: "Omar", when: "15 min ago" },
 ];
 
 // Resolve to show the thank-you; throw to stay on the form.
@@ -171,9 +183,11 @@ async function subscribe(email: string) {
 
 export default function Signup() {
   return (
-    <Newsletter variant="spotlight">
+    <Newsletter variant="spotlight" reveal="immediate" className="max-w-5xl rounded-[28px]">
       <Newsletter.Heading>Your Thursday read, worth opening</Newsletter.Heading>
-      <Newsletter.Intro>A weekly note on making products people stick with. You can opt out anytime.</Newsletter.Intro>
+      <Newsletter.Intro>
+        A weekly note on making products people stick with. No filler, no chain letters, and you can opt out anytime.
+      </Newsletter.Intro>
       <Newsletter.Form action="Sign up free" onSubscribe={subscribe} />
       <Newsletter.Proof avatars={FACES}>24,000 founders and designers subscribe</Newsletter.Proof>
       <Newsletter.Ticker items={JOINED} />
@@ -196,7 +210,7 @@ const ISSUES = [
   {
     title: "Defaults do the heavy lifting",
     date: "Issue 42 · This week",
-    excerpt: "The settings nobody touches end up defining your product more than the features you debate for weeks.",
+    excerpt: "The settings nobody touches end up defining your product more than the features you debate for weeks — so choose them deliberately.",
     cover: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790148864/photo-1618005182384-a83a8bd57fbe-1790148865111.jpg",
     tag: "Design",
   },
@@ -221,9 +235,11 @@ async function subscribe(email: string) {
 
 export default function Signup() {
   return (
-    <Newsletter variant="issues">
+    <Newsletter variant="issues" reveal="immediate" className="max-w-5xl rounded-[28px] border border-border">
       <Newsletter.Heading>Notes on building with care</Newsletter.Heading>
-      <Newsletter.Intro>Writing on product, craft and the little choices that add up over time.</Newsletter.Intro>
+      <Newsletter.Intro>
+        Writing on product, craft and the little choices that add up over time. Try the newest one before you commit.
+      </Newsletter.Intro>
       <Newsletter.Form action="Subscribe" onSubscribe={subscribe} />
       <Newsletter.Proof avatars={FACES}>24,000 readers and counting</Newsletter.Proof>
       <Newsletter.Issues items={ISSUES} />

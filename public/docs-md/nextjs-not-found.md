@@ -97,15 +97,52 @@ npx shadcn@latest add @avara-ui/not-found
 - `variant="component-wall"` activates clean monumental 404 mosaic formed by rounded screenshot and graphic cards from the component library.
 
 ```tsx
-import {
-  NotFoundSection,
-  type NotFoundVariant,
-} from "@/components/custom/blocks/NotFoundBlock";
-
-const variant: NotFoundVariant = "component-wall";
+import { useState } from "react";
+import { NotFoundSection } from "@/components/custom/blocks/NotFoundBlock";
+import { BookOpen, Home } from "lucide-react";
 
 export default function NotFound() {
-  return <NotFoundSection variant={variant} />;
+  const [notice, setNotice] = useState<string | null>(null);
+
+  const showNotice = (msg: string) => {
+    setNotice(msg);
+    setTimeout(() => setNotice(null), 2500);
+  };
+
+  const primaryAction = {
+    label: "Explore Documentation",
+    href: "#",
+    icon: <BookOpen className="h-4 w-4" />,
+    onClick: () => showNotice("Action triggered: Exploring Documentation..."),
+  };
+
+  const secondaryAction = {
+    label: "Back to Home",
+    href: "/",
+    icon: <Home className="h-4 w-4" />,
+    onClick: () => showNotice("Action triggered: Back to Home..."),
+  };
+
+  return (
+    <div className="relative w-full h-full min-h-[660px] sm:min-h-[720px] lg:min-h-screen flex-1 self-stretch flex flex-col items-center justify-center overflow-hidden bg-background">
+      {notice && (
+        <div className="absolute top-6 z-50 text-xs px-4 py-1.5 rounded-full bg-primary/10 text-primary border border-primary/20 font-mono shadow-lg backdrop-blur-md">
+          {notice}
+        </div>
+      )}
+
+      <div className="w-full h-full min-h-[660px] sm:min-h-[720px] lg:min-h-screen flex-1 self-stretch flex flex-col">
+        <NotFoundSection
+          variant="component-wall"
+          showShortcuts={true}
+          primaryAction={primaryAction}
+          secondaryAction={secondaryAction}
+          shortcuts={undefined}
+          className="w-full h-full min-h-[660px] sm:min-h-[720px] lg:min-h-screen flex-1 self-stretch"
+        />
+      </div>
+    </div>
+  );
 }
 ```
 
@@ -133,31 +170,80 @@ npx shadcn@latest add @avara-ui/not-found
 - `showShortcuts=true` displays tactical navigation directory with pure white icon hover transitions.
 
 ```tsx
-import {
-  NotFoundSection,
-  type NotFoundVariant,
-} from "@/components/custom/blocks/NotFoundBlock";
-
-const variant: NotFoundVariant = "animated-beam-border";
+import { useState } from "react";
+import { NotFoundSection } from "@/components/custom/blocks/NotFoundBlock";
+import { Activity, BookOpen, LayoutGrid, Sparkles } from "lucide-react";
 
 export default function NotFound() {
-  return (
-    <NotFoundSection
-      variant={variant}
-      code="404"
-      badge="CAD SPEC // 0x404 ROUTE EXCEPTION"
-      title="Lost in the Digital Architecture?"
-      description="The requested navigation vector has collapsed or relocated to an unindexed partition. Re-anchor to safety using the architectural directory below."
-      primaryAction={{
-        label: "Explore Documentation",
+  const [notice, setNotice] = useState<string | null>(null);
+
+  const showNotice = (msg: string) => {
+    setNotice(msg);
+    setTimeout(() => setNotice(null), 2500);
+  };
+
+  const shortcuts = [
+      {
+        label: "All Components",
         href: "#",
-      }}
-      secondaryAction={{
-        label: "Return to Homepage",
-        href: "/",
-      }}
-      showShortcuts={true}
-    />
+        icon: <LayoutGrid className="h-4 w-4" />,
+        onClick: () => showNotice("Shortcut clicked: All Components"),
+      },
+      {
+        label: "Installation Guide",
+        href: "#",
+        icon: <BookOpen className="h-4 w-4" />,
+        onClick: () => showNotice("Shortcut clicked: Installation Guide"),
+      },
+      {
+        label: "Templates Library",
+        href: "#",
+        icon: <Sparkles className="h-4 w-4" />,
+        onClick: () => showNotice("Shortcut clicked: Templates Library"),
+      },
+      {
+        label: "Live Changelog",
+        href: "#",
+        icon: <Activity className="h-4 w-4" />,
+        onClick: () => showNotice("Shortcut clicked: Live Changelog"),
+      },
+    ];
+
+  const primaryAction = {
+    label: "Explore Documentation",
+    href: "#",
+    onClick: () => showNotice(`Action triggered: Explore Documentation`),
+  };
+
+  const secondaryAction = {
+    label: "Return to Homepage",
+    href: "/",
+    onClick: () => showNotice(`Action triggered: Return to Homepage`),
+  };
+
+  return (
+    <div className="relative w-full h-full min-h-[660px] sm:min-h-[720px] lg:min-h-screen flex-1 self-stretch flex flex-col items-center justify-center overflow-hidden bg-background">
+      {notice && (
+        <div className="absolute top-6 z-50 text-xs px-4 py-1.5 rounded-full bg-primary/10 text-primary border border-primary/20 font-mono shadow-lg backdrop-blur-md">
+          {notice}
+        </div>
+      )}
+
+      <div className="w-full h-full min-h-[660px] sm:min-h-[720px] lg:min-h-screen flex-1 self-stretch flex flex-col">
+        <NotFoundSection
+          variant="animated-beam-border"
+          code="404"
+          badge="CAD SPEC // 0x404 ROUTE EXCEPTION"
+          title="Lost in the Digital Architecture?"
+          description="The requested navigation vector has collapsed or relocated to an unindexed partition. Re-anchor to safety using the architectural directory below."
+          showShortcuts={true}
+          primaryAction={primaryAction}
+          secondaryAction={secondaryAction}
+          shortcuts={shortcuts}
+          className="w-full h-full min-h-[660px] sm:min-h-[720px] lg:min-h-screen flex-1 self-stretch"
+        />
+      </div>
+    </div>
   );
 }
 ```
@@ -169,31 +255,68 @@ export default function NotFound() {
 - `badge="Error 404 • Page Not Found"` floating status badge with animated rotating compass icon.
 
 ```tsx
-import {
-  NotFoundSection,
-  type NotFoundVariant,
-} from "@/components/custom/blocks/NotFoundBlock";
-
-const variant: NotFoundVariant = "hyperspace";
+import { useState } from "react";
+import { NotFoundSection } from "@/components/custom/blocks/NotFoundBlock";
+import { BookOpen, LayoutGrid } from "lucide-react";
 
 export default function NotFound() {
-  return (
-    <NotFoundSection
-      variant={variant}
-      code="404"
-      badge="Error 404 • Page Not Found"
-      title="Lost in Hyperspace?"
-      description="The page you are looking for doesn't exist, was relocated, or is temporarily unavailable in this documentation."
-      primaryAction={{
-        label: "Explore Documentation",
+  const [notice, setNotice] = useState<string | null>(null);
+
+  const showNotice = (msg: string) => {
+    setNotice(msg);
+    setTimeout(() => setNotice(null), 2500);
+  };
+
+  const shortcuts = [
+      {
+        label: "All Components",
         href: "#",
-      }}
-      secondaryAction={{
-        label: "Back to Home",
-        href: "/",
-      }}
-      showShortcuts={true}
-    />
+        icon: <LayoutGrid className="h-3.5 w-3.5 shrink-0 text-primary" />,
+        onClick: () => showNotice("Shortcut clicked: All Components"),
+      },
+      {
+        label: "Installation",
+        href: "#",
+        icon: <BookOpen className="h-3.5 w-3.5 shrink-0 text-primary" />,
+        onClick: () => showNotice("Shortcut clicked: Installation"),
+      },
+    ];
+
+  const primaryAction = {
+    label: "Explore Documentation",
+    href: "#",
+    onClick: () => showNotice(`Action triggered: Explore Documentation`),
+  };
+
+  const secondaryAction = {
+    label: "Back to Home",
+    href: "/",
+    onClick: () => showNotice(`Action triggered: Back to Home`),
+  };
+
+  return (
+    <div className="relative w-full h-full min-h-[660px] sm:min-h-[720px] lg:min-h-screen flex-1 self-stretch flex flex-col items-center justify-center overflow-hidden bg-background">
+      {notice && (
+        <div className="absolute top-6 z-50 text-xs px-4 py-1.5 rounded-full bg-primary/10 text-primary border border-primary/20 font-mono shadow-lg backdrop-blur-md">
+          {notice}
+        </div>
+      )}
+
+      <div className="w-full h-full min-h-[660px] sm:min-h-[720px] lg:min-h-screen flex-1 self-stretch flex flex-col">
+        <NotFoundSection
+          variant="hyperspace"
+          code="404"
+          badge="Error 404 • Page Not Found"
+          title="Lost in Hyperspace?"
+          description="The page you are looking for doesn't exist, was relocated, or is temporarily unavailable in this documentation."
+          showShortcuts={true}
+          primaryAction={primaryAction}
+          secondaryAction={secondaryAction}
+          shortcuts={shortcuts}
+          className="w-full h-full min-h-[660px] sm:min-h-[720px] lg:min-h-screen flex-1 self-stretch"
+        />
+      </div>
+    </div>
   );
 }
 ```
@@ -205,31 +328,80 @@ export default function NotFound() {
 - `showShortcuts=true` displays holographic trajectory recovery grid with live telemetry nodes and pure white icon hover transitions.
 
 ```tsx
-import {
-  NotFoundSection,
-  type NotFoundVariant,
-} from "@/components/custom/blocks/NotFoundBlock";
-
-const variant: NotFoundVariant = "quantum-hologram";
+import { useState } from "react";
+import { NotFoundSection } from "@/components/custom/blocks/NotFoundBlock";
+import { Activity, BookOpen, Cpu, LayoutGrid } from "lucide-react";
 
 export default function NotFound() {
-  return (
-    <NotFoundSection
-      variant={variant}
-      code="404"
-      badge="QUANTUM ROUTE ANOMALY // 0x404"
-      title="Lost in the Quantum Singularity?"
-      description="The spacetime coordinates of this page have drifted into an unmapped event horizon. Re-align your navigational trajectory via the recovery vectors below."
-      primaryAction={{
-        label: "Re-anchor to Orbit",
+  const [notice, setNotice] = useState<string | null>(null);
+
+  const showNotice = (msg: string) => {
+    setNotice(msg);
+    setTimeout(() => setNotice(null), 2500);
+  };
+
+  const shortcuts = [
+      {
+        label: "Component Matrix",
         href: "#",
-      }}
-      secondaryAction={{
-        label: "Return to Base",
-        href: "/",
-      }}
-      showShortcuts={true}
-    />
+        icon: <LayoutGrid className="h-4 w-4" />,
+        onClick: () => showNotice("Shortcut clicked: Component Matrix"),
+      },
+      {
+        label: "System Quickstart",
+        href: "#",
+        icon: <BookOpen className="h-4 w-4" />,
+        onClick: () => showNotice("Shortcut clicked: System Quickstart"),
+      },
+      {
+        label: "Telemetry Hub",
+        href: "#",
+        icon: <Cpu className="h-4 w-4" />,
+        onClick: () => showNotice("Shortcut clicked: Telemetry Hub"),
+      },
+      {
+        label: "Live Changelog",
+        href: "#",
+        icon: <Activity className="h-4 w-4" />,
+        onClick: () => showNotice("Shortcut clicked: Live Changelog"),
+      },
+    ];
+
+  const primaryAction = {
+    label: "Re-anchor to Orbit",
+    href: "#",
+    onClick: () => showNotice(`Action triggered: Re-anchor to Orbit`),
+  };
+
+  const secondaryAction = {
+    label: "Return to Base",
+    href: "/",
+    onClick: () => showNotice(`Action triggered: Return to Base`),
+  };
+
+  return (
+    <div className="relative w-full h-full min-h-[660px] sm:min-h-[720px] lg:min-h-screen flex-1 self-stretch flex flex-col items-center justify-center overflow-hidden bg-background">
+      {notice && (
+        <div className="absolute top-6 z-50 text-xs px-4 py-1.5 rounded-full bg-primary/10 text-primary border border-primary/20 font-mono shadow-lg backdrop-blur-md">
+          {notice}
+        </div>
+      )}
+
+      <div className="w-full h-full min-h-[660px] sm:min-h-[720px] lg:min-h-screen flex-1 self-stretch flex flex-col">
+        <NotFoundSection
+          variant="quantum-hologram"
+          code="404"
+          badge="QUANTUM ROUTE ANOMALY // 0x404"
+          title="Lost in the Quantum Singularity?"
+          description="The spacetime coordinates of this page have drifted into an unmapped event horizon. Re-align your navigational trajectory via the recovery vectors below."
+          showShortcuts={true}
+          primaryAction={primaryAction}
+          secondaryAction={secondaryAction}
+          shortcuts={shortcuts}
+          className="w-full h-full min-h-[660px] sm:min-h-[720px] lg:min-h-screen flex-1 self-stretch"
+        />
+      </div>
+    </div>
   );
 }
 ```
@@ -241,29 +413,51 @@ export default function NotFound() {
 - `primaryAction={ label: "Back to Home", href: "/" }` primary navigation CTA button routing the user back to the application homepage.
 
 ```tsx
-import {
-  NotFoundSection,
-  type NotFoundVariant,
-} from "@/components/custom/blocks/NotFoundBlock";
-
-const variant: NotFoundVariant = "spatial-portal";
+import { useState } from "react";
+import { NotFoundSection } from "@/components/custom/blocks/NotFoundBlock";
 
 export default function NotFound() {
+  const [notice, setNotice] = useState<string | null>(null);
+
+  const showNotice = (msg: string) => {
+    setNotice(msg);
+    setTimeout(() => setNotice(null), 2500);
+  };
+
+  const primaryAction = {
+    label: "Back to Home",
+    href: "/",
+    onClick: () => showNotice(`Action triggered: Back to Home`),
+  };
+
+  const secondaryAction = {
+    label: "Explore Documentation",
+    href: "#",
+    onClick: () => showNotice(`Action triggered: Explore Documentation`),
+  };
+
   return (
-    <NotFoundSection
-      variant={variant}
-      code="404"
-      title="Page Not Found"
-      description="The page you are looking for doesn't exist, has been relocated, or is temporarily unavailable."
-      primaryAction={{
-        label: "Back to Home",
-        href: "/",
-      }}
-      secondaryAction={{
-        label: "Explore Documentation",
-        href: "#",
-      }}
-    />
+    <div className="relative w-full h-full min-h-[660px] sm:min-h-[720px] lg:min-h-screen flex-1 self-stretch flex flex-col items-center justify-center overflow-hidden bg-background">
+      {notice && (
+        <div className="absolute top-6 z-50 text-xs px-4 py-1.5 rounded-full bg-primary/10 text-primary border border-primary/20 font-mono shadow-lg backdrop-blur-md">
+          {notice}
+        </div>
+      )}
+
+      <div className="w-full h-full min-h-[660px] sm:min-h-[720px] lg:min-h-screen flex-1 self-stretch flex flex-col">
+        <NotFoundSection
+          variant="spatial-portal"
+          code="404"
+          title="Page Not Found"
+          description="The page you are looking for doesn't exist, has been relocated, or is temporarily unavailable."
+          showShortcuts={true}
+          primaryAction={primaryAction}
+          secondaryAction={secondaryAction}
+          shortcuts={undefined}
+          className="w-full h-full min-h-[660px] sm:min-h-[720px] lg:min-h-screen flex-1 self-stretch"
+        />
+      </div>
+    </div>
   );
 }
 ```
@@ -275,29 +469,51 @@ export default function NotFound() {
 - `primaryAction={ label: "Return to Safety", href: "/" }` primary navigation CTA button routing the user back to the application homepage.
 
 ```tsx
-import {
-  NotFoundSection,
-  type NotFoundVariant,
-} from "@/components/custom/blocks/NotFoundBlock";
-
-const variant: NotFoundVariant = "aurora-glass";
+import { useState } from "react";
+import { NotFoundSection } from "@/components/custom/blocks/NotFoundBlock";
 
 export default function NotFound() {
+  const [notice, setNotice] = useState<string | null>(null);
+
+  const showNotice = (msg: string) => {
+    setNotice(msg);
+    setTimeout(() => setNotice(null), 2500);
+  };
+
+  const primaryAction = {
+    label: "Return to Safety",
+    href: "/",
+    onClick: () => showNotice(`Action triggered: Return to Safety`),
+  };
+
+  const secondaryAction = {
+    label: "Explore Documentation",
+    href: "#",
+    onClick: () => showNotice(`Action triggered: Explore Documentation`),
+  };
+
   return (
-    <NotFoundSection
-      variant={variant}
-      code="404"
-      title="Lost Beyond the Horizon"
-      description="The coordinate you were navigating to has drifted into uncharted space or never existed. Let's guide you back to safety."
-      primaryAction={{
-        label: "Return to Safety",
-        href: "/",
-      }}
-      secondaryAction={{
-        label: "Explore Documentation",
-        href: "#",
-      }}
-    />
+    <div className="relative w-full h-full min-h-[660px] sm:min-h-[720px] lg:min-h-screen flex-1 self-stretch flex flex-col items-center justify-center overflow-hidden bg-background">
+      {notice && (
+        <div className="absolute top-6 z-50 text-xs px-4 py-1.5 rounded-full bg-primary/10 text-primary border border-primary/20 font-mono shadow-lg backdrop-blur-md">
+          {notice}
+        </div>
+      )}
+
+      <div className="w-full h-full min-h-[660px] sm:min-h-[720px] lg:min-h-screen flex-1 self-stretch flex flex-col">
+        <NotFoundSection
+          variant="aurora-glass"
+          code="404"
+          title="Lost Beyond the Horizon"
+          description="The coordinate you were navigating to has drifted into uncharted space or never existed. Let's guide you back to safety."
+          showShortcuts={true}
+          primaryAction={primaryAction}
+          secondaryAction={secondaryAction}
+          shortcuts={undefined}
+          className="w-full h-full min-h-[660px] sm:min-h-[720px] lg:min-h-screen flex-1 self-stretch"
+        />
+      </div>
+    </div>
   );
 }
 ```

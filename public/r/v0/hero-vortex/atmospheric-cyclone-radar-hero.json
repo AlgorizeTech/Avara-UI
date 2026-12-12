@@ -17,7 +17,7 @@
       "path": "app/page.tsx",
       "type": "registry:page",
       "target": "app/page.tsx",
-      "content": "\"use client\";\n\nimport { HeroBlock } from \"@/components/custom/blocks/HeroBlock\";\n\nexport default function VortexHeroExample() {\n  return (\n    <HeroBlock\n      variant=\"vortex\"\n      eyebrow=\"CLIMATE RISK, PER PARCEL\"\n      titlePrefix={\"One street,\\none storm,\\ntwo prices\"}\n      subtitle={\"Flood, wildfire and wind priced for one\\naddress, not the postcode around it\"}\n      primaryActionLabel=\"Score an address\"\n      primaryActionHref=\"#\"\n      metrics={[\n        { value: \"134M\", label: \"PARCELS COVERED\" },\n        { value: \"412K\", label: \"SCORES A DAY\" },\n        { value: \"180ms\", label: \"P95 RESPONSE\" },\n      ]}\n      hudTitle=\"GUST FIELD\"\n      hudTime=\"T+36:30\"\n      hudMetrics={[\n        { label: \"SUSTAINED\", value: \"120 kt\" },\n        { label: \"CENTRAL\", value: \"961 mb\" },\n        { label: \"EYE\", value: \"68 km\" },\n        { label: \"TRACK\", value: \"W 271°\" },\n        { label: \"SWATH Ø\", value: \"16 km\" },\n      ]}\n    />\n  );\n}"
+      "content": "\"use client\";\n\nimport { HeroBlock } from \"@/components/custom/blocks/HeroBlock\";\n\nexport default function VortexHeroExample() {\n  return (\n    <div className=\"w-full flex flex-col justify-center items-center rounded-2xl border border-border overflow-hidden bg-background\">\n      <HeroBlock\n        variant=\"vortex\"\n        color=\"#0052cc\"\n        primaryActionHref=\"#\"\n        className=\"w-full\"\n      />\n    </div>\n  );\n}\n"
     },
     {
       "path": "components/custom/blocks/HeroBlock.tsx",

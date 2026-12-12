@@ -149,15 +149,9 @@ import { Footer } from "@/components/custom/blocks/FooterBlock";
 
 export default function EditorialFooterDemo() {
   return (
-    <Footer
-      variant="editorial-card"
-      brandName="HS"
-      editorialCta={{
-        headline: "LET'S BUILD SOMETHING MEANINGFUL TOGETHER.",
-        buttonText: "START A PROJECT",
-        buttonHref: "#",
-      }}
-    />
+    <div className="w-full flex items-center justify-center transition-colors">
+      <Footer variant="editorial-card" />
+    </div>
   );
 }
 ```

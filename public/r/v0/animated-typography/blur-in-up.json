@@ -15,7 +15,7 @@
       "path": "app/page.tsx",
       "type": "registry:page",
       "target": "app/page.tsx",
-      "content": "import { AnimatedTypographyBlock } from \"@/components/custom/blocks/AnimatedTypographyBlock\";\n\nexport default function BlurInUpShowcase() {\n  return (\n    <div className=\"flex flex-col gap-6 items-center text-center\">\n      <AnimatedTypographyBlock as=\"h3\" variant=\"blur-in-up\" align=\"center\" text=\"Build beautiful interfaces.\" />\n      <AnimatedTypographyBlock as=\"h4\" variant=\"blur-in-up\" align=\"center\" text=\"Build beautiful interfaces.\" />\n      <AnimatedTypographyBlock as=\"p\" variant=\"blur-in-up\" align=\"center\" text=\"Build beautiful interfaces.\" />\n    </div>\n  );\n}"
+      "content": "import { AnimatedTypographyBlock } from \"@/components/custom/blocks/AnimatedTypographyBlock\";\n\nexport default function BlurInUpShowcase() {\n  return (\n    <div className=\"w-full min-h-[350px] relative z-10 overflow-hidden p-3 sm:p-6 md:p-10 flex flex-col justify-center items-center\">\n      <div className=\"w-full max-w-3xl flex flex-col gap-6 items-center text-center\">\n        <AnimatedTypographyBlock as=\"h3\" variant=\"blur-in-up\" align=\"center\" text=\"The quick brown fox jumps over the lazy dog.\" />\n        <AnimatedTypographyBlock as=\"h4\" variant=\"blur-in-up\" align=\"center\" text=\"The quick brown fox jumps over the lazy dog.\" />\n        <AnimatedTypographyBlock as=\"p\" variant=\"blur-in-up\" align=\"center\" text=\"The quick brown fox jumps over the lazy dog.\" />\n      </div>\n    </div>\n  );\n}"
     },
     {
       "path": "components/custom/blocks/AnimatedTypographyBlock.tsx",

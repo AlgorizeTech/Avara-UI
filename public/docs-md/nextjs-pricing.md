@@ -199,14 +199,24 @@ const plansProItems: PlansProItem[] = [
 
 export default function WorkspacePlanSelector() {
   return (
-    <PricingPlansPro
-      variant="plans-pro"
-      title="Choose Your Workspace"
-      plans={plansProItems}
-      defaultSelectedPlanId="scale"
-      discountBadge="SAVE 20%"
-      counting={true}
-    />
+    <div className="w-full h-full pl-[15px] pt-[15px] pb-[15px] pr-0 box-border">
+      <div
+        className="w-full h-full transition-colors duration-300 py-4 md:py-8 rounded-l-lg"
+        style={{
+          backgroundColor:
+            "color-mix(in srgb, var(--pricing-accent, #6366f1) 3%, var(--background, transparent))",
+        }}
+      >
+        <PricingPlansPro
+          variant="plans-pro"
+          title="Choose Your Workspace"
+          plans={plansProItems}
+          defaultSelectedPlanId="scale"
+          discountBadge="SAVE 20%"
+          counting={true}
+        />
+      </div>
+    </div>
   );
 }
 ```
@@ -353,7 +363,19 @@ const data: PricingData = {
 };
 
 export default function Pricing() {
-  return <PricingCards data={data} variant="default" color="indigo" counting={true} />;
+  return (
+    <div className="w-full h-full pl-[15px] pt-[15px] pb-[15px] pr-0 box-border">
+      <div
+        className="w-full h-full transition-colors duration-300 py-4 md:py-8 rounded-l-lg"
+        style={{
+          backgroundColor:
+            "color-mix(in srgb, var(--pricing-accent, #6366f1) 3%, var(--background, transparent))",
+        }}
+      >
+        <PricingCards data={data} variant="default" color="primary" counting={true} />
+      </div>
+    </div>
+  );
 }
 ```
 
@@ -405,7 +427,24 @@ const dotPatternPlans: DotPatternPlanItem[] = [
 
 export default function DotPatternPricing() {
   // A dot-matrix header and corner brackets on each card; featured adds the glow.
-  return <PricingDotPattern variant="dot-pattern" plans={dotPatternPlans} color="indigo" counting={true} />;
+  return (
+    <div className="w-full h-full pl-[15px] pt-[15px] pb-[15px] pr-0 box-border">
+      <div
+        className="w-full h-full transition-colors duration-300 py-4 md:py-8 rounded-l-lg"
+        style={{
+          backgroundColor:
+            "color-mix(in srgb, var(--pricing-accent, #6366f1) 3%, var(--background, transparent))",
+        }}
+      >
+        <PricingDotPattern
+          variant="dot-pattern"
+          plans={dotPatternPlans}
+          color="primary"
+          counting={true}
+        />
+      </div>
+    </div>
+  );
 }
 ```
 
@@ -502,7 +541,19 @@ const scalePlansData: PricingScaleProps["plans"] = {
 
 export default function ScalablePricing() {
   // Two plans side by side, a monthly/annual switch, and a strategy-call footer.
-  return <PricingScale variant="scale" plans={scalePlansData} color="indigo" counting={true} />;
+  return (
+    <div className="w-full h-full pl-[15px] pt-[15px] pb-[15px] pr-0 box-border">
+      <div
+        className="w-full h-full transition-colors duration-300 py-4 md:py-8 rounded-l-lg"
+        style={{
+          backgroundColor:
+            "color-mix(in srgb, var(--pricing-accent, #6366f1) 3%, var(--background, transparent))",
+        }}
+      >
+        <PricingScale variant="scale" plans={scalePlansData} color="primary" counting={true} />
+      </div>
+    </div>
+  );
 }
 ```
 
@@ -629,7 +680,19 @@ const data: PricingData = {
 
 export default function ElegantPricing() {
   // Soft top-border accent on the popular card, lighter type.
-  return <PricingCards data={data} variant="elegant" color="indigo" counting={false} />;
+  return (
+    <div className="w-full h-full pl-[15px] pt-[15px] pb-[15px] pr-0 box-border">
+      <div
+        className="w-full h-full transition-colors duration-300 py-4 md:py-8 rounded-l-lg"
+        style={{
+          backgroundColor:
+            "color-mix(in srgb, var(--pricing-accent, #6366f1) 3%, var(--background, transparent))",
+        }}
+      >
+        <PricingCards data={data} variant="elegant" color="primary" counting={false} />
+      </div>
+    </div>
+  );
 }
 ```
 
@@ -755,7 +818,19 @@ const data: PricingData = {
 
 export default function MinimalPricing() {
   // No card chrome until hover — the popular plan is marked by a ring.
-  return <PricingCards data={data} variant="minimal" color="indigo" counting={true} />;
+  return (
+    <div className="w-full h-full pl-[15px] pt-[15px] pb-[15px] pr-0 box-border">
+      <div
+        className="w-full h-full transition-colors duration-300 py-4 md:py-8 rounded-l-lg"
+        style={{
+          backgroundColor:
+            "color-mix(in srgb, var(--pricing-accent, #6366f1) 3%, var(--background, transparent))",
+        }}
+      >
+        <PricingCards data={data} variant="minimal" color="primary" counting={true} />
+      </div>
+    </div>
+  );
 }
 ```
 
@@ -881,7 +956,19 @@ const data: PricingData = {
 
 export default function BorderedPricing() {
   // Hard neo-brutalist edges and offset shadows.
-  return <PricingCards data={data} variant="bordered" color="indigo" counting={true} />;
+  return (
+    <div className="w-full h-full pl-[15px] pt-[15px] pb-[15px] pr-0 box-border">
+      <div
+        className="w-full h-full transition-colors duration-300 py-4 md:py-8 rounded-l-lg"
+        style={{
+          backgroundColor:
+            "color-mix(in srgb, var(--pricing-accent, #6366f1) 3%, var(--background, transparent))",
+        }}
+      >
+        <PricingCards data={data} variant="bordered" color="primary" counting={true} />
+      </div>
+    </div>
+  );
 }
 ```
 
@@ -903,17 +990,27 @@ const modules: PricingBuilderModule[] = [
 
 export default function QuoteBuilder() {
   return (
-    <PricingBuilder
-      variant="builder"
-      title="Custom Quote Builder"
-      subtitle="Select only the modules you need for your project."
-      basePrice={29}
-      modules={modules}
-      defaultSelected={["auth", "db"]}
-      buttonText="Deploy Custom Stack"
-      color="indigo"
-      counting={true}
-    />
+    <div className="w-full h-full pl-[15px] pt-[15px] pb-[15px] pr-0 box-border">
+      <div
+        className="w-full h-full transition-colors duration-300 py-4 md:py-8 rounded-l-lg"
+        style={{
+          backgroundColor:
+            "color-mix(in srgb, var(--pricing-accent, #6366f1) 3%, var(--background, transparent))",
+        }}
+      >
+        <PricingBuilder
+          variant="builder"
+          title="Custom Quote Builder"
+          subtitle="Select only the modules you need for your project."
+          basePrice={29}
+          modules={modules}
+          defaultSelected={["auth", "db"]}
+          buttonText="Deploy Custom Stack"
+          color="primary"
+          counting={true}
+        />
+      </div>
+    </div>
   );
 }
 ```
@@ -929,14 +1026,26 @@ import { PricingTable, type PricingTableData } from "@/components/custom/blocks/
 const data: PricingTableData = {
   plans: [
     { id: "basic", title: "Basic", price: "$19", buttonText: "Get Started" },
-    { id: "pro", title: "Pro", price: "$49", buttonText: "Upgrade to Pro", featured: true },
-    { id: "ent", title: "Enterprise", price: "$99", buttonText: "Contact Sales" },
+    {
+      id: "pro",
+      title: "Pro",
+      price: "$49",
+      buttonText: "Upgrade to Pro",
+      featured: true,
+    },
+    {
+      id: "ent",
+      title: "Enterprise",
+      price: "$99",
+      buttonText: "Contact Sales",
+    },
   ],
   sections: [
     {
       title: "Core Features",
       features: [
         { name: "Projects", values: ["5", "25", "Unlimited"] },
+        { name: "Users", values: ["1", "5", "Unlimited"] },
         {
           name: "Storage",
           helpText: "Total storage across all projects",
@@ -947,8 +1056,8 @@ const data: PricingTableData = {
     {
       title: "Advanced",
       features: [
-        // `true` renders a check, `false` a dash, a string renders verbatim.
         { name: "Custom Domains", values: [false, true, true] },
+        { name: "Analytics API", values: [false, false, true] },
         { name: "Priority Support", values: [false, "Email", "24/7 Phone"] },
       ],
     },
@@ -956,7 +1065,16 @@ const data: PricingTableData = {
 };
 
 export default function ComparePlans() {
-  return <PricingTable variant="table" data={data} color="indigo" counting={true} />;
+  return (
+    <div className="w-full h-full pl-[15px] pt-[15px] pb-[15px] pr-0 box-border">
+      <div
+        className="w-full h-full transition-colors duration-300 p-0 bg-transparent rounded-l-lg"
+        style={{ backgroundColor: "transparent" }}
+      >
+        <PricingTable variant="table" data={data} color="primary" counting={true} />
+      </div>
+    </div>
+  );
 }
 ```
 
@@ -970,18 +1088,28 @@ import { PricingSlider } from "@/components/custom/blocks/Pricing";
 
 export default function UsagePricing() {
   return (
-    <PricingSlider
-      variant="slider"
-      title="Usage Based Pricing"
-      subtitle="Scale your pricing as your traffic grows."
-      basePrice={29}
-      pricePerStep={10}
-      minViews="10k Views"
-      maxViews="1M+ Views"
-      buttonText="Start 14-Day Free Trial"
-      color="emerald"
-      counting={true}
-    />
+    <div className="w-full h-full pl-[15px] pt-[15px] pb-[15px] pr-0 box-border">
+      <div
+        className="w-full h-full transition-colors duration-300 py-4 md:py-8 rounded-l-lg"
+        style={{
+          backgroundColor:
+            "color-mix(in srgb, var(--pricing-accent, #6366f1) 3%, var(--background, transparent))",
+        }}
+      >
+        <PricingSlider
+          variant="slider"
+          title="Usage Based Pricing"
+          subtitle="Scale your pricing as your traffic grows."
+          basePrice={29}
+          pricePerStep={10}
+          minViews="10k Views"
+          maxViews="1M+ Views"
+          buttonText="Start 14-Day Free Trial"
+          color="primary"
+          counting={true}
+        />
+      </div>
+    </div>
   );
 }
 ```
@@ -1073,7 +1201,21 @@ const packages = [
 ];
 
 export default function PricingMenu() {
-  return <PricingTypographic variant="typographic" packages={packages} color="zinc" counting={true} />;
+  return (
+    <div className="w-full h-full pl-[15px] pt-[15px] pb-[15px] pr-0 box-border">
+      <div
+        className="w-full h-full transition-colors duration-300 p-0 bg-transparent rounded-l-lg"
+        style={{ backgroundColor: "transparent" }}
+      >
+        <PricingTypographic
+          variant="typographic"
+          packages={packages}
+          color="primary"
+          counting={true}
+        />
+      </div>
+    </div>
+  );
 }
 ```
 
@@ -1083,57 +1225,18 @@ export default function PricingMenu() {
 - `PricingPlans` calculates estimated cost based on selected services (Design, Development, Fast Track).
 
 ```tsx
-import { PricingPlans, type PricingServiceOption } from "@/components/custom/blocks/Pricing";
-
-const services: PricingServiceOption[] = [
-  {
-    id: "design",
-    name: "Design",
-    description: "Top-notch custom design",
-    price: 300,
-    icon: "PenTool",
-    features: [
-      "Top-notch custom design",
-      "Figma design & interactive prototype",
-    ],
-  },
-  {
-    id: "development",
-    name: "Development",
-    description: "Full development solution",
-    price: 400,
-    icon: "Code2",
-    features: [
-      "Framer/Custom development",
-      "2 months of free support",
-    ],
-  },
-  {
-    id: "fast",
-    name: "Fast",
-    description: "Quick budget solution",
-    price: 100,
-    icon: "Zap",
-    tag: "Fast Track",
-    features: [
-      "Fast delivery (3X everything)",
-    ],
-  },
-];
+import { PricingPlans } from "@/components/custom/blocks/Pricing";
 
 export default function InteractiveChecklistPricing() {
   return (
-    <PricingPlans
-      variant="plans"
-      brandTitle="Custom Services"
-      brandSubtitle="Select options tailored to your goals"
-      brandDescription="Mix and match custom design, full-stack development, and priority delivery to build the ideal package for your business."
-      services={services}
-      defaultActiveIds={["design"]}
-      ctaText="Book a 45-min call"
-      color="indigo"
-      counting={true}
-    />
+    <div className="w-full h-full pl-[15px] pt-[15px] pb-[15px] pr-0 box-border">
+      <div
+        className="w-full h-full transition-colors duration-300 p-0 bg-transparent rounded-l-lg"
+        style={{ backgroundColor: "transparent" }}
+      >
+        <PricingPlans variant="plans" color="primary" counting={true} />
+      </div>
+    </div>
   );
 }
 ```

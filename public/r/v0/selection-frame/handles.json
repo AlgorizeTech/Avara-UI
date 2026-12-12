@@ -15,7 +15,7 @@
       "path": "app/page.tsx",
       "type": "registry:page",
       "target": "app/page.tsx",
-      "content": "import { SelectionFrame } from \"@/components/custom/blocks/SelectionFrameBlock\";\n\nexport default function HandleShapes() {\n  return (\n    <div className=\"flex items-center gap-20 pb-12\">\n      {/* square is the default */}\n      <SelectionFrame handles=\"square\" padding={6} radius={24} label=\"square\">\n        <button type=\"button\" className=\"h-11 rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground\">Get started</button>\n      </SelectionFrame>\n\n      <SelectionFrame handles=\"circle\" padding={6} radius={24} label=\"circle\">\n        <button type=\"button\" className=\"h-11 rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground\">Get started</button>\n      </SelectionFrame>\n    </div>\n  );\n}"
+      "content": "import { SelectionFrame } from \"@/components/custom/blocks/SelectionFrameBlock\";\n\nconst BUTTON =\n  \"h-11 rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground\";\n\nexport default function Example() {\n  return (\n    <div className=\"relative z-10 flex min-h-[300px] w-full flex-wrap items-center justify-center gap-x-20 gap-y-16 px-6 pb-12 pt-8\">\n      {([\"square\", \"circle\"] as const).map((h) => (\n        <SelectionFrame key={h} handles={h} padding={6} radius={24} color=\"var(--primary)\" line=\"solid\" label={h}>\n          <button type=\"button\" className={BUTTON}>Get started</button>\n        </SelectionFrame>\n      ))}\n    </div>\n  );\n}"
     },
     {
       "path": "components/custom/blocks/SelectionFrameBlock.tsx",

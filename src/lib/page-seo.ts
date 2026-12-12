@@ -141,7 +141,7 @@ const DESCRIPTIONS: Record<string, string> = {
   "secure-envelope": "An envelope card component: a pass slides out on hover and lifts onto the cover on click, with a thumb notch, crest seals and a 3D two-sided flip.",
   "split-flap": "A split-flap (Solari board) display with 3D flipping cards, split creases, hinge notches and synthesised click sounds.",
   "split-scroll-stepper": "A scroll-driven section of numbered accordion cards: the active step expands as you scroll while a sticky mockup beside it cross-fades to match.",
-  "tech-stack": "A \"Built with\" strip of tool logos in two rows, cycling through groups such as front end, services and tooling with a blur transition.",
+  "tech-stack": "A tabbed \"Our stack\" or integrations card: a sliding pill between categories, hoverable tool tiles that blur in, plus a logo-strip look for heroes and footers.",
   wallet: "A wallet component with three cards that rise from a pocket in a spring-staggered sequence on hover, a thumb scoop and a balance privacy toggle.",
   wizard: "A multi-step wizard card with a gliding step rail, selectable option cards, blur transitions and an animated height, in plain CSS and the Web Animations API.",
 };

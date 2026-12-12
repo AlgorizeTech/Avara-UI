@@ -15,7 +15,7 @@
       "path": "app/page.tsx",
       "type": "registry:page",
       "target": "app/page.tsx",
-      "content": "import { ColorPicker } from \"@/components/custom/color-picker\";\nimport { useState } from \"react\";\n\nexport default function TagColor() {\n  const [color, setColor] = useState(\"#3b82f6\");\n\n  return <ColorPicker variant=\"palette\" label=\"Tag color\" value={color} onChange={setColor} />;\n}"
+      "content": "import { ColorPicker } from \"@/components/custom/color-picker\";\nimport { useState } from \"react\";\n\nexport default function TagColor() {\n  const [color, setColor] = useState(\"#3b82f6\");\n\n  return <ColorPicker variant=\"palette\" value={color} onChange={setColor} />;\n}"
     },
     {
       "path": "components/custom/color-picker.tsx",

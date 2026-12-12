@@ -16,7 +16,7 @@
       "path": "app/page.tsx",
       "type": "registry:page",
       "target": "app/page.tsx",
-      "content": "import { VideoPlayer } from \"@/components/custom/blocks/VideoPlayerBlock\";\n\nexport default function InlineHero() {\n  return (\n    <VideoPlayer\n      playbackMode=\"inline\"\n      badge=\"Nature 4K\"\n      title=\"Wilderness Unbound\"\n      subtitle=\"The player swaps into the card itself — no overlay, no scroll lock.\"\n      playButtonLabel=\"Play Here\"\n      videoUrl=\"https://www.youtube.com/embed/LXb3EKWsInQ\"\n      thumbnailUrl=\"https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1920,c_limit/v1790146210/photo-1507525428034-b723cf961d3e-1790146212208.jpg\"\n    />\n  );\n}"
+      "content": "import { VideoPlayer } from \"@/components/custom/blocks/VideoPlayerBlock\";\n\nexport default function InlineHero() {\n  return (\n    <VideoPlayer\n      playbackMode=\"inline\"\n      badge=\"Nature 4K\"\n      title=\"Wilderness Unbound\"\n      subtitle=\"A cinematic journey through serene mountain vistas and ancient forests.\"\n      playButtonLabel=\"Watch Film\"\n      videoUrl=\"https://www.youtube.com/embed/LXb3EKWsInQ\"\n      thumbnailUrl=\"https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1920,c_limit/v1790146210/photo-1507525428034-b723cf961d3e-1790146212208.jpg\"\n    />\n  );\n}"
     },
     {
       "path": "components/custom/blocks/VideoPlayerBlock.tsx",

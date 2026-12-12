@@ -32,14 +32,9 @@ One button that flips between light and dark, with a spin micro-interaction on t
 ```tsx
 import { ThemeSwitcher } from "@/components/custom/blocks/ThemeSwitcherBlock";
 
-export default function DashboardHeader() {
-  return (
-    <header className="flex justify-between items-center p-4 border-b">
-      <h1>My App</h1>
-      {/* Compact enough for a navbar */}
-      <ThemeSwitcher variant="icon" />
-    </header>
-  );
+export default function IconSwitcher() {
+  // Compact enough for a navbar.
+  return <ThemeSwitcher variant="icon" />;
 }
 ```
 
@@ -129,7 +124,7 @@ All 5 options as live previews: https://avaraui.com/view/theme-switcher
 
 **Gotchas:**
 
-- All three are looks of the one `theme-switcher` item: install it once and set `variant` from the index.
+- All five are looks of the one `theme-switcher` item: install it once and set `variant` from the index.
 - `dropdown`, `pill` and `cards` offer the `system` option, so users can follow their OS setting; `icon` and `day-night` toggle light and dark only.
 
 ### The 5 variants

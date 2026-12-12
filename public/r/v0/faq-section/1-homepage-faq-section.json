@@ -16,7 +16,7 @@
       "path": "app/page.tsx",
       "type": "registry:page",
       "target": "app/page.tsx",
-      "content": "\"use client\";\n\nimport { FAQSection } from \"@/components/custom/blocks/FAQSectionBlock\";\n\nexport default function FAQExample() {\n  return (\n    <FAQSection\n      eyebrow=\"Common Queries\"\n      title=\"Frequently Asked Questions\"\n      description=\"Everything you need to know about using Docs UI, component integration, licensing, and custom styling.\"\n    />\n  );\n}\n"
+      "content": "\"use client\";\n\nimport { FAQSection } from \"@/components/custom/blocks/FAQSectionBlock\";\n\nexport default function FAQExample() {\n  return (\n    <div className=\"w-full\">\n      <FAQSection\n        eyebrow=\"Common Queries\"\n        title=\"Frequently Asked Questions\"\n        description=\"Everything you need to know about using Docs UI, component integration, licensing, and custom styling.\"\n        showGlows\n        className=\"py-10 md:py-16 border-0\"\n      />\n    </div>\n  );\n}\n"
     },
     {
       "path": "components/custom/blocks/FAQSectionBlock.tsx",

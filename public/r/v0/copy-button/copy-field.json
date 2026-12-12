@@ -15,7 +15,7 @@
       "path": "app/page.tsx",
       "type": "registry:page",
       "target": "app/page.tsx",
-      "content": "import { CopyField } from \"@/components/custom/blocks/CopyButtonBlock\";\n\n// A read-only input with the button beside it. Clicking the field selects\n// the whole value; buttonProps forwards anything CopyButton accepts.\nexport default function ProfileLink() {\n  return (\n    <CopyField\n      label=\"Profile link\"\n      value=\"https://nexus.dev/u/johndoe\"\n      buttonProps={{ label: \"Copy Link\", copiedLabel: \"Copied!\" }}\n    />\n  );\n}"
+      "content": "import { CopyField } from \"@/components/custom/blocks/CopyButtonBlock\";\n\n// A read-only input with the button beside it. Clicking the field selects\n// the whole value; buttonProps forwards anything CopyButton accepts.\nexport default function ProfileLink() {\n  return (\n    <div className=\"w-full flex items-center justify-center min-h-[300px] px-6 relative z-10\">\n      <CopyField\n        className=\"max-w-md\"\n        label=\"Profile link\"\n        value=\"https://nexus.dev/u/johndoe\"\n        color=\"mono\"\n        size=\"md\"\n        buttonProps={{ label: \"Copy Link\", copiedLabel: \"Copied!\", variant: \"solid\" }}\n      />\n    </div>\n  );\n}"
     },
     {
       "path": "components/custom/blocks/CopyButtonBlock.tsx",

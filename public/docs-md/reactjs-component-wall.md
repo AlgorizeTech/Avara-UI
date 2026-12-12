@@ -72,18 +72,33 @@ The copy in the middle, a wall on each side. Wait a few seconds: each camera gli
 ```tsx
 import { ComponentWall, type ComponentWallItem } from "@/components/custom/blocks/ComponentWallBlock";
 import { TechStack, TechStackGroup, TechStackTool } from "@/components/custom/blocks/TechStackBlock";
-import { GitHubIcon, ReactIcon, NextjsIcon, TypeScriptIcon, TailwindIcon, MotionIcon, GsapIcon, LucideIcon } from "@/components/custom/blocks/Icons";
+import { GitHubIcon, MotionIcon, GsapIcon } from "@/components/custom/blocks/Icons";
 
 // slug is what the install line calls the card; it defaults to the title in kebab-case.
 const ITEMS: ComponentWallItem[] = [
-  { slug: "hero", title: "Word bounce hero", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516057/hero-1790516064495.jpg" },
-  { slug: "pricing", title: "Pricing plans", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516058/pricing-1790516064500.jpg" },
-  { slug: "bento-showcase", title: "Bento showcase", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516057/bento-showcase-1790516064489.jpg" },
-  { slug: "book-appointment", title: "Book appointment", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516057/book-appointment-1790516064490.jpg" },
-  { slug: "collage-hero", title: "Collage hero", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516057/collage-hero-1790516064493.jpg" },
-  { slug: "fashion-hero", title: "Fashion hero", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516058/fashion-hero-1790516064495.jpg" },
-  { slug: "hero-carousel", title: "Hero carousel", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516059/hero-carousel-1790516064496.jpg" },
-  { slug: "honeycomb-hero", title: "Honeycomb hero", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516059/honeycomb-hero-1790516064497.jpg" },
+  { slug: "collage-hero", title: "Collage hero", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516057/collage-hero-1790516064493.jpg" },
+  { slug: "support-hero", title: "Support hero", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516059/support-hero-1790516064502.jpg" },
+  { slug: "pricing", title: "Product showcase", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516058/pricing-1790516064500.jpg" },
+  { slug: "book-appointment", title: "Book appointment", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516057/book-appointment-1790516064490.jpg" },
+  { slug: "calendar", title: "Calendar", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516057/calendar-1790516064491.jpg" },
+  { slug: "fashion-hero", title: "Fashion hero", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516058/fashion-hero-1790516064495.jpg" },
+  { slug: "hero-carousel", title: "Hero carousel", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516059/hero-carousel-1790516064496.jpg" },
+  { slug: "honeycomb-hero", title: "Honeycomb hero", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516059/honeycomb-hero-1790516064497.jpg" },
+  { slug: "gallery", title: "Gallery", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516058/orbit-gallery-1790516064499.jpg" },
+  { slug: "newsletter", title: "Newsletter", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516058/newsletter-1790516064499.jpg" },
+  { slug: "waitlist", title: "Waitlist", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516059/waitlist-1790516064503.jpg" },
+  { slug: "footer", title: "Footer", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516057/footer-1790516064495.jpg" },
+  { slug: "bento-showcase", title: "Bento showcase", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516057/bento-showcase-1790516064489.jpg" },
+  { slug: "profile-page", title: "Profile page", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516058/profile-page-1790516064501.jpg" },
+  { slug: "data-flow", title: "Data flow", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516056/data-flow-1790516064493.jpg" },
+  { slug: "navbar", title: "Navbar", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516057/navbar-1790516064499.jpg" },
+  { slug: "login-form", title: "Login form", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516058/login-form-1790516064498.jpg" },
+  { slug: "chart", title: "Chart", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516056/chart-1790516064492.jpg" },
+  { slug: "product-details", title: "Product details", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516058/product-details-1790516064500.jpg" },
+  { slug: "reviews", title: "Reviews", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516059/reviews-1790516064502.jpg" },
+  { slug: "platform-grid", title: "Platform grid", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516057/platform-grid-1790516064500.jpg" },
+  { slug: "invoice", title: "Invoice", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516059/invoice-1790516064498.jpg" },
+  { slug: "data-grid", title: "Data grid", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516056/data-grid-1790516064494.jpg" },
   // … as many as you like; four columns of six reads well
 ];
 
@@ -103,29 +118,48 @@ const AVATARS = [
 const STACK = (
   <TechStack label="Built with" variant="compact">
     <TechStackGroup>
-      <TechStackTool name="React" icon={<ReactIcon />} />
-      <TechStackTool name="Next.js" icon={<NextjsIcon fill="currentColor" />} />
-      <TechStackTool name="TypeScript" icon={<TypeScriptIcon />} />
-      <TechStackTool name="Tailwind CSS" icon={<TailwindIcon />} />
+      <TechStackTool name="React" icon={<img src="/assets/tech-icons/react.png" alt="" />} />
+      <TechStackTool name="Next.js" icon={<img src="/assets/tech-icons/nextjs.png" alt="" className="dark:invert" />} />
+      <TechStackTool name="shadcn/ui" icon={<img src="/assets/tech-icons/shadcn.svg" alt="" className="dark:invert" />} />
+      <TechStackTool name="TypeScript" icon={<img src="/assets/tech-icons/TypeScript.png" alt="" />} />
+      <TechStackTool name="Tailwind CSS" icon={<img src="/assets/tech-icons/tailwind.png" alt="" />} />
+      <TechStackTool name="CSS" icon={<img src="/assets/tech-icons/css.png" alt="" />} />
+      <TechStackTool name="HTML" icon={<img src="/assets/tech-icons/HTML.png" alt="" />} />
+    </TechStackGroup>
+    <TechStackGroup>
+      <TechStackTool name="shadcn/ui" icon={<img src="/assets/tech-icons/shadcn.svg" alt="" className="dark:invert" />} />
+      <TechStackTool name="Tailwind CSS" icon={<img src="/assets/tech-icons/tailwind.png" alt="" />} />
       <TechStackTool name="Motion" icon={<MotionIcon />} />
       <TechStackTool name="GSAP" icon={<GsapIcon />} />
-      <TechStackTool name="Lucide" icon={<LucideIcon />} />
+      <TechStackTool name="React" icon={<img src="/assets/tech-icons/react.png" alt="" />} />
+      <TechStackTool name="TypeScript" icon={<img src="/assets/tech-icons/TypeScript.png" alt="" />} />
+      <TechStackTool name="CSS" icon={<img src="/assets/tech-icons/css.png" alt="" />} />
+    </TechStackGroup>
+    <TechStackGroup>
+      <TechStackTool name="JavaScript" icon={<img src="/assets/tech-icons/JavaScript.png" alt="" />} />
+      <TechStackTool name="TypeScript" icon={<img src="/assets/tech-icons/TypeScript.png" alt="" />} />
+      <TechStackTool name="React" icon={<img src="/assets/tech-icons/react.png" alt="" />} />
+      <TechStackTool name="Next.js" icon={<img src="/assets/tech-icons/nextjs.png" alt="" className="dark:invert" />} />
+      <TechStackTool name="GSAP" icon={<GsapIcon />} />
+      <TechStackTool name="Motion" icon={<MotionIcon />} />
+      <TechStackTool name="HTML" icon={<img src="/assets/tech-icons/HTML.png" alt="" />} />
     </TechStackGroup>
   </TechStack>
 );
 
 export default function Hero() {
   return (
+    <div className="w-full overflow-hidden rounded-2xl border border-border">
     <ComponentWall
       layout="center"
-      badge={{ label: "Next-gen React components", href: "/docs" }}
+      badge={{ label: "Next-gen React components", href: "#" }}
       heading="Build interactive {word}."
       headingWords={["interfaces", "components", "experiences", "animations", "dashboards"]}
       accent="interactive"
       description="A meticulous library of React components and interactive blocks, engineered for seamless performance with Tailwind CSS, TypeScript, GSAP and Motion."
       install={{ command: "npx shadcn@latest add @avara-ui/{item}" }}
-      primaryAction={{ label: "Browse components", href: "/docs" }}
-      secondaryAction={{ label: "Star on GitHub", href: "https://github.com/AlgorizeTech", icon: <GitHubIcon size={16} /> }}
+      primaryAction={{ label: "Browse components", href: "#" }}
+      secondaryAction={{ label: "Star on GitHub", href: "#", icon: <GitHubIcon size={16} /> }}
       trust={{ text: "Loved by developers shipping real products with it", avatars: AVATARS, rating: 5 }}
       items={ITEMS}
       stack={STACK}
@@ -134,6 +168,7 @@ export default function Hero() {
       draggable={false}
       highlightFocus={true}
     />
+    </div>
   );
 }
 ```
@@ -166,18 +201,33 @@ The same centred layout, with the walls kept behind the copy on small screens in
 ```tsx
 import { ComponentWall, type ComponentWallItem } from "@/components/custom/blocks/ComponentWallBlock";
 import { TechStack, TechStackGroup, TechStackTool } from "@/components/custom/blocks/TechStackBlock";
-import { GitHubIcon, ReactIcon, NextjsIcon, TypeScriptIcon, TailwindIcon, MotionIcon, GsapIcon, LucideIcon } from "@/components/custom/blocks/Icons";
+import { GitHubIcon, MotionIcon, GsapIcon } from "@/components/custom/blocks/Icons";
 
 // slug is what the install line calls the card; it defaults to the title in kebab-case.
 const ITEMS: ComponentWallItem[] = [
-  { slug: "hero", title: "Word bounce hero", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516057/hero-1790516064495.jpg" },
-  { slug: "pricing", title: "Pricing plans", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516058/pricing-1790516064500.jpg" },
-  { slug: "bento-showcase", title: "Bento showcase", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516057/bento-showcase-1790516064489.jpg" },
-  { slug: "book-appointment", title: "Book appointment", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516057/book-appointment-1790516064490.jpg" },
-  { slug: "collage-hero", title: "Collage hero", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516057/collage-hero-1790516064493.jpg" },
-  { slug: "fashion-hero", title: "Fashion hero", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516058/fashion-hero-1790516064495.jpg" },
-  { slug: "hero-carousel", title: "Hero carousel", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516059/hero-carousel-1790516064496.jpg" },
-  { slug: "honeycomb-hero", title: "Honeycomb hero", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516059/honeycomb-hero-1790516064497.jpg" },
+  { slug: "collage-hero", title: "Collage hero", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516057/collage-hero-1790516064493.jpg" },
+  { slug: "support-hero", title: "Support hero", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516059/support-hero-1790516064502.jpg" },
+  { slug: "pricing", title: "Product showcase", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516058/pricing-1790516064500.jpg" },
+  { slug: "book-appointment", title: "Book appointment", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516057/book-appointment-1790516064490.jpg" },
+  { slug: "calendar", title: "Calendar", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516057/calendar-1790516064491.jpg" },
+  { slug: "fashion-hero", title: "Fashion hero", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516058/fashion-hero-1790516064495.jpg" },
+  { slug: "hero-carousel", title: "Hero carousel", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516059/hero-carousel-1790516064496.jpg" },
+  { slug: "honeycomb-hero", title: "Honeycomb hero", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516059/honeycomb-hero-1790516064497.jpg" },
+  { slug: "gallery", title: "Gallery", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516058/orbit-gallery-1790516064499.jpg" },
+  { slug: "newsletter", title: "Newsletter", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516058/newsletter-1790516064499.jpg" },
+  { slug: "waitlist", title: "Waitlist", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516059/waitlist-1790516064503.jpg" },
+  { slug: "footer", title: "Footer", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516057/footer-1790516064495.jpg" },
+  { slug: "bento-showcase", title: "Bento showcase", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516057/bento-showcase-1790516064489.jpg" },
+  { slug: "profile-page", title: "Profile page", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516058/profile-page-1790516064501.jpg" },
+  { slug: "data-flow", title: "Data flow", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516056/data-flow-1790516064493.jpg" },
+  { slug: "navbar", title: "Navbar", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516057/navbar-1790516064499.jpg" },
+  { slug: "login-form", title: "Login form", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516058/login-form-1790516064498.jpg" },
+  { slug: "chart", title: "Chart", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516056/chart-1790516064492.jpg" },
+  { slug: "product-details", title: "Product details", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516058/product-details-1790516064500.jpg" },
+  { slug: "reviews", title: "Reviews", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516059/reviews-1790516064502.jpg" },
+  { slug: "platform-grid", title: "Platform grid", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516057/platform-grid-1790516064500.jpg" },
+  { slug: "invoice", title: "Invoice", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516059/invoice-1790516064498.jpg" },
+  { slug: "data-grid", title: "Data grid", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516056/data-grid-1790516064494.jpg" },
   // … as many as you like; four columns of six reads well
 ];
 
@@ -196,30 +246,49 @@ const AVATARS = [
 const STACK = (
   <TechStack label="Built with" variant="compact">
     <TechStackGroup>
-      <TechStackTool name="React" icon={<ReactIcon />} />
-      <TechStackTool name="Next.js" icon={<NextjsIcon fill="currentColor" />} />
-      <TechStackTool name="TypeScript" icon={<TypeScriptIcon />} />
-      <TechStackTool name="Tailwind CSS" icon={<TailwindIcon />} />
+      <TechStackTool name="React" icon={<img src="/assets/tech-icons/react.png" alt="" />} />
+      <TechStackTool name="Next.js" icon={<img src="/assets/tech-icons/nextjs.png" alt="" className="dark:invert" />} />
+      <TechStackTool name="shadcn/ui" icon={<img src="/assets/tech-icons/shadcn.svg" alt="" className="dark:invert" />} />
+      <TechStackTool name="TypeScript" icon={<img src="/assets/tech-icons/TypeScript.png" alt="" />} />
+      <TechStackTool name="Tailwind CSS" icon={<img src="/assets/tech-icons/tailwind.png" alt="" />} />
+      <TechStackTool name="CSS" icon={<img src="/assets/tech-icons/css.png" alt="" />} />
+      <TechStackTool name="HTML" icon={<img src="/assets/tech-icons/HTML.png" alt="" />} />
+    </TechStackGroup>
+    <TechStackGroup>
+      <TechStackTool name="shadcn/ui" icon={<img src="/assets/tech-icons/shadcn.svg" alt="" className="dark:invert" />} />
+      <TechStackTool name="Tailwind CSS" icon={<img src="/assets/tech-icons/tailwind.png" alt="" />} />
       <TechStackTool name="Motion" icon={<MotionIcon />} />
       <TechStackTool name="GSAP" icon={<GsapIcon />} />
-      <TechStackTool name="Lucide" icon={<LucideIcon />} />
+      <TechStackTool name="React" icon={<img src="/assets/tech-icons/react.png" alt="" />} />
+      <TechStackTool name="TypeScript" icon={<img src="/assets/tech-icons/TypeScript.png" alt="" />} />
+      <TechStackTool name="CSS" icon={<img src="/assets/tech-icons/css.png" alt="" />} />
+    </TechStackGroup>
+    <TechStackGroup>
+      <TechStackTool name="JavaScript" icon={<img src="/assets/tech-icons/JavaScript.png" alt="" />} />
+      <TechStackTool name="TypeScript" icon={<img src="/assets/tech-icons/TypeScript.png" alt="" />} />
+      <TechStackTool name="React" icon={<img src="/assets/tech-icons/react.png" alt="" />} />
+      <TechStackTool name="Next.js" icon={<img src="/assets/tech-icons/nextjs.png" alt="" className="dark:invert" />} />
+      <TechStackTool name="GSAP" icon={<GsapIcon />} />
+      <TechStackTool name="Motion" icon={<MotionIcon />} />
+      <TechStackTool name="HTML" icon={<img src="/assets/tech-icons/HTML.png" alt="" />} />
     </TechStackGroup>
   </TechStack>
 );
 
 export default function Hero() {
   return (
+    <div className="w-full overflow-hidden rounded-2xl border border-border">
     <ComponentWall
       layout="center"
       persistentBackground
-      badge={{ label: "Next-gen React components", href: "/docs" }}
+      badge={{ label: "Next-gen React components", href: "#" }}
       heading="Build interactive {word}."
       headingWords={["interfaces", "components", "experiences", "animations", "dashboards"]}
       accent="interactive"
       description="A meticulous library of React components and interactive blocks, engineered for seamless performance with Tailwind CSS, TypeScript, GSAP and Motion."
       install={{ command: "npx shadcn@latest add @avara-ui/{item}" }}
-      primaryAction={{ label: "Browse components", href: "/docs" }}
-      secondaryAction={{ label: "Star on GitHub", href: "https://github.com/AlgorizeTech", icon: <GitHubIcon size={16} /> }}
+      primaryAction={{ label: "Browse components", href: "#" }}
+      secondaryAction={{ label: "Star on GitHub", href: "#", icon: <GitHubIcon size={16} /> }}
       trust={{ text: "Loved by developers shipping real products with it", avatars: AVATARS, rating: 5 }}
       items={ITEMS}
       stack={STACK}
@@ -227,6 +296,7 @@ export default function Hero() {
       draggable={true}
       highlightFocus={true}
     />
+    </div>
   );
 }
 ```
@@ -240,18 +310,33 @@ The centred hero with the walls hidden below `lg`, so phones stay clean while de
 ```tsx
 import { ComponentWall, type ComponentWallItem } from "@/components/custom/blocks/ComponentWallBlock";
 import { TechStack, TechStackGroup, TechStackTool } from "@/components/custom/blocks/TechStackBlock";
-import { GitHubIcon, ReactIcon, NextjsIcon, TypeScriptIcon, TailwindIcon, MotionIcon, GsapIcon, LucideIcon } from "@/components/custom/blocks/Icons";
+import { GitHubIcon, MotionIcon, GsapIcon } from "@/components/custom/blocks/Icons";
 
 // slug is what the install line calls the card; it defaults to the title in kebab-case.
 const ITEMS: ComponentWallItem[] = [
-  { slug: "hero", title: "Word bounce hero", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516057/hero-1790516064495.jpg" },
-  { slug: "pricing", title: "Pricing plans", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516058/pricing-1790516064500.jpg" },
-  { slug: "bento-showcase", title: "Bento showcase", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516057/bento-showcase-1790516064489.jpg" },
-  { slug: "book-appointment", title: "Book appointment", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516057/book-appointment-1790516064490.jpg" },
-  { slug: "collage-hero", title: "Collage hero", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516057/collage-hero-1790516064493.jpg" },
-  { slug: "fashion-hero", title: "Fashion hero", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516058/fashion-hero-1790516064495.jpg" },
-  { slug: "hero-carousel", title: "Hero carousel", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516059/hero-carousel-1790516064496.jpg" },
-  { slug: "honeycomb-hero", title: "Honeycomb hero", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516059/honeycomb-hero-1790516064497.jpg" },
+  { slug: "collage-hero", title: "Collage hero", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516057/collage-hero-1790516064493.jpg" },
+  { slug: "support-hero", title: "Support hero", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516059/support-hero-1790516064502.jpg" },
+  { slug: "pricing", title: "Product showcase", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516058/pricing-1790516064500.jpg" },
+  { slug: "book-appointment", title: "Book appointment", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516057/book-appointment-1790516064490.jpg" },
+  { slug: "calendar", title: "Calendar", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516057/calendar-1790516064491.jpg" },
+  { slug: "fashion-hero", title: "Fashion hero", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516058/fashion-hero-1790516064495.jpg" },
+  { slug: "hero-carousel", title: "Hero carousel", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516059/hero-carousel-1790516064496.jpg" },
+  { slug: "honeycomb-hero", title: "Honeycomb hero", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516059/honeycomb-hero-1790516064497.jpg" },
+  { slug: "gallery", title: "Gallery", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516058/orbit-gallery-1790516064499.jpg" },
+  { slug: "newsletter", title: "Newsletter", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516058/newsletter-1790516064499.jpg" },
+  { slug: "waitlist", title: "Waitlist", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516059/waitlist-1790516064503.jpg" },
+  { slug: "footer", title: "Footer", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516057/footer-1790516064495.jpg" },
+  { slug: "bento-showcase", title: "Bento showcase", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516057/bento-showcase-1790516064489.jpg" },
+  { slug: "profile-page", title: "Profile page", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516058/profile-page-1790516064501.jpg" },
+  { slug: "data-flow", title: "Data flow", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516056/data-flow-1790516064493.jpg" },
+  { slug: "navbar", title: "Navbar", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516057/navbar-1790516064499.jpg" },
+  { slug: "login-form", title: "Login form", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516058/login-form-1790516064498.jpg" },
+  { slug: "chart", title: "Chart", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516056/chart-1790516064492.jpg" },
+  { slug: "product-details", title: "Product details", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516058/product-details-1790516064500.jpg" },
+  { slug: "reviews", title: "Reviews", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516059/reviews-1790516064502.jpg" },
+  { slug: "platform-grid", title: "Platform grid", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516057/platform-grid-1790516064500.jpg" },
+  { slug: "invoice", title: "Invoice", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516059/invoice-1790516064498.jpg" },
+  { slug: "data-grid", title: "Data grid", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516056/data-grid-1790516064494.jpg" },
   // … as many as you like; four columns of six reads well
 ];
 
@@ -271,30 +356,49 @@ const AVATARS = [
 const STACK = (
   <TechStack label="Built with" variant="compact">
     <TechStackGroup>
-      <TechStackTool name="React" icon={<ReactIcon />} />
-      <TechStackTool name="Next.js" icon={<NextjsIcon fill="currentColor" />} />
-      <TechStackTool name="TypeScript" icon={<TypeScriptIcon />} />
-      <TechStackTool name="Tailwind CSS" icon={<TailwindIcon />} />
+      <TechStackTool name="React" icon={<img src="/assets/tech-icons/react.png" alt="" />} />
+      <TechStackTool name="Next.js" icon={<img src="/assets/tech-icons/nextjs.png" alt="" className="dark:invert" />} />
+      <TechStackTool name="shadcn/ui" icon={<img src="/assets/tech-icons/shadcn.svg" alt="" className="dark:invert" />} />
+      <TechStackTool name="TypeScript" icon={<img src="/assets/tech-icons/TypeScript.png" alt="" />} />
+      <TechStackTool name="Tailwind CSS" icon={<img src="/assets/tech-icons/tailwind.png" alt="" />} />
+      <TechStackTool name="CSS" icon={<img src="/assets/tech-icons/css.png" alt="" />} />
+      <TechStackTool name="HTML" icon={<img src="/assets/tech-icons/HTML.png" alt="" />} />
+    </TechStackGroup>
+    <TechStackGroup>
+      <TechStackTool name="shadcn/ui" icon={<img src="/assets/tech-icons/shadcn.svg" alt="" className="dark:invert" />} />
+      <TechStackTool name="Tailwind CSS" icon={<img src="/assets/tech-icons/tailwind.png" alt="" />} />
       <TechStackTool name="Motion" icon={<MotionIcon />} />
       <TechStackTool name="GSAP" icon={<GsapIcon />} />
-      <TechStackTool name="Lucide" icon={<LucideIcon />} />
+      <TechStackTool name="React" icon={<img src="/assets/tech-icons/react.png" alt="" />} />
+      <TechStackTool name="TypeScript" icon={<img src="/assets/tech-icons/TypeScript.png" alt="" />} />
+      <TechStackTool name="CSS" icon={<img src="/assets/tech-icons/css.png" alt="" />} />
+    </TechStackGroup>
+    <TechStackGroup>
+      <TechStackTool name="JavaScript" icon={<img src="/assets/tech-icons/JavaScript.png" alt="" />} />
+      <TechStackTool name="TypeScript" icon={<img src="/assets/tech-icons/TypeScript.png" alt="" />} />
+      <TechStackTool name="React" icon={<img src="/assets/tech-icons/react.png" alt="" />} />
+      <TechStackTool name="Next.js" icon={<img src="/assets/tech-icons/nextjs.png" alt="" className="dark:invert" />} />
+      <TechStackTool name="GSAP" icon={<GsapIcon />} />
+      <TechStackTool name="Motion" icon={<MotionIcon />} />
+      <TechStackTool name="HTML" icon={<img src="/assets/tech-icons/HTML.png" alt="" />} />
     </TechStackGroup>
   </TechStack>
 );
 
 export default function Hero() {
   return (
+    <div className="w-full overflow-hidden rounded-2xl border border-border">
     <ComponentWall
       layout="center"
       showMobileWall={false}
-      badge={{ label: "Next-gen React components", href: "/docs" }}
+      badge={{ label: "Next-gen React components", href: "#" }}
       heading="Build interactive {word}."
       headingWords={["interfaces", "components", "experiences", "animations", "dashboards"]}
       accent="interactive"
       description="A meticulous library of React components and interactive blocks, engineered for seamless performance with Tailwind CSS, TypeScript, GSAP and Motion."
       install={{ command: "npx shadcn@latest add @avara-ui/{item}" }}
-      primaryAction={{ label: "Browse components", href: "/docs" }}
-      secondaryAction={{ label: "Star on GitHub", href: "https://github.com/AlgorizeTech", icon: <GitHubIcon size={16} /> }}
+      primaryAction={{ label: "Browse components", href: "#" }}
+      secondaryAction={{ label: "Star on GitHub", href: "#", icon: <GitHubIcon size={16} /> }}
       trust={{ text: "Loved by developers shipping real products with it", avatars: AVATARS, rating: 5 }}
       items={ITEMS}
       stack={STACK}
@@ -303,6 +407,7 @@ export default function Hero() {
       draggable={true}
       highlightFocus={true}
     />
+    </div>
   );
 }
 ```
@@ -316,18 +421,33 @@ One full-width wall behind the centred copy, instead of a wall on each side.
 ```tsx
 import { ComponentWall, type ComponentWallItem } from "@/components/custom/blocks/ComponentWallBlock";
 import { TechStack, TechStackGroup, TechStackTool } from "@/components/custom/blocks/TechStackBlock";
-import { GitHubIcon, ReactIcon, NextjsIcon, TypeScriptIcon, TailwindIcon, MotionIcon, GsapIcon, LucideIcon } from "@/components/custom/blocks/Icons";
+import { GitHubIcon, MotionIcon, GsapIcon } from "@/components/custom/blocks/Icons";
 
 // slug is what the install line calls the card; it defaults to the title in kebab-case.
 const ITEMS: ComponentWallItem[] = [
-  { slug: "hero", title: "Word bounce hero", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516057/hero-1790516064495.jpg" },
-  { slug: "pricing", title: "Pricing plans", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516058/pricing-1790516064500.jpg" },
-  { slug: "bento-showcase", title: "Bento showcase", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516057/bento-showcase-1790516064489.jpg" },
-  { slug: "book-appointment", title: "Book appointment", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516057/book-appointment-1790516064490.jpg" },
-  { slug: "collage-hero", title: "Collage hero", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516057/collage-hero-1790516064493.jpg" },
-  { slug: "fashion-hero", title: "Fashion hero", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516058/fashion-hero-1790516064495.jpg" },
-  { slug: "hero-carousel", title: "Hero carousel", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516059/hero-carousel-1790516064496.jpg" },
-  { slug: "honeycomb-hero", title: "Honeycomb hero", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516059/honeycomb-hero-1790516064497.jpg" },
+  { slug: "collage-hero", title: "Collage hero", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516057/collage-hero-1790516064493.jpg" },
+  { slug: "support-hero", title: "Support hero", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516059/support-hero-1790516064502.jpg" },
+  { slug: "pricing", title: "Product showcase", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516058/pricing-1790516064500.jpg" },
+  { slug: "book-appointment", title: "Book appointment", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516057/book-appointment-1790516064490.jpg" },
+  { slug: "calendar", title: "Calendar", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516057/calendar-1790516064491.jpg" },
+  { slug: "fashion-hero", title: "Fashion hero", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516058/fashion-hero-1790516064495.jpg" },
+  { slug: "hero-carousel", title: "Hero carousel", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516059/hero-carousel-1790516064496.jpg" },
+  { slug: "honeycomb-hero", title: "Honeycomb hero", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516059/honeycomb-hero-1790516064497.jpg" },
+  { slug: "gallery", title: "Gallery", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516058/orbit-gallery-1790516064499.jpg" },
+  { slug: "newsletter", title: "Newsletter", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516058/newsletter-1790516064499.jpg" },
+  { slug: "waitlist", title: "Waitlist", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516059/waitlist-1790516064503.jpg" },
+  { slug: "footer", title: "Footer", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516057/footer-1790516064495.jpg" },
+  { slug: "bento-showcase", title: "Bento showcase", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516057/bento-showcase-1790516064489.jpg" },
+  { slug: "profile-page", title: "Profile page", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516058/profile-page-1790516064501.jpg" },
+  { slug: "data-flow", title: "Data flow", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516056/data-flow-1790516064493.jpg" },
+  { slug: "navbar", title: "Navbar", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516057/navbar-1790516064499.jpg" },
+  { slug: "login-form", title: "Login form", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516058/login-form-1790516064498.jpg" },
+  { slug: "chart", title: "Chart", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516056/chart-1790516064492.jpg" },
+  { slug: "product-details", title: "Product details", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516058/product-details-1790516064500.jpg" },
+  { slug: "reviews", title: "Reviews", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516059/reviews-1790516064502.jpg" },
+  { slug: "platform-grid", title: "Platform grid", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516057/platform-grid-1790516064500.jpg" },
+  { slug: "invoice", title: "Invoice", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516059/invoice-1790516064498.jpg" },
+  { slug: "data-grid", title: "Data grid", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516056/data-grid-1790516064494.jpg" },
   // … as many as you like; four columns of six reads well
 ];
 
@@ -346,31 +466,50 @@ const AVATARS = [
 const STACK = (
   <TechStack label="Built with" variant="compact">
     <TechStackGroup>
-      <TechStackTool name="React" icon={<ReactIcon />} />
-      <TechStackTool name="Next.js" icon={<NextjsIcon fill="currentColor" />} />
-      <TechStackTool name="TypeScript" icon={<TypeScriptIcon />} />
-      <TechStackTool name="Tailwind CSS" icon={<TailwindIcon />} />
+      <TechStackTool name="React" icon={<img src="/assets/tech-icons/react.png" alt="" />} />
+      <TechStackTool name="Next.js" icon={<img src="/assets/tech-icons/nextjs.png" alt="" className="dark:invert" />} />
+      <TechStackTool name="shadcn/ui" icon={<img src="/assets/tech-icons/shadcn.svg" alt="" className="dark:invert" />} />
+      <TechStackTool name="TypeScript" icon={<img src="/assets/tech-icons/TypeScript.png" alt="" />} />
+      <TechStackTool name="Tailwind CSS" icon={<img src="/assets/tech-icons/tailwind.png" alt="" />} />
+      <TechStackTool name="CSS" icon={<img src="/assets/tech-icons/css.png" alt="" />} />
+      <TechStackTool name="HTML" icon={<img src="/assets/tech-icons/HTML.png" alt="" />} />
+    </TechStackGroup>
+    <TechStackGroup>
+      <TechStackTool name="shadcn/ui" icon={<img src="/assets/tech-icons/shadcn.svg" alt="" className="dark:invert" />} />
+      <TechStackTool name="Tailwind CSS" icon={<img src="/assets/tech-icons/tailwind.png" alt="" />} />
       <TechStackTool name="Motion" icon={<MotionIcon />} />
       <TechStackTool name="GSAP" icon={<GsapIcon />} />
-      <TechStackTool name="Lucide" icon={<LucideIcon />} />
+      <TechStackTool name="React" icon={<img src="/assets/tech-icons/react.png" alt="" />} />
+      <TechStackTool name="TypeScript" icon={<img src="/assets/tech-icons/TypeScript.png" alt="" />} />
+      <TechStackTool name="CSS" icon={<img src="/assets/tech-icons/css.png" alt="" />} />
+    </TechStackGroup>
+    <TechStackGroup>
+      <TechStackTool name="JavaScript" icon={<img src="/assets/tech-icons/JavaScript.png" alt="" />} />
+      <TechStackTool name="TypeScript" icon={<img src="/assets/tech-icons/TypeScript.png" alt="" />} />
+      <TechStackTool name="React" icon={<img src="/assets/tech-icons/react.png" alt="" />} />
+      <TechStackTool name="Next.js" icon={<img src="/assets/tech-icons/nextjs.png" alt="" className="dark:invert" />} />
+      <TechStackTool name="GSAP" icon={<GsapIcon />} />
+      <TechStackTool name="Motion" icon={<MotionIcon />} />
+      <TechStackTool name="HTML" icon={<img src="/assets/tech-icons/HTML.png" alt="" />} />
     </TechStackGroup>
   </TechStack>
 );
 
 export default function Hero() {
   return (
+    <div className="w-full overflow-hidden rounded-2xl border border-border">
     <ComponentWall
       layout="center"
       singleBackground
       showMobileWall={false}
-      badge={{ label: "Next-gen React components", href: "/docs" }}
+      badge={{ label: "Next-gen React components", href: "#" }}
       heading="Build interactive {word}."
       headingWords={["interfaces", "components", "experiences", "animations", "dashboards"]}
       accent="interactive"
       description="A meticulous library of React components and interactive blocks, engineered for seamless performance with Tailwind CSS, TypeScript, GSAP and Motion."
       install={{ command: "npx shadcn@latest add @avara-ui/{item}" }}
-      primaryAction={{ label: "Browse components", href: "/docs" }}
-      secondaryAction={{ label: "Star on GitHub", href: "https://github.com/AlgorizeTech", icon: <GitHubIcon size={16} /> }}
+      primaryAction={{ label: "Browse components", href: "#" }}
+      secondaryAction={{ label: "Star on GitHub", href: "#", icon: <GitHubIcon size={16} /> }}
       trust={{ text: "Loved by developers shipping real products with it", avatars: AVATARS, rating: 5 }}
       items={ITEMS}
       stack={STACK}
@@ -379,6 +518,7 @@ export default function Hero() {
       draggable={true}
       highlightFocus={true}
     />
+    </div>
   );
 }
 ```
@@ -393,18 +533,33 @@ The copy on the left, one wall filling the right. With one camera, the install l
 ```tsx
 import { ComponentWall, type ComponentWallItem } from "@/components/custom/blocks/ComponentWallBlock";
 import { TechStack, TechStackGroup, TechStackTool } from "@/components/custom/blocks/TechStackBlock";
-import { GitHubIcon, ReactIcon, NextjsIcon, TypeScriptIcon, TailwindIcon, MotionIcon, GsapIcon, LucideIcon } from "@/components/custom/blocks/Icons";
+import { GitHubIcon, MotionIcon, GsapIcon } from "@/components/custom/blocks/Icons";
 
 // slug is what the install line calls the card; it defaults to the title in kebab-case.
 const ITEMS: ComponentWallItem[] = [
-  { slug: "hero", title: "Word bounce hero", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516057/hero-1790516064495.jpg" },
-  { slug: "pricing", title: "Pricing plans", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516058/pricing-1790516064500.jpg" },
-  { slug: "bento-showcase", title: "Bento showcase", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516057/bento-showcase-1790516064489.jpg" },
-  { slug: "book-appointment", title: "Book appointment", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516057/book-appointment-1790516064490.jpg" },
-  { slug: "collage-hero", title: "Collage hero", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516057/collage-hero-1790516064493.jpg" },
-  { slug: "fashion-hero", title: "Fashion hero", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516058/fashion-hero-1790516064495.jpg" },
-  { slug: "hero-carousel", title: "Hero carousel", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516059/hero-carousel-1790516064496.jpg" },
-  { slug: "honeycomb-hero", title: "Honeycomb hero", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516059/honeycomb-hero-1790516064497.jpg" },
+  { slug: "collage-hero", title: "Collage hero", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516057/collage-hero-1790516064493.jpg" },
+  { slug: "support-hero", title: "Support hero", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516059/support-hero-1790516064502.jpg" },
+  { slug: "pricing", title: "Product showcase", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516058/pricing-1790516064500.jpg" },
+  { slug: "book-appointment", title: "Book appointment", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516057/book-appointment-1790516064490.jpg" },
+  { slug: "calendar", title: "Calendar", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516057/calendar-1790516064491.jpg" },
+  { slug: "fashion-hero", title: "Fashion hero", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516058/fashion-hero-1790516064495.jpg" },
+  { slug: "hero-carousel", title: "Hero carousel", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516059/hero-carousel-1790516064496.jpg" },
+  { slug: "honeycomb-hero", title: "Honeycomb hero", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516059/honeycomb-hero-1790516064497.jpg" },
+  { slug: "gallery", title: "Gallery", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516058/orbit-gallery-1790516064499.jpg" },
+  { slug: "newsletter", title: "Newsletter", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516058/newsletter-1790516064499.jpg" },
+  { slug: "waitlist", title: "Waitlist", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516059/waitlist-1790516064503.jpg" },
+  { slug: "footer", title: "Footer", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516057/footer-1790516064495.jpg" },
+  { slug: "bento-showcase", title: "Bento showcase", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516057/bento-showcase-1790516064489.jpg" },
+  { slug: "profile-page", title: "Profile page", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516058/profile-page-1790516064501.jpg" },
+  { slug: "data-flow", title: "Data flow", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516056/data-flow-1790516064493.jpg" },
+  { slug: "navbar", title: "Navbar", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516057/navbar-1790516064499.jpg" },
+  { slug: "login-form", title: "Login form", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516058/login-form-1790516064498.jpg" },
+  { slug: "chart", title: "Chart", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516056/chart-1790516064492.jpg" },
+  { slug: "product-details", title: "Product details", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516058/product-details-1790516064500.jpg" },
+  { slug: "reviews", title: "Reviews", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516059/reviews-1790516064502.jpg" },
+  { slug: "platform-grid", title: "Platform grid", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516057/platform-grid-1790516064500.jpg" },
+  { slug: "invoice", title: "Invoice", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516059/invoice-1790516064498.jpg" },
+  { slug: "data-grid", title: "Data grid", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_720,c_limit/v1790516056/data-grid-1790516064494.jpg" },
   // … as many as you like; four columns of six reads well
 ];
 
@@ -421,31 +576,50 @@ const AVATARS = [
 // Beside the wall there is room for names from xl up, so the labelled
 // (default) TechStack variant fits here.
 const STACK = (
-  <TechStack label="Built with">
+  <TechStack label="Built with" variant="labelled">
     <TechStackGroup>
-      <TechStackTool name="React" icon={<ReactIcon />} />
-      <TechStackTool name="Next.js" icon={<NextjsIcon fill="currentColor" />} />
-      <TechStackTool name="TypeScript" icon={<TypeScriptIcon />} />
-      <TechStackTool name="Tailwind CSS" icon={<TailwindIcon />} />
+      <TechStackTool name="React" icon={<img src="/assets/tech-icons/react.png" alt="" />} />
+      <TechStackTool name="Next.js" icon={<img src="/assets/tech-icons/nextjs.png" alt="" className="dark:invert" />} />
+      <TechStackTool name="shadcn/ui" icon={<img src="/assets/tech-icons/shadcn.svg" alt="" className="dark:invert" />} />
+      <TechStackTool name="TypeScript" icon={<img src="/assets/tech-icons/TypeScript.png" alt="" />} />
+      <TechStackTool name="Tailwind CSS" icon={<img src="/assets/tech-icons/tailwind.png" alt="" />} />
+      <TechStackTool name="CSS" icon={<img src="/assets/tech-icons/css.png" alt="" />} />
+      <TechStackTool name="HTML" icon={<img src="/assets/tech-icons/HTML.png" alt="" />} />
+    </TechStackGroup>
+    <TechStackGroup>
+      <TechStackTool name="shadcn/ui" icon={<img src="/assets/tech-icons/shadcn.svg" alt="" className="dark:invert" />} />
+      <TechStackTool name="Tailwind CSS" icon={<img src="/assets/tech-icons/tailwind.png" alt="" />} />
       <TechStackTool name="Motion" icon={<MotionIcon />} />
       <TechStackTool name="GSAP" icon={<GsapIcon />} />
-      <TechStackTool name="Lucide" icon={<LucideIcon />} />
+      <TechStackTool name="React" icon={<img src="/assets/tech-icons/react.png" alt="" />} />
+      <TechStackTool name="TypeScript" icon={<img src="/assets/tech-icons/TypeScript.png" alt="" />} />
+      <TechStackTool name="CSS" icon={<img src="/assets/tech-icons/css.png" alt="" />} />
+    </TechStackGroup>
+    <TechStackGroup>
+      <TechStackTool name="JavaScript" icon={<img src="/assets/tech-icons/JavaScript.png" alt="" />} />
+      <TechStackTool name="TypeScript" icon={<img src="/assets/tech-icons/TypeScript.png" alt="" />} />
+      <TechStackTool name="React" icon={<img src="/assets/tech-icons/react.png" alt="" />} />
+      <TechStackTool name="Next.js" icon={<img src="/assets/tech-icons/nextjs.png" alt="" className="dark:invert" />} />
+      <TechStackTool name="GSAP" icon={<GsapIcon />} />
+      <TechStackTool name="Motion" icon={<MotionIcon />} />
+      <TechStackTool name="HTML" icon={<img src="/assets/tech-icons/HTML.png" alt="" />} />
     </TechStackGroup>
   </TechStack>
 );
 
 export default function Hero() {
   return (
+    <div className="w-full overflow-hidden rounded-2xl border border-border">
     <ComponentWall
       layout="split"
-      badge={{ label: "Next-gen React components", href: "/docs" }}
+      badge={{ label: "Next-gen React components", href: "#" }}
       heading="Build interactive {word}."
       headingWords={["interfaces", "components", "experiences", "animations", "dashboards"]}
       accent="interactive"
       description="A meticulous library of React components and interactive blocks, engineered for seamless performance with Tailwind CSS, TypeScript, GSAP and Motion."
       install={{ command: "npx shadcn@latest add @avara-ui/{item}" }}
-      primaryAction={{ label: "Browse components", href: "/docs" }}
-      secondaryAction={{ label: "Star on GitHub", href: "https://github.com/AlgorizeTech", icon: <GitHubIcon size={16} /> }}
+      primaryAction={{ label: "Browse components", href: "#" }}
+      secondaryAction={{ label: "Star on GitHub", href: "#", icon: <GitHubIcon size={16} /> }}
       trust={{ text: "Loved by developers shipping real products with it", avatars: AVATARS, rating: 5 }}
       items={ITEMS}
       stack={STACK}
@@ -454,6 +628,7 @@ export default function Hero() {
       draggable={false}
       highlightFocus={true}
     />
+    </div>
   );
 }
 ```

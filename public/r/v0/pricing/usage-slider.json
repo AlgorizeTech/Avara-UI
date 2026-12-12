@@ -16,7 +16,7 @@
       "path": "app/page.tsx",
       "type": "registry:page",
       "target": "app/page.tsx",
-      "content": "import { PricingSlider } from \"@/components/custom/blocks/Pricing\";\n\nexport default function UsagePricing() {\n  return (\n    <PricingSlider\n      variant=\"slider\"\n      title=\"Usage Based Pricing\"\n      subtitle=\"Scale your pricing as your traffic grows.\"\n      basePrice={29}\n      pricePerStep={10}\n      minViews=\"10k Views\"\n      maxViews=\"1M+ Views\"\n      buttonText=\"Start 14-Day Free Trial\"\n      color=\"emerald\"\n      counting={true}\n    />\n  );\n}"
+      "content": "import { PricingSlider } from \"@/components/custom/blocks/Pricing\";\n\nexport default function UsagePricing() {\n  return (\n    <div className=\"w-full h-full pl-[15px] pt-[15px] pb-[15px] pr-0 box-border\">\n      <div\n        className=\"w-full h-full transition-colors duration-300 py-4 md:py-8 rounded-l-lg\"\n        style={{\n          backgroundColor:\n            \"color-mix(in srgb, var(--pricing-accent, #6366f1) 3%, var(--background, transparent))\",\n        }}\n      >\n        <PricingSlider\n          variant=\"slider\"\n          title=\"Usage Based Pricing\"\n          subtitle=\"Scale your pricing as your traffic grows.\"\n          basePrice={29}\n          pricePerStep={10}\n          minViews=\"10k Views\"\n          maxViews=\"1M+ Views\"\n          buttonText=\"Start 14-Day Free Trial\"\n          color=\"primary\"\n          counting={true}\n        />\n      </div>\n    </div>\n  );\n}"
     },
     {
       "path": "components/custom/blocks/Pricing.tsx",

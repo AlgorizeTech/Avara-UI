@@ -15,7 +15,7 @@
       "path": "app/page.tsx",
       "type": "registry:page",
       "target": "app/page.tsx",
-      "content": "import { SelectionFrame } from \"@/components/custom/blocks/SelectionFrameBlock\";\n\nexport default function Headline() {\n  return (\n    <SelectionFrame padding={6} label=\"Headline · 28\">\n      <span className=\"text-[28px] font-semibold text-foreground\">Consistent by Default</span>\n    </SelectionFrame>\n  );\n}"
+      "content": "import { SelectionFrame } from \"@/components/custom/blocks/SelectionFrameBlock\";\n\nconst HEADLINE = \"text-[28px] font-semibold text-foreground\";\n\nexport default function Example() {\n  return (\n    <div className=\"relative z-10 flex min-h-[300px] w-full items-center justify-center px-6 pb-8\">\n      <SelectionFrame\n        padding={6}\n        color=\"var(--primary)\"\n        handles=\"square\"\n        line=\"solid\"\n        animated={false}\n        radius={0}\n        label=\"Headline · 28\"\n      >\n        <span className={HEADLINE}>Consistent by Default</span>\n      </SelectionFrame>\n    </div>\n  );\n}"
     },
     {
       "path": "components/custom/blocks/SelectionFrameBlock.tsx",

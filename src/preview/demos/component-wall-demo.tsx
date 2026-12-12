@@ -73,7 +73,7 @@ export default function ComponentWallDemo({
         secondaryAction={{ label: "Star on GitHub", href: "#", icon: <GitHubIcon size={16} /> }}
         trust={{ text: "Loved by developers shipping real products with it", avatars: WALL_AVATARS, rating: 5 }}
         items={WALL_ITEMS}
-        stack={<WallStack variant={layout === "split" ? "labelled" : "compact"} />}
+        stack={<WallStack />}
         interval={resolvedInterval}
         intervalTime={intervalTime}
         order={order}
