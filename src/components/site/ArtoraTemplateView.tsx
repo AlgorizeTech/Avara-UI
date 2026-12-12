@@ -593,17 +593,108 @@ function PriceCounter({
   return <span className="tabular-nums">${display.toLocaleString("en-US")}</span>;
 }
 
+function findArtoraScrollParent(el: HTMLElement): HTMLElement | Window {
+  let current: HTMLElement | null = el.parentElement;
+  while (current) {
+    const style = window.getComputedStyle(current);
+    if (
+      style.overflowY === "auto" ||
+      style.overflowY === "scroll" ||
+      style.overflowY === "overlay"
+    ) {
+      return current;
+    }
+    current = current.parentElement;
+  }
+  return window;
+}
+
 function ArtoraProjectCard({
   project,
   onInquire,
   className,
+  scrollOffset = 0,
 }: {
   project: ArtoraProjectItem;
   onInquire: () => void;
   className?: string;
+  scrollOffset?: number;
 }) {
+  const prefersReducedMotion = Boolean(useReducedMotion());
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const scrollProgress = useMotionValue(prefersReducedMotion ? 1 : 0);
+  const smoothProgress = useSpring(scrollProgress, {
+    stiffness: 130,
+    damping: 24,
+    mass: 0.45,
+  });
+  const y = useTransform(smoothProgress, [0, 1], [160, 0]);
+  const opacity = useTransform(smoothProgress, [0, 0.72, 1], [0, 0.9, 1]);
+  const scale = useTransform(smoothProgress, [0, 1], [0.96, 1]);
+
+  useEffect(() => {
+    if (prefersReducedMotion) {
+      scrollProgress.set(1);
+      return;
+    }
+
+    const el = wrapperRef.current;
+    if (!el) return;
+
+    const scrollParent = findArtoraScrollParent(el);
+    let rafId = 0;
+
+    const updateProgress = () => {
+      rafId = 0;
+      const rect = el.getBoundingClientRect();
+      const containerRect =
+        scrollParent instanceof Window
+          ? null
+          : scrollParent.getBoundingClientRect();
+      const containerTop = containerRect ? containerRect.top : 0;
+      const containerHeight =
+        scrollParent instanceof Window
+          ? window.innerHeight
+          : scrollParent.clientHeight;
+      const relTop = rect.top - containerTop;
+      const startY = containerHeight * (1.02 - scrollOffset);
+      const endY = containerHeight * (0.48 - scrollOffset);
+      const range = Math.max(startY - endY, 1);
+      const clamped = Math.min(1, Math.max(0, (startY - relTop) / range));
+      scrollProgress.set(clamped);
+    };
+
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateProgress);
+      }
+    };
+
+    updateProgress();
+    scrollParent.addEventListener("scroll", onScroll, { passive: true });
+    if (scrollParent !== window) {
+      window.addEventListener("scroll", onScroll, { passive: true });
+    }
+    window.addEventListener("resize", onScroll, { passive: true });
+
+    return () => {
+      scrollParent.removeEventListener("scroll", onScroll);
+      if (scrollParent !== window) {
+        window.removeEventListener("scroll", onScroll);
+      }
+      window.removeEventListener("resize", onScroll);
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+      }
+    };
+  }, [prefersReducedMotion, scrollOffset, scrollProgress]);
+
   return (
-    <article className={cn("w-full", className)}>
+    <div ref={wrapperRef} className={cn("w-full", className)}>
+      <motion.article
+        style={prefersReducedMotion ? undefined : { y, opacity, scale }}
+        className="w-full will-change-transform"
+      >
       <div className="flex items-stretch gap-2.5">
         {/* Image Frame */}
         <div
@@ -665,7 +756,8 @@ function ArtoraProjectCard({
           <ArrowUpRight className="size-2.5 @4xl:size-3" strokeWidth={1.7} />
         </button>
       </div>
-    </article>
+      </motion.article>
+    </div>
   );
 }
 
@@ -1229,23 +1321,7 @@ function ArtoraLandingPreview({
     const stageEl = storyStageRef.current;
     if (!stageEl) return;
 
-    const findScrollParent = (el: HTMLElement): HTMLElement | Window => {
-      let current: HTMLElement | null = el.parentElement;
-      while (current) {
-        const style = window.getComputedStyle(current);
-        if (
-          style.overflowY === "auto" ||
-          style.overflowY === "scroll" ||
-          style.overflowY === "overlay"
-        ) {
-          return current;
-        }
-        current = current.parentElement;
-      }
-      return window;
-    };
-
-    const scrollParent = findScrollParent(stageEl);
+    const scrollParent = findArtoraScrollParent(stageEl);
     let rafId = 0;
 
     const updateProgress = () => {
@@ -2683,11 +2759,13 @@ function ArtoraLandingPreview({
               <ArtoraProjectCard
                 project={ARTORA_WORK_LEFT[0]}
                 onInquire={() => setContactOpen(true)}
+                scrollOffset={0}
                 className="@md:w-[66%] @4xl:w-[66%]"
               />
               <ArtoraProjectCard
                 project={ARTORA_WORK_LEFT[1]}
                 onInquire={() => setContactOpen(true)}
+                scrollOffset={0.04}
                 className="@md:ml-[12%] @md:w-[54%] @3xl:ml-[14%] @3xl:w-[52%] @4xl:ml-[16%] @4xl:w-[50%]"
               />
             </div>
@@ -2697,16 +2775,19 @@ function ArtoraLandingPreview({
               <ArtoraProjectCard
                 project={ARTORA_WORK_RIGHT[0]}
                 onInquire={() => setContactOpen(true)}
+                scrollOffset={0.15}
                 className="@md:ml-4 @md:w-[66%] @4xl:ml-5 @4xl:w-[66%]"
               />
               <ArtoraProjectCard
                 project={ARTORA_WORK_RIGHT[1]}
                 onInquire={() => setContactOpen(true)}
+                scrollOffset={0.14}
                 className="@md:-ml-[15%] @md:w-[54%] @3xl:w-[52%] @4xl:-ml-[15%] @4xl:w-[50%]"
               />
               <ArtoraProjectCard
                 project={ARTORA_WORK_RIGHT[2]}
                 onInquire={() => setContactOpen(true)}
+                scrollOffset={0.14}
                 className="@md:ml-4 @md:w-[66%] @4xl:ml-5 @4xl:w-[66%]"
               />
             </div>
