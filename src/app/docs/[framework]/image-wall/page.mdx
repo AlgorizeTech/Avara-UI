@@ -49,11 +49,14 @@ ${wallItems}
 
 export default function Showcase() {
   return (
-    <div className="w-full overflow-hidden rounded-2xl border border-border bg-background">
+    <div className="w-full overflow-hidden rounded-[1.75rem] bg-background shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]">
       <ImageWall
         items={ITEMS}
-        interval={true}
+        interval={5500}
         intervalTime={5500}
+        order="serial"
+        zoom={1.35}
+        columns={4}
         highlightFocus={true}
         draggable={false}
         className="h-[38rem] sm:h-[44rem]"
@@ -71,12 +74,14 @@ ${wallItems}
 
 export default function Band() {
   return (
-    <div className="w-full overflow-hidden rounded-2xl border border-border bg-background">
+    <div className="w-full overflow-hidden rounded-[1.75rem] bg-background shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]">
       <ImageWall
         items={ITEMS}
+        interval={false}
+        intervalTime={5500}
         order="shuffle"
         zoom={0.72}
-        interval={false}
+        columns={4}
         highlightFocus={false}
         draggable={true}
         className="h-[38rem] sm:h-[44rem]"
@@ -94,12 +99,14 @@ ${wallItems}
 
 export default function Still() {
   return (
-    <div className="w-full overflow-hidden rounded-2xl border border-border bg-background">
+    <div className="w-full overflow-hidden rounded-[1.75rem] bg-background shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]">
       <ImageWall
         items={ITEMS}
-        interval={true}
+        interval={5500}
         intervalTime={5500}
+        order="serial"
         zoom={1.2}
+        columns={4}
         highlightFocus={true}
         draggable={true}
         className="h-[38rem] sm:h-[44rem]"

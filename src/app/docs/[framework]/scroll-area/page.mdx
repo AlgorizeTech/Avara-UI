@@ -37,37 +37,41 @@ const apps = [
 
 export default function ListExample() {
   return (
-    <div className="rounded-[1.75rem] bg-card p-2 ring-1 ring-[#F7F7F6] shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] dark:ring-border/60">
-      <div className="px-3 pb-2 pt-3">
-        <p className="text-sm font-medium text-foreground">Connected apps</p>
-        <p className="text-xs text-muted-foreground">{apps.filter((a) => a.on).length} of {apps.length} on</p>
-      </div>
-      <ScrollArea hoverPill className="h-[320px] rounded-[1.25rem]" contentClassName="px-1 pb-1">
-        {apps.map((app) => (
-          <div
-            key={app.name}
-            data-reveal
-            data-pill
-            className="relative z-10 flex items-center gap-3 rounded-2xl px-2 py-2"
-          >
-            <Tile src={app.logo} />
-            <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-medium text-foreground">{app.name}</p>
-              <p className="truncate text-xs text-muted-foreground">{app.note}</p>
-            </div>
-            <span
-              className={
-                app.on
-                  ? "inline-flex items-center gap-1.5 rounded-full bg-[#F7F7F6] px-2.5 py-1 text-xs text-foreground dark:bg-background/50"
-                  : "inline-flex items-center gap-1.5 rounded-full bg-[#F7F7F6] px-2.5 py-1 text-xs text-muted-foreground opacity-60 dark:bg-background/50"
-              }
-            >
-              <span className={app.on ? "size-1.5 rounded-full bg-emerald-500" : "size-1.5 rounded-full bg-muted-foreground/50"} />
-              {app.on ? "On" : "Off"}
-            </span>
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-lg p-4 sm:p-6 md:p-8">
+        <div className="rounded-[1.75rem] bg-card p-2 ring-1 ring-[#F7F7F6] shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] dark:ring-border/60">
+          <div className="px-3 pb-2 pt-3">
+            <p className="text-sm font-medium text-foreground">Connected apps</p>
+            <p className="text-xs text-muted-foreground">{apps.filter((a) => a.on).length} of {apps.length} on</p>
           </div>
-        ))}
-      </ScrollArea>
+          <ScrollArea hoverPill className="h-[320px] rounded-[1.25rem]" contentClassName="px-1 pb-1">
+            {apps.map((app) => (
+              <div
+                key={app.name}
+                data-reveal
+                data-pill
+                className="relative z-10 flex items-center gap-3 rounded-2xl px-2 py-2"
+              >
+                <Tile src={app.logo} />
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-medium text-foreground">{app.name}</p>
+                  <p className="truncate text-xs text-muted-foreground">{app.note}</p>
+                </div>
+                <span
+                  className={
+                    app.on
+                      ? "inline-flex items-center gap-1.5 rounded-full bg-[#F7F7F6] px-2.5 py-1 text-xs text-foreground dark:bg-background/50"
+                      : "inline-flex items-center gap-1.5 rounded-full bg-[#F7F7F6] px-2.5 py-1 text-xs text-muted-foreground opacity-60 dark:bg-background/50"
+                  }
+                >
+                  <span className={app.on ? "size-1.5 rounded-full bg-emerald-500" : "size-1.5 rounded-full bg-muted-foreground/50"} />
+                  {app.on ? "On" : "Off"}
+                </span>
+              </div>
+            ))}
+          </ScrollArea>
+        </div>
+      </div>
     </div>
   );
 }
@@ -115,13 +119,17 @@ export default function TabsExample() {
   useSwapBlur(panel, value);
   const current = tabs.find((t) => t.value === value)!;
   return (
-    <div className="rounded-[1.75rem] bg-card p-3 ring-1 ring-[#F7F7F6] shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] dark:ring-border/60 sm:p-4">
-      <ScrollAreaTabs tabs={tabs} value={value} onValueChange={setValue} aria-label="Integrations" />
-      <div ref={panel} className="flex items-start gap-3 px-1 pb-1 pt-5">
-        <span data-swap><Tile src={current.logo} /></span>
-        <div className="min-w-0">
-          <p data-swap className="text-sm font-medium text-foreground">{current.label}</p>
-          <p data-swap className="mt-1 text-xs leading-relaxed text-muted-foreground sm:text-sm">{about[value]}</p>
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-lg p-4 sm:p-6 md:p-8">
+        <div className="rounded-[1.75rem] bg-card p-3 ring-1 ring-[#F7F7F6] shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] dark:ring-border/60 sm:p-4">
+          <ScrollAreaTabs tabs={tabs} value={value} onValueChange={setValue} aria-label="Integrations" />
+          <div ref={panel} className="flex items-start gap-3 px-1 pb-1 pt-5">
+            <span data-swap><Tile src={current.logo} /></span>
+            <div className="min-w-0">
+              <p data-swap className="text-sm font-medium text-foreground">{current.label}</p>
+              <p data-swap className="mt-1 text-xs leading-relaxed text-muted-foreground sm:text-sm">{about[value]}</p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -152,30 +160,34 @@ const releases = [
 
 export default function SnapExample() {
   return (
-    <div className="rounded-[1.75rem] bg-card p-2 ring-1 ring-[#F7F7F6] shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] dark:ring-border/60">
-      <p className="px-3 pb-2 pt-3 text-sm font-medium text-foreground">Latest releases</p>
-      <ScrollArea
-        orientation="horizontal"
-        snap
-        className="rounded-[1.25rem]"
-        contentClassName="flex gap-2 px-1 pb-5"
-        variant="well"
-      >
-      {releases.map((r) => (
-        <article
-          key={r.name}
-          data-reveal
-          className="w-[12rem] shrink-0 snap-start rounded-[1.25rem] bg-[#F7F7F6] p-4 dark:bg-background/50 sm:w-[14rem]"
-        >
-          <Tile src={r.logo} />
-          <p className="mt-4 text-sm font-medium text-foreground">{r.name}</p>
-          <p className="text-xs text-muted-foreground">{r.note}</p>
-          <span className="mt-4 inline-flex rounded-full bg-card px-2.5 py-1 text-xs text-foreground">
-            {r.version}
-          </span>
-        </article>
-      ))}
-      </ScrollArea>
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-lg p-4 sm:p-6 md:p-8">
+        <div className="rounded-[1.75rem] bg-card p-2 ring-1 ring-[#F7F7F6] shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] dark:ring-border/60">
+          <p className="px-3 pb-2 pt-3 text-sm font-medium text-foreground">Latest releases</p>
+          <ScrollArea
+            orientation="horizontal"
+            snap
+            className="rounded-[1.25rem]"
+            contentClassName="flex gap-2 px-1 pb-5"
+            variant="well"
+          >
+          {releases.map((r) => (
+            <article
+              key={r.name}
+              data-reveal
+              className="w-[12rem] shrink-0 snap-start rounded-[1.25rem] bg-[#F7F7F6] p-4 dark:bg-background/50 sm:w-[14rem]"
+            >
+              <Tile src={r.logo} />
+              <p className="mt-4 text-sm font-medium text-foreground">{r.name}</p>
+              <p className="text-xs text-muted-foreground">{r.note}</p>
+              <span className="mt-4 inline-flex rounded-full bg-card px-2.5 py-1 text-xs text-foreground">
+                {r.version}
+              </span>
+            </article>
+          ))}
+          </ScrollArea>
+        </div>
+      </div>
     </div>
   );
 }

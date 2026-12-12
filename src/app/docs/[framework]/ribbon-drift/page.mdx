@@ -37,27 +37,29 @@ const AVATARS = [
 
 export default function RibbonDriftCardExample() {
   return (
-    <div className="w-full max-w-4xl mx-auto">
-      <RibbonDriftBlock
-        color="primary"
-        image="https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1793701432/register-hero-1793701431524.png"
-        ribbonsTop={[
-          "Interviews run day and night",
-          "Every applicant, the same questions",
-          "Recordings ready for your review",
-        ]}
-        ribbonsBottom={[
-          "Qualified candidates, interviewed in minutes",
-          "Your first round, handled",
-          "You make every hiring decision",
-        ]}
-        promo={{
-          title: "Interviews run day and night",
-          body: "See who qualified while you were away",
-          href: "#",
-          avatars: AVATARS,
-        }}
-      />
+    <div className="w-full min-h-[580px] p-2 sm:p-6 flex items-center justify-center">
+      <div className="w-full max-w-4xl">
+        <RibbonDriftBlock
+          color="primary"
+          image="https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1793701432/register-hero-1793701431524.png"
+          ribbonsTop={[
+            "Interviews run day and night",
+            "Every applicant, the same questions",
+            "Recordings ready for your review",
+          ]}
+          ribbonsBottom={[
+            "Qualified candidates, interviewed in minutes",
+            "Your first round, handled",
+            "You make every hiring decision",
+          ]}
+          promo={{
+            title: "Interviews run day and night",
+            body: "See who qualified while you were away",
+            href: "#",
+            avatars: AVATARS,
+          }}
+        />
+      </div>
     </div>
   );
 }`;
@@ -66,15 +68,18 @@ export const usageCrossLogos = `import { RibbonLogos } from "@/components/custom
 
 export default function CrossRibbonLogosExample() {
   return (
-    <div className="w-full max-w-4xl mx-auto rounded-3xl overflow-hidden">
-      <RibbonLogos
-        title="Trusted by leading brands worldwide"
-        color="primary"
-        speed={48}
-        pauseOnHover={true}
-        // Optional custom background color override:
-        // bgColor="#F8C83C"
-      />
+    <div className="w-full min-h-[460px] p-2 sm:p-6 flex items-center justify-center">
+      <div className="w-full max-w-4xl">
+        <RibbonLogos
+          title="Trusted by leading brands worldwide"
+          color="primary"
+          speed={48}
+          pauseOnHover={true}
+          className="w-full rounded-2xl sm:rounded-3xl"
+          // Optional custom background color override:
+          // bgColor="#F8C83C"
+        />
+      </div>
     </div>
   );
 }`;

@@ -11,74 +11,126 @@ import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 An animated Button component with a spinning conic-gradient border, click ripple physics, 3D press, loading states, and theme-synced variants.
 
 export const usageDefault = `import Button from "@/components/custom/blocks/Button";
-import { ArrowRightIcon, SettingsIcon } from "@/components/custom/ui/animated-icons";
+import { ArrowRightIcon, BellIcon, DownloadIcon } from "@/components/custom/ui/animated-icons";
 
 export default function GlowingBorderButtonDemo() {
   return (
-    <div className="flex flex-wrap items-center justify-center gap-4">
-      {/* 1. Continuous 4-Edge Conic Spinning Border Line */}
-      <Button variant="outline" iconRight={<ArrowRightIcon />}>
-        Spinning Border
-      </Button>
+    <div className="mx-auto w-full max-w-3xl">
+      <div className="flex flex-wrap items-center justify-center gap-8 py-4">
+        {/* 1. Single Conic Spinning Border */}
+        <Button variant="outline" iconRight={<ArrowRightIcon />}>
+          Spinning Border
+        </Button>
 
-      {/* 2. Continuous Radar Ping Waves */}
-      <Button variant="radar-ping" iconLeft={<SettingsIcon />}>
-        Radar Ping
-      </Button>
+        {/* 2. Smooth Aura Beacon Pulse */}
+        <Button variant="beacon-radar-pulse" iconRight={<DownloadIcon />}>
+          Beacon Pulse
+        </Button>
 
-      {/* 3. Continuous Cosmic Orbit Light Ring */}
-      <Button variant="cosmic-orbit" iconLeft={<SettingsIcon />}>
-        Cosmic Orbit
-      </Button>
+        {/* 3. Glossy Shine Sweep */}
+        <Button variant="shine-sweep" iconLeft={<BellIcon />}>
+          Shine Sweep
+        </Button>
+      </div>
     </div>
   );
-};`;
+}`;
 
 export const usageSlideIcon = `import Button from "@/components/custom/blocks/Button";
-import { ArrowRightIcon, DownloadIcon, MailIcon } from "@/components/custom/ui/animated-icons";
+import {
+  ArrowRightIcon,
+  CheckIcon,
+  DownloadIcon,
+  MailIcon,
+  PlusIcon,
+  SettingsIcon,
+  Share2Icon,
+  StarIcon,
+} from "@/components/custom/ui/animated-icons";
 
 export default function MotionButtonDemo() {
   return (
-    <div className="flex flex-wrap items-center justify-center gap-4">
-      {/* 1. Icon Left Radial Expanding Background Fill */}
-      <Button variant="expand-icon" iconLeft={<ArrowRightIcon animated={false} />}>
-        Send Message
-      </Button>
+    <div className="mx-auto w-full max-w-4xl">
+      <div className="flex flex-col gap-8">
+        <section className="w-full">
+          <p className="mb-3 text-xs text-muted-foreground">Icon motion</p>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <Button variant="expand-icon" iconLeft={<ArrowRightIcon animated={false} />}>
+              Radial Expand
+            </Button>
+            <Button variant="slide-icon" iconRight={<ArrowRightIcon animated={false} />}>
+              Sliding Icon
+            </Button>
+            <Button variant="slide-icon-loop" iconRight={<ArrowRightIcon animated={false} />}>
+              Looping Icon
+            </Button>
+            <Button variant="icon-rotate" iconLeft={<SettingsIcon animated={false} />}>
+              Icon Rotate
+            </Button>
+            <Button variant="icon-bounce" iconRight={<ArrowRightIcon animated={false} />}>
+              Icon Bounce
+            </Button>
+            <Button variant="icon-spin" iconLeft={<SettingsIcon animated={false} />}>
+              Icon Spin
+            </Button>
+          </div>
+        </section>
 
-      {/* 2. Interactive Sliding Rounded Icon Physics */}
-      <Button variant="slide-icon" iconRight={<ArrowRightIcon animated={false} />}>
-        Explore Features
-      </Button>
+        <section className="w-full">
+          <p className="mb-3 text-xs text-muted-foreground">Press and depth</p>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <Button variant="3d" iconRight={<ArrowRightIcon />}>
+              3D Press
+            </Button>
+            <Button variant="scale-up" iconRight={<StarIcon />}>
+              Scale Pop
+            </Button>
+            <Button variant="border-expand" iconRight={<CheckIcon />}>
+              Border Expand
+            </Button>
+          </div>
+        </section>
 
-      {/* 3. Looping Rounded Icon (arrow cycles through the circle on its own) */}
-      <Button variant="slide-icon-loop" iconRight={<ArrowRightIcon animated={false} />}>
-        Keep Reading
-      </Button>
+        <section className="w-full">
+          <p className="mb-3 text-xs text-muted-foreground">Background fills</p>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <Button variant="slide-bg" iconRight={<DownloadIcon />}>
+              Background Wipe
+            </Button>
+            <Button variant="slide-bg-top" iconLeft={<MailIcon />}>
+              Slide Top
+            </Button>
+            <Button variant="slide-bg-bottom" iconRight={<ArrowRightIcon />}>
+              Slide Bottom
+            </Button>
+            <Button variant="slide-bg-right" iconLeft={<SettingsIcon />}>
+              Slide Right
+            </Button>
+            <Button variant="skew-slide" iconLeft={<PlusIcon />}>
+              Skew Slide
+            </Button>
+            <Button variant="curtain-reveal" iconRight={<Share2Icon />}>
+              Curtain Reveal
+            </Button>
+            <Button variant="liquid-fill" iconLeft={<MailIcon />}>
+              Liquid Fill
+            </Button>
+          </div>
+        </section>
 
-      {/* 4. Raised 3D face over a darker edge - sinks on hover, presses on click */}
-      <Button variant="3d" iconRight={<ArrowRightIcon />}>
-        Get Started
-      </Button>
-
-      {/* 5. Horizontal Left to Right Background Wipe */}
-      <Button variant="slide-bg" iconRight={<DownloadIcon />}>
-        Download Assets
-      </Button>
-
-      {/* 6. Spring Bounce Roll (Hero cubic-bezier spring bounce) */}
-      <Button variant="slide-text-bounce">
-        Spring Bounce
-      </Button>
-
-      {/* 7. Upward Text Roll */}
-      <Button variant="slide-text" iconRight={<ArrowRightIcon animated={false} />}>
-        Upward Roll
-      </Button>
-
-      {/* 8. Downward Text Roll */}
-      <Button variant="slide-text-down" iconLeft={<MailIcon animated={false} />}>
-        Downward Roll
-      </Button>
+        <section className="w-full">
+          <p className="mb-3 text-xs text-muted-foreground">Text roll</p>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <Button variant="slide-text-bounce">Spring Bounce</Button>
+            <Button variant="slide-text" iconRight={<ArrowRightIcon animated={false} />}>
+              Upward Roll
+            </Button>
+            <Button variant="slide-text-down" iconLeft={<MailIcon animated={false} />}>
+              Downward Roll
+            </Button>
+          </div>
+        </section>
+      </div>
     </div>
   );
 }`;
@@ -97,15 +149,33 @@ import {
 
 export default function IconOnlyButtonDemo() {
   return (
-    <div className="flex flex-wrap items-center justify-center gap-4">
-      <Button variant="auth-social" aria-label="Search" iconLeft={<SearchIcon />} />
-      <Button variant="auth-social" aria-label="Notifications" iconLeft={<BellIcon />} />
-      <Button variant="auth-social" aria-label="Mail" iconLeft={<MailIcon />} />
-      <Button variant="auth-social" aria-label="Call" iconLeft={<PhoneIcon />} />
-      <Button variant="auth-social" aria-label="Settings" iconLeft={<SettingsIcon />} />
-      <Button variant="auth-social" aria-label="Add" iconLeft={<PlusIcon />} />
-      <Button variant="auth-social" aria-label="Remove" iconLeft={<MinusIcon />} />
-      <Button variant="auth-social" aria-label="Close" iconLeft={<XIcon />} />
+    <div className="mx-auto w-full max-w-xl">
+      <div className="flex flex-wrap items-center justify-center gap-4">
+        <div className="inline-flex">
+          <Button variant="auth-social" aria-label="Search" iconLeft={<SearchIcon />} />
+        </div>
+        <div className="inline-flex">
+          <Button variant="auth-social" aria-label="Notifications" iconLeft={<BellIcon />} />
+        </div>
+        <div className="inline-flex">
+          <Button variant="auth-social" aria-label="Mail" iconLeft={<MailIcon />} />
+        </div>
+        <div className="inline-flex">
+          <Button variant="auth-social" aria-label="Call" iconLeft={<PhoneIcon />} />
+        </div>
+        <div className="inline-flex">
+          <Button variant="auth-social" aria-label="Settings" iconLeft={<SettingsIcon />} />
+        </div>
+        <div className="inline-flex">
+          <Button variant="auth-social" aria-label="Add" iconLeft={<PlusIcon />} />
+        </div>
+        <div className="inline-flex">
+          <Button variant="auth-social" aria-label="Remove" iconLeft={<MinusIcon />} />
+        </div>
+        <div className="inline-flex">
+          <Button variant="auth-social" aria-label="Close" iconLeft={<XIcon />} />
+        </div>
+      </div>
     </div>
   );
 }`;
@@ -125,34 +195,54 @@ import {
 
 export default function SocialButtonDemo() {
   return (
-    <div className="flex flex-wrap items-center justify-center gap-4 max-w-2xl mx-auto">
-      <Button variant="auth-social" iconLeft={<MailIcon />}>
-        Login with Email
-      </Button>
-      <Button variant="auth-social" iconLeft={<GoogleIcon />}>
-        Continue with Google
-      </Button>
-      <Button variant="auth-social" iconLeft={<GitHubIcon />}>
-        Continue with GitHub
-      </Button>
-      <Button variant="auth-social" iconLeft={<FacebookIcon />}>
-        Login with Facebook
-      </Button>
-      <Button variant="auth-social" iconLeft={<XIcon2 />}>
-        Login with X
-      </Button>
-      <Button variant="auth-social" iconLeft={<AppleIcon />}>
-        Login with Apple
-      </Button>
-      <Button variant="auth-social" iconLeft={<MicrosoftIcon />}>
-        Login with Microsoft
-      </Button>
-      <Button variant="auth-social" iconLeft={<SlackIcon />}>
-        Login with Slack
-      </Button>
-      <Button variant="auth-social" iconLeft={<LinkedInIcon />}>
-        Login with LinkedIn
-      </Button>
+    <div className="mx-auto w-full max-w-3xl">
+      <div className="flex flex-wrap items-center justify-center gap-3">
+        <div className="inline-flex w-full sm:w-auto">
+          <Button variant="auth-social" className="w-full justify-center sm:w-auto" iconLeft={<MailIcon />}>
+            Login with Email
+          </Button>
+        </div>
+        <div className="inline-flex w-full sm:w-auto">
+          <Button variant="auth-social" className="w-full justify-center sm:w-auto" iconLeft={<GoogleIcon />}>
+            Continue with Google
+          </Button>
+        </div>
+        <div className="inline-flex w-full sm:w-auto">
+          <Button variant="auth-social" className="w-full justify-center sm:w-auto" iconLeft={<GitHubIcon />}>
+            Continue with GitHub
+          </Button>
+        </div>
+        <div className="inline-flex w-full sm:w-auto">
+          <Button variant="auth-social" className="w-full justify-center sm:w-auto" iconLeft={<FacebookIcon />}>
+            Login with Facebook
+          </Button>
+        </div>
+        <div className="inline-flex w-full sm:w-auto">
+          <Button variant="auth-social" className="w-full justify-center sm:w-auto" iconLeft={<XIcon2 />}>
+            Login with X
+          </Button>
+        </div>
+        <div className="inline-flex w-full sm:w-auto">
+          <Button variant="auth-social" className="w-full justify-center sm:w-auto" iconLeft={<AppleIcon />}>
+            Login with Apple
+          </Button>
+        </div>
+        <div className="inline-flex w-full sm:w-auto">
+          <Button variant="auth-social" className="w-full justify-center sm:w-auto" iconLeft={<MicrosoftIcon />}>
+            Login with Microsoft
+          </Button>
+        </div>
+        <div className="inline-flex w-full sm:w-auto">
+          <Button variant="auth-social" className="w-full justify-center sm:w-auto" iconLeft={<SlackIcon />}>
+            Login with Slack
+          </Button>
+        </div>
+        <div className="inline-flex w-full sm:w-auto">
+          <Button variant="auth-social" className="w-full justify-center sm:w-auto" iconLeft={<LinkedInIcon />}>
+            Login with LinkedIn
+          </Button>
+        </div>
+      </div>
     </div>
   );
 }`;
@@ -171,7 +261,8 @@ export default function ControlButtonsDemo() {
   const [effectMode, setEffectMode] = useState<ShardsEffectMode>("once");
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+    <div className="mx-auto w-full max-w-6xl">
+    <div className="grid grid-cols-1 gap-3.5 pb-80 font-sans sm:grid-cols-2 lg:grid-cols-5 xl:gap-4">
       {/* 0. Effect mode picker: one-time plays or continuous loops */}
       <Button
         variant="shards-control"
@@ -227,6 +318,7 @@ export default function ControlButtonsDemo() {
         effectMode={effectMode}
       />
     </div>
+    </div>
   );
 }`;
 
@@ -235,37 +327,57 @@ import { AppleIcon, GitHubIcon, GoogleIcon } from "@/components/custom/blocks/Ic
 
 export default function AuthAndGlassButtonsDemo() {
   return (
-    <div className="flex flex-wrap items-center justify-center gap-4">
-      <Button variant="auth-social" iconLeft={<GitHubIcon />}>
-        Auth Social
-      </Button>
-      <Button variant="glass-social" iconLeft={<GoogleIcon />}>
-        Glass Social
-      </Button>
-      <Button variant="liquid-glass-primary" showArrow>
-        Liquid Glass Primary
-      </Button>
-      <Button variant="liquid-glass-social" iconLeft={<GoogleIcon />}>
-        Liquid Glass Social
-      </Button>
-      <Button variant="scenic-primary" showArrow>
-        Scenic Primary
-      </Button>
-      <Button variant="scenic-secondary">
-        Scenic Secondary
-      </Button>
-      <Button variant="scenic-option" iconLeft={<AppleIcon />}>
-        Scenic Option
-      </Button>
-      <Button variant="ribbon-primary" showArrow>
-        Ribbon Primary
-      </Button>
-      <Button variant="ribbon-social" iconLeft={<GoogleIcon />}>
-        Ribbon Social
-      </Button>
+    <div className="mx-auto w-full max-w-4xl">
+      <div className="flex flex-wrap items-center justify-center gap-4">
+        <div className="inline-flex">
+          <Button variant="auth-social" iconLeft={<GitHubIcon />}>
+            Auth Social
+          </Button>
+        </div>
+        <div className="inline-flex">
+          <Button variant="glass-social" iconLeft={<GoogleIcon />}>
+            Glass Social
+          </Button>
+        </div>
+        <div className="inline-flex">
+          <Button variant="liquid-glass-primary" showArrow>
+            Liquid Glass Primary
+          </Button>
+        </div>
+        <div className="inline-flex">
+          <Button variant="liquid-glass-social" iconLeft={<GoogleIcon />}>
+            Liquid Glass Social
+          </Button>
+        </div>
+        <div className="inline-flex">
+          <Button variant="scenic-primary" showArrow>
+            Scenic Primary
+          </Button>
+        </div>
+        <div className="inline-flex">
+          <Button variant="scenic-secondary">
+            Scenic Secondary
+          </Button>
+        </div>
+        <div className="inline-flex">
+          <Button variant="scenic-option" iconLeft={<AppleIcon />}>
+            Scenic Option
+          </Button>
+        </div>
+        <div className="inline-flex">
+          <Button variant="ribbon-primary" showArrow>
+            Ribbon Primary
+          </Button>
+        </div>
+        <div className="inline-flex">
+          <Button variant="ribbon-social" iconLeft={<GoogleIcon />}>
+            Ribbon Social
+          </Button>
+        </div>
+      </div>
     </div>
   );
-};`;
+}`;
 
 <ExampleShowcase
   minHeight={260}

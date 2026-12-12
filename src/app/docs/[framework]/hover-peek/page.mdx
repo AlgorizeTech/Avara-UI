@@ -68,11 +68,14 @@ const STATEMENT =
 
 export default function HoverPeekExample() {
   return (
-    <HoverPeek
-      badge="(Our Philosophy)"
-      statement={STATEMENT}
-      highlights={HIGHLIGHTS}
-    />
+    <div className="w-full h-[680px] sm:h-[700px] flex flex-col justify-center items-center rounded-2xl border border-border overflow-hidden bg-background">
+      <HoverPeek
+        badge="(Our Philosophy)"
+        statement={STATEMENT}
+        highlights={HIGHLIGHTS}
+        className="w-full h-full min-h-0 py-12 sm:py-16"
+      />
+    </div>
   );
 }`;
 

@@ -71,14 +71,18 @@ const PROCESS_STEPS: ArcProcessStep[] = [
 
 export default function ArcProcessDemo() {
   return (
-    <ArcProcess
-      variant="arc-dock"
-      badgeText="ENGINEERING LIFECYCLE"
-      title="A streamlined workflow built for"
-      highlightWord="workflow"
-      subtitle="teams shipping high-standard products"
-      steps={PROCESS_STEPS}
-    />
+    <div className="w-full h-auto min-h-[480px] sm:min-h-[600px] lg:min-h-[720px] relative overflow-hidden flex flex-col items-center justify-start bg-white dark:bg-zinc-950 rounded-2xl border border-border/60 p-0 m-0">
+      <ArcProcess
+        variant="arc-dock"
+        highlightShape="ribbon"
+        badgeText="ENGINEERING LIFECYCLE"
+        title="A streamlined workflow built for"
+        highlightWord="workflow"
+        subtitle="teams shipping high-standard products"
+        steps={PROCESS_STEPS}
+        className="w-full"
+      />
+    </div>
   );
 }`;
 

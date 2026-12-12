@@ -45,11 +45,14 @@ const IMAGES = [
 
 export default function OrbitGalleryExample() {
   return (
-    <Gallery
-      variant="orbit-gallery"
-      images={IMAGES}
-      duration={36}
-    />
+    <div className="w-full my-4 sm:my-6 overflow-hidden rounded-2xl">
+      <Gallery
+        variant="orbit-gallery"
+        images={IMAGES}
+        duration={36}
+        className="w-full py-12 sm:py-16 lg:py-20"
+      />
+    </div>
   );
 }
 `;
@@ -133,13 +136,16 @@ const REEL_ITEMS = [
 
 export default function CircularReelExample() {
   return (
-    <Gallery
-      variant="circular-reel"
-      reelItems={REEL_ITEMS}
-      idleRotationSpeed={5}
-      scrollSensitivity={0.06}
-      ringThickness={37}
-    />
+    <div className="w-full -my-2 overflow-hidden rounded-2xl">
+      <Gallery
+        variant="circular-reel"
+        reelItems={REEL_ITEMS}
+        idleRotationSpeed={5}
+        scrollSensitivity={0.06}
+        ringThickness={37}
+        className="w-full"
+      />
+    </div>
   );
 }
 `;
@@ -198,15 +204,18 @@ const PILL_ITEMS = [
 
 export default function ThreeDPillCarouselExample() {
   return (
-    <Gallery
-      variant="pill-carousel"
-      pillItems={PILL_ITEMS}
-      autoSlide={true}
-      cardBorderRadius={200}
-      activeBorderWidth={6}
-      transitionDuration={0.6}
-      autoPlayInterval={3000}
-    />
+    <div className="w-full -my-2 overflow-hidden rounded-2xl">
+      <Gallery
+        variant="pill-carousel"
+        pillItems={PILL_ITEMS}
+        autoSlide={true}
+        cardBorderRadius={200}
+        activeBorderWidth={6}
+        transitionDuration={0.6}
+        autoPlayInterval={3000}
+        className="w-full"
+      />
+    </div>
   );
 }
 `;
@@ -280,14 +289,17 @@ const ARC_ITEMS = [
 
 export default function ArcCarouselGalleryExample() {
   return (
-    <Gallery
-      variant="arc-carousel"
-      arcItems={ARC_ITEMS}
-      curve={-200}
-      cardSize={220}
-      autoScrollSpeed={0.22}
-      autoSlide={true}
-    />
+    <div className="w-full -my-2 overflow-hidden rounded-2xl">
+      <Gallery
+        variant="arc-carousel"
+        arcItems={ARC_ITEMS}
+        curve={-200}
+        cardSize={220}
+        autoScrollSpeed={0.22}
+        autoSlide={true}
+        className="w-full"
+      />
+    </div>
   );
 }
 `;
@@ -406,16 +418,19 @@ const SPHERE_ITEMS: VideoSphereItem[] = [
 
 export default function VideoSphereGalleryExample() {
   return (
-    <Gallery
-      variant="video-sphere"
-      sphereItems={SPHERE_ITEMS}
-      radius={280}
-      itemCount={35}
-      autoRotateSpeed={0.0015}
-      itemWidth={110}
-      itemHeight={150}
-      blurStrength={12}
-    />
+    <div className="w-full -my-2 overflow-hidden rounded-2xl">
+      <Gallery
+        variant="video-sphere"
+        sphereItems={SPHERE_ITEMS}
+        radius={280}
+        itemCount={35}
+        autoRotateSpeed={0.0015}
+        itemWidth={110}
+        itemHeight={150}
+        blurStrength={12}
+        className="w-full"
+      />
+    </div>
   );
 }
 `;

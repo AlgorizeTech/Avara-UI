@@ -17,10 +17,10 @@ import { toast } from "@/components/custom/blocks/sonner-store";
 `;
 
 export const PRIMARY =
-  "inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-full bg-primary px-4 text-[13px] font-medium text-primary-foreground transition-[background-color,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-primary/90 active:scale-[0.98] sm:px-5 sm:text-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+  "inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-full bg-primary px-4 text-[13px] font-medium text-primary-foreground sm:px-5 sm:text-sm transition-[background-color,transform] duration-500 hover:bg-primary/90 active:scale-[0.98] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ease-[cubic-bezier(0.22,1,0.36,1)]";
 
 export const WELL =
-  "inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#F7F7F6] px-4 text-[13px] font-medium text-foreground transition-[background-color,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#EFEFED] active:scale-[0.98] dark:bg-background/50 dark:hover:bg-background/70 sm:px-5 sm:text-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+  "inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#F7F7F6] px-4 text-[13px] font-medium text-foreground sm:px-5 sm:text-sm transition-[background-color,transform] duration-500 hover:bg-[#EFEFED] active:scale-[0.98] dark:bg-background/50 dark:hover:bg-background/70 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ease-[cubic-bezier(0.22,1,0.36,1)]";
 
 export const AVATAR =
   "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_120,h_120,c_fill/v1790145139/pexels-photo-1036623-1790145143487.jpg";
@@ -83,7 +83,7 @@ function PillPicker<T extends string>({
           tabIndex={value === option.value ? 0 : -1}
           onClick={() => onChange(option.value)}
           className={
-            "relative z-10 h-10 cursor-pointer rounded-2xl px-2 text-xs font-medium transition-colors duration-500 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none sm:text-sm " +
+            "relative z-10 h-10 cursor-pointer rounded-2xl px-2 text-xs font-medium transition-colors duration-500 sm:text-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none " +
             (value === option.value ? "text-foreground" : "text-muted-foreground hover:text-foreground")
           }
         >
@@ -129,14 +129,16 @@ export default function Notifications() {
   }, []);
 
   return (
-    <>
-      {/* Mount <Toaster /> once, at the root of your app. */}
-      <Toaster expand />
+    <div className="relative flex min-h-[380px] w-full flex-col items-center gap-3 justify-start pt-2 sm:pt-4">
+        {/* Mount <Toaster /> once, at the root of your app. */}
+        <Toaster contained expand />
 
-      <button className={PRIMARY} onClick={() => notifications[next.current++ % notifications.length]()}>
-        New notification
-      </button>
-    </>
+        <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-2 sm:gap-3">
+          <button type="button" className={PRIMARY} onClick={() => notifications[next.current++ % notifications.length]()}>
+            New notification
+          </button>
+        </div>
+    </div>
   );
 }`;
 
@@ -161,32 +163,32 @@ export default function ToastTypes() {
   }, []);
 
   return (
-    <>
-      <Toaster expand />
+    <div className="relative flex min-h-[380px] w-full flex-col items-center gap-3 justify-start pt-2 sm:pt-4">
+        <Toaster contained expand />
 
-      <div className="flex flex-wrap items-center justify-center gap-2">
-        <button className={WELL} onClick={() => toast.success("Changes saved", { description: "Your profile is up to date." })}>
-          <Dot className="bg-emerald-500" />
-          Success
-        </button>
-        <button className={WELL} onClick={() => toast.error("Payment failed", { description: "Your card was declined. Try another payment method." })}>
-          <Dot className="bg-red-500" />
-          Error
-        </button>
-        <button className={WELL} onClick={() => toast.warning("Storage almost full", { description: "You have used 92% of your 10 GB plan." })}>
-          <Dot className="bg-amber-500" />
-          Warning
-        </button>
-        <button className={WELL} onClick={() => toast.info("Scheduled maintenance", { description: "Sunday 02:00 UTC, about 15 minutes." })}>
-          <Dot className="bg-blue-500" />
-          Info
-        </button>
-        <button className={WELL} onClick={() => toast.loading("Syncing workspace…", { duration: 3000 })}>
-          <Dot className="bg-muted-foreground" />
-          Loading
-        </button>
-      </div>
-    </>
+        <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-2 sm:gap-3">
+          <button type="button" className={WELL} onClick={() => toast.success("Changes saved", { description: "Your profile is up to date." })}>
+            <Dot className="bg-emerald-500" />
+            Success
+          </button>
+          <button type="button" className={WELL} onClick={() => toast.error("Payment failed", { description: "Your card was declined. Try another payment method." })}>
+            <Dot className="bg-red-500" />
+            Error
+          </button>
+          <button type="button" className={WELL} onClick={() => toast.warning("Storage almost full", { description: "You have used 92% of your 10 GB plan." })}>
+            <Dot className="bg-amber-500" />
+            Warning
+          </button>
+          <button type="button" className={WELL} onClick={() => toast.info("Scheduled maintenance", { description: "Sunday 02:00 UTC, about 15 minutes." })}>
+            <Dot className="bg-blue-500" />
+            Info
+          </button>
+          <button type="button" className={WELL} onClick={() => toast.loading("Syncing workspace…", { duration: 3000 })}>
+            <Dot className="bg-muted-foreground" />
+            Loading
+          </button>
+        </div>
+    </div>
   );
 }`;
 
@@ -209,35 +211,37 @@ export default function UndoToasts() {
   }, []);
 
   return (
-    <>
-      <Toaster expand />
+    <div className="relative flex min-h-[380px] w-full flex-col items-center gap-3 justify-start pt-2 sm:pt-4">
+        <Toaster contained expand />
 
-      <div className="flex flex-wrap items-center justify-center gap-2">
-        <button
-          className={PRIMARY}
-          onClick={() =>
-            toast("Conversation archived", {
-              description: "Moved out of your inbox.",
-              action: { label: "Undo", onClick: () => toast.success("Restored to your inbox") },
-              cancel: { label: "Dismiss" },
-            })
-          }
-        >
-          Archive conversation
-        </button>
-        <button
-          className={WELL}
-          onClick={() =>
-            toast.error("report-q3.pdf moved to trash", {
-              description: "Deleted for good in 30 days.",
-              action: { label: "Undo", onClick: () => toast.success("report-q3.pdf restored") },
-            })
-          }
-        >
-          Delete file
-        </button>
-      </div>
-    </>
+        <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-2 sm:gap-3">
+          <button
+            type="button"
+            className={PRIMARY}
+            onClick={() =>
+              toast("Conversation archived", {
+                description: "Moved out of your inbox.",
+                action: { label: "Undo", onClick: () => toast.success("Restored to your inbox") },
+                cancel: { label: "Dismiss" },
+              })
+            }
+          >
+            Archive conversation
+          </button>
+          <button
+            type="button"
+            className={WELL}
+            onClick={() =>
+              toast.error("report-q3.pdf moved to trash", {
+                description: "Deleted for good in 30 days.",
+                action: { label: "Undo", onClick: () => toast.success("report-q3.pdf restored") },
+              })
+            }
+          >
+            Delete file
+          </button>
+        </div>
+    </div>
   );
 }`;
 
@@ -258,38 +262,40 @@ export default function ExportReport() {
   }, []);
 
   return (
-    <>
-      <Toaster expand />
+    <div className="relative flex min-h-[380px] w-full flex-col items-center gap-3 justify-start pt-2 sm:pt-4">
+        <Toaster contained expand />
 
-      <div className="flex flex-wrap items-center justify-center gap-2">
-        <button
-          className={PRIMARY}
-          onClick={() =>
-            toast.promise(new Promise<number>((resolve) => setTimeout(() => resolve(1284), 2200)), {
-              loading: "Exporting report…",
-              success: (rows) => "Exported " + rows.toLocaleString() + " rows",
-              error: "Export failed",
-            })
-          }
-        >
-          Export report
-        </button>
-        <button
-          className={WELL}
-          onClick={() =>
-            toast
-              .promise(new Promise<void>((_, reject) => setTimeout(() => reject(new Error("offline")), 1800)), {
-                loading: "Publishing changes…",
-                success: "Published",
-                error: "Could not publish. Check your connection.",
+        <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-2 sm:gap-3">
+          <button
+            type="button"
+            className={PRIMARY}
+            onClick={() =>
+              toast.promise(new Promise<number>((resolve) => setTimeout(() => resolve(1284), 2200)), {
+                loading: "Exporting report…",
+                success: (rows) => "Exported " + rows.toLocaleString() + " rows",
+                error: "Export failed",
               })
-              .catch(() => {})
-          }
-        >
-          Publish (fails)
-        </button>
-      </div>
-    </>
+            }
+          >
+            Export report
+          </button>
+          <button
+            type="button"
+            className={WELL}
+            onClick={() =>
+              toast
+                .promise(new Promise<void>((_, reject) => setTimeout(() => reject(new Error("offline")), 1800)), {
+                  loading: "Publishing changes…",
+                  success: "Published",
+                  error: "Could not publish. Check your connection.",
+                })
+                .catch(() => {})
+            }
+          >
+            Publish (fails)
+          </button>
+        </div>
+    </div>
   );
 }`;
 
@@ -327,24 +333,27 @@ export default function CommentAlerts() {
   }, []);
 
   return (
-    <>
-      <Toaster expand />
+    <div className="relative flex min-h-[380px] w-full flex-col items-center gap-3 justify-start pt-2 sm:pt-4">
+        <Toaster contained expand />
 
-      <button
-        className={PRIMARY}
-        onClick={() =>
-          toast("Maya Chen commented on Roadmap", {
-            icon: person,
-            description: "“Can we ship the billing fix before Friday?”",
-            meta: "now",
-            action: { label: "Reply" },
-            cancel: { label: "Mute" },
-          })
-        }
-      >
-        Simulate a comment
-      </button>
-    </>
+        <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-2 sm:gap-3">
+          <button
+            type="button"
+            className={PRIMARY}
+            onClick={() =>
+              toast("Maya Chen commented on Roadmap", {
+                icon: person,
+                description: "“Can we ship the billing fix before Friday?”",
+                meta: "now",
+                action: { label: "Reply" },
+                cancel: { label: "Mute" },
+              })
+            }
+          >
+            Simulate a comment
+          </button>
+        </div>
+    </div>
   );
 }`;
 
@@ -365,14 +374,16 @@ export default function UploadQueue() {
   }, []);
 
   return (
-    <>
-      {/* Without "expand", the toasts pile up and fan out on hover, focus or tap. */}
-      <Toaster />
+    <div className="relative flex min-h-[380px] w-full flex-col items-center gap-3 justify-start pt-2 sm:pt-4">
+        {/* Without "expand", the toasts pile up and fan out on hover, focus or tap. */}
+        <Toaster contained expand={false} />
 
-      <button className={PRIMARY} onClick={() => toast.success("File uploaded", { description: "design-system.fig" })}>
-        Upload a file
-      </button>
-    </>
+        <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-2 sm:gap-3">
+          <button type="button" className={PRIMARY} onClick={() => toast.success("File uploaded", { description: "design-system.fig" })}>
+            Upload a file
+          </button>
+        </div>
+    </div>
   );
 }`;
 
@@ -406,21 +417,23 @@ export default function ToastCorner() {
   }, []);
 
   return (
-    <>
-      <Toaster expand position={position} />
+    <div className="relative flex min-h-[380px] w-full flex-col items-center gap-3 justify-center">
+      <Toaster contained expand position={position} />
 
-      <PillPicker
-        label="Toast position"
-        value={position}
-        options={POSITIONS}
-        columns={3}
-        onChange={(value) => {
-          toast.clear();
-          setPosition(value);
-          setTimeout(() => toast("Notifications live here", { description: "Anchored to " + value + ".", duration: Infinity }), 80);
-        }}
-      />
-    </>
+      <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-2 sm:gap-3">
+        <PillPicker
+          label="Toast position"
+          value={position}
+          options={POSITIONS}
+          columns={3}
+          onChange={(value) => {
+            toast.clear();
+            setPosition(value);
+            setTimeout(() => toast("Notifications live here", { description: "Anchored to " + value + ".", duration: Infinity }), 80);
+          }}
+        />
+      </div>
+    </div>
   );
 }`;
 

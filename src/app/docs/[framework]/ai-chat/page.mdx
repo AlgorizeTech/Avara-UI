@@ -36,16 +36,18 @@ const chatHistory: WorkspaceThread[] = [
 export default function Workspace() {
   return (
     <div className="w-full">
-      <AIChatWorkspace
-        defaultModelId="core"
-        chatHistory={chatHistory}
-        user={{
-          name: "Maya Chen",
-          email: "maya.chen@example.com",
-          avatarUrl:
-            "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=96&h=96&fit=crop&crop=faces",
-        }}
-      />
+      <div className="mx-auto w-full">
+        <AIChatWorkspace
+          defaultModelId="core"
+          chatHistory={chatHistory}
+          user={{
+            name: "Maya Chen",
+            email: "maya.chen@example.com",
+            avatarUrl:
+              "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=96&h=96&fit=crop&crop=faces",
+          }}
+        />
+      </div>
     </div>
   );
 }`;
@@ -116,8 +118,14 @@ ${chatData}
 
 export default function Assistant() {
   return (
-    <div className="w-full h-[600px]">
-      <AIChat chatHistory={chatHistory} initialMessages={initialMessages} />
+    <div className="w-full">
+      <div className="mx-auto w-full">
+        <AIChat
+          chatHistory={chatHistory}
+          initialMessages={initialMessages}
+          defaultModelId="lumen-flash"
+        />
+      </div>
     </div>
   );
 }`;
@@ -126,14 +134,17 @@ export const usageCompact = `import AIChat from "@/components/custom/blocks/Ai-c
 
 export default function CompactAssistant() {
   return (
-    <div className="w-full h-[600px]">
-      {/* No sidebar and nothing said yet: just the title and the prompt bar, like a hero.
-          The first message swaps it for the conversation view. */}
-      <AIChat
-        variant="compact"
-        heroTitle="What can I help you with?"
-        heroSubtitle="Ask a question, attach a file, or pick a source with +"
-      />
+    <div className="w-full">
+      <div className="mx-auto w-full">
+        {/* No sidebar and nothing said yet: just the title and the prompt bar, like a hero.
+            The first message swaps it for the conversation view. */}
+        <AIChat
+          variant="compact"
+          defaultModelId="lumen-flash"
+          chatHistory={[]}
+          initialMessages={[]}
+        />
+      </div>
     </div>
   );
 }`;
@@ -146,7 +157,7 @@ export default function GlassAssistant() {
   return (
     // \`glass\` is translucent by design — placed over a high-resolution nature backdrop.
     <div
-      className="p-8 bg-cover bg-center rounded-2xl relative overflow-hidden"
+      className="w-full transition-all duration-500 p-4 sm:p-8 bg-cover bg-center rounded-[var(--radius-3xl,1.5rem)] relative overflow-hidden"
       style={{
         backgroundImage:
           'url("https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1600,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg")',
@@ -154,7 +165,7 @@ export default function GlassAssistant() {
     >
       <AIChat
         variant="glass"
-        color="#8b5cf6"
+        defaultModelId="lumen-flash"
         chatHistory={chatHistory}
         initialMessages={initialMessages}
       />
@@ -170,16 +181,16 @@ export default function LiquidGlassAssistant() {
   return (
     // Real liquid SVG glass displacement with multi-layer reflections and specular highlights
     <div
-      className="p-8 rounded-2xl bg-cover bg-center relative overflow-hidden"
+      className="w-full transition-all duration-500 p-4 sm:p-8 bg-cover bg-center rounded-[var(--radius-3xl,1.5rem)] relative overflow-hidden"
       style={{
         backgroundImage:
           'url("https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1600,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg")',
       }}
     >
-      <div className="absolute inset-0 bg-black/25 rounded-2xl pointer-events-none" />
+      <div className="absolute inset-0 bg-black/25 rounded-[inherit] pointer-events-none" />
       <AIChat
         variant="liquid-glass"
-        color="#8b5cf6"
+        defaultModelId="lumen-flash"
         chatHistory={chatHistory}
         initialMessages={initialMessages}
       />

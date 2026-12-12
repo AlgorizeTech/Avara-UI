@@ -21,87 +21,18 @@ export default function DefaultWalletExample() {
   );
 }`;
 
-export const usageCustom = `import { Wallet, type WalletCardItem } from "@/components/custom/blocks/WalletBlock";
-
-const myCards: WalletCardItem[] = [
-  {
-    id: "card-1",
-    name: "Savings Vault",
-    balance: "€46,000.00",
-    currency: "GBP",
-    tag: "SAVINGS",
-    cardNumber: "•••• 9142",
-    expiry: "08/29",
-    cvv: "614",
-    issuer: "PINSTACK",
-    hasChip: false,
-    gradientLight: "from-amber-400 via-amber-400 to-amber-500",
-    gradientDark: "from-amber-400 via-amber-500 to-amber-600",
-    textColorLight: "text-amber-950",
-    textColorDark: "text-amber-950",
-    subtextColorLight: "text-amber-900/80",
-    subtextColorDark: "text-amber-950/70",
-    backSignatureLabel: "AUTHORIZED SIGNATURE",
-    backSubtitle: "GLOBAL SECURE ASSET CARD",
-    backNotice: "NOT VALID UNLESS SIGNED • ISSUED BY PINSTACK",
-  },
-  {
-    id: "card-2",
-    name: "Current Account",
-    balance: "€46,000.00",
-    currency: "GBP",
-    tag: "CURRENT",
-    cardNumber: "•••• 3058",
-    expiry: "11/28",
-    cvv: "832",
-    issuer: "PINSTACK",
-    hasChip: false,
-    gradientLight: "from-fuchsia-500 via-purple-500 to-violet-600",
-    gradientDark: "from-fuchsia-600 via-purple-600 to-violet-700",
-    textColorLight: "text-white",
-    textColorDark: "text-white",
-    subtextColorLight: "text-white/80",
-    subtextColorDark: "text-white/70",
-    backSignatureLabel: "AUTHORIZED SIGNATURE",
-    backSubtitle: "GROWTH CAPITAL CARD",
-    backNotice: "NOT VALID UNLESS SIGNED • ISSUED BY PINSTACK",
-  },
-  {
-    id: "card-3",
-    name: "Euro Reserve",
-    balance: "€46,000.00",
-    currency: "EUR",
-    tag: "PRIMARY",
-    cardNumber: "•••• 4829",
-    expiry: "09/30",
-    cvv: "429",
-    issuer: "PINSTACK",
-    hasChip: true,
-    gradientLight: "from-blue-600 via-indigo-600 to-blue-700",
-    gradientDark: "from-blue-600 via-indigo-600 to-blue-800",
-    textColorLight: "text-white",
-    textColorDark: "text-white",
-    subtextColorLight: "text-blue-100/80",
-    subtextColorDark: "text-blue-200/70",
-    backSignatureLabel: "AUTHORIZED SIGNATURE",
-    backSubtitle: "PREMIER PRIVILEGE CARD",
-    backNotice: "NOT VALID UNLESS SIGNED • ISSUED BY PINSTACK",
-  },
-];
+export const usageCustom = `import { Wallet } from "@/components/custom/blocks/WalletBlock";
 
 export default function CustomWalletExample() {
   return (
-    <div className="w-full flex items-center justify-center py-12">
+    <div className="w-full flex items-center justify-center min-h-[520px] p-4">
+      {/* Without \`cards\` the wallet shows its three built-in cards */}
       <Wallet
-        cards={myCards}
+        className="w-full"
         overallBalance="$89,000.00"
         overallLabel="Overall Balance"
         revealText="Reveal balance"
         concealText="Conceal balance"
-        maskedBalance="✱✱✱✱✱✱✱✱"
-        allowReveal={true}
-        defaultRevealed={false}
-        autoRevealOnHover={false}
       />
     </div>
   );
