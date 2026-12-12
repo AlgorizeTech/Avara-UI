@@ -625,12 +625,12 @@ function NoveraLandingPreview({
 
               <motion.div
                 initial={
-                  prefersReducedMotion ? false : { opacity: 0, scale: 0.85 }
+                  prefersReducedMotion ? false : { opacity: 0, y: 96 }
                 }
-                animate={{ opacity: 1, scale: 1 }}
+                animate={{ opacity: 1, y: 0 }}
                 transition={{
-                  duration: 0.55,
-                  delay: 0.1,
+                  duration: 0.9,
+                  delay: 0.14,
                   ease: [0.22, 1, 0.36, 1],
                 }}
                 className="self-start @lg:self-end @lg:pr-6"
@@ -698,20 +698,20 @@ function NoveraLandingPreview({
           </div>
 
           {/* Giant Display Wordmark (N bright, OVE muted behind portrait, RA bright) */}
-          <motion.div
-            initial={
-              prefersReducedMotion ? false : { opacity: 0, y: 20 }
-            }
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 0.75,
-              delay: 0.18,
-              ease: [0.22, 1, 0.36, 1],
-            }}
+          <div
             aria-label="NOVERA"
-            className="relative z-10 mt-6 w-full select-none @lg:mt-2"
+            className="relative z-10 mt-6 w-full overflow-hidden select-none @lg:mt-2"
           >
-            <h1
+            <motion.h1
+              initial={
+                prefersReducedMotion ? false : { y: "105%", opacity: 0.35 }
+              }
+              animate={{ y: "0%", opacity: 1 }}
+              transition={{
+                duration: 1.0,
+                delay: 0.18,
+                ease: [0.22, 1, 0.36, 1],
+              }}
               className={cn(
                 "flex w-full items-center justify-between text-center text-[clamp(3.3rem,17.2cqi,15.5rem)] leading-[0.84] font-normal tracking-[0.01em] uppercase",
                 audiowide.className,
@@ -723,8 +723,8 @@ function NoveraLandingPreview({
               <span className="text-white/[0.13]">E</span>
               <span className="text-[#F5F5F7]">R</span>
               <span className="text-[#F5F5F7]">A</span>
-            </h1>
-          </motion.div>
+            </motion.h1>
+          </div>
 
           {/* Bottom Row: Avatar + Quote | Vibrant Tulip Tile | Start Exploring CTA */}
           <div className="relative z-20 mt-8 grid grid-cols-1 items-end gap-8 @md:mt-10 @lg:grid-cols-12 @lg:items-center">
@@ -789,29 +789,29 @@ function NoveraLandingPreview({
             </motion.div>
 
             {/* Bottom-Right: Pill CTA Button */}
-            <motion.div
-              initial={
-                prefersReducedMotion ? false : { opacity: 0, y: 16 }
-              }
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.55,
-                delay: 0.32,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="flex justify-start @lg:col-span-4 @lg:justify-end"
-            >
-              <a
-                href="#novera-creations"
-                className="group inline-flex items-center gap-4 rounded-full bg-[#F5F5F7] px-5 py-2.5 text-[11.5px] font-medium tracking-[-0.01em] text-[#131315] transition-all duration-200 hover:bg-white @4xl:px-6 @4xl:py-3 @4xl:text-[12.5px]"
-              >
-                <span>Begin Discovery</span>
-                <ArrowUpRight
-                  className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  strokeWidth={1.9}
-                />
-              </a>
-            </motion.div>
+            <div className="flex justify-start @lg:col-span-4 @lg:justify-end">
+              <div className="overflow-hidden rounded-full">
+                <motion.a
+                  href="#novera-creations"
+                  initial={
+                    prefersReducedMotion ? false : { x: "-105%", opacity: 0.4 }
+                  }
+                  animate={{ x: "0%", opacity: 1 }}
+                  transition={{
+                    duration: 0.9,
+                    delay: 0.28,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="group inline-flex items-center gap-4 rounded-full bg-[#F5F5F7] px-5 py-2.5 text-[11.5px] font-medium tracking-[-0.01em] text-[#131315] transition-colors duration-200 hover:bg-white @4xl:px-6 @4xl:py-3 @4xl:text-[12.5px]"
+                >
+                  <span>Begin Discovery</span>
+                  <ArrowUpRight
+                    className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    strokeWidth={1.9}
+                  />
+                </motion.a>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -1403,16 +1403,30 @@ function NoveraLandingPreview({
                 Meet a thriving collective of makers reshaping what&apos;s
                 achievable with AI.
               </p>
-              <a
-                href="#novera-creations"
-                className="group mt-6 inline-flex items-center gap-4 rounded-full bg-[#F5F5F7] px-5 py-2.5 text-[11.5px] font-medium tracking-[-0.01em] text-[#131315] transition-all duration-200 hover:bg-white @md:mt-7 @4xl:px-6 @4xl:py-3 @4xl:text-[12.5px]"
-              >
-                <span>Begin Discovery</span>
-                <ArrowUpRight
-                  className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  strokeWidth={1.9}
-                />
-              </a>
+              <div className="mt-6 overflow-hidden rounded-full @md:mt-7">
+                <motion.a
+                  href="#novera-creations"
+                  initial={
+                    prefersReducedMotion ? false : { x: "-105%", opacity: 0.4 }
+                  }
+                  whileInView={
+                    prefersReducedMotion ? undefined : { x: "0%", opacity: 1 }
+                  }
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{
+                    duration: 0.9,
+                    delay: 0.14,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="group inline-flex items-center gap-4 rounded-full bg-[#F5F5F7] px-5 py-2.5 text-[11.5px] font-medium tracking-[-0.01em] text-[#131315] transition-colors duration-200 hover:bg-white @4xl:px-6 @4xl:py-3 @4xl:text-[12.5px]"
+                >
+                  <span>Begin Discovery</span>
+                  <ArrowUpRight
+                    className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    strokeWidth={1.9}
+                  />
+                </motion.a>
+              </div>
             </motion.div>
 
             <motion.div
@@ -1460,19 +1474,31 @@ function NoveraLandingPreview({
               <p className="mb-3 text-[13px] font-medium tracking-[-0.02em] text-white/95 @md:text-[15px]">
                 Guided by Curiosity. Built with AI.
               </p>
-              <div
-                aria-label="NOVERA"
-                className={cn(
-                  "flex w-full items-center justify-between text-[clamp(2.6rem,8.4cqi,7rem)] leading-[0.84] font-normal tracking-[0.01em] uppercase select-none",
-                  audiowide.className,
-                )}
-              >
-                <span className="text-[#F5F5F7]">N</span>
-                <span className="text-white/[0.13]">O</span>
-                <span className="text-white/[0.13]">V</span>
-                <span className="text-white/[0.13]">E</span>
-                <span className="text-[#F5F5F7]">R</span>
-                <span className="text-[#F5F5F7]">A</span>
+              <div aria-label="NOVERA" className="overflow-hidden select-none">
+                <motion.div
+                  initial={
+                    prefersReducedMotion ? false : { y: "105%", opacity: 0.35 }
+                  }
+                  whileInView={
+                    prefersReducedMotion ? undefined : { y: "0%", opacity: 1 }
+                  }
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{
+                    duration: 1.0,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className={cn(
+                    "flex w-full items-center justify-between text-[clamp(2.6rem,8.4cqi,7rem)] leading-[0.84] font-normal tracking-[0.01em] uppercase",
+                    audiowide.className,
+                  )}
+                >
+                  <span className="text-[#F5F5F7]">N</span>
+                  <span className="text-white/[0.13]">O</span>
+                  <span className="text-white/[0.13]">V</span>
+                  <span className="text-white/[0.13]">E</span>
+                  <span className="text-[#F5F5F7]">R</span>
+                  <span className="text-[#F5F5F7]">A</span>
+                </motion.div>
               </div>
             </div>
 
