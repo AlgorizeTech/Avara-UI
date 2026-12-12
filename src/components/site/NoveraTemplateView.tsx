@@ -132,6 +132,39 @@ const NOVERA_CREATIONS: NoveraCreationItem[] = [
   },
 ];
 
+const NOVERA_BENTO_FACES = [
+  {
+    src: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=85",
+    alt: "AI portrait study 1",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=400&q=85",
+    alt: "AI portrait study 2",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=400&q=85",
+    alt: "AI portrait study 3",
+  },
+];
+
+const NOVERA_BENTO_WORDS = [
+  "Generative AI",
+  "Digital Art",
+  "Synthetic Reality",
+  "Machine Learning",
+  "Conceptual Design",
+  "Neural Networks",
+];
+
+const NOVERA_BENTO_IMAGES = {
+  modelTrainer:
+    "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=900&q=85",
+  bottomLeftThumb:
+    "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=400&q=85",
+  bottomRightThumb:
+    "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=85",
+};
+
 const NOVERA_TOP_PILLS = [
   { label: "Future Creation", active: false },
   { label: "Generative Art", active: false },
@@ -191,6 +224,7 @@ function NoveraLandingPreview({
   const prefersReducedMotion = Boolean(useReducedMotion());
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeStackIdx, setActiveStackIdx] = useState(1);
+  const [activeBentoWordIdx, setActiveBentoWordIdx] = useState(1);
   const [activeCreationTab, setActiveCreationTab] = useState<{
     rowIdx: number;
     tagIdx: number;
@@ -683,6 +717,242 @@ function NoveraLandingPreview({
           </div>
         </div>
       </section>
+
+      {/* Bento Showcase Grid Section */}
+      <section
+        id="novera-bento"
+        className="relative z-10 px-4 pt-6 pb-16 @md:px-8 @md:pt-8 @md:pb-20 @4xl:px-10 @4xl:pb-24"
+      >
+        <div className="mx-auto w-full max-w-[1440px]">
+          <div className="grid grid-cols-1 gap-5 @lg:grid-cols-3 @lg:gap-6">
+            {/* Top-Left Card: Warm Taupe NOVERA FACES */}
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+              whileInView={
+                prefersReducedMotion ? undefined : { opacity: 1, y: 0 }
+              }
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+              className="flex aspect-[1/0.92] flex-col justify-start rounded-[20px] bg-[#b8b1a9] p-5 @md:p-6 @4xl:p-7"
+            >
+              <h2
+                className={cn(
+                  "text-[1.4rem] leading-[1.08] font-normal tracking-[0.01em] text-[#131315] uppercase @md:text-[1.65rem] @4xl:text-[1.95rem]",
+                  audiowide.className,
+                )}
+              >
+                NOVERA
+                <br />
+                FACES
+              </h2>
+            </motion.div>
+
+            {/* Top-Center Cell: Pill Tags + 3 Face Thumbnails */}
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+              whileInView={
+                prefersReducedMotion ? undefined : { opacity: 1, y: 0 }
+              }
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{
+                duration: 0.55,
+                delay: 0.08,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="flex flex-col justify-between gap-6 py-1 @lg:aspect-[1/0.92]"
+            >
+              <div className="flex flex-col gap-2">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {NOVERA_TOP_PILLS.map((pill) => (
+                    <span
+                      key={pill.label}
+                      className="rounded-full border border-white/25 bg-white/[0.03] px-3 py-1 text-[9.5px] font-normal tracking-[-0.01em] text-white/85 @4xl:text-[10.5px]"
+                    >
+                      {pill.label}
+                    </span>
+                  ))}
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {NOVERA_BOTTOM_PILLS.map((pill) => (
+                    <span
+                      key={pill.label}
+                      className={cn(
+                        "rounded-full px-3 py-1 text-[9.5px] tracking-[-0.01em] @4xl:text-[10.5px]",
+                        pill.active
+                          ? "bg-[#F5F5F7] font-medium text-[#131315]"
+                          : "border border-white/25 bg-white/[0.03] font-normal text-white/85",
+                      )}
+                    >
+                      {pill.label}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-3 gap-2.5 @md:gap-3">
+                {NOVERA_BENTO_FACES.map((face) => (
+                  <div
+                    key={face.alt}
+                    className="aspect-square overflow-hidden rounded-[14px] bg-neutral-200 @4xl:rounded-[16px]"
+                  >
+                    <img
+                      src={face.src}
+                      alt={face.alt}
+                      className="h-full w-full object-cover transition-transform duration-300 hover:scale-105"
+                    />
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+
+            {/* Top-Right Card: Terracotta Orange AI MODEL TRAINER */}
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+              whileInView={
+                prefersReducedMotion ? undefined : { opacity: 1, y: 0 }
+              }
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{
+                duration: 0.55,
+                delay: 0.14,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="relative flex aspect-[1/0.92] flex-col justify-between overflow-hidden rounded-[20px] bg-[#d86a27] p-5 @md:p-6 @4xl:p-7"
+            >
+              <img
+                src={NOVERA_BENTO_IMAGES.modelTrainer}
+                alt="AI Portrait Series model trainer profile"
+                className="absolute inset-0 h-full w-full object-cover object-center mix-blend-multiply contrast-115"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#b54810]/70 via-transparent to-[#e87932]/35"
+              />
+
+              <span className="relative z-10 text-[9.5px] font-medium tracking-[0.04em] text-white/90 uppercase @4xl:text-[10.5px]">
+                AI PORTRAIT SERIES
+              </span>
+
+              <h3
+                className={cn(
+                  "relative z-10 text-[1.4rem] leading-[1.06] font-normal tracking-[0.01em] text-white uppercase @md:text-[1.65rem] @4xl:text-[1.95rem]",
+                  audiowide.className,
+                )}
+              >
+                AI MODEL
+                <br />
+                TRAINER
+              </h3>
+            </motion.div>
+
+            {/* Bottom-Left Cell: Interactive Keyword List + Small Expressive Portrait */}
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+              whileInView={
+                prefersReducedMotion ? undefined : { opacity: 1, y: 0 }
+              }
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{
+                duration: 0.55,
+                delay: 0.08,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="flex flex-col justify-between gap-6 py-2 @lg:aspect-[1/0.92]"
+            >
+              <div className="flex flex-col items-start">
+                {NOVERA_BENTO_WORDS.map((word, idx) => {
+                  const isActive = idx === activeBentoWordIdx;
+                  return (
+                    <button
+                      key={word}
+                      type="button"
+                      onMouseEnter={() => setActiveBentoWordIdx(idx)}
+                      onClick={() => setActiveBentoWordIdx(idx)}
+                      className={cn(
+                        "cursor-pointer text-left text-[1.15rem] leading-[1.24] tracking-[-0.03em] transition-colors duration-200 @md:text-[1.35rem] @4xl:text-[1.55rem]",
+                        isActive
+                          ? "font-medium text-white"
+                          : "font-normal text-white/40 hover:text-white/75",
+                      )}
+                    >
+                      {word}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="size-[74px] self-end overflow-hidden rounded-[14px] bg-[#202024] @md:size-[84px] @4xl:size-[92px] @4xl:rounded-[16px]">
+                <img
+                  src={NOVERA_BENTO_IMAGES.bottomLeftThumb}
+                  alt="Expressive studio portrait thumbnail"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            </motion.div>
+
+            {/* Bottom-Center Card: Off-White MORPHING OBJECTS */}
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+              whileInView={
+                prefersReducedMotion ? undefined : { opacity: 1, y: 0 }
+              }
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{
+                duration: 0.55,
+                delay: 0.14,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="group flex aspect-[1/0.92] flex-col justify-between rounded-[20px] bg-[#f4f3f1] p-5 text-[#131315] @md:p-6 @4xl:p-7"
+            >
+              <span className="text-[9.5px] font-medium tracking-[0.04em] text-[#131315]/85 uppercase @4xl:text-[10.5px]">
+                PRODUCT CONCEPTS
+              </span>
+
+              <div className="flex items-end justify-between gap-4">
+                <h3
+                  className={cn(
+                    "text-[1.4rem] leading-[1.06] font-normal tracking-[0.01em] text-[#131315] uppercase @md:text-[1.65rem] @4xl:text-[1.95rem]",
+                    audiowide.className,
+                  )}
+                >
+                  MORPHING
+                  <br />
+                  OBJECTS
+                </h3>
+                <ArrowUpRight
+                  className="size-4 shrink-0 text-[#131315] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  strokeWidth={1.8}
+                />
+              </div>
+            </motion.div>
+
+            {/* Bottom-Right Cell: Centered Small Portrait Thumbnail */}
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+              whileInView={
+                prefersReducedMotion ? undefined : { opacity: 1, y: 0 }
+              }
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{
+                duration: 0.55,
+                delay: 0.2,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="flex items-center justify-center py-6 @lg:aspect-[1/0.92]"
+            >
+              <div className="size-[94px] overflow-hidden rounded-[16px] bg-neutral-200 @md:size-[108px] @4xl:size-[118px] @4xl:rounded-[18px]">
+                <img
+                  src={NOVERA_BENTO_IMAGES.bottomRightThumb}
+                  alt="Minimalist studio portrait"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            </motion.div>
+          </div>
+
+          <div className="mt-12 border-b border-white/[0.12] @md:mt-16" />
+        </div>
+      </section>
     </div>
   );
 }
@@ -750,6 +1020,14 @@ export function NoveraTemplateView() {
             title: "AI Creations Showcase",
             description:
               "Five interactive capability rows with aligned uppercase pill tags, square bullet markers, and a synchronized studio preview frame.",
+          },
+          {
+            id: "home",
+            number: "03",
+            path: "/#novera-bento",
+            title: "Bento Showcase Grid",
+            description:
+              "2x3 asymmetric bento grid combining NOVERA FACES, AI MODEL TRAINER, MORPHING OBJECTS cards, pill cluster, and interactive keyword list.",
           },
         ],
       }}
