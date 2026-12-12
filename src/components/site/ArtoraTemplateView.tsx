@@ -2851,7 +2851,7 @@ function ArtoraLandingPreview({
                   delay: 0.25,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="w-full max-w-[175px] @sm:max-w-[190px] @lg:ml-[24%]"
+                className="w-full max-w-[175px] @sm:max-w-[190px] @5xl:ml-[24%]"
               >
                 <div className="mb-3 flex items-center justify-between">
                   <button
