@@ -1,7 +1,13 @@
 "use client";
 
-import React, { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import React, { useEffect, useRef, useState } from "react";
+import {
+  AnimatePresence,
+  animate,
+  motion,
+  useInView,
+  useReducedMotion,
+} from "motion/react";
 import { ArrowUpRight, Plus, X } from "lucide-react";
 import {
   TemplatePage,
@@ -188,6 +194,45 @@ const NOVERA_VISION_AVATARS = [
     alt: "Visionary creator 3",
   },
 ];
+
+function NoveraCountUp({
+  target,
+  suffix,
+  delay = 0,
+}: {
+  target: number;
+  suffix: string;
+  delay?: number;
+}) {
+  const prefersReducedMotion = Boolean(useReducedMotion());
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true, amount: 0.4 });
+  const [value, setValue] = useState(() => (prefersReducedMotion ? target : 0));
+
+  useEffect(() => {
+    if (prefersReducedMotion) {
+      setValue(target);
+      return;
+    }
+    if (!inView) return;
+
+    const controls = animate(0, target, {
+      duration: 1.5,
+      delay,
+      ease: [0.22, 1, 0.36, 1],
+      onUpdate: (latest) => setValue(Math.round(latest)),
+    });
+
+    return () => controls.stop();
+  }, [inView, target, delay, prefersReducedMotion]);
+
+  return (
+    <span ref={ref} className="tabular-nums">
+      {value}
+      {suffix}
+    </span>
+  );
+}
 
 function NoveraSparkleMark({ className }: { className?: string }) {
   return (
@@ -1187,6 +1232,154 @@ function NoveraLandingPreview({
           </div>
         </div>
       </section>
+
+      {/* Metrics & Final CTA Section */}
+      <section
+        id="novera-metrics"
+        className="relative z-10 px-4 pt-6 pb-16 @md:px-8 @md:pt-8 @md:pb-24 @4xl:px-10 @4xl:pb-28"
+      >
+        <div className="mx-auto w-full max-w-[1440px]">
+          {/* Row 1: (Creations Launched) | 45K+ | Copy */}
+          <div className="border-t border-white/[0.14] py-8 @md:py-10">
+            <div className="grid grid-cols-1 gap-5 @lg:grid-cols-12 @lg:items-start @lg:gap-6">
+              <div className="@lg:col-span-4">
+                <span className="text-[11px] tracking-[-0.01em] text-white/75 @md:text-[12px]">
+                  (Creations Launched)
+                </span>
+              </div>
+
+              <div className="@lg:col-span-4">
+                <div
+                  className={cn(
+                    "text-[clamp(2.4rem,4.6cqi,4.2rem)] leading-none font-normal tracking-[0.01em] text-[#F5F5F7]",
+                    audiowide.className,
+                  )}
+                >
+                  <NoveraCountUp target={45} suffix="K+" />
+                </div>
+              </div>
+
+              <div className="@lg:col-span-4">
+                <p className="max-w-[235px] text-[10px] leading-[1.48] tracking-[-0.01em] text-white/65 @md:text-[10.5px]">
+                  Creativity amplified. Ideas redefined. Welcome to a new era of
+                  AI-generated possibilities.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Row 2: (Iterations Explored) | 120M+ | Pill Tags */}
+          <div className="border-t border-white/[0.14] py-8 @md:py-10">
+            <div className="grid grid-cols-1 gap-5 @lg:grid-cols-12 @lg:items-start @lg:gap-6">
+              <div className="@lg:col-span-4">
+                <span className="text-[11px] tracking-[-0.01em] text-white/75 @md:text-[12px]">
+                  (Iterations Explored)
+                </span>
+              </div>
+
+              <div className="@lg:col-span-4">
+                <div
+                  className={cn(
+                    "text-[clamp(2.4rem,4.6cqi,4.2rem)] leading-none font-normal tracking-[0.01em] text-[#F5F5F7]",
+                    audiowide.className,
+                  )}
+                >
+                  <NoveraCountUp target={120} suffix="M+" delay={0.1} />
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-2 @lg:col-span-4">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {NOVERA_TOP_PILLS.map((pill) => (
+                    <span
+                      key={pill.label}
+                      className="rounded-full border border-white/25 bg-white/[0.03] px-3 py-1 text-[9.5px] font-normal tracking-[-0.01em] text-white/85 @4xl:text-[10.5px]"
+                    >
+                      {pill.label}
+                    </span>
+                  ))}
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {NOVERA_BOTTOM_PILLS.map((pill) => (
+                    <span
+                      key={pill.label}
+                      className={cn(
+                        "rounded-full px-3 py-1 text-[9.5px] tracking-[-0.01em] @4xl:text-[10.5px]",
+                        pill.active
+                          ? "bg-[#F5F5F7] font-medium text-[#131315]"
+                          : "border border-white/25 bg-white/[0.03] font-normal text-white/85",
+                      )}
+                    >
+                      {pill.label}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Bottom CTA + Warm Sunlit Feature Tile */}
+          <div className="mt-10 grid grid-cols-1 items-end gap-10 @md:mt-14 @lg:grid-cols-12 @lg:gap-6">
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+              whileInView={
+                prefersReducedMotion ? undefined : { opacity: 1, y: 0 }
+              }
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+              className="flex flex-col items-start @lg:col-span-4"
+            >
+              <h3 className="text-[13.5px] font-medium tracking-[-0.02em] text-white/95 @md:text-[15px]">
+                Ready to Generate Your Next Big Idea
+              </h3>
+              <p className="mt-5 max-w-[235px] text-[10px] leading-[1.48] tracking-[-0.01em] text-white/65 @md:mt-6 @md:text-[10.5px]">
+                Join a growing community of creators redefining what&apos;s
+                possible with AI.
+              </p>
+              <a
+                href="#novera-creations"
+                className="group mt-6 inline-flex items-center gap-4 rounded-full bg-[#F5F5F7] px-5 py-2.5 text-[11.5px] font-medium tracking-[-0.01em] text-[#131315] transition-all duration-200 hover:bg-white @md:mt-7 @4xl:px-6 @4xl:py-3 @4xl:text-[12.5px]"
+              >
+                <span>Start Exploring</span>
+                <ArrowUpRight
+                  className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  strokeWidth={1.9}
+                />
+              </a>
+            </motion.div>
+
+            <motion.div
+              initial={
+                prefersReducedMotion
+                  ? false
+                  : { opacity: 0, scale: 0.92, y: 16 }
+              }
+              whileInView={
+                prefersReducedMotion ? undefined : { opacity: 1, scale: 1, y: 0 }
+              }
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{
+                duration: 0.6,
+                delay: 0.1,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="flex justify-start @lg:col-span-4 @lg:justify-center"
+            >
+              <div className="relative size-[175px] overflow-hidden rounded-[22px] bg-[#d9480f] @md:size-[205px] @4xl:size-[225px]">
+                <img
+                  src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=85"
+                  alt="Warm sunlit minimalist studio armchair"
+                  className="h-full w-full object-cover contrast-115 saturate-150"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-[#ff4d00]/35 mix-blend-multiply"
+                />
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
@@ -1270,6 +1463,14 @@ export function NoveraTemplateView() {
             title: "Visionaries Manifesto",
             description:
               "Four-corner sparkle stage with giant Audiowide manifesto statement, overlapping tactile object cards, and community avatar row.",
+          },
+          {
+            id: "home",
+            number: "05",
+            path: "/#novera-metrics",
+            title: "Metrics & CTA Stage",
+            description:
+              "Animated count-up metrics (45K+ and 120M+), pill cluster, Start Exploring CTA, and warm sunlit feature card.",
           },
         ],
       }}
