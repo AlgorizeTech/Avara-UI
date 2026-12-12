@@ -16,8 +16,10 @@ export const usageDefault = `import { UserGraph } from "@/components/custom/bloc
 
 export default function Example() {
   return (
-    <div className="mx-auto w-full max-w-5xl">
-      <UserGraph />
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-5xl p-4 sm:p-6 md:p-8">
+        <UserGraph color="primary" />
+      </div>
     </div>
   );
 }`;
@@ -26,8 +28,10 @@ export const usageFlow = `import { UserFlowGraph } from "@/components/custom/blo
 
 export default function Example() {
   return (
-    <div className="mx-auto w-full max-w-4xl">
-      <UserFlowGraph />
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-4xl p-4 sm:p-6 md:p-8">
+        <UserFlowGraph color="primary" />
+      </div>
     </div>
   );
 }`;
@@ -36,8 +40,10 @@ export const usageOrg = `import { UserOrgGraph } from "@/components/custom/block
 
 export default function Example() {
   return (
-    <div className="mx-auto w-full max-w-4xl">
-      <UserOrgGraph />
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-4xl p-4 sm:p-6 md:p-8">
+        <UserOrgGraph color="primary" />
+      </div>
     </div>
   );
 }`;

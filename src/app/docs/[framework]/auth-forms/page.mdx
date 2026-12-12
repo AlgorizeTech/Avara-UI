@@ -34,16 +34,20 @@ export default function LoginPage() {
   };
 
   return (
-    <LoginForm
-      variant="default"
-      color="indigo"
-      title="Welcome back"
-      subtitle="Enter your details to access your account."
-      signupHref="#"
-      forgotPasswordHref="#"
-      onSubmit={handleSubmit}
-      onSocialSignIn={handleSocialSignIn}
-    />
+    <div className="w-full max-w-full flex items-center justify-center min-h-[600px] transition-colors duration-300 relative overflow-hidden rounded-2xl bg-muted/40 py-12">
+      <div className="relative z-10 w-full max-w-full min-w-0 h-full flex justify-center overflow-hidden">
+        <LoginForm
+          variant="default"
+          color="indigo"
+          title="Welcome back"
+          subtitle="Enter your details to access your account."
+          signupHref="#"
+          forgotPasswordHref="#"
+          onSubmit={handleSubmit}
+          onSocialSignIn={handleSocialSignIn}
+        />
+      </div>
+    </div>
   );
 }`;
 
@@ -63,17 +67,20 @@ export default function SplitLoginPage() {
   };
 
   return (
-    <LoginForm
-      variant="split"
-      color="indigo"
-      brandName="Acme Inc."
-      title="Welcome back. Pick up where you left off."
-      subtitle="Your projects, deployments and team are exactly as you left them. Sign in to get straight back to work."
-      signupHref="#"
-      forgotPasswordHref="#"
-      onSubmit={handleSubmit}
-      onSocialSignIn={handleSocialSignIn}
-    />
+    <div className="w-full max-w-full flex items-center justify-center min-h-[600px] transition-colors duration-300 relative overflow-hidden rounded-2xl p-0">
+      <div className="relative z-10 w-full max-w-full min-w-0 h-full flex justify-center overflow-hidden">
+        <LoginForm
+          variant="split"
+          brandName="Acme Inc."
+          title="Welcome back. Pick up where you left off."
+          subtitle="Your projects, deployments and team are exactly as you left them. Sign in to get straight back to work."
+          signupHref="#"
+          forgotPasswordHref="#"
+          onSubmit={handleSubmit}
+          onSocialSignIn={handleSocialSignIn}
+        />
+      </div>
+    </div>
   );
 }`;
 
@@ -93,16 +100,19 @@ export default function MinimalLoginPage() {
   };
 
   return (
-    <LoginForm
-      variant="minimal"
-      color="indigo"
-      title="Welcome back"
-      subtitle="Enter your details to access your account."
-      signupHref="#"
-      forgotPasswordHref="#"
-      onSubmit={handleSubmit}
-      onSocialSignIn={handleSocialSignIn}
-    />
+    <div className="w-full max-w-full flex items-center justify-center min-h-[600px] transition-colors duration-300 relative overflow-hidden rounded-2xl bg-muted/40 py-12">
+      <div className="relative z-10 w-full max-w-full min-w-0 h-full flex justify-center overflow-hidden">
+        <LoginForm
+          variant="minimal"
+          title="Welcome back"
+          subtitle="Enter your details to access your account."
+          signupHref="#"
+          forgotPasswordHref="#"
+          onSubmit={handleSubmit}
+          onSocialSignIn={handleSocialSignIn}
+        />
+      </div>
+    </div>
   );
 }`;
 
@@ -122,17 +132,20 @@ export default function GlassLoginPage() {
   };
 
   return (
-    <LoginForm
-      variant="glass"
-      color="indigo"
-      title="Welcome back"
-      subtitle="Enter your details to access your account."
-      bgImage="https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1600,c_limit/v1790146210/photo-1506744038136-46273834b3fb-1790146212208.jpg"
-      signupHref="#"
-      forgotPasswordHref="#"
-      onSubmit={handleSubmit}
-      onSocialSignIn={handleSocialSignIn}
-    />
+    <div className="w-full max-w-full flex items-center justify-center min-h-[600px] transition-colors duration-300 relative overflow-hidden rounded-2xl p-0">
+      <div className="relative z-10 w-full max-w-full min-w-0 h-full flex justify-center overflow-hidden">
+        <LoginForm
+          variant="glass"
+          title="Welcome back"
+          subtitle="Enter your details to access your account."
+          bgImage="https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1600,c_limit/v1790146210/photo-1506744038136-46273834b3fb-1790146212208.jpg"
+          signupHref="#"
+          forgotPasswordHref="#"
+          onSubmit={handleSubmit}
+          onSocialSignIn={handleSocialSignIn}
+        />
+      </div>
+    </div>
   );
 }`;
 
@@ -152,17 +165,20 @@ export default function LiquidGlassLoginPage() {
   };
 
   return (
-    <LoginForm
-      variant="liquid-glass"
-      color="indigo"
-      title="Welcome back"
-      subtitle="Enter your details to access your account."
-      bgImage="https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1600,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg"
-      signupHref="#"
-      forgotPasswordHref="#"
-      onSubmit={handleSubmit}
-      onSocialSignIn={handleSocialSignIn}
-    />
+    <div className="w-full max-w-full flex items-center justify-center min-h-[600px] transition-colors duration-300 relative overflow-hidden rounded-2xl p-0">
+      <div className="relative z-10 w-full max-w-full min-w-0 h-full flex justify-center overflow-hidden">
+        <LoginForm
+          variant="liquid-glass"
+          title="Welcome back"
+          subtitle="Enter your details to access your account."
+          bgImage="https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1600,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg"
+          signupHref="#"
+          forgotPasswordHref="#"
+          onSubmit={handleSubmit}
+          onSocialSignIn={handleSocialSignIn}
+        />
+      </div>
+    </div>
   );
 }`;
 
@@ -182,17 +198,20 @@ export default function RibbonDriftLoginPage() {
   };
 
   return (
-    <LoginForm
-      variant="ribbon-drift"
-      color="indigo"
-      heading="Welcome back"
-      lead="Sign in to review your candidates, screening answers and interview recordings in one place."
-      image="https://res.cloudinary.com/dygyhxplr/image/upload/v1791725870/upload/update27-2-1791725870473.webp"
-      signupHref="#"
-      forgotPasswordHref="#"
-      onSubmit={handleSubmit}
-      onGoogle={handleGoogleSignIn}
-    />
+    <div className="w-full max-w-full flex items-center justify-center min-h-[600px] transition-colors duration-300 relative overflow-hidden rounded-2xl p-0">
+      <div className="relative z-10 w-full max-w-full min-w-0 h-full flex justify-center overflow-hidden">
+        <LoginForm
+          variant="ribbon-drift"
+          heading="Welcome back"
+          lead="Sign in to review your candidates, screening answers and interview recordings in one place."
+          image="https://res.cloudinary.com/dygyhxplr/image/upload/v1791725870/upload/update27-2-1791725870473.webp"
+          signupHref="#"
+          forgotPasswordHref="#"
+          onSubmit={handleSubmit}
+          onGoogle={handleGoogleSignIn}
+        />
+      </div>
+    </div>
   );
 }`;
 
@@ -386,17 +405,21 @@ export default function RegisterPage() {
   };
 
   return (
-    <RegisterForm
-      variant="default"
-      color="indigo"
-      title="Create an account"
-      subtitle="Start your 14-day free trial. No credit card required."
-      loginHref="#"
-      termsHref="#"
-      privacyHref="#"
-      onSubmit={handleSubmit}
-      onSocialSignUp={handleSocialSignUp}
-    />
+    <div className="w-full max-w-full flex items-center justify-center min-h-[600px] transition-colors duration-300 relative overflow-hidden rounded-2xl bg-muted/40 py-12">
+      <div className="relative z-10 w-full max-w-full min-w-0 h-full flex justify-center overflow-hidden">
+        <RegisterForm
+          variant="default"
+          color="indigo"
+          title="Create an account"
+          subtitle="Start your 14-day free trial. No credit card required."
+          loginHref="#"
+          termsHref="#"
+          privacyHref="#"
+          onSubmit={handleSubmit}
+          onSocialSignUp={handleSocialSignUp}
+        />
+      </div>
+    </div>
   );
 }`;
 
@@ -417,20 +440,24 @@ export default function ScenicRegisterPage() {
   };
 
   return (
-    <RegisterForm
-      variant="scenic"
-      brandName="Docs UI"
-      title="Take control of your financial wellbeing"
-      subtitle="Understand your money, build healthier habits, and make confident financial decisions"
-      bgImage="https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg"
-      getStartedLabel="Get Started"
-      alreadyAccountLabel="I already have an account"
-      loginHref="#"
-      termsHref="#"
-      privacyHref="#"
-      onSubmit={handleSubmit}
-      onSocialSignUp={handleSocialSignUp}
-    />
+    <div className="w-full max-w-full flex items-center justify-center min-h-[600px] transition-colors duration-300 relative overflow-hidden rounded-2xl p-0">
+      <div className="relative z-10 w-full max-w-full min-w-0 h-full flex justify-center overflow-hidden">
+        <RegisterForm
+          variant="scenic"
+          brandName="Docs UI"
+          title="Take control of your financial wellbeing"
+          subtitle="Understand your money, build healthier habits, and make confident financial decisions"
+          bgImage="https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg"
+          getStartedLabel="Get Started"
+          alreadyAccountLabel="I already have an account"
+          loginHref="#"
+          termsHref="#"
+          privacyHref="#"
+          onSubmit={handleSubmit}
+          onSocialSignUp={handleSocialSignUp}
+        />
+      </div>
+    </div>
   );
 }`;
 
@@ -450,18 +477,21 @@ export default function SplitRegisterPage() {
   };
 
   return (
-    <RegisterForm
-      variant="split"
-      color="indigo"
-      brandName="Acme Inc."
-      title="Start building your next big idea."
-      subtitle="Join thousands of developers who are already using our platform to build the future of software."
-      loginHref="#"
-      termsHref="#"
-      privacyHref="#"
-      onSubmit={handleSubmit}
-      onSocialSignUp={handleSocialSignUp}
-    />
+    <div className="w-full max-w-full flex items-center justify-center min-h-[600px] transition-colors duration-300 relative overflow-hidden rounded-2xl p-0">
+      <div className="relative z-10 w-full max-w-full min-w-0 h-full flex justify-center overflow-hidden">
+        <RegisterForm
+          variant="split"
+          brandName="Acme Inc."
+          title="Start building your next big idea."
+          subtitle="Join thousands of developers who are already using our platform to build the future of software."
+          loginHref="#"
+          termsHref="#"
+          privacyHref="#"
+          onSubmit={handleSubmit}
+          onSocialSignUp={handleSocialSignUp}
+        />
+      </div>
+    </div>
   );
 }`;
 
@@ -481,17 +511,20 @@ export default function MinimalRegisterPage() {
   };
 
   return (
-    <RegisterForm
-      variant="minimal"
-      color="indigo"
-      title="Create an account"
-      subtitle="Start your 14-day free trial. No credit card required."
-      loginHref="#"
-      termsHref="#"
-      privacyHref="#"
-      onSubmit={handleSubmit}
-      onSocialSignUp={handleSocialSignUp}
-    />
+    <div className="w-full max-w-full flex items-center justify-center min-h-[600px] transition-colors duration-300 relative overflow-hidden rounded-2xl bg-muted/40 py-12">
+      <div className="relative z-10 w-full max-w-full min-w-0 h-full flex justify-center overflow-hidden">
+        <RegisterForm
+          variant="minimal"
+          title="Create an account"
+          subtitle="Start your 14-day free trial. No credit card required."
+          loginHref="#"
+          termsHref="#"
+          privacyHref="#"
+          onSubmit={handleSubmit}
+          onSocialSignUp={handleSocialSignUp}
+        />
+      </div>
+    </div>
   );
 }`;
 
@@ -511,18 +544,21 @@ export default function GlassRegisterPage() {
   };
 
   return (
-    <RegisterForm
-      variant="glass"
-      color="indigo"
-      title="Create an account"
-      subtitle="Start your 14-day free trial. No credit card required."
-      bgImage="https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1600,c_limit/v1790146210/photo-1506744038136-46273834b3fb-1790146212208.jpg"
-      loginHref="#"
-      termsHref="#"
-      privacyHref="#"
-      onSubmit={handleSubmit}
-      onSocialSignUp={handleSocialSignUp}
-    />
+    <div className="w-full max-w-full flex items-center justify-center min-h-[600px] transition-colors duration-300 relative overflow-hidden rounded-2xl p-0">
+      <div className="relative z-10 w-full max-w-full min-w-0 h-full flex justify-center overflow-hidden">
+        <RegisterForm
+          variant="glass"
+          title="Create an account"
+          subtitle="Start your 14-day free trial. No credit card required."
+          bgImage="https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1600,c_limit/v1790146210/photo-1506744038136-46273834b3fb-1790146212208.jpg"
+          loginHref="#"
+          termsHref="#"
+          privacyHref="#"
+          onSubmit={handleSubmit}
+          onSocialSignUp={handleSocialSignUp}
+        />
+      </div>
+    </div>
   );
 }`;
 
@@ -542,18 +578,21 @@ export default function LiquidGlassRegisterPage() {
   };
 
   return (
-    <RegisterForm
-      variant="liquid-glass"
-      color="indigo"
-      title="Create an account"
-      subtitle="Start your 14-day free trial. No credit card required."
-      bgImage="https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1600,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg"
-      loginHref="#"
-      termsHref="#"
-      privacyHref="#"
-      onSubmit={handleSubmit}
-      onSocialSignUp={handleSocialSignUp}
-    />
+    <div className="w-full max-w-full flex items-center justify-center min-h-[600px] transition-colors duration-300 relative overflow-hidden rounded-2xl p-0">
+      <div className="relative z-10 w-full max-w-full min-w-0 h-full flex justify-center overflow-hidden">
+        <RegisterForm
+          variant="liquid-glass"
+          title="Create an account"
+          subtitle="Start your 14-day free trial. No credit card required."
+          bgImage="https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1600,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg"
+          loginHref="#"
+          termsHref="#"
+          privacyHref="#"
+          onSubmit={handleSubmit}
+          onSocialSignUp={handleSocialSignUp}
+        />
+      </div>
+    </div>
   );
 }`;
 
@@ -573,18 +612,21 @@ export default function RibbonDriftRegisterPage() {
   };
 
   return (
-    <RegisterForm
-      variant="ribbon-drift"
-      color="indigo"
-      heading="Create your account"
-      lead="Set up a role, add your screening questions, and let AI interview every qualified applicant."
-      image="https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1793701432/register-hero-1793701431524.png"
-      loginHref="#"
-      termsHref="#"
-      privacyHref="#"
-      onSubmit={handleSubmit}
-      onGoogle={handleGoogleSignUp}
-    />
+    <div className="w-full max-w-full flex items-center justify-center min-h-[600px] transition-colors duration-300 relative overflow-hidden rounded-2xl p-0">
+      <div className="relative z-10 w-full max-w-full min-w-0 h-full flex justify-center overflow-hidden">
+        <RegisterForm
+          variant="ribbon-drift"
+          heading="Create your account"
+          lead="Set up a role, add your screening questions, and let AI interview every qualified applicant."
+          image="https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1793701432/register-hero-1793701431524.png"
+          loginHref="#"
+          termsHref="#"
+          privacyHref="#"
+          onSubmit={handleSubmit}
+          onGoogle={handleGoogleSignUp}
+        />
+      </div>
+    </div>
   );
 }`;
 

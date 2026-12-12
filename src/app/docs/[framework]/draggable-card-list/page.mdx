@@ -10,36 +10,116 @@ import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 
 A list of rows or cards you reorder by dragging, with spring dragging and a keyboard-friendly grip. For columns, see <DocLink to="kanban-board">Kanban Board</DocLink>.
 
+export const toMotionList = (code) => code.replace("@/components/custom/draggable-card-list", "@/components/custom/motion/draggable-card-list");
+
 export const usageList = `import DraggableCardList, { type DraggableCardItem } from "@/components/custom/draggable-card-list";
+import { DatabaseIcon, GaugeIcon, LayersIcon, ShieldCheckIcon } from "@/components/custom/ui/animated-icons";
 
 const items: DraggableCardItem[] = [
-  { id: "1", title: "System performance audit", description: "Split the bundle and bring LCP under 0.8 s.", date: "Aug 30", badge: "Performance" },
-  { id: "2", title: "Security vulnerability patch", description: "Upgrade dependencies and rotate API tokens.", date: "Aug 31", badge: "Security" },
-  { id: "3", title: "Component library release", description: "Publish 2.4 with dark mode tokens.", date: "Sep 2", badge: "Library" },
+  {
+    id: "1",
+    title: "System performance audit",
+    description: "Split the bundle, bring LCP under 0.8 s and drop unused assets.",
+    date: "Aug 30",
+    badge: "Performance",
+    hue: 70,
+    icon: <GaugeIcon className="size-5" />,
+  },
+  {
+    id: "2",
+    title: "Security vulnerability patch",
+    description: "Upgrade dependencies, sanitise input and rotate API tokens.",
+    date: "Aug 31",
+    badge: "Security",
+    hue: 160,
+    icon: <ShieldCheckIcon className="size-5" />,
+  },
+  {
+    id: "3",
+    title: "Component library release",
+    description: "Publish 2.4 with dark mode tokens and accessible roles.",
+    date: "Sep 2",
+    badge: "Library",
+    hue: 295,
+    icon: <LayersIcon className="size-5" />,
+  },
+  {
+    id: "4",
+    title: "Database schema migration",
+    description: "Run the zero-downtime index build and partition the events table.",
+    date: "Sep 4",
+    badge: "Database",
+    hue: 250,
+    icon: <DatabaseIcon className="size-5" />,
+    linkText: "View migration plan",
+    linkUrl: "#",
+  },
 ];
 
 export default function Backlog() {
   return (
-    <DraggableCardList
-      items={items}
-      variant="list"
-      title="This week"
-      subtitle="Drag a row, or use the arrow keys on its grip."
-      onReorder={(next) => console.log(next.map((i) => i.id))}
-    />
+    <div className="mx-auto w-full max-w-4xl">
+      <DraggableCardList
+        items={items}
+        variant="list"
+        title="This week"
+        subtitle="Drag a row, or use the arrow keys on its grip."
+        onReorder={(next) => console.log(next.map((i) => i.id))}
+      />
+    </div>
   );
 }`;
 
 export const usageCards = `import DraggableCardList, { type DraggableCardItem } from "@/components/custom/draggable-card-list";
-import { ShieldCheckIcon, GaugeIcon } from "@/components/custom/ui/animated-icons";
+import { DatabaseIcon, GaugeIcon, LayersIcon, ShieldCheckIcon } from "@/components/custom/ui/animated-icons";
 
 const items: DraggableCardItem[] = [
-  { id: "1", title: "System performance audit", description: "Split the bundle and bring LCP under 0.8 s.", badge: "Performance", icon: <GaugeIcon className="size-5" /> },
-  { id: "2", title: "Security vulnerability patch", description: "Upgrade dependencies and rotate API tokens.", badge: "Security", icon: <ShieldCheckIcon className="size-5" /> },
+  {
+    id: "1",
+    title: "System performance audit",
+    description: "Split the bundle, bring LCP under 0.8 s and drop unused assets.",
+    date: "Aug 30",
+    badge: "Performance",
+    hue: 70,
+    icon: <GaugeIcon className="size-5" />,
+  },
+  {
+    id: "2",
+    title: "Security vulnerability patch",
+    description: "Upgrade dependencies, sanitise input and rotate API tokens.",
+    date: "Aug 31",
+    badge: "Security",
+    hue: 160,
+    icon: <ShieldCheckIcon className="size-5" />,
+  },
+  {
+    id: "3",
+    title: "Component library release",
+    description: "Publish 2.4 with dark mode tokens and accessible roles.",
+    date: "Sep 2",
+    badge: "Library",
+    hue: 295,
+    icon: <LayersIcon className="size-5" />,
+  },
+  {
+    id: "4",
+    title: "Database schema migration",
+    description: "Run the zero-downtime index build and partition the events table.",
+    date: "Sep 4",
+    badge: "Database",
+    hue: 250,
+    icon: <DatabaseIcon className="size-5" />,
+    linkText: "View migration plan",
+    linkUrl: "#",
+  },
 ];
 
 export default function Roadmap() {
-  return <DraggableCardList items={items} variant="cards" dragHandlePosition="right" />;
+  return (
+    <div className="mx-auto w-full max-w-4xl">
+      <DraggableCardList items={items} variant="cards" dragHandlePosition="right" />
+    </div>
+  );
 }`;
 
 <ExampleShowcase minHeight={520}
@@ -57,7 +137,7 @@ export default function Roadmap() {
         { prop: "variant", value: '"list"', effect: "keeps the rows in one tray; `cards` gives each item its own card." },
       ],
       props: { variant: "list", title: "This week", subtitle: "Drag a row, or use the arrow keys on its grip." },
-      usage: usageList,
+      usage: { gsap: usageList, motion: toMotionList(usageList) },
       code: extractMotionCode("src/components/custom/draggable-card-list.tsx"),
     },
     {
@@ -69,7 +149,7 @@ export default function Roadmap() {
         { prop: "dragHandlePosition", value: '"right"', effect: "moves the grip to the other side." },
       ],
       props: { variant: "cards", dragHandlePosition: "right" },
-      usage: usageCards,
+      usage: { gsap: usageCards, motion: toMotionList(usageCards) },
       code: extractMotionCode("src/components/custom/draggable-card-list.tsx"),
     },
   ]}

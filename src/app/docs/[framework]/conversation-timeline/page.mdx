@@ -13,29 +13,6 @@ export const metadata = docsPageMetadata("conversation-timeline", {
 
 A compact message minimap rail (`ConversationTimeline`) that expands on hover or focus into a labelled checkpoint list without shifting layout width.
 
-export const usageDefault = `"use client";
-
-import { ConversationTimeline } from "@/components/custom/blocks/ConversationTimelineBlock";
-import { useState } from "react";
-
-const checkpoints = [
-  { id: "1", role: "system",    label: "System prompt" },
-  { id: "2", role: "user",      label: "Can you help me set up auth?" },
-  { id: "3", role: "assistant", label: "Of course - let me walk you through it" },
-] as const;
-
-export default function ChatMinimap() {
-  const [activeId, setActiveId] = useState("2");
-
-  return (
-    <ConversationTimeline
-      checkpoints={checkpoints}
-      activeId={activeId}
-      onSelect={setActiveId}
-    />
-  );
-}`;
-
 {/* A longer conversation, so the rail has enough rows to show its density and scrolling. Shared by the two snippets below; each one is still a whole file. */}
 
 export const timelineData = `const checkpoints: TimelineCheckpoint[] = [
@@ -54,6 +31,27 @@ export const timelineData = `const checkpoints: TimelineCheckpoint[] = [
   { id: "13", role: "assistant", label: "signOut() in a server action" },
   { id: "14", role: "user", label: "Perfect, thanks!" },
 ];`;
+
+export const usageDefault = `"use client";
+
+import { useState } from "react";
+import { ConversationTimeline, type TimelineCheckpoint } from "@/components/custom/blocks/ConversationTimelineBlock";
+
+${timelineData}
+
+export default function ChatMinimap() {
+  const [activeId, setActiveId] = useState("2");
+
+  return (
+    <ConversationTimeline
+      checkpoints={checkpoints}
+      activeId={activeId}
+      onSelect={setActiveId}
+      side="right"
+      accent="var(--primary)"
+    />
+  );
+}`;
 
 export const usageLeft = `"use client";
 
@@ -96,18 +94,20 @@ export default function DenseRail() {
       checkpoints={checkpoints}
       activeId={activeId}
       onSelect={setActiveId}
-      rowHeight={28}
-      collapsedRowHeight={8}
-      visibleCount={8}
-      labelWidth={200}
+      side="right"
+      accent="var(--primary)"
+      rowHeight={24}
+      collapsedRowHeight={10}
+      visibleCount={10}
+      labelWidth={240}
     />
   );
 }`;
 
 export const usageChat = `"use client";
 
-import { ConversationTimeline } from "@/components/custom/blocks/ConversationTimelineBlock";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { ConversationTimeline, type TimelineCheckpoint } from "@/components/custom/blocks/ConversationTimelineBlock";
 
 const WIDE = "(min-width: 640px)";
 const subscribeWide = (onChange: () => void) => {
@@ -118,18 +118,30 @@ const subscribeWide = (onChange: () => void) => {
 const useIsWide = () =>
   useSyncExternalStore(subscribeWide, () => window.matchMedia(WIDE).matches, () => true);
 
-const messages = [
-  { id: "1", role: "system",    label: "System prompt",            body: "You are a helpful engineering assistant." },
-  { id: "2", role: "user",      label: "Can you help me set up auth?", body: "Can you help me set up auth? I'm on Next.js 15." },
-  { id: "3", role: "assistant", label: "Of course - let me walk you through it", body: "Of course - first we'll pick a provider…" },
-  // …
-] as const;
+const messages: Array<TimelineCheckpoint & { body: string }> = [
+  { id: "1", role: "system", label: "System prompt", body: "You are a helpful engineering assistant." },
+  { id: "2", role: "user", label: "Can you help me set up auth?", body: "Can you help me set up auth? I'm on Next.js 15 with the app router." },
+  { id: "3", role: "assistant", label: "Of course - let me walk you through it", body: "Of course - let me walk you through it. First we'll pick a provider, then wire the session middleware." },
+  { id: "4", role: "user", label: "Let's go with GitHub OAuth", body: "Let's go with GitHub OAuth. We already have an org app registered." },
+  { id: "5", role: "assistant", label: "Create the OAuth app callback", body: "Great. Set the callback URL to /api/auth/callback/github and grab the client id and secret." },
+  { id: "6", role: "user", label: "Where do the secrets go?", body: "Where do the secrets go? .env.local or the platform's secret store?" },
+  { id: "7", role: "assistant", label: "Use .env.local for dev, secrets store in prod", body: "Use .env.local for dev and your platform's secret store in prod. Never commit either." },
+  { id: "8", role: "user", label: "How do I protect a route?", body: "How do I protect a route so only signed-in users can see the dashboard?" },
+  { id: "9", role: "assistant", label: "Add middleware.ts with a matcher", body: "Add middleware.ts with a matcher for /dashboard/:path* and redirect when there's no session." },
+  { id: "10", role: "user", label: "Can I read the session in a server component?", body: "Can I read the session in a server component, or only on the client?" },
+  { id: "11", role: "assistant", label: "Yes - call auth() on the server", body: "Yes - call auth() at the top of the server component; it reads the cookie for you." },
+  { id: "12", role: "user", label: "What about sign-out?", body: "What about sign-out? I'd like a button in the header." },
+  { id: "13", role: "assistant", label: "signOut() in a server action", body: "Wrap signOut() in a server action and bind it to a form button - no client JS needed." },
+  { id: "14", role: "user", label: "Perfect, thanks!", body: "Perfect, thanks! That's exactly what I needed." },
+];
 
 const roleStyle: Record<string, string> = {
   user: "self-end bg-primary text-primary-foreground",
-  assistant: "self-start bg-muted text-foreground",
+  assistant: "self-start bg-[#F7F7F6] text-foreground dark:bg-background/50",
   system: "self-center bg-transparent text-[11px] font-mono uppercase tracking-wider text-muted-foreground",
 };
+
+const accent = "var(--primary)";
 
 // The rail as a minimap: selecting a mark scrolls its message into view.
 export default function ChatWithMinimap() {
@@ -154,24 +166,26 @@ export default function ChatWithMinimap() {
   }, [activeId]);
 
   return (
-    <div className="flex items-start gap-3 sm:gap-6">
+    <div className="flex w-full max-w-2xl items-start gap-3 rounded-[1.75rem] bg-card p-3 ring-1 ring-[#F7F7F6] shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] dark:ring-border/60 sm:gap-6 sm:p-5">
       <ConversationTimeline
         checkpoints={messages}
         activeId={activeId}
         onSelect={setActiveId}
+        accent={accent}
         labelWidth={200}
         showLabels={isWide}
         className="shrink-0"
       />
-      {/* p-1.5 leaves room for the active bubble's ring inside the scroller */}
-      <div ref={scrollerRef} className="flex h-72 min-w-0 flex-1 flex-col gap-2 overflow-y-auto p-1.5">
+      {/* p-1.5 leaves room for the active bubble's 4px ring — a scroll container clips anything outside its padding box. */}
+      <div ref={scrollerRef} className="flex h-88 min-w-0 flex-1 flex-col gap-2 overflow-y-auto p-1.5 [scrollbar-width:thin]">
         {messages.map((m) => (
           <div
             key={m.id}
             ref={(el) => { refs.current[m.id] = el; }}
             onClick={() => setActiveId(m.id)}
-            className={\`max-w-[85%] cursor-pointer rounded-2xl px-3.5 py-2 text-[13px] leading-relaxed [overflow-wrap:anywhere] transition-all \${roleStyle[m.role ?? "assistant"]}\`}
-            style={m.id === activeId && m.role !== "system" ? { boxShadow: "0 0 0 2px var(--card), 0 0 0 4px var(--primary)" } : undefined}
+            // overflow-wrap:anywhere breaks paths and URLs that have no spaces.
+            className={\`max-w-[85%] cursor-pointer rounded-2xl px-3.5 py-2 text-[13px] leading-relaxed [overflow-wrap:anywhere] transition-[box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] \${roleStyle[m.role ?? "assistant"]}\`}
+            style={m.id === activeId && m.role !== "system" ? { boxShadow: \`0 0 0 2px var(--card), 0 0 0 4px \${accent}\` } : undefined}
           >
             {m.body}
           </div>

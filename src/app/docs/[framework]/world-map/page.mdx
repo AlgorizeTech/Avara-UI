@@ -48,8 +48,17 @@ ${mapDataSource}
 
 export default function AnalyticsDashboard() {
   return (
-    <div className="w-full h-[500px]">
-      <DataMaps dataPoints={mapData} metrics={metrics} variant="fill" zoom={2} center={[30, 0]} />
+    <div className="h-[500px] w-full">
+      <DataMaps
+        variant="fill"
+        zoomable={false}
+        scrollWheelZoom={false}
+        dataPoints={mapData}
+        metrics={metrics}
+        zoom={2}
+        center={[30, 0]}
+        mapId="map-fill"
+      />
     </div>
   );
 }`;
@@ -65,7 +74,20 @@ ${mapDataSource}
 export default function DensityMap() {
   // \`dots\` places a pulsing marker at each country's centroid instead of
   // filling the polygon — better when the regions are small or crowded.
-  return <DataMaps dataPoints={mapData} metrics={metrics} variant="dots" zoom={2} center={[30, 0]} />;
+  return (
+    <div className="h-[500px] w-full">
+      <DataMaps
+        variant="dots"
+        zoomable={false}
+        scrollWheelZoom={false}
+        dataPoints={mapData}
+        metrics={metrics}
+        zoom={2}
+        center={[30, 0]}
+        mapId="map-dots"
+      />
+    </div>
+  );
 }`;
 
 export const usageZoomable = `import {
@@ -81,16 +103,18 @@ export default function ZoomableMap() {
   // \`scrollWheelZoom\` also binds the wheel, which you may want off inside a
   // scrolling page.
   return (
-    <DataMaps
-      dataPoints={mapData}
-      metrics={metrics}
-      variant="fill"
-      zoomable
-      scrollWheelZoom
-      zoom={2}
-      minZoom={1}
-      maxZoom={8}
-    />
+    <div className="h-[500px] w-full">
+      <DataMaps
+        variant="fill"
+        zoomable
+        scrollWheelZoom
+        dataPoints={mapData}
+        metrics={metrics}
+        zoom={2}
+        center={[30, 0]}
+        mapId="map-zoomable"
+      />
+    </div>
   );
 }`;
 

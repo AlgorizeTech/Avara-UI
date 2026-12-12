@@ -13,13 +13,12 @@ An interactive 3D **Book Flip** component simulating realistic book page turns, 
 export const usageDefault = `import BookFlip, { type PageFlipLeaf } from "@/components/custom/book-flip";
 
 const samplePages: PageFlipLeaf[] = [
-  // 1. FRONT COVER (First leaf in array = Front Cover Photo & Metadata)
   {
     id: 1,
-    frontImage: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146211/photo-1518709268805-4e9042af9f23-1790146212209.jpg", // <-- FRONT COVER PHOTO
-    backImage: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790145141/photo-1448375240586-882707db888b-1790145143491.jpg",  // <-- Inside Left Page Photo
-    frontTitle: "TERRA INCOGNITA", // <-- Front Cover Title
-    frontSubtitle: "A Visual Exploration of Earth's Remote Frontiers",
+    frontImage: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146211/photo-1518709268805-4e9042af9f23-1790146212209.jpg",
+    backImage: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790145141/photo-1448375240586-882707db888b-1790145143491.jpg",
+    frontTitle: "TERRA INCOGNITA",
+    frontSubtitle: "A Visual Exploration of Earth's Most Remote Frontiers",
     frontBadge: "LIMITED EDITION",
     frontColor: "from-amber-400 to-yellow-600",
     backTitle: "Whispering Evergreens",
@@ -27,11 +26,10 @@ const samplePages: PageFlipLeaf[] = [
     backBadge: "Plate 01",
     backColor: "from-emerald-500 to-teal-600",
   },
-  // 2. INSIDE PAGES / PLATES
   {
     id: 2,
-    frontImage: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790145141/photo-1434394354979-a235cd36269d-1790145143490.jpg", // <-- Inside Right Page Photo
-    backImage: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790145141/photo-1469854523086-cc02fe5d8800-1790145143492.jpg",  // <-- Inside Left Page Photo
+    frontImage: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790145141/photo-1434394354979-a235cd36269d-1790145143490.jpg",
+    backImage: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790145141/photo-1469854523086-cc02fe5d8800-1790145143492.jpg",
     frontTitle: "Cascading Emerald",
     frontSubtitle: "Basalt Columns & Rainforest Mist",
     frontBadge: "Plate 02",
@@ -54,16 +52,67 @@ const samplePages: PageFlipLeaf[] = [
     backBadge: "Plate 05",
     backColor: "from-blue-500 to-indigo-600",
   },
-  // 3. BACK COVER (Last leaf in array = Back Cover Photo & Metadata)
   {
     id: 4,
-    frontImage: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146210/photo-1509316975850-ff9c5deb0cd9-1790146212209.jpg", // <-- Inside Right Page Photo
-    backImage: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790145141/photo-1451187580459-43490279c0fa-1790145143491.jpg",  // <-- BACK COVER PHOTO
+    frontImage: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146210/photo-1509316975850-ff9c5deb0cd9-1790146212209.jpg",
+    backImage: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146210/photo-1507525428034-b723cf961d3e-1790146212208.jpg",
     frontTitle: "Velvet Saharas",
     frontSubtitle: "Wind Sculpted Dunes & Sunset Glow",
     frontBadge: "Plate 06",
     frontColor: "from-amber-600 to-yellow-500",
-    backTitle: "THE INFINITE COSMOS", // <-- Back Cover Title
+    backTitle: "Azure Lagoons",
+    backSubtitle: "Coral Gardens & Crystal Waters",
+    backBadge: "Plate 07",
+    backColor: "from-cyan-500 to-blue-500",
+  },
+  {
+    id: 5,
+    frontImage: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790145142/photo-1500530855697-b586d89ba3ee-1790145143493.jpg",
+    backImage: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146210/photo-1506744038136-46273834b3fb-1790146212208.jpg",
+    frontTitle: "Zen Bamboo Sanctuary",
+    frontSubtitle: "Whispering Canopy & Sunlit Paths",
+    frontBadge: "Plate 08",
+    frontColor: "from-emerald-600 to-lime-600",
+    backTitle: "Alpine Glaciers",
+    backSubtitle: "Glacial Reflections & Peak Shadows",
+    backBadge: "Plate 09",
+    backColor: "from-sky-500 to-blue-600",
+  },
+  {
+    id: 6,
+    frontImage: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790145142/photo-1476820865390-c52aeebb9891-1790145143492.jpg",
+    backImage: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790145141/photo-1454496522488-7a8e488e8606-1790145143491.jpg",
+    frontTitle: "Golden Autumn",
+    frontSubtitle: "Amber Woods & Crisp Air",
+    frontBadge: "Plate 10",
+    frontColor: "from-amber-500 to-orange-600",
+    backTitle: "Nordic Glaciers",
+    backSubtitle: "Fjord Passages & Ice Peaks",
+    backBadge: "Plate 11",
+    backColor: "from-cyan-600 to-teal-700",
+  },
+  {
+    id: 7,
+    frontImage: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790145140/photo-1426604966848-d7adac402bff-1790145143490.jpg",
+    backImage: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146211/photo-1519681393784-d120267933ba-1790146212210.jpg",
+    frontTitle: "Wilderness Meadows",
+    frontSubtitle: "Alpine Wildflowers & Valley Breezes",
+    frontBadge: "Plate 12",
+    frontColor: "from-green-500 to-emerald-600",
+    backTitle: "Starlit Peaks",
+    backSubtitle: "Cosmic Heavens Above Mountain Ridges",
+    backBadge: "Plate 13",
+    backColor: "from-indigo-600 to-violet-700",
+  },
+  {
+    id: 8,
+    frontImage: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790145142/photo-1495616811223-4d98c6e9c869-1790145143493.jpg",
+    backImage: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790145141/photo-1451187580459-43490279c0fa-1790145143491.jpg",
+    frontTitle: "Twilight Solitude",
+    frontSubtitle: "Ocean Horizon & Evening Glow",
+    frontBadge: "Plate 14",
+    frontColor: "from-rose-500 to-purple-600",
+    backTitle: "THE INFINITE COSMOS",
     backSubtitle: "Published by Avara Fine Art Press",
     backBadge: "HARDCOVER MONOGRAPH",
     backColor: "from-purple-600 to-violet-800",
@@ -72,29 +121,31 @@ const samplePages: PageFlipLeaf[] = [
 
 export default function BookFlipDemo() {
   return (
-    <BookFlip
-      pages={samplePages}
-      defaultTurnedIndex={0}
-      pageWidth={260}
-      pageHeight={380}
-      perspective={1400}
-      peekAngle={14}
-      turnAngle={180}
-      duration={0.7}
-      easing="cubic-bezier(0.4, 0, 0.2, 1)"
-      spineShift={true}
-      radius="8px"
-      showPageNumbers={true}
-      showSpineBinding={true}
-      autoplay={false}
-      autoplayInterval={3500}
-      pauseOnHover={true}
-      interactive={true}
-      showControls={true}
-      onPageChange={(turnedCount, totalLeaves) => {
-        console.log(\`Page flipped: \${turnedCount} / \${totalLeaves}\`);
-      }}
-    />
+    <div className="w-full min-h-[500px] flex items-center justify-center p-4">
+      <BookFlip
+        pages={samplePages}
+        defaultTurnedIndex={0}
+        pageWidth={260}
+        pageHeight={380}
+        perspective={1400}
+        peekAngle={14}
+        turnAngle={180}
+        duration={0.7}
+        easing="cubic-bezier(0.4, 0, 0.2, 1)"
+        spineShift={true}
+        radius="8px"
+        showPageNumbers={true}
+        showSpineBinding={true}
+        autoplay={false}
+        autoplayInterval={3500}
+        pauseOnHover={true}
+        interactive={true}
+        showControls={true}
+        onPageChange={(turnedCount, totalLeaves) => {
+          console.log(\`Page flipped: \${turnedCount} / \${totalLeaves}\`);
+        }}
+      />
+    </div>
   );
 }`;
 

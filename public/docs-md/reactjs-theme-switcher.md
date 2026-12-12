@@ -129,7 +129,7 @@ All 5 options as live previews: https://avaraui.com/view/theme-switcher
 
 **Gotchas:**
 
-- All three are looks of the one `theme-switcher` item: install it once and set `variant` from the index.
+- All five are looks of the one `theme-switcher` item: install it once and set `variant` from the index.
 - `dropdown`, `pill` and `cards` offer the `system` option, so users can follow their OS setting; `icon` and `day-night` toggle light and dark only.
 
 ### The 5 variants

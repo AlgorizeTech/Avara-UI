@@ -19,12 +19,18 @@ export const viewerData = `const images = [
   { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790516397/baby-pink-shows-1790516403806.jpg", alt: "Baby pink running shoe" },
 ];`;
 
-export const usage = (variant) => `import { ImageViewer } from "@/components/custom/blocks/ImageViewerBlock";
+export const usage = (variant, defaultImage) => `import { ImageViewer } from "@/components/custom/blocks/ImageViewerBlock";
 
 ${viewerData}
 
 export default function Example() {
-  return <ImageViewer variant="${variant}" images={images} />;
+  return (
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-3xl p-4 sm:p-6 md:p-8">
+        <ImageViewer variant="${variant}" images={images}${defaultImage === undefined ? "" : ` defaultImage={${defaultImage}}`} />
+      </div>
+    </div>
+  );
 }`;
 
 <ExampleShowcase minHeight={380} headingLevel={2}
@@ -63,7 +69,7 @@ export default function Example() {
       ],
       props: { variant: "carousel", defaultImage: 1 },
       ground: "stone",
-      usage: usage("carousel"),
+      usage: usage("carousel", 1),
     },
     {
       title: "Mosaic",
@@ -83,7 +89,7 @@ export default function Example() {
       ],
       props: { variant: "viewer", defaultImage: 2 },
       ground: "stone",
-      usage: usage("viewer"),
+      usage: usage("viewer", 2),
     },
   ]}
 />

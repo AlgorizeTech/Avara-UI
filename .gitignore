@@ -12,6 +12,7 @@
 !.yarn/plugins
 !.yarn/releases
 !.yarn/versions
+pnpm-debug.log*
 
 # testing
 /coverage
@@ -57,3 +58,4 @@ pnpm-lock.yaml
 .gitignore
 package-lock.json
 pnpm-lock.yaml
+USAGE-AND-DESIGN-AUDIT.md

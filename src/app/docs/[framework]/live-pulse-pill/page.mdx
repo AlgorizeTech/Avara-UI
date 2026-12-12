@@ -71,14 +71,18 @@ const PARTICIPANTS: LiveParticipant[] = [
 
 export default function LivePulsePillDemo() {
   return (
-    <LivePulsePill
-      variant="solid"
-      participants={PARTICIPANTS}
-      title="Live Session"
-      actionLabel="Join Now"
-      count="+4"
-      onJoin={() => alert("Joined session!")}
-    />
+    <div className="w-full">
+      <div className="mx-auto flex min-h-[200px] w-full max-w-xl items-center justify-center p-4 sm:p-6 md:p-8">
+        <LivePulsePill
+          variant="solid"
+          participants={PARTICIPANTS}
+          title="Live Session"
+          actionLabel="Join Now"
+          count="+4"
+          onJoin={() => alert("Joined session!")}
+        />
+      </div>
+    </div>
   );
 }`;
 

@@ -32,14 +32,14 @@ const STATS: BentoStat[] = [
   { value: "220+", caption: "Reps taking calls for clients today", tone: "ink", ornament: "drops" },
 ];
 
-const PLANS: [BentoPlan, BentoPlan?] = [
+const PLANS: [BentoPlan, BentoPlan] = [
   {
     rank: "#2",
     name: "Growth",
     price: "$3,200",
     note: "A promised 8–12 vetted prospects every month",
     image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790148864/photo-1618005182384-a83a8bd57fbe-1790148865111.jpg",
-    benefits: ["Prospect vetting", "Meeting scheduling", "Script split-testing", "Account research", "Cold email sequences"],
+    benefits: ["Prospect vetting", "Account research", "Cold email sequences"],
     action: "Get started",
   },
   { rank: "#3", name: "Scale", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790145140/photo-1550684848-fac1c5b4e853-1790145143489.jpg" },
@@ -48,15 +48,15 @@ const PLANS: [BentoPlan, BentoPlan?] = [
 // Four photos and two figure discs make six cells — an even count keeps the
 // high/low rhythm intact across the loop.
 const TEAM = [
-  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_500,c_limit/v1790166049/pexels-photo-7688336-1790166052227.jpg", alt: "Overhead view of a workspace" },
+  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_500,c_limit/v1790166049/pexels-photo-7688336-1790166052227.jpg", alt: "Overhead view of a workspace with a laptop, notebook and mug" },
   { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_500,c_limit/v1790166049/pexels-photo-8867434-1790166052229.jpg", alt: "A pair of reps working side by side" },
-  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_500,c_limit/v1790166049/pexels-photo-7658387-1790166052226.jpg", alt: "Lena on the phone" },
-  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_500,c_limit/v1790166049/pexels-photo-7709086-1790166052228.jpg", alt: "Omar at his laptop" },
+  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_500,c_limit/v1790166049/pexels-photo-7658387-1790166052226.jpg", alt: "A rep on the phone, grinning at a teammate" },
+  { src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_500,c_limit/v1790166049/pexels-photo-7709086-1790166052228.jpg", alt: "A rep typing away at a laptop" },
 ];`;
 
 {/* The Phone card's button navigates, which is the one line that differs between a Next.js app and a React Router one. */}
 
-export const bentoJsx = (onAction) => `    <BentoShowcase className="rounded-[36px]">
+export const bentoJsx = (onAction) => `    <BentoShowcase className="max-w-6xl rounded-[36px]">
       <BentoShowcase.Hero
         label="Managed call centre"
         photo={"https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_900,c_limit/v1790145139/pexels-photo-7709208-1790145143489.jpg"}
@@ -75,7 +75,7 @@ export const bentoJsx = (onAction) => `    <BentoShowcase className="rounded-[36
 
       <BentoShowcase.CaseStudies rating={5} reviews={42} items={CASE_STUDIES} />
 
-      <BentoShowcase.Headline label="Call handling" photo={"https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790166050/pexels-photo-8867482-1790166052229.jpg"} photoAlt="The call team at work">
+      <BentoShowcase.Headline label="Call handling" photo={"https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790166050/pexels-photo-8867482-1790166052229.jpg"} photoAlt="The call team at work, wearing headsets">
         We pick up the
         <br />
         phone while you <em>grow the company</em>
@@ -88,35 +88,20 @@ export const bentoJsx = (onAction) => `    <BentoShowcase className="rounded-[36
       <BentoShowcase.Team photos={TEAM} stat={{ value: "96%", caption: "Calls resolved inside target time" }} />
     </BentoShowcase>`;
 
-export const usageSection = {
-  nextjs: `"use client";
+export const usageSection = `"use client";
 
-import { useRouter } from "next/navigation";
 import { BentoShowcase, type BentoPlan, type BentoStat } from "@/components/custom/blocks/BentoShowcaseBlock";
 
 ${bentoData}
 
-export default function Showcase() {
-  const router = useRouter();
-
-  return (
-${bentoJsx('() => router.push("/pricing")')}
-  );
-}
-`,
-  reactjs: `import { BentoShowcase, type BentoPlan, type BentoStat } from "@/components/custom/blocks/BentoShowcaseBlock";
-
-${bentoData}
-
-// A plain navigation, so this runs in any Vite app. With React Router, call
-// useNavigate() and use navigate("/pricing") instead.
+// A plain navigation, so this runs in any app. In Next.js use useRouter() from
+// next/navigation and router.push("/pricing"); with React Router, useNavigate().
 export default function Showcase() {
   return (
 ${bentoJsx('() => window.location.assign("/pricing")')}
   );
 }
-`,
-};
+`;
 
 <ExampleShowcase headingLevel={2}
   name="bento-showcase"

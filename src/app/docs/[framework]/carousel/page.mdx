@@ -52,49 +52,132 @@ const sampleImages = [
 
 export default function ImageCarouselDemo() {
   return (
-        <ImageCarousel
-      images={sampleImages}
-      autoPlay={true}
-      autoPlayInterval={3000}
-      showArrows={true}
-      showDots={true}
-    />
+    <div className="w-full">
+      <div className="mx-auto w-full p-4 sm:p-6 md:p-8">
+        <ImageCarousel images={sampleImages} autoPlay={true} autoPlayInterval={3000} />
+      </div>
+    </div>
   );
 }`;
 
 export const usageRadial = `import { RadialCarousel, type RadialCarouselItem } from "@/components/custom/carousel";
 
-const customItems: RadialCarouselItem[] = [
+const items: RadialCarouselItem[] = [
   {
     title: "Misty Pine Forest",
     category: "Nature",
     rating: "4.9",
-    price: "$120",
-    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790145141/photo-1448375240586-882707db888b-1790145143491.jpg",
+    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790145141/photo-1448375240586-882707db888b-1790145143491.jpg",
   },
   {
     title: "Lush River Valley",
     category: "Wilderness",
     rating: "4.8",
-    price: "$150",
-    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790145140/photo-1426604966848-d7adac402bff-1790145143490.jpg",
+    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790145140/photo-1426604966848-d7adac402bff-1790145143490.jpg",
   },
   {
     title: "Autumn Woodland Path",
     category: "Landscape",
     rating: "4.9",
-    price: "$95",
-    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146211/photo-1441974231531-c6227db76b6e-1790146212212.jpg",
+    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146211/photo-1441974231531-c6227db76b6e-1790146212212.jpg",
+  },
+  {
+    title: "Cascading Waterfalls",
+    category: "Sanctuary",
+    rating: "4.7",
+    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146209/photo-1469474968028-56623f02e42e-1790146212205.jpg",
+  },
+  {
+    title: "Emerald Mountain Peak",
+    category: "Expedition",
+    rating: "5.0",
+    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146210/photo-1506744038136-46273834b3fb-1790146212208.jpg",
+  },
+  {
+    title: "Serene Alpine Lake",
+    category: "Reflections",
+    rating: "4.8",
+    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146210/photo-1501785888041-af3ef285b470-1790146212207.jpg",
+  },
+  {
+    title: "Sunset Coastal Shore",
+    category: "Ocean",
+    rating: "4.9",
+    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146210/photo-1507525428034-b723cf961d3e-1790146212208.jpg",
+  },
+  {
+    title: "Northern Wilderness",
+    category: "Aurora",
+    rating: "4.9",
+    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146210/photo-1517411032315-54ef2cb783bb-1790146212209.jpg",
+  },
+  {
+    title: "Golden Desert Dunes",
+    category: "Landscape",
+    rating: "4.6",
+    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146210/photo-1509316975850-ff9c5deb0cd9-1790146212209.jpg",
+  },
+  {
+    title: "Grand Canyon River",
+    category: "Sanctuary",
+    rating: "4.8",
+    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146210/photo-1472214103451-9374bd1c798e-1790146212205.jpg",
+  },
+  {
+    title: "Alpine Cloud Ridge",
+    category: "Expedition",
+    rating: "4.9",
+    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790145141/photo-1464822759023-fed622ff2c3b-1790145143491.jpg",
+  },
+  {
+    title: "Tropical Lagoon Bay",
+    category: "Paradise",
+    rating: "5.0",
+    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146210/photo-1506905925346-21bda4d32df4-1790146212208.jpg",
+  },
+  {
+    title: "Mist Forest Ridge",
+    category: "Wilderness",
+    rating: "4.9",
+    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790148863/photo-1542273917363-3b1817f69a2d-1790148865110.jpg",
+  },
+  {
+    title: "Glacial Ice Valley",
+    category: "Arctic",
+    rating: "5.0",
+    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146209/photo-1483728642387-6c3bdd6c93e5-1790146212206.jpg",
+  },
+  {
+    title: "Sunlit Birch Grove",
+    category: "Forest",
+    rating: "4.8",
+    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790145142/photo-1500530855697-b586d89ba3ee-1790145143493.jpg",
+  },
+  {
+    title: "Starlight Mountain Peak",
+    category: "Cosmos",
+    rating: "4.9",
+    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146211/photo-1519681393784-d120267933ba-1790146212210.jpg",
+  },
+  {
+    title: "Volcanic Obsidian Coast",
+    category: "Geothermal",
+    rating: "4.7",
+    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146209/photo-1500382017468-9049fed747ef-1790146212206.jpg",
+  },
+  {
+    title: "Deep Canyon Oasis",
+    category: "Sanctuary",
+    rating: "4.8",
+    img: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg",
   },
 ];
 
 export default function RadialCarouselDemo() {
   return (
-        <RadialCarousel
-      items={customItems}
-      autoPlay={true}
-      autoPlayInterval={3500}
-    />
+    <div className="w-full">
+      <RadialCarousel items={items} autoPlay={true} autoPlayInterval={3500} />
+    </div>
   );
 }`;
 
@@ -120,7 +203,9 @@ const sampleSlides: HeroSlide[] = [
 
 export default function HeroCarouselDemo() {
   return (
-        <HeroCarousel slides={sampleSlides} autoPlay={true} autoPlayInterval={3000} />
+    <div className="w-full">
+      <HeroCarousel slides={sampleSlides} autoPlay={true} />
+    </div>
   );
 }`;
 
@@ -172,6 +257,8 @@ export const carousel3dItems = `const items: CarouselItem[] = [
   },
 ];`;
 
+export const toMotion = (code) => code.replace("/blocks/ThreeDCarouselBlock", "/blocks/motion/ThreeDCarouselBlock");
+
 export const usage3dDefault = `import { ThreeDCarousel, type CarouselItem } from "@/components/custom/blocks/ThreeDCarouselBlock";
 
 ${carousel3dItems}
@@ -183,60 +270,332 @@ export default function ThreeDCarouselDemo() {
 export const usageArcSweep = `import { CurvedCarousel, type CurvedCarouselCard } from "@/components/custom/blocks/CurvedCarouselBlock";
 
 const items: CurvedCarouselCard[] = [
-  { id: "card-1", title: "Misty Pine Forest", code: "001", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790145141/photo-1448375240586-882707db888b-1790145143491.jpg" },
-  { id: "card-2", title: "Alpine Mountain Reflection", code: "002", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790145141/photo-1464822759023-fed622ff2c3b-1790145143491.jpg" },
-  { id: "card-3", title: "Glacier Lake Wilderness", code: "003", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146210/photo-1506744038136-46273834b3fb-1790146212208.jpg" },
-  { id: "card-4", title: "Autumn Woodland River", code: "004", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg" },
-  { id: "card-5", title: "Golden Hour Valley", code: "005", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790150481/photo-1507272931001-fc06c17e4f43-1790150482276.jpg" },
-  { id: "card-6", title: "Mountain Ridge Sunset", code: "006", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146210/photo-1472214103451-9374bd1c798e-1790146212205.jpg" },
-  { id: "card-7", title: "Cascading Forest Waterfall", code: "007", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790145140/photo-1426604966848-d7adac402bff-1790145143490.jpg" },
-  { id: "card-8", title: "Deep Wilderness Forest", code: "008", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146211/photo-1441974231531-c6227db76b6e-1790146212212.jpg" },
-  { id: "card-9", title: "Emerald Mountain Meadow", code: "009", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146209/photo-1469474968028-56623f02e42e-1790146212205.jpg" },
-  { id: "card-10", title: "Serene Desert Canyon", code: "010", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146210/photo-1509316975850-ff9c5deb0cd9-1790146212209.jpg" },
-  { id: "card-11", title: "Sunlit Pine Woods", code: "011", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790148863/photo-1473448912268-2022ce9509d8-1790148865110.jpg" },
-  { id: "card-12", title: "Mystic Fog Peak", code: "012", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146211/photo-1519681393784-d120267933ba-1790146212210.jpg" },
+  {
+    id: "card-1",
+    title: "Misty Pine Forest",
+    code: "001",
+    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790145141/photo-1448375240586-882707db888b-1790145143491.jpg",
+  },
+  {
+    id: "card-2",
+    title: "Alpine Mountain Reflection",
+    code: "002",
+    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790145141/photo-1464822759023-fed622ff2c3b-1790145143491.jpg",
+  },
+  {
+    id: "card-3",
+    title: "Glacier Lake Wilderness",
+    code: "003",
+    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146210/photo-1506744038136-46273834b3fb-1790146212208.jpg",
+  },
+  {
+    id: "card-4",
+    title: "Autumn Woodland River",
+    code: "004",
+    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg",
+  },
+  {
+    id: "card-5",
+    title: "Golden Hour Valley",
+    code: "005",
+    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790150481/photo-1507272931001-fc06c17e4f43-1790150482276.jpg",
+  },
+  {
+    id: "card-6",
+    title: "Mountain Ridge Sunset",
+    code: "006",
+    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146210/photo-1472214103451-9374bd1c798e-1790146212205.jpg",
+  },
+  {
+    id: "card-7",
+    title: "Cascading Forest Waterfall",
+    code: "007",
+    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790145140/photo-1426604966848-d7adac402bff-1790145143490.jpg",
+  },
+  {
+    id: "card-8",
+    title: "Deep Wilderness Forest",
+    code: "008",
+    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146211/photo-1441974231531-c6227db76b6e-1790146212212.jpg",
+  },
+  {
+    id: "card-9",
+    title: "Emerald Mountain Meadow",
+    code: "009",
+    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146209/photo-1469474968028-56623f02e42e-1790146212205.jpg",
+  },
+  {
+    id: "card-10",
+    title: "Serene Desert Canyon",
+    code: "010",
+    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146210/photo-1509316975850-ff9c5deb0cd9-1790146212209.jpg",
+  },
+  {
+    id: "card-11",
+    title: "Sunlit Pine Woods",
+    code: "011",
+    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790148863/photo-1473448912268-2022ce9509d8-1790148865110.jpg",
+  },
+  {
+    id: "card-12",
+    title: "Mystic Fog Peak",
+    code: "012",
+    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146211/photo-1519681393784-d120267933ba-1790146212210.jpg",
+  },
+  {
+    id: "card-13",
+    title: "Aurora Wilderness Night",
+    code: "013",
+    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790150482/photo-1531366936337-7c912a4589a7-1790150482280.jpg",
+  },
+  {
+    id: "card-14",
+    title: "Wild Canyon River",
+    code: "014",
+    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790150480/photo-1474044159687-1ee9f3a51722-1790150482274.jpg",
+  },
+  {
+    id: "card-15",
+    title: "Snowy Alpine Ridge",
+    code: "015",
+    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790150482/photo-1530122037265-a5f1f91d3b99-1790150482279.jpg",
+  },
+  {
+    id: "card-16",
+    title: "Tranquil Forest Lake",
+    code: "016",
+    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146210/photo-1501785888041-af3ef285b470-1790146212207.jpg",
+  },
+  {
+    id: "card-17",
+    title: "Bamboo Grove Walkway",
+    code: "017",
+    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790150480/photo-1493976040374-85c8e12f0c0e-1790150482275.jpg",
+  },
+  {
+    id: "card-18",
+    title: "Serengeti Plains Nature",
+    code: "018",
+    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790150481/photo-1516426122078-c23e76319801-1790150482277.jpg",
+  },
+  {
+    id: "card-19",
+    title: "Fjords Ocean Horizon",
+    code: "019",
+    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790224415/photo-1472214103451-9374bd1c798e-1790146212205-1790224416318.webp",
+  },
+  {
+    id: "card-20",
+    title: "Tropical Island Coast",
+    code: "020",
+    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146210/photo-1507525428034-b723cf961d3e-1790146212208.jpg",
+  },
+  {
+    id: "card-21",
+    title: "Sunburst Cypress River",
+    code: "021",
+    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790224415/photo-1441974231531-c6227db76b6e-1790146212212-1790224416317.webp",
+  },
+  {
+    id: "card-22",
+    title: "Lush Mountain Slope",
+    code: "022",
+    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790148863/photo-1473448912268-2022ce9509d8-1790148865110.jpg",
+  },
+  {
+    id: "card-23",
+    title: "Crater Lake Azure",
+    code: "023",
+    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146210/photo-1506744038136-46273834b3fb-1790146212208.jpg",
+  },
+  {
+    id: "card-24",
+    title: "Highland Pine Crest",
+    code: "024",
+    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790145141/photo-1448375240586-882707db888b-1790145143491.jpg",
+  },
 ];
 
 export default function CurvedCarouselDemo() {
   return (
-    <CurvedCarousel
-      variant="arc-sweep"
-      autoPlay={true}
-      speed={1}
-      color="primary"
-      items={items}
-      className="w-full"
-    />
+    <div className="w-full">
+      <div className="mx-auto w-full p-4 sm:p-6 md:p-8">
+        <CurvedCarousel
+          variant="arc-sweep"
+          autoPlay={true}
+          speed={1}
+          color="primary"
+          items={items}
+          className="w-full"
+        />
+      </div>
+    </div>
   );
 }`;
 
 export const usageInfiniteMarquee = `import { CurvedCarousel, type CurvedCarouselCard } from "@/components/custom/blocks/CurvedCarouselBlock";
 
 const items: CurvedCarouselCard[] = [
-  { id: "card-1", title: "Misty Pine Forest", code: "001", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790145141/photo-1448375240586-882707db888b-1790145143491.jpg" },
-  { id: "card-2", title: "Alpine Mountain Reflection", code: "002", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790145141/photo-1464822759023-fed622ff2c3b-1790145143491.jpg" },
-  { id: "card-3", title: "Glacier Lake Wilderness", code: "003", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146210/photo-1506744038136-46273834b3fb-1790146212208.jpg" },
-  { id: "card-4", title: "Autumn Woodland River", code: "004", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg" },
-  { id: "card-5", title: "Golden Hour Valley", code: "005", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790150481/photo-1507272931001-fc06c17e4f43-1790150482276.jpg" },
-  { id: "card-6", title: "Mountain Ridge Sunset", code: "006", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146210/photo-1472214103451-9374bd1c798e-1790146212205.jpg" },
-  { id: "card-7", title: "Cascading Forest Waterfall", code: "007", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790145140/photo-1426604966848-d7adac402bff-1790145143490.jpg" },
-  { id: "card-8", title: "Deep Wilderness Forest", code: "008", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146211/photo-1441974231531-c6227db76b6e-1790146212212.jpg" },
-  { id: "card-9", title: "Emerald Mountain Meadow", code: "009", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146209/photo-1469474968028-56623f02e42e-1790146212205.jpg" },
-  { id: "card-10", title: "Serene Desert Canyon", code: "010", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146210/photo-1509316975850-ff9c5deb0cd9-1790146212209.jpg" },
-  { id: "card-11", title: "Sunlit Pine Woods", code: "011", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790148863/photo-1473448912268-2022ce9509d8-1790148865110.jpg" },
-  { id: "card-12", title: "Mystic Fog Peak", code: "012", image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146211/photo-1519681393784-d120267933ba-1790146212210.jpg" },
+  {
+    id: "card-1",
+    title: "Misty Pine Forest",
+    code: "001",
+    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790145141/photo-1448375240586-882707db888b-1790145143491.jpg",
+  },
+  {
+    id: "card-2",
+    title: "Alpine Mountain Reflection",
+    code: "002",
+    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790145141/photo-1464822759023-fed622ff2c3b-1790145143491.jpg",
+  },
+  {
+    id: "card-3",
+    title: "Glacier Lake Wilderness",
+    code: "003",
+    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146210/photo-1506744038136-46273834b3fb-1790146212208.jpg",
+  },
+  {
+    id: "card-4",
+    title: "Autumn Woodland River",
+    code: "004",
+    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg",
+  },
+  {
+    id: "card-5",
+    title: "Golden Hour Valley",
+    code: "005",
+    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790150481/photo-1507272931001-fc06c17e4f43-1790150482276.jpg",
+  },
+  {
+    id: "card-6",
+    title: "Mountain Ridge Sunset",
+    code: "006",
+    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146210/photo-1472214103451-9374bd1c798e-1790146212205.jpg",
+  },
+  {
+    id: "card-7",
+    title: "Cascading Forest Waterfall",
+    code: "007",
+    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790145140/photo-1426604966848-d7adac402bff-1790145143490.jpg",
+  },
+  {
+    id: "card-8",
+    title: "Deep Wilderness Forest",
+    code: "008",
+    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146211/photo-1441974231531-c6227db76b6e-1790146212212.jpg",
+  },
+  {
+    id: "card-9",
+    title: "Emerald Mountain Meadow",
+    code: "009",
+    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146209/photo-1469474968028-56623f02e42e-1790146212205.jpg",
+  },
+  {
+    id: "card-10",
+    title: "Serene Desert Canyon",
+    code: "010",
+    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146210/photo-1509316975850-ff9c5deb0cd9-1790146212209.jpg",
+  },
+  {
+    id: "card-11",
+    title: "Sunlit Pine Woods",
+    code: "011",
+    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790148863/photo-1473448912268-2022ce9509d8-1790148865110.jpg",
+  },
+  {
+    id: "card-12",
+    title: "Mystic Fog Peak",
+    code: "012",
+    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146211/photo-1519681393784-d120267933ba-1790146212210.jpg",
+  },
+  {
+    id: "card-13",
+    title: "Aurora Wilderness Night",
+    code: "013",
+    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790150482/photo-1531366936337-7c912a4589a7-1790150482280.jpg",
+  },
+  {
+    id: "card-14",
+    title: "Wild Canyon River",
+    code: "014",
+    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790150480/photo-1474044159687-1ee9f3a51722-1790150482274.jpg",
+  },
+  {
+    id: "card-15",
+    title: "Snowy Alpine Ridge",
+    code: "015",
+    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790150482/photo-1530122037265-a5f1f91d3b99-1790150482279.jpg",
+  },
+  {
+    id: "card-16",
+    title: "Tranquil Forest Lake",
+    code: "016",
+    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146210/photo-1501785888041-af3ef285b470-1790146212207.jpg",
+  },
+  {
+    id: "card-17",
+    title: "Bamboo Grove Walkway",
+    code: "017",
+    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790150480/photo-1493976040374-85c8e12f0c0e-1790150482275.jpg",
+  },
+  {
+    id: "card-18",
+    title: "Serengeti Plains Nature",
+    code: "018",
+    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790150481/photo-1516426122078-c23e76319801-1790150482277.jpg",
+  },
+  {
+    id: "card-19",
+    title: "Fjords Ocean Horizon",
+    code: "019",
+    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790224415/photo-1472214103451-9374bd1c798e-1790146212205-1790224416318.webp",
+  },
+  {
+    id: "card-20",
+    title: "Tropical Island Coast",
+    code: "020",
+    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146210/photo-1507525428034-b723cf961d3e-1790146212208.jpg",
+  },
+  {
+    id: "card-21",
+    title: "Sunburst Cypress River",
+    code: "021",
+    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1790224415/photo-1441974231531-c6227db76b6e-1790146212212-1790224416317.webp",
+  },
+  {
+    id: "card-22",
+    title: "Lush Mountain Slope",
+    code: "022",
+    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790148863/photo-1473448912268-2022ce9509d8-1790148865110.jpg",
+  },
+  {
+    id: "card-23",
+    title: "Crater Lake Azure",
+    code: "023",
+    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146210/photo-1506744038136-46273834b3fb-1790146212208.jpg",
+  },
+  {
+    id: "card-24",
+    title: "Highland Pine Crest",
+    code: "024",
+    image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790145141/photo-1448375240586-882707db888b-1790145143491.jpg",
+  },
 ];
 
 export default function InfiniteMarqueeDemo() {
   return (
-    <CurvedCarousel
-      variant="infinite-marquee"
-      autoPlay={true}
-      speed={1}
-      color="primary"
-      items={items}
-      className="w-full"
-    />
+    <div className="w-full">
+      <div className="mx-auto w-full p-4 sm:p-6 md:p-8">
+        <CurvedCarousel
+          variant="infinite-marquee"
+          autoPlay={true}
+          speed={1}
+          color="primary"
+          items={items}
+          className="w-full"
+        />
+      </div>
+    </div>
   );
 }`;
 
@@ -271,43 +630,77 @@ export default function SquircleCarouselDemo() {
   );
 }`;
 
-export const usageOrbit = `import { OrbitCarousel } from "@/components/custom/blocks/OrbitCarouselBlock";
+export const usageOrbit = `import { OrbitCarousel, type OrbitCarouselItem } from "@/components/custom/blocks/OrbitCarouselBlock";
 
-const items = [
-  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146210/photo-1506905925346-21bda4d32df4-1790146212208.jpg", title: "Dawn on the crater's edge", subtitle: "Colour floods the valley." },
-  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg", title: "A misty hike along the crest", subtitle: "Firm footing, no climbing." },
-  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790145142/photo-1500530855697-b586d89ba3ee-1790145143493.jpg", title: "Canyon off-road run", subtitle: "Until the pavement gives way." },
+const items: OrbitCarouselItem[] = [
+  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg", title: "Misty pine forest", subtitle: "Fog through the evergreens" },
+  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790145140/photo-1426604966848-d7adac402bff-1790145143490.jpg", title: "Lush river valley", subtitle: "Sunbeams over still water" },
+  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790146211/photo-1441974231531-c6227db76b6e-1790146212212.jpg", title: "Autumn woodland path", subtitle: "Golden trails in October" },
+  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790146209/photo-1469474968028-56623f02e42e-1790146212205.jpg", title: "Mountain falls", subtitle: "Spring water, no crowds" },
+  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790146210/photo-1506744038136-46273834b3fb-1790146212208.jpg", title: "Emerald peak", subtitle: "Ridges into the morning sky" },
+  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790146210/photo-1501785888041-af3ef285b470-1790146212207.jpg", title: "Alpine lake", subtitle: "Glass-calm at dawn" },
+  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790146210/photo-1507525428034-b723cf961d3e-1790146212208.jpg", title: "Coastal shore", subtitle: "Sunset on warm sand" },
+  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790146210/photo-1509316975850-ff9c5deb0cd9-1790146212209.jpg", title: "Desert dunes", subtitle: "Quiet, gold and wide" },
 ];
 
 export default function OrbitCarouselDemo() {
-  return <OrbitCarousel items={items} interval={4000} />;
+  return (
+    <div className="w-full">
+      <div className="mx-auto w-full p-4 sm:p-6 md:p-8">
+        <OrbitCarousel items={items} interval={4000} />
+      </div>
+    </div>
+  );
 }`;
 
-export const usageHoneycomb = `import { HoneycombCarousel } from "@/components/custom/blocks/HoneycombCarouselBlock";
+export const usageHoneycomb = `import { HoneycombCarousel, type HoneycombCarouselItem } from "@/components/custom/blocks/HoneycombCarouselBlock";
 
-const items = [
-  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146210/photo-1506905925346-21bda4d32df4-1790146212208.jpg", title: "Dawn on the crater's edge", subtitle: "Colour floods the valley." },
-  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg", title: "A misty hike along the crest", subtitle: "Firm footing, no climbing." },
-  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790145142/photo-1500530855697-b586d89ba3ee-1790145143493.jpg", title: "Canyon off-road run", subtitle: "Until the pavement gives way." },
+const items: HoneycombCarouselItem[] = [
+  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg", title: "Misty pine forest", subtitle: "Fog through the evergreens" },
+  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790145140/photo-1426604966848-d7adac402bff-1790145143490.jpg", title: "Lush river valley", subtitle: "Sunbeams over still water" },
+  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146211/photo-1441974231531-c6227db76b6e-1790146212212.jpg", title: "Autumn woodland path", subtitle: "Golden trails in October" },
+  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146209/photo-1469474968028-56623f02e42e-1790146212205.jpg", title: "Mountain falls", subtitle: "Spring water, no crowds" },
+  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146210/photo-1506744038136-46273834b3fb-1790146212208.jpg", title: "Emerald peak", subtitle: "Ridges into the morning sky" },
+  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146210/photo-1501785888041-af3ef285b470-1790146212207.jpg", title: "Alpine lake", subtitle: "Glass-calm at dawn" },
+  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146210/photo-1507525428034-b723cf961d3e-1790146212208.jpg", title: "Coastal shore", subtitle: "Sunset on warm sand" },
+  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146210/photo-1509316975850-ff9c5deb0cd9-1790146212209.jpg", title: "Desert dunes", subtitle: "Quiet, gold and wide" },
 ];
 
 export default function HoneycombCarouselDemo() {
-  return <HoneycombCarousel items={items} interval={4000} />;
+  return (
+    <div className="w-full">
+      <div className="mx-auto w-full p-4 sm:p-6 md:p-8">
+        <HoneycombCarousel items={items} interval={4000} />
+      </div>
+    </div>
+  );
 }`;
 
-export const usageCascade = `import { CascadeCarousel } from "@/components/custom/blocks/CascadeCarouselBlock";
+export const usageCascade = `import { CascadeCarousel, type CascadeCarouselItem } from "@/components/custom/blocks/CascadeCarouselBlock";
 
-const items = [
-  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146210/photo-1506905925346-21bda4d32df4-1790146212208.jpg", title: "Dawn on the crater's edge" },
-  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg" },
-  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790145142/photo-1500530855697-b586d89ba3ee-1790145143493.jpg", title: "Canyon off-road run" },
-  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146210/photo-1506905925346-21bda4d32df4-1790146212208.jpg" },
-  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg", title: "A misty hike" },
-  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790145142/photo-1500530855697-b586d89ba3ee-1790145143493.jpg" },
+const items: CascadeCarouselItem[] = [
+  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg", title: "Misty pines" },
+  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790145140/photo-1426604966848-d7adac402bff-1790145143490.jpg" },
+  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790146211/photo-1441974231531-c6227db76b6e-1790146212212.jpg", title: "Autumn path" },
+  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790146209/photo-1469474968028-56623f02e42e-1790146212205.jpg" },
+  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790146210/photo-1506744038136-46273834b3fb-1790146212208.jpg", title: "Emerald peak" },
+  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790146210/photo-1501785888041-af3ef285b470-1790146212207.jpg" },
+  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790146210/photo-1507525428034-b723cf961d3e-1790146212208.jpg", title: "Coastal shore" },
+  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790146210/photo-1509316975850-ff9c5deb0cd9-1790146212209.jpg" },
+  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790145141/photo-1464822759023-fed622ff2c3b-1790145143491.jpg", title: "Alpine ridge" },
+  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790146211/photo-1519681393784-d120267933ba-1790146212210.jpg" },
+  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790146210/photo-1472214103451-9374bd1c798e-1790146212205.jpg", title: "Canyon river" },
+  { image: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_600,c_limit/v1790145141/photo-1448375240586-882707db888b-1790145143491.jpg" },
 ];
 
 export default function CascadeCarouselDemo() {
-  return <CascadeCarousel items={items} columns={3} speed={40} />;
+  return (
+    <div className="w-full">
+      <div className="mx-auto w-full p-4 sm:p-6 md:p-8">
+        <CascadeCarousel items={items} columns={3} speed={40} />
+      </div>
+    </div>
+  );
 }`;
 
 <ExampleShowcase minHeight={460}
@@ -382,7 +775,7 @@ export default function CascadeCarouselDemo() {
         },
       ],
       props: {},
-      usage: usage3dDefault,
+      usage: { gsap: usage3dDefault, motion: toMotion(usage3dDefault) },
       code: extractMotionCode("src/components/custom/blocks/ThreeDCarouselBlock.tsx"),
     },
   ]}

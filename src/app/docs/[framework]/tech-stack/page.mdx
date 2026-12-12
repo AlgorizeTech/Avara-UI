@@ -20,71 +20,80 @@ import {
 
 export default function BuiltWith() {
   return (
-    <TechStack label="Built with" className="max-w-2xl">
-      <TechStackGroup>
-        <TechStackTool name="React" icon={<ReactIcon />} />
-        <TechStackTool name="Next.js" icon={<NextjsIcon fill="currentColor" />} />
-        <TechStackTool name="TypeScript" icon={<TypeScriptIcon />} />
-        <TechStackTool name="Tailwind CSS" icon={<TailwindIcon />} />
-        <TechStackTool name="Motion" icon={<MotionIcon />} />
-        <TechStackTool name="GSAP" icon={<GsapIcon />} />
-        <TechStackTool name="Lucide" icon={<LucideIcon />} />
-      </TechStackGroup>
-      <TechStackGroup>
-        <TechStackTool name="Stripe" icon={<StripeIcon />} />
-        <TechStackTool name="GitHub" icon={<GitHubIcon />} />
-        <TechStackTool name="Slack" icon={<SlackIcon />} />
-        <TechStackTool name="Discord" icon={<DiscordIcon />} />
-      </TechStackGroup>
-    </TechStack>
+    <div className="flex min-h-[260px] w-full items-center justify-center px-6">
+      <TechStack label="Built with" variant="labelled" interval={3600} className="max-w-2xl">
+        <TechStackGroup>
+          <TechStackTool name="React" icon={<ReactIcon />} />
+          <TechStackTool name="Next.js" icon={<NextjsIcon fill="currentColor" />} />
+          <TechStackTool name="TypeScript" icon={<TypeScriptIcon />} />
+          <TechStackTool name="Tailwind CSS" icon={<TailwindIcon />} />
+          <TechStackTool name="Motion" icon={<MotionIcon />} />
+          <TechStackTool name="GSAP" icon={<GsapIcon />} />
+          <TechStackTool name="Lucide" icon={<LucideIcon />} />
+        </TechStackGroup>
+        <TechStackGroup>
+          <TechStackTool name="Stripe" icon={<StripeIcon />} />
+          <TechStackTool name="GitHub" icon={<GitHubIcon />} />
+          <TechStackTool name="Slack" icon={<SlackIcon />} />
+          <TechStackTool name="Discord" icon={<DiscordIcon />} />
+        </TechStackGroup>
+      </TechStack>
+    </div>
   );
 }`;
 
 export const usageCompact = `import { TechStack, TechStackGroup, TechStackTool } from "@/components/custom/blocks/TechStackBlock";
-
-// Any node works as the icon — an <img> too. Map your own data straight in.
-const TOOLS = [
-  [
-    { name: "React", logo: "/logos/react.svg" },
-    { name: "Next.js", logo: "/logos/nextjs.svg" },
-    { name: "TypeScript", logo: "/logos/typescript.svg" },
-  ],
-  [
-    { name: "Stripe", logo: "/logos/stripe.svg" },
-    { name: "Postgres", logo: "/logos/postgres.svg" },
-  ],
-];
+import {
+  DiscordIcon, MotionIcon, GitHubIcon, GsapIcon, LucideIcon, NextjsIcon,
+  ReactIcon, SlackIcon, StripeIcon, TailwindIcon, TypeScriptIcon,
+} from "@/components/custom/blocks/Icons";
 
 export default function BuiltWith() {
+  // Any node works as the icon, an <img> too.
   return (
-    <TechStack label="Built with" variant="compact" className="max-w-md">
-      {TOOLS.map((group, i) => (
-        <TechStackGroup key={i}>
-          {group.map((tool) => (
-            <TechStackTool key={tool.name} name={tool.name} icon={<img src={tool.logo} alt="" />} />
-          ))}
+    <div className="flex min-h-[260px] w-full items-center justify-center px-6">
+      <TechStack label="Built with" variant="compact" interval={3600} className="max-w-md">
+          <TechStackGroup>
+            <TechStackTool name="React" icon={<ReactIcon />} />
+            <TechStackTool name="Next.js" icon={<NextjsIcon fill="currentColor" />} />
+            <TechStackTool name="TypeScript" icon={<TypeScriptIcon />} />
+            <TechStackTool name="Tailwind CSS" icon={<TailwindIcon />} />
+            <TechStackTool name="Motion" icon={<MotionIcon />} />
+            <TechStackTool name="GSAP" icon={<GsapIcon />} />
+            <TechStackTool name="Lucide" icon={<LucideIcon />} />
         </TechStackGroup>
-      ))}
-    </TechStack>
+          <TechStackGroup>
+            <TechStackTool name="Stripe" icon={<StripeIcon />} />
+            <TechStackTool name="GitHub" icon={<GitHubIcon />} />
+            <TechStackTool name="Slack" icon={<SlackIcon />} />
+            <TechStackTool name="Discord" icon={<DiscordIcon />} />
+        </TechStackGroup>
+      </TechStack>
+    </div>
   );
 }`;
 
 export const usageSingle = `import { TechStack, TechStackGroup, TechStackTool } from "@/components/custom/blocks/TechStackBlock";
-import { MotionIcon, GsapIcon, LucideIcon, NextjsIcon, ReactIcon, TailwindIcon, TypeScriptIcon } from "@/components/custom/blocks/Icons";
+import {
+  DiscordIcon, MotionIcon, GitHubIcon, GsapIcon, LucideIcon, NextjsIcon,
+  ReactIcon, SlackIcon, StripeIcon, TailwindIcon, TypeScriptIcon,
+} from "@/components/custom/blocks/Icons";
 
 export default function BuiltWith() {
   return (
-    <TechStack label="Built with">
-      <TechStackGroup>
-        <TechStackTool name="React" icon={<ReactIcon />} />
-        <TechStackTool name="Next.js" icon={<NextjsIcon fill="currentColor" />} />
-        <TechStackTool name="TypeScript" icon={<TypeScriptIcon />} />
-        <TechStackTool name="Tailwind CSS" icon={<TailwindIcon />} />
-        <TechStackTool name="Motion" icon={<MotionIcon />} />
-        <TechStackTool name="GSAP" icon={<GsapIcon />} />
-        <TechStackTool name="Lucide" icon={<LucideIcon />} />
-      </TechStackGroup>
-    </TechStack>
+    <div className="flex min-h-[260px] w-full items-center justify-center px-6">
+      <TechStack label="Built with" variant="labelled" interval={3600} className="max-w-2xl">
+          <TechStackGroup>
+            <TechStackTool name="React" icon={<ReactIcon />} />
+            <TechStackTool name="Next.js" icon={<NextjsIcon fill="currentColor" />} />
+            <TechStackTool name="TypeScript" icon={<TypeScriptIcon />} />
+            <TechStackTool name="Tailwind CSS" icon={<TailwindIcon />} />
+            <TechStackTool name="Motion" icon={<MotionIcon />} />
+            <TechStackTool name="GSAP" icon={<GsapIcon />} />
+            <TechStackTool name="Lucide" icon={<LucideIcon />} />
+        </TechStackGroup>
+      </TechStack>
+    </div>
   );
 }`;
 

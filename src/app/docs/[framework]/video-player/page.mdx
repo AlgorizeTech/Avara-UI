@@ -45,8 +45,8 @@ export default function InlineHero() {
       playbackMode="inline"
       badge="Nature 4K"
       title="Wilderness Unbound"
-      subtitle="The player swaps into the card itself — no overlay, no scroll lock."
-      playButtonLabel="Play Here"
+      subtitle="A cinematic journey through serene mountain vistas and ancient forests."
+      playButtonLabel="Watch Film"
       videoUrl="https://www.youtube.com/embed/LXb3EKWsInQ"
       thumbnailUrl="https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1920,c_limit/v1790146210/photo-1507525428034-b723cf961d3e-1790146212208.jpg"
     />
@@ -92,9 +92,9 @@ export default function NativeModalHero() {
       videoType="video/mp4"
       modalSize="full"
       aspectRatio="21/9"
-      badge="Self-hosted"
+      badge="Native HTML5"
       title="View From A Blue Moon"
-      subtitle="A self-hosted file behind the poster hero, opening full width."
+      subtitle="A plain video element with the browser's own controls"
       playButtonLabel="Play Trailer"
       videoUrl="https://cdn.plyr.io/static/demo/View_From_A_Blue_Moon_Trailer-576p.mp4"
       thumbnailUrl="https://cdn.plyr.io/static/demo/View_From_A_Blue_Moon_Trailer-HD.jpg"
@@ -247,12 +247,16 @@ export default function PlyrHero() {
   return (
     <PlyrPlayer
       provider="html5"
+      mediaType="video"
+      aspectRatio="16/9"
+      enableGlow={true}
+      showOverlay={true}
+      accentColor="var(--theme-color, var(--primary))"
       src="https://cdn.plyr.io/static/demo/View_From_A_Blue_Moon_Trailer-576p.mp4"
       srcType="video/mp4"
       posterUrl="https://cdn.plyr.io/static/demo/View_From_A_Blue_Moon_Trailer-HD.jpg"
-      accentColor="#6366f1"
       title="View From A Blue Moon"
-      subtitle="A native file behind Plyr's accessible, fully keyboard-driven control bar."
+      subtitle="A native mp4 behind Plyr's control bar"
     />
   );
 }`;
@@ -263,11 +267,14 @@ export default function PlyrYouTubeHero() {
   return (
     <PlyrPlayer
       provider="youtube"
+      mediaType="video"
+      aspectRatio="16/9"
+      enableGlow={true}
+      showOverlay={true}
+      accentColor="var(--theme-color, var(--primary))"
       src="LXb3EKWsInQ"
-      accentColor="#22d3ee"
-      controls={["play-large", "play", "progress", "current-time", "mute", "volume", "fullscreen"]}
       title="Wilderness Unbound"
-      subtitle="The same control bar in front of a YouTube embed, so both look identical."
+      subtitle="The same control bar, in front of YouTube"
     />
   );
 }`;

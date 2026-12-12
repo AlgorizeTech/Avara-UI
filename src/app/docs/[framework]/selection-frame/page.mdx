@@ -19,77 +19,99 @@ Explore the different variations of the Selection Frame — each example shows a
 
 export const usageDefault = `import { SelectionFrame } from "@/components/custom/blocks/SelectionFrameBlock";
 
-export default function Headline() {
+const HEADLINE = "text-[28px] font-semibold text-foreground";
+
+export default function Example() {
   return (
-    <SelectionFrame padding={6} label="Headline · 28">
-      <span className="text-[28px] font-semibold text-foreground">Consistent by Default</span>
-    </SelectionFrame>
+    <div className="relative z-10 flex min-h-[300px] w-full items-center justify-center px-6 pb-8">
+      <SelectionFrame
+        padding={6}
+        color="var(--primary)"
+        handles="square"
+        line="solid"
+        animated={false}
+        radius={0}
+        label="Headline · 28"
+      >
+        <span className={HEADLINE}>Consistent by Default</span>
+      </SelectionFrame>
+    </div>
   );
 }`;
 
 export const usageHandles = `import { SelectionFrame } from "@/components/custom/blocks/SelectionFrameBlock";
 
-export default function HandleShapes() {
-  return (
-    <div className="flex items-center gap-20 pb-12">
-      {/* square is the default */}
-      <SelectionFrame handles="square" padding={6} radius={24} label="square">
-        <button type="button" className="h-11 rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground">Get started</button>
-      </SelectionFrame>
+const BUTTON =
+  "h-11 rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground";
 
-      <SelectionFrame handles="circle" padding={6} radius={24} label="circle">
-        <button type="button" className="h-11 rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground">Get started</button>
-      </SelectionFrame>
+export default function Example() {
+  return (
+    <div className="relative z-10 flex min-h-[300px] w-full flex-wrap items-center justify-center gap-x-20 gap-y-16 px-6 pb-12 pt-8">
+      {(["square", "circle"] as const).map((h) => (
+        <SelectionFrame key={h} handles={h} padding={6} radius={24} color="var(--primary)" line="solid" label={h}>
+          <button type="button" className={BUTTON}>Get started</button>
+        </SelectionFrame>
+      ))}
     </div>
   );
 }`;
 
 export const usageLines = `import { SelectionFrame } from "@/components/custom/blocks/SelectionFrameBlock";
 
-const tile =
+const TILE =
   "grid h-16 w-40 place-items-center rounded-2xl bg-[#F7F7F6] text-sm font-medium text-foreground dark:bg-background/50";
 
-export default function LineStyles() {
+type Line = "solid" | "dashed" | "long";
+
+const LINES: Array<{ label: string; line: Line; dash?: [number, number] }> = [
+  { label: "solid", line: "solid" },
+  { label: "dashed · [4, 4]", line: "dashed" },
+  { label: "long · [10, 6]", line: "long" },
+  { label: "dashed · dash={[1, 3]}", line: "dashed", dash: [1, 3] },
+];
+
+export default function Example() {
   return (
-    <div className="grid grid-cols-2 gap-x-12 gap-y-16 pb-12">
-      {/* solid is the default */}
-      <SelectionFrame line="solid" padding={6} radius={22} label="solid">
-        <div className={tile}>Layer</div>
-      </SelectionFrame>
-
-      {/* dash [4, 4] */}
-      <SelectionFrame line="dashed" padding={6} radius={22} label="dashed · [4, 4]">
-        <div className={tile}>Layer</div>
-      </SelectionFrame>
-
-      {/* dash [10, 6] */}
-      <SelectionFrame line="long" padding={6} radius={22} label="long · [10, 6]">
-        <div className={tile}>Layer</div>
-      </SelectionFrame>
-
-      {/* override either preset's dash pattern directly */}
-      <SelectionFrame line="dashed" dash={[1, 3]} padding={6} radius={22} label="dashed · dash={[1, 3]}">
-        <div className={tile}>Layer</div>
-      </SelectionFrame>
+    <div className="relative z-10 grid min-h-[300px] w-full grid-cols-1 place-items-center gap-x-12 gap-y-16 px-6 pb-12 pt-8 sm:grid-cols-2">
+      {LINES.map((l) => (
+        <SelectionFrame
+          key={l.label}
+          line={l.line}
+          dash={l.dash}
+          padding={6}
+          radius={22}
+          color="var(--primary)"
+          handles="square"
+          label={l.label}
+        >
+          <div className={TILE}>Layer</div>
+        </SelectionFrame>
+      ))}
     </div>
   );
 }`;
 
 export const usageAnimated = `import { SelectionFrame } from "@/components/custom/blocks/SelectionFrameBlock";
 
-const tile =
+const TILE =
   "grid h-16 w-40 place-items-center rounded-2xl bg-[#F7F7F6] text-sm font-medium text-foreground dark:bg-background/50";
 
-// dashed / long → marching ants. Corner handles pop in on mount.
-export default function MarchingAnts() {
+export default function Example() {
   return (
-    <div className="flex items-center gap-20 pb-12">
-      <SelectionFrame animated line="dashed" padding={6} radius={22} label="animated · dashed">
-        <div className={tile}>Marching</div>
+    <div className="relative z-10 flex min-h-[300px] w-full flex-wrap items-center justify-center gap-x-20 gap-y-16 px-6 pb-12 pt-8">
+      <SelectionFrame animated line="dashed" padding={6} radius={22} color="var(--primary)" label="animated · dashed">
+        <div className={TILE}>Marching</div>
       </SelectionFrame>
-
-      <SelectionFrame animated line="long" color="#e11d48" handles="circle" padding={6} radius={22} label="animated · long · circle">
-        <div className={tile}>Ants</div>
+      <SelectionFrame
+        animated
+        line="long"
+        color="#e11d48"
+        handles="circle"
+        padding={6}
+        radius={22}
+        label="animated · long · circle"
+      >
+        <div className={TILE}>Ants</div>
       </SelectionFrame>
     </div>
   );
@@ -98,83 +120,108 @@ export default function MarchingAnts() {
 export const usageSelect = `import { useState } from "react";
 import { SelectionFrame } from "@/components/custom/blocks/SelectionFrameBlock";
 
-const button = "h-11 rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground";
+const BUTTON =
+  "h-11 rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground";
 
-// "active" shows or hides one frame: click a layer to select it, the canvas to clear.
-export default function SelectLayers() {
+const LAYERS = [
+  {
+    id: "avatar",
+    label: "Avatar · 56",
+    radius: 34,
+    node: (
+      <button
+        type="button"
+        aria-label="Avatar"
+        className="block size-14 rounded-full bg-gradient-to-br from-amber-300 to-rose-400"
+      />
+    ),
+  },
+  {
+    id: "title",
+    label: "Title · 20",
+    radius: 10,
+    node: <button type="button" className="block text-xl font-semibold text-foreground">Mira Okafor</button>,
+  },
+  {
+    id: "action",
+    label: "Button · Primary",
+    radius: 24,
+    node: <button type="button" className={BUTTON}>Follow</button>,
+  },
+];
+
+export default function Example() {
   const [selected, setSelected] = useState<string | null>("title");
-  const layers = [
-    {
-      id: "avatar",
-      label: "Avatar · 56",
-      radius: 34,
-      node: (
-        <button
-          type="button"
-          aria-label="Avatar"
-          className="block size-14 rounded-full bg-gradient-to-br from-amber-300 to-rose-400"
-        />
-      ),
-    },
-    {
-      id: "title",
-      label: "Title · 20",
-      radius: 10,
-      node: <button type="button" className="block text-xl font-semibold text-foreground">Mira Okafor</button>,
-    },
-    {
-      id: "action",
-      label: "Button · Primary",
-      radius: 24,
-      node: <button type="button" className={button}>Follow</button>,
-    },
-  ];
 
   return (
-    <div
-      onClick={() => setSelected(null)}
-      className="mx-auto flex w-full max-w-xs flex-col items-center gap-14 rounded-[1.75rem] bg-card px-6 pb-14 pt-8 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] ring-1 ring-[#F7F7F6] dark:ring-border/60"
-    >
-      {layers.map((l) => (
-        <div key={l.id} onClick={(e) => { e.stopPropagation(); setSelected(l.id); }}>
-          <SelectionFrame active={selected === l.id} padding={6} radius={l.radius} label={l.label}>
-            {l.node}
-          </SelectionFrame>
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-xl p-4 sm:p-6 md:p-8">
+        <div
+          onClick={() => setSelected(null)}
+          className="mx-auto flex w-full max-w-xs flex-col items-center gap-14 rounded-[1.75rem] bg-card px-6 pb-14 pt-8 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] ring-1 ring-[#F7F7F6] dark:ring-border/60"
+        >
+          {LAYERS.map((l) => (
+            <div key={l.id} onClick={(e) => { e.stopPropagation(); setSelected(l.id); }}>
+              <SelectionFrame
+                active={selected === l.id}
+                padding={6}
+                radius={l.radius}
+                color="var(--primary)"
+                handles="square"
+                label={l.label}
+              >
+                {l.node}
+              </SelectionFrame>
+            </div>
+          ))}
         </div>
-      ))}
+      </div>
     </div>
   );
 }`;
 
 export const usageInline = `import { SelectionFrame } from "@/components/custom/blocks/SelectionFrameBlock";
 
-// inline is the default, so the frame sits in the text flow like any span.
-export default function EmphasisInProse() {
+export default function Example() {
   return (
-    <span className="text-[42px] font-semibold text-foreground">
-      Draw attention to what{" "}
-      <SelectionFrame animated line="dashed" padding={4} handles="circle">
-        matters
-      </SelectionFrame>
-    </span>
+    <div className="relative z-10 flex min-h-[300px] w-full items-center justify-center px-6">
+      <span className="text-center text-[42px] font-semibold leading-tight text-foreground">
+        Draw attention to what{" "}
+        <SelectionFrame animated line="dashed" padding={4} handles="circle" color="var(--primary)">
+          matters
+        </SelectionFrame>
+      </span>
+    </div>
   );
 }`;
 
 export const usageBlock = `import { SelectionFrame } from "@/components/custom/blocks/SelectionFrameBlock";
 
-// inline={false} makes the frame block-level so it can wrap a card, image or
-// any other layout element and take its full width.
-export default function FramedCard() {
+export default function Example() {
   return (
-    <SelectionFrame inline={false} radius={8} padding={8} label="Hero / Cover · 1440 × 720" className="mx-auto w-full max-w-xs">
-      <div className="space-y-3 rounded-[1.75rem] bg-card p-4 text-card-foreground shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] ring-1 ring-[#F7F7F6] dark:ring-border/60">
-        <div className="h-28 rounded-[1.25rem] bg-gradient-to-br from-sky-400/70 to-indigo-500/70" />
-        <div className="space-y-1 px-1 pb-1">
-          <p className="text-sm font-medium text-foreground">Hero / Cover</p>
-          <p className="text-xs text-muted-foreground">Auto layout · Fill</p>
-        </div>
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-xl p-4 pb-16 sm:p-6 sm:pb-16 md:p-8 md:pb-16">
+        <SelectionFrame
+          inline={false}
+          radius={0}
+          padding={4}
+          color="var(--primary)"
+          handles="square"
+          line="solid"
+          animated={false}
+          label="Hero / Cover · 1440 × 720"
+          className="mx-auto w-full max-w-xs"
+        >
+          <div className="space-y-3 rounded-[1.75rem] bg-card p-4 text-card-foreground shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)] ring-1 ring-[#F7F7F6] dark:ring-border/60">
+            <div className="h-28 rounded-[1.25rem] bg-gradient-to-br from-sky-400/70 to-indigo-500/70" />
+            <div className="space-y-1 px-1 pb-1">
+              <p className="text-sm font-medium text-foreground">Hero / Cover</p>
+              <p className="text-xs text-muted-foreground">Auto layout · Fill</p>
+            </div>
+          </div>
+        </SelectionFrame>
       </div>
-    </SelectionFrame>
+    </div>
   );
 }`;
 
