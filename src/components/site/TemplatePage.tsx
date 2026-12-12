@@ -512,7 +512,7 @@ export function TemplatePage({
         {/* Inner Viewport */}
         <div
           role="tabpanel"
-          className="rounded-md bg-background max-h-[880px] overflow-y-auto overflow-x-hidden flex justify-center border border-foreground/[0.06] [scrollbar-width:thin] [scrollbar-color:rgba(128,128,128,0.28)_transparent] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-foreground/15 hover:[&::-webkit-scrollbar-thumb]:bg-foreground/30"
+          className="rounded-md bg-background max-h-[880px] overflow-y-auto overflow-x-hidden border border-foreground/[0.06] [scrollbar-width:thin] [scrollbar-color:rgba(128,128,128,0.28)_transparent] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-foreground/15 hover:[&::-webkit-scrollbar-thumb]:bg-foreground/30"
         >
           <motion.div
             key={reloadKey}
@@ -530,7 +530,7 @@ export function TemplatePage({
             }
             style={previewCustomStyle}
             className={cn(
-              "w-full",
+              "mx-auto w-full",
               resolvedDefaultFontClassName,
               device !== "desktop" && "border-x border-foreground/[0.06]",
             )}
@@ -893,7 +893,7 @@ export function TemplatePage({
               data-color-mode={isDefaultColor ? "default" : "custom"}
               style={previewCustomStyle}
               className={cn(
-                "flex-1 w-full min-w-0",
+                "w-full shrink-0 min-w-0",
                 resolvedDefaultFontClassName,
               )}
             >
