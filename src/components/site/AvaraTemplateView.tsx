@@ -20,7 +20,7 @@ import { audiowide, inter } from "@/assets/fonts";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/custom/ui/avatar";
 import { cn } from "@/lib/utils";
 
-const NOVERA_IMAGES = {
+const AVARA_IMAGES = {
   heroPortrait:
     "https://images.unsplash.com/photo-1729075510531-bed3ee89bc6c?auto=format&fit=crop&w=900&q=85",
   founderAvatar:
@@ -29,7 +29,7 @@ const NOVERA_IMAGES = {
     "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1000&q=85",
 };
 
-const NOVERA_HERO_PORTRAITS = [
+const AVARA_HERO_PORTRAITS = [
   {
     src: "https://images.unsplash.com/photo-1729075510531-bed3ee89bc6c?auto=format&fit=crop&w=900&q=85",
     alt: "Editorial studio portrait on warm orange backdrop",
@@ -52,27 +52,27 @@ const NOVERA_HERO_PORTRAITS = [
   },
 ];
 
-const NOVERA_NAV_LINKS = [
-  { label: "Crafted Work", href: "#novera-creations" },
-  { label: "Spatial Houses", href: "#novera-creations" },
-  { label: "Design Hub", href: "#novera-hero" },
-  { label: "Roots", href: "#novera-hero" },
-  { label: "Chronicle", href: "#novera-hero" },
+const AVARA_NAV_LINKS = [
+  { label: "Crafted Work", href: "#avara-creations" },
+  { label: "Spatial Houses", href: "#avara-creations" },
+  { label: "Design Hub", href: "#avara-hero" },
+  { label: "Roots", href: "#avara-hero" },
+  { label: "Chronicle", href: "#avara-hero" },
 ];
 
-interface NoveraCreationTab {
+interface AvaraCreationTab {
   label: string;
   image: string;
   alt: string;
 }
 
-interface NoveraCreationItem {
+interface AvaraCreationItem {
   id: string;
   title: string;
-  tags: [NoveraCreationTab, NoveraCreationTab];
+  tags: [AvaraCreationTab, AvaraCreationTab];
 }
 
-const NOVERA_CREATIONS: NoveraCreationItem[] = [
+const AVARA_CREATIONS: AvaraCreationItem[] = [
   {
     id: "prototypes",
     title: "Sculpted Editions",
@@ -165,22 +165,22 @@ const NOVERA_CREATIONS: NoveraCreationItem[] = [
   },
 ];
 
-const NOVERA_BENTO_FACES = [
+const AVARA_BENTO_FACES = [
   {
     src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_320,h_320,c_fill/v1790145139/pexels-photo-1036623-1790145143487.jpg",
-    alt: "AI portrait study 1",
+    alt: "Studio portrait study 1",
   },
   {
     src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_320,h_320,c_fill/v1790145142/pexels-photo-2043590-1790145143488.jpg",
-    alt: "AI portrait study 2",
+    alt: "Studio portrait study 2",
   },
   {
     src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_320,h_320,c_fill/v1790145139/pexels-photo-1587009-1790145143488.jpg",
-    alt: "AI portrait study 3",
+    alt: "Studio portrait study 3",
   },
 ];
 
-const NOVERA_BENTO_WORDS = [
+const AVARA_BENTO_WORDS = [
   "Timber Studio",
   "Light Play",
   "Private Pavilions",
@@ -189,7 +189,7 @@ const NOVERA_BENTO_WORDS = [
   "Bronze Castings",
 ];
 
-const NOVERA_BENTO_IMAGES = {
+const AVARA_BENTO_IMAGES = {
   modelTrainer:
     "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_320,h_320,c_fill/v1790145142/pexels-photo-2043590-1790145143488.jpg",
   bottomLeftThumb:
@@ -198,7 +198,7 @@ const NOVERA_BENTO_IMAGES = {
     "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_320,h_320,c_fill/v1790082180/pexels-photo-1520760-1790082180553.jpg",
 };
 
-const NOVERA_CURATOR_BG_IMAGES = [
+const AVARA_CURATOR_BG_IMAGES = [
   "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796277050/5-1796277046495.jpg",
   "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796277050/16-1796277046497.jpg",
   "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796277050/15-1796277046498.jpg",
@@ -217,7 +217,7 @@ const NOVERA_CURATOR_BG_IMAGES = [
   "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796277048/3-1796277046515.jpg",
 ];
 
-const NOVERA_VISION_IMAGES = {
+const AVARA_VISION_IMAGES = {
   topSunlit:
     "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=85",
   centerObject:
@@ -226,7 +226,7 @@ const NOVERA_VISION_IMAGES = {
     "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1000&q=85",
 };
 
-const NOVERA_VISION_AVATARS = [
+const AVARA_VISION_AVATARS = [
   {
     name: "Clara Bell",
     initials: "CB",
@@ -244,9 +244,9 @@ const NOVERA_VISION_AVATARS = [
   },
 ];
 
-const NOVERA_VISION_AVATAR_DELAYS = [0.34, 0.08, 0.48];
+const AVARA_VISION_AVATAR_DELAYS = [0.34, 0.08, 0.48];
 
-function NoveraCuratorBgSequence({
+function AvaraCuratorBgSequence({
   prefersReducedMotion,
 }: {
   prefersReducedMotion: boolean;
@@ -261,7 +261,7 @@ function NoveraCuratorBgSequence({
     let rafId = 0;
     let currentIdx = 0;
     let lastSwap = 0;
-    const total = NOVERA_CURATOR_BG_IMAGES.length;
+    const total = AVARA_CURATOR_BG_IMAGES.length;
 
     const tick = (now: number) => {
       if (now - lastSwap >= 360) {
@@ -286,14 +286,14 @@ function NoveraCuratorBgSequence({
 
   return (
     <div ref={containerRef} className="absolute inset-0 overflow-hidden">
-      {NOVERA_CURATOR_BG_IMAGES.map((src, idx) => (
+      {AVARA_CURATOR_BG_IMAGES.map((src, idx) => (
         <img
           key={src}
           ref={(el) => {
             imgRefs.current[idx] = el;
           }}
           src={src}
-          alt={idx === 0 ? "AI Style Curator editorial sequence" : ""}
+          alt={idx === 0 ? "Fine Art Archive editorial sequence" : ""}
           aria-hidden={idx !== 0}
           loading="eager"
           decoding="sync"
@@ -305,7 +305,7 @@ function NoveraCuratorBgSequence({
   );
 }
 
-function NoveraCountUp({
+function AvaraCountUp({
   target,
   suffix,
   delay = 0,
@@ -347,7 +347,7 @@ function NoveraCountUp({
   );
 }
 
-function NoveraSocialIcon({ id }: { id: "instagram" | "youtube" | "discord" | "tiktok" }) {
+function AvaraSocialIcon({ id }: { id: "instagram" | "youtube" | "discord" | "tiktok" }) {
   if (id === "instagram") {
     return (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" className="size-4">
@@ -378,11 +378,11 @@ function NoveraSocialIcon({ id }: { id: "instagram" | "youtube" | "discord" | "t
   );
 }
 
-function NoveraSparkleMark({ className }: { className?: string }) {
+function AvaraSparkleMark({ className }: { className?: string }) {
   const prefersReducedMotion = Boolean(useReducedMotion());
   const uid = useId().replace(/:/g, "");
-  const glowId = `novera-sparkle-glow-${uid}`;
-  const blurId = `novera-sparkle-blur-${uid}`;
+  const glowId = `avara-sparkle-glow-${uid}`;
+  const blurId = `avara-sparkle-blur-${uid}`;
 
   return (
     <motion.svg
@@ -443,19 +443,19 @@ function NoveraSparkleMark({ className }: { className?: string }) {
   );
 }
 
-const NOVERA_TOP_PILLS = [
+const AVARA_TOP_PILLS = [
   { label: "Plaster Studies", active: false },
   { label: "Daylight Rooms", active: false },
   { label: "Hand Craft", active: false },
 ];
 
-const NOVERA_BOTTOM_PILLS = [
+const AVARA_BOTTOM_PILLS = [
   { label: "Atmosphere", active: false },
   { label: "Layered Textures", active: true },
   { label: "Honest Materials", active: true },
 ];
 
-function NoveraPillCluster({
+function AvaraPillCluster({
   singleRow = false,
   animateOnMount = false,
   size = "sm",
@@ -476,8 +476,8 @@ function NoveraPillCluster({
   const isRevealed = prefersReducedMotion || animateOnMount || inView;
 
   const rows = singleRow
-    ? [NOVERA_TOP_PILLS]
-    : [NOVERA_TOP_PILLS, NOVERA_BOTTOM_PILLS];
+    ? [AVARA_TOP_PILLS]
+    : [AVARA_TOP_PILLS, AVARA_BOTTOM_PILLS];
 
   return (
     <div ref={ref} className={cn("flex flex-col gap-2", className)}>
@@ -568,7 +568,7 @@ function NoveraPillCluster({
   );
 }
 
-const NOVERA_WORD_STACK = [
+const AVARA_WORD_STACK = [
   "Observe",
   "Discover",
   "Arrange",
@@ -578,7 +578,7 @@ const NOVERA_WORD_STACK = [
   "Made by Hands",
 ];
 
-function NoveraWordStack({
+function AvaraWordStack({
   activeIdx,
   onSelect,
   animateOnMount = false,
@@ -601,7 +601,7 @@ function NoveraWordStack({
       ref={ref}
       className={cn("flex flex-col items-start -space-y-1.5", className)}
     >
-      {NOVERA_WORD_STACK.map((word, idx) => {
+      {AVARA_WORD_STACK.map((word, idx) => {
         const isActive = idx === activeIdx;
         return (
           <motion.button
@@ -634,7 +634,7 @@ function NoveraWordStack({
   );
 }
 
-function NoveraCopyrightMark({ className }: { className?: string }) {
+function AvaraCopyrightMark({ className }: { className?: string }) {
   return (
     <svg
       aria-hidden="true"
@@ -661,7 +661,7 @@ function NoveraCopyrightMark({ className }: { className?: string }) {
   );
 }
 
-function findNoveraScrollParent(el: HTMLElement): HTMLElement | Window {
+function findAvaraScrollParent(el: HTMLElement): HTMLElement | Window {
   let current: HTMLElement | null = el.parentElement;
   while (current) {
     const style = window.getComputedStyle(current);
@@ -677,7 +677,7 @@ function findNoveraScrollParent(el: HTMLElement): HTMLElement | Window {
   return window;
 }
 
-function NoveraLandingPreview({
+function AvaraLandingPreview({
   theme,
   onToggleTheme,
 }: {
@@ -695,8 +695,8 @@ function NoveraLandingPreview({
     tagIdx: number;
   }>({ rowIdx: 1, tagIdx: 0 });
   const currentCreationTab =
-    NOVERA_CREATIONS[activeCreationTab.rowIdx].tags[activeCreationTab.tagIdx];
-  const currentCreationKey = `${NOVERA_CREATIONS[activeCreationTab.rowIdx].id}-${activeCreationTab.tagIdx}`;
+    AVARA_CREATIONS[activeCreationTab.rowIdx].tags[activeCreationTab.tagIdx];
+  const currentCreationKey = `${AVARA_CREATIONS[activeCreationTab.rowIdx].id}-${activeCreationTab.tagIdx}`;
 
   const heroRef = useRef<HTMLElement>(null);
   const heroCardRef = useRef<HTMLDivElement>(null);
@@ -932,7 +932,7 @@ function NoveraLandingPreview({
     const heroEl = heroRef.current;
     if (!heroEl) return;
 
-    const scrollParent = findNoveraScrollParent(heroEl);
+    const scrollParent = findAvaraScrollParent(heroEl);
     let rafId = 0;
 
     const updateClip = () => {
@@ -1046,7 +1046,7 @@ function NoveraLandingPreview({
       <header className="relative z-30 border-b border-white/[0.14] px-4 @md:px-8 @4xl:px-10">
         <div className="mx-auto flex h-14 w-full max-w-[1440px] items-center justify-between">
           <motion.a
-            href="#novera-hero"
+            href="#avara-hero"
             initial={prefersReducedMotion ? false : { opacity: 0, x: -36 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
@@ -1055,14 +1055,14 @@ function NoveraLandingPreview({
               audiowide.className,
             )}
           >
-            NOVERA
+            AVARA
           </motion.a>
 
           <nav
             aria-label="Primary navigation"
             className="hidden items-center gap-7 @lg:flex @4xl:gap-10"
           >
-            {NOVERA_NAV_LINKS.map((item, idx) => (
+            {AVARA_NAV_LINKS.map((item, idx) => (
               <motion.a
                 key={item.label}
                 href={item.href}
@@ -1117,7 +1117,7 @@ function NoveraLandingPreview({
               className="overflow-hidden border-t border-white/[0.1] @lg:hidden"
             >
               <div className="flex flex-col gap-3 py-4">
-                {NOVERA_NAV_LINKS.map((item) => (
+                {AVARA_NAV_LINKS.map((item) => (
                   <a
                     key={item.label}
                     href={item.href}
@@ -1136,7 +1136,7 @@ function NoveraLandingPreview({
       {/* Hero Section */}
       <section
         ref={heroRef}
-        id="novera-hero"
+        id="avara-hero"
         className="relative z-10 px-4 pt-6 pb-10 @md:px-8 @md:pt-8 @md:pb-14 @4xl:px-10 @4xl:pt-10 @4xl:pb-16"
       >
         <div className="mx-auto w-full max-w-[1440px]">
@@ -1175,7 +1175,7 @@ function NoveraLandingPreview({
                 }}
                 className="self-start @lg:self-end @lg:pr-6"
               >
-                <NoveraCopyrightMark />
+                <AvaraCopyrightMark />
               </motion.div>
 
               <motion.p
@@ -1198,9 +1198,9 @@ function NoveraLandingPreview({
 
             {/* Center Column: Pill Clusters + Overlapping Portrait Card */}
             <div className="flex flex-col items-start @lg:col-span-5 @lg:items-start @lg:pl-2">
-              <NoveraPillCluster animateOnMount size="hero" />
+              <AvaraPillCluster animateOnMount size="hero" />
 
-              {/* Center Portrait Card (overlaps down onto giant NOVERA wordmark, rises on scroll) */}
+              {/* Center Portrait Card (overlaps down onto giant AVARA wordmark, rises on scroll) */}
               <motion.div
                 ref={heroCardRef}
                 style={prefersReducedMotion ? undefined : { y: heroCardScrollY }}
@@ -1222,7 +1222,7 @@ function NoveraLandingPreview({
                   }}
                   className="relative aspect-[1.04/1] w-full overflow-hidden rounded-[22px] bg-[#1e1e22] shadow-[0_24px_60px_rgba(0,0,0,0.45)]"
                 >
-                  {NOVERA_HERO_PORTRAITS.map((portrait, idx) => {
+                  {AVARA_HERO_PORTRAITS.map((portrait, idx) => {
                     const opacityStyle =
                       idx === 0
                         ? undefined
@@ -1268,7 +1268,7 @@ function NoveraLandingPreview({
             </div>
 
             {/* Right Column: Interactive Typographic Stack */}
-            <NoveraWordStack
+            <AvaraWordStack
               activeIdx={activeStackIdx}
               onSelect={setActiveStackIdx}
               animateOnMount
@@ -1277,10 +1277,10 @@ function NoveraLandingPreview({
             />
           </div>
 
-          {/* Giant Display Wordmark (solid white at rest, outlined where overlapped, muted OVE on scroll) */}
+          {/* Giant Display Wordmark (solid white at rest, outlined where overlapped, muted VAR on scroll) */}
           <div ref={heroWordmarkRef} className="relative mt-6 w-full select-none @lg:mt-2">
             {/* Base Solid / Muted Layer (behind portrait card) */}
-            <div aria-label="NOVERA" className="relative z-10 w-full overflow-hidden">
+            <div aria-label="AVARA" className="relative z-10 w-full overflow-hidden">
               <motion.h1
                 initial={
                   prefersReducedMotion ? false : { y: "105%", opacity: 0.35 }
@@ -1296,13 +1296,7 @@ function NoveraLandingPreview({
                   audiowide.className,
                 )}
               >
-                <span className="text-[#F5F5F7]">N</span>
-                <motion.span
-                  style={prefersReducedMotion ? undefined : { opacity: midLetterOpacity }}
-                  className="text-[#F5F5F7]"
-                >
-                  O
-                </motion.span>
+                <span className="text-[#F5F5F7]">A</span>
                 <motion.span
                   style={prefersReducedMotion ? undefined : { opacity: midLetterOpacity }}
                   className="text-[#F5F5F7]"
@@ -1313,9 +1307,14 @@ function NoveraLandingPreview({
                   style={prefersReducedMotion ? undefined : { opacity: midLetterOpacity }}
                   className="text-[#F5F5F7]"
                 >
-                  E
+                  A
                 </motion.span>
-                <span className="text-[#F5F5F7]">R</span>
+                <motion.span
+                  style={prefersReducedMotion ? undefined : { opacity: midLetterOpacity }}
+                  className="text-[#F5F5F7]"
+                >
+                  R
+                </motion.span>
                 <span className="text-[#F5F5F7]">A</span>
               </motion.h1>
             </div>
@@ -1345,10 +1344,9 @@ function NoveraLandingPreview({
                     audiowide.className,
                   )}
                 >
-                  <span>N</span>
-                  <span>O</span>
+                  <span>A</span>
                   <span>V</span>
-                  <span>E</span>
+                  <span>A</span>
                   <span>R</span>
                   <span>A</span>
                 </motion.div>
@@ -1384,8 +1382,8 @@ function NoveraLandingPreview({
                 className="size-14 overflow-hidden rounded-full border border-white/15 bg-[#202024] @md:size-16"
               >
                 <img
-                  src={NOVERA_IMAGES.founderAvatar}
-                  alt="Novera creative director"
+                  src={AVARA_IMAGES.founderAvatar}
+                  alt="Avara creative director"
                   className="h-full w-full object-cover"
                 />
               </motion.div>
@@ -1427,7 +1425,7 @@ function NoveraLandingPreview({
                 }
               >
                 <img
-                  src={NOVERA_IMAGES.tulipAccent}
+                  src={AVARA_IMAGES.tulipAccent}
                   alt="Vibrant tulip bloom on warm orange backdrop"
                   className="h-full w-full object-cover mix-blend-luminosity contrast-125 brightness-110"
                 />
@@ -1442,7 +1440,7 @@ function NoveraLandingPreview({
             <div className="flex justify-start @lg:col-span-4 @lg:justify-end">
               <div className="overflow-hidden rounded-full">
                 <motion.a
-                  href="#novera-creations"
+                  href="#avara-creations"
                   initial={
                     prefersReducedMotion ? false : { x: "-105%", opacity: 0.4 }
                   }
@@ -1468,7 +1466,7 @@ function NoveraLandingPreview({
 
       {/* AI Creations Interactive Showcase Section */}
       <section
-        id="novera-creations"
+        id="avara-creations"
         className="relative z-10 px-4 pt-12 pb-16 @md:px-12 @md:pt-16 @md:pb-24 @4xl:px-20 @4xl:pt-20 @4xl:pb-28"
       >
         <div className="mx-auto w-full max-w-[920px]">
@@ -1476,7 +1474,7 @@ function NoveraLandingPreview({
             {/* Left Column: 5 Interactive Divider Rows */}
             <div className="@lg:col-span-9">
               <div className="divide-y divide-white/[0.12] border-b border-white/[0.12]">
-                {NOVERA_CREATIONS.map((item, idx) => {
+                {AVARA_CREATIONS.map((item, idx) => {
                   const isRowActive = idx === activeCreationTab.rowIdx;
                   return (
                     <motion.div
@@ -1546,7 +1544,7 @@ function NoveraLandingPreview({
                             >
                               {isTabActive && (
                                 <motion.span
-                                  layoutId="novera-creation-active-pill"
+                                  layoutId="avara-creation-active-pill"
                                   transition={
                                     prefersReducedMotion
                                       ? { duration: 0 }
@@ -1609,12 +1607,12 @@ function NoveraLandingPreview({
 
       {/* Bento Showcase Grid Section */}
       <section
-        id="novera-bento"
+        id="avara-bento"
         className="relative z-10 px-4 pt-6 pb-16 @md:px-8 @md:pt-8 @md:pb-20 @4xl:px-10 @4xl:pb-24"
       >
         <div className="mx-auto w-full max-w-[1440px]">
           <div className="grid grid-cols-1 gap-5 @lg:grid-cols-3 @lg:gap-6">
-            {/* Top-Left Card: Warm Taupe NOVERA FACES */}
+            {/* Top-Left Card: Warm Taupe AVARA FACES */}
             <motion.div
               initial={prefersReducedMotion ? false : { opacity: 0, y: 56 }}
               whileInView={
@@ -1631,7 +1629,7 @@ function NoveraLandingPreview({
                   audiowide.className,
                 )}
               >
-                {["NOVERA", "CRAFT"].map((word, wordIdx) => (
+                {["AVARA", "CRAFT"].map((word, wordIdx) => (
                   <motion.span
                     key={word}
                     initial={
@@ -1683,10 +1681,10 @@ function NoveraLandingPreview({
               }}
               className="flex flex-col justify-between gap-6 py-1 @lg:aspect-[1/0.92]"
             >
-              <NoveraPillCluster />
+              <AvaraPillCluster />
 
               <div className="grid w-full max-w-[235px] grid-cols-3 gap-2.5 @md:gap-3 @4xl:max-w-[260px]">
-                {NOVERA_BENTO_FACES.map((face, idx) => (
+                {AVARA_BENTO_FACES.map((face, idx) => (
                   <motion.div
                     key={face.alt}
                     initial={
@@ -1727,7 +1725,7 @@ function NoveraLandingPreview({
               }}
               className="relative flex aspect-[1/0.92] flex-col justify-between overflow-hidden rounded-[20px] bg-[#d86a27] p-5 @md:p-6 @4xl:p-7"
             >
-              <NoveraCuratorBgSequence prefersReducedMotion={prefersReducedMotion} />
+              <AvaraCuratorBgSequence prefersReducedMotion={prefersReducedMotion} />
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#b54810]/70 via-transparent to-[#e87932]/35"
@@ -1766,7 +1764,7 @@ function NoveraLandingPreview({
                   className="pointer-events-none absolute top-1/2 -left-4 z-10 hidden size-[74px] -translate-y-1/2 overflow-hidden rounded-[14px] bg-[#202024] will-change-transform @lg:block @4xl:size-[88px] @4xl:rounded-[16px]"
                 >
                   <img
-                    src={NOVERA_BENTO_IMAGES.bottomRightThumb}
+                    src={AVARA_BENTO_IMAGES.bottomRightThumb}
                     alt=""
                     className="h-full w-full object-cover"
                   />
@@ -1781,7 +1779,7 @@ function NoveraLandingPreview({
                 }
                 className="flex flex-col items-start will-change-transform"
               >
-                {NOVERA_BENTO_WORDS.map((word, idx) => {
+                {AVARA_BENTO_WORDS.map((word, idx) => {
                   const isActive = idx === activeBentoWordIdx;
                   return (
                     <button
@@ -1811,7 +1809,7 @@ function NoveraLandingPreview({
                 className="size-[74px] self-end overflow-hidden rounded-[14px] bg-[#202024] will-change-transform @md:size-[84px] @4xl:size-[92px] @4xl:rounded-[16px]"
               >
                 <img
-                  src={NOVERA_BENTO_IMAGES.bottomLeftThumb}
+                  src={AVARA_BENTO_IMAGES.bottomLeftThumb}
                   alt="Expressive studio portrait thumbnail"
                   className="h-full w-full object-cover"
                 />
@@ -1868,7 +1866,7 @@ function NoveraLandingPreview({
             >
               <div className="size-[94px] overflow-hidden rounded-[16px] bg-neutral-200 @md:size-[108px] @4xl:size-[118px] @4xl:rounded-[18px]">
                 <img
-                  src={NOVERA_BENTO_IMAGES.bottomRightThumb}
+                  src={AVARA_BENTO_IMAGES.bottomRightThumb}
                   alt="Minimalist studio portrait"
                   className="h-full w-full object-cover"
                 />
@@ -1882,7 +1880,7 @@ function NoveraLandingPreview({
 
       {/* Visionaries Manifesto Section */}
       <section
-        id="novera-vision"
+        id="avara-vision"
         onMouseMove={(e) => {
           if (prefersReducedMotion) return;
           const rect = e.currentTarget.getBoundingClientRect();
@@ -1899,10 +1897,10 @@ function NoveraLandingPreview({
       >
         <div className="relative mx-auto w-full max-w-[1440px] py-8 @md:py-12">
           {/* 4 Corner Sparkle Marks */}
-          <NoveraSparkleMark className="pointer-events-none absolute top-0 left-0" />
-          <NoveraSparkleMark className="pointer-events-none absolute top-0 right-0" />
-          <NoveraSparkleMark className="pointer-events-none absolute bottom-0 left-0" />
-          <NoveraSparkleMark className="pointer-events-none absolute right-0 bottom-0" />
+          <AvaraSparkleMark className="pointer-events-none absolute top-0 left-0" />
+          <AvaraSparkleMark className="pointer-events-none absolute top-0 right-0" />
+          <AvaraSparkleMark className="pointer-events-none absolute bottom-0 left-0" />
+          <AvaraSparkleMark className="pointer-events-none absolute right-0 bottom-0" />
 
           <div className="mx-auto w-full max-w-[1040px]">
             <motion.div
@@ -1921,7 +1919,7 @@ function NoveraLandingPreview({
             >
               {/* Top Pill Tags */}
               <div className="flex justify-center">
-                <NoveraPillCluster singleRow />
+                <AvaraPillCluster singleRow />
               </div>
 
             {/* Giant 4-Line Manifesto Typography with Overlapping Object Card */}
@@ -1952,7 +1950,7 @@ function NoveraLandingPreview({
                   className="flex w-fit origin-center flex-wrap items-center gap-4 @md:gap-7"
                 >
                   <span>BUILT BY</span>
-                  <NoveraCopyrightMark className="size-8 shrink-0 @md:size-10" />
+                  <AvaraCopyrightMark className="size-8 shrink-0 @md:size-10" />
                 </motion.span>
                 <motion.span
                   initial={
@@ -2021,7 +2019,7 @@ function NoveraLandingPreview({
                   className="size-[118px] overflow-hidden rounded-[20px] bg-[#d8d3c9] shadow-[0_22px_50px_rgba(0,0,0,0.5)] @md:size-[136px] @4xl:size-[152px]"
                 >
                   <img
-                    src={NOVERA_VISION_IMAGES.centerObject}
+                    src={AVARA_VISION_IMAGES.centerObject}
                     alt="Tactile woven object in warm natural light"
                     className="h-full w-full object-cover"
                   />
@@ -2108,7 +2106,7 @@ function NoveraLandingPreview({
                     className="size-[92px] overflow-hidden rounded-[20px] bg-[#d9480f] @md:size-[104px] @4xl:size-[116px]"
                   >
                     <img
-                      src={NOVERA_VISION_IMAGES.bottomOrange}
+                      src={AVARA_VISION_IMAGES.bottomOrange}
                       alt="Sculptural glowing amber vessel"
                       className="h-full w-full object-cover"
                     />
@@ -2123,7 +2121,7 @@ function NoveraLandingPreview({
               ref={visionAvatarsRef}
               className="mt-12 flex items-center justify-center gap-2 @md:mt-16"
             >
-              {NOVERA_VISION_AVATARS.map((avatar, idx) => (
+              {AVARA_VISION_AVATARS.map((avatar, idx) => (
                 <motion.div
                   key={avatar.name}
                   initial={
@@ -2136,7 +2134,7 @@ function NoveraLandingPreview({
                   }
                   transition={{
                     duration: 0.5,
-                    delay: NOVERA_VISION_AVATAR_DELAYS[idx] ?? idx * 0.12,
+                    delay: AVARA_VISION_AVATAR_DELAYS[idx] ?? idx * 0.12,
                     ease: [0.22, 1, 0.36, 1],
                   }}
                   className="origin-center"
@@ -2153,8 +2151,8 @@ function NoveraLandingPreview({
                 </motion.div>
               ))}
               <motion.a
-                href="#novera-hero"
-                aria-label="Join the Novera community"
+                href="#avara-hero"
+                aria-label="Join the Avara community"
                 initial={
                   prefersReducedMotion ? false : { opacity: 0, scale: 0.15 }
                 }
@@ -2179,7 +2177,7 @@ function NoveraLandingPreview({
 
       {/* Metrics & Final CTA Section */}
       <section
-        id="novera-metrics"
+        id="avara-metrics"
         className="relative z-10 px-4 pt-6 pb-16 @md:px-8 @md:pt-8 @md:pb-24 @4xl:px-10 @4xl:pb-28"
       >
         <div className="mx-auto w-full max-w-[1440px]">
@@ -2226,7 +2224,7 @@ function NoveraLandingPreview({
                     audiowide.className,
                   )}
                 >
-                  <NoveraCountUp target={64} suffix="K+" />
+                  <AvaraCountUp target={64} suffix="K+" />
                 </motion.div>
               </div>
 
@@ -2306,12 +2304,12 @@ function NoveraLandingPreview({
                     audiowide.className,
                   )}
                 >
-                  <NoveraCountUp target={140} suffix="M+" delay={0.1} />
+                  <AvaraCountUp target={140} suffix="M+" delay={0.1} />
                 </motion.div>
               </div>
 
               <div className="@lg:col-span-4">
-                <NoveraPillCluster size="hero" />
+                <AvaraPillCluster size="hero" />
               </div>
             </div>
           </div>
@@ -2339,7 +2337,7 @@ function NoveraLandingPreview({
                 className="mt-6 overflow-hidden rounded-full @md:mt-7"
               >
                 <motion.a
-                  href="#novera-creations"
+                  href="#avara-creations"
                   initial={
                     prefersReducedMotion ? false : { x: "-105%", opacity: 0.4 }
                   }
@@ -2399,11 +2397,11 @@ function NoveraLandingPreview({
 
       {/* Footer Section */}
       <footer
-        id="novera-footer"
+        id="avara-footer"
         className="relative z-10 px-4 pt-12 pb-10 @md:px-8 @md:pt-16 @md:pb-12 @4xl:px-10"
       >
         <div className="mx-auto w-full max-w-[1440px]">
-          {/* Top Footer Showcase: Giant NOVERA Wordmark + 2 Editorial Paragraphs */}
+          {/* Top Footer Showcase: Giant AVARA Wordmark + 2 Editorial Paragraphs */}
           <div className="grid grid-cols-1 gap-8 pb-10 @lg:grid-cols-12 @lg:items-end @md:pb-12">
             <div className="@lg:col-span-7">
               <p className="mb-3 text-[13px] font-medium tracking-[-0.02em] text-white/95 @md:text-[15px]">
@@ -2411,7 +2409,7 @@ function NoveraLandingPreview({
               </p>
               <div
                 ref={footerWordmarkRef}
-                aria-label="NOVERA"
+                aria-label="AVARA"
                 className="relative overflow-hidden select-none"
               >
                 <motion.div
@@ -2432,8 +2430,8 @@ function NoveraLandingPreview({
                     audiowide.className,
                   )}
                 >
-                  {["N", "O", "V", "E", "R", "A"].map((char) => (
-                    <span key={char} className="relative inline-block">
+                  {["A", "V", "A", "R", "A"].map((char, idx) => (
+                    <span key={`${char}-${idx}`} className="relative inline-block">
                       <span className="invisible">{char}</span>
                       <svg
                         aria-hidden="true"
@@ -2510,7 +2508,7 @@ function NoveraLandingPreview({
             className="flex flex-wrap items-center justify-between gap-4 border-y border-white/[0.14] py-4"
           >
             <motion.a
-              href="#novera-hero"
+              href="#avara-hero"
               initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
               animate={
                 prefersReducedMotion || footerNavInView
@@ -2527,14 +2525,14 @@ function NoveraLandingPreview({
                 audiowide.className,
               )}
             >
-              NOVERA
+              AVARA
             </motion.a>
 
             <nav
               aria-label="Footer navigation"
               className="flex flex-wrap items-center gap-5 @md:gap-8"
             >
-              {NOVERA_NAV_LINKS.map((item, idx) => (
+              {AVARA_NAV_LINKS.map((item, idx) => (
                 <motion.a
                   key={item.label}
                   href={item.href}
@@ -2632,7 +2630,7 @@ function NoveraLandingPreview({
                 </h2>
                 <div className="mt-3 flex items-center gap-2.5 text-[9.5px] tracking-[-0.01em] text-white/55 @md:text-[10px]">
                   <a
-                    href="#novera-footer"
+                    href="#avara-footer"
                     className="transition-colors hover:text-white"
                   >
                     Studio Guidelines
@@ -2641,7 +2639,7 @@ function NoveraLandingPreview({
                     |
                   </span>
                   <a
-                    href="#novera-footer"
+                    href="#avara-footer"
                     className="transition-colors hover:text-white"
                   >
                     Care &amp; Provenance
@@ -2649,7 +2647,7 @@ function NoveraLandingPreview({
                 </div>
               </div>
 
-              <NoveraPillCluster />
+              <AvaraPillCluster />
             </div>
 
             {/* Right Column: Social Icon Circles + Vertical Keyword Stack */}
@@ -2672,14 +2670,14 @@ function NoveraLandingPreview({
                             : "border-white/10 bg-white/[0.06] text-white/85 hover:border-white/25 hover:bg-white/[0.12]",
                         )}
                       >
-                        <NoveraSocialIcon id={socialId} />
+                        <AvaraSocialIcon id={socialId} />
                       </button>
                     );
                   },
                 )}
               </div>
 
-              <NoveraWordStack
+              <AvaraWordStack
                 activeIdx={activeFooterWordIdx}
                 onSelect={setActiveFooterWordIdx}
                 textClassName="text-[1.25rem] @md:text-[1.5rem] @4xl:text-[1.75rem]"
@@ -2713,7 +2711,7 @@ function NoveraLandingPreview({
               {["Pinterest", "Behance", "Journal"].map((label, idx) => (
                 <motion.a
                   key={label}
-                  href="#novera-footer"
+                  href="#avara-footer"
                   initial={
                     prefersReducedMotion ? false : { opacity: 0, y: 24 }
                   }
@@ -2740,33 +2738,33 @@ function NoveraLandingPreview({
   );
 }
 
-const NOVERA_PREVIEW_PAGES: TemplatePreviewTab[] = [
+const AVARA_PREVIEW_PAGES: TemplatePreviewTab[] = [
   {
     id: "home",
     label: "Home",
     path: "/",
     render: (theme, onToggleTheme) => (
-      <NoveraLandingPreview theme={theme} onToggleTheme={onToggleTheme} />
+      <AvaraLandingPreview theme={theme} onToggleTheme={onToggleTheme} />
     ),
   },
 ];
 
-export function NoveraTemplateView() {
+export function AvaraTemplateView() {
   return (
     <TemplatePage
       category="Architecture & Craft"
       tier="Free"
       isNew
-      title="Novera"
-      description="A bold dark-mode design atelier template featuring Audiowide display typography, an overlapping editorial portrait over a giant NOVERA wordmark, interactive keyword stack, and tactile pill controls."
-      demoDomain="novera.studio"
+      title="Avara"
+      description="A bold dark-mode design atelier template featuring Audiowide display typography, an overlapping editorial portrait over a giant AVARA wordmark, interactive keyword stack, and tactile pill controls."
+      demoDomain="avara.studio"
       defaultPrimaryColor="#F5F5F7"
       defaultFont={{
         className: inter.className,
         fontFamily: inter.style.fontFamily,
         headingFontFamily: audiowide.style.fontFamily,
       }}
-      pages={NOVERA_PREVIEW_PAGES}
+      pages={AVARA_PREVIEW_PAGES}
       whatYouGet={{
         description:
           "Built with Audiowide display typography, Inter UI copy, responsive container queries, and smooth Motion entrance choreography for design studios and architectural ateliers.",
@@ -2778,9 +2776,9 @@ export function NoveraTemplateView() {
           { name: "Motion", version: "12", iconKey: "motion" },
         ],
         features: [
-          "Minimalist dark header with Audiowide NOVERA wordmark, centered links, and 4-bar drawer toggle",
+          "Minimalist dark header with Audiowide AVARA wordmark, centered links, and 4-bar drawer toggle",
           "Asymmetric hero grid pairing pill badges, overlapping editorial portrait, and interactive keyword stack",
-          "Full-width giant NOVERA display wordmark with depth-layered letter contrast",
+          "Full-width giant AVARA display wordmark with depth-layered letter contrast",
           "Bottom editorial triad with founder avatar quote, vibrant floral accent card, and View Collection pill CTA",
         ],
       }}
@@ -2791,7 +2789,7 @@ export function NoveraTemplateView() {
           {
             id: "home",
             number: "01",
-            path: "/#novera-hero",
+            path: "/#avara-hero",
             title: "Header & Editorial Hero",
             description:
               "Audiowide wordmark, pill cluster, overlapping motion portrait, interactive word stack, and View Collection CTA.",
@@ -2799,7 +2797,7 @@ export function NoveraTemplateView() {
           {
             id: "home",
             number: "02",
-            path: "/#novera-creations",
+            path: "/#avara-creations",
             title: "Crafted Works Showcase",
             description:
               "Five interactive capability rows with aligned uppercase pill tags, square bullet markers, and a synchronized studio preview frame.",
@@ -2807,15 +2805,15 @@ export function NoveraTemplateView() {
           {
             id: "home",
             number: "03",
-            path: "/#novera-bento",
+            path: "/#avara-bento",
             title: "Bento Showcase Grid",
             description:
-              "2x3 asymmetric bento grid combining NOVERA CRAFT, FINE ART ARCHIVE, SCULPTED VESSELS cards, pill cluster, and interactive keyword list.",
+              "2x3 asymmetric bento grid combining AVARA CRAFT, FINE ART ARCHIVE, SCULPTED VESSELS cards, pill cluster, and interactive keyword list.",
           },
           {
             id: "home",
             number: "04",
-            path: "/#novera-vision",
+            path: "/#avara-vision",
             title: "Collectors Manifesto",
             description:
               "Four-corner sparkle stage with giant Audiowide manifesto statement, overlapping tactile object cards, and community avatar row.",
@@ -2823,7 +2821,7 @@ export function NoveraTemplateView() {
           {
             id: "home",
             number: "05",
-            path: "/#novera-metrics",
+            path: "/#avara-metrics",
             title: "Metrics & CTA Stage",
             description:
               "Animated count-up metrics (64K+ and 140M+), pill cluster, Visit Showroom CTA, and warm sunlit feature card.",
@@ -2831,12 +2829,69 @@ export function NoveraTemplateView() {
           {
             id: "home",
             number: "06",
-            path: "/#novera-footer",
+            path: "/#avara-footer",
             title: "Footer & Brand Navigation",
             description:
-              "Display NOVERA wordmark, hairline navigation strip, atelier manifesto, social icon circles, and interactive keyword stack.",
+              "Display AVARA wordmark, hairline navigation strip, atelier manifesto, social icon circles, and interactive keyword stack.",
           },
         ],
+      }}
+      pricingSection={{
+        subtitle:
+          "Both are one payment, with every update to this template included.",
+        options: [
+          {
+            label: "This template",
+            badge: "Single license",
+            price: "$40",
+            description:
+              "The complete Avara design atelier template on its own, ready to customize and deploy.",
+            features: [
+              "Full Next.js 15 & React 19 source code",
+              "Audiowide display hero & interactive showcase sections",
+              "Bento showcase grid, manifesto stage & count-up metrics",
+              "Commercial license for unlimited projects",
+              "Lifetime updates for this template",
+            ],
+            ctaLabel: "Buy for $40",
+          },
+          {
+            label: "All Access",
+            badge: "Best value",
+            price: "$80",
+            description:
+              "This template, every template to come, and every Pro block and component.",
+            features: [
+              "Everything in This template",
+              "Every future website template included",
+              "All Pro UI components & marketing blocks",
+              "Priority support & early-access drops",
+              "Unlimited commercial & client projects",
+            ],
+            ctaLabel: "Get All Access",
+            featured: true,
+          },
+        ],
+      }}
+      afterYouBuy={{
+        subtitle:
+          "You're taken to your downloads right after checkout. Come back any time with the email you bought with.",
+        steps: [
+          "Download the zip and unpack it.",
+          "Install and start it (Node.js 20.9 or newer).",
+          <span key="step-3">
+            Customize your studio in{" "}
+            <code className="rounded bg-foreground/[0.06] px-1.5 py-0.5 font-mono text-[12px] text-foreground">
+              lib/site.ts
+            </code>{" "}
+            and copy in{" "}
+            <code className="rounded bg-foreground/[0.06] px-1.5 py-0.5 font-mono text-[12px] text-foreground">
+              content/
+            </code>
+            . The README walks through the rest.
+          </span>,
+        ],
+        terminalCommand: "npm install\nnpm run dev",
       }}
     />
   );
