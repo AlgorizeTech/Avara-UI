@@ -8,7 +8,7 @@ import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 
 # Shadcn Wallet
 
-An interactive fintech cardholder wallet (`Wallet`) with three staggered spring cards, a physical thumb scoop, 3D card flip, and a balance privacy toggle.
+Four wallet components on one page: the original pocket `Wallet`, an Apple Wallet style `WalletStack`, a multi-currency `WalletBalance` and a savings wallet `WalletPots`. Each is its own install.
 
 export const usageDefault = `import { Wallet } from "@/components/custom/blocks/WalletBlock";
 
@@ -38,6 +38,24 @@ export default function CustomWalletExample() {
   );
 }`;
 
+export const usageStack = `import { WalletStack } from "@/components/custom/blocks/WalletStackBlock";
+
+export default function WalletStackExample() {
+  return <WalletStack />;
+}`;
+
+export const usageBalance = `import { WalletBalance } from "@/components/custom/blocks/WalletBalanceBlock";
+
+export default function WalletBalanceExample() {
+  return <WalletBalance />;
+}`;
+
+export const usagePots = `import { WalletPots } from "@/components/custom/blocks/WalletPotsBlock";
+
+export default function WalletPotsExample() {
+  return <WalletPots />;
+}`;
+
 <ExampleShowcase headingLevel={2}
   name="wallet"
   columns={1}
@@ -65,13 +83,82 @@ export default function CustomWalletExample() {
   ]}
 />
 
+<ExampleShowcase headingLevel={2}
+  name="wallet-stack"
+  columns={1}
+  installation={<Installation name="wallet-stack" usage="below" />}
+  examples={[
+    {
+      title: "Wallet Stack: Apple Wallet style card stack",
+      description: "Cards at real bank card size. Tap one to lift it, press Top up to add to its balance, Freeze to grey it, or Escape to close.",
+      propNotes: [
+        {
+          prop: "topUpAmount",
+          effect: "sets how much each tap on Top up adds (default 50).",
+        },
+      ],
+      props: {},
+      usage: usageStack,
+      code: extractCode("src/components/custom/blocks/WalletStackBlock.tsx"),
+      ground: "stone",
+      minHeight: 460,
+    },
+  ]}
+/>
+
+<ExampleShowcase headingLevel={2}
+  name="wallet-balance"
+  columns={1}
+  installation={<Installation name="wallet-balance" usage="below" />}
+  examples={[
+    {
+      title: "Wallet Balance: multi-currency account",
+      description: "Switch currency and the balance and activity blur to the new account. The eye button masks every amount.",
+      propNotes: [
+        {
+          prop: "defaultHidden",
+          effect: "starts with every amount masked.",
+        },
+      ],
+      props: {},
+      usage: usageBalance,
+      code: extractCode("src/components/custom/blocks/WalletBalanceBlock.tsx"),
+      ground: "stone",
+      minHeight: 460,
+    },
+  ]}
+/>
+
+<ExampleShowcase headingLevel={2}
+  name="wallet-pots"
+  columns={1}
+  installation={<Installation name="wallet-pots" usage="below" />}
+  examples={[
+    {
+      title: "Wallet Pots: savings goals",
+      description: "Tap a pot to open it in a dialog, pick an amount and move money in or out. Each action pours a liquid button and ends on a success screen, and the last move can be undone.",
+      propNotes: [
+        {
+          prop: "amounts",
+          effect: "sets the choices in the amount switch (default 10, 25, 50 and 100).",
+        },
+      ],
+      props: {},
+      usage: usagePots,
+      code: extractCode("src/components/custom/blocks/WalletPotsBlock.tsx"),
+      ground: "stone",
+      minHeight: 460,
+    },
+  ]}
+/>
+
 ## About Shadcn Wallet
 
-**What it is.** `Wallet` displays a physical-pocket cardholder with three staggered payment cards (`cards: WalletCardItem[]`), click-to-pull and 3D-flip inspection, and an optional `allowReveal` balance mask toggle.
+**What it is.** Four ways to show money in a wallet, each a separate component with its own props and data. `Wallet` is a pocket that fans three cards on hover and flips them in 3D (`cards: WalletCardItem[]`). `WalletStack` draws `cards: WalletStackCard[]` at real bank card size, overlapped like Apple Wallet, with a working Top up and Freeze and an activity list that scrolls after five rows. `WalletBalance` shows one balance per currency (`defaultAccounts: WalletAccount[]`) with a sliding switch, and Add, Send and Transfer dialogs that move the money and log it. `WalletPots` is a savings wallet: open a pot, move money in or out, fill, edit or close it, and undo.
 
-**How it is built.** Engineered with an enclosed pocket base so cards stay hidden at rest, tap-to-reveal support on touchscreens, and automatic light/dark palette switching.
+**How it is built.** All four use theme tokens, the Tray surface and the animated icon set, and honour `prefers-reduced-motion`. `Wallet` moves its cards on a CSS spring; the other three use CSS transforms plus the shared pills and blur helpers from `@/lib/animate`, and none needs an animation library. `WalletBalance` and `WalletPots` open their forms in the <DocLink to="dialog">Dialog</DocLink> block, and all three share small parts (`WalletFace`, `WalletSwitch`, `WalletField` and the surface classes) from `ui-wallet-parts`.
 
-**When to use it.** Use `Wallet` in fintech dashboards, billing/payment overviews, and interactive product demos. For swipeable card decks, use <DocLink to="card-stack">Card Stack</DocLink>.
+**When to use it.** Use `Wallet` for a playful fintech showcase, `WalletStack` for a list of payment cards, `WalletBalance` for accounts in several currencies and `WalletPots` for savings goals or budgets. They install separately, so a project only receives the one it uses. For swipeable card decks, use <DocLink to="card-stack">Card Stack</DocLink>.
 
 ## For AI agents
 
@@ -79,7 +166,10 @@ export default function CustomWalletExample() {
 
 **When to use**
 
-- Fintech cardholder showcases with hover/tap card fanning, 3D card flip, and masked balance toggle
+- Fintech cardholder showcases with hover/tap card fanning, 3D card flip, and masked balance toggle (`wallet`)
+- A list of payment cards that opens one at a time with top-up and freeze actions (`wallet-stack`)
+- Account balances per currency with quick money actions and recent activity (`wallet-balance`)
+- Savings goals or budget pots where the user moves money in and out (`wallet-pots`)
 
 **When not to use**
 
@@ -88,12 +178,17 @@ export default function CustomWalletExample() {
 
 **Agent notes**
 
-- Named exports: `Wallet`, `type WalletCardItem` from `@/components/custom/blocks/WalletBlock`
-- Pass `allowReveal` and `overallBalance` for the privacy eye toggle; pass custom `cards` to override card names, balances, and gradients
+- Ask the user which wallet look they want, then install only that item: `wallet`, `wallet-stack`, `wallet-balance` or `wallet-pots`. The last three also install `ui-wallet-parts`.
+- `wallet`: named exports `Wallet`, `type WalletCardItem` from `@/components/custom/blocks/WalletBlock`. Pass `allowReveal` and `overallBalance` for the privacy eye toggle; pass custom `cards` to override card names, balances, and gradients
+- `wallet-stack`: `WalletStack`, `type WalletStackCard` from `@/components/custom/blocks/WalletStackBlock`. Each card needs `id`, `name`, `balance` (a number), `last4`, `holder`, `expiry` and a `gradient` such as `from-zinc-700 to-black`; set `tone="dark"` on bright gradients. Cards use the real ID-1 ratio and scale with the container width
+- `wallet-balance`: `WalletBalance`, `type WalletAccount` from `@/components/custom/blocks/WalletBalanceBlock`. Balances and transaction amounts are numbers in major units (transactions are signed). State is internal and starts from `defaultAccounts`; listen with `onTransaction`. It installs the `dialog` and `liquid-fill-button` items for its Add, Send and Transfer forms. With one account the switch is hidden and Transfer is disabled
+- `wallet-pots`: `WalletPots`, `type WalletPot` from `@/components/custom/blocks/WalletPotsBlock`. State is internal and starts from `defaultPots` (`id`, `name`, `saved`, `goal`) and `defaultBalance`; listen with `onChange`. It installs the `dialog` and `liquid-fill-button` items for New pot, Edit and Close pot
 
 </AgentBrief>
 
 ## Props Reference
+
+### Wallet
 
 <div className="overflow-x-auto mb-8">
   <table>
@@ -325,9 +420,202 @@ export default function CustomWalletExample() {
   </table>
 </div>
 
+### WalletStack
+
+<div className="overflow-x-auto mb-8">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>cards</code></td>
+        <td><code>WalletStackCard[]</code></td>
+        <td><code>DEFAULT_STACK_CARDS</code></td>
+        <td>The cards in stack order, last in front while closed. Each has <code>id</code>, <code>name</code>, <code>balance</code> (number), <code>last4</code>, <code>holder</code>, <code>expiry</code>, <code>gradient</code>, and optional <code>currency</code>, <code>tag</code>, <code>tone</code> and <code>activity</code>.</td>
+      </tr>
+      <tr>
+        <td><code>defaultActiveId</code></td>
+        <td><code>string | null</code></td>
+        <td><code>null</code></td>
+        <td>The card that starts open. <code>null</code> starts closed.</td>
+      </tr>
+      <tr>
+        <td><code>issuer</code></td>
+        <td><code>string</code></td>
+        <td><code>"PINSTACK"</code></td>
+        <td>The wordmark printed top left on every card.</td>
+      </tr>
+      <tr>
+        <td><code>topUpAmount</code></td>
+        <td><code>number</code></td>
+        <td><code>50</code></td>
+        <td>How much one tap on Top up adds to the open card, in major units.</td>
+      </tr>
+      <tr>
+        <td><code>onActiveChange</code></td>
+        <td><code>(id: string | null) =&gt; void</code></td>
+        <td><code>undefined</code></td>
+        <td>Called when a card opens or closes.</td>
+      </tr>
+      <tr>
+        <td><code>onAction</code></td>
+        <td><code>(action: "top-up" | "freeze", card) =&gt; void</code></td>
+        <td><code>undefined</code></td>
+        <td>Called after Top up or Freeze.</td>
+      </tr>
+      <tr>
+        <td><code>hint</code></td>
+        <td><code>string</code></td>
+        <td><code>"Tap a card to open it"</code></td>
+        <td>Prompt under the closed stack. Pass <code>""</code> to hide.</td>
+      </tr>
+      <tr>
+        <td><code>className</code></td>
+        <td><code>string</code></td>
+        <td><code>undefined</code></td>
+        <td>Classes for the wrapper.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+### WalletBalance
+
+<div className="overflow-x-auto mb-8">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>defaultAccounts</code></td>
+        <td><code>WalletAccount[]</code></td>
+        <td><code>DEFAULT_WALLET_ACCOUNTS</code></td>
+        <td>The accounts to start with: <code>id</code>, <code>currency</code>, <code>balance</code> (number), optional <code>label</code> and <code>transactions</code> (signed <code>amount</code>). Balances change as money moves.</td>
+      </tr>
+      <tr>
+        <td><code>defaultAccountId</code></td>
+        <td><code>string</code></td>
+        <td><code>first account</code></td>
+        <td>The account that starts selected.</td>
+      </tr>
+      <tr>
+        <td><code>defaultHidden</code></td>
+        <td><code>boolean</code></td>
+        <td><code>false</code></td>
+        <td>Start with every amount masked.</td>
+      </tr>
+      <tr>
+        <td><code>contacts</code></td>
+        <td><code>WalletContact[]</code></td>
+        <td><code>DEFAULT_WALLET_CONTACTS</code></td>
+        <td>The people Send offers, as <code>id</code> and <code>name</code>.</td>
+      </tr>
+      <tr>
+        <td><code>rates</code></td>
+        <td><code>Record&lt;string, number&gt;</code></td>
+        <td><code>DEFAULT_WALLET_RATES</code></td>
+        <td>Units of each currency per 1 of one base, for example <code>USD: 1, EUR: 0.92</code>. Transfer converts with it.</td>
+      </tr>
+      <tr>
+        <td><code>source</code></td>
+        <td><code>string</code></td>
+        <td><code>"your linked bank account"</code></td>
+        <td>Where Add money takes the funds from, shown in the dialog.</td>
+      </tr>
+      <tr>
+        <td><code>onTransaction</code></td>
+        <td><code>(event: WalletBalanceEvent) =&gt; void</code></td>
+        <td><code>undefined</code></td>
+        <td>Called after an add, send or transfer, with a <code>type</code> and the accounts and amounts involved.</td>
+      </tr>
+      <tr>
+        <td><code>onAccountChange</code></td>
+        <td><code>(account) =&gt; void</code></td>
+        <td><code>undefined</code></td>
+        <td>Called when another currency is picked.</td>
+      </tr>
+      <tr>
+        <td><code>className</code></td>
+        <td><code>string</code></td>
+        <td><code>undefined</code></td>
+        <td>Classes for the card.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+### WalletPots
+
+<div className="overflow-x-auto mb-8">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>defaultPots</code></td>
+        <td><code>WalletPot[]</code></td>
+        <td><code>DEFAULT_WALLET_POTS</code></td>
+        <td>The pots to start with: <code>id</code>, <code>name</code>, <code>saved</code> and <code>goal</code>.</td>
+      </tr>
+      <tr>
+        <td><code>defaultBalance</code></td>
+        <td><code>number</code></td>
+        <td><code>2480</code></td>
+        <td>The money not yet in a pot.</td>
+      </tr>
+      <tr>
+        <td><code>currency</code></td>
+        <td><code>string</code></td>
+        <td><code>"USD"</code></td>
+        <td>ISO currency code used to format every amount.</td>
+      </tr>
+      <tr>
+        <td><code>amounts</code></td>
+        <td><code>number[]</code></td>
+        <td><code>[10, 25, 50, 100]</code></td>
+        <td>The amounts offered in the switch.</td>
+      </tr>
+      <tr>
+        <td><code>onChange</code></td>
+        <td><code>(event: WalletPotsEvent) =&gt; void</code></td>
+        <td><code>undefined</code></td>
+        <td>Called after a move, a new pot, an edit or a closed pot, with a <code>type</code>. An undo reports the reverse move.</td>
+      </tr>
+      <tr>
+        <td><code>className</code></td>
+        <td><code>string</code></td>
+        <td><code>undefined</code></td>
+        <td>Classes for the card.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
 ## Works with other components
 
 - Pair `Wallet` with <DocLink to="counter">Counter</DocLink> balance metrics or <DocLink to="action-buttons">Action Button</DocLink> (`PaymentButton`) checkout triggers.
+- Use <DocLink to="card-stack">Card Stack</DocLink> for a swipeable deck of generic cards instead of payment cards.
+- Use <DocLink to="progress">Progress</DocLink> when you only need a goal bar without moving money.
+- Use <DocLink to="dialog">Dialog</DocLink> to build your own confirm or form popups the way `WalletBalance` and `WalletPots` do.
+- Use <DocLink to="tabs">Tabs</DocLink> for a panel under the currency switch when `WalletBalance` needs more than activity.
 
 ## How do I build a fintech card wallet UI in React?
 
@@ -348,6 +636,39 @@ Each `WalletCardItem` takes `gradientLight` and `gradientDark` Tailwind gradient
 ## When should I use Wallet instead of SecureEnvelope?
 
 Use `Wallet` for several payment cards held in one pocket, with balances. Use <DocLink to="secure-envelope">Secure Envelope</DocLink> when you want one pass, ticket or voucher that slides out of a sleeve and flips. Pair `Wallet` with <DocLink to="counter">Counter</DocLink> for animated balances.
+
+
+## Which wallet do I install?
+
+Install `wallet` for the pocket with three fanned cards, `wallet-stack` for an Apple Wallet style stack, `wallet-balance` for balances per currency, and `wallet-pots` for savings goals. Each is its own registry item with its own props and data, and the last three add `ui-wallet-parts`.
+
+## How do I close or change the open card in WalletStack?
+
+Press Escape while focus is inside the stack, press Enter on the open card, or click another card's strip. Pass `defaultActiveId` to start with a card open and `onActiveChange` to follow it.
+
+## Are the WalletStack cards the size of real cards?
+
+Yes. Each card keeps the ISO ID-1 ratio of a bank card (85.6 by 53.98 mm) and the corner radius, chip, contactless mark, grouped number, holder and expiry sit where they do on a real card. They scale with the container width, up to 420 px.
+
+## What does Top up do in WalletStack?
+
+It adds `topUpAmount` (50 by default) to the open card, blurs the new balance in and puts a Top up row at the top of the activity. It is disabled while the card is frozen. Persist it yourself in `onAction`.
+
+## What happens when a card has more than five activity rows?
+
+The list shows five rows and scrolls inside the card, so the preview never grows taller. Top up scrolls it back to the new row. `WalletBalance` transactions and each `WalletPots` activity list behave the same way.
+
+## How do the WalletBalance Add, Send and Transfer dialogs work?
+
+Each opens a <DocLink to="dialog">Dialog</DocLink> that grows out of its button. Add takes an amount (quick chips up to 25,000), Send needs a recipient from `contacts` and an amount no higher than the balance, and Transfer converts into another of your accounts using `rates`. Errors show under the field with `role="alert"`, and a successful submit updates the balance and adds the transaction at the top of the list. `onTransaction` reports each one.
+
+## How does the WalletBalance currency switch work?
+
+It is a `radiogroup`: click an option or use the arrow keys, and one pill glides to it in 700 ms. The balance and the transactions blur to the new account. With a single account the switch is not rendered, and the eye button masks every amount.
+
+## What can I do with a pot in WalletPots?
+
+Click a pot to open its dialog. Pick an amount (arrow keys work) and press Add or Take out, press Fill goal to top it up to its target, Edit to rename it or change the goal, or Close pot to return its money to the available balance. New pot creates one, optionally funded from the balance. Undo reverses the last move, and `onChange` reports every change.
 
 <DocsJsonLd slug="wallet" />
 <FaqJsonLd slug="wallet" />

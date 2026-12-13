@@ -13,6 +13,8 @@ export type LiquidFillButtonProps = Omit<React.ButtonHTMLAttributes<HTMLButtonEl
   children: React.ReactNode;
   /** Label while the action runs. */
   loadingText?: string;
+  /** A `text-*` class that colours the liquid in place of the tone's own, for example to follow the theme. */
+  fillClassName?: string;
   /** Message once it has worked, shown over the liquid. */
   doneText?: string;
   /** Your request. Return a promise and the button holds its loading state until it settles; throw to go back to rest. */
@@ -62,6 +64,7 @@ export const LiquidFillButton = React.forwardRef<HTMLButtonElement, LiquidFillBu
       children,
       loadingText = "Working…",
       doneText,
+      fillClassName,
       action,
       minLoadingMs = 700,
       holdMs = 1900,
@@ -127,7 +130,7 @@ export const LiquidFillButton = React.forwardRef<HTMLButtonElement, LiquidFillBu
         )}
         {...props}
       >
-        {status === "done" && <LiquidFill className={spec.fill} />}
+        {status === "done" && <LiquidFill className={cn(spec.fill, fillClassName)} />}
 
         <span aria-hidden={status !== "idle"} className={cn(LAYER, "relative", status === "idle" ? ON : OFF)}>
           {children}

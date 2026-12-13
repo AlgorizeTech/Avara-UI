@@ -8,7 +8,7 @@ import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 
 # Shadcn Table
 
-A shadcn table with sliding-pill tabs, search, sorting, paging and row selection, softly blurred in.
+A shadcn table with sliding-pill tabs, search, sorting, paging, a Columns menu, CSV export and row selection, softly blurred in.
 
 <ExampleShowcase minHeight={620} headingLevel={2}
   name="table"
@@ -18,7 +18,7 @@ A shadcn table with sliding-pill tabs, search, sorting, paging and row selection
     {
       title: "Team members",
       ground: "stone",
-      description: "Filter by status, search, sort a column, tick rows for the batch bar and page through 14 people.",
+      description: "Filter by status, search, sort a column, hide columns, export all, filtered or selected rows, act from the row menu, and tick rows to raise a popup with bulk actions.",
       usage: extractCode("src/preview/demos/table-demo.tsx"),
       code: extractCode("src/components/custom/blocks/TableBlock.tsx"),
     },
@@ -27,11 +27,11 @@ A shadcn table with sliding-pill tabs, search, sorting, paging and row selection
 
 ## About Shadcn Table
 
-**What it is.** `Table` takes `rows` and `columns` and returns a finished data table: filter tabs with live counts, a search field, sortable headers, a row highlight that glides under the pointer, checkboxes with a batch bar, and a pager. State lives inside it, so a working table is one component and two arrays.
+**What it is.** `Table` takes `rows` and `columns` and returns a finished table: filter tabs with live counts, a search field, sortable headers, a Columns menu, CSV export, a row highlight that glides under the pointer, checkboxes with a popup of bulk actions, and a pager. State lives inside it, so a working table is one component and two arrays.
 
 **How it is built.** It renders a native `<table>` with `aria-sort`, `aria-selected` and labelled controls. The tabs and page numbers share one sliding pill, rows and cells blur in with a short stagger whenever the page, tab or sort changes, and reduced motion shows the end state at once. Colours come from your theme tokens.
 
-**When to use it.** Reach for it when people scan, filter and act on a list of records. Use <DocLink to="data-grid">Data Grid</DocLink> when they edit values in place, and a plain `<table>` when you need an arrangement `Table` does not offer.
+**When to use it.** Reach for it when people scan, filter and act on a list of records. Use <DocLink to="data-table">Data Table</DocLink> when you need multi-select filters, expandable rows or server-side paging, <DocLink to="data-grid">Data Grid</DocLink> when they edit values in place, and a plain `<table>` when you need an arrangement `Table` does not offer.
 
 ## For AI agents
 
@@ -39,17 +39,19 @@ A shadcn table with sliding-pill tabs, search, sorting, paging and row selection
 
 **When to use**
 
-- Read-only record lists with filter tabs, search, sorting, paging and row selection
+- Read-only record lists with filter tabs, search, sorting, paging, column visibility, CSV export and row selection
 - Any API shape: `cell` receives the whole row, so nested fields need no mapping
 
 **When not to use**
 
 - Spreadsheet-style cell editing: use <DocLink to="data-grid">Data Grid</DocLink>
-- Server-side sorting or paging: render your own `<table>`, or hand `Table` one page of rows with `pageSize={0}`
+- Server-side sorting, filtering or paging, multi-select filters or expandable rows: use <DocLink to="data-table">Data Table</DocLink>
 
 **Agent notes**
 
-- Named exports from `@/components/custom/blocks/TableBlock`: `Table`, `TablePerson`, `TableBadge`, `TableAction`
+- Named exports from `@/components/custom/blocks/TableBlock`: `Table`, `TablePerson`, `TableBadge`, `TableAction`, `TableMenu`, `downloadCsv`
+- Bulk Delete in the examples asks first: it opens a <DocLink to="dialog">Dialog</DocLink> whose confirm button is the liquid fill button from <DocLink to="action-buttons">Action Buttons</DocLink> (`LiquidFillButton`, installed with the `liquid-fill-button` item). When it has poured "Deleted" the rows are removed and a `TableNotice` offers Undo (pass it as `overlay`). Removed rows fade out and the rows below slide up; this is built in (`useRowExit`), so just remove the row from your data.
+- `exportable` adds an Export menu (all, filtered or selected rows) and `columnToggle` a Columns menu. Give a column `exportValue` when its cell is not plain text, and `hideable: false` for an actions column
 - `columns` is stable config: define it outside the component, or memoise it
 - Sorting, search, tab and page state are internal; read selection with `onSelectionChange`
 - `sort` on a column is `true` (sort by its `key` field) or a function returning the value to sort by
@@ -76,8 +78,12 @@ A shadcn table with sliding-pill tabs, search, sorting, paging and row selection
       <tr><td><code>searchPlaceholder</code></td><td><code>string</code></td><td><code>"Search"</code></td><td>Placeholder and accessible name of the field.</td></tr>
       <tr><td><code>pageSize</code></td><td><code>number</code></td><td><code>8</code></td><td>Rows per page. <code>0</code> shows every row and hides the pager.</td></tr>
       <tr><td><code>selectable</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Checkbox column and a header checkbox for the current page.</td></tr>
-      <tr><td><code>selectionActions</code></td><td><code>(selected, clear) =&gt; ReactNode</code></td><td>—</td><td>Buttons in the bar that appears once rows are selected.</td></tr>
+      <tr><td><code>selectionActions</code></td><td><code>(selected, clear) =&gt; ReactNode</code></td><td>—</td><td>Buttons in the popup that floats up at the bottom once rows are selected.</td></tr>
+      <tr><td><code>overlay</code></td><td><code>ReactNode</code></td><td>—</td><td>Floating popup content after the selection bar, such as a <code>TableNotice</code> with Undo.</td></tr>
       <tr><td><code>onSelectionChange</code></td><td><code>(selected: T[]) =&gt; void</code></td><td>—</td><td>Fires with the selected rows.</td></tr>
+      <tr><td><code>exportable</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Export menu: all rows, the rows left after search and tabs, or the selected rows, as CSV.</td></tr>
+      <tr><td><code>exportFileName</code></td><td><code>string</code></td><td><code>"table"</code></td><td>CSV file name, without the extension.</td></tr>
+      <tr><td><code>columnToggle</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Columns menu that shows and hides columns.</td></tr>
       <tr><td><code>empty</code></td><td><code>ReactNode</code></td><td><code>"No results match."</code></td><td>Shown when nothing matches.</td></tr>
       <tr><td><code>label</code></td><td><code>string</code></td><td>—</td><td>Accessible name when there is no <code>title</code>.</td></tr>
     </tbody>
@@ -98,6 +104,9 @@ A shadcn table with sliding-pill tabs, search, sorting, paging and row selection
       <tr><td><code>sort</code></td><td><code>boolean | (row) =&gt; string | number</code></td><td>Makes the header sortable. A function returns the value to sort by.</td></tr>
       <tr><td><code>align</code></td><td><code>"left" | "center" | "right"</code></td><td>Aligns the heading and cells. Numbers read best on the right.</td></tr>
       <tr><td><code>className</code></td><td><code>string</code></td><td>Extra classes for the heading and every cell.</td></tr>
+      <tr><td><code>label</code></td><td><code>string</code></td><td>Name in the Columns menu and the CSV header. Defaults to <code>header</code> when that is text.</td></tr>
+      <tr><td><code>exportValue</code></td><td><code>(row) =&gt; string | number</code></td><td>What the CSV holds for this column. Defaults to the <code>key</code> field; a column with neither is left out.</td></tr>
+      <tr><td><code>hideable</code></td><td><code>boolean</code></td><td><code>false</code> keeps the column out of the Columns menu.</td></tr>
     </tbody>
   </table>
 </div>
@@ -112,7 +121,9 @@ A shadcn table with sliding-pill tabs, search, sorting, paging and row selection
     <tbody>
       <tr><td><code>TablePerson</code></td><td><code>name</code>, <code>detail</code>, <code>image</code></td><td>Avatar, name and a muted second line. Without <code>image</code> the initials sit on a colour that stays the same for that name.</td></tr>
       <tr><td><code>TableBadge</code></td><td><code>tone</code>: neutral, success, warning, danger, info</td><td>A status pill with a tone dot.</td></tr>
-      <tr><td><code>TableAction</code></td><td><code>icon</code>, <code>danger</code>, button props</td><td>A round button. Icon only is a circle; with children it is a pill.</td></tr>
+      <tr><td><code>TableAction</code></td><td><code>icon</code>, <code>danger</code>, <code>primary</code>, button props</td><td>A round button. Icon only is a circle; with children it is a pill.</td></tr>
+      <tr><td><code>TableMenu</code></td><td><code>items</code>, <code>icon</code>, <code>title</code>, <code>align</code></td><td>A button that opens a menu. Items take <code>label</code>, <code>icon</code>, <code>onSelect</code>, <code>danger</code>, <code>disabled</code>, <code>checked</code>, <code>separated</code>, <code>hint</code>. Use it for row actions.</td></tr>
+      <tr><td><code>downloadCsv</code></td><td><code>(fileName, header, rows)</code></td><td>Downloads a CSV. Text starting with <code>=</code>, <code>+</code>, <code>-</code> or <code>@</code> is quoted so a spreadsheet never runs it as a formula.</td></tr>
     </tbody>
   </table>
 </div>
@@ -124,9 +135,9 @@ A shadcn table with sliding-pill tabs, search, sorting, paging and row selection
 - Show a <DocLink to="skeleton">Skeleton</DocLink> of the same shape while the rows load.
 - Pair it with <DocLink to="date-range-picker">Date Range Picker</DocLink> in `actions` to filter by period.
 
-## Is Table the same as a data table?
+## Is Table the same as Data Table?
 
-Yes. `Table` is the data table: one component that takes rows and columns and brings search, filter tabs, sorting, paging and selection with it.
+No. `Table` is the small one: rows and columns in, filter tabs, search, sorting, paging, export and selection out, with no dependency. <DocLink to="data-table">Data Table</DocLink> is built on TanStack Table v9 and adds multi-select filters, expandable rows and a server mode.
 
 ## How do I make a column sortable?
 
@@ -138,11 +149,15 @@ Pass `tabs` with a `match` function for each one, such as `match: (row) => row.s
 
 ## How do I act on selected rows?
 
-Add `selectable`, then return buttons from `selectionActions`. It receives the selected rows and a `clear` function. Use `onSelectionChange` when you need the selection elsewhere.
+Add `selectable`, then return buttons from `selectionActions`. They appear in a popup that floats up at the bottom of the table while rows are ticked, and the popup receives the selected rows and a `clear` function. Use `onSelectionChange` when you need the selection elsewhere.
 
-## Can I page on the server?
+## How do I export all rows, not only the selection?
 
-Pass the current page of rows with `pageSize={0}` so `Table` does not page again, and render your own pager below it. Sorting and search still run on the rows you pass.
+Set `exportable`. The Export menu offers every row, the rows left after search and tabs (shown when they differ), and the selected rows, each as a CSV. Give a column `exportValue` when its cell is not plain text, such as a person with an avatar.
+
+## Can I sort and page on the server?
+
+Not with `Table`, which sorts, searches and pages the rows you hand it. For a server that does that work, use <DocLink to="data-table">Data Table</DocLink> with `query` and `onQueryChange`.
 
 <DocsJsonLd slug="table" />
 <FaqJsonLd slug="table" />

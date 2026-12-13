@@ -7,11 +7,7 @@ import { extractCode } from "@/lib/code";
 
 # Shadcn Book Appointment
 
-A booking flow for a page that ends in an appointment: a practitioner's portrait and contact details, their scores as stars, two small charts, and a booking panel with a strip of days, time slots in groups, and a confirmation that draws itself in once the booking is made.
-
-`BookAppointment` is built from library pieces: the surface is <DocLink to="glass-panel">Glass Panel</DocLink>, the scores are <DocLink to="star-rating">Star Rating</DocLink> and the booking panel is <DocLink to="booking-card">Booking Card</DocLink>. Hand it a `practitioner`, some `slotGroups` and an `onBook`, and it lays the page out.
-
-<AgentVariants slug="book-appointment" />
+A complete booking page: a portrait and introduction beside a day and time booker, then a services price list.
 
 export const usagePage = `"use client";
 
@@ -27,33 +23,18 @@ const DOCTOR = {
   photoAlt: "Portrait of Dr. Priya Nair wearing a lab coat and stethoscope",
   rating: 4.8,
   reviews: 38,
-  summary:
-    "Reviewers call Dr. Nair careful and approachable. Her heart-care knowledge and plain-spoken answers stand out; some note slow replies to phone messages.",
-  location: "Brooklyn, NY, Riverside Heart & Medical Group",
-  phone: "(718) 555-0142",
-  email: "drnair@example.com",
-  languages: "English, Hindi",
+  summary: "Careful, approachable and plain-spoken about heart care.",
+  location: "Brooklyn, NY",
 };
 
-const SCORES = [
-  { label: "Punctuality", value: 4.63 },
-  { label: "Warmth and care", value: 4.19 },
-  { label: "Explains things well", value: 4.74 },
-];
+const BG_IMAGE =
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1600,c_limit/v1790146210/photo-1506744038136-46273834b3fb-1790146212208.jpg";
 
-const VISIT_REASONS = [
-  { label: "Blood pressure care", value: 35 },
-  { label: "Heart health check-ups", value: 25 },
-  { label: "Heart failure follow-up", value: 22 },
-  { label: "Chest pain workup", value: 18 },
-];
-
-const ACTIVITIES = [
-  { label: "Clinic", value: 47 },
-  { label: "Studies", value: 24 },
-  { label: "Mentoring", value: 16 },
-  { label: "Paperwork", value: 10 },
-  { label: "Other", value: 3 },
+const SERVICES = [
+  { name: "First consultation", description: "A full history, exam and a written plan.", duration: "45 min", price: "From $180", popular: true },
+  { name: "Follow-up visit", description: "Review results and adjust treatment.", duration: "30 min", price: "From $110" },
+  { name: "ECG and blood pressure review", description: "Same-day tracing, read in the room.", duration: "20 min", price: "From $75" },
+  { name: "Video check-in", description: "A short call from home.", duration: "15 min", price: "From $60" },
 ];
 
 const SLOT_GROUPS = [
@@ -70,17 +51,15 @@ const SLOT_GROUPS = [
 export default function BookAppointmentPage() {
   return (
     <BookAppointment
-      aurora={["#c4b5fd", "#99f6e4", "#fde68a"]}
+      bgImage={BG_IMAGE}
       practitioner={DOCTOR}
-      scores={SCORES}
-      visitReasons={VISIT_REASONS}
-      activities={ACTIVITIES}
+      services={SERVICES}
       slotGroups={SLOT_GROUPS}
       unavailable={(d) => d.getDay() === 0}
       onBook={async ({ day, slot }) => {
         await fetch("/api/book", { method: "POST", body: JSON.stringify({ day, slot }) });
       }}
-      className="max-w-6xl rounded-[36px]"
+      className="max-w-5xl rounded-[36px]"
     />
   );
 }
@@ -100,33 +79,15 @@ const DOCTOR = {
   photoAlt: "Portrait of Dr. Priya Nair wearing a lab coat and stethoscope",
   rating: 4.8,
   reviews: 38,
-  summary:
-    "Reviewers call Dr. Nair careful and approachable. Her heart-care knowledge and plain-spoken answers stand out; some note slow replies to phone messages.",
-  location: "Brooklyn, NY, Riverside Heart & Medical Group",
-  phone: "(718) 555-0142",
-  email: "drnair@example.com",
-  languages: "English, Hindi",
+  summary: "Careful, approachable and plain-spoken about heart care.",
+  location: "Brooklyn, NY",
 };
 
-const SCORES = [
-  { label: "Punctuality", value: 4.63 },
-  { label: "Warmth and care", value: 4.19 },
-  { label: "Explains things well", value: 4.74 },
-];
-
-const VISIT_REASONS = [
-  { label: "Blood pressure care", value: 35 },
-  { label: "Heart health check-ups", value: 25 },
-  { label: "Heart failure follow-up", value: 22 },
-  { label: "Chest pain workup", value: 18 },
-];
-
-const ACTIVITIES = [
-  { label: "Clinic", value: 47 },
-  { label: "Studies", value: 24 },
-  { label: "Mentoring", value: 16 },
-  { label: "Paperwork", value: 10 },
-  { label: "Other", value: 3 },
+const SERVICES = [
+  { name: "First consultation", description: "A full history, exam and a written plan.", duration: "45 min", price: "From $180", popular: true },
+  { name: "Follow-up visit", description: "Review results and adjust treatment.", duration: "30 min", price: "From $110" },
+  { name: "ECG and blood pressure review", description: "Same-day tracing, read in the room.", duration: "20 min", price: "From $75" },
+  { name: "Video check-in", description: "A short call from home.", duration: "15 min", price: "From $60" },
 ];
 
 const SLOT_GROUPS = [
@@ -145,15 +106,13 @@ export default function BookAppointmentPage() {
     <BookAppointment
       variant="solid"
       practitioner={DOCTOR}
-      scores={SCORES}
-      visitReasons={VISIT_REASONS}
-      activities={ACTIVITIES}
+      services={SERVICES}
       slotGroups={SLOT_GROUPS}
       unavailable={(d) => d.getDay() === 0}
       onBook={async ({ day, slot }) => {
         await fetch("/api/book", { method: "POST", body: JSON.stringify({ day, slot }) });
       }}
-      className="max-w-6xl rounded-[36px]"
+      className="max-w-5xl rounded-[36px]"
     />
   );
 }
@@ -166,96 +125,66 @@ export default function BookAppointmentPage() {
   examples={[
     {
       title: "Clinic booking page",
-      subheading: "Pick a day and a time, then press Book. The button stays busy while your `onBook` promise runs, then the confirmation draws itself in.",
+      subheading: "Pick a day and a time, then press Book.",
       propNotes: [
-        {
-          prop: "practitioner",
-          effect: "fills the portrait, contact list, name, overall score and summary. Contact rows are left out when their field is missing.",
-        },
-        {
-          prop: "slotGroups",
-          effect: "are the times on offer, one group per entry. Mark a slot `taken` to show it struck through.",
-        },
-        {
-          lead: "Return a promise from",
-          prop: "onBook",
-          effect: "and the button stays busy until it settles: resolve to show the confirmation, throw to drop back to the form.",
-        },
+        { prop: "practitioner", effect: "fills the portrait, score and introduction." },
+        { prop: "services", effect: "is the price list underneath; the one marked `popular` leads." },
+        { prop: "slotGroups", effect: "are the times on offer; mark one `taken` to strike it through." },
+        { lead: "Return a promise from", prop: "onBook", effect: "to keep the button busy until the booking settles." },
       ],
       props: { rounded: true },
       usage: usagePage,
       code: extractCode("src/components/custom/blocks/BookAppointmentBlock.tsx"),
-      minHeight: 600,
+      minHeight: 900,
     },
     {
       title: "Solid",
-      subheading: "No glass: the same booking on white cards with an ordinary shadow. The booker itself is surface-neutral, so nothing inside it changes.",
+      subheading: "The same page on white cards with an ordinary shadow.",
       propNotes: [
         {
           lead: "Set",
           prop: "variant",
           value: '"solid"',
-          effect:
-            "and every panel becomes a solid card; the aurora is not drawn. Days, slots and the confirmation use neutral inks that read on either surface.",
+          effect: "for plain white cards with no photo or aurora.",
         },
       ],
       props: { rounded: true, variant: "solid" },
+      ground: "stone",
       usage: usagePageSolid,
-      minHeight: 600,
+      minHeight: 900,
     },
   ]}
 />
 
-## Just the booking panel
+## About Shadcn Book Appointment
 
-The booking panel is its own component, <DocLink to="booking-card">Booking Card</DocLink>, and works inside any panel — not only this page. Give it the panel's padding so the confirmation reaches the edges.
+**What it is.** A booking page for a clinic, studio or consultant: the practitioner's portrait with their name, score and a line about them over its foot, and a day and time booker level with it, then a services price list with durations and starting prices. It is built from <DocLink to="glass-panel">Glass Panel</DocLink>, <DocLink to="star-rating">Star Rating</DocLink> and <DocLink to="booking-card">Booking Card</DocLink>, which install with it.
 
-```tsx
-import { BookingCard } from "@/components/custom/blocks/BookingCardBlock";
-import { GlassBackdrop, GlassPanel } from "@/components/custom/blocks/GlassPanelBlock";
+**How it is built.** The two panels arrive in turn with a short CSS blur-and-rise and the portrait eases up on hover; no animation library is needed, and both hold still under `prefers-reduced-motion`. Days and slots are radio groups, taken slots and closed days are disabled, and colours come from your theme tokens, so `variant="glass"` and `variant="solid"` both follow the Themes presets.
 
-const SLOTS = [{ label: "9:00 AM" }, { label: "10:00 AM" }, { label: "11:00 AM", taken: true }, { label: "1:00 PM" }, { label: "2:00 PM" }, { label: "3:00 PM" }];
+**When to use it.** Use it as the whole page of a one-person practice; keep the list to about six services. Give it `max-w-5xl`; below `md` the portrait stacks above the booker.
 
-export default function Booking() {
-  return (
-    <GlassBackdrop className="rounded-[36px]">
-      <GlassPanel shape="slab" className="lg:col-span-4">
-        <BookingCard
-          className="flex h-full flex-col gap-5 p-6"
-          onBook={async ({ day, slot }) => {
-            await fetch("/api/book", { method: "POST", body: JSON.stringify({ day, slot }) });
-          }}
-        >
-          <h2 className="text-lg font-semibold tracking-tight">Schedule a visit</h2>
-          <BookingCard.Days unavailable={(d) => d.getDay() === 0} />
-          <BookingCard.Times slots={SLOTS} />
-          <BookingCard.Submit className="mt-auto" />
-          <BookingCard.Confirmation withName="Dr. Nair" place="Riverside Heart & Medical Group" />
-        </BookingCard>
-      </GlassPanel>
-    </GlassBackdrop>
-  );
-}
-```
+## For AI agents
 
-Choosing a new day clears the slot, since availability changes with the day. The submit button is disabled until both are chosen, and once they are it reads the choice back — *Book now, Wed 25 at 9:00 AM* — so nobody confirms blind.
+<AgentBrief name="book-appointment">
 
-## Features
+**When to use**
 
-<div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6 not-prose">
-  <InfoCard title="Built from the library">
-    <p>Glass Panel for the surface, Star Rating for the scores, Chart for the donut and bar, Booking Card for the booking. Install this one item and all four come with it.</p>
-  </InfoCard>
-  <InfoCard title="A confirmation that shows what happened">
-    <p>When onBook resolves, a check draws itself over the form and the day, time and place rise in beneath it. Book another clears it. It holds still under prefers-reduced-motion.</p>
-  </InfoCard>
-  <InfoCard title="Keyboard and screen reader ready">
-    <p>Days and slots are radio groups with full date names; taken slots and closed days are disabled, not hidden; the busy button carries aria-busy and the confirmation is a status region.</p>
-  </InfoCard>
-  <InfoCard title="Honest about today">
-    <p>The default days are built on the client, so a server render never guesses the visitor's date. They start today and page forward a week at a time — the previous arrow never reaches into the past. Pass your own days array to offer a different range.</p>
-  </InfoCard>
-</div>
+- A clinic, salon, tutor or consultant page that ends in picking a day and time
+- A person or place shown large, next to a booker
+
+**When not to use**
+
+- Only the day and time booker inside another panel: use <DocLink to="booking-card">Booking Card</DocLink>
+- A plain star score or review list: use <DocLink to="star-rating">Star Rating</DocLink>
+
+**Agent notes**
+
+- Import `{ BookAppointment }` from `@/components/custom/blocks/BookAppointmentBlock`. Required: `practitioner`, `slotGroups`. Pass `onBook` to receive `{ day, slot }`.
+- `rating`, `reviews`, `summary` and `location` on `practitioner` are optional; so are `services` (`{ name, duration, price?, description?, popular? }`); with none the price list is not drawn.
+- The user must pick a look: ask whether they want `glass` (default, optional `bgImage`) or `solid`, then set `variant`.
+
+</AgentBrief>
 
 ## Props Reference
 
@@ -282,7 +211,7 @@ Choosing a new day clears the slot, since availability changes with the day. The
         <td><code>slotGroups</code></td>
         <td><code>&#123; label: string; slots: &#123; label: string; taken?: boolean &#125;[] &#125;[]</code></td>
         <td>—</td>
-        <td>Times on offer. The groups are joined, in order, into one scrolling line.</td>
+        <td>Times on offer. The groups are joined, in order, into one line.</td>
       </tr>
       <tr>
         <td><code>onBook</code></td>
@@ -297,22 +226,10 @@ Choosing a new day clears the slot, since availability changes with the day. The
         <td>Days with nothing free — struck through, not selectable.</td>
       </tr>
       <tr>
-        <td><code>scores</code></td>
-        <td><code>&#123; label: string; value: number &#125;[]</code></td>
-        <td><code>[]</code></td>
-        <td>Named scores out of 5, shown as <code>StarRating</code> under the summary.</td>
-      </tr>
-      <tr>
-        <td><code>visitReasons</code></td>
-        <td><code>&#123; label: string; value: number &#125;[]</code></td>
+        <td><code>services</code></td>
+        <td><code>&#123; name: string; duration: string; price?: string; description?: string; popular?: boolean &#125;[]</code></td>
         <td>—</td>
-        <td>Shares in percent for the donut. Omit to leave the panel out.</td>
-      </tr>
-      <tr>
-        <td><code>activities</code></td>
-        <td><code>&#123; label: string; value: number &#125;[]</code></td>
-        <td>—</td>
-        <td>Shares in percent for the stacked bar. Omit to leave the panel out.</td>
+        <td>The price list under the portrait and booker: name, duration, price as written, and one line of detail. Mark one <code>popular</code> to lead the list.</td>
       </tr>
       <tr>
         <td><code>bookingHeading</code></td>
@@ -324,13 +241,19 @@ Choosing a new day clears the slot, since availability changes with the day. The
         <td><code>variant</code></td>
         <td><code>&quot;glass&quot; | &quot;solid&quot;</code></td>
         <td><code>&quot;glass&quot;</code></td>
-        <td>Frosted panels over an aurora, or solid cards with a shadow.</td>
+        <td>Frosted panels over a photo or an aurora, or solid cards with a shadow.</td>
+      </tr>
+      <tr>
+        <td><code>bgImage</code></td>
+        <td><code>string</code></td>
+        <td>—</td>
+        <td>A photograph shown behind the glass panels instead of the aurora. Ignored by <code>solid</code>.</td>
       </tr>
       <tr>
         <td><code>aurora</code></td>
         <td><code>[string, string, string]</code></td>
         <td>violet, teal, amber</td>
-        <td>The three colours washed behind the glass. Ignored by <code>solid</code>.</td>
+        <td>The three colours washed behind the glass when there is no <code>bgImage</code>. Ignored by <code>solid</code>.</td>
       </tr>
       <tr>
         <td><code>className</code></td>
@@ -382,17 +305,17 @@ Choosing a new day clears the slot, since availability changes with the day. The
       <tr>
         <td><code>rating</code>, <code>reviews</code></td>
         <td><code>number</code></td>
-        <td>Overall score out of 5 and the number of reviews behind it.</td>
+        <td>Overall score out of 5 and the number of reviews behind it. Both optional.</td>
       </tr>
       <tr>
         <td><code>summary</code></td>
         <td><code>string</code></td>
-        <td>A short read of what patients say.</td>
+        <td>A sentence or two, shown over the portrait. Optional.</td>
       </tr>
       <tr>
-        <td><code>location</code>, <code>phone</code>, <code>email</code>, <code>languages</code></td>
+        <td><code>location</code></td>
         <td><code>string</code></td>
-        <td>Contact rows. Each is optional; a missing one is simply not drawn. Phone and email become links.</td>
+        <td>Shown with a pin under the summary. Optional.</td>
       </tr>
     </tbody>
   </table>
@@ -402,6 +325,33 @@ Choosing a new day clears the slot, since availability changes with the day. The
 
 The booking panel's own props — `onBook`, `BookingCard.Days`, `BookingCard.Times`, `BookingCard.Submit`, `BookingCard.Confirmation` — are documented on the <DocLink to="booking-card">Booking Card</DocLink> page.
 
-import { DocsJsonLd } from "@/components/seo/DocsJsonLd";
+## Works with other components
+
+- Use <DocLink to="booking-card">Booking Card</DocLink> alone when you only need the days, times and confirmation inside your own panel.
+- Pair with <DocLink to="faq-section">FAQ Section</DocLink> below it for insurance, cancellation and first-visit questions.
+- Pick <DocLink to="glass-panel">Glass Panel</DocLink> directly to build a different layout on the same frosted surface.
+
+## Can I book without a backend?
+
+Yes. `onBook` is optional; without it the button still runs and the confirmation still shows. Return a promise from it and the button stays busy until it settles: resolve to show the confirmation, throw to drop back to the form.
+
+## Why does choosing a new day clear the time?
+
+Availability changes with the day, so a slot picked for Monday would not be offered on Tuesday. The submit button stays disabled until both are chosen, then reads the choice back (*Book now, Wed 25 at 9:00 AM*) so nobody confirms blind.
+
+## Which days does it offer?
+
+Seven days starting today, built on the client so a server render never guesses the visitor's date. The previous arrow never reaches into the past. Use `unavailable` to strike through closed days.
+
+## Do I have to use a photo background?
+
+No. `bgImage` is only used by `variant="glass"` and replaces the aurora; without it the three `aurora` colours show. `variant="solid"` ignores both and uses plain cards.
+
+## Can I use it without Next.js?
+
+Yes. The portrait is a plain `img` and nothing imports from `next/*`, so it works in Vite and any other React setup.
+
+import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 
 <DocsJsonLd slug="book-appointment" />
+<FaqJsonLd slug="book-appointment" />

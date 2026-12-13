@@ -33,6 +33,19 @@ export function Roll({
   dir?: 1 | -1;
   className?: string;
 }) {
+  // One roller per character, keyed by its place from the right, so only the
+  // digits that change animate (41 -> 42 rolls the ones, 49 -> 50 rolls both).
+  const chars = Array.from(text);
+  return createElement(
+    "span",
+    { className: cn("inline-flex", className), style: { "--d": dir } as CSSProperties },
+    chars.map((ch, i) =>
+      createElement(Figure, { key: chars.length - i, text: ch }),
+    ),
+  );
+}
+
+function Figure({ text }: { text: string }) {
   const [shown, setShown] = useState({ current: text, previous: null as string | null });
   if (shown.current !== text) {
     const quiet = shown.current === "--" || text === "--";
@@ -43,8 +56,7 @@ export function Roll({
   return createElement(
     "span",
     {
-      className: cn("relative inline-block tabular-nums", className),
-      style: { "--d": dir } as CSSProperties,
+      className: "relative inline-block tabular-nums",
     },
     rolling &&
       createElement(

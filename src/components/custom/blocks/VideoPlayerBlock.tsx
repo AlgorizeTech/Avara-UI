@@ -3,7 +3,7 @@
 import { cn } from "@/lib/utils";
 import { Play, Sparkles, X } from "lucide-react";
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { springLinear } from "./motion-curves";
+import { Dialog, DialogContent } from "./DialogBlock";
 
 /** Which player renders `videoUrl`. */
 export type VideoSource = "youtube" | "video";
@@ -75,38 +75,11 @@ const aspectRatios = {
 };
 
 const modalSizes = {
-  md: "max-w-3xl",
-  lg: "max-w-5xl",
-  xl: "max-w-6xl",
-  full: "max-w-[95vw] h-[90vh]",
+  md: "sm:max-w-3xl",
+  lg: "sm:max-w-5xl",
+  xl: "sm:max-w-6xl",
+  full: "sm:max-w-[95vw] h-[90vh] max-h-[90vh]",
 };
-
-// Modal motion: the backdrop fades over 0.2s (ease-out); the dialog springs
-// (stiffness 300, damping 25) between 90% scale, 20px low and transparent and
-// its resting place — the same spring both ways, as a CSS `linear()` curve.
-// @starting-style is where a freshly mounted modal starts from.
-const DIALOG_SPRING = springLinear({ stiffness: 300, damping: 25 });
-
-const MODAL_CSS = `
-.video-player-backdrop { transition: opacity 0.2s cubic-bezier(0, 0, 0.58, 1); }
-.video-player-backdrop[data-state="closed"] { opacity: 0; }
-.video-player-dialog {
-  transition:
-    transform ${DIALOG_SPRING.duration}ms ${DIALOG_SPRING.easing},
-    opacity ${DIALOG_SPRING.duration}ms ${DIALOG_SPRING.easing};
-}
-.video-player-dialog[data-state="closed"] {
-  opacity: 0;
-  transform: translateY(20px) scale(0.9);
-}
-@starting-style {
-  .video-player-backdrop[data-state="open"] { opacity: 0; }
-  .video-player-dialog[data-state="open"] {
-    opacity: 0;
-    transform: translateY(20px) scale(0.9);
-  }
-}
-`;
 
 /**
  * Sets or clears `autoplay=1` on an embed URL.
@@ -319,6 +292,8 @@ export const VideoPlayer = React.forwardRef<
     // Where focus returns when the player is dismissed. Without it a keyboard
     // user who closes the modal lands back at the top of the document.
     const triggerRef = useRef<HTMLButtonElement>(null);
+    // Dialog grows the video out of this button, and Dialog returns focus to it.
+    const dialogTriggerRef = triggerRef as React.MutableRefObject<HTMLElement | null>;
     const closeRef = useRef<HTMLButtonElement>(null);
 
     React.useImperativeHandle(
@@ -327,21 +302,6 @@ export const VideoPlayer = React.forwardRef<
     );
 
     const isDirect = playbackMode === "direct";
-
-    // The modal stays mounted after closing until its exit has played.
-    const modalOpen = playbackMode === "modal" && isOpen;
-    const [modalMounted, setModalMounted] = useState(modalOpen);
-    if (modalOpen && !modalMounted) setModalMounted(true);
-
-    useEffect(() => {
-      if (modalOpen || !modalMounted) return;
-      // Backstop for when no transitionend arrives (e.g. a hidden tab).
-      const timer = setTimeout(
-        () => setModalMounted(false),
-        DIALOG_SPRING.duration + 100,
-      );
-      return () => clearTimeout(timer);
-    }, [modalOpen, modalMounted]);
 
     const handleOpen = () => {
       if (isDirect) return;
@@ -356,7 +316,7 @@ export const VideoPlayer = React.forwardRef<
     }, [onClose]);
 
     useEffect(() => {
-      if (isDirect || !isOpen) return;
+      if (playbackMode !== "inline" || !isOpen) return;
       // Resolve the window the player actually lives in (supports iframe rendering).
       const win = containerRef.current?.ownerDocument.defaultView ?? window;
       const handleKeyDown = (e: KeyboardEvent) => {
@@ -364,21 +324,7 @@ export const VideoPlayer = React.forwardRef<
       };
       win.addEventListener("keydown", handleKeyDown);
       return () => win.removeEventListener("keydown", handleKeyDown);
-    }, [isOpen, isDirect, handleClose]);
-
-    // The modal covers the page, so what is behind it must not scroll. Scoped
-    // to the owning document so a player rendered inside a preview iframe locks
-    // that iframe rather than the host page.
-    useEffect(() => {
-      if (playbackMode !== "modal" || !isOpen) return;
-      const doc = document;
-      const previous = doc.body.style.overflow;
-      doc.body.style.overflow = "hidden";
-      closeRef.current?.focus();
-      return () => {
-        doc.body.style.overflow = previous;
-      };
-    }, [isOpen, playbackMode]);
+    }, [isOpen, playbackMode, handleClose]);
 
     const frame = (
       <PlayerFrame
@@ -537,49 +483,34 @@ export const VideoPlayer = React.forwardRef<
           )}
         </div>
 
-        {/* Modal Dialog */}
-        {modalMounted && (
-          <>
-            <style>{MODAL_CSS}</style>
-            <div
-              data-state={modalOpen ? "open" : "closed"}
-              className="video-player-backdrop fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-3 backdrop-blur-sm sm:p-6 md:p-10"
-              onClick={handleClose}
+        {/* Modal: the house Dialog grows the video out of the play button. */}
+        {playbackMode === "modal" && (
+          <Dialog
+            open={isOpen}
+            onOpenChange={(next) => (next ? handleOpen() : handleClose())}
+            triggerRef={dialogTriggerRef}
+          >
+            <DialogContent
+              size="xl"
+              closeButton={false}
+              aria-label={title || "Video player"}
+              aria-labelledby={undefined}
+              aria-describedby={undefined}
+              dropClassName="bg-zinc-950 ring-0"
+              className={cn(
+                "min-h-[220px] rounded-xl bg-zinc-950 ring-0 sm:min-h-0 sm:rounded-3xl",
+                modalSizes[modalSize],
+                modalSize === "full" ? "" : aspectRatios[aspectRatio],
+              )}
             >
-              {/* Modal Content Box */}
-              <div
-                role="dialog"
-                aria-modal="true"
-                aria-label={title || "Video player"}
-                data-state={modalOpen ? "open" : "closed"}
-                onTransitionEnd={(e) => {
-                  if (e.target === e.currentTarget && !modalOpen) {
-                    setModalMounted(false);
-                  }
-                }}
-                className={cn(
-                  "video-player-dialog relative z-50 flex min-h-[220px] w-full flex-col overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950 shadow-2xl sm:min-h-0 sm:rounded-2xl md:rounded-3xl",
-                  modalSizes[modalSize],
-                  modalSize === "full" ? "h-[90vh]" : aspectRatios[aspectRatio],
-                )}
-                onClick={(e) => e.stopPropagation()}
-              >
-                {/* Modal Header Bar */}
-                <div className="absolute top-2.5 right-2.5 z-20 flex items-center gap-2 sm:top-4 sm:right-4">
-                  <CloseButton
-                    onClick={handleClose}
-                    buttonRef={closeRef}
-                    label="Close modal"
-                  />
-                </div>
-
-                {/* Video Player Embed / Frame */}
-                <div className="relative h-full w-full flex-1 bg-black">
-                  {frame}
-                </div>
+              <div className="absolute top-2.5 right-2.5 z-20 flex items-center gap-2 sm:top-4 sm:right-4">
+                <CloseButton onClick={handleClose} buttonRef={closeRef} label="Close modal" />
               </div>
-            </div>
-          </>
+              <div data-arrive="" className="relative h-full w-full flex-1 bg-black">
+                {frame}
+              </div>
+            </DialogContent>
+          </Dialog>
         )}
       </div>
     );

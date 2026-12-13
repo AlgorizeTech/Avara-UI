@@ -9,6 +9,12 @@ export default function LoginFormDemo({
   color = "primary",
   ...props
 }: LoginFormProps) {
+  // The flows are a single card with no ground of their own: render them bare,
+  // exactly as the usage code does.
+  if (variant === "passwordless") {
+    return <LoginForm key={color} variant={variant} color={color} {...props} />;
+  }
+
   const isFullBleed =
     variant === "split" ||
     variant === "scenic" ||

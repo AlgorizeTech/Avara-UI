@@ -143,7 +143,11 @@ const rawNavigation: NavigationItem[] = [
       },
       { label: "Breadcrumb", slug: "breadcrumb" },
       { label: "Buttons", slug: "button" },
-      { label: "Calendar", slug: "calendar" },
+      {
+        label: "Calendar",
+        slug: "calendar",
+        keywords: ["cash calendar", "sales calendar", "revenue", "receivables", "due", "payments", "invoices", "cash flow", "events", "scheduler"],
+      },
       { label: "Card", slug: "card" },
       {
         label: "Card Stack",
@@ -156,11 +160,6 @@ const rawNavigation: NavigationItem[] = [
         keywords: ["curved carousel", "arc carousel", "squircle carousel", "3d carousel", "radial carousel", "marquee carousel"],
       },
       { label: "Cart", slug: "cart" },
-      {
-        label: "Cash Calendar",
-        slug: "cash-calendar", badge: "New", addedOn: "2026-12-01",
-        keywords: ["cash calendar", "sales calendar", "revenue", "receivables", "advance", "due", "payments", "invoices", "cash flow"],
-      },
       { label: "Chart", slug: "chart" },
       { label: "Chat", slug: "chat" },
       { label: "Chat Bubble", slug: "chat-bubble" },
@@ -193,6 +192,7 @@ const rawNavigation: NavigationItem[] = [
       { label: "Counter", slug: "counter" },
       { label: "Cursor Animation", slug: "cursor-animation" },
       { label: "Data Grid", slug: "data-grid" },
+      { label: "Data Table", slug: "data-table", badge: "New", addedOn: "2026-12-13" },
       { label: "Date Picker", slug: "date-picker" },
       { label: "Date Range Picker", slug: "date-range-picker" },
       {
@@ -235,7 +235,15 @@ const rawNavigation: NavigationItem[] = [
       { label: "Floating ContactButton", slug: "floating-contact-button" },
       { label: "Flow Gallery", slug: "flow-gallery" },
       { label: "Flowchart", slug: "flowchart" },
-      { label: "Folder", slug: "folder" },
+      {
+        label: "Folder",
+        slug: "folder",
+        badge: "Updated",
+        updatedOn: "2026-12-13",
+        keywords: [
+          "folder", "glass folder", "glass folder cards", "frosted glass", "file folder", "files", "archive", "liquid art",
+        ],
+      },
       { label: "Form", slug: "form" },
       {
         label: "Gallery",
@@ -399,12 +407,12 @@ const rawNavigation: NavigationItem[] = [
       },
       { label: "Star Rating", slug: "star-rating", badge: "New", addedOn: "2026-12-03" },
       { label: "Stepper", slug: "stepper", badge: "Updated", updatedOn: "2026-12-09" },
-      { label: "Table", slug: "table", badge: "Updated", updatedOn: "2026-12-05" },
+      { label: "Table", slug: "table", badge: "Updated", updatedOn: "2026-12-13" },
       { label: "Table of Contents", slug: "table-of-contents", badge: "Updated", updatedOn: "2026-12-09" },
       { label: "Tabs", slug: "tabs", badge: "Updated", updatedOn: "2026-12-10" },
       {
         label: "Tech Stack",
-        slug: "tech-stack",
+        slug: "tech-stack", badge: "Updated", updatedOn: "2026-12-13",
         keywords: ["tech stack", "built with", "tools", "logos", "logo strip", "brands", "technologies", "powered by"],
       },
       { label: "Terminal", slug: "terminal", badge: "Updated", updatedOn: "2026-12-09" },
@@ -417,8 +425,8 @@ const rawNavigation: NavigationItem[] = [
       { label: "Tooltip", slug: "tooltip", badge: "Updated", updatedOn: "2026-12-09" },
       { label: "User Graph", slug: "user-graph", badge: "Updated", updatedOn: "2026-12-10" },
       { label: "Verify Badge", slug: "verify-badge", badge: "Updated", updatedOn: "2026-12-09" },
-      { label: "Video Accordion", slug: "video-accordion" },
-      { label: "Video Player", slug: "video-player" },
+      { label: "Video Accordion", slug: "video-accordion", badge: "Updated", updatedOn: "2026-12-13" },
+      { label: "Video Player", slug: "video-player", badge: "Updated", updatedOn: "2026-12-13" },
       {
         label: "Voice Note",
         slug: "voice-note", badge: "Updated", updatedOn: "2026-12-10",
@@ -437,10 +445,14 @@ const rawNavigation: NavigationItem[] = [
       {
         label: "Wallet",
         slug: "wallet",
+        badge: "Updated",
+        updatedOn: "2026-12-13",
         keywords: [
           "wallet", "cards", "credit card", "fintech", "payment",
           "staggered", "scoop", "reveal balance", "euros", "pounds",
           "emv chip", "interactive", "hover animation",
+          "apple wallet", "card stack", "freeze card", "multi-currency", "balance", "wise", "revolut",
+          "savings", "pots", "goals", "budget", "monzo", "transfer",
         ],
       },
       { label: "Wizard", slug: "wizard", badge: "Updated", updatedOn: "2026-12-10" },
@@ -453,7 +465,17 @@ const rawNavigation: NavigationItem[] = [
       {
         label: "Arc Process",
         slug: "arc-process",
+        badge: "Updated",
+        updatedOn: "2026-12-13",
         keywords: [
+          "process timeline",
+          "process stepper",
+          "how it works",
+          "vertical timeline",
+          "scroll timeline",
+          "step tabs",
+          "onboarding steps",
+          "roadmap",
           "arc process",
           "curved process",
           "curved stepper",

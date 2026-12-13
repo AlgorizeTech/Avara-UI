@@ -1,73 +1,74 @@
 "use client";
 
 import React, {
-  useState,
-  useEffect,
-  useRef,
   useCallback,
+  useEffect,
   useMemo,
+  useRef,
+  useState,
 } from "react";
 import {
-  Compass,
-  Palette,
-  Cpu,
-  ShieldCheck,
-  Rocket,
-  type LucideIcon,
-} from "lucide-react";
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  CompassIcon,
+  CpuIcon,
+  PaletteIcon,
+  RocketIcon,
+  ShieldCheckIcon,
+} from "@/components/custom/ui/animated-icons";
+import {
+  PROCESS_COLOR_PRESETS,
+  PROCESS_SURFACE,
+  PROCESS_WELL,
+  ProcessHeading,
+  processAccentVars,
+  resolveProcessColor,
+  useInView,
+  usePrefersReducedMotion,
+  type ProcessHighlightShape,
+  type ProcessStep,
+} from "@/components/custom/ui/process-kit";
 import { cn } from "@/lib/utils";
 
 // ==========================================
 // 1. TYPES & DATA
 // ==========================================
 
-export interface ArcProcessStep {
-  id: string;
-  stepNumber: string;
-  title: string;
-  description: string;
-  icon: LucideIcon;
-}
+export type ArcProcessStep = ProcessStep;
+export type ArcProcessHighlightShape = ProcessHighlightShape;
+/** Kept for older call sites; the arc is the only layout in this item. */
+export type ArcProcessVariant =
+  | "arc-dock"
+  | "default"
+  | "semicircle"
+  | (string & {});
 
-// Preset color hex mappings so swatch names (lavender, indigo, rose, emerald, etc.) resolve cleanly in both SVG and HTML
-export const ARC_COLOR_PRESETS: Record<string, string> = {
-  lavender: "#9b8afb",
-  indigo: "#6366f1",
-  rose: "#f43f5e",
-  emerald: "#10b981",
-  zinc: "#18181b",
-  amber: "#f59e0b",
-  violet: "#8b5cf6",
-  blue: "#3b82f6",
-  cyan: "#06b6d4",
-};
-
-export type ArcProcessVariant = "arc-dock" | "default" | "semicircle" | (string & {});
-export type ArcProcessHighlightShape = "ribbon" | "wave" | "double" | "curve";
+/** Swatch names (lavender, indigo, rose, emerald …) resolve to real colours. */
+export const ARC_COLOR_PRESETS = PROCESS_COLOR_PRESETS;
 
 export interface ArcProcessProps extends React.HTMLAttributes<HTMLDivElement> {
-  /** Visual variant style. Defaults to "arc-dock". */
+  /** Kept for older call sites. Every value renders the arc dock. */
   variant?: ArcProcessVariant;
-  /** Shape style of the animated underline under the highlighted word. Defaults to "ribbon" (Ribbon Drift dual gradient draw). */
+  /** Animated underline under the highlighted word. Defaults to "ribbon". */
   highlightShape?: ArcProcessHighlightShape;
-  /** Optional badge pill text displayed above the main heading */
+  /** Optional badge pill text above the heading */
   badgeText?: string;
-  /** Top primary heading text */
+  /** Main heading */
   title?: string;
-  /** Highlighted word in the heading that gets an animated hand-drawn underline */
+  /** Word inside the heading that gets the animated underline */
   highlightWord?: string;
-  /** Second muted heading text */
+  /** Muted line under the heading */
   subtitle?: string;
-  /** List of step milestone items */
+  /** Milestones around the arc */
   steps?: ArcProcessStep[];
-  /** Accent color for the active arc stroke, apex dot, badge, and step numbers. Defaults to theme color. */
+  /** Accent for the progress stroke, nodes and step numbers. Defaults to the theme's primary. */
   themeColor?: string;
-  /** If true, auto-advances the rotating ring at a set interval when not scrolling. Default false. */
+  /** Show the previous and next buttons and the step dots under the ring. Default true. */
+  showControls?: boolean;
+  /** Advance one step at a time while the section is on screen. Default false. */
   autoPlay?: boolean;
   /** Auto-play interval in milliseconds. Default 5000. */
   autoPlayInterval?: number;
-  /** Custom classes for outer section container */
-  className?: string;
 }
 
 export const DEFAULT_ARC_STEPS: ArcProcessStep[] = [
@@ -77,7 +78,8 @@ export const DEFAULT_ARC_STEPS: ArcProcessStep[] = [
     title: "Discovery & Strategic Roadmap",
     description:
       "We map your technical roadmap, dissect core user journeys, and align architecture goals before writing a single line of code.",
-    icon: Compass,
+    icon: CompassIcon,
+    meta: "Week 1",
   },
   {
     id: "step-2",
@@ -85,7 +87,8 @@ export const DEFAULT_ARC_STEPS: ArcProcessStep[] = [
     title: "Rapid Prototyping & Iteration",
     description:
       "Interactive wireframes and tangible prototypes let you test assumptions early and refine user interactions with direct feedback.",
-    icon: Palette,
+    icon: PaletteIcon,
+    meta: "Weeks 2 to 3",
   },
   {
     id: "step-3",
@@ -93,7 +96,8 @@ export const DEFAULT_ARC_STEPS: ArcProcessStep[] = [
     title: "Full-Stack Agile Engineering",
     description:
       "Clean, type-safe implementation using modular components, robust state management, and enterprise-grade performance best practices.",
-    icon: Cpu,
+    icon: CpuIcon,
+    meta: "Weeks 4 to 8",
   },
   {
     id: "step-4",
@@ -101,7 +105,8 @@ export const DEFAULT_ARC_STEPS: ArcProcessStep[] = [
     title: "Automated QA & Security Audit",
     description:
       "Comprehensive end-to-end testing, accessibility compliance checks, and performance benchmarks to guarantee zero regression.",
-    icon: ShieldCheck,
+    icon: ShieldCheckIcon,
+    meta: "Week 9",
   },
   {
     id: "step-5",
@@ -109,18 +114,37 @@ export const DEFAULT_ARC_STEPS: ArcProcessStep[] = [
     title: "Global Scale & Continuous Delivery",
     description:
       "Zero-downtime automated deployment pipelines with real-time telemetry, auto-scaling infrastructure, and continuous monitoring.",
-    icon: Rocket,
+    icon: RocketIcon,
+    meta: "Week 10",
   },
 ];
 
 // ==========================================
-// 2. MAIN COMPONENT
+// 2. GEOMETRY
+// ==========================================
+
+/** Degrees between two neighbouring milestones. */
+const STEP_ANGLE = 55;
+/** The apex of the ring is at 12 o'clock. */
+const APEX_ANGLE = -90;
+/** Space above the apex for the icon badge. */
+const RING_TOP = 76;
+const EASE_TO_STEP = "650ms cubic-bezier(0.2, 0.8, 0.2, 1)";
+const EASE_SETTLE = "320ms cubic-bezier(0.16, 1, 0.3, 1)";
+const WELL_BUTTON = `${PROCESS_WELL} hover:bg-[#EFEFED] dark:hover:bg-background/70`;
+
+const clamp = (value: number, min: number, max: number) =>
+  Math.max(min, Math.min(max, value));
+
+// ==========================================
+// 3. COMPONENT
 // ==========================================
 
 export const ArcProcess = React.forwardRef<HTMLDivElement, ArcProcessProps>(
   (
     {
-      variant = "arc-dock",
+      // `variant` is accepted for older call sites and intentionally unused.
+      variant: _variant,
       highlightShape = "ribbon",
       badgeText = "ENGINEERING LIFECYCLE",
       title = "A streamlined workflow built for",
@@ -128,6 +152,7 @@ export const ArcProcess = React.forwardRef<HTMLDivElement, ArcProcessProps>(
       subtitle = "teams shipping high-standard products",
       steps = DEFAULT_ARC_STEPS,
       themeColor,
+      showControls = true,
       autoPlay = false,
       autoPlayInterval = 5000,
       className,
@@ -136,656 +161,429 @@ export const ArcProcess = React.forwardRef<HTMLDivElement, ArcProcessProps>(
     },
     ref,
   ) => {
-    // Unique gradient ID for the Ribbon Drift style animated line draw
-    const rawId = React.useId();
-    const lineGradId = useMemo(
-      () => `arc-line-draw-${rawId.replace(/[^a-zA-Z0-9_-]/g, "")}`,
-      [rawId],
-    );
-
-    // Smooth continuous rotation angle in degrees
-    const [currentRotation, setCurrentRotation] = useState<number>(0);
-    // Dynamic container sizing tracking so component adapts edge-to-edge
-    const [containerSize, setContainerSize] = useState<{ width: number; height: number }>({
-      width: 1200,
-      height: 600,
-    });
-    // Track whether rotation was triggered by step click vs scroll/drag
-    const [isAnimatingToStep, setIsAnimatingToStep] = useState<boolean>(false);
-
+    const reducedMotion = usePrefersReducedMotion();
     const containerRef = useRef<HTMLDivElement | null>(null);
-    const isDraggingRef = useRef<boolean>(false);
-    const dragStartXRef = useRef<number>(0);
-    const dragStartRotationRef = useRef<number>(0);
+    const inView = useInView(containerRef);
+
+    const [rotation, setRotation] = useState(0);
+    const [containerWidth, setContainerWidth] = useState(1200);
+    const [snapping, setSnapping] = useState(false);
+    const [dragging, setDragging] = useState(false);
+
+    const snapTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+    const dragStartX = useRef(0);
+    const dragStartRotation = useRef(0);
+    const moved = useRef(false);
+    const paused = useRef(false);
 
     const stepCount = steps.length;
-    // Increased gap between consecutive steps (55 degrees for generous milestone separation)
-    const STEP_ANGLE = 55;
-    // Apex of the ring is at top (-90 degrees / 12 o'clock)
-    const APEX_ANGLE = -90;
+    const maxRotation = Math.max(0, (stepCount - 1) * STEP_ANGLE);
+    const accent = resolveProcessColor(themeColor);
 
-    // Fills parent width cleanly; ring curves down and exits bottom naturally
-    const containerWidth = containerSize.width;
-    // Proportional diameter that scales smoothly on mobile while filling large screens
-    const ringDiameter = Math.min(1150, Math.max(360, containerWidth * 0.92));
+    // A phone gets a wider ring than its screen, so the card under the apex has room.
+    const ringDiameter =
+      containerWidth < 640
+        ? 460
+        : Math.min(1150, Math.max(360, containerWidth * 0.92));
     const ringRadius = ringDiameter / 2;
-    const ringSize = ringDiameter;
-    const ringCenter = ringRadius;
-    // Exact fixed gap (155px) matching large screen across all devices so it never enters title/subtitle
-    const ringTop = 155;
-    // Dome height is strictly ringTop + ringRadius so ONLY the upper 50% (semicircle) is visible on ALL screens
-    const domeHeight = ringTop + ringRadius;
+    const domeHeight = RING_TOP + ringRadius;
+    const lineMax = clamp(ringRadius * 0.24, 38, 110);
 
-    // Track parent container sizing with ResizeObserver
+    const progress = rotation / STEP_ANGLE;
+    const activeIndex = clamp(
+      Math.round(progress),
+      0,
+      Math.max(0, stepCount - 1),
+    );
+    const activeRef = useRef(activeIndex);
+    activeRef.current = activeIndex;
+    const active = steps[activeIndex];
+
     useEffect(() => {
-      const updateSize = () => {
-        if (containerRef.current) {
-          setContainerSize({
-            width: containerRef.current.clientWidth || 1200,
-            height: containerRef.current.clientHeight || 600,
-          });
-        }
-      };
-      updateSize();
-      window.addEventListener("resize", updateSize);
-      const ro = new ResizeObserver(updateSize);
-      if (containerRef.current) ro.observe(containerRef.current);
-      return () => {
-        window.removeEventListener("resize", updateSize);
-        ro.disconnect();
-      };
+      const node = containerRef.current;
+      if (!node) return;
+      const measure = () => setContainerWidth(node.clientWidth || 1200);
+      measure();
+      const ro = new ResizeObserver(measure);
+      ro.observe(node);
+      return () => ro.disconnect();
     }, []);
 
-    // Derived active step index directly synchronized with current continuous rotation
-    const activeIndex = Math.max(
-      0,
-      Math.min(stepCount - 1, Math.round(currentRotation / STEP_ANGLE)),
+    useEffect(
+      () => () => {
+        if (snapTimer.current) clearTimeout(snapTimer.current);
+      },
+      [],
     );
 
-    // Resolve theme color for CSS variable and inline styles, supporting hex, rgb, and palette presets (lavender, indigo, rose, etc.)
-    const resolvedThemeColor = useMemo(() => {
-      if (!themeColor || themeColor === "primary" || themeColor === "default") {
-        return "var(--theme-color, var(--primary, #9b8afb))";
-      }
-      const lower = themeColor.toLowerCase();
-      if (ARC_COLOR_PRESETS[lower]) {
-        return ARC_COLOR_PRESETS[lower];
-      }
-      if (themeColor.startsWith("#") || themeColor.startsWith("rgb") || themeColor.startsWith("hsl")) {
-        return themeColor;
-      }
-      return themeColor;
-    }, [themeColor]);
-
-    // Intelligently splits the title so the highlightWord receives the animated underline inline within the phrase
-    const titleParts = useMemo(() => {
-      if (!highlightWord) return { prefix: title, word: null, suffix: "" };
-      const lowerTitle = title.toLowerCase();
-      const lowerWord = highlightWord.toLowerCase();
-      const index = lowerTitle.indexOf(lowerWord);
-      if (index !== -1) {
-        return {
-          prefix: title.slice(0, index),
-          word: title.slice(index, index + highlightWord.length),
-          suffix: title.slice(index + highlightWord.length),
-        };
-      }
-      return { prefix: title, word: highlightWord, suffix: "" };
-    }, [title, highlightWord]);
-
-    // Navigate to a specific step by rotating the ring
     const goToStep = useCallback(
       (index: number) => {
-        const targetIndex = Math.max(0, Math.min(stepCount - 1, index));
-        const targetRotation = targetIndex * STEP_ANGLE;
-        setIsAnimatingToStep(true);
-        setCurrentRotation(targetRotation);
-        setTimeout(() => setIsAnimatingToStep(false), 700);
+        const target = clamp(index, 0, Math.max(0, stepCount - 1));
+        setSnapping(true);
+        setRotation(target * STEP_ANGLE);
+        if (snapTimer.current) clearTimeout(snapTimer.current);
+        snapTimer.current = setTimeout(() => setSnapping(false), 700);
       },
-      [stepCount, STEP_ANGLE],
+      [stepCount],
     );
 
-    // Auto-advance timer when enabled
+    // Auto-advance while the section is on screen and nobody is touching it.
     useEffect(() => {
-      if (!autoPlay) return;
+      if (!autoPlay || reducedMotion || !inView || stepCount < 2) return;
       const timer = setInterval(() => {
-        setCurrentRotation((prev) => {
-          const nextIndex = (Math.round(prev / STEP_ANGLE) + 1) % stepCount;
-          return nextIndex * STEP_ANGLE;
-        });
+        if (paused.current) return;
+        goToStep((activeRef.current + 1) % stepCount);
       }, autoPlayInterval);
       return () => clearInterval(timer);
-    }, [autoPlay, autoPlayInterval, stepCount, STEP_ANGLE]);
+    }, [
+      autoPlay,
+      autoPlayInterval,
+      goToStep,
+      inView,
+      reducedMotion,
+      stepCount,
+    ]);
 
-    // Slow & smooth window scroll listener
+    // Page scroll scrubs the ring: slow travel so each milestone lingers.
     useEffect(() => {
-      const handleScroll = () => {
-        const el = containerRef.current;
-        if (!el) return;
-
-        const rect = el.getBoundingClientRect();
-        const windowHeight = window.innerHeight;
-
-        // Expanded scroll travel (3.2x) so it rotates very slowly and smoothly through window scroll
-        if (rect.top <= windowHeight && rect.bottom >= 0) {
-          const scrollTravel = (windowHeight + rect.height) * 3.2;
-          const currentProgress = (windowHeight - rect.top) / scrollTravel;
-          const clamped = Math.max(0, Math.min(1, currentProgress));
-
-          const maxRotation = (stepCount - 1) * STEP_ANGLE;
-          const targetRotation = clamped * maxRotation;
-          setIsAnimatingToStep(false);
-          setCurrentRotation(targetRotation);
-        }
+      const onScroll = () => {
+        const node = containerRef.current;
+        if (!node) return;
+        const rect = node.getBoundingClientRect();
+        const viewport = window.innerHeight;
+        if (rect.top > viewport || rect.bottom < 0) return;
+        const travel = (viewport + rect.height) * 3.2;
+        setSnapping(false);
+        setRotation(clamp((viewport - rect.top) / travel, 0, 1) * maxRotation);
       };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      return () => window.removeEventListener("scroll", onScroll);
+    }, [maxRotation]);
 
-      window.addEventListener("scroll", handleScroll, { passive: true });
-      return () => window.removeEventListener("scroll", handleScroll);
-    }, [stepCount, STEP_ANGLE]);
+    // The wheel scrubs the ring while it can still move, and only then keeps the page
+    // from scrolling. At either end the wheel goes back to the page. A native listener,
+    // because React's onWheel is passive and cannot cancel the scroll.
+    const domeRef = useRef<HTMLDivElement | null>(null);
+    const rotationRef = useRef(0);
+    rotationRef.current = rotation;
+    useEffect(() => {
+      const dome = domeRef.current;
+      if (!dome) return;
+      const onWheel = (event: WheelEvent) => {
+        if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+        const next = clamp(
+          rotationRef.current + (event.deltaY / 120) * (STEP_ANGLE * 0.12),
+          0,
+          maxRotation,
+        );
+        if (next === rotationRef.current) return;
+        event.preventDefault();
+        setSnapping(false);
+        setRotation(next);
+      };
+      dome.addEventListener("wheel", onWheel, { passive: false });
+      return () => dome.removeEventListener("wheel", onWheel);
+    }, [maxRotation]);
 
-    // Slow & silky smooth mouse wheel scrubbing
-    const handleWheel = (e: React.WheelEvent) => {
-      // Gentle delta: rotates slowly per scroll tick
-      const deltaAngle = (e.deltaY / 120) * (STEP_ANGLE * 0.055);
-      const maxRotation = (stepCount - 1) * STEP_ANGLE;
-      const nextRotation = Math.max(
-        0,
-        Math.min(maxRotation, currentRotation + deltaAngle),
-      );
-      setIsAnimatingToStep(false);
-      setCurrentRotation(nextRotation);
+    const onPointerDown = (event: React.PointerEvent) => {
+      if (event.pointerType === "mouse" && event.button !== 0) return;
+      setDragging(true);
+      setSnapping(false);
+      moved.current = false;
+      dragStartX.current = event.clientX;
+      dragStartRotation.current = rotation;
     };
 
-    // Drag / Swipe handling to rotate the ring directly
-    const handleMouseDown = (e: React.MouseEvent) => {
-      isDraggingRef.current = true;
-      setIsAnimatingToStep(false);
-      dragStartXRef.current = e.clientX;
-      dragStartRotationRef.current = currentRotation;
+    const onPointerMove = (event: React.PointerEvent) => {
+      if (!dragging) return;
+      const dx = event.clientX - dragStartX.current;
+      if (Math.abs(dx) > 4) moved.current = true;
+      // Roughly one pixel of drag per pixel of ring, so the ring follows the finger.
+      const delta = -(dx / ringRadius) * (180 / Math.PI) * 0.75;
+      setRotation(clamp(dragStartRotation.current + delta, 0, maxRotation));
     };
 
-    const handleMouseMove = (e: React.MouseEvent) => {
-      if (!isDraggingRef.current) return;
-      const deltaX = e.clientX - dragStartXRef.current;
-      const angleDelta = -deltaX * 0.08;
-      const maxRotation = (stepCount - 1) * STEP_ANGLE;
-      const newRotation = Math.max(
-        0,
-        Math.min(maxRotation, dragStartRotationRef.current + angleDelta),
-      );
-      setCurrentRotation(newRotation);
+    const endDrag = () => {
+      if (!dragging) return;
+      setDragging(false);
+      if (moved.current) goToStep(Math.round(rotation / STEP_ANGLE));
     };
 
-    const handleMouseUp = () => {
-      if (!isDraggingRef.current) return;
-      isDraggingRef.current = false;
-      const closest = Math.round(currentRotation / STEP_ANGLE);
-      goToStep(closest);
+    const onKeyDown = (event: React.KeyboardEvent) => {
+      const keys: Record<string, number> = {
+        ArrowRight: activeIndex + 1,
+        ArrowDown: activeIndex + 1,
+        ArrowLeft: activeIndex - 1,
+        ArrowUp: activeIndex - 1,
+        Home: 0,
+        End: stepCount - 1,
+      };
+      if (!(event.key in keys)) return;
+      event.preventDefault();
+      goToStep(keys[event.key]);
     };
 
-    // Fixed polar angles for each icon on the ring in the wheel coordinate space
-    const stepAngles = useMemo(() => {
-      return steps.map((_, i) => APEX_ANGLE - i * STEP_ANGLE);
-    }, [steps, STEP_ANGLE]);
+    const polar = (deg: number) => {
+      const rad = (deg * Math.PI) / 180;
+      return {
+        x: ringRadius + ringRadius * Math.cos(rad),
+        y: ringRadius + ringRadius * Math.sin(rad),
+      };
+    };
 
-    // Ring coordinate conversion helper
-    const polarToCartesian = useCallback(
-      (deg: number, radius = ringRadius) => {
-        const rad = (deg * Math.PI) / 180;
-        return {
-          x: ringCenter + radius * Math.cos(rad),
-          y: ringCenter + radius * Math.sin(rad),
-        };
-      },
-      [ringCenter, ringRadius],
+    const stepAngles = useMemo(
+      () => steps.map((_, i) => APEX_ANGLE - i * STEP_ANGLE),
+      [steps],
     );
+    const segmentLength = (STEP_ANGLE / 360) * (2 * Math.PI * ringRadius);
 
-    // Segment arc length between two adjacent steps
-    const segmentArcLength = useMemo(() => {
-      return (STEP_ANGLE / 360) * (2 * Math.PI * ringRadius);
-    }, [STEP_ANGLE, ringRadius]);
-
-    // Exact progress float (e.g. 0.0 to 4.0)
-    const currentStepProgress = currentRotation / STEP_ANGLE;
+    const ringTransition =
+      reducedMotion || dragging
+        ? "none"
+        : snapping
+          ? `transform ${EASE_TO_STEP}`
+          : `transform ${EASE_SETTLE}`;
+    const dashTransition =
+      reducedMotion || dragging
+        ? "none"
+        : snapping
+          ? `stroke-dashoffset ${EASE_TO_STEP}`
+          : `stroke-dashoffset ${EASE_SETTLE}`;
 
     return (
       <div
         ref={(node) => {
           containerRef.current = node;
           if (typeof ref === "function") ref(node);
-          else if (ref) (ref as React.MutableRefObject<HTMLDivElement | null>).current = node;
+          else if (ref)
+            (ref as React.MutableRefObject<HTMLDivElement | null>).current =
+              node;
         }}
-        onWheel={handleWheel}
-        style={{
-          ...(themeColor ? ({ "--theme-color": resolvedThemeColor } as React.CSSProperties) : {}),
-          ...style,
-        }}
+        role="group"
+        aria-roledescription="process"
+        aria-label={title}
+        onPointerEnter={() => (paused.current = true)}
+        onPointerLeave={() => (paused.current = false)}
+        onFocusCapture={() => (paused.current = true)}
+        onBlurCapture={() => (paused.current = false)}
+        style={{ ...processAccentVars(themeColor), ...style }}
         className={cn(
-          "w-full relative flex flex-col items-center justify-start bg-white dark:bg-zinc-950 overflow-hidden select-none p-0 m-0",
+          "relative m-0 flex w-full select-none flex-col items-center overflow-hidden p-0 pt-8 sm:pt-12",
           className,
         )}
         {...props}
       >
-        {/* Ribbon Drift style drawing animation styling */}
-        <style>{`
-          @keyframes ribbon-line-draw {
-            0% {
-              stroke-dashoffset: 320;
-              opacity: 0;
-            }
-            15% {
-              opacity: 1;
-            }
-            45%, 65% {
-              stroke-dashoffset: 0;
-              opacity: 1;
-            }
-            85% {
-              opacity: 1;
-            }
-            100% {
-              stroke-dashoffset: -320;
-              opacity: 0;
-            }
-          }
-          .animate-ribbon-line-draw {
-            stroke-dasharray: 320;
-            animation: ribbon-line-draw 3.5s ease-in-out infinite;
-          }
-        `}</style>
-
-        {/* ============================================================== */}
-        {/* 1. SECTION HEADER (Single-Line Title + Smaller Font Sizes)     */}
-        {/* Sits at the top in normal flow with z-30                       */}
-        {/* ============================================================== */}
-        <div className="w-full max-w-5xl mx-auto px-4 pt-5 sm:pt-6 pb-2 text-center shrink-0 z-30 relative">
-          {badgeText && (
-            <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[11px] font-semibold tracking-wider uppercase border mb-2 bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400">
-              <span
-                style={{ backgroundColor: resolvedThemeColor }}
-                className="w-1.5 h-1.5 rounded-full animate-pulse"
-              />
-              {badgeText}
-            </div>
-          )}
-
-          {/* Heading strictly on ONE line with smaller, compact font size and animated underline placed under highlightWord */}
-          <h2 className="text-sm sm:text-base md:text-xl lg:text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100 whitespace-nowrap flex items-center justify-center flex-nowrap leading-snug py-0.5 overflow-visible">
-            {titleParts.prefix && <span className="truncate">{titleParts.prefix}</span>}
-            {titleParts.word && (
-              <span className="relative inline-block text-zinc-900 dark:text-zinc-50 shrink-0 mx-1 px-0.5 pb-1">
-                {titleParts.word}
-                {highlightShape === "double" ? (
-                  <svg
-                    viewBox="0 0 150 18"
-                    fill="none"
-                    preserveAspectRatio="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="absolute left-0 -bottom-1.5 w-full h-3.5 sm:h-4 overflow-visible pointer-events-none"
-                  >
-                    <path
-                      d="M 2 8 C 40 14, 100 14, 148 6"
-                      stroke={resolvedThemeColor}
-                      strokeWidth="2.8"
-                      strokeLinecap="round"
-                      className="animate-ribbon-line-draw"
-                    />
-                    <path
-                      d="M 12 14 C 45 18, 95 18, 138 12"
-                      stroke={resolvedThemeColor}
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      opacity="0.8"
-                      className="animate-ribbon-line-draw"
-                    />
-                  </svg>
-                ) : highlightShape === "curve" ? (
-                  <svg
-                    viewBox="0 0 150 16"
-                    fill="none"
-                    preserveAspectRatio="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="absolute left-0 -bottom-1.5 w-full h-3.5 sm:h-4 overflow-visible pointer-events-none"
-                  >
-                    <path
-                      d="M 2 8 C 38 14, 96 14, 138 6"
-                      stroke={resolvedThemeColor}
-                      strokeWidth="3.2"
-                      strokeLinecap="round"
-                      className="animate-ribbon-line-draw"
-                    />
-                  </svg>
-                ) : highlightShape === "wave" ? (
-                  <svg
-                    viewBox="0 0 150 16"
-                    fill="none"
-                    preserveAspectRatio="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="absolute left-0 -bottom-1.5 w-full h-3.5 sm:h-4 overflow-visible pointer-events-none"
-                  >
-                    <path
-                      d="M 2 11 C 24 3, 48 16, 75 8 C 102 2, 125 15, 148 6"
-                      stroke={resolvedThemeColor}
-                      strokeWidth="3.2"
-                      strokeLinecap="round"
-                      className="animate-ribbon-line-draw"
-                    />
-                  </svg>
-                ) : (
-                  /* Default: "ribbon" — exact 1st variant draw from /docs/nextjs/ribbon-drift */
-                  <svg
-                    viewBox="0 0 280 14"
-                    fill="none"
-                    preserveAspectRatio="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="absolute left-0 -bottom-1.5 w-full h-3 sm:h-3.5 overflow-visible select-none pointer-events-none"
-                  >
-                    <defs>
-                      <linearGradient id={lineGradId} x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stopColor={resolvedThemeColor} stopOpacity="0.25" />
-                        <stop offset="50%" stopColor={resolvedThemeColor} stopOpacity="1" />
-                        <stop offset="100%" stopColor={resolvedThemeColor} stopOpacity="0.25" />
-                      </linearGradient>
-                    </defs>
-                    <path
-                      d="M4 10C60 3 170 2 276 8"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      className="text-black/10 dark:text-white/10"
-                    />
-                    <path
-                      d="M4 10C60 3 170 2 276 8"
-                      stroke={`url(#${lineGradId})`}
-                      strokeWidth="2.75"
-                      strokeLinecap="round"
-                      className="animate-ribbon-line-draw"
-                    />
-                  </svg>
-                )}
-              </span>
-            )}
-            {titleParts.suffix && <span className="truncate">{titleParts.suffix}</span>}
-          </h2>
-
-          {/* When no highlightWord is given, render the full Ribbon Drift underline centered under title */}
-          {!titleParts.word && (
-            <svg
-              className="w-48 sm:w-64 md:w-80 h-3 sm:h-4 mt-1.5 overflow-visible select-none pointer-events-none mx-auto"
-              viewBox="0 0 280 14"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <defs>
-                <linearGradient id={`${lineGradId}-title`} x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor={resolvedThemeColor} stopOpacity="0.25" />
-                  <stop offset="50%" stopColor={resolvedThemeColor} stopOpacity="1" />
-                  <stop offset="100%" stopColor={resolvedThemeColor} stopOpacity="0.25" />
-                </linearGradient>
-              </defs>
-              <path
-                d="M4 10C60 3 170 2 276 8"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                className="text-black/10 dark:text-white/10"
-              />
-              <path
-                d="M4 10C60 3 170 2 276 8"
-                stroke={`url(#${lineGradId}-title)`}
-                strokeWidth="2.75"
-                strokeLinecap="round"
-                className="animate-ribbon-line-draw"
-              />
-            </svg>
-          )}
-
-          {/* Subtitle strictly on one line with smaller font size */}
-          {subtitle && (
-            <p className="text-xs sm:text-sm text-zinc-400 dark:text-zinc-500 font-normal mt-1.5 max-w-2xl mx-auto whitespace-nowrap truncate">
-              {subtitle}
-            </p>
-          )}
-        </div>
-
-        {/* ============================================================== */}
-        {/* 2. ROTATING RING DOME CONTAINER (Strictly 50% Upper Arc Dome)   */}
-        {/* Height is locked to ringTop + ringRadius so bottom half is cut  */}
-        {/* ============================================================== */}
+        {/* Soft accent wash behind the apex. On the root, so nothing crops it, and it fades to nothing well inside the edges. */}
         <div
-          onMouseDown={handleMouseDown}
-          onMouseMove={handleMouseMove}
-          onMouseUp={handleMouseUp}
-          onMouseLeave={handleMouseUp}
+          aria-hidden
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(48% 42% at 50% 36%, color-mix(in oklab, var(--process-accent) 9%, transparent), transparent 100%)",
+          }}
+        />
+        <p className="sr-only" aria-live="polite">
+          {active
+            ? `Step ${activeIndex + 1} of ${stepCount}: ${active.title}`
+            : ""}
+        </p>
+
+        <ProcessHeading
+          badgeText={badgeText}
+          title={title}
+          highlightWord={highlightWord}
+          highlightShape={highlightShape}
+          subtitle={subtitle}
+        />
+
+        {/* The dome: only the upper half of the ring is visible. */}
+        <div
+          ref={domeRef}
+          tabIndex={0}
+          aria-label="Process steps. Use the arrow keys to move between steps."
+          onKeyDown={onKeyDown}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={endDrag}
+          onPointerCancel={endDrag}
+          onPointerLeave={endDrag}
           style={{
             height: `${domeHeight}px`,
+            maskImage: "linear-gradient(to bottom, #000 82%, transparent)",
+            WebkitMaskImage: "linear-gradient(to bottom, #000 82%, transparent)",
           }}
-          className="relative w-full cursor-grab active:cursor-grabbing overflow-hidden shrink-0"
+          className="relative mt-4 w-full shrink-0 cursor-grab touch-pan-y overflow-hidden outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring/60 active:cursor-grabbing"
         >
-          {/* ============================================================== */}
-          {/* 3. PHYSICAL ROTATING RING WHEEL                                */}
-          {/* ============================================================== */}
           <div
             style={{
-              width: `${ringSize}px`,
-              height: `${ringSize}px`,
-              top: `${ringTop}px`,
+              width: ringDiameter,
+              height: ringDiameter,
+              top: RING_TOP,
               left: "50%",
-              transform: `translate(-50%, 0) rotate(${currentRotation}deg)`,
-              transformOrigin: `${ringCenter}px ${ringCenter}px`,
-              transition: isDraggingRef.current
-                ? "none"
-                : isAnimatingToStep
-                  ? "transform 650ms cubic-bezier(0.2, 0.8, 0.2, 1)"
-                  : "transform 320ms cubic-bezier(0.16, 1, 0.3, 1)",
+              transform: `translate(-50%, 0) rotate(${rotation}deg)`,
+              transformOrigin: `${ringRadius}px ${ringRadius}px`,
+              transition: ringTransition,
             }}
-            className="absolute pointer-events-auto will-change-transform"
+            className="absolute will-change-transform"
           >
-            {/* SVG Ring with Base Gray Track & Disconnected-free Segment Arcs */}
             <svg
-              viewBox={`0 0 ${ringSize} ${ringSize}`}
-              className="w-full h-full pointer-events-none overflow-visible"
+              viewBox={`0 0 ${ringDiameter} ${ringDiameter}`}
+              className="pointer-events-none h-full w-full overflow-visible"
+              aria-hidden
             >
-              {/* Full circular base gray track */}
               <circle
-                cx={ringCenter}
-                cy={ringCenter}
+                cx={ringRadius}
+                cy={ringRadius}
                 r={ringRadius}
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="1.5"
-                className="text-zinc-200 dark:text-zinc-800"
+                className="text-foreground/10"
               />
-
-              {/* Segment-by-segment Arc Rendering:
-                  Connects dot to dot cleanly with ZERO gaps and ZERO overshoot! */}
-              {steps.slice(0, stepCount - 1).map((_, segIdx) => {
-                const startAngle = stepAngles[segIdx];
-                const endAngle = stepAngles[segIdx + 1];
-                const pStart = polarToCartesian(startAngle);
-                const pEnd = polarToCartesian(endAngle);
-
-                // Segment progress: 0 when not reached, 1 when traversed, 0..1 when scrubbing
-                const segProgress = Math.max(
-                  0,
-                  Math.min(1, currentStepProgress - segIdx),
-                );
-
-                if (segProgress <= 0.001) return null;
-
-                const pathD = `M ${pStart.x} ${pStart.y} A ${ringRadius} ${ringRadius} 0 0 0 ${pEnd.x} ${pEnd.y}`;
-
+              {steps.slice(0, stepCount - 1).map((_, segment) => {
+                const done = clamp(progress - segment, 0, 1);
+                if (done <= 0.001) return null;
+                const from = polar(stepAngles[segment]);
+                const to = polar(stepAngles[segment + 1]);
+                const d = `M ${from.x} ${from.y} A ${ringRadius} ${ringRadius} 0 0 0 ${to.x} ${to.y}`;
+                const dash = {
+                  strokeDasharray: `${segmentLength} ${segmentLength * 2}`,
+                  strokeDashoffset: (1 - done) * segmentLength,
+                  transition: dashTransition,
+                };
                 return (
-                  <path
-                    key={`seg-${segIdx}`}
-                    d={pathD}
-                    fill="none"
-                    stroke={resolvedThemeColor}
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                    style={{
-                      strokeDasharray: `${segmentArcLength} ${segmentArcLength * 2}`,
-                      strokeDashoffset: (1 - segProgress) * segmentArcLength,
-                      transition: isDraggingRef.current
-                        ? "none"
-                        : isAnimatingToStep
-                          ? "stroke-dashoffset 650ms cubic-bezier(0.2, 0.8, 0.2, 1)"
-                          : "stroke-dashoffset 320ms cubic-bezier(0.16, 1, 0.3, 1)",
-                    }}
-                  />
+                  <g key={`segment-${segment}`}>
+                    <path
+                      d={d}
+                      fill="none"
+                      stroke={accent}
+                      strokeWidth="9"
+                      strokeLinecap="round"
+                      opacity="0.12"
+                      style={dash}
+                    />
+                    <path
+                      d={d}
+                      fill="none"
+                      stroke={accent}
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      style={dash}
+                    />
+                  </g>
                 );
               })}
             </svg>
 
-            {/* Step Nodes Attached to the Ring Perimeter:
-                Line and Content are physically attached to each milestone!
-                They start tilted ("baka") along the arc and smoothly straighten ("soza")
-                as the milestone reaches the apex! */}
-            {steps.map((step, idx) => {
-              const baseAngle = stepAngles[idx] ?? -90;
-              const pt = polarToCartesian(baseAngle);
-              const StepIcon = step.icon;
-              const isActivated = idx <= activeIndex;
-
-              // Angular distance from this step to current scroll position
-              const stepDistance = currentStepProgress - idx;
-              const absStepDistance = Math.abs(stepDistance);
-
-              // Reveal factor: smoothly emerges as step enters the upper dome (absStepDistance < 0.45)
-              const stepReveal = Math.max(0, Math.min(1, (0.45 - absStepDistance) / 0.22));
-              // Scale connector line height proportionally so content card stays safely inside the upper 50% dome
-              const maxLineHeight = Math.max(38, Math.min(110, ringRadius * 0.24));
-              const lineHeight = stepReveal * maxLineHeight;
+            {steps.map((step, index) => {
+              const point = polar(stepAngles[index] ?? APEX_ANGLE);
+              const Icon = step.icon;
+              const reached = index <= activeIndex;
+              const distance = Math.abs(progress - index);
+              const isCurrent = distance < 0.25;
+              // The card and its line emerge as the milestone nears the apex.
+              const reveal = clamp((0.45 - distance) / 0.22, 0, 1);
+              const lineHeight = reveal * lineMax;
+              const easing = reducedMotion || dragging ? "none" : undefined;
+              const select = () => {
+                if (!moved.current) goToStep(index);
+              };
 
               return (
                 <div
                   key={step.id}
                   style={{
-                    left: `${pt.x}px`,
-                    top: `${pt.y}px`,
-                    // Tangent orientation: points inward towards center of the circle
-                    transform: `translate(-50%, -50%) rotate(${baseAngle + 90}deg)`,
+                    left: point.x,
+                    top: point.y,
+                    transform: `translate(-50%, -50%) rotate(${(stepAngles[index] ?? APEX_ANGLE) + 90}deg)`,
                   }}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    goToStep(idx);
-                  }}
-                  className="absolute w-0 h-0 cursor-pointer select-none group z-20"
+                  className="group absolute z-20 h-0 w-0"
                 >
-                  {/* 1. Dot directly ON the Ring Perimeter (centered at pt.x, pt.y) */}
                   <div
-                    style={
-                      isActivated
-                        ? { backgroundColor: resolvedThemeColor }
-                        : {}
-                    }
+                    aria-hidden
+                    onClick={select}
+                    style={reached ? { backgroundColor: accent } : undefined}
                     className={cn(
-                      "absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2 rounded-full transition-all duration-300 ring-4 ring-white dark:ring-zinc-950 z-20",
-                      absStepDistance < 0.25
-                        ? "w-3.5 h-3.5 scale-110"
-                        : isActivated
-                          ? "w-2.5 h-2.5"
-                          : "w-2.5 h-2.5 bg-zinc-300 dark:bg-zinc-600 group-hover:bg-zinc-500",
+                      "absolute left-0 top-0 z-20 -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-full ring-4 ring-card transition-[width,height,background-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+                      isCurrent
+                        ? "size-3.5 shadow-[0_0_0_6px_color-mix(in_oklab,var(--process-accent)_18%,transparent)]"
+                        : "size-2.5",
+                      !reached &&
+                        "bg-foreground/20 group-hover:bg-foreground/40",
                     )}
                   />
 
-                  {/* 2. Floating Icon Badge */}
-                  <div
-                    style={{
-                      transform: "translate(-50%, -100%)",
-                      top: "-14px", // Clearance above the dot
-                      left: "0",
-                    }}
-                    className="absolute z-20 flex flex-col items-center pointer-events-auto"
-                  >
-                    <div
-                      style={
-                        isActivated
-                          ? {
-                              backgroundColor: resolvedThemeColor,
-                            }
-                          : {}
-                      }
+                  <div className="pointer-events-auto absolute left-0 top-[-14px] z-20 -translate-x-1/2 -translate-y-full">
+                    <button
+                      type="button"
+                      onClick={select}
+                      aria-label={`${step.stepNumber} ${step.title}`}
+                      aria-current={index === activeIndex ? "step" : undefined}
+                      style={reached ? { backgroundColor: accent } : undefined}
                       className={cn(
-                        "w-9 h-9 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center transition-all duration-500",
-                        absStepDistance < 0.25
-                          ? "scale-105 ring-2 ring-white/30 dark:ring-zinc-900/40"
-                          : isActivated
-                            ? "scale-100 ring-1 ring-white/20 dark:ring-zinc-900/30"
-                            : "bg-zinc-200/90 dark:bg-zinc-800 group-hover:scale-105 group-hover:bg-zinc-300 dark:group-hover:bg-zinc-700",
+                        "flex size-10 items-center justify-center rounded-2xl outline-none transition-[transform,background-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none sm:size-12",
+                        reached
+                          ? "text-[var(--process-accent-fg)] shadow-[0_10px_24px_-10px_var(--process-accent)]"
+                          : cn(
+                              PROCESS_SURFACE,
+                              "text-muted-foreground hover:scale-105 hover:text-foreground",
+                            ),
+                        isCurrent && "scale-110",
                       )}
                     >
-                      <StepIcon
-                        style={
-                          isActivated
-                            ? { color: "#ffffff", stroke: "#ffffff" }
-                            : {}
-                        }
-                        className={cn(
-                          "size-4 sm:size-5 stroke-[2.2] shrink-0 transition-colors",
-                          isActivated
-                            ? "text-white"
-                            : "text-zinc-600 dark:text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-zinc-100",
-                        )}
-                      />
-                    </div>
+                      <Icon className="size-4 shrink-0 sm:size-5" />
+                    </button>
                   </div>
 
-                  {/* 3. Radial Connector Line extending inward from dot */}
-                  {/* Starts tilted along with the rotating milestone, and straightens as it reaches apex! */}
-                  {stepReveal > 0.01 && (
+                  {reveal > 0.01 && (
                     <>
                       <div
+                        aria-hidden
                         style={{
-                          position: "absolute",
-                          top: "0",
-                          left: "0",
-                          width: "2px",
-                          height: `${lineHeight}px`,
-                          transform: "translateX(-50%)",
-                          backgroundColor: resolvedThemeColor,
-                          opacity: stepReveal,
-                          transition: isDraggingRef.current
-                            ? "none"
-                            : isAnimatingToStep
-                              ? "height 350ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 200ms ease-out"
-                              : "height 250ms ease-out, opacity 200ms ease-out",
+                          height: lineHeight,
+                          opacity: reveal,
+                          backgroundColor: accent,
+                          transition:
+                            easing ??
+                            (snapping
+                              ? "height 350ms cubic-bezier(0.2,0.8,0.2,1)"
+                              : "height 250ms ease-out"),
                         }}
-                        className="pointer-events-none z-10 origin-top"
+                        className="pointer-events-none absolute left-0 top-0 z-10 w-0.5 -translate-x-1/2 rounded-full"
                       />
-
-                      {/* 4. Content Card Attached Directly to the Tip of the Line */}
-                      {/* Starts tilted with the line and straightens up as the milestone reaches the apex! */}
                       <div
                         style={{
-                          position: "absolute",
-                          top: `${lineHeight + 6}px`,
-                          left: "0",
-                          transform: "translateX(-50%)",
-                          opacity: stepReveal,
-                          transition: isDraggingRef.current
-                            ? "none"
-                            : isAnimatingToStep
-                              ? "opacity 280ms ease-out"
-                              : "opacity 200ms ease-out",
+                          top: lineHeight + 8,
+                          opacity: reveal,
+                          filter:
+                            reveal < 0.99
+                              ? `blur(${(1 - reveal) * 8}px)`
+                              : undefined,
                         }}
-                        className="flex flex-col items-center text-center w-[250px] sm:w-[320px] md:w-[360px] px-2 z-30 pointer-events-auto"
+                        className={cn(
+                          "pointer-events-none absolute left-0 z-30 flex w-[min(264px,calc(100vw-2rem))] -translate-x-1/2 flex-col items-center rounded-[1.25rem] px-4 py-3 text-center sm:w-[340px] sm:px-5 sm:py-4 md:w-[380px]",
+                          PROCESS_SURFACE,
+                        )}
                       >
-                        {/* Step Number */}
-                        <span
-                          style={{ color: resolvedThemeColor }}
-                          className="text-[10px] sm:text-xs font-semibold tracking-widest uppercase mb-0.5 sm:mb-1"
-                        >
-                          {step.stepNumber}
-                        </span>
-
-                        {/* Title (Single Line with responsive font size) */}
-                        <h3 className="text-sm sm:text-base md:text-lg font-semibold text-zinc-900 dark:text-zinc-50 tracking-tight whitespace-nowrap mb-0.5 sm:mb-1">
+                        <div className="mb-1.5 flex items-center gap-2">
+                          <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--process-accent)] sm:text-xs">
+                            {step.stepNumber}
+                          </span>
+                          {step.meta && (
+                            <span
+                              className={cn(
+                                "rounded-full px-2 py-0.5 text-[10px] text-muted-foreground sm:text-[11px]",
+                                PROCESS_WELL,
+                              )}
+                            >
+                              {step.meta}
+                            </span>
+                          )}
+                        </div>
+                        <h3 className="text-balance text-sm font-semibold leading-snug tracking-tight text-foreground sm:text-base md:text-lg">
                           {step.title}
                         </h3>
-
-                        {/* Description (Responsive font size) */}
-                        <p className="text-[11px] sm:text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed font-normal max-w-[240px] sm:max-w-xs md:max-w-sm mx-auto">
+                        <p className="mt-1 line-clamp-3 text-[11px] leading-relaxed text-muted-foreground sm:line-clamp-none sm:text-xs">
                           {step.description}
                         </p>
                       </div>
@@ -795,7 +593,66 @@ export const ArcProcess = React.forwardRef<HTMLDivElement, ArcProcessProps>(
               );
             })}
           </div>
+
         </div>
+
+        {/* Step controls: previous, progress dots, next. Hidden with showControls={false}. */}
+        {showControls ? (
+          <div className="relative z-30 flex items-center gap-3 pb-6 pt-1 sm:pb-8">
+            <button
+              type="button"
+              onClick={() => goToStep(activeIndex - 1)}
+              disabled={activeIndex === 0}
+              aria-label="Previous step"
+              className={cn(
+                "flex size-9 items-center justify-center rounded-full text-foreground outline-none transition-[background-color,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:opacity-55",
+                WELL_BUTTON,
+              )}
+            >
+              <ArrowLeftIcon className="size-4" />
+            </button>
+            <div className="flex items-center">
+              {steps.map((step, index) => (
+                <button
+                  key={step.id}
+                  type="button"
+                  onClick={() => goToStep(index)}
+                  aria-label={`Go to step ${index + 1}: ${step.title}`}
+                  aria-current={index === activeIndex ? "step" : undefined}
+                  className="group/dot flex h-6 items-center px-1 outline-none"
+                >
+                  <span
+                    style={
+                      index <= activeIndex
+                        ? { backgroundColor: accent }
+                        : undefined
+                    }
+                    className={cn(
+                      "h-1.5 rounded-full transition-[width,background-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-focus-visible/dot:ring-2 group-focus-visible/dot:ring-ring/40 motion-reduce:transition-none",
+                      index === activeIndex ? "w-6" : "w-1.5",
+                      index > activeIndex &&
+                        "bg-foreground/15 group-hover/dot:bg-foreground/30",
+                    )}
+                  />
+                </button>
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={() => goToStep(activeIndex + 1)}
+              disabled={activeIndex === stepCount - 1}
+              aria-label="Next step"
+              className={cn(
+                "flex size-9 items-center justify-center rounded-full text-foreground outline-none transition-[background-color,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:opacity-55",
+                WELL_BUTTON,
+              )}
+            >
+              <ArrowRightIcon className="size-4" />
+            </button>
+          </div>
+        ) : (
+          <div className="pb-6 sm:pb-8" />
+        )}
       </div>
     );
   },

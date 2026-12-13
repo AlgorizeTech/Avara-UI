@@ -3,11 +3,13 @@
 import { cn } from "@/lib/utils";
 import { ArrowLeft, Calendar, Check, ChevronDown, ChevronLeft, ChevronRight, Clock, Mail, X } from "lucide-react";
 import Button from "./Button";
+import { AUTH_FLOW_CSS } from "@/components/custom/ui/auth-flow-parts";
 import { GitHubIcon, GoogleIcon } from "./Icons";
 import { InputBlock } from "./InputBlock";
 import { useEffect, useRef, useState } from "react";
 import { getThemeStyles } from "./register-form-theme";
 import { RibbonDriftBlock } from "./RibbonDriftBlock";
+import { RegisterFlowBlock, type RegisterFlowUseCase, type RegisterFlowValues } from "./RegisterFlowBlock";
 
 // ==========================================
 // DYNAMIC THEME ENGINE
@@ -29,7 +31,8 @@ export type RegisterVariant =
   | "nature"
   | "landscape"
   | "liquid-glass"
-  | "ribbon-drift";
+  | "ribbon-drift"
+  | "stepped";
 export type RegisterProvider = "github" | "google" | "apple";
 
 import {
@@ -61,6 +64,8 @@ export type RegisterFormValues = {
   password: string;
   confirmPassword: string;
   agreeToTerms: boolean;
+  /** Only set by the "stepped" variant: the answer to its second step. */
+  useCase?: string;
 };
 
 export interface RegisterFormProps {
@@ -110,6 +115,15 @@ export interface RegisterFormProps {
   ribbonsBottom?: string[];
   /** Google sign-up action handler */
   onGoogle?: () => void;
+  /** stepped: check the emailed code. Throw when it is wrong. */
+  onVerifyCode?: (email: string, code: string) => void | Promise<void>;
+  /** stepped: send the code again. */
+  onResendCode?: (email: string) => void | Promise<void>;
+  /** stepped: runs once the email is verified, so you can redirect. */
+  onSuccess?: (values: RegisterFormValues) => void;
+  /** stepped: question and answers on the second step. */
+  aboutQuestion?: string;
+  useCases?: RegisterFlowUseCase[];
   /** Logo click link */
   logoHref?: string;
   /** Initial step for scenic mode */
@@ -291,6 +305,11 @@ export default function RegisterForm({
   ribbonsTop,
   ribbonsBottom,
   onGoogle,
+  onVerifyCode,
+  onResendCode,
+  onSuccess,
+  aboutQuestion,
+  useCases,
   logoHref = "#",
   rounded,
   className,
@@ -575,8 +594,9 @@ export default function RegisterForm({
   const isLiquidGlass = variant === "liquid-glass";
 
   const FormContent = (
-    <div className="w-full max-w-md mx-auto flex flex-col justify-center h-full">
-      <div className="mb-8 text-center sm:text-left">
+    <div className="af-auto w-full max-w-md mx-auto flex flex-col justify-center h-full">
+      <style>{AUTH_FLOW_CSS}</style>
+      <div className="mb-6 sm:mb-8 text-center sm:text-left">
         <h2
           className={cn(
             "text-3xl font-bold tracking-tight mb-2",
@@ -588,7 +608,7 @@ export default function RegisterForm({
         <p
           className={cn(
             "text-sm font-medium",
-            isLiquidGlass ? "text-white/75" : "text-muted-foreground",
+            isLiquidGlass ? "text-white/75" : variant === "glass" ? "text-foreground/75" : "text-muted-foreground",
           )}
         >
           {variant === "split"
@@ -798,6 +818,35 @@ export default function RegisterForm({
       </div>
     </div>
   );
+
+  if (variant === "stepped") {
+    const full = (v: RegisterFlowValues): RegisterFormValues => ({
+      ...v,
+      confirmPassword: v.password,
+      agreeToTerms: true,
+    });
+    return (
+      <RegisterFlowBlock
+        color={color}
+        className={className}
+        style={{ ...themeStyle, ...customStyle }}
+        brandName={brandName}
+        title={heading}
+        subtitle={lead}
+        loginHref={loginHref}
+        termsHref={termsHref}
+        privacyHref={privacyHref}
+        minPasswordLength={minPasswordLength}
+        aboutQuestion={aboutQuestion}
+        useCases={useCases}
+        onSubmit={onSubmit && ((v) => onSubmit(full(v)))}
+        onVerifyCode={onVerifyCode}
+        onResendCode={onResendCode}
+        onSocialSignUp={onSocialSignUp}
+        onSuccess={onSuccess && ((v) => onSuccess(full(v)))}
+      />
+    );
+  }
 
   if (variant === "ribbon-drift") {
     return (
@@ -3444,7 +3493,7 @@ export default function RegisterForm({
         <div className="absolute inset-0 bg-black/45 backdrop-blur-[1px] pointer-events-none" />
 
         {/* Floating Glass Card */}
-        <div className="relative z-10 w-full max-w-[460px] p-6 sm:p-8 md:p-10 bg-background/65 backdrop-blur-xl rounded-3xl shadow-2xl border border-border/60 transition-colors duration-300">
+        <div className="relative z-10 w-full max-w-[460px] p-6 sm:p-8 md:p-10 bg-background/70 backdrop-blur-2xl backdrop-saturate-150 rounded-[1.75rem] ring-1 ring-white/30 shadow-[inset_0_1px_0_rgb(255_255_255/0.35),0_30px_60px_-24px_rgb(0_0_0/0.55)] transition-colors duration-300">
           {FormContent}
         </div>
       </div>
