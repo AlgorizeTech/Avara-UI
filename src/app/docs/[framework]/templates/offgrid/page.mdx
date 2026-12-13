@@ -1,0 +1,32 @@
+import { docsPageMetadata } from "@/lib/docs-metadata";
+import { SITE_NAME } from "@/config/site";
+import { OffgridTemplateView } from "@/components/site/OffgridTemplateView";
+import { AnimatedSectionTitle } from "@/components/site/AnimatedSectionTitle";
+import { DocsJsonLd } from "@/components/seo/DocsJsonLd";
+
+export const metadata = docsPageMetadata("templates/offgrid", {
+  title: `Offgrid Streetwear Template - ${SITE_NAME}`,
+  description:
+    "A bold streetwear storefront template with an announcement strip, centered OFFGRID® header, rounded editorial hero frame, and Own the Moment display typography.",
+});
+
+<OffgridTemplateView />
+
+<AnimatedSectionTitle icon="zap" id="built-for-production">Built For Production</AnimatedSectionTitle>
+
+<div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6 not-prose">
+  <InfoCard title="Editorial streetwear hero">
+    <p>Rounded campaign frame with top-left manifesto copy, italic emphasis, Scroll down cue, and full-width Own the Moment headline.</p>
+  </InfoCard>
+  <InfoCard title="Announcement & centered header">
+    <p>High-contrast black promo strip paired with a crisp OFFGRID® navbar, left category links, and live cart counter.</p>
+  </InfoCard>
+  <InfoCard title="Interactive drop showcase">
+    <p>Filterable seasonal release cards with one-click add-to-bag state synced directly with the header Cart indicator.</p>
+  </InfoCard>
+  <InfoCard title="Responsive & theme-ready">
+    <p>Container-query responsive layout supporting both light and dark preview modes with Motion-safe entrance choreography.</p>
+  </InfoCard>
+</div>
+
+<DocsJsonLd slug="templates/offgrid" />
