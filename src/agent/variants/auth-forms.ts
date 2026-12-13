@@ -40,7 +40,7 @@ export const authForms: PageVariants = {
     },
     {
       id: "login-minimal",
-      group: "Login: cards",
+      group: "Login",
       label: "Login, minimal",
       summary: "Strips the card away and leaves the fields on your own background.",
       bestFor: ["a sign-in embedded in your own page or dialog"],
@@ -54,7 +54,7 @@ export const authForms: PageVariants = {
     },
     {
       id: "login-glass",
-      group: "Login: over imagery",
+      group: "Login over imagery",
       label: "Login, glass",
       summary: "A translucent form meant to sit over a photo or gradient.",
       bestFor: ["pages with a strong photo or gradient behind the form"],
@@ -68,7 +68,7 @@ export const authForms: PageVariants = {
     },
     {
       id: "login-liquid-glass",
-      group: "Login: over imagery",
+      group: "Login over imagery",
       label: "Login, liquid glass",
       summary: "The form wrapped in layered liquid glass with animated displacement waves and specular edge highlights.",
       bestFor: ["a showpiece sign-in over a photo, where the effect is part of the brand"],
@@ -117,7 +117,7 @@ export const authForms: PageVariants = {
     },
     {
       id: "register-minimal",
-      group: "Register: cards",
+      group: "Register",
       label: "Register, minimal",
       summary: "Strips the card away and leaves the fields on your own background.",
       bestFor: ["a sign-up embedded in your own page or dialog"],
@@ -131,7 +131,7 @@ export const authForms: PageVariants = {
     },
     {
       id: "register-scenic",
-      group: "Register: over imagery",
+      group: "Register over imagery",
       label: "Register, scenic welcome",
       summary: "A floating onboarding card with an interactive welcome step before registration, over a full-bleed scenic backdrop.",
       bestFor: ["consumer apps that want a gentle welcome before the form"],
@@ -153,7 +153,7 @@ export const authForms: PageVariants = {
     },
     {
       id: "register-glass",
-      group: "Register: over imagery",
+      group: "Register over imagery",
       label: "Register, glass",
       summary: "A translucent sign-up form meant to sit over a photo or gradient.",
       bestFor: ["pages with a strong photo or gradient behind the form"],
@@ -167,7 +167,7 @@ export const authForms: PageVariants = {
     },
     {
       id: "register-liquid-glass",
-      group: "Register: over imagery",
+      group: "Register over imagery",
       label: "Register, liquid glass",
       summary: "The sign-up form wrapped in layered liquid glass with animated displacement waves and specular edge highlights.",
       bestFor: ["a showpiece sign-up over a photo, where the effect is part of the brand"],

@@ -47,7 +47,7 @@ export const videoPlayer: PageVariants = {
       id: "native",
       group: "Built-in player",
       label: "Native player with Avara controls",
-      summary: "A plain video element with a floating control bar: chapter timeline, hover time, speed, captions, picture-in-picture and keyboard shortcuts.",
+      summary: "A plain video element with a floating bar: chapters, speed, captions, picture-in-picture and shortcuts.",
       bestFor: ["a self-hosted file that should look like the rest of the product, with no player library"],
       avoidIf: ["the video lives on YouTube or Vimeo (use the embed player or Plyr)"],
       traits: ["no dependency", "auto-hiding bar", "chapters", "captions", "speed menu", "keyboard shortcuts"],
