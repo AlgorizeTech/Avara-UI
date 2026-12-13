@@ -24,10 +24,33 @@ const NOVERA_IMAGES = {
   heroPortrait:
     "https://images.unsplash.com/photo-1729075510531-bed3ee89bc6c?auto=format&fit=crop&w=900&q=85",
   founderAvatar:
-    "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&h=600&q=85",
+    "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_240,h_240,c_fill/v1790145139/pexels-photo-1036623-1790145143487.jpg",
   tulipAccent:
     "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1000&q=85",
 };
+
+const NOVERA_HERO_PORTRAITS = [
+  {
+    src: "https://images.unsplash.com/photo-1729075510531-bed3ee89bc6c?auto=format&fit=crop&w=900&q=85",
+    alt: "Editorial studio portrait on warm orange backdrop",
+    tint: false,
+  },
+  {
+    src: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=85",
+    alt: "Editorial motion portrait in warm amber light",
+    tint: true,
+  },
+  {
+    src: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=85",
+    alt: "Creative director portrait study",
+    tint: true,
+  },
+  {
+    src: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=900&q=85",
+    alt: "Warm studio portrait study",
+    tint: true,
+  },
+];
 
 const NOVERA_NAV_LINKS = [
   { label: "Neural Works", href: "#novera-creations" },
@@ -144,15 +167,15 @@ const NOVERA_CREATIONS: NoveraCreationItem[] = [
 
 const NOVERA_BENTO_FACES = [
   {
-    src: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&h=600&q=85",
+    src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_320,h_320,c_fill/v1790145139/pexels-photo-1036623-1790145143487.jpg",
     alt: "AI portrait study 1",
   },
   {
-    src: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&h=600&q=85",
+    src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_320,h_320,c_fill/v1790145142/pexels-photo-2043590-1790145143488.jpg",
     alt: "AI portrait study 2",
   },
   {
-    src: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&h=600&q=85",
+    src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_320,h_320,c_fill/v1790145139/pexels-photo-1587009-1790145143488.jpg",
     alt: "AI portrait study 3",
   },
 ];
@@ -168,12 +191,31 @@ const NOVERA_BENTO_WORDS = [
 
 const NOVERA_BENTO_IMAGES = {
   modelTrainer:
-    "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&h=600&q=85",
+    "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_320,h_320,c_fill/v1790145142/pexels-photo-2043590-1790145143488.jpg",
   bottomLeftThumb:
-    "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&h=600&q=85",
+    "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_320,h_320,c_fill/v1790145139/pexels-photo-3775534-1790145143488.jpg",
   bottomRightThumb:
-    "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&h=600&q=85",
+    "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_320,h_320,c_fill/v1790082180/pexels-photo-1520760-1790082180553.jpg",
 };
+
+const NOVERA_CURATOR_BG_IMAGES = [
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796277050/5-1796277046495.jpg",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796277050/16-1796277046497.jpg",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796277050/15-1796277046498.jpg",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796277052/14-1796277046499.jpg",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796277052/8-1796277046501.jpg",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796277051/9-1796277046502.jpg",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796277051/10-1796277046505.jpg",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796277052/11-1796277046507.jpg",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796277052/12-1796277046508.jpg",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796277048/13-1796277046509.jpg",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796277049/7-1796277046510.jpg",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796277049/6-1796277046511.jpg",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796277050/4-1796277046512.jpg",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796277049/1-1796277046513.jpg",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796277050/2-1796277046514.jpg",
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1796277048/3-1796277046515.jpg",
+];
 
 const NOVERA_VISION_IMAGES = {
   topSunlit:
@@ -188,21 +230,80 @@ const NOVERA_VISION_AVATARS = [
   {
     name: "Aria Vance",
     initials: "AV",
-    src: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=160&h=160&q=80",
+    src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_160,h_160,c_fill/v1790145139/pexels-photo-1036623-1790145143487.jpg",
   },
   {
     name: "Kaelen Ross",
     initials: "KR",
-    src: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=160&h=160&q=80",
+    src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_160,h_160,c_fill/v1790145142/pexels-photo-2043590-1790145143488.jpg",
   },
   {
     name: "Mina Sato",
     initials: "MS",
-    src: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=160&h=160&q=80",
+    src: "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_160,h_160,c_fill/v1790145141/pexels-photo-6311475-1790145143489.jpg",
   },
 ];
 
 const NOVERA_VISION_AVATAR_DELAYS = [0.34, 0.08, 0.48];
+
+function NoveraCuratorBgSequence({
+  prefersReducedMotion,
+}: {
+  prefersReducedMotion: boolean;
+}) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const imgRefs = useRef<(HTMLImageElement | null)[]>([]);
+  const isInView = useInView(containerRef, { once: false, amount: 0.2 });
+
+  useEffect(() => {
+    if (prefersReducedMotion || !isInView) return;
+
+    let rafId = 0;
+    let currentIdx = 0;
+    let lastSwap = 0;
+    const total = NOVERA_CURATOR_BG_IMAGES.length;
+
+    const tick = (now: number) => {
+      if (now - lastSwap >= 360) {
+        lastSwap = now;
+        const next = (currentIdx + 1) % total;
+
+        const prevEl = imgRefs.current[currentIdx];
+        const nextEl = imgRefs.current[next];
+        if (nextEl && nextEl.complete && nextEl.naturalWidth > 0) {
+          if (prevEl) prevEl.style.opacity = "0";
+          nextEl.style.opacity = "1";
+          currentIdx = next;
+        }
+      }
+
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [isInView, prefersReducedMotion]);
+
+  return (
+    <div ref={containerRef} className="absolute inset-0 overflow-hidden">
+      {NOVERA_CURATOR_BG_IMAGES.map((src, idx) => (
+        <img
+          key={src}
+          ref={(el) => {
+            imgRefs.current[idx] = el;
+          }}
+          src={src}
+          alt={idx === 0 ? "AI Style Curator editorial sequence" : ""}
+          aria-hidden={idx !== 0}
+          loading="eager"
+          decoding="sync"
+          style={{ opacity: idx === 0 ? 1 : 0 }}
+          className="absolute inset-0 h-full w-full object-cover object-top mix-blend-multiply contrast-115"
+        />
+      ))}
+    </div>
+  );
+}
 
 function NoveraCountUp({
   target,
@@ -215,7 +316,7 @@ function NoveraCountUp({
 }) {
   const prefersReducedMotion = Boolean(useReducedMotion());
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.4 });
+  const inView = useInView(ref, { once: false, amount: 0.35 });
   const [value, setValue] = useState(() => (prefersReducedMotion ? target : 0));
 
   useEffect(() => {
@@ -223,7 +324,10 @@ function NoveraCountUp({
       setValue(target);
       return;
     }
-    if (!inView) return;
+    if (!inView) {
+      setValue(0);
+      return;
+    }
 
     const controls = animate(0, target, {
       duration: 1.5,
@@ -489,7 +593,7 @@ function NoveraWordStack({
 }) {
   const prefersReducedMotion = Boolean(useReducedMotion());
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.25 });
+  const inView = useInView(ref, { once: false, amount: 0.25 });
   const isRevealed = prefersReducedMotion || animateOnMount || inView;
 
   return (
@@ -612,11 +716,53 @@ function NoveraLandingPreview({
     once: false,
     amount: 0.3,
   });
+  const metricsCopyRef = useRef<HTMLParagraphElement>(null);
+  const metricsCopyInView = useInView(metricsCopyRef, {
+    once: false,
+    amount: 0.3,
+  });
+  const metricsRow1Ref = useRef<HTMLDivElement>(null);
+  const metricsRow1InView = useInView(metricsRow1Ref, {
+    once: false,
+    amount: 0.25,
+  });
+  const metricsRow2Ref = useRef<HTMLDivElement>(null);
+  const metricsRow2InView = useInView(metricsRow2Ref, {
+    once: false,
+    amount: 0.25,
+  });
+  const metricsCtaBtnRef = useRef<HTMLDivElement>(null);
+  const metricsCtaBtnInView = useInView(metricsCtaBtnRef, {
+    once: false,
+    amount: 0.1,
+  });
+  const footerWordmarkRef = useRef<HTMLDivElement>(null);
+  const footerWordmarkInView = useInView(footerWordmarkRef, {
+    once: false,
+    amount: 0.1,
+  });
+  const footerHeadingRef = useRef<HTMLHeadingElement>(null);
+  const footerHeadingInView = useInView(footerHeadingRef, {
+    once: false,
+    amount: 0.25,
+  });
+  const footerNavRef = useRef<HTMLDivElement>(null);
+  const footerNavInView = useInView(footerNavRef, {
+    once: false,
+    amount: 0.2,
+  });
+  const footerBottomRef = useRef<HTMLDivElement>(null);
+  const footerBottomInView = useInView(footerBottomRef, {
+    once: false,
+    amount: 0.2,
+  });
   const updateClipRef = useRef<() => void>(() => {});
   const heroScrollProgress = useMotionValue(0);
+  const heroPortraitScrollProgress = useMotionValue(0);
   const heroCardTargetY = useMotionValue(0);
   const tulipScrollProgress = useMotionValue(0);
   const bentoBottomScrollProgress = useMotionValue(0);
+  const footerWordmarkScrollProgress = useMotionValue(0);
   const visionPointerX = useMotionValue(0);
   const visionPointerY = useMotionValue(0);
   const smoothHeroScroll = useSpring(heroScrollProgress, {
@@ -634,6 +780,30 @@ function NoveraLandingPreview({
     damping: 24,
     mass: 0.85,
   });
+  const smoothFooterWordmarkScroll = useSpring(footerWordmarkScrollProgress, {
+    stiffness: 120,
+    damping: 24,
+    mass: 0.5,
+  });
+  const footerWordmarkColor = useTransform(
+    smoothFooterWordmarkScroll,
+    [0, 0.5, 1],
+    ["#F5F5F7", "#131315", "#F5F5F7"],
+  );
+  const footerWordmarkStrokeColor = useTransform(
+    smoothFooterWordmarkScroll,
+    [0, 0.5, 1],
+    [
+      "rgba(245, 245, 247, 0)",
+      "rgba(245, 245, 247, 0.32)",
+      "rgba(245, 245, 247, 0)",
+    ],
+  );
+  const footerWordmarkBeamOpacity = useTransform(
+    smoothFooterWordmarkScroll,
+    [0.15, 0.5, 0.85],
+    [0, 1, 0],
+  );
   const smoothVisionX = useSpring(visionPointerX, {
     stiffness: 130,
     damping: 20,
@@ -657,6 +827,26 @@ function NoveraLandingPreview({
     damping: 28,
     mass: 0.35,
   });
+  const smoothHeroPortraitScroll = useSpring(heroPortraitScrollProgress, {
+    stiffness: 240,
+    damping: 28,
+    mass: 0.25,
+  });
+  const heroPortrait1Opacity = useTransform(
+    smoothHeroPortraitScroll,
+    [0.04, 0.18],
+    [0, 1],
+  );
+  const heroPortrait2Opacity = useTransform(
+    smoothHeroPortraitScroll,
+    [0.32, 0.48],
+    [0, 1],
+  );
+  const heroPortrait3Opacity = useTransform(
+    smoothHeroPortraitScroll,
+    [0.62, 0.78],
+    [0, 1],
+  );
   const tulipCardY = useTransform(smoothTulipScroll, [0, 1], [100, 0]);
   const tulipExtraWidth = useTransform(
     smoothTulipScroll,
@@ -733,7 +923,9 @@ function NoveraLandingPreview({
   useEffect(() => {
     if (prefersReducedMotion) {
       heroScrollProgress.set(1);
+      heroPortraitScrollProgress.set(0);
       bentoBottomScrollProgress.set(1);
+      footerWordmarkScrollProgress.set(1);
       return;
     }
 
@@ -767,6 +959,7 @@ function NoveraLandingPreview({
         scrollParent instanceof Window ? window.scrollY : scrollParent.scrollTop;
       const clamped = Math.min(1, Math.max(0, scrollTop / 240));
       heroScrollProgress.set(clamped);
+      heroPortraitScrollProgress.set(Math.min(1, Math.max(0, scrollTop / 280)));
       tulipScrollProgress.set(Math.min(1, Math.max(0, scrollTop / 480)));
       heroCardTargetY.set(-Math.min(Math.max(0, scrollTop), 650) * 0.45);
       const bEl = bentoBottomRef.current;
@@ -783,6 +976,21 @@ function NoveraLandingPreview({
         const relTop = rect.top - parentTop;
         const raw = (vh * 0.95 - relTop) / (vh * 0.63);
         bentoBottomScrollProgress.set(Math.min(1, Math.max(0, raw)));
+      }
+      const fwEl = footerWordmarkRef.current;
+      if (fwEl) {
+        const vh =
+          scrollParent instanceof Window
+            ? window.innerHeight
+            : scrollParent.clientHeight;
+        const rect = fwEl.getBoundingClientRect();
+        const parentTop =
+          scrollParent instanceof Window
+            ? 0
+            : scrollParent.getBoundingClientRect().top;
+        const relTop = rect.top - parentTop;
+        const raw = (vh * 0.96 - relTop) / (vh * 0.42);
+        footerWordmarkScrollProgress.set(Math.min(1, Math.max(0, raw)));
       }
       updateClip();
     };
@@ -815,9 +1023,11 @@ function NoveraLandingPreview({
   }, [
     prefersReducedMotion,
     heroScrollProgress,
+    heroPortraitScrollProgress,
     smoothHeroScroll,
     tulipScrollProgress,
     bentoBottomScrollProgress,
+    footerWordmarkScrollProgress,
     heroCardTargetY,
     heroCardScrollY,
   ]);
@@ -835,28 +1045,38 @@ function NoveraLandingPreview({
       {/* Top Navigation Bar */}
       <header className="relative z-30 border-b border-white/[0.14] px-4 @md:px-8 @4xl:px-10">
         <div className="mx-auto flex h-14 w-full max-w-[1440px] items-center justify-between">
-          <a
+          <motion.a
             href="#novera-hero"
+            initial={prefersReducedMotion ? false : { opacity: 0, x: -36 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
             className={cn(
               "text-[15px] tracking-[0.04em] text-white uppercase @md:text-[17px]",
               audiowide.className,
             )}
           >
             NOVERA
-          </a>
+          </motion.a>
 
           <nav
             aria-label="Primary navigation"
             className="hidden items-center gap-7 @lg:flex @4xl:gap-10"
           >
-            {NOVERA_NAV_LINKS.map((item) => (
-              <a
+            {NOVERA_NAV_LINKS.map((item, idx) => (
+              <motion.a
                 key={item.label}
                 href={item.href}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.55,
+                  delay: 0.08 + idx * 0.07,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
                 className="text-[11px] font-normal tracking-[-0.01em] text-white/80 transition-colors hover:text-white @4xl:text-[12px]"
               >
                 {item.label}
-              </a>
+              </motion.a>
             ))}
           </nav>
 
@@ -870,12 +1090,19 @@ function NoveraLandingPreview({
             {menuOpen ? (
               <X className="size-4" strokeWidth={1.75} />
             ) : (
-              <>
-                <span className="h-[1.25px] w-7 bg-current" />
-                <span className="h-[1.25px] w-7 bg-current" />
-                <span className="h-[1.25px] w-7 bg-current" />
-                <span className="h-[1.25px] w-7 bg-current" />
-              </>
+              [0, 1, 2, 3].map((lineIdx) => (
+                <motion.span
+                  key={lineIdx}
+                  initial={prefersReducedMotion ? false : { opacity: 0, x: 24 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{
+                    duration: 0.45,
+                    delay: 0.14 + lineIdx * 0.08,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="h-[1.25px] w-7 bg-current"
+                />
+              ))
             )}
           </button>
         </div>
@@ -995,11 +1222,43 @@ function NoveraLandingPreview({
                   }}
                   className="relative aspect-[1.04/1] w-full overflow-hidden rounded-[22px] bg-[#1e1e22] shadow-[0_24px_60px_rgba(0,0,0,0.45)]"
                 >
-                  <img
-                    src={NOVERA_IMAGES.heroPortrait}
-                    alt="Editorial motion portrait wearing tinted glasses"
-                    className="h-full w-full object-cover contrast-110 saturate-90"
-                  />
+                  {NOVERA_HERO_PORTRAITS.map((portrait, idx) => {
+                    const opacityStyle =
+                      idx === 0
+                        ? undefined
+                        : idx === 1
+                          ? { opacity: heroPortrait1Opacity }
+                          : idx === 2
+                            ? { opacity: heroPortrait2Opacity }
+                            : { opacity: heroPortrait3Opacity };
+                    return (
+                      <motion.div
+                        key={portrait.src}
+                        style={prefersReducedMotion ? undefined : opacityStyle}
+                        className={cn(
+                          "absolute inset-0",
+                          portrait.tint && "bg-[#d86a27]",
+                        )}
+                      >
+                        <img
+                          src={portrait.src}
+                          alt={portrait.alt}
+                          className={cn(
+                            "h-full w-full object-cover contrast-110",
+                            portrait.tint
+                              ? "mix-blend-multiply saturate-110"
+                              : "saturate-90",
+                          )}
+                        />
+                        {portrait.tint && (
+                          <div
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#b54810]/35 via-transparent to-[#ff7b00]/30"
+                          />
+                        )}
+                      </motion.div>
+                    );
+                  })}
                   <div
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#131315]/40 via-transparent to-orange-500/10"
@@ -1468,11 +1727,7 @@ function NoveraLandingPreview({
               }}
               className="relative flex aspect-[1/0.92] flex-col justify-between overflow-hidden rounded-[20px] bg-[#d86a27] p-5 @md:p-6 @4xl:p-7"
             >
-              <img
-                src={NOVERA_BENTO_IMAGES.modelTrainer}
-                alt="AI Portrait Series model trainer profile"
-                className="absolute inset-0 h-full w-full object-cover object-center mix-blend-multiply contrast-115"
-              />
+              <NoveraCuratorBgSequence prefersReducedMotion={prefersReducedMotion} />
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#b54810]/70 via-transparent to-[#e87932]/35"
@@ -1929,56 +2184,134 @@ function NoveraLandingPreview({
       >
         <div className="mx-auto w-full max-w-[1440px]">
           {/* Row 1: (Creations Launched) | 45K+ | Copy */}
-          <div className="border-t border-white/[0.14] py-8 @md:py-10">
+          <div
+            ref={metricsRow1Ref}
+            className="border-t border-white/[0.14] py-8 @md:py-10"
+          >
             <div className="grid grid-cols-1 gap-5 @lg:grid-cols-12 @lg:items-start @lg:gap-6">
               <div className="@lg:col-span-4">
-                <span className="text-[11px] tracking-[-0.01em] text-white/75 @md:text-[12px]">
+                <motion.span
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 28 }}
+                  animate={
+                    prefersReducedMotion || metricsRow1InView
+                      ? { opacity: 1, y: 0 }
+                      : { opacity: 0, y: 28 }
+                  }
+                  transition={{
+                    duration: 0.6,
+                    delay: 0,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="inline-block text-[11px] tracking-[-0.01em] text-white/75 @md:text-[12px]"
+                >
                   (Concepts Launched)
-                </span>
+                </motion.span>
               </div>
 
               <div className="@lg:col-span-4">
-                <div
+                <motion.div
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 32 }}
+                  animate={
+                    prefersReducedMotion || metricsRow1InView
+                      ? { opacity: 1, y: 0 }
+                      : { opacity: 0, y: 32 }
+                  }
+                  transition={{
+                    duration: 0.65,
+                    delay: 0.1,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
                   className={cn(
                     "text-[clamp(2.4rem,4.6cqi,4.2rem)] leading-none font-normal tracking-[0.01em] text-[#F5F5F7]",
                     audiowide.className,
                   )}
                 >
                   <NoveraCountUp target={64} suffix="K+" />
-                </div>
+                </motion.div>
               </div>
 
               <div className="@lg:col-span-4">
-                <p className="max-w-[235px] text-[10px] leading-[1.48] tracking-[-0.01em] text-white/65 @md:text-[10.5px]">
-                  Imagination scaled. Concepts refined. Step into a fresh
-                  chapter of AI-assisted invention.
+                <p
+                  ref={metricsCopyRef}
+                  className="flex max-w-[235px] flex-wrap gap-x-1 text-[10px] leading-[1.48] tracking-[-0.01em] text-white/65 @md:text-[10.5px]"
+                >
+                  {"Imagination scaled. Concepts refined. Step into a fresh chapter of AI-assisted invention."
+                    .split(" ")
+                    .map((word, idx) => (
+                      <motion.span
+                        key={`${word}-${idx}`}
+                        initial={
+                          prefersReducedMotion ? false : { opacity: 0 }
+                        }
+                        animate={
+                          prefersReducedMotion || metricsCopyInView
+                            ? { opacity: 1 }
+                            : { opacity: 0 }
+                        }
+                        transition={{
+                          duration: 0.4,
+                          delay: idx * 0.06,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
+                        className="inline-block"
+                      >
+                        {word}
+                      </motion.span>
+                    ))}
                 </p>
               </div>
             </div>
           </div>
 
           {/* Row 2: (Variations Explored) | 140M+ | Pill Tags */}
-          <div className="border-t border-white/[0.14] py-8 @md:py-10">
+          <div
+            ref={metricsRow2Ref}
+            className="border-t border-white/[0.14] py-8 @md:py-10"
+          >
             <div className="grid grid-cols-1 gap-5 @lg:grid-cols-12 @lg:items-start @lg:gap-6">
               <div className="@lg:col-span-4">
-                <span className="text-[11px] tracking-[-0.01em] text-white/75 @md:text-[12px]">
+                <motion.span
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 28 }}
+                  animate={
+                    prefersReducedMotion || metricsRow2InView
+                      ? { opacity: 1, y: 0 }
+                      : { opacity: 0, y: 28 }
+                  }
+                  transition={{
+                    duration: 0.6,
+                    delay: 0.08,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="inline-block text-[11px] tracking-[-0.01em] text-white/75 @md:text-[12px]"
+                >
                   (Variations Explored)
-                </span>
+                </motion.span>
               </div>
 
               <div className="@lg:col-span-4">
-                <div
+                <motion.div
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 32 }}
+                  animate={
+                    prefersReducedMotion || metricsRow2InView
+                      ? { opacity: 1, y: 0 }
+                      : { opacity: 0, y: 32 }
+                  }
+                  transition={{
+                    duration: 0.65,
+                    delay: 0.18,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
                   className={cn(
                     "text-[clamp(2.4rem,4.6cqi,4.2rem)] leading-none font-normal tracking-[0.01em] text-[#F5F5F7]",
                     audiowide.className,
                   )}
                 >
                   <NoveraCountUp target={140} suffix="M+" delay={0.1} />
-                </div>
+                </motion.div>
               </div>
 
               <div className="@lg:col-span-4">
-                <NoveraPillCluster />
+                <NoveraPillCluster size="hero" />
               </div>
             </div>
           </div>
@@ -1990,27 +2323,31 @@ function NoveraLandingPreview({
               whileInView={
                 prefersReducedMotion ? undefined : { opacity: 1, y: 0 }
               }
-              viewport={{ once: true, amount: 0.25 }}
+              viewport={{ once: false, amount: 0.25 }}
               transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
               className="flex flex-col items-start @lg:col-span-4"
             >
               <h3 className="text-[13.5px] font-medium tracking-[-0.02em] text-white/95 @md:text-[15px]">
-                Ready to Assemble Your Next Bold Work
+                Ready to Generate Your Next Big Idea
               </h3>
               <p className="mt-5 max-w-[235px] text-[10px] leading-[1.48] tracking-[-0.01em] text-white/65 @md:mt-6 @md:text-[10.5px]">
-                Meet a thriving collective of makers reshaping what&apos;s
-                achievable with AI.
+                Join a growing community of creators redefining what&apos;s
+                possible with AI.
               </p>
-              <div className="mt-6 overflow-hidden rounded-full @md:mt-7">
+              <div
+                ref={metricsCtaBtnRef}
+                className="mt-6 overflow-hidden rounded-full @md:mt-7"
+              >
                 <motion.a
                   href="#novera-creations"
                   initial={
                     prefersReducedMotion ? false : { x: "-105%", opacity: 0.4 }
                   }
-                  whileInView={
-                    prefersReducedMotion ? undefined : { x: "0%", opacity: 1 }
+                  animate={
+                    prefersReducedMotion || metricsCtaBtnInView
+                      ? { x: "0%", opacity: 1 }
+                      : { x: "-105%", opacity: 0.4 }
                   }
-                  viewport={{ once: true, amount: 0.3 }}
                   transition={{
                     duration: 0.9,
                     delay: 0.14,
@@ -2018,7 +2355,7 @@ function NoveraLandingPreview({
                   }}
                   className="group inline-flex items-center gap-4 rounded-full bg-[#F5F5F7] px-5 py-2.5 text-[11.5px] font-medium tracking-[-0.01em] text-[#131315] transition-colors duration-200 hover:bg-white @4xl:px-6 @4xl:py-3 @4xl:text-[12.5px]"
                 >
-                  <span>Begin Discovery</span>
+                  <span>Start Exploring</span>
                   <ArrowUpRight
                     className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                     strokeWidth={1.9}
@@ -2036,7 +2373,7 @@ function NoveraLandingPreview({
               whileInView={
                 prefersReducedMotion ? undefined : { opacity: 1, scale: 1, y: 0 }
               }
-              viewport={{ once: true, amount: 0.25 }}
+              viewport={{ once: false, amount: 0.25 }}
               transition={{
                 duration: 0.6,
                 delay: 0.1,
@@ -2070,74 +2407,154 @@ function NoveraLandingPreview({
           <div className="grid grid-cols-1 gap-8 pb-10 @lg:grid-cols-12 @lg:items-end @md:pb-12">
             <div className="@lg:col-span-7">
               <p className="mb-3 text-[13px] font-medium tracking-[-0.02em] text-white/95 @md:text-[15px]">
-                Guided by Curiosity. Built with AI.
+                Crafted by Curiosity. Powered by AI.
               </p>
-              <div aria-label="NOVERA" className="overflow-hidden select-none">
+              <div
+                ref={footerWordmarkRef}
+                aria-label="NOVERA"
+                className="relative overflow-hidden select-none"
+              >
                 <motion.div
                   initial={
                     prefersReducedMotion ? false : { y: "105%", opacity: 0.35 }
                   }
-                  whileInView={
-                    prefersReducedMotion ? undefined : { y: "0%", opacity: 1 }
+                  animate={
+                    prefersReducedMotion || footerWordmarkInView
+                      ? { y: "0%", opacity: 1 }
+                      : { y: "105%", opacity: 0.35 }
                   }
-                  viewport={{ once: true, amount: 0.3 }}
                   transition={{
                     duration: 1.0,
                     ease: [0.22, 1, 0.36, 1],
                   }}
                   className={cn(
-                    "flex w-full items-center justify-between text-[clamp(2.6rem,8.4cqi,7rem)] leading-[0.84] font-normal tracking-[0.01em] uppercase",
+                    "relative flex w-full items-center justify-between text-[clamp(2.6rem,8.4cqi,7rem)] leading-[0.84] font-normal tracking-[0.01em] uppercase",
                     audiowide.className,
                   )}
                 >
-                  <span className="text-[#F5F5F7]">N</span>
-                  <span className="text-white/[0.13]">O</span>
-                  <span className="text-white/[0.13]">V</span>
-                  <span className="text-white/[0.13]">E</span>
-                  <span className="text-[#F5F5F7]">R</span>
-                  <span className="text-[#F5F5F7]">A</span>
+                  {["N", "O", "V", "E", "R", "A"].map((char) => (
+                    <span key={char} className="relative inline-block">
+                      <span className="invisible">{char}</span>
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 100 84"
+                        className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
+                      >
+                        <motion.text
+                          x="50%"
+                          y="52%"
+                          dominantBaseline="central"
+                          textAnchor="middle"
+                          strokeWidth="1.8"
+                          fontSize="94"
+                          style={
+                            prefersReducedMotion
+                              ? { fill: "#F5F5F7", stroke: "none" }
+                              : {
+                                  fill: footerWordmarkColor,
+                                  stroke: footerWordmarkStrokeColor,
+                                }
+                          }
+                          className={audiowide.className}
+                        >
+                          {char}
+                        </motion.text>
+                        {!prefersReducedMotion && (
+                          <motion.text
+                            x="50%"
+                            y="52%"
+                            dominantBaseline="central"
+                            textAnchor="middle"
+                            fill="none"
+                            stroke="#ffffff"
+                            strokeWidth="2.2"
+                            strokeLinecap="round"
+                            strokeDasharray="65 130"
+                            animate={{ strokeDashoffset: [0, -195] }}
+                            transition={{
+                              duration: 2.0,
+                              repeat: Infinity,
+                              ease: "linear",
+                            }}
+                            style={{ opacity: footerWordmarkBeamOpacity }}
+                            fontSize="94"
+                            className={audiowide.className}
+                          >
+                            {char}
+                          </motion.text>
+                        )}
+                      </svg>
+                    </span>
+                  ))}
                 </motion.div>
               </div>
             </div>
 
             <div className="flex flex-col gap-4 @lg:col-span-5 @lg:pl-12">
               <p className="max-w-[330px] text-[10px] leading-[1.48] tracking-[-0.01em] text-white/65 @md:text-[10.5px]">
-                Thoughtful direction can unlock clarity and momentum. Discover
-                how AI can help you build remarkable systems and sharpen your
-                craft.
+                Using prompts can spark creativity and innovation. Explore how
+                AI can help you create amazing projects and improve your
+                workflow.
               </p>
               <p className="max-w-[330px] text-[10px] leading-[1.48] tracking-[-0.01em] text-white/65 @md:text-[10.5px]">
-                Whether you&apos;re aiming to accelerate workflows or invent
-                something completely original, the power of AI sits at your
-                fingertips, ready to help you shape your vision.
+                Whether you&apos;re looking to streamline processes or create
+                something entirely new, the potential of AI is at your
+                fingertips, ready to help you realize your vision.
               </p>
             </div>
           </div>
 
           {/* Middle Hairline Nav Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-4 border-y border-white/[0.14] py-4">
-            <a
+          <div
+            ref={footerNavRef}
+            className="flex flex-wrap items-center justify-between gap-4 border-y border-white/[0.14] py-4"
+          >
+            <motion.a
               href="#novera-hero"
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
+              animate={
+                prefersReducedMotion || footerNavInView
+                  ? { opacity: 1, y: 0 }
+                  : { opacity: 0, y: 24 }
+              }
+              transition={{
+                duration: 0.55,
+                delay: 0,
+                ease: [0.22, 1, 0.36, 1],
+              }}
               className={cn(
                 "text-[13px] tracking-[0.04em] text-white uppercase @md:text-[14px]",
                 audiowide.className,
               )}
             >
               NOVERA
-            </a>
+            </motion.a>
 
             <nav
               aria-label="Footer navigation"
               className="flex flex-wrap items-center gap-5 @md:gap-8"
             >
-              {NOVERA_NAV_LINKS.map((item) => (
-                <a
+              {NOVERA_NAV_LINKS.map((item, idx) => (
+                <motion.a
                   key={item.label}
                   href={item.href}
+                  initial={
+                    prefersReducedMotion ? false : { opacity: 0, y: 24 }
+                  }
+                  animate={
+                    prefersReducedMotion || footerNavInView
+                      ? { opacity: 1, y: 0 }
+                      : { opacity: 0, y: 24 }
+                  }
+                  transition={{
+                    duration: 0.55,
+                    delay: 0.08 + idx * 0.08,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
                   className="text-[10.5px] font-normal tracking-[-0.01em] text-white/80 transition-colors hover:text-white @md:text-[11px]"
                 >
                   {item.label}
-                </a>
+                </motion.a>
               ))}
             </nav>
           </div>
@@ -2147,12 +2564,71 @@ function NoveraLandingPreview({
             {/* Left Column: Statement + Legal + Pill Cluster */}
             <div className="flex flex-col justify-between gap-14 @lg:col-span-6 @md:gap-20">
               <div>
-                <h2 className="text-[1.4rem] leading-[1.04] font-bold tracking-[-0.03em] text-[#F5F5F7] uppercase @md:text-[1.75rem] @4xl:text-[2rem]">
-                  ENGINEERED FOR THE
-                  <br />
-                  NEW ERA OF
-                  <br />
-                  BUILDERS
+                <h2
+                  ref={footerHeadingRef}
+                  aria-label="GENERATED FOR THE NEXT WAVE OF CREATORS"
+                  className="text-[1.4rem] leading-[1.04] font-bold tracking-[-0.03em] text-[#F5F5F7] uppercase @md:text-[1.75rem] @4xl:text-[2rem]"
+                >
+                  {["GENERATED FOR THE", "NEXT WAVE OF", "CREATORS"].map(
+                    (line, lineIdx, lines) => {
+                      const lineOffset = lines
+                        .slice(0, lineIdx)
+                        .reduce((acc, item) => acc + item.length, 0);
+                      return (
+                        <React.Fragment key={line}>
+                          {lineIdx > 0 && <br />}
+                          <span aria-hidden="true">
+                            {line.split(" ").map((word, wordIdx, words) => {
+                              const wordOffset =
+                                lineOffset +
+                                words
+                                  .slice(0, wordIdx)
+                                  .reduce((acc, w) => acc + w.length + 1, 0);
+                              return (
+                                <React.Fragment key={`${lineIdx}-${wordIdx}`}>
+                                  {wordIdx > 0 && " "}
+                                  <span className="inline-block whitespace-nowrap">
+                                    {Array.from(word).map((char, charIdx) => {
+                                      const globalIdx = wordOffset + charIdx;
+                                      const wave =
+                                        (globalIdx * 7 + wordIdx * 3) % 4;
+                                      const charDelay = Number(
+                                        (0.1 + wave * 0.24).toFixed(2),
+                                      );
+                                      return (
+                                        <motion.span
+                                          key={`${globalIdx}-${char}`}
+                                          initial={
+                                            prefersReducedMotion
+                                              ? false
+                                              : { opacity: 0, scale: 0.15 }
+                                          }
+                                          animate={
+                                            prefersReducedMotion ||
+                                            footerHeadingInView
+                                              ? { opacity: 1, scale: 1 }
+                                              : { opacity: 0, scale: 0.15 }
+                                          }
+                                          transition={{
+                                            duration: 0.95,
+                                            delay: charDelay,
+                                            ease: [0.16, 1, 0.3, 1],
+                                          }}
+                                          className="inline-block origin-center will-change-transform"
+                                        >
+                                          {char}
+                                        </motion.span>
+                                      );
+                                    })}
+                                  </span>
+                                </React.Fragment>
+                              );
+                            })}
+                          </span>
+                        </React.Fragment>
+                      );
+                    },
+                  )}
                 </h2>
                 <div className="mt-3 flex items-center gap-2.5 text-[9.5px] tracking-[-0.01em] text-white/55 @md:text-[10px]">
                   <a
@@ -2177,7 +2653,7 @@ function NoveraLandingPreview({
             </div>
 
             {/* Right Column: Social Icon Circles + Vertical Keyword Stack */}
-            <div className="flex flex-col items-start gap-10 @lg:col-span-6 @lg:pl-16 @md:gap-12">
+            <div className="flex flex-col items-start gap-10 @lg:col-span-6 @lg:pt-2 @lg:pl-24 @md:gap-12">
               <div className="flex items-center gap-2">
                 {(["instagram", "youtube", "discord", "tiktok"] as const).map(
                   (socialId, idx) => {
@@ -2212,30 +2688,50 @@ function NoveraLandingPreview({
           </div>
 
           {/* Bottom Copyright & Social Links Row */}
-          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.14] pt-5 text-[10px] tracking-[-0.01em]">
-            <p className="text-white/55">
+          <div
+            ref={footerBottomRef}
+            className="flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.14] pt-5 text-[10px] tracking-[-0.01em]"
+          >
+            <motion.p
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
+              animate={
+                prefersReducedMotion || footerBottomInView
+                  ? { opacity: 1, y: 0 }
+                  : { opacity: 0, y: 24 }
+              }
+              transition={{
+                duration: 0.55,
+                delay: 0,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="text-white/55"
+            >
               Uniting human intuition and intelligence. Together, we build
               tomorrow.
-            </p>
+            </motion.p>
             <div className="flex items-center gap-5 text-white/75">
-              <a
-                href="#novera-footer"
-                className="transition-colors hover:text-white"
-              >
-                Instagram
-              </a>
-              <a
-                href="#novera-footer"
-                className="transition-colors hover:text-white"
-              >
-                Dribbble
-              </a>
-              <a
-                href="#novera-footer"
-                className="transition-colors hover:text-white"
-              >
-                LinkedIn
-              </a>
+              {["Instagram", "Dribbble", "LinkedIn"].map((label, idx) => (
+                <motion.a
+                  key={label}
+                  href="#novera-footer"
+                  initial={
+                    prefersReducedMotion ? false : { opacity: 0, y: 24 }
+                  }
+                  animate={
+                    prefersReducedMotion || footerBottomInView
+                      ? { opacity: 1, y: 0 }
+                      : { opacity: 0, y: 24 }
+                  }
+                  transition={{
+                    duration: 0.55,
+                    delay: 0.08 + idx * 0.08,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="transition-colors hover:text-white"
+                >
+                  {label}
+                </motion.a>
+              ))}
             </div>
           </div>
         </div>
