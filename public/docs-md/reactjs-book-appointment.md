@@ -73,7 +73,7 @@ const SLOT_GROUPS = [
 export default function BookAppointmentPage() {
   return (
     <BookAppointment
-      variant="solid"
+      bgImage={BG_IMAGE}
       practitioner={DOCTOR}
       services={SERVICES}
       slotGroups={SLOT_GROUPS}
@@ -92,6 +92,58 @@ export default function BookAppointmentPage() {
 The same page on white cards with an ordinary shadow.
 
 - Set `variant="solid"` for plain white cards with no photo or aurora.
+
+```tsx
+import { BookAppointment } from "@/components/custom/blocks/BookAppointmentBlock";
+
+const DOCTOR = {
+  name: "Dr. Priya Nair, MD",
+  shortName: "Dr. Nair",
+  specialties: "Cardiology and general internal medicine",
+  practice: "Riverside Heart & Medical Group",
+  photo:
+    "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_687,c_limit/v1790145142/photo-1638202993928-7267aad84c31-1790145143494.jpg",
+  photoAlt: "Portrait of Dr. Priya Nair wearing a lab coat and stethoscope",
+  rating: 4.8,
+  reviews: 38,
+  summary: "Careful, approachable and plain-spoken about heart care.",
+  location: "Brooklyn, NY",
+};
+
+const SERVICES = [
+  { name: "First consultation", description: "A full history, exam and a written plan.", duration: "45 min", price: "From $180", popular: true },
+  { name: "Follow-up visit", description: "Review results and adjust treatment.", duration: "30 min", price: "From $110" },
+  { name: "ECG and blood pressure review", description: "Same-day tracing, read in the room.", duration: "20 min", price: "From $75" },
+  { name: "Video check-in", description: "A short call from home.", duration: "15 min", price: "From $60" },
+];
+
+const SLOT_GROUPS = [
+  {
+    label: "Morning",
+    slots: [{ label: "9:00 AM" }, { label: "10:00 AM" }, { label: "11:00 AM", taken: true }],
+  },
+  {
+    label: "Afternoon",
+    slots: [{ label: "12:00 PM" }, { label: "1:00 PM" }, { label: "2:00 PM" }, { label: "3:00 PM", taken: true }],
+  },
+];
+
+export default function BookAppointmentPage() {
+  return (
+    <BookAppointment
+      variant="solid"
+      practitioner={DOCTOR}
+      services={SERVICES}
+      slotGroups={SLOT_GROUPS}
+      unavailable={(d) => d.getDay() === 0}
+      onBook={async ({ day, slot }) => {
+        await fetch("/api/book", { method: "POST", body: JSON.stringify({ day, slot }) });
+      }}
+      className="max-w-5xl rounded-[36px]"
+    />
+  );
+}
+```
 
 ## About Shadcn Book Appointment
 

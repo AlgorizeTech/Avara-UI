@@ -59,9 +59,6 @@
   "animated-number": {
     "animated-number": "Animated Number"
   },
-  "timeline-cable": {
-    "cable-timeline": "Timeline Cable — Cable timeline"
-  },
   "timeline-path": {
     "path-timeline": "Timeline Path — Path timeline"
   },
@@ -116,18 +113,6 @@
   "process-stepper": {
     "process-stepper-progress-bars-and-a-stage": "Process Stepper — Process Stepper: progress bars and a stage"
   },
-  "audio-player-arc": {
-    "curved-track-dial": "Audio Player Arc — Curved track dial"
-  },
-  "audio-player-deck": {
-    "neumorphic-deck": "Audio Player Deck — Neumorphic deck"
-  },
-  "audio-player-glass": {
-    "liquid-glass-card": "Audio Player Glass — Liquid glass card"
-  },
-  "audio-player-vinyl": {
-    "vinyl-mix-card": "Audio Player Vinyl — Vinyl mix card"
-  },
   "audio-player": {
     "audio-hero": "Audio Player — Audio hero",
     "compact-bar": "Audio Player — Compact bar"
@@ -160,6 +145,10 @@
   },
   "bento-showcase": {
     "managed-call-centre": "Bento Showcase — Managed call centre"
+  },
+  "book-appointment": {
+    "clinic-booking-page": "Book Appointment — Clinic booking page",
+    "solid": "Book Appointment — Solid"
   },
   "book-flip": {
     "book-flip-component": "Book Flip — Book Flip Component"
@@ -563,39 +552,11 @@
   "collage-hero": {
     "a-bright-place": "Collage Hero — A bright place"
   },
-  "homepage-hero": {
-    "word-bounce-hero": "Homepage Hero — Word bounce hero"
-  },
-  "homepage-hero-typing": {
-    "typing-hero": "Shadcn Hero — Typing hero",
-    "typing-hero-fixed-title": "Shadcn Hero — Typing hero, fixed title"
-  },
-  "homepage-hero-slider": {
-    "split-marquee-slider-hero": "Shadcn Hero — Split marquee slider hero"
-  },
-  "homepage-hero-glow-arc": {
-    "pet-shop-animal-care-hero": "Shadcn Hero — Pet Shop & Animal Care Hero"
-  },
-  "hero-doctor": {
-    "doctor-portal-healthcare-hero": "Shadcn Hero — Doctor Portal & Healthcare Hero"
-  },
-  "hero-facility": {
-    "precision-facility-cad-grid-hero": "Shadcn Hero — Precision Facility & CAD Grid Hero"
-  },
-  "hero-vortex": {
-    "atmospheric-cyclone-radar-hero": "Shadcn Hero — Atmospheric Cyclone Radar Hero"
-  },
-  "hero-orbit": {
-    "orbit-ring-hero": "Shadcn Hero — Orbit Ring Hero"
-  },
   "hero-bento-cascade": {
     "bento-cascade-infinite-motion-hero": "Shadcn Hero — Bento Cascade Infinite Motion Hero"
   },
   "hero-breathe": {
     "breathe-arch-stagger-hero": "Shadcn Hero — Breathe Arch Stagger Hero"
-  },
-  "hero-solar-snapshot": {
-    "solar-snapshot-sun-cursor-hero": "Shadcn Hero — Solar Snapshot Sun-Cursor Hero"
   },
   "hover-peek": {
     "hover-peek-section": "Hover Peek — Hover Peek Section"
@@ -724,11 +685,6 @@
     "floating-menubar": "Menubar — Floating menubar",
     "window-menubar": "Menubar — Window menubar"
   },
-  "mobile-mockup": {
-    "iphone": "Mobile Mockup — iPhone",
-    "android": "Mobile Mockup — Android",
-    "tablet": "Mobile Mockup — Tablet"
-  },
   "modal": {
     "standard": "Modal — Standard",
     "form": "Modal — Form",
@@ -833,13 +789,7 @@
     "bento-editorial-showcase-details": "Product Details — Bento Editorial Showcase Details"
   },
   "profile-card": {
-    "aurora": "Profile Card — Aurora",
     "account-menu": "Profile Card — Account Menu"
-  },
-  "profile-page": {
-    "profile-page": "Profile Page",
-    "solid": "Profile Page — Solid",
-    "liquid-glass": "Profile Page — Liquid glass"
   },
   "progress": {
     "upload-queue": "Progress — Upload queue",
@@ -860,23 +810,6 @@
   },
   "radial-orbital-timeline": {
     "roadmap": "Radial Orbital Timeline — Roadmap"
-  },
-  "radio-button": {
-    "plans": "Radio Button — Plans",
-    "payment-methods": "Radio Button — Payment methods",
-    "grid": "Radio Button — Grid",
-    "inline": "Radio Button — Inline",
-    "controlled": "Radio Button — Controlled",
-    "disabled": "Radio Button — Disabled"
-  },
-  "range-slider": {
-    "price-range": "Range Slider — Price range",
-    "single-value": "Range Slider — Single value",
-    "stepped": "Range Slider — Stepped",
-    "classic": "Range Slider — Classic",
-    "tile": "Range Slider — Tile",
-    "flight": "Range Slider — Flight",
-    "circular": "Range Slider — Circular"
   },
   "resizable": {
     "inbox": "Resizable — Inbox",
@@ -900,10 +833,6 @@
     "snap-rail": "Scroll Area — Snap rail",
     "both-axes": "Scroll Area — Both axes"
   },
-  "scroll-split-cards": {
-    "default": "Scroll Split Cards — Default",
-    "slow-transition": "Scroll Split Cards — Slow Transition"
-  },
   "fan-stack": {
     "fan-stack": "Fan Stack"
   },
@@ -922,10 +851,6 @@
   "sticky-scroll-stack-motion": {
     "sticky-stack": "Sticky Scroll Stack — Sticky stack",
     "stack-geometry": "Sticky Scroll Stack — Stack geometry"
-  },
-  "split-scroll-stack": {
-    "pinned-right": "Split Scroll Stack — Pinned right",
-    "pinned-left": "Split Scroll Stack — Pinned left"
   },
   "secure-envelope": {
     "reward-voucher-that-slides-out-and-flips-to-its-terms": "Secure Envelope — Reward voucher that slides out and flips to its terms",
@@ -950,12 +875,6 @@
     "inline-in-text": "Selection Frame — Inline in text",
     "select-layers": "Selection Frame — Select layers",
     "block-radius": "Selection Frame — Block & radius"
-  },
-  "sidebar": {
-    "categorized-dashboard-sidebar": "Sidebar — Categorized Dashboard Sidebar",
-    "curved": "Sidebar — Curved",
-    "sidebar": "Sidebar",
-    "collapsed-rail": "Sidebar — Collapsed rail"
   },
   "skeleton": {
     "feed-post": "Skeleton — Feed post",
@@ -1002,10 +921,6 @@
     "fading-rows": "Scroll Accordion Showcase — Fading rows",
     "text-only": "Scroll Accordion Showcase — Text only"
   },
-  "split-stepper": {
-    "split-stepper": "Split Stepper",
-    "sticky-on-the-left": "Split Stepper — Sticky on the left"
-  },
   "star-rating": {
     "rating-picker": "Star Rating — Rating picker",
     "rating-chip": "Star Rating — Rating chip",
@@ -1033,7 +948,6 @@
   "tabs": {
     "single-card": "Tabs — Single card",
     "liquid-folder": "Tabs — Liquid folder",
-    "liquid-orbs": "Tabs — Liquid orbs",
     "pill": "Tabs — Pill",
     "underline": "Tabs — Underline",
     "vertical-card": "Tabs — Vertical card",
@@ -1044,14 +958,6 @@
     "integrations": "Tech Stack — Integrations",
     "logo-strip": "Tech Stack — Logo strip",
     "one-group": "Tech Stack — One group"
-  },
-  "terminal": {
-    "install-tabs": "Terminal — Install tabs",
-    "live-session": "Terminal — Live session",
-    "file-tabs": "Terminal — File tabs",
-    "glass": "Terminal — Glass",
-    "minimal": "Terminal — Minimal",
-    "read-only-code": "Terminal — Read-only code"
   },
   "theme-switcher": {
     "icon": "Theme Switcher — Icon",
@@ -1144,34 +1050,11 @@
   "user-graph": {
     "user-graph": "User Graph"
   },
-  "user-flow-graph": {
-    "user-flow-graph": "User Flow Graph"
-  },
   "user-org-graph": {
     "user-org-graph": "User Org Graph"
   },
-  "verify-badge": {
-    "profile-header": "Verify Badge — Profile header",
-    "sizes": "Verify Badge — Sizes",
-    "labelled-pill": "Verify Badge — Labelled pill",
-    "verification-tiers": "Verify Badge — Verification tiers",
-    "explained-on-hover": "Verify Badge — Explained on hover"
-  },
-  "video-accordion": {
-    "opened-on-load": "Video Accordion — Opened on load",
-    "tray": "Video Accordion — Tray",
-    "autoplay-reel": "Video Accordion — Autoplay reel",
-    "fewer-panels": "Video Accordion — Fewer panels"
-  },
   "video-reviews": {
     "video-reviews": "Video Reviews"
-  },
-  "video-player": {
-    "modal-player": "Video Player — Modal player",
-    "inline-player": "Video Player — Inline player",
-    "direct-embed": "Video Player — Direct embed",
-    "native-html5-video": "Video Player — Native HTML5 video",
-    "native-video-in-a-modal": "Video Player — Native video in a modal"
   },
   "video-player-native": {
     "native-player": "Video Player (Native) — Native player"
@@ -1189,17 +1072,11 @@
     "card": "Waitlist — Card",
     "queue": "Waitlist — Queue"
   },
-  "wallet": {
-    "interactive-cardholder-wallet": "Wallet — Interactive Cardholder Wallet"
-  },
   "wallet-stack": {
     "wallet-stack-apple-wallet-style-card-stack": "Wallet Stack — Wallet Stack: Apple Wallet style card stack"
   },
   "wallet-balance": {
     "wallet-balance-multi-currency-account": "Wallet Balance — Wallet Balance: multi-currency account"
-  },
-  "wallet-pots": {
-    "wallet-pots-savings-goals": "Wallet Pots — Wallet Pots: savings goals"
   },
   "wizard": {
     "focus": "Wizard — Focus",
