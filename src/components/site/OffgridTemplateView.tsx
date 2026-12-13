@@ -13,6 +13,12 @@ import { cn } from "@/lib/utils";
 const OFFGRID_HERO_IMAGE =
   "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1800&q=85";
 
+const OFFGRID_MANIFESTO_PORTRAIT =
+  "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=900&q=85";
+
+const OFFGRID_MANIFESTO_LANDSCAPE =
+  "https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&w=1000&q=85";
+
 const OFFGRID_NAV_LINKS = [
   { label: "Black Friday", href: "#offgrid-hero" },
   { label: "Men", href: "#offgrid-hero" },
@@ -221,7 +227,7 @@ function OffgridLandingPreview({
             </motion.p>
 
             <a
-              href="#offgrid-hero"
+              href="#offgrid-manifesto"
               className="inline-flex shrink-0 items-center gap-2 text-[10px] font-medium tracking-[-0.01em] text-white/90 transition-opacity hover:opacity-100 @md:text-[11.5px]"
             >
               <span>Scroll down</span>
@@ -242,7 +248,7 @@ function OffgridLandingPreview({
               <span>STREETWEAR CLOTHING.</span>
               <span className="hidden @sm:inline">COPYRIGHT © 2026</span>
               <a
-                href="#offgrid-hero"
+                href="#offgrid-manifesto"
                 className="group inline-flex items-center gap-1 transition-colors hover:text-white"
               >
                 <span>EXPLORE NOW</span>
@@ -265,6 +271,136 @@ function OffgridLandingPreview({
             >
               Own the Moment.
             </motion.h1>
+          </div>
+        </div>
+      </section>
+
+      {/* Brand Manifesto Section */}
+      <section
+        id="offgrid-manifesto"
+        className="px-3 py-10 @sm:px-4 @md:px-5 @md:py-14 @4xl:py-16"
+      >
+        <div className="mx-auto w-full max-w-[1440px]">
+          {/* Top Eyebrow Row */}
+          <div
+            className={cn(
+              "flex items-center justify-between gap-4 text-[9px] tracking-[0.14em] uppercase opacity-75 @md:text-[10.5px]",
+              geistMono.className,
+            )}
+          >
+            <span>DON&apos;T CHASE TRENDS.</span>
+            <span>MAKE YOUR OWN.</span>
+          </div>
+
+          {/* Main 2-Column Editorial Grid */}
+          <div className="mt-4 grid grid-cols-1 gap-6 @md:mt-6 @lg:grid-cols-12 @lg:items-stretch @lg:gap-8">
+            {/* Left Column: Tall Portrait Card */}
+            <div className="@lg:col-span-4">
+              <div className="group relative aspect-[4/4.9] h-full w-full overflow-hidden rounded-[14px] bg-[#c7bdb1] @md:rounded-[18px]">
+                <img
+                  src={OFFGRID_MANIFESTO_PORTRAIT}
+                  alt="OFFGRID Initial '26 editorial portrait"
+                  className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent"
+                />
+
+                <div className="absolute inset-x-0 bottom-0 flex items-center justify-between p-4 @md:p-5">
+                  <span className="text-[13px] font-medium tracking-[-0.02em] text-white @md:text-[15px]">
+                    Initial &rsquo;26
+                  </span>
+                  <a
+                    href="#offgrid-manifesto"
+                    aria-label="Explore Initial '26 lookbook"
+                    className="inline-flex size-7 items-center justify-center rounded-full border border-white/65 bg-black/25 text-white backdrop-blur-xs transition-colors hover:bg-white hover:text-black @md:size-8"
+                  >
+                    <ArrowUpRight className="size-3.5" strokeWidth={1.8} />
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Column: Indented Statement + Split Bottom Row */}
+            <div className="flex flex-col justify-between gap-8 @lg:col-span-8">
+              <h2 className="text-[1.4rem] leading-[1.12] font-medium tracking-[-0.03em] @sm:text-[1.75rem] @md:text-[2.1rem] @md:[text-indent:28%] @4xl:text-[2.55rem]">
+                Built for people who live without waiting for permission —{" "}
+                <span className="font-normal italic">
+                  who dress to express, not impress.
+                </span>
+              </h2>
+
+              <div className="grid grid-cols-1 items-end gap-6 @sm:grid-cols-12">
+                {/* Editorial Copy + Pill CTA */}
+                <div className="@sm:col-span-6">
+                  <p className="text-[11px] font-semibold italic tracking-[-0.01em] @md:text-[12px]">
+                    Not lost — just moving differently.
+                  </p>
+                  <p className="mt-3 max-w-[300px] text-[11px] leading-[1.55] tracking-[-0.01em] opacity-75 @md:text-[11.5px]">
+                    From street corners, underground shows, unfinished art, and
+                    stories written in the dark. Our fashion designed for those
+                    who stand between chaos and creativity — and choose both.
+                  </p>
+                  <a
+                    href="#offgrid-hero"
+                    className={cn(
+                      "group mt-5 inline-flex items-center gap-2 rounded-full px-4 py-2 text-[11px] font-medium tracking-[-0.01em] transition-colors @md:px-5 @md:py-2.5",
+                      isDark
+                        ? "bg-white text-[#111111] hover:bg-white/90"
+                        : "bg-[#111111] text-white hover:bg-black/85",
+                    )}
+                  >
+                    <span>Explore the Lookbook</span>
+                    <ArrowUpRight
+                      className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      strokeWidth={1.9}
+                    />
+                  </a>
+                </div>
+
+                {/* Landscape Dark Feature Card */}
+                <div className="@sm:col-span-6">
+                  <div className="group relative aspect-[16/10.5] w-full overflow-hidden rounded-[14px] bg-[#141416] @md:rounded-[16px]">
+                    <img
+                      src={OFFGRID_MANIFESTO_LANDSCAPE}
+                      alt="OFFGRID x Studio capsule showcase"
+                      className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-black/35"
+                    />
+                    <span
+                      className={cn(
+                        "pointer-events-none absolute inset-0 flex items-center justify-center px-4 text-center text-[9.5px] tracking-[0.22em] text-white/95 uppercase @md:text-[10.5px]",
+                        geistMono.className,
+                      )}
+                    >
+                      OFFGRID X STUDIO
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Bottom Giant Manifesto Headline Row */}
+          <div className="mt-8 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 pt-2 @md:mt-10">
+            <span className="text-[clamp(1.85rem,5.3cqi,4.5rem)] leading-[0.95] font-medium tracking-[-0.04em]">
+              We are
+            </span>
+            <span
+              className={cn(
+                "text-[8.5px] tracking-[0.14em] uppercase opacity-65 @md:text-[10px]",
+                geistMono.className,
+              )}
+            >
+              [BRAND MANIFESTO]
+            </span>
+            <span className="text-[clamp(1.85rem,5.3cqi,4.5rem)] leading-[0.95] font-medium tracking-[-0.04em]">
+              Offgrid Youth.
+            </span>
           </div>
         </div>
       </section>
@@ -335,6 +471,14 @@ export function OffgridTemplateView() {
             title: "Editorial Streetwear Hero",
             description:
               "Rounded full-bleed campaign frame with top-left manifesto, Scroll down badge, metadata bar, and Own the Moment display type.",
+          },
+          {
+            id: "home",
+            number: "03",
+            path: "/#offgrid-manifesto",
+            title: "Brand Manifesto",
+            description:
+              "Asymmetric portrait and landscape cards paired with indented editorial copy, Lookbook CTA, and We are Offgrid Youth headline.",
           },
         ],
       }}
