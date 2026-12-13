@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useId, useRef, useState } from "react";
 import {
   AnimatePresence,
   animate,
@@ -17,6 +17,7 @@ import {
   type TemplatePreviewTab,
 } from "@/components/site/TemplatePage";
 import { audiowide, inter } from "@/assets/fonts";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/custom/ui/avatar";
 import { cn } from "@/lib/utils";
 
 const NOVERA_IMAGES = {
@@ -185,18 +186,23 @@ const NOVERA_VISION_IMAGES = {
 
 const NOVERA_VISION_AVATARS = [
   {
+    name: "Aria Vance",
+    initials: "AV",
     src: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=160&h=160&q=80",
-    alt: "Visionary creator 1",
   },
   {
+    name: "Kaelen Ross",
+    initials: "KR",
     src: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=160&h=160&q=80",
-    alt: "Visionary creator 2",
   },
   {
+    name: "Mina Sato",
+    initials: "MS",
     src: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=160&h=160&q=80",
-    alt: "Visionary creator 3",
   },
 ];
+
+const NOVERA_VISION_AVATAR_DELAYS = [0.34, 0.08, 0.48];
 
 function NoveraCountUp({
   target,
@@ -269,15 +275,67 @@ function NoveraSocialIcon({ id }: { id: "instagram" | "youtube" | "discord" | "t
 }
 
 function NoveraSparkleMark({ className }: { className?: string }) {
+  const prefersReducedMotion = Boolean(useReducedMotion());
+  const uid = useId().replace(/:/g, "");
+  const glowId = `novera-sparkle-glow-${uid}`;
+  const blurId = `novera-sparkle-blur-${uid}`;
+
   return (
-    <svg
+    <motion.svg
       aria-hidden="true"
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      className={cn("size-5 text-white/90 @md:size-6", className)}
+      viewBox="0 0 64 64"
+      fill="none"
+      animate={prefersReducedMotion ? undefined : { rotate: 360 }}
+      transition={
+        prefersReducedMotion
+          ? undefined
+          : { duration: 10, repeat: Infinity, ease: "linear" }
+      }
+      className={cn("size-9 text-white @md:size-11", className)}
     >
-      <path d="M12 0C12.35 8.2 15.8 11.65 24 12C15.8 12.35 12.35 15.8 12 24C11.65 15.8 8.2 12.35 0 12C8.2 11.65 11.65 8.2 12 0Z" />
-    </svg>
+      <defs>
+        <radialGradient id={glowId} cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#ffffff" stopOpacity="1" />
+          <stop offset="32%" stopColor="#ffffff" stopOpacity="0.65" />
+          <stop offset="70%" stopColor="#ffffff" stopOpacity="0.14" />
+          <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+        </radialGradient>
+        <filter id={blurId} x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="1.4" />
+        </filter>
+      </defs>
+
+      {/* Soft ambient core halo */}
+      <circle cx="32" cy="32" r="18" fill={`url(#${glowId})`} />
+
+      {/* Tilted starburst rays */}
+      <g transform="rotate(-12 32 32)">
+        {/* Blurred glow layer behind crisp rays */}
+        <g filter={`url(#${blurId})`} opacity="0.75">
+          <path
+            d="M32 4L33.6 29.8L60 32L33.6 34.2L32 60L30.4 34.2L4 32L30.4 29.8Z"
+            fill="#ffffff"
+          />
+        </g>
+
+        {/* 4 primary long sharp rays */}
+        <path
+          d="M32 5L33.35 30.2L59 32L33.35 33.8L32 59L30.65 33.8L5 32L30.65 30.2Z"
+          fill="#ffffff"
+        />
+
+        {/* 4 shorter diagonal rays */}
+        <path
+          d="M32 19L33.1 30.4L45 32L33.1 33.6L32 45L30.9 33.6L19 32L30.9 30.4Z"
+          fill="#ffffff"
+          opacity="0.82"
+          transform="rotate(45 32 32)"
+        />
+
+        {/* Bright center flare */}
+        <circle cx="32" cy="32" r="3.4" fill="#ffffff" />
+      </g>
+    </motion.svg>
   );
 }
 
@@ -306,7 +364,11 @@ function NoveraPillCluster({
 }) {
   const prefersReducedMotion = Boolean(useReducedMotion());
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.3 });
+  const inView = useInView(ref, {
+    once: false,
+    amount: 0.5,
+    margin: "-30px 0px",
+  });
   const isRevealed = prefersReducedMotion || animateOnMount || inView;
 
   const rows = singleRow
@@ -540,11 +602,23 @@ function NoveraLandingPreview({
   const bentoFormsRef = useRef<HTMLHeadingElement>(null);
   const bentoFormsInView = useInView(bentoFormsRef, { once: false, amount: 0.1 });
   const bentoBottomRef = useRef<HTMLDivElement>(null);
+  const visionTextRef = useRef<HTMLDivElement>(null);
+  const visionTextInView = useInView(visionTextRef, {
+    once: false,
+    amount: 0.2,
+  });
+  const visionAvatarsRef = useRef<HTMLDivElement>(null);
+  const visionAvatarsInView = useInView(visionAvatarsRef, {
+    once: false,
+    amount: 0.3,
+  });
   const updateClipRef = useRef<() => void>(() => {});
   const heroScrollProgress = useMotionValue(0);
   const heroCardTargetY = useMotionValue(0);
   const tulipScrollProgress = useMotionValue(0);
   const bentoBottomScrollProgress = useMotionValue(0);
+  const visionPointerX = useMotionValue(0);
+  const visionPointerY = useMotionValue(0);
   const smoothHeroScroll = useSpring(heroScrollProgress, {
     stiffness: 150,
     damping: 26,
@@ -560,6 +634,24 @@ function NoveraLandingPreview({
     damping: 24,
     mass: 0.85,
   });
+  const smoothVisionX = useSpring(visionPointerX, {
+    stiffness: 130,
+    damping: 20,
+    mass: 0.5,
+  });
+  const smoothVisionY = useSpring(visionPointerY, {
+    stiffness: 130,
+    damping: 20,
+    mass: 0.5,
+  });
+  const visionRotateY = useTransform(smoothVisionX, [-0.5, 0.5], [-12, 12]);
+  const visionRotateX = useTransform(smoothVisionY, [-0.5, 0.5], [10, -10]);
+  const visionStageX = useTransform(smoothVisionX, [-0.5, 0.5], [-18, 18]);
+  const visionStageY = useTransform(smoothVisionY, [-0.5, 0.5], [-14, 14]);
+  const visionCenterCardX = useTransform(smoothVisionX, [-0.5, 0.5], [-28, 28]);
+  const visionCenterCardY = useTransform(smoothVisionY, [-0.5, 0.5], [-22, 22]);
+  const visionOrangeCardX = useTransform(smoothVisionX, [-0.5, 0.5], [22, -22]);
+  const visionOrangeCardY = useTransform(smoothVisionY, [-0.5, 0.5], [16, -16]);
   const heroCardScrollY = useSpring(heroCardTargetY, {
     stiffness: 190,
     damping: 28,
@@ -1536,6 +1628,18 @@ function NoveraLandingPreview({
       {/* Visionaries Manifesto Section */}
       <section
         id="novera-vision"
+        onMouseMove={(e) => {
+          if (prefersReducedMotion) return;
+          const rect = e.currentTarget.getBoundingClientRect();
+          if (rect.width === 0 || rect.height === 0) return;
+          visionPointerX.set((e.clientX - rect.left) / rect.width - 0.5);
+          visionPointerY.set((e.clientY - rect.top) / rect.height - 0.5);
+        }}
+        onMouseLeave={() => {
+          visionPointerX.set(0);
+          visionPointerY.set(0);
+        }}
+        style={prefersReducedMotion ? undefined : { perspective: 750 }}
         className="relative z-10 overflow-x-clip px-4 pt-12 pb-16 @md:px-8 @md:pt-16 @md:pb-24 @4xl:px-10 @4xl:pt-20 @4xl:pb-28"
       >
         <div className="relative mx-auto w-full max-w-[1440px] py-8 @md:py-12">
@@ -1545,163 +1649,275 @@ function NoveraLandingPreview({
           <NoveraSparkleMark className="pointer-events-none absolute bottom-0 left-0" />
           <NoveraSparkleMark className="pointer-events-none absolute right-0 bottom-0" />
 
-          <div className="mx-auto w-full max-w-[1080px]">
-            {/* Top Floating Photo + Pill Tags */}
-            <div className="flex flex-col gap-6 @md:flex-row @md:items-center @md:justify-between">
-              <motion.div
-                initial={
-                  prefersReducedMotion
-                    ? false
-                    : { opacity: 0, scale: 0.92, y: 12 }
-                }
-                whileInView={
-                  prefersReducedMotion ? undefined : { opacity: 1, scale: 1, y: 0 }
-                }
-                viewport={{ once: true, amount: 0.25 }}
-                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                className="ml-8 size-[78px] overflow-hidden rounded-[18px] bg-[#2a1a12] @md:ml-[10%] @md:size-[88px] @4xl:size-[96px]"
-              >
-                <img
-                  src={NOVERA_VISION_IMAGES.topSunlit}
-                  alt="Warm sunlit architectural interior"
-                  className="h-full w-full object-cover"
-                />
-              </motion.div>
-
-              <NoveraPillCluster singleRow className="@md:pr-[16%]" />
-            </div>
+          <div className="mx-auto w-full max-w-[1040px]">
+            <motion.div
+              style={
+                prefersReducedMotion
+                  ? undefined
+                  : {
+                      rotateX: visionRotateX,
+                      rotateY: visionRotateY,
+                      x: visionStageX,
+                      y: visionStageY,
+                      transformStyle: "preserve-3d",
+                    }
+              }
+              className="cursor-pointer will-change-transform"
+            >
+              {/* Top Pill Tags */}
+              <div className="flex justify-center">
+                <NoveraPillCluster singleRow />
+              </div>
 
             {/* Giant 4-Line Manifesto Typography with Overlapping Object Card */}
-            <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
-              whileInView={
-                prefersReducedMotion ? undefined : { opacity: 1, y: 0 }
-              }
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{
-                duration: 0.65,
-                delay: 0.1,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="relative mt-6 @md:mt-8"
+            <div
+              ref={visionTextRef}
+              className="relative mx-auto mt-6 w-fit max-w-full @md:mt-8"
             >
               <h2
                 className={cn(
-                  "text-[clamp(2.2rem,8.4cqi,6.4rem)] leading-[1.03] font-normal tracking-[-0.01em] text-[#F5F5F7] uppercase select-none",
+                  "text-[clamp(2.2rem,8.4cqi,6.2rem)] leading-[1.02] font-normal tracking-[-0.01em] text-[#F5F5F7] uppercase select-none",
                   audiowide.className,
                 )}
               >
-                <span className="flex flex-wrap items-center gap-4 @md:gap-7">
-                  <span>FOR ALL</span>
+                <motion.span
+                  initial={
+                    prefersReducedMotion ? false : { opacity: 0, scale: 0.15 }
+                  }
+                  animate={
+                    prefersReducedMotion || visionTextInView
+                      ? { opacity: 1, scale: 1 }
+                      : { opacity: 0, scale: 0.15 }
+                  }
+                  transition={{
+                    duration: 0.45,
+                    delay: 0,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="flex w-fit origin-center flex-wrap items-center gap-4 @md:gap-7"
+                >
+                  <span>FOR THE</span>
                   <NoveraCopyrightMark className="size-8 shrink-0 @md:size-10" />
-                </span>
-                <span className="block">ORIGINATORS</span>
-                <span className="block">SHAPING OUR</span>
+                </motion.span>
+                <motion.span
+                  initial={
+                    prefersReducedMotion ? false : { opacity: 0, scale: 0.15 }
+                  }
+                  animate={
+                    prefersReducedMotion || visionTextInView
+                      ? { opacity: 1, scale: 1 }
+                      : { opacity: 0, scale: 0.15 }
+                  }
+                  transition={{
+                    duration: 0.45,
+                    delay: 0.24,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="block w-fit origin-center"
+                >
+                  VISIONARIES
+                </motion.span>
+                <motion.span
+                  initial={
+                    prefersReducedMotion ? false : { opacity: 0, scale: 0.15 }
+                  }
+                  animate={
+                    prefersReducedMotion || visionTextInView
+                      ? { opacity: 1, scale: 1 }
+                      : { opacity: 0, scale: 0.15 }
+                  }
+                  transition={{
+                    duration: 0.45,
+                    delay: 0.36,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="block w-fit origin-center"
+                >
+                  FUELING THE
+                </motion.span>
               </h2>
 
               {/* Overlapping Floating Center Card */}
               <motion.div
-                initial={
+                style={
                   prefersReducedMotion
-                    ? false
-                    : { opacity: 0, scale: 0.9, y: 16 }
+                    ? undefined
+                    : { x: visionCenterCardX, y: visionCenterCardY, z: 32 }
                 }
-                whileInView={
-                  prefersReducedMotion ? undefined : { opacity: 1, scale: 1, y: 0 }
-                }
-                viewport={{ once: true, amount: 0.25 }}
-                transition={{
-                  duration: 0.6,
-                  delay: 0.18,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                className="pointer-events-none relative z-20 my-4 size-[118px] overflow-hidden rounded-[20px] bg-[#d8d3c9] shadow-[0_22px_50px_rgba(0,0,0,0.5)] @md:absolute @md:top-[36%] @md:left-[26%] @md:my-0 @md:size-[136px] @4xl:size-[156px]"
+                className="pointer-events-none relative z-20 my-4 will-change-transform @md:absolute @md:top-[30%] @md:left-[24%] @md:my-0"
               >
-                <img
-                  src={NOVERA_VISION_IMAGES.centerObject}
-                  alt="Tactile woven object in warm natural light"
-                  className="h-full w-full object-cover"
-                />
-              </motion.div>
-
-              {/* Line 4: WAVE. + Inline Editorial Copy + Bottom-Right Orange Card */}
-              <div className="relative flex flex-col gap-5 @md:flex-row @md:items-end @md:gap-8">
-                <span
-                  className={cn(
-                    "text-[clamp(2.2rem,8.4cqi,6.4rem)] leading-[1.03] font-normal tracking-[-0.01em] text-[#F5F5F7] uppercase select-none",
-                    audiowide.className,
-                  )}
-                >
-                  NEXT.
-                </span>
-
-                <p className="max-w-[240px] pb-2 text-[10px] leading-[1.48] tracking-[-0.01em] text-white/65 @md:pb-3 @4xl:text-[11px]">
-                  Craft isn&apos;t just about output—it&apos;s about expanding
-                  imagination. Enter the next chapter of AI-assisted creation.
-                </p>
-
                 <motion.div
                   initial={
                     prefersReducedMotion
                       ? false
-                      : { opacity: 0, scale: 0.9, y: 16 }
+                      : { opacity: 0, scale: 0.92, y: 180 }
                   }
                   whileInView={
                     prefersReducedMotion
                       ? undefined
                       : { opacity: 1, scale: 1, y: 0 }
                   }
-                  viewport={{ once: true, amount: 0.25 }}
+                  viewport={{ once: false, amount: 0.15 }}
                   transition={{
-                    duration: 0.6,
-                    delay: 0.24,
+                    duration: 1.15,
+                    delay: 0.55,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="size-[92px] shrink-0 overflow-hidden rounded-[20px] bg-[#d9480f] @md:ml-auto @md:-mb-12 @md:size-[104px] @4xl:size-[116px]"
+                  className="size-[118px] overflow-hidden rounded-[20px] bg-[#d8d3c9] shadow-[0_22px_50px_rgba(0,0,0,0.5)] @md:size-[136px] @4xl:size-[152px]"
                 >
                   <img
-                    src={NOVERA_VISION_IMAGES.bottomOrange}
-                    alt="Sculptural glowing amber vessel"
+                    src={NOVERA_VISION_IMAGES.centerObject}
+                    alt="Tactile woven object in warm natural light"
                     className="h-full w-full object-cover"
                   />
                 </motion.div>
+              </motion.div>
+
+              {/* Line 4: WAVE. + Inline Editorial Copy + Bottom-Right Orange Card */}
+              <div className="relative flex flex-col gap-5 @md:flex-row @md:items-end @md:gap-8">
+                <motion.span
+                  initial={
+                    prefersReducedMotion ? false : { opacity: 0, scale: 0.15 }
+                  }
+                  animate={
+                    prefersReducedMotion || visionTextInView
+                      ? { opacity: 1, scale: 1 }
+                      : { opacity: 0, scale: 0.15 }
+                  }
+                  transition={{
+                    duration: 0.45,
+                    delay: 0.12,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className={cn(
+                    "inline-block w-fit origin-center text-[clamp(2.2rem,8.4cqi,6.2rem)] leading-[1.02] font-normal tracking-[-0.01em] text-[#F5F5F7] uppercase select-none",
+                    audiowide.className,
+                  )}
+                >
+                  WAVE.
+                </motion.span>
+
+                <p className="max-w-[260px] pb-2 text-[10px] leading-[1.48] tracking-[-0.01em] text-white/65 @md:pb-3 @4xl:text-[11px]">
+                  {[
+                    "Creation isn’t just about making—it’s about",
+                    "expanding imagination. Enter the next chapter",
+                    "of AI-assisted craft.",
+                  ].map((line, lineIdx) => (
+                    <motion.span
+                      key={line}
+                      initial={
+                        prefersReducedMotion ? false : { opacity: 0, x: -28 }
+                      }
+                      animate={
+                        prefersReducedMotion || visionTextInView
+                          ? { opacity: 1, x: 0 }
+                          : { opacity: 0, x: -28 }
+                      }
+                      transition={{
+                        duration: 0.65,
+                        delay: 0.25 + lineIdx * 0.14,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                      className="block"
+                    >
+                      {line}
+                    </motion.span>
+                  ))}
+                </p>
+
+                <motion.div
+                  style={
+                    prefersReducedMotion
+                      ? undefined
+                      : { x: visionOrangeCardX, y: visionOrangeCardY, z: 24 }
+                  }
+                  className="shrink-0 will-change-transform @md:ml-auto @md:-mb-10"
+                >
+                  <motion.div
+                    initial={
+                      prefersReducedMotion
+                        ? false
+                        : { opacity: 0, scale: 0.92, y: 180 }
+                    }
+                    whileInView={
+                      prefersReducedMotion
+                        ? undefined
+                        : { opacity: 1, scale: 1, y: 0 }
+                    }
+                    viewport={{ once: false, amount: 0.15 }}
+                    transition={{
+                      duration: 1.15,
+                      delay: 0.68,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className="size-[92px] overflow-hidden rounded-[20px] bg-[#d9480f] @md:size-[104px] @4xl:size-[116px]"
+                  >
+                    <img
+                      src={NOVERA_VISION_IMAGES.bottomOrange}
+                      alt="Sculptural glowing amber vessel"
+                      className="h-full w-full object-cover"
+                    />
+                  </motion.div>
+                </motion.div>
               </div>
+            </div>
             </motion.div>
 
             {/* Bottom-Center Avatar Row + Plus Button */}
-            <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
-              whileInView={
-                prefersReducedMotion ? undefined : { opacity: 1, y: 0 }
-              }
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{
-                duration: 0.5,
-                delay: 0.26,
-                ease: [0.22, 1, 0.36, 1],
-              }}
+            <div
+              ref={visionAvatarsRef}
               className="mt-12 flex items-center justify-center gap-2 @md:mt-16"
             >
-              {NOVERA_VISION_AVATARS.map((avatar) => (
-                <div
-                  key={avatar.alt}
-                  className="size-10 overflow-hidden rounded-full border border-white/15 bg-[#202024] @md:size-11"
+              {NOVERA_VISION_AVATARS.map((avatar, idx) => (
+                <motion.div
+                  key={avatar.name}
+                  initial={
+                    prefersReducedMotion ? false : { opacity: 0, scale: 0.15 }
+                  }
+                  animate={
+                    prefersReducedMotion || visionAvatarsInView
+                      ? { opacity: 1, scale: 1 }
+                      : { opacity: 0, scale: 0.15 }
+                  }
+                  transition={{
+                    duration: 0.5,
+                    delay: NOVERA_VISION_AVATAR_DELAYS[idx] ?? idx * 0.12,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="origin-center"
                 >
-                  <img
-                    src={avatar.src}
-                    alt={avatar.alt}
-                    className="h-full w-full object-cover"
-                  />
-                </div>
+                  <Avatar
+                    title={avatar.name}
+                    className="size-10 border border-white/15 bg-[#202024] @md:size-11"
+                  >
+                    <AvatarImage src={avatar.src} alt={avatar.name} />
+                    <AvatarFallback className="bg-[#232329] text-[11px] font-medium tracking-[0.04em] text-white/90">
+                      {avatar.initials}
+                    </AvatarFallback>
+                  </Avatar>
+                </motion.div>
               ))}
-              <a
+              <motion.a
                 href="#novera-hero"
                 aria-label="Join the Novera community"
-                className="inline-flex size-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.08] text-white/80 transition-colors hover:bg-white/[0.16] hover:text-white @md:size-11"
+                initial={
+                  prefersReducedMotion ? false : { opacity: 0, scale: 0.15 }
+                }
+                animate={
+                  prefersReducedMotion || visionAvatarsInView
+                    ? { opacity: 1, scale: 1 }
+                    : { opacity: 0, scale: 0.15 }
+                }
+                transition={{
+                  duration: 0.5,
+                  delay: 0.21,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="inline-flex size-10 origin-center items-center justify-center rounded-full border border-white/10 bg-white/[0.08] text-white/80 transition-colors hover:bg-white/[0.16] hover:text-white @md:size-11"
               >
                 <Plus className="size-4" strokeWidth={1.75} />
-              </a>
-            </motion.div>
+              </motion.a>
+            </div>
           </div>
         </div>
       </section>
