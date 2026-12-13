@@ -388,6 +388,8 @@ All 5 options as live previews: https://avaraui.com/view/ai-chat
 | `uploadFile` | `WorkspaceUploadHandler` | Simulated | Real upload for attachments and Library files, same signature as `AIChat`. |
 | `brandName` | `string` | `"Vela"` | Name beside the mark in the sidebar, footer note and upgrade copy. |
 | `defaultPlan` | `"free" \| "pro"` | `"free"` | On `"free"` the Upgrade pill shows and the connectors are locked. |
+| `timeline` | `boolean` | `false` | Docks a [Conversation Timeline](https://avaraui.com/docs/nextjs/conversation-timeline) beside the thread. |
+| `defaultThreadId` | `number \| string` | none | Opens this thread first instead of the empty screen. |
 
 ## Works with other components
 

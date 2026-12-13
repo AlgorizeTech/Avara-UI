@@ -1,7 +1,38 @@
 "use client";
 
-import { Table, TableAction, TableBadge, type TableBadgeTone, type TableColumn, TablePerson, type TableTab } from "@/components/custom/blocks/TableBlock";
-import { PenLineIcon, PlusIcon, Trash2Icon, DownloadIcon } from "@/components/custom/ui/animated-icons";
+import { useCallback, useMemo, useRef, useState } from "react";
+import {
+  Dialog,
+  DialogClose,
+  DialogBody,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/custom/blocks/DialogBlock";
+import { LiquidFillButton } from "@/components/custom/blocks/LiquidFillButton";
+import {
+  Table,
+  TableAction,
+  TableBadge,
+  type TableBadgeTone,
+  type TableColumn,
+  TableMenu,
+  TableNotice,
+  TablePerson,
+  type TableTab,
+  downloadCsv,
+} from "@/components/custom/blocks/TableBlock";
+import {
+  CopyIcon,
+  DownloadIcon,
+  EllipsisIcon,
+  PauseIcon,
+  PlayIcon,
+  PlusIcon,
+  Trash2Icon,
+} from "@/components/custom/ui/animated-icons";
 
 type Status = "active" | "invited" | "suspended";
 
@@ -44,42 +75,6 @@ const TONE: Record<Status, TableBadgeTone> = {
 const money = (value: number) =>
   new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(value);
 
-const columns: TableColumn<Member>[] = [
-  {
-    key: "person",
-    header: "Member",
-    sort: (row) => row.person.name,
-    cell: (row) => <TablePerson name={row.person.name} detail={row.person.email} image={row.person.image} />,
-  },
-  { key: "role", header: "Role", sort: true, cell: (row) => <span className="text-muted-foreground">{row.role}</span> },
-  {
-    key: "status",
-    header: "Status",
-    sort: true,
-    cell: (row) => <TableBadge tone={TONE[row.status]}>{row.status[0].toUpperCase() + row.status.slice(1)}</TableBadge>,
-  },
-  { key: "seats", header: "Seats", align: "right", sort: true },
-  {
-    key: "mrr",
-    header: "MRR",
-    align: "right",
-    sort: true,
-    cell: (row) => <span className="font-medium text-foreground">{money(row.mrr)}</span>,
-  },
-  {
-    key: "actions",
-    header: <span className="sr-only">Actions</span>,
-    align: "right",
-    cell: (row) => (
-      <TableAction
-        aria-label={`Edit ${row.person.name}`}
-        icon={<PenLineIcon className="size-4" />}
-        className="bg-transparent text-muted-foreground hover:text-foreground"
-      />
-    ),
-  },
-];
-
 const tabs: TableTab<Member>[] = [
   { value: "all", label: "All" },
   { value: "active", label: "Active", match: (row) => row.status === "active" },
@@ -88,6 +83,90 @@ const tabs: TableTab<Member>[] = [
 ];
 
 export default function TableDemo() {
+  const [members, setMembers] = useState(MEMBERS);
+  const [open, setOpen] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [pending, setPending] = useState<{ ids: string[]; people: { name: string; email: string; image?: string }[]; clear: () => void }>({ ids: [], people: [], clear: () => {} });
+  const [undo, setUndo] = useState<{ message: string; snapshot: typeof members } | null>(null);
+  const deleteRef = useRef<HTMLButtonElement>(null);
+  const dismissUndo = useCallback(() => setUndo(null), []);
+  const count = pending.ids.length;
+
+  // Runs after the liquid button has poured "Deleted": remove the rows and offer Undo.
+  const finishDelete = () => {
+    setUndo({ message: `${count} ${count === 1 ? "member" : "members"} deleted`, snapshot: members });
+    remove(pending.ids);
+    pending.clear();
+    setOpen(false);
+  };
+
+  const remove = (ids: string[]) => setMembers((prev) => prev.filter((member) => !ids.includes(member.id)));
+  const toggleSuspended = (id: string) =>
+    setMembers((prev) =>
+      prev.map((member) =>
+        member.id === id ? { ...member, status: member.status === "suspended" ? "active" : "suspended" } : member,
+      ),
+    );
+
+  const columns = useMemo<TableColumn<Member>[]>(
+    () => [
+      {
+        key: "person",
+        header: "Member",
+        sort: (row) => row.person.name,
+        exportValue: (row) => row.person.name,
+        cell: (row) => <TablePerson name={row.person.name} detail={row.person.email} image={row.person.image} />,
+      },
+      { key: "email", label: "Email", header: "Email", exportValue: (row) => row.person.email, cell: (row) => <span className="text-muted-foreground">{row.person.email}</span> },
+      { key: "role", header: "Role", sort: true, cell: (row) => <span className="text-muted-foreground">{row.role}</span> },
+      {
+        key: "status",
+        header: "Status",
+        sort: true,
+        cell: (row) => <TableBadge tone={TONE[row.status]}>{row.status[0].toUpperCase() + row.status.slice(1)}</TableBadge>,
+      },
+      { key: "seats", header: "Seats", align: "right", sort: true },
+      {
+        key: "mrr",
+        header: "MRR",
+        align: "right",
+        sort: true,
+        cell: (row) => <span className="font-medium text-foreground">{money(row.mrr)}</span>,
+      },
+      {
+        key: "actions",
+        header: <span className="sr-only">Actions</span>,
+        hideable: false,
+        align: "right",
+        cell: (row) => (
+          <TableMenu
+            aria-label={`Actions for ${row.person.name}`}
+            icon={<EllipsisIcon className="size-4" />}
+            className="bg-transparent text-muted-foreground hover:text-foreground"
+            items={[
+              {
+                label: "Copy email",
+                icon: <CopyIcon className="size-4" />,
+                onSelect: () => void navigator.clipboard?.writeText(row.person.email),
+              },
+              row.status === "suspended"
+                ? { label: "Reactivate", icon: <PlayIcon className="size-4" />, onSelect: () => toggleSuspended(row.id) }
+                : { label: "Suspend", icon: <PauseIcon className="size-4" />, onSelect: () => toggleSuspended(row.id) },
+              {
+                label: "Remove",
+                danger: true,
+                separated: true,
+                icon: <Trash2Icon className="size-4" />,
+                onSelect: () => remove([row.id]),
+              },
+            ]}
+          />
+        ),
+      },
+    ],
+    [],
+  );
+
   return (
     <div className="w-full">
       <div className="mx-auto w-full max-w-5xl p-4 sm:p-6 md:p-8">
@@ -99,23 +178,99 @@ export default function TableDemo() {
               Invite member
             </TableAction>
           }
-          rows={MEMBERS}
+          rows={members}
           columns={columns}
           tabs={tabs}
           searchable
           searchPlaceholder="Search members"
+          exportable
+          exportFileName="team-members"
+          columnToggle
           selectable
           pageSize={6}
-          selectionActions={(selected) => (
+          overlay={
+            <TableNotice
+              message={undo?.message ?? null}
+              onDismiss={dismissUndo}
+              onUndo={() => {
+                if (undo) setMembers(undo.snapshot);
+                setUndo(null);
+              }}
+            />
+          }
+          selectionActions={(selected, clear) => (
             <>
-              <TableAction icon={<DownloadIcon className="size-4" />}>Export {selected.length}</TableAction>
-              <TableAction danger icon={<Trash2Icon className="size-4" />}>
-                Remove
+              <TableAction
+                icon={<DownloadIcon className="size-4" />}
+                onClick={() =>
+                  downloadCsv(
+                    "selected-members",
+                    ["Member", "Email", "Role", "Status", "MRR"],
+                    selected.map((row) => [row.person.name, row.person.email, row.role, row.status, row.mrr]),
+                  )
+                }
+              >
+                Export
+              </TableAction>
+              <TableAction
+                ref={deleteRef}
+                danger
+                icon={<Trash2Icon className="size-4" />}
+                onClick={() => {
+                  setPending({
+                    ids: selected.map((row) => row.id),
+                    people: selected.map((row) => ({ name: row.person.name, email: row.person.email, image: row.person.image })),
+                    clear,
+                  });
+                  setOpen(true);
+                }}
+              >
+                Delete
               </TableAction>
             </>
           )}
         />
       </div>
+
+      {/* Our own Dialog, opened from the bar's Delete button. No icon, one-line description. */}
+      <Dialog open={open} onOpenChange={(next) => !busy && setOpen(next)} triggerRef={deleteRef}>
+        <DialogContent size="sm" closeButton={false}>
+          <DialogHeader>
+            <DialogTitle>
+              Delete {count} {count === 1 ? "member" : "members"}?
+            </DialogTitle>
+            <DialogDescription>They lose access straight away.</DialogDescription>
+          </DialogHeader>
+          <DialogBody>
+            {/* Who is about to go, so the confirmation is about real people and not a number. */}
+            <ul className="grid gap-1 rounded-[1.25rem] bg-[#F7F7F6] p-2 dark:bg-background/50">
+              {pending.people.slice(0, 3).map((person) => (
+                <li key={person.email} className="rounded-full px-2 py-1">
+                  <TablePerson name={person.name} detail={person.email} image={person.image} />
+                </li>
+              ))}
+              {count > 3 && <li className="px-4 py-1 text-xs text-muted-foreground">and {count - 3} more</li>}
+            </ul>
+          </DialogBody>
+          <DialogFooter className="sm:grid sm:grid-cols-2">
+            <DialogClose disabled={busy} className="w-full">
+              Cancel
+            </DialogClose>
+            <LiquidFillButton
+              className="w-full"
+              tone="destructive"
+              loadingText="Deleting"
+              doneText="Deleted"
+              action={() => new Promise((resolve) => setTimeout(resolve, 900))} // your delete request
+              holdMs={600}
+              onStatusChange={(status) => setBusy(status !== "idle")}
+              onDone={finishDelete}
+            >
+              Delete
+            </LiquidFillButton>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

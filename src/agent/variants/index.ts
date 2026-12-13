@@ -166,6 +166,12 @@ export const pageVariants: PageVariants[] = [
  * section 7). `check:variants` rejects a page that is here and also has a file.
  */
 export const NO_CHOICE_NEEDED: string[] = [
+  // Two different components (glass folder cards and a folder tile), each with its own item and
+  // props, not alternative designs of one (audited 2026-12-13).
+  "folder",
+  // Four different widgets (cardholder, card stack, balance, savings pots) with their own items:
+  // they do different jobs (audited 2026-12-13).
+  "wallet",
   // Three different diagrams (an assistant hub, a flow and an org chart), each with its own item and
   // one example: they do different jobs, not alternative designs of one (audited 2026-12-10).
   "user-graph",

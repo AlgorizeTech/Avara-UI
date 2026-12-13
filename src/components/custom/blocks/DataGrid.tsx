@@ -9,11 +9,13 @@ import React, {
   useRef,
   useState,
 } from "react";
+import { createPortal } from "react-dom";
 import { cn } from "@/lib/utils";
 import { prefersReducedMotion, useHoverPill } from "@/lib/animate";
 import {
   ArrowUpIcon,
   CheckIcon,
+  ChevronDownIcon,
   DownloadIcon,
   SearchIcon,
   XIcon,
@@ -420,8 +422,8 @@ function DataGridImpl<T extends object = Record<string, unknown>>({
       ? "opacity 200ms ease"
       : `transform 280ms ${SOFT}, width 280ms ${SOFT}, height 280ms ${SOFT}, opacity 200ms ease`;
     el.style.width = `${cell.offsetWidth - 6}px`;
-    el.style.height = `${cell.offsetHeight - 6}px`;
-    el.style.transform = `translate(${cell.offsetLeft + 3}px, ${cell.offsetTop + 3}px)`;
+    el.style.height = `${cell.offsetHeight - 14}px`;
+    el.style.transform = `translate(${cell.offsetLeft + 3}px, ${cell.offsetTop + 7}px)`;
     el.style.opacity = "1";
     cursorPlaced.current = true;
   }, [active]);
@@ -817,7 +819,7 @@ function DataGridImpl<T extends object = Record<string, unknown>>({
               <span
                 ref={cursorRef}
                 aria-hidden
-                className="pointer-events-none absolute left-0 top-0 z-10 rounded-xl  opacity-0 bg-[#F7F7F6] dark:bg-background/50 shadow-[0_1px_2px_rgba(0,0,0,0.06),0_6px_14px_-6px_rgba(0,0,0,0.16)]"
+                className="pointer-events-none absolute left-0 top-0 -z-[5] rounded-full opacity-0 bg-[#F7F7F6] dark:bg-background/50"
               />
 
               {view.map(({ row, index }, ri) => (
@@ -958,26 +960,19 @@ function Editor({
   editorRef: React.MutableRefObject<HTMLInputElement | HTMLSelectElement | null>;
 }) {
   const base =
-    "h-9 w-full min-w-0 rounded-lg bg-card px-2.5 text-sm text-foreground outline-none shadow-[0_1px_2px_rgba(0,0,0,0.06),0_6px_14px_-6px_rgba(0,0,0,0.16)]";
+    "h-8 w-full min-w-0 rounded-full bg-transparent px-3 text-sm text-foreground outline-none transition-shadow duration-300 focus:ring-4 focus:ring-foreground/[0.06]";
 
   if (col.type === "status") {
     return (
-      <select
-        ref={(el) => {
-          editorRef.current = el;
-        }}
+      <StatusSelect
+        col={col}
         value={draft}
-        onChange={(e) => onPick(e.target.value)}
+        onDraft={onDraft}
         onKeyDown={onKeyDown}
         onBlur={onBlur}
-        className={base}
-      >
-        {col.options?.map((o) => (
-          <option key={o.value} value={o.value}>
-            {o.label ?? o.value}
-          </option>
-        ))}
-      </select>
+        onPick={onPick}
+        editorRef={editorRef}
+      />
     );
   }
   return (
@@ -1002,6 +997,95 @@ function Editor({
       }}
       className={cn(base, isNumeric(col) && "text-right tabular-nums")}
     />
+  );
+}
+
+function StatusSelect({
+  col,
+  value,
+  onDraft,
+  onKeyDown,
+  onBlur,
+  onPick,
+  editorRef,
+}: {
+  col: GridColumn;
+  value: string;
+  onDraft: (v: string) => void;
+  onKeyDown: (e: React.KeyboardEvent) => void;
+  onBlur: () => void;
+  onPick: (v: string) => void;
+  editorRef: React.MutableRefObject<HTMLInputElement | HTMLSelectElement | null>;
+}) {
+  const btnRef = useRef<HTMLButtonElement>(null);
+  const [box, setBox] = useState<{ left: number; top: number; width: number } | null>(null);
+  const options = col.options ?? [];
+
+  useIsoLayoutEffect(() => {
+    const r = btnRef.current?.getBoundingClientRect();
+    if (r) setBox({ left: r.left, top: r.bottom + 6, width: Math.max(r.width, 160) });
+  }, []);
+
+  const step = (dir: 1 | -1) => {
+    const i = options.findIndex((o) => o.value === value);
+    const next = options[(i + dir + options.length) % options.length];
+    if (next) onDraft(next.value);
+  };
+
+  return (
+    <>
+      <button
+        type="button"
+        ref={(el) => {
+          btnRef.current = el;
+          editorRef.current = el as unknown as HTMLSelectElement | null;
+        }}
+        role="combobox"
+        aria-expanded="true"
+        aria-haspopup="listbox"
+        onKeyDown={(e) => {
+          if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+            e.preventDefault();
+            step(e.key === "ArrowDown" ? 1 : -1);
+          } else onKeyDown(e);
+        }}
+        onBlur={onBlur}
+        className="flex h-8 w-full min-w-0 items-center justify-between gap-2 rounded-full bg-transparent px-1 text-sm outline-none transition-shadow duration-300 focus:ring-4 focus:ring-foreground/[0.06]"
+      >
+        <StatusChip col={col} value={value} />
+        <ChevronDownIcon className="size-4 shrink-0 text-muted-foreground" />
+      </button>
+      {box &&
+        createPortal(
+          <div
+            role="listbox"
+            style={{ position: "fixed", left: box.left, top: box.top, minWidth: box.width }}
+            // Keeps focus on the trigger so picking doesn't blur-save first.
+            onMouseDown={(e) => e.preventDefault()}
+            className="z-50 rounded-2xl border border-border bg-popover p-1 text-popover-foreground shadow-lg"
+          >
+            {options.map((o) => {
+              const selected = o.value === value;
+              return (
+                <div
+                  key={o.value}
+                  role="option"
+                  aria-selected={selected}
+                  onClick={() => onPick(o.value)}
+                  className={cn(
+                    "flex cursor-pointer items-center justify-between gap-3 rounded-xl px-2 py-1.5 transition-colors hover:bg-foreground/[0.05]",
+                    selected && "bg-foreground/[0.05]",
+                  )}
+                >
+                  <StatusChip col={col} value={o.value} />
+                  {selected && <CheckIcon className="size-4 text-muted-foreground" />}
+                </div>
+              );
+            })}
+          </div>,
+          document.body,
+        )}
+    </>
   );
 }
 

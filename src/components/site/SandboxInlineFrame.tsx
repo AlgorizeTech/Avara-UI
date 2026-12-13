@@ -253,7 +253,9 @@ function InlineStage({
       data-overlay-boundary=""
       ref={wrapperRef}
       className={cn("relative w-full overflow-hidden", className)}
-      style={{ height: initialHeights.wrapper }}
+      // The picker's tokens live here, on the boundary, not on the stage below: a dialog or drawer
+      // portals into this element, so tokens set only on the stage never reach it.
+      style={{ ...(tokens as React.CSSProperties), height: initialHeights.wrapper }}
     >
       {/* `data-sandbox` makes headings follow the customizer's font instead of
           Cooper, as inside the iframe. */}
@@ -266,7 +268,6 @@ function InlineStage({
           ready ? "opacity-100" : "opacity-0",
         )}
         style={{
-          ...(tokens as React.CSSProperties),
           width: viewportWidth,
           height: initialHeights.stage,
           transform: safeScale !== 1 ? `scale(${safeScale})` : undefined,

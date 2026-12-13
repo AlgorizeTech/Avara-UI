@@ -9,7 +9,6 @@ import React, {
   useRef,
   useState,
 } from "react";
-import { createPortal } from "react-dom";
 import { cn } from "@/lib/utils";
 import { useHoverPill } from "@/lib/animate";
 import { accentForeground, resolveAccent } from "@/lib/accent";
@@ -24,6 +23,7 @@ import {
   XIcon,
 } from "@/components/custom/ui/animated-icons";
 import { DatePickerBlock } from "@/components/custom/blocks/DatePickerBlock";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "./DialogBlock";
 
 // ==========================================
 // TYPES
@@ -667,6 +667,15 @@ export function CashCalendar({
   const [openDay, setOpenDay] = useState<string | null>(null);
   const [lens, setLens] = useState<Lens>("all");
   const [modal, setModal] = useState<ModalState | null>(null);
+  // The dialog keeps its last content while it plays its exit, and grows out of the control that opened it.
+  const lastModal = useRef<ModalState | null>(null);
+  if (modal) lastModal.current = modal;
+  const modalTrigger = useRef<HTMLElement | null>(null);
+  const openModal = (next: ModalState) => {
+    const active = document.activeElement;
+    modalTrigger.current = active instanceof HTMLElement && active !== document.body ? active : null;
+    setModal(next);
+  };
   const [sideOpen, setSideOpen] = useState(false);
   const [listType, setListType] = useState<CashEntryType>("due");
 
@@ -1010,7 +1019,7 @@ export function CashCalendar({
               <div className="flex items-center gap-1.5 @2xl/cash:gap-2">
                 <button
                   type="button"
-                  onClick={() => setModal({ mode: "add", date: selected })}
+                  onClick={() => openModal({ mode: "add", date: selected })}
                   aria-label="Add entry"
                   className={cn(actionBase, BTN_FILL, "w-8 font-semibold hover:opacity-90 @md/cash:w-auto @md/cash:px-3 @2xl/cash:px-4", SOFT, FOCUS)}
                 >
@@ -1061,28 +1070,28 @@ export function CashCalendar({
                 setOpenDay(null);
                 if (restoreFocus) focusAfterRender.current = selected;
               }}
-              onAdd={(date) => setModal({ mode: "add", date })}
-              onEdit={(entry) => setModal({ mode: "edit", entry })}
+              onAdd={(date) => openModal({ mode: "add", date })}
+              onEdit={(entry) => openModal({ mode: "edit", entry })}
             />
           </section>
         </main>
       </div>
 
-      {modal &&
-        createPortal(
-          <EntryModal
-            key={modal.mode === "edit" ? modal.entry.id : `add-${modal.date}`}
-            state={modal}
-            directory={directory}
-            weekStartsOn={weekStartsOn}
-            fmt={fmt}
-            onSave={saveEntry}
-            onDelete={removeEntry}
-            onClose={() => setModal(null)}
-            style={buttonVars}
-          />,
-          document.body,
-        )}
+      {lastModal.current && (
+        <EntryModal
+          key={lastModal.current.mode === "edit" ? lastModal.current.entry.id : `add-${lastModal.current.date}`}
+          open={modal !== null}
+          triggerRef={modalTrigger}
+          state={lastModal.current}
+          directory={directory}
+          weekStartsOn={weekStartsOn}
+          fmt={fmt}
+          onSave={saveEntry}
+          onDelete={removeEntry}
+          onClose={() => setModal(null)}
+          style={buttonVars}
+        />
+      )}
     </div>
   );
 }
@@ -2220,6 +2229,27 @@ function NoteField({
 }
 
 function EntryModal({
+  open,
+  triggerRef,
+  style,
+  onClose,
+  ...form
+}: Omit<React.ComponentProps<typeof EntryForm>, "style"> & {
+  open: boolean;
+  triggerRef: React.MutableRefObject<HTMLElement | null>;
+  style?: React.CSSProperties;
+}) {
+  return (
+    <Dialog open={open} onOpenChange={(next) => !next && onClose()} triggerRef={triggerRef}>
+      {/* Overflow stays visible: the date, avatar and suggestion popovers float past the card. */}
+      <DialogContent size="sm" style={style} className="overflow-visible">
+        <EntryForm {...form} onClose={onClose} />
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+function EntryForm({
   state,
   directory,
   weekStartsOn,
@@ -2227,7 +2257,6 @@ function EntryModal({
   onSave,
   onDelete,
   onClose,
-  style,
 }: {
   state: ModalState;
   directory: CashDirectoryUser[];
@@ -2236,7 +2265,6 @@ function EntryModal({
   onSave: (entry: Omit<CashEntry, "id"> & { id?: string }) => void;
   onDelete: (id: string) => void;
   onClose: () => void;
-  style?: React.CSSProperties;
 }) {
   const uid = useId();
   const editing = state.mode === "edit" ? state.entry : null;
@@ -2253,37 +2281,6 @@ function EntryModal({
   // The note field stays out of the way until it is asked for.
   const [noteOpen, setNoteOpen] = useState(Boolean(editing?.note));
   const [error, setError] = useState<{ field: "party" | "amount"; message: string } | null>(null);
-
-  const dialogRef = useRef<HTMLFormElement>(null);
-
-  // Give focus back on close and stop the page scrolling behind the modal.
-  useEffect(() => {
-    const opener = document.activeElement as HTMLElement | null;
-    const scroll = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = scroll;
-      opener?.focus?.();
-    };
-  }, []);
-
-  const onKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "Escape") return onClose();
-    if (e.key !== "Tab") return;
-    const nodes = Array.from(
-      dialogRef.current?.querySelectorAll<HTMLElement>('button:not([disabled]), input:not([hidden]):not([disabled])') ?? [],
-    ).filter((n) => n.offsetParent !== null);
-    const first = nodes[0];
-    const last = nodes[nodes.length - 1];
-    if (!first || !last) return;
-    if (e.shiftKey && document.activeElement === first) {
-      e.preventDefault();
-      last.focus();
-    } else if (!e.shiftKey && document.activeElement === last) {
-      e.preventDefault();
-      first.focus();
-    }
-  };
 
   const dateValue = useMemo(() => parseKey(date), [date]);
 
@@ -2312,47 +2309,13 @@ function EntryModal({
   };
 
   return (
-    <div
-      className="fixed inset-0 z-[100] flex overflow-y-auto p-3 [scrollbar-width:none] sm:p-4 [&::-webkit-scrollbar]:hidden"
-      style={style}
-      onKeyDown={onKeyDown}
-    >
-      <div aria-hidden onClick={onClose} className="avara-cash-fade fixed inset-0 bg-black/30 backdrop-blur-sm" />
-      <form
-        ref={dialogRef}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={`${uid}-title`}
-        noValidate
-        onSubmit={submit}
-        className={cn(
-          // The card never clips: the date, avatar and suggestion popovers float past it, and a short window scrolls the overlay instead.
-          "avara-cash-pop relative m-auto w-full max-w-[26rem] rounded-3xl p-4 sm:rounded-[1.75rem] sm:p-6",
-          RAISED,
-        )}
-      >
-        <div className="flex items-start justify-between gap-4">
-          <div>
-            <h2 id={`${uid}-title`} className="text-[15px] font-semibold tracking-tight text-foreground sm:text-xl">
-              {editing ? "Edit entry" : "New entry"}
-            </h2>
-            <p className="mt-0.5 text-[11px] text-muted-foreground sm:text-xs">{fmt.long.format(parseKey(date))}</p>
-          </div>
-          <button
-            type="button"
-            aria-label="Close"
-            onClick={onClose}
-            className={cn(
-              "-mt-1 -mr-1 grid size-8 cursor-pointer place-items-center rounded-full text-muted-foreground transition-colors duration-500 hover:bg-foreground/[0.06] hover:text-foreground",
-              SOFT,
-              FOCUS,
-            )}
-          >
-            <XIcon className="size-4" />
-          </button>
-        </div>
+      <form noValidate onSubmit={submit} className="flex min-h-0 flex-1 flex-col">
+        <DialogHeader>
+          <DialogTitle>{editing ? "Edit entry" : "New entry"}</DialogTitle>
+          <DialogDescription>{fmt.long.format(parseKey(date))}</DialogDescription>
+        </DialogHeader>
 
-        <div className="mt-4 space-y-2.5 sm:mt-5 sm:space-y-3">
+        <div data-dialog-body="" className="space-y-2.5 px-6 py-2 sm:space-y-3">
           <TypeSwitch label="Entry type" value={type} onChange={(v) => v !== "all" && setType(v)} fill />
 
           <DatePickerBlock
@@ -2425,12 +2388,12 @@ function EntryModal({
         </div>
 
         {error && (
-          <p id={`${uid}-error`} role="alert" className="mt-4 px-1 text-xs text-destructive">
+          <p id={`${uid}-error`} role="alert" className="px-7 pt-3 text-xs text-destructive">
             {error.message}
           </p>
         )}
 
-        <div className="mt-4 flex items-center gap-1.5 sm:mt-6 sm:gap-2">
+        <div data-dialog-footer="" className="flex items-center gap-1.5 px-6 pb-6 pt-4 sm:gap-2">
           {editing && (
             <button
               type="button"
@@ -2469,7 +2432,6 @@ function EntryModal({
           </button>
         </div>
       </form>
-    </div>
   );
 }
 

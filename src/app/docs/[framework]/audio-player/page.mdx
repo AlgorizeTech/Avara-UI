@@ -8,9 +8,154 @@ import { extractCode } from "@/lib/code";
 
 # Shadcn Audio Player
 
-An audio player with artwork, transport, scrubber and volume — in a hero card or a compact bar. Built on a plain `<audio>` element with no player library.
+Audio players with artwork, transport, scrubber and volume: a curved track dial, a neumorphic deck, liquid glass, a vinyl mix card, plus a hero card and a compact bar. Built on a plain `<audio>` element, no player library.
 
-`AudioPlayer` is a separate component with the same visual language. It wraps a plain `<audio>` element and mirrors that element's events, so the UI stays correct when a media key or the OS changes playback.
+export const usageAudioArc = `import { AudioPlayerArc } from "@/components/custom/blocks/AudioPlayerArcBlock";
+
+export default function Player() {
+  return <AudioPlayerArc defaultIndex={1} />;
+}`;
+
+<ExampleShowcase headingLevel={2}
+  name="audio-player-arc"
+  columns={1}
+  minHeight={200}
+  installation={<Installation name="audio-player-arc" showSetupPath={false} usage="below" />}
+  examples={[
+    {
+      title: "Curved track dial",
+      ground: "stone",
+      description:
+        "A phone-sized player: tracks fan out around a dial over a blurred cover, with an arched seek line and a glass transport.",
+      propNotes: [
+        {
+          prop: "defaultIndex",
+          value: '{1}',
+          effect:
+            "starts the dial on the second track, so tracks show on both sides. Click a label to jump to that track.",
+        },
+        {
+          prop: "tracks",
+          value: '{…}',
+          effect:
+            "takes `{ title, artist, src, cover }[]`. The cover of the active track fills the background.",
+        },
+      ],
+      usage: usageAudioArc,
+      code: extractCode("src/components/custom/blocks/AudioPlayerArcBlock.tsx"),
+    },
+  ]}
+/>
+
+export const usageAudioDeck = `import { AudioPlayerDeck } from "@/components/custom/blocks/AudioPlayerDeckBlock";
+
+export default function Player() {
+  return <AudioPlayerDeck />;
+}`;
+
+<ExampleShowcase headingLevel={2}
+  name="audio-player-deck"
+  columns={1}
+  minHeight={200}
+  installation={<Installation name="audio-player-deck" showSetupPath={false} usage="below" />}
+  examples={[
+    {
+      title: "Neumorphic deck",
+      ground: "stone",
+      description:
+        "Two knobs, a live waveform and a raised seek plate. The waveform and the play button follow the real loudness of the track.",
+      propNotes: [
+        {
+          prop: "defaultVolume",
+          value: '{0.62}',
+          effect:
+            "sets where the volume knob starts, 0 to 1. Drag around the dial or use the arrow keys; Mute and Power sit beside it.",
+        },
+        {
+          prop: "defaultBass",
+          value: '{0.45}',
+          effect:
+            "sets the bass knob. 0.45 is flat; the rest moves a 200 Hz low shelf on a Web Audio graph.",
+        },
+      ],
+      usage: usageAudioDeck,
+      code: extractCode("src/components/custom/blocks/AudioPlayerDeckBlock.tsx"),
+    },
+  ]}
+/>
+
+export const usageAudioGlass = `import { AudioPlayerGlass } from "@/components/custom/blocks/AudioPlayerGlassBlock";
+
+export default function Player() {
+  return <AudioPlayerGlass />;
+}`;
+
+<ExampleShowcase headingLevel={2}
+  name="audio-player-glass"
+  columns={1}
+  minHeight={200}
+  installation={<Installation name="audio-player-glass" showSetupPath={false} usage="below" />}
+  examples={[
+    {
+      title: "Liquid glass card",
+      description:
+        "A refractive glass card over a dark scene, with a thumbnail, equaliser glyph, hairline seek and a ringed play button.",
+      propNotes: [
+        {
+          prop: "scene",
+          value: '{true}',
+          effect:
+            "draws the dark backdrop that breathes with the loudness. Turn it off to lay the card over your own backdrop.",
+        },
+        {
+          prop: "tracks",
+          value: '{…}',
+          effect:
+            "takes `{ title, artist, src, cover }[]`. Rewind and forward jump 10 seconds, or step to the next track near an end.",
+        },
+      ],
+      usage: usageAudioGlass,
+      code: extractCode("src/components/custom/blocks/AudioPlayerGlassBlock.tsx"),
+    },
+  ]}
+/>
+
+export const usageAudioVinyl = `import { AudioPlayerVinyl } from "@/components/custom/blocks/AudioPlayerVinylBlock";
+
+export default function Player() {
+  return <AudioPlayerVinyl />;
+}`;
+
+<ExampleShowcase headingLevel={2}
+  name="audio-player-vinyl"
+  columns={1}
+  minHeight={200}
+  installation={<Installation name="audio-player-vinyl" showSetupPath={false} usage="below" />}
+  examples={[
+    {
+      title: "Vinyl mix card",
+      ground: "stone",
+      description:
+        "A collectible mix card: a spinning cover disc, a curator pill, a handwritten title and three round controls.",
+      propNotes: [
+        {
+          prop: "curator",
+          value: '{…}',
+          effect:
+            "fills the pill over the corner: `{ name, handle, avatarUrl }`.",
+        },
+        {
+          prop: "mixLabel",
+          value: '"Mix Vol 02"',
+          effect:
+            "and `year` and `brand` set the small printed text around the controls.",
+        },
+      ],
+      usage: usageAudioVinyl,
+      code: extractCode("src/components/custom/blocks/AudioPlayerVinylBlock.tsx"),
+    },
+  ]}
+/>
 
 export const usageAudioHero = `import { AudioPlayer } from "@/components/custom/blocks/AudioPlayerBlock";
 
@@ -140,7 +285,7 @@ export default function PlyrAudioHero() {
 
 **How it is built.** The `<audio>` element is the source of truth. The component listens to its `play`, `pause`, `timeupdate`, `volumechange` and `ended` events, so media keys and the OS keep the UI correct. The accent comes from `--theme-color`, falling back to `--primary`. `PlyrPlayer` with `mediaType="audio"` is the alternative.
 
-**When to use it.** Use it for podcast episodes, music previews, voiceover tracks and sticky footer audio bars.
+**When to use it.** Use it for podcast episodes, music previews, voiceover tracks and sticky footer audio bars. The four designed players (`audio-player-arc`, `-deck`, `-glass`, `-vinyl`) are separate items for music pages where the player is the feature; they take a `tracks` playlist, and their waveform, cover or ring follows the real loudness through a Web Audio analyser. The analyser needs audio served with CORS headers; without them playback is unchanged and a synthesised level drives the effect.
 
 ## For AI agents
 
@@ -162,6 +307,7 @@ export default function PlyrAudioHero() {
 - It plays a single `<source>`, so there is no playlist. Change `audioUrl` to switch tracks and use `onEnded` to advance your own queue.
 - `onPlay` and `onPause` fire only from the player's own Play and Pause button. For media keys, only `onEnded` fires, so use native `<audio>` events if you need every change.
 - For a Plyr control bar across audio and video, install `video-player-plyr` and pass `mediaType="audio"` instead.
+- The designed players are the agent's choice only when the user asks for that look. Ask which one they want: `audio-player-arc` (curved track dial), `audio-player-deck` (neumorphic knobs), `audio-player-glass` (refractive glass), `audio-player-vinyl` (mix card). Each takes `tracks: { title, artist, src, cover? }[]`, exports `AudioPlayerDeck`, `AudioPlayerArc`, `AudioPlayerVinyl` or `AudioPlayerGlass` from its own `…Block` file, and scales to its container.
 
 </AgentBrief>
 
@@ -245,11 +391,70 @@ export default function PlyrAudioHero() {
 </div>
 
 
+### Designed players
+
+`AudioPlayerDeck`, `AudioPlayerArc`, `AudioPlayerVinyl` and `AudioPlayerGlass` share a base. Each also accepts the usual `div` props such as `className`.
+
+<div className="overflow-x-auto mb-8">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>tracks</code></td>
+        <td><code>{"{ title, artist, src, cover? }[]"}</code></td>
+        <td>Two or four sample tracks</td>
+        <td>The playlist. <code>cover</code> is used by arc, vinyl and glass. Serve <code>src</code> with CORS for real loudness.</td>
+      </tr>
+      <tr>
+        <td><code>onTrackChange</code></td>
+        <td><code>(index: number) =&gt; void</code></td>
+        <td><code>undefined</code></td>
+        <td>Runs when the active track changes.</td>
+      </tr>
+      <tr>
+        <td><code>defaultVolume</code> / <code>defaultBass</code> / <code>playlist</code></td>
+        <td><code>number</code> / <code>number</code> / <code>string</code></td>
+        <td><code>0.62</code> / <code>0.45</code> / <code>"Chill Vibes"</code></td>
+        <td>Deck only: start values of the two knobs and the playlist chip label.</td>
+      </tr>
+      <tr>
+        <td><code>defaultIndex</code> / <code>heading</code> / <code>onClose</code></td>
+        <td><code>number</code> / <code>string</code> / <code>() =&gt; void</code></td>
+        <td><code>0</code> / <code>"Music"</code> / <code>undefined</code></td>
+        <td>Arc only: starting track, title above the dial, and the corner chevron (hidden without <code>onClose</code>).</td>
+      </tr>
+      <tr>
+        <td><code>curator</code> / <code>tag</code> / <code>mixLabel</code> / <code>year</code> / <code>brand</code> / <code>onShare</code></td>
+        <td><code>object</code> / <code>string</code> / <code>() =&gt; void</code></td>
+        <td>Sample copy</td>
+        <td>Vinyl only: the pill, the label over the heart, the printed text and the share handler.</td>
+      </tr>
+      <tr>
+        <td><code>scene</code></td>
+        <td><code>boolean</code></td>
+        <td><code>true</code></td>
+        <td>Glass only: draw the dark scene behind the card.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
 ## Works with other components
 
 - <DocLink to="voice-note">Voice Note</DocLink> for hold-to-record audio capture, where `AudioPlayer` only plays files.
 - <DocLink to="video-player">Video Player</DocLink> for video heroes, and for the Plyr player that also has an audio layout.
 - <DocLink to="drawer">Drawer</DocLink> to tuck a player into a slide-in panel, for example the `"bar"` variant in a bottom drawer.
+
+## Why does the designed player's waveform not follow the music?
+
+The deck, arc, vinyl and glass players read loudness from a Web Audio `AnalyserNode`, which only works on audio served with CORS headers (`Access-Control-Allow-Origin`). When the file has none, the element reloads without `crossorigin`, plays normally, and the effects run on a synthesised level instead of the signal. Host the file yourself or on a CORS-enabled CDN for the real thing.
 
 ## Does AudioPlayer stay in sync with keyboard media keys?
 

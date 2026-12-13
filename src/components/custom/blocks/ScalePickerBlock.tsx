@@ -130,7 +130,7 @@ export function ScalePicker({
   const count = max - min + 1;
   return (
     <div
-      className={cn("w-full max-w-md rounded-[1.75rem] px-6 pb-5 pt-7 text-center", TRAY)}
+      className={cn("w-full max-w-md select-none rounded-[1.75rem] px-6 pb-5 pt-7 text-center", TRAY)}
       style={style}
     >
       <style>{ROLL_KEYFRAMES}</style>

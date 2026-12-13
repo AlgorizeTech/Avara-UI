@@ -4,85 +4,273 @@ export const metadata = docsPageMetadata("arc-process");
 
 import { ExampleShowcaseV2 as ExampleShowcase } from "@/components/site/ExampleShowcaseV2";
 import { extractCode } from "@/lib/code";
+import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 
 # Shadcn Arc Process
 
-A scroll-driven curved arc process section with dynamic SVG progress strokes, animated heading accent underline, rotating milestone nodes, and active step details.
+Three ways to show a process on a website: a scroll-driven `ArcProcess`, a vertical `ProcessTimeline` with a filling beam, and a tabbed `ProcessStepper` with a stage for screenshots. Each is its own install.
 
-As the user scrolls through the section, the arc stroke traces along the curve with your theme color, rotating the orbital nodes and revealing each project milestone at the apex.
-
-export const usageDefault = `"use client";
+export const usageArc = `"use client";
 
 import React from "react";
 import {
-  Compass,
-  Palette,
-  Cpu,
-  ShieldCheck,
-  Rocket,
-} from "lucide-react";
-import {
-  ArcProcess,
-  type ArcProcessStep,
-} from "@/components/custom/blocks/ArcProcessBlock";
+  CompassIcon,
+  CpuIcon,
+  PaletteIcon,
+  RocketIcon,
+  ShieldCheckIcon,
+} from "@/components/custom/ui/animated-icons";
+import { ArcProcess, type ArcProcessStep } from "@/components/custom/blocks/ArcProcessBlock";
 
-const PROCESS_STEPS: ArcProcessStep[] = [
+const STEPS: ArcProcessStep[] = [
   {
-    id: "step-1",
+    id: "discovery",
     stepNumber: "01",
     title: "Discovery & Strategic Roadmap",
     description:
-      "We map your technical roadmap, dissect core user journeys, and align architecture goals before writing a single line of code.",
-    icon: Compass,
+      "We map your roadmap, dissect core user journeys and align on architecture before a single line of code is written.",
+    icon: CompassIcon,
+    meta: "Week 1",
   },
   {
-    id: "step-2",
+    id: "prototype",
     stepNumber: "02",
     title: "Rapid Prototyping & Iteration",
     description:
-      "Interactive wireframes and tangible prototypes let you test assumptions early and refine user interactions with direct feedback.",
-    icon: Palette,
+      "Clickable prototypes let you test assumptions early and refine the experience with real feedback from real users.",
+    icon: PaletteIcon,
+    meta: "Weeks 2 to 3",
   },
   {
-    id: "step-3",
+    id: "build",
     stepNumber: "03",
     title: "Full-Stack Agile Engineering",
     description:
-      "Clean, type-safe implementation using modular components, robust state management, and enterprise-grade performance best practices.",
-    icon: Cpu,
+      "Type-safe, modular builds shipped in weekly increments, with a staging link you can open after every sprint.",
+    icon: CpuIcon,
+    meta: "Weeks 4 to 8",
   },
   {
-    id: "step-4",
+    id: "qa",
     stepNumber: "04",
     title: "Automated QA & Security Audit",
     description:
-      "Comprehensive end-to-end testing, accessibility compliance checks, and performance benchmarks to guarantee zero regression.",
-    icon: ShieldCheck,
+      "End-to-end tests, accessibility checks and performance budgets guard every release against regressions.",
+    icon: ShieldCheckIcon,
+    meta: "Week 9",
   },
   {
-    id: "step-5",
+    id: "launch",
     stepNumber: "05",
-    title: "Global Scale & Continuous Delivery",
+    title: "Launch & Continuous Delivery",
     description:
-      "Zero-downtime automated deployment pipelines with real-time telemetry, auto-scaling infrastructure, and continuous monitoring.",
-    icon: Rocket,
+      "Zero-downtime deploys with live telemetry, alerting and a 30-day support window after go-live.",
+    icon: RocketIcon,
+    meta: "Week 10",
   },
 ];
 
-export default function ArcProcessDemo() {
+export default function ArcProcessExample() {
   return (
-    <div className="w-full h-auto min-h-[480px] sm:min-h-[600px] lg:min-h-[720px] relative overflow-hidden flex flex-col items-center justify-start bg-white dark:bg-zinc-950 rounded-2xl border border-border/60 p-0 m-0">
-      <ArcProcess
-        variant="arc-dock"
-        highlightShape="ribbon"
-        badgeText="ENGINEERING LIFECYCLE"
-        title="A streamlined workflow built for"
-        highlightWord="workflow"
-        subtitle="teams shipping high-standard products"
-        steps={PROCESS_STEPS}
-        className="w-full"
-      />
-    </div>
+    <ArcProcess
+      badgeText="How we work"
+      title="From first call to launch day in ten weeks"
+      highlightWord="ten weeks"
+      subtitle="A fixed, transparent process: you always know what ships next."
+      steps={STEPS}
+    />
+  );
+}`;
+
+export const usageTimeline = `"use client";
+
+import React from "react";
+import {
+  CodeIcon,
+  PaletteIcon,
+  RocketIcon,
+  ShieldCheckIcon,
+  UsersIcon,
+} from "@/components/custom/ui/animated-icons";
+import {
+  ProcessTimeline,
+  type ProcessTimelineStep,
+} from "@/components/custom/blocks/ProcessTimelineBlock";
+
+const STEPS: ProcessTimelineStep[] = [
+  {
+    id: "kickoff",
+    stepNumber: "01",
+    title: "Kickoff workshop",
+    description: "A 90-minute call to agree goals, audience and what success looks like in numbers.",
+    icon: UsersIcon,
+    meta: "Day 1",
+    points: ["Shared project brief", "Fixed scope and budget", "A named point of contact"],
+  },
+  {
+    id: "design",
+    stepNumber: "02",
+    title: "Design sprint",
+    description: "Wireframes first, then a clickable prototype in your brand, reviewed with you twice.",
+    icon: PaletteIcon,
+    meta: "Week 1 to 2",
+    points: ["Clickable Figma prototype", "Design tokens and components"],
+  },
+  {
+    id: "build",
+    stepNumber: "03",
+    title: "Build in the open",
+    description: "Weekly releases to a private staging URL. Comment on any page and we fix it in the next cycle.",
+    icon: CodeIcon,
+    meta: "Week 3 to 6",
+    points: ["Weekly staging releases", "Next.js, TypeScript and Tailwind", "CMS your team can edit"],
+  },
+  {
+    id: "qa",
+    stepNumber: "04",
+    title: "Quality and security pass",
+    description: "Accessibility, performance and security checks run on every page before anything goes live.",
+    icon: ShieldCheckIcon,
+    meta: "Week 7",
+    points: ["Lighthouse 95+ on every page", "WCAG 2.2 AA review"],
+  },
+  {
+    id: "launch",
+    stepNumber: "05",
+    title: "Launch and support",
+    description: "We handle DNS, redirects and monitoring, then stay on call for 30 days after go-live.",
+    icon: RocketIcon,
+    meta: "Week 8",
+    points: ["Zero-downtime cutover", "30 days of included support"],
+  },
+];
+
+export default function ProcessTimelineExample() {
+  return (
+    <ProcessTimeline
+      badgeText="Our process"
+      title="From signed brief to live site in eight weeks"
+      highlightWord="eight weeks"
+      subtitle="Five clear stages. You see progress every week and approve each one before we move on."
+      steps={STEPS}
+    />
+  );
+}`;
+
+export const usageStepper = `"use client";
+
+import React from "react";
+import {
+  LayersIcon,
+  LockIcon,
+  RocketIcon,
+  TerminalIcon,
+} from "@/components/custom/ui/animated-icons";
+import {
+  ProcessStepper,
+  type ProcessStepperStep,
+} from "@/components/custom/blocks/ProcessStepperBlock";
+
+const MOCK = "w-full max-w-xs rounded-2xl bg-card p-4 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]";
+
+const STEPS: ProcessStepperStep[] = [
+  {
+    id: "project",
+    stepNumber: "01",
+    title: "Create a project",
+    description: "Name it, pick a region and choose test or live mode. Everything else has a sensible default.",
+    icon: LayersIcon,
+    meta: "30 seconds",
+    points: ["Test mode is free and unlimited", "Invite teammates by email"],
+    visual: (
+      <div className={MOCK}>
+        <p className="text-[11px] font-medium text-muted-foreground">Project name</p>
+        <div className="mt-1.5 rounded-xl bg-[#F7F7F6] px-3 py-2 text-sm text-foreground dark:bg-background/50">acme-checkout</div>
+        <p className="mt-3 text-[11px] font-medium text-muted-foreground">Region</p>
+        <div className="mt-1.5 flex gap-1.5">
+          {["eu-west", "us-east", "ap-south"].map((region, i) => (
+            <span
+              key={region}
+              className={\`rounded-full px-2.5 py-1 text-[11px] \${i === 0 ? "bg-foreground text-background" : "bg-[#F7F7F6] text-muted-foreground dark:bg-background/50"}\`}
+            >
+              {region}
+            </span>
+          ))}
+        </div>
+      </div>
+    ),
+  },
+  {
+    id: "keys",
+    stepNumber: "02",
+    title: "Copy your API keys",
+    description: "A publishable key for the browser and a secret key for your server. Rotate either one any time.",
+    icon: LockIcon,
+    meta: "1 minute",
+    points: ["Keys are scoped per environment", "Secret keys are shown once"],
+    visual: (
+      <div className={\`\${MOCK} space-y-3 font-mono text-[11px]\`}>
+        <div>
+          <p className="font-sans text-[11px] text-muted-foreground">Publishable key</p>
+          <p className="mt-1 truncate rounded-lg bg-[#F7F7F6] px-2.5 py-1.5 text-foreground dark:bg-background/50">pk_test_51Nq8aXz0L3mV</p>
+        </div>
+        <div>
+          <p className="font-sans text-[11px] text-muted-foreground">Secret key</p>
+          <p className="mt-1 truncate rounded-lg bg-[#F7F7F6] px-2.5 py-1.5 text-foreground dark:bg-background/50">sk_test_••••••••••••••••</p>
+        </div>
+      </div>
+    ),
+  },
+  {
+    id: "request",
+    stepNumber: "03",
+    title: "Send your first request",
+    description: "One call creates a payment. Use the SDK for your language or plain HTTP, the response is the same.",
+    icon: TerminalIcon,
+    meta: "5 minutes",
+    points: ["SDKs for Node, Python and Go", "Idempotency keys built in"],
+    visual: (
+      <div className="w-full max-w-sm overflow-hidden rounded-2xl bg-zinc-900 p-4 font-mono text-[11px] leading-relaxed text-zinc-300 shadow-[0_18px_40px_-24px_rgb(0_0_0/0.4)] sm:text-xs">
+        <p><span className="text-emerald-400">$</span> curl https://api.acme.dev/v1/payments \\</p>
+        <p className="pl-4">-u sk_test_••••: \\</p>
+        <p className="pl-4">-d amount=4900 -d currency=usd</p>
+        <p className="mt-2 text-zinc-500">{"{ \\"id\\": \\"pay_1Nq8\\", \\"status\\": \\"succeeded\\" }"}</p>
+      </div>
+    ),
+  },
+  {
+    id: "live",
+    stepNumber: "04",
+    title: "Go live",
+    description: "Swap in your live keys. Webhooks, receipts and payouts switch on together, with nothing to redeploy.",
+    icon: RocketIcon,
+    meta: "Same day",
+    points: ["Payouts to your bank in 2 days", "Live dashboard and alerts"],
+    visual: (
+      <div className={\`\${MOCK} space-y-2.5\`}>
+        {["Webhooks verified", "Receipts enabled", "Payouts connected"].map((label) => (
+          <div key={label} className="flex items-center justify-between text-sm text-foreground">
+            {label}
+            <span className="size-2 rounded-full bg-emerald-500" />
+          </div>
+        ))}
+        <p className="rounded-full bg-emerald-500/10 py-1.5 text-center text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
+          Live in production
+        </p>
+      </div>
+    ),
+  },
+];
+
+export default function ProcessStepperExample() {
+  return (
+    <ProcessStepper
+      badgeText="How it works"
+      title="Take your first payment in under ten minutes"
+      highlightWord="ten minutes"
+      subtitle="Four steps from sign-up to production. No sales call, no contract."
+      steps={STEPS}
+    />
   );
 }`;
 
@@ -91,40 +279,116 @@ export default function ArcProcessDemo() {
   colorControl
   colorProp="themeColor"
   columns={1}
-  minHeight={420}
+  minHeight={520}
   installation={<Installation name="arc-process" usage="below" />}
   examples={[
     {
-      title: "Arc Process Section",
-      subheading:
-        "Scroll-driven dome arc process with live colored progress border, animated header underline, orbital badge nodes, and milestone card details.",
+      title: "Arc Process: milestones on a rotating arc",
+      subheading: "Scroll, drag, press the arrow keys or tap a dot. The stroke traces to the open step and its card hangs from the apex.",
       propNotes: [
         {
-          prop: "variant",
-          value: '"arc-dock"',
-          effect: "interactive rotating semicircle dome with orbital milestone nodes.",
-        },
-        {
-          prop: "highlightShape",
-          value: '"ribbon"',
-          effect: 'drawing style under the highlighted word: "ribbon" (Ribbon Drift dual gradient line), "wave", "double", or "curve".',
-        },
-        {
-          prop: "highlightWord",
-          value: '"workflow"',
-          effect: "word inside the heading wrapped with an animated SVG curved underline stroke.",
+          prop: "autoPlay",
+          value: "true",
+          effect: "advances one step at a time while the section is on screen. It pauses on hover and focus.",
         },
       ],
-      props: { variant: "arc-dock", highlightShape: "ribbon" },
-      usage: usageDefault,
+      props: { highlightShape: "ribbon" },
+      usage: usageArc,
       code: extractCode("src/components/custom/blocks/ArcProcessBlock.tsx"),
     },
   ]}
 />
 
+<ExampleShowcase headingLevel={2}
+  name="process-timeline"
+  colorControl
+  colorProp="themeColor"
+  columns={1}
+  minHeight={520}
+  installation={<Installation name="process-timeline" usage="below" />}
+  examples={[
+    {
+      title: "Process Timeline: a beam that follows the scroll",
+      subheading: "Each stage lights up when the beam reaches it, with its checklist and timing. Cards alternate around the rail from the md breakpoint.",
+      propNotes: [
+        {
+          prop: "points",
+          effect: "on a step lists its deliverables with a check mark each.",
+        },
+      ],
+      props: { highlightShape: "ribbon" },
+      usage: usageTimeline,
+      code: extractCode("src/components/custom/blocks/ProcessTimelineBlock.tsx"),
+    },
+  ]}
+/>
+
+<ExampleShowcase headingLevel={2}
+  name="process-stepper"
+  colorControl
+  colorProp="themeColor"
+  columns={1}
+  minHeight={520}
+  installation={<Installation name="process-stepper" usage="below" />}
+  examples={[
+    {
+      title: "Process Stepper: progress bars and a stage",
+      subheading: "A bar per step fills while it plays, then the next step opens, and its text, checks and picture arrive one after another. Put a screenshot or a small mock in each step's visual.",
+      propNotes: [
+        {
+          prop: "visual",
+          effect: "on a step fills the stage beside the text; without it the step icon is shown.",
+        },
+        {
+          prop: "autoPlayInterval",
+          value: "6000",
+          effect: "sets how long each step stays open, in milliseconds.",
+        },
+      ],
+      props: { highlightShape: "ribbon" },
+      usage: usageStepper,
+      code: extractCode("src/components/custom/blocks/ProcessStepperBlock.tsx"),
+    },
+  ]}
+/>
+
+## About Shadcn Arc Process
+
+**What it is.** Three process sections, each a separate component with its own layout. `ArcProcess` places `steps` on a rotating ring and hangs the open step's card from the apex. `ProcessTimeline` is a vertical list with a beam that fills as you scroll, and each step lights up when the beam reaches it. `ProcessStepper` is a row of progress bars above one panel with the copy, a checklist and a stage for a picture (`visual`); each step's content blurs in piece by piece. All three take the same step shape: `id`, `stepNumber`, `title`, `description`, `icon`, plus optional `meta` and `points`.
+
+**How it is built.** Plain React and CSS with theme tokens, the Tray surface and the animated icon set, and no animation library. The accent comes from `themeColor` and falls back to your theme's primary. Under `prefers-reduced-motion` the arc stops easing, the timeline shows its end state and the stepper stops its timer and shows each step finished. The three share the heading and surfaces from `ui-process-kit`, which installs with each of them.
+
+**When to use it.** Use `ArcProcess` for a bold, scroll-led "how we work" band on a landing page, `ProcessTimeline` for a roadmap or onboarding story with more text per step, and `ProcessStepper` for a product "how it works" with pictures. For a multi-step form, use <DocLink to="wizard">Wizard</DocLink>.
+
+## For AI agents
+
+<AgentBrief name="arc-process">
+
+**When to use**
+
+- A scroll-led, visual "our process" section with five or fewer milestones (`arc-process`)
+- A roadmap or onboarding story with a deliverables checklist per stage (`process-timeline`)
+- A product "how it works" with a screenshot or mock per step (`process-stepper`)
+
+**When not to use**
+
+- A form with steps and validation: use <DocLink to="wizard">Wizard</DocLink>
+- A dated changelog or event history: use <DocLink to="animated-timeline">Animated Timeline</DocLink>
+
+**Agent notes**
+
+- Ask the user which look they want, then install only that item: `arc-process`, `process-timeline` or `process-stepper`. Each also installs `ui-process-kit` and `ui-animated-icons`.
+- Import `ArcProcess` from `@/components/custom/blocks/ArcProcessBlock`, `ProcessTimeline` from `.../ProcessTimelineBlock`, `ProcessStepper` from `.../ProcessStepperBlock`. `steps` is required for the last two.
+- Step icons must be animated icons from `@/components/custom/ui/animated-icons` (a Lucide icon also works). Keep titles under about 40 characters so they fit on a phone.
+- `ArcProcess` is edge to edge and keeps only the upper half of its ring visible; give it the full width of the page. The other two centre themselves in a `max-w-3xl` or `max-w-5xl` column.
+
+</AgentBrief>
+
 ## Props Reference
 
-<div className="overflow-x-auto">
+### ArcProcess
+
+<div className="overflow-x-auto mb-8">
   <table>
     <thead>
       <tr>
@@ -136,149 +400,301 @@ export default function ArcProcessDemo() {
     </thead>
     <tbody>
       <tr>
-        <td>
-          <code>variant</code>
-        </td>
-        <td>
-          <code>"arc-dock" | "default" | "semicircle"</code>
-        </td>
-        <td>
-          <code>"arc-dock"</code>
-        </td>
-        <td>
-          Visual design variant for the process section. Defaults to "arc-dock" for the interactive rotating semicircular dome.
-        </td>
+        <td><code>badgeText</code></td>
+        <td><code>string</code></td>
+        <td>None</td>
+        <td>Small pill above the heading.</td>
       </tr>
       <tr>
-        <td>
-          <code>badgeText</code>
-        </td>
-        <td>
-          <code>string</code>
-        </td>
-        <td>
-          <code>"ENGINEERING LIFECYCLE"</code>
-        </td>
-        <td>
-          Optional badge pill label displayed above the main heading.
-        </td>
+        <td><code>title</code></td>
+        <td><code>string</code></td>
+        <td>None</td>
+        <td>The heading.</td>
       </tr>
       <tr>
-        <td>
-          <code>title</code>
-        </td>
-        <td>
-          <code>string</code>
-        </td>
-        <td>
-          <code>"A streamlined workflow built for"</code>
-        </td>
-        <td>
-          Primary heading text at the top of the section.
-        </td>
+        <td><code>highlightWord</code></td>
+        <td><code>string</code></td>
+        <td>None</td>
+        <td>A word inside <code>title</code> that gets the animated underline.</td>
       </tr>
       <tr>
-        <td>
-          <code>highlightWord</code>
-        </td>
-        <td>
-          <code>string</code>
-        </td>
-        <td>
-          <code>"workflow"</code>
-        </td>
-        <td>
-          Specific word in the title styled with an animated hand-drawn SVG curve underline in the theme accent color.
-        </td>
+        <td><code>highlightShape</code></td>
+        <td><code>"ribbon" | "wave" | "double" | "curve"</code></td>
+        <td><code>"ribbon"</code></td>
+        <td>Shape of the underline.</td>
       </tr>
       <tr>
-        <td>
-          <code>highlightShape</code>
-        </td>
-        <td>
-          <code>"wave" | "double" | "curve"</code>
-        </td>
-        <td>
-          <code>"wave"</code>
-        </td>
-        <td>
-          Visual drawing shape rendered beneath the highlighted word: energetic hand-drawn marker wave ("wave"), dual sketch stroke ("double"), or clean swoop curve ("curve").
-        </td>
+        <td><code>subtitle</code></td>
+        <td><code>string</code></td>
+        <td>None</td>
+        <td>Muted line under the heading.</td>
       </tr>
       <tr>
-        <td>
-          <code>subtitle</code>
-        </td>
-        <td>
-          <code>string</code>
-        </td>
-        <td>
-          <code>"teams shipping high-standard products"</code>
-        </td>
-        <td>
-          Secondary muted heading text below the primary title.
-        </td>
+        <td><code>themeColor</code></td>
+        <td><code>string</code></td>
+        <td><code>theme primary</code></td>
+        <td>Accent for strokes, nodes and checks. Accepts any CSS colour or a swatch name such as <code>indigo</code>.</td>
       </tr>
       <tr>
-        <td>
-          <code>steps</code>
-        </td>
-        <td>
-          <code>ArcProcessStep[]</code>
-        </td>
-        <td>
-          <code>DEFAULT_ARC_STEPS</code>
-        </td>
-        <td>
-          Array of step milestone objects containing id, stepNumber, title, description, and Lucide icon.
-        </td>
+        <td><code>steps</code></td>
+        <td><code>ArcProcessStep[]</code></td>
+        <td><code>DEFAULT_ARC_STEPS</code></td>
+        <td>Milestones around the ring.</td>
       </tr>
       <tr>
-        <td>
-          <code>themeColor</code>
-        </td>
-        <td>
-          <code>string</code>
-        </td>
-        <td>
-          <code>"var(--theme-color, var(--primary))"</code>
-        </td>
-        <td>
-          Accent color applied to the active arc stroke, apex indicator dot, active badge, and step numbers. Automatically inherits your project theme or custom color swatch.
-        </td>
+        <td><code>showControls</code></td>
+        <td><code>boolean</code></td>
+        <td><code>true</code></td>
+        <td>Show the previous and next buttons and the step dots under the ring. Set <code>false</code> to hide them.</td>
       </tr>
       <tr>
-        <td>
-          <code>autoPlay</code>
-        </td>
-        <td>
-          <code>boolean</code>
-        </td>
-        <td>
-          <code>false</code>
-        </td>
-        <td>
-          Whether to automatically cycle between steps when not scrolling.
-        </td>
+        <td><code>autoPlay</code></td>
+        <td><code>boolean</code></td>
+        <td><code>false</code></td>
+        <td>Advance on a timer while on screen.</td>
       </tr>
       <tr>
-        <td>
-          <code>autoPlayInterval</code>
-        </td>
-        <td>
-          <code>number</code>
-        </td>
-        <td>
-          <code>5000</code>
-        </td>
-        <td>
-          Interval in milliseconds between automatic step transitions.
-        </td>
+        <td><code>autoPlayInterval</code></td>
+        <td><code>number</code></td>
+        <td><code>5000</code></td>
+        <td>Milliseconds per step.</td>
       </tr>
     </tbody>
   </table>
 </div>
 
-import { DocsJsonLd } from "@/components/seo/DocsJsonLd";
+### ProcessTimeline
+
+<div className="overflow-x-auto mb-8">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>badgeText</code></td>
+        <td><code>string</code></td>
+        <td>None</td>
+        <td>Small pill above the heading.</td>
+      </tr>
+      <tr>
+        <td><code>title</code></td>
+        <td><code>string</code></td>
+        <td>None</td>
+        <td>The heading.</td>
+      </tr>
+      <tr>
+        <td><code>highlightWord</code></td>
+        <td><code>string</code></td>
+        <td>None</td>
+        <td>A word inside <code>title</code> that gets the animated underline.</td>
+      </tr>
+      <tr>
+        <td><code>highlightShape</code></td>
+        <td><code>"ribbon" | "wave" | "double" | "curve"</code></td>
+        <td><code>"ribbon"</code></td>
+        <td>Shape of the underline.</td>
+      </tr>
+      <tr>
+        <td><code>subtitle</code></td>
+        <td><code>string</code></td>
+        <td>None</td>
+        <td>Muted line under the heading.</td>
+      </tr>
+      <tr>
+        <td><code>themeColor</code></td>
+        <td><code>string</code></td>
+        <td><code>theme primary</code></td>
+        <td>Accent for strokes, nodes and checks. Accepts any CSS colour or a swatch name such as <code>indigo</code>.</td>
+      </tr>
+      <tr>
+        <td><code>steps</code></td>
+        <td><code>ProcessTimelineStep[]</code></td>
+        <td>None</td>
+        <td>Required. Steps from top to bottom.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+### ProcessStepper
+
+<div className="overflow-x-auto mb-8">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>badgeText</code></td>
+        <td><code>string</code></td>
+        <td>None</td>
+        <td>Small pill above the heading.</td>
+      </tr>
+      <tr>
+        <td><code>title</code></td>
+        <td><code>string</code></td>
+        <td>None</td>
+        <td>The heading.</td>
+      </tr>
+      <tr>
+        <td><code>highlightWord</code></td>
+        <td><code>string</code></td>
+        <td>None</td>
+        <td>A word inside <code>title</code> that gets the animated underline.</td>
+      </tr>
+      <tr>
+        <td><code>highlightShape</code></td>
+        <td><code>"ribbon" | "wave" | "double" | "curve"</code></td>
+        <td><code>"ribbon"</code></td>
+        <td>Shape of the underline.</td>
+      </tr>
+      <tr>
+        <td><code>subtitle</code></td>
+        <td><code>string</code></td>
+        <td>None</td>
+        <td>Muted line under the heading.</td>
+      </tr>
+      <tr>
+        <td><code>themeColor</code></td>
+        <td><code>string</code></td>
+        <td><code>theme primary</code></td>
+        <td>Accent for strokes, nodes and checks. Accepts any CSS colour or a swatch name such as <code>indigo</code>.</td>
+      </tr>
+      <tr>
+        <td><code>steps</code></td>
+        <td><code>ProcessStepperStep[]</code></td>
+        <td>None</td>
+        <td>Required.</td>
+      </tr>
+      <tr>
+        <td><code>defaultStep</code></td>
+        <td><code>number</code></td>
+        <td><code>0</code></td>
+        <td>Index of the step shown first.</td>
+      </tr>
+      <tr>
+        <td><code>showNext</code></td>
+        <td><code>boolean</code></td>
+        <td><code>true</code></td>
+        <td>Show the Next step button under the checklist.</td>
+      </tr>
+      <tr>
+        <td><code>autoPlay</code></td>
+        <td><code>boolean</code></td>
+        <td><code>true</code></td>
+        <td>Open the next step when the bar is full.</td>
+      </tr>
+      <tr>
+        <td><code>autoPlayInterval</code></td>
+        <td><code>number</code></td>
+        <td><code>6000</code></td>
+        <td>Milliseconds each step stays open.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+### Step
+
+<div className="overflow-x-auto mb-8">
+  <table>
+    <thead>
+      <tr>
+        <th>Prop</th>
+        <th>Type</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>id</code></td>
+        <td><code>string</code></td>
+        <td>None</td>
+        <td>Stable key.</td>
+      </tr>
+      <tr>
+        <td><code>stepNumber</code></td>
+        <td><code>string</code></td>
+        <td>None</td>
+        <td>Label such as <code>"01"</code>.</td>
+      </tr>
+      <tr>
+        <td><code>title</code></td>
+        <td><code>string</code></td>
+        <td>None</td>
+        <td>Step heading.</td>
+      </tr>
+      <tr>
+        <td><code>description</code></td>
+        <td><code>string</code></td>
+        <td>None</td>
+        <td>One or two sentences.</td>
+      </tr>
+      <tr>
+        <td><code>icon</code></td>
+        <td><code>ProcessIcon</code></td>
+        <td>None</td>
+        <td>An animated icon from <code>ui-animated-icons</code> or any Lucide icon.</td>
+      </tr>
+      <tr>
+        <td><code>meta</code></td>
+        <td><code>string</code></td>
+        <td>None</td>
+        <td>Timing or owner chip, such as <code>"Week 1"</code>.</td>
+      </tr>
+      <tr>
+        <td><code>points</code></td>
+        <td><code>string[]</code></td>
+        <td>None</td>
+        <td>Checklist (Process Timeline and Process Stepper).</td>
+      </tr>
+      <tr>
+        <td><code>visual</code></td>
+        <td><code>ReactNode</code></td>
+        <td>None</td>
+        <td>Picture for the stage beside the text (Process Stepper). Without it the step icon is shown.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+## Works with other components
+
+- Put a <DocLink to="accordion">Accordion</DocLink> FAQ under any of these three to answer the questions the process raises.
+- Pair `ProcessStepper` with <DocLink to="pricing">Pricing</DocLink> so "how it works" leads straight into the plans.
+- For a step-by-step form rather than a marketing section, use <DocLink to="wizard">Wizard</DocLink>.
+
+## Which process section do I install?
+
+Install `arc-process` for a bold scroll-led band, `process-timeline` for a vertical story with checklists, and `process-stepper` when each step has a picture. Each is its own registry item and adds `ui-process-kit`.
+
+## How do I move the arc without a mouse?
+
+Focus the ring and press the arrow keys, Home or End, or use the previous and next buttons and the dots under it. The current step is announced to screen readers through a polite live region.
+
+## Does the Process Timeline need scrolling to work?
+
+It follows the page scroll. When the whole list is on screen at once, such as a short list or a preview frame, the steps light up one after another instead.
+
+## How do I stop the Process Stepper from auto-playing?
+
+Pass `autoPlay={false}`. It also stops by itself under `prefers-reduced-motion`, and pauses on hover, on focus and while the section is off screen.
+
+## Can I use my own icons and pictures?
+
+Yes. `icon` takes any component that accepts `className`, so Lucide icons work, and `visual` on a Process Stepper step takes any React node, such as an image or a small mock.
 
 <DocsJsonLd slug="arc-process" />
+<FaqJsonLd slug="arc-process" />

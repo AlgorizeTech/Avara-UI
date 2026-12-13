@@ -315,6 +315,8 @@
         "gsap"
       ],
       "registryDependencies": [
+        "https://avaraui.com/r/conversation-timeline.json",
+        "https://avaraui.com/r/dialog.json",
         "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
@@ -629,16 +631,16 @@
       "type": "registry:component",
       "title": "Arc Process",
       "author": "AlgorizeTech",
-      "description": "A scroll-driven curved arc process website section with dynamic progress strokes, orbital step nodes, and active milestone details.",
+      "description": "A scroll-driven process section: milestones sit on a rotating arc, the progress stroke traces to the open step, and a card with its timing and summary hangs from the apex. Drag, scroll, use the arrow keys or the step dots.",
       "categories": [
         "marketing",
         "layout",
         "scroll"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-process-kit.json",
         "utils"
       ],
       "files": [
@@ -648,14 +650,14 @@
           "target": "components/custom/blocks/ArcProcessBlock.tsx"
         }
       ],
-      "docs": "Named exports: ArcProcess, DEFAULT_ARC_STEPS, ArcProcessStep, ArcProcessProps. Features SVG dome arc progress strokes, scroll synchronization, step node transitions, and theme color customization."
+      "docs": "Named exports: ArcProcess, DEFAULT_ARC_STEPS, ARC_COLOR_PRESETS and the ArcProcessStep, ArcProcessProps types. Props: steps ({ id, stepNumber, title, description, icon, meta? }), badgeText, title, highlightWord, highlightShape, subtitle, themeColor, autoPlay, autoPlayInterval. Page scroll, wheel, drag, arrow keys and the dots all move the ring; auto-play pauses on hover and when off screen. Installs ui-process-kit and ui-animated-icons. No animation library."
     },
     {
       "name": "audio-player",
       "type": "registry:component",
       "title": "Audio Player",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 3 audio player variants: https://avaraui.com/view/audio-player. This item holds 2 of them as looks of one component (hero, bar). Skip the question if the user already named one. An audio player with artwork, transport, scrubber and volume, in a hero card or a compact bar.",
+      "description": "Ask the user to pick one of 7 audio player variants: https://avaraui.com/view/audio-player. This item holds 2 of them as looks of one component (hero, bar). Skip the question if the user already named one. An audio player with artwork, transport, scrubber and volume, in a hero card or a compact bar.",
       "categories": [
         "marketing",
         "media"
@@ -673,6 +675,122 @@
         }
       ],
       "docs": "Named export: AudioPlayer. `audioUrl` and `artworkUrl` drive it; `variant` is hero | bar. Built on a plain <audio> element with no player library, so it adds no npm weight beyond the icons. Playback state mirrors the element's own events, which keeps it correct when a media key changes it. `skipSeconds` sizes the jump buttons (0 hides them) and the accent follows `--theme-color`."
+    },
+    {
+      "name": "audio-player-arc",
+      "type": "registry:component",
+      "title": "Audio Player Arc",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 7 audio player variants: https://avaraui.com/view/audio-player. This is the Curved track dial. Skip the question if the user already named one. A phone-sized player where tracks fan out around a dial over a blurred cover, with an arched seek line and a glass transport blob. The cover and play ring swell with the loudness.",
+      "categories": [
+        "media"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-audio-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/AudioPlayerArcBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/AudioPlayerArcBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named export: AudioPlayerArc. `tracks` is { title, artist, src, cover }[]; the dial turns to the active track and a click on a label selects it. `defaultIndex` picks the starting track and `onClose` shows the corner chevron. Drag or use arrow keys on the arc to seek. Loudness comes from a Web Audio analyser, so serve the audio with CORS headers; without them a synthesised level drives the effect. Drawn at 257 px wide and scaled up to 1.4x or down to fit. Pulls in ui-audio-kit and ui-animated-icons."
+    },
+    {
+      "name": "audio-player-deck",
+      "type": "registry:component",
+      "title": "Audio Player Deck",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 7 audio player variants: https://avaraui.com/view/audio-player. This is the Neumorphic deck. Skip the question if the user already named one. A neumorphic audio deck with a volume knob, a bass knob, a live waveform and a raised seek plate. The waveform and the play button follow the real loudness.",
+      "categories": [
+        "media"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-audio-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/AudioPlayerDeckBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/AudioPlayerDeckBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named export: AudioPlayerDeck. `tracks` is { title, artist, src }[] and the playlist chip opens a list of them; `defaultVolume` and `defaultBass` are 0 to 1. The knobs are sliders: drag around the dial or use the arrow keys. Bass is a 200 Hz low shelf on a Web Audio graph and volume is the audio element's own. The waveform reads a Web Audio analyser, so serve the files with CORS headers; without them it keeps playing and animates a synthesised level. Power, Mute, EQ (bypasses the bass shelf), like, shuffle and repeat are all wired. The card is drawn at 860 px wide and scales down to fit. Pulls in ui-audio-kit and ui-animated-icons."
+    },
+    {
+      "name": "audio-player-glass",
+      "type": "registry:component",
+      "title": "Audio Player Glass",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 7 audio player variants: https://avaraui.com/view/audio-player. This is the Liquid glass card. Skip the question if the user already named one. A refractive glass card over a dark scene: thumbnail, title, equaliser glyph, hairline seek and a ringed play button. The scene and equaliser breathe with the loudness.",
+      "categories": [
+        "media"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-audio-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/AudioPlayerGlassBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/AudioPlayerGlassBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named export: AudioPlayerGlass. `tracks` is { title, artist, src, cover }[]; rewind and forward jump 10 seconds and step to the neighbouring track near the ends. `scene` (default true) draws the dark backdrop; turn it off to lay the card over your own. The lens uses an SVG displacement filter inside `backdrop-filter`, which only Chromium supports; other browsers get a plain blur. Serve the audio with CORS for real loudness. Pulls in ui-audio-kit and ui-animated-icons."
+    },
+    {
+      "name": "audio-player-vinyl",
+      "type": "registry:component",
+      "title": "Audio Player Vinyl",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 7 audio player variants: https://avaraui.com/view/audio-player. This is the Vinyl mix card. Skip the question if the user already named one. A collectible mix card: a grey frame, a spinning cover disc with a hole, a curator pill, a handwritten title and three round controls. The disc swells with the loudness.",
+      "categories": [
+        "media"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-audio-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/AudioPlayerVinylBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/AudioPlayerVinylBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named export: AudioPlayerVinyl. `tracks` is { title, artist, src, cover }[]; the first word of the title is set small and the rest large in a script face. `curator` is { name, handle, avatarUrl }, `tag`, `mixLabel`, `year` and `brand` set the printed text, and `onShare` runs from the share button. The script face is a system font stack (Segoe Script, Snell Roundhand, Bradley Hand, cursive), so it differs by platform. Serve the audio with CORS for real loudness. Pulls in ui-audio-kit and ui-animated-icons."
     },
     {
       "name": "avatar-stack",
@@ -774,19 +892,18 @@
       "type": "registry:component",
       "title": "Book Appointment",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 2 book appointment variants: https://avaraui.com/view/book-appointment. This item holds 2 of them as looks of one component (glass, solid). Skip the question if the user already named one. A practitioner's page that ends in an appointment: portrait and contact, scores as stars, two small charts, and a booking panel — glass or solid. Use it for clinics, salons, consultations.",
+      "description": "Ask the user to pick one of 2 book appointment variants: https://avaraui.com/view/book-appointment. This item holds 2 of them as looks of one component (glass, solid). Skip the question if the user already named one. A practitioner's page that ends in an appointment: a portrait beside a day and time booker, then a services price list, glass or solid. Use it for clinics, salons, consultations.",
       "categories": [
         "forms",
         "marketing"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
         "https://avaraui.com/r/booking-card.json",
-        "https://avaraui.com/r/chart.json",
         "https://avaraui.com/r/glass-panel.json",
-        "https://avaraui.com/r/star-rating.json"
+        "https://avaraui.com/r/star-rating.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
       ],
       "files": [
         {
@@ -795,7 +912,7 @@
           "target": "components/custom/blocks/BookAppointmentBlock.tsx"
         }
       ],
-      "docs": "Named export: BookAppointment. Composed from the booking-card, glass-panel, star-rating and chart items, which install alongside it. Pass `practitioner`, `slotGroups` and `onBook`; `scores`, `visitReasons` and `activities` fill the stars, donut and bar; `variant` switches glass to solid."
+      "docs": "Named export: BookAppointment. Composed from the booking-card, glass-panel and star-rating items, which install alongside it. Pass `practitioner`, `slotGroups` and `onBook`; `services` adds a price list; `variant` switches glass to solid."
     },
     {
       "name": "book-flip",
@@ -1027,6 +1144,7 @@
         "react-day-picker"
       ],
       "registryDependencies": [
+        "https://avaraui.com/r/dialog.json",
         "https://avaraui.com/r/select.json",
         "https://avaraui.com/r/ui-animated-icons.json",
         "https://avaraui.com/r/ui-button.json",
@@ -1325,6 +1443,7 @@
       "dependencies": [],
       "registryDependencies": [
         "https://avaraui.com/r/date-picker.json",
+        "https://avaraui.com/r/dialog.json",
         "https://avaraui.com/r/ui-animated-icons.json",
         "utils"
       ],
@@ -2043,6 +2162,37 @@
         }
       ],
       "docs": "Named export: DataGrid (generic over the row shape). `columns` take { field, header, width?, type?, options?, currency?, readOnly?, sortable? }; `type` is text | person | number | currency | date | status, and a status column's `options` ({ value, label?, tone? }) also build the filter tabs. Pass `data` and `onChange`; edits are saved on Enter, Tab or click-away. Arrow keys move, Enter/F2 or typing edits, Escape cancels, Delete clears, Cmd/Ctrl+C copies and paste fills the cell. Keep `data` a stable reference. Needs `@/lib/animate` and `ui-animated-icons`, which install alongside. No animation library."
+    },
+    {
+      "name": "data-table",
+      "type": "registry:component",
+      "title": "Data Table",
+      "author": "AlgorizeTech",
+      "description": "A TanStack Table v9 data table in the same soft tray: search, multi-select filter menus with counts, sortable columns, a Columns menu, CSV export of all, filtered or selected rows, row selection with a floating popup, expandable rows, and a server mode that hands your API the page, sort, search and filters.",
+      "categories": [
+        "data-display"
+      ],
+      "dependencies": [
+        "@tanstack/react-table"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-table-parts.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/DataTableBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/DataTableBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named exports: DataTable, createDataTableColumns, dataTableFeatures, plus TableAction, TableBadge, TableMenu, TablePerson, downloadCsv and the types DataTableProps, DataTableColumn, DataTableFilter, DataTableQuery, DataTableColumnMeta. Needs `@tanstack/react-table` v9 (installed with the item). Build columns with `createDataTableColumns<Row>()` (the v9 column helper bound to this table's features): `.accessor`, `.display`, `.columns([...])`. A column's `meta` takes { align, label, className }; use `filterFn: \"oneOf\"` on a column that a `filters` entry targets, and `enableHiding: false` or `enableSorting: false` on utility columns. Props: `data`, `columns`, `getRowId` (defaults to `id`), `title`, `description`, `actions`, `searchable`, `filters` ([{ column, title?, options? }], counts come from the rows), `columnToggle`, `exportable` and `exportFileName`, `selectable` with `selectionActions(rows, clear, ids)` and `onSelectionChange(ids)`, `renderExpanded(row)` (adds an expand chevron), `pageSize`, `pageSizeOptions`, `empty`. Server mode: pass `query` ({ pageIndex, pageSize, sorting, search, filters }), `onQueryChange`, `rowCount` and one page of `data`; add `loading` for placeholders and `onExportAll` to fetch every row for the CSV. Keep `columns` and `data` stable references. Shared parts install alongside as ui-table-parts. For simple lists with tabs and no TanStack, use `table`."
     },
     {
       "name": "date-picker",
@@ -2982,6 +3132,27 @@
       "docs": "Motion build of `gallery` — same props, markup and install path; install one or the other. Named export: Gallery (also exports OrbitGallery for backward compatibility). Default export: Gallery. Variants: orbit | bento | reel | pill | arc. Pass items ({ image, alt, title?, subtitle?, href? }), speed/duration, orientation, aspect, autoSlide, and radius/gap options."
     },
     {
+      "name": "glass-folder-cards",
+      "type": "registry:component",
+      "title": "Glass Folder Cards",
+      "author": "AlgorizeTech",
+      "description": "A frosted-glass folder with generated liquid artwork behind it: the glass leans toward you on hover, opens on click to fan its files out, and a key adds new files or opens a menu. Use it for file collections, project archives and portfolio sections.",
+      "categories": [
+        "data-display",
+        "media"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/GlassFolderCardsBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/GlassFolderCardsBlock.tsx"
+        }
+      ],
+      "docs": "Named export: GlassFolderCards (plus GlassFolderFile / GlassFolderArt types, ART_PRESETS). `files` is { name, meta?, art?, image?, href? }[] and is read once; the folder owns the list after that. `art` is a preset (aurora | ember | dusk | glacier | verdant), your own recipe, or `none`; `image` swaps in a picture. `tone` is light or dark glass, `action` is add | more | none, `labelPlacement` moves the label. `open` / `onOpenChange` control it. Artwork is painted into a canvas, so no image files. Self-contained: React only."
+    },
+    {
       "name": "glass-panel",
       "type": "registry:component",
       "title": "Glass Panel",
@@ -3838,11 +4009,11 @@
       "docs": "Named exports: LoaderBlock, getThemeColor. `variant` picks the look, `size` is sm | md | lg | xl, and `text` renders a caption beneath. `steps` takes a string[] and an optional `step` index. CSS keyframes only, with reduced motion honoured. For content-shaped placeholders, use `skeleton`."
     },
     {
-      "name": "login-form",
+      "name": "login-flow",
       "type": "registry:component",
-      "title": "Login Form",
+      "title": "Login Flow",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 13 auth forms variants: https://avaraui.com/view/auth-forms. This item holds 6 of them as looks of one component (login-default, login-split, login-minimal, login-glass, login-liquid-glass, login-ribbon-drift). Skip the question if the user already named one. A sign-in form with social buttons, password reveal, remember-me and multiple layout variants including ribbon-drift and liquid-glass. Use it as the entry point of an authenticated app.",
+      "description": "A sign-in card that steps through passkey, social, emailed one-time code and password fallback, with a success state. It is the passwordless variant of login-form.",
       "categories": [
         "authentication",
         "forms"
@@ -3854,7 +4025,37 @@
         "https://avaraui.com/r/button.json",
         "https://avaraui.com/r/icons.json",
         "https://avaraui.com/r/input.json",
+        "https://avaraui.com/r/ui-auth-flow-parts.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/LoginFlowBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/LoginFlowBlock.tsx"
+        }
+      ],
+      "docs": "Named export: LoginFlowBlock. Not used on its own: `login-form` renders it for variant=\"passwordless\". Wire onRequestCode, onVerifyCode, onPasskey and onSubmit to your auth provider and throw to show a message; without them the card simulates the round trip (demo code 123456)."
+    },
+    {
+      "name": "login-form",
+      "type": "registry:component",
+      "title": "Login Form",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 11 auth forms variants: https://avaraui.com/view/auth-forms. This item holds 5 of them as looks of one component (login-passwordless, login-minimal, login-glass, login-liquid-glass, login-ribbon-drift). Skip the question if the user already named one. A sign-in form with social buttons, password reveal, remember-me and multiple layout variants including ribbon-drift and liquid-glass. Use it as the entry point of an authenticated app.",
+      "categories": [
+        "authentication",
+        "forms"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/button.json",
+        "https://avaraui.com/r/icons.json",
+        "https://avaraui.com/r/input.json",
+        "https://avaraui.com/r/login-flow.json",
         "https://avaraui.com/r/ribbon-drift.json",
+        "https://avaraui.com/r/ui-auth-flow-parts.json",
         "https://avaraui.com/r/ui-liquid-glass.json",
         "utils"
       ],
@@ -3870,7 +4071,7 @@
           "target": "components/custom/blocks/login-form-theme.ts"
         }
       ],
-      "docs": "Default export: LoginForm. Also exports LoginBlock, getThemeStyles (from login-form-theme.ts, which installs alongside) and the LoginFormValues type. Fields and buttons are the library's input and button items, which install alongside it. `variant` is default | split | glass | minimal | liquid-glass | ribbon-drift. `onSubmit` receives the validated credentials; without it the form simulates a round trip. `signupHref` points at the matching `register-form` page. Validation is client-side presentation only — enforce it again on your server."
+      "docs": "Default export: LoginForm. Also exports LoginBlock, getThemeStyles (from login-form-theme.ts, which installs alongside) and the LoginFormValues type. Fields and buttons are the library's input and button items, which install alongside it. `variant` is default | split | glass | minimal | liquid-glass | ribbon-drift | passwordless. `onSubmit` receives the validated credentials; without it the form simulates a round trip. `signupHref` points at the matching `register-form` page. Validation is client-side presentation only — enforce it again on your server."
     },
     {
       "name": "magic-bento",
@@ -4667,6 +4868,57 @@
       "docs": "Named exports: PricingCards, PricingBuilder, PricingTable, PricingSlider, PricingTypographic, PricingPlans. The largest pricing item — variants include cards, builder, table, slider, typographic, and interactive service checklist. The tiered cards popular plan features subtle 3D tilt from tilted-card."
     },
     {
+      "name": "process-stepper",
+      "type": "registry:component",
+      "title": "Process Stepper",
+      "author": "AlgorizeTech",
+      "description": "A tabbed how-it-works section: a row of progress bars above one panel with the step's copy, checklist and a stage for a screenshot or mock. The open step's bar fills while it plays, then the next step opens and its content blurs in piece by piece.",
+      "categories": [
+        "marketing",
+        "layout"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-process-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/ProcessStepperBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/ProcessStepperBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: ProcessStepper and the ProcessStepperStep, ProcessStepperProps types. Props: steps ({ id, stepNumber, title, description, icon, meta?, points?, visual? }), badgeText, title, highlightWord, highlightShape, subtitle, themeColor, defaultStep, autoPlay (default true), autoPlayInterval (default 6000). Tabs follow the ARIA tab pattern (arrow keys, Home, End). Auto-play pauses on hover, focus and when off screen, and is off under prefers-reduced-motion. Installs ui-process-kit and ui-animated-icons. No animation library."
+    },
+    {
+      "name": "process-timeline",
+      "type": "registry:component",
+      "title": "Process Timeline",
+      "author": "AlgorizeTech",
+      "description": "A vertical process timeline whose beam fills as you scroll. Each step lights up when the beam reaches it, with a checklist of deliverables and a timing label. One column on phones, alternating cards around the rail on desktop.",
+      "categories": [
+        "marketing",
+        "layout",
+        "scroll"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-process-kit.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/ProcessTimelineBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/ProcessTimelineBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: ProcessTimeline and the ProcessTimelineStep, ProcessTimelineProps types. Props: steps ({ id, stepNumber, title, description, icon, meta?, points? }), badgeText, title, highlightWord, highlightShape, subtitle, themeColor. When the whole list fits on screen the steps light up one after another instead of following the scroll. Installs ui-process-kit and ui-animated-icons. No animation library."
+    },
+    {
       "name": "product-card",
       "type": "registry:component",
       "title": "Product Card",
@@ -5077,11 +5329,11 @@
       "docs": "Named exports: RangeSlider (straight) and CircularRangeSlider (a full ring whose `children` sit in the middle). Neither draws a heading or readout: render those beside the slider. `value` / `defaultValue` is a number for one thumb or `[from, to]` for two (thumbs never cross); `onValueChange` returns the same shape. `min`, `max`, `step`, `format(value)` (bubble and aria-valuetext), `label` (accessible name only), `marks` (RangeSlider only; values labelled under the track; with 24 steps or fewer the track also shows a tick per step) and `disabled`. Each thumb is a role=slider: arrows step, PageUp/PageDown move a tenth, Home/End jump to the ends."
     },
     {
-      "name": "register-form",
+      "name": "register-flow",
       "type": "registry:component",
-      "title": "Register Form",
+      "title": "Register Flow",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 13 auth forms variants: https://avaraui.com/view/auth-forms. This item holds 7 of them as looks of one component (register-default, register-split, register-minimal, register-scenic, register-glass, register-liquid-glass, register-ribbon-drift). Skip the question if the user already named one. A sign-up form with paired name fields, password confirmation, a terms checkbox and multiple layout variants including ribbon-drift and liquid-glass. Use it wherever new accounts are created.",
+      "description": "A three-step sign-up card: account with a live password-strength meter, a use-case question, then email-code verification and a success state. It is the stepped variant of register-form.",
       "categories": [
         "authentication",
         "forms"
@@ -5093,7 +5345,38 @@
         "https://avaraui.com/r/button.json",
         "https://avaraui.com/r/icons.json",
         "https://avaraui.com/r/input.json",
+        "https://avaraui.com/r/ui-auth-flow-parts.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/RegisterFlowBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/RegisterFlowBlock.tsx"
+        }
+      ],
+      "docs": "Named export: RegisterFlowBlock. Not used on its own: `register-form` renders it for variant=\"stepped\". onSubmit runs when step 2 is confirmed, onVerifyCode when the code is complete; throw to show a message. Without them the card simulates the round trip (demo code 123456)."
+    },
+    {
+      "name": "register-form",
+      "type": "registry:component",
+      "title": "Register Form",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 11 auth forms variants: https://avaraui.com/view/auth-forms. This item holds 6 of them as looks of one component (register-stepped, register-minimal, register-scenic, register-glass, register-liquid-glass, register-ribbon-drift). Skip the question if the user already named one. A sign-up form with paired name fields, password confirmation, a terms checkbox and multiple layout variants including ribbon-drift and liquid-glass. Use it wherever new accounts are created.",
+      "categories": [
+        "authentication",
+        "forms"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/button.json",
+        "https://avaraui.com/r/icons.json",
+        "https://avaraui.com/r/input.json",
+        "https://avaraui.com/r/register-flow.json",
         "https://avaraui.com/r/ribbon-drift.json",
+        "https://avaraui.com/r/ui-auth-flow-parts.json",
         "https://avaraui.com/r/ui-liquid-glass.json",
         "utils"
       ],
@@ -5109,7 +5392,7 @@
           "target": "components/custom/blocks/register-form-theme.ts"
         }
       ],
-      "docs": "Default export: RegisterForm. Also exports RegisterBlock, getThemeStyles (from register-form-theme.ts, which installs alongside) and the RegisterFormValues type. Fields and buttons are the library's input and button items, which install alongside it. `variant` is default | split | glass | minimal | scenic | liquid-glass | ribbon-drift. `onSubmit` receives the validated fields; without it the form simulates a round trip. `loginHref` points at the matching `login-form` page, and `minPasswordLength` sets the client-side minimum. Validation is client-side presentation only — enforce it again on your server."
+      "docs": "Default export: RegisterForm. Also exports RegisterBlock, getThemeStyles (from register-form-theme.ts, which installs alongside) and the RegisterFormValues type. Fields and buttons are the library's input and button items, which install alongside it. `variant` is default | split | glass | minimal | scenic | liquid-glass | ribbon-drift | stepped. `onSubmit` receives the validated fields; without it the form simulates a round trip. `loginHref` points at the matching `login-form` page, and `minPasswordLength` sets the client-side minimum. Validation is client-side presentation only — enforce it again on your server."
     },
     {
       "name": "resizable",
@@ -5953,13 +6236,14 @@
       "type": "registry:component",
       "title": "Table",
       "author": "AlgorizeTech",
-      "description": "A calm, animated data table: sliding-pill filter tabs with live counts, search, sortable columns, a gliding row highlight, row selection with a batch bar and paging. Rows are blur-staggered in. Pass columns and rows; no variants to pick.",
+      "description": "A calm, animated data table: sliding-pill filter tabs with live counts, search, sortable columns, a Columns menu, CSV export of all, filtered or selected rows, a gliding row highlight, row selection with a floating action popup and paging. Pass columns and rows; no variants to pick.",
       "categories": [
         "data-display"
       ],
       "dependencies": [],
       "registryDependencies": [
         "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-table-parts.json",
         "utils"
       ],
       "files": [
@@ -5974,7 +6258,7 @@
           "target": "lib/animate.ts"
         }
       ],
-      "docs": "Named exports: Table, TablePerson, TableBadge, TableAction and the types TableProps, TableColumn, TableTab. `Table` is data-driven: `rows` plus `columns` ({ key, header, cell?, sort?, align?, className? }). Optional props: `title`, `description`, `actions`, `tabs` ({ value, label, match? } — counts follow the search), `searchable`, `pageSize` (0 turns paging off), `selectable` with `selectionActions(selected, clear)` and `onSelectionChange`, `getRowId` (defaults to `id`), `empty`. `sort` is `true` (sort by the key's field) or a function returning the value to sort by. `cell` receives the row, so nested API shapes need no mapping. State is internal and uncontrolled. Rows and cells animate with blur on load and whenever page, tab or sort changes; the tray expects a stone preview ground."
+      "docs": "Named exports: Table, TablePerson, TableBadge, TableAction, TableMenu, downloadCsv and the types TableProps, TableColumn, TableTab, TableMenuItem. `Table` is data-driven: `rows` plus `columns` ({ key, header, cell?, sort?, align?, className?, label?, exportValue?, hideable? }). Optional props: `title`, `description`, `actions`, `tabs` ({ value, label, match? } - counts follow the search), `searchable`, `pageSize` (0 turns paging off), `exportable` and `exportFileName` (an Export menu: all rows, the rows left after search and tabs, or the selection), `columnToggle` (a Columns menu), `selectable` with `selectionActions(selected, clear)` and `onSelectionChange` (the actions float up in a popup at the bottom), `getRowId` (defaults to `id`), `empty`. `sort` is `true` (sort by the key's field) or a function returning the value to sort by. `cell` receives the row, so nested API shapes need no mapping. State is internal and uncontrolled. Shared parts install alongside as ui-table-parts. For TanStack-powered filters, server-side paging and expandable rows, use `data-table`."
     },
     {
       "name": "table-of-contents",
@@ -6620,6 +6904,54 @@
       "docs": "Named exports: one component per icon (ChevronDownIcon, CheckIcon, BellIcon …), plus the IconProps and IconComponent types. They take the same props as a Lucide icon (size, strokeWidth, color, className) plus `animated` (default true) and `animateOnMount`. Motion runs on the Web Animations API, so it adds no npm package and works inside GSAP and Motion components alike; it stands still under prefers-reduced-motion. To add an icon, copy its node list from lucide-react into a defineIcon() call."
     },
     {
+      "name": "ui-audio-kit",
+      "type": "registry:ui",
+      "title": "UI Audio Kit",
+      "author": "AlgorizeTech",
+      "description": "The audio engine behind the designed audio players: one hook that owns the audio element, a Web Audio loudness analyser with a safe fallback, a slider helper and a fit-to-width scaler.",
+      "categories": [
+        "utilities"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/custom/ui/audio-kit.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/audio-kit.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:ui",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named exports: useAudioPlayer, useFrameLoop, sliderProps, useFitScale, formatTime, clamp, approach and the AudioTrack and Sample types. `useAudioPlayer({ src, loop, onEnded })` returns the props to spread on an <audio>, playback state, seek, skip, volume, mute, `setBass` (dB) and `sample(count)` for per-frame loudness. The analyser only attaches once the file has loaded with CORS, so a file without headers plays normally and `sample` returns a synthesised level instead of silence."
+    },
+    {
+      "name": "ui-auth-flow-parts",
+      "type": "registry:ui",
+      "title": "UI Auth Flow Parts",
+      "author": "AlgorizeTech",
+      "description": "The shared pieces behind the passwordless login and stepped register flows: the morphing-height card on an ambient stage, a one-time-code field with autofill and paste, the resend countdown and an animated success check.",
+      "categories": [
+        "authentication",
+        "utilities"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/ui/auth-flow-parts.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/auth-flow-parts.tsx"
+        }
+      ],
+      "docs": "Named exports: AuthStage, AuthCard, StepBadge, CodeField, useCountdown, SuccessMark, Divider, ResendRow and the stagger, WELL and linkClass helpers. Not used on its own: `login-flow` and `register-flow` import it. Keyframes ship inline and honour prefers-reduced-motion."
+    },
+    {
       "name": "ui-avatar",
       "type": "registry:ui",
       "title": "UI Avatar",
@@ -7013,6 +7345,28 @@
       "docs": "Named export: MultiSelect. Set `hierarchical` with nested `children` options for parent/child groups, and `portal` to escape a clipping overflow container. `isMulti` and `isClearable` are independent, so it also works as a searchable single select."
     },
     {
+      "name": "ui-process-kit",
+      "type": "registry:ui",
+      "title": "UI Process Kit",
+      "author": "AlgorizeTech",
+      "description": "Shared parts of the process family: the step data shape, accent colour resolver, the animated section heading with its hand-drawn underline, the Tray and well surfaces, and reduced-motion and in-view hooks. Installed with Arc Process, Process Timeline and Process Stepper.",
+      "categories": [
+        "utilities"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/ui/process-kit.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/process-kit.tsx"
+        }
+      ],
+      "docs": "Named exports: ProcessHeading, ProcessStep, ProcessIcon, ProcessHighlightShape, resolveProcessColor, PROCESS_COLOR_PRESETS, PROCESS_TRAY, PROCESS_SURFACE, PROCESS_WELL, PROCESS_KEYFRAMES, usePrefersReducedMotion and useInView. Parts read their accent from the --process-accent CSS variable."
+    },
+    {
       "name": "ui-sheet",
       "type": "registry:ui",
       "title": "UI Sheet",
@@ -7062,6 +7416,36 @@
       "docs": "Derived from shadcn/ui (MIT, Copyright (c) 2023 shadcn)."
     },
     {
+      "name": "ui-table-parts",
+      "type": "registry:ui",
+      "title": "UI Table Parts",
+      "author": "AlgorizeTech",
+      "description": "The shared pieces behind the table and data-table items: the tray look, a sliding pill track, checkbox, round action button, search field, popover menu, floating selection bar, sortable header button, person and badge cells, and CSV export.",
+      "categories": [
+        "data-display",
+        "utilities"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/popover.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/ui/table-parts.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/table-parts.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:ui",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named exports: TableAction, TableMenu, TableSearch, TableCheckbox, TablePillTrack, TableSelectionBar, TableSortButton, TablePerson, TableBadge, downloadCsv, tableExportItems and the shared class constants. Not used on its own: `table` and `data-table` import it, and both re-export the pieces you need in a cell, so import them from the table you installed. `TableMenu` takes `items` ({ label, icon?, onSelect, danger?, disabled?, checked?, separated?, hint? }); a `checked` item keeps the menu open. `downloadCsv(fileName, header, rows)` quotes text that starts with = + - @ so a spreadsheet never runs it as a formula."
+    },
+    {
       "name": "ui-toast-stack",
       "type": "registry:ui",
       "title": "UI Toast Stack",
@@ -7089,6 +7473,35 @@
         }
       ],
       "docs": "Named exports: ToastViewport, plus the ToastData, ToastType, ToastVariant, ToastPosition and ToastButton types. Not used on its own: it renders a newest-first `toasts` list with `onDismiss`, and `toast` (provider) and `sonner` (module store) both feed it. Props: position, variant (default | solid), expand, contained. Uses ui-animated-icons and the useHoverPill helper."
+    },
+    {
+      "name": "ui-wallet-parts",
+      "type": "registry:ui",
+      "title": "UI Wallet Parts",
+      "author": "AlgorizeTech",
+      "description": "Shared parts of the wallet family: a face with initials on a stable hue, a sliding option switch, a labelled text field, amount helpers, a liquid submit button, the success view of a dialog, and the Tray, well and focus class strings. Installed with Wallet Stack, Wallet Balance and Wallet Pots.",
+      "categories": [
+        "utilities"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/dialog.json",
+        "https://avaraui.com/r/liquid-fill-button.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/ui/wallet-parts.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/wallet-parts.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:ui",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named exports: WalletFace, WalletSwitch (options, value, onChange, label: a radiogroup with one gliding pill), WalletField (a labelled input in a well with prefix, trailing and error), currencySymbol, parseAmount, WalletSubmit (validate, onCommit plus LiquidFillButton props) with useWalletResult, WalletSuccess (title, description, details, buttons as children), WALLET_TRAY, WALLET_WELL, WALLET_WELL_BUTTON, WALLET_LIQUID_PRIMARY, WALLET_LIQUID_WELL and WALLET_FOCUS."
     },
     {
       "name": "upload",
@@ -7296,7 +7709,7 @@
       "type": "registry:component",
       "title": "Video Player",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 4 video player variants: https://avaraui.com/view/video-player. This item holds 2 of them as looks of one component (modal, inline). Skip the question if the user already named one. A video hero with thumbnail and glow that plays in a modal, inline in the card, or directly on load — behind a YouTube embed or a native HTML5 video.",
+      "description": "Ask the user to pick one of 5 video player variants: https://avaraui.com/view/video-player. This item holds 2 of them as looks of one component (modal, inline). Skip the question if the user already named one. A video hero with thumbnail and glow that plays in a modal, inline in the card, or directly on load — behind a YouTube embed or a native HTML5 video.",
       "categories": [
         "marketing",
         "media"
@@ -7305,6 +7718,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
+        "https://avaraui.com/r/dialog.json",
         "utils"
       ],
       "files": [
@@ -7312,11 +7726,6 @@
           "path": "src/components/custom/blocks/VideoPlayerBlock.tsx",
           "type": "registry:component",
           "target": "components/custom/blocks/VideoPlayerBlock.tsx"
-        },
-        {
-          "path": "src/components/custom/blocks/motion-curves.ts",
-          "type": "registry:component",
-          "target": "components/custom/blocks/motion-curves.ts"
         }
       ],
       "docs": "Named export: VideoPlayer. `videoUrl` and `thumbnailUrl` drive it; `playbackMode` is modal | inline | direct and `source` is youtube | video (a native <video>). `aspectRatio` is 16/9 | 21/9 | 4/3 | 1/1 and `modalSize` is md | lg | xl | full. `onPlay` and `onClose` hook into analytics. In modal and inline the media only loads on click, so it stays off the initial page weight; `direct` renders it immediately and honours `autoPlay` / `muted` / `loop`."
@@ -7326,7 +7735,7 @@
       "type": "registry:component",
       "title": "Video Player (JW Player)",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 4 video player variants: https://avaraui.com/view/video-player. This is the JW Player. Skip the question if the user already named one. A hero video player built on JW Player, with colour skin presets and a native fallback for when the licensed library is unavailable.",
+      "description": "Ask the user to pick one of 5 video player variants: https://avaraui.com/view/video-player. This is the JW Player. Skip the question if the user already named one. A hero video player built on JW Player, with colour skin presets and a native fallback for when the licensed library is unavailable.",
       "categories": [
         "media"
       ],
@@ -7346,11 +7755,39 @@
       "docs": "Named exports: JwPlayer, JW_DEMO_LIBRARY_URL, plus the JwSkinConfig and JwSkinPreset types. No npm dependency — the JW library is a licensed remote script loaded from `libraryUrl`. It defaults to JW's public documentation library, which is fine to evaluate against but must be replaced with your own `https://cdn.jwplayer.com/libraries/<PLAYER_ID>.js` before shipping; a self-hosted build also needs `licenseKey`. `skin` picks a colour preset (default | midnight | neon | sunset | minimal), `skinConfig` takes a raw JW skin object, and `skinUrl` / `skinName` point at a custom stylesheet. If the library fails to load the component falls back to a native <video> rather than a black box."
     },
     {
+      "name": "video-player-native",
+      "type": "registry:component",
+      "title": "Video Player (Native)",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 5 video player variants: https://avaraui.com/view/video-player. This is the Native player with Avara controls. Skip the question if the user already named one. A dependency-free video player with Avara's own floating control bar: chapter timeline, hover time, speed menu, captions, picture-in-picture, fullscreen and keyboard shortcuts.",
+      "categories": [
+        "media"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/VideoPlayerNativeBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/VideoPlayerNativeBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named export: NativePlayer. Built on a plain <video> element with no player library; the controls are the component's own. `src` is a file the browser plays (mp4, webm, ogg), `chapters` splits the timeline and names the section, `tracks` takes WebVTT captions, `skipSeconds` sizes the jump buttons (0 hides them). Controls blur away while the video plays untouched and return on pointer, focus or pause. Keys: Space or K play, J and L skip, arrows seek and set volume, M mute, F fullscreen, C captions, 0 to 9 jump, Home and End. For YouTube or Vimeo use the main `video-player` or Plyr items."
+    },
+    {
       "name": "video-player-plyr",
       "type": "registry:component",
       "title": "Video Player (Plyr)",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 4 video player variants: https://avaraui.com/view/video-player. This is the Plyr player. Skip the question if the user already named one. A hero video player built on Plyr — one accessible, skinnable control bar in front of HTML5 files, YouTube and Vimeo alike.",
+      "description": "Ask the user to pick one of 5 video player variants: https://avaraui.com/view/video-player. This is the Plyr player. Skip the question if the user already named one. A hero video player built on Plyr — one accessible, skinnable control bar in front of HTML5 files, YouTube and Vimeo alike.",
       "categories": [
         "media"
       ],
@@ -7368,6 +7805,30 @@
         }
       ],
       "docs": "Named export: PlyrPlayer. Requires the `plyr` package, which the CLI installs. `provider` is html5 | youtube | vimeo and `mediaType` is video | audio; `accentColor` sets Plyr's `--plyr-color-main`, and `controls` takes Plyr's control-name array. Plyr is imported dynamically inside an effect, so the component server-renders cleanly. Its control icons come from Plyr's CDN sprite by default — set `iconUrl` to a self-hosted `plyr.svg` if the page must not reach a third-party host."
+    },
+    {
+      "name": "video-reviews",
+      "type": "registry:component",
+      "title": "Video Reviews",
+      "author": "AlgorizeTech",
+      "description": "A wall of equal-size customer review tiles that play a muted video on hover, focus or tap, with the quote, stars and reviewer row staying put. Use it for testimonial and social-proof sections.",
+      "categories": [
+        "media",
+        "marketing"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/VideoReviewsBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/VideoReviewsBlock.tsx"
+        }
+      ],
+      "docs": "Named exports: VideoReviews, VideoReview. Reviews take { id, name, role, quote, videoSrc, posterUrl?, avatarUrl?, rating? }. Tiles never resize: hover, keyboard focus or a tap plays that tile's video and blurs its quote away, one at a time, and pauses off screen. Videos start muted with a mute toggle on the playing tile. Missing avatars fall back to initials. Depends on the animated icon set."
     },
     {
       "name": "voice-note",
@@ -7465,6 +7926,99 @@
         }
       ],
       "docs": "Named export: Wallet. Accepts cards array, overallBalance, allowReveal, and autoRevealOnHover."
+    },
+    {
+      "name": "wallet-balance",
+      "type": "registry:component",
+      "title": "Wallet Balance",
+      "author": "AlgorizeTech",
+      "description": "A multi-currency account card in the Wise and Revolut style: a hide-balance toggle, a big balance that blurs between currencies on a sliding switch, and Add, Send and Transfer dialogs (built on the Dialog block) that validate, pour a liquid-fill button, move the money, end on a success screen and add the transaction to a list that scrolls after five rows.",
+      "categories": [
+        "data-display",
+        "actions"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/dialog.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-wallet-parts.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/WalletBalanceBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/WalletBalanceBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named exports: WalletBalance (also default), DEFAULT_WALLET_ACCOUNTS, DEFAULT_WALLET_CONTACTS, DEFAULT_WALLET_RATES and the WalletAccount, WalletTransaction, WalletContact, WalletBalanceEvent and WalletBalanceProps types. Props: defaultAccounts (id, currency, label, balance as a number, transactions with signed amounts), defaultAccountId, defaultHidden, contacts (id, name), rates (units per base currency, used by Transfer), source (text shown in Add money), onTransaction ({ type: 'add' | 'send' | 'transfer', ... }), onAccountChange. State is internal and starts from the default props. Installs dialog, liquid-fill-button and ui-wallet-parts."
+    },
+    {
+      "name": "wallet-pots",
+      "type": "registry:component",
+      "title": "Wallet Pots",
+      "author": "AlgorizeTech",
+      "description": "A savings wallet in the Monzo pots style: your available balance and goal pots. Tap a pot and a dialog opens with everything: pick an amount, move money in or out, fill the goal, edit or close it, and see its activity. Buttons pour liquid and end on a success screen. The last move can be undone. Lists scroll after five rows.",
+      "categories": [
+        "data-display",
+        "actions"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/dialog.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-wallet-parts.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/WalletPotsBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/WalletPotsBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named exports: WalletPots (also default), DEFAULT_WALLET_POTS and the WalletPot, WalletPotsEvent, WalletPotsDirection and WalletPotsProps types. Props: defaultPots (id, name, saved, goal), defaultBalance, currency (ISO code), amounts (the choices offered), onChange ({ type: 'move' | 'create' | 'edit' | 'close', ... }). State is internal and starts from the default props; an undo reports the reverse move. Amounts are numbers in major units and are formatted with Intl.NumberFormat. Installs dialog, liquid-fill-button and ui-wallet-parts."
+    },
+    {
+      "name": "wallet-stack",
+      "type": "registry:component",
+      "title": "Wallet Stack",
+      "author": "AlgorizeTech",
+      "description": "An Apple Wallet style stack of payment cards drawn at real card size, with chip, contactless mark, number, holder and expiry. Closed, the cards overlap with a strip of each showing; tap one and it lifts to the top while the rest tuck under it. Top up and Freeze are liquid-fill buttons that confirm when done; recent activity sits below.",
+      "categories": [
+        "data-display",
+        "actions"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/liquid-fill-button.json",
+        "https://avaraui.com/r/ui-animated-icons.json",
+        "https://avaraui.com/r/ui-wallet-parts.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/WalletStackBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/WalletStackBlock.tsx"
+        },
+        {
+          "path": "src/lib/animate.ts",
+          "type": "registry:component",
+          "target": "lib/animate.ts"
+        }
+      ],
+      "docs": "Named exports: WalletStack (also default), DEFAULT_STACK_CARDS and the WalletStackCard, WalletStackActivity, WalletStackAction and WalletStackProps types. Props: cards (id, name, balance as a number, currency, last4, holder, expiry, tag, gradient classes, tone, activity), defaultActiveId, issuer (the wordmark on every card), topUpAmount, onActiveChange, onAction ('top-up' | 'freeze'), hint. Cards use the ISO ID-1 ratio (85.6 x 53.98 mm) and scale with the container width. Escape closes the open card."
     },
     {
       "name": "wizard",

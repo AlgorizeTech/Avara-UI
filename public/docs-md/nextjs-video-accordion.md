@@ -15,229 +15,56 @@ Hover, tap, or arrow-key to a rail and it opens with its caption. Turn on `autoP
 Add the component by URL — no setup needed:
 
 ```bash
-npx shadcn@latest add https://avaraui.com/r/video-accordion.json
+npx shadcn@latest add https://avaraui.com/r/video-reviews.json
 ```
 
 Or register the @avara-ui registry once per project and add it by name:
 
 ```bash
 npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
-npx shadcn@latest add @avara-ui/video-accordion
+npx shadcn@latest add @avara-ui/video-reviews
 ```
 
-## Opened on load
+## Video reviews
 
-- Pass `defaultActiveId` to expand a panel immediately. Omit it and every panel starts as a labelled rail.
+- `reviews` sets the panels. Each takes a name, role, quote and video. Hover, focus or tap plays it and rises the quote in from the bottom, and every panel keeps the same size.
 
 ```tsx
-import { VideoAccordion, type AccordionPanel } from "@/components/custom/blocks/VideoAccordionBlock";
+import { VideoReviews, type VideoReview } from "@/components/custom/blocks/VideoReviewsBlock";
 
-const panels: AccordionPanel[] = [
+const reviews: VideoReview[] = [
   {
-    id: "ocean",
-    title: "Alpine Sanctuary",
-    description:
-      "Explore the tranquil turquoise waters of pristine high-altitude mountain lakes surrounded by majestic peaks.",
+    id: "amara",
+    name: "Amara Okafor",
+    role: "Head of Design, Northwind",
+    quote: "We shipped our redesign in half the time, and the team actually enjoyed it.",
     videoSrc: "/videos/sanctuary.mp4",
     posterUrl:
       "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146210/photo-1506744038136-46273834b3fb-1790146212208.jpg",
   },
   {
-    id: "wildlife",
-    title: "Emerald Rainforest",
-    description:
-      "Venture deep into lush, ancient pine groves and mist-shrouded woodland valleys untouched by time.",
+    id: "daniel",
+    name: "Daniel Reyes",
+    role: "CTO, Fieldnote",
+    quote: "Installing it was one command. Customising it took an afternoon, not a sprint.",
     videoSrc: "/videos/rainforest.mp4",
     posterUrl:
       "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790159968/photo-1470058869958-2a77ade41c02-1790159970122.jpg",
   },
   {
-    id: "soaring",
-    title: "Highland Ridge",
-    description:
-      "Soar above golden sunset horizons, jagged rocky cliffs, and sweeping atmospheric cloudscapes.",
+    id: "priya",
+    name: "Priya Nair",
+    role: "Founder, Lumen Studio",
+    quote: "Our clients notice the polish before they notice anything else.",
     videoSrc: "/videos/ridge.mp4",
     posterUrl:
       "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg",
   },
-  {
-    id: "nature",
-    title: "Cascading Waterfalls",
-    description:
-      "Listen to the peaceful roar of crystal streams flowing through mossy granite boulders in deep wilderness.",
-    videoSrc: "/videos/waterfalls.mp4",
-    posterUrl:
-      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790159968/photo-1432405972618-c60b0225b8f9-1790159970121.jpg",
-  },
 ];
 
-export default function OpenedOnLoad() {
-  // Land with one panel already open, so the first frame is not inert.
-  return (
-    <VideoAccordion panels={panels} defaultActiveId="wildlife" />
-  );
-}
-```
-
-## Tray
-
-- `variant` set to tray puts the rail in a soft white shell and lifts the caption onto a frosted card.
-
-```tsx
-import { VideoAccordion, type AccordionPanel } from "@/components/custom/blocks/VideoAccordionBlock";
-
-const panels: AccordionPanel[] = [
-  {
-    id: "ocean",
-    title: "Alpine Sanctuary",
-    description:
-      "Explore the tranquil turquoise waters of pristine high-altitude mountain lakes surrounded by majestic peaks.",
-    videoSrc: "/videos/sanctuary.mp4",
-    posterUrl:
-      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146210/photo-1506744038136-46273834b3fb-1790146212208.jpg",
-  },
-  {
-    id: "wildlife",
-    title: "Emerald Rainforest",
-    description:
-      "Venture deep into lush, ancient pine groves and mist-shrouded woodland valleys untouched by time.",
-    videoSrc: "/videos/rainforest.mp4",
-    posterUrl:
-      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790159968/photo-1470058869958-2a77ade41c02-1790159970122.jpg",
-  },
-  {
-    id: "soaring",
-    title: "Highland Ridge",
-    description:
-      "Soar above golden sunset horizons, jagged rocky cliffs, and sweeping atmospheric cloudscapes.",
-    videoSrc: "/videos/ridge.mp4",
-    posterUrl:
-      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg",
-  },
-  {
-    id: "nature",
-    title: "Cascading Waterfalls",
-    description:
-      "Listen to the peaceful roar of crystal streams flowing through mossy granite boulders in deep wilderness.",
-    videoSrc: "/videos/waterfalls.mp4",
-    posterUrl:
-      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790159968/photo-1432405972618-c60b0225b8f9-1790159970121.jpg",
-  },
-];
-
-export default function TrayReel() {
-  // A soft white tray with a frosted caption card, lit by shadow instead of an outline.
-  return (
-    <VideoAccordion panels={panels} variant="tray" defaultActiveId="ocean" />
-  );
-}
-```
-
-## Autoplay reel
-
-- `autoPlay` cycles the panels with a progress bar. Hover pauses it, and the open panel's pause button stops it.
-
-```tsx
-import { VideoAccordion, type AccordionPanel } from "@/components/custom/blocks/VideoAccordionBlock";
-
-const panels: AccordionPanel[] = [
-  {
-    id: "ocean",
-    title: "Alpine Sanctuary",
-    description:
-      "Explore the tranquil turquoise waters of pristine high-altitude mountain lakes surrounded by majestic peaks.",
-    videoSrc: "/videos/sanctuary.mp4",
-    posterUrl:
-      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146210/photo-1506744038136-46273834b3fb-1790146212208.jpg",
-  },
-  {
-    id: "wildlife",
-    title: "Emerald Rainforest",
-    description:
-      "Venture deep into lush, ancient pine groves and mist-shrouded woodland valleys untouched by time.",
-    videoSrc: "/videos/rainforest.mp4",
-    posterUrl:
-      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790159968/photo-1470058869958-2a77ade41c02-1790159970122.jpg",
-  },
-  {
-    id: "soaring",
-    title: "Highland Ridge",
-    description:
-      "Soar above golden sunset horizons, jagged rocky cliffs, and sweeping atmospheric cloudscapes.",
-    videoSrc: "/videos/ridge.mp4",
-    posterUrl:
-      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg",
-  },
-  {
-    id: "nature",
-    title: "Cascading Waterfalls",
-    description:
-      "Listen to the peaceful roar of crystal streams flowing through mossy granite boulders in deep wilderness.",
-    videoSrc: "/videos/waterfalls.mp4",
-    posterUrl:
-      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790159968/photo-1432405972618-c60b0225b8f9-1790159970121.jpg",
-  },
-];
-
-export default function AutoPlayReel() {
-  // Cycles every 6 s with a progress bar. Hover pauses it; the pause button stops it.
-  return (
-    <VideoAccordion panels={panels} variant="tray" autoPlay />
-  );
-}
-```
-
-## Fewer panels
-
-- `panels` sets the rail's divisions. Space redistributes automatically, so a two-panel reel works as well as a five-panel one.
-
-```tsx
-import { VideoAccordion, type AccordionPanel } from "@/components/custom/blocks/VideoAccordionBlock";
-
-const panels: AccordionPanel[] = [
-  {
-    id: "ocean",
-    title: "Alpine Sanctuary",
-    description:
-      "Explore the tranquil turquoise waters of pristine high-altitude mountain lakes surrounded by majestic peaks.",
-    videoSrc: "/videos/sanctuary.mp4",
-    posterUrl:
-      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146210/photo-1506744038136-46273834b3fb-1790146212208.jpg",
-  },
-  {
-    id: "wildlife",
-    title: "Emerald Rainforest",
-    description:
-      "Venture deep into lush, ancient pine groves and mist-shrouded woodland valleys untouched by time.",
-    videoSrc: "/videos/rainforest.mp4",
-    posterUrl:
-      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790159968/photo-1470058869958-2a77ade41c02-1790159970122.jpg",
-  },
-  {
-    id: "soaring",
-    title: "Highland Ridge",
-    description:
-      "Soar above golden sunset horizons, jagged rocky cliffs, and sweeping atmospheric cloudscapes.",
-    videoSrc: "/videos/ridge.mp4",
-    posterUrl:
-      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg",
-  },
-  {
-    id: "nature",
-    title: "Cascading Waterfalls",
-    description:
-      "Listen to the peaceful roar of crystal streams flowing through mossy granite boulders in deep wilderness.",
-    videoSrc: "/videos/waterfalls.mp4",
-    posterUrl:
-      "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1200,c_limit/v1790159968/photo-1432405972618-c60b0225b8f9-1790159970121.jpg",
-  },
-];
-
-export default function ShortReel() {
-  // Fewer, wider panels. Each keeps a labelled rail, so two or three read as well as five.
-  return (
-    <VideoAccordion panels={panels.slice(0, 2)} />
-  );
+export default function ReviewWall() {
+  // Equal panels. Hover, focus or tap one to play it; none of them resize.
+  return <VideoReviews reviews={reviews} />;
 }
 ```
 
@@ -246,6 +73,8 @@ export default function ShortReel() {
 **What it is.** **Shadcn Video Accordion** (`VideoAccordion`) is a multi-panel expanding video gallery. The hovered, tapped or focused panel widens and plays while its siblings compress into labelled rails and pause.
 
 **How it is built.** Panel growth is a CSS `flex-grow` transition on the Soft settle curve, and captions enter with a staggered blur reveal. Autoplay is one Web Animations API animation that is both the progress bar and the timer. The only dependency is the animated icon set, so no GSAP or Motion is added. `prefers-reduced-motion` turns off transitions, the autoplay cycle and video playback until the user presses play. Playback also pauses while the rail is scrolled out of view.
+
+**Video Reviews.** A sibling item, `VideoReviews`, installs separately with its own registry entry. It reuses the same look, but its panels are equal width and never expand: only the reviewer name and role show at the bottom of each panel, and hovering one plays the review in place while the quote rises in beneath them.
 
 **When to use it.** Use it for portfolio reels, feature storytelling strips, editorial landing heroes and media showcases. Give it a height (the default is 500 px, 600 px stacked on mobile) and 2 to 5 panels.
 
@@ -263,6 +92,7 @@ export default function ShortReel() {
 
 **Agent notes**
 
+- For customer testimonials where panels must not change size, install `video-reviews` instead and use `VideoReviews` with `reviews` (`{ id, name, role, quote, videoSrc, posterUrl? }[]`).
 - `VideoAccordion` accepts `panels` (`AccordionPanel[]`), optional `defaultActiveId`, `variant` (`default | tray`), `autoPlay` and `autoPlayInterval` (ms, default 6000).
 - Ask the user which look they want: `default` is full-bleed video, `tray` is a white shell with a frosted caption card, built for a light page.
 - Omit `defaultActiveId` for a resting rail with every panel labelled; with `autoPlay` the first panel opens automatically.
@@ -314,6 +144,13 @@ All 2 options as live previews: https://avaraui.com/view/video-accordion
 | `AccordionPanel` | `videoSrc` | `string` | Required | The URL to the background `.mp4` or `.webm` file. |
 | `AccordionPanel` | `posterUrl` | `string` | `undefined` | Optional (but highly recommended) URL to a fallback image. This displays immediately while the video is buffering to prevent black flashes. |
 
+### VideoReviews props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `reviews` | `VideoReview[]` | Required | Each review takes `id`, `name`, `role`, `quote`, `videoSrc` and an optional `posterUrl`. |
+| `className` | `string` | `undefined` | Classes for the outer container. |
+
 ## Works with other components
 
 Combine `VideoAccordion` with [Video Player](https://avaraui.com/docs/nextjs/video-player) for modal video heroes, [Accordion](https://avaraui.com/docs/nextjs/accordion) for text-based FAQs, and [Gallery](https://avaraui.com/docs/nextjs/gallery) for 3D media showcases.
@@ -333,6 +170,10 @@ Below the `md` breakpoint the rail stacks vertically. Touch has no hover, so a t
 ## How do I make it cycle on its own?
 
 Set `autoPlay`, optionally with `autoPlayInterval` in milliseconds. A progress bar fills across the top of the open panel and the next one opens when it ends. Hovering a panel pauses the cycle, the pause button stops it, and it also stops while the rail is off screen or when the user prefers reduced motion.
+
+## Do the panels resize in VideoReviews?
+
+No. The panels are equal width and keep their size while a video plays. Playback only lifts the dark dim, scales the footage slightly inside its frame and shows the mute and pause buttons.
 
 ## Can I use it with the keyboard?
 
