@@ -1,21 +1,22 @@
 import type { PageVariants } from "./types";
 
 /**
- * Audio player: 3 designs. Two are looks of the `audio-player` item (the
- * `variant` prop), one is the Plyr item in its audio layout. Claims come from
+ * Audio player: 7 designs. Two are looks of the `audio-player` item (the
+ * `variant` prop), one is the Plyr item in its audio layout, four are their own
+ * items (deck, arc, vinyl, glass). Claims come from
  * src/app/docs/[framework]/audio-player/page.mdx.
  */
 export const audioPlayer: PageVariants = {
   slug: "audio-player",
   intro:
-    "Playing audio on a page. Choose between a hero card with artwork, a compact bar, or Plyr's control bar.",
+    "Playing audio on a page. Choose between a hero card with artwork, a compact bar, Plyr's control bar, or one of four designed players where the player is the feature.",
   gotchas: [
     "Two of the three are one item (`audio-player`), chosen with its `variant` prop. The Plyr audio player is a separate item, `video-player-plyr`.",
   ],
   variants: [
     {
       id: "hero",
-      group: "Custom player",
+      group: "Simple players",
       label: "Audio hero",
       summary: "The default: artwork beside its own transport, scrubber and volume.",
       bestFor: ["a podcast or track page where the artwork matters"],
@@ -29,7 +30,7 @@ export const audioPlayer: PageVariants = {
     },
     {
       id: "bar",
-      group: "Custom player",
+      group: "Simple players",
       label: "Compact bar",
       summary: "Artwork, copy and transport collapsed into a single row; the volume slider hides on narrow screens.",
       bestFor: ["a list of tracks or a sticky player where space is tight"],
@@ -43,7 +44,7 @@ export const audioPlayer: PageVariants = {
     },
     {
       id: "plyr",
-      group: "Library controls",
+      group: "Simple players",
       label: "Plyr audio",
       summary: "Plyr's control bar in its audio layout, with no video frame.",
       bestFor: ["a site that already uses Plyr for video and wants matching audio controls"],
@@ -54,6 +55,62 @@ export const audioPlayer: PageVariants = {
       example: "Plyr — Audio",
       props: { mediaType: "audio" },
       setProps: { mediaType: "audio" },
+    },
+    {
+      id: "deck",
+      group: "Designed players",
+      label: "Neumorphic deck",
+      summary: "Two dial knobs for volume and bass, a live waveform and a raised seek plate on a soft grey deck.",
+      bestFor: ["a music or DJ page that wants tactile controls"],
+      avoidIf: ["you need a small footprint"],
+      traits: ["knobs", "waveform follows loudness", "bass shelf"],
+      item: "audio-player-deck",
+      demo: "audio-player-deck",
+      example: "Neumorphic deck",
+      props: {},
+      setProps: {},
+    },
+    {
+      id: "arc",
+      group: "Designed players",
+      label: "Curved track dial",
+      summary: "A phone-sized player: tracks fan around a dial over a blurred cover, with an arched seek line.",
+      bestFor: ["a mobile-style music screen"],
+      avoidIf: ["you need a wide layout"],
+      traits: ["track dial", "blurred cover", "glass transport"],
+      item: "audio-player-arc",
+      demo: "audio-player-arc",
+      example: "Curved track dial",
+      props: {},
+      setProps: {},
+    },
+    {
+      id: "vinyl",
+      group: "Designed players",
+      label: "Vinyl mix card",
+      summary: "A collectible card with a spinning cover disc, a curator pill and a handwritten title.",
+      bestFor: ["a shared mix or playlist card"],
+      avoidIf: ["you want neutral, quiet chrome"],
+      traits: ["spinning disc", "script title", "curator pill"],
+      item: "audio-player-vinyl",
+      demo: "audio-player-vinyl",
+      example: "Vinyl mix card",
+      props: {},
+      setProps: {},
+    },
+    {
+      id: "glass",
+      group: "Designed players",
+      label: "Liquid glass card",
+      summary: "A refractive glass card over a dark scene with a hairline seek and a ringed play button.",
+      bestFor: ["a dark hero or app screen with a visual backdrop"],
+      avoidIf: ["your page is light and flat"],
+      traits: ["refractive glass", "equaliser glyph", "dark scene"],
+      item: "audio-player-glass",
+      demo: "audio-player-glass",
+      example: "Liquid glass card",
+      props: {},
+      setProps: {},
     },
   ],
 };

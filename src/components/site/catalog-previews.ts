@@ -34,6 +34,7 @@ export type PreviewSpec = CatalogPreviewSpec | ImagePreviewSpec;
 
 /** Slugs whose docs page shows a demo registered under a different name. */
 export const PREVIEW_NAME_OVERRIDES: Record<string, string> = {
+  "audio-player": "audio-player-arc",
   "auth-forms": "login-form",
   "file-upload": "upload",
   "fleet-tracker": "fleet",
@@ -78,7 +79,7 @@ const OVERRIDES: Record<string, Partial<CatalogPreviewSpec>> = {
   "api-playground": { width: 900 },
   "apple-select": { width: 640 },
   // The split layout is landscape, so it fills a 2:1 card where the stacked form would not.
-  "auth-forms": { width: 900, props: { variant: "split" } },
+  "auth-forms": { width: 900, props: { variant: "passwordless", color: "indigo", brandName: "Northwind" } },
   "modern-scroll-stack": {
     // The docs demo is a scroller that rests on an empty block; this shows the settled stack.
     component: lazyRetry(() => import("./catalog-scenes/ModernScrollStackScene")),
@@ -129,10 +130,6 @@ export const PREVIEW_VARIANTS = {
   "carousel-3d": { component: registered("carousel-3d"), width: 720 },
   "carousel-photo-ring": { component: registered("orbit-carousel"), width: 900 },
   "carousel-radial": { component: registered("carousel"), width: 720, props: { carouselType: "radial" } },
-  "cash-calendar": {
-    image: "/assets/previews/cash-calendar.webp",
-    alt: "The cash calendar: a month of sales and dues by day, a total card and a list of what is still to collect.",
-  },
   "chart-donut": { component: registered("chart"), width: 560, props: { type: "donut" } },
   "chat-application": {
     image: "/assets/previews/chat-app.webp",
@@ -176,7 +173,6 @@ const SLUG_VARIANT: Record<string, PreviewVariantKey> = {
   card: "card-folders",
   "card-stack": "card-stack-fan",
   carousel: "carousel-radial",
-  "cash-calendar": "cash-calendar",
   chart: "chart-donut",
   chat: "chat-application",
   "chat-bubble": "chat-bubble-conversation",

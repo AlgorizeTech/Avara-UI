@@ -31,7 +31,8 @@
     "editorial-crew": "Agent Graph — Editorial (2-Column)"
   },
   "ai-chat-workspace": {
-    "workspace": "AI Chat Workspace — Workspace"
+    "workspace": "AI Chat Workspace — Workspace",
+    "workspace-with-timeline": "AI Chat Workspace — Workspace with timeline"
   },
   "ai-chat": {
     "ai-assistant": "AI Chat — AI assistant",
@@ -107,7 +108,25 @@
     "across-lines": "Apple Select — Across lines"
   },
   "arc-process": {
-    "arc-process-section": "Arc Process — Arc Process Section"
+    "arc-process-milestones-on-a-rotating-arc": "Arc Process — Arc Process: milestones on a rotating arc"
+  },
+  "process-timeline": {
+    "process-timeline-a-beam-that-follows-the-scroll": "Process Timeline — Process Timeline: a beam that follows the scroll"
+  },
+  "process-stepper": {
+    "process-stepper-progress-bars-and-a-stage": "Process Stepper — Process Stepper: progress bars and a stage"
+  },
+  "audio-player-arc": {
+    "curved-track-dial": "Audio Player Arc — Curved track dial"
+  },
+  "audio-player-deck": {
+    "neumorphic-deck": "Audio Player Deck — Neumorphic deck"
+  },
+  "audio-player-glass": {
+    "liquid-glass-card": "Audio Player Glass — Liquid glass card"
+  },
+  "audio-player-vinyl": {
+    "vinyl-mix-card": "Audio Player Vinyl — Vinyl mix card"
   },
   "audio-player": {
     "audio-hero": "Audio Player — Audio hero",
@@ -119,21 +138,17 @@
     "plyr-youtube": "Video Player (Plyr) — Plyr — YouTube"
   },
   "login-form": {
-    "login": "Login Form — Login",
-    "login-split": "Login Form — Login — split",
+    "login-ribbon-drift": "Login Form — Login — ribbon-drift",
     "login-minimal": "Login Form — Login — minimal",
     "login-glass": "Login Form — Login — glass",
-    "login-liquid-glass": "Login Form — Login — liquid-glass",
-    "login-ribbon-drift": "Login Form — Login — ribbon-drift"
+    "login-liquid-glass": "Login Form — Login — liquid-glass"
   },
   "register-form": {
-    "register": "Register Form — Register",
-    "register-scenic": "Register Form — Register — scenic",
-    "register-split": "Register Form — Register — split",
+    "register-ribbon-drift": "Register Form — Register — ribbon-drift",
     "register-minimal": "Register Form — Register — minimal",
+    "register-scenic": "Register Form — Register — scenic",
     "register-glass": "Register Form — Register — glass",
-    "register-liquid-glass": "Register Form — Register — liquid-glass",
-    "register-ribbon-drift": "Register Form — Register — ribbon-drift"
+    "register-liquid-glass": "Register Form — Register — liquid-glass"
   },
   "avatar-stack": {
     "avatar-group-shift-on-hover": "Avatar Stack — Avatar Group (Shift on hover)",
@@ -145,10 +160,6 @@
   },
   "bento-showcase": {
     "managed-call-centre": "Bento Showcase — Managed call centre"
-  },
-  "book-appointment": {
-    "clinic-booking-page": "Book Appointment — Clinic booking page",
-    "solid": "Book Appointment — Solid"
   },
   "book-flip": {
     "book-flip-component": "Book Flip — Book Flip Component"
@@ -179,6 +190,9 @@
   "calendar": {
     "calendar-dashboard": "Calendar — Calendar dashboard",
     "liquid-glass": "Calendar — Liquid Glass"
+  },
+  "cash-calendar": {
+    "cash-calendar": "Cash Calendar"
   },
   "card": {
     "teaser-card": "Card — Teaser card",
@@ -242,9 +256,6 @@
     "drawer": "Cart — Drawer",
     "modal": "Cart — Modal",
     "page": "Cart — Page"
-  },
-  "cash-calendar": {
-    "cash-calendar": "Cash Calendar"
   },
   "chart": {
     "bar-chart": "Chart — Bar chart",
@@ -371,6 +382,15 @@
     "read-only": "Data Grid — Read only",
     "compact-numbers": "Data Grid — Compact numbers"
   },
+  "data-table": {
+    "team-directory": "Data Table — Team directory"
+  },
+  "data-table-orders": {
+    "orders-from-an-api": "Shadcn Data Table — Orders from an API"
+  },
+  "data-table-invoices": {
+    "invoices-with-line-items": "Shadcn Data Table — Invoices with line items"
+  },
   "date-picker": {
     "inline": "Date Picker — Inline",
     "date-picker": "Date Picker",
@@ -448,15 +468,11 @@
   "folder": {
     "folder-drop-target": "Folder — Folder drop target",
     "folder": "Folder",
-    "fan-on-hover": "Folder — Fan on hover",
-    "icon": "Folder — Icon",
     "photos": "Folder — Photos"
   },
   "folder-motion": {
     "folder-drop-target": "Folder — Folder drop target",
     "folder": "Folder",
-    "fan-on-hover": "Folder — Fan on hover",
-    "icon": "Folder — Icon",
     "photos": "Folder — Photos"
   },
   "flavour-carousel": {
@@ -482,6 +498,11 @@
     "linear-pipeline": "Flowchart — Linear pipeline",
     "no-active-route": "Flowchart — No active route",
     "ai-agent-convergence": "Flowchart — AI Agent convergence"
+  },
+  "glass-folder-cards": {
+    "glass-folder-cards-milk-glass-over-art": "Glass Folder Cards — Glass Folder Cards: milk glass over art",
+    "plain-archive-with-a-menu": "Glass Folder Cards — Plain archive with a menu",
+    "smoked-glass": "Glass Folder Cards — Smoked glass"
   },
   "footer": {
     "architectural-blueprint-liquid-ink-footer-heron-ai-inspired": "Footer — Architectural Blueprint & Liquid Ink Footer (Heron AI Inspired)",
@@ -1142,12 +1163,18 @@
     "autoplay-reel": "Video Accordion — Autoplay reel",
     "fewer-panels": "Video Accordion — Fewer panels"
   },
+  "video-reviews": {
+    "video-reviews": "Video Reviews"
+  },
   "video-player": {
     "modal-player": "Video Player — Modal player",
     "inline-player": "Video Player — Inline player",
     "direct-embed": "Video Player — Direct embed",
     "native-html5-video": "Video Player — Native HTML5 video",
     "native-video-in-a-modal": "Video Player — Native video in a modal"
+  },
+  "video-player-native": {
+    "native-player": "Video Player (Native) — Native player"
   },
   "video-player-jw": {
     "jw-player-default-skin": "Video Player (JW Player) — JW Player — default skin",
@@ -1164,6 +1191,15 @@
   },
   "wallet": {
     "interactive-cardholder-wallet": "Wallet — Interactive Cardholder Wallet"
+  },
+  "wallet-stack": {
+    "wallet-stack-apple-wallet-style-card-stack": "Wallet Stack — Wallet Stack: Apple Wallet style card stack"
+  },
+  "wallet-balance": {
+    "wallet-balance-multi-currency-account": "Wallet Balance — Wallet Balance: multi-currency account"
+  },
+  "wallet-pots": {
+    "wallet-pots-savings-goals": "Wallet Pots — Wallet Pots: savings goals"
   },
   "wizard": {
     "focus": "Wizard — Focus",

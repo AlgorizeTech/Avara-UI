@@ -74,9 +74,9 @@ Install the chosen variant's own `install` command from the index. Several looks
 - `pricing`: 12 variants. All live: https://avaraui.com/view/pricing
 - `scroll-stack`: 6 variants. All live: https://avaraui.com/view/scroll-stack
 - `file-upload`: 5 variants. All live: https://avaraui.com/view/file-upload
-- `video-player`: 4 variants. All live: https://avaraui.com/view/video-player
-- `audio-player`: 3 variants. All live: https://avaraui.com/view/audio-player
-- `auth-forms`: 13 variants. All live: https://avaraui.com/view/auth-forms
+- `video-player`: 5 variants. All live: https://avaraui.com/view/video-player
+- `audio-player`: 7 variants. All live: https://avaraui.com/view/audio-player
+- `auth-forms`: 11 variants. All live: https://avaraui.com/view/auth-forms
 - `profile-page`: 3 variants. All live: https://avaraui.com/view/profile-page
 - `component-wall`: 2 variants. All live: https://avaraui.com/view/component-wall
 - `support-dashboard`: 4 variants. All live: https://avaraui.com/view/support-dashboard

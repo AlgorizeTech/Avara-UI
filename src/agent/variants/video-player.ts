@@ -1,7 +1,7 @@
 import type { PageVariants } from "./types";
 
 /**
- * Video player: 4 designs. Two are playback modes of the `video-player` item,
+ * Video player: 5 designs. Two are playback modes of the `video-player` item,
  * two are separate library-backed items. The "Direct embed" and "Native HTML5
  * video" examples are props of the first item and are not listed. Claims come
  * from src/app/docs/[framework]/video-player/page.mdx.
@@ -42,6 +42,19 @@ export const videoPlayer: PageVariants = {
       example: "Inline player",
       props: { playbackMode: "inline" },
       setProps: { playbackMode: "inline" },
+    },
+    {
+      id: "native",
+      group: "Built-in player",
+      label: "Native player with Avara controls",
+      summary: "A plain video element with a floating control bar: chapter timeline, hover time, speed, captions, picture-in-picture and keyboard shortcuts.",
+      bestFor: ["a self-hosted file that should look like the rest of the product, with no player library"],
+      avoidIf: ["the video lives on YouTube or Vimeo (use the embed player or Plyr)"],
+      traits: ["no dependency", "auto-hiding bar", "chapters", "captions", "speed menu", "keyboard shortcuts"],
+      item: "video-player-native",
+      demo: "video-player-native",
+      example: "Native player",
+      props: {},
     },
     {
       id: "plyr",

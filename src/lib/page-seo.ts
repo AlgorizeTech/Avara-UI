@@ -108,7 +108,7 @@ const DESCRIPTIONS: Record<string, string> = {
   "animated-list": "An animated list: items rise and blur in, then fade, glide and reflow as they are added, removed or filtered.",
   "animated-number": "A number that counts up when it scrolls into view, then counts to each new value, with your own formatting.",
   "bento-showcase": "A six-card marketing bento grid: a hero with a live chat, case studies on a laptop, scrolling figures, plans on a phone and a team strip.",
-  "book-appointment": "A booking section with a practitioner's profile, star ratings, two small charts and a day-and-time slot picker that confirms the appointment.",
+  "book-appointment": "A booking section with a practitioner's portrait, a day-and-time slot picker and a services price list that confirms the appointment.",
   "book-flip": "A 3D book component with realistic page turns, spine shifts, centre-fold shadows, leaf peeking and a toolbar of page controls.",
   "booking-card": "A booking panel for any card: a week-paged strip of days, grouped time slots, a button that reads the choice back, and an animated confirmation.",
   button: "An animated button with a glowing line that runs around its border, a click ripple, loading states and colours that follow your theme.",
@@ -142,7 +142,7 @@ const DESCRIPTIONS: Record<string, string> = {
   "split-flap": "A split-flap (Solari board) display with 3D flipping cards, split creases, hinge notches and synthesised click sounds.",
   "split-scroll-stepper": "A scroll-driven section of numbered accordion cards: the active step expands as you scroll while a sticky mockup beside it cross-fades to match.",
   "tech-stack": "A tabbed \"Our stack\" or integrations card: a sliding pill between categories, hoverable tool tiles that blur in, plus a logo-strip look for heroes and footers.",
-  wallet: "A wallet component with three cards that rise from a pocket in a spring-staggered sequence on hover, a thumb scoop and a balance privacy toggle.",
+  wallet: "Four wallet components: a pocket that fans three cards on hover, an Apple Wallet style card stack, a multi-currency balance card and a savings wallet with goal pots you move money between.",
   wizard: "A multi-step wizard card with a gliding step rail, selectable option cards, blur transitions and an animated height, in plain CSS and the Web Animations API.",
 };
 

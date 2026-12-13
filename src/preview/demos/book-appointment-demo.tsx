@@ -14,33 +14,18 @@ const DOCTOR = {
   photoAlt: "Portrait of Dr. Priya Nair wearing a lab coat and stethoscope",
   rating: 4.8,
   reviews: 38,
-  summary:
-    "Reviewers call Dr. Nair careful and approachable. Her heart-care knowledge and plain-spoken answers stand out; some note slow replies to phone messages.",
-  location: "Brooklyn, NY, Riverside Heart & Medical Group",
-  phone: "(718) 555-0142",
-  email: "drnair@example.com",
-  languages: "English, Hindi",
+  summary: "Careful, approachable and plain-spoken about heart care.",
+  location: "Brooklyn, NY",
 };
 
-const SCORES = [
-  { label: "Punctuality", value: 4.63 },
-  { label: "Warmth and care", value: 4.19 },
-  { label: "Explains things well", value: 4.74 },
-];
+const BG_IMAGE =
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1600,c_limit/v1790146210/photo-1506744038136-46273834b3fb-1790146212208.jpg";
 
-const VISIT_REASONS = [
-  { label: "Blood pressure care", value: 35 },
-  { label: "Heart health check-ups", value: 25 },
-  { label: "Heart failure follow-up", value: 22 },
-  { label: "Chest pain workup", value: 18 },
-];
-
-const ACTIVITIES = [
-  { label: "Clinic", value: 47 },
-  { label: "Studies", value: 24 },
-  { label: "Mentoring", value: 16 },
-  { label: "Paperwork", value: 10 },
-  { label: "Other", value: 3 },
+const SERVICES = [
+  { name: "First consultation", description: "A full history, exam and a written plan.", duration: "45 min", price: "From $180", popular: true },
+  { name: "Follow-up visit", description: "Review results and adjust treatment.", duration: "30 min", price: "From $110" },
+  { name: "ECG and blood pressure review", description: "Same-day tracing, read in the room.", duration: "20 min", price: "From $75" },
+  { name: "Video check-in", description: "A short call from home.", duration: "15 min", price: "From $60" },
 ];
 
 const SLOT_GROUPS = [
@@ -58,21 +43,20 @@ export default function BookAppointmentDemo({
   rounded = true,
   variant = "glass",
 }: {
-  /** Round the page corners — off when it fills the viewport. */
+  /** Round the page corners, off when it fills the viewport. */
   rounded?: boolean;
   variant?: SurfaceVariant;
 }) {
   return (
     <BookAppointment
       variant={variant}
+      {...(variant === "glass" ? { bgImage: BG_IMAGE } : {})}
       practitioner={DOCTOR}
-      scores={SCORES}
-      visitReasons={VISIT_REASONS}
-      activities={ACTIVITIES}
+      services={SERVICES}
       slotGroups={SLOT_GROUPS}
       unavailable={(d) => d.getDay() === 0}
       onBook={() => new Promise((resolve) => setTimeout(resolve, 900))}
-      className={cn("max-w-6xl", rounded && "rounded-[36px]")}
+      className={cn("max-w-5xl", rounded && "rounded-[36px]")}
     />
   );
 }

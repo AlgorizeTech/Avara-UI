@@ -28,6 +28,7 @@ import { cn } from "@/lib/utils";
 import { Button } from "../ui/button";
 import { buttonVariants } from "../ui/button-variants";
 import { SelectBlock } from "./SelectBlock";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "./DialogBlock";
 
 type BrandIcon = (props: { className?: string }) => React.ReactElement;
 
@@ -2354,6 +2355,13 @@ const MODAL_SURFACE: Record<Tone, string> = {
   liquid: `${LIQUID_ROUND} text-white shadow-[0_25px_60px_rgba(0,0,0,0.5)]`,
 };
 
+/** The drop that grows out of the trigger wears the same skin as the panel it becomes. */
+const MODAL_DROP: Record<Tone, string> = {
+  plain: "",
+  glass: "bg-white/50 ring-0 backdrop-blur-3xl dark:bg-black/60",
+  liquid: "bg-neutral-900/80 ring-0 backdrop-blur-xl",
+};
+
 export default function CalendarDashboard({
   variant = "default",
   color = "default",
@@ -2634,8 +2642,11 @@ export default function CalendarDashboard({
 
   // Modal Handlers
   const returnFocusRef = useRef<HTMLElement | null>(null);
+  // The dialog grows out of this and keeps it through the exit, after returnFocusRef is cleared.
+  const modalTriggerRef = useRef<HTMLElement | null>(null);
   const rememberFocus = () => {
     returnFocusRef.current = document.activeElement as HTMLElement | null;
+    modalTriggerRef.current = returnFocusRef.current === document.body ? null : returnFocusRef.current;
   };
 
   const openAddModalForDate = (dateKey: string, timeStr?: string) => {
@@ -2683,18 +2694,17 @@ export default function CalendarDashboard({
     returnFocusRef.current = null;
   };
 
-  // Escape closes whatever is on top: the form, then a popover, then the drawer.
+  // Escape closes whatever is on top: a popover, then the drawer. The form is a Dialog and handles its own.
   useEffect(() => {
-    if (!isAddModalOpen && !activePopupEventId && !isMobileSidebarOpen) return;
+    if (!activePopupEventId && !isMobileSidebarOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
-      if (isAddModalOpen) closeModal();
-      else if (activePopupEventId) setActivePopupEventId(null);
+      if (activePopupEventId) setActivePopupEventId(null);
       else setIsMobileSidebarOpen(false);
     };
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
-  }, [isAddModalOpen, activePopupEventId, isMobileSidebarOpen]);
+  }, [activePopupEventId, isMobileSidebarOpen]);
 
   const handleSaveEvent = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -3278,19 +3288,15 @@ export default function CalendarDashboard({
         </main>
       </div>
 
-      {/* --- ADD / EDIT EVENT MODAL --- */}
-      {isAddModalOpen && (
-        <div
-          className="avara-cal-fade fixed inset-0 z-[100] flex cursor-pointer items-center justify-center bg-black/40 p-4 backdrop-blur-sm"
-          onClick={closeModal}
+      {/* --- ADD / EDIT EVENT MODAL: the house Dialog, grown out of the control that opened it --- */}
+      <Dialog open={isAddModalOpen} onOpenChange={(next) => !next && closeModal()} triggerRef={modalTriggerRef}>
+        {/* Overflow stays visible: the date, time and select popovers float past the card. */}
+        <DialogContent
+          size="sm"
+          closeButton={false}
+          dropClassName={MODAL_DROP[tone]}
+          className={cn("overflow-visible", MODAL_SURFACE[tone], tone !== "plain" && "ring-0")}
         >
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby={`${titleId}-heading`}
-            className={cn("avara-cal-pop relative w-full max-w-md cursor-default", MODAL_SURFACE[tone])}
-            onClick={(e) => e.stopPropagation()}
-          >
             {isLiquidGlass && (
               <>
                 <LiquidBackdrop rounded={LIQUID_ROUND} dim="bg-black/40 dark:bg-black/60" glow />
@@ -3309,30 +3315,26 @@ export default function CalendarDashboard({
             )}
 
             <div className="relative z-40 flex flex-1 flex-col">
-              <div className="flex items-center justify-between gap-3 px-6 pt-6">
-                <h3
-                  id={`${titleId}-heading`}
-                  className="avara-cal-rise text-lg font-semibold"
-                  style={at(60)}
-                >
+              <DialogHeader className="relative">
+                <DialogTitle className={TEXT[tone]}>
                   {isEditing ? "Update" : "Add New"} {isNoteModal ? "Note" : "Event"}
-                </h3>
+                </DialogTitle>
                 <button
                   type="button"
+                  data-arrive=""
                   onClick={closeModal}
                   aria-label="Close"
                   className={cn(
-                    `avara-cal-rise inline-flex size-9 cursor-pointer items-center justify-center rounded-full transition-[background-color,transform] duration-500 ${SOFT} active:scale-95`,
+                    `absolute right-4 top-2 inline-flex size-9 cursor-pointer items-center justify-center rounded-full transition-[background-color,transform] duration-500 ${SOFT} active:scale-95 sm:top-4`,
                     FOCUS,
                     WELL_BUTTON[tone],
                   )}
-                  style={at(80)}
                 >
                   <X className="size-4" />
                 </button>
-              </div>
-              <form onSubmit={handleSaveEvent} className="space-y-4 p-6">
-                <div className="avara-cal-rise" style={at(120)}>
+              </DialogHeader>
+              <form data-dialog-body="" onSubmit={handleSaveEvent} className="space-y-4 px-6 pb-6 pt-2">
+                <div >
                   <label htmlFor={`${titleId}-title`} className={labelClass}>
                     {isNoteModal ? "Note Title" : "Event Title"}
                   </label>
@@ -3352,14 +3354,13 @@ export default function CalendarDashboard({
                   />
                 </div>
                 <div
-                  className="avara-cal-rise grid grid-cols-2 gap-4"
-                  style={at(170)}
+                  className="grid grid-cols-2 gap-4"
                 >
                   <CustomDatePicker value={modalDate} onChange={setModalDate} variant={variant} theme={theme} />
                   <CustomTimePicker value={modalTime} onChange={setModalTime} variant={variant} theme={theme} />
                 </div>
                 {isNoteModal ? (
-                  <div className="avara-cal-rise space-y-4" style={at(220)}>
+                  <div className="space-y-4">
                     <div>
                       <span className={labelClass}>Note Type</span>
                       <input type="hidden" name="noteType" value={noteType} />
@@ -3390,7 +3391,7 @@ export default function CalendarDashboard({
                     </div>
                   </div>
                 ) : (
-                <div className="avara-cal-rise grid grid-cols-2 gap-4" style={at(220)}>
+                <div className="grid grid-cols-2 gap-4">
                   <div>
                     <span className={labelClass}>Event Type</span>
                     <input type="hidden" name="type" value={eventType} />
@@ -3415,7 +3416,7 @@ export default function CalendarDashboard({
                   </div>
                 </div>
                 )}
-                <div className="avara-cal-rise flex items-center justify-end gap-3 pt-2" style={at(270)}>
+                <div className="flex items-center justify-end gap-3 pt-2">
                   <button
                     type="button"
                     onClick={closeModal}
@@ -3440,9 +3441,8 @@ export default function CalendarDashboard({
                 </div>
               </form>
             </div>
-          </div>
-        </div>
-      )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

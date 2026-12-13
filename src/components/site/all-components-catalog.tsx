@@ -104,7 +104,7 @@ const COMPONENT_META: Record<
 	folder: { countText: "Tactile File Folder", illustrationType: "folder" },
 	form: { countText: "Validated Forms", illustrationType: "form" },
 	"star-rating": { countText: "Rating Stars", illustrationType: "star-rating" },
-	"audio-player": { countText: "Audio Hero & Bar", illustrationType: "hero-videoplayer" },
+	"audio-player": { countText: "Audio Players", illustrationType: "hero-videoplayer" },
 	"video-player": { countText: "Video Players", illustrationType: "hero-videoplayer" },
 	"image-compare": { countText: "Before & After Slider", illustrationType: "image-compare" },
 	input: { countText: "Text & Fields", illustrationType: "input" },

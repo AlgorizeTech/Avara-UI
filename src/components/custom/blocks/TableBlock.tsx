@@ -1,49 +1,54 @@
 "use client";
 
+import { type ReactNode, useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import {
-  type ButtonHTMLAttributes,
-  type KeyboardEvent,
-  type ReactNode,
-  useCallback,
-  useEffect,
-  useId,
-  useLayoutEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
-import {
-  ArrowUpIcon,
-  CheckIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
-  ChevronsUpDownIcon,
-  MinusIcon,
-  SearchIcon,
-  XIcon,
+  DownloadIcon,
+  SlidersHorizontalIcon,
 } from "@/components/custom/ui/animated-icons";
+import {
+  ALIGN,
+  SOFT,
+  TD,
+  TH,
+  TRAY,
+  WELL,
+  type PillItem,
+  TableAction,
+  type TableAlign,
+  TableCheckbox,
+  TableMenu,
+  type TableMenuItem,
+  TablePillTrack,
+  TableSearch,
+  useRowExit,
+  TableSelectionBar,
+  TableSortButton,
+  downloadCsv,
+  tableExportItems,
+  type TableExportScope,
+} from "@/components/custom/ui/table-parts";
 import { blurIn, useBlurReveal, useHoverPill } from "@/lib/animate";
 import { cn } from "@/lib/utils";
 
-/* -------------------------------------------------------------------------- */
-/*  Shared look (DESIGN.md): tray, well, soft settle                          */
-/* -------------------------------------------------------------------------- */
-
-const SOFT = "ease-[cubic-bezier(0.22,1,0.36,1)]";
-const FOCUS =
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
-const WELL = "bg-[#F7F7F6] dark:bg-background/50";
-const WELL_HOVER = "hover:bg-[#EFEFED] dark:hover:bg-background/70";
-const TRAY =
-  "rounded-[1.75rem] bg-card ring-1 ring-[#F7F7F6] dark:ring-border/60 shadow-[0_1px_2px_rgb(0_0_0/0.04),0_18px_40px_-24px_rgb(0_0_0/0.22)]";
-const PILL =
-  "bg-card shadow-[0_1px_2px_rgba(0,0,0,0.06),0_6px_14px_-6px_rgba(0,0,0,0.16)]";
+export {
+  TableAction,
+  TableBadge,
+  TableMenu,
+  TableNotice,
+  TablePerson,
+  downloadCsv,
+  type TableActionProps,
+  type TableAlign,
+  type TableBadgeTone,
+  type TableMenuItem,
+  type TablePersonProps,
+} from "@/components/custom/ui/table-parts";
 
 /* -------------------------------------------------------------------------- */
 /*  Types                                                                     */
 /* -------------------------------------------------------------------------- */
-
-export type TableAlign = "left" | "center" | "right";
 
 export interface TableColumn<T> {
   /** Unique id. Also the field read by default for the cell, search and sort. */
@@ -56,6 +61,12 @@ export interface TableColumn<T> {
   align?: TableAlign;
   /** Extra classes for the header and every cell of this column. */
   className?: string;
+  /** Name in the Columns menu and the CSV header. Defaults to `header` when that is text, else `key`. */
+  label?: string;
+  /** The value written to the CSV. Defaults to the `key` field. A column with neither is left out of the export. */
+  exportValue?: (row: T) => string | number;
+  /** `false` keeps the column out of the Columns menu, so it can never be hidden. */
+  hideable?: boolean;
 }
 
 export interface TableTab<T> {
@@ -84,8 +95,16 @@ export interface TableProps<T> {
   /** Show a checkbox on every row. */
   selectable?: boolean;
   /** Content of the bar that appears once rows are selected. */
+  /** Floating popup content shown after the selection bar, such as a `TableNotice` with Undo. */
+  overlay?: ReactNode;
   selectionActions?: (selected: T[], clear: () => void) => ReactNode;
   onSelectionChange?: (selected: T[]) => void;
+  /** Adds an Export menu: every row, the rows left after search and tabs, or the selected rows, as CSV. */
+  exportable?: boolean;
+  /** File name for the CSV, without the extension. */
+  exportFileName?: string;
+  /** Adds a Columns menu that shows and hides columns. */
+  columnToggle?: boolean;
   /** Shown when no row matches. */
   empty?: ReactNode;
   /** Accessible name when there is no `title`. */
@@ -98,22 +117,6 @@ type SortState = { key: string; dir: "asc" | "desc" } | null;
 /* -------------------------------------------------------------------------- */
 /*  Helpers                                                                   */
 /* -------------------------------------------------------------------------- */
-
-/** The header cells join into one rounded well band above the rows. */
-const TH =
-  "bg-[#F7F7F6] py-2.5 text-xs font-medium text-muted-foreground first:rounded-l-[1.25rem] last:rounded-r-[1.25rem] dark:bg-background/50";
-
-const ALIGN: Record<TableAlign, string> = {
-  left: "text-left",
-  center: "text-center",
-  right: "text-right",
-};
-
-const JUSTIFY: Record<TableAlign, string> = {
-  left: "justify-start",
-  center: "justify-center",
-  right: "justify-end",
-};
 
 const fieldOf = (row: unknown, key: string) => (row as Record<string, unknown>)[key];
 
@@ -133,293 +136,8 @@ function sortValue<T>(column: TableColumn<T>, row: T): string | number {
 }
 
 /* -------------------------------------------------------------------------- */
-/*  Pill track: tabs and page numbers share one sliding indicator             */
-/* -------------------------------------------------------------------------- */
-
-interface PillItem {
-  value: string;
-  label: ReactNode;
-  count?: number;
-  ariaLabel?: string;
-}
-
-function PillTrack({
-  items,
-  value,
-  onChange,
-  label,
-  kind,
-}: {
-  items: PillItem[];
-  value: string;
-  onChange: (value: string) => void;
-  label: string;
-  kind: "tabs" | "pages";
-}) {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const optionRefs = useRef<Record<string, HTMLButtonElement | null>>({});
-  const { containerProps, pillRef: hoverPillRef, hide } = useHoverPill<HTMLDivElement>();
-  const [pill, setPill] = useState<{ left: number; width: number } | null>(null);
-  const signature = items.map((item) => item.value).join("|");
-
-  useLayoutEffect(() => {
-    const measure = () => {
-      const el = optionRefs.current[value];
-      if (!el) return;
-      const next = { left: el.offsetLeft, width: el.offsetWidth };
-      setPill((prev) =>
-        prev && prev.left === next.left && prev.width === next.width ? prev : next,
-      );
-    };
-    measure();
-    const track = trackRef.current;
-    if (!track || typeof ResizeObserver === "undefined") return;
-    const observer = new ResizeObserver(measure);
-    observer.observe(track);
-    return () => observer.disconnect();
-  }, [value, signature]);
-
-  // The options under a resting pointer change when the list does.
-  useEffect(() => hide(), [signature, hide]);
-
-  const onKeyDown = (event: KeyboardEvent, index: number) => {
-    if (kind !== "tabs") return;
-    if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
-    event.preventDefault();
-    const step = event.key === "ArrowRight" ? 1 : items.length - 1;
-    const next = items[(index + step) % items.length];
-    onChange(next.value);
-    optionRefs.current[next.value]?.focus();
-  };
-
-  return (
-    <div
-      {...containerProps}
-      ref={trackRef}
-      role={kind === "tabs" ? "tablist" : "group"}
-      aria-label={label}
-      className={cn(
-        "relative flex max-w-full shrink-0 rounded-full p-1 text-sm font-medium [overflow-x:auto] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
-        WELL,
-      )}
-    >
-      <span
-        ref={hoverPillRef}
-        aria-hidden
-        className="pointer-events-none absolute left-0 top-0 rounded-full bg-foreground/[0.06] opacity-0"
-      />
-      {pill && (
-        <span
-          aria-hidden
-          className={cn(
-            "pointer-events-none absolute inset-y-1 rounded-full transition-[left,width] duration-700 motion-reduce:transition-none",
-            SOFT,
-            PILL,
-          )}
-          style={{ left: pill.left, width: pill.width }}
-        />
-      )}
-      {items.map((item, index) => {
-        const active = item.value === value;
-        return (
-          <button
-            key={item.value}
-            ref={(el) => {
-              optionRefs.current[item.value] = el;
-            }}
-            type="button"
-            data-pill
-            role={kind === "tabs" ? "tab" : undefined}
-            aria-selected={kind === "tabs" ? active : undefined}
-            aria-current={kind === "pages" && active ? "page" : undefined}
-            aria-label={item.ariaLabel}
-            tabIndex={kind === "tabs" && !active ? -1 : 0}
-            onClick={() => onChange(item.value)}
-            onKeyDown={(event) => onKeyDown(event, index)}
-            className={cn(
-              "relative z-10 flex shrink-0 items-center gap-2 rounded-full px-3.5 py-1.5 tabular-nums transition-colors duration-500",
-              SOFT,
-              FOCUS,
-              active ? "text-foreground" : "text-muted-foreground hover:text-foreground",
-            )}
-          >
-            {item.label}
-            {item.count !== undefined && (
-              <span
-                className={cn(
-                  "text-xs transition-colors duration-500",
-                  SOFT,
-                  active ? "text-foreground/70" : "text-muted-foreground/70",
-                )}
-              >
-                {item.count}
-              </span>
-            )}
-          </button>
-        );
-      })}
-    </div>
-  );
-}
-
-/* -------------------------------------------------------------------------- */
 /*  Small parts                                                               */
 /* -------------------------------------------------------------------------- */
-
-function Checkbox({
-  state,
-  onChange,
-  label,
-}: {
-  state: boolean | "mixed";
-  onChange: () => void;
-  label: string;
-}) {
-  const on = state !== false;
-  return (
-    <button
-      type="button"
-      role="checkbox"
-      aria-checked={state}
-      aria-label={label}
-      onClick={onChange}
-      className={cn(
-        "grid size-5 place-items-center rounded-md transition-[background-color,color,transform] duration-500 active:scale-[0.94]",
-        SOFT,
-        FOCUS,
-        on
-          ? "bg-primary text-primary-foreground"
-          : "bg-foreground/10 hover:bg-foreground/15",
-      )}
-    >
-      {state === true && <CheckIcon className="size-3.5" animated={false} animateOnMount />}
-      {state === "mixed" && <MinusIcon className="size-3.5" animated={false} animateOnMount />}
-    </button>
-  );
-}
-
-export interface TableActionProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  /** Icon shown before the label, or alone when there are no children. */
-  icon?: ReactNode;
-  /** Colours the action as destructive. */
-  danger?: boolean;
-  /** The one main action: filled with the primary colour. */
-  primary?: boolean;
-}
-
-/** A round well-coloured button for row and selection actions. */
-export function TableAction({ icon, danger, primary, className, children, type = "button", ...rest }: TableActionProps) {
-  return (
-    <button
-      type={type}
-      {...rest}
-      className={cn(
-        "inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-full text-sm font-medium transition-[background-color,color,transform] duration-500 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-55",
-        SOFT,
-        FOCUS,
-        primary ? "bg-primary text-primary-foreground hover:bg-primary/90" : cn(WELL, WELL_HOVER),
-        children ? "px-3.5" : "w-8",
-        !primary && (danger ? "text-destructive" : "text-foreground"),
-        className,
-      )}
-    >
-      {icon}
-      {children}
-    </button>
-  );
-}
-
-const hueOf = (name: string) => {
-  let hash = 0;
-  for (let i = 0; i < name.length; i++) hash = (hash * 31 + name.charCodeAt(i)) % 360;
-  return hash;
-};
-
-export interface TablePersonProps {
-  name: string;
-  /** Second line, usually an email. */
-  detail?: string;
-  /** A photo. Without one the initials show on a colour that stays the same for the name. */
-  image?: string;
-}
-
-/** The avatar, name and detail cell. */
-export function TablePerson({ name, detail, image }: TablePersonProps) {
-  const initials = name
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase())
-    .join("");
-  return (
-    <div className="flex min-w-0 items-center gap-3">
-      {image ? (
-        <img src={image} alt="" className="size-9 shrink-0 rounded-full object-cover" />
-      ) : (
-        <span
-          aria-hidden
-          className="grid size-9 shrink-0 place-items-center rounded-full text-xs font-semibold text-white"
-          style={{ background: `oklch(0.62 0.15 ${hueOf(name)})` }}
-        >
-          {initials}
-        </span>
-      )}
-      <div className="min-w-0">
-        <p className="truncate text-sm font-medium text-foreground">{name}</p>
-        {detail && <p className="truncate text-xs text-muted-foreground">{detail}</p>}
-      </div>
-    </div>
-  );
-}
-
-export type TableBadgeTone = "neutral" | "success" | "warning" | "danger" | "info";
-
-const BADGE: Record<TableBadgeTone, { chip: string; dot: string }> = {
-  neutral: { chip: "bg-foreground/[0.06] text-foreground", dot: "bg-muted-foreground/60" },
-  success: { chip: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400", dot: "bg-emerald-500" },
-  warning: { chip: "bg-amber-500/12 text-amber-700 dark:text-amber-400", dot: "bg-amber-500" },
-  danger: { chip: "bg-rose-500/10 text-rose-700 dark:text-rose-400", dot: "bg-rose-500" },
-  info: { chip: "bg-sky-500/10 text-sky-700 dark:text-sky-400", dot: "bg-sky-500" },
-};
-
-/** A status chip: a tinted pill with a small tone dot. */
-export function TableBadge({
-  tone = "neutral",
-  children,
-}: {
-  tone?: TableBadgeTone;
-  children: ReactNode;
-}) {
-  return (
-    <span className={cn("inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium", BADGE[tone].chip)}>
-      <span aria-hidden className={cn("size-1.5 rounded-full", BADGE[tone].dot)} />
-      {children}
-    </span>
-  );
-}
-
-function BatchBar({ count, children, onClear }: { count: number; children: ReactNode; onClear: () => void }) {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (ref.current) blurIn([ref.current], 0, 0);
-  }, []);
-  return (
-    <div
-      ref={ref}
-      role="region"
-      aria-label="Selected rows"
-      className={cn("mx-3 mb-3 flex flex-wrap items-center gap-3 rounded-[1.25rem] px-4 py-2.5", WELL)}
-    >
-      <p className="text-sm font-medium tabular-nums text-foreground" aria-live="polite">
-        {count} selected
-      </p>
-      <div className="ml-auto flex flex-wrap items-center gap-2">
-        {children}
-        <TableAction aria-label="Clear selection" icon={<XIcon className="size-4" />} onClick={onClear} />
-      </div>
-    </div>
-  );
-}
 
 /* -------------------------------------------------------------------------- */
 /*  Table                                                                     */
@@ -427,7 +145,7 @@ function BatchBar({ count, children, onClear }: { count: number; children: React
 
 export function Table<T>({
   rows,
-  columns,
+  columns: allColumns,
   getRowId,
   title,
   description,
@@ -438,7 +156,11 @@ export function Table<T>({
   pageSize = 8,
   selectable = false,
   selectionActions,
+  overlay,
   onSelectionChange,
+  exportable = false,
+  exportFileName = "table",
+  columnToggle = false,
   empty,
   label,
   className,
@@ -454,6 +176,8 @@ export function Table<T>({
   const [sort, setSort] = useState<SortState>(null);
   const [page, setPage] = useState(1);
   const [selected, setSelected] = useState<ReadonlySet<string>>(new Set());
+  const [hidden, setHidden] = useState<ReadonlySet<string>>(new Set());
+  const columns = useMemo(() => allColumns.filter((column) => !hidden.has(column.key)), [allColumns, hidden]);
 
   const idOf = useCallback(
     (row: T, index: number) => {
@@ -478,7 +202,7 @@ export function Table<T>({
   );
 
   const sorted = useMemo(() => {
-    const column = sort ? columns.find((item) => item.key === sort.key) : undefined;
+    const column = sort ? allColumns.find((item) => item.key === sort.key) : undefined;
     if (!sort || !column) return filtered;
     const sign = sort.dir === "asc" ? 1 : -1;
     return [...filtered].sort((a, b) => {
@@ -487,7 +211,7 @@ export function Table<T>({
       if (typeof left === "number" && typeof right === "number") return (left - right) * sign;
       return String(left).localeCompare(String(right), undefined, { numeric: true }) * sign;
     });
-  }, [filtered, sort, columns]);
+  }, [filtered, sort, allColumns]);
 
   const pageCount = pageSize > 0 ? Math.max(1, Math.ceil(sorted.length / pageSize)) : 1;
   const current = Math.min(page, pageCount);
@@ -496,7 +220,8 @@ export function Table<T>({
   const to = pageSize > 0 ? Math.min(current * pageSize, sorted.length) : sorted.length;
 
   // Rows blur in again whenever the visible set changes, not on every keystroke.
-  const swapKey = `${current}|${tab}|${sort?.key}${sort?.dir}|${visible.map((entry) => entry.id).join(",")}`;
+  const exit = useRowExit(visible, (entry) => entry.id, `${current}|${tab}|${query}|${sort?.key}${sort?.dir}`, bodyRef);
+  const swapKey = `${current}|${tab}|${sort?.key}${sort?.dir}|${exit.settledKey}`;
   const lastKey = useRef(swapKey);
   useEffect(() => {
     if (lastKey.current === swapKey) return;
@@ -557,10 +282,43 @@ export function Table<T>({
   }, [current, pageCount]);
 
   const colSpan = columns.length + (selectable ? 1 : 0);
-  const hasToolbar = (tabs && tabs.length > 0) || searchable;
+  const hasToolbar = (tabs && tabs.length > 0) || searchable || exportable || columnToggle;
+
+  const labelOf = (column: TableColumn<T>) =>
+    column.label ?? (typeof column.header === "string" ? column.header : column.key);
+
+  // CSV: the visible columns that carry data (an actions column has none), for the chosen rows.
+  const exportRows = (scope: TableExportScope) => {
+    const chosen =
+      scope === "all" ? indexed.map((entry) => entry.row) : scope === "filtered" ? sorted.map((entry) => entry.row) : selectedRows;
+    const exported = columns.filter(
+      (column) => column.exportValue || indexed.some((entry) => fieldOf(entry.row, column.key) !== undefined),
+    );
+    downloadCsv(
+      exportFileName,
+      exported.map(labelOf),
+      chosen.map((row) =>
+        exported.map((column) => (column.exportValue ? column.exportValue(row) : textOf(fieldOf(row, column.key)))),
+      ),
+    );
+  };
+
+  const columnItems: TableMenuItem[] = allColumns.filter((column) => column.hideable !== false).map((column) => ({
+    label: labelOf(column),
+    checked: !hidden.has(column.key),
+    // The last visible column stays, so the table never goes blank.
+    disabled: !hidden.has(column.key) && columns.length === 1,
+    onSelect: () =>
+      setHidden((prev) => {
+        const next = new Set(prev);
+        if (!next.delete(column.key)) next.add(column.key);
+        return next;
+      }),
+  }));
 
   return (
     <section
+      data-table-card
       ref={rootRef}
       data-reveal-root
       aria-labelledby={title ? titleId : undefined}
@@ -584,7 +342,7 @@ export function Table<T>({
       {hasToolbar && (
         <div data-reveal className="flex flex-wrap items-center justify-between gap-3 px-6 pt-5">
           {tabs && tabs.length > 0 && (
-            <PillTrack
+            <TablePillTrack
               kind="tabs"
               label="Filter rows"
               value={tab}
@@ -595,47 +353,49 @@ export function Table<T>({
               items={tabs.map((item) => ({ value: item.value, label: item.label, count: tabCounts[item.value] }))}
             />
           )}
-          {searchable && (
-            <label
-              className={cn(
-                "ml-auto flex h-10 w-full min-w-0 items-center gap-2 rounded-full px-4 text-sm transition-shadow duration-500 focus-within:ring-2 focus-within:ring-ring sm:w-64",
-                SOFT,
-                WELL,
-              )}
-            >
-              <SearchIcon className="size-4 shrink-0 text-muted-foreground" />
-              <input
-                type="search"
-                value={query}
-                onChange={(event) => {
-                  setQuery(event.target.value);
-                  setPage(1);
-                }}
-                placeholder={searchPlaceholder}
-                aria-label={searchPlaceholder}
-                className="min-w-0 flex-1 bg-transparent text-foreground outline-none placeholder:text-muted-foreground [&::-webkit-search-cancel-button]:hidden"
-              />
-              {query && (
-                <button
-                  type="button"
-                  aria-label="Clear search"
-                  onClick={() => {
-                    setQuery("");
+          {(searchable || exportable || columnToggle) && (
+            <div className="ml-auto flex w-full min-w-0 flex-wrap items-center justify-end gap-2 sm:w-auto">
+              {searchable && (
+                <TableSearch
+                  value={query}
+                  placeholder={searchPlaceholder}
+                  onChange={(value) => {
+                    setQuery(value);
                     setPage(1);
                   }}
-                  className={cn("grid size-5 shrink-0 place-items-center rounded-full text-muted-foreground hover:text-foreground", FOCUS)}
-                >
-                  <XIcon className="size-3.5" />
-                </button>
+                />
               )}
-            </label>
+              {columnToggle && (
+                <TableMenu
+                  title="Show columns"
+                  icon={<SlidersHorizontalIcon className="size-4" />}
+                  items={columnItems}
+                >
+                  Columns
+                </TableMenu>
+              )}
+              {exportable && (
+                <TableMenu
+                  title="Export as CSV"
+                  icon={<DownloadIcon className="size-4" />}
+                  items={tableExportItems({
+                    total: indexed.length,
+                    filtered: sorted.length,
+                    selected: selected.size,
+                    onExport: exportRows,
+                  })}
+                >
+                  Export
+                </TableMenu>
+              )}
+            </div>
           )}
         </div>
       )}
 
       <div
         {...containerProps}
-        className="relative mt-4 px-3 [overflow-x:auto] [scrollbar-width:thin]"
+        className="relative mt-4 px-3 [overflow-x:auto] [overflow-y:hidden] [scrollbar-width:thin]"
       >
         <span
           ref={pillRef}
@@ -647,7 +407,7 @@ export function Table<T>({
             <tr>
               {selectable && (
                 <th scope="col" className={cn(TH, "w-12 pl-4 pr-1 text-left")}>
-                  <Checkbox state={headState} onChange={togglePage} label="Select all rows on this page" />
+                  <TableCheckbox state={headState} onChange={togglePage} label="Select all rows on this page" />
                 </th>
               )}
               {columns.map((column) => {
@@ -662,27 +422,9 @@ export function Table<T>({
                     className={cn(TH, "px-4", ALIGN[align], column.className)}
                   >
                     {sortable ? (
-                      <button
-                        type="button"
-                        onClick={() => cycleSort(column.key)}
-                        className={cn(
-                          "group -mx-2.5 flex w-[calc(100%+1.25rem)] items-center gap-1.5 rounded-full px-2.5 py-0.5 transition-colors duration-500 hover:text-foreground",
-                          JUSTIFY[align],
-                          SOFT,
-                          FOCUS,
-                          dir && "text-foreground",
-                        )}
-                      >
+                      <TableSortButton align={align} dir={dir} onClick={() => cycleSort(column.key)}>
                         {column.header}
-                        {dir ? (
-                          <ArrowUpIcon
-                            animated={false}
-                            className={cn("size-3.5 transition-transform duration-500", SOFT, dir === "desc" && "rotate-180")}
-                          />
-                        ) : (
-                          <ChevronsUpDownIcon className="size-3.5 opacity-40 transition-opacity duration-500 group-hover:opacity-100" />
-                        )}
-                      </button>
+                      </TableSortButton>
                     ) : (
                       column.header
                     )}
@@ -695,25 +437,30 @@ export function Table<T>({
             <tr aria-hidden className="h-2">
               <td colSpan={colSpan} className="p-0" />
             </tr>
-            {visible.length === 0 ? (
+            {exit.rows.length === 0 ? (
               <tr>
                 <td colSpan={colSpan} className="px-4 py-14 text-center text-sm text-muted-foreground">
                   {empty ?? "No results match."}
                 </td>
               </tr>
             ) : (
-              visible.map(({ row, id }) => {
+              exit.rows.map(({ item: { row }, id, leaving }) => {
                 const checked = selected.has(id);
-                const cell = cn(
-                  "px-4 py-3 align-middle transition-colors duration-500 first:rounded-l-[1.25rem] last:rounded-r-[1.25rem]",
-                  SOFT,
-                  checked && WELL,
-                );
+                const cell = cn(TD, SOFT, checked && WELL);
                 return (
-                  <tr key={id} data-row data-pill aria-selected={selectable ? checked : undefined}>
+                  <tr
+                    key={id}
+                    data-row
+                    data-id={id}
+                    data-ghost={leaving ? "" : undefined}
+                    data-pill={leaving ? undefined : ""}
+                    aria-hidden={leaving || undefined}
+                    className={leaving ? "pointer-events-none" : undefined}
+                    aria-selected={selectable ? checked : undefined}
+                  >
                     {selectable && (
                       <td className={cn(cell, "w-12 pl-4 pr-1")}>
-                        <Checkbox state={checked} onChange={() => toggleRow(id)} label="Select row" />
+                        <TableCheckbox state={checked} onChange={() => toggleRow(id)} label="Select row" />
                       </td>
                     )}
                     {columns.map((column) => (
@@ -729,16 +476,8 @@ export function Table<T>({
         </table>
       </div>
 
-      {selectable && selected.size > 0 && (
-        <div className="mt-3">
-          <BatchBar count={selected.size} onClear={clearSelection}>
-            {selectionActions?.(selectedRows, clearSelection)}
-          </BatchBar>
-        </div>
-      )}
-
       {pageSize > 0 && (
-        <footer className="flex flex-wrap items-center justify-between gap-3 px-6 pb-5 pt-3">
+        <footer data-flip="pager" className="flex flex-wrap items-center justify-between gap-3 px-6 pb-5 pt-3">
           <p className="text-sm tabular-nums text-muted-foreground" aria-live="polite">
             {sorted.length === 0 ? "No rows" : `${from}–${to} of ${sorted.length}`}
           </p>
@@ -750,7 +489,7 @@ export function Table<T>({
                 icon={<ChevronLeftIcon className="size-4" />}
                 onClick={() => setPage(current - 1)}
               />
-              <PillTrack kind="pages" label="Pages" value={String(current)} onChange={(value) => setPage(Number(value))} items={pageItems} />
+              <TablePillTrack kind="pages" label="Pages" value={String(current)} onChange={(value) => setPage(Number(value))} items={pageItems} />
               <TableAction
                 aria-label="Next page"
                 disabled={current === pageCount}
@@ -762,6 +501,13 @@ export function Table<T>({
         </footer>
       )}
       {pageSize <= 0 && <div className="h-3" />}
+
+      {selectable && (
+        <TableSelectionBar count={selected.size} onClear={clearSelection}>
+          {selectionActions?.(selectedRows, clearSelection)}
+        </TableSelectionBar>
+      )}
+      {overlay}
     </section>
   );
 }

@@ -2,98 +2,84 @@
 
 import React from "react";
 import {
-  Compass,
-  Palette,
-  Cpu,
-  ShieldCheck,
-  Rocket,
-} from "lucide-react";
-import {
-  ArcProcess,
-  type ArcProcessStep,
-} from "@/components/custom/blocks/ArcProcessBlock";
-import { resolveAccent, accentStyle } from "@/lib/accent";
+  CompassIcon,
+  CpuIcon,
+  PaletteIcon,
+  RocketIcon,
+  ShieldCheckIcon,
+} from "@/components/custom/ui/animated-icons";
+import { ArcProcess, type ArcProcessStep } from "@/components/custom/blocks/ArcProcessBlock";
+import { isDefaultAccent, resolveAccent } from "@/lib/accent";
 
-const DEMO_PROCESS_STEPS: ArcProcessStep[] = [
+const STEPS: ArcProcessStep[] = [
   {
-    id: "step-1",
+    id: "discovery",
     stepNumber: "01",
     title: "Discovery & Strategic Roadmap",
     description:
-      "We map your technical roadmap, dissect core user journeys, and align architecture goals before writing a single line of code.",
-    icon: Compass,
+      "We map your roadmap, dissect core user journeys and align on architecture before a single line of code is written.",
+    icon: CompassIcon,
+    meta: "Week 1",
   },
   {
-    id: "step-2",
+    id: "prototype",
     stepNumber: "02",
     title: "Rapid Prototyping & Iteration",
     description:
-      "Interactive wireframes and tangible prototypes let you test assumptions early and refine user interactions with direct feedback.",
-    icon: Palette,
+      "Clickable prototypes let you test assumptions early and refine the experience with real feedback from real users.",
+    icon: PaletteIcon,
+    meta: "Weeks 2 to 3",
   },
   {
-    id: "step-3",
+    id: "build",
     stepNumber: "03",
     title: "Full-Stack Agile Engineering",
     description:
-      "Clean, type-safe implementation using modular components, robust state management, and enterprise-grade performance best practices.",
-    icon: Cpu,
+      "Type-safe, modular builds shipped in weekly increments, with a staging link you can open after every sprint.",
+    icon: CpuIcon,
+    meta: "Weeks 4 to 8",
   },
   {
-    id: "step-4",
+    id: "qa",
     stepNumber: "04",
     title: "Automated QA & Security Audit",
     description:
-      "Comprehensive end-to-end testing, accessibility compliance checks, and performance benchmarks to guarantee zero regression.",
-    icon: ShieldCheck,
+      "End-to-end tests, accessibility checks and performance budgets guard every release against regressions.",
+    icon: ShieldCheckIcon,
+    meta: "Week 9",
   },
   {
-    id: "step-5",
+    id: "launch",
     stepNumber: "05",
-    title: "Global Scale & Continuous Delivery",
+    title: "Launch & Continuous Delivery",
     description:
-      "Zero-downtime automated deployment pipelines with real-time telemetry, auto-scaling infrastructure, and continuous monitoring.",
-    icon: Rocket,
+      "Zero-downtime deploys with live telemetry, alerting and a 30-day support window after go-live.",
+    icon: RocketIcon,
+    meta: "Week 10",
   },
 ];
 
 export default function ArcProcessDemo({
-  variant = "arc-dock",
   highlightShape = "ribbon",
   themeColor,
   color,
 }: {
-  variant?: "arc-dock" | "default" | "semicircle";
   highlightShape?: "ribbon" | "wave" | "double" | "curve";
   themeColor?: string;
   color?: string;
 }) {
   const chosen = color || themeColor;
-  const isDefault = !chosen || chosen === "primary" || chosen === "default";
-  const resolved = resolveAccent(chosen);
-  const activeColor = !isDefault
-    ? (resolved || (chosen?.startsWith("#") ? chosen : chosen))
-    : undefined;
+  const accent = isDefaultAccent(chosen) ? undefined : (resolveAccent(chosen) ?? chosen);
 
   return (
-    <div
-      style={{
-        ...accentStyle(chosen),
-        ...(activeColor ? ({ "--theme-color": activeColor } as React.CSSProperties) : {}),
-      }}
-      className="w-full h-auto min-h-[480px] sm:min-h-[600px] lg:min-h-[720px] relative overflow-hidden flex flex-col items-center justify-start bg-white dark:bg-zinc-950 rounded-2xl border border-border/60 p-0 m-0"
-    >
-      <ArcProcess
-        variant={variant}
-        highlightShape={highlightShape}
-        badgeText="ENGINEERING LIFECYCLE"
-        title="A streamlined workflow built for"
-        highlightWord="workflow"
-        subtitle="teams shipping high-standard products"
-        steps={DEMO_PROCESS_STEPS}
-        themeColor={activeColor}
-        className="w-full"
-      />
-    </div>
+    <ArcProcess
+      highlightShape={highlightShape}
+      badgeText="How we work"
+      title="From first call to launch day in ten weeks"
+      highlightWord="ten weeks"
+      subtitle="A fixed, transparent process: you always know what ships next."
+      steps={STEPS}
+      themeColor={accent}
+    />
   );
 }

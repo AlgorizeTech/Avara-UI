@@ -8,7 +8,7 @@ url: https://avaraui.com/docs/nextjs/chart
 
 Animated bar, line, area, pie, donut and radar charts with hover tooltips, built without a charting library.
 
-One `data` array of `{ label, value }` drives the bar, line, pie and donut charts. Series charts (`multi-area`, `radar`) take `labels` and `series` instead, and two share charts, `donut-legend` and `stacked-bar`, are the ones on the [Book Appointment](https://avaraui.com/docs/nextjs/book-appointment) page.
+One `data` array of `{ label, value }` drives the bar, line, pie and donut charts. Series charts (`multi-area`, `radar`) take `labels` and `series` instead.
 
 ## Installation
 

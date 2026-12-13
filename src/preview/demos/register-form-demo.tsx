@@ -9,6 +9,12 @@ export default function RegisterFormDemo({
   color = "primary",
   ...props
 }: RegisterFormProps) {
+  // The flows are a single card with no ground of their own: render them bare,
+  // exactly as the usage code does.
+  if (variant === "stepped") {
+    return <RegisterForm key={color} variant={variant} color={color} {...props} />;
+  }
+
   const isFullBleed =
     variant === "split" ||
     variant === "scenic" ||

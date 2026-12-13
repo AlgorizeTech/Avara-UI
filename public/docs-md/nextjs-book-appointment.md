@@ -1,22 +1,131 @@
 ---
 title: "Shadcn Book Appointment"
-description: "Shadcn Book Appointment. A booking section with a practitioner's profile, star ratings."
+description: "A booking section with a practitioner's portrait, a day-and-time slot picker and a services price list that confirms the appointment. Free shadcn/ui block."
 url: https://avaraui.com/docs/nextjs/book-appointment
 ---
 
 # Shadcn Book Appointment
 
-A booking flow for a page that ends in an appointment: a practitioner's portrait and contact details, their scores as stars, two small charts, and a booking panel with a strip of days, time slots in groups, and a confirmation that draws itself in once the booking is made.
+A complete booking page: a portrait and introduction beside a day and time booker, then a services price list.
 
-`BookAppointment` is built from library pieces: the surface is [Glass Panel](https://avaraui.com/docs/nextjs/glass-panel), the scores are [Star Rating](https://avaraui.com/docs/nextjs/star-rating) and the booking panel is [Booking Card](https://avaraui.com/docs/nextjs/booking-card). Hand it a `practitioner`, some `slotGroups` and an `onBook`, and it lays the page out.
+## Installation
+
+Add the component by URL — no setup needed:
+
+```bash
+npx shadcn@latest add https://avaraui.com/r/book-appointment.json
+```
+
+Or register the @avara-ui registry once per project and add it by name:
+
+```bash
+npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
+npx shadcn@latest add @avara-ui/book-appointment
+```
+
+## Clinic booking page
+
+Pick a day and a time, then press Book.
+
+- `practitioner` fills the portrait, score and introduction.
+- `services` is the price list underneath; the one marked `popular` leads.
+- `slotGroups` are the times on offer; mark one `taken` to strike it through.
+- Return a promise from `onBook` to keep the button busy until the booking settles.
+
+```tsx
+"use client";
+
+import { BookAppointment } from "@/components/custom/blocks/BookAppointmentBlock";
+
+const DOCTOR = {
+  name: "Dr. Priya Nair, MD",
+  shortName: "Dr. Nair",
+  specialties: "Cardiology and general internal medicine",
+  practice: "Riverside Heart & Medical Group",
+  photo:
+    "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_687,c_limit/v1790145142/photo-1638202993928-7267aad84c31-1790145143494.jpg",
+  photoAlt: "Portrait of Dr. Priya Nair wearing a lab coat and stethoscope",
+  rating: 4.8,
+  reviews: 38,
+  summary: "Careful, approachable and plain-spoken about heart care.",
+  location: "Brooklyn, NY",
+};
+
+const BG_IMAGE =
+  "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_1600,c_limit/v1790146210/photo-1506744038136-46273834b3fb-1790146212208.jpg";
+
+const SERVICES = [
+  { name: "First consultation", description: "A full history, exam and a written plan.", duration: "45 min", price: "From $180", popular: true },
+  { name: "Follow-up visit", description: "Review results and adjust treatment.", duration: "30 min", price: "From $110" },
+  { name: "ECG and blood pressure review", description: "Same-day tracing, read in the room.", duration: "20 min", price: "From $75" },
+  { name: "Video check-in", description: "A short call from home.", duration: "15 min", price: "From $60" },
+];
+
+const SLOT_GROUPS = [
+  {
+    label: "Morning",
+    slots: [{ label: "9:00 AM" }, { label: "10:00 AM" }, { label: "11:00 AM", taken: true }],
+  },
+  {
+    label: "Afternoon",
+    slots: [{ label: "12:00 PM" }, { label: "1:00 PM" }, { label: "2:00 PM" }, { label: "3:00 PM", taken: true }],
+  },
+];
+
+export default function BookAppointmentPage() {
+  return (
+    <BookAppointment
+      variant="solid"
+      practitioner={DOCTOR}
+      services={SERVICES}
+      slotGroups={SLOT_GROUPS}
+      unavailable={(d) => d.getDay() === 0}
+      onBook={async ({ day, slot }) => {
+        await fetch("/api/book", { method: "POST", body: JSON.stringify({ day, slot }) });
+      }}
+      className="max-w-5xl rounded-[36px]"
+    />
+  );
+}
+```
+
+## Solid
+
+The same page on white cards with an ordinary shadow.
+
+- Set `variant="solid"` for plain white cards with no photo or aurora.
+
+## About Shadcn Book Appointment
+
+**What it is.** A booking page for a clinic, studio or consultant: the practitioner's portrait with their name, score and a line about them over its foot, and a day and time booker level with it, then a services price list with durations and starting prices. It is built from [Glass Panel](https://avaraui.com/docs/nextjs/glass-panel), [Star Rating](https://avaraui.com/docs/nextjs/star-rating) and [Booking Card](https://avaraui.com/docs/nextjs/booking-card), which install with it.
+
+**How it is built.** The two panels arrive in turn with a short CSS blur-and-rise and the portrait eases up on hover; no animation library is needed, and both hold still under `prefers-reduced-motion`. Days and slots are radio groups, taken slots and closed days are disabled, and colours come from your theme tokens, so `variant="glass"` and `variant="solid"` both follow the Themes presets.
+
+**When to use it.** Use it as the whole page of a one-person practice; keep the list to about six services. Give it `max-w-5xl`; below `md` the portrait stacks above the booker.
 
 ## For AI agents
+
+**When to use**
+
+- A clinic, salon, tutor or consultant page that ends in picking a day and time
+- A person or place shown large, next to a booker
+
+**When not to use**
+
+- Only the day and time booker inside another panel: use [Booking Card](https://avaraui.com/docs/nextjs/booking-card)
+- A plain star score or review list: use [Star Rating](https://avaraui.com/docs/nextjs/star-rating)
+
+**Agent notes**
+
+- Import `{ BookAppointment }` from `@/components/custom/blocks/BookAppointmentBlock`. Required: `practitioner`, `slotGroups`. Pass `onBook` to receive `{ day, slot }`.
+- `rating`, `reviews`, `summary` and `location` on `practitioner` are optional; so are `services` (`{ name, duration, price?, description?, popular? }`); with none the price list is not drawn.
+- The user must pick a look: ask whether they want `glass` (default, optional `bgImage`) or `solid`, then set `variant`.
 
 **Ask before you pick.** This page has 2 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
 
 All 2 options as live previews: https://avaraui.com/view/book-appointment
 
-**When to use it.** A booking page for a practitioner: portrait and contact details, scores as stars, two small charts and a day and time booker. Two surface treatments.
+**When to use it.** A booking page for a practitioner: portrait beside a day and time booker, then a services price list. Two surface treatments.
 
 **Gotchas:**
 
@@ -40,227 +149,6 @@ All 2 options as live previews: https://avaraui.com/view/book-appointment
    - Set these props: `{"variant":"solid"}`
    - Docs: https://avaraui.com/docs/nextjs/book-appointment#solid
 
-## Installation
-
-Add the component by URL — no setup needed:
-
-```bash
-npx shadcn@latest add https://avaraui.com/r/book-appointment.json
-```
-
-Or register the @avara-ui registry once per project and add it by name:
-
-```bash
-npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
-npx shadcn@latest add @avara-ui/book-appointment
-```
-
-## Clinic booking page
-
-Pick a day and a time, then press Book. The button stays busy while your `onBook` promise runs, then the confirmation draws itself in.
-
-- `practitioner` fills the portrait, contact list, name, overall score and summary. Contact rows are left out when their field is missing.
-- `slotGroups` are the times on offer, one group per entry. Mark a slot `taken` to show it struck through.
-- Return a promise from `onBook` and the button stays busy until it settles: resolve to show the confirmation, throw to drop back to the form.
-
-```tsx
-"use client";
-
-import { BookAppointment } from "@/components/custom/blocks/BookAppointmentBlock";
-
-const DOCTOR = {
-  name: "Dr. Priya Nair, MD",
-  shortName: "Dr. Nair",
-  specialties: "Cardiology and general internal medicine",
-  practice: "Riverside Heart & Medical Group",
-  photo:
-    "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_687,c_limit/v1790145142/photo-1638202993928-7267aad84c31-1790145143494.jpg",
-  photoAlt: "Portrait of Dr. Priya Nair wearing a lab coat and stethoscope",
-  rating: 4.8,
-  reviews: 38,
-  summary:
-    "Reviewers call Dr. Nair careful and approachable. Her heart-care knowledge and plain-spoken answers stand out; some note slow replies to phone messages.",
-  location: "Brooklyn, NY, Riverside Heart & Medical Group",
-  phone: "(718) 555-0142",
-  email: "drnair@example.com",
-  languages: "English, Hindi",
-};
-
-const SCORES = [
-  { label: "Punctuality", value: 4.63 },
-  { label: "Warmth and care", value: 4.19 },
-  { label: "Explains things well", value: 4.74 },
-];
-
-const VISIT_REASONS = [
-  { label: "Blood pressure care", value: 35 },
-  { label: "Heart health check-ups", value: 25 },
-  { label: "Heart failure follow-up", value: 22 },
-  { label: "Chest pain workup", value: 18 },
-];
-
-const ACTIVITIES = [
-  { label: "Clinic", value: 47 },
-  { label: "Studies", value: 24 },
-  { label: "Mentoring", value: 16 },
-  { label: "Paperwork", value: 10 },
-  { label: "Other", value: 3 },
-];
-
-const SLOT_GROUPS = [
-  {
-    label: "Morning",
-    slots: [{ label: "9:00 AM" }, { label: "10:00 AM" }, { label: "11:00 AM", taken: true }],
-  },
-  {
-    label: "Afternoon",
-    slots: [{ label: "12:00 PM" }, { label: "1:00 PM" }, { label: "2:00 PM" }, { label: "3:00 PM", taken: true }],
-  },
-];
-
-export default function BookAppointmentPage() {
-  return (
-    <BookAppointment
-      aurora={["#c4b5fd", "#99f6e4", "#fde68a"]}
-      practitioner={DOCTOR}
-      scores={SCORES}
-      visitReasons={VISIT_REASONS}
-      activities={ACTIVITIES}
-      slotGroups={SLOT_GROUPS}
-      unavailable={(d) => d.getDay() === 0}
-      onBook={async ({ day, slot }) => {
-        await fetch("/api/book", { method: "POST", body: JSON.stringify({ day, slot }) });
-      }}
-      className="max-w-6xl rounded-[36px]"
-    />
-  );
-}
-```
-
-## Solid
-
-No glass: the same booking on white cards with an ordinary shadow. The booker itself is surface-neutral, so nothing inside it changes.
-
-- Set `variant="solid"` and every panel becomes a solid card; the aurora is not drawn. Days, slots and the confirmation use neutral inks that read on either surface.
-
-```tsx
-"use client";
-
-import { BookAppointment } from "@/components/custom/blocks/BookAppointmentBlock";
-
-const DOCTOR = {
-  name: "Dr. Priya Nair, MD",
-  shortName: "Dr. Nair",
-  specialties: "Cardiology and general internal medicine",
-  practice: "Riverside Heart & Medical Group",
-  photo:
-    "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_687,c_limit/v1790145142/photo-1638202993928-7267aad84c31-1790145143494.jpg",
-  photoAlt: "Portrait of Dr. Priya Nair wearing a lab coat and stethoscope",
-  rating: 4.8,
-  reviews: 38,
-  summary:
-    "Reviewers call Dr. Nair careful and approachable. Her heart-care knowledge and plain-spoken answers stand out; some note slow replies to phone messages.",
-  location: "Brooklyn, NY, Riverside Heart & Medical Group",
-  phone: "(718) 555-0142",
-  email: "drnair@example.com",
-  languages: "English, Hindi",
-};
-
-const SCORES = [
-  { label: "Punctuality", value: 4.63 },
-  { label: "Warmth and care", value: 4.19 },
-  { label: "Explains things well", value: 4.74 },
-];
-
-const VISIT_REASONS = [
-  { label: "Blood pressure care", value: 35 },
-  { label: "Heart health check-ups", value: 25 },
-  { label: "Heart failure follow-up", value: 22 },
-  { label: "Chest pain workup", value: 18 },
-];
-
-const ACTIVITIES = [
-  { label: "Clinic", value: 47 },
-  { label: "Studies", value: 24 },
-  { label: "Mentoring", value: 16 },
-  { label: "Paperwork", value: 10 },
-  { label: "Other", value: 3 },
-];
-
-const SLOT_GROUPS = [
-  {
-    label: "Morning",
-    slots: [{ label: "9:00 AM" }, { label: "10:00 AM" }, { label: "11:00 AM", taken: true }],
-  },
-  {
-    label: "Afternoon",
-    slots: [{ label: "12:00 PM" }, { label: "1:00 PM" }, { label: "2:00 PM" }, { label: "3:00 PM", taken: true }],
-  },
-];
-
-export default function BookAppointmentPage() {
-  return (
-    <BookAppointment
-      variant="solid"
-      practitioner={DOCTOR}
-      scores={SCORES}
-      visitReasons={VISIT_REASONS}
-      activities={ACTIVITIES}
-      slotGroups={SLOT_GROUPS}
-      unavailable={(d) => d.getDay() === 0}
-      onBook={async ({ day, slot }) => {
-        await fetch("/api/book", { method: "POST", body: JSON.stringify({ day, slot }) });
-      }}
-      className="max-w-6xl rounded-[36px]"
-    />
-  );
-}
-```
-
-## Just the booking panel
-
-The booking panel is its own component, [Booking Card](https://avaraui.com/docs/nextjs/booking-card), and works inside any panel — not only this page. Give it the panel's padding so the confirmation reaches the edges.
-
-```tsx
-import { BookingCard } from "@/components/custom/blocks/BookingCardBlock";
-import { GlassBackdrop, GlassPanel } from "@/components/custom/blocks/GlassPanelBlock";
-
-const SLOTS = [{ label: "9:00 AM" }, { label: "10:00 AM" }, { label: "11:00 AM", taken: true }, { label: "1:00 PM" }, { label: "2:00 PM" }, { label: "3:00 PM" }];
-
-export default function Booking() {
-  return (
-    <GlassBackdrop className="rounded-[36px]">
-      <GlassPanel shape="slab" className="lg:col-span-4">
-        <BookingCard
-          className="flex h-full flex-col gap-5 p-6"
-          onBook={async ({ day, slot }) => {
-            await fetch("/api/book", { method: "POST", body: JSON.stringify({ day, slot }) });
-          }}
-        >
-          <h2 className="text-lg font-semibold tracking-tight">Schedule a visit</h2>
-          <BookingCard.Days unavailable={(d) => d.getDay() === 0} />
-          <BookingCard.Times slots={SLOTS} />
-          <BookingCard.Submit className="mt-auto" />
-          <BookingCard.Confirmation withName="Dr. Nair" place="Riverside Heart & Medical Group" />
-        </BookingCard>
-      </GlassPanel>
-    </GlassBackdrop>
-  );
-}
-```
-
-Choosing a new day clears the slot, since availability changes with the day. The submit button is disabled until both are chosen, and once they are it reads the choice back — *Book now, Wed 25 at 9:00 AM* — so nobody confirms blind.
-
-## Features
-
-Glass Panel for the surface, Star Rating for the scores, Chart for the donut and bar, Booking Card for the booking. Install this one item and all four come with it.
-
-When onBook resolves, a check draws itself over the form and the day, time and place rise in beneath it. Book another clears it. It holds still under prefers-reduced-motion.
-
-Days and slots are radio groups with full date names; taken slots and closed days are disabled, not hidden; the busy button carries aria-busy and the confirmation is a status region.
-
-The default days are built on the client, so a server render never guesses the visitor's date. They start today and page forward a week at a time — the previous arrow never reaches into the past. Pass your own days array to offer a different range.
-
 ## Props Reference
 
 ### BookAppointment
@@ -268,15 +156,14 @@ The default days are built on the client, so a server render never guesses the v
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `practitioner` | `Practitioner` | — | Who the page is about. See the shape below. |
-| `slotGroups` | `&#123; label: string; slots: &#123; label: string; taken?: boolean &#125;[] &#125;[]` | — | Times on offer. The groups are joined, in order, into one scrolling line. |
+| `slotGroups` | `&#123; label: string; slots: &#123; label: string; taken?: boolean &#125;[] &#125;[]` | — | Times on offer. The groups are joined, in order, into one line. |
 | `onBook` | `(booking: &#123; day: Date; slot: string &#125;) => void \| Promise<void>` | — | Called on confirm. Return a promise to hold the busy state; a rejection returns to the form. |
 | `unavailable` | `(day: Date) => boolean` | — | Days with nothing free — struck through, not selectable. |
-| `scores` | `&#123; label: string; value: number &#125;[]` | `[]` | Named scores out of 5, shown as `StarRating` under the summary. |
-| `visitReasons` | `&#123; label: string; value: number &#125;[]` | — | Shares in percent for the donut. Omit to leave the panel out. |
-| `activities` | `&#123; label: string; value: number &#125;[]` | — | Shares in percent for the stacked bar. Omit to leave the panel out. |
+| `services` | `&#123; name: string; duration: string; price?: string; description?: string; popular?: boolean &#125;[]` | — | The price list under the portrait and booker: name, duration, price as written, and one line of detail. Mark one `popular` to lead the list. |
 | `bookingHeading` | `string` | `&quot;Schedule a visit&quot;` | Heading over the booking panel. |
-| `variant` | `&quot;glass&quot; \| &quot;solid&quot;` | `&quot;glass&quot;` | Frosted panels over an aurora, or solid cards with a shadow. |
-| `aurora` | `[string, string, string]` | violet, teal, amber | The three colours washed behind the glass. Ignored by `solid`. |
+| `variant` | `&quot;glass&quot; \| &quot;solid&quot;` | `&quot;glass&quot;` | Frosted panels over a photo or an aurora, or solid cards with a shadow. |
+| `bgImage` | `string` | — | A photograph shown behind the glass panels instead of the aurora. Ignored by `solid`. |
+| `aurora` | `[string, string, string]` | violet, teal, amber | The three colours washed behind the glass when there is no `bgImage`. Ignored by `solid`. |
 | `className` | `string` | — | Applied to the page shell. Any other prop is spread there too. |
 
 ### Practitioner
@@ -288,13 +175,39 @@ The default days are built on the client, so a server render never guesses the v
 | `specialties` | `string` | One line under the name. |
 | `practice` | `string` | Where they work; appended to the confirmation. |
 | `photo`, `photoAlt` | `string` | The portrait and its alt text. |
-| `rating`, `reviews` | `number` | Overall score out of 5 and the number of reviews behind it. |
-| `summary` | `string` | A short read of what patients say. |
-| `location`, `phone`, `email`, `languages` | `string` | Contact rows. Each is optional; a missing one is simply not drawn. Phone and email become links. |
+| `rating`, `reviews` | `number` | Overall score out of 5 and the number of reviews behind it. Both optional. |
+| `summary` | `string` | A sentence or two, shown over the portrait. Optional. |
+| `location` | `string` | Shown with a pin under the summary. Optional. |
 
 ### BookingCard
 
 The booking panel's own props — `onBook`, `BookingCard.Days`, `BookingCard.Times`, `BookingCard.Submit`, `BookingCard.Confirmation` — are documented on the [Booking Card](https://avaraui.com/docs/nextjs/booking-card) page.
+
+## Works with other components
+
+- Use [Booking Card](https://avaraui.com/docs/nextjs/booking-card) alone when you only need the days, times and confirmation inside your own panel.
+- Pair with [FAQ Section](https://avaraui.com/docs/nextjs/faq-section) below it for insurance, cancellation and first-visit questions.
+- Pick [Glass Panel](https://avaraui.com/docs/nextjs/glass-panel) directly to build a different layout on the same frosted surface.
+
+## Can I book without a backend?
+
+Yes. `onBook` is optional; without it the button still runs and the confirmation still shows. Return a promise from it and the button stays busy until it settles: resolve to show the confirmation, throw to drop back to the form.
+
+## Why does choosing a new day clear the time?
+
+Availability changes with the day, so a slot picked for Monday would not be offered on Tuesday. The submit button stays disabled until both are chosen, then reads the choice back (*Book now, Wed 25 at 9:00 AM*) so nobody confirms blind.
+
+## Which days does it offer?
+
+Seven days starting today, built on the client so a server render never guesses the visitor's date. The previous arrow never reaches into the past. Use `unavailable` to strike through closed days.
+
+## Do I have to use a photo background?
+
+No. `bgImage` is only used by `variant="glass"` and replaces the aurora; without it the three `aurora` colours show. `variant="solid"` ignores both and uses plain cards.
+
+## Can I use it without Next.js?
+
+Yes. The portrait is a plain `img` and nothing imports from `next/*`, so it works in Vite and any other React setup.
 
 ---
 

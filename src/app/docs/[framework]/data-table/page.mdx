@@ -1,0 +1,197 @@
+import { docsPageMetadata } from "@/lib/docs-metadata";
+
+export const metadata = docsPageMetadata("data-table");
+
+import { ExampleShowcaseV2 as ExampleShowcase } from "@/components/site/ExampleShowcaseV2";
+import { extractCode } from "@/lib/code";
+import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
+
+# Shadcn Data Table
+
+A shadcn data table on TanStack Table v9, with filters, column picker, CSV export, row actions and server-side paging, softly blurred in.
+
+<ExampleShowcase minHeight={640} headingLevel={2}
+  name="data-table"
+  columns={1}
+  installation={<Installation name="data-table" usage="below" />}
+  examples={[
+    {
+      title: "Team directory",
+      ground: "stone",
+      description: "Everything in memory: search, role and status filters with counts, a Columns menu, CSV export of all, filtered or selected rows, a row menu that suspends or removes, and a popup that floats up when rows are ticked.",
+      usage: extractCode("src/preview/demos/data-table-demo.tsx"),
+      code: extractCode("src/components/custom/blocks/DataTableBlock.tsx"),
+    },
+  ]}
+/>
+
+## Server-side table
+
+When the data lives behind an API, pass the current `query` and one page of `data`. Sorting, search, filters and paging then happen on your server, and every change arrives in `onQueryChange`. The stand-in `fetchOrders` in the example is the only part you replace.
+
+<ExampleShowcase minHeight={640} headingLevel={3}
+  name="data-table-orders"
+  columns={1}
+  examples={[
+    {
+      title: "Orders from an API",
+      ground: "stone",
+      description: "A 450 ms request on every change, placeholders on the first load, dimmed rows on the next. \"All rows\" in the Export menu calls `onExportAll`, so you fetch everything instead of one page.",
+      usage: extractCode("src/preview/demos/data-table-orders-demo.tsx"),
+    },
+  ]}
+/>
+
+## Expandable rows
+
+Give the table `renderExpanded` and every row gets a chevron. What you return sits beneath the open row, so a line item, a log or a form can live in the table without a drawer.
+
+<ExampleShowcase minHeight={640} headingLevel={3}
+  name="data-table-invoices"
+  columns={1}
+  examples={[
+    {
+      title: "Invoices with line items",
+      ground: "stone",
+      description: "Open a row to read its line items and mark it paid. The amount column is computed, filters and export read it like any other column.",
+      usage: extractCode("src/preview/demos/data-table-invoices-demo.tsx"),
+    },
+  ]}
+/>
+
+## About Shadcn Data Table
+
+**What it is.** `DataTable` takes `data` and `columns` and returns a finished table: a search field, filter menus that count what each choice would keep, sortable headers, a Columns menu, an Export menu, row selection with a popup of actions, expandable rows and a pager. It is the same tray as <DocLink to="table">Table</DocLink>, with TanStack Table doing the row work.
+
+**How it is built.** TanStack Table v9 is headless, so it computes sorting, filtering, faceting, paging, selection, visibility and expansion and renders nothing. `DataTable` registers those features once (`dataTableFeatures`), draws the markup with theme tokens, and exports `createDataTableColumns` so your column definitions are typed against the same features. Pass `query` and it switches to server mode: the table stops sorting, filtering and paging, and reports what it needs instead. Menus are portalled, rows and cells blur in, and reduced motion shows the end state at once.
+
+**When to use it.** Reach for it for admin lists, order books, user directories and invoice screens, where people search, narrow, hide columns, act on several rows and take the data with them. Use <DocLink to="table">Table</DocLink> when you want tabs and no extra dependency, and <DocLink to="data-grid">Data Grid</DocLink> when people edit values in the cells.
+
+## For AI agents
+
+<AgentBrief name="data-table">
+
+**When to use**
+
+- Record lists that need filters, a column picker, CSV export, selection actions or expandable rows
+- Server-side sorting, filtering and paging: pass `query`, `onQueryChange` and `rowCount`
+- Columns defined with TanStack's column helper, typed through `createDataTableColumns<Row>()`
+
+**When not to use**
+
+- A short list with tabs and no TanStack dependency: use <DocLink to="table">Table</DocLink>
+- Editing values in place: use <DocLink to="data-grid">Data Grid</DocLink>
+- A wall of thousands of rows that must scroll: virtualise with TanStack Virtual, or page on the server
+
+**Agent notes**
+
+- Named exports from `@/components/custom/blocks/DataTableBlock`: `DataTable`, `createDataTableColumns`, `TableAction`, `TableBadge`, `TableMenu`, `TablePerson`, `downloadCsv`
+- Bulk Delete in the examples asks first: it opens a <DocLink to="dialog">Dialog</DocLink> whose confirm button is the liquid fill button from <DocLink to="action-buttons">Action Buttons</DocLink> (`LiquidFillButton`, installed with the `liquid-fill-button` item). When it has poured "Deleted" the rows are removed and a `TableNotice` offers Undo (pass it as `overlay`). Removed rows fade out and the rows below slide up; this is built in (`useRowExit`), so just remove the row from your data.
+- Needs `@tanstack/react-table` v9, which the install adds. v9 differs from v8: features are registered up front, so use `createDataTableColumns` and `filterFn: "oneOf"` rather than importing v8 helpers
+- Keep `columns` and `data` stable references (`useMemo` or module scope), or the table rebuilds every render
+- A filter menu in `filters` needs `filterFn: "oneOf"` on its column. In server mode the filter value reaches your API as an array of strings per column id
+- Export reads each column's accessor value, so give computed columns an accessor, not only a `cell`
+- The popup for selected rows is `selectionActions(rows, clear, ids)`. In server mode `rows` holds the current page, so act on `ids`
+
+</AgentBrief>
+
+## Props Reference
+
+### `DataTable`
+
+<div className="overflow-x-auto">
+  <table>
+    <thead>
+      <tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>data</code></td><td><code>T[]</code></td><td>—</td><td>The records to show. In server mode, one page of them.</td></tr>
+      <tr><td><code>columns</code></td><td><code>DataTableColumn&lt;T&gt;[]</code></td><td>—</td><td>Built with <code>createDataTableColumns&lt;T&gt;()</code>.</td></tr>
+      <tr><td><code>getRowId</code></td><td><code>(row, index) =&gt; string</code></td><td><code>row.id</code></td><td>Stable id used for selection and expansion.</td></tr>
+      <tr><td><code>title</code>, <code>description</code></td><td><code>ReactNode</code></td><td>—</td><td>Heading block at the top left.</td></tr>
+      <tr><td><code>actions</code></td><td><code>ReactNode</code></td><td>—</td><td>Controls at the top right.</td></tr>
+      <tr><td><code>searchable</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Search field across every column.</td></tr>
+      <tr><td><code>filters</code></td><td><code>DataTableFilter[]</code></td><td>—</td><td>One menu per entry: <code>{`{ column, title?, options? }`}</code>. Options default to the column's distinct values, with counts.</td></tr>
+      <tr><td><code>columnToggle</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Columns menu. A column with <code>enableHiding: false</code> is not listed.</td></tr>
+      <tr><td><code>exportable</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Export menu: all rows, filtered rows (when filters changed something) and selected rows.</td></tr>
+      <tr><td><code>exportFileName</code></td><td><code>string</code></td><td><code>"data"</code></td><td>CSV file name, without the extension.</td></tr>
+      <tr><td><code>onExportAll</code></td><td><code>() =&gt; void | Promise&lt;void&gt;</code></td><td>—</td><td>Server mode: runs for "All rows" so you can fetch every row and call <code>downloadCsv</code>.</td></tr>
+      <tr><td><code>selectable</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Checkbox column and a header checkbox for the current page.</td></tr>
+      <tr><td><code>selectionActions</code></td><td><code>(rows, clear, ids) =&gt; ReactNode</code></td><td>—</td><td>Buttons in the popup that floats up once rows are selected.</td></tr>
+      <tr><td><code>overlay</code></td><td><code>ReactNode</code></td><td>—</td><td>Floating popup content after the selection bar, such as a <code>TableNotice</code> with Undo.</td></tr>
+      <tr><td><code>onSelectionChange</code></td><td><code>(ids: string[]) =&gt; void</code></td><td>—</td><td>Fires with the selected row ids.</td></tr>
+      <tr><td><code>renderExpanded</code></td><td><code>(row: T) =&gt; ReactNode</code></td><td>—</td><td>Adds an expand chevron to every row and renders this under the open one.</td></tr>
+      <tr><td><code>pageSize</code></td><td><code>number</code></td><td><code>8</code></td><td>Rows per page when the table keeps its own state. <code>0</code> shows every row.</td></tr>
+      <tr><td><code>pageSizeOptions</code></td><td><code>number[]</code></td><td>—</td><td>Adds a "rows per page" menu.</td></tr>
+      <tr><td><code>query</code></td><td><code>DataTableQuery</code></td><td>—</td><td>Server mode. <code>{`{ pageIndex, pageSize, sorting, search, filters }`}</code>, owned by you.</td></tr>
+      <tr><td><code>onQueryChange</code></td><td><code>(query) =&gt; void</code></td><td>—</td><td>Runs on every sort, search, filter and page change.</td></tr>
+      <tr><td><code>rowCount</code></td><td><code>number</code></td><td>—</td><td>Total rows on the server, for the page count.</td></tr>
+      <tr><td><code>loading</code></td><td><code>boolean</code></td><td><code>false</code></td><td>Placeholders on the first load, dimmed rows afterwards.</td></tr>
+      <tr><td><code>empty</code></td><td><code>ReactNode</code></td><td><code>"No results match."</code></td><td>Shown when nothing matches.</td></tr>
+      <tr><td><code>label</code></td><td><code>string</code></td><td>—</td><td>Accessible name when there is no <code>title</code>.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+### Column `meta`
+
+<div className="overflow-x-auto">
+  <table>
+    <thead>
+      <tr><th>Field</th><th>Type</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>align</code></td><td><code>"left" | "center" | "right"</code></td><td>Aligns the heading and cells. Numbers read best on the right.</td></tr>
+      <tr><td><code>label</code></td><td><code>string</code></td><td>Name in the Columns and filter menus and the CSV header. Defaults to <code>header</code> when that is text.</td></tr>
+      <tr><td><code>className</code></td><td><code>string</code></td><td>Extra classes for the heading and every cell.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+### Cell helpers
+
+<div className="overflow-x-auto">
+  <table>
+    <thead>
+      <tr><th>Export</th><th>Props</th><th>Renders</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>TablePerson</code></td><td><code>name</code>, <code>detail</code>, <code>image</code></td><td>Avatar, name and a muted second line. Without <code>image</code> the initials sit on a colour that stays the same for that name.</td></tr>
+      <tr><td><code>TableBadge</code></td><td><code>tone</code>: neutral, success, warning, danger, info</td><td>A status pill with a tone dot.</td></tr>
+      <tr><td><code>TableAction</code></td><td><code>icon</code>, <code>danger</code>, <code>primary</code>, button props</td><td>A round button. Icon only is a circle; with children it is a pill.</td></tr>
+      <tr><td><code>TableNotice</code></td><td><code>message</code>, <code>onUndo</code>, <code>onDismiss</code>, <code>duration</code></td><td>A popup at the bottom with a message and an Undo button. Pass it as the table's <code>overlay</code>; <code>message={null}</code> hides it.</td></tr>
+      <tr><td><code>TableMenu</code></td><td><code>items</code>, <code>icon</code>, <code>title</code>, <code>align</code></td><td>A button that opens a menu. Items take <code>label</code>, <code>icon</code>, <code>onSelect</code>, <code>danger</code>, <code>disabled</code>, <code>checked</code>, <code>separated</code>, <code>hint</code>. Use it for row actions.</td></tr>
+      <tr><td><code>downloadCsv</code></td><td><code>(fileName, header, rows)</code></td><td>Downloads a CSV. Text starting with <code>=</code>, <code>+</code>, <code>-</code> or <code>@</code> is quoted so a spreadsheet never runs it as a formula.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+## Works with other components
+
+- Use <DocLink to="table">Table</DocLink> for a smaller list with filter tabs and no TanStack dependency.
+- Put <DocLink to="avatar-stack">Avatar Stack</DocLink> or <DocLink to="verify-badge">Verify Badge</DocLink> inside a cell.
+- Open a <DocLink to="dialog">Dialog</DocLink> from a row action to confirm a delete or edit a record.
+- Show a <DocLink to="skeleton">Skeleton</DocLink> of the same shape while the first request runs, or pass `loading`.
+
+## What is the difference between Table and Data Table?
+
+`Table` has no dependency and brings filter tabs, search, sorting and paging from its own state. `DataTable` is built on TanStack Table v9 and adds multi-select filter menus with counts, expandable rows and a server mode where your API sorts, filters and pages. Both share the same tray, menus, export and selection popup.
+
+## How do I add a filter menu?
+
+Give the column `filterFn: "oneOf"`, then list it in `filters`, such as `filters={[{ column: "status" }]}`. The menu offers every distinct value with a count, or the `options` you pass. Several picks in one menu keep rows that match any of them.
+
+## How do I export all rows, not only the selection?
+
+Set `exportable`. The Export menu offers All rows, Filtered rows (shown when a search or filter has removed some) and Selected rows. In server mode the table only holds one page, so pass `onExportAll` and fetch everything there, then call `downloadCsv`.
+
+## How do I load rows from my server?
+
+Hold a `DataTableQuery` in state, pass it as `query` with `onQueryChange`, `rowCount` and the current page of `data`. The table stops sorting, filtering and paging itself and reports each change. Refetch when the query changes, as the orders example does.
+
+## Which TanStack Table version does it need?
+
+Version 9, which registers features explicitly. The `dataTableFeatures` object lists the ones in use, and `createDataTableColumns` is the column helper bound to them. Code written for v8 imports such as `getCoreRowModel` will not apply.
+
+<DocsJsonLd slug="data-table" />
+<FaqJsonLd slug="data-table" />

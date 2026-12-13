@@ -3,7 +3,7 @@
   "name": "audio-player",
   "title": "Audio Player",
   "author": "AlgorizeTech",
-  "description": "Ask the user to pick one of 3 audio player variants: https://avaraui.com/view/audio-player. This item holds 2 of them as looks of one component (hero, bar). Skip the question if the user already named one. An audio player with artwork, transport, scrubber and volume, in a hero card or a compact bar.",
+  "description": "Ask the user to pick one of 7 audio player variants: https://avaraui.com/view/audio-player. This item holds 2 of them as looks of one component (hero, bar). Skip the question if the user already named one. An audio player with artwork, transport, scrubber and volume, in a hero card or a compact bar.",
   "dependencies": [],
   "registryDependencies": [
     "https://avaraui.com/r/ui-animated-icons.json",
