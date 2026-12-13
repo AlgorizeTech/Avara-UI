@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowDown, ArrowUpRight, Menu, X } from "lucide-react";
 import {
@@ -105,6 +105,42 @@ const OFFGRID_COLLECTIONS: OffgridCollectionItem[] = [
   },
 ];
 
+interface OffgridCollectiveCard {
+  id: string;
+  title?: string;
+  image: string;
+  alt: string;
+}
+
+const OFFGRID_COLLECTIVE_CARDS: OffgridCollectiveCard[] = [
+  {
+    id: "collective-1",
+    image:
+      "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=85",
+    alt: "OFFGRID beige utility overshirt look",
+  },
+  {
+    id: "collective-2",
+    title: "Owner Club ’26",
+    image:
+      "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=85",
+    alt: "Owner Club heavyweight taupe hoodie",
+  },
+  {
+    id: "collective-3",
+    image:
+      "https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&w=900&q=85",
+    alt: "Washed charcoal crewneck sweatshirt",
+  },
+  {
+    id: "collective-4",
+    title: "Night Shift ’26",
+    image:
+      "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=85",
+    alt: "OFFGRID nocturnal streetwear capsule",
+  },
+];
+
 const OFFGRID_NAV_LINKS = [
   { label: "Black Friday", href: "#offgrid-hero" },
   { label: "Men", href: "#offgrid-hero" },
@@ -124,6 +160,8 @@ function OffgridLandingPreview({
   const [menuOpen, setMenuOpen] = useState(false);
   const [cartCount, setCartCount] = useState(0);
   const [activeCollectionIdx, setActiveCollectionIdx] = useState(2);
+  const [collectiveProgress, setCollectiveProgress] = useState(0.18);
+  const collectiveTrackRef = useRef<HTMLDivElement>(null);
   const currentCollection = OFFGRID_COLLECTIONS[activeCollectionIdx];
 
   void onToggleTheme;
@@ -681,6 +719,147 @@ function OffgridLandingPreview({
           </div>
         </div>
       </section>
+
+      {/* Youth Collective Carousel Section */}
+      <section
+        id="offgrid-collective"
+        className="px-3 py-10 @sm:px-4 @md:px-5 @md:py-14 @4xl:py-16"
+      >
+        <div className="mx-auto w-full max-w-[1440px]">
+          {/* Header Row */}
+          <div className="grid grid-cols-1 items-end gap-5 @lg:grid-cols-12 @lg:gap-6">
+            <div className="@lg:col-span-6">
+              <h2 className="text-[1.55rem] leading-[1.06] font-medium tracking-[-0.035em] @sm:text-[1.95rem] @md:text-[2.3rem] @4xl:text-[2.75rem]">
+                Find your style —
+                <br />
+                find your frequency.
+              </h2>
+            </div>
+
+            <div className="@lg:col-span-4">
+              <p
+                className={cn(
+                  "text-[9px] tracking-[0.14em] uppercase opacity-75 @md:text-[10px]",
+                  geistMono.className,
+                )}
+              >
+                (YOUTH COLLECTIVE)
+              </p>
+              <p className="mt-2.5 max-w-[310px] text-[10.5px] leading-[1.5] tracking-[-0.01em] opacity-75 @md:text-[11.5px]">
+                Musicians, skaters, designers, photographers, dreamers, and
+                rebels. Don&apos;t be an NPC, let&apos;s become the part of the
+                youth story.
+              </p>
+            </div>
+
+            <div className="@lg:col-span-2 @lg:flex @lg:justify-end">
+              <a
+                href="#offgrid-collections"
+                className={cn(
+                  "group inline-flex items-center gap-2 rounded-full border px-4 py-2 text-[10.5px] font-medium tracking-[-0.01em] transition-colors @md:text-[11px]",
+                  isDark
+                    ? "border-white/25 text-white hover:bg-white hover:text-black"
+                    : "border-black/25 text-[#111111] hover:bg-[#111111] hover:text-white",
+                )}
+              >
+                <span>View More</span>
+                <ArrowUpRight
+                  className="size-3 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  strokeWidth={1.8}
+                />
+              </a>
+            </div>
+          </div>
+
+          {/* Hairline Divider */}
+          <div
+            className={cn(
+              "mt-6 border-t @md:mt-8",
+              isDark ? "border-white/12" : "border-black/12",
+            )}
+          />
+
+          {/* Horizontal Scrollable Lookbook Strip */}
+          <div
+            ref={collectiveTrackRef}
+            onScroll={(e) => {
+              const el = e.currentTarget;
+              const maxScroll = el.scrollWidth - el.clientWidth;
+              if (maxScroll <= 0) return;
+              const ratio = Math.min(1, Math.max(0, el.scrollLeft / maxScroll));
+              setCollectiveProgress(0.18 + ratio * 0.82);
+            }}
+            className="mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 [scrollbar-width:none] @md:mt-8 [&::-webkit-scrollbar]:hidden"
+          >
+            {OFFGRID_COLLECTIVE_CARDS.map((card) => (
+              <div
+                key={card.id}
+                className="group relative aspect-[4/4.7] w-[78%] shrink-0 snap-start overflow-hidden rounded-[14px] bg-[#d4d2ce] @sm:w-[46%] @md:rounded-[18px] @lg:w-[31.5%]"
+              >
+                <img
+                  src={card.image}
+                  alt={card.alt}
+                  className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+                {card.title && (
+                  <>
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent"
+                    />
+                    <div className="absolute inset-x-0 bottom-0 flex items-center justify-between p-4 @md:p-5">
+                      <span className="text-[13px] font-medium tracking-[-0.02em] text-white @md:text-[15px]">
+                        {card.title}
+                      </span>
+                      <a
+                        href="#offgrid-collections"
+                        aria-label={`Explore ${card.title}`}
+                        className="inline-flex size-7 items-center justify-center rounded-full border border-white/60 bg-black/25 text-white backdrop-blur-xs transition-colors hover:bg-white hover:text-black @md:size-8"
+                      >
+                        <ArrowUpRight className="size-3.5" strokeWidth={1.8} />
+                      </a>
+                    </div>
+                  </>
+                )}
+              </div>
+            ))}
+          </div>
+
+          {/* Bottom Progress Bar + Tagline */}
+          <div className="mt-5 flex items-center justify-between gap-6 @md:mt-7">
+            <div
+              className={cn(
+                "relative h-[1.5px] flex-1",
+                isDark ? "bg-white/15" : "bg-black/15",
+              )}
+            >
+              <div
+                style={{ width: `${Math.round(collectiveProgress * 100)}%` }}
+                className={cn(
+                  "relative h-full transition-[width] duration-150",
+                  isDark ? "bg-white" : "bg-[#111111]",
+                )}
+              >
+                <span
+                  className={cn(
+                    "absolute top-1/2 right-0 size-2 -translate-y-1/2 rounded-full",
+                    isDark ? "bg-white" : "bg-[#111111]",
+                  )}
+                />
+              </div>
+            </div>
+
+            <span
+              className={cn(
+                "shrink-0 text-[9px] tracking-[0.14em] uppercase opacity-75 @md:text-[10px]",
+                geistMono.className,
+              )}
+            >
+              COMFORT IN EXPRESSION.
+            </span>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
@@ -764,6 +943,14 @@ export function OffgridTemplateView() {
             title: "Collections Intro",
             description:
               "Interactive 4-row category index paired with synchronized dual showcase cards and editorial notes.",
+          },
+          {
+            id: "home",
+            number: "05",
+            path: "/#offgrid-collective",
+            title: "Youth Collective",
+            description:
+              "Horizontal snap-scroll lookbook strip with dynamic progress bar and editorial intro.",
           },
         ],
       }}
