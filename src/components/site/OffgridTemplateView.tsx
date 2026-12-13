@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowDown, ArrowUpRight, Menu, X } from "lucide-react";
 import {
   TemplatePage,
@@ -18,6 +18,92 @@ const OFFGRID_MANIFESTO_PORTRAIT =
 
 const OFFGRID_MANIFESTO_LANDSCAPE =
   "https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&w=1000&q=85";
+
+interface OffgridCollectionItem {
+  id: string;
+  label: string;
+  count: number;
+  featuredTitle: string;
+  collabTop: string;
+  collabBottom: string;
+  leftImage: string;
+  leftAlt: string;
+  rightImage: string;
+  rightAlt: string;
+  quote: string;
+  description: string;
+}
+
+const OFFGRID_COLLECTIONS: OffgridCollectionItem[] = [
+  {
+    id: "outerwear",
+    label: "T-shirts & Outerwear",
+    count: 12,
+    featuredTitle: "Concrete Shell",
+    collabTop: "HEAVYWEIGHT",
+    collabBottom: "UTILITY DROP",
+    leftImage:
+      "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85",
+    leftAlt: "Oversized heavyweight streetwear tee",
+    rightImage:
+      "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=85",
+    rightAlt: "Charcoal streetwear outerwear look",
+    quote: "Originality is louder than the crowd.",
+    description:
+      "Discover concrete collection from oversized tees with bold statements, outerwear built for movement and expression, minimalist accessories.",
+  },
+  {
+    id: "denim",
+    label: "Denim",
+    count: 3,
+    featuredTitle: "Raw Selvedge",
+    collabTop: "WASHED INDIGO",
+    collabBottom: "CARPENTER CUT",
+    leftImage:
+      "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=900&q=85",
+    leftAlt: "Heavyweight raw denim texture",
+    rightImage:
+      "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=900&q=85",
+    rightAlt: "Relaxed fit streetwear denim silhouette",
+    quote: "Originality is louder than the crowd.",
+    description:
+      "Discover concrete collection from oversized tees with bold statements, outerwear built for movement and expression, minimalist accessories.",
+  },
+  {
+    id: "footwear",
+    label: "Footwear",
+    count: 8,
+    featuredTitle: "Storm Runner",
+    collabTop: "STORM RUNNER",
+    collabBottom: "CUFFED CARGO",
+    leftImage:
+      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85",
+    leftAlt: "Storm Runner technical streetwear sneaker",
+    rightImage:
+      "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=85",
+    rightAlt: "Storm Runner paired with cuffed cargo pants",
+    quote: "Originality is louder than the crowd.",
+    description:
+      "Discover concrete collection from oversized tees with bold statements, outerwear built for movement and expression, minimalist accessories.",
+  },
+  {
+    id: "accessories",
+    label: "Accessories",
+    count: 10,
+    featuredTitle: "Monolith Tote",
+    collabTop: "MATTE HARDWARE",
+    collabBottom: "CARRYALL",
+    leftImage:
+      "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=85",
+    leftAlt: "Structured matte black leather tote",
+    rightImage:
+      "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85",
+    rightAlt: "Minimalist everyday streetwear accessories",
+    quote: "Originality is louder than the crowd.",
+    description:
+      "Discover concrete collection from oversized tees with bold statements, outerwear built for movement and expression, minimalist accessories.",
+  },
+];
 
 const OFFGRID_NAV_LINKS = [
   { label: "Black Friday", href: "#offgrid-hero" },
@@ -37,6 +123,8 @@ function OffgridLandingPreview({
   const isDark = theme === "dark";
   const [menuOpen, setMenuOpen] = useState(false);
   const [cartCount, setCartCount] = useState(0);
+  const [activeCollectionIdx, setActiveCollectionIdx] = useState(2);
+  const currentCollection = OFFGRID_COLLECTIONS[activeCollectionIdx];
 
   void onToggleTheme;
 
@@ -404,6 +492,195 @@ function OffgridLandingPreview({
           </div>
         </div>
       </section>
+
+      {/* Collections Intro Section */}
+      <section
+        id="offgrid-collections"
+        className="px-3 py-10 @sm:px-4 @md:px-5 @md:py-14 @4xl:py-16"
+      >
+        <div className="mx-auto w-full max-w-[1440px]">
+          {/* Top Eyebrow Row */}
+          <div
+            className={cn(
+              "flex flex-wrap items-center justify-between gap-2 text-[9px] tracking-[0.14em] uppercase opacity-75 @md:text-[10.5px]",
+              geistMono.className,
+            )}
+          >
+            <span>(COLLECTIONS INTRO)</span>
+            <span>ONES WHO REFUSE — TO FIT IN.</span>
+          </div>
+
+          {/* Indented Statement */}
+          <h2 className="mt-4 text-[1.35rem] leading-[1.12] font-medium tracking-[-0.03em] @sm:text-[1.75rem] @md:mt-5 @md:text-[2.15rem] @md:[text-indent:24%] @4xl:text-[2.65rem]">
+            Inspired by city nights, raw energy, and the quiet rebellion of
+            today&apos;s youth.{" "}
+            <span className="font-normal italic">
+              Made to be worn hard, lived in, and remembered.
+            </span>
+          </h2>
+
+          {/* Hairline Divider */}
+          <div
+            className={cn(
+              "mt-7 border-t @md:mt-10",
+              isDark ? "border-white/12" : "border-black/12",
+            )}
+          />
+
+          {/* Interactive 2-Column Split: Category Rows | Dual Card Showcase */}
+          <div className="mt-6 grid grid-cols-1 gap-8 @md:mt-8 @lg:grid-cols-12 @lg:items-start @lg:gap-10">
+            {/* Left Column: 4 Category Rows */}
+            <div
+              className={cn(
+                "divide-y border-b @lg:col-span-5",
+                isDark
+                  ? "divide-white/12 border-white/12"
+                  : "divide-black/12 border-black/12",
+              )}
+            >
+              {OFFGRID_COLLECTIONS.map((item, idx) => {
+                const isActive = idx === activeCollectionIdx;
+                return (
+                  <div
+                    key={item.id}
+                    onMouseEnter={() => setActiveCollectionIdx(idx)}
+                    onClick={() => setActiveCollectionIdx(idx)}
+                    className="group flex cursor-pointer items-center justify-between gap-3 py-5 @md:py-6"
+                  >
+                    <div className="flex items-baseline gap-2.5">
+                      <span
+                        className={cn(
+                          "text-[1.05rem] font-medium tracking-[-0.02em] transition-opacity @md:text-[1.25rem]",
+                          isActive
+                            ? "opacity-100"
+                            : "opacity-80 group-hover:opacity-100",
+                        )}
+                      >
+                        {item.label}
+                      </span>
+                      <span
+                        className={cn(
+                          "text-[10px] tracking-[0.06em] opacity-55",
+                          geistMono.className,
+                        )}
+                      >
+                        ({item.count})
+                      </span>
+                    </div>
+
+                    {isActive ? (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setCartCount((c) => c + 1);
+                        }}
+                        className={cn(
+                          "inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-[10.5px] font-medium tracking-[-0.01em] transition-colors @md:text-[11px]",
+                          isDark
+                            ? "bg-white text-[#111111] hover:bg-white/90"
+                            : "bg-[#111111] text-white hover:bg-black/85",
+                        )}
+                      >
+                        <span>Shop the Collection</span>
+                        <ArrowUpRight className="size-3" strokeWidth={1.9} />
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        aria-label={`Select ${item.label}`}
+                        className={cn(
+                          "inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full border transition-colors",
+                          isDark
+                            ? "border-white/20 text-white/80 group-hover:border-white/50 group-hover:text-white"
+                            : "border-black/20 text-black/80 group-hover:border-black/50 group-hover:text-black",
+                        )}
+                      >
+                        <ArrowUpRight className="size-3.5" strokeWidth={1.8} />
+                      </button>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Right Column: Dual Image Showcase + Caption Split */}
+            <div className="@lg:col-span-7">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={currentCollection.id}
+                  initial={
+                    prefersReducedMotion
+                      ? { opacity: 1 }
+                      : { opacity: 0, y: 8 }
+                  }
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={
+                    prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }
+                  }
+                  transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <div className="grid grid-cols-1 gap-4 @sm:grid-cols-2">
+                    {/* Left Card: Product Focus */}
+                    <div className="group relative aspect-[4/4.2] overflow-hidden rounded-[14px] bg-[#202024] @md:rounded-[16px]">
+                      <img
+                        src={currentCollection.leftImage}
+                        alt={currentCollection.leftAlt}
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent"
+                      />
+                      <div className="absolute inset-x-0 bottom-0 flex items-center justify-between p-4">
+                        <span className="text-[13px] font-medium tracking-[-0.02em] text-white @md:text-[15px]">
+                          {currentCollection.featuredTitle}
+                        </span>
+                        <span className="inline-flex size-7 items-center justify-center rounded-full border border-white/60 bg-black/25 text-white backdrop-blur-xs">
+                          <ArrowUpRight className="size-3.5" strokeWidth={1.8} />
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Right Card: Styled Collab Look */}
+                    <div className="group relative aspect-[4/4.2] overflow-hidden rounded-[14px] bg-[#18181b] @md:rounded-[16px]">
+                      <img
+                        src={currentCollection.rightImage}
+                        alt={currentCollection.rightAlt}
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 bg-black/30"
+                      />
+                      <div
+                        className={cn(
+                          "pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-1 px-4 text-center text-[9.5px] tracking-[0.22em] text-white uppercase @md:text-[10.5px]",
+                          geistMono.className,
+                        )}
+                      >
+                        <span>{currentCollection.collabTop}</span>
+                        <span className="opacity-80">X</span>
+                        <span>{currentCollection.collabBottom}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Bottom Caption Row */}
+                  <div className="mt-4 grid grid-cols-1 items-start gap-3 @sm:grid-cols-12 @sm:gap-4">
+                    <p className="text-[10.5px] leading-[1.35] font-semibold italic tracking-[-0.01em] @sm:col-span-4 @md:text-[11px]">
+                      {currentCollection.quote}
+                    </p>
+                    <p className="text-[10.5px] leading-[1.5] tracking-[-0.01em] opacity-75 @sm:col-span-8 @md:text-[11px]">
+                      {currentCollection.description}
+                    </p>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
@@ -479,6 +756,14 @@ export function OffgridTemplateView() {
             title: "Brand Manifesto",
             description:
               "Asymmetric portrait and landscape cards paired with indented editorial copy, Lookbook CTA, and We are Offgrid Youth headline.",
+          },
+          {
+            id: "home",
+            number: "04",
+            path: "/#offgrid-collections",
+            title: "Collections Intro",
+            description:
+              "Interactive 4-row category index paired with synchronized dual showcase cards and editorial notes.",
           },
         ],
       }}
