@@ -21,9 +21,9 @@ import { cn } from "@/lib/utils";
 
 const NOVERA_IMAGES = {
   heroPortrait:
-    "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=85",
+    "https://images.unsplash.com/photo-1729075510531-bed3ee89bc6c?auto=format&fit=crop&w=900&q=85",
   founderAvatar:
-    "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&h=600&q=85",
+    "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&h=600&q=85",
   tulipAccent:
     "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1000&q=85",
 };
@@ -431,7 +431,10 @@ function NoveraWordStack({
   const isRevealed = prefersReducedMotion || animateOnMount || inView;
 
   return (
-    <div ref={ref} className={cn("flex flex-col items-start", className)}>
+    <div
+      ref={ref}
+      className={cn("flex flex-col items-start -space-y-1.5", className)}
+    >
       {NOVERA_WORD_STACK.map((word, idx) => {
         const isActive = idx === activeIdx;
         return (
@@ -450,7 +453,7 @@ function NoveraWordStack({
               ease: [0.22, 1, 0.36, 1],
             }}
             className={cn(
-              "cursor-pointer text-left leading-[1.16] tracking-[-0.03em] transition-colors duration-200",
+              "cursor-pointer py-0 text-left leading-[0.82] tracking-[-0.03em] transition-colors duration-200",
               textClassName,
               isActive
                 ? "font-medium text-white"
@@ -531,15 +534,33 @@ function NoveraLandingPreview({
 
   const heroRef = useRef<HTMLElement>(null);
   const heroCardRef = useRef<HTMLDivElement>(null);
+  const heroCardClipRef = useRef<HTMLDivElement>(null);
   const heroWordmarkRef = useRef<HTMLDivElement>(null);
   const heroOutlineRef = useRef<HTMLDivElement>(null);
+  const updateClipRef = useRef<() => void>(() => {});
   const heroScrollProgress = useMotionValue(0);
+  const heroCardTargetY = useMotionValue(0);
+  const tulipScrollProgress = useMotionValue(0);
   const smoothHeroScroll = useSpring(heroScrollProgress, {
     stiffness: 150,
     damping: 26,
     mass: 0.45,
   });
-  const heroCardScrollY = useTransform(smoothHeroScroll, [0, 1], [0, -105]);
+  const smoothTulipScroll = useSpring(tulipScrollProgress, {
+    stiffness: 75,
+    damping: 24,
+    mass: 0.7,
+  });
+  const heroCardScrollY = useSpring(heroCardTargetY, {
+    stiffness: 190,
+    damping: 28,
+    mass: 0.35,
+  });
+  const tulipCardY = useTransform(smoothTulipScroll, [0, 1], [100, 0]);
+  const tulipExtraWidth = useTransform(
+    smoothTulipScroll,
+    (v) => `${(v * 160).toFixed(2)}px`,
+  );
   const midLetterOpacity = useTransform(smoothHeroScroll, [0.15, 0.85], [1, 0.13]);
   const outlineOpacity = useTransform(smoothHeroScroll, [0, 0.72], [1, 0]);
 
@@ -557,7 +578,7 @@ function NoveraLandingPreview({
 
     const updateClip = () => {
       const wEl = heroWordmarkRef.current;
-      const cEl = heroCardRef.current;
+      const cEl = heroCardClipRef.current ?? heroCardRef.current;
       const oEl = heroOutlineRef.current;
       if (!wEl || !cEl || !oEl) return;
 
@@ -571,6 +592,7 @@ function NoveraLandingPreview({
       const bottom = Math.max(0, wRect.bottom - cRect.bottom);
       oEl.style.clipPath = `inset(${top}px ${right}px ${bottom}px ${left}px round 22px)`;
     };
+    updateClipRef.current = updateClip;
 
     const updateScroll = () => {
       rafId = 0;
@@ -578,6 +600,8 @@ function NoveraLandingPreview({
         scrollParent instanceof Window ? window.scrollY : scrollParent.scrollTop;
       const clamped = Math.min(1, Math.max(0, scrollTop / 240));
       heroScrollProgress.set(clamped);
+      tulipScrollProgress.set(Math.min(1, Math.max(0, scrollTop / 480)));
+      heroCardTargetY.set(-Math.min(Math.max(0, scrollTop), 650) * 0.45);
       updateClip();
     };
 
@@ -589,6 +613,7 @@ function NoveraLandingPreview({
 
     updateScroll();
     const unsubSpring = smoothHeroScroll.on("change", updateClip);
+    const unsubCardSpring = heroCardScrollY.on("change", updateClip);
     scrollParent.addEventListener("scroll", onScroll, { passive: true });
     if (scrollParent !== window) {
       window.addEventListener("scroll", onScroll, { passive: true });
@@ -597,6 +622,7 @@ function NoveraLandingPreview({
 
     return () => {
       unsubSpring();
+      unsubCardSpring();
       scrollParent.removeEventListener("scroll", onScroll);
       if (scrollParent !== window) {
         window.removeEventListener("scroll", onScroll);
@@ -604,7 +630,14 @@ function NoveraLandingPreview({
       window.removeEventListener("resize", onScroll);
       if (rafId) window.cancelAnimationFrame(rafId);
     };
-  }, [prefersReducedMotion, heroScrollProgress, smoothHeroScroll]);
+  }, [
+    prefersReducedMotion,
+    heroScrollProgress,
+    smoothHeroScroll,
+    tulipScrollProgress,
+    heroCardTargetY,
+    heroCardScrollY,
+  ]);
 
   void theme;
   void onToggleTheme;
@@ -761,18 +794,20 @@ function NoveraLandingPreview({
               <motion.div
                 ref={heroCardRef}
                 style={prefersReducedMotion ? undefined : { y: heroCardScrollY }}
-                className="relative z-20 mt-6 w-full max-w-[330px] will-change-transform @md:mt-7 @4xl:max-w-[365px] @lg:-mb-28 @4xl:-mb-36"
+                className="relative z-20 mx-auto mt-10 w-full max-w-[290px] will-change-transform @md:mt-16 @lg:mt-20 @4xl:mt-24 @4xl:max-w-[320px] @lg:-mb-36 @4xl:-mb-44"
               >
                 <motion.div
+                  ref={heroCardClipRef}
                   initial={
                     prefersReducedMotion
                       ? false
-                      : { opacity: 0, y: 24, scale: 0.96 }
+                      : { opacity: 0, y: 280, scale: 0.96 }
                   }
                   animate={{ opacity: 1, y: 0, scale: 1 }}
+                  onUpdate={() => updateClipRef.current()}
                   transition={{
-                    duration: 0.7,
-                    delay: 0.14,
+                    duration: 1.35,
+                    delay: 0.85,
                     ease: [0.22, 1, 0.36, 1],
                   }}
                   className="relative aspect-[1.04/1] w-full overflow-hidden rounded-[22px] bg-[#1e1e22] shadow-[0_24px_60px_rgba(0,0,0,0.45)]"
@@ -796,7 +831,7 @@ function NoveraLandingPreview({
               onSelect={setActiveStackIdx}
               animateOnMount
               className="@lg:col-span-4 @lg:pl-10 @4xl:pl-16"
-              textClassName="text-[1.3rem] @md:text-[1.55rem] @4xl:text-[1.85rem]"
+              textClassName="text-[1.05rem] @md:text-[1.2rem] @4xl:text-[1.45rem]"
             />
           </div>
 
@@ -894,13 +929,24 @@ function NoveraLandingPreview({
               }}
               className="flex flex-col items-start gap-3.5 @lg:col-span-4"
             >
-              <div className="size-11 overflow-hidden rounded-full border border-white/15 bg-[#202024]">
+              <motion.div
+                initial={
+                  prefersReducedMotion ? false : { opacity: 0, scale: 0.15 }
+                }
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{
+                  duration: 0.85,
+                  delay: 0.3,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="size-14 overflow-hidden rounded-full border border-white/15 bg-[#202024] @md:size-16"
+              >
                 <img
                   src={NOVERA_IMAGES.founderAvatar}
                   alt="Novera creative director"
                   className="h-full w-full object-cover"
                 />
-              </div>
+              </motion.div>
               <p className="max-w-[220px] text-[10.5px] leading-[1.48] tracking-[-0.01em] text-white/65 @4xl:text-[11px]">
                 Vision and software aren&apos;t just tools—they&apos;re the
                 blueprint of tomorrow. Shape new worlds with AI.
@@ -922,12 +968,21 @@ function NoveraLandingPreview({
               }}
               className="flex justify-start @lg:col-span-4 @lg:justify-center"
             >
-              <div
-                className="relative size-[116px] overflow-hidden rounded-[22px] @md:size-[132px] @4xl:size-[144px]"
-                style={{
-                  background:
-                    "linear-gradient(155deg, #ff512f 0%, #f0380f 55%, #b8250a 100%)",
-                }}
+              <motion.div
+                className="relative h-[116px] overflow-hidden rounded-[22px] will-change-transform [--tulip-base:116px] @md:h-[132px] @md:[--tulip-base:132px] @4xl:h-[144px] @4xl:[--tulip-base:144px]"
+                style={
+                  {
+                    ...(prefersReducedMotion
+                      ? {}
+                      : {
+                          y: tulipCardY,
+                          "--tulip-extra": tulipExtraWidth,
+                        }),
+                    width: "calc(var(--tulip-base) + var(--tulip-extra, 0px))",
+                    background:
+                      "linear-gradient(155deg, #ff512f 0%, #f0380f 55%, #b8250a 100%)",
+                  } as React.CSSProperties
+                }
               >
                 <img
                   src={NOVERA_IMAGES.tulipAccent}
@@ -938,7 +993,7 @@ function NoveraLandingPreview({
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#ff4500]/40 via-transparent to-[#ff6a00]/30"
                 />
-              </div>
+              </motion.div>
             </motion.div>
 
             {/* Bottom-Right: Pill CTA Button */}
@@ -972,9 +1027,9 @@ function NoveraLandingPreview({
       {/* AI Creations Interactive Showcase Section */}
       <section
         id="novera-creations"
-        className="relative z-10 px-4 pt-12 pb-16 @md:px-8 @md:pt-16 @md:pb-24 @4xl:px-10 @4xl:pt-20 @4xl:pb-28"
+        className="relative z-10 px-4 pt-12 pb-16 @md:px-12 @md:pt-16 @md:pb-24 @4xl:px-20 @4xl:pt-20 @4xl:pb-28"
       >
-        <div className="mx-auto w-full max-w-[1440px]">
+        <div className="mx-auto w-full max-w-[920px]">
           <div className="grid grid-cols-1 gap-10 @lg:grid-cols-12 @lg:items-end @lg:gap-8">
             {/* Left Column: 5 Interactive Divider Rows */}
             <div className="@lg:col-span-9">
