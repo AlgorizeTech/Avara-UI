@@ -537,10 +537,14 @@ function NoveraLandingPreview({
   const heroCardClipRef = useRef<HTMLDivElement>(null);
   const heroWordmarkRef = useRef<HTMLDivElement>(null);
   const heroOutlineRef = useRef<HTMLDivElement>(null);
+  const bentoFormsRef = useRef<HTMLHeadingElement>(null);
+  const bentoFormsInView = useInView(bentoFormsRef, { once: false, amount: 0.1 });
+  const bentoBottomRef = useRef<HTMLDivElement>(null);
   const updateClipRef = useRef<() => void>(() => {});
   const heroScrollProgress = useMotionValue(0);
   const heroCardTargetY = useMotionValue(0);
   const tulipScrollProgress = useMotionValue(0);
+  const bentoBottomScrollProgress = useMotionValue(0);
   const smoothHeroScroll = useSpring(heroScrollProgress, {
     stiffness: 150,
     damping: 26,
@@ -550,6 +554,11 @@ function NoveraLandingPreview({
     stiffness: 75,
     damping: 24,
     mass: 0.7,
+  });
+  const smoothBentoBottomScroll = useSpring(bentoBottomScrollProgress, {
+    stiffness: 60,
+    damping: 24,
+    mass: 0.85,
   });
   const heroCardScrollY = useSpring(heroCardTargetY, {
     stiffness: 190,
@@ -561,12 +570,78 @@ function NoveraLandingPreview({
     smoothTulipScroll,
     (v) => `${(v * 160).toFixed(2)}px`,
   );
+  const bentoLeftExitOpacity = useTransform(
+    smoothBentoBottomScroll,
+    [0, 0.3, 0.78],
+    [0, 1, 0],
+  );
+  const bentoLeftExitY = useTransform(
+    smoothBentoBottomScroll,
+    [0, 0.32, 1],
+    [70, 0, 0],
+  );
+  const bentoLeftExitX = useTransform(
+    smoothBentoBottomScroll,
+    [0, 0.32, 0.95],
+    [0, 0, -140],
+  );
+  const bentoWordsOpacity = useTransform(
+    smoothBentoBottomScroll,
+    [0.32, 0.85],
+    [0, 1],
+  );
+  const bentoWordsX = useTransform(
+    smoothBentoBottomScroll,
+    [0.32, 0.85],
+    [-28, 0],
+  );
+  const bentoLeftThumbOpacity = useTransform(
+    smoothBentoBottomScroll,
+    [0.38, 0.9],
+    [0, 1],
+  );
+  const bentoLeftThumbY = useTransform(
+    smoothBentoBottomScroll,
+    [0.38, 0.9],
+    [72, 0],
+  );
+  const bentoCardOpacity = useTransform(
+    smoothBentoBottomScroll,
+    [0, 0.3, 1],
+    [0, 1, 1],
+  );
+  const bentoCardY = useTransform(
+    smoothBentoBottomScroll,
+    [0, 0.34, 1],
+    [70, 0, 0],
+  );
+  const bentoCardX = useTransform(
+    smoothBentoBottomScroll,
+    [0, 0.34, 1],
+    [-170, -170, 0],
+  );
+  const bentoRightThumbOpacity = useTransform(
+    smoothBentoBottomScroll,
+    [0, 0.3, 1],
+    [0, 1, 1],
+  );
+  const bentoRightThumbY = useTransform(
+    smoothBentoBottomScroll,
+    [0, 0.34, 1],
+    [70, 0, 0],
+  );
+  const bentoRightThumbX = useTransform(
+    smoothBentoBottomScroll,
+    [0, 0.34, 1],
+    [140, 140, 0],
+  );
   const midLetterOpacity = useTransform(smoothHeroScroll, [0.15, 0.85], [1, 0.13]);
   const outlineOpacity = useTransform(smoothHeroScroll, [0, 0.72], [1, 0]);
 
   useEffect(() => {
     if (prefersReducedMotion) {
       heroScrollProgress.set(1);
+      bentoBottomScrollProgress.set(1);
       return;
     }
 
@@ -602,6 +677,21 @@ function NoveraLandingPreview({
       heroScrollProgress.set(clamped);
       tulipScrollProgress.set(Math.min(1, Math.max(0, scrollTop / 480)));
       heroCardTargetY.set(-Math.min(Math.max(0, scrollTop), 650) * 0.45);
+      const bEl = bentoBottomRef.current;
+      if (bEl) {
+        const vh =
+          scrollParent instanceof Window
+            ? window.innerHeight
+            : scrollParent.clientHeight;
+        const rect = bEl.getBoundingClientRect();
+        const parentTop =
+          scrollParent instanceof Window
+            ? 0
+            : scrollParent.getBoundingClientRect().top;
+        const relTop = rect.top - parentTop;
+        const raw = (vh * 0.95 - relTop) / (vh * 0.63);
+        bentoBottomScrollProgress.set(Math.min(1, Math.max(0, raw)));
+      }
       updateClip();
     };
 
@@ -635,6 +725,7 @@ function NoveraLandingPreview({
     heroScrollProgress,
     smoothHeroScroll,
     tulipScrollProgress,
+    bentoBottomScrollProgress,
     heroCardTargetY,
     heroCardScrollY,
   ]);
@@ -1174,68 +1265,113 @@ function NoveraLandingPreview({
           <div className="grid grid-cols-1 gap-5 @lg:grid-cols-3 @lg:gap-6">
             {/* Top-Left Card: Warm Taupe NOVERA FACES */}
             <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 56 }}
               whileInView={
                 prefersReducedMotion ? undefined : { opacity: 1, y: 0 }
               }
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+              viewport={{ once: false, amount: 0.15 }}
+              transition={{ duration: 0.95, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
               className="flex aspect-[1/0.92] flex-col justify-start rounded-[20px] bg-[#b8b1a9] p-5 @md:p-6 @4xl:p-7"
             >
               <h2
+                ref={bentoFormsRef}
                 className={cn(
                   "text-[1.4rem] leading-[1.08] font-normal tracking-[0.01em] text-[#131315] uppercase @md:text-[1.65rem] @4xl:text-[1.95rem]",
                   audiowide.className,
                 )}
               >
-                NOVERA
-                <br />
-                FORMS
+                {["NOVERA", "FORMS"].map((word, wordIdx) => (
+                  <motion.span
+                    key={word}
+                    initial={
+                      prefersReducedMotion
+                        ? false
+                        : {
+                            clipPath: "inset(0% 100% 0% 0%)",
+                            opacity: 0,
+                            filter: "blur(10px)",
+                          }
+                    }
+                    animate={
+                      prefersReducedMotion || bentoFormsInView
+                        ? {
+                            clipPath: "inset(0% 0% 0% 0%)",
+                            opacity: 1,
+                            filter: "blur(0px)",
+                          }
+                        : {
+                            clipPath: "inset(0% 100% 0% 0%)",
+                            opacity: 0,
+                            filter: "blur(10px)",
+                          }
+                    }
+                    transition={{
+                      duration: 1.35,
+                      delay: 0.12 + wordIdx * 0.28,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className="block w-fit"
+                  >
+                    {word}
+                  </motion.span>
+                ))}
               </h2>
             </motion.div>
 
             {/* Top-Center Cell: Pill Tags + 3 Face Thumbnails */}
             <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 56 }}
               whileInView={
                 prefersReducedMotion ? undefined : { opacity: 1, y: 0 }
               }
-              viewport={{ once: true, amount: 0.2 }}
+              viewport={{ once: false, amount: 0.15 }}
               transition={{
-                duration: 0.55,
-                delay: 0.08,
+                duration: 0.95,
+                delay: 0.22,
                 ease: [0.22, 1, 0.36, 1],
               }}
               className="flex flex-col justify-between gap-6 py-1 @lg:aspect-[1/0.92]"
             >
               <NoveraPillCluster />
 
-              <div className="grid grid-cols-3 gap-2.5 @md:gap-3">
-                {NOVERA_BENTO_FACES.map((face) => (
-                  <div
+              <div className="grid w-full max-w-[235px] grid-cols-3 gap-2.5 @md:gap-3 @4xl:max-w-[260px]">
+                {NOVERA_BENTO_FACES.map((face, idx) => (
+                  <motion.div
                     key={face.alt}
-                    className="aspect-square overflow-hidden rounded-[14px] bg-neutral-200 @4xl:rounded-[16px]"
+                    initial={
+                      prefersReducedMotion ? false : { opacity: 0, y: 40 }
+                    }
+                    whileInView={
+                      prefersReducedMotion ? undefined : { opacity: 1, y: 0 }
+                    }
+                    viewport={{ once: false, amount: 0.2 }}
+                    transition={{
+                      duration: 0.85,
+                      delay: 0.14 + idx * 0.14,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className="aspect-square overflow-hidden rounded-[12px] bg-neutral-200 @4xl:rounded-[14px]"
                   >
                     <img
                       src={face.src}
                       alt={face.alt}
                       className="h-full w-full object-cover transition-transform duration-300 hover:scale-105"
                     />
-                  </div>
+                  </motion.div>
                 ))}
               </div>
             </motion.div>
 
             {/* Top-Right Card: Terracotta Orange AI MODEL TRAINER */}
             <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 56 }}
               whileInView={
                 prefersReducedMotion ? undefined : { opacity: 1, y: 0 }
               }
-              viewport={{ once: true, amount: 0.2 }}
+              viewport={{ once: false, amount: 0.15 }}
               transition={{
-                duration: 0.55,
-                delay: 0.14,
+                duration: 0.95,
+                delay: 0.39,
                 ease: [0.22, 1, 0.36, 1],
               }}
               className="relative flex aspect-[1/0.92] flex-col justify-between overflow-hidden rounded-[20px] bg-[#d86a27] p-5 @md:p-6 @4xl:p-7"
@@ -1267,20 +1403,37 @@ function NoveraLandingPreview({
             </motion.div>
 
             {/* Bottom-Left Cell: Interactive Keyword List + Small Expressive Portrait */}
-            <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
-              whileInView={
-                prefersReducedMotion ? undefined : { opacity: 1, y: 0 }
-              }
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{
-                duration: 0.55,
-                delay: 0.08,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="flex flex-col justify-between gap-6 py-2 @lg:aspect-[1/0.92]"
+            <div
+              ref={bentoBottomRef}
+              className="relative flex flex-col justify-between gap-6 py-2 @lg:aspect-[1/0.92]"
             >
-              <div className="flex flex-col items-start">
+              {/* Initial left-edge portrait that rises with the row, then exits left off-screen */}
+              {!prefersReducedMotion && (
+                <motion.div
+                  aria-hidden="true"
+                  style={{
+                    opacity: bentoLeftExitOpacity,
+                    y: bentoLeftExitY,
+                    x: bentoLeftExitX,
+                  }}
+                  className="pointer-events-none absolute top-1/2 -left-4 z-10 hidden size-[74px] -translate-y-1/2 overflow-hidden rounded-[14px] bg-[#202024] will-change-transform @lg:block @4xl:size-[88px] @4xl:rounded-[16px]"
+                >
+                  <img
+                    src={NOVERA_BENTO_IMAGES.bottomRightThumb}
+                    alt=""
+                    className="h-full w-full object-cover"
+                  />
+                </motion.div>
+              )}
+
+              <motion.div
+                style={
+                  prefersReducedMotion
+                    ? undefined
+                    : { opacity: bentoWordsOpacity, x: bentoWordsX }
+                }
+                className="flex flex-col items-start will-change-transform"
+              >
                 {NOVERA_BENTO_WORDS.map((word, idx) => {
                   const isActive = idx === activeBentoWordIdx;
                   return (
@@ -1300,30 +1453,36 @@ function NoveraLandingPreview({
                     </button>
                   );
                 })}
-              </div>
+              </motion.div>
 
-              <div className="size-[74px] self-end overflow-hidden rounded-[14px] bg-[#202024] @md:size-[84px] @4xl:size-[92px] @4xl:rounded-[16px]">
+              <motion.div
+                style={
+                  prefersReducedMotion
+                    ? undefined
+                    : { opacity: bentoLeftThumbOpacity, y: bentoLeftThumbY }
+                }
+                className="size-[74px] self-end overflow-hidden rounded-[14px] bg-[#202024] will-change-transform @md:size-[84px] @4xl:size-[92px] @4xl:rounded-[16px]"
+              >
                 <img
                   src={NOVERA_BENTO_IMAGES.bottomLeftThumb}
                   alt="Expressive studio portrait thumbnail"
                   className="h-full w-full object-cover"
                 />
-              </div>
-            </motion.div>
+              </motion.div>
+            </div>
 
             {/* Bottom-Center Card: Off-White MORPHING OBJECTS */}
             <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
-              whileInView={
-                prefersReducedMotion ? undefined : { opacity: 1, y: 0 }
+              style={
+                prefersReducedMotion
+                  ? undefined
+                  : {
+                      opacity: bentoCardOpacity,
+                      y: bentoCardY,
+                      x: bentoCardX,
+                    }
               }
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{
-                duration: 0.55,
-                delay: 0.14,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="group flex aspect-[1/0.92] flex-col justify-between rounded-[20px] bg-[#f4f3f1] p-5 text-[#131315] @md:p-6 @4xl:p-7"
+              className="group flex aspect-[1/0.92] flex-col justify-between rounded-[20px] bg-[#f4f3f1] p-5 text-[#131315] will-change-transform @md:p-6 @4xl:p-7"
             >
               <span className="text-[9.5px] font-medium tracking-[0.04em] text-[#131315]/85 uppercase @4xl:text-[10.5px]">
                 SYSTEM CONCEPTS
@@ -1349,17 +1508,16 @@ function NoveraLandingPreview({
 
             {/* Bottom-Right Cell: Centered Small Portrait Thumbnail */}
             <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
-              whileInView={
-                prefersReducedMotion ? undefined : { opacity: 1, y: 0 }
+              style={
+                prefersReducedMotion
+                  ? undefined
+                  : {
+                      opacity: bentoRightThumbOpacity,
+                      y: bentoRightThumbY,
+                      x: bentoRightThumbX,
+                    }
               }
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{
-                duration: 0.55,
-                delay: 0.2,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="flex items-center justify-center py-6 @lg:aspect-[1/0.92]"
+              className="flex items-center justify-center py-6 will-change-transform @lg:aspect-[1/0.92]"
             >
               <div className="size-[94px] overflow-hidden rounded-[16px] bg-neutral-200 @md:size-[108px] @4xl:size-[118px] @4xl:rounded-[18px]">
                 <img
