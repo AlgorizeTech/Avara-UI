@@ -39,7 +39,7 @@ interface OffgridCollectionItem {
   rightImage: string;
   rightAlt: string;
   quote: string;
-  description: string;
+  descriptionLines: [string, string];
 }
 
 const OFFGRID_COLLECTIONS: OffgridCollectionItem[] = [
@@ -56,9 +56,11 @@ const OFFGRID_COLLECTIONS: OffgridCollectionItem[] = [
     rightImage:
       "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=85",
     rightAlt: "Charcoal streetwear outerwear look",
-    quote: "Originality is louder than the crowd.",
-    description:
-      "Discover concrete collection from oversized tees with bold statements, outerwear built for movement and expression, minimalist accessories.",
+    quote: "Heavyweight silhouettes built for the concrete.",
+    descriptionLines: [
+      "Boxy 320gsm jersey tees paired with weatherproof nylon shells,",
+      "cropped puffers, and layered utility jackets made for daily rotation.",
+    ],
   },
   {
     id: "denim",
@@ -73,9 +75,11 @@ const OFFGRID_COLLECTIONS: OffgridCollectionItem[] = [
     rightImage:
       "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=900&q=85",
     rightAlt: "Relaxed fit streetwear denim silhouette",
-    quote: "Originality is louder than the crowd.",
-    description:
-      "Discover concrete collection from oversized tees with bold statements, outerwear built for movement and expression, minimalist accessories.",
+    quote: "Faded by the streets, shaped by every mile.",
+    descriptionLines: [
+      "Relaxed carpenter cuts and 14oz raw selvedge denim finished with",
+      "custom matte hardware, double-knee panels, and vintage stone washes.",
+    ],
   },
   {
     id: "footwear",
@@ -91,8 +95,10 @@ const OFFGRID_COLLECTIONS: OffgridCollectionItem[] = [
       "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=85",
     rightAlt: "Storm Runner paired with cuffed cargo pants",
     quote: "Originality is louder than the crowd.",
-    description:
-      "Discover concrete collection from oversized tees with bold statements, outerwear built for movement and expression, minimalist accessories.",
+    descriptionLines: [
+      "Discover concrete collection from oversized tees with bold statements, outerwear",
+      "built for movement and expression, minimalist accessories.",
+    ],
   },
   {
     id: "accessories",
@@ -107,9 +113,11 @@ const OFFGRID_COLLECTIONS: OffgridCollectionItem[] = [
     rightImage:
       "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85",
     rightAlt: "Minimalist everyday streetwear accessories",
-    quote: "Originality is louder than the crowd.",
-    description:
-      "Discover concrete collection from oversized tees with bold statements, outerwear built for movement and expression, minimalist accessories.",
+    quote: "Quiet details that complete the uniform.",
+    descriptionLines: [
+      "Structured leather carryalls, brushed steel chains, and tonal headwear",
+      "engineered to anchor every fit without saying too much.",
+    ],
   },
 ];
 
@@ -222,6 +230,9 @@ function OffgridLandingPreview({
   const [menuOpen, setMenuOpen] = useState(false);
   const [cartCount, setCartCount] = useState(0);
   const [activeCollectionIdx, setActiveCollectionIdx] = useState(2);
+  const [hoveredCollectionIdx, setHoveredCollectionIdx] = useState<
+    number | null
+  >(null);
   const [activeStoryIdx, setActiveStoryIdx] = useState(0);
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
@@ -230,6 +241,7 @@ function OffgridLandingPreview({
   const [collectiveProgress, setCollectiveProgress] = useState(0.18);
   const collectiveTrackRef = useRef<HTMLDivElement>(null);
   const manifestoRef = useRef<HTMLElement>(null);
+  const collectionsRef = useRef<HTMLElement>(null);
   const manifestoPortraitRef = useRef<HTMLDivElement>(null);
   const manifestoPortraitInView = useInView(manifestoPortraitRef, {
     once: false,
@@ -239,6 +251,16 @@ function OffgridLandingPreview({
   const manifestoBottomInView = useInView(manifestoBottomRef, {
     once: false,
     amount: 0.25,
+  });
+  const collectionsCaptionRef = useRef<HTMLDivElement>(null);
+  const collectionsCaptionInView = useInView(collectionsCaptionRef, {
+    once: false,
+    amount: 0.25,
+  });
+  const collectionsCardsRef = useRef<HTMLDivElement>(null);
+  const collectionsCardsInView = useInView(collectionsCardsRef, {
+    once: false,
+    amount: 0.2,
   });
   const dragStateRef = useRef({ isDown: false, startX: 0, scrollLeft: 0 });
   const currentCollection = OFFGRID_COLLECTIONS[activeCollectionIdx];
@@ -267,9 +289,32 @@ function OffgridLandingPreview({
     ["inset(0% 100% 0% 0%)", "inset(0% 0% 0% 0%)"],
   );
 
+  const collectionsScrollProgress = useMotionValue(prefersReducedMotion ? 1 : 0);
+  const smoothCollectionsScroll = useSpring(collectionsScrollProgress, {
+    stiffness: 65,
+    damping: 24,
+    mass: 0.75,
+  });
+  const collectionsLine1Clip = useTransform(
+    smoothCollectionsScroll,
+    [0.08, 0.42],
+    ["inset(0% 100% 0% 0%)", "inset(0% 0% 0% 0%)"],
+  );
+  const collectionsLine2Clip = useTransform(
+    smoothCollectionsScroll,
+    [0.35, 0.7],
+    ["inset(0% 100% 0% 0%)", "inset(0% 0% 0% 0%)"],
+  );
+  const collectionsLine3Clip = useTransform(
+    smoothCollectionsScroll,
+    [0.62, 0.96],
+    ["inset(0% 100% 0% 0%)", "inset(0% 0% 0% 0%)"],
+  );
+
   useEffect(() => {
     if (prefersReducedMotion) {
       manifestoScrollProgress.set(1);
+      collectionsScrollProgress.set(1);
       return;
     }
 
@@ -306,6 +351,14 @@ function OffgridLandingPreview({
       const relTop = rect.top - parentTop;
       const raw = (vh * 0.48 - relTop) / (vh * 0.42);
       manifestoScrollProgress.set(Math.min(1, Math.max(0, raw)));
+
+      const cEl = collectionsRef.current;
+      if (cEl) {
+        const cRect = cEl.getBoundingClientRect();
+        const cRelTop = cRect.top - parentTop;
+        const cRaw = (vh * 0.68 - cRelTop) / (vh * 0.42);
+        collectionsScrollProgress.set(Math.min(1, Math.max(0, cRaw)));
+      }
     };
 
     const onScroll = () => {
@@ -329,7 +382,7 @@ function OffgridLandingPreview({
       window.removeEventListener("resize", onScroll);
       if (rafId) window.cancelAnimationFrame(rafId);
     };
-  }, [prefersReducedMotion, manifestoScrollProgress]);
+  }, [prefersReducedMotion, manifestoScrollProgress, collectionsScrollProgress]);
 
   useEffect(() => {
     if (prefersReducedMotion || promoPaused) return;
@@ -984,6 +1037,7 @@ function OffgridLandingPreview({
 
       {/* Collections Intro Section */}
       <section
+        ref={collectionsRef}
         id="offgrid-collections"
         className="px-3 py-10 @sm:px-4 @md:px-5 @md:py-14 @4xl:py-16"
       >
@@ -991,51 +1045,141 @@ function OffgridLandingPreview({
           {/* Top Eyebrow Row */}
           <div
             className={cn(
-              "flex flex-wrap items-center justify-between gap-2 text-[9px] tracking-[0.14em] uppercase opacity-75 @md:text-[10.5px]",
+              "flex items-center justify-center gap-4 text-[10.5px] tracking-[0.14em] uppercase @md:text-[12px]",
               geistMono.className,
             )}
           >
-            <span>(COLLECTIONS INTRO)</span>
-            <span>ONES WHO REFUSE — TO FIT IN.</span>
+            <span className="shrink-0">(COLLECTIONS INTRO)</span>
+            <motion.span
+              aria-hidden="true"
+              initial={prefersReducedMotion ? false : { width: 36 }}
+              whileInView={{ width: "100%" }}
+              viewport={{ once: false, amount: 0.5 }}
+              transition={{ duration: 1.15, ease: [0.22, 1, 0.36, 1] }}
+              className="h-[1px] min-w-[36px] shrink"
+            />
+            <span className="shrink-0">ONES WHO REFUSE — TO FIT IN.</span>
           </div>
 
           {/* Indented Statement */}
-          <h2 className="mt-4 text-[1.35rem] leading-[1.12] font-medium tracking-[-0.03em] @sm:text-[1.75rem] @md:mt-5 @md:text-[2.15rem] @md:[text-indent:24%] @4xl:text-[2.65rem]">
-            Inspired by city nights, raw energy, and the quiet rebellion of
-            today&apos;s youth.{" "}
-            <span className="font-normal italic">
-              Made to be worn hard, lived in, and remembered.
-            </span>
+          <h2 className="mt-4 text-[1.35rem] leading-[1.12] font-medium tracking-[-0.03em] @sm:text-[1.75rem] @md:mt-5 @md:text-[2.15rem] @4xl:text-[2.65rem]">
+            {[
+              {
+                key: "c-line-1",
+                content: "Inspired by city nights, raw energy, and the",
+                clip: collectionsLine1Clip,
+                className: "@md:ml-[24%]",
+              },
+              {
+                key: "c-line-2",
+                content: (
+                  <>
+                    quiet rebellion of today&apos;s youth.{" "}
+                    <span className="font-normal italic">
+                      Made to be worn hard,
+                    </span>
+                  </>
+                ),
+                clip: collectionsLine2Clip,
+                className: "",
+              },
+              {
+                key: "c-line-3",
+                content: (
+                  <span className="font-normal italic">
+                    lived in, and remembered.
+                  </span>
+                ),
+                clip: collectionsLine3Clip,
+                className: "",
+              },
+            ].map((line) => (
+              <span
+                key={line.key}
+                className={cn("relative block w-fit", line.className)}
+              >
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "block",
+                    isDark ? "text-white/20" : "text-[#111111]/20",
+                  )}
+                >
+                  {line.content}
+                </span>
+                <motion.span
+                  style={
+                    prefersReducedMotion ? undefined : { clipPath: line.clip }
+                  }
+                  className={cn(
+                    "absolute inset-0 block",
+                    isDark ? "text-white" : "text-[#111111]",
+                  )}
+                >
+                  {line.content}
+                </motion.span>
+              </span>
+            ))}
           </h2>
 
           {/* Hairline Divider */}
-          <div
+          <motion.div
+            initial={prefersReducedMotion ? false : { width: "18%" }}
+            whileInView={{ width: "100%" }}
+            viewport={{ once: false, amount: 0.4 }}
+            transition={{ duration: 2.0, ease: [0.22, 1, 0.36, 1] }}
             className={cn(
               "mt-7 border-t @md:mt-10",
-              isDark ? "border-white/12" : "border-black/12",
+              isDark ? "border-white/[0.08]" : "border-black/[0.06]",
             )}
           />
 
           {/* Interactive 2-Column Split: Category Rows | Dual Card Showcase */}
           <div className="mt-6 grid grid-cols-1 gap-8 @md:mt-8 @lg:grid-cols-12 @lg:items-start @lg:gap-10">
             {/* Left Column: 4 Category Rows */}
-            <div
-              className={cn(
-                "divide-y border-b @lg:col-span-5",
-                isDark
-                  ? "divide-white/12 border-white/12"
-                  : "divide-black/12 border-black/12",
-              )}
-            >
+            <div className="@lg:col-span-5">
               {OFFGRID_COLLECTIONS.map((item, idx) => {
                 const isActive = idx === activeCollectionIdx;
+                const isHovered = idx === hoveredCollectionIdx;
                 return (
                   <div
                     key={item.id}
-                    onMouseEnter={() => setActiveCollectionIdx(idx)}
+                    onMouseEnter={() => {
+                      setActiveCollectionIdx(idx);
+                      setHoveredCollectionIdx(idx);
+                    }}
+                    onMouseLeave={() => setHoveredCollectionIdx(null)}
                     onClick={() => setActiveCollectionIdx(idx)}
-                    className="group flex cursor-pointer items-center justify-between gap-3 py-5 @md:py-6"
+                    className="group relative flex cursor-pointer items-center justify-between gap-3 overflow-hidden py-5 @md:py-6"
                   >
+                    <motion.span
+                      aria-hidden="true"
+                      initial={prefersReducedMotion ? false : { width: "18%" }}
+                      whileInView={{ width: "100%" }}
+                      viewport={{ once: false, amount: 0.4 }}
+                      transition={{
+                        duration: 2.0,
+                        delay: idx * 0.14,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                      className={cn(
+                        "pointer-events-none absolute bottom-0 left-0 h-[1px]",
+                        isDark ? "bg-white/[0.08]" : "bg-black/[0.06]",
+                      )}
+                    />
+                    <motion.span
+                      aria-hidden="true"
+                      initial={false}
+                      animate={{ width: isHovered ? "100%" : "0%" }}
+                      transition={{
+                        duration: 0.45,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                      className={cn(
+                        "pointer-events-none absolute bottom-0 left-0 z-10 h-[1.5px]",
+                        isDark ? "bg-white" : "bg-[#111111]",
+                      )}
+                    />
                     <div className="flex items-baseline gap-2.5">
                       <span
                         className={cn(
@@ -1058,8 +1202,19 @@ function OffgridLandingPreview({
                     </div>
 
                     {isActive ? (
-                      <button
+                      <motion.button
+                        key={`shop-${item.id}`}
                         type="button"
+                        initial={
+                          prefersReducedMotion ? false : { opacity: 0, x: -220 }
+                        }
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: false, amount: 0.3 }}
+                        transition={{
+                          duration: 0.55,
+                          delay: idx * 0.08,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
                         onClick={(e) => {
                           e.stopPropagation();
                           setCartCount((c) => c + 1);
@@ -1073,11 +1228,21 @@ function OffgridLandingPreview({
                       >
                         <span>Shop the Collection</span>
                         <ArrowUpRight className="size-3" strokeWidth={1.9} />
-                      </button>
+                      </motion.button>
                     ) : (
-                      <button
+                      <motion.button
                         type="button"
                         aria-label={`Select ${item.label}`}
+                        initial={
+                          prefersReducedMotion ? false : { opacity: 0, x: -220 }
+                        }
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: false, amount: 0.3 }}
+                        transition={{
+                          duration: 0.55,
+                          delay: idx * 0.08,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
                         className={cn(
                           "inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full border transition-colors",
                           isDark
@@ -1086,7 +1251,7 @@ function OffgridLandingPreview({
                         )}
                       >
                         <ArrowUpRight className="size-3.5" strokeWidth={1.8} />
-                      </button>
+                      </motion.button>
                     )}
                   </div>
                 );
@@ -1094,78 +1259,161 @@ function OffgridLandingPreview({
             </div>
 
             {/* Right Column: Dual Image Showcase + Caption Split */}
-            <div className="@lg:col-span-7">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={currentCollection.id}
-                  initial={
-                    prefersReducedMotion
-                      ? { opacity: 1 }
-                      : { opacity: 0, y: 8 }
-                  }
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={
-                    prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }
-                  }
-                  transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                >
-                  <div className="grid grid-cols-2 gap-2.5 @sm:gap-4">
-                    {/* Left Card: Product Focus */}
-                    <div className="group relative aspect-[4/4.2] overflow-hidden rounded-[12px] bg-[#202024] @md:rounded-[16px]">
-                      <img
-                        src={currentCollection.leftImage}
-                        alt={currentCollection.leftAlt}
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-                      />
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent"
-                      />
-                      <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 p-2.5 @sm:p-4">
-                        <span className="truncate text-[11px] font-medium tracking-[-0.02em] text-white @sm:text-[13px] @md:text-[15px]">
-                          {currentCollection.featuredTitle}
-                        </span>
-                        <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full border border-white/60 bg-black/25 text-white backdrop-blur-xs @sm:size-7">
-                          <ArrowUpRight className="size-3 @sm:size-3.5" strokeWidth={1.8} />
-                        </span>
-                      </div>
+            <div ref={collectionsCardsRef} className="overflow-hidden @lg:col-span-7">
+              <div className="grid grid-cols-2 gap-2.5 @sm:gap-4">
+                <AnimatePresence mode="wait">
+                  {/* Left Card: Product Focus (enters first) */}
+                  <motion.div
+                    key={`left-${currentCollection.id}`}
+                    initial={
+                      prefersReducedMotion
+                        ? { opacity: 1 }
+                        : { opacity: 0, x: 180 }
+                    }
+                    animate={
+                      prefersReducedMotion || collectionsCardsInView
+                        ? { opacity: 1, x: 0 }
+                        : { opacity: 0, x: 180 }
+                    }
+                    exit={
+                      prefersReducedMotion
+                        ? { opacity: 0 }
+                        : { opacity: 0, x: -180 }
+                    }
+                    transition={{
+                      duration: 0.45,
+                      delay: 0,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className="group relative aspect-[4/4.2] overflow-hidden rounded-[12px] bg-[#202024] @md:rounded-[16px]"
+                  >
+                    <img
+                      src={currentCollection.leftImage}
+                      alt={currentCollection.leftAlt}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent"
+                    />
+                    <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 p-2.5 @sm:p-4">
+                      <span className="truncate text-[11px] font-medium tracking-[-0.02em] text-white @sm:text-[13px] @md:text-[15px]">
+                        {currentCollection.featuredTitle}
+                      </span>
+                      <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full border border-white/60 bg-black/25 text-white backdrop-blur-xs @sm:size-7">
+                        <ArrowUpRight className="size-3 @sm:size-3.5" strokeWidth={1.8} />
+                      </span>
                     </div>
+                  </motion.div>
+                </AnimatePresence>
 
-                    {/* Right Card: Styled Collab Look */}
-                    <div className="group relative aspect-[4/4.2] overflow-hidden rounded-[12px] bg-[#18181b] @md:rounded-[16px]">
-                      <img
-                        src={currentCollection.rightImage}
-                        alt={currentCollection.rightAlt}
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-                      />
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 bg-black/30"
-                      />
-                      <div
-                        className={cn(
-                          "pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-1 px-2 text-center text-[8px] tracking-[0.18em] text-white uppercase @sm:px-4 @sm:text-[9.5px] @sm:tracking-[0.22em] @md:text-[10.5px]",
-                          geistMono.className,
-                        )}
+                <AnimatePresence mode="wait">
+                  {/* Right Card: Styled Collab Look (enters second) */}
+                  <motion.div
+                    key={`right-${currentCollection.id}`}
+                    initial={
+                      prefersReducedMotion
+                        ? { opacity: 1 }
+                        : { opacity: 0, x: 180 }
+                    }
+                    animate={
+                      prefersReducedMotion || collectionsCardsInView
+                        ? { opacity: 1, x: 0 }
+                        : { opacity: 0, x: 180 }
+                    }
+                    exit={
+                      prefersReducedMotion
+                        ? { opacity: 0 }
+                        : { opacity: 0, x: -180 }
+                    }
+                    transition={{
+                      duration: 0.45,
+                      delay: 0.14,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className="group relative aspect-[4/4.2] overflow-hidden rounded-[12px] bg-[#18181b] @md:rounded-[16px]"
+                  >
+                    <img
+                      src={currentCollection.rightImage}
+                      alt={currentCollection.rightAlt}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-black/30"
+                    />
+                    <div
+                      className={cn(
+                        "pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-1 px-2 text-center text-[8px] tracking-[0.18em] text-white uppercase @sm:px-4 @sm:text-[9.5px] @sm:tracking-[0.22em] @md:text-[10.5px]",
+                        geistMono.className,
+                      )}
+                    >
+                      <span>{currentCollection.collabTop}</span>
+                      <span className="opacity-80">X</span>
+                      <span>{currentCollection.collabBottom}</span>
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+
+              {/* Bottom Caption Row */}
+              <div
+                ref={collectionsCaptionRef}
+                className="mt-3 grid grid-cols-12 items-start gap-2.5 @sm:mt-4 @sm:gap-4"
+              >
+                <p className="col-span-5 overflow-hidden pb-0.5 text-[9.5px] leading-[1.35] font-semibold italic tracking-[-0.01em] @sm:col-span-4 @sm:text-[10.5px] @md:text-[11px]">
+                  <motion.span
+                    key={`quote-${currentCollection.id}`}
+                    initial={
+                      prefersReducedMotion
+                        ? false
+                        : { y: "115%", opacity: 0 }
+                    }
+                    animate={
+                      prefersReducedMotion || collectionsCaptionInView
+                        ? { y: "0%", opacity: 1 }
+                        : { y: "115%", opacity: 0 }
+                    }
+                    transition={{
+                      duration: 0.6,
+                      delay: 0.05,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className="block"
+                  >
+                    {currentCollection.quote}
+                  </motion.span>
+                </p>
+                <p className="col-span-7 text-[9.5px] leading-[1.45] tracking-[-0.01em] opacity-75 @sm:col-span-8 @sm:text-[10.5px] @sm:leading-[1.5] @md:text-[11px]">
+                  {currentCollection.descriptionLines.map((line, idx) => (
+                    <span
+                      key={`${currentCollection.id}-line-${idx}`}
+                      className="block overflow-hidden pb-0.5"
+                    >
+                      <motion.span
+                        initial={
+                          prefersReducedMotion
+                            ? false
+                            : { y: "115%", opacity: 0 }
+                        }
+                        animate={
+                          prefersReducedMotion || collectionsCaptionInView
+                            ? { y: "0%", opacity: 1 }
+                            : { y: "115%", opacity: 0 }
+                        }
+                        transition={{
+                          duration: 0.6,
+                          delay: 0.16 + idx * 0.11,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
+                        className="block"
                       >
-                        <span>{currentCollection.collabTop}</span>
-                        <span className="opacity-80">X</span>
-                        <span>{currentCollection.collabBottom}</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Bottom Caption Row */}
-                  <div className="mt-3 grid grid-cols-12 items-start gap-2.5 @sm:mt-4 @sm:gap-4">
-                    <p className="col-span-5 text-[9.5px] leading-[1.35] font-semibold italic tracking-[-0.01em] @sm:col-span-4 @sm:text-[10.5px] @md:text-[11px]">
-                      {currentCollection.quote}
-                    </p>
-                    <p className="col-span-7 text-[9.5px] leading-[1.45] tracking-[-0.01em] opacity-75 @sm:col-span-8 @sm:text-[10.5px] @sm:leading-[1.5] @md:text-[11px]">
-                      {currentCollection.description}
-                    </p>
-                  </div>
-                </motion.div>
-              </AnimatePresence>
+                        {line}
+                      </motion.span>
+                    </span>
+                  ))}
+                </p>
+              </div>
             </div>
           </div>
         </div>
