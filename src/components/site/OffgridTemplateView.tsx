@@ -26,7 +26,7 @@ import { geistMono, inter } from "@/assets/fonts";
 import { cn } from "@/lib/utils";
 
 const OFFGRID_HERO_IMAGE =
-  "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1800&q=85";
+  "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&crop=faces,top&w=1800&h=1100&q=85";
 
 const OFFGRID_MANIFESTO_PORTRAIT =
   "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto/v1797228814/1-1797228813070.avif";
@@ -287,7 +287,7 @@ function smoothScrollToOffgridTarget(
 function useRevealBelow(
   ref: React.RefObject<HTMLElement | null>,
   prefersReducedMotion: boolean,
-  threshold = 0.86,
+  threshold = 0.78,
 ) {
   const [revealed, setRevealed] = useState(prefersReducedMotion);
 
@@ -305,14 +305,18 @@ function useRevealBelow(
 
     const check = () => {
       rafId = 0;
-      const vh =
-        scrollParent instanceof Window
-          ? window.innerHeight
-          : scrollParent.clientHeight;
       const parentTop =
         scrollParent instanceof Window
           ? 0
           : scrollParent.getBoundingClientRect().top;
+      const visibleBottom =
+        scrollParent instanceof Window
+          ? window.innerHeight
+          : Math.min(
+              scrollParent.clientHeight,
+              window.innerHeight - parentTop,
+            );
+      const vh = Math.max(240, visibleBottom);
       const relTop = el.getBoundingClientRect().top - parentTop;
 
       if (relTop <= vh * threshold) {
@@ -334,6 +338,14 @@ function useRevealBelow(
       window.addEventListener("scroll", onScroll, { passive: true });
     }
     window.addEventListener("resize", onScroll, { passive: true });
+    const resizeObserver =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(onScroll)
+        : null;
+    resizeObserver?.observe(el);
+    if (scrollParent instanceof HTMLElement) {
+      resizeObserver?.observe(scrollParent);
+    }
 
     return () => {
       scrollParent.removeEventListener("scroll", onScroll);
@@ -341,6 +353,7 @@ function useRevealBelow(
         window.removeEventListener("scroll", onScroll);
       }
       window.removeEventListener("resize", onScroll);
+      resizeObserver?.disconnect();
       if (rafId) window.cancelAnimationFrame(rafId);
     };
   }, [ref, prefersReducedMotion, threshold]);
@@ -558,6 +571,14 @@ function OffgridLandingPreview({
       window.addEventListener("scroll", onScroll, { passive: true });
     }
     window.addEventListener("resize", onScroll, { passive: true });
+    const resizeObserver =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(onScroll)
+        : null;
+    resizeObserver?.observe(el);
+    if (scrollParent instanceof HTMLElement) {
+      resizeObserver?.observe(scrollParent);
+    }
 
     return () => {
       scrollParent.removeEventListener("scroll", onScroll);
@@ -565,6 +586,7 @@ function OffgridLandingPreview({
         window.removeEventListener("scroll", onScroll);
       }
       window.removeEventListener("resize", onScroll);
+      resizeObserver?.disconnect();
       if (rafId) window.cancelAnimationFrame(rafId);
     };
   }, [prefersReducedMotion, manifestoScrollProgress, collectionsScrollProgress]);
@@ -582,12 +604,11 @@ function OffgridLandingPreview({
   return (
     <div
       className={cn(
-        "@container min-h-full w-full transition-colors",
+        "@container relative min-h-full w-full overflow-x-clip transition-colors",
         inter.className,
         isDark ? "bg-[#0d0d0f] text-white" : "bg-white text-[#111111]",
       )}
     >
-      <div className="@container relative min-h-full w-full overflow-x-clip @[700px]:mx-auto @[700px]:max-w-[380px] @[1024px]:max-w-none">
       {/* Top Announcement Bar */}
       <div
         onMouseEnter={() => setPromoPaused(true)}
@@ -797,12 +818,12 @@ function OffgridLandingPreview({
         id="offgrid-hero"
         className="px-2 pb-3 @sm:px-3 @md:px-4 @md:pb-6"
       >
-        <div className="relative mx-auto flex min-h-[390px] w-full max-w-[1440px] flex-col justify-between overflow-hidden rounded-[14px] bg-[#161618] p-4 text-white @sm:min-h-[460px] @sm:p-6 @md:min-h-[540px] @md:rounded-[20px] @md:p-8 @4xl:min-h-[640px] @4xl:p-10">
+        <div className="relative mx-auto flex min-h-[390px] w-full max-w-[1440px] flex-col justify-between overflow-hidden rounded-[14px] bg-[#161618] p-4 text-white @sm:min-h-[420px] @sm:p-5 @md:min-h-[450px] @md:rounded-[18px] @md:p-6 @4xl:min-h-[640px] @4xl:rounded-[20px] @4xl:p-10">
           {/* Background Editorial Streetwear Image */}
           <img
             src={OFFGRID_HERO_IMAGE}
             alt="OFFGRID streetwear editorial portrait"
-            className="absolute inset-0 h-full w-full object-cover object-center"
+            className="absolute inset-0 h-full w-full object-cover object-top"
           />
           <div
             aria-hidden="true"
@@ -811,7 +832,7 @@ function OffgridLandingPreview({
 
           {/* Top Row: Editorial Manifesto + Scroll Down */}
           <div className="relative z-10 flex flex-col items-start justify-between gap-3 @sm:flex-row @sm:gap-4">
-            <p className="max-w-[290px] text-[1rem] leading-[1.2] font-medium tracking-[-0.025em] text-white @sm:max-w-[340px] @sm:text-[1.2rem] @md:max-w-[390px] @md:text-[1.4rem] @4xl:max-w-[420px] @4xl:text-[1.65rem]">
+            <p className="max-w-[290px] text-[1rem] leading-[1.2] font-medium tracking-[-0.025em] text-white @sm:max-w-[320px] @sm:text-[1.1rem] @md:max-w-[340px] @md:text-[1.15rem] @4xl:max-w-[420px] @4xl:text-[1.65rem]">
               {[
                 { key: "line-1", content: "High roofs, cold winds, and the" },
                 { key: "line-2", content: "fearless pulse of a culture that" },
@@ -1017,13 +1038,13 @@ function OffgridLandingPreview({
 
             {/* Right Column: Indented Statement + Split Bottom Row */}
             <div className="flex flex-col justify-between gap-8 @lg:col-span-8">
-              <h2 className="text-[1.22rem] leading-[1.14] font-medium tracking-[-0.03em] @sm:text-[1.55rem] @md:text-[2.1rem] @4xl:text-[2.55rem]">
+              <h2 className="text-[1.22rem] leading-[1.14] font-medium tracking-[-0.03em] @sm:text-[1.3rem] @md:text-[1.35rem] @4xl:text-[2.55rem]">
                 {[
                   {
                     key: "m-line-1",
-                    text: "Made for thinkers who move",
+                    text: "Made for those who move",
                     clip: manifestoLine1Clip,
-                    className: "@md:ml-[28%]",
+                    className: "@md:ml-[22%] @4xl:ml-[28%]",
                   },
                   {
                     key: "m-line-2",
@@ -1088,11 +1109,11 @@ function OffgridLandingPreview({
                       delay: 0.05,
                       ease: [0.22, 1, 0.36, 1],
                     }}
-                    className="text-[12.5px] font-semibold italic tracking-[-0.01em] @md:text-[14px]"
+                    className="text-[12px] font-semibold italic tracking-[-0.01em] @md:text-[11px] @4xl:text-[14px]"
                   >
                     Not distant — just charting ahead.
                   </motion.p>
-                  <p className="mt-3 max-w-[330px] text-[12.5px] leading-[1.55] tracking-[-0.01em] opacity-75 @md:text-[13.5px]">
+                  <p className="mt-3 max-w-[330px] text-[11.5px] leading-[1.55] tracking-[-0.01em] opacity-75 @md:text-[10px] @4xl:text-[13.5px]">
                     {[
                       "From rooftop studios, midnight trains, unscripted",
                       "sketches, and ideas born in motion. Each garment",
@@ -1272,7 +1293,7 @@ function OffgridLandingPreview({
           </div>
 
           {/* Indented Statement */}
-          <h2 className="mt-4 text-[1.25rem] leading-[1.14] font-medium tracking-[-0.03em] @sm:text-[1.55rem] @md:mt-5 @md:text-[2.15rem] @4xl:text-[2.65rem]">
+          <h2 className="mt-4 text-[1.25rem] leading-[1.14] font-medium tracking-[-0.03em] @sm:text-[1.35rem] @md:mt-5 @md:text-[1.4rem] @4xl:text-[2.65rem]">
             {/* Mobile balanced lines */}
             <span className="block @md:hidden">
               {[
@@ -1340,7 +1361,7 @@ function OffgridLandingPreview({
                   key: "c-line-1",
                   content: "Shaped by alpine wind, steel craft, and the",
                   clip: collectionsLine1Clip,
-                  className: "@md:ml-[24%]",
+                  className: "@md:ml-[18%] @4xl:ml-[24%]",
                 },
                 {
                   key: "c-line-2",
@@ -1460,7 +1481,7 @@ function OffgridLandingPreview({
                     <div className="flex items-baseline gap-2.5">
                       <span
                         className={cn(
-                          "text-[1.05rem] font-medium tracking-[-0.02em] transition-opacity @md:text-[1.25rem]",
+                          "text-[1rem] font-medium tracking-[-0.02em] transition-opacity @md:text-[1.05rem] @4xl:text-[1.25rem]",
                           isActive
                             ? "opacity-100"
                             : "opacity-80 group-hover:opacity-100",
@@ -1500,7 +1521,7 @@ function OffgridLandingPreview({
                           setCartCount((c) => c + 1);
                         }}
                         className={cn(
-                          "inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-[10.5px] font-medium tracking-[-0.01em] transition-colors @md:text-[11px]",
+                          "inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-2 text-[10px] font-medium tracking-[-0.01em] transition-colors @md:px-3 @md:py-1.5 @md:text-[9.5px] @4xl:gap-2 @4xl:px-4 @4xl:py-2 @4xl:text-[11px]",
                           isDark
                             ? "border border-white/25 bg-primary text-white hover:brightness-110"
                             : "bg-primary text-white hover:brightness-110",
@@ -1551,12 +1572,12 @@ function OffgridLandingPreview({
                     initial={
                       prefersReducedMotion
                         ? { opacity: 1 }
-                        : { opacity: 0, x: 180 }
+                        : { opacity: 0, x: 220 }
                     }
                     animate={
                       prefersReducedMotion || collectionsCardsInView
                         ? { opacity: 1, x: 0 }
-                        : { opacity: 0, x: 180 }
+                        : { opacity: 0, x: 220 }
                     }
                     exit={
                       prefersReducedMotion
@@ -1564,7 +1585,7 @@ function OffgridLandingPreview({
                         : { opacity: 0, x: -180 }
                     }
                     transition={{
-                      duration: 0.45,
+                      duration: 0.72,
                       delay: 0,
                       ease: [0.22, 1, 0.36, 1],
                     }}
@@ -1597,12 +1618,12 @@ function OffgridLandingPreview({
                     initial={
                       prefersReducedMotion
                         ? { opacity: 1 }
-                        : { opacity: 0, x: 180 }
+                        : { opacity: 0, x: 220 }
                     }
                     animate={
                       prefersReducedMotion || collectionsCardsInView
                         ? { opacity: 1, x: 0 }
-                        : { opacity: 0, x: 180 }
+                        : { opacity: 0, x: 220 }
                     }
                     exit={
                       prefersReducedMotion
@@ -1610,8 +1631,8 @@ function OffgridLandingPreview({
                         : { opacity: 0, x: -180 }
                     }
                     transition={{
-                      duration: 0.45,
-                      delay: 0.14,
+                      duration: 0.72,
+                      delay: 0.16,
                       ease: [0.22, 1, 0.36, 1],
                     }}
                     className="group relative aspect-[4/4.2] overflow-hidden rounded-[12px] bg-[#18181b] @md:rounded-[16px]"
@@ -1713,7 +1734,7 @@ function OffgridLandingPreview({
             <div className="@md:col-span-5 @lg:col-span-6">
               <h2
                 ref={collectiveHeadingRef}
-                className="text-[1.45rem] leading-[1.06] font-medium tracking-[-0.035em] @sm:text-[1.8rem] @md:text-[2.1rem] @4xl:text-[2.75rem]"
+                className="text-[1.45rem] leading-[1.06] font-medium tracking-[-0.035em] @sm:text-[1.6rem] @md:text-[1.75rem] @4xl:text-[2.75rem]"
               >
                 {["Trust your pace —", "build your direction."].map(
                   (line, idx) => (
@@ -1767,7 +1788,7 @@ function OffgridLandingPreview({
                   (MAKER COMMUNITY)
                 </motion.span>
               </p>
-              <p className="mt-2.5 max-w-[310px] text-[10.5px] leading-[1.5] tracking-[-0.01em] opacity-75 @md:text-[11.5px]">
+              <p className="mt-2.5 max-w-[310px] text-[10.5px] leading-[1.5] tracking-[-0.01em] opacity-75 @md:text-[9.5px] @4xl:text-[11.5px]">
                 {[
                   "Painters, riders, editors, makers, poets, writers,",
                   "and pioneers. Skip the script, let's shape this bold",
@@ -1812,7 +1833,7 @@ function OffgridLandingPreview({
                   ease: [0.22, 1, 0.36, 1],
                 }}
                 className={cn(
-                  "group inline-flex items-center gap-2 rounded-full border px-4 py-2 text-[10.5px] font-medium tracking-[-0.01em] transition-colors @md:text-[11px]",
+                  "group inline-flex items-center gap-2 whitespace-nowrap rounded-full border px-4 py-2 text-[10.5px] font-medium tracking-[-0.01em] transition-colors @md:px-3 @md:py-1.5 @md:text-[9.5px] @4xl:px-4 @4xl:py-2 @4xl:text-[11px]",
                   isDark
                     ? "border-white/25 text-white hover:border-primary hover:bg-primary hover:text-white"
                     : "border-black/25 text-[#111111] hover:border-primary hover:bg-primary hover:text-white",
@@ -2085,7 +2106,7 @@ function OffgridLandingPreview({
                         : { opacity: 0, y: -6 }
                     }
                     transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                    className="mt-4 max-w-[540px] text-[1.6rem] leading-[1.04] font-medium tracking-[-0.04em] @sm:text-[1.95rem] @md:mt-5 @md:text-[2.15rem] @4xl:text-[2.95rem]"
+                    className="mt-4 max-w-[540px] text-[1.6rem] leading-[1.04] font-medium tracking-[-0.04em] @sm:text-[1.65rem] @md:mt-5 @md:text-[1.75rem] @4xl:text-[2.95rem]"
                   >
                     <Quote
                       aria-hidden="true"
@@ -2362,7 +2383,7 @@ function OffgridLandingPreview({
               >
                 (YOUR CRAFT — YOUR DIRECTION)
               </motion.p>
-              <h2 className="mt-3 text-[1.45rem] leading-[1.08] font-medium tracking-[-0.035em] text-white @sm:text-[1.8rem] @md:text-[2.1rem] @4xl:text-[2.6rem]">
+              <h2 className="mt-3 text-[1.45rem] leading-[1.08] font-medium tracking-[-0.035em] text-white @sm:text-[1.65rem] @md:text-[1.8rem] @4xl:text-[2.6rem]">
                 {[
                   "Enter the network and",
                   "help shape our next drop.",
@@ -2722,7 +2743,6 @@ function OffgridLandingPreview({
           </div>
         </div>
       </footer>
-      </div>
     </div>
   );
 }
