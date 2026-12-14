@@ -84,6 +84,7 @@ export const NAME_OVERRIDES: Record<string, string> = {
   "WalletBalanceBlock.tsx": "wallet-balance",
   "WalletPotsBlock.tsx": "wallet-pots",
   "FAQSectionBlock.tsx": "faq-section",
+  "FAQTwoColumnBlock.tsx": "faq-two-column",
   "ConfidentialFolderBlock.tsx": "confidential-folder",
   "SecureEnvelopeBlock.tsx": "secure-envelope",
   "ScrollSplitCardsBlock.tsx": "scroll-split-cards",
@@ -183,7 +184,13 @@ export const META: Record<string, ItemMeta> = {
     description:
       "A complete animated FAQ website section pairing an editorial header with a dynamic morphing nature photography canvas and an expandable question accordion.",
     categories: ["marketing", "layout"],
-    docs: "Named export: FAQSection (also default export); AnimatedFAQBlock and the FAQItem type are also exported; the sample data FAQ_ITEMS lives in faq-section-data.ts, which installs alongside.",
+    docs: "Named export: FAQSection (also default export); AnimatedFAQBlock and the FAQItem type are also exported; the sample data FAQ_ITEMS lives in faq-section-data.ts, which installs alongside. The two-column layout is its own item, faq-two-column; `variant=\"two-column\"` still forwards to it (deprecated, one release), as do the TwoColumnFAQSection and DEFAULT_SUPPORT_TEAM re-exports.",
+  },
+  "faq-two-column": {
+    description:
+      "A two-column FAQ section: a sticky headline and support-team contact card on the left, an expandable question list on the right. Use it for help and support pages with many questions.",
+    categories: ["marketing", "layout"],
+    docs: "Named exports: TwoColumnFAQSection (also default), DEFAULT_SUPPORT_TEAM and the TwoColumnFAQItem type; sample data TWO_COLUMN_FAQ_ITEMS lives in faq-two-column-data.ts, which installs alongside. Items are text only ({ id, question, answer, category? }). `supportTeam` ({ name, src }[]) and `supportEmail` fill the contact card; pass an empty `supportTeam` to hide it. `defaultActiveId` sets the open question. No variants: it uses theme tokens.",
   },
   "animated-faq": {
     description:

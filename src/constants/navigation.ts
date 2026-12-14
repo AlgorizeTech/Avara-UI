@@ -580,6 +580,8 @@ const rawNavigation: NavigationItem[] = [
         keywords: [
           "faq",
           "faq section",
+          "two column faq",
+          "support card",
           "frequently asked questions",
           "accordion",
           "questions",
