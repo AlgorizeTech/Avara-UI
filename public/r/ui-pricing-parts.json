@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ui-pricing-parts",
+  "title": "UI Pricing Parts",
+  "author": "AlgorizeTech",
+  "description": "The shared animated price counter used by every pricing item.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/components/custom/ui/pricing-parts.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useState } from \"react\";\n\n// Shared by every pricing item: the animated price counter.\nexport const AnimatedPrice = ({\n  value,\n  counting = true,\n}: {\n  value: number | string;\n  counting?: boolean;\n}) => {\n  const cleanValue = String(value);\n  const numericValue = parseFloat(cleanValue.replace(/[^0-9.]/g, \"\"));\n  const [displayValue, setDisplayValue] = useState(counting ? 0 : numericValue);\n\n  useEffect(() => {\n    // Both cases render the value directly, without reading state.\n    if (!counting || isNaN(numericValue)) return;\n    let startTime: number;\n    const duration = 650;\n    const startValue = 0;\n\n    const animate = (time: number) => {\n      if (!startTime) startTime = time;\n      const progress = Math.min((time - startTime) / duration, 1);\n      const easeProgress = 1 - Math.pow(1 - progress, 4);\n      setDisplayValue(startValue + (numericValue - startValue) * easeProgress);\n      if (progress < 1) requestAnimationFrame(animate);\n      else setDisplayValue(numericValue);\n    };\n    requestAnimationFrame(animate);\n  }, [numericValue, value, counting]);\n\n  if (isNaN(numericValue)) return <span>{cleanValue}</span>;\n  if (!counting) return <span>{cleanValue.replace(/[^0-9.]/g, \"\")}</span>;\n\n  const isDecimal = cleanValue.includes(\".\");\n  return (\n    <span>\n      {isDecimal\n        ? displayValue.toFixed(2)\n        : Math.round(displayValue).toLocaleString()}\n    </span>\n  );\n};\n",
+      "type": "registry:ui",
+      "target": "components/custom/ui/pricing-parts.tsx"
+    }
+  ],
+  "docs": "Named export: AnimatedPrice. Not used on its own: the pricing-* items import it. It counts up to `value` unless `counting` is false.",
+  "categories": [
+    "commerce",
+    "marketing"
+  ],
+  "type": "registry:ui"
+}

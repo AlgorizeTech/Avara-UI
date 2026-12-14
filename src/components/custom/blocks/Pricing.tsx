@@ -7,7 +7,6 @@
  * pricing-plans-pro. This file re-exports all of them so old imports keep
  * working for one release. Import from the per-design files in new code.
  */
-import React from "react";
 import { PricingBuilder as PricingBuilderBase, type PricingBuilderProps } from "./PricingBuilderBlock";
 import {
   PricingCards as PricingCardsBase,

@@ -89,6 +89,7 @@ Install the chosen variant's own `install` command from the index. Several looks
 - `not-found`: 6 variants. All live: https://avaraui.com/view/not-found
 - `dashboard`: 3 variants. All live: https://avaraui.com/view/dashboard
 - `faq-section`: 2 variants. All live: https://avaraui.com/view/faq-section
+- `sidebar`: 3 variants. All live: https://avaraui.com/view/sidebar
 - `book-appointment`: 2 variants. All live: https://avaraui.com/view/book-appointment
 - `loader`: 7 variants. All live: https://avaraui.com/view/loader
 - `tabs`: 4 variants. All live: https://avaraui.com/view/tabs
