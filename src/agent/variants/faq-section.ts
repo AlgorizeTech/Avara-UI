@@ -1,15 +1,14 @@
 import type { PageVariants } from "./types";
 
 /**
- * FAQ section: 2 layouts of one registry item (`faq-section`), chosen with the
- * `variant` prop. Claims come from
+ * FAQ section: 2 layouts, each its own registry item (`faq-section`, `faq-two-column`). Claims come from
  * src/app/docs/[framework]/faq-section/page.mdx.
  */
 export const faqSection: PageVariants = {
   slug: "faq-section",
   intro: "An animated FAQ section with an expandable question accordion, in two layouts.",
   gotchas: [
-    "Both are layouts of the one `faq-section` item: install it once and set `variant` from the index (the homepage layout needs none).",
+    "Each layout is its own item: install `faq-section` for the homepage layout or `faq-two-column` for the support layout, never both. `variant=\"two-column\"` on `faq-section` is a deprecated forward to `faq-two-column`.",
   ],
   variants: [
     {
@@ -30,11 +29,10 @@ export const faqSection: PageVariants = {
       bestFor: ["a support or help page with many questions and a person to contact"],
       avoidIf: ["you have only a few questions", "you have no support contact to show"],
       traits: ["sticky headline column", "support contact card", "accordion"],
-      item: "faq-section",
+      item: "faq-two-column",
       demo: "faq-section",
       example: "2. Two-Column Support FAQ",
       props: { variant: "two-column" },
-      setProps: { variant: "two-column" },
     },
   ],
 };
