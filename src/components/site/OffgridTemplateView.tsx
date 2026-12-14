@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowDown, ArrowUpRight, ChevronLeft, ChevronRight, Menu, X } from "lucide-react";
 import {
@@ -217,11 +217,21 @@ function OffgridLandingPreview({
   const [activeStoryIdx, setActiveStoryIdx] = useState(0);
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
+  const [promoTick, setPromoTick] = useState(0);
+  const [promoPaused, setPromoPaused] = useState(false);
   const [collectiveProgress, setCollectiveProgress] = useState(0.18);
   const collectiveTrackRef = useRef<HTMLDivElement>(null);
   const dragStateRef = useRef({ isDown: false, startX: 0, scrollLeft: 0 });
   const currentCollection = OFFGRID_COLLECTIONS[activeCollectionIdx];
   const currentStory = OFFGRID_STORIES[activeStoryIdx];
+
+  useEffect(() => {
+    if (prefersReducedMotion || promoPaused) return;
+    const id = window.setInterval(() => {
+      setPromoTick((t) => t + 1);
+    }, 3200);
+    return () => window.clearInterval(id);
+  }, [prefersReducedMotion, promoPaused]);
 
   void onToggleTheme;
 
@@ -234,20 +244,45 @@ function OffgridLandingPreview({
       )}
     >
       {/* Top Announcement Bar */}
-      <div className="w-full bg-[#09090b] px-3 py-1.5 text-center text-[9.5px] leading-snug tracking-[-0.01em] text-white/90 @sm:text-[10.5px] @md:py-2 @md:text-[11px]">
-        <span>
-          Sign up now and enjoy a discount of up to 35% on your first purchase!{" "}
-        </span>
-        <a
-          href="#offgrid-hero"
-          className="font-semibold text-white underline-offset-2 hover:underline"
-        >
-          Shop Now
-        </a>
+      <div
+        onMouseEnter={() => setPromoPaused(true)}
+        onMouseLeave={() => setPromoPaused(false)}
+        style={{ perspective: 400 }}
+        className="w-full overflow-hidden bg-[#09090b] px-3 py-1.5 text-center text-[9.5px] leading-snug tracking-[-0.01em] text-white/90 @sm:text-[10.5px] @md:py-2 @md:text-[11px]"
+      >
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={promoTick}
+            initial={
+              prefersReducedMotion
+                ? false
+                : { y: "100%", opacity: 0, rotateX: -40 }
+            }
+            animate={{ y: "0%", opacity: 1, rotateX: 0 }}
+            exit={
+              prefersReducedMotion
+                ? undefined
+                : { y: "-100%", opacity: 0, rotateX: 40 }
+            }
+            transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+            className="will-change-transform"
+          >
+            <span>
+              Sign up now and enjoy a discount of up to 35% on your first
+              purchase!{" "}
+            </span>
+            <a
+              href="#offgrid-collections"
+              className="font-semibold text-white underline-offset-2 hover:underline"
+            >
+              Shop Now
+            </a>
+          </motion.div>
+        </AnimatePresence>
       </div>
 
       {/* Header */}
-      <header className="relative z-30 px-3 @sm:px-4 @md:px-5">
+      <header className="relative z-30 overflow-x-clip px-3 @sm:px-4 @md:px-5">
         <div className="mx-auto grid h-12 w-full max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center @md:h-14">
           {/* Left Nav Links */}
           <div className="flex items-center justify-start gap-4 @4xl:gap-6">
@@ -269,10 +304,19 @@ function OffgridLandingPreview({
               aria-label="Primary navigation"
               className="hidden items-center gap-4 @lg:flex @xl:gap-5 @4xl:gap-6"
             >
-              {OFFGRID_NAV_LINKS.map((item) => (
-                <a
+              {OFFGRID_NAV_LINKS.map((item, idx) => (
+                <motion.a
                   key={item.label}
                   href={item.href}
+                  initial={
+                    prefersReducedMotion ? false : { opacity: 0, y: 28 }
+                  }
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.6,
+                    delay: 0.08 + idx * 0.09,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
                   className={cn(
                     "whitespace-nowrap text-[11.5px] font-normal tracking-[-0.01em] transition-colors @4xl:text-[12px]",
                     isDark
@@ -281,24 +325,34 @@ function OffgridLandingPreview({
                   )}
                 >
                   {item.label}
-                </a>
+                </motion.a>
               ))}
             </nav>
           </div>
 
           {/* Center Brand Wordmark */}
-          <a
+          <motion.a
             href="#offgrid-hero"
-            className="justify-self-center whitespace-nowrap text-[14.5px] font-extrabold tracking-[-0.04em] uppercase @md:text-[17px]"
+            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.4 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
+            className="origin-center justify-self-center whitespace-nowrap text-[14.5px] font-extrabold tracking-[-0.04em] uppercase @md:text-[17px]"
           >
             OFFGRID
             <sup className="ml-0.5 text-[8.5px] font-bold">®</sup>
-          </a>
+          </motion.a>
 
           {/* Right Utility Links */}
           <div className="flex items-center justify-end gap-3 @md:gap-5">
-            <a
+            <motion.a
               href="#offgrid-hero"
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 28 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.6,
+                delay: 0.08,
+                ease: [0.22, 1, 0.36, 1],
+              }}
               className={cn(
                 "hidden whitespace-nowrap text-[11.5px] font-normal tracking-[-0.01em] transition-colors @md:inline-block @4xl:text-[12px]",
                 isDark
@@ -307,9 +361,16 @@ function OffgridLandingPreview({
               )}
             >
               Search
-            </a>
-            <a
+            </motion.a>
+            <motion.a
               href="#offgrid-hero"
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 28 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.6,
+                delay: 0.17,
+                ease: [0.22, 1, 0.36, 1],
+              }}
               className={cn(
                 "hidden whitespace-nowrap text-[11.5px] font-normal tracking-[-0.01em] transition-colors @md:inline-block @4xl:text-[12px]",
                 isDark
@@ -318,10 +379,17 @@ function OffgridLandingPreview({
               )}
             >
               Account
-            </a>
-            <button
+            </motion.a>
+            <motion.button
               type="button"
               onClick={() => setCartCount((c) => c + 1)}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 28 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.6,
+                delay: 0.26,
+                ease: [0.22, 1, 0.36, 1],
+              }}
               className={cn(
                 "cursor-pointer whitespace-nowrap text-[11.5px] font-normal tracking-[-0.01em] transition-colors @4xl:text-[12px]",
                 isDark
@@ -330,7 +398,7 @@ function OffgridLandingPreview({
               )}
             >
               Cart ({cartCount})
-            </button>
+            </motion.button>
           </div>
         </div>
 
@@ -398,27 +466,58 @@ function OffgridLandingPreview({
 
           {/* Top Row: Editorial Manifesto + Scroll Down */}
           <div className="relative z-10 flex flex-col items-start justify-between gap-3 @sm:flex-row @sm:gap-4">
-            <motion.p
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-              className="max-w-[290px] text-[1rem] leading-[1.2] font-medium tracking-[-0.025em] text-white @sm:max-w-[340px] @sm:text-[1.2rem] @md:max-w-[390px] @md:text-[1.4rem] @4xl:max-w-[420px] @4xl:text-[1.65rem]"
-            >
-              Late nights, loud music, and the{" "}
-              <br className="hidden @sm:inline" />
-              restless spirit of a generation that{" "}
-              <br className="hidden @sm:inline" />
-              <span className="font-normal italic">refuses</span> to be defined.
-            </motion.p>
+            <p className="max-w-[290px] text-[1rem] leading-[1.2] font-medium tracking-[-0.025em] text-white @sm:max-w-[340px] @sm:text-[1.2rem] @md:max-w-[390px] @md:text-[1.4rem] @4xl:max-w-[420px] @4xl:text-[1.65rem]">
+              {[
+                { key: "line-1", content: "Late nights, loud music, and the" },
+                { key: "line-2", content: "restless spirit of a generation that" },
+                {
+                  key: "line-3",
+                  content: (
+                    <>
+                      <span className="font-normal italic">refuses</span> to be
+                      defined.
+                    </>
+                  ),
+                },
+              ].map((line, idx) => (
+                <span key={line.key} className="block overflow-hidden">
+                  <motion.span
+                    initial={
+                      prefersReducedMotion ? false : { y: "110%", opacity: 0 }
+                    }
+                    animate={{ y: "0%", opacity: 1 }}
+                    transition={{
+                      duration: 0.7,
+                      delay: 0.15 + idx * 0.14,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className="block"
+                  >
+                    {line.content}
+                  </motion.span>
+                </span>
+              ))}
+            </p>
 
             <a
               href="#offgrid-manifesto"
               className="inline-flex shrink-0 items-center gap-2 text-[10px] font-medium tracking-[-0.01em] text-white/90 transition-opacity hover:opacity-100 @md:text-[11.5px]"
             >
-              <span>Scroll down</span>
-              <span className="inline-flex size-4 items-center justify-center rounded-[4px] border border-white/65">
+              <motion.span
+                initial={prefersReducedMotion ? false : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.9, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              >
+                Scroll down
+              </motion.span>
+              <motion.span
+                initial={prefersReducedMotion ? false : { y: -28, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ duration: 0.75, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                className="inline-flex size-4 items-center justify-center rounded-[4px] border border-white/65"
+              >
                 <ArrowDown className="size-2.5" strokeWidth={2} />
-              </span>
+              </motion.span>
             </a>
           </div>
 
@@ -430,10 +529,38 @@ function OffgridLandingPreview({
                 geistMono.className,
               )}
             >
-              <span>STREETWEAR CLOTHING.</span>
-              <span className="hidden @sm:inline">COPYRIGHT © 2026</span>
-              <a
+              <motion.span
+                initial={prefersReducedMotion ? false : { opacity: 0, x: -64 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{
+                  duration: 0.75,
+                  delay: 0.2,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+              >
+                STREETWEAR CLOTHING.
+              </motion.span>
+              <motion.span
+                initial={prefersReducedMotion ? false : { opacity: 0, y: -32 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.75,
+                  delay: 0.25,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="hidden @sm:inline"
+              >
+                COPYRIGHT © 2026
+              </motion.span>
+              <motion.a
                 href="#offgrid-manifesto"
+                initial={prefersReducedMotion ? false : { opacity: 0, x: 64 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{
+                  duration: 0.75,
+                  delay: 0.2,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
                 className="group inline-flex items-center gap-1 transition-colors hover:text-white"
               >
                 <span>EXPLORE NOW</span>
@@ -441,21 +568,25 @@ function OffgridLandingPreview({
                   className="size-3 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   strokeWidth={2}
                 />
-              </a>
+              </motion.a>
             </div>
 
-            <motion.h1
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.75,
-                delay: 0.1,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="w-full whitespace-nowrap text-[clamp(2.05rem,11.2cqi,9.1rem)] leading-[0.88] font-bold tracking-[-0.045em] text-white select-none"
-            >
-              Own the Moment.
-            </motion.h1>
+            <div className="overflow-hidden">
+              <motion.h1
+                initial={
+                  prefersReducedMotion ? false : { y: "135%", opacity: 0 }
+                }
+                animate={{ y: "0%", opacity: 1 }}
+                transition={{
+                  duration: 0.95,
+                  delay: 0.25,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="w-full whitespace-nowrap text-[clamp(2.05rem,11.2cqi,9.1rem)] leading-[0.88] font-bold tracking-[-0.045em] text-white select-none"
+              >
+                Own the Moment.
+              </motion.h1>
+            </div>
           </div>
         </div>
       </section>
