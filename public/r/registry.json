@@ -2733,7 +2733,7 @@
       "type": "registry:component",
       "title": "Faq Section",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 2 faq section variants: https://avaraui.com/view/faq-section. This item holds 2 of them as looks of one component (homepage, two-column). Skip the question if the user already named one. A complete animated FAQ website section pairing an editorial header with a dynamic morphing nature photography canvas and an expandable question accordion.",
+      "description": "Ask the user to pick one of 2 faq section variants: https://avaraui.com/view/faq-section. This is the Homepage FAQ. Skip the question if the user already named one. A complete animated FAQ website section pairing an editorial header with a dynamic morphing nature photography canvas and an expandable question accordion.",
       "categories": [
         "marketing",
         "layout"
@@ -2742,6 +2742,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
+        "https://avaraui.com/r/faq-two-column.json",
         "utils"
       ],
       "files": [
@@ -2756,7 +2757,37 @@
           "target": "components/custom/blocks/faq-section-data.ts"
         }
       ],
-      "docs": "Named export: FAQSection (also default export); AnimatedFAQBlock and the FAQItem type are also exported; the sample data FAQ_ITEMS lives in faq-section-data.ts, which installs alongside."
+      "docs": "Named export: FAQSection (also default export); AnimatedFAQBlock and the FAQItem type are also exported; the sample data FAQ_ITEMS lives in faq-section-data.ts, which installs alongside. The two-column layout is its own item, faq-two-column; `variant=\"two-column\"` still forwards to it (deprecated, one release), as do the TwoColumnFAQSection and DEFAULT_SUPPORT_TEAM re-exports."
+    },
+    {
+      "name": "faq-two-column",
+      "type": "registry:component",
+      "title": "Faq Two Column",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 2 faq section variants: https://avaraui.com/view/faq-section. This is the Two-column support FAQ. Skip the question if the user already named one. A two-column FAQ section: a sticky headline and support-team contact card on the left, an expandable question list on the right. Use it for help and support pages with many questions.",
+      "categories": [
+        "marketing",
+        "layout"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/FAQTwoColumnBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/FAQTwoColumnBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/blocks/faq-two-column-data.ts",
+          "type": "registry:component",
+          "target": "components/custom/blocks/faq-two-column-data.ts"
+        }
+      ],
+      "docs": "Named exports: TwoColumnFAQSection (also default), DEFAULT_SUPPORT_TEAM and the TwoColumnFAQItem type; sample data TWO_COLUMN_FAQ_ITEMS lives in faq-two-column-data.ts, which installs alongside. Items are text only ({ id, question, answer, category? }). `supportTeam` ({ name, src }[]) and `supportEmail` fill the contact card; pass an empty `supportTeam` to hide it. `defaultActiveId` sets the open question. No variants: it uses theme tokens."
     },
     {
       "name": "fashion-hero",
@@ -4839,7 +4870,70 @@
       "type": "registry:component",
       "title": "Pricing",
       "author": "AlgorizeTech",
-      "description": "Ask the user to pick one of 12 pricing variants: https://avaraui.com/view/pricing. This item holds 12 of them as looks of one component (tiered-cards, elegant-cards, minimal-cards, bordered-cards, dot-matrix-cards, scale-cards, selectable-plans, quote-builder, service-checklist, usage-slider, comparison-table, typographic-menu). Skip the question if the user already named one. A complete pricing system with plan cards, a comparison table, an interactive plan builder and an interactive service checklist.",
+      "description": "Deprecated: the original all-in-one pricing file. It re-exports the nine pricing items (pricing-cards, pricing-scale, pricing-dot-pattern, pricing-plans-pro, pricing-builder, pricing-table, pricing-slider, pricing-typographic, pricing-plans) so old imports keep working for one release. Install the one you use instead.",
+      "categories": [
+        "commerce",
+        "marketing"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/pricing-builder.json",
+        "https://avaraui.com/r/pricing-cards.json",
+        "https://avaraui.com/r/pricing-dot-pattern.json",
+        "https://avaraui.com/r/pricing-plans.json",
+        "https://avaraui.com/r/pricing-plans-pro.json",
+        "https://avaraui.com/r/pricing-scale.json",
+        "https://avaraui.com/r/pricing-slider.json",
+        "https://avaraui.com/r/pricing-table.json",
+        "https://avaraui.com/r/pricing-typographic.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/Pricing.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/Pricing.tsx"
+        }
+      ],
+      "docs": "Named exports: PricingCards, PricingBuilder, PricingTable, PricingSlider, PricingTypographic, PricingPlans, PricingScale, PricingDotPattern, PricingPlansPro and their types. Deprecated wrapper: PricingCards still forwards variant=\"dot-pattern\" | \"scale\" | \"plans-pro\" to the matching item, and every layout still accepts (and ignores) the old `variant` prop. Import from the per-design files in new code."
+    },
+    {
+      "name": "pricing-builder",
+      "type": "registry:component",
+      "title": "Pricing Builder",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 12 pricing variants: https://avaraui.com/view/pricing. This is the Quote builder. Skip the question if the user already named one. A quote builder: pick modules and watch the total update. Use it for custom or modular pricing.",
+      "categories": [
+        "commerce",
+        "marketing"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/button.json",
+        "https://avaraui.com/r/ui-pricing-parts.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/PricingBuilderBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/PricingBuilderBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/pricing-theme.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/pricing-theme.ts"
+        }
+      ],
+      "docs": "Named exports: PricingBuilder and the PricingBuilderModule and PricingBuilderProps types. Pass `modules` ({ id, ... } priced add-ons), `defaultSelected`, `basePrice`, `title`, `subtitle`, `badgeText` and `buttonText`. `color` themes it and `counting` animates the total."
+    },
+    {
+      "name": "pricing-cards",
+      "type": "registry:component",
+      "title": "Pricing Cards",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 12 pricing variants: https://avaraui.com/view/pricing. This item holds 4 of them as looks of one component (tiered-cards, elegant-cards, minimal-cards, bordered-cards). Skip the question if the user already named one. Tiered pricing cards with a monthly and annual toggle, a popular-plan highlight and four skins. Use it for the classic two-to-four plan pricing section.",
       "categories": [
         "commerce",
         "marketing"
@@ -4851,21 +4945,245 @@
         "https://avaraui.com/r/button.json",
         "https://avaraui.com/r/tilted-card.json",
         "https://avaraui.com/r/toggle-group.json",
+        "https://avaraui.com/r/ui-pricing-parts.json",
         "utils"
       ],
       "files": [
         {
-          "path": "src/components/custom/blocks/Pricing.tsx",
+          "path": "src/components/custom/blocks/PricingCardsBlock.tsx",
           "type": "registry:component",
-          "target": "components/custom/blocks/Pricing.tsx"
+          "target": "components/custom/blocks/PricingCardsBlock.tsx"
         },
         {
-          "path": "src/components/custom/blocks/pricing-theme.ts",
+          "path": "src/components/custom/ui/pricing-theme.ts",
           "type": "registry:component",
-          "target": "components/custom/blocks/pricing-theme.ts"
+          "target": "components/custom/ui/pricing-theme.ts"
         }
       ],
-      "docs": "Named exports: PricingCards, PricingBuilder, PricingTable, PricingSlider, PricingTypographic, PricingPlans. The largest pricing item — variants include cards, builder, table, slider, typographic, and interactive service checklist. The tiered cards popular plan features subtle 3D tilt from tilted-card."
+      "docs": "Named exports: PricingCards and the Plan, PricingData, PricingCardsProps and PricingCardsVariant types. Pass `data` ({ tabs: [{ id, label, plans }] }, each plan with id, title, subtitle, price, period, buttonText, popular, icon and features); one tab hides the toggle. `variant` is default | elegant | minimal | bordered. `color` themes badges and buttons, `counting` animates prices, `linkComponent` defaults to <a>. The popular card of the default skin tilts through the tilted-card item, which installs alongside with button and toggle-group."
+    },
+    {
+      "name": "pricing-dot-pattern",
+      "type": "registry:component",
+      "title": "Pricing Dot Pattern",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 12 pricing variants: https://avaraui.com/view/pricing. This is the Dot matrix cards. Skip the question if the user already named one. Dot-matrix gradient pricing cards. Use it for a bold, graphic pricing row.",
+      "categories": [
+        "commerce",
+        "marketing"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/button.json",
+        "https://avaraui.com/r/ui-pricing-parts.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/PricingDotPatternBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/PricingDotPatternBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/pricing-theme.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/pricing-theme.ts"
+        }
+      ],
+      "docs": "Named exports: PricingDotPattern and the DotPatternPlanItem and PricingDotPatternProps types. Pass `plans` (DotPatternPlanItem[]), `title`, `subtitle` and `badgeText`. `color`, `counting` and `linkComponent` are optional."
+    },
+    {
+      "name": "pricing-plans",
+      "type": "registry:component",
+      "title": "Pricing Plans",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 12 pricing variants: https://avaraui.com/view/pricing. This is the Interactive service checklist. Skip the question if the user already named one. An interactive service checklist that totals the chosen services. Use it when buyers assemble a package from services.",
+      "categories": [
+        "commerce",
+        "marketing"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/button.json",
+        "https://avaraui.com/r/ui-pricing-parts.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/PricingPlansBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/PricingPlansBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/pricing-theme.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/pricing-theme.ts"
+        }
+      ],
+      "docs": "Named exports: PricingPlans and the PricingServiceOption and PricingPlansProps types. Pass `services`, `defaultActiveIds`, `ctaText` and `ctaHref`, plus the brand panel copy (`brandTitle`, `brandSubtitle`, `brandDescription`, `highlightText`). `color`, `counting` and `linkComponent` are optional."
+    },
+    {
+      "name": "pricing-plans-pro",
+      "type": "registry:component",
+      "title": "Pricing Plans Pro",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 12 pricing variants: https://avaraui.com/view/pricing. This is the Selectable workspace plans. Skip the question if the user already named one. Selectable plans with a billing-cycle toggle and a team-seat stepper that scales the price. Use it for per-seat SaaS pricing.",
+      "categories": [
+        "commerce",
+        "marketing"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/button.json",
+        "https://avaraui.com/r/ui-pricing-parts.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/PricingPlansProBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/PricingPlansProBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/pricing-theme.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/pricing-theme.ts"
+        }
+      ],
+      "docs": "Named exports: PricingPlansPro and the PlansProItem and PricingPlansProProps types. Pass `plans`, `defaultBillingCycle`, `defaultSelectedPlanId`, `defaultUsers`, `minUsers`, `maxUsers` and `scalePriceWithUsers`; `layoutMode` is responsive | horizontal | vertical and `compact` tightens it. `onOrder` receives { plan, billingCycle, users, totalPrice }; `orderHref` sets the button link."
+    },
+    {
+      "name": "pricing-scale",
+      "type": "registry:component",
+      "title": "Pricing Scale",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 12 pricing variants: https://avaraui.com/view/pricing. This is the Scale cards. Skip the question if the user already named one. Two-panel scaling cards with a monthly and annual switch and a footer call to action. Use it for creator and studio style tiers.",
+      "categories": [
+        "commerce",
+        "marketing"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/button.json",
+        "https://avaraui.com/r/ui-pricing-parts.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/PricingScaleBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/PricingScaleBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/pricing-theme.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/pricing-theme.ts"
+        }
+      ],
+      "docs": "Named exports: PricingScale and the ScalePlanItem and PricingScaleProps types. Pass `plans` ({ monthly: ScalePlanItem[], annually: ScalePlanItem[] }), `monthlyLabel`, `annuallyLabel`, `annualDiscountText` and the footer copy and link. `color`, `counting` and `linkComponent` are optional."
+    },
+    {
+      "name": "pricing-slider",
+      "type": "registry:component",
+      "title": "Pricing Slider",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 12 pricing variants: https://avaraui.com/view/pricing. This is the Usage slider. Skip the question if the user already named one. A usage slider that prices by volume. Use it for usage-based plans such as views or requests.",
+      "categories": [
+        "commerce",
+        "marketing"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://avaraui.com/r/button.json",
+        "https://avaraui.com/r/ui-pricing-parts.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/PricingSliderBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/PricingSliderBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/pricing-theme.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/pricing-theme.ts"
+        }
+      ],
+      "docs": "Named exports: PricingSlider and PricingSliderProps. Props: basePrice, pricePerStep, minViews, maxViews, buttonText, title, subtitle, badgeText, color, counting and className."
+    },
+    {
+      "name": "pricing-table",
+      "type": "registry:component",
+      "title": "Pricing Table",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 12 pricing variants: https://avaraui.com/view/pricing. This is the Comparison table. Skip the question if the user already named one. A feature comparison table across plans. Use it when plans differ by many features.",
+      "categories": [
+        "commerce",
+        "marketing"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/button.json",
+        "https://avaraui.com/r/ui-pricing-parts.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/PricingTableBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/PricingTableBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/pricing-theme.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/pricing-theme.ts"
+        }
+      ],
+      "docs": "Named exports: PricingTable and the TableFeature, TableSection, PricingTableData and PricingTableProps types. Pass `data` (plans plus sections of features). `color`, `counting`, `linkComponent`, `title`, `subtitle` and `badgeText` are optional."
+    },
+    {
+      "name": "pricing-typographic",
+      "type": "registry:component",
+      "title": "Pricing Typographic",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 12 pricing variants: https://avaraui.com/view/pricing. This is the Typographic menu. Skip the question if the user already named one. An editorial price menu set in large type with grouped packages. Use it for a text-led pricing page.",
+      "categories": [
+        "commerce",
+        "marketing"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/button.json",
+        "https://avaraui.com/r/toggle-group.json",
+        "https://avaraui.com/r/ui-pricing-parts.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/PricingTypographicBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/PricingTypographicBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/ui/pricing-theme.ts",
+          "type": "registry:component",
+          "target": "components/custom/ui/pricing-theme.ts"
+        }
+      ],
+      "docs": "Named exports: PricingTypographic and the PricingTypographicPlan, PricingTypographicGroups, PricingTypographicPackages and PricingTypographicProps types. Pass `packages` (grouped plans). `color`, `counting` and `linkComponent` are optional."
     },
     {
       "name": "process-stepper",
@@ -5742,7 +6060,7 @@
       "type": "registry:component",
       "title": "Sidebar",
       "author": "AlgorizeTech",
-      "description": "A collapsible application sidebar with grouped items, brand header, footer and a mobile drawer. Use it as the primary shell for a dashboard.",
+      "description": "Ask the user to pick one of 3 sidebar variants: https://avaraui.com/view/sidebar. This item holds 2 of them as looks of one component (categorized, attached). Skip the question if the user already named one. A collapsible application sidebar with grouped items, brand header, footer and a mobile drawer. Use it as the primary shell for a dashboard.",
       "categories": [
         "navigation",
         "layout"
@@ -5751,6 +6069,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
+        "https://avaraui.com/r/sidebar-curved-wave.json",
         "https://avaraui.com/r/tooltip.json",
         "utils"
       ],
@@ -5766,7 +6085,38 @@
           "target": "components/custom/blocks/sidebar-context.ts"
         }
       ],
-      "docs": "Named exports: SidebarProvider, Sidebar, SidebarHeader, SidebarBrand, SidebarContent, SidebarGroup, SidebarFooter, useSidebar (from sidebar-context.ts, which installs alongside). Wrap your app in SidebarProvider; read `expanded` and `isMobileOpen` from useSidebar to drive your own toggle. Variants: attached | floating. Collapsed item labels show in the `tooltip` item, which installs alongside."
+      "docs": "Named exports: SidebarProvider, Sidebar, SidebarHeader, SidebarBrand, SidebarContent, SidebarGroup, SidebarFooter, useSidebar (from sidebar-context.ts, which installs alongside). Wrap your app in SidebarProvider; read `expanded` and `isMobileOpen` from useSidebar to drive your own toggle. Variants: attached | floating. Collapsed item labels show in the `tooltip` item, which installs alongside. CategorizedSidebar is a ready layout built from these parts. The curved wave rail is its own item, `sidebar-curved-wave`; `sidebar` still re-exports CurvedWaveSidebar and CurvedSidebar (deprecated, one release)."
+    },
+    {
+      "name": "sidebar-curved-wave",
+      "type": "registry:component",
+      "title": "Sidebar Curved Wave",
+      "author": "AlgorizeTech",
+      "description": "Ask the user to pick one of 3 sidebar variants: https://avaraui.com/view/sidebar. This is the Curved wave rail. Skip the question if the user already named one. A slim icon rail with an S-curve wave at both ends, an elevated active tile, badges and tooltip labels. Use it as compact app navigation beside a dashboard.",
+      "categories": [
+        "navigation",
+        "layout"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://avaraui.com/r/tooltip.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "src/components/custom/blocks/SidebarCurvedWaveBlock.tsx",
+          "type": "registry:component",
+          "target": "components/custom/blocks/SidebarCurvedWaveBlock.tsx"
+        },
+        {
+          "path": "src/components/custom/blocks/sidebar-context.ts",
+          "type": "registry:component",
+          "target": "components/custom/blocks/sidebar-context.ts"
+        }
+      ],
+      "docs": "Named exports: CurvedWaveSidebar and the types WaveSidebarItem, CurvedWaveSidebarProps. Pass `items` ({ id, label, icon, badge?, badgeClassName?, onClick? }), `activeRoute` and `onRouteChange`. `waveColor` sets the rail colour (default the primary token), `topOffset` a class that offsets it, `showMobileTrigger` adds its own phone toggle. On a phone the rail becomes a flyout. Inside a SidebarProvider (the sidebar item) it shares that provider's mobile state, otherwise it keeps its own. Labels show in the tooltip item, which installs alongside."
     },
     {
       "name": "skeleton",
@@ -7343,6 +7693,27 @@
         }
       ],
       "docs": "Named export: MultiSelect. Set `hierarchical` with nested `children` options for parent/child groups, and `portal` to escape a clipping overflow container. `isMulti` and `isClearable` are independent, so it also works as a searchable single select."
+    },
+    {
+      "name": "ui-pricing-parts",
+      "type": "registry:ui",
+      "title": "UI Pricing Parts",
+      "author": "AlgorizeTech",
+      "description": "The shared animated price counter used by every pricing item.",
+      "categories": [
+        "commerce",
+        "marketing"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/components/custom/ui/pricing-parts.tsx",
+          "type": "registry:ui",
+          "target": "components/custom/ui/pricing-parts.tsx"
+        }
+      ],
+      "docs": "Named export: AnimatedPrice. Not used on its own: the pricing-* items import it. It counts up to `value` unless `counting` is false."
     },
     {
       "name": "ui-process-kit",

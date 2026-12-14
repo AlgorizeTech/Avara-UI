@@ -819,11 +819,11 @@
   "pricing": {
     "selectable-workspace-plans": "Pricing — Selectable workspace plans",
     "tiered-cards": "Pricing — Tiered cards",
-    "dot-matrix-cards": "Pricing — Dot matrix cards",
-    "scale-cards": "Pricing — Scale cards",
     "elegant-cards": "Pricing — Elegant cards",
     "minimal-cards": "Pricing — Minimal cards",
     "bordered-cards": "Pricing — Bordered cards",
+    "dot-matrix-cards": "Pricing — Dot matrix cards",
+    "scale-cards": "Pricing — Scale cards",
     "quote-builder": "Pricing — Quote builder",
     "comparison-table": "Pricing — Comparison table",
     "usage-slider": "Pricing — Usage slider",

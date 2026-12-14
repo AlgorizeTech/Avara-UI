@@ -84,6 +84,7 @@ export const NAME_OVERRIDES: Record<string, string> = {
   "WalletBalanceBlock.tsx": "wallet-balance",
   "WalletPotsBlock.tsx": "wallet-pots",
   "FAQSectionBlock.tsx": "faq-section",
+  "FAQTwoColumnBlock.tsx": "faq-two-column",
   "ConfidentialFolderBlock.tsx": "confidential-folder",
   "SecureEnvelopeBlock.tsx": "secure-envelope",
   "ScrollSplitCardsBlock.tsx": "scroll-split-cards",
@@ -183,7 +184,13 @@ export const META: Record<string, ItemMeta> = {
     description:
       "A complete animated FAQ website section pairing an editorial header with a dynamic morphing nature photography canvas and an expandable question accordion.",
     categories: ["marketing", "layout"],
-    docs: "Named export: FAQSection (also default export); AnimatedFAQBlock and the FAQItem type are also exported; the sample data FAQ_ITEMS lives in faq-section-data.ts, which installs alongside.",
+    docs: "Named export: FAQSection (also default export); AnimatedFAQBlock and the FAQItem type are also exported; the sample data FAQ_ITEMS lives in faq-section-data.ts, which installs alongside. The two-column layout is its own item, faq-two-column; `variant=\"two-column\"` still forwards to it (deprecated, one release), as do the TwoColumnFAQSection and DEFAULT_SUPPORT_TEAM re-exports.",
+  },
+  "faq-two-column": {
+    description:
+      "A two-column FAQ section: a sticky headline and support-team contact card on the left, an expandable question list on the right. Use it for help and support pages with many questions.",
+    categories: ["marketing", "layout"],
+    docs: "Named exports: TwoColumnFAQSection (also default), DEFAULT_SUPPORT_TEAM and the TwoColumnFAQItem type; sample data TWO_COLUMN_FAQ_ITEMS lives in faq-two-column-data.ts, which installs alongside. Items are text only ({ id, question, answer, category? }). `supportTeam` ({ name, src }[]) and `supportEmail` fill the contact card; pass an empty `supportTeam` to hide it. `defaultActiveId` sets the open question. No variants: it uses theme tokens.",
   },
   "animated-faq": {
     description:
@@ -577,7 +584,13 @@ export const META: Record<string, ItemMeta> = {
     description:
       "A collapsible application sidebar with grouped items, brand header, footer and a mobile drawer. Use it as the primary shell for a dashboard.",
     categories: ["navigation", "layout"],
-    docs: "Named exports: SidebarProvider, Sidebar, SidebarHeader, SidebarBrand, SidebarContent, SidebarGroup, SidebarFooter, useSidebar (from sidebar-context.ts, which installs alongside). Wrap your app in SidebarProvider; read `expanded` and `isMobileOpen` from useSidebar to drive your own toggle. Variants: attached | floating. Collapsed item labels show in the `tooltip` item, which installs alongside.",
+    docs: "Named exports: SidebarProvider, Sidebar, SidebarHeader, SidebarBrand, SidebarContent, SidebarGroup, SidebarFooter, useSidebar (from sidebar-context.ts, which installs alongside). Wrap your app in SidebarProvider; read `expanded` and `isMobileOpen` from useSidebar to drive your own toggle. Variants: attached | floating. Collapsed item labels show in the `tooltip` item, which installs alongside. CategorizedSidebar is a ready layout built from these parts. The curved wave rail is its own item, `sidebar-curved-wave`; `sidebar` still re-exports CurvedWaveSidebar and CurvedSidebar (deprecated, one release).",
+  },
+  "sidebar-curved-wave": {
+    description:
+      "A slim icon rail with an S-curve wave at both ends, an elevated active tile, badges and tooltip labels. Use it as compact app navigation beside a dashboard.",
+    categories: ["navigation", "layout"],
+    docs: "Named exports: CurvedWaveSidebar and the types WaveSidebarItem, CurvedWaveSidebarProps. Pass `items` ({ id, label, icon, badge?, badgeClassName?, onClick? }), `activeRoute` and `onRouteChange`. `waveColor` sets the rail colour (default the primary token), `topOffset` a class that offsets it, `showMobileTrigger` adds its own phone toggle. On a phone the rail becomes a flyout. Inside a SidebarProvider (the sidebar item) it shares that provider's mobile state, otherwise it keeps its own. Labels show in the tooltip item, which installs alongside.",
   },
   navbar: {
     description:
@@ -1239,11 +1252,77 @@ export const META: Record<string, ItemMeta> = {
     categories: ["media"],
     docs: "Named exports: JwPlayer, JW_DEMO_LIBRARY_URL, plus the JwSkinConfig and JwSkinPreset types. No npm dependency — the JW library is a licensed remote script loaded from `libraryUrl`. It defaults to JW's public documentation library, which is fine to evaluate against but must be replaced with your own `https://cdn.jwplayer.com/libraries/<PLAYER_ID>.js` before shipping; a self-hosted build also needs `licenseKey`. `skin` picks a colour preset (default | midnight | neon | sunset | minimal), `skinConfig` takes a raw JW skin object, and `skinUrl` / `skinName` point at a custom stylesheet. If the library fails to load the component falls back to a native <video> rather than a black box.",
   },
-  pricing: {
+  "pricing": {
     description:
-      "A complete pricing system with plan cards, a comparison table, an interactive plan builder and an interactive service checklist.",
+      "Deprecated: the original all-in-one pricing file. It re-exports the nine pricing items (pricing-cards, pricing-scale, pricing-dot-pattern, pricing-plans-pro, pricing-builder, pricing-table, pricing-slider, pricing-typographic, pricing-plans) so old imports keep working for one release. Install the one you use instead.",
     categories: ["commerce", "marketing"],
-    docs: "Named exports: PricingCards, PricingBuilder, PricingTable, PricingSlider, PricingTypographic, PricingPlans. The largest pricing item — variants include cards, builder, table, slider, typographic, and interactive service checklist. The tiered cards popular plan features subtle 3D tilt from tilted-card.",
+    docs: "Named exports: PricingCards, PricingBuilder, PricingTable, PricingSlider, PricingTypographic, PricingPlans, PricingScale, PricingDotPattern, PricingPlansPro and their types. Deprecated wrapper: PricingCards still forwards variant=\"dot-pattern\" | \"scale\" | \"plans-pro\" to the matching item, and every layout still accepts (and ignores) the old `variant` prop. Import from the per-design files in new code.",
+  },
+  "pricing-cards": {
+    description:
+      "Tiered pricing cards with a monthly and annual toggle, a popular-plan highlight and four skins. Use it for the classic two-to-four plan pricing section.",
+    categories: ["commerce", "marketing"],
+    docs: "Named exports: PricingCards and the Plan, PricingData, PricingCardsProps and PricingCardsVariant types. Pass `data` ({ tabs: [{ id, label, plans }] }, each plan with id, title, subtitle, price, period, buttonText, popular, icon and features); one tab hides the toggle. `variant` is default | elegant | minimal | bordered. `color` themes badges and buttons, `counting` animates prices, `linkComponent` defaults to <a>. The popular card of the default skin tilts through the tilted-card item, which installs alongside with button and toggle-group.",
+  },
+  "pricing-builder": {
+    description:
+      "A quote builder: pick modules and watch the total update. Use it for custom or modular pricing.",
+    categories: ["commerce", "marketing"],
+    docs: "Named exports: PricingBuilder and the PricingBuilderModule and PricingBuilderProps types. Pass `modules` ({ id, ... } priced add-ons), `defaultSelected`, `basePrice`, `title`, `subtitle`, `badgeText` and `buttonText`. `color` themes it and `counting` animates the total.",
+  },
+  "pricing-table": {
+    description:
+      "A feature comparison table across plans. Use it when plans differ by many features.",
+    categories: ["commerce", "marketing"],
+    docs: "Named exports: PricingTable and the TableFeature, TableSection, PricingTableData and PricingTableProps types. Pass `data` (plans plus sections of features). `color`, `counting`, `linkComponent`, `title`, `subtitle` and `badgeText` are optional.",
+  },
+  "pricing-slider": {
+    description:
+      "A usage slider that prices by volume. Use it for usage-based plans such as views or requests.",
+    categories: ["commerce", "marketing"],
+    docs: "Named exports: PricingSlider and PricingSliderProps. Props: basePrice, pricePerStep, minViews, maxViews, buttonText, title, subtitle, badgeText, color, counting and className.",
+  },
+  "pricing-typographic": {
+    description:
+      "An editorial price menu set in large type with grouped packages. Use it for a text-led pricing page.",
+    categories: ["commerce", "marketing"],
+    docs: "Named exports: PricingTypographic and the PricingTypographicPlan, PricingTypographicGroups, PricingTypographicPackages and PricingTypographicProps types. Pass `packages` (grouped plans). `color`, `counting` and `linkComponent` are optional.",
+  },
+  "pricing-plans": {
+    description:
+      "An interactive service checklist that totals the chosen services. Use it when buyers assemble a package from services.",
+    categories: ["commerce", "marketing"],
+    docs: "Named exports: PricingPlans and the PricingServiceOption and PricingPlansProps types. Pass `services`, `defaultActiveIds`, `ctaText` and `ctaHref`, plus the brand panel copy (`brandTitle`, `brandSubtitle`, `brandDescription`, `highlightText`). `color`, `counting` and `linkComponent` are optional.",
+  },
+  "pricing-scale": {
+    description:
+      "Two-panel scaling cards with a monthly and annual switch and a footer call to action. Use it for creator and studio style tiers.",
+    categories: ["commerce", "marketing"],
+    docs: "Named exports: PricingScale and the ScalePlanItem and PricingScaleProps types. Pass `plans` ({ monthly: ScalePlanItem[], annually: ScalePlanItem[] }), `monthlyLabel`, `annuallyLabel`, `annualDiscountText` and the footer copy and link. `color`, `counting` and `linkComponent` are optional.",
+  },
+  "pricing-dot-pattern": {
+    description:
+      "Dot-matrix gradient pricing cards. Use it for a bold, graphic pricing row.",
+    categories: ["commerce", "marketing"],
+    docs: "Named exports: PricingDotPattern and the DotPatternPlanItem and PricingDotPatternProps types. Pass `plans` (DotPatternPlanItem[]), `title`, `subtitle` and `badgeText`. `color`, `counting` and `linkComponent` are optional.",
+  },
+  "pricing-plans-pro": {
+    description:
+      "Selectable plans with a billing-cycle toggle and a team-seat stepper that scales the price. Use it for per-seat SaaS pricing.",
+    categories: ["commerce", "marketing"],
+    docs: "Named exports: PricingPlansPro and the PlansProItem and PricingPlansProProps types. Pass `plans`, `defaultBillingCycle`, `defaultSelectedPlanId`, `defaultUsers`, `minUsers`, `maxUsers` and `scalePriceWithUsers`; `layoutMode` is responsive | horizontal | vertical and `compact` tightens it. `onOrder` receives { plan, billingCycle, users, totalPrice }; `orderHref` sets the button link.",
+  },
+  "ui-pricing-theme": {
+    description:
+      "The shared accent colour engine behind every pricing item: it turns a `color` prop into the Tailwind classes and CSS variables for badges, gradients, glows and buttons.",
+    categories: ["commerce", "marketing"],
+    docs: "Named exports: getThemeStyles and the PricingColor type. Not used on its own: the pricing-* items import it. `color` is \"primary\" (the theme token, default), indigo | rose | emerald | zinc, or a hex colour.",
+  },
+  "ui-pricing-parts": {
+    description:
+      "The shared animated price counter used by every pricing item.",
+    categories: ["commerce", "marketing"],
+    docs: "Named export: AnimatedPrice. Not used on its own: the pricing-* items import it. It counts up to `value` unless `counting` is false.",
   },
   "floating-contact-button": {
     description:

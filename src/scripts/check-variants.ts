@@ -31,6 +31,19 @@ const fail = (msg: string) => failures.push(msg);
 const warn = (msg: string) => warnings.push(msg);
 
 const SUMMARY_MAX = 120;
+
+/**
+ * Pages that already install 2+ items but whose agent file (or NO_CHOICE_NEEDED
+ * entry) does not offer all of them. They predate the split audit and only
+ * warn. Every other page fails, so a split can never leave its agent file
+ * pointing at the old all-in-one item. Remove a slug once its file is fixed;
+ * never add one.
+ */
+const LEGACY_AGENT_GAPS = new Set([
+  "tabs", "calendar", "video-accordion", "arc-process", "design-components-folder",
+  "folder", "qr-code-generator", "user-graph", "wallet",
+]);
+const gap = (slug: string, msg: string) => (LEGACY_AGENT_GAPS.has(slug) ? warn(msg) : fail(msg));
 const ID_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
 // MDX reading lives in src/lib/mdx-showcases.ts (shared with the /view pages).
@@ -158,7 +171,21 @@ for (const page of pageVariants) {
     }
 
     if (!installations.has(v.item)) {
-      warn(`${at}: no <Installation name="${v.item}"> on the docs page; the "Docs" link may not show how to install it`);
+      const msg = `${at}: no <Installation name="${v.item}"> on the docs page; the "Docs" link may not show how to install it`;
+      // A page that installs several separate items must name the right one in
+      // every variant. A stale `item` here (left over from a split) makes the
+      // agent tell the user to install the wrong, usually all-in-one, item.
+      if (installations.size >= 2) fail(`${msg}. The page installs ${[...installations].join(", ")}: point this variant at its own item`);
+      else warn(msg);
+    }
+  }
+
+  // Every item the page installs must be offered by some variant, or the agent
+  // can never recommend it (a new item added by a split and forgotten here).
+  if (installations.size >= 2) {
+    const offered = new Set(page.variants.map((v) => v.item));
+    for (const name of installations) {
+      if (!offered.has(name)) gap(page.slug, `${page.slug}: the page installs "${name}" but no variant in src/agent/variants/${page.slug}.ts uses it as its item`);
     }
   }
 }
@@ -194,6 +221,10 @@ for (const entry of fs.readdirSync(DOCS_DIR, { withFileTypes: true })) {
   const separateItems = parseInstallations(mdx).length >= 2;
   const variantProps = parseShowcases(mdx).some((s) => s.examples.some((e) => e.hasVariantProp));
   if (!separateItems && !variantProps) continue;
+  if (noChoice.has(slug) && separateItems) {
+    gap(slug, `${slug}: listed in NO_CHOICE_NEEDED but the page installs ${parseInstallations(mdx).join(", ")}. A page with 2+ items offers a choice: write src/agent/variants/${slug}.ts and remove it from NO_CHOICE_NEEDED`);
+    continue;
+  }
   if (withFile.has(slug) || noChoice.has(slug) || pending.has(slug)) continue;
   flagged.push(
     `${slug}: ${separateItems ? "installs 2+ items" : "has examples with a \"variant\" prop"} but is not classified. ` +

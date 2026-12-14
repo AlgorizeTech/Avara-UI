@@ -580,6 +580,8 @@ const rawNavigation: NavigationItem[] = [
         keywords: [
           "faq",
           "faq section",
+          "two column faq",
+          "support card",
           "frequently asked questions",
           "accordion",
           "questions",
@@ -665,6 +667,7 @@ const rawNavigation: NavigationItem[] = [
       {
         label: "Pricing Section",
         slug: "pricing",
+        keywords: ["pricing", "plans", "price cards", "pricing table", "pricing slider", "quote builder", "comparison", "typographic", "dot pattern", "scale", "plans pro", "seats", "billing"],
       },
       { label: "Product Details", slug: "product-details" },
       {
@@ -674,7 +677,11 @@ const rawNavigation: NavigationItem[] = [
       },
       { label: "Orbital Timeline", slug: "radial-orbital-timeline", badge: "New", addedOn: "2026-12-08" },
       { label: "Review Section", slug: "reviews" },
-      { label: "Sidebar Section", slug: "sidebar" },
+      {
+        label: "Sidebar Section",
+        slug: "sidebar",
+        keywords: ["sidebar", "curved", "wave", "rail", "icon rail", "categorized", "workspace switcher"],
+      },
       { label: "Support Dashboard", slug: "support-dashboard" },
       {
         label: "Newsletter",

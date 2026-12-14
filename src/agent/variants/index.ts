@@ -7,6 +7,7 @@ import { counterSection } from "./counter-section";
 import { ctaSection } from "./cta-section";
 import { dashboard } from "./dashboard";
 import { faqSection } from "./faq-section";
+import { sidebar } from "./sidebar";
 import { fileUpload } from "./file-upload";
 import { footer } from "./footer";
 import { hero } from "./hero";
@@ -105,6 +106,7 @@ export const pageVariants: PageVariants[] = [
   notFound,
   dashboard,
   faqSection,
+  sidebar,
   bookAppointment,
   loader,
   tabs,
@@ -196,9 +198,6 @@ export const NO_CHOICE_NEEDED: string[] = [
   "bento-showcase",
   "flavour-carousel",
   "platform-grid",
-  // Its two examples differ only by `defaultExpanded` (open or icon rail): a
-  // state of one design, not two designs (audited 2026-11-09).
-  "sidebar",
   // One example and one `<Installation>`; the `variant: "masonry-portfolio"` it
   // sets is the only look (audited 2026-11-10).
   "portfolio-showcase",

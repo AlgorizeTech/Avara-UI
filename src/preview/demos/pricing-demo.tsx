@@ -1,7 +1,7 @@
 "use client";
 
 import { PricingBuilder, PricingCards, PricingData, PricingDotPattern, PricingPlans, PricingPlansPro, PricingScale, PricingSlider, PricingTable, PricingTableData, PricingTypographic, PricingVariant } from "@/components/custom/blocks/Pricing";
-import { PricingColor } from "@/components/custom/blocks/pricing-theme";
+import { PricingColor } from "@/components/custom/ui/pricing-theme";
 
 type LayoutType =
   | "cards"
