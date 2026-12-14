@@ -972,22 +972,22 @@ function OffgridLandingPreview({
           <div
             ref={manifestoEyebrowRef}
             className={cn(
-              "flex items-center justify-center gap-4 text-[10.5px] tracking-[0.14em] uppercase @md:text-[12px]",
+              "flex items-center justify-between gap-2 text-[8px] tracking-[0.06em] uppercase @sm:gap-3 @sm:text-[9.5px] @sm:tracking-[0.1em] @md:gap-4 @md:text-[10.5px] @md:tracking-[0.14em] @4xl:text-[12px]",
               geistMono.className,
             )}
           >
             <span className="shrink-0">LEAVE NOISE BEHIND.</span>
             <motion.span
               aria-hidden="true"
-              initial={prefersReducedMotion ? false : { width: 36 }}
+              initial={prefersReducedMotion ? false : { width: 12 }}
               animate={
                 prefersReducedMotion || manifestoEyebrowInView
                   ? { width: "100%" }
-                  : { width: 36 }
+                  : { width: 12 }
               }
               transition={{ duration: 1.15, ease: [0.22, 1, 0.36, 1] }}
               className={cn(
-                "h-[1px] min-w-[36px] shrink",
+                "h-[1px] min-w-[12px] shrink @md:min-w-[36px]",
                 isDark ? "bg-white/15" : "bg-black/12",
               )}
             />
@@ -1273,21 +1273,21 @@ function OffgridLandingPreview({
           <div
             ref={collectionsEyebrowRef}
             className={cn(
-              "flex items-center justify-center gap-4 text-[10.5px] tracking-[0.14em] uppercase @md:text-[12px]",
+              "flex items-center justify-between gap-2 text-[8px] tracking-[0.05em] uppercase @sm:gap-3 @sm:text-[9.5px] @sm:tracking-[0.1em] @md:gap-4 @md:text-[10.5px] @md:tracking-[0.14em] @4xl:text-[12px]",
               geistMono.className,
             )}
           >
             <span className="shrink-0">(SEASONAL ARCHIVE)</span>
             <motion.span
               aria-hidden="true"
-              initial={prefersReducedMotion ? false : { width: 36 }}
+              initial={prefersReducedMotion ? false : { width: 12 }}
               animate={
                 prefersReducedMotion || collectionsEyebrowInView
                   ? { width: "100%" }
-                  : { width: 36 }
+                  : { width: 12 }
               }
               transition={{ duration: 1.15, ease: [0.22, 1, 0.36, 1] }}
-              className="h-[1px] min-w-[36px] shrink"
+              className="h-[1px] min-w-[8px] shrink @md:min-w-[36px]"
             />
             <span className="shrink-0">MADE FOR PEOPLE — ON THE MOVE.</span>
           </div>

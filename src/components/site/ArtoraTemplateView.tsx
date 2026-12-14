@@ -2216,9 +2216,9 @@ function ArtoraLandingPreview({
       {/* Our Services Section */}
       <section
         id="artora-services"
-        className="relative z-10 overflow-x-clip bg-white text-[#111113]"
+        className="relative overflow-x-clip bg-white text-[#111113]"
       >
-        <div className="px-4 @md:px-8">
+        <div className="relative z-20 px-4 @md:px-8">
           <div className="mx-auto w-full max-w-[1440px] border-x border-[#808084]/[0.04] px-[5px] pt-6 pb-10 @md:pt-10 @md:pb-14 @4xl:pt-12">
           {/* Top Header Row */}
           <div className="flex flex-col justify-between gap-4 @md:flex-row @md:items-start">
@@ -2246,11 +2246,11 @@ function ArtoraLandingPreview({
           </div>
 
           {/* Main 2-Column Services Layout */}
-          <div className="mt-10 grid grid-cols-1 gap-8 @lg:mt-12 @lg:grid-cols-12 @lg:items-start @lg:gap-8">
+          <div className="mt-10 grid grid-cols-1 gap-8 @lg:mt-12 @lg:grid-cols-12 @lg:items-start @lg:gap-6 @3xl:gap-8">
             {/* Left Column: 4 Interactive Service Rows */}
             <div
               ref={servicesListRef}
-              className="divide-y divide-[#808084]/[0.08] border-b border-[#808084]/[0.08] @lg:col-span-5"
+              className="divide-y divide-[#808084]/[0.08] border-b border-[#808084]/[0.08] @lg:col-span-6 @3xl:col-span-5"
             >
               {ARTORA_SERVICES.map((service, idx) => {
                 const isActive = idx === activeServiceIdx;
@@ -2299,7 +2299,7 @@ function ArtoraLandingPreview({
                       delay: rowDelay,
                       ease: [0.22, 1, 0.36, 1],
                     }}
-                    className="group relative flex w-full cursor-pointer items-center gap-4 py-5 text-left transition-colors @md:gap-6 @md:py-7 @lg:py-8"
+                    className="group relative flex w-full cursor-pointer items-center gap-4 py-5 text-left transition-colors @md:gap-4 @md:py-6 @4xl:gap-6 @4xl:py-8"
                   >
                     <span
                       aria-hidden="true"
@@ -2316,7 +2316,7 @@ function ArtoraLandingPreview({
                     />
                     <span
                       className={cn(
-                        "relative inline-block overflow-hidden text-[1.65rem] font-medium tracking-[-0.04em] leading-[1.08] transition-colors duration-200 @sm:text-[2rem] @lg:text-[clamp(1.75rem,3.1cqi,3rem)]",
+                        "relative inline-block overflow-hidden pb-1.5 text-[1.65rem] font-medium tracking-[-0.04em] leading-[1.12] transition-colors duration-200 @sm:text-[2rem] @lg:text-[clamp(1.35rem,2.75cqi,2.85rem)]",
                         generalSans.className,
                         isActive
                           ? "text-[#111113]"
@@ -2353,11 +2353,11 @@ function ArtoraLandingPreview({
             </div>
 
             {/* Right Column: Dual Square Preview Images + Description + Tags */}
-            <div className="@lg:col-span-6 @lg:col-start-7 @lg:pt-8">
+            <div className="@lg:col-span-6 @lg:pt-6 @lg:pr-6 @3xl:col-span-7 @3xl:col-start-6 @3xl:pt-8 @3xl:pr-0">
               {/* 2 Side-by-Side Square Images: 1st-time staggered left + zoom-in; slide change slides over previous */}
               <div
                 ref={servicesImagesRef}
-                className="grid grid-cols-2 gap-3.5 @md:gap-4"
+                className="grid grid-cols-2 gap-3.5 @3xl:gap-4"
               >
                 {currentService.images.map((img, i) => {
                   const prevImg = prevService.images[i];
@@ -2381,7 +2381,7 @@ function ArtoraLandingPreview({
                         delay: (currentService.images.length - 1 - i) * 0.75,
                         ease: [0.22, 1, 0.36, 1],
                       }}
-                      className="relative aspect-square origin-left overflow-hidden bg-neutral-100"
+                      className="relative aspect-square origin-left overflow-hidden bg-neutral-100 @3xl:aspect-[4/4.2]"
                     >
                       {isTransitioning && (
                         <img
@@ -2445,7 +2445,7 @@ function ArtoraLandingPreview({
                   </motion.p>
 
                   {/* Pill Tags + Action Arrow (Liquid Glass) */}
-                  <div className="mt-4 flex flex-wrap items-center gap-2">
+                  <div className="mt-4 flex flex-nowrap items-center gap-1.5 @sm:gap-2">
                     {currentService.tags.map((tag, tagIdx) => (
                       <motion.span
                         key={tag}
@@ -2460,7 +2460,7 @@ function ArtoraLandingPreview({
                           delay: 0.12 + tagIdx * 0.1,
                           ease: [0.22, 1, 0.36, 1],
                         }}
-                        className="rounded-full border border-[#111113]/[0.03] bg-[#F7F7F8]/80 px-3.5 py-1.5 text-[10.5px] font-medium text-[#111113] backdrop-blur-md"
+                        className="whitespace-nowrap rounded-full border border-[#111113]/[0.03] bg-[#F7F7F8]/80 px-2.5 py-1 text-[9px] font-medium text-[#111113] backdrop-blur-md @sm:px-3 @sm:py-1.5 @sm:text-[10px] @4xl:px-3.5 @4xl:text-[10.5px]"
                       >
                         {tag}
                       </motion.span>
@@ -2480,7 +2480,7 @@ function ArtoraLandingPreview({
                         delay: 0.12 + currentService.tags.length * 0.1,
                         ease: [0.22, 1, 0.36, 1],
                       }}
-                      className="inline-flex size-8 cursor-pointer items-center justify-center rounded-full border border-[#111113]/[0.03] bg-[#F7F7F8]/80 text-[#111113] backdrop-blur-md transition-colors hover:border-primary hover:bg-primary hover:text-white"
+                      className="inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#111113]/[0.03] bg-[#F7F7F8]/80 text-[#111113] backdrop-blur-md transition-colors hover:border-primary hover:bg-primary hover:text-white @sm:size-8"
                     >
                       <ArrowUpRight className="size-3.5" strokeWidth={1.7} />
                     </motion.button>
@@ -3152,7 +3152,7 @@ function ArtoraLandingPreview({
                   }}
                   style={isDark ? undefined : { backgroundColor: "#F7F7F7" }}
                   className={cn(
-                    "relative flex flex-col justify-between overflow-hidden p-5 @lg:p-6",
+                    "relative flex flex-col justify-between overflow-hidden p-5 @lg:p-4 @4xl:p-6",
                     isDark
                       ? "bg-[#09090b] text-white shadow-xl"
                       : "bg-[#F7F7F7] text-[#111113]",
@@ -3185,7 +3185,7 @@ function ArtoraLandingPreview({
                       <div className="flex items-center gap-2">
                         <span
                           className={cn(
-                            "rounded-full px-3 py-1 text-[9px] font-semibold tracking-[0.06em] uppercase",
+                            "rounded-full px-3 py-1 text-[9px] font-semibold tracking-[0.06em] uppercase @lg:px-2 @lg:py-0.5 @lg:text-[8px] @4xl:px-3 @4xl:py-1 @4xl:text-[9px]",
                             isDark
                               ? "bg-white/10 text-white"
                               : "bg-gradient-to-b from-white to-[#EBEBEB] text-[#111113] shadow-[0_2px_8px_rgba(17,17,19,0.06),inset_0_1px_1px_rgba(255,255,255,1),inset_0_-1px_2px_rgba(17,17,19,0.06)] backdrop-blur-md",
@@ -3194,7 +3194,7 @@ function ArtoraLandingPreview({
                           {plan.badge}
                         </span>
                         {plan.popularBadge && (
-                          <span className="rounded-full border border-primary/25 bg-primary/15 px-2.5 py-1 text-[9px] font-medium text-primary">
+                          <span className="rounded-full border border-primary/25 bg-primary/15 px-2.5 py-1 text-[9px] font-medium text-primary @lg:px-2 @lg:py-0.5 @lg:text-[8px] @4xl:px-2.5 @4xl:py-1 @4xl:text-[9px]">
                             {plan.popularBadge}
                           </span>
                         )}
@@ -3214,10 +3214,10 @@ function ArtoraLandingPreview({
                     </div>
 
                     {/* Price / Title */}
-                    <div className="mt-7 flex items-baseline gap-1.5">
+                    <div className="mt-7 flex items-baseline gap-1.5 @lg:mt-5 @4xl:mt-7">
                       <span
                         className={cn(
-                          "text-[1.75rem] font-medium tracking-[-0.035em] leading-none @lg:text-[2.15rem]",
+                          "text-[1.75rem] font-medium tracking-[-0.035em] leading-none @lg:text-[1.45rem] @4xl:text-[2.15rem]",
                           generalSans.className,
                         )}
                       >
@@ -3233,7 +3233,7 @@ function ArtoraLandingPreview({
                       {plan.period && (
                         <span
                           className={cn(
-                            "text-[10.5px]",
+                            "text-[10.5px] @lg:text-[9.5px] @4xl:text-[10.5px]",
                             isDark ? "text-white/55" : "text-[#6e6e73]",
                           )}
                         >
@@ -3245,7 +3245,7 @@ function ArtoraLandingPreview({
                     {/* Description */}
                     <p
                       className={cn(
-                        "mt-2 text-[11px] leading-[1.45]",
+                        "mt-2 text-[11px] leading-[1.45] @lg:text-[9.5px] @4xl:text-[11px]",
                         isDark ? "text-white/60" : "text-[#6e6e73]",
                       )}
                     >
@@ -3255,7 +3255,7 @@ function ArtoraLandingPreview({
                     {/* Divider */}
                     <div
                       className={cn(
-                        "my-6 border-t",
+                        "my-6 border-t @lg:my-4 @4xl:my-6",
                         isDark ? "border-white/10" : "border-[#EBEBEB]",
                       )}
                     />
@@ -3263,17 +3263,17 @@ function ArtoraLandingPreview({
                     {/* What's Included */}
                     <p
                       className={cn(
-                        "text-[10px] font-medium",
+                        "text-[10px] font-medium @lg:text-[9px] @4xl:text-[10px]",
                         isDark ? "text-white/65" : "text-[#6e6e73]",
                       )}
                     >
                       What&apos;s Included :
                     </p>
-                    <ul className="mt-3.5 space-y-2.5">
+                    <ul className="mt-3.5 space-y-2.5 @lg:mt-2.5 @lg:space-y-1.5 @4xl:mt-3.5 @4xl:space-y-2.5">
                       {plan.features.map((feat) => (
                         <li
                           key={feat}
-                          className="flex items-center gap-2.5 text-[11px]"
+                          className="flex items-center gap-2.5 text-[11px] @lg:gap-2 @lg:text-[9.5px] @4xl:gap-2.5 @4xl:text-[11px]"
                         >
                           <span
                             className={cn(
@@ -3302,7 +3302,7 @@ function ArtoraLandingPreview({
                     type="button"
                     onClick={() => setContactOpen(true)}
                     className={cn(
-                      "relative z-10 mt-8 inline-flex h-10 w-full cursor-pointer items-center justify-center gap-1.5 text-[10px] font-semibold tracking-[0.06em] uppercase transition-colors",
+                      "relative z-10 mt-8 inline-flex h-10 w-full cursor-pointer items-center justify-center gap-1.5 text-[10px] font-semibold tracking-[0.06em] uppercase transition-colors @lg:mt-5 @lg:h-8 @lg:text-[9px] @4xl:mt-8 @4xl:h-10 @4xl:text-[10px]",
                       isDark
                         ? "bg-white text-[#09090b] hover:bg-primary hover:text-white"
                         : "bg-[#0d0d0f] text-white hover:bg-primary",

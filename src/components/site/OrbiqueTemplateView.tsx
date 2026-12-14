@@ -63,8 +63,7 @@ const ORBIQUE_NAV_COLUMNS = [
   ],
 ];
 
-const ORBIQUE_INNER =
-  "mx-auto w-full @2xl:max-w-[460px] @4xl:max-w-none";
+const ORBIQUE_INNER = "mx-auto w-full";
 
 function OrbiqueHeroPreview({
   theme: _theme,
@@ -106,7 +105,7 @@ function OrbiqueHeroPreview({
       </div>
 
       {/* Main Content Container */}
-      <div className="relative z-10 flex min-h-[580px] @md:min-h-[630px] @4xl:min-h-[660px] w-full flex-col px-5 @sm:px-8 @4xl:px-14 pt-6 @md:pt-8 pb-8 @md:pb-12">
+      <div className="relative z-10 flex min-h-[580px] @md:min-h-[600px] @4xl:min-h-[660px] w-full flex-col px-5 @sm:px-8 @2xl:px-8 @4xl:px-14 pt-6 @md:pt-8 pb-8 @md:pb-12">
         <div className={cn("flex flex-1 flex-col justify-between", ORBIQUE_INNER)}>
         {/* Top Navigation Bar */}
         <header className="flex items-start justify-between gap-4">
@@ -130,11 +129,11 @@ function OrbiqueHeroPreview({
             Orbique
           </motion.a>
 
-          <div className="flex items-start gap-6 @4xl:gap-12 @5xl:gap-14">
-            {/* Desktop 3-column stacked nav */}
+          <div className="flex items-start gap-5 @2xl:gap-6 @4xl:gap-12 @5xl:gap-14">
+            {/* Desktop & Tablet 3-column stacked nav */}
             <nav
               aria-label="Primary"
-              className="hidden @4xl:grid grid-cols-3 gap-x-8 @5xl:gap-x-12 text-[11px] leading-[1.65]"
+              className="hidden @2xl:grid grid-cols-3 gap-x-5 @4xl:gap-x-12 text-[10px] @4xl:text-[11px] leading-[1.65]"
             >
               {ORBIQUE_NAV_COLUMNS.map((col, colIdx) => (
                 <ul key={colIdx} className="space-y-0.5 overflow-hidden">
@@ -196,7 +195,7 @@ function OrbiqueHeroPreview({
                 onClick={() => setMobileMenuOpen((prev) => !prev)}
                 aria-expanded={mobileMenuOpen}
                 aria-label="Toggle navigation menu"
-                className="flex size-9 items-center justify-center rounded-[3px] border border-white/15 bg-white/5 text-white transition-colors hover:bg-white/10 @4xl:hidden cursor-pointer"
+                className="flex size-9 items-center justify-center rounded-[3px] border border-white/15 bg-white/5 text-white transition-colors hover:bg-white/10 @2xl:hidden cursor-pointer"
               >
                 <AnimatePresence mode="wait" initial={false}>
                   {mobileMenuOpen ? (
@@ -270,7 +269,7 @@ function OrbiqueHeroPreview({
                 duration: prefersReducedMotion ? 0 : 0.45,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="@4xl:hidden overflow-hidden"
+              className="@2xl:hidden overflow-hidden"
             >
               <div className="mt-4 grid grid-cols-3 gap-4 rounded-[4px] border border-white/10 bg-[#0d0d10]/95 p-4 text-[12px] backdrop-blur-md">
                 {ORBIQUE_NAV_COLUMNS.map((col, colIdx) => (
@@ -422,12 +421,12 @@ function OrbiqueHeroPreview({
           </div>
 
           {/* Headline + Dual Visual Showcase Cards */}
-          <div className="flex flex-col @4xl:flex-row @4xl:items-end justify-between gap-8 @4xl:gap-10">
+          <div className="flex flex-col @2xl:flex-row @2xl:items-end justify-between gap-6 @4xl:gap-10">
             {/* Left Typography */}
             <div className="max-w-[560px]">
               <h1
                 className={cn(
-                  "overflow-hidden text-[30px] @sm:text-[36px] @4xl:text-[46px] font-medium leading-[1.08] tracking-[-0.03em] text-white",
+                  "overflow-hidden text-[30px] @sm:text-[32px] @2xl:text-[30px] @4xl:text-[46px] font-medium leading-[1.08] tracking-[-0.03em] text-white",
                   plusJakartaSans.className,
                 )}
               >
@@ -465,7 +464,7 @@ function OrbiqueHeroPreview({
                 </motion.span>
               </h1>
 
-              <p className="mt-5 @md:mt-6 max-w-[430px] overflow-hidden text-[11.5px] @md:text-[12.5px] leading-[1.6] text-white/50">
+              <p className="mt-5 @md:mt-6 max-w-[430px] overflow-hidden text-[11.5px] @2xl:text-[10.5px] @4xl:text-[12.5px] leading-[1.6] text-white/50">
                 {[
                   "From visual identity and interactive products to motion systems",
                   "and digital launches, we craft cohesive experiences that turn",
@@ -493,7 +492,7 @@ function OrbiqueHeroPreview({
             </div>
 
             {/* Right Two Square/Landscape Preview Cards */}
-            <div className="grid w-full @sm:max-w-[420px] @4xl:w-[360px] @5xl:w-[400px] shrink-0 grid-cols-2 gap-3">
+            <div className="grid w-full @sm:max-w-[420px] @2xl:w-[235px] @4xl:w-[360px] @5xl:w-[400px] shrink-0 grid-cols-2 gap-2.5 @4xl:gap-3">
               <motion.div
                 initial={
                   prefersReducedMotion
@@ -1032,7 +1031,7 @@ function OrbiqueScrollRevealHeading({
     <h2
       ref={containerRef}
       className={cn(
-        "overflow-hidden text-[22px] @sm:text-[26px] @md:text-[31px] @lg:text-[35px] font-medium leading-[1.2] tracking-[-0.025em]",
+        "overflow-hidden text-[20px] @sm:text-[22px] @2xl:text-[23px] @4xl:text-[35px] font-medium leading-[1.2] tracking-[-0.025em]",
         plusJakartaSans.className,
         className,
       )}
@@ -1170,12 +1169,12 @@ function OrbiqueAboutSection() {
     <section
       id="orbique-studio"
       aria-label="About Orbique"
-      className="w-full overflow-hidden bg-white text-[#0b0b0e] px-5 @sm:px-8 @4xl:px-14 pt-10 @md:pt-14 pb-16 @md:pb-24"
+      className="w-full overflow-hidden bg-white text-[#0b0b0e] px-5 @sm:px-8 @2xl:px-8 @4xl:px-14 pt-10 @md:pt-14 pb-16 @md:pb-24"
     >
       <div className={ORBIQUE_INNER}>
       {/* Top Two-Column Editorial Intro */}
-      <div className="grid grid-cols-1 @4xl:grid-cols-12 gap-8 @4xl:gap-10">
-        <div className="@4xl:col-span-4">
+      <div className="grid grid-cols-1 @2xl:grid-cols-12 gap-6 @4xl:gap-10">
+        <div className="@2xl:col-span-4">
           <motion.span
             initial={
               prefersReducedMotion
@@ -1194,10 +1193,10 @@ function OrbiqueAboutSection() {
           </motion.span>
         </div>
 
-        <div className="@4xl:col-span-8">
+        <div className="@2xl:col-span-8">
           <OrbiqueScrollRevealHeading />
 
-          <div className="mt-8 @md:mt-10 grid grid-cols-1 @4xl:grid-cols-2 gap-6 @4xl:gap-10 text-[10.5px] @md:text-[11.5px] leading-[1.6] text-[#71717a]">
+          <div className="mt-8 @md:mt-10 grid grid-cols-1 @2xl:grid-cols-2 gap-5 @4xl:gap-10 text-[10.5px] @2xl:text-[10px] @4xl:text-[11.5px] leading-[1.6] text-[#71717a]">
             <p className="overflow-hidden">
               {[
                 "Every engagement blends identity, interface design,",
@@ -1259,14 +1258,14 @@ function OrbiqueAboutSection() {
       {/* Bottom 4-Column Alternating Bento Stat Cards (Staggered Scroll-linked Left Slide) */}
       <div
         ref={cardsContainerRef}
-        className="mt-12 @md:mt-16 grid grid-cols-1 @4xl:grid-cols-4 gap-3.5 @md:gap-4"
+        className="mt-12 @md:mt-16 grid grid-cols-1 @2xl:grid-cols-4 gap-2.5 @4xl:gap-4"
       >
         {/* Card 1: Light — 140+ (Infinite RTL Gallery Marquee) */}
         <motion.article
           style={
             prefersReducedMotion ? undefined : { x: card1X, opacity: card1Opacity }
           }
-          className="flex min-h-[260px] @md:min-h-[275px] flex-col justify-between overflow-hidden bg-[#f4f4f6] p-5 @md:p-6"
+          className="flex min-h-[260px] @2xl:min-h-[215px] @4xl:min-h-[275px] flex-col justify-between overflow-hidden bg-[#f4f4f6] p-5 @2xl:p-3.5 @4xl:p-6"
         >
           <div className="-mx-5 @md:-mx-6 overflow-hidden">
             <div className="orbique-marquee-track-card-rtl flex w-max items-center">
@@ -1315,7 +1314,7 @@ function OrbiqueAboutSection() {
           style={
             prefersReducedMotion ? undefined : { x: card2X, opacity: card2Opacity }
           }
-          className="relative flex min-h-[260px] @md:min-h-[275px] flex-col justify-between overflow-hidden bg-[#08080a] p-5 @md:p-6 text-white"
+          className="relative flex min-h-[260px] @2xl:min-h-[205px] @4xl:min-h-[275px] flex-col justify-between overflow-hidden bg-[#08080a] p-5 @2xl:p-3.5 @4xl:p-6 text-white"
         >
           <img
             src={ORBIQUE_IMAGES.heroBg}
@@ -1390,9 +1389,9 @@ function OrbiqueAboutSection() {
           style={
             prefersReducedMotion ? undefined : { x: card3X, opacity: card3Opacity }
           }
-          className="flex min-h-[260px] @md:min-h-[275px] flex-col justify-between overflow-hidden bg-[#f4f4f6] p-5 @md:p-6"
+          className="flex min-h-[260px] @2xl:min-h-[205px] @4xl:min-h-[275px] flex-col justify-between overflow-hidden bg-[#f4f4f6] p-5 @2xl:p-3.5 @4xl:p-6"
         >
-          <div className="-mx-5 @md:-mx-6 overflow-hidden">
+          <div className="-mx-5 @2xl:-mx-3.5 @4xl:-mx-6 overflow-hidden">
             <div className="orbique-marquee-track-card-ltr flex w-max items-center">
               {[0, 1].map((copyIdx) => (
                 <div
@@ -1420,13 +1419,13 @@ function OrbiqueAboutSection() {
           <div className="mt-8">
             <div
               className={cn(
-                "text-[34px] @md:text-[38px] font-medium leading-none tracking-[-0.03em] text-[#0b0b0e]",
+                "text-[34px] @2xl:text-[25px] @4xl:text-[38px] font-medium leading-none tracking-[-0.03em] text-[#0b0b0e]",
                 plusJakartaSans.className,
               )}
             >
               <OrbiqueCountUp target={99} suffix="%" trigger={arrivedCards[2]} />
             </div>
-            <p className="mt-3 text-[10.5px] @md:text-[11px] leading-[1.45] text-[#71717a]">
+            <p className="mt-3 text-[10.5px] @2xl:text-[9.5px] @4xl:text-[11px] leading-[1.45] text-[#71717a]">
               Partner retention across
               <br />
               multi-quarter retainers.
@@ -1439,7 +1438,7 @@ function OrbiqueAboutSection() {
           style={
             prefersReducedMotion ? undefined : { x: card4X, opacity: card4Opacity }
           }
-          className="relative flex min-h-[260px] @md:min-h-[275px] flex-col justify-between overflow-hidden bg-[#08080a] p-5 @md:p-6 text-white"
+          className="relative flex min-h-[260px] @2xl:min-h-[205px] @4xl:min-h-[275px] flex-col justify-between overflow-hidden bg-[#08080a] p-5 @2xl:p-3.5 @4xl:p-6 text-white"
         >
           <img
             src={ORBIQUE_IMAGES.heroBg}
@@ -1575,9 +1574,9 @@ function OrbiqueCaseStudiesSection() {
       />
 
       {/* Header Row */}
-      <div className="relative z-10 -mt-8 @md:-mt-10 px-5 @sm:px-8 @4xl:px-14">
-        <div className={cn("grid grid-cols-1 @4xl:grid-cols-12 gap-6 @4xl:gap-10 items-start", ORBIQUE_INNER)}>
-          <div className="@4xl:col-span-5">
+      <div className="relative z-10 -mt-8 @md:-mt-10 px-5 @sm:px-8 @2xl:px-8 @4xl:px-14">
+        <div className={cn("grid grid-cols-1 @2xl:grid-cols-12 gap-6 @4xl:gap-10 items-start", ORBIQUE_INNER)}>
+          <div className="@2xl:col-span-5">
             <motion.span
               initial={
                 prefersReducedMotion
@@ -1596,13 +1595,13 @@ function OrbiqueCaseStudiesSection() {
             </motion.span>
           </div>
 
-          <div className="@4xl:col-span-7">
+          <div className="@2xl:col-span-7">
             <OrbiqueScrollRevealHeading
               lines={ORBIQUE_CASE_STATEMENT_LINES}
               fromColor="#5a5a62"
               toColor="#ffffff"
               indentFirstLine={false}
-              className="text-[22px] @sm:text-[26px] @4xl:text-[34px] leading-[1.22]"
+              className="text-[22px] @sm:text-[24px] @2xl:text-[26px] @4xl:text-[34px] leading-[1.22]"
             />
           </div>
         </div>
@@ -1780,9 +1779,9 @@ function OrbiqueCapabilitiesSection() {
       />
 
       {/* Top Header Row */}
-      <div className="relative z-10 px-5 @sm:px-8 @4xl:px-14 pt-12 @md:pt-16">
-        <div className={cn("grid grid-cols-1 @4xl:grid-cols-12 gap-6 @4xl:gap-10 items-start", ORBIQUE_INNER)}>
-          <div className="@4xl:col-span-7">
+      <div className="relative z-10 px-5 @sm:px-8 @2xl:px-8 @4xl:px-14 pt-12 @md:pt-16">
+        <div className={cn("grid grid-cols-1 @2xl:grid-cols-12 gap-6 @4xl:gap-10 items-start", ORBIQUE_INNER)}>
+          <div className="@2xl:col-span-7">
             <motion.span
               initial={
                 prefersReducedMotion
@@ -1801,7 +1800,7 @@ function OrbiqueCapabilitiesSection() {
             </motion.span>
           </div>
 
-          <div className="@4xl:col-span-5">
+          <div className="@2xl:col-span-5">
             <OrbiqueScrollRevealHeading
               lines={[
                 "Tailored Craftsmanship",
@@ -1811,7 +1810,7 @@ function OrbiqueCapabilitiesSection() {
               fromColor="#5a5a62"
               toColor="#ffffff"
               indentFirstLine={false}
-              className="text-[21px] @sm:text-[24px] @4xl:text-[27px] leading-[1.18]"
+              className="text-[21px] @sm:text-[22px] @2xl:text-[22px] @4xl:text-[27px] leading-[1.18]"
             />
           </div>
         </div>
@@ -1865,7 +1864,7 @@ function OrbiqueCapabilitiesSection() {
                 )}
 
                 {/* Left Preview Thumbnail (Zoom-out -> Zoom-in) */}
-                <div className="pointer-events-none absolute left-4 @4xl:left-14 top-1/2 z-20 hidden @4xl:block w-[175px] @5xl:w-[205px] -translate-y-1/2">
+                <div className="pointer-events-none absolute left-4 @2xl:left-5 @4xl:left-14 top-1/2 z-20 hidden @2xl:block w-[110px] @4xl:w-[175px] @5xl:w-[205px] -translate-y-1/2">
                   <AnimatePresence mode="wait">
                     {isActive && (
                       <motion.div
@@ -1918,7 +1917,7 @@ function OrbiqueCapabilitiesSection() {
                   </span>
                   <span
                     className={cn(
-                      "text-[22px] @sm:text-[28px] @md:text-[34px] @lg:text-[38px] font-medium leading-[1.15] tracking-[-0.03em]",
+                      "text-[20px] @sm:text-[24px] @2xl:text-[24px] @4xl:text-[38px] font-medium leading-[1.15] tracking-[-0.03em]",
                       plusJakartaSans.className,
                     )}
                   >
@@ -1927,7 +1926,7 @@ function OrbiqueCapabilitiesSection() {
                 </button>
 
                 {/* Right Preview Thumbnail (Zoom-out -> Zoom-in) */}
-                <div className="pointer-events-none absolute right-4 @4xl:right-14 top-1/2 z-20 hidden @4xl:block w-[175px] @5xl:w-[205px] -translate-y-1/2">
+                <div className="pointer-events-none absolute right-4 @2xl:right-5 @4xl:right-14 top-1/2 z-20 hidden @2xl:block w-[110px] @4xl:w-[175px] @5xl:w-[205px] -translate-y-1/2">
                   <AnimatePresence mode="wait">
                     {isActive && (
                       <motion.div
@@ -2076,12 +2075,12 @@ function OrbiqueTestimonialsSection() {
     <section
       id="orbique-journal"
       aria-label="Client Stories"
-      className="w-full bg-white text-[#0b0b0e] px-5 @sm:px-8 @4xl:px-14 pt-12 @md:pt-16 pb-16 @md:pb-24"
+      className="w-full bg-white text-[#0b0b0e] px-5 @sm:px-8 @2xl:px-8 @4xl:px-14 pt-12 @md:pt-16 pb-16 @md:pb-24"
     >
       <div className={ORBIQUE_INNER}>
       {/* Top Header Row */}
-      <div className="grid grid-cols-1 @4xl:grid-cols-12 gap-6 @4xl:gap-10 items-start">
-        <div className="@4xl:col-span-7">
+      <div className="grid grid-cols-1 @2xl:grid-cols-12 gap-6 @4xl:gap-10 items-start">
+        <div className="@2xl:col-span-7">
           <motion.span
             initial={
               prefersReducedMotion
@@ -2100,21 +2099,21 @@ function OrbiqueTestimonialsSection() {
           </motion.span>
         </div>
 
-        <div className="@4xl:col-span-5">
+        <div className="@2xl:col-span-5">
           <OrbiqueScrollRevealHeading
             lines={["Chosen for Clarity", "Across Every Stage."]}
             fromColor="#8e8e93"
             toColor="#0b0b0e"
             indentFirstLine={false}
-            className="text-[22px] @sm:text-[26px] @4xl:text-[30px] leading-[1.16]"
+            className="text-[22px] @sm:text-[24px] @2xl:text-[24px] @4xl:text-[30px] leading-[1.16]"
           />
         </div>
       </div>
 
       {/* Main Testimonial Content Grid */}
-      <div className="mt-14 @md:mt-20 grid grid-cols-1 @4xl:grid-cols-12 gap-10 @4xl:gap-12 items-end">
+      <div className="mt-14 @md:mt-20 grid grid-cols-1 @2xl:grid-cols-12 gap-8 @4xl:gap-12 items-end">
         {/* Left Quote Column */}
-        <div className="@4xl:col-span-7 flex flex-col justify-between">
+        <div className="@2xl:col-span-7 flex flex-col justify-between">
           {/* Opening Quote Mark + Author Attribution */}
           <div className="flex items-center justify-between gap-4">
             <span
@@ -2306,8 +2305,8 @@ function OrbiqueTestimonialsSection() {
         </div>
 
         {/* Right Portrait Image */}
-        <div className="@4xl:col-span-5 flex @4xl:justify-end">
-          <div className="relative w-full max-w-[300px] @4xl:max-w-[320px] aspect-[0.95/1] overflow-hidden bg-[#e4e4e7]">
+        <div className="@2xl:col-span-5 flex @2xl:justify-end">
+          <div className="relative w-full max-w-[300px] @2xl:max-w-[260px] @4xl:max-w-[320px] aspect-[0.95/1] overflow-hidden bg-[#e4e4e7]">
             <AnimatePresence mode="wait">
               <motion.img
                 key={`img-${current.id}`}
@@ -2495,12 +2494,12 @@ function OrbiqueEngagementSection() {
     <section
       id="orbique-connect"
       aria-label="Engagement Tiers"
-      className="w-full overflow-hidden bg-white text-[#0b0b0e] px-5 @sm:px-8 @4xl:px-14 pt-12 @md:pt-16 pb-8 @md:pb-12"
+      className="w-full overflow-hidden bg-white text-[#0b0b0e] px-5 @sm:px-8 @2xl:px-8 @4xl:px-14 pt-12 @md:pt-16 pb-8 @md:pb-12"
     >
       <div className={ORBIQUE_INNER}>
       {/* Top Header Row */}
-      <div className="grid grid-cols-1 @4xl:grid-cols-12 gap-6 @4xl:gap-10 items-start">
-        <div className="@4xl:col-span-7">
+      <div className="grid grid-cols-1 @2xl:grid-cols-12 gap-6 @4xl:gap-10 items-start">
+        <div className="@2xl:col-span-7">
           <motion.span
             initial={
               prefersReducedMotion
@@ -2519,7 +2518,7 @@ function OrbiqueEngagementSection() {
           </motion.span>
         </div>
 
-        <div className="@4xl:col-span-5">
+        <div className="@2xl:col-span-5">
           <OrbiqueScrollRevealHeading
             lines={[
               "Modular Plans Built",
@@ -2529,7 +2528,7 @@ function OrbiqueEngagementSection() {
             fromColor="#8e8e93"
             toColor="#0b0b0e"
             indentFirstLine={false}
-            className="text-[22px] @sm:text-[26px] @4xl:text-[30px] leading-[1.16]"
+            className="text-[22px] @sm:text-[24px] @2xl:text-[24px] @4xl:text-[30px] leading-[1.16]"
           />
         </div>
       </div>
@@ -2537,7 +2536,7 @@ function OrbiqueEngagementSection() {
       {/* 3-Column Engagement Tiers (Staggered Scroll-linked Right Slide) */}
       <div
         ref={gridRef}
-        className="mt-12 @md:mt-16 grid grid-cols-1 @4xl:grid-cols-3 gap-4 @md:gap-5 items-stretch"
+        className="mt-12 @md:mt-16 grid grid-cols-1 @2xl:grid-cols-3 gap-3.5 @4xl:gap-5 items-stretch"
       >
         {ORBIQUE_ENGAGEMENT_TIERS.map((tier, idx) => {
           const isFeatured = Boolean(tier.featured);
@@ -2547,7 +2546,7 @@ function OrbiqueEngagementSection() {
               key={tier.id}
               style={prefersReducedMotion ? undefined : tierStyles[idx]}
               className={cn(
-                "relative flex flex-col justify-between overflow-hidden p-6 @md:p-7",
+                "relative flex flex-col justify-between overflow-hidden p-6 @2xl:p-4 @4xl:p-7",
                 isFeatured
                   ? "bg-[#08080a] text-white shadow-[0_24px_60px_-15px_rgba(0,0,0,0.35)]"
                   : "bg-[#f4f4f6] text-[#0b0b0e]",
@@ -2581,7 +2580,7 @@ function OrbiqueEngagementSection() {
               <div className="relative z-10">
                 <h3
                   className={cn(
-                    "text-[20px] @md:text-[22px] font-medium tracking-[-0.025em]",
+                    "text-[20px] @2xl:text-[16px] @4xl:text-[22px] font-medium tracking-[-0.025em]",
                     plusJakartaSans.className,
                     isFeatured ? "text-white" : "text-[#0b0b0e]",
                   )}
@@ -2591,18 +2590,18 @@ function OrbiqueEngagementSection() {
 
                 <p
                   className={cn(
-                    "mt-2.5 text-[10.5px] @md:text-[11px] leading-[1.5]",
+                    "mt-2.5 text-[10.5px] @2xl:text-[9.5px] @4xl:text-[11px] leading-[1.5]",
                     isFeatured ? "text-white/65" : "text-[#71717a]",
                   )}
                 >
                   {tier.subtitle}
                 </p>
 
-                <ul className="mt-7 space-y-2.5">
+                <ul className="mt-7 space-y-2.5 @2xl:mt-4 @2xl:space-y-1.5 @4xl:mt-7 @4xl:space-y-2.5">
                   {tier.features.map((feature) => (
                     <li
                       key={feature}
-                      className="flex items-center gap-2.5 text-[10.5px] @md:text-[11px]"
+                      className="flex items-center gap-2.5 text-[10.5px] @2xl:text-[9.5px] @4xl:text-[11px]"
                     >
                       <span
                         className={cn(
@@ -2632,7 +2631,7 @@ function OrbiqueEngagementSection() {
                   <div className="mb-4 flex items-baseline gap-1">
                     <span
                       className={cn(
-                        "text-[26px] @md:text-[28px] font-medium leading-none tracking-[-0.03em] tabular-nums",
+                        "text-[26px] @2xl:text-[21px] @4xl:text-[28px] font-medium leading-none tracking-[-0.03em] tabular-nums",
                         plusJakartaSans.className,
                         isFeatured ? "text-white" : "text-[#0b0b0e]",
                       )}
@@ -2780,12 +2779,12 @@ function OrbiqueFooter() {
       {/* Main Footer Content */}
       <div
         ref={footerContentRef}
-        className="relative z-10 -mt-8 @md:-mt-10 px-5 @sm:px-8 @4xl:px-14 pb-8 @md:pb-10"
+        className="relative z-10 -mt-8 @md:-mt-10 px-5 @sm:px-8 @2xl:px-8 @4xl:px-14 pb-8 @md:pb-10"
       >
         <div className={ORBIQUE_INNER}>
         {/* Top Row: 3 Nav Columns + Get in Touch */}
-        <div className="flex flex-col @4xl:flex-row @4xl:items-start justify-between gap-12 @4xl:gap-10">
-          <div className="grid grid-cols-2 @sm:grid-cols-3 gap-x-10 @4xl:gap-x-16 gap-y-8">
+        <div className="flex flex-col @2xl:flex-row @2xl:items-start justify-between gap-8 @4xl:gap-10">
+          <div className="grid grid-cols-2 @sm:grid-cols-3 gap-x-8 @4xl:gap-x-16 gap-y-8">
             {ORBIQUE_FOOTER_COLUMNS.map((col, colIdx) => (
               <div key={col.heading} className="overflow-hidden">
                 <motion.p
@@ -2837,7 +2836,7 @@ function OrbiqueFooter() {
             ))}
           </div>
 
-          <div className="overflow-hidden @4xl:text-left">
+          <div className="overflow-hidden @2xl:text-left">
             <motion.p
               initial={
                 prefersReducedMotion
@@ -2870,7 +2869,7 @@ function OrbiqueFooter() {
                 ease: [0.22, 1, 0.36, 1],
               }}
               className={cn(
-                "inline-block text-[22px] @sm:text-[26px] @4xl:text-[34px] font-medium tracking-[-0.03em] text-[var(--primary,#ffffff)] underline underline-offset-[5px] decoration-1 transition-opacity hover:opacity-80",
+                "inline-block text-[22px] @sm:text-[26px] @2xl:text-[26px] @4xl:text-[34px] font-medium tracking-[-0.03em] text-[var(--primary,#ffffff)] underline underline-offset-[5px] decoration-1 transition-opacity hover:opacity-80",
                 plusJakartaSans.className,
               )}
             >
@@ -2880,7 +2879,7 @@ function OrbiqueFooter() {
         </div>
 
         {/* Middle Info Row: Hours / Address / Direct Contact */}
-        <div className="mt-16 @md:mt-24 grid grid-cols-1 @4xl:grid-cols-3 gap-6 text-[10px] leading-[1.6] text-white/75">
+        <div className="mt-16 @md:mt-24 grid grid-cols-1 @2xl:grid-cols-3 gap-6 text-[10px] leading-[1.6] text-white/75">
           <div className="overflow-hidden">
             {["Sunday - Thursday", "10:00AM - 19:00PM"].map((line, idx) => (
               <motion.p
@@ -2903,7 +2902,7 @@ function OrbiqueFooter() {
             ))}
           </div>
 
-          <div className="overflow-hidden @4xl:text-center">
+          <div className="overflow-hidden @2xl:text-center">
             {["Shoreditch Creative Quarter,", "88 Redchurch St, London"].map(
               (line, idx) => (
                 <motion.p
@@ -2927,7 +2926,7 @@ function OrbiqueFooter() {
             )}
           </div>
 
-          <div className="overflow-hidden @4xl:text-right">
+          <div className="overflow-hidden @2xl:text-right">
             <motion.p
               initial={
                 prefersReducedMotion
