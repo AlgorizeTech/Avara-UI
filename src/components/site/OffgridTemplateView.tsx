@@ -4,7 +4,6 @@ import React, { useEffect, useRef, useState } from "react";
 import {
   AnimatePresence,
   motion,
-  useInView,
   useMotionValue,
   useReducedMotion,
   useSpring,
@@ -226,6 +225,86 @@ const OFFGRID_NAV_LINKS = [
   { label: "Explore", href: "#offgrid-hero" },
 ];
 
+function findOffgridScrollParent(el: HTMLElement): HTMLElement | Window {
+  let current: HTMLElement | null = el.parentElement;
+  while (current) {
+    const style = window.getComputedStyle(current);
+    if (
+      style.overflowY === "auto" ||
+      style.overflowY === "scroll" ||
+      style.overflowY === "overlay"
+    ) {
+      return current;
+    }
+    current = current.parentElement;
+  }
+  return window;
+}
+
+function useRevealBelow(
+  ref: React.RefObject<HTMLElement | null>,
+  prefersReducedMotion: boolean,
+  threshold = 0.86,
+) {
+  const [revealed, setRevealed] = useState(prefersReducedMotion);
+
+  useEffect(() => {
+    if (prefersReducedMotion) {
+      setRevealed(true);
+      return;
+    }
+
+    const el = ref.current;
+    if (!el) return;
+
+    const scrollParent = findOffgridScrollParent(el);
+    let rafId = 0;
+
+    const check = () => {
+      rafId = 0;
+      const vh =
+        scrollParent instanceof Window
+          ? window.innerHeight
+          : scrollParent.clientHeight;
+      const parentTop =
+        scrollParent instanceof Window
+          ? 0
+          : scrollParent.getBoundingClientRect().top;
+      const relTop = el.getBoundingClientRect().top - parentTop;
+
+      if (relTop <= vh * threshold) {
+        setRevealed(true);
+      } else if (relTop >= vh * 0.98) {
+        setRevealed(false);
+      }
+    };
+
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(check);
+      }
+    };
+
+    check();
+    scrollParent.addEventListener("scroll", onScroll, { passive: true });
+    if (scrollParent !== window) {
+      window.addEventListener("scroll", onScroll, { passive: true });
+    }
+    window.addEventListener("resize", onScroll, { passive: true });
+
+    return () => {
+      scrollParent.removeEventListener("scroll", onScroll);
+      if (scrollParent !== window) {
+        window.removeEventListener("scroll", onScroll);
+      }
+      window.removeEventListener("resize", onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, [ref, prefersReducedMotion, threshold]);
+
+  return revealed;
+}
+
 function OffgridLandingPreview({
   theme,
   onToggleTheme,
@@ -248,49 +327,83 @@ function OffgridLandingPreview({
   const [promoPaused, setPromoPaused] = useState(false);
   const [collectiveProgress, setCollectiveProgress] = useState(0.18);
   const collectiveTrackRef = useRef<HTMLDivElement>(null);
-  const collectiveCardsInView = useInView(collectiveTrackRef, {
-    once: false,
-    amount: 0.15,
-  });
+  const collectiveCardsInView = useRevealBelow(
+    collectiveTrackRef,
+    prefersReducedMotion,
+  );
   const collectiveTrackBarRef = useRef<HTMLDivElement>(null);
   const isScrubbingBarRef = useRef(false);
   const manifestoRef = useRef<HTMLElement>(null);
   const collectionsRef = useRef<HTMLElement>(null);
+  const manifestoEyebrowRef = useRef<HTMLDivElement>(null);
+  const manifestoEyebrowInView = useRevealBelow(
+    manifestoEyebrowRef,
+    prefersReducedMotion,
+  );
+  const manifestoCopyRef = useRef<HTMLDivElement>(null);
+  const manifestoCopyInView = useRevealBelow(
+    manifestoCopyRef,
+    prefersReducedMotion,
+  );
   const manifestoPortraitRef = useRef<HTMLDivElement>(null);
-  const manifestoPortraitInView = useInView(manifestoPortraitRef, {
-    once: false,
-    amount: 0.2,
-  });
+  const manifestoPortraitInView = useRevealBelow(
+    manifestoPortraitRef,
+    prefersReducedMotion,
+  );
   const manifestoBottomRef = useRef<HTMLDivElement>(null);
-  const manifestoBottomInView = useInView(manifestoBottomRef, {
-    once: false,
-    amount: 0.25,
-  });
+  const manifestoBottomInView = useRevealBelow(
+    manifestoBottomRef,
+    prefersReducedMotion,
+  );
   const collectionsCaptionRef = useRef<HTMLDivElement>(null);
-  const collectionsCaptionInView = useInView(collectionsCaptionRef, {
-    once: false,
-    amount: 0.25,
-  });
+  const collectionsCaptionInView = useRevealBelow(
+    collectionsCaptionRef,
+    prefersReducedMotion,
+  );
+  const collectionsEyebrowRef = useRef<HTMLDivElement>(null);
+  const collectionsEyebrowInView = useRevealBelow(
+    collectionsEyebrowRef,
+    prefersReducedMotion,
+  );
+  const collectionsDividerRef = useRef<HTMLDivElement>(null);
+  const collectionsDividerInView = useRevealBelow(
+    collectionsDividerRef,
+    prefersReducedMotion,
+  );
+  const collectionsListRef = useRef<HTMLDivElement>(null);
+  const collectionsListInView = useRevealBelow(
+    collectionsListRef,
+    prefersReducedMotion,
+  );
   const collectionsCardsRef = useRef<HTMLDivElement>(null);
-  const collectionsCardsInView = useInView(collectionsCardsRef, {
-    once: false,
-    amount: 0.2,
-  });
+  const collectionsCardsInView = useRevealBelow(
+    collectionsCardsRef,
+    prefersReducedMotion,
+  );
   const collectiveHeadingRef = useRef<HTMLHeadingElement>(null);
-  const collectiveHeadingInView = useInView(collectiveHeadingRef, {
-    once: false,
-    amount: 0.3,
-  });
+  const collectiveHeadingInView = useRevealBelow(
+    collectiveHeadingRef,
+    prefersReducedMotion,
+  );
   const storyTopRef = useRef<HTMLDivElement>(null);
-  const storyTopInView = useInView(storyTopRef, {
-    once: false,
-    amount: 0.25,
-  });
+  const storyTopInView = useRevealBelow(storyTopRef, prefersReducedMotion);
   const storyBottomRef = useRef<HTMLDivElement>(null);
-  const storyBottomInView = useInView(storyBottomRef, {
-    once: false,
-    amount: 0.25,
-  });
+  const storyBottomInView = useRevealBelow(
+    storyBottomRef,
+    prefersReducedMotion,
+  );
+  const footerTopRef = useRef<HTMLDivElement>(null);
+  const footerTopInView = useRevealBelow(footerTopRef, prefersReducedMotion);
+  const footerLinksRef = useRef<HTMLDivElement>(null);
+  const footerLinksInView = useRevealBelow(
+    footerLinksRef,
+    prefersReducedMotion,
+  );
+  const footerWordmarkRef = useRef<HTMLDivElement>(null);
+  const footerWordmarkInView = useRevealBelow(
+    footerWordmarkRef,
+    prefersReducedMotion,
+  );
   const dragStateRef = useRef({ isDown: false, startX: 0, scrollLeft: 0 });
   const currentCollection = OFFGRID_COLLECTIONS[activeCollectionIdx];
   const currentStory = OFFGRID_STORIES[activeStoryIdx];
@@ -426,11 +539,12 @@ function OffgridLandingPreview({
   return (
     <div
       className={cn(
-        "@container relative min-h-full w-full overflow-x-clip transition-colors",
+        "@container min-h-full w-full transition-colors",
         inter.className,
         isDark ? "bg-[#0d0d0f] text-white" : "bg-white text-[#111111]",
       )}
     >
+      <div className="@container relative min-h-full w-full overflow-x-clip @[700px]:mx-auto @[700px]:max-w-[380px] @[1024px]:max-w-none">
       {/* Top Announcement Bar */}
       <div
         onMouseEnter={() => setPromoPaused(true)}
@@ -508,8 +622,8 @@ function OffgridLandingPreview({
                   className={cn(
                     "whitespace-nowrap text-[11.5px] font-normal tracking-[-0.01em] transition-colors @4xl:text-[12px]",
                     isDark
-                      ? "text-white/80 hover:text-white"
-                      : "text-[#111111]/85 hover:text-black",
+                      ? "text-white/80 hover:text-primary"
+                      : "text-[#111111]/85 hover:text-primary",
                   )}
                 >
                   {item.label}
@@ -544,8 +658,8 @@ function OffgridLandingPreview({
               className={cn(
                 "hidden whitespace-nowrap text-[11.5px] font-normal tracking-[-0.01em] transition-colors @md:inline-block @4xl:text-[12px]",
                 isDark
-                  ? "text-white/80 hover:text-white"
-                  : "text-[#111111]/85 hover:text-black",
+                  ? "text-white/80 hover:text-primary"
+                  : "text-[#111111]/85 hover:text-primary",
               )}
             >
               Search
@@ -562,8 +676,8 @@ function OffgridLandingPreview({
               className={cn(
                 "hidden whitespace-nowrap text-[11.5px] font-normal tracking-[-0.01em] transition-colors @md:inline-block @4xl:text-[12px]",
                 isDark
-                  ? "text-white/80 hover:text-white"
-                  : "text-[#111111]/85 hover:text-black",
+                  ? "text-white/80 hover:text-primary"
+                  : "text-[#111111]/85 hover:text-primary",
               )}
             >
               Account
@@ -581,8 +695,8 @@ function OffgridLandingPreview({
               className={cn(
                 "cursor-pointer whitespace-nowrap text-[11.5px] font-normal tracking-[-0.01em] transition-colors @4xl:text-[12px]",
                 isDark
-                  ? "text-white/90 hover:text-white"
-                  : "text-[#111111]/90 hover:text-black",
+                  ? "text-white/90 hover:text-primary"
+                  : "text-[#111111]/90 hover:text-primary",
               )}
             >
               Cart ({cartCount})
@@ -788,6 +902,7 @@ function OffgridLandingPreview({
         <div className="mx-auto w-full max-w-[1440px]">
           {/* Top Eyebrow Row */}
           <div
+            ref={manifestoEyebrowRef}
             className={cn(
               "flex items-center justify-center gap-4 text-[10.5px] tracking-[0.14em] uppercase @md:text-[12px]",
               geistMono.className,
@@ -797,8 +912,11 @@ function OffgridLandingPreview({
             <motion.span
               aria-hidden="true"
               initial={prefersReducedMotion ? false : { width: 36 }}
-              whileInView={{ width: "100%" }}
-              viewport={{ once: false, amount: 0.5 }}
+              animate={
+                prefersReducedMotion || manifestoEyebrowInView
+                  ? { width: "100%" }
+                  : { width: 36 }
+              }
               transition={{ duration: 1.15, ease: [0.22, 1, 0.36, 1] }}
               className={cn(
                 "h-[1px] min-w-[36px] shrink",
@@ -842,7 +960,7 @@ function OffgridLandingPreview({
                   <a
                     href="#offgrid-manifesto"
                     aria-label="Explore Initial '26 lookbook"
-                    className="inline-flex size-7 items-center justify-center rounded-full border border-white/65 bg-black/25 text-white backdrop-blur-xs transition-colors hover:bg-white hover:text-black @md:size-8"
+                    className="inline-flex size-7 items-center justify-center rounded-full border border-white/65 bg-black/25 text-white backdrop-blur-xs transition-colors hover:border-primary hover:bg-primary hover:text-white @md:size-8"
                   >
                     <ArrowUpRight className="size-3.5" strokeWidth={1.8} />
                   </a>
@@ -852,7 +970,7 @@ function OffgridLandingPreview({
 
             {/* Right Column: Indented Statement + Split Bottom Row */}
             <div className="flex flex-col justify-between gap-8 @lg:col-span-8">
-              <h2 className="text-[1.4rem] leading-[1.12] font-medium tracking-[-0.03em] @sm:text-[1.75rem] @md:text-[2.1rem] @4xl:text-[2.55rem]">
+              <h2 className="text-[1.22rem] leading-[1.14] font-medium tracking-[-0.03em] @sm:text-[1.55rem] @md:text-[2.1rem] @4xl:text-[2.55rem]">
                 {[
                   {
                     key: "m-line-1",
@@ -905,13 +1023,19 @@ function OffgridLandingPreview({
 
               <div className="grid grid-cols-1 items-end gap-6 @sm:grid-cols-12">
                 {/* Editorial Copy + Pill CTA */}
-                <div className="relative z-10 @sm:col-span-6">
+                <div
+                  ref={manifestoCopyRef}
+                  className="relative z-10 @sm:col-span-6"
+                >
                   <motion.p
                     initial={
                       prefersReducedMotion ? false : { opacity: 0, x: -110 }
                     }
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: false, amount: 0.25 }}
+                    animate={
+                      prefersReducedMotion || manifestoCopyInView
+                        ? { opacity: 1, x: 0 }
+                        : { opacity: 0, x: -110 }
+                    }
                     transition={{
                       duration: 0.65,
                       delay: 0.05,
@@ -933,8 +1057,11 @@ function OffgridLandingPreview({
                         initial={
                           prefersReducedMotion ? false : { opacity: 0, x: -110 }
                         }
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: false, amount: 0.25 }}
+                        animate={
+                          prefersReducedMotion || manifestoCopyInView
+                            ? { opacity: 1, x: 0 }
+                            : { opacity: 0, x: -110 }
+                        }
                         transition={{
                           duration: 0.65,
                           delay: 0.14 + idx * 0.09,
@@ -951,8 +1078,11 @@ function OffgridLandingPreview({
                     initial={
                       prefersReducedMotion ? false : { opacity: 0, x: -110 }
                     }
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: false, amount: 0.25 }}
+                    animate={
+                      prefersReducedMotion || manifestoCopyInView
+                        ? { opacity: 1, x: 0 }
+                        : { opacity: 0, x: -110 }
+                    }
                     transition={{
                       duration: 0.65,
                       delay: 0.5,
@@ -961,8 +1091,8 @@ function OffgridLandingPreview({
                     className={cn(
                       "group mt-5 inline-flex items-center gap-2 rounded-full px-4 py-2 text-[11px] font-medium tracking-[-0.01em] transition-colors @md:px-5 @md:py-2.5",
                       isDark
-                        ? "bg-white text-[#111111] hover:bg-white/90"
-                        : "bg-[#111111] text-white hover:bg-black/85",
+                        ? "border border-white/25 bg-primary text-white hover:brightness-110"
+                        : "bg-primary text-white hover:brightness-110",
                     )}
                   >
                     <span>Explore the Lookbook</span>
@@ -1073,6 +1203,7 @@ function OffgridLandingPreview({
         <div className="mx-auto w-full max-w-[1440px]">
           {/* Top Eyebrow Row */}
           <div
+            ref={collectionsEyebrowRef}
             className={cn(
               "flex items-center justify-center gap-4 text-[10.5px] tracking-[0.14em] uppercase @md:text-[12px]",
               geistMono.className,
@@ -1082,8 +1213,11 @@ function OffgridLandingPreview({
             <motion.span
               aria-hidden="true"
               initial={prefersReducedMotion ? false : { width: 36 }}
-              whileInView={{ width: "100%" }}
-              viewport={{ once: false, amount: 0.5 }}
+              animate={
+                prefersReducedMotion || collectionsEyebrowInView
+                  ? { width: "100%" }
+                  : { width: 36 }
+              }
               transition={{ duration: 1.15, ease: [0.22, 1, 0.36, 1] }}
               className="h-[1px] min-w-[36px] shrink"
             />
@@ -1091,71 +1225,143 @@ function OffgridLandingPreview({
           </div>
 
           {/* Indented Statement */}
-          <h2 className="mt-4 text-[1.35rem] leading-[1.12] font-medium tracking-[-0.03em] @sm:text-[1.75rem] @md:mt-5 @md:text-[2.15rem] @4xl:text-[2.65rem]">
-            {[
-              {
-                key: "c-line-1",
-                content: "Inspired by city nights, raw energy, and the",
-                clip: collectionsLine1Clip,
-                className: "@md:ml-[24%]",
-              },
-              {
-                key: "c-line-2",
-                content: (
-                  <>
-                    quiet rebellion of today&apos;s youth.{" "}
+          <h2 className="mt-4 text-[1.25rem] leading-[1.14] font-medium tracking-[-0.03em] @sm:text-[1.55rem] @md:mt-5 @md:text-[2.15rem] @4xl:text-[2.65rem]">
+            {/* Mobile balanced lines */}
+            <span className="block @md:hidden">
+              {[
+                {
+                  key: "cm-line-1",
+                  content: "Inspired by city nights, raw",
+                  clip: collectionsLine1Clip,
+                },
+                {
+                  key: "cm-line-2",
+                  content: "energy, and the quiet rebellion",
+                  clip: collectionsLine1Clip,
+                },
+                {
+                  key: "cm-line-3",
+                  content: (
+                    <>
+                      of today&apos;s youth.{" "}
+                      <span className="font-normal italic">Made to be</span>
+                    </>
+                  ),
+                  clip: collectionsLine2Clip,
+                },
+                {
+                  key: "cm-line-4",
+                  content: (
                     <span className="font-normal italic">
-                      Made to be worn hard,
+                      worn hard, lived in,
                     </span>
-                  </>
-                ),
-                clip: collectionsLine2Clip,
-                className: "",
-              },
-              {
-                key: "c-line-3",
-                content: (
-                  <span className="font-normal italic">
-                    lived in, and remembered.
+                  ),
+                  clip: collectionsLine3Clip,
+                },
+                {
+                  key: "cm-line-5",
+                  content: (
+                    <span className="font-normal italic">and remembered.</span>
+                  ),
+                  clip: collectionsLine3Clip,
+                },
+              ].map((line) => (
+                <span key={line.key} className="relative block w-fit">
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "block",
+                      isDark ? "text-white/20" : "text-[#111111]/20",
+                    )}
+                  >
+                    {line.content}
                   </span>
-                ),
-                clip: collectionsLine3Clip,
-                className: "",
-              },
-            ].map((line) => (
-              <span
-                key={line.key}
-                className={cn("relative block w-fit", line.className)}
-              >
-                <span
-                  aria-hidden="true"
-                  className={cn(
-                    "block",
-                    isDark ? "text-white/20" : "text-[#111111]/20",
-                  )}
-                >
-                  {line.content}
+                  <motion.span
+                    style={
+                      prefersReducedMotion ? undefined : { clipPath: line.clip }
+                    }
+                    className={cn(
+                      "absolute inset-0 block",
+                      isDark ? "text-white" : "text-[#111111]",
+                    )}
+                  >
+                    {line.content}
+                  </motion.span>
                 </span>
-                <motion.span
-                  style={
-                    prefersReducedMotion ? undefined : { clipPath: line.clip }
-                  }
-                  className={cn(
-                    "absolute inset-0 block",
-                    isDark ? "text-white" : "text-[#111111]",
-                  )}
+              ))}
+            </span>
+
+            {/* Desktop 3-line editorial layout */}
+            <span className="hidden @md:block">
+              {[
+                {
+                  key: "c-line-1",
+                  content: "Inspired by city nights, raw energy, and the",
+                  clip: collectionsLine1Clip,
+                  className: "@md:ml-[24%]",
+                },
+                {
+                  key: "c-line-2",
+                  content: (
+                    <>
+                      quiet rebellion of today&apos;s youth.{" "}
+                      <span className="font-normal italic">
+                        Made to be worn hard,
+                      </span>
+                    </>
+                  ),
+                  clip: collectionsLine2Clip,
+                  className: "",
+                },
+                {
+                  key: "c-line-3",
+                  content: (
+                    <span className="font-normal italic">
+                      lived in, and remembered.
+                    </span>
+                  ),
+                  clip: collectionsLine3Clip,
+                  className: "",
+                },
+              ].map((line) => (
+                <span
+                  key={line.key}
+                  className={cn("relative block w-fit", line.className)}
                 >
-                  {line.content}
-                </motion.span>
-              </span>
-            ))}
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "block",
+                      isDark ? "text-white/20" : "text-[#111111]/20",
+                    )}
+                  >
+                    {line.content}
+                  </span>
+                  <motion.span
+                    style={
+                      prefersReducedMotion ? undefined : { clipPath: line.clip }
+                    }
+                    className={cn(
+                      "absolute inset-0 block",
+                      isDark ? "text-white" : "text-[#111111]",
+                    )}
+                  >
+                    {line.content}
+                  </motion.span>
+                </span>
+              ))}
+            </span>
           </h2>
 
           {/* Hairline Divider */}
           <motion.div
+            ref={collectionsDividerRef}
             initial={prefersReducedMotion ? false : { width: "18%" }}
-            whileInView={{ width: "100%" }}
-            viewport={{ once: false, amount: 0.4 }}
+            animate={
+              prefersReducedMotion || collectionsDividerInView
+                ? { width: "100%" }
+                : { width: "18%" }
+            }
             transition={{ duration: 2.0, ease: [0.22, 1, 0.36, 1] }}
             className={cn(
               "mt-7 border-t @md:mt-10",
@@ -1166,7 +1372,7 @@ function OffgridLandingPreview({
           {/* Interactive 2-Column Split: Category Rows | Dual Card Showcase */}
           <div className="mt-6 grid grid-cols-1 gap-8 @md:mt-8 @lg:grid-cols-12 @lg:items-start @lg:gap-10">
             {/* Left Column: 4 Category Rows */}
-            <div className="@lg:col-span-5">
+            <div ref={collectionsListRef} className="@lg:col-span-5">
               {OFFGRID_COLLECTIONS.map((item, idx) => {
                 const isActive = idx === activeCollectionIdx;
                 const isHovered = idx === hoveredCollectionIdx;
@@ -1184,8 +1390,11 @@ function OffgridLandingPreview({
                     <motion.span
                       aria-hidden="true"
                       initial={prefersReducedMotion ? false : { width: "18%" }}
-                      whileInView={{ width: "100%" }}
-                      viewport={{ once: false, amount: 0.4 }}
+                      animate={
+                        prefersReducedMotion || collectionsListInView
+                          ? { width: "100%" }
+                          : { width: "18%" }
+                      }
                       transition={{
                         duration: 2.0,
                         delay: idx * 0.14,
@@ -1204,10 +1413,7 @@ function OffgridLandingPreview({
                         duration: 0.45,
                         ease: [0.22, 1, 0.36, 1],
                       }}
-                      className={cn(
-                        "pointer-events-none absolute bottom-0 left-0 z-10 h-[1.5px]",
-                        isDark ? "bg-white" : "bg-[#111111]",
-                      )}
+                      className="pointer-events-none absolute bottom-0 left-0 z-10 h-[1.5px] bg-primary"
                     />
                     <div className="flex items-baseline gap-2.5">
                       <span
@@ -1237,8 +1443,11 @@ function OffgridLandingPreview({
                         initial={
                           prefersReducedMotion ? false : { opacity: 0, x: -220 }
                         }
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: false, amount: 0.3 }}
+                        animate={
+                          prefersReducedMotion || collectionsListInView
+                            ? { opacity: 1, x: 0 }
+                            : { opacity: 0, x: -220 }
+                        }
                         transition={{
                           duration: 0.55,
                           delay: idx * 0.08,
@@ -1251,8 +1460,8 @@ function OffgridLandingPreview({
                         className={cn(
                           "inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-[10.5px] font-medium tracking-[-0.01em] transition-colors @md:text-[11px]",
                           isDark
-                            ? "bg-white text-[#111111] hover:bg-white/90"
-                            : "bg-[#111111] text-white hover:bg-black/85",
+                            ? "border border-white/25 bg-primary text-white hover:brightness-110"
+                            : "bg-primary text-white hover:brightness-110",
                         )}
                       >
                         <span>Shop the Collection</span>
@@ -1265,8 +1474,11 @@ function OffgridLandingPreview({
                         initial={
                           prefersReducedMotion ? false : { opacity: 0, x: -220 }
                         }
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: false, amount: 0.3 }}
+                        animate={
+                          prefersReducedMotion || collectionsListInView
+                            ? { opacity: 1, x: 0 }
+                            : { opacity: 0, x: -220 }
+                        }
                         transition={{
                           duration: 0.55,
                           delay: idx * 0.08,
@@ -1560,8 +1772,8 @@ function OffgridLandingPreview({
                 className={cn(
                   "group inline-flex items-center gap-2 rounded-full border px-4 py-2 text-[10.5px] font-medium tracking-[-0.01em] transition-colors @md:text-[11px]",
                   isDark
-                    ? "border-white/25 text-white hover:bg-white hover:text-black"
-                    : "border-black/25 text-[#111111] hover:bg-[#111111] hover:text-white",
+                    ? "border-white/25 text-white hover:border-primary hover:bg-primary hover:text-white"
+                    : "border-black/25 text-[#111111] hover:border-primary hover:bg-primary hover:text-white",
                 )}
               >
                 <span>View More</span>
@@ -1576,8 +1788,11 @@ function OffgridLandingPreview({
           {/* Hairline Divider */}
           <motion.div
             initial={prefersReducedMotion ? false : { width: "18%" }}
-            whileInView={{ width: "100%" }}
-            viewport={{ once: false, amount: 0.4 }}
+            animate={
+              prefersReducedMotion || collectiveHeadingInView
+                ? { width: "100%" }
+                : { width: "18%" }
+            }
             transition={{ duration: 2.0, ease: [0.22, 1, 0.36, 1] }}
             className={cn(
               "mt-6 border-t @md:mt-8",
@@ -1665,7 +1880,7 @@ function OffgridLandingPreview({
                       <a
                         href="#offgrid-collections"
                         aria-label={`Explore ${card.title}`}
-                        className="inline-flex size-7 items-center justify-center rounded-full border border-white/60 bg-black/25 text-white backdrop-blur-xs transition-colors hover:bg-white hover:text-black @md:size-8"
+                        className="inline-flex size-7 items-center justify-center rounded-full border border-white/60 bg-black/25 text-white backdrop-blur-xs transition-colors hover:border-primary hover:bg-primary hover:text-white @md:size-8"
                       >
                         <ArrowUpRight className="size-3.5" strokeWidth={1.8} />
                       </a>
@@ -1733,17 +1948,9 @@ function OffgridLandingPreview({
               >
                 <div
                   style={{ width: `${Math.round(collectiveProgress * 100)}%` }}
-                  className={cn(
-                    "relative h-full",
-                    isDark ? "bg-white" : "bg-[#111111]",
-                  )}
+                  className="relative h-full bg-primary"
                 >
-                  <span
-                    className={cn(
-                      "absolute top-1/2 right-0 size-2.5 -translate-y-1/2 rounded-full transition-transform group-hover:scale-125",
-                      isDark ? "bg-white" : "bg-[#111111]",
-                    )}
-                  />
+                  <span className="absolute top-1/2 right-0 size-2.5 -translate-y-1/2 rounded-full bg-primary transition-transform group-hover:scale-125" />
                 </div>
               </div>
             </div>
@@ -1882,8 +2089,8 @@ function OffgridLandingPreview({
                     className={cn(
                       "inline-flex size-8 cursor-pointer items-center justify-center rounded-full border transition-colors @md:size-9",
                       isDark
-                        ? "border-white/20 text-white/80 hover:border-white/50 hover:text-white"
-                        : "border-black/15 text-black/80 hover:border-black/45 hover:text-black",
+                        ? "border-white/20 text-white/80 hover:border-primary hover:bg-primary hover:text-white"
+                        : "border-black/15 text-black/80 hover:border-primary hover:bg-primary hover:text-white",
                     )}
                   >
                     <ChevronLeft className="size-3.5" strokeWidth={1.8} />
@@ -1899,8 +2106,8 @@ function OffgridLandingPreview({
                     className={cn(
                       "inline-flex size-8 cursor-pointer items-center justify-center rounded-full border transition-colors @md:size-9",
                       isDark
-                        ? "border-white/20 text-white/80 hover:border-white/50 hover:text-white"
-                        : "border-black/15 text-black/80 hover:border-black/45 hover:text-black",
+                        ? "border-white/20 text-white/80 hover:border-primary hover:bg-primary hover:text-white"
+                        : "border-black/15 text-black/80 hover:border-primary hover:bg-primary hover:text-white",
                     )}
                   >
                     <ChevronRight className="size-3.5" strokeWidth={1.8} />
@@ -2031,8 +2238,8 @@ function OffgridLandingPreview({
                     className={cn(
                       "group mt-3.5 inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-[10px] font-medium tracking-[-0.01em] transition-colors @sm:mt-4 @sm:px-4 @sm:text-[10.5px] @md:px-5 @md:py-2.5",
                       isDark
-                        ? "bg-white text-[#111111] hover:bg-white/90"
-                        : "bg-[#111111] text-white hover:bg-black/85",
+                        ? "border border-white/25 bg-primary text-white hover:brightness-110"
+                        : "bg-primary text-white hover:brightness-110",
                     )}
                   >
                     <span>Be a Collective</span>
@@ -2089,28 +2296,72 @@ function OffgridLandingPreview({
       {/* Footer Section */}
       <footer
         id="offgrid-footer"
-        className="bg-[#09090b] px-3 pt-12 pb-0 text-white @sm:px-4 @md:px-5 @md:pt-16"
+        className="overflow-x-clip bg-[#09090b] px-3 pt-12 pb-0 text-white @sm:px-4 @md:px-5 @md:pt-16"
       >
         <div className="mx-auto w-full max-w-[1440px]">
           {/* Top Row: Community Headline + Pill Newsletter Form */}
-          <div className="grid grid-cols-1 gap-6 @md:grid-cols-12 @md:items-end">
+          <div
+            ref={footerTopRef}
+            className="grid grid-cols-1 gap-6 @md:grid-cols-12 @md:items-end"
+          >
             <div className="@md:col-span-6">
-              <p
+              <motion.p
+                initial={prefersReducedMotion ? false : { opacity: 0, x: -200 }}
+                animate={
+                  prefersReducedMotion || footerTopInView
+                    ? { opacity: 1, x: 0 }
+                    : { opacity: 0, x: -200 }
+                }
+                transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
                 className={cn(
                   "text-[9px] tracking-[0.14em] text-white/65 uppercase @md:text-[10px]",
                   geistMono.className,
                 )}
               >
                 (YOUR STYLE — YOUR FREQUENCY)
-              </p>
+              </motion.p>
               <h2 className="mt-3 text-[1.45rem] leading-[1.08] font-medium tracking-[-0.035em] text-white @sm:text-[1.8rem] @md:text-[2.1rem] @4xl:text-[2.6rem]">
-                Join the community and
-                <br />
-                become part of the story.
+                {[
+                  "Join the community and",
+                  "become part of the story.",
+                ].map((line, idx) => (
+                  <motion.span
+                    key={line}
+                    initial={
+                      prefersReducedMotion ? false : { opacity: 0, x: -200 }
+                    }
+                    animate={
+                      prefersReducedMotion || footerTopInView
+                        ? { opacity: 1, x: 0 }
+                        : { opacity: 0, x: -200 }
+                    }
+                    transition={{
+                      duration: 0.75,
+                      delay: 0.12 + idx * 0.12,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className="block"
+                  >
+                    {line}
+                  </motion.span>
+                ))}
               </h2>
             </div>
 
-            <div className="@md:col-span-6 @md:flex @md:justify-end">
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, x: 200 }}
+              animate={
+                prefersReducedMotion || footerTopInView
+                  ? { opacity: 1, x: 0 }
+                  : { opacity: 0, x: 200 }
+              }
+              transition={{
+                duration: 0.75,
+                delay: 0.1,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="@md:col-span-6 @md:flex @md:justify-end"
+            >
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
@@ -2135,7 +2386,7 @@ function OffgridLandingPreview({
                 />
                 <button
                   type="submit"
-                  className="group inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-white px-4 py-2 text-[10.5px] font-medium tracking-[-0.01em] text-[#09090b] transition-colors hover:bg-white/90 @md:px-5 @md:text-[11px]"
+                  className="group inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-white px-4 py-2 text-[10.5px] font-medium tracking-[-0.01em] text-[#09090b] transition-colors hover:bg-primary hover:text-white @md:px-5 @md:text-[11px]"
                 >
                   <span>{subscribed ? "Subscribed" : "Subscribe"}</span>
                   <ArrowUpRight
@@ -2144,145 +2395,203 @@ function OffgridLandingPreview({
                   />
                 </button>
               </form>
-            </div>
+            </motion.div>
           </div>
 
           {/* Hairline Divider */}
           <div className="my-9 border-t border-white/15 @md:my-12" />
 
           {/* 4-Column Footer Directory */}
-          <div className="grid grid-cols-2 gap-8 @md:grid-cols-4 @md:gap-6">
+          <div
+            ref={footerLinksRef}
+            className="grid grid-cols-2 gap-8 @md:grid-cols-4 @md:gap-6"
+          >
             <div>
-              <p
+              <motion.p
+                initial={prefersReducedMotion ? false : { opacity: 0.15 }}
+                animate={
+                  prefersReducedMotion || footerLinksInView
+                    ? { opacity: 1 }
+                    : { opacity: 0.15 }
+                }
+                transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
                 className={cn(
                   "mb-4 text-[9px] tracking-[0.14em] text-white/60 uppercase @md:text-[10px]",
                   geistMono.className,
                 )}
               >
                 (NAVIGATION)
-              </p>
+              </motion.p>
               <ul className="space-y-2.5 text-[11px] text-white/85 @md:text-[12px]">
-                <li>
-                  <a
-                    href="#offgrid-hero"
-                    className="transition-colors hover:text-white"
-                  >
-                    Black Friday
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#offgrid-collections"
-                    className="transition-colors hover:text-white"
-                  >
-                    Men
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#offgrid-collections"
-                    className="transition-colors hover:text-white"
-                  >
-                    Women
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#offgrid-collective"
-                    className="inline-flex items-center gap-1 underline underline-offset-4 transition-colors hover:text-white"
-                  >
-                    <span>Explore</span>
-                    <ArrowUpRight className="size-3" strokeWidth={1.8} />
-                  </a>
-                </li>
+                {[
+                  { label: "Black Friday", href: "#offgrid-hero", arrow: false },
+                  { label: "Men", href: "#offgrid-collections", arrow: false },
+                  { label: "Women", href: "#offgrid-collections", arrow: false },
+                  { label: "Explore", href: "#offgrid-collective", arrow: true },
+                ].map((link, idx) => (
+                  <li key={link.label} className="overflow-hidden">
+                    <motion.a
+                      href={link.href}
+                      initial={
+                        prefersReducedMotion ? false : { y: 24, opacity: 0 }
+                      }
+                      animate={
+                        prefersReducedMotion || footerLinksInView
+                          ? { y: 0, opacity: 1 }
+                          : { y: 24, opacity: 0 }
+                      }
+                      transition={{
+                        duration: 0.55,
+                        delay: 0.08 + idx * 0.08,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                      className={cn(
+                        "inline-flex items-center gap-1 transition-colors hover:text-white",
+                        link.arrow && "underline underline-offset-4",
+                      )}
+                    >
+                      <span>{link.label}</span>
+                      {link.arrow && (
+                        <ArrowUpRight className="size-3" strokeWidth={1.8} />
+                      )}
+                    </motion.a>
+                  </li>
+                ))}
               </ul>
             </div>
 
             <div>
-              <p
+              <motion.p
+                initial={prefersReducedMotion ? false : { opacity: 0.15 }}
+                animate={
+                  prefersReducedMotion || footerLinksInView
+                    ? { opacity: 1 }
+                    : { opacity: 0.15 }
+                }
+                transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
                 className={cn(
                   "mb-4 text-[9px] tracking-[0.14em] text-white/60 uppercase @md:text-[10px]",
                   geistMono.className,
                 )}
               >
                 (CUSTOMER CARE)
-              </p>
+              </motion.p>
               <ul className="space-y-2.5 text-[11px] text-white/85 @md:text-[12px]">
-                <li>
-                  <a
-                    href="#offgrid-footer"
-                    className="transition-colors hover:text-white"
-                  >
-                    Shipping &amp; Returns
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#offgrid-footer"
-                    className="transition-colors hover:text-white"
-                  >
-                    Terms &amp; Conditions
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#offgrid-footer"
-                    className="transition-colors hover:text-white"
-                  >
-                    Privacy Policy
-                  </a>
-                </li>
+                {[
+                  "Shipping & Returns",
+                  "Terms & Conditions",
+                  "Privacy Policy",
+                ].map((label, idx) => (
+                  <li key={label} className="overflow-hidden">
+                    <motion.a
+                      href="#offgrid-footer"
+                      initial={
+                        prefersReducedMotion ? false : { y: 24, opacity: 0 }
+                      }
+                      animate={
+                        prefersReducedMotion || footerLinksInView
+                          ? { y: 0, opacity: 1 }
+                          : { y: 24, opacity: 0 }
+                      }
+                      transition={{
+                        duration: 0.55,
+                        delay: 0.08 + idx * 0.08,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                      className="inline-block transition-colors hover:text-white"
+                    >
+                      {label}
+                    </motion.a>
+                  </li>
+                ))}
               </ul>
             </div>
 
             <div>
-              <p
+              <motion.p
+                initial={prefersReducedMotion ? false : { opacity: 0.15 }}
+                animate={
+                  prefersReducedMotion || footerLinksInView
+                    ? { opacity: 1 }
+                    : { opacity: 0.15 }
+                }
+                transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
                 className={cn(
                   "mb-4 text-[9px] tracking-[0.14em] text-white/60 uppercase @md:text-[10px]",
                   geistMono.className,
                 )}
               >
                 (CONTACT US)
-              </p>
+              </motion.p>
               <ul className="space-y-2.5 text-[11px] text-white/85 @md:text-[12px]">
-                <li>
-                  <a
-                    href="mailto:hello@offgrid.store"
-                    className="transition-colors hover:text-white"
-                  >
-                    hello@offgrid.store
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="tel:+1234567890"
-                    className="transition-colors hover:text-white"
-                  >
-                    +1234 567890
-                  </a>
-                </li>
+                {[
+                  { label: "hello@offgrid.store", href: "mailto:hello@offgrid.store" },
+                  { label: "+1234 567890", href: "tel:+1234567890" },
+                ].map((item, idx) => (
+                  <li key={item.label} className="overflow-hidden">
+                    <motion.a
+                      href={item.href}
+                      initial={
+                        prefersReducedMotion ? false : { y: 24, opacity: 0 }
+                      }
+                      animate={
+                        prefersReducedMotion || footerLinksInView
+                          ? { y: 0, opacity: 1 }
+                          : { y: 24, opacity: 0 }
+                      }
+                      transition={{
+                        duration: 0.55,
+                        delay: 0.08 + idx * 0.08,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                      className="inline-block transition-colors hover:text-white"
+                    >
+                      {item.label}
+                    </motion.a>
+                  </li>
+                ))}
               </ul>
             </div>
 
             <div>
-              <p
+              <motion.p
+                initial={prefersReducedMotion ? false : { opacity: 0.15 }}
+                animate={
+                  prefersReducedMotion || footerLinksInView
+                    ? { opacity: 1 }
+                    : { opacity: 0.15 }
+                }
+                transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
                 className={cn(
                   "mb-4 text-[9px] tracking-[0.14em] text-white/60 uppercase @md:text-[10px]",
                   geistMono.className,
                 )}
               >
                 (SOCIAL MEDIA)
-              </p>
+              </motion.p>
               <ul className="space-y-2.5 text-[11px] text-white/85 @md:text-[12px]">
                 {["Instagram", "Facebook", "Twitter (X)", "Youtube"].map(
-                  (social) => (
-                    <li key={social}>
-                      <a
+                  (social, idx) => (
+                    <li key={social} className="overflow-hidden">
+                      <motion.a
                         href="#offgrid-footer"
-                        className="transition-colors hover:text-white"
+                        initial={
+                          prefersReducedMotion ? false : { y: 24, opacity: 0 }
+                        }
+                        animate={
+                          prefersReducedMotion || footerLinksInView
+                            ? { y: 0, opacity: 1 }
+                            : { y: 24, opacity: 0 }
+                        }
+                        transition={{
+                          duration: 0.55,
+                          delay: 0.08 + idx * 0.08,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
+                        className="inline-block transition-colors hover:text-white"
                       >
                         {social}
-                      </a>
+                      </motion.a>
                     </li>
                   ),
                 )}
@@ -2290,17 +2599,83 @@ function OffgridLandingPreview({
             </div>
           </div>
 
-          {/* Giant Bottom Wordmark */}
-          <div className="mt-8 overflow-hidden pt-2 select-none @md:mt-12">
-            <div className="flex w-full items-start justify-center text-center text-[clamp(3.8rem,22.5cqi,20.5rem)] leading-[0.76] font-extrabold tracking-[-0.045em] text-white uppercase">
-              <span>OFFGRID</span>
+          {/* Giant Bottom Wordmark with Sliding + Stroke Beam Animation */}
+          <div
+            ref={footerWordmarkRef}
+            aria-label="OFFGRID"
+            className="mt-8 overflow-hidden pt-2 select-none @md:mt-12"
+          >
+            <motion.div
+              initial={
+                prefersReducedMotion ? false : { y: "105%", opacity: 0.35 }
+              }
+              animate={
+                prefersReducedMotion || footerWordmarkInView
+                  ? { y: "0%", opacity: 1 }
+                  : { y: "105%", opacity: 0.35 }
+              }
+              transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
+              className="flex w-full items-start justify-center text-center text-[clamp(3.8rem,22.5cqi,20.5rem)] leading-[0.76] font-extrabold tracking-[-0.045em] text-white uppercase"
+            >
+              {["O", "F", "F", "G", "R", "I", "D"].map((char, idx) => (
+                <span key={`${char}-${idx}`} className="relative inline-block">
+                  <span className="invisible">{char}</span>
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 100 84"
+                    className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
+                  >
+                    <text
+                      x="50%"
+                      y="52%"
+                      dominantBaseline="central"
+                      textAnchor="middle"
+                      fill="#ffffff"
+                      fillOpacity="0.92"
+                      stroke="rgba(255,255,255,0.22)"
+                      strokeWidth="1.5"
+                      fontSize="94"
+                      fontWeight="800"
+                      className={inter.className}
+                    >
+                      {char}
+                    </text>
+                    {!prefersReducedMotion && (
+                      <motion.text
+                        x="50%"
+                        y="52%"
+                        dominantBaseline="central"
+                        textAnchor="middle"
+                        fill="none"
+                        stroke="#ffffff"
+                        strokeWidth="2.4"
+                        strokeLinecap="round"
+                        strokeDasharray="60 135"
+                        animate={{ strokeDashoffset: [0, -195] }}
+                        transition={{
+                          duration: 2.2,
+                          delay: idx * 0.14,
+                          repeat: Infinity,
+                          ease: "linear",
+                        }}
+                        fontSize="94"
+                        fontWeight="800"
+                        className={inter.className}
+                      >
+                        {char}
+                      </motion.text>
+                    )}
+                  </svg>
+                </span>
+              ))}
               <span className="mt-[0.04em] ml-[0.02em] text-[0.34em] leading-none font-bold">
                 ®
               </span>
-            </div>
+            </motion.div>
           </div>
         </div>
       </footer>
+      </div>
     </div>
   );
 }
