@@ -53,14 +53,28 @@ export function PreviewCard({
         <div className="absolute inset-0 origin-center transition-transform duration-500 ease-out group-hover/card:scale-[1.05] motion-reduce:transition-none">
           {preview && "image" in preview ? (
             // A plain img: the site is a static export and the file is already sized and compressed.
-            <img
-              src={preview.image}
-              alt={preview.alt}
-              loading="lazy"
-              decoding="async"
-              draggable={false}
-              className="absolute inset-0 size-full select-none object-contain p-[9px]"
-            />
+            <>
+              <img
+                src={preview.image}
+                alt={preview.alt}
+                loading="lazy"
+                decoding="async"
+                draggable={false}
+                style={preview.scale ? { scale: preview.scale } : undefined}
+                className={`absolute inset-0 size-full select-none object-contain p-[9px] ${preview.imageDark ? "dark:hidden" : ""}`}
+              />
+              {preview.imageDark && (
+                <img
+                  src={preview.imageDark}
+                  alt={preview.alt}
+                  loading="lazy"
+                  decoding="async"
+                  draggable={false}
+                  style={preview.scale ? { scale: preview.scale } : undefined}
+                  className="absolute inset-0 hidden size-full select-none object-contain p-[9px] dark:block"
+                />
+              )}
+            </>
           ) : preview ? (
             <CatalogPreview spec={preview} fallback={fallback} />
           ) : (

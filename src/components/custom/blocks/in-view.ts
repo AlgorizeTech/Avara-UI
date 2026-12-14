@@ -17,7 +17,9 @@ export function useInView(threshold = 0.25) {
       return;
     }
     const io = new IntersectionObserver(
-      ([entry]) => {
+      (entries) => {
+        // Batched entries are oldest first; the last says where the element is now.
+        const entry = entries[entries.length - 1];
         if (entry.isIntersecting) {
           setInView(true);
           io.disconnect();
