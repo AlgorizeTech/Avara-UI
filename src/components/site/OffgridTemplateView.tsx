@@ -2,7 +2,7 @@
 
 import React, { useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowDown, ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowDown, ArrowUpRight, ChevronLeft, ChevronRight, Menu, X } from "lucide-react";
 import {
   TemplatePage,
   type TemplatePreviewTab,
@@ -141,6 +141,60 @@ const OFFGRID_COLLECTIVE_CARDS: OffgridCollectiveCard[] = [
   },
 ];
 
+interface OffgridStoryItem {
+  id: string;
+  quote: string;
+  author: string;
+  cardTop: string;
+  cardBottom: string;
+  thumbImage: string;
+  thumbAlt: string;
+  featureImage: string;
+  featureAlt: string;
+}
+
+const OFFGRID_STORIES: OffgridStoryItem[] = [
+  {
+    id: "story-1",
+    quote: "“Offgrid is a brand that understands youth culture.”",
+    author: "— Aiden K., New York",
+    cardTop: "OFFGRID",
+    cardBottom: "OWNERS' CLUB",
+    thumbImage:
+      "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=800&q=85",
+    thumbAlt: "OFFGRID Owners Club heavyweight hoodie",
+    featureImage:
+      "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=1000&q=85",
+    featureAlt: "Aiden K. wearing OFFGRID heavyweight hoodie in New York",
+  },
+  {
+    id: "story-2",
+    quote: "“Every piece feels built for late nights and real movement.”",
+    author: "— Maya R., London",
+    cardTop: "LONDON",
+    cardBottom: "ARCHIVE 04",
+    thumbImage:
+      "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=85",
+    thumbAlt: "OFFGRID London Archive utility look",
+    featureImage:
+      "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1000&q=85",
+    featureAlt: "Maya R. editorial portrait in London",
+  },
+  {
+    id: "story-3",
+    quote: "“Clean silhouettes, heavy fabrics, zero noise.”",
+    author: "— Kenji T., Tokyo",
+    cardTop: "TOKYO",
+    cardBottom: "NIGHT SHIFT",
+    thumbImage:
+      "https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&w=800&q=85",
+    thumbAlt: "OFFGRID Tokyo capsule sweatshirt",
+    featureImage:
+      "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1000&q=85",
+    featureAlt: "Kenji T. streetwear editorial in Tokyo",
+  },
+];
+
 const OFFGRID_NAV_LINKS = [
   { label: "Black Friday", href: "#offgrid-hero" },
   { label: "Men", href: "#offgrid-hero" },
@@ -160,10 +214,12 @@ function OffgridLandingPreview({
   const [menuOpen, setMenuOpen] = useState(false);
   const [cartCount, setCartCount] = useState(0);
   const [activeCollectionIdx, setActiveCollectionIdx] = useState(2);
+  const [activeStoryIdx, setActiveStoryIdx] = useState(0);
   const [collectiveProgress, setCollectiveProgress] = useState(0.18);
   const collectiveTrackRef = useRef<HTMLDivElement>(null);
   const dragStateRef = useRef({ isDown: false, startX: 0, scrollLeft: 0 });
   const currentCollection = OFFGRID_COLLECTIONS[activeCollectionIdx];
+  const currentStory = OFFGRID_STORIES[activeStoryIdx];
 
   void onToggleTheme;
 
@@ -894,6 +950,195 @@ function OffgridLandingPreview({
           </div>
         </div>
       </section>
+
+      {/* Community Story / Testimonial Section */}
+      <section
+        id="offgrid-story"
+        className="px-3 py-10 @sm:px-4 @md:px-5 @md:py-14 @4xl:py-16"
+      >
+        <div className="mx-auto w-full max-w-[1440px]">
+          <div className="grid grid-cols-1 items-stretch gap-6 @md:grid-cols-12 @md:gap-8 @lg:gap-10">
+            {/* Left Column: Quote + Nav Arrows + Bottom Square Card & CTA */}
+            <div className="flex flex-col justify-between gap-8 @md:col-span-6">
+              <div>
+                <p
+                  className={cn(
+                    "border-b pb-3 text-[9px] tracking-[0.14em] uppercase opacity-75 @md:pb-4 @md:text-[10px]",
+                    isDark ? "border-white/12" : "border-black/10",
+                    geistMono.className,
+                  )}
+                >
+                  (TAKE PART IN THE STORY)
+                </p>
+
+                <AnimatePresence mode="wait">
+                  <motion.h2
+                    key={currentStory.id}
+                    initial={
+                      prefersReducedMotion
+                        ? { opacity: 1 }
+                        : { opacity: 0, y: 8 }
+                    }
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={
+                      prefersReducedMotion
+                        ? { opacity: 0 }
+                        : { opacity: 0, y: -6 }
+                    }
+                    transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                    className="mt-4 max-w-[540px] text-[1.6rem] leading-[1.04] font-medium tracking-[-0.04em] @sm:text-[1.95rem] @md:mt-5 @md:text-[2.15rem] @4xl:text-[2.95rem]"
+                  >
+                    {currentStory.quote}
+                  </motion.h2>
+                </AnimatePresence>
+
+                {/* Hairline + Prev / Next Circle Buttons */}
+                <div className="mt-3 flex items-center gap-4 @md:mt-4">
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "h-[1px] flex-1",
+                      isDark ? "bg-white/12" : "bg-black/10",
+                    )}
+                  />
+                  <div className="flex shrink-0 items-center gap-2">
+                    <button
+                    type="button"
+                    aria-label="Previous story"
+                    onClick={() =>
+                      setActiveStoryIdx(
+                        (prev) =>
+                          (prev - 1 + OFFGRID_STORIES.length) %
+                          OFFGRID_STORIES.length,
+                      )
+                    }
+                    className={cn(
+                      "inline-flex size-8 cursor-pointer items-center justify-center rounded-full border transition-colors @md:size-9",
+                      isDark
+                        ? "border-white/20 text-white/80 hover:border-white/50 hover:text-white"
+                        : "border-black/15 text-black/80 hover:border-black/45 hover:text-black",
+                    )}
+                  >
+                    <ChevronLeft className="size-3.5" strokeWidth={1.8} />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Next story"
+                    onClick={() =>
+                      setActiveStoryIdx(
+                        (prev) => (prev + 1) % OFFGRID_STORIES.length,
+                      )
+                    }
+                    className={cn(
+                      "inline-flex size-8 cursor-pointer items-center justify-center rounded-full border transition-colors @md:size-9",
+                      isDark
+                        ? "border-white/20 text-white/80 hover:border-white/50 hover:text-white"
+                        : "border-black/15 text-black/80 hover:border-black/45 hover:text-black",
+                    )}
+                  >
+                    <ChevronRight className="size-3.5" strokeWidth={1.8} />
+                  </button>
+                  </div>
+                </div>
+              </div>
+
+              {/* Bottom Split: Square Card | Copy + Pill CTA */}
+              <div className="grid grid-cols-12 items-end gap-3.5 @sm:gap-5">
+                <div className="col-span-6">
+                  <div className="group relative aspect-square w-full overflow-hidden rounded-[12px] bg-[#c8bdb2] @md:rounded-[16px]">
+                    <AnimatePresence mode="wait">
+                      <motion.img
+                        key={currentStory.id}
+                        src={currentStory.thumbImage}
+                        alt={currentStory.thumbAlt}
+                        initial={
+                          prefersReducedMotion
+                            ? { opacity: 1 }
+                            : { opacity: 0, scale: 1.03 }
+                        }
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.24 }}
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                      />
+                    </AnimatePresence>
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-black/30"
+                    />
+                    <div
+                      className={cn(
+                        "pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-0.5 px-3 text-center text-[8.5px] tracking-[0.2em] text-white/95 uppercase @sm:text-[9.5px] @md:text-[10.5px]",
+                        geistMono.className,
+                      )}
+                    >
+                      <span>{currentStory.cardTop}</span>
+                      <span className="opacity-85">
+                        {currentStory.cardBottom}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="col-span-6">
+                  <p className="text-[10px] leading-[1.3] font-semibold italic tracking-[-0.01em] @sm:text-[11px] @md:text-[11.5px]">
+                    Not just clothing — but style language.
+                  </p>
+                  <p className="mt-2 text-[9.5px] leading-[1.45] tracking-[-0.01em] opacity-75 @sm:mt-2.5 @sm:text-[10.5px] @sm:leading-[1.5] @md:text-[11px]">
+                    Concrete collection from oversized tees with bold
+                    statements, outerwear built for movement and expression,
+                    minimalist accessories.
+                  </p>
+                  <a
+                    href="#offgrid-collective"
+                    className={cn(
+                      "group mt-3.5 inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-[10px] font-medium tracking-[-0.01em] transition-colors @sm:mt-4 @sm:px-4 @sm:text-[10.5px] @md:px-5 @md:py-2.5",
+                      isDark
+                        ? "bg-white text-[#111111] hover:bg-white/90"
+                        : "bg-[#111111] text-white hover:bg-black/85",
+                    )}
+                  >
+                    <span>Be a Collective</span>
+                    <ArrowUpRight
+                      className="size-3 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      strokeWidth={1.9}
+                    />
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Column: Tall Feature Portrait */}
+            <div className="@md:col-span-6">
+              <div className="group relative aspect-[4/4.7] h-full w-full overflow-hidden rounded-[14px] bg-[#d8d8d6] @md:rounded-[18px]">
+                <AnimatePresence mode="wait">
+                  <motion.img
+                    key={currentStory.id}
+                    src={currentStory.featureImage}
+                    alt={currentStory.featureAlt}
+                    initial={
+                      prefersReducedMotion
+                        ? { opacity: 1 }
+                        : { opacity: 0, scale: 1.02 }
+                    }
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.28 }}
+                    className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                </AnimatePresence>
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"
+                />
+                <span className="absolute bottom-4 left-4 text-[12px] font-medium tracking-[-0.02em] text-white @md:bottom-5 @md:left-5 @md:text-[14px]">
+                  {currentStory.author}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
@@ -985,6 +1230,14 @@ export function OffgridTemplateView() {
             title: "Youth Collective",
             description:
               "Horizontal snap-scroll lookbook strip with dynamic progress bar and editorial intro.",
+          },
+          {
+            id: "home",
+            number: "06",
+            path: "/#offgrid-story",
+            title: "Community Story",
+            description:
+              "Interactive testimonial carousel with prev/next controls, square capsule card, and tall editorial portrait.",
           },
         ],
       }}
