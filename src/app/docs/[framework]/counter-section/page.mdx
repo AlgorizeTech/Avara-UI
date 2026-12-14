@@ -3,14 +3,13 @@ import { docsPageMetadata } from "@/lib/docs-metadata";
 export const metadata = docsPageMetadata("counter-section");
 
 import { ExampleShowcaseV2 as ExampleShowcase } from "@/components/site/ExampleShowcaseV2";
+import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 import { Installation } from "@/components/site/installation";
 import { extractCode } from "@/lib/code";
 
 # Shadcn Counter Section
 
-A collection of 4 animated high-impact Counter and Stats Sections designed for modern landing pages, SaaS platforms, agency portfolios, and enterprise portals. From high-tech telemetry HUDs to clean agency minimalism with monospace slash labels, architectural halftone strips, and interactive cursor spotlights. All variants are built with viewport-triggered count-up animations, zero shadows, clean flat borders, and full adaptive styling for both Light and Dark modes.
-
-<AgentVariants slug="counter-section" />
+An animated stats section in four designs, that counts up when scrolled into view.
 
 export const cyberHudStats = [
   {
@@ -401,36 +400,36 @@ export default function SpotlightGradientCounter() {
   ]}
 />
 
-## Features
 
-<div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6 not-prose">
-  <InfoCard title="4 Production Variants">
-    <p>Cyber HUD for fintech & developer tools, Minimal Slash for agencies, Halftone Cinema for architecture, and Spotlight Gradient for modern tech.</p>
-  </InfoCard>
-  <InfoCard title="100% Reusable with Custom Datasets">
-    <p>Every variant accepts a typed stats array prop with value, prefix, suffix, label, sublabel, and tag for complete customization.</p>
-  </InfoCard>
-  <InfoCard title="No Shadows, Pure Flat Design">
-    <p>Engineered with clean, crisp borders and zero box-shadows for a modern, sleek aesthetic that blends into any layout.</p>
-  </InfoCard>
-  <InfoCard title="100% Theme Adaptive">
-    <p>Every variant—including Halftone and Cyber HUD—renders completely light in Light Mode and deep dark in Dark Mode.</p>
-  </InfoCard>
-</div>
+## About Shadcn Counter Section
 
-## Best Practices & Guidelines
+**What it is.** A stats and counter section with four designs chosen by `variant`: `cyber-hud`, `minimal-slash`, `halftone-cinema` and `spotlight-gradient`. Pass `stats` as items with `value`, `prefix`, `suffix`, `label`, `sublabel`, `tag` and `decimals`. Each design renders in both light and dark mode.
 
-<div className="flex flex-col gap-4 my-6 not-prose">
-  <InfoCard title="Layout & Placement">
-    <p>Place counter sections below the hero fold or immediately after high-level feature highlights. The animated count-up runs automatically when the section intersects the viewport (using <code>useInView</code>), making it ideal for social proof and conversion trust anchors.</p>
-  </InfoCard>
-  <InfoCard title="Variant Selection">
-    <p>Choose <code>variant="cyber-hud"</code> for developer tools, Web3, security, and fintech telemetry; <code>variant="minimal-slash"</code> for modern agencies, SaaS, and portfolios; <code>variant="halftone-cinema"</code> for architecture and editorial brands; and <code>variant="spotlight-gradient"</code> for interactive consumer tech and modern AI applications.</p>
-  </InfoCard>
-  <InfoCard title="Custom Data & Precision">
-    <p>Always specify the <code>decimals</code> prop on stats when dealing with floating-point metrics (e.g., <code>decimals: 1</code> for <code>2.4</code> or <code>decimals: 3</code> for <code>99.999</code>). This prevents awkward integer rounding during the count-up animation.</p>
-  </InfoCard>
-</div>
+**How it is built.** Plain React and CSS with theme tokens, and no animation library. The count-up starts when the section is a quarter visible (an in-view check inside the block). The `cyber-hud` design scrambles characters, and `spotlight-gradient` follows the cursor.
+
+**When to use it.** Use it below the hero or after the feature highlights as social proof. Choose `cyber-hud` for developer tools and fintech, `minimal-slash` for agencies and SaaS, `halftone-cinema` for architecture and editorial brands, and `spotlight-gradient` for consumer tech and AI products.
+
+## For AI agents
+
+<AgentBrief name="counter-section">
+
+**When to use**
+
+- A row of headline numbers (customers, uptime, revenue) on a landing page
+- Social-proof stats that should count up as the visitor scrolls
+
+**When not to use**
+
+- A single number that updates live: use <DocLink to="animated-number">Animated Number</DocLink>
+- Charts or trends: use <DocLink to="chart">Chart</DocLink>
+
+**Agent notes**
+
+- Import `{ CounterSection }` from `@/components/custom/blocks/CounterSectionBlock`. It is one registry item; pick the design with `variant` and ask the user which one first.
+- `stats` takes `StatItem[]`. Set `decimals` for fractional values (`decimals: 1` for 2.4, `3` for 99.999), or the count-up rounds to whole numbers.
+- No animation library is needed.
+
+</AgentBrief>
 
 ## Props Reference
 
@@ -562,7 +561,27 @@ export default function SpotlightGradientCounter() {
   </table>
 </div>
 
+## Works with other components
 
-import { DocsJsonLd } from "@/components/seo/DocsJsonLd";
+- Place it under a <DocLink to="hero">Hero</DocLink> or a feature section as proof.
+- Follow with <DocLink to="reviews">Review Section</DocLink> or <DocLink to="cta-section">CTA Section</DocLink> to turn proof into action.
+- Use <DocLink to="animated-number">Animated Number</DocLink> when you need one standalone counting number.
+
+## Which counter design should I pick?
+
+Use `cyber-hud` for a terminal feel, `minimal-slash` for clean agency type with monospace labels, `halftone-cinema` for an architectural strip and `spotlight-gradient` for a cursor spotlight. All four are the one `counter-section` item.
+
+## When does the count-up run?
+
+When the section is about a quarter visible in the viewport. It is driven by an in-view check inside the block.
+
+## Why does my decimal number round?
+
+Set `decimals` on the stat. Without it, a value such as 2.4 counts up as a whole number.
+
+## Does it work in both light and dark mode?
+
+Yes. Every design reads your theme tokens and renders light in light mode and dark in dark mode.
 
 <DocsJsonLd slug="counter-section" />
+<FaqJsonLd slug="counter-section" />

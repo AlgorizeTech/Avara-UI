@@ -3,15 +3,12 @@ import { docsPageMetadata } from "@/lib/docs-metadata";
 export const metadata = docsPageMetadata("pricing");
 
 import { ExampleShowcaseV2 as ExampleShowcase } from "@/components/site/ExampleShowcaseV2";
+import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 import { extractCode } from "@/lib/code";
 
 # Shadcn Pricing Section
 
-A collection of highly-converting, responsive pricing sections. Whether you need traditional tiered subscription cards, a detailed comparison table, or an interactive quote builder, these components are designed to maximize conversions.
-
-`Pricing.tsx` exports nine independent layouts — `PricingCards`, `PricingScale`, `PricingDotPattern`, `PricingPlansPro`, `PricingBuilder`, `PricingTable`, `PricingSlider`, `PricingTypographic` and `PricingPlans` — that share one color engine. Pick the layout that matches your funnel, then use the theme control above the gallery to see the accent cascade through badges, gradients, glows and buttons.
-
-<AgentVariants slug="pricing" />
+Responsive pricing sections in nine layouts, from tier cards to a comparison table and a quote builder.
 
 export const pricingData = `const data: PricingData = {
   tabs: [
@@ -145,7 +142,6 @@ export default function Pricing() {
     </div>
   );
 }`;
-
 
 
 export const usageElegant = `import { PricingCards, type PricingData } from "@/components/custom/blocks/Pricing";
@@ -718,8 +714,6 @@ export default function WorkspacePlanSelector() {
   ]}
 />
 
-## Examples
-
 <ExampleShowcase minHeight={480}
   name="pricing"
   colorControl
@@ -944,6 +938,37 @@ export default function WorkspacePlanSelector() {
     },
   ]}
 />
+
+## About Shadcn Pricing Section
+
+**What it is.** `Pricing.tsx` exports nine independent layouts: `PricingCards`, `PricingScale`, `PricingDotPattern`, `PricingPlansPro`, `PricingBuilder`, `PricingTable`, `PricingSlider`, `PricingTypographic` and `PricingPlans`. `PricingCards` also has `elegant`, `minimal` and `bordered` looks through its `variant` prop. They share one accent colour engine, so the theme colour reaches badges, gradients, glows and buttons.
+
+**How it is built.** Plain React and CSS with theme tokens and `lucide-react` icons, and no animation library. It installs with the library's Button, Tilted Card and Toggle Group. Links render through `linkComponent`, which defaults to `<a>`, and the accent is set in `pricing-theme.ts`.
+
+**When to use it.** Use `PricingCards` for classic tiers, `PricingTable` when plans differ by many features, `PricingSlider` for usage-based pricing and `PricingBuilder` or `PricingPlans` when buyers assemble a quote from modules or services. Pick `PricingTypographic` for an editorial price menu.
+
+## For AI agents
+
+<AgentBrief name="pricing">
+
+**When to use**
+
+- A landing-page pricing section with two to four plans (`PricingCards`, `PricingScale`, `PricingDotPattern`, `PricingPlansPro`)
+- A feature-by-feature comparison (`PricingTable`) or usage-based pricing (`PricingSlider`)
+- A quote builder or a service checklist (`PricingBuilder`, `PricingPlans`)
+
+**When not to use**
+
+- A checkout or payment form: use <DocLink to="form">Form</DocLink>
+- A short list of benefits with no prices: use <DocLink to="platform-grid">Platform Grid</DocLink>
+
+**Agent notes**
+
+- Import the named layout you need from `@/components/custom/blocks/Pricing`, for example `{ PricingCards }`. It is one registry item; ask the user which look they want before choosing.
+- `PricingCards` takes `data` (`PricingData`, tabs that each hold `plans`) and a `variant`; the other layouts take their own `data` shape, listed in the props tables below.
+- Pass `linkComponent={Link}` in Next.js to keep client-side navigation.
+
+</AgentBrief>
 
 ## Props Reference: PricingCards
 
@@ -1392,6 +1417,27 @@ export default function WorkspacePlanSelector() {
   </table>
 </div>
 
-import { DocsJsonLd } from "@/components/seo/DocsJsonLd";
+## Works with other components
+
+- Follow it with an <DocLink to="accordion">Accordion</DocLink> FAQ that answers billing questions.
+- Put a <DocLink to="cta-section">CTA Section</DocLink> or <DocLink to="reviews">Review Section</DocLink> beneath it to close on trust.
+- Open the page with a <DocLink to="hero">Hero</DocLink> that links down to the plans.
+
+## Which pricing layout do I install?
+
+There is one `pricing` item that contains all nine layouts, so you install it once and import the layout you want. Use the examples above to compare them, then tell your agent which one to use.
+
+## How do I change the accent colour?
+
+The layouts share one colour engine, so the `color` prop (default `"primary"`) reaches badges, gradients, glows and buttons. Without it they use your theme's primary.
+
+## How do I link the plan buttons?
+
+Pass `linkComponent={Link}` with `Link` from `next/link` for client-side navigation; the default is a plain `<a>`. `PricingPlans` also takes `ctaText` and `ctaHref` for its booking button.
+
+## Can I use it without Next.js?
+
+Yes. The block imports nothing from `next/*`, so it works in Vite and any other React setup.
 
 <DocsJsonLd slug="pricing" />
+<FaqJsonLd slug="pricing" />

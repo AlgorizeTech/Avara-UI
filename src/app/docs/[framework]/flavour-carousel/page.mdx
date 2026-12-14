@@ -3,13 +3,12 @@ import { docsPageMetadata } from "@/lib/docs-metadata";
 export const metadata = docsPageMetadata("flavour-carousel");
 
 import { ExampleShowcaseV2 as ExampleShowcase } from "@/components/site/ExampleShowcaseV2";
+import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 import { extractCode } from "@/lib/code";
 
 # Shadcn Flavour Carousel
 
-A product hero for anything that comes in flavours — a matcha latte here, but ice cream, juice or a candle would do. The product stands in a mountain of powder while its flavours flank it on tilted tiles. Every few seconds, or when a tile is clicked, the ring turns: the chosen tile slides into the cup, and the cup cross-fades to the picture with that flavour inside.
-
-`FlavourCarousel` is built from library pieces: the cart button is <DocLink to="button">Button</DocLink>.
+A product hero where flavour tiles turn a ring around one cup.
 
 export const usageSection = `"use client";
 
@@ -100,26 +99,36 @@ export default function Flavours() {
   ]}
 />
 
-## Preparing the pictures
 
-The trick that makes the cup look untouched is that every `product` picture is the same photograph with different contents, cut with identical geometry. If your renders come as one sheet, cut every cell with the same crop box rather than trimming each to its own edges — a shift of even a few pixels reads as the cup jumping. The powder is a separate cutout with a transparent background and its peak at the horizontal centre, so it can stand in front of the cup over a plain backdrop; keep the backdrop free of powder or the two will fight. Transparent WebP keeps each picture under 150 KB.
+## About Shadcn Flavour Carousel
 
-## Features
+**What it is.** A product hero for anything that comes in flavours, such as a matcha latte, ice cream, juice or a candle. The product stands in a mound of powder while its flavours sit on tilted tiles around it. Every few seconds, or when a tile is clicked, the ring turns: the chosen tile slides into the cup and the cup cross-fades to the picture with that flavour inside.
 
-<div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6 not-prose">
-  <InfoCard title="The product never moves">
-    <p>The pictures are stacked and the newest fades in over the one before, so there is no dip, no flicker and no jump — only the contents change.</p>
-  </InfoCard>
-  <InfoCard title="Springs, and no crossings">
-    <p>Every tile animates to its resting place with a spring, so clicking during a turn redirects the motion instead of restarting it. A far tile is reached step by step at double pace, and a tile remembers which side of the cup it is on: it leaves on that side and comes back in from the other, never across the stage.</p>
-  </InfoCard>
-  <InfoCard title="One entrance, then it holds still when it should">
-    <p>The ring spins up from behind the powder once, as a single decelerating turn, and hands over to the springs where it stops. After that autoplay pauses while the pointer or focus is on the ring, while the tab is hidden and while the section is scrolled out of view.</p>
-  </InfoCard>
-  <InfoCard title="Keyboard and screen readers">
-    <p>Tiles are buttons with a pressed state, the arrow keys turn the ring, the tag is a live region and the cart button names the flavour it adds. Reduced motion turns every change into a cut.</p>
-  </InfoCard>
-</div>
+**How it is built.** Plain React, CSS and spring easing from the block's own `motion-curves`, with the library's Button for the cart action and no animation library. Autoplay pauses while the pointer or focus is on the ring, while the tab is hidden and while the section is out of view. Reduced motion turns every change into a cut.
+
+**When to use it.** Use it as the hero of a product landing page where one product has a handful of variants. Pass `flavours` and set `interval` to `0` to turn autoplay off.
+
+## For AI agents
+
+<AgentBrief name="flavour-carousel">
+
+**When to use**
+
+- A product hero for one item with several flavours or colourways
+- A launch page where the visitor picks a flavour and adds it to a cart
+
+**When not to use**
+
+- A generic slider of unrelated slides: use <DocLink to="carousel">Carousel</DocLink>
+- A full product page with sizes and a gallery: use <DocLink to="product-details">Product Details</DocLink>
+
+**Agent notes**
+
+- Import `{ FlavourCarousel }` from `@/components/custom/blocks/FlavourCarouselBlock`. `flavours` (`Flavour[]`) is required.
+- Every `product` picture must be the same photo with identical crop geometry, or the cup appears to jump. The powder is a separate transparent cutout.
+- Leave `onAdd` out to hide the cart button. `onChange` reports the active flavour.
+
+</AgentBrief>
 
 ## Props Reference
 
@@ -222,6 +231,31 @@ The trick that makes the cup look untouched is that every `product` picture is t
   </table>
 </div>
 
-import { DocsJsonLd } from "@/components/seo/DocsJsonLd";
+## Works with other components
+
+- Follow it with <DocLink to="product-details">Product Details</DocLink> for the full product page.
+- Use <DocLink to="cart">Cart</DocLink> behind the `onAdd` button.
+- For a plain image slider, use <DocLink to="carousel">Carousel</DocLink>.
+
+## Preparing the pictures
+
+The trick that makes the cup look untouched is that every `product` picture is the same photograph with different contents, cut with identical geometry. If your renders come as one sheet, cut every cell with the same crop box rather than trimming each to its own edges — a shift of even a few pixels reads as the cup jumping. The powder is a separate cutout with a transparent background and its peak at the horizontal centre, so it can stand in front of the cup over a plain backdrop; keep the backdrop free of powder or the two will fight. Transparent WebP keeps each picture under 150 KB.
+
+## How do I stop autoplay?
+
+Set `interval={0}`. Otherwise it also pauses while the pointer or focus is on the ring, while the tab is hidden and while the section is scrolled out of view.
+
+## Can I use it with the keyboard?
+
+Yes. The tiles are buttons with a pressed state, and the arrow keys turn the ring. The tag is a live region and the cart button names the flavour it adds.
+
+## How do I show the cart button?
+
+Pass `onAdd`. It receives the flavour and its index. Without it the button is hidden; `addLabel` changes its text.
+
+## Can I use it without Next.js?
+
+Yes. The block imports nothing from `next/*`, so it works in Vite and any other React setup.
 
 <DocsJsonLd slug="flavour-carousel" />
+<FaqJsonLd slug="flavour-carousel" />

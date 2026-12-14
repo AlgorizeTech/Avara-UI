@@ -3,16 +3,13 @@ import { docsPageMetadata } from "@/lib/docs-metadata";
 export const metadata = docsPageMetadata("reviews");
 
 import { ExampleShowcaseV2 as ExampleShowcase } from "@/components/site/ExampleShowcaseV2";
+import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 import { Installation } from "@/components/site/installation";
 import { extractCode } from "@/lib/code";
 
 # Shadcn Review Section
 
-A high-converting Review / Testimonial website section featuring a 3D WebGL rotating background globe marquee or an interactive 3D stacked portrait carousel with smooth rolling motion and arrow navigation.
-
-Designed to showcase client feedback, agency trust signals, and social proof with maximum visual impact and dynamic theme color integration.
-
-<AgentVariants slug="reviews" />
+A testimonials section in five layouts, from a marquee to a stacked carousel.
 
 export const usageStackedCarousel = `import { ReviewsBlock } from "@/components/custom/blocks/ReviewsBlock";
 
@@ -110,17 +107,36 @@ export default function TestimonialSwitcherDemo() {
   ]}
 />
 
-## Features
 
-Discover the key capabilities of the `ReviewsBlock` component:
+## About Shadcn Review Section
 
-- **Interactive Testimonial Switcher**: Spotlight card layout with click-to-swap thumbnails, dynamic quote updates, Play duration badge, and video modal lightbox.
-- **UpDown Vertical Marquee**: 4 infinite scrolling columns moving continuously (Column 1 Up, Column 2 Down, Column 3 Up, Column 4 Down) with hover-to-pause interaction.
-- **3D Stacked Portrait Carousel**: Interactive 3-card stacked portrait layout with spring-eased CSS transitions, rolling 3D card rotation, and circular arrow buttons.
-- **Interactive Brand Logo Carousel**: Split card layout with company logo tabs, quote transition animations, author portrait, indicator dots, and round navigation controls.
-- **Modern Review Cards**: Avatar image, name, role, 5-star rating, and clean typography in a modern card container.
-- **Dynamic Site Theme Accent**: Automatically binds to site CSS variables (`var(--primary)`) with live color preset support.
-- **Full Customizability**: Pass custom `variant`, `title`, `subtitle`, `reviews` data array, and `glowColor` accents.
+**What it is.** A review and testimonial section with five layouts chosen by `variant`: `interactive-testimonial-switcher`, `testimonial-loom`, `stacked-carousel`, `logo-carousel` and `up-down-vertical-marquee`. Pass `reviews` as `ReviewItem[]` with a name, role, avatar, rating and quote; set `title` and `subtitle` for the heading.
+
+**How it is built.** Plain React and CSS with theme tokens, `lucide-react` icons and the library's Star Rating, and no animation library. The carousels use CSS transitions and the optional `autoSlide` timer; the marquee moves four columns, two up and two down, and pauses on hover.
+
+**When to use it.** Use it for social proof near the end of a landing page. Pick the marquee for a lively wall of short quotes, `stacked-carousel` or `logo-carousel` for a few longer quotes, and `interactive-testimonial-switcher` when some reviews are videos.
+
+## For AI agents
+
+<AgentBrief name="reviews">
+
+**When to use**
+
+- Client testimonials and social proof on a landing page or agency site
+- A wall of short reviews (`up-down-vertical-marquee`) or a few featured quotes with portraits or logos
+
+**When not to use**
+
+- Collecting a rating from a visitor: use <DocLink to="star-rating">Star Rating</DocLink>
+- Video-only testimonials with their own player: use <DocLink to="video-player">Video Player</DocLink>
+
+**Agent notes**
+
+- Import `{ ReviewsBlock }` from `@/components/custom/blocks/ReviewsBlock`. It is one registry item; pick the layout with `variant` and ask the user which one first.
+- `reviews` takes `ReviewItem[]`. Without it the block shows built-in sample reviews, so replace them.
+- `autoSlide` and `autoSlideInterval` control the carousels; `marqueeSpeed` the marquee.
+
+</AgentBrief>
 
 ## Props Reference
 
@@ -181,6 +197,27 @@ Discover the key capabilities of the `ReviewsBlock` component:
   </table>
 </div>
 
-import { DocsJsonLd } from "@/components/seo/DocsJsonLd";
+## Works with other components
+
+- Place it above a <DocLink to="cta-section">CTA Section</DocLink> so proof leads into the ask.
+- Pair with <DocLink to="pricing">Pricing</DocLink> to reassure buyers before they choose a plan.
+- Use <DocLink to="star-rating">Star Rating</DocLink> where visitors should leave a rating themselves.
+
+## Which review layout should I pick?
+
+Use `up-down-vertical-marquee` for many short quotes, `stacked-carousel` for three portrait cards, `logo-carousel` for quotes tied to company logos, and `interactive-testimonial-switcher` or `testimonial-loom` for a featured quote with a thumbnail switcher. All are the one `reviews` item.
+
+## How do I use my own reviews?
+
+Pass `reviews` as an array of `ReviewItem`. Each has a name, role, avatar, rating and quote text.
+
+## Can the carousels move on their own?
+
+Yes. Set `autoSlide` and optionally `autoSlideInterval` in milliseconds. The arrow buttons always work.
+
+## Can I use it without Next.js?
+
+Yes. The block imports nothing from `next/*` and uses plain `<img>` elements, so it works in Vite and any other React setup.
 
 <DocsJsonLd slug="reviews" />
+<FaqJsonLd slug="reviews" />

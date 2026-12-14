@@ -3,14 +3,13 @@ import { docsPageMetadata } from "@/lib/docs-metadata";
 export const metadata = docsPageMetadata("cta-section");
 
 import { ExampleShowcaseV2 as ExampleShowcase } from "@/components/site/ExampleShowcaseV2";
+import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 import { Installation } from "@/components/site/installation";
 import { extractCode } from "@/lib/code";
 
 # Shadcn CTA Section
 
-A conversion-focused call-to-action block with four layouts, chosen with `variant`: **Brand Pillars**, **Concentric Portal**, **Mobile App Showcase** and **Offer Showcase**.
-
-<AgentVariants slug="cta-section" />
+A closing call-to-action section in four layouts, chosen with the `variant` prop.
 
 export const natureImages = [
   "https://res.cloudinary.com/dodndg7ai/image/upload/f_webp,q_auto,w_800,c_limit/v1790146209/photo-1470071459604-3b5ec3a7fe05-1790146212205.jpg",
@@ -156,8 +155,6 @@ export default function MobileAppExample() {
   ]}
 />
 
-## Examples
-
 <ExampleShowcase minHeight={480}
   name="cta-section"
   columns={1}
@@ -243,24 +240,36 @@ export default function MobileAppExample() {
   ]}
 />
 
-## Features
 
-Discover the key capabilities that make this component an excellent choice for modern interactive user interfaces.
+## About Shadcn CTA Section
 
-<div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6 not-prose">
-  <InfoCard title="Synchronized Scorecard">
-    <p>Selecting any feature or service card on the left automatically synchronizes with the right scorecard canvas, animating scores and progress meters.</p>
-  </InfoCard>
-  <InfoCard title="Signature 3D Popover">
-    <p>Features an eye-catching floating active badge with vibrant accent gradients, bold typography, and smooth transitions.</p>
-  </InfoCard>
-  <InfoCard title="Design Token Integration">
-    <p>Seamlessly respects <code>var(--radius)</code> corner rounding and brand accent tokens across Light and Dark themes.</p>
-  </InfoCard>
-  <InfoCard title="Fully Responsive">
-    <p>Adapts effortlessly from expansive two-column desktop layouts to stacked, touch-friendly mobile flows without horizontal overflow.</p>
-  </InfoCard>
-</div>
+**What it is.** A call-to-action section with four layouts: `brand-pillars` (a feature list beside a live scorecard), `concentric-portal` (a scroll-driven portal), `mobile-app` (an app showcase with a phone) and `offer-showcase` (a promotional offer). In `brand-pillars`, picking a pillar updates the scorecard, whose scores and meters animate.
+
+**How it is built.** Plain React and CSS with theme tokens and `lucide-react` icons, built with the library's Mobile Mockup, and no animation library. `color` sets the accent and falls back to your primary, and corner rounding follows `var(--radius)`. The layouts stack on small screens without horizontal overflow.
+
+**When to use it.** Use it as the last section before the footer, where you want one clear ask. Pick `offer-showcase` for a promotion, `mobile-app` for an app download and `brand-pillars` for a services pitch.
+
+## For AI agents
+
+<AgentBrief name="cta-section">
+
+**When to use**
+
+- The closing conversion block of a landing page
+- A promotional offer, an app download prompt or a services scorecard
+
+**When not to use**
+
+- An email sign-up: use <DocLink to="newsletter">Newsletter</DocLink>
+- A top-of-page headline: use <DocLink to="hero">Hero</DocLink>
+
+**Agent notes**
+
+- Import `{ CTASection }` from `@/components/custom/blocks/CtaSectionBlock`. It is one registry item; pick the layout with `variant` and ask the user which one first.
+- `color` sets the accent. `brand-pillars` reads `PillarItem[]`; the others take their own copy and image props, listed in the props tables.
+- No animation library is needed.
+
+</AgentBrief>
 
 ## Props Reference
 
@@ -369,6 +378,27 @@ Discover the key capabilities that make this component an excellent choice for m
   </table>
 </div>
 
-import { DocsJsonLd } from "@/components/seo/DocsJsonLd";
+## Works with other components
+
+- Place it above <DocLink to="footer">Footer</DocLink> as the last ask.
+- Put <DocLink to="reviews">Review Section</DocLink> or <DocLink to="counter-section">Counter Section</DocLink> above it so proof leads into the ask.
+- Use <DocLink to="newsletter">Newsletter</DocLink> instead when the ask is an email address.
+
+## Which CTA layout should I pick?
+
+Use `offer-showcase` for a promotion, `mobile-app` for an app download, `concentric-portal` for a bold scroll-led close and `brand-pillars` for a feature scorecard. All four are the one `cta-section` item.
+
+## How do I change the accent colour?
+
+Pass `color`. Without it the section uses your theme's primary through `var(--primary)`.
+
+## Does it stack on phones?
+
+Yes. The two-column layouts become a single column, and the section avoids horizontal overflow.
+
+## Can I use it without Next.js?
+
+Yes. The block imports nothing from `next/*`, so it works in Vite and any other React setup.
 
 <DocsJsonLd slug="cta-section" />
+<FaqJsonLd slug="cta-section" />

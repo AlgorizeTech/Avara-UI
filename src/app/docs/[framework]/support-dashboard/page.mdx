@@ -3,20 +3,12 @@ import { docsPageMetadata } from "@/lib/docs-metadata";
 export const metadata = docsPageMetadata("support-dashboard");
 
 import { ExampleShowcaseV2 as ExampleShowcase } from "@/components/site/ExampleShowcaseV2";
+import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 import { extractCode } from "@/lib/code";
 
 # Shadcn Support Dashboard
 
-A complete, production-ready Helpdesk and Support Dashboard interface.
-
-It now features a **dual-layout system**:
-
-1. **Chat View:** A highly detailed 3-pane layout for resolving individual customer tickets. Features a sortable inbox, a responsive chat thread, and a collapsible metadata pane.
-2. **Table View:** A macro-level Ticket System layout. Automatically calculates top-level metrics (Total, Open, High Priority) based on the exact same data object, and displays an elegant, sortable list view.
-
-Both layouts read the **same** `data` object — swapping `layout` re-presents the identical tickets, so you can route `/inbox` to the table and `/inbox/[id]` to the chat view without duplicating state. Every preview is live: open a ticket, reply to it, or create a new one.
-
-<AgentVariants slug="support-dashboard" />
+A helpdesk dashboard with a chat view and a table view over the same tickets.
 
 export const supportData = `const data: SupportData = {
   header: {
@@ -257,8 +249,6 @@ export default function LiquidGlassDashboard() {
   ]}
 />
 
-## Examples
-
 <ExampleShowcase minHeight={500}
   name="support"
   colorControl
@@ -316,6 +306,36 @@ export default function LiquidGlassDashboard() {
     },
   ]}
 />
+
+## About Shadcn Support Dashboard
+
+**What it is.** A complete helpdesk interface. The `chat` layout is a three-pane workspace with a sortable inbox, a chat thread and a collapsible details pane. The `table` layout is a ticket list with totals for all, open and high-priority tickets. Both read the same `data` object, so swapping `layout` re-presents the same tickets and you can route `/inbox` to the table and `/inbox/[id]` to the chat. Every preview is live: open a ticket, reply or create a new one.
+
+**How it is built.** Plain React and CSS with theme tokens and `lucide-react` icons, plus the library's Select and Liquid Glass surface. `variant` chooses `default`, `minimal`, `glass` or `liquid-glass`, and `color` sets the accent. It has no animation library.
+
+**When to use it.** Use it as the support inbox of a SaaS product or as a demo of a helpdesk. Use `table` for an overview page and `chat` for resolving one ticket.
+
+## For AI agents
+
+<AgentBrief name="support-dashboard">
+
+**When to use**
+
+- An in-app support inbox where agents read and reply to tickets
+- A ticket overview table with totals for open and high-priority tickets
+
+**When not to use**
+
+- A customer-facing chat widget: use <DocLink to="ai-chat">AI Chat</DocLink>
+- An analytics overview: use <DocLink to="dashboard">Dashboard</DocLink>
+
+**Agent notes**
+
+- Import the default export `SupportDashboard` from `@/components/custom/blocks/Support-dashboard`. It is one registry item; ask the user which look they want first.
+- Pass `data` (`SupportData`) once and switch `layout` between `"chat"` and `"table"`; both read the same tickets.
+- `variant` takes `"default" | "minimal" | "glass" | "liquid-glass"` and `color` takes `"primary" | "indigo" | "rose" | "emerald" | "zinc"`. `bgImage` gives the glass looks a photo.
+
+</AgentBrief>
 
 ## Props Reference
 
@@ -411,6 +431,27 @@ export default function LiquidGlassDashboard() {
   </table>
 </div>
 
-import { DocsJsonLd } from "@/components/seo/DocsJsonLd";
+## Works with other components
+
+- Pair with <DocLink to="dashboard">Dashboard</DocLink> so overview metrics and the inbox share one app shell.
+- Use <DocLink to="ai-chat">AI Chat</DocLink> for the customer-facing side of the conversation.
+- Wrap it in <DocLink to="sidebar">Sidebar Section</DocLink> for app navigation.
+
+## When should I use the chat layout and when the table?
+
+Use `chat` to resolve one ticket with the inbox, thread and details side by side, and `table` for an overview with totals. Both take the same `data`, so you can use each on its own route.
+
+## How do I load my own tickets?
+
+Pass `data` as a `SupportData` object with tickets, their contacts, messages and SLA. The totals in the table layout are calculated from it.
+
+## What are the four variants?
+
+`default`, `minimal`, `glass` and `liquid-glass`. The glass looks sit well over a photo passed as `bgImage`.
+
+## Can I use it without Next.js?
+
+Yes. The block imports nothing from `next/*`, so it works in Vite and any other React setup.
 
 <DocsJsonLd slug="support-dashboard" />
+<FaqJsonLd slug="support-dashboard" />
