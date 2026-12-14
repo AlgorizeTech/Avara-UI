@@ -199,12 +199,14 @@ export default function CategorizedSidebarDemo() {
 export const usageCurved = `"use client";
 
 import {
-  CurvedWaveSidebar,
   MobileSidebarTrigger,
   SidebarProvider,
   SidebarTrigger,
-  type WaveSidebarItem,
 } from "@/components/custom/blocks/SidebarBlock";
+import {
+  CurvedWaveSidebar,
+  type WaveSidebarItem,
+} from "@/components/custom/blocks/SidebarCurvedWaveBlock";
 import { cn } from "@/lib/utils";
 import { Bell, LayoutGrid, Calendar, Clock, FileText, HelpCircle, MessageSquare, Plus, Search, User } from "lucide-react";
 import { useState } from "react";
@@ -650,7 +652,7 @@ export default function RailLayout() {
   colorControl
   colorProp="themeColor"
   columns={1}
-  installation={<Installation name="sidebar" usage="below" />}
+  installation={<Installation name="sidebar-curved-wave" usage="below" />}
   examples={[
     {
       title: "Curved",
@@ -671,6 +673,16 @@ export default function RailLayout() {
       },
       usage: usageCurved,
     },
+  ]}
+/>
+
+<ExampleShowcase minHeight={450}
+  name="sidebar"
+  colorControl
+  colorProp="themeColor"
+  columns={1}
+  installation={<Installation name="sidebar" usage="below" />}
+  examples={[
     {
       title: "Sidebar",
       subheading: "Wrap the shell in `SidebarProvider`, then compose header, groups and footer.",
@@ -736,7 +748,7 @@ export default function RailLayout() {
 **Agent notes**
 
 - Import the parts from `@/components/custom/blocks/SidebarBlock`. Wrap everything in `SidebarProvider`; the trigger and the mobile trigger read it.
-- `CategorizedSidebar` takes route groups (`SidebarRouteGroup[]`) and workspaces. `CurvedWaveSidebar` takes `WaveSidebarItem[]`.
+- `CategorizedSidebar` takes route groups (`SidebarRouteGroup[]`) and workspaces. `CurvedWaveSidebar` takes `WaveSidebarItem[]`; it is its own item (`sidebar-curved-wave`, import from `@/components/custom/blocks/SidebarCurvedWaveBlock`) and needs no other sidebar part.
 - `Sidebar` takes `variant="attached" | "floating"`. Groups take `collapsible` and `defaultOpen`.
 
 </AgentBrief>

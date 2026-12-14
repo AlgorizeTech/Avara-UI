@@ -674,7 +674,11 @@ const rawNavigation: NavigationItem[] = [
       },
       { label: "Orbital Timeline", slug: "radial-orbital-timeline", badge: "New", addedOn: "2026-12-08" },
       { label: "Review Section", slug: "reviews" },
-      { label: "Sidebar Section", slug: "sidebar" },
+      {
+        label: "Sidebar Section",
+        slug: "sidebar",
+        keywords: ["sidebar", "curved", "wave", "rail", "icon rail", "categorized", "workspace switcher"],
+      },
       { label: "Support Dashboard", slug: "support-dashboard" },
       {
         label: "Newsletter",
