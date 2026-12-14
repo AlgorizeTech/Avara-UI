@@ -3,6 +3,7 @@ import { docsPageMetadata } from "@/lib/docs-metadata";
 export const metadata = docsPageMetadata("dashboard");
 
 import { ExampleShowcaseV2 as ExampleShowcase } from "@/components/site/ExampleShowcaseV2";
+import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 import { Installation } from "@/components/site/installation";
 import { extractCode } from "@/lib/code";
 
@@ -18,11 +19,7 @@ export const usageLiquidGlass = extractCode("src/preview/demos/dashboard-demo.ts
 
 # Shadcn Dashboard
 
-An admin dashboard home on its own canvas: a greeting with all-time totals, a period switch, an overview chart with a tab per metric, the activity feed, traffic sources, visitors by country and the top authors. Every number arrives through props, so you point it at your API and the layout, the empty states and the narrow-screen stacking take care of themselves.
-
-Three looks read the same props: **classic**, solid panels on a light canvas; **glass**, milky panes over soft colour blobs; and **liquid-glass**, fluid refractive glass powered by `LiquidGlassWrapper`, `LiquidGlassBackground`, and `LiquidGlassSvgFilter`.
-
-<AgentVariants slug="dashboard" />
+An admin dashboard home in three looks, driven entirely by props.
 
 <ExampleShowcase headingLevel={2}
   name="dashboard"
@@ -85,43 +82,36 @@ Three looks read the same props: **classic**, solid panels on a light canvas; **
   ]}
 />
 
-## Features
 
-<div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6 not-prose">
-  <InfoCard title="Built from the library">
-    <p>The period, chart-style and activity switches are the segmented <DocLink to="toggle-group">Toggle Group</DocLink>, the trend line is the <DocLink to="chart">Chart</DocLink>, and the rate explainer is a <DocLink to="popover">Popover</DocLink> — installing the section pulls those in.</p>
-  </InfoCard>
-  <InfoCard title="Every value is text too">
-    <p>The gauge and barcode are backed by legend rows with the number and share, the chart has a screen-reader table, and the arrow keys read each column.</p>
-  </InfoCard>
-  <InfoCard title="Follows your theme">
-    <p>The canvas glow, the current column, the tab indicator and the bars are mixed from <code>--primary</code>, so a theme preset repaints the whole section in light and dark.</p>
-  </InfoCard>
-  <InfoCard title="Glass without the lag">
-    <p>The glass variant gets its depth from a sheen, a light rim and colour blobs on the canvas, not from <code>backdrop-filter</code>, so it scrolls as smoothly as the classic look. With reduced transparency turned on, the panes go solid.</p>
-  </InfoCard>
-  <InfoCard title="Sizes to its container">
-    <p>The glass layout uses container queries, so it stacks, pairs up and spreads out by the width it is given — a sidebar layout and a full-width page both get the right grid.</p>
-  </InfoCard>
-  <InfoCard title="No hydration surprises">
-    <p>The greeting, the date and the "4m ago" times read the visitor's clock after mount, so a server-rendered page and the browser agree. Pass <code>now</code> to pin them.</p>
-  </InfoCard>
-</div>
+## About Shadcn Dashboard
 
-## Best Practices & Guidelines
+**What it is.** An admin home on its own canvas: a greeting with all-time totals, a period switch, an overview chart with a tab per metric, an activity feed, traffic sources, visitors by country and top authors. Every number arrives through props, so you point it at your API. Three looks read the same props: `classic`, `glass` and `liquid-glass`.
 
-<div className="flex flex-col gap-4 my-6 not-prose">
-  <InfoCard title="Send the change with the series">
-    <p>The badges show <code>change[period]</code> as given — compute it on your side the way your business reads it (raw totals, or the current period's pace against the last). Leave it out for a period and the tab shows no badge.</p>
-  </InfoCard>
-  <InfoCard title="Keep the series the same length">
-    <p>The built-in Export writes one CSV row per point with a column per metric, so give every metric the same buckets for a period. Pass <code>onExport</code> to produce your own report instead.</p>
-  </InfoCard>
-  <div className="rounded-xl border border-primary/15 bg-primary/5 p-4">
-    <h3 data-toc-skip className="font-sans text-[14px] font-semibold text-primary mb-1">It sizes to its container</h3>
-    <p className="text-[13px] leading-relaxed text-foreground/50">Panels stack on phones, pair up on tablets and settle into the 8 + 4 / 4 + 4 + 4 grid from 1280px. Inside an app shell with a sidebar, give the section the content column and override its radius with <code>className</code> if it should sit flush.</p>
-  </div>
-</div>
+**How it is built.** Plain React and CSS with theme tokens, built from the library's Toggle Group, Chart, Popover and Liquid Glass pieces, which install with it. The accent is mixed from `--primary`, so a theme preset repaints the section. The glass look uses a sheen and colour blobs rather than `backdrop-filter`, and its panes go solid under reduced transparency. The greeting and relative times read the visitor's clock after mount; pass `now` to pin them.
+
+**When to use it.** Use it as the landing view of an admin app or SaaS back office. Give it the content column of your app shell. Its grid stacks on phones, pairs up on tablets and settles into the full layout from 1280px.
+
+## For AI agents
+
+<AgentBrief name="dashboard">
+
+**When to use**
+
+- The home screen of an admin or analytics app, with metrics, a chart and an activity feed
+- A demo of a product's back office
+
+**When not to use**
+
+- A support inbox: use <DocLink to="support-dashboard">Support Dashboard</DocLink>
+- A single chart or table: use <DocLink to="chart">Chart</DocLink> or <DocLink to="data-table">Data Table</DocLink>
+
+**Agent notes**
+
+- Import `{ Dashboard }` from `@/components/custom/blocks/DashboardBlock`. It is one registry item; pick the look with `variant` (`"classic" | "glass" | "liquid-glass"`) and ask the user which one first.
+- Pass the data as props. Give every metric the same buckets for a period: the built-in Export writes one CSV row per point. Pass `onExport` to produce your own report.
+- `change[period]` badges show exactly what you give them; compute them on your side, or leave a period out for no badge.
+
+</AgentBrief>
 
 ## Props Reference
 
@@ -288,6 +278,27 @@ Three looks read the same props: **classic**, solid panels on a light canvas; **
   </table>
 </div>
 
-import { DocsJsonLd } from "@/components/seo/DocsJsonLd";
+## Works with other components
+
+- Wrap it in <DocLink to="sidebar">Sidebar Section</DocLink> for app navigation around the content column.
+- Use <DocLink to="support-dashboard">Support Dashboard</DocLink> for the helpdesk side of the same app.
+- The trend line is the <DocLink to="chart">Chart</DocLink> and the period switches are <DocLink to="toggle-group">Toggle Group</DocLink>.
+
+## Which dashboard look should I use?
+
+Use `classic` for solid panels on a light canvas, `glass` for milky panes over soft colour blobs, and `liquid-glass` for refractive glass. All three take the same props.
+
+## How do I feed it my own numbers?
+
+Pass your metrics, activity, sources, countries and authors as props. The layout, empty states and narrow-screen stacking take care of themselves.
+
+## How does the CSV export work?
+
+It writes one row per point with a column per metric, so give every metric the same buckets for a period. Pass `onExport` to produce your own file instead.
+
+## Why do the greeting and times appear after load?
+
+They read the visitor's clock after mount so the server render and the browser agree. Pass `now` to pin a time for tests or screenshots.
 
 <DocsJsonLd slug="dashboard" />
+<FaqJsonLd slug="dashboard" />

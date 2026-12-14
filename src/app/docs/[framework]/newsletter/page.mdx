@@ -3,15 +3,12 @@ import { docsPageMetadata } from "@/lib/docs-metadata";
 export const metadata = docsPageMetadata("newsletter");
 
 import { ExampleShowcaseV2 as ExampleShowcase } from "@/components/site/ExampleShowcaseV2";
+import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 import { extractMotionCode } from "@/lib/code";
 
 # Shadcn Newsletter
 
-A sign-up section in three layouts. **Portraits** puts four readers' faces around a centred form on a soft panel and lets them drift with the pointer. **Spotlight** is the same form with a glow under the cursor and a ticker of who just joined. **Issues** places the form beside a fanned stack of recent issues, the top one on a tilting card. Every layout follows your site's colour scheme, and the form turns into a thank-you when your promise resolves.
-
-`Newsletter` is built from library pieces: the field is <DocLink to="input">Input</DocLink>, the action is <DocLink to="button">Button</DocLink>, the ticker is <DocLink to="marquee">Marquee</DocLink> and the top issue sits on a <DocLink to="tilted-card">Tilted Card</DocLink>. Every piece of copy is a named part — `Heading`, `Intro`, `Form`, `Proof`, `Ticker`, `Issues` — so the words are yours.
-
-<AgentVariants slug="newsletter" />
+A newsletter sign-up section in three layouts, built from the library's own pieces.
 
 export const toMotion = (code) => code.replace("/blocks/NewsletterBlock", "/blocks/motion/NewsletterBlock");
 
@@ -167,8 +164,6 @@ export default function Signup() {
   ]}
 />
 
-## Examples
-
 <ExampleShowcase
   name="newsletter"
   columns={1}
@@ -219,22 +214,37 @@ export default function Signup() {
   ]}
 />
 
-## Features
 
-<div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6 not-prose">
-  <InfoCard title="Built from the library">
-    <p>Input for the field, Button for the action, Marquee for the ticker, Tilted Card for the top issue. Install this one item and all four come with it.</p>
-  </InfoCard>
-  <InfoCard title="A form that says what happened">
-    <p>The button stays busy while your promise runs, then the pill becomes a thank-you with a check that draws itself. A rejection returns to the form for your own message.</p>
-  </InfoCard>
-  <InfoCard title="One reveal, then the pointer">
-    <p>Heading, intro, form and proof rise in once. After that the faces drift, the glow follows and the stack spreads only when you move. Reduced motion renders the finished state.</p>
-  </InfoCard>
-  <InfoCard title="Accessible by default">
-    <p>A real email field with a label, a submit button with a busy state, a status region for the thank-you, and faces that are decorative unless you give them alt text.</p>
-  </InfoCard>
-</div>
+## About Shadcn Newsletter
+
+**What it is.** A sign-up section with three layouts chosen by `variant`. `portraits` puts four readers' faces around a centred form, `spotlight` adds a glow under the cursor and a ticker of who just joined, and `issues` places the form beside a fanned stack of recent issues. The form turns into a thank-you when your `onSubscribe` promise resolves.
+
+**How it is built.** It is composed from <DocLink to="input">Input</DocLink>, <DocLink to="button">Button</DocLink>, <DocLink to="marquee">Marquee</DocLink> and <DocLink to="tilted-card">Tilted Card</DocLink>, so installing it pulls those in. The reveal and pointer motion use GSAP, and a Motion twin (`newsletter-motion`) installs to the same path. Colours come from theme tokens, and `prefers-reduced-motion` renders the finished state.
+
+**When to use it.** Use it where a page should collect emails: above a footer, at the end of a blog or on a launch page. Every piece of copy is a named part (`Heading`, `Intro`, `Form`, `Proof`, `Ticker`, `Issues`), so the words are yours.
+
+## For AI agents
+
+<AgentBrief name="newsletter">
+
+**When to use**
+
+- A newsletter or mailing-list sign-up band on a marketing page
+- A sign-up with social proof: faces, a ticker of joiners or a stack of past issues
+
+**When not to use**
+
+- A pre-launch list with a countdown and place in line: use <DocLink to="waitlist">Waitlist</DocLink>
+- A general login or registration form: use <DocLink to="auth-forms">Auth Forms</DocLink>
+
+**Agent notes**
+
+- Import `{ Newsletter }` from `@/components/custom/blocks/NewsletterBlock`. It is one registry item; pick the layout with `variant` and ask the user which one first.
+- `onSubscribe(email)` may return a promise. Resolve it for the thank-you, reject it to return to the form with your message.
+- Uses GSAP. For the Motion library install `newsletter-motion` instead; never both.
+- `portraits`, `ticker` and `issues` take your own images and entries; the defaults are placeholders.
+
+</AgentBrief>
 
 ## Props Reference
 
@@ -363,6 +373,27 @@ export default function Signup() {
 
 `Heading` and `Intro` take children and any heading / paragraph props.
 
-import { DocsJsonLd } from "@/components/seo/DocsJsonLd";
+## Works with other components
+
+- Place it above <DocLink to="footer">Footer</DocLink> to end a page on a sign-up.
+- Use <DocLink to="waitlist">Waitlist</DocLink> instead when the product has not launched and you want a countdown.
+- Its field and action are <DocLink to="input">Input</DocLink> and <DocLink to="button">Button</DocLink>, so they follow the same theme.
+
+## Which newsletter layout should I pick?
+
+Use `portraits` for a calm, face-led sign-up, `spotlight` when you want a live-feeling ticker of joiners, and `issues` when you have past issues to show. All three are the one `newsletter` item.
+
+## How do I handle the submit?
+
+Pass `onSubscribe`, a function that receives the email and may return a promise. While it runs the button shows a busy state; when it resolves the form becomes a thank-you.
+
+## Is there a Motion version instead of GSAP?
+
+Yes. Install `newsletter-motion`, which writes to the same path and uses the Motion library. The docs examples show both in tabs.
+
+## Does it respect reduced motion?
+
+Yes. With `prefers-reduced-motion` set it renders the finished state, with no reveal, drift or stack spread.
 
 <DocsJsonLd slug="newsletter" />
+<FaqJsonLd slug="newsletter" />

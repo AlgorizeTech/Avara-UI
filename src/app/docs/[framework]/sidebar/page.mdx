@@ -3,15 +3,12 @@ import { docsPageMetadata } from "@/lib/docs-metadata";
 export const metadata = docsPageMetadata("sidebar");
 
 import { ExampleShowcaseV2 as ExampleShowcase } from "@/components/site/ExampleShowcaseV2";
+import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 import { extractCode } from "@/lib/code";
 
 # Shadcn Sidebar
 
-A powerful, composable sidebar component that automatically manages mobile flyout states and desktop collapse logic.
-
-Building a good sidebar is one of the hardest parts of dashboard development. It requires managing state across completely different structural elements, handling viewport resizing, and animating complex CSS properties smoothly. This `SidebarBlock` utilizes React Context to handle all of this internally.
-
-Click the collapse trigger in each preview's header to watch the labels hide and the icons centre — hover a collapsed icon and its label appears in a <DocLink to="tooltip">Tooltip</DocLink>. Switch a preview to the phone size and the sidebar becomes a dismissible flyout instead.
+A composable app sidebar with a collapsing rail on desktop and a flyout on mobile.
 
 export const usageCategorized = `"use client";
 
@@ -648,8 +645,6 @@ export default function RailLayout() {
   ]}
 />
 
-## Examples
-
 <ExampleShowcase minHeight={450}
   name="sidebar"
   colorControl
@@ -715,6 +710,36 @@ export default function RailLayout() {
     },
   ]}
 />
+
+## About Shadcn Sidebar Section
+
+**What it is.** A sidebar built from parts: `SidebarProvider`, `Sidebar`, `SidebarHeader`, `SidebarContent`, `SidebarGroup`, `SidebarItem` and `SidebarFooter`, plus ready layouts `CategorizedSidebar` and `CurvedWaveSidebar`. It collapses to an icon rail on desktop, and a collapsed icon shows its label in a <DocLink to="tooltip">Tooltip</DocLink>. On a phone it becomes a dismissible flyout.
+
+**How it is built.** Plain React and CSS with theme tokens, with the library's Tooltip, and no animation library. A React context inside `SidebarProvider` holds the open state, so the trigger, the groups and the mobile flyout stay in sync with no wiring. `variant` takes `attached` or `floating`.
+
+**When to use it.** Use it for the navigation of a dashboard or admin app. Use `CategorizedSidebar` for a workspace with grouped routes, and `CurvedWaveSidebar` for a compact icon rail with a curved indicator.
+
+## For AI agents
+
+<AgentBrief name="sidebar">
+
+**When to use**
+
+- The primary navigation of a dashboard, admin panel or SaaS app
+- A collapsible rail that turns into a flyout on mobile
+
+**When not to use**
+
+- A top navigation bar for a marketing site: use <DocLink to="navbar">Navbar</DocLink>
+- An on-page outline of headings: use <DocLink to="table-of-contents">Table of Contents</DocLink>
+
+**Agent notes**
+
+- Import the parts from `@/components/custom/blocks/SidebarBlock`. Wrap everything in `SidebarProvider`; the trigger and the mobile trigger read it.
+- `CategorizedSidebar` takes route groups (`SidebarRouteGroup[]`) and workspaces. `CurvedWaveSidebar` takes `WaveSidebarItem[]`.
+- `Sidebar` takes `variant="attached" | "floating"`. Groups take `collapsible` and `defaultOpen`.
+
+</AgentBrief>
 
 ## Props Reference
 
@@ -950,6 +975,27 @@ export default function RailLayout() {
   </table>
 </div>
 
-import { DocsJsonLd } from "@/components/seo/DocsJsonLd";
+## Works with other components
+
+- Use it around <DocLink to="dashboard">Dashboard</DocLink> or <DocLink to="support-dashboard">Support Dashboard</DocLink> as the app shell.
+- Add <DocLink to="tooltip">Tooltip</DocLink> labels to a collapsed rail; the sidebar installs it for you.
+- For top-of-page navigation on a marketing site use <DocLink to="navbar">Navbar</DocLink>.
+
+## How do I collapse the sidebar?
+
+Place a `SidebarTrigger` in the header. Labels hide and the icons centre, and hovering a collapsed icon shows its label in a tooltip.
+
+## What happens on a phone?
+
+Below the mobile breakpoint the sidebar becomes a dismissible flyout, opened with `MobileSidebarTrigger` and closed with the close button in the header.
+
+## Do I have to wire state between the parts?
+
+No. `SidebarProvider` holds the state in a React context, so the trigger, groups and mobile flyout stay in sync.
+
+## Can I use it without Next.js?
+
+Yes. The block imports nothing from `next/*`, so it works in Vite and any other React setup.
 
 <DocsJsonLd slug="sidebar" />
+<FaqJsonLd slug="sidebar" />

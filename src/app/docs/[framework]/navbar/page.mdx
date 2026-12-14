@@ -3,15 +3,12 @@ import { docsPageMetadata } from "@/lib/docs-metadata";
 export const metadata = docsPageMetadata("navbar");
 
 import { ExampleShowcaseV2 as ExampleShowcase } from "@/components/site/ExampleShowcaseV2";
+import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 import { extractCode } from "@/lib/code";
 
 # Shadcn Navbar
 
-A highly responsive, production-ready Navigation Bar. It manages pure CSS dropdowns for complex desktop menus, and uses CSS transitions to smoothly animate a beautiful slide-out drawer on mobile devices.
-
-Switch any preview to a mobile width with the device buttons to see the hamburger drawer.
-
-<AgentVariants slug="navbar" />
+A responsive navigation bar in seven designs, with a slide-out menu on mobile.
 
 export const usageDefault = `import { NavbarBlock } from "@/components/custom/blocks/NavbarBlock";
 
@@ -130,8 +127,6 @@ export default function EcommerceHeader() {
   ]}
 />
 
-## Examples
-
 <ExampleShowcase
   name="navbar"
   colorControl
@@ -233,6 +228,36 @@ export default function EcommerceHeader() {
   ]}
 />
 
+## About Shadcn Navbar
+
+**What it is.** A navigation bar with seven designs chosen by `variant`: `default`, `floating`, `centered`, `minimal`, `glass`, `spotlight` and an `ecommerce-mega-nav` with a categories bar, search, cart and a full-width mega menu. Every design collapses to a hamburger drawer on small screens.
+
+**How it is built.** Plain React and CSS transitions with theme tokens, `lucide-react` icons and the library's Button, and no animation library. The mobile drawer fades in and slides from the right, and the shipped CSS removes that motion under `prefers-reduced-motion`. Links render through `linkComponent`, which defaults to `<a>`.
+
+**When to use it.** Use it as the top bar of a marketing site or an online store. Reach for `ecommerce-mega-nav` when you have categories, search and a cart, and for `minimal`, `centered` or `glass` on a simple landing page.
+
+## For AI agents
+
+<AgentBrief name="navbar">
+
+**When to use**
+
+- The top navigation of a landing page, product site or portfolio
+- A store header with a mega menu, search and a cart (`ecommerce-mega-nav`)
+
+**When not to use**
+
+- A navigation list for an app or dashboard: use <DocLink to="sidebar">Sidebar Section</DocLink>
+- A trail showing where the visitor is: use <DocLink to="breadcrumb">Breadcrumb</DocLink>
+
+**Agent notes**
+
+- Import `{ Navbar }` from `@/components/custom/blocks/NavbarBlock`. It is one registry item; pick the design with `variant` and ask the user which one they want first.
+- In Next.js pass `linkComponent={Link}` from `next/link` for client-side navigation; the block never imports it itself.
+- `color` and `logoText` set the accent and the brand text.
+
+</AgentBrief>
+
 ## Props Reference
 
 <div className="overflow-x-auto">
@@ -305,6 +330,27 @@ export default function EcommerceHeader() {
   </table>
 </div>
 
-import { DocsJsonLd } from "@/components/seo/DocsJsonLd";
+## Works with other components
+
+- Pair with <DocLink to="hero">Hero</DocLink> directly under it for the top of a landing page.
+- Close the page with <DocLink to="footer">Footer</DocLink>.
+- For app navigation beside the content, use <DocLink to="sidebar">Sidebar Section</DocLink> instead.
+
+## How do I use Next.js client-side navigation?
+
+Pass `linkComponent={Link}` with `Link` from `next/link`. Without it the links are plain `<a>` elements, which also work in Vite and other React setups.
+
+## How do I see the mobile drawer?
+
+Switch the preview to a mobile width with the device buttons, or narrow the window. Below the large breakpoint the links collapse into a hamburger that opens a drawer from the right.
+
+## Does the mobile menu close with the keyboard?
+
+Yes. The drawer is a modal dialog with a close button, and `Escape` closes it.
+
+## What does the e-commerce mega nav add?
+
+It adds a categories bar with a full-width mega menu, a search overlay, and account, wishlist and cart actions on top of the plain bar. Use `variant="ecommerce-mega-nav"`.
 
 <DocsJsonLd slug="navbar" />
+<FaqJsonLd slug="navbar" />

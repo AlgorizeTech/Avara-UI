@@ -4,17 +4,12 @@ import { REGISTRY_NAMESPACE } from "@/lib/registry";
 export const metadata = docsPageMetadata("component-wall");
 
 import { ExampleShowcaseV2 as ExampleShowcase } from "@/components/site/ExampleShowcaseV2";
+import { DocsJsonLd, FaqJsonLd } from "@/components/seo/DocsJsonLd";
 import { extractCode } from "@/lib/code";
 
 # Shadcn Component Wall
 
-A landing hero for a component library: the copy in the middle — headline, install command, actions and a line of trust — between two walls of screenshots that never end. Each wall has a camera that glides from card to card, and the install line always names the card a camera has just landed on, so the hero shows something the reader can paste into a terminal.
-
-The walls are <DocLink to="image-wall">Image Walls</DocLink>, the headline an <DocLink to="animated-typography">Animated Typography</DocLink>, the copy control a <DocLink to="copy-button">Copy Button</DocLink>, the faces an <DocLink to="avatar-stack">Avatar Stack</DocLink>, the stars <DocLink to="star-rating">Star Rating</DocLink> and the tools a <DocLink to="tech-stack">Tech Stack</DocLink>, passed in as `stack`.
-
-<AgentVariants slug="component-wall" />
-
-{/* Shared by both snippets below, so each one is a whole file you can paste. */}
+A landing hero with two endless walls of screenshots and a copyable install line.
 
 export const wallData = `// slug is what the install line calls the card; it defaults to the title in kebab-case.
 const ITEMS: ComponentWallItem[] = [
@@ -238,8 +233,6 @@ export const usageSplit = {
   ]}
 />
 
-## More Examples
-
 <ExampleShowcase
   name="component-wall"
   columns={1}
@@ -316,25 +309,36 @@ export const usageSplit = {
   ]}
 />
 
-## Features
 
-<div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6 not-prose">
-  <InfoCard title="An install line that follows the camera">
-    <p>The wall reports the card it has settled on; the hero puts that card's slug into the command and slides the old name out. Whatever the reader is looking at, the line beside it is the way to get it.</p>
-  </InfoCard>
-  <InfoCard title="One entrance, in order">
-    <p>The headline blurs in word by word; then the lead, the command, the actions and the trust line rise once, each a beat after the last. Meanwhile the wall fades in with its camera pulled back and drifting, nothing in focus, and lands on the first card once the copy is in — so nothing on the page jumps. The changing word in the headline replays that same blur each time it turns. Under prefers-reduced-motion everything is simply there, and both the headline word and the name in the command cut instead of moving.</p>
-  </InfoCard>
-  <InfoCard title="Built on Image Wall">
-    <p>The wall, its camera and its flights are the Image Wall component; this hero passes the wall props straight through and only decides where the walls sit — centred, one on each half fading under the copy with the cameras anchored high and low; split, the right 56–58% on desktop. Below <code>lg</code> they become bands around the copy.</p>
-  </InfoCard>
-  <InfoCard title="The tools, in batches">
-    <p>Pass a <DocLink to="tech-stack">Tech Stack</DocLink> as <code>stack</code>. Group what you build with — a front-end batch, a data batch, a tooling batch — and the strip shows one group at a time — closing the centred copy column, or over a blurred, fading stretch of the wall beside it — so the marks read without competing with the cards.</p>
-  </InfoCard>
-  <InfoCard title="Your theme, your fonts">
-    <p>Background, text, the primary button and the stars all read theme tokens, so a palette change reaches every part. The headline uses <code>font-serif</code> and the command <code>font-mono</code> — set those in your Tailwind theme and the hero follows.</p>
-  </InfoCard>
-</div>
+## About Shadcn Component Wall
+
+**What it is.** A hero for a component library: the headline, install command, actions and a line of trust sit between two walls of screenshots that never end. Each wall has a camera that glides from card to card, and the install line always names the card the camera has just landed on. `layout` chooses `center` (copy between two walls) or `split` (copy beside one wall), plus `center-background`.
+
+**How it is built.** Composed from <DocLink to="image-wall">Image Wall</DocLink>, <DocLink to="animated-typography">Animated Typography</DocLink>, <DocLink to="copy-button">Copy Button</DocLink>, <DocLink to="avatar-stack">Avatar Stack</DocLink>, <DocLink to="star-rating">Star Rating</DocLink> and <DocLink to="tech-stack">Tech Stack</DocLink> (passed as `stack`), and no animation library. Colours read theme tokens, and the headline uses `font-serif` and the command `font-mono`. Under `prefers-reduced-motion` everything is simply there and words cut instead of moving.
+
+**When to use it.** Use it as the hero of a component library, template store or design system, where the product is the screenshots. Pass `items` with a slug for each card.
+
+## For AI agents
+
+<AgentBrief name="component-wall">
+
+**When to use**
+
+- The hero of a component library, template or UI kit site
+- A hero where the install command should follow the card the visitor is looking at
+
+**When not to use**
+
+- A general hero with a photo or product: use <DocLink to="hero">Hero</DocLink>
+- A single gallery of images: use <DocLink to="image-wall">Image Wall</DocLink>
+
+**Agent notes**
+
+- Import `{ ComponentWall }` from `@/components/custom/blocks/ComponentWallBlock`. It is one registry item; ask the user which `layout` they want first.
+- `items` is required (`ComponentWallItem[]`, each with its slug). `install.command` sets the command, `heading` and `headingWords` set the headline.
+- Pass a Tech Stack as `stack`; group the marks so the strip shows one group at a time. Links render through `linkComponent`, which defaults to `<a>`.
+
+</AgentBrief>
 
 ## Props Reference
 
@@ -497,6 +501,27 @@ export const usageSplit = {
   </table>
 </div>
 
-import { DocsJsonLd } from "@/components/seo/DocsJsonLd";
+## Works with other components
+
+- Build on <DocLink to="image-wall">Image Wall</DocLink> directly for a wall without the hero copy.
+- Follow it with <DocLink to="bento-showcase">Bento Showcase</DocLink> or <DocLink to="pricing">Pricing</DocLink>.
+- Use <DocLink to="hero">Hero</DocLink> for a conventional landing hero.
+
+## Which layout should I use?
+
+`center` puts the copy between two walls, `split` puts it beside one wall on the right, and `center-background` places the walls behind the copy. Below `lg` the walls become bands around the copy.
+
+## How does the install line change?
+
+The wall reports the card it has settled on. The hero puts that card's slug into the command and slides the old name out.
+
+## How do I show the tools I build with?
+
+Pass a Tech Stack as `stack`. Group the marks into batches; the strip shows one group at a time.
+
+## Can I use it without Next.js?
+
+Yes. Links render through `linkComponent`, which defaults to `<a>`, and the block imports nothing from `next/*`.
 
 <DocsJsonLd slug="component-wall" />
+<FaqJsonLd slug="component-wall" />
