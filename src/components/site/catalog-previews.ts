@@ -85,8 +85,6 @@ const OVERRIDES: Record<string, Partial<CatalogPreviewSpec>> = {
     component: lazyRetry(() => import("./catalog-scenes/ModernScrollStackScene")),
     width: 760,
   },
-  // Wide enough for the two-column layout (text beside the image), which is much shorter.
-  "split-scroll-stepper": { width: 1200 },
   "video-accordion": {
     // The docs demo streams four large clips; the scene shows the posters only.
     component: lazyRetry(() => import("./catalog-scenes/VideoAccordionScene")),
@@ -162,6 +160,65 @@ export const PREVIEW_VARIANTS = {
     width: 720,
     props: { variant: "elastic" },
   },
+  "kbd-cheat-sheet": { component: registered("kbd"), width: 560, props: { example: "sheet" } },
+  "copy-button-snippet": { component: registered("copy-button"), width: 560, props: { example: "snippet" } },
+  "theme-switcher-day-night": { component: registered("theme-switcher"), width: 420, props: { variant: "day-night" } },
+  "calendar-cash": {
+    image: "/assets/previews/cash-calendar.webp",
+    alt: "The cash calendar: a month grid with a daily amount under each date.",
+  },
+  "color-picker-studio": { component: scene(() => import("./catalog-scenes/ColorPickerScene")), width: 480 },
+  "date-picker-inline": { component: scene(() => import("./catalog-scenes/DatePickerScene")), width: 360 },
+  "date-range-picker-inline": { component: scene(() => import("./catalog-scenes/DateRangePickerScene")), width: 760 },
+  "form-multi-step": { component: registered("form"), width: 560, props: { demoType: "steps" } },
+  "input-soft": { component: registered("input"), width: 480, props: { variant: "soft" } },
+  "select-searchable": {
+    image: "/assets/previews/select-searchable.webp",
+    alt: "A searchable select, open, with its first option under the pointer.",
+  },
+  "stepper-update": {
+    image: "/assets/previews/stepper-update.webp",
+    alt: "The update-information stepper on its first step, at desktop width.",
+  },
+  "wizard-focus": { component: registered("wizard"), width: 800, props: { flow: "focus" } },
+  "breadcrumb-truncated": { component: registered("breadcrumb"), width: 600, props: { variant: "classic", isLongPath: true, maxItems: 4 } },
+  "command-palette-nested": { component: registered("command-palette"), width: 640, props: { variant: "nested" } },
+  "context-menu-full": {
+    image: "/assets/previews/context-menu-full.webp",
+    alt: "A context menu opened on right-click, with labels, shortcuts and a disabled item.",
+  },
+  "dock-terminal": {
+    image: "/assets/previews/dock.webp",
+    alt: "The dock with the pointer over Terminal, which magnifies it and its neighbours.",
+  },
+  "menubar-floating": {
+    image: "/assets/previews/menubar-floating.webp",
+    alt: "The floating menubar with its File menu open.",
+  },
+  "navigation-menu-panels": {
+    image: "/assets/previews/navigation-menu-panels.webp",
+    alt: "The navigation menu with the Product dropdown panel open, at desktop width.",
+  },
+  "pagination-page-select": {
+    image: "/assets/previews/pagination-page-select.webp",
+    alt: "Pagination with a page select, on page 7 of 24.",
+  },
+  "table-of-contents-reader-card": {
+    image: "/assets/previews/toc-reader-card.webp",
+    alt: "The reader-card table of contents beside a page, at desktop width.",
+  },
+  "tabs-liquid-folder": {
+    image: "/assets/previews/tabs-liquid-folder.webp",
+    alt: "Tabs with a liquid folder tab that flows between the open panel and the tab row.",
+  },
+  "split-stepper": {
+    image: "/assets/previews/split-stepper.webp",
+    alt: "The split stepper at desktop width: steps on one side, a sticky panel on the other.",
+  },
+  "split-scroll-stepper": {
+    image: "/assets/previews/split-scroll-stepper.webp",
+    alt: "The split scroll stepper at desktop width.",
+  },
 } satisfies Record<string, PreviewSpec>;
 
 export type PreviewVariantKey = keyof typeof PREVIEW_VARIANTS;
@@ -182,6 +239,29 @@ const SLUG_VARIANT: Record<string, PreviewVariantKey> = {
   "flavour-carousel": "flavour-carousel",
   folder: "folder",
   gallery: "gallery-pill-carousel",
+  "kbd": "kbd-cheat-sheet",
+  "copy-button": "copy-button-snippet",
+  "theme-switcher": "theme-switcher-day-night",
+  "calendar": "calendar-cash",
+  "color-picker": "color-picker-studio",
+  "date-picker": "date-picker-inline",
+  "date-range-picker": "date-range-picker-inline",
+  "form": "form-multi-step",
+  "input": "input-soft",
+  "select": "select-searchable",
+  "stepper": "stepper-update",
+  "wizard": "wizard-focus",
+  "breadcrumb": "breadcrumb-truncated",
+  "command-palette": "command-palette-nested",
+  "context-menu": "context-menu-full",
+  "dock": "dock-terminal",
+  "menubar": "menubar-floating",
+  "navigation": "navigation-menu-panels",
+  "pagination": "pagination-page-select",
+  "table-of-contents": "table-of-contents-reader-card",
+  "tabs": "tabs-liquid-folder",
+  "split-stepper": "split-stepper",
+  "split-scroll-stepper": "split-scroll-stepper",
 };
 
 function buildPreviews(): Record<string, PreviewSpec> {
