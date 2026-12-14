@@ -215,6 +215,8 @@ function OffgridLandingPreview({
   const [cartCount, setCartCount] = useState(0);
   const [activeCollectionIdx, setActiveCollectionIdx] = useState(2);
   const [activeStoryIdx, setActiveStoryIdx] = useState(0);
+  const [newsletterEmail, setNewsletterEmail] = useState("");
+  const [subscribed, setSubscribed] = useState(false);
   const [collectiveProgress, setCollectiveProgress] = useState(0.18);
   const collectiveTrackRef = useRef<HTMLDivElement>(null);
   const dragStateRef = useRef({ isDown: false, startX: 0, scrollLeft: 0 });
@@ -1139,6 +1141,222 @@ function OffgridLandingPreview({
           </div>
         </div>
       </section>
+
+      {/* Footer Section */}
+      <footer
+        id="offgrid-footer"
+        className="bg-[#09090b] px-3 pt-12 pb-0 text-white @sm:px-4 @md:px-5 @md:pt-16"
+      >
+        <div className="mx-auto w-full max-w-[1440px]">
+          {/* Top Row: Community Headline + Pill Newsletter Form */}
+          <div className="grid grid-cols-1 gap-6 @md:grid-cols-12 @md:items-end">
+            <div className="@md:col-span-6">
+              <p
+                className={cn(
+                  "text-[9px] tracking-[0.14em] text-white/65 uppercase @md:text-[10px]",
+                  geistMono.className,
+                )}
+              >
+                (YOUR STYLE — YOUR FREQUENCY)
+              </p>
+              <h2 className="mt-3 text-[1.45rem] leading-[1.08] font-medium tracking-[-0.035em] text-white @sm:text-[1.8rem] @md:text-[2.1rem] @4xl:text-[2.6rem]">
+                Join the community and
+                <br />
+                become part of the story.
+              </h2>
+            </div>
+
+            <div className="@md:col-span-6 @md:flex @md:justify-end">
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  if (!newsletterEmail.trim()) return;
+                  setSubscribed(true);
+                  setNewsletterEmail("");
+                }}
+                className="flex w-full max-w-[440px] items-center rounded-full border border-white/20 bg-white/[0.02] p-1.5 pl-4 @md:pl-5"
+              >
+                <input
+                  type="email"
+                  value={newsletterEmail}
+                  onChange={(e) => {
+                    setNewsletterEmail(e.target.value);
+                    if (subscribed) setSubscribed(false);
+                  }}
+                  placeholder={
+                    subscribed ? "You're on the list." : "Your email address"
+                  }
+                  aria-label="Your email address"
+                  className="min-w-0 flex-1 bg-transparent text-[11px] text-white placeholder:text-white/45 focus:outline-none @md:text-[12px]"
+                />
+                <button
+                  type="submit"
+                  className="group inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-white px-4 py-2 text-[10.5px] font-medium tracking-[-0.01em] text-[#09090b] transition-colors hover:bg-white/90 @md:px-5 @md:text-[11px]"
+                >
+                  <span>{subscribed ? "Subscribed" : "Subscribe"}</span>
+                  <ArrowUpRight
+                    className="size-3 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    strokeWidth={1.9}
+                  />
+                </button>
+              </form>
+            </div>
+          </div>
+
+          {/* Hairline Divider */}
+          <div className="my-9 border-t border-white/15 @md:my-12" />
+
+          {/* 4-Column Footer Directory */}
+          <div className="grid grid-cols-2 gap-8 @md:grid-cols-4 @md:gap-6">
+            <div>
+              <p
+                className={cn(
+                  "mb-4 text-[9px] tracking-[0.14em] text-white/60 uppercase @md:text-[10px]",
+                  geistMono.className,
+                )}
+              >
+                (NAVIGATION)
+              </p>
+              <ul className="space-y-2.5 text-[11px] text-white/85 @md:text-[12px]">
+                <li>
+                  <a
+                    href="#offgrid-hero"
+                    className="transition-colors hover:text-white"
+                  >
+                    Black Friday
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#offgrid-collections"
+                    className="transition-colors hover:text-white"
+                  >
+                    Men
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#offgrid-collections"
+                    className="transition-colors hover:text-white"
+                  >
+                    Women
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#offgrid-collective"
+                    className="inline-flex items-center gap-1 underline underline-offset-4 transition-colors hover:text-white"
+                  >
+                    <span>Explore</span>
+                    <ArrowUpRight className="size-3" strokeWidth={1.8} />
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <p
+                className={cn(
+                  "mb-4 text-[9px] tracking-[0.14em] text-white/60 uppercase @md:text-[10px]",
+                  geistMono.className,
+                )}
+              >
+                (CUSTOMER CARE)
+              </p>
+              <ul className="space-y-2.5 text-[11px] text-white/85 @md:text-[12px]">
+                <li>
+                  <a
+                    href="#offgrid-footer"
+                    className="transition-colors hover:text-white"
+                  >
+                    Shipping &amp; Returns
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#offgrid-footer"
+                    className="transition-colors hover:text-white"
+                  >
+                    Terms &amp; Conditions
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#offgrid-footer"
+                    className="transition-colors hover:text-white"
+                  >
+                    Privacy Policy
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <p
+                className={cn(
+                  "mb-4 text-[9px] tracking-[0.14em] text-white/60 uppercase @md:text-[10px]",
+                  geistMono.className,
+                )}
+              >
+                (CONTACT US)
+              </p>
+              <ul className="space-y-2.5 text-[11px] text-white/85 @md:text-[12px]">
+                <li>
+                  <a
+                    href="mailto:hello@offgrid.store"
+                    className="transition-colors hover:text-white"
+                  >
+                    hello@offgrid.store
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="tel:+1234567890"
+                    className="transition-colors hover:text-white"
+                  >
+                    +1234 567890
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <p
+                className={cn(
+                  "mb-4 text-[9px] tracking-[0.14em] text-white/60 uppercase @md:text-[10px]",
+                  geistMono.className,
+                )}
+              >
+                (SOCIAL MEDIA)
+              </p>
+              <ul className="space-y-2.5 text-[11px] text-white/85 @md:text-[12px]">
+                {["Instagram", "Facebook", "Twitter (X)", "Youtube"].map(
+                  (social) => (
+                    <li key={social}>
+                      <a
+                        href="#offgrid-footer"
+                        className="transition-colors hover:text-white"
+                      >
+                        {social}
+                      </a>
+                    </li>
+                  ),
+                )}
+              </ul>
+            </div>
+          </div>
+
+          {/* Giant Bottom Wordmark */}
+          <div className="mt-8 overflow-hidden pt-2 select-none @md:mt-12">
+            <div className="flex w-full items-start justify-center text-center text-[clamp(3.8rem,22.5cqi,20.5rem)] leading-[0.76] font-extrabold tracking-[-0.045em] text-white uppercase">
+              <span>OFFGRID</span>
+              <span className="mt-[0.04em] ml-[0.02em] text-[0.34em] leading-none font-bold">
+                ®
+              </span>
+            </div>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }
@@ -1238,6 +1456,14 @@ export function OffgridTemplateView() {
             title: "Community Story",
             description:
               "Interactive testimonial carousel with prev/next controls, square capsule card, and tall editorial portrait.",
+          },
+          {
+            id: "home",
+            number: "07",
+            path: "/#offgrid-footer",
+            title: "Footer & Newsletter",
+            description:
+              "Dark full-bleed footer with pill newsletter signup, 4-column link directory, and giant OFFGRID® wordmark.",
           },
         ],
       }}
