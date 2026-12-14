@@ -6,119 +6,7 @@ url: https://avaraui.com/docs/nextjs/error
 
 # Shadcn Error Page
 
-A full-page, responsive Cyberpunk Diagnostic Terminal, Modern Animated Orbital Radar, Interactive Service Pipeline Topology, Quantum Glitch Bento HUD, and Prismatic Aurora Glass section designed for root application error boundaries, Next.js `error.tsx` / `global-error.tsx`, and dedicated maintenance pages.
-
-Features full-width terminal enclosures, interactive network topology flows, chromatic glitch bento HUDs, floating prismatic aurora glass crystals, diagnostic monitors, adaptive light & dark mode styling, live stacktrace inspectors, and one-click incident copying.
-
-## For AI agents
-
-**Ask before you pick.** This page has 5 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
-
-All 5 options as live previews: https://avaraui.com/view/error
-
-**When to use it.** Error page sections for root application error boundaries, Next.js error.tsx, and system failure screens.
-
-**Gotchas:**
-
-- Install `error` once; choose between the cyberpunk terminal, modern orbital pulse, service pipeline topology, quantum glitch bento HUD, and prismatic aurora glass via `variant`.
-
-### The 5 variants
-
-1. **Cyberpunk Terminal** (`terminal`): Full-width futuristic telemetry enclosure with Mac window indicators, crash icon, and technical trace console.
-   - Live: https://avaraui.com/view/error/terminal
-   - Best for: developer platforms, cyber/tech apps, and root error boundaries needing technical telemetry
-   - Avoid if: you want a soft, minimalist, or non-technical presentation
-   - Traits: terminal chrome, stacktrace console, incident hash copy
-   - Install: `npx shadcn@latest add @avara-ui/error`
-   - Docs: https://avaraui.com/docs/nextjs/error#cyberpunk-terminal-section
-2. **Quantum Glitch Bento HUD** (`quantum-glitch`): High-tech command center HUD featuring chromatic aberration glitch typography, live crash vitals, and memory hex dump.
-   - Live: https://avaraui.com/view/error/quantum-glitch
-   - Best for: cutting-edge developer tools, AI platforms, cloud infrastructure, and cyber-tech applications
-   - Avoid if: you prefer an orbital circular radar or simple terminal console
-   - Traits: chromatic glitch typography, system vitals telemetry, memory hex dump, bento HUD layout
-   - Install: `npx shadcn@latest add @avara-ui/error`
-   - Set these props: `{"variant":"quantum-glitch"}`
-   - Docs: https://avaraui.com/docs/nextjs/error#quantum-glitch-bento-hud
-3. **Modern Animated Pulse** (`modern-animated`): Ultra-modern animated orbital radar with counter-rotating rings, sweeping radar, and micro-health monitors.
-   - Live: https://avaraui.com/view/error/modern-animated
-   - Best for: SaaS platforms, modern web apps, and polished production error boundaries
-   - Avoid if: you prefer dense terminal console output over clean visual aesthetics
-   - Traits: animated orbital rings, conic radar sweep, micro-service monitors, expandable trace drawer
-   - Install: `npx shadcn@latest add @avara-ui/error`
-   - Set these props: `{"variant":"modern-animated"}`
-   - Docs: https://avaraui.com/docs/nextjs/error#modern-animated-orbital-pulse
-4. **Service Pipeline Topology** (`service-pipeline`): Interactive animated network topology and pipeline failure state with live heartbeat flatline and remediation playbook.
-   - Live: https://avaraui.com/view/error/service-pipeline
-   - Best for: cloud platforms, API services, microservices architecture, and DevOps developer portals
-   - Avoid if: you prefer a dense terminal console or circular radar over topology flows
-   - Traits: animated topology flow, heartbeat flatline, remediation playbook, pipeline telemetry
-   - Install: `npx shadcn@latest add @avara-ui/error`
-   - Set these props: `{"variant":"service-pipeline"}`
-   - Docs: https://avaraui.com/docs/nextjs/error#service-pipeline-topology
-5. **Prismatic Aurora Glass** (`prismatic-glass`): Glassmorphic floating crystal with spinning rainbow refraction halo, liquid aurora glow, and micro-mesh status pills.
-   - Live: https://avaraui.com/view/error/prismatic-glass
-   - Best for: modern SaaS, design-led web apps, AI studios, and consumer platforms needing an elegant aesthetic
-   - Avoid if: you prefer dense terminal code blocks or raw cyberpunk command lines
-   - Traits: prismatic halo spin, floating diamond glass, liquid aurora glow, gradient code typography
-   - Install: `npx shadcn@latest add @avara-ui/error`
-   - Set these props: `{"variant":"prismatic-glass"}`
-   - Docs: https://avaraui.com/docs/nextjs/error#prismatic-aurora-glass
-
-## Installation
-
-Add the component by URL — no setup needed:
-
-```bash
-npx shadcn@latest add https://avaraui.com/r/error.json
-```
-
-Or register the @avara-ui registry once per project and add it by name:
-
-```bash
-npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
-npx shadcn@latest add @avara-ui/error
-```
-
-## Cyberpunk Terminal Section
-
-- `errorCode="500"` displays the error status code or exception type.
-- `errorId="ERR_0x9481FA"` unique incident trace ID for diagnostic debugging.
-
-```tsx
-import { useEffect } from "react";
-import ErrorSection from "@/components/custom/blocks/ErrorBlock";
-
-export default function ErrorPage({
-  error,
-  reset,
-}: {
-  error?: Error & { digest?: string };
-  reset?: () => void;
-}) {
-  useEffect(() => {
-    if (error) console.error(error);
-  }, [error]);
-
-  return (
-    <ErrorSection
-      variant="terminal"
-      errorCode="500"
-      title="SYSTEM RUNTIME EXCEPTION"
-      description={
-        error?.message ||
-        "Critical process halted due to an unhandled kernel exception. Memory buffers preserved for telemetry diagnostics."
-      }
-      errorId={error?.digest || "ERR_0x9481FA"}
-      onRetry={() => (reset ? reset() : window.location.reload())}
-      onHome={() => (window.location.href = "/")}
-      onSupport={() => window.open("/support", "_blank")}
-      className="w-full min-h-[560px] sm:min-h-[640px]"
-    />
-  );
-}
-```
-
-## Variations
+A full-page error section in five designs, for error boundaries and maintenance pages.
 
 ## Installation
 
@@ -303,25 +191,83 @@ export default function PrismaticErrorPage({
 }
 ```
 
-## Features
+## About Shadcn Error Page
 
-Discover the key capabilities of the `ErrorSection` component:
+**What it is.** `ErrorSection` is a full-page error screen with five designs chosen by `variant`: a cyberpunk `terminal`, a `modern-animated` orbital radar, a `service-pipeline` topology, a `quantum-glitch` bento HUD and a `prismatic-glass` aurora. Each shows an error code, a title, a description, a stack trace with one-click copy, and retry and home actions.
 
-Floating diamond glass crystal with counter-rotating rainbow refraction halo, liquid aurora glow, and frosted status pills.
+**How it is built.** Plain React and CSS keyframes with theme tokens and `lucide-react` icons, and no animation library. The CSS motion is switched off under `prefers-reduced-motion`. Pass `onRetry` and `onHome` for the buttons, and `errorId`, `errorDetails` and `services` for the diagnostic content.
 
-Two-column command center with layered chromatic aberration glitch typography, memory overflow bars, and hex dump inspector.
+**When to use it.** Use it for an app's error boundary, a 500 page or a maintenance page, where a plain "something went wrong" would waste the moment. It is the 500 counterpart of [Not Found](https://avaraui.com/docs/reactjs/not-found).
 
-Interactive 4-node architectural pipeline with animated signal beams, failed-node ripple alert, and real-time flatline ECG waveform.
+## For AI agents
 
-Tabbed diagnostic drawer pairing raw technical error stacktraces with numbered step-by-step resolution checklists for engineers.
+**When to use**
 
-Concentric counter-rotating orbital rings with sweeping radar scanner beam, floating satellite beads, and breathing luminous focal halo.
+- A root error boundary (`error.tsx`, `global-error.tsx` or your router's equivalent), a 500 page or a maintenance page
+- A screen that lets engineers copy a stack trace and an incident id
 
-Dynamic status indicator cards for API Gateway, Worker Nodes, and Database Shards with real-time latency badges.
+**When not to use**
 
-Full-width futuristic telemetry console with macOS window indicators, pulsating status badge, and glowing holographic crash icon.
+- A missing page (404): use [Not Found](https://avaraui.com/docs/reactjs/not-found)
+- A small inline failure message: use [Alert](https://avaraui.com/docs/reactjs/alert)
 
-Scroll-safe diagnostic trace terminal with one-click clipboard copying for quick bug triage and escalation.
+**Agent notes**
+
+- Import `{ ErrorSection }` from `@/components/custom/blocks/ErrorBlock`. It is one registry item; pick the design with `variant` and ask the user which one first.
+- Wire `onRetry` to your boundary's `reset` and `onHome` to your navigation. Pass the real error text as `errorDetails` and an incident id as `errorId`.
+- `services` takes `ServiceStatusItem[]` for the pipeline design.
+
+**Ask before you pick.** This page has 5 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+
+All 5 options as live previews: https://avaraui.com/view/error
+
+**When to use it.** Error page sections for root application error boundaries, Next.js error.tsx, and system failure screens.
+
+**Gotchas:**
+
+- Install `error` once; choose between the cyberpunk terminal, modern orbital pulse, service pipeline topology, quantum glitch bento HUD, and prismatic aurora glass via `variant`.
+
+### The 5 variants
+
+1. **Cyberpunk Terminal** (`terminal`): Full-width futuristic telemetry enclosure with Mac window indicators, crash icon, and technical trace console.
+   - Live: https://avaraui.com/view/error/terminal
+   - Best for: developer platforms, cyber/tech apps, and root error boundaries needing technical telemetry
+   - Avoid if: you want a soft, minimalist, or non-technical presentation
+   - Traits: terminal chrome, stacktrace console, incident hash copy
+   - Install: `npx shadcn@latest add @avara-ui/error`
+   - Docs: https://avaraui.com/docs/nextjs/error#cyberpunk-terminal-section
+2. **Quantum Glitch Bento HUD** (`quantum-glitch`): High-tech command center HUD featuring chromatic aberration glitch typography, live crash vitals, and memory hex dump.
+   - Live: https://avaraui.com/view/error/quantum-glitch
+   - Best for: cutting-edge developer tools, AI platforms, cloud infrastructure, and cyber-tech applications
+   - Avoid if: you prefer an orbital circular radar or simple terminal console
+   - Traits: chromatic glitch typography, system vitals telemetry, memory hex dump, bento HUD layout
+   - Install: `npx shadcn@latest add @avara-ui/error`
+   - Set these props: `{"variant":"quantum-glitch"}`
+   - Docs: https://avaraui.com/docs/nextjs/error#quantum-glitch-bento-hud
+3. **Modern Animated Pulse** (`modern-animated`): Ultra-modern animated orbital radar with counter-rotating rings, sweeping radar, and micro-health monitors.
+   - Live: https://avaraui.com/view/error/modern-animated
+   - Best for: SaaS platforms, modern web apps, and polished production error boundaries
+   - Avoid if: you prefer dense terminal console output over clean visual aesthetics
+   - Traits: animated orbital rings, conic radar sweep, micro-service monitors, expandable trace drawer
+   - Install: `npx shadcn@latest add @avara-ui/error`
+   - Set these props: `{"variant":"modern-animated"}`
+   - Docs: https://avaraui.com/docs/nextjs/error#modern-animated-orbital-pulse
+4. **Service Pipeline Topology** (`service-pipeline`): Interactive animated network topology and pipeline failure state with live heartbeat flatline and remediation playbook.
+   - Live: https://avaraui.com/view/error/service-pipeline
+   - Best for: cloud platforms, API services, microservices architecture, and DevOps developer portals
+   - Avoid if: you prefer a dense terminal console or circular radar over topology flows
+   - Traits: animated topology flow, heartbeat flatline, remediation playbook, pipeline telemetry
+   - Install: `npx shadcn@latest add @avara-ui/error`
+   - Set these props: `{"variant":"service-pipeline"}`
+   - Docs: https://avaraui.com/docs/nextjs/error#service-pipeline-topology
+5. **Prismatic Aurora Glass** (`prismatic-glass`): Glassmorphic floating crystal with spinning rainbow refraction halo, liquid aurora glow, and micro-mesh status pills.
+   - Live: https://avaraui.com/view/error/prismatic-glass
+   - Best for: modern SaaS, design-led web apps, AI studios, and consumer platforms needing an elegant aesthetic
+   - Avoid if: you prefer dense terminal code blocks or raw cyberpunk command lines
+   - Traits: prismatic halo spin, floating diamond glass, liquid aurora glow, gradient code typography
+   - Install: `npx shadcn@latest add @avara-ui/error`
+   - Set these props: `{"variant":"prismatic-glass"}`
+   - Docs: https://avaraui.com/docs/nextjs/error#prismatic-aurora-glass
 
 ## Props Reference
 
@@ -338,6 +284,28 @@ Scroll-safe diagnostic trace terminal with one-click clipboard copying for quick
 | `onHome` | `() => void` | `undefined` | Callback invoked when user clicks the "Return Home" action button. |
 | `onSupport` | `() => void` | `undefined` | Callback invoked when user clicks the "Contact Escalation Team" link. |
 | `className` | `string` | `""` | Custom Tailwind CSS class overrides for the container section. |
+
+## Works with other components
+
+- Use [Not Found](https://avaraui.com/docs/reactjs/not-found) for missing routes, so errors and 404s match.
+- Show smaller failures inline with [Alert](https://avaraui.com/docs/reactjs/alert) or [Toast](https://avaraui.com/docs/reactjs/toast).
+- Link back to your [Navbar](https://avaraui.com/docs/reactjs/navbar) layout through `onHome`.
+
+## Which error design should I pick?
+
+Use `terminal` for developer tools, `service-pipeline` when you can show which service failed, `quantum-glitch` for a loud HUD, `modern-animated` for a calm radar and `prismatic-glass` for a soft consumer look. All five are the one `error` item.
+
+## How do I hook it to my error boundary?
+
+Pass your boundary's `reset` function as `onRetry` and a navigation callback as `onHome`. Set `errorDetails` to the message or stack trace and `errorId` to the digest.
+
+## Does the copy button work in every browser?
+
+It writes the error id and details with `navigator.clipboard`, which needs a secure context (HTTPS or localhost).
+
+## Does it respect reduced motion?
+
+Yes. The shipped CSS animations are turned off under `prefers-reduced-motion: reduce`.
 
 ---
 

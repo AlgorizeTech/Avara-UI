@@ -456,7 +456,7 @@ All 5 options as live previews: https://avaraui.com/view/video-player
    - Install: `npx shadcn@latest add @avara-ui/video-player`
    - Set these props: `{"playbackMode":"inline"}`
    - Docs: https://avaraui.com/docs/nextjs/video-player#inline-player
-3. **Native player with Avara controls** (`native`): A plain video element with a floating control bar: chapter timeline, hover time, speed, captions, picture-in-picture and keyboard shortcuts.
+3. **Native player with Avara controls** (`native`): A plain video element with a floating bar: chapters, speed, captions, picture-in-picture and shortcuts.
    - Live: https://avaraui.com/view/video-player/native
    - Best for: a self-hosted file that should look like the rest of the product, with no player library
    - Avoid if: the video lives on YouTube or Vimeo (use the embed player or Plyr)

@@ -6,51 +6,7 @@ url: https://avaraui.com/docs/nextjs/dashboard
 
 # Shadcn Dashboard
 
-An admin dashboard home on its own canvas: a greeting with all-time totals, a period switch, an overview chart with a tab per metric, the activity feed, traffic sources, visitors by country and the top authors. Every number arrives through props, so you point it at your API and the layout, the empty states and the narrow-screen stacking take care of themselves.
-
-Three looks read the same props: **classic**, solid panels on a light canvas; **glass**, milky panes over soft colour blobs; and **liquid-glass**, fluid refractive glass powered by `LiquidGlassWrapper`, `LiquidGlassBackground`, and `LiquidGlassSvgFilter`.
-
-## For AI agents
-
-**Ask before you pick.** This page has 3 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
-
-All 3 options as live previews: https://avaraui.com/view/dashboard
-
-**When to use it.** An admin analytics dashboard: period switch, metric tabs, a chart, an activity feed and breakdown panels. Three looks of the same dashboard.
-
-**When to use something else:**
-
-- [Support dashboard](https://avaraui.com/docs/nextjs/support-dashboard): for a helpdesk with tickets rather than analytics.
-
-**Gotchas:**
-
-- All three are looks of the one `dashboard` item: install it once and set `variant` from the index (the classic look needs none). All three read the same `metrics`, `activity`, `sources`, `countries` and `authors` data.
-
-### The 3 variants
-
-1. **Classic admin overview** (`classic`): Period switch, metric tabs, a chart that flips between columns and a trend line, and a filterable activity feed.
-   - Live: https://avaraui.com/view/dashboard/classic
-   - Best for: a conventional admin or analytics screen
-   - Avoid if: you want translucent panes over a backdrop
-   - Traits: period switch, metric tabs, column and trend chart, activity filter, gauge and barcode panels
-   - Install: `npx shadcn@latest add @avara-ui/dashboard`
-   - Docs: https://avaraui.com/docs/nextjs/dashboard#admin-overview
-2. **Glass dashboard** (`glass`): Milky glass panes on a soft canvas; the same data re-presented with a payments table and shortcut tiles.
-   - Live: https://avaraui.com/view/dashboard/glass
-   - Best for: a softer dashboard that sits over a gradient or image
-   - Avoid if: you want flat, dense panels
-   - Traits: milky glass panes, capsule columns, half ring, optional payments table and shortcut tiles
-   - Install: `npx shadcn@latest add @avara-ui/dashboard`
-   - Set these props: `{"variant":"glass"}`
-   - Docs: https://avaraui.com/docs/nextjs/dashboard#glass
-3. **Liquid glass dashboard** (`liquid-glass`): Fluid refractive glass from SVG displacement filters, with specular highlights and an ambient backdrop.
-   - Live: https://avaraui.com/view/dashboard/liquid-glass
-   - Best for: a showpiece dashboard where the glass effect is part of the brand
-   - Avoid if: you want a plain, dense working screen
-   - Traits: liquid glass, SVG displacement filters, specular highlights, ambient backdrop
-   - Install: `npx shadcn@latest add @avara-ui/dashboard`
-   - Set these props: `{"variant":"liquid-glass"}`
-   - Docs: https://avaraui.com/docs/nextjs/dashboard#liquid-glass
+An admin dashboard home in three looks, driven entirely by props.
 
 ## Installation
 
@@ -867,29 +823,71 @@ export default function AdminDashboard({ variant = "liquid-glass", bgImage }: { 
 }
 ```
 
-## Features
+## About Shadcn Dashboard
 
-The period, chart-style and activity switches are the segmented [Toggle Group](https://avaraui.com/docs/nextjs/toggle-group), the trend line is the [Chart](https://avaraui.com/docs/nextjs/chart), and the rate explainer is a [Popover](https://avaraui.com/docs/nextjs/popover) — installing the section pulls those in.
+**What it is.** An admin home on its own canvas: a greeting with all-time totals, a period switch, an overview chart with a tab per metric, an activity feed, traffic sources, visitors by country and top authors. Every number arrives through props, so you point it at your API. Three looks read the same props: `classic`, `glass` and `liquid-glass`.
 
-The gauge and barcode are backed by legend rows with the number and share, the chart has a screen-reader table, and the arrow keys read each column.
+**How it is built.** Plain React and CSS with theme tokens, built from the library's Toggle Group, Chart, Popover and Liquid Glass pieces, which install with it. The accent is mixed from `--primary`, so a theme preset repaints the section. The glass look uses a sheen and colour blobs rather than `backdrop-filter`, and its panes go solid under reduced transparency. The greeting and relative times read the visitor's clock after mount; pass `now` to pin them.
 
-The canvas glow, the current column, the tab indicator and the bars are mixed from `--primary`, so a theme preset repaints the whole section in light and dark.
+**When to use it.** Use it as the landing view of an admin app or SaaS back office. Give it the content column of your app shell. Its grid stacks on phones, pairs up on tablets and settles into the full layout from 1280px.
 
-The glass variant gets its depth from a sheen, a light rim and colour blobs on the canvas, not from `backdrop-filter`, so it scrolls as smoothly as the classic look. With reduced transparency turned on, the panes go solid.
+## For AI agents
 
-The glass layout uses container queries, so it stacks, pairs up and spreads out by the width it is given — a sidebar layout and a full-width page both get the right grid.
+**When to use**
 
-The greeting, the date and the "4m ago" times read the visitor's clock after mount, so a server-rendered page and the browser agree. Pass `now` to pin them.
+- The home screen of an admin or analytics app, with metrics, a chart and an activity feed
+- A demo of a product's back office
 
-## Best Practices & Guidelines
+**When not to use**
 
-The badges show `change[period]` as given — compute it on your side the way your business reads it (raw totals, or the current period's pace against the last). Leave it out for a period and the tab shows no badge.
+- A support inbox: use [Support Dashboard](https://avaraui.com/docs/nextjs/support-dashboard)
+- A single chart or table: use [Chart](https://avaraui.com/docs/nextjs/chart) or [Data Table](https://avaraui.com/docs/nextjs/data-table)
 
-The built-in Export writes one CSV row per point with a column per metric, so give every metric the same buckets for a period. Pass `onExport` to produce your own report instead.
+**Agent notes**
 
-### It sizes to its container
+- Import `{ Dashboard }` from `@/components/custom/blocks/DashboardBlock`. It is one registry item; pick the look with `variant` (`"classic" | "glass" | "liquid-glass"`) and ask the user which one first.
+- Pass the data as props. Give every metric the same buckets for a period: the built-in Export writes one CSV row per point. Pass `onExport` to produce your own report.
+- `change[period]` badges show exactly what you give them; compute them on your side, or leave a period out for no badge.
 
-Panels stack on phones, pair up on tablets and settle into the 8 + 4 / 4 + 4 + 4 grid from 1280px. Inside an app shell with a sidebar, give the section the content column and override its radius with `className` if it should sit flush.
+**Ask before you pick.** This page has 3 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+
+All 3 options as live previews: https://avaraui.com/view/dashboard
+
+**When to use it.** An admin analytics dashboard: period switch, metric tabs, a chart, an activity feed and breakdown panels. Three looks of the same dashboard.
+
+**When to use something else:**
+
+- [Support dashboard](https://avaraui.com/docs/nextjs/support-dashboard): for a helpdesk with tickets rather than analytics.
+
+**Gotchas:**
+
+- All three are looks of the one `dashboard` item: install it once and set `variant` from the index (the classic look needs none). All three read the same `metrics`, `activity`, `sources`, `countries` and `authors` data.
+
+### The 3 variants
+
+1. **Classic admin overview** (`classic`): Period switch, metric tabs, a chart that flips between columns and a trend line, and a filterable activity feed.
+   - Live: https://avaraui.com/view/dashboard/classic
+   - Best for: a conventional admin or analytics screen
+   - Avoid if: you want translucent panes over a backdrop
+   - Traits: period switch, metric tabs, column and trend chart, activity filter, gauge and barcode panels
+   - Install: `npx shadcn@latest add @avara-ui/dashboard`
+   - Docs: https://avaraui.com/docs/nextjs/dashboard#admin-overview
+2. **Glass dashboard** (`glass`): Milky glass panes on a soft canvas; the same data re-presented with a payments table and shortcut tiles.
+   - Live: https://avaraui.com/view/dashboard/glass
+   - Best for: a softer dashboard that sits over a gradient or image
+   - Avoid if: you want flat, dense panels
+   - Traits: milky glass panes, capsule columns, half ring, optional payments table and shortcut tiles
+   - Install: `npx shadcn@latest add @avara-ui/dashboard`
+   - Set these props: `{"variant":"glass"}`
+   - Docs: https://avaraui.com/docs/nextjs/dashboard#glass
+3. **Liquid glass dashboard** (`liquid-glass`): Fluid refractive glass from SVG displacement filters, with specular highlights and an ambient backdrop.
+   - Live: https://avaraui.com/view/dashboard/liquid-glass
+   - Best for: a showpiece dashboard where the glass effect is part of the brand
+   - Avoid if: you want a plain, dense working screen
+   - Traits: liquid glass, SVG displacement filters, specular highlights, ambient backdrop
+   - Install: `npx shadcn@latest add @avara-ui/dashboard`
+   - Set these props: `{"variant":"liquid-glass"}`
+   - Docs: https://avaraui.com/docs/nextjs/dashboard#liquid-glass
 
 ## Props Reference
 
@@ -923,6 +921,28 @@ Panels stack on phones, pair up on tablets and settle into the 8 + 4 / 4 + 4 + 4
 | `currency` | `string` | An ISO code such as `"USD"`; the metric then formats as money. |
 | `series` | `Record<"day" \| "week" \| "month", { label, shortLabel?, fullLabel?, value }[]>` | Oldest first. `shortLabel` is used on phones, `fullLabel` in the tooltip and for screen readers. |
 | `change` | `Partial<Record<DashboardPeriod, number \| null>>` | Percent change of the current point against the one before (`12.5` is +12.5%). |
+
+## Works with other components
+
+- Wrap it in [Sidebar Section](https://avaraui.com/docs/nextjs/sidebar) for app navigation around the content column.
+- Use [Support Dashboard](https://avaraui.com/docs/nextjs/support-dashboard) for the helpdesk side of the same app.
+- The trend line is the [Chart](https://avaraui.com/docs/nextjs/chart) and the period switches are [Toggle Group](https://avaraui.com/docs/nextjs/toggle-group).
+
+## Which dashboard look should I use?
+
+Use `classic` for solid panels on a light canvas, `glass` for milky panes over soft colour blobs, and `liquid-glass` for refractive glass. All three take the same props.
+
+## How do I feed it my own numbers?
+
+Pass your metrics, activity, sources, countries and authors as props. The layout, empty states and narrow-screen stacking take care of themselves.
+
+## How does the CSV export work?
+
+It writes one row per point with a column per metric, so give every metric the same buckets for a period. Pass `onExport` to produce your own file instead.
+
+## Why do the greeting and times appear after load?
+
+They read the visitor's clock after mount so the server render and the browser agree. Pass `now` to pin a time for tests or screenshots.
 
 ---
 

@@ -126,7 +126,7 @@ export default function PinEntry() {
 
 **How it is built.** One invisible `<input autoComplete="one-time-code">` sits over the boxes, so typing, paste, backspace and SMS autofill all work and the status is announced politely. Motion is CSS keyframes plus the Web Animations API, with no animation library. The hover highlight in the confirmation uses `useHoverPill`, and icons come from `ui-animated-icons`. Colours come from theme tokens, and reduced motion shows every state without movement.
 
-**When to use it.** Email or SMS verification, sign-in codes and two-step checks where the code is the whole page or a dialog. Pick `length` from 3 to 8. The card is 380 px wide (420 px for `underline`) and shrinks to fit its parent.
+**When to use it.** Email or SMS verification, sign-in codes and two-step checks where the code is the whole page or a dialog. Pick `length` from 3 to 8. The card fills its parent up to 460 px (500 px for `underline`).
 
 ## For AI agents
 

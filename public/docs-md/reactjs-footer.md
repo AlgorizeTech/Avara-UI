@@ -6,11 +6,181 @@ url: https://avaraui.com/docs/nextjs/footer
 
 # Shadcn Footer
 
-A collection of 9 production-ready, high-capacity, fully responsive Footer components designed for modern web applications, SaaS platforms, e-commerce stores, and enterprise products.
+A responsive footer in nine designs, chosen with the `variant` prop.
 
-`Footer` adapts seamlessly across mobile screens, tablets, and desktop viewports, with support for architectural blueprint drafting grids with interactive liquid ink typography, centered layouts, frosted glass docks, cyberpunk neon glow pulses, quantum particle beams, snapshot studio card piles, colorful modern scroll stack cards, giant glowing scroll-reveal wordmarks, and architectural editorial tilted CTA cards.
+<ExampleShowcase headingLevel={2}
+name="footer"
+columns={1}
+installation={Add the component by URL — no setup needed:
+
+```bash
+npx shadcn@latest add https://avaraui.com/r/footer.json
+```
+
+Or register the @avara-ui registry once per project and add it by name:
+
+```bash
+npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
+npx shadcn@latest add @avara-ui/footer
+```}
+examples={[
+{
+title: "Architectural Blueprint & Liquid Ink Footer (Heron AI Inspired)",
+propNotes: [
+{
+lead: "Use",
+prop: "variant",
+value: '"architectural-liquid"',
+effect:
+"an architectural blueprint drafting grid footer featuring 3D isometric brand cube, technical metrics, and interactive liquid ink typography that organically fills and ripples with fluid physics strictly when hovering directly over the text.",
+},
+{
+lead: "Wordmark",
+prop: "blueprintWordmark",
+value: '"Avara UI"',
+effect:
+"pass any custom wordmark text directly from usage props (defaults to 'Avara UI').",
+},
+],
+props: {
+variant: "architectural-liquid",
+blueprintWordmark: "Avara UI",
+},
+usage: usageArchitecturalLiquid,
+code: extractCode("src/components/custom/blocks/FooterBlock.tsx"),
+},
+{
+title: "Editorial Tilted Card Footer",
+propNotes: [{ lead: "Use", prop: "variant", value: '"editorial-card"', effect: "an architectural grid studio footer with interactive tabs (Newsletter, Colophon, Privacy Policy), live real-time clock, wireframe globe badge, and a shadow-free tilted CTA card that straightens and lifts on hover." }],
+props: { variant: "editorial-card" },
+usage: usageEditorial,
+code: extractCode("src/components/custom/blocks/FooterBlock.tsx"),
+},
+{
+title: "Snapshot Footer",
+propNotes: [
+{ lead: "Use", prop: "variant", value: '"snapshot"', effect: "a modern studio footer with sunken interactive cards and an animated say hi sticker that lifts out on hover." },
+{ lead: "Logo", prop: "logo", value: '', effect: "replaces default brand mark with your full custom company logo (image string or JSX element)." },
+],
+props: { variant: "snapshot" },
+usage: usageSnapshot,
+code: extractCode("src/components/custom/blocks/FooterBlock.tsx"),
+},
+{
+title: "Modern Stack Footer",
+propNotes: [
+{ lead: "Use", prop: "variant", value: '"modern-stack"', effect: "studio footer with multi-colored cards inspired by modern scroll stack and interactive spring hover physics." },
+{ lead: "Logo", prop: "logo", value: '', effect: "replaces default brand mark with your full custom company logo (image string or JSX element)." },
+],
+props: { variant: "modern-stack" },
+usage: usageModernStack,
+code: extractCode("src/components/custom/blocks/FooterBlock.tsx"),
+},
+{
+title: "Wordmark Glow Footer",
+propNotes: [
+{ lead: "Use", prop: "variant", value: '"wordmark-glow"', effect: "a brand footer with solutions columns, direct contact info, legal row, and a giant wordmark that animates in with a staggered spring bounce on scroll alongside a soft pointer glow." },
+{ lead: "Logo", prop: "logo", value: '', effect: "full brand logo displayed in top header area; customize via logo or brandName." },
+],
+props: { variant: "wordmark-glow" },
+usage: usageWordmark,
+code: extractCode("src/components/custom/blocks/FooterBlock.tsx"),
+},
+]}
+/>
+
+## Installation
+
+Add the component by URL — no setup needed:
+
+```bash
+npx shadcn@latest add https://avaraui.com/r/footer.json
+```
+
+Or register the @avara-ui registry once per project and add it by name:
+
+```bash
+npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
+npx shadcn@latest add @avara-ui/footer
+```
+
+### Simple Centered Footer
+
+- Use `variant="simple-centered"` for clean, spacious centered brand logo and navigation pills.
+- Logo `logo=<img src="/my-logo.svg" />` replaces default brand icon & text with your full custom logo component or image string.
+
+```tsx
+import { Footer } from "@/components/custom/blocks/FooterBlock";
+
+export default function SimpleFooterDemo() {
+  return <Footer variant="simple-centered" />;
+}
+```
+
+### Glass Dock Footer
+
+- Use `variant="glass-dock"` floating glassmorphism bar dock card with backdrop blur.
+- Logo `logo=<img src="/my-logo.svg" />` replaces default brand icon & text with your full custom logo component or image string.
+
+```tsx
+import { Footer } from "@/components/custom/blocks/FooterBlock";
+
+export default function GlassDockFooterDemo() {
+  return <Footer variant="glass-dock" />;
+}
+```
+
+### Neon Glow Pulse Cyberpunk Footer
+
+- Use `variant="neon-glow-pulse"` dark cyberpunk theme with glowing border pulse effect.
+- Logo `logo=<img src="/my-logo.svg" />` replaces default brand icon & text with your full custom logo component or image string.
+
+```tsx
+import { Footer } from "@/components/custom/blocks/FooterBlock";
+
+export default function NeonGlowFooterDemo() {
+  return <Footer variant="neon-glow-pulse" />;
+}
+```
+
+### Quantum Particle Beam Lines Footer
+
+- Use `variant="quantum-particle-beam"` high-energy quantum particle beam lines with glowing neon nodes.
+- Logo `logo=<img src="/my-logo.svg" />` replaces default brand icon & text with your full custom logo component or image string.
+
+```tsx
+import { Footer } from "@/components/custom/blocks/FooterBlock";
+
+export default function QuantumBeamFooterDemo() {
+  return <Footer variant="quantum-particle-beam" />;
+}
+```
+
+## About Shadcn Footer
+
+**What it is.** One `Footer` component that renders nine different footers: a simple centred one, a glass dock, a neon glow pulse, a quantum particle beam, a snapshot card pile, a modern stack of cards, a giant glowing wordmark, an editorial tilted CTA card and an architectural blueprint with liquid ink type. Pass `sections` for the link columns, `socialLinks` for the social row and per-design objects such as `snapshot` or `editorialCta` for the extra copy.
+
+**How it is built.** Plain React and CSS with theme tokens, `lucide-react` icons and the library's Button and Social Links, and no animation library. Motion comes from the CSS and helpers shipped in the block, and `prefers-reduced-motion` is honoured. The accent follows `color`, which takes a preset name or a hex value.
+
+**When to use it.** Use it as the last section of a marketing site, a product site or a store. Pick `simple-centered` or `glass-dock` for a quiet footer, `wordmark-glow` or `architectural-liquid` for a brand-led finish, and `snapshot`, `modern-stack` or `editorial-card` when the footer should carry a call to action.
 
 ## For AI agents
+
+**When to use**
+
+- The closing footer of a landing page, SaaS site, store or portfolio
+- A footer that carries a call to action or a large brand wordmark
+
+**When not to use**
+
+- A top bar or menu: use [Navbar](https://avaraui.com/docs/reactjs/navbar)
+- A sign-up band above the footer: use [Newsletter](https://avaraui.com/docs/reactjs/newsletter) or [CTA Section](https://avaraui.com/docs/reactjs/cta-section)
+
+**Agent notes**
+
+- Import `{ Footer }` from `@/components/custom/blocks/FooterBlock`. It is one registry item; pick the design with `variant`. Ask the user which design they want first.
+- `sections` takes `FooterLinkSection[]` and `socialLinks` takes `SocialLink[]`; both have defaults, so a first render needs neither.
+- Some designs read an extra object: `snapshot`, `wordmarkFooter`, `editorialCta` or `architecturalLiquid`. `wordmark` and `blueprintWordmark` set the giant text.
 
 **Ask before you pick.** This page has 9 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
 
@@ -106,199 +276,6 @@ All 9 options as live previews: https://avaraui.com/view/footer
    - Set these props: `{"variant":"glass-dock"}`
    - Docs: https://avaraui.com/docs/nextjs/footer#glass-dock-footer
 
-## Installation
-
-Add the component by URL — no setup needed:
-
-```bash
-npx shadcn@latest add https://avaraui.com/r/footer.json
-```
-
-Or register the @avara-ui registry once per project and add it by name:
-
-```bash
-npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
-npx shadcn@latest add @avara-ui/footer
-```
-
-## Architectural Blueprint & Liquid Ink Footer (Heron AI Inspired)
-
-- Use `variant="architectural-liquid"` an architectural blueprint drafting grid footer featuring 3D isometric brand cube, technical metrics, and interactive liquid ink typography that organically fills and ripples with fluid physics strictly when hovering directly over the text.
-- Wordmark `blueprintWordmark="Avara UI"` pass any custom wordmark text directly from usage props (defaults to 'Avara UI').
-
-```tsx
-import { Footer } from "@/components/custom/blocks/FooterBlock";
-
-export default function ArchitecturalLiquidFooterDemo() {
-  return (
-    <Footer
-      variant="architectural-liquid"
-      blueprintWordmark="Avara UI"
-      heroTitle="CRAFTED FOR EXTRAORDINARY INTERFACES"
-    />
-  );
-}
-```
-
-## Editorial Tilted Card Footer
-
-- Use `variant="editorial-card"` an architectural grid studio footer with interactive tabs (Newsletter, Colophon, Privacy Policy), live real-time clock, wireframe globe badge, and a shadow-free tilted CTA card that straightens and lifts on hover.
-
-```tsx
-import { Footer } from "@/components/custom/blocks/FooterBlock";
-
-export default function EditorialFooterDemo() {
-  return (
-    <div className="w-full flex items-center justify-center transition-colors">
-      <Footer variant="editorial-card" />
-    </div>
-  );
-}
-```
-
-## Snapshot Footer
-
-- Use `variant="snapshot"` a modern studio footer with sunken interactive cards and an animated say hi sticker that lifts out on hover.
-- Logo `logo=<img src="/my-logo.svg" />` replaces default brand mark with your full custom company logo (image string or JSX element).
-
-```tsx
-import { Footer } from "@/components/custom/blocks/FooterBlock";
-
-export default function SnapshotFooterDemo() {
-  return (
-    <Footer
-      variant="snapshot"
-      brandName="Avara UI"
-      snapshot={{
-        headingLines: ["Design freely.", "Ship extraordinary apps."],
-        taglineLines: ["Modern components.", "Infinite creativity.", "Built for everyone."],
-        address: ["Avara Studio", "Level 4, Innovation Park", "Dhaka 1212, Bangladesh", "+880 1700 000 000"],
-      }}
-    />
-  );
-}
-```
-
-## Modern Stack Footer
-
-- Use `variant="modern-stack"` studio footer with multi-colored cards inspired by modern scroll stack and interactive spring hover physics.
-- Logo `logo=<img src="/my-logo.svg" />` replaces default brand mark with your full custom company logo (image string or JSX element).
-
-```tsx
-import { Footer } from "@/components/custom/blocks/FooterBlock";
-
-export default function ModernStackFooterDemo() {
-  return (
-    <Footer
-      variant="modern-stack"
-      brandName="Avara UI"
-      snapshot={{
-        headingLines: ["Design freely.", "Ship extraordinary apps."],
-        taglineLines: ["Modern components.", "Infinite creativity.", "Built for everyone."],
-        address: ["Avara Studio", "Level 4, Innovation Park", "Dhaka 1212, Bangladesh", "+880 1700 000 000"],
-      }}
-    />
-  );
-}
-```
-
-## Wordmark Glow Footer
-
-- Use `variant="wordmark-glow"` a brand footer with solutions columns, direct contact info, legal row, and a giant wordmark that animates in with a staggered spring bounce on scroll alongside a soft pointer glow.
-- Logo `logo=<img src="/my-logo.svg" />` full brand logo displayed in top header area; customize via logo or brandName.
-
-```tsx
-import { Footer } from "@/components/custom/blocks/FooterBlock";
-
-export default function WordmarkFooterDemo() {
-  return (
-    <Footer
-      variant="wordmark-glow"
-      brandName="Avara UI"
-      tagline="AI first-round screening for recruiters. Avara UI checks every applicant and runs the first interview, day or night."
-      wordmark="Avara UI"
-    />
-  );
-}
-```
-
-## Examples
-
-## Installation
-
-Add the component by URL — no setup needed:
-
-```bash
-npx shadcn@latest add https://avaraui.com/r/footer.json
-```
-
-Or register the @avara-ui registry once per project and add it by name:
-
-```bash
-npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
-npx shadcn@latest add @avara-ui/footer
-```
-
-### Simple Centered Footer
-
-- Use `variant="simple-centered"` for clean, spacious centered brand logo and navigation pills.
-- Logo `logo=<img src="/my-logo.svg" />` replaces default brand icon & text with your full custom logo component or image string.
-
-```tsx
-import { Footer } from "@/components/custom/blocks/FooterBlock";
-
-export default function SimpleFooterDemo() {
-  return <Footer variant="simple-centered" />;
-}
-```
-
-### Glass Dock Footer
-
-- Use `variant="glass-dock"` floating glassmorphism bar dock card with backdrop blur.
-- Logo `logo=<img src="/my-logo.svg" />` replaces default brand icon & text with your full custom logo component or image string.
-
-```tsx
-import { Footer } from "@/components/custom/blocks/FooterBlock";
-
-export default function GlassDockFooterDemo() {
-  return <Footer variant="glass-dock" />;
-}
-```
-
-### Neon Glow Pulse Cyberpunk Footer
-
-- Use `variant="neon-glow-pulse"` dark cyberpunk theme with glowing border pulse effect.
-- Logo `logo=<img src="/my-logo.svg" />` replaces default brand icon & text with your full custom logo component or image string.
-
-```tsx
-import { Footer } from "@/components/custom/blocks/FooterBlock";
-
-export default function NeonGlowFooterDemo() {
-  return <Footer variant="neon-glow-pulse" />;
-}
-```
-
-### Quantum Particle Beam Lines Footer
-
-- Use `variant="quantum-particle-beam"` high-energy quantum particle beam lines with glowing neon nodes.
-- Logo `logo=<img src="/my-logo.svg" />` replaces default brand icon & text with your full custom logo component or image string.
-
-```tsx
-import { Footer } from "@/components/custom/blocks/FooterBlock";
-
-export default function QuantumBeamFooterDemo() {
-  return <Footer variant="quantum-particle-beam" />;
-}
-```
-
-## Features
-
-Discover the key capabilities of the `Footer` component:
-
-Includes Architectural Blueprint Liquid, Editorial Tilted Card, Snapshot, Modern Stack, Wordmark Glow, Simple Centered, Glass Dock, Neon Glow Pulse, and Quantum Particle Beam.
-
-Fluid Tailwind CSS grid and flex layouts built to adapt from 320px mobile viewports up to 4K ultra-wide screens.
-
 ## Props Reference
 
 | Prop | Type | Default | Description |
@@ -316,6 +293,28 @@ Fluid Tailwind CSS grid and flex layouts built to adapt from 320px mobile viewpo
 | `logo` | `React.ReactNode \| string` | Built-in Vector Logo | Custom logo component or image URL string. When provided, replaces the default brand logo area completely across all variants without requiring local icon assets. |
 | `socialLinks` | `SocialLink[]` | X, GitHub, LinkedIn, YouTube, Instagram | The social row, rendered by [Social Links](https://avaraui.com/docs/reactjs/social-links). Each entry is `&#123; network, href, label? &#125;`; pass only the networks you have. |
 | `className` | `string` | `""` | Custom Tailwind CSS class overrides. |
+
+## Works with other components
+
+- Put a [Newsletter](https://avaraui.com/docs/reactjs/newsletter) or [CTA Section](https://avaraui.com/docs/reactjs/cta-section) directly above it to end the page on a sign-up.
+- Pair with [Navbar](https://avaraui.com/docs/reactjs/navbar) so the page opens and closes in one visual language.
+- The social row is [Social Links](https://avaraui.com/docs/reactjs/social-links), installed with the footer.
+
+## Which footer variant do I install?
+
+There is one `footer` item, and `variant` picks the design: `simple-centered`, `glass-dock`, `neon-glow-pulse`, `quantum-particle-beam`, `snapshot`, `modern-stack`, `wordmark-glow`, `editorial-card` or `architectural-liquid`. You install the component once and switch designs with the prop.
+
+## How do I change the accent colour?
+
+Pass `color` with a preset name such as `"indigo"` or `"rose"`, or a hex value. Without it the footer uses your theme's primary.
+
+## How do I set the link columns and social icons?
+
+Pass `sections` as an array of `FooterLinkSection` and `socialLinks` as `SocialLink[]`. The social row defaults to X, GitHub, LinkedIn, YouTube and Instagram pointing at `#`.
+
+## Can I use it without Next.js?
+
+Yes. The block imports nothing from `next/*`, so it works in Vite and any other React setup.
 
 ---
 

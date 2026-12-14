@@ -371,6 +371,10 @@ Archive moves a message to `archive` and delete moves it to `trash`; deleting fr
 
 The layout follows the width of its own container, not the viewport. Under 64rem the folder sidebar is replaced by a menu button that opens the folders and labels as a sheet; it closes when you pick a folder, press Escape or click outside it. Under 48rem `split` also shows one pane at a time, with a back button in the message.
 
+## Where did the Email component go?
+
+`Email` was replaced by `Mailbox`, and its old page now redirects here. `initialMessages` replaces `initialEmails`, `unread` replaces `isRead` (inverted), `starred` replaces `isStarred`, and labels take a `tone` instead of class strings. There are no variants and no `color` prop: it follows your theme tokens. The old `email` item still installs and still exports `EmailApp`, which maps the old data onto `Mailbox`; it is deprecated and will be removed in a later release.
+
 ## Where do the faces and label colours come from?
 
 A message with `avatar` shows that photo; without one, or if it fails to load, the face is the sender's initials on a colour picked from the name, so it stays the same everywhere. Each label takes a `tone` (`rose`, `indigo`, `amber`, `emerald`, `sky` or `slate`), which sets the small dot beside its name.

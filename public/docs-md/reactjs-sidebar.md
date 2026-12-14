@@ -6,220 +6,7 @@ url: https://avaraui.com/docs/nextjs/sidebar
 
 # Shadcn Sidebar
 
-A powerful, composable sidebar component that automatically manages mobile flyout states and desktop collapse logic.
-
-Building a good sidebar is one of the hardest parts of dashboard development. It requires managing state across completely different structural elements, handling viewport resizing, and animating complex CSS properties smoothly. This `SidebarBlock` utilizes React Context to handle all of this internally.
-
-Click the collapse trigger in each preview's header to watch the labels hide and the icons centre — hover a collapsed icon and its label appears in a [Tooltip](https://avaraui.com/docs/reactjs/tooltip). Switch a preview to the phone size and the sidebar becomes a dismissible flyout instead.
-
-## Installation
-
-Add the component by URL — no setup needed:
-
-```bash
-npx shadcn@latest add https://avaraui.com/r/sidebar.json
-```
-
-Or register the @avara-ui registry once per project and add it by name:
-
-```bash
-npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
-npx shadcn@latest add @avara-ui/sidebar
-```
-
-## Categorized Dashboard Sidebar
-
-Modern SaaS sidebar layout with workspace switcher, collapsible category groups, counter badges, and user profile footer.
-
-- Use `variant="categorized"` for a floating rounded store card sidebar with workspace switcher, collapsible categories, and notification badges.
-
-```tsx
-import {
-  CategorizedSidebar,
-  MobileSidebarTrigger,
-  SidebarProvider,
-} from "@/components/custom/blocks/SidebarBlock";
-import { BarChart3, Bell, Box, HelpCircle, LayoutDashboard, Search, Settings, ShoppingBag, Users } from "lucide-react";
-import { useState } from "react";
-
-interface WorkspaceOption {
-  id: string;
-  name: string;
-  badge: "Pro" | "Free";
-  tierDescription: string;
-  isPrivate: boolean;
-  user: string;
-  userEmail: string;
-  totalProfit: string;
-  salesGoal: string;
-  productCount: number;
-  orderCount: number;
-  reportCount: number;
-  teamCount: number;
-}
-
-const WORKSPACES: WorkspaceOption[] = [
-  {
-    id: "avara-pro",
-    name: "Avara UI",
-    badge: "Pro",
-    tierDescription: "Pro Plan",
-    isPrivate: true,
-    user: "Noah Bellingham",
-    userEmail: "noah@avara.design",
-    totalProfit: "$110,450",
-    salesGoal: "80%",
-    productCount: 4,
-    orderCount: 8,
-    reportCount: 2,
-    teamCount: 3,
-  },
-  {
-    id: "avara-free",
-    name: "Avara UI",
-    badge: "Free",
-    tierDescription: "Free Plan",
-    isPrivate: false,
-    user: "Noah Bellingham",
-    userEmail: "noah@avara.design",
-    totalProfit: "$42,300",
-    salesGoal: "65%",
-    productCount: 2,
-    orderCount: 3,
-    reportCount: 1,
-    teamCount: 1,
-  },
-];
-
-export default function CategorizedSidebarDemo() {
-  const [activeRoute, setActiveRoute] = useState("Dashboard");
-  const [selectedWorkspace, setSelectedWorkspace] = useState<WorkspaceOption>(WORKSPACES[0]);
-
-  return (
-    <div className="w-full h-[680px] border border-border rounded-2xl overflow-hidden relative">
-      <SidebarProvider color="primary" defaultExpanded={true} className="min-h-full h-full">
-        <CategorizedSidebar
-          workspace={selectedWorkspace}
-          workspaces={WORKSPACES}
-          onWorkspaceChange={(ws) => setSelectedWorkspace(ws as WorkspaceOption)}
-          activeRoute={activeRoute}
-          onRouteChange={setActiveRoute}
-          groups={[
-            {
-              label: "MENU",
-              items: [
-                {
-                  id: "Dashboard",
-                  label: "Dashboard",
-                  icon: <LayoutDashboard className="w-4 h-4" />,
-                },
-                {
-                  id: "Products",
-                  label: "Products",
-                  icon: <Box className="w-4 h-4" />,
-                  badge: selectedWorkspace.productCount,
-                },
-                {
-                  id: "Orders",
-                  label: "Orders & Invoices",
-                  icon: <ShoppingBag className="w-4 h-4" />,
-                  badge: selectedWorkspace.orderCount,
-                },
-                {
-                  id: "Analytics",
-                  label: "Sales Analytics",
-                  icon: <BarChart3 className="w-4 h-4" />,
-                },
-                {
-                  id: "Insights",
-                  label: "Customer Insights",
-                  icon: <Users className="w-4 h-4" />,
-                },
-                {
-                  id: "Reports",
-                  label: "Reports",
-                  icon: <BarChart3 className="w-4 h-4" />,
-                  badge: selectedWorkspace.reportCount,
-                },
-              ],
-            },
-            {
-              label: "OTHERS",
-              items: [
-                {
-                  id: "Settings",
-                  label: "Settings",
-                  icon: <Settings className="w-4 h-4" />,
-                },
-                {
-                  id: "Team",
-                  label: "Team Members",
-                  icon: <Users className="w-4 h-4" />,
-                  badge: selectedWorkspace.teamCount,
-                },
-                {
-                  id: "Help",
-                  label: "Help Center",
-                  icon: <HelpCircle className="w-4 h-4" />,
-                },
-              ],
-            },
-          ]}
-        />
-
-        <div className="flex-1 flex flex-col min-w-0 bg-background">
-          <header className="h-16 flex items-center justify-between px-6 border-b border-border bg-background">
-            <div className="flex items-center gap-3">
-              <MobileSidebarTrigger className="md:hidden" />
-              <h1 className="text-lg font-semibold text-foreground">
-                Dashboard
-              </h1>
-            </div>
-            <div className="flex items-center gap-4">
-              <Search className="w-5 h-5 text-muted-foreground" />
-              <Bell className="w-5 h-5 text-muted-foreground" />
-              <div className="w-8 h-8 rounded-full bg-muted" />
-            </div>
-          </header>
-
-          <main className="flex-1 p-6 overflow-y-auto">
-            <div className="space-y-4">
-              <div>
-                <p className="text-xs text-muted-foreground">
-                  {selectedWorkspace.name} &gt; {activeRoute}
-                </p>
-                <h2 className="text-xl font-bold tracking-tight text-foreground mt-0.5">
-                  Welcome Back, {selectedWorkspace.user} 👋
-                </h2>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="p-4 rounded-xl border border-border bg-card">
-                  <span className="text-xs font-semibold text-muted-foreground">
-                    Total Profit
-                  </span>
-                  <p className="text-2xl font-bold text-foreground mt-2">
-                    {selectedWorkspace.totalProfit}
-                  </p>
-                </div>
-                <div className="p-4 rounded-xl border border-border bg-card">
-                  <span className="text-xs font-semibold text-muted-foreground">
-                    Sales Goal
-                  </span>
-                  <p className="text-2xl font-bold text-foreground mt-2">
-                    {selectedWorkspace.salesGoal}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </main>
-        </div>
-      </SidebarProvider>
-    </div>
-  );
-}
-```
-
-## Examples
+A composable app sidebar with a collapsing rail on desktop and a flyout on mobile.
 
 ## Installation
 
@@ -673,6 +460,32 @@ export default function RailLayout() {
 }
 ```
 
+## About Shadcn Sidebar Section
+
+**What it is.** A sidebar built from parts: `SidebarProvider`, `Sidebar`, `SidebarHeader`, `SidebarContent`, `SidebarGroup`, `SidebarItem` and `SidebarFooter`, plus ready layouts `CategorizedSidebar` and `CurvedWaveSidebar`. It collapses to an icon rail on desktop, and a collapsed icon shows its label in a [Tooltip](https://avaraui.com/docs/reactjs/tooltip). On a phone it becomes a dismissible flyout.
+
+**How it is built.** Plain React and CSS with theme tokens, with the library's Tooltip, and no animation library. A React context inside `SidebarProvider` holds the open state, so the trigger, the groups and the mobile flyout stay in sync with no wiring. `variant` takes `attached` or `floating`.
+
+**When to use it.** Use it for the navigation of a dashboard or admin app. Use `CategorizedSidebar` for a workspace with grouped routes, and `CurvedWaveSidebar` for a compact icon rail with a curved indicator.
+
+## For AI agents
+
+**When to use**
+
+- The primary navigation of a dashboard, admin panel or SaaS app
+- A collapsible rail that turns into a flyout on mobile
+
+**When not to use**
+
+- A top navigation bar for a marketing site: use [Navbar](https://avaraui.com/docs/reactjs/navbar)
+- An on-page outline of headings: use [Table of Contents](https://avaraui.com/docs/reactjs/table-of-contents)
+
+**Agent notes**
+
+- Import the parts from `@/components/custom/blocks/SidebarBlock`. Wrap everything in `SidebarProvider`; the trigger and the mobile trigger read it.
+- `CategorizedSidebar` takes route groups (`SidebarRouteGroup[]`) and workspaces. `CurvedWaveSidebar` takes `WaveSidebarItem[]`.
+- `Sidebar` takes `variant="attached" | "floating"`. Groups take `collapsible` and `defaultOpen`.
+
 ## Props Reference
 
 | Component | Prop | Type | Description |
@@ -693,6 +506,28 @@ export default function RailLayout() {
 | `CurvedSidebar` | `onRouteChange` | `(routeId: string) => void` | Callback fired when an item is clicked. |
 | `CurvedSidebar` | `waveColor` | `string` | Optional custom color class. Defaults to theme primary. |
 | All Components | `className` | `string` | Standard Tailwind overrides for layout, margin, or padding. |
+
+## Works with other components
+
+- Use it around [Dashboard](https://avaraui.com/docs/reactjs/dashboard) or [Support Dashboard](https://avaraui.com/docs/reactjs/support-dashboard) as the app shell.
+- Add [Tooltip](https://avaraui.com/docs/reactjs/tooltip) labels to a collapsed rail; the sidebar installs it for you.
+- For top-of-page navigation on a marketing site use [Navbar](https://avaraui.com/docs/reactjs/navbar).
+
+## How do I collapse the sidebar?
+
+Place a `SidebarTrigger` in the header. Labels hide and the icons centre, and hovering a collapsed icon shows its label in a tooltip.
+
+## What happens on a phone?
+
+Below the mobile breakpoint the sidebar becomes a dismissible flyout, opened with `MobileSidebarTrigger` and closed with the close button in the header.
+
+## Do I have to wire state between the parts?
+
+No. `SidebarProvider` holds the state in a React context, so the trigger, groups and mobile flyout stay in sync.
+
+## Can I use it without Next.js?
+
+Yes. The block imports nothing from `next/*`, so it works in Vite and any other React setup.
 
 ---
 

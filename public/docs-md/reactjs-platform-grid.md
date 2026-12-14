@@ -6,9 +6,7 @@ url: https://avaraui.com/docs/nextjs/platform-grid
 
 # Shadcn Platform Grid
 
-Everything a product offers, as one hairline grid: small tiles with an icon and a name, and a few 2×2 features that show a piece of the product on a tilting card. The tiles rise in as a wave from the centre when the section scrolls into view, and a soft spotlight then follows the pointer across the grid.
-
-`PlatformGrid` is built on [Tilted Card](https://avaraui.com/docs/reactjs/tilted-card), which installs alongside. Every cell is a named part — `Tile`, `Feature` — with `Mock` and `Pill` for what goes on a feature's card. The example's platform marks come from the library's `icons` item.
+A hairline grid of product tiles and 2×2 features, with a pointer spotlight.
 
 ## Installation
 
@@ -217,21 +215,31 @@ export default function Platform() {
 }
 ```
 
-## How the grid packs
+## About Shadcn Platform Grid
 
-The grid is `grid-auto-flow: dense`: cells are placed in source order into the first slot they fit, and a 2×2 feature that will not fit on the current row is held until it does while smaller tiles fill in behind it. At eight columns the example's features land in the middle because they are listed after the second tile of the second row; at four columns they simply pack where they fit. Order your children for the widest layout and let the narrower ones sort themselves out.
+**What it is.** Everything a product offers as one hairline grid: small tiles with an icon and a name, and a few 2×2 features that show a piece of the product on a tilting card. The tiles rise in as a wave from the centre when the section scrolls into view, then a soft spotlight follows the pointer.
 
-Every tile is `aspect-square`, so a feature spanning two columns is exactly two tiles tall and the rows stay even. Hairlines are drawn as each tile's right and bottom border, with the grid supplying the top and left edge, so there is one line between any two cells and never a double.
+**How it is built.** It is built on [Tilted Card](https://avaraui.com/docs/reactjs/tilted-card) for the feature cards, and platform marks come from the library's `icons` item. Everything else is Tailwind with theme tokens and no animation library. The spotlight is two CSS variables written to the grid element, so moving the mouse never re-renders the tiles. Reduced motion skips the wave and the spotlight.
 
-## Features
+**When to use it.** Use it for an integrations or "works with" section, a feature catalogue or a tools directory. Cells are named parts (`Tile`, `Feature`, plus `Mock` and `Pill` for a feature's card). Tiles with an `href` are real links.
 
-Tilted Card gives the featured cards their tilt and glare and installs with this item; the platform marks are Icons. Everything else is Tailwind.
+## For AI agents
 
-A single wave from the centre when the section appears, then nothing moves unless you do: a spotlight tracks the pointer, tiles answer hover, features tilt. Reduced motion skips the wave and the spotlight.
+**When to use**
 
-The spotlight is two CSS variables written straight to the grid element, so moving the mouse never re-renders fifty tiles.
+- An integrations, platforms or tools catalogue on a landing page
+- A feature grid that mixes small tiles with a few highlighted features
 
-Tiles with an href are real links with a visible focus state; hover and focus share the same treatment. Hairlines, tints and the feature gradient all have dark counterparts.
+**When not to use**
+
+- A bento layout of mixed marketing cards: use [Bento Showcase](https://avaraui.com/docs/reactjs/bento-showcase)
+- A flow from sources to results: use [Data Flow](https://avaraui.com/docs/reactjs/data-flow)
+
+**Agent notes**
+
+- Import `{ PlatformGrid }` and its `Tile` and `Feature` parts from `@/components/custom/blocks/PlatformGridBlock`. `heading` is required.
+- Order the children for the widest layout. The grid uses `grid-auto-flow: dense` and sorts narrower layouts itself.
+- `accent` colours the spotlight and hovered icons; `reveal` and `fadeEdges` tune the entrance and edges.
 
 ## Props Reference
 
@@ -260,6 +268,34 @@ Tiles with an href are real links with a visible focus state; hover and focus sh
 ### PlatformGrid.Mock and PlatformGrid.Pill
 
 `Mock` is a small white card with a little padding and a vertical gap between its children. `Pill` takes a `tone` — `"ink"` (default, solid black), `"accent"` (the primary colour) or `"soft"` (a grey chip) — and both accept `className`.
+
+## Works with other components
+
+- Pair with [Data Flow](https://avaraui.com/docs/reactjs/data-flow) to show how the platforms connect.
+- Use [Bento Showcase](https://avaraui.com/docs/reactjs/bento-showcase) for a looser marketing grid.
+- Its feature cards are [Tilted Card](https://avaraui.com/docs/reactjs/tilted-card).
+
+## How the grid packs
+
+The grid is `grid-auto-flow: dense`: cells are placed in source order into the first slot they fit, and a 2×2 feature that will not fit on the current row is held until it does while smaller tiles fill in behind it. At eight columns the example's features land in the middle because they are listed after the second tile of the second row; at four columns they simply pack where they fit. Order your children for the widest layout and let the narrower ones sort themselves out.
+
+Every tile is `aspect-square`, so a feature spanning two columns is exactly two tiles tall and the rows stay even. Hairlines are drawn as each tile's right and bottom border, with the grid supplying the top and left edge, so there is one line between any two cells and never a double.
+
+## Why is every tile square?
+
+Every tile is `aspect-square`, so a feature spanning two columns is exactly two tiles tall and the rows stay even.
+
+## Can tiles be links?
+
+Yes. A tile with an `href` is a real link with a visible focus state, and hover and focus share one treatment.
+
+## What does reduced motion change?
+
+The entrance wave and the pointer spotlight are skipped.
+
+## Can I use it without Next.js?
+
+Yes. The block imports nothing from `next/*`, so it works in Vite and any other React setup.
 
 ---
 

@@ -54,11 +54,11 @@ different animation library.
 
 **Marketing Sections**
 
-- [Newsletter](https://avaraui.com/docs-md/nextjs-newsletter.md): A sign-up section in three layouts. Portraits puts four readers' faces around a centred form on a soft panel and lets them drift with the pointer. (Motion build available)
+- [Newsletter](https://avaraui.com/docs-md/nextjs-newsletter.md): A newsletter sign-up section in three layouts, built from the library's own pieces. (Motion build available)
 
 **More Sections**
 
-- [Top Destinations](https://avaraui.com/docs-md/nextjs-top-destinations.md): A dual-row scroll-driven destination showcase. As the user scrolls down the page, two parallel rows of destination cards travel in opposite… (Motion build available)
+- [Top Destinations](https://avaraui.com/docs-md/nextjs-top-destinations.md): Two rows of destination cards that scroll in opposite directions as the page scrolls. (Motion build available)
 
 ## What is a Motion build?
 
