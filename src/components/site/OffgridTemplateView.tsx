@@ -10,7 +10,15 @@ import {
   useSpring,
   useTransform,
 } from "motion/react";
-import { ArrowDown, ArrowUpRight, ChevronLeft, ChevronRight, Menu, X } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  Menu,
+  Quote,
+  X,
+} from "lucide-react";
 import {
   TemplatePage,
   type TemplatePreviewTab,
@@ -172,7 +180,7 @@ interface OffgridStoryItem {
 const OFFGRID_STORIES: OffgridStoryItem[] = [
   {
     id: "story-1",
-    quote: "“Offgrid is a brand that understands youth culture.”",
+    quote: "Offgrid is a brand that understands youth culture.",
     author: "— Aiden K., New York",
     cardTop: "OFFGRID",
     cardBottom: "OWNERS' CLUB",
@@ -185,7 +193,7 @@ const OFFGRID_STORIES: OffgridStoryItem[] = [
   },
   {
     id: "story-2",
-    quote: "“Every piece feels built for late nights and real movement.”",
+    quote: "Every piece feels built for late nights and real movement.",
     author: "— Maya R., London",
     cardTop: "LONDON",
     cardBottom: "ARCHIVE 04",
@@ -198,7 +206,7 @@ const OFFGRID_STORIES: OffgridStoryItem[] = [
   },
   {
     id: "story-3",
-    quote: "“Clean silhouettes, heavy fabrics, zero noise.”",
+    quote: "Clean silhouettes, heavy fabrics, zero noise.",
     author: "— Kenji T., Tokyo",
     cardTop: "TOKYO",
     cardBottom: "NIGHT SHIFT",
@@ -272,6 +280,16 @@ function OffgridLandingPreview({
   const collectiveHeadingInView = useInView(collectiveHeadingRef, {
     once: false,
     amount: 0.3,
+  });
+  const storyTopRef = useRef<HTMLDivElement>(null);
+  const storyTopInView = useInView(storyTopRef, {
+    once: false,
+    amount: 0.25,
+  });
+  const storyBottomRef = useRef<HTMLDivElement>(null);
+  const storyBottomInView = useInView(storyBottomRef, {
+    once: false,
+    amount: 0.25,
   });
   const dragStateRef = useRef({ isDown: false, startX: 0, scrollLeft: 0 });
   const currentCollection = OFFGRID_COLLECTIONS[activeCollectionIdx];
@@ -1750,17 +1768,58 @@ function OffgridLandingPreview({
         <div className="mx-auto w-full max-w-[1440px]">
           <div className="grid grid-cols-1 items-stretch gap-6 @md:grid-cols-12 @md:gap-8 @lg:gap-10">
             {/* Left Column: Quote + Nav Arrows + Bottom Square Card & CTA */}
-            <div className="flex flex-col justify-between gap-8 @md:col-span-6">
-              <div>
+            <div className="relative z-10 flex flex-col justify-between gap-8 @md:col-span-6">
+              <motion.div
+                ref={storyTopRef}
+                initial={prefersReducedMotion ? false : { opacity: 0, x: -40 }}
+                animate={
+                  prefersReducedMotion || storyTopInView
+                    ? { opacity: 1, x: 0 }
+                    : { opacity: 0, x: -40 }
+                }
+                transition={{
+                  duration: 0.75,
+                  delay: 0.35,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+              >
                 <p
                   className={cn(
-                    "border-b pb-3 text-[9px] tracking-[0.14em] uppercase opacity-75 @md:pb-4 @md:text-[10px]",
-                    isDark ? "border-white/12" : "border-black/10",
+                    "overflow-hidden pb-3 text-[10.5px] tracking-[0.14em] uppercase @md:pb-4 @md:text-[12px]",
                     geistMono.className,
                   )}
                 >
-                  (TAKE PART IN THE STORY)
+                  <motion.span
+                    initial={
+                      prefersReducedMotion ? false : { y: "115%", opacity: 0 }
+                    }
+                    animate={
+                      prefersReducedMotion || storyTopInView
+                        ? { y: "0%", opacity: 1 }
+                        : { y: "115%", opacity: 0 }
+                    }
+                    transition={{
+                      duration: 0.65,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className="block"
+                  >
+                    (TAKE PART IN THE STORY)
+                  </motion.span>
                 </p>
+                <motion.div
+                  initial={prefersReducedMotion ? false : { width: "18%" }}
+                  animate={
+                    prefersReducedMotion || storyTopInView
+                      ? { width: "100%" }
+                      : { width: "18%" }
+                  }
+                  transition={{ duration: 2.0, ease: [0.22, 1, 0.36, 1] }}
+                  className={cn(
+                    "border-t",
+                    isDark ? "border-white/[0.08]" : "border-black/[0.06]",
+                  )}
+                />
 
                 <AnimatePresence mode="wait">
                   <motion.h2
@@ -1779,19 +1838,36 @@ function OffgridLandingPreview({
                     transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
                     className="mt-4 max-w-[540px] text-[1.6rem] leading-[1.04] font-medium tracking-[-0.04em] @sm:text-[1.95rem] @md:mt-5 @md:text-[2.15rem] @4xl:text-[2.95rem]"
                   >
+                    <Quote
+                      aria-hidden="true"
+                      className="mr-1.5 inline-block size-4 -translate-y-2 rotate-180 fill-current stroke-none @md:size-5"
+                    />
                     {currentStory.quote}
+                    <Quote
+                      aria-hidden="true"
+                      className="ml-1.5 inline-block size-4 translate-y-0.5 fill-current stroke-none @md:size-5"
+                    />
                   </motion.h2>
                 </AnimatePresence>
 
                 {/* Hairline + Prev / Next Circle Buttons */}
                 <div className="mt-3 flex items-center gap-4 @md:mt-4">
-                  <span
-                    aria-hidden="true"
-                    className={cn(
-                      "h-[1px] flex-1",
-                      isDark ? "bg-white/12" : "bg-black/10",
-                    )}
-                  />
+                  <div className="flex-1">
+                    <motion.span
+                      aria-hidden="true"
+                      initial={prefersReducedMotion ? false : { width: "18%" }}
+                      animate={
+                        prefersReducedMotion || storyTopInView
+                          ? { width: "100%" }
+                          : { width: "18%" }
+                      }
+                      transition={{ duration: 2.0, ease: [0.22, 1, 0.36, 1] }}
+                      className={cn(
+                        "block h-[1px]",
+                        isDark ? "bg-white/[0.08]" : "bg-black/[0.06]",
+                      )}
+                    />
+                  </div>
                   <div className="flex shrink-0 items-center gap-2">
                     <button
                     type="button"
@@ -1831,11 +1907,29 @@ function OffgridLandingPreview({
                   </button>
                   </div>
                 </div>
-              </div>
+              </motion.div>
 
               {/* Bottom Split: Square Card | Copy + Pill CTA */}
-              <div className="grid grid-cols-12 items-end gap-3.5 @sm:gap-5">
-                <div className="col-span-6">
+              <div
+                ref={storyBottomRef}
+                className="grid grid-cols-12 items-end gap-3.5 @sm:gap-5"
+              >
+                <motion.div
+                  initial={
+                    prefersReducedMotion ? false : { opacity: 0, x: 160 }
+                  }
+                  animate={
+                    prefersReducedMotion || storyBottomInView
+                      ? { opacity: 1, x: 0 }
+                      : { opacity: 0, x: 160 }
+                  }
+                  transition={{
+                    duration: 0.7,
+                    delay: 0.1,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="relative z-20 col-span-6 will-change-transform"
+                >
                   <div className="group relative aspect-square w-full overflow-hidden rounded-[12px] bg-[#c8bdb2] @md:rounded-[16px]">
                     <AnimatePresence mode="wait">
                       <motion.img
@@ -1869,19 +1963,71 @@ function OffgridLandingPreview({
                       </span>
                     </div>
                   </div>
-                </div>
+                </motion.div>
 
-                <div className="col-span-6">
-                  <p className="text-[10px] leading-[1.3] font-semibold italic tracking-[-0.01em] @sm:text-[11px] @md:text-[11.5px]">
+                <div className="relative z-10 col-span-6">
+                  <motion.p
+                    initial={
+                      prefersReducedMotion ? false : { opacity: 0, x: -200 }
+                    }
+                    animate={
+                      prefersReducedMotion || storyBottomInView
+                        ? { opacity: 1, x: 0 }
+                        : { opacity: 0, x: -200 }
+                    }
+                    transition={{
+                      duration: 0.7,
+                      delay: 0.35,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className="text-[10px] leading-[1.3] font-semibold italic tracking-[-0.01em] @sm:text-[11px] @md:text-[11.5px]"
+                  >
                     Not just clothing — but style language.
-                  </p>
+                  </motion.p>
                   <p className="mt-2 text-[9.5px] leading-[1.45] tracking-[-0.01em] opacity-75 @sm:mt-2.5 @sm:text-[10.5px] @sm:leading-[1.5] @md:text-[11px]">
-                    Concrete collection from oversized tees with bold
-                    statements, outerwear built for movement and expression,
-                    minimalist accessories.
+                    {[
+                      "Concrete collection from oversized tees with bold",
+                      "statements, outerwear built for movement and",
+                      "expression, minimalist accessories.",
+                    ].map((line, idx) => (
+                      <motion.span
+                        key={line}
+                        initial={
+                          prefersReducedMotion
+                            ? false
+                            : { opacity: 0, x: -200 }
+                        }
+                        animate={
+                          prefersReducedMotion || storyBottomInView
+                            ? { opacity: 1, x: 0 }
+                            : { opacity: 0, x: -200 }
+                        }
+                        transition={{
+                          duration: 0.7,
+                          delay: 0.45 + idx * 0.1,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
+                        className="block"
+                      >
+                        {line}
+                      </motion.span>
+                    ))}
                   </p>
-                  <a
+                  <motion.a
                     href="#offgrid-collective"
+                    initial={
+                      prefersReducedMotion ? false : { opacity: 0, x: -200 }
+                    }
+                    animate={
+                      prefersReducedMotion || storyBottomInView
+                        ? { opacity: 1, x: 0 }
+                        : { opacity: 0, x: -200 }
+                    }
+                    transition={{
+                      duration: 0.7,
+                      delay: 0.75,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
                     className={cn(
                       "group mt-3.5 inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-[10px] font-medium tracking-[-0.01em] transition-colors @sm:mt-4 @sm:px-4 @sm:text-[10.5px] @md:px-5 @md:py-2.5",
                       isDark
@@ -1894,13 +2040,22 @@ function OffgridLandingPreview({
                       className="size-3 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                       strokeWidth={1.9}
                     />
-                  </a>
+                  </motion.a>
                 </div>
               </div>
             </div>
 
-            {/* Right Column: Tall Feature Portrait */}
-            <div className="@md:col-span-6">
+            {/* Right Column: Tall Feature Portrait (starts on left, slides right) */}
+            <motion.div
+              initial={prefersReducedMotion ? false : { x: "-105%" }}
+              animate={
+                prefersReducedMotion || storyTopInView
+                  ? { x: "0%" }
+                  : { x: "-105%" }
+              }
+              transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
+              className="relative z-30 will-change-transform @md:col-span-6"
+            >
               <div className="group relative aspect-[4/4.7] h-full w-full overflow-hidden rounded-[14px] bg-[#d8d8d6] @md:rounded-[18px]">
                 <AnimatePresence mode="wait">
                   <motion.img
@@ -1926,7 +2081,7 @@ function OffgridLandingPreview({
                   {currentStory.author}
                 </span>
               </div>
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
