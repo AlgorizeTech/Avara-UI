@@ -1,14 +1,12 @@
 ---
 title: "Shadcn Audio Player"
-description: "An audio player with artwork, transport, scrubber and volume — in a hero card or a compact bar. Free shadcn/ui component for React and Tailwind CSS."
+description: "Shadcn Audio Player. Audio players with artwork, transport, scrubber and volume: a curved track dial, a neumorphic deck, liquid glass, a vinyl mix card."
 url: https://avaraui.com/docs/nextjs/audio-player
 ---
 
 # Shadcn Audio Player
 
-An audio player with artwork, transport, scrubber and volume — in a hero card or a compact bar. Built on a plain `<audio>` element with no player library.
-
-`AudioPlayer` is a separate component with the same visual language. It wraps a plain `<audio>` element and mirrors that element's events, so the UI stays correct when a media key or the OS changes playback.
+Audio players with artwork, transport, scrubber and volume: a curved track dial, a neumorphic deck, liquid glass, a vinyl mix card, plus a hero card and a compact bar. Built on a plain `<audio>` element, no player library.
 
 ## Installation
 
@@ -122,7 +120,7 @@ export default function PlyrAudioHero() {
 
 **How it is built.** The `<audio>` element is the source of truth. The component listens to its `play`, `pause`, `timeupdate`, `volumechange` and `ended` events, so media keys and the OS keep the UI correct. The accent comes from `--theme-color`, falling back to `--primary`. `PlyrPlayer` with `mediaType="audio"` is the alternative.
 
-**When to use it.** Use it for podcast episodes, music previews, voiceover tracks and sticky footer audio bars.
+**When to use it.** Use it for podcast episodes, music previews, voiceover tracks and sticky footer audio bars. The four designed players (`audio-player-arc`, `-deck`, `-glass`, `-vinyl`) are separate items for music pages where the player is the feature; they take a `tracks` playlist, and their waveform, cover or ring follows the real loudness through a Web Audio analyser. The analyser needs audio served with CORS headers; without them playback is unchanged and a synthesised level drives the effect.
 
 ## For AI agents
 
@@ -142,18 +140,19 @@ export default function PlyrAudioHero() {
 - It plays a single `<source>`, so there is no playlist. Change `audioUrl` to switch tracks and use `onEnded` to advance your own queue.
 - `onPlay` and `onPause` fire only from the player's own Play and Pause button. For media keys, only `onEnded` fires, so use native `<audio>` events if you need every change.
 - For a Plyr control bar across audio and video, install `video-player-plyr` and pass `mediaType="audio"` instead.
+- The designed players are the agent's choice only when the user asks for that look. Ask which one they want: `audio-player-arc` (curved track dial), `audio-player-deck` (neumorphic knobs), `audio-player-glass` (refractive glass), `audio-player-vinyl` (mix card). Each takes `tracks: { title, artist, src, cover? }[]`, exports `AudioPlayerDeck`, `AudioPlayerArc`, `AudioPlayerVinyl` or `AudioPlayerGlass` from its own `…Block` file, and scales to its container.
 
-**Ask before you pick.** This page has 3 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+**Ask before you pick.** This page has 7 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
 
-All 3 options as live previews: https://avaraui.com/view/audio-player
+All 7 options as live previews: https://avaraui.com/view/audio-player
 
-**When to use it.** Playing audio on a page. Choose between a hero card with artwork, a compact bar, or Plyr's control bar.
+**When to use it.** Playing audio on a page. Choose between a hero card with artwork, a compact bar, Plyr's control bar, or one of four designed players where the player is the feature.
 
 **Gotchas:**
 
 - Two of the three are one item (`audio-player`), chosen with its `variant` prop. The Plyr audio player is a separate item, `video-player-plyr`.
 
-### The 3 variants
+### The 7 variants
 
 1. **Audio hero** (`hero`): The default: artwork beside its own transport, scrubber and volume.
    - Live: https://avaraui.com/view/audio-player/hero
@@ -179,6 +178,38 @@ All 3 options as live previews: https://avaraui.com/view/audio-player
    - Install: `npx shadcn@latest add @avara-ui/video-player-plyr`
    - Set these props: `{"mediaType":"audio"}`
    - Docs: https://avaraui.com/docs/nextjs/audio-player#plyr-audio
+4. **Neumorphic deck** (`deck`): Two dial knobs for volume and bass, a live waveform and a raised seek plate on a soft grey deck.
+   - Live: https://avaraui.com/view/audio-player/deck
+   - Best for: a music or DJ page that wants tactile controls
+   - Avoid if: you need a small footprint
+   - Traits: knobs, waveform follows loudness, bass shelf
+   - Install: `npx shadcn@latest add @avara-ui/audio-player-deck`
+   - Set these props: `{}`
+   - Docs: https://avaraui.com/docs/nextjs/audio-player#neumorphic-deck
+5. **Curved track dial** (`arc`): A phone-sized player: tracks fan around a dial over a blurred cover, with an arched seek line.
+   - Live: https://avaraui.com/view/audio-player/arc
+   - Best for: a mobile-style music screen
+   - Avoid if: you need a wide layout
+   - Traits: track dial, blurred cover, glass transport
+   - Install: `npx shadcn@latest add @avara-ui/audio-player-arc`
+   - Set these props: `{}`
+   - Docs: https://avaraui.com/docs/nextjs/audio-player#curved-track-dial
+6. **Vinyl mix card** (`vinyl`): A collectible card with a spinning cover disc, a curator pill and a handwritten title.
+   - Live: https://avaraui.com/view/audio-player/vinyl
+   - Best for: a shared mix or playlist card
+   - Avoid if: you want neutral, quiet chrome
+   - Traits: spinning disc, script title, curator pill
+   - Install: `npx shadcn@latest add @avara-ui/audio-player-vinyl`
+   - Set these props: `{}`
+   - Docs: https://avaraui.com/docs/nextjs/audio-player#vinyl-mix-card
+7. **Liquid glass card** (`glass`): A refractive glass card over a dark scene with a hairline seek and a ringed play button.
+   - Live: https://avaraui.com/view/audio-player/glass
+   - Best for: a dark hero or app screen with a visual backdrop
+   - Avoid if: your page is light and flat
+   - Traits: refractive glass, equaliser glyph, dark scene
+   - Install: `npx shadcn@latest add @avara-ui/audio-player-glass`
+   - Set these props: `{}`
+   - Docs: https://avaraui.com/docs/nextjs/audio-player#liquid-glass-card
 
 ## Props Reference
 
@@ -197,11 +228,28 @@ All 3 options as live previews: https://avaraui.com/view/audio-player
 | `enableGlow` | `boolean` | `true` | Ambient blur gradient behind the card. |
 | `onPlay` / `onPause` / `onEnded` | `() => void` | `undefined` | Playback callbacks. `onPlay` and `onPause` fire from the player's own Play and Pause button; `onEnded` fires when the track ends. |
 
+### Designed players
+
+`AudioPlayerDeck`, `AudioPlayerArc`, `AudioPlayerVinyl` and `AudioPlayerGlass` share a base. Each also accepts the usual `div` props such as `className`.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `tracks` | `{ title, artist, src, cover? }[]` | Two or four sample tracks | The playlist. `cover` is used by arc, vinyl and glass. Serve `src` with CORS for real loudness. |
+| `onTrackChange` | `(index: number) => void` | `undefined` | Runs when the active track changes. |
+| `defaultVolume` / `defaultBass` / `playlist` | `number` / `number` / `string` | `0.62` / `0.45` / `"Chill Vibes"` | Deck only: start values of the two knobs and the playlist chip label. |
+| `defaultIndex` / `heading` / `onClose` | `number` / `string` / `() => void` | `0` / `"Music"` / `undefined` | Arc only: starting track, title above the dial, and the corner chevron (hidden without `onClose`). |
+| `curator` / `tag` / `mixLabel` / `year` / `brand` / `onShare` | `object` / `string` / `() => void` | Sample copy | Vinyl only: the pill, the label over the heart, the printed text and the share handler. |
+| `scene` | `boolean` | `true` | Glass only: draw the dark scene behind the card. |
+
 ## Works with other components
 
 - [Voice Note](https://avaraui.com/docs/reactjs/voice-note) for hold-to-record audio capture, where `AudioPlayer` only plays files.
 - [Video Player](https://avaraui.com/docs/reactjs/video-player) for video heroes, and for the Plyr player that also has an audio layout.
 - [Drawer](https://avaraui.com/docs/reactjs/drawer) to tuck a player into a slide-in panel, for example the `"bar"` variant in a bottom drawer.
+
+## Why does the designed player's waveform not follow the music?
+
+The deck, arc, vinyl and glass players read loudness from a Web Audio `AnalyserNode`, which only works on audio served with CORS headers (`Access-Control-Allow-Origin`). When the file has none, the element reloads without `crossorigin`, plays normally, and the effects run on a synthesised level instead of the signal. Host the file yourself or on a CORS-enabled CDN for the real thing.
 
 ## Does AudioPlayer stay in sync with keyboard media keys?
 

@@ -7,7 +7,7 @@ import type { PageVariants } from "./types";
  */
 export const bookAppointment: PageVariants = {
   slug: "book-appointment",
-  intro: "A booking page for a practitioner: portrait and contact details, scores as stars, two small charts and a day and time booker. Two surface treatments.",
+  intro: "A booking page for a practitioner: portrait beside a day and time booker, then a services price list. Two surface treatments.",
   gotchas: [
     "Both are looks of the one `book-appointment` item: install it once and set `variant` from the index (the glass look needs none). The booker itself is the same in both.",
   ],

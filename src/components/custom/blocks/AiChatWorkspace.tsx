@@ -62,6 +62,8 @@ import {
   useState,
 } from "react";
 import { bezierEase } from "./gsap-motion";
+import { Dialog, DialogBody, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "./DialogBlock";
+import { ConversationTimeline, type TimelineCheckpoint } from "./ConversationTimelineBlock";
 import { useSurface } from "./glass-panel-context";
 import { MOTION_EASE, springEase, springLinear } from "./motion-curves";
 
@@ -262,6 +264,7 @@ type Theme = Record<string, string>;
 
 const colorThemes: Record<string, Record<string, string>> = {
   primary: {
+    accentVar: "var(--primary)",
     primaryText: "text-primary",
     primaryBg: "bg-primary hover:bg-primary/90 text-primary-foreground",
     primaryHover: "hover:text-primary hover:bg-primary/10",
@@ -273,6 +276,7 @@ const colorThemes: Record<string, Record<string, string>> = {
     inputBorder: "border-primary/30",
   },
   indigo: {
+    accentVar: "var(--color-indigo-500)",
     primaryText: "text-indigo-500 dark:text-indigo-400",
     primaryBg: "bg-indigo-500 hover:bg-indigo-600 text-white",
     primaryHover:
@@ -286,6 +290,7 @@ const colorThemes: Record<string, Record<string, string>> = {
     inputBorder: "border-indigo-300 dark:border-indigo-500/50",
   },
   rose: {
+    accentVar: "var(--color-rose-500)",
     primaryText: "text-rose-500 dark:text-rose-400",
     primaryBg: "bg-rose-500 hover:bg-rose-600 text-white",
     primaryHover:
@@ -298,6 +303,7 @@ const colorThemes: Record<string, Record<string, string>> = {
     inputBorder: "border-rose-300 dark:border-rose-500/50",
   },
   emerald: {
+    accentVar: "var(--color-emerald-500)",
     primaryText: "text-emerald-500 dark:text-emerald-400",
     primaryBg: "bg-emerald-500 hover:bg-emerald-600 text-white",
     primaryHover:
@@ -311,6 +317,7 @@ const colorThemes: Record<string, Record<string, string>> = {
     inputBorder: "border-emerald-300 dark:border-emerald-500/50",
   },
   zinc: {
+    accentVar: "var(--foreground)",
     primaryText: "text-zinc-900 dark:text-zinc-100",
     primaryBg:
       "bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-zinc-200 text-white dark:text-zinc-900",
@@ -356,6 +363,17 @@ const HOVER_PILL =
  * row) and settles. It is a CSS animation that plays once when the element
  * mounts and leaves no `filter` behind. Spread the result onto the element.
  */
+// Timeline rail: the closed width is the marks column, the open width adds the labels.
+const TIMELINE_LABEL = 168;
+const TIMELINE_CLOSED = 60;
+const TIMELINE_OPEN = TIMELINE_CLOSED + 12 + TIMELINE_LABEL;
+
+/** First line of a message with its markdown marks removed, for a timeline label. */
+function plainLabel(content: string) {
+  const text = content.replace(/[*_`#>~[\]]/g, "").replace(/\s+/g, " ").trim();
+  return text || "Message";
+}
+
 function arrive(delay = 0, className = "", fromLeft = false) {
   return {
     className: cn(fromLeft ? "aichat-in-x" : "aichat-in", className),
@@ -439,6 +457,7 @@ function useAccent(color: WorkspaceColor): { theme: Theme; vars: React.CSSProper
         "--ws-custom-50": `${color}80`,
       } as React.CSSProperties,
       theme: {
+        accentVar: "var(--ws-custom)",
         primaryText: "text-[var(--ws-custom)]",
         primaryBg: "bg-[var(--ws-custom)] hover:brightness-110 text-white",
         primaryHover: "hover:text-[var(--ws-custom)] hover:bg-[var(--ws-custom-10)]",
@@ -1091,6 +1110,8 @@ export default function AIChatWorkspace({
   footerLinkHref,
   onFooterLink,
   defaultSidebarCollapsed = false,
+  defaultThreadId,
+  timeline = false,
   rounded,
   className,
 }: {
@@ -1149,6 +1170,14 @@ export default function AIChatWorkspace({
   footerLinkHref?: string;
   onFooterLink?: () => void;
   defaultSidebarCollapsed?: boolean;
+  /** Opens this thread first instead of the empty screen. */
+  defaultThreadId?: number | string;
+  /**
+   * Docks a Conversation Timeline at the conversation's right edge: a rail of
+   * marks, one per message, that opens into a labelled list on hover or focus
+   * and jumps to the message you pick. Shown once a thread has two messages.
+   */
+  timeline?: boolean;
   /** Corner radius of the outer frame: a number in px or any CSS length. */
   rounded?: string | number;
   className?: string;
@@ -1161,7 +1190,7 @@ export default function AIChatWorkspace({
   // ---- threads and messages ----
   const [chats, setChats] = useState<WorkspaceThread[]>(() => [...chatHistory]);
   // `null` is the empty screen: a new chat that has not been started yet.
-  const [activeChatId, setActiveChatId] = useState<number | string | null>(null);
+  const [activeChatId, setActiveChatId] = useState<number | string | null>(defaultThreadId ?? null);
   const [messagesMap, setMessagesMap] = useState<Record<string | number, Msg[]>>(
     () => {
       const map: Record<string | number, Msg[]> = {};
@@ -1218,7 +1247,7 @@ export default function AIChatWorkspace({
   const fileInputRef = useRef<HTMLInputElement>(null);
   const knowledgeInputRef = useRef<HTMLInputElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
-  const upgradeBtnRef = useRef<HTMLButtonElement>(null);
+  const upgradeTriggerRef = useRef<HTMLElement | null>(null);
   const abortControllers = useRef(new Map<string, AbortController>());
   const replyAbort = useRef<AbortController | null>(null);
   const noticeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -1265,6 +1294,48 @@ export default function AIChatWorkspace({
     [activeChatId, messagesMap, activeThread],
   );
   const isEmptyScreen = view === "chat" && activeChatId === null;
+
+  // ---- timeline rail (optional) ----
+  const timelineMarks = useMemo<TimelineCheckpoint[]>(
+    () =>
+      timeline
+        ? activeMessages.map((m) => ({
+            id: String(m.id),
+            label: plainLabel(m.content),
+            sublabel: m.time,
+            role: m.role === "user" ? "user" : "assistant",
+          }))
+        : [],
+    [timeline, activeMessages],
+  );
+  const showTimeline = timeline && timelineMarks.length > 1;
+  const [spyId, setSpyId] = useState<string | null>(null);
+  const [timelineOpen, setTimelineOpen] = useState(false);
+  const timelineActiveId = timelineMarks.some((c) => c.id === spyId)
+    ? spyId!
+    : timelineMarks[timelineMarks.length - 1]?.id;
+  // The message nearest the top third of the scroller is the one being read.
+  const spyScroll = (box: HTMLElement) => {
+    if (!timeline) return;
+    const line = box.getBoundingClientRect().top + box.clientHeight * 0.33;
+    let current: string | null = null;
+    box.querySelectorAll<HTMLElement>("[data-msg-id]").forEach((el) => {
+      if (el.getBoundingClientRect().top <= line) current = el.dataset.msgId ?? null;
+    });
+    if (current) setSpyId(current);
+  };
+  // Scrolls the conversation box only, and stops it snapping back to the bottom.
+  const jumpToMessage = (id: string) => {
+    const box = scrollRef.current;
+    const el = box?.querySelector<HTMLElement>(`[data-msg-id="${CSS.escape(id)}"]`);
+    if (!box || !el) return;
+    stick.current = false;
+    setSpyId(id);
+    box.scrollTo({
+      top: box.scrollTop + el.getBoundingClientRect().top - box.getBoundingClientRect().top - 24,
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+    });
+  };
 
   // Messages already in a thread when it opens arrive staggered; ones that
   // come after arrive at once.
@@ -1339,10 +1410,6 @@ export default function AIChatWorkspace({
     const el = scrollRef.current;
     if (el) el.scrollTop = el.scrollHeight;
   }, [activeChatId, view]);
-
-  useEffect(() => {
-    if (upgradeOpen) upgradeBtnRef.current?.focus();
-  }, [upgradeOpen]);
 
   // ---- helpers ----
   const patchMessage = (threadId: number | string, id: number | string, patch: Partial<Msg>) =>
@@ -2248,7 +2315,7 @@ export default function AIChatWorkspace({
                       <p className="text-xs text-muted-foreground">Linking apps is part of Pro.</p>
                       <button
                         type="button"
-                        onClick={() => setUpgradeOpen(true)}
+                        onClick={(e) => { upgradeTriggerRef.current = e.currentTarget; setUpgradeOpen(true); }}
                         className={cn("shrink-0 rounded-lg px-3 py-1.5 text-xs font-semibold cursor-pointer", FOCUS, theme.primaryBg)}
                       >
                         Upgrade
@@ -2357,7 +2424,7 @@ export default function AIChatWorkspace({
     const delay = cohort.ids.has(msg.id) ? Math.min(index, 6) * 0.07 : 0;
     if (isUser) {
       return (
-        <div key={msg.id} {...arrive(delay, "flex justify-end")}>
+        <div key={msg.id} data-msg-id={String(msg.id)} {...arrive(delay, "flex justify-end")}>
           <div className="flex max-w-[88%] flex-col items-end gap-1.5 sm:max-w-[75%]">
             {msg.attachments && msg.attachments.length > 0 && (
               <div className="flex flex-wrap justify-end gap-2">
@@ -2387,7 +2454,7 @@ export default function AIChatWorkspace({
 
     const working = msg.phase === "thinking" || msg.phase === "streaming";
     return (
-      <div key={msg.id} {...arrive(delay, "group/msg flex gap-3")}>
+      <div key={msg.id} data-msg-id={String(msg.id)} {...arrive(delay, "group/msg flex gap-3")}>
         <span
           className={cn(
             "mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br shadow-[0_8px_16px_-8px]",
@@ -3074,7 +3141,7 @@ export default function AIChatWorkspace({
               {!isPro && (
                 <button
                   type="button"
-                  onClick={() => setUpgradeOpen(true)}
+                  onClick={(e) => { upgradeTriggerRef.current = e.currentTarget; setUpgradeOpen(true); }}
                   {...arrive(
                     0.1,
                     cn(
@@ -3113,11 +3180,39 @@ export default function AIChatWorkspace({
                   const near = el.scrollHeight - el.scrollTop - el.clientHeight < 80;
                   stick.current = near;
                   setAtBottom(near);
+                  spyScroll(el);
                 }}
-                className="h-full overflow-y-auto px-4 py-6 sm:px-6"
+                className={cn("h-full overflow-y-auto px-4 py-6 sm:px-6", showTimeline && "sm:px-16")}
               >
                 <div className="mx-auto flex max-w-3xl flex-col gap-7">{activeMessages.map(messageView)}</div>
               </div>
+              {showTimeline && (
+                <div
+                  onMouseEnter={() => setTimelineOpen(true)}
+                  onMouseLeave={() => setTimelineOpen(false)}
+                  onFocus={() => setTimelineOpen(true)}
+                  onBlur={(e) => {
+                    if (!e.currentTarget.contains(e.relatedTarget)) setTimelineOpen(false);
+                  }}
+                  style={{ width: timelineOpen ? TIMELINE_OPEN : TIMELINE_CLOSED }}
+                  className={cn(
+                    "absolute right-3 top-1/2 z-10 hidden -translate-y-1/2 justify-end overflow-hidden rounded-3xl p-1 transition-[width,background-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none sm:flex",
+                    timelineOpen ? cn("bg-card", RAISED_SHADOW) : "bg-transparent shadow-none",
+                  )}
+                >
+                  <ConversationTimeline
+                    checkpoints={timelineMarks}
+                    activeId={timelineActiveId}
+                    onSelect={jumpToMessage}
+                    side="left"
+                    labelWidth={TIMELINE_LABEL}
+                    rowHeight={30}
+                    visibleCount={8}
+                    accent={theme.accentVar}
+                    className="shrink-0"
+                  />
+                </div>
+              )}
               {!atBottom && (
                 <button
                   type="button"
@@ -3238,22 +3333,14 @@ export default function AIChatWorkspace({
           </div>
         )}
 
-        {upgradeOpen && (
-          <div
-            className="aichat-fade absolute inset-0 z-50 flex items-center justify-center bg-black/30 p-4 backdrop-blur-[3px]"
-            onMouseDown={(e) => e.target === e.currentTarget && setUpgradeOpen(false)}
-          >
-            <div role="dialog" aria-modal="true" aria-labelledby="ws-upgrade-title" className={cn("aichat-in w-full max-w-sm rounded-[1.5rem] bg-card p-5", TRAY_RING, RAISED_SHADOW)}>
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <h2 id="ws-upgrade-title" className="text-lg font-semibold tracking-tight text-foreground">Upgrade to Pro</h2>
-                  <p className="mt-1 text-sm text-muted-foreground">Everything on the free plan, plus the tools that need more room.</p>
-                </div>
-                <button type="button" aria-label="Close" onClick={() => setUpgradeOpen(false)} className={iconBtn("size-8 hover:bg-foreground/[0.06] hover:text-foreground")}>
-                  <X className="size-4" />
-                </button>
-              </div>
-              <ul className="mt-4 space-y-2.5 text-sm text-foreground">
+        <Dialog open={upgradeOpen} onOpenChange={setUpgradeOpen} triggerRef={upgradeTriggerRef}>
+          <DialogContent size="sm">
+            <DialogHeader>
+              <DialogTitle>Upgrade to Pro</DialogTitle>
+              <DialogDescription>Everything on the free plan, plus the tools that need more room.</DialogDescription>
+            </DialogHeader>
+            <DialogBody>
+              <ul className="space-y-2.5 text-sm text-foreground">
                 {["Link Drive, Slack, Gmail and more", "Longer research runs", "Pro and Ultra models, unlocked"].map((line) => (
                   <li key={line} className="flex items-center gap-2.5">
                     <span className={cn("flex size-5 items-center justify-center rounded-full", theme.lightBg)}>
@@ -3263,17 +3350,15 @@ export default function AIChatWorkspace({
                   </li>
                 ))}
               </ul>
-              <div className="mt-5 flex gap-2">
-                <button type="button" onClick={() => setUpgradeOpen(false)} className={cn("h-10 flex-1 rounded-full text-sm font-medium text-foreground cursor-pointer", WELL, WELL_HOVER, PRESS, FOCUS)}>
-                  Not now
-                </button>
-                <button ref={upgradeBtnRef} type="button" onClick={confirmUpgrade} className={cn("h-10 flex-1 rounded-full text-sm font-semibold shadow-[0_10px_22px_-12px] cursor-pointer", PRESS, FOCUS, theme.shadow, theme.primaryBg)}>
-                  Upgrade to Pro
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
+            </DialogBody>
+            <DialogFooter>
+              <DialogClose className="h-10 flex-1">Not now</DialogClose>
+              <button type="button" onClick={confirmUpgrade} className={cn("h-10 flex-1 rounded-full text-sm font-semibold shadow-[0_10px_22px_-12px] cursor-pointer", PRESS, FOCUS, theme.shadow, theme.primaryBg)}>
+                Upgrade to Pro
+              </button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
       </main>
     </div>
   );

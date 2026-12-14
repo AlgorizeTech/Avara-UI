@@ -36,7 +36,6 @@ This directory contains auto-generated Markdown versions of all MDX documentatio
 - [nextjs/card-stack](/docs-md/nextjs-card-stack.md) - Source: `[framework]\card-stack\page.mdx`
 - [nextjs/carousel](/docs-md/nextjs-carousel.md) - Source: `[framework]\carousel\page.mdx`
 - [nextjs/cart](/docs-md/nextjs-cart.md) - Source: `[framework]\cart\page.mdx`
-- [nextjs/cash-calendar](/docs-md/nextjs-cash-calendar.md) - Source: `[framework]\cash-calendar\page.mdx`
 - [nextjs/chart](/docs-md/nextjs-chart.md) - Source: `[framework]\chart\page.mdx`
 - [nextjs/chat](/docs-md/nextjs-chat.md) - Source: `[framework]\chat\page.mdx`
 - [nextjs/chat-bubble](/docs-md/nextjs-chat-bubble.md) - Source: `[framework]\chat-bubble\page.mdx`
@@ -56,6 +55,7 @@ This directory contains auto-generated Markdown versions of all MDX documentatio
 - [nextjs/dashboard](/docs-md/nextjs-dashboard.md) - Source: `[framework]\dashboard\page.mdx`
 - [nextjs/data-flow](/docs-md/nextjs-data-flow.md) - Source: `[framework]\data-flow\page.mdx`
 - [nextjs/data-grid](/docs-md/nextjs-data-grid.md) - Source: `[framework]\data-grid\page.mdx`
+- [nextjs/data-table](/docs-md/nextjs-data-table.md) - Source: `[framework]\data-table\page.mdx`
 - [nextjs/date-picker](/docs-md/nextjs-date-picker.md) - Source: `[framework]\date-picker\page.mdx`
 - [nextjs/date-range-picker](/docs-md/nextjs-date-range-picker.md) - Source: `[framework]\date-range-picker\page.mdx`
 - [nextjs/design-components-folder](/docs-md/nextjs-design-components-folder.md) - Source: `[framework]\design-components-folder\page.mdx`
@@ -216,7 +216,6 @@ This directory contains auto-generated Markdown versions of all MDX documentatio
 - [reactjs/card-stack](/docs-md/reactjs-card-stack.md) - Source: `[framework]\card-stack\page.mdx`
 - [reactjs/carousel](/docs-md/reactjs-carousel.md) - Source: `[framework]\carousel\page.mdx`
 - [reactjs/cart](/docs-md/reactjs-cart.md) - Source: `[framework]\cart\page.mdx`
-- [reactjs/cash-calendar](/docs-md/reactjs-cash-calendar.md) - Source: `[framework]\cash-calendar\page.mdx`
 - [reactjs/chart](/docs-md/reactjs-chart.md) - Source: `[framework]\chart\page.mdx`
 - [reactjs/chat](/docs-md/reactjs-chat.md) - Source: `[framework]\chat\page.mdx`
 - [reactjs/chat-bubble](/docs-md/reactjs-chat-bubble.md) - Source: `[framework]\chat-bubble\page.mdx`
@@ -236,6 +235,7 @@ This directory contains auto-generated Markdown versions of all MDX documentatio
 - [reactjs/dashboard](/docs-md/reactjs-dashboard.md) - Source: `[framework]\dashboard\page.mdx`
 - [reactjs/data-flow](/docs-md/reactjs-data-flow.md) - Source: `[framework]\data-flow\page.mdx`
 - [reactjs/data-grid](/docs-md/reactjs-data-grid.md) - Source: `[framework]\data-grid\page.mdx`
+- [reactjs/data-table](/docs-md/reactjs-data-table.md) - Source: `[framework]\data-table\page.mdx`
 - [reactjs/date-picker](/docs-md/reactjs-date-picker.md) - Source: `[framework]\date-picker\page.mdx`
 - [reactjs/date-range-picker](/docs-md/reactjs-date-range-picker.md) - Source: `[framework]\date-range-picker\page.mdx`
 - [reactjs/design-components-folder](/docs-md/reactjs-design-components-folder.md) - Source: `[framework]\design-components-folder\page.mdx`

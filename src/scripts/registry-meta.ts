@@ -80,6 +80,9 @@ export const NAME_OVERRIDES: Record<string, string> = {
   "CounterSectionBlock.tsx": "counter-section",
   "CtaSectionBlock.tsx": "cta-section",
   "WalletBlock.tsx": "wallet",
+  "WalletStackBlock.tsx": "wallet-stack",
+  "WalletBalanceBlock.tsx": "wallet-balance",
+  "WalletPotsBlock.tsx": "wallet-pots",
   "FAQSectionBlock.tsx": "faq-section",
   "ConfidentialFolderBlock.tsx": "confidential-folder",
   "SecureEnvelopeBlock.tsx": "secure-envelope",
@@ -89,6 +92,8 @@ export const NAME_OVERRIDES: Record<string, string> = {
   "DesignsToolkitBlock.tsx": "designs-toolkit",
   "VoiceNoteBlock.tsx": "voice-note",
   "ArcProcessBlock.tsx": "arc-process",
+  "ProcessTimelineBlock.tsx": "process-timeline",
+  "ProcessStepperBlock.tsx": "process-stepper",
   "HoverPeekBlock.tsx": "hover-peek",
   "StoreLocatorBlock.tsx": "store-locator",
   "PropertyMapBlock.tsx": "property-map",
@@ -110,9 +115,23 @@ export const META: Record<string, ItemMeta> = {
   "arc-process": {
     title: "Arc Process",
     description:
-      "A scroll-driven curved arc process website section with dynamic progress strokes, orbital step nodes, and active milestone details.",
+      "A scroll-driven process section: milestones sit on a rotating arc, the progress stroke traces to the open step, and a card with its timing and summary hangs from the apex. Drag, scroll, use the arrow keys or the step dots.",
     categories: ["marketing", "layout", "scroll"],
-    docs: "Named exports: ArcProcess, DEFAULT_ARC_STEPS, ArcProcessStep, ArcProcessProps. Features SVG dome arc progress strokes, scroll synchronization, step node transitions, and theme color customization.",
+    docs: "Named exports: ArcProcess, DEFAULT_ARC_STEPS, ARC_COLOR_PRESETS and the ArcProcessStep, ArcProcessProps types. Props: steps ({ id, stepNumber, title, description, icon, meta? }), badgeText, title, highlightWord, highlightShape, subtitle, themeColor, autoPlay, autoPlayInterval. Page scroll, wheel, drag, arrow keys and the dots all move the ring; auto-play pauses on hover and when off screen. Installs ui-process-kit and ui-animated-icons. No animation library.",
+  },
+  "process-timeline": {
+    title: "Process Timeline",
+    description:
+      "A vertical process timeline whose beam fills as you scroll. Each step lights up when the beam reaches it, with a checklist of deliverables and a timing label. One column on phones, alternating cards around the rail on desktop.",
+    categories: ["marketing", "layout", "scroll"],
+    docs: "Named exports: ProcessTimeline and the ProcessTimelineStep, ProcessTimelineProps types. Props: steps ({ id, stepNumber, title, description, icon, meta?, points? }), badgeText, title, highlightWord, highlightShape, subtitle, themeColor. When the whole list fits on screen the steps light up one after another instead of following the scroll. Installs ui-process-kit and ui-animated-icons. No animation library.",
+  },
+  "process-stepper": {
+    title: "Process Stepper",
+    description:
+      "A tabbed how-it-works section: a row of progress bars above one panel with the step's copy, checklist and a stage for a screenshot or mock. The open step's bar fills while it plays, then the next step opens and its content blurs in piece by piece.",
+    categories: ["marketing", "layout"],
+    docs: "Named exports: ProcessStepper and the ProcessStepperStep, ProcessStepperProps types. Props: steps ({ id, stepNumber, title, description, icon, meta?, points?, visual? }), badgeText, title, highlightWord, highlightShape, subtitle, themeColor, defaultStep, autoPlay (default true), autoPlayInterval (default 6000). Tabs follow the ARIA tab pattern (arrow keys, Home, End). Auto-play pauses on hover, focus and when off screen, and is off under prefers-reduced-motion. Installs ui-process-kit and ui-animated-icons. No animation library.",
   },
   "voice-note": {
     title: "Voice Note",
@@ -189,6 +208,24 @@ export const META: Record<string, ItemMeta> = {
       "An interactive fintech cardholder wallet component featuring 3 serially staggered cards, curved pocket scoop, bottom thumb cutout, and light/dark mode styling.",
     categories: ["data-display", "marketing", "actions"],
     docs: "Named export: Wallet. Accepts cards array, overallBalance, allowReveal, and autoRevealOnHover.",
+  },
+  "wallet-stack": {
+    description:
+      "An Apple Wallet style stack of payment cards drawn at real card size, with chip, contactless mark, number, holder and expiry. Closed, the cards overlap with a strip of each showing; tap one and it lifts to the top while the rest tuck under it. Top up and Freeze are liquid-fill buttons that confirm when done; recent activity sits below.",
+    categories: ["data-display", "actions"],
+    docs: "Named exports: WalletStack (also default), DEFAULT_STACK_CARDS and the WalletStackCard, WalletStackActivity, WalletStackAction and WalletStackProps types. Props: cards (id, name, balance as a number, currency, last4, holder, expiry, tag, gradient classes, tone, activity), defaultActiveId, issuer (the wordmark on every card), topUpAmount, onActiveChange, onAction ('top-up' | 'freeze'), hint. Cards use the ISO ID-1 ratio (85.6 x 53.98 mm) and scale with the container width. Escape closes the open card.",
+  },
+  "wallet-balance": {
+    description:
+      "A multi-currency account card in the Wise and Revolut style: a hide-balance toggle, a big balance that blurs between currencies on a sliding switch, and Add, Send and Transfer dialogs (built on the Dialog block) that validate, pour a liquid-fill button, move the money, end on a success screen and add the transaction to a list that scrolls after five rows.",
+    categories: ["data-display", "actions"],
+    docs: "Named exports: WalletBalance (also default), DEFAULT_WALLET_ACCOUNTS, DEFAULT_WALLET_CONTACTS, DEFAULT_WALLET_RATES and the WalletAccount, WalletTransaction, WalletContact, WalletBalanceEvent and WalletBalanceProps types. Props: defaultAccounts (id, currency, label, balance as a number, transactions with signed amounts), defaultAccountId, defaultHidden, contacts (id, name), rates (units per base currency, used by Transfer), source (text shown in Add money), onTransaction ({ type: 'add' | 'send' | 'transfer', ... }), onAccountChange. State is internal and starts from the default props. Installs dialog, liquid-fill-button and ui-wallet-parts.",
+  },
+  "wallet-pots": {
+    description:
+      "A savings wallet in the Monzo pots style: your available balance and goal pots. Tap a pot and a dialog opens with everything: pick an amount, move money in or out, fill the goal, edit or close it, and see its activity. Buttons pour liquid and end on a success screen. The last move can be undone. Lists scroll after five rows.",
+    categories: ["data-display", "actions"],
+    docs: "Named exports: WalletPots (also default), DEFAULT_WALLET_POTS and the WalletPot, WalletPotsEvent, WalletPotsDirection and WalletPotsProps types. Props: defaultPots (id, name, saved, goal), defaultBalance, currency (ISO code), amounts (the choices offered), onChange ({ type: 'move' | 'create' | 'edit' | 'close', ... }). State is internal and starts from the default props; an undo reports the reverse move. Amounts are numbers in major units and are formatted with Intl.NumberFormat. Installs dialog, liquid-fill-button and ui-wallet-parts.",
   },
   dashboard: {
     description:
@@ -400,6 +437,30 @@ export const META: Record<string, ItemMeta> = {
     categories: ["feedback", "utilities"],
     docs: "Named exports: ToastViewport, plus the ToastData, ToastType, ToastVariant, ToastPosition and ToastButton types. Not used on its own: it renders a newest-first `toasts` list with `onDismiss`, and `toast` (provider) and `sonner` (module store) both feed it. Props: position, variant (default | solid), expand, contained. Uses ui-animated-icons and the useHoverPill helper.",
   },
+  "ui-auth-flow-parts": {
+    description:
+      "The shared pieces behind the passwordless login and stepped register flows: the morphing-height card on an ambient stage, a one-time-code field with autofill and paste, the resend countdown and an animated success check.",
+    categories: ["authentication", "utilities"],
+    docs: "Named exports: AuthStage, AuthCard, StepBadge, CodeField, useCountdown, SuccessMark, Divider, ResendRow and the stagger, WELL and linkClass helpers. Not used on its own: `login-flow` and `register-flow` import it. Keyframes ship inline and honour prefers-reduced-motion.",
+  },
+  "login-flow": {
+    description:
+      "A sign-in card that steps through passkey, social, emailed one-time code and password fallback, with a success state. It is the passwordless variant of login-form.",
+    categories: ["authentication", "forms"],
+    docs: "Named export: LoginFlowBlock. Not used on its own: `login-form` renders it for variant=\"passwordless\". Wire onRequestCode, onVerifyCode, onPasskey and onSubmit to your auth provider and throw to show a message; without them the card simulates the round trip (demo code 123456).",
+  },
+  "register-flow": {
+    description:
+      "A three-step sign-up card: account with a live password-strength meter, a use-case question, then email-code verification and a success state. It is the stepped variant of register-form.",
+    categories: ["authentication", "forms"],
+    docs: "Named export: RegisterFlowBlock. Not used on its own: `register-form` renders it for variant=\"stepped\". onSubmit runs when step 2 is confirmed, onVerifyCode when the code is complete; throw to show a message. Without them the card simulates the round trip (demo code 123456).",
+  },
+  "ui-table-parts": {
+    description:
+      "The shared pieces behind the table and data-table items: the tray look, a sliding pill track, checkbox, round action button, search field, popover menu, floating selection bar, sortable header button, person and badge cells, and CSV export.",
+    categories: ["data-display", "utilities"],
+    docs: "Named exports: TableAction, TableMenu, TableSearch, TableCheckbox, TablePillTrack, TableSelectionBar, TableSortButton, TablePerson, TableBadge, downloadCsv, tableExportItems and the shared class constants. Not used on its own: `table` and `data-table` import it, and both re-export the pieces you need in a cell, so import them from the table you installed. `TableMenu` takes `items` ({ label, icon?, onSelect, danger?, disabled?, checked?, separated?, hint? }); a `checked` item keeps the menu open. `downloadCsv(fileName, header, rows)` quotes text that starts with = + - @ so a spreadsheet never runs it as a formula.",
+  },
   "ui-multi-select": {
     description:
       "A multi-select combobox with search, clearable chips, hierarchical options and optional portal rendering. Use it when users pick several values from a long list.",
@@ -465,13 +526,13 @@ export const META: Record<string, ItemMeta> = {
     description:
       "A sign-in form with social buttons, password reveal, remember-me and multiple layout variants including ribbon-drift and liquid-glass. Use it as the entry point of an authenticated app.",
     categories: ["authentication", "forms"],
-    docs: "Default export: LoginForm. Also exports LoginBlock, getThemeStyles (from login-form-theme.ts, which installs alongside) and the LoginFormValues type. Fields and buttons are the library's input and button items, which install alongside it. `variant` is default | split | glass | minimal | liquid-glass | ribbon-drift. `onSubmit` receives the validated credentials; without it the form simulates a round trip. `signupHref` points at the matching `register-form` page. Validation is client-side presentation only — enforce it again on your server.",
+    docs: "Default export: LoginForm. Also exports LoginBlock, getThemeStyles (from login-form-theme.ts, which installs alongside) and the LoginFormValues type. Fields and buttons are the library's input and button items, which install alongside it. `variant` is default | split | glass | minimal | liquid-glass | ribbon-drift | passwordless. `onSubmit` receives the validated credentials; without it the form simulates a round trip. `signupHref` points at the matching `register-form` page. Validation is client-side presentation only — enforce it again on your server.",
   },
   "register-form": {
     description:
       "A sign-up form with paired name fields, password confirmation, a terms checkbox and multiple layout variants including ribbon-drift and liquid-glass. Use it wherever new accounts are created.",
     categories: ["authentication", "forms"],
-    docs: "Default export: RegisterForm. Also exports RegisterBlock, getThemeStyles (from register-form-theme.ts, which installs alongside) and the RegisterFormValues type. Fields and buttons are the library's input and button items, which install alongside it. `variant` is default | split | glass | minimal | scenic | liquid-glass | ribbon-drift. `onSubmit` receives the validated fields; without it the form simulates a round trip. `loginHref` points at the matching `login-form` page, and `minPasswordLength` sets the client-side minimum. Validation is client-side presentation only — enforce it again on your server.",
+    docs: "Default export: RegisterForm. Also exports RegisterBlock, getThemeStyles (from register-form-theme.ts, which installs alongside) and the RegisterFormValues type. Fields and buttons are the library's input and button items, which install alongside it. `variant` is default | split | glass | minimal | scenic | liquid-glass | ribbon-drift | stepped. `onSubmit` receives the validated fields; without it the form simulates a round trip. `loginHref` points at the matching `login-form` page, and `minPasswordLength` sets the client-side minimum. Validation is client-side presentation only — enforce it again on your server.",
   },
   "verify-badge": {
     usageDependencies: ["tooltip", "tabs"],
@@ -602,6 +663,12 @@ export const META: Record<string, ItemMeta> = {
     categories: ["media", "utilities"],
     docs: "Named exports include GoogleIcon, GitHubIcon, AppleIcon, MicrosoftIcon, SlackIcon, LinkedInIcon, TwitterIcon, FacebookIcon, EmailIcon. Inline SVG with no runtime dependency — not even `cn` — so this item installs standalone. Size via className; brand marks keep their own colours.",
   },
+  "glass-folder-cards": {
+    description:
+      "A frosted-glass folder with generated liquid artwork behind it: the glass leans toward you on hover, opens on click to fan its files out, and a key adds new files or opens a menu. Use it for file collections, project archives and portfolio sections.",
+    categories: ["data-display", "media"],
+    docs: "Named export: GlassFolderCards (plus GlassFolderFile / GlassFolderArt types, ART_PRESETS). `files` is { name, meta?, art?, image?, href? }[] and is read once; the folder owns the list after that. `art` is a preset (aurora | ember | dusk | glacier | verdant), your own recipe, or `none`; `image` swaps in a picture. `tone` is light or dark glass, `action` is add | more | none, `labelPlacement` moves the label. `open` / `onOpenChange` control it. Artwork is painted into a canvas, so no image files. Self-contained: React only.",
+  },
   "design-folder-cards": {
     description:
       "The Design folder with a photo on each of its eight cards, which spring out of the folder, retract one at a time and lift on hover. Use it on portfolio and gallery sections to showcase a collection of images.",
@@ -618,9 +685,15 @@ export const META: Record<string, ItemMeta> = {
   // ---- Phase 4C: data display ----
   table: {
     description:
-      "A calm, animated data table: sliding-pill filter tabs with live counts, search, sortable columns, a gliding row highlight, row selection with a batch bar and paging. Rows are blur-staggered in. Pass columns and rows; no variants to pick.",
+      "A calm, animated data table: sliding-pill filter tabs with live counts, search, sortable columns, a Columns menu, CSV export of all, filtered or selected rows, a gliding row highlight, row selection with a floating action popup and paging. Pass columns and rows; no variants to pick.",
     categories: ["data-display"],
-    docs: "Named exports: Table, TablePerson, TableBadge, TableAction and the types TableProps, TableColumn, TableTab. `Table` is data-driven: `rows` plus `columns` ({ key, header, cell?, sort?, align?, className? }). Optional props: `title`, `description`, `actions`, `tabs` ({ value, label, match? } — counts follow the search), `searchable`, `pageSize` (0 turns paging off), `selectable` with `selectionActions(selected, clear)` and `onSelectionChange`, `getRowId` (defaults to `id`), `empty`. `sort` is `true` (sort by the key's field) or a function returning the value to sort by. `cell` receives the row, so nested API shapes need no mapping. State is internal and uncontrolled. Rows and cells animate with blur on load and whenever page, tab or sort changes; the tray expects a stone preview ground.",
+    docs: "Named exports: Table, TablePerson, TableBadge, TableAction, TableMenu, downloadCsv and the types TableProps, TableColumn, TableTab, TableMenuItem. `Table` is data-driven: `rows` plus `columns` ({ key, header, cell?, sort?, align?, className?, label?, exportValue?, hideable? }). Optional props: `title`, `description`, `actions`, `tabs` ({ value, label, match? } - counts follow the search), `searchable`, `pageSize` (0 turns paging off), `exportable` and `exportFileName` (an Export menu: all rows, the rows left after search and tabs, or the selection), `columnToggle` (a Columns menu), `selectable` with `selectionActions(selected, clear)` and `onSelectionChange` (the actions float up in a popup at the bottom), `getRowId` (defaults to `id`), `empty`. `sort` is `true` (sort by the key's field) or a function returning the value to sort by. `cell` receives the row, so nested API shapes need no mapping. State is internal and uncontrolled. Shared parts install alongside as ui-table-parts. For TanStack-powered filters, server-side paging and expandable rows, use `data-table`.",
+  },
+  "data-table": {
+    description:
+      "A TanStack Table v9 data table in the same soft tray: search, multi-select filter menus with counts, sortable columns, a Columns menu, CSV export of all, filtered or selected rows, row selection with a floating popup, expandable rows, and a server mode that hands your API the page, sort, search and filters.",
+    categories: ["data-display"],
+    docs: "Named exports: DataTable, createDataTableColumns, dataTableFeatures, plus TableAction, TableBadge, TableMenu, TablePerson, downloadCsv and the types DataTableProps, DataTableColumn, DataTableFilter, DataTableQuery, DataTableColumnMeta. Needs `@tanstack/react-table` v9 (installed with the item). Build columns with `createDataTableColumns<Row>()` (the v9 column helper bound to this table's features): `.accessor`, `.display`, `.columns([...])`. A column's `meta` takes { align, label, className }; use `filterFn: \"oneOf\"` on a column that a `filters` entry targets, and `enableHiding: false` or `enableSorting: false` on utility columns. Props: `data`, `columns`, `getRowId` (defaults to `id`), `title`, `description`, `actions`, `searchable`, `filters` ([{ column, title?, options? }], counts come from the rows), `columnToggle`, `exportable` and `exportFileName`, `selectable` with `selectionActions(rows, clear, ids)` and `onSelectionChange(ids)`, `renderExpanded(row)` (adds an expand chevron), `pageSize`, `pageSizeOptions`, `empty`. Server mode: pass `query` ({ pageIndex, pageSize, sorting, search, filters }), `onQueryChange`, `rowCount` and one page of `data`; add `loading` for placeholders and `onExportAll` to fetch every row for the CSV. Keep `columns` and `data` stable references. Shared parts install alongside as ui-table-parts. For simple lists with tabs and no TanStack, use `table`.",
   },
   "data-grid": {
     description:
@@ -745,9 +818,9 @@ export const META: Record<string, ItemMeta> = {
   },
   "book-appointment": {
     description:
-      "A practitioner's page that ends in an appointment: portrait and contact, scores as stars, two small charts, and a booking panel — glass or solid. Use it for clinics, salons, consultations.",
+      "A practitioner's page that ends in an appointment: a portrait beside a day and time booker, then a services price list, glass or solid. Use it for clinics, salons, consultations.",
     categories: ["forms", "marketing"],
-    docs: "Named export: BookAppointment. Composed from the booking-card, glass-panel, star-rating and chart items, which install alongside it. Pass `practitioner`, `slotGroups` and `onBook`; `scores`, `visitReasons` and `activities` fill the stars, donut and bar; `variant` switches glass to solid.",
+    docs: "Named export: BookAppointment. Composed from the booking-card, glass-panel and star-rating items, which install alongside it. Pass `practitioner`, `slotGroups` and `onBook`; `services` adds a price list; `variant` switches glass to solid.",
   },
   "data-flow": {
     usageDependencies: ["button", "star-rating", "icons"],
@@ -1117,12 +1190,47 @@ export const META: Record<string, ItemMeta> = {
     categories: ["marketing", "media"],
     docs: "Named export: AudioPlayer. `audioUrl` and `artworkUrl` drive it; `variant` is hero | bar. Built on a plain <audio> element with no player library, so it adds no npm weight beyond the icons. Playback state mirrors the element's own events, which keeps it correct when a media key changes it. `skipSeconds` sizes the jump buttons (0 hides them) and the accent follows `--theme-color`.",
   },
+  "audio-player-deck": {
+    title: "Audio Player Deck",
+    description:
+      "A neumorphic audio deck with a volume knob, a bass knob, a live waveform and a raised seek plate. The waveform and the play button follow the real loudness.",
+    categories: ["media"],
+    docs: "Named export: AudioPlayerDeck. `tracks` is { title, artist, src }[] and the playlist chip opens a list of them; `defaultVolume` and `defaultBass` are 0 to 1. The knobs are sliders: drag around the dial or use the arrow keys. Bass is a 200 Hz low shelf on a Web Audio graph and volume is the audio element's own. The waveform reads a Web Audio analyser, so serve the files with CORS headers; without them it keeps playing and animates a synthesised level. Power, Mute, EQ (bypasses the bass shelf), like, shuffle and repeat are all wired. The card is drawn at 860 px wide and scales down to fit. Pulls in ui-audio-kit and ui-animated-icons.",
+  },
+  "audio-player-arc": {
+    title: "Audio Player Arc",
+    description:
+      "A phone-sized player where tracks fan out around a dial over a blurred cover, with an arched seek line and a glass transport blob. The cover and play ring swell with the loudness.",
+    categories: ["media"],
+    docs: "Named export: AudioPlayerArc. `tracks` is { title, artist, src, cover }[]; the dial turns to the active track and a click on a label selects it. `defaultIndex` picks the starting track and `onClose` shows the corner chevron. Drag or use arrow keys on the arc to seek. Loudness comes from a Web Audio analyser, so serve the audio with CORS headers; without them a synthesised level drives the effect. Drawn at 257 px wide and scaled up to 1.4x or down to fit. Pulls in ui-audio-kit and ui-animated-icons.",
+  },
+  "audio-player-vinyl": {
+    title: "Audio Player Vinyl",
+    description:
+      "A collectible mix card: a grey frame, a spinning cover disc with a hole, a curator pill, a handwritten title and three round controls. The disc swells with the loudness.",
+    categories: ["media"],
+    docs: "Named export: AudioPlayerVinyl. `tracks` is { title, artist, src, cover }[]; the first word of the title is set small and the rest large in a script face. `curator` is { name, handle, avatarUrl }, `tag`, `mixLabel`, `year` and `brand` set the printed text, and `onShare` runs from the share button. The script face is a system font stack (Segoe Script, Snell Roundhand, Bradley Hand, cursive), so it differs by platform. Serve the audio with CORS for real loudness. Pulls in ui-audio-kit and ui-animated-icons.",
+  },
+  "audio-player-glass": {
+    title: "Audio Player Glass",
+    description:
+      "A refractive glass card over a dark scene: thumbnail, title, equaliser glyph, hairline seek and a ringed play button. The scene and equaliser breathe with the loudness.",
+    categories: ["media"],
+    docs: "Named export: AudioPlayerGlass. `tracks` is { title, artist, src, cover }[]; rewind and forward jump 10 seconds and step to the neighbouring track near the ends. `scene` (default true) draws the dark backdrop; turn it off to lay the card over your own. The lens uses an SVG displacement filter inside `backdrop-filter`, which only Chromium supports; other browsers get a plain blur. Serve the audio with CORS for real loudness. Pulls in ui-audio-kit and ui-animated-icons.",
+  },
   "video-player-plyr": {
     title: "Video Player (Plyr)",
     description:
       "A hero video player built on Plyr — one accessible, skinnable control bar in front of HTML5 files, YouTube and Vimeo alike.",
     categories: ["media"],
     docs: "Named export: PlyrPlayer. Requires the `plyr` package, which the CLI installs. `provider` is html5 | youtube | vimeo and `mediaType` is video | audio; `accentColor` sets Plyr's `--plyr-color-main`, and `controls` takes Plyr's control-name array. Plyr is imported dynamically inside an effect, so the component server-renders cleanly. Its control icons come from Plyr's CDN sprite by default — set `iconUrl` to a self-hosted `plyr.svg` if the page must not reach a third-party host.",
+  },
+  "video-player-native": {
+    title: "Video Player (Native)",
+    description:
+      "A dependency-free video player with Avara's own floating control bar: chapter timeline, hover time, speed menu, captions, picture-in-picture, fullscreen and keyboard shortcuts.",
+    categories: ["media"],
+    docs: "Named export: NativePlayer. Built on a plain <video> element with no player library; the controls are the component's own. `src` is a file the browser plays (mp4, webm, ogg), `chapters` splits the timeline and names the section, `tracks` takes WebVTT captions, `skipSeconds` sizes the jump buttons (0 hides them). Controls blur away while the video plays untouched and return on pointer, focus or pause. Keys: Space or K play, J and L skip, arrows seek and set volume, M mute, F fullscreen, C captions, 0 to 9 jump, Home and End. For YouTube or Vimeo use the main `video-player` or Plyr items.",
   },
   "video-player-jw": {
     title: "Video Player (JW Player)",
@@ -1354,6 +1462,12 @@ export const META: Record<string, ItemMeta> = {
     categories: ["media", "marketing"],
     docs: "Named exports: VideoAccordion, AccordionPanel. Panels take { id, title, description, videoSrc, posterUrl? }; `defaultActiveId` sets the initially open one, `variant` is default | tray, `autoPlay` with `autoPlayInterval` (ms) cycles the panels with a progress bar. Videos are muted until the user presses the mute toggle, load metadata only, and pause off screen. Depends on the animated icon set.",
   },
+  "video-reviews": {
+    description:
+      "A wall of equal-size customer review tiles that play a muted video on hover, focus or tap, with the quote, stars and reviewer row staying put. Use it for testimonial and social-proof sections.",
+    categories: ["media", "marketing"],
+    docs: "Named exports: VideoReviews, VideoReview. Reviews take { id, name, role, quote, videoSrc, posterUrl?, avatarUrl?, rating? }. Tiles never resize: hover, keyboard focus or a tap plays that tile's video and blurs its quote away, one at a time, and pauses off screen. Videos start muted with a mute toggle on the playing tile. Missing avatars fall back to initials. Depends on the animated icon set.",
+  },
   "cursor-animation": {
     description:
       "Soft custom cursors for a region: image trail, label pill, frosted disc, pixel trail, name tag, magnetic frame and glow trail. Use it on portfolio and agency sites.",
@@ -1488,11 +1602,29 @@ export const META: Record<string, ItemMeta> = {
     categories: ["maps", "utilities"],
     docs: "Named exports: MapCanvas, MapMarker, MapLine, MapFit, MapControls, PillTabs, BlurIn, Dot, useGeoLayer, useMapCamera, useMapMoved, resolveAccent, withAlpha and the surface class constants. Parts must render inside MapCanvas, which mounts them once the basemap style has loaded. Needs `maplibre-gl`; tiles come from OpenFreeMap (no key).",
   },
+  "ui-audio-kit": {
+    description:
+      "The audio engine behind the designed audio players: one hook that owns the audio element, a Web Audio loudness analyser with a safe fallback, a slider helper and a fit-to-width scaler.",
+    categories: ["utilities"],
+    docs: "Named exports: useAudioPlayer, useFrameLoop, sliderProps, useFitScale, formatTime, clamp, approach and the AudioTrack and Sample types. `useAudioPlayer({ src, loop, onEnded })` returns the props to spread on an <audio>, playback state, seek, skip, volume, mute, `setBass` (dB) and `sample(count)` for per-frame loudness. The analyser only attaches once the file has loaded with CORS, so a file without headers plays normally and `sample` returns a synthesised level instead of silence.",
+  },
   "ui-animated-icons": {
     description:
       "The Lucide icon set with a short motion on each icon, played when its button, link or tab is hovered or focused. Used by the library's components in place of static icons.",
     categories: ["utilities"],
     docs: "Named exports: one component per icon (ChevronDownIcon, CheckIcon, BellIcon …), plus the IconProps and IconComponent types. They take the same props as a Lucide icon (size, strokeWidth, color, className) plus `animated` (default true) and `animateOnMount`. Motion runs on the Web Animations API, so it adds no npm package and works inside GSAP and Motion components alike; it stands still under prefers-reduced-motion. To add an icon, copy its node list from lucide-react into a defineIcon() call.",
+  },
+  "ui-process-kit": {
+    description:
+      "Shared parts of the process family: the step data shape, accent colour resolver, the animated section heading with its hand-drawn underline, the Tray and well surfaces, and reduced-motion and in-view hooks. Installed with Arc Process, Process Timeline and Process Stepper.",
+    categories: ["utilities"],
+    docs: "Named exports: ProcessHeading, ProcessStep, ProcessIcon, ProcessHighlightShape, resolveProcessColor, PROCESS_COLOR_PRESETS, PROCESS_TRAY, PROCESS_SURFACE, PROCESS_WELL, PROCESS_KEYFRAMES, usePrefersReducedMotion and useInView. Parts read their accent from the --process-accent CSS variable.",
+  },
+  "ui-wallet-parts": {
+    description:
+      "Shared parts of the wallet family: a face with initials on a stable hue, a sliding option switch, a labelled text field, amount helpers, a liquid submit button, the success view of a dialog, and the Tray, well and focus class strings. Installed with Wallet Stack, Wallet Balance and Wallet Pots.",
+    categories: ["utilities"],
+    docs: "Named exports: WalletFace, WalletSwitch (options, value, onChange, label: a radiogroup with one gliding pill), WalletField (a labelled input in a well with prefix, trailing and error), currencySymbol, parseAmount, WalletSubmit (validate, onCommit plus LiquidFillButton props) with useWalletResult, WalletSuccess (title, description, details, buttons as children), WALLET_TRAY, WALLET_WELL, WALLET_WELL_BUTTON, WALLET_LIQUID_PRIMARY, WALLET_LIQUID_WELL and WALLET_FOCUS.",
   },
   "ui-graph-kit": {
     description:

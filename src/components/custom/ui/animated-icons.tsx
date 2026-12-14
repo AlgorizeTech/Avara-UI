@@ -927,6 +927,29 @@ export const Volume2Icon = defineIcon("Volume2", "pulse", [
   ["path", {"d":"M19.364 18.364a9 9 0 0 0 0-12.728"}],
 ]);
 
+export const Volume1Icon = defineIcon("Volume1", "pulse", [
+  ["path", {"d":"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"}],
+  ["path", {"d":"M16 9a5 5 0 0 1 0 6"}],
+]);
+
+export const CaptionsIcon = defineIcon("Captions", "pop", [
+  ["rect", {"width":"18","height":"14","x":"3","y":"5","rx":"2","ry":"2"}],
+  ["path", {"d":"M7 15h4m4 0h2"}],
+  ["path", {"d":"M7 11h2m4 0h4"}],
+]);
+
+export const PictureInPicture2Icon = defineIcon("PictureInPicture2", "float", [
+  ["path", {"d":"M21 9V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10c0 1.1.9 2 2 2h4"}],
+  ["rect", {"width":"10","height":"7","x":"12","y":"13","rx":"2"}],
+]);
+
+export const Minimize2Icon = defineIcon("Minimize2", "pop", [
+  ["path", {"d":"m14 10 7-7"}],
+  ["path", {"d":"M20 10h-6V4"}],
+  ["path", {"d":"m3 21 7-7"}],
+  ["path", {"d":"M4 14h6v6"}],
+]);
+
 export const VolumeXIcon = defineIcon("VolumeX", "pulse", [
   ["path", {"d":"M11 4.702a.7.7 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.7.7 0 0 0 11 19.298z"}],
   ["path", {"d":"m16.5 14.5 5-5"}],
@@ -1444,4 +1467,44 @@ export const FingerprintIcon = defineIcon("Fingerprint", "pulse", [
   ["path", {"d":"M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"}],
   ["path", {"d":"M8.65 22c.21-.66.45-1.32.57-2"}],
   ["path", {"d":"M9 6.8a6 6 0 0 1 9 5.2v2"}],
+]);
+
+export const PowerIcon = defineIcon("Power", "pulse", [
+  ["path", {"d":"M12 2v10"}],
+  ["path", {"d":"M18.4 6.6a9 9 0 1 1-12.77.04"}],
+]);
+
+export const RepeatIcon = defineIcon("Repeat", "spinSlow", [
+  ["path", {"d":"m17 2 4 4-4 4"}],
+  ["path", {"d":"M3 11v-1a4 4 0 0 1 4-4h14"}],
+  ["path", {"d":"m7 22-4-4 4-4"}],
+  ["path", {"d":"M21 13v1a4 4 0 0 1-4 4H3"}],
+]);
+
+export const ListMusicIcon = defineIcon("ListMusic", "bounce", [
+  ["path", {"d":"M16 5H3"}],
+  ["path", {"d":"M11 12H3"}],
+  ["path", {"d":"M11 19H3"}],
+  ["path", {"d":"M21 16V5"}],
+  ["circle", {"cx":"18","cy":"16","r":"3"}],
+]);
+
+export const SkipBackIcon = defineIcon("SkipBack", "nudgeLeft", [
+  ["path", {"d":"M17.971 4.285A2 2 0 0 1 21 6v12a2 2 0 0 1-3.029 1.715l-9.997-5.998a2 2 0 0 1-.003-3.432z"}],
+  ["path", {"d":"M3 20V4"}],
+]);
+
+export const SkipForwardIcon = defineIcon("SkipForward", "nudgeRight", [
+  ["path", {"d":"M21 4v16"}],
+  ["path", {"d":"M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z"}],
+]);
+
+export const RewindIcon = defineIcon("Rewind", "nudgeLeft", [
+  ["path", {"d":"M12 6a2 2 0 0 0-3.414-1.414l-6 6a2 2 0 0 0 0 2.828l6 6A2 2 0 0 0 12 18z"}],
+  ["path", {"d":"M22 6a2 2 0 0 0-3.414-1.414l-6 6a2 2 0 0 0 0 2.828l6 6A2 2 0 0 0 22 18z"}],
+]);
+
+export const FastForwardIcon = defineIcon("FastForward", "nudgeRight", [
+  ["path", {"d":"M12 6a2 2 0 0 1 3.414-1.414l6 6a2 2 0 0 1 0 2.828l-6 6A2 2 0 0 1 12 18z"}],
+  ["path", {"d":"M2 6a2 2 0 0 1 3.414-1.414l6 6a2 2 0 0 1 0 2.828l-6 6A2 2 0 0 1 2 18z"}],
 ]);

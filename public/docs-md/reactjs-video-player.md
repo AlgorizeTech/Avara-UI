@@ -8,9 +8,10 @@ url: https://avaraui.com/docs/nextjs/video-player
 
 An embeddable, hardware-accelerated video hero for landing pages and high-conversion sections. Features a glassmorphism CTA, automatic dark/light mode responsiveness, and full keyboard accessibility.
 
-Three independent components live on this page, and each installs on its own:
+Four independent components live on this page, and each installs on its own:
 
 - **`VideoPlayer`** — the poster hero. `playbackMode` opens the video in a **modal**, swaps it **inline** into the card, or renders it **directly** on load; `source` puts either a YouTube embed or a native HTML5 `<video>` behind it. No player library.
+- **`NativePlayer`** — a plain `<video>` with Avara's own floating control bar: chapters, hover time, speed, captions, picture-in-picture and keyboard shortcuts. No player library.
 - **`PlyrPlayer`** — [Plyr](https://plyr.io) driving HTML5 files, YouTube and Vimeo behind one skinnable control bar.
 - **`JwPlayer`** — [JW Player](https://jwplayer.com) with colour skin presets, for teams already on JW's platform.
 
@@ -240,6 +241,62 @@ export default function PlyrYouTubeHero() {
 }
 ```
 
+## Native player
+
+`NativePlayer` is the house-styled player for a self-hosted file. The control bar floats on the frame, blurs away while the video plays untouched and returns on pointer, focus or pause. The timeline thickens on hover, shows the time (and chapter) under the pointer, and splits into segments at each chapter. No player library is installed.
+
+## Installation
+
+Add the component by URL — no setup needed:
+
+```bash
+npx shadcn@latest add https://avaraui.com/r/video-player-native.json
+```
+
+Or register the @avara-ui registry once per project and add it by name:
+
+```bash
+npx shadcn@latest registry add @avara-ui=https://avaraui.com/r/{name}.json
+npx shadcn@latest add @avara-ui/video-player-native
+```
+
+### Native player
+
+A self-hosted mp4 with chapters, a speed menu, picture-in-picture and keyboard shortcuts.
+
+- `chapters` takes `{ time, title }` objects. The timeline splits at each start time and the hover tooltip names the section.
+- `tracks` takes WebVTT files (`src`, `srcLang`, `label`) and adds a captions button. The file must be served with CORS headers.
+
+```tsx
+import { NativePlayer } from "@/components/custom/blocks/VideoPlayerNativeBlock";
+
+export default function NativeHero() {
+  return (
+    <div className="w-full">
+      <div className="mx-auto w-full max-w-3xl p-4 sm:p-6 md:p-8">
+        <NativePlayer
+          aspectRatio="16/9"
+          skipSeconds={10}
+          loop={false}
+          muted={false}
+          autoPlay={false}
+          src="https://cdn.plyr.io/static/demo/View_From_A_Blue_Moon_Trailer-576p.mp4"
+          srcType="video/mp4"
+          posterUrl="https://cdn.plyr.io/static/demo/View_From_A_Blue_Moon_Trailer-HD.jpg"
+          title="View From A Blue Moon"
+          subtitle="Trailer"
+          chapters={[
+            { time: 0, title: "Opening" },
+            { time: 20, title: "The ride" },
+            { time: 45, title: "Finale" },
+          ]}
+        />
+      </div>
+    </div>
+  );
+}
+```
+
 ## JW Player
 
 [JW Player](https://jwplayer.com) is a licensed, remotely hosted library rather than an npm package, so `JwPlayer` loads it from a `libraryUrl` you supply and falls back to a native `<video>` if it is unavailable. The previews below run on JW's public documentation library — see the setup note under Installation before shipping.
@@ -346,17 +403,17 @@ If the library fails to load, the component renders a native `<video>` with the 
 
 ## About Shadcn Video Player
 
-**What it is.** **Shadcn Video Player** provides three independently installable video components sharing one hero shell: `VideoPlayer` (zero-dependency YouTube/HTML5 poster hero), `PlyrPlayer` (unified Plyr bar across HTML5, YouTube, and Vimeo), and `JwPlayer` (JW Player skin presets with native `<video>` fallback).
+**What it is.** **Shadcn Video Player** provides four independently installable video components: `VideoPlayer` (zero-dependency YouTube/HTML5 poster hero), `NativePlayer` (a plain `<video>` with Avara's own floating controls), `PlyrPlayer` (unified Plyr bar across HTML5, YouTube, and Vimeo), and `JwPlayer` (JW Player skin presets with native `<video>` fallback).
 
-**How it is built.** `VideoPlayer` supports `modal`, `inline`, and `direct` `playbackMode` values, deferring iframe/video loading until interaction in `modal` and `inline` modes so LCP stays fast. `PlyrPlayer` dynamically imports `plyr` client-side, while `JwPlayer` loads your `libraryUrl` at runtime.
+**How it is built.** `VideoPlayer` supports `modal`, `inline`, and `direct` `playbackMode` values, deferring iframe/video loading until interaction in `modal` and `inline` modes so LCP stays fast. `NativePlayer` is a plain `<video>` with a CSS-driven control bar (chapters, speed, captions, picture-in-picture, keys), and `PlyrPlayer` dynamically imports `plyr` client-side, while `JwPlayer` loads your `libraryUrl` at runtime.
 
-**When to use it.** Use `VideoPlayer` for lightweight landing-page heroes and docs walkthroughs, `PlyrPlayer` for a unified skinnable bar across providers, and `JwPlayer` for existing JW deployments.
+**When to use it.** Use `VideoPlayer` for lightweight landing-page heroes and docs walkthroughs, `NativePlayer` for a self-hosted file that should match the rest of your UI, `PlyrPlayer` for a unified skinnable bar across providers, and `JwPlayer` for existing JW deployments.
 
 ## For AI agents
 
 **When to use**
 
-- `VideoPlayer` for lightweight landing-page heroes and docs walkthroughs, `PlyrPlayer` for a unified skinnable bar across providers, and `JwPlayer` for existing JW deployments
+- `VideoPlayer` for lightweight landing-page heroes and docs walkthroughs, `NativePlayer` for a self-hosted file with chapters, speed and captions, `PlyrPlayer` for a unified skinnable bar across providers, and `JwPlayer` for existing JW deployments
 
 **When not to use**
 
@@ -365,13 +422,14 @@ If the library fails to load, the component renders a native `<video>` with the 
 
 **Agent notes**
 
+- Install `video-player-native` for `NativePlayer` (`src`, optional `chapters`, `tracks`, `skipSeconds`). It plays files only, so for YouTube or Vimeo use one of the others. Ask the user which look they want.
 - Install `video-player` for `VideoPlayer` (`playbackMode`: `"modal" | "inline" | "direct"`, `source`: `"youtube" | "video"`), `video-player-plyr` for `PlyrPlayer`, or `video-player-jw` for `JwPlayer`.
 - Match `thumbnailUrl` to `aspectRatio` (`"16/9" | "21/9" | "4/3" | "1/1"`) so the poster and `<video>` frame align cleanly.
 - Replace the default `libraryUrl` on `JwPlayer` with your own JW Dashboard library URL before shipping to production.
 
-**Ask before you pick.** This page has 4 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
+**Ask before you pick.** This page has 5 variants. If the user has not named one and has not asked you to choose for them, ask which they want before you install anything or write code, and show every option with its live link. If they ask you to choose, pick from each variant's best-for and avoid-if lines against their brief, and say why. If the user named a variant, use it and do not ask.
 
-All 4 options as live previews: https://avaraui.com/view/video-player
+All 5 options as live previews: https://avaraui.com/view/video-player
 
 **When to use it.** A video for a landing page or section. Choose how it plays: opened in a modal or in place with the built-in player, or through the Plyr or JW Player library.
 
@@ -380,7 +438,7 @@ All 4 options as live previews: https://avaraui.com/view/video-player
 - The built-in `video-player` item also plays a self-hosted file (`source: "video"`) and can embed directly with no thumbnail (`playbackMode: "direct"`). Those are props, not separate designs.
 - JW Player loads JW's library script. The default points at JW's public docs library; replace it with your own player before shipping.
 
-### The 4 variants
+### The 5 variants
 
 1. **Video hero, plays in a modal** (`modal`): A thumbnail with a glassmorphism call to action that opens the video in a centred dialog.
    - Live: https://avaraui.com/view/video-player/modal
@@ -398,14 +456,21 @@ All 4 options as live previews: https://avaraui.com/view/video-player
    - Install: `npx shadcn@latest add @avara-ui/video-player`
    - Set these props: `{"playbackMode":"inline"}`
    - Docs: https://avaraui.com/docs/nextjs/video-player#inline-player
-3. **Plyr player** (`plyr`): One accessible, skinnable control bar in front of HTML5 files, YouTube or Vimeo.
+3. **Native player with Avara controls** (`native`): A plain video element with a floating control bar: chapter timeline, hover time, speed, captions, picture-in-picture and keyboard shortcuts.
+   - Live: https://avaraui.com/view/video-player/native
+   - Best for: a self-hosted file that should look like the rest of the product, with no player library
+   - Avoid if: the video lives on YouTube or Vimeo (use the embed player or Plyr)
+   - Traits: no dependency, auto-hiding bar, chapters, captions, speed menu, keyboard shortcuts
+   - Install: `npx shadcn@latest add @avara-ui/video-player-native`
+   - Docs: https://avaraui.com/docs/nextjs/video-player#native-player
+4. **Plyr player** (`plyr`): One accessible, skinnable control bar in front of HTML5 files, YouTube or Vimeo.
    - Live: https://avaraui.com/view/video-player/plyr
    - Best for: one consistent control bar across self-hosted video, YouTube and Vimeo
    - Avoid if: you want no extra library (the built-in player needs none)
    - Traits: Plyr library, HTML5, YouTube, Vimeo, colourable controls, choose which controls show
    - Install: `npx shadcn@latest add @avara-ui/video-player-plyr`
    - Docs: https://avaraui.com/docs/nextjs/video-player#plyr-youtube
-4. **JW Player** (`jw`): A video player built on JW Player, with colour skin presets and a native fallback if the library is unavailable.
+5. **JW Player** (`jw`): A video player built on JW Player, with colour skin presets and a native fallback if the library is unavailable.
    - Live: https://avaraui.com/view/video-player/jw
    - Best for: a site that already uses JW Player for streaming or playlists
    - Avoid if: you have no JW Player library or licence
@@ -414,6 +479,21 @@ All 4 options as live previews: https://avaraui.com/view/video-player
    - Docs: https://avaraui.com/docs/nextjs/video-player#jw-player-skinned
 
 ## Props Reference
+
+### NativePlayer
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `src` | `string` | required | Media file the browser plays: mp4, webm or ogg. |
+| `srcType` | `string` | — | MIME type, e.g. `video/mp4`. |
+| `posterUrl` | `string` | — | Frame shown before playback. |
+| `title`, `subtitle` | `string` | — | Copy at the top left, shown with the controls. |
+| `chapters` | `{ time: number; title: string }[]` | — | Splits the timeline and names the section under the pointer. |
+| `tracks` | `{ src; srcLang; label }[]` | — | WebVTT captions. Adds the captions button and the `C` key. |
+| `aspectRatio` | `"16/9" \| "21/9" \| "4/3" \| "1/1"` | `"16/9"` | Frame shape. |
+| `skipSeconds` | `number` | `10` | Jump of the skip buttons and the `J` / `L` keys. `0` hides the buttons. |
+| `autoPlay`, `muted`, `loop` | `boolean` | `false` | Native behaviour. `autoPlay` also mutes, as browsers require. |
+| `onPlay`, `onPause`, `onEnded` | `() => void` | — | Playback callbacks. |
 
 ### VideoPlayer
 
@@ -490,6 +570,14 @@ Use `modal` for above-the-fold hero videos, `inline` when the card sits mid-page
 ## Does VideoPlayer impact initial page load performance?
 
 Not in `modal` and `inline` modes. Only the thumbnail poster loads until the user clicks play, so the video embed stays out of your page's Largest Contentful Paint. The `direct` mode loads the player immediately on purpose.
+
+## What keyboard shortcuts does NativePlayer have?
+
+Focus the player, then `Space` or `K` plays, `J` and `L` skip by `skipSeconds`, the arrow keys seek 5 seconds and change volume, `M` mutes, `F` goes fullscreen, `C` toggles captions, `0` to `9` jump to that tenth of the video, and `Home` / `End` go to the ends. Double-clicking the left or right third of the frame skips; the middle goes fullscreen.
+
+## Why do my NativePlayer captions not show?
+
+`tracks` takes WebVTT files, and the browser only reads them from another origin if that server sends CORS headers. The component sets `crossOrigin="anonymous"` on the video when `tracks` is present, so a file without the header fails to load.
 
 ## How do I play Vimeo or audio files with Plyr?
 

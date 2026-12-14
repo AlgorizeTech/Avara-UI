@@ -3,11 +3,13 @@
 import { cn } from "@/lib/utils";
 import { ArrowLeft, Check } from "lucide-react";
 import Button from "./Button";
+import { AUTH_FLOW_CSS } from "@/components/custom/ui/auth-flow-parts";
 import { GitHubIcon, GoogleIcon } from "./Icons";
 import { InputBlock } from "./InputBlock";
 import { useState } from "react";
 import { getThemeStyles } from "./login-form-theme";
 import { RibbonDriftBlock } from "./RibbonDriftBlock";
+import { LoginFlowBlock } from "./LoginFlowBlock";
 
 // ==========================================
 // DYNAMIC THEME ENGINE
@@ -29,7 +31,8 @@ export type LoginVariant =
   | "nature"
   | "landscape"
   | "liquid-glass"
-  | "ribbon-drift";
+  | "ribbon-drift"
+  | "passwordless";
 export type LoginProvider = "github" | "google";
 
 import {
@@ -91,6 +94,16 @@ export interface LoginFormProps {
   ribbonsBottom?: string[];
   /** Direct callback for Google sign-in */
   onGoogle?: () => void;
+  /** passwordless: show the passkey button (default true). */
+  passkey?: boolean;
+  /** passwordless: passkey button handler. Throw to show a message. */
+  onPasskey?: () => void | Promise<void>;
+  /** passwordless: send a one-time code to the email. Throw to show a message. */
+  onRequestCode?: (email: string) => void | Promise<void>;
+  /** passwordless: check the emailed code. Throw when it is wrong. */
+  onVerifyCode?: (email: string, code: string) => void | Promise<void>;
+  /** passwordless: runs once after any method signs the user in. */
+  onSuccess?: () => void;
   /** Initial step for scenic mode ("welcome" or "form") */
   initialStep?: "welcome" | "form";
   /** Optional dynamic corner rounding radius value or Tailwind class */
@@ -249,6 +262,11 @@ export default function LoginForm({
   ribbonsTop,
   ribbonsBottom,
   onGoogle,
+  passkey,
+  onPasskey,
+  onRequestCode,
+  onVerifyCode,
+  onSuccess,
   className,
   style: customStyle,
 }: LoginFormProps) {
@@ -310,11 +328,12 @@ export default function LoginForm({
   const isLiquidGlass = variant === "liquid-glass";
 
   const FormContent = (
-    <div className="w-full max-w-md mx-auto flex flex-col justify-center h-full">
-      <div className="mb-8 text-center sm:text-left">
+    <div className="af-auto w-full max-w-md mx-auto flex flex-col justify-center h-full">
+      <style>{AUTH_FLOW_CSS}</style>
+      <div className="mb-6 sm:mb-8 text-center sm:text-left">
         <h2
           className={cn(
-            "text-3xl font-semibold tracking-tight mb-2",
+            "text-2xl sm:text-3xl font-semibold tracking-tight text-balance mb-1.5 sm:mb-2",
             isLiquidGlass ? "text-white" : "text-foreground",
           )}
         >
@@ -323,7 +342,7 @@ export default function LoginForm({
         <p
           className={cn(
             "text-sm font-medium",
-            isLiquidGlass ? "text-white/75" : "text-muted-foreground",
+            isLiquidGlass ? "text-white/75" : variant === "glass" ? "text-foreground/75" : "text-muted-foreground",
           )}
         >
           {variant === "split"
@@ -477,6 +496,28 @@ export default function LoginForm({
       </div>
     </div>
   );
+
+  if (variant === "passwordless") {
+    return (
+      <LoginFlowBlock
+        color={color}
+        className={className}
+        style={{ ...themeStyle, ...customStyle }}
+        brandName={brandName}
+        title={heading}
+        subtitle={lead}
+        signupHref={signupHref}
+        forgotPasswordHref={forgotPasswordHref}
+        passkey={passkey}
+        onPasskey={onPasskey}
+        onRequestCode={onRequestCode}
+        onVerifyCode={onVerifyCode}
+        onSubmit={onSubmit}
+        onSocialSignIn={onSocialSignIn}
+        onSuccess={onSuccess}
+      />
+    );
+  }
 
   if (variant === "ribbon-drift") {
     return (
@@ -1016,7 +1057,7 @@ export default function LoginForm({
         <div className="absolute inset-0 bg-black/45 backdrop-blur-[1px] pointer-events-none" />
 
         {/* Floating Glass Card */}
-        <div className="relative z-10 w-full max-w-[460px] p-6 sm:p-8 md:p-10 bg-background/65 backdrop-blur-xl rounded-3xl shadow-2xl border border-foreground/10 transition-colors duration-300">
+        <div className="relative z-10 w-full max-w-[460px] p-6 sm:p-8 md:p-10 bg-background/70 backdrop-blur-2xl backdrop-saturate-150 rounded-[1.75rem] ring-1 ring-white/30 shadow-[inset_0_1px_0_rgb(255_255_255/0.35),0_30px_60px_-24px_rgb(0_0_0/0.55)] transition-colors duration-300">
           {FormContent}
         </div>
       </div>

@@ -2,7 +2,7 @@ import type { PageVariants } from "./types";
 
 /**
  * Auth forms: a login form and a register form, each in several looks chosen
- * with a `variant` prop. 13 variants over 2 registry items. Every look has a
+ * with a `variant` prop. 11 variants over 2 registry items. Every look has a
  * titled example with a live preview on the docs page. Claims come from
  * src/app/docs/[framework]/auth-forms/page.mdx.
  */
@@ -15,50 +15,32 @@ const IMG_B =
 export const authForms: PageVariants = {
   slug: "auth-forms",
   intro:
-    "Sign-in and sign-up screens. Two forms (login and register), each in several designs, from a plain centred card to forms laid over a photo, liquid glass or drifting ribbons. The user usually knows which form they need; the choice is the design.",
+    "Sign-in and sign-up screens. Two forms (login and register), each as a modern step-by-step flow, a minimal form, a glass look over a photo, or a split layout with drifting ribbons. The user usually knows which form they need; the choice is the design.",
   gotchas: [
     "Login and register are two registry items (`login-form`, `register-form`); each look is a `variant` prop on its item. Install only the form the user asked for.",
     "If the user already said which form they need (login or register), offer only that form's designs.",
-    "`glass`, `liquid-glass` and the register `scenic` look need a backdrop image (`bgImage`); `ribbon-drift` takes an `image`. Without one they render on a plain background.",
+    "`passwordless` and `stepped` are flows: wire `onRequestCode` / `onVerifyCode` (login) or `onSubmit` / `onVerifyCode` (register) to the user's auth provider. Without them the card simulates the round trip with the demo code 123456.",
+    "`glass`, `liquid-glass` and the register `scenic` look need a backdrop image (`bgImage`); without one they render on a plain background.",
+    "`ribbon-drift` takes an `image` for the side panel; it is hidden below the lg breakpoint.",
   ],
   variants: [
-    // --- Login --------------------------------------------------------------
     {
-      id: "login-default",
-      group: "Login: cards",
-      label: "Login, centred card",
-      summary: "A centred card form with client-side validation, error states and a simulated loading state.",
-      bestFor: ["a standard sign-in page"],
-      avoidIf: ["you want a marketing panel or a photo behind the form"],
-      traits: ["card", "validation", "remember me", "uses the `login-form` item"],
+      id: "login-passwordless",
+      group: "Login",
+      label: "Login, passwordless flow",
+      summary: "A passkey button, Google and GitHub, or an emailed one-time code, with a password fallback, all in one animated card.",
+      bestFor: ["a modern SaaS sign-in", "apps that already use passkeys or email codes"],
+      avoidIf: ["you want a plain email and password form with a photo or marketing panel"],
+      traits: ["passkey", "social buttons", "6-digit code with autofill", "password fallback", "success state", "uses the `login-form` item"],
       item: "login-form",
       demo: "login-form",
-      example: "Login",
-      props: { variant: "default", color: "indigo", title: "Welcome back", subtitle: "Enter your details to access your account." },
-      setProps: { variant: "default" },
-    },
-    {
-      id: "login-split",
-      group: "Login: cards",
-      label: "Login, split with a marketing panel",
-      summary: "Pairs the form with a full-height marketing panel on large screens.",
-      bestFor: ["SaaS sign-in pages with a message or brand panel beside the form"],
-      avoidIf: ["you have no copy or brand panel to show"],
-      traits: ["two panels on large screens", "brand name", "uses the `login-form` item"],
-      item: "login-form",
-      demo: "login-form",
-      example: "Login — split",
-      props: {
-        variant: "split",
-        brandName: "Acme Inc.",
-        title: "Welcome back. Pick up where you left off.",
-        subtitle: "Your projects, deployments and team are exactly as you left them. Sign in to get straight back to work.",
-      },
-      setProps: { variant: "split" },
+      example: "Login — passwordless",
+      props: { variant: "passwordless", color: "indigo", brandName: "Northwind" },
+      setProps: { variant: "passwordless" },
     },
     {
       id: "login-minimal",
-      group: "Login: cards",
+      group: "Login",
       label: "Login, minimal",
       summary: "Strips the card away and leaves the fields on your own background.",
       bestFor: ["a sign-in embedded in your own page or dialog"],
@@ -72,7 +54,7 @@ export const authForms: PageVariants = {
     },
     {
       id: "login-glass",
-      group: "Login: over imagery",
+      group: "Login over imagery",
       label: "Login, glass",
       summary: "A translucent form meant to sit over a photo or gradient.",
       bestFor: ["pages with a strong photo or gradient behind the form"],
@@ -86,7 +68,7 @@ export const authForms: PageVariants = {
     },
     {
       id: "login-liquid-glass",
-      group: "Login: over imagery",
+      group: "Login over imagery",
       label: "Login, liquid glass",
       summary: "The form wrapped in layered liquid glass with animated displacement waves and specular edge highlights.",
       bestFor: ["a showpiece sign-in over a photo, where the effect is part of the brand"],
@@ -100,7 +82,7 @@ export const authForms: PageVariants = {
     },
     {
       id: "login-ribbon-drift",
-      group: "Login: over imagery",
+      group: "Login",
       label: "Login, ribbon drift",
       summary: "A split layout with endlessly drifting marquee ribbons, an ambient gradient glow and a floating promo card.",
       bestFor: ["a product sign-in that doubles as a showcase"],
@@ -119,44 +101,23 @@ export const authForms: PageVariants = {
       },
       setProps: { variant: "ribbon-drift" },
     },
-
-    // --- Register -----------------------------------------------------------
     {
-      id: "register-default",
-      group: "Register: cards",
-      label: "Register, centred card",
-      summary: "A centred card sign-up form with client-side validation and a password minimum.",
-      bestFor: ["a standard sign-up page"],
-      avoidIf: ["you want a marketing panel or a photo behind the form"],
-      traits: ["card", "validation", "terms checkbox", "uses the `register-form` item"],
+      id: "register-stepped",
+      group: "Register",
+      label: "Register, stepped flow",
+      summary: "Three short steps: account with a live password-strength meter, a use-case question, then email-code verification.",
+      bestFor: ["a modern SaaS sign-up", "phones, where one short screen per step beats a long form"],
+      avoidIf: ["you want every field visible on one screen", "you have no email verification step"],
+      traits: ["progress bar", "password strength", "use-case tiles", "6-digit code", "success state", "uses the `register-form` item"],
       item: "register-form",
       demo: "register-form",
-      example: "Register",
-      props: { variant: "default", color: "indigo", title: "Create an account", subtitle: "Start your 14-day free trial. No credit card required." },
-      setProps: { variant: "default" },
-    },
-    {
-      id: "register-split",
-      group: "Register: cards",
-      label: "Register, split with a marketing panel",
-      summary: "Pairs the form with a full-height marketing panel on large screens; the illustration mirrors the fields.",
-      bestFor: ["SaaS sign-up pages with a message beside the form"],
-      avoidIf: ["you have no copy or brand panel to show"],
-      traits: ["two panels on large screens", "brand name", "uses the `register-form` item"],
-      item: "register-form",
-      demo: "register-form",
-      example: "Register — split",
-      props: {
-        variant: "split",
-        brandName: "Acme Inc.",
-        title: "Start building your next big idea.",
-        subtitle: "Join thousands of developers who are already using our platform to build the future of software.",
-      },
-      setProps: { variant: "split" },
+      example: "Register — stepped",
+      props: { variant: "stepped", color: "indigo", brandName: "Northwind", loginHref: "#" },
+      setProps: { variant: "stepped" },
     },
     {
       id: "register-minimal",
-      group: "Register: cards",
+      group: "Register",
       label: "Register, minimal",
       summary: "Strips the card away and leaves the fields on your own background.",
       bestFor: ["a sign-up embedded in your own page or dialog"],
@@ -170,7 +131,7 @@ export const authForms: PageVariants = {
     },
     {
       id: "register-scenic",
-      group: "Register: over imagery",
+      group: "Register over imagery",
       label: "Register, scenic welcome",
       summary: "A floating onboarding card with an interactive welcome step before registration, over a full-bleed scenic backdrop.",
       bestFor: ["consumer apps that want a gentle welcome before the form"],
@@ -192,7 +153,7 @@ export const authForms: PageVariants = {
     },
     {
       id: "register-glass",
-      group: "Register: over imagery",
+      group: "Register over imagery",
       label: "Register, glass",
       summary: "A translucent sign-up form meant to sit over a photo or gradient.",
       bestFor: ["pages with a strong photo or gradient behind the form"],
@@ -206,7 +167,7 @@ export const authForms: PageVariants = {
     },
     {
       id: "register-liquid-glass",
-      group: "Register: over imagery",
+      group: "Register over imagery",
       label: "Register, liquid glass",
       summary: "The sign-up form wrapped in layered liquid glass with animated displacement waves and specular edge highlights.",
       bestFor: ["a showpiece sign-up over a photo, where the effect is part of the brand"],
@@ -220,7 +181,7 @@ export const authForms: PageVariants = {
     },
     {
       id: "register-ribbon-drift",
-      group: "Register: over imagery",
+      group: "Register",
       label: "Register, ribbon drift",
       summary: "The sign-up form over an animated silk drift background with two marquee ribbons and a promo card.",
       bestFor: ["a product sign-up that doubles as a showcase"],

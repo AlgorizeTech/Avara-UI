@@ -15,6 +15,7 @@ import React, {
   type CSSProperties,
   type RefObject,
 } from "react";
+import { createPortal } from "react-dom";
 
 /** Layout reads must land before paint, but useLayoutEffect warns on the server. */
 const useIsoLayoutEffect =
@@ -95,7 +96,11 @@ export function Popover({
     if (!open) return;
     const doc = rootRef.current?.ownerDocument ?? document;
     const onPress = (e: PointerEvent) => {
-      if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
+      const target = e.target as Node;
+      if (rootRef.current?.contains(target)) return;
+      // A portalled panel sits outside the root but still belongs to this popover.
+      if ((target as Element).closest?.("[data-popover-portal]")) return;
+      setOpen(false);
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
@@ -202,6 +207,12 @@ export interface PopoverContentProps
   flip?: boolean;
   /** Minimum gap (px) kept between the panel and the screen edges. */
   collisionPadding?: number;
+  /**
+   * Render the panel in `document.body` so no scrolling or clipping ancestor
+   * (a table wrapper, a card with `overflow: hidden`) can cut it off. It then
+   * closes when the page scrolls, since it no longer travels with the trigger.
+   */
+  portal?: boolean;
 }
 
 const OPPOSITE: Record<Side, Side> = {
@@ -274,6 +285,7 @@ export function PopoverContent({
   avoidCollisions = true,
   flip = true,
   collisionPadding = 8,
+  portal = false,
   className,
   style,
   children,
@@ -287,6 +299,10 @@ export function PopoverContent({
   const home = useMemo<Fit>(() => ({ side, x: 0, y: 0 }), [side]);
   const [fit, setFit] = useState<Fit>(home);
   const [ready, setReady] = useState(false);
+  // Where the trigger sat when a portalled panel opened. The panel is then
+  // anchored to a fixed box of this size, the same way it is to the root.
+  const [box, setBox] = useState<DOMRect | null>(null);
+  const placeable = !portal || box !== null;
 
   // The panel stays mounted while it blurs out, so `present` outlives `open`
   // by one animation. Adjusted while rendering, when `open` changes.
@@ -379,14 +395,32 @@ export function PopoverContent({
   // right place. Placement is relative to the trigger, so it needs no scroll
   // listener: it only re-runs when the screen size changes.
   useIsoLayoutEffect(() => {
-    if (!open || !present) return;
+    if (!portal || !open) return;
+    const rect = triggerRef.current?.getBoundingClientRect();
+    if (rect) setBox(rect);
+  }, [portal, open, triggerRef]);
+
+  // A portalled panel does not travel with the trigger, so scrolling closes it.
+  useEffect(() => {
+    if (!portal || !open) return;
+    const doc = triggerRef.current?.ownerDocument ?? document;
+    const onScroll = (e: Event) => {
+      if (panelRef.current?.contains(e.target as Node)) return;
+      setOpen(false);
+    };
+    doc.addEventListener("scroll", onScroll, true);
+    return () => doc.removeEventListener("scroll", onScroll, true);
+  }, [portal, open, setOpen, triggerRef]);
+
+  useIsoLayoutEffect(() => {
+    if (!open || !present || !placeable) return;
     place();
     setReady(true);
     const win =
       (triggerRef.current?.ownerDocument ?? document).defaultView ?? window;
     win.addEventListener("resize", place);
     return () => win.removeEventListener("resize", place);
-  }, [open, present, place]);
+  }, [open, present, place, placeable]);
 
   // Entrance: the panel blurs in as one piece, then its parts arrive top to
   // bottom, each row left to right. Focus moves into the panel with it.
@@ -427,6 +461,7 @@ export function PopoverContent({
     const done = () => {
       setPresent(false);
       setReady(false);
+      setBox(null);
       setFit(home);
     };
     if (
@@ -457,14 +492,14 @@ export function PopoverContent({
     return () => leave.cancel();
   }, [open, present]);
 
-  if (!present) return null;
+  if (!present || !placeable) return null;
 
   const origin = `${OPPOSITE[fit.side]} ${align === "center" ? "center" : align === "start" ? "left" : "right"}`;
 
-  return (
+  const content = (
     <div
       ref={wrapRef}
-      className="absolute z-50"
+      className={cn("absolute z-50", portal && "pointer-events-auto")}
       style={{
         ...anchorStyle(fit.side, align, sideOffset, fit),
         visibility: ready ? undefined : "hidden",
@@ -529,6 +564,18 @@ export function PopoverContent({
         {children}
       </div>
     </div>
+  );
+
+  if (!portal || !box) return content;
+  return createPortal(
+    <div
+      data-popover-portal=""
+      className="pointer-events-none fixed z-50"
+      style={{ left: box.left, top: box.top, width: box.width, height: box.height }}
+    >
+      {content}
+    </div>,
+    document.body,
   );
 }
 
@@ -642,6 +689,8 @@ export interface PopoverItemProps
   destructive?: boolean;
   /** Close the popover after this item is chosen. Default true. */
   closeOnSelect?: boolean;
+  /** A tighter row for dense menus (column pickers, filters, row actions): 13 px label, no description line. */
+  compact?: boolean;
 }
 
 export function PopoverItem({
@@ -651,6 +700,7 @@ export function PopoverItem({
   trailing,
   destructive,
   closeOnSelect = true,
+  compact,
   className,
   onClick,
   disabled,
@@ -669,7 +719,8 @@ export function PopoverItem({
         if (closeOnSelect && !e.defaultPrevented) setOpen(false);
       }}
       className={cn(
-        "relative z-10 flex w-full items-center gap-3 rounded-[1.25rem] px-3 py-2 text-left outline-none",
+        "relative z-10 flex w-full items-center rounded-[1.25rem] px-3 text-left outline-none",
+        compact ? "gap-2.5 py-1.5" : "gap-3 py-2",
         "transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-ring/30 active:scale-[0.98]",
         "disabled:pointer-events-none disabled:opacity-55 motion-reduce:transition-none",
         destructive
@@ -691,7 +742,7 @@ export function PopoverItem({
         </span>
       )}
       <span data-arrive="" className="min-w-0 flex-1">
-        <span className="block truncate text-[13px] font-medium sm:text-sm">
+        <span className={cn("block truncate font-medium", compact ? "text-[13px]" : "text-[13px] sm:text-sm")}>
           {label}
         </span>
         {description && (

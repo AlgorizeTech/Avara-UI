@@ -50,89 +50,6 @@ export default function ProductShots() {
 }
 ```
 
-## Fan on hover
-
-Hover a card for its name. Use the arrows — or drag a card sideways — to page through; the window wraps at either end.
-
-- `files` is the list peeking out. Without `thumb` each one renders as a unified skeleton card; `name` shows in a tooltip while the fan is open. Past five, the fan pages.
-
-```tsx
-import { Folder } from "@/components/custom/blocks/FolderBlock";
-import { FileText } from "lucide-react";
-
-// Hovering fans the cards out into an arc above the folder — hovering a
-// card shows its name. Past five, arrows page through and wrap around.
-const files = [
-  { name: "Deposition_transcript.pdf" },
-  { name: "Exhibit_A_photos.zip" },
-  { name: "Witness_statement_02.docx" },
-  { name: "Timeline_v3.xlsx" },
-  { name: "Court_filing_draft.pdf" },
-  { name: "Evidence_log.csv" },
-  { name: "Contract_redline.docx" },
-  { name: "Settlement_terms.pdf" },
-];
-
-export default function CaseFiles() {
-  return <Folder files={files} label="Case files" icon={FileText} />;
-}
-```
-
-## Icon
-
-Pick an icon — it and the pocket take their shades from the theme colour chosen at the top of the page.
-
-- `icon` is any lucide icon component; it sits centred on the front pocket and is darkened from `color` by a fixed OKLCH amount, so it stays legible on light and dark bodies alike.
-
-```tsx
-"use client";
-
-import { Folder } from "@/components/custom/blocks/FolderBlock";
-import { Camera, FileText, Image, type LucideIcon, Music, Palette, Video } from "lucide-react";
-import { useState } from "react";
-
-const ICONS: Array<{ id: string; icon: LucideIcon }> = [
-  { id: "palette", icon: Palette },
-  { id: "image", icon: Image },
-  { id: "file", icon: FileText },
-  { id: "camera", icon: Camera },
-  { id: "music", icon: Music },
-  { id: "video", icon: Video },
-];
-
-export default function DesignAssets() {
-  const [iconId, setIconId] = useState("palette");
-  const icon = ICONS.find((i) => i.id === iconId)?.icon ?? Palette;
-
-  return (
-    <div className="w-full flex items-center justify-center min-h-[460px] px-6 pt-32 pb-10 relative z-10">
-      <div className="flex flex-col items-center gap-8">
-        {/* the icon adopts a darker shade of the folder colour, itself a tint of the theme */}
-        <Folder icon={icon} label="Design assets" count="24 files" />
-
-        <div className="flex items-center gap-1.5 rounded-full border border-border bg-card p-1">
-          {ICONS.map(({ id, icon: I }) => (
-            <button
-              key={id}
-              type="button"
-              aria-label={id}
-              onClick={() => setIconId(id)}
-              className={`flex size-8 items-center justify-center rounded-full transition-colors ${
-                iconId === id
-                  ? "bg-primary text-primary-foreground"
-                  : "text-muted-foreground hover:bg-muted"
-              }`}
-            >
-              <I size={16} strokeWidth={1.8} />
-            </button>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-```
-
 ## Photos
 
 Drag a photo sideways — or swipe it with a thumb — to page through; the arrows do the same.
@@ -164,9 +81,11 @@ export default function SummerTrip() {
 
 ## About Shadcn Folder
 
-**What it is.** `Folder` renders a squircle folder with a frosted-glass front pocket, `peek` skeleton cards (or photo/file thumbnails via `files`), paging arrows when there is more than one item (the fan shows up to five cards at a time), and optional `interactive` drag-and-drop upload mode.
+**What it is.** `Folder` renders a squircle folder with a frosted-glass front pocket, `peek` skeleton cards (or photo/file thumbnails via `files`), paging arrows when there is more than one item (the fan shows up to five cards at a time), and optional `interactive` drag-and-drop upload mode. `GlassFolderCards` is a second design on the same page: a back panel of generated artwork, files that rise out and fan when it opens, and a real frosted-glass front panel in front of them.
 
 **How it is built.** Derives pocket, icon, and card shades in OKLCH from `color` (defaulting to `--primary`), measures its nearest clipping ancestor to fit narrow containers, and respects `prefers-reduced-motion`. The default build uses GSAP; `folder-motion` is the same API on Motion.
+
+**How `GlassFolderCards` is built.** Self-contained, with React as its only dependency: its CSS ships inside the component and the artwork is painted into a canvas by a shared queue, so there are no image files. It honours `prefers-reduced-motion`. Install it as `glass-folder-cards`, separately from `folder`.
 
 **When to use it.** Use `Folder` for file collections, media albums, and playful upload targets. For dropzone upload queues, see [File Upload](https://avaraui.com/docs/nextjs/file-upload); for component-showcase folders, see [Components Folder](https://avaraui.com/docs/nextjs/design-components-folder).
 
@@ -186,6 +105,8 @@ export default function SummerTrip() {
 - Avoid `overflow-hidden` on the immediate parent so the fanned cards have headroom above the folder
 - `files` takes `{ thumb?, name?, progress? }` objects; with no `files`, `peek` skeleton cards are shown.
 - Install `folder` (GSAP) or `folder-motion` (Motion), not both. Both pull in the Tooltip block and `lucide-react`.
+- Two designs live on this page. Ask the user which one they want, then install only that item: `folder` / `folder-motion` for the pocket-and-fan folder, or `glass-folder-cards` for the frosted-glass folder over generated artwork.
+- `glass-folder-cards` exports `GlassFolderCards` from `@/components/custom/blocks/GlassFolderCardsBlock`. `files` takes `{ name, meta?, art?, image?, href? }` and is read once; the folder owns the list after that. It needs room above it for the files, so keep `overflow-hidden` off its parent.
 
 ## Props Reference
 
@@ -219,11 +140,40 @@ export default function SummerTrip() {
 
 Also exported. The placeholder "document" the folder draws for files without a `thumb` — reuse it anywhere you need a pretend file so the language stays consistent.
 
+### `<GlassFolderCards>` Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `string` | `"My Files"` | Title on the front glass. |
+| `meta` | `string` | item count | Second line. Defaults to the number of files, which rolls over as you add. |
+| `tone` | `"light" \| "dark"` | `"light"` | Milk glass or smoked glass. |
+| `art` | `ArtPreset \| ArtRecipe \| "none"` | `"aurora"` | Back-panel artwork: a preset, your own recipe, or none. |
+| `seed` | `number` | `3` | A different arrangement of the same recipe. |
+| `image` | `string` | — | A picture of your own for the back panel, instead of generated art. |
+| `files` | `GlassFolderFile[]` | three samples | `{ name, meta?, art?, image?, href? }`. Read once; the folder owns the list afterwards. Without `art` or `image` a file is a sheet of paper; with `href` it renders as a link. |
+| `action` | `"add" \| "more" \| "none"` | `"add"` | `add` drops a new file in, `more` opens a keyboard-driven menu, `none` hides the key. |
+| `onAdd` / `onFilesChange` | `function` | — | Return the file `add` should insert (nothing gives an "Untitled" sheet); get the new list after each change. |
+| `menu` | `GlassFolderMenuItem[]` | `[]` | Items for the `more` menu, after the built-in Open / Close item. `danger` draws one in red. |
+| `labelPlacement` | `"bottom-left" \| "top-left" \| "top-right"` | `"bottom-left"` | Where the label sits on the glass. |
+| `open` / `defaultOpen` / `onOpenChange` | `boolean` | `false` | Controlled or uncontrolled open state. Escape and a press outside close it. |
+| `onFileSelect` | `(file, index) => void` | — | Fires when a file is chosen while the folder is open. |
+| `width` | `number` | `340` | Width in px. Everything scales with it. |
+| `appear` / `appearDelay` | `boolean` / `number` | `true` / `0` | Assemble on first scroll into view, after a delay in ms for staggering a row. |
+| `className` / `style` | `string` / `CSSProperties` | — | Merged onto the root. |
+
 ## Works with other components
 
 - Use `interactive` mode as a playful drop target alongside [File Upload](https://avaraui.com/docs/nextjs/file-upload), which handles the upload queue.
 - Compare with [Components Folder](https://avaraui.com/docs/nextjs/design-components-folder) for multi-card showcase folders.
 - Card names in the fan are shown with the [Tooltip](https://avaraui.com/docs/nextjs/tooltip) block, which installs as a dependency.
+
+## Which folder do I install, Folder or GlassFolderCards?
+
+Install `folder` for a coloured folder that fans skeleton cards or photos and doubles as a drag-and-drop target. Install `glass-folder-cards` for the frosted-glass folder with generated artwork, a menu and an add key. They share no code, so a project only receives the one it installs.
+
+## How do I use my own picture on GlassFolderCards?
+
+Pass `image` for the back panel, or `image` on a file for a photo sheet. Both skip the generated canvas art. Without any of these, `art` paints a preset or your own recipe, and `art="none"` leaves a plain frosted back.
 
 ## Why shouldn't I put overflow-hidden on Folder's parent?
 

@@ -78,6 +78,20 @@ export default function Workspace() {
       usage: usageWorkspace,
       code: extractCode("src/components/custom/blocks/AiChatWorkspace.tsx"),
     },
+    {
+      title: "Workspace with timeline",
+      description:
+        "A long thread with a Conversation Timeline docked at its edge. Hover the marks to read the outline, pick one to jump there.",
+      propNotes: [
+        {
+          prop: "timeline",
+          effect: "adds the rail once a thread has two messages. It follows your reading position.",
+        },
+      ],
+      props: { timeline: true },
+      usage: usageWorkspace.replace("defaultModelId=\"core\"", "defaultModelId=\"core\"\n          timeline"),
+      code: extractCode("src/components/custom/blocks/AiChatWorkspace.tsx"),
+    },
   ]}
 />
 
@@ -668,6 +682,18 @@ Everything under the prompt is built in and works without any props:
         <td><code>"free" | "pro"</code></td>
         <td><code>"free"</code></td>
         <td>On <code>"free"</code> the Upgrade pill shows and the connectors are locked.</td>
+      </tr>
+      <tr>
+        <td><code>timeline</code></td>
+        <td><code>boolean</code></td>
+        <td><code>false</code></td>
+        <td>Docks a <DocLink to="conversation-timeline">Conversation Timeline</DocLink> beside the thread.</td>
+      </tr>
+      <tr>
+        <td><code>defaultThreadId</code></td>
+        <td><code>number | string</code></td>
+        <td>none</td>
+        <td>Opens this thread first instead of the empty screen.</td>
       </tr>
     </tbody>
   </table>
