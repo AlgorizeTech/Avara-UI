@@ -99,7 +99,9 @@ export function useInView(
     const node = ref.current;
     if (!node) return;
     const observer = new IntersectionObserver(
-      ([entry]) => {
+      (entries) => {
+        // Entries can arrive batched, oldest first: the last one is where the element is now.
+        const entry = entries[entries.length - 1];
         setInView(entry.isIntersecting);
         if (entry.isIntersecting && once) observer.disconnect();
       },
@@ -158,8 +160,9 @@ export function useBlurReveal(ref: RefObject<HTMLElement | null>, enabled = true
     });
 
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
+      (entries) => {
+        // Batched entries are oldest first: judge by the latest, or a stale "not visible" hides it for good.
+        if (!entries[entries.length - 1].isIntersecting) return;
         animations.forEach((animation) => animation.play());
         observer.disconnect();
       },

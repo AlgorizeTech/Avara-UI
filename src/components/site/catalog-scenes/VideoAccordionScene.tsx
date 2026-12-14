@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect, useRef } from "react";
+
 import {
   type AccordionPanel,
   VideoAccordion,
@@ -41,10 +43,23 @@ const PANELS: AccordionPanel[] = [
   },
 ];
 
-/** The Video Accordion catalog card's scene: the rail with posters, no video. */
+/**
+ * The Video Accordion catalog card's scene: the rail with posters, no video,
+ * and the second rail hovered on its own so the card shows it opening.
+ */
 export default function VideoAccordionScene() {
+  const root = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      const rail = root.current?.querySelectorAll<HTMLElement>("div.basis-0")[1];
+      rail?.dispatchEvent(new PointerEvent("pointerover", { bubbles: true, pointerType: "mouse" }));
+    }, 900);
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
-    <div className="h-[330px] w-full max-w-3xl px-6">
+    <div ref={root} className="h-[330px] w-full max-w-3xl px-6">
       <VideoAccordion panels={PANELS} className="h-full w-full" />
     </div>
   );
